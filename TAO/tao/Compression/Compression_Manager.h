@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   Compression_Manager.h
- *
+ *  @file Compression_Manager.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-// ===================================================================
 
 #ifndef TAO_COMPRESSION_MANAGER_H
 #define TAO_COMPRESSION_MANAGER_H
@@ -31,22 +26,27 @@ namespace TAO
     public virtual ::CORBA::LocalObject
   {
   public:
-    virtual ~CompressionManager ();
+    CompressionManager (CompressionManager const &) = delete;
+    CompressionManager &operator= (CompressionManager const &) = delete;
+    CompressionManager (CompressionManager &&) = delete;
+    CompressionManager &operator= (CompressionManager &&) = delete;
+    CompressionManager () = default;
+    ~CompressionManager () override;
 
-    virtual void register_factory (::Compression::CompressorFactory_ptr
-                                   compressor_factory);
+    void register_factory (::Compression::CompressorFactory_ptr
+                           compressor_factory) override;
 
-    virtual void unregister_factory (::Compression::CompressorId
-                                     compressor_id);
+    void unregister_factory (::Compression::CompressorId
+                             compressor_id) override;
 
-    virtual ::Compression::CompressorFactory_ptr get_factory
-      (::Compression::CompressorId compressor_id);
+    ::Compression::CompressorFactory_ptr get_factory
+      (::Compression::CompressorId compressor_id) override;
 
-    virtual ::Compression::Compressor_ptr get_compressor
+    ::Compression::Compressor_ptr get_compressor
       (::Compression::CompressorId compressor_id,
-       ::Compression::CompressionLevel compression_level);
+       ::Compression::CompressionLevel compression_level) override;
 
-    virtual ::Compression::CompressorFactorySeq *get_factories ();
+    ::Compression::CompressorFactorySeq *get_factories () override;
 
   private:
     TAO_SYNCH_MUTEX mutex_;

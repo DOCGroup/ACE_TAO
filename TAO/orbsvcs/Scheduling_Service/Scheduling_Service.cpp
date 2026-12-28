@@ -1,7 +1,7 @@
 #include "Scheduling_Service.h"
+#include <memory>
 
 #include "ace/Get_Opt.h"
-#include <memory>
 #include "ace/Argv_Type_Converter.h"
 #include "orbsvcs/CosNamingC.h"
 #include "ace/OS_main.h"
@@ -9,41 +9,31 @@
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_unistd.h"
 
-TAO_Scheduling_Service::TAO_Scheduling_Service ()
-  : scheduler_impl_ (0),
-    service_name_ ("ScheduleService"),
-    scheduler_type_ (CONFIG)
-{
-}
+TAO_Scheduling_Service::TAO_Scheduling_Service () = default;
 
 // Constructor taking the command-line arguments.
-TAO_Scheduling_Service::TAO_Scheduling_Service (int argc, ACE_TCHAR* argv[])
-  : scheduler_impl_ (0),
-    service_name_ ("ScheduleService"),
-    scheduler_type_ (CONFIG)
+TAO_Scheduling_Service::TAO_Scheduling_Service (int argc, ACE_TCHAR * argv[])
 {
   this->init (argc, argv);
 }
 
-TAO_Scheduling_Service::~TAO_Scheduling_Service ()
-{
-}
+TAO_Scheduling_Service::~TAO_Scheduling_Service () = default;
 
 // Initialize the Scheduling Service with the arguments.
 int
-TAO_Scheduling_Service::init (int argc, ACE_TCHAR* argv[])
+TAO_Scheduling_Service::init (int argc, ACE_TCHAR * argv[])
 {
-  int result;
-  CORBA::ORB_var orb;
-  PortableServer::POAManager_ptr poa_manager;
+  int result {};
+  CORBA::ORB_var orb {};
+  PortableServer::POAManager_ptr poa_manager = nullptr;
 
   try
     {
       // Copy command line parameter.
-      ACE_Argv_Type_Converter command_line(argc, argv);
+      ACE_Argv_Type_Converter command_line (argc, argv);
 
       // Initialize ORB manager.
-      this->orb_manager_.init (command_line.get_argc(), command_line.get_TCHAR_argv());
+      this->orb_manager_.init (command_line.get_argc (), command_line.get_TCHAR_argv ());
 
       orb = this->orb_manager_.orb ();
 
@@ -55,9 +45,11 @@ TAO_Scheduling_Service::init (int argc, ACE_TCHAR* argv[])
       // initialize the scheduler implementation so that we know which
       // type of scheduler to use.
 
-      result = this->parse_args (command_line.get_argc(), command_line.get_TCHAR_argv());
+      result = this->parse_args (command_line.get_argc (), command_line.get_TCHAR_argv ());
       if (result < 0)
+      {
         return result;
+      }
 
       // Construct a scheduler implementation of the specified type.
       switch (this->scheduler_type_)
@@ -81,21 +73,19 @@ TAO_Scheduling_Service::init (int argc, ACE_TCHAR* argv[])
         }
 
       // Locate the naming service.
-      CORBA::Object_var naming_obj =
-        orb->resolve_initial_references ("NameService");
+      CORBA::Object_var const naming_obj = orb->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil (naming_obj.in ()))
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to locate the Naming Service.\n"),
-                          -1);
-      CosNaming::NamingContext_var naming_context =
-        CosNaming::NamingContext::_narrow (naming_obj.in ());
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to locate the Naming Service.\n"),
+                            -1);
+        }
+      CosNaming::NamingContext_var const naming_context = CosNaming::NamingContext::_narrow (naming_obj.in ());
 
-      RtecScheduler::Scheduler_var scheduler =
-        this->scheduler_impl_->_this ();
+      RtecScheduler::Scheduler_var const scheduler = this->scheduler_impl_->_this ();
 
-      CORBA::String_var scheduler_ior_string =
-        orb->object_to_string (scheduler.in ());
+      CORBA::String_var const scheduler_ior_string = orb->object_to_string (scheduler.in ());
 
       ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT("The scheduler IOR is <%C>\n"),
                             scheduler_ior_string.in ()));
@@ -103,34 +93,30 @@ TAO_Scheduling_Service::init (int argc, ACE_TCHAR* argv[])
       // Register the servant with the Naming Context....
       CosNaming::Name schedule_name (1);
       schedule_name.length (1);
-      schedule_name[0].id = CORBA::string_dup (this->service_name_.rep());
+      schedule_name[0].id = CORBA::string_dup (this->service_name_.rep ());
       naming_context->rebind (schedule_name, scheduler.in ());
 
-      if (this->ior_file_name_.rep() != 0)
+      if (this->ior_file_name_.rep () != nullptr)
         {
-          FILE *iorf = ACE_OS::fopen (this->ior_file_name_.rep(), "w");
-          if (iorf != 0)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
+            ACE_OS::fopen (this->ior_file_name_.rep (), "w"), &ACE_OS::fclose);
+          if (ior_file)
             {
-              ACE_OS::fprintf (iorf,
-                               "%s\n",
-                               scheduler_ior_string.in ());
-              ACE_OS::fclose (iorf);
+              ACE_OS::fprintf (ior_file.get (), "%s\n", scheduler_ior_string.in ());
             }
         }
 
-      if (this->pid_file_name_.rep() != 0)
+      if (this->pid_file_name_.rep () != nullptr)
         {
-          FILE *pidf = ACE_OS::fopen (this->pid_file_name_.rep(), "w");
-          if (pidf != 0)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
+            ACE_OS::fopen (this->pid_file_name_.rep (), "w"), &ACE_OS::fclose);
+          if (pid_file)
             {
-              ACE_OS::fprintf (pidf,
-                               ACE_TEXT("%ld\n"),
-                               static_cast<long> (ACE_OS::getpid ()));
-              ACE_OS::fclose (pidf);
+              ACE_OS::fprintf (pid_file.get (), ACE_TEXT("%ld\n"), static_cast<long> (ACE_OS::getpid ()));
             }
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("TAO_Scheduling_Service::init");
       return -1;
@@ -139,9 +125,6 @@ TAO_Scheduling_Service::init (int argc, ACE_TCHAR* argv[])
   return 0;
 }
 
-
-// Runs the TAO_Scheduling_Service.
-
 int
 TAO_Scheduling_Service::run ()
 {
@@ -149,21 +132,18 @@ TAO_Scheduling_Service::run ()
   return this->orb_manager_.run ();
 }
 
-
-// Parses the command line arguments.
-
 int
-TAO_Scheduling_Service::parse_args (int argc, ACE_TCHAR* argv[])
+TAO_Scheduling_Service::parse_args (int argc, ACE_TCHAR * argv[])
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("n:p:o:s:"));
-  int opt;
+  int opt {};
 
   while ((opt = get_opt ()) != EOF)
     {
       switch (opt)
         {
         case 'n':
-          this->service_name_ = ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ());
+          this->service_name_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
           break;
 
         case 'p':
@@ -175,11 +155,11 @@ TAO_Scheduling_Service::parse_args (int argc, ACE_TCHAR* argv[])
           break;
 
         case 's':
-          if (ACE_OS::strcasecmp (ACE_TEXT("CONFIG"), get_opt.optarg) == 0)
+          if (ACE_OS::strcasecmp (ACE_TEXT ("CONFIG"), get_opt.optarg) == 0)
             {
               this->scheduler_type_ = CONFIG;
             }
-          else if (ACE_OS::strcasecmp (ACE_TEXT("RECONFIG"), get_opt.optarg) == 0)
+          else if (ACE_OS::strcasecmp (ACE_TEXT ("RECONFIG"), get_opt.optarg) == 0)
             {
               this->scheduler_type_ = RECONFIG;
             }
@@ -217,7 +197,8 @@ TAO_Scheduling_Service::parse_args (int argc, ACE_TCHAR* argv[])
   return 0;
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+int
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -227,17 +208,19 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                   "%s; initializing scheduling service\n", __FILE__));
 
       if (scheduling_service.init (argc, argv) < 0)
+      {
         ORBSVCS_ERROR_RETURN ((LM_ERROR, "%p\n", "init"), 1);
+      }
 
       ORBSVCS_DEBUG ((LM_DEBUG,
                   "%s; running scheduling service\n", __FILE__));
 
       scheduling_service.run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("schedule_service");
-          return 1;
+      return 1;
     }
 
   return 0;

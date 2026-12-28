@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    QoS_Session_Factory.h
- *
+ *  @file QoS_Session_Factory.h
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ACE_QOS_SESSION_FACTORY_H
 #define ACE_QOS_SESSION_FACTORY_H
@@ -39,10 +33,8 @@ class ACE_QoS_Session;
 class ACE_QoS_Export ACE_QoS_Session_Factory
 {
 public :
-  /// Default constructor.
   ACE_QoS_Session_Factory ();
 
-  /// Default destructor.
   ~ACE_QoS_Session_Factory ();
 
   /// Types of sessions for this factory to manage.
@@ -65,7 +57,7 @@ public :
   /// Create a QoS session of the given type (RAPI or GQoS).
   ACE_QoS_Session * create_session (ACE_QoS_Session_Type qos_session_type = ACE_DEFAULT_QOS_SESSION );
 
-  /// Destroy the QoS Session.
+  /// Remove a QoS session from the factory's set. This does not delete it.
   int destroy_session (ACE_QoS_Session *qos_session);
 
 private:
@@ -78,7 +70,7 @@ private:
   int remove_session (ACE_QoS_Session *qos_session);
 
   /// Unordered set of QoS Sessions.
-  typedef ACE_Unbounded_Set <ACE_QoS_Session *> QOS_SESSION_SET;
+  using QOS_SESSION_SET = ACE_Unbounded_Set<ACE_QoS_Session *>;
   QOS_SESSION_SET qos_session_set_;
 };
 

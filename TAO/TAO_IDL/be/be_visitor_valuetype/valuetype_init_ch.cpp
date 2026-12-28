@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    valuetype_init_ch.cpp
+ *  @file valuetype_init_ch.cpp
  *
- *  Visitor generating code for Valuetypes factory in the client header
+ *  @brief Visitor generating code for Valuetypes factory in the client header
  *  (see IDL to C++ mapping). Based on ptc/00-01-02.
  *
  *  @author Boris Kolpackov <bosk@ipmce.ru>
  */
-//=============================================================================
 
 #include "valuetype.h"
 
@@ -19,9 +16,7 @@ be_visitor_valuetype_init_ch::be_visitor_valuetype_init_ch (
 {
 }
 
-be_visitor_valuetype_init_ch::~be_visitor_valuetype_init_ch ()
-{
-}
+be_visitor_valuetype_init_ch::~be_visitor_valuetype_init_ch () = default;
 
 int
 be_visitor_valuetype_init_ch::visit_valuetype (be_valuetype *node)
@@ -42,7 +37,7 @@ be_visitor_valuetype_init_ch::visit_valuetype (be_valuetype *node)
   // (3) There is at least one operation and at least one initializer.
   //     In this case we need to generate abstract factory class.
 
-  be_valuetype::FactoryStyle factory_style =
+  be_valuetype::FactoryStyle const factory_style =
     node->determine_factory_style ();
 
   if (factory_style == be_valuetype::FS_NO_FACTORY)
@@ -67,7 +62,6 @@ be_visitor_valuetype_init_ch::visit_valuetype (be_valuetype *node)
 
   if (factory_style == be_valuetype::FS_CONCRETE_FACTORY)
     {
-      // Public constructor.
       os << be_nl
          << node->local_name () << "_init ();";
     }
@@ -91,12 +85,12 @@ be_visitor_valuetype_init_ch::visit_valuetype (be_valuetype *node)
       //@@ Boris: create_for_unmarshal is still public...
       // generate create_for_unmarshal
       os << be_nl_2
-         << "virtual ::CORBA::ValueBase *create_for_unmarshal ();";
+         << "::CORBA::ValueBase *create_for_unmarshal () override;";
 
       if (node->supports_abstract ())
         {
           os << be_nl_2
-             << "virtual ::CORBA::AbstractBase_ptr create_for_unmarshal_abstract ();" << be_uidt;
+             << "::CORBA::AbstractBase_ptr create_for_unmarshal_abstract () override;" << be_uidt;
         }
     }
 
@@ -106,17 +100,15 @@ be_visitor_valuetype_init_ch::visit_valuetype (be_valuetype *node)
   os << "// TAO-specific extensions"
      << be_uidt_nl
      << "public:" << be_idt_nl;
-  os << "virtual const char* tao_repository_id ();";
+  os << "virtual char const * tao_repository_id ();";
 
   if (factory_style == be_valuetype::FS_ABSTRACT_FACTORY)
     {
-      // Protected constructor.
       os << be_uidt_nl << be_nl
          << "protected:" << be_idt_nl
          << node->local_name () << "_init ();";
     }
 
-  // Protected virtual destructor.
   os << be_uidt_nl << be_nl
      << "protected:" << be_idt_nl
      << "virtual ~" << node->local_name () << "_init ();"
@@ -139,7 +131,6 @@ be_visitor_valuetype_init_ch::visit_factory (be_factory *node)
 
   be_valuetype *vt =
     dynamic_cast<be_valuetype*> (this->ctx_->scope ()->decl ());
-
 
   // STEP I: Generate preambule.
   os << be_nl_2

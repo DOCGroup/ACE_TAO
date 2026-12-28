@@ -1,52 +1,46 @@
-/* -*- c++ -*- */
-
-//=============================================================================
 /**
- *  @file    public_ci.h
- *
- *   Visitor for the Union class.
- *   This one generates code for public part of the union class for the union
- *   members in the client inline.
- *
+ *  @file public_ci.h
+ *  @brief Generates inline definitions of the union branch accessors.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_UNION_BRANCI_PUBLIC_CI_H_
 #define _BE_VISITOR_UNION_BRANCI_PUBLIC_CI_H_
 
 /**
  * @class be_visitor_union_branch_public_ci
- *
- * @brief be_visitor_union_branch_public_ci
- *
- * This visitor is used to generate the accessors for the members of the
- * union
+ * @brief Generates inline definitions of the union branch accessors.
  */
 class be_visitor_union_branch_public_ci : public be_visitor_decl
 {
 public:
-  be_visitor_union_branch_public_ci (be_visitor_context *ctx);
-  ~be_visitor_union_branch_public_ci ();
+  explicit be_visitor_union_branch_public_ci (be_visitor_context *ctx);
+  ~be_visitor_union_branch_public_ci () override;
 
-  virtual int visit_union_branch (be_union_branch *node);
+  be_visitor_union_branch_public_ci (be_visitor_union_branch_public_ci const &) = delete;
+  be_visitor_union_branch_public_ci (be_visitor_union_branch_public_ci &&) = delete;
+  be_visitor_union_branch_public_ci &operator= (be_visitor_union_branch_public_ci const &) = delete;
+  be_visitor_union_branch_public_ci &operator= (be_visitor_union_branch_public_ci &&) = delete;
 
-  virtual int visit_array (be_array *node);
-  virtual int visit_enum (be_enum *node);
-  virtual int visit_interface (be_interface *node);
-  virtual int visit_interface_fwd (be_interface_fwd *node);
-  virtual int visit_valuebox (be_valuebox *node);
-  virtual int visit_valuetype (be_valuetype *node);
-  virtual int visit_valuetype_fwd (be_valuetype_fwd *node);
-  virtual int visit_predefined_type (be_predefined_type *node);
-  virtual int visit_sequence (be_sequence *node);
-  virtual int visit_map (be_map *node);
-  virtual int visit_string (be_string *node);
-  virtual int visit_structure (be_structure *node);
-  virtual int visit_structure_fwd (be_structure_fwd *node);
-  virtual int visit_typedef (be_typedef *node);
-  virtual int visit_union (be_union *node);
-  virtual int visit_union_fwd (be_union_fwd *node);
+  /// Define the inline accessors for @a node.
+  int visit_union_branch (be_union_branch *node) override;
+
+  int visit_array (be_array *node) override;
+  int visit_enum (be_enum *node) override;
+  int visit_interface (be_interface *node) override;
+  int visit_interface_fwd (be_interface_fwd *node) override;
+  int visit_valuebox (be_valuebox *node) override;
+  int visit_valuetype (be_valuetype *node) override;
+  int visit_valuetype_fwd (be_valuetype_fwd *node) override;
+  int visit_predefined_type (be_predefined_type *node) override;
+  int visit_sequence (be_sequence *node) override;
+  int visit_map (be_map *node) override;
+  int visit_string (be_string *node) override;
+  int visit_structure (be_structure *node) override;
+  int visit_structure_fwd (be_structure_fwd *node) override;
+  int visit_typedef (be_typedef *node) override;
+  int visit_union (be_union *node) override;
+  int visit_union_fwd (be_union_fwd *node) override;
 
 private:
   int emit_getter_validation (be_union_branch *node);

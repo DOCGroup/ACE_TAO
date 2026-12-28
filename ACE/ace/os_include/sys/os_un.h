@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_un.h
- *
- *  definitions for UNIX domain sockets
- *
+ *  @file os_un.h
+ *  @brief definitions for UNIX domain sockets
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_SYS_OS_UN_H
 #define ACE_OS_INCLUDE_SYS_OS_UN_H

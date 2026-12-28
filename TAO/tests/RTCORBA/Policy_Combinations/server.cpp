@@ -1,9 +1,11 @@
 #include "ace/Get_Opt.h"
+#include <cstring>
 #include "testS.h"
 #include "tao/ORB_Core.h"
 #include "ace/Task.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "../check_supported_priorities.cpp"
+#include <memory>
 
 class test_i :
   public POA_test
@@ -13,16 +15,20 @@ public:
           PortableServer::POA_ptr poa,
           CORBA::Short server_priority,
           CORBA::Short client_priority);
+  test_i (test_i const &) = delete;
+  test_i (test_i &&) = delete;
+  test_i &operator= (test_i const &) = delete;
+  test_i &operator= (test_i &&) = delete;
 
-  CORBA::Short method ();
+  CORBA::Short method () override;
 
-  void prioritized_method ();
+  void prioritized_method () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  void shutdown ();
+  void shutdown () override;
   //FUZZ: enable check_for_lack_ACE_OS
 
-  PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
 private:
   CORBA::ORB_var orb_;
@@ -89,20 +95,20 @@ test_i::_default_POA ()
 
 static CORBA::Short server_priority;
 static CORBA::Short client_priority;
-static CORBA::ULong stacksize = 0;
+static CORBA::ULong stacksize {};
 static CORBA::ULong static_threads = 2;
-static CORBA::ULong dynamic_threads = 0;
+static CORBA::ULong dynamic_threads {};
 static RTCORBA::Priority default_thread_priority;
-static CORBA::Boolean allow_request_buffering = 0;
-static CORBA::ULong max_buffered_requests = 0;
-static CORBA::ULong max_request_buffer_size = 0;
-static CORBA::Boolean allow_borrowing = 0;
+static CORBA::Boolean allow_request_buffering {};
+static CORBA::ULong max_buffered_requests {};
+static CORBA::ULong max_request_buffer_size {};
+static CORBA::Boolean allow_borrowing {};
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("s:c:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -132,25 +138,24 @@ parse_args (int argc, ACE_TCHAR **argv)
 static void
 write_iors_to_file (CORBA::Object_ptr object,
                     CORBA::ORB_ptr orb,
-                    const char *filename)
+                    char const *filename)
 {
-  FILE *file =
-    ACE_OS::fopen (filename, "w");
-  ACE_ASSERT (file != 0);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
+  if (!ior_file)
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")));
+      throw CORBA::INTERNAL ();
+    }
 
   CORBA::String_var ior =
     orb->object_to_string (object);
 
   u_int result = 0;
   result =
-    ACE_OS::fprintf (file,
-                     "%s",
-                     ior.in ());
+    ACE_OS::fprintf (ior_file.get (), "%s", ior.in ());
 
-  ACE_ASSERT (result == ACE_OS::strlen (ior.in ()));
+  ACE_ASSERT (result == std::strlen (ior.in ()));
   ACE_UNUSED_ARG (result);
-
-  ACE_OS::fclose (file);
 }
 
 class server
@@ -160,55 +165,59 @@ public:
           RTCORBA::RTORB_ptr rt_orb,
           PortableServer::POA_ptr root_poa,
           PortableServer::POAManager_ptr poa_manager);
+  server (server const &) = delete;
+  server (server &&) = delete;
+  server &operator= (server const &) = delete;
+  server &operator= (server &&) = delete;
 
   void test_root_poa ();
   void test_child_poa ();
 
-  typedef void (server::*test_function) (CORBA::PolicyList &policies,
-                                         CORBA::Short server_priority,
-                                         CORBA::Short client_priority,
-                                         const char *test_name);
+  using test_function = void (server::*) (CORBA::PolicyList &policies,
+                                          CORBA::Short server_priority,
+                                          CORBA::Short client_priority,
+                                          char const *test_name);
 
   void test_default_pool_poa (CORBA::Short server_priority,
                               CORBA::Short client_priority,
                               server::test_function function,
-                              const char *test_name);
+                              char const *test_name);
 
   void test_bands_poa (CORBA::PolicyList &policies,
                        CORBA::Short server_priority,
                        CORBA::Short client_priority,
                        server::test_function function,
-                       const char *test_name);
+                       char const *test_name);
 
   void test_no_lanes_poa (CORBA::Short server_priority,
                           CORBA::Short client_priority,
                           server::test_function function,
-                          const char *test_name);
+                          char const *test_name);
 
   void test_lanes_poa (CORBA::Short server_priority,
                        CORBA::Short client_priority,
                        server::test_function function,
-                       const char *test_name);
+                       char const *test_name);
 
   void test_no_bands_client_propagated_poa (CORBA::PolicyList &policies,
                                             CORBA::Short server_priority,
                                             CORBA::Short client_priority,
-                                            const char *test_name);
+                                            char const *test_name);
 
   void test_bands_client_propagated_poa (CORBA::PolicyList &policies,
                                          CORBA::Short server_priority,
                                          CORBA::Short client_priority,
-                                         const char *test_name);
+                                         char const *test_name);
 
   void test_no_bands_server_declared_poa (CORBA::PolicyList &policies,
                                           CORBA::Short server_priority,
                                           CORBA::Short client_priority,
-                                          const char *test_name);
+                                          char const *test_name);
 
   void test_bands_server_declared_poa (CORBA::PolicyList &policies,
                                        CORBA::Short server_priority,
                                        CORBA::Short client_priority,
-                                       const char *test_name);
+                                       char const *test_name);
 
   void test_default_pool_no_bands_client_propagated_poa ();
 
@@ -255,7 +264,7 @@ server::server (CORBA::ORB_ptr orb,
 void
 server::test_root_poa ()
 {
-  test_i *servant = 0;
+  test_i *servant {};
   ACE_NEW_THROW_EX (servant,
                     test_i (this->orb_.in (),
                             this->root_poa_.in (),
@@ -291,7 +300,7 @@ server::test_child_poa ()
                                  this->poa_manager_.in (),
                                  policies);
 
-  test_i *servant = 0;
+  test_i *servant {};
   ACE_NEW_THROW_EX (servant,
                     test_i (this->orb_.in (),
                             poa.in (),
@@ -318,7 +327,7 @@ void
 server::test_default_pool_poa (CORBA::Short server_priority,
                                CORBA::Short client_priority,
                                server::test_function function,
-                               const char *test_name)
+                               char const *test_name)
 {
   CORBA::PolicyList empty_policies;
   (this->*function) (empty_policies,
@@ -332,7 +341,7 @@ server::test_bands_poa (CORBA::PolicyList &policies,
                         CORBA::Short server_priority,
                         CORBA::Short client_priority,
                         server::test_function function,
-                        const char *test_name)
+                        char const *test_name)
 {
   RTCORBA::PriorityBands bands;
   bands.length (3);
@@ -358,7 +367,7 @@ void
 server::test_no_lanes_poa (CORBA::Short server_priority,
                            CORBA::Short client_priority,
                            server::test_function function,
-                           const char *test_name)
+                           char const *test_name)
 {
   RTCORBA::ThreadpoolId threadpool_id =
     this->rt_orb_->create_threadpool (stacksize,
@@ -387,7 +396,7 @@ void
 server::test_lanes_poa (CORBA::Short server_priority,
                         CORBA::Short client_priority,
                         server::test_function function,
-                        const char *test_name)
+                        char const *test_name)
 {
   RTCORBA::ThreadpoolLanes lanes;
   lanes.length (3);
@@ -430,7 +439,7 @@ void
 server::test_no_bands_client_propagated_poa (CORBA::PolicyList &policies,
                                              CORBA::Short server_priority,
                                              CORBA::Short client_priority,
-                                             const char *test_name)
+                                             char const *test_name)
 {
   policies.length (policies.length () + 1);
   policies[policies.length () - 1] =
@@ -445,7 +454,7 @@ server::test_no_bands_client_propagated_poa (CORBA::PolicyList &policies,
   RTPortableServer::POA_var rt_poa =
     RTPortableServer::POA::_narrow (poa.in ());
 
-  test_i *servant = 0;
+  test_i *servant {};
   ACE_NEW_THROW_EX (servant,
                     test_i (this->orb_.in (),
                             poa.in (),
@@ -470,7 +479,7 @@ void
 server::test_bands_client_propagated_poa (CORBA::PolicyList &policies,
                                           CORBA::Short server_priority,
                                           CORBA::Short client_priority,
-                                          const char *test_name)
+                                          char const *test_name)
 {
   this->test_bands_poa (policies,
                         server_priority,
@@ -537,7 +546,7 @@ void
 server::test_no_bands_server_declared_poa (CORBA::PolicyList &policies,
                                            CORBA::Short server_priority,
                                            CORBA::Short client_priority,
-                                           const char *test_name)
+                                           char const *test_name)
 {
   policies.length (policies.length () + 1);
   policies[policies.length () - 1] =
@@ -552,7 +561,7 @@ server::test_no_bands_server_declared_poa (CORBA::PolicyList &policies,
   RTPortableServer::POA_var rt_poa =
     RTPortableServer::POA::_narrow (poa.in ());
 
-  test_i *servant = 0;
+  test_i *servant {};
   ACE_NEW_THROW_EX (servant,
                     test_i (this->orb_.in (),
                             poa.in (),
@@ -578,7 +587,7 @@ void
 server::test_bands_server_declared_poa (CORBA::PolicyList &policies,
                                         CORBA::Short server_priority,
                                         CORBA::Short client_priority,
-                                        const char *test_name)
+                                        char const *test_name)
 {
   this->test_bands_poa (policies,
                         server_priority,
@@ -646,15 +655,19 @@ class Task : public ACE_Task_Base
 public:
   Task (ACE_Thread_Manager &thread_manager,
         CORBA::ORB_ptr orb);
+  Task (Task const &) = delete;
+  Task (Task &&) = delete;
+  Task &operator= (Task const &) = delete;
+  Task &operator= (Task &&) = delete;
 
-  int svc ();
+  int svc () override;
 
   CORBA::ORB_var orb_;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
@@ -680,14 +693,13 @@ Task::svc ()
       int sched_policy =
         this->orb_->orb_core ()->orb_params ()->ace_sched_policy ();
 
-      int minimum_priority =
-        ACE_Sched_Params::priority_min (sched_policy);
+      int const minimum_priority = ACE_Sched_Params::priority_min (sched_policy);
 
-      int result =
-        ACE_Thread::setprio (current_thread,
-                             minimum_priority);
+      int const result = ACE_Thread::setprio (current_thread, minimum_priority);
       if (result != 0)
+      {
         return result;
+      }
 
       object =
         this->orb_->resolve_initial_references ("RTCurrent");
@@ -752,7 +764,7 @@ Task::svc ()
 
       this->orb_->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;
@@ -772,12 +784,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int result =
         parse_args (argc, argv);
       if (result != 0)
+      {
         return result;
+      }
 
       // Make sure we can support multiple priorities that are required
       // for this test.
       if (!check_supported_priorities (orb.in ()))
+      {
         return 2;
+      }
 
       // Thread Manager for managing task.
       ACE_Thread_Manager thread_manager;
@@ -816,7 +832,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

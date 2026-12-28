@@ -13,6 +13,8 @@
 #include "ace/Lock_Adapter_T.h"
 #include "ace/SString.h"
 
+#include <cstring>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Repository_i::TAO_Repository_i (CORBA::ORB_ptr orb,
@@ -23,15 +25,11 @@ TAO_Repository_i::TAO_Repository_i (CORBA::ORB_ptr orb,
     orb_ (orb),
     root_poa_ (poa),
     config_ (config),
-    extension_ (CORBA::string_dup ("TAO_IFR_name_extension")),
-    lock_ (0)
+    extension_ (CORBA::string_dup ("TAO_IFR_name_extension"))
 {
 }
 
-TAO_Repository_i::~TAO_Repository_i ()
-{
-  delete this->lock_;
-}
+TAO_Repository_i::~TAO_Repository_i () = default;
 
 CORBA::DefinitionKind
 TAO_Repository_i::def_kind ()
@@ -46,7 +44,7 @@ TAO_Repository_i::destroy ()
 }
 
 CORBA::Contained_ptr
-TAO_Repository_i::lookup_id (const char *search_id)
+TAO_Repository_i::lookup_id (char const *search_id)
 {
   TAO_IFR_READ_GUARD_RETURN (CORBA::Contained::_nil ());
 
@@ -54,10 +52,10 @@ TAO_Repository_i::lookup_id (const char *search_id)
 }
 
 CORBA::Contained_ptr
-TAO_Repository_i::lookup_id_i (const char *search_id)
+TAO_Repository_i::lookup_id_i (char const *search_id)
 {
-  if (ACE_OS::strcmp (search_id, "IDL:omg.org/CORBA/Object:1.0") == 0
-      || ACE_OS::strcmp (search_id, "IDL:omg.org/CORBA/ValueBase:1.0") == 0)
+  if (std::strcmp (search_id, "IDL:omg.org/CORBA/Object:1.0") == 0
+      || std::strcmp (search_id, "IDL:omg.org/CORBA/ValueBase:1.0") == 0)
     {
       return CORBA::Contained::_nil ();
     }
@@ -168,7 +166,7 @@ TAO_Repository_i::get_canonical_typecode_i (CORBA::TypeCode_ptr tc)
       this->config ()->expand_path (this->root_key (),
                                     path,
                                     key,
-                                    0);
+                                    false);
 
       // An ExceptionDef is not an IDLType.
       if (kind == CORBA::tk_except)
@@ -229,7 +227,7 @@ TAO_Repository_i::create_string_i (CORBA::ULong bound)
   ACE_Configuration_Section_Key new_key;
   this->config_->open_section (this->strings_key_,
                                name,
-                               1,
+                               true,
                                new_key);
 
   this->config_->set_integer_value (new_key,
@@ -281,7 +279,7 @@ TAO_Repository_i::create_wstring_i (CORBA::ULong bound)
   ACE_Configuration_Section_Key new_key;
   this->config_->open_section (this->wstrings_key_,
                                name,
-                               1,
+                               true,
                                new_key);
 
   this->config_->set_integer_value (new_key,
@@ -336,7 +334,7 @@ TAO_Repository_i::create_sequence_i (CORBA::ULong bound,
   ACE_Configuration_Section_Key new_key;
   this->config_->open_section (this->sequences_key_,
                                name,
-                               1,
+                               true,
                                new_key);
 
   // Set the bound attribute.
@@ -402,7 +400,7 @@ TAO_Repository_i::create_array_i (CORBA::ULong length,
   ACE_Configuration_Section_Key new_key;
   this->config_->open_section (this->arrays_key_,
                                name,
-                               1,
+                               true,
                                new_key);
 
   // Set the length attribute.
@@ -452,8 +450,7 @@ TAO_Repository_i::create_fixed (CORBA::UShort digits,
 
 CORBA::FixedDef_ptr
 TAO_Repository_i::create_fixed_i (CORBA::UShort /* digits */,
-                                  CORBA::Short /* scale */
-                                  )
+                                  CORBA::Short /* scale */)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
@@ -466,18 +463,20 @@ TAO_Repository_i::repo_init (CORBA::Repository_ptr repo_ref,
   this->repo_poa_ = repo_poa;
 
   // Create the appropriate lock.
+  ACE_Lock *lock {};
   if (OPTIONS::instance ()->enable_locking ())
     {
-      ACE_NEW_THROW_EX (this->lock_,
+      ACE_NEW_THROW_EX (lock,
                         ACE_Lock_Adapter<TAO_SYNCH_MUTEX> (),
                         CORBA::NO_MEMORY ());
     }
   else
     {
-      ACE_NEW_THROW_EX (this->lock_,
+      ACE_NEW_THROW_EX (lock,
                         ACE_Lock_Adapter<ACE_SYNCH_NULL_MUTEX> (),
                         CORBA::NO_MEMORY ());
     }
+  this->lock_.reset (lock);
 
   // Resolve and narrow the TypeCodeFactory.
   CORBA::Object_var object =
@@ -489,12 +488,14 @@ TAO_Repository_i::repo_init (CORBA::Repository_ptr repo_ref,
         CORBA::TypeCodeFactory::_narrow (object.in ());
 
       if (CORBA::is_nil (this->tc_factory_.in ()))
-        ORBSVCS_ERROR_RETURN ((
-            LM_ERROR,
-            ACE_TEXT ("Repository: TypeCodeFactory narrow failed\n")
-          ),
-          -1
-        );
+        {
+          ORBSVCS_ERROR_RETURN ((
+              LM_ERROR,
+              ACE_TEXT ("Repository: TypeCodeFactory narrow failed\n")
+            ),
+            -1
+          );
+        }
     }
   else
     {
@@ -516,12 +517,14 @@ TAO_Repository_i::repo_init (CORBA::Repository_ptr repo_ref,
         PortableServer::Current::_narrow (object.in ());
 
       if (CORBA::is_nil (this->poa_current_.in ()))
-        ORBSVCS_ERROR_RETURN ((
-            LM_ERROR,
-            ACE_TEXT ("Repository: POACurrent narrow failed\n")
-          ),
-          -1
-        );
+        {
+          ORBSVCS_ERROR_RETURN ((
+              LM_ERROR,
+              ACE_TEXT ("Repository: POACurrent narrow failed\n")
+            ),
+            -1
+          );
+        }
     }
   else
     {
@@ -578,7 +581,7 @@ TAO_Repository_i::create_sections ()
 
       u_int const num_pkinds = this->num_pkinds ();
 
-      for (u_int i = 0; i < num_pkinds; ++i)
+      for (u_int i {}; i < num_pkinds; ++i)
         {
           ACE_Configuration_Section_Key key;
           CORBA::PrimitiveKind pkind = static_cast<CORBA::PrimitiveKind> (i);
@@ -719,7 +722,7 @@ TAO_Repository_i::create_servants_and_poas ()
                                  poa_manager.in (), \
                                  policies); \
 \
-  TAO_ ## name ## _i * name ## _impl = 0; \
+  TAO_ ## name ## _i * name ## _impl {}; \
   ACE_NEW_RETURN (name ## _impl, \
                   TAO_ ## name ## _i (this), \
                   -1); \
@@ -742,7 +745,7 @@ TAO_Repository_i::create_servants_and_poas ()
 
   CORBA::ULong length = policies.length ();
 
-  for (CORBA::ULong i = 0; i < length; ++i)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       CORBA::Policy_ptr policy = policies[i];
       policy->destroy ();
@@ -789,7 +792,7 @@ TAO_Repository_i::select_idltype (CORBA::DefinitionKind def_kind) const
     case CORBA::dk_Wstring:
       return this->WstringDef_servant_->_tied_object ();
     default:
-      return 0;
+      return nullptr;
   }
 }
 
@@ -815,7 +818,7 @@ TAO_Repository_i::select_container (CORBA::DefinitionKind def_kind) const
     case CORBA::dk_Value:
       return this->ExtValueDef_servant_->_tied_object ();
     default:
-      return 0;
+      return nullptr;
   }
 }
 
@@ -855,7 +858,7 @@ TAO_Repository_i::select_contained (CORBA::DefinitionKind def_kind) const
     case CORBA::dk_ValueMember:
       return this->ValueMemberDef_servant_->_tied_object ();
     default:
-      return 0;
+      return nullptr;
   }
 }
 
@@ -989,7 +992,7 @@ TAO_Repository_i::sequences_key () const
   return this->sequences_key_;
 }
 
-const char *
+char const *
 TAO_Repository_i::extension () const
 {
   return this->extension_.in ();
@@ -1001,7 +1004,7 @@ TAO_Repository_i::lock () const
   return *this->lock_;
 }
 
-const char * TAO_Repository_i::TAO_IFR_primitive_kinds[] =
+char const *TAO_Repository_i::TAO_IFR_primitive_kinds[] =
   {
     "pk_null",
     "pk_void",
@@ -1027,7 +1030,7 @@ const char * TAO_Repository_i::TAO_IFR_primitive_kinds[] =
     "pk_value_base"
   };
 
-const char *
+char const *
 TAO_Repository_i::pkind_to_string (CORBA::PrimitiveKind pkind) const
 {
   return TAO_Repository_i::TAO_IFR_primitive_kinds[pkind];

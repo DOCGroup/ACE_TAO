@@ -7,7 +7,7 @@
 class ACE_Svc_Export Cond_Signal_Test : public Benchmark_Performance
 {
 public:
-  virtual int svc ();
+  int svc () override;
 
 private:
   static ACE_Thread_Mutex mutex;
@@ -25,7 +25,7 @@ ACE_Condition_Thread_Mutex Cond_Signal_Test::notempty (Cond_Signal_Test::mutex);
 int
 Cond_Signal_Test::svc ()
 {
-  int ni = this->thr_id ();
+  int const ni = this->thr_id ();
   synch_count = 2;
 
   // This is a horrible hack and only works for Solaris threads.  This
@@ -36,11 +36,13 @@ Cond_Signal_Test::svc ()
         mutex.acquire ();
 
         while (resources > 0)
-        notfull.wait ();
+          {
+            notfull.wait ();
+          }
 
-        performance_test_options.thr_work_count[ni]++;
+        ++performance_test_options.thr_work_count[ni];
         resources = performance_test_options.thr_count () - 1;
-        buffer++;
+        ++buffer;
         notempty.signal ();
         mutex.release ();
       }
@@ -49,11 +51,15 @@ Cond_Signal_Test::svc ()
       {
         mutex.acquire ();
         while (resources == 0)
-        notempty.wait ();
-        performance_test_options.thr_work_count[ni]++;
-        buffer++;
+          {
+            notempty.wait ();
+          }
+        ++performance_test_options.thr_work_count[ni];
+        ++buffer;
         if (--resources == 0)
-        notfull.signal ();
+        {
+          notfull.signal ();
+        }
         mutex.release ();
       }
 

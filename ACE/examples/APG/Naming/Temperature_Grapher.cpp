@@ -42,7 +42,7 @@ void Temperature_Grapher::update_graph ()
   // Listing 3
 
   // Listing 4 code/ch21
-  ACE_BINDING_SET set;
+  ACE_BINDING_SET set {};
   if (this->naming_context_.list_name_entries
         (set, "history[") != 0)
     {
@@ -53,9 +53,9 @@ void Temperature_Grapher::update_graph ()
   // Listing 4
 
   // Listing 5 code/ch21
-  Graphable_Element_List graphable;
+  Graphable_Element_List graphable {};
   ACE_BINDING_ITERATOR set_iterator (set);
-  for (ACE_Name_Binding *entry = 0;
+  for (ACE_Name_Binding *entry {};
        set_iterator.next (entry) != 0;
        set_iterator.advance ())
     {
@@ -71,7 +71,7 @@ void Temperature_Grapher::update_graph ()
   // Listing 5
 
   // Listing 6 code/ch21
-  Graph g;
+  Graph g {};
   g.graph (lastUpdate->value (), graphable);
   this->naming_context_.rebind ("lastGraphed",
                                 lastUpdate->int_value ());

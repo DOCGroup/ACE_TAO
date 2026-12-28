@@ -13,9 +13,7 @@ TAO_SequenceDef_i::TAO_SequenceDef_i (TAO_Repository_i *repo)
 {
 }
 
-TAO_SequenceDef_i::~TAO_SequenceDef_i ()
-{
-}
+TAO_SequenceDef_i::~TAO_SequenceDef_i () = default;
 
 CORBA::DefinitionKind
 TAO_SequenceDef_i::def_kind ()
@@ -46,7 +44,7 @@ TAO_SequenceDef_i::destroy_i ()
 
   this->repo_->config ()->remove_section (this->repo_->sequences_key (),
                                           name.c_str (),
-                                          0);
+                                          false);
 }
 
 CORBA::TypeCode_ptr

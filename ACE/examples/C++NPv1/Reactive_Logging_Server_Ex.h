@@ -16,12 +16,9 @@
 #include "Logging_Server.h"
 #include "Logging_Handler.h"
 #include "ace/Null_Mutex.h"
-#include "ace/Truncate.h"
 #include "ace/os_include/os_fcntl.h"
 
-typedef ACE_Hash_Map_Manager<ACE_HANDLE,
-                             ACE_FILE_IO *,
-                             ACE_Null_Mutex> LOG_MAP;
+using LOG_MAP = ACE_Hash_Map_Manager<ACE_HANDLE, ACE_FILE_IO *, ACE_Null_Mutex>;
 
 class Reactive_Logging_Server_Ex : public Logging_Server
 {
@@ -29,28 +26,26 @@ protected:
   // Associate an active handle to an <ACE_FILE_IO> pointer.
   LOG_MAP log_map_;
 
-  // Keep track of acceptor socket and all the connected
-  // stream socket handles.
+  /// Keep track of acceptor socket and all the connected
+  /// stream socket handles.
   ACE_Handle_Set master_handle_set_;
 
-  // Keep track of read handles marked as active by <select>.
+  /// Keep track of read handles marked as active by @c select.
   ACE_Handle_Set active_read_handles_;
 
-  virtual int open (u_short port) {
+  int open (u_short port) override {
     Logging_Server::open (port);
     master_handle_set_.set_bit (acceptor ().get_handle ());
     acceptor ().enable (ACE_NONBLOCK);
     return 0;
   }
 
-  virtual int wait_for_multiple_events () {
+  int wait_for_multiple_events () override {
     active_read_handles_ = master_handle_set_;
-    int width = ACE_Utils::truncate_cast<int> ((intptr_t)active_read_handles_.max_set ()) + 1;
-
-    return ACE::select (width, active_read_handles_);
+    return ACE::select (active_read_handles_.select_width (), active_read_handles_);
   }
 
-  virtual int handle_connections () {
+  int handle_connections () override {
     ACE_SOCK_Stream logging_peer;
 
     while (acceptor ().accept (logging_peer) != -1) {
@@ -68,13 +63,13 @@ protected:
     return 0;
   }
 
-  virtual int handle_data (ACE_SOCK_Stream *) {
+  int handle_data (ACE_SOCK_Stream *) override {
     ACE_Handle_Set_Iterator peer_iterator (active_read_handles_);
 
     for (ACE_HANDLE handle;
          (handle = peer_iterator ()) != ACE_INVALID_HANDLE;
          ) {
-      ACE_FILE_IO *log_file = 0;
+      ACE_FILE_IO *log_file {};
       log_map_.find (handle, log_file);
       Logging_Handler logging_handler (*log_file, handle);
 

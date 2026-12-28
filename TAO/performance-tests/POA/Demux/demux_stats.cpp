@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    demux_stats.cpp
- *
+ *  @file demux_stats.cpp
  *  @author Vishal Kachroo
  */
-//=============================================================================
 
 
 // FUZZ: disable check_for_math_include
 #include <math.h>
+#include <cstring>
 #include "ace/Get_Opt.h"
 #include "tao/corba.h"
 
@@ -29,9 +27,8 @@ private :
   /// temporary results file.
   FILE *result_fp_;
 
-  int iterations;
+  int iterations {};
 };
-
 
 // parse command line arguments (if any).
 int
@@ -51,7 +48,6 @@ Demux_Stats::parse_args (int argc_, char * argv_ [])
 
   return 0;
 }
-
 
 int
 Demux_Stats::calculate_avg_latency ()
@@ -94,7 +90,7 @@ Demux_Stats::calculate_avg_latency ()
 
   while (fscanf (this->result_fp_, "%s %s %s %ld %ld", &str1, &str2, &str3, &i, &time) != EOF)
     {
-      if(ACE_OS::strcmp (str1,"POA::locate_poa_i")==0 && (ACE_OS::strcmp (str3,"end") == 0))
+      if(std::strcmp (str1,"POA::locate_poa_i")==0 && (std::strcmp (str3,"end") == 0))
         {
           if (items < 1) { items = items + 1; counter++; }
           else
@@ -106,7 +102,7 @@ Demux_Stats::calculate_avg_latency ()
             }
         }
 
-      if(ACE_OS::strcmp (str1,"POA::find_servant")==0 && (ACE_OS::strcmp (str3,"end") == 0))
+      if(std::strcmp (str1,"POA::find_servant")==0 && (std::strcmp (str3,"end") == 0))
         {
           if (items < 1) { items = items + 1; counter++; }
           else
@@ -114,11 +110,11 @@ Demux_Stats::calculate_avg_latency ()
               sum_servant += time;
               last_servant_time = time;
               items = items + 1;
-              counter++;
+              ++counter;
             }
         }
 
-      if(ACE_OS::strcmp (str1,"Servant::_dispatch")==0 && (ACE_OS::strcmp (str3,"end") == 0))
+      if(std::strcmp (str1,"Servant::_dispatch")==0 && (std::strcmp (str3,"end") == 0))
         {
           if (items < 1) { ++items; counter++; }
           else
@@ -126,11 +122,11 @@ Demux_Stats::calculate_avg_latency ()
               sum_dispatch += time;
               last_dispatch_time = time;
               ++items;items++;
-              counter++;
+              ++counter;
             }
         }
 
-      if(ACE_OS::strcmp (str1,"TAO_Dynamic_Hash_OpTable::find")==0 && (ACE_OS::strcmp (str3,"end") == 0))
+      if(std::strcmp (str1,"TAO_Dynamic_Hash_OpTable::find")==0 && (std::strcmp (str3,"end") == 0))
         {
           if (items < 1) { ++items; counter++; }
           else
@@ -138,55 +134,55 @@ Demux_Stats::calculate_avg_latency ()
               sum_dynamic += time;
               last_dynamic_time = time;
               ++items;
-              counter++;
+              ++counter;
             }
         }
 
-      if(ACE_OS::strcmp (str1,"TAO_Linear_Search_OpTable::find")==0 && (ACE_OS::strcmp (str3,"end") == 0))
+      if(std::strcmp (str1,"TAO_Linear_Search_OpTable::find")==0 && (std::strcmp (str3,"end") == 0))
         {
           if (items < 1) { items++; counter++; }
           else
             {
               sum_linear += time;
               last_linear_time = time;
-              items++;
-              counter++;
+              ++items;
+              ++counter;
             }
         }
 
-      if(ACE_OS::strcmp (str1,"TAO_Perfect_Hash_OpTable::find")==0 && (ACE_OS::strcmp (str3,"end") == 0))
+      if(std::strcmp (str1,"TAO_Perfect_Hash_OpTable::find")==0 && (std::strcmp (str3,"end") == 0))
         {
           if (items < 1) { items++; counter++; }
           else
             {
               sum_perfect += time;
               last_perfect_time = time;
-              items++;
-              counter++;
+              ++items;
+              ++counter;
             }
         }
 
-      if(ACE_OS::strcmp (str1,"TAO_Binary_Search_OpTable::find")==0 && (ACE_OS::strcmp (str3,"end") == 0))
+      if(std::strcmp (str1,"TAO_Binary_Search_OpTable::find")==0 && (std::strcmp (str3,"end") == 0))
         {
           if (items < 1) { items++; counter++; }
           else
             {
               sum_binary += time;
               last_binary_time = time;
-              items++;
-              counter++;
+              ++items;
+              ++counter;
             }
         }
 
-      if(ACE_OS::strcmp (str1,"POA::parse_key")==0 && (ACE_OS::strcmp (str3,"end") == 0))
+      if(std::strcmp (str1,"POA::parse_key")==0 && (std::strcmp (str3,"end") == 0))
         {
           if (items < 1) { items++; counter++; }
           else
             {
               sum_parse += time;
               last_parse_time = time;
-              items++;
-              counter++;
+              ++items;
+              ++counter;
             }
         }
 

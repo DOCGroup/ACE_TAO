@@ -1,36 +1,31 @@
-/* -*- c++ -*- */
-//=============================================================================
 /**
- *  @file    valuetype.h
+ *  @file valuetype.h
  *
- *  Concrete visitor for the Valuetype node.
+ *  @brief Concrete visitor for the Valuetype node.
  *  This one provides the generic visitor for valuetypes from which others
  *  will inherit.
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de> based on interface.h from Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef _BE_VALUETYPE_VALUETYPE_H_
 #define _BE_VALUETYPE_VALUETYPE_H_
 
-
 /**
  * @class be_visitor_valuetype
  *
- * @brief be_visitor_valuetype
- *
- * This is a concrete visitor for valuetype that abstracts all common tasks
+ * @brief This is a concrete visitor for valuetype that abstracts all common tasks
  */
 class be_visitor_valuetype : public be_visitor_scope
 {
 public:
-  /// constructor
-  be_visitor_valuetype (be_visitor_context *ctx);
+  explicit be_visitor_valuetype (be_visitor_context *ctx);
 
-  /// destructor
-  ~be_visitor_valuetype ();
+  ~be_visitor_valuetype () override;
+  be_visitor_valuetype (be_visitor_valuetype const &) = delete;
+  be_visitor_valuetype (be_visitor_valuetype &&) = delete;
+  be_visitor_valuetype &operator= (be_visitor_valuetype const &) = delete;
+  be_visitor_valuetype &operator= (be_visitor_valuetype &&) = delete;
 
 public:
   /// visit the scope of the valuetype node
@@ -40,39 +35,43 @@ public:
   virtual void begin_public ();
   virtual void begin_private ();
 
- // =visit methods on all elements syntactically valid in a Valuetype scope
+  /// @name Visitor methods for elements allowed in a valuetype scope
+  /// @{
 
   /// visit attribute
-  virtual int visit_attribute (be_attribute *node);
+  int visit_attribute (be_attribute *node) override;
 
   /// visit a constant
-  virtual int visit_constant (be_constant *node);
+  int visit_constant (be_constant *node) override;
 
   /// visit an enum
-  virtual int visit_enum (be_enum *node);
+  int visit_enum (be_enum *node) override;
 
   /// visit exception (not used)
-  virtual int visit_exception (be_exception *node);
+  int visit_exception (be_exception *node) override;
 
   /// visit a structure
-  virtual int visit_structure (be_structure *node);
+  int visit_structure (be_structure *node) override;
 
   /// visit a forward declared structure
-  virtual int visit_structure_fwd (be_structure_fwd *node);
+  int visit_structure_fwd (be_structure_fwd *node) override;
 
   /// visit a union
-  virtual int visit_union (be_union *node);
+  int visit_union (be_union *node) override;
 
   /// visit a forward declared union
-  virtual int visit_union_fwd (be_union_fwd *node);
+  int visit_union_fwd (be_union_fwd *node) override;
 
   /// visit the typedef node
-  virtual int visit_typedef (be_typedef *node);
+  int visit_typedef (be_typedef *node) override;
 
   /// visit a field
-  virtual int visit_field (be_field *node);
+  int visit_field (be_field *node) override;
 
-  // =helper methods for generation of fields
+  /// @}
+
+  /// @name Field generation helpers
+  /// @{
 
   /// private data fields for scope
   int gen_pd (be_valuetype *node);
@@ -80,24 +79,18 @@ public:
   /// private data for field
   int gen_field_pd (be_field *node);
 
-  /// generate the _init class definition
-  virtual int gen_init_defn (be_valuetype *node);
-
-  /// generate the _init implementation
-  virtual int gen_init_impl (be_valuetype *node);
-
   /// Recursively generate args for the initializing constuctor.
   void gen_obv_init_constructor_args (be_valuetype *node,
                                       unsigned long &index);
 
-protected:
-  /// check is VT needs a RefCounter mix-in in OBV_ class
-  /// suppose that we are deciding for this node
-  static bool obv_need_ref_counter (be_valuetype *node);
+  /// @}
 
-  /// recurse down the inheritance tree to see
-  /// if node or one of its OBV_ base class already has RefCounter
-  static bool obv_have_ref_counter (be_valuetype *node);
+protected:
+  /// Generate a deep-copy expression for a valuetype or valuebox field.
+  void gen_valuetype_field_copy_expression (be_field *field,
+                                           char const *accessor_prefix,
+                                           char const *null_pointer,
+                                           bool multiline);
 
   /// Predicate common to _ch and _cs visitors.
   bool is_amh_exception_holder (be_valuetype *node);

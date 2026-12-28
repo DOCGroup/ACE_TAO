@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     AbstractBase_T.h
- *
+ *  @file AbstractBase_T.h
  *  @author  Balachandran Natarajan <bala@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_ABSTRACTBASE_T_H
 #define TAO_ABSTRACTBASE_T_H
@@ -23,7 +18,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace CORBA
 {
   class AbstractBase;
-  typedef AbstractBase *AbstractBase_ptr;
+  using AbstractBase_ptr = AbstractBase *;
 }
 
 namespace TAO
@@ -32,10 +27,10 @@ namespace TAO
   class AbstractBase_Narrow_Utils
   {
   public:
-    typedef T *T_ptr;
+    using T_ptr = T *;
 
     static T_ptr narrow (CORBA::AbstractBase_ptr,
-                         const char *repo_id);
+                         char const *repo_id);
 
     static T_ptr unchecked_narrow (CORBA::AbstractBase_ptr);
   };

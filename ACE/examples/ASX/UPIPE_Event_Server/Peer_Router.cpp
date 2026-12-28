@@ -8,7 +8,6 @@
 #include "Peer_Router.h"
 #include "Options.h"
 
-
 #if defined (ACE_HAS_THREADS)
 
 // Define some short-hand macros to deal with long templates
@@ -39,7 +38,9 @@ Acceptor_Factory<PH, PK>::init (int argc, ACE_TCHAR *argv[])
       }
 
   if (this->open (addr, ACE_Reactor::instance ()) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("open")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("open")), -1);
+    }
   return 0;
 }
 
@@ -79,8 +80,10 @@ Peer_Handler<ROUTER, KEY>::svc ()
       else if (n == 0) // Client has closed down the connection.
         {
           if (this->router_task_->unbind_peer (this->get_handle ()) == -1)
-            ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                               ACE_TEXT ("unbind failed")), -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                                 ACE_TEXT ("unbind failed")), -1);
+            }
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) shutting down\n")));
           return -1; // We do not need to be deregistered by reactor
           // as we were not registered at all
@@ -119,18 +122,26 @@ Peer_Handler<ROUTER, KEY>::open (void *a)
   ACE_TCHAR buf[BUFSIZ], *p = buf;
 
   if (this->router_task_->info (&p, sizeof buf) != -1)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%t) creating handler for %s, fd = %d, this = %@\n"),
-                buf, this->get_handle (), a));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%t) creating handler for %s, fd = %H, this = %@\n"),
+                  buf, this->get_handle (), a));
+    }
   else
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("info")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("info")), -1);
+    }
 
   if ( this->activate (options.t_flags ()) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("activation of thread failed")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("activation of thread failed")), -1);
+    }
   else if (this->router_task_->bind_peer (this->get_handle (), this) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("bind_peer")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("bind_peer")), -1);
+    }
   return 0;
 }
 
@@ -139,7 +150,7 @@ Peer_Handler<ROUTER, KEY>::open (void *a)
 template <class ROUTER, class KEY> int
 Peer_Handler<ROUTER, KEY>::handle_input (ACE_HANDLE h)
 {
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) input arrived on sd %d\n"), h));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) input arrived on sd %H\n"), h));
 //  ACE_Reactor::instance ()->remove_handler(h,
 //                                          ACE_Event_Handler::ALL_EVENTS_MASK
 //                                          |ACE_Event_Handler::DONT_CALL);
@@ -183,18 +194,20 @@ template <class PH, class PK> int
 Peer_Router<PH, PK>::send_peers (ACE_Message_Block *mb)
 {
   ACE_Map_Iterator<PK, PH *, ACE_RW_Mutex> map_iter = this->peer_map_;
-  int bytes      = 0;
-  int iterations = 0;
-  ACE_Message_Block *data_block = mb->cont ();
-  for (ACE_Map_Entry<PK, PH *> *ss = 0;
+  int bytes {};
+  int iterations {};
+  ACE_Message_Block * const data_block = mb->cont ();
+  for (ACE_Map_Entry<PK, PH *> *ss {};
        map_iter.next (ss) != 0;
        map_iter.advance ())
     {
       if (options.debug ())
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) sending to peer via sd %d\n"),
-                    ss->ext_id_));
+        {
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) sending to peer via sd %H\n"),
+                      ss->ext_id_));
+        }
 
-      iterations++;
+      ++iterations;
       bytes += ss->int_id_->put (data_block);
     }
 
@@ -203,9 +216,7 @@ Peer_Router<PH, PK>::send_peers (ACE_Message_Block *mb)
 }
 
 template <class PH, class PK>
-Peer_Router<PH, PK>::~Peer_Router ()
-{
-}
+Peer_Router<PH, PK>::~Peer_Router () = default;
 
 template <class PH, class PK> int
 Peer_Router<PH, PK>::fini ()
@@ -217,7 +228,7 @@ Peer_Router<PH, PK>::fini ()
 template <class PH, class PK> int
 Peer_Router<PH, PK>::control (ACE_Message_Block *mb)
 {
-  ACE_IO_Cntl_Msg *ioc = (ACE_IO_Cntl_Msg *) mb->rd_ptr ();
+  ACE_IO_Cntl_Msg * const ioc = reinterpret_cast<ACE_IO_Cntl_Msg *> (mb->rd_ptr ());
   ACE_IO_Cntl_Msg::ACE_IO_Cntl_Cmds command;
 
   switch (command = ioc->cmd ())
@@ -241,7 +252,7 @@ Peer_Router<PH, PK>::unbind_peer (PK key)
 template <class PH, class PK> int
 Peer_Router<PH, PK>::bind_peer (PK key, Peer_Handler<Peer_Router<PH, PK>, PK> *ph)
 {
-  PH *peer_handler = (PH *) ph;
+  PH *peer_handler = static_cast<PH *> (ph);
   return this->peer_map_.bind (key, peer_handler);
 }
 
@@ -252,19 +263,25 @@ Peer_Router<PH, PK>::init (int argc, ACE_TCHAR *argv[])
 
   if (this->acceptor_->init (argc, argv) == -1
       || this->peer_map_.open () == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       ACE_UPIPE_Addr addr;
       ACE_UPIPE_Acceptor &pa = this->acceptor_->acceptor ();
 
       if (pa.get_local_addr (addr) != -1)
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%t) initializing %s, file = %s, fd = %d, this = %@\n"),
-                    this->name (), addr.get_path_name (), pa.get_handle (), this));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%t) initializing %s, file = %s, fd = %H, this = %@\n"),
+                      this->name (), addr.get_path_name (), pa.get_handle (), this));
+        }
       else
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("get_local_addr")), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("get_local_addr")), -1);
+        }
     }
   return 0;
 }

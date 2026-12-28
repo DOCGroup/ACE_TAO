@@ -9,7 +9,6 @@ module Test
 
     /// Return a simple string
     oneway void exit ();
-
   };
 };
 

@@ -26,7 +26,7 @@ run_for (CORBA::ORB_ptr orb, int seconds)
 static bool
 expect_cache (CORBA::ORB_ptr orb, size_t expected)
 {
-  const size_t actual = cache_size (orb);
+  size_t const actual = cache_size (orb);
   if (actual != expected)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) cache size %B, expected %B\n"),
@@ -52,10 +52,13 @@ wait_for_idle_close (CORBA::ORB_ptr orb, int seconds)
 #include "ace/OS_NS_unistd.h"
 #include "ace/Time_Value.h"
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://server.ior");
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://server.ior")};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
@@ -65,13 +68,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
         {
         case 'k':
-          ior = get_opts.opt_arg ();
+          options.ior = get_opts.opt_arg ();
           break;
         case '?':
         default:
           ACE_ERROR_RETURN ((LM_ERROR,
                              "usage: %s -k <ior>\n",
-                             argv[0]),
+                             argv [0]),
                             -1);
         }
     }
@@ -82,20 +85,24 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
-        return 1;
+      if (parse_args (argc, argv, options) != 0)
+        {
+          return 1;
+        }
 
-      CORBA::Object_var object = orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
 
-      Transport_Idle_Timeout_Test::Test_var test =
-        Transport_Idle_Timeout_Test::Test::_narrow (object.in ());
+      Transport_Idle_Timeout_Test::Test_var const test = Transport_Idle_Timeout_Test::Test::_narrow (object.in ());
 
       if (CORBA::is_nil (test.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR, "nil Test reference\n"), 1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "nil Test reference\n"), 1);
+        }
 
       // Y=2, X=2. Reuse for five seconds, beyond the first Y+X window.
       // Process closure notifications and check before each new invocation
@@ -129,7 +136,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

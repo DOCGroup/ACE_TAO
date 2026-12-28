@@ -1,7 +1,5 @@
 /**
 
-
-
 @page OBV/Any Test README File
 
   This is a very simple test to show and verify basic OBV-and-Any
@@ -15,6 +13,5 @@ $ ./run_test.pl
 
 $ server -o ior
 $ client -k file://ior
-
 
 */

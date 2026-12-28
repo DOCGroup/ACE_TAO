@@ -4,5 +4,4 @@ ACE_INLINE
 Dispatcher::~Dispatcher()
 {
 }
-
 }

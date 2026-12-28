@@ -28,17 +28,17 @@ void Temperature_Monitor2::record_temperature (float temp)
 // Listing 2 code/ch21
 void Temperature_Monitor2::record_history (float temp)
 {
-  int now = (int)ACE_OS::time ();
+  int const now = static_cast<int> (ACE_OS::time ());
   this->shared_context_.rebind ("lastUpdate", now);
 
   Name_Binding_Ptr counter
     (this->shared_context_.fetch ("counter"));
   int counterValue = counter.get () ? counter->int_value () : 0;
 
-  char name[BUFSIZ];
+  char name[BUFSIZ] {};
   ACE_OS::sprintf (name, "history[%d]", counterValue);
 
-  char value[BUFSIZ];
+  char value[BUFSIZ] {};
   ACE_OS::sprintf (value, "%d|%.2f", now, temp);
 
   this->shared_context_.rebind (name, value);
@@ -59,9 +59,9 @@ void Temperature_Monitor2::reset_device (Name_Binding_Ptr &resetCount)
 
       if (number_of_resets > this->opt_.excessive_resets ())
         {
-          EMail notification;
+          EMail notification {};
 
-          char message[BUFSIZ];
+          char message[BUFSIZ] {};
           ACE_OS::sprintf (message,
                            "Thermometer: %s\n"
                            "Reset Count: %d\n",
@@ -77,7 +77,7 @@ void Temperature_Monitor2::reset_device (Name_Binding_Ptr &resetCount)
 
   this->thermometer_->reset ();
 
-  this->naming_context_.rebind ("lastReset", (int)ACE_OS::time ());
+  this->naming_context_.rebind ("lastReset", static_cast<int> (ACE_OS::time ()));
   this->naming_context_.rebind ("resetCount", number_of_resets);
 }
 
@@ -87,10 +87,10 @@ void Temperature_Monitor2::record_failure ()
   Name_Binding_Ptr lastReset (this->naming_context_.fetch ("lastReset"));
   Name_Binding_Ptr resetCount (this->naming_context_.fetch ("resetCount"));
 
-  int now = (int) ACE_OS::time ();
+  int const now = static_cast<int> (ACE_OS::time ());
 
   int lastFailureTime;
-  int lastResetTime = 0;
+  int lastResetTime {};
 
   if (lastFailure.get ())
     {
@@ -123,7 +123,7 @@ void Temperature_Monitor2::monitor ()
 
   for (;;)
     {
-      float temp = this->thermometer_->temperature ();
+      float const temp = this->thermometer_->temperature ();
 
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("Read temperature %.2f\n"), temp));
 

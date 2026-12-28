@@ -26,13 +26,17 @@ TAO_Notify_Object::TAO_Notify_Object ()
 , shutdown_ (false)
 {
   if (TAO_debug_level > 2 )
+  {
     ORBSVCS_DEBUG ((LM_DEBUG,"object:%x  created\n", this ));
+  }
 }
 
 TAO_Notify_Object::~TAO_Notify_Object ()
 {
   if (TAO_debug_level > 2 )
+  {
     ORBSVCS_DEBUG ((LM_DEBUG,"object:%x  destroyed\n", this ));
+  }
 
   this->destroy_proxy_poa ();
   this->destroy_object_poa ();
@@ -42,7 +46,7 @@ TAO_Notify_Object::~TAO_Notify_Object ()
 void
 TAO_Notify_Object::initialize (TAO_Notify_Object* parent)
 {
-  ACE_ASSERT (parent != 0 && this->event_manager_.get() == 0);
+  ACE_ASSERT (parent != nullptr && this->event_manager_.get() == nullptr);
 
   // Do not use sets to avoid asserts.
   // Object must be able to inherit NULL references
@@ -60,7 +64,7 @@ TAO_Notify_Object::initialize (TAO_Notify_Object* parent)
 void
 TAO_Notify_Object::set_event_manager( TAO_Notify_Event_Manager* event_manager )
 {
-  ACE_ASSERT( event_manager != 0 );
+  ACE_ASSERT( event_manager != nullptr );
   this->event_manager_.reset( event_manager );
 }
 
@@ -80,7 +84,6 @@ TAO_Notify_Object::activate (
   return this->poa_->activate_with_id (servant, this->id_);
 }
 
-
 void
 TAO_Notify_Object::deactivate ()
 {
@@ -88,7 +91,7 @@ TAO_Notify_Object::deactivate ()
   {
     this->poa_->deactivate (this->id_);
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     // Do not propagate any exceptions
     if (TAO_debug_level > 2)
@@ -108,7 +111,7 @@ TAO_Notify_Object::shutdown ()
     if (this->shutdown_ == 1)
       return 1; // Another thread has already run shutdown.
 
-    this->shutdown_ = 1;
+    this->shutdown_ = true;
   }
 
   this->deactivate ();
@@ -142,25 +145,33 @@ TAO_Notify_Object::shutdown_worker_task ()
 void
 TAO_Notify_Object::destroy_proxy_poa ()
 {
-  if (this->proxy_poa_ != 0)
+  if (this->proxy_poa_ != nullptr)
   {
     try
     {
-      if ( this->proxy_poa_ == this->object_poa_ ) this->object_poa_ = 0;
-      if ( this->proxy_poa_ == this->poa_ ) this->poa_ = 0;
+      if ( this->proxy_poa_ == this->object_poa_ )
+      {
+        this->object_poa_ = nullptr;
+      }
+      if ( this->proxy_poa_ == this->poa_ )
+      {
+        this->poa_ = nullptr;
+      }
 
       if ( this->own_proxy_poa_ == true )
       {
         this->own_proxy_poa_ = false;
-        std::unique_ptr< TAO_Notify_POA_Helper > app( proxy_poa_ );
+        std::unique_ptr<TAO_Notify_POA_Helper> app( proxy_poa_ );
         this->proxy_poa_->destroy ();
       }
-      this->proxy_poa_ = 0;
+      this->proxy_poa_ = nullptr;
     }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const& ex)
     {
       if (TAO_debug_level > 2)
+      {
         ex._tao_print_exception ("Proxy shutdown error (%P|%t)\n");
+      }
     }
   }
 }
@@ -168,12 +179,18 @@ TAO_Notify_Object::destroy_proxy_poa ()
 void
 TAO_Notify_Object::destroy_object_poa ()
 {
-  if (this->object_poa_ != 0)
+  if (this->object_poa_ != nullptr)
   {
     try
     {
-      if (this->object_poa_ == this->proxy_poa_) this->proxy_poa_ = 0;
-      if (this->object_poa_ == this->poa_) this->poa_ = 0;
+      if (this->object_poa_ == this->proxy_poa_)
+      {
+        this->proxy_poa_ = nullptr;
+      }
+      if (this->object_poa_ == this->poa_)
+      {
+        this->poa_ = nullptr;
+      }
 
       if (this->own_object_poa_ == true)
       {
@@ -181,12 +198,14 @@ TAO_Notify_Object::destroy_object_poa ()
         std::unique_ptr<TAO_Notify_POA_Helper> aop (object_poa_);
         this->object_poa_->destroy ();
       }
-      this->object_poa_ = 0;
+      this->object_poa_ = nullptr;
     }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const& ex)
     {
       if (TAO_debug_level > 2)
+      {
         ex._tao_print_exception ("Proxy shutdown error (%P|%t)\n");
+      }
     }
   }
 }
@@ -194,13 +213,13 @@ TAO_Notify_Object::destroy_object_poa ()
 /// Shutdown the current poa.
 void TAO_Notify_Object::destroy_poa ()
 {
-  this->poa_ = 0;
+  this->poa_ = nullptr;
 }
 
 void
 TAO_Notify_Object::set_worker_task (TAO_Notify_Worker_Task* worker_task)
 {
-  ACE_ASSERT( worker_task != 0 );
+  ACE_ASSERT( worker_task != nullptr );
 
   // shutdown the current worker.
   this->shutdown_worker_task ();
@@ -239,14 +258,16 @@ TAO_Notify_Object::set_poa (TAO_Notify_POA_Helper* poa)
 }
 
 void
-TAO_Notify_Object::set_qos (const CosNotification::QoSProperties & qos)
+TAO_Notify_Object::set_qos (CosNotification::QoSProperties const & qos)
 {
   CosNotification::PropertyErrorSeq err_seq;
 
   TAO_Notify_QoSProperties new_qos_properties;
 
   if (new_qos_properties.init (qos, err_seq) == -1)
+  {
     throw CORBA::INTERNAL ();
+  }
 
   // Apply the appropriate concurrency QoS
   if (new_qos_properties.thread_pool ().is_valid ())
@@ -262,8 +283,10 @@ TAO_Notify_Object::set_qos (const CosNotification::QoSProperties & qos)
       }
   }
   else if (new_qos_properties.thread_pool_lane ().is_valid ())
-    TAO_Notify_PROPERTIES::instance()->builder()->
-    apply_lane_concurrency (*this, new_qos_properties.thread_pool_lane ().value ());
+    {
+      TAO_Notify_PROPERTIES::instance()->builder()->
+      apply_lane_concurrency (*this, new_qos_properties.thread_pool_lane ().value ());
+    }
 
   // Update the Thread Task's QoS properties..
   this->worker_task_->update_qos_properties (new_qos_properties);
@@ -273,10 +296,14 @@ TAO_Notify_Object::set_qos (const CosNotification::QoSProperties & qos)
 
   // Init the the overall QoS on this object.
   if (new_qos_properties.copy (this->qos_properties_) == -1)
+  {
     throw CORBA::INTERNAL ();
+  }
 
   if (err_seq.length () > 0) // Unsupported Property
-    throw CosNotification::UnsupportedQoS (err_seq);
+    {
+      throw CosNotification::UnsupportedQoS (err_seq);
+    }
 }
 
 CosNotification::QoSProperties*
@@ -294,18 +321,15 @@ TAO_Notify_Object::get_qos ()
 }
 
 bool
-TAO_Notify_Object::find_qos_property_value (
-  const char * name,
-  CosNotification::PropertyValue & value) const
+TAO_Notify_Object::find_qos_property_value (char const *name, CosNotification::PropertyValue & value) const
 {
   // qos_properties_ is essentially a map and the find() method returns
   // zero on success.  We must convert this to a boolean value.
   return (this->qos_properties_.find (name, value) == 0);
 }
 
-
 void
-TAO_Notify_Object::qos_changed (const TAO_Notify_QoSProperties& /*qos_properties*/)
+TAO_Notify_Object::qos_changed (TAO_Notify_QoSProperties const& /*qos_properties*/)
 {
   // NOP.
 }
@@ -313,14 +337,14 @@ TAO_Notify_Object::qos_changed (const TAO_Notify_QoSProperties& /*qos_properties
 TAO_Notify_Timer*
 TAO_Notify_Object::timer ()
 {
-  ACE_ASSERT (worker_task_.get() != 0);
+  ACE_ASSERT (worker_task_.get() != nullptr);
   return this->worker_task_->timer ();
 }
 
 namespace
 {
   template<class T>
-  void add_qos_attr(TAO_Notify::NVPList& attrs, const T& prop)
+  void add_qos_attr(TAO_Notify::NVPList& attrs, T const& prop)
   {
     if (prop.is_valid())
     {
@@ -342,7 +366,7 @@ TAO_Notify_Object::save_attrs (TAO_Notify::NVPList& attrs)
 }
 
 void
-TAO_Notify_Object::load_attrs(const TAO_Notify::NVPList& attrs)
+TAO_Notify_Object::load_attrs(TAO_Notify::NVPList const& attrs)
 {
   attrs.load (this->qos_properties_.event_reliability ());
   attrs.load (this->qos_properties_.connection_reliability ());

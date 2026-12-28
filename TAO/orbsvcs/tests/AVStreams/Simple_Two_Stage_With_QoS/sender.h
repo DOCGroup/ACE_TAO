@@ -1,15 +1,11 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    sender.h
+ *  @file sender.h
  *
- *  This application reads data from a file and sends it to s
+ *  @brief This application reads data from a file and sends it to a
  *  receiver through an RSVP enabled stream.
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "orbsvcs/Naming/Naming_Client.h"
@@ -28,39 +24,31 @@ public:
   /// Create the application callback and return its handle to
   /// AVStreams for further application callbacks.
   int get_callback (const char *flowname,
-                    TAO_AV_Callback *&callback);
+                    TAO_AV_Callback *&callback) override;
 
   /// Set protocol object corresponding to the transport protocol
   /// chosen.
-  int set_protocol_object (const char *flowname,
-                           TAO_AV_Protocol_Object *object);
-
+  int set_protocol_object (char const *flowname,
+                           TAO_AV_Protocol_Object *object) override;
   CORBA::Boolean modify_QoS (AVStreams::streamQoS &new_qos,
-                             const AVStreams::flowSpec &/* the_flows */);
+                             AVStreams::flowSpec const &/* the_flows */) override;
 protected:
   /// Application callback.
   TAO_AV_Callback callback_;
 };
 
-typedef TAO_AV_Endpoint_Reactive_Strategy_A
-          <Sender_StreamEndPoint,
-           TAO_VDev,
-           AV_Null_MediaCtrl>
-        SENDER_ENDPOINT_STRATEGY;
+using SENDER_ENDPOINT_STRATEGY = TAO_AV_Endpoint_Reactive_Strategy_A<
+  Sender_StreamEndPoint, TAO_VDev, AV_Null_MediaCtrl>;
 
-/**
- * @class Sender
- *
- * @brief Sender Application.
- *
- * Class is responsible for streaming (and pacing) data to a
- * receiver.
- */
+/// Configures and runs the AVStreams sender.
 class Sender
 {
 public:
-  /// Constructor
   Sender ();
+  Sender (Sender const &) = delete;
+  Sender &operator= (Sender const &) = delete;
+  Sender (Sender &&) = delete;
+  Sender &operator= (Sender &&) = delete;
 
   /// Method to initialize the various data components.
   int init (int argc,
@@ -92,7 +80,7 @@ private:
   TAO_MMDevice *sender_mmdevice_;
 
   /// Stream controller
-  TAO_StreamCtrl *streamctrl_;
+  TAO_StreamCtrl *streamctrl_ {};
 
   /// Number of frames sent.
   int frame_count_;
@@ -116,7 +104,7 @@ private:
   ACE_Message_Block mb_;
 
   /// Protocol object corresponding to the transport protocol selected.
-  TAO_AV_Protocol_Object *protocol_object_;
+  TAO_AV_Protocol_Object *protocol_object_ {};
 
   /// Destination Address.
   ACE_TCHAR *address_;

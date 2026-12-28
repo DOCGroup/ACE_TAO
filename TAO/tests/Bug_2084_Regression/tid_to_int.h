@@ -1,9 +1,7 @@
-// -*- C++ -*-
-
 /**
  * @file tid_to_int.h
  *
- * Convert an ACE_thread_t to an integer in a way that doesn't rely
+ * @brief Convert an ACE_thread_t to an integer in a way that doesn't rely
  * heavily on platform-specific configuration.
  *
  * @author Ossama Othman
@@ -17,7 +15,7 @@ namespace
     thread_id_type operator() (ace_thread_id_type tid)
     {
       // We assume sizeof(thread_id_type) >= sizeof(ace_thread_id_type).
-      return (thread_id_type) (tid);
+      return static_cast<thread_id_type> (tid);
     }
   };
 
@@ -31,7 +29,7 @@ namespace
       intptr_t const tmp = reinterpret_cast<intptr_t> (tid);
 
       // We assume sizeof(thread_id_type) >= sizeof(ace_thread_id_type).
-      return (thread_id_type) tmp;
+      return static_cast<thread_id_type> (tmp);
     }
   };
 

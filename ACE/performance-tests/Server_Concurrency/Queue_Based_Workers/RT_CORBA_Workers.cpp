@@ -19,7 +19,7 @@ static size_t number_of_workers = 2;
 static size_t message_size = 100;
 
 // Number of threads that are ready to go
-static size_t ready_threads = 0;
+static size_t ready_threads {};
 
 // Number of input and output threads
 static size_t io_threads = 2; // 1 for output and 1 for input
@@ -31,16 +31,13 @@ static ACE_High_Res_Timer test_timer;
 static DEBUGGING_RANGE debug = DEBUG_NONE;
 
 // Data block used by the message blocks
-ACE_Data_Block *data_block = 0;
+ACE_Data_Block *data_block {};
 
-/*******************************************************************/
-// Constructor for Synchronisers
 Synchronisers::Synchronisers ()
   : mutex_ (),
     event_ ()
 {
 }
-
 
 int
 Synchronisers::start_synchronization ()
@@ -122,7 +119,6 @@ Synchronisers::end_synchronization ()
         return 0;
       }
 
-
     // If we are not the last thread, let go off the lock
   }
 
@@ -138,11 +134,9 @@ Synchronisers::end_synchronization ()
   return 0;
 }
 
-/*******************************************************************/
-
 Worker_Task::Worker_Task (Message_Queue *mq,
                           Synchronisers &synch)
-  : ACE_Task<ACE_MT_SYNCH> (0, mq),
+  : ACE_Task<ACE_MT_SYNCH> (nullptr, mq),
   synch_ (synch),
   messages_processed_ (0)
 {
@@ -156,7 +150,7 @@ Worker_Task::svc ()
 
   for (;;)
     {
-      ACE_Message_Block *mb = 0;
+      ACE_Message_Block *mb {};
       int result = this->getq (mb);
       if (result == -1)
         {
@@ -167,8 +161,7 @@ Worker_Task::svc ()
         }
 
       // Get the flag in the message blok
-      ACE_Message_Block::Message_Flags flag =
-        mb->self_flags ();
+      ACE_Message_Block::Message_Flags const flag = mb->self_flags ();
 
       // The stop flag
       int stop_flag = 0;
@@ -207,12 +200,12 @@ Worker_Task::svc ()
         {
           // Eat a little CPU
           /* takes about 40.2 usecs on a 167 MHz Ultra2 */
-          u_long n = 11UL;
+          u_long const n = 11UL;
           ACE::is_prime (n, 2, n / 2);
         }
 
       // Make a message block for writing onto output queue
-      ACE_Message_Block *message_block = 0;
+      ACE_Message_Block *message_block {};
       ACE_NEW_RETURN (message_block,
                       ACE_Message_Block (data_block),
                       -1);
@@ -251,11 +244,9 @@ Worker_Task::processed ()
   return this->messages_processed_;
 }
 
-/*******************************************************************/
-
 Input_Task::Input_Task (Message_Queue *mq,
                         Synchronisers &synch)
-  : ACE_Task<ACE_MT_SYNCH> (0, mq),
+  : ACE_Task<ACE_MT_SYNCH> (nullptr, mq),
     synch_ (synch)
 {
 }
@@ -266,19 +257,18 @@ Input_Task::svc ()
   // Synchronise threads
   (void) this->synch_.start_synchronization ();
 
-
-  size_t i = 0;
+  size_t i {};
   for (i = 0;
        i < (number_of_messages - number_of_workers);
        ++i)
     {
       // Make a message block
-      ACE_Message_Block *message_block = 0;
+      ACE_Message_Block *message_block {};
       ACE_NEW_RETURN (message_block,
                       ACE_Message_Block (data_block),
                       -1);
 
-      int result = this->putq (message_block);
+      int const result = this->putq (message_block);
 
       if (result == -1)
         {
@@ -302,14 +292,13 @@ Input_Task::svc ()
                   "(%t) Sending close messages\n"));
     }
 
-
   // Stop messages
   for (i = 0;
        i < number_of_workers;
        ++i)
     {
       // Make a message block
-      ACE_Message_Block *message_block = 0;
+      ACE_Message_Block *message_block {};
       ACE_NEW_RETURN (message_block,
                       ACE_Message_Block (data_block),
                       -1);
@@ -317,7 +306,7 @@ Input_Task::svc ()
       // Set the stop flag in the message block and not in the datablock
       message_block->set_self_flags (Synchronisers::MB_STOP_FLAG);
 
-      int result = this->putq (message_block);
+      int const result = this->putq (message_block);
 
       if (result == -1)
         {
@@ -328,16 +317,13 @@ Input_Task::svc ()
         }
     }
 
-
   (void) this->synch_.end_synchronization ();
   return 0;
 }
 
-/*******************************************************************/
-
 Output_Task::Output_Task (Message_Queue *mq,
                           Synchronisers &synch)
-  : ACE_Task<ACE_MT_SYNCH> (0, mq),
+  : ACE_Task<ACE_MT_SYNCH> (nullptr, mq),
     synch_ (synch)
 {
 }
@@ -348,14 +334,13 @@ Output_Task::svc ()
   // Synchronise threads
   (void) this->synch_.start_synchronization ();
 
-
   for (size_t i = 0;
        i < number_of_messages;
        ++i)
     {
       // Get the message block from queue
-      ACE_Message_Block *mb = 0;
-      int result = this->getq (mb);
+      ACE_Message_Block *mb {};
+      int const result = this->getq (mb);
 
       // delete the message block
       mb->release ();
@@ -392,13 +377,11 @@ Output_Task::put (ACE_Message_Block *mb, ACE_Time_Value *)
   return this->putq (mb);
 }
 
-/*******************************************************************/
-
 static int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("m:s:t:d:"));
-  int c;
+  int c {};
 
   while ((c = get_opt ()) != -1)
     {
@@ -433,8 +416,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
-/*******************************************************************/
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
@@ -453,15 +434,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Create the datablocks. IF we use the default Message Blocks Ctor,
   // it is going to do an extra allocation for the data block
   ACE_NEW_RETURN (data_block,
-                  ACE_Locked_Data_Block<ACE_Lock_Adapter<ACE_SYNCH_MUTEX> >,
+                  ACE_Locked_Data_Block<ACE_Lock_Adapter<ACE_SYNCH_MUTEX>>,
                   -1);
 
   // Increment the reference count so that we can share the
   // datablock. This is donw twice the number of messages for the
   // input and output queues.
-  size_t i = 0;
+  size_t i {};
 
-  for (i = 0; i < 2*number_of_messages; ++i)
+  for (i = 0; i < 2 * number_of_messages; ++i)
     {
       data_block->duplicate ();
     }
@@ -470,7 +451,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Synchronisers synch;
 
   // Workers.
-  Worker_Task **workers = 0;
+  // Keep the task array manual: workers are activated into a fixed-size
+  // synchronization barrier and can still reference their task on failures.
+  Worker_Task **workers {};
   ACE_NEW_RETURN (workers,
                   Worker_Task *[number_of_workers],
                   -1);
@@ -484,7 +467,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                            synch);
   int priority =
     ACE_Sched_Params::priority_max (ACE_SCHED_FIFO);
-
 
   long flags = THR_SCHED_FIFO | THR_SCOPE_PROCESS;
 
@@ -518,7 +500,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
     }
 
-
   // Activate the input and output threads
   result = input_task.activate (flags,
                                 1,
@@ -526,8 +507,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                 priority);
 
   if (result != 0)
+  {
     return result;
-
+  }
 
   // Activate the workers.
   result = output_task.activate (flags,
@@ -536,20 +518,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                  priority);
 
   if (result != 0)
+  {
     return result;
-
+  }
 
   // Wait for all threads to terminate.
   result = ACE_Thread_Manager::instance ()->wait ();
 
 
-  ACE_hrtime_t elapsed_time = 0;
+  ACE_hrtime_t elapsed_time {};
 
   test_timer.elapsed_time (elapsed_time);
 
 # if !defined (ACE_WIN32)
-  double elapsed_time_per_invocation =
-    (double) elapsed_time / number_of_messages;
+  double const elapsed_time_per_invocation = static_cast<double> (elapsed_time) / number_of_messages;
 
   ACE_DEBUG ((LM_DEBUG,
      "(%P|%t) Throughput is [%f]\n",
@@ -582,6 +564,5 @@ ACE_TMAIN(int, ACE_TCHAR *[])
 
   return 0;
 }
-
 
 #endif /*ACE_HAS_THREADS*/

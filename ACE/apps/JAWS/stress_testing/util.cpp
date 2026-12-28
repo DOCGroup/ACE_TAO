@@ -5,7 +5,9 @@ URL::URL(char *input_buf) {
 
   ACE_OS::strcpy(buffer,input_buf);
   if(buffer == 0)
-    return;
+    {
+      return;
+    }
 
   char *temp;
   char *lasts;
@@ -40,9 +42,6 @@ char *URL::get_hostname() {
 char *URL::get_filename() {
   return filename_;
 }
-
-
-
 
 void cleanup() {
   ACE_OS::unlink(TEMPORARY_FILE_NAME);

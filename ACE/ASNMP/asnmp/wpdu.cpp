@@ -1,20 +1,18 @@
-
-//=============================================================================
 /**
- *  @file    wpdu.cpp
+ *  @file wpdu.cpp
  *
- *  Adapter class. Converts between raw wire format and Pdu objects
+ *  @brief Adapter class. Converts between raw wire format and Pdu objects
  *  that can be stuffed out a I/O port or reconstructed
  *
  *  @author Michael R. MacFaden rework the class api and impl using ACEPeter E Mellquist  implementation/code from snmp++ snmpmsg class
  */
-//=============================================================================
-
 
 #include "asnmp/wpdu.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
 #define DEFINE_TRAP_CONSTANTS_
 #include "asnmp/enttraps.h"
@@ -35,7 +33,7 @@ void reset_iov(iovec& iov)
   iov.iov_len = 0;
 }
 
-wpdu::wpdu(const Pdu& pdu, const UdpTarget& target):
+wpdu::wpdu(Pdu const& pdu, UdpTarget const& target):
    valid_flag_(SNMP_CLASS_INVALID ), comm_len(MAX_COMM_STR_LEN)
 {
    reset_iov(iovec_);
@@ -46,7 +44,7 @@ wpdu::wpdu(const Pdu& pdu, const UdpTarget& target):
    community_name[0] = 0;
 
    snmp_pdu *raw_pdu;   // create a raw pdu
-   raw_pdu = cmu_snmp::pdu_create( (int) pdu.get_type());
+   raw_pdu = cmu_snmp::pdu_create( static_cast<int> (pdu.get_type()));
    if (!raw_pdu) {
      valid_flag_ = SNMP_CLASS_RESOURCE_UNAVAIL;
      return;
@@ -94,7 +92,7 @@ wpdu::wpdu(const Pdu& pdu, const UdpTarget& target):
    // dereferencing.
    int out_length = iovec_.iov_len;
    status = cmu_snmp::build( raw_pdu,
-                            (unsigned char *)iovec_.iov_base,
+                            reinterpret_cast<unsigned char *> (iovec_.iov_base),
                             &out_length,
                             target.get_version(),
                             comm_str.data(),
@@ -111,7 +109,7 @@ wpdu::wpdu(const Pdu& pdu, const UdpTarget& target):
    valid_flag_ = SNMP_CLASS_SUCCESS;
 }
 
-int wpdu::set_trap_info(snmp_pdu *raw_pdu, const Pdu& pdu) const
+int wpdu::set_trap_info (snmp_pdu *raw_pdu, Pdu const &pdu) const
 {
   Oid enterprise;
   Oid trapid; // validate caller has set this correctly
@@ -125,7 +123,9 @@ int wpdu::set_trap_info(snmp_pdu *raw_pdu, const Pdu& pdu) const
 
   // TODO: object should emit numeric instead of this kind of mess...
   if ( trapid == coldStart)
-    raw_pdu->trap_type = V1_COLD_START;  // cold start
+    {
+      raw_pdu->trap_type = V1_COLD_START;  // cold start
+    }
   else if ( trapid == warmStart)
     raw_pdu->trap_type = V1_WARM_START;  // warm start
   else if( trapid == linkDown)
@@ -144,12 +144,16 @@ int wpdu::set_trap_info(snmp_pdu *raw_pdu, const Pdu& pdu) const
    raw_pdu->specific_type = (int) trapid[(int) (trapid.length() - 1)];
    trapid.trim(1);
    if ( trapid[(int)(trapid.length() - 1)] == 0 )
+   {
      trapid.trim(1);
+   }
    enterprise = trapid;
   }
 
   if ( raw_pdu->trap_type != V1_ENT_SPECIFIC)
+  {
     pdu.get_notify_enterprise( enterprise);
+  }
   if ( enterprise.length() > 0) {
     // note!!  To the contrary, enterprise OID val is
     // copied here and raw_pdu->enterprise is freed in free_pdu
@@ -164,8 +168,7 @@ int wpdu::set_trap_info(snmp_pdu *raw_pdu, const Pdu& pdu) const
     raw_pdu->enterprise_length = (int) rawOid->len;
     ACE_NEW_RETURN(raw_pdu->enterprise,
                    oid[raw_pdu->enterprise_length],-1);
-    ACE_OS::memcpy((char *)raw_pdu->enterprise,(char *)rawOid->ptr,
-                   raw_pdu->enterprise_length * sizeof(oid));
+    std::memcpy (raw_pdu->enterprise, rawOid->ptr, raw_pdu->enterprise_length * sizeof (oid));
   }
 
   TimeTicks timestamp;
@@ -175,19 +178,17 @@ int wpdu::set_trap_info(snmp_pdu *raw_pdu, const Pdu& pdu) const
   // HDN - set agent addr using the local hostname if possible
   char localHostName[MAXHOSTNAMELEN];
   Snmp::get_host_name(localHostName, MAXHOSTNAMELEN);
-  if (ACE_OS::strlen(localHostName) > 0) {
-    GenAddress addr(localHostName);
+  if (std::strlen (localHostName) > 0) {
+    GenAddress const addr(localHostName);
     OctetStr octet;
     addr.to_octet(octet);
-    ACE_OS::memcpy(&(raw_pdu->agent_addr.sin_addr),
-                   octet.data(),
-                   octet.length());
+    std::memcpy(&(raw_pdu->agent_addr.sin_addr), octet.data(), octet.length());
   }
 
   return 0;
 }
 
-wpdu::wpdu(const iovec& iov): valid_flag_(0),comm_len(MAX_COMM_STR_LEN)
+wpdu::wpdu(iovec const& iov): valid_flag_(0),comm_len(MAX_COMM_STR_LEN)
 {
   community_name[0] = 0;
    reset_iov(iovec_);
@@ -209,12 +210,12 @@ wpdu::wpdu(): valid_flag_(0), comm_len(MAX_COMM_STR_LEN)
    version_ = version1;         // TODO: figure where this should come from
 }
 
-int wpdu::valid() const
+int wpdu::valid () const
 {
   return (valid_flag_ == SNMP_CLASS_SUCCESS);
 }
 
-int wpdu::load_vbs(snmp_pdu *raw_pdu, const Pdu& pdu)
+int wpdu::load_vbs (snmp_pdu *raw_pdu, Pdu const &pdu)
 {
   int status = 0;
 
@@ -228,14 +229,16 @@ int wpdu::load_vbs(snmp_pdu *raw_pdu, const Pdu& pdu)
 
    vb_count = pdu.get_vb_count();
 
-   for (int z = 0; z < vb_count; z++) {
+   for (int z = 0; z < vb_count; ++z) {
       pdu.get_vb( tempvb, z);
       tempvb.get_oid( tempoid);
       smioid = tempoid.oidval();
       // what are we trying to convert here (vb oid part or value part)
       status = convert_vb_to_smival( tempvb, &smival );
       if ( status != SNMP_CLASS_SUCCESS)
-         return status;
+      {
+        return status;
+      }
 
       // add the var to the raw pdu
       cmu_snmp::add_var(raw_pdu, smioid->ptr, (int) smioid->len, &smival);
@@ -247,16 +250,18 @@ int wpdu::load_vbs(snmp_pdu *raw_pdu, const Pdu& pdu)
 
 // supports overlapped copies
 // static
-void wpdu::copy_iovec(iovec& dest, const iovec& src)
+void wpdu::copy_iovec (iovec &dest, iovec const &src)
 {
-  if (&dest == &src)
+  if (std::addressof (dest) == std::addressof (src))
+  {
     return;
+  }
 
-   ACE_OS::memmove( dest.iov_base, src.iov_base, src.iov_len);
+   std::memmove (dest.iov_base, src.iov_base, src.iov_len);
    dest.iov_len = src.iov_len;
 }
 
-int wpdu::convert_vb_to_smival( Vb &tempvb, SmiVALUE *smival )
+int wpdu::convert_vb_to_smival (Vb &tempvb, SmiVALUE *smival)
 {
   smival->syntax = tempvb.get_syntax();
 
@@ -304,8 +309,7 @@ int wpdu::convert_vb_to_smival( Vb &tempvb, SmiVALUE *smival )
       smival->value.oid.len = tmpoid.length();
       ACE_NEW_RETURN(smival->value.oid.ptr,
                 SmiUINT32 [smival->value.oid.len], 1);
-      ACE_OS::memcpy(smival->value.oid.ptr, smi->ptr,
-                     smival->value.oid.len *sizeof(SmiUINT32));
+      std::memcpy (smival->value.oid.ptr, smi->ptr, smival->value.oid.len * sizeof (SmiUINT32));
     }
     break;
 
@@ -315,14 +319,16 @@ int wpdu::convert_vb_to_smival( Vb &tempvb, SmiVALUE *smival )
     {
       OctetStr os;
       tempvb.get_value(os);
-      smival->value.string.ptr = 0;
+      smival->value.string.ptr = nullptr;
       smival->value.string.len = os.length();
       if ( smival->value.string.len > 0 ) {
         ACE_NEW_RETURN(smival->value.string.ptr,
                 SmiBYTE [smival->value.string.len], 1);
         if ( smival->value.string.ptr )  {
-          for (int i=0; i<(int) smival->value.string.len ; i++)
-            smival->value.string.ptr[i] = os[i];
+          for (int i=0; i<(int) smival->value.string.len ; ++i)
+            {
+              smival->value.string.ptr[i] = os[i];
+            }
         }
         else   {
           smival->syntax = sNMP_SYNTAX_NULL;  // invalidate the smival
@@ -341,7 +347,7 @@ int wpdu::convert_vb_to_smival( Vb &tempvb, SmiVALUE *smival )
 }
 
 // free a SMI value
-void wpdu::free_smival_descriptor( SmiVALUE *smival )
+void wpdu::free_smival_descriptor (SmiVALUE *smival)
 {
   switch ( smival->syntax ) {
   case sNMP_SYNTAX_OCTETS:
@@ -364,16 +370,18 @@ wpdu::~wpdu()
   delete [] (char*) iovec_.iov_base;
 }
 
-const iovec& wpdu::get_buffer() const
+iovec const &wpdu::get_buffer () const
 {
   return iovec_;
 }
 
 // return a pdu from a buffer
-int wpdu::get_pdu(Pdu& pdu, snmp_version& version)
+int wpdu::get_pdu (Pdu &pdu, snmp_version &version)
 {
   if (iovec_.iov_len == 0)
-    return -1; // NO DATA
+    {
+      return -1; // NO DATA
+    }
 
   snmp_pdu *raw_pdu = cmu_snmp::pdu_create(0);
   if (!raw_pdu) {
@@ -382,11 +390,13 @@ int wpdu::get_pdu(Pdu& pdu, snmp_version& version)
 
   // max value a client can send us - TODO: replace this with an
   // api to get actual string length
-  int status = cmu_snmp::parse( raw_pdu, (unsigned char *)iovec_.iov_base,
-                     community_name, comm_len,
-                     version, iovec_.iov_len);
+  int const status = cmu_snmp::parse( raw_pdu, (unsigned char *)iovec_.iov_base,
+                                      community_name, comm_len,
+                                      version, iovec_.iov_len);
   if (status != 0)
+  {
     return SNMP_CLASS_INTERNAL_ERROR;
+  }
 
   community_name[comm_len] = 0; // set null based on returned length
   set_request_id( &pdu, raw_pdu->reqid);
@@ -403,7 +413,7 @@ int wpdu::get_pdu(Pdu& pdu, snmp_version& version)
   return 0;
 }
 
-int wpdu::restore_vbs(Pdu& pdu, const snmp_pdu *raw_pdu) const
+int wpdu::restore_vbs (Pdu &pdu, snmp_pdu const *raw_pdu) const
 {
    Vb tempvb;
    Oid tempoid;
@@ -421,8 +431,7 @@ int wpdu::restore_vbs(Pdu& pdu, const snmp_pdu *raw_pdu) const
     case sNMP_SYNTAX_OCTETS:
      case sNMP_SYNTAX_OPAQUE:
     {
-       OctetStr octets( (char *) vp->val.string,
-                         (long) vp->val_len);
+       OctetStr const octets( (char *) vp->val.string, (long) vp->val_len);
        tempvb.set_value( octets);
     }
     break;
@@ -430,8 +439,7 @@ int wpdu::restore_vbs(Pdu& pdu, const snmp_pdu *raw_pdu) const
     // object id
     case sNMP_SYNTAX_OID:
     {
-         Oid oid( (unsigned long*) vp->val.objid,
-              (int) vp->val_len);
+         Oid const oid( (unsigned long*) vp->val.objid, (int) vp->val_len);
       tempvb.set_value( oid);
     }
      break;
@@ -439,7 +447,7 @@ int wpdu::restore_vbs(Pdu& pdu, const snmp_pdu *raw_pdu) const
     // timeticks
     case sNMP_SYNTAX_TIMETICKS:
     {
-       TimeTicks timeticks( (unsigned long) *(vp->val.integer));
+       TimeTicks const timeticks( (unsigned long) *(vp->val.integer));
        tempvb.set_value( timeticks);
     }
     break;
@@ -447,7 +455,7 @@ int wpdu::restore_vbs(Pdu& pdu, const snmp_pdu *raw_pdu) const
     // Gauge32
     case sNMP_SYNTAX_GAUGE32:
     {
-       Gauge32 gauge32( (unsigned long) *(vp->val.integer));
+       Gauge32 const gauge32( (unsigned long) *(vp->val.integer));
        tempvb.set_value( gauge32);
     }
     break;
@@ -455,7 +463,7 @@ int wpdu::restore_vbs(Pdu& pdu, const snmp_pdu *raw_pdu) const
     // 32 bit counter
     case sNMP_SYNTAX_CNTR32:
     {
-        Counter32 counter32( (unsigned long) *(vp->val.integer));
+        Counter32 const counter32( (unsigned long) *(vp->val.integer));
        tempvb.set_value( counter32);
       }
     break;
@@ -469,7 +477,7 @@ int wpdu::restore_vbs(Pdu& pdu, const snmp_pdu *raw_pdu) const
                         vp->val.string[1],
                         vp->val.string[2],
                         vp->val.string[3]);
-       IpAddress ipaddress( buffer);
+       IpAddress const ipaddress( buffer);
        tempvb.set_value( ipaddress);
     }
     break;
@@ -477,7 +485,7 @@ int wpdu::restore_vbs(Pdu& pdu, const snmp_pdu *raw_pdu) const
     // 32 bit integer
     case sNMP_SYNTAX_INT:
     {
-       SnmpInt32 int32( (long) *(vp->val.integer));
+       SnmpInt32 const int32( (long) *(vp->val.integer));
       tempvb.set_value( int32);
     }
     break;
@@ -485,7 +493,7 @@ int wpdu::restore_vbs(Pdu& pdu, const snmp_pdu *raw_pdu) const
     // 32 bit unsigned integer
     case sNMP_SYNTAX_UINT32:
     {
-      SnmpUInt32 uint32( (unsigned long) *(vp->val.integer));
+      SnmpUInt32 const uint32( (unsigned long) *(vp->val.integer));
       tempvb.set_value( uint32);
     }
      break;
@@ -516,7 +524,7 @@ int wpdu::restore_vbs(Pdu& pdu, const snmp_pdu *raw_pdu) const
   return 0;
 }
 
-const unsigned char *wpdu::get_community() const
+unsigned char const *wpdu::get_community () const
 {
   return community_name;
 }

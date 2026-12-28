@@ -23,10 +23,10 @@
 #include <iostream>
 #include <fstream>
 
-const RtecEventComm::EventSourceID MY_SOURCE_ID  = ACE_ES_EVENT_SOURCE_ANY + 1;
-const RtecEventComm::EventType     MY_EVENT_TYPE = ACE_ES_EVENT_UNDEFINED + 1;
+constexpr RtecEventComm::EventSourceID MY_SOURCE_ID = ACE_ES_EVENT_SOURCE_ANY + 1;
+constexpr RtecEventComm::EventType MY_EVENT_TYPE = ACE_ES_EVENT_UNDEFINED + 1;
 
-const int EVENT_DELAY_MS = 10;
+constexpr int EVENT_DELAY_MS = 10;
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
@@ -36,92 +36,87 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     TAO_EC_Default_Factory::init_svcs ();
 
     // Initialize the ORB.
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-    const ACE_TCHAR* ecname = ACE_TEXT ("EventService");
-    const ACE_TCHAR* address = ACE_TEXT ("localhost");
-    const ACE_TCHAR* iorfile = 0;
+    ACE_TCHAR const * ecname = ACE_TEXT ("EventService");
+    ACE_TCHAR const * address = ACE_TEXT ("localhost");
+    ACE_TCHAR const * iorfile = nullptr;
     u_short port = 12345;
     u_short listenport = 12345;
-    int mcast = 1;
+    bool mcast = true;
 
-    for (int i = 0; argv[i] != 0; i++) {
+    for (int i = 0; argv[i] != nullptr; ++i) {
       if (ACE_OS::strcmp(argv[i], ACE_TEXT("-ecname")) == 0) {
-        if (argv[i+1] != 0) {
+        if (argv[i + 1] != nullptr) {
           i++;
           ecname = argv[i];
         } else {
           std::cerr << "Missing Event channel name" << std::endl;
         }
       } else if (ACE_OS::strcmp(argv[i], ACE_TEXT("-address")) == 0) {
-        if (argv[i+1] != 0) {
+        if (argv[i + 1] != nullptr) {
           i++;
           address = argv[i];
         } else {
           std::cerr << "Missing address" << std::endl;
         }
       } else if (ACE_OS::strcmp(argv[i], ACE_TEXT("-port")) == 0) {
-        if (argv[i+1] != 0) {
+        if (argv[i + 1] != nullptr) {
           i++;
           port = ACE_OS::atoi(argv[i]);
         } else {
           std::cerr << "Missing port" << std::endl;
         }
       } else if (ACE_OS::strcmp(argv[i], ACE_TEXT("-listenport")) == 0) {
-        if (argv[i+1] != 0) {
+        if (argv[i + 1] != nullptr) {
           i++;
           listenport = ACE_OS::atoi(argv[i]);
         } else {
           std::cerr << "Missing port" << std::endl;
         }
       } else if (ACE_OS::strcmp(argv[i], ACE_TEXT("-iorfile")) == 0) {
-        if (argv[i+1] != 0) {
+        if (argv[i + 1] != nullptr) {
           i++;
           iorfile = argv[i];
         }
       } else if (ACE_OS::strcmp(argv[i], ACE_TEXT("-udp")) == 0) {
-        mcast = 0;
+        mcast = false;
       }
     }
 
     // Get the POA
     CORBA::Object_var object = orb->resolve_initial_references ("RootPOA");
-    PortableServer::POA_var poa = PortableServer::POA::_narrow (object.in ());
-    PortableServer::POAManager_var poa_manager = poa->the_POAManager ();
+    PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
+    PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
     poa_manager->activate ();
 
     // Create a local event channel and register it
     TAO_EC_Event_Channel_Attributes attributes (poa.in (), poa.in ());
-    PortableServer::Servant_var<TAO_EC_Event_Channel> ec_impl =
-      new TAO_EC_Event_Channel(attributes);
+    PortableServer::Servant_var<TAO_EC_Event_Channel> const ec_impl = new TAO_EC_Event_Channel (attributes);
     ec_impl->activate ();
-    PortableServer::ObjectId_var oid = poa->activate_object(ec_impl.in());
-    CORBA::Object_var ec_obj = poa->id_to_reference(oid.in());
-    RtecEventChannelAdmin::EventChannel_var ec =
-      RtecEventChannelAdmin::EventChannel::_narrow(ec_obj.in());
+    PortableServer::ObjectId_var oid = poa->activate_object (ec_impl.in ());
+    CORBA::Object_var const ec_obj = poa->id_to_reference (oid.in ());
+    RtecEventChannelAdmin::EventChannel_var const ec = RtecEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
 
     // Find the Naming Service.
-    CORBA::Object_var obj = orb->resolve_initial_references("NameService");
-    CosNaming::NamingContextExt_var root_context = CosNaming::NamingContextExt::_narrow(obj.in());
+    CORBA::Object_var obj = orb->resolve_initial_references ("NameService");
+    CosNaming::NamingContextExt_var const root_context = CosNaming::NamingContextExt::_narrow (obj.in ());
 
     // Bind the Event Channel using Naming Services
-    CosNaming::Name_var name = root_context->to_name (ACE_TEXT_ALWAYS_CHAR (ecname));
-    root_context->rebind(name.in(), ec.in());
+    CosNaming::Name_var const name = root_context->to_name (ACE_TEXT_ALWAYS_CHAR (ecname));
+    root_context->rebind (name.in (), ec.in ());
 
     // Get a proxy push consumer from the EventChannel.
-    RtecEventChannelAdmin::SupplierAdmin_var admin = ec->for_suppliers();
-    RtecEventChannelAdmin::ProxyPushConsumer_var consumer =
-      admin->obtain_push_consumer();
+    RtecEventChannelAdmin::SupplierAdmin_var const admin = ec->for_suppliers ();
+    RtecEventChannelAdmin::ProxyPushConsumer_var const consumer = admin->obtain_push_consumer ();
 
     // Instantiate an EchoEventSupplier_i servant.
-    PortableServer::Servant_var<EchoEventSupplier_i> servant =
-      new EchoEventSupplier_i(orb.in());
+    PortableServer::Servant_var<EchoEventSupplier_i> const servant = new EchoEventSupplier_i (orb.in ());
 
     // Register it with the RootPOA.
-    oid = poa->activate_object(servant.in());
-    CORBA::Object_var supplier_obj = poa->id_to_reference(oid.in());
-    RtecEventComm::PushSupplier_var supplier =
-      RtecEventComm::PushSupplier::_narrow(supplier_obj.in());
+    oid = poa->activate_object (servant.in ());
+    CORBA::Object_var const supplier_obj = poa->id_to_reference (oid.in ());
+    RtecEventComm::PushSupplier_var const supplier = RtecEventComm::PushSupplier::_narrow (supplier_obj.in ());
 
     // Connect to the EC.
     ACE_SupplierQOS_Factory qos;
@@ -133,22 +128,21 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // receiver.
     ACE_INET_Addr send_addr (port, address);
     PortableServer::Servant_var<SimpleAddressServer> addr_srv_impl =
-      new SimpleAddressServer(send_addr);
+      new SimpleAddressServer (send_addr);
 
     PortableServer::ObjectId_var addr_srv_oid =
-      poa->activate_object(addr_srv_impl.in());
-    CORBA::Object_var addr_srv_obj = poa->id_to_reference(addr_srv_oid.in());
-    RtecUDPAdmin::AddrServer_var addr_srv =
-      RtecUDPAdmin::AddrServer::_narrow(addr_srv_obj.in());
+      poa->activate_object (addr_srv_impl.in ());
+    CORBA::Object_var const addr_srv_obj = poa->id_to_reference (addr_srv_oid.in ());
+    RtecUDPAdmin::AddrServer_var const addr_srv = RtecUDPAdmin::AddrServer::_narrow (addr_srv_obj.in ());
 
     // Create and initialize the sender object
-    PortableServer::Servant_var<TAO_ECG_UDP_Sender> sender =
-                                TAO_ECG_UDP_Sender::create();
+    PortableServer::Servant_var<TAO_ECG_UDP_Sender> const sender = TAO_ECG_UDP_Sender::create ();
     TAO_ECG_UDP_Out_Endpoint endpoint;
-    if (endpoint.dgram ().open (ACE_Addr::sap_any) == -1) {
-      std::cerr << "Cannot open send endpoint" << std::endl;
-      return 1;
-    }
+    if (endpoint.dgram ().open (ACE_Addr::sap_any) == -1)
+      {
+        std::cerr << "Cannot open send endpoint" << std::endl;
+        return 1;
+      }
 
     // TAO_ECG_UDP_Sender::init() takes a TAO_ECG_Refcounted_Endpoint.
     // If we don't clone our endpoint and pass &endpoint, the sender will
@@ -164,8 +158,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     sender->connect (sub);
 
     // Create and initialize the receiver
-    PortableServer::Servant_var<TAO_ECG_UDP_Receiver> receiver =
-                                      TAO_ECG_UDP_Receiver::create();
+    PortableServer::Servant_var<TAO_ECG_UDP_Receiver> const receiver = TAO_ECG_UDP_Receiver::create ();
 
     // TAO_ECG_UDP_Receiver::init() takes a TAO_ECG_Refcounted_Endpoint.
     // If we don't clone our endpoint and pass &endpoint, the receiver will
@@ -197,7 +190,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     // Create an event (just a string in this case).
-    const CORBA::String_var eventData = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (ecname));
+    CORBA::String_var const eventData = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (ecname));
 
     // Create an event set for one event
     RtecEventComm::EventSet event (1);
@@ -211,27 +204,25 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Initialize data fields in event.
     event[0].data.any_value <<= eventData;
 
-    if (iorfile != 0) {
-      CORBA::String_var str = orb->object_to_string( ec.in() );
+    if (iorfile != nullptr) {
+      CORBA::String_var const str = orb->object_to_string (ec.in ());
       std::ofstream iorFile( ACE_TEXT_ALWAYS_CHAR(iorfile) );
       iorFile << str.in() << std::endl;
       iorFile.close();
     }
     std::cout << "Starting main loop" << std::endl;
 
-    const int EVENT_DELAY_MS = 10;
-
-    while (1) {
+    while (true) {
       consumer->push (event);
 
-      ACE_Time_Value tv(0, 1000 * EVENT_DELAY_MS);
-      orb->run(tv);
+      ACE_Time_Value tv (0, 1000 * EVENT_DELAY_MS);
+      orb->run (tv);
     }
 
     orb->destroy();
     return 0;
   }
-  catch(const CORBA::Exception& exc)
+  catch (CORBA::Exception const &exc)
   {
     std::cerr << "Caught CORBA::Exception" << std::endl << exc << std::endl;
   }

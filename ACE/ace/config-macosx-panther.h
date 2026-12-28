@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 // This configuration file is designed to work with the MacOS X operating system.
 
 #ifndef ACE_CONFIG_MACOSX_H
@@ -45,9 +44,6 @@
 //#define ACE_HAS_RECURSIVE_THR_EXIT_SEMANTICS
 #define ACE_LACKS_GETPGID
 #define ACE_LACKS_RWLOCK_T
-
-// Optimize ACE_Handle_Set for select().
-#define ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT
 
 #define ACE_HAS_NONCONST_SELECT_TIMEVAL
 
@@ -130,6 +126,9 @@
 # define ACE_HAS_PTHREAD_SCHEDPARAM
 # define ACE_HAS_THREAD_SPECIFIC_STORAGE
 #endif  /* ACE_MT_SAFE == 1 */
+
+#define ACE_HAS_2_PARAM_ASCTIME_R
+#define ACE_HAS_2_PARAM_CTIME_R
 
 # define ACE_LACKS_THREAD_PROCESS_SCOPING
 

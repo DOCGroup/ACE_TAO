@@ -8,12 +8,12 @@ CB::CB () : count_(0)
 }
 
 // Listing 1 code/ch20
-int CB::handle_timeout (const ACE_Time_Value &,
-                        const void *arg)
+int CB::handle_timeout (ACE_Time_Value const &,
+                        void const *arg)
 {
   ACE_TRACE ("CB::handle_timeout");
 
-  const int *val = static_cast<const int*> (arg);
+  int const *val = static_cast<int const *> (arg);
   ACE_ASSERT ((*val) == timerID_);
 
   ACE_UNUSED_ARG (val);
@@ -25,7 +25,7 @@ int CB::handle_timeout (const ACE_Time_Value &,
                   timerID_));
 
       // New interval is 10 ms.
-      ACE_Time_Value interval (0L, 1000L);
+      ACE_Time_Value const interval (0L, 1000L);
       int status = Timer::instance ()->reset_interval
                                          (timerID_, interval);
 #if defined (ACE_NDEBUG)

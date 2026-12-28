@@ -19,8 +19,9 @@ namespace ACE_TMCast
 
   public:
     ~Group ();
-
     Group (ACE_INET_Addr const& addr, char const* id);
+    Group (Group&&) = delete;
+    Group& operator= (Group&&) = delete;
 
   public:
     void

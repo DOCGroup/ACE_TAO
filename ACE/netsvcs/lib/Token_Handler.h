@@ -1,13 +1,8 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    Token_Handler.h
- *
+ *  @file Token_Handler.h
  *  @author Douglas C. Schmidt (d.schmidt@vanderbilt.edu)
  *          Tim Harrison (harrison@cs.wustl.edu)
  */
-//=============================================================================
 
 #ifndef ACE_TOKEN_HANDLER_H
 #define ACE_TOKEN_HANDLER_H
@@ -29,8 +24,8 @@
 /**
  * @class ACE_Token_Handler
  *
- * @brief Product object created by an <ACE_Token_Acceptor>.  A
- * <Token_Handler> exchanges messages with a <Token_Proxy> object
+ * @brief Product object created by an @c ACE_Token_Acceptor.  A
+ * @c ACE_Token_Handler exchanges messages with an @c ACE_Token_Proxy object
  * on the client-side.
  *
  * This class is the main workhorse of the ACE Token service.  It
@@ -44,8 +39,7 @@
 class ACE_Svc_Export ACE_Token_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>
 {
 public:
-  /// Default constructor.
-  ACE_Token_Handler (ACE_Thread_Manager * = 0);
+  ACE_Token_Handler (ACE_Thread_Manager * = nullptr);
 
   // = Accessor and mutator methods.
 
@@ -105,9 +99,8 @@ protected:
   /// arrive.
   virtual int handle_input (ACE_HANDLE);
 
-  // = Timer hook.
   /// Enable clients to limit the amount of time they wait for a token.
-  virtual int handle_timeout (const ACE_Time_Value &tv, const void *arg);
+  virtual int handle_timeout (ACE_Time_Value const &tv, void const *arg);
 
   /// return a proxy for the calling client_id and token name.
   ACE_Token_Proxy *get_proxy ();
@@ -155,7 +148,7 @@ class ACE_TS_Mutex : public ACE_Local_Mutex
 {
 public:
   /// Creation.
-  ACE_TS_Mutex (const ACE_TCHAR *name,
+  ACE_TS_Mutex (ACE_TCHAR const *name,
                 ACE_Token_Handler *th);
 
 protected:
@@ -170,7 +163,7 @@ protected:
   virtual void token_acquired (ACE_TPQ_Entry *);
 
   /// Duplication.
-  ACE_TS_Mutex (const ACE_TS_Mutex &);
+  ACE_TS_Mutex (ACE_TS_Mutex const &);
 
   /// Return a deep copy.
   virtual ACE_Token_Proxy *clone () const;
@@ -190,7 +183,7 @@ class ACE_TS_RLock : public ACE_Local_RLock
 {
 public:
   /// Creation.
-  ACE_TS_RLock (const ACE_TCHAR *name,
+  ACE_TS_RLock (ACE_TCHAR const *name,
                 ACE_Token_Handler *th);
 
 protected:
@@ -205,7 +198,7 @@ protected:
   virtual void token_acquired (ACE_TPQ_Entry *);
 
   /// Duplication.
-  ACE_TS_RLock (const ACE_TS_RLock&);
+  ACE_TS_RLock (ACE_TS_RLock const &);
 
   /// Return a deep copy.
   virtual ACE_Token_Proxy *clone () const;
@@ -225,7 +218,7 @@ class ACE_TS_WLock : public ACE_Local_WLock
 {
 public:
   /// Creation.
-  ACE_TS_WLock (const ACE_TCHAR *name,
+  ACE_TS_WLock (ACE_TCHAR const *name,
                 ACE_Token_Handler *th);
 
 protected:
@@ -240,7 +233,7 @@ protected:
   virtual void token_acquired (ACE_TPQ_Entry *);
 
   /// Duplication.
-  ACE_TS_WLock (const ACE_TS_WLock&);
+  ACE_TS_WLock (ACE_TS_WLock const &);
 
   /// Return a deep copy.
   virtual ACE_Token_Proxy *clone () const;
@@ -255,7 +248,7 @@ private:
  * @class ACE_Token_Acceptor
  *
  * @brief This class contains the service-specific methods that can't
- * easily be factored into the <ACE_Strategy_Acceptor>.
+ * easily be factored into the @c ACE_Strategy_Acceptor.
  */
 class ACE_Token_Acceptor : public ACE_Strategy_Acceptor<ACE_Token_Handler, ACE_SOCK_ACCEPTOR>
 {

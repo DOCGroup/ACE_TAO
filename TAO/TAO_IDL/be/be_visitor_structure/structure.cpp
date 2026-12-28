@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    structure.cpp
- *
- *  Visitor generating code for Structures. This is a generic visitor.
- *
+ *  @file structure.cpp
+ *  @brief Visitor generating code for Structures. This is a generic visitor.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "structure.h"
 
@@ -29,7 +24,7 @@ be_visitor_structure::visit_field (be_field *node)
   // will be modified based on what type of node we are visiting.
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {

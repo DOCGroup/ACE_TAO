@@ -1,4 +1,3 @@
-// -*- C++ -*-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
@@ -9,13 +8,15 @@ TAO_Object_Ref_Table::TAO_Object_Ref_Table ()
 }
 
 ACE_INLINE CORBA::Object_ptr
-TAO_Object_Ref_Table::find_i (const char *id)
+TAO_Object_Ref_Table::find_i (char const *id)
 {
   iterator const found =
     this->table_.find (CORBA::String_var (id));
 
   if (found == this->table_.end ())
-    return CORBA::Object::_nil ();
+    {
+      return CORBA::Object::_nil ();
+    }
 
   return CORBA::Object::_duplicate ((*found).second.in ());
 }
@@ -51,7 +52,7 @@ TAO_Object_Ref_Table::current_size () const
 }
 
 ACE_INLINE int
-TAO_Object_Ref_Table::unbind_i (const char *id)
+TAO_Object_Ref_Table::unbind_i (char const *id)
 {
   return
     (this->table_.erase (CORBA::String_var (id)) == 0 ? -1 : 0);

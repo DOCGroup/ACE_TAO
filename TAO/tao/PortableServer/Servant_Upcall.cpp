@@ -24,18 +24,7 @@ namespace TAO
   namespace Portable_Server
   {
     Servant_Upcall::Servant_Upcall (TAO_ORB_Core *oc)
-      : object_adapter_ (0),
-        poa_ (0),
-        servant_ (0),
-        state_ (INITIAL_STAGE),
-        system_id_ (TAO_POA_OBJECT_ID_BUF_SIZE, 0, system_id_buf_),
-        user_id_ (0),
-        current_context_ (),
-#if (TAO_HAS_MINIMUM_POA == 0)
-        cookie_ (0),
-        operation_ (0),
-#endif /* TAO_HAS_MINIMUM_POA == 0 */
-        active_object_map_entry_ (0)
+      : system_id_ (TAO_POA_OBJECT_ID_BUF_SIZE, 0, system_id_buf_)
     {
       TAO_Object_Adapter *object_adapter =
         dynamic_cast<TAO_Object_Adapter *>(oc->poa_adapter ());
@@ -44,13 +33,13 @@ namespace TAO
 
     int
     Servant_Upcall::prepare_for_upcall (
-      const TAO::ObjectKey &key,
-      const char *operation,
+      TAO::ObjectKey const &key,
+      char const *operation,
       CORBA::Object_out forward_to)
     {
-      while (1)
+      while (true)
         {
-          bool wait_occurred_restart_call = false;
+          bool wait_occurred_restart_call {};
 
           int const result =
             this->prepare_for_upcall_i (key,
@@ -78,13 +67,13 @@ namespace TAO
 
     int
     Servant_Upcall::prepare_for_upcall_i (
-      const TAO::ObjectKey &key,
-      const char *operation,
+      TAO::ObjectKey const &key,
+      char const *operation,
       CORBA::Object_out forward_to,
       bool &wait_occurred_restart_call)
     {
       // Acquire the object adapter lock first.
-      int result = this->object_adapter_->lock ().acquire ();
+      int const result = this->object_adapter_->lock ().acquire ();
       if (result == -1)
         // Locking error.
         throw ::CORBA::OBJ_ADAPTER ();
@@ -127,7 +116,9 @@ namespace TAO
                                           wait_occurred_restart_call);
 
           if (wait_occurred_restart_call)
+          {
             return TAO_Adapter::DS_FAILED;
+          }
 #if (TAO_HAS_MINIMUM_CORBA == 0) && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
         }
       catch (const ::PortableServer::ForwardRequest& forward_request)
@@ -146,7 +137,9 @@ namespace TAO
       // For servants from Servant Locators, there is no active object map
       // entry.
       if (this->active_object_map_entry ())
+      {
         this->current_context_.priority (this->active_object_map_entry ()->priority_);
+      }
 
       if (this->state_ != OBJECT_ADAPTER_LOCK_RELEASED)
         {
@@ -195,15 +188,10 @@ namespace TAO
         this->pre_invoke_state_);
     }
 
-    Servant_Upcall::Pre_Invoke_State::Pre_Invoke_State ()
-      : state_ (NO_ACTION_REQUIRED),
-        original_native_priority_ (0),
-        original_CORBA_priority_ (0)
-    {
-    }
+    Servant_Upcall::Pre_Invoke_State::Pre_Invoke_State () = default;
 
     ::TAO_Root_POA *
-    Servant_Upcall::lookup_POA (const TAO::ObjectKey &key)
+    Servant_Upcall::lookup_POA (TAO::ObjectKey const &key)
     {
       // Acquire the object adapter lock first.
       if (this->object_adapter_->lock ().acquire () == -1)
@@ -331,15 +319,17 @@ namespace TAO
     Servant_Upcall::increment_servant_refcount ()
     {
       // Cleanup servant related stuff.
-      if (this->active_object_map_entry_ != 0)
+      if (this->active_object_map_entry_ != nullptr)
+      {
         ++this->active_object_map_entry_->reference_count_;
+      }
     }
 
     void
     Servant_Upcall::servant_cleanup ()
     {
       // Cleanup servant related stuff.
-      if (this->active_object_map_entry_ != 0)
+      if (this->active_object_map_entry_ != nullptr)
         {
           // Decrement the reference count.
           CORBA::UShort const new_count =
@@ -375,8 +365,7 @@ namespace TAO
       //
       // Note that the object adapter lock is acquired before
       // <POA::outstanding_requests_> is decreased.
-      CORBA::ULong outstanding_requests =
-        this->poa_->decrement_outstanding_requests ();
+      CORBA::ULong const outstanding_requests = this->poa_->decrement_outstanding_requests ();
 
       // Check if all pending requests are over.
       if (outstanding_requests == 0)

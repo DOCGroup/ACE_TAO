@@ -1,4 +1,3 @@
-
 #include "Client_Task.h"
 
 Client_Task::Client_Task (Test::Receiver_ptr receiver,
@@ -24,12 +23,12 @@ Client_Task::svc ()
 
   try
     {
-      for (int i = 0; i != this->event_count_; ++i)
+      for (int i {}; i != this->event_count_; ++i)
         {
           this->receiver_->receive_data (payload);
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }

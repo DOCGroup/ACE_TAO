@@ -1,13 +1,7 @@
-// -*- C++ -*-
-//=============================================================================
 /**
- *  @file    DynStruct_i.h
- *
+ *  @file DynStruct_i.h
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
-
 #ifndef TAO_DYNSTRUCT_I_H
 #define TAO_DYNSTRUCT_I_H
 #include /**/ "ace/pre.h"
@@ -40,47 +34,59 @@ class TAO_DynamicAny_Export TAO_DynStruct_i
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
-  TAO_DynStruct_i (CORBA::Boolean allow_truncation=true);
-
-  /// Destructor.
-  ~TAO_DynStruct_i () = default;
+  // = Use copy() or assign() instead of these.
+  TAO_DynStruct_i (TAO_DynStruct_i const &src) = delete;
+  TAO_DynStruct_i &operator= (TAO_DynStruct_i const &src) = delete;
+  TAO_DynStruct_i (TAO_DynStruct_i &&) = delete;
+  TAO_DynStruct_i &operator= (TAO_DynStruct_i &&) = delete;
+  explicit TAO_DynStruct_i (CORBA::Boolean allow_truncation = true);
+  ~TAO_DynStruct_i () override = default;
 
   /// Initialize using just a TypeCode.
   void init (CORBA::TypeCode_ptr tc);
 
   /// Initialize using an Any.
-  void init (const CORBA::Any& any);
+  void init (CORBA::Any const& any);
 
-  // = LocalObject methods.
+  /// @name LocalObject methods
+  /// @{
+
   static TAO_DynStruct_i *_narrow (CORBA::Object_ptr obj);
 
-  // = Functions specific to DynStruct.
+  /// @}
 
-  virtual DynamicAny::FieldName current_member_name ();
+  /// @name Functions specific to DynStruct
+  /// @{
 
-  virtual CORBA::TCKind current_member_kind ();
+  DynamicAny::FieldName current_member_name () override;
 
-  virtual DynamicAny::NameValuePairSeq *get_members ();
+  CORBA::TCKind current_member_kind () override;
 
-  virtual void set_members (const DynamicAny::NameValuePairSeq& value);
+  DynamicAny::NameValuePairSeq *get_members () override;
 
-  virtual DynamicAny::NameDynAnyPairSeq * get_members_as_dyn_any ();
+  void set_members (DynamicAny::NameValuePairSeq const& value) override;
 
-  virtual void set_members_as_dyn_any (
-      const DynamicAny::NameDynAnyPairSeq & value);
+  DynamicAny::NameDynAnyPairSeq * get_members_as_dyn_any () override;
 
-  // = DynAny common functions not implemented in class TAO_DynCommon.
+  void set_members_as_dyn_any (
+      DynamicAny::NameDynAnyPairSeq const& value) override;
 
-  virtual void from_any (const CORBA::Any & value);
+  /// @}
 
-  virtual CORBA::Any * to_any ();
+  /// @name DynAny common functions not implemented in TAO_DynCommon
+  /// @{
 
-  virtual CORBA::Boolean equal (DynamicAny::DynAny_ptr dyn_any);
+  void from_any (CORBA::Any const& value) override;
 
-  virtual void destroy ();
+  CORBA::Any * to_any () override;
 
-  virtual DynamicAny::DynAny_ptr current_component ();
+  CORBA::Boolean equal (DynamicAny::DynAny_ptr dyn_any) override;
+
+  void destroy () override;
+
+  DynamicAny::DynAny_ptr current_component () override;
+
+  /// @}
 
 private:
   /// Check if the typecode is acceptable.
@@ -88,14 +94,10 @@ private:
 
   /// Code common to the constructor from an Any arg and the member
   /// function from_any().
-  void set_from_any (const CORBA::Any &any);
+  void set_from_any (CORBA::Any const& any);
 
   /// Called by both versions of init().
   void init_common ();
-
-  // = Use copy() or assign() instead of these.
-  TAO_DynStruct_i (const TAO_DynStruct_i &src) = delete;
-  TAO_DynStruct_i &operator= (const TAO_DynStruct_i &src) = delete;
 
 private:
   /// Each component is also a DynAny.

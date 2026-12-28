@@ -1,14 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file    FT_FaultConsumer.h
- *
- *  This file is part of TAO's implementation of Fault Tolerant CORBA.
- *
+ *  @file FT_FaultConsumer.h
+ *  @brief This file is part of TAO's implementation of Fault Tolerant CORBA.
  *  @author Steve Totten <totten_s@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef FT_FAULT_CONSUMER_H_
 #define FT_FAULT_CONSUMER_H_
@@ -43,19 +37,12 @@ namespace TAO
     // non-CORBA interface
 
   public:
-    /**
-    * Default constructor.
-    */
     FT_FaultConsumer ();
-
-    /**
-    * Destructor.
-    */
-    virtual ~FT_FaultConsumer ();
+    ~FT_FaultConsumer () override;
 
     /**
     * Connect to the FT::FaultNotifier.
-    * Note: We make the following assumptions about what the
+    * @note We make the following assumptions about what the
     * application will do:
     * - Create an instance of this consumer class.
     * - Obtain the object reference of the FaultNotifier to which this
@@ -94,31 +81,30 @@ namespace TAO
     * Methods required by the POA_CosNotifyComm::StructuredPushConsumer
     * interface.
     */
-    //@{
+    /// @{
     ////////////////
     // CORBA methods
-    virtual void push_structured_event (
-      const CosNotification::StructuredEvent &notification);
+    void push_structured_event (
+      CosNotification::StructuredEvent const &notification) override;
 
-   virtual void offer_change (
-        const CosNotification::EventTypeSeq & added,
-        const CosNotification::EventTypeSeq & removed);
+   void offer_change (
+        CosNotification::EventTypeSeq const & added,
+        CosNotification::EventTypeSeq const & removed) override;
 
-   virtual void disconnect_structured_push_consumer ();
+   void disconnect_structured_push_consumer () override;
 
-    //@}
+    /// @}
 
-    ////////////////////
-    // Forbidden methods
-  private:
-    /// Copy constructor.
-    FT_FaultConsumer (const FT_FaultConsumer & rhs);
-    /// Assignment operator.
-    FT_FaultConsumer & operator = (const FT_FaultConsumer & rhs);
+    FT_FaultConsumer (FT_FaultConsumer const &) = delete;
+    FT_FaultConsumer (FT_FaultConsumer &&) = delete;
+    FT_FaultConsumer & operator= (FT_FaultConsumer const &) = delete;
+    FT_FaultConsumer & operator= (FT_FaultConsumer &&) = delete;
 
     ///////////////
     // Data Members
   private:
+    /// @name Data members
+    /// @{
     /// The POA with which we are activated.
     PortableServer::POA_var poa_;
 
@@ -129,17 +115,18 @@ namespace TAO
     FT::FaultNotifier_var fault_notifier_;
 
     /// Application-specific Fault Analyzer.
-    TAO::FT_FaultAnalyzer * fault_analyzer_;
+    TAO::FT_FaultAnalyzer * fault_analyzer_ {};
 
     /// ConsumerId assigned by the notifier.
-    FT::FaultNotifier::ConsumerId consumer_id_;
+    FT::FaultNotifier::ConsumerId consumer_id_ {};
 
     /// Our consumer object reference.
     CosNotifyComm::StructuredPushConsumer_var consumer_ref_;
 
     ///TODO: Remove this later, it is just for testing.
-    // Keep track of how many notifications we have received.
-    size_t notifications_;
+    /// Keep track of how many notifications we have received.
+    size_t notifications_ {};
+    /// @}
   };
 } // namespace TAO
 

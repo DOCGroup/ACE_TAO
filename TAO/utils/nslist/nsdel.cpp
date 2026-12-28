@@ -1,16 +1,10 @@
-
-//=============================================================================
 /**
- *  @file    nsdel.cpp
- *
- *  Naming Service del utility
- *
+ *  @file nsdel.cpp
+ *  @brief Naming Service del utility
  *  @author  Carlos O'Ryan <coryan@uci.edu>  enhanced Jan 15
  *  @author 2001 Paul Caffrey <denginere@hotmail.com>  redone   Jun 21
  *  @author 2006 Simon Massey <sma@prismtech.com>
  */
-//=============================================================================
-
 
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/Time_Utilities.h"
@@ -24,10 +18,8 @@
 #include "ace/OS_NS_ctype.h"
 #include "ace/Argv_Type_Converter.h"
 
-//============================================================================
 namespace
 {
-  //==========================================================================
   CORBA::Object_ptr
   set_rtt(CORBA::ORB_ptr orb, CORBA::Object_ptr obj, ACE_Time_Value const& rtt)
   {
@@ -59,7 +51,7 @@ namespace
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int err = 0;
+  int err {};
   CosNaming::Name the_name (0);
   CORBA::ORB_var orb;
 
@@ -73,11 +65,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         failed = false,
         quiet = false,
         destroy = false;
-      const ACE_TCHAR *const pname = argv[0];
-      const ACE_TCHAR *nameService = 0;
+      ACE_TCHAR const *const pname = argv[0];
+      ACE_TCHAR const *nameService = 0;
       ACE_TCHAR kindsep = ACE_TEXT('.');
       ACE_TCHAR ctxsep[] = ACE_TEXT("/");
-      ACE_TCHAR *name = 0;
+      ACE_TCHAR *name {};
       ACE_Time_Value
         rtt = ACE_Time_Value::zero;
 
@@ -104,7 +96,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           failed= true;
                         }
                       else
+                      {
                         nameService = *argv;
+                      }
                     }
                 }
               else if (0 == ACE_OS::strcmp (*argv, ACE_TEXT ("--quiet")))
@@ -126,7 +120,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       failed = true;
                     }
                   else
+                  {
                     name = *(++argv);
+                  }
                 }
               else if (0 == ACE_OS::strcmp (*argv, ACE_TEXT ("--ctxsep")))
                 {
@@ -143,7 +139,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       failed = true;
                     }
                   else
+                  {
                     ctxsep[0] = (*argv)[0];
+                  }
                 }
               else if (0 == ACE_OS::strcmp (*argv, ACE_TEXT ("--kindsep")))
                 {
@@ -160,7 +158,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       failed = true;
                     }
                   else
+                  {
                     kindsep = (*argv)[0];
+                  }
                 }
               else if (0 == ACE_OS::strcmp(*argv, ACE_TEXT ("--rtt")))
                 {
@@ -177,7 +177,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       failed = true;
                     }
                  else
-                  rtt.set(ACE_OS::atoi (ACE_TEXT_ALWAYS_CHAR (*argv)), 0);
+                 {
+                   rtt.set(ACE_OS::atoi (ACE_TEXT_ALWAYS_CHAR (*argv)), 0);
+                 }
                 }
               else if (0 == ACE_OS::strcmp (*argv, ACE_TEXT ("--destroy")))
                 {
@@ -220,7 +222,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (nameService)
         nc_obj = orb->string_to_object (nameService);
       else
-        nc_obj = orb->resolve_initial_references ("NameService");
+        {
+          nc_obj = orb->resolve_initial_references ("NameService");
+        }
 
       nc_obj = set_rtt(orb.in(), nc_obj.in (), rtt);
       CosNaming::NamingContext_var root_nc =
@@ -247,7 +251,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               the_name[index].kind= CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(++kind));
             }
           the_name[index].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(cp));
-          name = 0; // way strtok works
+          name = nullptr; // way strtok works
         }
 
       // Attempt to locate the object and destroy/unbind it
@@ -260,18 +264,24 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           for (index= 0u; index < the_name.length()-1u; ++index)
             {
               if (the_name[index].kind && the_name[index].kind[0])
-                ACE_DEBUG ((LM_DEBUG, "Found ID: %C  (Kind: %C)\n",
-                           the_name[index].id.in(),
-                           the_name[index].kind.in()));
+                {
+                  ACE_DEBUG ((LM_DEBUG, "Found ID: %C  (Kind: %C)\n",
+                              the_name[index].id.in(),
+                              the_name[index].kind.in()));
+                }
               else
-                ACE_DEBUG ((LM_DEBUG, "Found ID: %C\n",
-                           the_name[index].id.in()));
+                {
+                  ACE_DEBUG ((LM_DEBUG, "Found ID: %C\n",
+                              the_name[index].id.in()));
+                }
             }
           ACE_DEBUG ((LM_DEBUG, "UnBound ID: %C",
                      the_name[index].id.in()));
           if (the_name[index].kind && the_name[index].kind[0])
-            ACE_DEBUG ((LM_DEBUG, "  (Kind: %C)\n",
-                       the_name[index].kind.in()));
+            {
+              ACE_DEBUG ((LM_DEBUG, "  (Kind: %C)\n",
+                          the_name[index].kind.in()));
+            }
           ACE_DEBUG ((LM_DEBUG, "\n"));
         }
 
@@ -286,7 +296,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               if (destroy)
                 {
                   if (!quiet)
+                  {
                     ACE_DEBUG ((LM_DEBUG,"Destroying\n"));
+                  }
                   this_nc->destroy( );
                 }
               else if (!quiet)
@@ -298,24 +310,32 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 }
             }
           else if (destroy && !quiet)
-            ACE_DEBUG ((LM_DEBUG,"Can't Destroy object, it is not a naming context!\n"));
+            {
+              ACE_DEBUG ((LM_DEBUG,"Can't Destroy object, it is not a naming context!\n"));
+            }
         }
       catch (const CORBA::OBJECT_NOT_EXIST&)
         {
           if (!quiet)
+          {
             ACE_DEBUG ((LM_DEBUG, "{Object does not exist!}\n"));
+          }
           failure = true;
         }
       catch (const CORBA::TRANSIENT&)
         {
           if (!quiet)
+          {
             ACE_DEBUG ((LM_DEBUG, "{Object is transient!}\n"));
+          }
           failure = true;
         }
       catch (const CORBA::TIMEOUT&)
         {
           if (!quiet)
+          {
             ACE_DEBUG ((LM_DEBUG, "{Operation timed out!}\n"));
+          }
           failure = true;
         }
 
@@ -338,12 +358,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       for (index= 0u; index < limit; ++index)
         {
           if (the_name[index].kind && the_name[index].kind[0])
-             ACE_DEBUG ((LM_DEBUG, "ID: %C  (Kind: %C)\n",
-               the_name[index].id.in(),
-               the_name[index].kind.in()));
+            {
+              ACE_DEBUG ((LM_DEBUG, "ID: %C  (Kind: %C)\n",
+                          the_name[index].id.in(),
+                          the_name[index].kind.in()));
+            }
           else
-             ACE_DEBUG ((LM_DEBUG, "ID: %C\n",
-               the_name[index].id.in()));
+            {
+              ACE_DEBUG ((LM_DEBUG, "ID: %C\n",
+                          the_name[index].id.in()));
+            }
         }
       const char *why= "Unknown reason";
       switch (nf.why)
@@ -359,15 +383,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           break;
         }
       nf._tao_print_exception (why);
-      for (index= 0u; index < nf.rest_of_name.length(); ++index)
+      for (index = 0u; index < nf.rest_of_name.length (); ++index)
         {
           if (nf.rest_of_name[index].kind && nf.rest_of_name[index].kind[0])
-             ACE_DEBUG ((LM_DEBUG, "ID: %C  (Kind: %C)\n",
-               nf.rest_of_name[index].id.in(),
-               nf.rest_of_name[index].kind.in()));
+            {
+              ACE_DEBUG ((LM_DEBUG, "ID: %C  (Kind: %C)\n",
+                          nf.rest_of_name[index].id.in(),
+                          nf.rest_of_name[index].kind.in()));
+            }
           else
-             ACE_DEBUG ((LM_DEBUG, "ID: %C\n",
-               nf.rest_of_name[index].id.in()));
+            {
+              ACE_DEBUG ((LM_DEBUG, "ID: %C\n",
+                          nf.rest_of_name[index].id.in()));
+            }
         }
       ++err;
     }

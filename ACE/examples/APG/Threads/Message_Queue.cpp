@@ -4,6 +4,7 @@
 #include "ace/SOCK_Acceptor.h"
 #include "ace/Acceptor.h"
 #include "Message_Receiver.h"
+#include <memory>
 
 // Listing 5 code/ch12
 int
@@ -13,7 +14,9 @@ HA_CommandHandler::svc ()
     {
       ACE_Message_Block *mb = 0;
       if (this->getq (mb) == -1)
+      {
         break;
+      }
       if (mb->msg_type () == ACE_Message_Block::MB_HANGUP)
         {
           mb->release ();
@@ -55,12 +58,13 @@ Message_Receiver::shut_down_message ()
 int
 Message_Receiver::read_header (DeviceCommandHeader *dch)
 {
-  ssize_t result =
-    this->peer ().recv_n (dch, sizeof (DeviceCommandHeader));
+  ssize_t const result = this->peer ().recv_n (dch, sizeof (DeviceCommandHeader));
   if (result <= 0)
+  {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                          ACE_TEXT ("Recieve Failure")),
                         -1);
+  }
   return 0;
 }
 // Listing 3 code/ch12
@@ -68,8 +72,7 @@ int
 Message_Receiver::copy_payload (ACE_Message_Block *mb,
                                 int payload_length)
 {
-  ssize_t result =
-    this->peer ().recv_n (mb->wr_ptr (), payload_length);
+  ssize_t const result = this->peer ().recv_n (mb->wr_ptr (), payload_length);
 
  if (result <= 0)
    {
@@ -85,9 +88,11 @@ Message_Receiver::copy_payload (ACE_Message_Block *mb,
 int
 Message_Receiver::handle_input (ACE_HANDLE)
 {
-  DeviceCommandHeader dch;
+  DeviceCommandHeader dch {};
   if (this->read_header (&dch) < 0)
+  {
     return -1;
+  }
 
   if (dch.deviceId_ < 0)
     {
@@ -100,7 +105,7 @@ Message_Receiver::handle_input (ACE_HANDLE)
   ACE_NEW_RETURN
     (mb, ACE_Message_Block (dch.length_ + sizeof dch), -1);
   // Copy the header.
-  mb->copy ((const char*)&dch, sizeof dch);
+  mb->copy (reinterpret_cast<char const *> (&dch), sizeof dch);
   // Copy the payload.
   if (this->copy_payload (mb, dch.length_) < 0)
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
@@ -120,42 +125,48 @@ static void report_usage (int argc, ACE_TCHAR *argv[])
     }
 }
 
-
 class Acceptor : public ACE_Acceptor<Message_Receiver, ACE_SOCK_ACCEPTOR>
 {
 public:
   Acceptor(HA_CommandHandler *handler) : handler_(handler)
   { }
+  Acceptor (Acceptor const &) = delete;
+  Acceptor (Acceptor &&) = delete;
+  Acceptor &operator= (Acceptor const &) = delete;
+  Acceptor &operator= (Acceptor &&) = delete;
 
 protected:
-  virtual int make_svc_handler (Message_Receiver *&mr)
+  int make_svc_handler (Message_Receiver *&mr) override
   {
     ACE_NEW_RETURN (mr, Message_Receiver (handler_), -1);
     return 0;
   }
 
 private:
-  HA_CommandHandler *handler_;
+  // The command handler outlives the acceptor and its service handlers.
+  HA_CommandHandler *handler_ {};
 };
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   report_usage (argc, argv);
 
-  u_short port = ACE_OS::atoi (argv[1]);
+  u_short const port = ACE_OS::atoi (argv[1]);
 
   HA_Device_Repository rep;
   HA_CommandHandler handler (rep);
   ACE_ASSERT(handler.activate()==0);
   //start up the handler.
 
-  Acceptor acceptor (&handler);
+  Acceptor acceptor (std::addressof (handler));
   ACE_INET_Addr addr (port);
   if (acceptor.open (addr) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                        ACE_TEXT ("Failed to open connection")), -1);
+  }
 
-  ACE_Reactor::instance()->run_reactor_event_loop ();
+  ACE_Reactor::instance ()->run_reactor_event_loop ();
   //run the reactive event loop
 
   handler.wait ();

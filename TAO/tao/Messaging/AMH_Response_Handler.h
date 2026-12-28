@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// =========================================================================
 /**
- *  @file   AMH_Response_Handler.h
- *
+ *  @file AMH_Response_Handler.h
  *  @author Mayur Deshpande <mayur@ics.uci.edu>
  */
-// =========================================================================
 
 #ifndef TAO_AMH_RESPONSE_HANDLER_H
 #define TAO_AMH_RESPONSE_HANDLER_H
@@ -40,7 +35,7 @@ class TAO_Output_CDR;
 class TAO_ORB_Core;
 class TAO_ServerRequest;
 
-typedef ACE_Allocator TAO_AMH_BUFFER_ALLOCATOR;
+using TAO_AMH_BUFFER_ALLOCATOR = ACE_Allocator;
 
 /**
  * @class TAO_AMH_Response_Handler
@@ -65,15 +60,18 @@ class TAO_Messaging_Export TAO_AMH_Response_Handler
   : public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor
-  TAO_AMH_Response_Handler ();
+  TAO_AMH_Response_Handler () = default;
 
-  /// Destructor
   /**
    * Releases the transport and in case of an error, sends the appropriate
    * exception back to the client
    */
-  virtual ~TAO_AMH_Response_Handler ();
+  ~TAO_AMH_Response_Handler () override;
+
+  TAO_AMH_Response_Handler (TAO_AMH_Response_Handler const &) = delete;
+  TAO_AMH_Response_Handler &operator= (TAO_AMH_Response_Handler const &) = delete;
+  TAO_AMH_Response_Handler (TAO_AMH_Response_Handler &&) = delete;
+  TAO_AMH_Response_Handler &operator= (TAO_AMH_Response_Handler &&) = delete;
 
   /**
    * Stores necessary information from a TAO_Server_Request onto the heap
@@ -82,9 +80,9 @@ public:
                      TAO_AMH_BUFFER_ALLOCATOR* allocator);
 
   /// @name Mutators for refcount
-  //@{
-  virtual void _remove_ref ();
-  //@}
+  /// @{
+  void _remove_ref () override;
+  /// @}
 
 protected:
   /// Sets up the various parameters in anticipation of returning a reply
@@ -96,12 +94,11 @@ protected:
   void _tao_rh_send_reply ();
 
   /// Send back an exception to the client.
-  void _tao_rh_send_exception (const CORBA::Exception &ex);
+  void _tao_rh_send_exception (CORBA::Exception const &ex);
 
   /// Send back a location forward exception to the client.
   void _tao_rh_send_location_forward (CORBA::Object_ptr fwd,
                                       CORBA::Boolean is_perm);
-
 
   /// The outgoing CDR stream
   /**
@@ -113,39 +110,29 @@ protected:
   TAO_OutputCDR _tao_out;
 
   /// Reply status (will be NO_EXCEPTION in the majority of the
-  GIOP::ReplyStatusType reply_status_;
+  GIOP::ReplyStatusType reply_status_ {GIOP::NO_EXCEPTION};
 
 private:
-  TAO_AMH_Response_Handler (const TAO_AMH_Response_Handler&) = delete;
-  TAO_AMH_Response_Handler& operator= (const TAO_AMH_Response_Handler&) = delete;
-
-  /// Pointer to the original message-base
-  TAO_GIOP_Message_Base *mesg_base_;
+  /// Non-owning message-base pointer borrowed from the server request.
+  TAO_GIOP_Message_Base *mesg_base_ {};
 
   /// Copy of the request-id of the original Server-Request
-  CORBA::ULong request_id_;
+  CORBA::ULong request_id_ {};
 
-  CORBA::Boolean response_expected_;
+  CORBA::Boolean response_expected_ {};
 
-  /// Handle to transport through which the reply will be sent
-  /// Copy of transport in original Server_Request
-  TAO_Transport *transport_;
+  /// Holds a transport reference acquired in init and released on destruction.
+  TAO_Transport *transport_ {};
 
-  /// A pointer to the ORB Core for the context where the request was
-  /// created.
-  TAO_ORB_Core * orb_core_;
+  /// Non-owning ORB Core pointer borrowed from the server request.
+  TAO_ORB_Core * orb_core_ {};
 
   /// The reply service context
   TAO_Service_Context reply_service_context_;
 
-  /// Alwyas set to true (we always have something to return to the
-  /// client
-  // @@ Mayur: I think not!  This is used to generate padding in GIOP
-  //    1.2 messages (where the payload must start on an 8-byte
-  //    boundary.  But some replys have no payload (only header), in
-  //    those cases you cannot insert the padding.  We need the
-  //    ResponseHandler to set this field correctly!
-  CORBA::Boolean argument_flag_;
+  /// Controls 8-byte alignment of the GIOP 1.2 reply body.
+  /// @todo Set this per reply; replies without a body must not be padded.
+  CORBA::Boolean argument_flag_ {true};
 
   /**
    * Various states the ResponseHandler can be in.
@@ -161,21 +148,13 @@ private:
       TAO_RS_SENDING,
       TAO_RS_SENT
     };
-  RH_Reply_Status rh_reply_status_;
-
-  // I would use the "state pattern"..
-  // Carlos, Isn't that an overkill?
-  // @@ Mayur: it depends on what form of the "State Pattern" you
-  //    use.  The more generic form, as described in GoF, uses a class
-  //    for each state, super-elegant but indeed a bit heavy handed.
-  //    The lighter-weight form (using a state variable
+  RH_Reply_Status rh_reply_status_ {TAO_RS_UNINITIALIZED};
 
   /// Mutex to ensure the AMH-RH method call is thread-safe.
   TAO_SYNCH_MUTEX mutex_;
 
-  /// Allocator used to allocate this object. If zero then we are allocated
-  /// from the heap
-  TAO_AMH_BUFFER_ALLOCATOR* allocator_;
+  /// Non-owning allocator used to release this object; nullptr means heap allocation.
+  TAO_AMH_BUFFER_ALLOCATOR* allocator_ {};
 };
 
 namespace TAO
@@ -185,12 +164,9 @@ namespace TAO
    *
    * @brief Functor for refcounting of TAO_AMH_Response_Handler
    *
-   * This is used to safely handle the destruction of
-   * TAO_AMH_Response_Handler objects which are created on the
-   * heap. We cannot use auto_ptr <> since it calls delete on the
-   * pointer, and calling delete on TAO_AMH_Response_Handler *
-   * will not work. Hence this functor will be used with Auto_Functor
-   * class to handle the memory safely.
+   * The handler can use an ACE allocator or the heap, so destruction must
+   * go through _remove_ref() instead of delete. This functor lets
+   * Auto_Functor use the correct deallocation path.
    *
    * @todo Ideally, this class can be a generic class. But that
    * requires quite a bit of cleanup within TAO to be more useful.

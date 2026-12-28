@@ -1,7 +1,7 @@
 /**
- * @file  Reactor_Remove_Resume_Test.cpp
+ * @file Reactor_Remove_Resume_Test.cpp
  *
- * This test verifies that ACE reactors only remove or resume the event
+ * @brief This test verifies that ACE reactors only remove or resume the event
  * handler used during an upcall, not another with same handle value.
  * There is are least one case where the event handler can change
  * during an upcall.  The event handler could be removed by another
@@ -14,6 +14,7 @@
  */
 
 #include "test_config.h"
+#include <iterator>
 #include "ace/Reactor.h"
 #include "ace/TP_Reactor.h"
 #include "ace/Pipe.h"
@@ -23,8 +24,6 @@
 #include <functional>
 
 int overall_result = 0;
-
-// ------------------------------------------------------------
 
 class Bogus_Handler : public ACE_Event_Handler
 {
@@ -61,9 +60,7 @@ Bogus_Handler::Bogus_Handler (ACE_Reactor * reactor,
      ACE_Event_Handler::Reference_Counting_Policy::ENABLED);
 }
 
-Bogus_Handler::~Bogus_Handler ()
-{
-}
+Bogus_Handler::~Bogus_Handler () = default;
 
 ACE_HANDLE
 Bogus_Handler::get_handle () const
@@ -87,7 +84,9 @@ Bogus_Handler::handle_close (ACE_HANDLE,
                              ACE_Reactor_Mask)
 {
   if (this->okay_to_close_)
+  {
     return 0;
+  }
 
   overall_result = -1;
 
@@ -103,8 +102,6 @@ Bogus_Handler::resume_handler ()
   // We don't want the reactor to resume this event handler.
   return ACE_APPLICATION_RESUMES_HANDLER;
 }
-
-// ------------------------------------------------------------
 
 class Bad_Handler : public ACE_Event_Handler
 {
@@ -154,9 +151,7 @@ Bad_Handler::Bad_Handler (ACE_Reactor * reactor,
      ACE_Event_Handler::Reference_Counting_Policy::ENABLED);
 }
 
-Bad_Handler::~Bad_Handler ()
-{
-}
+Bad_Handler::~Bad_Handler () = default;
 
 ACE_HANDLE
 Bad_Handler::get_handle () const
@@ -247,7 +242,6 @@ Bad_Handler::handle_input_result () const
      : -1);
 }
 
-// ------------------------------------------------------------
 int
 register_handler (ACE_Reactor * reactor,
                   ACE_HANDLE read_handle,
@@ -272,8 +266,6 @@ register_handler (ACE_Reactor * reactor,
   return 0;
 }
 
-// ------------------------------------------------------------
-
 int
 send_data (ACE_HANDLE write_handle)
 {
@@ -291,7 +283,7 @@ send_data (ACE_HANDLE write_handle)
     ACE::send_n (write_handle,
                  foo,
                  len,
-                 &timeout, // timeout
+                 std::addressof (timeout), // timeout
                  &bytes_transferred);
 
   if (result == -1
@@ -306,8 +298,6 @@ send_data (ACE_HANDLE write_handle)
   return 0;
 }
 
-// ------------------------------------------------------------
-
 int
 handle_events (ACE_Reactor & reactor,
                bool & okay_to_close)
@@ -315,7 +305,7 @@ handle_events (ACE_Reactor & reactor,
   ACE_Time_Value timeout (2);
 
   // Only one event handler should have been dispatched.
-  if (reactor.handle_events (&timeout) != 1)
+  if (reactor.handle_events (std::addressof (timeout)) != 1)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("Initial event dispatch failed\n")));
@@ -328,8 +318,7 @@ handle_events (ACE_Reactor & reactor,
       // dispatch the newly registered event handler.  No events
       // should be dispatched.
       timeout.sec (2);
-      int const result = reactor.handle_events (&timeout);
-
+      int const result = reactor.handle_events (std::addressof (timeout));
 
       if (result > 0)
         {
@@ -344,13 +333,13 @@ handle_events (ACE_Reactor & reactor,
                       ACE_TEXT ("Event loop failed unexpectedly\n")));
         }
       else
+      {
         return 0;
+      }
     }
 
   return -1;
 }
-
-// ------------------------------------------------------------
 
 using reactor_factory_type = std::unique_ptr<ACE_Reactor_Impl> (*)();
 
@@ -363,7 +352,6 @@ tp_reactor_factory ()
   return std::unique_ptr<ACE_Reactor_Impl> (new ACE_TP_Reactor);
 }
 
-// ------------------------------------------------------------
 /**
  * @struct Caller
  *
@@ -386,9 +374,7 @@ struct Run_Test
       };
 
     bool const * const begin = suspension_test;
-    bool const * const end =
-      suspension_test
-      + sizeof (suspension_test) / sizeof (suspension_test[0]);
+    bool const * const end = suspension_test + std::size (suspension_test);
 
     for (bool const * i = begin; i != end; ++i)
       {
@@ -405,7 +391,7 @@ struct Run_Test
                         ACE_TEXT ("** Running removal test **\n")));
           }
 
-        std::unique_ptr<ACE_Reactor_Impl> the_factory (factory ());
+        std::unique_ptr<ACE_Reactor_Impl> const the_factory (factory ());
         ACE_Reactor reactor (the_factory.get ());
 
         // In this test, it's only okay to close the Bogus_Handler
@@ -414,7 +400,7 @@ struct Run_Test
 
         ACE_Pipe the_pipe;
         if (the_pipe.open () != 0
-            || register_handler (&reactor,
+            || register_handler (std::addressof (reactor),
                                  the_pipe.read_handle (),
                                  okay_to_close,
                                  suspension_test) != 0
@@ -431,8 +417,6 @@ struct Run_Test
   }
 };
 
-// ------------------------------------------------------------
-
 int
 run_main (int, ACE_TCHAR *[])
 {
@@ -443,16 +427,20 @@ run_main (int, ACE_TCHAR *[])
       tp_reactor_factory
     };
 
-  static size_t const factory_count = sizeof (factories) / sizeof (factories[0]);
+  static size_t const factory_count = std::size (factories);
 
   std::for_each (factories, factories + factory_count, Run_Test ());
 
   if (overall_result != 0)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("Test failed.\n")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("Test failed.\n")));
+    }
   else
-    ACE_ERROR ((LM_INFO,
-                ACE_TEXT ("Test passed.\n")));
+    {
+      ACE_ERROR ((LM_INFO,
+                  ACE_TEXT ("Test passed.\n")));
+    }
 
   ACE_Event_Handler_var nullvar;
   if (!nullvar)

@@ -1,18 +1,19 @@
 #include "Server_Task.h"
+#include <memory>
 #include "TestS.h"
 #include "EventNode.h"
 
 #include "ace/Manual_Event.h"
 #include "tao/ORB_Core.h"
 
-Server_Task::Server_Task (const ACE_TCHAR *output,
+Server_Task::Server_Task (ACE_TCHAR const *output,
                           CORBA::ORB_ptr sorb,
                           ACE_Manual_Event &me,
                           ACE_Thread_Manager *thr_mgr)
   : ACE_Task_Base (thr_mgr)
-    , output_ (output)
-    , me_ (me)
-    , sorb_ (CORBA::ORB::_duplicate (sorb))
+  , output_ (output)
+  , me_ (me)
+  , sorb_ (CORBA::ORB::_duplicate (sorb))
 {
 }
 
@@ -21,16 +22,17 @@ Server_Task::svc ()
 {
  try
    {
-     CORBA::Object_var poa_object =
-       this->sorb_->resolve_initial_references("RootPOA");
+     CORBA::Object_var const poa_object = this->sorb_->resolve_initial_references ("RootPOA");
 
      PortableServer::POA_var root_poa =
        PortableServer::POA::_narrow (poa_object.in ());
 
      if (CORBA::is_nil (root_poa.in ()))
-       ACE_ERROR_RETURN ((LM_ERROR,
-                          " (%P|%t) Panic: nil RootPOA\n"),
-                         1);
+       {
+         ACE_ERROR_RETURN ((LM_ERROR,
+                            " (%P|%t) Panic: nil RootPOA\n"),
+                           1);
+       }
 
      PortableServer::POAManager_var poa_manager =
        root_poa->the_POAManager ();
@@ -52,16 +54,14 @@ Server_Task::svc ()
        this->sorb_->object_to_string (evNode.in ());
 
      // Output the IOR to the <this->output_>
-     FILE *output_file= ACE_OS::fopen (this->output_,
-                                       "w");
-     if (output_file == 0)
-       ACE_ERROR_RETURN ((LM_ERROR,
-                          "Cannot open output file for writing IOR: %s",
-                          this->output_),
-                         1);
+     {
+       std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+         ACE_OS::fopen (this->output_, "w"), &ACE_OS::fclose);
+       if (!output_file)
+         ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", this->output_), 1);
 
-     ACE_OS::fprintf (output_file, "%s", ior.in ());
-     ACE_OS::fclose (output_file);
+       ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+     }
 
      poa_manager->activate ();
 
@@ -72,16 +72,15 @@ Server_Task::svc ()
 
      ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
    }
- catch (const CORBA::BAD_INV_ORDER&)
+ catch (CORBA::BAD_INV_ORDER const &)
    {
-     // Periodically we get a bad inv order on fast machines.
-     // It's a false negative and is safe to ignore.
-   }
- catch (const CORBA::Exception& ex)
-   {
-     ex._tao_print_exception ("Exception caught:");
-     return 1;
-   }
+      // Periodically we get a bad inv order on fast machines. This false negative is safe to ignore.
+    }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception ("Exception caught:");
+      return 1;
+    }
 
- return 0;
+  return 0;
 }

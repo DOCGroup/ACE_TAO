@@ -1,7 +1,5 @@
-/* -*- C++ -*- */
 /**
  *  @file ORB_Run_Task.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -21,14 +19,15 @@
 class TAO_Notify_ORB_Run_Task : public ACE_Task_Base
 {
 public:
-  /// Constructor
   TAO_Notify_ORB_Run_Task (TAO_Notify_ORB_Objects& orb_objects);
-
-  /// Destructor
-  ~TAO_Notify_ORB_Run_Task ();
+  ~TAO_Notify_ORB_Run_Task () override = default;
+  TAO_Notify_ORB_Run_Task (TAO_Notify_ORB_Run_Task const&) = delete;
+  TAO_Notify_ORB_Run_Task (TAO_Notify_ORB_Run_Task&&) = delete;
+  TAO_Notify_ORB_Run_Task& operator= (TAO_Notify_ORB_Run_Task const&) = delete;
+  TAO_Notify_ORB_Run_Task& operator= (TAO_Notify_ORB_Run_Task&&) = delete;
 
   /// The thread entry point.
-  virtual int svc ();
+  int svc () override;
 
 private:
   /// ORB Objects.

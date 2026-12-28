@@ -6,10 +6,10 @@
 
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACE_Array<DataElement*> arr (10);
-  DataElement *elem = 0;
+  ACE_Array<DataElement *> arr (10);
+  DataElement *elem {};
   // Allocate and insert elements.
-  for (int i = 0; i < 10; i++)
+  for (int i = 0; i < 10; ++i)
     {
       ACE_NEW_RETURN (elem, DataElement (i), -1);
       arr[i] = elem;
@@ -23,10 +23,10 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_Array<DataElement*> copy = arr;
   ACE_ASSERT (copy == arr);
 
-  ACE_Array<DataElement*>::ITERATOR iter (arr);
+  ACE_Array<DataElement *>::ITERATOR iter (arr);
   while (!iter.done ())
     {
-      DataElement** data;
+      DataElement** data {};
       iter.next (data);
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("%d\n"), (*data)->getData ()));

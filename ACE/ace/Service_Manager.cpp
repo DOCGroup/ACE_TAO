@@ -53,7 +53,7 @@ ACE_Service_Manager::resume ()
 }
 
 int
-ACE_Service_Manager::open (const ACE_INET_Addr &sia)
+ACE_Service_Manager::open (ACE_INET_Addr const &sia)
 {
   ACE_TRACE ("ACE_Service_Manager::open");
 
@@ -189,9 +189,9 @@ int
 ACE_Service_Manager::list_services ()
 {
   ACE_TRACE ("ACE_Service_Manager::list_services");
-  ACE_Service_Repository_Iterator sri (*ACE_Service_Repository::instance (), 0);
+  ACE_Service_Repository_Iterator sri (*ACE_Service_Repository::instance (), false);
 
-  for (const ACE_Service_Type *sr;
+  for (ACE_Service_Type const *sr;
        sri.next (sr) != 0;
        sri.advance ())
     {
@@ -220,7 +220,7 @@ ACE_Service_Manager::list_services ()
 
       if (len > 0)
         {
-          ssize_t n = this->client_stream_.send_n (buf, len);
+          ssize_t const n = this->client_stream_.send_n (buf, len);
 
           if (n <= 0 && errno != EPIPE)
             {
@@ -234,8 +234,8 @@ ACE_Service_Manager::list_services ()
   return 0;
 }
 
-// Trigger a reconfiguration of the Service Configurator via its
-// svc.conf file.
+/// Trigger a reconfiguration of the Service Configurator via its
+/// svc.conf file.
 
 int
 ACE_Service_Manager::reconfigure_services ()
@@ -258,11 +258,11 @@ ACE_Service_Manager::reconfigure_services ()
                                                         sizeof ("done\n")));
 }
 
-// isolate the request-processing code
+// Isolate the request-processing code.
 void
 ACE_Service_Manager::process_request (ACE_TCHAR *request)
 {
-  ACE_TRACE("ACE_Service_Manager::process_request");
+  ACE_TRACE ("ACE_Service_Manager::process_request");
   ACE_TCHAR *p;
 
   // Kill trailing newlines.
@@ -280,7 +280,7 @@ ACE_Service_Manager::process_request (ACE_TCHAR *request)
       // Return a list of the configured services.
       this->list_services ();
     }
-  else if (ACE_OS::strcmp (request, ACE_TEXT ("reconfigure") )== 0)
+  else if (ACE_OS::strcmp (request, ACE_TEXT ("reconfigure")) == 0)
     {
       // Trigger a reconfiguration by re-reading the local <svc.conf> file.
       this->reconfigure_services ();
@@ -296,8 +296,7 @@ ACE_Service_Manager::process_request (ACE_TCHAR *request)
   // Additional management services may be handled here...
 }
 
-// Accept new connection from client and carry out the service they
-// request.
+/// Accept a new client connection and carry out the requested service.
 
 int
 ACE_Service_Manager::handle_input (ACE_HANDLE)
@@ -309,13 +308,12 @@ ACE_Service_Manager::handle_input (ACE_HANDLE)
   // created handle. This is because the newly created handle will
   // inherit the properties of the listen handle, including its event
   // associations.
-  bool reset_new_handle =
-    ACE_Reactor::instance ()->uses_event_associations ();
+  bool const reset_new_handle = ACE_Reactor::instance ()->uses_event_associations ();
 
   if (this->acceptor_.accept (this->client_stream_, // stream
                               nullptr, // remote address
                               nullptr, // timeout
-                              1, // restart
+                              true, // restart
                               reset_new_handle  // reset new handler
                               ) == -1)
     {
@@ -325,8 +323,8 @@ ACE_Service_Manager::handle_input (ACE_HANDLE)
   if (this->debug_)
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("client_stream fd = %d\n"),
-                 this->client_stream_.get_handle ()));
+                  ACE_TEXT ("client_stream fd = %H\n"),
+                  this->client_stream_.get_handle ()));
       ACE_INET_Addr sa;
 
       if (this->client_stream_.get_remote_addr (sa) == -1)
@@ -354,7 +352,7 @@ ACE_Service_Manager::handle_input (ACE_HANDLE)
   // '\n' or '\r' is found in the buffer, otherwise the buffer
   // contains an incomplete string.
 
-  int error;
+  int error {};
 
   do
     {
@@ -404,7 +402,7 @@ ACE_Service_Manager::handle_input (ACE_HANDLE)
       /* NOTREACHED */
     default:
       {
-        ACE_Event_Handler *old_signal_handler = nullptr;
+        ACE_Event_Handler *old_signal_handler {};
         ACE_Reactor::instance ()->register_handler (SIGPIPE,
                                                     this,
                                                     nullptr,

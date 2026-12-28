@@ -1,4 +1,5 @@
 #include "ace/Token.h"
+#include <memory>
 
 #if !defined (__ACE_INLINE__)
 # include "ace/Token.inl"
@@ -29,7 +30,7 @@ ACE_Token::dump () const
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nthread = %d"), ACE_Thread::self ()));
   // @@ Is there a portable way to do this?
   // ACELIB_DEBUG ((LM_DEBUG, "\nowner_ = %d", (long) this->owner_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nowner_ addr = %x"), &this->owner_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nowner_ addr = %x"), std::addressof (this->owner_)));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nwaiters_ = %d"), this->waiters_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nin_use_ = %d"), this->in_use_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nnesting level = %d"), this->nesting_level_));
@@ -89,16 +90,20 @@ void
 ACE_Token::ACE_Token_Queue::remove_entry (ACE_Token::ACE_Token_Queue_Entry *entry)
 {
   ACE_TRACE ("ACE_Token::ACE_Token_Queue::remove_entry");
-  ACE_Token_Queue_Entry *curr = nullptr;
-  ACE_Token_Queue_Entry *prev = nullptr;
+  ACE_Token_Queue_Entry *curr {};
+  ACE_Token_Queue_Entry *prev {};
 
   if (this->head_ == nullptr)
+  {
     return;
+  }
 
   for (curr = this->head_;
        curr != nullptr && curr != entry;
        curr = curr->next_)
-    prev = curr;
+    {
+      prev = curr;
+    }
 
   if (curr == nullptr)
     // Didn't find the entry...
@@ -113,7 +118,9 @@ ACE_Token::ACE_Token_Queue::remove_entry (ACE_Token::ACE_Token_Queue_Entry *entr
   // We need to update the tail of the list if we've deleted the last
   // entry.
   if (curr->next_ == nullptr)
+  {
     this->tail_ = prev;
+  }
 }
 
 //
@@ -126,20 +133,20 @@ ACE_Token::ACE_Token_Queue::insert_entry (ACE_Token::ACE_Token_Queue_Entry &entr
   if (this->head_ == nullptr)
     {
       // No other threads - just add me
-      this->head_ = &entry;
-      this->tail_ = &entry;
+      this->head_ = std::addressof (entry);
+      this->tail_ = std::addressof (entry);
     }
   else if (requeue_position == -1)
     {
       // Insert at the end of the queue.
-      this->tail_->next_ = &entry;
-      this->tail_ = &entry;
+      this->tail_->next_ = std::addressof (entry);
+      this->tail_ = std::addressof (entry);
     }
   else if (requeue_position == 0)
     {
       // Insert at head of queue.
       entry.next_ = this->head_;
-      this->head_ = &entry;
+      this->head_ = std::addressof (entry);
     }
   else
     // Insert in the middle of the queue somewhere.
@@ -148,18 +155,22 @@ ACE_Token::ACE_Token_Queue::insert_entry (ACE_Token::ACE_Token_Queue_Entry &entr
 
       ACE_Token::ACE_Token_Queue_Entry *insert_after = this->head_;
       while (requeue_position-- && insert_after->next_ != nullptr)
-        insert_after = insert_after->next_;
+        {
+          insert_after = insert_after->next_;
+        }
 
       entry.next_ = insert_after->next_;
 
       if (entry.next_ == nullptr)
-        this->tail_ = &entry;
+      {
+        this->tail_ = std::addressof (entry);
+      }
 
-      insert_after->next_ = &entry;
+      insert_after->next_ = std::addressof (entry);
     }
 }
 
-ACE_Token::ACE_Token (const ACE_TCHAR *name, void *any)
+ACE_Token::ACE_Token (ACE_TCHAR const *name, void *any)
   : lock_ (name, (ACE_mutexattr_t *) any),
     owner_ (ACE_OS::NULL_thread),
     in_use_ (0),
@@ -222,8 +233,8 @@ ACE_Token::shared_acquire (void (*sleep_hook_func)(void *),
 
   // Which queue we should end up in...
   ACE_Token_Queue *queue = (op_type == ACE_Token::READ_TOKEN
-                            ? &this->readers_
-                            : &this->writers_);
+                            ? std::addressof (this->readers_)
+                            : std::addressof (this->writers_));
 
   // Allocate queue entry on stack.  This works since we don't exit
   // this method's activation record until we've got the token.
@@ -262,7 +273,9 @@ ACE_Token::shared_acquire (void (*sleep_hook_func)(void *),
           // Note, this should obey whatever thread-specific interrupt
           // policy is currently in place...
           if (errno == EINTR)
+          {
             continue;
+          }
 
 #if defined (ACE_TOKEN_DEBUGGING)
           cerr << '(' << ACE_Thread::self () << ')'
@@ -274,9 +287,13 @@ ACE_Token::shared_acquire (void (*sleep_hook_func)(void *),
           // We come here if a timeout occurs or some serious
           // ACE_Condition object error.
           if (errno == ETIME)
-            timed_out = true;
+            {
+              timed_out = true;
+            }
           else
-            error = true;
+            {
+              error = true;
+            }
 
           // Stop the loop.
           break;
@@ -374,7 +391,7 @@ ACE_Token::renew (int requeue_position,
   // Determine which queue should this thread go to.
   ACE_Token::ACE_Token_Queue *this_threads_queue =
     this->in_use_ == ACE_Token::READ_TOKEN ?
-    &this->readers_ : &this->writers_;
+    std::addressof (this->readers_) : std::addressof (this->writers_);
 
   ACE_Token::ACE_Token_Queue_Entry my_entry (this->lock_,
                                              this->owner_);
@@ -408,7 +425,9 @@ ACE_Token::renew (int requeue_position,
           // Note, this should obey whatever thread-specific interrupt
           // policy is currently in place...
           if (errno == EINTR)
+          {
             continue;
+          }
 
 #if defined (ACE_TOKEN_DEBUGGING)
           cerr << '(' << ACE_Thread::self () << ')'
@@ -420,9 +439,13 @@ ACE_Token::renew (int requeue_position,
           // We come here if a timeout occurs or some serious
           // ACE_Condition object error.
           if (errno == ETIME)
-            timed_out = true;
+            {
+              timed_out = true;
+            }
           else
-            error = true;
+            {
+              error = true;
+            }
 
           // Stop the loop.
           break;
@@ -481,7 +504,9 @@ ACE_Token::release ()
 
   // Nested release...
   if (this->nesting_level_ > 0)
-    --this->nesting_level_;
+    {
+      --this->nesting_level_;
+    }
   else
     {
       //
@@ -513,18 +538,18 @@ ACE_Token::wakeup_next_waiter ()
     }
 
   // Wakeup next waiter.
-  ACE_Token_Queue *queue = nullptr;
+  ACE_Token_Queue *queue {};
 
   // Writer threads get priority to run first.
   if (this->writers_.head_ != nullptr)
     {
       this->in_use_ = ACE_Token::WRITE_TOKEN;
-      queue = &this->writers_;
+      queue = std::addressof (this->writers_);
     }
   else
     {
       this->in_use_ = ACE_Token::READ_TOKEN;
-      queue = &this->readers_;
+      queue = std::addressof (this->readers_);
     }
 
   // Wake up waiter and make it runable.

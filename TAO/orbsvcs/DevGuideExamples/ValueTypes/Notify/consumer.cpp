@@ -3,11 +3,9 @@
 // at minimum.
 
 #include "Event_i.h"
-
+#include <memory>
 #include "orbsvcs/CosEventCommS.h"
-
 #include "orbsvcs/CosNotifyChannelAdminC.h"
-
 #include "tao/corba.h"
 #include "tao/ORB_Core.h"
 
@@ -15,15 +13,15 @@
 #include <stdexcept>
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ec_ior_output_file = ACE_TEXT ("ec.ior");
-const ACE_TCHAR *hostname = ACE_TEXT ("localhost");
-const ACE_TCHAR *port = ACE_TEXT("8888");
+ACE_TCHAR const * ec_ior_output_file = ACE_TEXT ("ec.ior");
+ACE_TCHAR const * hostname = ACE_TEXT ("localhost");
+ACE_TCHAR const * port = ACE_TEXT("8888");
 //const char* notify_ior = "corbaloc::localhost:8888/NotifyEventChannelFactory";
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:h:p:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:h:p:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -38,7 +36,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'p':
         port = get_opts.opt_arg ();
         break;
-
       case '?':
       default:
       ;
@@ -49,13 +46,12 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 class TestConsumer : public POA_CosEventComm::PushConsumer
 {
-  int num_events_;
-
-  CosEventChannelAdmin::ConsumerAdmin_var admin_;
-  CosEventChannelAdmin::ProxyPushSupplier_var supplier_;
-  PortableServer::ObjectId_var id_;
-  int event_count_;
-  bool connected_;
+  int num_events_ {};
+  CosEventChannelAdmin::ConsumerAdmin_var admin_ {};
+  CosEventChannelAdmin::ProxyPushSupplier_var supplier_ {};
+  PortableServer::ObjectId_var id_ {};
+  int event_count_ {};
+  bool connected_ {};
   PortableServer::POA_ptr poa_;
   CORBA::ORB_ptr orb_;
 public:
@@ -84,14 +80,14 @@ public:
     CORBA::String_var ior = orb_->object_to_string (ec.in());
 
     // If the ec_ior_output_file exists, output the ior to it
-    if (ec_ior_output_file != 0)
+    if (ec_ior_output_file != nullptr)
       {
-        FILE *output_file= ACE_OS::fopen (ec_ior_output_file, ACE_TEXT("w"));
-        if (output_file == 0)
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (ec_ior_output_file, ACE_TEXT("w")), &ACE_OS::fclose);
+        if (!output_file)
           throw std::invalid_argument("Cannot open channel ior output file");
 
-        ACE_OS::fprintf (output_file, "%s", ior.in ());
-        ACE_OS::fclose (output_file);
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
     ACE_DEBUG((LM_DEBUG, "TestConsumer: write channel ior to file %s\n", ec_ior_output_file));
@@ -102,21 +98,25 @@ public:
 
     id_ = poa->activate_object(this);
     obj = poa->id_to_reference(id_.in());
-    CosEventComm::PushConsumer_var consumer = CosEventComm::PushConsumer::_narrow(obj.in());
+    CosEventComm::PushConsumer_var const consumer = CosEventComm::PushConsumer::_narrow(obj.in());
 
-    supplier_->connect_push_consumer(consumer.in());
+    supplier_->connect_push_consumer (consumer.in ());
     connected_ = true;
   }
 
-  virtual ~TestConsumer() {
-  }
+  ~TestConsumer () override = default;
 
-  virtual void disconnect_push_consumer()
+  TestConsumer (TestConsumer const &) = delete;
+  TestConsumer (TestConsumer &&) = delete;
+  TestConsumer &operator= (TestConsumer const &) = delete;
+  TestConsumer &operator= (TestConsumer &&) = delete;
+
+  void disconnect_push_consumer () override
   {
     std::cout << "disconnect_push_consumer()." << std::endl;
   }
 
-  virtual void push(const CORBA::Any& a)
+  void push (CORBA::Any const & a) override
   {
     MyEvent* vt {};
     a >>= vt;
@@ -132,7 +132,7 @@ public:
     if ( ++ event_count_ >= num_events_ && num_events_ > 0) {
       std::cout << "Consumer disconnecting after receiving "
                 << event_count_ << " events." << std::endl;
-      disconnect();
+      disconnect ();
     }
   }
 
@@ -140,12 +140,12 @@ public:
     try {
       if (connected_) {
         connected_ = false;
-        poa_->deactivate_object(id_.in());
-        supplier_->disconnect_push_supplier();
+        poa_->deactivate_object (id_.in ());
+        supplier_->disconnect_push_supplier ();
         orb_->shutdown(0);
         std::cout << "Consumer disconnected." << std::endl;
       }
-    } catch(const CORBA::Exception& e) {
+    } catch (CORBA::Exception const & e) {
       std::cerr << "TestConsumer::disconnect() exception: " << e << std::endl;
     }
   }
@@ -161,7 +161,9 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[]) {
     CORBA::ORB_var orb = CORBA::ORB_init(ac, av);
 
     if (parse_args (ac, av) != 0)
+    {
       return 1;
+    }
 
     CORBA::ValueFactoryBase_var factory = new MyEventFactory;
     CORBA::String_var id = _tc_MyEvent->id();
@@ -196,12 +198,12 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[]) {
     }
 
     poa->destroy(1, 1);
-    orb->destroy();
+    orb->destroy ();
 
     return 0;
-  } catch(const CORBA::Exception& e) {
+  } catch (CORBA::Exception const & e) {
     std::cerr << "Consumer: main() exception: " << e << std::endl;
-  } catch(const std::invalid_argument& e) {
+  } catch (std::invalid_argument const & e) {
     std::cerr << "Consumer: main() exception: " << e.what () << std::endl;
   } catch(...) {
     std::cerr << "Consumer: main() unknown exception: " << std::endl;

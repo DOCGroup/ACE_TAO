@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   AMI_Primary_Replication_Strategy.h
- *
+ *  @file AMI_Primary_Replication_Strategy.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 
 #ifndef AMI_PRIMARY_REPLICATION_STRATEGY_H
 #define AMI_PRIMARY_REPLICATION_STRATEGY_H
@@ -32,28 +27,34 @@ class AMI_Primary_Replication_Strategy : public Replication_Strategy
                                , public ACE_Task_Base
 {
 public:
+  AMI_Primary_Replication_Strategy (AMI_Primary_Replication_Strategy const &) = delete;
+  AMI_Primary_Replication_Strategy (AMI_Primary_Replication_Strategy &&) = delete;
+  AMI_Primary_Replication_Strategy & operator= (AMI_Primary_Replication_Strategy const &) = delete;
+  AMI_Primary_Replication_Strategy & operator= (AMI_Primary_Replication_Strategy &&) = delete;
   /**
    * @param mt Specifies whether multithreaded ORB is used.
    */
   AMI_Primary_Replication_Strategy(bool mt);
-  virtual ~AMI_Primary_Replication_Strategy();
-  virtual void replicate_request(const FTRT::State& state,
+  ~AMI_Primary_Replication_Strategy() override;
+
+  void replicate_request(FTRT::State const& state,
                                    RollbackOperation rollback,
-                                   const FtRtecEventChannelAdmin::ObjectId& oid);
-  virtual void add_member(const FTRT::ManagerInfo & info,
-                          CORBA::ULong object_group_ref_version);
-  virtual int  acquire_read ();
-  virtual int  acquire_write ();
-  virtual int  release ();
+                                   FtRtecEventChannelAdmin::ObjectId const& oid) override;
+  void add_member(FTRT::ManagerInfo const& info,
+                  CORBA::ULong object_group_ref_version) override;
+  int acquire_read () override;
+  int acquire_write () override;
+  int release () override;
   PortableServer::POA_ptr poa() { return poa_.in(); }
   CORBA::ORB_ptr orb() { return orb_.in();}
+
 private:
-  virtual int svc ();
+  int svc () override;
   CORBA::ORB_var orb_;
   PortableServer::POA_var root_poa_;
   PortableServer::POA_var poa_;
   PortableServer::POAManager_var mgr_;
-  bool running_;
+  bool running_ {};
   UpdateableHandler handler_;
   ACE_SYNCH_RW_MUTEX* mutex_;
 };

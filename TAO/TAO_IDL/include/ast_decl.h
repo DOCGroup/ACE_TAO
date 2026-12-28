@@ -1,4 +1,3 @@
-// -*- C++ -*-
 /*
 
 COPYRIGHT
@@ -66,17 +65,23 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 #ifndef _AST_DECL_AST_DECL_HH
 #define _AST_DECL_AST_DECL_HH
 
+#include <memory>
+#include <optional>
+#include <string>
+#include <vector>
+
 #include "utl_scoped_name.h"
 #include "ast_annotation_appls.h"
 
 #include "ace/os_include/sys/os_types.h"
+#include "ace/Log_Msg.h"
 #include "ace/SString.h"
-#include "ace/Vector_T.h"
 
 class Identifier;
 class UTL_Scope;
-class UTL_String;
 class ast_visitor;
+
+namespace tao_yy { class parser; }
 
 /**
  * This class is needed (only for g++) to get around a bug in g++ which
@@ -90,11 +95,10 @@ class TAO_IDL_FE_Export COMMON_Base
 protected:
   COMMON_Base (bool local = false,
                bool abstract = false);
-
   virtual ~COMMON_Base ();
 
 public:
-  // A no-op, overridden in the child classes.
+  /// Release resources owned by the node. The base implementation does nothing.
   virtual void destroy ();
 
   // Accessor needs to get overridden for a few types.
@@ -118,12 +122,13 @@ protected:
  * useful for BEs to be able to distinguish the real type of a node given only
  * a superclass. Additionally AST_Decl nodes record the scope of definition,
  * the file name and line number where they were defined, whether this was
- * defined by the compiler, whether this is the main file or an #include'd
- * file, among other things.
+ * defined by the compiler, whether this is the main file or an included file,
+ * among other things.
  */
 class TAO_IDL_FE_Export AST_Decl : public virtual COMMON_Base
 {
 public:
+  AST_Decl () = delete;
   // Enum defining the different kinds of AST nodes.
   enum NodeType {
         NT_module                   // Denotes a module
@@ -183,6 +188,10 @@ public:
   AST_Decl (NodeType type,
             UTL_ScopedName *n,
             bool anonymous = false);
+  AST_Decl (AST_Decl const &) = delete;
+  AST_Decl (AST_Decl &&) = delete;
+  AST_Decl &operator= (AST_Decl const &) = delete;
+  AST_Decl &operator= (AST_Decl &&) = delete;
 
   /**
    * A sort of copy constructor that creates a copy of the AST_Decl for a new
@@ -193,11 +202,9 @@ public:
   AST_Decl (
     UTL_ScopedName *name,
     AST_Decl *other);
+  ~AST_Decl () override;
 
-  virtual ~AST_Decl ();
-
-  // Cleanup method.
-  virtual void destroy ();
+  void destroy () override;
 
   // If this decl has been found, some types need to be
   // moved onto their true definitions etc. Defaults to
@@ -205,129 +212,130 @@ public:
   virtual AST_Decl *adjust_found (bool ignore_fwd, bool full_def_only);
 
   // Is this decl a forward declared type (default false)
-  virtual bool is_fwd ();
+  virtual bool is_fwd () const;
 
   // Data Accessors.
 
-  bool imported ();
+  bool imported () const;
   void set_imported (bool is_it);
 
-  bool in_main_file ();
+  bool in_main_file () const;
   void set_in_main_file (bool is_it);
 
-  UTL_Scope *defined_in ();
+  UTL_Scope *defined_in () const;
   void set_defined_in (UTL_Scope *);
 
-  NodeType node_type ();
+  NodeType node_type () const;
 
-  long line ();
+  long line () const;
   void set_line (long l);
 
-  ACE_CString & file_name ();
-  void set_file_name (ACE_CString s);
+  std::string const& file_name () const;
+  void set_file_name (std::string const& s);
 
-  UTL_ScopedName *name ();
+  UTL_ScopedName *name () const;
 
-  UTL_ScopedName *compute_name (const char *prefix,
-                                const char *suffix);
-  // Variation of the <name>. Computes scoped name string, applying
-  // prefix and suffix to the local name component.
+  /// Compute a scoped name with a prefix and suffix on the local name.
+  UTL_ScopedName *compute_name (std::string const& prefix,
+                                std::string const& suffix) const;
 
   void set_name (UTL_ScopedName *n);
 
   Identifier *local_name () const;
   void local_name (Identifier *id);
 
-  Identifier *compute_local_name (const char *prefix,
-                                  const char *sufix);
-  // Apply prefix and suffix to the local name and return.
+  /// Return the stringified full name.
+  virtual std::string const& full_name () const;
 
-  virtual const char *full_name ();
-  // Return the stringified full name.
+  /// Return the flattened full scoped name.
+  virtual std::string const& flat_name () const;
 
-  virtual const char *flat_name ();
-  // Return the flattened full scoped name.
+  /// @name Repository ID accessors
+  /// @{
+  std::string const& repoID () const;
+  void repoID (std::string const& value);
+  void clear_repoID ();
+  /// @}
 
-  const char *repoID ();
-  void repoID (char *value);
-  // Accessors for the repository ID.
+  /// @name Repository ID prefix accessors
+  /// @{
+  std::string const& prefix () const;
+  void prefix (std::string const& value);
+  /// @}
 
-  const char *prefix ();
-  void prefix (const char *value);
-  // Accessors for the repository ID prefix.
+  /// @name Version accessors
+  /// @{
+  std::string const& version () const;
+  void version (std::string const& value);
+  /// @}
 
-  const char *version ();
-  void version (char *value);
-  // Accessors for the version_ member.
-
+  /// @name Anonymous flag accessors
+  /// @{
   bool anonymous () const;
   void anonymous (bool val);
-  // Accessors for the anonymous_ member.
+  /// @}
 
+  /// @name Type ID flag accessors
+  /// @{
   bool typeid_set () const;
   void typeid_set (bool val);
-  // Accessors for the typeid_set_ member.
+  /// @}
 
-  void set_id_with_typeid (char *value);
-  // Called by a 'typeId' declaration.
+  /// Called by a typeId declaration.
+  void set_id_with_typeid (std::string const& value);
 
-  void set_prefix_with_typeprefix (const char *value);
-  // Called by a 'type_prefix' declaration.
+  /// Called by a type_prefix declaration.
+  void set_prefix_with_typeprefix (std::string const& value);
 
   // If there is _cxx_ in the beginning, we will remove that and keep
   // a copy of the original name. TAO IDL's front end adds _cxx_
   // prefix to the all the reserved keywords. But when we invoke the
   // operation remotely, we should be sending only the name with out
   // "_cxx_" prefix.
-  Identifier *original_local_name ();
-  void original_local_name (Identifier *);
+  std::string const& original_local_name () const;
+  void original_local_name (std::string const&);
 
   // To be overridden by the subclasses interface, struct, union, and
   // the corresponding forward declaration classes.
   virtual bool is_defined ();
 
-  // AST Dumping.
+  /// Write the declaration to @a o.
   virtual void dump (ACE_OSTREAM_TYPE &o);
 
-  // Visiting.
+  /// Dispatch this declaration to @a visitor and return its result.
   virtual int ast_accept (ast_visitor *visitor);
 
   // Other operations
 
-  // Return TRUE if "this" has "s" as an ancestor.
-  bool has_ancestor (AST_Decl *s);
+  /// @return true if @a s is an ancestor of this declaration.
+  bool has_ancestor (AST_Decl const *s) const;
 
-  // Return TRUE if "this" is a child of "s".
-  bool is_child (AST_Decl *s);
+  /// @return true if this declaration is a child of @a s.
+  bool is_child (AST_Decl *s) const;
 
-  bool is_nested ();
-  // Determines if we are inside of a nested scope or not.
+  /// Whether this declaration is inside a nested scope.
+  bool is_nested () const;
 
   UTL_ScopedName *last_referenced_as () const;
   void last_referenced_as (UTL_ScopedName *n);
 
   // Accessors for the prefix_scope_ member.
-  UTL_Scope *prefix_scope ();
+  UTL_Scope *prefix_scope () const;
   void prefix_scope (UTL_Scope *s);
 
   // Useful for GIOP to know if a wstring is being marshaled.
   virtual int contains_wstring ();
   void contains_wstring (int val);
 
-  // Additional checks when we think we have caught an IDL
-  // masking scope error in a lookup, which starts simply with
-  // a comparison of names in a scope masking queue.
-  bool masking_checks (AST_Decl *mod);
-
   // Accessors for the member.
   bool in_tmpl_mod_not_aliased () const;
   void in_tmpl_mod_not_aliased (bool val);
 
-  /// Set and get annotations for this IDL element
-  ///{
-  void annotation_appls (const AST_Annotation_Appls &annotations);
+  /// @name Annotations for this IDL element
+  /// @{
+  void annotation_appls (AST_Annotation_Appls const &annotations);
   AST_Annotation_Appls &annotation_appls ();
-  ///}
+  /// @}
 
   /**
    * Dump Annotations AST
@@ -337,9 +345,7 @@ public:
    */
   void dump_annotations (ACE_OSTREAM_TYPE &o, bool print_inline = false);
 
-  /**
-   * Dump Object with Annotations
-   */
+  /// Dump the object with annotations.
   void dump_with_annotations (ACE_OSTREAM_TYPE &o, bool inline_annotations= false);
 
   /**
@@ -351,29 +357,19 @@ public:
   friend ACE_OSTREAM_TYPE &
   operator<< (ACE_OSTREAM_TYPE &o, AST_Decl &d);
 
-  /**
-   * Returns true if annotations are valid to use on this
-   */
+  /// Whether annotations are valid for this declaration.
   virtual bool annotatable () const;
 
-  /**
-   * Return true if annotations are dumped inline when using <<
-   */
+  /// Whether annotations are dumped inline when using operator<<.
   virtual bool dump_annotations_inline () const;
 
-  /**
-   * Return true if annotations are dumped at all when using <<
-   */
+  /// Whether annotations are dumped when using operator<<.
   virtual bool auto_dump_annotations () const;
 
-  /**
-   * True if defined using idl_global->eval()
-   */
+  /// Whether this declaration was defined using idl_global->eval().
   virtual bool builtin () const;
 
-  /**
-   * True if the node should be dumped
-   */
+  /// Whether the node should be dumped.
   virtual bool should_be_dumped () const;
 
   /**
@@ -383,111 +379,106 @@ public:
    */
   virtual AST_Annotation_Appls &annotations ();
 
-  /**
-   * Should AMI visit this node?
-   */
-  virtual bool ami_visit ();
+  /// Whether AMI should visit this node.
+  virtual bool ami_visit () const;
 
-  virtual const char *node_type_name() const;
+  virtual std::string node_type_name () const;
 
 protected:
   // These are not private because they're used by
   // be_predefined_type' constructor and can be called
   // from be_decl.
 
-  char *repoID_;
-  // Repository ID.
+  /// Repository ID.
+  mutable std::string repoID_;
 
-  char *flat_name_;
-  // Flattened fully scoped name.
+  /// Flattened fully scoped name.
+  mutable std::string flat_name_;
 
-  int contains_wstring_;
-  // If we are a scope, do we contain a wstring at some level?
+  /// Whether this scope contains a wstring at some level.
+  int contains_wstring_ {-1};
 
-  void dump_i (ACE_OSTREAM_TYPE &o, const char *s) const;
+  void dump_i (ACE_OSTREAM_TYPE &o, std::string const& s) const;
 
-  void compute_repoID ();
-  // Computes the repoID.
+  /// Compute the repository ID.
+  void compute_repoID () const;
 
+  /// Compute the stringified scoped name.
   void compute_full_name ();
-  // Computes the stringified scoped name.
 
-  void compute_flat_name ();
-  // Compute the flattened fully scoped name.
+  /// Compute the flattened fully scoped name.
+  void compute_flat_name () const;
 
-  static const char *node_type_to_string (NodeType nt);
-  // Convert a NodeType to a string for dumping.
+  /// Convert a NodeType to a string for dumping.
+  static std::string node_type_to_string (NodeType nt);
 
   /// Annotations applied to this IDL element
-  AST_Annotation_Appls *annotation_appls_;
+  std::unique_ptr<AST_Annotation_Appls> annotation_appls_;
 
-  /**
-   * True if defined using idl_global->eval()
-   */
+  /// Whether this declaration was defined using idl_global->eval().
   bool builtin_;
 
 private:
   // Data
 
+  /// Whether this declaration was imported.
   bool pd_imported;
-  // Imported?
 
+  /// Whether this declaration is defined in the main file.
   bool pd_in_main_file;
-  // Defined in main file?
 
+  /// Scope.
   UTL_Scope *pd_defined_in;
-  // Scope.
 
+  /// Node type.
   NodeType pd_node_type;
-  // What kind of node.
 
+  /// Line defined in.
   long pd_line;
-  // Line defined in.
 
-  ACE_CString pd_file_name;
-  // What file defined in.
+  /// File defined in.
+  std::string pd_file_name;
 
-  UTL_ScopedName *pd_name;
+  std::unique_ptr<UTL_ScopedName> pd_name;
 
-  Identifier *pd_local_name;
-  // Name in scope.
+  /// Name in scope.
+  std::unique_ptr<Identifier> pd_local_name;
 
-  Identifier *pd_original_local_name;
-  // _cxx_ removed if any.
+  /// Local name with any _cxx_ prefix removed.
+  std::string pd_original_local_name;
 
-  char *full_name_;
-  // Our full scoped name.
+  /// Full scoped name.
+  std::string full_name_;
 
-  char *prefix_;
-  // The repository ID prefix.
+  /// Repository ID prefix.
+  std::string prefix_;
 
-  char *version_;
-  // Set by #pragma version.
+  /// Version set by \#pragma version.
+  mutable std::string version_;
 
+  /// Whether this is an anonymous type without a repository ID.
   bool anonymous_;
-  // Are we an anonymous (no repo ID) type?
 
-  bool typeid_set_;
-  // Has our repo id been set by a typeId declaration?
+  /// Whether the repository ID was set by a typeId declaration.
+  bool typeid_set_ {};
 
-  UTL_ScopedName *last_referenced_as_;
-  // Temporary holder of the most recent way we were reference.
-  // The top level component of this is added to pd_name_referenced.
+  /// Most recent reference name; its top-level component is added to
+  /// pd_name_referenced.
+  std::unique_ptr<UTL_ScopedName> last_referenced_as_;
 
   // The scope in which our prefix, if any, was assigned.
-  UTL_Scope *prefix_scope_;
+  UTL_Scope *prefix_scope_ {};
 
-  bool in_tmpl_mod_not_aliased_;
-  // false by default - if true, we can't be referenced.
-
-  void compute_full_name (UTL_ScopedName *n);
-  // Compute the full name of an AST node.
-
-  void set_prefix_with_typeprefix_r (const char *value,
+  void set_prefix_with_typeprefix_r (std::string const& value,
                                      UTL_Scope *appeared_in);
-  // Non-top-level version of set_prefix_with_typeprefix.
+
+  /// If true, this declaration cannot be referenced. False by default.
+  bool in_tmpl_mod_not_aliased_;
+
+  /// Compute the full name of an AST node.
+  void compute_full_name (UTL_ScopedName *n);
 };
 
-typedef ACE_Vector<AST_Decl*> AST_Decls;
+using AST_Decls = std::vector<AST_Decl*>;
 
 #endif           // _AST_DECL_AST_DECL_HH

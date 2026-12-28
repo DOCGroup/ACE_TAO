@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <memory>
 #include "EventChannelFactory_i.h"
 #include "ace/Task.h"
 #include "ace/SString.h"
@@ -14,7 +15,7 @@ int parse_args(int argc, ACE_TCHAR* argv[])
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("i:k:o:"));
   int opt;
 
-  int result = 0;
+  int result {};
   while ((opt = get_opt ()) != EOF)
   {
     switch (opt)
@@ -37,24 +38,27 @@ int parse_args(int argc, ACE_TCHAR* argv[])
   if (result == -1 || (id.length () == 0 && output.length () == 0))
   {
     ORBSVCS_DEBUG ((LM_DEBUG,
-      ACE_TEXT("Usage: %s\n")
-      ACE_TEXT("  [-i id]  set the id that is used to register to the naming service\n")
-      ACE_TEXT("  [-k kind] set the kind that is used to register to the naming service\n")
-      ACE_TEXT("  [-o filename] set the output file name for the IOR\n")
-      ACE_TEXT("\n"),
-      argv[0]));
+      ACE_TEXT ("Usage: %s\n")
+      ACE_TEXT ("  [-i id]  set the id that is used to register to the naming service\n")
+      ACE_TEXT ("  [-k kind] set the kind that is used to register to the naming service\n")
+      ACE_TEXT ("  [-o filename] set the output file name for the IOR\n")
+      ACE_TEXT ("\n"),
+      argv [0]));
     return -1;
   }
   return 0;
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 {
-  try{
+  try
+  {
     CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) == -1)
+    {
       return -1;
+    }
 
     CORBA::Object_var obj =
       orb->resolve_initial_references ("RootPOA");
@@ -75,53 +79,49 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     if (id.length()) {
       CORBA::Object_var namng_contex_object =
-        orb->resolve_initial_references("NameService");
+        orb->resolve_initial_references ("NameService");
 
       CosNaming::NamingContext_var naming_context =
-        CosNaming::NamingContext::_narrow(namng_contex_object.in());
+        CosNaming::NamingContext::_narrow (namng_contex_object.in ());
 
       // register to naming service
-      CosNaming::Name name(1);
-      name.length(1);
+      CosNaming::Name name (1);
+      name.length (1);
       name[0].id = CORBA::string_dup(id.c_str());
       if (kind.length())
         name[0].kind = CORBA::string_dup(kind.c_str());
 
-      naming_context->bind(name, event_channel_factory.in());
+      naming_context->bind (name, event_channel_factory.in ());
 
       ORBSVCS_DEBUG((LM_DEBUG, "Register to naming service with %s", id.c_str()));
       if (kind.length())
         ORBSVCS_DEBUG((LM_DEBUG, ", %s", kind.c_str()));
-      ORBSVCS_DEBUG((LM_DEBUG,"\n"));
+      ORBSVCS_DEBUG ((LM_DEBUG, "\n"));
     }
 
     if (output.length()) {
       // get the IOR of factory
-      CORBA::String_var str = orb->object_to_string(event_channel_factory.in());
+      CORBA::String_var str = orb->object_to_string (event_channel_factory.in ());
 
       if (ACE_OS::strcmp(output.c_str(), ACE_TEXT("")) != 0)
       {
-        FILE *output_file=
-          ACE_OS::fopen (output.c_str(),
-          ACE_TEXT("w"));
-        if (output_file == 0)
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (output.c_str(), ACE_TEXT("w")), &ACE_OS::fclose);
+        if (!output_file)
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
           "Cannot open output file for writing IOR: %s",
           output.c_str()),
           1);
-        ACE_OS::fprintf (output_file, "%s", str.in ());
-        ACE_OS::fclose (output_file);
+        ACE_OS::fprintf (output_file.get (), "%s", str.in ());
       }
     }
 
-
-    orb->run();
+    orb->run ();
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
   {
     ex._tao_print_exception ("A CORBA Exception occurred.");
   }
-
 
   return 0;
 }

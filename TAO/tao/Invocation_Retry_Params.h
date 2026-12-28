@@ -1,11 +1,7 @@
-/* -*- C++ -*-  */
-//=============================================================================
 /**
- *  @file   Invocation_Retry_Params.h
- *
+ *  @file Invocation_Retry_Params.h
  *  @author Byron Harris (harrisb@ociweb.com)
  */
-//=============================================================================
 
 #ifndef TAO_INVOCATION_RETRY_PARAMS_H
 #define TAO_INVOCATION_RETRY_PARAMS_H
@@ -33,7 +29,7 @@ namespace TAO
   {
     Invocation_Retry_Params();
 
-    typedef ACE_Array_Map<int, int> exception_limit_map_type;
+    using exception_limit_map_type = ACE_Array_Map<int, int>;
 
     /**
      * The maximum number of retry attempts per exception type
@@ -47,10 +43,11 @@ namespace TAO
      * if the the connection to the server is closed when
      * trying to get a reply.
      */
-    int forward_on_reply_closed_limit_;
+    int forward_on_reply_closed_limit_ {};
 
     /**
-     * The delay to use between cycles of base and forward profiles.
+     * The delay to use between cycles of base and forward profiles. Defaults
+     * to 0.1 seconds.
      */
     ACE_Time_Value init_retry_delay_;
   };

@@ -2,12 +2,13 @@
 #define guard_unbounded_octet_sequence_hpp
 /**
  * @file
- *
  * @brief Implement octet sequences
- *
  * @author Johnny Willemsen
  */
 #include "tao/orbconf.h"
+#include <cstring>
+#include <memory>
+#include <utility>
 
 #include "tao/Unbounded_Value_Sequence_T.h"
 #include "ace/OS_NS_string.h"
@@ -31,17 +32,17 @@ template<>
 class TAO_Export unbounded_value_sequence<CORBA::Octet>
 {
 public:
-  typedef CORBA::Octet value_type;
-  typedef CORBA::Octet element_type;
-  typedef CORBA::Octet const const_value_type;
-  typedef value_type & subscript_type;
-  typedef value_type const & const_subscript_type;
-  typedef ::CORBA::ULong size_type;
+  using value_type = CORBA::Octet;
+  using element_type = CORBA::Octet;
+  using const_value_type = CORBA::Octet const;
+  using subscript_type = value_type &;
+  using const_subscript_type = value_type const &;
+  using size_type = ::CORBA::ULong;
 
-  typedef details::unbounded_value_allocation_traits<value_type,true> allocation_traits;
-  typedef details::value_traits<value_type,true> element_traits;
-  typedef details::generic_sequence<value_type, allocation_traits, element_traits> implementation_type;
-  typedef details::range_checking<value_type,true> range;
+  using allocation_traits = details::unbounded_value_allocation_traits<value_type, true>;
+  using element_traits = details::value_traits<value_type, true>;
+  using implementation_type = details::generic_sequence<value_type, allocation_traits, element_traits>;
+  using range = details::range_checking<value_type, true>;
 
   inline unbounded_value_sequence()
     : maximum_ (allocation_traits::default_maximum())
@@ -70,14 +71,17 @@ public:
   {}
   inline ~unbounded_value_sequence() {
     if (mb_)
-      ACE_Message_Block::release (mb_);
+      {
+        ACE_Message_Block::release (mb_);
+      }
     if (release_)
-      freebuf(buffer_);
+      {
+        freebuf(buffer_);
+      }
   }
   /// Create a sequence of octets from a single message block (i.e. it
   /// ignores any chaining in the message block).
-  inline unbounded_value_sequence (CORBA::ULong length,
-                                                 const ACE_Message_Block* mb)
+  inline unbounded_value_sequence (CORBA::ULong length, ACE_Message_Block const *mb)
     : maximum_ (length)
     , length_ (length)
     , buffer_ (reinterpret_cast <CORBA::Octet *>(mb->rd_ptr ()))
@@ -204,7 +208,7 @@ public:
 
   // moved inside the class to resolve namespace lookup issues.
   // This is a replacement for the commented block below.
-  inline bool operator== (const unbounded_value_sequence & rhs) const {
+  inline bool operator== (unbounded_value_sequence const &rhs) const {
     unbounded_value_sequence const & lhs = *this;
     CORBA::ULong const len = lhs.length();
 
@@ -214,10 +218,10 @@ public:
       (len == rhs.length()
        && (len == 0
            ? true
-           : ACE_OS::memcmp(&lhs[0], &rhs[0], len) == 0));
+           : std::memcmp (&lhs[0], &rhs[0], len) == 0));
   }
 
-  inline bool operator!= (const unbounded_value_sequence & rhs) const
+  inline bool operator!= (unbounded_value_sequence const &rhs) const
   {
     return !this->operator==(rhs);
   }
@@ -243,14 +247,14 @@ public:
   }
 
   /// Replaces the current buffer with @a mb, using only @a length bytes.
-  /// It takes a duplicate of <mb> so the user still owns it.
-  inline void replace (CORBA::ULong length, const ACE_Message_Block* mb) {
+  /// It takes a duplicate of @a mb so the user still owns it.
+  inline void replace (CORBA::ULong length, ACE_Message_Block const *mb) {
     unbounded_value_sequence s (length, mb);
     swap (s);
   }
 
   unbounded_value_sequence (
-    const unbounded_value_sequence &rhs)
+    unbounded_value_sequence const &rhs)
     : maximum_ (0)
     , length_ (0)
     , buffer_(nullptr)
@@ -274,7 +278,7 @@ public:
     else
       {
         size_t offset = 0;
-        for (const ACE_Message_Block *i = rhs.mb_; i != nullptr; i = i->cont ())
+        for (ACE_Message_Block const *i = rhs.mb_; i != nullptr; i = i->cont ())
           {
             ACE_OS::memcpy (tmp.buffer_ + offset,
                             i->rd_ptr (),
@@ -287,11 +291,48 @@ public:
   }
 
   unbounded_value_sequence &
-  operator= (const unbounded_value_sequence & rhs)
+  operator= (unbounded_value_sequence const &rhs)
   {
     unbounded_value_sequence tmp(rhs);
     swap(tmp);
     return * this;
+  }
+
+  unbounded_value_sequence (unbounded_value_sequence &&rhs)
+    : maximum_ (0)
+    , length_ (0)
+    , buffer_ (nullptr)
+    , release_ (false)
+    , mb_ (nullptr)
+  {
+    if (rhs.release_ || rhs.mb_ != nullptr)
+      {
+        maximum_ = rhs.maximum_;
+        length_ = rhs.length_;
+        buffer_ = rhs.buffer_;
+        release_ = rhs.release_;
+        mb_ = rhs.mb_;
+        rhs.maximum_ = 0;
+        rhs.length_ = 0;
+        rhs.buffer_ = nullptr;
+        rhs.release_ = false;
+        rhs.mb_ = nullptr;
+      }
+    else
+      {
+        unbounded_value_sequence tmp (static_cast<unbounded_value_sequence const &> (rhs));
+        this->swap (tmp);
+      }
+  }
+
+  unbounded_value_sequence &operator= (unbounded_value_sequence &&rhs)
+  {
+    if (this != std::addressof (rhs))
+      {
+        unbounded_value_sequence tmp (std::move (rhs));
+        this->swap (tmp);
+      }
+    return *this;
   }
 
 private:
@@ -324,8 +365,8 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 // resurrected if need be
 inline
 bool
-operator== (const TAO_VERSIONED_NAMESPACE_NAME::TAO::unbounded_value_sequence<CORBA::Octet> & lhs,
-            const TAO_VERSIONED_NAMESPACE_NAME::TAO::unbounded_value_sequence<CORBA::Octet> & rhs)
+operator== (TAO_VERSIONED_NAMESPACE_NAME::TAO::unbounded_value_sequence<CORBA::Octet> const & lhs,
+            TAO_VERSIONED_NAMESPACE_NAME::TAO::unbounded_value_sequence<CORBA::Octet> const & rhs)
 {
   ::CORBA::ULong const rlen = rhs.length ();
 
@@ -334,17 +375,17 @@ operator== (const TAO_VERSIONED_NAMESPACE_NAME::TAO::unbounded_value_sequence<CO
       return false;
     }
 
-  const CORBA::Octet * rhs_buff = rhs.get_buffer ();
-  const CORBA::Octet * lhs_buff = lhs.get_buffer ();
-  const bool result = (ACE_OS::memcmp (lhs_buff, rhs_buff, rlen) == 0);
+  CORBA::Octet const *rhs_buff = rhs.get_buffer ();
+  CORBA::Octet const *lhs_buff = lhs.get_buffer ();
+  bool const result = (std::memcmp (lhs_buff, rhs_buff, rlen) == 0);
 
   return result;
 }
 
 inline
 bool
-operator!= (const TAO_VERSIONED_NAMESPACE_NAME::TAO::unbounded_value_sequence<CORBA::Octet> & lhs,
-            const TAO_VERSIONED_NAMESPACE_NAME::TAO::unbounded_value_sequence<CORBA::Octet> & rhs)
+operator!= (TAO_VERSIONED_NAMESPACE_NAME::TAO::unbounded_value_sequence<CORBA::Octet> const & lhs,
+            TAO_VERSIONED_NAMESPACE_NAME::TAO::unbounded_value_sequence<CORBA::Octet> const & rhs)
 {
   return !(lhs == rhs);
 }

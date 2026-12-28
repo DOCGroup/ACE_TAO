@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_wait.h
- *
- *  declarations for waiting
- *
+ *  @file os_wait.h
+ *  @brief declarations for waiting
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_SYS_OS_WAIT_H
 #define ACE_OS_INCLUDE_SYS_OS_WAIT_H

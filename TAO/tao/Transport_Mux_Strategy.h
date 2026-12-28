@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Transport_Mux_Strategy.h
- *
+ *  @file Transport_Mux_Strategy.h
  *  @author  Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_TRANSPORT_MUX_STRATEGY_H
 #define TAO_TRANSPORT_MUX_STRATEGY_H
@@ -37,9 +32,9 @@ class TAO_Pluggable_Reply_Params;
 class TAO_Export TAO_Transport_Mux_Strategy
 {
 public:
+  TAO_Transport_Mux_Strategy () = delete;
   /// Base class constructor.
   TAO_Transport_Mux_Strategy (TAO_Transport *transport);
-
   /// Base class destructor.
   virtual ~TAO_Transport_Mux_Strategy ();
 
@@ -86,7 +81,6 @@ public:
 
   /// Do we have a request pending
   virtual bool has_request () = 0;
-
 protected:
   /// Cache the transport reference.
   TAO_Transport *transport_;

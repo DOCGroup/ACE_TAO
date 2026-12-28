@@ -14,12 +14,15 @@ int
 Quoter_Task::svc ()
 {
   if (this->quoter_client.init (this->argc_, this->argv_) == -1)
-    return 1;
+    {
+      return 1;
+    }
   else
-    return this->quoter_client.run ();
+    {
+      return this->quoter_client.run ();
+    }
 }
 
-// Constructor.
 Quoter_Client::Quoter_Client ()
   : quoter_factory_key_ (0),
     quoter_key_ (ACE_OS::strdup ("key0")),
@@ -38,7 +41,7 @@ Quoter_Client::parse_args ()
 {
   ACE_Get_Opt get_opts (argc_, argv_, ACE_TEXT("n:d:lx"));
   int opt;
-  int exit_code = 0;
+  int exit_code {};
 
   while ((opt = get_opts ()) != -1)
     switch (opt)
@@ -81,17 +84,21 @@ int
 Quoter_Client::run ()
 {
   if (this->debug_level_ >= 1)
-    ACE_DEBUG ((LM_DEBUG,
-                "\nQuoter Example: Quoter_Client is running\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "\nQuoter Example: Quoter_Client is running\n"));
+    }
 
-  const char *exception_message = "Null Message";
+  char const *exception_message = "Null Message";
   try
     {
       exception_message = "While using get_quote ()";
       CORBA::Long q = this->quoter_var_->get_quote ("ACE Hardware");
 
       if (this->debug_level_ >= 1)
+      {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: ACE Hardware = %i\n", q));
+      }
 
       // Copy the Quoter
 
@@ -102,9 +109,11 @@ Quoter_Client::run ()
                                  criteria);
 
       if (CORBA::is_nil (quoterObj_var.in()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Quoter_Client::run: Copied Object pointer is nil!"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Quoter_Client::run: Copied Object pointer is nil!"),
+                            -1);
+        }
 
       // Narrow it to the actual Quoter interface
       exception_message = "While narrowing the quoter";
@@ -112,20 +121,26 @@ Quoter_Client::run ()
         Stock::Quoter::_narrow (quoterObj_var.in ());
 
       if (CORBA::is_nil (copied_quoter_var.in()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Quoter_Client::run: Copied Quoter is nil!"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Quoter_Client::run: Copied Quoter is nil!"),
+                            -1);
+        }
 
       if (this->debug_level_ >= 2)
+      {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Copied object.\n"));
+      }
 
       exception_message = "While using get_quote () on copied object";
       q = copied_quoter_var->get_quote ("ACE Hardware");
 
       if (this->debug_level_ >= 1)
+      {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Copied object: ACE Hardware = %i\n", q));
+      }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR ((LM_ERROR, "Quoter_Client::run - %C\n", exception_message));
       ex._tao_print_exception ("Quoter_Client::run");
@@ -148,7 +163,7 @@ Quoter_Client::~Quoter_Client ()
 int
 Quoter_Client::init_naming_service ()
 {
-  const char *exception_message = "Null Message";
+  char const *exception_message = "Null Message";
 
   try
     {
@@ -157,16 +172,20 @@ Quoter_Client::init_naming_service ()
         orb_->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil (naming_obj.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Unable to resolve the Name Service.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Unable to resolve the Name Service.\n"),
+                            -1);
+        }
 
       exception_message = "While narrowing the naming context";
       CosNaming::NamingContext_var naming_context =
         CosNaming::NamingContext::_narrow (naming_obj.in ());
 
       if (this->debug_level_ >= 2)
+      {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Have a proper reference to the Naming Service.\n"));
+      }
 
       CosNaming::Name quoterFactoryFinderName (2);
       quoterFactoryFinderName.length (2);
@@ -174,26 +193,34 @@ Quoter_Client::init_naming_service ()
       quoterFactoryFinderName[1].id = CORBA::string_dup ("Quoter_Factory_Finder");
 
       if (this->debug_level_ >= 2)
+      {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Trying to resolve the Quoter Factory Finder!\n"));
+      }
 
       exception_message = "While resolving the factory finder";
       CORBA::Object_var factory_obj =
         naming_context->resolve (quoterFactoryFinderName);
 
       if (this->debug_level_ >= 2)
+      {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Resolved the Quoter Factory Finder!\n"));
+      }
 
       exception_message = "While narrowing the factory finder";
       factory_Finder_var_ =
         Stock::Quoter_Factory_Finder::_narrow (factory_obj.in ());
 
       if (CORBA::is_nil (factory_Finder_var_.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " could not resolve quoter factory in Naming service\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " could not resolve quoter factory in Naming service\n"),
+                            -1);
+        }
 
       if (this->debug_level_ >= 2)
+      {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Have a proper reference to the Quoter Factory Finder.\n"));
+      }
 
       // The name of the Quoter Generic Factory
       CosLifeCycle::Key factoryName (2);  // max = 2
@@ -213,7 +240,9 @@ Quoter_Client::init_naming_service ()
       }
 
       if (this->debug_level_ >= 2)
+      {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Trying to get a reference of a factory.\n"));
+      }
 
       // Find an appropriate factory over there.
       exception_message = "While finding factories";
@@ -221,13 +250,16 @@ Quoter_Client::init_naming_service ()
           factory_Finder_var_->find_factories (factoryName);
 
       if (factories_ptr == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Did not get a Generic Quoter Factory.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Did not get a Generic Quoter Factory.\n"),
+                            -1);
+        }
 
       if (this->debug_level_ >= 2)
+      {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Got a proper reference of a factory.\n"));
-
+      }
 
       // Get the first object reference to a factory.
       CORBA::Object_var quoter_FactoryObj_var;
@@ -239,9 +271,11 @@ Quoter_Client::init_naming_service ()
           quoter_FactoryObj_var = factory;
         }
       else
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "No Factory received.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "No Factory received.\n"),
+                            -1);
+        }
 
       // Narrow it to a Quoter Generic Factory
       exception_message = "While narrowing the factory";
@@ -249,20 +283,24 @@ Quoter_Client::init_naming_service ()
         CosLifeCycle::GenericFactory::_narrow (quoter_FactoryObj_var.in ());
 
       if (CORBA::is_nil (this->generic_Factory_var_.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Factory received is not valid.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Factory received is not valid.\n"),
+                            -1);
+        }
 
       if (this->debug_level_ >= 2)
+      {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Have a proper reference to the Quoter Factory.\n"));
+      }
     }
-  catch (const CosLifeCycle::NoFactory& excpt)
+  catch (CosLifeCycle::NoFactory const &excpt)
     {
       ACE_ERROR ((LM_ERROR, "Quoter_Client::run - %C\n", exception_message));
       excpt._tao_print_exception (
         "Quoter::init_naming_service: No Factory available!");
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR ((LM_ERROR, "Quoter_Client::init_naming_service - %C\n", exception_message));
       ex._tao_print_exception ("Quoter::init_naming_service");
@@ -282,7 +320,9 @@ Quoter_Client::init (int argc, ACE_TCHAR **argv)
   this->argv_ = new ACE_TCHAR *[argc];
 
   for (i = 0; i < argc; i++)
-    this->argv_[i] = argv[i];
+    {
+      this->argv_[i] = argv[i];
+    }
 
   try
     {
@@ -293,14 +333,20 @@ Quoter_Client::init (int argc, ACE_TCHAR **argv)
 
       // Parse command line and verify parameters.
       if (this->parse_args () == -1)
+      {
         return -1;
+      }
 
-      int naming_result = this->init_naming_service ();
+      int const naming_result = this->init_naming_service ();
       if (naming_result == -1)
+      {
         return naming_result;
+      }
 
       if (this->debug_level_ >= 2)
+      {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Factory received OK\n"));
+      }
 
       // using the Quoter Generic Factory
       CosLifeCycle::Key genericFactoryName (1);  // max = 1
@@ -322,7 +368,9 @@ Quoter_Client::init (int argc, ACE_TCHAR **argv)
       this->quoter_var_ = Stock::Quoter::_narrow (quoterObject_var.in());
 
       if (this->debug_level_ >= 2)
+      {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Quoter Created\n"));
+      }
 
       if (CORBA::is_nil (this->quoter_var_.in()))
       {
@@ -331,7 +379,7 @@ Quoter_Client::init (int argc, ACE_TCHAR **argv)
                             -1);
       }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Quoter::init");
       return -1;
@@ -339,7 +387,6 @@ Quoter_Client::init (int argc, ACE_TCHAR **argv)
 
   return 0;
 }
-
 
 // This function runs the test.
 
@@ -353,7 +400,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   for (i = 0; i < argc; i++)
     if (ACE_OS::strcmp (argv[i], ACE_TEXT("-n")) == 0)
-      threads = ACE_OS::atoi(argv[i + 1]);
+      threads = ACE_OS::atoi (argv[i + 1]);
 
   Quoter_Task **clients = new Quoter_Task*[threads];
 
@@ -365,7 +412,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     clients[i]->activate (THR_BOUND | THR_SCHED_FIFO, 1, 0,
                           ACE_DEFAULT_THREAD_PRIORITY);
 
-  int result = ACE_Thread_Manager::instance ()->wait ();
+  int const result = ACE_Thread_Manager::instance ()->wait ();
 
   for (i = 0; i < threads; i++)
     delete clients[i];

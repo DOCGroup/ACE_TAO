@@ -1,27 +1,19 @@
-//=============================================================================
 /**
- *  @file    buffer_type.cpp
- *
- *  Visitor generating code for the internal buffer type of the Map node
- *
+ *  @file buffer_type.cpp
+ *  @brief Visitor generating code for the internal buffer type of the Map node
  *  @author Tyler Mayoff
  */
-//=============================================================================
 
 #include "map.h"
 
-// ****************************************************************
 // We have to generate the buffer type in the constructor
-// ****************************************************************
 
 be_visitor_map_buffer_type::be_visitor_map_buffer_type (be_visitor_context *ctx)
   : be_visitor_decl (ctx)
 {
 }
 
-be_visitor_map_buffer_type::~be_visitor_map_buffer_type ()
-{
-}
+be_visitor_map_buffer_type::~be_visitor_map_buffer_type () = default;
 
 int
 be_visitor_map_buffer_type::visit_node (be_type *node, bool var)
@@ -31,7 +23,7 @@ be_visitor_map_buffer_type::visit_node (be_type *node, bool var)
   be_typedef *const td = this->ctx_->alias ();
   be_type *const bt = td ? static_cast<be_type *> (td) : node;
 
-  *os << bt->nested_type_name (this->ctx_->scope ()->decl (), var ? "_var" : nullptr);
+  *os << bt->nested_type_name (this->ctx_->scope ()->decl (), var ? "_var" : "");
   return 0;
 }
 
@@ -59,7 +51,6 @@ be_visitor_map_buffer_type::visit_predefined_type (be_predefined_type *node)
 
   return 0;
 }
-
 
 int
 be_visitor_map_buffer_type::visit_sequence (be_sequence *node)

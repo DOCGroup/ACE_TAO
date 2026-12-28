@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file EndpointPolicy_ORBInitializer.h
- *
  *  @author  Yan Dai <dai_y@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef TAO_ENDPOINTPOLICY_ORB_INITIALIZER_H
 #define TAO_ENDPOINTPOLICY_ORB_INITIALIZER_H
@@ -38,17 +32,23 @@ class TAO_EndpointPolicy_ORBInitializer
     public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_EndpointPolicy_ORBInitializer (TAO_EndpointPolicy_ORBInitializer const &) = delete;
+  TAO_EndpointPolicy_ORBInitializer &operator= (TAO_EndpointPolicy_ORBInitializer const &) = delete;
+  TAO_EndpointPolicy_ORBInitializer (TAO_EndpointPolicy_ORBInitializer &&) = delete;
+  TAO_EndpointPolicy_ORBInitializer &operator= (TAO_EndpointPolicy_ORBInitializer &&) = delete;
+  TAO_EndpointPolicy_ORBInitializer () = default;
+
   /**
    * @name PortableInterceptor::ORBInitializer Methods
    *
    * The following methods are required by the
    * PortableInterceptor::ORBInitializer interface.
    */
-  //@{
-  virtual void pre_init (PortableInterceptor::ORBInitInfo_ptr info);
+  /// @{
+  void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
-  virtual void post_init (PortableInterceptor::ORBInitInfo_ptr info);
-  //@}
+  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
+  /// @}
 
 private:
   /// Register Endpoint policy factories.

@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    interface_ci.cpp
- *
- *  Visitor generating code for Interfaces in the client inline file
- *
+ *  @file interface_ci.cpp
+ *  @brief Visitor generating code for Interfaces in the client inline file
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "interface.h"
 
@@ -16,9 +11,7 @@ be_visitor_interface_ci::be_visitor_interface_ci (be_visitor_context *ctx)
 {
 }
 
-be_visitor_interface_ci::~be_visitor_interface_ci ()
-{
-}
+be_visitor_interface_ci::~be_visitor_interface_ci () = default;
 
 int
 be_visitor_interface_ci::visit_interface (be_interface *node)
@@ -67,7 +60,7 @@ be_visitor_interface_ci::visit_interface (be_interface *node)
 
       *os << "ACE_INLINE" << be_nl
           << node->name () << "::" << node->local_name ()
-          << " (const " << node->local_name () << " &rhs)" << be_idt_nl
+          << " (" << node->local_name () << " const &rhs)" << be_idt_nl
           << ": ::CORBA::AbstractBase (rhs)" << be_uidt_nl
           << "{}";
     }
@@ -80,10 +73,8 @@ be_visitor_interface_ci::visit_interface (be_interface *node)
       *os << be_nl_2
           << "ACE_INLINE" << be_nl;
       *os << node->name () << "::"
-          << node->local_name () << " ("
-          << be_idt << be_idt_nl
-          << "::IOP::IOR *ior," << be_nl
-          << "TAO_ORB_Core *oc)" << be_uidt_nl;
+          << node->local_name () << " (::IOP::IOR *ior, TAO_ORB_Core *oc)"
+          << be_idt_nl;
       *os << ": ::CORBA::Object (ior, oc)";
 
       *os << be_uidt_nl

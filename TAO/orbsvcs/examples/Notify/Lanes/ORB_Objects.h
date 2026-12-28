@@ -1,7 +1,5 @@
-/* -*- C++ -*- */
 /**
  *  @file ORB_Objects.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -23,11 +21,8 @@
 class TAO_Notify_ORB_Objects
 {
 public:
-  /// Constructor
-  TAO_Notify_ORB_Objects ();
-
-  /// Destructor
-  ~TAO_Notify_ORB_Objects ();
+  TAO_Notify_ORB_Objects () = default;
+  ~TAO_Notify_ORB_Objects () = default;
 
   /// Resolves all the references.
   void init (CORBA::ORB_var& orb);
@@ -36,15 +31,15 @@ public:
   CosNotifyChannelAdmin::EventChannelFactory_ptr notify_factory ();
 
   ///= Public Data
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
-  PortableServer::POA_var root_poa_;
+  PortableServer::POA_var root_poa_ {};
 
-  RTCORBA::RTORB_var rt_orb_;
+  RTCORBA::RTORB_var rt_orb_ {};
 
-  RTCORBA::Current_var current_;
+  RTCORBA::Current_var current_ {};
 
-  CosNaming::NamingContextExt_var naming_;
+  CosNaming::NamingContextExt_var naming_ {};
 };
 
 #include /**/ "ace/post.h"

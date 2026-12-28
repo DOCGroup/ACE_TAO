@@ -1,15 +1,8 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    ACE_Init_Test.h
- *
- * Main header file for the ACE_INIT_TEST application.
- *
+ *  @file ACE_Init_Test.h
+ * @brief Main header file for the ACE_INIT_TEST application.
  *  @author Steve Huston <shuston@riverace.com>
  */
-//=============================================================================
-
 
 #ifndef AFX_ACE_INIT_TEST_H__64FDC9FE_F7F9_11D2_89B6_00A024CC68DB__INCLUDED_
 #define AFX_ACE_INIT_TEST_H__64FDC9FE_F7F9_11D2_89B6_00A024CC68DB__INCLUDED_

@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Profile.h
- *
+ *  @file Profile.h
  *  @author Fred Kuhns <fredk@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_PROFILE_H
 #define TAO_PROFILE_H
@@ -52,21 +47,26 @@ namespace CORBA
 class TAO_Export TAO_Profile
 {
 public:
-  /// Constructor
+  TAO_Profile () = delete;
+  TAO_Profile (TAO_Profile const &) = delete;
+  TAO_Profile &operator= (TAO_Profile const &) = delete;
+  TAO_Profile (TAO_Profile &&) = delete;
+  TAO_Profile &operator= (TAO_Profile &&) = delete;
   TAO_Profile (CORBA::ULong tag,
                TAO_ORB_Core *orb_core,
-               const TAO_GIOP_Message_Version &version);
+               TAO_GIOP_Message_Version const &version);
 
   /**
    * @name Non virtual methods for the profile classes.
   */
-  //@{
+  /// @{
+
   /// The tag, each concrete class will have a specific tag value.
   CORBA::ULong tag () const;
 
   /// Return a pointer to this profile's version.  This object
   /// maintains ownership.
-  const TAO_GIOP_Message_Version &version () const;
+  TAO_GIOP_Message_Version const &version () const;
 
   /// Get a pointer to the TAO_ORB_Core.
   TAO_ORB_Core *orb_core () const;
@@ -82,15 +82,15 @@ public:
   void forward_to (TAO_MProfile *mprofiles);
 
   /// MProfile accessor
-  TAO_MProfile* forward_to ();
+  TAO_MProfile *forward_to ();
 
   /// Access the tagged components, notice that they they could be
   /// empty (or ignored) for non-GIOP protocols (and even for GIOP-1.0)
-  const TAO_Tagged_Components& tagged_components () const;
-  TAO_Tagged_Components& tagged_components ();
+  TAO_Tagged_Components const &tagged_components () const;
+  TAO_Tagged_Components &tagged_components ();
 
   /// Add the given tagged component to the profile.
-  void add_tagged_component (const IOP::TaggedComponent &component);
+  void add_tagged_component (IOP::TaggedComponent const &component);
 
   /**
    * Return the current addressing mode for this profile.
@@ -99,24 +99,25 @@ public:
   CORBA::Short addressing_mode () const;
 
   /// @deprecated Return a reference to the Object Key.
-  const TAO::ObjectKey &object_key () const;
+  TAO::ObjectKey const &object_key () const;
 
-  /// Obtain the object key, return 0 if the profile cannot be parsed.
+  /// Obtain the object key, return nullptr if the profile cannot be parsed.
   /// The memory is owned by the caller!
   TAO::ObjectKey *_key () const;
-  //@}
+  /// @}
 
   /**
-   * @name Template methods that needs to be implemented by the
+   * @name Template methods that need to be implemented by the
    * concrete classes. Some of the methods may be overridden only
    * under specila circumstances.
    */
-  //@{
+  /// @{
+
   /// Encode this profile in a stream, i.e. marshal it.
   virtual int encode (TAO_OutputCDR &stream) const;
 
   /// Initialize this object using the given CDR octet string.
-  virtual int decode (TAO_InputCDR& cdr);
+  virtual int decode (TAO_InputCDR &cdr);
 
   /**
    * This method is used to get the IOP::TaggedProfile. The profile
@@ -133,7 +134,7 @@ public:
   virtual void policies (CORBA::PolicyList *policy_list);
 
   /// Accessor for the client exposed policies of this profile.
-  virtual void  get_policies (CORBA::PolicyList &policy_list);
+  virtual void get_policies (CORBA::PolicyList &policy_list);
 
   /// Returns true if this profile can specify multicast endpoints.
   virtual int supports_multicast () const;
@@ -147,7 +148,7 @@ public:
    * support a particular addressing mode, this method needs to
    * be overridden signal the appropriate error.
    *
-   * ** RACE CONDITION NOTE **
+   * @note Race condition:
    *
    * Currently, getting and setting the addressing mode is not
    * protected by a mutex.  Theoretically, this could cause a race
@@ -175,12 +176,12 @@ public:
 
   /// Initialize this object using the given input string.
   /// Supports URL style of object references
-  virtual void parse_string (const char *string);
+  virtual void parse_string (char const *string);
 
   /// Return a string representation for this profile.  Client must
   /// deallocate memory. Only one endpoint is included into the
   /// string.
-  virtual char* to_string () const = 0;
+  virtual char *to_string () const = 0;
 
   /**
    * Encodes this profile's endpoints into a tagged component.
@@ -203,7 +204,6 @@ public:
    * the head of the list.
    */
   virtual TAO_Endpoint *endpoint () = 0;
-
 
   /**
    * Return a pointer to this profile's endpoint.  If the most derived
@@ -257,17 +257,17 @@ public:
    *
    * @return @c true if this profile is equivalent to @c other_profile.
    */
-  CORBA::Boolean is_equivalent (const TAO_Profile* other_profile);
+  CORBA::Boolean is_equivalent (TAO_Profile const *other_profile);
 
   /**
    * Compare the object key for this profile with that of
    * another. This is weaker than is_equivalent
    */
-  CORBA::Boolean compare_key (const TAO_Profile *other) const;
+  CORBA::Boolean compare_key (TAO_Profile const *other) const;
 
   /// Return a hash value for this object.
   virtual CORBA::ULong hash (CORBA::ULong max) = 0;
-  //@}
+  /// @}
 
 protected:
   /// If you have a virtual method you need a virtual dtor.
@@ -276,7 +276,8 @@ protected:
   /**
    * @name Protected template methods.
    */
-  //@{
+  /// @{
+
   /// Decode the protocol specific profile details.
   virtual int decode_profile (TAO_InputCDR &cdr) = 0;
 
@@ -293,14 +294,14 @@ protected:
   virtual int decode_endpoints () = 0;
 
   /// Protocol specific implementation of parse_string ()
-  virtual void parse_string_i (const char *string) = 0;
-  //@}
+  virtual void parse_string_i (char const *string) = 0;
+  /// @}
 
   /// To be used by inherited classes
   TAO_Profile (CORBA::ULong tag,
                TAO_ORB_Core *orb_core,
-               const TAO::ObjectKey &key,
-               const TAO_GIOP_Message_Version &version);
+               TAO::ObjectKey const &key,
+               TAO_GIOP_Message_Version const &version);
 
   /// Helper method that encodes the endpoints for RTCORBA as
   /// tagged_components.
@@ -311,7 +312,7 @@ protected:
    * TAO_Profile subclasses must implement this template method so
    * that they can apply their own definition of profile equivalence.
    */
-  virtual CORBA::Boolean do_is_equivalent (const TAO_Profile * other) = 0;
+  virtual CORBA::Boolean do_is_equivalent (TAO_Profile const *other) = 0;
 
   /// Allow services to apply their own definition of "equivalence."
   /**
@@ -319,8 +320,7 @@ protected:
    * method in that it has a default implementation that may or not be
    * applicable to all TAO_Profile subclasses.
    */
-  virtual TAO_Service_Callbacks::Profile_Equivalence is_equivalent_hook (
-                                            const TAO_Profile * other);
+  virtual TAO_Service_Callbacks::Profile_Equivalence is_equivalent_hook (TAO_Profile const *other);
 
   CORBA::ULong hash_service_i (CORBA::ULong m);
 
@@ -336,10 +336,6 @@ private:
   /// i.e. is not a GIOP 1.0 profile.
   void verify_profile_version ();
 
-  // Profiles should not be copied or assigned!
-  TAO_Profile (const TAO_Profile&);
-  void operator= (const TAO_Profile&);
-
 protected:
   /// IIOP version number.
   TAO_GIOP_Message_Version version_;
@@ -349,18 +345,18 @@ protected:
 
   /// Flag indicating whether the lazy decoding of the client exposed
   /// policies has taken place.
-  CORBA::Boolean are_policies_parsed_;
+  CORBA::Boolean are_policies_parsed_ {};
 
   /// The current addressing mode.
   /// This may be changed if a remote server sends back an address mode
   /// exception.
-  CORBA::Short addressing_mode_;
+  CORBA::Short addressing_mode_ {};
 
   /// Our tagged profile
   IOP::TaggedProfile *tagged_profile_;
 
   /// Object_key associated with this profile.
-  TAO::Refcounted_ObjectKey *ref_object_key_;
+  TAO::Refcounted_ObjectKey *ref_object_key_ {};
 
 private:
   /// IOP protocol tag.
@@ -371,7 +367,7 @@ private:
 
   /// The TAO_MProfile which contains the profiles for the forwarded
   /// object.
-  TAO_MProfile* forward_to_;
+  TAO_MProfile *forward_to_ {};
 
   /// Number of outstanding references to this object.
   std::atomic<uint32_t> refcount_;
@@ -379,20 +375,20 @@ private:
   /// A lock that protects creation of the tagged profile
   TAO_SYNCH_MUTEX tagged_profile_lock_;
 
-  /// Having (tagged_profile_ != 0) doesn't mean yet that
+  /// Having a non-null tagged_profile_ doesn't mean yet that
   /// tagged_profile_ building is finished.
-  bool tagged_profile_created_;
+  bool tagged_profile_created_ {};
 };
 
 // A helper class to handle the various kinds of octet sequences used
 // inside the ORB.
-typedef TAO::unbounded_value_sequence<CORBA::Octet> TAO_opaque;
+using TAO_opaque = TAO::unbounded_value_sequence<CORBA::Octet>;
 
 TAO_Export CORBA::Boolean
-operator<< (TAO_OutputCDR&, const TAO_opaque&);
+operator<< (TAO_OutputCDR &, TAO_opaque const &);
 
 TAO_Export CORBA::Boolean
-operator>> (TAO_InputCDR&, TAO_opaque&);
+operator>> (TAO_InputCDR &, TAO_opaque &);
 
 /**
  * @class TAO_Unknown_Profile
@@ -410,35 +406,35 @@ operator>> (TAO_InputCDR&, TAO_opaque&);
 class TAO_Export TAO_Unknown_Profile : public TAO_Profile
 {
 public:
+  TAO_Unknown_Profile () = delete;
   /// Create the profile
   TAO_Unknown_Profile (CORBA::ULong tag,
                        TAO_ORB_Core *orb_core);
 
   // = The TAO_Profile methods look above
-  virtual void parse_string (const char *string);
-  virtual char object_key_delimiter () const;
-  virtual char* to_string () const;
-  virtual int decode (TAO_InputCDR& cdr);
-  virtual int encode (TAO_OutputCDR &stream) const;
-  virtual int encode_endpoints ();
+  void parse_string (char const *string) override;
+  char object_key_delimiter () const override;
+  char *to_string () const override;
+  int decode (TAO_InputCDR &cdr) override;
+  int encode (TAO_OutputCDR &stream) const override;
+  int encode_endpoints () override;
 
   virtual TAO::ObjectKey *_key () const;
-  virtual TAO_Endpoint *endpoint ();
-  virtual CORBA::ULong endpoint_count () const;
-  virtual CORBA::ULong hash (CORBA::ULong max);
+  TAO_Endpoint *endpoint () override;
+  CORBA::ULong endpoint_count () const override;
+  CORBA::ULong hash (CORBA::ULong max) override;
 
-  virtual int decode_profile (TAO_InputCDR &cdr);
-  virtual int decode_endpoints ();
+  int decode_profile (TAO_InputCDR &cdr) override;
+  int decode_endpoints () override;
 
 protected:
-  virtual CORBA::Boolean do_is_equivalent (const TAO_Profile* other_profile);
-  virtual TAO_Service_Callbacks::Profile_Equivalence is_equivalent_hook (
-                                           const TAO_Profile* other_profile);
+  CORBA::Boolean do_is_equivalent (TAO_Profile const *other_profile) override;
+  TAO_Service_Callbacks::Profile_Equivalence is_equivalent_hook (TAO_Profile const *other_profile) override;
 
 private:
-  virtual void create_profile_body (TAO_OutputCDR &encap) const;
+  void create_profile_body (TAO_OutputCDR &encap) const override;
 
-  virtual void parse_string_i (const char *string);
+  void parse_string_i (const char *string) override;
 private:
   TAO_opaque body_;
 };

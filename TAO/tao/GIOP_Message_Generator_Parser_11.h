@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   GIOP_Message_Generator_Parser_11.h
- *
+ *  @file GIOP_Message_Generator_Parser_11.h
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-// ===================================================================
 
 #ifndef TAO_GIOP_MESSAGE_GENERATOR_PARSER_11_H
 #define TAO_GIOP_MESSAGE_GENERATOR_PARSER_11_H
@@ -34,7 +29,7 @@ class TAO_GIOP_Message_Generator_Parser_11
 {
 public:
   /// Our minor version
-  virtual CORBA::Octet minor_version () const;
+  CORBA::Octet minor_version () const override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

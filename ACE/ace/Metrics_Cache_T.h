@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file Metrics_Cache_T.h
- *
  * @author Chris Gill <cdgill@cse.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ACE_METRICS_CACHE_T_H
 #define ACE_METRICS_CACHE_T_H
@@ -45,12 +39,11 @@ class ACE_Metrics_Timeprobe :
   public ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>
   {
 public:
-  typedef ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>
-          ACE_METRICS_TIMEPROBE_TYPE;
+  using ACE_METRICS_TIMEPROBE_TYPE = ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>;
 
-  typedef ACE_timeprobe_t ACE_METRICS_TIMEPROBE_DATA_TYPE;
-  typedef ACE_METRICS_TIMEPROBE_TYPE* ACE_METRICS_TIMEPROBE_BASED_PTR_TYPE;
-  typedef char* ACE_METRICS_NAME_BASED_PTR_TYPE;
+  using ACE_METRICS_TIMEPROBE_DATA_TYPE = ACE_timeprobe_t;
+  using ACE_METRICS_TIMEPROBE_BASED_PTR_TYPE = ACE_METRICS_TIMEPROBE_TYPE *;
+  using ACE_METRICS_NAME_BASED_PTR_TYPE = char *;
 
   /// Enumerated timeprobe event types.
   enum event_id
@@ -63,24 +56,22 @@ public:
 
   /// Default constructor: plugs in the above event descriptions.
   ACE_Metrics_Timeprobe (u_int id = 0,
-                         const char *name = 0,
+                         char const *name = nullptr,
                          u_long size = METRICS_DEFAULT_TIMEPROBE_TABLE_SIZE);
 
   /// Constructor with allocator: plugs in the above event descriptions.
   ACE_Metrics_Timeprobe (ALLOCATOR *allocatorPtr,
                          u_int id = 0,
-                         const char *name = 0,
+                         char const *name = nullptr,
                          u_long size = METRICS_DEFAULT_TIMEPROBE_TABLE_SIZE);
-
-  /// Destructor.
   virtual ~ACE_Metrics_Timeprobe ();
 
   /// Returns true if a timeprobe event matches the passed id.
-  int is_event (const ACE_METRICS_TIMEPROBE_DATA_TYPE &t,
+  int is_event (ACE_METRICS_TIMEPROBE_DATA_TYPE const &t,
                 ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::event_id id);
 
   /// Accessor and mutator for probe name.
-  const char * probe_name ();
+  char const * probe_name ();
   void probe_name (char * name);
 
   /// Accessor for probe id.
@@ -97,7 +88,7 @@ protected:
   u_int id_;
 
   /// Name of the timeprobe.
-  char* name_;
+  char* name_ {};
 
 private:
   // Declare but do not define.
@@ -117,17 +108,16 @@ template <class ACE_LOCK, class ALLOCATOR>
 class ACE_Metrics_Cache
 {
 public:
-  typedef ACE_Metrics_Cache <ACE_LOCK, ALLOCATOR> ACE_METRICS_CACHE_TYPE;
+  using ACE_METRICS_CACHE_TYPE = ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>;
 
-  /// Default constructor.
   ACE_Metrics_Cache (u_long table_size
                        = METRICS_DEFAULT_TIMEPROBE_TABLE_SIZE,
                      u_long number_of_probes
                        = METRICS_DEFAULT_TIMEPROBE_COUNT,
                      ALLOCATOR * allocatorPtr = (ALLOCATOR*)ALLOCATOR::instance());
-
-  /// Destructor.
   ~ACE_Metrics_Cache () = default;
+  ACE_Metrics_Cache (ACE_Metrics_Cache &&) = delete;
+  ACE_Metrics_Cache &operator= (ACE_Metrics_Cache &&) = delete;
 
   // = Dispatching metrics.
 
@@ -166,26 +156,28 @@ protected:
   /// the singleton allocator in the current process is used.
   ALLOCATOR * allocator ();
 
-  // = Implementation members.
+  /// @name Implementation members
+  /// @{
 
   /// Number of probes in each supplier/consumer set.
-  u_long probe_set_size_;
+  u_long probe_set_size_ {};
 
   /// Probe data counts for each supplier/consumer set.
-  u_long * enqueue_count_ [2];
-  u_long * dequeue_count_ [2];
+  u_long * enqueue_count_ [2] {};
+  u_long * dequeue_count_ [2] {};
 
   /// Probes for each supplier/consumer set.
-  ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR> ** enqueue_probes_ [2];
-  ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR> ** dequeue_probes_ [2];
+  ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR> ** enqueue_probes_ [2] {};
+  ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR> ** dequeue_probes_ [2] {};
 
   /// Names for the probes.
-  char ** enqueue_names_;
-  char ** dequeue_names_;
+  char ** enqueue_names_ {};
+  char ** dequeue_names_ {};
+  /// @}
 
   /// Index from which probe events are being consumed.
   /// for WSOA, it's the data being sent to the logger
-  int consumer_index_;
+  int consumer_index_ {};
 
   /// Index to which probe events are being supplied.
   /// for WSOA, it's the data being recorded from the probes

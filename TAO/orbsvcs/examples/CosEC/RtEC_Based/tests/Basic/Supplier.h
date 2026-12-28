@@ -1,15 +1,8 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file   Supplier.h
- *
+ *  @file Supplier.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
- *
- * Defines a simple Push Supplier.
+ * @brief Defines a simple Push Supplier.
  */
-//=============================================================================
-
 
 #ifndef COSECSUPPLIER_H_
 #define COSECSUPPLIER_H_
@@ -42,17 +35,17 @@ public:
   void disconnect ();
 
   /// Send one event.
-  void send_event (const CORBA::Any &data);
+  void send_event (CORBA::Any const &data);
 
   /// The POA_CosEventComm::PushSupplier method.
-  virtual void disconnect_push_supplier ();
+  void disconnect_push_supplier () override;
 
 private:
   /// We talk to the EC using this proxy.
-  CosEventChannelAdmin::ProxyPushConsumer_var consumer_proxy_;
+  CosEventChannelAdmin::ProxyPushConsumer_var consumer_proxy_ {};
 
   /// We talk to the EC using this proxy.
-  CosEventChannelAdmin::SupplierAdmin_var supplier_admin_;
+  CosEventChannelAdmin::SupplierAdmin_var supplier_admin_ {};
 };
 
 #endif /* COSECSUPPLIER_H_ */

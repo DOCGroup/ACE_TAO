@@ -1,15 +1,8 @@
-//-*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    PortableGroup_Request_Dispatcher.h
- *
- *  A class that strategizes the request dispatching procedure.
- *
+ *  @file PortableGroup_Request_Dispatcher.h
+ *  @brief A class that strategizes the request dispatching procedure.
  *  @author  Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_PORTABLEGROUP_REQUEST_DISPATCHER_H
 #define TAO_PORTABLEGROUP_REQUEST_DISPATCHER_H
@@ -38,7 +31,6 @@ class TAO_PortableGroup_Export PortableGroup_Request_Dispatcher
   friend class TAO_GOA;
 
 public:
-  /// Destructor.
   ~PortableGroup_Request_Dispatcher () override = default;
 
   /**

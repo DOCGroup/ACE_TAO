@@ -1,21 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    bd_string.cpp
- *
- *  tests bounded strings
- *
+ *  @file bd_string.cpp
+ *  @brief tests bounded strings
  *  @author   Carlos O'Ryan
  */
-//=============================================================================
-
 
 #include "helper.h"
+#include <cstring>
 #include "bd_string.h"
 
-// ************************************************************************
 //               Test_Bounded_String
-// ************************************************************************
 
 Test_Bounded_String::Test_Bounded_String ()
   : opname_ (CORBA::string_dup ("test_bounded_string")),
@@ -40,7 +33,7 @@ Test_Bounded_String::~Test_Bounded_String ()
   this->ret_ = 0;
 }
 
-const char *
+char const *
 Test_Bounded_String::opname () const
 {
   return this->opname_;
@@ -115,7 +108,7 @@ Test_Bounded_String::run_sii_test (Param_Test_ptr objref)
 {
   try
     {
-      CORBA::String_out str_out (this->out_);
+      CORBA::String_out const str_out (this->out_);
 
       this->ret_ = objref->test_bounded_string (this->in_,
                                                 this->inout_,
@@ -123,7 +116,7 @@ Test_Bounded_String::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Bounded_String::run_sii_test\n");
     }
@@ -133,11 +126,11 @@ Test_Bounded_String::run_sii_test (Param_Test_ptr objref)
 CORBA::Boolean
 Test_Bounded_String::check_validity ()
 {
-  CORBA::ULong len = ACE_OS::strlen (this->in_);
+  CORBA::ULong const len = std::strlen (this->in_);
 
-  if (!ACE_OS::strcmp (this->in_, this->out_) &&
-      !ACE_OS::strcmp (this->in_, this->ret_) &&
-      ACE_OS::strlen (this->inout_) == 2*len &&
+  if (!std::strcmp (this->in_, this->out_) &&
+      !std::strcmp (this->in_, this->ret_) &&
+      std::strlen (this->inout_) == 2*len &&
       !ACE_OS::strncmp (this->in_, this->inout_, len) &&
       !ACE_OS::strncmp (this->in_, &this->inout_[len], len))
     return 1;
@@ -163,12 +156,12 @@ Test_Bounded_String::print_values ()
               "out with len (%d) = %C\n"
               "ret with len (%d) = %C\n"
               "\n=*=*=*=*=*=*\n",
-              (this->in_ ? ACE_OS::strlen (this->in_):0),
+              (this->in_ ? std::strlen (this->in_):0),
               (this->in_ ? this->in_:"<nul string>"),
-              (this->inout_ ? ACE_OS::strlen (this->inout_):0),
+              (this->inout_ ? std::strlen (this->inout_):0),
               (this->inout_ ? this->inout_:"<nul string>"),
-              (this->out_ ? ACE_OS::strlen (this->out_):0),
+              (this->out_ ? std::strlen (this->out_):0),
               (this->out_ ? this->out_:"<nul string>"),
-              (this->ret_ ? ACE_OS::strlen (this->ret_):0),
+              (this->ret_ ? std::strlen (this->ret_):0),
               (this->ret_ ? this->ret_:"<nul string>")));
 }

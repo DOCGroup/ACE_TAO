@@ -1,16 +1,11 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    Newsweek.h
+ *  @file Newsweek.h
  *
- *  This is a derived class from Magazine which is a magazine
+ *  @brief This is a derived class from Magazine which is a magazine
  *  pertaining to news and information.
  *
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NEWSWEEK_H
 #define NEWSWEEK_H
@@ -37,13 +32,12 @@ public:
   // This is the abstract class method which describes the magazine.
   void title () override;
 
-  // Overload the new/delete opertors so the object will be
-  // created/deleted using the memory allocator associated with the
-  // DLL/SO.
+  /// Overload new and delete so the object uses the memory allocator
+  /// associated with the DLL/SO.
   void *operator new (size_t bytes);
-  // Overloaded new operator, nothrow_t variant.
-  void *operator new (size_t bytes, const std::nothrow_t&);
-  void operator delete (void *p, const std::nothrow_t&) noexcept;
+  /// Nothrow variant of the overloaded new operator.
+  void *operator new (size_t bytes, std::nothrow_t const &);
+  void operator delete (void *p, std::nothrow_t const &) noexcept;
   void operator delete (void *ptr);
 };
 

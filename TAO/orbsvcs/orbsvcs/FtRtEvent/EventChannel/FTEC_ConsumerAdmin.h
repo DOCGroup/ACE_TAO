@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   FTEC_ConsumerAdmin.h
- *
+ *  @file FTEC_ConsumerAdmin.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 #ifndef TAO_FTEC_CONSUMERADMIN_H
 #define TAO_FTEC_CONSUMERADMIN_H
 #include /**/ "ace/pre.h"
@@ -24,7 +19,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace FtRtecEventChannelAdmin {
   struct ConsumerAdminState;
 }
-
 
 class TAO_FTEC_Event_Channel_Impl;
 class TAO_FTEC_ProxyPushSupplier;
@@ -44,23 +38,26 @@ class TAO_FTEC_ConsumerAdmin
 public:
   static const FtRtecEventChannelAdmin::OperationType OBTAIN_ID ;
 
-  typedef FT_ProxyAdmin<TAO_FTEC_ConsumerAdmin,
+  using FT_Aspect = FT_ProxyAdmin<TAO_FTEC_ConsumerAdmin,
                          TAO_FTEC_ProxyPushSupplier,
              RtecEventChannelAdmin::ProxyPushSupplier,
-             FtRtecEventChannelAdmin::ConsumerAdminState>
-          FT_Aspect;
+             FtRtecEventChannelAdmin::ConsumerAdminState>;
 
-  typedef ProxySupplierStateWorker  StateWorker;
+  using StateWorker = ProxySupplierStateWorker;
   TAO_FTEC_ConsumerAdmin (TAO_EC_Event_Channel_Base* event_channel);
+  ~TAO_FTEC_ConsumerAdmin () override = default;
+  TAO_FTEC_ConsumerAdmin(TAO_FTEC_ConsumerAdmin const&) = delete;
+  TAO_FTEC_ConsumerAdmin(TAO_FTEC_ConsumerAdmin&&) = delete;
+  TAO_FTEC_ConsumerAdmin& operator=(TAO_FTEC_ConsumerAdmin const&) = delete;
+  TAO_FTEC_ConsumerAdmin& operator=(TAO_FTEC_ConsumerAdmin&&) = delete;
 
-  /// destructor...
-  virtual ~TAO_FTEC_ConsumerAdmin ();
-
-  // = The RtecEventChannelAdmin::ConsumerAdmin methods...
-  virtual RtecEventChannelAdmin::ProxyPushSupplier_ptr
-      obtain_push_supplier ();
+  /// @name RtecEventChannelAdmin::ConsumerAdmin methods
+  /// @{
+  RtecEventChannelAdmin::ProxyPushSupplier_ptr
+      obtain_push_supplier () override;
 
   void disconnect(RtecEventChannelAdmin::ProxyPushSupplier_ptr obj);
+  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

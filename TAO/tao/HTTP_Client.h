@@ -1,17 +1,11 @@
-
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    HTTP_Client.h
+ *  @file HTTP_Client.h
  *
- *   This is the HTTP_Client class, which is the API for doing file
+ *   @brief This is the HTTP_Client class, which is the API for doing file
  *   uploads/downloads.
  *
  *  @author Stoyan Paunov
  */
-//=============================================================================
-
 
 #ifndef TAO_HTTP_CLIENT_H
 #define TAO_HTTP_CLIENT_H
@@ -55,8 +49,8 @@ public:
 
   /// Initializes the class with the given filename, hostname and port.
   /// it should be called with the filename, before any read/write calls
-  int open (const ACE_TCHAR *filename,
-            const ACE_TCHAR *hostname = ACE_DEFAULT_SERVER_HOST,
+  int open (ACE_TCHAR const *filename,
+            ACE_TCHAR const *hostname = ACE_DEFAULT_SERVER_HOST,
             u_short port = 80);
 
   /// Starts a connection, and reads a file from the server into

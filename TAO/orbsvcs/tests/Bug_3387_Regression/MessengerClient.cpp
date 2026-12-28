@@ -9,8 +9,8 @@ const ACE_TCHAR *ior_file = ACE_TEXT ("file://Messenger.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -33,15 +33,17 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR * argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
     // Initialize orb
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
+    {
         return 1;
+    }
 
 
     CORBA::Object_var obj = orb->string_to_object(ACE_TEXT_ALWAYS_CHAR(ior_file));
@@ -51,7 +53,7 @@ ACE_TMAIN(int argc, ACE_TCHAR * argv[])
     }
 
     // Narrow
-    Messenger_var messenger = Messenger::_narrow( obj.in());
+    Messenger_var const messenger = Messenger::_narrow (obj.in ());
     if (CORBA::is_nil(messenger.in())) {
       std::cerr << "Argument is not a Messenger reference" << std::endl;
       return 1;
@@ -60,10 +62,10 @@ ACE_TMAIN(int argc, ACE_TCHAR * argv[])
     CORBA::String_var message = CORBA::string_dup(
       "Where can I get TAO?");
     for (int i=0; i<120; i++) {
-      ACE_OS::sleep(1);
+      ACE_OS::sleep (1);
       messenger->send_message ("person@company.com",
                                "OCI's Distribution of TAO",
-                               message.inout());
+                               message.inout ());
     }
   }
   catch(const CORBA::Exception& ex)
@@ -72,6 +74,6 @@ ACE_TMAIN(int argc, ACE_TCHAR * argv[])
     return 1;
   }
 
-  ACE_OS::sleep(5);
+  ACE_OS::sleep (5);
   return 0;
 }

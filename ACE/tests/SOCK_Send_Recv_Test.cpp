@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    SOCK_Send_Recv_Test.cpp
+ *  @file SOCK_Send_Recv_Test.cpp
  *
- *   This is a test of the <ACE_SOCK>'s various send and receive
+ *   @brief This is a test of the @c ACE_SOCK's various send and receive
  *   methods.  The test forks two processes or spawns two threads
  *   (depending upon the platform) and then executes client and
  *   server allowing them to connect and exchange data in ways
@@ -15,8 +13,6 @@
  *
  *  @author Steve Huston <shuston@riverace.com>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/OS_NS_sys_wait.h"
@@ -27,6 +23,7 @@
 #include "ace/SOCK_Connector.h"
 #include "ace/SOCK_Acceptor.h"
 #include "ace/SOCK_Stream.h"
+#include <memory>
 
 
 // Change to non-zero if test fails
@@ -41,12 +38,11 @@ static int Test_Result = 0;
 // to change it.
 // For some odd reason, NT will try to send a single large buffer, but not
 // multiple smaller ones that add up to the large size.
-const size_t Test3_Send_Size = 4*1024;
-const size_t Test3_Loops = 10;
-const size_t Test3_Total_Size = Test3_Send_Size * Test3_Loops;
+size_t const Test3_Send_Size = 4*1024;
+size_t const Test3_Loops = 10;
+size_t const Test3_Total_Size = Test3_Send_Size * Test3_Loops;
 
-
-void *
+ACE_THR_FUNC_RETURN
 client (void *arg)
 {
   ACE_INET_Addr *remote_addr = reinterpret_cast<ACE_INET_Addr *> (arg);
@@ -63,13 +59,13 @@ client (void *arg)
   // Initiate connection with server; don't wait forever
   if (con.connect (cli_stream,
                    server_addr,
-                   &timeout) == -1)
+                   std::addressof (timeout)) == -1)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) %p\n"),
                   ACE_TEXT ("connection failed")));
       Test_Result = 1;
-      return nullptr;
+      return ACE_THR_FUNC_RETURN_NULL;
     }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -89,16 +85,20 @@ client (void *arg)
   ssize_t len;
 
   if (-1 == cli_stream.enable (ACE_NONBLOCK))
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) %p\n"),
-                ACE_TEXT ("Can't enable test 0 nonblocking")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("Can't enable test 0 nonblocking")));
+    }
 
   len = cli_stream.recv (buffer, sizeof (buffer));
   cli_stream.disable (ACE_NONBLOCK);
   if (len == -1)
     {
       if (errno == EWOULDBLOCK)
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Nonblocking recv ok!\n")));
+        {
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Nonblocking recv ok!\n")));
+        }
       else
         {
           ACE_ERROR ((LM_ERROR,
@@ -123,7 +123,9 @@ client (void *arg)
   // The server will verify that this data pattern gets there intact.
 
   for (i = 0; i < sizeof buffer; ++i)
-    buffer[i] = static_cast<u_char> (i);
+    {
+      buffer[i] = static_cast<u_char> (i);
+    }
 
   iovec iov[5];
 
@@ -151,9 +153,11 @@ client (void *arg)
       Test_Result = 1;
     }
   else if (len != 255)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) test 1 recvd %d; should be 255\n"),
-                static_cast<int> (len)));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) test 1 recvd %d; should be 255\n"),
+                  static_cast<int> (len)));
+    }
 
   //*******************   TEST 2   ******************************
   //
@@ -177,7 +181,7 @@ client (void *arg)
                   len));
     }
 
-  for (i = 0; i < 255; i++)
+  for (i = 0; i < 255; ++i)
     if (buffer2[i] != buffer[i])
       {
         ACE_ERROR ((LM_ERROR,
@@ -196,13 +200,15 @@ client (void *arg)
 
   char buff[Test3_Send_Size];
   if (-1 == cli_stream.enable (ACE_NONBLOCK))
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) %p\n"),
-                ACE_TEXT ("Can't enable test 3 nonblocking")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("Can't enable test 3 nonblocking")));
+    }
   for (i = 0; i < Test3_Loops; ++i)
     {
       errno = 0;
-      ssize_t sent = cli_stream.send_n (buff, sizeof (buff));
+      ssize_t const sent = cli_stream.send_n (buff, sizeof (buff));
       if (sent != (ssize_t) sizeof (buff) && errno != 0)
         {
           ACE_ERROR ((LM_ERROR,
@@ -214,13 +220,13 @@ client (void *arg)
 
   cli_stream.close ();
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-void *
+ACE_THR_FUNC_RETURN
 server (void *arg)
 {
-  ACE_SOCK_Acceptor *peer_acceptor = (ACE_SOCK_Acceptor *) arg;
+  ACE_SOCK_Acceptor *peer_acceptor = static_cast<ACE_SOCK_Acceptor *> (arg);
   ACE_SOCK_Stream sock_str;
   ACE_INET_Addr cli_addr;
   ACE_Time_Value timeout (ACE_DEFAULT_TIMEOUT);
@@ -229,13 +235,13 @@ server (void *arg)
   // Don't lock up if client doesn't connect
   if (peer_acceptor->accept (sock_str,
                              &cli_addr,
-                             &timeout) == -1)
+                             std::addressof (timeout)) == -1)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) %p\n"),
                   ACE_TEXT ("accept")));
       Test_Result = 1;
-      return nullptr;
+      return ACE_THR_FUNC_RETURN_NULL;
     }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -289,7 +295,7 @@ server (void *arg)
                   static_cast<int> (len)));
       Test_Result = 1;
     }
-  for (i = 0; i < 255; i++)
+  for (i = 0; i < 255; ++i)
     if (buffer[i] != i)
       {
         ACE_ERROR ((LM_ERROR,
@@ -337,7 +343,9 @@ server (void *arg)
       errno = 0;
       got = sock_str.recv (buffer, sizeof (buffer));
       if (got < 0)
-          break;
+      {
+        break;
+      }
       total_recv += got;
     }
 
@@ -365,7 +373,7 @@ server (void *arg)
 
   sock_str.close();
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 #endif /* !ACE_LACKS_FORK || ACE_HAS_THREADS */
@@ -382,9 +390,11 @@ spawn ()
   // Bind listener to any port and then find out what the port was.
   if (peer_acceptor.open (ACE_Addr::sap_any) == -1
       || peer_acceptor.get_local_addr (server_addr) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) %p\n"),
-                ACE_TEXT ("open")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("open")));
+    }
   else
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -402,11 +412,11 @@ spawn ()
           ACE_OS::abort ();
         case 0:
           ACE_LOG_MSG->sync (ACE_TEXT ("SOCK_Send_Recv_Test-child"));
-          client (&server_addr);
+          client (std::addressof (server_addr));
           ACE_OS::exit (0);
           /* NOTREACHED */
         default:
-          server (reinterpret_cast<void *> (&peer_acceptor));
+          server (reinterpret_cast<void *> (std::addressof (peer_acceptor)));
           ACE_OS::waitpid (0, nullptr, 0);
         }
 #elif defined (ACE_HAS_THREADS)

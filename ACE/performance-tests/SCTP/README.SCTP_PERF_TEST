@@ -23,11 +23,11 @@ described in the following section.
 ***************************
 
 As mentioned above, the performance tests measure round-trip latency
-statistics.  We are talking about the round trip between two service
-endpoints, a client and a server.  The client sends the server an
+statistics. We are talking about the round trip between two service
+endpoints, a client and a server. The client sends the server an
 arbitrary message with a specific length---up to 2^16 bytes---and the
-server responds with a 2-byte reply.  The client measures and records
-the time it takes to complete this exchange.  The whole test is then
+server responds with a 2-byte reply. The client measures and records
+the time it takes to complete this exchange. The whole test is then
 repeated through many iterations, and finally the client outputs the
 resulting statistics.
 
@@ -96,18 +96,18 @@ depending on whether you desire to use the SOCK_STREAM service or the
 SOCK_SEQPACK service.
 
 The SOCK_STREAM client and server are called SOCK_STREAM_clt and
-SOCK_STREAM_srv, respectively.  The SOCK_SEQPACK client and server are
+SOCK_STREAM_srv, respectively. The SOCK_SEQPACK client and server are
 called SOCK_SEQPACK_clt and SOCK_SEQPACK_srv, respectively.
 
-Each of these executables uses SCTP as its default protocol.  As an
+Each of these executables uses SCTP as its default protocol. As an
 extra feature, SOCK_STREAM_clt and SOCK_STREAM_srv offer TCP as an
-alternate protocol.  The choice between TCP and SCTP is exposed via
+alternate protocol. The choice between TCP and SCTP is exposed via
 the '-t' option.  (Individual instances of SOCK_STREAM_clt and
 SOCK_STREAM_srv must use the same protocol in order to connect and
 function.)
 
 Any of the four executables will show usage information if you run it
-with the '-h' option.  For instance, here is the usage message
+with the '-h' option. For instance, here is the usage message
 produced by SOCK_STREAM_clt:
 
 ./SOCK_STREAM_clt - Measures round trip latency statistics of ACE synchronous
@@ -135,7 +135,7 @@ USAGE: ./SOCK_STREAM_clt [ -<flag> [<val>] | --<name> [<val>] ]...
    -h   none           help
 
 For each option, the long "Option-Name" may be prefixed by two dashes
-and used on the command line in place of the shorter "Flag".  Hence
+and used on the command line in place of the shorter "Flag". Hence
 
    ./SOCK_STREAM_clt -s 5
 
@@ -278,16 +278,16 @@ This section shows a walk-through of a typical scenario using
 SOCK_STREAM_clt and SOCK_STREAM_srv to run an SCTP performance test.
 
 You can run the equivalent TCP performance test by adding "-t tcp" to
-the command line of both programs.  Alternately, you can run a
+the command line of both programs. Alternately, you can run a
 SOCK_SEQPACK-based SCTP performance test by substituting
 SOCK_SEQPACK_clt and SOCK_SEQPACK_srv for SOCK_STREAM_clt and
 SOCK_STREAM_srv, respectively.
 
-In this scenario, both client and server run on the same machine.  We
+In this scenario, both client and server run on the same machine. We
 use a message size of 2^7 bytes and a relatively small number of
-iterations, 1000, in order to make the test go quickly.  The server's
+iterations, 1000, in order to make the test go quickly. The server's
 passive-mode socket binds to the default port, 45453, which is also
-the default port expected by the client.  We invoke no other special
+the default port expected by the client. We invoke no other special
 or unusual options.
 
 For clarity, we envision starting the client and server in two
@@ -334,7 +334,6 @@ The steps of the walk-through are as follows:
 4.  When the 1100 iterations are complete, observing the output from
     the client, you should see the histogram:
 
-
                                 Histogram ACE Unmarshalled Msg Synchronous Latency Test
                                         (Message Size 128, Message Type octet)
     version: 1.1
@@ -373,13 +372,13 @@ The steps of the walk-through are as follows:
 ******************************************
 
 People who are interested in round-trip latency often want to see a
-"spectrum" of statistics for a range of payload sizes.  This directory
+"spectrum" of statistics for a range of payload sizes. This directory
 includes a script, run_spectrum.pl, that automates running
 SOCK_STREAM_clt or SOCK_SEQPACK_clt multiple times in order to
 generate a spectrum.  (The appropriate server program must be started
 manually.)
 
-The run_spectrum.pl script offers embedded documentation.  To see the
+The run_spectrum.pl script offers embedded documentation. To see the
 full documentation, please run
 
    ./run_spectrum.pl --manual

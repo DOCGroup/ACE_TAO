@@ -1,6 +1,5 @@
 /**
  * @file RTPOA_Setup.h
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 
@@ -24,7 +23,6 @@ class RTCORBA_Setup;
 class TAO_RTEC_Perf_Export RTPOA_Setup
 {
 public:
-  /// Constructor
   RTPOA_Setup (CORBA::ORB_ptr orb,
                const RTCORBA_Setup &rtcorba_setup);
 

@@ -6,8 +6,13 @@ class MT_Requestor : public virtual ACE_Task_Base
 {
 public:
   MT_Requestor (Test::Middle_ptr m, CORBA::Short sec);
+  MT_Requestor (MT_Requestor const &) = delete;
+  MT_Requestor (MT_Requestor &&) = delete;
+  MT_Requestor &operator= (MT_Requestor const &) = delete;
+  MT_Requestor &operator= (MT_Requestor &&) = delete;
 
-  virtual int svc ();
+  int svc () override;
+
 private:
   Test::Middle_var middle_;
   CORBA::Short seconds_;
@@ -16,7 +21,6 @@ private:
 MT_Requestor::MT_Requestor (Test::Middle_ptr m, CORBA::Short sec)
   : middle_ (Test::Middle::_duplicate (m)),
     seconds_ (sec)
-
 {
 }
 
@@ -36,11 +40,11 @@ MT_Requestor::svc ()
                       ACE_TEXT ("Client thread %t delay succeeded\n")));
           break;
         }
-      catch (const CORBA::Exception &ex)
+      catch (CORBA::Exception const &ex)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("Client thread %t caught %s\n"),
-                      ex._name()));
+                      ex._name ()));
         }
     }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Client thread %t done\n")));
@@ -48,15 +52,15 @@ MT_Requestor::svc ()
 }
 
 const ACE_TCHAR *ior = ACE_TEXT("file://middle.ior");
-bool do_shutdown = false;
+bool do_shutdown {};
 CORBA::Short sec = 2;
 int num_threads = 1;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:n:s:x"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:n:s:x"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -89,21 +93,20 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+      CORBA::Object_var const tmp = orb->string_to_object(ior);
 
-      Test::Middle_var middle =
-        Test::Middle::_narrow(tmp.in ());
+      Test::Middle_var const middle = Test::Middle::_narrow (tmp.in ());
 
       if (CORBA::is_nil (middle.in ()))
         {
@@ -119,12 +122,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       if (do_shutdown)
       {
-        middle->shutdown();
+        middle->shutdown ();
       }
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client main exception caught:");
       return 1;

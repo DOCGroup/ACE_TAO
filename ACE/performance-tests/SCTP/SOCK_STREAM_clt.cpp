@@ -56,9 +56,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
   // was specified.
 #ifndef ACE_HAS_SCTP
   if (optsMgr.test_transport_protocol == IPPROTO_SCTP)
-    ACE_ERROR_RETURN((LM_ERROR,
-                      ACE_TEXT ("SCTP was NOT installed when this binary was compiled.\nSOCK_STREAM_clt may still be run using TCP via the '-t tcp' option.\n")),
-                     1);
+    {
+      ACE_ERROR_RETURN((LM_ERROR,
+                        ACE_TEXT ("SCTP was NOT installed when this binary was compiled.\nSOCK_STREAM_clt may still be run using TCP via the '-t tcp' option.\n")),
+                       1);
+    }
 #endif
 
   // check that valid options were specified
@@ -66,7 +68,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
     ACE_OS::fprintf (stderr, "ERROR: %s\n", ACE_TEXT_ALWAYS_CHAR (optsMgr._error_message));
     return 1;
   }
-
 
   // Create the address that we want the client to connect to
   ACE_INET_Addr serverAddr(Options_Manager::server_port,
@@ -85,24 +86,31 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
   // connect to the server
   if (connector.connect (dataStream,
                          serverAddr,
-                         0,clientAddr, 0, 0, 0, // ALL DEFAULT ARGUMENTS
+                         nullptr,clientAddr, 0, 0, 0, // ALL DEFAULT ARGUMENTS
                          Options_Manager::test_transport_protocol) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) %p\n"),
-                       ACE_TEXT ("connection failed")),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) %p\n"),
+                         ACE_TEXT ("connection failed")),
+                        1);
+    }
 
   // run the test
-  ACE_SCTP::HIST testResultsHistogram = 0;
+  ACE_SCTP::HIST testResultsHistogram {};
   // connection is closed by runTest* functions
   testResultsHistogram = runTest(dataStream);
+
+  if (!testResultsHistogram)
+    {
+      dataStream.close ();
+      return 1;
+    }
 
   // report out the test statistics.
   // all histograms created are placed onto a linked list that report()
   // can access. So the histogram created in one of the *_test() functions
   // will be reported out by the report() call
-  if (testResultsHistogram)
-    ACE_SCTP::report();
+  ACE_SCTP::report ();
 
   return 0;
 }
@@ -139,12 +147,16 @@ int sendHeader(ACE_SOCK_Stream & stream) {
     hdrCDR << ACE_OutputCDR::from_boolean (ACE_CDR_BYTE_ORDER);
     hdrCDR << ACE_CDR::ULong(Options_Manager::test_iterations+primerIterations);
   if (!hdrCDR.good_bit())
+  {
     return (0);
+  }
 
   // send the header to the server (HEADER IS 8 BYTES LONG)
   size_t bt;
-  if (stream.send_n(hdrCDR.begin(), 0,  &bt) == -1)
+  if (stream.send_n(hdrCDR.begin(), nullptr,  &bt) == -1)
+  {
     return 0;
+  }
 
   return 1;
 }
@@ -155,11 +167,11 @@ ACE_SCTP::HIST runUnmarshalledOctetTest(ACE_CDR::Octet *buf, size_t seqLen, ACE_
   ACE_CDR::ULong const testIterations = Options_Manager::test_iterations;
 
   size_t bt;
-  ACE_CDR::ULong cnt = 0;
+  ACE_CDR::ULong cnt {};
   // variables for the timing measurements
   ACE_hrtime_t startTime, endTime;
   ACE_CDR::Double messageLatency_usec = 0.0;
-  ACE_CDR::ULong msgLen = seqLen*ACE_CDR::OCTET_SIZE;
+  ACE_CDR::ULong const msgLen = seqLen * ACE_CDR::OCTET_SIZE;
 
   // explicity configure Nagling. Default is
   // Options_Manager::test_enable_nagle=0 so default configurations is
@@ -172,54 +184,68 @@ ACE_SCTP::HIST runUnmarshalledOctetTest(ACE_CDR::Octet *buf, size_t seqLen, ACE_
   if (Options_Manager::test_transport_protocol == IPPROTO_SCTP){
     // default - sctp case
     if (-1 == stream.set_option(IPPROTO_SCTP, SCTP_NODELAY, &nagle, sizeof nagle))
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p\n",
-                         "set_option"),
-                        0);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           "%p\n",
+                           "set_option"),
+                          0);
+      }
   } else {
     // tcp case
     if (-1 == stream.set_option(IPPROTO_TCP, TCP_NODELAY, &nagle, sizeof nagle))
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p\n",
-                         "set_option"),
-                        0);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           "%p\n",
+                           "set_option"),
+                          0);
+      }
   }
 
   // prime the client and server before starting the test
-  for(cnt=0;cnt<primerIterations;++cnt){
+  for (cnt = 0; cnt < primerIterations; ++cnt){
     // send message size
     // TODO : The message length should be CDR encoded
-    ACE_CDR::ULong msgLenExpressed = ACE_HTONL(msgLen);
-    if (-1 == stream.send_n (&msgLenExpressed, ACE_CDR::LONG_SIZE, 0, &bt))
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p\n",
-                         "send_n"),
-                        0);
+    ACE_CDR::ULong msgLenExpressed = ACE_HTONL (msgLen);
+    if (-1 == stream.send_n (&msgLenExpressed, ACE_CDR::LONG_SIZE, nullptr, &bt))
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           "%p\n",
+                           "send_n"),
+                          0);
+      }
 
     // send a message
-    if (-1 == stream.send_n (buf, msgLen, 0, &bt))
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p\n",
-                         "send_n"),
-                        0);
+    if (-1 == stream.send_n (buf, msgLen, nullptr, &bt))
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           "%p\n",
+                           "send_n"),
+                          0);
+      }
 
     // block for a Short reply
     ACE_CDR::Short reply;
-    if ((stream.recv_n(&reply, ACE_CDR::SHORT_SIZE, 0, &bt)) == -1)
-      ACE_ERROR_RETURN((LM_ERROR,
-                        "%p\n",
-                        "recv_n"),
-                       0);
+    ssize_t const received = stream.recv_n (&reply, ACE_CDR::SHORT_SIZE, nullptr, &bt);
+    if (received != ACE_CDR::SHORT_SIZE)
+      {
+        if (received == -1)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("recv_n")), 0);
+          }
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Incomplete reply: received %B of 2 bytes\n"), bt), 0);
+      }
   }
 
   // AFTER PRIMING THE PUMP CREATE THE HISTOGRAM
-  ACE_SCTP::HIST aceStream_hist = 0;
+  ACE_SCTP::HIST aceStream_hist {};
   aceStream_hist = createHistogram(msgLen);
   if (0 == aceStream_hist)
-    ACE_ERROR_RETURN((LM_ERROR,
-                      "%p\n",
-                      "histogram create failed"),
-                     0);
+    {
+      ACE_ERROR_RETURN((LM_ERROR,
+                        "%p\n",
+                        "histogram create failed"),
+                       0);
+    }
 
   iovec iov[2];
   // PERFORMANCE TEST LOOP
@@ -227,39 +253,49 @@ ACE_SCTP::HIST runUnmarshalledOctetTest(ACE_CDR::Octet *buf, size_t seqLen, ACE_
     // get the start time
     startTime = ACE_OS::gethrtime();
     if (!startTime)
-      ACE_ERROR_RETURN((LM_ERROR,
-                        "%p\n",
-                        "ACE_OS::gethrtime()"),
-                       0);
+      {
+        ACE_ERROR_RETURN((LM_ERROR,
+                          "%p\n",
+                          "ACE_OS::gethrtime()"),
+                         0);
+      }
 
 
-    ACE_CDR::ULong msgLenExpressed = ACE_HTONL(msgLen);
+    ACE_CDR::ULong msgLenExpressed = ACE_HTONL (msgLen);
     iov[0].iov_base = reinterpret_cast<char *> (&msgLenExpressed);
     iov[0].iov_len = ACE_CDR::LONG_SIZE;
     iov[1].iov_base = reinterpret_cast<char *> (buf);
     iov[1].iov_len = msgLen;
 
     if (-1 == stream.sendv_n (iov, 2))
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p\n",
-                         "send_n"),
-                        0);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           "%p\n",
+                           "send_n"),
+                          0);
+      }
 
     // block for a Short reply
     ACE_CDR::Short reply;
-    if ((stream.recv_n(&reply, ACE_CDR::SHORT_SIZE, 0, &bt)) == -1)
-      ACE_ERROR_RETURN((LM_ERROR,
-                        "%p\n",
-                        "recv_n"),
-                       0);
+    ssize_t const received = stream.recv_n (&reply, ACE_CDR::SHORT_SIZE, nullptr, &bt);
+    if (received != ACE_CDR::SHORT_SIZE)
+      {
+        if (received == -1)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("recv_n")), 0);
+          }
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Incomplete reply: received %B of 2 bytes\n"), bt), 0);
+      }
 
     // get the end time
     endTime = ACE_OS::gethrtime();
     if (!endTime)
-      ACE_ERROR_RETURN((LM_ERROR,
-                        "%p\n",
-                        "ACE_OS::gethrtime()"),
-                       0);
+      {
+        ACE_ERROR_RETURN((LM_ERROR,
+                          "%p\n",
+                          "ACE_OS::gethrtime()"),
+                         0);
+      }
 
     // compute the message latency in micro-seconds
     messageLatency_usec =
@@ -289,14 +325,18 @@ ACE_SCTP::HIST runUnmarshalledOctetTest(ACE_CDR::Octet *buf, size_t seqLen, ACE_
 ACE_SCTP::HIST runTest(ACE_SOCK_Stream & stream)
 {
   size_t msgLen = 1;
-  for (int i=1; i <= Options_Manager::payload_size_power_of_2; i++)
-    msgLen *= 2;
+  for (int i=1; i <= Options_Manager::payload_size_power_of_2; ++i)
+    {
+      msgLen *= 2;
+    }
 
   // send a header to the server that contains test parameters
-  if (sendHeader(stream) < 0)
-    ACE_ERROR_RETURN((LM_ERROR,
-                      "Could NOT Send CDR Encoded Header"),
-                     0);
+  if (!sendHeader (stream))
+    {
+      ACE_ERROR_RETURN((LM_ERROR,
+                        "Could NOT Send CDR Encoded Header"),
+                       0);
+    }
 
   // create the forward message buffer
 

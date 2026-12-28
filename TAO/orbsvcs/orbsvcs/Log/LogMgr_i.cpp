@@ -9,7 +9,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_LogMgr_i::TAO_LogMgr_i ()
-  : logstore_ (0)
+  : logstore_ (nullptr)
 {
 }
 
@@ -27,8 +27,7 @@ TAO_LogMgr_i::init (CORBA::ORB_ptr orb,
   this->orb_ = CORBA::ORB::_duplicate (orb);
   this->poa_ = PortableServer::POA::_duplicate (poa);
 
-  PortableServer::POAManager_var poa_manager =
-    this->poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = this->poa_->the_POAManager ();
 
   {
     TAO::Utils::PolicyList_Destroyer policies(1);
@@ -42,7 +41,6 @@ TAO_LogMgr_i::init (CORBA::ORB_ptr orb,
                                                  poa_manager.in (),
                                                  policies);
   }
-
 
   {
     TAO::Utils::PolicyList_Destroyer policies(2);
@@ -70,7 +68,7 @@ TAO_LogMgr_i::init (CORBA::ORB_ptr orb,
   }
 
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT)
-  PortableServer::ServantActivator* servant_activator = 0;
+  PortableServer::ServantActivator *servant_activator {};
 
   ACE_NEW_THROW_EX (servant_activator,
                     TAO_LogActivator (*this),
@@ -80,11 +78,11 @@ TAO_LogMgr_i::init (CORBA::ORB_ptr orb,
 #endif
 
   // Load Log Strategy
-  TAO_Log_Persistence_Strategy* strategy_ = 0;
+  TAO_Log_Persistence_Strategy *strategy_ = nullptr;
 
   strategy_ =
     ACE_Dynamic_Service<TAO_Log_Persistence_Strategy>::instance ("Log_Persistence");
-  if (strategy_ == 0)
+  if (strategy_ == nullptr)
     {
       strategy_ = new TAO_Hash_Persistence_Strategy;
     }
@@ -92,7 +90,7 @@ TAO_LogMgr_i::init (CORBA::ORB_ptr orb,
   logstore_ = strategy_->create_log_store (this);
 }
 
-PortableServer::ObjectId*
+PortableServer::ObjectId *
 TAO_LogMgr_i::create_objectid (DsLogAdmin::LogId id)
 {
   char buf[32];
@@ -107,14 +105,10 @@ TAO_LogMgr_i::create_objectid (DsLogAdmin::LogId id)
 DsLogAdmin::Log_ptr
 TAO_LogMgr_i::create_log_reference (DsLogAdmin::LogId id)
 {
-  PortableServer::ObjectId_var oid =
-    this->create_objectid (id);
-  CORBA::RepositoryId_var intf =
-    this->create_repositoryid ();
+  PortableServer::ObjectId_var const oid = this->create_objectid (id);
+  CORBA::RepositoryId_var const intf = this->create_repositoryid ();
 
-  CORBA::Object_var obj =
-    this->log_poa_->create_reference_with_id (oid.in (),
-                intf.in ());
+  CORBA::Object_var const obj = this->log_poa_->create_reference_with_id (oid.in (), intf.in ());
 
   // Use _unchecked_narrow() because this may be called from a servant
   // activator's incarnate() method.  A plain _narrow() will result in
@@ -128,15 +122,15 @@ TAO_LogMgr_i::create_log_reference (DsLogAdmin::LogId id)
 DsLogAdmin::Log_ptr
 TAO_LogMgr_i::create_log_object (DsLogAdmin::LogId id)
 {
-  PortableServer::ServantBase* servant = 0;
+  PortableServer::ServantBase *servant {};
 
   servant = create_log_servant (id);
 
-  PortableServer::ServantBase_var safe_servant = servant;
+  PortableServer::ServantBase_var const safe_servant = servant;
   // Transfer ownership to the POA.
 
   // Obtain ObjectId
-  PortableServer::ObjectId_var oid = this->create_objectid (id);
+  PortableServer::ObjectId_var const oid = this->create_objectid (id);
 
   // Register with the poa
   this->log_poa_->activate_object_with_id (oid.in (),
@@ -151,13 +145,11 @@ TAO_LogMgr_i::list_logs ()
   return this->logstore_->list_logs ();
 }
 
-
 DsLogAdmin::LogIdList*
 TAO_LogMgr_i::list_logs_by_id ()
 {
   return this->logstore_->list_logs_by_id ();
 }
-
 
 DsLogAdmin::Log_ptr
 TAO_LogMgr_i::find_log (DsLogAdmin::LogId id)
@@ -165,20 +157,17 @@ TAO_LogMgr_i::find_log (DsLogAdmin::LogId id)
   return this->logstore_->find_log (id);
 }
 
-
-TAO_LogRecordStore*
+TAO_LogRecordStore *
 TAO_LogMgr_i::get_log_record_store (DsLogAdmin::LogId id)
 {
   return this->logstore_->get_log_record_store (id);
 }
-
 
 bool
 TAO_LogMgr_i::exists (DsLogAdmin::LogId id)
 {
   return this->logstore_->exists (id);
 }
-
 
 int
 TAO_LogMgr_i::remove (DsLogAdmin::LogId id)
@@ -189,12 +178,14 @@ TAO_LogMgr_i::remove (DsLogAdmin::LogId id)
 void
 TAO_LogMgr_i::create_i (DsLogAdmin::LogFullActionType full_action,
                         CORBA::ULongLong max_size,
-                        const DsLogAdmin::CapacityAlarmThresholdList* thresholds,
+                        DsLogAdmin::CapacityAlarmThresholdList const * thresholds,
                         DsLogAdmin::LogId_out id_out)
 {
   // Validate log_full_action before creating log
   if (full_action != DsLogAdmin::wrap && full_action != DsLogAdmin::halt)
+  {
     throw DsLogAdmin::InvalidLogFullAction ();
+  }
 
   if (thresholds)
     {
@@ -211,11 +202,13 @@ void
 TAO_LogMgr_i::create_with_id_i (DsLogAdmin::LogId id,
                                 DsLogAdmin::LogFullActionType full_action,
                                 CORBA::ULongLong max_size,
-                                const DsLogAdmin::CapacityAlarmThresholdList* thresholds)
+                                DsLogAdmin::CapacityAlarmThresholdList const * thresholds)
 {
   // Validate log_full_action before creating log
   if (full_action != DsLogAdmin::wrap && full_action != DsLogAdmin::halt)
+  {
     throw DsLogAdmin::InvalidLogFullAction ();
+  }
 
   if (thresholds)
     {

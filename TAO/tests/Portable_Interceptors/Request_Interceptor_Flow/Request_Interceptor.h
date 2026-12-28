@@ -1,15 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file Request_Interceptor.h
  *
- * Implementation header for the request interceptor base class for
+ * @brief Implementation header for the request interceptor base class for
  * the request interceptor flow test.
  *
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef REQUEST_INTERCEPTOR_H
 #define REQUEST_INTERCEPTOR_H
@@ -42,8 +38,11 @@ class Request_Interceptor
   : public virtual PortableInterceptor::Interceptor
 {
 public:
-  /// Constructor.
-  Request_Interceptor (const char *name);
+  Request_Interceptor (char const *name);
+  Request_Interceptor (Request_Interceptor const &) = delete;
+  Request_Interceptor (Request_Interceptor &&) = delete;
+  Request_Interceptor &operator= (Request_Interceptor const &) = delete;
+  Request_Interceptor &operator= (Request_Interceptor &&) = delete;
 
   /**
    * @name Methods Required by the Client Request Interceptor
@@ -53,12 +52,12 @@ public:
    * virtual in the abstract base class.  They are the canonical
    * methods required for all client request interceptors.
    */
-  //@{
+  /// @{
   /// Return the name of this Requestinterceptor.
-  virtual char * name ();
+  char * name () override;
 
-  virtual void destroy ();
-  //@}
+  void destroy () override;
+  /// @}
 
 protected:
   /// The name of this interceptor.

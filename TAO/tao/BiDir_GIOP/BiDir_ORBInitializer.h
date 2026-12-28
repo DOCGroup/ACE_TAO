@@ -1,12 +1,7 @@
-// -*- C++ -*-
-//
-// ===================================================================
 /**
  *  @file BiDir_ORBInitializer.h
- *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-// ===================================================================
 #ifndef TAO_BIDIR_ORB_INITIALIZER_H
 #define TAO_BIDIR_ORB_INITIALIZER_H
 
@@ -36,9 +31,16 @@ class TAO_BiDir_ORBInitializer
   , public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_BiDir_ORBInitializer () = default;
+
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
+
+  TAO_BiDir_ORBInitializer (TAO_BiDir_ORBInitializer const &) = delete;
+  TAO_BiDir_ORBInitializer &operator= (TAO_BiDir_ORBInitializer const &) = delete;
+  TAO_BiDir_ORBInitializer (TAO_BiDir_ORBInitializer &&) = delete;
+  TAO_BiDir_ORBInitializer &operator= (TAO_BiDir_ORBInitializer &&) = delete;
 
 private:
   /// Register BiDir policy factories.

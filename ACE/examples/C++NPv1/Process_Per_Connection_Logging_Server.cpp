@@ -12,14 +12,14 @@
 #include "Logging_Handler.h"
 
 #include <errno.h>
+#include <memory>
 
 namespace {
   extern "C" void sigterm_handler (int /* signum */) { /* No-op. */ }
 }
 
-
-Logging_Process::Logging_Process (const char *prog_name,
-                                  const ACE_SOCK_Stream &logging_peer)
+Logging_Process::Logging_Process (char const *prog_name,
+                                  ACE_SOCK_Stream const &logging_peer)
     : logging_peer_ (logging_peer.get_handle ())
 {
   ACE_OS::strcpy (prog_name_, prog_name);
@@ -42,7 +42,9 @@ int
 Logging_Process::prepare (ACE_Process_Options &options)
 {
   if (options.pass_handle (logging_peer_.get_handle ()) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "pass_handle"), -1);
+  }
   options.command_line ("%s", prog_name_);
   options.avoid_zombies (1);
   options.creation_flags (ACE_Process_Options::NO_EXEC);
@@ -55,9 +57,9 @@ Logging_Process::prepare (ACE_Process_Options &options)
 void
 Logging_Process::unmanage ()
 {
+  // ACE_Process_Manager calls this after it has finished tracking the process.
   delete this;
 }
-
 
 int
 Process_Per_Connection_Logging_Server::handle_connections ()
@@ -66,7 +68,9 @@ Process_Per_Connection_Logging_Server::handle_connections ()
 
   // Block until a client connects.
   if (acceptor ().accept (logging_peer) == -1)
+  {
     return -1;
+  }
 
   Logging_Process *logger =
       new Logging_Process (prog_name_, logging_peer);
@@ -79,13 +83,15 @@ Process_Per_Connection_Logging_Server::handle_connections ()
   // logging records, then exit.
   if (pid == 0) {
     acceptor().close ();
-    handle_data (&logging_peer);
+    handle_data (std::addressof (logging_peer));
     delete logger;
     ACE_OS::exit (0);
   }
   logging_peer.close ();
   if (pid == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn()"), -1);
+  }
 
   // See if there are any child processes that have
   // exited - reap their status and clean up handles held
@@ -105,12 +111,13 @@ Process_Per_Connection_Logging_Server::handle_data (ACE_SOCK_Stream *client)
   Logging_Handler logging_handler (log_file, *client);
 
   while (logging_handler.log_record () != -1)
+  {
     continue;
+  }
 
   log_file.close ();
   return 0;
 }
-
 
 int
 Process_Per_Connection_Logging_Server::run (int argc, char *argv[])
@@ -120,9 +127,13 @@ Process_Per_Connection_Logging_Server::run (int argc, char *argv[])
   // If there are 2 command line arguments after prog_name_, this
   // is a spawned worker process. Else run as the master.
   if (argc == 3)
+  {
     return run_worker (argc, argv);  // Only on Win32.
+  }
   else
+  {
     return run_master (argc, argv);
+  }
 }
 
 int
@@ -132,11 +143,15 @@ Process_Per_Connection_Logging_Server::run_master (int argc, char *argv[])
   if (argc == 2)
     logger_port = ACE_OS::atoi (argv[1]);
   if (this->open (logger_port) == -1)
+  {
     return -1;
+  }
 
   for (;;)
     if (handle_connections () == -1)
+    {
       return -1;
+    }
 
   ACE_NOTREACHED (return 0;)
 }
@@ -147,42 +162,46 @@ Process_Per_Connection_Logging_Server::run_worker (int, char *argv[])
   // The handle value is passed as a hex pointer value on Windows and a
   // decimal number everywhere else. See ace/Process.cpp for info.
 #if defined (ACE_WIN32)
-  intptr_t client_handle_i = 0;
+  intptr_t client_handle_i {};
 #  if defined (ACE_WIN64)
-  const char *fmt = "%I64x";
+  char const *fmt = "%I64x";
 #  else
-  const char *fmt = "%x";
+  char const *const fmt = "%x";
 #  endif /* ACE_WIN64 */
 #  if defined (ACE_HAS_TR24731_2005_CRT)
   if (::sscanf_s (argv[2], fmt, &client_handle_i) == 0)
-    return -1;
+    {
+      return -1;
+    }
 #  else
   if (::sscanf (argv[2], fmt, &client_handle_i) == 0)
-    return -1;
+    {
+      return -1;
+    }
 #  endif /* ACE_HAS_TR24731_2005_CRT */
   ACE_HANDLE client_handle =
     reinterpret_cast<ACE_HANDLE> (client_handle_i);
 #else
-  ACE_HANDLE client_handle = static_cast<ACE_HANDLE> (ACE_OS::atoi (argv[2]));
+  ACE_HANDLE const client_handle = static_cast<ACE_HANDLE> (ACE_OS::atoi (argv[2]));
 #endif /* ACE_WIN32 */
   ACE_SOCK_Stream client (client_handle);
 
-  handle_data (&client);
+  handle_data (std::addressof (client));
   client.close ();
   return 0;
 }
 
-
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   // Register to receive the <SIGTERM> signal.
-  ACE_Sig_Action sa ((ACE_SignalHandler)sigterm_handler,
-                     SIGTERM);
+  ACE_Sig_Action const sa (sigterm_handler, SIGTERM);
 
   Process_Per_Connection_Logging_Server server;
 
   if (server.run (argc, argv) == -1 && errno != EINTR)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "server.run()"), 1);
+  }
 
   // Barrier synchronization.
   return ACE_Process_Manager::instance ()->wait ();

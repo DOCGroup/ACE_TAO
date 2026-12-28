@@ -1,15 +1,8 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file   Consumer.h
- *
+ *  @file Consumer.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
- *
- * Defines a simple Push Consumer.
+ * @brief Defines a simple Push Consumer.
  */
-//=============================================================================
-
 
 #ifndef COSECCONSUMER_H_
 #define COSECCONSUMER_H_
@@ -32,8 +25,11 @@ class Consumer : public POA_CosEventComm::PushConsumer, public Multiple
 {
 public:
   // = Initializatiopn and termination methods.
-  /// Constructor.
   Consumer ();
+  Consumer (Consumer const &) = delete;
+  Consumer (Consumer &&) = delete;
+  Consumer &operator= (Consumer const &) = delete;
+  Consumer &operator= (Consumer &&) = delete;
 
   /// Initialize the Consumer.
   int init_Consumer ();
@@ -52,21 +48,20 @@ public:
   void disconnect ();
 
   /// push the event to the consumer.
-  virtual void push (const CORBA::Any &data);
+  void push (CORBA::Any const &data) override;
 
   /// disconnect the consumer from the EC.
-  virtual void disconnect_push_consumer ();
+  void disconnect_push_consumer () override;
 
-  // = CosEC_Multiple methods.
   /// Parse the command line options.
-  virtual int parse_args (int argc, ACE_TCHAR *argv []);
+  int parse_args (int argc, ACE_TCHAR *argv []) override;
 
 private:
   /// We talk to the EC using this proxy.
-  CosEventChannelAdmin::ProxyPushSupplier_var supplier_proxy_;
+  CosEventChannelAdmin::ProxyPushSupplier_var supplier_proxy_ {};
 
   /// We talk to the EC using this proxy.
-  CosEventChannelAdmin::ConsumerAdmin_var consumer_admin_;
+  CosEventChannelAdmin::ConsumerAdmin_var consumer_admin_ {};
 
   /// The number of Events to receive before switching off.
   int event_count_;

@@ -1,4 +1,5 @@
 #include "Consumer_Input_Handler.h"
+#include <cstring>
 #include "Consumer_Handler.h"
 
 #include "tao/ORB_Core.h"
@@ -43,11 +44,13 @@ Consumer_Input_Handler::close ()
           // Gracefully shutdown the Receiver by removing it from the
           // Notifier's internal map.
 
-          if (notifier != 0)
-            notifier->unsubscribe (receiver,
-                                   "");
+          if (notifier != nullptr)
+            {
+              notifier->unsubscribe (receiver,
+                                     "");
+            }
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Consumer_Input_Handler::handle_close\n");
         }
@@ -57,9 +60,11 @@ Consumer_Input_Handler::close ()
   if (ACE_Event_Handler::remove_stdin_handler
       (TAO_ORB_Core_instance ()->reactor (),
        TAO_ORB_Core_instance ()->thr_mgr ()) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "%p\n",
-                "remove_stdin_handler"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "%p\n",
+                  "remove_stdin_handler"));
+    }
 
   return 0;
 }
@@ -72,10 +77,12 @@ int Consumer_Input_Handler::initialize (Consumer_Handler *ch)
       (this,
        TAO_ORB_Core_instance ()->reactor (),
        TAO_ORB_Core_instance ()->thr_mgr ()) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "register_stdin_handler"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "register_stdin_handler"),
+                        -1);
+    }
   return 0;
 }
 
@@ -91,9 +98,13 @@ Consumer_Input_Handler::handle_input (ACE_HANDLE h)
     {
       // Null terminate the buffer, replacing the '\n' with '\0'.
       if (buf[n - 1] == '\n')
-        buf[n - 1] = '\0';
+        {
+          buf[n - 1] = '\0';
+        }
       else
-        buf[n] = '\0';
+        {
+          buf[n] = '\0';
+        }
       ACE_DEBUG ((LM_DEBUG,
                   "notifying for event %s\n",
                   buf));
@@ -107,12 +118,12 @@ Consumer_Input_Handler::handle_input (ACE_HANDLE h)
   Event_Comm::Notifier *notifier =
     this->receiver_handler_->notifier ();
 
-  ACE_ASSERT (notifier != 0);
+  ACE_ASSERT (notifier != nullptr);
 
-  if (ACE_OS::strncmp (buf, "quit", 4) == 0)
+  if (std::strncmp (buf, "quit", 4) == 0)
     {
       // Consumer wants to shutdown.
-      this->consumer_initiated_shutdown (1);
+      this->consumer_initiated_shutdown (true);
 
       // Tell the main event loop to shutdown.
        this->receiver_handler_->shutdown ();
@@ -127,7 +138,7 @@ Consumer_Input_Handler::handle_input (ACE_HANDLE h)
 
           notifier->push (event);
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Unexpected exception\n");
         }

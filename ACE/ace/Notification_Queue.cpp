@@ -30,7 +30,9 @@ ACE_Notification_Queue::open()
   ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, mon, this->notify_queue_lock_, -1);
 
   if (!this->free_queue_.is_empty ())
+  {
     return 0;
+  }
 
   return allocate_more_buffers();
 }
@@ -53,7 +55,7 @@ ACE_Notification_Queue::reset()
     }
 
   // ... free up the dynamically allocated resources ...
-  ACE_Notification_Queue_Node **b = nullptr;
+  ACE_Notification_Queue_Node **b {};
   for (ACE_Unbounded_Queue_Iterator<ACE_Notification_Queue_Node *> alloc_iter (this->alloc_queue_);
        alloc_iter.next (b) != 0;
        alloc_iter.advance ())
@@ -75,7 +77,7 @@ ACE_Notification_Queue::allocate_more_buffers()
 {
   ACE_TRACE ("ACE_Notification_Queue::allocate_more_buffers");
 
-  ACE_Notification_Queue_Node *temp = nullptr;
+  ACE_Notification_Queue_Node *temp {};
 
   ACE_NEW_RETURN (temp,
                   ACE_Notification_Queue_Node[ACE_REACTOR_NOTIFICATION_ARRAY_SIZE],
@@ -87,7 +89,7 @@ ACE_Notification_Queue::allocate_more_buffers()
       return -1;
     }
 
-  for (size_t i = 0; i < ACE_REACTOR_NOTIFICATION_ARRAY_SIZE; ++i)
+  for (size_t i {}; i < ACE_REACTOR_NOTIFICATION_ARRAY_SIZE; ++i)
     {
       free_queue_.push_front(temp + i);
     }
@@ -105,7 +107,9 @@ ACE_Notification_Queue::purge_pending_notifications(
   ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, mon, this->notify_queue_lock_, -1);
 
   if (this->notify_queue_.is_empty ())
+  {
     return 0;
+  }
 
   int number_purged = 0;
   ACE_Notification_Queue_Node * node = notify_queue_.head();
@@ -130,7 +134,7 @@ ACE_Notification_Queue::purge_pending_notifications(
       // ... this is the more complicated case, we want to remove the
       // node from the notify_queue_ list.  First save the next node
       // on the list:
-      ACE_Notification_Queue_Node * next = node->next();
+      ACE_Notification_Queue_Node * const next = node->next();
 
       // ... then remove it ...
       notify_queue_.unsafe_remove(node);

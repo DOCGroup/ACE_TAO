@@ -1,8 +1,6 @@
-
-
 The tests in this directory time the latency contributed by
 various parts of the ORB, but mostly the emphasis is on the
-contribution due to the pluggable protocols code.  So far, the
+contribution due to the pluggable protocols code. So far, the
 output is only to the screen, and is created using the ACE
 Timeprobe class. At various points in the ORB code and in this
 test code, an ACE Timeprobe is inserted. When this point is
@@ -38,9 +36,7 @@ The server command line options are:
 	[-d]		increment the TAO debug level
 	[-o] <filename>	write the IOR to <filename>
 
-
 NOTE: To display the timeprobe info, ACE must be built with
 the macro ACE_COMPILE_TIMEPROBES defined somewhere, usually
 in config.h. Otherwise the individual timeprobe macros are
 ignored.
-

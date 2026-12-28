@@ -1,7 +1,5 @@
-// -*- C++ -*-
 /**
- *  @file   EC_ProxyConsumer.h
- *
+ *  @file EC_ProxyConsumer.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -54,14 +52,13 @@ class TAO_EC_Supplier_Filter;
 class TAO_RTEvent_Serv_Export TAO_EC_ProxyPushConsumer
 {
 public:
-  typedef RtecEventChannelAdmin::ProxyPushConsumer Interface;
-  typedef RtecEventChannelAdmin::ProxyPushConsumer_var _var_type;
-  typedef RtecEventChannelAdmin::ProxyPushConsumer_ptr _ptr_type;
+  using Interface = RtecEventChannelAdmin::ProxyPushConsumer;
+  using _var_type = RtecEventChannelAdmin::ProxyPushConsumer_var;
+  using _ptr_type = RtecEventChannelAdmin::ProxyPushConsumer_ptr;
 
   /// constructor...
   TAO_EC_ProxyPushConsumer (TAO_EC_Event_Channel_Base* event_channel);
 
-  /// destructor...
   virtual ~TAO_EC_ProxyPushConsumer ();
 
   /// Activate in the POA
@@ -82,7 +79,7 @@ public:
   RtecEventComm::PushSupplier_ptr supplier () const;
 
   /// The QoS (subscription) used to connect to the EC.
-  const RtecEventChannelAdmin::SupplierQOS& publications () const;
+  RtecEventChannelAdmin::SupplierQOS const& publications () const;
 
   /**
    * Invoke the _non_existent() pseudo-operation on the supplier. If
@@ -108,12 +105,11 @@ public:
 
   /// The QoS (subscription) used to connect to the EC, assumes the
   /// locks are held, use with care!
-  const RtecEventChannelAdmin::SupplierQOS& publications_i () const;
+  RtecEventChannelAdmin::SupplierQOS const& publications_i () const;
 
   /// Increment and decrement the reference count.
   CORBA::ULong _incr_refcnt ();
   CORBA::ULong _decr_refcnt ();
-
 
 protected:
   /// Set the supplier, used by some implementations to change the
@@ -122,8 +118,8 @@ protected:
   void supplier_i (RtecEventComm::PushSupplier_ptr supplier);
 
   friend class TAO_EC_ProxyPushConsumer_Guard;
-  // The guard needs access to the following protected methods.
 
+  /// The guard needs access to the following protected methods.
   /// The private version (without locking) of is_connected().
   CORBA::Boolean is_connected_i () const;
 
@@ -166,8 +162,6 @@ private:
   virtual PortableServer::ObjectId object_id () = 0;
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_EC_ProxyPushConsumer_Guard
  *
@@ -181,14 +175,17 @@ private:
 class TAO_RTEvent_Serv_Export TAO_EC_ProxyPushConsumer_Guard
 {
 public:
-  /// Constructor
   TAO_EC_ProxyPushConsumer_Guard (ACE_Lock *lock,
                                   CORBA::ULong &refcount,
                                   TAO_EC_Event_Channel_Base *ec,
                                   TAO_EC_ProxyPushConsumer *proxy);
 
-  /// Destructor
   ~TAO_EC_ProxyPushConsumer_Guard ();
+
+  TAO_EC_ProxyPushConsumer_Guard (TAO_EC_ProxyPushConsumer_Guard const &) = delete;
+  TAO_EC_ProxyPushConsumer_Guard (TAO_EC_ProxyPushConsumer_Guard &&) = delete;
+  TAO_EC_ProxyPushConsumer_Guard &operator= (TAO_EC_ProxyPushConsumer_Guard const &) = delete;
+  TAO_EC_ProxyPushConsumer_Guard &operator= (TAO_EC_ProxyPushConsumer_Guard &&) = delete;
 
   /// Returns true if the reference count successfully acquired
   bool locked () const;

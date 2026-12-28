@@ -1,4 +1,3 @@
-
 #include "orbsvcs/CosNotificationC.h"
 #include "orbsvcs/NotifyExtC.h"
 #include "orbsvcs/Notify/Notify_EventChannelFactory_i.h"
@@ -16,34 +15,32 @@
 
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 #include "ace/Dynamic_Service.h"
 #include "ace/ARGV.h"
 
-class TestSupplier
-: public POA_CosNotifyComm::StructuredPushSupplier
+class TestSupplier : public POA_CosNotifyComm::StructuredPushSupplier
 {
-  virtual void disconnect_structured_push_supplier()
+  void disconnect_structured_push_supplier () override
   {
   }
 
-  virtual void subscription_change( const CosNotification::EventTypeSeq&,
-                                    const CosNotification::EventTypeSeq&)
+  void subscription_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
   {
   }
 };
 
-class TestConsumer
-: public POA_CosNotifyComm::StructuredPushConsumer
+class TestConsumer : public POA_CosNotifyComm::StructuredPushConsumer
 {
-  virtual void disconnect_structured_push_consumer()
+  void disconnect_structured_push_consumer () override
   {
   }
 
-  virtual void offer_change( const CosNotification::EventTypeSeq&, const CosNotification::EventTypeSeq&)
+  void offer_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
   {
   }
 
-  virtual void push_structured_event(const CosNotification::StructuredEvent&)
+  void push_structured_event (CosNotification::StructuredEvent const&) override
   {
   }
 };
@@ -52,15 +49,15 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
 {
   int retval = 1;
 
-  bool pass1 = false;
-  bool pass2 = false;
+  bool pass1 {};
+  bool pass2 {};
   try
   {
     CORBA::ORB_var orb;
     PortableServer::POA_var poa;
 
     orb = CORBA::ORB_init (ac, av);
-    ACE_ASSERT(! CORBA::is_nil (orb.in ()));
+    ACE_ASSERT (!CORBA::is_nil (orb.in ()));
 
     if (ac > 2 && ACE_OS::strcmp (av[1], ACE_TEXT ("-pass")) == 0)
     {
@@ -104,7 +101,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
       orb->resolve_initial_references("RootPOA");
     ACE_ASSERT(! CORBA::is_nil (obj.in ()));
     poa = PortableServer::POA::_narrow(obj.in ());
-    ACE_ASSERT(! CORBA::is_nil (poa.in ()));
+    ACE_ASSERT (!CORBA::is_nil (poa.in ()));
     PortableServer::POAManager_var mgr = poa->the_POAManager();
     mgr->activate();
 
@@ -134,10 +131,10 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
         return -1;
       }
 
-      CosNotification::QoSProperties qosprops(7);
+      CosNotification::QoSProperties qosprops (7);
       CORBA::ULong i = 0;
 
-      qosprops.length(7);
+      qosprops.length (7);
       qosprops[i].name = CORBA::string_dup(CosNotification::EventReliability);
       qosprops[i++].value <<= CosNotification::Persistent;
       qosprops[i].name = CORBA::string_dup(CosNotification::ConnectionReliability);
@@ -154,8 +151,8 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
       qosprops[i++].value <<= (TimeBase::TimeT) 34300; // 3.4 ms
       qosprops.length(i);
 
-      CosNotification::AdminProperties adminprops(4);
-      adminprops.length(4);
+      CosNotification::AdminProperties adminprops (4);
+      adminprops.length (4);
       i = 0;
       adminprops[i].name = CORBA::string_dup(CosNotification::MaxQueueLength);
       adminprops[i++].value <<= (CORBA::Long) 1234;
@@ -169,7 +166,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
 
       CosNotifyChannelAdmin::ChannelID ecid;
       ::CosNotifyChannelAdmin::EventChannel_var ec =
-        ecf->create_channel(qosprops, adminprops, ecid);
+        ecf->create_channel (qosprops, adminprops, ecid);
 
       CosNotifyChannelAdmin::AdminID consumer_admin_id;
       CosNotifyChannelAdmin::ConsumerAdmin_var ca =
@@ -188,21 +185,21 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
           proxy_id);
 
       CosNotifyChannelAdmin::StructuredProxyPushSupplier_var strps =
-        CosNotifyChannelAdmin::StructuredProxyPushSupplier::_narrow(ps.in());
+        CosNotifyChannelAdmin::StructuredProxyPushSupplier::_narrow (ps.in ());
 
       ps = ca->obtain_notification_push_supplier(
           CosNotifyChannelAdmin::SEQUENCE_EVENT,
           proxy_id);
 
       CosNotifyChannelAdmin::SequenceProxyPushSupplier_var seqps =
-        CosNotifyChannelAdmin::SequenceProxyPushSupplier::_narrow(ps.in());
+        CosNotifyChannelAdmin::SequenceProxyPushSupplier::_narrow (ps.in ());
 
       ps = ca->obtain_notification_push_supplier(
           CosNotifyChannelAdmin::ANY_EVENT,
           proxy_id);
 
       CosNotifyChannelAdmin::ProxyPushSupplier_var anyps =
-        CosNotifyChannelAdmin::ProxyPushSupplier::_narrow(ps.in());
+        CosNotifyChannelAdmin::ProxyPushSupplier::_narrow (ps.in ());
 
       CosNotifyChannelAdmin::ProxyConsumer_var pc =
         sa->obtain_notification_push_consumer(
@@ -230,37 +227,37 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
       CosNotifyFilter::Filter_var filter1 =
         ff->create_filter("EXTENDED_TCL");
 
-      ACE_ASSERT(! CORBA::is_nil (filter1.in ()));
+      ACE_ASSERT (!CORBA::is_nil (filter1.in ()));
 
       CosNotifyFilter::Filter_var filter2 =
         ff->create_filter("EXTENDED_TCL");
 
-      ACE_ASSERT(! CORBA::is_nil (filter2.in ()));
+      ACE_ASSERT (!CORBA::is_nil (filter2.in ()));
 
-      CosNotifyFilter::ConstraintExpSeq constraint_list(1);
-      constraint_list.length(1);
-      constraint_list[0].event_types.length(0);
-      constraint_list[0].constraint_expr = CORBA::string_dup("Number == 100");
+      CosNotifyFilter::ConstraintExpSeq constraint_list (1);
+      constraint_list.length (1);
+      constraint_list[0].event_types.length (0);
+      constraint_list[0].constraint_expr = CORBA::string_dup ("Number == 100");
 
       CosNotifyFilter::ConstraintInfoSeq_var cons_info1 = filter1->add_constraints(constraint_list);
       CosNotifyFilter::ConstraintInfoSeq_var cons_info2 = filter2->add_constraints(constraint_list);
 
-      ca->add_filter (filter1.in());
+      ca->add_filter (filter1.in ());
 
-      sa->add_filter (filter2.in());
+      sa->add_filter (filter2.in ());
 
-      strps->add_filter (filter1.in());
+      strps->add_filter (filter1.in ());
 
-      seqps->add_filter (filter2.in());
+      seqps->add_filter (filter2.in ());
 
-      anyps->add_filter (filter1.in());
+      anyps->add_filter (filter1.in ());
 
-      strpc->add_filter (filter2.in());
+      strpc->add_filter (filter2.in ());
 
-      seqpc->add_filter (filter1.in());
+      seqpc->add_filter (filter1.in ());
 
-      anypc->add_filter (filter1.in());
-      anypc->add_filter (filter2.in());
+      anypc->add_filter (filter1.in ());
+      anypc->add_filter (filter2.in ());
 
       CosNotification::EventTypeSeq added1(1), removed1(0);
       added1.length(1);
@@ -270,18 +267,18 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
 
       // Connect a PushConsumer and PushSupplier
       TestSupplier test_supplier_svt;
-      PortableServer::ObjectId_var oid1 = persistentPOA->activate_object (&test_supplier_svt);
+      PortableServer::ObjectId_var oid1 = persistentPOA->activate_object (std::addressof (test_supplier_svt));
       CORBA::Object_var obj1 = persistentPOA->id_to_reference (oid1.in ());
       CosNotifyComm::StructuredPushSupplier_var push_sup = CosNotifyComm::StructuredPushSupplier::_narrow (obj1.in ());
 
       TestConsumer test_consumer_svt;
-      PortableServer::ObjectId_var oid2 = persistentPOA->activate_object (&test_consumer_svt);
+      PortableServer::ObjectId_var oid2 = persistentPOA->activate_object (std::addressof (test_consumer_svt));
       CORBA::Object_var obj2 = persistentPOA->id_to_reference (oid2.in ());
       CosNotifyComm::StructuredPushConsumer_var push_cons = CosNotifyComm::StructuredPushConsumer::_narrow (obj2.in ());
       strpc->connect_structured_push_supplier(push_sup.in());
       strps->connect_structured_push_consumer(push_cons.in());
 
-      strps->suspend_connection();
+      strps->suspend_connection ();
 
       persistentPOA->deactivate_object (oid1.in ());
 
@@ -307,10 +304,10 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
         return -1;
       }
 
-      // Force a change, which should write out a new abc.xml.
+          // Force a change, which should write out a new abc.xml.
       ecf->save_topology ();
 
-      ecf->destroy();
+      ecf->destroy ();
     }
 
     poa->destroy (true, true);

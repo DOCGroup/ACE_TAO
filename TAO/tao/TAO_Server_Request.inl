@@ -1,9 +1,8 @@
-// -*- C++ -*-
 #include "tao/GIOP_Utils.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// This constructor is used by the CSD clone.
+/// This constructor is used by the CSD clone.
 ACE_INLINE
 TAO_ServerRequest::TAO_ServerRequest ()
   : mesg_base_ (0),
@@ -32,7 +31,7 @@ TAO_ServerRequest::TAO_ServerRequest ()
   , caught_exception_ (0)
   , pi_reply_status_ (-1)
 #endif  /* TAO_HAS_INTERCEPTORS == 1 */
-  ,  transport_(0)
+  ,  transport_(nullptr)
 {
 }
 
@@ -54,19 +53,21 @@ TAO_ServerRequest::outgoing () const
   return this->outgoing_;
 }
 
-ACE_INLINE const char *
+ACE_INLINE char const *
 TAO_ServerRequest::operation () const
 {
-  return (this->operation_ == 0 ? "" : this->operation_);
+  return (this->operation_ == nullptr ? "" : this->operation_);
 }
 
 ACE_INLINE void
-TAO_ServerRequest::operation (const char *operation,
+TAO_ServerRequest::operation (char const *operation,
                               size_t length,
                               int release)
 {
   if (this->release_operation_)
-    CORBA::string_free (const_cast <char*> (this->operation_));
+    {
+      CORBA::string_free (const_cast <char*> (this->operation_));
+    }
 
   this->operation_len_ = (length == 0 ? std::strlen (operation) : length);
   this->release_operation_ = release;
@@ -101,7 +102,7 @@ ACE_INLINE void
 TAO_ServerRequest::sync_before_dispatch ()
 {
   if (this->sync_with_server_ &&
-      this->transport_ != 0 &&
+      this->transport_ != nullptr &&
       this->is_queued_)
     {
       this->send_no_exception_reply ();
@@ -112,7 +113,7 @@ ACE_INLINE void
 TAO_ServerRequest::sync_after_dispatch ()
 {
   if (this->sync_with_server_ &&
-      this->transport_ != 0 &&
+      this->transport_ != nullptr &&
       !this->is_queued_)
     {
       this->send_no_exception_reply ();
@@ -186,7 +187,7 @@ TAO_ServerRequest::request_id (CORBA::ULong req)
 }
 
 ACE_INLINE void
-TAO_ServerRequest::requesting_principal (const CORBA::OctetSeq &principal)
+TAO_ServerRequest::requesting_principal (CORBA::OctetSeq const &principal)
 {
   this->requesting_principal_ = principal;
 }
@@ -262,9 +263,8 @@ TAO_ServerRequest::argument_flag (CORBA::Boolean flag)
 ACE_INLINE bool
 TAO_ServerRequest::collocated () const
 {
-  return this->transport_.get () == 0;
+  return this->transport_.get () == nullptr;
 }
-
 
 #if TAO_HAS_INTERCEPTORS == 1
 ACE_INLINE size_t &

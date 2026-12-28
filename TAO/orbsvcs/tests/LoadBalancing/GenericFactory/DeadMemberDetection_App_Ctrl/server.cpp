@@ -1,4 +1,5 @@
 #include "LB_server.h"
+#include <memory>
 #include "Basic.h"
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
@@ -15,8 +16,8 @@ int pong_delay = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:k:n:j:l:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:k:n:j:l:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -43,16 +44,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "-n <server_id> -o <group_ior_file> -k <group_ior> "
                            "-j <direct_obj_file> -l <pong_delay>"
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
   return 0;
 }
 
-
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -100,8 +100,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           break;
       }
 
-      Basic *basic_servant;
-
+      Basic *basic_servant {};
       ACE_NEW_RETURN (basic_servant,
                       Basic (lb_server.object_group (),
                              lb_server.load_manager (),
@@ -119,7 +118,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       if (server_id == 2)
         {
-          Basic *direct_basic_servant = 0;
+          Basic *direct_basic_servant {};
 
           ACE_NEW_RETURN (direct_basic_servant,
                           Basic (server_id),
@@ -133,10 +132,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           CORBA::String_var ior =
             lb_server.orb ()->object_to_string (direct_basic.in ());
 
-          FILE *output_file =
-            ACE_OS::fopen (direct_obj_file, "w");
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+            ACE_OS::fopen (direct_obj_file, "w"), &ACE_OS::fclose);
 
-          if (output_file == 0)
+          if (!output_file)
             {
               ACE_ERROR ((LM_ERROR,
                           "Cannot open output file(%s) for writing IOR:", direct_obj_file));
@@ -144,19 +143,18 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                 return 1;
             }
 
-          ACE_OS::fprintf (output_file, "%s", ior.in());
-          ACE_OS::fclose (output_file);
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in());
         }
 
-      //  ACE_OS::sleep (1000);
       lb_server.orb ()->run ();
-
       ACE_DEBUG ((LM_DEBUG, "(%P|%t)%T server - event loop finished\n"));
 
       if (lb_server.destroy () == -1)
+      {
         return 1;
+      }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("lb_server exception");
       return 1;

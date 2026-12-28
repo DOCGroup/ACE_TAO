@@ -1,22 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    results.cpp
- *
- *  Printing the results
- *
+ *  @file results.cpp
+ *  @brief Printing the results
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "results.h"
 #include "tao/debug.h"
 #include "ace/Log_Msg.h"
-
-Results::Results ()
-{
-}
 
 Results::~Results ()
 {
@@ -32,7 +22,7 @@ Results::print_stats ()
     avg_system_time = 0,
     cps; // calls per sec
 
-  CORBA::ULong i;
+  CORBA::ULong i {};
 
   if (TAO_debug_level > 0 && this->error_count_ == 0)
     {
@@ -42,7 +32,7 @@ Results::print_stats ()
                   "\tSystem time (msec)\n\n"));
       //FUZZ: enable check_for_lack_ACE_OS
 
-      for (i = 0; i < this->call_count_; i++)
+      for (i = 0; i < this->call_count_; ++i)
         {
           this->elapsed_time_[i].real_time *= ACE_ONE_SECOND_IN_MSECS;
           this->elapsed_time_[i].user_time *= ACE_ONE_SECOND_IN_MSECS;
@@ -97,7 +87,7 @@ Results::print_stats ()
 }
 
 void
-Results::print_exception (const char * /* call_name */)
+Results::print_exception (char const * /* call_name */)
 {
   //ACE_PRINT_EXCEPTION (call_name);
 }

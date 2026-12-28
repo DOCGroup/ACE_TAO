@@ -2,6 +2,7 @@
 #include "ace/OS_Memory.h"
 #include "ace/SString.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/Numeric_Limits.h"
 
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
@@ -13,21 +14,21 @@
 #include "ace/SString.inl"
 #endif /* __ACE_INLINE__ */
 
-// ************************************************************
-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
 ACE_OSTREAM_TYPE &
-operator<< (ACE_OSTREAM_TYPE &os, const ACE_CString &cs)
+operator<< (ACE_OSTREAM_TYPE &os, ACE_CString const &cs)
 {
   if (cs.fast_rep ())
-    os << cs.fast_rep ();
+    {
+      os << cs.fast_rep ();
+    }
   return os;
 }
 
 ACE_OSTREAM_TYPE &
-operator<< (ACE_OSTREAM_TYPE &os, const ACE_WString &ws)
+operator<< (ACE_OSTREAM_TYPE &os, ACE_WString const &ws)
 {
   // @@ Need to figure out how to print the "wide" string
   //    on platforms that don't support "wide" strings.
@@ -41,27 +42,27 @@ operator<< (ACE_OSTREAM_TYPE &os, const ACE_WString &ws)
 }
 
 ACE_OSTREAM_TYPE &
-operator<< (ACE_OSTREAM_TYPE &os, const ACE_SString &ss)
+operator<< (ACE_OSTREAM_TYPE &os, ACE_SString const &ss)
 {
   if (ss.fast_rep ())
-  {
-    os << ss.fast_rep ();
-  }
+    {
+      os << ss.fast_rep ();
+    }
   return os;
 }
 #endif /* !ACE_LACKS_IOSTREAM_TOTALLY */
-
-// *****************************************************************
 
 char *
 ACE_NS_WString::char_rep () const
 {
   ACE_TRACE ("ACE_NS_WString::char_rep");
   if (this->len_ == 0)
-    return nullptr;
+    {
+      return nullptr;
+    }
   else
     {
-      char *t = nullptr;
+      char *t {};
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
       ACE_ALLOCATOR_RETURN (t,
@@ -88,10 +89,12 @@ ACE_NS_WString::ushort_rep () const
 {
   ACE_TRACE ("ACE_NS_WString::ushort_rep");
   if (this->len_ <= 0)
-    return nullptr;
+    {
+      return nullptr;
+    }
   else
     {
-      ACE_UINT16 *t = nullptr;
+      ACE_UINT16 *t {};
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
       ACE_ALLOCATOR_RETURN (t,
@@ -113,52 +116,62 @@ ACE_NS_WString::ushort_rep () const
     }
 }
 
-ACE_NS_WString::ACE_NS_WString (const char *s,
+ACE_NS_WString::ACE_NS_WString (char const *s,
                                 ACE_Allocator *alloc)
   : ACE_WString (alloc)
 {
   if (s == nullptr)
-    return;
+    {
+      return;
+    }
 
-  this->len_ = this->buf_len_ = ACE_OS::strlen (s);
+  this->len_ = this->buf_len_ = std::strlen (s);
 
   if (this->buf_len_ == 0)
-    return;
+    {
+      return;
+    }
 
   ACE_ALLOCATOR (this->rep_,
                  (ACE_WSTRING_TYPE *)
                  this->allocator_->malloc ((this->buf_len_ + 1) *
                                            sizeof (ACE_WSTRING_TYPE)));
-  this->release_ = 1;
+  this->release_ = true;
   for (size_type i = 0; i <= this->buf_len_; ++i)
-    this->rep_[i] = s[i];
+    {
+      this->rep_[i] = s[i];
+    }
 }
 
 #if defined (ACE_WSTRING_HAS_USHORT_SUPPORT)
-ACE_NS_WString::ACE_NS_WString (const ACE_UINT16 *s,
+ACE_NS_WString::ACE_NS_WString (ACE_UINT16 const *s,
                                 size_type len,
                                 ACE_Allocator *alloc)
   : ACE_WString (alloc)
 {
   if (s == nullptr)
-    return;
+    {
+      return;
+    }
 
   this->buf_len_ = len;
 
   if (this->buf_len_ == 0)
-    return;
+    {
+      return;
+    }
 
   ACE_ALLOCATOR (this->rep_,
                  (ACE_WSTRING_TYPE *)
                  this->allocator_->malloc ((this->buf_len_) *
                                            sizeof (ACE_WSTRING_TYPE)));
-  this->release_ = 1;
+  this->release_ = true;
   for (size_type i = 0; i < this->buf_len_; ++i)
-    this->rep_[i] = s[i];
+    {
+      this->rep_[i] = s[i];
+    }
 }
 #endif /* ACE_WSTRING_HAS_USHORT_SUPPORT */
-
-// *****************************************************************
 
 ACE_SString::size_type const ACE_SString::npos =
   ACE_Numeric_Limits<ACE_SString::size_type>::max ();
@@ -173,25 +186,21 @@ ACE_SString::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-// Copy constructor.
-
-ACE_SString::ACE_SString (const ACE_SString &s)
+ACE_SString::ACE_SString (ACE_SString const &s)
   : allocator_ (s.allocator_),
     len_ (s.len_)
 {
   ACE_TRACE ("ACE_SString::ACE_SString");
 
   if (this->allocator_ == nullptr)
-    this->allocator_ = ACE_Allocator::instance ();
+    {
+      this->allocator_ = ACE_Allocator::instance ();
+    }
 
-  this->rep_ = (char *) this->allocator_->malloc (s.len_ + 1);
-  ACE_OS::memcpy ((void *) this->rep_,
-                  (const void *) s.rep_,
-                  this->len_);
+  this->rep_ = static_cast<char *> (this->allocator_->malloc (s.len_ + 1));
+  std::memcpy (this->rep_, s.rep_, this->len_);
   this->rep_[this->len_] = '\0';
 }
-
-// Default constructor.
 
 ACE_SString::ACE_SString (ACE_Allocator *alloc)
   : allocator_ (alloc),
@@ -202,10 +211,12 @@ ACE_SString::ACE_SString (ACE_Allocator *alloc)
   ACE_TRACE ("ACE_SString::ACE_SString");
 
   if (this->allocator_ == nullptr)
-    this->allocator_ = ACE_Allocator::instance ();
+    {
+      this->allocator_ = ACE_Allocator::instance ();
+    }
 
   this->len_ = 0;
-  this->rep_ = (char *) this->allocator_->malloc (this->len_ + 1);
+  this->rep_ = static_cast<char *> (this->allocator_->malloc (this->len_ + 1));
   this->rep_[this->len_] = '\0';
 }
 
@@ -218,33 +229,39 @@ ACE_SString::rep (char *s)
   this->rep_ = s;
 
   if (s == nullptr)
-    this->len_ = 0;
+    {
+      this->len_ = 0;
+    }
   else
-    this->len_ = ACE_OS::strlen (s);
+    {
+      this->len_ = std::strlen (s);
+    }
 }
 
-// Constructor that actually copies memory.
+/// Constructor that actually copies memory.
 
-ACE_SString::ACE_SString (const char *s,
+ACE_SString::ACE_SString (char const *s,
                           ACE_Allocator *alloc)
   : allocator_ (alloc)
 {
   ACE_TRACE ("ACE_SString::ACE_SString");
 
   if (this->allocator_ == nullptr)
-    this->allocator_ = ACE_Allocator::instance ();
+    {
+      this->allocator_ = ACE_Allocator::instance ();
+    }
 
   if (s == nullptr)
     {
       this->len_ = 0;
-      this->rep_ = (char *) this->allocator_->malloc (this->len_ + 1);
+      this->rep_ = static_cast<char *> (this->allocator_->malloc (this->len_ + 1));
       this->rep_[this->len_] = '\0';
     }
   else
     {
-      this->len_ = ACE_OS::strlen (s);
-      this->rep_ = (char *) this->allocator_->malloc (this->len_ + 1);
-      ACE_OS::strcpy (this->rep_, s);
+      this->len_ = std::strlen (s);
+      this->rep_ = static_cast<char *> (this->allocator_->malloc (this->len_ + 1));
+      std::strcpy (this->rep_, s);
     }
 }
 
@@ -255,17 +272,19 @@ ACE_SString::ACE_SString (char c,
   ACE_TRACE ("ACE_SString::ACE_SString");
 
   if (this->allocator_ == nullptr)
-    this->allocator_ = ACE_Allocator::instance ();
+    {
+      this->allocator_ = ACE_Allocator::instance ();
+    }
 
   this->len_ = 1;
-  this->rep_ = (char *) this->allocator_->malloc (this->len_ + 1);
+  this->rep_ = static_cast<char *> (this->allocator_->malloc (this->len_ + 1));
   this->rep_[0] = c;
   this->rep_[this->len_] = '\0';
 }
 
-// Constructor that actually copies memory.
+/// Constructor that actually copies memory.
 
-ACE_SString::ACE_SString (const char *s,
+ACE_SString::ACE_SString (char const *s,
                           size_type len,
                           ACE_Allocator *alloc)
   : allocator_ (alloc)
@@ -273,19 +292,21 @@ ACE_SString::ACE_SString (const char *s,
   ACE_TRACE ("ACE_SString::ACE_SString");
 
   if (this->allocator_ == nullptr)
-    this->allocator_ = ACE_Allocator::instance ();
+    {
+      this->allocator_ = ACE_Allocator::instance ();
+    }
 
   if (s == nullptr)
     {
       this->len_ = 0;
-      this->rep_ = (char *) this->allocator_->malloc (this->len_ + 1);
+      this->rep_ = static_cast<char *> (this->allocator_->malloc (this->len_ + 1));
       this->rep_[this->len_] = '\0';
     }
   else
     {
       this->len_ = len;
-      this->rep_ = (char *) this->allocator_->malloc (this->len_ + 1);
-      ACE_OS::memcpy (this->rep_, s, len);
+      this->rep_ = static_cast<char *> (this->allocator_->malloc (this->len_ + 1));
+      std::memcpy (this->rep_, s, len);
       this->rep_[len] = '\0'; // Make sure to NUL terminate this!
     }
 }
@@ -293,21 +314,21 @@ ACE_SString::ACE_SString (const char *s,
 // Assignment operator (does copy memory).
 
 ACE_SString &
-ACE_SString::operator= (const ACE_SString &s)
+ACE_SString::operator= (ACE_SString const &s)
 {
   ACE_TRACE ("ACE_SString::operator=");
   // Check for identify.
 
-  if (this != std::addressof(s))
+  if (this != std::addressof (s))
     {
       // Only reallocate if we don't have enough space...
       if (this->len_ < s.len_)
         {
           this->allocator_->free (this->rep_);
-          this->rep_ = (char *) this->allocator_->malloc (s.len_ + 1);
+          this->rep_ = static_cast<char *> (this->allocator_->malloc (s.len_ + 1));
         }
       this->len_ = s.len_;
-      ACE_OS::strcpy (this->rep_, s.rep_);
+      std::strcpy (this->rep_, s.rep_);
     }
 
   return *this;
@@ -322,20 +343,24 @@ ACE_SString::substring (size_type offset,
 
   // case 1. empty string
   if (len_ == 0)
-    return ACE_SString ();
+    {
+      return ACE_SString ();
+    }
 
   // case 2. start pos l
   if (offset >= len_)
-    return ACE_SString ();
+    {
+      return ACE_SString ();
+    }
 
   // get all remaining bytes
   if (length == npos || count > (this->len_ - offset))
-    count = len_ - offset;
+    {
+      count = len_ - offset;
+    }
 
   return ACE_SString (&rep_[offset], count, this->allocator_);
 }
-
-// ************************************************************
 
 #if defined (ACE_HAS_EXPLICIT_STATIC_TEMPLATE_MEMBER_INSTANTIATION)
 template char ACE_String_Base<char>::NULL_String_;

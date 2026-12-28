@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    childbirth_time.cpp
+ *  @file childbirth_time.cpp
  *
- * This program is used to measure various child-creation mechanisms
+ * @brief This program is used to measure various child-creation mechanisms
  * on various platforms.  By default, the program measure the time
  * to 'fork' a new process using ACE_Process.spawn ().  Other tests
  * are possible as described below.   James Hu provides the idea to
@@ -12,10 +11,10 @@
  *
  *        -n ###: Specify number of iteration in tens.  If this
  *                option is not specified, the default is
- *                MULTIPLY_FACTOR * (100 iterations,) which is
+ *                multiply_factor * (100 iterations,) which is
  *                equivalent to -n 10.
  *
- *        -l ###: Specify MULTIPLY_FACTOR.  Default is 10.
+ *        -l ###: Specify the multiply factor.  Default is 10.
  *
  *           *-p: Measure the performance of forking a child process
  *                and exec an "empty" program.  This test uses
@@ -47,7 +46,6 @@
  *
  *  @author   Nanbor Wang
  */
-//=============================================================================
 
 // Process Creation profiling
 #include "ace/OS_NS_unistd.h"
@@ -67,8 +65,8 @@
 #endif
 
 size_t MULTIPLY_FACTOR = 10;
-typedef double (*Profiler)(size_t);
-static bool do_exec_after_fork = false;
+using Profiler = double (*) (size_t);
+static bool do_exec_after_fork {};
 
 /// do nothing thread function
 #if defined (ACE_HAS_WTHREADS)
@@ -79,7 +77,7 @@ DWORD WINAPI ace_empty (LPVOID)
 #else
 extern "C" void *ace_empty (void*)
 {
-  return 0;
+  return nullptr;
 }
 #endif
 
@@ -96,14 +94,16 @@ prof_ace_process (size_t iteration)
       iteration *= MULTIPLY_FACTOR;
 
       if (!do_exec_after_fork)
+      {
         popt.creation_flags (ACE_Process_Options::NO_EXEC);
+      }
 
       ACE_Profile_Timer ptimer;
       ACE_Profile_Timer::ACE_Elapsed_Time et;
-      double time = 0;
+      double time {};
       pid_t result;
 
-      for (size_t c = 0; c < iteration; c++)
+      for (size_t c = 0; c < iteration; ++c)
         {
           ACE_STOP_SIGN;
           ptimer.start ();
@@ -111,9 +111,13 @@ prof_ace_process (size_t iteration)
           ptimer.stop ();
 
           if (result == -1)
-            ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "process.spawn"), -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "process.spawn"), -1);
+            }
           else if (!do_exec_after_fork && result == 0)
-            ACE_OS::exit (0) ;
+            {
+              ACE_OS::exit (0) ;
+            }
           else
             {
               ptimer.elapsed_time (et);
@@ -124,7 +128,9 @@ prof_ace_process (size_t iteration)
       return time / iteration;
     }
   else
+  {
     return -1.0;
+  }
 }
 
 static double
@@ -135,11 +141,11 @@ prof_fork (size_t iteration)
     {
       ACE_Profile_Timer ptimer;
       ACE_Profile_Timer::ACE_Elapsed_Time et;
-      double time = 0;
+      double time {};
 
       iteration *= MULTIPLY_FACTOR;
 
-      for (size_t i = 0; i < iteration; i++)
+      for (size_t i = 0; i < iteration; ++i)
         {
           ACE_STOP_SIGN;
           ptimer.start ();
@@ -161,7 +167,9 @@ prof_fork (size_t iteration)
       return time / iteration;
     }
   else
+  {
     return -1.0;
+  }
 #else
   ACE_UNUSED_ARG (iteration);
   ACE_ERROR_RETURN ((LM_ERROR, "fork () is not supported on this platform."), -1);
@@ -176,21 +184,21 @@ prof_native_thread (size_t iteration)
     {
       ACE_Profile_Timer ptimer;
       ACE_Profile_Timer::ACE_Elapsed_Time et;
-      double time = 0;
+      double time {};
 
-      for (size_t i = 0; i < iteration; i++)
+      for (size_t i = 0; i < iteration; ++i)
         {
           ACE_STOP_SIGN;
           ptimer.start ();
           for (size_t j = 0; j < MULTIPLY_FACTOR; j++)
             {
 #if defined (ACE_HAS_WTHREADS)
-              if (::CreateThread (0,
+              if (::CreateThread (nullptr,
                                   0,
                                   LPTHREAD_START_ROUTINE (ace_empty),
-                                  0,
+                                  nullptr,
                                   CREATE_SUSPENDED,
-                                  0) == 0)
+                                  nullptr) == nullptr)
 #endif
                   ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "CreateThread"), -1);
                 //FUZZ: enable check_for_lack_ACE_OS
@@ -203,7 +211,9 @@ prof_native_thread (size_t iteration)
       return time / iteration;
     }
   else
-    return -1.0;
+    {
+      return -1.0;
+    }
 #else
   ACE_UNUSED_ARG (iteration);
   ACE_ERROR_RETURN ((LM_ERROR, "Testing of native threads is not supported on this platform.\n"), -1);
@@ -218,19 +228,21 @@ prof_ace_os_thread (size_t iteration)
     {
       ACE_Profile_Timer ptimer;
       ACE_Profile_Timer::ACE_Elapsed_Time et;
-      double time = 0;
+      double time {};
 
-      for (size_t i = 0; i < iteration; i++)
+      for (size_t i = 0; i < iteration; ++i)
         {
           ACE_STOP_SIGN;
           ptimer.start ();
 
           for (size_t j = 0; j < MULTIPLY_FACTOR; j++)
-            if (ACE_OS::thr_create ((ACE_THR_FUNC) ace_empty,
-                                    0,
+            if (ACE_OS::thr_create (ace_empty,
+                                    nullptr,
                                     THR_SUSPENDED,
-                                    0) == -1)
-              ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "CreateThread"), -1);
+                                    nullptr) == -1)
+              {
+                ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "CreateThread"), -1);
+              }
 
           ptimer.stop ();
           ptimer.elapsed_time (et);
@@ -240,7 +252,9 @@ prof_ace_os_thread (size_t iteration)
       return time / iteration;
     }
   else
+  {
     return -1.0;
+  }
 #else
   ACE_UNUSED_ARG (iteration);
   ACE_ERROR_RETURN ((LM_ERROR, "Threads are not supported on this platform.\n"), -1);
@@ -255,18 +269,20 @@ prof_tm_thread (size_t iteration)
     {
       ACE_Profile_Timer ptimer;
       ACE_Profile_Timer::ACE_Elapsed_Time et;
-      double time = 0;
+      double time {};
 
-      for (size_t i = 0; i < iteration; i++)
+      for (size_t i = 0; i < iteration; ++i)
         {
           ACE_STOP_SIGN;
           ptimer.start ();
 
           if (ACE_Thread_Manager::instance ()->spawn_n (MULTIPLY_FACTOR,
-                                                        (ACE_THR_FUNC) ace_empty,
-                                                        0,
+                                                        ace_empty,
+                                                        nullptr,
                                                         THR_SUSPENDED) == -1)
+          {
             ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "CreateThread"), -1);
+          }
 
           ptimer.stop ();
           ptimer.elapsed_time (et);
@@ -276,7 +292,9 @@ prof_tm_thread (size_t iteration)
       return time / iteration;
     }
   else
+  {
     return -1.0;
+  }
 #else
   ACE_UNUSED_ARG (iteration);
   ACE_ERROR_RETURN ((LM_ERROR, "Threads are not supported on this platform."), -1);
@@ -292,9 +310,9 @@ prof_mutex_base (size_t iteration)
     {
       ACE_Profile_Timer ptimer;
       ACE_Profile_Timer::ACE_Elapsed_Time et;
-      double time = 0;
+      double time {};
 
-      for (size_t i = 0; i < iteration; i++)
+      for (size_t i = 0; i < iteration; ++i)
         {
           ACE_STOP_SIGN;
           ptimer.start ();
@@ -313,7 +331,9 @@ prof_mutex_base (size_t iteration)
       return time / iteration;
     }
   else
+  {
     return -1.0;
+  }
 #else
   ACE_UNUSED_ARG (iteration);
   ACE_ERROR_RETURN ((LM_ERROR, "Threads are not supported on this platform."), -1);
@@ -324,12 +344,12 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("n:l:pftahmxe"));
-  int c;
+  int c {};
   size_t iteration = 10;
-  Profiler profiler = 0;
-  const char *profile_name = 0;
+  Profiler profiler {};
+  char const *profile_name {};
 
-  while ((c=get_opt ()) != -1)
+  while ((c = get_opt ()) != -1)
     {
       switch (c)
         {
@@ -380,9 +400,11 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     {
       double time = profiler (iteration);
       if (time > 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "Average performance of %d iterations of %C: %.0f usec\n",
-                    iteration * MULTIPLY_FACTOR, profile_name, time * 1e6));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Average performance of %d iterations of %C: %.0f usec\n",
+                      iteration * MULTIPLY_FACTOR, profile_name, time * 1e6));
+        }
     }
   return 0;
 }

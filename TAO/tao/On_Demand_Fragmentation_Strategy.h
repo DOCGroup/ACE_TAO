@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    On_Demand_Fragmentation_Strategy.h
- *
+ *  @file On_Demand_Fragmentation_Strategy.h
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_ONDEMAND_FRAGMENTATION_STRATEGY_H
 #define TAO_ONDEMAND_FRAGMENTATION_STRATEGY_H
@@ -25,9 +20,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_OutputCDR;
 class TAO_Transport;
 
-
 /**
- * @class TAO_On_Demand_Fragmenation_Strategy
+ * @class TAO_On_Demand_Fragmentation_Strategy
  *
  * @brief On Demand GIOP message fragmentation strategy.
  *
@@ -40,20 +34,17 @@ class TAO_Transport;
 class TAO_On_Demand_Fragmentation_Strategy : public TAO_GIOP_Fragmentation_Strategy
 {
 public:
-  /// Constructor.
-  TAO_On_Demand_Fragmentation_Strategy (TAO_Transport * transport,
-                                        ACE_CDR::ULong max_message_size);
-
-  virtual ~TAO_On_Demand_Fragmentation_Strategy ();
-  virtual int fragment (TAO_OutputCDR & cdr,
-                        ACE_CDR::ULong pending_alignment,
-                        ACE_CDR::ULong pending_length);
-
-private:
+  TAO_On_Demand_Fragmentation_Strategy () = delete;
   TAO_On_Demand_Fragmentation_Strategy (TAO_On_Demand_Fragmentation_Strategy const &) = delete;
   void operator= (TAO_On_Demand_Fragmentation_Strategy const &) = delete;
   TAO_On_Demand_Fragmentation_Strategy (TAO_On_Demand_Fragmentation_Strategy &&) = delete;
   void operator= (TAO_On_Demand_Fragmentation_Strategy &&) = delete;
+  TAO_On_Demand_Fragmentation_Strategy (TAO_Transport *transport,
+                                        ACE_CDR::ULong max_message_size);
+  ~TAO_On_Demand_Fragmentation_Strategy () override;
+  int fragment (TAO_OutputCDR &cdr,
+                ACE_CDR::ULong pending_alignment,
+                ACE_CDR::ULong pending_length) override;
 
 private:
   /// Pointer to the underlying transport object.

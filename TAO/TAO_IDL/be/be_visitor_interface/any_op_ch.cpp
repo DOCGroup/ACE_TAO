@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    any_op_ch.cpp
+ *  @file any_op_ch.cpp
  *
- *  Visitor generating code for Any operators for an Interface in the client
+ *  @brief Visitor generating code for Any operators for an Interface in the client
  *  header.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "interface.h"
 
@@ -18,9 +15,7 @@ be_visitor_interface_any_op_ch::be_visitor_interface_any_op_ch
 {
 }
 
-be_visitor_interface_any_op_ch::~be_visitor_interface_any_op_ch ()
-{
-}
+be_visitor_interface_any_op_ch::~be_visitor_interface_any_op_ch () = default;
 
 int
 be_visitor_interface_any_op_ch::visit_interface (be_interface *node)
@@ -33,7 +28,7 @@ be_visitor_interface_any_op_ch::visit_interface (be_interface *node)
     }
 
   TAO_OutStream *os = this->ctx_->stream ();
-  const char *macro = this->ctx_->export_macro ();
+  std::string const macro = this->ctx_->export_macro ();
 
   *os << be_nl_2;
 
@@ -47,7 +42,7 @@ be_visitor_interface_any_op_ch::visit_interface (be_interface *node)
       << "_ptr); // copying" << be_nl;
   *os << macro << " void operator<<= (::CORBA::Any &, " << node->name ()
       << "_ptr *); // non-copying" << be_nl;
-  *os << macro << " ::CORBA::Boolean operator>>= (const ::CORBA::Any &, "
+  *os << macro << " ::CORBA::Boolean operator>>= (::CORBA::Any const &, "
       << node->name () << "_ptr &);";
 
   *os << be_global->anyops_versioning_end () << be_nl;
@@ -61,7 +56,6 @@ be_visitor_interface_any_op_ch::visit_interface (be_interface *node)
                          ACE_TEXT ("codegen for scope failed\n")),
                         -1);
     }
-
 
   node->cli_hdr_any_op_gen (true);
   return 0;

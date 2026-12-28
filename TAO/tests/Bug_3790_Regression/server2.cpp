@@ -6,14 +6,14 @@
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 
-const ACE_TCHAR *testIOR = ACE_TEXT ("corbaloc:iiop:localhost:15989/SIMPLE_TEST_KEY");
-const ACE_TCHAR *anotherIOR = ACE_TEXT ("file://test.ior");
+ACE_TCHAR const *testIOR = ACE_TEXT ("corbaloc:iiop:localhost:15989/SIMPLE_TEST_KEY");
+ACE_TCHAR const *anotherIOR = ACE_TEXT ("file://test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:a:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:a:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -40,31 +40,34 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-//*************************************************************************
 class Task
   : public virtual IORTable::Locator,
     public virtual CORBA::LocalObject
 {
 public:
   Task (CORBA::ORB_ptr orb);
+  Task (Task const &) = delete;
+  Task (Task &&) = delete;
+  Task &operator= (Task const &) = delete;
+  Task &operator= (Task &&) = delete;
 
-  char * locate (const char *);
+  char *locate (char const *) override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 char *
-Task::locate (const char *)
+Task::locate (char const *)
 {
-  CORBA::Object_var fwdObj = orb_->string_to_object(anotherIOR);
-  CORBA::String_var fwdString = orb_->object_to_string(fwdObj.in ());
+  CORBA::Object_var fwdObj = orb_->string_to_object (anotherIOR);
+  CORBA::String_var fwdString = orb_->object_to_string (fwdObj.in ());
 
   ACE_DEBUG ((LM_DEBUG,
               "IN LOCATOR!  Forwarding client to: %C\n",
               fwdString.in ()));
 
-  return fwdString._retn();
+  return fwdString._retn ();
 }
 
 Task::Task (CORBA::ORB_ptr orb)
@@ -73,7 +76,7 @@ Task::Task (CORBA::ORB_ptr orb)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -81,13 +84,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv, "MY_TEST_ORB");
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
-      CORBA::Object_var object =
-        orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -97,25 +100,23 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           return -1;
         }
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       // Run ORB Event loop.
       poa_manager->activate ();
 
       // Create task.
-      Task *task = 0;
+      Task *task {};
       ACE_NEW_RETURN (task,
                       Task (orb.in ()),
                       1);
-      IORTable::Locator_var owner_transfer (task);
+      IORTable::Locator_var const owner_transfer (task);
 
       // Resolve the IORTable and set the locator
       CORBA::Object_var iorTableObj =
-        orb->resolve_initial_references("IORTable");
+        orb->resolve_initial_references ("IORTable");
 
-      IORTable::Table_var local_ior_table =
-        IORTable::Table::_narrow (iorTableObj.in ());
+      IORTable::Table_var const local_ior_table = IORTable::Table::_narrow (iorTableObj.in ());
 
       local_ior_table->set_locator (task);
 
@@ -142,11 +143,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
           simpleTestClient->shutdown ();
         }
-      catch(const CORBA::OBJ_ADAPTER &objAdapter)
+      catch (CORBA::OBJ_ADAPTER const &objAdapter)
         {
           objAdapter._tao_print_exception ("CAUGHT OBJ_ADAPTER!!!");
         }
-      catch(const CORBA::OBJECT_NOT_EXIST &objNE)
+      catch (CORBA::OBJECT_NOT_EXIST const &objNE)
         {
           objNE._tao_print_exception ("CAUGHT OBJECT NOT EXIST!!!");
         }
@@ -154,7 +155,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "Leaving!\n"));
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("CAUGHT EXCEPTION: ");
       return -1;

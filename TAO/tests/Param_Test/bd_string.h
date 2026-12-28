@@ -1,27 +1,18 @@
-
-//=============================================================================
 /**
- *  @file    bd_string.h
- *
- *   Tests bounded string
- *
+ *  @file bd_string.h
+ *   @brief Tests bounded string
  *  @author   Carlos O'Ryan
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_BOUNDED_STRING_H
 #define PARAM_TEST_BOUNDED_STRING_H
 
 #include "param_testC.h"
 
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
-//                        tests bounded strings
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+/// tests bounded strings
 class Test_Bounded_String
 {
 public:
-  /// ctor
   Test_Bounded_String ();
 
   /// dtor
@@ -31,7 +22,7 @@ public:
   int run_sii_test (Param_Test_ptr objref);
 
   /// return operation name
-  const char *opname () const;
+  char const *opname () const;
 
   /// set values for parameters
   int init_parameters (Param_Test_ptr objref);

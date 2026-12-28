@@ -1,15 +1,8 @@
-/* -*- c++ -*- */
-
-//=============================================================================
 /**
- *  @file    be_visitor_structure.h
- *
- *  Concrete visitor for the Structure class
- *
+ *  @file be_visitor_structure.h
+ *  @brief Concrete visitor for the Structure class
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef TAO_BE_VISITOR_STRUCTURE_H
 #define TAO_BE_VISITOR_STRUCTURE_H
@@ -28,6 +21,5 @@
 #include "be_visitor_structure/any_op_cs.h"
 #include "be_visitor_structure/cdr_op_ch.h"
 #include "be_visitor_structure/cdr_op_cs.h"
-
 
 #endif // TAO_BE_VISITOR_STRUCTURE_H

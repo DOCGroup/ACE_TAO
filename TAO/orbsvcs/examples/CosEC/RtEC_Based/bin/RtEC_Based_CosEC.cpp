@@ -16,18 +16,16 @@ RtEC_Based_CosEC::~RtEC_Based_CosEC ()
 }
 
 void
-RtEC_Based_CosEC::init_ORB  (int& argc, ACE_TCHAR *argv [])
+RtEC_Based_CosEC::init_ORB (int &argc, ACE_TCHAR *argv [])
 {
   this->orb_ = CORBA::ORB_init (argc, argv);
 
-  CORBA::Object_var poa_object  =
-    this->orb_->resolve_initial_references("RootPOA");
+  CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
   this->poa_ =
     PortableServer::POA::_narrow (poa_object.in ());
 
-  PortableServer::POAManager_var poa_manager =
-    this->poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = this->poa_->the_POAManager ();
 
   poa_manager->activate ();
 }
@@ -35,8 +33,8 @@ RtEC_Based_CosEC::init_ORB  (int& argc, ACE_TCHAR *argv [])
 int
 RtEC_Based_CosEC::parse_args (int argc, ACE_TCHAR *argv [])
 {
-  ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("t:n:e:o:p:r"));
-  int opt;
+  ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("t:n:e:o:p:r"));
+  int opt {};
 
   while ((opt = get_opt ()) != EOF)
     {
@@ -51,7 +49,7 @@ RtEC_Based_CosEC::parse_args (int argc, ACE_TCHAR *argv [])
           break;
 
         case 'r':
-          this->remote_rtec_ = 1;
+          this->remote_rtec_ = true;
           break;
 
         case 'e':
@@ -77,7 +75,7 @@ RtEC_Based_CosEC::parse_args (int argc, ACE_TCHAR *argv [])
                       "\n\t-o [\"EventSourceID_1, [EventSourceID_2...\"] for ConsumerQOS."
                       "\n\t-p [\"Source, Event\" pairs] for SupplierQOS."
                       "\n",
-                      argv[0]));
+                      argv [0]));
           return -1;
         }
     }
@@ -95,7 +93,9 @@ RtEC_Based_CosEC::startup (int argc, ACE_TCHAR *argv[])
   this->init_ORB (argc, argv);
 
   if (this->parse_args (argc, argv) == -1)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   this->resolve_naming_service ();
 
@@ -108,13 +108,11 @@ RtEC_Based_CosEC::startup (int argc, ACE_TCHAR *argv[])
   this->activate ();
 
   // Register ourselves with the naming service.
-  ACE_ASSERT(!CORBA::is_nil (this->naming_.in ()));
+  ACE_ASSERT (!CORBA::is_nil (this->naming_.in ()));
 
-  CORBA::Object_var obj =
-    this->poa_->servant_to_reference (this);
+  CORBA::Object_var const obj = this->poa_->servant_to_reference (this);
 
-  CORBA::String_var str =
-    this->orb_->object_to_string (obj.in ());
+  CORBA::String_var const str = this->orb_->object_to_string (obj.in ());
 
   ACE_DEBUG ((LM_DEBUG,
               "The CosEC IOR is <%s>\n", str.in ()));
@@ -179,8 +177,7 @@ RtEC_Based_CosEC::locate_rtec ()
   ref_name[0].id =
     CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(this->rt_service_name));
 
-  CORBA::Object_var obj =
-    this->naming_->resolve (ref_name);
+  CORBA::Object_var const obj = this->naming_->resolve (ref_name);
 
   this->rtec_ =
     RtecEventChannelAdmin::EventChannel::_narrow (obj.in ());
@@ -189,12 +186,13 @@ RtEC_Based_CosEC::locate_rtec ()
 void
 RtEC_Based_CosEC::resolve_naming_service ()
 {
-  CORBA::Object_var naming_obj =
-    this->orb_->resolve_initial_references ("NameService");
+  CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references ("NameService");
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))
+  {
     throw CORBA::UNKNOWN ();
+  }
 
   this->naming_ =
     CosNaming::NamingContext::_narrow (naming_obj.in ());
@@ -208,7 +206,7 @@ RtEC_Based_CosEC::run ()
     {
       this->orb_->run ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "run"), 1);
     }
@@ -231,11 +229,13 @@ RtEC_Based_CosEC::shutdown ()
 
   // shutdown the ORB.
   if (!CORBA::is_nil (this->orb_.in ()))
+  {
     this->orb_->shutdown ();
+  }
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   TAO_EC_Default_Factory::init_svcs ();
 
@@ -254,7 +254,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Failed to start CosEventService");
       return 1;

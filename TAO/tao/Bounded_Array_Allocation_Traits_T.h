@@ -20,7 +20,7 @@ namespace details
 template<typename T, CORBA::ULong MAX, bool dummy>
 struct bounded_array_allocation_traits
 {
-  typedef T value_type;
+  using value_type = T;
 
   inline static CORBA::ULong default_maximum()
   {
@@ -29,7 +29,7 @@ struct bounded_array_allocation_traits
 
   inline static value_type * default_buffer_allocation()
   {
-    return 0;
+    return nullptr;
   }
 
   inline static value_type * allocbuf(CORBA::ULong /* maximum */)
@@ -49,7 +49,6 @@ struct bounded_array_allocation_traits
 };
 } // namespace details
 } // namespace TAO
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

@@ -1,17 +1,9 @@
-// ============================================================================
-//
-// = LIBRARY
-//    tests
-//
-// = DESCRIPTION
-//    This program tests the behavior of ACE_Token under a variety of scenarios
-//    in order verify whether or not tokens are returned, and threads run, in
-//    a LIFO or FIFO manner.
-//
-// = AUTHOR
-//    Don Hinton <dhinton@ieee.org>
-//
-// ============================================================================
+/// @file Token_Strategy_Test.cpp
+/// @brief This program tests the behavior of ACE_Token under a variety of scenarios
+/// in order verify whether or not tokens are returned, and threads run, in
+/// a LIFO or FIFO manner.
+///
+/// @author Don Hinton <dhinton@ieee.org>
 
 #include "test_config.h"
 #include "ace/Token.h"
@@ -29,6 +21,8 @@
 class Token_Strategy_Test : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Token_Strategy_Test (Token_Strategy_Test const &) = delete;
+  Token_Strategy_Test &operator= (Token_Strategy_Test const &) = delete;
   Token_Strategy_Test (ACE_Token::QUEUEING_STRATEGY strategy = ACE_Token::FIFO,
                        int threads = 5, int invocations = 10);
   ~Token_Strategy_Test () override;
@@ -67,11 +61,7 @@ private:
 
   // Errors count, set in svc() and returned from open().
   ACE_Atomic_Op<ACE_Thread_Mutex, int> errors_;
-
-  Token_Strategy_Test (const Token_Strategy_Test &) = delete;
-  Token_Strategy_Test &operator= (const Token_Strategy_Test &) = delete;
 };
-
 
 Token_Strategy_Test::Token_Strategy_Test (ACE_Token::QUEUEING_STRATEGY strategy, int threads, int invocations)
   : threads_ (threads < 5 ? 5 : threads), // need at least 5 threads to satisfy test conditions.
@@ -103,8 +93,7 @@ Token_Strategy_Test::Token_Strategy_Test (ACE_Token::QUEUEING_STRATEGY strategy,
               this->invocations_));
 }
 
-Token_Strategy_Test::~Token_Strategy_Test ()
-{}
+Token_Strategy_Test::~Token_Strategy_Test () = default;
 
 int
 Token_Strategy_Test::open (void *)
@@ -121,26 +110,27 @@ Token_Strategy_Test::open (void *)
 int
 Token_Strategy_Test::svc ()
 {
-  int current = this->active_.value ();
+  int const current = this->active_.value ();
   ACE_Auto_IncDec<ACE_Atomic_Op<ACE_Thread_Mutex, int> > active_counter (this->active_);
   this->barrier_.wait ();
 
-
   //ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (tid = %t) starting loop\n")));
-  for (int i = 0; i < this->invocations_; i++)
+  for (int i = 0; i < this->invocations_; ++i)
     {
       ACE_GUARD_RETURN (ACE_Token, lock, this->token_, -1);
-      this->vec_token_count_[current]++;
+      ++this->vec_token_count_[current];
       ACE_Auto_IncDec<ACE_Atomic_Op<ACE_Thread_Mutex, int> > token_count_counter (this->counter_);
 
       // Turn this on to watch each thread grab the token.  LIFO has the interesting
       // behavior that two thread seem to take turns while all the other threads wait.
       if (false)
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (tid = %t) token count = %d, ")
-                              ACE_TEXT ("waiters = %d, loop: %d/%d\n"),
-                  this->counter_.value (),
-                  this->token_.waiters (), i + 1,
-                  this->invocations_));
+        {
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (tid = %t) token count = %d, ")
+                                ACE_TEXT ("waiters = %d, loop: %d/%d\n"),
+                    this->counter_.value (),
+                    this->token_.waiters (), i + 1,
+                    this->invocations_));
+        }
 
       // Yield, then simulate some work in order to give the other threads a chance to queue up.
       ACE_Thread::yield ();
@@ -183,7 +173,7 @@ Token_Strategy_Test::svc ()
                 {
                   ACE_DEBUG ((LM_ERROR,
                               ACE_TEXT (" (tid = %t) LIFO: mean greater than std_dev.\n")));
-                  this->errors_++;
+                  ++this->errors_;
                 }
               if (this->strategy_ == ACE_Token::FIFO &&
                   (mean.whole () < std_dev.whole () &&
@@ -191,14 +181,13 @@ Token_Strategy_Test::svc ()
                 {
                   ACE_DEBUG ((LM_ERROR,
                               ACE_TEXT (" (tid = %t) FIFO: mean less than std_dev.\n")));
-                  this->errors_++;
+                  ++this->errors_;
                 }
             }
         }
     }
   return 0;
 }
-
 
 int run_test (ACE_Token::QUEUEING_STRATEGY strategy, int threads = 5,
               int invocations = 10)
@@ -223,8 +212,14 @@ run_main (int argc, ACE_TCHAR *argv[])
       int threads = 5;
       int invocations = 100;
 
-      if (argc > 1) threads = ACE_OS::atoi (argv[1]);
-      if (argc > 2) invocations = ACE_OS::atoi (argv[2]);
+      if (argc > 1)
+      {
+        threads = ACE_OS::atoi (argv[1]);
+      }
+      if (argc > 2)
+      {
+        invocations = ACE_OS::atoi (argv[2]);
+      }
 
       // New test using ACE_Token::queueing_strategy ()
       retval += run_test (ACE_Token::FIFO, threads, invocations);

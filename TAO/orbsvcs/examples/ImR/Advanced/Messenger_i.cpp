@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "Messenger_i.h"
 
 #include <ace/streams.h>
@@ -10,13 +9,9 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb, long instance)
 {
 }
 
-Messenger_i::~Messenger_i ()
+bool Messenger_i::acknowledgeHit ()
 {
-}
-
-bool Messenger_i::acknowledgeHit()
-{
-  bool isHit = isHit_;
+  bool const isHit = isHit_;
   isHit_ = false;
   return isHit;
 }

@@ -10,9 +10,9 @@
 #include "orbsvcs/Naming/Naming_Server.h"
 
 
-const char* service_name = "ScheduleService";
+char const* service_name = "ScheduleService";
 
-const char* format_string = "{%-12s, %d, %d, %d, %d, %8d, "
+char const* format_string = "{%-12s, %d, %d, %d, %d, %8d, "
                             "static_cast<RtecScheduler::Criticality_t> (%d), "
                             "static_cast<RtecScheduler::Importance_t> (%d), "
                             "%d, %d, %3d, %d, %d, "
@@ -54,7 +54,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   }
 
   // create initial data for supplier and consumer operations
-  const int operation_count = 8;
+  constexpr int operation_count {8};
   ACE_Scheduler_Factory::POD_RT_Info config_infos[operation_count] = {
                   // good supplier (no unresolved dependencies)
                   { "good_supplier",    // entry point
@@ -226,7 +226,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // create and initialize RT_Infos in the scheduler,
       // make second half of array depend on first half.
-      for (int i = 0; i < operation_count; ++i)
+      for (int i {}; i < operation_count; ++i)
         {
           // create the RT_Info
           config_infos[i].handle =
@@ -245,7 +245,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                  config_infos[i].threads,
                  static_cast<RtecScheduler::Info_Type_t> (config_infos[i].info_type));
         }
-
 
       // register dependency of good consumer on good supplier
       ACE_Scheduler_Factory::server ()->
@@ -337,7 +336,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                             "Sched_Conf_Anomalies_Runtime.h",
                                             format_string);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("SYS_EX");
     }

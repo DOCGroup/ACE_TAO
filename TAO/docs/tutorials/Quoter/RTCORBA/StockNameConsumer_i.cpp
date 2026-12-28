@@ -2,18 +2,15 @@
 #include "StockNameConsumer_i.h"
 #include "Broker_i.h"
 
-// Implementation skeleton constructor
 Stock_StockNameConsumer_i::Stock_StockNameConsumer_i (Stock_StockBroker_i &context,
-                                                      const char *stock_name)
+                                                      char const *stock_name)
   : context_ (context),
     stock_name_ (stock_name)
 {
 }
 
 // Implementation skeleton destructor
-Stock_StockNameConsumer_i::~Stock_StockNameConsumer_i ()
-{
-}
+Stock_StockNameConsumer_i::~Stock_StockNameConsumer_i () = default;
 
 void Stock_StockNameConsumer_i::push_StockName (::Stock::StockNames *the_stockname)
 {
@@ -48,9 +45,9 @@ void Stock_StockNameConsumer_i::push_StockName (::Stock::StockNames *the_stockna
             {
               e._tao_print_exception ("Stock exception: invalid stock name: ");
             }
-          catch (const CORBA::Exception &ex)
+          catch (CORBA::Exception const &ex)
             {
-      ex._tao_print_exception ("Stock_StockNameConsumer_i::push_StockName: ");
+              ex._tao_print_exception ("Stock_StockNameConsumer_i::push_StockName: ");
             }
         }
     }

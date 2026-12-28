@@ -1,12 +1,10 @@
-
 ACE_INLINE int
 ECM_Federation::sender_local_addr (ACE_INET_Addr& addr)
 {
   return this->sender_->get_local_addr (addr);
 }
 
-
-ACE_INLINE const char*
+ACE_INLINE char const*
 ECM_Federation::name () const
 {
   return this->name_;
@@ -24,19 +22,21 @@ ECM_Federation::supplier_types () const
   return this->supplier_types_;
 }
 
-ACE_INLINE const char*
+ACE_INLINE char const*
 ECM_Federation::supplier_name (CORBA::ULong i) const
 {
   if (i < static_cast<CORBA::ULong> (this->supplier_types_))
     return this->supplier_names_[i];
-  return 0;
+  return nullptr;
 }
 
 ACE_INLINE CORBA::ULong
 ECM_Federation::supplier_ipaddr (CORBA::ULong i) const
 {
   if (i < static_cast<CORBA::ULong> (this->supplier_types_))
-    return this->supplier_ipaddr_[i];
+    {
+      return this->supplier_ipaddr_[i];
+    }
   return 0;
 }
 
@@ -46,29 +46,31 @@ ECM_Federation::consumer_types () const
   return this->consumer_types_;
 }
 
-ACE_INLINE const char*
+ACE_INLINE char const*
 ECM_Federation::consumer_name (CORBA::ULong i) const
 {
   if (i < static_cast<CORBA::ULong> (this->consumer_types_))
     return this->consumer_names_[i];
-  return 0;
+  return nullptr;
 }
 
 ACE_INLINE CORBA::ULong
 ECM_Federation::consumer_ipaddr (CORBA::ULong i) const
 {
   if (i < static_cast<CORBA::ULong> (this->consumer_types_))
-    return this->consumer_ipaddr_[i];
+    {
+      return this->consumer_ipaddr_[i];
+    }
   return 0;
 }
 
-ACE_INLINE const ECM_Federation*
+ACE_INLINE ECM_Federation const*
 ECM_Local_Federation::federation () const
 {
   return this->federation_;
 }
 
-ACE_INLINE const char*
+ACE_INLINE char const*
 ECM_Local_Federation::name () const
 {
   return this->federation_->name ();
@@ -86,7 +88,7 @@ ECM_Local_Federation::supplier_types () const
   return this->federation_->supplier_types ();
 }
 
-ACE_INLINE const char*
+ACE_INLINE char const*
 ECM_Local_Federation::supplier_name (CORBA::ULong i) const
 {
   return this->federation_->supplier_name (i);
@@ -104,7 +106,7 @@ ECM_Local_Federation::consumer_types () const
   return this->federation_->consumer_types ();
 }
 
-ACE_INLINE const char*
+ACE_INLINE char const*
 ECM_Local_Federation::consumer_name (CORBA::ULong i) const
 {
   return this->federation_->consumer_name (i);

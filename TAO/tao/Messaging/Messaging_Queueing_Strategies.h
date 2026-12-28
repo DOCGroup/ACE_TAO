@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Messaging_Queueing_Strategies.h
- *
- *  Queueing strategies for the ORB Messaging layer.
- *
+ *  @file Messaging_Queueing_Strategies.h
+ *  @brief Queueing strategies for the ORB Messaging layer.
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
-
 #ifndef TAO_MESSAGING_QUEUEING_STRATEGIES_H
 #define TAO_MESSAGING_QUEUEING_STRATEGIES_H
 
@@ -35,7 +27,7 @@ namespace TAO
 
 namespace TimeBase
 {
-  typedef CORBA::ULongLong TimeT;
+  using TimeT = CORBA::ULongLong;
 }
 
 namespace TAO
@@ -52,7 +44,7 @@ namespace TAO
       size_t msg_count,
       size_t total_bytes,
       bool &must_flush,
-      const ACE_Time_Value &current_deadline,
+      ACE_Time_Value const &current_deadline,
       bool &set_timer,
       ACE_Time_Value &new_deadline) const override;
 
@@ -71,13 +63,13 @@ namespace TAO
      *         returns false then flushing may need to be delayed, use @c
      *         set_timer and
      */
-    bool timer_check (const TAO::BufferingConstraint &buffering_constraint,
-                      const ACE_Time_Value &current_deadline,
+    bool timer_check (TAO::BufferingConstraint const &buffering_constraint,
+                      ACE_Time_Value const &current_deadline,
                       bool &set_timer,
                       ACE_Time_Value &new_deadline) const;
 
     /// Convert from standard CORBA time units to seconds/microseconds.
-    ACE_Time_Value time_conversion (const TimeBase::TimeT &time) const;
+    ACE_Time_Value time_conversion (TimeBase::TimeT const &time) const;
   };
 
   /// Delay the buffering decision until the transport blocks
@@ -92,7 +84,6 @@ namespace TAO
   };
 
   #endif /* TAO_HAS_BUFFERING_CONSTRAINT_POLICY == 1 */
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

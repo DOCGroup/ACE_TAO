@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_stddef.h
- *
- *  standard type definitions
- *
+ *  @file os_stddef.h
+ *  @brief standard type definitions
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 // From http://www.UNIX-systems.org/single_unix_specification/
 

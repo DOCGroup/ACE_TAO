@@ -1,12 +1,9 @@
-// -*- C++ -*-
-
 /**
  *  @file EC_Lifetime_Utils.h
- *
  *  @author Jody Hagins (jody@atdesk.com)
  *  @author Marina Spivak (marina@atdesk.com)
  *
- *  This file is a temporary place for general CORBA application
+ *  @brief This file is a temporary place for general CORBA application
  *  utility classes.  These classes will be moved out from the EC
  *  library and into TAO or will be replaced by other TAO classes with
  *  similar functionality.
@@ -48,13 +45,16 @@ public:
   /// disallow_deactivation () are invoked before the destruction.
   TAO_EC_Object_Deactivator (PortableServer::POA_ptr poa,
                              PortableServer::ObjectId const & id);
-
   /// Destructor.  Deactivates id_ from poa_ if those values have
   /// been set, and neither deactivate() nor disallow_deactivation()
   /// have been invoked.
   ~TAO_EC_Object_Deactivator ();
+  TAO_EC_Object_Deactivator (TAO_EC_Object_Deactivator const &) = delete;
+  TAO_EC_Object_Deactivator (TAO_EC_Object_Deactivator &&) = delete;
+  TAO_EC_Object_Deactivator &operator= (TAO_EC_Object_Deactivator const &) = delete;
+  TAO_EC_Object_Deactivator &operator= (TAO_EC_Object_Deactivator &&) = delete;
 
-  /// Set <id> which will be deactivated from <poa> in
+  /// Set @c id which will be deactivated from @c poa in
   /// the deactivator's destructor, unless deactivate () or
   /// disallow_deactivation () are invoked before the destruction.
   void set_values (PortableServer::POA_ptr poa,
@@ -71,7 +71,7 @@ public:
   /// when deactivate() is called.
   void disallow_deactivation ();
 
-  /// Perform deactivation now if <poa_> and <id_> values have been set, and
+  /// Perform deactivation now if @c poa_ and @c id_ values have been set, and
   /// deactivation hasn't happened yet nor has it been explicitly
   /// disallowed.  CORBA exceptions occurring during deactivation are
   /// not propagated.   Deactivation will NOT happen in the destructor.
@@ -81,12 +81,6 @@ public:
   PortableServer::POA_var poa () const;
 
 private:
-  /// Disallow.
-  //@{
-  TAO_EC_Object_Deactivator (const TAO_EC_Object_Deactivator &rhs);
-  TAO_EC_Object_Deactivator& operator= (const TAO_EC_Object_Deactivator &rhs);
-  //@}
-
   /// POA from which the object will be deactivated.
   PortableServer::POA_var poa_;
 
@@ -94,13 +88,11 @@ private:
   PortableServer::ObjectId id_;
 
   /// Flag indicating whether deactivation will be attempted.
-  /// The flag is set to false if <poa_> and <id_> haven't been set
+  /// The flag is set to false if @c poa_ and @c id_ haven't been set
   /// yet, or if deactivation already happened, or if
   /// disallow_deactivation () method is invoked.
   int deactivate_;
 };
-
-//***************************************************************************
 
 /**
  * @class TAO_EC_Deactivated_Object
@@ -112,12 +104,16 @@ private:
  * method.  Then, the object can deactivate itself by doing
  * this->deactivator_.deactivate ()
  *
- * NOTE: deactivation does NOT happen automatically, and must be
+ * @note Deactivation does NOT happen automatically, and must be
  * explicitly initiated as described above.
  */
 class TAO_RTEvent_Serv_Export TAO_EC_Deactivated_Object
 {
 public:
+  TAO_EC_Deactivated_Object (TAO_EC_Deactivated_Object const &) = delete;
+  TAO_EC_Deactivated_Object (TAO_EC_Deactivated_Object &&) = delete;
+  TAO_EC_Deactivated_Object &operator= (TAO_EC_Deactivated_Object const &) = delete;
+  TAO_EC_Deactivated_Object &operator= (TAO_EC_Deactivated_Object &&) = delete;
   /// Set deactivation state to that specified by the @a deactivator
   /// argument.
   void set_deactivator (TAO_EC_Object_Deactivator & deactivator);
@@ -129,8 +125,6 @@ protected:
   /// Utility for deactivating ourselves from POA.
   TAO_EC_Object_Deactivator deactivator_;
 };
-
-//***************************************************************************
 
 /**
  * @class TAO_EC_ORB_Holder
@@ -145,27 +139,22 @@ class TAO_RTEvent_Serv_Export TAO_EC_ORB_Holder
 public:
   /// Constructor. No-op.
   TAO_EC_ORB_Holder ();
-
   /// Destructor.  If holding an ORB, destroy it.
   ~TAO_EC_ORB_Holder ();
+  TAO_EC_ORB_Holder (TAO_EC_ORB_Holder const &) = delete;
+  TAO_EC_ORB_Holder (TAO_EC_ORB_Holder &&) = delete;
+  TAO_EC_ORB_Holder &operator= (TAO_EC_ORB_Holder const &) = delete;
+  TAO_EC_ORB_Holder &operator= (TAO_EC_ORB_Holder &&) = delete;
 
-  /// Set the ORB to be destroyed in destructor to <orb_var>.  If
+  /// Set the ORB to be destroyed in destructor to @c orb_var.  If
   /// TAO_EC_ORB_Holder already held an orb prior to invocation of
   /// this method, that orb is NOT destroyed.
   void init (CORBA::ORB_var orb_var);
 
 private:
-  /// Disallow.
-  //@{
-  TAO_EC_ORB_Holder & operator= (const TAO_EC_ORB_Holder &rhs);
-  TAO_EC_ORB_Holder(const TAO_EC_ORB_Holder &rhs);
-  //@}
-
   /// ORB to be destroyed.
   CORBA::ORB_var orb_;
 };
-
-//***************************************************************************
 
 /**
  * @class TAO_EC_Event_Channel_Holder
@@ -180,9 +169,12 @@ class TAO_RTEvent_Serv_Export TAO_EC_Event_Channel_Holder
 public:
   /// Constructor. No-op.
   TAO_EC_Event_Channel_Holder ();
-
   /// Destructor.  If holding an Event Channel, destroy it.
   ~TAO_EC_Event_Channel_Holder ();
+  TAO_EC_Event_Channel_Holder (TAO_EC_Event_Channel_Holder const &) = delete;
+  TAO_EC_Event_Channel_Holder (TAO_EC_Event_Channel_Holder &&) = delete;
+  TAO_EC_Event_Channel_Holder &operator= (TAO_EC_Event_Channel_Holder const &) = delete;
+  TAO_EC_Event_Channel_Holder &operator= (TAO_EC_Event_Channel_Holder &&) = delete;
 
   /// Set the Event Channel to be destroyed in destructor to @a ec_var.  If
   /// TAO_EC_Event_Channel_Holder already held an Event Channel prior
@@ -190,12 +182,6 @@ public:
   void init (RtecEventChannelAdmin::EventChannel_var ec_var);
 
 private:
-  /// Disallow.
-  //@{
-  TAO_EC_Event_Channel_Holder & operator= (const TAO_EC_Event_Channel_Holder &rhs);
-  TAO_EC_Event_Channel_Holder(const TAO_EC_Event_Channel_Holder &rhs);
-  //@}
-
   /// EC to be destroyed.
   RtecEventChannelAdmin::EventChannel_var ec_;
 };

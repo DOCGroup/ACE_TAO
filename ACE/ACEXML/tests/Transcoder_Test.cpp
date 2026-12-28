@@ -1,11 +1,10 @@
-// -*- C++ -*-
-
 #include "ACEXML/common/Transcode.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_main.h"
 
-void dump_utf16 (const ACEXML_UTF16 *data, size_t len)
+void dump_utf16 (ACEXML_UTF16 const *data, size_t len)
 {
   size_t ptr = 0;
 
@@ -17,16 +16,20 @@ void dump_utf16 (const ACEXML_UTF16 *data, size_t len)
         break;
 
       if (ptr % 4 == 0)
-        ACE_DEBUG ((LM_DEBUG, "\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG, "\n"));
+        }
       else
+      {
         ACE_DEBUG ((LM_DEBUG, "  "));
+      }
     }
   ACE_DEBUG ((LM_DEBUG, "\n"));
   return;
 }
 
 int
-ACE_TMAIN (int, ACE_TCHAR*[])
+ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACEXML_UTF16 org [18];
 //  =  { 1, 2, 4, 8, 0x10, 0x20, 0x40,
@@ -38,7 +41,7 @@ ACE_TMAIN (int, ACE_TCHAR*[])
   ACEXML_UCS4 temp = 1;
 
   ACE_OS::memset (org, 0, sizeof org);
-  size_t x;
+  size_t x {};
 
   for (x = 0; temp < 0x10000; x++, temp <<= 1)
     {
@@ -55,7 +58,7 @@ ACE_TMAIN (int, ACE_TCHAR*[])
   ACEXML_Transcoder::utf16s2utf8s (org, decoded, MAXPATHLEN);
 
   ACE_DEBUG ((LM_DEBUG, "Transcoded UTF8 string:\n"));
-  ACE_HEX_DUMP ((LM_DEBUG, decoded, ACE_OS::strlen (decoded) + 1));
+  ACE_HEX_DUMP ((LM_DEBUG, decoded, std::strlen (decoded) + 1));
   ACE_DEBUG ((LM_DEBUG, "\n\n"));
 
   ACEXML_UTF16 after [18];

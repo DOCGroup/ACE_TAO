@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_string.h
- *
- *  string operations
- *
+ *  @file os_string.h
+ *  @brief string operations
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_STRING_H
 #define ACE_OS_INCLUDE_OS_STRING_H

@@ -1,7 +1,5 @@
-// -*- C++ -*-
 /**
- *  @file   EC_ProxySupplier.h
- *
+ *  @file EC_ProxySupplier.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -54,14 +52,12 @@ class TAO_EC_ProxyPushConsumer;
 class TAO_RTEvent_Serv_Export TAO_EC_ProxyPushSupplier : public TAO_EC_Filter
 {
 public:
-  typedef RtecEventChannelAdmin::ProxyPushSupplier Interface;
-  typedef RtecEventChannelAdmin::ProxyPushSupplier_var _var_type;
-  typedef RtecEventChannelAdmin::ProxyPushSupplier_ptr _ptr_type;
+  using Interface = RtecEventChannelAdmin::ProxyPushSupplier;
+  using _var_type = RtecEventChannelAdmin::ProxyPushSupplier_var;
+  using _ptr_type = RtecEventChannelAdmin::ProxyPushSupplier_ptr;
 
-  /// Constructor...
   TAO_EC_ProxyPushSupplier (TAO_EC_Event_Channel_Base* event_channel, int validate_connection);
 
-  /// Destructor...
   virtual ~TAO_EC_ProxyPushSupplier ();
 
   /// Activate in the POA
@@ -87,7 +83,7 @@ public:
   RtecEventComm::PushConsumer_ptr consumer () const;
 
   /// The QoS (subscription) used to connect to the EC.
-  const RtecEventChannelAdmin::ConsumerQOS& subscriptions () const;
+  RtecEventChannelAdmin::ConsumerQOS const& subscriptions () const;
 
   /// Concrete implementations can use this methods to keep track of
   /// the suppliers that publish its events.
@@ -112,9 +108,9 @@ public:
    * may have changed.
    */
   void push_to_consumer (RtecEventComm::PushConsumer_ptr consumer,
-                         const RtecEventComm::EventSet &event);
+                         RtecEventComm::EventSet const &event);
   void reactive_push_to_consumer (RtecEventComm::PushConsumer_ptr consumer,
-                                  const RtecEventComm::EventSet &event);
+                                  RtecEventComm::EventSet const &event);
 
   /**
    * Invoke the _non_existent() pseudo-operation on the consumer. If
@@ -127,21 +123,19 @@ public:
   CORBA::ULong _incr_refcnt ();
   CORBA::ULong _decr_refcnt ();
 
-  // = The TAO_EC_Filter methods, only push() is implemented...
-  virtual int filter (const RtecEventComm::EventSet &event,
-                      TAO_EC_QOS_Info& qos_info);
-  virtual int filter_nocopy (RtecEventComm::EventSet &event,
-                             TAO_EC_QOS_Info &qos_info);
-  virtual void push (const RtecEventComm::EventSet &event,
-                     TAO_EC_QOS_Info& qos_info);
-  virtual void push_nocopy (RtecEventComm::EventSet &event,
-                            TAO_EC_QOS_Info &qos_info);
-  virtual void clear ();
-  virtual CORBA::ULong max_event_size () const;
-  virtual int can_match (const RtecEventComm::EventHeader &header) const;
-  virtual int add_dependencies (const RtecEventComm::EventHeader &header,
-                                const TAO_EC_QOS_Info &qos_info);
+  /// @name The TAO_EC_Filter methods, only push() is implemented
+  /// @{
+  int filter (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info) override;
+  int filter_nocopy (RtecEventComm::EventSet &event, TAO_EC_QOS_Info &qos_info) override;
+  void push (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info) override;
+  void push_nocopy (RtecEventComm::EventSet &event, TAO_EC_QOS_Info &qos_info) override;
+  void clear () override;
+  CORBA::ULong max_event_size () const override;
+  int can_match (RtecEventComm::EventHeader const &header) const override;
+  int add_dependencies (RtecEventComm::EventHeader const &header,
+                        TAO_EC_QOS_Info const &qos_info) override;
 
+  /// @}
 protected:
   /// Set the consumer, used by some implementations to change the
   /// policies used when invoking operations on the consumer.

@@ -1,6 +1,5 @@
 /**
  * @file Shutdown.inl
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 
@@ -11,5 +10,5 @@ Shutdown<Client>::operator () (Client *client)
     {
       client->shutdown ();
     }
-  catch (const CORBA::Exception&){ };
+  catch (CORBA::Exception const&){ };
 }

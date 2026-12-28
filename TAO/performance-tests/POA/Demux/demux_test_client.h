@@ -1,16 +1,11 @@
 #ifndef TAO_DEMUX_TEST_CLIENT_H
 #define TAO_DEMUX_TEST_CLIENT_H
 
-//=============================================================================
 /**
- *  @file    demux_test_client.h
- *
- *  Definition of the client-side demux_test class
- *
+ *  @file demux_test_client.h
+ *  @brief Definition of the client-side demux_test class
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 // FUZZ: disable check_for_math_include
 
@@ -32,18 +27,19 @@ public:
     WORST
   };
 
-  typedef void (*OP_PTR) (Demux_Test_ptr);
+  using OP_PTR = void (*) (Demux_Test_ptr);
 
   struct Operation_DB_Entry
   {
     OP_PTR op_;
   };
 
-  /// CTOR
   Demux_Test_Client ();
-
-  /// DTOR
-  ~Demux_Test_Client ();
+  ~Demux_Test_Client () = default;
+  Demux_Test_Client (Demux_Test_Client const &) = delete;
+  Demux_Test_Client &operator= (Demux_Test_Client const &) = delete;
+  Demux_Test_Client (Demux_Test_Client &&) = delete;
+  Demux_Test_Client &operator= (Demux_Test_Client &&) = delete;
 
   /// initialize the client test bed
   int init (int argc, ACE_TCHAR *argv []);
@@ -77,7 +73,7 @@ private:
   int argc_;
 
   /// the actual command line arguments
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   /// The underlying ORB
   CORBA::ORB_var orb_;
@@ -95,8 +91,8 @@ private:
   CORBA::ULong num_ops_;
 
   /// object references to the Demux_Test objects
-  typedef TAO_Intrusive_Ref_Count_Handle<Demux_Test> Demux_Test_Var;
-  typedef ACE_Vector<Demux_Test_Var> Demux_Test_Container;
+  using Demux_Test_Var = TAO_Intrusive_Ref_Count_Handle<Demux_Test>;
+  using Demux_Test_Container = ACE_Vector<Demux_Test_Var>;
   Demux_Test_Container demux_test_;
 
   /// number of times to invoke the request
@@ -118,6 +114,5 @@ private:
   /// database of operations
   Operation_DB_Entry op_db_[TAO_DEMUX_TEST_MAX_OPS];
 };
-
 
 #endif /* TAO_DEMUX_TEST_CLIENT_H */

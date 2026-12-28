@@ -6,14 +6,14 @@
 #include "Hello.h"
 
 
-const ACE_TCHAR *ior = ACE_TEXT("file://ior.ior");
-const ACE_TCHAR *iogr = ACE_TEXT("file://iogr.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://ior.ior");
+ACE_TCHAR const *iogr = ACE_TEXT("file://iogr.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:l:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:l:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -39,16 +39,17 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  CORBA::Boolean result = 0;
+  CORBA::Boolean result {};
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // First perform the test with an IOR
       CORBA::Object_var tmp =
@@ -110,7 +111,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Test failed (Not regression) because unexpected exception caught:");

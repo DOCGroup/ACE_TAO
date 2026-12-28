@@ -1,17 +1,13 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Abstract_Servant_Base.h
+ *  @file Abstract_Servant_Base.h
  *
- *  This files contains the TAO_Abstract_ServantBase, which is used
+ *  @brief This files contains the TAO_Abstract_ServantBase, which is used
  *  as a way to decouple the PortableServer from the TAO Core,
  *  and make it possible to keep the reference to the servant in
  *  the CORBA::Object class.
  *
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_ABSTRACT_SERVANT_BASE_H_
 #define TAO_ABSTRACT_SERVANT_BASE_H_
@@ -37,12 +33,12 @@ class TAO_ServantBase;
 namespace CORBA
 {
   class InterfaceDef;
-  typedef InterfaceDef *InterfaceDef_ptr;
+  using InterfaceDef_ptr = InterfaceDef *;
 
   class Object;
-  typedef Object *Object_ptr;
-  typedef TAO_Pseudo_Var_T<Object> Object_var;
-  typedef TAO_Pseudo_Out_T<Object> Object_out;
+  using Object_ptr = Object *;
+  using Object_var = TAO_Pseudo_Var_T<Object>;
+  using Object_out = TAO_Pseudo_Out_T<Object>;
 }
 
 namespace TAO
@@ -55,12 +51,12 @@ namespace TAO
   }
 }
 
-typedef void (*TAO_Skeleton)(
+using TAO_Skeleton = void (*) (
     TAO_ServerRequest &,
     TAO::Portable_Server::Servant_Upcall *,
     TAO_ServantBase *);
 
-typedef void (*TAO_Collocated_Skeleton)(
+using TAO_Collocated_Skeleton = void (*) (
     TAO_Abstract_ServantBase *,
     TAO::Argument **);
 
@@ -70,7 +66,7 @@ public:
   virtual ~TAO_Abstract_ServantBase () = default;
 
   /// Local implementation of the CORBA::Object::_is_a method.
-  virtual CORBA::Boolean _is_a (const char* logical_type_id) = 0;
+  virtual CORBA::Boolean _is_a (char const *logical_type_id) = 0;
 
 #if (TAO_HAS_MINIMUM_CORBA == 0)
   /// Default @c _non_existent: always returns false.
@@ -88,7 +84,7 @@ public:
   virtual char * _repository_id () = 0;
 #endif /* TAO_HAS_MINIMUM_CORBA */
 
-  //@{
+  /// @{
   /**
    * @name Reference Counting Operations
    */
@@ -104,21 +100,21 @@ public:
 
   /// Returns the current reference count value.
   virtual CORBA::ULong _refcount_value () const = 0;
-  //@}
+  /// @}
 
   /// This is an auxiliary method for _this() and _narrow().
   virtual TAO_Stub *_create_stub () = 0;
 
   /// Find an operation in the operation table and return a
   /// TAO_Skeleton which can be used to make upcalls
-  virtual int _find (const char *opname,
+  virtual int _find (char const *opname,
                      TAO_Skeleton &skelfunc,
                      const size_t length = 0) = 0;
 
   /// Find an operation in the operation table and return a
   /// TAO_Collocated_Skeleton which can be used to make upcalls onto
   /// collocated servants.
-  virtual int _find (const char *opname,
+  virtual int _find (char const *opname,
                      TAO_Collocated_Skeleton &skelfunc,
                      TAO::Collocation_Strategy s,
                      const size_t length = 0) = 0;
@@ -126,9 +122,9 @@ public:
   virtual void _collocated_dispatch (::CORBA::Object_ptr obj,
                                      ::CORBA::Object_out forward_obj,
                                      bool &is_forwarded,
-                                     TAO::Argument ** args,
+                                     TAO::Argument **args,
                                      int num_args,
-                                     const char * op,
+                                     char const *op,
                                      size_t op_len,
                                      TAO::Collocation_Strategy strategy) = 0;
 
@@ -137,9 +133,9 @@ protected:
   TAO_Abstract_ServantBase () = default;
 
   /// Copy constructor, protected so no instances can be created.
-  TAO_Abstract_ServantBase (const TAO_Abstract_ServantBase &) = default;
+  TAO_Abstract_ServantBase (TAO_Abstract_ServantBase const &) = default;
 
-  TAO_Abstract_ServantBase &operator= (const TAO_Abstract_ServantBase &) = default;
+  TAO_Abstract_ServantBase &operator= (TAO_Abstract_ServantBase const &) = default;
 
   /// Dispatches a request to the object
   /**
@@ -153,7 +149,7 @@ protected:
     TAO::Portable_Server::Servant_Upcall *servant_upcall) = 0;
 
   /// Get this interface's repository id (TAO specific).
-  virtual const char *_interface_repository_id () const = 0;
+  virtual char const *_interface_repository_id () const = 0;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -1,12 +1,7 @@
-// -*- C++ -*-
-//
-// ===================================================================
 /**
  *  @file BiDir_PolicyFactory.h
- *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-// ===================================================================
 #ifndef TAO_BIDIR_POLICY_FACTORY_H
 #define TAO_BIDIR_POLICY_FACTORY_H
 
@@ -36,8 +31,15 @@ class TAO_BiDir_PolicyFactory
   , public ::CORBA::LocalObject
 {
 public:
+  TAO_BiDir_PolicyFactory () = default;
+
   CORBA::Policy_ptr create_policy (CORBA::PolicyType type,
-                                   const CORBA::Any & value) override;
+                                   CORBA::Any const &value) override;
+
+  TAO_BiDir_PolicyFactory (TAO_BiDir_PolicyFactory const &) = delete;
+  TAO_BiDir_PolicyFactory &operator= (TAO_BiDir_PolicyFactory const &) = delete;
+  TAO_BiDir_PolicyFactory (TAO_BiDir_PolicyFactory &&) = delete;
+  TAO_BiDir_PolicyFactory &operator= (TAO_BiDir_PolicyFactory &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
@@ -45,7 +47,6 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 #if defined(_MSC_VER)
 # pragma warning(pop)
 #endif /* _MSC_VER */
-
 
 #include /**/ "ace/post.h"
 

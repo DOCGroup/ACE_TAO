@@ -1,5 +1,5 @@
 # TAO GIOP Fragmentation Bug
-## Reproduces a bug when GIOP fragmentation is used 
+## Reproduces a bug when GIOP fragmentation is used
 
 The server returns a string sequence with two elements, the first is a
 long 4kB string with repeating character 'A', the second element is

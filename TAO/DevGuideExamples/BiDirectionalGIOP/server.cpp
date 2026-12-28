@@ -14,7 +14,7 @@ int callback_count = 10;
 int
 parse_args(int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts(argc, argv, ACE_TEXT("o:i:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:i:"));
   int c;
 
   while((c = get_opts()) != -1)
@@ -36,12 +36,11 @@ parse_args(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
 
     if (parse_args(argc, argv) != 0) {
       return 1;
@@ -52,8 +51,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     PortableServer::POA_var root_poa = PortableServer::POA::_narrow(obj.in());
     PortableServer::POAManager_var poa_manager = root_poa->the_POAManager();
     // Policies for the childPOA to be created.
-    CORBA::PolicyList policies(1);
-    policies.length(1);
+    CORBA::PolicyList policies (1);
+    policies.length (1);
     CORBA::Any pol;
     pol <<= BiDirPolicy::BOTH;
     policies[0] =
@@ -80,7 +79,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       std::ofstream outfile(ACE_TEXT_ALWAYS_CHAR(ior_output_file.c_str()));
       outfile << ior.in();
     }
-    std::cout << "Activated as " << ior.in() << std::endl;
+    std::cout << "Activated as " << ior.in () << std::endl;
 
     // Our own special orb->run() that knows how to callback clients
     while (true) {
@@ -92,14 +91,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // We don't want to check for work pending, because we really want
       // to simulate a normal orb->run() while adding the ability to call
       // our routine which calls back to the client.
-      orb->perform_work();
+      orb->perform_work ();
     }
 
     std::cout << "Event loop finished." << std::endl;
 
     CORBA::Boolean etherealize = true, wait = true;
     poa->destroy(etherealize, wait);
-    orb->destroy();
+    orb->destroy ();
 
     return 0;
   }

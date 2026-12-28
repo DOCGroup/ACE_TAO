@@ -7,7 +7,7 @@
 
 // Initialize peer_acceptor object.
 int
-Logging_Acceptor::open (const ACE_INET_Addr &addr)
+Logging_Acceptor::open (ACE_INET_Addr const &addr)
 {
   // Reuse addr if already in use.
   if (this->peer_acceptor_.open (addr, 1) == -1)
@@ -52,9 +52,9 @@ Logging_Acceptor::handle_input (ACE_HANDLE)
   int const reset_new_handle = this->reactor ()->uses_event_associations ();
 
   if (this->peer_acceptor_.accept (svc_handler->peer (), // stream
-                                   0, // remote address
-                                   0, // timeout
-                                   1, // restart
+                                   nullptr, // remote address
+                                   nullptr, // timeout
+                                   true, // restart
                                    reset_new_handle  // reset new handler
                                    ) == -1
       || svc_handler->open () == -1)

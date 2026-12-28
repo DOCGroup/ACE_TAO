@@ -3,13 +3,9 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_BasicLogFactory_i::TAO_BasicLogFactory_i ()
-{
-}
+TAO_BasicLogFactory_i::TAO_BasicLogFactory_i () = default;
 
-TAO_BasicLogFactory_i::~TAO_BasicLogFactory_i ()
-{
-}
+TAO_BasicLogFactory_i::~TAO_BasicLogFactory_i () = default;
 
 DsLogAdmin::BasicLogFactory_ptr
 TAO_BasicLogFactory_i::activate (CORBA::ORB_ptr orb,
@@ -17,11 +13,9 @@ TAO_BasicLogFactory_i::activate (CORBA::ORB_ptr orb,
 {
   TAO_LogMgr_i::init (orb, poa);
 
-  PortableServer::ObjectId_var oid =
-    this->factory_poa_->activate_object (this);
+  PortableServer::ObjectId_var const oid = this->factory_poa_->activate_object (this);
 
-  CORBA::Object_var obj =
-    this->factory_poa_->id_to_reference (oid.in ());
+  CORBA::Object_var const obj = this->factory_poa_->id_to_reference (oid.in ());
 
   // narrow and store the result..
   this->log_mgr_ =
@@ -40,16 +34,15 @@ TAO_BasicLogFactory_i::create (DsLogAdmin::LogFullActionType full_action,
 {
   this->create_i (full_action,
                   max_size,
-                  0,
+                  nullptr,
                   id_out);
-  DsLogAdmin::LogId id = id_out;
+  DsLogAdmin::LogId const id = id_out;
 
 #if (TAO_HAS_MINIMUM_POA == 0)
-  DsLogAdmin::Log_var log =
+  DsLogAdmin::Log_var const log =
     this->create_log_reference (id);
 #else
-  DsLogAdmin::Log_var log =
-    this->create_log_object (id);
+  DsLogAdmin::Log_var const log = this->create_log_object (id);
 #endif
 
   // narrow to BasicLog
@@ -67,7 +60,7 @@ TAO_BasicLogFactory_i::create_with_id (DsLogAdmin::LogId id,
   this->create_with_id_i (id,
                           full_action,
                           max_size,
-                          0);
+                          nullptr);
 
 #if (TAO_HAS_MINIMUM_POA == 0)
   DsLogAdmin::Log_var log =
@@ -90,10 +83,10 @@ TAO_BasicLogFactory_i::create_repositoryid ()
   return CORBA::string_dup (DsLogAdmin::_tc_BasicLog->id ());
 }
 
-PortableServer::ServantBase*
+PortableServer::ServantBase *
 TAO_BasicLogFactory_i::create_log_servant (DsLogAdmin::LogId id)
 {
-  TAO_BasicLog_i* basic_log_i = 0;
+  TAO_BasicLog_i *basic_log_i {};
 
   ACE_NEW_THROW_EX (basic_log_i,
                     TAO_BasicLog_i (this->orb_.in (),

@@ -1,9 +1,7 @@
 /**
- *  @file   ast_visitor_tmpl_module_ref.cpp
- *
+ *  @file ast_visitor_tmpl_module_ref.cpp
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "ast_visitor_tmpl_module_ref.h"
 #include "ast_visitor_context.h"
@@ -22,9 +20,7 @@ ast_visitor_tmpl_module_ref::ast_visitor_tmpl_module_ref (
 {
 }
 
-ast_visitor_tmpl_module_ref::~ast_visitor_tmpl_module_ref ()
-{
-}
+ast_visitor_tmpl_module_ref::~ast_visitor_tmpl_module_ref () = default;
 
 int
 ast_visitor_tmpl_module_ref::visit_template_module_ref (
@@ -54,7 +50,7 @@ ast_visitor_tmpl_module_ref::visit_template_module_ref (
   // and ast_visitor_reifying::template_module_rel_name()).
   UTL_ScopedName sn (node->local_name (), nullptr);
 
-  AST_Module *added_module =
+  AST_Module * const added_module =
     idl_global->gen ()->create_module (idl_global->scopes (). top (),
                                        &sn);
 
@@ -70,20 +66,17 @@ ast_visitor_tmpl_module_ref::visit_template_module_ref (
   /// that's what will be search for any matches. We save the
   /// current list to restore after the traversal.
 
-  if (idl_global->for_new_holder () == nullptr)
+  if (!idl_global->for_new_holder ())
     {
-      idl_global->for_new_holder (
-        const_cast<UTL_StrList *> (
-          node->param_refs ()));
+      idl_global->for_new_holder (node->param_refs ());
     }
 
-  UTL_StrList const *old_refs = idl_global->alias_params ();
+  std::optional<UTL_StrList> old_refs = idl_global->alias_params ();
   FE_Utils::T_PARAMLIST_INFO const *old_params =
     idl_global->current_params ();
 
-  idl_global->alias_params (
-    const_cast<UTL_StrList *> (node->param_refs ()));
-  AST_Template_Module *tm = node->ref ();
+  idl_global->alias_params (node->param_refs ());
+  AST_Template_Module * const tm = node->ref ();
   idl_global->current_params (tm->template_params ());
 
   // Visit the scope of referenced template module. No need to
@@ -102,13 +95,12 @@ ast_visitor_tmpl_module_ref::visit_template_module_ref (
   idl_global->current_params (
     const_cast<FE_Utils::T_PARAMLIST_INFO *> (
       old_params));
-  idl_global->for_new_holder (nullptr);
-  idl_global->alias_params (const_cast<UTL_StrList *> (old_refs));
+  idl_global->for_new_holder (std::nullopt);
+  idl_global->alias_params (std::move (old_refs));
 
   idl_global->scopes ().pop ();
 
   node->processed (true);
   return 0;
 }
-
 

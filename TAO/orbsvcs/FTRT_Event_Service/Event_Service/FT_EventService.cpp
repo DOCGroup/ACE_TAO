@@ -1,4 +1,5 @@
 #include "FT_EventService.h"
+#include <cstring>
 #include "ace/Argv_Type_Converter.h"
 #include "ace/Thread_Manager.h"
 #include "ace/Get_Opt.h"
@@ -13,28 +14,28 @@
 #include "ace/OS_main.h"
 #include "ace/OS_NS_strings.h"
 
-int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 {
   FT_EventService event_service;
   return event_service.run (argc, argv);
 }
 
-FT_EventService::FT_EventService()
-: global_scheduler_(0)
-, sched_impl_(0)
-, membership_(TAO_FTEC_Event_Channel::UNSPECIFIED)
-, num_threads_(1)
-, task_(orb_)
+FT_EventService::FT_EventService ()
+  : global_scheduler_ (0)
+  , sched_impl_ (nullptr)
+  , membership_ (TAO_FTEC_Event_Channel::UNSPECIFIED)
+  , num_threads_ (1)
+  , task_ (orb_)
 {
 }
 
-FT_EventService::~FT_EventService()
+FT_EventService::~FT_EventService ()
 {
   delete sched_impl_;
 }
 
 int
-FT_EventService::run(int argc, ACE_TCHAR* argv[])
+FT_EventService::run (int argc, ACE_TCHAR *argv [])
 {
   try
   {
@@ -69,21 +70,21 @@ FT_EventService::run(int argc, ACE_TCHAR* argv[])
     CosNaming::NamingContext_var naming_context =
       CosNaming::NamingContext::_narrow (naming_obj.in ());
 
-    setup_scheduler(naming_context.in());
+    this->setup_scheduler (naming_context.in ());
 
-    poa_manager->activate();
+    poa_manager->activate ();
 
     // Activate the Event channel implementation
 
-    TAO_FTEC_Event_Channel ec(orb_, root_poa);
+    TAO_FTEC_Event_Channel ec (orb_, root_poa);
 
     FtRtecEventChannelAdmin::EventChannel_var ec_ior =
-      ec.activate(membership_);
+      ec.activate (membership_);
 
-    if (report_factory(orb_.in(), ec_ior.in() )==-1)
+    if (this->report_factory (orb_.in (), ec_ior.in ()) == -1)
       return -1;
 
-    orb_->run();
+    orb_->run ();
   }
   catch (const CORBA::Exception& ex)
   {
@@ -92,12 +93,12 @@ FT_EventService::run(int argc, ACE_TCHAR* argv[])
   }
 
 
-  ACE_Thread_Manager::instance()->wait();
+  ACE_Thread_Manager::instance ()->wait ();
   return 0;
 }
 
 int
-FT_EventService::parse_args (int argc, ACE_TCHAR* argv [])
+FT_EventService::parse_args (int argc, ACE_TCHAR *argv [])
 {
   /// get the membership from the environment variable
   char* member = ACE_OS::getenv("FTEC_MEMBERSHIP");
@@ -119,21 +120,21 @@ FT_EventService::parse_args (int argc, ACE_TCHAR* argv [])
   if (n_threads)
     this->num_threads_ = ACE_OS::atoi(n_threads);
 
-  ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("d:jn:ps:"));
-  int opt;
+  ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("d:jn:ps:"));
+  int opt {};
 
   while ((opt = get_opt ()) != EOF)
   {
     switch (opt)
     {
     case 'd':
-      TAO_FTRTEC::Log::level(ACE_OS::atoi(get_opt.opt_arg ()));
+      TAO_FTRTEC::Log::level (ACE_OS::atoi (get_opt.opt_arg ()));
       break;
     case 'j':
       this->membership_ = TAO_FTEC_Event_Channel::BACKUP;
       break;
     case 'n':
-      this->num_threads_ = ACE_OS::atoi(get_opt.opt_arg ());
+      this->num_threads_ = ACE_OS::atoi (get_opt.opt_arg ());
       break;
     case 'p':
       this->membership_ = TAO_FTEC_Event_Channel::PRIMARY;
@@ -143,19 +144,19 @@ FT_EventService::parse_args (int argc, ACE_TCHAR* argv [])
       // argument, but this is consistent with the EC_Multiple
       // test and also allows for a runtime scheduling service.
 
-      if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT("global")) == 0)
+      if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT ("global")) == 0)
       {
         this->global_scheduler_ = 1;
       }
-      else if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT("local")) == 0)
+      else if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT ("local")) == 0)
       {
         this->global_scheduler_ = 0;
       }
       else
       {
         ORBSVCS_DEBUG ((LM_DEBUG,
-          ACE_TEXT("Unknown scheduling type <%s> ")
-          ACE_TEXT("defaulting to local\n"),
+          ACE_TEXT ("Unknown scheduling type <%s> ")
+          ACE_TEXT ("defaulting to local\n"),
           get_opt.opt_arg ()));
         this->global_scheduler_ = 0;
       }
@@ -164,9 +165,9 @@ FT_EventService::parse_args (int argc, ACE_TCHAR* argv [])
     case '?':
     default:
       ORBSVCS_DEBUG ((LM_DEBUG,
-        ACE_TEXT("Usage: %s\n")
-        ACE_TEXT("  -j join the object group\n")
-        ACE_TEXT("  -p set as primary\n")
+        ACE_TEXT ("Usage: %s\n")
+        ACE_TEXT ("  -j join the object group\n")
+        ACE_TEXT ("  -p set as primary\n")
         ACE_TEXT("  -s <global|local>\n")
         ACE_TEXT("\n"),
         argv[0]));
@@ -175,24 +176,28 @@ FT_EventService::parse_args (int argc, ACE_TCHAR* argv [])
   }
 
   if (this->num_threads_ < 1)
-    ORBSVCS_ERROR_RETURN((LM_ERROR, "Invalid number of threads specified\n"), -1);
+  {
+    ORBSVCS_ERROR_RETURN ((LM_ERROR, "Invalid number of threads specified\n"), -1);
+  }
 
   return 0;
 }
 
 void
-FT_EventService::setup_scheduler(CosNaming::NamingContext_ptr naming_context)
+FT_EventService::setup_scheduler (CosNaming::NamingContext_ptr naming_context)
 {
     RtecScheduler::Scheduler_var scheduler;
     if (CORBA::is_nil(naming_context)) {
         ACE_NEW_THROW_EX (this->sched_impl_,
             ACE_Config_Scheduler,
-            CORBA::NO_MEMORY());
+            CORBA::NO_MEMORY ());
 
         scheduler = this->sched_impl_->_this ();
 
-        if (ACE_Scheduler_Factory::server(scheduler.in()) == -1)
-            ORBSVCS_ERROR((LM_ERROR,"Unable to install scheduler\n"));
+        if (ACE_Scheduler_Factory::server (scheduler.in ()) == -1)
+        {
+            ORBSVCS_ERROR ((LM_ERROR, "Unable to install scheduler\n"));
+        }
     }
     else {
         // This is the name we (potentially) register the Scheduling
@@ -210,7 +215,7 @@ FT_EventService::setup_scheduler(CosNaming::NamingContext_ptr naming_context)
             {
                 ACE_NEW_THROW_EX (this->sched_impl_,
                     ACE_Config_Scheduler,
-                    CORBA::NO_MEMORY());
+                    CORBA::NO_MEMORY ());
 
                 scheduler = this->sched_impl_->_this ();
 
@@ -229,29 +234,30 @@ FT_EventService::setup_scheduler(CosNaming::NamingContext_ptr naming_context)
 }
 
 int
-FT_EventService::report_factory(CORBA::ORB_ptr orb,
-                   FtRtecEventChannelAdmin::EventChannel_ptr ec)
+FT_EventService::report_factory (CORBA::ORB_ptr orb, FtRtecEventChannelAdmin::EventChannel_ptr ec)
 {
   try{
     char* addr = ACE_OS::getenv("EventChannelFactoryAddr");
 
-    if (addr != 0) {
+    if (addr != nullptr) {
       // instaniated by object factory, report my ior back to the factory
       ACE_INET_Addr factory_addr(addr);
       ACE_SOCK_Connector connector;
       ACE_SOCK_Stream stream;
 
       ORBSVCS_DEBUG((LM_DEBUG,"connecting to %s\n",addr));
-      if (connector.connect(stream, factory_addr) == -1)
-        ORBSVCS_ERROR_RETURN((LM_ERROR, "(%P|%t) Invalid Factory Address\n"), -1);
+      if (connector.connect (stream, factory_addr) == -1)
+      {
+        ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%P|%t) Invalid Factory Address\n"), -1);
+      }
 
-      ORBSVCS_DEBUG((LM_DEBUG,"Factory connected\n"));
+      ORBSVCS_DEBUG ((LM_DEBUG, "Factory connected\n"));
       CORBA::String_var my_ior_string = orb->object_to_string(ec);
 
-      size_t const len = ACE_OS::strlen(my_ior_string.in()) ;
+      size_t const len = std::strlen (my_ior_string.in ());
 
       if (stream.send_n(my_ior_string.in(), len) != len)
-        ORBSVCS_ERROR_RETURN((LM_ERROR, "(%P|%t) IOR Transmission Error\n"), -1);
+        ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%P|%t) IOR Transmission Error\n"), -1);
 
       stream.close();
     }
@@ -262,7 +268,7 @@ FT_EventService::report_factory(CORBA::ORB_ptr orb,
   return 0;
 }
 
-void FT_EventService::become_primary()
+void FT_EventService::become_primary ()
 {
   if (this->num_threads_ > 1) {
     task_.activate(THR_NEW_LWP | THR_JOINABLE, num_threads_-1);

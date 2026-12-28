@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file Windows_Multi_Instance_Monitor.h
- *
  * @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef WINDOWS_MULTI_INSTANCE_MONITOR_H
 #define WINDOWS_MULTI_INSTANCE_MONITOR_H
@@ -39,7 +34,7 @@ namespace ACE
     class MONITOR_CONTROL_Export Windows_Multi_Instance_Monitor
     {
     protected:
-      Windows_Multi_Instance_Monitor (const ACE_TCHAR *wildcard_path);
+      Windows_Multi_Instance_Monitor (ACE_TCHAR const *wildcard_path);
       virtual ~Windows_Multi_Instance_Monitor ();
 
       /// Platform-specific implementation.
@@ -49,15 +44,13 @@ namespace ACE
       void clear_impl ();
 
     protected:
-      double value_;
+      double value_ {};
 
     private:
-      typedef ACE_Unbounded_Queue<Windows_Monitor *>
-        INSTANCES;
-      typedef ACE_Unbounded_Queue_Const_Iterator<Windows_Monitor *>
-        INSTANCES_ITERATOR;
+      using INSTANCES = ACE_Unbounded_Queue<Windows_Monitor *>;
+      using INSTANCES_ITERATOR = ACE_Unbounded_Queue_Const_Iterator<Windows_Monitor *>;
 
-      INSTANCES instances_;
+      INSTANCES instances_ {};
       DWORD n_instances_;
       PDH_STATUS status_;
     };

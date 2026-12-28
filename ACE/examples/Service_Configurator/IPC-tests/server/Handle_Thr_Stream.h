@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 #ifndef _HANDLE_THR_STREAM_H
 #define _HANDLE_THR_STREAM_H
 
@@ -14,6 +13,9 @@
 #if defined (ACE_HAS_THREADS)
 
 template <class SVC_HANDLER, ACE_PEER_ACCEPTOR_1>
+/**
+ * @brief Creates SVC_HANDLER objects and runs them with ACE_Thread_Strategy.
+ */
 class Handle_Thr_Acceptor : public ACE_Strategy_Acceptor<SVC_HANDLER, ACE_PEER_ACCEPTOR_2>
   // = TITLE
   //   This factory creates new <SVC_HANDLERS> and runs them with the
@@ -22,43 +24,57 @@ class Handle_Thr_Acceptor : public ACE_Strategy_Acceptor<SVC_HANDLER, ACE_PEER_A
 public:
   Handle_Thr_Acceptor ();
   ~Handle_Thr_Acceptor ();
+  Handle_Thr_Acceptor (Handle_Thr_Acceptor const &) = delete;
+  Handle_Thr_Acceptor (Handle_Thr_Acceptor &&) = delete;
+  Handle_Thr_Acceptor &operator= (Handle_Thr_Acceptor const &) = delete;
+  Handle_Thr_Acceptor &operator= (Handle_Thr_Acceptor &&) = delete;
 
-  // = Dynamic linking hooks.
-  virtual int init (int argc, ACE_TCHAR *argv[]);
-  virtual int info (ACE_TCHAR **, size_t) const;
-  virtual int fini ();
+  /// @name Dynamic linking hooks
+  /// @{
+  int init (int argc, ACE_TCHAR *argv[]) override;
+  int info (ACE_TCHAR **, size_t) const override;
+  int fini () override;
+  /// @}
 
 private:
+  /// Thread manager.
   ACE_Thread_Manager thr_mgr_;
-  // Thread manager.
 
+  /// Threading strategy.
   ACE_Thread_Strategy<SVC_HANDLER> thr_strategy_;
-  // Threading strategy.
 
   int thr_flags_;
   // Threading flags.
 };
 
 template <ACE_PEER_STREAM_1>
+/**
+ * @brief Interacts with clients on separate threads and handles remote
+ * TCP/IP connections.
+ */
 class CLI_Stream : public ACE_Svc_Handler<ACE_PEER_STREAM_2, ACE_MT_SYNCH>
-  // = TITLE
-  //   This class interacts with the client, running in a separate
-  //   thread and handles connections from remote TCP/IP connections.
 {
 public:
   CLI_Stream (ACE_Thread_Manager * = 0);
+  CLI_Stream (CLI_Stream const &) = delete;
+  CLI_Stream (CLI_Stream &&) = delete;
+  CLI_Stream &operator= (CLI_Stream const &) = delete;
+  CLI_Stream &operator= (CLI_Stream &&) = delete;
 
-  virtual int open (void *);
+  /// Opens the service.
+  int open (void *) override;
   // Open the service.
 
-  virtual int close (u_long);
+  /// Closes the service.
+  int close (u_long) override;
   // Close down the service.
 
-  virtual int svc ();
+  /// Executes the service.
+  int svc () override;
   // Execute the service.
 
 protected:
-  typedef ACE_Svc_Handler<ACE_PEER_STREAM_2, ACE_MT_SYNCH> inherited;
+  using inherited = ACE_Svc_Handler<ACE_PEER_STREAM_2, ACE_MT_SYNCH>;
 };
 
 extern ACE_Service_Object_Type rts;

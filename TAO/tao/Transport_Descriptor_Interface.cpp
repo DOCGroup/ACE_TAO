@@ -21,7 +21,9 @@ TAO_Transport_Descriptor_Interface::reset_endpoint (TAO_Endpoint *ep)
 {
   // calling on a dynamically allocation descriptor is not allowed.
   if (this->release_)
-    return false;
+    {
+      return false;
+    }
 
   for (TAO_Endpoint *ptr = this->endpoint_; ptr != nullptr; ptr = ptr->next())
 
@@ -32,6 +34,5 @@ TAO_Transport_Descriptor_Interface::reset_endpoint (TAO_Endpoint *ep)
       }
   return false;
 }
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL

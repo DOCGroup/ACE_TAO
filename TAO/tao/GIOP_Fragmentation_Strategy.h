@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    GIOP_Fragmentation_Strategy.h
- *
+ *  @file GIOP_Fragmentation_Strategy.h
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_GIOP_FRAGMENTATION_STRATEGY_H
 #define TAO_GIOP_FRAGMENTATION_STRATEGY_H
@@ -27,7 +22,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_OutputCDR;
 
 /**
- * @class TAO_GIOP_Fragmenation_Strategy
+ * @class TAO_GIOP_Fragmentation_Strategy
  *
  * @brief Abstract base class that defines TAO fragmentation strategy
  *        interface.
@@ -37,10 +32,11 @@ class TAO_OutputCDR;
 class TAO_Export TAO_GIOP_Fragmentation_Strategy
 {
 public:
-  /// Constructor
-  TAO_GIOP_Fragmentation_Strategy () {}
-
-  /// Destructor.
+  TAO_GIOP_Fragmentation_Strategy (TAO_GIOP_Fragmentation_Strategy const &) = delete;
+  void operator= (TAO_GIOP_Fragmentation_Strategy const &) = delete;
+  TAO_GIOP_Fragmentation_Strategy (TAO_GIOP_Fragmentation_Strategy &&) = delete;
+  void operator= (TAO_GIOP_Fragmentation_Strategy &&) = delete;
+  TAO_GIOP_Fragmentation_Strategy () = default;
   virtual ~TAO_GIOP_Fragmentation_Strategy ();
 
   /// Fragment the (potentially partially) encoded GIOP message.
@@ -63,15 +59,9 @@ public:
    *
    * @return Zero on success.
    */
-  virtual int fragment (TAO_OutputCDR & cdr,
+  virtual int fragment (TAO_OutputCDR &cdr,
                         ACE_CDR::ULong pending_alignment,
                         ACE_CDR::ULong pending_length) = 0;
-
-private:
-  TAO_GIOP_Fragmentation_Strategy (TAO_GIOP_Fragmentation_Strategy const &) = delete;
-  void operator= (TAO_GIOP_Fragmentation_Strategy const &) = delete;
-  TAO_GIOP_Fragmentation_Strategy (TAO_GIOP_Fragmentation_Strategy&&) = delete;
-  void operator= (TAO_GIOP_Fragmentation_Strategy &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

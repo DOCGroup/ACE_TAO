@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    concrete_classes.h
- *
- *  All the concrete class header files needed by the servant locator.
- *
+ *  @file concrete_classes.h
+ *  @brief All the concrete class header files needed by the servant locator.
  *  @author Jeff Parsons
  */
-//=============================================================================
-
 
 #ifndef CONCRETE_CLASSES_H
 #define CONCRETE_CLASSES_H

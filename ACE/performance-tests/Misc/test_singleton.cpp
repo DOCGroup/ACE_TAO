@@ -36,12 +36,12 @@
 
 #if defined (ACE_HAS_THREADS)
 
-static const int DEFAULT_ITERATIONS = 100000000;
+static constexpr int DEFAULT_ITERATIONS = 100000000;
 
 class Mutex_Singleton
 {
 public:
-  Mutex_Singleton () {}
+  Mutex_Singleton () = default;
   void svc () {}
   static Mutex_Singleton *instance ();
 
@@ -58,7 +58,7 @@ Mutex_Singleton *
 Mutex_Singleton::instance ()
 {
   // Acquire the lock every time in.
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, Mutex_Singleton::lock_, 0);
+  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, Mutex_Singleton::lock_, nullptr);
 
   if (Mutex_Singleton::instance_ == 0)
     ACE_NEW_RETURN (Mutex_Singleton::instance_, Mutex_Singleton, 0);
@@ -75,8 +75,8 @@ DC_Singleton::instance ()
 {
   if (DC_Singleton::instance_ == 0)
     {
-      // Only lock if instance_ isn't 0.
-      ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, DC_Singleton::lock_, 0);
+      // Only lock if instance_ is empty.
+      ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, DC_Singleton::lock_, nullptr);
 
       // Perform the Double-Check.
       if (DC_Singleton::instance_ == 0)
@@ -86,13 +86,13 @@ DC_Singleton::instance ()
   return DC_Singleton::instance_;
 }
 
-typedef ACE_Singleton <DC_Singleton, ACE_SYNCH_MUTEX> My_Singleton;
+using My_Singleton = ACE_Singleton<DC_Singleton, ACE_SYNCH_MUTEX>;
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_Profile_Timer timer;
-  int iterations = argc > 1 ? ACE_OS::atoi (argv[1]) : DEFAULT_ITERATIONS;
+  int const iterations = argc > 1 ? ACE_OS::atoi (argv[1]) : DEFAULT_ITERATIONS;
   int i;
 
   ACE_DEBUG ((LM_DEBUG, "iterations = %d\n", iterations));
@@ -103,7 +103,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   timer.start ();
 
   for (i = 0; i < iterations; i++)
+  {
     My_Singleton::instance ()->svc ();
+  }
 
   timer.stop ();
 
@@ -124,7 +126,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   timer.start ();
 
   for (i = 0; i < iterations; i++)
+  {
     DC_Singleton::instance ()->svc ();
+  }
 
   timer.stop ();
 
@@ -143,7 +147,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   timer.start ();
 
   for (i = 0; i < iterations; i++)
+  {
     Mutex_Singleton::instance ()->svc ();
+  }
 
   timer.stop ();
 

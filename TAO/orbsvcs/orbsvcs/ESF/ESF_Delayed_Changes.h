@@ -1,7 +1,5 @@
-// -*- C++ -*-
 /**
- *  @file   ESF_Delayed_Changes.h
- *
+ *  @file ESF_Delayed_Changes.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  *  http://doc.ece.uci.edu/~coryan/EC/index.html
@@ -87,7 +85,11 @@ class TAO_ESF_Delayed_Changes : public TAO_ESF_Proxy_Collection<PROXY>
 {
 public:
   TAO_ESF_Delayed_Changes ();
-  TAO_ESF_Delayed_Changes (const COLLECTION &collection);
+  TAO_ESF_Delayed_Changes (COLLECTION const &collection);
+  TAO_ESF_Delayed_Changes (TAO_ESF_Delayed_Changes const &) = delete;
+  TAO_ESF_Delayed_Changes (TAO_ESF_Delayed_Changes &&) = delete;
+  TAO_ESF_Delayed_Changes &operator= (TAO_ESF_Delayed_Changes const &) = delete;
+  TAO_ESF_Delayed_Changes &operator= (TAO_ESF_Delayed_Changes &&) = delete;
 
   int busy ();
   int idle ();
@@ -98,22 +100,29 @@ public:
   void disconnected_i (PROXY *proxy);
   void shutdown_i ();
 
-  typedef TAO_ESF_Connected_Command<TAO_ESF_Delayed_Changes<PROXY,COLLECTION,ITERATOR,ACE_SYNCH_USE>,PROXY> Connected_Command;
-  typedef TAO_ESF_Reconnected_Command<TAO_ESF_Delayed_Changes<PROXY,COLLECTION,ITERATOR,ACE_SYNCH_USE>,PROXY> Reconnected_Command;
-  typedef TAO_ESF_Disconnected_Command<TAO_ESF_Delayed_Changes<PROXY,COLLECTION,ITERATOR,ACE_SYNCH_USE>,PROXY> Disconnected_Command;
-  typedef TAO_ESF_Shutdown_Command<TAO_ESF_Delayed_Changes<PROXY,COLLECTION,ITERATOR,ACE_SYNCH_USE> > Shutdown_Command;
+  using Connected_Command =
+    TAO_ESF_Connected_Command<TAO_ESF_Delayed_Changes<PROXY, COLLECTION, ITERATOR, ACE_SYNCH_USE>, PROXY>;
+  using Reconnected_Command =
+    TAO_ESF_Reconnected_Command<TAO_ESF_Delayed_Changes<PROXY, COLLECTION, ITERATOR, ACE_SYNCH_USE>, PROXY>;
+  using Disconnected_Command =
+    TAO_ESF_Disconnected_Command<TAO_ESF_Delayed_Changes<PROXY, COLLECTION, ITERATOR, ACE_SYNCH_USE>, PROXY>;
+  using Shutdown_Command =
+    TAO_ESF_Shutdown_Command<TAO_ESF_Delayed_Changes<PROXY, COLLECTION, ITERATOR, ACE_SYNCH_USE>>;
 
-  // = The TAO_ESF_Proxy methods
-  virtual void for_each (TAO_ESF_Worker<PROXY> *worker);
-  virtual void connected (PROXY *proxy);
-  virtual void reconnected (PROXY *proxy);
-  virtual void disconnected (PROXY *proxy);
-  virtual void shutdown ();
+  /// @name The TAO_ESF_Proxy methods
+  /// @{
+  void for_each (TAO_ESF_Worker<PROXY> *worker) override;
+  void connected (PROXY *proxy) override;
+  void reconnected (PROXY *proxy) override;
+  void disconnected (PROXY *proxy) override;
+  void shutdown () override;
 
+  /// @}
 private:
   COLLECTION collection_;
 
-  typedef TAO_ESF_Busy_Lock_Adapter<TAO_ESF_Delayed_Changes<PROXY,COLLECTION,ITERATOR,ACE_SYNCH_USE> > Busy_Lock;
+  using Busy_Lock =
+    TAO_ESF_Busy_Lock_Adapter<TAO_ESF_Delayed_Changes<PROXY, COLLECTION, ITERATOR, ACE_SYNCH_USE>>;
 
   Busy_Lock lock_;
 
@@ -129,7 +138,7 @@ private:
   CORBA::ULong busy_hwm_;
   CORBA::ULong max_write_delay_;
 
-  ACE_Unbounded_Queue<ACE_Command_Base*> command_queue_;
+  ACE_Unbounded_Queue<ACE_Command_Base *> command_queue_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -20,7 +20,6 @@ attribute SubInterface::sub_attr2
 Thanks to Bryan Cassell <BryanCassell@iti-team.com> for identifying
 problem and providing non-automated test code.
 
-
 To build this test, the TAO library, the TypeCodeFactory
 library, the Interface Repository (the last two found in
 TAO/orbsvcs/IFR_Service), and these test files must all be built.
@@ -56,8 +55,6 @@ then
 
 and then
  ./IFR_Inheritance_Test  -ORBInitRef InterfaceRepository=file://if_repo.ior
-
-
 
 You may use IP multicast discovery by starting the server with "-m 1"
 and use the default multicast address for the InterfaceRepository.

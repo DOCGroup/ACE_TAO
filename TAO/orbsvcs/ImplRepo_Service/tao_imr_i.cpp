@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "tao_imr_i.h"
 
 #include "tao/PortableServer/PortableServer.h"
@@ -14,7 +15,7 @@
 
 TAO_IMR_i::TAO_IMR_i ()
   : argc_ (0),
-    argv_ (0),
+    argv_ (nullptr),
     orb_ (),
     imr_ (ImplementationRepository::Administration::_nil ()),
     op_ ()
@@ -22,14 +23,12 @@ TAO_IMR_i::TAO_IMR_i ()
   // Nothing
 }
 
-TAO_IMR_i::~TAO_IMR_i ()
-{
-}
+TAO_IMR_i::~TAO_IMR_i () = default;
 
 int
 TAO_IMR_i::run ()
 {
-  if (this->op_.get () == 0)
+  if (this->op_.get () == nullptr)
     {
       ORBSVCS_ERROR ((LM_ERROR, "Unknown operation"));
       return TAO_IMR_Op::UNKNOWN;
@@ -44,7 +43,7 @@ TAO_IMR_i::init (int argc, ACE_TCHAR **argv)
   this->argc_ = argc;
   this->argv_ = argv;
 
-  const char *exception_message = "Null Message";
+  char const *exception_message = "Null Message";
 
   try
     {
@@ -53,7 +52,9 @@ TAO_IMR_i::init (int argc, ACE_TCHAR **argv)
 
       // Parse command line and verify parameters.
       if (this->parse_args () == -1)
+      {
         return -1;
+      }
 
       // Get the ImplRepo object
       CORBA::Object_var obj =
@@ -78,7 +79,7 @@ TAO_IMR_i::init (int argc, ACE_TCHAR **argv)
 
       this->op_->set_imr (this->imr_.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ORBSVCS_ERROR ((LM_ERROR, "TAO_IMR_i::init - %C\n", exception_message));
       ex._tao_print_exception ("Exception");
@@ -87,7 +88,6 @@ TAO_IMR_i::init (int argc, ACE_TCHAR **argv)
 
   return 0;
 }
-
 
 // Go through and figure out which operation we should do.
 
@@ -106,7 +106,7 @@ TAO_IMR_i::parse_args ()
 
   // Check for unrecognized operation
 
-  if (this->op_.get () == 0)
+  if (this->op_.get () == nullptr)
     {
       ORBSVCS_ERROR((LM_ERROR, "Error: Unknown operation '%s'.\n", this->argv_[1]));
       this->print_usage ();
@@ -116,7 +116,6 @@ TAO_IMR_i::parse_args ()
   // Adjust argc and argv so only the command specific args are passed
   return this->op_->parse (this->argc_ - 1, this->argv_ + 1);
 }
-
 
 // Print out information about all operations.
 
@@ -138,11 +137,10 @@ TAO_IMR_i::print_usage ()
     "  where [command-arguments] depend on the command\n"));
 }
 
-
 // Factory for operations
 
 TAO_IMR_Op *
-TAO_IMR_Op::make_op (const ACE_TCHAR *op_name)
+TAO_IMR_Op::make_op (ACE_TCHAR const *op_name)
 {
   if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("activate")) == 0)
     {
@@ -150,31 +148,52 @@ TAO_IMR_Op::make_op (const ACE_TCHAR *op_name)
       return new TAO_IMR_Op_Activate ();
     }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("start")) == 0)
-    return new TAO_IMR_Op_Activate ();
+    {
+      return new TAO_IMR_Op_Activate ();
+    }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("add")) == 0)
-    return new TAO_IMR_Op_Register (true);
+    {
+      return new TAO_IMR_Op_Register (true);
+    }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("autostart")) == 0)
-    return new TAO_IMR_Op_Autostart();
+    {
+      return new TAO_IMR_Op_Autostart();
+    }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("ior")) == 0)
-    return new TAO_IMR_Op_IOR();
+    {
+      return new TAO_IMR_Op_IOR();
+    }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("kill")) == 0)
-    return new TAO_IMR_Op_Kill ();
+    {
+      return new TAO_IMR_Op_Kill ();
+    }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("link")) == 0)
-    return new TAO_IMR_Op_Link ();
+    {
+      return new TAO_IMR_Op_Link ();
+    }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("list")) == 0)
-    return new TAO_IMR_Op_List ();
+    {
+      return new TAO_IMR_Op_List ();
+    }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("remove")) == 0)
-    return new TAO_IMR_Op_Remove ();
+    {
+      return new TAO_IMR_Op_Remove ();
+    }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("shutdown")) == 0)
-    return new TAO_IMR_Op_Shutdown ();
+    {
+      return new TAO_IMR_Op_Shutdown ();
+    }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("shutdown-repo")) == 0)
-    return new TAO_IMR_Op_ShutdownRepo ();
+    {
+      return new TAO_IMR_Op_ShutdownRepo ();
+    }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("update")) == 0)
-    return new TAO_IMR_Op_Register (false);
+    {
+      return new TAO_IMR_Op_Register (false);
+    }
 
-  return 0;
+  return nullptr;
 }
-
 
 TAO_IMR_Op::~TAO_IMR_Op ()
 {
@@ -191,20 +210,28 @@ void
 TAO_IMR_Op::display_server_information (const ImplementationRepository::ServerInformation &info)
 {
   // Figure out what the activation string is.
-  const char *act = "UNKNOWN STARTUP";
+  char const *act = "UNKNOWN STARTUP";
   if (info.startup.activation == ImplementationRepository::NORMAL)
-    act = "NORMAL";
+    {
+      act = "NORMAL";
+    }
   else if (info.startup.activation == ImplementationRepository::MANUAL)
-    act = "MANUAL";
+    {
+      act = "MANUAL";
+    }
   else if (info.startup.activation == ImplementationRepository::PER_CLIENT)
-    act = "PER_CLIENT";
+    {
+      act = "PER_CLIENT";
+    }
   else if (info.startup.activation == ImplementationRepository::AUTO_START)
-    act = "AUTO_START";
+    {
+      act = "AUTO_START";
+    }
 
   // Print out information
   ORBSVCS_DEBUG ((LM_DEBUG, "Server <%C>\n", info.server.in ()));
 
-  const char * locked_out = "";
+  char const *locked_out = "";
 
   int limit = info.startup.start_limit;
   if (info.startup.start_limit < 0)
@@ -216,7 +243,7 @@ TAO_IMR_Op::display_server_information (const ImplementationRepository::ServerIn
   ORBSVCS_DEBUG ((LM_DEBUG, "  Activator: %C\n", info.startup.activator.in ()));
 
   ORBSVCS_DEBUG ((LM_DEBUG, "  Command Line: "));
-  if (ACE_OS::strlen(info.startup.command_line.in ()) <= ACE_MAXLOGMSGLEN)
+  if (std::strlen(info.startup.command_line.in ()) <= ACE_MAXLOGMSGLEN)
     {
        ORBSVCS_DEBUG ((LM_DEBUG, "%C", info.startup.command_line.in ()));
     }
@@ -226,7 +253,7 @@ TAO_IMR_Op::display_server_information (const ImplementationRepository::ServerIn
        while (*cl)
          {
             char tmp = 0;
-            size_t len = ACE_OS::strlen(cl);
+            size_t len = std::strlen(cl);
             if (len > ACE_MAXLOGMSGLEN)
               {
                  len = ACE_MAXLOGMSGLEN;
@@ -244,18 +271,24 @@ TAO_IMR_Op::display_server_information (const ImplementationRepository::ServerIn
   ORBSVCS_DEBUG ((LM_DEBUG, "  Number of retries: %d\n%C", limit - 1, locked_out));
 
 
-  for (CORBA::ULong i = 0; i < info.startup.environment.length (); ++i)
-    ORBSVCS_DEBUG ((LM_DEBUG, "Environment Variable: %C=%C\n",
-    info.startup.environment[i].name.in (),
-    info.startup.environment[i].value.in ()));
+  for (CORBA::ULong i {}; i < info.startup.environment.length (); ++i)
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG, "Environment Variable: %C=%C\n",
+      info.startup.environment[i].name.in (),
+      info.startup.environment[i].value.in ()));
+    }
 
   if (info.startup.activation == ImplementationRepository::PER_CLIENT)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "  No running info available for PER_CLIENT mode\n"));
-  else if (ACE_OS::strlen (info.partial_ior.in ()) > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "  Running at endpoint: %C\n",
-                info.partial_ior.in ()));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "  No running info available for PER_CLIENT mode\n"));
+    }
+  else if (std::strlen (info.partial_ior.in ()) > 0)
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "  Running at endpoint: %C\n",
+                  info.partial_ior.in ()));
+    }
   else   // I am assuming that a blank partial_ior means currently not running.
     ORBSVCS_DEBUG ((LM_DEBUG,
                 "  Not currently running\n"));
@@ -531,7 +564,9 @@ TAO_IMR_Op_Link::parse (int argc, ACE_TCHAR **argv)
                 *c2 = 0;
               this->peers_[last++] = CORBA::string_dup (arg);
               if (c2 != 0)
+              {
                 arg = c2+1;
+              }
             }
           break;
         }
@@ -708,11 +743,6 @@ TAO_IMR_Op_Shutdown::parse (int argc, ACE_TCHAR **argv)
   return 0;
 }
 
-TAO_IMR_Op_ShutdownRepo::TAO_IMR_Op_ShutdownRepo()
-: activators_(false)
-{
-}
-
 void
 TAO_IMR_Op_ShutdownRepo::print_usage ()
 {
@@ -829,18 +859,28 @@ TAO_IMR_Op_Register::parse (int argc, ACE_TCHAR **argv)
       case 'a':  // Activation Mode
         this->set_activation_ = true;
         if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT("NORMAL")) == 0)
-          this->activation_ = ImplementationRepository::NORMAL;
+          {
+            this->activation_ = ImplementationRepository::NORMAL;
+          }
         else if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT("MANUAL")) == 0)
-          this->activation_ = ImplementationRepository::MANUAL;
+          {
+            this->activation_ = ImplementationRepository::MANUAL;
+          }
         else if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT("PER_CLIENT")) == 0)
-          this->activation_ = ImplementationRepository::PER_CLIENT;
+          {
+            this->activation_ = ImplementationRepository::PER_CLIENT;
+          }
         else if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT("AUTO_START")) == 0)
-          this->activation_ = ImplementationRepository::AUTO_START;
+          {
+            this->activation_ = ImplementationRepository::AUTO_START;
+          }
         else
-          ORBSVCS_ERROR_RETURN ((LM_ERROR,
-          "Unknown Activation Mode <%s>.\n",
-          get_opts.opt_arg ()),
-          -1);
+          {
+            ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                                   "Unknown Activation Mode <%s>.\n",
+                                   get_opts.opt_arg ()),
+                                  -1);
+          }
         break;
       case 'r':
       case 'R':   // startup/ping Retry Count
@@ -848,7 +888,9 @@ TAO_IMR_Op_Register::parse (int argc, ACE_TCHAR **argv)
           this->set_retry_count_ = true;
           int rc = ACE_OS::atoi(get_opts.optarg);
           if (rc > 0)
+          {
             this->retry_count_ = rc;
+          }
         }
         break;
       case 'l': /// hostname of the activator
@@ -869,11 +911,6 @@ TAO_IMR_Op_Register::parse (int argc, ACE_TCHAR **argv)
     }
   return 0;
 }
-
-
-// ============================================================================
-// = Run methods
-
 
 int
 TAO_IMR_Op_Activate::run ()
@@ -914,7 +951,7 @@ TAO_IMR_Op_Activate::run ()
     {
       throw;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       if (!this->quiet_)
         {
@@ -944,20 +981,20 @@ TAO_IMR_Op_Autostart::run ()
       ACE_ASSERT(CORBA::is_nil (server_iter.in ()));
 
       CORBA::ULong len = server_list->length ();
-      for (CORBA::ULong i = 0; i < len; ++i)
+      for (CORBA::ULong i {}; i < len; ++i)
         {
           try
             {
               this->imr_->activate_server (server_list[i].server.in ());
             }
-          catch (const CORBA::Exception& ex)
+          catch (CORBA::Exception const& ex)
             {
               ex._tao_print_exception (server_list[i].server.in ());
               // Ignore exception
             }
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("autostart");
       return TAO_IMR_Op::UNKNOWN;
@@ -991,7 +1028,7 @@ TAO_IMR_Op_IOR::run ()
 
       // Search for "corbaloc:" alone, without the protocol.  This code
       // should be protocol neutral.
-      const char corbaloc[] = "corbaloc:";
+      char const corbaloc[] = "corbaloc:";
       char *pos = ACE_OS::strstr (imr_str.inout (), corbaloc);
 
       if (pos == 0)
@@ -1016,8 +1053,8 @@ TAO_IMR_Op_IOR::run ()
       ACE_CString ior (imr_str.in ());
 
       // Add the key
-      const char jacorb[] = "JACORB:";
-      const char *posjacorb = ACE_OS::strstr (server_name_.c_str (), jacorb);
+      char const jacorb[] = "JACORB:";
+      char const *posjacorb = ACE_OS::strstr (server_name_.c_str (), jacorb);
       if (posjacorb)
       {
         ior += posjacorb + sizeof(jacorb) - 1;
@@ -1045,7 +1082,7 @@ TAO_IMR_Op_IOR::run ()
         ACE_OS::fclose (file);
       }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("IOR");
       return TAO_IMR_Op::UNKNOWN;
@@ -1094,7 +1131,7 @@ TAO_IMR_Op_Kill::run ()
         }
       return TAO_IMR_Op::CANNOT_COMPLETE;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Kill");
       return TAO_IMR_Op::UNKNOWN;
@@ -1137,7 +1174,7 @@ TAO_IMR_Op_Link::run ()
                       ex.reason.in ()));
       return TAO_IMR_Op::CANNOT_COMPLETE;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Kill");
       return TAO_IMR_Op::UNKNOWN;
@@ -1145,7 +1182,6 @@ TAO_IMR_Op_Link::run ()
 
   return TAO_IMR_Op::NORMAL;
 }
-
 
 int
 TAO_IMR_Op_List::run ()
@@ -1172,8 +1208,10 @@ TAO_IMR_Op_List::run ()
             return TAO_IMR_Op::NORMAL;
           }
 
-          for (CORBA::ULong i = 0; i < server_list->length (); i++)
-            this->display_server_information (server_list[i]);
+          for (CORBA::ULong i {}; i < server_list->length (); i++)
+            {
+              this->display_server_information (server_list[i]);
+            }
 
           if (!CORBA::is_nil (server_iter.in ()))
             {
@@ -1181,8 +1219,10 @@ TAO_IMR_Op_List::run ()
               for (bool done = false; !done; )
                 {
                   done = server_iter->next_n (this->how_many_, server_list.out());
-                  for (CORBA::ULong i = 0; i < server_list->length (); i++)
+                  for (CORBA::ULong i {}; i < server_list->length (); i++)
+                  {
                     this->display_server_information (server_list[i]);
+                  }
                 }
               server_iter->destroy ();
             }
@@ -1192,7 +1232,7 @@ TAO_IMR_Op_List::run ()
           ImplementationRepository::ServerInformation_var si;
 
           this->imr_->find (this->server_name_.c_str (), si);
-          if (ACE_OS::strlen (si->server.in()) > 0)
+          if (std::strlen (si->server.in ()) > 0)
             {
               this->verbose_server_information_ = 1;
               this->display_server_information (si.in ());
@@ -1210,7 +1250,7 @@ TAO_IMR_Op_List::run ()
                       this->server_name_.c_str ()));
       return TAO_IMR_Op::NOT_FOUND;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("List");
       return TAO_IMR_Op::UNKNOWN;
@@ -1253,7 +1293,7 @@ TAO_IMR_Op_Remove::run ()
                       this->server_name_.c_str (), cc.reason.in() ));
       return TAO_IMR_Op::CANNOT_COMPLETE;
     }
-  catch (const CORBA::NO_PERMISSION& np)
+  catch (CORBA::NO_PERMISSION const& np)
     {
       if ((np.minor () & 0x7FU) == 0xFU) //TAO_EBUSY_MINOR_CODE)
         {
@@ -1264,7 +1304,7 @@ TAO_IMR_Op_Remove::run ()
       ORBSVCS_ERROR ((LM_ERROR, "No Permission: ImplRepo is in Locked mode\n"));
       return TAO_IMR_Op::NO_PERMISSION;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Removing Server");
       return TAO_IMR_Op::UNKNOWN;
@@ -1299,7 +1339,7 @@ TAO_IMR_Op_Shutdown::run ()
         }
       return TAO_IMR_Op::NOT_FOUND;
     }
-  catch (const CORBA::TIMEOUT&)
+  catch (CORBA::TIMEOUT const&)
     {
       if (!this->quiet_)
         {
@@ -1308,7 +1348,7 @@ TAO_IMR_Op_Shutdown::run ()
                           this->server_name_.c_str ()));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Shutting Down Server");
       return TAO_IMR_Op::UNKNOWN;
@@ -1329,11 +1369,11 @@ TAO_IMR_Op_ShutdownRepo::run ()
 
       ORBSVCS_DEBUG ((LM_DEBUG, "ImR shutdown initiated.\n"));
     }
-  catch (const CORBA::TIMEOUT&)
+  catch (CORBA::TIMEOUT const&)
     {
       ORBSVCS_DEBUG ((LM_DEBUG, "Timeout waiting for ImR shutdown.\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Shutting Down ImR");
       return TAO_IMR_Op::UNKNOWN;
@@ -1349,7 +1389,7 @@ TAO_IMR_Op_Register::run ()
 
   ImplementationRepository::ServerInformation_var server_information;
   ImplementationRepository::StartupOptions  local;
-  ImplementationRepository::StartupOptions* options = 0;
+  ImplementationRepository::StartupOptions* options {};
 
   try
     {
@@ -1387,27 +1427,39 @@ TAO_IMR_Op_Register::run ()
         }
 
       if (this->set_command_line_)
+      {
         options->command_line = CORBA::string_dup (this->command_line_.c_str ());
+      }
 
       if (this->set_environment_vars_)
+      {
         options->environment = this->environment_vars_;
+      }
 
       if (this->set_working_dir_)
+      {
         options->working_directory = CORBA::string_dup (this->working_dir_.c_str ());
+      }
 
       if (this->set_activation_ || is_add_)
+      {
         options->activation = this->activation_;
+      }
 
       if (this->set_retry_count_ || is_add_)
+      {
         options->start_limit = this->retry_count_ + 1;
+      }
 
       if (this->set_activator_)
-        options->activator = CORBA::string_dup(this->activator_.c_str ());
+        {
+          options->activator = CORBA::string_dup(this->activator_.c_str ());
+        }
       // If the command line is set, we must have an activator
       else if (this->set_command_line_ &&
               (options->activator.in () == 0 || *options->activator.in () == 0))
         {
-          char host_name[MAXHOSTNAMELEN + 1];
+          char host_name[MAXHOSTNAMELEN + 1] {};
           ACE_OS::hostname (host_name, MAXHOSTNAMELEN);
           options->activator = CORBA::string_dup (host_name);
           if (!this->quiet_)
@@ -1428,12 +1480,12 @@ TAO_IMR_Op_Register::run ()
                          this->server_name_.c_str ()));
         }
     }
-  catch (const CORBA::NO_PERMISSION&)
+  catch (CORBA::NO_PERMISSION const&)
     {
       ORBSVCS_ERROR ((LM_ERROR, "(%P|%t) ImR: No Permission: ImplRepo is in Locked mode\n"));
       return TAO_IMR_Op::NO_PERMISSION;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Updating server");
       return TAO_IMR_Op::UNKNOWN;
@@ -1442,13 +1494,10 @@ TAO_IMR_Op_Register::run ()
   return TAO_IMR_Op::NORMAL;
 }
 
-// ============================================================================
-// = Display Server Information methods
-
 void
 TAO_IMR_Op_List::display_server_information (const ImplementationRepository::ServerInformation &info)
 {
-  const char *maybe = "";
+  char const *maybe = "";
   if (this->list_only_active_servers_)
     {
       switch (info.activeStatus)
@@ -1464,12 +1513,18 @@ TAO_IMR_Op_List::display_server_information (const ImplementationRepository::Ser
     }
 
   if (this->verbose_server_information_)
-    TAO_IMR_Op::display_server_information (info);
+    {
+      TAO_IMR_Op::display_server_information (info);
+    }
   else
     {
       if (this->terse_)
-        ORBSVCS_DEBUG ((LM_DEBUG, "%C\n", info.server.in ()));
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG, "%C\n", info.server.in ()));
+        }
       else
+      {
         ORBSVCS_DEBUG ((LM_DEBUG, "<%C> %C\n", info.server.in (), maybe));
+      }
     }
 }

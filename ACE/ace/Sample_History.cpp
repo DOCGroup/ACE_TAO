@@ -36,7 +36,7 @@ ACE_Sample_History::~ACE_Sample_History ()
 
 void
 ACE_Sample_History::dump_samples (
-    const ACE_TCHAR *msg,
+    ACE_TCHAR const *msg,
     ACE_Sample_History::scale_factor_type scale_factor) const
 {
 #ifndef ACE_NLOGGING

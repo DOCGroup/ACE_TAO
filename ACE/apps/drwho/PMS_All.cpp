@@ -4,6 +4,7 @@
 #include "ace/ACE.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_pwd.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_stdio.h"
@@ -19,8 +20,10 @@ int
 PMS_All::encode (char *packet, int &packet_length)
 {
   if (Options::get_opt (Options::DEBUGGING) != 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "in PMS_All::encode"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "in PMS_All::encode"));
+    }
 
   Protocol_Record *prp;
   char *buf_ptr = packet;
@@ -28,7 +31,7 @@ PMS_All::encode (char *packet, int &packet_length)
   ACE_OS::sprintf (buf_ptr,
                    "Users   %d",
                    this->get_total_users ());
-  buf_ptr += ACE_OS::strlen (buf_ptr) + 1;
+  buf_ptr += std::strlen (buf_ptr) + 1;
 
   // We only send back info on friends that we actually see logged in.
 
@@ -65,9 +68,11 @@ int
 PMS_All::decode (char *, int &packet_length)
 {
   if (Options::get_opt (Options::DEBUGGING) != 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "in PMS_All::decode, packet_length = %d\n",
-                packet_length));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "in PMS_All::decode, packet_length = %d\n",
+                  packet_length));
+    }
 
   ACE_NEW_RETURN (this->ss,
                   HT_Server,
@@ -84,17 +89,14 @@ PMS_All::insert_protocol_info (Protocol_Record &protocol_record)
 {
   Protocol_Record *prp = PM_Server::insert_protocol_info (protocol_record);
   passwd *pwent = ACE_OS::getpwnam (prp->get_login ());
-  char *cp = (char *) ACE_OS::strchr (prp->set_real
-                                      (pwent == 0
-                                       ? prp->get_login () :
-                                       ACE::strnew (pwent->pw_gecos)),
-                                      ',');
-  if (cp != 0)
+  char *cp = const_cast<char *> (std::strchr (prp->set_real (pwent == nullptr
+                                                             ? prp->get_login () :
+                                                             ACE::strnew (pwent->pw_gecos)),
+                                              ','));
+  if (cp != nullptr)
+  {
     *cp = '\0';
+  }
 
   return prp;
-}
-
-PMS_All::PMS_All ()
-{
 }

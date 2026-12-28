@@ -1,4 +1,5 @@
 #include "Test_i.h"
+#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_stdlib.h"
@@ -14,7 +15,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:s:p:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -40,22 +41,21 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Server panic: nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Server panic: nil RootPOA\n"),
+                            1);
+        }
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
         return 1;
@@ -63,34 +63,35 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Sleeper_i *test_impl;
       ACE_NEW_RETURN (test_impl, Sleeper_i (orb.in ()), 1);
       PortableServer::ServantBase_var owner_transfer(test_impl);
-      PortableServer::ObjectId_var id = root_poa->activate_object (test_impl);
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
-      Test::Sleeper_var sleeper = Test::Sleeper::_narrow (object.in ());
-      CORBA::String_var ior = orb->object_to_string (sleeper.in ());
+      PortableServer::ObjectId_var const id = root_poa->activate_object (test_impl);
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
+      Test::Sleeper_var const sleeper = Test::Sleeper::_narrow (object.in ());
+      CORBA::String_var const ior = orb->object_to_string (sleeper.in ());
 
       ACE_DEBUG ((LM_DEBUG,"Server calling poa_manager::activate()\n"));
       poa_manager->activate ();
 
       // Output the IOR to the <ior_output_file>
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file %s for writing IOR: %C",
-                           ior_output_file,
-                           ior.in ()),
-                              1);
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        if (!output_file)
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot open output file %s for writing IOR: %C",
+                             ior_output_file,
+                             ior.in ()),
+                                1);
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       TAO_ORB_Core_TSS_Resources &tss =
         *orb->orb_core ()->get_tss_resources ();
 
       // The API calls it a lane but DTP Thread Pools
       // are always a single lane.
-      TAO_DTP_Thread_Pool *pool =
-        static_cast <TAO_DTP_Thread_Pool *> (tss.lane_);
+      TAO_DTP_Thread_Pool * const pool = static_cast<TAO_DTP_Thread_Pool *> (tss.lane_);
 
-      if (pool == 0)
+      if (pool == nullptr)
         {
           ACE_DEBUG ((LM_DEBUG,"Server calling orb->run()\n"));
           orb->run ();
@@ -99,13 +100,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_OS::sleep (1);
           ACE_DEBUG ((LM_DEBUG,"Server calling pool->wait()\n"));
-          pool->wait();
+          pool->wait ();
         }
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Server - event loop finished\n"));
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Server Exception caught:");
       return 1;

@@ -1,21 +1,22 @@
 #include "distributer.h"
 #include "ace/Get_Opt.h"
 #include "orbsvcs/AV/Protocol_Factory.h"
+#include <memory>
 
-typedef ACE_Unmanaged_Singleton<Distributer, ACE_Null_Mutex> DISTRIBUTER;
+using DISTRIBUTER = ACE_Unmanaged_Singleton<Distributer, ACE_Null_Mutex>;
 
 int
-Distributer_Sender_StreamEndPoint::get_callback (const char *,
+Distributer_Sender_StreamEndPoint::get_callback (char const *,
                                                  TAO_AV_Callback *&callback)
 {
   // Create and return the sender application callback to AVStreams
   // for further upcalls.
-  callback = &this->callback_;
+  callback = std::addressof (this->callback_);
   return 0;
 }
 
 int
-Distributer_Sender_StreamEndPoint::set_protocol_object (const char *flowname,
+Distributer_Sender_StreamEndPoint::set_protocol_object (char const *flowname,
                                                         TAO_AV_Protocol_Object *object)
 {
   Connection_Manager &connection_manager =
@@ -32,12 +33,12 @@ Distributer_Sender_StreamEndPoint::set_protocol_object (const char *flowname,
 }
 
 int
-Distributer_Receiver_StreamEndPoint::get_callback (const char *,
+Distributer_Receiver_StreamEndPoint::get_callback (char const *,
                                                    TAO_AV_Callback *&callback)
 {
   // Create and return the receiver application callback to AVStreams
   // for further upcalls.
-  callback = &this->callback_;
+  callback = std::addressof (this->callback_);
   return 0;
 }
 
@@ -49,7 +50,7 @@ Distributer_Receiver_Callback::Distributer_Receiver_Callback ()
 int
 Distributer_Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                                               TAO_AV_frame_info *,
-                                              const ACE_Addr &)
+                                              ACE_Addr const &)
 {
   // Upcall from the AVStreams when there is data to be received from
   // the sender.
@@ -69,10 +70,12 @@ Distributer_Receiver_Callback::receive_frame (ACE_Message_Block *frame,
         (*iterator).int_id_->send_frame (frame);
 
       if (result < 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "send failed:%p",
-                           "Sender::pace_data send\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "send failed:%p",
+                             "Sender::pace_data send\n"),
+                            -1);
+        }
     }
 
   return 0;
@@ -85,7 +88,7 @@ Distributer_Receiver_Callback::handle_destroy ()
               "Distributer_Callback::end_stream\n"));
 
   // We can close down now.
-  DISTRIBUTER::instance ()->done (1);
+  DISTRIBUTER::instance ()->done (true);
 
   return 0;
 }
@@ -114,8 +117,8 @@ Distributer::parse_args (int argc, ACE_TCHAR *argv[])
   // Parse command line arguments
   ACE_Get_Opt opts (argc, argv, ACE_TEXT("s:r:a:"));
 
-  int c;
-  while ((c= opts ()) != -1)
+  int c {};
+  while ((c = opts ()) != -1)
     {
       switch (c)
         {
@@ -136,7 +139,6 @@ Distributer::parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 int
 Distributer::init (int argc, ACE_TCHAR *argv[])
 {
@@ -144,31 +146,39 @@ Distributer::init (int argc, ACE_TCHAR *argv[])
   int result =
     this->connection_manager_.init (TAO_AV_CORE::instance ()->orb ());
   if (result != 0)
+  {
     return result;
+  }
 
   // Initialize the endpoint strategy with the orb and poa.
   result =
     this->sender_endpoint_strategy_.init (TAO_AV_CORE::instance ()->orb (),
                                           TAO_AV_CORE::instance ()->poa ());
   if (result != 0)
+  {
     return result;
+  }
 
   result =
     this->receiver_endpoint_strategy_.init (TAO_AV_CORE::instance ()->orb (),
                                             TAO_AV_CORE::instance ()->poa ());
   if (result != 0)
+  {
     return result;
+  }
 
   // Parse the command line arguments
   result =
     this->parse_args (argc, argv);
   if (result != 0)
+  {
     return result;
+  }
 
   this->connection_manager_.load_ep_addr (ACE_TEXT_ALWAYS_CHAR (this->addr_file_.c_str ()));
 
   ACE_NEW_RETURN (this->distributer_sender_mmdevice_,
-                  TAO_MMDevice (&this->sender_endpoint_strategy_),
+                  TAO_MMDevice (std::addressof (this->sender_endpoint_strategy_)),
                   -1);
 
   // Servant Reference Counting to manage lifetime
@@ -179,7 +189,7 @@ Distributer::init (int argc, ACE_TCHAR *argv[])
     this->distributer_sender_mmdevice_->_this ();
 
   ACE_NEW_RETURN (this->distributer_receiver_mmdevice_,
-                  TAO_MMDevice (&this->receiver_endpoint_strategy_),
+                  TAO_MMDevice (std::addressof (this->receiver_endpoint_strategy_)),
                   -1);
 
 
@@ -246,7 +256,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         DISTRIBUTER::instance ()->init (argc, argv);
 
       if (result != 0)
+      {
         return result;
+      }
 
       while (!DISTRIBUTER::instance ()->done ())
         {
@@ -256,7 +268,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Hack for now....
       ACE_OS::sleep (1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("main");
       return -1;
@@ -268,5 +280,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 }
 
 #if defined (ACE_HAS_EXPLICIT_STATIC_TEMPLATE_MEMBER_INSTANTIATION)
-template ACE_Unmanaged_Singleton<Distributer, ACE_Null_Mutex> *ACE_Unmanaged_Singleton<Distributer, ACE_Null_Mutex>::singleton_;
+template ACE_Unmanaged_Singleton<Distributer, ACE_Null_Mutex> *
+  ACE_Unmanaged_Singleton<Distributer, ACE_Null_Mutex>::singleton_;
 #endif /* ACE_HAS_EXPLICIT_STATIC_TEMPLATE_MEMBER_INSTANTIATION */

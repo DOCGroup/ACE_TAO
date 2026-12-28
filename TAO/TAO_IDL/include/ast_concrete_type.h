@@ -72,15 +72,18 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 class TAO_IDL_FE_Export AST_ConcreteType : public virtual AST_Type
 {
 public:
+  AST_ConcreteType () = delete;
+  AST_ConcreteType (AST_ConcreteType const &) = delete;
+  AST_ConcreteType (AST_ConcreteType &&) = delete;
+  AST_ConcreteType &operator= (AST_ConcreteType const &) = delete;
+  AST_ConcreteType &operator= (AST_ConcreteType &&) = delete;
   AST_ConcreteType (AST_Decl::NodeType nt,
                     UTL_ScopedName *n);
+  ~AST_ConcreteType () override;
 
-  virtual ~AST_ConcreteType ();
+  void destroy () override;
 
-  // Cleanup.
-  virtual void destroy ();
-
-  virtual bool annotatable () const { return true; }
+  bool annotatable () const override { return true; }
 };
 
 #endif           // _AST_CONCRETE_TYPE_AST_CONCRETE_TYPE_HH

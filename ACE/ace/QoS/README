@@ -7,7 +7,7 @@ BUILD REQUIREMENTS
 ==================
 WIN2K :
 
-AQoSA makes use of the GQOS API under Windows 2000.  The minimum
+AQoSA makes use of the GQOS API under Windows 2000. The minimum
 requirements are:
 
 1. June98 Platform SDK or later.
@@ -49,4 +49,3 @@ TEST
 ====
 
 The test for AQoSA is located in $ACE_ROOT/examples/QOS
-

@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "ace/Get_Opt.h"
 
@@ -17,19 +15,15 @@
 #include "ace/OS_NS_unistd.h"
 #include <memory>
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 static const unsigned int supplier_max = 32;
 static TAO_Notify_Tests_StructuredPushSupplier* suppliers[supplier_max] = {0};
 static unsigned int supplier_count = 1;
 static int event_count = 1;
-static const ACE_TCHAR *ior_output_file = ACE_TEXT ("supplier.ior");
+static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 class sig_i : public POA_sig
 {
 public:
@@ -38,18 +32,22 @@ public:
     , started_(false)
   {
   }
+  sig_i (sig_i const&) = delete;
+  sig_i (sig_i&&) = delete;
+  sig_i& operator= (sig_i const&) = delete;
+  sig_i& operator= (sig_i&&) = delete;
 
-  void go ()
+  void go () override
   {
     started_ = true;
   }
 
-  void done ()
+  void done () override
   {
     started_ = false;
   }
 
-  void wait_for_startup()
+  void wait_for_startup ()
   {
     while (! started_) {
       ACE_Time_Value tv(0, 100 * 1000); // 100ms
@@ -57,7 +55,7 @@ public:
     }
   }
 
-  void wait_for_completion()
+  void wait_for_completion ()
   {
     while (started_) {
       ACE_Time_Value tv(0, 100 * 1000); // 100ms
@@ -67,13 +65,13 @@ public:
 
 private:
   CORBA::ORB_ptr orb_;
-  bool started_;
+  bool started_ {};
 };
 
 class Consumer_Client : public Notify_Test_Client
 {
 public:
-  virtual int parse_args (int argc, ACE_TCHAR *argv[]);
+  int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
 
@@ -81,7 +79,7 @@ int
 Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:e:fc:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -115,7 +113,6 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 static CosNotifyChannelAdmin::SupplierAdmin_ptr
 create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 {
@@ -123,7 +120,6 @@ create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
   CosNotifyChannelAdmin::SupplierAdmin_var admin =
     ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP,
     adminid);
-
 
   return CosNotifyChannelAdmin::SupplierAdmin::_duplicate (admin.in ());
 }
@@ -133,7 +129,7 @@ static void
 SendEvent (int id)
 {
   ACE_UNUSED_ARG(id);
-  CosNotification::StructuredEvent event;
+  CosNotification::StructuredEvent event {};
 
   event.header.fixed_header.event_type.domain_name = CORBA::string_dup ("a");
   event.header.fixed_header.event_type.type_name = CORBA::string_dup ("b");
@@ -141,12 +137,12 @@ SendEvent (int id)
 
   try
   {
-    for (unsigned int i = 0; i < supplier_count; i++)
+    for (unsigned int i = 0; i < supplier_count; ++i)
     {
       suppliers[i]->send_event (event);
     }
   }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
   {
     e._tao_print_exception ("Error: ");
   }
@@ -156,7 +152,7 @@ static void
 create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
                   Notify_Test_Client* client)
 {
-  for (unsigned int i = 0; i < supplier_count; i++)
+  for (unsigned int i = 0; i < supplier_count; ++i)
   {
     ACE_NEW_THROW_EX (suppliers[i],
       TAO_Notify_Tests_StructuredPushSupplier (),
@@ -177,9 +173,7 @@ disconnect_suppliers ()
   }
 }
 
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
@@ -192,7 +186,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_ASSERT(status == 0);
 
     CosNotifyChannelAdmin::EventChannel_var ec =
-      client.create_event_channel ("MyEventChannel", 0);
+      client.create_event_channel ("MyEventChannel", false);
 
     CORBA::ORB_ptr orb = client.orb ();
 
@@ -204,44 +198,44 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     if (ior_output_file != 0)
     {
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+        ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+      if (!output_file)
         ACE_ERROR_RETURN ((LM_ERROR,
         "Cannot open output file %s for "
         "writing IOR: %C",
         ior_output_file,
         ior.in ()),
         1);
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
     }
 
     CosNotifyChannelAdmin::SupplierAdmin_var admin =
       create_supplieradmin (ec.in ());
-    ACE_ASSERT(!CORBA::is_nil (admin.in ()));
+    ACE_ASSERT (!CORBA::is_nil (admin.in ()));
     create_suppliers (admin.in (), &client);
 
-    sig_impl->wait_for_startup();
+    sig_impl->wait_for_startup ();
 
     ACE_DEBUG((LM_DEBUG, "%i supplier(s) sending %d events...\n", supplier_count, event_count));
     for (int i = 0; i < event_count; ++i)
     {
-      ACE_DEBUG((LM_DEBUG, "+"));
+      ACE_DEBUG ((LM_DEBUG, "+"));
       SendEvent (i);
     }
     ACE_DEBUG((LM_DEBUG, "\nEach Supplier sent %d events.\n", event_count));
 
-    sig_impl->wait_for_completion();
+    sig_impl->wait_for_completion ();
 
     ACE_OS::unlink (ior_output_file);
 
     disconnect_suppliers();
 
-    ec->destroy();
+    ec->destroy ();
 
     return 0;
   }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
   {
     e._tao_print_exception ("Error: ");
   }

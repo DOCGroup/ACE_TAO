@@ -28,9 +28,9 @@ namespace ACE
       }
 
     template <ACE_SYNCH_DECL>
-    Session_T<ACE_SYNCH_USE>::Session_T (const ACE_Time_Value& timeout,
+    Session_T<ACE_SYNCH_USE>::Session_T (ACE_Time_Value const& timeout,
                                          bool keep_alive,
-                                         const ACE_Time_Value* alive_timeout)
+                                         ACE_Time_Value const* alive_timeout)
       : SessionBase (URL::HTTP_PORT, timeout, keep_alive, alive_timeout),
         connection_ (0),
         sock_stream_ (0)
@@ -53,15 +53,15 @@ namespace ACE
       }
 
     template <ACE_SYNCH_DECL>
-    bool Session_T<ACE_SYNCH_USE>::connect_i (const ACE_Synch_Options& sync_opt)
+    bool Session_T<ACE_SYNCH_USE>::connect_i (ACE_Synch_Options const& sync_opt)
       {
         INET_TRACE ("ACE_HTTP_Session::connect_i");
 
-        typedef ACE_Connector<connection_type, ACE_SOCK_CONNECTOR> connector_type;
+        using connector_type = ACE_Connector<connection_type, ACE_SOCK_CONNECTOR>;
 
         connector_type connector;
 
-        connection_type* new_connection = 0;
+        connection_type* new_connection {};
         ACE_NEW_RETURN (new_connection,
                         connection_type(sync_opt),
                         false);
@@ -110,7 +110,9 @@ namespace ACE
         INET_TRACE ("ACE_HTTP_Session::attach_connection");
 
         if (!connection->is_connected ())
-          return false;
+          {
+            return false;
+          }
 
         this->close ();
 
@@ -153,7 +155,7 @@ namespace ACE
             // this should be the last referece and removing it
             // causes the connection to be destroyed
             this->connection_->remove_reference ();
-            this->connection_ = 0;
+            this->connection_ = nullptr;
           }
       }
 
@@ -170,7 +172,6 @@ namespace ACE
       {
         return *this->sock_stream_;
       }
-
   }
 }
 

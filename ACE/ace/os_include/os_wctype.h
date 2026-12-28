@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_wctype.h
- *
- *  wide-character classification and mapping utilities
- *
+ *  @file os_wctype.h
+ *  @brief wide-character classification and mapping utilities
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_WCTYPE_H
 #define ACE_OS_INCLUDE_OS_WCTYPE_H

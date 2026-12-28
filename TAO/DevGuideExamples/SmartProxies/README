@@ -1,5 +1,3 @@
-
-
 DevGuideExamples/SmartProxies/README
 
 The example in this directory extends the Messenger example in
@@ -19,7 +17,6 @@ To start the logger server:
 To start the messenger server:
 -----------------------------
 ./MessengerServer
-
 
 To start the messenger client:
 -----------------------------

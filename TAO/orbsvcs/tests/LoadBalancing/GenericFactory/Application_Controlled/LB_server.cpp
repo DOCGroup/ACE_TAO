@@ -1,13 +1,12 @@
 #include "LB_server.h"
+#include <memory>
 #include "Basic.h"
 
 #include "TestC.h"
 #include "ace/OS_NS_stdio.h"
 
 LB_server::LB_server (int argc, ACE_TCHAR **argv)
-  : argc_ (argc)
-  , argv_ (argv)
-  , ior_output_file_(ACE_TEXT("obj.ior"))
+  : argc_ (argc), argv_ (argv), ior_output_file_ (ACE_TEXT ("obj.ior"))
 {
 }
 
@@ -22,7 +21,7 @@ LB_server::destroy ()
 
       this->orb_->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Exception caught while destroying LB_server\n");
@@ -50,20 +49,20 @@ LB_server::load_manager ()
 }
 
 int
-LB_server::write_ior_to_file (const char *ior)
+LB_server::write_ior_to_file (char const *ior)
 {
-  FILE *output_file =
-    ACE_OS::fopen (this->ior_output_file_, "w");
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+      ACE_OS::fopen (this->ior_output_file_, "w"), &ACE_OS::fclose);
 
-  if (output_file == 0)
-    {
-      ACE_ERROR ((LM_ERROR,
-                  "Cannot open output file for writing IOR:"));
-      return -1;
-    }
+    if (!output_file)
+      {
+        ACE_ERROR ((LM_ERROR, "Cannot open output file for writing IOR:"));
+        return -1;
+      }
 
-  ACE_OS::fprintf (output_file, "%s", ior);
-  ACE_OS::fclose (output_file);
+    ACE_OS::fprintf (output_file.get (), "%s", ior);
+  }
   return 0;
 }
 
@@ -71,7 +70,7 @@ int
 LB_server::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -97,36 +96,36 @@ LB_server::start_orb_and_poa ()
 {
   try
     {
-      // Initialise the ORB.
       this->orb_ = CORBA::ORB_init (this->argc_, this->argv_);
 
       CORBA::Object_var poa_object =
-        this->orb_->resolve_initial_references("RootPOA");
+        this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
 
       PortableServer::POAManager_var poa_manager =
         this->root_poa_->the_POAManager ();
-
       poa_manager->activate ();
 
       CORBA::Object_var obj =
         this->orb_->resolve_initial_references ("LoadManager");
-
-      this->lm_ =
-        CosLoadBalancing::LoadManager::_narrow (obj.in ());
+      this->lm_ = CosLoadBalancing::LoadManager::_narrow (obj.in ());
 
       if (CORBA::is_nil (this->lm_.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to get Load Manager Reference\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to get Load Manager Reference\n"),
+                            1);
+        }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception raised initialising ORB or POA");
       return -1;
@@ -140,7 +139,7 @@ LB_server::create_object_group ()
 {
   try
     {
-      const char *repository_id = "IDL:Test/Basic:1.0";
+      char const * const repository_id = "IDL:Test/Basic:1.0";
 
       if (this->parse_args (argc_, argv_) != 0)
                     return -1;
@@ -154,8 +153,7 @@ LB_server::create_object_group ()
       property.nam[0].id =
         CORBA::string_dup ("org.omg.PortableGroup.MembershipStyle");
 
-      PortableGroup::MembershipStyleValue msv =
-        PortableGroup::MEMB_APP_CTRL;
+      PortableGroup::MembershipStyleValue const msv = PortableGroup::MEMB_APP_CTRL;
       property.val <<= msv;
 
       this->object_group_ = this->lm_->create_object (repository_id,
@@ -167,7 +165,7 @@ LB_server::create_object_group ()
 
       this->write_ior_to_file (ior.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Exception raised while creating object group");
@@ -194,7 +192,7 @@ LB_server::register_servant (Basic *servant, const char *loc)
                              location,
                              basic.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception raised while registering servant");
       return -1;

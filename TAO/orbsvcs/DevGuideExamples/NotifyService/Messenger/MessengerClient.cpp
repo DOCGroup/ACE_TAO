@@ -3,12 +3,12 @@
 #include <iostream>
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://Messenger.ior");
+ACE_TCHAR const * ior = ACE_TEXT("file://Messenger.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -24,19 +24,19 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "usage:  %s "
                            "-k <ior> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
   return 0;
 }
 
-int ACE_TMAIN(int argc, ACE_TCHAR * argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
     // Initialize orb
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
       return 1;
@@ -48,7 +48,7 @@ int ACE_TMAIN(int argc, ACE_TCHAR * argv[])
     }
 
     // Narrow
-    Messenger_var messenger = Messenger::_narrow( obj.in() );
+    Messenger_var const messenger = Messenger::_narrow (obj.in ());
     if (CORBA::is_nil(messenger.in())) {
       std::cerr << "Argument is not a Messenger reference" << std::endl;
       return 1;
@@ -59,10 +59,10 @@ int ACE_TMAIN(int argc, ACE_TCHAR * argv[])
     for (int i=0; i<3; i++) {
       messenger->send_message ("person@company.com",
                                "OCI's Distribution of TAO",
-                               message.inout());
+                               message.inout ());
     }
   }
-  catch(const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
   {
     std::cerr << "Caught exception: " << ex << std::endl;
     return 1;

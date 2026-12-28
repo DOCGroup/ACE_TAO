@@ -10,13 +10,13 @@ TAO_Service_Context_Registry::process_service_contexts (
   TAO_Transport& transport,
   TAO_ServerRequest *request)
 {
-  for (CORBA::ULong index = 0;
+  for (CORBA::ULong index {};
        index != sc.length ();
        ++index)
   {
-    IOP::ServiceContext const & context = sc[index];
+    IOP::ServiceContext const &context = sc[index];
 
-    iterator handler_iter = this->registry_.find (context.context_id);
+    iterator const handler_iter = this->registry_.find (context.context_id);
 
     if (handler_iter != registry_.end ())
       {
@@ -29,12 +29,12 @@ TAO_Service_Context_Registry::process_service_contexts (
 int
 TAO_Service_Context_Registry::generate_service_context (
   TAO_Stub *stub,
-  TAO_Transport& transport,
+  TAO_Transport &transport,
   TAO_Operation_Details &opdetails,
   TAO_Target_Specification &spec,
   TAO_OutputCDR &msg)
 {
-  int result = 0;
+  int result {};
   for (Table::iterator x = this->registry_.begin ();
        x != this->registry_.end ();
        ++x)
@@ -43,7 +43,7 @@ TAO_Service_Context_Registry::generate_service_context (
         stub, transport, opdetails, spec, msg) == -1)
         {
           result = -1;
-          }
+        }
     }
 
   return result;
@@ -60,9 +60,7 @@ TAO_Service_Context_Registry::~TAO_Service_Context_Registry ()
 }
 
 int
-TAO_Service_Context_Registry::bind (
-  IOP::ServiceId id,
-  TAO_Service_Context_Handler* handler)
+TAO_Service_Context_Registry::bind (IOP::ServiceId id, TAO_Service_Context_Handler *handler)
 {
   value_type const value =
     std::make_pair (key_type (id), data_type (handler));
@@ -72,7 +70,7 @@ TAO_Service_Context_Registry::bind (
   return (result.second ? 0 : 1);
 }
 
-TAO_Service_Context_Handler*
+TAO_Service_Context_Handler *
 TAO_Service_Context_Registry::operator[] (IOP::ServiceId id)
 {
   return registry_[id];

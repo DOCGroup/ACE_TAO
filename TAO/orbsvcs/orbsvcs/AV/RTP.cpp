@@ -40,6 +40,8 @@
 #include "tao/debug.h"
 #include "ace/OS_NS_arpa_inet.h"
 #include "ace/OS_NS_strings.h"
+#include <cstring>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -51,9 +53,9 @@ RTP_Packet::RTP_Packet(char* buffer, int length)
   // skip the standard header info
   int index = 12;
 
-  ACE_OS::memcpy(this->packet_, buffer, length);
+  std::memcpy(this->packet_, buffer, length);
 
-  for (int j=0; j<(int)this->cc(); j++)
+  for (int j {}; j<static_cast<int> (this->cc()); j++)
     {
       this->host_byte_order_csrc_list_[j] = ntohl(*(ACE_UINT32*)&buffer[index]);
       index+=4;
@@ -63,14 +65,16 @@ RTP_Packet::RTP_Packet(char* buffer, int length)
   if (this->ext())
     {
       index+=2;
-      int extension_data_size = ntohs(*(ACE_UINT16*)&buffer[index]);
+      int const extension_data_size = ntohs(*(ACE_UINT16*)&buffer[index]);
       index+=2;
       index+=extension_data_size;
 
       this->extension_bytes_ = 4 + extension_data_size;
     }
   else
+  {
     this->extension_bytes_ = 0;
+  }
 
   this->packet_size_ = static_cast<ACE_UINT16> (length);
   this->payload_size_ = static_cast<ACE_UINT16> (length-index);
@@ -81,17 +85,17 @@ RTP_Packet::RTP_Packet(char* buffer, int length)
       (this->pt() == RTP_PT_L16_STEREO) ||
       (this->pt() == RTP_PT_L16_MONO))
     {
-      for (int i=0; i < payload_size_; i+=2)
+      for (int i {}; i < payload_size_; i+=2)
         {
           *(ACE_UINT16*)&this->host_byte_order_payload_[i] = ntohs(*(ACE_UINT16*)&this->packet_[index]);
           index+=2;
         }
     }
   else
-    for (int i=0; i<this->payload_size_; i++)
+    for (int i {}; i<this->payload_size_; i++)
       {
         this->host_byte_order_payload_[i] = this->packet_[index];
-        index++;
+        ++index;
       }
 }
 
@@ -118,10 +122,12 @@ RTP_Packet::RTP_Packet(unsigned char padding,
   }
 
   if (csrc_count > 15)
-    csrc_count = 15; // Only 15 contributing sources can be specified.
+    {
+      csrc_count = 15; // Only 15 contributing sources can be specified.
+    }
 
-  if (csrc_list != 0)
-    for (unsigned char i=0; i<csrc_count; i++)
+  if (csrc_list != nullptr)
+    for (unsigned char i {}; i<csrc_count; i++)
       {
         size+=4;
         this->host_byte_order_csrc_list_[i] = csrc_list[i];
@@ -135,10 +141,10 @@ RTP_Packet::RTP_Packet(unsigned char padding,
                           ((0 & 0x1) << 4) |  // extension bit
                           ((csrc_count & 0xf));
 
-  index++;
+  ++index;
   this->packet_[index] = ((marker & 0x1) << 7 ) |
                          ((payload_type & 0x7f));
-  index++;
+  ++index;
   *((ACE_UINT16*)&this->packet_[index]) = (ACE_UINT16)htons(static_cast<u_short> (seq_num));
   index+=2;
   *((ACE_UINT32*)&this->packet_[index]) = (ACE_UINT32)htonl(timestamp);
@@ -146,13 +152,13 @@ RTP_Packet::RTP_Packet(unsigned char padding,
   *((ACE_UINT32*)&this->packet_[index]) = htonl(ssrc);
   index+=4;
 
-  for (int i=0; i<csrc_count; i++)
+  for (int i {}; i<csrc_count; i++)
     {
       *((ACE_UINT32*)&this->packet_[index]) = htonl(this->host_byte_order_csrc_list_[i]);
       index+=4;
     }
 
-    ACE_OS::memcpy (this->host_byte_order_payload_, data, data_size);
+    std::memcpy (this->host_byte_order_payload_, data, data_size);
 
   this->payload_size_ = data_size;
 
@@ -161,23 +167,21 @@ RTP_Packet::RTP_Packet(unsigned char padding,
       (this->pt() == RTP_PT_L16_STEREO) ||
       (this->pt() == RTP_PT_L16_MONO))
     {
-      for (int i=0; i<this->payload_size_; i+=2)
+      for (int i {}; i<this->payload_size_; i+=2)
         {
           *(ACE_UINT16*)&this->packet_[index] = htons(*(ACE_UINT16*)&data[i]);
           index+=2;
         }
     }
   else
-    for (int i=0; i<this->payload_size_; i++)
+    for (int i {}; i<this->payload_size_; i++)
       {
         this->packet_[index] = data[i];
-        index++;
+        ++index;
       }
 }
 
-RTP_Packet::~RTP_Packet()
-{
-}
+RTP_Packet::~RTP_Packet() = default;
 
 ACE_UINT16
 RTP_Packet::packet_size()
@@ -268,11 +272,15 @@ RTP_Packet::is_valid ()
 
   // make sure the RTP version is correct
   if (this->ver() != RTP_VERSION)
-    return 0;
+    {
+      return 0;
+    }
 
   // make sure the payload type is not SR or RR
   if ((this->pt() == RTCP_PT_SR) || (this->pt() == RTCP_PT_RR))
-    return 0;
+    {
+      return 0;
+    }
 
   // if the p bit is set, the last octet of the packet must contain a valid
   // octet count, in particular, less than the total packet length minus
@@ -311,7 +319,6 @@ RTP_Packet::get_packet_data (char **packet, ACE_UINT16 &length)
   length = this->packet_size_;
 }
 
-
 // TAO_AV_RTP_Object
 
 int
@@ -320,16 +327,19 @@ TAO_AV_RTP_Object::handle_input ()
   TAO_AV_frame_info frame_info;
 
   if (TAO_debug_level > 1)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "\nTAO_AV_RTP_Object::handle_input\n"));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "\nTAO_AV_RTP_Object::handle_input\n"));
+    }
 
   // Handles the incoming RTP packet input.
   this->frame_.rd_ptr (this->frame_.base ());
 
-  int n = this->transport_->recv (this->frame_.rd_ptr (),
-                                  this->frame_.size ());
+  int const n = this->transport_->recv (this->frame_.rd_ptr (), this->frame_.size ());
   if (n == 0)
+  {
     ORBSVCS_ERROR_RETURN ( (LM_ERROR,"TAO_AV_RTP::handle_input:connection closed\n"),-1);
+  }
   if (n < 0)
     {
       if ((errno == EADDRNOTAVAIL) || (errno == ECONNRESET))
@@ -338,14 +348,18 @@ TAO_AV_RTP_Object::handle_input ()
           return -1;
         }
       else
+      {
         ORBSVCS_ERROR_RETURN ( (LM_ERROR,"TAO_AV_RTP::handle_input:recv error\n"),-1);
+      }
     }
 
   this->frame_.wr_ptr (this->frame_.rd_ptr () + n);
   ACE_Addr *addr = this->transport_->get_peer_addr ();
 
   if(this->control_object_)
-    this->control_object_->handle_control_input (&this->frame_, *addr);
+  {
+    this->control_object_->handle_control_input (std::addressof (this->frame_), *addr);
+  }
 
   // Get payload that has been converted to host byte order
   char *data_ptr;
@@ -353,14 +367,14 @@ TAO_AV_RTP_Object::handle_input ()
   RTP_Packet rtp_packet(this->frame_.rd_ptr (),
                         static_cast<int> (this->frame_.length ()));
 
-  rtp_packet.get_frame_info (&frame_info);
-  rtp_packet.get_payload(&data_ptr, length);
+  rtp_packet.get_frame_info (std::addressof (frame_info));
+  rtp_packet.get_payload (std::addressof (data_ptr), length);
 
   this->frame_.rd_ptr (this->frame_.base ());
-  ACE_OS::memcpy (this->frame_.rd_ptr (), data_ptr, length);
+  std::memcpy (this->frame_.rd_ptr (), data_ptr, length);
   this->frame_.wr_ptr (this->frame_.rd_ptr() + length);
 
-  this->callback_->receive_frame (&this->frame_, &frame_info, *addr);
+  this->callback_->receive_frame (std::addressof (this->frame_), std::addressof (frame_info), *addr);
 
   return 0;
 }
@@ -379,16 +393,20 @@ TAO_AV_RTP_Object::send_frame (ACE_Message_Block *frame,
 
   int result = -1;
   RTP_Packet *rtp_packet;
-  ACE_UINT32 csrc_count = 0;  // Assume for now no mixers/translators
-  ACE_UINT32 *csrc_list = 0;
+  ACE_UINT32 const csrc_count = 0;  // Assume for now no mixers/translators
+  ACE_UINT32 *csrc_list {};
 
-  if (frame_info != 0)
+  if (frame_info != nullptr)
     {
       if (frame_info->format != this->format_)
-        ORBSVCS_DEBUG ((LM_DEBUG,
-                    "TAO_AV_RTP_Object::send_frame - error: format type mismatch"));
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG,
+                      "TAO_AV_RTP_Object::send_frame - error: format type mismatch"));
+        }
       if (frame_info->ssrc != 0)
+      {
         this->ssrc_ = frame_info->ssrc;
+      }
 
       TAO_AV_RTCP_Object *rtcp_prot_obj = dynamic_cast<TAO_AV_RTCP_Object*> (this->control_object_);
       // set the ssrc on the control object so the RTCP traffic can be matched
@@ -444,9 +462,9 @@ TAO_AV_RTP_Object::send_frame (ACE_Message_Block *frame,
 
       samples_per_usec = samples_per_sec/1000000.0;
 
-      ACE_Time_Value now = ACE_OS::gettimeofday();
+      ACE_Time_Value const now = ACE_OS::gettimeofday();
 
-      ACE_UINT32 ts = (ACE_UINT32)
+      ACE_UINT32 const ts = (ACE_UINT32)
                       (now.sec () * samples_per_sec +
                        ((double)now.usec () * samples_per_usec) +
                        this->timestamp_offset_);
@@ -469,18 +487,22 @@ TAO_AV_RTP_Object::send_frame (ACE_Message_Block *frame,
 
   char *data_ptr;
   ACE_UINT16 data_length;
-  rtp_packet->get_packet_data (&data_ptr, data_length);
+  rtp_packet->get_packet_data (std::addressof (data_ptr), data_length);
 
   ACE_Message_Block mb (data_ptr, data_length);
   mb.wr_ptr (data_length);
 
-  result = this->transport_->send (&mb);
+  result = this->transport_->send (std::addressof (mb));
   if (result < 0)
+  {
     ORBSVCS_ERROR_RETURN ( (LM_ERROR,"TAO_AV_RTP::send_frame failed\n"),result);
+  }
 
   TAO_AV_RTCP_Object *rtcp_prot_obj = dynamic_cast<TAO_AV_RTCP_Object*> (this->control_object_);
   if (rtcp_prot_obj)
-    rtcp_prot_obj->handle_control_output (&mb);
+  {
+    rtcp_prot_obj->handle_control_output (std::addressof (mb));
+  }
 
   delete rtp_packet;
 
@@ -488,14 +510,14 @@ TAO_AV_RTP_Object::send_frame (ACE_Message_Block *frame,
 }
 
 int
-TAO_AV_RTP_Object::send_frame (const iovec *iov,
+TAO_AV_RTP_Object::send_frame (iovec const *iov,
                                int iovcnt,
                                TAO_AV_frame_info *frame_info)
 {
   int result = -1;
-  RTP_Packet *rtp_packet = 0;
-  ACE_UINT32 csrc_count = 0;  // Assume for now no mixers/translators
-  ACE_UINT32 *csrc_list = 0;
+  RTP_Packet *rtp_packet = nullptr;
+  ACE_UINT32 const csrc_count = 0;  // Assume for now no mixers/translators
+  ACE_UINT32 *csrc_list {};
 
   if (this->connection_gone_)
     {
@@ -503,20 +525,24 @@ TAO_AV_RTP_Object::send_frame (const iovec *iov,
       return -1;
     }
 
-  if (frame_info != 0)
+  if (frame_info != nullptr)
     {
       if (frame_info->format != this->format_)
-        ORBSVCS_DEBUG ((LM_DEBUG,
-                    "TAO_AV_RTP_Object::send_frame - error: format type mismatch"));
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG,
+                      "TAO_AV_RTP_Object::send_frame - error: format type mismatch"));
+        }
       this->sequence_num_ = static_cast<ACE_UINT16> (frame_info->sequence_num);
       if (frame_info->ssrc != 0)
+      {
         this->ssrc_ = frame_info->ssrc;
+      }
 
       TAO_AV_RTCP_Object *rtcp_prot_obj = dynamic_cast<TAO_AV_RTCP_Object*> (this->control_object_);
       // set the ssrc on the control object so the RTCP traffic can be matched
       // to the RTP traffic
       rtcp_prot_obj->ssrc(this->ssrc_);
-      ACE_UINT16 data_size = static_cast<ACE_UINT16> (iov[0].iov_len);
+      ACE_UINT16 const data_size = static_cast<ACE_UINT16> (iov[0].iov_len);
 
       ACE_NEW_RETURN (rtp_packet,
                       RTP_Packet (0,                            // padding
@@ -527,7 +553,7 @@ TAO_AV_RTP_Object::send_frame (const iovec *iov,
                                   this->ssrc_,                  // ssrc
                                   static_cast<unsigned char> (csrc_count),                   // csrc count
                                   csrc_list,                    // csrc list
-                                  (char *)iov[0].iov_base,      // data
+                                  static_cast<char *> (iov[0].iov_base), // data
                                   data_size),                   // data size
                                   -1);
 
@@ -568,13 +594,13 @@ TAO_AV_RTP_Object::send_frame (const iovec *iov,
 
       samples_per_usec = samples_per_sec/1000000.0;
 
-      ACE_Time_Value now = ACE_OS::gettimeofday();
+      ACE_Time_Value const now = ACE_OS::gettimeofday();
 
-      ACE_UINT32 ts = (ACE_UINT32)
+      ACE_UINT32 const ts = (ACE_UINT32)
                       (now.sec () * samples_per_sec +
                        ((double)now.usec () * samples_per_usec) +
                        this->timestamp_offset_);
-      ACE_UINT16 data_size = static_cast<ACE_UINT16> (iov[0].iov_len);
+      ACE_UINT16 const data_size = static_cast<ACE_UINT16> (iov[0].iov_len);
 
       ACE_NEW_RETURN (rtp_packet,
                       RTP_Packet (0,                            // padding
@@ -585,7 +611,7 @@ TAO_AV_RTP_Object::send_frame (const iovec *iov,
                                   this->ssrc_,                  // ssrc
                                   static_cast<unsigned char> (csrc_count),                   // csrc count
                                   csrc_list,                    // csrc list
-                                  (char *)iov[0].iov_base,      // data
+                                  static_cast<char *> (iov[0].iov_base), // data
                                   data_size),                   // data size
                                   -1);
 
@@ -594,59 +620,64 @@ TAO_AV_RTP_Object::send_frame (const iovec *iov,
 
   char *data_ptr;
   ACE_UINT16 data_length;
-  rtp_packet->get_packet_data (&data_ptr, data_length);
+  rtp_packet->get_packet_data (std::addressof (data_ptr), data_length);
 
   iovec send_iov[ACE_IOV_MAX];
   send_iov [0].iov_base = data_ptr;
   send_iov [0].iov_len  = data_length;
-  for (int i=1;i<iovcnt; i++)
-    send_iov [i] = iov [i];
+  for (int i=1;i<iovcnt; ++i)
+    {
+      send_iov[i] = iov[i];
+    }
   result = this->transport_->send (send_iov, iovcnt);
 
   delete rtp_packet;
 
   if (result < 0)
+  {
     ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_RTP::send_frame failed\n"),result);
+  }
 
   return 0;
 }
 
 int
-TAO_AV_RTP_Object::send_frame (const char*,
-                               size_t)
+TAO_AV_RTP_Object::send_frame (char const *, size_t)
 {
   return 0;
 }
 
-
 TAO_AV_RTP_Object::TAO_AV_RTP_Object (TAO_AV_Callback *callback,
                                       TAO_AV_Transport *transport)
-  :TAO_AV_Protocol_Object (callback,transport),
-   control_object_ (0),
-   connection_gone_ (0)
+  : TAO_AV_Protocol_Object (callback, transport)
+  , format_ (0)
+  , control_object_ (nullptr)
+  , connection_gone_ (0)
 {
   this->sequence_num_ = static_cast<ACE_UINT16> (ACE_OS::rand ());
   this->timestamp_offset_ = ACE_OS::rand ();
 
   char buf [BUFSIZ];
-  int result = ACE_OS::hostname (buf, BUFSIZ);
+  int const result = ACE_OS::hostname (buf, BUFSIZ);
   unsigned long ipaddr = 0;
   if (result == 0)
+  {
     ipaddr = ACE_OS::inet_addr (buf);
+  }
   this->ssrc_ = TAO_AV_RTCP::alloc_srcid (ipaddr);
 
   this->frame_.size (2 * this->transport_->mtu ());
 }
 
-TAO_AV_RTP_Object::~TAO_AV_RTP_Object ()
-{
-}
+TAO_AV_RTP_Object::~TAO_AV_RTP_Object () = default;
 
 int
 TAO_AV_RTP_Object::destroy ()
 {
   if(this->control_object_)
-     this->control_object_->destroy ();
+  {
+    this->control_object_->destroy ();
+  }
 
   this->callback_->handle_destroy ();
   delete this;
@@ -655,13 +686,13 @@ TAO_AV_RTP_Object::destroy ()
 }
 
 int
-TAO_AV_RTP_Object::set_policies (const TAO_AV_PolicyList &policy_list)
+TAO_AV_RTP_Object::set_policies (TAO_AV_PolicyList const &policy_list)
 {
   this->policy_list_ = policy_list;
   CORBA::ULong const num_policies = this->policy_list_.length ();
-  TAO_AV_Policy *policy = 0;
+  TAO_AV_Policy *policy {};
 
-  for (u_int i=0; i< num_policies;i++)
+  for (u_int i {}; i< num_policies;i++)
     {
       policy = this->policy_list_ [i];
       switch (policy->type ())
@@ -670,8 +701,10 @@ TAO_AV_RTP_Object::set_policies (const TAO_AV_PolicyList &policy_list)
           {
             TAO_AV_Payload_Type_Policy *payload_policy =
               static_cast<TAO_AV_Payload_Type_Policy *> (policy);
-            if (payload_policy == 0)
+            if (payload_policy == nullptr)
+            {
               ORBSVCS_ERROR_RETURN ( (LM_ERROR,"TAO_AV_RTP_Object::send_frame:Payload policy not defined\n"),-1);
+            }
             this->format_ = payload_policy->value ();
           }
           break;
@@ -679,8 +712,10 @@ TAO_AV_RTP_Object::set_policies (const TAO_AV_PolicyList &policy_list)
           {
             TAO_AV_SSRC_Policy *ssrc_policy =
               static_cast<TAO_AV_SSRC_Policy *> (policy);
-            if (ssrc_policy == 0)
+            if (ssrc_policy == nullptr)
+            {
               ORBSVCS_ERROR_RETURN ( (LM_ERROR,"TAO_AV_RTP_Object::send_frame:SSRC policy not defined\n"),-1);
+            }
             this->ssrc_ = ssrc_policy->value ();
           }
           break;
@@ -716,13 +751,9 @@ TAO_AV_RTP_Object::stop ()
 }
 
 // TAO_AV_RTP_Flow_Factory
-TAO_AV_RTP_Flow_Factory::TAO_AV_RTP_Flow_Factory ()
-{
-}
+TAO_AV_RTP_Flow_Factory::TAO_AV_RTP_Flow_Factory () = default;
 
-TAO_AV_RTP_Flow_Factory::~TAO_AV_RTP_Flow_Factory ()
-{
-}
+TAO_AV_RTP_Flow_Factory::~TAO_AV_RTP_Flow_Factory () = default;
 
 int
 TAO_AV_RTP_Flow_Factory::init (int /* argc */,
@@ -737,17 +768,17 @@ TAO_AV_RTP_Flow_Factory::make_protocol_object (TAO_FlowSpec_Entry *entry,
                                                TAO_AV_Flow_Handler *handler,
                                                TAO_AV_Transport *transport)
 {
-  TAO_AV_Callback *callback = 0;
+  TAO_AV_Callback *callback {};
 
   if( endpoint->get_callback (entry->flowname (), callback) ) {
     ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%N,%l) Invalid callback\n"), 0);
   }
 
-  TAO_AV_Protocol_Object *object = 0;
+  TAO_AV_Protocol_Object *object {};
   ACE_NEW_RETURN (object,
                   TAO_AV_RTP_Object (callback,
                                      transport),
-                  0);
+                  nullptr);
   callback->open (object,
                   handler);
   endpoint->set_protocol_object (entry->flowname (),
@@ -758,7 +789,7 @@ TAO_AV_RTP_Flow_Factory::make_protocol_object (TAO_FlowSpec_Entry *entry,
 }
 
 int
-TAO_AV_RTP_Flow_Factory::match_protocol (const char *flow_string)
+TAO_AV_RTP_Flow_Factory::match_protocol (char const *flow_string)
 {
   if (ACE_OS::strncasecmp (flow_string,"RTP",3) == 0)
     {
@@ -767,7 +798,7 @@ TAO_AV_RTP_Flow_Factory::match_protocol (const char *flow_string)
   return 0;
 }
 
-const char *
+char const *
 TAO_AV_RTP_Flow_Factory::control_flow_factory ()
 {
   return "RTCP";

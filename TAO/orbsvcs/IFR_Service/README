@@ -1,5 +1,3 @@
-
-
 Interface Repository -------
 
 Required libraries (in addition to ACE and TAO):
@@ -40,8 +38,6 @@ Command line options are:
 Test code for the Interface Repository can be found in
 ACE_ROOT/TAO/orbsvcs/tests/InterfaceRepo.
 
-
-
 tao_ifr ------
 
 This is the executable that administers the IFR. Calling
@@ -74,6 +70,5 @@ treat any option (or option pair) that doesn't begin with
 
 More information about the Interface Repository and tao_ifr can
 be found in ACE_ROOT/TAO/docs/releasenotes/index.html.
-
 
 - Jeff Parsons <parsons@cs.wustl.edu>

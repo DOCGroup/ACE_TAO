@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Connector_Registry.h
- *
- *  Interface for the TAO Connector Registry
- *
+ *  @file Connector_Registry.h
+ *  @brief Interface for the TAO Connector Registry
  *  @author  Fred Kuhns <fredk@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_CONNECTOR_REGISTRY_H
 #define TAO_CONNECTOR_REGISTRY_H
@@ -32,7 +26,7 @@ class TAO_MProfile;
 class TAO_Profile;
 class TAO_InputCDR;
 
-typedef TAO_Connector** TAO_ConnectorSetIterator;
+using TAO_ConnectorSetIterator = TAO_Connector**;
 
 /**
  * @class TAO_Connector_Registry
@@ -50,10 +44,11 @@ typedef TAO_Connector** TAO_ConnectorSetIterator;
 class TAO_Export TAO_Connector_Registry
 {
 public:
-  ///  Default constructor.
+  TAO_Connector_Registry (TAO_Connector_Registry const &) = delete;
+  TAO_Connector_Registry &operator= (TAO_Connector_Registry const &) = delete;
+  TAO_Connector_Registry (TAO_Connector_Registry &&) = delete;
+  TAO_Connector_Registry &operator= (TAO_Connector_Registry &&) = delete;
   TAO_Connector_Registry ();
-
-  ///  Default destructor.
   ~TAO_Connector_Registry ();
 
   /// Return the connector bridges
@@ -67,31 +62,25 @@ public:
 
   /// Parse a string containing a URL style IOR and return an
   /// MProfile.
-  int make_mprofile (const char *ior, TAO_MProfile &mprofile);
+  int make_mprofile (char const *ior, TAO_MProfile &mprofile);
 
   /// Create a profile based on the contents of @a cdr
   TAO_Profile* create_profile (TAO_InputCDR& cdr);
 
   /// Obtain the object key delimiter used by the protocol specified in
   /// the provided URL style IOR.
-  char object_key_delimiter (const char *ior);
+  char object_key_delimiter (char const *ior);
 
   // = Iterator.
   TAO_ConnectorSetIterator begin () const;
   TAO_ConnectorSetIterator end () const;
 
 private:
-  TAO_Connector_Registry (const TAO_Connector_Registry&) = delete;
-  void operator= (const TAO_Connector_Registry&) = delete;
-  TAO_Connector_Registry (TAO_Connector_Registry&&) = delete;
-  void operator= (TAO_Connector_Registry&&) = delete;
-
-private:
   /// List of connectors that are currently open.
-  TAO_Connector** connectors_;
+  TAO_Connector **connectors_ {};
 
   /// Number of connectors that are currently open.
-  size_t size_;
+  size_t size_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

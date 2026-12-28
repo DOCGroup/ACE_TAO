@@ -2,27 +2,28 @@
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
+#include <memory>
 
 // Create a singleton instance of the Sender.
 
 // An Unmanaged_Singleton is used to avoid static object destruction
 // order related problems since the underlying singleton object
 // contains references to static TypeCodes.
-typedef ACE_Unmanaged_Singleton<Sender, ACE_Null_Mutex> SENDER;
+using SENDER = ACE_Unmanaged_Singleton<Sender, ACE_Null_Mutex>;
 
 
 int
-Sender_StreamEndPoint::get_callback (const char *,
+Sender_StreamEndPoint::get_callback (char const *,
                                      TAO_AV_Callback *&callback)
 {
   // Create and return the sender application callback to AVStreams
   // for further upcalls.
-  callback = &this->callback_;
+  callback = std::addressof (this->callback_);
   return 0;
 }
 
 int
-Sender_StreamEndPoint::set_protocol_object (const char *,
+Sender_StreamEndPoint::set_protocol_object (char const *,
                                             TAO_AV_Protocol_Object *object)
 {
   // Set the sender protocol object corresponding to the transport
@@ -56,7 +57,7 @@ Sender::parse_args (int argc,
                     ACE_TCHAR *argv[])
 {
   // Parse command line arguments
-  ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:p:r:d"));
+  ACE_Get_Opt opts (argc, argv, ACE_TEXT ("f:p:r:d"));
 
   int c;
   while ((c= opts ()) != -1)
@@ -73,7 +74,7 @@ Sender::parse_args (int argc,
           this->frame_rate_ = ACE_OS::atoi (opts.opt_arg ());
           break;
         case 'd':
-          TAO_debug_level++;
+          ++TAO_debug_level;
           break;
         default:
           ACE_DEBUG ((LM_DEBUG, "Unknown Option\n"));
@@ -89,8 +90,7 @@ Sender::bind_to_receiver ()
 {
   CosNaming::Name name (1);
   name.length (1);
-  name [0].id =
-    CORBA::string_dup ("Receiver");
+  name[0].id = CORBA::string_dup ("Receiver");
 
   // Resolve the receiver object reference from the Naming Service
   CORBA::Object_var receiver_mmdevice_obj =
@@ -98,12 +98,12 @@ Sender::bind_to_receiver ()
 
   this->receiver_mmdevice_ =
     AVStreams::MMDevice::_narrow (receiver_mmdevice_obj.in ());
-
   if (CORBA::is_nil (this->receiver_mmdevice_.in ()))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Could not resolve Receiver_MMdevice in Naming service\n"),
-                      -1);
-
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Could not resolve Receiver_MMdevice in Naming service\n"),
+                        -1);
+    }
   return 0;
 }
 
@@ -149,12 +149,12 @@ Sender::init (int argc,
   result = this->bind_to_receiver ();
 
   if (result != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%P|%t) Error binding to the naming service\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%P|%t) Error binding to the naming service\n"),
+                        -1);
+    }
 
-
-  // Initialize the  QoS
   AVStreams::streamQoS_var the_qos (new AVStreams::streamQoS);
 
   // Create the forward flow specification to describe the flow.
@@ -163,15 +163,14 @@ Sender::init (int argc,
                                     "USER_DEFINED",
                                     "TS",
                                     this->protocol_.c_str (),
-                                    0);
-
+                                    nullptr);
   AVStreams::flowSpec flow_spec (1);
   flow_spec.length (1);
-  flow_spec [0] = CORBA::string_dup (entry.entry_to_string ());
+  flow_spec[0] = CORBA::string_dup (entry.entry_to_string ());
 
   // Register the sender mmdevice object with the ORB
   ACE_NEW_RETURN (this->sender_mmdevice_,
-                  TAO_MMDevice (&this->endpoint_strategy_),
+                  TAO_MMDevice (std::addressof (this->endpoint_strategy_)),
                   -1);
 
   // Servant Reference Counting to manage lifetime
@@ -189,17 +188,16 @@ Sender::init (int argc,
     this->streamctrl_;
 
   // Bind/Connect the sender and receiver MMDevices.
-  CORBA::Boolean bind_result =
+  CORBA::Boolean const bind_result =
     this->streamctrl_->bind_devs (mmdevice.in (),
                                   this->receiver_mmdevice_.in (),
                                   the_qos.inout (),
                                   flow_spec);
 
   if (bind_result == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "streamctrl::bind_devs failed\n"),
-                      -1);
-
+  {
+    ACE_ERROR_RETURN ((LM_ERROR, "streamctrl::bind_devs failed\n"), -1);
+  }
   return 0;
 }
 
@@ -214,11 +212,13 @@ Sender::pace_data ()
   inter_frame_time.set (1 / (double) this->frame_rate_);
 
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "Frame Rate = %d / second\n"
-                "Inter Frame Time = %d (msec)\n",
-                this->frame_rate_,
-                inter_frame_time.msec ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Frame Rate = %d / second\n"
+                  "Inter Frame Time = %d (msec)\n",
+                  this->frame_rate_,
+                  inter_frame_time.msec ()));
+    }
 
   try
     {
@@ -291,7 +291,7 @@ Sender::pace_data ()
 
           // Send frame.
           int result =
-            this->protocol_object_->send_frame (&this->mb_);
+            this->protocol_object_->send_frame (std::addressof (this->mb_));
 
           if (result < 0)
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -314,7 +314,7 @@ Sender::pace_data ()
       // Shut the orb down.
       TAO_AV_CORE::instance ()->orb ()->shutdown (0);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Sender::pace_data Failed\n");
       return -1;
@@ -323,8 +323,7 @@ Sender::pace_data ()
 }
 
 int
-ACE_TMAIN (int argc,
-      ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -362,13 +361,13 @@ ACE_TMAIN (int argc,
       // Start sending data.
       result = SENDER::instance ()->pace_data ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Sender Failed\n");
       return -1;
     }
 
-  SENDER::close ();  // Explicitly finalize the Unmanaged_Singleton.
+  SENDER::close ();
 
   return 0;
 }

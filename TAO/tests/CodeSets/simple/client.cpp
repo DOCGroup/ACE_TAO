@@ -1,17 +1,12 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    client.cpp
- *
- * A simple client to demonstrate the use of codeset translation
- *
+ *  @file client.cpp
+ * @brief A simple client to demonstrate the use of codeset translation
  *  @author   Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
 
 // IDL generated headers
 #include "simpleC.h"
+#include <cstring>
 #include "ace/ace_wchar.h"
 
 // FUZZ: disable check_for_streams_include
@@ -21,19 +16,22 @@
 #include "ace/Log_Msg.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
+struct Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case '?':
@@ -72,47 +70,45 @@ make_wstring (const char *str)
 
 // ------------------------------------------------------------
 // Client
-// ------------------------------------------------------------
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int error_count = 0;
+  Options options {};
+  int error_count {};
 
   try
     {
       // Init the orb
-      CORBA::ORB_var orb= CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Get IOR from command line (or file)
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
+      {
         return 1;
+      }
 
       // The first arg should be the IOR
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
 
       // Get the server
-      simple_var server = simple::_narrow (object.in ());
+      simple_var const server = simple::_narrow (object.in ());
 
-      const char *bare_string = "Hello World";
+      char const * const bare_string = "Hello World";
 
-      const char *any_string = "Any World";
+      char const * const any_string = "Any World";
       CORBA::Any inarg;
       inarg <<= any_string;
       CORBA::Any_var outarg;
 
       // Invoke the call.
-      CORBA::String_var reply =
-        server->op1 (bare_string,
-                     inarg,
-                     outarg.out ());
+      CORBA::String_var const reply = server->op1 (bare_string, inarg, outarg.out ());
 
-      const char *any_reply;
+      char const *any_reply {};
       outarg >>= any_reply;
 
       ACE_DEBUG ((LM_DEBUG,
                  "Client sent %C, got %C\n", bare_string, reply.in ()));
 
-      if (ACE_OS::strcmp (bare_string, reply.in ()) != 0)
+      if (std::strcmp (bare_string, reply.in ()) != 0)
         {
           ++error_count;
         }
@@ -120,10 +116,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                  "Client sent %C, got %C\n", any_string, any_reply));
 
-      if (ACE_OS::strcmp (any_string, any_reply) != 0)
+      if (std::strcmp (any_string, any_reply) != 0)
         {
           ++error_count;
         }
+
 #if defined (ACE_HAS_WCHAR)
       wchar_t *wide_string = ACE_OS::strdup(ACE_TEXT_ALWAYS_WCHAR(ACE_TEXT ("Wide String")));
       wchar_t *wide_reply = server->op2 (wide_string);
@@ -138,7 +135,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in client:");
       return 1;

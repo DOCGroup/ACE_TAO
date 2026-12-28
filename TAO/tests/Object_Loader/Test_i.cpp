@@ -4,7 +4,7 @@ CORBA::Long
 Test_i::instance_count_ = 0;
 
 Test_i::Test_i (PortableServer::POA_ptr poa)
-  :  poa_ (PortableServer::POA::_duplicate (poa))
+  : poa_ (PortableServer::POA::_duplicate (poa))
 {
   Test_i::instance_count_++;
 }

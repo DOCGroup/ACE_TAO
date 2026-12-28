@@ -18,8 +18,8 @@
 
 namespace
 {
-  const size_t N_THREADS = 20;
-  const size_t N_ITERATIONS = 100;
+  constexpr size_t N_THREADS = 20;
+  constexpr size_t N_ITERATIONS = 100;
 }
 
 class A_i : public virtual POA_A
@@ -32,13 +32,16 @@ public:
   B_i (PortableServer::POA_ptr poa)
     : poa_ (PortableServer::POA::_duplicate (poa))
   {}
+  B_i (B_i const &) = delete;
+  B_i (B_i &&) = delete;
+  B_i &operator= (B_i const &) = delete;
+  B_i &operator= (B_i &&) = delete;
 
-  virtual A_ptr
-  makeA ()
+  A_ptr makeA () override
   {
     PortableServer::ServantBase_var servant = new A_i;
-    PortableServer::ObjectId_var tmp = this->poa_->activate_object (servant.in());
-    CORBA::Object_var obj = this->poa_->servant_to_reference (servant.in());
+    PortableServer::ObjectId_var const tmp = this->poa_->activate_object (servant.in ());
+    CORBA::Object_var const obj = this->poa_->servant_to_reference (servant.in ());
     return A::_narrow (obj.in ());
   }
 
@@ -82,9 +85,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb_thread.spawn (OrbRunThread, Orb.in (), THR_NEW_LWP | THR_DETACHED);
 
       // Setup
-      PortableServer::ServantBase_var servant = new B_i (Poa.in ());
+      PortableServer::ServantBase_var const servant = new B_i (Poa.in ());
       PortableServer::ObjectId_var tmp = Poa->activate_object (servant.in());
-      CORBA::Object_var b = Poa->servant_to_reference (servant.in());
+      CORBA::Object_var const b = Poa->servant_to_reference (servant.in());
 
       NameService->bind (b.in ());
 
@@ -96,10 +99,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       threads.wait ();
 
       Orb->shutdown (0);
-      orb_thread.wait();
+      orb_thread.wait ();
       Orb->destroy ();
     } //destructor of ACE_Thread_Manager = implicit join
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_DEBUG ((LM_ERROR, "Corba Exception: %s\n", ex._info ().c_str ()));
       return 1;
@@ -118,13 +121,13 @@ OrbRunThread (void *arg)
     {
       Orb->run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_DEBUG ((LM_ERROR,
                   "In OrbRunThread: Corba Exception: %s\n",
                   ex._info ().c_str ()));
     }
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 ACE_THR_FUNC_RETURN
@@ -137,18 +140,20 @@ TestThread (void *arg)
     {
       for (size_t i (0); i < N_ITERATIONS; ++i)
         {
-          CORBA::Object_var obj = NameService->resolve ();
-          C_var b = C::_narrow (obj.in ());
+          CORBA::Object_var const obj = NameService->resolve ();
+          C_var const b = C::_narrow (obj.in ());
           A_var tmp = b->makeA ();
           if (i % 50 == 0)
+          {
             ACE_DEBUG ((LM_INFO, "(%t) collocated call returned\n"));
+          }
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_DEBUG ((LM_ERROR,
                   "In TestThread: Corba Exception: %s\n",
                   ex._info ().c_str ()));
     }
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }

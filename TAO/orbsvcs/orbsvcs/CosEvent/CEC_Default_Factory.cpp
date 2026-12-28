@@ -41,13 +41,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_CEC_Default_Factory::~TAO_CEC_Default_Factory ()
-{
-  if (orbid_dupped_ != 0)
-    {
-      ACE_OS::free (orbid_);
-    }
-}
+TAO_CEC_Default_Factory::~TAO_CEC_Default_Factory () = default;
 
 int
 TAO_CEC_Default_Factory::init_svcs ()
@@ -60,36 +54,54 @@ TAO_CEC_Default_Factory::init_svcs ()
 int
 TAO_CEC_Default_Factory::parse_collection_arg (ACE_TCHAR* opt)
 {
-  int collection_type = 0;
-  int synch_type = 0;
-  int iteration_type = 0;
+  int collection_type {};
+  int synch_type {};
+  int iteration_type {};
 
-  ACE_TCHAR* aux = 0;
+  ACE_TCHAR* aux {};
   for (ACE_TCHAR* arg = ACE_OS::strtok_r (opt, ACE_TEXT(":"), &aux);
-       arg != 0;
-       arg = ACE_OS::strtok_r (0, ACE_TEXT(":"), &aux))
+       arg != nullptr;
+       arg = ACE_OS::strtok_r (nullptr, ACE_TEXT(":"), &aux))
     {
       if (ACE_OS::strcasecmp (arg, ACE_TEXT("mt")) == 0)
-        synch_type = 0;
+        {
+          synch_type = 0;
+        }
       else if (ACE_OS::strcasecmp (arg, ACE_TEXT("st")) == 0)
-        synch_type = 1;
+        {
+          synch_type = 1;
+        }
       else if (ACE_OS::strcasecmp (arg, ACE_TEXT("list")) == 0)
-        collection_type = 0;
+        {
+          collection_type = 0;
+        }
       else if (ACE_OS::strcasecmp (arg, ACE_TEXT("rb_tree")) == 0)
-        collection_type = 1;
+        {
+          collection_type = 1;
+        }
       else if (ACE_OS::strcasecmp (arg, ACE_TEXT("immediate")) == 0)
-        iteration_type = 0;
+        {
+          iteration_type = 0;
+        }
       else if (ACE_OS::strcasecmp (arg, ACE_TEXT("copy_on_read")) == 0)
-        iteration_type = 1;
+        {
+          iteration_type = 1;
+        }
       else if (ACE_OS::strcasecmp (arg, ACE_TEXT("copy_on_write")) == 0)
-        iteration_type = 2;
+        {
+          iteration_type = 2;
+        }
       else if (ACE_OS::strcasecmp (arg, ACE_TEXT("delayed")) == 0)
-        iteration_type = 3;
+        {
+          iteration_type = 3;
+        }
       else
-        ORBSVCS_ERROR ((LM_ERROR,
-                    "CEC_Default_Factory - "
-                    "unknown collection modifier <%s>\n",
-                    arg));
+        {
+          ORBSVCS_ERROR ((LM_ERROR,
+                      "CEC_Default_Factory - "
+                      "unknown collection modifier <%s>\n",
+                      arg));
+        }
     }
   return (synch_type << 8) |(collection_type << 4) | iteration_type;
 }
@@ -106,7 +118,7 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
 
   while (arg_shifter.is_anything_left ())
     {
-      const ACE_TCHAR *arg = arg_shifter.get_current ();
+      ACE_TCHAR const *arg = arg_shifter.get_current ();
 
       if (ACE_OS::strcasecmp (arg, ACE_TEXT("-CECDispatching")) == 0)
         {
@@ -114,7 +126,7 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* opt = arg_shifter.get_current ();
+              ACE_TCHAR const *opt = arg_shifter.get_current ();
               if (ACE_OS::strcasecmp (opt, ACE_TEXT("reactive")) == 0)
                 {
                   this->dispatching_ = 0;
@@ -140,7 +152,7 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* opt = arg_shifter.get_current ();
+              ACE_TCHAR const *opt = arg_shifter.get_current ();
               this->dispatching_threads_ = ACE_OS::atoi (opt);
               arg_shifter.consume_arg ();
             }
@@ -152,7 +164,7 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR *current_arg = arg_shifter.get_current ();
+              ACE_TCHAR const *current_arg = arg_shifter.get_current ();
               ACE_TCHAR *opt = ACE_OS::strdup (current_arg);
               this->consumer_collection_ = this->parse_collection_arg (opt);
               ACE_OS::free (opt);
@@ -166,7 +178,7 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR *current_arg = arg_shifter.get_current();
+              ACE_TCHAR const *current_arg = arg_shifter.get_current();
               ACE_TCHAR* opt = ACE_OS::strdup(current_arg);
               this->supplier_collection_ =
                 this->parse_collection_arg (opt);
@@ -181,7 +193,7 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* opt = arg_shifter.get_current ();
+              ACE_TCHAR const *opt = arg_shifter.get_current ();
               if (ACE_OS::strcasecmp (opt, ACE_TEXT("null")) == 0)
                 {
                   this->consumer_lock_ = 0;
@@ -211,7 +223,7 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* opt = arg_shifter.get_current ();
+              ACE_TCHAR const *opt = arg_shifter.get_current ();
               if (ACE_OS::strcasecmp (opt, ACE_TEXT("null")) == 0)
                 {
                   this->supplier_lock_ = 0;
@@ -241,7 +253,7 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* opt = arg_shifter.get_current ();
+              ACE_TCHAR const *opt = arg_shifter.get_current ();
               this->reactive_pulling_period_ = ACE_OS::atoi (opt);
               arg_shifter.consume_arg ();
             }
@@ -254,8 +266,7 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
           if (arg_shifter.is_parameter_next ())
             {
               // Copy argument for later use
-              this->orbid_ = ACE_OS::strdup(ACE_TEXT_ALWAYS_CHAR(arg_shifter.get_current ()));
-              orbid_dupped_ = 1;
+              this->orbid_ = ACE_TEXT_ALWAYS_CHAR(arg_shifter.get_current ());
               arg_shifter.consume_arg ();
             }
         }
@@ -266,7 +277,7 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* opt = arg_shifter.get_current ();
+              ACE_TCHAR const *opt = arg_shifter.get_current ();
               if (ACE_OS::strcasecmp (opt, ACE_TEXT("null")) == 0)
                 {
                   this->consumer_control_ = 0;
@@ -292,7 +303,7 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* opt = arg_shifter.get_current ();
+              ACE_TCHAR const *opt = arg_shifter.get_current ();
               if (ACE_OS::strcasecmp (opt, ACE_TEXT("null")) == 0)
                 {
                   this->supplier_control_ = 0;
@@ -318,7 +329,7 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* opt = arg_shifter.get_current ();
+              ACE_TCHAR const *opt = arg_shifter.get_current ();
               if (ACE_OS::strcasecmp (opt, ACE_TEXT("false")) == 0)
                 {
                   this->wait_for_shutdown_thread_completion_ = false;
@@ -344,7 +355,7 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* opt = arg_shifter.get_current ();
+              ACE_TCHAR const *opt = arg_shifter.get_current ();
               this->consumer_control_period_ = ACE_OS::atoi (opt);
               arg_shifter.consume_arg ();
             }
@@ -356,7 +367,7 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* opt = arg_shifter.get_current ();
+              ACE_TCHAR const *opt = arg_shifter.get_current ();
               this->supplier_control_period_ = ACE_OS::atoi (opt);
               arg_shifter.consume_arg ();
             }
@@ -369,8 +380,8 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* opt = arg_shifter.get_current ();
-                          unsigned long timeout_ = ACE_OS::strtoul(opt, 0, 10);
+              ACE_TCHAR const *opt = arg_shifter.get_current ();
+                          unsigned long const timeout_ = ACE_OS::strtoul(opt, nullptr, 10);
               this->consumer_control_timeout_.usec(timeout_);
               arg_shifter.consume_arg ();
             }
@@ -383,8 +394,8 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* opt = arg_shifter.get_current ();
-                          unsigned long timeout_ = ACE_OS::strtoul(opt, 0, 10);
+              ACE_TCHAR const *opt = arg_shifter.get_current ();
+                          unsigned long const timeout_ = ACE_OS::strtoul(opt, nullptr, 10);
               this->supplier_control_timeout_.usec(timeout_);
               arg_shifter.consume_arg ();
             }
@@ -396,8 +407,8 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* opt = arg_shifter.get_current ();
-              unsigned long timeout = ACE_OS::strtoul (opt, 0, 10);
+              ACE_TCHAR const *opt = arg_shifter.get_current ();
+              unsigned long const timeout = ACE_OS::strtoul (opt, nullptr, 10);
               this->consumer_timeout_.usec (timeout);
               arg_shifter.consume_arg ();
             }
@@ -409,8 +420,8 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* opt = arg_shifter.get_current ();
-              unsigned long timeout = ACE_OS::strtoul (opt, 0, 10);
+              ACE_TCHAR const *opt = arg_shifter.get_current ();
+              unsigned long const timeout = ACE_OS::strtoul (opt, nullptr, 10);
               this->supplier_timeout_.usec (timeout);
               arg_shifter.consume_arg ();
             }
@@ -422,7 +433,7 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* opt = arg_shifter.get_current ();
+              ACE_TCHAR const *opt = arg_shifter.get_current ();
               this->proxy_disconnect_retries_ = ACE_OS::atoi (opt);
               arg_shifter.consume_arg ();
             }
@@ -454,13 +465,13 @@ TAO_CEC_Default_Factory::fini ()
   return 0;
 }
 
-// ****************************************************************
-
 TAO_CEC_Dispatching*
 TAO_CEC_Default_Factory::create_dispatching (TAO_CEC_EventChannel *)
 {
   if (this->dispatching_ == 0)
-    return new TAO_CEC_Reactive_Dispatching ();
+    {
+      return new TAO_CEC_Reactive_Dispatching ();
+    }
   else if (this->dispatching_ == 1)
     return new TAO_CEC_MT_Dispatching (this->dispatching_threads_,
                                       this->dispatching_threads_flags_,
@@ -475,7 +486,9 @@ TAO_CEC_Dispatching*
 TAO_CEC_Default_Factory::create_dispatching (TAO_CEC_TypedEventChannel *)
 {
   if (this->dispatching_ == 0)
-    return new TAO_CEC_Reactive_Dispatching ();
+    {
+      return new TAO_CEC_Reactive_Dispatching ();
+    }
   else if (this->dispatching_ == 1)
     return new TAO_CEC_MT_Dispatching (this->dispatching_threads_,
                                       this->dispatching_threads_flags_,
@@ -497,17 +510,16 @@ TAO_CEC_Default_Factory::create_pulling_strategy (TAO_CEC_EventChannel *ec)
 {
   if (this->pulling_strategy_ == 0)
     {
-      int argc = 0;
-      ACE_TCHAR **argv = 0;
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv, this->orbid_);
+      int argc {};
+      ACE_TCHAR **argv {};
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
 
-      ACE_Time_Value rate (0, this->reactive_pulling_period_);
+      ACE_Time_Value const rate (0, this->reactive_pulling_period_);
       return new TAO_CEC_Reactive_Pulling_Strategy (
                                  rate, this->supplier_control_timeout_,
                                  ec, orb.in ());
     }
-  return 0;
+  return nullptr;
 }
 
 void
@@ -575,10 +587,9 @@ TAO_CEC_Default_Factory::destroy_supplier_admin (TAO_CEC_TypedSupplierAdmin *x)
 TAO_CEC_ProxyPushSupplier*
 TAO_CEC_Default_Factory::create_proxy_push_supplier (TAO_CEC_EventChannel *ec)
 {
-  TAO_CEC_ProxyPushSupplier *created = 0;
-  ACE_Time_Value timeout = this->consumer_control_ ? this->consumer_timeout_
-    : ACE_Time_Value::zero;
-  ACE_NEW_RETURN (created, TAO_CEC_ProxyPushSupplier (ec, timeout), 0);
+  TAO_CEC_ProxyPushSupplier *created {};
+  ACE_Time_Value const timeout = this->consumer_control_ ? this->consumer_timeout_ : ACE_Time_Value::zero;
+  ACE_NEW_RETURN (created, TAO_CEC_ProxyPushSupplier (ec, timeout), nullptr);
   return created;
 }
 
@@ -586,10 +597,9 @@ TAO_CEC_Default_Factory::create_proxy_push_supplier (TAO_CEC_EventChannel *ec)
 TAO_CEC_ProxyPushSupplier*
 TAO_CEC_Default_Factory::create_proxy_push_supplier (TAO_CEC_TypedEventChannel *ec)
 {
-  TAO_CEC_ProxyPushSupplier *created = 0;
-  ACE_Time_Value timeout = this->consumer_control_ ? this->consumer_timeout_
-    : ACE_Time_Value::zero;
-  ACE_NEW_RETURN (created, TAO_CEC_ProxyPushSupplier (ec, timeout), 0);
+  TAO_CEC_ProxyPushSupplier *created {};
+  ACE_Time_Value const timeout = this->consumer_control_ ? this->consumer_timeout_ : ACE_Time_Value::zero;
+  ACE_NEW_RETURN (created, TAO_CEC_ProxyPushSupplier (ec, timeout), nullptr);
   return created;
 }
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
@@ -603,10 +613,9 @@ TAO_CEC_Default_Factory::destroy_proxy_push_supplier (TAO_CEC_ProxyPushSupplier 
 TAO_CEC_ProxyPullSupplier*
 TAO_CEC_Default_Factory::create_proxy_pull_supplier (TAO_CEC_EventChannel *ec)
 {
-  TAO_CEC_ProxyPullSupplier *created;
-  ACE_Time_Value timeout = this->consumer_control_ ? this->consumer_timeout_
-    : ACE_Time_Value::zero;
-  ACE_NEW_RETURN (created, TAO_CEC_ProxyPullSupplier (ec, timeout), 0);
+  TAO_CEC_ProxyPullSupplier *created {};
+  ACE_Time_Value const timeout = this->consumer_control_ ? this->consumer_timeout_ : ACE_Time_Value::zero;
+  ACE_NEW_RETURN (created, TAO_CEC_ProxyPullSupplier (ec, timeout), nullptr);
   return created;
 }
 
@@ -619,10 +628,9 @@ TAO_CEC_Default_Factory::destroy_proxy_pull_supplier (TAO_CEC_ProxyPullSupplier 
 TAO_CEC_ProxyPushConsumer*
 TAO_CEC_Default_Factory::create_proxy_push_consumer (TAO_CEC_EventChannel *ec)
 {
-  TAO_CEC_ProxyPushConsumer *created = 0;
-  ACE_Time_Value timeout = this->supplier_control_ ? this->supplier_timeout_
-    : ACE_Time_Value::zero;
-  ACE_NEW_RETURN (created, TAO_CEC_ProxyPushConsumer (ec, timeout), 0);
+  TAO_CEC_ProxyPushConsumer *created {};
+  ACE_Time_Value const timeout = this->supplier_control_ ? this->supplier_timeout_ : ACE_Time_Value::zero;
+  ACE_NEW_RETURN (created, TAO_CEC_ProxyPushConsumer (ec, timeout), nullptr);
   return created;
 }
 
@@ -630,10 +638,9 @@ TAO_CEC_Default_Factory::create_proxy_push_consumer (TAO_CEC_EventChannel *ec)
 TAO_CEC_TypedProxyPushConsumer*
 TAO_CEC_Default_Factory::create_proxy_push_consumer (TAO_CEC_TypedEventChannel *ec)
 {
-  TAO_CEC_TypedProxyPushConsumer *created = 0;
-  ACE_Time_Value timeout = this->supplier_control_ ? this->supplier_timeout_
-    : ACE_Time_Value::zero;
-  ACE_NEW_RETURN (created, TAO_CEC_TypedProxyPushConsumer (ec, timeout), 0);
+  TAO_CEC_TypedProxyPushConsumer *created {};
+  ACE_Time_Value const timeout = this->supplier_control_ ? this->supplier_timeout_ : ACE_Time_Value::zero;
+  ACE_NEW_RETURN (created, TAO_CEC_TypedProxyPushConsumer (ec, timeout), nullptr);
   return created;
 }
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
@@ -655,10 +662,9 @@ TAO_CEC_Default_Factory::destroy_proxy_push_consumer (TAO_CEC_TypedProxyPushCons
 TAO_CEC_ProxyPullConsumer*
 TAO_CEC_Default_Factory::create_proxy_pull_consumer (TAO_CEC_EventChannel *ec)
 {
-  TAO_CEC_ProxyPullConsumer *created;
-  ACE_Time_Value timeout = this->supplier_control_ ? this->supplier_timeout_
-    : ACE_Time_Value::zero;
-  ACE_NEW_RETURN (created, TAO_CEC_ProxyPullConsumer (ec, timeout), 0);
+  TAO_CEC_ProxyPullConsumer *created {};
+  ACE_Time_Value const timeout = this->supplier_control_ ? this->supplier_timeout_ : ACE_Time_Value::zero;
+  ACE_NEW_RETURN (created, TAO_CEC_ProxyPullConsumer (ec, timeout), nullptr);
   return created;
 }
 
@@ -668,125 +674,147 @@ TAO_CEC_Default_Factory::destroy_proxy_pull_consumer (TAO_CEC_ProxyPullConsumer 
   delete x;
 }
 
-// These typedefs workaround a SunCC 4.2 bug
-typedef
-    TAO_ESF_Proxy_List<TAO_CEC_ProxyPushConsumer>::Iterator
-    TAO_CEC_PushConsumer_List_Iterator;
-typedef
-    TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushConsumer>::Iterator
-    TAO_CEC_PushConsumer_RB_Tree_Iterator;
+// These aliases work around a SunCC 4.2 bug.
+using TAO_CEC_PushConsumer_List_Iterator =
+  TAO_ESF_Proxy_List<TAO_CEC_ProxyPushConsumer>::Iterator;
+using TAO_CEC_PushConsumer_RB_Tree_Iterator =
+  TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushConsumer>::Iterator;
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
-typedef
-    TAO_ESF_Proxy_List<TAO_CEC_TypedProxyPushConsumer>::Iterator
-    TAO_CEC_TypedPushConsumer_List_Iterator;
-typedef
-    TAO_ESF_Proxy_RB_Tree<TAO_CEC_TypedProxyPushConsumer>::Iterator
-    TAO_CEC_TypedPushConsumer_RB_Tree_Iterator;
+using TAO_CEC_TypedPushConsumer_List_Iterator =
+  TAO_ESF_Proxy_List<TAO_CEC_TypedProxyPushConsumer>::Iterator;
+using TAO_CEC_TypedPushConsumer_RB_Tree_Iterator =
+  TAO_ESF_Proxy_RB_Tree<TAO_CEC_TypedProxyPushConsumer>::Iterator;
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
-typedef
-    TAO_ESF_Proxy_List<TAO_CEC_ProxyPullConsumer>::Iterator
-    TAO_CEC_PullConsumer_List_Iterator;
-typedef
-    TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullConsumer>::Iterator
-    TAO_CEC_PullConsumer_RB_Tree_Iterator;
-typedef
-    TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>::Iterator
-    TAO_CEC_PushSupplier_List_Iterator;
-typedef
-    TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>::Iterator
-    TAO_CEC_PushSupplier_RB_Tree_Iterator;
-typedef
-    TAO_ESF_Proxy_List<TAO_CEC_ProxyPullSupplier>::Iterator
-    TAO_CEC_PullSupplier_List_Iterator;
-typedef
-    TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullSupplier>::Iterator
-    TAO_CEC_PullSupplier_RB_Tree_Iterator;
+using TAO_CEC_PullConsumer_List_Iterator =
+  TAO_ESF_Proxy_List<TAO_CEC_ProxyPullConsumer>::Iterator;
+using TAO_CEC_PullConsumer_RB_Tree_Iterator =
+  TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullConsumer>::Iterator;
+using TAO_CEC_PushSupplier_List_Iterator =
+  TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>::Iterator;
+using TAO_CEC_PushSupplier_RB_Tree_Iterator =
+  TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>::Iterator;
+using TAO_CEC_PullSupplier_List_Iterator =
+  TAO_ESF_Proxy_List<TAO_CEC_ProxyPullSupplier>::Iterator;
+using TAO_CEC_PullSupplier_RB_Tree_Iterator =
+  TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullSupplier>::Iterator;
 
 TAO_CEC_ProxyPushConsumer_Collection*
 TAO_CEC_Default_Factory::create_proxy_push_consumer_collection (TAO_CEC_EventChannel *)
 {
   if (this->consumer_collection_ == 0x000)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushConsumer>,
-      TAO_CEC_PushConsumer_List_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushConsumer>,
+        TAO_CEC_PushConsumer_List_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->consumer_collection_ == 0x001)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushConsumer>,
-      TAO_CEC_PushConsumer_List_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushConsumer>,
+        TAO_CEC_PushConsumer_List_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->consumer_collection_ == 0x002)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushConsumer>,
-      TAO_CEC_PushConsumer_List_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushConsumer>,
+        TAO_CEC_PushConsumer_List_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->consumer_collection_ == 0x003)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushConsumer>,
-      TAO_CEC_PushConsumer_List_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushConsumer>,
+        TAO_CEC_PushConsumer_List_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->consumer_collection_ == 0x010)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushConsumer>,
-      TAO_CEC_PushConsumer_RB_Tree_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushConsumer>,
+        TAO_CEC_PushConsumer_RB_Tree_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->consumer_collection_ == 0x011)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushConsumer>,
-      TAO_CEC_PushConsumer_RB_Tree_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushConsumer>,
+        TAO_CEC_PushConsumer_RB_Tree_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->consumer_collection_ == 0x012)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushConsumer>,
-      TAO_CEC_PushConsumer_RB_Tree_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushConsumer>,
+        TAO_CEC_PushConsumer_RB_Tree_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->consumer_collection_ == 0x013)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushConsumer>,
-      TAO_CEC_PushConsumer_RB_Tree_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushConsumer>,
+        TAO_CEC_PushConsumer_RB_Tree_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->consumer_collection_ == 0x100)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushConsumer>,
-      TAO_CEC_PushConsumer_List_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushConsumer>,
+        TAO_CEC_PushConsumer_List_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->consumer_collection_ == 0x101)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushConsumer>,
-      TAO_CEC_PushConsumer_List_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushConsumer>,
+        TAO_CEC_PushConsumer_List_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->consumer_collection_ == 0x102)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushConsumer>,
-      TAO_CEC_PushConsumer_List_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushConsumer>,
+        TAO_CEC_PushConsumer_List_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
   else if (this->consumer_collection_ == 0x103)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushConsumer>,
-      TAO_CEC_PushConsumer_List_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushConsumer>,
+        TAO_CEC_PushConsumer_List_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
   else if (this->consumer_collection_ == 0x110)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushConsumer>,
-      TAO_CEC_PushConsumer_RB_Tree_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushConsumer>,
+        TAO_CEC_PushConsumer_RB_Tree_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->consumer_collection_ == 0x111)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushConsumer>,
-      TAO_CEC_PushConsumer_RB_Tree_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushConsumer>,
+        TAO_CEC_PushConsumer_RB_Tree_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->consumer_collection_ == 0x112)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushConsumer>,
-      TAO_CEC_PushConsumer_RB_Tree_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushConsumer>,
+        TAO_CEC_PushConsumer_RB_Tree_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
   else if (this->consumer_collection_ == 0x113)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushConsumer>,
-      TAO_CEC_PushConsumer_RB_Tree_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushConsumer>,
+        TAO_CEC_PushConsumer_RB_Tree_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
 
-  return 0;
+  return nullptr;
 }
 
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
@@ -794,87 +822,119 @@ TAO_CEC_TypedProxyPushConsumer_Collection*
 TAO_CEC_Default_Factory::create_proxy_push_consumer_collection (TAO_CEC_TypedEventChannel *)
 {
   if (this->consumer_collection_ == 0x000)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_TypedProxyPushConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_TypedProxyPushConsumer>,
-      TAO_CEC_TypedPushConsumer_List_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_TypedProxyPushConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_TypedProxyPushConsumer>,
+        TAO_CEC_TypedPushConsumer_List_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->consumer_collection_ == 0x001)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_TypedProxyPushConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_TypedProxyPushConsumer>,
-      TAO_CEC_TypedPushConsumer_List_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_TypedProxyPushConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_TypedProxyPushConsumer>,
+        TAO_CEC_TypedPushConsumer_List_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->consumer_collection_ == 0x002)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_TypedProxyPushConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_TypedProxyPushConsumer>,
-      TAO_CEC_TypedPushConsumer_List_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_TypedProxyPushConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_TypedProxyPushConsumer>,
+        TAO_CEC_TypedPushConsumer_List_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->consumer_collection_ == 0x003)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_TypedProxyPushConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_TypedProxyPushConsumer>,
-      TAO_CEC_TypedPushConsumer_List_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_TypedProxyPushConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_TypedProxyPushConsumer>,
+        TAO_CEC_TypedPushConsumer_List_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->consumer_collection_ == 0x010)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_TypedProxyPushConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_TypedProxyPushConsumer>,
-      TAO_CEC_TypedPushConsumer_RB_Tree_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_TypedProxyPushConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_TypedProxyPushConsumer>,
+        TAO_CEC_TypedPushConsumer_RB_Tree_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->consumer_collection_ == 0x011)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_TypedProxyPushConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_TypedProxyPushConsumer>,
-      TAO_CEC_TypedPushConsumer_RB_Tree_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_TypedProxyPushConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_TypedProxyPushConsumer>,
+        TAO_CEC_TypedPushConsumer_RB_Tree_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->consumer_collection_ == 0x012)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_TypedProxyPushConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_TypedProxyPushConsumer>,
-      TAO_CEC_TypedPushConsumer_RB_Tree_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_TypedProxyPushConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_TypedProxyPushConsumer>,
+        TAO_CEC_TypedPushConsumer_RB_Tree_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->consumer_collection_ == 0x013)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_TypedProxyPushConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_TypedProxyPushConsumer>,
-      TAO_CEC_TypedPushConsumer_RB_Tree_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_TypedProxyPushConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_TypedProxyPushConsumer>,
+        TAO_CEC_TypedPushConsumer_RB_Tree_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->consumer_collection_ == 0x100)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_TypedProxyPushConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_TypedProxyPushConsumer>,
-      TAO_CEC_TypedPushConsumer_List_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_TypedProxyPushConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_TypedProxyPushConsumer>,
+        TAO_CEC_TypedPushConsumer_List_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->consumer_collection_ == 0x101)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_TypedProxyPushConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_TypedProxyPushConsumer>,
-      TAO_CEC_TypedPushConsumer_List_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_TypedProxyPushConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_TypedProxyPushConsumer>,
+        TAO_CEC_TypedPushConsumer_List_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->consumer_collection_ == 0x102)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_TypedProxyPushConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_TypedProxyPushConsumer>,
-      TAO_CEC_TypedPushConsumer_List_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_TypedProxyPushConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_TypedProxyPushConsumer>,
+        TAO_CEC_TypedPushConsumer_List_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
   else if (this->consumer_collection_ == 0x103)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_TypedProxyPushConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_TypedProxyPushConsumer>,
-      TAO_CEC_TypedPushConsumer_List_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_TypedProxyPushConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_TypedProxyPushConsumer>,
+        TAO_CEC_TypedPushConsumer_List_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
   else if (this->consumer_collection_ == 0x110)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_TypedProxyPushConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_TypedProxyPushConsumer>,
-      TAO_CEC_TypedPushConsumer_RB_Tree_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_TypedProxyPushConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_TypedProxyPushConsumer>,
+        TAO_CEC_TypedPushConsumer_RB_Tree_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->consumer_collection_ == 0x111)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_TypedProxyPushConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_TypedProxyPushConsumer>,
-      TAO_CEC_TypedPushConsumer_RB_Tree_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_TypedProxyPushConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_TypedProxyPushConsumer>,
+        TAO_CEC_TypedPushConsumer_RB_Tree_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->consumer_collection_ == 0x112)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_TypedProxyPushConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_TypedProxyPushConsumer>,
-      TAO_CEC_TypedPushConsumer_RB_Tree_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_TypedProxyPushConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_TypedProxyPushConsumer>,
+        TAO_CEC_TypedPushConsumer_RB_Tree_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
   else if (this->consumer_collection_ == 0x113)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_TypedProxyPushConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_TypedProxyPushConsumer>,
-      TAO_CEC_TypedPushConsumer_RB_Tree_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_TypedProxyPushConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_TypedProxyPushConsumer>,
+        TAO_CEC_TypedPushConsumer_RB_Tree_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
 
-  return 0;
+  return nullptr;
 }
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
@@ -896,87 +956,119 @@ TAO_CEC_ProxyPullConsumer_Collection*
 TAO_CEC_Default_Factory::create_proxy_pull_consumer_collection (TAO_CEC_EventChannel *)
 {
   if (this->consumer_collection_ == 0x000)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPullConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPullConsumer>,
-      TAO_CEC_PullConsumer_List_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPullConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPullConsumer>,
+        TAO_CEC_PullConsumer_List_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->consumer_collection_ == 0x001)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPullConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPullConsumer>,
-      TAO_CEC_PullConsumer_List_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPullConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPullConsumer>,
+        TAO_CEC_PullConsumer_List_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->consumer_collection_ == 0x002)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPullConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPullConsumer>,
-      TAO_CEC_PullConsumer_List_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPullConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPullConsumer>,
+        TAO_CEC_PullConsumer_List_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->consumer_collection_ == 0x003)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPullConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPullConsumer>,
-      TAO_CEC_PullConsumer_List_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPullConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPullConsumer>,
+        TAO_CEC_PullConsumer_List_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->consumer_collection_ == 0x010)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPullConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullConsumer>,
-      TAO_CEC_PullConsumer_RB_Tree_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPullConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullConsumer>,
+        TAO_CEC_PullConsumer_RB_Tree_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->consumer_collection_ == 0x011)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPullConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullConsumer>,
-      TAO_CEC_PullConsumer_RB_Tree_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPullConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullConsumer>,
+        TAO_CEC_PullConsumer_RB_Tree_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->consumer_collection_ == 0x012)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPullConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullConsumer>,
-      TAO_CEC_PullConsumer_RB_Tree_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPullConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullConsumer>,
+        TAO_CEC_PullConsumer_RB_Tree_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->consumer_collection_ == 0x013)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPullConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullConsumer>,
-      TAO_CEC_PullConsumer_RB_Tree_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPullConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullConsumer>,
+        TAO_CEC_PullConsumer_RB_Tree_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->consumer_collection_ == 0x100)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPullConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPullConsumer>,
-      TAO_CEC_PullConsumer_List_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPullConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPullConsumer>,
+        TAO_CEC_PullConsumer_List_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->consumer_collection_ == 0x101)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPullConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPullConsumer>,
-      TAO_CEC_PullConsumer_List_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPullConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPullConsumer>,
+        TAO_CEC_PullConsumer_List_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->consumer_collection_ == 0x102)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPullConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPullConsumer>,
-      TAO_CEC_PullConsumer_List_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPullConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPullConsumer>,
+        TAO_CEC_PullConsumer_List_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
   else if (this->consumer_collection_ == 0x103)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPullConsumer,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPullConsumer>,
-      TAO_CEC_PullConsumer_List_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPullConsumer,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPullConsumer>,
+        TAO_CEC_PullConsumer_List_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
   else if (this->consumer_collection_ == 0x110)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPullConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullConsumer>,
-      TAO_CEC_PullConsumer_RB_Tree_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPullConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullConsumer>,
+        TAO_CEC_PullConsumer_RB_Tree_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->consumer_collection_ == 0x111)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPullConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullConsumer>,
-      TAO_CEC_PullConsumer_RB_Tree_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPullConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullConsumer>,
+        TAO_CEC_PullConsumer_RB_Tree_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->consumer_collection_ == 0x112)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPullConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullConsumer>,
-      TAO_CEC_PullConsumer_RB_Tree_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPullConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullConsumer>,
+        TAO_CEC_PullConsumer_RB_Tree_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
   else if (this->consumer_collection_ == 0x113)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPullConsumer,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullConsumer>,
-      TAO_CEC_PullConsumer_RB_Tree_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPullConsumer,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullConsumer>,
+        TAO_CEC_PullConsumer_RB_Tree_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
 
-  return 0;
+  return nullptr;
 }
 
 void
@@ -989,87 +1081,119 @@ TAO_CEC_ProxyPushSupplier_Collection*
 TAO_CEC_Default_Factory::create_proxy_push_supplier_collection (TAO_CEC_EventChannel *)
 {
   if (this->supplier_collection_ == 0x000)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_List_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_List_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->supplier_collection_ == 0x001)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_List_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_List_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->supplier_collection_ == 0x002)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_List_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_List_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->supplier_collection_ == 0x003)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_List_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_List_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->supplier_collection_ == 0x010)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_RB_Tree_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_RB_Tree_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->supplier_collection_ == 0x011)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_RB_Tree_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_RB_Tree_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->supplier_collection_ == 0x012)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_RB_Tree_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_RB_Tree_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->supplier_collection_ == 0x013)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_RB_Tree_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_RB_Tree_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->supplier_collection_ == 0x100)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_List_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_List_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->supplier_collection_ == 0x101)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_List_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_List_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->supplier_collection_ == 0x102)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_List_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_List_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
   else if (this->supplier_collection_ == 0x103)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_List_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_List_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
   else if (this->supplier_collection_ == 0x110)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_RB_Tree_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_RB_Tree_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->supplier_collection_ == 0x111)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_RB_Tree_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_RB_Tree_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->supplier_collection_ == 0x112)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_RB_Tree_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_RB_Tree_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
   else if (this->supplier_collection_ == 0x113)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_RB_Tree_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_RB_Tree_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
 
-  return 0;
+  return nullptr;
 }
 
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
@@ -1077,87 +1201,119 @@ TAO_CEC_ProxyPushSupplier_Collection*
 TAO_CEC_Default_Factory::create_proxy_push_supplier_collection (TAO_CEC_TypedEventChannel *)
 {
   if (this->supplier_collection_ == 0x000)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_List_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_List_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->supplier_collection_ == 0x001)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_List_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_List_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->supplier_collection_ == 0x002)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_List_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_List_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->supplier_collection_ == 0x003)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_List_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_List_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->supplier_collection_ == 0x010)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_RB_Tree_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_RB_Tree_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->supplier_collection_ == 0x011)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_RB_Tree_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_RB_Tree_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->supplier_collection_ == 0x012)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_RB_Tree_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_RB_Tree_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->supplier_collection_ == 0x013)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_RB_Tree_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_RB_Tree_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->supplier_collection_ == 0x100)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_List_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_List_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->supplier_collection_ == 0x101)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_List_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_List_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->supplier_collection_ == 0x102)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_List_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_List_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
   else if (this->supplier_collection_ == 0x103)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_List_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_List_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
   else if (this->supplier_collection_ == 0x110)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_RB_Tree_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_RB_Tree_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->supplier_collection_ == 0x111)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_RB_Tree_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_RB_Tree_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->supplier_collection_ == 0x112)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_RB_Tree_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_RB_Tree_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
   else if (this->supplier_collection_ == 0x113)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
-      TAO_CEC_PushSupplier_RB_Tree_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPushSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPushSupplier>,
+        TAO_CEC_PushSupplier_RB_Tree_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
 
-  return 0;
+  return nullptr;
 }
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
@@ -1171,87 +1327,119 @@ TAO_CEC_ProxyPullSupplier_Collection*
 TAO_CEC_Default_Factory::create_proxy_pull_supplier_collection (TAO_CEC_EventChannel *)
 {
   if (this->supplier_collection_ == 0x000)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPullSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPullSupplier>,
-      TAO_CEC_PullSupplier_List_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPullSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPullSupplier>,
+        TAO_CEC_PullSupplier_List_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->supplier_collection_ == 0x001)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPullSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPullSupplier>,
-      TAO_CEC_PullSupplier_List_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPullSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPullSupplier>,
+        TAO_CEC_PullSupplier_List_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->supplier_collection_ == 0x002)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPullSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPullSupplier>,
-      TAO_CEC_PullSupplier_List_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPullSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPullSupplier>,
+        TAO_CEC_PullSupplier_List_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->supplier_collection_ == 0x003)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPullSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPullSupplier>,
-      TAO_CEC_PullSupplier_List_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPullSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPullSupplier>,
+        TAO_CEC_PullSupplier_List_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->supplier_collection_ == 0x010)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPullSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullSupplier>,
-      TAO_CEC_PullSupplier_RB_Tree_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPullSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullSupplier>,
+        TAO_CEC_PullSupplier_RB_Tree_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->supplier_collection_ == 0x011)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPullSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullSupplier>,
-      TAO_CEC_PullSupplier_RB_Tree_Iterator,
-      TAO_SYNCH_MUTEX> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPullSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullSupplier>,
+        TAO_CEC_PullSupplier_RB_Tree_Iterator,
+        TAO_SYNCH_MUTEX> ();
+    }
   else if (this->supplier_collection_ == 0x012)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPullSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullSupplier>,
-      TAO_CEC_PullSupplier_RB_Tree_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPullSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullSupplier>,
+        TAO_CEC_PullSupplier_RB_Tree_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->supplier_collection_ == 0x013)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPullSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullSupplier>,
-      TAO_CEC_PullSupplier_RB_Tree_Iterator,
-      ACE_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPullSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullSupplier>,
+        TAO_CEC_PullSupplier_RB_Tree_Iterator,
+        ACE_SYNCH> ();
+    }
   else if (this->supplier_collection_ == 0x100)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPullSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPullSupplier>,
-      TAO_CEC_PullSupplier_List_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPullSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPullSupplier>,
+        TAO_CEC_PullSupplier_List_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->supplier_collection_ == 0x101)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPullSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPullSupplier>,
-      TAO_CEC_PullSupplier_List_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPullSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPullSupplier>,
+        TAO_CEC_PullSupplier_List_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->supplier_collection_ == 0x102)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPullSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPullSupplier>,
-      TAO_CEC_PullSupplier_List_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPullSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPullSupplier>,
+        TAO_CEC_PullSupplier_List_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
   else if (this->supplier_collection_ == 0x103)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPullSupplier,
-      TAO_ESF_Proxy_List<TAO_CEC_ProxyPullSupplier>,
-      TAO_CEC_PullSupplier_List_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPullSupplier,
+        TAO_ESF_Proxy_List<TAO_CEC_ProxyPullSupplier>,
+        TAO_CEC_PullSupplier_List_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
   else if (this->supplier_collection_ == 0x110)
-    return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPullSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullSupplier>,
-      TAO_CEC_PullSupplier_RB_Tree_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Immediate_Changes<TAO_CEC_ProxyPullSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullSupplier>,
+        TAO_CEC_PullSupplier_RB_Tree_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->supplier_collection_ == 0x111)
-    return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPullSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullSupplier>,
-      TAO_CEC_PullSupplier_RB_Tree_Iterator,
-      ACE_Null_Mutex> ();
+    {
+      return new TAO_ESF_Copy_On_Read<TAO_CEC_ProxyPullSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullSupplier>,
+        TAO_CEC_PullSupplier_RB_Tree_Iterator,
+        ACE_Null_Mutex> ();
+    }
   else if (this->supplier_collection_ == 0x112)
-    return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPullSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullSupplier>,
-      TAO_CEC_PullSupplier_RB_Tree_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Copy_On_Write<TAO_CEC_ProxyPullSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullSupplier>,
+        TAO_CEC_PullSupplier_RB_Tree_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
   else if (this->supplier_collection_ == 0x113)
-    return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPullSupplier,
-      TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullSupplier>,
-      TAO_CEC_PullSupplier_RB_Tree_Iterator,
-      ACE_NULL_SYNCH> ();
+    {
+      return new TAO_ESF_Delayed_Changes<TAO_CEC_ProxyPullSupplier,
+        TAO_ESF_Proxy_RB_Tree<TAO_CEC_ProxyPullSupplier>,
+        TAO_CEC_PullSupplier_RB_Tree_Iterator,
+        ACE_NULL_SYNCH> ();
+    }
 
-  return 0;
+  return nullptr;
 }
 
 void
@@ -1264,12 +1452,18 @@ ACE_Lock*
 TAO_CEC_Default_Factory::create_consumer_lock ()
 {
   if (this->consumer_lock_ == 0)
-    return new ACE_Lock_Adapter<ACE_Null_Mutex>;
+    {
+      return new ACE_Lock_Adapter<ACE_Null_Mutex>;
+    }
   else if (this->consumer_lock_ == 1)
-    return new ACE_Lock_Adapter<TAO_SYNCH_MUTEX> ();
+    {
+      return new ACE_Lock_Adapter<TAO_SYNCH_MUTEX> ();
+    }
   else if (this->consumer_lock_ == 2)
-    return new ACE_Lock_Adapter<TAO_SYNCH_RECURSIVE_MUTEX> ();
-  return 0;
+    {
+      return new ACE_Lock_Adapter<TAO_SYNCH_RECURSIVE_MUTEX> ();
+    }
+  return nullptr;
 }
 
 void
@@ -1282,12 +1476,18 @@ ACE_Lock*
 TAO_CEC_Default_Factory::create_supplier_lock ()
 {
   if (this->supplier_lock_ == 0)
-    return new ACE_Lock_Adapter<ACE_Null_Mutex>;
+    {
+      return new ACE_Lock_Adapter<ACE_Null_Mutex>;
+    }
   else if (this->supplier_lock_ == 1)
-    return new ACE_Lock_Adapter<TAO_SYNCH_MUTEX> ();
+    {
+      return new ACE_Lock_Adapter<TAO_SYNCH_MUTEX> ();
+    }
   else if (this->supplier_lock_ == 2)
-    return new ACE_Lock_Adapter<TAO_SYNCH_RECURSIVE_MUTEX> ();
-  return 0;
+    {
+      return new ACE_Lock_Adapter<TAO_SYNCH_RECURSIVE_MUTEX> ();
+    }
+  return nullptr;
 }
 
 void
@@ -1300,21 +1500,22 @@ TAO_CEC_ConsumerControl*
 TAO_CEC_Default_Factory::create_consumer_control (TAO_CEC_EventChannel* ec)
 {
   if (this->consumer_control_ == 0)
-    return new TAO_CEC_ConsumerControl ();
+    {
+      return new TAO_CEC_ConsumerControl ();
+    }
   else if (this->consumer_control_ == 1)
     {
-      int argc = 0;
-      ACE_TCHAR **argv = 0;
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv, this->orbid_);
+      int argc {};
+      ACE_TCHAR **argv {};
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
 
-      ACE_Time_Value rate (0, this->consumer_control_period_);
+      ACE_Time_Value const rate (0, this->consumer_control_period_);
       return new TAO_CEC_Reactive_ConsumerControl (
                                  rate, this->consumer_control_timeout_,
                                  this->proxy_disconnect_retries_,
                                  ec, orb.in ());
     }
-  return 0;
+  return nullptr;
 }
 
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
@@ -1325,18 +1526,17 @@ TAO_CEC_Default_Factory::create_consumer_control (TAO_CEC_TypedEventChannel* ec)
     return new TAO_CEC_ConsumerControl ();
   else if (this->consumer_control_ == 1)
     {
-      int argc = 0;
-      ACE_TCHAR **argv = 0;
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv, this->orbid_);
+      int argc {};
+      ACE_TCHAR **argv {};
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
 
-      ACE_Time_Value rate (0, this->consumer_control_period_);
+      ACE_Time_Value const rate (0, this->consumer_control_period_);
       return new TAO_CEC_Reactive_ConsumerControl (
                                  rate, this->consumer_control_timeout_,
                                  this->proxy_disconnect_retries_,
                                  ec, orb.in ());
     }
-  return 0;
+  return nullptr;
 }
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
@@ -1350,21 +1550,22 @@ TAO_CEC_SupplierControl*
 TAO_CEC_Default_Factory::create_supplier_control (TAO_CEC_EventChannel* ec)
 {
   if (this->supplier_control_ == 0)
-    return new TAO_CEC_SupplierControl ();
+    {
+      return new TAO_CEC_SupplierControl ();
+    }
   else if (this->supplier_control_ == 1)
     {
-      int argc = 0;
-      ACE_TCHAR **argv = 0;
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv, this->orbid_);
+      int argc {};
+      ACE_TCHAR **argv {};
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
 
-      ACE_Time_Value rate (0, this->supplier_control_period_);
+      ACE_Time_Value const rate (0, this->supplier_control_period_);
       return new TAO_CEC_Reactive_SupplierControl (
                                  rate, this->supplier_control_timeout_,
                                  this->proxy_disconnect_retries_,
                                  ec, orb.in ());
     }
-  return 0;
+  return nullptr;
 }
 
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
@@ -1372,21 +1573,22 @@ TAO_CEC_SupplierControl*
 TAO_CEC_Default_Factory::create_supplier_control (TAO_CEC_TypedEventChannel* ec)
 {
   if (this->supplier_control_ == 0)
-    return new TAO_CEC_SupplierControl ();
+    {
+      return new TAO_CEC_SupplierControl ();
+    }
   else if (this->supplier_control_ == 1)
     {
-      int argc = 0;
-      ACE_TCHAR **argv = 0;
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv, this->orbid_);
+      int argc {};
+      ACE_TCHAR **argv {};
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
 
-      ACE_Time_Value rate (0, this->supplier_control_period_);
+      ACE_Time_Value const rate (0, this->supplier_control_period_);
       return new TAO_CEC_Reactive_SupplierControl (
                                  rate, this->supplier_control_timeout_,
                                  this->proxy_disconnect_retries_,
                                  ec, orb.in ());
     }
-  return 0;
+  return nullptr;
 }
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
@@ -1397,12 +1599,12 @@ TAO_CEC_Default_Factory::destroy_supplier_control (TAO_CEC_SupplierControl* x)
 }
 
 CORBA::Policy_ptr TAO_CEC_Default_Factory::create_roundtrip_timeout_policy
-(const ACE_Time_Value &timeout)
+(ACE_Time_Value const &timeout)
 {
   //get the existing orb
-  int fake_argc = 0;
-  ACE_TCHAR **fake_argv = 0;
-  CORBA::ORB_var orb = CORBA::ORB_init (fake_argc, fake_argv, this->orbid_);
+  int fake_argc {};
+  ACE_TCHAR **fake_argv {};
+  CORBA::ORB_var const orb = CORBA::ORB_init (fake_argc, fake_argv, this->orbid_.c_str ());
 
   CORBA::Any value;
   TimeBase::TimeT timet;
@@ -1413,8 +1615,6 @@ CORBA::Policy_ptr TAO_CEC_Default_Factory::create_roundtrip_timeout_policy
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
-// ****************************************************************
 
 ACE_STATIC_SVC_DEFINE (TAO_CEC_Default_Factory,
                        ACE_TEXT ("CEC_Factory"),

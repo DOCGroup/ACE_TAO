@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   EC_SupplierControl.h
- *
+ *  @file EC_SupplierControl.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -46,10 +43,7 @@ namespace CORBA
 class TAO_RTEvent_Serv_Export TAO_EC_SupplierControl
 {
 public:
-  /// Constructor.
   TAO_EC_SupplierControl ();
-
-  /// Destructor.
   virtual ~TAO_EC_SupplierControl ();
 
   /// Activate any internal threads or timers used to poll the state of

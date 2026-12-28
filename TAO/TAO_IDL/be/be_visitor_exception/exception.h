@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    exception.h
- *
- *  Visitors for generation of code for Exception
- *
+ *  @file exception.h
+ *  @brief Visitors for generation of code for Exception
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_field.h"
 #include "be_exception.h"

@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    POA_Current.h
- *
+ *  @file POA_Current.h
  *  @author Irfan Pyarali
  */
-//=============================================================================
-
 #ifndef TAO_POA_CURRENT_H
 #define TAO_POA_CURRENT_H
 
@@ -45,14 +39,14 @@ namespace TAO
        * Can raise the @c NoContext exception if this function is
        * not invoked in the context of an upcall.
        */
-      PortableServer::POA_ptr get_POA ();
+      PortableServer::POA_ptr get_POA () override;
 
       /**
        * Returns the object id of the current request being invoked.  Can
        * raise the @c NoContext exception if this function is not
        * invoked in the context of an upcall.
        */
-      PortableServer::ObjectId *get_object_id ();
+      PortableServer::ObjectId *get_object_id () override;
 
       /**
        * This operation returns a locally manufactured reference to the object
@@ -63,14 +57,14 @@ namespace TAO
        * Object::is_equivalent operation to compare the two references may not
        * necessarily return true.
        */
-      CORBA::Object_ptr get_reference ();
+      CORBA::Object_ptr get_reference () override;
 
       /**
        * Returns a reference to the servant that hosts the object in whose
        * context it is called. If called outside the context of the POA
        * dispatched operation, a NoContext exception is raised
        */
-      PortableServer::Servant get_servant ();
+      PortableServer::Servant get_servant () override;
 
       /// Returns the class that implements this interface.
       POA_Current_Impl *implementation ();

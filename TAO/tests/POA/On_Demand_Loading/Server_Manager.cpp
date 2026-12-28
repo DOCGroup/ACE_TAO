@@ -1,8 +1,10 @@
 #include "Server_Manager.h"
+#include <memory>
+#include <cstring>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
-Server_i::Server_i()
+Server_i::Server_i ()
   : ior_output_file_ (0),
     policies_ (4),
     servant_activator_impl_ (0),
@@ -49,12 +51,14 @@ Server_i::parse_args (int argc,
 // The IORs obtained are written into files for further use.
 
 int
-Server_i::write_iors_to_file (const char *first_ior,
-                              const char *second_ior)
+Server_i::write_iors_to_file (char const *first_ior,
+                              char const *second_ior)
 {
   // No filename was specified; simply return
   if (ior_output_file_ == 0)
+  {
     return 0;
+  }
 
   ACE_TCHAR ior_output_file_1[BUFSIZ];
   ACE_TCHAR ior_output_file_2[BUFSIZ];
@@ -66,36 +70,36 @@ Server_i::write_iors_to_file (const char *first_ior,
                    ACE_TEXT("%s_2"),
                    ior_output_file_);
 
-  FILE *output_file_1 = ACE_OS::fopen (ior_output_file_1,
-                                       "w");
-  FILE *output_file_2 = ACE_OS::fopen (ior_output_file_2,
-                                       "w");
-  if (output_file_1 == 0
-      || output_file_2 == 0)
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_1 (
+    ACE_OS::fopen (ior_output_file_1, "w"), &ACE_OS::fclose);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_2 (
+    ACE_OS::fopen (ior_output_file_2, "w"), &ACE_OS::fclose);
+  if (!output_file_1
+      || !output_file_2)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Cannot open output files for writing IORs: %s, %s\n",
                        ior_output_file_1,
                        ior_output_file_2),
                       -1);
 
-  int result = ACE_OS::fprintf (output_file_1,
+  int result = ACE_OS::fprintf (output_file_1.get (),
                                 "%s",
                                 first_ior);
-  ACE_OS::fclose (output_file_1);
+
   if (result <= 0
-      || static_cast<size_t> (result) != ACE_OS::strlen (first_ior))
+      || static_cast<size_t> (result) != std::strlen (first_ior))
     ACE_ERROR_RETURN ((LM_ERROR,
                        "ACE_OS::fprintf failed while writing %C to %s\n",
                        first_ior,
                        ior_output_file_1),
                       -1);
 
-  result = ACE_OS::fprintf (output_file_2,
+  result = ACE_OS::fprintf (output_file_2.get (),
                             "%s",
                             second_ior);
-  ACE_OS::fclose (output_file_2);
+
   if (result <= 0
-      || static_cast<size_t> (result) != ACE_OS::strlen (second_ior))
+      || static_cast<size_t> (result) != std::strlen (second_ior))
     ACE_ERROR_RETURN ((LM_ERROR,
                        "ACE_OS::fprintf failed while writing %C to %s\n",
                        second_ior,
@@ -113,9 +117,11 @@ Server_i::init (int argc, ACE_TCHAR **argv)
       // Initialize the ORB.
       orb_ = CORBA::ORB_init (argc, argv);
 
-      int result = parse_args (argc, argv);
+      int const result = parse_args (argc, argv);
       if (result != 0)
+      {
         return result;
+      }
 
       // Obtain the RootPOA.
       CORBA::Object_var obj =
@@ -127,7 +133,7 @@ Server_i::init (int argc, ACE_TCHAR **argv)
       // Get the POAManager of RootPOA
       poa_manager_ = root_poa_->the_POAManager ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Server_i:init_poa ()");
       return 1;
@@ -141,7 +147,7 @@ Server_i::init (int argc, ACE_TCHAR **argv)
 // Servant Locator would be used by the Servant Manager.
 
 PortableServer::POA_ptr
-Server_i::create_poa (const char *name,
+Server_i::create_poa (char const *name,
                       int servant_retention_policy)
 {
   PortableServer::POA_ptr my_poa = 0;
@@ -167,9 +173,11 @@ Server_i::create_poa (const char *name,
 
       // Servant Retention Policy.
       if (servant_retention_policy == 1)
-        policies_[3] =
-          root_poa_->create_servant_retention_policy
-          (PortableServer::RETAIN);
+        {
+          policies_[3] =
+            root_poa_->create_servant_retention_policy
+            (PortableServer::RETAIN);
+        }
 
       if (servant_retention_policy == 0)
         policies_[3] =
@@ -190,14 +198,14 @@ Server_i::create_poa (const char *name,
            i < policies_.length ();
            ++i)
         {
-          CORBA::Policy_ptr policy = policies_[i];
+          CORBA::Policy_ptr const policy = policies_[i];
           policy->destroy ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Server_i:create_poa ()");
-      return 0;
+      return nullptr;
     }
 
   return my_poa;
@@ -241,7 +249,7 @@ Server_i::create_activator (PortableServer::POA_var first_poa)
       first_test_ = first_poa->create_reference_with_id (first_test_oid.in (),
                                                         "IDL:test:1.0");
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Server_i:create_activator ()");
       return 1;
@@ -287,7 +295,7 @@ Server_i::create_locator (PortableServer::POA_var second_poa)
         (second_test_oid.in (),
          "IDL:test:1.0");
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Server_i:create_locator ()");
       return 1;
@@ -314,27 +322,26 @@ Server_i::run ()
 
       // Print the ior's of first_test and second_test.
 
-      ACE_DEBUG ((LM_DEBUG,"%C\n%C\n",
+      ACE_DEBUG ((LM_DEBUG, "%C\n%C\n",
                   first_test_ior.in (),
                   second_test_ior.in ()));
 
-      int write_result =
-        this->write_iors_to_file (first_test_ior.in (),
-                                  second_test_ior.in ());
+      int const write_result = this->write_iors_to_file (first_test_ior.in (), second_test_ior.in ());
       if (write_result != 0)
+      {
         return write_result;
+      }
 
       // Set the poa_manager state to active, ready to process
       // requests.
       poa_manager_->activate ();
-
 
       // Run the ORB.
       orb_->run ();
 
       orb_->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Server_i:run ()");
       return 1;

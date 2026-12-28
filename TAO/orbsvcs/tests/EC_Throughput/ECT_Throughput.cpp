@@ -29,8 +29,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return driver.run (argc, argv);
 }
 
-// ****************************************************************
-
 ECT_Throughput::ECT_Throughput ()
   : n_consumers_ (1),
     n_suppliers_ (1),
@@ -44,7 +42,7 @@ ECT_Throughput::ECT_Throughput ()
     supplier_type_start_ (ACE_ES_EVENT_UNDEFINED),
     supplier_type_count_ (1),
     supplier_type_shift_ (0),
-    pid_file_name_ (0),
+    pid_file_name_ (nullptr),
     active_count_ (0),
     ec_concurrency_hwm_ (1),
     thr_create_flags_ (THR_NEW_LWP|THR_BOUND|THR_SCHED_FIFO)
@@ -71,9 +69,11 @@ ECT_Throughput::run (int argc, ACE_TCHAR* argv[])
         this->orb_->resolve_initial_references("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -84,7 +84,9 @@ ECT_Throughput::run (int argc, ACE_TCHAR* argv[])
       poa_manager->activate ();
 
       if (this->parse_args (argc, argv))
+      {
         return 1;
+      }
 
       if (TAO_debug_level > 0)
         {
@@ -122,14 +124,13 @@ ECT_Throughput::run (int argc, ACE_TCHAR* argv[])
                       this->ec_concurrency_hwm_));
         }
 
-      if (this->pid_file_name_ != 0)
+      if (this->pid_file_name_ != nullptr)
         {
-          FILE* pid = ACE_OS::fopen (this->pid_file_name_, "w");
-          if (pid != 0)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
+            ACE_OS::fopen (this->pid_file_name_, "w"), &ACE_OS::fclose);
+          if (pid_file)
             {
-              ACE_OS::fprintf (pid, "%ld\n",
-                               static_cast<long> (ACE_OS::getpid ()));
-              ACE_OS::fclose (pid);
+              ACE_OS::fprintf (pid_file.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
             }
         }
 
@@ -151,8 +152,10 @@ ECT_Throughput::run (int argc, ACE_TCHAR* argv[])
               this->thr_create_flags_ = THR_NEW_LWP;
             }
           else
-            ACE_ERROR ((LM_ERROR,
-                        "%s: ACE_OS::sched_params failed\n", argv[0]));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "%s: ACE_OS::sched_params failed\n", argv[0]));
+            }
         }
 
       if (ACE_OS::thr_setprio (priority) == -1)
@@ -269,13 +272,13 @@ ECT_Throughput::run (int argc, ACE_TCHAR* argv[])
         PortableServer::POA_var poa =
           scheduler_impl._default_POA ();
         PortableServer::ObjectId_var id =
-          poa->servant_to_id (&scheduler_impl);
+          poa->servant_to_id (std::addressof (scheduler_impl));
         poa->deactivate_object (id.in ());
 
         ACE_DEBUG ((LM_DEBUG, "scheduler deactivated\n"));
       }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("ECT_Throughput::run");
     }
@@ -297,7 +300,7 @@ ECT_Throughput::shutdown_consumer (void*)
   // ACE_DEBUG ((LM_DEBUG, "(%t) events received by consumer %d\n", ID));
 
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
-  this->active_count_--;
+  --this->active_count_;
   if (this->active_count_ <= 0)
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -315,7 +318,7 @@ ECT_Throughput::connect_consumers
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
     this->active_count_ = this->n_consumers_;
   }
-  for (int i = 0; i < this->n_consumers_; ++i)
+  for (int i {}; i < this->n_consumers_; ++i)
     {
       char buf[BUFSIZ];
       ACE_OS::sprintf (buf, "consumer_%02d", i);
@@ -325,8 +328,7 @@ ECT_Throughput::connect_consumers
                               this->consumers_ + i,
                               this->n_suppliers_));
 
-      int start = this->consumer_type_start_
-        + i * this->consumer_type_shift_;
+      int const start = this->consumer_type_start_ + i * this->consumer_type_shift_;
 
       this->consumers_[i]->connect (scheduler,
                                     buf,
@@ -341,14 +343,14 @@ ECT_Throughput::connect_suppliers
      (RtecScheduler::Scheduler_ptr scheduler,
       RtecEventChannelAdmin::EventChannel_ptr channel)
 {
-  for (int i = 0; i < this->n_suppliers_; ++i)
+  for (int i {}; i < this->n_suppliers_; ++i)
     {
       char buf[BUFSIZ];
       ACE_OS::sprintf (buf, "supplier_%02d", i);
 
       ACE_NEW (this->suppliers_[i], Test_Supplier (this));
 
-      int start = this->supplier_type_start_ + i*this->supplier_type_shift_;
+      int const start = this->supplier_type_start_ + i*this->supplier_type_shift_;
       this->suppliers_[i]->connect (scheduler,
                                     buf,
                                     this->burst_count_,
@@ -368,7 +370,7 @@ ECT_Throughput::activate_suppliers ()
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
      + ACE_Sched_Params::priority_max (ACE_SCHED_FIFO)) / 2;
 
-  for (int i = 0; i < this->n_suppliers_; ++i)
+  for (int i {}; i < this->n_suppliers_; ++i)
     {
       if (this->suppliers_[i]->activate (this->thr_create_flags_,
                                          1, 0, priority) == -1)
@@ -383,7 +385,7 @@ ECT_Throughput::activate_suppliers ()
 void
 ECT_Throughput::disconnect_suppliers ()
 {
-  for (int i = 0; i < this->n_suppliers_; ++i)
+  for (int i {}; i < this->n_suppliers_; ++i)
     {
       this->suppliers_[i]->disconnect ();
     }
@@ -392,7 +394,7 @@ ECT_Throughput::disconnect_suppliers ()
 void
 ECT_Throughput::disconnect_consumers ()
 {
-  for (int i = 0; i < this->n_consumers_; ++i)
+  for (int i {}; i < this->n_consumers_; ++i)
     {
       this->consumers_[i]->disconnect ();
     }
@@ -401,11 +403,10 @@ ECT_Throughput::disconnect_consumers ()
 void
 ECT_Throughput::dump_results ()
 {
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
 
   ACE_Throughput_Stats consumers;
-  for (int j = 0; j < this->n_consumers_; ++j)
+  for (int j {}; j < this->n_consumers_; ++j)
     {
       ACE_TCHAR buf[BUFSIZ];
       ACE_OS::sprintf (buf, ACE_TEXT("consumer_%02d"), j);
@@ -416,7 +417,7 @@ ECT_Throughput::dump_results ()
   consumers.dump_results (ACE_TEXT("ECT_Consumer/totals"), gsf);
 
   ACE_Throughput_Stats suppliers;
-  for (int i = 0; i < this->n_suppliers_; ++i)
+  for (int i {}; i < this->n_suppliers_; ++i)
     {
       ACE_TCHAR buf[BUFSIZ];
       ACE_OS::sprintf (buf, ACE_TEXT("supplier_%02d"), i);
@@ -463,26 +464,26 @@ ECT_Throughput::parse_args (int argc, ACE_TCHAR *argv [])
 
         case 'h':
           {
-            char* aux;
-                char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ()), ",", &aux);
+            char* aux {};
+            char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ()), ",", &aux);
 
             this->consumer_type_start_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
+                arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->consumer_type_count_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
+                arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->consumer_type_shift_ = ACE_OS::atoi (arg);
           }
           break;
 
         case 'l':
           {
-            char* aux;
-                char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ()), ",", &aux);
+            char* aux {};
+            char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ()), ",", &aux);
 
             this->supplier_type_start_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
+                arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->supplier_type_count_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
+                arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->supplier_type_shift_ = ACE_OS::atoi (arg);
           }
           break;

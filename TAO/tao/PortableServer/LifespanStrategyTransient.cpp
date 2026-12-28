@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/PortableServer/LifespanStrategyTransient.h"
 #include "ace/OS_NS_sys_time.h"
 #include "ace/OS_NS_string.h"
@@ -6,6 +5,7 @@
 #include "tao/PortableServer/Root_POA.h"
 #include "tao/ORB_Constants.h"
 #include "tao/PortableServer/Creation_Time.h"
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -36,8 +36,8 @@ namespace TAO
 
     bool
     LifespanStrategyTransient::validate (CORBA::Boolean is_persistent,
-                                         const TAO::Portable_Server::
-                                         Temporary_Creation_Time
+                                         TAO::Portable_Server::
+                                         Temporary_Creation_Time const
                                          &creation_time) const
     {
       return (!is_persistent && this->creation_time_ == creation_time);
@@ -62,15 +62,14 @@ namespace TAO
                                            CORBA::ULong &starting_at)
     {
       // Copy the persistence byte.
-      buffer[starting_at] = (CORBA::Octet)this->key_type ();
+      buffer[starting_at] = static_cast<CORBA::Octet> (this->key_type ());
       starting_at += this->key_type_length ();
 
 #if (POA_NO_TIMESTAMP == 0)
       // Then copy the timestamp for transient POAs.
-      ACE_OS::memcpy (&buffer[starting_at],
-                      this->creation_time_.creation_time (),
-                      TAO::Portable_Server::Creation_Time::creation_time_length
-                      ());
+      std::memcpy (&buffer[starting_at],
+                   this->creation_time_.creation_time (),
+                   TAO::Portable_Server::Creation_Time::creation_time_length ());
       starting_at += TAO::Portable_Server::Creation_Time::creation_time_length
         ();
 #endif /* POA_NO_TIMESTAMP */
@@ -103,10 +102,10 @@ namespace TAO
     }
 
     CORBA::Object_ptr
-    LifespanStrategyTransient::imr_key_to_object (const TAO::ObjectKey &,
-                                                  const char *) const
+    LifespanStrategyTransient::imr_key_to_object (TAO::ObjectKey const &,
+                                                  char const *) const
     {
-      return CORBA::Object::_nil();
+      return CORBA::Object::_nil ();
     }
   } /* namespace Portable_Server */
 } /* namespace TAO */

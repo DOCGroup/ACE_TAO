@@ -10,6 +10,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 
 Dump_Restore::Dump_Restore (int argc, ACE_TCHAR *argv[])
@@ -27,9 +28,11 @@ Dump_Restore::Dump_Restore (int argc, ACE_TCHAR *argv[])
                       ACE_TEXT ("localhost")) == 0)
     {
       if (ns_context_->open (ACE_Naming_Context::PROC_LOCAL) == -1)
+      {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("%p\n"),
                     ACE_TEXT ("ns_context_->open")));
+      }
     }
   else
     {
@@ -41,9 +44,11 @@ Dump_Restore::Dump_Restore (int argc, ACE_TCHAR *argv[])
         this->name_options_->nameserver_port ();
 
       if (this->ns_context_->open (ACE_Naming_Context::NET_LOCAL) == -1)
+      {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("%p\n"),
                     ACE_TEXT ("ns_context_->open")));
+      }
     }
 
   this->display_menu ();
@@ -51,9 +56,11 @@ Dump_Restore::Dump_Restore (int argc, ACE_TCHAR *argv[])
   if (ACE_Event_Handler::register_stdin_handler (this,
                                                  ACE_Reactor::instance (),
                                                  ACE_Thread_Manager::instance ()) == -1)
+  {
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("%p\n"),
                 ACE_TEXT ("register_stdin_handler")));
+  }
 }
 
 Dump_Restore::~Dump_Restore ()
@@ -83,15 +90,15 @@ Dump_Restore::handle_input (ACE_HANDLE)
   switch (option[0])
     {
     case 'P' :
-    case 'p' :
+    case 'p':
       set_proc_local ();
       break;
     case 'N' :
-    case 'n' :
+    case 'n':
       set_node_local ();
       break;
     case 'H' :
-    case 'h' :
+    case 'h':
       if (::scanf ("%s %hu", buf1, &port) <= 0)
         break;
       set_host (ACE_TEXT_CHAR_TO_TCHAR (buf1), port);
@@ -99,21 +106,23 @@ Dump_Restore::handle_input (ACE_HANDLE)
     case 'F':
     case 'f':
       if (::scanf ("%s", filename_) <= 0)
+      {
         break;
+      }
       if (this->infile_)
         ACE_OS::fclose (this->infile_);
       this->infile_ = ACE_OS::fopen(filename_, ACE_TEXT("r"));
       break;
     case 'B' :
-    case 'b' :
+    case 'b':
       populate (Dump_Restore::BIND);
       break;
     case 'U' :
-    case 'u' :
+    case 'u':
       populate (Dump_Restore::UNBIND);
       break;
     case 'R' :
-    case 'r' :
+    case 'r':
       populate (Dump_Restore::REBIND);
       break;
     case 'D':
@@ -123,10 +132,10 @@ Dump_Restore::handle_input (ACE_HANDLE)
       this->dump ();
       break;
     case 'Q' :
-    case 'q' :
+    case 'q':
       quit ();
       break;
-    default :
+    default:
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Unrecognized command.\n")));
     }
 
@@ -149,11 +158,15 @@ Dump_Restore::display_menu ()
                       ACE_TEXT ("localhost")) == 0)
     {
       if (this->ns_scope_ == ACE_Naming_Context::PROC_LOCAL)
+      {
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("  *** Using Process Local Database ***\n\n")));
+      }
       else
+      {
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("  *** Using Node Local Database ***\n\n")));
+      }
     }
   else
     {
@@ -166,12 +179,16 @@ Dump_Restore::display_menu ()
     }
 
   if (this->infile_)
+  {
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("Input File: %C\n"),
                 this->filename_));
+  }
   else
+  {
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("** No Input File Specified **\n")));
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("<P> Use Process Local Database\n")));
@@ -193,7 +210,6 @@ Dump_Restore::display_menu ()
               ACE_TEXT ("<Q> or ^C (exit)\n")));
 }
 
-
 int
 Dump_Restore::set_proc_local ()
 {
@@ -214,10 +230,12 @@ Dump_Restore::set_proc_local ()
                   -1);
 
   if (this->ns_context_->open (ACE_Naming_Context::PROC_LOCAL) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("%p\n"),
                        ACE_TEXT ("ns_context_->open")),
                       -1);
+  }
 
   return 0;
 }
@@ -241,15 +259,17 @@ Dump_Restore::set_node_local ()
                   -1);
 
   if (ns_context_->open (ACE_Naming_Context::NODE_LOCAL) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("%p\n"),
                        ACE_TEXT ("ns_context_->open")),
                       -1);
+  }
   return 0;
 }
 
 int
-Dump_Restore::set_host (const ACE_TCHAR *hostname,
+Dump_Restore::set_host (ACE_TCHAR const *hostname,
                         int port)
 {
   // Set Name Options
@@ -272,10 +292,12 @@ Dump_Restore::set_host (const ACE_TCHAR *hostname,
 
   // assume net_local context
   if (ns_context_->open (ACE_Naming_Context::NET_LOCAL) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("%p\n"),
                        ACE_TEXT ("ns_context_->open")),
                       -1);
+  }
   return 0;
 }
 
@@ -394,34 +416,38 @@ Dump_Restore::bind (const char *key,
                     const char *value,
                     const char *type)
 {
-  int result = ns_context_->bind (key,
-                                  value,
-                                  type);
+  int const result = ns_context_->bind (key, value, type);
   if (result == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("%p\n"),
                        ACE_TEXT ("ns_context_->bind")),
                       -1);
+  }
   else if (result == 1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("%s%s%s\n"),
                        ACE_TEXT ("key <"),
                        key,
                        ACE_TEXT ("> already bound")),
                       1);
+  }
   return 0;
 }
 
 int
 Dump_Restore::unbind (const char *key)
 {
-  int result = ns_context_->unbind (key);
+  int const result = ns_context_->unbind (key);
 
   if (result == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("%p\n"),
                        ACE_TEXT ("ns_context_->unbind")),
                       -1);
+  }
   return 0;
 }
 
@@ -433,10 +459,12 @@ Dump_Restore::rebind (const char *key,
   if (ns_context_->rebind (key,
                            value,
                            type) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("%p\n"),
                        ACE_TEXT ("ns_context_->rebind")),
                       -1);
+  }
   return 0;
 }
 
@@ -452,7 +480,7 @@ Dump_Restore::dump ()
   ofstream output_file (dump_filename_);
 
   ostream *orig_stream = ACE_Log_Msg::instance ()->msg_ostream ();
-  ACE_Log_Msg::instance ()->msg_ostream (&output_file);
+  ACE_Log_Msg::instance ()->msg_ostream (std::addressof (output_file));
   ACE_Log_Msg::instance ()->clr_flags (ACE_Log_Msg::STDERR | ACE_Log_Msg::LOGGER );
   ACE_Log_Msg::instance ()->set_flags (ACE_Log_Msg::OSTREAM);
 

@@ -1,6 +1,7 @@
 #include "Manager_i.h"
 
 #include <ace/Get_Opt.h>
+#include <memory>
 #include <ace/streams.h>
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -11,7 +12,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     const ACE_TCHAR *ior_arg = ACE_TEXT("manager.ior");
     CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-    ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("r:o:"));
+    ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("r:o:"));
     int c;
     while ((c = get_opts ()) != -1)
     {
@@ -31,31 +32,31 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
     }
 
-    CORBA::Object_var obj = orb->resolve_initial_references("RootPOA");
-    PortableServer::POA_var poa = PortableServer::POA::_narrow(obj.in());
+    CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
+    PortableServer::POA_var poa = PortableServer::POA::_narrow (obj.in ());
 
-    PortableServer::POAManager_var mgr = poa->the_POAManager();
+    PortableServer::POAManager_var mgr = poa->the_POAManager ();
 
     Manager_i servant(retryCount);
-    PortableServer::ObjectId_var oid = poa->activate_object(&servant);
-    obj = poa->id_to_reference(oid.in());
+    PortableServer::ObjectId_var oid = poa->activate_object (std::addressof (servant));
+    obj = poa->id_to_reference (oid.in ());
     {
-      CORBA::String_var ior = orb->object_to_string(obj.in());
+      CORBA::String_var ior = orb->object_to_string (obj.in ());
       ofstream iorFile(ACE_TEXT_ALWAYS_CHAR(ior_arg));
       iorFile << ior.in() << endl;
     }
 
     cout << "IMR Test Manager activated (servers retry = " << retryCount << ")." << endl;
 
-    mgr->activate();
+      mgr->activate ();
 
-    orb->run();
+      orb->run ();
 
     poa->destroy(1, 1);
-    orb->destroy();
+    orb->destroy ();
     return 0;
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
   {
     cerr << "Manager: " << ex << endl;
   }

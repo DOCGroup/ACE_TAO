@@ -1,15 +1,8 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    Cache_Map_Manager_Test.h
- *
- *  Define class needed for generating templates.
- *
+ *  @file Cache_Map_Manager_Test.h
+ *  @brief Define class needed for generating templates.
  *  @author Kirthika Parameswaran  <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef __ACE_CACHE_MAP_MANAGER_TEST_H
 #define __ACE_CACHE_MAP_MANAGER_TEST_H

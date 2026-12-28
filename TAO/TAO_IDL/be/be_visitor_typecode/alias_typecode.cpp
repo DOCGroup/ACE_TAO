@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file  alias_typecode.cpp
- *
- *  Alias (typedef) TypeCode generation visitor.
- *
+ *  @file alias_typecode.cpp
+ *  @brief Alias (typedef) TypeCode generation visitor.
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #include "typecode.h"
 
@@ -23,10 +17,8 @@ TAO::be_visitor_alias_typecode::visit_typedef (be_typedef * node)
 {
   be_type * const base = dynamic_cast<be_type*> (node->base_type ());
 
-
   return this->common (node, base, "tk_alias");
 }
-
 
 int
 TAO::be_visitor_alias_typecode::visit_valuebox (be_valuebox * node)
@@ -39,7 +31,7 @@ TAO::be_visitor_alias_typecode::visit_valuebox (be_valuebox * node)
 int
 TAO::be_visitor_alias_typecode::common (be_type * node,
                                         be_type * base,
-                                        const char * tctype)
+                                        char const * tctype)
 {
   TAO_OutStream & os = *this->ctx_->stream ();
 
@@ -50,10 +42,12 @@ TAO::be_visitor_alias_typecode::common (be_type * node,
       be_fixed * const fixed = dynamic_cast<be_fixed *> (base);
 
       if (fixed == nullptr)
-        return -1;
+        {
+          return -1;
+        }
 
-      const ACE_CDR::ULong digits = fixed->digits ()->ev ()->u.ulval;
-      const ACE_CDR::ULong scale = fixed->scale ()->ev ()->u.ulval;
+      ACE_CDR::ULong const digits = fixed->digits ()->ev ()->u.ulval;
+      ACE_CDR::ULong const scale = fixed->scale ()->ev ()->u.ulval;
 
       os << "#ifndef _TAO_TYPECODE_FIXED_" << digits << "_" << scale << "_GUARD" << be_nl
          << "#define _TAO_TYPECODE_FIXED_" << digits << "_" << scale << "_GUARD" << be_nl
@@ -62,8 +56,8 @@ TAO::be_visitor_alias_typecode::common (be_type * node,
          << digits << "," << be_nl
          << scale << ");" << be_uidt_nl
          << "static ::CORBA::TypeCode_ptr const _tao_tc_fixed_"
-         << digits << "_" << scale << "_ptr = &_tao_tc_fixed_"
-         << digits << "_" << scale << ";" << be_nl
+         << digits << "_" << scale << "_ptr = std::addressof (_tao_tc_fixed_"
+         << digits << "_" << scale << ");" << be_nl
          << "#endif /* _TAO_TYPECODE_FIXED_" << digits << "_" << scale << "_GUARD */" << be_nl_2;
     }
 
@@ -92,7 +86,7 @@ TAO::be_visitor_alias_typecode::common (be_type * node,
     << "::CORBA::" << tctype << "," << be_nl
     << "\"" << node->repoID () << "\"," << be_nl
     << "\"" << node->original_local_name () << "\"," << be_nl
-    << "&";
+    << "std::addressof (";
 
   if (this->gen_base_typecode_name (base) != 0)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -101,12 +95,13 @@ TAO::be_visitor_alias_typecode::common (be_type * node,
                        ACE_TEXT ("TypeCode name.\n")),
                        -1);
 
-
-  os << ");" << be_uidt_nl
+  os << "));" << be_uidt_nl
      << be_uidt_nl;
 
   if (this->gen_typecode_ptr (node) != 0)
-    return -1;
+    {
+      return -1;
+    }
 
   return 0;
 }

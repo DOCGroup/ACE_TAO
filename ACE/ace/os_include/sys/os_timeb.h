@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_timeb.h
- *
- *  additional definitions for date and time
- *
+ *  @file os_timeb.h
+ *  @brief additional definitions for date and time
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_SYS_OS_TIMEB_H
 #define ACE_OS_INCLUDE_SYS_OS_TIMEB_H

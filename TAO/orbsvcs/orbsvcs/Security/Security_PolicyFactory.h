@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file Security_PolicyFactory.h
- *
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SECURITY_POLICY_FACTORY_H
 #define TAO_SECURITY_POLICY_FACTORY_H
@@ -48,8 +42,8 @@ namespace TAO
         public ::CORBA::LocalObject
     {
     public:
-      virtual CORBA::Policy_ptr create_policy (CORBA::PolicyType type,
-                                               const CORBA::Any & value);
+      CORBA::Policy_ptr create_policy (CORBA::PolicyType type,
+                                       CORBA::Any const & value) override;
     };
   } // End Security namespace
 }  // End TAO namespace

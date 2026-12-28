@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 #ifndef OPTIONS_H
 #define OPTIONS_H
 
@@ -10,14 +9,21 @@
 
 #include "ace/Profile_Timer.h"
 
+/**
+ * @class Options
+ * @brief Singleton storing Event Server configuration and run statistics.
+ */
 class Options
 {
-  // = TITLE
-  //     Option Singleton for Event Server.
 public:
+  Options (Options const &) = delete;
+  Options (Options &&) = delete;
+  Options &operator= (Options const &) = delete;
+  Options &operator= (Options &&) = delete;
   static Options *instance ();
   // Singleton access point.
 
+  /// Parse command-line arguments and set the options.
   void parse_args (int argc, ACE_TCHAR *argv[]);
   // Parse the command-line arguments and set the options.
 
@@ -49,7 +55,6 @@ public:
   void iterations (size_t n);
   size_t iterations ();
 
-  // Set/get threading flags.
   void t_flags (long flag);
   long t_flags ();
 
@@ -67,7 +72,7 @@ public:
   // Enabled if we're in verbose mode.
   int verbose ();
 
-  // Print the results to the STDERR.
+  /// Print the run results to standard error.
   void print_results ();
 
 private:
@@ -75,13 +80,14 @@ private:
   Options ();
   ~Options ();
 
+  /// Time the process.
   ACE_Profile_Timer itimer_;
-  // Time the process.
 
   size_t thr_count_;
   // Number of threads to spawn.
 
-  long t_flags_;
+  /// Flags to @c thr_create.
+  long t_flags_ {};
   // Flags to <thr_create>.
 
   size_t high_water_mark_;
@@ -93,7 +99,7 @@ private:
   size_t message_size_;
   // Size of a message.
 
-  size_t initial_queue_length_;
+  size_t initial_queue_length_ {};
   // Initial number of items in the queue.
 
   size_t iterations_;

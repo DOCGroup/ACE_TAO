@@ -16,16 +16,16 @@
 #include <iostream>
 #include <fstream>
 
-const RtecEventComm::EventSourceID MY_SOURCE_ID  = ACE_ES_EVENT_SOURCE_ANY + 1;
-const RtecEventComm::EventType     MY_EVENT_TYPE = ACE_ES_EVENT_UNDEFINED + 1;
+constexpr RtecEventComm::EventSourceID MY_SOURCE_ID = ACE_ES_EVENT_SOURCE_ANY + 1;
+constexpr RtecEventComm::EventType MY_EVENT_TYPE = ACE_ES_EVENT_UNDEFINED + 1;
 
-const int EVENT_DELAY_MS = 10;
+constexpr int EVENT_DELAY_MS = 10;
 
-ACE_THR_FUNC_RETURN orb_thread(void *orb_ptr)
+ACE_THR_FUNC_RETURN orb_thread (void *orb_ptr)
 {
-  CORBA::ORB_var orb = CORBA::ORB::_duplicate((CORBA::ORB_ptr) orb_ptr);
-  orb->run();
-  return 0;
+  CORBA::ORB_var const orb = CORBA::ORB::_duplicate (static_cast<CORBA::ORB_ptr> (orb_ptr));
+  orb->run ();
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -36,14 +36,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     TAO_EC_Default_Factory::init_svcs ();
 
     // Initialize the ORB.
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-    const ACE_TCHAR* ecname = ACE_TEXT ("EventService");
-    const ACE_TCHAR* remote_ecname = 0;
-    const ACE_TCHAR* iorfile = 0;
-    for (int i = 0; argv[i] != 0; i++) {
+    ACE_TCHAR const * ecname = ACE_TEXT ("EventService");
+    ACE_TCHAR const * remote_ecname = nullptr;
+    ACE_TCHAR const * iorfile = nullptr;
+    for (int i = 0; argv[i] != nullptr; ++i) {
       if (ACE_OS::strcmp(argv[i], ACE_TEXT("-ecname")) == 0) {
-        if (argv[i+1] != 0) {
+        if (argv[i + 1] != nullptr) {
           i++;
           ecname = argv[i];
         } else {
@@ -51,7 +51,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       }
       if (ACE_OS::strcmp(argv[i], ACE_TEXT("-gateway")) == 0) {
-        if (argv[i+1] != 0) {
+        if (argv[i + 1] != nullptr) {
           i++;
           remote_ecname = argv[i];
         } else {
@@ -59,7 +59,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       }
       if (ACE_OS::strcmp(argv[i], ACE_TEXT("-iorfile")) == 0) {
-        if (argv[i+1] != 0) {
+        if (argv[i + 1] != nullptr) {
           i++;
           iorfile = argv[i];
         }
@@ -68,46 +68,41 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Get the POA
     CORBA::Object_var object = orb->resolve_initial_references ("RootPOA");
-    PortableServer::POA_var poa = PortableServer::POA::_narrow (object.in ());
-    PortableServer::POAManager_var poa_manager = poa->the_POAManager ();
+    PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
+    PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
     poa_manager->activate ();
 
     // Spawn a thread for the orb
-    ACE_Thread_Manager *thread_mgr = ACE_Thread_Manager::instance();
-    thread_mgr->spawn(orb_thread, orb.in());
+    ACE_Thread_Manager * const thread_mgr = ACE_Thread_Manager::instance ();
+    thread_mgr->spawn (orb_thread, orb.in ());
 
     // Create a local event channel and register it with the RootPOA.
     TAO_EC_Event_Channel_Attributes attributes (poa.in (), poa.in ());
-    PortableServer::Servant_var<TAO_EC_Event_Channel> ec_impl =
-      new TAO_EC_Event_Channel(attributes);
+    PortableServer::Servant_var<TAO_EC_Event_Channel> const ec_impl = new TAO_EC_Event_Channel (attributes);
     ec_impl->activate ();
     PortableServer::ObjectId_var oid = poa->activate_object(ec_impl.in());
-    CORBA::Object_var ec_obj = poa->id_to_reference(oid.in());
-    RtecEventChannelAdmin::EventChannel_var ec =
-      RtecEventChannelAdmin::EventChannel::_narrow(ec_obj.in());
+    CORBA::Object_var const ec_obj = poa->id_to_reference(oid.in());
+    RtecEventChannelAdmin::EventChannel_var const ec = RtecEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
 
     // Find the Naming Service.
-    object = orb->resolve_initial_references("NameService");
-    CosNaming::NamingContextExt_var root_context = CosNaming::NamingContextExt::_narrow(object.in());
-    CosNaming::Name_var name = root_context->to_name (ACE_TEXT_ALWAYS_CHAR (ecname));
-    root_context->rebind(name.in(), ec.in());
+    object = orb->resolve_initial_references ("NameService");
+    CosNaming::NamingContextExt_var const root_context = CosNaming::NamingContextExt::_narrow (object.in ());
+    CosNaming::Name_var const name = root_context->to_name (ACE_TEXT_ALWAYS_CHAR (ecname));
+    root_context->rebind (name.in (), ec.in ());
 
     // Get a SupplierAdmin object from the EventChannel.
-    RtecEventChannelAdmin::SupplierAdmin_var admin = ec->for_suppliers();
+    RtecEventChannelAdmin::SupplierAdmin_var const admin = ec->for_suppliers ();
 
     // Get a ProxyPushConsumer from the SupplierAdmin.
-    RtecEventChannelAdmin::ProxyPushConsumer_var consumer =
-                                        admin->obtain_push_consumer();
+    RtecEventChannelAdmin::ProxyPushConsumer_var const consumer = admin->obtain_push_consumer ();
 
     // Instantiate an EchoEventSupplier_i servant.
-    PortableServer::Servant_var<EchoEventSupplier_i> servant =
-      new EchoEventSupplier_i(orb.in());
+    PortableServer::Servant_var<EchoEventSupplier_i> const servant = new EchoEventSupplier_i (orb.in ());
 
     // Register it with the RootPOA.
     oid = poa->activate_object(servant.in());
-    CORBA::Object_var supplier_obj = poa->id_to_reference(oid.in());
-    RtecEventComm::PushSupplier_var supplier =
-      RtecEventComm::PushSupplier::_narrow(supplier_obj.in());
+    CORBA::Object_var const supplier_obj = poa->id_to_reference(oid.in());
+    RtecEventComm::PushSupplier_var const supplier = RtecEventComm::PushSupplier::_narrow (supplier_obj.in ());
 
     // Publish the events the supplier provides.
     ACE_SupplierQOS_Factory qos;
@@ -121,7 +116,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                      qos.get_SupplierQOS ());
 
     // Create an event (just a string in this case).
-    const CORBA::String_var eventData = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (ecname));
+    CORBA::String_var const eventData = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (ecname));
 
     // Create an event set for one event
     RtecEventComm::EventSet event (1);
@@ -133,32 +128,31 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Initialize data fields in event.
     event[0].data.any_value <<= eventData;
 
-    PortableServer::Servant_var<TAO_EC_Gateway_IIOP> gateway =
-      new TAO_EC_Gateway_IIOP;
-    int gateway_initialized = 0;
+    PortableServer::Servant_var<TAO_EC_Gateway_IIOP> const gateway = new TAO_EC_Gateway_IIOP;
+    bool gateway_initialized {};
 
     std::cout << "Supplier starting sending of events.\n";
 
-    while (1) {
+    while (true) {
       consumer->push (event);
-      ACE_Time_Value tv(0, 1000 * EVENT_DELAY_MS);
-      orb->run(tv);
+      ACE_Time_Value tv (0, 1000 * EVENT_DELAY_MS);
+      orb->run (tv);
 
-      if ((remote_ecname != 0)  && (!gateway_initialized)) {
+      if (remote_ecname != nullptr && !gateway_initialized) {
         try {
           // Get the remote event channel object
           CORBA::Object_var obj = root_context->resolve_str (ACE_TEXT_ALWAYS_CHAR (remote_ecname));
-          RtecEventChannelAdmin::EventChannel_var remote_ec =
+          RtecEventChannelAdmin::EventChannel_var const remote_ec =
             RtecEventChannelAdmin::EventChannel::_narrow(obj.in());
 
-          int ok = 0;
+          bool ok = false;
           if (!CORBA::is_nil(remote_ec.in())) {
             // Now check if we can talk to it...
             try {
               RtecEventChannelAdmin::SupplierAdmin_var adm =
-                remote_ec->for_suppliers();
-              ok = 1;
-            } catch(const CORBA::UserException&) {
+                remote_ec->for_suppliers ();
+              ok = true;
+            } catch (CORBA::UserException const &) {
               // What is the correct exception(s) to catch here?
             }
           }
@@ -166,27 +160,27 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           // There is a good remote event channel so initialize the
           // gateway.
           if (ok) {
-            gateway->init(remote_ec.in(), ec.in());
+            gateway->init (remote_ec.in (), ec.in ());
 
             PortableServer::ObjectId_var gateway_oid =
-              poa->activate_object(gateway.in());
+              poa->activate_object (gateway.in ());
             CORBA::Object_var gateway_obj =
-              poa->id_to_reference(gateway_oid.in());
+              poa->id_to_reference (gateway_oid.in ());
             RtecEventChannelAdmin::Observer_var obs =
-              RtecEventChannelAdmin::Observer::_narrow(gateway_obj.in());
+              RtecEventChannelAdmin::Observer::_narrow (gateway_obj.in ());
             RtecEventChannelAdmin::Observer_Handle local_ec_obs_handle =
               ec->append_observer (obs.in ());
             ACE_UNUSED_ARG (local_ec_obs_handle);
-            gateway_initialized = 1;
+            gateway_initialized = true;
             std::cout << "Gateway initialized\n";
-            if (iorfile != 0) {
+            if (iorfile != nullptr) {
               CORBA::String_var str = orb->object_to_string( ec.in() );
               std::ofstream iorFile( ACE_TEXT_ALWAYS_CHAR(iorfile) );
               iorFile << str.in() << std::endl;
               iorFile.close();
             }
           }
-        } catch(const CosNaming::NamingContext::NotFound&) {
+        } catch (CosNaming::NamingContext::NotFound const &) {
           // Try again later...
         }
       }
@@ -196,7 +190,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     return 0;
   }
-  catch(const CORBA::Exception& exc)
+  catch (CORBA::Exception const &exc)
   {
     std::cerr << "Caught CORBA::Exception" << std::endl << exc << std::endl;
   }

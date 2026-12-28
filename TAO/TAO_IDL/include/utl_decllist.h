@@ -68,48 +68,49 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 #include "TAO_IDL_FE_Export.h"
 #include "utl_list.h"
 
-// List of FE_Declarator nodes
-
-// NOTE: This list class only works correctly because we use single public
-//       inheritance, as opposed to multiple inheritance or public virtual.
-//       It relies on a type-unsafe cast from UTL_List to subclasses, which
-//       will cease to operate correctly if you use either multiple or
-//       public virtual inheritance.
+#include <memory>
 
 class FE_Declarator;
 
+/// List of FE_Declarator nodes.
 class TAO_IDL_FE_Export UTL_DeclList : public UTL_List
 {
 public:
+  UTL_DeclList () = delete;
   // Operations
 
-  // Constructor(s)
   UTL_DeclList (FE_Declarator *s,
                 UTL_DeclList *cdr);
+  UTL_DeclList (UTL_DeclList const &) = delete;
+  UTL_DeclList (UTL_DeclList &&) = delete;
+  UTL_DeclList &operator= (UTL_DeclList const &) = delete;
+  UTL_DeclList &operator= (UTL_DeclList &&) = delete;
+  ~UTL_DeclList () override;
 
-  // Get element
+  /// Get element
   FE_Declarator *head ();
+  FE_Declarator const *head () const;
 
   // Cleanup.
-  virtual void destroy ();
+  void destroy () override;
 
 private:
   // Data
-  FE_Declarator *pd_car_data;   // The element this list stores
+  std::unique_ptr<FE_Declarator> pd_car_data; // The element this list stores
 };
 
-// Active iterator fooor UTL_DeclList
+/// Active iterator for UTL_DeclList.
 class TAO_IDL_FE_Export UTL_DecllistActiveIterator
   : public UTL_ListActiveIterator
 {
 public:
+  UTL_DecllistActiveIterator () = delete;
   // Operations
 
-  // Constructor(s)
-  UTL_DecllistActiveIterator (UTL_DeclList *s);
+  explicit UTL_DecllistActiveIterator (UTL_DeclList *s);
 
-  // Get current item
-  FE_Declarator *item ();
+  /// Get the current item.
+  FE_Declarator *item () const;
 };
 
 #endif           // _UTL_DECLLIST_UTL_DECLLIST_HH

@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    ClientTask.h
- *
+ *  @file ClientTask.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
 
 #ifndef CLIENT_TASK_H
 #define CLIENT_TASK_H
@@ -16,14 +13,16 @@
 class ClientTask : public ACE_Task_Base
 {
 public:
-  ClientTask(Foo_ptr foo,
-              Callback_ptr callback);
+  ClientTask (Foo_ptr foo, Callback_ptr callback);
+  ~ClientTask () override = default;
+  ClientTask (ClientTask const &) = delete;
+  ClientTask (ClientTask &&) = delete;
+  ClientTask & operator= (ClientTask const &) = delete;
+  ClientTask & operator= (ClientTask &&) = delete;
 
-  virtual ~ClientTask();
-
-  virtual int open(void* x = 0);
-  virtual int svc();
-  virtual int close(u_long);
+  int open(void* x = 0) override;
+  int svc () override;
+  int close (u_long) override;
 
 private:
   Foo_var foo_;

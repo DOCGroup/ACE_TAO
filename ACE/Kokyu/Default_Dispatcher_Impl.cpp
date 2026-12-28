@@ -16,7 +16,7 @@ Default_Dispatcher_Impl::Default_Dispatcher_Impl ()
 }
 
 int
-Default_Dispatcher_Impl::init_i (const Dispatcher_Attributes& attrs)
+Default_Dispatcher_Impl::init_i (Dispatcher_Attributes const &attrs)
 {
   //create and init the dispatcher tasks here
 
@@ -47,7 +47,7 @@ Default_Dispatcher_Impl::init_i (const Dispatcher_Attributes& attrs)
   for (;i<size && iter.next (config);iter.advance ())
     {
       //ACE_DEBUG ((LM_DEBUG, "iter = %d\n", i));
-      Dispatcher_Task* task=0;
+      Dispatcher_Task *task {};
       ACE_NEW_RETURN (task,
                       Dispatcher_Task (*config,
                                        ACE_Thread_Manager::instance()),
@@ -73,12 +73,13 @@ Default_Dispatcher_Impl::activate_i ()
   int i;
 
   if (this->activated_)
-    return 0;
+    {
+      return 0;
+    }
 
   for(i=0; i<ntasks_; ++i)
     {
-      Priority_t priority =
-        tasks_[i]->get_curr_config_info ().thread_priority_;
+      Priority_t const priority = tasks_[i]->get_curr_config_info ().thread_priority_;
 
       if (this->tasks_[i]->activate (this->thr_creation_flags_,
                                      1, 1, priority) == -1)
@@ -99,7 +100,7 @@ Default_Dispatcher_Impl::find_task_with_preemption_prio (Priority_t prio)
 {
   int i;
 
-  if (prio >=0)
+  if (prio >= 0)
   {
     for( i=0; i<ntasks_; ++i)
     {
@@ -108,24 +109,27 @@ Default_Dispatcher_Impl::find_task_with_preemption_prio (Priority_t prio)
     }
   }
 
-  return 0;
+  return nullptr;
 }
 
 int
-Default_Dispatcher_Impl::dispatch_i (const Dispatch_Command* cmd,
-                  const QoSDescriptor& qos_info)
+Default_Dispatcher_Impl::dispatch_i (Dispatch_Command const *cmd, QoSDescriptor const &qos_info)
 {
   //delegate to the appropriate task
   if (qos_info.preemption_priority_ < 0)
-    return -1;
+    {
+      return -1;
+    }
 
-  Dispatcher_Task* task =
+  Dispatcher_Task *task =
     find_task_with_preemption_prio (qos_info.preemption_priority_);
 
   //@@VS - We should insert this into the lowest prio queue.
   //How do we know that the last queue is the lowest prio queue.
-  if (task == 0)
-    task = tasks_[ntasks_-1].get ();
+  if (task == nullptr)
+    {
+      task = tasks_[ntasks_-1].get ();
+    }
 
   return task->enqueue (cmd, qos_info);
 }
@@ -141,7 +145,7 @@ Default_Dispatcher_Impl::shutdown_i ()
 
   for(i=0; i<ntasks_; ++i)
     {
-      QoSDescriptor qos_info;
+      QoSDescriptor const qos_info {};
       Shutdown_Task_Command* shutdown_cmd = 0;
       ACE_NEW_RETURN (shutdown_cmd, Shutdown_Task_Command, -1);
       tasks_[i]->enqueue (shutdown_cmd, qos_info);
@@ -161,5 +165,4 @@ Shutdown_Task_Command::execute ()
 {
   return -1;
 }
-
 }

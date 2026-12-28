@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 #ifndef GRAPHABLE_ELEMENT_H
 #define GRAPHABLE_ELEMENT_H
 
@@ -14,7 +13,7 @@ class Graphable_Element : public Name_Binding
 {
 public:
   Graphable_Element (ACE_Name_Binding *entry)
-    : Name_Binding(entry)
+    : Name_Binding (entry)
   {
     sscanf (this->value (), "%d|%f", &this->when_, &this->temp_);
   }
@@ -33,7 +32,7 @@ public:
   // Listing 2
 
   // Listing 3 code/ch21
-  inline bool operator< (const Graphable_Element &other) const
+  inline bool operator< (Graphable_Element const &other) const
   {
     return this->when () < other.when ();
   }
@@ -41,11 +40,11 @@ public:
 
   // Listing 4 code/ch21
 private:
-  int when_;
-  float temp_;
+  int when_ {};
+  float temp_ {};
 };
 
-typedef std::list<Graphable_Element> Graphable_Element_List;
+using Graphable_Element_List = std::list<Graphable_Element>;
 // Listing 4
 
 #endif /* GRAPHABLE_ELEMENT_H */

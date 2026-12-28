@@ -6,7 +6,7 @@
 #include "ace/Log_Msg.h"
 #include <memory>
 
-typedef Magazine* (*Magazine_Creator) ();
+using Magazine_Creator = Magazine *(*) ();
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -19,11 +19,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int retval = dll.open (ACE_DLL_PREFIX ACE_TEXT("DLL_Today"));
 
   if (retval != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p",
-                       "dll.open"),
-                      -1);
-  Magazine_Creator mc;
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p",
+                         "dll.open"),
+                        -1);
+    }
+  Magazine_Creator mc {};
 
   // Cast the void* to non-pointer type first - it's not legal to
   // cast a pointer-to-object directly to a pointer-to-function.
@@ -31,7 +33,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ptrdiff_t tmp = reinterpret_cast<ptrdiff_t> (void_ptr);
   mc = reinterpret_cast<Magazine_Creator> (tmp);
 
-  if (mc == 0)
+  if (mc == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p",
@@ -39,6 +41,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                         -1);
     }
 
+  // Destroy the plugin object before unloading its DLL.
   {
     std::unique_ptr<Magazine> magazine (mc ());
 
@@ -65,7 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   tmp = reinterpret_cast<ptrdiff_t> (void_ptr);
   mc = reinterpret_cast<Magazine_Creator> (tmp);
 
-  if (mc == 0)
+  if (mc == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p",
@@ -73,6 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                         -1);
     }
 
+  // Destroy the plugin object before unloading its DLL.
   {
     std::unique_ptr<Magazine> magazine (mc ());
 

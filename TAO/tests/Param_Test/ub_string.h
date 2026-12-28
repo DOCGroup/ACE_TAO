@@ -1,26 +1,18 @@
-
-//=============================================================================
 /**
- *  @file    ub_string.h
- *
- *   Tests unbounded string
- *
+ *  @file ub_string.h
+ *   @brief Tests unbounded string
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef PARAM_TEST_UNBOUNDED_STRING_H
 #define PARAM_TEST_UNBOUNDED_STRING_H
 
 #include "param_testC.h"
 
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
-//                        test unbounded strings
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+/// test unbounded strings
 class Test_Unbounded_String
 {
 public:
-  /// ctor
   Test_Unbounded_String ();
 
   /// dtor
@@ -30,7 +22,7 @@ public:
   int run_sii_test (Param_Test_ptr objref);
 
   /// return operation name
-  const char *opname () const;
+  char const *opname () const;
 
   /// set values for parameters
   int init_parameters (Param_Test_ptr objref);

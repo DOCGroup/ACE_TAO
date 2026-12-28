@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
  *  @file Refcountable.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -34,7 +31,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 /**
  * @class TAO_Notify_Refcountable
  *
- * @brief Thread-safe refounting, calls the <release> method when refcount falls to 0.
+ * @brief Thread-safe refounting, calls the @c release method when refcount falls to 0.
  *
  *        The refcount is initialized to 0. When an instance of a
  *        derived class becomes owned by a managed pointer
@@ -58,12 +55,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Notify_Serv_Export TAO_Notify_Refcountable
 {
 public:
-  typedef TAO_Notify_Refcountable_Guard_T<TAO_Notify_Refcountable> Ptr;
+  using Ptr = TAO_Notify_Refcountable_Guard_T<TAO_Notify_Refcountable>;
 
-  /// Constructor
   TAO_Notify_Refcountable ();
 
-  /// Destructor
   /// public for stack allocated instances
   virtual ~TAO_Notify_Refcountable ();
 
@@ -73,7 +68,7 @@ public:
   CORBA::ULong _decr_refcnt ();
 
 #if (TAO_NOTIFY_REFCOUNT_DIAGNOSTICS != 0)
-  static void diagnostic_dump( const char* title = 0 );
+  static void diagnostic_dump (char const *title = nullptr);
 #endif
 
 private:

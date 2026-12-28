@@ -1,7 +1,7 @@
 /**
  * @file Bug_1576_Regression_Test.cpp
  *
- * Reproduces the problems reported in bug 1576:
+ * @brief Reproduces the problems reported in bug 1576:
  *   https://github.com/DOCGroup/bugzilla/issues/1576
  *
  * @author Carlos O'Ryan <coryan@atdesk.com>
@@ -17,11 +17,11 @@ run_main (int, ACE_TCHAR *[])
 
   ACE_DLL dll;
 
-  const ACE_TCHAR * dll_name = ACE_TEXT ("NOT_A_DLL") ACE_DLL_SUFFIX;
+  ACE_TCHAR const * dll_name = ACE_TEXT ("NOT_A_DLL") ACE_DLL_SUFFIX;
 
   // Normally applications should check the return value, but if they
   // ignore it...
-  int result = dll.open (dll_name);
+  int const result = dll.open (dll_name);
 
   if(result == -1)
   {

@@ -2,9 +2,7 @@
 #define guard_unbounded_valuetype_sequence_hpp
 /**
  * @file
- *
  * @brief Implement unbounded sequences for value types.
- *
  * @author Carlos O'Ryan
  */
 #include "Unbounded_Valuetype_Allocation_Traits_T.h"
@@ -21,19 +19,19 @@ template<typename object_t, typename object_t_var>
 class unbounded_valuetype_sequence
 {
 public:
-  typedef object_t object_type;
-  typedef object_type * value_type;
-  typedef value_type const const_value_type;
-  typedef ::CORBA::ULong size_type;
+  using object_type = object_t;
+  using value_type = object_type *;
+  using const_value_type = value_type const;
+  using size_type = ::CORBA::ULong;
 
-  typedef details::valuetype_traits<object_type,object_t_var,true> element_traits;
-  typedef details::unbounded_reference_allocation_traits<value_type,element_traits,true> allocation_traits;
+  using element_traits = details::valuetype_traits<object_type, object_t_var, true>;
+  using allocation_traits = details::unbounded_reference_allocation_traits<value_type, element_traits, true>;
 
-  typedef details::valuetype_sequence_element<element_traits> element_type;
-  typedef element_type subscript_type;
-  typedef value_type const & const_subscript_type;
+  using element_type = details::valuetype_sequence_element<element_traits>;
+  using subscript_type = element_type;
+  using const_subscript_type = value_type const &;
 
-  typedef details::generic_sequence<value_type, allocation_traits, element_traits> implementation_type;
+  using implementation_type = details::generic_sequence<value_type, allocation_traits, element_traits>;
 
   inline unbounded_valuetype_sequence()
     : impl_()
@@ -48,6 +46,10 @@ public:
       CORBA::Boolean release)
     : impl_(maximum, length, data, release)
   {}
+  unbounded_valuetype_sequence (unbounded_valuetype_sequence const &) = default;
+  unbounded_valuetype_sequence (unbounded_valuetype_sequence &&) = default;
+  unbounded_valuetype_sequence &operator= (unbounded_valuetype_sequence const &) = default;
+  unbounded_valuetype_sequence &operator= (unbounded_valuetype_sequence &&) = default;
 
   /* Use default ctor, operator= and dtor */
   inline CORBA::ULong maximum() const {
@@ -100,12 +102,15 @@ private:
 };
 
   template <typename stream, typename object_t, typename object_t_var>
-  bool marshal_sequence(stream & strm, const TAO::unbounded_valuetype_sequence<object_t, object_t_var> & source) {
+  bool marshal_sequence (
+    stream &strm,
+    TAO::unbounded_valuetype_sequence<object_t, object_t_var> const &source)
+  {
     ::CORBA::ULong const length = source.length ();
     if (!(strm << length)) {
       return false;
     }
-    for(CORBA::ULong i = 0; i < length; ++i) {
+    for(CORBA::ULong i {}; i < length; ++i) {
       if (!(strm << source[i])) {
         return false;
       }
@@ -115,9 +120,9 @@ private:
 
   template <typename stream, typename object_t, typename object_t_var>
   bool demarshal_sequence(stream & strm, TAO::unbounded_valuetype_sequence <object_t, object_t_var> & target) {
-    typedef typename TAO::unbounded_valuetype_sequence <object_t, object_t_var> sequence;
-    typedef typename sequence::allocation_traits sequence_allocation_traits;
-    ::CORBA::ULong new_length = 0;
+    using sequence = TAO::unbounded_valuetype_sequence<object_t, object_t_var>;
+    using sequence_allocation_traits = typename sequence::allocation_traits;
+    ::CORBA::ULong new_length {};
     if (!(strm >> new_length)) {
       return false;
     }
@@ -128,18 +133,17 @@ private:
                  sequence_allocation_traits::allocbuf_noinit(new_length),
                  true);
     typename sequence::value_type * buffer = tmp.get_buffer();
-    for(CORBA::ULong i = 0; i < new_length; ++i) {
-      if (!(strm >> buffer[i])) {
-        return false;
-      }
+    for(CORBA::ULong i {}; i < new_length; ++i) {
+      if (!(strm >> buffer[i]))
+        {
+          return false;
+        }
     }
     tmp.swap(target);
     return true;
   }
-
 } // namespace TAO
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
 
 #endif // guard_unbounded_valuetype_sequence_hpp

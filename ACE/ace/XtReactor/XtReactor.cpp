@@ -2,6 +2,7 @@
 
 #include "ace/SOCK_Acceptor.h"
 #include "ace/SOCK_Connector.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -54,13 +55,13 @@ ACE_XtReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
                                          ACE_Time_Value *max_wait_time)
 {
   ACE_TRACE ("ACE_XtReactor::wait_for_multiple_events");
-  int nfound;
+  int nfound {};
 
   do
     {
       max_wait_time = this->timer_queue_->calculate_timeout (max_wait_time);
 
-      size_t width = this->handler_rep_.max_handlep1 ();
+      int width = this->wait_set_.select_width ();
       handle_set.rd_mask_ = this->wait_set_.rd_mask_;
       handle_set.wr_mask_ = this->wait_set_.wr_mask_;
       handle_set.ex_mask_ = this->wait_set_.ex_mask_;
@@ -72,9 +73,9 @@ ACE_XtReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
   if (nfound > 0)
     {
 #if !defined (ACE_WIN32)
-      handle_set.rd_mask_.sync (this->handler_rep_.max_handlep1 ());
-      handle_set.wr_mask_.sync (this->handler_rep_.max_handlep1 ());
-      handle_set.ex_mask_.sync (this->handler_rep_.max_handlep1 ());
+      handle_set.rd_mask_.sync (this->wait_set_.select_width ());
+      handle_set.wr_mask_.sync (this->wait_set_.select_width ());
+      handle_set.ex_mask_.sync (this->wait_set_.select_width ());
 #endif /* ACE_WIN32 */
     }
   return nfound; // Timed out or input available
@@ -83,7 +84,7 @@ ACE_XtReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
 void
 ACE_XtReactor::TimerCallbackProc (XtPointer closure, XtIntervalId * /* id */)
 {
-  ACE_XtReactor *self = (ACE_XtReactor *) closure;
+  ACE_XtReactor *const self = static_cast<ACE_XtReactor *> (closure);
   self->timeout_ = 0;
 
   // Deal with any timer events
@@ -101,11 +102,8 @@ ACE_XtReactor::InputCallbackProc (XtPointer closure,
                                   int *source,
                                   XtInputId *)
 {
-  ACE_XtReactor *self = (ACE_XtReactor *) closure;
-  ACE_HANDLE handle = (ACE_HANDLE) *source;
-
-  // my copy isn't const.
-  ACE_Time_Value zero = ACE_Time_Value::zero;
+  ACE_XtReactor *const self = static_cast<ACE_XtReactor *> (closure);
+  ACE_HANDLE const handle = reinterpret_cast<ACE_HANDLE> (*source);
 
   ACE_Select_Reactor_Handle_Set wait_set;
 
@@ -119,10 +117,10 @@ ACE_XtReactor::InputCallbackProc (XtPointer closure,
   if (self->wait_set_.ex_mask_.is_set (handle))
     wait_set.ex_mask_.set_bit (handle);
 
-  int result = ACE_OS::select (*source + 1,
+  int result = ACE_OS::select (wait_set.select_width (),
                                wait_set.rd_mask_,
                                wait_set.wr_mask_,
-                               wait_set.ex_mask_, &zero);
+                               wait_set.ex_mask_, &ACE_Time_Value::zero);
 
   ACE_Select_Reactor_Handle_Set dispatch_set;
 
@@ -146,7 +144,7 @@ ACE_XtReactor::XtWaitForMultipleEvents (int width,
                                         ACE_Time_Value *)
 {
   // Make sure we have a valid context
-  ACE_ASSERT (this->context_ != 0);
+  ACE_ASSERT (this->context_ != nullptr);
 
   // Check to make sure our handle's are all usable.
   ACE_Select_Reactor_Handle_Set temp_set = wait_set;
@@ -155,8 +153,10 @@ ACE_XtReactor::XtWaitForMultipleEvents (int width,
                       temp_set.rd_mask_,
                       temp_set.wr_mask_,
                       temp_set.ex_mask_,
-                      (ACE_Time_Value *) &ACE_Time_Value::zero) == -1)
-    return -1; // Bad file arguments...
+                      std::addressof (ACE_Time_Value::zero)) == -1)
+    {
+      return -1; // Bad file arguments...
+    }
 
   // Instead of waiting using <select>, just use the Xt mechanism to
   // wait for a single event.
@@ -165,7 +165,7 @@ ACE_XtReactor::XtWaitForMultipleEvents (int width,
   ::XtAppProcessEvent (this->context_, XtIMAll);
 
   // Reset the width, in case it changed during the upcalls.
-  width = this->handler_rep_.max_handlep1 ();
+  width = this->wait_set_.select_width ();
 
   // Now actually read the result needed by the <Select_Reactor> using
   // <select>.
@@ -173,7 +173,7 @@ ACE_XtReactor::XtWaitForMultipleEvents (int width,
                          wait_set.rd_mask_,
                          wait_set.wr_mask_,
                          wait_set.ex_mask_,
-                         (ACE_Time_Value *) &ACE_Time_Value::zero);
+                         std::addressof (ACE_Time_Value::zero));
 }
 
 XtAppContext
@@ -196,25 +196,29 @@ ACE_XtReactor::register_handler_i (ACE_HANDLE handle,
   ACE_TRACE ("ACE_XtReactor::register_handler_i");
 
   // Make sure we have a valid context
-  ACE_ASSERT (this->context_ != 0);
+  ACE_ASSERT (this->context_ != nullptr);
 
 #if defined ACE_WIN32
   // Let's handle this special case before we do any real work.
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK))
-    ACE_NOTSUP_RETURN(-1);
+    {
+      ACE_NOTSUP_RETURN (-1);
+    }
 #endif /* ACE_WIN32 */
 
   int result = ACE_Select_Reactor::register_handler_i (handle,
                                                        handler, mask);
   if (result == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   synchronize_XtInput (handle);
   return 0;
 }
 
 int
-ACE_XtReactor::register_handler_i (const ACE_Handle_Set &handles,
+ACE_XtReactor::register_handler_i (ACE_Handle_Set const &handles,
                                    ACE_Event_Handler *handler,
                                    ACE_Reactor_Mask mask)
 {
@@ -232,14 +236,16 @@ ACE_XtReactor::remove_handler_i (ACE_HANDLE handle,
   int result  = ACE_Select_Reactor::remove_handler_i (handle,
                                                       mask);
   if (result == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   synchronize_XtInput (handle);
   return 0;
 }
 
 int
-ACE_XtReactor::remove_handler_i (const ACE_Handle_Set &handles,
+ACE_XtReactor::remove_handler_i (ACE_Handle_Set const &handles,
                                  ACE_Reactor_Mask mask)
 {
   return ACE_Select_Reactor::remove_handler_i (handles,
@@ -254,7 +260,9 @@ ACE_XtReactor::suspend_i (ACE_HANDLE handle)
   int result  = ACE_Select_Reactor::suspend_i (handle);
 
   if (result == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   synchronize_XtInput (handle);
   return 0;
@@ -268,14 +276,16 @@ ACE_XtReactor::resume_i (ACE_HANDLE handle)
   int result  =  ACE_Select_Reactor::resume_i (handle);
 
   if (result == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   synchronize_XtInput (handle);
   return 0;
 }
 
 void
-ACE_XtReactor::synchronize_XtInput(ACE_HANDLE handle)
+ACE_XtReactor::synchronize_XtInput (ACE_HANDLE handle)
 {
   ACE_TRACE ("ACE_XtReactor::synchronize_XtInput");
 
@@ -284,7 +294,7 @@ ACE_XtReactor::synchronize_XtInput(ACE_HANDLE handle)
   // resulting mask is used to find out which XtInput mask we need.
 
   // Find existing handler in linked list.
-  ACE_XtReactorID **XtID = &(this->ids_);
+  ACE_XtReactorID **XtID = std::addressof (this->ids_);
 
   while (*XtID && (*XtID)->handle_ != handle)
     XtID = &((*XtID)->next_);
@@ -293,7 +303,7 @@ ACE_XtReactor::synchronize_XtInput(ACE_HANDLE handle)
   if (*XtID)
     ::XtRemoveInput ((*XtID)->id_);
 
-  int condition = compute_Xt_condition (handle);
+  int const condition = compute_Xt_condition (handle);
 
   if (condition == 0) // No input handler needed.
     {
@@ -314,47 +324,54 @@ ACE_XtReactor::synchronize_XtInput(ACE_HANDLE handle)
       tmp->next_ = this->ids_;
       tmp->handle_ = handle;
       this->ids_ = tmp;
-      XtID = &(this->ids_);
+      XtID = std::addressof (this->ids_);
     }
 
   // Finally, add input handler.
   (*XtID)->id_ = ::XtAppAddInput (this->context_,
-                                  (int) handle,
-                                  reinterpret_cast <XtPointer> (condition),
+                                  static_cast<int> (handle),
+                                  reinterpret_cast<XtPointer> (condition),
                                   InputCallbackProc,
                                   (XtPointer) this);
 }
 
 int
-ACE_XtReactor::compute_Xt_condition(ACE_HANDLE handle)
+ACE_XtReactor::compute_Xt_condition (ACE_HANDLE handle)
 {
   ACE_TRACE ("ACE_XtReactor::compute_Xt_condition");
 
   // Retrieve current wait mask from base class.
   // The returned value is either a combination of READ/WRITE/EXCEPT_MASK
   // or -1.
-  int mask =this->bit_ops(handle,
-                          0,
-                          this->wait_set_,
-                          ACE_Reactor::GET_MASK);
+  int const mask = this->bit_ops (handle, 0, this->wait_set_, ACE_Reactor::GET_MASK);
 
   if (mask == -1) // No active mask.
     return 0;
 
- int condition = 0;
+ int condition {};
 
 #if !defined ACE_WIN32
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK))
-    ACE_SET_BITS (condition, XtInputReadMask);
+    {
+      ACE_SET_BITS (condition, XtInputReadMask);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK))
-    ACE_SET_BITS (condition, XtInputWriteMask);
+    {
+      ACE_SET_BITS (condition, XtInputWriteMask);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK))
-    ACE_SET_BITS (condition, XtInputExceptMask);
+    {
+      ACE_SET_BITS (condition, XtInputExceptMask);
+    }
 #else
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK))
-    ACE_SET_BITS (condition, XtInputReadWinsock);
+    {
+      ACE_SET_BITS (condition, XtInputReadWinsock);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK))
-    ACE_SET_BITS (condition, XtInputWriteWinsock);
+    {
+      ACE_SET_BITS (condition, XtInputWriteWinsock);
+    }
   // EXCEPT_MASK is not supported for WIN32. As this was
   // already handled in register_handler_i, no check here.
 #endif /* !ACE_WIN32 */
@@ -369,14 +386,14 @@ void
 ACE_XtReactor::reset_timeout ()
 {
   // Make sure we have a valid context
-  ACE_ASSERT (this->context_ != 0);
+  ACE_ASSERT (this->context_ != nullptr);
 
   if (timeout_)
     ::XtRemoveTimeOut (timeout_);
   timeout_ = 0;
 
   ACE_Time_Value *max_wait_time =
-    this->timer_queue_->calculate_timeout (0);
+    this->timer_queue_->calculate_timeout (nullptr);
 
   if (max_wait_time)
     timeout_ = ::XtAppAddTimeOut (this->context_,
@@ -388,7 +405,7 @@ ACE_XtReactor::reset_timeout ()
 int
 ACE_XtReactor::reset_timer_interval
   (long timer_id,
-   const ACE_Time_Value &interval)
+   ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_XtReactor::reset_timer_interval");
   ACE_MT (ACE_GUARD_RETURN (ACE_Select_Reactor_Token, ace_mon, this->token_, -1));
@@ -408,9 +425,9 @@ ACE_XtReactor::reset_timer_interval
 
 long
 ACE_XtReactor::schedule_timer (ACE_Event_Handler *event_handler,
-                const void *arg,
-                const ACE_Time_Value &delay,
-                               const ACE_Time_Value &interval)
+                               void const *arg,
+                               ACE_Time_Value const &delay,
+                               ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_XtReactor::schedule_timer");
   ACE_MT (ACE_GUARD_RETURN (ACE_Select_Reactor_Token, ace_mon, this->token_, -1));
@@ -436,7 +453,9 @@ ACE_XtReactor::cancel_timer (ACE_Event_Handler *handler,
 
   if (ACE_Select_Reactor::cancel_timer (handler,
                                         dont_call_handle_close) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       this->reset_timeout ();
@@ -446,7 +465,7 @@ ACE_XtReactor::cancel_timer (ACE_Event_Handler *handler,
 
 int
 ACE_XtReactor::cancel_timer (long timer_id,
-                             const void **arg,
+                             void const **arg,
                              int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_XtReactor::cancel_timer");
@@ -454,7 +473,9 @@ ACE_XtReactor::cancel_timer (long timer_id,
   if (ACE_Select_Reactor::cancel_timer (timer_id,
                                         arg,
                                         dont_call_handle_close) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       this->reset_timeout ();

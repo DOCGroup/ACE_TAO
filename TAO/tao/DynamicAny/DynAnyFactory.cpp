@@ -1,12 +1,7 @@
-//=============================================================================
 /**
- *  @file    DynAnyFactory.cpp
- *
+ *  @file DynAnyFactory.cpp
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
-//=============================================================================
-
-
 #include "tao/AnyTypeCode/AnyTypeCode_methods.h"
 
 #include "tao/DynamicAny/DynAnyFactory.h"
@@ -24,10 +19,10 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 DynamicAny::DynAny_ptr
-TAO_DynAnyFactory::create_dyn_any (const CORBA::Any & value)
+TAO_DynAnyFactory::create_dyn_any (CORBA::Any const& value)
 {
   return
-    TAO::MakeDynAnyUtils::make_dyn_any_t<const CORBA::Any&> (
+    TAO::MakeDynAnyUtils::make_dyn_any_t<CORBA::Any const&> (
       value._tao_get_typecode (),
       value,
       true );  // Allow truncation
@@ -47,10 +42,10 @@ TAO_DynAnyFactory::create_dyn_any_from_type_code (CORBA::TypeCode_ptr type)
 
 DynamicAny::DynAny_ptr
 TAO_DynAnyFactory::create_dyn_any_without_truncation (
-  const CORBA::Any &value)
+  CORBA::Any const& value)
 {
   return
-    TAO::MakeDynAnyUtils::make_dyn_any_t<const CORBA::Any&> (
+    TAO::MakeDynAnyUtils::make_dyn_any_t<CORBA::Any const&> (
       value._tao_get_typecode (),
       value,
       false );  // Do NOT allow truncation
@@ -58,7 +53,7 @@ TAO_DynAnyFactory::create_dyn_any_without_truncation (
 
 DynamicAny::DynAnySeq *
 TAO_DynAnyFactory::create_multiple_dyn_anys (
-    const DynamicAny::AnySeq &values,
+    DynamicAny::AnySeq const& values,
     ::CORBA::Boolean allow_truncate)
 {
   // NOTE: Since each any is self contained and holds a streamed
@@ -69,7 +64,7 @@ TAO_DynAnyFactory::create_multiple_dyn_anys (
   // within each any, indirection will occur if a DynValue
   // self references with one of its own members.
 
-  const CORBA::ULong length = values.length ();
+  CORBA::ULong const length = values.length ();
 
   DynamicAny::DynAnySeq_var retseq;
   ACE_NEW_THROW_EX (
@@ -78,7 +73,7 @@ TAO_DynAnyFactory::create_multiple_dyn_anys (
     CORBA::NO_MEMORY ());
   retseq->length (length);
 
-  for (CORBA::ULong i= 0u; i < length; ++i)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       retseq[i]=
         (allow_truncate ?
@@ -91,7 +86,7 @@ TAO_DynAnyFactory::create_multiple_dyn_anys (
 
 DynamicAny::AnySeq *
 TAO_DynAnyFactory::create_multiple_anys (
-    const DynamicAny::DynAnySeq &values)
+    DynamicAny::DynAnySeq const& values)
 {
   // NOTE: Since each any is self contained and holds a streamed
   // representation of the DynAny contents, it is not possible
@@ -101,7 +96,7 @@ TAO_DynAnyFactory::create_multiple_anys (
   // within each any, indirection will occur if a DynValue
   // self references with one of its own members.
 
-  const CORBA::ULong length = values.length ();
+  CORBA::ULong const length = values.length ();
 
   DynamicAny::AnySeq_var retseq;
   ACE_NEW_THROW_EX (
@@ -110,7 +105,7 @@ TAO_DynAnyFactory::create_multiple_anys (
     CORBA::NO_MEMORY ());
   retseq->length (length);
 
-  for (CORBA::ULong i= 0u; i < length; ++i)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       retseq[i]= *values[i]->to_any ();
     }
@@ -127,7 +122,7 @@ TAO_DynAnyFactory::unalias (CORBA::TypeCode_ptr tc)
 
   while (tck == CORBA::tk_alias)
     {
-      CORBA::TypeCode_var temp = tc->content_type ();
+      CORBA::TypeCode_var const temp = tc->content_type ();
 
       tck = TAO_DynAnyFactory::unalias (temp.in ());
     }

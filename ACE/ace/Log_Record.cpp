@@ -1,4 +1,5 @@
 #include "ace/Log_Record.h"
+#include <iterator>
 
 #include "ace/Log_Msg.h"
 #include "ace/ACE.h"
@@ -63,7 +64,7 @@ namespace
     };
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 ACE_Log_Record::priority_name (ACE_Log_Priority p)
 {
   return ace_priority_names[ACE::log2 (p)];
@@ -71,7 +72,7 @@ ACE_Log_Record::priority_name (ACE_Log_Priority p)
 
 void
 ACE_Log_Record::priority_name (ACE_Log_Priority p,
-                               const ACE_TCHAR *name)
+                               ACE_TCHAR const *name)
 {
   // Name must be a statically allocated string
   ace_priority_names[ACE::log2 (p)] = name;
@@ -119,7 +120,7 @@ ACE_Log_Record::dump () const
 }
 
 int
-ACE_Log_Record::msg_data (const ACE_TCHAR *data)
+ACE_Log_Record::msg_data (ACE_TCHAR const *data)
 {
   // ACE_TRACE ("ACE_Log_Record::msg_data");
   size_t const newlen = ACE_OS::strlen (data) + 1;  // Will need room for '\0'
@@ -166,7 +167,7 @@ ACE_Log_Record::ACE_Log_Record (ACE_Log_Priority lp,
 }
 
 ACE_Log_Record::ACE_Log_Record (ACE_Log_Priority lp,
-                                const ACE_Time_Value &ts,
+                                ACE_Time_Value const &ts,
                                 long p)
   : length_ (0),
     type_ (ACE_UINT32 (lp)),
@@ -227,7 +228,7 @@ ACE_Log_Record::ACE_Log_Record ()
 }
 
 int
-ACE_Log_Record::format_msg (const ACE_TCHAR host_name[],
+ACE_Log_Record::format_msg (ACE_TCHAR const host_name[],
                             u_long verbose_flag,
                             ACE_TCHAR *verbose_msg, size_t verbose_msg_size)
 {
@@ -240,11 +241,11 @@ ACE_Log_Record::format_msg (const ACE_TCHAR host_name[],
       || ACE_BIT_ENABLED (verbose_flag,
                           ACE_Log_Msg::VERBOSE_LITE))
     {
-      ACE_Time_Value reftime (this->secs_, this->usecs_);
-      if (nullptr == ACE::timestamp (reftime,
-                               timestamp,
-                               sizeof (timestamp) / sizeof (ACE_TCHAR)))
+      ACE_Time_Value const reftime (this->secs_, this->usecs_);
+      if (nullptr == ACE::timestamp (reftime, timestamp, std::size (timestamp)))
+      {
         return -1;
+      }
 
       // Historical timestamp in VERBOSE[_LITE] used 3 places for partial sec.
       // 012345678901234567890123456
@@ -255,7 +256,7 @@ ACE_Log_Record::format_msg (const ACE_TCHAR host_name[],
   if (ACE_BIT_ENABLED (verbose_flag,
                        ACE_Log_Msg::VERBOSE))
     {
-      const ACE_TCHAR *lhost_name = ((host_name == nullptr)
+      ACE_TCHAR const *lhost_name = ((host_name == nullptr)
                                       ? ACE_TEXT ("<local_host>")
                                       : host_name);
       ACE_OS::snprintf (verbose_msg, verbose_msg_size,
@@ -270,15 +271,19 @@ ACE_Log_Record::format_msg (const ACE_TCHAR host_name[],
                        this->msg_data_);
     }
   else if (ACE_BIT_ENABLED (verbose_flag, ACE_Log_Msg::VERBOSE_LITE))
-    ACE_OS::snprintf (verbose_msg, verbose_msg_size,
-                     ACE_TEXT ("%") ACE_TEXT_PRIs
-                     ACE_TEXT ("@%") ACE_TEXT_PRIs
-                     ACE_TEXT ("@%") ACE_TEXT_PRIs,
-                     timestamp,
-                     ACE_Log_Record::priority_name (ACE_Log_Priority (this->type_)),
-                     this->msg_data_);
+    {
+      ACE_OS::snprintf (verbose_msg, verbose_msg_size,
+                       ACE_TEXT ("%") ACE_TEXT_PRIs
+                       ACE_TEXT ("@%") ACE_TEXT_PRIs
+                       ACE_TEXT ("@%") ACE_TEXT_PRIs,
+                       timestamp,
+                       ACE_Log_Record::priority_name (ACE_Log_Priority (this->type_)),
+                       this->msg_data_);
+    }
   else
+  {
     ACE_OS::strcpy (verbose_msg, this->msg_data_);
+  }
   return 0;
 }
 
@@ -286,18 +291,20 @@ inline bool
 log_priority_enabled(ACE_Log_Category_TSS* category, ACE_Log_Priority priority)
 {
   if (category && !category->log_priority_enabled (priority))
+  {
     return false;
+  }
   return ACE_LOG_MSG->log_priority_enabled (priority);
 }
 
 int
-ACE_Log_Record::print (const ACE_TCHAR host_name[],
+ACE_Log_Record::print (ACE_TCHAR const host_name[],
                        u_long verbose_flag,
                        FILE *fp)
 {
   if ( log_priority_enabled(this->category(), ACE_Log_Priority (this->type_)) )
     {
-      ACE_TCHAR *verbose_msg = nullptr;
+      ACE_TCHAR *verbose_msg {};
 #if defined (ACE_HAS_ALLOC_HOOKS)
       ACE_ALLOCATOR_RETURN (verbose_msg, static_cast<ACE_TCHAR *>(ACE_Allocator::instance()->malloc(sizeof(ACE_TCHAR) * MAXVERBOSELOGMSGLEN)), -1);
 #else
@@ -318,9 +325,13 @@ ACE_Log_Record::print (const ACE_TCHAR host_name[],
                                                          verbose_msg);
               // We should have written everything
               if (fwrite_result != verbose_msg_len)
-                result = -1;
+                {
+                  result = -1;
+                }
               else
-                ACE_OS::fflush (fp);
+                {
+                  ACE_OS::fflush (fp);
+                }
             }
         }
 
@@ -333,17 +344,18 @@ ACE_Log_Record::print (const ACE_TCHAR host_name[],
       return result;
     }
   else
+  {
     return 0;
+  }
 }
 
 int
 operator<< (ACE_OutputCDR &cdr,
-            const ACE_Log_Record &log_record)
+            ACE_Log_Record const &log_record)
 {
   // The written message length can't be more than 32 bits (ACE_CDR::ULong)
   // so reduce it here if needed.
-  ACE_CDR::ULong u_msglen =
-    ACE_Utils::truncate_cast<ACE_CDR::ULong> (log_record.msg_data_len ());
+  ACE_CDR::ULong const u_msglen = ACE_Utils::truncate_cast<ACE_CDR::ULong> (log_record.msg_data_len ());
 
   // Insert each field from <log_record> into the output CDR stream.
   cdr << ACE_CDR::Long (log_record.type ());
@@ -390,7 +402,9 @@ operator>> (ACE_InputCDR &cdr,
 #endif /* ACE_USES_WCHAR */
     log_msg[buffer_len] = '\0';
     if (-1 == log_record.msg_data (log_msg))
+    {
       return -1;
+    }
   }
   return cdr.good_bit ();
 }
@@ -398,13 +412,13 @@ operator>> (ACE_InputCDR &cdr,
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
 
 int
-ACE_Log_Record::print (const ACE_TCHAR host_name[],
+ACE_Log_Record::print (ACE_TCHAR const host_name[],
                        u_long verbose_flag,
                        ACE_OSTREAM_TYPE &s)
 {
   if ( log_priority_enabled(this->category(), ACE_Log_Priority (this->type_)) )
     {
-      ACE_TCHAR* verbose_msg = nullptr;
+      ACE_TCHAR* verbose_msg {};
       ACE_NEW_RETURN (verbose_msg, ACE_TCHAR[MAXVERBOSELOGMSGLEN], -1);
 
       int const result = this->format_msg (host_name, verbose_flag, verbose_msg,

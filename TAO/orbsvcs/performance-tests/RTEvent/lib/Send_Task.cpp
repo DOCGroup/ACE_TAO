@@ -1,6 +1,5 @@
 /**
  * @file Send_Task.cpp
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 
@@ -51,8 +50,10 @@ Send_Task::stop ()
 int
 Send_Task::svc ()
 {
-  if (this->barrier_ == 0)
+  if (this->barrier_ == nullptr)
+  {
     return -1;
+  }
 
   this->barrier_->wait ();
 
@@ -64,7 +65,6 @@ Send_Task::svc ()
               "iterations = %d, period = %d, event_type = %d\n",
               this->iterations_, this->period_in_usecs_,
               this->event_type_));
-
 
   int start_i = 0;
   if (this->iterations_ == 0)
@@ -109,7 +109,7 @@ Send_Task::svc ()
           // push one event...
           this->supplier_->push (event);
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("Caught exception:");
         }

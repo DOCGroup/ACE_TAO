@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 #ifndef SP_ACCEPTOR_H
 #define SP_ACCEPTOR_H
 
@@ -25,11 +24,15 @@ class Svc_Handler : public ACE_Svc_Handler <ACE_SPIPE_STREAM, ACE_NULL_SYNCH>, p
 {
 public:
   Svc_Handler ();
-  ~Svc_Handler ();
+  ~Svc_Handler () override;
+  Svc_Handler (Svc_Handler const &) = delete;
+  Svc_Handler (Svc_Handler &&) = delete;
+  Svc_Handler &operator= (Svc_Handler const &) = delete;
+  Svc_Handler &operator= (Svc_Handler &&) = delete;
 
-  virtual int open (void *);
+  int open (void *) override;
 
-  virtual void handle_read_stream (const ACE_Asynch_Read_Stream::Result &result);
+  void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result) override;
   // This is called when asynchronous read from the socket complete
   // Handle data from the client.
 
@@ -42,21 +45,25 @@ class IPC_Server : public ACE_Oneshot_Acceptor<Svc_Handler, ACE_SPIPE_ACCEPTOR>
 {
 public:
   IPC_Server ();
-  ~IPC_Server ();
+  ~IPC_Server () override;
+  IPC_Server (IPC_Server const &) = delete;
+  IPC_Server (IPC_Server &&) = delete;
+  IPC_Server &operator= (IPC_Server const &) = delete;
+  IPC_Server &operator= (IPC_Server &&) = delete;
 
   // = Dynamic linking hooks.
-  virtual int init (int argc, ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR *argv[]) override;
   // Initialize the network server.
 
-  virtual int fini ();
+  int fini () override;
   // Close down the server.
 
+  /// Run the interactive service.
   virtual int svc ();
-  // Run the interative service.
 
 private:
+  /// Parse command-line arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);
-  // Parse command-line arguments.
 
   int n_threads_;
   // Size of thread pool to use.
@@ -64,11 +71,11 @@ private:
   ACE_TCHAR rendezvous_[MAXPATHLEN + 1];
   // Meeting place for pipe.
 
-  int shutdown_;
+  int shutdown_ {};
   // Keeps track of when we shut down due to receipt of the SIGINT
   // signal.
 
-  int handle_signal (int signum, siginfo_t *, ucontext_t *);
+  int handle_signal (int signum, siginfo_t *, ucontext_t *) override;
   // Signal handler method.
 };
 

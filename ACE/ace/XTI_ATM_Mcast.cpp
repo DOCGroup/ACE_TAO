@@ -27,7 +27,7 @@ ACE_XTI_ATM_Mcast::ACE_XTI_ATM_Mcast ()
 
 int
 ACE_XTI_ATM_Mcast::add_leaf (ACE_TLI_Stream &current_stream,
-                             const ACE_Addr &remote_sap,
+                             ACE_Addr const &remote_sap,
                              ACE_INT32 leaf_id,
                              ACE_Time_Value *timeout)
 {
@@ -36,7 +36,7 @@ ACE_XTI_ATM_Mcast::add_leaf (ACE_TLI_Stream &current_stream,
   struct netbuf call_req;
   memset(&call_req, 0, sizeof(call_req));
   call_req.len = remote_sap.get_size ();
-  call_req.buf = (char *)remote_sap.get_addr ();
+  call_req.buf = static_cast<char *> (remote_sap.get_addr ());
 
   if (::t_addleaf(current_stream.get_handle(),
                   leaf_id,
@@ -47,15 +47,21 @@ ACE_XTI_ATM_Mcast::add_leaf (ACE_TLI_Stream &current_stream,
         {
           int const event = ACE_OS::t_look(current_stream.get_handle());
           if (event != TNODATA && event != T_DATA)
-            return -1;
+            {
+              return -1;
+            }
           else
-            // If this doesn't work for asynchronous calls we need to call
-            // the XTI/ATM t_rcvleafchange() function to check for t_addleaf
-            // completion.
-            return complete (current_stream, 0, timeout);
+            {
+              // If this doesn't work for asynchronous calls we need to call
+              // the XTI/ATM t_rcvleafchange() function to check for t_addleaf
+              // completion.
+              return complete (current_stream, 0, timeout);
+            }
         }
       else
-        return -1;
+        {
+          return -1;
+        }
     }
 
   return 0;

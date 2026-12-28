@@ -16,23 +16,27 @@ public:
     :Kokyu::Dispatch_Command(1),id_(i)
   {
   }
-  int execute ();
+  MyCommand (MyCommand const &) = delete;
+  MyCommand (MyCommand &&) = delete;
+  MyCommand &operator= (MyCommand const &) = delete;
+  MyCommand &operator= (MyCommand &&) = delete;
+  int execute () override;
 
 private:
   int id_;
 };
 
-int MyCommand::execute()
+int MyCommand::execute ()
 {
-  ACE_hthread_t thr_handle;
+  ACE_hthread_t thr_handle {};
   ACE_Thread::self (thr_handle);
-  int prio;
+  int prio {};
 
   if (ACE_Thread::getprio (thr_handle, prio) == -1)
   {
     if (errno == ENOTSUP)
     {
-      ACE_DEBUG((LM_DEBUG,
+      ACE_DEBUG ((LM_DEBUG,
                  ACE_TEXT ("getprior not supported on this platform\n")
                ));
       return 0;
@@ -43,15 +47,15 @@ int MyCommand::execute()
                       -1);
   }
 
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%t|prio=%d) | command %d executed\n"),
-                prio, id_));
-    return 0;
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%t|prio=%d) | command %d executed\n"),
+              prio, id_));
+  return 0;
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR** argv)
+int ACE_TMAIN (int argc, ACE_TCHAR **argv)
 {
-  Kokyu::ConfigInfoSet config_info(3);
+  Kokyu::ConfigInfoSet config_info (3);
 
   int  hi_prio, me_prio, lo_prio;
   int sched_policy=ACE_SCHED_FIFO;
@@ -61,15 +65,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR** argv)
   if (parse_args (argc, argv) == -1)
     return 0;
 
-  if (ACE_OS::strcasecmp(sched_policy_str.c_str(), "fifo") == 0)
+  if (ACE_OS::strcasecmp (sched_policy_str.c_str (), "fifo") == 0)
     {
       sched_policy = ACE_SCHED_FIFO;
     }
-  else if (ACE_OS::strcasecmp(sched_policy_str.c_str(), "other") == 0)
+  else if (ACE_OS::strcasecmp (sched_policy_str.c_str (), "other") == 0)
     {
       sched_policy = ACE_SCHED_OTHER;
     }
-  else if (ACE_OS::strcasecmp(sched_policy_str.c_str(), "rr") == 0)
+  else if (ACE_OS::strcasecmp (sched_policy_str.c_str (), "rr") == 0)
     {
       sched_policy = ACE_SCHED_RR;
     }
@@ -83,7 +87,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR** argv)
                                                  me_prio);
 
   config_info[0].preemption_priority_ = 1;
-  config_info[0].thread_priority_ = hi_prio ;
+  config_info[0].thread_priority_ = hi_prio;
   config_info[0].dispatching_type_ = Kokyu::FIFO_DISPATCHING;
 
   config_info[1].preemption_priority_ = 2;
@@ -96,7 +100,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR** argv)
 
   attrs.config_info_set_ = config_info;
 
-  ACE_DEBUG ((LM_DEBUG, "before create_dispatcher\n" ));
+  ACE_DEBUG ((LM_DEBUG, "before create_dispatcher\n"));
   std::unique_ptr<Kokyu::Dispatcher>
     disp (Kokyu::Dispatcher_Factory::create_dispatcher (attrs));
 
@@ -121,7 +125,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR** argv)
   if (disp->dispatch (&cmd1, qos1) == -1 ||
       disp->dispatch (&cmd2, qos2) == -1 ||
       disp->dispatch (&cmd3, qos3) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "Error in dispatching command object\n"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Error in dispatching command object\n"), -1);
+    }
 
   if (disp->activate () == -1)
     {

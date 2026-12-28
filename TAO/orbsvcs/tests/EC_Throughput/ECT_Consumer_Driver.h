@@ -1,13 +1,7 @@
-/* -*- C++ -*- */
-//
-// ============================================================================
-//
-// = DESCRIPTION
-//   This test to measure how many events per minute can the EC
-//   process, it also serves as an example how how to encode complex
-//   data types in a octet sequence.
-//
-// ============================================================================
+/**
+ * @file ECT_Consumer_Driver.h
+ * @brief Driver for the remote Event Channel throughput consumer.
+ */
 
 #ifndef ECT_CONSUMER_DRIVER_H
 #define ECT_CONSUMER_DRIVER_H
@@ -24,41 +18,41 @@
 #include "ace/Task.h"
 #include "ace/High_Res_Timer.h"
 
+/// Connects consumers to a remote event channel and reports throughput.
 class ECT_Consumer_Driver : public ECT_Driver
 {
-  //
-  // = TITLE
-  //
-  // = DESCRIPTION
-  //
 public:
   ECT_Consumer_Driver ();
-  virtual ~ECT_Consumer_Driver ();
+  ~ECT_Consumer_Driver () override;
+  ECT_Consumer_Driver (ECT_Consumer_Driver const&) = delete;
+  ECT_Consumer_Driver (ECT_Consumer_Driver&&) = delete;
+  ECT_Consumer_Driver& operator= (ECT_Consumer_Driver const&) = delete;
+  ECT_Consumer_Driver& operator= (ECT_Consumer_Driver&&) = delete;
 
   enum {
     MAX_CONSUMERS = 16
     // Maximum number of consumers.
   };
 
+  /// Connect to the named services, receive events, and print results.
   int run (int argc, ACE_TCHAR* argv[]);
-  // Execute the test.
 
-  virtual void shutdown_consumer (void* consumer_cookie);
+  void shutdown_consumer (void* consumer_cookie) override;
   // Callback method for consumers, each consumer will call this
   // method once it receives all the shutdown events from the
   // suppliers.
 
 private:
+  /// Parse test-specific command-line options.
   int parse_args (int argc, ACE_TCHAR* argv[]);
-  // parse the command line args
 
+  /// Connect and disconnect all configured consumers.
   void connect_consumers (RtecScheduler::Scheduler_ptr scheduler,
                           RtecEventChannelAdmin::EventChannel_ptr local_ec);
   void disconnect_consumers ();
-  // Connect and disconnect the consumers.
 
+  /// Print per-consumer and aggregate throughput results.
   void dump_results ();
-  // Print out the results
 
 private:
   Test_Consumer* consumers_[ECT_Consumer_Driver::MAX_CONSUMERS];
@@ -83,14 +77,14 @@ private:
   int shutdown_event_channel_;
   // If not zero it will shutdown the event channel upon exit.
 
-  const ACE_TCHAR* pid_file_name_;
+  ACE_TCHAR const* pid_file_name_;
   // The name of a file where the process stores its pid
 
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
   // A reference to the ORB, to shut it down properly.
 
   TAO_SYNCH_MUTEX lock_;
-  int active_count_;
+  int active_count_ {};
   // How many consumers are still receiving events.
 };
 

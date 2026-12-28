@@ -1,8 +1,6 @@
-
 #include "Client_Task.h"
 #include "tao/ORB_Core.h"
 #include "TestC.h"
-
 
 Client_Task::Client_Task (CosNaming::NamingContext_ptr root_context,
                           CORBA::ORB_ptr corb,
@@ -20,14 +18,13 @@ Client_Task::svc ()
 {
   try
     {
-      CosNaming::Name name;
-      name.length(1);
-      name[0].id = CORBA::string_dup("Hello");
+      CosNaming::Name name {};
+      name.length (1);
+      name[0].id = CORBA::string_dup ("Hello");
 
-      CORBA::Object_var tmp = root_context_->resolve (name);
+      CORBA::Object_var const tmp = root_context_->resolve (name);
 
-      Test::Hello_var hello =
-        Test::Hello::_narrow(tmp.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
@@ -36,8 +33,7 @@ Client_Task::svc ()
                              1);
         }
 
-      CORBA::String_var the_string =
-        hello->get_string ();
+      CORBA::String_var const the_string = hello->get_string ();
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
                   the_string.in ()));
@@ -50,7 +46,7 @@ Client_Task::svc ()
 
       hello->shutdown ();
     }
-  catch (const CORBA::TRANSIENT& ex)
+  catch (CORBA::TRANSIENT const & ex)
     {
       if (!this->result_)
         {
@@ -63,7 +59,7 @@ Client_Task::svc ()
       ex._tao_print_exception ("Caught exception:");
       return 1;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

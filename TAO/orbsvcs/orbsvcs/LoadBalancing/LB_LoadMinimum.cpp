@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/LoadBalancing/LB_LoadMinimum.h"
 #include "ace/OS_NS_sys_time.h"
 #include "orbsvcs/LoadBalancing/LB_LoadMap.h"
@@ -20,8 +21,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_LB_LoadMinimum::TAO_LB_LoadMinimum (PortableServer::POA_ptr poa)
   : poa_ (PortableServer::POA::_duplicate (poa)),
-    load_map_ (0),
-    lock_ (0),
     properties_ (),
     tolerance_ (TAO_LB::LM_DEFAULT_TOLERANCE),
     dampening_ (TAO_LB::LM_DEFAULT_DAMPENING),
@@ -55,7 +54,7 @@ TAO_LB_LoadMinimum::name ()
 CosLoadBalancing::Properties *
 TAO_LB_LoadMinimum::get_properties ()
 {
-  CosLoadBalancing::Properties * props = 0;
+  CosLoadBalancing::Properties * props {};
   ACE_NEW_THROW_EX (props,
                     CosLoadBalancing::Properties (this->properties_),
                     CORBA::NO_MEMORY (
@@ -69,12 +68,14 @@ TAO_LB_LoadMinimum::get_properties ()
 
 void
 TAO_LB_LoadMinimum::push_loads (
-    const PortableGroup::Location & the_location,
-    const CosLoadBalancing::LoadList & loads)
+    PortableGroup::Location const & the_location,
+    CosLoadBalancing::LoadList const & loads)
 {
   // Only the first load is used by this load balancing strategy.
   if (loads.length () == 0)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   CosLoadBalancing::Load load;  // Unused
 
@@ -85,27 +86,31 @@ TAO_LB_LoadMinimum::push_loads (
 
 void
 TAO_LB_LoadMinimum::push_loads (
-    const PortableGroup::Location & the_location,
-    const CosLoadBalancing::LoadList & loads,
+    PortableGroup::Location const & the_location,
+    CosLoadBalancing::LoadList const & loads,
     CosLoadBalancing::Load & load)
 {
   if (loads.length () == 0)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   // Only the first load is used by this load balancing strategy.
-  const CosLoadBalancing::Load & new_load = loads[0];
+  CosLoadBalancing::Load const & new_load = loads[0];
 
-  if (this->load_map_ != 0)
+  if (this->load_map_ != nullptr)
     {
       ACE_GUARD (TAO_SYNCH_MUTEX, guard, *this->lock_);
 
-      TAO_LB_LoadMap::ENTRY * entry = 0;
+      TAO_LB_LoadMap::ENTRY * entry {};
       if (this->load_map_->find (the_location, entry) == 0)
         {
           CosLoadBalancing::Load & previous_load = entry->int_id_;
 
           if (previous_load.id != new_load.id)
-            throw CORBA::BAD_PARAM ();  // Somebody switched
+            {
+              throw CORBA::BAD_PARAM ();  // Somebody switched
+            }
                                               // LoadIds on us!
 
           previous_load.value =
@@ -124,9 +129,11 @@ TAO_LB_LoadMinimum::push_loads (
           if (this->load_map_->bind (the_location, eff_load) != 0)
             {
               if (TAO_debug_level > 0)
-                ORBSVCS_ERROR ((LM_ERROR,
-                            "ERROR: TAO_LB_LoadMinimum - "
-                            "Unable to push loads\n"));
+                {
+                  ORBSVCS_ERROR ((LM_ERROR,
+                                  "ERROR: TAO_LB_LoadMinimum - "
+                                  "Unable to push loads\n"));
+                }
 
               throw CORBA::INTERNAL ();
             }
@@ -143,10 +150,12 @@ TAO_LB_LoadMinimum::push_loads (
 
 CosLoadBalancing::LoadList *
 TAO_LB_LoadMinimum::get_loads (CosLoadBalancing::LoadManager_ptr load_manager,
-                               const PortableGroup::Location & the_location)
+                               PortableGroup::Location const & the_location)
 {
   if (CORBA::is_nil (load_manager))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   CosLoadBalancing::LoadList_var loads =
     load_manager->get_loads (the_location);
@@ -158,20 +167,23 @@ TAO_LB_LoadMinimum::get_loads (CosLoadBalancing::LoadManager_ptr load_manager,
   return loads._retn ();
 }
 
-
 CORBA::Object_ptr
 TAO_LB_LoadMinimum::next_member (
     PortableGroup::ObjectGroup_ptr object_group,
     CosLoadBalancing::LoadManager_ptr load_manager)
 {
   if (CORBA::is_nil (load_manager))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   PortableGroup::Locations_var locations =
     load_manager->locations_of_members (object_group);
 
   if (locations->length () == 0)
+  {
     throw CORBA::TRANSIENT ();
+  }
 
   // @@ RACE CONDITION.  OBJECT GROUP MEMBERSHIP MAY CHANGE AFTER
   //    RETRIEVING LOCATIONS!  HOW DO WE HANDLE THAT?
@@ -186,7 +198,7 @@ TAO_LB_LoadMinimum::next_member (
     {
 /*
        ORBSVCS_DEBUG ((LM_DEBUG,
-                   "RETURNING REFERENCE FOR LOCATION \"%s\"\n",
+                   "RETURNING REFERENCE FOR LOCATION \"%C\"\n",
                    location[0].id.in ()));
 */
 
@@ -221,15 +233,19 @@ TAO_LB_LoadMinimum::analyze_loads (
     CosLoadBalancing::LoadManager_ptr load_manager)
 {
     if (CORBA::is_nil (load_manager))
-    throw CORBA::BAD_PARAM ();
+      {
+        throw CORBA::BAD_PARAM ();
+      }
 
   PortableGroup::Locations_var locations =
     load_manager->locations_of_members (object_group);
 
   if (locations->length () == 0)
+  {
     throw CORBA::TRANSIENT ();
+  }
 
-  const CORBA::ULong len = locations->length ();
+  CORBA::ULong const len = locations->length ();
 
   CosLoadBalancing::Load total_load = { 0, 0 };
   CosLoadBalancing::Load avg_load = { 0, 0 };
@@ -241,11 +257,11 @@ TAO_LB_LoadMinimum::analyze_loads (
 
   // Iterate through the entire location list to determine
   // the average load of all the locations
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
       try
         {
-          const PortableGroup::Location & loc = locations[i];
+          PortableGroup::Location const & loc = locations[i];
 
           // Retrieve the load list for the location from the
           // LoadManager and push it to this Strategy's load
@@ -271,9 +287,8 @@ TAO_LB_LoadMinimum::analyze_loads (
                        "TOTAL == %f\n",
                        total_load.value));
           */
-
         }
-      catch (const CosLoadBalancing::LocationNotFound&)
+      catch (CosLoadBalancing::LocationNotFound const&)
         {
           // no location found
           //
@@ -291,11 +306,11 @@ TAO_LB_LoadMinimum::analyze_loads (
 
   // Iterate through the entire location list to determine
   // the location where the load has to be shed.
-  for (CORBA::ULong j = 0; j < len; ++j)
+  for (CORBA::ULong j {}; j < len; ++j)
     {
       try
         {
-          const PortableGroup::Location & loc = locations[j];
+          PortableGroup::Location const & loc = locations[j];
 
          /*
           ORBSVCS_DEBUG ((LM_DEBUG,
@@ -346,13 +361,12 @@ TAO_LB_LoadMinimum::analyze_loads (
               }
             }
         }
-      catch (const CosLoadBalancing::LocationNotFound&)
+      catch (CosLoadBalancing::LocationNotFound const&)
         {
           // no location found
           //
         }
     }
-
 }
 
 PortableServer::POA_ptr
@@ -364,32 +378,32 @@ TAO_LB_LoadMinimum::_default_POA ()
 CORBA::Boolean
 TAO_LB_LoadMinimum::get_location (
   CosLoadBalancing::LoadManager_ptr load_manager,
-  const PortableGroup::Locations & locations,
+  PortableGroup::Locations const & locations,
   PortableGroup::Location & location)
 {
   CORBA::Float min_load = FLT_MAX;  // Start out with the largest
                                     // positive value.
 
-  CORBA::ULong location_index = 0;
-  CORBA::Boolean found_location = 0;
-  CORBA::Boolean found_load = 0;
+  CORBA::ULong location_index {};
+  CORBA::Boolean found_location {};
+  CORBA::Boolean found_load {};
 
-  const CORBA::ULong len = locations.length ();
+  CORBA::ULong const len = locations.length ();
 
   // Iterate through the entire location list to find the least loaded
   // of them.
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
       try
         {
-          const PortableGroup::Location & loc = locations[i];
+          PortableGroup::Location const & loc = locations[i];
 
           // Retrieve the load list for the location from the LoadManager
           // and push it to this Strategy's load processor.
           CosLoadBalancing::LoadList_var current_loads =
             load_manager->get_loads (loc);
 
-          found_load = 1;
+          found_load = true;
 
           CosLoadBalancing::Load load;
           load.value = 0.0;
@@ -420,7 +434,7 @@ TAO_LB_LoadMinimum::get_location (
                       either load.value is negative and min_load is
                       positive, or vice versa.
                   */
-                  const CORBA::Float percent_diff =
+                  CORBA::Float const percent_diff =
                     (min_load / load.value) - 1;
                   /*
                     A "thundering herd" phenomenon may occur when
@@ -442,11 +456,11 @@ TAO_LB_LoadMinimum::get_location (
                   if (percent_diff <= TAO_LB::LM_DEFAULT_LOAD_PERCENT_DIFF_CUTOFF)
                     {
                       // Prevent integer arithmetic overflow.
-                      const CORBA::Float NUM_MEMBERS = 2;
+                      CORBA::Float const NUM_MEMBERS = 2;
 
                       // n == 0:  Use previously selected location.
                       // n == 1:  Use current location.
-                      const CORBA::ULong n =
+                      CORBA::ULong const n =
                         static_cast<CORBA::ULong> (NUM_MEMBERS * ACE_OS::rand ()
                                          / (RAND_MAX + 1.0));
 
@@ -456,7 +470,7 @@ TAO_LB_LoadMinimum::get_location (
                         {
                           min_load = load.value;
                           location_index = i;
-                          found_location = 1;
+                          found_location = true;
 
 //                           ORBSVCS_DEBUG ((LM_DEBUG,
 //                                       "** NEW MIN_LOAD == %f\n",
@@ -472,7 +486,7 @@ TAO_LB_LoadMinimum::get_location (
                     {
                       min_load = load.value;
                       location_index = i;
-                      found_location = 1;
+                      found_location = true;
 
 //                       ORBSVCS_DEBUG ((LM_DEBUG,
 //                                   "***** NEW MIN_LOAD == %f\n",
@@ -483,7 +497,7 @@ TAO_LB_LoadMinimum::get_location (
                 {
                   min_load = load.value;
                   location_index = i;
-                  found_location = 1;
+                  found_location = true;
 
 //                   ORBSVCS_DEBUG ((LM_DEBUG,
 //                               "NEW MIN_LOAD == %f\n",
@@ -493,7 +507,7 @@ TAO_LB_LoadMinimum::get_location (
 
           // ORBSVCS_DEBUG ((LM_DEBUG, "NEW MIN_LOAD == %f\n", min_load));
         }
-      catch (const CosLoadBalancing::LocationNotFound&)
+      catch (CosLoadBalancing::LocationNotFound const&)
         {
           // No load available for the requested location.  Try the
           // next location.
@@ -524,39 +538,41 @@ TAO_LB_LoadMinimum::get_location (
 }
 
 void
-TAO_LB_LoadMinimum::init (const PortableGroup::Properties & props)
+TAO_LB_LoadMinimum::init (PortableGroup::Properties const & props)
 {
   CORBA::Float tolerance = TAO_LB::LM_DEFAULT_TOLERANCE;
   CORBA::Float dampening = TAO_LB::LM_DEFAULT_DAMPENING;
   CORBA::Float per_balance_load = TAO_LB::LM_DEFAULT_PER_BALANCE_LOAD;
 
-  const CORBA::ULong len = props.length ();
-  for (CORBA::ULong i = 0; i < len; ++i)
+  CORBA::ULong const len = props.length ();
+  for (CORBA::ULong i {}; i < len; ++i)
     {
-      const PortableGroup::Property & property = props[i];
-      if (ACE_OS::strcmp (property.nam[0].id.in (),
-                          "org.omg.CosLoadBalancing.Strategy.LoadMinimum.Tolerance") == 0)
+      PortableGroup::Property const & property = props[i];
+      if (std::strcmp (property.nam[0].id.in (), "org.omg.CosLoadBalancing.Strategy.LoadMinimum.Tolerance") == 0)
         {
           this->extract_float_property (property,
                                         tolerance);
 
           // Valid tolerance values are greater than or equal to one.
           if (tolerance < 1)
+          {
             throw PortableGroup::InvalidProperty (property.nam, property.val);
+          }
         }
 
-      else if (ACE_OS::strcmp (property.nam[0].id.in (),
-                               "org.omg.CosLoadBalancing.Strategy.LoadMinimum.Dampening") == 0)
+      else if (std::strcmp (property.nam[0].id.in (), "org.omg.CosLoadBalancing.Strategy.LoadMinimum.Dampening") == 0)
         {
           this->extract_float_property (property,
                                         dampening);
 
           // Dampening range is [0,1).
           if (dampening < 0 || dampening >= 1)
+          {
             throw PortableGroup::InvalidProperty (property.nam, property.val);
+          }
         }
 
-      else if (ACE_OS::strcmp (property.nam[0].id.in (),
+      else if (std::strcmp (property.nam[0].id.in (),
                                "org.omg.CosLoadBalancing.Strategy.LoadMinimum.PerBalanceLoad") == 0)
         {
           this->extract_float_property (property,
@@ -585,11 +601,13 @@ TAO_LB_LoadMinimum::init (const PortableGroup::Properties & props)
 
 void
 TAO_LB_LoadMinimum::extract_float_property (
-  const PortableGroup::Property & property,
+  PortableGroup::Property const & property,
   CORBA::Float & value)
 {
   if (!(property.val >>= value))
+  {
     throw PortableGroup::InvalidProperty (property.nam, property.val);
+  }
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

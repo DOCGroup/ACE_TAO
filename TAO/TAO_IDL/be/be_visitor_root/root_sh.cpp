@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    root_sh.cpp
- *
- *  Visitor generating code for Root in the server header
- *
+ *  @file root_sh.cpp
+ *  @brief Visitor generating code for Root in the server header
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "root.h"
 
@@ -16,9 +11,7 @@ be_visitor_root_sh::be_visitor_root_sh (be_visitor_context *ctx)
 {
 }
 
-be_visitor_root_sh::~be_visitor_root_sh ()
-{
-}
+be_visitor_root_sh::~be_visitor_root_sh () = default;
 
 int
 be_visitor_root_sh::visit_root (be_root *node)
@@ -65,7 +58,7 @@ int
 be_visitor_root_sh::init ()
 {
   /// First open the server-side file for writing
-  int status =
+  int const status =
     tao_cg->start_server_header (
       be_global->be_get_server_hdr_fname ());
 
@@ -87,7 +80,7 @@ be_visitor_root_sh::gen_arg_traits (be_root *node)
 {
   be_visitor_context ctx = *this->ctx_;
   be_visitor_arg_traits arg_visitor ("S", &ctx);
-  int status = node->accept (&arg_visitor);
+  int const status = node->accept (&arg_visitor);
 
   if (status == -1)
     {

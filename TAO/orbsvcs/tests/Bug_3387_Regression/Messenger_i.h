@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #ifndef MESSENGER_H_
 #define MESSENGER_H_
 
@@ -10,19 +9,19 @@ class  Messenger_i : public POA_Messenger
  public:
   Messenger_i (CORBA::ORB_ptr orb);
 
-  virtual ~Messenger_i ();
+  Messenger_i (Messenger_i const &) = delete;
+  Messenger_i (Messenger_i &&) = delete;
+  Messenger_i &operator= (Messenger_i const &) = delete;
+  Messenger_i &operator= (Messenger_i &&) = delete;
 
-  CORBA::Boolean send_message (const char * user_name,
-                               const char * subject,
-                               char *& message);
+  ~Messenger_i () override;
 
- private:
+  CORBA::Boolean send_message (char const *user_name, char const *subject, char *&message) override;
+
+private:
   CORBA::ORB_var orb_;
   CosNotifyChannelAdmin::StructuredProxyPushConsumer_var consumer_proxy_;
 };
 
 #endif
-
-
-
 

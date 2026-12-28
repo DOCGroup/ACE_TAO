@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #ifndef AST_MIRROR_PORT_H
 #define AST_MIRROR_PORT_H
 
@@ -8,20 +7,21 @@ class TAO_IDL_FE_Export AST_Mirror_Port
   : public virtual AST_Extended_Port
 {
 public:
+  AST_Mirror_Port () = delete;
   AST_Mirror_Port (
     UTL_ScopedName *n,
     AST_PortType *porttype_ref);
+  ~AST_Mirror_Port () override;
+  AST_Mirror_Port (AST_Mirror_Port const &) = delete;
+  AST_Mirror_Port (AST_Mirror_Port &&) = delete;
+  AST_Mirror_Port &operator= (AST_Mirror_Port const &) = delete;
+  AST_Mirror_Port &operator= (AST_Mirror_Port &&) = delete;
 
-  virtual ~AST_Mirror_Port ();
+  void destroy () override;
 
-  // Cleanup function.
-  virtual void destroy ();
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &o);
-
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
   static AST_Decl::NodeType const NT;
 };

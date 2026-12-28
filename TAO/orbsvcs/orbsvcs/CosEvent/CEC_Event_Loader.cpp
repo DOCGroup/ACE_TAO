@@ -1,19 +1,13 @@
-//==========================================================================
-// LIBRARY
-//   libTAO_CosEvent.so
-//
-// DESCRIPTION
-//   This class allows for dynamically loading
-//   the Event Service.
-//
-// AUTHOR
-//   Priyanka Gontla <pgontla@ece.uci.edu>
-//   Carlos O'Ryan <coryan@uci.edu>
-//   Jon Astle <jon@astle45.fsnet.co.uk>
-//
-//===========================================================================
+/**
+ * @file CEC_Event_Loader.cpp
+ * @brief Loads the Event Service dynamically.
+ * @author Priyanka Gontla <pgontla@ece.uci.edu>
+ * @author Carlos O'Ryan <coryan@uci.edu>
+ * @author Jon Astle <jon@astle45.fsnet.co.uk>
+ */
 
 #include "orbsvcs/Log_Macros.h"
+#include <memory>
 #include "orbsvcs/CosEvent/CEC_Event_Loader.h"
 #include "ace/Dynamic_Service.h"
 
@@ -30,15 +24,14 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_CEC_Event_Loader::TAO_CEC_Event_Loader () :
-  attributes_ (0)
-  , factory_ (0)
-  , ec_impl_ (0)
+  attributes_ (nullptr)
+  , factory_ (nullptr)
+  , ec_impl_ (nullptr)
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
-  , typed_attributes_ (0)
-  , typed_ec_impl_ (0)
+  , typed_attributes_ (nullptr)
+  , typed_ec_impl_ (nullptr)
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 {
-  // Constructor
 }
 
 int
@@ -47,23 +40,23 @@ TAO_CEC_Event_Loader::init (int argc, ACE_TCHAR *argv[])
   try
     {
       // ORB initialization boiler plate...
-      this->orb_=
+      this->orb_ =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var obj =
-        this->create_object (this->orb_.in (), argc, argv);
+      CORBA::Object_var const obj = this->create_object (this->orb_.in (), argc, argv);
 
-      if (CORBA::is_nil (obj.in() ))
+      if (CORBA::is_nil (obj.in ()))
+      {
         return -1;
+      }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (argv[0]);
       return -1;
     }
   return 0;
 }
-
 
 CORBA::Object_ptr
 TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
@@ -72,7 +65,6 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
 {
   try
     {
-      // ****************************************************************
 
       // @@ Some ideas for improvement (not that you have to implement
       // them):
@@ -86,18 +78,18 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
       // service and under what name...
       ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("n:o:p:xrtdb"));
       int opt;
-      const ACE_TCHAR *service_name = ACE_TEXT("CosEventService");
-      const ACE_TCHAR *ior_file = 0;
-      const ACE_TCHAR *pid_file = 0;
+      ACE_TCHAR const *service_name = ACE_TEXT ("CosEventService");
+      ACE_TCHAR const *ior_file {};
+      ACE_TCHAR const *pid_file {};
       this->bind_to_naming_service_ = 1;
-      int use_rebind = 0;
-      int disconnect_callbacks = 0;
+      bool use_rebind {};
+      int disconnect_callbacks {};
 
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
       // Flag to create a typed event channel
-      int typed_ec = 0;
+      bool typed_ec {};
       // Flag to destroy the event channel on shutdown
-      int destroy = 0;
+      int destroy {};
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
       while ((opt = get_opt ()) != EOF)
@@ -121,7 +113,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
               break;
 
             case 'r':
-              use_rebind = 1;
+              use_rebind = true;
               break;
 
             case 'b':
@@ -130,7 +122,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
 
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
             case 't':
-              typed_ec = 1;
+              typed_ec = true;
               break;
 
             case 'd':
@@ -169,19 +161,11 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
             }
         }
 
-      // ***************************************************************
-
       // POA initialization and activation ...
-      CORBA::Object_var object =
-        orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var poa =
-        PortableServer::POA::_narrow (object.in ());
-      PortableServer::POAManager_var poa_manager =
-        poa->the_POAManager ();
+      CORBA::Object_var const object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
-
-
-      // ****************************************************************
 
       // Control the event loop
       this->terminate_flag_ = 0;
@@ -197,7 +181,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
 
       this->attributes_->disconnect_callbacks = disconnect_callbacks;
 
-      this->factory_ = 0;
+      this->factory_ = nullptr;
 
       this->ec_impl_ = new TAO_CEC_EventChannel (*this->attributes_,
                                                  this->factory_,
@@ -205,41 +189,37 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
 
       this->ec_impl_->activate ();
 
-      CosEventChannelAdmin::EventChannel_var event_channel =
+      CosEventChannelAdmin::EventChannel_var const event_channel =
         this->ec_impl_->_this ();
 
-      if (ior_file != 0)
+      if (ior_file != nullptr)
         {
           CORBA::String_var ior =
             orb->object_to_string (event_channel.in ());
 
-          FILE *iorf = ACE_OS::fopen (ior_file, ACE_TEXT("w"));
-          if (iorf != 0)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_stream (
+            ACE_OS::fopen (ior_file, ACE_TEXT("w")), &ACE_OS::fclose);
+          if (ior_stream)
             {
-              ACE_OS::fprintf (iorf, "%s\n", ior.in ());
-              ACE_OS::fclose (iorf);
+              ACE_OS::fprintf (ior_stream.get (), "%s\n", ior.in ());
             }
         }
 
-      if (pid_file != 0)
+      if (pid_file != nullptr)
         {
-          FILE *pidf = ACE_OS::fopen (pid_file, ACE_TEXT("w"));
-          if (pidf != 0)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file_stream (
+            ACE_OS::fopen (pid_file, ACE_TEXT("w")), &ACE_OS::fclose);
+          if (pid_file_stream)
             {
-              ACE_OS::fprintf (pidf,
-                               "%ld\n",
-                               static_cast<long> (ACE_OS::getpid ()));
-              ACE_OS::fclose (pidf);
+              ACE_OS::fprintf (pid_file_stream.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
             }
         }
-
-      // ****************************************************************
 
       this->channel_name_.length (1);
 
       if (this->bind_to_naming_service_)
         {
-          CORBA::Object_var obj =
+          CORBA::Object_var const obj =
             orb->resolve_initial_references ("NameService");
 
           this->naming_context_ =
@@ -267,7 +247,6 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
         {
           // If Typed EC, initialize the IFR, then create and activate the typed event service
 
-          // ****************************************************************
           // IFR initialization
           if (TAO_debug_level >= 10)
             {
@@ -277,8 +256,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
 
           CORBA::Repository_var interface_repository;
 
-          CORBA::Object_var ifr_obj_var =
-            orb->resolve_initial_references ("InterfaceRepository");
+          CORBA::Object_var const ifr_obj_var = orb->resolve_initial_references ("InterfaceRepository");
 
           if (CORBA::is_nil(ifr_obj_var.in () ))
             {
@@ -324,7 +302,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
 
           this->typed_attributes_->disconnect_callbacks = disconnect_callbacks;
 
-          this->factory_ = 0;
+          this->factory_ = nullptr;
 
           this->typed_ec_impl_ = new TAO_CEC_TypedEventChannel (*this->typed_attributes_,
                                                                 this->factory_,
@@ -332,42 +310,36 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
 
           this->typed_ec_impl_->activate ();
 
-          CosTypedEventChannelAdmin::TypedEventChannel_var event_channel =
-            this->typed_ec_impl_->_this ();
+          CosTypedEventChannelAdmin::TypedEventChannel_var const event_channel = this->typed_ec_impl_->_this ();
 
-          if (ior_file != 0)
+          if (ior_file != nullptr)
             {
               CORBA::String_var ior =
                 orb->object_to_string (event_channel.in ());
 
-              FILE *iorf = ACE_OS::fopen (ior_file, ACE_TEXT("w"));
-              if (iorf != 0)
+              std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_stream (
+                ACE_OS::fopen (ior_file, ACE_TEXT("w")), &ACE_OS::fclose);
+              if (ior_stream)
                 {
-                  ACE_OS::fprintf (iorf, "%s\n", ior.in ());
-                  ACE_OS::fclose (iorf);
+                  ACE_OS::fprintf (ior_stream.get (), "%s\n", ior.in ());
                 }
             }
 
-          if (pid_file != 0)
+          if (pid_file != nullptr)
             {
-              FILE *pidf = ACE_OS::fopen (pid_file, ACE_TEXT("w"));
-              if (pidf != 0)
+              std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file_stream (
+                ACE_OS::fopen (pid_file, ACE_TEXT("w")), &ACE_OS::fclose);
+              if (pid_file_stream)
                 {
-                  ACE_OS::fprintf (pidf,
-                                   "%ld\n",
-                                   static_cast<long> (ACE_OS::getpid ()));
-                  ACE_OS::fclose (pidf);
+                  ACE_OS::fprintf (pid_file_stream.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
                 }
             }
-
-          // ****************************************************************
 
           this->channel_name_.length (1);
 
           if (this->bind_to_naming_service_)
             {
-              CORBA::Object_var obj =
-                orb->resolve_initial_references ("NameService");
+              CORBA::Object_var const obj = orb->resolve_initial_references ("NameService");
 
               this->naming_context_ =
                 CosNaming::NamingContext::_narrow (obj.in ());
@@ -389,10 +361,8 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
           return CosTypedEventChannelAdmin::TypedEventChannel::_duplicate (event_channel.in () );
         }
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
-
-      // ****************************************************************
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (argv[0]);
       return CORBA::Object::_nil ();
@@ -408,18 +378,16 @@ TAO_CEC_Event_Loader::fini ()
   try
     {
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
-      if(this->typed_ec_impl_)
+      if (this->typed_ec_impl_)
         {
           // Release the resources of the Typed Event Channel
           this->typed_ec_impl_->destroy ();
 
           // Deactivate the Typed EC
           // This will raise an exception if destroy == 1
-          PortableServer::POA_var t_poa =
-          this->typed_ec_impl_->_default_POA ();
+          PortableServer::POA_var const t_poa = this->typed_ec_impl_->_default_POA ();
 
-          PortableServer::ObjectId_var t_id =
-          t_poa->servant_to_id (this->typed_ec_impl_);
+          PortableServer::ObjectId_var const t_id = t_poa->servant_to_id (this->typed_ec_impl_);
 
           t_poa->deactivate_object (t_id.in ());
         }
@@ -430,16 +398,14 @@ TAO_CEC_Event_Loader::fini ()
           this->ec_impl_->destroy ();
 
           // Deactivate the EC
-          PortableServer::POA_var poa =
-            this->ec_impl_->_default_POA ();
+          PortableServer::POA_var const poa = this->ec_impl_->_default_POA ();
 
-          PortableServer::ObjectId_var id =
-            poa->servant_to_id (this->ec_impl_);
+          PortableServer::ObjectId_var const id = poa->servant_to_id (this->ec_impl_);
 
           poa->deactivate_object (id.in ());
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       // Do Nothing
     }
@@ -460,7 +426,7 @@ TAO_CEC_Event_Loader::fini ()
       delete this->attributes_;
       delete this->ec_impl_;
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       // Do Nothing
       return -1;

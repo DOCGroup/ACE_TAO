@@ -5,6 +5,7 @@
 // for the same types of data.
 
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/INET_Addr.h"
 #include "ace/Log_Msg.h"
@@ -23,12 +24,12 @@ Options::Options ()
     port_ (ACE_DEFAULT_SERVER_PORT),
     sleep_time_ (0, 0), // By default, don't sleep between calls.
     message_len_ (0),
-    message_buf_ (0),
+    message_buf_ (nullptr),
     io_source_ (ACE_INVALID_HANDLE), // Defaults to using the generator.
     iterations_ (10000),
     oneway_ (1) // Make oneway calls the default.
 {
-  ACE_OS::strcpy (quit_string_, "q");
+  std::strcpy (quit_string_, "q");
 }
 
 Options::~Options ()
@@ -37,14 +38,16 @@ Options::~Options ()
 }
 
 // Options Singleton.
-typedef ACE_Singleton<Options, ACE_Null_Mutex> OPTIONS;
+using OPTIONS = ACE_Singleton<Options, ACE_Null_Mutex>;
 
 int
 Options::init ()
 {
   // Check for default case.
   if (this->message_len_ == 0)
-    this->message_len_ = ACE_OS::strlen ("TAO");
+  {
+    this->message_len_ = std::strlen ("TAO");
+  }
 
   this->message_len_ += sizeof (ACE_UINT32);
 
@@ -56,9 +59,7 @@ Options::init ()
   ACE_UINT32 length =
     ntohl (ACE_Utils::truncate_cast<u_long> (this->message_len_));
 
-  ACE_OS::memcpy ((void *) this->message_buf_,
-                  (void *) &length,
-                  sizeof length);
+  std::memcpy (this->message_buf_, &length, sizeof length);
 
   ACE_OS::memset ((void *) (this->message_buf_ + sizeof (ACE_UINT32)),
                   'a',
@@ -73,7 +74,7 @@ Options::message_len () const
   return this->message_len_;
 }
 
-const void *
+void const *
 Options::message_buf () const
 {
   return this->message_buf_;
@@ -83,14 +84,16 @@ ssize_t
 Options::read (void *buf, size_t len, size_t &iteration)
 {
   if (this->io_source_ == ACE_STDIN)
-    return ACE_OS::read (ACE_STDIN, buf, len);
+    {
+      return ACE_OS::read (ACE_STDIN, buf, len);
+    }
   else if (iteration >= this->iterations_)
-    return 0;
+    {
+      return 0;
+    }
   else
     {
-      ACE_OS::memcpy (buf,
-                      this->message_buf (),
-                      len);
+      std::memcpy (buf, this->message_buf (), len);
       ++iteration;
       return ACE_Utils::truncate_cast<ssize_t> (len);
     }
@@ -150,19 +153,19 @@ Options::port () const
   return this->port_;
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 Options::host () const
 {
   return this->host_;
 }
 
-const char *
+char const *
 Options::quit_string () const
 {
   return this->quit_string_;
 }
 
-const ACE_Time_Value &
+ACE_Time_Value const &
 Options::sleep_time () const
 {
   return this->sleep_time_;
@@ -172,26 +175,30 @@ char *
 Options::shared_client_test (u_short port,
                              ACE_SSL_SOCK_Stream &cli_stream)
 {
-  ACE_INET_Addr remote_addr (port, this->host_);
+  ACE_INET_Addr const remote_addr (port, this->host_);
 
   ACE_SSL_SOCK_Connector con;
 
   if (con.connect (cli_stream,
                    remote_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) %p\n"),
-                       ACE_TEXT ("connection failed")),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) %p\n"),
+                         ACE_TEXT ("connection failed")),
+                        0);
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P|%t) connected to %C at port %d\n"),
-                remote_addr.get_host_name (),
-                remote_addr.get_port_number ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%P|%t) connected to %C at port %d\n"),
+                  remote_addr.get_host_name (),
+                  remote_addr.get_port_number ()));
+    }
 
   char *buf;
   ACE_NEW_RETURN (buf,
                   char[this->message_len ()],
-                  0);
+                  nullptr);
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) waiting...\n")));
@@ -208,8 +215,10 @@ Options::oneway_client_test ()
   // Add 1 to the port to trigger the oneway test!
   char *request = this->shared_client_test (this->port () + 1,
                                             cli_stream);
-  if (request == 0)
+  if (request == nullptr)
+  {
     return;
+  }
 
   // This variable is allocated off the stack to obviate the need for
   // locking.
@@ -230,8 +239,10 @@ Options::oneway_client_test ()
        ACE_OS::sleep (this->sleep_time ()))
     if (ACE_OS::memcmp (request,
                         this->quit_string (),
-                        ACE_OS::strlen (this->quit_string ())) == 0)
-      break;
+                        std::strlen (this->quit_string ())) == 0)
+      {
+        break;
+      }
     else if (cli_stream.send_n (request, r_bytes) == -1)
       {
         ACE_ERROR ((LM_ERROR,
@@ -255,8 +266,10 @@ Options::twoway_client_test ()
 
   char *request = this->shared_client_test (this->port (),
                                             cli_stream);
-  if (request == 0)
-    return;
+  if (request == nullptr)
+    {
+      return;
+    }
 
   // This variable is allocated off the stack to obviate the need for
   // locking.
@@ -280,12 +293,14 @@ Options::twoway_client_test ()
        ACE_OS::sleep (this->sleep_time ()))
     if (ACE_OS::memcmp (request,
                         this->quit_string (),
-                        ACE_OS::strlen (this->quit_string ())) == 0)
-      break;
+                        std::strlen (this->quit_string ())) == 0)
+      {
+        break;
+      }
 
     // Transmit <request> to the server.
-    else
-      {
+      else
+        {
         // Note that we use the incremental feature of the
         // <ACE_High_Res_Timer> so that we don't get "charged" for the
         // <ACE_OS::sleep> used to control the rate at which requests
@@ -315,8 +330,8 @@ Options::twoway_client_test ()
   ACE_Time_Value tv;
 
   timer.elapsed_time_incr (tv);
-  double real_time = static_cast<double> (tv.sec () * ACE_ONE_SECOND_IN_USECS + tv.usec ());
-  double messages_per_sec = iteration * double (ACE_ONE_SECOND_IN_USECS) / real_time;
+  double const real_time = static_cast<double> (tv.sec () * ACE_ONE_SECOND_IN_USECS + tv.usec ());
+  double const messages_per_sec = iteration * double (ACE_ONE_SECOND_IN_USECS) / real_time;
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) messages = %d\n(%t) usec-per-message = %f\n(%t) messages-per-second = %0.00f\n"),
@@ -334,9 +349,13 @@ void
 Options::run ()
 {
   if (this->oneway_ == 0)
-    this->twoway_client_test ();
+    {
+      this->twoway_client_test ();
+    }
   else
-    this->oneway_client_test ();
+    {
+      this->oneway_client_test ();
+    }
 }
 
 static int
@@ -357,11 +376,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_LOG_MSG->open (argv[0]);
 
   if (OPTIONS::instance ()->parse_args (argc, argv) == -1)
+  {
     return -1;
+  }
 
   // Run the client
   run_client ();
 
   return 0;
 }
-

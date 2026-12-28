@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "ace/Get_Opt.h"
 
 #include "testC.h"
@@ -6,25 +5,30 @@
 
 #include "tao/ORBInitializer_Registry.h"
 
-const ACE_TCHAR *ior = 0;
+struct Options
+{
+  ACE_TCHAR const *ior {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
-  if (argc != 3)  // foo -k IOR
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Wrong number of arguments.\n"),
-                      -1);
+  if (argc != 3)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Wrong number of arguments.\n"),
+                        -1);
+    }
 
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'k':
-        if (ior == 0)
-          ior = get_opts.opt_arg ();
+        if (options.ior == 0)
+          options.ior = get_opts.opt_arg ();
         break;
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -62,15 +66,15 @@ client_test (Test_ptr server)
               "operation.\n"));
             }
         }
-      catch (const Test::X&)
+      catch (Test::X const &)
         {
           // Expected exception.  Ignore it.
         }
-      catch (const CORBA::NO_PERMISSION&)
+      catch (CORBA::NO_PERMISSION const &)
         {
           // Expected exception.  Ignore it.
         }
-      catch (const Test::UnknownScenario& ex)
+      catch (Test::UnknownScenario const &ex)
         {
           ACE_ERROR ((LM_ERROR,
                       "\nERROR: Unknown scenario <%d> condition "
@@ -79,7 +83,7 @@ client_test (Test_ptr server)
                       ex.scenario));
           throw;
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const &)
         {
           ACE_ERROR ((LM_ERROR,
                       "\nERROR: Exception thrown from client_test() "
@@ -115,15 +119,15 @@ server_test (Test_ptr server)
                           "operation.\n"));
             }
         }
-      catch (const Test::X&)
+      catch (Test::X const &)
         {
           // Expected exception.  Ignore it.
         }
-      catch (const CORBA::NO_PERMISSION&)
+      catch (CORBA::NO_PERMISSION const &)
         {
           // Expected exception.  Ignore it.
         }
-      catch (const Test::UnknownScenario& ex)
+      catch (Test::UnknownScenario const &ex)
         {
           ACE_ERROR ((LM_ERROR,
                       "\nERROR: Unknown scenario <%d> condition "
@@ -132,7 +136,7 @@ server_test (Test_ptr server)
                       ex.scenario));
           throw;
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const &)
         {
           ACE_ERROR ((LM_ERROR,
                       "\nERROR: Exception thrown from server_test() "
@@ -143,8 +147,9 @@ server_test (Test_ptr server)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   try
     {
       PortableInterceptor::ORBInitializer_ptr temp_initializer =
@@ -153,29 +158,26 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (temp_initializer,
                       Client_ORBInitializer,
                       -1);  // No exceptions yet!
-      PortableInterceptor::ORBInitializer_var orb_initializer =
-        temp_initializer;
+      PortableInterceptor::ORBInitializer_var const orb_initializer = temp_initializer;
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 
-      CORBA::ORB_var orb = CORBA::ORB_init (argc,
-                                            argv,
-                                            "Client ORB");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "Client ORB");
 
-      if (::parse_args (argc, argv) != 0)
+      if (::parse_args (argc, argv, options) != 0)
+      {
         return -1;
+      }
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
 
-      Test_var server =
-        Test::_narrow (object.in ());
+      Test_var const server = Test::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Object reference <%s> is nil.\n",
-                             ior),
+                             options.ior),
                             1);
         }
 
@@ -187,7 +189,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;

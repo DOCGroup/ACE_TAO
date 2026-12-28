@@ -1,14 +1,13 @@
-//=============================================================================
 /**
- *  @file    Thread_Timer_Queue_Custom_Handler_Test.cpp
+ *  @file Thread_Timer_Queue_Custom_Handler_Test.cpp
  *
- *    This test exercises the <ACE_Thread_Timer_Queue_Adapter>
- *    using an <ACE_Timer_Heap>. It also demonstrates using a custom handler for
+ *    @brief This test exercises the @c ACE_Thread_Timer_Queue_Adapter
+ *    using an @c ACE_Timer_Heap. It also demonstrates using a custom handler for
  *    timer events.
  *
- *  @author Carlos O'Ryan <coryan@cs.wustl.edu> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu> and Alon Diamant <diamant.alon@gmail.com>
+ *  @author Carlos O'Ryan <coryan@cs.wustl.edu>, Douglas C. Schmidt
+ *          <d.schmidt@vanderbilt.edu>, and Alon Diamant <diamant.alon@gmail.com>
  */
-//=============================================================================
 
 
 #include "ace/OS_NS_stdio.h"
@@ -41,7 +40,9 @@ Custom_Handler_Input_Task::svc ()
     // call back to the driver's implementation on how to read and
     // parse input.
     if (this->driver_.get_next_request () == -1)
-      break;
+      {
+        break;
+      }
 
   // we are done.
   this->queue_->deactivate ();
@@ -57,9 +58,8 @@ int
 Custom_Handler_Input_Task::add_timer (void *argument)
 {
   u_long useconds = *reinterpret_cast<int *> (argument);
-  ACE_Time_Value interval (useconds / usecs_,
-                           useconds % usecs_);
-  ACE_Time_Value expire_at = ACE_OS::gettimeofday () + interval;
+  ACE_Time_Value const interval (useconds / usecs_, useconds % usecs_);
+  ACE_Time_Value const expire_at = ACE_OS::gettimeofday () + interval;
 
   Custom_Handler *h;
 
@@ -67,7 +67,7 @@ Custom_Handler_Input_Task::add_timer (void *argument)
                   Custom_Handler (expire_at),
                   -1);
 
-  int id = queue_->schedule (h, 0, expire_at);
+  int id = queue_->schedule (h, nullptr, expire_at);
 
   if (id == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -117,9 +117,11 @@ Custom_Handler_Input_Task::shutdown_timer (void *)
 #else
   // Cancel the thread timer queue task "preemptively."
   if (ACE_Thread::cancel (this->queue_->thr_id ()) == -1)
+  {
     ACE_ERROR ((LM_ERROR,
                 "%p\n",
                 "cancel"));
+  }
 #endif /* ACE_LACKS_PTHREAD_CANCEL */
 
   // -1 indicates we are shutting down the application.
@@ -135,24 +137,22 @@ Custom_Handler_Input_Task::dump ()
               "begin dumping timer queue\n"));
 
   for (Timer_Heap_Iterator i (*this->queue_->timer_queue ());
-       i.item () != 0;
+       i.item () != nullptr;
        i.next ())
-    i.item ()->dump ();
+    {
+      i.item ()->dump ();
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "end dumping timer queue\n"));
 }
-
-// constructor
 
 Thread_Timer_Queue_Custom_Handler_Test::Thread_Timer_Queue_Custom_Handler_Test ()
   : input_task_ (&timer_queue_, *this)
 {
 }
 
-Thread_Timer_Queue_Custom_Handler_Test::~Thread_Timer_Queue_Custom_Handler_Test ()
-{
-}
+Thread_Timer_Queue_Custom_Handler_Test::~Thread_Timer_Queue_Custom_Handler_Test () = default;
 
 int
 Thread_Timer_Queue_Custom_Handler_Test::run_test ()
@@ -164,7 +164,7 @@ Thread_Timer_Queue_Custom_Handler_Test::run_test ()
 int
 Thread_Timer_Queue_Custom_Handler_Test::display_menu ()
 {
-  static char menu[] =
+  static char const menu[] =
     "Usage:\n"
     "1 <microseconds>: setups a new timer\n"
     "2 <timerid>: removes a timer\n"
@@ -180,7 +180,7 @@ Thread_Timer_Queue_Custom_Handler_Test::display_menu ()
 int
 Thread_Timer_Queue_Custom_Handler_Test::init ()
 {
-  typedef Command<Custom_Handler_Input_Task, Custom_Handler_Input_Task::ACTION> CMD;
+  using CMD = Command<Custom_Handler_Input_Task, Custom_Handler_Input_Task::ACTION>;
 
   // initialize the <Command> objects with their corresponding
   // methods from <Custom_Handler_Input_Task>
@@ -201,16 +201,22 @@ Thread_Timer_Queue_Custom_Handler_Test::init ()
                   -1);
 
   if (this->input_task_.activate () == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        "cannot activate input task"),
                       -1);
+  }
   else if (this->timer_queue_.activate () == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        "cannot activate timer queue"),
                       -1);
+  }
   else if (ACE_Thread_Manager::instance ()->wait () == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        "wait on Thread_Manager failed"),
                       -1);
+  }
   return 0;
 }

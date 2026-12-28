@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_fmtmsg.h
- *
- *  message display structures
- *
+ *  @file os_fmtmsg.h
+ *  @brief message display structures
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_FMTMSG_H
 #define ACE_OS_INCLUDE_OS_FMTMSG_H

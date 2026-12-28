@@ -2,12 +2,11 @@
 #define guard_string_sequence_tester_hpp
 /**
  * @file
- *
  * @brief Helper class to implement tests for *_string_sequence
- *
  * @author Carlos O'Ryan
  */
 #include "tao/String_Traits_T.h"
+#include <cstring>
 
 #include "ace/OS_NS_string.h"
 
@@ -36,7 +35,7 @@ struct string_sequence_test_helpers<char>
 
   static bool compare_test_string(char const * value)
   {
-    return ACE_OS::strcmp(test_string(), value) == 0;
+    return std::strcmp (test_string (), value) == 0;
   }
 
   inline static char * to_string(CORBA::ULong i)
@@ -51,12 +50,12 @@ struct string_sequence_test_helpers<char>
   {
     std::ostringstream os;
     os << i;
-    return ACE_OS::strcmp(os.str().c_str(), value) == 0;
+    return std::strcmp (os.str ().c_str (), value) == 0;
   }
 
   inline static bool compare_empty(char const * value)
   {
-    return ACE_OS::strcmp(value, "") == 0;
+    return std::strcmp (value, "") == 0;
   }
 };
 
@@ -109,12 +108,12 @@ struct string_sequence_test_helpers<CORBA::WChar>
 template<class tested_sequence>
 struct string_sequence_tester
 {
-  typedef typename tested_sequence::character_type character_type;
-  typedef string_sequence_test_helpers<character_type> helper;
-  typedef typename tested_sequence::value_type value_type;
-  typedef typename tested_sequence::const_value_type const_value_type;
-  typedef typename tested_sequence::element_traits tested_element_traits;
-  typedef typename tested_sequence::allocation_traits tested_allocation_traits;
+  using character_type = typename tested_sequence::character_type;
+  using helper = string_sequence_test_helpers<character_type>;
+  using value_type = typename tested_sequence::value_type;
+  using const_value_type = typename tested_sequence::const_value_type;
+  using tested_element_traits = typename tested_sequence::element_traits;
+  using tested_allocation_traits = typename tested_sequence::allocation_traits;
 
   int test_default_constructor()
   {
@@ -203,7 +202,7 @@ struct string_sequence_tester
 
     tested_sequence const & y = x;
     character_type const * lhs;
-    character_type const * rhs = 0;
+    character_type const * rhs {};
     CHECK_THROW(lhs = y[32], std::range_error);
     CHECK_THROW(x[32] = rhs, std::range_error);
     ACE_UNUSED_ARG (lhs);
@@ -222,7 +221,7 @@ struct string_sequence_tester
     expected_calls d(tested_element_traits::duplicate_calls);
     expected_calls r(tested_element_traits::release_calls);
 
-    CORBA::ULong max = 0;
+    CORBA::ULong max {};
     {
       tested_sequence b(a);
       FAIL_RETURN_IF_NOT(d.expect(16), d);
@@ -296,7 +295,7 @@ struct string_sequence_tester
 
     expected_calls d(tested_element_traits::duplicate_calls);
     expected_calls r(tested_element_traits::release_calls);
-    CORBA::ULong max = 0;
+    CORBA::ULong max {};
     {
       tested_sequence b;
       b = a;
@@ -451,7 +450,7 @@ struct string_sequence_tester
 
   int test_all ()
   {
-  int status=0;
+  int status {};
   status += this->test_default_constructor();
   status += this->test_copy_constructor_from_default();
   status += this->test_index_accessor();

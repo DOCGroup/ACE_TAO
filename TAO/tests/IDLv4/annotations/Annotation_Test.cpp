@@ -5,16 +5,16 @@
 unsigned Annotation_Test::failed_test_count_ = 0;
 unsigned Annotation_Test::total_test_count_ = 0;
 
-Annotation_Test::Annotation_Test (const std::string &name)
+Annotation_Test::Annotation_Test (std::string const &name)
   : name_ (name),
     failed_ (false),
     error_count_ (0),
     last_error_ (UTL_Error::EIDL_OK),
     last_warning_ (UTL_Error::EIDL_OK),
-    scope_ (0),
+    scope_ (nullptr),
     disable_output_ (false)
 {
-  total_test_count_++;
+  ++total_test_count_;
 }
 
 Annotation_Test::~Annotation_Test ()
@@ -39,11 +39,14 @@ Annotation_Test::~Annotation_Test ()
         ACE_TEXT ("Annotation Test: %C: PASSED\n"), name_.c_str ()));
     }
 
-  idl_global->err ()->reset_last_error_and_warning ();
+  idl_global->err ()->last_error = UTL_Error::EIDL_OK;
+  idl_global->err ()->last_error_lineno = -1;
+  idl_global->err ()->last_warning = UTL_Error::EIDL_OK;
+  idl_global->err ()->last_warning_lineno = -1;
 }
 
 void
-Annotation_Test::failed (const std::string &message)
+Annotation_Test::failed (std::string const &message)
 {
   if (message.length ())
     {
@@ -55,7 +58,7 @@ Annotation_Test::failed (const std::string &message)
     ACE_TEXT ("Annotation Test: %C: FAILED\nFailed IDL:\n"),
     name_.c_str ()));
   print_idl_with_line_numbers ();
-  failed_test_count_++;
+  ++failed_test_count_;
   failed_ = true;
   throw Failed ();
 }
@@ -82,7 +85,7 @@ Annotation_Test::last_warning (UTL_Error::ErrorCode last_warning)
 }
 
 Annotation_Test &
-Annotation_Test::run (const std::string &idl)
+Annotation_Test::run (std::string const &idl)
 {
   // Reset Error State
   idl_global->set_err_count (0);
@@ -164,9 +167,9 @@ Annotation_Test::run (const std::string &idl)
 }
 
 AST_Decl *
-Annotation_Test::assert_node (const char *name, UTL_Scope *from)
+Annotation_Test::assert_node (char const *name, UTL_Scope *from)
 {
-  AST_Decl *node = 0;
+  AST_Decl *node {};
   UTL_ScopedName *scoped_name = FE_Utils::string_to_scoped_name (name);
 
   UTL_Scope *scope = from ? from : (scope_ ? scope_ : idl_global->scopes ().bottom ());
@@ -195,7 +198,7 @@ Annotation_Test::assert_node (const char *name, UTL_Scope *from)
 }
 
 AST_Annotation_Decl *
-Annotation_Test::assert_annotation_decl (const char *name)
+Annotation_Test::assert_annotation_decl (char const *name)
 {
   AST_Annotation_Decl *node = assert_node<AST_Annotation_Decl> (name);
 
@@ -218,12 +221,11 @@ Annotation_Test::assert_annotation_appl_count (
   AST_Annotation_Appls &annotations = node->annotations ();
   if (annotations.size () != count)
     {
-      char *node_name = node->name ()->get_string_copy ();
+      std::string const node_name = node->name ()->get_string_copy ();
       ACE_ERROR ((LM_ERROR,
         ACE_TEXT ("Annotation Test Error: %C:\n")
-        ACE_TEXT ("asserted that %C has %d annotation(s), but there are %d!\n"),
-        name_.c_str (), node_name, count, annotations.size ()));
-      delete [] node_name;
+        ACE_TEXT ("asserted that %C has %B annotation(s), but there are %B!\n"),
+        name_.c_str (), node_name.c_str (), count, annotations.size ()));
       failed ();
     }
 }
@@ -244,51 +246,46 @@ Annotation_Test::assert_annotation_appl (
   AST_Annotation_Appls &annotations = node->annotations ();
   if (!annotations.size ())
     {
-      char *node_name = node->name ()->get_string_copy ();
+      std::string const node_name = node->name ()->get_string_copy ();
       ACE_ERROR ((LM_ERROR,
         ACE_TEXT ("Annotation Test Error: %C:\n")
-        ACE_TEXT ("can not access %C annotation %d, ")
+        ACE_TEXT ("can not access %C annotation %B, ")
         ACE_TEXT ("it has no annotations!\n"),
-        name_.c_str (), node_name, index));
-      delete [] node_name;
+        name_.c_str (), node_name.c_str (), index));
       failed ();
     }
 
   if (index >= annotations.size ())
     {
-      char *node_name = node->name ()->get_string_copy ();
+      std::string const node_name = node->name ()->get_string_copy ();
       ACE_ERROR ((LM_ERROR,
         ACE_TEXT ("Annotation Test Error: %C:\n")
-        ACE_TEXT ("can not access %C annotation %d, ")
-        ACE_TEXT ("it only has %d annotation(s)!\n"),
-        name_.c_str (), node_name, index, annotations.size ()));
-      delete [] node_name;
+        ACE_TEXT ("can not access %C annotation %B, ")
+        ACE_TEXT ("it only has %B annotation(s)!\n"),
+        name_.c_str (), node_name.c_str (), index, annotations.size ()));
       failed ();
     }
 
   AST_Annotation_Appl *anno_appl = annotations[index];
   if (!anno_appl)
     {
-      char *node_name = node->name ()->get_string_copy ();
+      std::string const node_name = node->name ()->get_string_copy ();
       ACE_ERROR ((LM_ERROR,
         ACE_TEXT ("Annotation Test Error: %C:\n")
-        ACE_TEXT ("%C annotation %d is null!\n"),
-        name_.c_str (), node_name, index));
-      delete [] node_name;
+        ACE_TEXT ("%C annotation %B is null!\n"),
+        name_.c_str (), node_name.c_str (), index));
       failed ();
     }
   if (anno_appl->annotation_decl () != anno_decl)
     {
-      char *anno_appl_name = anno_appl->name ()->get_string_copy ();
-      char *anno_decl_name = anno_decl->name ()->get_string_copy ();
-      char *node_name = node->name ()->get_string_copy ();
+      std::string const anno_appl_name = anno_appl->name ()->get_string_copy ();
+      std::string const anno_decl_name = anno_decl->name ()->get_string_copy ();
+      std::string const node_name = node->name ()->get_string_copy ();
       ACE_ERROR ((LM_ERROR,
         ACE_TEXT ("Annotation Test Error: %C:\n")
-        ACE_TEXT ("%C annotation %d is a %C, looking for a %C!\n"),
-        name_.c_str (), node_name, index, anno_appl_name, anno_decl_name));
-      delete [] anno_appl_name;
-      delete [] anno_decl_name;
-      delete [] node_name;
+        ACE_TEXT ("%C annotation %B is a %C, looking for a %C!\n"),
+        name_.c_str (), node_name.c_str (), index,
+        anno_appl_name.c_str (), anno_decl_name.c_str ()));
       failed ();
     }
 
@@ -308,15 +305,14 @@ Annotation_Test::assert_annotation_member_count (
       failed ();
     }
 
-  size_t actual_count = anno_decl->member_count ();
+  size_t const actual_count = anno_decl->member_count ();
   if (actual_count != count)
     {
-      char *anno_decl_name = anno_decl->name ()->get_string_copy ();
+      std::string const anno_decl_name = anno_decl->name ()->get_string_copy ();
       ACE_ERROR ((LM_ERROR,
         ACE_TEXT ("Annotation Test Error: %C:\n")
-        ACE_TEXT ("%C should have %d members, but it actually has %d!\n"),
-        name_.c_str (), anno_decl_name, count, actual_count));
-      delete [] anno_decl_name;
+        ACE_TEXT ("%C should have %B members, but it actually has %B!\n"),
+        name_.c_str (), anno_decl_name.c_str (), count, actual_count));
       failed ();
     }
 }
@@ -331,11 +327,11 @@ Annotation_Test::assert_annotation_member_count (
 
 AST_Annotation_Member *
 Annotation_Test::get_annotation_member (
-  AST_Annotation_Decl *anno_decl, const char *name)
+  AST_Annotation_Decl *anno_decl, char const *name)
 {
   AST_Decl *decl = (*anno_decl)[name];
   AST_Annotation_Member *member = decl ?
-    dynamic_cast<AST_Annotation_Member *> (decl) : 0;
+    dynamic_cast<AST_Annotation_Member *> (decl) : nullptr;
   if (!member)
     {
       ACE_ERROR ((LM_ERROR,
@@ -349,7 +345,7 @@ Annotation_Test::get_annotation_member (
 
 AST_Annotation_Member *
 Annotation_Test::get_annotation_member (
-  AST_Annotation_Appl *anno_appl, const char *name)
+  AST_Annotation_Appl *anno_appl, char const *name)
 {
   return get_annotation_member (
     dynamic_cast<AST_Annotation_Decl *> (anno_appl), name);
@@ -361,15 +357,16 @@ Annotation_Test::assert_annotation_member_type (
 {
   if (member->expr_type () != type)
     {
-      char *member_name = member->name ()->get_string_copy ();
+      std::string const member_name = member->name ()->get_string_copy ();
+      std::string const expected_type = AST_Expression::exprtype_to_string (type);
+      std::string const actual_type =
+        AST_Expression::exprtype_to_string (member->expr_type ());
       ACE_ERROR ((LM_ERROR,
         ACE_TEXT ("Annotation Test Error: %C:\n")
         ACE_TEXT ("For Annotation Member %C, ")
         ACE_TEXT ("expecting it to be a %C, but it is a %C!\n"),
-        name_.c_str (), member_name,
-        AST_Expression::exprtype_to_string (type),
-        AST_Expression::exprtype_to_string (member->expr_type ())));
-      delete [] member_name;
+        name_.c_str (), member_name.c_str (),
+        expected_type.c_str (), actual_type.c_str ()));
       failed ();
     }
 }
@@ -381,25 +378,23 @@ Annotation_Test::assert_annotation_member_value (
   AST_Expression *member_value = member->value ();
   if (!member_value)
     {
-      char *member_name = member->name ()->get_string_copy ();
+      std::string const member_name = member->name ()->get_string_copy ();
       ACE_ERROR ((LM_ERROR,
         ACE_TEXT ("Annotation Test Error: %C:\n")
         ACE_TEXT ("For Annotation Member %C, ")
         ACE_TEXT ("expecting it to have a value, but it doesn't!\n"),
-        name_.c_str (), member_name));
-      delete [] member_name;
+        name_.c_str (), member_name.c_str ()));
       failed ();
     }
 
   if (!expected)
     {
-      char *member_name = member->name ()->get_string_copy ();
+      std::string const member_name = member->name ()->get_string_copy ();
       ACE_ERROR ((LM_ERROR,
         ACE_TEXT ("Annotation Test Error: %C:\n")
         ACE_TEXT ("For Annotation Member %C, ")
         ACE_TEXT ("expected value is null, can't compare!\n"),
-        name_.c_str (), member_name));
-      delete [] member_name;
+        name_.c_str (), member_name.c_str ()));
       failed ();
     }
 
@@ -417,12 +412,11 @@ Annotation_Test::assert_annotation_member_value (
 
   if (!equal)
     {
-      char *member_name = member->name ()->get_string_copy ();
+      std::string const member_name = member->name ()->get_string_copy ();
       ACE_ERROR ((LM_ERROR,
         ACE_TEXT ("Annotation Test Error: %C:\n")
         ACE_TEXT ("For Annotation Member %C, expecting "),
-        name_.c_str (), member_name));
-      delete [] member_name;
+        name_.c_str (), member_name.c_str ()));
       expected->dump (*ACE_DEFAULT_LOG_STREAM);
       ACE_ERROR ((LM_ERROR, ACE_TEXT (", got ")));
       member_value->dump (*ACE_DEFAULT_LOG_STREAM);
@@ -437,13 +431,12 @@ Annotation_Test::assert_annotation_member_no_value (AST_Annotation_Member *membe
   AST_Expression *member_value = member->value ();
   if (member_value)
     {
-      char *member_name = member->name ()->get_string_copy ();
+      std::string const member_name = member->name ()->get_string_copy ();
       ACE_ERROR ((LM_ERROR,
         ACE_TEXT ("Annotation Test Error: %C:\n")
         ACE_TEXT ("For Annotation Member %C, ")
         ACE_TEXT ("expecting it to not have a value, but it does!\n"),
-        name_.c_str (), member_name));
-      delete [] member_name;
+        name_.c_str (), member_name.c_str ()));
       failed ();
     }
 }
@@ -489,12 +482,12 @@ Annotation_Test::results ()
 void
 Annotation_Test::print_idl_with_line_numbers ()
 {
-  static const char* start_marker =
+  static char const *start_marker =
 #ifndef ACE_WIN32
     "\x1b[31m"
 #endif
     ">";
-  static const char* end_marker =
+  static char const *end_marker =
 #ifndef ACE_WIN32
     "\x1b[0m"
 #endif
@@ -502,15 +495,15 @@ Annotation_Test::print_idl_with_line_numbers ()
   const long last_error_line = idl_global->err ()->last_error_lineno;
   const long marked_line = last_error_line != -1 ?
     last_error_line : idl_global->err ()->last_warning_lineno;
-  const size_t char_count = idl_.length ();
+  size_t const char_count = idl_.length ();
 
   long line_number = 0;
   for (size_t start = 0; start < char_count;)
     {
       ++line_number;
-      const size_t end = idl_.find ('\n', start);
-      const std::string line = idl_.substr (start, end - start);
-      const bool mark_line = line_number == marked_line;
+      size_t const end = idl_.find ('\n', start);
+      std::string const line = idl_.substr (start, end - start);
+      bool const mark_line = line_number == marked_line;
       ACE_DEBUG ((LM_DEBUG,
         ACE_TEXT ("%C%4u: %C%C\n"),
         mark_line ? start_marker : " ",

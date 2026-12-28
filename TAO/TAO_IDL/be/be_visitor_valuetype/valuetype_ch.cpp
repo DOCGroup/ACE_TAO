@@ -1,30 +1,25 @@
-
-//=============================================================================
 /**
- *  @file    valuetype_ch.cpp
+ *  @file valuetype_ch.cpp
  *
- *  Visitor generating code for Valuetypes in the client header
+ *  @brief Visitor generating code for Valuetypes in the client header
  *  (see C++ mapping OMG 20.17)
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>
  *  @author based on interface_ch.cpp from Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "valuetype.h"
 
-// ******************************************************
+#include <cstddef>
+
 // Valuetype visitor for client header
-// ******************************************************
 
 be_visitor_valuetype_ch::be_visitor_valuetype_ch (be_visitor_context *ctx)
   : be_visitor_valuetype (ctx)
 {
 }
 
-be_visitor_valuetype_ch::~be_visitor_valuetype_ch ()
-{
-}
+be_visitor_valuetype_ch::~be_visitor_valuetype_ch () = default;
 
 int
 be_visitor_valuetype_ch::visit_valuetype (be_valuetype *node)
@@ -36,7 +31,7 @@ be_visitor_valuetype_ch::visit_valuetype (be_valuetype *node)
 
   // Evaluate the member in time for the decision to generate
   // the recursive typecode include in the stub source file.
-  ACE_Unbounded_Queue<AST_Type *> list;
+  std::vector<AST_Type *> list;
   (void) node->in_recursion (list);
 
   // This will be a no-op if it has alread by done by a forward
@@ -44,7 +39,7 @@ be_visitor_valuetype_ch::visit_valuetype (be_valuetype *node)
   node->gen_var_out_seq_decls ();
 
   TAO_OutStream *os = this->ctx_->stream ();
-  int status = 0;
+  int status {};
 
   TAO_INSERT_COMMENT (os);
 
@@ -52,8 +47,8 @@ be_visitor_valuetype_ch::visit_valuetype (be_valuetype *node)
     {
       *os << be_nl_2
           << "class " << node->local_name () << "Consumer;" << be_nl
-          << "typedef " << node->local_name () << "Consumer *"
-          << node->local_name () << "Consumer_ptr;";
+          << "using " << node->local_name () << "Consumer_ptr = "
+          << node->local_name () << "Consumer *;";
     }
 
   // Now generate the class definition.
@@ -66,9 +61,9 @@ be_visitor_valuetype_ch::visit_valuetype (be_valuetype *node)
   *os << be_idt_nl << ": " << be_idt;
 
   long i;  // loop index
-  be_valuetype *inherited = nullptr;
-  long n_inherits = node->n_inherits ();
-  int inherits_eventtype = 0;
+  be_valuetype *inherited {};
+  long const n_inherits = node->n_inherits ();
+  bool inherits_eventtype {};
 
   if (n_inherits > 0)
     {
@@ -79,7 +74,7 @@ be_visitor_valuetype_ch::visit_valuetype (be_valuetype *node)
 
           if (inherited->node_type () == AST_Decl::NT_eventtype)
             {
-              inherits_eventtype = 1;
+              inherits_eventtype = true;
             }
 
           if (i > 0)
@@ -87,7 +82,7 @@ be_visitor_valuetype_ch::visit_valuetype (be_valuetype *node)
               *os << "," << be_nl;
             }
 
-          be_decl *scope = nullptr;
+          be_decl *scope {};
 
           if (inherited->is_nested ())
             {
@@ -123,9 +118,8 @@ be_visitor_valuetype_ch::visit_valuetype (be_valuetype *node)
   **      2.6) Generate the right throw spec for the AMH ExceptionHolders
   ************************************************************************/
 
-  /****************************************************************/
   // 1) Find out if the ValueType is an AMH_*ExceptionHolder
-  bool is_an_amh_exception_holder = this->is_amh_exception_holder (node);
+  bool const is_an_amh_exception_holder = this->is_amh_exception_holder (node);
 
   if (is_an_amh_exception_holder)
     {
@@ -138,7 +132,7 @@ be_visitor_valuetype_ch::visit_valuetype (be_valuetype *node)
     }
   else if (node->node_type () == AST_Decl::NT_eventtype)
     {
-      if (inherits_eventtype == 0)
+      if (!inherits_eventtype)
         {
           if (n_inherits > 0)
             {
@@ -154,11 +148,19 @@ be_visitor_valuetype_ch::visit_valuetype (be_valuetype *node)
     }
 
   // Generate the supported interfaces.
-  for (i = 0; i < node->n_supports (); ++i)
+  for (size_t i = 0; i < node->n_supports (); ++i)
     {
       *os << "," << be_nl
           << "public virtual ::"
           << node->supports ()[i]->name ();
+    }
+
+  if (node->opt_accessor ()
+      && node->obv_need_ref_counter ()
+      && !is_an_amh_exception_holder)
+    {
+      *os << "," << be_nl
+          << "public virtual ::CORBA::DefaultValueRefCountBase";
     }
 
   // Generate the body.
@@ -168,6 +170,21 @@ be_visitor_valuetype_ch::visit_valuetype (be_valuetype *node)
 
   node->gen_stub_decls (os);
 
+  if (node->opt_accessor ()
+      && node->generates_obv_copy_value ()
+      && !is_an_amh_exception_holder)
+    {
+      *os << be_nl_2
+          << "::CORBA::ValueBase *_copy_value () override;";
+    }
+  else if (node->opt_accessor ()
+           && node->inherits_obv_copy_value ()
+           && !is_an_amh_exception_holder)
+    {
+      *os << be_nl_2
+          << "::CORBA::ValueBase *_copy_value () override = 0;";
+    }
+
   if (is_an_amh_exception_holder)
     {
       // Generate the constructor and destructor and _copy_value.
@@ -175,8 +192,8 @@ be_visitor_valuetype_ch::visit_valuetype (be_valuetype *node)
           << node->local_name () << " (::CORBA::Exception *ex)" << be_idt_nl
           << ": exception (ex)" << be_uidt_nl
           << "{}" << be_nl_2
-          << "virtual ~" << node->local_name () << " ();" << be_nl
-          << "virtual ::CORBA::ValueBase *_copy_value ();";
+          << "~" << node->local_name () << " () override;" << be_nl
+          << "::CORBA::ValueBase *_copy_value () override;";
     }
 
   *os << be_nl_2
@@ -188,19 +205,19 @@ be_visitor_valuetype_ch::visit_valuetype (be_valuetype *node)
       << "TAO_InputCDR &strm," << be_nl
       << node->local_name () << " *&new_object);" << be_uidt
       << be_uidt_nl << be_nl
-      << "virtual const char* "
-      << "_tao_obv_repository_id () const;"
+      << "char const * "
+      << "_tao_obv_repository_id () const override;"
       << be_nl_2
-      << "virtual void "
-      << "_tao_obv_truncatable_repo_ids (Repository_Id_List &) const;"
+      << "void "
+      << "_tao_obv_truncatable_repo_ids (Repository_Id_List &) const override;"
       << be_nl_2
-      << "static const char* "
+      << "static char const * "
       << "_tao_obv_static_repository_id ();";
 
   if (be_global->tc_support ())
     {
       *os << be_nl_2
-          << "virtual ::CORBA::TypeCode_ptr _tao_type () const;";
+          << "::CORBA::TypeCode_ptr _tao_type () const override;";
     }
 
   // Generate code for the valuetype definition.
@@ -238,12 +255,31 @@ be_visitor_valuetype_ch::visit_valuetype (be_valuetype *node)
   // If we inherit from CORBA::Object and/or CORBA::AbstractBase
   // (in addition to CORBA::ValueBase) we have to add these
   // to avoid ambiguity.
-  if (node->n_supports () > 0)
+  if (node->has_supported_interface ())
     {
       *os << be_uidt_nl << be_nl << "public:" << be_idt_nl;
-      *os << be_nl << "virtual void _add_ref () = 0;" << be_nl;
-      *os << "virtual void _remove_ref () = 0;" << be_nl;
-      *os << "virtual ::CORBA::ValueBase *_tao_to_value ();";
+      if (node->opt_accessor () && node->obv_has_refcount_overrides ())
+        {
+          *os << be_nl << "void _add_ref () override;" << be_nl;
+          *os << "void _remove_ref () override;" << be_nl;
+        }
+      else if (node->n_supports () > 0)
+        {
+          *os << be_nl << "void _add_ref () override = 0;" << be_nl;
+          *os << "void _remove_ref () override = 0;" << be_nl;
+        }
+
+      if (node->n_supports () > 0)
+        {
+          *os << "::CORBA::ValueBase *_tao_to_value ()";
+
+          if (node->supports_abstract ())
+            {
+              *os << " override";
+            }
+
+          *os << ";";
+        }
     }
 
   // Generate the "protected" constructor so that users cannot
@@ -254,24 +290,24 @@ be_visitor_valuetype_ch::visit_valuetype (be_valuetype *node)
 
   if (!is_an_amh_exception_holder)
     {
-      *os << "virtual ~" << node->local_name () << " ();"
+      *os << "~" << node->local_name () << " () override;"
           << be_nl_2;
     }
 
   // Support for marshalling.
   if (!node->is_abstract () || is_an_amh_exception_holder)
     {
-      *os << "virtual ::CORBA::Boolean "
-          << "_tao_marshal_v (TAO_OutputCDR &) const;" << be_nl;
-      *os << "virtual ::CORBA::Boolean "
-          << "_tao_unmarshal_v (TAO_InputCDR &);" << be_nl;
-      *os << "virtual ::CORBA::Boolean "
-          << "_tao_match_formal_type (ptrdiff_t) const;" << be_nl;
+      *os << "::CORBA::Boolean "
+          << "_tao_marshal_v (TAO_OutputCDR &) const override;" << be_nl;
+      *os << "::CORBA::Boolean "
+          << "_tao_unmarshal_v (TAO_InputCDR &) override;" << be_nl;
+      *os << "::CORBA::Boolean "
+          << "_tao_match_formal_type (ptrdiff_t) const override;" << be_nl;
     }
 
   if (be_global->gen_ostream_operators ())
     {
-      *os << "virtual std::ostream &_tao_stream_v (std::ostream &) const;"
+      *os << "std::ostream &_tao_stream_v (std::ostream &) const override;"
       << be_nl;
     }
 
@@ -280,12 +316,11 @@ be_visitor_valuetype_ch::visit_valuetype (be_valuetype *node)
   // Private copy constructor and assignment operator. These are not
   // allowed, hence they are private.
   *os << be_uidt_nl << "private:" << be_idt_nl;
-  *os << node->local_name () << " (const " << node->local_name () << " &);"
+  *os << node->local_name () << " (" << node->local_name () << " const &);"
       << be_nl
-      << "void operator= (const " << node->local_name () << " &);"
+      << "void operator= (" << node->local_name () << " const &);"
       << be_nl;
 
-  /*********************************************************/
   // 2.4
   if (is_an_amh_exception_holder)
     {
@@ -293,27 +328,35 @@ be_visitor_valuetype_ch::visit_valuetype (be_valuetype *node)
           << "::CORBA::Exception *exception;"
           << be_nl;
     }
-  /*********************************************************/
-
 
   // Map fields to private data (if optimizing).
   if (node->opt_accessor ())
     {
+      if (node->generates_obv_copy_value ())
+        {
+          *os << "friend class " << node->local_name () << "_init;" << be_nl;
+        }
+
       *os << be_uidt_nl << "protected:" << be_idt_nl;
 
       if (be_global->cdr_support ())
        {
         *os << "::CORBA::Boolean "
-            << "_tao_marshal_state (TAO_OutputCDR &) const;" << be_nl
+            << "_tao_marshal_state (TAO_OutputCDR &, TAO_ChunkInfo &) const;" << be_nl
             << "::CORBA::Boolean "
-            << "_tao_unmarshal_state (TAO_InputCDR &);" << be_nl
-            << "virtual void truncation_hook ();" << be_nl;
+            << "_tao_unmarshal_state (TAO_InputCDR &, TAO_ChunkInfo &);" << be_nl
+            << "void truncation_hook () override;" << be_nl;
        }
 
      *os  << be_uidt_nl << be_nl
           << "private:" << be_idt_nl;
 
       this->gen_pd (node);
+
+      if (be_global->cdr_support ())
+        {
+          *os << be_nl << "::CORBA::Boolean require_truncation_ {false};";
+        }
     }
   else // Need a way to access the state of derived OBV_ classes.
     {
@@ -396,8 +439,15 @@ be_visitor_valuetype_ch::visit_operation (be_operation *node)
 
   TAO_INSERT_COMMENT (os);
 
-  // Every operation is declared public and virtual in the client code.
-  *os << be_uidt_nl << "public:" << be_idt_nl << "virtual ";
+  bool const supported_operation =
+    this->ctx_->interface () != nullptr
+    && this->ctx_->interface () != node->defined_in ();
+
+  *os << be_uidt_nl << "public:" << be_idt_nl;
+  if (!supported_operation)
+    {
+      *os << "virtual ";
+    }
 
   be_type *bt = dynamic_cast<be_type*> (node->return_type ());
 
@@ -474,7 +524,6 @@ be_visitor_valuetype_ch::visit_field (be_field *node)
   return 0;
 }
 
-
 void
 be_visitor_valuetype_ch::begin_public ()
 {
@@ -494,13 +543,14 @@ be_visitor_valuetype_ch::begin_private ()
 }
 
 int
-be_visitor_valuetype_ch::gen_supported_ops (be_interface *,
+be_visitor_valuetype_ch::gen_supported_ops (be_interface *node,
                                             be_interface *base,
                                             TAO_OutStream *os)
 {
-  AST_Decl *d = nullptr;
+  AST_Decl *d {};
   be_visitor_context ctx;
   ctx.stream (os);
+  ctx.interface (node);
 
   for (UTL_ScopeActiveIterator si (base, UTL_Scope::IK_decls);
        !si.is_done ();
@@ -517,7 +567,7 @@ be_visitor_valuetype_ch::gen_supported_ops (be_interface *,
                             -1);
         }
 
-      AST_Decl::NodeType nt = d->node_type ();
+      AST_Decl::NodeType const nt = d->node_type ();
       be_visitor_valuetype_ch visitor (&ctx);
 
       if (nt == AST_Decl::NT_op)

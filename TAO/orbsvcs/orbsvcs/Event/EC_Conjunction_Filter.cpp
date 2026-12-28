@@ -2,7 +2,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-const int bits_per_word = sizeof(TAO_EC_Conjunction_Filter::Word) * CHAR_BIT;
+constexpr int bits_per_word = sizeof(TAO_EC_Conjunction_Filter::Word) * CHAR_BIT;
 
 TAO_EC_Conjunction_Filter::
     TAO_EC_Conjunction_Filter (TAO_EC_Filter* children[],
@@ -51,7 +51,9 @@ TAO_EC_Conjunction_Filter::all_received () const
        ++i)
     {
       if (*i != static_cast<Word> (~0))
+      {
         return 0;
+      }
     }
   return 1;
 }
@@ -75,17 +77,18 @@ TAO_EC_Conjunction_Filter::size () const
 }
 
 int
-TAO_EC_Conjunction_Filter::filter (const RtecEventComm::EventSet& event,
-                                   TAO_EC_QOS_Info& qos_info)
+TAO_EC_Conjunction_Filter::filter (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info)
 {
   ChildrenIterator end = this->end ();
   for (this->current_child_ = this->begin ();
        this->current_child_ != end;
        ++this->current_child_)
     {
-      int n = (*this->current_child_)->filter (event, qos_info);
+      int const n = (*this->current_child_)->filter (event, qos_info);
       if (n != 0)
+      {
         return n;
+      }
     }
   return 0;
 }
@@ -99,32 +102,37 @@ TAO_EC_Conjunction_Filter::filter_nocopy (RtecEventComm::EventSet& event,
        i != end;
        ++i)
     {
-      int n = (*i)->filter_nocopy (event, qos_info);
+      int const n = (*i)->filter_nocopy (event, qos_info);
       if (n != 0)
+      {
         return n;
+      }
     }
   return 0;
 }
 
 void
-TAO_EC_Conjunction_Filter::push (const RtecEventComm::EventSet& event,
-                                 TAO_EC_QOS_Info& qos_info)
+TAO_EC_Conjunction_Filter::push (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info)
 {
-  CORBA::Long pos = this->current_child_ - this->begin ();
-  int w = pos / bits_per_word;
-  int b = pos % bits_per_word;
+  CORBA::Long const pos = this->current_child_ - this->begin ();
+  int const w = pos / bits_per_word;
+  int const b = pos % bits_per_word;
   if (ACE_BIT_ENABLED (this->bitvec_[w], 1<<b))
+  {
     return;
+  }
   ACE_SET_BITS (this->bitvec_[w], 1<<b);
-  CORBA::ULong n = event.length ();
-  CORBA::ULong l = this->event_.length ();
+  CORBA::ULong const n = event.length ();
+  CORBA::ULong const l = this->event_.length ();
   this->event_.length (l + n);
-  for (CORBA::ULong i = 0; i != n; ++i)
+  for (CORBA::ULong i {}; i != n; ++i)
     {
       this->event_[l + i] = event[i];
     }
   if (this->all_received () && this->parent () != nullptr)
+  {
     this->parent ()->push_nocopy (this->event_, qos_info);
+  }
 }
 
 void
@@ -161,7 +169,7 @@ TAO_EC_Conjunction_Filter::clear ()
 CORBA::ULong
 TAO_EC_Conjunction_Filter::max_event_size () const
 {
-  CORBA::ULong n = 0;
+  CORBA::ULong n {};
   ChildrenIterator end = this->end ();
   for (ChildrenIterator i = this->begin ();
        i != end;
@@ -173,8 +181,7 @@ TAO_EC_Conjunction_Filter::max_event_size () const
 }
 
 int
-TAO_EC_Conjunction_Filter::can_match (
-      const RtecEventComm::EventHeader& header) const
+TAO_EC_Conjunction_Filter::can_match (RtecEventComm::EventHeader const &header) const
 {
   ChildrenIterator end = this->end ();
   for (ChildrenIterator i = this->begin ();
@@ -182,15 +189,15 @@ TAO_EC_Conjunction_Filter::can_match (
        ++i)
     {
       if ((*i)->can_match (header) != 0)
+      {
         return 1;
+      }
     }
   return 0;
 }
 
 int
-TAO_EC_Conjunction_Filter::add_dependencies (
-      const RtecEventComm::EventHeader&,
-      const TAO_EC_QOS_Info&)
+TAO_EC_Conjunction_Filter::add_dependencies (RtecEventComm::EventHeader const &, TAO_EC_QOS_Info const &)
 {
   return 0;
 }

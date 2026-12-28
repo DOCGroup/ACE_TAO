@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    be_valuebox.cpp
+ *  @file be_valuebox.cpp
  *
- *  Extension of class AST_Valuebox that provides additional means for C++
+ *  @brief Extension of class AST_Valuebox that provides additional means for C++
  *  mapping.
  *
  *  @author Gary Maxey
  */
-//=============================================================================
 
 #include "be_valuebox.h"
 #include "be_type.h"
@@ -54,7 +51,6 @@ be_valuebox::accept (be_visitor *visitor)
 {
   return visitor->visit_valuebox (this);
 }
-
 
 void
 be_valuebox::destroy ()

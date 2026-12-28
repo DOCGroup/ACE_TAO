@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    be_native.h
- *
- *  The native IDL type
- *
+ *  @file be_native.h
+ *  @brief The native IDL type
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef BE_NATIVE_H
 #define BE_NATIVE_H
@@ -28,21 +23,18 @@ class be_native : public virtual AST_Native,
                   public virtual be_exception
 {
 public:
-  be_native (UTL_ScopedName *n);
+  explicit be_native (UTL_ScopedName *n);
 
-  virtual ~be_native () {}
+  ~be_native () override = default;
 
   /// Generate the typecode description.
   virtual int gen_typecode ();
 
-  /// Return typecode size.
-  virtual long tc_size ();
-
   /// Cleanup.
-  virtual void destroy ();
+  void destroy () override;
 
   // Visiting.
-  virtual int accept (be_visitor *visitor);
+  int accept (be_visitor *visitor) override;
 };
 
 #endif /* BE_NATIVE_H */

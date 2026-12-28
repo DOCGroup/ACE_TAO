@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   EC_Masked_Type_Filter.h
- *
+ *  @file EC_Masked_Type_Filter.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -38,37 +35,34 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTEvent_Serv_Export TAO_EC_Masked_Type_Filter : public TAO_EC_Filter
 {
 public:
-  /// Constructor.
+  TAO_EC_Masked_Type_Filter (TAO_EC_Masked_Type_Filter const &) = delete;
+  TAO_EC_Masked_Type_Filter (TAO_EC_Masked_Type_Filter &&) = delete;
+  TAO_EC_Masked_Type_Filter& operator= (TAO_EC_Masked_Type_Filter const &) = delete;
+  TAO_EC_Masked_Type_Filter& operator= (TAO_EC_Masked_Type_Filter &&) = delete;
   TAO_EC_Masked_Type_Filter (CORBA::ULong source_mask,
                              CORBA::ULong type_mask,
                              CORBA::ULong source_value,
                              CORBA::ULong type_value);
-
-  /// Destructor
-  virtual ~TAO_EC_Masked_Type_Filter ();
+  virtual ~TAO_EC_Masked_Type_Filter () override;
 
   // = The TAO_EC_Filter methods, please check the documentation in
   // TAO_EC_Filter.
-  virtual ChildrenIterator begin () const;
-  virtual ChildrenIterator end () const;
-  virtual int size () const;
-  virtual int filter (const RtecEventComm::EventSet& event,
-                      TAO_EC_QOS_Info& qos_info);
+  virtual ChildrenIterator begin () const override;
+  virtual ChildrenIterator end () const override;
+  virtual int size () const override;
+  virtual int filter (RtecEventComm::EventSet const& event,
+                      TAO_EC_QOS_Info& qos_info) override;
   virtual int filter_nocopy (RtecEventComm::EventSet& event,
-                             TAO_EC_QOS_Info& qos_info);
-  virtual void push (const RtecEventComm::EventSet& event,
-                     TAO_EC_QOS_Info& qos_info);
+                             TAO_EC_QOS_Info& qos_info) override;
+  virtual void push (RtecEventComm::EventSet const& event,
+                     TAO_EC_QOS_Info& qos_info) override;
   virtual void push_nocopy (RtecEventComm::EventSet& event,
-                            TAO_EC_QOS_Info& qos_info);
-  virtual void clear ();
-  virtual CORBA::ULong max_event_size () const;
-  virtual int can_match (const RtecEventComm::EventHeader& header) const;
-  virtual int add_dependencies (const RtecEventComm::EventHeader& header,
-                                const TAO_EC_QOS_Info &qos_info);
-
-private:
-  TAO_EC_Masked_Type_Filter (const TAO_EC_Masked_Type_Filter&);
-  TAO_EC_Masked_Type_Filter& operator= (const TAO_EC_Masked_Type_Filter&);
+                            TAO_EC_QOS_Info& qos_info) override;
+  virtual void clear () override;
+  virtual CORBA::ULong max_event_size () const override;
+  virtual int can_match (RtecEventComm::EventHeader const& header) const override;
+  virtual int add_dependencies (RtecEventComm::EventHeader const& header,
+                                TAO_EC_QOS_Info const &qos_info) override;
 
 private:
   /// The bitmasks

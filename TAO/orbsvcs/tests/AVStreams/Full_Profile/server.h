@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 #include "ace/Get_Opt.h"
 #include "orbsvcs/Naming/Naming_Client.h"
 #include "orbsvcs/AV/AVStreams_i.h"
@@ -12,30 +11,42 @@
 class Server;
 
 class FTP_Server_Callback
-  :public TAO_AV_Callback
+  : public TAO_AV_Callback
 {
 public:
-  FTP_Server_Callback ();
-  virtual int handle_stop ();
-  virtual int receive_frame (ACE_Message_Block *frame,
-                             TAO_AV_frame_info *,
-                             const ACE_Addr &);
-  virtual int handle_end_stream ();
+  FTP_Server_Callback () = default;
+  FTP_Server_Callback (FTP_Server_Callback const &) = delete;
+  FTP_Server_Callback &operator= (FTP_Server_Callback const &) = delete;
+  FTP_Server_Callback (FTP_Server_Callback &&) = delete;
+  FTP_Server_Callback &operator= (FTP_Server_Callback &&) = delete;
+  int handle_stop () override;
+  int receive_frame (ACE_Message_Block *frame,
+                     TAO_AV_frame_info *,
+                     ACE_Addr const &) override;
+  int handle_end_stream ();
 };
 
 class FTP_Server_FlowEndPoint
-  :public TAO_FlowConsumer
+  : public TAO_FlowConsumer
 {
 public:
   FTP_Server_FlowEndPoint ();
-  int get_callback (const char *flowname,
-                    TAO_AV_Callback *&callback);
+  FTP_Server_FlowEndPoint (FTP_Server_FlowEndPoint const &) = delete;
+  FTP_Server_FlowEndPoint &operator= (FTP_Server_FlowEndPoint const &) = delete;
+  FTP_Server_FlowEndPoint (FTP_Server_FlowEndPoint &&) = delete;
+  FTP_Server_FlowEndPoint &operator= (FTP_Server_FlowEndPoint &&) = delete;
+  int get_callback (char const *flowname,
+                    TAO_AV_Callback *&callback) override;
 };
 
 class Server
 {
 public:
   Server ();
+  Server (Server const &) = delete;
+  Server &operator= (Server const &) = delete;
+  Server (Server &&) = delete;
+  Server &operator= (Server &&) = delete;
   int init (int argc,
             ACE_TCHAR *argv[]);
   int run ();
@@ -45,11 +56,11 @@ public:
   void orb (CORBA::ORB_ptr orb_in);
   PortableServer::POA_ptr poa ();
   void poa (PortableServer::POA_ptr poa_in);
-  const char *format ();
+  char const *format ();
 protected:
   int parse_args (int argc, ACE_TCHAR *argv[]);
   TAO_Naming_Client my_naming_client_;
-  TAO_AV_Endpoint_Reactive_Strategy_B <TAO_StreamEndPoint_B,TAO_VDev,AV_Null_MediaCtrl> reactive_strategy_;
+  TAO_AV_Endpoint_Reactive_Strategy_B<TAO_StreamEndPoint_B, TAO_VDev, AV_Null_MediaCtrl> reactive_strategy_;
   FILE *fp_;
   char *protocol_;
   CORBA::ORB_var orb_;
@@ -60,4 +71,4 @@ protected:
   AVStreams::FlowConsumer_var fep_b_obj_;
 };
 
-typedef ACE_Unmanaged_Singleton<Server,ACE_Null_Mutex> FTP_SERVER;
+using FTP_SERVER = ACE_Unmanaged_Singleton<Server, ACE_Null_Mutex>;

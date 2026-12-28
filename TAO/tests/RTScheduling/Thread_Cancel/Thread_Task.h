@@ -5,7 +5,6 @@
 #include "ace/Task.h"
 #include "tao/ORB.h"
 
-
 class Thread_Task : public ACE_Task <ACE_SYNCH>
 {
  public:
@@ -15,13 +14,14 @@ class Thread_Task : public ACE_Task <ACE_SYNCH>
 
  protected:
   /// task svc
-  virtual int svc ();
+  int svc () override;
+
  private:
   CORBA::ORB_var orb_;
   RTScheduling::Current_var current_;
   RTScheduling::Current::IdType guid_ [4];
   TAO_SYNCH_MUTEX mutex_;
-  int active_thread_count_;
+  int active_thread_count_ {};
 };
 
 #endif /* THREAD_TASK_H */

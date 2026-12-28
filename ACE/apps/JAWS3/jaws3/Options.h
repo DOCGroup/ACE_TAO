@@ -1,4 +1,3 @@
-/* -*- c++ -*- */
 #ifndef JAWS_OPTIONS_H
 #define JAWS_OPTIONS_H
 
@@ -20,8 +19,12 @@ class JAWS_Export JAWS_Options
 {
 public:
   JAWS_Options ();
+  JAWS_Options (JAWS_Options const &) = delete;
+  JAWS_Options (JAWS_Options &&) = delete;
+  JAWS_Options &operator= (JAWS_Options const &) = delete;
+  JAWS_Options &operator= (JAWS_Options &&) = delete;
 
-  const char *getenv (const char *key);
+  char const *getenv (char const *key);
 
   static JAWS_Options * instance ()
   {

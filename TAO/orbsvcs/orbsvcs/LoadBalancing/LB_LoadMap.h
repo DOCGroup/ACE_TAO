@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=======================================================================
 /**
- *  @file    LB_LoadMap.h
- *
+ *  @file LB_LoadMap.h
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=======================================================================
-
 
 #ifndef TAO_LB_LOAD_MAP_H
 #define TAO_LB_LOAD_MAP_H
@@ -30,12 +24,12 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /// Load hash map.
-typedef ACE_Hash_Map_Manager_Ex<
+using TAO_LB_LoadMap = ACE_Hash_Map_Manager_Ex<
   PortableGroup::Location,
   CosLoadBalancing::Load,
   TAO_PG_Location_Hash,
   TAO_PG_Location_Equal_To,
-  ACE_Null_Mutex> TAO_LB_LoadMap;
+  ACE_Null_Mutex>;
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

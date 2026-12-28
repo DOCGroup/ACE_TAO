@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #if !defined BUG_1395_REGRESSION_TEST_I_H
  #define BUG_1395_REGRESSION_TEST_I_H
 
@@ -6,25 +5,28 @@
 
 #include "TestS.h"
 
-class Test_i: public POA_Test
+class Test_i : public POA_Test
 {
 public:
-   /// Constructor
    Test_i (CORBA::ORB_ptr orb);
 
-   /// Destructor
-   ~Test_i ();
+  Test_i (Test_i const &) = delete;
+  Test_i (Test_i &&) = delete;
+  Test_i &operator= (Test_i const &) = delete;
+  Test_i &operator= (Test_i &&) = delete;
+
+   ~Test_i () override;
 
    /// Try and create a persistant POA
-   int try_and_create_POA ();
+   int try_and_create_POA () override;
 
-   void shutdown ();
+  void shutdown () override;
 
 protected:
-   CORBA::ORB_var orb_;
-   PortableServer::POA_var root_poa_;
-   PortableServer::POAManager_var poa_mgr_;
-   CORBA::PolicyList policies_;
+  CORBA::ORB_var orb_ {};
+  PortableServer::POA_var root_poa_ {};
+  PortableServer::POAManager_var poa_mgr_ {};
+  CORBA::PolicyList policies_ {};
 };
 
 #endif /* ! BUG_1395_REGRESSION_TEST_I_H */

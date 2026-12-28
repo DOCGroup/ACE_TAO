@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    MT_Client_Test.idl
- *
- *  An example of how nested upcalls work/fail?
- *
+ *  @file MT_Client_Test.idl
+ *  @brief An example of how nested upcalls work/fail?
  *  @author Michael Kircher
  */
-//=============================================================================
 
 interface Object_A {
   long foo (in long time);

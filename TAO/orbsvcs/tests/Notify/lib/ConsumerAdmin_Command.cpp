@@ -1,6 +1,5 @@
 #include "ConsumerAdmin_Command.h"
 
-
 #include "LookupManager.h"
 #include "Name.h"
 #include "Options_Parser.h"
@@ -10,17 +9,15 @@ TAO_Notify_Tests_ConsumerAdmin_Command::TAO_Notify_Tests_ConsumerAdmin_Command (
 {
 }
 
-TAO_Notify_Tests_ConsumerAdmin_Command::~TAO_Notify_Tests_ConsumerAdmin_Command ()
-{
-}
+TAO_Notify_Tests_ConsumerAdmin_Command::~TAO_Notify_Tests_ConsumerAdmin_Command () = default;
 
-const char*
+char const *
 TAO_Notify_Tests_ConsumerAdmin_Command::get_name ()
 {
   return TAO_Notify_Tests_ConsumerAdmin_Command::name ();
 }
 
-const char*
+char const *
 TAO_Notify_Tests_ConsumerAdmin_Command::name ()
 {
   return TAO_Notify_Tests_Name::consumer_admin_command;
@@ -40,7 +37,6 @@ TAO_Notify_Tests_ConsumerAdmin_Command::handle_create ()
 
   LOOKUP_MANAGER->_register (sa.in(), this->name_.c_str ());
 }
-
 
 void
 TAO_Notify_Tests_ConsumerAdmin_Command::handle_subscriptions ()

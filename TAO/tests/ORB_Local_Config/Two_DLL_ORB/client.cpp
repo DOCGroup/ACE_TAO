@@ -8,10 +8,9 @@
 Client_Worker::Client_Worker ()
   : Abstract_Worker (ACE_TEXT ("file://test.ior"))
 {
-  //  ACE_DEBUG ((LM_DEBUG, "(%P|%t) %@ Client::<ctor>\n", this));
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 Client_Worker::kind () const
 {
   return ACE_TEXT ("Client");
@@ -25,7 +24,7 @@ Client_Worker::~Client_Worker ()
 int
 Client_Worker::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"),0);
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"), 0);
 
   for( int c = 0; ((c = get_opts ()) != -1); )
     switch (c)
@@ -44,12 +43,14 @@ Client_Worker::test_main (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                          ACE_TEXT ("(%P|%t) Could not parse the arguments\n")),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             ACE_TEXT ("(%P|%t) Could not parse the arguments\n")),
+                            1);
+        }
 
       // Doing this dance to allow the server some time to come up.
       CORBA::Object_ptr co = 0;
@@ -71,8 +72,7 @@ Client_Worker::test_main (int argc, ACE_TCHAR *argv[])
                 }
               CORBA::Object_var tmp (co);
 
-              Test::Hello_var hello =
-                Test::Hello::_narrow(tmp.in ());
+              Test::Hello_var const hello = Test::Hello::_narrow(tmp.in ());
 
               if (CORBA::is_nil (hello.in ()))
                 {
@@ -85,8 +85,7 @@ Client_Worker::test_main (int argc, ACE_TCHAR *argv[])
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("(%P|%t) Successfuly narrowed the Hello interface\n")));
 
-              CORBA::String_var the_string =
-                hello->get_string ();
+              CORBA::String_var const the_string = hello->get_string ();
 
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("(%P|%t) String returned from the server <%C>\n"),
@@ -95,12 +94,13 @@ Client_Worker::test_main (int argc, ACE_TCHAR *argv[])
               hello->shutdown ();
 
               attempts_left = 0; // We're done here!
-
             }
-          catch (const CORBA::TRANSIENT& ex)
+          catch (CORBA::TRANSIENT const& ex)
             {
               if (!attempts_left)
+              {
                 throw;
+              }
 
               ex._tao_print_exception ("Temporary problem encountered");
 
@@ -109,12 +109,14 @@ Client_Worker::test_main (int argc, ACE_TCHAR *argv[])
                           ACE_TEXT ("while the server gets ready.\n")));
               ACE_OS::sleep (5);
             }
-          catch (const CORBA::Exception& ex)
+          catch (CORBA::Exception const& ex)
             {
-              ex._tao_print_exception("Unexpected CORBA exception caught");
+              ex._tao_print_exception ("Unexpected CORBA exception caught");
 
               if (!attempts_left)
+              {
                 throw;
+              }
 
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("(%P|%t) Pausing for a while.\n")));

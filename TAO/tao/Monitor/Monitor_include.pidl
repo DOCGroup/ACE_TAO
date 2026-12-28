@@ -1,8 +1,5 @@
-// -*- IDL -*-
-
 /**
  * @file Monitor_include.pidl
- *
  * @brief Include file for use in applications that need Monitor.pidl.
  */
 

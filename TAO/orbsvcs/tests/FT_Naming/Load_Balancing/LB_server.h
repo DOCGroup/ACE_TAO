@@ -1,13 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   LB_server.h
- *
+ *  @file LB_server.h
  *  @author Jaiganesh Balasubramanian <jai@doc.ece.uci.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 
 #include "orbsvcs/FT_NamingManagerC.h"
@@ -25,7 +20,6 @@ class Basic;
  *
  * @brief Encapsulate the test in class.
  *
- * TODO:  Fix description
  * This is a class used to retrieve the NamingManager reference and
  * create the Object Group.  Servants add themselves to the object
  * group and the object group reference is published to the clients.
@@ -35,13 +29,16 @@ class Basic;
 class LB_server
 {
 public:
-  /// Constructor
   LB_server (int argc, ACE_TCHAR **argv);
+  LB_server (LB_server const &) = delete;
+  LB_server &operator= (LB_server const &) = delete;
+  LB_server (LB_server &&) = delete;
+  LB_server &operator= (LB_server &&) = delete;
 
-  /// destroys NamingManager, ORB and POA.
+  /// Destroy the Naming Manager, ORB, and POA.
   int destroy ();
 
-  /// start the ORB.
+  /// Start the ORB and connect to the naming services.
   int start_orb_and_poa ();
 
   /// Get the NamingManager Interface.
@@ -50,19 +47,19 @@ public:
   /// Create the Object Group using the Load Manager Reference.
   int create_object_group ();
 
-  /// register the servants with the object group.
-  int register_servant (Basic *servant, const char *loc);
+  /// Register a servant with the object group.
+  int register_servant (Basic *servant, char const *loc);
 
   /// obtain the name service facade
-  TAO_Naming_Client& name_svc ();
+  TAO_Naming_Client &name_svc ();
 
-  /// for servants to register to the initialised ORB.
+  /// Return the ORB used by this server.
   CORBA::ORB_ptr orb ();
 
-  /// for servants to get the reference for object_group.
+  /// Return the current object group reference.
   CORBA::Object_ptr object_group ();
 
-  /// for servants to get the reference for object_group.
+  /// Return the Naming Manager reference.
   FT_Naming::NamingManager_ptr naming_manager ();
 
 private:

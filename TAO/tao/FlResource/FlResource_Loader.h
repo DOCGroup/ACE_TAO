@@ -1,13 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   FlResource_Loader.h
- *
+ *  @file FlResource_Loader.h
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  *  @author Marek Brudka <mbrudka@aster.pl>
  */
-//=============================================================================
 
 #ifndef TAO_FLRESOURCE_LOADER_H
 #define TAO_FLRESOURCE_LOADER_H
@@ -42,8 +37,11 @@ namespace TAO
   class TAO_FlResource_Export FlResource_Loader
   {
   public:
+    FlResource_Loader (FlResource_Loader const &) = delete;
+    FlResource_Loader &operator= (FlResource_Loader const &) = delete;
+    FlResource_Loader (FlResource_Loader &&) = delete;
+    FlResource_Loader &operator= (FlResource_Loader &&) = delete;
     FlResource_Loader ();
-
     virtual ~FlResource_Loader ();
   };
 }

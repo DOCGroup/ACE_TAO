@@ -1,13 +1,11 @@
-
-
 THE MT_CUBIT EXAMPLE
 --------------------
 
 This directory contains the source code for the TAO "MT_Cubit"
 benchmark, which enables us to measure the real-time performance of
-TAO.  MT_Cubit measures the latency, jitter, determinism, CPU
+TAO. MT_Cubit measures the latency, jitter, determinism, CPU
 utilization, and degree of priority inversion incurred by TAO twoway
-operations invoked under different workloads and priorities.  For
+operations invoked under different workloads and priorities. For
 more information and empirical results, please see
 
 http://www.dre.vanderbilt.edu/~schmidt/PDF/RT-perf.pdf
@@ -16,7 +14,7 @@ http://www.dre.vanderbilt.edu/~schmidt/PDF/RT-OS.pdf
 COMPILING
 ---------
 
-Makefile is provided.  Use make to compile.
+Makefile is provided. Use make to compile.
 
 You can either run the server in the background in the same window as
 the client or open a separate window for the client and server.
@@ -105,7 +103,7 @@ by the client.
 
         Default Value: Disabled.
 
-[-o] enables oneway calls instead of two-way calls.  The oneway call
+[-o] enables oneway calls instead of two-way calls. The oneway call
    is a noop call (for now).
 
         Default Value: Disabled
@@ -125,7 +123,7 @@ by the client.
 
         Default Value: Disabled
 
-[-1] runs one-to-n test.  One servant services all low priority clients.
+[-1] runs one-to-n test. One servant services all low priority clients.
 
         Default Value: Disabled
 

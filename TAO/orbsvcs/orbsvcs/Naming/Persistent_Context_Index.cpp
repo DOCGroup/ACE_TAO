@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/Naming/Persistent_Context_Index.h"
 #include "orbsvcs/Naming/Persistent_Naming_Context.h"
 #include "orbsvcs/Naming/Persistent_Naming_Context_Factory.h"
@@ -11,14 +12,16 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 int
-TAO_Persistent_Context_Index::unbind (const char *poa_id)
+TAO_Persistent_Context_Index::unbind (char const *poa_id)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, -1);
 
   TAO_Persistent_Index_ExtId name (poa_id);
   TAO_Persistent_Index_IntId entry;
   if (this->index_->unbind (name, entry, this->allocator_) != 0)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       // Free up the memory we allocated in bind().
@@ -28,26 +31,28 @@ TAO_Persistent_Context_Index::unbind (const char *poa_id)
 }
 
 int
-TAO_Persistent_Context_Index::bind (const char *poa_id,
+TAO_Persistent_Context_Index::bind (char const *poa_id,
                                     ACE_UINT32 *&counter,
                                     TAO_Persistent_Context_Index::CONTEXT *hash_map)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, -1);
 
   // Allocate memory for items to be stored in the table.
-  size_t poa_id_len = ACE_OS::strlen (poa_id) + 1;
-  size_t counter_len = sizeof (ACE_UINT32);
-  char *ptr = (char *) this->allocator_->malloc (poa_id_len + counter_len);
+  size_t const poa_id_len = std::strlen (poa_id) + 1;
+  size_t const counter_len = sizeof (ACE_UINT32);
+  char *ptr = static_cast<char *> (this->allocator_->malloc (poa_id_len + counter_len));
 
-  if (ptr == 0)
-    return -1;
+  if (ptr == nullptr)
+    {
+      return -1;
+    }
   else
     {
       // Populate memory with data.
       counter = reinterpret_cast<ACE_UINT32 *> (ptr);
       *counter = 0;
       char * poa_id_ptr = ptr + counter_len;
-      ACE_OS::strcpy (poa_id_ptr, poa_id);
+      std::strcpy (poa_id_ptr, poa_id);
 
       TAO_Persistent_Index_ExtId name (poa_id_ptr);
       TAO_Persistent_Index_IntId entry (counter, hash_map);
@@ -61,13 +66,13 @@ TAO_Persistent_Context_Index::bind (const char *poa_id,
         {
           // Entry already existed so bind failed. Free our dynamically
           // allocated memory.
-          this->allocator_->free ((void *) ptr);
+          this->allocator_->free (ptr);
           return result;
         }
 
       if (result == -1)
         // Free our dynamically allocated memory.
-        this->allocator_->free ((void *) ptr);
+        this->allocator_->free (ptr);
       else
         // If bind() succeed, it will automatically sync
         // up the map manager entry.  However, we must sync up our
@@ -118,14 +123,16 @@ TAO_Persistent_Context_Index::orb ()
 }
 
 int
-TAO_Persistent_Context_Index::open (const ACE_TCHAR *file_name,
+TAO_Persistent_Context_Index::open (ACE_TCHAR const *file_name,
                                     void *base_address)
 {
   this->base_address_ = base_address;
 
   index_file_ = ACE_OS::strdup (file_name);
-  if (index_file_ == 0)
+  if (index_file_ == nullptr)
+  {
     return -1;
+  }
 
   return create_index ();
 }
@@ -152,8 +159,10 @@ TAO_Persistent_Context_Index::init (size_t context_size)
     }
 
   else
-    // CASE 2:Recreate all Naming Contexts.
-    status = recreate_all ();
+    {
+      // CASE 2:Recreate all Naming Contexts.
+      status = recreate_all ();
+    }
 
   return status;
 }
@@ -161,7 +170,7 @@ TAO_Persistent_Context_Index::init (size_t context_size)
 int
 TAO_Persistent_Context_Index::recreate_all ()
 {
-  CONTEXT_INDEX::ITERATOR *index_iter = 0;
+  CONTEXT_INDEX::ITERATOR *index_iter {};
 
   ACE_NEW_RETURN (index_iter,
                   (CONTEXT_INDEX::ITERATOR) (*index_),
@@ -170,13 +179,15 @@ TAO_Persistent_Context_Index::recreate_all ()
   std::unique_ptr<CONTEXT_INDEX::ITERATOR> it (index_iter);
 
   // Because of broken old g++!!!
-  typedef ACE_Hash_Map_With_Allocator<TAO_Persistent_Index_ExtId,
-    TAO_Persistent_Index_IntId>  IND_DEF;
+  using IND_DEF = ACE_Hash_Map_With_Allocator<TAO_Persistent_Index_ExtId,
+                                              TAO_Persistent_Index_IntId>;
 
-  IND_DEF::ENTRY *entry = 0;
+  IND_DEF::ENTRY *entry {};
 
   if (TAO_debug_level > 0)
+  {
     ORBSVCS_DEBUG ((LM_DEBUG, "Starting to recreate Naming Contexts from the file...\n"));
+  }
 
   // For each entry in <index_>, create a Naming Context servant.
   do
@@ -196,7 +207,7 @@ TAO_Persistent_Context_Index::recreate_all ()
       // allocation fails.
       std::unique_ptr<TAO_Persistent_Naming_Context> temp (context_impl);
 
-      TAO_Naming_Context *context = 0;
+      TAO_Naming_Context *context {};
       ACE_NEW_RETURN (context,
                       TAO_Naming_Context (context_impl),
                       -1);
@@ -220,7 +231,9 @@ TAO_Persistent_Context_Index::recreate_all ()
 
       // If this is the root Naming Context, take a note of it.
       if (context_impl->root ())
-          this->root_context_= result._retn ();
+      {
+        this->root_context_= result._retn ();
+      }
     } while (index_iter->advance ());
 
   return 0;
@@ -229,7 +242,7 @@ TAO_Persistent_Context_Index::recreate_all ()
 TAO_Persistent_Naming_Context*
 TAO_Persistent_Context_Index::create_naming_context_impl (
   PortableServer::POA_ptr poa,
-  const char *poa_id)
+  char const *poa_id)
 {
   return this->context_impl_factory_->create_naming_context_impl(poa,
                                                                  poa_id,
@@ -259,17 +272,21 @@ TAO_Persistent_Context_Index::create_index ()
 #if !defined (ACE_LACKS_ACCESS)
   // Now check if the backing store has been created successfully.
   if (ACE_OS::access (this->index_file_, F_OK) != 0)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       "create_index\n"),
-                      -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                             "create_index\n"),
+                            -1);
+    }
 #endif /* ACE_LACKS_ACCESS */
 
-  void *context_index = 0;
+  void *context_index {};
 
   // This is the easy case since if we find hash table in the
   // memory-mapped file we know it's already initialized.
   if (this->allocator_->find (TAO_NAMING_CONTEXT_INDEX, context_index) == 0)
-    this->index_ = (CONTEXT_INDEX *) context_index;
+    {
+      this->index_ = static_cast<CONTEXT_INDEX *> (context_index);
+    }
 
   // Create a new <index_> (because we've just created a new
   // memory-mapped file).
@@ -278,7 +295,7 @@ TAO_Persistent_Context_Index::create_index ()
       size_t index_size = sizeof (CONTEXT_INDEX);
       context_index = this->allocator_->malloc (index_size);
 
-      if (context_index == 0
+      if (context_index == nullptr
           || create_index_helper (context_index) == -1
           || this->allocator_->bind (TAO_NAMING_CONTEXT_INDEX,
                                      context_index) == -1)

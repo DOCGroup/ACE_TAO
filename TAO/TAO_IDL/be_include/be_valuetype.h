@@ -1,13 +1,9 @@
-/* -*- c++ -*- */
-
-//=============================================================================
 /**
- *  @file    be_valuetype.h
+ *  @file be_valuetype.h
  *
- *  Extension of class AST_Interface and be_interface that provides
+ *  @brief Extension of class AST_Interface and be_interface that provides
  *  additional means for C++ mapping of an valuetype.
  */
-//=============================================================================
 
 #ifndef TAO_BE_VALUETYPE_H
 #define TAO_BE_VALUETYPE_H
@@ -15,6 +11,8 @@
 #include "be_interface.h"
 #include "ast_valuetype.h"
 #include "ast_field.h"
+
+#include <string>
 
 class TAO_OutStream;
 
@@ -29,51 +27,45 @@ class be_valuetype : public virtual be_interface,
 {
 public:
   be_valuetype (UTL_ScopedName *n,
-                AST_Type **inherits,
+                AST_Type_List const& inherits,
                 long n_inherits,
                 AST_Type *inherits_concrete,
-                AST_Interface **inherits_flat,
-                long n_inherits_flat,
-                AST_Type **supports,
-                long n_supports,
+                AST_Interface_List const& inherits_flat,
+                size_t n_inherits_flat,
+                AST_Type_List const& supports,
+                size_t n_supports,
                 AST_Type *supports_concrete,
                 bool abstract,
                 bool truncatable,
                 bool custom);
 
-  ~be_valuetype ();
+  ~be_valuetype () override;
 
-  virtual void redefine (AST_Interface *from);
+  void redefine (AST_Interface *from) override;
 
   /// Should generate optimized form?
   bool opt_accessor ();
 
   /// Generate the helper functions definition.
-  virtual int gen_helper_header (char *local_name = 0,
-                                 char *full_name = 0);
-
-  /// Generate the helper functions inline implementation.
-  virtual int gen_helper_inline (char *local_name = 0,
-                                 char *full_name = 0);
+  virtual int gen_helper_header ();
 
   /// Generate the helper functions implementation.
-  virtual int gen_helper_stubs (char *local_name = 0,
-                                char *full_name = 0);
+  virtual int gen_helper_stubs ();
 
   /// Overridden from class be_type.
-  virtual void gen_ostream_operator (TAO_OutStream *os,
-                                     bool use_underscore);
+  void gen_ostream_operator (TAO_OutStream *os,
+                             bool use_underscore) override;
 
   /// Generate the declarations used by the template _var, _out
   /// classes for valuetypes, and by sequence template classes.
   void gen_var_out_seq_decls ();
 
   /// Retrieve the fully scoped skel class name.
-  const char *full_obv_skel_name ();
+  std::string const& full_obv_skel_name () const;
 
-  const char *field_pd_prefix ();
+  std::string field_pd_prefix () const;
 
-  const char *field_pd_postfix ();
+  std::string field_pd_postfix () const;
 
   // For building the name for private data fields.
   be_valuetype *statefull_inherit ();
@@ -84,41 +76,26 @@ public:
       tao_code_emitter gen,
       TAO_OutStream *os,
       bool use_abstract_paths = true,
-      bool use_concrete_paths = true
-    );
-
-  /// Load the insert queue with the concrete interface we support, and
-  /// call the generic version of traverse_inheritance_graph().
-  int traverse_concrete_inheritance_graph (
-      tao_code_emitter gen,
-      TAO_OutStream *os
-    );
+      bool use_concrete_paths = true);
 
   /// Do we support at least one abstract interface?
   bool supports_abstract () const;
 
   // Visiting.
-  virtual int accept (be_visitor *visitor);
+  int accept (be_visitor *visitor) override;
 
   // Cleanup.
-  virtual void destroy ();
+  void destroy () override;
 
   /// Compute the fully scoped skel class name.
-  void compute_fullobvskelname ();
+  void compute_fullobvskelname () const;
 
   /// Compute the count of private/public/all data members.
   ACE_CDR::ULong data_members_count (
-      AST_Field::Visibility vis = AST_Field::vis_NA
-    );
-
-  /// Helper method passed to the template method to generate code for
-  /// adding abstract supported interfaces to the inheritance list.
-  static int abstract_supports_helper (be_interface *node,
-                                       be_interface *base,
-                                       TAO_OutStream *os);
+      AST_Field::Visibility vis = AST_Field::vis_NA);
 
   /// Accessor to the member.
-  const char *fwd_helper_name () const;
+  std::string const& fwd_helper_name () const;
 
   // There are three possible situations.
   // (1) If there is no initializers but at least one operation.
@@ -143,16 +120,34 @@ public:
   /// Determine what kind of factory needed.
   FactoryStyle determine_factory_style ();
 
+  /// Does this valuetype use a generated concrete factory?
+  bool has_concrete_factory ();
+
+  /// Does its generated implementation provide _copy_value()?
+  bool generates_obv_copy_value ();
+
+  /// Does a base valuetype provide a generated _copy_value()?
+  bool inherits_obv_copy_value ();
+
   /// Recurse down the inheritance tree to determine
   /// if valuetype has at least one operation/attribute.
   bool have_operation ();
+
+  /// Check whether this valuetype or a base supports an interface.
+  bool has_supported_interface () const;
+
+  /// Check whether the generated OBV class needs or inherits a ref counter.
+  bool obv_need_ref_counter ();
+  bool obv_have_ref_counter ();
+  /// Check whether supported interfaces need refcount overrides.
+  bool obv_has_refcount_overrides ();
 
   /// Check if VT supports an interface with at least 1 operation.
   static bool have_supported_op (be_interface *node);
 
   /// Use the above enum and methods to determine this after the
   /// node's scope is visited but before code generation.
-  virtual bool will_have_factory ();
+  bool will_have_factory () override;
 
   /// Decides whether to generate the initializing contstructor or not.
   bool has_member ();
@@ -163,16 +158,26 @@ public:
 
 private:
   /// Do we support at least one abstract interface?
-  bool supports_abstract_;
+  bool supports_abstract_ {};
 
   /// Have these been done already?
-  bool var_out_seq_decls_gen_;
+  bool var_out_seq_decls_gen_ {};
 
   /// To differentiate from the interface skeleton name.
-  char *full_obv_skel_name_;
+  mutable std::string full_obv_skel_name_;
 
   /// Flag used by default constructor generator.
-  bool is_amh_excep_holder_;
+  bool is_amh_excep_holder_ {};
+
+  /// Cache operation lookup after the IDL scope is complete.
+  bool have_operation_computed_ {};
+  bool have_operation_cache_ {};
+  mutable bool has_supported_interface_computed_ {};
+  mutable bool has_supported_interface_cache_ {};
+  bool obv_need_ref_counter_computed_ {};
+  bool obv_need_ref_counter_cache_ {};
+  bool obv_have_ref_counter_computed_ {};
+  bool obv_have_ref_counter_cache_ {};
 };
 
 #endif  // if !defined

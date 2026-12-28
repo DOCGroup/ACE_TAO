@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    BiDir_Adapter.h
- *
+ *  @file BiDir_Adapter.h
  *  @author  Balachandran Natarajan <parsons@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef TAO_BIDIR_ADAPTER_H
 #define TAO_BIDIR_ADAPTER_H
 
@@ -36,7 +31,7 @@ class TAO_Export TAO_BiDir_Adapter : public ACE_Service_Object
 {
 public:
   /// The virtual destructor
-  virtual ~TAO_BiDir_Adapter ();
+  ~TAO_BiDir_Adapter () override;
 
   virtual void load_policy_validators (TAO_Policy_Validator &validator) = 0;
 };

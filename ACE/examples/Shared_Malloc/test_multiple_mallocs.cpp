@@ -2,38 +2,39 @@
 // rooted at different base addresses.
 
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/Malloc_T.h"
 #include "ace/MMAP_Memory_Pool.h"
 #include "ace/Process_Mutex.h"
 #include <memory>
 
-typedef ACE_Malloc <ACE_MMAP_MEMORY_POOL, ACE_Process_Mutex> TEST_MALLOC;
+using TEST_MALLOC = ACE_Malloc <ACE_MMAP_MEMORY_POOL, ACE_Process_Mutex>;
 
 #if (ACE_HAS_POSITION_INDEPENDENT_POINTERS == 1)
 // The Address for the shared memory mapped files defaults to wherever
 // the OS wants to map it.
-const void *REQUEST_BASE_ADDR = 0;
-const void *RESPONSE_BASE_ADDR = 0;
+void const *REQUEST_BASE_ADDR = nullptr;
+void const *RESPONSE_BASE_ADDR = nullptr;
 #else
 // Default address for shared memory mapped files and SYSV shared
 // memory (defaults to 64 M).
-const void *REQUEST_BASE_ADDR = ((void *) (64 * 1024 * 1024));
+void const *REQUEST_BASE_ADDR = ((void *) (64 * 1024 * 1024));
 
 // Default address for shared memory mapped files and SYSV shared
 // memory (defaults to 64 M).
-const void *RESPONSE_BASE_ADDR = ((void *) (128 * 1024 * 1024));
+void const *RESPONSE_BASE_ADDR = ((void *) (128 * 1024 * 1024));
 #endif /* ACE_HAS_POSITION_INDEPENDENT_POINTERS == 1 */
 
-static const char *request_string = "hello from request repository";
-static const char *response_string = "hello from response repository";
+static char const *request_string = "hello from request repository";
+static char const *response_string = "hello from response repository";
 
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACE_MMAP_Memory_Pool_Options request_options (REQUEST_BASE_ADDR);
+  ACE_MMAP_Memory_Pool_Options const request_options (REQUEST_BASE_ADDR);
 
   // Create an adapter version of an allocator.
-  ACE_Allocator_Adapter<TEST_MALLOC> *adapter_ptr = 0;
+  ACE_Allocator_Adapter<TEST_MALLOC> *adapter_ptr = nullptr;
   ACE_NEW_RETURN (adapter_ptr,
                   ACE_Allocator_Adapter<TEST_MALLOC> ("request_file",
                                                       "request_lock",
@@ -41,9 +42,9 @@ ACE_TMAIN (int, ACE_TCHAR *[])
                   1);
 
   std::unique_ptr <ACE_Allocator_Adapter<TEST_MALLOC> > shmem_request (adapter_ptr);
-  ACE_MMAP_Memory_Pool_Options response_options (RESPONSE_BASE_ADDR);
+  ACE_MMAP_Memory_Pool_Options const response_options (RESPONSE_BASE_ADDR);
 
-  TEST_MALLOC *ptr = 0;
+  TEST_MALLOC *ptr = nullptr;
   // Create a non-adapter version of an allocator.
   ACE_NEW_RETURN (ptr,
                   TEST_MALLOC (ACE_TEXT("response_file"),
@@ -51,7 +52,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
                                &response_options),
                   1);
   std::unique_ptr <TEST_MALLOC> shmem_response (ptr);
-  void *data = 0;
+  void *data {};
 
   // If we find "foo" then we're running the "second" time, so we must
   // release the resources.
@@ -69,19 +70,20 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   else
     {
       ACE_ALLOCATOR_RETURN (data,
-                            shmem_request->malloc (ACE_OS::strlen (request_string) + 1),
+                            shmem_request->malloc (std::strlen (request_string) + 1),
                             1);
-      ACE_OS::strcpy ((char *) data,
-                      request_string);
+      std::strcpy (static_cast<char *> (data), request_string);
 
       if (shmem_request->bind ("foo",
                                data) == -1)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,
                            "%p\n",
                            "bind"),
                           1);
+      }
     }
-  data = 0;
+  data = nullptr;
 
   // If we find "foo" then we're running the "second" time, so we must
   // release the resources.
@@ -101,21 +103,23 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   else
     {
       ACE_ALLOCATOR_RETURN (data,
-                            shmem_response->malloc (ACE_OS::strlen (response_string) + 1),
+                            shmem_response->malloc (std::strlen (response_string) + 1),
                             1);
-      ACE_OS::strcpy ((char *) data,
-                      response_string);
+      std::strcpy (static_cast<char *> (data), response_string);
 
       if (shmem_response->bind ("foo",
                                 data) == -1)
+      {
         ACE_ERROR ((LM_ERROR,
                     "%p\n",
                     "bind"));
+      }
       else
+      {
         ACE_DEBUG ((LM_DEBUG,
                     "Run again to see results and release resources.\n"));
+      }
     }
 
   return 0;
 }
-

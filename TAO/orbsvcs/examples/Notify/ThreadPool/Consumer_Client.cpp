@@ -8,7 +8,6 @@
 #include "ace/Sched_Params.h"
 #include "ace/OS_NS_errno.h"
 
-
 TAO_Notify_ThreadPool_Consumer_Client::TAO_Notify_ThreadPool_Consumer_Client (TAO_Notify_ORB_Objects& orb_objects)
   : orb_objects_ (orb_objects)
   , consumer_ (0)
@@ -18,16 +17,12 @@ TAO_Notify_ThreadPool_Consumer_Client::TAO_Notify_ThreadPool_Consumer_Client (TA
 {
 }
 
-TAO_Notify_ThreadPool_Consumer_Client::~TAO_Notify_ThreadPool_Consumer_Client ()
-{
-}
-
 int
 TAO_Notify_ThreadPool_Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-  const ACE_TCHAR *current_arg = 0;
+  const ACE_TCHAR *current_arg {};
 
   while (arg_shifter.is_anything_left ())
     {
@@ -86,7 +81,7 @@ TAO_Notify_ThreadPool_Consumer_Client::_init ()
     }
 
   // Create a Consumer Admin
-  CosNotifyChannelAdmin::AdminID adminid = 0;
+  CosNotifyChannelAdmin::AdminID adminid {};
 
   CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin =
     ec->new_for_consumers (CosNotifyChannelAdmin::AND_OP, adminid);
@@ -119,13 +114,13 @@ TAO_Notify_ThreadPool_Consumer_Client::create_rt_poa ()
     this->orb_objects_.rt_orb_->create_priority_model_policy (RTCORBA::CLIENT_PROPAGATED
                                                               , 0);
 
-  CORBA::ULong stacksize = 0;
+  CORBA::ULong stacksize {};
   CORBA::ULong static_threads = 1;
-  CORBA::ULong dynamic_threads = 0;
-  RTCORBA::Priority default_priority = 0;
-  CORBA::Boolean allow_request_buffering = 0;
-  CORBA::ULong max_buffered_requests = 0;
-  CORBA::ULong max_request_buffer_size = 0;
+  CORBA::ULong dynamic_threads {};
+  RTCORBA::Priority default_priority {};
+  CORBA::Boolean allow_request_buffering {};
+  CORBA::ULong max_buffered_requests {};
+  CORBA::ULong max_request_buffer_size {};
 
   // Create the thread-pool.
   RTCORBA::ThreadpoolId threadpool_id =
@@ -150,9 +145,7 @@ TAO_Notify_ThreadPool_Consumer_Client::create_rt_poa ()
   PortableServer::POAManager_var poa_manager =
     this->orb_objects_.root_poa_->the_POAManager ();
 
-  rt_poa = this->orb_objects_.root_poa_->create_POA ("RT POA!",
-                                                     poa_manager.in (),
-                                                     poa_policy_list);
+  rt_poa = this->orb_objects_.root_poa_->create_POA ("RT POA!", poa_manager.in (), poa_policy_list);
 
   return rt_poa._retn ();
 }
@@ -181,7 +174,7 @@ TAO_Notify_ThreadPool_Consumer_Client::svc ()
 
       this->run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Supplier error "));
     }
@@ -216,24 +209,27 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       flags |=
         orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
-
       if (orb_run_task.activate (flags) == -1 || client.activate (flags) == -1)
         {
           if (ACE_OS::last_error () == EPERM)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("Insufficient privilege to activate ACE_Task.\n")),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Insufficient privilege to activate ACE_Task.\n")),
+                                -1);
+            }
           else
+          {
             ACE_DEBUG ((LM_ERROR,
                         ACE_TEXT ("(%t) Task activation at priority %d failed.\n")));
+          }
         }
 
       orb_run_task.thr_mgr ()->wait ();
       client.thr_mgr ()->wait ();
 
-          client.dump_stats ();
+      client.dump_stats ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Consumer Client error "));
     }

@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Transport_Cache_Manager_T.h
- *
+ *  @file Transport_Cache_Manager_T.h
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_CONNECTION_CACHE_MANAGER_T_H
 #define TAO_CONNECTION_CACHE_MANAGER_T_H
@@ -44,7 +39,14 @@ template <class ACE_COND_MUTEX> class TAO_Condition;
 
 namespace TAO
 {
-  typedef ACE_Unbounded_Set<TAO_Connection_Handler*> Connection_Handler_Set;
+  enum Connection_Role
+    {
+      TAO_UNSPECIFIED_ROLE = 0,
+      TAO_SERVER_ROLE = 1,
+      TAO_CLIENT_ROLE = 2
+    };
+
+  using Connection_Handler_Set = ACE_Unbounded_Set<TAO_Connection_Handler *>;
   /**
    * @brief The Transport Cache Manager for TAO
    *
@@ -60,9 +62,10 @@ namespace TAO
   class Transport_Cache_Manager_T
   {
   public:
-    typedef TT transport_type;
-    typedef TRDT transport_descriptor_type;
-    typedef PSTRAT purging_strategy;
+    Transport_Cache_Manager_T () = delete;
+    using transport_type = TT;
+    using transport_descriptor_type = TRDT;
+    using purging_strategy = PSTRAT;
 
     /// results of a find
     enum Find_Result
@@ -73,40 +76,40 @@ namespace TAO
       CACHE_FOUND_AVAILABLE
     };
 
-    typedef Cache_ExtId_T <transport_descriptor_type> Cache_ExtId;
-    typedef Cache_IntId_T <transport_type> Cache_IntId;
+    using Cache_ExtId = Cache_ExtId_T<transport_descriptor_type>;
+    using Cache_IntId = Cache_IntId_T<transport_type>;
 
-    // Some useful typedef's
-    typedef ACE_Hash_Map_Manager_Ex <Cache_ExtId,
-                                     Cache_IntId,
-                                     ACE_Hash<Cache_ExtId>,
-                                     ACE_Equal_To<Cache_ExtId>,
-                                     ACE_Null_Mutex>
-    HASH_MAP;
+    // Some useful aliases.
+    using HASH_MAP = ACE_Hash_Map_Manager_Ex<Cache_ExtId,
+                                             Cache_IntId,
+                                             ACE_Hash<Cache_ExtId>,
+                                             ACE_Equal_To<Cache_ExtId>,
+                                             ACE_Null_Mutex>;
 
-    typedef typename HASH_MAP::iterator HASH_MAP_ITER;
+    using HASH_MAP_ITER = typename HASH_MAP::iterator;
 
-    typedef ACE_Hash_Map_Entry <Cache_ExtId,
-                                Cache_IntId>
-    HASH_MAP_ENTRY;
+    using HASH_MAP_ENTRY = ACE_Hash_Map_Entry<Cache_ExtId, Cache_IntId>;
 
-    typedef TAO_Condition<TAO_SYNCH_MUTEX> CONDITION;
+    using CONDITION = TAO_Condition<TAO_SYNCH_MUTEX>;
 
     // == Public methods
-    /// Constructor
     Transport_Cache_Manager_T (
       ACE_Reactor &reactor,
       int percent,
-      purging_strategy* purging_strategy,
+      purging_strategy *purging_strategy,
       size_t cache_maximum,
       bool locked,
       char const *orbid,
       int idle_timeout,
       int idle_scan_interval);
-
-    /// Destructor
     ~Transport_Cache_Manager_T ();
+    Transport_Cache_Manager_T (Transport_Cache_Manager_T const &) = delete;
+    Transport_Cache_Manager_T &operator= (Transport_Cache_Manager_T const &) = delete;
+    Transport_Cache_Manager_T (Transport_Cache_Manager_T &&) = delete;
+    Transport_Cache_Manager_T &operator= (Transport_Cache_Manager_T &&) = delete;
 
+    /// @name Public methods
+    /// @{
     /// Add the transport to the cache and record transport activity.
     /**
      * The transport has the property definition based on which caching
@@ -171,6 +174,7 @@ namespace TAO
 
     /// Return the underlying cache map
     HASH_MAP &map ();
+    /// @}
 
   private:
     friend transport_type;
@@ -242,12 +246,12 @@ namespace TAO
     /**
      * Tries to find if the @c int_id_ in @a entry is available for use.
      */
-    bool is_entry_available_i (const HASH_MAP_ENTRY &entry);
+    bool is_entry_available_i (HASH_MAP_ENTRY const &entry);
 
     /**
      * Tries to find if the @c int_id_ in @a entry is connect pending
      */
-    bool is_entry_connecting_i (const HASH_MAP_ENTRY &entry);
+    bool is_entry_connecting_i (HASH_MAP_ENTRY const &entry);
 
     /**
      * Tries to find if the @c int_id_ in @a entry is purgable
@@ -259,7 +263,7 @@ namespace TAO
     static int cpscmp(const void* a, const void* b);
 #endif
 
-    typedef HASH_MAP_ENTRY** DESCRIPTOR_SET;
+    using DESCRIPTOR_SET = HASH_MAP_ENTRY**;
 
     /// Sort the list of entries
     void sort_set (DESCRIPTOR_SET& entries, int size);
@@ -302,10 +306,10 @@ namespace TAO
 
 #if defined (TAO_HAS_MONITOR_POINTS) && (TAO_HAS_MONITOR_POINTS == 1)
     /// Connection cache purge monitor.
-    ACE::Monitor_Control::Size_Monitor *purge_monitor_;
+    ACE::Monitor_Control::Size_Monitor *purge_monitor_ {};
 
     /// Connection cache size monitor.
-    ACE::Monitor_Control::Size_Monitor *size_monitor_;
+    ACE::Monitor_Control::Size_Monitor *size_monitor_ {};
 #endif /* TAO_HAS_MONITOR_POINTS==1 */
   };
 }

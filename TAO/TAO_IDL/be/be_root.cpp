@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    be_root.cpp
+ *  @file be_root.cpp
  *
- *  Extension of class AST_Root that provides additional means for C++
+ *  @brief Extension of class AST_Root that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_root.h"
 #include "be_visitor.h"
@@ -31,9 +28,7 @@ be_root::be_root (UTL_ScopedName *n)
 {
 }
 
-be_root::~be_root ()
-{
-}
+be_root::~be_root () = default;
 
 void
 be_root::destroy ()

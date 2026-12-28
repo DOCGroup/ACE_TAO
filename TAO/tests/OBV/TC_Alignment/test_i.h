@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file   test_i.h
- *
+ *  @file test_i.h
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_OBV_TC_ALIGNMENT_TEST_I_H
 #define TAO_OBV_TC_ALIGNMENT_TEST_I_H
@@ -29,14 +24,18 @@ class tcOffset7_i : public OBV_obvmod::tcOffset0000007
 {
 };
 
-class test_i :public virtual POA_test
+class test_i : public virtual POA_test
 {
 public:
   test_i (CORBA::ORB_ptr orb);
+  test_i (test_i const&) = delete;
+  test_i (test_i&&) = delete;
+  test_i& operator= (test_i const&) = delete;
+  test_i& operator= (test_i&&) = delete;
 
-  virtual CORBA::Any *get_value (CORBA::Long offset);
+  CORBA::Any *get_value (CORBA::Long offset) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   CORBA::ORB_ptr orb_;

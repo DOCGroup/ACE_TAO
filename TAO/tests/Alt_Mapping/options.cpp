@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    options.cpp
- *
- *  Options for the Param_Test application
- *
+ *  @file options.cpp
+ *  @brief Options for the Param_Test application
  *  @author Jeff Parsonss
  */
-//=============================================================================
-
 
 #include "options.h"
 #include "tao/debug.h"
@@ -19,7 +12,6 @@
 #include "ace/OS_NS_fcntl.h"
 #include "ace/Log_Msg.h"
 
-// Constructor.p
 Options::Options ()
   : ior_ (CORBA::string_dup ("file://test.ior")),
     test_type_ (Options::NO_TEST),
@@ -27,10 +19,6 @@ Options::Options ()
     loop_count_ (1),
     debug_ (0),
     shutdown_ (0)
-{
-}
-
-Options::~Options ()
 {
 }
 
@@ -47,26 +35,28 @@ Options::parse_args (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 'd':  // debug flag
-        TAO_debug_level++;
+        ++TAO_debug_level;
         this->debug_ = 1;
         break;
 
       case 'x':
-        this->shutdown_ = 1;
+        this->shutdown_ = true;
         break;
 
       case 'n':                 // loop count
-        this->loop_count_ = (CORBA::ULong) ACE_OS::atoi (get_opts.opt_arg ());
+        this->loop_count_ = static_cast<CORBA::ULong> (ACE_OS::atoi (get_opts.opt_arg ()));
         break;
 
       case 'f':
         result = this->read_ior (get_opts.opt_arg ());
 
         if (result < 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to read ior from %s : %p\n",
-                             get_opts.opt_arg ()),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to read ior from %s : %p\n",
+                               get_opts.opt_arg ()),
+                              -1);
+          }
 
         break;
 
@@ -76,14 +66,20 @@ Options::parse_args (int argc, ACE_TCHAR **argv)
 
       case 'i':  // invocation
         if (!ACE_OS::strcmp (get_opts.opt_arg (), ACE_TEXT("dii")))
+        {
           this->invoke_type_ = Options::DII;
+        }
         break;
 
       case 't': // data type
         if (!ACE_OS::strcmp (get_opts.opt_arg (), ACE_TEXT("ubstring")))
-          this->test_type_ = Options::TEST_UB_STRING;
+          {
+            this->test_type_ = Options::TEST_UB_STRING;
+          }
         else if (!ACE_OS::strcmp (get_opts.opt_arg (), ACE_TEXT("ub_struct_seq")))
-          this->test_type_ = Options::TEST_UB_STRUCT_SEQUENCE;
+          {
+            this->test_type_ = Options::TEST_UB_STRUCT_SEQUENCE;
+          }
         break;
 
       case '?':
@@ -112,10 +108,12 @@ Options::read_ior (ACE_TCHAR *filename)
   ACE_HANDLE f_handle = ACE_OS::open (filename, 0);
 
   if (f_handle == ACE_INVALID_HANDLE)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to open %s for writing: %p\n",
-                       filename),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to open %s for writing: %p\n",
+                         filename),
+                        -1);
+    }
   ACE_Read_Buffer ior_buffer (f_handle, true);
   this->ior_ = ior_buffer.read ();
 

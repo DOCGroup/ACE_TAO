@@ -1,12 +1,13 @@
 #include "orbsvcs/CosNamingC.h"
 #include "MessengerC.h"
 #include <iostream>
-int ACE_TMAIN(int argc, ACE_TCHAR * argv[])
+
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
     // Initialize orb
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     CORBA::Object_var rootObj =
       orb->resolve_initial_references("NameService");
@@ -14,7 +15,7 @@ int ACE_TMAIN(int argc, ACE_TCHAR * argv[])
     CosNaming::NamingContext_var rootContext =
       CosNaming::NamingContext::_narrow(rootObj.in());
 
-    CosNaming::Name name;
+    CosNaming::Name name {};
     name.length (1);
     name[0].id = CORBA::string_dup ("MessengerService");
 
@@ -36,12 +37,12 @@ int ACE_TMAIN(int argc, ACE_TCHAR * argv[])
       CORBA::string_dup("Where can I get TAO?");
     messenger->send_message ("person@company.com",
       "OCI's Distribution of TAO",
-      message.inout());
+      message.inout ());
 
-    message = CORBA::string_dup("I need TAO now.");
+    message = CORBA::string_dup ("I need TAO now.");
     messenger->send_message ("person@company.com",
       "OCI's Distribution of TAO",
-      message.inout());
+      message.inout ());
   }
   catch(const CORBA::Exception& ex) {
     std::cerr << "Caught a CORBA exception: " << ex << std::endl;
@@ -51,5 +52,3 @@ int ACE_TMAIN(int argc, ACE_TCHAR * argv[])
   std::cout << "MessengerClient: success" << std::endl;
   return 0;
 }
-
-

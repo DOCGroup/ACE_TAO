@@ -1,4 +1,5 @@
 #include "ace/DEV_Addr.h"
+#include <memory>
 #if !defined (__ACE_INLINE__)
 #include "ace/DEV_Addr.inl"
 #endif /* __ACE_INLINE__ */
@@ -46,8 +47,6 @@ ACE_DEV_Addr::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-// Do nothing constructor.
-
 ACE_DEV_Addr::ACE_DEV_Addr ()
   : ACE_Addr (AF_DEV, sizeof this->devname_)
 {
@@ -58,24 +57,26 @@ ACE_DEV_Addr::ACE_DEV_Addr ()
 }
 
 int
-ACE_DEV_Addr::set (const ACE_DEV_Addr &sa)
+ACE_DEV_Addr::set (ACE_DEV_Addr const &sa)
 {
   this->base_set (sa.get_type (), sa.get_size ());
 
   if (sa.get_type () == AF_ANY)
-    (void) ACE_OS::memset ((void *) &this->devname_,
-                           0,
-                           sizeof this->devname_);
+    {
+      (void) ACE_OS::memset ((void *) &this->devname_,
+                             0,
+                             sizeof this->devname_);
+    }
   else
-    (void) ACE_OS::strsncpy (this->devname_,
-                             sa.devname_,
-                             ACE_DEV_Addr::DEVNAME_LENGTH);
+    {
+      (void) ACE_OS::strsncpy (this->devname_,
+                               sa.devname_,
+                               ACE_DEV_Addr::DEVNAME_LENGTH);
+    }
   return 0;
 }
 
-// Copy constructor.
-
-ACE_DEV_Addr::ACE_DEV_Addr (const ACE_DEV_Addr &sa)
+ACE_DEV_Addr::ACE_DEV_Addr (ACE_DEV_Addr const &sa)
   : ACE_Addr (AF_DEV, sizeof this->devname_)
 {
   ACE_TRACE ("ACE_DEV_Addr::ACE_DEV_Addr");
@@ -83,7 +84,7 @@ ACE_DEV_Addr::ACE_DEV_Addr (const ACE_DEV_Addr &sa)
   this->set (sa);
 }
 
-ACE_DEV_Addr::ACE_DEV_Addr (const ACE_TCHAR *devname)
+ACE_DEV_Addr::ACE_DEV_Addr (ACE_TCHAR const *devname)
   : ACE_Addr (AF_DEV, sizeof this->devname_)
 {
   ACE_TRACE ("ACE_DEV_Addr::ACE_DEV_Addr");
@@ -92,12 +93,14 @@ ACE_DEV_Addr::ACE_DEV_Addr (const ACE_TCHAR *devname)
 }
 
 ACE_DEV_Addr &
-ACE_DEV_Addr::operator= (const ACE_DEV_Addr &sa)
+ACE_DEV_Addr::operator= (ACE_DEV_Addr const &sa)
 {
   ACE_TRACE ("ACE_DEV_Addr::operator=");
 
-  if (this != &sa)
+  if (this != std::addressof (sa))
+  {
     this->set (sa);
+  }
 
   return *this;
 }

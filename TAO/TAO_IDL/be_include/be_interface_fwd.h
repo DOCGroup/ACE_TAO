@@ -1,16 +1,12 @@
-/* -*- c++ -*- */
-
-//=============================================================================
 /**
- *  @file    be_interface_fwd.h
+ *  @file be_interface_fwd.h
  *
- *  Extension of class AST_InterfaceFwd that provides additional
+ *  @brief Extension of class AST_InterfaceFwd that provides additional
  *  means for C++ mapping of a forward declared interface.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef BE_INTERFACE_FWD_H
 #define BE_INTERFACE_FWD_H
@@ -21,30 +17,27 @@
 class AST_Interface;
 class be_visitor;
 
+/// Extends AST_InterfaceFwd with additional means for C++ mapping of a
+/// forward-declared interface.
 class be_interface_fwd : public virtual AST_InterfaceFwd,
                          public virtual be_type
 {
-  // =TITLE
-  //   be_interface_fwd
-  //
-  // =DESCRIPTION
-  //   Extensions to the AST_InterfaceFwd class
 public:
   be_interface_fwd (AST_Interface *dummy,
                     UTL_ScopedName *n);
 
-  virtual ~be_interface_fwd ();
+  ~be_interface_fwd () override;
 
   /// Mutator overrides for be_type members. If we have been
   /// defined, we want the full definition to be set as well.
-  virtual void seen_in_sequence (bool val);
-  virtual void seen_in_operation (bool val);
+  void seen_in_sequence (bool val) override;
+  void seen_in_operation (bool val) override;
 
   /// Cleanup function.
-  virtual void destroy ();
+  void destroy () override;
 
   // Visiting.
-  virtual int accept (be_visitor* visitor);
+  int accept (be_visitor* visitor) override;
 };
 
 #endif // if !defined

@@ -1,16 +1,12 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file  objref_typecode.cpp
- *
- *  Object reference TypeCode generation visitor.
- *
+ *  @file objref_typecode.cpp
+ *  @brief Object reference TypeCode generation visitor.
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #include "typecode.h"
+
+#include <string>
 
 TAO::be_visitor_objref_typecode::be_visitor_objref_typecode (
   be_visitor_context * ctx)
@@ -22,31 +18,43 @@ int
 TAO::be_visitor_objref_typecode::visit_interface (be_interface * node)
 {
   if (!node->is_defined ())
-    return this->gen_forward_declared_typecode (node);
+    {
+      return this->gen_forward_declared_typecode (node);
+    }
 
-  static char const abstract_interface[] = "abstract_interface";
-  static char const component[]          = "component";
-  static char const home[]               = "home";
-  static char const local_interface[]    = "local_interface";
-  static char const objref[]             = "objref";
+  static constexpr char abstract_interface[] = "abstract_interface";
+  static constexpr char component[]          = "component";
+  static constexpr char home[]               = "home";
+  static constexpr char local_interface[]    = "local_interface";
+  static constexpr char objref[]             = "objref";
 
-  char const * kind = nullptr;
+  std::string kind;
 
   if (dynamic_cast<be_component *> (node))
-    kind = component;
+    {
+      kind = component;
+    }
   else if (node->home_equiv ())
-    kind = home;
+    {
+      kind = home;
+    }
   else if (node->is_abstract ())
-    kind = abstract_interface;
+    {
+      kind = abstract_interface;
+    }
   else if (node->is_local ())
-    kind = local_interface;
+    {
+      kind = local_interface;
+    }
   else
-    kind = objref;
+    {
+      kind = objref;
+    }
 
   return this->visit_i (kind,
                         node->flat_name (),
                         node->repoID (),
-                        node->original_local_name ()->get_string (),
+                        node->original_local_name (),
                         node);
 }
 
@@ -57,10 +65,10 @@ TAO::be_visitor_objref_typecode::visit_native (be_native * /* node */)
 }
 
 int
-TAO::be_visitor_objref_typecode::visit_i (char const * kind,
-                                          char const * flat_name,
-                                          char const * repository_id,
-                                          char const * original_local_name,
+TAO::be_visitor_objref_typecode::visit_i (std::string const& kind,
+                                          std::string const& flat_name,
+                                          std::string const& repository_id,
+                                          std::string const& original_local_name,
                                           be_type * node)
 {
   TAO_OutStream & os = *this->ctx_->stream ();
@@ -79,7 +87,9 @@ TAO::be_visitor_objref_typecode::visit_i (char const * kind,
     << be_uidt_nl;
 
   if (this->gen_typecode_ptr (node) != 0)
-    return -1;
+    {
+      return -1;
+    }
 
   return 0;
 }

@@ -1,5 +1,6 @@
-// -*- C++ -*-
 #include "tao/DynamicInterface/Dynamic_Implementation.h"
+#include <cstring>
+#include <memory>
 #include "tao/DynamicInterface/Server_Request.h"
 #include "tao/ORB_Core.h"
 #include "tao/TSS_Resources.h"
@@ -15,11 +16,11 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 CORBA::Boolean
-TAO_DynamicImplementation::_is_a (const char *logical_type_id)
+TAO_DynamicImplementation::_is_a (char const *logical_type_id)
 {
-  CORBA::RepositoryId_var id = this->get_id_from_primary_interface ();
+  CORBA::RepositoryId_var const id = this->get_id_from_primary_interface ();
 
-  return ACE_OS::strcmp (logical_type_id, id.in ()) == 0;
+  return std::strcmp (logical_type_id, id.in ()) == 0;
 }
 
 CORBA::Object_ptr
@@ -49,27 +50,27 @@ TAO_DynamicImplementation::_get_interface ()
     ACE_Dynamic_Service<TAO_IFR_Client_Adapter>::instance (
         TAO_ORB_Core::ifr_client_adapter_name ());
 
-  if (adapter == 0)
+  if (adapter == nullptr)
     {
       throw ::CORBA::INTF_REPOS ();
     }
 
-  CORBA::RepositoryId_var id = this->get_id_from_primary_interface ();
+  CORBA::RepositoryId_var const id = this->get_id_from_primary_interface ();
 
   // This doesn't take multiple ORBs into account, but it's being
   // used only to resolve the IFR, so we should be ok.
   return adapter->get_interface (TAO_ORB_Core_instance ()->orb (), id.in ());
 }
 
-const char *
+char const *
 TAO_DynamicImplementation::_interface_repository_id () const
 {
   // This should never be called.
-  return 0;
+  return nullptr;
 }
 
 void *
-TAO_DynamicImplementation::_downcast (const char *)
+TAO_DynamicImplementation::_downcast (char const *)
 {
   // Don't know enough to do better.
   return this;
@@ -86,21 +87,19 @@ TAO_DynamicImplementation::_create_stub ()
     static_cast <TAO::Portable_Server::POA_Current_Impl *>
                      (TAO_TSS_Resources::instance ()->poa_current_impl_);
 
-  if (poa_current_impl == 0
+  if (poa_current_impl == nullptr
       || this != poa_current_impl->servant ())
     {
       throw PortableServer::POA::WrongPolicy ();
     }
 
-  PortableServer::POA_var poa =
-    poa_current_impl->get_POA ();
+  PortableServer::POA_var const poa = poa_current_impl->get_POA ();
 
-  CORBA::PolicyList_var client_exposed_policies =
+  CORBA::PolicyList_var const client_exposed_policies =
     poa_current_impl->poa ()->client_exposed_policies (
         poa_current_impl->priority ());
 
-  CORBA::RepositoryId_var pinterface =
-    this->_primary_interface (poa_current_impl->object_id (), poa.in ());
+  CORBA::RepositoryId_var const pinterface = this->_primary_interface (poa_current_impl->object_id (), poa.in ());
 
   return
     poa_current_impl->poa ()->key_to_stub (poa_current_impl->object_key (),
@@ -135,7 +134,7 @@ TAO_DynamicImplementation::_dispatch (
     }
 
   // Create DSI request object.
-  CORBA::ServerRequest *dsi_request = 0;
+  CORBA::ServerRequest *dsi_request = nullptr;
   ACE_NEW (dsi_request,
            CORBA::ServerRequest (request));
 
@@ -156,16 +155,18 @@ TAO_DynamicImplementation::_dispatch (
       if (request.response_expected () && !request.sync_with_server ())
         {
           if (request.collocated ()
-               && request.operation_details ()->cac () != 0)
+               && request.operation_details ()->cac () != nullptr)
             {
               // If we have a cac it will handle the exception and no
               // need to do any further processing
               request.operation_details ()->cac ()->handle_corba_exception (
-                request, &ex);
+                request, std::addressof (ex));
               return;
             }
           else
+          {
             request.tao_send_reply_exception (ex);
+          }
         }
     }
 
@@ -183,13 +184,13 @@ TAO_DynamicImplementation::get_id_from_primary_interface ()
     static_cast <TAO::Portable_Server::POA_Current_Impl *>
                      (TAO_TSS_Resources::instance ()->poa_current_impl_);
 
-  if (poa_current_impl == 0
+  if (poa_current_impl == nullptr
       || this != poa_current_impl->servant ())
     {
       throw PortableServer::POA::WrongPolicy ();
     }
 
-  PortableServer::POA_var poa = poa_current_impl->get_POA ();
+  PortableServer::POA_var const poa = poa_current_impl->get_POA ();
 
   return this->_primary_interface (poa_current_impl->object_id (), poa.in ());
 }

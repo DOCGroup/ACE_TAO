@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file  UTF16_BOM_Translator.h
- *
+ *  @file UTF16_BOM_Translator.h
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
 
 #ifndef UTF16_BOM_TRANSLATOR_H
 #define UTF16_BOM_TRANSLATOR_H
@@ -36,50 +31,51 @@ class TAO_Codeset_Export TAO_UTF16_BOM_Translator
   : public ACE_WChar_Codeset_Translator
 {
 public:
-  /// Constructor
+  TAO_UTF16_BOM_Translator () = delete;
+  TAO_UTF16_BOM_Translator (TAO_UTF16_BOM_Translator const &) = delete;
+  TAO_UTF16_BOM_Translator &operator= (TAO_UTF16_BOM_Translator const &) = delete;
+  TAO_UTF16_BOM_Translator (TAO_UTF16_BOM_Translator &&) = delete;
+  TAO_UTF16_BOM_Translator &operator= (TAO_UTF16_BOM_Translator &&) = delete;
   /// @param forceBE: true forces all wchar, warray, and wstrings to big-endian byte order
-  TAO_UTF16_BOM_Translator (bool forceBE);
+  explicit TAO_UTF16_BOM_Translator (bool forceBE);
+  ~TAO_UTF16_BOM_Translator () override = default;
 
-  /// Virtual destruction
-  virtual ~TAO_UTF16_BOM_Translator () = default;
-
-  // = Documented in $ACE_ROOT/ace/CDR_Stream.h
-  virtual ACE_CDR::Boolean read_wchar (ACE_InputCDR &,
-                                      ACE_CDR::WChar &);
-  virtual ACE_CDR::Boolean read_wstring (ACE_InputCDR &,
-                                        ACE_CDR::WChar *&);
+  /// @see ACE_WChar_Codeset_Translator
+  ACE_CDR::Boolean read_wchar (ACE_InputCDR &,
+                               ACE_CDR::WChar &) override;
+  ACE_CDR::Boolean read_wstring (ACE_InputCDR &,
+                                 ACE_CDR::WChar *&) override;
 #if !defined(ACE_LACKS_STD_WSTRING)
-  virtual ACE_CDR::Boolean read_wstring (ACE_InputCDR&,
-                                         std::wstring &);
+  ACE_CDR::Boolean read_wstring (ACE_InputCDR&,
+                                 std::wstring &) override;
 #endif
-  virtual ACE_CDR::Boolean read_wchar_array (ACE_InputCDR &,
-                                            ACE_CDR::WChar *,
-                                            ACE_CDR::ULong);
-  virtual ACE_CDR::Boolean write_wchar (ACE_OutputCDR &,
-                                       ACE_CDR::WChar);
-  virtual ACE_CDR::Boolean write_wstring (ACE_OutputCDR &,
-                                         ACE_CDR::ULong,
-                                         const ACE_CDR::WChar *);
-  virtual ACE_CDR::Boolean write_wchar_array (ACE_OutputCDR &,
-                                             const ACE_CDR::WChar *,
-                                             ACE_CDR::ULong);
-  virtual ACE_CDR::ULong ncs () {return 0x00010109;}
-  virtual ACE_CDR::ULong tcs () {return 0x00010109;}
+  ACE_CDR::Boolean read_wchar_array (ACE_InputCDR &,
+                                     ACE_CDR::WChar *,
+                                     ACE_CDR::ULong) override;
+  ACE_CDR::Boolean write_wchar (ACE_OutputCDR &,
+                                ACE_CDR::WChar) override;
+  ACE_CDR::Boolean write_wstring (ACE_OutputCDR &,
+                                  ACE_CDR::ULong,
+                                  ACE_CDR::WChar const *) override;
+  ACE_CDR::Boolean write_wchar_array (ACE_OutputCDR &,
+                                      ACE_CDR::WChar const *,
+                                      ACE_CDR::ULong) override;
+  ACE_CDR::ULong ncs () override { return 0x00010109; }
+  ACE_CDR::ULong tcs () override { return 0x00010109; }
 
 private:
   ACE_CDR::Boolean read_wchar_array_i (ACE_InputCDR &,
                                        ACE_CDR::WChar *,
-                                       ACE_CDR::ULong&,
+                                       ACE_CDR::ULong &,
                                        int adjust_len = 0);
 
   ACE_CDR::Boolean write_wchar_array_i (ACE_OutputCDR &,
-                                        const ACE_CDR::WChar *,
+                                        ACE_CDR::WChar const *,
                                         ACE_CDR::ULong);
 
   ACE_CDR::Boolean write_swapped_wchar_array_i (ACE_OutputCDR & cdr,
-                                            const ACE_CDR::WChar *x,
+                                            ACE_CDR::WChar const *x,
                                             ACE_CDR::ULong length);
-
 
   ACE_CDR::Boolean write_wchar_i (ACE_OutputCDR &,
                                   ACE_CDR::WChar ,

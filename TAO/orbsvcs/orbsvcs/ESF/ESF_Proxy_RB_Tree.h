@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   ESF_Proxy_RB_Tree.h
- *
+ *  @file ESF_Proxy_RB_Tree.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  *  http://doc.ece.uci.edu/~coryan/EC/index.html
@@ -27,16 +24,14 @@ template<class PROXY>
 class TAO_ESF_Proxy_RB_Tree_Iterator
 {
 public:
-  typedef ACE_RB_Tree_Iterator<PROXY *,
-                               int,
-                               ACE_Less_Than<PROXY*>,
-                               ACE_Null_Mutex>
-    Implementation;
+  using Implementation = ACE_RB_Tree_Iterator<PROXY *, int,
+                                                ACE_Less_Than<PROXY *>,
+                                                ACE_Null_Mutex>;
 
-  TAO_ESF_Proxy_RB_Tree_Iterator (const Implementation &i);
+  TAO_ESF_Proxy_RB_Tree_Iterator (Implementation const &i);
 
-  bool operator == (const TAO_ESF_Proxy_RB_Tree_Iterator<PROXY> &rhs) const;
-  bool operator != (const TAO_ESF_Proxy_RB_Tree_Iterator<PROXY> &rhs) const;
+  bool operator == (TAO_ESF_Proxy_RB_Tree_Iterator<PROXY> const &rhs) const;
+  bool operator != (TAO_ESF_Proxy_RB_Tree_Iterator<PROXY> const &rhs) const;
   TAO_ESF_Proxy_RB_Tree_Iterator<PROXY>& operator++ ();
   TAO_ESF_Proxy_RB_Tree_Iterator<PROXY> operator++ (int);
   PROXY *operator *();
@@ -44,8 +39,6 @@ public:
 private:
   Implementation impl_;
 };
-
-// ****************************************************************
 
 /// Concrete Proxy collection based on ACE_RB_Tree
 /**
@@ -59,13 +52,12 @@ template<class PROXY>
 class TAO_ESF_Proxy_RB_Tree
 {
 public:
-  /// A typedef for the underlying implementaiton class
-  typedef ACE_RB_Tree<PROXY*,int,ACE_Less_Than<PROXY*>,ACE_Null_Mutex> Implementation;
+  /// An alias for the underlying implementation class
+  using Implementation = ACE_RB_Tree<PROXY *, int, ACE_Less_Than<PROXY *>, ACE_Null_Mutex>;
 
-  /// A typedef for the underlying iterator
-  typedef TAO_ESF_Proxy_RB_Tree_Iterator<PROXY> Iterator;
+  /// An alias for the underlying iterator
+  using Iterator = TAO_ESF_Proxy_RB_Tree_Iterator<PROXY>;
 
-  /// Constructor
   TAO_ESF_Proxy_RB_Tree ();
 
   /// Return the first element in the collection, or end() if there

@@ -7,8 +7,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
-Zlib_CompressorFactory::Zlib_CompressorFactory () :
-  ::TAO::CompressorFactory (::Compression::COMPRESSORID_ZLIB)
+Zlib_CompressorFactory::Zlib_CompressorFactory ()
+  : ::TAO::CompressorFactory (::Compression::COMPRESSORID_ZLIB)
 {
 }
 
@@ -21,11 +21,11 @@ Zlib_CompressorFactory::get_compressor (
                                     ::Compression::CompressionLevel(Z_BEST_COMPRESSION), // Max value
                                     compression_level); // Argument value
 
-    ::Compression::Compressor_ptr compressor = 0;
+    ::Compression::Compressor_ptr compressor = nullptr;
 
-    {   // Ensure scoped lock for compressor Map container
+    {
 
-        ACE_GUARD_RETURN( TAO_SYNCH_MUTEX, ace_mon, this->mutex_, 0 );
+        ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mutex_, nullptr);
 
         try {
             // Try and locate the compressor (we may already have it)
@@ -40,15 +40,13 @@ Zlib_CompressorFactory::get_compressor (
             compressor = (*it).second.in();
         } catch (...) {
             TAOLIB_ERROR_RETURN((LM_ERROR,
-                ACE_TEXT("(%P | %t) ERROR: ZlibCompressor - Unable to create Zlib Compressor at level [%d].\n"),
+                ACE_TEXT ("(%P | %t) ERROR: ZlibCompressor - Unable to create Zlib Compressor at level [%d].\n"),
                 int(compression_level)),0);
         }
-
     }   // End of scoped container locking
 
     return ::Compression::Compressor::_duplicate(compressor);
 }
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

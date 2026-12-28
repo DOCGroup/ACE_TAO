@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file ThreadStrategySingle.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
 #ifndef TAO_THREADSTRATEGYSINGLE_H
 #define TAO_THREADSTRATEGYSINGLE_H
 #include /**/ "ace/pre.h"
@@ -41,6 +35,12 @@ namespace TAO
     class ThreadStrategySingle : public ThreadStrategy
     {
     public:
+      ThreadStrategySingle () = default;
+      ThreadStrategySingle (ThreadStrategySingle const &) = delete;
+      ThreadStrategySingle &operator= (ThreadStrategySingle const &) = delete;
+      ThreadStrategySingle (ThreadStrategySingle &&) = delete;
+      ThreadStrategySingle &operator= (ThreadStrategySingle &&) = delete;
+
       int enter () override;
 
       int exit () override;

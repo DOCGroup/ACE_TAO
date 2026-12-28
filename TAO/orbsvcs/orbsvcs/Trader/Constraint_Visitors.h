@@ -1,13 +1,7 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
  *  @file Constraint_Visitors.h
- *
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_CONSTRAINT_VISITOR_H
 #define TAO_CONSTRAINT_VISITOR_H
@@ -48,7 +42,7 @@ class TAO_Noop_Constraint;
 class TAO_Trading_Serv_Export TAO_Constraint_Visitor
 {
 public:
-  virtual ~TAO_Constraint_Visitor () {}
+  virtual ~TAO_Constraint_Visitor () = default;
 
   virtual int visit_constraint (TAO_Unary_Constraint* constraint) = 0;
 
@@ -113,67 +107,69 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Trading_Serv_Export TAO_Constraint_Validator : public TAO_Constraint_Visitor
 {
 public:
-  /// Constructor.
+  TAO_Constraint_Validator (TAO_Constraint_Validator const&) = delete;
+  TAO_Constraint_Validator& operator= (TAO_Constraint_Validator const&) = delete;
+  TAO_Constraint_Validator (TAO_Constraint_Validator&&) = delete;
+  TAO_Constraint_Validator& operator= (TAO_Constraint_Validator&&) = delete;
   TAO_Constraint_Validator ();
-
-  /// Destructor.
-  virtual ~TAO_Constraint_Validator ();
+  ~TAO_Constraint_Validator () override;
 
   /**
-   * Validate returns 1 if the expression tree whose root is <root>
+   * Validate returns 1 if the expression tree whose root is @c root
    * makes semantic sense, in that the operands for each operation
    * comply with each other and the types accepted by the operator.
    */
   int validate (TAO_Constraint* root);
 
-  // = Visitor Methods
+  /// @name Visitor methods
+  /// @{
+  int visit_constraint (TAO_Unary_Constraint* constraint) override;
 
-  virtual int visit_constraint (TAO_Unary_Constraint* constraint);
-
-  virtual int visit_with (TAO_Unary_Constraint* unary_with);
-  virtual int visit_min (TAO_Unary_Constraint* unary_min);
-  virtual int visit_max (TAO_Unary_Constraint* unary_max);
-  virtual int visit_first (TAO_Noop_Constraint* noop_first);
-  virtual int visit_random (TAO_Noop_Constraint* noop_random);
+  int visit_with (TAO_Unary_Constraint* unary_with) override;
+  int visit_min (TAO_Unary_Constraint* unary_min) override;
+  int visit_max (TAO_Unary_Constraint* unary_max) override;
+  int visit_first (TAO_Noop_Constraint* noop_first) override;
+  int visit_random (TAO_Noop_Constraint* noop_random) override;
 
   /// The two operands must return a boolean value.
-  virtual int visit_and (TAO_Binary_Constraint* boolean_and);
-  virtual int visit_or (TAO_Binary_Constraint* boolean_or);
+  int visit_and (TAO_Binary_Constraint* boolean_and) override;
+  int visit_or (TAO_Binary_Constraint* boolean_or) override;
 
   /// The operand must return a boolean value.
-  virtual int visit_not (TAO_Unary_Constraint* unary_not);
+  int visit_not (TAO_Unary_Constraint* unary_not) override;
 
   /// The operand must return a valid  (i.e., present in the service
   /// type description) property name.
-  virtual int visit_exist (TAO_Unary_Constraint* unary_exist);
+  int visit_exist (TAO_Unary_Constraint* unary_exist) override;
 
   /// The operand must return a number to be negated.
-  virtual int visit_unary_minus (TAO_Unary_Constraint* unary_minus);
+  int visit_unary_minus (TAO_Unary_Constraint* unary_minus) override;
 
   /// Both operands must return numeric results.
-  virtual int visit_add (TAO_Binary_Constraint* boolean_add);
-  virtual int visit_sub (TAO_Binary_Constraint* boolean_sub);
-  virtual int visit_mult (TAO_Binary_Constraint* boolean_mult);
-  virtual int visit_div (TAO_Binary_Constraint* boolean_div);
+  int visit_add (TAO_Binary_Constraint* boolean_add) override;
+  int visit_sub (TAO_Binary_Constraint* boolean_sub) override;
+  int visit_mult (TAO_Binary_Constraint* boolean_mult) override;
+  int visit_div (TAO_Binary_Constraint* boolean_div) override;
 
   /// Both operands must return strings.
-  virtual int visit_twiddle (TAO_Binary_Constraint* binary_twiddle);
+  int visit_twiddle (TAO_Binary_Constraint* binary_twiddle) override;
 
   /// The right operand must be a sequence of the same simple type as
   /// the left operand.
-  virtual int visit_in (TAO_Binary_Constraint* binary_in);
+  int visit_in (TAO_Binary_Constraint* binary_in) override;
 
   /// The left and right operands must both be of the same simple type.
-  virtual int visit_less_than (TAO_Binary_Constraint* boolean_lt);
-  virtual int visit_less_than_equal (TAO_Binary_Constraint* boolean_lte);
-  virtual int visit_greater_than (TAO_Binary_Constraint* boolean_gt);
-  virtual int visit_greater_than_equal (TAO_Binary_Constraint* boolean_gte);
-  virtual int visit_equal (TAO_Binary_Constraint* boolean_eq);
-  virtual int visit_not_equal (TAO_Binary_Constraint* boolean_neq);
+  int visit_less_than (TAO_Binary_Constraint* boolean_lt) override;
+  int visit_less_than_equal (TAO_Binary_Constraint* boolean_lte) override;
+  int visit_greater_than (TAO_Binary_Constraint* boolean_gt) override;
+  int visit_greater_than_equal (TAO_Binary_Constraint* boolean_gte) override;
+  int visit_equal (TAO_Binary_Constraint* boolean_eq) override;
+  int visit_not_equal (TAO_Binary_Constraint* boolean_neq) override;
 
   /// The property must be defined in the service type description.
-  virtual int visit_literal (TAO_Literal_Constraint* literal);
-  virtual int visit_property (TAO_Property_Constraint* literal);
+  int visit_literal (TAO_Literal_Constraint* literal) override;
+  int visit_property (TAO_Property_Constraint* literal) override;
+  /// @}
 
 protected:
   /// A map gleaned from the ServiceTypeStruct, which correlates
@@ -184,20 +180,17 @@ private:
   CORBA::TypeCode* extract_type (TAO_Constraint* expr_type,
                                  TAO_Expression_Type& type);
 
-  /// expr_returns_boolean returns 1 if <expr_type>, when evaluated, will
+  /// expr_returns_boolean returns 1 if @c expr_type, when evaluated, will
   /// return a boolean.
   int expr_returns_boolean (TAO_Expression_Type expr_type);
 
-  /// expr_returns_boolean returns 1 if <expr_type>, when evaluated, will
+  /// expr_returns_boolean returns 1 if @c expr_type, when evaluated, will
   /// return a number.
   int expr_returns_number (TAO_Expression_Type expr_type);
 
-  /// expr_returns_boolean returns 1 if <expr_type>, when evaluated, will
+  /// expr_returns_boolean returns 1 if @c expr_type, when evaluated, will
   /// return a string.
   int expr_returns_string (TAO_Expression_Type expr_type);
-
-  TAO_Constraint_Validator (const TAO_Constraint_Validator&);
-  TAO_Constraint_Validator& operator= (const TAO_Constraint_Validator&);
 };
 
 /**
@@ -211,8 +204,8 @@ private:
  * each node of the expression tree call back to it with the
  * method designated for its type. In that method, the visitor
  * will evaluate its operands and perform the operation
- * designated by that node's type, and return the result. Note:
- * the TAO_Constraint_Evaluator assumes the tree is semantically
+ * designated by that node's type, and return the result.
+ * @note The TAO_Constraint_Evaluator assumes the tree is semantically
  * correct, that is, the validate method on
  * TAO_Constraint_Validator return true. The only possible
  * evaluation time errors are a divide by a property whose value
@@ -221,12 +214,15 @@ private:
 class TAO_Trading_Serv_Export TAO_Constraint_Evaluator : public TAO_Constraint_Visitor
 {
 public:
-  /// Constructor.
+  TAO_Constraint_Evaluator (const TAO_Constraint_Evaluator&) = delete;
+  TAO_Constraint_Evaluator& operator= (const TAO_Constraint_Evaluator&) = delete;
+  TAO_Constraint_Evaluator (TAO_Constraint_Evaluator&&) = delete;
+  TAO_Constraint_Evaluator& operator= (TAO_Constraint_Evaluator&&) = delete;
   TAO_Constraint_Evaluator ();
 
   /**
    * Evaluate returns 1 if the offer satisfies the constraints
-   * represented by the the expression tree rooted at <root>, 0 if it
+   * represented by the the expression tree rooted at @c root, 0 if it
    * doesn't. If an error occurs during process, the constraint
    * automatically fails.
    */
@@ -237,72 +233,70 @@ public:
   int evaluate_preference (TAO_Constraint* root,
                            TAO_Literal_Constraint& result);
 
-  // = Visitor Methods
+  int visit_constraint (TAO_Unary_Constraint* constraint) override;
 
-  virtual int visit_constraint (TAO_Unary_Constraint* constraint);
-
-  virtual int visit_with (TAO_Unary_Constraint* unary_with);
-  virtual int visit_min (TAO_Unary_Constraint* unary_min);
-  virtual int visit_max (TAO_Unary_Constraint* unary_max);
-  virtual int visit_first (TAO_Noop_Constraint* noop_first);
-  virtual int visit_random (TAO_Noop_Constraint* noop_random);
+  int visit_with (TAO_Unary_Constraint* unary_with) override;
+  int visit_min (TAO_Unary_Constraint* unary_min) override;
+  int visit_max (TAO_Unary_Constraint* unary_max) override;
+  int visit_first (TAO_Noop_Constraint* noop_first) override;
+  int visit_random (TAO_Noop_Constraint* noop_random) override;
 
   /**
-   * Takes the logical and of the results of both operands. Note that
-   * in the case where the left operand returns zero, the result is
-   * immediately known.
+   * Takes the logical and of the results of both operands.
+   *
+   * @note If the left operand returns zero, the result is immediately known.
    */
-  virtual int visit_and (TAO_Binary_Constraint* boolean_and);
+  int visit_and (TAO_Binary_Constraint* boolean_and) override;
 
   /**
-   * Takes the logical or of the results of both operands. Note that
-   * in the case where the left operand returns one, the result is
-   * immediately known.
+   * Takes the logical or of the results of both operands.
+   *
+   * @note If the left operand returns one, the result is immediately known.
    */
-  virtual int visit_or (TAO_Binary_Constraint* boolean_or);
+  int visit_or (TAO_Binary_Constraint* boolean_or) override;
 
   /// Logically negates the value of the operand.
-  virtual int visit_not (TAO_Unary_Constraint* unary_not);
+  int visit_not (TAO_Unary_Constraint* unary_not) override;
 
   /// The property exists if its name is bound to a value in the
-  /// <props_> map.
-  virtual int visit_exist (TAO_Unary_Constraint* unary_exist);
+  /// @c props_ map.
+  int visit_exist (TAO_Unary_Constraint* unary_exist) override;
 
   /// Mathematically negates the return value the operand.
-  virtual int visit_unary_minus (TAO_Unary_Constraint* unary_minus);
+  int visit_unary_minus (TAO_Unary_Constraint* unary_minus) override;
 
   /// Add the results of evaluating the left and right operands.
-  virtual int visit_add (TAO_Binary_Constraint* boolean_add);
+  int visit_add (TAO_Binary_Constraint* boolean_add) override;
 
   /// Subtract the results of evaluating the left and right operands.
-  virtual int visit_sub (TAO_Binary_Constraint* boolean_sub);
+  int visit_sub (TAO_Binary_Constraint* boolean_sub) override;
 
   /// Multiply the results of evaluating the left and right operands.
-  virtual int visit_mult (TAO_Binary_Constraint* boolean_mult);
+  int visit_mult (TAO_Binary_Constraint* boolean_mult) override;
 
   /// Divide the results of evaluating the left and right operands.
-  virtual int visit_div (TAO_Binary_Constraint* boolean_div);
+  int visit_div (TAO_Binary_Constraint* boolean_div) override;
 
   /// Determines if the right operand is a substring of the left.
-  virtual int visit_twiddle (TAO_Binary_Constraint* binary_twiddle);
+  int visit_twiddle (TAO_Binary_Constraint* binary_twiddle) override;
 
   /// Determines if the sequence represented by the right operand
   /// contains the left operand.
-  virtual int visit_in (TAO_Binary_Constraint* binary_in);
+  int visit_in (TAO_Binary_Constraint* binary_in) override;
 
-  // = Compare the results of evaluating left and right operands.
-  virtual int visit_less_than (TAO_Binary_Constraint* boolean_lt);
-  virtual int visit_less_than_equal (TAO_Binary_Constraint* boolean_lte);
-  virtual int visit_greater_than (TAO_Binary_Constraint* boolean_gt);
-  virtual int visit_greater_than_equal (TAO_Binary_Constraint* boolean_gte);
-  virtual int visit_equal (TAO_Binary_Constraint* boolean_eq);
-  virtual int visit_not_equal (TAO_Binary_Constraint* boolean_neq);
+  /// Compare the results of evaluating left and right operands.
+  int visit_less_than (TAO_Binary_Constraint* boolean_lt) override;
+  int visit_less_than_equal (TAO_Binary_Constraint* boolean_lte) override;
+  int visit_greater_than (TAO_Binary_Constraint* boolean_gt) override;
+  int visit_greater_than_equal (TAO_Binary_Constraint* boolean_gte) override;
+  int visit_equal (TAO_Binary_Constraint* boolean_eq) override;
+  int visit_not_equal (TAO_Binary_Constraint* boolean_neq) override;
 
   /// Copy the value of the literal into the result container.
-  virtual int visit_literal (TAO_Literal_Constraint* literal);
+  int visit_literal (TAO_Literal_Constraint* literal) override;
 
   /// Copy the value of the property into the result container.
-  virtual int visit_property (TAO_Property_Constraint* literal);
+  int visit_property (TAO_Property_Constraint* literal) override;
 
 private:
   class TAO_Trading_Serv_Export Operand_Queue :
@@ -312,7 +306,7 @@ private:
   // from the expression evaluation results.
   {
   public:
-    Operand_Queue  ();
+    Operand_Queue ();
 
     /// In a binary operation, obtain the left operand.
     TAO_Literal_Constraint& get_left_operand ();
@@ -334,14 +328,9 @@ private:
   int visit_bin_op (TAO_Binary_Constraint* op, int operation);
 
   /// Determine if sequence contains @a element, a literal of the same
-  /// simple type as <sequence_type>. Return true in this eventuality.
+  /// simple type as @c sequence_type. Return true in this eventuality.
   CORBA::Boolean sequence_does_contain (CORBA::Any* sequence,
                                         TAO_Literal_Constraint& element);
-
-  TAO_Constraint_Evaluator (const TAO_Constraint_Evaluator&) = delete;
-  TAO_Constraint_Evaluator& operator= (const TAO_Constraint_Evaluator&) = delete;
-  TAO_Constraint_Evaluator (TAO_Constraint_Evaluator&&) = delete;
-  TAO_Constraint_Evaluator& operator= (TAO_Constraint_Evaluator&&) = delete;
 
 protected:
   /// The map of property names to their values for a property.
@@ -445,13 +434,12 @@ public:
 };
 
 template<>
-class TAO_Element_Equal<const char*>
+class TAO_Element_Equal<char const *>
 {
 public:
   /// Calls the correct method on dyn_seq to extract the element type,
   /// then uses the appropriate form of equals comparison.
-  int operator () (TAO_DynSequence_i& dyn_any,
-                   const char* element) const;
+  int operator () (TAO_DynSequence_i& dyn_any, char const *element) const;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

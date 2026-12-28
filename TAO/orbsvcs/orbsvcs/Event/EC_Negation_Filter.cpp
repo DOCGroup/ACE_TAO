@@ -33,11 +33,9 @@ TAO_EC_Negation_Filter::size () const
 }
 
 int
-TAO_EC_Negation_Filter::filter (const RtecEventComm::EventSet& event,
-                                TAO_EC_QOS_Info& qos_info)
+TAO_EC_Negation_Filter::filter (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info)
 {
-  int n =
-    this->child_->filter (event, qos_info);
+  int const n = this->child_->filter (event, qos_info);
   if (this->parent () != nullptr && n == 0)
     {
       this->parent ()->push (event, qos_info);
@@ -50,8 +48,7 @@ int
 TAO_EC_Negation_Filter::filter_nocopy (RtecEventComm::EventSet& event,
                                    TAO_EC_QOS_Info& qos_info)
 {
-  int n =
-    this->child_->filter_nocopy (event, qos_info);
+  int const n = this->child_->filter_nocopy (event, qos_info);
   if (this->parent () != nullptr && n == 0)
     {
       this->parent ()->push_nocopy (event, qos_info);
@@ -61,8 +58,7 @@ TAO_EC_Negation_Filter::filter_nocopy (RtecEventComm::EventSet& event,
 }
 
 void
-TAO_EC_Negation_Filter::push (const RtecEventComm::EventSet&,
-                                 TAO_EC_QOS_Info&)
+TAO_EC_Negation_Filter::push (RtecEventComm::EventSet const &, TAO_EC_QOS_Info&)
 {
 }
 
@@ -85,16 +81,13 @@ TAO_EC_Negation_Filter::max_event_size () const
 }
 
 int
-TAO_EC_Negation_Filter::can_match (
-      const RtecEventComm::EventHeader& header) const
+TAO_EC_Negation_Filter::can_match (RtecEventComm::EventHeader const &header) const
 {
   return !this->child_->can_match (header);
 }
 
 int
-TAO_EC_Negation_Filter::add_dependencies (
-      const RtecEventComm::EventHeader&,
-      const TAO_EC_QOS_Info &)
+TAO_EC_Negation_Filter::add_dependencies (RtecEventComm::EventHeader const &, TAO_EC_QOS_Info const &)
 {
   return 0;
 }

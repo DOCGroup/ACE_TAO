@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file CSI_Utils.h
- *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_CSI_UTILS_H
 #define TAO_CSI_UTILS_H
@@ -37,14 +31,14 @@ namespace TAO
   namespace CSI_Utils
   {
     /// Populate given IOP::ServiceContext with given CSI::SASContextBody.
-    void create_sas_service_context (const CSI::SASContextBody & sas_context,
+    void create_sas_service_context (CSI::SASContextBody const & sas_context,
                                      IOP::ServiceContext & sc);
 
     /// Extract CSI::SASContextBody from given IOP::ServiceContext.
     /**
      * @return Success == true, Failure == false.
      */
-    bool extract_sas_service_context (const IOP::ServiceContext & sc,
+    bool extract_sas_service_context (IOP::ServiceContext const & sc,
                                       CSI::SASContextBody & sas_context);
   }
 }

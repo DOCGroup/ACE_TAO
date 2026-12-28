@@ -1,22 +1,18 @@
-// -*- C++ -*-
 #include "tao/LF_Invocation_Event.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_LF_Invocation_Event::TAO_LF_Invocation_Event ()
-  : TAO_LF_Event ()
-{
-}
+TAO_LF_Invocation_Event::TAO_LF_Invocation_Event () = default;
 
-TAO_LF_Invocation_Event::~TAO_LF_Invocation_Event ()
-{
-}
+TAO_LF_Invocation_Event::~TAO_LF_Invocation_Event () = default;
 
 void
 TAO_LF_Invocation_Event::state_changed_i (LFS_STATE new_state)
 {
   if (this->state_ == new_state)
+  {
     return;
+  }
 
   // Validate the state change
   if (this->state_ == TAO_LF_Event::LFS_IDLE)
@@ -24,7 +20,9 @@ TAO_LF_Invocation_Event::state_changed_i (LFS_STATE new_state)
       // From the LFS_IDLE state we can only become active.
       if (new_state == TAO_LF_Event::LFS_ACTIVE
           || new_state == TAO_LF_Event::LFS_CONNECTION_CLOSED)
+      {
         this->state_ = new_state;
+      }
       return;
     }
   else if (this->state_ == TAO_LF_Event::LFS_ACTIVE)
@@ -58,7 +56,6 @@ TAO_LF_Invocation_Event::state_changed_i (LFS_STATE new_state)
     {
       // Other states are final..
     }
-
 }
 
 bool
@@ -80,7 +77,9 @@ TAO_LF_Invocation_Event::is_state_final () const
 {
   if (this->state_ == TAO_LF_Event::LFS_TIMEOUT ||
       this->state_ == TAO_LF_Event::LFS_FAILURE)
+  {
     return true;
+  }
 
   return false;
 }

@@ -30,17 +30,13 @@ ACE_TCHAR const * const scpc_loadNameService = ACE_DYNAMIC_VERSIONED_SERVICE_DIR
   "TAO_CosNaming_Serv",
   TAO_VERSION,
   "_make_TAO_Naming_Loader",
-  "testNameService testNameService -ORBId testDllOrb -m 0 -o naming.ior"
-);
+  "testNameService testNameService -ORBId testDllOrb -m 0 -o naming.ior");
 
 ACE_TCHAR const * const scpc_unloadNameService = ACE_REMOVE_SERVICE_DIRECTIVE("testNamingService");
 
 void loadunloadcycle()
 {
-  ACE_DEBUG((
-    LM_DEBUG,
-    ACE_TEXT ("(%P|%t) loadunloadcycle - loading\n")
-  ));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) loadunloadcycle - loading\n")));
 
   int result = ACE_Service_Config::process_directive(scpc_loadOrb);
   ACE_DEBUG((
@@ -125,12 +121,9 @@ void loadunloadcycle()
   ));
 }
 
-int ACE_TMAIN (int , ACE_TCHAR **)
+int ACE_TMAIN (int, ACE_TCHAR**)
 {
-  ACE_DEBUG((
-    LM_DEBUG,
-    ACE_TEXT ("(%P|%t) main - entered\n")
-  ));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) main - entered\n")));
 
   for (int cnt = 0, max = 10; cnt < max; ++cnt)
     {
@@ -145,10 +138,6 @@ int ACE_TMAIN (int , ACE_TCHAR **)
       ));
     }
 
-  ACE_DEBUG((
-    LM_DEBUG,
-    ACE_TEXT ("(%P|%t) main - leaving\n")
-  ));
-
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) main - leaving\n")));
   return 0;
 }

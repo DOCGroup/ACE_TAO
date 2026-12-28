@@ -1,15 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    analyzer.cpp
+ *  @file analyzer.cpp
  *
- *  This file contains a DynAny analyzer that dumps the contents of a DynAny
+ *  @brief This file contains a DynAny analyzer that dumps the contents of a DynAny
  *  to the logging.
  *
  *  @author  Johnny Willemsen  (jwillemsen@remedy.nl)
  */
-//=============================================================================
 
 #include "analyzer.h"
 
@@ -49,7 +45,7 @@
 
 DynAnyAnalyzer::DynAnyAnalyzer (CORBA::ORB_ptr orb,
                                 DynamicAny::DynAnyFactory_ptr dynany_factory,
-                                int debug)
+                                bool debug)
   : orb_ (CORBA::ORB::_duplicate (orb)),
     dynany_factory_ (DynamicAny::DynAnyFactory::_duplicate (dynany_factory)),
     level_ (0),
@@ -66,10 +62,6 @@ void DynAnyAnalyzer::tab (int t)
           ACE_DEBUG ((LM_DEBUG, "\t"));
         }
     }
-}
-
-DynAnyAnalyzer::~DynAnyAnalyzer ()
-{
 }
 
 void DynAnyAnalyzer::resetTab ()
@@ -110,7 +102,7 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
 
         if (da->seek (0) )
           {
-            level_++;
+            ++level_;
 
             do
               {
@@ -132,10 +124,9 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
                   {
                     this->analyze (cc.in ());
                   }
-
               } while (da->next ());
 
-            level_--;
+            --level_;
           }
       }
       break; // end tk_struct
@@ -162,15 +153,17 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
 
             if (ds->seek (0UL))
               {
-                level_++;
+                ++level_;
 
                 do
                   {
                     tab(level_);
 
                     if (debug_)
-                      ACE_DEBUG ((LM_DEBUG,
-                                  "[%d]\n", i));
+                      {
+                        ACE_DEBUG ((LM_DEBUG,
+                                    "[%d]\n", i));
+                      }
 
                     DynamicAny::DynAny_var cc (ds->current_component ());
 
@@ -179,10 +172,10 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
                         analyze (cc.in ());
                       }
 
-                    i++;
+                    ++i;
                   } while (da->next ());
 
-                level_--;
+                --level_;
               }
           }
       }
@@ -198,7 +191,7 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
                         "ARRAY\n"));
           }
 
-        level_++;
+        ++level_;
 
         CORBA::ULong const len =
           dup->length ();
@@ -221,7 +214,7 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
 
             da->next ();
           }
-        level_--;
+        --level_;
       }
       break;
 

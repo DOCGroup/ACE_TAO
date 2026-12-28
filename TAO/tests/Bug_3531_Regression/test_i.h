@@ -13,24 +13,30 @@ class Simple_Server_i : public POA_Simple_Server, public ACE_Event_Handler
 {
 public:
   Simple_Server_i (CORBA::ORB_ptr orb);
-  // ctor
+  Simple_Server_i (Simple_Server_i const &) = delete;
+  Simple_Server_i (Simple_Server_i &&) = delete;
+  Simple_Server_i &operator= (Simple_Server_i const &) = delete;
+  Simple_Server_i &operator= (Simple_Server_i &&) = delete;
 
-  // = The Simple_Server methods.
-  char *test_method (Simple_Server_ptr objref);
+  /// @name Simple_Server methods
+  /// @{
+  char *test_method (Simple_Server_ptr objref) override;
 
-  virtual void client_done ();
+  void client_done () override;
 
-  void shutdown ();
+  void shutdown () override;
+  /// @}
 
-  virtual int handle_timeout (const ACE_Time_Value &current_time,
-                              const void *act = 0);
+  int handle_timeout (ACE_Time_Value const &current_time,
+                      void const *act = nullptr) override;
 
 private:
+  /// The ORB.
   CORBA::ORB_var orb_;
   // The ORB
-  TAO_SYNCH_MUTEX     lock_;
+  TAO_SYNCH_MUTEX lock_;
   TAO_SYNCH_CONDITION cond_;
-  bool                timer_registed_;
+  bool timer_registed_ {};
 };
 
 #if defined(__ACE_INLINE__)

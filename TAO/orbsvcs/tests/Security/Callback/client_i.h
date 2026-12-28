@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file client_i.h
- *
- *  *
- * Header for the SSLIOP Callback test client callback implementation.
- *
+ * @brief Header for the SSLIOP Callback test client callback implementation.
  * @author Robert Martin <martin_r@ociweb.com>
  */
-//=============================================================================
 
 #ifndef CLIENT_I_H
 #define CLIENT_I_H
@@ -27,9 +20,13 @@ class client_i
 {
 public:
   client_i (server_ptr s);
-  virtual ~client_i ();
+  ~client_i () override = default;
+  client_i (client_i const &) = delete;
+  client_i (client_i &&) = delete;
+  client_i &operator= (client_i const &) = delete;
+  client_i &operator= (client_i &&) = delete;
 
-  virtual void test_reply (const char *msg);
+  void test_reply (char const *msg) override;
 
 private:
   server_var server_;

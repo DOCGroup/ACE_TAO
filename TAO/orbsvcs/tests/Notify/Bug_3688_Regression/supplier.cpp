@@ -2,20 +2,20 @@
 #include "ace/OS_NS_unistd.h"
 
 namespace CosNotifyCommImpl{
-  class StructuredPushSupplier: public virtual POA_CosNotifyComm:: StructuredPushSupplier
+  class StructuredPushSupplier : public virtual POA_CosNotifyComm::StructuredPushSupplier
   {
   public:
-    void disconnect_structured_push_supplier()
+    void disconnect_structured_push_supplier () override
     {
     };
     void subscription_change( const CosNotification::EventTypeSeq&,
-      const CosNotification::EventTypeSeq&)
+      const CosNotification::EventTypeSeq&) override
     {};
   };
 }
 
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
   try
   {
@@ -28,10 +28,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     poa_manager = root_poa->the_POAManager();
 
-    poa_manager->activate();
+    poa_manager->activate ();
 
     /*Get event_channel*/
-    std::cout << "Create event_channel now"  << std::endl;
+    std::cout << "Create event_channel now" << std::endl;
     CosNotifyChannelAdmin::EventChannel_var ec = get_event_channel(orb.in());
 
     //Instanciating the Supplier
@@ -94,10 +94,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::string_dup("Test_domain");
     event.header.fixed_header.event_type.type_name =
       CORBA::string_dup("Test_type_name");
-    event.header.variable_header.length(0);
+    event.header.variable_header.length (0);
 
     int data = 5;
-    event.filterable_data.length(1);
+    event.filterable_data.length (1);
     event.filterable_data[0].name = CORBA::string_dup ("data");
     event.filterable_data[0].value <<= data;
     event.remainder_of_body <<= data;
@@ -121,7 +121,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         << se << std::endl;
       throw;
     }
-    catch (const CORBA::Exception&)
+    catch (CORBA::Exception const&)
     {
       std::cerr << "Unknown exception occurred during push" << std::endl;
       throw;
@@ -137,7 +137,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       std::cerr << "Disconnect fail!" << std::endl;
     }
 
-    orb->shutdown();
+    orb->shutdown ();
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Supplier done.\n")));
   }
   catch (const CORBA::Exception& ex)

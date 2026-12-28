@@ -8,6 +8,7 @@
 #include "ace/Profile_Timer.h"
 #include "ace/Lock_Adapter_T.h"
 #include "../Latency_Stats.h"
+#include <memory>
 
 static size_t number_of_messages = 100;
 static size_t message_size = 100;
@@ -24,7 +25,7 @@ enum DEBUGGING_RANGE
 
 static DEBUGGING_RANGE debug = DEBUG_NONE;
 
-static ACE_Data_Block *data_block = 0;
+static ACE_Data_Block *data_block {};
 
 class Message_Block : public ACE_Message_Block
 {
@@ -42,13 +43,13 @@ Message_Block::Message_Block (ACE_Data_Block *data_block,
 {
 }
 
-typedef ACE_Task<ACE_SYNCH> TASK;
+using TASK = ACE_Task<ACE_SYNCH>;
 
 class Worker_Task : public TASK
 {
 public:
   Worker_Task (ACE_Message_Queue<ACE_SYNCH> *mq);
-  int svc ();
+  int svc () override;
 
   size_t messages_dequeued_;
 
@@ -60,11 +61,11 @@ class IO_Task : public TASK
 {
 public:
   IO_Task (ACE_Message_Queue<ACE_SYNCH> *mq);
-  int svc ();
+  int svc () override;
 };
 
 Worker_Task::Worker_Task (ACE_Message_Queue<ACE_SYNCH> *mq)
-  : TASK (0, mq),
+  : TASK (nullptr, mq),
     messages_dequeued_ (0)
 {
 }
@@ -74,8 +75,8 @@ Worker_Task::svc ()
 {
   for (;;)
     {
-      ACE_Message_Block *mb = 0;
-      int result = this->getq (mb);
+      ACE_Message_Block *mb {};
+      int const result = this->getq (mb);
       if (result == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -104,8 +105,7 @@ Worker_Task::svc ()
       Message_Block *message_block =
         dynamic_cast<Message_Block *> (mb);
 
-      ACE_hrtime_t start_of_burst_for_this_message_block =
-        message_block->start_of_burst_;
+      ACE_hrtime_t const start_of_burst_for_this_message_block = message_block->start_of_burst_;
 
       mb->release ();
 
@@ -127,15 +127,14 @@ Worker_Task::svc ()
         {
           // Eat a little CPU
           /* takes about 40.2 usecs on a 167 MHz Ultra2 */
-          u_long n = 11UL;
+          u_long const n = 11UL;
           ACE::is_prime (n, 2, n / 2);
         }
 
       //
       // Record stats for this message.
       //
-      ACE_hrtime_t latency_from_start_of_burst =
-        ACE_OS::gethrtime () - start_of_burst_for_this_message_block;
+      ACE_hrtime_t const latency_from_start_of_burst = ACE_OS::gethrtime () - start_of_burst_for_this_message_block;
       this->latency_stats_.sample (latency_from_start_of_burst);
 
       this->throughput_stats_.sample ();
@@ -152,21 +151,21 @@ Worker_Task::svc ()
 }
 
 IO_Task::IO_Task (ACE_Message_Queue<ACE_SYNCH> *mq)
-  : TASK (0, mq)
+  : TASK (nullptr, mq)
 {
 }
 
 int
 IO_Task::svc ()
 {
-  size_t i = 0;
+  size_t i {};
   size_t messages_queued = 1;
   size_t burst = 1;
 
   // Data messages.
   while (number_of_messages > 0)
     {
-      ACE_hrtime_t start_of_burst = ACE_OS::gethrtime ();
+      ACE_hrtime_t const start_of_burst = ACE_OS::gethrtime ();
 
       for (i = 1;
            i <= burst_size && number_of_messages > 0;
@@ -181,13 +180,13 @@ IO_Task::svc ()
                           messages_queued));
             }
 
-          Message_Block *message_block = 0;
+          Message_Block *message_block {};
           ACE_NEW_RETURN (message_block,
                           Message_Block (data_block,
                                          start_of_burst),
                           -1);
 
-          int result = this->putq (message_block);
+          int const result = this->putq (message_block);
           if (result == -1)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
@@ -205,13 +204,13 @@ IO_Task::svc ()
   // Terminate messages.
   for (i = 0; i < number_of_workers; ++i)
     {
-      ACE_Message_Block *message_block = 0;
+      ACE_Message_Block *message_block {};
       ACE_NEW_RETURN (message_block,
                       ACE_Message_Block ((size_t)0,
                                          (int)ACE_Message_Block::MB_STOP),
                       -1);
 
-      int result = this->putq (message_block);
+      int const result = this->putq (message_block);
       if (result == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -228,7 +227,7 @@ static int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("m:s:w:b:t:d:"));
-  int c;
+  int c {};
 
   while ((c = get_opt ()) != -1)
     {
@@ -281,10 +280,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   move_to_rt_class ();
   ACE_High_Res_Timer::calibrate ();
 
-  size_t i = 0;
+  size_t i {};
 
   ACE_NEW_RETURN (data_block,
-                  ACE_Locked_Data_Block<ACE_Lock_Adapter<ACE_SYNCH_MUTEX> >,
+                  ACE_Locked_Data_Block<ACE_Lock_Adapter<ACE_SYNCH_MUTEX>>,
                   -1);
 
   for (i = 0; i < number_of_messages; ++i)
@@ -295,7 +294,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_Message_Queue<ACE_SYNCH> message_queue;
 
   // Workers.
-  Worker_Task **workers = 0;
+  Worker_Task **workers {};
   ACE_NEW_RETURN (workers,
                   Worker_Task *[number_of_workers],
                   -1);
@@ -314,7 +313,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   for (i = 0; i < number_of_workers; ++i)
     {
       ACE_NEW_RETURN (workers[i],
-                      Worker_Task (&message_queue),
+                      Worker_Task (std::addressof (message_queue)),
                       -1);
 
       // Activate the workers.
@@ -339,7 +338,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   // IO Task.
-  IO_Task io (&message_queue);
+  IO_Task io (std::addressof (message_queue));
 
   // Activate the workers.
   priority =
@@ -403,4 +402,3 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   return result;
 }
-

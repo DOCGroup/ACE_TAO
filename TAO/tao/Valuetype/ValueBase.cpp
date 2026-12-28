@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/AnyTypeCode/Null_RefCount_Policy.h"
 #include "tao/AnyTypeCode/Alias_TypeCode_Static.h"
 #include "tao/AnyTypeCode/Value_TypeCode_Static.h"
@@ -13,7 +12,8 @@
 #include "tao/debug.h"
 #include "tao/SystemException.h"
 
-#include "ace/OS_NS_string.h"
+#include <cstring>
+#include <memory>
 
 #if !defined (__ACE_INLINE__)
 # include "tao/Valuetype/ValueBase.inl"
@@ -26,7 +26,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 void
 CORBA::add_ref (CORBA::ValueBase *val)
 {
-  if (val)
+  if (val != nullptr)
     {
       val->_add_ref ();
     }
@@ -35,21 +35,17 @@ CORBA::add_ref (CORBA::ValueBase *val)
 void
 CORBA::remove_ref (CORBA::ValueBase *val)
 {
-  if (val)
+  if (val != nullptr)
     {
       val->_remove_ref ();
     }
 }
 
-// ***********************************************************************
-
 TAO_ChunkInfo::TAO_ChunkInfo (CORBA::Boolean do_chunking,
                               CORBA::Long init_level)
   : chunking_(do_chunking),
     value_nesting_level_(init_level),
-    chunk_size_pos_ (0),
-    length_to_chunk_octets_pos_ (0),
-    chunk_octets_end_pos_ (0)
+    length_to_chunk_octets_pos_ (0)
 {
 }
 
@@ -69,20 +65,18 @@ CORBA::ValueBase::_copy_value ()
     __FILE__,
     __LINE__,
     ACE_TEXT_CHAR_TO_TCHAR ("Valuetype's _copy_value() should be implemented in user's most derived class"));
-  return 0;
+  return nullptr;
 }
 
-CORBA::ValueBase::ValueBase ()
-  : is_truncatable_(0),
-    chunking_(0)
-{
-}
+CORBA::ValueBase::ValueBase () = default;
 
-CORBA::ValueBase::ValueBase (const ValueBase& val)
+CORBA::ValueBase::ValueBase (ValueBase const &val)
   : is_truncatable_ (val.is_truncatable_),
     chunking_ (val.chunking_)
 {
 }
+
+CORBA::ValueBase::~ValueBase () = default;
 
 CORBA::ValueBase*
 CORBA::ValueBase::_downcast (CORBA::ValueBase *vt)
@@ -94,7 +88,7 @@ CORBA::ValueBase::_downcast (CORBA::ValueBase *vt)
 void
 CORBA::ValueBase::_tao_any_destructor (void *x)
 {
-  CORBA::ValueBase *tmp = static_cast<CORBA::ValueBase *> (x);
+  CORBA::ValueBase * const tmp = static_cast<CORBA::ValueBase *> (x);
   CORBA::remove_ref (tmp);
 }
 
@@ -149,7 +143,7 @@ CORBA::ValueBase::_tao_any_destructor (void *x)
 
 CORBA::Boolean
 CORBA::ValueBase::_tao_marshal (TAO_OutputCDR &strm,
-                                const CORBA::ValueBase *this_,
+                                CORBA::ValueBase const *this_,
                                 ptrdiff_t formal_type_id)
 {
   if ( ! _tao_write_special_value (strm, this_))
@@ -184,7 +178,7 @@ CORBA::ValueBase::_tao_unmarshal (TAO_InputCDR &strm,
   if (!CORBA::ValueBase::_tao_unmarshal_pre (
          strm,
          new_object,
-         0, // repo_id to be obtained from strm
+         nullptr, // repo_id to be obtained from strm
          is_null_object,
          is_indirected  ))
     {
@@ -192,9 +186,9 @@ CORBA::ValueBase::_tao_unmarshal (TAO_InputCDR &strm,
     }
 
   if (is_null_object || is_indirected)
-  {
-    return true;
-  }
+    {
+      return true;
+    }
 
   // If we have now obtained the ValueType
   // continue by unmarshalling the values into it.
@@ -206,7 +200,7 @@ CORBA::Boolean
 CORBA::ValueBase::_tao_unmarshal_pre (
   TAO_InputCDR &strm,
   CORBA::ValueBase *&valuetype,
-  const char *const fallback_repo_id,
+  char const * const fallback_repo_id,
   CORBA::Boolean &is_null_object,
   CORBA::Boolean &is_indirected)
 {
@@ -232,7 +226,7 @@ CORBA::ValueBase::_tao_unmarshal_pre (
   //    from the <value-tag>, then use the repository id parameter
   //    (it _must_ be right).
 
-  CORBA::Boolean is_chunked = false;
+  CORBA::Boolean is_chunked {false};
 
   // Save the position of the start of the ValueType
   // to allow caching for later indirection.
@@ -243,14 +237,14 @@ CORBA::ValueBase::_tao_unmarshal_pre (
   char *const start_of_valuetype = strm.rd_ptr();
 
   Repository_Id_List ids;
-  CORBA::Boolean result =
+  CORBA::Boolean const result =
     CORBA::ValueBase::_tao_unmarshal_header (
       strm, fallback_repo_id, ids,
       is_null_object, is_indirected, is_chunked);
 
   if (!result || is_null_object)
     {
-      valuetype = 0;
+      valuetype = nullptr;
       return result;
     }
   if (is_indirected)
@@ -267,7 +261,7 @@ CORBA::ValueBase::_tao_unmarshal_pre (
 CORBA::Boolean
 CORBA::ValueBase::_tao_unmarshal_header (
   TAO_InputCDR &strm,
-  const char *const fallback_repo_id,
+  char const * const fallback_repo_id,
   Repository_Id_List &ids,
   CORBA::Boolean &is_null_object,
   CORBA::Boolean &is_indirected,
@@ -277,7 +271,7 @@ CORBA::ValueBase::_tao_unmarshal_header (
   is_null_object = false;
   is_chunked = false;
 
-  CORBA::Long valuetag;
+  CORBA::Long valuetag {};
   if (!strm.read_long (valuetag))
     {
       return false;
@@ -330,7 +324,7 @@ CORBA::ValueBase::_tao_unmarshal_header (
     }
   else if (TAO_OBV_GIOP_Flags::has_no_type_info (valuetag))
     {
-      if (fallback_repo_id)
+      if (fallback_repo_id != nullptr)
         {
           ids.push_back (fallback_repo_id);
         }
@@ -371,10 +365,10 @@ CORBA::ValueBase::_tao_unmarshal_find_factory (
   Repository_Id_List &ids,
   CORBA::Boolean &is_chunked)
 {
-  valuetype = 0;
+  valuetype = nullptr;
 
   TAO_ORB_Core *orb_core = strm.orb_core ();
-  if (!orb_core)
+  if (orb_core == nullptr)
     {
       orb_core = TAO_ORB_Core_instance ();
       if (TAO_debug_level)
@@ -393,13 +387,13 @@ CORBA::ValueBase::_tao_unmarshal_find_factory (
   // from the ORB, its reference count is increased.
 
   CORBA::ValueFactory_var factory;
-  CORBA::Boolean requires_truncation = false;
-  const size_t num_ids = ids.size ();
-  const char *id = (num_ids) ? ids[0].c_str () : "{Null}";
+  CORBA::Boolean requires_truncation {};
+  size_t const num_ids = ids.size ();
+  char const *id = (num_ids) ? ids[0].c_str () : "{Null}";
   for (size_t i = 0u; i < num_ids; ++i)
     {
       factory = orb_core->orb ()->lookup_value_factory (ids[i].c_str ());
-      if (factory.in() != 0)
+      if (factory.in () != nullptr)
         {
           id = ids[i].c_str ();
           requires_truncation = (i != 0u);
@@ -408,7 +402,7 @@ CORBA::ValueBase::_tao_unmarshal_find_factory (
     }
 
   // Obtain the actual ValueType from the factory
-  if (factory.in() == 0 || (valuetype = factory->create_for_unmarshal ()) == 0)
+  if (factory.in() == nullptr || (valuetype = factory->create_for_unmarshal ()) == nullptr)
     {
       if (TAO_debug_level)
         {
@@ -470,11 +464,11 @@ CORBA::ValueBase::_tao_unmarshal_post (TAO_InputCDR &)
 CORBA::Boolean
 CORBA::ValueBase::_tao_validate_box_type (TAO_InputCDR &strm,
                                           TAO_InputCDR &indirected_strm,
-                                          const char * const repo_id_expected,
+                                          char const * const repo_id_expected,
                                           CORBA::Boolean & null_object,
                                           CORBA::Boolean & is_indirected)
 {
-  CORBA::Long value_tag;
+  CORBA::Long value_tag {};
   null_object = false;
   is_indirected = false;
 
@@ -508,7 +502,6 @@ CORBA::ValueBase::_tao_validate_box_type (TAO_InputCDR &strm,
       return false;
     }
 
-
   if (TAO_OBV_GIOP_Flags::has_codebase_url (value_tag))
     { // Demarshal the codebase url (but we won't be using it).
 
@@ -534,7 +527,7 @@ CORBA::ValueBase::_tao_validate_box_type (TAO_InputCDR &strm,
           return false;
         }
 
-      if (!ACE_OS::strcmp (id.c_str(), repo_id_expected))
+      if (!std::strcmp (id.c_str(), repo_id_expected))
       {  // Repository ids matched as expected
         return true;
       }
@@ -554,7 +547,7 @@ CORBA::Boolean
 CORBA::ValueBase::_tao_unmarshal_value_indirection_pre (TAO_InputCDR &strm,
                                                         TAO_InputCDR &indirected_strm)
 {
-  CORBA::Long offset = 0;
+  CORBA::Long offset {};
   if (!strm.read_long (offset) ||  offset >= 0)
     {
       return false;
@@ -585,7 +578,7 @@ CORBA::ValueBase::_tao_unmarshal_value_indirection (TAO_InputCDR &strm,
       throw CORBA::INTERNAL ();
     }
 
-  CORBA::Long offset = 0;
+  CORBA::Long offset {};
   if (!strm.read_long (offset) ||  offset >= 0)
   {
     return 0;
@@ -600,11 +593,14 @@ CORBA::ValueBase::_tao_unmarshal_value_indirection (TAO_InputCDR &strm,
       TAO_InputCDR::Value_Map* map = strm.get_value_map()->get ();
       for (TAO_InputCDR::Value_Map::ITERATOR it = map->begin (); it != map->end (); ++ it)
         {
-          TAOLIB_DEBUG ((LM_DEBUG, ACE_TEXT ("TAO (%P|%t) ValueBase::_tao_unmarshal_value_indirection, %@=%@\n"), it->ext_id_, it->int_id_));
+          TAOLIB_DEBUG ((LM_DEBUG,
+                         ACE_TEXT ("TAO (%P|%t) ValueBase::_tao_unmarshal_value_indirection, %@=%@\n"),
+                         it->ext_id_,
+                         it->int_id_));
         }
     }
 
-  void * v = nullptr;
+  void * v {};
   if (strm.get_value_map()->get()->find (pos, v) != 0)
     {
       if (TAO_debug_level > 0)
@@ -632,11 +628,11 @@ CORBA::Boolean
 CORBA::ValueBase::_tao_unmarshal_repo_id_indirection (TAO_InputCDR &strm,
                                                       ACE_CString& id)
 {
-  CORBA::Long offset = 0;
+  CORBA::Long offset {};
   if (!strm.read_long (offset) ||  offset >= 0)
-  {
-    return false;
-  }
+    {
+      return false;
+    }
 
   void* pos = strm.rd_ptr () + offset - sizeof (CORBA::Long);
   if (strm.get_repo_id_map()->get()->find (pos, id) != 0)
@@ -656,18 +652,18 @@ CORBA::ValueBase::_tao_unmarshal_repo_id_indirection (TAO_InputCDR &strm,
         pos, id.c_str ()));
     }
 
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
 CORBA::ValueBase::_tao_unmarshal_codebase_url_indirection (TAO_InputCDR &strm,
                                                            ACE_CString& codebase_url)
 {
-  CORBA::Long offset = 0;
+  CORBA::Long offset {};
   if (!strm.read_long (offset) ||  offset >= 0)
-  {
-    return false;
-  }
+    {
+      return false;
+    }
 
   void* pos = strm.rd_ptr () + offset - sizeof (CORBA::Long);
 
@@ -688,13 +684,13 @@ CORBA::ValueBase::_tao_unmarshal_codebase_url_indirection (TAO_InputCDR &strm,
         pos, codebase_url.c_str ()));
     }
 
-  return 1;
+  return true;
 }
 
 #if defined (GEN_OSTREAM_OPS)
 std::ostream &
 CORBA::ValueBase::_tao_stream (std::ostream &strm,
-                               const CORBA::ValueBase *value)
+                               CORBA::ValueBase const *value)
 {
   return value->_tao_stream_v (strm);
 }
@@ -706,23 +702,21 @@ CORBA::ValueBase::_tao_stream_v (std::ostream &strm) const
 }
 #endif /* GEN_OSTREAM_OPS */
 
-// =================== methods for chunking ====================
-
 CORBA::Boolean
 CORBA::ValueBase::_tao_write_special_value (TAO_OutputCDR &strm,
-                                            const CORBA::ValueBase *value)
+                                            CORBA::ValueBase const *value)
 {
   // If the 'value' is null then write the null value to the stream.
   if (value == nullptr)
-  {
-    return strm.write_long (TAO_OBV_GIOP_Flags::Null_tag);
-  }
+    {
+      return strm.write_long (TAO_OBV_GIOP_Flags::Null_tag);
+    }
   else
   {
 #ifdef TAO_HAS_VALUETYPE_OUT_INDIRECTION
     // value indirection
     VERIFY_MAP (TAO_OutputCDR, value_map, Value_Map);
-    char* pos = nullptr;
+    char* pos {};
     if (strm.get_value_map ()->get()->find (const_cast <CORBA::ValueBase *> (value), pos) == 0)
     {
       if (TAO_debug_level)
@@ -742,7 +736,7 @@ CORBA::ValueBase::_tao_write_special_value (TAO_OutputCDR &strm,
         {
           TAOLIB_DEBUG ((LM_DEBUG,
             ACE_TEXT ("TAO (%P|%t) - %N:%l ValueBase::_tao_write_special_value, indirection %d=%@\n"),
-            offset, (void *)(strm.current()->wr_ptr () + offset) ));
+            offset, static_cast<void *> (strm.current()->wr_ptr () + offset) ));
         }
 
       return strm.write_long (offset);
@@ -792,7 +786,7 @@ CORBA::ValueBase::_tao_write_special_value (TAO_OutputCDR &strm,
 
 CORBA::Boolean
 CORBA::ValueBase::_tao_write_value (TAO_OutputCDR &strm,
-                                    const CORBA::ValueBase * value,
+                                    CORBA::ValueBase const * value,
                                     ptrdiff_t formal_type_id)
 {
   if (! value->_tao_write_value_header (strm, formal_type_id))
@@ -829,7 +823,7 @@ CORBA::ValueBase::_tao_write_value_header (TAO_OutputCDR &strm,
   // support unmarshaling of valuetypes that did not explicitly
   // marshal the type id. At least it is benign to always encode the
   // typecode value, even if it can be a little verbose.
-  CORBA::Boolean const is_formal_type = 0;
+  CORBA::Boolean const is_formal_type {};
   ACE_UNUSED_ARG (formal_type_id);
 #endif /* TAO_HAS_OPTIMIZED_VALUETYPE_MARSHALING */
 
@@ -848,10 +842,14 @@ CORBA::ValueBase::_tao_write_value_header (TAO_OutputCDR &strm,
   // Truncatable value type, must use chunking and list all repository
   // ids in its "truncatable" derivation hierarchy.
   if (this->is_truncatable_ || this->chunking_)
-    valuetag |= TAO_OBV_GIOP_Flags::Chunking_tag_sigbits;
+    {
+      valuetag |= TAO_OBV_GIOP_Flags::Chunking_tag_sigbits;
+    }
 
   if (!is_formal_type || this->is_truncatable_)
-    valuetag |= TAO_OBV_GIOP_Flags::Type_info_single;
+    {
+      valuetag |= TAO_OBV_GIOP_Flags::Type_info_single;
+    }
 
   if (num_ids > 1)
     {
@@ -873,7 +871,7 @@ CORBA::ValueBase::_tao_write_value_header (TAO_OutputCDR &strm,
     {
 #endif  /* !TAO_HAS_OPTIMIMIZED_VALUETYPE_MARSHALING */
       // Marshal type information.
-      for (CORBA::Long i = 0; i < num_ids; ++i )
+      for (CORBA::Long i {}; i < num_ids; ++i )
         {
           if (! _tao_write_repository_id (strm, repository_ids[i]))
             {
@@ -894,14 +892,14 @@ CORBA::ValueBase::_tao_write_repository_id (TAO_OutputCDR &strm,
 #ifdef TAO_HAS_VALUETYPE_OUT_INDIRECTION
 
   VERIFY_MAP (TAO_OutputCDR, repo_id_map, Repo_Id_Map);
-  char* pos = 0;
+  char* pos {};
   if (strm.get_repo_id_map ()->get()->find (id, pos) == 0)
   {
     if (!strm.write_long (TAO_OBV_GIOP_Flags::Indirection_tag))
       {
         return false;
       }
-    CORBA::Long offset= -strm.offset (pos);
+    CORBA::Long const offset = -strm.offset (pos);
     if (TAO_debug_level)
       {
         TAOLIB_DEBUG ((LM_DEBUG,
@@ -952,7 +950,7 @@ CORBA::ValueBase::_tao_write_repository_id (TAO_OutputCDR &strm,
     }
 #endif
 
-  return 1;
+  return true;
 }
 
 // this method is called by the IDL generated _tao_marshal_state() method.
@@ -996,7 +994,7 @@ TAO_ChunkInfo::end_chunk(TAO_OutputCDR &strm)
       if ( -- this->value_nesting_level_ == 0 )
         {
           // ending chunk for outermost value
-          this->chunking_ = 0;
+          this->chunking_ = false;
         }
     }
   return true;
@@ -1005,7 +1003,7 @@ TAO_ChunkInfo::end_chunk(TAO_OutputCDR &strm)
 CORBA::Boolean
 TAO_ChunkInfo::write_previous_chunk_size(TAO_OutputCDR &strm)
 {
-  if (this->chunk_size_pos_ != 0)
+  if (this->chunk_size_pos_ != nullptr)
     {
       // Calculate the chunk size.
       CORBA::Long const chunk_size =
@@ -1028,7 +1026,7 @@ TAO_ChunkInfo::write_previous_chunk_size(TAO_OutputCDR &strm)
         }
 
       // We finish writing the actual chunk size, now we need reset the state.
-      this->chunk_size_pos_ = 0;
+      this->chunk_size_pos_ = nullptr;
       this->length_to_chunk_octets_pos_ = 0;
     }
 
@@ -1044,7 +1042,7 @@ TAO_ChunkInfo::reserve_chunk_size(TAO_OutputCDR &strm)
   // calling end_chunk (). This could happen in the _tao_marshal_state()
   // in the most derived valuetype.
 
-  if (this->chunk_size_pos_ == 0)
+  if (this->chunk_size_pos_ == nullptr)
     {
       // Align the wr_ptr before we reserve the space for chunk size.
       strm.align_write_ptr (ACE_CDR::LONG_SIZE);
@@ -1056,7 +1054,7 @@ TAO_ChunkInfo::reserve_chunk_size(TAO_OutputCDR &strm)
       // later and write the actual size.
       if (! strm.write_long (0))
         {
-          return 0;
+          return false;
         }
 
       // Remember length before writing chunk data. This is used to calculate
@@ -1064,7 +1062,7 @@ TAO_ChunkInfo::reserve_chunk_size(TAO_OutputCDR &strm)
       this->length_to_chunk_octets_pos_ = strm.total_length ();
     }
 
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
@@ -1072,7 +1070,7 @@ TAO_ChunkInfo::handle_chunking (TAO_InputCDR &strm)
 {
   if (!this->chunking_)
     {
-      return 1;
+      return true;
     }
 
   char* the_rd_ptr = strm.start()->rd_ptr ();
@@ -1085,23 +1083,23 @@ TAO_ChunkInfo::handle_chunking (TAO_InputCDR &strm)
   if (the_rd_ptr < this->chunk_octets_end_pos_)
     {
       ++this->value_nesting_level_;
-      return 1;
+      return true;
     }
 
   //Safty check if reading is out of range of current chunk.
-  if (this->chunk_octets_end_pos_ != 0
+  if (this->chunk_octets_end_pos_ != nullptr
       && the_rd_ptr > this->chunk_octets_end_pos_)
     {
-      return 0;
+      return false;
     }
 
   // Read a long value that might be an endtag, the chunk size or the value tag
   // of the nested valuetype.
-  CORBA::Long tag;
+  CORBA::Long tag {};
 
   if (!strm.read_long (tag))
     {
-      return 0;
+      return false;
     }
 
   if (tag < 0)
@@ -1120,7 +1118,7 @@ TAO_ChunkInfo::handle_chunking (TAO_InputCDR &strm)
       this->value_nesting_level_ = - tag;
       --this->value_nesting_level_;
 
-      this->chunk_octets_end_pos_ = 0;
+      this->chunk_octets_end_pos_ = nullptr;
 
       // Continue reading so that we can read the outmost endtag. This
       // would simplify the implementation in the derived valuetype.
@@ -1140,10 +1138,10 @@ TAO_ChunkInfo::handle_chunking (TAO_InputCDR &strm)
       // This should not happen since the valuetag of the nested
       // values are always unmarshalled in the
       // ValueBase::_tao_unmarshal_pre().
-      return 0;
+      return false;
     }
 
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
@@ -1151,22 +1149,22 @@ TAO_ChunkInfo::skip_chunks (TAO_InputCDR &strm)
 {
   if (!this->chunking_)
     {
-      return 1;
+      return true;
     }
 
   // This function is called after reading data of the truncated parent and
   // skips the remaining chunks until the outmost endtag (-1).
   // The tag read here is suppoused to be an endtag.
-  CORBA::Long tag;
+  CORBA::Long tag {};
   if (!strm.read_long(tag))
     {
-      return 0;
+      return false;
     }
 
   // end of the whole valuetype.
   if (tag == -1)
     {
-      return 1;
+      return true;
     }
   else if (tag < 0)
     {
@@ -1176,58 +1174,60 @@ TAO_ChunkInfo::skip_chunks (TAO_InputCDR &strm)
   else if (tag < TAO_OBV_GIOP_Flags::Value_tag_base)
     {
       // Read the chunk size and move forward to skip the data.
-      ACE_Message_Block* current =
+      ACE_Message_Block * const current =
         const_cast<ACE_Message_Block*>(strm.start ());
       current->rd_ptr (tag);
       return this->skip_chunks (strm);
     }
   else
-    return 0;
+  {
+    return false;
+  }
 }
 
 CORBA::Boolean
 CORBA::ValueBase::_tao_read_repository_id_list (TAO_InputCDR& strm,
                                                 Repository_Id_List& ids)
 {
-  CORBA::Long num_ids = 0;
+  CORBA::Long num_ids {};
 
   if (!strm.read_long (num_ids))
     {
-      return 0;
+      return false;
     }
 
   if (num_ids == TAO_OBV_GIOP_Flags::Indirection_tag)
     {
       // Multiple repo id is not indirected.
-      return 0;
+      return false;
     }
   else
     {
-      for (CORBA::Long i = 0; i < num_ids; ++i)
+      for (CORBA::Long i {}; i < num_ids; ++i)
         {
           ACE_CString id;
           if (!_tao_read_repository_id (strm, id))
             {
-              return 0;
+              return false;
             }
           ids.push_back (id);
         }
     }
 
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
 CORBA::ValueBase::_tao_read_repository_id (TAO_InputCDR& strm,
                                            ACE_CString& id)
 {
-  CORBA::ULong length = 0;
+  CORBA::ULong length {};
 
-  size_t buffer_size = strm.length();
+  size_t const buffer_size = strm.length();
 
   if (!strm.read_ulong (length))
     {
-      return 0;
+      return false;
     }
 
   VERIFY_MAP (TAO_InputCDR, repo_id_map, Repo_Id_Map);
@@ -1252,16 +1252,18 @@ CORBA::ValueBase::_tao_read_repository_id (TAO_InputCDR& strm,
 
   if (!id_stream.good_bit ())
     {
-      return 0;
+      return false;
     }
 
   if (! id_stream.read_string (id))
-    return 0;
+    {
+      return false;
+    }
 
   // It's possible the id is read again from an indirection stream,
   // so make sure the id is the same.
   ACE_CString mapped_id;
-  if (strm.get_repo_id_map ()->get()->find (pos, mapped_id) == 0)
+  if (strm.get_repo_id_map ()->get ()->find (pos, mapped_id) == 0)
   {
     if (TAO_debug_level)
     {
@@ -1270,7 +1272,7 @@ CORBA::ValueBase::_tao_read_repository_id (TAO_InputCDR& strm,
         pos, mapped_id.c_str ()));
     }
 
-    if (ACE_OS::strcmp (mapped_id.c_str (), id.c_str ()) != 0)
+    if (std::strcmp (mapped_id.c_str (), id.c_str ()) != 0)
       {
         if (TAO_debug_level > 0)
           {
@@ -1292,11 +1294,11 @@ CORBA::ValueBase::_tao_read_repository_id (TAO_InputCDR& strm,
     throw CORBA::INTERNAL ();
   }
   else if (TAO_debug_level)
-  {
-    TAOLIB_DEBUG ((LM_DEBUG,
-      ACE_TEXT ("TAO (%P|%t) - %N:%l ValueBase::_tao_read_repository_id, bound %@=%C\n"),
-      pos, id.c_str ()));
-  }
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+        ACE_TEXT ("TAO (%P|%t) - %N:%l ValueBase::_tao_read_repository_id, bound %@=%C\n"),
+        pos, id.c_str ()));
+    }
 
   // Since the ID is always read from the indirection cdr we have to skip
   // the main CDR forward if we were in fact reading from the current
@@ -1304,16 +1306,16 @@ CORBA::ValueBase::_tao_read_repository_id (TAO_InputCDR& strm,
 
   strm.skip_bytes (length);
 
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
 CORBA::ValueBase::_tao_read_codebase_url (TAO_InputCDR& strm,
                                           ACE_CString& codebase_url)
 {
-  CORBA::ULong length = 0;
+  CORBA::ULong length {};
 
-  size_t buffer_size = strm.length();
+  size_t const buffer_size = strm.length();
 
   if (!strm.read_ulong (length))
     {
@@ -1346,12 +1348,14 @@ CORBA::ValueBase::_tao_read_codebase_url (TAO_InputCDR& strm,
     }
 
   if (! url_stream.read_string (codebase_url))
-    return false;
+    {
+      return false;
+    }
 
   // It's possible the codebase url is read again from an indirection stream,
   // so make sure the codebase url is the same.
   ACE_CString mapped_url;
-  if (strm.get_codebase_url_map ()->get()->find (pos, mapped_url) == 0)
+  if (strm.get_codebase_url_map ()->get ()->find (pos, mapped_url) == 0)
   {
     if (TAO_debug_level)
     {
@@ -1359,7 +1363,7 @@ CORBA::ValueBase::_tao_read_codebase_url (TAO_InputCDR& strm,
         ACE_TEXT ("TAO (%P|%t) - %N:%l ValueBase::_tao_read_codebase_url, found %@=%C\n"),
         pos, mapped_url.c_str ()));
     }
-    if (ACE_OS::strcmp (mapped_url.c_str (), codebase_url.c_str ()) != 0)
+    if (std::strcmp (mapped_url.c_str (), codebase_url.c_str ()) != 0)
       {
         if (TAO_debug_level > 0)
           {
@@ -1370,7 +1374,7 @@ CORBA::ValueBase::_tao_read_codebase_url (TAO_InputCDR& strm,
         throw CORBA::INTERNAL ();
       }
   }
-  else if (strm.get_codebase_url_map ()->get()->bind (pos, codebase_url) != 0)
+  else if (strm.get_codebase_url_map ()->get ()->bind (pos, codebase_url) != 0)
   {
     if (TAO_debug_level > 0)
       {
@@ -1405,8 +1409,6 @@ CORBA::ValueBase::truncation_hook ()
   throw ::CORBA::INTERNAL ();
 }
 
-// ================== Typecode initializations ==================
-
 namespace TAO
 {
   namespace TypeCode
@@ -1420,8 +1422,8 @@ namespace TAO
                                                    tc_value_base_id,
                                                    tc_value_base_name,
                                                    CORBA::VM_NONE,
-                                                   &CORBA::_tc_null,
-                                                   0,  // Field array
+                                                   std::addressof (CORBA::_tc_null),
+                                                   nullptr,  // Field array
                                                    0); // Field count
 
     char const tc_event_base_id[]   = "IDL:omg.org/CORBA/EventBase:1.0";
@@ -1433,19 +1435,19 @@ namespace TAO
                                                    tc_event_base_id,
                                                    tc_event_base_name,
                                                    CORBA::VM_NONE,
-                                                   &CORBA::_tc_null,
-                                                   0,  // Field array
+                                                   std::addressof (CORBA::_tc_null),
+                                                   nullptr,  // Field array
                                                    0); // Field count
   }
 }
 
 namespace CORBA
 {
-  TypeCode_ptr const _tc_ValueBase = &TAO::TypeCode::tc_ValueBase;
-  TypeCode_ptr const _tc_EventBase = &TAO::TypeCode::tc_EventBase;
+  TypeCode_ptr const _tc_ValueBase = std::addressof (TAO::TypeCode::tc_ValueBase);
+  TypeCode_ptr const _tc_EventBase = std::addressof (TAO::TypeCode::tc_EventBase);
 }
 
-// member functions for CORBA::DefaultValueRefCountBase ============
+CORBA::DefaultValueRefCountBase::~DefaultValueRefCountBase () = default;
 
 void
 CORBA::DefaultValueRefCountBase::_add_ref ()
@@ -1459,7 +1461,9 @@ CORBA::DefaultValueRefCountBase::_remove_ref ()
   CORBA::ULong const new_count = --this->refcount_;
 
   if (new_count == 0)
-    delete this;
+    {
+      delete this;
+    }
 }
 
 CORBA::ULong
@@ -1468,11 +1472,9 @@ CORBA::DefaultValueRefCountBase::_refcount_value ()
   return this->refcount_;
 }
 
-// ===========================================================
-
 CORBA::Boolean
 operator<< (TAO_OutputCDR &strm,
-            const CORBA::ValueBase *_tao_valuetype)
+            CORBA::ValueBase const *_tao_valuetype)
 {
   return CORBA::ValueBase::_tao_marshal (
              strm,
@@ -1496,7 +1498,6 @@ operator<< (std::ostream &strm,
 }
 #endif /* GEN_OSTREAM_OPS */
 
-// =============== Template Specializations =====================
 namespace TAO
 {
   void

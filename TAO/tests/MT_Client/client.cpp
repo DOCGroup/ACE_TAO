@@ -6,13 +6,13 @@
 const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 int nthreads = 5;
 int niterations = 5;
-bool server_shutdown = false;
+bool server_shutdown {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:n:i:x"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:n:i:x"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -37,7 +37,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "-n <nthreads> "
                            "-i <niterations> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -46,17 +46,16 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 class Client : public ACE_Task_Base
 {
-  // = TITLE
-  //   Run the client thread
-  //
-  // = DESCRIPTION
-  //   Use the ACE_Task_Base class to run the client threads.
-  //
+  /// Runs the client work on a separate thread using `ACE_Task_Base`.
 public:
   Client (Simple_Server_ptr server, int niterations);
-  // ctor
+  Client (Client const &) = delete;
+  Client (Client &&) = delete;
+  Client &operator= (Client const &) = delete;
+  Client &operator= (Client &&) = delete;
 
-  virtual int svc ();
+  /// Entry point for the client thread.
+  int svc () override;
   // The thread entry point.
 
 private:
@@ -65,28 +64,26 @@ private:
 
 private:
   Simple_Server_var server_;
-  // The server.
 
+  /// Number of requests made by this client thread.
   int niterations_;
-  // The number of iterations on each client thread.
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (ior);
 
-      Simple_Server_var server =
-        Simple_Server::_narrow (object.in ());
+      Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -114,7 +111,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -123,11 +120,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
-
 Client::Client (Simple_Server_ptr server,
                 int niterations)
-  :  server_ (Simple_Server::_duplicate (server)),
+  : server_ (Simple_Server::_duplicate (server)),
      niterations_ (niterations)
 {
 }
@@ -138,13 +133,15 @@ Client::validate_connection ()
   // Ping the object 100 times, ignoring all exceptions.
   // It would be better to use validate_connection() but the test must
   // run on minimum CORBA builds too!
-  for (int j = 0; j != 100; ++j)
+  for (int j {}; j != 100; ++j)
     {
       try
         {
           this->server_->test_method ();
         }
-      catch (const CORBA::Exception&){}
+      catch (CORBA::Exception const &)
+        {
+        }
     }
 }
 
@@ -155,16 +152,18 @@ Client::svc ()
     {
       this->validate_connection ();
 
-      for (int i = 0; i < this->niterations_; ++i)
+      for (int i {}; i < this->niterations_; ++i)
         {
           this->server_->test_method ();
 
           if (TAO_debug_level > 0 && i % 100 == 0)
-            ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration = %d\n",
-                        i));
+            {
+              ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration = %d\n",
+                          i));
+            }
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("MT_Client: exception raised");
     }

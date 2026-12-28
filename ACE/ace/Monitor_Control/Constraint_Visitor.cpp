@@ -1,4 +1,5 @@
 #include "ace/Monitor_Control/Constraint_Visitor.h"
+#include <cstring>
 
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
 
@@ -14,24 +15,24 @@ namespace ACE
   namespace Monitor_Control
   {
     Constraint_Visitor::Constraint_Visitor (
-      const Monitor_Control_Types::Data& data)
+      Monitor_Control_Types::Data const& data)
       : data_ (data)
     {}
 
     ACE_CDR::Boolean
     Constraint_Visitor::evaluate_constraint (ETCL_Constraint *root)
     {
-      ACE_CDR::Boolean result = false;
+      ACE_CDR::Boolean result {};
       this->queue_.reset ();
 
       // Evaluate the constraint in root_;
-      if (root != 0)
+      if (root != nullptr)
       {
         if (root->accept (this) == 0 && !this->queue_.is_empty ())
         {
           ETCL_Literal_Constraint top;
           this->queue_.dequeue_head (top);
-          result = (ACE_CDR::Boolean) top;
+          result = static_cast<ACE_CDR::Boolean> (top);
         }
       }
 
@@ -51,7 +52,7 @@ namespace ACE
     {
       /// TODO - check for strings related to other identifiers
       /// relevant in MonitorControl, for example the data timestamp.
-      if (ACE_OS::strcmp (ident->value (), "value") == 0)
+      if (std::strcmp (ident->value (), "value") == 0)
         {
           this->queue_.enqueue_head (
             ETCL_Literal_Constraint (this->data_.value_));
@@ -65,20 +66,20 @@ namespace ACE
     int
     Constraint_Visitor::visit_unary_expr (ETCL_Unary_Expr *unary_expr)
     {
-      ETCL_Constraint *subexpression = unary_expr->subexpr ();
+      ETCL_Constraint *const subexpression = unary_expr->subexpr ();
 
       /// Call to accept() puts the subexpression's evaluation on our queue.
       if (subexpression->accept (this) == 0)
         {
           ETCL_Literal_Constraint subexpr_result;
-          ACE_CDR::Boolean result = 0;
-          int op_type = unary_expr->type ();
+          ACE_CDR::Boolean result {};
+          int const op_type = unary_expr->type ();
 
           switch (op_type)
           {
             case ETCL_NOT:
               this->queue_.dequeue_head (subexpr_result);
-              result = ! (ACE_CDR::Boolean) subexpr_result;
+              result = !static_cast<ACE_CDR::Boolean> (subexpr_result);
               this->queue_.enqueue_head (ETCL_Literal_Constraint (result));
               return 0;
             case ETCL_MINUS:
@@ -105,7 +106,7 @@ namespace ACE
     int
     Constraint_Visitor::visit_binary_expr (ETCL_Binary_Expr *binary_expr)
     {
-      int bin_op_type = binary_expr->type ();
+      int const bin_op_type = binary_expr->type ();
 
       switch (bin_op_type)
         {
@@ -136,26 +137,26 @@ namespace ACE
     Constraint_Visitor::visit_or (ETCL_Binary_Expr *binary)
     {
       int return_value = -1;
-      ACE_CDR::Boolean result = false;
-      ETCL_Constraint *lhs = binary->lhs ();
+      ACE_CDR::Boolean result {};
+      ETCL_Constraint *const lhs = binary->lhs ();
 
       /// Call to accept() puts the lhs (or its evaluation) on our queue.
       if (lhs->accept (this) == 0)
         {
           ETCL_Literal_Constraint lhs_result;
           this->queue_.dequeue_head (lhs_result);
-          result = (ACE_CDR::Boolean) lhs_result;
+          result = static_cast<ACE_CDR::Boolean> (lhs_result);
 
           /// Short-circuiting OR.
           if (!result)
             {
-              ETCL_Constraint *rhs = binary->rhs ();
+              ETCL_Constraint *const rhs = binary->rhs ();
 
               if (rhs->accept (this) == 0)
               {
                 ETCL_Literal_Constraint rhs_result;
                 this->queue_.dequeue_head (rhs_result);
-                result = (ACE_CDR::Boolean) rhs_result;
+                result = static_cast<ACE_CDR::Boolean> (rhs_result);
                 return_value = 0;
               }
             }
@@ -177,26 +178,26 @@ namespace ACE
     Constraint_Visitor::visit_and (ETCL_Binary_Expr *binary)
     {
       int return_value = -1;
-      ACE_CDR::Boolean result = false;
-      ETCL_Constraint *lhs = binary->lhs ();
+      ACE_CDR::Boolean result {};
+      ETCL_Constraint *const lhs = binary->lhs ();
 
       /// Call to accept() puts the lhs (or its evaluation) on our queue.
       if (lhs->accept (this) == 0)
         {
           ETCL_Literal_Constraint lhs_result;
           this->queue_.dequeue_head (lhs_result);
-          result = (ACE_CDR::Boolean) lhs_result;
+          result = static_cast<ACE_CDR::Boolean> (lhs_result);
 
           /// Short-circuiting AND.
           if (result == true)
             {
-              ETCL_Constraint *rhs = binary->rhs ();
+              ETCL_Constraint *const rhs = binary->rhs ();
 
               if (rhs->accept (this) == 0)
               {
                 ETCL_Literal_Constraint rhs_result;
                 this->queue_.dequeue_head (rhs_result);
-                result = (ACE_CDR::Boolean) rhs_result;
+                result = static_cast<ACE_CDR::Boolean> (rhs_result);
                 return_value = 0;
               }
             }
@@ -219,8 +220,8 @@ namespace ACE
                                          int op_type)
     {
       int return_value = -1;
-      ETCL_Constraint *lhs = binary->lhs ();
-      ACE_CDR::Boolean result = false;
+      ETCL_Constraint *const lhs = binary->lhs ();
+      ACE_CDR::Boolean result {};
 
       /// Perform an operation on the results of evaluating the left and
       /// right branches of this subtree. The evaluations go on our queue.
@@ -228,7 +229,7 @@ namespace ACE
         {
           ETCL_Literal_Constraint left_operand;
           this->queue_.dequeue_head (left_operand);
-          ETCL_Constraint *rhs = binary->rhs ();
+          ETCL_Constraint *const rhs = binary->rhs ();
 
           if (rhs->accept (this) == 0)
             {

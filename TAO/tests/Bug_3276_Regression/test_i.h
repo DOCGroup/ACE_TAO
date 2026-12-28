@@ -7,11 +7,14 @@ class Simple_Server_i : public POA_Simple_Server
 {
 public:
   Simple_Server_i (CORBA::ORB_ptr orb);
-  // ctor
+  Simple_Server_i (Simple_Server_i const &) = delete;
+  Simple_Server_i &operator= (Simple_Server_i const &) = delete;
+  Simple_Server_i (Simple_Server_i &&) = delete;
+  Simple_Server_i &operator= (Simple_Server_i &&) = delete;
 
-  virtual void remote_call ();
+  void remote_call () override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   CORBA::ORB_var orb_;

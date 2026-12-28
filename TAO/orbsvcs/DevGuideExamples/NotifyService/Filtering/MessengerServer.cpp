@@ -10,7 +10,7 @@ ACE_TString ior_output_file;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -26,18 +26,18 @@ parse_args (int argc, ACE_TCHAR *argv[])
           return -1;
           break;
       }
+
   return 0;
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR* argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
      {
        // Initialize orb
-       ACE_Argv_Type_Converter conv(argc, argv);
-       CORBA::ORB_var orb = CORBA::ORB_init(conv.get_argc(),
-                                            conv.get_TCHAR_argv());
+       ACE_Argv_Type_Converter conv (argc, argv);
+       CORBA::ORB_var const orb = CORBA::ORB_init (conv.get_argc (), conv.get_TCHAR_argv ());
 
        if (parse_args(argc, argv) != 0) {
          return 1;
@@ -76,17 +76,18 @@ ACE_TMAIN(int argc, ACE_TCHAR* argv[])
        // Bind it in the Naming Service.
        CosNaming::Name name;
        name.length (1);
-       name[0].id = CORBA::string_dup("MessengerService");
+       name[0].id = CORBA::string_dup ("MessengerService");
        rootNC->rebind(name, messenger_obj.in());
 
        // Accept requests
-       orb->run();
-       orb->destroy();
+       orb->run ();
+       orb->destroy ();
      }
-  catch(const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       std::cerr << ex << std::endl;
       return 1;
     }
+
   return 0;
 }

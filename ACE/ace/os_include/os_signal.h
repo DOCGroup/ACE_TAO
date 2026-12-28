@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_signal.h
- *
- *  signals
- *
+ *  @file os_signal.h
+ *  @brief signals
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_SIGNAL_H
 #define ACE_OS_INCLUDE_OS_SIGNAL_H

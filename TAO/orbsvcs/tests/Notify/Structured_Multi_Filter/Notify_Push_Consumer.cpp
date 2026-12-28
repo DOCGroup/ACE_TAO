@@ -1,4 +1,5 @@
 #include "Notify_Push_Consumer.h"
+#include <cstring>
 #include "Notify_Test_Client.h"
 #include "tao/debug.h"
 
@@ -15,8 +16,8 @@ Notify_Push_Consumer::Notify_Push_Consumer (const char* name,
 , consumerFilter_(consumerFilter)
 , supplierFilter_(supplierFilter)
 {
-  // Calculate the expected number.
-  ACE_ASSERT(sent % 9 == 0);
+  // Calculate the expected event count. Multiples of 9 cover all group/type combinations evenly.
+  ACE_ASSERT (sent % 9 == 0);
 
   // The supplier side filters combine group != 0 and type != 0, while the
   // consumer side combines group != 1 and type != 1
@@ -78,9 +79,7 @@ void
 Notify_Push_Consumer::_connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin,
                                 CosNotifyChannelAdmin::EventChannel_ptr notify_channel)
 {
-  CosNotifyComm::StructuredPushConsumer_var objref =
-    this->_this ();
-
+  CosNotifyComm::StructuredPushConsumer_var objref = this->_this ();
   CosNotifyChannelAdmin::ProxySupplier_var proxysupplier =
     consumer_admin->obtain_notification_push_supplier (
     CosNotifyChannelAdmin::STRUCTURED_EVENT,
@@ -94,7 +93,7 @@ Notify_Push_Consumer::_connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consume
     CosNotifyFilter::Filter_var filter =
       ffact->create_filter ("ETCL");
 
-    ACE_ASSERT(! CORBA::is_nil (filter.in ()));
+    ACE_ASSERT (!CORBA::is_nil (filter.in ()));
 
     CosNotifyFilter::ConstraintExpSeq constraint_list (1);
     constraint_list.length (1);
@@ -109,53 +108,56 @@ Notify_Push_Consumer::_connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consume
 
 
   this->proxy_ =
-    CosNotifyChannelAdmin::StructuredProxyPushSupplier::_narrow (
-    proxysupplier.in ());
-
+    CosNotifyChannelAdmin::StructuredProxyPushSupplier::_narrow (proxysupplier.in ());
   this->proxy_->connect_structured_push_consumer (objref.in ());
 
   // give ownership to POA
   this->_remove_ref ();
 }
 
-static void validate_expression(bool expr, const char* msg)
+static void validate_expression (bool expr, char const* msg)
 {
-  if (! expr)
+  if (!expr)
   {
-    ACE_ERROR((LM_ERROR, "Error: %s\n", msg));
+    ACE_ERROR ((LM_ERROR, "Error: %s\n", msg));
   }
 }
 
 #define validate(expr) validate_expression(expr, #expr)
 
 void
-Notify_Push_Consumer::push_structured_event (
-  const CosNotification::StructuredEvent& event)
+Notify_Push_Consumer::push_structured_event (CosNotification::StructuredEvent const& event)
 {
-  ACE_DEBUG((LM_DEBUG, "-"));
+  ACE_DEBUG ((LM_DEBUG, "-"));
   received_++;
 
   CORBA::ULong id = 0;
-  CORBA::ULong group = 0;
-  CORBA::ULong type = 0;
+  CORBA::ULong group {};
+  CORBA::ULong type {};
 
-  ACE_ASSERT(event.filterable_data.length() == 3);
-  ACE_ASSERT(ACE_OS::strcmp(event.filterable_data[0].name.in(), "id") == 0);
-  ACE_ASSERT(ACE_OS::strcmp(event.filterable_data[1].name.in(), "group") == 0);
-  ACE_ASSERT(ACE_OS::strcmp(event.filterable_data[2].name.in(), "type") == 0);
+  ACE_ASSERT (event.filterable_data.length () == 3);
+  ACE_ASSERT (std::strcmp (event.filterable_data[0].name.in (), "id") == 0);
+  ACE_ASSERT (std::strcmp (event.filterable_data[1].name.in (), "group") == 0);
+  ACE_ASSERT (std::strcmp (event.filterable_data[2].name.in (), "type") == 0);
   event.filterable_data[0].value >>= id;
   event.filterable_data[1].value >>= group;
   event.filterable_data[2].value >>= type;
 
   if (consumerFilter_ == OrOp)
-    validate(type != 1 || group != 1);
+    {
+      validate (type != 1 || group != 1);
+    }
   else if (consumerFilter_ == AndOp)
-    validate(type != 1 && group != 1);
+    {
+      validate (type != 1 && group != 1);
+    }
 
   if (supplierFilter_ == OrOp)
-    validate(type != 0 || group != 0);
+    {
+      validate (type != 0 || group != 0);
+    }
   else if (supplierFilter_ == AndOp)
-    validate(type != 0 && group != 0);
+    validate (type != 0 && group != 0);
 
   if (received_ > expected_)
   {

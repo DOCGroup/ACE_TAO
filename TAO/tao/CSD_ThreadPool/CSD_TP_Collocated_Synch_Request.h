@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    CSD_TP_Collocated_Synch_Request.h
- *
+ *  @file CSD_TP_Collocated_Synch_Request.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
-
 #ifndef TAO_CSD_TP_COLLOCATED_SYNCH_REQUEST_H
 #define TAO_CSD_TP_COLLOCATED_SYNCH_REQUEST_H
 
@@ -30,8 +24,8 @@ namespace TAO
   namespace CSD
   {
     class TP_Collocated_Synch_Request;
-    typedef TAO_Intrusive_Ref_Count_Handle<TP_Collocated_Synch_Request>
-                                          TP_Collocated_Synch_Request_Handle;
+    using TP_Collocated_Synch_Request_Handle =
+      TAO_Intrusive_Ref_Count_Handle<TP_Collocated_Synch_Request>;
 
     /**
      * @class TP_Collocated_Synch_Request
@@ -48,17 +42,19 @@ namespace TAO
                                                   : public TP_Corba_Request
     {
     public:
-      /// Constructor.
+      TP_Collocated_Synch_Request () = delete;
       TP_Collocated_Synch_Request
                            (TAO_ServerRequest&              server_request,
-                            const PortableServer::ObjectId& object_id,
+                            PortableServer::ObjectId const &object_id,
                             PortableServer::POA_ptr         poa,
-                            const char*                     operation,
+                            char const *                    operation,
                             PortableServer::Servant         servant,
                             TP_Servant_State*               servant_state);
-
-      /// Virtual Destructor.
-      virtual ~TP_Collocated_Synch_Request();
+      ~TP_Collocated_Synch_Request() override;
+      TP_Collocated_Synch_Request (TP_Collocated_Synch_Request const &) = delete;
+      TP_Collocated_Synch_Request &operator= (TP_Collocated_Synch_Request const &) = delete;
+      TP_Collocated_Synch_Request (TP_Collocated_Synch_Request &&) = delete;
+      TP_Collocated_Synch_Request &operator= (TP_Collocated_Synch_Request &&) = delete;
 
       /// Wait until the request has been dispatched (and completed), or
       /// until it has been cancelled.
@@ -67,24 +63,24 @@ namespace TAO
       bool wait();
 
     protected:
-      /// Note that we do not override our base class implementation of
+      /// @note We do not override our base class implementation of
       /// prepare_for_queue_i() (which does nothing), because we don't
       /// need to clone the Server Request object.
 
       /// Dispatch the request to the servant.
-      virtual void dispatch_i();
+      void dispatch_i() override;
 
       /// Cancel the request.
-      virtual void cancel_i();
+      void cancel_i() override;
 
     private:
       /// Helper used to block and unblock the thread that invokes our
       /// wait() method.
       TP_Synch_Helper synch_helper_;
 
-      /// Set to NULL initially, and will only be set thereafter if an
+      /// Set to null initially, and will only be set thereafter if an
       /// exception is raised from the dispatch() call on the server_request_.
-      CORBA::Exception* exception_;
+      CORBA::Exception* exception_ {};
     };
   }
 }

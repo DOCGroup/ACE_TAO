@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    UDP_PerformanceClient.h
- *
- *  This class implements the client functionality of the UDP test.
- *
+ *  @file UDP_PerformanceClient.h
+ *  @brief This class implements the client functionality of the UDP test.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
-
 
 #ifndef UDP_PERFORMANCECLIENT_H
 #define UDP_PERFORMANCECLIENT_H
@@ -20,39 +13,35 @@
 #include "UDP_i.h"
 #include "UDPC.h"
 
+/// UDP client task that wraps the client functionality in one class.
 class UDP_PerformanceClient
   : public ACE_Task_Base
 {
-  // = TITLE
-  //    UDP Client interface subclass.
-  //
-  // = DESCRIPTION
-  //    This class wrapps the client functionality into one class
-  //
 public:
-  /// Constructor
   UDP_PerformanceClient (CORBA::ORB_ptr orb,
                          UDP_ptr udp,
                          UDP_i *udpHandler,
                          ACE_UINT32 burst_messages);
-
-  /// Destructor
-  virtual ~UDP_PerformanceClient ();
-
-private:
-  // Runs in a separate thread.
-  virtual int svc ();
+  ~UDP_PerformanceClient () override;
+  UDP_PerformanceClient (UDP_PerformanceClient const &) = delete;
+  UDP_PerformanceClient &operator= (UDP_PerformanceClient const &) = delete;
+  UDP_PerformanceClient (UDP_PerformanceClient &&) = delete;
+  UDP_PerformanceClient &operator= (UDP_PerformanceClient &&) = delete;
 
 private:
-  CORBA::ORB_var orb_;
+  /// Runs the client in a separate thread.
+  int svc () override;
 
-  UDP_var udp_;
+private:
+  CORBA::ORB_var orb_ {};
+
+  UDP_var udp_ {};
 
   UDP_i *udpHandler_;
 
-  ACE_UINT32 last_wrong_messages_;
+  ACE_UINT32 last_wrong_messages_ {};
 
-  ACE_UINT32 burst_messages_;
+  ACE_UINT32 burst_messages_ {};
 };
 
 #endif /* UDP_PERFORMANCECLIENT_H */

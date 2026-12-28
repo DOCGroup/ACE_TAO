@@ -1,23 +1,20 @@
 #include "TestBroadcaster.h"
 
-TestBroadcaster::TestBroadcaster()
-{
-}
+TestBroadcaster::TestBroadcaster () = default;
 
-TestBroadcaster::~TestBroadcaster() noexcept
+TestBroadcaster::~TestBroadcaster () noexcept
 {
-  // ensure nothrow guarantee
   try
   {
     disconnect();
   } /* end of try */
-  catch (const CORBA::Exception& ex)
-  {
-    ex._tao_print_exception ("TestBroadcaster::~TestBroadcaster: ");
-  }
+  catch (CORBA::Exception const& ex)
+    {
+      ex._tao_print_exception ("TestBroadcaster::~TestBroadcaster: ");
+    }
   catch (...)
-  {
-  }
+    {
+    }
 }
 
 bool TestBroadcaster::connect(
@@ -50,22 +47,22 @@ bool TestBroadcaster::connect(
         v_proxyConsumer.in());
 
     mv_sequenceProxyPushConsumer->connect_sequence_push_supplier(
-      CosNotifyComm::SequencePushSupplier::_nil());
+      CosNotifyComm::SequencePushSupplier::_nil ());
   }
-  catch (const CORBA::Exception& ex)
-  {
-    ex._tao_print_exception ("TestBroadcaster::connect: ");
-    return false;
-  }
+  catch (CORBA::Exception const& ex)
+    {
+      ex._tao_print_exception ("TestBroadcaster::connect: ");
+      return false;
+    }
   catch (...)
-  {
-    return false;
-  }
+    {
+      return false;
+    }
 
   return true;
 }
 
-bool TestBroadcaster::disconnect()
+bool TestBroadcaster::disconnect ()
 {
   try
   {
@@ -81,9 +78,9 @@ bool TestBroadcaster::disconnect()
     return false;
   }
   catch (...)
-  {
-    return false;
-  }
+    {
+      return false;
+    }
 
   return true;
 } /* end of TestBroadcaster::disconnect */
@@ -94,7 +91,7 @@ bool TestBroadcaster::sendData()
   try
   {
     CosNotification::EventBatch events;
-    events.length(5);
+    events.length (5);
 
     for (CORBA::ULong idx = 0, max = events.length(); idx < max; ++idx)
     {
@@ -113,15 +110,15 @@ bool TestBroadcaster::sendData()
 
     mv_sequenceProxyPushConsumer->push_structured_events(events);
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("TestBroadcaster::sendEvents: ");
     return false;
   }
   catch (...)
-  {
-    return false;
-  }
+    {
+      return false;
+    }
 
   return true;
 }

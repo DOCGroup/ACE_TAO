@@ -1,4 +1,5 @@
 #include "ace/config-lite.h"
+#include <cstring>
 #if defined (ACE_HAS_THREADS)
 
 #include "ace/OS_NS_string.h"
@@ -11,6 +12,7 @@
 #include "ace/Future.h"
 #include "ace/Activation_Queue.h"
 #include "ace/Condition_T.h"
+#include <memory>
 
 class Worker;
 
@@ -27,10 +29,14 @@ class Worker : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
   Worker (IManager *manager) : manager_(manager) { }
+  Worker (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker &operator= (Worker &&) = delete;
 
-  virtual int svc ()
+  int svc () override
   {
-    ACE_Thread_ID id;
+    ACE_Thread_ID const id {};
     thread_id_ = id;
     while (1)
       {
@@ -55,7 +61,7 @@ public:
   }
   // Listing 2
 
-  const ACE_Thread_ID& thread_id ()
+  ACE_Thread_ID const& thread_id ()
   {
     return this->thread_id_;
   }
@@ -64,8 +70,8 @@ private:
   void process_message (ACE_Message_Block *mb)
   {
     ACE_TRACE ("Worker::process_message");
-    int msgId;
-    ACE_OS::memcpy (&msgId, mb->rd_ptr (), sizeof(int));
+    int msgId {};
+    std::memcpy (&msgId, mb->rd_ptr (), sizeof(int));
     mb->release ();
 
     ACE_DEBUG ((LM_DEBUG,
@@ -78,11 +84,11 @@ private:
   }
 
   IManager *manager_;
-  ACE_Thread_ID thread_id_;
+  ACE_Thread_ID thread_id_ {};
 };
 
 // Listing 1 code/ch16
-class Manager: public ACE_Task<ACE_MT_SYNCH>, private IManager
+class Manager : public ACE_Task<ACE_MT_SYNCH>, private IManager
 {
 public:
   enum {POOL_SIZE = 5, MAX_TIMEOUT = 5};
@@ -92,8 +98,12 @@ public:
   {
     ACE_TRACE ("Manager::Manager");
   }
+  Manager (Manager const &) = delete;
+  Manager (Manager &&) = delete;
+  Manager &operator= (Manager const &) = delete;
+  Manager &operator= (Manager &&) = delete;
 
-  int svc ()
+  int svc () override
   {
     ACE_TRACE ("Manager::svc");
 
@@ -105,24 +115,26 @@ public:
     while (!done ())
       {
         ACE_Message_Block *mb = 0;
-        ACE_Time_Value tv ((long)MAX_TIMEOUT);
-        tv += ACE_OS::time (0);
+        ACE_Time_Value tv (static_cast<long> (MAX_TIMEOUT));
+        tv += ACE_OS::time (nullptr);
 
         // Get a message request.
-        if (this->getq (mb, &tv) < 0)
+        if (this->getq (mb, std::addressof (tv)) < 0)
           {
             shut_down ();
             break;
           }
 
         // Choose a worker.
-        Worker *worker = 0;
+        Worker *worker {};
         {
           ACE_GUARD_RETURN (ACE_Thread_Mutex,
                             worker_mon, this->workers_lock_, -1);
 
           while (this->workers_.is_empty ())
-            workers_cond_.wait ();
+            {
+              workers_cond_.wait ();
+            }
 
           this->workers_.dequeue_head (worker);
         }
@@ -136,9 +148,9 @@ public:
 
   int shut_down ();
 
-  const ACE_Thread_ID& thread_id (Worker *worker);
+  ACE_Thread_ID const& thread_id (Worker *worker);
 
-  virtual int return_to_work (Worker *worker)
+  int return_to_work (Worker *worker) override
   {
     ACE_GUARD_RETURN (ACE_Thread_Mutex,
                       worker_mon, this->workers_lock_, -1);
@@ -157,7 +169,7 @@ private:
                       worker_mon,
                       this->workers_lock_,
                       -1);
-    for (int i = 0; i < POOL_SIZE; i++)
+    for (int i = 0; i < POOL_SIZE; ++i)
       {
         Worker *worker = 0;
         ACE_NEW_RETURN (worker, Worker (this), -1);
@@ -187,13 +199,13 @@ int
 Manager::shut_down ()
 {
   ACE_TRACE ("Manager::shut_down");
-  ACE_Unbounded_Queue<Worker* >::ITERATOR iter =
+  ACE_Unbounded_Queue<Worker *>::ITERATOR iter =
     this->workers_.begin ();
-  Worker **worker_ptr = 0;
+  Worker **worker_ptr {};
   do
     {
       iter.next (worker_ptr);
-      Worker *worker = (*worker_ptr);
+      Worker * const worker = (*worker_ptr);
       ACE_Thread_ID id = thread_id (worker);
       char buf [65];
       id.to_string (buf);
@@ -226,7 +238,7 @@ Manager::shut_down ()
   return 0;
 }
 
-const ACE_Thread_ID&
+ACE_Thread_ID const &
 Manager::thread_id (Worker *worker)
 {
   return worker->thread_id ();
@@ -242,12 +254,12 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   tv.msec (100);
 
   ACE_Message_Block *mb = 0;
-  for (int i = 0; i < 30; i++)
+  for (int i = 0; i < 30; ++i)
     {
       ACE_NEW_RETURN
         (mb, ACE_Message_Block(sizeof(int)), -1);
 
-      ACE_OS::memcpy (mb->wr_ptr (), &i, sizeof(int));
+      std::memcpy (mb->wr_ptr (), &i, sizeof(int));
 
       ACE_OS::sleep (tv);
 

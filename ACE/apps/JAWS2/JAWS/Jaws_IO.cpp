@@ -15,18 +15,17 @@
 
 #include "ace/Asynch_IO.h"  //for ACE_Asynch_Write_Stream
 #include <algorithm>
+#include <cstring>
 
 JAWS_IO::JAWS_IO ()
   : handle_ (ACE_INVALID_HANDLE),
-    handler_ (0),
+    handler_ (nullptr),
     inet_addr_ (0),
-    acceptor_ (0)
+    acceptor_ (nullptr)
 {
 }
 
-JAWS_IO::~JAWS_IO ()
-{
-}
+JAWS_IO::~JAWS_IO () = default;
 
 #if 0
 ACE_HANDLE
@@ -62,7 +61,9 @@ JAWS_Synch_IO::JAWS_Synch_IO ()
 JAWS_Synch_IO::~JAWS_Synch_IO ()
 {
   if (this->handle_ != ACE_INVALID_HANDLE)
+  {
     ACE_OS::closesocket (this->handle_);
+  }
 }
 
 void
@@ -73,9 +74,13 @@ JAWS_Synch_IO::accept (JAWS_IO_Handler *ioh,
   ACE_SOCK_Stream new_stream;
   new_stream.set_handle (ACE_INVALID_HANDLE);
   if (this->acceptor_->accept (new_stream) == -1)
-    ioh->accept_error ();
+    {
+      ioh->accept_error ();
+    }
   else
+  {
     ioh->accept_complete (new_stream.get_handle ());
+  }
 }
 
 void
@@ -88,10 +93,12 @@ JAWS_Synch_IO::read (JAWS_IO_Handler *ioh,
   ACE_SOCK_Stream stream;
 
   stream.set_handle (ioh->handle ());
-  int result = stream.recv (mb->wr_ptr (), size);
+  int const result = stream.recv (mb->wr_ptr (), size);
 
   if (result <= 0)
-    ioh->read_error ();
+    {
+      ioh->read_error ();
+    }
   else
     {
       JAWS_TRACE ("JAWS_Synch_IO::read success");
@@ -102,13 +109,12 @@ JAWS_Synch_IO::read (JAWS_IO_Handler *ioh,
 
 void
 JAWS_Synch_IO::receive_file (JAWS_IO_Handler *ioh,
-                             const char *filename,
+                             char const *filename,
                              void *initial_data,
                              unsigned int initial_data_length,
                              unsigned int entire_length)
 {
-  ACE_Filecache_Handle handle (filename,
-                               (int) entire_length);
+  ACE_Filecache_Handle const handle (filename, (int) entire_length);
 
   int result = handle.error ();
 
@@ -118,29 +124,33 @@ JAWS_Synch_IO::receive_file (JAWS_IO_Handler *ioh,
       stream.set_handle (ioh->handle ());
 
       int const bytes_to_memcpy = (std::min) (entire_length, initial_data_length);
-      ACE_OS::memcpy (handle.address (), initial_data, bytes_to_memcpy);
+      std::memcpy (handle.address (), initial_data, bytes_to_memcpy);
 
-      int bytes_to_read = entire_length - bytes_to_memcpy;
+      int const bytes_to_read = entire_length - bytes_to_memcpy;
 
-      int bytes = stream.recv_n ((char *)
-                                 handle.address () + initial_data_length,
-                                 bytes_to_read);
+      int const bytes = stream.recv_n ((char *) handle.address () + initial_data_length, bytes_to_read);
       if (bytes == bytes_to_read)
-        ioh->receive_file_complete ();
+        {
+          ioh->receive_file_complete ();
+        }
       else
+      {
         result = -1;
+      }
     }
 
   if (result != ACE_Filecache_Handle::ACE_SUCCESS)
+  {
     ioh->receive_file_error (result);
+  }
 }
 
 void
 JAWS_Synch_IO::transmit_file (JAWS_IO_Handler *ioh,
                               ACE_HANDLE handle,
-                              const char *header,
+                              char const *header,
                               unsigned int header_size,
-                              const char *trailer,
+                              char const *trailer,
                               unsigned int trailer_size)
 {
   int result = 0;
@@ -163,7 +173,9 @@ JAWS_Synch_IO::transmit_file (JAWS_IO_Handler *ioh,
             {
               count = ACE_OS::read (handle, buf, sizeof (buf));
               if (count <= 0)
+              {
                 break;
+              }
 
               if (stream.send_n (buf, count) < count)
                 {
@@ -181,22 +193,26 @@ JAWS_Synch_IO::transmit_file (JAWS_IO_Handler *ioh,
     }
 
   if (result == 0)
-    ioh->transmit_file_complete ();
+    {
+      ioh->transmit_file_complete ();
+    }
   else
+  {
     ioh->transmit_file_error (result);
+  }
 }
 
 void
 JAWS_Synch_IO::transmit_file (JAWS_IO_Handler *ioh,
-                              const char *filename,
-                              const char *header,
+                              char const *filename,
+                              char const *header,
                               unsigned int header_size,
-                              const char *trailer,
+                              char const *trailer,
                               unsigned int trailer_size)
 {
   int result = 0;
 
-  if (filename == 0)
+  if (filename == nullptr)
     {
       ioh->transmit_file_error (-1);
       return;
@@ -205,7 +221,7 @@ JAWS_Synch_IO::transmit_file (JAWS_IO_Handler *ioh,
   JAWS_Cached_FILE cf (filename);
 
   if (cf.file ()->get_handle () != ACE_INVALID_HANDLE
-      && cf.mmap () != 0)
+      && cf.mmap () != nullptr)
     {
 #if defined (ACE_JAWS_BASELINE) || defined (ACE_WIN32)
       ACE_FILE_Info info;
@@ -242,7 +258,7 @@ JAWS_Synch_IO::transmit_file (JAWS_IO_Handler *ioh,
         {
           iov[iovcnt].iov_base = const_cast<char*> (header);
           iov[iovcnt].iov_len =  header_size;
-          iovcnt++;
+          ++iovcnt;
         }
 
       ACE_FILE_Info info;
@@ -251,13 +267,13 @@ JAWS_Synch_IO::transmit_file (JAWS_IO_Handler *ioh,
         {
           iov[iovcnt].iov_base = (char *) cf.mmap ()->addr ();
           iov[iovcnt].iov_len = info.size_;
-          iovcnt++;
+          ++iovcnt;
         }
       if (trailer_size > 0)
         {
           iov[iovcnt].iov_base = const_cast<char*> (trailer);
           iov[iovcnt].iov_len = trailer_size;
-          iovcnt++;
+          ++iovcnt;
         }
       if (ACE_OS::writev (ioh->handle (), iov, iovcnt) < 0)
         {
@@ -271,7 +287,7 @@ JAWS_Synch_IO::transmit_file (JAWS_IO_Handler *ioh,
 #endif /* ACE_JAWS_BASELINE */
     }
   else if (cf.file ()->get_handle () != ACE_INVALID_HANDLE
-           && cf.mmap () == 0)
+           && cf.mmap () == nullptr)
     {
       this->transmit_file (ioh,
                            cf.file ()->get_handle (),
@@ -292,7 +308,7 @@ JAWS_Synch_IO::transmit_file (JAWS_IO_Handler *ioh,
 
 void
 JAWS_Synch_IO::send_confirmation_message (JAWS_IO_Handler *ioh,
-                                          const char *buffer,
+                                          char const *buffer,
                                           unsigned int length)
 {
   this->send_message (ioh, buffer, length);
@@ -301,7 +317,7 @@ JAWS_Synch_IO::send_confirmation_message (JAWS_IO_Handler *ioh,
 
 void
 JAWS_Synch_IO::send_error_message (JAWS_IO_Handler *ioh,
-                                   const char *buffer,
+                                   char const *buffer,
                                    unsigned int length)
 {
   this->send_message (ioh, buffer, length);
@@ -310,7 +326,7 @@ JAWS_Synch_IO::send_error_message (JAWS_IO_Handler *ioh,
 
 void
 JAWS_Synch_IO::send_message (JAWS_IO_Handler *ioh,
-                             const char *buffer,
+                             char const *buffer,
                              unsigned int length)
 {
   ACE_SOCK_Stream stream;
@@ -328,7 +344,9 @@ JAWS_Asynch_IO::JAWS_Asynch_IO ()
 JAWS_Asynch_IO::~JAWS_Asynch_IO ()
 {
   if (this->handle_ != ACE_INVALID_HANDLE)
+  {
     ACE_OS::closesocket (this->handle_);
+  }
 }
 
 void
@@ -346,10 +364,12 @@ JAWS_Asynch_IO::accept (JAWS_IO_Handler *ioh,
   //JAWS_Asynch_IO_Handler *aioh =
   //  dynamic_cast<JAWS_Asynch_IO_Handler *> (ioh);
 
-  size_t bytes_to_read = JAWS_Data_Block::JAWS_DATA_BLOCK_SIZE;
+  size_t const bytes_to_read = JAWS_Data_Block::JAWS_DATA_BLOCK_SIZE;
 
   if (db->policy ()->acceptor ()->accept (bytes_to_read, ioh) == -1)
+  {
     ioh->accept_error ();
+  }
 }
 
 void
@@ -368,12 +388,14 @@ JAWS_Asynch_IO::read (JAWS_IO_Handler *ioh,
 
   if (ar.open (*(aioh->handler ()), aioh->handle ()) == -1
       || ar.read (*mb, size) == -1)
+  {
     aioh->read_error ();
+  }
 }
 
 void
 JAWS_Asynch_IO::receive_file (JAWS_IO_Handler *ioh,
-                              const char *filename,
+                              char const *filename,
                               void *initial_data,
                               unsigned int initial_data_length,
                               unsigned int entire_length)
@@ -385,7 +407,7 @@ JAWS_Asynch_IO::receive_file (JAWS_IO_Handler *ioh,
   JAWS_Asynch_IO_Handler *aioh =
     dynamic_cast<JAWS_Asynch_IO_Handler *> (ioh);
 
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *mb {};
   ACE_Filecache_Handle *handle;
 
   ACE_NEW (handle, ACE_Filecache_Handle (filename, entire_length, ACE_NOMAP));
@@ -394,16 +416,14 @@ JAWS_Asynch_IO::receive_file (JAWS_IO_Handler *ioh,
 
   if (result == ACE_Filecache_Handle::ACE_SUCCESS)
     {
-      ACE_OS::memcpy (handle->address (),
-                      initial_data,
-                      initial_data_length);
+      std::memcpy (handle->address (), initial_data, initial_data_length);
 
-      int bytes_to_read = entire_length - initial_data_length;
+      int const bytes_to_read = entire_length - initial_data_length;
 
       ACE_NEW (mb, ACE_Message_Block ((char *)handle->address ()
                                       + initial_data_length, bytes_to_read));
 
-      if (mb == 0)
+      if (mb == nullptr)
         {
           errno = ENOMEM;
           result = -1;
@@ -414,7 +434,9 @@ JAWS_Asynch_IO::receive_file (JAWS_IO_Handler *ioh,
 
           if (ar.open (*(aioh->handler ()), aioh->handle ()) == -1
               || ar.read (*mb, mb->size () - mb->length (), handle) == -1)
+          {
             result = -1;
+          }
         }
     }
 
@@ -429,9 +451,9 @@ JAWS_Asynch_IO::receive_file (JAWS_IO_Handler *ioh,
 void
 JAWS_Asynch_IO::transmit_file (JAWS_IO_Handler *ioh,
                                ACE_HANDLE handle,
-                               const char *header,
+                               char const *header,
                                unsigned int header_size,
-                               const char *trailer,
+                               char const *trailer,
                                unsigned int trailer_size)
 {
   JAWS_TRACE ("JAWS_Asynch_IO::transmit_file");
@@ -441,14 +463,14 @@ JAWS_Asynch_IO::transmit_file (JAWS_IO_Handler *ioh,
   JAWS_Asynch_IO_Handler *aioh =
     dynamic_cast<JAWS_Asynch_IO_Handler *> (ioh);
 
-  ACE_Asynch_Transmit_File::Header_And_Trailer *header_and_trailer = 0;
+  ACE_Asynch_Transmit_File::Header_And_Trailer *header_and_trailer {};
 
   int result = 0;
 
   if (handle != ACE_INVALID_HANDLE)
     {
-      ACE_Message_Block hdr_mb (header, header_size);
-      ACE_Message_Block trl_mb (trailer, trailer_size);
+      ACE_Message_Block const hdr_mb (header, header_size);
+      ACE_Message_Block const trl_mb (trailer, trailer_size);
 
       header_and_trailer =
         new ACE_Asynch_Transmit_File::Header_And_Trailer (hdr_mb.duplicate (),
@@ -466,9 +488,11 @@ JAWS_Asynch_IO::transmit_file (JAWS_IO_Handler *ioh,
                                0,  // offset_high
                                0,  // bytes_per_send
                                0,  // flags
-                               0 // act
+                               nullptr // act
                                ) == -1)
+      {
         result = -1;
+      }
     }
 
   if (result != 0)
@@ -480,10 +504,10 @@ JAWS_Asynch_IO::transmit_file (JAWS_IO_Handler *ioh,
 
 void
 JAWS_Asynch_IO::transmit_file (JAWS_IO_Handler *ioh,
-                               const char *filename,
-                               const char *header,
+                               char const *filename,
+                               char const *header,
                                unsigned int header_size,
-                               const char *trailer,
+                               char const *trailer,
                                unsigned int trailer_size)
 {
   int result = 0;
@@ -495,13 +519,13 @@ JAWS_Asynch_IO::transmit_file (JAWS_IO_Handler *ioh,
   JAWS_Asynch_IO_Handler *aioh =
     dynamic_cast<JAWS_Asynch_IO_Handler *> (ioh);
 
-  ACE_Asynch_Transmit_File::Header_And_Trailer *header_and_trailer = 0;
+  ACE_Asynch_Transmit_File::Header_And_Trailer *header_and_trailer {};
   JAWS_Cached_FILE *cf = new JAWS_Cached_FILE (filename);
 
   if (cf->file ()->get_handle () != ACE_INVALID_HANDLE)
     {
-      ACE_Message_Block hdr_mb (header, header_size);
-      ACE_Message_Block trl_mb (trailer, trailer_size);
+      ACE_Message_Block const hdr_mb (header, header_size);
+      ACE_Message_Block const trl_mb (trailer, trailer_size);
 
       header_and_trailer = new ACE_Asynch_Transmit_File::Header_And_Trailer
         (hdr_mb.duplicate (), header_size, trl_mb.duplicate (), trailer_size);
@@ -518,7 +542,9 @@ JAWS_Asynch_IO::transmit_file (JAWS_IO_Handler *ioh,
                                0,  // flags
                                cf // act
                                ) == -1)
+      {
         result = -1;
+      }
     }
 
   if (result != 0)
@@ -531,7 +557,7 @@ JAWS_Asynch_IO::transmit_file (JAWS_IO_Handler *ioh,
 
 void
 JAWS_Asynch_IO::send_confirmation_message (JAWS_IO_Handler *ioh,
-                                           const char *buffer,
+                                           char const *buffer,
                                            unsigned int length)
 {
   this->send_message (ioh, buffer, length, CONFIRMATION);
@@ -539,7 +565,7 @@ JAWS_Asynch_IO::send_confirmation_message (JAWS_IO_Handler *ioh,
 
 void
 JAWS_Asynch_IO::send_error_message (JAWS_IO_Handler *ioh,
-                                    const char *buffer,
+                                    char const *buffer,
                                     unsigned int length)
 {
   this->send_message (ioh, buffer, length, ERROR_MESSAGE);
@@ -547,7 +573,7 @@ JAWS_Asynch_IO::send_error_message (JAWS_IO_Handler *ioh,
 
 void
 JAWS_Asynch_IO::send_message (JAWS_IO_Handler *ioh,
-                              const char *buffer,
+                              char const *buffer,
                               unsigned int length,
                               long act)
 {
@@ -556,10 +582,10 @@ JAWS_Asynch_IO::send_message (JAWS_IO_Handler *ioh,
   JAWS_Asynch_IO_Handler *aioh =
     dynamic_cast<JAWS_Asynch_IO_Handler *> (ioh);
 
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *mb {};
   ACE_NEW (mb, ACE_Message_Block (buffer, length));
 
-  if (mb == 0)
+  if (mb == nullptr)
     {
       this->handler_->error_message_complete ();
       return;
@@ -572,9 +598,13 @@ JAWS_Asynch_IO::send_message (JAWS_IO_Handler *ioh,
       mb->release ();
 
       if (act == CONFIRMATION)
-        ioh->confirmation_message_complete ();
+        {
+          ioh->confirmation_message_complete ();
+        }
       else
+      {
         ioh->error_message_complete ();
+      }
     }
 }
 

@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-// =========================================================================
 /**
- *  @file  Base_Server.h
- *
- *  @desc  Implements common CORBA server ORB and POA initialisations.
- *
+ *  @file Base_Server.h
+ *  @brief  Implements common CORBA server ORB and POA initialisations.
  *  @author Mayur Deshpande <mayur@ics.uci.edu>
  */
-// =========================================================================
-
 
 #ifndef BASE_SERVER_H
 #define BASE_SERVER_H
@@ -33,7 +26,6 @@ class Base_Server
 {
 public:
   Base_Server (int &argc, ACE_TCHAR **argv);
-
   //    Is there any reason to make the destructor virtual?  Will you
   //    ever be destroying a derived class through a pointer to
   //    Base_Server?
@@ -44,7 +36,11 @@ public:
   // entry in the vtbl) and if, by chance, someone does delete a
   // derived-class though this classes ptr, we are still safe.  The
   // short answer to your question is : I don't know. :)
-  virtual ~Base_Server ();
+  virtual ~Base_Server () = default;
+  Base_Server (Base_Server const &) = delete;
+  Base_Server (Base_Server &&) = delete;
+  Base_Server &operator= (Base_Server const &) = delete;
+  Base_Server &operator= (Base_Server &&) = delete;
 
   // Just parse the command line for the output-file (-o) option.
   // return -1 if -o option is not present
@@ -82,7 +78,7 @@ protected:
 
 private:
   /// Write servant IOR to file specified with the '-o' option
-  int write_ior_to_file (const char * ior);
+  int write_ior_to_file (char const *ior);
 };
 
 #if defined (__ACE_INLINE__)

@@ -11,6 +11,7 @@
 bool
 recursive_union_test ()
 {
+  constexpr size_t dump_limit = 512;
   bool rc = true;
 
   ACE_DEBUG ((LM_INFO,
@@ -36,10 +37,11 @@ recursive_union_test ()
 
     if (TAO_debug_level >= 2)
     {
-      if (out.length () > 512)
+      if (out.length () > dump_limit)
       {
-        ACE_HEX_DUMP ((LM_INFO, out.buffer (), 512, ACE_TEXT ("Encoded union (1):")));
-        ACE_HEX_DUMP ((LM_INFO, out.buffer ()+512, out.length ()-512, ACE_TEXT ("Encoded union (2):")));
+        ACE_HEX_DUMP ((LM_INFO, out.buffer (), dump_limit, ACE_TEXT ("Encoded union (1):")));
+        ACE_HEX_DUMP ((LM_INFO, out.buffer () + dump_limit, out.length () - dump_limit,
+                       ACE_TEXT ("Encoded union (2):")));
       }
       else
       {
@@ -47,22 +49,28 @@ recursive_union_test ()
       }
     }
 
-    TAO_InputCDR in(out);
+    TAO_InputCDR in (out);
 
     if (TAO_debug_level >= 1)
-      ACE_DEBUG ((LM_INFO,
-                  "> Extracting any\n"));
+      {
+        ACE_DEBUG ((LM_INFO,
+                    "> Extracting any\n"));
+      }
 
     in >> the_out_any;
 
     if (TAO_debug_level >= 1)
-      ACE_DEBUG ((LM_INFO,
-                  "> Extracted any\n"));
+      {
+        ACE_DEBUG ((LM_INFO,
+                    "> Extracted any\n"));
+      }
   }
   // Any's typecode out of scope
   if (TAO_debug_level >= 1)
-    ACE_DEBUG ((LM_INFO,
-                "> Any destructed\n"));
+    {
+      ACE_DEBUG ((LM_INFO,
+                  "> Any destructed\n"));
+    }
 
   ACE_DEBUG ((LM_INFO,
               "* Marshaling -> demarshaling with external reference\n"));
@@ -86,10 +94,11 @@ recursive_union_test ()
 
       if (TAO_debug_level >= 2)
       {
-        if (out.length () > 512)
+        if (out.length () > dump_limit)
         {
-          ACE_HEX_DUMP ((LM_INFO, out.buffer (), 512, ACE_TEXT ("Encoded union (1):")));
-          ACE_HEX_DUMP ((LM_INFO, out.buffer ()+512, out.length ()-512, ACE_TEXT ("Encoded union (2):")));
+          ACE_HEX_DUMP ((LM_INFO, out.buffer (), dump_limit, ACE_TEXT ("Encoded union (1):")));
+          ACE_HEX_DUMP ((LM_INFO, out.buffer () + dump_limit, out.length () - dump_limit,
+                         ACE_TEXT ("Encoded union (2):")));
         }
         else
         {
@@ -97,11 +106,13 @@ recursive_union_test ()
         }
       }
 
-      TAO_InputCDR in(out);
+      TAO_InputCDR in (out);
 
       if (TAO_debug_level >= 1)
-        ACE_DEBUG ((LM_INFO,
-                    "> Extracting any\n"));
+        {
+          ACE_DEBUG ((LM_INFO,
+                      "> Extracting any\n"));
+        }
 
       in >> the_out_any;
 
@@ -114,20 +125,25 @@ recursive_union_test ()
       tc = tc->content_type (); // sequence content type -> indirected struct
 
       if (TAO_debug_level >= 1)
-        ACE_DEBUG ((LM_INFO,
-                    "> Extracted any and stored external reference to Indirected_Type typecode\n"));
+        {
+          ACE_DEBUG ((LM_INFO,
+                      "> Extracted any and stored external reference to Indirected_Type typecode\n"));
+        }
     }
     // Any's typecode out of scope
     if (TAO_debug_level >= 1)
-      ACE_DEBUG ((LM_INFO,
-                  "> Any destructed\n"));
+      {
+        ACE_DEBUG ((LM_INFO,
+                    "> Any destructed\n"));
+      }
   }
   // referenced recursive typecode out of scope
   // Any's typecode out of scope
   if (TAO_debug_level >= 1)
-    ACE_DEBUG ((LM_INFO,
-                "> External Indirected_Type typecode reference destructed\n"));
-
+    {
+      ACE_DEBUG ((LM_INFO,
+                  "> External Indirected_Type typecode reference destructed\n"));
+    }
 
   ACE_DEBUG ((LM_INFO,
               "* Marshaling -> demarshaling -> marshaling -> demarshaling\n"));
@@ -148,10 +164,11 @@ recursive_union_test ()
 
     if (TAO_debug_level >= 2)
     {
-      if (out.length () > 512)
+      if (out.length () > dump_limit)
       {
-        ACE_HEX_DUMP ((LM_INFO, out.buffer (), 512, ACE_TEXT ("Encoded union (1):")));
-        ACE_HEX_DUMP ((LM_INFO, out.buffer ()+512, out.length ()-512, ACE_TEXT ("Encoded union (2):")));
+        ACE_HEX_DUMP ((LM_INFO, out.buffer (), dump_limit, ACE_TEXT ("Encoded union (1):")));
+        ACE_HEX_DUMP ((LM_INFO, out.buffer () + dump_limit, out.length () - dump_limit,
+                       ACE_TEXT ("Encoded union (2):")));
       }
       else
       {
@@ -159,17 +176,21 @@ recursive_union_test ()
       }
     }
 
-    TAO_InputCDR in(out);
+    TAO_InputCDR in (out);
 
     if (TAO_debug_level >= 1)
-      ACE_DEBUG ((LM_INFO,
-                  "> Extracting any\n"));
+      {
+        ACE_DEBUG ((LM_INFO,
+                    "> Extracting any\n"));
+      }
 
     in >> the_out_any;
 
     if (TAO_debug_level >= 1)
-      ACE_DEBUG ((LM_INFO,
-                  "> Extracted any\n"));
+      {
+        ACE_DEBUG ((LM_INFO,
+                    "> Extracted any\n"));
+      }
 
     TAO_OutputCDR out2;
 
@@ -179,10 +200,11 @@ recursive_union_test ()
 
     if (TAO_debug_level >= 2)
     {
-      if (out2.length () > 512)
+      if (out2.length () > dump_limit)
       {
-        ACE_HEX_DUMP ((LM_INFO, out2.buffer (), 512, ACE_TEXT ("Re-encoded union (1):")));
-        ACE_HEX_DUMP ((LM_INFO, out2.buffer ()+512, out2.length ()-512, ACE_TEXT ("Re-encoded union (2):")));
+        ACE_HEX_DUMP ((LM_INFO, out2.buffer (), dump_limit, ACE_TEXT ("Re-encoded union (1):")));
+        ACE_HEX_DUMP ((LM_INFO, out2.buffer () + dump_limit, out2.length () - dump_limit,
+                       ACE_TEXT ("Re-encoded union (2):")));
       }
       else
       {
@@ -202,17 +224,21 @@ recursive_union_test ()
 //      rc = false;
 //    }
 
-    TAO_InputCDR in2(out2);
+    TAO_InputCDR in2 (out2);
 
     if (TAO_debug_level >= 1)
-      ACE_DEBUG ((LM_INFO,
-                  "> Re-extracting any\n"));
+      {
+        ACE_DEBUG ((LM_INFO,
+                    "> Re-extracting any\n"));
+      }
 
     in2 >> the_out_any2;
 
     if (TAO_debug_level >= 1)
-      ACE_DEBUG ((LM_INFO,
-                  "> Re-extracted any\n"));
+      {
+        ACE_DEBUG ((LM_INFO,
+                    "> Re-extracted any\n"));
+      }
 
     if (!the_out_any._tao_get_typecode ()->equal (the_out_any2._tao_get_typecode ()))
     {
@@ -223,25 +249,26 @@ recursive_union_test ()
   }
   // Any's typecodes out of scope
   if (TAO_debug_level >= 1)
-    ACE_DEBUG ((LM_INFO,
-                "> Anys destructed\n"));
+    {
+      ACE_DEBUG ((LM_INFO,
+                  "> Anys destructed\n"));
+    }
 
   return rc;
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       recursive_union_test ();
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -253,7 +280,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 #else
 
 int
-ACE_TMAIN(int , ACE_TCHAR *[])
+ACE_TMAIN (int, ACE_TCHAR *[])
 {
   return 0;
 }

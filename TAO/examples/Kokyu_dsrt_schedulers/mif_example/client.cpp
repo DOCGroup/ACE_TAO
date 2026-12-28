@@ -6,7 +6,7 @@
 #include "testC.h"
 #include "MIF_Scheduler.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 int niterations = 5;
 int do_shutdown = 0;
 int enable_dynamic_scheduling = 0;
@@ -23,13 +23,16 @@ public:
   Worker (CORBA::ORB_ptr orb,
           Simple_Server_ptr server_ptr,
           RTScheduling::Current_ptr current,
-          MIF_Scheduler* scheduler,
+          MIF_Scheduler *scheduler,
           CORBA::Short importance,
           CORBA::Long server_load);
+  Worker (Worker const &) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker &&) = delete;
     //          int sleep_time);
-  // ctor
 
-  virtual int svc ();
+  int svc () override;
   // The thread entry point.
 
 private:
@@ -38,7 +41,7 @@ private:
 
   Simple_Server_var server_;
   RTScheduling::Current_var scheduler_current_;
-  MIF_Scheduler* scheduler_;
+  MIF_Scheduler *scheduler_;
   CORBA::Short importance_;
   CORBA::Long server_load_;
   int sleep_time_;
@@ -90,22 +93,26 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  MIF_Scheduler* scheduler=0;
+  MIF_Scheduler *scheduler {};
   RTScheduling::Current_var current;
-  int prio;
+  int prio {};
   int max_prio;
-  ACE_Sched_Params::Policy  sched_policy = ACE_SCHED_RR;
-  int sched_scope = ACE_SCOPE_THREAD;
-  long flags;
+  ACE_Sched_Params::Policy const sched_policy = ACE_SCHED_RR;
+  int const sched_scope = ACE_SCOPE_THREAD;
+  long flags {};
 
   if (sched_policy == ACE_SCHED_RR)
-    flags = THR_NEW_LWP | THR_BOUND | THR_JOINABLE | THR_SCHED_RR;
+    {
+      flags = THR_NEW_LWP | THR_BOUND | THR_JOINABLE | THR_SCHED_RR;
+    }
   else
-    flags = THR_NEW_LWP | THR_BOUND | THR_JOINABLE | THR_SCHED_FIFO;
+    {
+      flags = THR_NEW_LWP | THR_BOUND | THR_JOINABLE | THR_SCHED_FIFO;
+    }
 
-  ACE_hthread_t main_thr_handle;
+  ACE_hthread_t main_thr_handle {};
   ACE_Thread::self (main_thr_handle);
 
   max_prio = ACE_Sched_Params::priority_max (sched_policy,
@@ -142,7 +149,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);
@@ -221,25 +230,24 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           if (enable_dynamic_scheduling)
             {
-              MIF_Scheduling::SchedulingParameter sched_param;
+              MIF_Scheduling::SchedulingParameter sched_param {};
               sched_param.importance = 0;
               CORBA::Policy_var sched_param_policy =
                 scheduler->create_scheduling_parameter (sched_param);
-              CORBA::Policy_ptr implicit_sched_param = 0;
-              current->begin_scheduling_segment (0,
+              CORBA::Policy_ptr implicit_sched_param {};
+              current->begin_scheduling_segment (nullptr,
                                                  sched_param_policy.in (),
                                                  implicit_sched_param);
             }
 
-            ACE_DEBUG ((LM_DEBUG, "(%t): about to call server shutdown\n"));
-            server->shutdown ();
-
-            ACE_DEBUG ((LM_DEBUG, "after shutdown call in main thread\n"));
+          ACE_DEBUG ((LM_DEBUG, "(%t): about to call server shutdown\n"));
+          server->shutdown ();
+          ACE_DEBUG ((LM_DEBUG, "after shutdown call in main thread\n"));
 
 
             if (enable_dynamic_scheduling)
             {
-              current->end_scheduling_segment (0);
+              current->end_scheduling_segment (nullptr);
             }
         }
 
@@ -248,7 +256,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -257,12 +265,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
-
 Worker::Worker (CORBA::ORB_ptr orb,
                 Simple_Server_ptr server_ptr,
                 RTScheduling::Current_ptr current,
-                MIF_Scheduler* scheduler,
+                MIF_Scheduler *scheduler,
                 CORBA::Short importance,
                 CORBA::Long server_load)
   //                int sleep_time)
@@ -272,7 +278,6 @@ Worker::Worker (CORBA::ORB_ptr orb,
      scheduler_ (scheduler),
      importance_ (importance),
      server_load_ (server_load)
-     //     sleep_time_ (sleep_time)
 {
 }
 
@@ -287,7 +292,7 @@ Worker::svc ()
   */
   ACE_hthread_t thr_handle;
   ACE_Thread::self (thr_handle);
-  int prio;
+  int prio {};
 
   if (ACE_Thread::getprio (thr_handle, prio) == -1)
     {
@@ -308,11 +313,11 @@ Worker::svc ()
 
   if (enable_dynamic_scheduling)
     {
-      MIF_Scheduling::SchedulingParameter sched_param;
+      MIF_Scheduling::SchedulingParameter sched_param {};
       CORBA::Policy_var sched_param_policy;
       sched_param.importance = importance_;
       sched_param_policy = scheduler_->create_scheduling_parameter (sched_param);
-      CORBA::Policy_ptr implicit_sched_param = 0;
+      CORBA::Policy_ptr implicit_sched_param {};
       ACE_DEBUG ((LM_DEBUG, "(%t|%T):before begin_sched_segment\n"));
       scheduler_current_->begin_scheduling_segment (name,
                                                     sched_param_policy.in (),

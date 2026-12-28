@@ -15,7 +15,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO_PortableGroup_Acceptor_Registry::~TAO_PortableGroup_Acceptor_Registry ()
 {
   // Free the memory for the endpoints.
-  Entry *entry = nullptr;
+  Entry *entry {};
   Acceptor_Registry_Iterator iter (this->registry_);
 
   while (iter.next (entry))
@@ -27,10 +27,9 @@ TAO_PortableGroup_Acceptor_Registry::~TAO_PortableGroup_Acceptor_Registry ()
 }
 
 void
-TAO_PortableGroup_Acceptor_Registry::open (const TAO_Profile* profile,
-                                           TAO_ORB_Core &orb_core)
+TAO_PortableGroup_Acceptor_Registry::open (TAO_Profile const *profile, TAO_ORB_Core &orb_core)
 {
-  Entry *entry = nullptr;
+  Entry *entry {};
 
   if (this->find (profile, entry) == 1)
     {
@@ -44,10 +43,6 @@ TAO_PortableGroup_Acceptor_Registry::open (const TAO_Profile* profile,
       // Now get the list of available protocol factories.
       TAO_ProtocolFactorySetItor end =
         orb_core.protocol_factories ()->end ();
-
-      // int found = 0;
-      // If usable protocol (factory) is found then this will be
-      // set equal to 1.
 
       for (TAO_ProtocolFactorySetItor factory =
              orb_core.protocol_factories ()->begin ();
@@ -71,22 +66,22 @@ TAO_PortableGroup_Acceptor_Registry::open (const TAO_Profile* profile,
 #define MAX_ADDR_LENGTH   (32)
 
 void
-TAO_PortableGroup_Acceptor_Registry::open_i (const TAO_Profile* profile,
+TAO_PortableGroup_Acceptor_Registry::open_i (TAO_Profile const *profile,
                                              TAO_ORB_Core &orb_core,
                                              TAO_ProtocolFactorySetItor &factory)
 {
   TAO_Acceptor *acceptor = (*factory)->factory ()->make_acceptor ();
 
-  if (acceptor != 0)
+  if (acceptor != nullptr)
     {
       // Extract the desired endpoint/protocol version if one
       // exists.
-      const TAO_GIOP_Message_Version &version = profile->version ();
-      char buffer [MAX_ADDR_LENGTH];
+      TAO_GIOP_Message_Version const &version = profile->version ();
+      char buffer [MAX_ADDR_LENGTH] {};
 
       // Removed the constness of profile.  We're not changing
       // anything, but need to call a nonconst function.
-      TAO_Profile* nc_profile = const_cast<TAO_Profile *> (profile);
+      TAO_Profile * const nc_profile = const_cast<TAO_Profile *> (profile);
       nc_profile->endpoint ()->addr_to_string (buffer, MAX_ADDR_LENGTH);
 
       if (acceptor->open (&orb_core,
@@ -99,12 +94,14 @@ TAO_PortableGroup_Acceptor_Registry::open_i (const TAO_Profile* profile,
           delete acceptor;
 
           if (TAO_debug_level > 0)
-            ORBSVCS_ERROR ((LM_ERROR,
-                        ACE_TEXT ("TAO (%P|%t) ")
-                        ACE_TEXT ("unable to open acceptor ")
-                        ACE_TEXT ("for <%s>%p\n"),
-                        buffer,
-                        ""));
+            {
+              ORBSVCS_ERROR ((LM_ERROR,
+                          ACE_TEXT ("TAO (%P|%t) ")
+                          ACE_TEXT ("unable to open acceptor ")
+                          ACE_TEXT ("for <%s>%p\n"),
+                          buffer,
+                          ""));
+            }
 
           throw CORBA::BAD_PARAM (
             CORBA::SystemException::_tao_minor_code (
@@ -124,12 +121,14 @@ TAO_PortableGroup_Acceptor_Registry::open_i (const TAO_Profile* profile,
           delete acceptor;
 
           if (TAO_debug_level > 0)
-            ORBSVCS_ERROR ((LM_ERROR,
-                        ACE_TEXT ("TAO (%P|%t) ")
-                        ACE_TEXT ("unable to add acceptor to registry")
-                        ACE_TEXT ("for <%s>%p\n"),
-                        buffer,
-                        ""));
+            {
+              ORBSVCS_ERROR ((LM_ERROR,
+                          ACE_TEXT ("TAO (%P|%t) ")
+                          ACE_TEXT ("unable to add acceptor to registry")
+                          ACE_TEXT ("for <%s>%p\n"),
+                          buffer,
+                          ""));
+            }
 
           throw CORBA::BAD_PARAM (
             CORBA::SystemException::_tao_minor_code (
@@ -141,10 +140,12 @@ TAO_PortableGroup_Acceptor_Registry::open_i (const TAO_Profile* profile,
   else
     {
       if (TAO_debug_level > 0)
-        ORBSVCS_ERROR ((LM_ERROR,
+        {
+          ORBSVCS_ERROR ((LM_ERROR,
                     ACE_TEXT ("TAO (%P|%t) ")
                     ACE_TEXT ("unable to create acceptor ")
                     ));
+        }
 
       throw CORBA::BAD_PARAM (
         CORBA::SystemException::_tao_minor_code (
@@ -155,8 +156,7 @@ TAO_PortableGroup_Acceptor_Registry::open_i (const TAO_Profile* profile,
 }
 
 int
-TAO_PortableGroup_Acceptor_Registry::find (const TAO_Profile* profile,
-                                           Entry *&entry)
+TAO_PortableGroup_Acceptor_Registry::find (TAO_Profile const *profile, Entry *&entry)
 {
   Acceptor_Registry_Iterator iter (this->registry_);
 
@@ -165,14 +165,16 @@ TAO_PortableGroup_Acceptor_Registry::find (const TAO_Profile* profile,
       // Since the endpoint routine is nonconst, need to
       // cast away the constness even though we're not
       // changing anything.
-      TAO_Profile *nc_profile = const_cast<TAO_Profile *> (profile);
+      TAO_Profile * const nc_profile = const_cast<TAO_Profile *> (profile);
       if (entry->endpoint->is_equivalent (nc_profile->endpoint ()))
+      {
         return 1;
+      }
 
       iter.advance ();
-   }
+    }
 
-   return 0;
+  return 0;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -1,17 +1,15 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    BPR_Drivers_T.h
+ *  @file BPR_Drivers_T.h
  *
- *  This code factors out common class templates for use in
+ *  @brief This code factors out common class templates for use in
  *  the different possible implementations of the Timer_Queue
  *  based bounded packet relay example.
  *
- *  @author Chris Gill           <cdgill@cs.wustl.edu>  and Douglas C. Schmidt   <d.schmidt@vanderbilt.edu> Based on the Timer Queue Test example written by Carlos O'Ryan        <coryan@cs.wustl.edu>  and Douglas C. Schmidt   <d.schmidt@vanderbilt.edu> and Sergio Flores-Gaitan <sergio@cs.wustl.edu>
+ *  @author Chris Gill <cdgill@cs.wustl.edu> and Douglas C. Schmidt
+ *          <d.schmidt@vanderbilt.edu>. Based on Timer Queue Test by Carlos O'Ryan
+ *          <coryan@cs.wustl.edu>, Douglas C. Schmidt <d.schmidt@vanderbilt.edu>,
+ *          and Sergio Flores-Gaitan <sergio@cs.wustl.edu>.
  */
-//=============================================================================
-
 
 #ifndef _BPR_DRIVERS_T_H_
 #define _BPR_DRIVERS_T_H_
@@ -43,15 +41,16 @@ template <class TQ>
 class Bounded_Packet_Relay_Driver
 {
 public:
-  /// Constructor.
   Bounded_Packet_Relay_Driver ();
-
-  /// Destructor.
   virtual ~Bounded_Packet_Relay_Driver ();
+  Bounded_Packet_Relay_Driver (Bounded_Packet_Relay_Driver const &) = delete;
+  Bounded_Packet_Relay_Driver (Bounded_Packet_Relay_Driver &&) = delete;
+  Bounded_Packet_Relay_Driver &operator= (Bounded_Packet_Relay_Driver const &) = delete;
+  Bounded_Packet_Relay_Driver &operator= (Bounded_Packet_Relay_Driver &&) = delete;
 
   /// Breaks up the input string buffer into pieces and executes the
   /// appropriate method to handle that operation.
-  virtual int parse_commands (const char *buf);
+  virtual int parse_commands (char const *buf);
 
   /**
    * This is the main entry point for the driver.  The user of the
@@ -65,8 +64,8 @@ public:
   virtual int get_next_request ();
 
   /**
-   * Reads input from the user into the buffer <buf> with a maximum of
-   * <bufsiz> bytes.  Returns the amount of bytes actually read
+   * Reads input from the user into the buffer @a buf with a maximum of
+   * @a bufsiz bytes.  Returns the amount of bytes actually read
    * Otherwise, a -1 is returned and errno is set to indicate the
    * error.
    */
@@ -157,7 +156,7 @@ private:
   u_long duration_limit_;
 
   /// Logging level.
-  int logging_level_;
+  int logging_level_ {};
 };
 
 #include "BPR_Drivers_T.cpp"

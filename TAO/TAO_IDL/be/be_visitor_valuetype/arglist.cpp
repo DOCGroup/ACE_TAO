@@ -1,22 +1,17 @@
-
-//=============================================================================
 /**
- *  @file    arglist.cpp
+ *  @file arglist.cpp
  *
- *  Visitor generating the parameter list of operations
+ *  @brief Visitor generating the parameter list of operations
  *  in the Valuetype class.
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de> based on code from Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "valuetype.h"
 
-// ************************************************************
 //   Operation visitor to generate the argument list.
 //   We have separated code generation for this from the 4 main
 //   visitors to avoid code duplication and tight coupling.
-// ************************************************************
 
 be_visitor_obv_operation_arglist::be_visitor_obv_operation_arglist (
     be_visitor_context *ctx
@@ -25,9 +20,7 @@ be_visitor_obv_operation_arglist::be_visitor_obv_operation_arglist (
 {
 }
 
-be_visitor_obv_operation_arglist::~be_visitor_obv_operation_arglist ()
-{
-}
+be_visitor_obv_operation_arglist::~be_visitor_obv_operation_arglist () = default;
 
 bool
 be_visitor_obv_operation_arglist::is_amh_exception_holder (be_operation *node)
@@ -37,12 +30,13 @@ be_visitor_obv_operation_arglist::is_amh_exception_holder (be_operation *node)
 
   if (iface != nullptr)
     {
-      if (ACE_OS::strncmp (iface->local_name (), "AMH_", 4) == 0)
+      if (iface->local_name ().substr (0, 4) == "AMH_")
         {
-          const char *last_E = ACE_OS::strrchr (iface->full_name (), 'E');
+          std::string const& full_name = iface->full_name ();
+          std::string::size_type const last_E = full_name.rfind ('E');
 
-          if (last_E != nullptr
-              && ACE_OS::strcmp (last_E, "ExceptionHolder") == 0)
+          if (last_E != std::string::npos
+              && full_name.substr (last_E) == "ExceptionHolder")
             {
               return true;
             }
@@ -55,7 +49,7 @@ be_visitor_obv_operation_arglist::is_amh_exception_holder (be_operation *node)
 int
 be_visitor_obv_operation_arglist::visit_operation (be_operation *node)
 {
-  bool amh_valuetype = this->is_amh_exception_holder (node);
+  bool const amh_valuetype = this->is_amh_exception_holder (node);
   TAO_OutStream *os = this->ctx_->stream ();
 
   *os << " (";
@@ -74,16 +68,13 @@ be_visitor_obv_operation_arglist::visit_operation (be_operation *node)
                             -1);
         }
 
-      *os << be_uidt_nl
+      *os << be_uidt
           << ")";
     }
   else
     {
       *os << ")";
     }
-
-  be_visitor_context ctx = *this->ctx_;
-  be_visitor_operation operation_visitor (&ctx);
 
   switch (this->ctx_->state ())
     {
@@ -96,6 +87,11 @@ be_visitor_obv_operation_arglist::visit_operation (be_operation *node)
         }
       else
         {
+          if (this->ctx_->interface () != nullptr
+              && this->ctx_->interface () != node->defined_in ())
+            {
+              *os << " override";
+            }
           *os << " = 0;" << be_uidt;
         }
       break;
@@ -171,7 +167,7 @@ be_visitor_obv_operation_arglist::visit_argument (be_argument *node)
                         -1);
     }
 
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {

@@ -1,15 +1,11 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    receiver.h
+ *  @file receiver.h
  *
- *  This application receives data from a AV sender and writes it to
+ *  @brief This application receives data from a AV sender and writes it to
  *  a file.
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "orbsvcs/Naming/Naming_Client.h"
@@ -27,18 +23,19 @@
 class Receiver_Callback : public TAO_AV_Callback
 {
 public:
-  /// Constructor.
   Receiver_Callback ();
+  Receiver_Callback (Receiver_Callback const &) = delete;
+  Receiver_Callback &operator= (Receiver_Callback const &) = delete;
+  Receiver_Callback (Receiver_Callback &&) = delete;
+  Receiver_Callback &operator= (Receiver_Callback &&) = delete;
 
-  // Method that is called when there is data to be received from a
-  // sender.
+  /// Receive a frame sent by the sender.
   int receive_frame (ACE_Message_Block *frame,
                      TAO_AV_frame_info *frame_info,
-                     const ACE_Addr &peer_address);
+                     ACE_Addr const &peer_address) override;
 
-  // Called when the sender is done sending data and wants to close
-  // down the connection.
-  int handle_destroy ();
+  /// Close down the connection when the sender finishes.
+  int handle_destroy () override;
 
 private:
   /// Keeping a count of the incoming frames.
@@ -56,8 +53,8 @@ class Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 {
 public:
   // Create a receiver application callback.
-  int get_callback (const char *flowname,
-                    TAO_AV_Callback *&callback);
+  int get_callback (char const *flowname,
+                    TAO_AV_Callback *&callback) override;
 
 private:
   /// Receiver application callback.
@@ -75,11 +72,12 @@ private:
 class Receiver
 {
 public:
-  /// Constructor
-  Receiver ();
-
-  /// Destructor.
+  Receiver () = default;
   ~Receiver ();
+  Receiver (Receiver const &) = delete;
+  Receiver &operator= (Receiver const &) = delete;
+  Receiver (Receiver &&) = delete;
+  Receiver &operator= (Receiver &&) = delete;
 
   /// Initialize data components.
   int init (int argc,
@@ -94,5 +92,5 @@ protected:
   <Receiver_StreamEndPoint,TAO_VDev,AV_Null_MediaCtrl> reactive_strategy_;
 
   /// Receiver MMDevice.
-  TAO_MMDevice *mmdevice_;
+  TAO_MMDevice *mmdevice_ {};
 };

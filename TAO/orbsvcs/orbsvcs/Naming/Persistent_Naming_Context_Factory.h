@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Persistent_Naming_Context_Factory.h
- *
+ *  @file Persistent_Naming_Context_Factory.h
  *  @author Kevin Stanley stanleyk@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_PERSISTENT_NAMING_CONTEXT_FACTORY_H
 #define TAO_PERSISTENT_NAMING_CONTEXT_FACTORY_H
@@ -32,10 +27,9 @@ class TAO_Persistent_Naming_Context;
 class TAO_Naming_Serv_Export TAO_Persistent_Naming_Context_Factory
 {
 public:
-  /// Data structure used by TAO_Persistent_Context_Index - typedef for ease of use.
-  typedef TAO_Persistent_Naming_Context::HASH_MAP HASH_MAP;
+  /// Data structure used by TAO_Persistent_Context_Index.
+  using HASH_MAP = TAO_Persistent_Naming_Context::HASH_MAP;
 
-  /// Constructor.
   TAO_Persistent_Naming_Context_Factory ();
 
   /// Destructor.  Does not deallocate the hash map: if an instance of
@@ -45,10 +39,10 @@ public:
   /// Factory method for creating an implementation object for naming contexts
   virtual TAO_Persistent_Naming_Context*
     create_naming_context_impl (PortableServer::POA_ptr poa,
-                                const char *poa_id,
+                                char const *poa_id,
                                 TAO_Persistent_Context_Index *context_index,
-                                HASH_MAP * map = 0,
-                                ACE_UINT32 *counter = 0);
+                                HASH_MAP * map = nullptr,
+                                ACE_UINT32 *counter = nullptr);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

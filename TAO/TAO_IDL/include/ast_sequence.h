@@ -67,6 +67,7 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 
 #include "ast_concrete_type.h"
 
+#include <memory>
 
 class AST_Expression;
 class AST_Type;
@@ -74,77 +75,71 @@ class AST_Type;
 class TAO_IDL_FE_Export AST_Sequence : public virtual AST_ConcreteType
 {
 public:
+  AST_Sequence () = delete;
   AST_Sequence (AST_Expression *max_size,
                 AST_Type *bt,
                 UTL_ScopedName *n,
                 bool local,
                 bool abstract);
+  ~AST_Sequence () override;
+  AST_Sequence (AST_Sequence const &) = delete;
+  AST_Sequence (AST_Sequence &&) = delete;
+  AST_Sequence &operator= (AST_Sequence const &) = delete;
+  AST_Sequence &operator= (AST_Sequence &&) = delete;
 
-  virtual ~AST_Sequence ();
-
-  virtual bool in_recursion (ACE_Unbounded_Queue<AST_Type *> &list);
-  // Are we or the node represented by node involved in recursion.
+  /// Check whether this type or a type in the list is involved in recursion.
+  bool in_recursion (std::vector<AST_Type *> &list) override;
 
   // Data Accessors.
-  AST_Expression *max_size ();
+  AST_Expression *max_size () const;
 
   AST_Type *base_type () const;
 
   /**
    * Returns the fully dealiased base type if it's a typedef. If it's not a
-   * typedef, the it returns the same value as as base_type().
+   * typedef, it returns the same value as base_type().
    */
   AST_Type *primitive_base_type () const;
 
+  /// Whether this sequence is unbounded.
   virtual bool unbounded () const;
-  // Is this sequence bounded or not.
 
-  // Recursively called on valuetype to check for legal use as
-  // a primary key. Overridden for valuetype, struct, sequence,
-  // union, array, typedef, and interface.
-  virtual bool legal_for_primary_key () const;
+  /// Recursively checks whether the type is legal as a primary key.
+  /// Overridden for valuetypes, structs, sequences, unions, arrays,
+  /// typedefs and interfaces.
+  bool legal_for_primary_key () const override;
 
-  // Is the element type a forward declared struct or union
-  // that hasn't yet been fully defined?
-  virtual bool is_defined ();
+  /// Whether the element type is fully defined.
+  bool is_defined () override;
 
-  // Cleanup method.
-  virtual void destroy ();
+  void destroy () override;
 
-  // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &o);
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
   static AST_Decl::NodeType const NT;
 
-  /**
-   * Get and Set Annotations on the base type
-   */
-  ///{
+  /// @name Base type annotations
+  /// @{
   AST_Annotation_Appls &base_type_annotations ();
-  void base_type_annotations (const AST_Annotation_Appls &annotations);
-  ///}
+  void base_type_annotations (AST_Annotation_Appls const &annotations);
+  /// @}
 
 private:
   // Data.
-  AST_Expression *pd_max_size;
-  // Maximum sequence size.
+  /// Maximum sequence size.
+  std::unique_ptr<AST_Expression> pd_max_size;
 
+  /// Sequence base type.
   AST_Type *pd_base_type;
-  // Sequence base type.
 
-  bool unbounded_;
-  // Whether we are bounded or unbounded.
+  /// Whether the sequence is unbounded.
+  bool unbounded_ {true};
 
-  bool owns_base_type_;
-  // If our base type is anonymous array or sequence, we're
-  // responsible for destroying it.
+  std::unique_ptr<AST_Type> owned_base_type_;
 
-  /**
-   * Annotations on the base type
-   */
+  /// Annotations on the base type.
   AST_Annotation_Appls base_type_annotations_;
 };
 

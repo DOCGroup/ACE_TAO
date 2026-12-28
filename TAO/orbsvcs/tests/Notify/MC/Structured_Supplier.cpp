@@ -1,7 +1,3 @@
-// ******************************************************************
-// Include Section
-// ******************************************************************
-
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
 
@@ -11,29 +7,25 @@
 #include "Notify_StructuredPushSupplier.h"
 #include "Notify_Test_Client.h"
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 static TAO_Notify_Tests_StructuredPushSupplier* supplier_1 = 0;
 static int max_events = 2000;
-static const ACE_TCHAR *ior_output_file = ACE_TEXT ("supplier.ior");
-static const ACE_TCHAR *ior = ACE_TEXT ("file://test_monitor.ior");
+static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");
+static ACE_TCHAR const *ior = ACE_TEXT ("file://test_monitor.ior");
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 
 class Supplier_Client : public Notify_Test_Client
 {
 public:
-  virtual int parse_args (int argc, ACE_TCHAR *argv[]);
+  int parse_args (int argc, ACE_TCHAR* argv[]) override;
 };
 
 int
 Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:o:e:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:o:e:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -57,14 +49,13 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
         "-k <ior> "
         "-o <iorfile> -e <# of events> "
         "\n",
-        argv [0]),
+        argv[0]),
         -1);
   }
 
   // Indicates successful parsing of the command line
   return 0;
 }
-
 
 static CosNotifyChannelAdmin::SupplierAdmin_ptr
 create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
@@ -76,11 +67,10 @@ create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
   return CosNotifyChannelAdmin::SupplierAdmin::_duplicate (admin.in ());
 }
 
-
 static void
 SendEvent (int id)
 {
-  CosNotification::StructuredEvent event;
+  CosNotification::StructuredEvent event {};
 
   event.header.fixed_header.event_type.domain_name = CORBA::string_dup ("DOC_TAO");
   event.header.fixed_header.event_type.type_name = CORBA::string_dup ("examples");
@@ -93,7 +83,7 @@ SendEvent (int id)
   {
     supplier_1->send_event (event);
   }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
   {
     e._tao_print_exception ("Error: ");
   }
@@ -124,14 +114,9 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
   supplier_1->offer_change (added, removed);
 }
 
-
-// ******************************************************************
-// Main Section
-// ******************************************************************
-
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int status = 0;
+  int status {};
   try
     {
       Supplier_Client client;
@@ -140,17 +125,18 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (status == 0)
         {
           CosNotifyChannelAdmin::EventChannel_var ec =
-            client.create_event_channel ("MyEventChannel", 1);
+            client.create_event_channel ("MyEventChannel", true);
 
           CORBA::ORB_ptr orb = client.orb ();
-          CORBA::Object_var object =
-            orb->string_to_object (ior);
+          CORBA::Object_var const object = orb->string_to_object (ior);
 
           MonitorTestInterface_var sig =
             MonitorTestInterface::_narrow (object.in ());
 
           if (CORBA::is_nil (sig.in ()))
-            ACE_ERROR_RETURN ((LM_ERROR, "Error: Structured Supplier: Narrow to MonitorTestInterface failed.\n"),1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "Error: Structured Supplier: Narrow to MonitorTestInterface failed.\n"),1);
+            }
           CosNotifyChannelAdmin::SupplierAdmin_var admin =
             create_supplieradmin (ec.in ());
           if (!CORBA::is_nil (admin.in ()))
@@ -160,7 +146,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               sig->running (MonitorTestInterface::Supplier);
               ACE_DEBUG ((LM_DEBUG,
                           "1 supplier sending %d events...\n", max_events));
-              for (int i = 0; i < max_events; ++i)
+              for (int i {}; i < max_events; ++i)
               {
                 ACE_DEBUG ((LM_DEBUG, "+"));
                 SendEvent (i);
@@ -172,7 +158,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("Supplier Error: ");
       status = 1;

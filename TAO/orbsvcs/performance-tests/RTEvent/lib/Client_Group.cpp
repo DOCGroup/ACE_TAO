@@ -1,6 +1,5 @@
 /**
  * @file Client_Group.cpp
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

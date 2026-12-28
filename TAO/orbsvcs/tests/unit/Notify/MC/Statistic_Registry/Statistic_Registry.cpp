@@ -9,7 +9,7 @@
 using namespace ACE_VERSIONED_NAMESPACE_NAME::ACE::Monitor_Control;
 
 void
-error (const char* msg)
+error (char const *msg)
 {
 #if defined (ACE_NLOGGING)
   ACE_UNUSED_ARG (msg);
@@ -30,15 +30,15 @@ ACE_TMAIN (int, ACE_TCHAR*[])
       TAO_Singleton_Manager::instance ()->init ();
 
       // Test registry acquisition.
-      Monitor_Point_Registry* reg = Monitor_Point_Registry::instance ();
+      Monitor_Point_Registry * const reg = Monitor_Point_Registry::instance ();
 
-      if (reg == 0)
+      if (reg == nullptr)
         {
           error ("Monitor_Point_Registry::instance() failed");
         }
 
       // Test registry addition.
-      Monitor_Base* s = 0;
+      Monitor_Base *s {};
       ACE_NEW_RETURN (s,
                       Monitor_Base ("test1",
                                     Monitor_Control_Types::MC_COUNTER),
@@ -95,7 +95,7 @@ ACE_TMAIN (int, ACE_TCHAR*[])
 
       TAO_Singleton_Manager::instance ()->fini ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Statistic_Registry: ");
       error ("Caught a CORBA exception");

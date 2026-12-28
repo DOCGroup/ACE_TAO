@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 #ifndef __RB_TREE_FUNCTORS_H_
 #define __RB_TREE_FUNCTORS_H_
 
@@ -11,11 +10,11 @@ class KeyType
 public:
   KeyType () : val_(0) {}
   KeyType (int i) : val_ (i) {}
-  KeyType (const KeyType& kt) { this->val_ = kt.val_; }
+  KeyType (KeyType const& kt) { this->val_ = kt.val_; }
   operator int() const { return val_; };
 
 private:
-  int val_;
+  int val_ {};
 };
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -24,7 +23,7 @@ template<>
 class ACE_Less_Than<KeyType>
 {
 public:
-  int operator() (const KeyType k1, const KeyType k2)
+  int operator() (KeyType const k1, KeyType const k2)
   { return k1 < k2; }
 };
 

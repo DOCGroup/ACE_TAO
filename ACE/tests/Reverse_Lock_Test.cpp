@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    Reverse_Lock_Test.cpp
+ *  @file Reverse_Lock_Test.cpp
  *
- *  This is a simple test to illustrate the functionality of
+ *  @brief This is a simple test to illustrate the functionality of
  *  ACE_Reverse_Lock. The test acquires and releases mutexes. No
  *  command line arguments are needed to run the test.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/Synch_Traits.h"

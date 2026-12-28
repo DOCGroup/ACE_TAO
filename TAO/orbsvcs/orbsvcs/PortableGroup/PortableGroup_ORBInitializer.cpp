@@ -14,8 +14,7 @@ static const ACE_TCHAR pg_poa_factory_directive[] = ACE_DYNAMIC_VERSIONED_SERVIC
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 void
-TAO_PortableGroup_ORBInitializer::pre_init (
-    PortableInterceptor::ORBInitInfo_ptr info)
+TAO_PortableGroup_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
 {
   // Narrow to a TAO_ORBInitInfo object to get access to the
   // orb_core() TAO extension.
@@ -24,17 +23,19 @@ TAO_PortableGroup_ORBInitializer::pre_init (
   if (CORBA::is_nil (tao_info.in ()))
     {
       if (TAO_debug_level > 0)
-        ORBSVCS_ERROR ((LM_ERROR,
+        {
+          ORBSVCS_ERROR ((LM_ERROR,
                     "(%P|%t) PortableGroup_ORBInitializer::pre_init:\n"
                     "(%P|%t)    Unable to narrow "
                     "\"PortableInterceptor::ORBInitInfo_ptr\" to\n"
                     "(%P|%t)   \"TAO_ORBInitInfo_ptr.\"\n"));
+        }
 
       throw CORBA::INTERNAL ();
     }
 
   // Set a new request dispatcher in the ORB.
-  PortableGroup_Request_Dispatcher *rd = 0;
+  PortableGroup_Request_Dispatcher *rd {};
   ACE_NEW_THROW_EX (rd,
                     PortableGroup_Request_Dispatcher (),
                     CORBA::NO_MEMORY (

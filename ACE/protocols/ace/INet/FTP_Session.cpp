@@ -34,7 +34,7 @@ namespace ACE
       }
 
     template <ACE_SYNCH_DECL>
-    Session_T<ACE_SYNCH_USE>::Session_T (const ACE_Time_Value& timeout)
+    Session_T<ACE_SYNCH_USE>::Session_T (ACE_Time_Value const& timeout)
       : port_ (FTP_PORT),
         reactive_ (false),
         connection_ (0),
@@ -67,7 +67,7 @@ namespace ACE
       }
 
     template <ACE_SYNCH_DECL>
-    void Session_T<ACE_SYNCH_USE>::set_host (const ACE_CString& host, u_short port)
+    void Session_T<ACE_SYNCH_USE>::set_host (ACE_CString const& host, u_short port)
       {
         if (!this->is_connected ())
           {
@@ -77,7 +77,7 @@ namespace ACE
       }
 
     template <ACE_SYNCH_DECL>
-    void Session_T<ACE_SYNCH_USE>::set_host (const ACE_CString& host)
+    void Session_T<ACE_SYNCH_USE>::set_host (ACE_CString const& host)
       {
         if (!this->is_connected ())
           {
@@ -95,7 +95,7 @@ namespace ACE
       }
 
     template <ACE_SYNCH_DECL>
-    const ACE_CString& Session_T<ACE_SYNCH_USE>::get_host () const
+    ACE_CString const& Session_T<ACE_SYNCH_USE>::get_host () const
       {
         return this->host_;
       }
@@ -111,7 +111,7 @@ namespace ACE
       {
         INET_TRACE ("ACE_FTP_Session::connect");
 
-        typedef ACE_Connector<connection_type, ACE_SOCK_CONNECTOR> connector_type;
+        using connector_type = ACE_Connector<connection_type, ACE_SOCK_CONNECTOR>;
 
         this->close ();
 
@@ -120,7 +120,7 @@ namespace ACE
                                     this->ftp_timeout_);
         connector_type connector;
 
-        connection_type* new_connection = 0;
+        connection_type* new_connection {};
         ACE_NEW_RETURN (new_connection,
                         connection_type(sync_opt),
                         false);
@@ -176,7 +176,7 @@ namespace ACE
           }
         else
           {
-            typedef ACE_Connector<connection_type, ACE_SOCK_CONNECTOR> connector_type;
+            using connector_type = ACE_Connector<connection_type, ACE_SOCK_CONNECTOR>;
 
             connector_type connector;
             if (connector.connect (connection,
@@ -276,7 +276,7 @@ namespace ACE
             // this should be the last referece and removing it
             // causes the connection to be destroyed
             this->connection_->remove_reference ();
-            this->connection_ = 0;
+            this->connection_ = nullptr;
           }
       }
 
@@ -299,7 +299,7 @@ namespace ACE
       }
 
     template <ACE_SYNCH_DECL>
-    const ACE_Time_Value& Session_T<ACE_SYNCH_USE>::timeout () const
+    ACE_Time_Value const& Session_T<ACE_SYNCH_USE>::timeout () const
       {
         return this->ftp_timeout_;
       }
@@ -308,9 +308,10 @@ namespace ACE
     void Session_T<ACE_SYNCH_USE>::get_local_addr (ACE_INET_Addr& loc_addr) const
       {
         if (this->is_connected ())
-          this->connection_->peer ().get_local_addr (loc_addr);
+          {
+            this->connection_->peer ().get_local_addr (loc_addr);
+          }
       }
-
   }
 }
 

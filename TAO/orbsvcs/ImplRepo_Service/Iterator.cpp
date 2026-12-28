@@ -1,15 +1,10 @@
-//=============================================================================
 /**
- *  @file   Iterator.cpp
- *
+ *  @file Iterator.cpp
  *  @brief  This file declares ImR's iterator.
- *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "Iterator.h"
-
 
 ImR_AsyncIterator::ImR_AsyncIterator (CORBA::ULong start,
                                       AsyncListManager *lister)

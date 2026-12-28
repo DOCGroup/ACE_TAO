@@ -1,13 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   TkResource_Loader.h
- *
+ *  @file TkResource_Loader.h
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  *  @author Marek Brudka <mbrudka@aster.pl>
  */
-//=============================================================================
 
 #ifndef TAO_TKRESOURCE_LOADER_H
 #define TAO_TKRESOURCE_LOADER_H
@@ -43,8 +38,11 @@ namespace TAO
   class TAO_TkResource_Export TkResource_Loader
   {
   public:
+    TkResource_Loader (TkResource_Loader const &) = delete;
+    TkResource_Loader &operator= (TkResource_Loader const &) = delete;
+    TkResource_Loader (TkResource_Loader &&) = delete;
+    TkResource_Loader &operator= (TkResource_Loader &&) = delete;
     TkResource_Loader ();
-
     virtual ~TkResource_Loader ();
   };
 }

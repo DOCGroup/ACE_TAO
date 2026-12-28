@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
-*  @file    Reactor_Timer_Queue_Test.cpp
- *
- *  This example tests the timer queue mechanism of ACE_Reactor.
- *
+*  @file Reactor_Timer_Queue_Test.cpp
+ *  @brief This example tests the timer queue mechanism of ACE_Reactor.
  *  @author Nanbor Wang <nw1@cs.wustl.edu> and Sergio Flores-Gaitan <sergio@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_sys_time.h"
 #include "ace/Thread_Manager.h"
@@ -18,6 +12,7 @@
 
 #include "Driver.h"
 #include "Reactor_Timer_Queue_Test.h"
+#include <memory>
 
 
 void
@@ -27,10 +22,10 @@ Reactor_Timer_Handler::set_timer_id (long tid)
 }
 
 int
-Reactor_Timer_Handler::handle_timeout (const ACE_Time_Value &,
-                                       const void *)
+Reactor_Timer_Handler::handle_timeout (ACE_Time_Value const &,
+                                       void const *)
 {
-  ACE_Time_Value txv = ACE_OS::gettimeofday ();
+  ACE_Time_Value const txv = ACE_OS::gettimeofday ();
   ACE_DEBUG ((LM_DEBUG,
               "\nTimer #%d fired at %d.%06d (%T)!\n",
               this->tid_,
@@ -63,7 +58,7 @@ Input_Handler::schedule_timer (void *argument)
   long tid;
 
   th = new Reactor_Timer_Handler;
-  if (th != 0)
+  if (th != nullptr)
     {
       tid = this->reactor ()->schedule_timer (th,
                                               0,
@@ -135,13 +130,13 @@ Reactor_Timer_Queue_Test_Driver::Reactor_Timer_Queue_Test_Driver ()
 Reactor_Timer_Queue_Test_Driver::~Reactor_Timer_Queue_Test_Driver ()
 {
   // unhook our timer queue
-  ACE_Reactor::instance ()->timer_queue (0);
+  ACE_Reactor::instance ()->timer_queue (nullptr);
 }
 
 int
 Reactor_Timer_Queue_Test_Driver::display_menu ()
 {
-  static char menu[] =
+  static char const menu[] =
     "\n*****\n"
     "1) Schedule timer <usec>\n"
     "2) Cancel timer <id>\n"
@@ -158,7 +153,7 @@ Reactor_Timer_Queue_Test_Driver::display_menu ()
 int
 Reactor_Timer_Queue_Test_Driver::init ()
 {
-  typedef Command<Input_Handler, Input_Handler::ACTION> CMD;
+  using CMD = Command<Input_Handler, Input_Handler::ACTION>;
 
   // initialize <Command>s with their corresponding <Input_Handler>  methods.
   ACE_NEW_RETURN (schedule_cmd_,
@@ -177,7 +172,7 @@ Reactor_Timer_Queue_Test_Driver::init ()
                   CMD (thandler_, &Input_Handler::shutdown_timer),
                   -1);
 
-  ACE_Reactor::instance ()->timer_queue (&timer_queue_);
+  ACE_Reactor::instance ()->timer_queue (std::addressof (timer_queue_));
 
   ACE_Event_Handler::register_stdin_handler (&thandler_,
                                              ACE_Reactor::instance (),
@@ -201,7 +196,9 @@ Reactor_Timer_Queue_Test_Driver::run_test ()
 
   // Run until we say stop.
   while (thandler_.done () == 0)
+  {
     ACE_Reactor::instance ()->handle_events ();
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               "TIMER TEST ENDED\n"));

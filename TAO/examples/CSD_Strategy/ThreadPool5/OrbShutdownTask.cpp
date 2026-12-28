@@ -1,21 +1,14 @@
-//=============================================================================
 /**
- *  @file    OrbShutdownTask.cpp
- *
+ *  @file OrbShutdownTask.cpp
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
 
 #include "OrbShutdownTask.h"
 #include "ace/CORBA_macros.h"
 #include "ace/OS_NS_unistd.h"
 
-OrbShutdownTask::OrbShutdownTask()
-{
-}
-
 void
-OrbShutdownTask::orb(CORBA::ORB_ptr orb)
+OrbShutdownTask::orb (CORBA::ORB_ptr orb)
 {
   this->orb_ = CORBA::ORB::_duplicate (orb);
 }

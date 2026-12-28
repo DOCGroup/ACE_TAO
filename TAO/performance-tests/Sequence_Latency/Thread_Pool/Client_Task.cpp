@@ -1,7 +1,7 @@
 #include "Client_Task.h"
 #include "ace/OS_NS_time.h"
 
-Client_Task::Client_Task (const ACE_TCHAR *data_type,
+Client_Task::Client_Task (ACE_TCHAR const *data_type,
                           int size,
                           Test::Roundtrip_ptr roundtrip,
                           int niterations)
@@ -18,8 +18,7 @@ Client_Task::svc ()
   try
     {
       this->validate_connection ();
-
-      if (ACE_OS::strcmp (this->data_type_, ACE_TEXT("octet")) == 0 )
+      if (ACE_OS::strcmp (this->data_type_, ACE_TEXT("octet")) == 0)
         {
           this->test_octet_seq ();
         }
@@ -44,7 +43,7 @@ Client_Task::svc ()
           this->test_double_seq ();
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       return 0;
     }
@@ -64,7 +63,7 @@ Client_Task::accumulate_and_dump (
 void
 Client_Task::validate_connection ()
 {
-  CORBA::ULongLong dummy = 0;
+  CORBA::ULongLong const dummy {};
   Test::octet_load oc;
 
   for (int i = 0; i != 100; ++i)
@@ -124,7 +123,7 @@ Client_Task::test_short_seq ()
 
       (void) this->roundtrip_->test_short_method (sl, start);
 
-      ACE_hrtime_t now = ACE_OS::gethrtime ();
+      ACE_hrtime_t const now = ACE_OS::gethrtime ();
       this->latency_.sample (now - start);
     }
 }

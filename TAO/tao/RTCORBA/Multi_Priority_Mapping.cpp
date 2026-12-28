@@ -62,10 +62,6 @@ TAO_Multi_Priority_Mapping::TAO_Multi_Priority_Mapping (
     }
 }
 
-TAO_Multi_Priority_Mapping::~TAO_Multi_Priority_Mapping ()
-{
-}
-
 CORBA::Boolean
 TAO_Multi_Priority_Mapping::to_native (RTCORBA::Priority corba_priority,
                                        RTCORBA::NativePriority &native_priority)
@@ -80,7 +76,7 @@ TAO_Multi_Priority_Mapping::to_native (RTCORBA::Priority corba_priority,
                     " corba priority %d out of range [%d,%d]\n",
                     corba_priority, RTCORBA::minPriority, this->base_corba_priority_));
      }
-     return 0;
+     return false;
   }
 
   if (corba_priority == base_corba_priority_)
@@ -123,7 +119,7 @@ TAO_Multi_Priority_Mapping::to_native (RTCORBA::Priority corba_priority,
 
         // Start at the max priority and search until we reach the base priority
         last_priority = this->base_native_priority_;
-        for (int current_ndx = 0; current_ndx < priority_ndx; current_ndx++)
+        for (int current_ndx {}; current_ndx < priority_ndx; current_ndx++)
         {
            native_priority = static_cast<RTCORBA::NativePriority>
              (ACE_Sched_Params::previous_priority (this->policy_,
@@ -133,7 +129,7 @@ TAO_Multi_Priority_Mapping::to_native (RTCORBA::Priority corba_priority,
      }
   }
 
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
@@ -151,7 +147,7 @@ TAO_Multi_Priority_Mapping::to_CORBA (RTCORBA::NativePriority native_priority,
                     " priority %d out of range [%d,%d]\n",
                     native_priority, this->min_, this->base_corba_priority_));
      }
-     return 0;
+     return false;
   }
 
   if (native_priority == base_native_priority_)
@@ -221,7 +217,7 @@ TAO_Multi_Priority_Mapping::to_CORBA (RTCORBA::NativePriority native_priority,
                                                                         last_priority,
                                                                         ACE_SCOPE_THREAD);
            last_priority = previous_priority;
-           priority_ndx++;
+           ++priority_ndx;
         }
 
         corba_priority = static_cast<RTCORBA::Priority>
@@ -229,7 +225,7 @@ TAO_Multi_Priority_Mapping::to_CORBA (RTCORBA::NativePriority native_priority,
      }
   }
 
-  return 1;
+  return true;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

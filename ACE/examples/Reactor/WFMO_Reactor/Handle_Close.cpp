@@ -1,18 +1,16 @@
-//=============================================================================
 /**
- *  @file    Handle_Close.cpp
+ *  @file Handle_Close.cpp
  *
- *  This application tests whether handle_close gets called and if
+ *  @brief This application tests whether handle_close gets called and if
  *  the correct masks are passed along.  The handler should get
  *  handle_close called for all three masks (READ, WRITE, and
  *  EXCEPT).
  *
  *  @author Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
+#include <cstring>
 #include "ace/Reactor.h"
 #include "ace/WFMO_Reactor.h"
 #include "ace/Select_Reactor.h"
@@ -21,29 +19,27 @@
 #include <memory>
 
 // Use the WFMO_Reactor
-static int opt_wfmo_reactor = 0;
+static int opt_wfmo_reactor {};
 
 // Use the Select_Reactor
-static int opt_select_reactor = 0;
+static int opt_select_reactor {};
 
 // Make pipe readable in main()
-static int write_to_pipe_in_main = 0;
+static int write_to_pipe_in_main {};
 
 // Cancel reads
-static int cancel_reads = 0;
+static int cancel_reads {};
 
 // Write some data to the pipe.  This will cause handle_input to get
 // called.
 void
 write_to_pipe (ACE_Pipe &pipe)
 {
-  const char *data = "hello";
-  size_t len = ACE_OS::strlen (data);
+  char const *data = "hello";
+  size_t const len = std::strlen (data);
 
-  ssize_t result = ACE::send (pipe.write_handle (),
-                              data,
-                              len);
-  ACE_TEST_ASSERT ((size_t)result == len);
+  ssize_t const result = ACE::send (pipe.write_handle (), data, len);
+  ACE_TEST_ASSERT (static_cast<size_t> (result) == len);
 }
 
 // Simple handler class
@@ -54,19 +50,22 @@ public:
     : pipe_ (pipe)
   {
   }
-
-  ~Handler ()
+  ~Handler () override
   {
-    this->reactor (0);
+    this->reactor (nullptr);
   }
+  Handler (Handler const &) = delete;
+  Handler (Handler &&) = delete;
+  Handler &operator= (Handler const &) = delete;
+  Handler &operator= (Handler &&) = delete;
 
-  ACE_HANDLE get_handle () const
+  ACE_HANDLE get_handle () const override
   {
     return this->pipe_.read_handle ();
   }
 
   int handle_close (ACE_HANDLE,
-                    ACE_Reactor_Mask close_mask)
+                    ACE_Reactor_Mask close_mask) override
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Handler::handle_close called with mask = %d\n",
@@ -74,7 +73,7 @@ public:
     return 0;
   }
 
-  int handle_input (ACE_HANDLE)
+  int handle_input (ACE_HANDLE) override
   {
     ACE_DEBUG ((LM_DEBUG, "Handler::handle_input\n"));
 
@@ -82,7 +81,7 @@ public:
     return -1;
   }
 
-  int handle_output (ACE_HANDLE handle)
+  int handle_output (ACE_HANDLE handle) override
   {
     ACE_UNUSED_ARG (handle);
     ACE_DEBUG ((LM_DEBUG, "Handler::handle_output\n"));
@@ -97,7 +96,9 @@ public:
 
     // Write to the pipe; this causes handle_input to get called.
     if (!write_to_pipe_in_main)
-      write_to_pipe (this->pipe_);
+      {
+        write_to_pipe (this->pipe_);
+      }
 
     // Remove for writing
     return -1;
@@ -114,19 +115,22 @@ public:
     : pipe_ (pipe)
   {
   }
-
-  ~Different_Handler ()
+  ~Different_Handler () override
   {
-    this->reactor (0);
+    this->reactor (nullptr);
   }
+  Different_Handler (Different_Handler const &) = delete;
+  Different_Handler (Different_Handler &&) = delete;
+  Different_Handler &operator= (Different_Handler const &) = delete;
+  Different_Handler &operator= (Different_Handler &&) = delete;
 
-  ACE_HANDLE get_handle () const
+  ACE_HANDLE get_handle () const override
   {
     return this->pipe_.read_handle ();
   }
 
   int handle_close (ACE_HANDLE handle,
-                    ACE_Reactor_Mask close_mask)
+                    ACE_Reactor_Mask close_mask) override
   {
     ACE_UNUSED_ARG (handle);
     ACE_DEBUG ((LM_DEBUG,
@@ -135,7 +139,7 @@ public:
     return 0;
   }
 
-  int handle_input (ACE_HANDLE handle)
+  int handle_input (ACE_HANDLE handle) override
   {
     ACE_UNUSED_ARG (handle);
     ACE_DEBUG ((LM_DEBUG, "Different_Handler::handle_input\n"));
@@ -148,7 +152,7 @@ public:
     return 0;
   }
 
-  int handle_output (ACE_HANDLE handle)
+  int handle_output (ACE_HANDLE handle) override
   {
     ACE_UNUSED_ARG (handle);
     ACE_DEBUG ((LM_DEBUG, "Different_Handler::handle_output\n"));
@@ -159,9 +163,7 @@ public:
                                              ACE_Reactor::ADD_MASK);
     ACE_TEST_ASSERT (result != -1);
 
-    ACE_Reactor_Mask old_masks =
-      ACE_Event_Handler::WRITE_MASK |
-      ACE_Event_Handler::EXCEPT_MASK;
+    ACE_Reactor_Mask const old_masks = ACE_Event_Handler::WRITE_MASK | ACE_Event_Handler::EXCEPT_MASK;
 
     ACE_TEST_ASSERT (old_masks ==
                 static_cast<ACE_Reactor_Mask> (result));
@@ -172,7 +174,7 @@ public:
                                          ACE_Reactor::GET_MASK);
     ACE_TEST_ASSERT (result != -1);
 
-    ACE_Reactor_Mask current_masks =
+    ACE_Reactor_Mask const current_masks =
       ACE_Event_Handler::READ_MASK |
       ACE_Event_Handler::WRITE_MASK |
       ACE_Event_Handler::EXCEPT_MASK;
@@ -181,14 +183,16 @@ public:
                 static_cast<ACE_Reactor_Mask> (result));
 
     // Remove for writing
-    ACE_Reactor_Mask mask = ACE_Event_Handler::WRITE_MASK | ACE_Event_Handler::DONT_CALL;
+    ACE_Reactor_Mask const mask = ACE_Event_Handler::WRITE_MASK | ACE_Event_Handler::DONT_CALL;
     result = this->reactor ()->remove_handler (this,
                                                mask);
     ACE_TEST_ASSERT (result == 0);
 
     // Write to the pipe; this causes handle_input to get called.
     if (!write_to_pipe_in_main)
-      write_to_pipe (this->pipe_);
+      {
+        write_to_pipe (this->pipe_);
+      }
 
     return 0;
   }
@@ -196,7 +200,6 @@ public:
 protected:
   ACE_Pipe &pipe_;
 };
-
 
 //
 // Selection of which reactor should get created
@@ -211,20 +214,20 @@ create_reactor ()
 #if defined (ACE_WIN32)
       ACE_NEW_RETURN (impl,
                       ACE_WFMO_Reactor,
-                      0);
+                      nullptr);
 #endif /* ACE_WIN32 */
     }
   else if (opt_select_reactor)
     {
       ACE_NEW_RETURN (impl,
                       ACE_Select_Reactor,
-                      0);
+                      nullptr);
     }
   else
     {
       ACE_Reactor *singleton_reactor =
         ACE_Reactor::instance ();
-      ACE_Reactor::instance (0);
+      ACE_Reactor::instance (nullptr);
       return singleton_reactor;
     }
 
@@ -240,7 +243,7 @@ create_reactor ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
 
   //FUZZ: disable check_for_lack_ACE_OS
   // Parse args
@@ -290,11 +293,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_Event_Handler::WRITE_MASK |
     ACE_Event_Handler::EXCEPT_MASK;
 
-  result = reactor->register_handler (&handler,
+  result = reactor->register_handler (std::addressof (handler),
                                       handler_mask);
   ACE_TEST_ASSERT (result == 0);
 
-  result = reactor->register_handler (&different_handler,
+  result = reactor->register_handler (std::addressof (different_handler),
                                       different_handler_mask);
   ACE_TEST_ASSERT (result == 0);
 

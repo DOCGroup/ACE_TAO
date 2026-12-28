@@ -11,6 +11,7 @@
 #include <ace/streams.h>
 #include <ace/Thread_Manager.h>
 #include <ace/TP_Reactor.h>
+#include <memory>
 
 #include "AcceptHandler.h"
 
@@ -22,10 +23,10 @@
 ACE_THR_FUNC_RETURN threadFunc(void *arg) {
     ACE_TRACE("threadFunc(void *)");
 
-    ACE_Reactor *reactor = (ACE_Reactor *) arg;
+    ACE_Reactor *const reactor = static_cast<ACE_Reactor *> (arg);
     reactor->run_reactor_event_loop();
 
-    return 0;
+    return ACE_THR_FUNC_RETURN_NULL;
 }
 
 /**
@@ -35,14 +36,16 @@ ACE_THR_FUNC_RETURN threadFunc(void *arg) {
 int ACE_TMAIN(int, ACE_TCHAR **) {
     // create a reactor from a TP reactor
     ACE_TP_Reactor tpReactor;
-    ACE_Reactor reactor(&tpReactor);
+    ACE_Reactor reactor (std::addressof (tpReactor));
 
     // create a new accept handler using that reactor
-    AcceptHandler *acceptHandler = 0;
-    ACE_NEW_NORETURN (acceptHandler, AcceptHandler(&reactor));
-    if (acceptHandler == 0)
-      ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT("%N:%l: Failed to allocate ")
-                        ACE_TEXT ("accept handler. (errno = %i: %m)\n"), ACE_ERRNO_GET), -1);
+    AcceptHandler *acceptHandler = nullptr;
+    ACE_NEW_NORETURN (acceptHandler, AcceptHandler(std::addressof (reactor)));
+    if (acceptHandler == nullptr)
+      {
+        ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT("%N:%l: Failed to allocate ")
+                          ACE_TEXT ("accept handler. (errno = %i: %m)\n"), ACE_ERRNO_GET), -1);
+      }
 
     // open the accept handler
     if (acceptHandler->open() == -1) {
@@ -52,7 +55,7 @@ int ACE_TMAIN(int, ACE_TCHAR **) {
     }
 
     // spawn some threads which run the reactor event loop(s)
-    ACE_Thread_Manager::instance()->spawn_n(9, threadFunc, &reactor);
+    ACE_Thread_Manager::instance()->spawn_n (9, threadFunc, std::addressof (reactor));
 
     // let the thread manager wait for all threads
     ACE_Thread_Manager::instance()->wait();
@@ -60,4 +63,3 @@ int ACE_TMAIN(int, ACE_TCHAR **) {
     ACE_DEBUG((LM_DEBUG, ACE_TEXT("Bye. Bye.\n")));
     return 0;
 }
-

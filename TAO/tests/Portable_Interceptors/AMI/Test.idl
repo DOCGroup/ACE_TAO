@@ -1,6 +1,5 @@
 /**
  * @file Test.idl
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 
@@ -13,5 +12,4 @@ module Test
 
     void shutdown();
   };
-
 };

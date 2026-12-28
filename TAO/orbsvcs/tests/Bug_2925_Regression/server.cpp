@@ -1,5 +1,5 @@
-
 #include "ace/Get_Opt.h"
+#include <memory>
 #include "orbsvcs/PortableGroup/GOA.h"
 #include "tao/Policy_Manager.h"
 #include "Hello_Impl.h"
@@ -12,7 +12,7 @@ const ACE_TCHAR *ior_output_file = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("u:o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("u:o:"));
   const unsigned char full_success = 0x03;
   unsigned char success = 0;
 
@@ -52,7 +52,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  MessageLog logger(HELLO_CALL_NUMBER);
+  MessageLog logger (HELLO_CALL_NUMBER);
 
   try
     {
@@ -60,28 +60,32 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       PortableGroup::GOA_var root_poa =
         PortableGroup::GOA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                           1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                             1);
+        }
 
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
       // servant
-      Hello_Impl* hello_impl;
+      Hello_Impl *hello_impl {};
       ACE_NEW_RETURN (hello_impl,
                       Hello_Impl (orb.in (), &logger),
                       1);
       PortableServer::ServantBase_var owner_transfer (hello_impl);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 2;
+      }
 
       // create UIPMC reference
       CORBA::String_var multicast_url =
@@ -105,9 +109,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // If the ior_output_file exists, output the ior to it
       if (ior_output_file != 0)
         {
-          FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+            ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
 
-          if (output_file == 0)
+          if (!output_file)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  "Cannot open output file for writing IOR: %s",
@@ -115,8 +120,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                  1);
             }
 
-          ACE_OS::fprintf (output_file, "%s", ior.in ());
-          ACE_OS::fclose (output_file);
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 
       poa_manager->activate ();
@@ -132,7 +136,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                            "\n (%P|%t) ERROR: No single call got through to the server\n"),
                            3);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in server main ():");
       return 4;

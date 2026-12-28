@@ -1,30 +1,24 @@
-
-//=============================================================================
 /**
- *  @file    field_ci.cpp
+ *  @file field_ci.cpp
  *
- *   Visitor for the Valuetype class.
+ *   @brief Visitor for the Valuetype class.
  *   This one generates code for accessor and modifier functions of
  *   valuetype state members (in the inline file).
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "valuetype.h"
 
 be_visitor_valuetype_field_ci::be_visitor_valuetype_field_ci (
     be_visitor_context *ctx
   )
-  : be_visitor_decl (ctx),
-    in_obv_space_ (false)
+  : be_visitor_decl (ctx)
 {
   setenclosings ("");
 }
 
-be_visitor_valuetype_field_ci::~be_visitor_valuetype_field_ci ()
-{
-}
+be_visitor_valuetype_field_ci::~be_visitor_valuetype_field_ci () = default;
 
 int
 be_visitor_valuetype_field_ci::visit_field (be_field *node)
@@ -54,15 +48,13 @@ be_visitor_valuetype_field_ci::visit_field (be_field *node)
   return 0;
 }
 
-// Visit operations on all possible data types that a field can be.
-
 int
 be_visitor_valuetype_field_ci::visit_array (be_array *node)
 {
   be_decl *ub = this->ctx_->node ();
   be_valuetype *bu =
     dynamic_cast<be_valuetype*> (this->ctx_->scope ()->decl ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -109,7 +101,7 @@ be_visitor_valuetype_field_ci::visit_structure (be_structure *node)
   be_decl *ub = this->ctx_->node ();
   be_valuetype *bu =
     dynamic_cast<be_valuetype*> (this->ctx_->scope ()->decl ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -156,7 +148,7 @@ be_visitor_valuetype_field_ci::visit_union (be_union *node)
   be_decl *ub = this->ctx_->node ();
   be_valuetype *bu =
     dynamic_cast<be_valuetype*> (this->ctx_->scope ()->decl ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -198,13 +190,13 @@ be_visitor_valuetype_field_ci::visit_union (be_union *node)
 }
 
 void
-be_visitor_valuetype_field_ci::setenclosings (const char *pre)
+be_visitor_valuetype_field_ci::setenclosings (std::string const& pre)
 {
   this->pre_op_ = pre;
 }
 
-const char*
-be_visitor_valuetype_field_ci::pre_op ()
+std::string const&
+be_visitor_valuetype_field_ci::pre_op () const
 {
   return this->pre_op_;
 }

@@ -1,13 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   LB_server.h
- *
+ *  @file LB_server.h
  *  @author Jaiganesh Balasubramanian <jai@doc.ece.uci.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 
 #include "orbsvcs/CosLoadBalancingC.h"
@@ -33,8 +28,11 @@ class Basic;
 class LB_server
 {
 public:
-  /// Constructor
   LB_server (int argc, ACE_TCHAR **argv);
+  LB_server (LB_server const &) = delete;
+  LB_server (LB_server &&) = delete;
+  LB_server &operator= (LB_server const &) = delete;
+  LB_server &operator= (LB_server &&) = delete;
 
   /// destroys LoadManager, ORB and POA.
   int destroy ();
@@ -83,5 +81,5 @@ private:
   int argc_;
   ACE_TCHAR **argv_;
   PortableServer::POA_var root_poa_;
-  const ACE_TCHAR *ior_output_file_;
+  ACE_TCHAR const *ior_output_file_;
 };

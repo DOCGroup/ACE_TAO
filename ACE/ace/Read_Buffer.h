@@ -1,13 +1,8 @@
-// -*- C++ -*-
-
-//==========================================================================
 /**
- *  @file    Read_Buffer.h
- *
+ *  @file Read_Buffer.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Seth Widoff
  */
-//==========================================================================
 
 #ifndef ACE_READ_BUFFER_H
 #define ACE_READ_BUFFER_H
@@ -44,6 +39,11 @@ class ACE_Allocator;
 class ACE_Export ACE_Read_Buffer
 {
 public:
+  ACE_Read_Buffer () = delete;
+  void operator= (ACE_Read_Buffer const &) = delete;
+  ACE_Read_Buffer (ACE_Read_Buffer const &) = delete;
+  void operator= (ACE_Read_Buffer &&) = delete;
+  ACE_Read_Buffer (ACE_Read_Buffer &&) = delete;
   /// Read from a FILE *.
   ACE_Read_Buffer (FILE *fp,
                    bool close_on_delete = false,
@@ -53,7 +53,6 @@ public:
   ACE_Read_Buffer (ACE_HANDLE handle,
                    bool close_on_delete = false,
                    ACE_Allocator * = nullptr);
-
   /// Closes the FILE *.
   ~ACE_Read_Buffer ();
 
@@ -65,7 +64,7 @@ public:
    * @a replace value.  The last of the byte of data is a 0, so that
    * @c strlen can be used on it.  The caller is responsible for
    * freeing the pointer returned from this method using the
-   * ACE_Allocator::free().
+   * ACE_Allocator::free(). Returns null if no stream is available.
    */
   char *read (int terminator = EOF,
               int search = '\n',
@@ -85,26 +84,19 @@ public:
   void dump () const;
 
 private:
-  void operator= (const ACE_Read_Buffer &) = delete;
-  ACE_Read_Buffer (const ACE_Read_Buffer &) = delete;
-  void operator= (ACE_Read_Buffer &&) = delete;
-  ACE_Read_Buffer (ACE_Read_Buffer &&) = delete;
-
-private:
   /// Recursive helper method that does the work...
   char *rec_read (int term, int search, int replace);
 
   /// The total number of characters in the buffer.
-  size_t size_;
+  size_t size_ {};
 
   /// The total number of characters replaced.
-  size_t occurrences_;
+  size_t occurrences_ {};
 
   /// The stream we are reading from.
   FILE *stream_;
 
-  /// Keeps track of whether we should close the FILE in the
-  /// destructor.
+  /// Whether the stream is closed when this reader is destroyed.
   bool const close_on_delete_;
 
   /// Pointer to the allocator.

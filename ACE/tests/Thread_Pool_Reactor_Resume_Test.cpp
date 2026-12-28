@@ -1,18 +1,16 @@
-
-//=============================================================================
 /**
- *  @file    Thread_Pool_Reactor_Resume_Test.cpp
+ *  @file Thread_Pool_Reactor_Resume_Test.cpp
  *
- *    This program is an additional torture test of thread pool
+ *    @brief This program is an additional torture test of thread pool
  *    reactors.  This test  is based on Thread_Pool_Reactor_Test.cpp
  *    in $ACE_ROOT/tests. This test differs from the other one
  *    slightly. The TP reactor is instantiated with the
- *    with a value of 1 for the <resume_flag> argument. The server
+ *    with a value of 1 for the @a resume_flag argument. The server
  *    threads during the  handle_input call resumes the handle that
  *    would have been suspended by the reactor.
  *
  *    Usage: Thread_Pool_Reactor_Test [-r <hostname:port#>]
- *              [-s <server thr#>] [-c <client thr#>] [-d <delay>]
+ *              [-s <server thr#>] [-c <client thr#>] [-d @a delay]
  *              [-i <client conn attempt#>] [-n <client request# per conn>]
  *
  *    Default value:
@@ -21,12 +19,10 @@
  *        <client thr#>:          ACE_MAX_ITERATIONS
  *        <client conn attempt#>: ACE_MAX_ITERATIONS
  *        <client req# per conn>: ACE_MAX_THREADS
- *        <delay>:                50 usec
+ *        @a delay:                50 usec
  *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/OS_NS_string.h"
@@ -37,6 +33,7 @@
 #include "ace/Acceptor.h"
 #include "ace/Thread_Manager.h"
 #include "ace/TP_Reactor.h"
+#include <memory>
 
 
 #if defined (ACE_HAS_THREADS) && !defined ACE_LACKS_ACCEPT
@@ -47,11 +44,10 @@ using ACCEPTOR = ACE_Strategy_Acceptor<Request_Handler, ACE_SOCK_Acceptor>;
 // Accepting end point.  This is actually "localhost:10010", but some
 // platform couldn't resolve the name so we use the IP address
 // directly here.
-static const ACE_TCHAR *rendezvous = ACE_TEXT ("127.0.0.1:10010");
+static ACE_TCHAR const *rendezvous = ACE_TEXT ("127.0.0.1:10010");
 
 // Total number of server threads.
 static size_t svr_thrno = ACE_MAX_THREADS;
-
 
 // Default network parameters (MAX_BINDS and system buffers) are too small
 // for full test on some platforms; add platforms that can't handle too many
@@ -133,12 +129,13 @@ int
 Request_Handler::open (void *arg)
 {
   // Open base class.
-  int result =
-    ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_MT_SYNCH>::open (arg);
+  int const result = ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_MT_SYNCH>::open (arg);
 
   // Return on error.
   if (result == -1)
+  {
     return -1;
+  }
 
   // Else we have successfully registered with the Reactor.  Give our
   // ownership to the Reactor.
@@ -148,9 +145,7 @@ Request_Handler::open (void *arg)
   return result;
 }
 
-Request_Handler::~Request_Handler ()
-{
-}
+Request_Handler::~Request_Handler () = default;
 
 int
 Request_Handler::resume_handler ()
@@ -177,11 +172,13 @@ Request_Handler::handle_input (ACE_HANDLE fd)
       // read the data from the socket we can just resume the handler
       // at this point
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) svr input; fd: 0x%x; input: %s\n",
+                  "(%t) svr input; fd: %H; input: %s\n",
                   fd,
                   buffer));
       if (ACE_OS::strcmp (buffer, ACE_TEXT ("shutdown")) == 0)
-          ACE_Reactor::instance()->end_reactor_event_loop ();
+      {
+        ACE_Reactor::instance()->end_reactor_event_loop ();
+      }
 
       this->reactor ()->resume_handler (fd);
       return 0;
@@ -192,8 +189,8 @@ Request_Handler::handle_input (ACE_HANDLE fd)
                   "(%t) Errno is %d and result is %d\n",
                   ACE_ERRNO_GET, result));
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) Request_Handler: 0x%x peer closed (0x%x)\n",
-                  this, fd));
+                  "(%t) Request_Handler: %@ peer closed (%H)\n",
+                  static_cast<void *> (this), fd));
     }
   return -1;
 }
@@ -202,15 +199,17 @@ int
 Request_Handler::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%t) svr close; fd: 0x%x, rcvd %d msgs\n",
+              "(%t) svr close; fd: %H, rcvd %B msgs\n",
               fd,
               this->nr_msgs_rcvd_));
   if (this->nr_msgs_rcvd_ != cli_req_no)
-    ACE_ERROR((LM_ERROR,
-               ACE_TEXT ("(%t) Handler 0x%x: Expected %d messages; got %d\n"),
-               this,
-               cli_req_no,
-               this->nr_msgs_rcvd_));
+    {
+      ACE_ERROR((LM_ERROR,
+                 ACE_TEXT ("(%t) Handler %@: Expected %B messages; got %B\n"),
+                 static_cast<void *> (this),
+                 cli_req_no,
+                 this->nr_msgs_rcvd_));
+    }
 
   return 0;
 }
@@ -228,14 +227,15 @@ static ACE_THR_FUNC_RETURN
 svr_worker (void *)
 {
   // Server thread function.
-  int result =
-    ACE_Reactor::instance ()->run_reactor_event_loop (&reactor_event_hook);
+  int const result = ACE_Reactor::instance ()->run_reactor_event_loop (std::addressof (reactor_event_hook));
 
   if (result == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%t) %p\n"),
-                       ACE_TEXT ("Error handling events")),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%t) %p\n"),
+                         ACE_TEXT ("Error handling events")),
+                        0);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "(%t) I am done handling events. Bye, bye\n"));
@@ -253,7 +253,7 @@ cli_worker (void *arg)
   ACE_Time_Value delay (0, req_delay);
   size_t len = * reinterpret_cast<ACE_TCHAR *> (arg);
 
-  for (size_t i = 0 ; i < cli_conn_no; i++)
+  for (size_t i = 0 ; i < cli_conn_no; ++i)
     {
       if (connect.connect (stream, addr) < 0)
         {
@@ -263,12 +263,12 @@ cli_worker (void *arg)
           continue;
         }
 
-      for (size_t j = 0; j < cli_req_no; j++)
+      for (size_t j = 0; j < cli_req_no; ++j)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "(%t) conn_worker handle = %x, req = %d\n",
+                      "(%t) conn_worker handle = %H, req = %d\n",
                       stream.get_handle (),
-                      j+1));
+                      j + 1));
           if (stream.send_n (arg,
                              (len + 1) * sizeof (ACE_TCHAR)) == -1)
             {
@@ -290,7 +290,7 @@ static ACE_THR_FUNC_RETURN
 worker (void *)
 {
   ACE_OS::sleep (3);
-  const ACE_TCHAR *msg = ACE_TEXT ("Message from Connection worker");
+  ACE_TCHAR const *msg = ACE_TEXT ("Message from Connection worker");
   ACE_TCHAR buf [BUFSIZ];
   buf[0] = static_cast<ACE_TCHAR> ((ACE_OS::strlen (msg) + 1));
   ACE_OS::strcpy (&buf[1], msg);
@@ -300,9 +300,7 @@ worker (void *)
   ACE_DEBUG((LM_DEBUG,
              "(%t) Spawning %d client threads...\n",
              cli_thrno));
-  int grp = ACE_Thread_Manager::instance ()->spawn_n (cli_thrno,
-                                                      &cli_worker,
-                                                      buf);
+  int const grp = ACE_Thread_Manager::instance ()->spawn_n (cli_thrno, &cli_worker, buf);
   ACE_TEST_ASSERT (grp != -1);
 
   ACE_Thread_Manager::instance ()->wait_grp (grp);
@@ -313,20 +311,24 @@ worker (void *)
   ACE_SOCK_Connector connect;
 
   if (connect.connect (stream, addr) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%t) %p Error while connecting\n"),
-                ACE_TEXT ("connect")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%t) %p Error while connecting\n"),
+                  ACE_TEXT ("connect")));
+    }
 
-  const ACE_TCHAR *sbuf = ACE_TEXT ("\011shutdown");
+  ACE_TCHAR const *sbuf = ACE_TEXT ("\011shutdown");
 
   ACE_DEBUG ((LM_DEBUG,
-              "shutdown stream handle = %x\n",
+              "shutdown stream handle = %H\n",
               stream.get_handle ()));
 
   if (stream.send_n (sbuf, (ACE_OS::strlen (sbuf) + 1) * sizeof (ACE_TCHAR)) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%t) %p\n"),
-                ACE_TEXT ("send_n")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%t) %p\n"),
+                  ACE_TEXT ("send_n")));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "Sent message of length  = %d\n",
@@ -345,18 +347,19 @@ run_main (int argc, ACE_TCHAR *argv[])
   // Changed the default
   ACE_TP_Reactor sr;
 
-
-  ACE_Reactor new_reactor (&sr);
-  ACE_Reactor::instance (&new_reactor);
+  ACE_Reactor new_reactor (std::addressof (sr));
+  ACE_Reactor::instance (std::addressof (new_reactor));
 
   ACCEPTOR acceptor;
   ACE_INET_Addr accept_addr (rendezvous);
 
   if (acceptor.open (accept_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("open")),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("open")),
+                        1);
+    }
 
   ACE_DEBUG((LM_DEBUG,
              ACE_TEXT ("(%t) Spawning %d server threads...\n"),

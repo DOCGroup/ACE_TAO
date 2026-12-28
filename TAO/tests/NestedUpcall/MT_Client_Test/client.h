@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    client.h
- *
- *  Test for multithreaded client using one global ORB (and Reactor)
- *
+ *  @file client.h
+ *  @brief Test for multithreaded client using one global ORB (and Reactor)
  *  @author Michael Kircher
  */
-//=============================================================================
 
 #ifndef MT_CLIENT_H
 #define MT_CLIENT_H
@@ -34,9 +29,12 @@
 class MT_Client
 {
 public:
-  /// = Constructor and destructor.
   MT_Client ();
   ~MT_Client ();
+  MT_Client (MT_Client const &) = delete;
+  MT_Client (MT_Client &&) = delete;
+  MT_Client &operator= (MT_Client const &) = delete;
+  MT_Client &operator= (MT_Client &&) = delete;
 
   /// Execute client example code.
   int run ();
@@ -54,7 +52,7 @@ private:
   int parse_args ();
 
   /// # of arguments on the command line.
-  int argc_;
+  int argc_ {};
 
   /// arguments from command line.
   ACE_TCHAR **argv_;
@@ -72,7 +70,7 @@ private:
   MT_Object_var mT_Object_var_;
 
   /// This is used to choose the server...
-  int client_number_;
+  int client_number_ {};
 
   /// number of loops
   unsigned long iterations_;
@@ -89,16 +87,21 @@ class MT_Client_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
   MT_Client_Task (int argc, ACE_TCHAR **argv, int client_number);
+  MT_Client_Task (MT_Client_Task const &) = delete;
+  MT_Client_Task (MT_Client_Task &&) = delete;
+  MT_Client_Task &operator= (MT_Client_Task const &) = delete;
+  MT_Client_Task &operator= (MT_Client_Task &&) = delete;
 
-  virtual int svc ();
+  int svc () override;
 
 private:
   MT_Client mT_Client_;
-  int argc_;
+  int argc_ {};
+  /// The main thread keeps argv alive until the task manager joins this task.
   ACE_TCHAR **argv_;
 
   /// To determine if we use the first or the second server.
-  int client_number_;
+  int client_number_ {};
 };
 
 #endif /* MT_CLIENT_H */

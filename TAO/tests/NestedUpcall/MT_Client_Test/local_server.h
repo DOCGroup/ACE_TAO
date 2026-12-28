@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    local_server.h
+ *  @file local_server.h
  *
- *   This class implements a simple server for the
+ *   @brief This class implements a simple server for the
  *   Nested Upcalls - MT Client test
  *
  *  @author Michael Kircher
  */
-//=============================================================================
 
 #ifndef MT_CLIENT_TEST_MT_SERVER_H
 #define MT_CLIENT_TEST_MT_SERVER_H
@@ -37,16 +34,11 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 class MT_Server
 {
 public:
-  /// Default constructor
   MT_Server ();
-
-  /// Destructor
   ~MT_Server ();
 
   /// Initialize the MT_Server state - parsing arguments and ...
-  int init (int argc,
-            ACE_TCHAR **argv,
-            TAO_ORB_Manager* orb_manager_ptr);
+  int init (int argc, ACE_TCHAR **argv, TAO_ORB_Manager *orb_manager_ptr);
 
   /// Run the orb
   int run ();
@@ -68,7 +60,7 @@ private:
   FILE* ior_output_file_;
 
   /// The ORB manager
-  TAO_ORB_Manager* orb_manager_ptr_;
+  TAO_ORB_Manager *orb_manager_ptr_ {};
 
   /// Implementation object
   MT_Object_i mT_Object_i_;
@@ -77,7 +69,7 @@ private:
   MT_Object_var mT_Object_var_;
 
   /// Number of commandline arguments.
-  int argc_;
+  int argc_ {};
 
   /// commandline arguments.
   ACE_TCHAR **argv_;
@@ -88,7 +80,6 @@ private:
   /// IOR of our servant.
   CORBA::String_var str_;
 };
-
 
 /**
  * @class MT_Server_Task
@@ -104,15 +95,18 @@ public:
                   int argc,
                   ACE_TCHAR **argv,
                   TAO_ORB_Manager* orb_manager_ptr);
+  MT_Server_Task (MT_Server_Task const &) = delete;
+  MT_Server_Task (MT_Server_Task &&) = delete;
+  MT_Server_Task &operator= (MT_Server_Task const &) = delete;
+  MT_Server_Task &operator= (MT_Server_Task &&) = delete;
 
-  virtual int svc ();
+  int svc () override;
 
 private:
   MT_Server mT_Server_;
-  int argc_;
+  int argc_ {};
   ACE_TCHAR **argv_;
-  TAO_ORB_Manager* orb_manager_ptr_;
+  TAO_ORB_Manager *orb_manager_ptr_ {};
 };
-
 
 #endif /* MT_CLIENT_TEST_MT_SERVER_H */

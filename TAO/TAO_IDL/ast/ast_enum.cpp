@@ -70,6 +70,8 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 #include "utl_err.h"
 #include "utl_indenter.h"
 
+#include <memory>
+
 AST_Decl::NodeType const
 AST_Enum::NT = AST_Decl::NT_enum;
 
@@ -84,16 +86,12 @@ AST_Enum::AST_Enum (UTL_ScopedName *n,
               n),
     AST_ConcreteType (AST_Decl::NT_enum,
                       n),
-    UTL_Scope (AST_Decl::NT_enum),
-    pd_enum_counter (0),
-    member_count_ (-1)
+    UTL_Scope (AST_Decl::NT_enum)
 {
   this->size_type (AST_Type::FIXED);
 }
 
-AST_Enum::~AST_Enum ()
-{
-}
+AST_Enum::~AST_Enum () = default;
 
 // Return the member count.
 int
@@ -111,13 +109,10 @@ AST_Enum::member_count ()
 UTL_ScopedName *
 AST_Enum::value_to_name (const unsigned long v)
 {
-  AST_EnumVal *item = nullptr;
-  AST_Decl *d = nullptr;
-
   for (UTL_ScopeActiveIterator i (this, IK_decls); !i.is_done (); i.next ())
     {
-      d = i.item  ();
-      item = dynamic_cast<AST_EnumVal*> (d);
+      AST_Decl * const d = i.item ();
+      AST_EnumVal * const item = dynamic_cast<AST_EnumVal*> (d);
 
       if (item->constant_value ()->ev ()->u.ulval == v)
         {
@@ -132,15 +127,12 @@ AST_Enum::value_to_name (const unsigned long v)
 AST_EnumVal *
 AST_Enum::lookup_by_value (const AST_Expression *v)
 {
-  AST_EnumVal *item = nullptr;
-  AST_Decl *d = nullptr;
-
   for (UTL_ScopeActiveIterator i (this, IK_decls);
        !i.is_done ();
        i.next ())
     {
-      d = i.item ();
-      item = dynamic_cast<AST_EnumVal*> (d);
+      AST_Decl * const d = i.item ();
+      AST_EnumVal * const item = dynamic_cast<AST_EnumVal*> (d);
       AST_Expression *cv = item->constant_value ();
 
       if (cv == v)
@@ -151,7 +143,7 @@ AST_Enum::lookup_by_value (const AST_Expression *v)
       // Enum union label expressions don't get evaluated upon
       // creation, to evaluate them later, we have only the
       // string name to look up the enum value with.
-      UTL_ScopedName *v_n = const_cast<AST_Expression *> (v)->n ();
+      UTL_ScopedName *v_n = v->n ();
 
       if (v_n != nullptr)
         {
@@ -173,7 +165,7 @@ AST_Enum::lookup_by_value (const AST_Expression *v)
 unsigned long
 AST_Enum::next_enum_val ()
 {
-  unsigned long i = pd_enum_counter++;
+  unsigned long const i = pd_enum_counter++;
 
   return i;
 }
@@ -186,7 +178,7 @@ static UTL_ScopedName *
 munge_name_for_enumval (UTL_ScopedName *n,
                         Identifier *last_component)
 {
-  long len = n->length ();
+  size_t len = n->length ();
   UTL_ScopedName *hold = n;
 
   // Last three components are:
@@ -198,11 +190,11 @@ munge_name_for_enumval (UTL_ScopedName *n,
   // list is at the name for the scope in which the enum is defined.
   while (len > 3)
     {
-      len--;
-      n = (UTL_ScopedName *) n->tail ();
+      --len;
+      n = static_cast<UTL_ScopedName *> (n->tail ());
     }
 
-  UTL_IdList *id = nullptr;
+  UTL_IdList *id {};
   ACE_NEW_RETURN (id,
                   UTL_IdList (last_component->copy (),
                               nullptr),
@@ -237,25 +229,28 @@ AST_Enum::compute_member_count ()
 AST_EnumVal *
 AST_Enum::fe_add_enum_val (AST_EnumVal *t)
 {
-  AST_Decl *d = nullptr;
-  AST_EnumVal *t1 = nullptr;
+  AST_Decl *d {};
+  AST_EnumVal *t1 {};
 
-  AST_Expression::AST_ExprValue *ev =
-    t->constant_value ()->coerce (AST_Expression::EV_ulong);
+  std::unique_ptr<AST_Expression::AST_ExprValue> ev (
+    t->constant_value ()->coerce (AST_Expression::EV_ulong));
 
   t1 = idl_global->gen ()->create_enum_val (ev->u.ulval,
                                             t->name ());
 
-  delete ev;
-  ev = nullptr;
+  if (t1 == nullptr)
+    {
+      // Prevent dereferencing null pointer in nested calls.
+      return nullptr;
+    }
 
   UTL_ScopedName *sn =
-    munge_name_for_enumval ((UTL_IdList *) t->name ()->copy (),
+    munge_name_for_enumval (static_cast<UTL_IdList *> (t->name ()->copy ()),
                             t->local_name ());
 
   t->set_name (sn);
 
-  sn = munge_name_for_enumval ((UTL_IdList *) t1->name ()->copy (),
+  sn = munge_name_for_enumval (static_cast<UTL_IdList *> (t1->name ()->copy ()),
                                 t1->local_name ());
 
   t1->set_name (sn);
@@ -297,12 +292,6 @@ AST_Enum::fe_add_enum_val (AST_EnumVal *t)
                            false,
                            t->local_name ());
 
-  if (t1 == nullptr)
-    {
-      // Prevent dereferencing null pointer in nested calls.
-      return nullptr;
-    }
-
   // Add it to enclosing scope.
   idl_global->scopes ().next_to_top ()->fe_add_enum_val (t1);
 
@@ -315,7 +304,7 @@ AST_Enum::fe_add_enum_val (AST_EnumVal *t)
 void
 AST_Enum::dump (ACE_OSTREAM_TYPE &o)
 {
-  AST_Decl *d = nullptr;
+  AST_Decl *d {};
 
   if (this->is_local ())
     {

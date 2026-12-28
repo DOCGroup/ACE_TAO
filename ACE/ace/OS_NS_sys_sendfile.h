@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    OS_NS_sys_sendfile.h
- *
+ *  @file OS_NS_sys_sendfile.h
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_OS_NS_SYS_SENDFILE_H
 #define ACE_OS_NS_SYS_SENDFILE_H
@@ -27,7 +22,6 @@
 #endif
 #define ACE_EXPORT_MACRO ACE_Export
 
-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace ACE_OS
@@ -46,7 +40,6 @@ namespace ACE_OS
                               off_t * offset,
                               size_t count);
 #endif  /* ACE_HAS_SENDFILE==0 */
-
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

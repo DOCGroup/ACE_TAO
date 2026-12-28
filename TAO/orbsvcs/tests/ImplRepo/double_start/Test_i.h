@@ -1,5 +1,3 @@
-/* -*- C++ -*-  */
-
 #ifndef TEST_I_H_
 #define TEST_I_H_
 
@@ -12,15 +10,12 @@
 class  Test_i : public virtual POA_Test
 {
 public:
-  //Constructor
   Test_i (CORBA::ORB_ptr orb);
+  ~Test_i () override;
 
-  //Destructor
-  virtual ~Test_i ();
+  void arm () override;
 
-  virtual void arm ();
-
-  virtual void trigger ();
+  void trigger () override;
 
   int exit_code () const;
 

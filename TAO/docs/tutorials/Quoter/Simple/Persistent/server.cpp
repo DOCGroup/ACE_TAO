@@ -1,17 +1,14 @@
-
-//=============================================================================
 /**
- *  @file     server.cpp
+ *  @file server.cpp
  *
- *   In this example, a new POA (childPOA) is created and its
+ *   @brief In this example, a new POA (childPOA) is created and its
  *   policy is set so that it object references are persistent.
  *
  *  @author  Priyanka Gontla <pgontla@ece.uci.edu>
  */
-//=============================================================================
-
 
 #include "Stock_Factory_i.h"
+#include <memory>
 #include "ace/streams.h"
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -70,7 +67,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Activate the Stock_Factory object.
     child_poa->activate_object_with_id (oid.in (),
-                                        &stock_factory_i);
+                                        std::addressof (stock_factory_i));
 
     // Get the object reference.
     CORBA::Object_var stock_factory =
@@ -81,13 +78,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Print them out !
     cout << ior.in () << endl;
 
-    orb-> run ();
+    orb->run ();
 
     // Destroy POA, waiting until the destruction terminates.
     root_poa->destroy (true, true);
     orb->destroy ();
   }
-  catch (const CORBA::Exception &) {
+  catch (CORBA::Exception const &) {
     cerr << "CORBA exception raised !" << endl;
   }
   return 0;

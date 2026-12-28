@@ -1,13 +1,8 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   HTIOP_Transport.h
- *
+ *  @file HTIOP_Transport.h
  *  @author Originally by Fred Kuhns <fredk@cs.wustl.edu>
  *  @author Modified by Balachandran Natarajan <bala@cs.wustl.edu>
  */
-// ===================================================================
 
 #ifndef TAO_HTIOP_TRANSPORT_H
 #define TAO_HTIOP_TRANSPORT_H
@@ -43,8 +38,7 @@ namespace TAO
     class Connection_Handler;
 
     // Service Handler for this transport
-    typedef ACE_Svc_Handler<ACE::HTBP::Stream, ACE_NULL_SYNCH>
-    SVC_HANDLER;
+    using SVC_HANDLER = ACE_Svc_Handler<ACE::HTBP::Stream, ACE_NULL_SYNCH>;
 
     /**
      * @class Transport
@@ -59,12 +53,13 @@ namespace TAO
     class HTIOP_Export Transport : public TAO_Transport
     {
     public:
-      /// Constructor.
       Transport (Connection_Handler *handler,
                  TAO_ORB_Core *orb_core);
-
-      /// Default destructor.
-      ~Transport ();
+      ~Transport () override;
+      Transport (Transport const&) = delete;
+      Transport (Transport&&) = delete;
+      Transport& operator= (Transport const&) = delete;
+      Transport& operator= (Transport&&) = delete;
 
     protected:
       /** @name Overridden Template Methods
@@ -72,50 +67,49 @@ namespace TAO
        * Please check the documentation in "tao/Transport.h" for more
        * details.
        */
-      //@{
-      virtual ACE_Event_Handler * event_handler_i ();
+      /// @{
+      ACE_Event_Handler * event_handler_i () override;
       virtual TAO_Connection_Handler * invalidate_event_handler_i ();
 
-      virtual ssize_t send (iovec *iov, int iovcnt,
+      ssize_t send (iovec *iov, int iovcnt,
                             size_t &bytes_transferred,
-                            const ACE_Time_Value *timeout = 0);
+                            ACE_Time_Value const *timeout = nullptr) override;
 
-      virtual ssize_t recv (char *buf,
+      ssize_t recv (char *buf,
                             size_t len,
-                            const ACE_Time_Value *s = 0);
+                            ACE_Time_Value const *s = nullptr) override;
 
-      virtual int register_handler ();
-
+      int register_handler () override;
 
     public:
       /// @@TODO: These methods IMHO should have more meaningful
       /// names. The names seem to indicate nothing.
-      virtual int send_request (TAO_Stub *stub,
+      int send_request (TAO_Stub *stub,
                                 TAO_ORB_Core *orb_core,
                                 TAO_OutputCDR &stream,
                                 TAO_Message_Semantics message_semantics,
-                                ACE_Time_Value *max_wait_time);
+                                ACE_Time_Value *max_wait_time) override;
 
-      virtual int send_message (TAO_OutputCDR &stream,
-                                TAO_Stub *stub = 0,
-                                TAO_ServerRequest *request = 0,
+      int send_message (TAO_OutputCDR &stream,
+                                TAO_Stub *stub = nullptr,
+                                TAO_ServerRequest *request = nullptr,
                                 TAO_Message_Semantics message_semantics =
                                   TAO_Message_Semantics (),
-                                ACE_Time_Value *max_time_wait = 0);
+                                ACE_Time_Value *max_time_wait = nullptr) override;
 
-      virtual int tear_listen_point_list (TAO_InputCDR &cdr);
+      int tear_listen_point_list (TAO_InputCDR &cdr) override;
 
-      virtual TAO_Connection_Handler * connection_handler_i ();
+      TAO_Connection_Handler * connection_handler_i () override;
 
-      //@}
+      /// @}
 
     private:
       /// Set the Bidirectional context info in the service context list
-      void set_bidir_context_info (TAO_Operation_Details &opdetails);
+      void set_bidir_context_info (TAO_Operation_Details &opdetails) override;
 
-      /// Add the listen points in <acceptor> to the <listen_point_list>
+      /// Add the listen points in @a acceptor to the @a listen_point_list
       /// if this connection is in the same interface as that of the
-      /// endpoints in the <acceptor>
+      /// endpoints in @a acceptor
       int get_listen_point (::HTIOP::ListenPointList &listen_point_list,
                             TAO_Acceptor *acceptor);
 

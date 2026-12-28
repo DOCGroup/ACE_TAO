@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/PortableGroup/PG_Object_Group.h"
 #include "orbsvcs/PortableGroup/PG_conf.h"
 
@@ -20,9 +21,9 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO::PG_Object_Group::MemberInfo::MemberInfo (
     CORBA::Object_ptr member,
-    const PortableGroup::Location & location)
+    PortableGroup::Location const & location)
   : member_ (CORBA::Object::_duplicate (member))
-  , factory_(PortableGroup::GenericFactory::_nil ())
+  , factory_ (PortableGroup::GenericFactory::_nil ())
   , location_ (location)
   , is_primary_ (0)
 {
@@ -30,7 +31,7 @@ TAO::PG_Object_Group::MemberInfo::MemberInfo (
 
 TAO::PG_Object_Group::MemberInfo::MemberInfo (
     CORBA::Object_ptr member,
-    const PortableGroup::Location & location,
+    PortableGroup::Location const & location,
     PortableGroup::GenericFactory_ptr factory,
     PortableGroup::GenericFactory::FactoryCreationId factory_id)
   : member_ (CORBA::Object::_duplicate (member))
@@ -43,22 +44,21 @@ TAO::PG_Object_Group::MemberInfo::MemberInfo (
 
 TAO::PG_Object_Group::MemberInfo::~MemberInfo ()
 {
-  if( ! CORBA::is_nil (this->factory_.in()))
+  if (!CORBA::is_nil (this->factory_.in ()))
     {
       this->factory_->delete_object (this->factory_id_);
     }
 }
-
 
 TAO::PG_Object_Group::PG_Object_Group (
   CORBA::ORB_ptr orb,
   PortableGroup::FactoryRegistry_ptr factory_registry,
   TAO::PG_Object_Group_Manipulator & manipulator,
   CORBA::Object_ptr empty_group,
-  const PortableGroup::TagGroupTaggedComponent & tagged_component,
-  const char * type_id,
-  const PortableGroup::Criteria & the_criteria,
-  const TAO::PG_Property_Set_var & type_properties)
+  PortableGroup::TagGroupTaggedComponent const & tagged_component,
+  char const * type_id,
+  PortableGroup::Criteria const & the_criteria,
+  TAO::PG_Property_Set_var const & type_properties)
   : internals_()
   , orb_ (CORBA::ORB::_duplicate (orb))
   , factory_registry_ (PortableGroup::FactoryRegistry::_duplicate (factory_registry))
@@ -106,9 +106,11 @@ TAO::PG_Object_Group::PG_Object_Group (
 TAO::PG_Object_Group::~PG_Object_Group ()
 {
   if (TAO_debug_level > 3)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("%T %n (%P|%t) - Destroying object group: %s"),
-                this->group_name_));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("%T %n (%P|%t) - Destroying object group: %s"),
+                  this->group_name_));
+    }
 
   CORBA::string_free (this->group_name_);
   CORBA::string_free (this->type_id_._retn());
@@ -119,16 +121,16 @@ TAO::PG_Object_Group::~PG_Object_Group ()
 /////////////////////
 // q&d debug function
 static void
-dump_ior (const char * base,
-          const char * ext,
+dump_ior (char const *base,
+          char const *ext,
           unsigned long version,
-          const char * iogr)
+          char const *iogr)
 {
   char filename[1000];
   ACE_OS::sprintf(filename, "%s_%lu.%s", base, version, ext );
 
   FILE * iorfile = ACE_OS::fopen(filename, "w");
-  ACE_OS::fwrite (iogr, 1, ACE_OS::strlen(iogr), iorfile);
+  ACE_OS::fwrite (iogr, 1, std::strlen (iogr), iorfile);
   ACE_OS::fclose (iorfile);
 }
 #endif  // may want this again someday
@@ -154,7 +156,7 @@ TAO::PG_Object_Group::get_group_specific_factories (
   result = this->group_specific_factories_;
 }
 
-const PortableGroup::Location &
+PortableGroup::Location const &
 TAO::PG_Object_Group::get_primary_location ()
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
@@ -163,7 +165,6 @@ TAO::PG_Object_Group::get_primary_location ()
                     this->primary_location_);
   return this->primary_location_;
 }
-
 
 PortableGroup::ObjectGroup_ptr
 TAO::PG_Object_Group::add_member_to_iogr (CORBA::Object_ptr member)
@@ -207,7 +208,7 @@ TAO::PG_Object_Group::add_member_to_iogr (CORBA::Object_ptr member)
 }
 
 void
-TAO::PG_Object_Group::add_member (const PortableGroup::Location & the_location,
+TAO::PG_Object_Group::add_member (PortableGroup::Location const & the_location,
                                   CORBA::Object_ptr member)
 
 {
@@ -234,13 +235,12 @@ TAO::PG_Object_Group::add_member (const PortableGroup::Location & the_location,
 
   // Verify that the member is not using V1.0 profiles
   // since IIOP V1.0 does not support tagged components
-  const TAO_MProfile &member_profiles =
+  TAO_MProfile const & member_profiles =
     member->_stubobj ()->base_profiles ();
-  CORBA::ULong member_profile_count =
-    member_profiles.profile_count ();
+  CORBA::ULong const member_profile_count = member_profiles.profile_count ();
   if (member_profile_count > 0)
     {
-      const TAO_GIOP_Message_Version & version =
+      TAO_GIOP_Message_Version const & version =
         member_profiles.get_profile (0)->version ();
       if (version.major_version () == 1 &&
           version.minor_version () == 0)
@@ -266,11 +266,11 @@ TAO::PG_Object_Group::add_member (const PortableGroup::Location & the_location,
     new_reference =
       this->add_member_to_iogr (member);
   }
-  catch (const TAO_IOP::Duplicate&)
+  catch (TAO_IOP::Duplicate const &)
     {
       throw PortableGroup::MemberAlreadyPresent ();
     }
-  catch (const TAO_IOP::Invalid_IOR&)
+  catch (TAO_IOP::Invalid_IOR const &)
     {
       throw PortableGroup::ObjectNotAdded ();
     }
@@ -280,13 +280,15 @@ TAO::PG_Object_Group::add_member (const PortableGroup::Location & the_location,
     }
 
   if (CORBA::is_nil (new_reference.in ()))
+  {
     throw PortableGroup::ObjectNotAdded ();
+  }
 
   // Convert new member back to a (non group) ior.
   CORBA::Object_var member_ior =
     this->orb_->string_to_object (member_ior_string.in ());
 
-  MemberInfo * info = 0;
+  MemberInfo * info {};
   ACE_NEW_THROW_EX (info,
                     MemberInfo (member_ior.in (),
                                 the_location),
@@ -332,26 +334,26 @@ TAO::PG_Object_Group::add_member (const PortableGroup::Location & the_location,
 int
 TAO::PG_Object_Group::set_primary_member (
     TAO_IOP::TAO_IOR_Property * prop,
-    const PortableGroup::Location & the_location)
+    PortableGroup::Location const & the_location)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                     guard,
                     this->internals_,
                     0);
   int result = 1;
-  MemberInfo * info = 0;
+  MemberInfo * info {};
   if (this->members_.find (the_location, info) == 0)
     {
-      int cleared = 0;
+      int cleared {};
       this->primary_location_ = the_location;
       for (MemberMap_Iterator it = this->members_.begin ();
            !cleared && it != this->members_.end ();
            ++it)
         {
           cleared = (*it).int_id_->is_primary_;
-          (*it).int_id_->is_primary_ = 0;
+          (*it).int_id_->is_primary_ = false;
         }
-      info->is_primary_ = 1;
+      info->is_primary_ = true;
 
       int set_ok =
         this->manipulator_.set_primary (prop,
@@ -402,13 +404,12 @@ TAO::PG_Object_Group::set_primary_member (
   return result;
 }
 
-
 void
 TAO::PG_Object_Group::remove_member (
-    const PortableGroup::Location & the_location)
+    PortableGroup::Location const & the_location)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->internals_);
-  MemberInfo * info = 0;
+  MemberInfo * info {};
   if (this->members_.unbind (the_location, info) == 0)
     {
       if (this->members_.current_size () > 0)
@@ -433,7 +434,6 @@ TAO::PG_Object_Group::remove_member (
         {
           this->distribute_iogr ();
         }
-
     }
   else
     {
@@ -448,7 +448,6 @@ TAO::PG_Object_Group::remove_member (
     }
 }
 
-
 PortableGroup::ObjectGroupId
 TAO::PG_Object_Group::get_object_group_id () const
 {
@@ -461,7 +460,7 @@ TAO::PG_Object_Group::get_object_group_id () const
 
 void
 TAO::PG_Object_Group::set_properties_dynamically (
-    const PortableGroup::Properties & overrides)
+    PortableGroup::Properties const & overrides)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->internals_);
 
@@ -478,7 +477,6 @@ TAO::PG_Object_Group::get_properties (
   this->properties_.export_properties(*result);
 }
 
-
 PortableGroup::TypeId
 TAO::PG_Object_Group::get_type_id () const
 {
@@ -489,7 +487,6 @@ TAO::PG_Object_Group::get_type_id () const
   return CORBA::string_dup (this->type_id_);
 }
 
-
 ///////////////////
 // Internal method
 
@@ -497,7 +494,7 @@ int
 TAO::PG_Object_Group::increment_version ()
 {
   // assume internals is locked
-  int result = 0;
+  int result {};
   this->tagged_component_.object_group_ref_version += 1;
   if (TAO_debug_level > 3)
     {
@@ -516,7 +513,6 @@ TAO::PG_Object_Group::increment_version ()
   return result;
 }
 
-
 //////////////////
 // Internal method
 void
@@ -524,7 +520,9 @@ TAO::PG_Object_Group::distribute_iogr ()
 {
   // Check if the object group is configured to distribute
   if (!this->distribute_)
+  {
     return;
+  }
 
   // assume internals is locked
   CORBA::String_var iogr =
@@ -556,7 +554,7 @@ TAO::PG_Object_Group::distribute_iogr ()
                               "IOGR to %s member: %s@%s.\n",
                               (info->is_primary_ ? "Primary" : "Backup"),
                               this->role_.c_str (),
-                              static_cast<const char *> (info->location_[0].id)
+                              static_cast<char const *> (info->location_[0].id)
                               ));
                 }
               //        dump_ior ("group", "iogr", this->tagged_component_.object_group_ref_version, iogr);
@@ -566,7 +564,7 @@ TAO::PG_Object_Group::distribute_iogr ()
                                             this->tagged_component_.object_group_ref_version,
                                             info->is_primary_);
             }
-          catch (const CORBA::Exception&)
+          catch (CORBA::Exception const &)
             {
               // we expect an exception
               // tao_update_object_group is not a real method
@@ -591,9 +589,9 @@ TAO::PG_Object_Group::locations_of_members ()
                     this->internals_,
                     0);
 
-  PortableGroup::Locations * result = 0;
+  PortableGroup::Locations * result {};
 
-  CORBA::ULong count = static_cast<CORBA::ULong> (this->members_.current_size ());
+  CORBA::ULong const count = static_cast<CORBA::ULong> (this->members_.current_size ());
 
   ACE_NEW_THROW_EX (
     result,
@@ -602,12 +600,12 @@ TAO::PG_Object_Group::locations_of_members ()
 
   result->length (count);
 
-  CORBA::ULong pos = 0;
+  CORBA::ULong pos {};
   for (MemberMap_Iterator it = this->members_.begin();
       it != this->members_.end();
       ++it)
   {
-    const PortableGroup::Location & location = (*it).ext_id_;
+    PortableGroup::Location const & location = (*it).ext_id_;
     PortableGroup::Location & out = (*result)[pos];
     out = location;
     ++pos;
@@ -617,7 +615,7 @@ TAO::PG_Object_Group::locations_of_members ()
 
 CORBA::Object_ptr
 TAO::PG_Object_Group::get_member_reference (
-    const PortableGroup::Location & the_location)
+    PortableGroup::Location const & the_location)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                     guard,
@@ -626,7 +624,7 @@ TAO::PG_Object_Group::get_member_reference (
 
   CORBA::Object_var result;
 
-  MemberInfo * info = 0;
+  MemberInfo * info {};
   if (this->members_.find (the_location, info) == 0)
     {
       result = CORBA::Object::_duplicate (info->member_.in ());
@@ -638,11 +636,10 @@ TAO::PG_Object_Group::get_member_reference (
   return result._retn ();
 }
 
-
 PortableGroup::MembershipStyleValue
 TAO::PG_Object_Group::get_membership_style () const
 {
-  PortableGroup::MembershipStyleValue membership_style = 0;
+  PortableGroup::MembershipStyleValue membership_style {};
   if (!TAO::find (properties_,
                   PortableGroup::PG_MEMBERSHIP_STYLE,
                   membership_style))
@@ -652,11 +649,10 @@ TAO::PG_Object_Group::get_membership_style () const
   return membership_style;
 }
 
-
 PortableGroup::MinimumNumberMembersValue
 TAO::PG_Object_Group::get_minimum_number_members () const
 {
-  PortableGroup::MinimumNumberMembersValue minimum_number_members = 0;
+  PortableGroup::MinimumNumberMembersValue minimum_number_members {};
   if (!TAO::find (properties_,
                   PortableGroup::PG_MINIMUM_NUMBER_MEMBERS,
                   minimum_number_members))
@@ -669,7 +665,7 @@ TAO::PG_Object_Group::get_minimum_number_members () const
 PortableGroup::InitialNumberMembersValue
 TAO::PG_Object_Group::get_initial_number_members () const
 {
-  PortableGroup::InitialNumberMembersValue initial_number_members = 0;
+  PortableGroup::InitialNumberMembersValue initial_number_members {};
   if (!TAO::find (properties_,
                   PortableGroup::PG_INITIAL_NUMBER_MEMBERS,
                   initial_number_members))
@@ -681,12 +677,11 @@ TAO::PG_Object_Group::get_initial_number_members () const
 
 void
 TAO::PG_Object_Group::create_member (
-    const PortableGroup::Location & the_location,
-    const char * type_id,
-    const PortableGroup::Criteria & the_criteria)
+    PortableGroup::Location const & the_location,
+    char const * type_id,
+    PortableGroup::Criteria const & the_criteria)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->internals_);
-
 
   if (0 != this->members_.find (the_location))
     {
@@ -700,13 +695,13 @@ TAO::PG_Object_Group::create_member (
 
       // @@ what if factory_type != type_id != this->type_id_
 
-      int created = 0; // bool
-      CORBA::ULong factory_count = factories->length ();
-      for (CORBA::ULong factory_pos = 0;
+      int created {}; // bool
+      CORBA::ULong const factory_count = factories->length ();
+      for (CORBA::ULong factory_pos {};
            ! created && factory_pos < factory_count;
            ++factory_pos)
         {
-          const PortableGroup::FactoryInfo & factory_info =
+          PortableGroup::FactoryInfo const & factory_info =
             (*factories)[factory_pos];
           if (factory_info.the_location == the_location)
             {
@@ -732,7 +727,7 @@ TAO::PG_Object_Group::create_member (
               CORBA::Object_var member_ior =
                 this->orb_->string_to_object (member_ior_string.in ());
 
-              MemberInfo * info = 0;
+              MemberInfo * info {};
               ACE_NEW_THROW_EX (info, MemberInfo(
                                                  member_ior.in(),
                                                  the_location,
@@ -778,15 +773,15 @@ TAO::PG_Object_Group::create_members (size_t count)
         role_.c_str(),
         factory_type.out ());
 
-  CORBA::ULong factory_count = factories->length ();
+  CORBA::ULong const factory_count = factories->length ();
   if (factory_count > 0)
     {
-      CORBA::ULong factory_pos = 0;
+      CORBA::ULong factory_pos {};
       while (members_.current_size () < count && factory_pos < factory_count)
         {
-          const PortableGroup::FactoryInfo & factory_info =
+          PortableGroup::FactoryInfo const & factory_info =
             (*factories)[factory_pos];
-          const PortableGroup::Location & factory_location =
+          PortableGroup::Location const & factory_location =
             factory_info.the_location;
           if (0 != this->members_.find (factory_location))
             {
@@ -814,7 +809,7 @@ TAO::PG_Object_Group::create_members (size_t count)
                   CORBA::Object_var member_ior =
                     this->orb_->string_to_object (member_ior_string.in ());
 
-                  MemberInfo * info = 0;
+                  MemberInfo * info {};
                   ACE_NEW_THROW_EX (info, MemberInfo(
                                                      member_ior.in(),
                                                      factory_location,
@@ -830,7 +825,7 @@ TAO::PG_Object_Group::create_members (size_t count)
                     new_reference; // note var-to-var assignment does
                                    // a duplicate
                 }
-              catch (const CORBA::Exception&)
+              catch (CORBA::Exception const &)
                 {
                   // log, but otherwise ignore the errorf
                   if (TAO_debug_level > 0)
@@ -839,8 +834,8 @@ TAO::PG_Object_Group::create_members (size_t count)
                                   ACE_TEXT ("PG (%P|%t) Replica Factory ")
                                   ACE_TEXT ("@ %s refused create_object ")
                                   ACE_TEXT ("request for type %s\n"),
-                                  static_cast<const char *> (factory_info.the_location[0].id),
-                                  static_cast<const char *> (this->type_id_.in ())
+                                  static_cast<char const *> (factory_info.the_location[0].id),
+                                  static_cast<char const *> (this->type_id_.in ())
                                   ));
                     }
                 }
@@ -892,7 +887,7 @@ TAO::PG_Object_Group::minimum_populate ()
 }
 
 int
-TAO::PG_Object_Group::has_member_at (const PortableGroup::Location & location)
+TAO::PG_Object_Group::has_member_at (PortableGroup::Location const & location)
 {
   return (0 == this->members_.find (location));
 }
@@ -904,15 +899,15 @@ TAO::PG_Object_Group::distribute (int value)
 }
 
 void
-TAO::PG_Object_Group::set_name (const char* group_name)
+TAO::PG_Object_Group::set_name (char const * group_name)
 {
-  if (group_name_ != 0)
+  if (group_name_ != nullptr)
     CORBA::string_free (group_name_);
 
   group_name_ = CORBA::string_dup (group_name);
 }
 
-const char*
+char const *
 TAO::PG_Object_Group::get_name ()
 {
   return group_name_;

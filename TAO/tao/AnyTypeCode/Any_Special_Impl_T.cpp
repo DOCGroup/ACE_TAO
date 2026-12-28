@@ -18,17 +18,11 @@ TAO::Any_Special_Impl_T<T, from_T, to_T>::Any_Special_Impl_T (
     _tao_destructor destructor,
     CORBA::TypeCode_ptr tc,
     T * const val,
-    CORBA::ULong bound
-  )
+    CORBA::ULong bound)
   : Any_Impl (destructor,
               tc),
     value_ (val),
     bound_ (bound)
-{
-}
-
-template<typename T, typename from_T, typename to_T>
-TAO::Any_Special_Impl_T<T, from_T, to_T>::~Any_Special_Impl_T ()
 {
 }
 
@@ -38,8 +32,7 @@ TAO::Any_Special_Impl_T<T, from_T, to_T>::insert (CORBA::Any & any,
                                                   _tao_destructor destructor,
                                                   CORBA::TypeCode_ptr tc,
                                                   T * const value,
-                                                  CORBA::ULong bound
-  )
+                                                  CORBA::ULong bound)
 {
   CORBA::TypeCode_var bounded_tc;
 
@@ -57,7 +50,9 @@ TAO::Any_Special_Impl_T<T, from_T, to_T>::insert (CORBA::Any & any,
     }
 
   if (CORBA::is_nil (bounded_tc.in ()))
-    return;
+    {
+      return;
+    }
 
   Any_Special_Impl_T<T, from_T, to_T> * new_impl;
   ACE_NEW (new_impl,
@@ -71,19 +66,18 @@ TAO::Any_Special_Impl_T<T, from_T, to_T>::insert (CORBA::Any & any,
 
 template<typename T, typename from_T, typename to_T>
 CORBA::Boolean
-TAO::Any_Special_Impl_T<T, from_T, to_T>::extract (const CORBA::Any & any,
+TAO::Any_Special_Impl_T<T, from_T, to_T>::extract (CORBA::Any const & any,
                                                    _tao_destructor destructor,
                                                    CORBA::TypeCode_ptr tc,
-                                                   const T *& _tao_elem,
+                                                   T const *& _tao_elem,
                                                    CORBA::ULong bound)
 {
-  _tao_elem = 0;
+  _tao_elem = nullptr;
 
   try
     {
       CORBA::TypeCode_ptr any_type = any._tao_get_typecode ();
-      CORBA::TypeCode_var unaliased_any_type =
-        TAO::unaliased_typecode (any_type);
+      CORBA::TypeCode_var const unaliased_any_type = TAO::unaliased_typecode (any_type);
 
       CORBA::TCKind const any_kind =
         unaliased_any_type->kind ();
@@ -104,39 +98,40 @@ TAO::Any_Special_Impl_T<T, from_T, to_T>::extract (const CORBA::Any & any,
 
       TAO::Any_Impl * const impl = any.impl ();
 
-      typedef TAO::Any_Special_Impl_T<T, from_T, to_T>
-        BOUNDED_TSTRING_ANY_IMPL;
+      using BOUNDED_TSTRING_ANY_IMPL = TAO::Any_Special_Impl_T<T, from_T, to_T>;
 
       if (impl && !impl->encoded ())
         {
           TAO::Any_Special_Impl_T<T, from_T, to_T> * const narrow_impl =
             dynamic_cast <BOUNDED_TSTRING_ANY_IMPL *> (impl);
 
-          if (narrow_impl == 0)
+          if (narrow_impl == nullptr)
             {
               return false;
             }
 
-          _tao_elem = (T *) narrow_impl->value_;
+          _tao_elem = static_cast<T const *> (narrow_impl->value_);
           return true;
         }
 
-      TAO::Any_Special_Impl_T<T, from_T, to_T> *replacement = 0;
+      TAO::Any_Special_Impl_T<T, from_T, to_T> *replacement {};
       ACE_NEW_RETURN (replacement,
                       BOUNDED_TSTRING_ANY_IMPL (destructor,
                                                 tc,
-                                                0,
+                                                nullptr,
                                                 bound),
                       false);
 
-      std::unique_ptr<TAO::Any_Special_Impl_T<T, from_T, to_T> > replacement_safety (replacement);
+      std::unique_ptr<TAO::Any_Special_Impl_T<T, from_T, to_T>> replacement_safety (replacement);
 
       // We know this will work since the unencoded case is covered above.
       TAO::Unknown_IDL_Type * const unk =
         dynamic_cast<TAO::Unknown_IDL_Type *> (impl);
 
       if (!unk)
-        return false;
+        {
+          return false;
+        }
 
       // We don't want the rd_ptr of unk to move, in case it is
       // shared by another Any. This copies the state, not the buffer.
@@ -156,7 +151,7 @@ TAO::Any_Special_Impl_T<T, from_T, to_T>::extract (const CORBA::Any & any,
       // Duplicated by Any_Impl base class constructor.
       ::CORBA::release (tc);
     }
-  catch (const ::CORBA::Exception&)
+  catch (::CORBA::Exception const &)
     {
     }
 
@@ -171,7 +166,7 @@ TAO::Any_Special_Impl_T<T, from_T, to_T>::marshal_value (TAO_OutputCDR &cdr)
 }
 
 template<typename T, typename from_T, typename to_T>
-const void *
+void const *
 TAO::Any_Special_Impl_T<T, from_T, to_T>::value () const
 {
   return this->value_;

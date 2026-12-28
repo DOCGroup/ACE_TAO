@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  * Copyright (C) 1989 Free Software Foundation, Inc.
  * written by Douglas C. Schmidt (d.schmidt@vanderbilt.edu)
@@ -26,46 +24,177 @@
 #include "ace/Read_Buffer.h"
 #include "ace/OS_Memory.h"
 #include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
+#include "ace/Malloc_Base.h"
+#include <array>
+#include <cctype>
+#include <cstdio>
+#include <cstring>
 #include <memory>
 
 /// Default type for generated code.
-const char *const Key_List::default_array_type = "char *";
-
-/// in_word_set return type, by default.
-const char *const Key_List::default_return_type = "char *";
-
 namespace
 {
-char *
-dup_string (const char *const str)
+struct Read_Buffer_Deleter
 {
-  char *buf = nullptr;
-  ACE_NEW_RETURN (buf,
-                  char [ACE_OS::strlen (str) + 1],
-                  nullptr);
-  ACE_OS::strcpy (buf, str);
+  ACE_Allocator *allocator;
 
-  return buf;
+  void operator() (char *buffer) const
+  {
+    this->allocator->free (buffer);
+  }
+};
+
+char const *
+string_compare_prefix (bool const case_insensitive)
+{
+  return case_insensitive ? "ACE_OS::" : "std::";
 }
 
+std::string
+string_comparison_expression (bool const case_insensitive,
+                              bool const compare_length,
+                              std::string const& input,
+                              std::string const& keyword,
+                              bool const keyword_length_verified = false)
+{
+  std::string expression;
+  if (!case_insensitive && compare_length)
+    {
+      // A separate len != 0 comparison is unnecessary: non-optimized lookup
+      // code checks MIN_WORD_LENGTH first, while -O requires a valid input
+      // length.
+      expression = "*" + input + " == *" + keyword + " && ";
+      if (!keyword_length_verified)
+        {
+          expression += "len == std::strlen (" + keyword + ") && ";
+        }
+      expression += "!std::strncmp (" + input + " + 1, " + keyword
+        + " + 1, len - 1)";
+      return expression;
+    }
+
+  if (case_insensitive)
+    {
+      expression = "charmap[static_cast<unsigned char> (*" + input
+        + ")] == charmap[static_cast<unsigned char> (*" + keyword + ")] && ";
+    }
+  else
+    {
+      expression = "*" + input + " == *" + keyword + " && ";
+    }
+
+  expression += "!";
+  expression += string_compare_prefix (case_insensitive);
+  expression += case_insensitive
+    ? (compare_length ? "strncasecmp" : "strcasecmp")
+    : (compare_length ? "strncmp" : "strcmp");
+  expression += " (" + input + ", " + keyword;
+  if (compare_length)
+    {
+      expression += ", len";
+    }
+  expression += ")";
+  if (compare_length && !keyword_length_verified)
+    {
+      expression = "len == std::strlen (" + keyword + ") && " + expression;
+    }
+  return expression;
+}
+
+void
+output_charmap ()
+{
+  ACE_OS::printf ("static constexpr std::array<unsigned char, 256> charmap = {\n");
+  for (size_t i = 0; i < 256; ++i)
+    {
+      unsigned char const mapped =
+        i >= 0x41 && i <= 0x5a ? static_cast<unsigned char> (i + 0x20)
+                             : static_cast<unsigned char> (i);
+      ACE_OS::printf ("  0%03o,%s", mapped, (i % 8 == 7) ? "\n" : " ");
+    }
+  ACE_OS::printf ("};\n\n");
+}
+
+char const *
+generated_size_type ()
+{
+  return "size_t";
+}
+
+char const *
+generated_null_pointer ()
+{
+  return "nullptr";
+}
+
+char const *
+generated_null_return ()
+{
+  return "}\n  return nullptr;";
+}
+
+char const *
+generated_address_prefix ()
+{
+  return "std::addressof (";
+}
+
+char const *
+generated_address_suffix ()
+{
+  return ")";
+}
+
+void
+output_return_type (char const *type, bool const is_const)
+{
+  if (is_const)
+    {
+      char const * const pointer = std::strchr (type, '*');
+
+      if (pointer != nullptr)
+        {
+          if (std::strstr (type, "const") != nullptr)
+            {
+              ACE_OS::printf ("%s", type);
+            }
+          else
+            {
+              ACE_OS::printf ("%.*sconst %s",
+                              static_cast<int> (pointer - type),
+                              type,
+                              pointer);
+            }
+        }
+      else
+        {
+          ACE_OS::printf ("%s const", type);
+        }
+    }
+  else
+    {
+      ACE_OS::printf ("%s", type);
+    }
+}
 } // unnamed namespace
 
 /// How wide the printed field width must be to contain the maximum
 /// hash value.
 int Key_List::field_width = 0;
-int Key_List::determined_[ACE_STANDARD_CHARACTER_SET_SIZE];
+std::array<int, ACE_STANDARD_CHARACTER_SET_SIZE> Key_List::determined_;
 
 /// Destructor dumps diagnostics during debugging.
 Key_List::~Key_List ()
 {
   if (option[DEBUGGING])
-    this->dump ();
+    {
+      this->dump ();
+    }
 
   // Free up all the nodes in the list.
   while (this->head != nullptr)
     {
-      List_Node *temp = nullptr;
+      List_Node *temp {};
 
       // Make sure to delete the linked nodes, as well.
       for (List_Node *ptr = this->head->link;
@@ -80,10 +209,6 @@ Key_List::~Key_List ()
       delete this->head;
       this->head = temp;
     }
-
-  delete [] this->array_type_;
-  delete [] this->return_type;
-  delete [] this->struct_tag;
 }
 
 /// Gathers the input stream into a buffer until one of two things occur:
@@ -100,90 +225,84 @@ Key_List::~Key_List ()
 /// starting in the first column. The code below uses an expandible
 /// buffer to scan off and return a pointer to all the code (if any)
 /// appearing before the delimiter.
-char *
-Key_List::special_input (char delimiter)
+bool
+Key_List::special_input (char delimiter, std::string& result)
 {
-  int size = 80;
-  char *buf = nullptr;
-  ACE_NEW_RETURN (buf,
-                  char[size],
-                  nullptr);
+  result.clear ();
   int c;
 
-  for (int i = 0; (c = getchar ()) != EOF; i++)
+  while ((c = getchar ()) != EOF)
     {
       if (c == '%')
         {
           c = getchar ();
           if (c == delimiter)
             {
-              // Discard newline...
-              while ((c = getchar ()) != '\n')
+              // Discard the rest of the delimiter line.
+              while ((c = getchar ()) != '\n' && c != EOF)
                 continue;
 
-              if (i == 0)
+              if (!result.empty () && result.back () == '\n')
                 {
-                  buf[0] = '\0';
-                  return buf;
+                  result.pop_back ();
                 }
-              else
+              if (delimiter == '%' && !result.empty () && result.back () == ';')
                 {
-                  buf[delimiter == '%' && buf[i - 2] == ';'
-                     ? i - 2
-                     : i - 1] = '\0';
-                  return buf;
+                  result.pop_back ();
                 }
+              return true;
             }
           else
-            buf[i++] = '%';
+            {
+              if (c == EOF)
+                {
+                  return false;
+                }
+              result.push_back ('%');
+            }
         }
-      else if (i >= size)
-        {
-          // Yikes, time to grow the buffer!
-
-          char *temp = nullptr;
-          ACE_NEW_RETURN (temp,
-                          char[size *= 2],
-                          nullptr);
-          for (int j = 0; j < i; j++)
-            temp[j] = buf[j];
-
-          delete [] buf;
-          buf = temp;
-        }
-      buf[i] = static_cast<char> (c);
+      result.push_back (static_cast<char> (c));
     }
 
-  delete [] buf;
-  return nullptr;
+  return false;
 }
 
 /// Stores any C/C++ source code that must be included verbatim into
 /// the generated code output.
-char *
-Key_List::save_include_src ()
+bool
+Key_List::save_include_src (std::string& result)
 {
   int c = getchar ();
 
   if (c != '%')
-    ACE_OS::ungetc (c, stdin);
+    {
+      if (c != EOF)
+        {
+          ACE_OS::ungetc (c, stdin);
+        }
+      result.clear ();
+      return true;
+    }
   else if ((c = getchar ()) != '{')
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "internal error, %c != '{' on line %l in file %N",
-                       c),
-                       0);
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "internal error, %c != '{' on line %l in file %N",
+                  c));
+      return false;
+    }
   else
-    return special_input ('}');
-  return (char *) "";
+    {
+      return special_input ('}', result);
+    }
 }
 
 /// Determines from the input file whether the user wants to build a
 /// table from a user-defined struct, or whether the user is content to
 /// simply use the default array of keys.
-char *
-Key_List::array_type ()
+bool
+Key_List::array_type (std::string& result)
 {
-  return special_input ('%');
+  return special_input ('%', result);
 }
 
 /// Sets up the Return_Type, the Struct_Tag type and the Array_Type
@@ -193,48 +312,41 @@ Key_List::output_types ()
 {
   if (option[TYPE])
     {
-      delete [] array_type_;
-      array_type_ = array_type ();
-      if (array_type_ == nullptr)
-        // Something's wrong, but we'll catch it later on....
-        return -1;
+      if (!this->array_type (this->array_type_))
+        {
+          return -1;
+        }
       else
         {
-          // Yow, we've got a user-defined type...
-          size_t struct_tag_length = ACE_OS::strcspn (array_type_,
-                                                      "{\n\0");
-          if (option[POINTER])      // And it must return a pointer...
+          if (this->array_type_.empty ())
             {
-              delete [] return_type;
-              ACE_NEW_RETURN (return_type,
-                              char[struct_tag_length + 2],
-                              -1);
-              ACE_OS::strncpy (return_type,
-                               array_type_,
-                               struct_tag_length);
-              return_type[struct_tag_length] = '*';
-              return_type[struct_tag_length + 1] = '\0';
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "empty type definition in input\n"),
+                                -1);
             }
 
-          delete [] struct_tag;
-          ACE_NEW_RETURN (struct_tag,
-                          char[struct_tag_length + 2],
-                          -1);
-          ACE_OS::strncpy (struct_tag,
-                           array_type_,
-                           struct_tag_length);
-          if (struct_tag[struct_tag_length - 1] != ' ')
+          // Yow, we've got a user-defined type...
+          size_t struct_tag_length = this->array_type_.find_first_of ("{\n");
+          if (struct_tag_length == std::string::npos)
             {
-              struct_tag[struct_tag_length] = ' ';
-              ++struct_tag_length;
+              struct_tag_length = this->array_type_.size ();
             }
-          struct_tag[struct_tag_length] = '\0';
+          if (option[POINTER])      // And it must return a pointer...
+            {
+              this->return_type.assign (this->array_type_, 0, struct_tag_length);
+              this->return_type.push_back ('*');
+            }
+
+          this->struct_tag.assign (this->array_type_, 0, struct_tag_length);
+          if (!this->struct_tag.empty () && this->struct_tag.back () != ' ')
+            {
+              this->struct_tag.push_back (' ');
+            }
         }
     }
   else if (option[POINTER])     // Return a char *.
     {
-      delete [] return_type;
-      return_type = dup_string (Key_List::default_array_type);
+      this->return_type = Key_List::default_array_type;
     }
   return 0;
 }
@@ -246,16 +358,20 @@ Key_List::output_types ()
 int
 Key_List::read_keys ()
 {
-  this->include_src = this->save_include_src ();
-  if (this->include_src == nullptr)
-    return -1;
+  if (!this->save_include_src (this->include_src))
+    {
+      return -1;
+    }
   else if (this->output_types () == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       ACE_Read_Buffer input (stdin);
 
-      char *buffer = input.read ('\n');
+      std::unique_ptr<char, Read_Buffer_Deleter> buffer (
+        input.read ('\n'), Read_Buffer_Deleter {input.alloc ()});
 
       if (buffer == nullptr)
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -265,36 +381,38 @@ Key_List::read_keys ()
       // Read in all the keywords from the input file.
       else
         {
-          List_Node *temp = nullptr;
-          const char *delimiter = option.delimiter ();
+          List_Node *temp {};
+          std::string const& delimiter = option.delimiter ();
+          int const first_key_length = static_cast<int> (std::strcspn (buffer.get (),
+                                                                       delimiter.c_str ()));
           ACE_NEW_RETURN (this->head,
-                          List_Node (buffer,
-                                     static_cast<int> (ACE_OS::strcspn (buffer,
-                                                        delimiter))),
+                          List_Node (buffer.get (), first_key_length),
                           -1);
           for (temp = this->head;
-               (nullptr != (buffer = input.read ('\n')))
-                 && ACE_OS::strcmp (buffer, "%%");
+               (buffer.reset (input.read ('\n')), buffer != nullptr)
+                 && std::strcmp (buffer.get (), "%%");
                temp = temp->next)
             {
+              int const key_length = static_cast<int> (std::strcspn (buffer.get (),
+                                                                     delimiter.c_str ()));
               ACE_NEW_RETURN (temp->next,
-                              List_Node (buffer,
-                                         static_cast<int> (ACE_OS::strcspn (buffer,
-                                                            delimiter))),
+                              List_Node (buffer.get (), key_length),
                               -1);
               ++this->total_keys;
             }
 
           // See if any additional source code is included at end of
           // this file.
-          if (buffer)
-            additional_code = 1;
+          if (buffer != nullptr)
+            {
+              additional_code = 1;
+            }
 
           this->list_len = this->total_keys;
 
           // Make large hash table for efficiency.
           Hash_Table table (this->list_len * Key_List::TABLE_MULTIPLE);
-          List_Node *trail = nullptr;
+          List_Node *trail {};
 
           // Test whether there are any links and also set the maximum
           // length an identifier in the keyword list.
@@ -313,7 +431,9 @@ Key_List::read_keys ()
               // of the program.
 
               if (ptr == nullptr)
-                trail = temp;
+                {
+                  trail = temp;
+                }
               else
                 {
                   ++total_duplicates;
@@ -327,16 +447,20 @@ Key_List::read_keys ()
                   if (!option[DUP] || option[DEBUGGING])
                     ACE_ERROR ((LM_ERROR,
                                 "Static key link: \"%C\" = \"%C\", with key set \"%C\".\n",
-                                temp->key,
-                                ptr->key,
-                                temp->keysig));
+                                temp->key.c_str (),
+                                ptr->key.c_str (),
+                                temp->keysig.c_str ()));
                 }
 
               // Update minimum and maximum keyword length, if needed.
               if (max_key_len < temp->length)
-                max_key_len = temp->length;
+                {
+                  max_key_len = temp->length;
+                }
               if (min_key_len > temp->length)
-                min_key_len = temp->length;
+                {
+                  min_key_len = temp->length;
+                }
             }
         }
 
@@ -344,6 +468,11 @@ Key_List::read_keys ()
       // we can't continue.
       if (total_duplicates)
         {
+          if (option[ALLCHARS])
+            {
+              option.keysig_size (max_key_len);
+            }
+
           if (option[DUP])
             {
               if (!option[MUTE])
@@ -359,7 +488,9 @@ Key_List::read_keys ()
                               -1);
         }
       if (option[ALLCHARS])
-        option.keysig_size (max_key_len);
+        {
+          option.keysig_size (max_key_len);
+        }
     }
 
   return 0;
@@ -383,7 +514,7 @@ Key_List::merge (List_Node *list1, List_Node *list2)
     }
   else if ((occurrence_sort && list1->occurrence < list2->occurrence)
            || (hash_sort && list1->hash_value > list2->hash_value)
-           || (key_sort && ACE_OS::strcmp (list1->key, list2->key) >= 0))
+           || (key_sort && list1->key >= list2->key))
     {
       list2->next = merge (list2->next, list1);
       return list2;
@@ -401,7 +532,9 @@ List_Node *
 Key_List::merge_sort (List_Node *a_head)
 {
   if (!a_head || !a_head->next)
-    return a_head;
+    {
+      return a_head;
+    }
   else
     {
       List_Node *middle = a_head;
@@ -412,7 +545,9 @@ Key_List::merge_sort (List_Node *a_head)
           temp = temp->next;
           middle = middle->next;
           if (temp)
-            temp = temp->next;
+            {
+              temp = temp->next;
+            }
         }
 
       temp = middle->next;
@@ -427,8 +562,8 @@ Key_List::occurrence (List_Node *ptr)
 {
   int value = 0;
 
-  for (char *temp = ptr->keysig; *temp; temp++)
-    value += Vectors::occurrences[(int) *temp];
+  for (char const temp : ptr->keysig)
+    value += Vectors::occurrences[Vectors::character_index (temp)];
 
   return value;
 }
@@ -438,8 +573,8 @@ Key_List::occurrence (List_Node *ptr)
 inline void
 Key_List::determined (List_Node *ptr)
 {
-  for (char *temp = ptr->keysig; *temp; temp++)
-    Key_List::determined_[(int) *temp] = 1;
+  for (char const temp : ptr->keysig)
+    Key_List::determined_[Vectors::character_index (temp)] = 1;
 }
 
 // Returns TRUE if PTR's key set is already completely determined.
@@ -448,8 +583,11 @@ Key_List::already_determined (List_Node *ptr)
 {
   int is_determined = 1;
 
-  for (char *temp = ptr->keysig; is_determined && *temp; temp++)
-    is_determined = determined_[(int) *temp];
+  for (char const temp : ptr->keysig)
+    if (is_determined)
+      {
+        is_determined = determined_[Vectors::character_index (temp)];
+      }
 
   return is_determined;
 }
@@ -463,7 +601,7 @@ Key_List::already_determined (List_Node *ptr)
 void
 Key_List::reorder ()
 {
-  List_Node *ptr = nullptr;
+  List_Node *ptr {};
 
   for (ptr = head; ptr; ptr = ptr->next)
     ptr->occurrence = occurrence (ptr);
@@ -477,7 +615,9 @@ Key_List::reorder ()
       determined (ptr);
 
       if (already_determined (ptr->next))
-        continue;
+        {
+          continue;
+        }
       else
         {
           List_Node *trail_ptr = ptr->next;
@@ -492,7 +632,9 @@ Key_List::reorder ()
                   ptr = ptr->next = run_ptr;
                 }
               else
-                trail_ptr = run_ptr;
+                {
+                  trail_ptr = run_ptr;
+                }
             }
         }
     }
@@ -504,7 +646,7 @@ Key_List::reorder ()
 void
 Key_List::output_min_max ()
 {
-  List_Node *temp = nullptr;
+  List_Node *temp {};
   for (temp = head; temp->next; temp = temp->next)
     continue;
 
@@ -520,18 +662,47 @@ Key_List::output_min_max ()
             max_hash_value, max_hash_value - min_hash_value + 1,
             total_duplicates ? total_duplicates + 1 : 0, total_keys + min_hash_value);
   else if (option[GLOBAL])
-    ACE_OS::printf ("enum\n{\n"
-            "  TOTAL_KEYWORDS = %d,\n"
-            "  MIN_WORD_LENGTH = %d,\n"
-            "  MAX_WORD_LENGTH = %d,\n"
-            "  MIN_HASH_VALUE = %d,\n"
-            "  MAX_HASH_VALUE = %d,\n"
-            "  HASH_VALUE_RANGE = %d,\n"
-            "  DUPLICATES = %d\n"
-            "  WORDLIST_SIZE = %d};\n\n",
-            total_keys, min_key_len, max_key_len, min_hash_value,
-            max_hash_value, max_hash_value - min_hash_value + 1,
-            total_duplicates ? total_duplicates + 1 : 0, total_keys + min_hash_value);
+    {
+      this->output_cpp17_constants (true);
+    }
+}
+
+void
+Key_List::output_cpp17_constants (bool static_storage)
+{
+  char const *storage = static_storage ? "static " : "  ";
+  bool const use_word_lengths = !option[OPTIMIZE];
+  bool const use_duplicate_table = option[DUP]
+    && total_duplicates > 0
+    && !option[SWITCH];
+  bool emitted = false;
+
+  if (use_word_lengths)
+    {
+      ACE_OS::printf ("%sconstexpr size_t MIN_WORD_LENGTH {%d};\n"
+                      "%sconstexpr size_t MAX_WORD_LENGTH {%d};\n",
+                      storage, min_key_len, storage, max_key_len);
+      emitted = true;
+    }
+
+  if (use_word_lengths)
+    {
+      ACE_OS::printf ("%sconstexpr int MIN_HASH_VALUE {%d};\n",
+                      storage, min_hash_value);
+      emitted = true;
+    }
+
+  if (use_word_lengths || use_duplicate_table)
+    {
+      ACE_OS::printf ("%sconstexpr int MAX_HASH_VALUE {%d};\n",
+                      storage, max_hash_value);
+      emitted = true;
+    }
+
+  if (emitted)
+    {
+      ACE_OS::printf ("\n");
+    }
 }
 
 // Generates the output using a C switch.  This trades increased
@@ -551,14 +722,16 @@ Key_List::output_switch (int use_keyword_table)
   if (!option[GLOBAL] && use_keyword_table == 0)
     {
       if (option[LENTABLE] && option[DUP])
-        output_keylength_table ();
+        {
+          output_keylength_table ();
+        }
       if (option[POINTER] && option[TYPE])
-        output_keyword_table ();
+        {
+          output_keyword_table ();
+        }
     }
 
-  std::unique_ptr<char[]> safe_comp_buffer;
-  char * comp_buffer;
-
+  std::string comp_buffer;
   List_Node *curr = head;
   int pointer_and_type_enabled = option[POINTER] && option[TYPE];
   int total_switches = option.total_switches ();
@@ -566,41 +739,28 @@ Key_List::output_switch (int use_keyword_table)
 
   if (pointer_and_type_enabled)
     {
-      // Keep track of the longest string we'll need!
-      const char *s = "charmap[*str] == *resword->%s && !ACE_OS::strncasecmp (str + 1, resword->%s + 1, len - 1)";
-
-      char * const tmp =
-        new char[ACE_OS::strlen (s)
-                 + 2 * ACE_OS::strlen (option.key_name ()) + 1];
-      safe_comp_buffer.reset (tmp);
-
-      comp_buffer = safe_comp_buffer.get ();
-
-      if (option[COMP])
-        ACE_OS::sprintf (comp_buffer, "%s == *resword->%s && !ACE_OS::%s (str + 1, resword->%s + 1, len - 1)",
-                         option[STRCASECMP] ? "charmap[*str]" : "*str", option.key_name (),
-                         option[STRCASECMP] ? "strncasecmp" : "strncmp", option.key_name ());
-      else
-        ACE_OS::sprintf (comp_buffer, "%s == *resword->%s && !ACE_OS::%s (str + 1, resword->%s + 1)",
-                         option[STRCASECMP] ? "charmap[*str]" : "*str", option.key_name (),
-                         option[STRCASECMP] ? "strcasecmp" : "strcmp", option.key_name ());
+      std::string const key_name = option.key_name ();
+      std::string const keyword = "resword->" + key_name;
+      comp_buffer = string_comparison_expression (
+        option[STRCASECMP], option[COMP], "str", keyword,
+        option[LENTABLE] && !option[DUP]);
     }
   else
     {
-      if (option[COMP])
-        comp_buffer = option[STRCASECMP]
-          ? (char *) "charmap[*str] == *resword && !ACE_OS::strncasecmp (str + 1, resword + 1, len - 1)"
-          : (char *) "*str == *resword && !ACE_OS::strncmp (str + 1, resword + 1, len - 1)";
-      else
-        comp_buffer = option[STRCASECMP]
-          ? (char *) "charmap[*str] == *resword && !ACE_OS::strncasecmp (str + 1, resword + 1, len - 1)"
-          : (char *) "*str == *resword && !ACE_OS::strcmp (str + 1, resword + 1)";
+      comp_buffer = string_comparison_expression (
+        option[STRCASECMP], option[COMP], "str", "resword",
+        option[LENTABLE] && !option[DUP]);
     }
   if (!option[OPTIMIZE])
-    ACE_OS::printf ("  if (len <= MAX_WORD_LENGTH && len >= MIN_WORD_LENGTH)\n    {\n");
-  ACE_OS::printf ("      unsigned int const key = %s (str, len);\n\n", option.hash_name ());
+    {
+      ACE_OS::printf ("  if (len <= MAX_WORD_LENGTH && len >= MIN_WORD_LENGTH)\n    {\n");
+    }
+  ACE_OS::printf ("      %s const key = %s (str, len);\n\n",
+                  generated_size_type (), option.hash_name ().c_str ());
   if (!option[OPTIMIZE])
-    ACE_OS::printf ("      if (key <= MAX_HASH_VALUE && key >= MIN_HASH_VALUE)\n");
+    {
+      ACE_OS::printf ("      if (key <= MAX_HASH_VALUE && key >= MIN_HASH_VALUE)\n");
+    }
 
   ACE_OS::printf ("        {\n");
 
@@ -620,9 +780,13 @@ Key_List::output_switch (int use_keyword_table)
             temp = temp->next;
 
       if (temp && total_switches != 1)
-        ACE_OS::printf ("          if (key <= %d)\n            {\n", temp->hash_value);
+        {
+          ACE_OS::printf ("          if (key <= %d)\n            {\n", temp->hash_value);
+        }
       else
-        ACE_OS::printf ("            {\n");
+        {
+          ACE_OS::printf ("            {\n");
+        }
 
       // Output each keyword as part of a switch statement indexed by
       // hash value.
@@ -631,17 +795,19 @@ Key_List::output_switch (int use_keyword_table)
         {
           int i = 0;
 
-          ACE_OS::printf ("              %s%s *resword; %s\n\n",
+          ACE_OS::printf ("              %s%s *resword;%s\n\n",
                   option[CONSTANT] || pointer_and_type_enabled == 0 ? "const " : "",
-                  pointer_and_type_enabled ? struct_tag : "char",
-                  option[LENTABLE] && !option[DUP] ? "unsigned int key_len;" : "");
+                  pointer_and_type_enabled ? struct_tag.c_str () : "char",
+                  option[LENTABLE] && !option[DUP] ? " unsigned int key_len;" : "");
           if (total_switches == 1)
             {
               ACE_OS::printf ("              switch (key)\n                {\n");
               lowest_case_value = 0;
             }
           else
-            ACE_OS::printf ("              switch (key - %d)\n                {\n", lowest_case_value);
+            {
+              ACE_OS::printf ("              switch (key - %d)\n                {\n", lowest_case_value);
+            }
 
           for (temp = curr; temp && ++i <= number_of_cases; temp = temp->next)
             {
@@ -657,25 +823,35 @@ Key_List::output_switch (int use_keyword_table)
                   if (option[DEBUGGING])
                     ACE_OS::printf ("                  /* hash value = %4d, keyword = \"%s\" */\n",
                             temp->hash_value,
-                            temp->key);
+                            temp->key.c_str ());
                 }
               else
                 {
-                  List_Node *links = nullptr;
+                  List_Node *links {};
 
                   for (links = temp; links; links = links->link)
                     {
                       if (option[DEBUGGING])
                         ACE_OS::printf ("                  /* hash value = %4d, keyword = \"%s\" */\n",
                                 temp->hash_value,
-                                links->key);
+                                links->key.c_str ());
                       if (pointer_and_type_enabled)
-                        ACE_OS::printf ("                  resword = &wordlist[%d];\n", links->slot);
+                        ACE_OS::printf ("                  resword = %swordlist[%d]%s;\n",
+                                        generated_address_prefix (), links->slot,
+                                        generated_address_suffix ());
                       else if (use_keyword_table)
-                        ACE_OS::printf ("                  resword = wordlist[%d];\n", links->slot);
+                        {
+                          ACE_OS::printf ("                  resword = wordlist[%d];\n", links->slot);
+                        }
                       else
-                        ACE_OS::printf ("                  resword = \"%s\";\n", links->key);
-                      ACE_OS::printf ("                  if (%s) return resword;\n", comp_buffer);
+                        {
+                          ACE_OS::printf ("                  resword = \"%s\";\n", links->key.c_str ());
+                        }
+                      ACE_OS::printf ("                  if (%s)\n"
+                                      "                    {\n"
+                                      "                      return resword;\n"
+                                      "                    }\n",
+                                      comp_buffer.c_str ());
                     }
                 }
 
@@ -688,45 +864,75 @@ Key_List::output_switch (int use_keyword_table)
                         temp = temp->next)
                     {
                       if (pointer_and_type_enabled)
-                        ACE_OS::printf ("                  resword = &wordlist[%d];\n", temp->slot);
+                        ACE_OS::printf ("                  resword = %swordlist[%d]%s;\n",
+                                        generated_address_prefix (), temp->slot,
+                                        generated_address_suffix ());
                       else if (use_keyword_table)
-                        ACE_OS::printf ("                  resword = wordlist[%d];", temp->slot);
+                        {
+                          ACE_OS::printf ("                  resword = wordlist[%d];\n", temp->slot);
+                        }
                       else
-                        ACE_OS::printf ("                  resword = \"%s\";\n", temp->key);
-                      ACE_OS::printf ("                  if (%s) return resword;\n", comp_buffer);
+                        {
+                          ACE_OS::printf ("                  resword = \"%s\";\n", temp->key.c_str ());
+                        }
+                      ACE_OS::printf ("                  if (%s)\n"
+                                      "                    {\n"
+                                      "                      return resword;\n"
+                                      "                    }\n",
+                                      comp_buffer.c_str ());
                     }
                   if (pointer_and_type_enabled)
-                    ACE_OS::printf ("                  resword = &wordlist[%d];\n", temp->slot);
+                    ACE_OS::printf ("                  resword = %swordlist[%d]%s;\n",
+                                    generated_address_prefix (), temp->slot,
+                                    generated_address_suffix ());
                   else if (use_keyword_table)
-                    ACE_OS::printf ("                  resword = wordlist[%d];", temp->slot);
+                    {
+                      ACE_OS::printf ("                  resword = wordlist[%d];\n", temp->slot);
+                    }
                   else
-                    ACE_OS::printf ("                  resword = \"%s\";\n", temp->key);
-                  ACE_OS::printf ("                  return %s ? resword : 0;\n", comp_buffer);
+                    {
+                      ACE_OS::printf ("                  resword = \"%s\";\n", temp->key.c_str ());
+                    }
+                  ACE_OS::printf ("                  return %s ? resword : %s;\n",
+                                  comp_buffer.c_str (), generated_null_pointer ());
                 }
               else if (temp->link)
-                ACE_OS::printf ("                  return 0;\n");
+                {
+                  ACE_OS::printf ("                  return %s;\n", generated_null_pointer ());
+                }
               else
                 {
                   if (pointer_and_type_enabled)
-                    ACE_OS::printf ("                  resword = &wordlist[%d];", temp->slot);
+                    ACE_OS::printf ("                  resword = %swordlist[%d]%s;\n",
+                                    generated_address_prefix (), temp->slot,
+                                    generated_address_suffix ());
                   else if (use_keyword_table)
-                    ACE_OS::printf ("                  resword = wordlist[%d];", temp->slot);
+                    {
+                      ACE_OS::printf ("                  resword = wordlist[%d];\n", temp->slot);
+                    }
                   else
-                    ACE_OS::printf ("                  resword = \"%s\";", temp->key);
+                    {
+                      ACE_OS::printf ("                  resword = \"%s\";\n", temp->key.c_str ());
+                    }
                   if (option[LENTABLE] && !option[DUP])
-                    ACE_OS::printf (" key_len = %d;", temp->length);
-                  ACE_OS::printf (" break;\n");
+                    {
+                      ACE_OS::printf ("                  key_len = %d;\n", temp->length);
+                    }
+                  ACE_OS::printf ("                  break;\n");
                 }
             }
-          ACE_OS::printf ("                default: return 0;\n                }\n");
+          ACE_OS::printf ("                default: return %s;\n                }\n",
+                          generated_null_pointer ());
           if (option[OPTIMIZE])
-            ACE_OS::printf ("                return resword;\n");
+            {
+              ACE_OS::printf ("                return resword;\n");
+            }
           else
             {
               ACE_OS::printf (option[LENTABLE] && !option[DUP]
-                      ? "              if (len == key_len && %s)\n                return resword;\n"
-                      : "              if (%s)\n                return resword;\n", comp_buffer);
-              ACE_OS::printf ("              return 0;\n");
+                      ? "              if (len == key_len && %s)\n                {\n                  return resword;\n                }\n"
+                      : "              if (%s)\n                {\n                  return resword;\n                }\n", comp_buffer.c_str ());
+              ACE_OS::printf ("              return %s;\n", generated_null_pointer ());
             }
           ACE_OS::printf ("            }\n");
           curr = temp;
@@ -734,35 +940,42 @@ Key_List::output_switch (int use_keyword_table)
       else // Nothing special required here.
         {
           int i = 0;
-          ACE_OS::printf ("              char *s;\n\n              switch (key - %d)\n                {\n",
-                  lowest_case_value);
+          ACE_OS::printf ("              char const *s;\n\n              switch (key - %d)\n                {\n",
+                          lowest_case_value);
 
           for (temp = curr; temp && ++i <= number_of_cases; temp = temp->next)
             if (option[LENTABLE])
-              ACE_OS::printf ("                case %*d: if (len == %d) s = \"%s\"; else return 0; break;\n",
-                      Key_List::field_width,
-                      temp->hash_value - lowest_case_value,
-                      temp->length,
-                      temp->key);
+              {
+                ACE_OS::printf ("                case %*d: if (len == %d) s = \"%s\"; else return %s; break;\n",
+                        Key_List::field_width,
+                        temp->hash_value - lowest_case_value,
+                        temp->length,
+                        temp->key.c_str (),
+                        generated_null_pointer ());
+              }
             else
-              ACE_OS::printf ("                case %*d: s = \"%s\"; break;\n",
-                      Key_List::field_width,
-                      temp->hash_value - lowest_case_value,
-                      temp->key);
+              {
+                ACE_OS::printf ("                case %*d: s = \"%s\"; break;\n",
+                        Key_List::field_width,
+                        temp->hash_value - lowest_case_value,
+                        temp->key.c_str ());
+              }
 
-          ACE_OS::printf ("                default: return 0;\n                }\n              ");
-          if (option[COMP])
-            ACE_OS::printf ("return %s == *s && !ACE_OS::%s;\n            }\n",
-                    option[STRCASECMP] ? "charmap[*str]" : "*str",
-                    option[STRCASECMP] ? "strncasecmp (s + 1, str + 1, len - 1)" : "strcmp (s + 1, str + 1)");
-          else
-            ACE_OS::printf ("return %s == *s && !ACE_OS::%s;\n            }\n",
-                    option[STRCASECMP] ? "charmap[*str]" : "*str",
-                    option[STRCASECMP] ? "strcasecmp (s + 1, str + 1, len - 1)" : "strcmp (s + 1, str + 1)");
+          ACE_OS::printf ("                default: return %s;\n                }\n              ",
+                          generated_null_pointer ());
+          std::string const comparison = string_comparison_expression (
+            option[STRCASECMP], option[COMP], "str", "s", option[LENTABLE]);
+          ACE_OS::printf ("if (%s)\n"
+                          "  {\n"
+                          "    return s;\n"
+                          "  }\n"
+                          "return %s;\n            }\n",
+                          comparison.c_str (),
+                          generated_null_pointer ());
           curr = temp;
         }
     }
-  ACE_OS::printf ("        }\n    %s\n}\n", option[OPTIMIZE] ? "" : "}\n  return 0;");
+  ACE_OS::printf ("        }\n    %s\n}\n", option[OPTIMIZE] ? "" : generated_null_return ());
 }
 
 // Prints out a table of keyword lengths, for use with the comparison
@@ -771,25 +984,29 @@ Key_List::output_switch (int use_keyword_table)
 void
 Key_List::output_keylength_table ()
 {
-  const int max_column = 15;
+  int const max_column = 15;
   int slot = 0;
   int column = 0;
-  const char *indent = option[GLOBAL] ? "" : "  ";
+  char const *indent = option[GLOBAL] ? "" : "  ";
   List_Node *temp;
 
   if (!option[DUP] && !option[SWITCH])
     {
-      ACE_OS::printf ("\n%sstatic %sunsigned %s lengthtable[] =\n%s%s{\n    ",
+      char const *const qualifier = option[CONSTANT] ? "constexpr " : "";
+      char const *const element_type = max_key_len <= UCHAR_MAX
+        ? "char" : max_key_len <= USHRT_MAX ? "short" : "long";
+      ACE_OS::printf ("\n%sstatic %sstd::array<unsigned %s, %d> lengthtable =\n%s%s{\n    ",
                       indent,
-                      option[CONSTANT] ? "const " : "",
-                      max_key_len <= ((int) UCHAR_MAX) ? "char" : (max_key_len <= ((int) USHRT_MAX) ? "short" : "long"),
+                      qualifier,
+                      element_type,
+                      max_hash_value + 1,
                       indent,
                       indent);
 
-      for (temp = head; temp; temp = temp->next, slot++)
+      for (temp = head; temp; temp = temp->next, ++slot)
         {
           if (slot < temp->hash_value)
-            for ( ; slot < temp->hash_value; slot++)
+            for ( ; slot < temp->hash_value; ++slot)
               ACE_OS::printf ("%3d,%s", 0, ++column % (max_column - 1) ? "" : "\n    ");
 
           ACE_OS::printf ("%3d,%s", temp->length, ++column % (max_column - 1 ) ? "" : "\n    ");
@@ -807,44 +1024,70 @@ Key_List::output_keylength_table ()
 void
 Key_List::output_keyword_table ()
 {
-  const char *l_brace = *head->rest ? "{" : "";
-  const char *r_brace = *head->rest ? "}," : "";
-  const char *indent = option[GLOBAL] ? "" : "  ";
+  char const *l_brace = head->rest.empty () ? "" : "{";
+  char const *r_brace = head->rest.empty () ? "" : "},";
+  char const *indent = option[GLOBAL] ? "" : "  ";
   int slot = 0;
   List_Node *temp;
 
-  int pointer_and_type_enabled = option[POINTER] && option[TYPE];
-  ACE_OS::printf ("%sstatic %s%swordlist[] =\n%s%s{\n",
-          indent,
-          option[CONSTANT] || pointer_and_type_enabled == 0 ? "const " : "",
-          struct_tag,
-          indent,
-          indent);
+  int wordlist_slot = head->hash_value;
+  for (List_Node *size_temp = head; size_temp; size_temp = size_temp->next)
+    {
+      if (!option[SWITCH] && (total_duplicates == 0 || !option[DUP])
+          && wordlist_slot < size_temp->hash_value)
+        {
+          wordlist_slot = size_temp->hash_value;
+        }
+      ++wordlist_slot;
+      for (List_Node *link = size_temp->link; link; link = link->link)
+        ++wordlist_slot;
+    }
+  int wordlist_size = wordlist_slot;
+
+  char const *const qualifier = option[CONSTANT] ? "constexpr " : "";
+  size_t element_type_length = this->struct_tag.size ();
+  while (element_type_length > 0
+         && std::isspace (static_cast<unsigned char> (this->struct_tag[element_type_length - 1])))
+    --element_type_length;
+
+  ACE_OS::printf (option[TYPE]
+                  ? "%sstatic %sstd::array<%.*s, %d> wordlist =\n%s%s{{\n"
+                  : "%sstatic %sstd::array<%.*s, %d> wordlist =\n%s%s{\n",
+                  indent,
+                  qualifier,
+                  static_cast<int> (element_type_length),
+                  this->struct_tag.c_str (),
+                  wordlist_size,
+                  indent,
+                  indent);
 
   // Skip over leading blank entries if there are no duplicates.
 
   if (0 < head->hash_value)
-    ACE_OS::printf ("      ");
-
+    {
+      ACE_OS::printf ("      ");
+    }
 
   int column_defaults;
 
-  for (column_defaults = 1; slot < head->hash_value; column_defaults++)
+  for (column_defaults = 1; slot < head->hash_value; ++column_defaults)
     {
       ACE_OS::printf ("%s\"\",%s%s%s",
                       l_brace,
-                      option.fill_default (),
+                      option.fill_default ().c_str (),
                       r_brace,
                       column_defaults % 9 ? "" : "\n      ");
-      slot++;
+      ++slot;
     }
 
   if (0 < head->hash_value && column_defaults % 10)
-    ACE_OS::printf ("\n");
+    {
+      ACE_OS::printf ("\n");
+    }
 
   // Generate an array of reserved words at appropriate locations.
 
-  for (temp = head ; temp; temp = temp->next, slot++)
+  for (temp = head ; temp; temp = temp->next, ++slot)
     {
       temp->slot = slot;
 
@@ -854,18 +1097,21 @@ Key_List::output_keyword_table ()
 
           ACE_OS::printf ("      ");
 
-          for (column = 1; slot < temp->hash_value; slot++, column++)
+          for (column = 1; slot < temp->hash_value; ++slot, ++column)
             ACE_OS::printf ("%s\"\",%s%s%s",
                             l_brace,
-                            option.fill_default (),
+                            option.fill_default ().c_str (),
                             r_brace,
                             column % 9 ? "" : "\n      ");
 
           if (column % 10)
-            ACE_OS::printf ("\n");
+            {
+              ACE_OS::printf ("\n");
+            }
           else
             {
-              ACE_OS::printf ("%s\"%s\", %s%s", l_brace, temp->key, temp->rest, r_brace);
+              ACE_OS::printf ("%s\"%s\", %s%s", l_brace, temp->key.c_str (),
+                              temp->rest.c_str (), r_brace);
               if (option[DEBUGGING])
                 ACE_OS::printf (" /* hash value = %d, slot = %d */",
                         temp->hash_value,
@@ -875,7 +1121,8 @@ Key_List::output_keyword_table ()
             }
         }
 
-      ACE_OS::printf ("      %s\"%s\", %s%s", l_brace, temp->key, temp->rest, r_brace);
+      ACE_OS::printf ("      %s\"%s\", %s%s", l_brace, temp->key.c_str (),
+                      temp->rest.c_str (), r_brace);
       if (option[DEBUGGING])
         ACE_OS::printf (" /* hash value = %d, slot = %d */",
                 temp->hash_value,
@@ -887,16 +1134,18 @@ Key_List::output_keyword_table ()
         for (List_Node *links = temp->link; links; links = links->link)
           {
             links->slot = ++slot;
-            ACE_OS::printf ("      %s\"%s\", %s%s", l_brace, links->key, links->rest, r_brace);
+            ACE_OS::printf ("      %s\"%s\", %s%s", l_brace, links->key.c_str (),
+                            links->rest.c_str (), r_brace);
             if (option[DEBUGGING])
               ACE_OS::printf (" /* hash value = %d, slot = %d */",
                       links->hash_value,
                       links->slot);
             putchar ('\n');
           }
-
     }
-  ACE_OS::printf ("%s%s};\n\n", indent, indent);
+  ACE_OS::printf (option[TYPE] ? "%s%s}};\n\n" : "%s%s};\n\n",
+                  indent,
+                  indent);
 }
 
 // Generates C code for the binary search algorithm that returns
@@ -905,48 +1154,59 @@ Key_List::output_keyword_table ()
 int
 Key_List::output_binary_search_function ()
 {
-  ACE_OS::printf ("%s\n", include_src);
+  ACE_OS::printf ("%s\n", this->include_src.c_str ());
 
   // Get prototype for strncmp() and strcmp().
-  if (!option[SKIPSTRINGH])
-    ACE_OS::printf ("#include \"ace/OS_NS_string.h\"\n");
-
+  if (!option[SKIPSTDCSTRING])
+    {
+      ACE_OS::printf ("#include <cstring>\n");
+    }
+  if (!option[SKIPCPP17HEADERS])
+    {
+      ACE_OS::printf ("#include <array>\n#include <cstddef>\n#include <memory>\n");
+    }
+  if (!option[SKIPSTRINGH] && option[STRCASECMP])
+    {
+      ACE_OS::printf ("#include \"ace/OS_NS_strings.h\"\n");
+    }
+  if (option[STRCASECMP] && option[SWITCH])
+    {
+      output_charmap ();
+    }
   // Output type declaration now, reference it later on....
   if (option[TYPE] && !option[NOTYPE])
     ACE_OS::printf ("%s;\n",
-            array_type_);
+            this->array_type_.c_str ());
 
   output_min_max ();
 
-  if (option[STRCASECMP])
-    output_strcasecmp ();
-
   // Class definition if -M is *not* enabled.
-  if (option[CPLUSPLUS] && !option[SKIPCLASS])
-    ACE_OS::printf ("class %s {\npublic:\n"
-            "  static %s%s%s (const char *str);\n};\n\n",
-            option.class_name (),
-            option[CONSTANT] ? "const " : "",
-            return_type,
-            option.function_name ());
+  if (!option[SKIPCLASS])
+    {
+      ACE_OS::printf ("class %s {\npublic:\n  static ", option.class_name ().c_str ());
+      output_return_type (this->return_type.c_str (), option[CONSTANT]);
+      ACE_OS::printf (" %s (char const *str);\n};\n\n",
+                      option.function_name ().c_str ());
+    }
 
   // Use the inline keyword to remove function overhead.
   if (option[INLINE])
-    ACE_OS::printf ("inline\n");
+    {
+      ACE_OS::printf ("inline\n");
+    }
 
-  ACE_OS::printf ("%s%s\n", option[CONSTANT] ? "const " : "", return_type);
-  if (option[CPLUSPLUS])
-    ACE_OS::printf ("%s::", option.class_name ());
+  output_return_type (this->return_type.c_str (), option[CONSTANT]);
+  ACE_OS::printf ("\n");
+  ACE_OS::printf ("%s::", option.class_name ().c_str ());
 
-  ACE_OS::printf (option[ANSI]
-          ? "%s (const char *str)\n{\n"
-          : "%s (str)\n     char *str;\n{\n",
-          option.function_name ());
+  ACE_OS::printf ("%s (char const *str)\n{\n", option.function_name ().c_str ());
 
 // Use the switch in place of lookup table.
 
   if (option[SWITCH])
-    output_switch ();
+    {
+      output_switch ();
+    }
 
   // Use the lookup table, in place of switch.
   else
@@ -954,7 +1214,9 @@ Key_List::output_binary_search_function ()
       if (!option[GLOBAL])
         {
           if (option[LENTABLE])
-            output_keylength_table ();
+            {
+              output_keylength_table ();
+            }
           output_keyword_table ();
         }
     }
@@ -965,19 +1227,24 @@ Key_List::output_binary_search_function ()
 
   if (option[DUP] && total_duplicates > 0)
     {
-      ACE_OS::printf ("%s*base = 0;\n",struct_tag);
+      ACE_OS::printf ("%s*base = %s;\n",
+                      this->struct_tag.c_str (),
+                      generated_null_pointer ());
     }
 
   ACE_OS::printf ("\nlast = %d;\n",total_keys - 1);
   ACE_OS::printf ("while (last >= first)\n");
   ACE_OS::printf ("\t{\n");
   ACE_OS::printf ("\t   middle = (last + first) / 2;\n");
-  ACE_OS::printf ("\t   if (ACE_OS::strcmp (wordlist[middle].%s, str) == 0)\n      break;\n", option.key_name());
-  ACE_OS::printf ("\t   if (ACE_OS::strcmp (wordlist[middle].%s, str) < 0)\n      first = middle + 1;\n", option.key_name());
+  ACE_OS::printf ("\t   if (%sstrcmp (wordlist[middle].%s, str) == 0)\n      break;\n",
+                  string_compare_prefix (false), option.key_name ().c_str ());
+  ACE_OS::printf ("\t   if (%sstrcmp (wordlist[middle].%s, str) < 0)\n      first = middle + 1;\n",
+                  string_compare_prefix (false), option.key_name ().c_str ());
   ACE_OS::printf ("\t   else last = middle - 1;\n");
   ACE_OS::printf ("\t}\n");
-  ACE_OS::printf ("if (last < first)\n  return 0;\n");
-  ACE_OS::printf ("else\n  return (&wordlist[middle]);\n}\n");
+  ACE_OS::printf ("if (last < first)\n  return %s;\n", generated_null_pointer ());
+  ACE_OS::printf ("else\n  return (%swordlist[middle]%s);\n}\n",
+                  generated_address_prefix (), generated_address_suffix ());
 
   if (additional_code)
     {
@@ -986,9 +1253,13 @@ Key_List::output_binary_search_function ()
           int c = getchar ();
 
           if (c == EOF)
-            break;
+            {
+              break;
+            }
           else
-            putchar (c);
+            {
+              putchar (c);
+            }
         }
     }
 
@@ -1003,57 +1274,68 @@ Key_List::output_binary_search_function ()
 int
 Key_List::output_linear_search_function ()
 {
-  ACE_OS::printf ("%s\n", include_src);
+  ACE_OS::printf ("%s\n", this->include_src.c_str ());
 
   // Get prototype for strncmp() and strcmp().
-  if (!option[SKIPSTRINGH])
-    ACE_OS::printf ("#include \"ace/OS_NS_string.h\"\n");
-
+  if (!option[SKIPSTDCSTRING])
+    {
+      ACE_OS::printf ("#include <cstring>\n");
+    }
+  if (!option[SKIPCPP17HEADERS])
+    {
+      ACE_OS::printf ("#include <array>\n#include <cstddef>\n#include <memory>\n");
+    }
+  if (!option[SKIPSTRINGH] && option[STRCASECMP])
+    {
+      ACE_OS::printf ("#include \"ace/OS_NS_strings.h\"\n");
+    }
+  if (option[STRCASECMP] && option[SWITCH])
+    {
+      output_charmap ();
+    }
   // Output type declaration now, reference it later on....
   if (option[TYPE] && !option[NOTYPE])
     ACE_OS::printf ("%s;\n",
-            array_type_);
+            this->array_type_.c_str ());
 
   output_min_max ();
 
-  if (option[STRCASECMP])
-    output_strcasecmp ();
-
   // Class definition if -M is *not* enabled.
-  if (option[CPLUSPLUS] && !option[SKIPCLASS])
-    ACE_OS::printf ("class %s {\npublic:\n"
-            "  static %s%s%s (const char *str);\n};\n\n",
-            option.class_name (),
-            option[CONSTANT] ? "const " : "",
-            return_type,
-            option.function_name ());
+  if (!option[SKIPCLASS])
+    {
+      ACE_OS::printf ("class %s {\npublic:\n  static ", option.class_name ().c_str ());
+      output_return_type (this->return_type.c_str (), option[CONSTANT]);
+      ACE_OS::printf (" %s (char const *str);\n};\n\n",
+                      option.function_name ().c_str ());
+    }
 
   // Use the inline keyword to remove function overhead.
   if (option[INLINE])
-    ACE_OS::printf ("inline\n");
+    {
+      ACE_OS::printf ("inline\n");
+    }
 
-  ACE_OS::printf ("%s%s\n",
-          option[CONSTANT] ? "const " : "",
-          return_type);
-  if (option[CPLUSPLUS])
-    ACE_OS::printf ("%s::", option.class_name ());
+  output_return_type (this->return_type.c_str (), option[CONSTANT]);
+  ACE_OS::printf ("\n");
+  ACE_OS::printf ("%s::", option.class_name ().c_str ());
 
-  ACE_OS::printf (option[ANSI]
-          ? "%s (const char *str)\n{\n"
-          : "%s (str)\n     char *str;\n{\n",
-          option.function_name ());
+  ACE_OS::printf ("%s (char const *str)\n{\n", option.function_name ().c_str ());
 
   // Use the switch in place of lookup table.
 
   if (option[SWITCH])
-    output_switch ();
+    {
+      output_switch ();
+    }
   // Use the lookup table, in place of switch.
   else
     {
       if (!option[GLOBAL])
         {
           if (option[LENTABLE])
-            output_keylength_table ();
+            {
+              output_keylength_table ();
+            }
           output_keyword_table ();
         }
     }
@@ -1062,10 +1344,12 @@ Key_List::output_linear_search_function ()
 
   ACE_OS::printf ("for (int i=0; i<=%d; i++)",total_keys-1);
   ACE_OS::printf ("\t{\n");
-  ACE_OS::printf ("\t   if (ACE_OS::strcmp (wordlist[i].%s, str) == 0)\n", option.key_name());
-  ACE_OS::printf ("\t        return &wordlist[i];\n");
+  ACE_OS::printf ("\t   if (%sstrcmp (wordlist[i].%s, str) == 0)\n",
+                  string_compare_prefix (false), option.key_name ().c_str ());
+  ACE_OS::printf ("\t        return %swordlist[i]%s;\n",
+                  generated_address_prefix (), generated_address_suffix ());
   ACE_OS::printf ("\t}\n");
-  ACE_OS::printf ("return 0;\n}\n");
+  ACE_OS::printf ("return %s;\n}\n", generated_null_pointer ());
 
   if (additional_code)
     {
@@ -1074,9 +1358,13 @@ Key_List::output_linear_search_function ()
           int c = getchar ();
 
           if (c == EOF)
-            break;
+            {
+              break;
+            }
           else
-            putchar (c);
+            {
+              putchar (c);
+            }
         }
     }
 
@@ -1090,12 +1378,12 @@ Key_List::output_linear_search_function ()
 void
 Key_List::output_hash_function ()
 {
-  const int max_column = 10;
+  int const max_column = 10;
   int count = max_hash_value;
 
 #if ACE_STANDARD_CHARACTER_SET_SIZE == ACE_EBCDIC_SIZE
   // Lookup table for converting ASCII to EBCDIC.
-  static const int ascii_to_ebcdic[ACE_ASCII_SIZE] =
+  static int const ascii_to_ebcdic[ACE_ASCII_SIZE] =
   {
     0x00, 0x01, 0x02, 0x03, 0x37, 0x2D, 0x2E, 0x2F,
     0x16, 0x05, 0x15, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F,
@@ -1117,42 +1405,45 @@ Key_List::output_hash_function ()
     0x97, 0x98, 0x99, 0xA2, 0xA3, 0xA4, 0xA5, 0xA6,
     0xA7, 0xA8, 0xA9, 0xC0, 0x6A, 0xD0, 0xA1, 0x07};
 
-   int ebcdic_to_ascii[ACE_EBCDIC_SIZE];
-   int target;
+  int target;
 #endif /* ACE_STANDARD_CHARACTER_SET_SIZE == ACE_EBCDIC_SIZE */
 
   // Calculate maximum number of digits required for MAX_HASH_VALUE.
 
   for (Key_List::field_width = 2;
        (count /= 10) > 0;
-       Key_List::field_width++)
+       ++Key_List::field_width)
     continue;
 
   if (option[INLINE])
-    ACE_OS::printf ("inline\n");
+    {
+      ACE_OS::printf ("inline\n");
+    }
 
-  if (option[C])
-    ACE_OS::printf ("static ");
-  ACE_OS::printf ("unsigned int\n");
-  if (option[CPLUSPLUS])
-    ACE_OS::printf ("%s::", option.class_name ());
+  ACE_OS::printf ("%s\n", generated_size_type ());
+  ACE_OS::printf ("%s::", option.class_name ().c_str ());
 
-  ACE_OS::printf (option[ANSI]
-                  ? "%s (const char *str, unsigned int len)\n{\n"
-                  : "%s (str, len)\n     char *str;\n     unsigned int len;\n{\n",
-                  option.hash_name ());
+  ACE_OS::printf ("%s (char const *str, %s len)\n{\n",
+                  option.hash_name ().c_str (), generated_size_type ());
 
   // Generate the asso_values table.
-  ACE_OS::printf ("  static %sunsigned %s asso_values[] =\n    {",
+  char const *const asso_type = max_hash_value < UCHAR_MAX ? "char" :
+    max_hash_value < USHRT_MAX ? "short" : "int";
+  // Fold non-ASCII input bytes into the ASCII table range. The subsequent
+  // keyword comparison rejects such input without an out-of-bounds table read.
+  ACE_OS::printf ("  static %sstd::array<unsigned %s, %d> asso_values =\n    {",
                   option[CONSTANT] ? "constexpr " : "",
-                  max_hash_value < ((int) UCHAR_MAX) ? "char" : (max_hash_value < ((int) USHRT_MAX) ? "short" : "int"));
+                  asso_type,
+                  ACE_ASCII_SIZE);
 
 #if ACE_STANDARD_CHARACTER_SET_SIZE == ACE_EBCDIC_SIZE
     {
       for (count = 0; count < ACE_ASCII_SIZE; ++count)
         {
           if (!(count % max_column))
-            ACE_OS::printf ("\n    ");
+            {
+              ACE_OS::printf ("\n    ");
+            }
 
           target = ascii_to_ebcdic[count];
           ACE_OS::printf ("%*d,",
@@ -1165,7 +1456,9 @@ Key_List::output_hash_function ()
       for (count = 0; count < ACE_ASCII_SIZE; ++count)
         {
           if (!(count % max_column))
-            ACE_OS::printf ("\n    ");
+            {
+              ACE_OS::printf ("\n    ");
+            }
 
           ACE_OS::printf ("%*d,",
                           Key_List::field_width,
@@ -1177,12 +1470,24 @@ Key_List::output_hash_function ()
   // Optimize special case of ``-k 1,$''
   if (option[DEFAULTCHARS])
     {
+      // Convert input bytes to unsigned values before indexing the character table.
+      ACE_OS::printf ("\n    };\n"
+                      "  unsigned char const last_char = ");
+
       if (option[STRCASECMP])
-        ACE_OS::printf ("\n    };\n  return %sasso_values[static_cast<int>(charmap[str[len - 1]]]) + asso_values[static_cast<int>(charmap[str[0]])];\n}\n\n",
-                option[NOLENGTH] ? "" : "len + ");
+        ACE_OS::printf ("static_cast<unsigned char> (charmap["
+                        "static_cast<unsigned char> (str[len - 1])]);\n"
+                        "  unsigned char const first_char = "
+                        "static_cast<unsigned char> (charmap["
+                        "static_cast<unsigned char> (str[0])]);\n");
       else
-        ACE_OS::printf ("\n    };\n  return %sasso_values[static_cast<int>(str[len - 1])] + asso_values[static_cast<int>(str[0])];\n}\n\n",
-                option[NOLENGTH] ? "" : "len + ");
+        ACE_OS::printf ("static_cast<unsigned char> (str[len - 1]);\n"
+                        "  unsigned char const first_char = "
+                        "static_cast<unsigned char> (str[0]);\n");
+
+      ACE_OS::printf ("  return %sasso_values[last_char %% asso_values.size ()] + "
+                      "asso_values[first_char %% asso_values.size ()];\n}\n\n",
+                      option[NOLENGTH] ? "" : "len + ");
     }
   else
     {
@@ -1200,23 +1505,35 @@ Key_List::output_hash_function ()
 
           for (; key_pos != WORD_END; )
             {
-              ACE_OS::printf (option[STRCASECMP] ? "asso_values[static_cast<int>(charmap[str[%d]])]" : "asso_values[static_cast<int>(str[%d])]", key_pos - 1);
+              ACE_OS::printf (option[STRCASECMP]
+                ? "asso_values[static_cast<unsigned char> "
+                  "(charmap[static_cast<unsigned char> (str[%d])]) %% asso_values.size ()]"
+                : "asso_values[static_cast<unsigned char> (str[%d]) %% asso_values.size ()]",
+                key_pos - 1);
               if ((key_pos = option.get ()) != EOS)
-                ACE_OS::printf (" + ");
+                {
+                  ACE_OS::printf (" + ");
+                }
               else
-                break;
+                {
+                  break;
+                }
             }
 
           ACE_OS::printf ("%s;\n}\n\n", key_pos == WORD_END
-                  ? (option[STRCASECMP] ? "asso_values[static_cast<int>(charmap[str[len - 1]])]" : "asso_values[static_cast<int>(str[len - 1])]")
+                  ? (option[STRCASECMP]
+                    ? "asso_values[static_cast<unsigned char> "
+                      "(charmap[static_cast<unsigned char> (str[len - 1])]) % asso_values.size ()]"
+                    : "asso_values[static_cast<unsigned char> (str[len - 1]) % asso_values.size ()]")
                   : "");
         }
 
       // We've got to use the correct, but brute force, technique.
       else
         {
-          ACE_OS::printf ("\n    };\n  unsigned int hval = %s;\n\n  switch (%s)\n    {\n      default:\n",
-                  option[NOLENGTH] ? "0" : "len", option[NOLENGTH] ? "len" : "hval");
+          ACE_OS::printf ("\n    };\n  %s hval = %s;\n\n  switch (%s)\n    {\n      default:\n",
+                  generated_size_type (), option[NOLENGTH] ? "0" : "len",
+                  option[NOLENGTH] ? "len" : "hval");
 
           // User wants *all* characters considered in hash.
           if (option[ALLCHARS])
@@ -1225,14 +1542,26 @@ Key_List::output_hash_function ()
 
               // Break these options up for speed (gee, is this misplaced efficiency or what?!
               if (option[STRCASECMP])
-
-                for (i = max_key_len; i > 0; i--)
-                  ACE_OS::printf ("      case %d:\n        hval += asso_values[static_cast<int>(charmap[static_cast<int>(str[%d])])];\n", i, i - 1);
-
+                for (i = max_key_len; i > 0; --i)
+                  {
+                    ACE_OS::printf ("      case %d:\n        hval += asso_values[static_cast<unsigned char> "
+                                    "(charmap[static_cast<unsigned char> (str[%d])]) %% asso_values.size ()];\n",
+                                    i, i - 1);
+                    if (i > 1)
+                      {
+                        ACE_OS::printf ("        [[fallthrough]];\n");
+                      }
+                  }
               else
-
-                for (i = max_key_len; i > 0; i--)
-                  ACE_OS::printf ("      case %d:\n        hval += asso_values[static_cast<int>(str[%d])];\n", i, i - 1);
+                for (i = max_key_len; i > 0; --i)
+                  {
+                    ACE_OS::printf ("      case %d:\n        hval += asso_values[static_cast<unsigned char> "
+                                    "(str[%d]) %% asso_values.size ()];\n", i, i - 1);
+                    if (i > 1)
+                      {
+                        ACE_OS::printf ("        [[fallthrough]];\n");
+                      }
+                  }
 
               ACE_OS::printf ("    }\n  return hval;\n}\n\n");
             }
@@ -1246,15 +1575,21 @@ Key_List::output_hash_function ()
                     ACE_OS::printf ("      case %d:\n", count);
 
                   ACE_OS::printf (option[STRCASECMP]
-                          ? "      case %d:\n        hval += asso_values[static_cast<int>(charmap[static_cast<int>(str[%d])])];\n        // Fallthrough\n"
-                          : "      case %d:\n        hval += asso_values[static_cast<int>(str[%d])];\n        // Fallthrough \n",
-                          key_pos, key_pos - 1);
+                    ? "      case %d:\n        hval += asso_values[static_cast<unsigned char> "
+                      "(charmap[static_cast<unsigned char> (str[%d])]) %% asso_values.size ()];\n"
+                      "        // Fallthrough\n"
+                    : "      case %d:\n        hval += asso_values[static_cast<unsigned char> "
+                      "(str[%d]) %% asso_values.size ()];\n        // Fallthrough\n",
+                    key_pos, key_pos - 1);
                 }
               while ((key_pos = option.get ()) != EOS && key_pos != WORD_END);
 
               ACE_OS::printf ("    }\n  return hval%s;\n}\n\n",
                       key_pos == WORD_END
-                      ? (option[STRCASECMP] ? " + asso_values[static_cast<int>(charmap[static_cast<int>(str[len - 1])])]" : " + asso_values[static_cast<int>(str[len - 1])]")
+                      ? (option[STRCASECMP]
+                        ? " + asso_values[static_cast<unsigned char> "
+                          "(charmap[static_cast<unsigned char> (str[len - 1])]) % asso_values.size ()]"
+                        : " + asso_values[static_cast<unsigned char> (str[len - 1]) % asso_values.size ()]")
                       : "");
             }
         }
@@ -1263,7 +1598,7 @@ Key_List::output_hash_function ()
 
 int
 Key_List::count_duplicates (List_Node *link,
-                            const char *type)
+                            char const *type)
 {
   int count = 0;
 
@@ -1272,13 +1607,13 @@ Key_List::count_duplicates (List_Node *link,
        ptr != nullptr;
        ptr = ptr->link)
     {
-      count++;
+      ++count;
 
       if (option[DEBUGGING])
         ACE_DEBUG ((LM_DEBUG,
                     "%s linked keyword = %s, slot = %d, hash_value = %d\n",
                     type,
-                    ptr->key,
+                    ptr->key.c_str (),
                     ptr->slot,
                     ptr->hash_value));
     }
@@ -1306,19 +1641,22 @@ Key_List::output_lookup_array ()
 {
   if (total_duplicates > 0)
     {
-      const int DEFAULT_VALUE = -1;
+      int const DEFAULT_VALUE = -1;
 
-      Duplicate_Entry *duplicates = nullptr;
-      ACE_NEW_RETURN (duplicates,
+      Duplicate_Entry *duplicates_array {};
+      ACE_NEW_RETURN (duplicates_array,
                       Duplicate_Entry[total_duplicates],
                       -1);
+      std::unique_ptr<Duplicate_Entry[]> duplicates (duplicates_array);
 
-      int *lookup_array = nullptr;
-      ACE_NEW_RETURN (lookup_array,
+      int *lookup_array_storage {};
+      ACE_NEW_RETURN (lookup_array_storage,
                       int[max_hash_value + 1],
                       -1);
+      std::unique_ptr<int[]> lookup_array_owner (lookup_array_storage);
+      int * const lookup_array = lookup_array_owner.get ();
 
-      Duplicate_Entry *dup_ptr = duplicates;
+      Duplicate_Entry *dup_ptr = duplicates.get ();
       int *lookup_ptr = lookup_array + max_hash_value + 1;
 
       // Initialize the lookup array to the DEFAULT_VALUE (-1).
@@ -1339,7 +1677,7 @@ Key_List::output_lookup_array ()
           if (option[DEBUGGING])
             ACE_DEBUG ((LM_DEBUG,
                         "keyword = %s, slot = %d, hash_value = %d, lookup_array[hash_value] = %d\n",
-                        temp->key,
+                        temp->key.c_str (),
                         temp->slot,
                         temp->hash_value,
                         lookup_array[temp->hash_value]));
@@ -1370,24 +1708,24 @@ Key_List::output_lookup_array ()
                    temp = temp->next)
                 dup_ptr->count += this->count_duplicates (temp->next,
                                                           "dynamic");
-              dup_ptr++;
+              ++dup_ptr;
             }
         }
 
       // Compute the values in the lookup array.
-      while (--dup_ptr >= duplicates)
+      while (--dup_ptr >= duplicates.get ())
         {
           if (option[DEBUGGING])
             ACE_DEBUG ((LM_DEBUG,
                         "dup_ptr[%d]: hash_value = %d, slot = %d, count = %d\n",
-                        dup_ptr - duplicates,
+                        dup_ptr - duplicates.get (),
                         dup_ptr->hash_value,
                         dup_ptr->slot,
                         dup_ptr->count));
           int i;
 
           // Look to the left first.
-          for (i = dup_ptr->hash_value; i > 0; i--)
+          for (i = dup_ptr->hash_value; i > 0; --i)
             if (lookup_array[i] == DEFAULT_VALUE && lookup_array[i - 1] == DEFAULT_VALUE)
               {
                 this->update_lookup_array (lookup_array,
@@ -1402,7 +1740,7 @@ Key_List::output_lookup_array ()
           // instead...
           if (i == 0)
             {
-              for (i = dup_ptr->hash_value; i < max_hash_value; i++)
+              for (i = dup_ptr->hash_value; i < max_hash_value; ++i)
                 if (lookup_array[i] == DEFAULT_VALUE && lookup_array[i + 1] == DEFAULT_VALUE)
                   {
                     this->update_lookup_array (lookup_array,
@@ -1423,8 +1761,6 @@ Key_List::output_lookup_array ()
                   // we need to use it!
                   this->output_switch (1);
 
-                  delete [] duplicates;
-                  delete [] lookup_array;
                   return 1; // 1 indicates that we've changed our mind...
                 }
             }
@@ -1437,44 +1773,59 @@ Key_List::output_lookup_array ()
         {
           int val = abs (*--lookup_ptr);
           if (max < val)
-            max = val;
+            {
+              max = val;
+            }
         }
 
-      const char *indent = option[GLOBAL] ? "" : "  ";
+      char const *indent = option[GLOBAL] ? "" : "  ";
 
-      ACE_OS::printf ("%sstatic %ssigned %s lookup[] =\n%s%s{\n%s", indent, option[CONSTANT] ? "constexpr " : "",
-              max <= SCHAR_MAX ? "char" : (max <= SHRT_MAX ? "short" : "int"),
-              indent, indent, option[DEBUGGING] ? "" : "      ");
+      char const *const lookup_type = max <= SCHAR_MAX ? "char" :
+        max <= SHRT_MAX ? "short" : "int";
+      ACE_OS::printf ("%sstatic %sstd::array<signed %s, %d> lookup =\n%s%s{\n%s",
+                      indent,
+                      option[CONSTANT] ? "constexpr " : "",
+                      lookup_type,
+                      max_hash_value + 1,
+                      indent,
+                      indent,
+                      option[DEBUGGING] ? "" : "      ");
 
       int count = max;
 
       // Calculate maximum number of digits required for LOOKUP_ARRAY_SIZE.
 
-      for (Key_List::field_width = 2; (count /= 10) > 0; Key_List::field_width++)
-        continue;
+      for (Key_List::field_width = 2; (count /= 10) > 0; ++Key_List::field_width)
+        {
+          continue;
+        }
 
-      const int max_column = 15;
+      int const max_column = 15;
       int column = 0;
 
       for (lookup_ptr = lookup_array;
            lookup_ptr < lookup_array + max_hash_value + 1;
-           lookup_ptr++)
+           ++lookup_ptr)
         {
           if (option[DEBUGGING])
-            ACE_OS::printf ("      %*d, /* slot = %d */\n",
-                            Key_List::field_width,
-                            *lookup_ptr,
-                            (int)(lookup_ptr - lookup_array));
+            {
+              ACE_OS::printf ("      %*d, /* slot = %d */\n",
+                              Key_List::field_width,
+                              *lookup_ptr,
+                              (int)(lookup_ptr - lookup_array));
+            }
           else
-            ACE_OS::printf ("%*d, %s",
-                            Key_List::field_width,
-                            *lookup_ptr,
-                            ++column % (max_column - 1) ? "" : "\n      ");
+            {
+              ACE_OS::printf ("%*d,",
+                              Key_List::field_width,
+                              *lookup_ptr);
+              if (lookup_ptr + 1 < lookup_array + max_hash_value + 1)
+                {
+                  ACE_OS::printf (++column % (max_column - 1) ? " " : "\n      ");
+                }
+            }
         }
       ACE_OS::printf ("%s%s%s};\n\n", option[DEBUGGING] ? "" : "\n", indent, indent);
-
-      delete [] duplicates;
-      delete [] lookup_array;
     }
   return 0;
 }
@@ -1485,147 +1836,156 @@ void
 Key_List::output_lookup_function ()
 {
   if (!option[OPTIMIZE])
-    ACE_OS::printf ("  if (len <= MAX_WORD_LENGTH && len >= MIN_WORD_LENGTH)\n    {\n");
-  ACE_OS::printf ("      unsigned int const key = %s (str, len);\n\n", option.hash_name ());
+    {
+      ACE_OS::printf ("  if (len <= MAX_WORD_LENGTH && len >= MIN_WORD_LENGTH)\n    {\n");
+    }
+  ACE_OS::printf ("      %s const key = %s (str, len);\n\n",
+                  generated_size_type (), option.hash_name ().c_str ());
   if (!option[OPTIMIZE])
-    ACE_OS::printf ("      if (key <= MAX_HASH_VALUE && key >= MIN_HASH_VALUE)\n");
+    {
+      ACE_OS::printf ("      if (key <= MAX_HASH_VALUE && key >= MIN_HASH_VALUE)\n");
+    }
   ACE_OS::printf ("        {\n");
 
   if (option[DUP] && total_duplicates > 0)
     {
       int pointer_and_type_enabled = option[POINTER] && option[TYPE];
 
-      ACE_OS::printf ("          int slot = lookup[key];\n\n"
-              "          if (slot >= 0 && slot < WORDLIST_SIZE)\n");
+      ACE_OS::printf ("          int const slot = lookup[key];\n\n");
+      ACE_OS::printf ("          if (slot >= 0 && slot < static_cast<int> (wordlist.size ()))\n");
       if (option[OPTIMIZE])
-        ACE_OS::printf ("            return %swordlist[slot];\n", option[TYPE] && option[POINTER] ? "&" : "");
+        {
+          ACE_OS::printf ("            return %swordlist[slot]%s;\n",
+                          pointer_and_type_enabled ? generated_address_prefix () : "",
+                          pointer_and_type_enabled ? generated_address_suffix () : "");
+        }
       else
         {
           ACE_OS::printf ("            {\n"
-                  "              %schar *s = wordlist[slot]", option[CONSTANT] || pointer_and_type_enabled == 0 ? "const " : "");
-          if (ACE_OS::strcmp (array_type_, Key_List::default_array_type) != 0)
-            ACE_OS::printf (".%s", option.key_name ());
+                          "              %s *s = wordlist[slot]",
+                          option[CONSTANT] || pointer_and_type_enabled == 0
+                            ? "char const" : "char");
+          if (this->array_type_ != Key_List::default_array_type)
+            {
+              ACE_OS::printf (".%s", option.key_name ().c_str ());
+            }
 
-          ACE_OS::printf (";\n\n              if (%s%s == *s && !ACE_OS::%s)\n                return %s;\n            }\n",
-                  option[LENTABLE] ? "len == lengthtable[key]\n              && " : "",
-                  option[STRCASECMP] ? "charmap[*str]" : "*str",
-                  option[COMP] ? (option[STRCASECMP] ? "strncasecmp (str + 1, s + 1, len - 1)" : "strncmp (str + 1, s + 1, len - 1)")
-                  : (option[STRCASECMP] ? "strcasecmp (str + 1, s + 1)" : "strcmp (str + 1, s + 1)"),
-                  option[TYPE] && option[POINTER] ? "&wordlist[slot]" : "s");
+          std::string comparison = string_comparison_expression (
+            option[STRCASECMP], option[COMP], "str", "s",
+            option[LENTABLE] && !option[DUP]);
+          if (option[LENTABLE] && !option[DUP])
+            {
+              comparison = "len == lengthtable[key] && " + comparison;
+            }
+
+          ACE_OS::printf (";\n\n              if (%s)\n"
+                         "                {\n"
+                         "                  return %s%s%s;\n"
+                         "                }\n            }\n",
+                  comparison.c_str (),
+                  pointer_and_type_enabled ? generated_address_prefix () : "",
+                  pointer_and_type_enabled ? "wordlist[slot]" : "s",
+                  pointer_and_type_enabled ? generated_address_suffix () : "");
           ACE_OS::printf ("          else if (slot < 0 && slot >= -MAX_HASH_VALUE)\n"
-                  "            return 0;\n");
+                          "            {\n"
+                          "              return %s;\n"
+                          "            }\n",
+                          generated_null_pointer ());
         }
-      ACE_OS::printf ("          else\n            {\n"
-              "              unsigned int offset = key + slot + (slot > 0 ? -MAX_HASH_VALUE : MAX_HASH_VALUE);\n"
-              "              %s%s*base = &wordlist[-lookup[offset]];\n"
-              "              %s%s*ptr = base + -lookup[offset + 1];\n\n"
-              "              while (--ptr >= base)\n                ",
-              option[CONSTANT] || pointer_and_type_enabled == 0 ? "const " : "", struct_tag,
-              option[CONSTANT] || pointer_and_type_enabled == 0 ? "const " : "", struct_tag);
-      if (ACE_OS::strcmp (array_type_, Key_List::default_array_type) != 0)
+      ACE_OS::printf ("          else\n            {\n");
+      ACE_OS::printf ("              size_t const offset = slot > 0\n"
+                      "                ? key + static_cast<size_t> (slot) - MAX_HASH_VALUE\n"
+                      "                : key + MAX_HASH_VALUE - static_cast<size_t> (-slot);\n");
+      if (this->array_type_ == Key_List::default_array_type)
         {
-          if (option[COMP])
-              ACE_OS::printf ("if (%s == *ptr->%s && !ACE_OS::%s (str + 1, ptr->%s + 1, len - 1",
-                      option[STRCASECMP] ? "charmap[*str]" : "*str", option.key_name (),
-                      option[STRCASECMP] ? "strncasecmp" : "strncmp", option.key_name ());
-          else
-              ACE_OS::printf ("if (%s == *ptr->%s && !ACE_OS::%s (str + 1, ptr->%s + 1",
-                      option[STRCASECMP] ? "charmap[*str]" : "*str", option.key_name (),
-                      option[STRCASECMP] ? "strcasecmp" : "strcmp", option.key_name ());
+          char const *base_type = option[CONSTANT]
+            ? "char const * const * const"
+            : pointer_and_type_enabled ? "char ** const" : "char const ** const";
+          char const *ptr_type = option[CONSTANT]
+            ? "char const * const *"
+            : pointer_and_type_enabled ? "char **" : "char const **";
+          ACE_OS::printf ("              %s base = %swordlist[-lookup[offset]]%s;\n"
+                          "              %s ptr = base + -lookup[offset + 1];\n\n"
+                          "              while (--ptr >= base)\n"
+                          "                {\n"
+                          "                  ",
+                          base_type,
+                          generated_address_prefix (),
+                          generated_address_suffix (),
+                          ptr_type);
         }
       else
-        ACE_OS::printf (option[STRCASECMP] ? "if (charmap[*str] == **ptr && !ACE_OS::%s" : "if (*str == **ptr && !ACE_OS::%s",
-                option[COMP]
-                ? (option[STRCASECMP] ? "strncasecmp (str + 1, *ptr + 1, len - 1" : "strncmp (str + 1, *ptr + 1, len - 1")
-                : (option[STRCASECMP] ? "strcasecmp (str + 1, *ptr + 1" : "strcmp (str + 1, *ptr + 1"));
-      ACE_OS::printf ("))\n                  return %sptr;"
-              "\n            }\n        }\n    %s\n}\n", ACE_OS::strcmp (array_type_,
-              Key_List::default_array_type) == 0 ? "*" : "", option[OPTIMIZE] ? "" : "}\n  return 0;");
+        {
+          char const *element_const = option[CONSTANT] || pointer_and_type_enabled == 0
+            ? "const " : "";
+          ACE_OS::printf ("              %s%s* const base = %swordlist[-lookup[offset]]%s;\n"
+                          "              %s%s*ptr = base + -lookup[offset + 1];\n\n"
+                          "              while (--ptr >= base)\n"
+                          "                {\n"
+                          "                  ",
+                          this->struct_tag.c_str (),
+                          element_const,
+                          generated_address_prefix (),
+                          generated_address_suffix (),
+                          this->struct_tag.c_str (),
+                          element_const);
+        }
+      std::string const keyword = this->array_type_ != Key_List::default_array_type
+        ? "ptr->" + std::string (option.key_name ())
+        : "*ptr";
+      std::string const comparison = string_comparison_expression (
+        option[STRCASECMP], option[COMP], "str", keyword,
+        option[LENTABLE] && !option[DUP]);
+      ACE_OS::printf ("if (%s)\n"
+                      "                  {\n"
+                      "                    return %sptr;\n"
+                      "                  }\n"
+                      "                }\n"
+                      "            }\n        }\n    %s\n}\n",
+              comparison.c_str (),
+              this->array_type_ == Key_List::default_array_type ? "*" : "",
+              option[OPTIMIZE] ? "return nullptr;" : generated_null_return ());
     }
   else
     {
       if (option[OPTIMIZE])
-        ACE_OS::printf ("          return %swordlist[key]", option[TYPE] && option[POINTER] ? "&" : "");
+        {
+          ACE_OS::printf ("          return %swordlist[key]%s",
+                          option[TYPE] && option[POINTER] ? generated_address_prefix () : "",
+                          option[TYPE] && option[POINTER] ? generated_address_suffix () : "");
+        }
       else
         {
           int pointer_and_type_enabled = option[POINTER] && option[TYPE];
 
-          ACE_OS::printf ("          %schar *s = wordlist[key]", option[CONSTANT] || pointer_and_type_enabled == 0 ? "const " : "");
+          ACE_OS::printf ("          %s *s = wordlist[key]",
+                          option[CONSTANT] || pointer_and_type_enabled == 0
+                            ? "char const" : "char");
 
-          if (ACE_OS::strcmp (array_type_, Key_List::default_array_type) != 0)
-            ACE_OS::printf (".%s", option.key_name ());
+          if (this->array_type_ != Key_List::default_array_type)
+            {
+              ACE_OS::printf (".%s", option.key_name ().c_str ());
+            }
 
-          ACE_OS::printf (";\n\n          if (%s%s == *s && !ACE_OS::%s)\n            return %s",
-                  option[LENTABLE] ? "len == lengthtable[key]\n              && " : "",
-                  option[STRCASECMP] ? "charmap[*str]" : "*str",
-                  option[COMP]
-                  ? (option[STRCASECMP] ? "strncasecmp (str + 1, s + 1, len - 1)" : "strncmp (str + 1, s + 1, len - 1)")
-                  : (option[STRCASECMP] ? "strcasecmp (str + 1, s + 1)" : "strcmp (str + 1, s + 1)"),
-                  option[TYPE] && option[POINTER] ? "&wordlist[key]" : "s");
+          std::string comparison = string_comparison_expression (
+            option[STRCASECMP], option[COMP], "str", "s",
+            option[LENTABLE] && !option[DUP]);
+          if (option[LENTABLE] && !option[DUP])
+            {
+              comparison = "len == lengthtable[key] && " + comparison;
+            }
+          ACE_OS::printf (";\n\n          if (%s)\n            {\n              return %s%s%s",
+                  comparison.c_str (),
+                  option[TYPE] && option[POINTER] ? generated_address_prefix () : "",
+                  option[TYPE] && option[POINTER] ? "wordlist[key]" : "s",
+                  option[TYPE] && option[POINTER] ? generated_address_suffix () : "");
         }
-      ACE_OS::printf (";\n        }\n    %s\n}\n", option[OPTIMIZE] ? "" : "}\n  return 0;");
-    }
-}
-
-// Output the table and the functions that map upper case into lower case!
-
-void
-Key_List::output_strcasecmp ()
-{
-  ACE_OS::printf ("%s",
-          "/* This array is designed for mapping upper and lower case letter\n"
-          " * together for a case independent comparison.  The mappings are\n"
-          " * based upon ascii character sequences.\n */"
-          "static char charmap[] = {\n"
-          "   '\\000', '\\001', '\\002', '\\003', '\\004', '\\005', '\\006', '\\007',\n"
-          "   '\\010', '\\011', '\\012', '\\013', '\\014', '\\015', '\\016', '\\017',\n"
-          "   '\\020', '\\021', '\\022', '\\023', '\\024', '\\025', '\\026', '\\027',\n"
-          "   '\\030', '\\031', '\\032', '\\033', '\\034', '\\035', '\\036', '\\037',\n"
-          "   '\\040', '\\041', '\\042', '\\043', '\\044', '\\045', '\\046', '\\047',\n"
-          "   '\\050', '\\051', '\\052', '\\053', '\\054', '\\055', '\\056', '\\057',\n"
-          "   '\\060', '\\061', '\\062', '\\063', '\\064', '\\065', '\\066', '\\067',\n"
-          "   '\\070', '\\071', '\\072', '\\073', '\\074', '\\075', '\\076', '\\077',\n"
-          "   '\\100', '\\141', '\\142', '\\143', '\\144', '\\145', '\\146', '\\147',\n"
-          "   '\\150', '\\151', '\\152', '\\153', '\\154', '\\155', '\\156', '\\157',\n"
-          "   '\\160', '\\161', '\\162', '\\163', '\\164', '\\165', '\\166', '\\167',\n"
-          "   '\\170', '\\171', '\\172', '\\133', '\\134', '\\135', '\\136', '\\137',\n"
-          "   '\\140', '\\141', '\\142', '\\143', '\\144', '\\145', '\\146', '\\147',\n"
-          "   '\\150', '\\151', '\\152', '\\153', '\\154', '\\155', '\\156', '\\157',\n"
-          "   '\\160', '\\161', '\\162', '\\163', '\\164', '\\165', '\\166', '\\167',\n"
-          "   '\\170', '\\171', '\\172', '\\173', '\\174', '\\175', '\\176', '\\177',\n"
-          "   '\\200', '\\201', '\\202', '\\203', '\\204', '\\205', '\\206', '\\207',\n"
-          "   '\\210', '\\211', '\\212', '\\213', '\\214', '\\215', '\\216', '\\217',\n"
-          "   '\\220', '\\221', '\\222', '\\223', '\\224', '\\225', '\\226', '\\227',\n"
-          "   '\\230', '\\231', '\\232', '\\233', '\\234', '\\235', '\\236', '\\237',\n"
-          "   '\\240', '\\241', '\\242', '\\243', '\\244', '\\245', '\\246', '\\247',\n"
-          "   '\\250', '\\251', '\\252', '\\253', '\\254', '\\255', '\\256', '\\257',\n"
-          "   '\\260', '\\261', '\\262', '\\263', '\\264', '\\265', '\\266', '\\267',\n"
-          "   '\\270', '\\271', '\\272', '\\273', '\\274', '\\275', '\\276', '\\277',\n"
-          "   '\\300', '\\341', '\\342', '\\343', '\\344', '\\345', '\\346', '\\347',\n"
-          "   '\\350', '\\351', '\\352', '\\353', '\\354', '\\355', '\\356', '\\357',\n"
-          "   '\\360', '\\361', '\\362', '\\363', '\\364', '\\365', '\\366', '\\367',\n"
-          "   '\\370', '\\371', '\\372', '\\333', '\\334', '\\335', '\\336', '\\337',\n"
-          "   '\\340', '\\341', '\\342', '\\343', '\\344', '\\345', '\\346', '\\347',\n"
-          "   '\\350', '\\351', '\\352', '\\353', '\\354', '\\355', '\\356', '\\357',\n"
-          "   '\\360', '\\361', '\\362', '\\363', '\\364', '\\365', '\\366', '\\367',\n"
-          "   '\\370', '\\371', '\\372', '\\373', '\\374', '\\375', '\\376', '\\377',\n};\n\nstatic int\n");
-  if (option[COMP])
-    {
-      ACE_OS::printf ("%s", option[ANSI]
-              ? "strncasecmp (char *s1, char *s2, int n)"
-              : "strncasecmp (s1, s2, n)\n     char *s1, *s2;\n     int n;");
-      ACE_OS::printf ("\n{\n  char *cm = charmap;\n\n  while (--n >= 0 && cm[*s1] == cm[*s2++])\n"
-              "    if (*s1++ == '\\0')\n      return 0;\n"
-              "\n  return n < 0 ? 0 : cm[*s1] - cm[*--s2];\n}\n\n");
-    }
-  else
-    {
-      ACE_OS::printf ("%s", option[ANSI]
-              ? "strcasecmp (char *s1, char *s2)"
-              : "strcasecmp (s1, s2)\n     char *s1, *s2;");
-      ACE_OS::printf ("\n{\n  char *cm = charmap;\n\n  while (cm[*s1] == cm[*s2++])\n"
-              "    if (*s1++ == '\\0')\n      return 0;\n"
-              "\n  return cm[*s1] - cm[*--s2];\n}\n\n");
+      ACE_OS::printf (";");
+      if (!option[OPTIMIZE])
+        {
+          ACE_OS::printf ("\n            }");
+        }
+      ACE_OS::printf ("\n        }\n    %s\n}\n", option[OPTIMIZE] ? "" : generated_null_return ());
     }
 }
 
@@ -1636,40 +1996,64 @@ int
 Key_List::output ()
 {
   if (option[BINARYSEARCH])
-    // Generate code binary search.
-    this->output_binary_search_function ();
+    {
+      // Generate code binary search.
+      this->output_binary_search_function ();
+    }
   else if (option[LINEARSEARCH])
-    // Generate code for linear search.
-    this->output_linear_search_function ();
+    {
+      // Generate code for linear search.
+      this->output_linear_search_function ();
+    }
   else
     {
       // Generate the usual GPERF things.
-      ACE_OS::printf ("%s\n", include_src);
+      ACE_OS::printf ("%s\n", this->include_src.c_str ());
 
       // Get prototype for strncmp() and strcmp().
-      if (!option[SKIPSTRINGH])
-        ACE_OS::printf ("#include \"ace/OS_NS_string.h\"\n");
+      if (!option[SKIPSTDCSTRING])
+        {
+          ACE_OS::printf ("#include <cstring>\n");
+        }
+      if (!option[SKIPCPP17HEADERS])
+        {
+          ACE_OS::printf ("#include <array>\n#include <cstddef>\n#include <memory>\n");
+        }
+      if (!option[SKIPSTRINGH] && option[STRCASECMP])
+        {
+          ACE_OS::printf ("#include \"ace/OS_NS_strings.h\"\n");
+        }
 
       // Output type declaration now, reference it later on....
       if (option[TYPE] && !option[NOTYPE])
-        ACE_OS::printf ("%s;\n",
-                array_type_);
+        {
+          ACE_OS::printf ("%s;\n",
+                          this->array_type_.c_str ());
+        }
+
+      if (option[STRCASECMP])
+        {
+          output_charmap ();
+        }
 
       output_min_max ();
 
-      if (option[STRCASECMP])
-        output_strcasecmp ();
-
       // Class definition if -M is *not* enabled.
-      if (option[CPLUSPLUS] && !option[SKIPCLASS])
-        ACE_OS::printf ("class %s\n{\nprivate:\n"
-                "  static unsigned int %s (const char *str, unsigned int len);\npublic:\n"
-                "  static %s%s%s (const char *str, unsigned int len);\n};\n\n",
-                option.class_name (),
-                option.hash_name (),
-                option[CONSTANT] ? "const " : "",
-                return_type,
-                option.function_name ());
+      if (!option[SKIPCLASS])
+        {
+          ACE_OS::printf ("class %s\n{\nprivate:\n"
+                          "  static %s %s (char const *str, %s len);\npublic:\n"
+                          "  static ",
+                          option.class_name ().c_str (),
+                          generated_size_type (),
+                          option.hash_name ().c_str (),
+                          generated_size_type ());
+          output_return_type (this->return_type.c_str (),
+                              option[CONSTANT] || !(option[POINTER] && option[TYPE]));
+          ACE_OS::printf (" %s (char const *str, %s len);\n};\n\n",
+                          option.function_name ().c_str (),
+                          generated_size_type ());
+        }
 
       output_hash_function ();
 
@@ -1714,40 +2098,39 @@ Key_List::output ()
 
       int pointer_and_type_enabled = option[POINTER] && option[TYPE];
 
-      ACE_OS::printf ("%s%s\n",
-                      option[CONSTANT] || pointer_and_type_enabled == 0 ? "const " : "",
-                      return_type);
-      if (option[CPLUSPLUS])
-        ACE_OS::printf ("%s::", option.class_name ());
+      if (option[CONSTANT] || pointer_and_type_enabled == 0)
+        {
+          output_return_type (this->return_type.c_str (),
+                              option[CONSTANT] || pointer_and_type_enabled == 0);
+        }
+      else
+        {
+          ACE_OS::printf ("%s", this->return_type.c_str ());
+        }
+      ACE_OS::printf ("\n");
+      ACE_OS::printf ("%s::", option.class_name ().c_str ());
 
-      ACE_OS::printf (option[ANSI]
-              ? "%s (const char *str, unsigned int len)\n{\n"
-              : "%s (str, len)\n     char *str;\n     unsigned int len;\n{\n",
-              option.function_name ());
+      ACE_OS::printf ("%s (char const *str, %s len)\n{\n",
+                      option.function_name ().c_str (), generated_size_type ());
 
       if (option[ENUM] && !option[GLOBAL])
-        ACE_OS::printf ("  enum\n    {\n"
-                "      TOTAL_KEYWORDS = %d,\n"
-                "      MIN_WORD_LENGTH = %d,\n"
-                "      MAX_WORD_LENGTH = %d,\n"
-                "      MIN_HASH_VALUE = %d,\n"
-                "      MAX_HASH_VALUE = %d,\n"
-                "      HASH_VALUE_RANGE = %d,\n"
-                "      DUPLICATES = %d,\n"
-                "      WORDLIST_SIZE = %d\n    };\n\n",
-                total_keys, min_key_len, max_key_len, min_hash_value,
-                max_hash_value, max_hash_value - min_hash_value + 1,
-                total_duplicates ? total_duplicates + 1 : 0, total_keys + min_hash_value);
+        {
+          this->output_cpp17_constants (false);
+        }
       // Use the switch in place of lookup table.
       if (option[SWITCH])
-        output_switch ();
+        {
+          output_switch ();
+        }
       // Use the lookup table, in place of switch.
       else
         {
           if (!option[GLOBAL])
             {
               if (option[LENTABLE])
-                output_keylength_table ();
+                {
+                  output_keylength_table ();
+                }
               output_keyword_table ();
             }
           if (!option[GLOBAL])
@@ -1770,7 +2153,9 @@ Key_List::output ()
                 }
             }
           else
-            output_lookup_function ();
+            {
+              output_lookup_function ();
+            }
         }
 
       if (additional_code)
@@ -1780,9 +2165,13 @@ Key_List::output ()
               int c = getchar ();
 
               if (c == EOF)
-                break;
+                {
+                  break;
+                }
               else
-                putchar (c);
+                {
+                  putchar (c);
+                }
             }
         }
       ACE_OS::fflush (stdout);
@@ -1814,7 +2203,7 @@ Key_List::string_sort ()
       List_Node *curr;
       if(ptr->link)
         {
-          List_Node *last_node = nullptr;
+          List_Node *last_node {};
 
           for(curr = ptr->link; curr; curr = curr->link)
             {
@@ -1823,7 +2212,9 @@ Key_List::string_sort ()
 
               // Save the pointer for the last node.
               if (curr->link == nullptr)
-                last_node = curr;
+                {
+                  last_node = curr;
+                }
             }
 
           // Set the pointers, correctly.
@@ -1852,7 +2243,6 @@ Key_List::string_sort ()
   key_sort = 0;
 }
 
-
 // Dumps the key list to stderr stream.
 
 void
@@ -1866,14 +2256,14 @@ Key_List::dump ()
               total_duplicates ? total_duplicates + 1 : 0,
               max_key_len));
 
-  u_int keysig_width = option.max_keysig_size () > ACE_OS::strlen ("keysig")
+  u_int keysig_width = option.max_keysig_size () > std::strlen ("keysig")
     ? option.max_keysig_size ()
-    : static_cast<u_int> (ACE_OS::strlen ("keysig"));
+    : static_cast<u_int> (std::strlen ("keysig"));
 
   size_t key_length = this->max_key_length ();
-  size_t keyword_width = key_length > ACE_OS::strlen ("keysig")
+  size_t keyword_width = key_length > std::strlen ("keysig")
     ? key_length
-    : ACE_OS::strlen ("keysig");
+    : std::strlen ("keysig");
 
   ACE_DEBUG ((LM_DEBUG,
               "\nList contents are:\n(hash value, key length, slot, %*s, %*s, duplicates):\n",
@@ -1890,9 +2280,9 @@ Key_List::dump ()
                   ptr->length,
                   ptr->slot,
                   keysig_width,
-                  ptr->keysig,
+                  ptr->keysig.c_str (),
                   keyword_width,
-                  ptr->key));
+                  ptr->key.c_str ()));
 
       List_Node *dup = ptr->link;
       if (dup)
@@ -1900,9 +2290,11 @@ Key_List::dump ()
           for (;
                dup != nullptr;
                dup = dup->link)
-            ACE_DEBUG ((LM_DEBUG,
-                        " %s",
-                        dup->key));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          " %s",
+                          dup->key.c_str ()));
+            }
         }
       ACE_DEBUG ((LM_DEBUG,
                   "\n"));
@@ -1914,16 +2306,11 @@ Key_List::dump ()
 // Simple-minded constructor action here...
 
 Key_List::Key_List ()
-  : head (nullptr),
-    total_duplicates (0),
-    array_type_ (dup_string (Key_List::default_array_type)),
-    return_type (dup_string (Key_List::default_return_type)),
-    struct_tag (dup_string (Key_List::default_array_type)),
+  : array_type_ (Key_List::default_array_type),
+    return_type (Key_List::default_return_type),
+    struct_tag (Key_List::default_array_type),
     max_key_len (INT_MIN),
-    min_key_len (INT_MAX),
-    key_sort (0),
-    additional_code (0),
-    total_keys (1)
+    min_key_len (INT_MAX)
 {
 }
 

@@ -7,9 +7,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO::CSD::TP_Collocated_Synch_Request::~TP_Collocated_Synch_Request()
-{
-}
+TAO::CSD::TP_Collocated_Synch_Request::~TP_Collocated_Synch_Request () = default;
 
 
 void
@@ -19,7 +17,7 @@ TAO::CSD::TP_Collocated_Synch_Request::dispatch_i()
     {
       this->do_dispatch();
     }
-  catch (const ::CORBA::Exception& ex)
+  catch (::CORBA::Exception const &ex)
     {
       // We need to save off a copy of the exception.
       this->exception_ = ex._tao_duplicate();

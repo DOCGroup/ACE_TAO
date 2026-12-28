@@ -67,6 +67,9 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 
 #include "TAO_IDL_FE_Export.h"
 
+#include <cstddef>
+#include <vector>
+
 class UTL_Scope;
 class UTL_IdList;
 class AST_Decl;
@@ -80,34 +83,38 @@ class TAO_IDL_FE_Export UTL_ScopeStack
 {
 public:
   UTL_ScopeStack ();
-  ~UTL_ScopeStack ();
+  ~UTL_ScopeStack () = default;
+  UTL_ScopeStack (UTL_ScopeStack const&) = delete;
+  UTL_ScopeStack (UTL_ScopeStack&&) = delete;
+  UTL_ScopeStack& operator= (UTL_ScopeStack const&) = delete;
+  UTL_ScopeStack& operator= (UTL_ScopeStack&&) = delete;
 
-  /// The initial capacity and how much to increment the capacity when needed.
-  static const size_t increments;
+  /// The initial capacity reserved for scope stack entries.
+  static constexpr size_t increments = 64;
 
-  // Return top element.
-  UTL_Scope *top ();
+  /// Return top element.
+  UTL_Scope *top () const;
 
-  // Pop top element.
+  /// Pop top element.
   void pop ();
 
-  // Clear entire stack.
+  /// Clear entire stack.
   void clear ();
 
-  // Push an element on the stack and return stack.
+  /// Push an element on the stack and return stack.
   UTL_ScopeStack *push (UTL_Scope *el);
 
-  // How deep is the stack now?
-  unsigned long depth ();
+  /// How deep is the stack now?
+  size_t depth () const;
 
-  // Return bottom element.
-  UTL_Scope *bottom ();
+  /// Return bottom element.
+  UTL_Scope *bottom () const;
 
-  // Return (top - 1) element.
-  UTL_Scope *next_to_top ();
+  /// Return (top - 1) element.
+  UTL_Scope *next_to_top () const;
 
-  // return topmost non-NULL element.
-  UTL_Scope *top_non_null ();
+  /// return topmost non-NULL element.
+  UTL_Scope *top_non_null () const;
 
   /**
    * Call lookup_by_name on all the scopes from the top down.
@@ -117,13 +124,7 @@ public:
 
 private:
   // Store scopes stack
-  UTL_Scope **pd_stack_data;
-
-  // How many allocated?
-  unsigned long pd_stack_data_nalloced;
-
-  // How many used?
-  unsigned long pd_stack_top;
+  std::vector<UTL_Scope *> pd_stack_data;
 
   // Friend active iterator class for UTL_ScopeStack.
   friend class UTL_ScopeStackActiveIterator;
@@ -133,23 +134,23 @@ private:
 class TAO_IDL_FE_Export UTL_ScopeStackActiveIterator
 {
 public:
-  UTL_ScopeStackActiveIterator (UTL_ScopeStack &s);
+  explicit UTL_ScopeStackActiveIterator (UTL_ScopeStack &s);
 
-  // Advance to next element.
+  /// Advance to next element.
   void next ();
 
-  // Get current item.
-  UTL_Scope* item ();
+  /// Get current item.
+  UTL_Scope* item () const;
 
-  // Is the iteration finished?
+  /// Is the iteration finished?
   bool is_done () const;
 
 private:
   // On what to iterate?
   UTL_ScopeStack &source;
 
-  // Where are we in iteration?
-  long il;
+  // How many elements remain to be visited?
+  size_t remaining;
 };
 
 #endif           // _UTL_STACK_UTL_STACK_HH

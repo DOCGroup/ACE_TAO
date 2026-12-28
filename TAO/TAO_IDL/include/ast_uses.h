@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #ifndef AST_USES_H
 #define AST_USES_H
 
@@ -7,24 +6,25 @@
 class TAO_IDL_FE_Export AST_Uses : public virtual AST_Field
 {
 public:
+  AST_Uses () = delete;
+  AST_Uses (AST_Uses const &) = delete;
+  AST_Uses (AST_Uses &&) = delete;
+  AST_Uses &operator= (AST_Uses const &) = delete;
+  AST_Uses &operator= (AST_Uses &&) = delete;
   AST_Uses (UTL_ScopedName *n,
             AST_Type *uses_type,
             bool is_multiple);
-
-  virtual ~AST_Uses ();
+  ~AST_Uses () override;
 
   // Data Accessors.
   AST_Type *uses_type () const;
   bool is_multiple () const;
 
-  // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &o);
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
-  // Cleanup.
-  virtual void destroy ();
+  void destroy () override;
 
   static AST_Decl::NodeType const NT;
 

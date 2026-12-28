@@ -1,38 +1,32 @@
-
-//=============================================================================
 /**
- *  @file    ub_struct_seq.h
- *
- *   Tests unbounded struct sequence
- *
+ *  @file ub_struct_seq.h
+ *   @brief Tests unbounded struct sequence
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef ALT_MAPPING_TEST_UNBOUNED_STRUCT_SEQUENCE_H
 #define ALT_MAPPING_TEST_UNBOUNED_STRUCT_SEQUENCE_H
 
 #include "alt_mappingC.h"
 
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
-//           test unbounded sequence of structs
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
-
+/// Tests an unbounded sequence of structs.
 class Test_Unbounded_Struct_Sequence
 {
 public:
   /// ctor
   Test_Unbounded_Struct_Sequence ();
-
   /// dtor
   ~Test_Unbounded_Struct_Sequence ();
+  Test_Unbounded_Struct_Sequence (Test_Unbounded_Struct_Sequence const &) = delete;
+  Test_Unbounded_Struct_Sequence (Test_Unbounded_Struct_Sequence &&) = delete;
+  Test_Unbounded_Struct_Sequence &operator= (Test_Unbounded_Struct_Sequence const &) = delete;
+  Test_Unbounded_Struct_Sequence &operator= (Test_Unbounded_Struct_Sequence &&) = delete;
 
   /// run the SII test
   int run_sii_test (Alt_Mapping_ptr objref);
 
   /// return operation name
-  const char *opname () const;
+  char const *opname () const;
 
   /// set values for parameters
   int init_parameters (Alt_Mapping_ptr objref);
@@ -48,11 +42,11 @@ public:
 
 protected:
   /// compare
-  CORBA::Boolean compare (const Alt_Mapping::StructSeq &s1,
-                          const Alt_Mapping::StructSeq &s2);
+  CORBA::Boolean compare (Alt_Mapping::StructSeq const &s1,
+                          Alt_Mapping::StructSeq const &s2);
 
   /// print individual sequence
-  void print_sequence (const Alt_Mapping::StructSeq &s);
+  void print_sequence (Alt_Mapping::StructSeq const &s);
 
 private:
  char *opname_;

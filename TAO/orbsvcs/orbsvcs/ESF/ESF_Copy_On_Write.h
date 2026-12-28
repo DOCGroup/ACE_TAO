@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   ESF_Copy_On_Write.h
- *
+ *  @file ESF_Copy_On_Write.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  *  http://doc.ece.uci.edu/~coryan/EC/index.html
@@ -41,8 +38,6 @@ private:
   CORBA::ULong refcount_;
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_ESF_Copy_On_Write_Read_Guard
  *
@@ -56,12 +51,9 @@ template<class COLLECTION, class ITERATOR, class ACE_LOCK>
 class TAO_ESF_Copy_On_Write_Read_Guard
 {
 public:
-  /// Constructor
-  typedef TAO_ESF_Copy_On_Write_Collection<COLLECTION,ITERATOR> Collection;
+  using Collection = TAO_ESF_Copy_On_Write_Collection<COLLECTION, ITERATOR>;
   TAO_ESF_Copy_On_Write_Read_Guard (ACE_LOCK &mutex,
                                     Collection *&collection);
-
-  /// Destructor
   ~TAO_ESF_Copy_On_Write_Read_Guard ();
 
   Collection *collection;
@@ -69,8 +61,6 @@ public:
 private:
   ACE_LOCK &mutex;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_ESF_Copy_On_Write_Write_Guard
@@ -85,16 +75,17 @@ template<class COLLECTION, class ITERATOR, ACE_SYNCH_DECL>
 class TAO_ESF_Copy_On_Write_Write_Guard
 {
 public:
-  /// Constructor
-  typedef TAO_ESF_Copy_On_Write_Collection<COLLECTION,ITERATOR> Collection;
+  using Collection = TAO_ESF_Copy_On_Write_Collection<COLLECTION, ITERATOR>;
   TAO_ESF_Copy_On_Write_Write_Guard (ACE_SYNCH_MUTEX_T &mutex,
                                      ACE_SYNCH_CONDITION_T &cond,
                                      int &pending_writes,
                                      int &writing_flag,
                                      Collection*& collection);
-
-  /// Destructor
   ~TAO_ESF_Copy_On_Write_Write_Guard ();
+  TAO_ESF_Copy_On_Write_Write_Guard (TAO_ESF_Copy_On_Write_Write_Guard const &) = delete;
+  TAO_ESF_Copy_On_Write_Write_Guard (TAO_ESF_Copy_On_Write_Write_Guard &&) = delete;
+  TAO_ESF_Copy_On_Write_Write_Guard &operator= (TAO_ESF_Copy_On_Write_Write_Guard const &) = delete;
+  TAO_ESF_Copy_On_Write_Write_Guard &operator= (TAO_ESF_Copy_On_Write_Write_Guard &&) = delete;
 
   Collection *copy;
 
@@ -105,8 +96,6 @@ private:
   int &writing_flag;
   Collection *&collection;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_ESF_Copy_On_Write
@@ -121,32 +110,35 @@ template<class PROXY, class COLLECTION, class ITERATOR, ACE_SYNCH_DECL>
 class TAO_ESF_Copy_On_Write : public TAO_ESF_Proxy_Collection<PROXY>
 {
 public:
-  /// Constructor
-  typedef TAO_ESF_Copy_On_Write_Read_Guard<COLLECTION,ITERATOR,ACE_SYNCH_MUTEX_T> Read_Guard;
-  typedef TAO_ESF_Copy_On_Write_Write_Guard<COLLECTION,ITERATOR,ACE_SYNCH_USE> Write_Guard;
+  using Read_Guard = TAO_ESF_Copy_On_Write_Read_Guard<COLLECTION, ITERATOR, ACE_SYNCH_MUTEX_T>;
+  using Write_Guard = TAO_ESF_Copy_On_Write_Write_Guard<COLLECTION, ITERATOR, ACE_SYNCH_USE>;
   TAO_ESF_Copy_On_Write ();
+  ~TAO_ESF_Copy_On_Write () override;
+  TAO_ESF_Copy_On_Write (TAO_ESF_Copy_On_Write const &) = delete;
+  TAO_ESF_Copy_On_Write (TAO_ESF_Copy_On_Write &&) = delete;
+  TAO_ESF_Copy_On_Write &operator= (TAO_ESF_Copy_On_Write const &) = delete;
+  TAO_ESF_Copy_On_Write &operator= (TAO_ESF_Copy_On_Write &&) = delete;
 
-  /// Destructor
-  ~TAO_ESF_Copy_On_Write ();
+  /// @name The TAO_ESF_Proxy methods
+  /// @{
+  void for_each (TAO_ESF_Worker<PROXY> *worker) override;
+  void connected (PROXY *proxy) override;
+  void reconnected (PROXY *proxy) override;
+  void disconnected (PROXY *proxy) override;
+  void shutdown () override;
 
-  // = The TAO_ESF_Proxy methods
-  virtual void for_each (TAO_ESF_Worker<PROXY> *worker);
-  virtual void connected (PROXY *proxy);
-  virtual void reconnected (PROXY *proxy);
-  virtual void disconnected (PROXY *proxy);
-  virtual void shutdown ();
-
+  /// @}
 private:
-  typedef TAO_ESF_Copy_On_Write_Collection<COLLECTION,ITERATOR> Collection;
+  using Collection = TAO_ESF_Copy_On_Write_Collection<COLLECTION, ITERATOR>;
 
   /// A mutex to serialize access to the collection pointer.
   ACE_SYNCH_MUTEX_T mutex_;
 
   /// Number of pending writes
-  int pending_writes_;
+  int pending_writes_ {};
 
   /**
-   * If non-zero then a thread is changing the collection.  Many
+   * If true then a thread is changing the collection.  Many
    * threads can use the collection simulatenously, but only one
    * change it.
    */
@@ -156,7 +148,7 @@ private:
   ACE_SYNCH_CONDITION_T cond_;
 
   /// The collection, with reference counting added
-  Collection *collection_;
+  Collection *collection_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

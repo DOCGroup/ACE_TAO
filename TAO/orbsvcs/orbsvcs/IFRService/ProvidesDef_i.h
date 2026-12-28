@@ -1,15 +1,8 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    ProvidesDef_i.h
- *
- *  ProvidesDef servant class.
- *
+ *  @file ProvidesDef_i.h
+ *  @brief ProvidesDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_PROVIDESDEF_I_H
 #define TAO_PROVIDESDEF_I_H
@@ -38,20 +31,18 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IFRService_Export TAO_ProvidesDef_i : public virtual TAO_Contained_i
 {
 public:
-  /// Constructor
-    TAO_ProvidesDef_i (TAO_Repository_i *repoy);
+    explicit TAO_ProvidesDef_i (TAO_Repository_i *repoy);
 
-  /// Destructor
-  virtual ~TAO_ProvidesDef_i ();
+  ~TAO_ProvidesDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 
   /// From Contained_i's pure virtual function.
-  virtual CORBA::Contained::Description *describe ();
+  CORBA::Contained::Description *describe () override;
 
   /// From Contained_i's pure virtual function.
-  virtual CORBA::Contained::Description *describe_i ();
+  CORBA::Contained::Description *describe_i () override;
 
   virtual CORBA::InterfaceDef_ptr interface_type ();
 
@@ -69,5 +60,4 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 #endif /* _MSC_VER */
 
 #endif /* TAO_PROVIDESDEF_I_H */
-
 

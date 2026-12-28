@@ -1,10 +1,8 @@
-// -*- C++ -*-
-
 ACE_INLINE
 ACE_Parsed_Info::ACE_Parsed_Info ()
   : name_ (0),
     service_type_ (ACE_Service_Type::INVALID_TYPE),
-    active_ (1),
+    active_ (true),
     path_ (0),
     init_func_ (0),
     init_params_ (0)
@@ -21,7 +19,7 @@ ACE_Parsed_Info::~ACE_Parsed_Info ()
 }
 
 ACE_INLINE int
-ACE_Parsed_Info::name (const ACEXML_Char *n)
+ACE_Parsed_Info::name (ACEXML_Char const *n)
 {
   if (this->name_ == 0)
     {
@@ -31,7 +29,7 @@ ACE_Parsed_Info::name (const ACEXML_Char *n)
   return -1;
 }
 
-ACE_INLINE const ACEXML_Char *
+ACE_INLINE ACEXML_Char const *
 ACE_Parsed_Info::name ()
 {
   return this->name_;
@@ -55,20 +53,20 @@ ACE_Parsed_Info::service_type ()
 }
 
 ACE_INLINE int
-ACE_Parsed_Info::active (int a)
+ACE_Parsed_Info::active (bool a)
 {
   this->active_ = a;
   return 0;
 }
 
-ACE_INLINE int
+ACE_INLINE bool
 ACE_Parsed_Info::active ()
 {
   return this->active_;
 }
 
 ACE_INLINE int
-ACE_Parsed_Info::path (const ACEXML_Char *p)
+ACE_Parsed_Info::path (ACEXML_Char const *p)
 {
   if (this->path_ == 0)
     {
@@ -78,14 +76,14 @@ ACE_Parsed_Info::path (const ACEXML_Char *p)
   return -1;
 }
 
-ACE_INLINE const ACEXML_Char *
+ACE_INLINE ACEXML_Char const *
 ACE_Parsed_Info::path ()
 {
   return this->path_;
 }
 
 ACE_INLINE int
-ACE_Parsed_Info::init_func (const ACEXML_Char *n)
+ACE_Parsed_Info::init_func (ACEXML_Char const *n)
 {
   if (this->init_func_ == 0)
     {
@@ -95,14 +93,14 @@ ACE_Parsed_Info::init_func (const ACEXML_Char *n)
   return -1;
 }
 
-ACE_INLINE const ACEXML_Char *
+ACE_INLINE ACEXML_Char const *
 ACE_Parsed_Info::init_func ()
 {
   return this->init_func_;
 }
 
 ACE_INLINE int
-ACE_Parsed_Info::init_params (const ACEXML_Char *n)
+ACE_Parsed_Info::init_params (ACEXML_Char const *n)
 {
   if (this->init_params_ == 0)
     {
@@ -112,7 +110,7 @@ ACE_Parsed_Info::init_params (const ACEXML_Char *n)
   return -1;
 }
 
-ACE_INLINE const ACEXML_Char *
+ACE_INLINE ACEXML_Char const *
 ACE_Parsed_Info::init_params ()
 {
   return this->init_params_;

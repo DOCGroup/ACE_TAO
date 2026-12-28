@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
  *  @file PropertySeq.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -33,17 +30,15 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Notify_Serv_Export TAO_Notify_PropertySeq
 {
 public:
-  /// Constructor
   TAO_Notify_PropertySeq ();
 
-  /// Destructor
   ~TAO_Notify_PropertySeq ();
 
   /// Return 0 on success, -1 on error.
-  int init (const CosNotification::PropertySeq& prop_seq);
+  int init (CosNotification::PropertySeq const& prop_seq);
 
-  /// Find the <value> for property <name>. Returns 0 on success.
-  int find (const char* name, CosNotification::PropertyValue& value) const;
+  /// Find the @a value for property @a name. Returns 0 on success.
+  int find (char const *name, CosNotification::PropertyValue& value) const;
 
   /// Return -1 on error.
   int populate (CosNotification::PropertySeq_var& prop_seq) const;
@@ -54,11 +49,13 @@ public:
 protected:
   /// Add the value. Used by subclasses to initialize the property map from their
   /// member variables.
-  void add(const ACE_CString& name, const CORBA::Any& val);
+  void add(ACE_CString const& name, CORBA::Any const& val);
 
 protected:
   /// Property Map.
-  typedef ACE_Hash_Map_Manager <ACE_CString, CosNotification::PropertyValue, ACE_SYNCH_NULL_MUTEX> PROPERTY_MAP;
+  using PROPERTY_MAP = ACE_Hash_Map_Manager <ACE_CString,
+                                             CosNotification::PropertyValue,
+                                             ACE_SYNCH_NULL_MUTEX>;
 
   PROPERTY_MAP property_map_;
 };

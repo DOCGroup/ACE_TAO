@@ -11,17 +11,16 @@ class bug3688_Export TestBroadcaster
 {
   // public types and methods
   public:
-    /// Default constructor.
     TestBroadcaster ();
-
-    /// Destructor.
     ~TestBroadcaster () noexcept;
+    TestBroadcaster (TestBroadcaster const&) = delete;
+    TestBroadcaster (TestBroadcaster&&) = delete;
+    TestBroadcaster& operator= (TestBroadcaster const&) = delete;
+    TestBroadcaster& operator= (TestBroadcaster&&) = delete;
 
-    bool connect(
-      CORBA::ORB_ptr p_orb,
-      std::string const & rc_channelIor);
+    bool connect (CORBA::ORB_ptr p_orb, std::string const & rc_channelIor);
 
-    bool disconnect();
+    bool disconnect ();
 
     bool isConnected() const;
 
@@ -33,6 +32,5 @@ class bug3688_Export TestBroadcaster
   private:
     CosNotifyChannelAdmin::SequenceProxyPushConsumer_var mv_sequenceProxyPushConsumer;
 }; /* end of TestBroadcaster */
-
 
 #endif /* testBroadcaster_h */

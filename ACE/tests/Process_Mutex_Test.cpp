@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    Process_Mutex_Test.cpp
- *
- *  Tests an <ACE_Process_Mutex> shared between multiple child processes.
- *
+ *  @file Process_Mutex_Test.cpp
+ *  @brief Tests an @c ACE_Process_Mutex shared between multiple child processes.
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/Mutex.h"
@@ -21,7 +17,7 @@
 
 static int release_mutex = 1;
 static int child_process = 0;
-static const ACE_TCHAR *mutex_name = ACE_DEFAULT_MUTEX;
+static ACE_TCHAR const *mutex_name = ACE_DEFAULT_MUTEX;
 #if defined (__Lynx__)
 static const u_int n_processes = 4;
 #else  /* ! __Lynx__ */
@@ -80,7 +76,7 @@ acquire_release ()
   ACE_OS::strncat (mutex_check, ACE_TEXT ("_checker"), MAXPATHLEN);
 
   // Grab the lock
-  int mutex_acq = mutex.acquire ();
+  int const mutex_acq = mutex.acquire ();
   ACE_TEST_ASSERT (mutex_acq == 0);
 
   ACE_DEBUG ((LM_DEBUG,
@@ -95,7 +91,9 @@ acquire_release ()
       ACE_TEST_ASSERT (errno != EEXIST);
     }
   else
+  {
     ACE_OS::close (checker_handle);
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P) Working....\n")));
@@ -112,7 +110,7 @@ acquire_release ()
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P) Releasing the mutex %s\n"),
                   mutex_name));
-      int mutex_release = mutex.release ();
+      int const mutex_release = mutex.release ();
       ACE_TEST_ASSERT (mutex_release == 0);
     }
 }
@@ -126,7 +124,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   if (child_process)
     {
       ACE_TCHAR lognm[MAXPATHLEN];
-      int mypid (ACE_OS::getpid ());
+      int const mypid (ACE_OS::getpid ());
       ACE_OS::snprintf (lognm, MAXPATHLEN,
                         ACE_TEXT ("Process_Mutex_Test-child-%d"), mypid);
 
@@ -164,7 +162,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
       for (i = 0;
            i < n_processes;
-           i++)
+           ++i)
         {
           // Spawn the child process.
           if (children[i].spawn (options) == -1)
@@ -189,20 +187,24 @@ run_main (int argc, ACE_TCHAR *argv[])
           ACE_OS::sleep (1);
         }
 
-      for (i = 0; i < n_processes; i++)
+      for (i = 0; i < n_processes; ++i)
         {
           ACE_exitcode child_status;
           // Wait for the child processes we created to exit.
-          int wait_result = children[i].wait (&child_status);
+          int const wait_result = children[i].wait (&child_status);
           ACE_TEST_ASSERT (wait_result != -1);
           if (child_status == 0)
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("Child %d finished ok\n"),
-                        children[i].getpid ()));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("Child %d finished ok\n"),
+                          children[i].getpid ()));
+            }
           else
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("Child %d finished with status %d\n"),
-                        children[i].getpid (), child_status));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("Child %d finished with status %d\n"),
+                          children[i].getpid (), child_status));
+            }
         }
 
 #endif // ACE_HAS_PROCESS_SPAWN

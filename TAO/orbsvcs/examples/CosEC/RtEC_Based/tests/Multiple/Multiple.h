@@ -1,15 +1,8 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file   Multiple.h
- *
+ *  @file Multiple.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
- *
- * This is a test class for the Cos Event Service.
+ * @brief This is a test class for the Cos Event Service.
  */
-//=============================================================================
-
 
 #ifndef COSECMULTIPLE_H
 #define COSECMULTIPLE_H
@@ -19,6 +12,9 @@
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/CosEventChannelAdminC.h"
 
+/**
+ * @brief Base class for suppliers and consumers using the Cos Event Service.
+ */
 class Multiple
 {
  public:
@@ -29,17 +25,18 @@ class Multiple
   //   Base class for suppliers and consumers to send/receive events
   //   via the Cos Event Service.
  public:
-  /// Constructor.
   Multiple ();
-
-  /// Destructor.
   virtual ~Multiple ();
+  Multiple (Multiple const &) = delete;
+  Multiple (Multiple &&) = delete;
+  Multiple &operator= (Multiple const &) = delete;
+  Multiple &operator= (Multiple &&) = delete;
 
   /// Calls parse_args, Starts up an ORB, gets hold of the Event Service.
   /// Returns 0 on success, -1 on error.
   int init (int argc, ACE_TCHAR *argv[]);
 
-  /// Calls the ORB's <run> method.
+  /// Calls the ORB's @c run() method.
   int runORB ();
 
   /// Closes down the ORB and exits.
@@ -65,7 +62,7 @@ class Multiple
   int init_CosEC ();
 
   /// The ORB that we use.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// An instance of the name client used for resolving the factory
   /// objects.

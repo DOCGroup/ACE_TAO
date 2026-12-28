@@ -8,24 +8,23 @@
 
 #include "ace/INet/INet_Log.h"
 
-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace ACE
 {
   namespace HTTP
   {
-    const ACE_CString Request::HTTP_GET      = "GET";
-    const ACE_CString Request::HTTP_HEAD     = "HEAD";
-    const ACE_CString Request::HTTP_PUT      = "PUT";
-    const ACE_CString Request::HTTP_POST     = "POST";
-    const ACE_CString Request::HTTP_OPTIONS  = "OPTIONS";
-    const ACE_CString Request::HTTP_DELETE   = "DELETE";
-    const ACE_CString Request::HTTP_TRACE    = "TRACE";
-    const ACE_CString Request::HTTP_CONNECT  = "CONNECT";
-    const ACE_CString Request::HOST          = "Host";
-    const ACE_CString Request::COOKIE        = "Cookie";
-    const ACE_CString Request::AUTHORIZATION = "Authorization";
+    ACE_CString const Request::HTTP_GET      = "GET";
+    ACE_CString const Request::HTTP_HEAD     = "HEAD";
+    ACE_CString const Request::HTTP_PUT      = "PUT";
+    ACE_CString const Request::HTTP_POST     = "POST";
+    ACE_CString const Request::HTTP_OPTIONS  = "OPTIONS";
+    ACE_CString const Request::HTTP_DELETE   = "DELETE";
+    ACE_CString const Request::HTTP_TRACE    = "TRACE";
+    ACE_CString const Request::HTTP_CONNECT  = "CONNECT";
+    ACE_CString const Request::HOST          = "Host";
+    ACE_CString const Request::COOKIE        = "Cookie";
+    ACE_CString const Request::AUTHORIZATION = "Authorization";
 
     Request::Request()
       : method_ (HTTP_GET),
@@ -33,31 +32,29 @@ namespace ACE
       {
       }
 
-    Request::Request(const ACE_CString& version)
+    Request::Request(ACE_CString const& version)
       : Header (version),
         method_ (HTTP_GET),
         uri_ ("/")
       {
       }
 
-    Request::Request(const ACE_CString& method, const ACE_CString& uri)
+    Request::Request(ACE_CString const& method, ACE_CString const& uri)
       : method_ (method),
         uri_ (uri)
       {
       }
 
-    Request::Request(const ACE_CString& method, const ACE_CString& uri, const ACE_CString& version)
+    Request::Request(ACE_CString const& method, ACE_CString const& uri, ACE_CString const& version)
       : Header (version),
         method_ (method),
         uri_ (uri)
       {
       }
 
-    Request::~Request()
-      {
-      }
+    Request::~Request() = default;
 
-    void Request::set_host(const ACE_CString& host, u_short port)
+    void Request::set_host(ACE_CString const& host, u_short port)
       {
         ACE_CString val(host);
         val += ':';
@@ -66,7 +63,7 @@ namespace ACE
         this->set (HOST, val);
       }
 
-    void Request::add_cookie(const ACE_CString & cookie)
+    void Request::add_cookie(ACE_CString const & cookie)
       {
         this->add (COOKIE, cookie);
       }
@@ -84,17 +81,21 @@ namespace ACE
           this->get (AUTHORIZATION, auth);
           ACE_CString::ITERATOR it (auth);
           while (!it.done () && ACE_OS::ace_isspace (*it))
+          {
             ++it;
+          }
           while (!it.done () && !ACE_OS::ace_isspace (*it))
             scheme += *it++;
           while (!it.done () && ACE_OS::ace_isspace (*it))
+          {
             ++it;
+          }
           while (!it.done ())
             auth_info += *it++;
         }
       }
 
-    void Request::set_credentials(const ACE_CString& scheme, const ACE_CString& auth_info)
+    void Request::set_credentials(ACE_CString const& scheme, ACE_CString const& auth_info)
       {
         ACE_CString val (scheme);
         val += " ";
@@ -136,7 +137,9 @@ namespace ACE
         // get method
         ch = this->read_ws_field (str, method, MAX_METHOD_LENGTH);
         if (ch == eof_  || !ACE_OS::ace_isspace (ch))
-          return false; // invalid HTTP method string
+          {
+            return false; // invalid HTTP method string
+          }
         // skip whitespace
         while (ACE_OS::ace_isspace (str.peek ()))
           {
@@ -145,7 +148,9 @@ namespace ACE
         // get uri
         ch = this->read_ws_field (str, uri, MAX_URI_LENGTH);
         if (ch == eof_ || !ACE_OS::ace_isspace (ch))
-          return false; // invalid HTTP uri string
+          {
+            return false; // invalid HTTP uri string
+          }
         // skip whitespace
         while (ACE_OS::ace_isspace (str.peek ()))
           {
@@ -154,23 +159,30 @@ namespace ACE
         // get version
         ch = this->read_ws_field (str, version, MAX_VERSION_LENGTH);
         if (ch == eof_ || !ACE_OS::ace_isspace (ch))
-          return false; // invalid HTTP version string
+          {
+            return false; // invalid HTTP version string
+          }
         // skip to eol
         while (ch != '\n' && ch != eof_)
+        {
           ch = str.get ();
+        }
         // get header lines
         if (!Header::read (str))
+        {
           return false;
+        }
         // skip empty line
         ch = str.get ();
         while (ch != '\n' && ch != eof_)
+        {
           ch = str.get ();
+        }
         this->set_method (method);
         this->set_URI (uri);
         this->set_version(version);
         return true;
       }
-
   }
 }
 

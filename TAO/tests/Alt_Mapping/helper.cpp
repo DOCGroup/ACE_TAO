@@ -1,28 +1,16 @@
-
-//=============================================================================
 /**
- *  @file    helper.cpp
+ *  @file helper.cpp
  *
- *  Defines a helper class that can generate values for the parameters used
+ *  @brief Defines a helper class that can generate values for the parameters used
  *  for the Alt_Mapping example
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include "ace/OS_NS_ctype.h"
 
-const CORBA::ULong TEST_BUFSIZE = 128;
-
-Generator::Generator ()
-{
-}
-
-Generator::~Generator ()
-{
-}
+CORBA::ULong constexpr TEST_BUFSIZE = 128;
 
 CORBA::Short
 Generator::gen_short ()
@@ -51,7 +39,7 @@ Generator::gen_string (int max_length)
 
   while (i < len)
     {
-      int c = ACE_OS::rand () % 128;
+      int const c = ACE_OS::rand () % 128;
       if (ACE_OS::ace_isprint (c) && !ACE_OS::ace_isspace (c))
         {
           buf [i] = c;
@@ -96,10 +84,10 @@ Generator::gen_fixed_struct ()
 {
   this->fixed_struct_.l = ACE_OS::rand ();
   this->fixed_struct_.c = ACE_OS::rand () % 128;
-  this->fixed_struct_.s = (CORBA::Short) ACE_OS::rand ();
+  this->fixed_struct_.s = static_cast<CORBA::Short> (ACE_OS::rand ());
   this->fixed_struct_.o = ACE_OS::rand () % 128;
-  this->fixed_struct_.f = (CORBA::Float) (ACE_OS::rand () * 1.0);
-  this->fixed_struct_.b = (CORBA::Boolean) (ACE_OS::rand () % 2);
+  this->fixed_struct_.f = static_cast<CORBA::Float> (ACE_OS::rand () * 1.0);
+  this->fixed_struct_.b = static_cast<CORBA::Boolean> (ACE_OS::rand () % 2);
   this->fixed_struct_.d = (ACE_OS::rand () * 1.0);
   return this->fixed_struct_;
 }

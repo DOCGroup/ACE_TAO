@@ -1,4 +1,6 @@
 #include "ace/OS_NS_unistd.h"
+#include <memory>
+#include <cstring>
 #include "ace/OS_NS_stdio.h"
 #include "ace/Task.h"
 #include "ace/streams.h"
@@ -14,8 +16,8 @@
 
 using namespace ACE_VERSIONED_NAMESPACE_NAME::ACE::Monitor_Control;
 
-const ACE_TCHAR *ior_input_file = ACE_TEXT("file://test.ior");
-const ACE_TCHAR *monitor_output_file = ACE_TEXT("monitor.ior");
+ACE_TCHAR const *ior_input_file = ACE_TEXT ("file://test.ior");
+ACE_TCHAR const *monitor_output_file = ACE_TEXT ("monitor.ior");
 
 /// Runs the ORB in a separate thread so we can listen
 /// for calls on our MC interface without blocking.
@@ -28,8 +30,12 @@ public:
   ORB_Runner (CORBA::ORB_ptr orb)
     : orb_ (orb)
   {}
+  ORB_Runner (ORB_Runner const &) = delete;
+  ORB_Runner (ORB_Runner &&) = delete;
+  ORB_Runner &operator= (ORB_Runner const &) = delete;
+  ORB_Runner &operator= (ORB_Runner &&) = delete;
 
-  int svc ()
+  int svc () override
   {
     this->orb_->run ();
     return 0;
@@ -48,13 +54,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       Monitor_Base *bytes_sent_monitor =
-        create_os_monitor<BYTES_SENT_MONITOR> (0, ACE_Time_Value (1));
+        create_os_monitor<BYTES_SENT_MONITOR> (nullptr, ACE_Time_Value (1));
       Monitor_Base *cpu_load_monitor =
-        create_os_monitor<CPU_LOAD_MONITOR> (0, ACE_Time_Value (1));
+        create_os_monitor<CPU_LOAD_MONITOR> (nullptr, ACE_Time_Value (1));
       Monitor_Base *memory_usage_monitor =
-        create_os_monitor<MEMORY_USAGE_MONITOR> (0, ACE_Time_Value (1));
+        create_os_monitor<MEMORY_USAGE_MONITOR> (nullptr, ACE_Time_Value (1));
       Monitor_Base *num_threads_monitor =
-        create_os_monitor<NUM_THREADS_MONITOR> (0, ACE_Time_Value (1));
+        create_os_monitor<NUM_THREADS_MONITOR> (nullptr, ACE_Time_Value (1));
 
       START_PERIODIC_MONITORS;
 
@@ -69,20 +75,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var ior = orb->object_to_string (monitor.in ());
 
-      FILE *output_file = ACE_OS::fopen (monitor_output_file, "w");
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (monitor_output_file, "w"), &ACE_OS::fclose);
 
-      if (output_file == 0)
-        {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Can't open output file for writing IOR: %s",
-                             monitor_output_file),
-                            1);
-        }
+        if (!output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, "Can't open output file for writing IOR: %s", monitor_output_file), 1);
+          }
 
-      ACE_OS::fprintf (output_file,
-                       "%s",
-                       ior.in ());
-      ACE_OS::fclose (output_file);
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       /// Call orb->run() in a separate thread so the MC interface can
       /// get remote calls.
@@ -111,7 +114,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_OS::memset (tmp, 'a', 1024 * i);
           tmp[1024 * i] = '\0';
           CORBA::String_var result = target->test_op (tmp);
-          cout << "reply to client = " << ACE_OS::strlen (result.in ())
+          cout << "reply to client = " << std::strlen (result.in ())
                << " bytes" << endl;
           delete [] tmp;
 
@@ -131,7 +134,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client: exception caught:");
       return 1;

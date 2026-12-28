@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//==============================================================
 /**
  *  @file DII_Reply_Handler.h
- *
  *  @brief Handler of DII twoway asynch replies type.
  */
-// =============================================================
 
 #ifndef TAO_DII_REPLY_HANDLER_H
 #define TAO_DII_REPLY_HANDLER_H
@@ -25,7 +20,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /// Forward declaration
 class TAO_DII_Reply_Handler;
-typedef TAO_DII_Reply_Handler* TAO_DII_Reply_Handler_ptr;
+using TAO_DII_Reply_Handler_ptr = TAO_DII_Reply_Handler*;
 
 /**
  * @class TAO_DII_Reply_Handler_var
@@ -39,14 +34,14 @@ class TAO_DynamicInterface_Export TAO_DII_Reply_Handler_var
 public:
   TAO_DII_Reply_Handler_var ();
   TAO_DII_Reply_Handler_var (TAO_DII_Reply_Handler_ptr);
-  TAO_DII_Reply_Handler_var (const TAO_DII_Reply_Handler_var &);
+  TAO_DII_Reply_Handler_var (TAO_DII_Reply_Handler_var const&);
   ~TAO_DII_Reply_Handler_var ();
 
   TAO_DII_Reply_Handler_var &operator= (TAO_DII_Reply_Handler_ptr);
-  TAO_DII_Reply_Handler_var &operator= (const TAO_DII_Reply_Handler_var &);
+  TAO_DII_Reply_Handler_var &operator= (TAO_DII_Reply_Handler_var const&);
   TAO_DII_Reply_Handler_ptr operator-> () const;
 
-  operator const TAO_DII_Reply_Handler_ptr &() const;
+  operator TAO_DII_Reply_Handler_ptr const&() const;
   operator TAO_DII_Reply_Handler_ptr &();
 
   TAO_DII_Reply_Handler_ptr in () const;
@@ -72,7 +67,7 @@ class TAO_DynamicInterface_Export TAO_DII_Reply_Handler
 {
 public:
   TAO_DII_Reply_Handler () = default;
-  virtual ~TAO_DII_Reply_Handler ();
+  ~TAO_DII_Reply_Handler () override;
 
   /// Callback method for asynchronous requests.
   virtual void handle_response (TAO_InputCDR &incoming) = 0;
@@ -95,11 +90,13 @@ public:
 
   static int _tao_class_id;
 
-  typedef TAO_DII_Reply_Handler_ptr _ptr_type;
-  typedef TAO_DII_Reply_Handler_var _var_type;
+  using _ptr_type = TAO_DII_Reply_Handler_ptr;
+  using _var_type = TAO_DII_Reply_Handler_var;
 
-  TAO_DII_Reply_Handler (const TAO_DII_Reply_Handler &) = delete;
-  TAO_DII_Reply_Handler &operator = (const TAO_DII_Reply_Handler &) = delete;
+  TAO_DII_Reply_Handler (TAO_DII_Reply_Handler const &) = delete;
+  TAO_DII_Reply_Handler &operator= (TAO_DII_Reply_Handler const &) = delete;
+  TAO_DII_Reply_Handler (TAO_DII_Reply_Handler &&) = delete;
+  TAO_DII_Reply_Handler &operator= (TAO_DII_Reply_Handler &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

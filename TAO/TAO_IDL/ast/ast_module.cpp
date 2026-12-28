@@ -105,11 +105,8 @@ AST_Decl::NodeType const
 AST_Module::AST_Module (UTL_ScopedName *n, AST_Module *previous)
   : AST_Decl (AST_Decl::NT_module, n),
     UTL_Scope (AST_Decl::NT_module),
-    pd_has_nested_valuetype_ (false),
     previous_opening_ (previous),
-    last_in_same_parent_scope_ (this),
-    from_inst_ (nullptr),
-    from_ref_ (nullptr)
+    last_in_same_parent_scope_ (this)
 {
   // NOTE previous passed into this constructor should be
   // the FIRST module that is a previous opening of this same
@@ -120,9 +117,7 @@ AST_Module::AST_Module (UTL_ScopedName *n, AST_Module *previous)
   // below.
 }
 
-AST_Module::~AST_Module ()
-{
-}
+AST_Module::~AST_Module () = default;
 
 void
 AST_Module::destroy ()
@@ -143,9 +138,6 @@ AST_Module::dump (ACE_OSTREAM_TYPE &o)
   this->dump_i (o, "}");
 }
 
-// We actually want to match the LAST module found in
-// the scope being searched not the FIRST one in the
-// list.
 AST_Decl *
 AST_Module::adjust_found (
   bool /*ignore_fwd*/,
@@ -192,25 +184,12 @@ AST_Module::be_add_interface (AST_Interface *i,
   return 0;
 }
 
-int
-AST_Module::be_add_valuetype (AST_ValueType *v)
-{
-  // Add it to scope.
-  this->add_to_scope (v);
-
-  // Add it to set of locally referenced symbols.
-  this->add_to_referenced (v,
-                           false,
-                           v->local_name ());
-  return 0;
-}
-
 // Has this node been referenced here before?
 bool
 AST_Module::referenced (AST_Decl *e,
                         Identifier *id)
 {
-  bool refd = this->UTL_Scope::referenced (e, id);
+  bool const refd = this->UTL_Scope::referenced (e, id);
   if (refd)
     {
       return true;
@@ -228,7 +207,7 @@ AST_Module::referenced (AST_Decl *e,
 }
 
 AST_Module *
-AST_Module::previous_opening ()
+AST_Module::previous_opening () const
 {
   return this->previous_opening_;
 }
@@ -247,7 +226,7 @@ AST_Module::look_in_prev_mods_local (Identifier *e,
         {
           AST_Decl *d = iter.item ();
           if ((!ignore_fwd || !d->is_fwd ())
-              && 0 != (d = d->adjust_found (ignore_fwd, false))
+              && (d = d->adjust_found (ignore_fwd, false)) != nullptr
               && e->case_compare (d->local_name ()))
             {
               return d;
@@ -337,8 +316,6 @@ AST_Module::special_lookup (UTL_ScopedName *e,
   return this->look_in_prev_mods (e, full_def_only, final_parent_decl);
 }
 
-//================================================
-
 AST_PredefinedType *
 AST_Module::fe_add_predefined_type (AST_PredefinedType *t)
 {
@@ -349,22 +326,15 @@ AST_Module *
 AST_Module::fe_add_module (AST_Module *t)
 {
   // If our prefix is empty, we check to see if an ancestor has one.
-  if (!ACE_OS::strcmp (t->prefix (), ""))
+  if (t->prefix ().empty ())
     {
       UTL_Scope *scope = t->defined_in ();
       while (scope)
         {
           AST_Decl *parent = ScopeAsDecl (scope);
-          const char *prefix_holder = parent->prefix ();
+          t->prefix (parent->prefix ());
 
-          if (!prefix_holder)
-            {
-              break; // We have reached global scope.
-            }
-
-          t->prefix (const_cast<char *> (prefix_holder));
-
-          if (ACE_OS::strcmp (t->prefix (), ""))
+          if (!t->prefix ().empty ())
             {
               break;
             }
@@ -374,7 +344,7 @@ AST_Module::fe_add_module (AST_Module *t)
     }
 
   // Already defined and cannot be redefined? Or already used?
-  AST_Module *m = nullptr;
+  AST_Module *m {};
   AST_Decl *d = this->lookup_for_add (t);
 
   if (d)
@@ -396,16 +366,16 @@ AST_Module::fe_add_module (AST_Module *t)
           return nullptr;
         }
 
-      const char *prev_prefix = d->prefix ();
-      const char *this_prefix = t->prefix ();
+      std::string const& prev_prefix = d->prefix ();
+      std::string const& this_prefix = t->prefix ();
 
-      if (!ACE_OS::strcmp (this_prefix, ""))
+      if (this_prefix.empty ())
         {
-          t->prefix (const_cast<char *> (prev_prefix));
+          t->prefix (prev_prefix);
         }
-      else if (!ACE_OS::strcmp (prev_prefix, ""))
+      else if (prev_prefix.empty ())
         {
-          d->prefix (const_cast<char *> (this_prefix));
+          d->prefix (this_prefix);
         }
     }
 

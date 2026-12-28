@@ -1,7 +1,5 @@
 /**
 
-
-
 @page Retry_On_Reply_Failure Test README File
 
 	This is test for the invocation retry feature when a client

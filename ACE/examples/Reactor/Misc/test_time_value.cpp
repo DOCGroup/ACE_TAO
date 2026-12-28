@@ -8,10 +8,12 @@
 inline int my_abs (int d) { return d > 0 ? d : -d; }
 
 ostream &
-operator<< (ostream &stream, const ACE_Time_Value &tv)
+operator<< (ostream &stream, ACE_Time_Value const &tv)
 {
   if (tv.usec () < 0 || tv.sec () < 0)
-    stream << "-";
+    {
+      stream << "-";
+    }
 
   stream << my_abs (int (tv.sec ())) << "."
 //       << setw (6) << setfill ('0')
@@ -23,11 +25,11 @@ int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACE_Time_Value tv1;
-  ACE_Time_Value tv2 (2);
-  ACE_Time_Value tv3 (100);
-  ACE_Time_Value tv4 (1, 1000000);
-  ACE_Time_Value tv5 (2);
-  ACE_Time_Value tv6 (1, -1000000);
+  ACE_Time_Value const tv2 (2);
+  ACE_Time_Value const tv3 (100);
+  ACE_Time_Value const tv4 (1, 1000000);
+  ACE_Time_Value const tv5 (2);
+  ACE_Time_Value const tv6 (1, -1000000);
 
   ACE_ASSERT (tv1 == ACE_Time_Value (0));
   ACE_ASSERT (tv2 < tv3);

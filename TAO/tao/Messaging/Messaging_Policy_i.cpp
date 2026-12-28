@@ -14,7 +14,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 #if (TAO_HAS_RELATIVE_ROUNDTRIP_TIMEOUT_POLICY == 1)
 
 TAO_RelativeRoundtripTimeoutPolicy::TAO_RelativeRoundtripTimeoutPolicy (
-  const TimeBase::TimeT& relative_expiry)
+  TimeBase::TimeT const &relative_expiry)
   : ::CORBA::Object ()
   , ::CORBA::Policy ()
   , Messaging::RelativeRoundtripTimeoutPolicy ()
@@ -24,7 +24,7 @@ TAO_RelativeRoundtripTimeoutPolicy::TAO_RelativeRoundtripTimeoutPolicy (
 }
 
 TAO_RelativeRoundtripTimeoutPolicy::TAO_RelativeRoundtripTimeoutPolicy (
-  const TAO_RelativeRoundtripTimeoutPolicy &rhs)
+  TAO_RelativeRoundtripTimeoutPolicy const &rhs)
   : ::CORBA::Object ()
   , ::CORBA::Policy ()
   , Messaging::RelativeRoundtripTimeoutPolicy ()
@@ -55,7 +55,7 @@ TAO_RelativeRoundtripTimeoutPolicy::hook (TAO_ORB_Core *orb_core,
     {
       CORBA::Policy_var policy = CORBA::Policy::_nil ();
 
-      if (stub == 0)
+      if (stub == nullptr)
         {
           policy =
             orb_core->get_cached_policy_including_current (
@@ -74,7 +74,7 @@ TAO_RelativeRoundtripTimeoutPolicy::hook (TAO_ORB_Core *orb_core,
           return;
         }
 
-      Messaging::RelativeRoundtripTimeoutPolicy_var p =
+      Messaging::RelativeRoundtripTimeoutPolicy_var const p =
         Messaging::RelativeRoundtripTimeoutPolicy::_narrow (policy.in ());
 
       TimeBase::TimeT const t = p->relative_expiry ();
@@ -88,7 +88,7 @@ TAO_RelativeRoundtripTimeoutPolicy::hook (TAO_ORB_Core *orb_core,
 
       if (TAO_debug_level > 0)
         {
-          ACE_UINT64 msecs;
+          ACE_UINT64 msecs {};
           const_cast<ACE_Time_Value const &> (time_value).msec (msecs);
           TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("TAO (%P|%t) - Request timeout is ")
@@ -96,22 +96,24 @@ TAO_RelativeRoundtripTimeoutPolicy::hook (TAO_ORB_Core *orb_core,
                       msecs));
         }
     }
-  catch (const ::CORBA::Exception&)
+  catch (::CORBA::Exception const &)
     {
       // Ignore all exceptions...
     }
 }
 
 CORBA::Policy_ptr
-TAO_RelativeRoundtripTimeoutPolicy::create (const CORBA::Any& val)
+TAO_RelativeRoundtripTimeoutPolicy::create (CORBA::Any const &val)
 {
   // Future policy implementors: notice how the following code is
   // exception safe!
-  TimeBase::TimeT value;
-  if ((val >>= value) == 0)
-    throw ::CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
+  TimeBase::TimeT value {};
+  if (!(val >>= value))
+    {
+      throw ::CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
+    }
 
-  TAO_RelativeRoundtripTimeoutPolicy *tmp = 0;
+  TAO_RelativeRoundtripTimeoutPolicy *tmp {};
   ACE_NEW_THROW_EX (tmp,
                     TAO_RelativeRoundtripTimeoutPolicy (value),
                     CORBA::NO_MEMORY (TAO::VMCID,
@@ -123,10 +125,10 @@ TAO_RelativeRoundtripTimeoutPolicy::create (const CORBA::Any& val)
 TAO_RelativeRoundtripTimeoutPolicy *
 TAO_RelativeRoundtripTimeoutPolicy::clone () const
 {
-  TAO_RelativeRoundtripTimeoutPolicy *copy = 0;
+  TAO_RelativeRoundtripTimeoutPolicy *copy {};
   ACE_NEW_RETURN (copy,
                   TAO_RelativeRoundtripTimeoutPolicy (*this),
-                  0);
+                  nullptr);
   return copy;
 }
 
@@ -136,7 +138,7 @@ TAO_RelativeRoundtripTimeoutPolicy::copy ()
   // Future policy implementors: notice how the following code is
   // exception safe!
 
-  TAO_RelativeRoundtripTimeoutPolicy* tmp = 0;
+  TAO_RelativeRoundtripTimeoutPolicy* tmp {};
   ACE_NEW_THROW_EX (tmp, TAO_RelativeRoundtripTimeoutPolicy (*this),
                     CORBA::NO_MEMORY (TAO::VMCID,
                                       CORBA::COMPLETED_NO));
@@ -177,8 +179,6 @@ TAO_RelativeRoundtripTimeoutPolicy::set_time_value (ACE_Time_Value &time_value)
 
 #endif /* TAO_HAS_RELATIVE_ROUNDTRIP_TIMEOUT_POLICY == 1 */
 
-// ****************************************************************
-
 #if (TAO_HAS_SYNC_SCOPE_POLICY == 1)
 
 TAO_Sync_Scope_Policy::TAO_Sync_Scope_Policy (Messaging::SyncScope synchronization)
@@ -190,7 +190,7 @@ TAO_Sync_Scope_Policy::TAO_Sync_Scope_Policy (Messaging::SyncScope synchronizati
 {
 }
 
-TAO_Sync_Scope_Policy::TAO_Sync_Scope_Policy (const TAO_Sync_Scope_Policy &rhs)
+TAO_Sync_Scope_Policy::TAO_Sync_Scope_Policy (TAO_Sync_Scope_Policy const &rhs)
   : ::CORBA::Object ()
   , ::CORBA::Policy ()
   , Messaging::SyncScopePolicy ()
@@ -215,7 +215,7 @@ TAO_Sync_Scope_Policy::hook (TAO_ORB_Core *orb_core,
     {
       CORBA::Policy_var policy = CORBA::Policy::_nil ();
 
-      if (stub == 0)
+      if (stub == nullptr)
         {
           policy =
             orb_core->get_cached_policy_including_current (
@@ -233,33 +233,37 @@ TAO_Sync_Scope_Policy::hook (TAO_ORB_Core *orb_core,
           scope = orb_core->default_sync_scope ();
           return;
         }
-      Messaging::SyncScopePolicy_var p =
+      Messaging::SyncScopePolicy_var const p =
         Messaging::SyncScopePolicy::_narrow (policy.in ());
 
       if (CORBA::is_nil (p.in ()))
-        throw ::CORBA::INTERNAL (
+        {
+          throw ::CORBA::INTERNAL (
                 CORBA::SystemException::_tao_minor_code (
                   TAO_POLICY_NARROW_CODE,
                   0),
                 CORBA::COMPLETED_NO);
+        }
 
       has_synchronization = true;
       scope = p->synchronization ();
     }
-  catch (const ::CORBA::Exception&)
+  catch (::CORBA::Exception const &)
     {
       // Ignore all exceptions...
     }
 }
 
 CORBA::Policy_ptr
-TAO_Sync_Scope_Policy::create (const CORBA::Any& val)
+TAO_Sync_Scope_Policy::create (CORBA::Any const &val)
 {
-  Messaging::SyncScope synchronization;
-  if ((val >>= synchronization) == 0)
-    throw ::CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
+  Messaging::SyncScope synchronization {};
+  if (!(val >>= synchronization))
+    {
+      throw ::CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
+    }
 
-  TAO_Sync_Scope_Policy *servant = 0;
+  TAO_Sync_Scope_Policy *servant {};
   ACE_NEW_THROW_EX (servant,
                     TAO_Sync_Scope_Policy (synchronization),
                     CORBA::NO_MEMORY ());
@@ -270,10 +274,10 @@ TAO_Sync_Scope_Policy::create (const CORBA::Any& val)
 TAO_Sync_Scope_Policy *
 TAO_Sync_Scope_Policy::clone () const
 {
-  TAO_Sync_Scope_Policy *copy = 0;
+  TAO_Sync_Scope_Policy *copy {};
   ACE_NEW_RETURN (copy,
                   TAO_Sync_Scope_Policy (*this),
-                  0);
+                  nullptr);
   return copy;
 }
 
@@ -286,7 +290,7 @@ TAO_Sync_Scope_Policy::synchronization ()
 CORBA::Policy_ptr
 TAO_Sync_Scope_Policy::copy ()
 {
-  TAO_Sync_Scope_Policy *servant = 0;
+  TAO_Sync_Scope_Policy *servant {};
   ACE_NEW_THROW_EX (servant,
                     TAO_Sync_Scope_Policy (*this),
                     CORBA::NO_MEMORY ());

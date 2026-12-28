@@ -7,17 +7,17 @@
 class Trace
 {
 public:
-  Trace (const ACE_TCHAR *prefix,
-   const ACE_TCHAR *name,
+  Trace (ACE_TCHAR const *prefix,
+   ACE_TCHAR const *name,
    int line,
-   const ACE_TCHAR *file)
+   ACE_TCHAR const *file)
     {
       this->prefix_ = prefix;
       this->name_   = name;
       this->line_   = line;
       this->file_   = file;
 
-      ACE_Log_Msg *lm = ACE_LOG_MSG;
+      ACE_Log_Msg *const lm = ACE_LOG_MSG;
       if (lm->tracing_enabled ()
           && lm->trace_active () == 0)
         {
@@ -37,13 +37,13 @@ public:
     }
 
   void setLine (int line)
-    {
-      this->line_ = line;
-    }
+  {
+    this->line_ = line;
+  }
 
   ~Trace ()
     {
-      ACE_Log_Msg *lm = ACE_LOG_MSG;
+      ACE_Log_Msg *const lm = ACE_LOG_MSG;
       if (lm->tracing_enabled ()
           && lm->trace_active () == 0)
         {
@@ -61,14 +61,18 @@ public:
           lm->trace_active (0);
         }
     }
+  Trace (Trace const &) = delete;
+  Trace (Trace &&) = delete;
+  Trace &operator= (Trace const &) = delete;
+  Trace &operator= (Trace &&) = delete;
 
 private:
-  enum { nesting_indent_ = 3 };
+  static constexpr int nesting_indent_ {3};
 
-  const ACE_TCHAR *prefix_;
-  const ACE_TCHAR *name_;
-  const ACE_TCHAR *file_;
-  int line_;
+  ACE_TCHAR const *prefix_ {};
+  ACE_TCHAR const *name_ {};
+  ACE_TCHAR const *file_ {};
+  int line_ {};
 };
 // Listing 1
 

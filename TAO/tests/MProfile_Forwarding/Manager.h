@@ -7,9 +7,12 @@ class Manager
 {
   public:
   Manager ();
+    Manager (Manager const &) = delete;
+    Manager (Manager &&) = delete;
+    Manager &operator= (Manager const &) = delete;
+    Manager &operator= (Manager &&) = delete;
 
-  // Ctor
-
+  /// Initializes the ORB and POA.
   int init (int argc, ACE_TCHAR *argv[]);
 
   // Initialize the ORB, POA etc.
@@ -18,24 +21,24 @@ class Manager
   // Initialize the Name service, tegister the combined IOR with it
 
   int activate_servant ();
-  // Activate the servant etc.
 
   int make_iors_register ();
 
+  /// Runs the ORB event loop.
   int run ();
   // Run the  ORB event loop..
  private:
   CORBA::ORB_var orb_;
-  // Our ORB
 
+  /// The new POA.
   PortableServer::POA_var new_poa_var_;
   // The new poa that is created..
 
-  Servant_Locator *servant_locator_;
+  Servant_Locator *servant_locator_ {};
   // Our servant locator
 
+  /// The servant locator reference.
   PortableServer::ServantLocator_var servant_locator_var_;
-  // Our servant locator var
 
   CORBA::Object_var new_manager_ior_;
 };

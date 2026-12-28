@@ -9,10 +9,9 @@ TAO_BasicLog_i::TAO_BasicLog_i (CORBA::ORB_ptr orb,
                                 TAO_LogMgr_i &logmgr_i,
                                 DsLogAdmin::LogMgr_ptr factory,
                                 DsLogAdmin::LogId id)
-  : TAO_Log_i (orb, logmgr_i, factory, id, 0),
-    poa_(PortableServer::POA::_duplicate(poa))
+  : TAO_Log_i (orb, logmgr_i, factory, id, nullptr),
+    poa_ (PortableServer::POA::_duplicate (poa))
 {
-  // No-Op.
 }
 
 TAO_BasicLog_i::~TAO_BasicLog_i ()
@@ -21,14 +20,12 @@ TAO_BasicLog_i::~TAO_BasicLog_i ()
 }
 
 DsLogAdmin::Log_ptr
-TAO_BasicLog_i::copy (DsLogAdmin::LogId &id)
+TAO_BasicLog_i::copy (DsLogAdmin::LogId_out id)
 {
-  DsLogAdmin::BasicLogFactory_var basicLogFactory =
-    DsLogAdmin::BasicLogFactory::_narrow (factory_.in ());
+  DsLogAdmin::BasicLogFactory_var const basicLogFactory = DsLogAdmin::BasicLogFactory::_narrow (factory_.in ());
 
   DsLogAdmin::BasicLog_var log =
     basicLogFactory->create (DsLogAdmin::halt, 0, id);
-
 
   // Copy the attributes from the log.
   this->copy_attributes (log.in ());
@@ -39,8 +36,7 @@ TAO_BasicLog_i::copy (DsLogAdmin::LogId &id)
 DsLogAdmin::Log_ptr
 TAO_BasicLog_i::copy_with_id (DsLogAdmin::LogId id)
 {
-  DsLogAdmin::BasicLogFactory_var basicLogFactory =
-    DsLogAdmin::BasicLogFactory::_narrow (factory_.in ());
+  DsLogAdmin::BasicLogFactory_var const basicLogFactory = DsLogAdmin::BasicLogFactory::_narrow (factory_.in ());
 
   DsLogAdmin::BasicLog_var log =
     basicLogFactory->create_with_id (id, DsLogAdmin::halt, 0);
@@ -58,8 +54,7 @@ TAO_BasicLog_i::destroy ()
   this->logmgr_i_.remove (this->logid_);
 
   // Deregister with POA.
-  PortableServer::ObjectId_var id =
-    this->poa_->servant_to_id (this);
+  PortableServer::ObjectId_var const id = this->poa_->servant_to_id (this);
 
   this->poa_->deactivate_object (id.in ());
 }

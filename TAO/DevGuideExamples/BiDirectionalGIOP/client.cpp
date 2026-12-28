@@ -13,7 +13,7 @@ ACE_TString ior = ACE_TEXT ("file://test.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -32,11 +32,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
-    CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0) {
       return 1;
@@ -47,8 +46,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::POA_var root_poa = PortableServer::POA::_narrow(obj.in());
     PortableServer::POAManager_var poa_manager = root_poa->the_POAManager();
     // Policies for the childPOA to be created.
-    CORBA::PolicyList policies(1);
-    policies.length(1);
+    CORBA::PolicyList policies (1);
+    policies.length (1);
     CORBA::Any pol;
     pol <<= BiDirPolicy::BOTH;
     policies[0] =
@@ -74,18 +73,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     obj = poa->id_to_reference(id.in());
     Callback_var callback = Callback::_narrow(obj.in());
 
-    server->callback_object (callback.in());
+    server->callback_object (callback.in ());
 
     CORBA::Long r = server->test_method(1); // Tell the server to call us back.
     if (r != 0) {
       std::cout << "unexpected result = " << r << std::endl;
     }
 
-    orb->run();
+    orb->run ();
 
     CORBA::Boolean etherealize = true, wait = true;
     poa->destroy(etherealize, wait);
-    orb->destroy();
+    orb->destroy ();
 
     return 0;
   }

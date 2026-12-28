@@ -9,7 +9,7 @@ class ImR_Locator_Shutdown : public Shutdown_Functor
 public:
   ImR_Locator_Shutdown (ImR_Locator_i& imr);
 
-  void operator() (int which_signal);
+  void operator() (int which_signal) override;
 private:
   ImR_Locator_i& imr_;
 };
@@ -26,7 +26,7 @@ ImR_Locator_Shutdown::operator () (int /*sig*/)
     {
       this->imr_.signal_shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("ImR: ");
     }
@@ -57,19 +57,21 @@ run_standalone (Options& opts)
           status = server.fini ();
 
           if (status == -1)
+          {
             return 1;
+          }
         }
       return 0;
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const& sysex)
     {
       sysex._tao_print_exception ("System Exception");
     }
-  catch (const CORBA::UserException& userex)
+  catch (CORBA::UserException const& userex)
     {
       userex._tao_print_exception ("User Exception");
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Unknown Exception");
     }
@@ -91,7 +93,9 @@ run_service ()
   ACE_NT_SERVICE_RUN (service, SERVICE::instance (), ret);
 
   if (ret == 0)
-    ORBSVCS_ERROR ((LM_ERROR, "%p\n", "Couldn't start service"));
+    {
+      ORBSVCS_ERROR ((LM_ERROR, "%p\n", "Couldn't start service"));
+    }
 
   return ret;
 #else /* ACE_WIN32 */
@@ -109,7 +113,9 @@ static int
 run_service_command (Options& opts)
 {
   if (opts.service_command () == Options::SC_NONE)
+  {
     return 0;
+  }
 
 #if defined (ACE_WIN32) && !defined (ACE_LACKS_WIN32_SERVICES)
   SERVICE::instance()->name (IMR_LOCATOR_SERVICE_NAME, IMR_LOCATOR_DISPLAY_NAME);
@@ -142,14 +148,18 @@ run_service_command (Options& opts)
           ORBSVCS_ERROR ((LM_ERROR, "Error: Failed to install service. errno %d, error <%p>\n", errno, "install"));
         }
       if (ret == 0)
-        return 1;
+        {
+          return 1;
+        }
     }
   else if (opts.service_command () == Options::SC_REMOVE)
     {
       int ret = SERVICE::instance ()->remove ();
       ORBSVCS_DEBUG ((LM_DEBUG, "ImR: Service removed.\n"));
       if (ret == 0)
-        return 1; // If successful, then we don't want to continue.
+        {
+          return 1; // If successful, then we don't want to continue.
+        }
     }
   else
     {
@@ -173,13 +183,17 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   int result = opts.init (argc, argv);
   if (result < 0)
-    return 1;  // Error
+    {
+      return 1;  // Error
+    }
   else if (result > 0)
     return 0;  // No error, but we should exit anyway.
 
   result = run_service_command(opts);
   if (result < 0)
-    return 1;  // Error
+    {
+      return 1;  // Error
+    }
   else if (result > 0)
     return 0;  // No error, but we should exit anyway.
 

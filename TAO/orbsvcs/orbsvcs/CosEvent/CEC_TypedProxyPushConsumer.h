@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   CEC_TypedProxyPushConsumer.h
- *
+ *  @file CEC_TypedProxyPushConsumer.h
  *  @author Jon Astle (jon@astle45.fsnet.co.uk)
  *
  *  Based on the untyped version by Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_TYPEDPROXYPUSHCONSUMER_H_
 #define TAO_CEC_TYPEDPROXYPUSHCONSUMER_H_
@@ -34,16 +28,17 @@ class TAO_Event_Serv_Export TAO_CEC_TypedProxyPushConsumer
   : public virtual POA_CosTypedEventChannelAdmin::TypedProxyPushConsumer
 {
 public:
-  typedef CosTypedEventChannelAdmin::TypedProxyPushConsumer_ptr _ptr_type;
-  typedef CosTypedEventChannelAdmin::TypedProxyPushConsumer_var _var_type;
+  TAO_CEC_TypedProxyPushConsumer (TAO_CEC_TypedProxyPushConsumer const &) = delete;
+  TAO_CEC_TypedProxyPushConsumer (TAO_CEC_TypedProxyPushConsumer &&) = delete;
+  TAO_CEC_TypedProxyPushConsumer &operator= (TAO_CEC_TypedProxyPushConsumer const &) = delete;
+  TAO_CEC_TypedProxyPushConsumer &operator= (TAO_CEC_TypedProxyPushConsumer &&) = delete;
+  using _ptr_type = CosTypedEventChannelAdmin::TypedProxyPushConsumer_ptr;
+  using _var_type = CosTypedEventChannelAdmin::TypedProxyPushConsumer_var;
 
-  /// Constructor
   TAO_CEC_TypedProxyPushConsumer (
       TAO_CEC_TypedEventChannel* typed_event_channel,
-      const ACE_Time_Value &timeout);
-
-  /// Destructor
-  virtual ~TAO_CEC_TypedProxyPushConsumer ();
+      ACE_Time_Value const &timeout);
+  ~TAO_CEC_TypedProxyPushConsumer () override;
 
   /// Activate in the POA
   virtual void activate (
@@ -66,24 +61,29 @@ public:
   CORBA::ULong _incr_refcnt ();
   CORBA::ULong _decr_refcnt ();
 
-  // = The CosEventChannelAdmin::ProxyPushConsumer methods (abstract overloads)...
-  virtual void connect_push_supplier (
-                CosEventComm::PushSupplier_ptr push_supplier);
+  /// @name The CosEventChannelAdmin::ProxyPushConsumer methods (abstract overloads)
+  /// @{
+  void connect_push_supplier (CosEventComm::PushSupplier_ptr push_supplier) override;
 
-  virtual void push (const CORBA::Any& event);
+  void push (CORBA::Any const &event) override;
 
-  virtual void invoke (const TAO_CEC_TypedEvent& typed_event);
+  virtual void invoke (TAO_CEC_TypedEvent const &typed_event);
 
-  virtual void disconnect_push_consumer ();
+  void disconnect_push_consumer () override;
 
-  // = The CosTypedEventComm::TypedPushConsumer methods (abstract overloads)...
-  virtual CORBA::Object_ptr get_typed_consumer ();
+  /// @}
+  /// @name The CosTypedEventComm::TypedPushConsumer methods (abstract overloads)
+  /// @{
+  CORBA::Object_ptr get_typed_consumer () override;
 
-  // = The Servant methods
-  virtual PortableServer::POA_ptr _default_POA ();
-  virtual void _add_ref ();
-  virtual void _remove_ref ();
+  /// @}
+  /// @name The Servant methods
+  /// @{
+  PortableServer::POA_ptr _default_POA () override;
+  void _add_ref () override;
+  void _remove_ref () override;
 
+  /// @}
 protected:
   /// The guard needs access to the following protected methods.
   friend class TAO_CEC_TypedProxyPushConsumer_Guard;
@@ -101,12 +101,12 @@ protected:
 
 private:
   /// The typed supplier admin, used for activation and memory management.
-  TAO_CEC_TypedEventChannel* typed_event_channel_;
+  TAO_CEC_TypedEventChannel* typed_event_channel_ {};
 
   ACE_Time_Value timeout_;
 
   /// The locking strategy.
-  ACE_Lock* lock_;
+  ACE_Lock* lock_ {};
 
   /// The reference count.
   CORBA::ULong refcount_;
@@ -133,8 +133,6 @@ private:
   PortableServer::POA_var default_POA_;
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_CEC_TypedProxyPushConsumer_Guard
  *
@@ -148,15 +146,18 @@ private:
 class TAO_Event_Serv_Export TAO_CEC_TypedProxyPushConsumer_Guard
 {
 public:
-  /// Constructor
   TAO_CEC_TypedProxyPushConsumer_Guard (
       ACE_Lock *lock,
       CORBA::ULong &refcount,
       TAO_CEC_TypedEventChannel *ec,
       TAO_CEC_TypedProxyPushConsumer *proxy);
-
-  /// Destructor
   ~TAO_CEC_TypedProxyPushConsumer_Guard ();
+  TAO_CEC_TypedProxyPushConsumer_Guard (TAO_CEC_TypedProxyPushConsumer_Guard const &) = delete;
+  TAO_CEC_TypedProxyPushConsumer_Guard (TAO_CEC_TypedProxyPushConsumer_Guard &&) = delete;
+  TAO_CEC_TypedProxyPushConsumer_Guard &operator= (
+      TAO_CEC_TypedProxyPushConsumer_Guard const &) = delete;
+  TAO_CEC_TypedProxyPushConsumer_Guard &operator= (
+      TAO_CEC_TypedProxyPushConsumer_Guard &&) = delete;
 
   /// Returns 1 if the reference count successfully acquired
   int locked () const;

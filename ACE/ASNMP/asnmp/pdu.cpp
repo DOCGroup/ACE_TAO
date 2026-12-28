@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file     pdu.cpp
+ *  @file pdu.cpp
  *
- *  Pdu class implementation. Encapsulation of an SMI Protocol
+ *  @brief Pdu class implementation. Encapsulation of an SMI Protocol
  *  Data Unit (PDU) in C++.
  *
  *  @author Peter E MellquistMichael R MacFaden  mrm@cisco.com - rework & ACE port
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -27,8 +24,10 @@
 =====================================================================*/
 
 #include "asnmp/snmp.h"
+#include <memory>
 #include "asnmp/pdu.h"       // include Pdu class definition
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_stdio.h"
 
 //=====================[ constructor no args ]=========================
@@ -46,16 +45,17 @@ output_(0)
    int z = 0;  // looping variable
 
    // zero is ok
-   if ( pvb_count == 0) {
+   if (pvb_count == 0)
+     {
       validity_ = 1;
       return;
-   }
+     }
 
    // check for over then max
    if ( pvb_count > MAX_VBS) {
        validity_ = 0;
        return;
-   }
+     }
 
    // loop through and assign internal vbs_
    for (z = 0;z < pvb_count; z++) {
@@ -71,7 +71,7 @@ output_(0)
 }
 
 //=====================[ constructor with another Pdu instance ]========
-Pdu::Pdu( const Pdu &pdu): vb_count_(0),
+Pdu::Pdu( Pdu const &pdu): vb_count_(0),
 error_index_(0), validity_(0), request_id_(0), pdu_type_(0),
 notify_timestamp_(0), output_(0)
 {
@@ -88,10 +88,12 @@ Pdu::~Pdu()
 
 
 //=====================[ assignment to another Pdu object overloaded ]===
-Pdu& Pdu::operator=( const Pdu &pdu)
+Pdu &Pdu::operator= (Pdu const &pdu)
 {
-   if (this == &pdu)
+   if (this == std::addressof (pdu))
+   {
      return *this;
+   }
 
    int z;   // looping variable
 
@@ -127,11 +129,13 @@ Pdu& Pdu::operator=( const Pdu &pdu)
 }
 
 // append operator, appends a string
-Pdu& Pdu::operator+=( Vb &vb)
+Pdu &Pdu::operator+= (Vb &vb)
 {
   // do we have room?
   if ( vb_count_ + 1 > MAX_VBS)
+  {
     return *this;
+  }
 
   // add the new one
   validity_ = 0;
@@ -140,14 +144,14 @@ Pdu& Pdu::operator+=( Vb &vb)
   validity_ = 1;
 
   // up the vb count
-  vb_count_++;
+  ++vb_count_;
 
   // return self reference
   return *this;
 }
 
 // return fomatted version of this object
-const char * Pdu::to_string()
+char const *Pdu::to_string ()
 {
   // determine how big a buffer and allocate it
   const int HEADER_STR = 100;
@@ -155,13 +159,13 @@ const char * Pdu::to_string()
   int z;
 
    for ( z = 0; z < vb_count_; z++)
-       size += ACE_OS::strlen(vbs_[z]->to_string());
+       size += std::strlen(vbs_[z]->to_string());
 
   ACE_NEW_RETURN(output_, char[size], "");
 
   // print pdu header info
   ACE_OS::sprintf(output_, "pdu: valid: %d type:%d, req:%d, cnt: %d, err stat: %d \
-                  err idx: %d\n",     validity_, pdu_type_, (int) request_id_,
+                  err idx: %d\n",     validity_, pdu_type_, static_cast<int> (request_id_),
                   vb_count_, error_status_, error_index_ );
 
   // now append vb pairs in this object
@@ -173,20 +177,22 @@ const char * Pdu::to_string()
   return output_;
 }
 
-
-//=====================[ extract Vbs from Pdu ]==========================
 // how do you know that the caler has enough memory???
 // should I self allocate this in here and require the
 // caller then to free it up at soem later time
 int Pdu::get_vblist( Vb* pvbs, const int pvb_count)
 {
    if ((!pvbs) || ( pvb_count < 0) || ( pvb_count > vb_count_))
+   {
       return 0;
+   }
 
    // loop through all vbs_ and assign to params
    int z;
-   for (z = 0; z < pvb_count; z++)
-      pvbs[z] = *vbs_[z];
+   for (z = 0; z < pvb_count; ++z)
+     {
+       pvbs[z] = *vbs_[z];
+     }
 
    return 1;
 }
@@ -196,7 +202,9 @@ int Pdu::set_vblist( Vb* pvbs, const int pvb_count)
 {
    // if invalid then don't destroy
    if ((!pvbs) || ( pvb_count < 0) || ( pvb_count > MAX_VBS))
+   {
      return 0;
+   }
 
    // free up current vbs_
    int z;
@@ -232,18 +240,21 @@ int Pdu::set_vblist( Vb* pvbs, const int pvb_count)
    return 1;
 }
 
-//===================[ get a particular vb ]=============================
 // here the caller has already instantiated a vb object
 // index is zero based
 int Pdu::get_vb( Vb &vb, const int index) const
 {
    // can't have an index less than 0
    if ( index < 0)
+   {
      return 0;
+   }
 
    // can't ask for something not there
    if ( index > (vb_count_ - 1))
+   {
       return 0;
+   }
 
    // asssign it
    vb = *vbs_[index];
@@ -256,11 +267,15 @@ int Pdu::set_vb( Vb &vb, const int index)
 {
    // can't set a vb at index less than 0
    if ( index < 0)
+   {
      return 0;
+   }
 
    // can't ask for something not there
    if ( index > (vb_count_ - 1))
+   {
       return 0;
+   }
 
    // delete what is there
    delete vbs_[index];
@@ -274,18 +289,17 @@ int Pdu::set_vb( Vb &vb, const int index)
 }
 
 //=====================[ return number of vbs_ ]==========================
-int Pdu::get_vb_count() const
+int Pdu::get_vb_count () const
 {
    return vb_count_;
 }
 
-//=====================[ return the error status ]=======================
-int Pdu::get_error_status() const
+int Pdu::get_error_status () const
 {
    return error_status_;
 }
 
-const char *Pdu::agent_error_reason()
+char const *Pdu::agent_error_reason ()
 {
     int pdu_err = get_error_status();
     if (pdu_err == 0) // any real error?
@@ -294,9 +308,9 @@ const char *Pdu::agent_error_reason()
     int n_vbs = get_vb_count();
     Vb bad;
     get_vb(bad, get_error_index() -1); // not zero based??
-    const char *pmsg =   Snmp::error_string(get_error_status());
-    const char *id =   bad.to_string_oid();
-    const char *val =  bad.to_string_value();
+    char const *pmsg =   Snmp::error_string(get_error_status());
+    char const *id =   bad.to_string_oid();
+    char const *val =  bad.to_string_value();
     const int HDR_SZ = 100;
 
     if (!output_) {
@@ -314,74 +328,79 @@ const char *Pdu::agent_error_reason()
     return output_;
 }
 
-//=====================[ set the error status ]==========================
 // friend
 void set_error_status( Pdu *pdu, const int status)
 {
    if (pdu)
+   {
      pdu->error_status_ = status;
+   }
 }
 
 //=====================[ return the error index ]========================
-int Pdu::get_error_index() const
+int Pdu::get_error_index () const
 {
    return error_index_;
 }
 
-//=====================[ set the error index ]===========================
 // friend
 void set_error_index( Pdu *pdu, const int index)
 {
    if (pdu)
+   {
      pdu->error_index_ = index;
+   }
 }
 
 //=====================[ clear error status ]=============================
-void clear_error_status( Pdu *pdu)
+void clear_error_status (Pdu *pdu)
 {
    if (pdu)
+   {
      pdu->error_status_ = 0;
+   }
 }
 
 //=====================[ clear error index ]==============================
-void clear_error_index( Pdu *pdu)
+void clear_error_index (Pdu *pdu)
 {
    if (pdu)
+   {
      pdu->error_index_ = 0;
+   }
 }
 
 //=====================[ return the request id ]==========================
-unsigned long Pdu::get_request_id() const
+unsigned long Pdu::get_request_id () const
 {
    return request_id_;
 }
 
-//=====================[ set the request id ]=============================
 // friend function
 void set_request_id( Pdu *pdu, const unsigned long rid)
 {
    if (pdu)
+   {
      pdu->request_id_ = rid;
+   }
 }
 
 //=====================[ returns validity_ of Pdu instance ]===============
-int Pdu::valid() const
+int Pdu::valid () const
 {
    return validity_;
 }
 
-//=====================[ get the pdu type ]===============================
-unsigned short Pdu::get_type()const
+unsigned short Pdu::get_type () const
 {
    return pdu_type_;
 }
 
 // set the pdu type
-void Pdu::set_type( unsigned short type)
+void Pdu::set_type (unsigned short type)
 {
    pdu_type_ = type;
 }
-
 
 // trim off the last vb
 int Pdu::trim(const int p)
@@ -390,54 +409,55 @@ int Pdu::trim(const int p)
 
    // verify that lp is legal
    if ( lp < 0 || lp > vb_count_)
+   {
      return 0;
+   }
 
    while ( lp != 0)   {
      if ( vb_count_ > 0) {
          delete vbs_[vb_count_ - 1];
-         vb_count_--;
+         --vb_count_;
      }
-     lp--;
+     --lp;
    }
    return 1;
 }
-
 
 // delete a Vb anywhere within the Pdu
 int Pdu::delete_vb( const int p)
 {
    // position has to be in range
    if (( p < 0) || ( p > (vb_count_ - 1)))
-      return 0;
+   {
+     return 0;
+   }
 
    // safe to remove it
    delete vbs_[ p];
 
-   for ( int z=p;z < (vb_count_-1);z++) {
+   for ( int z=p;z < (vb_count_-1);++z) {
       vbs_[z] = vbs_[z+1];
    }
-   vb_count_--;
+   --vb_count_;
 
    return 1;
 }
 
-void Pdu::delete_all_vbs()
+void Pdu::delete_all_vbs ()
 {
-  for ( int z = 0; z < vb_count_; z++)
+  for ( int z = 0; z < vb_count_; ++z)
      delete vbs_[z];
    vb_count_ = 0;
 }
 
-
 // set notify timestamp
-void Pdu::set_notify_timestamp( const TimeTicks & timestamp)
+void Pdu::set_notify_timestamp (TimeTicks const &timestamp)
 {
    notify_timestamp_ = timestamp;
 }
 
-
 // get notify timestamp
-void Pdu::get_notify_timestamp( TimeTicks & timestamp) const
+void Pdu::get_notify_timestamp (TimeTicks &timestamp) const
 {
     timestamp = notify_timestamp_;
 }
@@ -449,19 +469,19 @@ void Pdu::set_notify_id( const Oid id)
 }
 
 // get the notify id
-void Pdu::get_notify_id( Oid &id) const
+void Pdu::get_notify_id (Oid &id) const
 {
    id = notify_id_;
 }
 
 // set the notify enterprise
-void Pdu::set_notify_enterprise( const Oid &enterprise)
+void Pdu::set_notify_enterprise (Oid const &enterprise)
 {
    notify_enterprise_ = enterprise;
 }
 
 // get the notify enterprise
-void Pdu::get_notify_enterprise( Oid & enterprise) const
+void Pdu::get_notify_enterprise (Oid &enterprise) const
 {
     enterprise = notify_enterprise_;
 }
@@ -472,7 +492,7 @@ VbIter::VbIter(Pdu& pdu): idx_(-1), pdu_(&pdu)
 }
 
 // returns 1 if ok, else 0 if none left
-int VbIter::next(Vb& vb)
+int VbIter::next (Vb &vb)
 {
    if (idx_ == -1) {
     idx_ = 0;

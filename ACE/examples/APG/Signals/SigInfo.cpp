@@ -4,6 +4,7 @@
 #include "ace/Signal.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_string.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_UNIX_SIGNALS)
 
@@ -13,13 +14,17 @@ class MySignalHandler : public ACE_Event_Handler
 public:
   MySignalHandler () : ACE_Event_Handler()
   { }
+  MySignalHandler (MySignalHandler const &) = delete;
+  MySignalHandler (MySignalHandler &&) = delete;
+  MySignalHandler &operator= (MySignalHandler const &) = delete;
+  MySignalHandler &operator= (MySignalHandler &&) = delete;
 
   // Listing A code/ch11
-  int handle_signal (int signum, siginfo_t * siginfo = 0, ucontext_t * = 0)
+  int handle_signal (int signum, siginfo_t *siginfo = nullptr, ucontext_t * = nullptr) override
   {
     ACE_DEBUG ((LM_INFO, ACE_TEXT ("Received signal [%S]\n"),
                 signum));
-    if (siginfo == 0)
+    if (siginfo == nullptr)
       {
         ACE_DEBUG ((LM_INFO,
                     ACE_TEXT ("No siginfo_t available for ")
@@ -135,8 +140,8 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   signalSet.fill_set ();
 
   MySignalHandler h1;
-  ACE_Reactor::instance ()->register_handler (signalSet, &h1);
-  pid_t childPid = ACE_OS::fork ();
+  ACE_Reactor::instance ()->register_handler (signalSet, std::addressof (h1));
+  pid_t const childPid = ACE_OS::fork ();
   if (childPid == 0)      // This is the parent process.
     {
       // Exclude B

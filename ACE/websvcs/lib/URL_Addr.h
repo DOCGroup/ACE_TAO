@@ -1,13 +1,7 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    URL_Addr.h
- *
+ *  @file URL_Addr.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef ACE_URL_ADDR_H
 #define ACE_URL_ADDR_H
@@ -33,17 +27,12 @@ class ACE_URL_Addr_Visitor;
 class ACE_WEBSVCS_Export ACE_URL_Addr : public ACE_Addr
 {
 public:
-  /// Constructor.
   ACE_URL_Addr ();
 
-  /// The copy constructor.
   ACE_URL_Addr (const ACE_URL_Addr& address);
 
-  /// The assignment operator
   ACE_URL_Addr& operator= (const ACE_URL_Addr& address);
-
-  /// destructor
-  virtual ~ACE_URL_Addr ();
+  ~ACE_URL_Addr () override;
 
   /// Get the original URL
   const ACE_TCHAR *get_url () const;
@@ -60,7 +49,7 @@ public:
 
   /**
    * Write the address in the scheme specific representation.
-   * <flags> provides control over scheme specific features (such as
+   * @a flags provides control over scheme specific features (such as
    * using numeric vs. fully qualified host names).
    */
   virtual int addr_to_string (ACE_TCHAR *s,
@@ -76,10 +65,10 @@ public:
   static ACE_URL_Addr* create_address (const ACE_TCHAR *url);
 
   /// Returns 1 if the URL scheme is recognized, 0 otherwise.
-  static int known_scheme (const ACE_TCHAR *url);
+  static bool known_scheme (const ACE_TCHAR *url);
 
   /// Hash function
-  u_long hash () const;
+  u_long hash () const override;
 
 protected:
   /// Allows the derived classes to store the compact representation of
@@ -123,7 +112,6 @@ class ACE_Mailto_Addr;
 class ACE_WEBSVCS_Export ACE_URL_Addr_Visitor
 {
 public:
-  /// Destructor
   virtual ~ACE_URL_Addr_Visitor ();
 
   /**
@@ -141,8 +129,6 @@ public:
   virtual int visit (ACE_Mailto_Addr*);
 };
 
-// ****************************************************************
-
 /**
  * @class ACE_HTTP_Addr
  *
@@ -158,32 +144,28 @@ public:
 class ACE_WEBSVCS_Export ACE_HTTP_Addr : public ACE_URL_Addr
 {
 public:
-  /// Constructor
   ACE_HTTP_Addr ();
 
   /// Construct an HTTP URL from the host, path, query and port.
   ACE_HTTP_Addr (const ACE_TCHAR *host_name,
                  const ACE_TCHAR *path,
-                 const ACE_TCHAR *query = 0,
+                 const ACE_TCHAR *query = nullptr,
                  u_short port = ACE_DEFAULT_HTTP_PORT);
 
   /// Essentially the constructor above.
   int set (const ACE_TCHAR *host_name,
            const ACE_TCHAR *path,
-           const ACE_TCHAR *query = 0,
+           const ACE_TCHAR *query = nullptr,
            u_short port = ACE_DEFAULT_HTTP_PORT);
 
-  /// Copy constructor.
   ACE_HTTP_Addr (const ACE_HTTP_Addr &addr);
 
-  /// Assignment operator.
   ACE_HTTP_Addr& operator= (const ACE_HTTP_Addr &addr);
 
   /// Essentially the copy constructor.
   int set (const ACE_HTTP_Addr &addr);
 
-  /// Destructor
-  virtual ~ACE_HTTP_Addr ();
+  ~ACE_HTTP_Addr () override;
 
   /**
    * Build the INET_Address implicit in the URL, notice that we
@@ -218,12 +200,14 @@ public:
    */
   ACE_URL_Addr* create_relative_address (const ACE_TCHAR *url) const;
 
-  // = The ACE_URL methods, see the documentation above.
-  virtual int string_to_addr (const ACE_TCHAR *address);
-  virtual int addr_to_string (ACE_TCHAR *s,
-                              size_t size,
-                              int flags = 0) const;
-  virtual int accept (ACE_URL_Addr_Visitor* visitor);
+  /// @name Address conversion and visitor methods
+  /// @{
+  int string_to_addr (const ACE_TCHAR *address) override;
+  int addr_to_string (ACE_TCHAR *s,
+                      size_t size,
+                      int flags = 0) const override;
+  int accept (ACE_URL_Addr_Visitor* visitor) override;
+  /// @}
 
 private:
   /// Compute the size required to store the URL in a string
@@ -245,8 +229,6 @@ private:
   ACE_TCHAR *query_;
 };
 
-// ****************************************************************
-
 /**
  * @class ACE_FTP_Addr
  *
@@ -261,33 +243,29 @@ private:
 class ACE_WEBSVCS_Export ACE_FTP_Addr : public ACE_URL_Addr
 {
 public:
-  /// Constructor
   ACE_FTP_Addr ();
 
   /// Construct an FTP URL from the host_name, the path, the username
   /// and the password.
   ACE_FTP_Addr (const ACE_TCHAR *host_name,
                 const ACE_TCHAR *path,
-                const ACE_TCHAR *user = 0,
-                const ACE_TCHAR *password = 0);
+                const ACE_TCHAR *user = nullptr,
+                const ACE_TCHAR *password = nullptr);
 
   /// Essentially the constructor above.
   int set (const ACE_TCHAR *host_name,
            const ACE_TCHAR *path,
-           const ACE_TCHAR *user = 0,
-           const ACE_TCHAR *password = 0);
+           const ACE_TCHAR *user = nullptr,
+           const ACE_TCHAR *password = nullptr);
 
-  /// Copy constructor.
   ACE_FTP_Addr (const ACE_FTP_Addr &addr);
 
-  /// Assignment operator
   ACE_FTP_Addr& operator= (const ACE_FTP_Addr &addr);
 
   /// Essentially the copy constructor.
   int set (const ACE_FTP_Addr &addr);
 
-  /// Destructor
-  virtual ~ACE_FTP_Addr ();
+  ~ACE_FTP_Addr () override;
 
   /// Get the host name component in the URL
   const ACE_TCHAR *get_hostname () const;
@@ -305,12 +283,14 @@ public:
   /// obtain the host and the port.
   ACE_INET_Addr get_inet_address () const;
 
-  // = The ACE_Addr methods, see the documentation above.
-  virtual int string_to_addr (const ACE_TCHAR *address);
-  virtual int addr_to_string (ACE_TCHAR *s,
-                              size_t size,
-                              int flags = 0) const;
-  virtual int accept (ACE_URL_Addr_Visitor* visitor);
+  /// @name Address conversion and visitor methods
+  /// @{
+  int string_to_addr (const ACE_TCHAR *address) override;
+  int addr_to_string (ACE_TCHAR *s,
+                      size_t size,
+                      int flags = 0) const override;
+  int accept (ACE_URL_Addr_Visitor* visitor) override;
+  /// @}
 
 private:
   /// Compute the size required to store the URL in a string
@@ -332,8 +312,6 @@ private:
   ACE_TCHAR *path_;
 };
 
-// ****************************************************************
-
 /**
  * @class ACE_Mailto_Addr
  *
@@ -344,30 +322,26 @@ private:
 class ACE_WEBSVCS_Export ACE_Mailto_Addr : public ACE_URL_Addr
 {
 public:
-  /// Constructor
   ACE_Mailto_Addr ();
 
   /// Construct an FTP URL from the host, path and headers.
   ACE_Mailto_Addr (const ACE_TCHAR *user,
                    const ACE_TCHAR *hostname,
-                   const ACE_TCHAR *headers = 0);
+                   const ACE_TCHAR *headers = nullptr);
 
   /// Essentially the constructor above.
   int set (const ACE_TCHAR *user,
            const ACE_TCHAR *hostname,
-           const ACE_TCHAR *headers = 0);
+           const ACE_TCHAR *headers = nullptr);
 
-  /// Copy constructor.
   ACE_Mailto_Addr (const ACE_Mailto_Addr &addr);
 
-  /// Assignment operator
   ACE_Mailto_Addr& operator= (const ACE_Mailto_Addr &addr);
 
   /// Essentially the copy constructor.
   int set (const ACE_Mailto_Addr &addr);
 
-  /// Destructor
-  virtual ~ACE_Mailto_Addr ();
+  ~ACE_Mailto_Addr () override;
 
   /// Get the username component in the URL
   const ACE_TCHAR *get_user () const;
@@ -382,12 +356,14 @@ public:
   // over them would be a good idea. Similarly a method to *add*
   // headers would be nice also.
 
-  // = The ACE_URL methods, see the documentation above.
-  virtual int string_to_addr (const ACE_TCHAR *address);
-  virtual int addr_to_string (ACE_TCHAR *s,
-                              size_t size,
-                              int flags = 0) const;
-  virtual int accept (ACE_URL_Addr_Visitor* visitor);
+  /// @name Address conversion and visitor methods
+  /// @{
+  int string_to_addr (const ACE_TCHAR *address) override;
+  int addr_to_string (ACE_TCHAR *s,
+                      size_t size,
+                      int flags = 0) const override;
+  int accept (ACE_URL_Addr_Visitor* visitor) override;
+  /// @}
 
 private:
   /// Compute the size required to store the URL in a string

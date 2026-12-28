@@ -1,28 +1,19 @@
-
-//=============================================================================
 /**
- *  @file    bd_array_seq.h
- *
- *   Tests bounded array sequence
- *
+ *  @file bd_array_seq.h
+ *   @brief Tests bounded array sequence
  *  @author   Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_BOUNDED_ARRAY_SEQUENCE_H
 #define PARAM_TEST_BOUNDED_ARRAY_SEQUENCE_H
 
 #include "param_testC.h"
 
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
-//           test bounded sequence of arrays
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+/// test bounded sequence of arrays
 
 class Test_Bounded_Array_Sequence
 {
 public:
-  /// ctor
   Test_Bounded_Array_Sequence ();
 
   /// dtor
@@ -32,7 +23,7 @@ public:
   int run_sii_test (Param_Test_ptr objref);
 
   /// return operation name
-  const char *opname () const;
+  char const *opname () const;
 
   /// set values for parameters
   int init_parameters (Param_Test_ptr objref);

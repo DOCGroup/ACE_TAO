@@ -12,9 +12,9 @@
 
 Server_i::Server_i ()
   : argc_ (0),
-    argv_ (0),
+    argv_ (nullptr),
     orb_ (),
-    ior_multicast_ (0),
+    ior_multicast_ (nullptr),
     service_ior_ (),
     mcast_address_ ()
 {
@@ -26,8 +26,7 @@ Server_i::~Server_i ()
 }
 
 int
-Server_i::init (int &argc,
-                ACE_TCHAR **argv)
+Server_i::init (int &argc, ACE_TCHAR **argv)
 {
   this->argc_ = argc;
   this->argv_ = argv;
@@ -39,34 +38,28 @@ Server_i::init (int &argc,
         CORBA::ORB_init (this->argc_, this->argv_);
 
       // Get a reference to the RootPOA.
-      CORBA::Object_var poa_object =
-        this->orb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
       // Narrow down to the correct reference.
-      PortableServer::POA_var poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_object.in ());
 
       // Set a POA Manager.
-      PortableServer::POAManager_var poa_manager =
-        poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
 
       // Activate the POA Manager.
       poa_manager->activate ();
 
-      CORBA::String_var ior;
+      CORBA::String_var ior {};
 
       // Create the servant
       MCast_Server_i server_i;
 
       // Activate it to obtain the reference
-      MCast::Server_var mcast_server =
-        server_i._this ();
+      MCast::Server_var const mcast_server = server_i._this ();
 
-      CORBA::Object_var table_object =
-        this->orb_->resolve_initial_references ("IORTable");
+      CORBA::Object_var const table_object = this->orb_->resolve_initial_references ("IORTable");
 
-      IORTable::Table_var adapter =
-        IORTable::Table::_narrow (table_object.in ());
+      IORTable::Table_var const adapter = IORTable::Table::_narrow (table_object.in ());
 
       if (CORBA::is_nil (adapter.in ()))
         {
@@ -97,7 +90,7 @@ Server_i::init (int &argc,
       poa->destroy (true, true);
       this->orb_->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client");
       return 1;
@@ -107,14 +100,15 @@ Server_i::init (int &argc,
 }
 
 int
-Server_i::enable_multicast (const char *ior)
+Server_i::enable_multicast (char const *ior)
 {
   if (this->parse_args (this->argc_, this->argv_) != 0)
+  {
     return -1;
+  }
 
   // Get reactor instance from TAO.
-  ACE_Reactor *reactor =
-    this->orb_->orb_core ()->reactor ();
+  ACE_Reactor * const reactor = this->orb_->orb_core ()->reactor ();
 
   // Instantiate a handler which will handle client requests for the
   // bootstrappable service, received on the multicast port.
@@ -125,15 +119,19 @@ Server_i::enable_multicast (const char *ior)
   if (this->ior_multicast_->init (ior,
                                   this->mcast_address_.in (),
                                   TAO_SERVICEID_MCASTSERVER) == -1)
+  {
     return -1;
+  }
 
   // Register event handler for the ior multicast.
   if (reactor->register_handler (this->ior_multicast_,
                                  ACE_Event_Handler::READ_MASK) == -1)
     {
       if (TAO_debug_level > 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "MCast_Server: cannot register Event handler\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "MCast_Server: cannot register Event handler\n"));
+        }
       return -1;
     }
 
@@ -144,7 +142,7 @@ int
 Server_i::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("a:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)

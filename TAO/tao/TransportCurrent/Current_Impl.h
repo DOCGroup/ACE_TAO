@@ -37,7 +37,11 @@ namespace TAO
       , public virtual ::CORBA::LocalObject
       {
       public:
-        /// Constructor.
+        Current_Impl () = delete;
+        Current_Impl (Current_Impl const &) = delete;
+        Current_Impl &operator= (Current_Impl const &) = delete;
+        Current_Impl (Current_Impl &&) = delete;
+        Current_Impl &operator= (Current_Impl &&) = delete;
         Current_Impl (TAO_ORB_Core* core, size_t tss_slot_id);
 
         /**
@@ -45,58 +49,47 @@ namespace TAO
          * PortableInterceptor::Current interface.
          */
         //@{
-        virtual CORBA::Long id ();
+        CORBA::Long id () override;
 
-        virtual CounterT bytes_sent ();
+        CounterT bytes_sent () override;
 
-        virtual CounterT bytes_received ();
+        CounterT bytes_received () override;
 
-        virtual CounterT messages_sent ();
+        CounterT messages_sent () override;
 
-        virtual CounterT messages_received ();
+        CounterT messages_received () override;
 
-        virtual ::TimeBase::TimeT open_since ();
-        //@}
+        ::TimeBase::TimeT open_since () override;
 
       protected:
-        /**
-         * Some helper methods
-         */
-        //@{
-        /// A (strategy) method used to obtain the transport ptr
-        const TAO_Transport* transport () const;
+      /// A (strategy) method used to obtain the transport pointer.
+      TAO_Transport const *transport () const;
 
-        /// A Stats instance. If protocol is unavailable (0) or the
-        /// TAO_HAS_TRANSPORT_CURRENT macro is defined as anything but
-        /// 1, a single static instance will be used.
-        const TAO::Transport::Stats* transport_stats () const;
+      /// A Stats instance. If protocol is unavailable (0) or the
+      /// TAO_HAS_TRANSPORT_CURRENT macro is defined as anything but
+      /// 1, a single static instance will be used.
+        TAO::Transport::Stats const *transport_stats () const;
         //@}
 
         /// Destructor is protected to enforce the fact this class is
         /// reference counted, and should not be destroyed using
         /// delete() by anything other than the reference counting
         /// mechanism.
-        virtual ~Current_Impl ();
-
-      private:
-        Current_Impl (const Current_Impl &) = delete;
-        void operator= (const Current_Impl &) = delete;
+        ~Current_Impl () override;
 
       private:
         // The ORB (core) that owes us.
         TAO_ORB_Core* core_;
 
-        // The ORB's TSS slot id for the Transport ptr
+      /// The ORB's TSS slot id for the Transport pointer.
         size_t tss_slot_id_;
       };
   }
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 
 #endif /* TAO_HAS_TRANSPORT_CURRENT == 1 */
-
 
 #include /**/ "ace/post.h"
 

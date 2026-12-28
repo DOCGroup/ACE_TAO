@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    Collocation_Tester.h
+ *  @file Collocation_Tester.h
  *
- *   This file contains the class that tests the TAO's collocation
+ *   @brief This file contains the class that tests the TAO's collocation
  *   mechanism.
  *
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  */
-//=============================================================================
-
 
 // -- Custom App. Include --
 #include "MultipleC.h"
@@ -23,14 +20,15 @@ struct Quote
   static const char *bottom;
 };
 
-
 class Collocation_Tester
 {
 public:
-  // -- Constructor/Destructors --
   Collocation_Tester (CORBA::Object_ptr object);
-
   ~Collocation_Tester ();
+  Collocation_Tester (Collocation_Tester const &) = delete;
+  Collocation_Tester (Collocation_Tester &&) = delete;
+  Collocation_Tester &operator= (Collocation_Tester const &) = delete;
+  Collocation_Tester &operator= (Collocation_Tester &&) = delete;
 
   // -- Command --
   /// Runs the test.
@@ -63,9 +61,9 @@ private:
    * is no match (actually 1 is returned if there is
    * no match.
    */
-  int match_answer (const char *actual_answer,
-                     const char *right_answer,
-                     const char *method_name);
+  int match_answer (char const *actual_answer,
+                     char const *right_answer,
+                     char const *method_name);
 
   void shutdown ();
 private:

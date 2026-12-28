@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Continuous_Priority_Mapping.h
- *
+ *  @file Continuous_Priority_Mapping.h
  *  @author Irfan Pyarali
  */
-// ===================================================================
 
 #ifndef TAO_CONTINUOUS_PRIORITY_MAPPING_H
 #define TAO_CONTINUOUS_PRIORITY_MAPPING_H
@@ -49,19 +44,17 @@ class TAO_RTCORBA_Export TAO_Continuous_Priority_Mapping
   : public TAO_Priority_Mapping
 {
 public:
-  /// Constructor.
-  TAO_Continuous_Priority_Mapping (int policy = ACE_SCHED_OTHER);
+  explicit TAO_Continuous_Priority_Mapping (int policy = ACE_SCHED_OTHER);
 
-  /// Destructor.
-  ~TAO_Continuous_Priority_Mapping ();
+  ~TAO_Continuous_Priority_Mapping () override = default;
 
   /// Convert CORBA priority to native priority.
   CORBA::Boolean to_native (RTCORBA::Priority corba_priority,
-                            RTCORBA::NativePriority &native_priority);
+                            RTCORBA::NativePriority &native_priority) override;
 
   /// Convert native priority to CORBA priority.
   CORBA::Boolean to_CORBA (RTCORBA::NativePriority native_priority,
-                           RTCORBA::Priority &corba_priority);
+                           RTCORBA::Priority &corba_priority) override;
 
 private:
   int policy_;

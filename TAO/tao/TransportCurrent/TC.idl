@@ -1,8 +1,6 @@
 /**
  * @file TC.idl
- *
  * @brief Defines the TAO::Transport::Current interface
- *
  * @author Iliyan Jeliazkov <iliyan@ociweb.com>
  */
 

@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file ObjectReferenceTemplate.h
- *
- * This is the implementation of the TAO::ORT_Adapter
- *
+ * @brief This is the implementation of the TAO::ORT_Adapter
  * @author Bala Natarajan  <bala@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_OBJECT_REFERENCE_TEMPLATE_H
 #define TAO_OBJECT_REFERENCE_TEMPLATE_H

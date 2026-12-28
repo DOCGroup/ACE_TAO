@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    FT_PG_Object_Group_Storable.h
- *
- *
- * Contains declaration for class FT_PG_Object_Group_Storable.
- *
+ *  @file FT_PG_Object_Group_Storable.h
+ * @brief Contains declaration for class FT_PG_Object_Group_Storable.
  *  @author Byron Harris <harrisb@ociweb.com>
  */
-//=============================================================================
 
 #ifndef FT_TAO_PG_OBJECT_GROUP_STORABLE_H_
 #define FT_TAO_PG_OBJECT_GROUP_STORABLE_H_
@@ -20,7 +13,6 @@
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
-
 
 /////////////////////////////////
 // Includes needed by this header
@@ -42,6 +34,11 @@ namespace TAO
     : public PG_Object_Group_Storable
   {
   public:
+    FT_PG_Object_Group_Storable () = delete;
+    FT_PG_Object_Group_Storable (FT_PG_Object_Group_Storable const &) = delete;
+    FT_PG_Object_Group_Storable (FT_PG_Object_Group_Storable &&) = delete;
+    FT_PG_Object_Group_Storable &operator= (FT_PG_Object_Group_Storable const &) = delete;
+    FT_PG_Object_Group_Storable &operator= (FT_PG_Object_Group_Storable &&) = delete;
     /**
      * This constructor is suitable for creating an object group from
      * scratch.
@@ -51,10 +48,10 @@ namespace TAO
       PortableGroup::FactoryRegistry_ptr factory_registry,
       TAO::PG_Object_Group_Manipulator & manipulator,
       CORBA::Object_ptr empty_group,
-      const PortableGroup::TagGroupTaggedComponent & tagged_component,
-      const char * type_id,
-      const PortableGroup::Criteria & the_criteria,
-      const TAO::PG_Property_Set_var & type_properties,
+      PortableGroup::TagGroupTaggedComponent const & tagged_component,
+      char const * type_id,
+      PortableGroup::Criteria const & the_criteria,
+      TAO::PG_Property_Set_var const & type_properties,
       TAO::Storable_Factory & storable_factory,
       TAO_FT_Naming_Replication_Manager *replicator);
 
@@ -69,29 +66,22 @@ namespace TAO
       TAO::PG_Object_Group_Manipulator & manipulator,
       TAO::Storable_Factory & storable_factory,
       TAO_FT_Naming_Replication_Manager *replicator);
-
-    /// Destructor
-    virtual ~FT_PG_Object_Group_Storable () = default;
+    ~FT_PG_Object_Group_Storable () override = default;
 
   public:
-    virtual void stale (bool is_stale);
-    virtual bool stale ();
+    void stale (bool is_stale) override;
+    bool stale () override;
 
   protected:
-    virtual void state_written ();
+    void state_written () override;
 
-    virtual bool is_obsolete (time_t stored_time);
+    bool is_obsolete (time_t stored_time) override;
 
     /// Provide support for modifying the object group type_id when first
     /// member is added to the group.
-    virtual PortableGroup::ObjectGroup_ptr add_member_to_iogr(
-      CORBA::Object_ptr member);
+    PortableGroup::ObjectGroup_ptr add_member_to_iogr (CORBA::Object_ptr member) override;
 
   private:
-    FT_PG_Object_Group_Storable () = delete;
-    FT_PG_Object_Group_Storable (const FT_PG_Object_Group_Storable &) = delete;
-    FT_PG_Object_Group_Storable & operator = (const FT_PG_Object_Group_Storable &) = delete;
-
     /// Replication persistence support
     bool stale_;
 

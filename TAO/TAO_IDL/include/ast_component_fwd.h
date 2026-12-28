@@ -3,27 +3,28 @@
 
 #include "ast_interface_fwd.h"
 
-// Representation of a forward component declaration.
-
+/// Represents a forward component declaration.
 class TAO_IDL_FE_Export AST_ComponentFwd : public virtual AST_InterfaceFwd
 {
 public:
+  AST_ComponentFwd () = delete;
+  AST_ComponentFwd (AST_ComponentFwd const &) = delete;
+  AST_ComponentFwd (AST_ComponentFwd &&) = delete;
+  AST_ComponentFwd &operator= (AST_ComponentFwd const &) = delete;
+  AST_ComponentFwd &operator= (AST_ComponentFwd &&) = delete;
   AST_ComponentFwd (AST_Interface *dummy,
                     UTL_ScopedName *n);
+  ~AST_ComponentFwd () override;
 
-  virtual ~AST_ComponentFwd ();
-
-  // Cleanup function.
-  virtual void destroy ();
+  void destroy () override;
 
   // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &);
+  void dump (ACE_OSTREAM_TYPE &) override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
   // Is this decl a forward declared type (Yes)
-  virtual bool is_fwd ();
+  bool is_fwd () const override;
 
   static AST_Decl::NodeType const NT;
 };

@@ -1,10 +1,7 @@
-/* -*- c++ -*- */
-
-//=============================================================================
 /**
- *  @file    field_ch.h
+ *  @file field_ch.h
  *
- *   Visitor for the structure fields in valuebox class.
+ *   @brief Visitor for the structure fields in valuebox class.
  *   This one generates code for access to structure members
  *   in the client header.
  *
@@ -15,81 +12,84 @@
  *
  *  @author Gary Maxey
  */
-//=============================================================================
-
 
 #ifndef _BE_VISITOR_VALUEBOX_FIELD_CH_H_
 #define _BE_VISITOR_VALUEBOX_FIELD_CH_H_
 
+#include <string>
+
 /**
  * @class be_visitor_valuebox_field_ch
  *
- * @brief be_visitor_valuebox_field_ch
- *
- * inside a valuebox for the client header. This generates the code
+ * @brief inside a valuebox for the client header. This generates the code
  * for the public section of the "valuebox" class
  */
 class be_visitor_valuebox_field_ch : public be_visitor_decl
 {
 public:
-  /// constructor
-  be_visitor_valuebox_field_ch (be_visitor_context *ctx);
+  explicit be_visitor_valuebox_field_ch (be_visitor_context *ctx);
 
-  /// destructor
-  ~be_visitor_valuebox_field_ch ();
+  ~be_visitor_valuebox_field_ch () override  = default;
+
+  be_visitor_valuebox_field_ch (be_visitor_valuebox_field_ch const &) = delete;
+  be_visitor_valuebox_field_ch (be_visitor_valuebox_field_ch &&) = delete;
+  be_visitor_valuebox_field_ch &operator= (be_visitor_valuebox_field_ch const &) = delete;
+  be_visitor_valuebox_field_ch &operator= (be_visitor_valuebox_field_ch &&) = delete;
 
   /// visit the union_branch node
-  virtual int visit_field (be_field *node);
+  int visit_field (be_field *node) override;
 
-  // =visit operations on all possible data types that a union_branch can be
+  /// @name Visitor methods for union branch field types
+  /// @{
 
   /// visit array type
-  virtual int visit_array (be_array *node);
+  int visit_array (be_array *node) override;
 
   /// visit enum type
-  virtual int visit_enum (be_enum *node);
+  int visit_enum (be_enum *node) override;
 
   /// visit interface type
-  virtual int visit_interface (be_interface *node);
+  int visit_interface (be_interface *node) override;
 
   /// visit interface forward type
-  virtual int visit_interface_fwd (be_interface_fwd *node);
+  int visit_interface_fwd (be_interface_fwd *node) override;
 
   /// visit valuetype type
-  virtual int visit_valuetype (be_valuetype *node);
+  int visit_valuetype (be_valuetype *node) override;
 
   /// visit valuetype forward type
-  virtual int visit_valuetype_fwd (be_valuetype_fwd *node);
+  int visit_valuetype_fwd (be_valuetype_fwd *node) override;
 
   /// visit predefined type
-  virtual int visit_predefined_type (be_predefined_type *node);
+  int visit_predefined_type (be_predefined_type *node) override;
 
   /// visit sequence type
-  virtual int visit_sequence (be_sequence *node);
+  int visit_sequence (be_sequence *node) override;
 
   /// visit string type
-  virtual int visit_string (be_string *node);
+  int visit_string (be_string *node) override;
 
   /// visit structure type
-  virtual int visit_structure (be_structure *node);
+  int visit_structure (be_structure *node) override;
 
   /// visit typedefed type
-  virtual int visit_typedef (be_typedef *node);
+  int visit_typedef (be_typedef *node) override;
 
   /// visit union type
-  virtual int visit_union (be_union *node);
+  int visit_union (be_union *node) override;
 
+  /// @}
 private:
   void emit_member_set (be_decl *field,
                         be_type *field_type,
-                        const char *const_arg,
-                        const char *arg_modifier);
+                        std::string const &const_arg,
+                        std::string const &arg_modifier);
 
   void emit_member_get (be_decl *field,
                         be_type *field_type,
-                        const char *const_prefix,
-                        const char *type_suffix,
-                        const char *const_method);
+                        std::string const &const_prefix,
+                        std::string const &type_suffix,
+                        char const *const_method);
 };
 
 #endif /* _BE_VISITOR_VALUEBOX_FIELD_CH_H_ */

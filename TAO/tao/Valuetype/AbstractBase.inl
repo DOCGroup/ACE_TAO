@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "ace/OS_NS_string.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -7,7 +6,7 @@ ACE_INLINE
 CORBA::AbstractBase_ptr
 CORBA::AbstractBase::_duplicate (CORBA::AbstractBase_ptr obj)
 {
-  if (obj)
+  if (obj != nullptr)
     {
       obj->_add_ref ();
     }

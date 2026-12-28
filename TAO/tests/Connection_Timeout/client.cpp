@@ -14,7 +14,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -45,8 +45,7 @@ test_timeout (CORBA::Object_ptr object)
   try
     {
       // First connection happens here..
-      Test::Hello_var hello =
-        Test::Hello::_narrow(object);
+      Test::Hello_var const hello = Test::Hello::_narrow (object);
 
       if (CORBA::is_nil (hello.in ()))
         {
@@ -56,21 +55,20 @@ test_timeout (CORBA::Object_ptr object)
                             1);
         }
 
-      CORBA::String_var the_string =
-        hello->get_string ();
+      CORBA::String_var const the_string = hello->get_string ();
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
                   the_string.in ()));
 
       hello->shutdown ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // Stop the timer
       profile_timer.stop ();
 
       // Get the elampsed time
-      ACE_Profile_Timer::ACE_Elapsed_Time el;
+      ACE_Profile_Timer::ACE_Elapsed_Time el {};
       profile_timer.elapsed_time (el);
 
       // Give a 30% error margin for handling exceptions etc. It is a
@@ -85,16 +83,18 @@ test_timeout (CORBA::Object_ptr object)
                              1);
         }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    "(%P|%t) Success, timeout: %F\n",
-                    el.real_time));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "(%P|%t) Success, timeout: %F\n",
+                      el.real_time));
+        }
     }
 
   return 0;
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int retval = 1;
 
@@ -104,16 +104,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+      CORBA::Object_var const tmp = orb->string_to_object(ior);
 
-      CORBA::Object_var object =
-        orb->resolve_initial_references ("PolicyCurrent");
+      CORBA::Object_var const object = orb->resolve_initial_references ("PolicyCurrent");
 
-      CORBA::PolicyCurrent_var policy_current =
-        CORBA::PolicyCurrent::_narrow (object.in ());
+      CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
       CORBA::Any timeout_as_any;
       timeout_as_any <<= timeout_period;
@@ -138,7 +137,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

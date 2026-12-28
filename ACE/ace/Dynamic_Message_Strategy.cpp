@@ -11,7 +11,6 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// ctor
 ACE_Dynamic_Message_Strategy::ACE_Dynamic_Message_Strategy (unsigned long static_bit_field_mask,
                                                             unsigned long static_bit_field_shift,
                                                             unsigned long dynamic_priority_max,
@@ -28,7 +27,7 @@ ACE_Dynamic_Message_Strategy::ACE_Dynamic_Message_Strategy (unsigned long static
 
 ACE_Dynamic_Message_Strategy::Priority_Status
 ACE_Dynamic_Message_Strategy::priority_status (ACE_Message_Block & mb,
-                                               const ACE_Time_Value & tv)
+                                               ACE_Time_Value const & tv)
 {
   // default the message to have pending priority status
   Priority_Status status = ACE_Dynamic_Message_Strategy::PENDING;
@@ -46,7 +45,9 @@ ACE_Dynamic_Message_Strategy::priority_status (ACE_Message_Block & mb,
       // upward above the late priority range
       priority += pending_shift_;
       if (priority < min_pending_)
+      {
         priority = min_pending_;
+      }
     }
   // otherwise, if the priority is greater than the maximum late
   // priority value that can be represented, it is beyond late
@@ -58,13 +59,15 @@ ACE_Dynamic_Message_Strategy::priority_status (ACE_Message_Block & mb,
     }
   // otherwise, the message is late, but its priority is correct
   else
+  {
     status = ACE_Dynamic_Message_Strategy::LATE;
+  }
 
   // use (fast) bitwise operators to isolate and replace
   // the dynamic portion of the message's priority
   mb.msg_priority((mb.msg_priority() & static_bit_field_mask_) |
                   ((priority.usec () +
-                    ACE_ONE_SECOND_IN_USECS * (suseconds_t)(priority.sec())) <<
+                    ACE_ONE_SECOND_IN_USECS * static_cast<suseconds_t> (priority.sec ())) <<
                    static_bit_field_shift_));
 
   // returns the priority status of the message
@@ -116,15 +119,15 @@ ACE_Deadline_Message_Strategy::ACE_Deadline_Message_Strategy (unsigned long stat
 {
 }
 
+/// Dynamic priority conversion function based on time to deadline.
 void
 ACE_Deadline_Message_Strategy::convert_priority (ACE_Time_Value & priority,
-                                                 const ACE_Message_Block & mb)
+                                                 ACE_Message_Block const & mb)
 {
   // Convert absolute time passed in tv to negative time
   // to deadline of mb with respect to that absolute time.
   priority -= mb.msg_deadline_time ();
 }
-  // dynamic priority conversion function based on time to deadline
 
 void
 ACE_Deadline_Message_Strategy::dump () const
@@ -154,17 +157,18 @@ ACE_Laxity_Message_Strategy::ACE_Laxity_Message_Strategy (unsigned long static_b
 {
 }
 
+/// Dynamic priority conversion function based on laxity.
 void
 ACE_Laxity_Message_Strategy::convert_priority (ACE_Time_Value & priority,
-                                               const ACE_Message_Block & mb)
+                                               ACE_Message_Block const & mb)
 {
   // Convert absolute time passed in tv to negative
   // laxity of mb with respect to that absolute time.
   priority += mb.msg_execution_time ();
   priority -= mb.msg_deadline_time ();
 }
-  // dynamic priority conversion function based on laxity
 
+/// Dumps the state of the strategy.
 void
 ACE_Laxity_Message_Strategy::dump () const
 {
@@ -181,6 +185,5 @@ ACE_Laxity_Message_Strategy::dump () const
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
 }
-  // Dump the state of the strategy.
 
 ACE_END_VERSIONED_NAMESPACE_DECL

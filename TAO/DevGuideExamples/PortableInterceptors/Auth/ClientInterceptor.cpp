@@ -4,17 +4,13 @@
 #include "ace/OS_NS_string.h"
 #include <iostream>
 
-const CORBA::ULong service_ctx_id = 0xdeed;
+constexpr CORBA::ULong service_ctx_id = 0xdeed;
 
 ClientInterceptor::
 ClientInterceptor ()
   : myname_ ("Client_Authentication_Interceptor")
 {
   std::cout << "Calling ClientInterceptor constructor." << std::endl;
-}
-
-ClientInterceptor::~ClientInterceptor ()
-{
 }
 
 char *
@@ -36,7 +32,6 @@ ClientInterceptor::send_poll (
   std::cout << "Calling send_poll()." << std::endl;
 }
 
-
 void
 ClientInterceptor::send_request (
                                  PortableInterceptor::ClientRequestInfo_ptr ri)
@@ -46,9 +41,9 @@ ClientInterceptor::send_request (
   IOP::ServiceContext sc;
   sc.context_id = service_ctx_id;
 
-  const char user_name[] = "Ron Klein";
+  char const user_name[] = "Ron Klein";
   std::cout << "User's Name: " << user_name << std::endl;
-  CORBA::ULong string_len = sizeof (user_name) + 1;
+  CORBA::ULong const string_len = sizeof (user_name) + 1;
   CORBA::Octet *buf = 0;
 
   buf = new CORBA::Octet [string_len];
@@ -65,7 +60,7 @@ void
 ClientInterceptor::receive_reply (
                                   PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  ACE_UNUSED_ARG(ri);
+  ACE_UNUSED_ARG (ri);
   std::cout << "Calling receive_reply()." << std::endl;
 }
 
@@ -80,6 +75,6 @@ void
 ClientInterceptor::receive_exception (
                                       PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  ACE_UNUSED_ARG(ri);
+  ACE_UNUSED_ARG (ri);
   std::cout << "Calling receive_exception()." << std::endl;
 }

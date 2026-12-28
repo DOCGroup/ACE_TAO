@@ -1,15 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    True_RefCount_Policy.h
+ *  @file True_RefCount_Policy.h
  *
- *  Header file for TAO's true reference count policy (unrelated to
+ *  @brief Header file for TAO's true reference count policy (unrelated to
  *  CORBA policies).
  *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_TRUE_REFCOUNT_POLICY_H
 #define TAO_TRUE_REFCOUNT_POLICY_H
@@ -69,6 +65,10 @@ namespace TAO
   class TAO_AnyTypeCode_Export True_RefCount_Policy
   {
   public:
+    True_RefCount_Policy (True_RefCount_Policy const &) = delete;
+    True_RefCount_Policy (True_RefCount_Policy &&) = delete;
+    True_RefCount_Policy &operator= (True_RefCount_Policy const &) = delete;
+    True_RefCount_Policy &operator= (True_RefCount_Policy &&) = delete;
     /// Increase the reference count on this object.
     void add_ref ();
 
@@ -81,14 +81,11 @@ namespace TAO
     void remove_ref ();
 
   protected:
-    /// Constructor.
     /**
-     * @note This constructor is protected since it not meant to be
+     * @note This constructor is protected since it is not meant to be
      *       instantiated/used as a standalone object.
      */
-    True_RefCount_Policy ();
-
-    /// Destructor.
+    True_RefCount_Policy () = default;
     /**
      * @note The destructor must be virtual to ensure that subclass
      *       destructors are called when the reference count drops to
@@ -99,7 +96,7 @@ namespace TAO
 
   private:
     /// Reference counter.
-    std::atomic<uint32_t> refcount_;
+    std::atomic<uint32_t> refcount_ {1};
   };
 }  // End namespace TAO
 

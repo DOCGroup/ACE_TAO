@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file PG_Group_List_Store.h
- *
  * @author Byron Harris <harrisb@ociweb.com>
  */
-//=============================================================================
 
 #ifndef PG_GROUP_LIST_STORE_H
 #define PG_GROUP_LIST_STORE_H
@@ -46,8 +41,11 @@ namespace TAO
   {
   public:
     PG_Group_List_Store (Storable_Factory & storable_factory);
-
     ~PG_Group_List_Store ();
+    PG_Group_List_Store (PG_Group_List_Store const &) = delete;
+    PG_Group_List_Store (PG_Group_List_Store &&) = delete;
+    PG_Group_List_Store &operator= (PG_Group_List_Store const &) = delete;
+    PG_Group_List_Store &operator= (PG_Group_List_Store &&) = delete;
 
     /**
      * Return a group ID that can be used for creating a new object group.
@@ -58,16 +56,13 @@ namespace TAO
 
     int remove (PortableGroup::ObjectGroupId id);
 
-    typedef std::set<PortableGroup::ObjectGroupId> Group_Ids;
+    using Group_Ids = std::set<PortableGroup::ObjectGroupId>;
 
-    typedef std::set<PortableGroup::ObjectGroupId>::iterator
-      Group_Id_Iterator;
+    using Group_Id_Iterator = std::set<PortableGroup::ObjectGroupId>::iterator;
 
-    typedef std::set<PortableGroup::ObjectGroupId>::reverse_iterator
-      Group_Id_Revers_Iterator;
+    using Group_Id_Revers_Iterator = std::set<PortableGroup::ObjectGroupId>::reverse_iterator;
 
-    typedef std::set<PortableGroup::ObjectGroupId>::const_iterator
-      Group_Id_Const_Iterator;
+    using Group_Id_Const_Iterator = std::set<PortableGroup::ObjectGroupId>::const_iterator;
 
     Group_Ids & get_group_ids ();
 
@@ -91,21 +86,21 @@ namespace TAO
 
     /// Ensure ID is monotonically increasing even when groups gets
     /// removed.
-    PortableGroup::ObjectGroupId next_group_id_;
+    PortableGroup::ObjectGroupId next_group_id_ {};
 
-    TAO::Storable_Base * create_stream (const char * mode);
+    TAO::Storable_Base * create_stream (char const *mode);
 
     Storable_Factory & storable_factory_;
-    bool loaded_from_stream_;
-    time_t last_changed_;
-    bool stale_;
+    bool loaded_from_stream_ {};
+    time_t last_changed_ {};
+    bool stale_ {};
     void read (TAO::Storable_Base & stream);
     void write (TAO::Storable_Base & stream);
 
     bool is_obsolete (time_t stored_time);
 
-    // Since the underlying file lock is process wide, we must
-    // insure that only one thread is using the file at a time
+    /// The process-wide file lock requires this mutex to ensure that only
+    /// one thread uses the file at a time.
     TAO_SYNCH_MUTEX lock_;
 
     friend class PG_Group_List_Store_File_Guard;

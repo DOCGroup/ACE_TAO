@@ -1,29 +1,19 @@
-
-//=============================================================================
 /**
- *  @file    root_ch.cpp
- *
- *  Visitor generating code for Root in the client header
- *
+ *  @file root_ch.cpp
+ *  @brief Visitor generating code for Root in the client header
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "root.h"
 
-// ********************************
 // Root visitor for client header
-// ********************************
 
 be_visitor_root_ch::be_visitor_root_ch (be_visitor_context *ctx)
-  : be_visitor_root (ctx),
-    o_ (nullptr)
+  : be_visitor_root (ctx)
 {
 }
 
-be_visitor_root_ch::~be_visitor_root_ch ()
-{
-}
+be_visitor_root_ch::~be_visitor_root_ch () = default;
 
 int
 be_visitor_root_ch::visit_root (be_root *node)
@@ -80,7 +70,6 @@ be_visitor_root_ch::visit_root (be_root *node)
                         -1);
     }
 
-
   if (this->gen_template_exports (node) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -99,7 +88,6 @@ be_visitor_root_ch::visit_root (be_root *node)
                         -1);
     }
 
-
   if (this->gen_cdr_ops (node) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -108,7 +96,6 @@ be_visitor_root_ch::visit_root (be_root *node)
                          ACE_TEXT ("generate CDR operators\n")),
                         -1);
     }
-
 
   (void) tao_cg->end_client_header ();
 
@@ -119,7 +106,7 @@ int
 be_visitor_root_ch::init ()
 {
   /// First open the client-side file for writing
-  int status =
+  int const status =
     tao_cg->start_client_header (
       be_global->be_get_client_hdr_fname ());
 
@@ -175,21 +162,22 @@ be_visitor_root_ch::gen_fwd_decls ()
 void
 be_visitor_root_ch::gen_ref_counting_overrides ()
 {
-  size_t size = be_global->non_defined_interfaces.size ();
+  size_t const size = be_global->non_defined_interfaces.size ();
 
   if (size == 0)
     {
       return;
     }
 
-  size_t index = 0;
-  be_interface_fwd *ifwd = nullptr;
+  size_t index {};
+  be_interface_fwd *ifwd {};
 
   TAO_INSERT_COMMENT (o_);
 
   for (index = 0; index < size; ++index)
     {
-      be_global->non_defined_interfaces.dequeue_head (ifwd);
+      ifwd = be_global->non_defined_interfaces.front ();
+      be_global->non_defined_interfaces.pop_front ();
 
       *o_ << be_nl_2;
 
@@ -219,15 +207,15 @@ be_visitor_root_ch::gen_ref_counting_overrides ()
 void
 be_visitor_root_ch::gen_static_corba_overrides ()
 {
-  size_t size = idl_global->mixed_parentage_interfaces ().size ();
+  size_t const size = idl_global->mixed_parentage_interfaces ().size ();
 
   if (size == 0)
     {
       return;
     }
 
-  size_t index = 0;
-  AST_Interface *i = nullptr;
+  size_t index {};
+  AST_Interface *i {};
 
   TAO_INSERT_COMMENT (o_);
 
@@ -243,7 +231,8 @@ be_visitor_root_ch::gen_static_corba_overrides ()
 
   for (index = 0; index < size; ++index)
     {
-      idl_global->mixed_parentage_interfaces ().dequeue_head (i);
+      i = idl_global->mixed_parentage_interfaces ().front ();
+      idl_global->mixed_parentage_interfaces ().pop_front ();
 
       *o_ << be_nl
           << "extern " << be_global->stub_export_macro () << " void release ("
@@ -293,7 +282,7 @@ be_visitor_root_ch::gen_template_exports (be_root *node)
 int
 be_visitor_root_ch::gen_any_ops (be_root *node)
 {
-  int status = 0;
+  int status {};
 
   if (be_global->any_support ())
     {
@@ -316,7 +305,7 @@ be_visitor_root_ch::gen_any_ops (be_root *node)
 int
 be_visitor_root_ch::gen_cdr_ops (be_root *node)
 {
-  int status = 0;
+  int status {};
 
   if (be_global->cdr_support ())
     {

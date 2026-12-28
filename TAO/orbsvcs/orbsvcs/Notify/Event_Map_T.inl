@@ -1,12 +1,11 @@
-// -*- C++ -*-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template <class PROXY, class ACE_LOCK> ACE_INLINE  TAO_Notify_Event_Map_Entry_T<PROXY>*
-TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::find (const TAO_Notify_EventType& event_type)
+TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::find (TAO_Notify_EventType const& event_type)
 {
-  TAO_Notify_Event_Map_Entry_T<PROXY>* entry = 0;
+  TAO_Notify_Event_Map_Entry_T<PROXY>* entry {};
 
-  ACE_READ_GUARD_RETURN (ACE_LOCK, ace_mon, this->lock_, 0);
+  ACE_READ_GUARD_RETURN (ACE_LOCK, ace_mon, this->lock_, nullptr);
 
   if (map_.find (event_type, entry) == 0)
     {
@@ -18,11 +17,10 @@ TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::find (const TAO_Notify_EventType& event
       // The event_type that we have doesn't hash directly to a particular
       // entry.  So, we need to iterate through the map and see if any of
       // the event type keys are equivalent to event_type.
-      typedef ACE_Hash_Map_Iterator_Ex <TAO_Notify_EventType, ENTRY*,
-                                        ACE_Hash<TAO_Notify_EventType>,
-                                        ACE_Equal_To<TAO_Notify_EventType>,
-                                        ACE_SYNCH_NULL_MUTEX>
-              Iterator_Type;
+      using Iterator_Type = ACE_Hash_Map_Iterator_Ex <TAO_Notify_EventType, ENTRY*,
+                                                       ACE_Hash<TAO_Notify_EventType>,
+                                                       ACE_Equal_To<TAO_Notify_EventType>,
+                                                       ACE_SYNCH_NULL_MUTEX>;
       Iterator_Type end = this->map_.end ();
       for(Iterator_Type i = this->map_.begin (); i != end; ++i)
         {
@@ -35,7 +33,7 @@ TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::find (const TAO_Notify_EventType& event
         }
     }
 
-  return 0;
+  return nullptr;
 }
 
 template <class PROXY, class ACE_LOCK> ACE_INLINE void
@@ -44,7 +42,9 @@ TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::release (ENTRY* entry)
   ACE_WRITE_GUARD (ACE_LOCK, ace_mon, this->lock_);
 
   if (entry->_decr_refcnt () == 0)
-    delete entry;
+    {
+      delete entry;
+    }
 }
 
 template <class PROXY, class ACE_LOCK>  ACE_INLINE  typename TAO_Notify_Event_Map_Entry_T<PROXY>::COLLECTION*
@@ -65,7 +65,7 @@ TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::proxy_count ()
   return this->proxy_count_;
 }
 
-template <class PROXY, class ACE_LOCK> ACE_INLINE const TAO_Notify_EventTypeSeq&
+template <class PROXY, class ACE_LOCK> ACE_INLINE TAO_Notify_EventTypeSeq const&
 TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::event_types ()
 {
   return this->event_types_;

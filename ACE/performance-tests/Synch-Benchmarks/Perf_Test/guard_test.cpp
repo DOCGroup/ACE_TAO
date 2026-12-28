@@ -15,8 +15,8 @@ public:
     TEST_ACE_THREAD_MUTEX_GUARD // -t
   };
 
-  virtual int svc ();
-  virtual int init (int, ACE_TCHAR *[]);
+  int svc () override;
+  int init (int, ACE_TCHAR *[]) override;
 
   void test_guard (int);
 #if defined (ACE_USES_OBSOLETE_GUARD_CLASSES)
@@ -35,7 +35,7 @@ Guard_Test::init (int argc, ACE_TCHAR *argv[])
 {
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT("gt"));
-  int c;
+  int c {};
 
   while ((c = getopt()) != -1)
     {
@@ -63,7 +63,7 @@ Guard_Test::svc ()
 {
   // Extract out the unique thread-specific value to be used as an
   // index...
-  int ni = this->thr_id ();
+  int const ni = this->thr_id ();
   synch_count = 2;
 
   switch (Guard_Test::guard_type_)
@@ -90,8 +90,8 @@ Guard_Test::test_guard (int ni)
       {
         ACE_GUARD (ACE_Thread_Mutex, _ace_mon, Guard_Test::mutex_);
 
-        performance_test_options.thr_work_count[ni]++;
-        buffer++;
+        ++performance_test_options.thr_work_count[ni];
+        ++buffer;
       }
     }
 }
@@ -109,8 +109,8 @@ Guard_Test::test_thread_guard (int ni)
       {
         ACE_THREAD_GUARD (_ace_mon, Guard_Test::mutex_);
 
-        performance_test_options.thr_work_count[ni]++;
-        buffer++;
+        ++performance_test_options.thr_work_count[ni];
+        ++buffer;
       }
     }
 }

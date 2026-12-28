@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file Synch_Queued_Message.h
- *
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
-//=============================================================================
 
 #ifndef TAO_SYNCH_QUEUED_MESSAGE_H
 #define TAO_SYNCH_QUEUED_MESSAGE_H
@@ -44,34 +39,40 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_Synch_Queued_Message : public TAO_Queued_Message
 {
 public:
-  /// Constructor
+  TAO_Synch_Queued_Message () = delete;
+  TAO_Synch_Queued_Message (TAO_Synch_Queued_Message const &) = delete;
+  TAO_Synch_Queued_Message &operator= (TAO_Synch_Queued_Message const &) = delete;
+  TAO_Synch_Queued_Message (TAO_Synch_Queued_Message &&) = delete;
+  TAO_Synch_Queued_Message &operator= (TAO_Synch_Queued_Message &&) = delete;
   /**
    * @param contents The message block chain that must be sent.
    *
+   * @param oc The ORB Core associated with this message.
+   *
    * @param alloc The allocator that is used to allocate objects of
    *        this type.
+   *
+   * @param is_heap_allocated Whether this object owns the message block chain.
    */
-  TAO_Synch_Queued_Message (const ACE_Message_Block *contents,
+  TAO_Synch_Queued_Message (ACE_Message_Block const *contents,
                             TAO_ORB_Core *oc,
                             ACE_Allocator *alloc = nullptr,
                             bool is_heap_allocated = false);
+  ~TAO_Synch_Queued_Message () override;
 
-  /// Destructor
-  virtual ~TAO_Synch_Queued_Message ();
-
-  const ACE_Message_Block *current_block () const;
+  ACE_Message_Block const *current_block () const;
 
   /** @name Implement the Template Methods from TAO_Queued_Message
    */
-  //@{
-  virtual size_t message_length () const;
-  virtual int all_data_sent () const;
-  virtual void fill_iov (int iovcnt_max, int &iovcnt, iovec iov[]) const;
-  virtual void bytes_transferred (size_t &byte_count);
-  virtual TAO_Queued_Message *clone (ACE_Allocator *alloc);
-  virtual void destroy ();
-  virtual void copy_if_necessary (const ACE_Message_Block* chain);
-  //@}
+  /// @{
+  size_t message_length () const override;
+  int all_data_sent () const override;
+  void fill_iov (int iovcnt_max, int &iovcnt, iovec iov[]) const override;
+  void bytes_transferred (size_t &byte_count) override;
+  TAO_Queued_Message *clone (ACE_Allocator *alloc) override;
+  void destroy () override;
+  void copy_if_necessary (ACE_Message_Block const *chain) override;
+  /// @}
 
 private:
   /// The contents of the message.

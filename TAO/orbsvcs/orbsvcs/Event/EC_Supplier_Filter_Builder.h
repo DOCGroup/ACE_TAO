@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   EC_Supplier_Filter_Builder.h
- *
+ *  @file EC_Supplier_Filter_Builder.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -40,7 +37,6 @@ class TAO_EC_ProxyPushConsumer;
 class TAO_RTEvent_Serv_Export TAO_EC_Supplier_Filter_Builder
 {
 public:
-  /// Destructor...
   virtual ~TAO_EC_Supplier_Filter_Builder ();
 
   /**
@@ -57,8 +53,6 @@ public:
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
-// ****************************************************************
 
 #include /**/ "ace/post.h"
 

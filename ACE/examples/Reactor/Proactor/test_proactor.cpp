@@ -1,18 +1,15 @@
-
-//=============================================================================
 /**
- *  @file    test_proactor.cpp
+ *  @file test_proactor.cpp
  *
- *  This program illustrates how the <ACE_Proactor> can be used to
+ *  @brief This program illustrates how the @c ACE_Proactor can be used to
  *  implement an application that does various asynchronous
  *  operations.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_main.h"
 #include "ace/Service_Config.h"
 #include "ace/Proactor.h"
@@ -31,7 +28,7 @@
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_fcntl.h"
-
+#include <memory>
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS)
   // This only works on Win32 platforms and on Unix platforms supporting
@@ -39,25 +36,23 @@
 
 #include "test_proactor.h"
 
-
 // Host that we're connecting to.
-static ACE_TCHAR *host = 0;
+static ACE_TCHAR *host {};
 
 // Port that we're receiving connections on.
 static u_short port = ACE_DEFAULT_SERVER_PORT;
 
 // File that we're sending.
-static const ACE_TCHAR *file = ACE_TEXT("test_proactor.cpp");
+static ACE_TCHAR const *file = ACE_TEXT("test_proactor.cpp");
 
 // Name of the output file.
-static const ACE_TCHAR *dump_file = ACE_TEXT("output");
+static ACE_TCHAR const *dump_file = ACE_TEXT("output");
 
 // Keep track of when we're done.
 static int done = 0;
 
 // Size of each initial asynchronous <read> operation.
 static int initial_read_size = BUFSIZ;
-
 
 Receiver::Receiver ()
   : dump_file_ (ACE_INVALID_HANDLE),
@@ -131,12 +126,12 @@ Receiver::open (ACE_HANDLE handle,
                                                                      this->handle_,
                                                                      duplicate,
                                                                      initial_read_size,
-                                                                     0,
+                                                                     nullptr,
                                                                      ACE_INVALID_HANDLE,
                                                                      0,
                                                                      0);
 
-      size_t bytes_transferred = message_block.length ();
+      size_t const bytes_transferred = message_block.length ();
 
       // <complete> for Accept would have already moved the <wr_ptr>
       // forward. Update it to the beginning position.
@@ -145,7 +140,7 @@ Receiver::open (ACE_HANDLE handle,
       // This will call the callback.
       fake_result->complete (message_block.length (),
                              1,
-                             0);
+                             nullptr);
 
       // Zap the fake result.
       delete fake_result;
@@ -154,7 +149,9 @@ Receiver::open (ACE_HANDLE handle,
     // Otherwise, make sure we proceed. Initiate reading the socket
     // stream.
     if (this->initiate_read_stream () == -1)
+    {
       return;
+    }
 }
 
 int
@@ -163,7 +160,7 @@ Receiver::initiate_read_stream ()
   // Create a new <Message_Block>.  Note that this message block will
   // be used both to <read> data asynchronously from the socket and to
   // <write> data asynchronously to the file.
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *mb {};
   ACE_NEW_RETURN (mb,
                   ACE_Message_Block (BUFSIZ + 1),
                   -1);
@@ -171,15 +168,17 @@ Receiver::initiate_read_stream ()
   // Inititiate read
   if (this->rs_.read (*mb,
                       mb->size () - 1) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_Asynch_Read_Stream::read"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_Asynch_Read_Stream::read"),
+                        -1);
+    }
   return 0;
 }
 
 void
-Receiver::handle_read_stream (const ACE_Asynch_Read_Stream::Result &result)
+Receiver::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
 {
   ACE_DEBUG ((LM_DEBUG,
               "handle_read_stream called\n"));
@@ -189,7 +188,7 @@ Receiver::handle_read_stream (const ACE_Asynch_Read_Stream::Result &result)
 
   ACE_DEBUG ((LM_DEBUG, "********************\n"));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_to_read", result.bytes_to_read ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "handle", result.handle ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_transfered", result.bytes_transferred ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (uintptr_t) result.act ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
@@ -220,7 +219,9 @@ Receiver::handle_read_stream (const ACE_Asynch_Read_Stream::Result &result)
 
       // Initiate new read from the stream.
       if (this->initiate_read_stream () == -1)
+      {
         return;
+      }
     }
   else
     {
@@ -239,13 +240,13 @@ Receiver::handle_read_stream (const ACE_Asynch_Read_Stream::Result &result)
 }
 
 void
-Receiver::handle_write_file (const ACE_Asynch_Write_File::Result &result)
+Receiver::handle_write_file (ACE_Asynch_Write_File::Result const &result)
 {
   ACE_DEBUG ((LM_DEBUG, "handle_write_file called\n"));
 
   ACE_DEBUG ((LM_DEBUG, "********************\n"));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_to_write", result.bytes_to_write ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "handle", result.handle ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_transfered", result.bytes_transferred ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (uintptr_t) result.act ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
@@ -268,7 +269,7 @@ Receiver::handle_write_file (const ACE_Asynch_Write_File::Result &result)
 /**
  * @class Sender
  *
- * @brief The class will be created by <main>.  After connecting to the
+ * @brief The class will be created by @c main().  After connecting to the
  * host, this class will then read data from a file and send it
  * to the network connection.
  */
@@ -276,15 +277,15 @@ class Sender : public ACE_Handler
 {
 public:
   Sender ();
-  ~Sender ();
+  ~Sender () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
   ///FUZZ: enable check_for_lack_ACE_OS
-  int open (const ACE_TCHAR *host,
+  int open (ACE_TCHAR const *host,
             u_short port);
 
-  ACE_HANDLE handle () const;
-  void handle (ACE_HANDLE);
+  ACE_HANDLE handle () const override;
+  void handle (ACE_HANDLE) override;
 
 protected:
   // These methods are called by the framework
@@ -294,9 +295,9 @@ protected:
    * This is called when asynchronous writes from the socket complete
    * This is called when asynchronous reads from the socket complete
    */
-  virtual void handle_transmit_file (const ACE_Asynch_Transmit_File::Result &result);
-  virtual void handle_write_stream (const ACE_Asynch_Write_Stream::Result &result);
-  virtual void handle_read_file (const ACE_Asynch_Read_File::Result &result);
+  void handle_transmit_file (ACE_Asynch_Transmit_File::Result const &result) override;
+  void handle_write_stream (ACE_Asynch_Write_Stream::Result const &result) override;
+  void handle_read_file (ACE_Asynch_Read_File::Result const &result) override;
 
 private:
   /// Transmit the entire file in one fell swoop.
@@ -345,10 +346,10 @@ Sender::Sender ()
     transmit_file_done_ (0)
 {
   // Moment of inspiration... :-)
-  static const char *data = "Welcome to Irfan World! Irfan RULES here !!\n";
+  static char const *const data = "Welcome to Irfan World! Irfan RULES here !!\n";
   this->welcome_message_.init (data,
-                               ACE_OS::strlen (data));
-  this->welcome_message_.wr_ptr (ACE_OS::strlen (data));
+                               std::strlen (data));
+  this->welcome_message_.wr_ptr (std::strlen (data));
 }
 
 Sender::~Sender ()
@@ -369,7 +370,7 @@ Sender::handle (ACE_HANDLE handle)
 }
 
 int
-Sender::open (const ACE_TCHAR *host,
+Sender::open (ACE_TCHAR const *host,
                u_short port)
 {
   // Initialize stuff
@@ -378,45 +379,57 @@ Sender::open (const ACE_TCHAR *host,
   this->input_file_ =
     ACE_OS::open (file, GENERIC_READ | FILE_FLAG_OVERLAPPED);
   if (this->input_file_ == ACE_INVALID_HANDLE)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_OS::open"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_OS::open"), -1);
+    }
 
   // Find file size
   this->file_size_ =
     ACE_OS::filesize (this->input_file_);
 
   // Connect to remote host
-  ACE_INET_Addr address (port, host);
+  ACE_INET_Addr const address (port, host);
   ACE_SOCK_Connector connector;
   if (connector.connect (this->stream_,
                          address) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_SOCK_Connector::connect"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_SOCK_Connector::connect"),
+                        -1);
+    }
 
   // Open ACE_Asynch_Write_Stream
   if (this->ws_.open (*this) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_Asynch_Write_Stream::open"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_Asynch_Write_Stream::open"),
+                        -1);
+    }
 
   // Open ACE_Asynch_Read_File
   if (this->rf_.open (*this, this->input_file_) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_Asynch_Read_File::open"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_Asynch_Read_File::open"),
+                        -1);
+    }
 
   // Start an asynchronous transmit file
   if (this->transmit_file () == -1)
+  {
     return -1;
+  }
 
   // Start an asynchronous read file
   if (this->initiate_read_file () == -1)
+  {
     return -1;
+  }
 
   return 0;
 }
@@ -425,48 +438,52 @@ int
 Sender::transmit_file ()
 {
   // Open file (in SEQUENTIAL_SCAN mode)
-  ACE_HANDLE file_handle =
-    ACE_OS::open (file, GENERIC_READ | FILE_FLAG_SEQUENTIAL_SCAN);
+  ACE_HANDLE const file_handle = ACE_OS::open (file, GENERIC_READ | FILE_FLAG_SEQUENTIAL_SCAN);
   if (file_handle == ACE_INVALID_HANDLE)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_OS::open"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_OS::open"),
+                        -1);
+    }
 
   // Open ACE_Asynch_Transmit_File
   if (this->tf_.open (*this) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_Asynch_Transmit_File::open"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_Asynch_Transmit_File::open"),
+                        -1);
+    }
 
   // Header and trailer data for the file.
   // @@ What happens if header and trailer are the same?
-  this->header_and_trailer_.header_and_trailer (&this->welcome_message_,
+  this->header_and_trailer_.header_and_trailer (std::addressof (this->welcome_message_),
                                                 this->welcome_message_.length (),
-                                                &this->welcome_message_,
+                                                std::addressof (this->welcome_message_),
                                                 this->welcome_message_.length ());
 
   // Send the entire file in one fell swoop!
-  if (this->tf_.transmit_file (file_handle,
-                               &this->header_and_trailer_) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_Asynch_Transmit_File::transmit_file"),
-                      -1);
+  if (this->tf_.transmit_file (file_handle, std::addressof (this->header_and_trailer_)) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_Asynch_Transmit_File::transmit_file"),
+                        -1);
+    }
 
   return 0;
 }
 
 void
-Sender::handle_transmit_file (const ACE_Asynch_Transmit_File::Result &result)
+Sender::handle_transmit_file (ACE_Asynch_Transmit_File::Result const &result)
 {
   ACE_DEBUG ((LM_DEBUG,
               "handle_transmit_file called\n"));
 
   ACE_DEBUG ((LM_DEBUG, "********************\n"));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "socket", result.socket ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "file", result.file ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "socket", result.socket ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "file", result.file ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_to_write", result.bytes_to_write ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_per_send", result.bytes_per_send ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "flags", result.flags ()));
@@ -482,7 +499,9 @@ Sender::handle_transmit_file (const ACE_Asynch_Transmit_File::Result &result)
 
   this->transmit_file_done_ = 1;
   if (this->stream_write_done_)
+  {
     done = 1;
+  }
 }
 
 int
@@ -491,7 +510,7 @@ Sender::initiate_read_file ()
   // Create a new <Message_Block>.  Note that this message block will
   // be used both to <read> data asynchronously from the file and to
   // <write> data asynchronously to the socket.
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *mb {};
   ACE_NEW_RETURN (mb,
                   ACE_Message_Block (BUFSIZ + 1),
                   -1);
@@ -500,15 +519,17 @@ Sender::initiate_read_file ()
   if (this->rf_.read (*mb,
                       mb->size () - 1,
                       this->file_offset_) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_Asynch_Read_File::read"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_Asynch_Read_File::read"),
+                        -1);
+    }
   return 0;
 }
 
 void
-Sender::handle_read_file (const ACE_Asynch_Read_File::Result &result)
+Sender::handle_read_file (ACE_Asynch_Read_File::Result const &result)
 {
   ACE_DEBUG ((LM_DEBUG,
               "handle_read_file called\n"));
@@ -517,7 +538,7 @@ Sender::handle_read_file (const ACE_Asynch_Read_File::Result &result)
 
   ACE_DEBUG ((LM_DEBUG, "********************\n"));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_to_read", result.bytes_to_read ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "handle", result.handle ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_transfered", result.bytes_transferred ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (uintptr_t) result.act ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
@@ -549,13 +570,15 @@ Sender::handle_read_file (const ACE_Asynch_Read_File::Result &result)
         {
           // Start an asynchronous read file.
           if (initiate_read_file () == -1)
+          {
             return;
+          }
         }
     }
 }
 
 void
-Sender::handle_write_stream (const ACE_Asynch_Write_Stream::Result &result)
+Sender::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
 {
   ACE_DEBUG ((LM_DEBUG,
               "handle_write_stream called\n"));
@@ -565,7 +588,7 @@ Sender::handle_write_stream (const ACE_Asynch_Write_Stream::Result &result)
 
   ACE_DEBUG ((LM_DEBUG, "********************\n"));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_to_write", result.bytes_to_write ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "handle", result.handle ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_transfered", result.bytes_transferred ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (uintptr_t) result.act ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
@@ -579,9 +602,7 @@ Sender::handle_write_stream (const ACE_Asynch_Write_Stream::Result &result)
   if (result.success ())
     {
       // Partial write to socket
-      int unsent_data =
-        ACE_Utils::truncate_cast<int> (
-          result.bytes_to_write () - result.bytes_transferred ());
+      int const unsent_data = ACE_Utils::truncate_cast<int> (result.bytes_to_write () - result.bytes_transferred ());
 
       if (unsent_data != 0)
         {
@@ -602,7 +623,9 @@ Sender::handle_write_stream (const ACE_Asynch_Write_Stream::Result &result)
         {
           this->stream_write_done_ = 1;
           if (this->transmit_file_done_)
+          {
             done = 1;
+          }
         }
     }
 
@@ -647,7 +670,9 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc, argv) == -1)
+  {
     return -1;
+  }
 
   Sender sender;
 
@@ -655,16 +680,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_Asynch_Acceptor<Receiver> acceptor;
 
   // If passive side
-  if (host == 0)
+  if (host == nullptr)
    {
      if (acceptor.open (ACE_INET_Addr (port),
                         initial_read_size,
                         1) == -1)
+     {
        return -1;
+     }
    }
   // If active side
   else if (sender.open (host, port) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   int success = 1;
 

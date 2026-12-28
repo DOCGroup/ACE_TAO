@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Any_Array_Impl_T.h
- *
+ *  @file Any_Array_Impl_T.h
  *  @authors  Carlos O'Ryan and Jeff Parsons
  */
-//=============================================================================
-
 
 #ifndef TAO_ANY_ARRAY_IMPL_T_H
 #define TAO_ANY_ARRAY_IMPL_T_H
@@ -35,29 +29,34 @@ namespace TAO
   class Any_Array_Impl_T : public Any_Impl
   {
   public:
+    Any_Array_Impl_T () = delete;
     Any_Array_Impl_T (_tao_destructor destructor,
                       CORBA::TypeCode_ptr,
                       T_slice * const);
-    virtual ~Any_Array_Impl_T ();
+    ~Any_Array_Impl_T () override = default;
+    Any_Array_Impl_T (Any_Array_Impl_T const &) = delete;
+    Any_Array_Impl_T (Any_Array_Impl_T &&) = delete;
+    Any_Array_Impl_T &operator= (Any_Array_Impl_T const &) = delete;
+    Any_Array_Impl_T &operator= (Any_Array_Impl_T &&) = delete;
 
     static void insert (CORBA::Any &,
                         _tao_destructor destructor,
                         CORBA::TypeCode_ptr,
                         T_slice * const);
-    static CORBA::Boolean extract (const CORBA::Any &,
+    static CORBA::Boolean extract (CORBA::Any const &,
                                    _tao_destructor,
                                    CORBA::TypeCode_ptr,
                                    T_slice *&);
 
-    virtual CORBA::Boolean marshal_value (TAO_OutputCDR &);
+    CORBA::Boolean marshal_value (TAO_OutputCDR &) override;
     CORBA::Boolean demarshal_value (TAO_InputCDR &);
-    virtual void _tao_decode (TAO_InputCDR &);
+    void _tao_decode (TAO_InputCDR &) override;
 
-    virtual const void *value () const;
-    virtual void free_value ();
+    void const *value () const;
+    void free_value () override;
 
   private:
-    T_slice * value_;
+    T_slice *value_ {};
   };
 }
 

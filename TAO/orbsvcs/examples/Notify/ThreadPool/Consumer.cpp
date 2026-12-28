@@ -18,10 +18,6 @@ TAO_Notify_ThreadPool_Consumer::TAO_Notify_ThreadPool_Consumer (TAO_Notify_ORB_O
 {
 }
 
-TAO_Notify_ThreadPool_Consumer::~TAO_Notify_ThreadPool_Consumer ()
-{
-}
-
 void
 TAO_Notify_ThreadPool_Consumer::init (PortableServer::POA_var& poa, CosNotifyChannelAdmin::ConsumerAdmin_var& admin,
                        int proxy_supplier_thread_count, int max_events, long delay)
@@ -113,24 +109,26 @@ TAO_Notify_ThreadPool_Consumer::connect ()
 void
 TAO_Notify_ThreadPool_Consumer::disconnect ()
 {
-  this->proxy_supplier_->disconnect_structured_push_supplier();
+  this->proxy_supplier_->disconnect_structured_push_supplier ();
 }
 
 void
-TAO_Notify_ThreadPool_Consumer::offer_change (const CosNotification::EventTypeSeq & /*added*/,
-                               const CosNotification::EventTypeSeq & /*removed*/)
+TAO_Notify_ThreadPool_Consumer::offer_change (CosNotification::EventTypeSeq const& /*added*/,
+                                              CosNotification::EventTypeSeq const& /*removed*/)
 {
   // No-Op.
 }
 
 void
-TAO_Notify_ThreadPool_Consumer::push_structured_event (const CosNotification::StructuredEvent & /*notification*/)
+TAO_Notify_ThreadPool_Consumer::push_structured_event (CosNotification::StructuredEvent const& /*notification*/)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG, "(%P, %t) Consumer received event %d\n",
-                this->events_received_count_));
+    {
+      ACE_DEBUG ((LM_DEBUG, "(%P, %t) Consumer received event %d\n",
+                  this->events_received_count_));
+    }
 
   // Increment the received count.
   ++this->events_received_count_;
@@ -165,7 +163,7 @@ TAO_Notify_ThreadPool_Consumer::dump_throughput ()
 
   ACE_DEBUG ((LM_DEBUG, "(%P,%t) Consumer %d\n", proxy_supplier_id_));
 
-  ACE_Throughput_Stats::dump_throughput (ACE_TEXT("Total"), gsf,
+  ACE_Throughput_Stats::dump_throughput (ACE_TEXT ("Total"), gsf,
                                          t_last_ - t_first_,
                                          this->max_events_);
 }
@@ -177,7 +175,7 @@ TAO_Notify_ThreadPool_Consumer::deactivate ()
 
   PortableServer::ObjectId_var id (poa->servant_to_id (this));
 
-  poa->deactivate_object (id.in());
+  poa->deactivate_object (id.in ());
 }
 
 void

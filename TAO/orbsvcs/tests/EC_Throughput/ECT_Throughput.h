@@ -1,13 +1,7 @@
-/* -*- C++ -*- */
-//
-// ============================================================================
-//
-// = DESCRIPTION
-//   This is a helper class for the throughput tests of the Event
-//   Channel.
-//   Used for the collocated test.
-//
-// ============================================================================
+/**
+ * @file ECT_Throughput.h
+ * @brief Driver for the collocated Event Channel throughput test.
+ */
 
 #ifndef ECT_THROUGHPUT_H
 #define ECT_THROUGHPUT_H
@@ -20,12 +14,16 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
+/// Runs a collocated event-channel throughput test.
 class ECT_Throughput : public ECT_Driver
 {
 public:
   ECT_Throughput ();
-
-  virtual ~ECT_Throughput ();
+  ~ECT_Throughput () override;
+  ECT_Throughput (ECT_Throughput const&) = delete;
+  ECT_Throughput (ECT_Throughput&&) = delete;
+  ECT_Throughput& operator= (ECT_Throughput const&) = delete;
+  ECT_Throughput& operator= (ECT_Throughput&&) = delete;
 
   enum {
     MAX_CONSUMERS = 16,
@@ -34,31 +32,32 @@ public:
     // Maximum number of suppliers.
   };
 
+  /// Parse options, run the test, and report throughput statistics.
   int run (int argc, ACE_TCHAR* argv[]);
-  // Execute the test.
 
-  virtual void shutdown_consumer (void* consumer_cookie);
+  void shutdown_consumer (void* consumer_cookie) override;
   // Callback method for consumers, each consumer will call this
   // method once it receives all the shutdown events from the
   // suppliers.
 
 private:
+  /// Parse test-specific command-line options.
   int parse_args (int argc, ACE_TCHAR* argv[]);
-  // parse the command line args
 
+  /// Connect and disconnect the configured consumers.
   void connect_consumers (RtecScheduler::Scheduler_ptr scheduler,
                           RtecEventChannelAdmin::EventChannel_ptr local_ec);
   void disconnect_consumers ();
-  // Connect and disconnect the consumers.
 
+  /// Connect and disconnect the configured suppliers.
   void connect_suppliers (RtecScheduler::Scheduler_ptr scheduler,
                           RtecEventChannelAdmin::EventChannel_ptr local_ec);
   void disconnect_suppliers ();
-  // Connect the suppliers.
 
+  /// Start the supplier tasks.
   void activate_suppliers ();
-  // Activate the suppliers, i.e. they start generating events.
 
+  /// Print per-supplier and aggregate throughput results.
   void dump_results ();
   // Dump the results for each supplier.
 
@@ -105,14 +104,14 @@ private:
   // Supplier2: [start + 2*shift, start + 2*shift + count)
   // And so on.
 
-  const ACE_TCHAR* pid_file_name_;
+  ACE_TCHAR const* pid_file_name_;
   // The name of a file where the process stores its pid
 
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
   // A reference to the ORB, to shut it down properly.
 
   TAO_SYNCH_MUTEX lock_;
-  int active_count_;
+  int active_count_ {};
   // How many consumers are still receiving events.
 
   int ec_concurrency_hwm_;

@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/TransportCurrent/TCC.h"
 
 #include "Current_Test_Impl.h"
@@ -12,9 +11,7 @@ Current_Test_Impl::Current_Test_Impl (CORBA::ORB_ptr orb,
 {
 }
 
-Current_Test_Impl::~Current_Test_Impl ()
-{
-}
+Current_Test_Impl::~Current_Test_Impl () = default;
 
 ::CORBA::Long
 Current_Test_Impl::self_test ()
@@ -50,12 +47,12 @@ Current_Test_Impl::test_transport_current ()
       ::TAO::CounterT rr = tc->messages_received ();
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Current_Test_Impl (%P|%t) Transport [%q] - Sent/Received [bytes=%q/%q, messages=%q/%q]\n"),
-                  (ACE_UINT64)id,
-                  (ACE_UINT64)bs,
-                  (ACE_UINT64)br,
-                  (ACE_UINT64)rs,
-                  (ACE_UINT64)rr));
+                  ACE_TEXT ("Current_Test_Impl (%P|%t) Transport [%d] - Sent/Received [bytes=%Q/%Q, messages=%Q/%Q]\n"),
+                  id,
+                  bs,
+                  br,
+                  rs,
+                  rr));
     }
 
   if (TAO_debug_level > 2)
@@ -72,12 +69,12 @@ Current_Test_Impl::invoked_by_client ()
     {
       this->invoked_by_client_i ();
     }
-  catch (const TAO::Transport::NoContext&)
+  catch (TAO::Transport::NoContext const &)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) server - Caught a Transport::NoContext exception\n")));
     }
-  catch (const CORBA::SystemException&)
+  catch (CORBA::SystemException const &)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) server - Caught a CORBA::SystemException exception\n")));
@@ -127,7 +124,6 @@ Current_Test_Impl::invoked_during_upcall ()
                 ACE_TEXT ("(%P|%t) server - Test method invoked ")
                 ACE_TEXT ("by the server during upcall.\n")));
   }
-
 }
 
 void

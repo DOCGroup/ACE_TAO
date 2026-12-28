@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     IIOP_Profile.h
- *
- *  IIOP profile specific processing.
- *
+ *  @file IIOP_Profile.h
+ *  @brief IIOP profile specific processing.
  *  @author  Fred Kuhns <fredk@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_IIOP_PROFILE_H
 #define TAO_IIOP_PROFILE_H
@@ -42,25 +35,26 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_IIOP_Profile : public TAO_Profile
 {
 public:
+  TAO_IIOP_Profile () = delete;
   static const char object_key_delimiter_;
 
   /// Return the char string prefix.
-  static const char *prefix ();
+  static char const *prefix ();
 
   /// Profile constructor, same as above except the object_key has
   /// already been marshaled.
-  TAO_IIOP_Profile (const ACE_INET_Addr &addr,
-                    const TAO::ObjectKey &object_key,
-                    const TAO_GIOP_Message_Version &version,
+  TAO_IIOP_Profile (ACE_INET_Addr const &addr,
+                    TAO::ObjectKey const &object_key,
+                    TAO_GIOP_Message_Version const &version,
                     TAO_ORB_Core *orb_core);
 
   /// Profile constructor, this is the most efficient since it
   /// doesn't require any address resolution processing.
-  TAO_IIOP_Profile (const char *host,
+  TAO_IIOP_Profile (char const *host,
                     CORBA::UShort port,
-                    const TAO::ObjectKey &object_key,
-                    const ACE_INET_Addr &addr,
-                    const TAO_GIOP_Message_Version &version,
+                    TAO::ObjectKey const &object_key,
+                    ACE_INET_Addr const &addr,
+                    TAO_GIOP_Message_Version const &version,
                     TAO_ORB_Core *orb_core);
 
   /// Profile constructor, default.
@@ -80,37 +74,37 @@ public:
    */
   void remove_endpoint (TAO_IIOP_Endpoint *endp);
 
-  virtual void remove_generic_endpoint (TAO_Endpoint *ep);
+  void remove_generic_endpoint (TAO_Endpoint *ep) override;
 
   /// Add an endpoint when the specific endpoint type is unknown
-  virtual void add_generic_endpoint (TAO_Endpoint *ep);
+  void add_generic_endpoint (TAO_Endpoint *ep) override;
 
   /// The object key delimiter that IIOP uses or expects.
-  virtual char object_key_delimiter () const;
+  char object_key_delimiter () const override;
 
   /// Template methods. Please see Profile.h for documentation.
-  virtual char * to_string () const;
+  char * to_string () const override;
 
   /// Encode endpoints for RT profiles, using a single TAO_TAG_ENDPOINT
   /// component.
-  virtual int encode_endpoints ();
+  int encode_endpoints () override;
 
   /// Encode alternate endpoints for non-RT profiles, using multiple
   /// TAG_ALTERNATE_IIOP_ADDRESS components, one endpoint per component
-  virtual int encode_alternate_endpoints ();
-  virtual TAO_Endpoint *endpoint ();
+  int encode_alternate_endpoints () override;
+  TAO_Endpoint *endpoint () override;
 
   /// Since SSLIOP_Profile derives from IIOP_Profile, but SSLIOP_Endpoint
   /// does not derive from IIOP_Endpoint, it is necessary to have a way
   /// of always getting the IIOP_Endpoint using a generic interface
   /// regardless of the final type of the profile.
-  virtual TAO_Endpoint *base_endpoint ();
+  TAO_Endpoint *base_endpoint () override;
 
-  virtual CORBA::ULong endpoint_count () const;
-  virtual CORBA::ULong hash (CORBA::ULong max);
+  CORBA::ULong endpoint_count () const override;
+  CORBA::ULong hash (CORBA::ULong max) override;
 
 protected:
-  /// Destructor is to be called only through <_decr_refcnt>.
+  /// Destructor is to be called only through @c _decr_refcnt.
   ~TAO_IIOP_Profile ();
 
   /**
@@ -129,11 +123,11 @@ protected:
   int encode_endpoints_for_rt ();
 
   /// Template methods. Please see Profile.h for the documentation.
-  virtual int decode_profile (TAO_InputCDR &cdr);
-  virtual int decode_endpoints ();
-  virtual void parse_string_i (const char *string);
-  virtual void create_profile_body (TAO_OutputCDR &cdr) const;
-  virtual CORBA::Boolean do_is_equivalent (const TAO_Profile *other_profile);
+  int decode_profile (TAO_InputCDR &cdr) override;
+  int decode_endpoints () override;
+  void parse_string_i (char const *string) override;
+  void create_profile_body (TAO_OutputCDR &cdr) const override;
+  CORBA::Boolean do_is_equivalent (TAO_Profile const *other_profile) override;
 
 protected:
   /**
@@ -163,7 +157,7 @@ protected:
    * local address.
    * Addressing info of the default endpoint, i.e., head of the list,
    * is transmitted using standard IIOP ProfileBody components.  See
-   * <encode_endpoints> method documentation above for how the rest of
+   * @c encode_endpoints method documentation above for how the rest of
    * the endpoint list is transmitted.
    */
   TAO_IIOP_Endpoint endpoint_;

@@ -1,13 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   QtResource_Factory.h
- *
+ *  @file QtResource_Factory.h
  *  @author Balachandran Natarajan <bala@dre.vanderbilt.edu>
  *  @author Marek Brudka <mbrudka@aster.pl>
  */
-//=============================================================================
 #ifndef TAO_QTRESOURCE_FACTORY_H
 #define TAO_QTRESOURCE_FACTORY_H
 #include /**/ "ace/pre.h"
@@ -40,15 +35,20 @@ namespace TAO
   class TAO_QtResource_Export QtResource_Factory : public GUIResource_Factory
   {
   public:
+    QtResource_Factory () = delete;
+    QtResource_Factory (QtResource_Factory const &) = delete;
+    QtResource_Factory &operator= (QtResource_Factory const &) = delete;
+    QtResource_Factory (QtResource_Factory &&) = delete;
+    QtResource_Factory &operator= (QtResource_Factory &&) = delete;
     QtResource_Factory (QApplication *qapp_);
 
   protected:
     /// Create or obtain current reactor implementation
-    virtual ACE_Reactor_Impl *reactor_impl ();
+    ACE_Reactor_Impl *reactor_impl () override;
 
   private:
     /// Reactor created by this factory.
-    ACE_QtReactor *reactor_impl_;
+    ACE_QtReactor *reactor_impl_ {};
 
     /// QApplication running reactor
     QApplication *qapp_;

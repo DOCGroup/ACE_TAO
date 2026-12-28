@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    ServerRequestInterceptor_Adapter_Factory.h
- *
+ *  @file ServerRequestInterceptor_Adapter_Factory.h
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
 
 #ifndef TAO_SERVERREQUESTINTERCEPTOR_ADAPTER_FACTORY_H
 #define TAO_SERVERREQUESTINTERCEPTOR_ADAPTER_FACTORY_H
@@ -38,9 +32,9 @@ class TAO_Export TAO_ServerRequestInterceptor_Adapter_Factory
   : public ACE_Service_Object
 {
 public:
-  virtual ~TAO_ServerRequestInterceptor_Adapter_Factory ();
+  ~TAO_ServerRequestInterceptor_Adapter_Factory () override;
 
-  virtual TAO::ServerRequestInterceptor_Adapter * create () = 0;
+  virtual TAO::ServerRequestInterceptor_Adapter *create () = 0;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   RLECompressor_Factory.h
- *
+ *  @file RLECompressor_Factory.h
  *  @author Derek Dominish  <derek.dominish@dsto.defence.gov.au>
  */
-// ===================================================================
 
 #ifndef TAO_RLECOMPRESSOR_FACTORY_H
 #define TAO_RLECOMPRESSOR_FACTORY_H
@@ -30,10 +25,14 @@ namespace TAO
         public ::TAO::CompressorFactory
     {
     public:
+        RLE_CompressorFactory (RLE_CompressorFactory const &) = delete;
+        RLE_CompressorFactory &operator= (RLE_CompressorFactory const &) = delete;
+        RLE_CompressorFactory (RLE_CompressorFactory &&) = delete;
+        RLE_CompressorFactory &operator= (RLE_CompressorFactory &&) = delete;
         RLE_CompressorFactory();
 
-        virtual ::Compression::Compressor_ptr get_compressor (
-            ::Compression::CompressionLevel = 0);
+        ::Compression::Compressor_ptr get_compressor (
+            ::Compression::CompressionLevel = 0) override;
 
     private:
         ::Compression::Compressor_var compressor_;

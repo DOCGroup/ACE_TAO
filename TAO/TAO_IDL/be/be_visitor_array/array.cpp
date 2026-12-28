@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    array.cpp
- *
- *  Generic visitor for code generation for Arrays
- *
+ *  @file array.cpp
+ *  @brief Generic visitor for code generation for Arrays
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "array.h"
 
@@ -16,9 +11,7 @@ be_visitor_array::be_visitor_array (be_visitor_context *ctx)
 {
 }
 
-be_visitor_array::~be_visitor_array ()
-{
-}
+be_visitor_array::~be_visitor_array () = default;
 
 int be_visitor_array::visit_array (be_array *)
 {
@@ -66,7 +59,7 @@ int
 be_visitor_array::visit_predefined_type (be_predefined_type *node)
 {
   TAO_OutStream *os = this->ctx_->stream ();
-  AST_PredefinedType::PredefinedType pt = node->pt ();
+  AST_PredefinedType::PredefinedType const pt = node->pt ();
 
   *os << "::";
 
@@ -94,7 +87,7 @@ be_visitor_array::visit_string (be_string *node)
 {
   TAO_OutStream *os = this->ctx_->stream ();
 
-  if (node->width () == (long) sizeof (char))
+  if (node->width () == sizeof (char))
     {
       *os << "::TAO::String_Manager";
     }
@@ -123,9 +116,9 @@ be_visitor_array::visit_typedef (be_typedef *node)
 {
   TAO_OutStream *os = this->ctx_->stream ();
   AST_Type *pbt = node->primitive_base_type ();
-  AST_Decl::NodeType nt = pbt->node_type ();
+  AST_Decl::NodeType const nt = pbt->node_type ();
   AST_PredefinedType::PredefinedType pt = AST_PredefinedType:: PT_void;
-  int result = 0;
+  int result {};
 
   // We check for these first, because in these cases, we replace the
   // entire slice type with one of the strings below, instead of using
@@ -169,7 +162,7 @@ int
 be_visitor_array::visit_node (be_type *node)
 {
   TAO_OutStream *os = this->ctx_->stream ();
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   if (this->ctx_->alias ())
     {
@@ -196,7 +189,7 @@ int
 be_visitor_array::emit_common (be_type *node)
 {
   TAO_OutStream *os = this->ctx_->stream ();
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   if (this->ctx_->alias ())
     {

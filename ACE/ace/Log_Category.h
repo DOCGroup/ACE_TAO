@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Log_Category.h
- *
+ *  @file Log_Category.h
  *  @author Huang-Ming Huang <huangh@ociweb.com>
  */
-//=============================================================================
 
 #ifndef ACE_LOG_CATEGORY_H
 #define ACE_LOG_CATEGORY_H
@@ -132,10 +127,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 #endif
 #endif /* ACE_NLOGGING */
 
-
 class ACE_Log_Msg;
 class ACE_Log_Category;
-
 
 /**
  * @class ACE_Log_Category_TSS
@@ -149,7 +142,7 @@ class ACE_Export ACE_Log_Category_TSS
 public:
   ACE_Log_Category_TSS(ACE_Log_Category* category, ACE_Log_Msg* logger);
 
-  const char* name() const;
+  char const * name() const;
   unsigned int id() const;
 
   ACE_Log_Msg* logger();
@@ -166,31 +159,31 @@ public:
    * restart flag, ostream, and the callback object.  This combines
    * all the other set methods into a single method.
    */
-  void set (const char *file,
+  void set (char const *file,
             int         line,
             int         op_status = -1,
             int         errnum = 0);
 
   /// These values are only actually set if the requested priority is
   /// enabled.
-  void conditional_set (const char *file,
+  void conditional_set (char const *file,
                         int         line,
                         int         op_status,
                         int         errnum);
 
 #if !defined (ACE_LACKS_VA_FUNCTIONS)
-  ssize_t log (ACE_Log_Priority priority, const ACE_TCHAR *format, ...);
+  ssize_t log (ACE_Log_Priority priority, ACE_TCHAR const *format, ...);
 
 #if defined (ACE_HAS_WCHAR)
-  ssize_t log (ACE_Log_Priority priority, const ACE_ANTI_TCHAR *format, ...);
+  ssize_t log (ACE_Log_Priority priority, ACE_ANTI_TCHAR const *format, ...);
 #endif /* ACE_HAS_WCHAR */
 #else /* ACE_LACKS_VA_FUNCTIONS */
   friend class ACE_Log_Formatter;
 
-  ssize_t log (const ACE_Log_Formatter &formatter);
+  ssize_t log (ACE_Log_Formatter const &formatter);
 #endif /* ACE_LACKS_VA_FUNCTIONS */
 
-  ssize_t log (const ACE_TCHAR *format,
+  ssize_t log (ACE_TCHAR const *format,
                ACE_Log_Priority priority,
                va_list          argp);
 
@@ -203,9 +196,9 @@ public:
    * printable.
    */
   int log_hexdump (ACE_Log_Priority log_priority,
-                   const char *     buffer,
+                   char const *     buffer,
                    size_t           size,
-                   const ACE_TCHAR *text = 0);
+                   ACE_TCHAR const *text = nullptr);
 
   ACE_ALLOC_HOOK_DECLARE;
 
@@ -213,7 +206,7 @@ private:
   friend class ACE_Log_Category;
   ACE_Log_Category* category_;
   ACE_Log_Msg* logger_;
-  u_long priority_mask_;
+  u_long priority_mask_ {};
 };
 
 /**
@@ -266,11 +259,13 @@ public:
    * static initialization problem when the ACE_Log_Category
    * is created in static storage.
    */
-  ACE_Log_Category(const char* name);
+  ACE_Log_Category(char const* name);
   ~ACE_Log_Category();
+  ACE_Log_Category (ACE_Log_Category &&) = delete;
+  ACE_Log_Category &operator= (ACE_Log_Category &&) = delete;
 
   unsigned int id() const;
-  const char* name() const;
+  char const * name() const;
 
   ACE_Log_Category_TSS* per_thr_obj();
 
@@ -289,8 +284,8 @@ private:
   ACE_Log_Category(const ACE_Log_Category&);
   ACE_Log_Category& operator = (const ACE_Log_Category&);
 
-  const char* name_;
-  unsigned int id_;
+  char const * name_;
+  unsigned int id_ {};
   u_long priority_mask_;
 
   /// we couldn't directly use ACE_TSS because it would

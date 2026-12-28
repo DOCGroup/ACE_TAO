@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file   ami_test_i.h
- *
+ *  @file ami_test_i.h
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
-
 
 #ifndef TAO_AMI_TEST_I_H
 #define TAO_AMI_TEST_I_H
@@ -26,32 +21,38 @@ public:
   /// ctor
   AMI_Test_i (CORBA::ORB_ptr orb,
               CORBA::Long in_l = 0,
-              const char * in_str = 0,
+              char const *in_str = nullptr,
               bool check_params = false);
+  AMI_Test_i (AMI_Test_i const &) = delete;
+  AMI_Test_i &operator= (AMI_Test_i const &) = delete;
+  AMI_Test_i (AMI_Test_i &&) = delete;
+  AMI_Test_i &operator= (AMI_Test_i &&) = delete;
 
-  // The AMI_Test methods.
+  /// @name AMI_Test methods
+  /// @{
   CORBA::Long foo (CORBA::Long_out out_l,
                    CORBA::Long in_l,
-                   const char* in_str);
+                   char const *in_str) override;
 
-  void shutdown ();
+  void shutdown () override;
 
-  CORBA::Long yadda ();
+  CORBA::Long yadda () override;
 
-  void yadda (CORBA::Long yadda);
+  void yadda (CORBA::Long yadda) override;
 
-  void inout_arg_test (char *& str);
+  void inout_arg_test (char *&str) override;
+  /// @}
 
 private:
   CORBA::ORB_var orb_;
 
-  CORBA::Long yadda_;
+  CORBA::Long yadda_ {};
 
-  CORBA::Long in_l_;
+  CORBA::Long in_l_ {};
 
   CORBA::String_var in_str_;
 
-  bool check_params_;
+  bool check_params_ {};
 };
 
 #endif /* TAO_AMI_TEST_I_H */

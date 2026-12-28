@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    interface_fwd_ch.cpp
- *
- *  Visitor generating code for Interface_Fwd node in the client header.
- *
+ *  @file interface_fwd_ch.cpp
+ *  @brief Visitor generating code for Interface_Fwd node in the client header.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "interface_fwd.h"
 
@@ -17,11 +12,8 @@ be_visitor_interface_fwd_ch::be_visitor_interface_fwd_ch (
 {
 }
 
-be_visitor_interface_fwd_ch::~be_visitor_interface_fwd_ch ()
-{
-}
+be_visitor_interface_fwd_ch::~be_visitor_interface_fwd_ch () = default;
 
-// Visit the interface_fwd_ch node and its scope.
 int
 be_visitor_interface_fwd_ch::visit_interface_fwd (be_interface_fwd *node)
 {
@@ -30,8 +22,8 @@ be_visitor_interface_fwd_ch::visit_interface_fwd (be_interface_fwd *node)
       return 0;
     }
 
-  AST_Interface *fd = node->full_definition ();
-  be_interface *bfd = dynamic_cast<be_interface*> (fd);
+  AST_Interface * const fd = node->full_definition ();
+  be_interface * const bfd = dynamic_cast<be_interface*> (fd);
 
   // This will be a no-op if it has already been done for this node.
   bfd->gen_var_out_seq_decls ();

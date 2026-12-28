@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     UIPMC_Connector.h
- *
- *  MIOP specific connector processing.
- *
+ *  @file UIPMC_Connector.h
+ *  @brief MIOP specific connector processing.
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_UIPMC_CONNECTOR_H
 #define TAO_UIPMC_CONNECTOR_H
@@ -25,8 +19,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// ****************************************************************
-
 /**
  * @class TAO_UIPMC_Connector
  *
@@ -39,35 +31,33 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_PortableGroup_Export TAO_UIPMC_Connector : public TAO_Connector
 {
 public:
-  /// Constructor.
   TAO_UIPMC_Connector ();
 
-  /// Destructor.
-  ~TAO_UIPMC_Connector () = default;
+  ~TAO_UIPMC_Connector () override = default;
 
   // = The TAO_Connector methods, please check the documentation on
   // Transport_Connector.h
-  int open (TAO_ORB_Core *orb_core);
-  int close ();
-  TAO_Profile *create_profile (TAO_InputCDR& cdr);
+  int open (TAO_ORB_Core *orb_core) override;
+  int close () override;
+  TAO_Profile *create_profile (TAO_InputCDR &cdr) override;
 
-  virtual int check_prefix (const char *endpoint);
+  int check_prefix (char const *endpoint) override;
 
-  virtual char object_key_delimiter () const;
+  char object_key_delimiter () const override;
 
 protected:
   /// = More TAO_Connector methods, please check the documentation on
   ///   Transport_Connector.h
-  int set_validate_endpoint (TAO_Endpoint *endpoint);
+  int set_validate_endpoint (TAO_Endpoint *endpoint) override;
 
   TAO_Transport *make_connection (TAO::Profile_Transport_Resolver *r,
                                   TAO_Transport_Descriptor_Interface &desc,
-                                  ACE_Time_Value *timeout = 0);
+                                  ACE_Time_Value *timeout = nullptr) override;
 
-  virtual TAO_Profile * make_profile ();
+  TAO_Profile * make_profile () override;
 
   /// Cancel the passed cvs handler from the connector
-  virtual int cancel_svc_handler (TAO_Connection_Handler * svc_handler);
+  int cancel_svc_handler (TAO_Connection_Handler * svc_handler) override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

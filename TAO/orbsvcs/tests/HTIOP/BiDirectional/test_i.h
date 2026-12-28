@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file   test_i.h
- *
+ *  @file test_i.h
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_BIDIRECTIONAL_TEST_I_H
 #define TAO_BIDIRECTIONAL_TEST_I_H
@@ -28,10 +23,10 @@ public:
   Callback_i (CORBA::ORB_ptr orb);
 
   /// Safe way to shutdown
-  void shutdown ();
+  void shutdown () override;
 
   /// The callback method
-  void callback_method ();
+  void callback_method () override;
 
 private:
   /// The orb
@@ -48,15 +43,16 @@ private:
 class Simple_Server_i : public POA_Simple_Server
 {
 public:
-  /// ctor
   Simple_Server_i (CORBA::ORB_ptr orb, int no_iterations);
 
-  // = The Simple_Server methods.
-  CORBA::Long test_method (CORBA::Boolean do_callback);
+  /// @name Simple_Server operations
+  /// @{
+  CORBA::Long test_method (CORBA::Boolean do_callback) override;
 
-  void callback_object (Callback_ptr callback);
+  void callback_object (Callback_ptr callback) override;
 
-  void shutdown ();
+  void shutdown () override;
+  /// @}
 
   int call_client ();
 

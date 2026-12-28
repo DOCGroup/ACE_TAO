@@ -2,9 +2,7 @@
 #define guard_testing_exception_hpp
 /**
  * @file
- *
  * @brief Simple exception to raise in the tests.
- *
  * @author Carlos O'Ryan
  */
 

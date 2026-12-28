@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file   OC_Endpoint_Selector_Loader.h
+ *  @file OC_Endpoint_Selector_Loader.h
  *
- * Strategies for selecting profile/endpoint from an IOR for making an
+ * @brief Strategies for selecting profile/endpoint from an IOR for making an
  * invocation.
  *
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_OC_ENDPOINT_LOADER_H
 #define TAO_OC_ENDPOINT_LOADER_H
@@ -25,8 +23,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 // Forward references
 class TAO_Optimized_Connection_Endpoint_Selector;
 
-// ****************************************************************
-
 /**
  * @class TAO_OC_Endpoint_Selector_Loader
  *
@@ -42,13 +38,13 @@ class TAO_Optimized_Connection_Endpoint_Selector;
 class TAO_Strategies_Export TAO_OC_Endpoint_Selector_Loader
 {
 public:
+  TAO_OC_Endpoint_Selector_Loader () = delete;
   static int init();
 };
 
 static int
 TAO_Requires_OC_Endpoint_Selector_Loader =
   TAO_OC_Endpoint_Selector_Loader::init ();
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

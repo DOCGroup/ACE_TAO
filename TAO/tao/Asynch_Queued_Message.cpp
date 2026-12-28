@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/Asynch_Queued_Message.h"
 #include "tao/debug.h"
 #include "tao/ORB_Core.h"
@@ -10,11 +9,12 @@
 #include "ace/Message_Block.h"
 #include "ace/Malloc_Base.h"
 #include "ace/High_Res_Timer.h"
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Asynch_Queued_Message::TAO_Asynch_Queued_Message (
-  const ACE_Message_Block *contents,
+  ACE_Message_Block const *contents,
   TAO_ORB_Core *oc,
   ACE_Time_Value *timeout,
   ACE_Allocator *alloc,
@@ -24,21 +24,19 @@ TAO_Asynch_Queued_Message::TAO_Asynch_Queued_Message (
   , offset_ (0)
   , abs_timeout_ (ACE_Time_Value::zero)
 {
-  if (timeout != nullptr)// && *timeout != ACE_Time_Value::zero)
+  if (timeout != nullptr)
     {
       this->abs_timeout_ = ACE_High_Res_Timer::gettimeofday_hr () + *timeout;
     }
   // @@ Use a pool for these guys!!
   ACE_NEW (this->buffer_, char[this->size_]);
 
-  size_t copy_offset = 0;
-  for (const ACE_Message_Block *i = contents;
+  size_t copy_offset {};
+  for (ACE_Message_Block const *i = contents;
        i != nullptr;
        i = i->cont ())
     {
-      ACE_OS::memcpy (this->buffer_ + copy_offset,
-                      i->rd_ptr (),
-                      i->length ());
+      std::memcpy (this->buffer_ + copy_offset, i->rd_ptr (), i->length ());
       copy_offset += i->length ();
     }
 }
@@ -46,7 +44,7 @@ TAO_Asynch_Queued_Message::TAO_Asynch_Queued_Message (
 TAO_Asynch_Queued_Message::TAO_Asynch_Queued_Message (char *buf,
                                                       TAO_ORB_Core *oc,
                                                       size_t size,
-                                                      const ACE_Time_Value &abs_timeout,
+                                                      ACE_Time_Value const &abs_timeout,
                                                       ACE_Allocator *alloc,
                                                       bool is_heap_allocated)
   : TAO_Queued_Message (oc, alloc, is_heap_allocated)
@@ -104,15 +102,16 @@ TAO_Asynch_Queued_Message::bytes_transferred (size_t &byte_count)
   byte_count = 0;
 
   if (this->all_data_sent ())
-    this->state_changed (TAO_LF_Event::LFS_SUCCESS,
-                         this->orb_core_->leader_follower ());
+    {
+      this->state_changed (TAO_LF_Event::LFS_SUCCESS,
+                           this->orb_core_->leader_follower ());
+    }
 }
-
 
 TAO_Queued_Message *
 TAO_Asynch_Queued_Message::clone (ACE_Allocator *alloc)
 {
-  char *buf = nullptr;
+  char *buf {};
 
   // @todo: Need to use a memory pool. But certain things need to
   // change a bit in this class for that. Till then.
@@ -125,13 +124,11 @@ TAO_Asynch_Queued_Message::clone (ACE_Allocator *alloc)
                   char[sz],
                   nullptr);
 
-  ACE_OS::memcpy (buf,
-                  this->buffer_ + this->offset_,
-                  sz);
+  std::memcpy (buf, this->buffer_ + this->offset_, sz);
 
-  TAO_Asynch_Queued_Message *qm = nullptr;
+  TAO_Asynch_Queued_Message *qm {};
 
-  if (alloc)
+  if (alloc != nullptr)
     {
       ACE_NEW_MALLOC_RETURN (qm,
                              static_cast<TAO_Asynch_Queued_Message *> (
@@ -188,7 +185,7 @@ TAO_Asynch_Queued_Message::destroy ()
 }
 
 bool
-TAO_Asynch_Queued_Message::is_expired (const ACE_Time_Value &now) const
+TAO_Asynch_Queued_Message::is_expired (ACE_Time_Value const &now) const
 {
   if (this->abs_timeout_ > ACE_Time_Value::zero)
     {
@@ -202,7 +199,7 @@ TAO_Asynch_Queued_Message::is_expired (const ACE_Time_Value &now) const
 }
 
 void
-TAO_Asynch_Queued_Message::copy_if_necessary (const ACE_Message_Block*)
+TAO_Asynch_Queued_Message::copy_if_necessary (ACE_Message_Block const *)
 {
   // It's never necessary for asynchronously queued messages
 }

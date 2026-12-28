@@ -4,14 +4,14 @@
 void
 NodeFactory::register_new_factory (CORBA::ORB& orb) {
   CORBA::ValueFactoryBase_var mf = new NodeFactory;
-  CORBA::String_var id = ::demo::value::idl::_tc_Node->id ();
+  CORBA::String_var const id = ::demo::value::idl::_tc_Node->id ();
   orb.register_value_factory (id.in (), mf.in ());
 }
 
-CORBA::ValueBase*
+CORBA::ValueBase *
 NodeFactory::create_for_unmarshal ()
 {
-  ::CORBA::ValueBase *ret_val = 0;
+  ::CORBA::ValueBase *ret_val {};
   ACE_NEW_THROW_EX (
       ret_val,
       OBV_demo::value::idl::Node,
@@ -23,14 +23,14 @@ void
 BoxedValueFactory::register_new_factory (CORBA::ORB& orb) {
   CORBA::ValueFactoryBase_var mf = new BoxedValueFactory;
   demo::value::idl::boxedValue_var bv (new OBV_demo::value::idl::boxedValue);
-  CORBA::String_var id = bv->_tao_type ()->id ();
+  CORBA::String_var const id = bv->_tao_type ()->id ();
   orb.register_value_factory (id.in (), mf.in ());
 }
 
-CORBA::ValueBase*
+CORBA::ValueBase *
 BoxedValueFactory::create_for_unmarshal ()
 {
-  ::CORBA::ValueBase *ret_val = 0;
+  ::CORBA::ValueBase *ret_val {};
   ACE_NEW_THROW_EX (
       ret_val,
       OBV_demo::value::idl::boxedValue,
@@ -42,14 +42,14 @@ void
 BaseValueFactory::register_new_factory (CORBA::ORB& orb) {
   CORBA::ValueFactoryBase_var mf = new BaseValueFactory;
   demo::value::idl::BaseValue_var bv (new OBV_demo::value::idl::BaseValue);
-  CORBA::String_var id = bv->_tao_type ()->id ();
+  CORBA::String_var const id = bv->_tao_type ()->id ();
   orb.register_value_factory (id.in (), mf.in ());
 }
 
-CORBA::ValueBase*
+CORBA::ValueBase *
 BaseValueFactory::create_for_unmarshal ()
 {
-  ::CORBA::ValueBase *ret_val = 0;
+  ::CORBA::ValueBase *ret_val {};
   ACE_NEW_THROW_EX (
       ret_val,
       OBV_demo::value::idl::BaseValue,
@@ -61,14 +61,14 @@ void
 TValueFactory::register_new_factory (CORBA::ORB& orb) {
   CORBA::ValueFactoryBase_var mf = new TValueFactory;
   demo::value::idl::TValue_var bv (new OBV_demo::value::idl::TValue);
-  CORBA::String_var id = bv->_tao_type ()->id ();
+  CORBA::String_var const id = bv->_tao_type ()->id ();
   orb.register_value_factory (id.in (), mf.in ());
 }
 
-CORBA::ValueBase*
+CORBA::ValueBase *
 TValueFactory::create_for_unmarshal ()
 {
-  ::CORBA::ValueBase *ret_val = 0;
+  ::CORBA::ValueBase *ret_val {};
   ACE_NEW_THROW_EX (
       ret_val,
       OBV_demo::value::idl::TValue,
@@ -80,14 +80,14 @@ void
 ConfigValueFactory::register_new_factory (CORBA::ORB& orb) {
   CORBA::ValueFactoryBase_var mf = new ConfigValueFactory;
   demo::value::idl::ConfigValue_var bv (new OBV_demo::value::idl::ConfigValue);
-  CORBA::String_var id = bv->_tao_type ()->id ();
+  CORBA::String_var const id = bv->_tao_type ()->id ();
   orb.register_value_factory (id.in (), mf.in ());
 }
 
-CORBA::ValueBase*
+CORBA::ValueBase *
 ConfigValueFactory::create_for_unmarshal ()
 {
-  ::CORBA::ValueBase *ret_val = 0;
+  ::CORBA::ValueBase *ret_val {};
   ACE_NEW_THROW_EX (
       ret_val,
       OBV_demo::value::idl::ConfigValue,
@@ -95,7 +95,7 @@ ConfigValueFactory::create_for_unmarshal ()
   return ret_val;
 }
 
-ConfigValueImpl::ConfigValueImpl (const char* name, const char* value)
+ConfigValueImpl::ConfigValueImpl (char const *name, char const *value)
 {
   this->name (name);
   this->value () <<= value;

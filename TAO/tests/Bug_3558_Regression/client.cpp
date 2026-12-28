@@ -8,9 +8,11 @@
 #include "tao/ORB_Core.h"
 #include "tao/Transport_Cache_Manager.h"
 #include "tao/Thread_Lane_Resources.h"
+#include <cstdint>
+#include <vector>
 
-const ACE_TCHAR *ior1 = ACE_TEXT ("file://server1.ior");
-const ACE_TCHAR *ior2 = ACE_TEXT ("file://server2.ior");
+ACE_TCHAR const *ior1 = ACE_TEXT ("file://server1.ior");
+ACE_TCHAR const *ior2 = ACE_TEXT ("file://server2.ior");
 
 int debug_level = 0;
 
@@ -30,12 +32,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'k':
         ior1 = get_opts.opt_arg ();
         break;
-
       case 'l':
         ior2 = get_opts.opt_arg ();
         break;
       case 'd':
-        debug_level = ACE_OS::atoi( get_opts.opt_arg ());
+        debug_level = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case '?':
       default:
@@ -44,18 +45,17 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            ACE_TEXT ("-k <ior1>\n")
                            ACE_TEXT ("-l <ior2>\n"),
                            ACE_TEXT ("-d <debug_level>\n"),
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
   return 0;
 }
 
-
-static void *
+ACE_THR_FUNC_RETURN
 test_server (void *arg)
 {
-  intptr_t server_nr = reinterpret_cast<intptr_t> (arg);
+  std::intptr_t const server_nr = reinterpret_cast<std::intptr_t> (arg);
 
   ACE_TCHAR ior[256];
 
@@ -76,9 +76,9 @@ test_server (void *arg)
                   ACE_TEXT ("%D Starting connection with server %d\n"),
                   server_nr));
 
-      CORBA::Object_var server = orb->string_to_object(ior);
+      CORBA::Object_var const server = orb->string_to_object(ior);
 
-      hello = Test::Hello::_narrow(server.in ());
+      hello = Test::Hello::_narrow (server.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
@@ -86,17 +86,17 @@ test_server (void *arg)
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("%D (%t) Nil Test::Hello reference <%s> for server %d\n"),
                       ior, server_nr));
-          return 0;
+          return ACE_THR_FUNC_RETURN_NULL;
         }
 
-      ACE_DEBUG((LM_DEBUG,
+      ACE_DEBUG ((LM_DEBUG,
                  ACE_TEXT ("%D Transport data before invocation to server %d: current size: %d\n"),
                  server_nr,
                  orb->orb_core ()->lane_resources ().transport_cache ().current_size ()));
 
       CORBA::String_var the_string = hello->get_string ();
 
-      ACE_DEBUG((LM_DEBUG,
+      ACE_DEBUG ((LM_DEBUG,
                  ACE_TEXT ("%D Transport data after invocation to server %d: current size: %d\n"),
                  server_nr,
                  orb->orb_core ()->lane_resources ().transport_cache ().current_size ()));
@@ -105,7 +105,7 @@ test_server (void *arg)
                   ACE_TEXT ("%D (%P|%t) - string <%C> returned from server %d\n"),
                   the_string.in (), server_nr));
     }
-  catch (const CORBA::TRANSIENT &e)
+  catch (CORBA::TRANSIENT const &e)
     {
       if (server_nr == 2)
        {
@@ -137,7 +137,7 @@ test_server (void *arg)
               ACE_TEXT ("%D Shutdown server %d\n"),
               server_nr));
 
-  if (!CORBA::is_nil(hello.in ()))
+  if (!CORBA::is_nil (hello.in ()))
     {
       try
         {
@@ -155,24 +155,25 @@ test_server (void *arg)
               ACE_TEXT ("%D Thread ended for server %d\n"),
               server_nr));
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int extra_argc = 4;
 
   try
     {
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       if (debug_level > 0)
         extra_argc = 6;
 
-      ACE_TCHAR **extra = 0;
-      ACE_NEW_RETURN (extra, ACE_TCHAR *[extra_argc], -1);
+      std::vector<ACE_TCHAR *> extra (extra_argc);
       extra[0] = ACE::strnew (ACE_TEXT ("-ORBSvcConfDirective"));
       extra[1] = ACE::strnew (ACE_TEXT ("static Resource_Factory \"-ORBConnectionCacheMax 1 -ORBConnectionCachePurgePercentage 100\""));
       extra[2] = ACE::strnew (ACE_TEXT ("-ORBSvcConfDirective"));
@@ -183,8 +184,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           extra[5] = ACE::strnew (ACE_TEXT ("10"));
         }
 
-      ACE_TCHAR **largv = new ACE_TCHAR *[argc+extra_argc];
-      for (int i = 0; i < argc; i++)
+      std::vector<ACE_TCHAR *> largv (argc + extra_argc);
+      for (int i = 0; i < argc; ++i)
         largv[i] = argv[i];
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%D client adding args:\n")));
@@ -196,11 +197,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       argc += extra_argc;
 
-      orb = CORBA::ORB_init (argc, largv);
+      orb = CORBA::ORB_init (argc, largv.data ());
 
       if (ACE_Thread_Manager::instance ()->spawn
-          ((ACE_THR_FUNC) test_server,
-           (void *) 1,
+          (test_server,
+           reinterpret_cast<void *> (1),
            THR_NEW_LWP | THR_JOINABLE,
            0) == -1)
         {
@@ -209,11 +210,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      ACE_OS::sleep(2);
+      ACE_OS::sleep (2);
 
       if (ACE_Thread_Manager::instance ()->spawn
-          ((ACE_THR_FUNC) test_server,
-           (void *) 2,
+          (test_server,
+           reinterpret_cast<void *> (2),
            THR_NEW_LWP | THR_JOINABLE,
            0) == -1)
         {
@@ -222,19 +223,17 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      ACE_Thread_Manager::instance()->wait ();
+      ACE_Thread_Manager::instance ()->wait ();
 
       ACE_DEBUG((LM_DEBUG,
                  ACE_TEXT ("%D Transport data when done: current size: %d\n"),
                  orb->orb_core ()->lane_resources ().transport_cache ().current_size ()));
 
       orb->destroy ();
-      for (int i = 0; i < extra_argc; i++)
+      for (int i = 0; i < extra_argc; ++i)
         ACE::strdelete (extra[i]);
-      delete [] extra;
-      delete [] largv;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

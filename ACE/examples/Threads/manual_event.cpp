@@ -15,22 +15,21 @@
 #include "ace/Thread_Mutex.h"
 #include "ace/Manual_Event.h"
 #include "ace/Thread_Manager.h"
+#include <memory>
 #include "ace/Atomic_Op.h"
 
 
 #if defined (ACE_HAS_THREADS)
 static ACE_Atomic_Op <ACE_Thread_Mutex, int> amount_of_work = 0;
 
+/**
+ * @brief One-shot barrier implemented with an ACE_Manual_Event.
+ *
+ * The Nth waiter signals the event and releases all waiting threads. The
+ * event stays signaled, so later waiters pass immediately. Use ACE_Barrier
+ * when the barrier must reset for another round.
+ */
 class Pseudo_Barrier
-  // = TITLE
-  //    A barrier class using ACE manual-reset events.
-  //
-  // = DESCRIPTION
-  //    This is *not* a real barrier.
-  //    Pseudo_Barrier is more like a ``one shot'' barrier.
-  //    All waiters after the Nth waiter are allowed to go.
-  //    The barrier does not reset after the Nth waiter.
-  //    For an example of a real barrier, please see class ACE_Barrier.
 {
 public:
   Pseudo_Barrier (u_long count);
@@ -53,15 +52,19 @@ int
 Pseudo_Barrier::wait ()
 {
   if (--this->counter_ == 0)
-    return this->event_.signal ();
+    {
+      return this->event_.signal ();
+    }
   else
-    return this->event_.wait ();
+    {
+      return this->event_.wait ();
+    }
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 worker (void *arg)
 {
-  Pseudo_Barrier &thread_barrier = *(Pseudo_Barrier *) arg;
+  Pseudo_Barrier &thread_barrier = *static_cast<Pseudo_Barrier *> (arg);
 
   // work
   ACE_DEBUG ((LM_DEBUG, "(%t) working (%d secs)\n", ++::amount_of_work));
@@ -77,13 +80,13 @@ worker (void *arg)
 
   ACE_DEBUG ((LM_DEBUG, "(%t) dying\n"));
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR **argv)
 {
-  int n_threads = argc == 2 ? ACE_OS::atoi (argv[1]) : 5;
+  int const n_threads = argc == 2 ? ACE_OS::atoi (argv[1]) : 5;
 
   ACE_Thread_Manager &tm = *ACE_Thread_Manager::instance ();
 
@@ -91,14 +94,20 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
   Pseudo_Barrier thread_barrier (n_threads);
 
   // create workers
-  if (tm.spawn_n (n_threads, (ACE_THR_FUNC) worker, &thread_barrier) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "thread creates for worker failed"), -1);
+  if (tm.spawn_n (n_threads, worker, std::addressof (thread_barrier)) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "thread creates for worker failed"), -1);
+    }
 
   // wait for all workers to exit
   if (tm.wait () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "thread wait failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "thread wait failed"), -1);
+    }
   else
-    ACE_DEBUG ((LM_ERROR, "graceful exit\n"));
+    {
+      ACE_DEBUG ((LM_ERROR, "graceful exit\n"));
+    }
 
   return 0;
 }

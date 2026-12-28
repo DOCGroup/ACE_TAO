@@ -4,6 +4,7 @@
 #include "ace/ACE.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_Memory.h"
@@ -17,8 +18,10 @@ int
 PMS_Flo::encode (char *packet, int &packet_length)
 {
   if (Options::get_opt (Options::DEBUGGING) != 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "in PMS_Flo::encode"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "in PMS_Flo::encode"));
+    }
 
   Protocol_Record *prp;
   char *buf_ptr = packet;
@@ -26,7 +29,7 @@ PMS_Flo::encode (char *packet, int &packet_length)
   ACE_OS::sprintf (buf_ptr,
                    "Users   %d",
                    this->get_total_users ());
-  buf_ptr += ACE_OS::strlen (buf_ptr) + 1;
+  buf_ptr += std::strlen (buf_ptr) + 1;
 
   // We only send back info on friends that we actually see logged in.
 
@@ -60,16 +63,14 @@ int
 PMS_Flo::decode (char *packet, int &packet_length)
 {
   if (Options::get_opt (Options::DEBUGGING) != 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "in PMS_Flo::decode, packet_length = %d\n",
-                packet_length));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "in PMS_Flo::decode, packet_length = %d\n",
+                  packet_length));
+    }
 
   ACE_NEW_RETURN (this->ss,
                   BS_Server (packet),
                   -1);
   return 1;
-}
-
-PMS_Flo::PMS_Flo ()
-{
 }

@@ -14,9 +14,7 @@ TAO_ConstantDef_i::TAO_ConstantDef_i (TAO_Repository_i *repo)
 {
 }
 
-TAO_ConstantDef_i::~TAO_ConstantDef_i ()
-{
-}
+TAO_ConstantDef_i::~TAO_ConstantDef_i () = default;
 
 CORBA::DefinitionKind
 TAO_ConstantDef_i::def_kind ()
@@ -27,7 +25,7 @@ TAO_ConstantDef_i::def_kind ()
 CORBA::Contained::Description *
 TAO_ConstantDef_i::describe ()
 {
-  TAO_IFR_READ_GUARD_RETURN (0);
+  TAO_IFR_READ_GUARD_RETURN (nullptr);
 
   this->update_key ();
 
@@ -37,7 +35,7 @@ TAO_ConstantDef_i::describe ()
 CORBA::Contained::Description *
 TAO_ConstantDef_i::describe_i ()
 {
-  CORBA::Contained::Description *desc_ptr = 0;
+  CORBA::Contained::Description *desc_ptr {};
   ACE_NEW_THROW_EX (desc_ptr,
                     CORBA::Contained::Description,
                     CORBA::NO_MEMORY ());
@@ -142,7 +140,7 @@ TAO_ConstantDef_i::type_def_i (CORBA::IDLType_ptr type_def)
 CORBA::Any *
 TAO_ConstantDef_i::value ()
 {
-  TAO_IFR_READ_GUARD_RETURN (0);
+  TAO_IFR_READ_GUARD_RETURN (nullptr);
 
   this->update_key ();
 
@@ -154,7 +152,7 @@ TAO_ConstantDef_i::value_i ()
 {
   CORBA::TypeCode_var tc = this->type_i ();
 
-  void *ref = 0;
+  void *ref {};
   size_t length = 0;
 
   this->repo_->config ()->get_binary_value (
@@ -172,12 +170,12 @@ TAO_ConstantDef_i::value_i ()
   mb.length (length);
   TAO_InputCDR in_cdr (&mb);
 
-  CORBA::Any *retval = 0;
+  CORBA::Any *retval {};
   ACE_NEW_THROW_EX (retval,
                     CORBA::Any,
                     CORBA::NO_MEMORY ());
 
-  TAO::Unknown_IDL_Type *impl = 0;
+  TAO::Unknown_IDL_Type *impl {};
   ACE_NEW_THROW_EX (impl,
                     TAO::Unknown_IDL_Type (tc.in (),
                                            in_cdr),
@@ -188,7 +186,7 @@ TAO_ConstantDef_i::value_i ()
 }
 
 void
-TAO_ConstantDef_i::value (const CORBA::Any &value)
+TAO_ConstantDef_i::value (CORBA::Any const &value)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -198,7 +196,7 @@ TAO_ConstantDef_i::value (const CORBA::Any &value)
 }
 
 void
-TAO_ConstantDef_i::value_i (const CORBA::Any &value)
+TAO_ConstantDef_i::value_i (CORBA::Any const &value)
 {
   CORBA::TypeCode_var my_tc =
     this->type_i ();
@@ -213,7 +211,7 @@ TAO_ConstantDef_i::value_i (const CORBA::Any &value)
       return;
     }
 
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *mb {};
   TAO::Any_Impl *impl = value.impl ();
 
   if (impl->encoded ())
@@ -230,7 +228,7 @@ TAO_ConstantDef_i::value_i (const CORBA::Any &value)
       TAO_InputCDR in (out);
       mb = in.steal_contents ();
     }
-  std::unique_ptr<ACE_Message_Block> safe (mb);
+  ACE_Message_Block_Unique_Ptr safe {mb};
 
   CORBA::TCKind kind = val_tc->kind ();
 

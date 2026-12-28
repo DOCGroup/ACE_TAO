@@ -1,95 +1,93 @@
-/* -*- c++ -*- */
-
-//=============================================================================
 /**
- *  @file    valuebox_ch.h
+ *  @file valuebox_ch.h
  *
- *  Concrete visitor for the Valuebox node.
+ *  @brief Concrete visitor for the Valuebox node.
  *  This provides code generation for valueboxes in the client header.
  *
  *  @author Gary Maxey
  */
-//=============================================================================
-
 
 #ifndef _BE_VISITOR_VALUEBOX_CH_H_
 #define _BE_VISITOR_VALUEBOX_CH_H_
 
+#include <string>
+
 /**
  * @class be_visitor_valuebox_ch
  *
- * @brief be_visitor_valuebox_ch
- *
- * This is a concrete visitor to generate the client header for valuebox
+ * @brief This is a concrete visitor to generate the client header for valuebox
  */
 class be_visitor_valuebox_ch : public be_visitor_valuebox
 {
 public:
-  /// constructor
-  be_visitor_valuebox_ch (be_visitor_context *ctx);
+  explicit be_visitor_valuebox_ch (be_visitor_context *ctx);
 
-  /// destructor
-  ~be_visitor_valuebox_ch ();
+  ~be_visitor_valuebox_ch () override  = default;
+
+  be_visitor_valuebox_ch (be_visitor_valuebox_ch const &) = delete;
+  be_visitor_valuebox_ch (be_visitor_valuebox_ch &&) = delete;
+  be_visitor_valuebox_ch &operator= (be_visitor_valuebox_ch const &) = delete;
+  be_visitor_valuebox_ch &operator= (be_visitor_valuebox_ch &&) = delete;
 
   /// visit valuebox.
-  virtual int visit_valuebox (be_valuebox *node);
+  int visit_valuebox (be_valuebox *node) override;
 
   /// visit array.
-  virtual int visit_array (be_array *node);
+  int visit_array (be_array *node) override;
 
   /// visit enum.
-  virtual int visit_enum (be_enum *node);
+  int visit_enum (be_enum *node) override;
 
   /// visit interface.
-  virtual int visit_interface (be_interface *node);
+  int visit_interface (be_interface *node) override;
 
   /// visit predefined type.
-  virtual int visit_predefined_type (be_predefined_type *node);
+  int visit_predefined_type (be_predefined_type *node) override;
 
   /// visit sequence.
-  virtual int visit_sequence (be_sequence *node);
+  int visit_sequence (be_sequence *node) override;
 
   /// visit string.
-  virtual int visit_string (be_string *node);
+  int visit_string (be_string *node) override;
 
   /// visit structure.
-  virtual int visit_structure (be_structure *node);
+  int visit_structure (be_structure *node) override;
 
   /// visit typedef.
-  virtual int visit_typedef (be_typedef *node);
+  int visit_typedef (be_typedef *node) override;
 
   /// visit union.
-  virtual int visit_union (be_union *node);
+  int visit_union (be_union *node) override;
 
 private:
   int emit_for_predef_enum(be_type *node,
-                           const char * type_suffix,
+                           std::string const& type_suffix,
                            bool is_any);
 
-  void emit_default_constructor ();
+  void emit_default_constructor () const;
 
   void emit_constructor_one_arg (be_decl *node,
-                                 const char * type_suffix,
-                                 const char * const_prefix,
-                                 const char * ref_modifier);
+                                 std::string const& type_suffix,
+                                 std::string const& const_prefix,
+                                 std::string const& ref_modifier);
 
-  void emit_copy_constructor ();
+  void emit_copy_constructor () const;
 
   void emit_assignment (be_decl *node,
-                        const char * type_suffix,
-                        const char * const_prefix,
-                        const char * ref_modifier);
+                        std::string const& type_suffix,
+                        std::string const& const_prefix,
+                        std::string const& ref_modifier);
 
   void emit_boxed_access (be_decl *node,
-                          const char * type_suffix,
-                          const char *const_prefix,
-                          const char *in_ref_modifier,
-                          const char *out_ref_modifier);
+                          std::string const& type_suffix,
+                          std::string const& const_prefix,
+                          std::string const& in_ref_modifier,
+                          std::string const& out_ref_modifier);
 
-  void emit_accessor_modifier (be_decl *node);
+  void emit_accessor_modifier (be_decl *node) const;
 
   void emit_boxed_member_var (be_decl *node,
-                              const char * type_suffix);
+                              std::string const& type_suffix);
 };
 
 #endif /* _BE_VISITOR_VALUEBOX_CH_H_ */

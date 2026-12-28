@@ -10,7 +10,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -32,41 +32,43 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references("RootPOA");
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                            1);
+        }
 
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
       // Make all oneways "reliable."
       {
-        CORBA::Object_var manager_object =
-          orb->resolve_initial_references("ORBPolicyManager");
-        CORBA::PolicyManager_var policy_manager =
-          CORBA::PolicyManager::_narrow(manager_object.in());
+        CORBA::Object_var const manager_object = orb->resolve_initial_references("ORBPolicyManager");
+        CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow(manager_object.in());
 
         if (CORBA::is_nil (policy_manager.in ()))
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Panic: nil PolicyManager\n"),
-                            1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               " (%P|%t) Panic: nil PolicyManager\n"),
+                              1);
+          }
         CORBA::Any policy_value;
         policy_value <<= Messaging::SYNC_WITH_SERVER;
-        CORBA::PolicyList policies(1); policies.length(1);
+        CORBA::PolicyList policies(1);
+        policies.length(1);
         policies[0] =
           orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
                               policy_value);
@@ -78,13 +80,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       }
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+      CORBA::Object_var const tmp = orb->string_to_object(ior);
 
-      Test::Service_var service =
-        Test::Service::_narrow(tmp.in ());
+      Test::Service_var const service = Test::Service::_narrow(tmp.in ());
 
       if (CORBA::is_nil (service.in ()))
         {
@@ -103,10 +105,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var id =
         root_poa->activate_object (crashed_callback_impl);
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Test::Crashed_Callback_var crashed_callback =
-        Test::Crashed_Callback::_narrow (object.in ());
+      Test::Crashed_Callback_var const crashed_callback = Test::Crashed_Callback::_narrow (object.in ());
 
       poa_manager->activate ();
 
@@ -118,7 +119,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

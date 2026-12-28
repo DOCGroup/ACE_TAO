@@ -1,17 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    Unload_libACE.cpp
+ *  @file Unload_libACE.cpp
  *
- *    This is a simple test of library unloading that uses
+ *    @brief This is a simple test of library unloading that uses
  *    an application which has _not_ been linked with libACE
  *    but uses dlopen() to dynamically load libACE
  *    and then uses dlclose() to unload it.
  *
  *  @author David Smith <dts@prismtech.com> and Don Sharp <Donald.Sharp@prismtech.com>
  */
-//=============================================================================
-
 
 //FUZZ: disable check_for_lack_ACE_OS
 //FUZZ: disable check_for_improper_main_declaration
@@ -71,7 +67,7 @@ time_stamp (char date_and_time[], int date_and_timelen, int format)
       "Sat"
     };
 
-  char *ts = nullptr;
+  char *ts {};
 
   if (date_and_timelen >= TIME_STAMP_FIELD_WIDTH)
     {
@@ -115,17 +111,17 @@ main (int, char **)
   char const *const program = "UnloadLibACE";
 
   int status = 0;
-  void *handle = nullptr;
-  char *ace_root = nullptr;
+  void *handle {};
+  char *ace_root {};
   char tbuf[BUFSIZ];
   char ybuf[BUFSIZ];
-  FILE *logfp = nullptr;
+  FILE *logfp {};
 
   if ((logfp = fopen ("log/UnloadLibACE.log", "w")) != nullptr)
     {
       setvbuf (logfp, nullptr, _IONBF, 0);
       // reassign stdout/stderr to log file
-      int fdno = fileno (logfp);
+      int const fdno = fileno (logfp);
 
       dup2 (fdno, fileno (stdout));
       dup2 (fdno, fileno (stderr));
@@ -247,7 +243,7 @@ main (int, char **)
 {
   char const *const program = "UnloadLibACE";
 
-  FILE *logfp = 0;
+  FILE *logfp {};
 
   if ((logfp = fopen ("log/UnloadLibACE.log", "w")) != 0)
     {

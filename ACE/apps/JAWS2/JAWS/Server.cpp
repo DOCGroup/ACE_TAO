@@ -1,4 +1,5 @@
 #include "ace/config-lite.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/Get_Opt.h"
 
@@ -80,7 +81,7 @@ JAWS_Server::init (int argc, char *argv[])
     }
 
   //FUZZ: disable check_for_lack_ACE_OS
-  ACE_INET_Addr inet_addr (this->port_);
+  ACE_INET_Addr const inet_addr (this->port_);
   //FUZZ: enable check_for_lack_ACE_OS
 
   this->policy_.acceptor ()->open (inet_addr);
@@ -105,7 +106,7 @@ JAWS_Server::open (JAWS_Pipeline_Handler *protocol,
 
   db->task (JAWS_Pipeline_Accept_Task_Singleton::instance ());
   db->policy (policy);
-  db->io_handler (0);
+  db->io_handler (nullptr);
 
   db->task ()->next (protocol);
 
@@ -116,9 +117,11 @@ JAWS_Server::open (JAWS_Pipeline_Handler *protocol,
 
       int n = this->nthreads_;
       if (this->concurrency_ == 1)
+      {
         n = 1;
+      }
 
-      for (int i = 0; i < n * this->ratio_ - n; i++)
+      for (int i = 0; i < n * this->ratio_ - n; ++i)
         db->task ()->put (db);
 
 #endif /* ACE_HAS_WIN32_OVERLAPPED_IO || ACE_HAS_AIO_CALLS */
@@ -155,14 +158,24 @@ JAWS_Server::parse_args (int argc, ACE_TCHAR *argv[])
         this->port_ = ACE_OS::atoi (getopt.opt_arg ());
         break;
       case 'c':
-        if (ACE_OS::strcmp (getopt.opt_arg (), "PER_REQUEST") == 0)
-          this->concurrency_ = 1;
-        else this->concurrency_ = 0;
+        if (std::strcmp (getopt.opt_arg (), "PER_REQUEST") == 0)
+          {
+            this->concurrency_ = 1;
+          }
+        else
+        {
+          this->concurrency_ = 0;
+        }
         break;
       case 'd':
-        if (ACE_OS::strcmp (getopt.opt_arg (), "ASYNCH") == 0)
-          this->dispatch_ = 1;
-        else this->dispatch_ = 0;
+        if (std::strcmp (getopt.opt_arg (), "ASYNCH") == 0)
+          {
+            this->dispatch_ = 1;
+          }
+        else
+        {
+          this->dispatch_ = 0;
+        }
         break;
       case 'n':
         this->nthreads_ = ACE_OS::atoi (getopt.opt_arg ());
@@ -171,12 +184,18 @@ JAWS_Server::parse_args (int argc, ACE_TCHAR *argv[])
         this->maxthreads_ = ACE_OS::atoi (getopt.opt_arg ());
         break;
       case 'f':
-        if (ACE_OS::strcmp (getopt.opt_arg (), "THR_BOUND") == 0)
-          this->flags_ |= THR_BOUND;
-        else if (ACE_OS::strcmp (getopt.opt_arg (), "THR_DAEMON") == 0)
-          this->flags_ |= THR_DAEMON;
-        else if (ACE_OS::strcmp (getopt.opt_arg (), "THR_DETACHED") == 0)
-          this->flags_ |= THR_DETACHED;
+        if (std::strcmp (getopt.opt_arg (), "THR_BOUND") == 0)
+          {
+            this->flags_ |= THR_BOUND;
+          }
+        else if (std::strcmp (getopt.opt_arg (), "THR_DAEMON") == 0)
+          {
+            this->flags_ |= THR_DAEMON;
+          }
+        else if (std::strcmp (getopt.opt_arg (), "THR_DETACHED") == 0)
+          {
+            this->flags_ |= THR_DETACHED;
+          }
         break;
       case 'r':
         this->ratio_ = ACE_OS::atoi (getopt.opt_arg ());
@@ -185,12 +204,25 @@ JAWS_Server::parse_args (int argc, ACE_TCHAR *argv[])
 
 #if (ACE_NTRACE != 1)
   if (t)
-    ACE_Trace::start_tracing ();
+    {
+      ACE_Trace::start_tracing ();
+    }
   else
-    ACE_Trace::stop_tracing ();
+    {
+      ACE_Trace::stop_tracing ();
+    }
 #endif /* ACE_NTRACE != 1*/
 
-  if (this->port_ == 0) this->port_ = 5432;
-  if (this->nthreads_ == 0) this->nthreads_ = 5;
-  if (this->maxthreads_ == 0) this->maxthreads_ = 20;
+  if (this->port_ == 0)
+    {
+      this->port_ = 5432;
+    }
+  if (this->nthreads_ == 0)
+    {
+      this->nthreads_ = 5;
+    }
+  if (this->maxthreads_ == 0)
+    {
+      this->maxthreads_ = 20;
+    }
 }

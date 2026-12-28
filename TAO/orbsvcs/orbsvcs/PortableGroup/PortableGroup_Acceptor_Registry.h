@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     PortableGroup_Acceptor_Registry.h
- *
- *  Registry for dynamically created acceptors.
- *
+ *  @file PortableGroup_Acceptor_Registry.h
+ *  @brief Registry for dynamically created acceptors.
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_PORTABLEGROUP_ACCEPTOR_REGISTRY_H
 #define TAO_PORTABLEGROUP_ACCEPTOR_REGISTRY_H
@@ -53,39 +47,34 @@ public:
   struct Entry
   {
     /// Pointer to the acceptor for this GroupId.
-    TAO_Acceptor *acceptor;
+    TAO_Acceptor *acceptor {};
 
     /// Cached endpoint that the acceptor is listening on.
-    TAO_Endpoint *endpoint;
+    TAO_Endpoint *endpoint {};
 
     /// Count of times that this GroupId has been opened.
-    int cnt;
+    int cnt {};
   };
 
-  ///  Default constructor.
   TAO_PortableGroup_Acceptor_Registry () = default;
 
-  ///  Default destructor.
   ~TAO_PortableGroup_Acceptor_Registry ();
 
   /// Open an acceptor based on a tagged profile.
-  void open (const TAO_Profile* profile, TAO_ORB_Core &orb_core);
+  void open (TAO_Profile const *profile, TAO_ORB_Core &orb_core);
 
   /// Close all open acceptors.
   int close_all ();
 
-  typedef ACE_Unbounded_Queue<Entry> Acceptor_Registry;
-  typedef ACE_Unbounded_Queue_Iterator<Entry> Acceptor_Registry_Iterator;
+  using Acceptor_Registry = ACE_Unbounded_Queue<Entry>;
+  using Acceptor_Registry_Iterator = ACE_Unbounded_Queue_Iterator<Entry>;
 
 protected:
   /// Helper function to open a group acceptor.
-  void open_i (const TAO_Profile* profile,
-               TAO_ORB_Core &orb_core,
-               TAO_ProtocolFactorySetItor &factory);
+  void open_i (TAO_Profile const *profile, TAO_ORB_Core &orb_core, TAO_ProtocolFactorySetItor &factory);
 
   /// Find an acceptor by using a profile.
-  int find (const TAO_Profile* profile,
-            Entry *&entry);
+  int find (TAO_Profile const *profile, Entry *&entry);
 
 private:
   // The acceptor registry should not be copied.

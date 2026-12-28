@@ -19,8 +19,6 @@ TAO_ESF_Peer_Connected<P,R>::work (P *proxy)
 // Shouldn't happen, just following the discipline
 }
 
-// ****************************************************************
-
 template<class P, class R> void
 TAO_ESF_Peer_Reconnected<P,R>::work (P *proxy)
 {
@@ -30,8 +28,6 @@ TAO_ESF_Peer_Reconnected<P,R>::work (P *proxy)
   this->peer_->reconnected (proxy);
 // Shouldn't happen, just following the discipline
 }
-
-// ****************************************************************
 
 template<class P, class R> void
 TAO_ESF_Peer_Disconnected<P,R>::work (P *proxy)

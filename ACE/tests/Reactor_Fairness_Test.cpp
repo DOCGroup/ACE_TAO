@@ -1,15 +1,10 @@
-
-//=============================================================================
 /**
- *  @file    Reactor_Fairness_Test.cpp
- *
- *  This test is used to time the dispatching mechanisms of the
- *  <ACE_Reactor>s. Both the <ACE_WFMO_Reactor> and
- *  <ACE_Select_Reactor> can be tested.
- *
+ *  @file Reactor_Fairness_Test.cpp
+ *  @brief This test is used to time the dispatching mechanisms of the
+ *  @c ACE_Reactors. Both the @c ACE_WFMO_Reactor and
+ *  @c ACE_Select_Reactor can be tested.
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "Reactor_Fairness_Test.h"
@@ -78,7 +73,7 @@ namespace {
            ++iter)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("   handle %d: %u\n"),
+                      ACE_TEXT ("   handle %H: %u\n"),
                       (*iter).first, (*iter).second));
           if ((*iter).second > max_chunks)
             max_chunks = (*iter).second;
@@ -86,11 +81,13 @@ namespace {
             min_chunks = (*iter).second;
         }
       if ((max_chunks - min_chunks) > max_chunks / 10)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Too much unfairness (max %u, min %u)\n"),
-                           max_chunks,
-                           min_chunks),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Too much unfairness (max %u, min %u)\n"),
+                             max_chunks,
+                             min_chunks),
+                            1);
+        }
       return 0;
     }
   };
@@ -102,18 +99,20 @@ int
 Read_Handler::handle_input (ACE_HANDLE h)
 {
   char buf[BUFSIZ];
-  ssize_t result = this->peer ().recv (buf, ACE_OS::strlen(ACE_ALPHABET));
+  ssize_t const result = this->peer ().recv (buf, ACE_OS::strlen(ACE_ALPHABET));
   if (opt_debug)
-    ACE_DEBUG((LM_DEBUG,
-               ACE_TEXT ("(%t) Read_Handler::handle_input h %d, result %b\n"),
-               h, result));
+    {
+      ACE_DEBUG((LM_DEBUG,
+                 ACE_TEXT ("(%t) Read_Handler::handle_input h %H, result %b\n"),
+                 h, result));
+    }
   if (result > 0)
     {
       if (opt_debug)
         {
           buf[result] = 0;
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%t) Read_Handler::handle_input: h %d: %C\n"),
+                      ACE_TEXT ("(%t) Read_Handler::handle_input: h %H: %C\n"),
                       h,
                       buf));
         }
@@ -122,11 +121,13 @@ Read_Handler::handle_input (ACE_HANDLE h)
   else if (result < 0)
     {
       if (errno == EWOULDBLOCK)
-        return 0;
+        {
+          return 0;
+        }
       else
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("handle_input: h %d: %p (errno: %d)\n"),
+                      ACE_TEXT ("handle_input: h %H: %p (errno: %d)\n"),
                       h, ACE_TEXT ("recv"), ACE_ERRNO_GET));
 
           // This will cause handle_close to get called.
@@ -136,7 +137,9 @@ Read_Handler::handle_input (ACE_HANDLE h)
   else // result == 0
     {
       if (opt_debug)
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Handle %d closing\n"), h));
+      {
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Handle %H closing\n"), h));
+      }
       // This will cause handle_close to get called.
       return -1;
     }
@@ -151,7 +154,7 @@ Read_Handler::handle_close (ACE_HANDLE handle,
                             ACE_Reactor_Mask /*close_mask*/)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) Read_Handler handle %d close; %u chunks\n"),
+              ACE_TEXT ("(%t) Read_Handler handle %H close; %u chunks\n"),
               handle, chunks_in));
   results.report (handle, this->chunks_in);
 
@@ -178,15 +181,15 @@ sender (void *arg)
   int i;
 
   // Automagic memory cleanup.
-  ACE_SOCK_Stream *temp_socks = nullptr;
+  ACE_SOCK_Stream *temp_socks {};
   ACE_NEW_RETURN (temp_socks,
                   ACE_SOCK_Stream [opt_nconnections],
                   ACE_THR_FUNC_RETURN_NULL);
-  std::unique_ptr <ACE_SOCK_Stream[]> socks (temp_socks);
+  std::unique_ptr <ACE_SOCK_Stream[]> const socks (temp_socks);
 
   // Connection all <opt_nconnections> connections before sending data.
   ACE_SOCK_Connector c;
-  for (i = 0; i < opt_nconnections; i++)
+  for (i = 0; i < opt_nconnections; ++i)
     {
       if (c.connect (socks[i], *connection_addr) == -1)
         {
@@ -196,40 +199,48 @@ sender (void *arg)
                           ACE_TEXT ("(%t) conn %d %p\n"),
                           ACE_TEXT ("connect")));
               while (--i >= 0)
-                socks[i].close ();
+                {
+                  socks[i].close ();
+                }
               break;
             }
         }
       socks[i].enable (ACE_NONBLOCK);
     }
   if (i < opt_nconnections)
+  {
     return ACE_THR_FUNC_RETURN_NULL;
+  }
 
   // Keep blasting data on all possible connections until this thread
   // is canceled. If we manage to overrun the receiver on all sockets,
   // sleep a bit for the receivers to catch up.
-  ACE_thread_t me = ACE_Thread::self ();
+  ACE_thread_t const me = ACE_Thread::self ();
   ACE_Thread_Manager *tm = ACE_Thread_Manager::instance ();
-  size_t send_cnt = ACE_OS::strlen (ACE_ALPHABET);
+  size_t const send_cnt = ACE_OS::strlen (ACE_ALPHABET);
   bool fail = false;
   while (!tm->testcancel (me) && !fail)
     {
       bool sent_something = false;
-      for (i = 0; i < opt_nconnections; i++)
+      for (i = 0; i < opt_nconnections; ++i)
         {
-          ssize_t cnt = socks[i].send (ACE_ALPHABET, send_cnt);
+          ssize_t const cnt = socks[i].send (ACE_ALPHABET, send_cnt);
           if (opt_debug)
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%t) h %d sent %b\n"),
-                        socks[i].get_handle(),
-                        cnt));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("(%t) h %H sent %b\n"),
+                          socks[i].get_handle (),
+                          cnt));
+            }
           if (cnt > 0)
             {
               sent_something = true;
               continue;
             }
           if (errno == EWOULDBLOCK)
+          {
             continue;
+          }
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%t) %p; giving up\n"),
                       ACE_TEXT ("sender")));
@@ -246,8 +257,10 @@ sender (void *arg)
     }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Done sending.\n")));
-  for (i = 0; i < opt_nconnections; i++)
-    socks[i].close ();
+  for (i = 0; i < opt_nconnections; ++i)
+    {
+      socks[i].close ();
+    }
   return ACE_THR_FUNC_RETURN_NULL;
 }
 
@@ -255,30 +268,36 @@ ACE_THR_FUNC_RETURN
 reactor_loop (void *p)
 {
   ACE_Reactor *r = reinterpret_cast<ACE_Reactor *> (p);
-  int me = reactor_thread_nr++;
+  int const me = reactor_thread_nr++;
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Reactor loop %d starting...\n"), me));
   if (me == 0)
+  {
     r->owner (ACE_Thread::self ());
+  }
   if (r->run_reactor_event_loop () == -1)
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t) %p\n"), ACE_TEXT ("reactor")));
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t) %p\n"), ACE_TEXT ("reactor")));
+    }
   else
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) reactor thread %d ending\n"), me));
+  }
   return ACE_THR_FUNC_RETURN_NULL;
 }
 
 void
-run (ACE_Reactor_Impl &ri, const ACE_TCHAR *what, bool tp = true)
+run (ACE_Reactor_Impl &ri, ACE_TCHAR const *what, bool tp = true)
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Starting test with %s\n"), what));
 
-  ACE_Reactor r (&ri);
+  ACE_Reactor r (std::addressof (ri));
   ACE_Thread_Manager *tm = ACE_Thread_Manager::instance ();
   ACE_Acceptor<Read_Handler, ACE_SOCK_ACCEPTOR> acceptor;
 
   // Bind acceptor to any port and then find out what the port was.
   ACE_INET_Addr server_addr;
-  ACE_INET_Addr local_addr (ACE_sap_any_cast (const ACE_INET_Addr &));
-  if (acceptor.open (local_addr, &r) == -1
+  ACE_INET_Addr const local_addr (ACE_sap_any_cast (ACE_INET_Addr const &));
+  if (acceptor.open (local_addr, std::addressof (r)) == -1
       || acceptor.acceptor ().get_local_addr (server_addr) == -1)
     {
       ACE_ERROR ((LM_ERROR,
@@ -292,7 +311,7 @@ run (ACE_Reactor_Impl &ri, const ACE_TCHAR *what, bool tp = true)
               server_addr.get_port_number ()));
 
   reactor_thread_nr = 0;   // Reset for new set
-  if (-1 == tm->spawn_n (tp ? opt_reactor_threads : 1, reactor_loop, &r))
+  if (-1 == tm->spawn_n (tp ? opt_reactor_threads : 1, reactor_loop, std::addressof (r)))
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("%p\n"),
@@ -304,7 +323,7 @@ run (ACE_Reactor_Impl &ri, const ACE_TCHAR *what, bool tp = true)
   ACE_INET_Addr connection_addr (server_addr.get_port_number (),
                                  ACE_DEFAULT_SERVER_HOST);
 
-  int sender_grp = tm->spawn (sender, &connection_addr);
+  int const sender_grp = tm->spawn (sender, &connection_addr);
   if (-1 == sender_grp)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("sender spawn")));

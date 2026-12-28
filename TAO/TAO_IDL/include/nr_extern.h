@@ -70,7 +70,7 @@ class AST_Decl;
 
 // nr_extern.hh - Defines entry points provided by narrowing
 
-// Convert between an UTL_Scope and an AST_Decl.
+/// Convert between an UTL_Scope and an AST_Decl.
 extern TAO_IDL_FE_Export AST_Decl *ScopeAsDecl (UTL_Scope *s);
 extern TAO_IDL_FE_Export UTL_Scope *DeclAsScope (AST_Decl *d);
 

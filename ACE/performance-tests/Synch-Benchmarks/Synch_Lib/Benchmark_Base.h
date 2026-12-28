@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 /* Defines the base class used to dynamically link in the benchmark tests */
 
 #ifndef ACE_BENCHMARK_BASE_H
@@ -20,8 +19,9 @@
 
 #   if defined (ACE_HAS_PTHREADS) || defined (VXWORKS)
 
-typedef ACE_Atomic_Op<ACE_Thread_Mutex, int> MT_INT;
+using MT_INT = ACE_Atomic_Op<ACE_Thread_Mutex, int>;
 
+/// Provides a thread-specific value to compensate for POSIX Pthreads.
 class Thr_ID
   // TITLE
   //   A simple class that provides a thread-specific value in order
@@ -34,6 +34,10 @@ class Thr_ID
 {
 public:
   Thr_ID ();
+  Thr_ID (Thr_ID const &) = delete;
+  Thr_ID (Thr_ID &&) = delete;
+  Thr_ID &operator= (Thr_ID const &) = delete;
+  Thr_ID &operator= (Thr_ID &&) = delete;
   int thr_id ();
   void thr_id (int);
 
@@ -43,17 +47,19 @@ private:
 };
 #   endif /* ACE_HAS_PTHREADS || VXWORKS */
 
+/**
+ * Base class for benchmarking objects.
+ *
+ * Provides RTTI information and common operations supported by benchmark
+ * classes.
+ */
 class SYNCHLIB_Export Benchmark_Base : public ACE_Service_Object
 {
-  // = TITLE
-  //     Base class for all benchmarking objects.
-  //
-  // = DESCRIPTION
-  //     This class is the base class for all benchmarking
-  //     classes.  Its major functionalities are to privide RTTI
-  //     information and to define other common methods all
-  //     benchmarking classes should support.
 public:
+  Benchmark_Base (Benchmark_Base const &) = delete;
+  Benchmark_Base (Benchmark_Base &&) = delete;
+  Benchmark_Base &operator= (Benchmark_Base const &) = delete;
+  Benchmark_Base &operator= (Benchmark_Base &&) = delete;
   enum {
     BENCHMARK_BASE,
     METHOD,
@@ -75,34 +81,36 @@ protected:
   // Store the RTTI info of this module.
 
 #   if defined (ACE_HAS_PTHREADS) || defined (VXWORKS)
-  ACE_TSS <Thr_ID> id_;
+  /// Tracks this thread's virtual benchmark identifier.
+  ACE_TSS<Thr_ID> id_;
   // Keeps track of our "virtual" thread id...
 #   endif /* ACE_HAS_PTHREADS || VXWORKS */
 };
 
+/// Identifies and configures a benchmark method.
 class SYNCHLIB_Export Benchmark_Method_Base : public Benchmark_Base
 {
   // = TITLE
   //     This class identifies itself as Benmarking Method class.
   //     It defines a method as of how the test is setup and measured.
 public:
+  Benchmark_Method_Base (Benchmark_Method_Base const &) = delete;
+  Benchmark_Method_Base (Benchmark_Method_Base &&) = delete;
+  Benchmark_Method_Base &operator= (Benchmark_Method_Base const &) = delete;
+  Benchmark_Method_Base &operator= (Benchmark_Method_Base &&) = delete;
   int exec (ACE_Service_Repository_Iterator *sri);
-  // Run the test and advanced the service repository iterator
 
+  /// Prepares a test before it runs.
   virtual int pre_run_test (Benchmark_Base *bp) = 0;
-  // Before running the real test.  Subclasses implement this method
-  // to dictate how the test is performed.
 
+  /// Runs the test.
   virtual int run_test () = 0;
-  // Run the real test.  Subclasses implement this method to
-  // dictate how the test is performed.
 
+  /// Cleans up after the test runs.
   virtual int post_run_test () = 0;
-  // After running the real test.  Subclasses implement this method to
-  // dictate how the test is performed.
 
+  /// Checks whether a benchmark object is valid for this test.
   virtual int valid_test_object (Benchmark_Base *) = 0;
-  // Check if we got a valid test to perform.
 
 protected:
   Benchmark_Method_Base ();

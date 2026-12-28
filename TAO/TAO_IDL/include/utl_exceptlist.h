@@ -67,6 +67,8 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 
 #include "utl_list.h"
 
+#include <memory>
+
 // Member type is not AST_Exception, since it could also be a
 // param holder for a template parameter.
 class AST_Type;
@@ -80,33 +82,50 @@ class AST_Type;
 class TAO_IDL_FE_Export UTL_ExceptList : public UTL_List
 {
 public:
+  UTL_ExceptList () = delete;
   UTL_ExceptList (AST_Type *s,
                   UTL_ExceptList *cdr);
 
-  // Get list item.
+  /// Get list item.
   AST_Type *head ();
+  AST_Type const *head () const;
 
   // Cleanup.
-  virtual void destroy ();
+  void destroy () override;
 
-  // Copies the UTL_ExceptList pointers but not the
-  // contained AST_Exceptions.
-  virtual UTL_ExceptList *copy ();
+  /// Copies the UTL_ExceptList pointers but not the
+  /// contained AST_Exceptions.
+  UTL_ExceptList *copy () override;
 
 private:
   // Data.
   AST_Type *pd_car_data;
 };
 
-// Active iterator for UTL_ExceptList.
+struct UTL_ExceptList_Deleter
+{
+  void operator() (UTL_ExceptList *list) const
+  {
+    if (list != nullptr)
+      {
+        list->destroy ();
+      }
+  }
+};
+
+using UTL_ExceptList_Owner =
+  std::unique_ptr<UTL_ExceptList, UTL_ExceptList_Deleter>;
+
+/// Active iterator for UTL_ExceptList.
 class TAO_IDL_FE_Export UTL_ExceptlistActiveIterator
   : public UTL_ListActiveIterator
 {
 public:
-  UTL_ExceptlistActiveIterator (UTL_ExceptList *s);
+  UTL_ExceptlistActiveIterator () = delete;
+  explicit UTL_ExceptlistActiveIterator (UTL_ExceptList *s);
 
-  // Get current item
-  AST_Type *item ();
+  /// Get the current item.
+  AST_Type *item () const;
 };
 
 #endif           // _UTL_EXCEPTLIST_UTL_EXCEPTLIST_HH

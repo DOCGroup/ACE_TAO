@@ -2,30 +2,33 @@
 #include "ace/Task.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  bool server_shutdown {true};
+  int task_count {45};
+};
 
 test_var global_client;
 int iterations = 100;
-bool server_shutdown = true;
-int n_tasks = 45;
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:c:x"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:c:x"));
   int c;
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
       case 'c':
-        n_tasks = ACE_OS::atoi (get_opts.opt_arg ());
+        options.task_count = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'x':
-        server_shutdown = false;
+        options.server_shutdown = false;
         break;
       case '?':
       default:
@@ -37,25 +40,26 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
-
 
 class Client : public ACE_Task_Base
 {
 public:
-  // ctor
   Client (test_ptr server);
+  Client (Client const &) = delete;
+  Client &operator= (Client const &) = delete;
+  Client (Client &&) = delete;
+  Client &operator= (Client &&) = delete;
 
-  virtual int svc ();
+  int svc () override;
 
-  // The server.
+  /// The server.
   test_var server_;
 };
 
 Client::Client (test_ptr server)
-  :  server_ (test::_duplicate (server))
+  : server_ (test::_duplicate (server))
 {
 }
 
@@ -64,9 +68,9 @@ Client::svc ()
 {
   try
     {
-      this->server_->test_method();
+      this->server_->test_method ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client: exception raised");
     }
@@ -74,42 +78,46 @@ Client::svc ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
+      {
         return 1;
+      }
 
-      CORBA::Object_var obj = orb->string_to_object(ior);
-      test_var server = test::_narrow(obj.in ());
-      if (CORBA::is_nil(server.in ()))
+      CORBA::Object_var const obj = orb->string_to_object (options.ior);
+      test_var const server = test::_narrow (obj.in ());
+      if (CORBA::is_nil (server.in ()))
           {
             ACE_ERROR_RETURN ((LM_DEBUG,
                                "Nil reference <%s>\n",
-                               ior),
+                               options.ior),
                               1);
           }
 
       Client client (server.in ());
-      if (client.activate (THR_NEW_LWP | THR_JOINABLE,
-                           n_tasks) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                            "Cannot activate client threads\n"),
-                          1);
+      if (client.activate (THR_NEW_LWP | THR_JOINABLE, options.task_count) != 0)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                              "Cannot activate client threads\n"),
+                            1);
+        }
 
       client.thr_mgr ()->wait ();
 
-      if (server_shutdown)
+      if (options.server_shutdown)
         {
           server->shutdown ();
         }
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

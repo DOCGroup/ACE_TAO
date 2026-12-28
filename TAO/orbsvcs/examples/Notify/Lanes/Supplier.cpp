@@ -1,18 +1,13 @@
 #include "Supplier.h"
 
-
 #include "tao/ORB_Core.h"
 
-TAO_Notify_Lanes_Supplier::TAO_Notify_Lanes_Supplier  (TAO_Notify_ORB_Objects& orb_objects)
+TAO_Notify_Lanes_Supplier::TAO_Notify_Lanes_Supplier (TAO_Notify_ORB_Objects& orb_objects)
   : orb_objects_ (orb_objects)
   , proxy_consumer_id_ (0)
   , expected_consumer_count_ (2)
   , consumers_connected_ (lock_)
   , consumer_count_ (0)
-{
-}
-
-TAO_Notify_Lanes_Supplier::~TAO_Notify_Lanes_Supplier ()
 {
 }
 
@@ -44,25 +39,24 @@ TAO_Notify_Lanes_Supplier::run ()
 
   // Send an event each to each consumer.
   // Each Consumer expects a different priority.
-  for (int i = 0; i < this->expected_consumer_count_; ++i, ++priority)
+  for (int i {}; i < this->expected_consumer_count_; ++i, ++priority)
     {
       // Set this threads priority.
       this->orb_objects_.current_->the_priority (priority);
 
       // Make sure the priority was set, get the priority of the current thread.
-      RTCORBA::Priority thread_priority =
-        this->orb_objects_.current_->the_priority ();
+      RTCORBA::Priority const thread_priority = this->orb_objects_.current_->the_priority ();
 
       // We will send this event.
-      CosNotification::StructuredEvent event;
+      CosNotification::StructuredEvent event {};
 
       // Populate the Priority field so that the consumer can deduce the suppliers priority
       // to do a sanity check when it receives the event.
-      CosNotification::PropertySeq& opt =  event.header.variable_header;
+      CosNotification::PropertySeq& opt = event.header.variable_header;
       opt.length (1);
 
-      CORBA::Any buffer;
-      buffer <<= (CORBA::Short) thread_priority;
+      CORBA::Any buffer {};
+      buffer <<= static_cast<CORBA::Short> (thread_priority);
 
       opt[0].name = CORBA::string_dup (CosNotification::Priority);
       opt[0].value = buffer;
@@ -71,7 +65,7 @@ TAO_Notify_Lanes_Supplier::run ()
       char type[BUFSIZ];
       ACE_OS::sprintf (type, "TEST_TYPE_%d", thread_priority);
 
-      event.header.fixed_header.event_type.domain_name = CORBA::string_dup("TEST_DOMAIN");
+      event.header.fixed_header.event_type.domain_name = CORBA::string_dup ("TEST_DOMAIN");
       event.header.fixed_header.event_type.type_name = CORBA::string_dup(type);
 
       ACE_DEBUG ((LM_DEBUG,
@@ -95,10 +89,10 @@ void
 TAO_Notify_Lanes_Supplier::connect ()
 {
   // Activate the supplier object.
-  CosNotifyComm::StructuredPushSupplier_var objref = this->_this ();
+  CosNotifyComm::StructuredPushSupplier_var const objref = this->_this ();
 
   // Obtain the proxy.
-  CosNotifyChannelAdmin::ProxyConsumer_var proxyconsumer =
+  CosNotifyChannelAdmin::ProxyConsumer_var const proxyconsumer =
     this->admin_->obtain_notification_push_consumer (CosNotifyChannelAdmin::STRUCTURED_EVENT
                                                      , proxy_consumer_id_);
 
@@ -119,22 +113,22 @@ TAO_Notify_Lanes_Supplier::disconnect ()
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 
-  this->proxy_consumer_->disconnect_structured_push_consumer();
+  this->proxy_consumer_->disconnect_structured_push_consumer ();
 }
 
 void
 TAO_Notify_Lanes_Supplier::deactivate ()
 {
-  PortableServer::POA_var poa (this->_default_POA ());
+  PortableServer::POA_var const poa (this->_default_POA ());
 
-  PortableServer::ObjectId_var id (poa->servant_to_id (this));
+  PortableServer::ObjectId_var const id (poa->servant_to_id (this));
 
-  poa->deactivate_object (id.in());
+  poa->deactivate_object (id.in ());
 }
 
 void
-TAO_Notify_Lanes_Supplier::subscription_change (const CosNotification::EventTypeSeq & added,
-                                      const CosNotification::EventTypeSeq & /*removed */)
+TAO_Notify_Lanes_Supplier::subscription_change (CosNotification::EventTypeSeq const& added,
+                                      CosNotification::EventTypeSeq const & /*removed */)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 
@@ -142,12 +136,14 @@ TAO_Notify_Lanes_Supplier::subscription_change (const CosNotification::EventType
   if (added.length () > 0)
     {
       if (++this->consumer_count_ == this->expected_consumer_count_)
+      {
         this->consumers_connected_.signal ();
+      }
     }
 }
 
 void
-TAO_Notify_Lanes_Supplier::send_event (const CosNotification::StructuredEvent& event)
+TAO_Notify_Lanes_Supplier::send_event (CosNotification::StructuredEvent const& event)
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 

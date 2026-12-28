@@ -6,6 +6,7 @@
 
 #include "ace/OS_NS_dirent.h"
 #include "ace/OS_NS_stdlib.h"
+#include <memory>
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"
@@ -16,15 +17,15 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE_Dirent_Selector::~ACE_Dirent_Selector ()
 {
   // Free up any allocated resources.
-  this->close();
+  this->close ();
 }
 
 int
-ACE_Dirent_Selector::open (const ACE_TCHAR *dir,
+ACE_Dirent_Selector::open (ACE_TCHAR const *dir,
                            ACE_SCANDIR_SELECTOR sel,
                            ACE_SCANDIR_COMPARATOR cmp)
 {
-  n_ = ACE_OS::scandir (dir, &this->namelist_, sel, cmp);
+  n_ = ACE_OS::scandir (dir, std::addressof (this->namelist_), sel, cmp);
   return n_;
 }
 

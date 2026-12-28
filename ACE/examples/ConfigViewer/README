@@ -1,11 +1,9 @@
-
-
 Configuration Viewer 1.0
 ========================
 
 This is something I quickly threw together to allow GUI editing of
-ACE_Configuration files.  I thought it would be useful and serve as a
-better example of how to use ACE_Configuration.  I developed this under
+ACE_Configuration files. I thought it would be useful and serve as a
+better example of how to use ACE_Configuration. I developed this under
 Windows 2000, but it should easily port to any platform that wxWindows
 supports (see http://www.wxwindows.org.).
 
@@ -13,14 +11,14 @@ supports (see http://www.wxwindows.org.).
    Usage
 ==============
 All functionality is delivered through the file menu and right mouse button
-context menus.  The file menu lets you create the different types of
+context menus. The file menu lets you create the different types of
 ACE_Configurations such as a transient heap, persistent heap or Win32
-Registry heap.  A new persistent heap may be created, or an older one
-may be opened.  The win32 registry will require you to enter the path
-from HKEY_LOCAL_MACHINE that you want to open.  For example: "Software/TAO"
+Registry heap. A new persistent heap may be created, or an older one
+may be opened. The win32 registry will require you to enter the path
+from HKEY_LOCAL_MACHINE that you want to open. For example: "Software/TAO"
 would set the Win32Registry's root to HKEY_LOCAL_MACHINE/Software/TAO.
 Note that this quick implementation loads the entire tree, so if you
-enter "Software" it may take a minute to load up - beware!  Next you
+enter "Software" it may take a minute to load up - beware! Next you
 may import or export entries from a heap to an INI file using the
 Import/Export file commands.
 
@@ -67,10 +65,9 @@ This was developed using:
 *) Windows 2000
 *) MSVC 6.0 + SP3
 
-If you have any questions or comments, please send me an email.  I really
+If you have any questions or comments, please send me an email. I really
 enjoy hearing about others that find this contribution useful!
 
 Chris Hafey
 May 2, 2000
 chris@stentorsoft.com
-

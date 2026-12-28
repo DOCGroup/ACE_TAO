@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    IFR_Client_Adapter.h
- *
+ *  @file IFR_Client_Adapter.h
  *  @author  Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_IFR_CLIENT_ADAPTER_H
 #define TAO_IFR_CLIENT_ADAPTER_H
@@ -30,19 +24,19 @@ class TAO_OutputCDR;
 namespace CORBA
 {
   class InterfaceDef;
-  typedef InterfaceDef *InterfaceDef_ptr;
+  using InterfaceDef_ptr = InterfaceDef *;
 
   class ORB;
-  typedef ORB *ORB_ptr;
+  using ORB_ptr = ORB *;
 
   class Object;
-  typedef Object *Object_ptr;
+  using Object_ptr = Object *;
 
   class OperationDef;
-  typedef OperationDef *OperationDef_ptr;
+  using OperationDef_ptr = OperationDef *;
 
   class NVList;
-  typedef NVList *NVList_ptr;
+  using NVList_ptr = NVList *;
 }
 
 /**
@@ -57,7 +51,6 @@ namespace CORBA
 class TAO_Export TAO_IFR_Client_Adapter : public ACE_Service_Object
 {
 public:
-    /// Destructor.
     /**
      * @note Even though this class only defines an interface, a
      *       destructor is necessary to avoid dynamic_cast<> failures
@@ -65,7 +58,7 @@ public:
      *       line option.  Apparently the compiler generated
      *       destructor is inlined.
      */
-  virtual ~TAO_IFR_Client_Adapter ();
+  ~TAO_IFR_Client_Adapter () override;
 
   virtual CORBA::Boolean interfacedef_cdr_insert (
       TAO_OutputCDR &cdr,
@@ -79,7 +72,7 @@ public:
 
   virtual CORBA::InterfaceDef_ptr get_interface (
       CORBA::ORB_ptr orb,
-      const char *repo_id) = 0;
+      char const *repo_id) = 0;
 
   virtual CORBA::InterfaceDef_ptr get_interface_remote (
       CORBA::Object_ptr target) = 0;

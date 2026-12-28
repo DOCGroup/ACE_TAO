@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    ami4ccm_conn_ex_idl.cpp
- *
- *  Visitor generating code for AMI4CCM Interfaces in the executor IDL
- *
+ *  @file ami4ccm_conn_ex_idl.cpp
+ *  @brief Visitor generating code for AMI4CCM Interfaces in the executor IDL
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "interface.h"
 
@@ -18,14 +13,12 @@ be_visitor_ami4ccm_conn_ex_idl::be_visitor_ami4ccm_conn_ex_idl (
 {
 }
 
-be_visitor_ami4ccm_conn_ex_idl::~be_visitor_ami4ccm_conn_ex_idl ()
-{
-}
+be_visitor_ami4ccm_conn_ex_idl::~be_visitor_ami4ccm_conn_ex_idl () = default;
 
 int
 be_visitor_ami4ccm_conn_ex_idl::visit_interface (be_interface *node)
 {
-  Identifier *oln = node->original_local_name ();
+  std::string const& oln = node->original_local_name ();
 
   TAO_INSERT_COMMENT (&os_);
 

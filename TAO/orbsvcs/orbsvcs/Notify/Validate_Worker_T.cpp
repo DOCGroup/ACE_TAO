@@ -1,5 +1,3 @@
-/* -*- C++ -*-  */
-
 #ifndef NOTIFY_VALIDATE_WORKER_CPP
 #define NOTIFY_VALIDATE_WORKER_CPP
 
@@ -24,7 +22,7 @@ namespace TAO_Notify
   void
   Validate_Worker<TOPOOBJ>::work (TOPOOBJ* o)
   {
-    if (o == 0)
+    if (o == nullptr)
     {
       if (TAO_debug_level > 0)
       {
@@ -42,5 +40,4 @@ namespace TAO_Notify
 TAO_END_VERSIONED_NAMESPACE_DECL
 
 #endif /* VALIDATE_WORKER_CPP */
-
 

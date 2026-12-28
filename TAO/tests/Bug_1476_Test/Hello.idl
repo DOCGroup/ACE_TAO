@@ -1,4 +1,3 @@
-
 /// Put the interfaces in a module, to avoid global namespace pollution
 module Test
 {
@@ -7,6 +6,5 @@ module Test
   {
     /// Return a simple string
     oneway void get_string ();
-
   };
 };

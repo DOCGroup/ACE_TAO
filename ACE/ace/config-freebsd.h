@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 // The following configuration file is designed to work for FreeBSD
 
 #ifndef ACE_CONFIG_H
@@ -35,7 +34,6 @@
 #define ACE_HAS_DIRENT
 #define ACE_HAS_GETRUSAGE
 #define ACE_HAS_GPERF
-#define ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT
 #define ACE_HAS_IP_MULTICAST
 #define ACE_HAS_MSG
 #define ACE_HAS_NONCONST_SELECT_TIMEVAL
@@ -116,7 +114,8 @@
 #if (__FreeBSD_version >= 320000)
 # define ACE_HAS_REENTRANT_FUNCTIONS
 # define ACE_LACKS_NETDB_REENTRANT_FUNCTIONS
-# define ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R
+# define ACE_HAS_2_PARAM_ASCTIME_R
+# define ACE_HAS_2_PARAM_CTIME_R
 #endif /* __FreeBSD_version >= 320000 */
 
 #if (__FreeBSD_version > 400000)

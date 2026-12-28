@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    CC_naming_service.cpp
+ *  @file CC_naming_service.cpp
  *
- *    This class implements the naming services necessary to test the
+ *    @brief This class implements the naming services necessary to test the
  *    concurrency service
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "CC_naming_service.h"
 #include "ace/OS_NS_string.h"
@@ -21,7 +17,7 @@ CC_naming_service::CC_naming_service (CORBA::ORB_var orb)
     orb_ (0),
     factory_ (0)
 {
-  this->Init(orb);
+  this->Init (orb);
 
   instance_ = this;
 }
@@ -38,9 +34,11 @@ CC_naming_service::Init(CORBA::ORB_var orb)
 {
   this->orb_ = orb;
 
-  int success = init_naming_service ();
+  int const success = init_naming_service ();
   if (success < 0)
+  {
     throw CORBA::INTERNAL ();
+  }
 }
 
 CC_naming_service::~CC_naming_service ()
@@ -51,7 +49,7 @@ CC_naming_service::~CC_naming_service ()
 }
 
 CC_naming_service *
-CC_naming_service::Instance()
+CC_naming_service::Instance ()
 {
   if(instance_ == 0)
     {
@@ -84,11 +82,13 @@ CC_naming_service::get_obj_from_name (const char *c_name,
           ns_name[1].id = CORBA::string_dup (name);
           obj = my_name_client_->resolve (ns_name);
         }
-      if (CORBA::is_nil (obj.in ()) )
+      if (CORBA::is_nil (obj.in ()))
+      {
         ACE_DEBUG((LM_DEBUG,
                    "OBJ was nill (aieee)\n"));
+      }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("CC_Client::get_obj_from_name (...)");
       return obj;
@@ -111,7 +111,7 @@ CC_naming_service::bind_name (const char *n,
       my_name_client_->bind (ns_name,
                              obj);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("CC_Client::bind_name (...)");
     }
@@ -135,19 +135,20 @@ CC_naming_service::init_naming_service ()
                            "the TAO_Naming_Client.\n"),
                           -1);
 
-      CORBA::Object_var factory_obj = get_obj_from_name ("CosConcurrency",
-                                                         "LockSetFactory");
+      CORBA::Object_var const factory_obj = get_obj_from_name ("CosConcurrency", "LockSetFactory");
 
       this->factory_ =
         CosConcurrencyControl::LockSetFactory::_narrow
         (factory_obj.in ());
 
       if (CORBA::is_nil (this->factory_.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " could not resolve lock set factory in Naming service\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " could not resolve lock set factory in Naming service\n"),
+                            -1);
+        }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("CC_Client::init_naming_service");
       return -1;

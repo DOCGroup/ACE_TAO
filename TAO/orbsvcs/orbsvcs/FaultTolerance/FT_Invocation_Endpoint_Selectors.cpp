@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "orbsvcs/FaultTolerance/FT_Invocation_Endpoint_Selectors.h"
 
 #include "tao/Profile_Transport_Resolver.h"
@@ -17,9 +16,7 @@ TAO_FT_Invocation_Endpoint_Selector::TAO_FT_Invocation_Endpoint_Selector ()
 {
 }
 
-TAO_FT_Invocation_Endpoint_Selector::~TAO_FT_Invocation_Endpoint_Selector ()
-{
-}
+TAO_FT_Invocation_Endpoint_Selector::~TAO_FT_Invocation_Endpoint_Selector () = default;
 
 void
 TAO_FT_Invocation_Endpoint_Selector::select_endpoint (
@@ -29,7 +26,9 @@ TAO_FT_Invocation_Endpoint_Selector::select_endpoint (
   bool retval = this->select_primary (r, val);
 
   if (retval)
+  {
     return;
+  }
 
   retval = this->select_secondary (r, val);
 
@@ -61,7 +60,7 @@ TAO_FT_Invocation_Endpoint_Selector::select_primary (
 
   TAO_MProfile &basep = r->stub ()->base_profiles ();
 
-  if (prof_list ==0)
+  if (prof_list == nullptr)
     {
       prof_list = &basep;
       // No need to hold stub lock any more. We needed it only to use
@@ -69,25 +68,27 @@ TAO_FT_Invocation_Endpoint_Selector::select_primary (
       guard.release ();
     }
 
-  if (prof_list == 0)
+  if (prof_list == nullptr)
+  {
     return false;
+  }
 
   // Try to look for primaries all over the place
   CORBA::ULong const sz = prof_list->size ();
 
   // Iterate through the list in a circular fashion. Stop one before
   // the list instead of trying the same thing again.
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i != sz;
        ++i)
     {
-      TAO_Profile *tmp = prof_list->get_profile (i);
+      TAO_Profile * const tmp = prof_list->get_profile (i);
 
       bool retval =
         this->check_profile_for_primary (tmp);
 
       // Found a primary
-      if (retval == true && tmp != 0)
+      if (retval && tmp != nullptr)
         {
           retval =
             this->try_connect (r,
@@ -95,7 +96,9 @@ TAO_FT_Invocation_Endpoint_Selector::select_primary (
                                max_wait_time);
 
           if (retval)
+          {
             return true;
+          }
         }
     }
 
@@ -120,7 +123,7 @@ TAO_FT_Invocation_Endpoint_Selector::select_secondary (
   TAO_MProfile &basep =
     r->stub ()->base_profiles ();
 
-  if (prof_list ==0)
+  if (prof_list == nullptr)
     {
       prof_list = &basep;
       // No need to hold stub lock any more. We needed it only to use
@@ -128,31 +131,34 @@ TAO_FT_Invocation_Endpoint_Selector::select_secondary (
       guard.release ();
     }
 
-  if (prof_list == 0)
+  if (prof_list == nullptr)
+  {
     return false;
+  }
 
   CORBA::ULong const sz = prof_list->size ();
 
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i != sz;
        ++i)
     {
-      TAO_Profile *tmp =
-        prof_list->get_profile (i);
+      TAO_Profile * const tmp = prof_list->get_profile (i);
 
       bool retval =
         this->check_profile_for_primary (tmp);
 
       // Found a non-primary
-      if (retval == false && tmp != 0)
+      if (! retval && tmp != nullptr)
         {
           retval =
             this->try_connect (r,
                                tmp,
                                max_wait_time);
 
-          if (retval == true)
+          if (retval)
+          {
             return true;
+          }
         }
     }
 
@@ -167,19 +173,16 @@ TAO_FT_Invocation_Endpoint_Selector::try_connect (
 {
   r->profile (profile);
 
-  size_t endpoint_count =
-    r->profile ()->endpoint_count ();
+  size_t const endpoint_count = r->profile ()->endpoint_count ();
 
   TAO_Endpoint *ep =
     r->profile ()->endpoint ();
 
-  for (size_t i = 0; i < endpoint_count; ++i)
+  for (size_t i {}; i < endpoint_count; ++i)
     {
       TAO_Base_Transport_Property desc (ep);
 
-      bool retval =
-        r->try_connect (&desc,
-                        max_wait_time);
+      bool const retval = r->try_connect (&desc, max_wait_time);
 
       // @@ Good place to handle timeouts.. We can omit timeouts and
       // go ahead looking for other things... There are some small
@@ -188,7 +191,9 @@ TAO_FT_Invocation_Endpoint_Selector::try_connect (
 
       // Check if the connect has completed.
       if (retval)
+      {
         return true;
+      }
 
       // Go to the next endpoint in this profile.
       ep = ep->next ();
@@ -202,7 +207,9 @@ TAO_FT_Invocation_Endpoint_Selector::check_profile_for_primary (
     TAO_Profile *pfile)
 {
   if (!pfile)
+  {
     return false;
+  }
 
   IOP::TaggedComponent tagged_component;
   tagged_component.tag = IOP::TAG_FT_PRIMARY;
@@ -213,7 +220,9 @@ TAO_FT_Invocation_Endpoint_Selector::check_profile_for_primary (
 
   // Search for the TaggedComponent that we want
   if (pfile_tagged.get_component (tagged_component) != 1)
+  {
     return false;
+  }
 
   if (TAO_debug_level > 2)
     {

@@ -1,10 +1,7 @@
-//=============================================================================
 /**
-*  @file    Save_Persist_Worker_T.cpp
-*
+*  @file Save_Persist_Worker_T.cpp
 *  @author Jonathan Pollack <pollack_j@ociweb.com>
 */
-//=============================================================================
 
 #ifndef SAVE_PERSIST_WORKER_CPP
 #define SAVE_PERSIST_WORKER_CPP
@@ -31,7 +28,7 @@ namespace TAO_Notify
   void
   Save_Persist_Worker<TOPOOBJ>::work (TOPOOBJ* o)
   {
-    ACE_ASSERT(o != 0);
+  ACE_ASSERT(o != nullptr);
     if (this->want_all_children_ || o->is_changed ())
     {
       o->save_persistent (saver_);

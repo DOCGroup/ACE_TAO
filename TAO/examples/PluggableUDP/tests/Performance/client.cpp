@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
- *
- *  This is the client for the UDP performance test.
- *
+ *  @file client.cpp
+ *  @brief This is the client for the UDP performance test.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
@@ -66,7 +60,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv, "PerformanceClient");
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);
@@ -87,9 +83,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -122,6 +120,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "ORB finished\n"));
 
+      // The worker triggers shutdown; join it before destroying the callback servant.
       client->wait ();
 
       root_poa->destroy (true,  // ethernalize objects
@@ -134,7 +133,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // event loop.
       delete client;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

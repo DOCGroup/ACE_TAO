@@ -1,16 +1,13 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
  *  @file Activity.h
  *
- *  An activity is a process that contains Tasks.
+ *  @brief An activity is a process that contains Tasks.
  *  Each Task is composed of certain units of Jobs.
  *  A Job can perform work that is local/remote.
  *  Each Job is identified with a name.
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef ACTIVITY_H
 #define ACTIVITY_H
 
@@ -44,9 +41,12 @@ private:
   ~Activity ();
 
 public:
+  Activity (Activity const &) = delete;
+  Activity (Activity &&) = delete;
+  Activity &operator= (Activity const &) = delete;
+  Activity &operator= (Activity &&) = delete;
   /// initialize the ORB et. al.
   int init (int& argc, ACE_TCHAR *argv []);
-
 
   /// Activate the tasks, jobs, poas.
   void run (int argc, ACE_TCHAR *argv[]);
@@ -82,14 +82,14 @@ protected:
   /// Check if we should process exit
   void check_ifexit ();
 
-  /// Create a file whose name is specified in the -Started_Flag <file_name> argument at startup.
+  /// Create a file whose name is specified in the @c -Started_Flag option argument at startup.
   /// This file flags that the Activity has finished its bootstrapping step.
   void create_started_flag_file (int argc, ACE_TCHAR *argv[]);
 
   /// = Data members
 
   /// The Builder object.
-  Builder* builder_;
+  Builder *builder_ {};
 
   /// ACE_Barrier to synch. tasks.
   ACE_Barrier* barrier_;
@@ -113,15 +113,15 @@ protected:
   CosNaming::NamingContextExt_ptr naming_;
 
   /// The Priority Mapping helper.
-  RTCORBA::PriorityMapping *priority_mapping_;
+  RTCORBA::PriorityMapping *priority_mapping_ {};
 
   /// Count the number of periodic tasks active.
-  int active_task_count_;
+  int active_task_count_ {};
 
   /// Count the number of Jobs active
-  int active_job_count_;
+  int active_job_count_ {};
 };
 
-typedef ACE_Singleton<Activity, ACE_Null_Mutex> ACTIVITY;
+using ACTIVITY = ACE_Singleton<Activity, ACE_Null_Mutex>;
 
 #endif /* ACTIVITY_H */

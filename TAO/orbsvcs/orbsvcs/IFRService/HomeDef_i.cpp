@@ -23,9 +23,7 @@ TAO_HomeDef_i::TAO_HomeDef_i (TAO_Repository_i *repo)
 {
 }
 
-TAO_HomeDef_i::~TAO_HomeDef_i ()
-{
-}
+TAO_HomeDef_i::~TAO_HomeDef_i () = default;
 
 CORBA::DefinitionKind
 TAO_HomeDef_i::def_kind ()
@@ -67,7 +65,7 @@ TAO_HomeDef_i::destroy_i ()
 CORBA::Contained::Description *
 TAO_HomeDef_i::describe ()
 {
-  TAO_IFR_READ_GUARD_RETURN (0);
+  TAO_IFR_READ_GUARD_RETURN (nullptr);
 
   this->update_key ();
 
@@ -97,7 +95,7 @@ TAO_HomeDef_i::describe_i ()
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            holder,
                                            tmp_key,
-                                           0);
+                                           false);
       this->repo_->config ()->get_string_value (tmp_key,
                                                 "id",
                                                 holder);
@@ -119,7 +117,7 @@ TAO_HomeDef_i::describe_i ()
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            holder,
                                            tmp_key,
-                                           0);
+                                           false);
       TAO_ValueDef_i impl (this->repo_);
       impl.section_key (tmp_key);
       impl.fill_value_description (home_desc.primary_key);
@@ -139,7 +137,7 @@ TAO_HomeDef_i::describe_i ()
 
   home_desc.type = this->type_i ();
 
-  CORBA::Contained::Description *retval = 0;
+  CORBA::Contained::Description *retval {};
   ACE_NEW_RETURN (retval,
                   CORBA::Contained::Description,
                   0);
@@ -208,9 +206,7 @@ TAO_HomeDef_i::base_home_i ()
 }
 
 void
-TAO_HomeDef_i::base_home (
-    CORBA::ComponentIR::HomeDef_ptr base_home
-  )
+TAO_HomeDef_i::base_home (CORBA::ComponentIR::HomeDef_ptr base_home)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -220,9 +216,7 @@ TAO_HomeDef_i::base_home (
 }
 
 void
-TAO_HomeDef_i::base_home_i (
-    CORBA::ComponentIR::HomeDef_ptr base_home
-  )
+TAO_HomeDef_i::base_home_i (CORBA::ComponentIR::HomeDef_ptr base_home)
 {
   char *path = TAO_IFR_Service_Utils::reference_to_path (base_home);
   this->repo_->config ()->set_string_value (this->section_key_,
@@ -231,10 +225,9 @@ TAO_HomeDef_i::base_home_i (
 }
 
 CORBA::InterfaceDefSeq *
-TAO_HomeDef_i::supported_interfaces (
-  )
+TAO_HomeDef_i::supported_interfaces ()
 {
-  TAO_IFR_READ_GUARD_RETURN (0);
+  TAO_IFR_READ_GUARD_RETURN (nullptr);
 
   this->update_key ();
 
@@ -242,10 +235,9 @@ TAO_HomeDef_i::supported_interfaces (
 }
 
 CORBA::InterfaceDefSeq *
-TAO_HomeDef_i::supported_interfaces_i (
-  )
+TAO_HomeDef_i::supported_interfaces_i ()
 {
-  CORBA::InterfaceDefSeq *retval = 0;
+  CORBA::InterfaceDefSeq *retval {};
   ACE_NEW_RETURN (retval,
                   CORBA::InterfaceDefSeq,
                   0);
@@ -268,13 +260,12 @@ TAO_HomeDef_i::supported_interfaces_i (
                                              "count",
                                              count);
   retval->length (count);
-  char *stringified = 0;
   ACE_TString holder;
   CORBA::Object_var obj;
 
-  for (CORBA::ULong i = 0; i < count; ++i)
+  for (CORBA::ULong i {}; i < count; ++i)
     {
-      stringified = TAO_IFR_Service_Utils::int_to_string (i);
+      char * const stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->repo_->config ()->get_string_value (supported_key,
                                                 stringified,
                                                 holder);
@@ -288,9 +279,7 @@ TAO_HomeDef_i::supported_interfaces_i (
 }
 
 void
-TAO_HomeDef_i::supported_interfaces (
-    const CORBA::InterfaceDefSeq &supported_interfaces
-  )
+TAO_HomeDef_i::supported_interfaces (CORBA::InterfaceDefSeq const &supported_interfaces)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -300,9 +289,7 @@ TAO_HomeDef_i::supported_interfaces (
 }
 
 void
-TAO_HomeDef_i::supported_interfaces_i (
-    const CORBA::InterfaceDefSeq &supported_interfaces
-  )
+TAO_HomeDef_i::supported_interfaces_i (CORBA::InterfaceDefSeq const &supported_interfaces)
 {
   this->repo_->config ()->remove_section (this->section_key_,
                                           "supported",
@@ -319,13 +306,11 @@ TAO_HomeDef_i::supported_interfaces_i (
                                         "supported",
                                         1,
                                         supported_key);
-  char *stringified = 0;
-  char *path = 0;
-
-  for (CORBA::ULong i = 0; i < length; ++i)
+  char *stringified {};
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
-      path =
+      char * const path =
         TAO_IFR_Service_Utils::reference_to_path (
             supported_interfaces[i]
           );
@@ -360,9 +345,7 @@ TAO_HomeDef_i::managed_component_i ()
 }
 
 void
-TAO_HomeDef_i::managed_component (
-    CORBA::ComponentIR::ComponentDef_ptr managed_component
-  )
+TAO_HomeDef_i::managed_component (CORBA::ComponentIR::ComponentDef_ptr managed_component)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -372,9 +355,7 @@ TAO_HomeDef_i::managed_component (
 }
 
 void
-TAO_HomeDef_i::managed_component_i (
-    CORBA::ComponentIR::ComponentDef_ptr managed_component
-  )
+TAO_HomeDef_i::managed_component_i (CORBA::ComponentIR::ComponentDef_ptr managed_component)
 {
   char *path = TAO_IFR_Service_Utils::reference_to_path (managed_component);
   this->repo_->config ()->set_string_value (this->section_key_,
@@ -414,9 +395,7 @@ TAO_HomeDef_i::primary_key_i ()
 }
 
 void
-TAO_HomeDef_i::primary_key (
-    CORBA::ValueDef_ptr primary_key
-  )
+TAO_HomeDef_i::primary_key (CORBA::ValueDef_ptr primary_key)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -426,9 +405,7 @@ TAO_HomeDef_i::primary_key (
 }
 
 void
-TAO_HomeDef_i::primary_key_i (
-    CORBA::ValueDef_ptr primary_key
-  )
+TAO_HomeDef_i::primary_key_i (CORBA::ValueDef_ptr primary_key)
 {
   if (CORBA::is_nil (primary_key))
     {
@@ -444,11 +421,11 @@ TAO_HomeDef_i::primary_key_i (
 }
 
 CORBA::ComponentIR::FactoryDef_ptr
-TAO_HomeDef_i::create_factory (const char *id,
-                               const char *name,
-                               const char *version,
-                               const CORBA::ParDescriptionSeq &params,
-                               const CORBA::ExceptionDefSeq &exceptions)
+TAO_HomeDef_i::create_factory (char const *id,
+                               char const *name,
+                               char const *version,
+                               CORBA::ParDescriptionSeq const &params,
+                               CORBA::ExceptionDefSeq const &exceptions)
 {
   TAO_IFR_WRITE_GUARD_RETURN (CORBA::ComponentIR::FactoryDef::_nil ());
 
@@ -463,12 +440,11 @@ TAO_HomeDef_i::create_factory (const char *id,
 
 CORBA::ComponentIR::FactoryDef_ptr
 TAO_HomeDef_i::create_factory_i (
-    const char *id,
-    const char *name,
-    const char *version,
-    const CORBA::ParDescriptionSeq &params,
-    const CORBA::ExceptionDefSeq &exceptions
-  )
+    char const *id,
+    char const *name,
+    char const *version,
+    CORBA::ParDescriptionSeq const &params,
+    CORBA::ExceptionDefSeq const &exceptions)
 {
   CORBA::Object_var obj = this->create_common (CORBA::dk_Factory,
                                                id,
@@ -482,11 +458,11 @@ TAO_HomeDef_i::create_factory_i (
 }
 
 CORBA::ComponentIR::FinderDef_ptr
-TAO_HomeDef_i::create_finder (const char *id,
-                              const char *name,
-                              const char *version,
-                              const CORBA::ParDescriptionSeq &params,
-                              const CORBA::ExceptionDefSeq &exceptions)
+TAO_HomeDef_i::create_finder (char const *id,
+                              char const *name,
+                              char const *version,
+                              CORBA::ParDescriptionSeq const &params,
+                              CORBA::ExceptionDefSeq const &exceptions)
 {
   TAO_IFR_WRITE_GUARD_RETURN (CORBA::ComponentIR::FinderDef::_nil ());
 
@@ -501,12 +477,11 @@ TAO_HomeDef_i::create_finder (const char *id,
 
 CORBA::ComponentIR::FinderDef_ptr
 TAO_HomeDef_i::create_finder_i (
-    const char *id,
-    const char *name,
-    const char *version,
-    const CORBA::ParDescriptionSeq &params,
-    const CORBA::ExceptionDefSeq &exceptions
-  )
+    char const *id,
+    char const *name,
+    char const *version,
+    CORBA::ParDescriptionSeq const &params,
+    CORBA::ExceptionDefSeq const &exceptions)
 {
   CORBA::Object_var obj = this->create_common (CORBA::dk_Finder,
                                                id,
@@ -521,12 +496,12 @@ TAO_HomeDef_i::create_finder_i (
 
 CORBA::Object_ptr
 TAO_HomeDef_i::create_common (CORBA::DefinitionKind created_kind,
-                              const char *id,
-                              const char *name,
-                              const char *version,
-                              const char *sub_section,
-                              const CORBA::ParDescriptionSeq &params,
-                              const CORBA::ExceptionDefSeq &exceptions)
+                              char const *id,
+                              char const *name,
+                              char const *version,
+                              char const *sub_section,
+                              CORBA::ParDescriptionSeq const &params,
+                              CORBA::ExceptionDefSeq const &exceptions)
 {
   TAO_Container_i::tmp_name_holder_ = name;
   ACE_Configuration_Section_Key new_key;
@@ -574,8 +549,7 @@ TAO_HomeDef_i::create_common (CORBA::DefinitionKind created_kind,
       this->repo_->config ()->set_integer_value (params_key,
                                                  "count",
                                                  length);
-      char *type_path = 0;
-      char *stringified = 0;
+      char *stringified {};
       ACE_Configuration_Section_Key param_key;
 
       for (i = 0; i < length; ++i)
@@ -583,13 +557,13 @@ TAO_HomeDef_i::create_common (CORBA::DefinitionKind created_kind,
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (params_key,
                                                 stringified,
-                                                1,
+                                                true,
                                                 param_key);
 
           this->repo_->config ()->set_string_value (param_key,
                                                     "name",
                                                     params[i].name.in ());
-          type_path =
+          char * const type_path =
             TAO_IFR_Service_Utils::reference_to_path (
                 params[i].type_def.in ()
               );
@@ -624,7 +598,7 @@ TAO_HomeDef_i::create_common (CORBA::DefinitionKind created_kind,
       this->repo_->config ()->set_integer_value (excepts_key,
                                                  "count",
                                                  length);
-      char *type_path = 0;
+      char *type_path {};
 
       for (i = 0; i < length; ++i)
         {
@@ -648,7 +622,7 @@ TAO_HomeDef_i::create_common (CORBA::DefinitionKind created_kind,
 void
 TAO_HomeDef_i::fill_op_desc_seq (ACE_Configuration_Section_Key &key,
                                  CORBA::OpDescriptionSeq &ods,
-                                 const char *sub_section)
+                                 char const *sub_section)
 {
   ods.length (0);
   ACE_Configuration_Section_Key sub_key;
@@ -668,9 +642,9 @@ TAO_HomeDef_i::fill_op_desc_seq (ACE_Configuration_Section_Key &key,
                                              "count",
                                              count);
   ods.length (count);
-  char *stringified = 0;
+  char *stringified {};
 
-  for (CORBA::ULong i = 0; i < count; ++i)
+  for (CORBA::ULong i {}; i < count; ++i)
     {
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->fill_op_desc (sub_key,
@@ -682,7 +656,7 @@ TAO_HomeDef_i::fill_op_desc_seq (ACE_Configuration_Section_Key &key,
 void
 TAO_HomeDef_i::fill_op_desc (ACE_Configuration_Section_Key &key,
                              CORBA::OperationDescription &od,
-                             const char *sub_section)
+                             char const *sub_section)
 {
   ACE_Configuration_Section_Key op_key;
   this->repo_->config ()->open_section (key,
@@ -728,7 +702,7 @@ TAO_HomeDef_i::fill_op_desc (ACE_Configuration_Section_Key &key,
 void
 TAO_HomeDef_i::fill_param_desc_seq (ACE_Configuration_Section_Key &key,
                                     CORBA::ParDescriptionSeq &pds,
-                                    const char *sub_section)
+                                    char const *sub_section)
 {
   pds.length (0);
   ACE_Configuration_Section_Key params_key;
@@ -748,9 +722,9 @@ TAO_HomeDef_i::fill_param_desc_seq (ACE_Configuration_Section_Key &key,
                                              "count",
                                              count);
   pds.length (count);
-  char *stringified = 0;
+  char *stringified {};
 
-  for (CORBA::ULong i = 0; i < count; ++i)
+  for (CORBA::ULong i {}; i < count; ++i)
     {
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->fill_param_desc (params_key,
@@ -762,7 +736,7 @@ TAO_HomeDef_i::fill_param_desc_seq (ACE_Configuration_Section_Key &key,
 void
 TAO_HomeDef_i::fill_param_desc (ACE_Configuration_Section_Key &key,
                                 CORBA::ParameterDescription &pd,
-                                const char *sub_section)
+                                char const *sub_section)
 {
   ACE_Configuration_Section_Key param_key;
   this->repo_->config ()->open_section (key,
@@ -797,7 +771,7 @@ TAO_HomeDef_i::fill_param_desc (ACE_Configuration_Section_Key &key,
 void
 TAO_HomeDef_i::fill_exc_desc_seq (ACE_Configuration_Section_Key &key,
                                   CORBA::ExcDescriptionSeq &eds,
-                                  const char *sub_section)
+                                  char const *sub_section)
 {
   eds.length (0);
   ACE_Configuration_Section_Key excepts_key;
@@ -817,9 +791,9 @@ TAO_HomeDef_i::fill_exc_desc_seq (ACE_Configuration_Section_Key &key,
                                              "count",
                                              count);
   eds.length (count);
-  char *stringified = 0;
+  char *stringified {};
 
-  for (CORBA::ULong i = 0; i < count; ++i)
+  for (CORBA::ULong i {}; i < count; ++i)
     {
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->fill_exc_desc (excepts_key,
@@ -831,7 +805,7 @@ TAO_HomeDef_i::fill_exc_desc_seq (ACE_Configuration_Section_Key &key,
 void
 TAO_HomeDef_i::fill_exc_desc (ACE_Configuration_Section_Key &key,
                               CORBA::ExceptionDescription &ed,
-                              const char *sub_section)
+                              char const *sub_section)
 {
   ACE_TString path;
   this->repo_->config ()->get_string_value (key,
@@ -845,7 +819,7 @@ TAO_HomeDef_i::fill_exc_desc (ACE_Configuration_Section_Key &key,
   this->repo_->config ()->expand_path (this->repo_->root_key (),
                                        path,
                                        except_def_key,
-                                       0);
+                                       false);
   TAO_IFR_Desc_Utils<CORBA::ExceptionDescription,
                      TAO_ExceptionDef_i>::fill_desc_begin (
                                               ed,
@@ -861,7 +835,7 @@ TAO_HomeDef_i::fill_exc_desc (ACE_Configuration_Section_Key &key,
 void
 TAO_HomeDef_i::fill_attr_desc_seq (ACE_Configuration_Section_Key &key,
                                    CORBA::ExtAttrDescriptionSeq &eads,
-                                   const char *sub_section)
+                                   char const *sub_section)
 {
   eads.length (0);
   ACE_Configuration_Section_Key attrs_key;
@@ -881,9 +855,9 @@ TAO_HomeDef_i::fill_attr_desc_seq (ACE_Configuration_Section_Key &key,
                                              "count",
                                              count);
   eads.length (count);
-  char *stringified = 0;
+  char *stringified {};
 
-  for (CORBA::ULong i = 0; i < count; ++i)
+  for (CORBA::ULong i {}; i < count; ++i)
     {
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->fill_attr_desc (attrs_key,
@@ -895,7 +869,7 @@ TAO_HomeDef_i::fill_attr_desc_seq (ACE_Configuration_Section_Key &key,
 void
 TAO_HomeDef_i::fill_attr_desc (ACE_Configuration_Section_Key &key,
                                CORBA::ExtAttributeDescription &ead,
-                               const char *sub_section)
+                               char const *sub_section)
 {
   ACE_Configuration_Section_Key attr_key;
   this->repo_->config ()->open_section (key,

@@ -2,6 +2,7 @@
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
+#include <memory>
 
 // Create a singleton instance of the Sender.
 
@@ -9,21 +10,20 @@
 // order related problems since the underlying singleton object
 // contains references to static TypeCodes.
 
-typedef ACE_Unmanaged_Singleton<Sender, ACE_Null_Mutex> SENDER;
-
+using SENDER = ACE_Unmanaged_Singleton<Sender, ACE_Null_Mutex>;
 
 int
-Sender_StreamEndPoint::get_callback (const char *,
+Sender_StreamEndPoint::get_callback (char const *,
                                      TAO_AV_Callback *&callback)
 {
   // Create and return the sender application callback to AVStreams
   // for further upcalls.
-  callback = &this->callback_;
+  callback = std::addressof (this->callback_);
   return 0;
 }
 
 int
-Sender_StreamEndPoint::set_protocol_object (const char *,
+Sender_StreamEndPoint::set_protocol_object (char const *,
                                             TAO_AV_Protocol_Object *object)
 {
   // Set the sender protocol object corresponding to the transport
@@ -66,8 +66,8 @@ Sender::parse_args (int argc,
   // Parse command line arguments
   ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:p:r:dl:a:s:b:"));
 
-  int c;
-  while ((c= opts ()) != -1)
+  int c {};
+  while ((c = opts ()) != -1)
     {
       switch (c)
         {
@@ -78,10 +78,10 @@ Sender::parse_args (int argc,
           this->protocol_ = opts.opt_arg ();
           break;
         case 'r':
-          this->frame_rate_ = (double)ACE_OS::atoi (opts.opt_arg ());
+          this->frame_rate_ = static_cast<double> (ACE_OS::atoi (opts.opt_arg ()));
           break;
         case 'd':
-          TAO_debug_level++;
+          ++TAO_debug_level;
           break;
         case 'b':
           mb_.size (ACE_OS::atoi (opts.opt_arg ()));
@@ -90,14 +90,16 @@ Sender::parse_args (int argc,
           {
             max_frame_count_ = (long) ACE_OS::atoi (opts.opt_arg ());
             if (max_frame_count_ > 1000000)
-              ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Max Frame Count should be < 10^6\n"),
-                                -1);
+              {
+                ACE_ERROR_RETURN ((LM_ERROR,
+                                   "Max Frame Count should be < 10^6\n"),
+                                  -1);
+              }
             break;
           }
         case 'l':
           {
-            TAO_Tokenizer addr_token (ACE_TEXT_ALWAYS_CHAR(opts.opt_arg ()), ',');
+            TAO_Tokenizer addr_token (ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ()), ',');
             this->address_ = CORBA::string_dup (addr_token [0]);
             num_local_sec_addrs_ = addr_token.num_tokens () - 1;
             if (num_local_sec_addrs_ != 0)
@@ -114,7 +116,7 @@ Sender::parse_args (int argc,
           break;
         case 'a':
           {
-            TAO_Tokenizer addr_token (ACE_TEXT_ALWAYS_CHAR(opts.opt_arg ()), ',');
+            TAO_Tokenizer addr_token (ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ()), ',');
             this->peer_address_ = CORBA::string_dup (addr_token [0]);
             num_peer_sec_addrs_ = addr_token.num_tokens () - 1;
             if (num_peer_sec_addrs_ != 0)
@@ -154,9 +156,11 @@ Sender::bind_to_receiver ()
     AVStreams::MMDevice::_narrow (receiver_mmdevice_obj.in ());
 
   if (CORBA::is_nil (this->receiver_mmdevice_.in ()))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Could not resolve Receiver_MMdevice in Naming service\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Could not resolve Receiver_MMdevice in Naming service\n"),
+                        -1);
+    }
 
   return 0;
 }
@@ -170,52 +174,61 @@ Sender::init (int argc,
     this->endpoint_strategy_.init (TAO_AV_CORE::instance ()->orb (),
                                    TAO_AV_CORE::instance ()->poa ());
   if (result != 0)
+  {
     return result;
+  }
 
   // Initialize the naming services
   result =
     this->naming_client_.init (TAO_AV_CORE::instance ()->orb ());
   if (result != 0)
+  {
     return result;
+  }
 
   // Parse the command line arguments
   result =
     this->parse_args (argc,
                       argv);
   if (result != 0)
+  {
     return result;
+  }
 
   // Open file to read.
   this->input_file_ =
     ACE_OS::fopen (this->filename_.c_str (),
                    "rb");
 
-  if (this->input_file_ == 0)
+  if (this->input_file_ == nullptr)
     ACE_ERROR_RETURN ((LM_DEBUG,
                        "Cannot open input file %s\n",
                        this->filename_.c_str () ),
                       -1);
   else
-    ACE_DEBUG ((LM_DEBUG,
-                "File opened successfully\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "File opened successfully\n"));
+    }
 
   // Resolve the object reference of the receiver from the Naming Service.
   result = this->bind_to_receiver ();
 
   if (result != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%P|%t) Error binding to the naming service\n"),
-                      -1);
-
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%P|%t) Error binding to the naming service\n"),
+                        -1);
+    }
 
   // Initialize the  QoS
   AVStreams::streamQoS_var the_qos (new AVStreams::streamQoS);
 
   // Set the address of the ftp client.
   ACE_INET_Addr addr;
-  char buf [BUFSIZ];
+  char buf [BUFSIZ] {};
 
-  if (address_ != 0)
+  if (address_ != nullptr)
     addr.set (address_);
   else
     {
@@ -234,7 +247,7 @@ Sender::init (int argc,
                                     &addr);
 
   ACE_INET_Addr peer_addr;
-  if (peer_address_ != 0)
+  if (peer_address_ != nullptr)
     peer_addr.set (peer_address_);
   else
     {
@@ -244,7 +257,7 @@ Sender::init (int argc,
                      buf);
     }
 
-  entry.set_peer_addr (&peer_addr);
+  entry.set_peer_addr (std::addressof (peer_addr));
 
   entry.set_local_sec_addr (local_sec_addrs_, num_local_sec_addrs_);
 
@@ -256,7 +269,7 @@ Sender::init (int argc,
 
   // Register the sender mmdevice object with the ORB
   ACE_NEW_RETURN (this->sender_mmdevice_,
-                  TAO_MMDevice (&this->endpoint_strategy_),
+                  TAO_MMDevice (std::addressof (this->endpoint_strategy_)),
                   -1);
 
   // Servant Reference Counting to manage lifetime
@@ -274,16 +287,18 @@ Sender::init (int argc,
     this->streamctrl_;
 
   // Bind/Connect the sender and receiver MMDevices.
-  CORBA::Boolean bind_result =
+  CORBA::Boolean const bind_result =
     this->streamctrl_->bind_devs (mmdevice.in (),
                                   this->receiver_mmdevice_.in (),
                                   the_qos.inout (),
                                   flow_spec);
 
-  if (bind_result == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "streamctrl::bind_devs failed\n"),
-                      -1);
+  if (!bind_result)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "streamctrl::bind_devs failed\n"),
+                        -1);
+    }
 
   return 0;
 }
@@ -299,11 +314,13 @@ Sender::pace_data ()
   inter_frame_time.set (1.0 / this->frame_rate_);
 
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "Frame Rate = %f / second\n"
-                "Inter Frame Time = %d (msec)\n",
-                this->frame_rate_,
-                inter_frame_time.msec ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Frame Rate = %f / second\n"
+                  "Inter Frame Time = %d (msec)\n",
+                  this->frame_rate_,
+                  inter_frame_time.msec ()));
+    }
 
   try
     {
@@ -322,15 +339,19 @@ Sender::pace_data ()
                                  this->input_file_);
 
           if (n < 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Sender::pace_data fread failed\n"),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Sender::pace_data fread failed\n"),
+                                -1);
+            }
 
           if (n == 0)
             {
               // At end of file break the loop and end the sender.
               if (TAO_debug_level > 0)
+              {
                 ACE_DEBUG ((LM_DEBUG,"End of file\n"));
+              }
 
               // ACE_OS::rewind (this->input_file_);
             }
@@ -347,13 +368,15 @@ Sender::pace_data ()
               elapsed_timer.stop ();
 
               // Get the time elapsed after sending the previous frame.
-              ACE_Time_Value elapsed_time;
+              ACE_Time_Value elapsed_time {};
               elapsed_timer.elapsed_time (elapsed_time);
 
               if (TAO_debug_level > 0)
-                ACE_DEBUG ((LM_DEBUG,
-                            "Elapsed Time = %d\n",
-                            elapsed_time.msec ()));
+                {
+                  ACE_DEBUG ((LM_DEBUG,
+                              "Elapsed Time = %d\n",
+                              elapsed_time.msec ()));
+                }
 
               // Check to see if the inter frame time has elapsed.
               if (elapsed_time < inter_frame_time)
@@ -364,9 +387,11 @@ Sender::pace_data ()
                   ACE_Time_Value wait_time (inter_frame_time - elapsed_time);
 
                   if (TAO_debug_level > 0)
-                    ACE_DEBUG ((LM_DEBUG,
-                                "Wait Time = %d\n",
-                                wait_time.msec ()));
+                    {
+                      ACE_DEBUG ((LM_DEBUG,
+                                  "Wait Time = %d\n",
+                                  wait_time.msec ()));
+                    }
 
                   // Run the orb for the wait time so the sender can
                   // continue other orb requests.
@@ -378,14 +403,15 @@ Sender::pace_data ()
           elapsed_timer.start ();
 
           // Send frame.
-          int result =
-            this->protocol_object_->send_frame (&this->mb_);
+          int const result = this->protocol_object_->send_frame (std::addressof (this->mb_));
 
           if (result < 0)
+          {
             ACE_ERROR_RETURN ((LM_ERROR,
                                "send failed:%p",
                                "Sender::pace_data send\n"),
                               -1);
+          }
 
           ACE_DEBUG ((LM_DEBUG,
                       "Sender::pace_data frame %d was sent successfully %d\n",
@@ -403,9 +429,9 @@ Sender::pace_data ()
       this->streamctrl_->destroy (stop_spec);
 
       // Shut the orb down.
-      TAO_AV_CORE::instance ()->orb ()->shutdown (0);
+      TAO_AV_CORE::instance ()->orb ()->shutdown (false);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Sender::pace_data Failed\n");
       return -1;
@@ -443,14 +469,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                           argv);
 
       if (result < 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Sender::init failed\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Sender::init failed\n"),
+                            -1);
+        }
 
       // Start sending data.
       result = SENDER::instance ()->pace_data ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Sender Failed\n");
       return -1;

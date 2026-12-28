@@ -1,4 +1,5 @@
 #include "client_interceptor.h"
+#include <cstring>
 #include "HelloC.h"
 #include "ace/Log_Msg.h"
 
@@ -8,8 +9,7 @@ extern CORBA::ORB_var orb;
 int isRecursive = 0;
 extern Demo::HelloWorld_var server1_shutdownObj;
 
-Echo_Client_Request_Interceptor::
-Echo_Client_Request_Interceptor ()
+Echo_Client_Request_Interceptor::Echo_Client_Request_Interceptor ()
   : myname_ ("Echo_Client_Interceptor")
 {
 }
@@ -36,8 +36,8 @@ void
 Echo_Client_Request_Interceptor::send_request (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::String_var operation = ri->operation ();
-  if (ACE_OS::strcmp (operation.in (), "shutdown") == 0) {
+  CORBA::String_var const operation = ri->operation ();
+  if (std::strcmp (operation.in (), "shutdown") == 0) {
     return;
   }
 
@@ -48,12 +48,12 @@ Echo_Client_Request_Interceptor::send_request (
     if (isRecursive == 3) {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)Echo_Client_Request_Interceptor::send_request(%d) ")
                             ACE_TEXT ("shutdown server 1 now. \n"), isRecursive));
-      server1_shutdownObj->shutdown();
+      server1_shutdownObj->shutdown ();
     }
 
     CORBA::Object_var helloObj = orb->string_to_object(server2_ior);
 
-    Demo::HelloWorld_var hello = Demo::HelloWorld::_narrow(helloObj.in ());
+    Demo::HelloWorld_var const hello = Demo::HelloWorld::_narrow(helloObj.in ());
 
     if (CORBA::is_nil(hello.in ())) {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t)Echo_Client_Request_Interceptor::send_request(%d) ")
@@ -62,7 +62,7 @@ Echo_Client_Request_Interceptor::send_request (
     else {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)Echo_Client_Request_Interceptor::send_request(%d) ")
                             ACE_TEXT ("call server2 HelloWorld::sayHello() \n"), isRecursive));
-      const char* pMsg = " server2 say Hello";
+      char const* pMsg = " server2 say Hello";
       hello->sayHello(pMsg);
     }
   }

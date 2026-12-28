@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     SSLIOP_Endpoint.h
- *
- *  SSLIOP implementation of PP Framework Endpoint interface.
- *
+ *  @file SSLIOP_Endpoint.h
+ *  @brief SSLIOP implementation of PP Framework Endpoint interface.
  *  @author Marina Spivak <marina@cs.wustl.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef TAO_SSLIOP_ENDPOINT_H
 #define TAO_SSLIOP_ENDPOINT_H
@@ -35,7 +29,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace TAO
 {
   /// Tag for storing multiple ssl endpoints within a single profile.
-  const ACE_UINT32 TAG_SSL_ENDPOINTS = 0x54414f01U;
+  inline constexpr ACE_UINT32 TAG_SSL_ENDPOINTS = 0x54414f01U;
 }
 
 // namespace TAO
@@ -43,7 +37,7 @@ namespace TAO
 //   namespace SSLIOP
 //   {
     /**
-     * @class Endpoint
+     * @class TAO_SSLIOP_Endpoint
      *
      * @brief SSLIOP-specific implementation of PP Framework Endpoint
      *        interface.
@@ -53,26 +47,24 @@ namespace TAO
     public:
       friend class TAO_SSLIOP_Profile;
 
-      /// Constructor
-      TAO_SSLIOP_Endpoint (const ::SSLIOP::SSL *ssl_component,
+      TAO_SSLIOP_Endpoint (::SSLIOP::SSL const *ssl_component,
                 TAO_IIOP_Endpoint *iiop_endp);
 
-      /// Destructor.
-      virtual ~TAO_SSLIOP_Endpoint ();
+      ~TAO_SSLIOP_Endpoint () override;
 
       /// Need to have an assignment operator since the SSLIOP_Profile class
       /// may have to reorder its list of endpoints based on filtering by
       /// the EndpointPolicy.
-      TAO_SSLIOP_Endpoint & operator= (const TAO_SSLIOP_Endpoint& other);
+      TAO_SSLIOP_Endpoint & operator= (TAO_SSLIOP_Endpoint const& other);
 
       /**
        * @name TAO_Endpoint Methods
        *
        * See Endpoint.h for their documentation.
        */
-      //@{
-      virtual TAO_Endpoint *next ();
-      virtual int addr_to_string (char *buffer, size_t length);
+      /// @{
+      TAO_Endpoint *next () override;
+      int addr_to_string (char *buffer, size_t length) override;
 
       /// Return true if this endpoint is equivalent to @a
       /// other_endpoint The relationship is defined as equivalency of
@@ -80,11 +72,11 @@ namespace TAO
       /// Two endpoints may be equivalent even if their iiop counterparts are
       /// not. In fact, there are cases (as with the LPL processing)
       /// when those counterparts are not known at all.
-      CORBA::Boolean is_equivalent (const TAO_Endpoint *other_endpoint);
+      CORBA::Boolean is_equivalent (TAO_Endpoint const *other_endpoint) override;
 
       /// Return a copy of the corresponding endpoints by allocating
       /// memory.
-      virtual TAO_Endpoint *duplicate ();
+      TAO_Endpoint *duplicate () override;
 
       /// Return a hash value for this object.  Note that only the IP
       /// address and port are used to generate the hash value. This may
@@ -96,15 +88,15 @@ namespace TAO
       /// be used as keys in the cache manager and match other fully
       /// qualified endpoint. (which were  used earlier to cache a
       /// particular transport)
-      virtual CORBA::ULong hash ();
-      //@}
+      CORBA::ULong hash () override;
+      /// @}
 
       /**
        * @name SSLIOP_Endpoint-specific Methods
        */
-      //@{
+      /// @{
       /// Return SSL component corresponding to this endpoint.
-      const ::SSLIOP::SSL &ssl_component () const;
+      ::SSLIOP::SSL const &ssl_component () const;
 
       /// Accessor to our IIOP counterpart.
       TAO_IIOP_Endpoint *iiop_endpoint () const;
@@ -119,14 +111,14 @@ namespace TAO
       void iiop_endpoint (TAO_IIOP_Endpoint *endpoint, bool destroy);
 
       /// Return the SSLIOP-specific ACE_INET_Addr.
-      const ACE_INET_Addr &object_addr () const;
+      ACE_INET_Addr const &object_addr () const;
 
       /// Set the Quality-of-Protection, establishment of trust, and
       /// credentials for this endpoint. This is all done in one function
       /// so that the guard may be used uniformly.
       void set_sec_attrs (::Security::QOP qop,
-                          const ::Security::EstablishTrust &trust,
-                          const TAO::SSLIOP::OwnCredentials_ptr creds);
+                          ::Security::EstablishTrust const &trust,
+                          TAO::SSLIOP::OwnCredentials_ptr const creds);
 
       /// Get the Quality-of-Protection settings for this endpoint.
       ::Security::QOP qop () const;
@@ -143,7 +135,7 @@ namespace TAO
        *       transport cache.
        */
       TAO::SSLIOP::OwnCredentials * credentials () const;
-      //@}
+      /// @}
 
       /// Credentials are not supplied by the constructor, and it is
       /// valid to have a nil credential, for instance if the
@@ -165,7 +157,7 @@ namespace TAO
 
       /// IIOP Endpoints can be strung into a list.  Return the next
       /// endpoint in the list, if any.
-      TAO_SSLIOP_Endpoint *next_;
+      TAO_SSLIOP_Endpoint *next_ {};
 
       /// IIOP counterpart.
       /**
@@ -177,7 +169,7 @@ namespace TAO
 
       /// Flag that determines whether or not the iiop_endpoint_ member is
       /// deallocated with delete().
-      bool destroy_iiop_endpoint_;
+      bool destroy_iiop_endpoint_ {};
 
       /// Quailty-of-Protection settings for this endpoint object.
       ::Security::QOP qop_;
@@ -215,11 +207,8 @@ namespace TAO
     class TAO_SSLIOP_Export TAO_SSLIOP_Synthetic_Endpoint : public TAO_SSLIOP_Endpoint
     {
     public:
-      /// Constructor
       TAO_SSLIOP_Synthetic_Endpoint (TAO_IIOP_Endpoint *iiop_endp);
-
-      /// Destructor.
-      virtual ~TAO_SSLIOP_Synthetic_Endpoint ();
+      ~TAO_SSLIOP_Synthetic_Endpoint () override;
 
       /**
        * Return true if this endpoint is equivalent to @p other_endpoint.
@@ -227,14 +216,14 @@ namespace TAO
        * equivalent, and, if both have non-zero ssl ports, their ssl
        * ports are the same.
        */
-      CORBA::Boolean is_equivalent (const TAO_Endpoint *other_endpoint);
+      CORBA::Boolean is_equivalent (TAO_Endpoint const *other_endpoint) override;
 
       /// Return a copy of the corresponding endpoints by allocating
       /// memory.
-      virtual TAO_Endpoint *duplicate ();
+      TAO_Endpoint *duplicate () override;
 
     private:
-      TAO_SSLIOP_Synthetic_Endpoint (const ::SSLIOP::SSL *ssl);
+      TAO_SSLIOP_Synthetic_Endpoint (::SSLIOP::SSL const *ssl);
     };
 //   }  // End SSLIOP namespace.
 // }  // End TAO namespace.

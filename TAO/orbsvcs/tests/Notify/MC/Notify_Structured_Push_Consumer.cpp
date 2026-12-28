@@ -1,19 +1,13 @@
-// ******************************************************************
-// Include Section
-// ******************************************************************
-
 #include "ace/OS_NS_unistd.h"
 #include "Notify_Structured_Push_Consumer.h"
 #include "Notify_Test_Client.h"
 #include "orbsvcs/Notify/Notify_Extensions.h"
 #include "common.h"
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 
 Notify_Structured_Push_Consumer::Notify_Structured_Push_Consumer (
-                                            const char* name,
+                                            char const* name,
                                             unsigned int expected,
                                             Notify_Test_Client& client)
  : name_ (name),
@@ -34,8 +28,7 @@ Notify_Structured_Push_Consumer::set_delay_parameters (unsigned int delay_count,
 }
 
 void
-Notify_Structured_Push_Consumer::_connect (
-                CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
+Notify_Structured_Push_Consumer::_connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
 {
 #ifdef TEST_QOS_MAX_EVENTS_PER_CONSUMER
   CosNotification::QoSProperties properties (8);
@@ -81,15 +74,13 @@ Notify_Structured_Push_Consumer::_connect (
   this->_remove_ref ();
 }
 
-
 void
-Notify_Structured_Push_Consumer::push_structured_event (
-  const CosNotification::StructuredEvent&)
+Notify_Structured_Push_Consumer::push_structured_event (CosNotification::StructuredEvent const &)
 {
   ACE_DEBUG ((LM_DEBUG, "-"));
-  static const ACE_Time_Value sl (0, 2000);
+  static ACE_Time_Value const sl (0, 2000);
 
-  this->count_++;
+  ++this->count_;
 
   if (this->delay_count_ != 0 && this->count_ % this->delay_count_ == 0)
     {
@@ -97,11 +88,11 @@ Notify_Structured_Push_Consumer::push_structured_event (
     }
 
   if (this->count_ > this->expected_)
-  {
-    ACE_ERROR ((LM_ERROR,
-      ACE_TEXT ("Structured Consumer (%P|%t): ERROR: too ")
-      ACE_TEXT ("many events received.\n")));
-  }
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("Structured Consumer (%P|%t): ERROR: too ")
+                  ACE_TEXT ("many events received.\n")));
+    }
 
   if (this->count_ >= this->expected_)
   {

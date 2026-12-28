@@ -1,34 +1,28 @@
-//=============================================================================
 /**
- *  @file    ClientTask.cpp
- *
+ *  @file ClientTask.cpp
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
 
 #include "ClientTask.h"
+#include <cstring>
 #include "ace/SString.h"
 #include "ace/OS_NS_unistd.h"
 
-ClientTask::ClientTask(CORBA::ORB_ptr orb,
+ClientTask::ClientTask (CORBA::ORB_ptr orb,
                        Foo_ptr foo,
                        Callback_ptr callback,
-                       bool         collocated)
-: orb_ (CORBA::ORB::_duplicate (orb)),
-  foo_(Foo::_duplicate(foo)),
-  callback_(Callback::_duplicate(callback)),
-  collocated_ (collocated)
-{
-}
-
-ClientTask::~ClientTask()
+                       bool collocated)
+  : orb_ (CORBA::ORB::_duplicate (orb)),
+    foo_ (Foo::_duplicate (foo)),
+    callback_ (Callback::_duplicate (callback)),
+    collocated_ (collocated)
 {
 }
 
 int
-ClientTask::open(void*)
+ClientTask::open (void *)
 {
-  if (this->activate(THR_NEW_LWP | THR_JOINABLE, 1) != 0)
+  if (this->activate (THR_NEW_LWP | THR_JOINABLE, 1) != 0)
     {
       // Assumes that when activate returns non-zero return code that
       // no threads were activated.
@@ -40,7 +34,6 @@ ClientTask::open(void*)
 
   return 0;
 }
-
 
 int
 ClientTask::svc()
@@ -59,20 +52,20 @@ ClientTask::svc()
         return -1;
       }
 
-    for (CORBA::Long i = 1; i <= 100; i++)
+    for (CORBA::Long i = 1; i <= 100; ++i)
     {
       // Simple Two-way calls.
       this->foo_->op1();
 
       this->foo_->op2(i);
 
-      CORBA::Long value = this->foo_->op3();
+      CORBA::Long const value = this->foo_->op3();
 
       ACE_DEBUG((LM_DEBUG,
                  "(%P|%t) ===> Value retrieved from op3() == %d\n",
                  value));
 
-      for (CORBA::ULong j = 1; j <= 5; j++)
+      for (CORBA::ULong j = 1; j <= 5; ++j)
         {
           this->foo_->op4(495 + (i * 5) + j);
         }
@@ -83,7 +76,7 @@ ClientTask::svc()
         this->foo_->op5();
         ACE_DEBUG((LM_DEBUG, "(%P|%t) ===> No exception raised from op5().  :-(\n"));
       }
-      catch (const FooException& )
+      catch (FooException const &)
       {
         ACE_DEBUG((LM_DEBUG,
                    "(%P|%t) ===> Caught FooException - as expected.\n"));
@@ -91,7 +84,7 @@ ClientTask::svc()
 
       // Two-Way calls with inout parameters.
       CORBA::String_var message = CORBA::string_dup( "Hello! " );
-      CORBA::Boolean result
+      CORBA::Boolean const result
         = this->foo_->op6( "TAO User", message.inout());
 
       if (result)
@@ -118,7 +111,7 @@ ClientTask::svc()
       CORBA::String_var bd_string = CORBA::string_dup( "BOUNDED STRING" );
       this->foo_->test_bounded_string_arg (bd_string.in ());
 
-      Fixed_Array fixed_array;
+      Fixed_Array fixed_array {};
 
       for (CORBA::ULong m = 0; m < 20; m ++)
         {
@@ -127,7 +120,7 @@ ClientTask::svc()
 
       this->foo_->test_fixed_array_arg (fixed_array);
 
-      Var_Array var_array;
+      Var_Array var_array {};
       var_array[0] = CORBA::string_dup( "STRING 1" );
       var_array[1] = CORBA::string_dup( "STRING 2" );
       var_array[2] = CORBA::string_dup( "STRING 3" );
@@ -143,12 +136,12 @@ ClientTask::svc()
       char* buffer2 = CORBA::string_dup ("UNBOUNDED VAR SIZE CHAR");
       Unbounded_Var_Size_var ub_var_size_string = new Unbounded_Var_Size(100);
       ub_var_size_string->replace (ub_var_size_string->maximum (),
-                                   ACE_OS::strlen (buffer2) + 1,
+                                   std::strlen (buffer2) + 1,
                                    buffer2,
                                    true);
       this->foo_->test_unbounded_var_size_arg (ub_var_size_string.in ());
 
-      TimeOfDay t;
+      TimeOfDay t {};
       t.hour = 12;
       t.minute = 30;
       t.second = 10;
@@ -156,7 +149,7 @@ ClientTask::svc()
 
       this->foo_->test_fixed_size_arg_two_way (t);
 
-      CORBA::Boolean special_value = 1;
+      CORBA::Boolean const special_value = true;
       this->foo_->test_special_basic_arg (special_value);
 
       this->foo_->test_objref_arg (this->callback_.in ());
@@ -170,7 +163,7 @@ ClientTask::svc()
     ACE_DEBUG((LM_DEBUG,
                "(%P|%t) ClientTask::svc - Back from foo->done()\n"));
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
   {
      ex._tao_print_exception ("Caught exception in ClientTask::svc:");
   }
@@ -192,7 +185,6 @@ ClientTask::svc()
   return 0;
 }
 
-
 int
 ClientTask::close(u_long)
 {
@@ -200,7 +192,6 @@ ClientTask::close(u_long)
              "(%P|%t) ClientTask::close() - enter/exit\n"));
   return 0;
 }
-
 
 bool
 ClientTask::validate_connection ()
@@ -217,7 +208,7 @@ ClientTask::validate_connection ()
 #endif /* TAO_HAS_MESSAGING == 1 */
           return true;
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const &)
         {
         }
     }

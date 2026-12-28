@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Client_i.h
- *
- *  A helper class for the client
+ *  @file Client_i.h
+ *  @brief A helper class for the client
  */
-//=============================================================================
-
 
 #ifndef BUG_2248_REGRESSION_CLIENT_I_H
 #define BUG_2248_REGRESSION_CLIENT_I_H
@@ -25,11 +19,16 @@ public:
   /// Our constructor
   Client_i (CORBA::ORB_ptr orb);
 
+  Client_i (Client_i const &) = delete;
+  Client_i (Client_i &&) = delete;
+  Client_i &operator= (Client_i const &) = delete;
+  Client_i &operator= (Client_i &&) = delete;
+
   /// Initialize the ORB etc.
   int init ();
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #include /**/ "ace/post.h"

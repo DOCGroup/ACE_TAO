@@ -1,15 +1,8 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    Options.h
- *
- *   Options is an Singleton for blobby
- *
+ *  @file Options.h
+ *   @brief Options is an Singleton for blobby
  *  @author Prashant Jain and Sumedh Mungee
  */
-//=============================================================================
-
 
 #ifndef ACE_BLOBBY_OPTIONS_H
 #define ACE_BLOBBY_OPTIONS_H
@@ -27,6 +20,10 @@
 class Options
 {
 public:
+  Options (Options const &) = delete;
+  Options (Options &&) = delete;
+  Options &operator= (Options const &) = delete;
+  Options &operator= (Options &&) = delete;
   /// Returns the singleton instance
   static Options *instance ();
 
@@ -43,10 +40,10 @@ public:
   ACE_TCHAR *filename_;
 
   /// number of bytes to read/write
-  int length_;
+  int length_ {};
 
   /// offset to read/write
-  int offset_;
+  int offset_ {};
 
   /// "r" means download (read), and "w" means upload (write).
   char operation_;

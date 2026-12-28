@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    RT_Servant_Dispatcher.h
- *
+ *  @file RT_Servant_Dispatcher.h
  *  @author Frank Hunleth (fhunleth@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_RT_SERVANT_DISPATCHER_H
 #define TAO_RT_SERVANT_DISPATCHER_H
@@ -39,6 +33,11 @@ class TAO_RTPortableServer_Export TAO_RT_Servant_Dispatcher
   : public TAO_Servant_Dispatcher
 {
 public:
+  TAO_RT_Servant_Dispatcher (TAO_RT_Servant_Dispatcher const &) = delete;
+  TAO_RT_Servant_Dispatcher &operator= (TAO_RT_Servant_Dispatcher const &) = delete;
+  TAO_RT_Servant_Dispatcher (TAO_RT_Servant_Dispatcher &&) = delete;
+  TAO_RT_Servant_Dispatcher &operator= (TAO_RT_Servant_Dispatcher &&) = delete;
+  TAO_RT_Servant_Dispatcher () = default;
   ~TAO_RT_Servant_Dispatcher () override = default;
 
   /// Pre_invoke remote request.
@@ -57,9 +56,9 @@ public:
                     TAO::Portable_Server::Servant_Upcall::Pre_Invoke_State &pre_invoke_state) override;
 
   /// Factory method for creating new POA's.
-  TAO_Root_POA *create_Root_POA (const ACE_CString &name,
+  TAO_Root_POA *create_Root_POA (ACE_CString const &name,
                                  PortableServer::POAManager_ptr poa_manager,
-                                 const TAO_POA_Policy_Set &policies,
+                                 TAO_POA_Policy_Set const &policies,
                                  ACE_Lock &lock,
                                  TAO_SYNCH_MUTEX &thread_lock,
                                  TAO_ORB_Core &orb_core,

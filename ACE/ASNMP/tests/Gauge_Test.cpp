@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Gauge_Test.cpp
+ *  @file Gauge_Test.cpp
  *
- *  Test all the member functions of the Guage class. An Object
+ *  @brief Test all the member functions of the Guage class. An Object
  *  representing an ASN.1 Counter SMI GUAGE SYNTAX.
  *
  *  @author Michael R. MacFaden <mrm@cisco.com>
  */
-//=============================================================================
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 Copyright 1997 Cisco Systems, Inc.
@@ -64,7 +61,6 @@ TestGuage ()
    unsigned short us = 10;
    short si = static_cast<short> (65535);
 
-   // constructors
    Gauge32 g1;
    ACE_ASSERT(g1 == def);
    Gauge32 g2(l);
@@ -80,23 +76,23 @@ TestGuage ()
    Gauge32 g7(ui);
    ACE_ASSERT(g7 == ui);
    Gauge32 *g8 = new Gauge32(g5);
-   ACE_ASSERT(g8 != 0);
+   ACE_ASSERT(g8 != nullptr);
    delete g8;
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) g1(\"\") [%u]\n",
-    (unsigned long)g1));
+    static_cast<unsigned long> (g1)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) g2(\"%u\") [%u]\n",
-    l, (unsigned long)g2));
+    l, static_cast<unsigned long> (g2)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) g3(\"%u\") [%u]\n",
-    nl, (unsigned long)g3));
+    nl, static_cast<unsigned long> (g3)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) g4(\"%u\") [%u]\n",
-    ul, (unsigned long)g4));
+    ul, static_cast<unsigned long> (g4)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) g5(\"%u\") [%u]\n",
-    i, (unsigned long)g5));
+    i, static_cast<unsigned long> (g5)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) g6(\"%u\") [%u]\n",
-    ni, (unsigned long)g6));
+    ni, static_cast<unsigned long> (g6)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) g7(\"%u\") [%u]\n",
-    ui, (unsigned long)g7));
+    ui, static_cast<unsigned long> (g7)));
 
   // assignent
   g1 = g2;  // obj

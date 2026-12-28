@@ -1,13 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Resource_Factory.h
- *
+ *  @file Resource_Factory.h
  *  @author Chris Cleeland
  *  @author Carlos O'Ryan
  */
-//=============================================================================
 
 #ifndef TAO_RESOURCE_FACTORY_H
 #define TAO_RESOURCE_FACTORY_H
@@ -47,15 +42,17 @@ class TAO_Codeset_Manager;
 class TAO_GIOP_Fragmentation_Strategy;
 class TAO_Transport;
 
-// ****************************************************************
-
 class TAO_Export TAO_Protocol_Item
 {
 public:
+  TAO_Protocol_Item () = delete;
+  TAO_Protocol_Item (TAO_Protocol_Item const &) = delete;
+  void operator= (TAO_Protocol_Item const&) = delete;
+  TAO_Protocol_Item (TAO_Protocol_Item &&) = delete;
+  void operator= (TAO_Protocol_Item&&) = delete;
   /// Creator method, the protocol name can only be set when the
   /// object is created.
   TAO_Protocol_Item (const ACE_CString &name);
-
   /// Destructor that deallocates the factory object if the
   /// Protocol_Item retains ownership.
   ~TAO_Protocol_Item ();
@@ -71,17 +68,11 @@ public:
   void factory (TAO_Protocol_Factory *factory, int owner = 0);
 
 private:
-  TAO_Protocol_Item (const TAO_Protocol_Item&) = delete;
-  void operator= (const TAO_Protocol_Item&) = delete;
-  TAO_Protocol_Item (TAO_Protocol_Item&&) = delete;
-  void operator= (TAO_Protocol_Item&&) = delete;
-
-private:
   /// Protocol factory name.
   ACE_CString name_;
 
   /// Pointer to factory object.
-  TAO_Protocol_Factory *factory_;
+  TAO_Protocol_Factory *factory_ {};
 
   /// Whether we own (and therefore have to delete) the factory object.
   int factory_owner_;
@@ -89,13 +80,9 @@ private:
 
 // typedefs for containers containing the list of loaded protocol
 // factories.
-typedef ACE_Unbounded_Set<TAO_Protocol_Item*>
-        TAO_ProtocolFactorySet;
+using TAO_ProtocolFactorySet = ACE_Unbounded_Set<TAO_Protocol_Item*>;
 
-typedef ACE_Unbounded_Set_Iterator<TAO_Protocol_Item*>
-        TAO_ProtocolFactorySetItor;
-
-// ****************************************************************
+using TAO_ProtocolFactorySetItor = ACE_Unbounded_Set_Iterator<TAO_Protocol_Item*>;
 
 /**
  * @class TAO_Resource_Factory
@@ -133,9 +120,7 @@ public:
     };
 
   TAO_Resource_Factory ();
-  virtual ~TAO_Resource_Factory ();
-
-  // = Resource Retrieval
+  ~TAO_Resource_Factory () override;
 
   /// @@ Backwards compatibility, return 1 if the ORB core should use
   ///    Locked_Data_Blocks
@@ -157,21 +142,21 @@ public:
   virtual void use_local_memory_pool (bool);
 
   /// @name Access the input CDR allocators.
-  //@{
+  /// @{
   virtual ACE_Allocator* input_cdr_dblock_allocator ();
   virtual ACE_Allocator* input_cdr_buffer_allocator ();
   virtual ACE_Allocator* input_cdr_msgblock_allocator ();
-  //@}
+  /// @}
 
-  // Return 1 when the input CDR allocator uses a lock else 0.
+  /// Return 1 when the input CDR allocator uses a lock else 0.
   virtual int input_cdr_allocator_type_locked ();
 
   /// @name Access the output CDR allocators.
-  //@{
+  /// @{
   virtual ACE_Allocator* output_cdr_dblock_allocator ();
   virtual ACE_Allocator* output_cdr_buffer_allocator ();
   virtual ACE_Allocator* output_cdr_msgblock_allocator ();
-  //@}
+  /// @}
 
   /// Access the AMH response handler allocator
   virtual ACE_Allocator* amh_response_handler_allocator ();

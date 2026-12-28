@@ -10,16 +10,16 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template<class PROXY>
-TAO_ESF_Proxy_List<PROXY>::TAO_ESF_Proxy_List ()
-{
-}
+TAO_ESF_Proxy_List<PROXY>::TAO_ESF_Proxy_List () = default;
 
 template<class PROXY> void
 TAO_ESF_Proxy_List<PROXY>::connected (PROXY *proxy)
 {
-  int r = this->impl_.insert (proxy);
+  int const r = this->impl_.insert (proxy);
   if (r == 0)
-    return;
+    {
+      return;
+    }
 
   if (r == 1)
     {
@@ -37,9 +37,11 @@ TAO_ESF_Proxy_List<PROXY>::connected (PROXY *proxy)
 template<class PROXY> void
 TAO_ESF_Proxy_List<PROXY>::reconnected (PROXY *proxy)
 {
-  int r = this->impl_.insert (proxy);
+  int const r = this->impl_.insert (proxy);
   if (r == 0)
-    return;
+    {
+      return;
+    }
 
   if (r == 1)
     {
@@ -61,7 +63,7 @@ TAO_ESF_Proxy_List<PROXY>::reconnected (PROXY *proxy)
 template<class PROXY> void
 TAO_ESF_Proxy_List<PROXY>::disconnected (PROXY *proxy)
 {
-  int r = this->impl_.remove (proxy);
+  int const r = this->impl_.remove (proxy);
   if (r != 0)
     {
       // @@ Cannot remove, throw some other
@@ -74,7 +76,7 @@ TAO_ESF_Proxy_List<PROXY>::disconnected (PROXY *proxy)
 template<class PROXY> void
 TAO_ESF_Proxy_List<PROXY>::shutdown ()
 {
-  Iterator end = this->impl_.end ();
+  Iterator const end = this->impl_.end ();
   for (Iterator i = this->impl_.begin (); i != end; ++i)
     {
       // Decrement reference count

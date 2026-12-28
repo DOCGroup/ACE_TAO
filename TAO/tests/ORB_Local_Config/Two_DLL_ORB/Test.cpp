@@ -7,7 +7,7 @@
 //the README.
 // #define TEST_WITH_SSLIOP
 
-const ACE_TCHAR*
+ACE_TCHAR const *
 config_file_name ()
 {
   // ASCII (UTF-8) encoded Service Configurator file.
@@ -22,12 +22,10 @@ config_file_name ()
   return svc_conf;
 }
 
-
-// @brief Loading a dynamic services in a local repository, which
-// initializes its own ORB
+/// Load dynamic services in a local repository, which initializes its own ORB.
 
 int
-testLoadingTwoOrbs (int , ACE_TCHAR *argv[])
+testLoadingTwoOrbs (int, ACE_TCHAR *argv[])
 {
   ACE_ARGV new_argv;
 
@@ -35,12 +33,12 @@ testLoadingTwoOrbs (int , ACE_TCHAR *argv[])
               ACE_TEXT ("Looking for conf file %s\n"),
               config_file_name ()));
 
-  // Process the Service Configurator directives in this test's
+  // Process this test's Service Configurator directives.
   if (new_argv.add (argv) == -1
       || new_argv.add (ACE_TEXT ("-f")) == -1
       || new_argv.add (config_file_name ()) == -1)
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT("ARGV initialization failed\n")));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("ARGV initialization failed\n")));
       return -1;
     }
 
@@ -48,9 +46,13 @@ testLoadingTwoOrbs (int , ACE_TCHAR *argv[])
                                              new_argv.argv ()) == -1)
     {
       if (errno == ENOENT)
+      {
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("No service config file found\n")));
+      }
       else
+      {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("Service Config open failed: %m\n")));
+      }
 
       return -1;
     }

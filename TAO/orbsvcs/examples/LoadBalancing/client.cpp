@@ -42,8 +42,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -51,7 +50,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb->string_to_object (ior);
@@ -76,18 +77,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
           CORBA::String_var full_name = stock->full_name ();
 
-          CORBA::Double price = stock->price ();
+          CORBA::Double const price = stock->price ();
 
           ACE_DEBUG ((LM_DEBUG, "The price of a stock in \"%s\" is $%f\n",
                       full_name.in (),
                       price));
         }
 
-      //stockfactory->shutdown ();
-
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in client.cpp:");
       return 1;

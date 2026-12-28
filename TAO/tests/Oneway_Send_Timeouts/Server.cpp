@@ -4,15 +4,15 @@
 #include "ace/ARGV.h"
 #include "ace/OS_NS_strings.h"
 
-void replace (ACE_TCHAR** a, ACE_TCHAR** b)
-  {
-    ACE_TCHAR* tmp = *a;
+void replace (ACE_TCHAR **a, ACE_TCHAR **b)
+{
+    ACE_TCHAR *tmp = *a;
 
     *a = *b;
     *b = tmp;
   }
 
-Server::Server (int , ACE_TCHAR* argv[])
+Server::Server (int, ACE_TCHAR *argv[])
   : init_ (false), shutdown_ (false)
 {
   try {
@@ -20,16 +20,16 @@ Server::Server (int , ACE_TCHAR* argv[])
     ACE_ARGV args_2 (argv);
 
     /*
-      for (int my_count = 0; my_count < args_1.argc(); my_count++) {
+      for (int my_count = 0; my_count < args_1.argc(); ++my_count) {
       ACE_DEBUG ((LM_DEBUG, "<%d, %s> ", my_count, (args_1.argv())[my_count]));
       }
       ACE_DEBUG ((LM_DEBUG, "\n"));
     */
 
-    ACE_TCHAR** my_argv = args_1.argv ();
+    ACE_TCHAR **my_argv = args_1.argv ();
     int my_argc = args_1.argc ();
     int count = 0;
-    for (count = my_argc-1; count > -1; count--) {
+    for (count = my_argc-1; count > -1; --count) {
       if (ACE_OS::strcasecmp (ACE_TEXT("-ORBEndpoint"), my_argv[count]) == 0) {
         break;
       }
@@ -41,7 +41,7 @@ Server::Server (int , ACE_TCHAR* argv[])
     replace (&(my_argv[count]), &(my_argv[my_argc-2]));
     replace (&(my_argv[count+1]), &(my_argv[my_argc-1]));
 
-    my_argc--; my_argc--;
+    --my_argc; --my_argc;
     orb_ = CORBA::ORB_init (my_argc, my_argv, "Server");
     if (CORBA::is_nil (orb_.in())) {
       ACE_ERROR ((LM_ERROR, "Server::Server> ORB initialization failed.\n"));
@@ -50,7 +50,7 @@ Server::Server (int , ACE_TCHAR* argv[])
 
     my_argv = args_2.argv();
     my_argc = args_2.argc();
-    for (count = 0; count < my_argc; count++) {
+    for (count = 0; count < my_argc; ++count) {
       if (ACE_OS::strcasecmp (ACE_TEXT("-ORBEndpoint"), my_argv[count]) == 0) {
         break;
       }
@@ -63,7 +63,7 @@ Server::Server (int , ACE_TCHAR* argv[])
     replace (&(my_argv[count+1]), &(my_argv[my_argc-1]));
 
     // initialize management ORB
-    my_argc--; my_argc--;
+    --my_argc; --my_argc;
     management_orb_ = CORBA::ORB_init (my_argc, my_argv, "Management");
     if (CORBA::is_nil (orb_.in())) {
       ACE_ERROR ((LM_ERROR, "Server::Server> Mgmt ORB initialization failed.\n"));
@@ -71,7 +71,9 @@ Server::Server (int , ACE_TCHAR* argv[])
     }
 
     if (!this->parse_args (my_argc, my_argv))
+    {
       return;
+    }
 
     CORBA::Object_var obj = orb_->resolve_initial_references ("RootPOA");
     PortableServer::POA_var root_poa =
@@ -125,7 +127,7 @@ Server::~Server ()
 }
 
 bool
-Server::parse_args (int , ACE_TCHAR* [])
+Server::parse_args (int, ACE_TCHAR *[])
 {
   /*
     ACE_Get_Opt get_opts (argc, argv, ACE_TEXT(""));

@@ -9,17 +9,6 @@
 #include "tao/PI/PI.h"
 #include "tao/CSD_ThreadPool/CSD_ThreadPool.h"
 
-
-ClientApp::ClientApp()
-{
-}
-
-
-ClientApp::~ClientApp()
-{
-}
-
-
 int
 ClientApp::run (int argc, ACE_TCHAR* argv[])
 {
@@ -30,7 +19,7 @@ ClientApp::run (int argc, ACE_TCHAR* argv[])
   // * Raises -1 if problems are encountered.
   // * Returns 1 if the usage statement was explicitly requested.
   // * Returns 0 otherwise.
-  int result = this->parse_args (argc, argv);
+  int const result = this->parse_args (argc, argv);
   if (result != 0)
     {
       return result;
@@ -154,7 +143,7 @@ ClientApp::run (int argc, ACE_TCHAR* argv[])
              "(%P|%t) ClientApp is destroying the Root POA.\n"));
 
   // Tear-down the root poa and orb.
-  root_poa->destroy(1, 1);
+  root_poa->destroy(true, true);
 
   ACE_DEBUG((LM_DEBUG,
              "(%P|%t) ClientApp is destroying the ORB.\n"));
@@ -167,9 +156,8 @@ ClientApp::run (int argc, ACE_TCHAR* argv[])
   return 0;
 }
 
-
 int
-ClientApp::parse_args(int argc, ACE_TCHAR* argv[])
+ClientApp::parse_args (int argc, ACE_TCHAR *argv[])
 {
   this->exe_name_ = argv[0];
 
@@ -182,7 +170,7 @@ ClientApp::parse_args(int argc, ACE_TCHAR* argv[])
       switch (c)
       {
         case 'i':
-          this->ior_ = get_opts.opt_arg();
+          this->ior_ = get_opts.opt_arg ();
           break;
 
         case '?':
@@ -196,7 +184,6 @@ ClientApp::parse_args(int argc, ACE_TCHAR* argv[])
 
   return 0;
 }
-
 
 void
 ClientApp::usage_statement()

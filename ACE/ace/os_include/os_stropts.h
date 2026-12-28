@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_stropts.h
- *
- *  STREAMS interface (STREAMS)
- *
+ *  @file os_stropts.h
+ *  @brief STREAMS interface (STREAMS)
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_STROPTS_H
 #define ACE_OS_INCLUDE_OS_STROPTS_H

@@ -1,7 +1,5 @@
 /**
 
-
-
 @page CSD_Strategy TestInf README File
 
   This is the test infrastructure library. It contains the common shared
@@ -10,6 +8,3 @@ TAO operations and the classes provide the basic test functionalities. Adding
 this library is to simplify the development of the new tests.
 
 */
-
-
-

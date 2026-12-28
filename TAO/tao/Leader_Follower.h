@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Leader_Follower.h
- *
+ *  @file Leader_Follower.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_LEADER_FOLLOWER_H
 #define TAO_LEADER_FOLLOWER_H
@@ -48,11 +42,13 @@ class TAO_ORB_Core_TSS_Resources;
 class TAO_Export TAO_Leader_Follower
 {
 public:
-  /// Constructor
+  TAO_Leader_Follower () = delete;
+  TAO_Leader_Follower (TAO_Leader_Follower const &) = delete;
+  TAO_Leader_Follower &operator= (TAO_Leader_Follower const &) = delete;
+  TAO_Leader_Follower (TAO_Leader_Follower &&) = delete;
+  TAO_Leader_Follower &operator= (TAO_Leader_Follower &&) = delete;
   TAO_Leader_Follower (TAO_ORB_Core *orb_core,
                        TAO_New_Leader_Generator *new_leader_generator = nullptr);
-
-  /// Destructor
   ~TAO_Leader_Follower ();
 
   /// The current thread has become a server thread (i.e. called
@@ -141,18 +137,20 @@ public:
    * https://github.com/DOCGroup/bugzilla/issues/296
    *
    */
-  //@{
+  /// @{
+
   /// Allocate a new follower to the caller.
   TAO_LF_Follower *allocate_follower ();
 
   /// The caller has finished using a follower.
   void release_follower (TAO_LF_Follower *);
-  //@}
+  /// @}
 
   /** @name Follower Set Operations
    *
    */
-  //@{
+  /// @{
+
   /// Add a new follower to the set
   void add_follower (TAO_LF_Follower *follower);
 
@@ -165,7 +163,7 @@ public:
    */
   bool follower_available () const;
 
-  //@}
+  /// @}
 
   /// Get a reference to the underlying mutex
   TAO_SYNCH_MUTEX &lock ();
@@ -189,12 +187,12 @@ public:
   bool no_leaders_available ();
 
   /// Set the new leader generator.
-  void set_new_leader_generator(TAO_New_Leader_Generator *new_leader_generator);
+  void set_new_leader_generator (TAO_New_Leader_Generator *new_leader_generator);
 
   /// Method to support deferring an event till later (f.i. in
   /// cases where transport()->wait_strategy()->can_process_upcalls()
   /// returns false).
-  int defer_event (ACE_Event_Handler*);
+  int defer_event (ACE_Event_Handler *);
 
 private:
   /// Shortcut to obtain the TSS resources of the orb core.
@@ -213,7 +211,8 @@ private:
   /** @name Follower Set Operations
    *
    */
-  //@{
+  /// @{
+
   /// Remove a follower from the Followers set and promote it to the
   /// leader role.
   /**
@@ -223,7 +222,7 @@ private:
    */
   int elect_new_leader_i ();
 
-  //@}
+  /// @}
 
   /// Method to allow the Leader_Follower to resume deferred events
   /// when it is opportune to do so.
@@ -240,7 +239,7 @@ private:
   ACE_Reverse_Lock<TAO_SYNCH_MUTEX> reverse_lock_;
 
   /// Implement the Leader/Followers set using an intrusive list
-  typedef ACE_Intrusive_List<TAO_LF_Follower> Follower_Set;
+  using Follower_Set = ACE_Intrusive_List<TAO_LF_Follower>;
   Follower_Set follower_set_;
 
   /// Use a free list to allocate and release Follower objects
@@ -252,27 +251,28 @@ private:
    * ORB::run), and the same leader could show up multiple times as it
    * receives nested upcalls and sends more requests.
    */
-  int leaders_;
+  int leaders_ {};
 
   /// Count the number of active clients, this is useful to know when
   /// to deactivate the reactor
-  int clients_;
+  int clients_ {};
 
-  /// The reactor
-  ACE_Reactor *reactor_;
+  /// Returned to the factory that supplied it: the GUI resource factory
+  /// when configured, otherwise the regular resource factory.
+  ACE_Reactor *reactor_ {};
 
   /// Flag to indicate that it is preferable to start a new thread, if possible
   /// rather than become a client leader. In particular when using the no-upcall
   /// wait strategy along with the dynamic thread pool, this is the case. It is
   /// still possible for a client leader to emerge in the case when no additional
   /// threads may be generated.
-  bool avoid_client_leader_;
+  bool avoid_client_leader_ {};
 
   /// Is a client thread the current leader?
-  int client_thread_is_leader_;
+  int client_thread_is_leader_ {};
 
   /// Are server threads waiting for the client leader to complete?
-  int event_loop_threads_waiting_;
+  int event_loop_threads_waiting_ {};
 
   /// Condition variable for server threads waiting for the client
   /// leader to complete.
@@ -287,25 +287,32 @@ private:
   : public ACE_Intrusive_List_Node<Deferred_Event>
   {
   public:
+    Deferred_Event (Deferred_Event const &) = delete;
+    Deferred_Event &operator= (Deferred_Event const &) = delete;
+    Deferred_Event (Deferred_Event &&) = delete;
+    Deferred_Event &operator= (Deferred_Event &&) = delete;
+    Deferred_Event () = delete;
     Deferred_Event (ACE_Event_Handler* h);
 
-    ACE_Event_Handler* handler () const;
+    ACE_Event_Handler *handler () const;
   private:
     ACE_Event_Handler_var eh_;
   };
 
   /// The set of deferred event handlers.
-  typedef ACE_Intrusive_List<Deferred_Event> Deferred_Event_Set;
+  using Deferred_Event_Set = ACE_Intrusive_List<Deferred_Event>;
   Deferred_Event_Set deferred_event_set_;
 };
 
 class TAO_Export TAO_LF_Client_Thread_Helper
 {
 public:
-  /// Constructor
+  TAO_LF_Client_Thread_Helper () = delete;
+  TAO_LF_Client_Thread_Helper (TAO_LF_Client_Thread_Helper const &) = delete;
+  TAO_LF_Client_Thread_Helper &operator= (TAO_LF_Client_Thread_Helper const &) = delete;
+  TAO_LF_Client_Thread_Helper (TAO_LF_Client_Thread_Helper &&) = delete;
+  TAO_LF_Client_Thread_Helper &operator= (TAO_LF_Client_Thread_Helper &&) = delete;
   TAO_LF_Client_Thread_Helper (TAO_Leader_Follower &leader_follower);
-
-  /// Destructor
   ~TAO_LF_Client_Thread_Helper ();
 
 private:
@@ -316,10 +323,12 @@ private:
 class TAO_Export TAO_LF_Client_Leader_Thread_Helper
 {
 public:
-  /// Constructor
+  TAO_LF_Client_Leader_Thread_Helper () = delete;
+  TAO_LF_Client_Leader_Thread_Helper (TAO_LF_Client_Leader_Thread_Helper const &) = delete;
+  TAO_LF_Client_Leader_Thread_Helper &operator= (TAO_LF_Client_Leader_Thread_Helper const &) = delete;
+  TAO_LF_Client_Leader_Thread_Helper (TAO_LF_Client_Leader_Thread_Helper &&) = delete;
+  TAO_LF_Client_Leader_Thread_Helper &operator= (TAO_LF_Client_Leader_Thread_Helper &&) = delete;
   TAO_LF_Client_Leader_Thread_Helper (TAO_Leader_Follower &leader_follower);
-
-  /// Destructor
   ~TAO_LF_Client_Leader_Thread_Helper ();
 
 private:

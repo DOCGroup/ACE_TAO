@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    POAManagerFactory.h
- *
- *   POAManagerFactory
- *
+ *  @file POAManagerFactory.h
+ *   @brief POAManagerFactory
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
 #ifndef TAO_POAMANAGERFACTORY_H
 #define TAO_POAMANAGERFACTORY_H
 #include /**/ "ace/pre.h"
@@ -41,17 +34,21 @@ class TAO_PortableServer_Export TAO_POAManager_Factory :
   public ::CORBA::LocalObject
 {
 public:
-  TAO_POAManager_Factory (TAO_Object_Adapter &object_adapter);
+  TAO_POAManager_Factory () = delete;
+  explicit TAO_POAManager_Factory (TAO_Object_Adapter &object_adapter);
+  ~TAO_POAManager_Factory () override;
+  TAO_POAManager_Factory (TAO_POAManager_Factory const &) = delete;
+  TAO_POAManager_Factory &operator= (TAO_POAManager_Factory const &) = delete;
+  TAO_POAManager_Factory (TAO_POAManager_Factory &&) = delete;
+  TAO_POAManager_Factory &operator= (TAO_POAManager_Factory &&) = delete;
 
-  virtual ~TAO_POAManager_Factory ();
+  ::PortableServer::POAManager_ptr create_POAManager (
+    char const *id,
+    ::CORBA::PolicyList const &policies) override;
 
-  virtual ::PortableServer::POAManager_ptr create_POAManager (
-      const char * id,
-      const ::CORBA::PolicyList & policies);
+  ::PortableServer::POAManagerFactory::POAManagerSeq *list () override;
 
-  virtual ::PortableServer::POAManagerFactory::POAManagerSeq * list ();
-
-  virtual ::PortableServer::POAManager_ptr find (const char * id);
+  ::PortableServer::POAManager_ptr find (char const *id) override;
 
   void remove_all_poamanagers ();
 
@@ -62,7 +59,7 @@ public:
 private:
   TAO_Object_Adapter &object_adapter_;
 
-  typedef ACE_Unbounded_Set < ::PortableServer::POAManager_ptr> POAMANAGERSET;
+  using POAMANAGERSET = ACE_Unbounded_Set < ::PortableServer::POAManager_ptr>;
 
   POAMANAGERSET poamanager_set_;
 };

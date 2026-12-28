@@ -12,10 +12,11 @@
 #include "ace/Sched_Params.h"
 #include "ace/Task.h"
 #include "ace/OS_NS_errno.h"
+#include <memory>
 
 int iterations = 1000;
 int do_dump_history = 0;
-const ACE_TCHAR *ior = ACE_TEXT("file://server.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://server.ior");
 
 /// Parse the arguments.
 static int parse_args (int argc, ACE_TCHAR *argv[]);
@@ -24,14 +25,17 @@ static int parse_args (int argc, ACE_TCHAR *argv[]);
 class Task : public ACE_Task_Base
 {
 public:
-  /// Constructor
   Task (Test::Server_ptr server, int iterations);
+  Task (Task const &) = delete;
+  Task (Task &&) = delete;
+  Task &operator= (Task const &) = delete;
+  Task &operator= (Task &&) = delete;
 
   /// Return 1 when all the messages have been sent
   int done ();
 
   /// Run the experiment
-  int svc ();
+  int svc () override;
 
 private:
   /// The consumer
@@ -64,8 +68,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       "test runs in time-shared class\n"));
         }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "client (%P|%t): sched_params failed\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "client (%P|%t): sched_params failed\n"));
+        }
     }
 
   try
@@ -94,9 +100,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -107,7 +115,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // Get the event channel object reference
       CORBA::Object_var object =
@@ -135,13 +145,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Task task (server.in (), iterations);
       task.activate ();
 
-      ACE_hrtime_t start = ACE_OS::gethrtime ();
+      ACE_hrtime_t const start = ACE_OS::gethrtime ();
       while (!callback_i.done () || !task.done ())
         {
           ACE_Time_Value tv (1, 0);
           orb->run (tv);
         }
-      ACE_hrtime_t end = ACE_OS::gethrtime ();
+      ACE_hrtime_t const end = ACE_OS::gethrtime ();
 
       ACE_Thread_Manager::instance ()->wait ();
 
@@ -150,8 +160,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "Calibrating high res timer ...."));
       ACE_High_Res_Timer::calibrate ();
 
-      ACE_High_Res_Timer::global_scale_factor_type gsf =
-        ACE_High_Res_Timer::global_scale_factor ();
+      ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
       ACE_DEBUG ((LM_DEBUG, "Done (%d)\n", gsf));
 
       ACE_Sample_History &history =
@@ -172,18 +181,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       server->shutdown ();
 
       PortableServer::ObjectId_var id =
-        root_poa->servant_to_id (&callback_i);
+        root_poa->servant_to_id (std::addressof (callback_i));
       root_poa->deactivate_object (id.in ());
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (argv[0]);
     }
   return 0;
 }
-
-// ****************************************************************
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -221,8 +228,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
-
 Task::Task (Test::Server_ptr server,
             int iterations)
   : server_ (Test::Server::_duplicate (server))
@@ -240,12 +245,13 @@ Task::done ()
 int
 Task::svc ()
 {
-  Test::Payload payload(1024); payload.length(1024);
+  Test::Payload payload (1024);
+  payload.length (1024);
   try
     {
       for (;;)
         {
-          Test::TimeStamp creation = ACE_OS::gethrtime ();
+          Test::TimeStamp const creation = ACE_OS::gethrtime ();
           this->server_->request (creation, payload);
 
           // ACE_Time_Value tv (0, 5000);
@@ -253,12 +259,14 @@ Task::svc ()
 
           ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mutex_, -1);
 
-          this->remaining_messages_--;
+          --this->remaining_messages_;
           if (this->remaining_messages_ == 0)
+          {
             return 0;
+          }
         }
     }
-  catch (const CORBA::SystemException& ex)
+  catch (CORBA::SystemException const &ex)
     {
       ex._tao_print_exception ("Task::svc");
       this->remaining_messages_ = 0;

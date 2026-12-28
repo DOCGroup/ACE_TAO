@@ -1,15 +1,11 @@
-/* -*- c++ -*- */
-
-//=============================================================================
 /**
- *  @file    be_component_fwd.h
+ *  @file be_component_fwd.h
  *
- *  Extension of class AST_ComponentFwd that provides additional
+ *  @brief Extension of class AST_ComponentFwd that provides additional
  *  means for C++ mapping of a forward declared component.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef BE_COMPONENT_FWD_H
 #define BE_COMPONENT_FWD_H
@@ -17,25 +13,22 @@
 #include "be_interface_fwd.h"
 #include "ast_component_fwd.h"
 
+/// Extends AST_ComponentFwd with additional means for C++ mapping of a
+/// forward-declared component.
 class be_component_fwd : public virtual AST_ComponentFwd,
                          public virtual be_interface_fwd
 {
-  // =TITLE
-  //   be_component_fwd
-  //
-  // =DESCRIPTION
-  //   Extensions to the AST_ComponentFwd class
 public:
   be_component_fwd (AST_Interface *dummy,
                     UTL_ScopedName *n);
 
-  virtual ~be_component_fwd ();
+  ~be_component_fwd () override;
 
   // Cleanup function.
-  virtual void destroy ();
+  void destroy () override;
 
   // Visiting.
-  virtual int accept (be_visitor* visitor);
+  int accept (be_visitor* visitor) override;
 };
 
 #endif // if !defined

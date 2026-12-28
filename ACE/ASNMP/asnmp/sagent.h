@@ -1,17 +1,14 @@
-/* -*-C++-*- */
 #ifndef SAGENT_CLS_
 #define SAGENT_CLS_
-//=============================================================================
 /**
- *  @file    sagent.h
+ *  @file sagent.h
  *
- * SNMP agent class definition. The sagent class provides an object oriented
+ * @brief SNMP agent class definition. The sagent class provides an object oriented
  * approach for creating SNMP Agents. The sagent class is an encapsulation of SNMP
  * sessions, gets, sets, etc.
  *
  *  @author Michael R. MacFaden
  */
-//=============================================================================
 
 #include "ace/Reactor.h"
 
@@ -42,6 +39,9 @@
 class ASNMP_Export sagent : public ACE_Event_Handler, private Snmp
 {
 public:
+  sagent (sagent &&) = delete;
+  sagent &operator= (sagent const &) = delete;
+  sagent &operator= (sagent &&) = delete;
     // override the next three methods (callbacks) to implement your agent
     //
 
@@ -56,17 +56,17 @@ public:
   virtual int handle_set( Pdu &pdu, UdpTarget &target) = 0;
 
   /// new pdu received from mgr (reactor calls this)
-  virtual int handle_input(ACE_HANDLE);
+  int handle_input(ACE_HANDLE) override;
 
   /// retrieve io descriptor (reactor uses this)
-  virtual ACE_HANDLE get_handle() const;
+  ACE_HANDLE get_handle() const override;
 
   /// send a response pdu to the mgr
   int respond(Pdu& pdu, UdpTarget& tgt);
 
 protected:
   sagent(unsigned short port = DEF_AGENT_PORT);
-  virtual ~sagent();
+  ~sagent() override;
 
 private:
   sagent(const sagent&);

@@ -1,7 +1,7 @@
 /**
  * @file
  *
- * This program checks if the compiler / platform supports the
+ * @brief This program checks if the compiler / platform supports the
  * std::unique_ptr<> correctly.  The motivation for this test was a discussion
  * on the development mailing list, and the documentation was captured
  * in:
@@ -27,15 +27,15 @@ class Base
 public:
   Base()
   {
-    constructors++;
+    ++constructors;
   }
   Base(Base const & )
   {
-    constructors++;
+    ++constructors;
   }
   ~Base()
   {
-    destructors++;
+    ++destructors;
   }
 
   static int constructors;
@@ -83,7 +83,7 @@ run_main (int, ACE_TCHAR *[])
     }
 
   std::unique_ptr<Base> z;
-  z = std::move(x);
+  z = std::move (x);
   if (Base::destructors != 1)
     {
       status = 1;
@@ -102,5 +102,4 @@ run_main (int, ACE_TCHAR *[])
   ACE_END_TEST;
   return status;
 }
-
 

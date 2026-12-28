@@ -53,7 +53,7 @@ Coordinator::shutdown_all_peers ()
           (*i)->shutdown ();
           (*i) = Test::Peer::_nil ();
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Coordinator::shutdown, ignored");
         }
@@ -64,7 +64,9 @@ void
 Coordinator::add_peer (Test::Peer_ptr peer)
 {
   if (this->peer_count_ >= this->peer_max_)
+  {
     return;
+  }
 
   this->peers_[this->peer_count_++] =
     Test::Peer::_duplicate (peer);

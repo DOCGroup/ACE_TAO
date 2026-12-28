@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file RTCORBA.h
- *
- *   Takes care of the RT ORB loading on static build.
- *
+ *   @brief Takes care of the RT ORB loading on static build.
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  *  @author  Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_RTCORBA_H_
 #define TAO_RTCORBA_H_
@@ -31,7 +25,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTCORBA_Export TAO_RTCORBA_Initializer
 {
 public:
-  // Constructor.
   TAO_RTCORBA_Initializer ();
 };
 

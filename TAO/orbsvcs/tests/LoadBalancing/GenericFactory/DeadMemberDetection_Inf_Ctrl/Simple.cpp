@@ -19,7 +19,7 @@ Simple::_non_existent ()
   if (pong_delay > 0)
     ACE_DEBUG ((LM_DEBUG, "(%P|%t)%T Simple::_non_existent server %d sleep %d seconds ... \n",
       server_id_, pong_delay));
-  int i = 0;
+  int i {};
   while (i < pong_delay)
   {
     ++i;

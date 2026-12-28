@@ -7,6 +7,7 @@
 #include "ace/Truncate.h"
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 
 #if defined (ACE_HAS_THREADS)
@@ -17,15 +18,16 @@
 // there is no more data to read.  The consumer uses this as a flag to
 // know when to exit.
 
-static void *
-producer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
+static ACE_THR_FUNC_RETURN
+producer (void *arg)
 {
+  ACE_Message_Queue<ACE_MT_SYNCH> * const msg_queue = static_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (arg);
   // Keep reading stdin, until we reach EOF.
 
   for (int n; ; )
     {
       // Allocate a new message.
-      ACE_Message_Block *mb = 0;
+      ACE_Message_Block *mb {};
 
       ACE_NEW_RETURN (mb, ACE_Message_Block (BUFSIZ), 0);
 
@@ -36,9 +38,11 @@ producer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
           // Send a shutdown message to the other thread and exit.
           mb->length (0);
           if (msg_queue->enqueue_tail (mb) == -1)
-            ACE_ERROR ((LM_ERROR,
-                        "(%t) %p\n",
-                        "put_next"));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "(%t) %p\n",
+                          "put_next"));
+            }
           break;
         }
       // Send the message to the other thread.
@@ -47,13 +51,15 @@ producer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
           mb->msg_priority (n);
           mb->wr_ptr (n);
           if (msg_queue->enqueue_tail (mb) == -1)
-            ACE_ERROR ((LM_ERROR,
-                        "(%t) %p\n",
-                        "put_next"));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "(%t) %p\n",
+                          "put_next"));
+            }
         }
     }
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // The consumer dequeues a message from the ACE_Message_Queue, writes
@@ -61,41 +67,51 @@ producer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
 // producer sends a 0-sized message to inform the consumer to stop
 // reading and exit.
 
-static void *consumer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
+static ACE_THR_FUNC_RETURN
+consumer (void *arg)
 {
-  int result = 0;
+  ACE_Message_Queue<ACE_MT_SYNCH> * const msg_queue = static_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (arg);
+  int result {};
 
   // Keep looping, reading a message out of the queue, until we timeout
   // or get a message with a length == 0, which signals us to quit.
 
   for (;;)
     {
-      ACE_Message_Block *mb = 0;
+      ACE_Message_Block *mb {};
 
-      ACE_Time_Value timeout (ACE_OS::time (0) + 4, 0); // Wait for upto 4 seconds
+      ACE_Time_Value timeout (ACE_OS::time (nullptr) + 4, 0); // Wait for upto 4 seconds
 
-      result = msg_queue->dequeue_head (mb, &timeout);
+      result = msg_queue->dequeue_head (mb, std::addressof (timeout));
 
       if (result == -1)
+      {
         break;
+      }
 
-      int length = ACE_Utils::truncate_cast<int> (mb->length ());
+      int const length = ACE_Utils::truncate_cast<int> (mb->length ());
 
       if (length > 0)
+      {
         ACE_OS::write (ACE_STDOUT, mb->rd_ptr (), length);
+      }
 
       mb->release ();
 
       if (length == 0)
+      {
         break;
+      }
     }
 
   if (result == -1 && errno == EWOULDBLOCK)
-    ACE_ERROR ((LM_ERROR,
-                "(%t) %p\n%a",
-                "timed out waiting for message",
-                1));
-  return 0;
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%t) %p\n%a",
+                  "timed out waiting for message",
+                  1));
+    }
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Spawn off two threads that copy stdin to stdout.
@@ -106,22 +122,20 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   // Message list.
   ACE_Message_Queue<ACE_MT_SYNCH> msg_queue;
 
-  if (ACE_Thread_Manager::instance ()->spawn
-      (ACE_THR_FUNC (producer),
-       (void *) &msg_queue,
-       THR_NEW_LWP | THR_DETACHED) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "spawn"),
-                      1);
-  else if (ACE_Thread_Manager::instance ()->spawn
-           (ACE_THR_FUNC (consumer),
-            (void *) &msg_queue,
-            THR_NEW_LWP | THR_DETACHED) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "spawn"),
-                      1);
+  if (ACE_Thread_Manager::instance ()->spawn (producer, &msg_queue, THR_NEW_LWP | THR_DETACHED) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "spawn"),
+                        1);
+    }
+  else if (ACE_Thread_Manager::instance ()->spawn (consumer, &msg_queue, THR_NEW_LWP | THR_DETACHED) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "spawn"),
+                        1);
+    }
 
   // Wait for producer and consumer threads to exit.
   ACE_Thread_Manager::instance ()->wait ();

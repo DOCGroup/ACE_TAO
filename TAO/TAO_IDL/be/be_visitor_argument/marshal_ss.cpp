@@ -1,21 +1,16 @@
-
-//=============================================================================
 /**
- *  @file    marshal_ss.cpp
+ *  @file marshal_ss.cpp
  *
- *  Visitor that generates code that passes the argument variable to the
+ *  @brief Visitor that generates code that passes the argument variable to the
  *  marshal operations.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "argument.h"
 
-// ************************************************************************
 // Visitor to generate code for passing argument to the marshal/demarshal
 // routines
-// ************************************************************************
 
 be_visitor_args_marshal_ss::
 be_visitor_args_marshal_ss (be_visitor_context *ctx)
@@ -23,10 +18,7 @@ be_visitor_args_marshal_ss (be_visitor_context *ctx)
 {
 }
 
-be_visitor_args_marshal_ss::
-~be_visitor_args_marshal_ss ()
-{
-}
+be_visitor_args_marshal_ss::~be_visitor_args_marshal_ss () = default;
 
 int be_visitor_args_marshal_ss::visit_argument (
   be_argument *node)
@@ -131,7 +123,8 @@ int be_visitor_args_marshal_ss::visit_array (be_array *)
   TAO_OutStream *os = this->ctx_->stream ();
   be_argument *arg =
     dynamic_cast<be_argument*> (this->ctx_->node ());
-  const char *lname = arg->local_name ()->get_string ();
+  std::string const& lname =
+    arg->local_name ()->get_string ();
 
   if (this->ctx_->sub_state () == TAO_CodeGen::TAO_CDR_INPUT)
     {
@@ -174,7 +167,8 @@ int be_visitor_args_marshal_ss::visit_enum (be_enum *)
   TAO_OutStream *os = this->ctx_->stream ();
   be_argument *arg =
     dynamic_cast<be_argument*> (this->ctx_->node ());
-  const char *lname = arg->local_name ()->get_string ();
+  std::string const& lname =
+    arg->local_name ()->get_string ();
 
   if (this->ctx_->sub_state () == TAO_CodeGen::TAO_CDR_INPUT)
     {
@@ -254,13 +248,17 @@ int be_visitor_args_marshal_ss::visit_fixed (be_fixed *)
   be_argument * const arg = dynamic_cast<be_argument*> (this->ctx_->node ());
 
   if (arg == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   if ((this->ctx_->sub_state () == TAO_CodeGen::TAO_CDR_INPUT
        && this->direction () != AST_Argument::dir_OUT)
       || (this->ctx_->sub_state () == TAO_CodeGen::TAO_CDR_OUTPUT
           && this->direction () != AST_Argument::dir_IN))
+  {
     *os << arg->local_name ();
+  }
 
   return 0;
 }
@@ -270,7 +268,8 @@ int be_visitor_args_marshal_ss::visit_sequence (be_sequence *)
   TAO_OutStream *os = this->ctx_->stream ();
   be_argument *arg =
     dynamic_cast<be_argument*> (this->ctx_->node ());
-  const char *lname = arg->local_name ()->get_string ();
+  std::string const& lname =
+    arg->local_name ()->get_string ();
 
   if (this->ctx_->sub_state () == TAO_CodeGen::TAO_CDR_INPUT)
     {
@@ -315,10 +314,11 @@ int be_visitor_args_marshal_ss::visit_string (be_string *node)
   TAO_OutStream *os = this->ctx_->stream ();
   be_argument *arg =
     dynamic_cast<be_argument*> (this->ctx_->node ());
-  const char *lname = arg->local_name ()->get_string ();
-  ACE_CDR::ULong bound = node->max_size ()->ev ()->u.ulval;
-  bool wide =
-    (node->width () != static_cast<long> (sizeof (char)));
+  std::string const& lname =
+    arg->local_name ()->get_string ();
+  ACE_CDR::ULong const bound = node->max_size ()->ev ()->u.ulval;
+  bool const wide =
+    (node->width () != sizeof (char));
 
   if (this->ctx_->sub_state () == TAO_CodeGen::TAO_CDR_INPUT)
     {
@@ -417,40 +417,35 @@ int be_visitor_args_marshal_ss::visit_typedef (be_typedef *node)
 
 int
 be_visitor_args_marshal_ss::visit_component (
-    be_component *node
-  )
+    be_component *node)
 {
   return this->visit_interface (node);
 }
 
 int
 be_visitor_args_marshal_ss::visit_component_fwd (
-    be_component_fwd *node
-  )
+    be_component_fwd *node)
 {
   return this->visit_interface_fwd (node);
 }
 
 int
 be_visitor_args_marshal_ss::visit_eventtype (
-    be_eventtype *node
-  )
+    be_eventtype *node)
 {
   return this->visit_valuetype (node);
 }
 
 int
 be_visitor_args_marshal_ss::visit_eventtype_fwd (
-    be_eventtype_fwd *node
-  )
+    be_eventtype_fwd *node)
 {
   return this->visit_valuetype_fwd (node);
 }
 
 int
 be_visitor_args_marshal_ss::visit_home (
-    be_home *node
-  )
+    be_home *node)
 {
   return this->visit_interface (node);
 }
@@ -461,7 +456,8 @@ be_visitor_args_marshal_ss::emit_common ()
   TAO_OutStream *os = this->ctx_->stream ();
   be_argument *arg =
     dynamic_cast<be_argument*> (this->ctx_->node ());
-  const char *lname = arg->local_name ()->get_string ();
+  std::string const& lname =
+    arg->local_name ()->get_string ();
 
   if (this->ctx_->sub_state () == TAO_CodeGen::TAO_CDR_INPUT)
     {
@@ -499,15 +495,15 @@ be_visitor_args_marshal_ss::emit_common ()
   return 0;
 }
 
-
 int
 be_visitor_args_marshal_ss::emit_common2 (be_type *node)
 {
   TAO_OutStream *os = this->ctx_->stream ();
   be_argument *arg =
     dynamic_cast<be_argument*> (this->ctx_->node ());
-  const char *lname = arg->local_name ()->get_string ();
-  AST_Type::SIZE_TYPE st = node->size_type ();
+  std::string const& lname =
+    arg->local_name ()->get_string ();
+  AST_Type::SIZE_TYPE const st = node->size_type ();
 
   if (this->ctx_->sub_state () == TAO_CodeGen::TAO_CDR_INPUT)
     {

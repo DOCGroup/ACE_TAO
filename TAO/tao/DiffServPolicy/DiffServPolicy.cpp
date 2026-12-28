@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/DiffServPolicy/DiffServPolicy.h"
 #include "tao/DiffServPolicy/DiffServPolicy_ORBInitializer.h"
 #include "tao/DiffServPolicy/DiffServ_Protocols_Hooks.h"
@@ -15,7 +14,7 @@ TAO_DiffServPolicy_Initializer::static_init ()
     "DS_Network_Priority_Protocols_Hooks");
   ACE_Service_Config::process_directive (
     ace_svc_desc_TAO_DS_Network_Priority_Protocols_Hooks);
-  ACE_Service_Config::process_directive  (
+  ACE_Service_Config::process_directive (
     ace_svc_desc_TAO_DiffServPolicy_Initializer);
   return 0;
 }
@@ -42,7 +41,7 @@ TAO_DiffServPolicy_Initializer::init (int, ACE_TCHAR* [])
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
     }
-  catch (const ::CORBA::Exception& ex)
+  catch (::CORBA::Exception const &ex)
     {
       if (TAO_debug_level > 0)
         {
@@ -53,9 +52,6 @@ TAO_DiffServPolicy_Initializer::init (int, ACE_TCHAR* [])
 
   return 0;
 }
-
-
-/////////////////////////////////////////////////////////////////////
 
 ACE_FACTORY_DEFINE (TAO_DiffServPolicy, TAO_DiffServPolicy_Initializer)
 ACE_STATIC_SVC_DEFINE (TAO_DiffServPolicy_Initializer,

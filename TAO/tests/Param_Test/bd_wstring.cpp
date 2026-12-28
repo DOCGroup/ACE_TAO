@@ -1,22 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    bd_wstring.cpp
- *
- *  tests bounded wide strings
- *
+ *  @file bd_wstring.cpp
+ *  @brief tests bounded wide strings
  *  @author   Jeff Parsons
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include "bd_wstring.h"
 #include "ace/OS_NS_wchar.h"
 
-// ************************************************************************
 //               Test_Bounded_WString
-// ************************************************************************
 
 Test_Bounded_WString::Test_Bounded_WString ()
   : opname_ (CORBA::string_dup ("test_bounded_wstring")),
@@ -41,7 +33,7 @@ Test_Bounded_WString::~Test_Bounded_WString ()
   this->ret_ = 0;
 }
 
-const char *
+char const *
 Test_Bounded_WString::opname () const
 {
   return this->opname_;
@@ -116,7 +108,7 @@ Test_Bounded_WString::run_sii_test (Param_Test_ptr objref)
 {
   try
     {
-      CORBA::WString_out str_out (this->out_);
+      CORBA::WString_out const str_out (this->out_);
 
       this->ret_ = objref->test_bounded_wstring (this->in_,
                                                  this->inout_,
@@ -124,7 +116,7 @@ Test_Bounded_WString::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Bounded_WString::run_sii_test\n");
     }
@@ -134,7 +126,7 @@ Test_Bounded_WString::run_sii_test (Param_Test_ptr objref)
 CORBA::Boolean
 Test_Bounded_WString::check_validity ()
 {
-  CORBA::ULong len = ACE_OS::wslen (this->in_);
+  CORBA::ULong const len = ACE_OS::wslen (this->in_);
 
   if (!ACE_OS::wscmp (this->in_, this->out_) &&
       !ACE_OS::wscmp (this->in_, this->ret_) &&

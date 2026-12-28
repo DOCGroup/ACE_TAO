@@ -1,22 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    ub_wstring.cpp
- *
- *  tests unbounded wide strings
- *
+ *  @file ub_wstring.cpp
+ *  @brief tests unbounded wide strings
  *  @author   Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include "ub_wstring.h"
 #include "ace/OS_NS_wchar.h"
 
-// ************************************************************************
 //               Test_Unbounded_WString
-// ************************************************************************
 
 Test_Unbounded_WString::Test_Unbounded_WString ()
   : opname_ (CORBA::string_dup ("test_unbounded_wstring")),
@@ -41,7 +33,7 @@ Test_Unbounded_WString::~Test_Unbounded_WString ()
   this->ret_ = 0;
 }
 
-const char *
+char const *
 Test_Unbounded_WString::opname () const
 {
   return this->opname_;
@@ -61,7 +53,7 @@ Test_Unbounded_WString::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  const CORBA::WChar *tmp;
+  CORBA::WChar const *tmp;
   req->return_value () >>= tmp;
   this->ret_ = CORBA::wstring_dup (tmp);
 
@@ -116,7 +108,7 @@ Test_Unbounded_WString::run_sii_test (Param_Test_ptr objref)
 {
   try
     {
-      CORBA::WString_out str_out (this->out_);
+      CORBA::WString_out const str_out (this->out_);
 
       this->ret_ = objref->test_unbounded_wstring (this->in_,
                                                    this->inout_,
@@ -124,7 +116,7 @@ Test_Unbounded_WString::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Unbounded_WString::run_sii_test\n");
     }
@@ -134,7 +126,7 @@ Test_Unbounded_WString::run_sii_test (Param_Test_ptr objref)
 CORBA::Boolean
 Test_Unbounded_WString::check_validity ()
 {
-  CORBA::ULong len = ACE_OS::wslen (this->in_);
+  CORBA::ULong const len = ACE_OS::wslen (this->in_);
 
   if (!ACE_OS::wscmp (this->in_, this->out_) &&
       !ACE_OS::wscmp (this->in_, this->ret_) &&

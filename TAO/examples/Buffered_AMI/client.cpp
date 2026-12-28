@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file     client.cpp
- *
- *   This is a client that uses buffered AMI calls.
- *
+ *  @file client.cpp
+ *   @brief This is a client that uses buffered AMI calls.
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "testS.h"
 #include "tao/Messaging/Messaging.h"
@@ -31,7 +25,7 @@ static long interval = 1000;
 
 // Flag indicates whether to shutdown remote server or not upon client
 // shutdown.
-static int shutdown_server = 0;
+static int shutdown_server {};
 
 // AMI call or regular call.
 static int invoke_ami_style = 1;
@@ -45,7 +39,7 @@ static int received_all_replies = 0;
 class Reply_Handler : public POA_AMI_testHandler
 {
 public:
-  void method (CORBA::ULong reply_number)
+  void method (CORBA::ULong reply_number) override
     {
       ACE_DEBUG ((LM_DEBUG,
                   "client: AMI Reply %d @ %T\n",
@@ -56,31 +50,31 @@ public:
         received_all_replies = 1;
     }
 
-  void method_excep (::Messaging::ExceptionHolder *holder)
+  void method_excep (::Messaging::ExceptionHolder *holder) override
   {
     try
       {
         holder->raise_exception ();
       }
-    catch (const CORBA::SystemException& ex)
+    catch (CORBA::SystemException const &ex)
       {
         ex._tao_print_exception ("Reply_Handler::method_excep: ");
       }
   }
 
   //FUZZ: disable check_for_lack_ACE_OS
-  void shutdown ()
+  void shutdown () override
   {
   }
   //FUZZ: enable check_for_lack_ACE_OS
 
-  void shutdown_excep (::Messaging::ExceptionHolder *holder)
+  void shutdown_excep (::Messaging::ExceptionHolder *holder) override
   {
     try
       {
         holder->raise_exception ();
       }
-    catch (const CORBA::SystemException& ex)
+    catch (CORBA::SystemException const &ex)
       {
         ex._tao_print_exception ("Reply_Handler::shutdown_excep: ");
       }
@@ -91,7 +85,7 @@ static int
 parse_args (int argc, ACE_TCHAR **argv)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("a:b:k:m:i:t:x"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -148,7 +142,7 @@ parse_args (int argc, ACE_TCHAR **argv)
   if (!invoke_ami_style)
     received_all_replies = 1;
 
-  // Message count must be a multiple of iterations; otherwise we'll
+  // Iterations must be a multiple of message count; otherwise we'll
   // have some unsent messages left in the buffered queue.  Even
   // though we can explicitly flush the queue, I am being lazy and
   // forcing the user to give the right numbers.
@@ -168,11 +162,10 @@ void
 setup_buffering_constraints (CORBA::ORB_ptr orb)
 {
   // Obtain PolicyCurrent.
-  CORBA::Object_var object = orb->resolve_initial_references ("PolicyCurrent");
+  CORBA::Object_var const object = orb->resolve_initial_references ("PolicyCurrent");
 
   // Narrow down to correct type.
-  CORBA::PolicyCurrent_var policy_current =
-    CORBA::PolicyCurrent::_narrow (object.in ());
+  CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
   // Start off with no constraints.
   TAO::BufferingConstraint buffering_constraint;
@@ -203,7 +196,7 @@ setup_buffering_constraints (CORBA::ORB_ptr orb)
 
   // Setup the none sync scope policy, i.e., the ORB will buffer AMI
   // calls.
-  Messaging::SyncScope sync_none = Messaging::SYNC_NONE;
+  Messaging::SyncScope const sync_none = Messaging::SYNC_NONE;
 
   // Setup the none sync scope any.
   CORBA::Any sync_none_any;
@@ -232,33 +225,32 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB.
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Initialize options based on command-line arguments.
-      int parse_args_result = parse_args (argc, argv);
+      int const parse_args_result = parse_args (argc, argv);
       if (parse_args_result != 0)
+      {
         return parse_args_result;
+      }
 
       CORBA::Object_var base =
         orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (base.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (base.in ());
 
       // Get an object reference from the argument string.
       base = orb->string_to_object (IOR);
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
       // Try to narrow the object reference to a <test> reference.
-      test_var test_object = test::_narrow (base.in ());
+      test_var const test_object = test::_narrow (base.in ());
 
       Reply_Handler reply_handler_servant;
-      AMI_testHandler_var reply_handler_object = reply_handler_servant._this ();
+      AMI_testHandler_var const reply_handler_object = reply_handler_servant._this ();
 
       if (setup_buffering)
         {
@@ -279,7 +271,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
           else
             {
-              CORBA::ULong reply_number = 0;
+              CORBA::ULong reply_number {};
 
               // Invoke the regular method.
               test_object->method (i,
@@ -319,7 +311,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // queues before main() ends.
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;

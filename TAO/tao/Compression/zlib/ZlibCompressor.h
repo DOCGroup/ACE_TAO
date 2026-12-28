@@ -1,14 +1,10 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   ZlibCompressor.h
+ *  @file ZlibCompressor.h
  *
  *  See http://www.zlib.net/manual.html for the zlib interface itself
  *
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-// ===================================================================
 
 #ifndef TAO_ZLIBCOMPRESSOR_H
 #define TAO_ZLIBCOMPRESSOR_H
@@ -31,16 +27,21 @@ namespace TAO
   class TAO_ZLIBCOMPRESSOR_Export ZlibCompressor : public BaseCompressor
   {
     public:
+      ZlibCompressor () = delete;
+      ZlibCompressor (ZlibCompressor const &) = delete;
+      ZlibCompressor &operator= (ZlibCompressor const &) = delete;
+      ZlibCompressor (ZlibCompressor &&) = delete;
+      ZlibCompressor &operator= (ZlibCompressor &&) = delete;
       ZlibCompressor (::Compression::CompressorFactory_ptr compressor_factory,
                       ::Compression::CompressionLevel compression_level);
 
-      virtual void compress (
-          const ::Compression::Buffer & source,
-          ::Compression::Buffer & target);
+      void compress (
+          ::Compression::Buffer const & source,
+          ::Compression::Buffer & target) override;
 
-      virtual void decompress (
-          const ::Compression::Buffer & source,
-          ::Compression::Buffer & target);
+      void decompress (
+          ::Compression::Buffer const & source,
+          ::Compression::Buffer & target) override;
   };
 }
 

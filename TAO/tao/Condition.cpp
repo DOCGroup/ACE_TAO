@@ -2,6 +2,7 @@
 #define TAO_CONDITION_CPP
 #include "tao/Condition.h"
 #include "tao/debug.h"
+#include <memory>
 
 #if !defined (__ACE_INLINE__)
 # include "tao/Condition.inl"
@@ -11,7 +12,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template <class MUTEX>
 TAO_Condition<MUTEX>::TAO_Condition (MUTEX &m)
-  : mutex_ (&m),
+  : mutex_ (std::addressof (m)),
     delete_lock_ (false),
     cond_ (nullptr)
 {
@@ -37,14 +38,15 @@ TAO_Condition<MUTEX>::TAO_Condition ()
            TAO_SYNCH_CONDITION (*this->mutex_));
 }
 
-
 template <class MUTEX>
 TAO_Condition<MUTEX>::~TAO_Condition ()
 {
   if (this->remove () == -1)
-    TAOLIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("TAO_Condition::~TAO_Condition")));
+    {
+      TAOLIB_ERROR ((LM_ERROR,
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("TAO_Condition::~TAO_Condition")));
+    }
 
   delete this->cond_;
 

@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   EC_Kokyu_Dispatching.h
- *
+ *  @file EC_Kokyu_Dispatching.h
  *  @author Bryan Thrall (thrall@cs.wustl.edu)
  *
  * Based on previous work by Carlos O'Ryan (coryan@cs.wustl.edu) and
@@ -58,18 +55,22 @@ public:
   TAO_EC_Kokyu_Dispatching (TAO_EC_Event_Channel_Base* ec,
                             int sched_policy,
                             int sched_scope);
+  TAO_EC_Kokyu_Dispatching (TAO_EC_Kokyu_Dispatching const &) = delete;
+  TAO_EC_Kokyu_Dispatching (TAO_EC_Kokyu_Dispatching &&) = delete;
+  TAO_EC_Kokyu_Dispatching &operator= (TAO_EC_Kokyu_Dispatching const &) = delete;
+  TAO_EC_Kokyu_Dispatching &operator= (TAO_EC_Kokyu_Dispatching &&) = delete;
 
   // = The EC_Dispatching methods.
-  virtual void activate ();
-  virtual void shutdown ();
+  virtual void activate () override;
+  virtual void shutdown () override;
   virtual void push (TAO_EC_ProxyPushSupplier* proxy,
                      RtecEventComm::PushConsumer_ptr consumer,
-                     const RtecEventComm::EventSet& event,
-                     TAO_EC_QOS_Info& qos_info);
+                     RtecEventComm::EventSet const & event,
+                     TAO_EC_QOS_Info& qos_info) override;
   virtual void push_nocopy (TAO_EC_ProxyPushSupplier* proxy,
                             RtecEventComm::PushConsumer_ptr consumer,
                             RtecEventComm::EventSet& event,
-                            TAO_EC_QOS_Info& qos_info);
+                            TAO_EC_QOS_Info& qos_info) override;
 
 private:
   ACE_Allocator *allocator_;
@@ -87,39 +88,33 @@ private:
   int disp_sched_scope_;
 };
 
-// ****************************************************************
-
 class TAO_RTKokyuEvent_Export TAO_EC_Kokyu_Shutdown_Command : public Kokyu::Dispatch_Command
 {
 public:
-  /// Constructor
   TAO_EC_Kokyu_Shutdown_Command (ACE_Allocator *allocator);
 
   /// Command callback
-  virtual int execute ();
+  virtual int execute () override;
 
 protected:
   //Protected so can't be put on stack; must be dynamically allocated
-  virtual ~TAO_EC_Kokyu_Shutdown_Command ();
+  virtual ~TAO_EC_Kokyu_Shutdown_Command () override;
 };
-
-// ****************************************************************
 
 class TAO_RTKokyuEvent_Export TAO_EC_Kokyu_Push_Command : public Kokyu::Dispatch_Command
 {
 public:
-  /// Constructor
   TAO_EC_Kokyu_Push_Command (TAO_EC_ProxyPushSupplier* proxy,
                              RtecEventComm::PushConsumer_ptr consumer,
                              RtecEventComm::EventSet& event,
                              ACE_Allocator* allocator);
 
   /// Command callback
-  virtual int execute ();
+  virtual int execute () override;
 
 protected:
   //Protected so can't be put on stack; must be dynamically allocated
-  virtual ~TAO_EC_Kokyu_Push_Command ();
+  virtual ~TAO_EC_Kokyu_Push_Command () override;
 
 private:
   /// The proxy

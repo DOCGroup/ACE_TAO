@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//==========================================================================
 /**
- *  @file    SV_Shared_Memory.h
- *
+ *  @file SV_Shared_Memory.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_SV_SHARED_MEMORY_H
 #define ACE_SV_SHARED_MEMORY_H
@@ -44,7 +39,7 @@ public:
                         size_t size,
                         int create,
                         int perms = ACE_DEFAULT_FILE_PERMS,
-                        void *virtual_addr = 0,
+                        void *virtual_addr = nullptr,
                         int flags = 0);
 
   ACE_SV_Shared_Memory (ACE_HANDLE internal_id,
@@ -59,11 +54,11 @@ public:
                        size_t size,
                        int create = ACE_SV_Shared_Memory::ACE_OPEN,
                        int perms = ACE_DEFAULT_FILE_PERMS,
-                       void *virtual_addr = 0,
+                       void *virtual_addr = nullptr,
                        int flags = 0);
 
   /// Attach this shared memory segment.
-  int attach (void *virtual_addr = 0, int flags = 0);
+  int attach (void *virtual_addr = nullptr, int flags = 0);
 
   /// Detach this shared memory segment.
   int detach ();
@@ -71,15 +66,17 @@ public:
   /// Remove this shared memory segment.
   int remove ();
 
-  /// Forward to underlying System V <shmctl>.
+  /// Forward to underlying System V @c shmctl.
   int control (int cmd, void *buf);
 
-  // = Segment-related info.
+  /// @name Segment information
+  /// @{
   void *get_segment_ptr () const;
   size_t get_segment_size () const;
 
   /// Return the ID of the shared memory segment (i.e., an ACE_HANDLE).
   ACE_HANDLE get_id () const;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -92,13 +89,13 @@ protected:
   static constexpr int ALIGN_WORDB = 8;
 
   /// Internal identifier.
-  ACE_HANDLE internal_id_;
+  ACE_HANDLE internal_id_ {};
 
   /// Size of the mapped segment.
-  size_t size_;
+  size_t size_ {};
 
   /// Pointer to the beginning of the segment.
-  void *segment_ptr_;
+  void *segment_ptr_ {};
 
   /// Round up to an appropriate page size.
   size_t round_up (size_t len);

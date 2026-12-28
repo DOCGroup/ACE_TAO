@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "Client_ORBInitializer.h"
 #include "client_interceptors.h"
 #include "Interceptor_Type.h"
@@ -53,7 +52,7 @@ Client_ORBInitializer::post_init (
       }
     }
 
-  PortableInterceptor::ClientRequestInterceptor_var interceptor = tmp;
+  PortableInterceptor::ClientRequestInterceptor_var const interceptor = tmp;
 
   info->add_client_request_interceptor (interceptor.in ());
 }

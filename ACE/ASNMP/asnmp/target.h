@@ -1,16 +1,10 @@
-
-
 #ifndef TARGET_
 #define TARGET_
-//=============================================================================
 /**
- *  @file    target.h
- *
+ *  @file target.h
  *  @brief
- *
  *  @author Peter E Mellquist Michael R. MacFaden (ported to ACE)
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -28,7 +22,6 @@
   derivatives based upon this software code base.
 =====================================================================*/
 
-//----[ includes ]------------------------------------------------
 #include "ace/INET_Addr.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -39,14 +32,13 @@
 #include "asnmp/oid.h"
 #include "asnmp/octet.h"
 
-//----[ enumerated types for SNMP versions ]-------------------------
 enum snmp_version {
    version1,       // 0
    version2c,       // 1 (Cisco IOS does not have IOS v2c agent available yet)
    version3        // 2 (IETF working on this version)
 };
 
-// targets contain the following default properties
+/// Default properties for SNMP targets.
 enum ASNMP_Defs {
   DEF_TIMEOUT = 1,              // unit: seconds
   DEF_RETRIES = 1,              // no retry default
@@ -62,8 +54,6 @@ enum ASNMP_Defs {
 #define READ_COMM_STR "public"
 #define WRITE_COMM_STR "private"
 
-// Abstract class used to provide a virtual interface into Targets
-//
 /**
  * @class SnmpTarget
  *
@@ -77,7 +67,7 @@ public:
   virtual ~SnmpTarget();
 
   /// return validity of target
-  int valid() const;
+  int valid () const;
 
   /// set the retry value
   void set_retry( const int r);
@@ -103,39 +93,41 @@ public:
   /// change class default
   void set_default_version( const snmp_version v);
 
-  // *** get methods ***
+  /// @name Get methods.
+  /// @{
 
   /// get the retry value
-  int get_default_retry() const;
+  int get_default_retry () const;
 
   /// get the timeout (seconds)
-  unsigned long get_timeout() const;
+  unsigned long get_timeout () const;
 
   /// get instance max buffer size
-  unsigned long get_max_pdu_size() const;
+  unsigned long get_max_pdu_size () const;
 
   /// all classes constructed will have this write community string
   void get_default_max_pdu_size(const unsigned long max_pdu_sz);
 
   /// get the version
-  snmp_version get_version() const;
+  snmp_version get_version () const;
 
-  snmp_version get_default_version() const;
+  snmp_version get_default_version () const;
 
   /// return send retry number for this instancd
-  int get_retry() const;
+  int get_retry () const;
+  /// @}
 
   /**
     * virtual clone operation for creating a new SnmpTarget from an existing
     * SnmpTarget.  The caller MUST use the delete operation on the return
     * value when done.
     */
-  virtual SnmpTarget *clone() const = 0;
+  virtual SnmpTarget *clone () const = 0;
 
   /// manipulate the base part
-  friend bool operator==(const SnmpTarget& lhs, const SnmpTarget& rhs);
+  friend bool operator== (SnmpTarget const &lhs, SnmpTarget const &rhs);
 
-  SnmpTarget& operator=(const SnmpTarget& lhs);
+  SnmpTarget &operator= (SnmpTarget const &lhs);
 
 protected:
   ///     SnmpTarget(const SnmpTarget &);
@@ -156,7 +148,8 @@ protected:
   /// instance value the snmp version
   snmp_version version_;
 
-  // class wide default values
+  /// @name Class-wide default values.
+  /// @{
   /// xmit timeout in secs
   static unsigned long default_timeout_;
 
@@ -166,11 +159,9 @@ protected:
   /// snmp protocol version
   static unsigned long default_max_pdu_size_;
   static snmp_version default_version_;
+  /// @}
 };
 
-//----[  UdpTarget class ]----------------------------------------------
-// UDP/IP transport using "community string" based agents  (targets)
-//
 /**
  * @class UdpTarget
  *
@@ -187,59 +178,61 @@ public:
     * assumes default as public, public
     * can be constructed with IP address object
     */
-  UdpTarget( const UdpAddress& udp);
+  UdpTarget( UdpAddress const& udp);
 
   /// can be constructed with Udp address object TODO: merge addresses
   UdpTarget( ACE_INET_Addr& ace_inet_addr);
+  ~UdpTarget () override;
 
-  /// destructor
-  ~UdpTarget();
-
-  // ** set ***
+  /// @name Set methods.
+  /// @{
 
   /// set the read community using an OctetStr
-  void set_read_community( const OctetStr& new_read_community);
+  void set_read_community (OctetStr const &new_read_community);
 
   /// set the write community using an OctetStr
-  void set_write_community( const OctetStr& write_community);
+  void set_write_community (OctetStr const &write_community);
 
   /// set the address
-  int set_address( UdpAddress &udp_address);
+  int set_address (UdpAddress &udp_address);
 
-  // ** get ***
+  /// @}
+  /// @name Get methods.
+  /// @{
 
   /// get the read community as an Octet Str object
-  void get_read_community( OctetStr& read_community_oct) const;
+  void get_read_community (OctetStr &read_community_oct) const;
 
   /// get the write community as an OctetStr
-  void get_write_community( OctetStr &write_community_oct) const;
+  void get_write_community (OctetStr &write_community_oct) const;
 
   /// get the address
-  void get_address( UdpAddress& address) const;
+  void get_address (UdpAddress &address) const;
+  /// @}
 
   /// all classes constructed will have this read community string
-  void set_default_read_community(const OctetStr& rd_community);
+  void set_default_read_community (OctetStr const &rd_community);
 
   /// all classes constructed will have this write community string
-  void set_default_write_community(const OctetStr& wr_community);
+  void set_default_write_community (OctetStr const &wr_community);
 
   /// all classes constructed will have this read community string
-  void get_default_read_community(OctetStr& rd_community) const;
+  void get_default_read_community (OctetStr &rd_community) const;
 
   /// all classes constructed will have this write community string
-  void get_default_write_community(OctetStr& wr_community) const;
+  void get_default_write_community (OctetStr &wr_community) const;
 
   /// overloaded assignment
-  UdpTarget& operator=( const UdpTarget& target);
+  UdpTarget &operator= (UdpTarget const &target);
 
   /// compare two C targets
-  friend bool operator==( const UdpTarget &lhs, const UdpTarget &rhs);
+  friend bool operator== (UdpTarget const &lhs, UdpTarget const &rhs);
 
   /// string representation of object
-  const char *to_string();
+  char const *to_string ();
 
   /// clone from existing UdpTarget
-  SnmpTarget *clone() const;
+  SnmpTarget *clone () const override;
 
 protected:
   static OctetStr default_rd_community_;
@@ -250,7 +243,7 @@ protected:
   snmp_version version_;
 
   /// to_string() rep of data
-  char output_buffer_[MAX_TARGET_STRING_REP];
+  char output_buffer_[MAX_TARGET_STRING_REP] {};
 };
 
 #endif //TARGET_

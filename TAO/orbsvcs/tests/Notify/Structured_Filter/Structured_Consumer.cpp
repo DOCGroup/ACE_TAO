@@ -12,7 +12,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_strings.h"
 
-static const ACE_TCHAR *ior = ACE_TEXT ("file://supplier.ior");
+static ACE_TCHAR const *ior = ACE_TEXT ("file://supplier.ior");
 static int numEvents = 90;
 static Notify_Push_Consumer* consumer = 0;
 static bool useFilter = false;
@@ -22,14 +22,14 @@ static const char* GRAMMAR = "TCL";
 class Consumer_Client : public Notify_Test_Client
 {
 public:
-  virtual int parse_args (int argc, ACE_TCHAR *argv[]);
+  int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
 int
 Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:fe:"));
-  int x;
+  int x {};
 
   while ((x = get_opts ()) != -1)
     switch (x)
@@ -51,7 +51,7 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
         "usage:  %s -n <num events> -k <ior> [-f]\n", argv [0]), -1);
   }
 
-  return 0; // successful parse
+  return 0;
 }
 
 static void
@@ -74,18 +74,18 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   {
     Consumer_Client client;
 
-    int status = client.init (argc, argv);
+    int const status = client.init (argc, argv);
     ACE_UNUSED_ARG(status);
     ACE_ASSERT(status == 0);
 
     CosNotifyChannelAdmin::EventChannel_var ec =
-      client.create_event_channel ("MyEventChannel", 1);
+      client.create_event_channel ("MyEventChannel", true);
 
     CosNotifyChannelAdmin::AdminID adminid = 0;
     CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin =
       ec->new_for_consumers(CosNotifyChannelAdmin::AND_OP, adminid);
 
-    ACE_ASSERT(! CORBA::is_nil (consumer_admin.in ()));
+    ACE_ASSERT (!CORBA::is_nil (consumer_admin.in ()));
 
     if (useFilter)
     {
@@ -102,44 +102,44 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CosNotifyFilter::ConstraintExpSeq constraint_list (1);
-      constraint_list.length (1);
+        CosNotifyFilter::ConstraintExpSeq constraint_list (1);
+        constraint_list.length (1);
 
-      constraint_list[0].event_types.length (0);
-      constraint_list[0].constraint_expr =
-        CORBA::string_dup ("exist group and "
-                           "exist $.filterable_data(type) and "
-                           "$type != 1 and group != 0");
+        constraint_list[0].event_types.length (0);
+        constraint_list[0].constraint_expr =
+          CORBA::string_dup ("exist group and "
+                             "exist $.filterable_data(type) and "
+                             "$type != 1 and group != 0");
 
-      CosNotifyFilter::ConstraintInfoSeq_var cons_info = filter->add_constraints (constraint_list);
+        CosNotifyFilter::ConstraintInfoSeq_var cons_info = filter->add_constraints (constraint_list);
 
-      consumer_admin->add_filter (filter.in ());
-    }
+        consumer_admin->add_filter (filter.in ());
+      }
 
-    CORBA::ORB_ptr orb = client.orb ();
+    CORBA::ORB_ptr const orb = client.orb ();
 
     CORBA::Object_var object =
       orb->string_to_object (ior);
 
     sig_var sig = sig::_narrow (object.in ());
 
-    ACE_ASSERT(! CORBA::is_nil (sig.in ()));
+    ACE_ASSERT (!CORBA::is_nil (sig.in ()));
 
     create_consumer (consumer_admin.in (), ec.in (), &client);
 
-    ACE_DEBUG((LM_DEBUG, "\nConsumer waiting for events...\n"));
+    ACE_DEBUG ((LM_DEBUG, "\nConsumer waiting for events...\n"));
 
     sig->go ();
 
-    client.ORB_run();
+    client.ORB_run ();
 
-    ACE_DEBUG((LM_DEBUG, "\nConsumer done.\n"));
+    ACE_DEBUG ((LM_DEBUG, "\nConsumer done.\n"));
 
-    sig->done();
+    sig->done ();
 
     return 0;
   }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
   {
     e._tao_print_exception ("\nError: Consumer:");
   }

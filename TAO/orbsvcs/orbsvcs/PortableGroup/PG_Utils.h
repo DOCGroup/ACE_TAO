@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    PG_Utils.h
- *
- *  Utility methods
- *
+ *  @file PG_Utils.h
+ *  @brief Utility methods
  *  @author Balachandran Natarajan <bala@dre.vanderbilt.edu>
  */
-//=============================================================================
 #ifndef TAO_PORTABLEGROUP_UTILS_H
 #define TAO_PORTABLEGROUP_UTILS_H
 #include /**/ "ace/pre.h"

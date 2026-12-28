@@ -12,8 +12,8 @@
 #include "ace/OS_NS_unistd.h"
 
 static u_short LOGGER_PORT = ACE_DEFAULT_SERVER_PORT;
-static const ACE_TCHAR *const LOGGER_HOST = ACE_DEFAULT_SERVER_HOST;
-static const int MAX_ITERATIONS = 10;
+static ACE_TCHAR const *const LOGGER_HOST = ACE_DEFAULT_SERVER_HOST;
+static constexpr int MAX_ITERATIONS = 10;
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -24,10 +24,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_SOCK_Stream logger;
   ACE_SOCK_Connector connector;
-  ACE_INET_Addr addr (logger_port, logger_host);
+  ACE_INET_Addr const addr (logger_port, logger_host);
 
   if (connector.connect (logger, addr) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("open")), -1);
+  }
 
   for (int i = 0; i < max_iterations; i++)
     {
@@ -39,7 +41,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_OS::sprintf (buf, ACE_TEXT ("message = %d\n"), i + 1);
       log_record.msg_data (buf);
 
-      const size_t max_payload_size =
+      size_t const max_payload_size =
         4 // type()
         + 8 // timestamp
         + 4 // process id
@@ -52,8 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       payload << log_record;
 
       // Get the number of bytes used by the CDR stream.
-      ACE_CDR::ULong length =
-        ACE_Utils::truncate_cast<ACE_CDR::ULong> (payload.total_length ());
+      ACE_CDR::ULong const length = ACE_Utils::truncate_cast<ACE_CDR::ULong> (payload.total_length ());
 
       // Send a header so the receiver can determine the byte order and
       // size of the incoming CDR stream.
@@ -71,11 +72,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       iov[1].iov_len  = length;
 
       if (logger.sendv_n (iov, 2) == -1)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "send"), -1);
+      }
     }
 
   if (logger.close () == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("close")), -1);
+  }
 
   return 0;
 }

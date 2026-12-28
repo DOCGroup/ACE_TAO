@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file IdUniquenessStrategyUnique.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
 #ifndef TAO_ID_UNIQUENESSSTRATEGYUNIQUE_H
 #define TAO_ID_UNIQUENESSSTRATEGYUNIQUE_H
 #include /**/ "ace/pre.h"
@@ -28,6 +22,10 @@ namespace TAO
     {
     public:
       IdUniquenessStrategyUnique () = default;
+      IdUniquenessStrategyUnique (IdUniquenessStrategyUnique const &) = delete;
+      IdUniquenessStrategyUnique &operator= (IdUniquenessStrategyUnique const &) = delete;
+      IdUniquenessStrategyUnique (IdUniquenessStrategyUnique &&) = delete;
+      IdUniquenessStrategyUnique &operator= (IdUniquenessStrategyUnique &&) = delete;
 
       void strategy_init (TAO_Root_POA *poa) override;
 
@@ -38,7 +36,8 @@ namespace TAO
       bool allow_multiple_activations () const override;
 
     private:
-      TAO_Root_POA* poa_ {};
+      /// Non-owning back-reference set by the POA during strategy initialization.
+      TAO_Root_POA *poa_ {};
     };
   }
 }

@@ -1,19 +1,21 @@
 #include "Server_Info.h"
+#include <cstring>
+#include <memory>
 
 Server_Info::Server_Info ()
 {
   this->clear ();
 }
 
-Server_Info::Server_Info (const Server_Info &other)
+Server_Info::Server_Info (Server_Info const &other)
 {
   *this = other;
 }
 
-Server_Info&
-Server_Info::operator= (const Server_Info &other)
+Server_Info &
+Server_Info::operator= (Server_Info const &other)
 {
-  if (this != &other)
+  if (this != std::addressof (other))
   {
     server_id = other.server_id;
     poa_name = other.poa_name;
@@ -38,22 +40,22 @@ Server_Info::operator= (const Server_Info &other)
   return *this;
 }
 
-Server_Info::Server_Info (const ACE_CString& fqname,
-                          const ACE_CString& aname,
-                          const ACE_CString& cmdline,
-                          const ImplementationRepository::EnvironmentList& env,
-                          const ACE_CString& working_dir,
+Server_Info::Server_Info (ACE_CString const& fqname,
+                          ACE_CString const& aname,
+                          ACE_CString const& cmdline,
+                          ImplementationRepository::EnvironmentList const& env,
+                          ACE_CString const& working_dir,
                           ImplementationRepository::ActivationMode amode,
                           int limit,
-                          const ACE_CString& partial_ior,
-                          const ACE_CString& server_ior,
+                          ACE_CString const& partial_ior,
+                          ACE_CString const& server_ior,
                           ImplementationRepository::ServerObject_ptr svrobj)
   : server_id ()
   , poa_name ()
   , is_jacorb (false)
   , key_name_ ()
   , activator (aname)
-  , cmdline( cmdline)
+  , cmdline (cmdline)
   , env_vars (env)
   , dir (working_dir)
   , activation_mode_ (amode)
@@ -61,7 +63,7 @@ Server_Info::Server_Info (const ACE_CString& fqname,
   , start_count_ (0)
   , partial_ior (partial_ior)
   , ior (server_ior)
-  , server(ImplementationRepository::ServerObject::_duplicate (svrobj))
+  , server (ImplementationRepository::ServerObject::_duplicate (svrobj))
   , peers ()
   , alt_info_ ()
   , pid (0)
@@ -72,8 +74,8 @@ Server_Info::Server_Info (const ACE_CString& fqname,
   this->start_limit (limit);
 }
 
-Server_Info::Server_Info (const ACE_CString& serverId,
-                          const ACE_CString& pname,
+Server_Info::Server_Info (ACE_CString const& serverId,
+                          ACE_CString const& pname,
                           bool jacorb,
                           Server_Info_Ptr alt)
   : server_id (serverId)
@@ -104,7 +106,7 @@ Server_Info::active_info ()
   return this->alt_info_.null() ? this : this->alt_info_.get();
 }
 
-const Server_Info *
+Server_Info const *
 Server_Info::active_info () const
 {
   return this->alt_info_.null() ? this : this->alt_info_.get();
@@ -129,18 +131,20 @@ Server_Info::mode () const
 }
 
 bool
-Server_Info::has_peer (const char *name) const
+Server_Info::has_peer (char const *name) const
 {
   return (this->key_name_ == name || this->poa_name == name);
 }
 
 bool
-Server_Info::is_server (const char *name) const
+Server_Info::is_server (char const *name) const
 {
-  for (CORBA::ULong i = 0; i < peers.length(); i++)
+  for (CORBA::ULong i {}; i < peers.length(); i++)
     {
-      if (ACE_OS::strcmp (peers[i], name) == 0)
+      if (std::strcmp (peers[i], name) == 0)
+      {
         return true;
+      }
     }
   return false;
 }
@@ -158,7 +162,7 @@ Server_Info::start_allowed ()
   bool allowed = active->start_count_ < active->start_limit_;
   if (allowed)
     {
-      active->start_count_++;
+      ++active->start_count_;
     }
   return allowed;
 }
@@ -174,7 +178,7 @@ Server_Info::started (bool success)
 }
 
 bool
-Server_Info::parse_id (const char* id,
+Server_Info::parse_id (char const *id,
                        ACE_CString& server_id,
                        ACE_CString& pname)
 {
@@ -205,7 +209,7 @@ Server_Info::parse_id (const char* id,
 }
 
 void
-Server_Info::gen_id (const Server_Info * si, ACE_CString &id)
+Server_Info::gen_id (Server_Info const *si, ACE_CString &id)
 {
   char sep = ':';
   id = "";
@@ -222,8 +226,8 @@ Server_Info::gen_id (const Server_Info * si, ACE_CString &id)
 }
 
 void
-Server_Info::gen_key (const ACE_CString& serverId,
-                      const ACE_CString& poa_name,
+Server_Info::gen_key (ACE_CString const& serverId,
+                      ACE_CString const& poa_name,
                       ACE_CString &key)
 {
   if (serverId.length () > 0)
@@ -237,7 +241,7 @@ Server_Info::gen_key (const ACE_CString& serverId,
 }
 
 void
-Server_Info::fqname_to_key (const char * fqname, ACE_CString& key)
+Server_Info::fqname_to_key (char const *fqname, ACE_CString& key)
 {
   ACE_CString serverId;
   ACE_CString poa_name;
@@ -252,7 +256,7 @@ Server_Info::setImRInfo (ImplementationRepository::ServerInformation* info) cons
   ACE_CString id;
   Server_Info::gen_id (this, id);
   info->server = id.c_str();
-  const Server_Info *startup = this->active_info ();
+  Server_Info const *startup = this->active_info ();
   info->startup.command_line = startup->cmdline.c_str ();
   info->startup.environment = startup->env_vars;
   info->startup.working_directory = startup->dir.c_str ();
@@ -312,7 +316,7 @@ Server_Info::reset_runtime ()
 }
 
 void
-Server_Info::update_options (const ImplementationRepository::StartupOptions &options)
+Server_Info::update_options (ImplementationRepository::StartupOptions const &options)
 {
   Server_Info *startup = this->active_info ();
   startup->activator = options.activator.in ();
@@ -324,15 +328,15 @@ Server_Info::update_options (const ImplementationRepository::StartupOptions &opt
   startup->start_count_ = 0;
 }
 
-const char *
+char const *
 Server_Info::ping_id () const
 {
   return this->active_info ()->key_name_.c_str();
 }
 
 void
-Server_Info::set_contact (const char *pior,
-                          const char *srv_ior,
+Server_Info::set_contact (char const *pior,
+                          char const *srv_ior,
                           ImplementationRepository::ServerObject_ptr svrobj)
 {
   this->partial_ior = pior;

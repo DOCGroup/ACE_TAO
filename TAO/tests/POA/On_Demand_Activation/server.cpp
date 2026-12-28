@@ -1,26 +1,25 @@
-
-//=============================================================================
 /**
- *  @file     server.cpp
- *
- *   Server to test the Servant Activator and Servant Locator for a POA.
- *
+ *  @file server.cpp
+ *   @brief Server to test the Servant Activator and Servant Locator for a POA.
  *  @author  Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/streams.h"
+#include <memory>
+#include <cstring>
 #include "ace/Get_Opt.h"
 #include "ace/SString.h"
 #include "Servant_Activator.h"
 #include "Servant_Locator.h"
 #include "ace/OS_NS_stdio.h"
 
-static const ACE_TCHAR *ior_output_file = ACE_TEXT("ior");
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file { ACE_TEXT ("ior") };
+};
 
 static int
-parse_args (int argc, ACE_TCHAR **argv)
+parse_args (int argc, ACE_TCHAR **argv, Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("f:"));
   int c;
@@ -29,7 +28,7 @@ parse_args (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 'f':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
 
       case '?':
@@ -47,64 +46,58 @@ parse_args (int argc, ACE_TCHAR **argv)
 }
 
 static int
-write_iors_to_file (const char *first_ior,
-                    const char *second_ior)
+write_iors_to_file (char const *first_ior,
+                    char const *second_ior, Server_Options const &options)
 {
   char ior_output_file_1[BUFSIZ];
   char ior_output_file_2[BUFSIZ];
 
-  ACE_OS::sprintf (ior_output_file_1, "%s_1", ACE_TEXT_ALWAYS_CHAR(ior_output_file));
-  ACE_OS::sprintf (ior_output_file_2, "%s_2", ACE_TEXT_ALWAYS_CHAR(ior_output_file));
+  ACE_OS::sprintf (ior_output_file_1, "%s_1", ACE_TEXT_ALWAYS_CHAR(options.ior_output_file));
+  ACE_OS::sprintf (ior_output_file_2, "%s_2", ACE_TEXT_ALWAYS_CHAR(options.ior_output_file));
 
-  FILE *output_file_1 = ACE_OS::fopen (ior_output_file_1, "w");
-  FILE *output_file_2 = ACE_OS::fopen (ior_output_file_2, "w");
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_1 (
+    ACE_OS::fopen (ior_output_file_1, "w"), &ACE_OS::fclose);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_2 (
+    ACE_OS::fopen (ior_output_file_2, "w"), &ACE_OS::fclose);
 
-  if (output_file_1 == 0 ||
-      output_file_2 == 0)
+  if (!output_file_1 ||
+      !output_file_2)
     ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IORs: %C, %C\n",
                        ior_output_file_1,
                        ior_output_file_2),
                       -1);
 
-  int result = ACE_OS::fprintf (output_file_1,
+  int result = ACE_OS::fprintf (output_file_1.get (),
                                 "%s",
                                 first_ior);
   if (result <= 0
-      || static_cast<size_t> (result) != ACE_OS::strlen (first_ior))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ACE_OS::fprintf failed while writing %C to %s\n",
-                       first_ior,
-                       ior_output_file_1),
-                      -1);
+      || static_cast<size_t> (result) != std::strlen (first_ior))
+    ACE_ERROR_RETURN ((LM_ERROR, "ACE_OS::fprintf failed while writing %C to %s\n", first_ior, ior_output_file_1), -1);
 
-  result = ACE_OS::fprintf (output_file_2,
+  result = ACE_OS::fprintf (output_file_2.get (),
                             "%s",
                             second_ior);
   if (result <= 0
-      || static_cast<size_t> (result) != ACE_OS::strlen (second_ior))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ACE_OS::fprintf failed while writing %C to %s\n",
-                       second_ior,
-                       ior_output_file_2),
-                      -1);
-
-  ACE_OS::fclose (output_file_1);
-  ACE_OS::fclose (output_file_2);
+      || static_cast<size_t> (result) != std::strlen (second_ior))
+    ACE_ERROR_RETURN ((LM_ERROR, "ACE_OS::fprintf failed while writing %C to %s\n", second_ior, ior_output_file_2), -1);
 
   return 0;
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   try
     {
       // Initialize the ORB.
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      int result = parse_args (argc, argv);
+      int const result = parse_args (argc, argv, options);
       if (result != 0)
+      {
         return result;
+      }
 
       // Obtain the RootPOA.
       CORBA::Object_var obj =
@@ -118,7 +111,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
-
 
       CORBA::PolicyList policies (4);
       policies.length (4);
@@ -172,7 +164,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
            i < policies.length ();
            ++i)
         {
-          CORBA::Policy_ptr policy = policies[i];
+          CORBA::Policy_ptr const policy = policies[i];
           policy->destroy ();
         }
 
@@ -233,7 +225,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::String_var first_test_ior =
         orb->object_to_string (first_test.in ());
 
-
       CORBA::String_var second_test_ior =
         orb->object_to_string (second_test.in ());
 
@@ -243,10 +234,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                  first_test_ior.in (),
                  second_test_ior.in ()));
 
-      int write_result = write_iors_to_file (first_test_ior.in (),
-                                             second_test_ior.in ());
+      int const write_result = write_iors_to_file (first_test_ior.in (), second_test_ior.in (), options);
       if (write_result != 0)
+      {
         return write_result;
+      }
 
       // Set the poa_manager state to active, ready to process requests.
       poa_manager->activate ();
@@ -256,7 +248,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in main");
       return -1;

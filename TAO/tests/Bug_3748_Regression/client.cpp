@@ -1,13 +1,13 @@
 #include "TestC.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -22,7 +22,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "usage:  %s "
                            "-k <ior>"
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -30,18 +30,20 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
-      CORBA::Object_var tmp = orb->string_to_object(ior);
+      CORBA::Object_var const tmp = orb->string_to_object (ior);
 
-      Test::Hello_var hello = Test::Hello::_narrow(tmp.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
@@ -51,12 +53,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      CORBA::ULong encountered_failures = 0;
-      for (CORBA::ULong i = 0; i < Test::expected_failure_number; ++i)
+      CORBA::ULong encountered_failures {};
+      for (CORBA::ULong i {}; i < Test::expected_failure_number; ++i)
         {
           try
             {
-              CORBA::String_var the_string = hello->get_string ();
+              CORBA::String_var const the_string = hello->get_string ();
             }
           catch (::CORBA::Exception const &)
             {
@@ -72,8 +74,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       if (encountered_failures == 0)
-        ACE_ERROR ((LM_ERROR,
-                    "ERROR: No expected exceptions occurred.\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "ERROR: No expected exceptions occurred.\n"));
+        }
 
       // By this time the server should accept the connection and
       // must handle shutdown gracefully.
@@ -81,7 +85,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

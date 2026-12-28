@@ -2,6 +2,7 @@
 #include "TestAppExceptionC.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 
 AppShutdown::AppShutdown()
@@ -10,11 +11,7 @@ AppShutdown::AppShutdown()
 {
 }
 
-
-AppShutdown::~AppShutdown()
-{
-}
-
+AppShutdown::~AppShutdown() = default;
 
 void
 AppShutdown::init(CORBA::ORB_ptr orb,
@@ -35,13 +32,11 @@ AppShutdown::init(CORBA::ORB_ptr orb,
     }
 }
 
-
 void
 AppShutdown::wait ()
 {
   this->orb_shutdown_task_.wait();
 }
-
 
 void
 AppShutdown::client_done()
@@ -52,7 +47,7 @@ AppShutdown::client_done()
       return;
     }
 
-  unsigned cur_shutdown = ++this->num_clients_shutdown_;
+  unsigned const cur_shutdown = ++this->num_clients_shutdown_;
 
   if (cur_shutdown == this->num_clients_)
     {
@@ -69,10 +64,9 @@ AppShutdown::client_done()
     }
 }
 
-
 AppShutdown*
 AppShutdown::instance ()
 {
   static AppShutdown app_shutdown;
-  return &app_shutdown;
+  return std::addressof (app_shutdown);
 }

@@ -1,10 +1,6 @@
 #include "ftp.h"
 #include "tao/debug.h"
-
-FTP_Client_Callback::FTP_Client_Callback ()
-  :count_ (0)
-{
-}
+#include <memory>
 
 int
 FTP_Client_Callback::handle_end_stream ()
@@ -48,10 +44,10 @@ FTP_Client_Callback::handle_timeout (void *)
                   ACE_DEBUG ((LM_DEBUG,"handle_timeout:End of file\n"));
                   AVStreams::flowSpec stop_spec (1);
                   ACE_DEBUG ((LM_DEBUG, "Just before Orb Shutdown\n"));
-                  TAO_AV_CORE::instance ()->orb ()->shutdown (0);
+                  TAO_AV_CORE::instance ()->orb ()->shutdown (false);
                   return 0;
                 }
-              catch (const CORBA::Exception& ex)
+              catch (CORBA::Exception const &ex)
                 {
                   ex._tao_print_exception (
                     "FTP_Client_Callback::handle_timeout\n");
@@ -59,26 +55,32 @@ FTP_Client_Callback::handle_timeout (void *)
                 }
             }
           else
+          {
             return 0;
+          }
         }
       else
+      {
         ACE_ERROR_RETURN ((LM_ERROR,"FTP_Client_Flow_Handler::fread error\n"),-1);
+      }
     }
   mb.wr_ptr (n);
-  int result = this->protocol_object_->send_frame (&mb);
+  int const result = this->protocol_object_->send_frame (std::addressof (mb));
   if (result < 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,"send failed:%p","FTP_Client_Flow_Handler::send\n"),-1);
+  }
   ACE_DEBUG ((LM_DEBUG,"handle_timeout::buffer sent successfully\n"));
   return 0;
 }
 
 FTP_Client_Producer::FTP_Client_Producer ()
-  :TAO_FlowProducer ("Data",CLIENT::instance ()->protocols (),CLIENT::instance ()->format ())
+  : TAO_FlowProducer ("Data",CLIENT::instance ()->protocols (),CLIENT::instance ()->format ())
 {
 }
 
 int
-FTP_Client_Producer::set_protocol_object (const char *,
+FTP_Client_Producer::set_protocol_object (char const *,
                                           TAO_AV_Protocol_Object *object)
 {
   this->callback_->set_protocol_object (object);
@@ -86,7 +88,7 @@ FTP_Client_Producer::set_protocol_object (const char *,
 }
 
 int
-FTP_Client_Producer::get_callback (const char *,
+FTP_Client_Producer::get_callback (char const *,
                                    TAO_AV_Callback *&callback)
 {
    ACE_NEW_RETURN (this->callback_,
@@ -103,7 +105,7 @@ Client::parse_args (int argc, ACE_TCHAR *argv[])
 
   this->use_sfp_ = 0;
   int c;
-  while ((c= opts ()) != -1)
+  while ((c = opts ()) != -1)
     {
       switch (c)
         {
@@ -120,7 +122,7 @@ Client::parse_args (int argc, ACE_TCHAR *argv[])
           this->use_sfp_ = 1;
           break;
         case 'd':
-          TAO_debug_level++;
+          ++TAO_debug_level;
           break;
         default:
           ACE_DEBUG ((LM_DEBUG,"Unknown option\n"));
@@ -153,7 +155,7 @@ Client::protocols ()
   return protocols;
 }
 
-const char *
+char const *
 Client::format ()
 {
   return "UNS:ftp";
@@ -166,14 +168,14 @@ Client::address ()
   return this->address_;
 }
 
-TAO_StreamCtrl*
+TAO_StreamCtrl *
 Client::streamctrl ()
 {
-  return &this->streamctrl_;
+  return std::addressof (this->streamctrl_);
 }
 
 Client::Client ()
-  : client_mmdevice_ (&endpoint_strategy_),
+  : client_mmdevice_ (std::addressof (endpoint_strategy_)),
     fdev_ (0),
     address_ (ACE_OS::strdup ("224.9.9.2:10002")),
     fp_ (0),
@@ -182,18 +184,19 @@ Client::Client ()
   endpoint_strategy_.init (TAO_AV_CORE::instance ()->orb (), TAO_AV_CORE::instance ()->poa ());
 }
 
-
 int
-Client::bind_to_server (const char *name)
+Client::bind_to_server (char const *name)
 {
   try
     {
       // Initialize the naming services
       if (my_naming_client_.init (TAO_AV_CORE::instance ()->orb ()) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize "
-                           "the TAO_Naming_Client.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize "
+                             "the TAO_Naming_Client.\n"),
+                            -1);
+        }
 
       CosNaming::Name server_mmdevice_name (1);
       server_mmdevice_name.length (1);
@@ -205,12 +208,14 @@ Client::bind_to_server (const char *name)
         AVStreams::MMDevice::_narrow (server_mmdevice_obj.in ());
 
       if (CORBA::is_nil (this->server_mmdevice_.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " could not resolve Server_Mmdevice in Naming service <%C>\n",
-                           name),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " could not resolve Server_Mmdevice in Naming service <%C>\n",
+                             name),
+                            -1);
+        }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Command_Handler::resolve_reference");
@@ -251,18 +256,20 @@ Client::init (int argc, ACE_TCHAR *argv[])
       mmdevice->add_fdev (fdev.in ());
 
       if (this->my_naming_client_.init (TAO_AV_CORE::instance ()->orb ()) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize "
-                           "the TAO_Naming_Client.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize "
+                             "the TAO_Naming_Client.\n"),
+                            -1);
+        }
 
       this->fp_ = ACE_OS::fopen (this->filename_, "r");
       if (this->fp_ != 0)
         {
-          ACE_DEBUG ((LM_DEBUG,"file opened successfully\n"));
+          ACE_DEBUG ((LM_DEBUG, "file opened successfully\n"));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client::init");
       return -1;
@@ -291,7 +298,7 @@ Client::run ()
                                         flow_protocol_str,
                                         this->protocol_,
                                         addr);
-      ACE_DEBUG ((LM_DEBUG, "(%N,%l) flowspec: %C\n", entry.entry_to_string() ));
+      ACE_DEBUG ((LM_DEBUG, "(%N,%l) flowspec: %C\n", entry.entry_to_string ()));
       flow_spec.length (1);
       flow_spec [0] = CORBA::string_dup (entry.entry_to_string ());
 
@@ -305,29 +312,39 @@ Client::run ()
                                      flow_spec);
 
       if (result == 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,"streamctrl::bind_devs for client_mmdevice failed\n"),-1);
+      }
       if (this->bind_to_server ("Server_MMDevice1") == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P|%t) Error binding to the naming service\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%P|%t) Error binding to the naming service\n"),
+                            -1);
+        }
       result = this->streamctrl_.bind_devs (AVStreams::MMDevice::_nil (),
                                             this->server_mmdevice_.in (),
                                             the_qos.inout (),
                                             flow_spec);
 
       if (result == 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,"(%N,%l) streamctrl::bind_devs for mmdevice 1 failed\n"),-1);
+      }
       if (this->bind_to_server ("Server_MMDevice2") == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P|%t) Error binding to the naming service\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%P|%t) Error binding to the naming service\n"),
+                            -1);
+        }
       result = this->streamctrl_.bind_devs (AVStreams::MMDevice::_nil (),
                                             this->server_mmdevice_.in (),
                                             the_qos.inout (),
                                             flow_spec);
 
       if (result == 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,"(%N,%l) streamctrl::bind_devs for mmdevice 2 failed\n"),-1);
+      }
       AVStreams::flowSpec start_spec (1);
       start_spec.length (1);
       start_spec [0] = CORBA::string_dup (this->flowname_);
@@ -335,14 +352,14 @@ Client::run ()
       // Schedule a timer for the for the flow handler.
       //TAO_AV_CORE::instance ()->run ();
 
-      ACE_Time_Value tv (10000,0);
+      ACE_Time_Value tv (10000, 0);
       TAO_AV_CORE::instance ()->orb ()->run (tv);
 
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
 
       ACE_DEBUG ((LM_DEBUG, "Exited the TAO_AV_Core::run\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client::run");
       return -1;
@@ -366,7 +383,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO_AV_CORE::instance ()->init (orb.in (),
                                       poa.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server::init");
       return -1;
@@ -375,10 +392,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int result = 0;
   result = CLIENT::instance ()->init (argc, argv);
   if (result < 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,"client::init failed\n"),1);
+  }
   result = CLIENT::instance ()->run ();
   if (result < 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,"client::run failed\n"),1);
+  }
 
   CLIENT::close ();  // Explicitly finalize the Unmanaged_Singleton.
 

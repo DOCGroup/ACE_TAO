@@ -1,16 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Gateway.h
+ *  @file Gateway.h
  *
- *  Since the Gateway is an <ACE_Service_Object>, this file defines
+ *  @brief Since the Gateway is an @c ACE_Service_Object, this file defines
  *  the entry point into the Service Configurator framework.
  *
  *  @author Doug Schmidt
  */
-//=============================================================================
-
 
 #ifndef ACE_GATEWAY
 #define ACE_GATEWAY

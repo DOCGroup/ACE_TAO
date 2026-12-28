@@ -1,96 +1,78 @@
-// file      : XMLSchema/TypeInfo.tpp
-// author    : Boris Kolpackov <boris@dre.vanderbilt.edu>
+/**
+ * @file TypeInfo.tpp
+ * @author Boris Kolpackov <boris@dre.vanderbilt.edu>
+ */
+
+#include <utility>
 
 namespace XMLSchema
 {
-  //@@ VC6
-  template<typename T>
-  void
-  add_info (XSCRT::ExtendedTypeInfoMap& map, T*)
+  template <typename T, typename Base = XSCRT::Type>
+  void add_info (XSCRT::ExtendedTypeInfoMap &map)
   {
-    using XSCRT::TypeId;
-    using XSCRT::ExtendedTypeInfo;
+    XSCRT::TypeId const id (typeid (T));
+    XSCRT::ExtendedTypeInfo info (id);
 
-    TypeId id (typeid (T));
-    ExtendedTypeInfo info (id);
+    info.add_base (XSCRT::ExtendedTypeInfo::Access::public_, false, typeid (Base));
 
-    info.add_base (ExtendedTypeInfo::Access::public_,
-                   false,
-                   typeid (XSCRT::Type));
-
-    map.insert (std::make_pair (id, info));
+    map.try_emplace (id, std::move (info));
   }
 
-
   template <typename C>
-  inline
-  TypeInfoInitializer<C>::
-  TypeInfoInitializer (XSCRT::ExtendedTypeInfoMap& map)
+  inline TypeInfoInitializer<C>::TypeInfoInitializer (XSCRT::ExtendedTypeInfoMap &map)
   {
-    using XSCRT::TypeId;
-    using XSCRT::ExtendedTypeInfo;
-
     // XSCRT::Type
-    //
     {
-      TypeId id (typeid (XSCRT::Type));
-      map.insert (std::make_pair (id, ExtendedTypeInfo (id)));
+      XSCRT::TypeId const id (typeid (XSCRT::Type));
+      map.try_emplace (id, id);
     }
 
-    //@@ VC6
+    add_info<byte> (map);
+    add_info<unsignedByte> (map);
 
-    add_info<byte> (map, 0);
-    add_info<unsignedByte> (map, 0);
+    add_info<short_> (map);
+    add_info<unsignedShort> (map);
 
-    add_info<short_> (map, 0);
-    add_info<unsignedShort> (map, 0);
+    add_info<int_> (map);
+    add_info<unsignedInt> (map);
 
-    add_info<int_> (map, 0);
-    add_info<unsignedInt> (map, 0);
+    add_info<long_> (map);
+    add_info<unsignedLong> (map);
 
-    add_info<long_> (map, 0);
-    add_info<unsignedLong> (map, 0);
+    add_info<boolean> (map);
 
-    add_info<boolean> (map, 0);
+    add_info<float_> (map);
+    add_info<double_> (map);
 
-    add_info<float_> (map, 0);
-    add_info<double_> (map, 0);
+    add_info<string<C>> (map);
 
-    add_info<string<C> > (map, 0);
+    add_info<normalizedString<C>, string<C>> (map);
+    add_info<token<C>, normalizedString<C>> (map);
+    add_info<NMTOKEN<C>, token<C>> (map);
+    add_info<Name<C>, token<C>> (map);
+    add_info<NCName<C>, Name<C>> (map);
+    add_info<QName<C>, Name<C>> (map);
 
-    add_info<normalizedString<C> > (map, 0);
-    add_info<token<C> > (map, 0);
-    add_info<NMTOKEN<C> > (map, 0);
-    add_info<Name<C> > (map, 0);
-    add_info<NCName<C> > (map, 0);
-    add_info<QName<C> > (map, 0);
-
-    add_info<ID<C> > (map, 0);
+    add_info<ID<C>, NCName<C>> (map);
 
     // IDREF_Base
-    //
     {
-      TypeId id (typeid (IDREF_Base));
-      ExtendedTypeInfo info (id);
+      XSCRT::TypeId const id (typeid (IDREF_Base));
+      XSCRT::ExtendedTypeInfo info (id);
 
-      info.add_base (ExtendedTypeInfo::Access::public_,
-                     false,
-                     typeid (XSCRT::Type));
+      info.add_base (XSCRT::ExtendedTypeInfo::Access::public_, false, typeid (XSCRT::Type));
 
-      map.insert (std::make_pair (id, info));
+      map.try_emplace (id, std::move (info));
     }
 
     // IDREF
-    //
     {
-      TypeId id (typeid (IDREF<C>));
-      ExtendedTypeInfo info (id);
+      XSCRT::TypeId const id (typeid (IDREF<C>));
+      XSCRT::ExtendedTypeInfo info (id);
 
-      info.add_base (ExtendedTypeInfo::Access::public_,
-                     false,
-                     typeid (IDREF_Base));
+      info.add_base (XSCRT::ExtendedTypeInfo::Access::public_, false, typeid (IDREF_Base));
 
-      map.insert (std::make_pair (id, info));
+      map.try_emplace (id, std::move (info));
     }
   }
 }

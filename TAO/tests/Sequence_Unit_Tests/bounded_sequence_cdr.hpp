@@ -2,17 +2,17 @@
 #define guard_bounded_sequence_cdr
 /**
  * @file
- *
  * @brief Extract the sequence
- *
  * @author Carlos O'Ryan
  * @author Johnny Willemsen
  */
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-namespace TAO {
-  namespace details {
+namespace TAO
+{
+  namespace details
+  {
     template <typename stream, typename sequence>
     bool extract_bounded_sequence(stream & strm, sequence & target) {
       ::CORBA::ULong new_length;
@@ -26,7 +26,7 @@ namespace TAO {
          return false;
       }
       sequence tmp;
-      tmp.length(new_length);
+      tmp.length (new_length);
       typename sequence::value_type * buffer = tmp.get_buffer();
       for(CORBA::ULong i = 0; i < new_length; ++i) {
         if (!(strm >> buffer[i])) {
@@ -38,8 +38,9 @@ namespace TAO {
     }
 
     template <typename stream, typename sequence>
-    bool insert_bounded_sequence(stream & strm, const sequence & source) {
-      const ::CORBA::ULong length = source.length ();
+    bool insert_bounded_sequence (stream &strm, sequence const &source)
+    {
+      ::CORBA::ULong const length = source.length ();
       if (!(strm << length)) {
         return false;
       }

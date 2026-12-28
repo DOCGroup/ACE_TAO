@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file ThreadStrategyORBControl.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
 #ifndef TAO_THREADSTRATEGYORBCONTROL_H
 #define TAO_THREADSTRATEGYORBCONTROL_H
 
@@ -30,6 +24,12 @@ namespace TAO
     class ThreadStrategyORBControl : public ThreadStrategy
     {
     public:
+      ThreadStrategyORBControl () = default;
+      ThreadStrategyORBControl (ThreadStrategyORBControl const &) = delete;
+      ThreadStrategyORBControl &operator= (ThreadStrategyORBControl const &) = delete;
+      ThreadStrategyORBControl (ThreadStrategyORBControl &&) = delete;
+      ThreadStrategyORBControl &operator= (ThreadStrategyORBControl &&) = delete;
+
       int enter () override;
 
       int exit () override;

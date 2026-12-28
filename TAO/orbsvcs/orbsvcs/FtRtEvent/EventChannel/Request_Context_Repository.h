@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Request_Context_Repository.h
- *
+ *  @file Request_Context_Repository.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 
 #ifndef REQUEST_CONTEXT_REPOSITORY_H
 #define REQUEST_CONTEXT_REPOSITORY_H
@@ -25,13 +20,13 @@ class TAO_FTEC_Event_Channel_Impl;
 namespace PortableInterceptor
 {
   class ORBInitInfo;
-  typedef ORBInitInfo *ORBInitInfo_ptr;
+  using ORBInitInfo_ptr = ORBInitInfo *;
 
   class ServerRequestInfo;
-  typedef ServerRequestInfo *ServerRequestInfo_ptr;
+  using ServerRequestInfo_ptr = ServerRequestInfo *;
 
   class ClientRequestInfo;
-  typedef ClientRequestInfo *ClientRequestInfo_ptr;
+  using ClientRequestInfo_ptr = ClientRequestInfo *;
 }
 
 /**
@@ -53,15 +48,14 @@ public:
    */
   void allocate_slots(PortableInterceptor::ORBInitInfo_ptr info);
 
-
   void generate_object_id(FtRtecEventChannelAdmin::ObjectId& object_id);
-  void set_object_id(const FtRtecEventChannelAdmin::ObjectId& object_id);
+  void set_object_id(FtRtecEventChannelAdmin::ObjectId const& object_id);
   FtRtecEventChannelAdmin::ObjectId_var get_object_id();
   FtRtecEventChannelAdmin::ObjectId_var
     get_object_id(PortableInterceptor::ServerRequestInfo_ptr ri);
 
   void set_cached_result(PortableInterceptor::ServerRequestInfo_ptr ri,
-                         const CORBA::Any& result);
+                         CORBA::Any const& result);
 
   CORBA::Any_ptr get_cached_result();
   bool is_executed_request();

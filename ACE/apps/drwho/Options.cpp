@@ -25,7 +25,7 @@ int Options::max_server_timeout = 5;
 char *Options::program_name;
 
 // Default name of file that stores friend info.
-const char *Options::friend_file = FRIEND_FILE;
+char const *Options::friend_file = FRIEND_FILE;
 
 void
 Options::print_usage_and_die (int long_msg)
@@ -106,10 +106,12 @@ Options::set_options (int argc, char *argv[])
           break;
         case 'F':
           if (Multicast_Manager::insert_hosts_from_file (getopt.opt_arg ()) < 0)
-            ACE_DEBUG ((LM_DEBUG,
-                        "%p%a\n",
-                        Options::program_name,
-                        1));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "%p%a\n",
+                          Options::program_name,
+                          1));
+            }
           add_default_hosts = 0;
           break;
         case 'H':
@@ -153,5 +155,7 @@ Options::set_options (int argc, char *argv[])
     }
 
   if (Options::get_opt (Options::REMOTE_USAGE) && add_default_hosts)
+  {
     Multicast_Manager::insert_default_hosts ();
+  }
 }

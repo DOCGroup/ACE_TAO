@@ -1,38 +1,30 @@
-
-//=============================================================================
 /**
- *  @file    argument_invoke.cpp
+ *  @file argument_invoke.cpp
  *
- *  Visitor to pass arguments to the CDR operators. This one helps in
+ *  @brief Visitor to pass arguments to the CDR operators. This one helps in
  *  generating the && and the , at the right place. This one is for the
  *  client stub side.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "operation.h"
 
-// ************************************************************
 // operation visitor to handle the passing of arguments to the CDR operators
-// ************************************************************
 
 be_visitor_operation_argument_invoke::be_visitor_operation_argument_invoke (
     be_visitor_context
     *ctx)
-  : be_visitor_operation_argument (ctx),
-    last_arg_printed_ (be_visitor_operation_argument_invoke::TAO_ARG_NONE)
+  : be_visitor_operation_argument (ctx)
 {
 }
 
-be_visitor_operation_argument_invoke::~be_visitor_operation_argument_invoke ()
-{
-}
+be_visitor_operation_argument_invoke::~be_visitor_operation_argument_invoke () = default;
 
 int
 be_visitor_operation_argument_invoke::pre_process (be_decl *bd)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   be_argument *arg = dynamic_cast<be_argument*> (bd);
 
@@ -53,7 +45,9 @@ be_visitor_operation_argument_invoke::pre_process (be_decl *bd)
         {
           if (this->last_arg_printed_ !=
               be_visitor_operation_argument_invoke::TAO_ARG_NONE)
+          {
             *os << " &&" << be_nl;
+          }
         }
       else if (this->ctx_->sub_state () == TAO_CodeGen::TAO_CDR_INPUT)
         {
@@ -65,13 +59,17 @@ be_visitor_operation_argument_invoke::pre_process (be_decl *bd)
         {
           if (this->last_arg_printed_ !=
               be_visitor_operation_argument_invoke::TAO_ARG_NONE)
+          {
             *os << " &&" << be_nl;
+          }
         }
       else if (this->ctx_->sub_state () == TAO_CodeGen::TAO_CDR_INPUT)
         {
           if (this->last_arg_printed_ !=
               be_visitor_operation_argument_invoke::TAO_ARG_NONE)
+          {
             *os << " &&" << be_nl;
+          }
         }
       break;
     case AST_Argument::dir_OUT:
@@ -83,7 +81,9 @@ be_visitor_operation_argument_invoke::pre_process (be_decl *bd)
         {
           if (this->last_arg_printed_ !=
               be_visitor_operation_argument_invoke::TAO_ARG_NONE)
+          {
             *os << " &&" << be_nl;
+          }
         }
       break;
     }

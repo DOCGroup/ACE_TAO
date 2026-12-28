@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Reconfig_Scheduler_T.h
- *
+ *  @file Reconfig_Scheduler_T.h
  *  @author  Chris Gill <cdgill@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_RECONFIG_SCHEDULER_T_H
 #define TAO_RECONFIG_SCHEDULER_T_H
@@ -23,61 +17,60 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+/**
+ * A servant for RtecScheduler::Scheduler that can be initialized
+ * and run solely with precomputed scheduling information, but is also
+ * designed to perform efficient recomputation of scheduling info
+ * in the face of run-time changes to RT_Infos in the schedule.
+ *
+ * This class implements the TAO scheduling service.  It has
+ * the ability to accept and use precomputed scheduling information
+ * with deterministic performance once the schedule is fully configured.
+ * It also provides efficient and flexible lookup and computation
+ * during schedule configuration, so that it can be used during
+ * both schedule configuration and run-time phases of operation.
+ */
+
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK>
 class TAO_Reconfig_Scheduler :
   public POA_RtecScheduler::Scheduler
-  // = TITLE
-  //   A servant for RtecScheduler::Scheduler that can be initialized
-  //   and run solely with precomputed scheduling information, but is also
-  //   designed to perform efficient recomputation of scheduling info
-  //   in the face of run-time changes to RT_Infos in the schedule.
-  //
-  // = DESCRIPTION
-  //   This class implements the TAO scheduling service.  It has
-  //   the ability to accept and use precomputed scheduling information
-  //   with deterministic performance once the schedule is fully configured.
-  //   It also provides efficient and flexible lookup and computation
-  //   during schedule configuration, so that it can be used during
-  //   both schedule configuration and run-time phases of operation.
-  //
 {
 public:
   /// Type of map used for O(1) lookup of RT_Infos by their handles.
-  typedef ACE_Hash_Map_Manager_Ex<RtecScheduler::handle_t,
-                                  TAO_RT_Info_Ex *,
-                                  ACE_Hash<RtecScheduler::handle_t>,
-                                  ACE_Equal_To<RtecScheduler::handle_t>,
-                                  ACE_LOCK> RT_INFO_MAP;
+  using RT_INFO_MAP = ACE_Hash_Map_Manager_Ex<RtecScheduler::handle_t,
+                                              TAO_RT_Info_Ex *,
+                                              ACE_Hash<RtecScheduler::handle_t>,
+                                              ACE_Equal_To<RtecScheduler::handle_t>,
+                                              ACE_LOCK>;
 
   /// Type of tree used for O(log n) lookup of RT_Infos by their names.
-  typedef ACE_RB_Tree<const char *,
-                      TAO_RT_Info_Ex*,
-                      ACE_Less_Than<const char *>,
-                      ACE_LOCK> RT_INFO_TREE;
+  using RT_INFO_TREE = ACE_RB_Tree<char const *,
+                                  TAO_RT_Info_Ex *,
+                                  ACE_Less_Than<char const *>,
+                                  ACE_LOCK>;
 
   /// Type of map used for O(1) lookup of Config_Infos by their priorities.
-  typedef ACE_Hash_Map_Manager_Ex<RtecScheduler::Preemption_Priority_t,
-                                  RtecScheduler::Config_Info*,
-                                  ACE_Hash<RtecScheduler::Preemption_Priority_t>,
-                                  ACE_Equal_To<RtecScheduler::Preemption_Priority_t>,
-                                  ACE_LOCK> CONFIG_INFO_MAP;
+  using CONFIG_INFO_MAP = ACE_Hash_Map_Manager_Ex<RtecScheduler::Preemption_Priority_t,
+                                                  RtecScheduler::Config_Info *,
+                                                  ACE_Hash<RtecScheduler::Preemption_Priority_t>,
+                                                  ACE_Equal_To<RtecScheduler::Preemption_Priority_t>,
+                                                  ACE_LOCK>;
 
   /// Type of map used for O(1) lookup of RT_Info
   /// dependency sets by caller or called handle.
-  typedef ACE_Hash_Map_Manager_Ex<RtecScheduler::handle_t,
-                                  RtecScheduler::Dependency_Set*,
-                                  ACE_Hash<RtecScheduler::handle_t>,
-                                  ACE_Equal_To<RtecScheduler::handle_t>,
-                                  ACE_LOCK> DEPENDENCY_SET_MAP;
+  using DEPENDENCY_SET_MAP = ACE_Hash_Map_Manager_Ex<RtecScheduler::handle_t,
+                                                      RtecScheduler::Dependency_Set *,
+                                                      ACE_Hash<RtecScheduler::handle_t>,
+                                                      ACE_Equal_To<RtecScheduler::handle_t>,
+                                                      ACE_LOCK>;
 
   /// Type of iterator for traversal of RT_Info dependency sets by
   /// caller or called handle.
-  typedef typename DEPENDENCY_SET_MAP::ITERATOR DEPENDENCY_SET_MAP_ITERATOR;
+  using DEPENDENCY_SET_MAP_ITERATOR = typename DEPENDENCY_SET_MAP::ITERATOR;
 
-  /// Default constructor.
   TAO_Reconfig_Scheduler (int enforce_schedule_stability = 0,
-                          const CORBA::Double & critical_utilization_threshold = 1.0,
-                          const CORBA::Double & noncritical_utilization_threshold = 1.1);
+                          CORBA::Double const & critical_utilization_threshold = 1.0,
+                          CORBA::Double const & noncritical_utilization_threshold = 1.1);
 
   /// Constructor. Initialize the scheduler from POD_Config_Info, POD_RT_Info,
   /// and POD_Dependency arrays, plus schedule stability flags.
@@ -89,11 +82,15 @@ public:
                           ACE_Scheduler_Factory::POD_Dependency_Info dependency_info[],
                           u_long stability_flags,
                           int enforce_schedule_stability = 0,
-                          const CORBA::Double & critical_utilization_threshold = 1.0,
-                          const CORBA::Double & noncritical_utilization_threshold = 1.1);
+                          CORBA::Double const & critical_utilization_threshold = 1.0,
+                          CORBA::Double const & noncritical_utilization_threshold = 1.1);
 
-  /// Destructor.
-  ~TAO_Reconfig_Scheduler ();
+  ~TAO_Reconfig_Scheduler () override;
+
+  TAO_Reconfig_Scheduler (TAO_Reconfig_Scheduler const &) = delete;
+  TAO_Reconfig_Scheduler (TAO_Reconfig_Scheduler &&) = delete;
+  TAO_Reconfig_Scheduler &operator= (TAO_Reconfig_Scheduler const &) = delete;
+  TAO_Reconfig_Scheduler &operator= (TAO_Reconfig_Scheduler &&) = delete;
 
   /// Initializes the scheduler with the passed information.
   int init (int config_count,
@@ -113,17 +110,17 @@ public:
    * RT_Info is returned.  If the RT_Info already exists, an exception
    * is thrown.
    */
-  virtual RtecScheduler::handle_t create (const char * entry_point);
+  RtecScheduler::handle_t create (char const * entry_point) override;
 
   /// Lookup a handle for an RT_Info, and return its handle, or an error
   /// value if it's not present.
-  virtual RtecScheduler::handle_t lookup (const char * entry_point);
+  RtecScheduler::handle_t lookup (char const * entry_point) override;
 
   /// Return a pointer to the RT_Info corresponding to the passed handle.
-  virtual RtecScheduler::RT_Info* get (RtecScheduler::handle_t handle);
+  RtecScheduler::RT_Info* get (RtecScheduler::handle_t handle) override;
 
   /// Set characteristics of the RT_Info corresponding to the passed handle.
-  virtual void set (::RtecScheduler::handle_t handle,
+  void set (::RtecScheduler::handle_t handle,
                     ::RtecScheduler::Criticality_t criticality,
                     ::RtecScheduler::Time time,
                     ::RtecScheduler::Time typical_time,
@@ -132,10 +129,10 @@ public:
                     ::RtecScheduler::Importance_t importance,
                     ::RtecScheduler::Quantum_t quantum,
                     ::RtecScheduler::Threads_t threads,
-                    ::RtecScheduler::Info_Type_t info_type);
+                    ::RtecScheduler::Info_Type_t info_type) override;
 
   /// Reset characteristics of the RT_Info corresponding to the passed handle.
-  virtual void reset (RtecScheduler::handle_t handle,
+  void reset (RtecScheduler::handle_t handle,
                       RtecScheduler::Criticality_t criticality,
                       RtecScheduler::Time time,
                       RtecScheduler::Time typical_time,
@@ -144,15 +141,15 @@ public:
                       RtecScheduler::Importance_t importance,
                       RtecScheduler::Quantum_t quantum,
                       CORBA::Long threads,
-                      RtecScheduler::Info_Type_t info_type);
+                      RtecScheduler::Info_Type_t info_type) override;
 
   /// Set characteristics of the RT_Infos corresponding to the passed handles.
   /// Tuples are added in the case of existing and/or multiple definitions.
-  virtual void set_seq (const RtecScheduler::RT_Info_Set& infos);
+  void set_seq (RtecScheduler::RT_Info_Set const & infos) override;
 
   /// Reset characteristics of the RT_Infos corresponding to the passed handles.
   /// Tuples are replaced in the case of existing and/or multiple definitions.
-  virtual void reset_seq (const RtecScheduler::RT_Info_Set& infos);
+  void reset_seq (RtecScheduler::RT_Info_Set const & infos) override;
 
   /**
    * Replace all RT_Infos, resetting characteristics of the RT_Infos
@@ -160,50 +157,50 @@ public:
    * reset to their uninitialized values, i.e., the same they have
    * just after the create call.
    */
-  virtual void replace_seq (const RtecScheduler::RT_Info_Set& infos);
+  void replace_seq (RtecScheduler::RT_Info_Set const & infos) override;
 
   /// Returns the priority and subpriority values assigned to an RT_Info,
   /// based on its handle.
-  virtual void priority (RtecScheduler::handle_t handle,
+  void priority (RtecScheduler::handle_t handle,
                          RtecScheduler::OS_Priority& o_priority,
                          RtecScheduler::Preemption_Subpriority_t& p_subpriority,
-                         RtecScheduler::Preemption_Priority_t& p_priority);
+                         RtecScheduler::Preemption_Priority_t& p_priority) override;
 
   /// Returns the priority and subpriority values assigned to an RT_Info,
   /// based on its entry point name.
-  virtual void entry_point_priority (const char * entry_point,
+  void entry_point_priority (char const * entry_point,
                                      RtecScheduler::OS_Priority& o_priority,
                                      RtecScheduler::Preemption_Subpriority_t& p_subpriority,
-                                     RtecScheduler::Preemption_Priority_t& p_priority);
+                                     RtecScheduler::Preemption_Priority_t& p_priority) override;
 
   /// This method registers a dependency between two RT_Infos.
-  virtual void add_dependency (RtecScheduler::handle_t handle,
+  void add_dependency (RtecScheduler::handle_t handle,
                                RtecScheduler::handle_t dependency,
                                CORBA::Long number_of_calls,
-                               RtecScheduler::Dependency_Type_t dependency_type);
+                               RtecScheduler::Dependency_Type_t dependency_type) override;
 
   /// This method removes a dependency between two RT_Infos.
-  virtual void remove_dependency (RtecScheduler::handle_t handle,
+  void remove_dependency (RtecScheduler::handle_t handle,
                                   RtecScheduler::handle_t dependency,
                                   CORBA::Long number_of_calls,
-                                  RtecScheduler::Dependency_Type_t dependency_type);
+                                  RtecScheduler::Dependency_Type_t dependency_type) override;
 
   /// This method sets the enable state of a dependency between two RT_Infos.
-  virtual void set_dependency_enable_state (RtecScheduler::handle_t handle,
+  void set_dependency_enable_state (RtecScheduler::handle_t handle,
                                             RtecScheduler::handle_t dependency,
                                             CORBA::Long number_of_calls,
                                             RtecScheduler::Dependency_Type_t dependency_type,
-                                            RtecScheduler::Dependency_Enabled_Type_t enabled);
+                                            RtecScheduler::Dependency_Enabled_Type_t enabled) override;
 
   /// This method sets the enable state of a sequence of dependencies.
-  virtual void set_dependency_enable_state_seq (const RtecScheduler::Dependency_Set & dependencies);
+  void set_dependency_enable_state_seq (RtecScheduler::Dependency_Set const & dependencies) override;
 
   /// This method enables or disables an RT_Info.
-  virtual void set_rt_info_enable_state (RtecScheduler::handle_t handle,
-                                         RtecScheduler::RT_Info_Enabled_Type_t enabled);
+  void set_rt_info_enable_state (RtecScheduler::handle_t handle,
+                                 RtecScheduler::RT_Info_Enabled_Type_t enabled) override;
 
   /// This method enables or disables a sequence of RT_Infos.
-  virtual void set_rt_info_enable_state_seq (const RtecScheduler::RT_Info_Enable_State_Pair_Set & pair_set);
+  void set_rt_info_enable_state_seq (RtecScheduler::RT_Info_Enable_State_Pair_Set const & pair_set) override;
 
   /**
    * If information has been added or changed since the last stable
@@ -211,35 +208,34 @@ public:
    * to be computed for all registered RT_Infos.  If the schedule is
    * already stable, this is a no-op.
    */
-  virtual void compute_scheduling (CORBA::Long minimum_priority,
+  void compute_scheduling (CORBA::Long minimum_priority,
                                    CORBA::Long maximum_priority,
                                    RtecScheduler::RT_Info_Set_out infos,
                                    RtecScheduler::Dependency_Set_out dependencies,
                                    RtecScheduler::Config_Info_Set_out configs,
-                                   RtecScheduler::Scheduling_Anomaly_Set_out anomalies);
+                                   RtecScheduler::Scheduling_Anomaly_Set_out anomalies) override;
 
   /// Recomputes the scheduling priorities, etc.
-  virtual void recompute_scheduling (CORBA::Long minimum_priority,
+  void recompute_scheduling (CORBA::Long minimum_priority,
                                      CORBA::Long maximum_priority,
-                                     RtecScheduler::Scheduling_Anomaly_Set_out anomalies);
+                                     RtecScheduler::Scheduling_Anomaly_Set_out anomalies) override;
 
   /// Returns the set of rt_infos, with their assigned priorities (as
   /// of the last schedule re-computation).
-  virtual void get_rt_info_set (RtecScheduler::RT_Info_Set_out infos);
+  void get_rt_info_set (RtecScheduler::RT_Info_Set_out infos) override;
 
   /// Returns the set of rt_infos, with their assigned priorities (as
   /// of the last schedule re-computation).
-  virtual void get_dependency_set (RtecScheduler::Dependency_Set_out dependencies);
+  void get_dependency_set (RtecScheduler::Dependency_Set_out dependencies) override;
 
   /// Returns the set of config_infos, describing the appropriate
   /// number, types, and priority levels for the dispatching lanes.
-  virtual void get_config_info_set (RtecScheduler::Config_Info_Set_out configs);
-
+  void get_config_info_set (RtecScheduler::Config_Info_Set_out configs) override;
 
   /// Provides the thread priority and queue type for the given priority level.
-  virtual void dispatch_configuration (RtecScheduler::Preemption_Priority_t p_priority,
+  void dispatch_configuration (RtecScheduler::Preemption_Priority_t p_priority,
                                        RtecScheduler::OS_Priority& o_priority,
-                                       RtecScheduler::Dispatching_Type_t & d_type);
+                                       RtecScheduler::Dispatching_Type_t & d_type) override;
 
   /**
    * Returns the last priority number assigned to an operation in the
@@ -247,12 +243,12 @@ public:
    * of scheduled priorities.  All scheduled priorities range from 0
    * to the number returned, inclusive.
    */
-  virtual RtecScheduler::Preemption_Priority_t last_scheduled_priority ();
+  RtecScheduler::Preemption_Priority_t last_scheduled_priority () override;
 
   /// Provides the set of Config_Infos associated with the current schedule.
-  virtual void get_config_infos (RtecScheduler::Config_Info_Set_out configs);
+  void get_config_infos (RtecScheduler::Config_Info_Set_out configs) override;
 
-  // = Accessors that allow controlled relaxations of encapsulation.
+  /// Accessors that allow controlled relaxations of encapsulation.
 
   /// Accesses scheduling strategy for the reconfig scheduler.
   RECONFIG_SCHED_STRATEGY & sched_strategy ();
@@ -298,13 +294,13 @@ public:
   CORBA::Double noncritical_utilization_threshold ();
 
   /// Mutator for noncritical task utilization threshold.
-  void noncritical_utilization_threshold (const CORBA::Double &);
+  void noncritical_utilization_threshold (CORBA::Double const &);
 
   /// Accessor for critical task utilization threshold.
   CORBA::Double critical_utilization_threshold ();
 
   /// Mutator for critical task utilization threshold.
-  void critical_utilization_threshold (const CORBA::Double &);
+  void critical_utilization_threshold (CORBA::Double const &);
 
 protected:
   // @@ TO DO: use a memento to save and restore scheduler state without
@@ -314,32 +310,30 @@ protected:
   //           these flags.  Do these still correctly reflect the phases
   //           of the computation?
 
+  /// Flags indicating stability conditions of schedule.
   enum Stability_Flags
   {
-    // This should always be zero.
+    /// This should always be zero.
     SCHED_ALL_STABLE = 0x00UL,
 
     // Individual stability flags, each of
     // which should have a distinct bit value.
 
-    // Utilization may need to be recomputed.
+    /// Utilization may need to be recomputed.
     SCHED_UTILIZATION_NOT_STABLE = 0x01UL,
 
-    // Priorities may need to be recomputed.
+    /// Priorities may need to be recomputed.
     SCHED_PRIORITY_NOT_STABLE = 0x02UL,
 
-    // Characteristics may need to be repropagated.
+    /// Characteristics may need to be repropagated.
     SCHED_PROPAGATION_NOT_STABLE = 0x04UL,
 
-    // This should be the disjunction of
-    // all the individual stability flags.
+    /// This should be the disjunction of all individual stability flags.
     SCHED_NONE_STABLE =
       SCHED_UTILIZATION_NOT_STABLE |
       SCHED_PRIORITY_NOT_STABLE |
       SCHED_PROPAGATION_NOT_STABLE
   };
-  // Flags indicating stability conditions of schedule.
-
   /**
    * Internal method to create an RT_Info.  If it does not exist, a
    * new RT_Info is created and inserted into the schedule, and the
@@ -347,7 +341,7 @@ protected:
    * exists, then if the ignore_duplicates flag is set, the handle
    * is simply returned; otherwise, an exception is thrown.
    */
-  TAO_RT_Info_Ex * create_i (const char * entry_point,
+  TAO_RT_Info_Ex * create_i (char const * entry_point,
                              RtecScheduler::handle_t handle,
                              int ignore_duplicates);
 
@@ -365,7 +359,7 @@ protected:
 
   /// Internal method to look up a handle for an RT_Info, and return
   /// its handle, or an exception if it's not present.
-  virtual RtecScheduler::handle_t lookup_i (const char * entry_point);
+  virtual RtecScheduler::handle_t lookup_i (char const * entry_point);
 
   /// Internal method to return the priority and subpriority
   /// values assigned to an RT_Info, based on its handle.
@@ -406,7 +400,6 @@ protected:
                                               RtecScheduler::Dependency_Type_t dependency_type,
                                               RtecScheduler::Dependency_Enabled_Type_t enabled);
 
-
   /// This method installs a dependency in a dependency set map.
   virtual void map_dependency_i
                  (RtecScheduler::handle_t key,
@@ -444,7 +437,6 @@ protected:
   /// rate tuples.
   void perform_admission_i ();
 
-
   /**
    * Traverses criticality dependency graph, assigning a topological
    * ordering.  Resets DFS map entries, do DFS traversal, constructs
@@ -452,10 +444,8 @@ protected:
    */
   void crit_dfs_traverse_i ();
 
-
   /// Propagates criticalities.
   void propagate_criticalities_i ();
-
 
   /// Propagates effective execution time and period, sets total frame size.
   void propagate_characteristics_i ();
@@ -474,9 +464,8 @@ protected:
 /* WSOA merge - commented out
   virtual void compute_utilization_i ();
 
-
   /// Helper method to give an RT_Info some reasonable default values
-  /// = Protected class members.
+  /// Protected class members.
   static void init_rt_info (RtecScheduler::RT_Info &rt_info);
 */
 
@@ -530,7 +519,7 @@ protected:
    * order and then priority order at various points
    * during schedule computation.
    */
-  TAO_Reconfig_Scheduler_Entry ** entry_ptr_array_;
+  TAO_Reconfig_Scheduler_Entry ** entry_ptr_array_ {};
 
   /// Size of the array of scheduling entry pointers.
   long entry_ptr_array_size_;
@@ -542,7 +531,7 @@ protected:
    * order and then priority order at various points
    * during schedule computation.
    */
-  TAO_RT_Info_Tuple ** tuple_ptr_array_;
+  TAO_RT_Info_Tuple ** tuple_ptr_array_ {};
 
   /// Size of the array of scheduling entry pointers.
   long tuple_ptr_array_size_;
@@ -586,14 +575,12 @@ protected:
   ACE_LOCK mutex_;
 };
 
-
+/// Ensures that the scheduling pointer arrays have room, expanding them
+/// eagerly to minimize allocation overhead at the cost of some unused space.
 template <class ARRAY_ELEMENT_TYPE> void
 maintain_scheduling_array (ARRAY_ELEMENT_TYPE ** & current_ptr_array,
                            long & current_ptr_array_size,
                            RtecScheduler::handle_t handle);
-// Helper function: makes sure there is room in the scheduling pointer
-// arrays.  This function expands the array eagerly, to minimize time
-// overhead for memory allocation (at a cost of some unused space).
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

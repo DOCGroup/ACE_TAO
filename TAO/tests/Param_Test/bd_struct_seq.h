@@ -1,28 +1,19 @@
-
-//=============================================================================
 /**
- *  @file    bd_struct_seq.h
- *
- *   Tests bounded struct sequence
- *
+ *  @file bd_struct_seq.h
+ *   @brief Tests bounded struct sequence
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_BOUNDED_STRUCT_SEQUENCE_H
 #define PARAM_TEST_BOUNDED_STRUCT_SEQUENCE_H
 
 #include "param_testC.h"
 
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
-//           test bounded sequence of structs
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+/// test bounded sequence of structs
 
 class Test_Bounded_Struct_Sequence
 {
 public:
-  /// ctor
   Test_Bounded_Struct_Sequence ();
 
   /// dtor
@@ -32,7 +23,7 @@ public:
   int run_sii_test (Param_Test_ptr objref);
 
   /// return operation name
-  const char *opname () const;
+  char const *opname () const;
 
   /// set values for parameters
   int init_parameters (Param_Test_ptr objref);

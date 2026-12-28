@@ -1,10 +1,7 @@
-// -*- C++ -*-
-
-// ============================================================================
 /**
  * @file CORBA_macros.h
  *
- *   Writing code that is portable between platforms with or without
+ *   @brief Writing code that is portable between platforms with or without
  *   native C++ exceptions is hard.  The following macros offer some
  *   help on this task, mostly oriented to making the ORB code and the
  *   IDL generated code portable.
@@ -13,9 +10,6 @@
  *  @author Aniruddha Gokhale  <gokhale@sahyadri.research.bell-labs.com>
  *  @author Carlos O'Ryan  <coryan@uci.edu>, et al.
  */
-// ============================================================================
-
-// Macros for handling CORBA exceptions.
 
 #ifndef ACE_CORBA_MACROS_H
 #define ACE_CORBA_MACROS_H

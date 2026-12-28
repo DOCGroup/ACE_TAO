@@ -1,14 +1,10 @@
 package GNUDependencyWriter;
 
-# ************************************************************
 # Description   : Generates GNU Makefile dependencies.
 # Author        : Chad Elliott
 # Create Date   : 2/10/2002
-# ************************************************************
 
-# ************************************************************
 # Pragmas
-# ************************************************************
 
 use strict;
 use DependencyWriter;
@@ -16,9 +12,7 @@ use DependencyWriter;
 use vars qw(@ISA);
 @ISA = qw(DependencyWriter);
 
-# ************************************************************
 # Subroutine Section
-# ************************************************************
 
 sub process {
   my($objects) = $_[1];

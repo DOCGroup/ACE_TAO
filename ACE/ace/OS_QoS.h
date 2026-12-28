@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   OS_QoS.h
- *
+ *  @file OS_QoS.h
  *  @brief  Contains OS specific data structures for QoS networking.
- *
  *  @author Craig Rodrigues  <crodrigu@bbn.com>
  */
-//=============================================================================
 
 #ifndef ACE_OS_QOS_H
 #define ACE_OS_QOS_H
@@ -26,7 +20,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0) && defined (ACE_HAS_WINSOCK2_GQOS)
-typedef SERVICETYPE ACE_SERVICE_TYPE;
+using ACE_SERVICE_TYPE = SERVICETYPE;
 #else
 using ACE_SERVICE_TYPE = unsigned long;
 #endif /* ACE_HAS_WINSOCK2 && ACE_HAS_WINSOCK2 != 0 */
@@ -164,7 +158,6 @@ class ACE_Export ACE_Flow_Spec
 #endif /* ACE_HAS_WINSOCK2 */
 {
 public:
-  /// Default constructor.
   ACE_Flow_Spec ();
 
   /// Constructor that initializes all the fields.
@@ -269,7 +262,6 @@ class ACE_Export ACE_QoS
 #endif /* ACE_HAS_WINSOCK2 */
 {
 public:
-  /// Constructor
   ACE_QoS ();
 
   /// Get the flow spec for data sending.
@@ -293,8 +285,8 @@ public:
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
 #else
 private:
-  ACE_Flow_Spec *sending_flowspec_;
-  ACE_Flow_Spec *receiving_flowspec_;
+  ACE_Flow_Spec *sending_flowspec_ {};
+  ACE_Flow_Spec *receiving_flowspec_ {};
 #endif
 };
 
@@ -302,26 +294,26 @@ private:
  * @class ACE_QoS_Params
  *
  * @brief Wrapper class that simplifies the information passed to the QoS
- * enabled <ACE_OS::connect> and <ACE_OS::join_leaf> methods.
+ * enabled @c ACE_OS::connect and @c ACE_OS::join_leaf methods.
  */
 class ACE_Export ACE_QoS_Params
 {
 public:
   /**
-   * Initialize the data members.  The <caller_data> is a pointer to
+   * Initialize the data members.  The @c caller_data is a pointer to
    * the user data that is to be transferred to the peer during
-   * connection establishment.  The <callee_data> is a pointer to the
+   * connection establishment.  The @c callee_data is a pointer to the
    * user data that is to be transferred back from the peer during
-   * connection establishment.  The_<socket_qos> is a pointer to the
+   * connection establishment.  The @a socket_qos is a pointer to the
    * flow specifications for the socket, one for each direction.  The
-   * <group_socket_qos> is a pointer to the flow speicfications for
-   * the socket group, if applicable.  The_@a flags indicate if we're a
+   * @c group_socket_qos is a pointer to the flow speicfications for
+   * the socket group, if applicable.  The @a flags indicate if we're a
    * sender, receiver, or both.
    */
-  ACE_QoS_Params (iovec *caller_data = 0,
-                  iovec *callee_data = 0,
-                  ACE_QoS *socket_qos = 0,
-                  ACE_QoS *group_socket_qos = 0,
+  ACE_QoS_Params (iovec *caller_data = nullptr,
+                  iovec *callee_data = nullptr,
+                  ACE_QoS *socket_qos = nullptr,
+                  ACE_QoS *group_socket_qos = nullptr,
                   unsigned long flags = 0);
 
   /// Get caller data.
@@ -379,27 +371,26 @@ private:
 // method.
 using ACE_QOS_CONDITION_FUNC = int (*)(iovec *, iovec *, ACE_QoS *, ACE_QoS *, iovec *, iovec *, ACE_SOCK_GROUP *, unsigned long);
 
-
 /**
  * @class ACE_Accept_QoS_Params
  *
  * @brief Wrapper class that simplifies the information passed to the QoS
- * enabled <ACE_OS::accept> method.
+ * enabled @c ACE_OS::accept method.
  */
 class ACE_Export ACE_Accept_QoS_Params
 {
 public:
   /**
-   * Initialize the data members.  The <qos_condition_callback> is the
+   * Initialize the data members.  The @c qos_condition_callback is the
    * address of an optional, application-supplied condition function
    * that will make an accept/reject decision based on the caller
    * information pass in as parameters, and optionally create or join
    * a socket group by assinging an appropriate value to the result
-   * parameter <g> of this function.  The <callback_data> data is
+   * parameter @c g of this function.  The @c callback_data data is
    * passed back to the application as a condition function parameter,
    * i.e., it is an Asynchronous Completion Token (ACT).
    */
-  ACE_Accept_QoS_Params (ACE_QOS_CONDITION_FUNC qos_condition_callback = 0,
+  ACE_Accept_QoS_Params (ACE_QOS_CONDITION_FUNC qos_condition_callback = nullptr,
                          unsigned long callback_data = 0);
 
   /// Get QoS condition callback.
@@ -420,7 +411,7 @@ private:
    * condition function that will make an accept/reject decision based
    * on the caller information pass in as parameters, and optionally
    * create or join a socket group by assinging an appropriate value
-   * to the result parameter <g> of this function.
+   * to the result parameter @c g of this function.
    */
   ACE_QOS_CONDITION_FUNC qos_condition_callback_;
 

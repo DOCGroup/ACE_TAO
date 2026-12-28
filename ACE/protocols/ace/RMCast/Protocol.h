@@ -4,6 +4,7 @@
 #define ACE_RMCAST_PROTOCOL_H
 
 #include <memory>
+#include <cstring>
 #include "ace/Bound_Ptr.h"
 
 #include "ace/Vector_T.h"
@@ -24,20 +25,21 @@ namespace ACE_RMCast
 {
   // Basic types.
   //
-  typedef ACE_CDR::UShort u16;
-  typedef ACE_CDR::ULong u32;
-  typedef ACE_CDR::ULongLong u64;
+  using u16 = ACE_CDR::UShort;
+  using u32 = ACE_CDR::ULong;
+  using u64 = ACE_CDR::ULongLong;
 
   // Protocol parameters
   //
   //
-  unsigned short const max_service_size = 60;  // service profiles (Part, SN,
-                                               // etc), sizes plus message size.
+  /// Maximum size of service profiles (Part, SN, etc.), including size fields
+  /// and the message size.
+  inline constexpr unsigned short max_service_size = 60;
 
   //
   //
   //
-  typedef ACE_INET_Addr Address;
+  using Address = ACE_INET_Addr;
 
   struct AddressHasher
   {
@@ -45,7 +47,7 @@ namespace ACE_RMCast
     operator() (Address const& a) const
     {
       unsigned long port (a.get_port_number ());
-      unsigned long ip (a.get_ip_address ());
+      unsigned long const ip (a.get_ip_address ());
 
       port <<= sizeof (unsigned long) - sizeof (unsigned short);
 
@@ -56,19 +58,18 @@ namespace ACE_RMCast
   //@@ Provide stream<< (Address const&)
   //
 
-  typedef ACE_OutputCDR ostream;
-  typedef ACE_SizeCDR sstream;
-  typedef ACE_InputCDR istream;
+  using ostream = ACE_OutputCDR;
+  using sstream = ACE_SizeCDR;
+  using istream = ACE_InputCDR;
 
   struct Profile;
 
-  typedef
-  ACE_Strong_Bound_Ptr<Profile, Mutex>
-  Profile_ptr;
+  using Profile_ptr = ACE_Strong_Bound_Ptr<Profile, Mutex>;
 
   struct Profile
   {
   public:
+    Profile& operator= (Profile const&) = delete;
     class Header
     {
     public:
@@ -110,10 +111,7 @@ namespace ACE_RMCast
     };
 
   public:
-    virtual
-    ~Profile ()
-    {
-    }
+    virtual ~Profile () = default;
 
     Profile_ptr
     clone ()
@@ -135,10 +133,6 @@ namespace ACE_RMCast
 
     virtual Profile_ptr
     clone_ () = 0;
-
-  private:
-    Profile&
-    operator= (Profile const&) = delete;
 
   public:
     u16
@@ -229,27 +223,24 @@ namespace ACE_RMCast
     return ss;
   }
 
-
   //
   //
   //
   class Message;
 
-  typedef
-  ACE_Strong_Bound_Ptr<Message, Mutex>
-  Message_ptr;
+  using Message_ptr = ACE_Strong_Bound_Ptr<Message, Mutex>;
 
   class Message
   {
-    typedef
-    ACE_Hash_Map_Manager<u16, Profile_ptr, ACE_Null_Mutex>
-    Profiles;
+    using Profiles = ACE_Hash_Map_Manager<u16, Profile_ptr, ACE_Null_Mutex>;
 
   public:
     Message ()
         : profiles_ (4)
     {
     }
+    Message (Message&&) = delete;
+    Message& operator= (Message&&) = delete;
 
     Message_ptr
     clone ()
@@ -306,16 +297,17 @@ namespace ACE_RMCast
     Profile const*
     find (u16 id) const
     {
-      Profiles::ENTRY* e = 0;
+      Profiles::ENTRY* e {};
 
-      if (profiles_.find (id, e) == -1) return 0;
+      if (profiles_.find (id, e) == -1)
+        {
+          return nullptr;
+        }
 
       return e->int_id_.get ();
     }
 
-    typedef
-    Profiles::const_iterator
-    ProfileIterator;
+    using ProfileIterator = Profiles::const_iterator;
 
     ProfileIterator
     begin () const
@@ -329,7 +321,7 @@ namespace ACE_RMCast
     {
       sstream ss;
 
-      u32 s (0);
+      u32 const s (0);
 
       ss << s;
 
@@ -345,7 +337,7 @@ namespace ACE_RMCast
     ostream&
     operator<< (ostream& os, Message const& m)
     {
-      u32 s (m.size ());
+      u32 const s (m.size ());
 
       os << s;
 
@@ -361,16 +353,14 @@ namespace ACE_RMCast
     Profiles profiles_;
   };
 
-  typedef ACE_Vector<Message_ptr, ACE_VECTOR_DEFAULT_SIZE> Messages;
+  using Messages = ACE_Vector<Message_ptr, ACE_VECTOR_DEFAULT_SIZE>;
 
   //
   //
   //
   struct From;
 
-  typedef
-  ACE_Strong_Bound_Ptr<From, Mutex>
-  From_ptr;
+  using From_ptr = ACE_Strong_Bound_Ptr<From, Mutex>;
 
   struct From : Profile
   {
@@ -402,8 +392,7 @@ namespace ACE_RMCast
     }
 
   protected:
-    virtual Profile_ptr
-    clone_ ()
+    Profile_ptr clone_ () override
     {
       Profile_ptr p (new From (*this));
       return p;
@@ -423,21 +412,19 @@ namespace ACE_RMCast
     }
 
   public:
-    virtual void
-    serialize_body (ostream& os) const
+    void serialize_body (ostream& os) const override
     {
-      u32 addr (address_.get_ip_address ());
-      u16 port (address_.get_port_number ());
+      u32 const addr (address_.get_ip_address ());
+      u16 const port (address_.get_port_number ());
 
       os << addr;
       os << port;
     }
 
-    virtual void
-    serialize_body (sstream& ss) const
+    void serialize_body (sstream& ss) const override
     {
-      u32 addr (0);
-      u16 port (0);
+      u32 const addr (0);
+      u16 const port (0);
 
       ss << addr;
       ss << port;
@@ -447,15 +434,12 @@ namespace ACE_RMCast
     Address address_;
   };
 
-
   //
   //
   //
   struct To;
 
-  typedef
-  ACE_Strong_Bound_Ptr<To, Mutex>
-  To_ptr;
+  using To_ptr = ACE_Strong_Bound_Ptr<To, Mutex>;
 
   struct To : Profile
   {
@@ -487,8 +471,7 @@ namespace ACE_RMCast
     }
 
   protected:
-    virtual Profile_ptr
-    clone_ ()
+    Profile_ptr clone_ () override
     {
       Profile_ptr p (new To (*this));
       return p;
@@ -508,21 +491,19 @@ namespace ACE_RMCast
     }
 
   public:
-    virtual void
-    serialize_body (ostream& os) const
+    void serialize_body (ostream& os) const override
     {
-      u32 addr (address_.get_ip_address ());
-      u16 port (address_.get_port_number ());
+      u32 const addr (address_.get_ip_address ());
+      u16 const port (address_.get_port_number ());
 
       os << addr;
       os << port;
     }
 
-    virtual void
-    serialize_body (sstream& ss) const
+    void serialize_body (sstream& ss) const override
     {
-      u32 addr (0);
-      u16 port (0);
+      u32 const addr (0);
+      u16 const port (0);
 
       ss << addr;
       ss << port;
@@ -532,31 +513,26 @@ namespace ACE_RMCast
     Address address_;
   };
 
-
   //
   //
   //
   struct Data;
 
-  typedef
-  ACE_Strong_Bound_Ptr<Data, Mutex>
-  Data_ptr;
+  using Data_ptr = ACE_Strong_Bound_Ptr<Data, Mutex>;
 
   struct Data : Profile
   {
     static u16 const id;
 
   public:
-    virtual
-    ~Data ()
+    ~Data () override
     {
       if (buf_)
         operator delete (buf_);
     }
-
     Data (Header const& h, istream& is)
         : Profile (h),
-          buf_ (0),
+          buf_ {},
           size_ (h.size ()),
           capacity_ (size_)
     {
@@ -569,18 +545,21 @@ namespace ACE_RMCast
 
     Data (void const* buf, size_t s, size_t capacity = 0)
         : Profile (id),
-          buf_ (0),
+          buf_ {},
           size_ (s),
           capacity_ (capacity < size_ ? size_ : capacity)
     {
       if (size_)
       {
         buf_ = reinterpret_cast<char*> (operator new (capacity_));
-        ACE_OS::memcpy (buf_, buf, size_);
+        std::memcpy (buf_, buf, size_);
       }
 
       Profile::size (calculate_size ());
     }
+    Data& operator= (Data const&) = delete;
+    Data (Data&&) = delete;
+    Data& operator= (Data&&) = delete;
 
     Data_ptr
     clone ()
@@ -589,8 +568,7 @@ namespace ACE_RMCast
     }
 
   protected:
-    virtual Profile_ptr
-    clone_ ()
+    Profile_ptr clone_ () override
     {
       Profile_ptr p (new Data (*this));
       return p;
@@ -598,14 +576,14 @@ namespace ACE_RMCast
 
     Data (Data const& d)
         : Profile (d),
-          buf_ (0),
+          buf_ {},
           size_ (d.size_),
           capacity_ (d.capacity_)
     {
       if (size_)
       {
         buf_ = reinterpret_cast<char*> (operator new (capacity_));
-        ACE_OS::memcpy (buf_, d.buf_, size_);
+        std::memcpy (buf_, d.buf_, size_);
       }
 
       Profile::size (calculate_size ());
@@ -634,7 +612,9 @@ namespace ACE_RMCast
     size (size_t s)
     {
       if (s > capacity_)
-        ACE_OS::abort ();
+        {
+          ACE_OS::abort ();
+        }
 
       size_ = s;
 
@@ -648,14 +628,12 @@ namespace ACE_RMCast
     }
 
   public:
-    virtual void
-    serialize_body (ostream& os) const
+    void serialize_body (ostream& os) const override
     {
       os.write_char_array (buf_, size_);
     }
 
-    virtual void
-    serialize_body (sstream& ss) const
+    void serialize_body (sstream& ss) const override
     {
       ss.write_char_array (buf_, size_);
     }
@@ -666,15 +644,12 @@ namespace ACE_RMCast
     size_t capacity_;
   };
 
-
   //
   //
   //
   struct SN;
 
-  typedef
-  ACE_Strong_Bound_Ptr<SN, Mutex>
-  SN_ptr;
+  using SN_ptr = ACE_Strong_Bound_Ptr<SN, Mutex>;
 
   struct SN : Profile
   {
@@ -700,8 +675,7 @@ namespace ACE_RMCast
     }
 
   protected:
-    virtual Profile_ptr
-    clone_ ()
+    Profile_ptr clone_ () override
     {
       Profile_ptr p (new SN (*this));
       return p;
@@ -721,14 +695,12 @@ namespace ACE_RMCast
     }
 
   public:
-    virtual void
-    serialize_body (ostream& os) const
+    void serialize_body (ostream& os) const override
     {
       os << n_;
     }
 
-    virtual void
-    serialize_body (sstream& ss) const
+    void serialize_body (sstream& ss) const override
     {
       ss << n_;
     }
@@ -737,23 +709,20 @@ namespace ACE_RMCast
     u64 n_;
   };
 
-
   //
   //
   //
   class NAK;
 
-  typedef
-  ACE_Strong_Bound_Ptr<NAK, Mutex>
-  NAK_ptr;
+  using NAK_ptr = ACE_Strong_Bound_Ptr<NAK, Mutex>;
 
   class NAK : public Profile
   {
   public:
     static u16 const id;
 
-    typedef ACE_Vector<u64, ACE_VECTOR_DEFAULT_SIZE> SerialNumbers;
-    typedef SerialNumbers::Iterator iterator;
+    using SerialNumbers = ACE_Vector<u64, ACE_VECTOR_DEFAULT_SIZE>;
+    using iterator = SerialNumbers::Iterator;
 
     NAK (Header const& h, istream& is)
         : Profile (h)
@@ -765,15 +734,14 @@ namespace ACE_RMCast
       sstream ss;
 
       ss << sn;
-      size_t sn_size (ss.total_length ());
+      size_t const sn_size (ss.total_length ());
 
       ss.reset ();
 
       ss << addr;
       ss << port;
 
-      size_t addr_size (ss.total_length ());
-
+      size_t const addr_size (ss.total_length ());
 
       is >> addr;
       is >> port;
@@ -785,7 +753,6 @@ namespace ACE_RMCast
         is >> sn;
         sns_.push_back (sn);
       }
-
 
       address_ = Address (port, addr);
     }
@@ -803,8 +770,7 @@ namespace ACE_RMCast
     }
 
   protected:
-    virtual Profile_ptr
-    clone_ ()
+    Profile_ptr clone_ () override
     {
       Profile_ptr p (new NAK (*this));
       return p;
@@ -831,7 +797,6 @@ namespace ACE_RMCast
     {
       return address_;
     }
-
 
     iterator
     begin () /* const */
@@ -864,37 +829,40 @@ namespace ACE_RMCast
 
       sstream ss;
 
-      Profile::Header hdr (0, 0);
+      Profile::Header const hdr (0, 0);
       ss << hdr;
 
-      u32 addr (0);
-      u16 port (0);
+      u32 const addr (0);
+      u16 const port (0);
       ss << addr;
       ss << port;
 
       while (true)
       {
-        u64 sn (0);
+        u64 const sn (0);
         ss << sn;
 
         if (ss.total_length () <= max_size)
-          ++n;
+          {
+            ++n;
+          }
 
         if (ss.total_length () >= max_size)
-          break;
+          {
+            break;
+          }
       }
 
       return n;
     }
 
   public:
-    virtual void
-    serialize_body (ostream& os) const
+    void serialize_body (ostream& os) const override
     {
       NAK& this_ = const_cast<NAK&> (*this); // Don't put in ROM.
 
-      u32 addr (address_.get_ip_address ());
-      u16 port (address_.get_port_number ());
+      u32 const addr (address_.get_ip_address ());
+      u16 const port (address_.get_port_number ());
 
       os << addr;
       os << port;
@@ -903,19 +871,18 @@ namespace ACE_RMCast
       //
       for (iterator i (this_.begin ()); !i.done (); i.advance ())
       {
-        u64* psn = 0;
+        u64* psn {};
         i.next (psn);
         os << *psn;
       }
     }
 
-    virtual void
-    serialize_body (sstream& ss) const
+    void serialize_body (sstream& ss) const override
     {
       NAK& this_ = const_cast<NAK&> (*this); // Don't put in ROM.
 
-      u32 addr (0);
-      u16 port (0);
+      u32 const addr (0);
+      u16 const port (0);
 
       ss << addr;
       ss << port;
@@ -939,9 +906,7 @@ namespace ACE_RMCast
   //
   struct NRTM;
 
-  typedef
-  ACE_Strong_Bound_Ptr<NRTM, Mutex>
-  NRTM_ptr;
+  using NRTM_ptr = ACE_Strong_Bound_Ptr<NRTM, Mutex>;
 
   struct NRTM : Profile
   {
@@ -961,8 +926,7 @@ namespace ACE_RMCast
       ss << addr;
       ss << port;
 
-      size_t block_size (ss.total_length ());
-
+      size_t const block_size (ss.total_length ());
 
       // num_of_blocks = size / block_size
       //
@@ -989,8 +953,7 @@ namespace ACE_RMCast
     }
 
   protected:
-    virtual Profile_ptr
-    clone_ ()
+    Profile_ptr clone_ () override
     {
       Profile_ptr p (new NRTM (*this));
       return p;
@@ -1019,7 +982,10 @@ namespace ACE_RMCast
     {
       u64 sn = 0;
 
-      if (map_.find (addr, sn) == -1) return 0;
+      if (map_.find (addr, sn) == -1)
+        {
+          return 0;
+        }
 
       return sn;
     }
@@ -1041,38 +1007,41 @@ namespace ACE_RMCast
 
       sstream ss;
 
-      Profile::Header hdr (0, 0);
+      Profile::Header const hdr (0, 0);
       ss << hdr;
 
       while (true)
       {
-        u32 addr (0);
-        u16 port (0);
-        u64 sn (0);
+        u32 const addr (0);
+        u16 const port (0);
+        u64 const sn (0);
 
         ss << sn;
         ss << addr;
         ss << port;
 
         if (ss.total_length () <= max_size)
-          ++n;
+          {
+            ++n;
+          }
 
         if (ss.total_length () >= max_size)
-          break;
+          {
+            break;
+          }
       }
 
       return n;
     }
 
   public:
-    virtual void
-    serialize_body (ostream& os) const
+    void serialize_body (ostream& os) const override
     {
       for (Map::const_iterator i (map_), e (map_, 1); i != e; ++i)
       {
-        u32 addr ((*i).ext_id_.get_ip_address ());
-        u16 port ((*i).ext_id_.get_port_number ());
-        u64 sn ((*i).int_id_);
+        u32 const addr ((*i).ext_id_.get_ip_address ());
+        u16 const port ((*i).ext_id_.get_port_number ());
+        u64 const sn ((*i).int_id_);
 
         os << sn;
         os << addr;
@@ -1080,14 +1049,13 @@ namespace ACE_RMCast
       }
     }
 
-    virtual void
-    serialize_body (sstream& ss) const
+    void serialize_body (sstream& ss) const override
     {
       for (Map::const_iterator i (map_), e (map_, 1); i != e; ++i)
       {
-        u32 addr (0);
-        u16 port (0);
-        u64 sn (0);
+        u32 const addr (0);
+        u16 const port (0);
+        u64 const sn (0);
 
         ss << sn;
         ss << addr;
@@ -1096,26 +1064,17 @@ namespace ACE_RMCast
     }
 
   private:
-    typedef
-    ACE_Hash_Map_Manager_Ex<Address,
-                            u64,
-                            AddressHasher,
-                            ACE_Equal_To<Address>,
-                            ACE_Null_Mutex>
-    Map;
+    using Map = ACE_Hash_Map_Manager_Ex<Address, u64, AddressHasher, ACE_Equal_To<Address>, ACE_Null_Mutex>;
 
     Map map_;
   };
-
 
   //
   //
   //
   struct NoData;
 
-  typedef
-  ACE_Strong_Bound_Ptr<NoData, Mutex>
-  NoData_ptr;
+  using NoData_ptr = ACE_Strong_Bound_Ptr<NoData, Mutex>;
 
   struct NoData : Profile
   {
@@ -1140,8 +1099,7 @@ namespace ACE_RMCast
     }
 
   protected:
-    virtual Profile_ptr
-    clone_ ()
+    Profile_ptr clone_ () override
     {
       Profile_ptr p (new NoData (*this));
       return p;
@@ -1153,26 +1111,21 @@ namespace ACE_RMCast
     }
 
   public:
-    virtual void
-    serialize_body (ostream&) const
+    void serialize_body (ostream&) const override
     {
     }
 
-    virtual void
-    serialize_body (sstream&) const
+    void serialize_body (sstream&) const override
     {
     }
   };
-
 
   //
   //
   //
   struct Part;
 
-  typedef
-  ACE_Strong_Bound_Ptr<Part, Mutex>
-  Part_ptr;
+  using Part_ptr = ACE_Strong_Bound_Ptr<Part, Mutex>;
 
   struct Part : Profile
   {
@@ -1203,8 +1156,7 @@ namespace ACE_RMCast
     }
 
   protected:
-    virtual Profile_ptr
-    clone_ ()
+    Profile_ptr clone_ () override
     {
       Profile_ptr p (new Part (*this));
       return p;
@@ -1238,22 +1190,19 @@ namespace ACE_RMCast
     }
 
   public:
-    virtual void
-    serialize_body (ostream& os) const
+    void serialize_body (ostream& os) const override
     {
       os << num_;
       os << of_;
       os << total_size_;
     }
 
-    virtual void
-    serialize_body (sstream& ss) const
+    void serialize_body (sstream& ss) const override
     {
       ss << num_;
       ss << of_;
       ss << total_size_;
     }
-
 
   private:
     u32 num_;

@@ -20,8 +20,8 @@ namespace details
 template<typename T, class ref_traits, CORBA::ULong MAX, bool dummy>
 struct bounded_valuetype_allocation_traits
 {
-  typedef T value_type;
-  typedef ref_traits valuetype_traits;
+  using value_type = T;
+  using valuetype_traits = ref_traits;
 
   inline static CORBA::ULong default_maximum()
   {
@@ -30,12 +30,12 @@ struct bounded_valuetype_allocation_traits
 
   inline static value_type * default_buffer_allocation()
   {
-    return 0;
+    return nullptr;
   }
 
   inline static value_type * allocbuf(CORBA::ULong /* maximum */)
   {
-    value_type * buffer = new value_type[MAX];
+    value_type * const buffer = new value_type[MAX];
     // no throw
     valuetype_traits::initialize_range(buffer, buffer + MAX);
 
@@ -44,7 +44,7 @@ struct bounded_valuetype_allocation_traits
 
   inline static value_type * allocbuf_noinit(CORBA::ULong /* maximum */)
   {
-    value_type * buffer = new value_type[MAX];
+    value_type * const buffer = new value_type[MAX];
     // no throw
     valuetype_traits::zero_range(buffer, buffer + MAX);
 

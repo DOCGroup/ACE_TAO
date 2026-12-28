@@ -1,11 +1,7 @@
-/* -*- C++ -*- */
-//
-// ============================================================================
-//
-// = DESCRIPTION
-//   An example on custom marshaling in TAO.
-//
-// ============================================================================
+/**
+ * @file ECM_Consumer.h
+ * @brief Consumer driver for the custom marshaling event-channel test.
+ */
 
 #ifndef ECM_CONSUMER_H
 #define ECM_CONSUMER_H
@@ -22,27 +18,27 @@
 
 class Driver;
 
+/// Receives event payloads and forwards them to the test driver.
 class Test_Consumer : public POA_RtecEventComm::PushConsumer
 {
-  //
-  // = TITLE
-  //   Receive the events.
-  //
-  // = DESCRIPTION
 public:
   Test_Consumer (Driver* driver, void* cookie);
+  Test_Consumer (Test_Consumer const&) = delete;
+  Test_Consumer (Test_Consumer&&) = delete;
+  Test_Consumer& operator= (Test_Consumer const&) = delete;
+  Test_Consumer& operator= (Test_Consumer&&) = delete;
 
+  /// Connect this consumer to the event channel.
   void connect (int event_a,
                 int event_b,
                 RtecEventChannelAdmin::EventChannel_ptr ec);
-  // This method connects the consumer to the EC.
-
+  /// Disconnect the consumer from the event channel and deactivate it.
   void disconnect ();
-  // Disconnect from the EC.
 
-  virtual void push (const RtecEventComm::EventSet& events);
-  virtual void disconnect_push_consumer ();
-  // The skeleton methods.
+  /// Forward received event batches to the driver.
+  void push (RtecEventComm::EventSet const& events) override;
+  /// Handle disconnection by the event-channel proxy.
+  void disconnect_push_consumer () override;
 
 private:
   Driver* driver_;
@@ -56,34 +52,34 @@ private:
   // We talk to the EC using this proxy.
 };
 
+/// Coordinates consumers and validates received custom-marshaled data.
 class Driver
 {
-  //
-  // = TITLE
-  //
-  // = DESCRIPTION
-  //
 public:
   Driver ();
+  Driver (Driver const&) = delete;
+  Driver (Driver&&) = delete;
+  Driver& operator= (Driver const&) = delete;
+  Driver& operator= (Driver&&) = delete;
 
   enum {
     MAX_CONSUMERS = 16
     // Maximum number of consumers.
   };
 
+  /// Parse options and run the consumer test.
   int run (int argc, ACE_TCHAR* argv[]);
-  // Execute the test.
 
   void push_consumer (void* consumer_cookie,
                       ACE_hrtime_t arrival,
-                      const RtecEventComm::EventSet& events);
+                      RtecEventComm::EventSet const& events);
   // Callback method for consumers, if any of our consumers has
   // received events it will invoke this method.
 
 private:
+  /// Parse consumer-specific command-line options.
   int parse_args (int argc, ACE_TCHAR* argv[]);
-  // parse the command line args
-
+  /// Connect and disconnect all configured consumers.
   void connect_consumers (RtecEventChannelAdmin::EventChannel_ptr local_ec);
   void disconnect_consumers ();
   // Connect and disconnect the consumers.
@@ -102,11 +98,11 @@ private:
   int event_b_;
   // We send two types of events, with different contents.
 
-  const ACE_TCHAR* pid_file_name_;
+  const ACE_TCHAR* pid_file_name_ {};
   // The name of a file where the process stores its pid
 
   TAO_SYNCH_MUTEX recv_count_mutex_;
-  int recv_count_;
+  int recv_count_ {};
   // How many events we have received.
 };
 

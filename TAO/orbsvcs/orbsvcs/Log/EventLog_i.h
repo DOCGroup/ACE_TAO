@@ -1,17 +1,13 @@
-// -*- C++ -*-
-
-// ============================================================================
 /**
- *  @file   EventLog_i.h
+ *  @file EventLog_i.h
  *
- *  Implementation of the DsLogAdmin::EventLog interface.
+ *  @brief Implementation of the DsLogAdmin::EventLog interface.
  *  File also conatins TAO_Event_LogConsumer which is used
  *  to write events to the Log.
  *
  *  @author Rob Ruff <rruff@scires.com>
  *  @author D A Hanvey <d.hanvey@qub.ac.uk>
  */
-// ============================================================================
 
 #ifndef TAO_TLS_EVENTLOG_I_H
 #define TAO_TLS_EVENTLOG_I_H
@@ -23,7 +19,6 @@
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
-
 
 #include "orbsvcs/DsEventLogAdminS.h"
 #include "orbsvcs/Log/Log_i.h"
@@ -56,51 +51,52 @@ class TAO_EventLog_i :
   public POA_DsEventLogAdmin::EventLog
 {
 public:
-  /// Constructor.
+  TAO_EventLog_i (TAO_EventLog_i const &) = delete;
+  TAO_EventLog_i (TAO_EventLog_i &&) = delete;
+  TAO_EventLog_i & operator= (TAO_EventLog_i const &) = delete;
+  TAO_EventLog_i & operator= (TAO_EventLog_i &&) = delete;
   TAO_EventLog_i (CORBA::ORB_ptr orb,
                   PortableServer::POA_ptr poa,
                   PortableServer::POA_ptr log_poa,
                   TAO_LogMgr_i &logmgr_i,
                   DsLogAdmin::LogMgr_ptr factory,
-                  TAO_LogNotification *log_notifier,
+                  TAO_LogNotification * log_notifier,
                   DsLogAdmin::LogId id);
 
   /// Duplicate the log.
-  virtual DsLogAdmin::Log_ptr copy (DsLogAdmin::LogId &id);
+  DsLogAdmin::Log_ptr copy (DsLogAdmin::LogId & id) override;
 
   /// Duplicate the log specifying an id.
-  virtual DsLogAdmin::Log_ptr copy_with_id (DsLogAdmin::LogId id);
+  DsLogAdmin::Log_ptr copy_with_id (DsLogAdmin::LogId id) override;
 
   /// Destroy the log object and all contained records.
-  void
-  destroy ();
+  void destroy () override;
 
   /// Activate the EventLog.
   void
   activate ();
 
-  // = The CosEventChannelAdmin::EventChannel interface methods.
-  CosEventChannelAdmin::ConsumerAdmin_ptr
-  for_consumers ();
+  /// @name CosEventChannelAdmin::EventChannel interface methods
+  /// @{
+  CosEventChannelAdmin::ConsumerAdmin_ptr for_consumers () override;
 
-  CosEventChannelAdmin::SupplierAdmin_ptr
-  for_suppliers ();
+  CosEventChannelAdmin::SupplierAdmin_ptr for_suppliers () override;
+  /// @}
 
 protected:
-  /// Destructor
   /**
    * Protected destructor to enforce proper memory management through
    * reference counting.
    */
-  ~TAO_EventLog_i ();
+  ~TAO_EventLog_i () override;
 
 private:
   /// The Event Channel that the log uses.
-  TAO_CEC_EventChannel *event_channel_;
+  TAO_CEC_EventChannel * event_channel_;
 
   /// The PushConsumer that consumes the events and stores them
   /// in the log.
-  TAO_Event_LogConsumer *my_log_consumer_;
+  TAO_Event_LogConsumer * my_log_consumer_ {};
 
   PortableServer::POA_var poa_;
 

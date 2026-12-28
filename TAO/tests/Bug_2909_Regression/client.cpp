@@ -1,23 +1,18 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
+ *  @file client.cpp
  *
- * A client which uses the AMI callback model and tests whether exceptions
+ * @brief A client which uses the AMI callback model and tests whether exceptions
  * are redirected to the reply handler when client and servant are
  *
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
-
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 #include "ace/Atomic_Op.h"
 #include "ace/Synch_Traits.h"
 #include "ami_test_i.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 int nthreads = 1;
 int niterations = 2;
 int debug = 0;
@@ -62,7 +57,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 /**
  * @class Client
  *
@@ -73,11 +67,14 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Client : public ACE_Task_Base
 {
 public:
-  /// ctor
   Client (A::AMI_Test_ptr server, int niterations);
+  Client (Client const &) = delete;
+  Client &operator= (Client const &) = delete;
+  Client (Client &&) = delete;
+  Client &operator= (Client &&) = delete;
 
   /// The thread entry point.
-  virtual int svc ();
+  int svc () override;
 
   // private:
   /// Var for the AMI_Test object.
@@ -93,11 +90,9 @@ public:
 class Handler : public POA_A::AMI_AMI_TestHandler
 {
 public:
-  Handler () : request_ (0)
-  {
-  };
+  Handler () = default;
 
-  void foo ()
+  void foo () override
     {
       int const reply = --number_of_replies;
 
@@ -109,9 +104,9 @@ public:
         }
       ACE_UNUSED_ARG (reply);
       ++request_;
-    };
+    }
 
-   void foo_excep (::Messaging::ExceptionHolder * excep_holder)
+  void foo_excep (::Messaging::ExceptionHolder *excep_holder) override
     {
       int const reply = --number_of_replies;
       if (debug)
@@ -125,7 +120,7 @@ public:
         {
           excep_holder->raise_exception ();
         }
-      catch (const A::DidTheRightThing& ex)
+      catch (A::DidTheRightThing const &ex)
         {
           if (request_ != 0)
             {
@@ -137,7 +132,7 @@ public:
               ACE_DEBUG ((LM_DEBUG, "Caught correct exception\n"));
             }
         }
-      catch (const CORBA::UNKNOWN& ex)
+      catch (CORBA::UNKNOWN const &ex)
         {
           if (request_ != 1)
             {
@@ -150,20 +145,22 @@ public:
             }
         }
       ++request_;
-    };
+    }
 
-  ~Handler ()
-  {
-  };
+  ~Handler () override = default;
+  Handler (Handler const &) = delete;
+  Handler &operator= (Handler const &) = delete;
+  Handler (Handler &&) = delete;
+  Handler &operator= (Handler &&) = delete;
 private:
-  int request_;
+  int request_ {};
 };
 
 // ReplyHandler.
 Handler handler;
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -171,15 +168,17 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       A::AMI_Test_var server;
 
       AMI_Test_i * servant =
-        new AMI_Test_i(orb.in());
+        new AMI_Test_i (orb.in ());
       PortableServer::ServantBase_var safe (servant);
 
-      server = servant->_this();
+      server = servant->_this ();
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -192,12 +191,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Activate POA to handle the call back.
 
       CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -231,23 +232,23 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       while (number_of_replies > 0)
         {
-          CORBA::Boolean pending = orb->work_pending();
+          CORBA::Boolean const pending = orb->work_pending ();
 
           if (pending)
             {
-              orb->perform_work();
+              orb->perform_work ();
             }
 
           // On some systems this loop must yield or else the other threads
           // will not get a chance to run.
-          ACE_OS::thr_yield();
+          ACE_OS::thr_yield ();
         }
 
       if (debug)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "(%P|%t) : Exited perform_work loop Received <%d> replies\n",
-                      (nthreads*niterations) - number_of_replies.value ()));
+                      (nthreads * niterations) - number_of_replies.value ()));
         }
 
       client.thr_mgr ()->wait ();
@@ -255,11 +256,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "threads finished\n"));
 
       root_poa->destroy (true,  // ethernalize objects
-                         false); // wait for completion
+                         false);  // wait for completion
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -268,14 +269,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return invalid_exception;
 }
 
-// ****************************************************************
-
 Client::Client (A::AMI_Test_ptr server,
                 int niterations)
-                :  ami_test_var_ (A::AMI_Test::_duplicate (server)),
-     niterations_ (niterations)
+  : ami_test_var_ (A::AMI_Test::_duplicate (server))
+  , niterations_ (niterations)
 {
-  the_handler_var_ = handler._this (/* */);
+  the_handler_var_ = handler._this ();
 }
 
 int
@@ -294,7 +293,7 @@ Client::svc ()
                       niterations));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("MT_Client: exception raised");
       invalid_exception = 1;

@@ -1,4 +1,3 @@
-
 module Test
 {
   /**
@@ -14,7 +13,6 @@ module Test
 
     /// Shutdown
     oneway void shutdown ();
-
   };
 
   /**
@@ -29,5 +27,4 @@ module Test
     /// Invoke the callback object from the server
     oneway void run_test (in Callback the_callback);
   };
-
 };

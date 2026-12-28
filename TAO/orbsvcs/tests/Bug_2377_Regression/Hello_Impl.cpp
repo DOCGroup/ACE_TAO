@@ -1,4 +1,3 @@
-
 #include "Hello_Impl.h"
 
 Hello_Impl::Hello_Impl (CORBA::ORB_ptr orb, MessageLog *log)
@@ -20,7 +19,7 @@ Hello_Impl::shutdown ()
     {
       this->orb_->shutdown (false);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       //FUZZ: disable check_for_lack_ACE_OS
       ex._tao_print_exception ("Exception caught in shutdown ():");
@@ -57,7 +56,7 @@ MessageLog::register_message_send (int message_num)
   ACE_GUARD (ACE_Mutex, ace_mon, this->mutex_);
   if (0 <= message_num && message_num < this->expected_)
     {
-      this->sent_[message_num]++;
+      ++this->sent_[message_num];
     }
   else
     {
@@ -78,7 +77,7 @@ MessageLog::register_message_recv (int message_num)
   ACE_GUARD (ACE_Mutex, ace_mon, this->mutex_);
   if (0 <= message_num && message_num < this->expected_)
     {
-      this->rcvd_[message_num]++;
+      ++this->rcvd_[message_num];
     }
   else
     {
@@ -97,7 +96,7 @@ int
 MessageLog::report_statistics ()
 {
   int i;
-  int lmco = 0;
+  int lmco {};
 
   for (i = 0; i < this->expected_; i++)
     {

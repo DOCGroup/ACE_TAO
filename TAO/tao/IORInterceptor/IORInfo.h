@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   IORInfo.h
- *
+ *  @file IORInfo.h
  *  @author Ossama Othman <ossama@uci.edu>
  */
-// ===================================================================
 
 #ifndef TAO_IOR_INFO_H
 #define TAO_IOR_INFO_H
@@ -28,7 +23,6 @@
 #pragma warning(disable:4250)
 #endif /* _MSC_VER */
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /// Forward declarations.
@@ -45,7 +39,11 @@ class TAO_IORInfo
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
+  TAO_IORInfo () = delete;
+  TAO_IORInfo (TAO_IORInfo const &) = delete;
+  TAO_IORInfo &operator= (TAO_IORInfo const &) = delete;
+  TAO_IORInfo (TAO_IORInfo &&) = delete;
+  TAO_IORInfo &operator= (TAO_IORInfo &&) = delete;
   TAO_IORInfo (TAO_Root_POA *poa);
 
   /**
@@ -53,32 +51,29 @@ public:
    *
    * Methods exposed by the PortableInterceptor::IORInfo interface.
    */
-  //@{
+  /// @{
+
   /// Return the policy matching the given policy type that is in
   /// effect for the object whose IOR is being created.
-  virtual CORBA::Policy_ptr get_effective_policy (CORBA::PolicyType type);
+  CORBA::Policy_ptr get_effective_policy (CORBA::PolicyType type) override;
 
   /// Add the given tagged component to all profiles.
-  virtual void add_ior_component (const IOP::TaggedComponent & component);
+  void add_ior_component (IOP::TaggedComponent const &component) override;
 
   /// Add the given tagged component to all profiles matching the given
   /// ProfileId.
-  virtual void add_ior_component_to_profile (
-      const IOP::TaggedComponent & component,
-      IOP::ProfileId profile_id);
+  void add_ior_component_to_profile (IOP::TaggedComponent const &component, IOP::ProfileId profile_id) override;
 
-  virtual char * manager_id ();
+  char * manager_id () override;
 
-  virtual PortableInterceptor::AdapterState state ();
+  PortableInterceptor::AdapterState state () override;
 
-  virtual PortableInterceptor::ObjectReferenceTemplate *adapter_template ();
+  PortableInterceptor::ObjectReferenceTemplate *adapter_template () override;
 
-  virtual PortableInterceptor::ObjectReferenceFactory *current_factory ();
+  PortableInterceptor::ObjectReferenceFactory *current_factory () override;
 
-  virtual void current_factory (
-      PortableInterceptor::ObjectReferenceFactory * current_factory);
-
-  //@}
+  void current_factory (PortableInterceptor::ObjectReferenceFactory *current_factory) override;
+  /// @}
 
   /// Invalidate this IORInfo instance.
   /**
@@ -101,7 +96,7 @@ public:
 protected:
   /// Protected destructor to enforce proper memory management through
   /// the reference counting mechanism.
-  ~TAO_IORInfo ();
+  ~TAO_IORInfo () override = default;
 
   /// Check if this IORInfo instance is valid.
   /**
@@ -112,12 +107,8 @@ protected:
   void check_validity ();
 
 private:
-  TAO_IORInfo (const TAO_IORInfo &) = delete;
-  void operator= (const TAO_IORInfo &) = delete;
-
-private:
   /// Pointer to POA
-  TAO_Root_POA * poa_;
+  TAO_Root_POA * poa_ {};
 
   /// True if the IORInterceptor::components_established()
   /// interception point was called.  False otherwise.
@@ -127,7 +118,7 @@ private:
    * called after the IORInterceptor::establish_components()
    * interception point has been called.
    */
-  CORBA::Boolean components_established_;
+  CORBA::Boolean components_established_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

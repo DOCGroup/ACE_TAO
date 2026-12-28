@@ -39,7 +39,6 @@ run_main (int, ACE_TCHAR *[])
 #include "ace/OS_NS_unistd.h"
 #include "ace/Thread_Manager.h"
 
-
 #ifdef _DEBUG
 #define new DEBUG_NEW
 #undef THIS_FILE
@@ -87,8 +86,7 @@ BOOL CACE_Init_TestApp::InitInstance()
 
   CACE_Init_TestDlg dlg;
   m_pMainWnd = &dlg;
-  ACE_Thread_Manager::instance()->spawn (wait_and_kill_dialog,
-                                         m_pMainWnd);
+  ACE_Thread_Manager::instance()->spawn (wait_and_kill_dialog, m_pMainWnd);
   int nResponse = dlg.DoModal();
   if (nResponse == IDOK)
     {
@@ -118,10 +116,10 @@ BOOL CACE_Init_TestApp::InitInstance()
 static ACE_THR_FUNC_RETURN
 wait_and_kill_dialog (void *pBox)
 {
-  CACE_Init_TestDlg *pDialog = reinterpret_cast<CACE_Init_TestDlg *> (pBox);
+  CACE_Init_TestDlg *pDialog = static_cast<CACE_Init_TestDlg *> (pBox);
   ACE_OS::sleep(2);
   pDialog->EndModalLoop (IDOK);
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 #endif /* ACE_HAS_MFC */

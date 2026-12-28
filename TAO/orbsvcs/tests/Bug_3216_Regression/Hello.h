@@ -1,4 +1,3 @@
-
 #ifndef HELLO_H
 #define HELLO_H
 #include /**/ "ace/pre.h"
@@ -15,15 +14,18 @@ class Hello
   : public virtual POA_Test::Hello
 {
 public:
-  /// Constructor
   Hello (CORBA::ORB_ptr orb);
 
-  // = The skeleton methods
-  virtual void shutdown ();
+  Hello (Hello const &) = delete;
+  Hello (Hello &&) = delete;
+  Hello &operator= (Hello const &) = delete;
+  Hello &operator= (Hello &&) = delete;
 
-  virtual void check_normal_context ();
+  void shutdown () override;
 
-  virtual void check_extended_context ();
+  void check_normal_context () override;
+
+  void check_extended_context () override;
 
   static CORBA::Boolean normal_context_ok_;
 

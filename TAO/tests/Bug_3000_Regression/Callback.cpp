@@ -1,10 +1,5 @@
 #include "Callback.h"
 
-Callback::Callback ()
-  : received_callback_ (false)
-{
-}
-
 void
 Callback::test_oneway ()
 {

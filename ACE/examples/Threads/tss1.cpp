@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    tss1.cpp
+ *  @file tss1.cpp
  *
- *   This program tests thread specific storage of data. The ACE_TSS
+ *   @brief This program tests thread specific storage of data. The ACE_TSS
  *   wrapper transparently ensures that the objects of this class
  *   will be placed in thread-specific storage. All calls on
  *   ACE_TSS::operator->() are delegated to the appropriate method
@@ -12,19 +10,16 @@
  *
  *  @author Detlef Becker <Detlef.Becker@med.siemens.de>
  */
-//=============================================================================
-
 
 #include "ace/OS_main.h"
 #include "ace/Service_Config.h"
 #include "ace/Task.h"
 
-
 #if defined (ACE_HAS_THREADS)
 
 #include "thread_specific.h"
 
-static const int iterations = 100;
+static constexpr int iterations = 100;
 
 // Static variables.
 ACE_MT (ACE_Thread_Mutex Errno::lock_);
@@ -41,17 +36,17 @@ template <ACE_SYNCH_DECL>
 class Tester: public ACE_Task<ACE_SYNCH_USE>
 {
 public:
-  Tester () {}
-  ~Tester () {}
+  Tester () = default;
+  ~Tester () override = default;
 
-  virtual int svc ();
+  int svc () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
   /// Activate the thread.
-  virtual int open (void *args = 0);
+  int open (void *args = nullptr) override;
 
   ///FUZZ: enable check_for_lack_ACE_OS
-  virtual int close (u_long args = 0);
+  int close (u_long args = 0) override;
 };
 
 template <ACE_SYNCH_DECL> int
@@ -61,12 +56,14 @@ Tester<ACE_SYNCH_USE>::svc ()
               "(%t) svc: setting error code to 1\n"));
   TSS_Error->error (1);
 
-  for (int i = 0; i < iterations; i++)
+  for (int i = 0; i < iterations; ++i)
     // Print out every tenth iteration.
     if ((i % 10) == 1)
-      ACE_DEBUG ((LM_DEBUG,
-                  "(%t) error = %d\n",
-                  TSS_Error->error ()));
+      {
+        ACE_DEBUG ((LM_DEBUG,
+                    "(%t) error = %d\n",
+                    TSS_Error->error ()));
+      }
   this->close ();
 
   return 0;
@@ -111,7 +108,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   tester.open ();
 
   // Keep looping until <Tester::close> is called.
-  for (int i = 0; !close_started; i++) {
+  for (int i = 0; !close_started; ++i) {
   // while (!close_started)
     if ((i % 100) == 0) {
       ACE_DEBUG ((LM_DEBUG,
@@ -128,9 +125,11 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   // Keep looping until <Tester::close> finishes.
   while (close_started != 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "(%t) error = %d\n",
-                TSS_Error->error ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "(%t) error = %d\n",
+                  TSS_Error->error ()));
+    }
   return 0;
 }
 #else

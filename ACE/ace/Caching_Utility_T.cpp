@@ -10,6 +10,7 @@
 #include "ace/ACE.h"
 #include "ace/OS_Memory.h"
 #include "ace/Recyclable.h"
+#include <memory>
 
 //////////////////////////////////////////////////////////////////////////////
 
@@ -21,7 +22,7 @@ ACE_Pair_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUTES>::ACE_Pair_
   : cleanup_strategy_ (cleanup_strategy),
     delete_cleanup_strategy_ (delete_cleanup_strategy)
 {
-  if (cleanup_strategy == 0)
+  if (cleanup_strategy == nullptr)
     {
       ACE_NEW (this->cleanup_strategy_,
                CLEANUP_STRATEGY);
@@ -42,15 +43,19 @@ ACE_Pair_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUTES>::clear_cac
 {
   // Check that the purge_percent is non-zero.
   if (ACE::is_equal (purge_percent, 0.0))
-    return 0;
+    {
+      return 0;
+    }
 
   // Get the number of entries in the container.
-  size_t current_map_size = container.current_size ();
+  size_t const current_map_size = container.current_size ();
 
   // Also whether the number of entries in the cache!
   // Oops! then there is no way out but exiting. So return an error.
   if (current_map_size == 0)
-    return 0;
+    {
+      return 0;
+    }
 
   // Calculate the no of entries to remove from the cache depending
   // upon the <purge_percent>.
@@ -58,26 +63,30 @@ ACE_Pair_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUTES>::clear_cac
     = (std::max) (static_cast<size_t> (1),
                   static_cast<size_t> (static_cast<double> (purge_percent)
                                        / 100 * current_map_size));
-  KEY *key_to_remove = 0;
-  VALUE *value_to_remove = 0;
+  KEY *key_to_remove {};
+  VALUE *value_to_remove {};
 
-  for (size_t i = 0; i < entries_to_remove ; ++i)
+  for (size_t i {}; i < entries_to_remove ; ++i)
     {
       this->minimum (container,
                      key_to_remove,
                      value_to_remove);
 
-      // Simply verifying that the key is non-zero.
+      // Simply verifying that the key is non-null.
       // This is important for strategies where the minimum
       // entry cant be found due to constraints on the type of entry
       // to remove.
-      if (key_to_remove == 0)
-        return 0;
+      if (key_to_remove == nullptr)
+        {
+          return 0;
+        }
 
       if (this->cleanup_strategy_->cleanup (container,
                                             key_to_remove,
                                             value_to_remove) == -1)
-        return -1;
+        {
+          return -1;
+        }
     }
 
   return 0;
@@ -92,8 +101,8 @@ ACE_Pair_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUTES>::minimum (
   ITERATOR iter = container.begin ();
   ITERATOR end = container.end ();
   ATTRIBUTES min = (*iter).int_id_.second;
-  key_to_remove = &(*iter).ext_id_;
-  value_to_remove = &(*iter).int_id_;
+  key_to_remove = std::addressof ((*iter).ext_id_);
+  value_to_remove = std::addressof ((*iter).int_id_);
 
   // The iterator moves thru the container searching for the entry
   // with the lowest ATTRIBUTES.
@@ -105,8 +114,8 @@ ACE_Pair_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUTES>::minimum (
         {
           // Ah! an item with lower ATTTRIBUTES...
           min = (*iter).int_id_.second;
-          key_to_remove = &(*iter).ext_id_;
-          value_to_remove = &(*iter).int_id_;
+          key_to_remove = std::addressof ((*iter).ext_id_);
+          value_to_remove = std::addressof ((*iter).int_id_);
         }
     }
 }
@@ -119,7 +128,7 @@ ACE_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUT
   : cleanup_strategy_ (cleanup_strategy),
     delete_cleanup_strategy_ (delete_cleanup_strategy)
 {
-  if (cleanup_strategy == 0)
+  if (cleanup_strategy == nullptr)
     {
       ACE_NEW (this->cleanup_strategy_,
                CLEANUP_STRATEGY);
@@ -140,16 +149,20 @@ ACE_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUT
 {
   // Check that the purge_percent is non-zero.
   if (ACE::is_equal (purge_percent, 0.0))
-    return 0;
+    {
+      return 0;
+    }
 
   // Get the number of entries in the container.
-  size_t current_map_size = container.current_size ();
+  size_t const current_map_size = container.current_size ();
 
   // Also whether the number of entries in the cache is just one!
   // Oops! then there is no way out but exiting. So return an error.
   //  if (current_map_size <= 1)
   if (current_map_size == 0)
-    return 0;
+    {
+      return 0;
+    }
 
   // Calculate the no of entries to remove from the cache depending
   // upon the <purge_percent>.
@@ -158,26 +171,30 @@ ACE_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUT
                   static_cast<size_t> (static_cast<double> (purge_percent)
                                        / 100 * current_map_size));
 
-  KEY *key_to_remove = 0;
-  VALUE *value_to_remove = 0;
+  KEY *key_to_remove {};
+  VALUE *value_to_remove {};
 
-  for (size_t i = 0; i < entries_to_remove ; ++i)
+  for (size_t i {}; i < entries_to_remove ; ++i)
     {
       this->minimum (container,
                      key_to_remove,
                      value_to_remove);
 
-      // Simply verifying that the key is non-zero.
+      // Simply verifying that the key is non-null.
       // This is important for strategies where the minimum
       // entry cant be found due to constraints on the type of entry
       // to remove.
-      if (key_to_remove == 0)
-        return 0;
+      if (key_to_remove == nullptr)
+        {
+          return 0;
+        }
 
       if (this->cleanup_strategy_->cleanup (container,
                                             key_to_remove,
                                             value_to_remove) == -1)
-        return -1;
+        {
+          return -1;
+        }
     }
 
   return 0;
@@ -192,10 +209,10 @@ ACE_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUT
   ITERATOR end = container.end ();
   ITERATOR iter = container.begin ();
   ATTRIBUTES min = (*iter).int_id_.second;
-  key_to_remove = 0;
-  value_to_remove = 0;
+  key_to_remove = nullptr;
+  value_to_remove = nullptr;
   // Found the minimum entry to be purged?
-  int found = 0;
+  int found {};
 
   // The iterator moves thru the container searching for the entry
   // with the lowest ATTRIBUTES.
@@ -212,8 +229,8 @@ ACE_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUT
           if (found == 0)
             {
               min = (*iter).int_id_.second;
-              key_to_remove = &(*iter).ext_id_;
-              value_to_remove = &(*iter).int_id_;
+              key_to_remove = std::addressof ((*iter).ext_id_);
+              value_to_remove = std::addressof ((*iter).int_id_);
               found = 1;
             }
           else
@@ -222,8 +239,8 @@ ACE_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUT
               if (min > (*iter).int_id_.second)
                 {
                   min = (*iter).int_id_.second;
-                  key_to_remove = &(*iter).ext_id_;
-                  value_to_remove = &(*iter).int_id_;
+                  key_to_remove = std::addressof ((*iter).ext_id_);
+                  value_to_remove = std::addressof ((*iter).int_id_);
                 }
             }
         }
@@ -239,7 +256,7 @@ ACE_Refcounted_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATO
     delete_cleanup_strategy_ (delete_cleanup_strategy),
     marked_as_closed_entries_ (0)
 {
-  if (cleanup_strategy == 0)
+  if (cleanup_strategy == nullptr)
     {
       ACE_NEW (this->cleanup_strategy_,
                CLEANUP_STRATEGY);
@@ -260,7 +277,9 @@ ACE_Refcounted_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATO
 {
   // Check that the purge_percent is non-zero.
   if (ACE::is_equal (purge_percent, 0.0))
-    return 0;
+    {
+      return 0;
+    }
 
   // Get the number of entries in the container which can be considered for purging.
   size_t const available_entries =
@@ -269,7 +288,9 @@ ACE_Refcounted_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATO
   // Also whether the number of entries in the cache zero.
   // Oops! then there is no way out but exiting.
   if (available_entries <= 0)
-    return 0;
+    {
+      return 0;
+    }
 
   // Calculate the no of entries to remove from the cache depending
   // upon the <purge_percent>.
@@ -279,28 +300,34 @@ ACE_Refcounted_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATO
                                        / 100 * available_entries));
 
   if (entries_to_remove >= available_entries  || entries_to_remove == 0)
-    entries_to_remove = available_entries - 1;
+    {
+      entries_to_remove = available_entries - 1;
+    }
 
-  KEY *key_to_remove = 0;
-  VALUE *value_to_remove = 0;
+  KEY *key_to_remove {};
+  VALUE *value_to_remove {};
 
-  for (size_t i = 0; i < entries_to_remove ; ++i)
+  for (size_t i {}; i < entries_to_remove ; ++i)
     {
       this->minimum (container,
                      key_to_remove,
                      value_to_remove);
 
-      // Simply verifying that the key is non-zero.
+      // Simply verifying that the key is non-null.
       // This is important for strategies where the minimum
       // entry cant be found due to constraints on the type of entry
       // to remove.
-      if (key_to_remove == 0)
-        return 0;
+      if (key_to_remove == nullptr)
+        {
+          return 0;
+        }
 
       if (this->cleanup_strategy_->cleanup (container,
                                             key_to_remove,
                                             value_to_remove) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       ++this->marked_as_closed_entries_;
     }
@@ -317,10 +344,10 @@ ACE_Refcounted_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATO
   ITERATOR end = container.end ();
   ITERATOR iter = container.begin ();
   ATTRIBUTES min = (*iter).int_id_.second ();
-  key_to_remove = 0;
-  value_to_remove = 0;
+  key_to_remove = nullptr;
+  value_to_remove = nullptr;
   // Found the minimum entry to be purged?
-  int found = 0;
+  int found {};
 
   // The iterator moves thru the container searching for the entry
   // with the lowest ATTRIBUTES.
@@ -337,8 +364,8 @@ ACE_Refcounted_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATO
           if (found == 0)
             {
               min = (*iter).int_id_.second ();
-              key_to_remove = &(*iter).ext_id_;
-              value_to_remove = &(*iter).int_id_;
+              key_to_remove = std::addressof ((*iter).ext_id_);
+              value_to_remove = std::addressof ((*iter).int_id_);
               found = 1;
             }
           else
@@ -347,8 +374,8 @@ ACE_Refcounted_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATO
               if (min > (*iter).int_id_.second ())
                 {
                   min = (*iter).int_id_.second ();
-                  key_to_remove = &(*iter).ext_id_;
-                  value_to_remove = &(*iter).int_id_;
+                  key_to_remove = std::addressof ((*iter).ext_id_);
+                  value_to_remove = std::addressof ((*iter).int_id_);
                 }
             }
         }
@@ -363,7 +390,7 @@ ACE_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUTES>::ACE_Ha
   : cleanup_strategy_ (cleanup_strategy),
     delete_cleanup_strategy_ (delete_cleanup_strategy)
 {
-  if (cleanup_strategy == 0)
+  if (cleanup_strategy == nullptr)
     {
       ACE_NEW (this->cleanup_strategy_,
                CLEANUP_STRATEGY);
@@ -384,7 +411,9 @@ ACE_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUTES>::clear_
 {
   // Check that the purge_percent is non-zero.
   if (ACE::is_equal (purge_percent, 0.0))
-    return 0;
+    {
+      return 0;
+    }
 
   // Get the number of entries in the container.
   size_t current_map_size = container.current_size ();
@@ -392,7 +421,9 @@ ACE_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUTES>::clear_
   // Also whether the number of entries in the cache is just one!
   // Oops! then there is no way out but exiting. So return an error.
   if (current_map_size == 0)
-    return 0;
+    {
+      return 0;
+    }
 
   // Calculate the no of entries to remove from the cache depending
   // upon the <purge_percent>.
@@ -401,10 +432,10 @@ ACE_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUTES>::clear_
                   static_cast<size_t> (static_cast<double> (purge_percent)
                                        / 100 * current_map_size));
 
-  KEY *key_to_remove = 0;
-  VALUE *value_to_remove = 0;
+  KEY *key_to_remove {};
+  VALUE *value_to_remove {};
 
-  for (size_t i = 0; i < entries_to_remove ; ++i)
+  for (size_t i {}; i < entries_to_remove ; ++i)
     {
       this->minimum (container,
                      key_to_remove,
@@ -413,7 +444,9 @@ ACE_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUTES>::clear_
       if (this->cleanup_strategy_->cleanup (container,
                                             key_to_remove,
                                             value_to_remove) == -1)
-        return -1;
+        {
+          return -1;
+        }
     }
 
   return 0;
@@ -428,8 +461,8 @@ ACE_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUTES>::minimu
   ITERATOR iter = container.begin ();
   ITERATOR end = container.end ();
   ATTRIBUTES min = (*iter).int_id_->caching_attributes ();
-  key_to_remove = &(*iter).ext_id_;
-  value_to_remove = &(*iter).int_id_;
+  key_to_remove = std::addressof ((*iter).ext_id_);
+  value_to_remove = std::addressof ((*iter).int_id_);
 
   // The iterator moves thru the container searching for the entry
   // with the lowest ATTRIBUTES.
@@ -442,8 +475,8 @@ ACE_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUTES>::minimu
         {
           // Ah! an item with lower ATTTRIBUTES...
           min = (*iter).int_id_->caching_attributes ();
-          key_to_remove = &(*iter).ext_id_;
-          value_to_remove = &(*iter).int_id_;
+          key_to_remove = std::addressof ((*iter).ext_id_);
+          value_to_remove = std::addressof ((*iter).int_id_);
         }
     }
 }
@@ -456,7 +489,7 @@ ACE_Null_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUTES>::ACE_Null_
   : cleanup_strategy_ (cleanup_strategy),
     delete_cleanup_strategy_ (delete_cleanup_strategy)
 {
-  if (cleanup_strategy == 0)
+  if (cleanup_strategy == nullptr)
     {
       ACE_NEW (this->cleanup_strategy_,
                CLEANUP_STRATEGY);

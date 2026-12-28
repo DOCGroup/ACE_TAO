@@ -6,9 +6,7 @@
 using namespace StructTest;
 using namespace DynamicAny;
 
-//--------------------------------------------------------------------
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
-//--------------------------------------------------------------------
 {
   // Generic catch handler
   try {
@@ -38,21 +36,21 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::Any any_union;
     CORBA::Any any_union_alias;
 
-    // Write the structs and unions to anys so we can get the TypeCode info
-    any_struct <<= my_struct;
-    any_struct_alias <<= my_struct_alias;
-    any_union <<= my_union;
-    any_union_alias <<= my_union_alias;
+      // Write the structs and unions to anys so we can get the TypeCode info.
+      any_struct <<= my_struct;
+      any_struct_alias <<= my_struct_alias;
+      any_union <<= my_union;
+      any_union_alias <<= my_union_alias;
 
-    // Explicitly set the TypeCode for the aliased types because the any
-    // doesn't take care of aliases
-    any_struct_alias.type(_tc_MyStructAlias);
-    any_union_alias.type(_tc_MyUnionAlias);
+      // Explicitly set the TypeCode for the aliased types because the any
+      // doesn't take care of aliases.
+    any_struct_alias.type (_tc_MyStructAlias);
+    any_union_alias.type (_tc_MyUnionAlias);
 
-    CORBA::TypeCode_var tc_struct = any_struct.type();
-    CORBA::TypeCode_var tc_struct_alias = any_struct_alias.type();
-    CORBA::TypeCode_var tc_union = any_union.type();
-    CORBA::TypeCode_var tc_union_alias = any_union_alias.type();
+    CORBA::TypeCode_var const tc_struct = any_struct.type ();
+    CORBA::TypeCode_var const tc_struct_alias = any_struct_alias.type ();
+    CORBA::TypeCode_var const tc_union = any_union.type ();
+    CORBA::TypeCode_var const tc_union_alias = any_union_alias.type ();
 
     cout << "Type Code of the struct: " << tc_struct->kind() << endl;
     cout << "Type Code of the struct alias: " << tc_struct_alias->kind() << endl;
@@ -99,7 +97,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     } catch (const CORBA::UNKNOWN &) {
       cout << "CORBA::UNKNOWN exception when calling create_dyn_any (any_union_alias)" << endl;
     }
-
   } // end try
 
   catch (const CORBA::Exception &) {

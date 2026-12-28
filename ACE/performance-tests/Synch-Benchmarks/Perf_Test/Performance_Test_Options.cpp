@@ -9,12 +9,14 @@ Performance_Test_Options performance_test_options;
 size_t
 Performance_Test_Options::count ()
 {
-  size_t total = 0;
+  size_t total {};
 
   if (performance_test_options.verbose ())
+  {
     ACE_DEBUG ((LM_DEBUG, "Thread work count size = %d\n", performance_test_options.thr_wc_size));
+  }
 
-  for (int i = 0; i < performance_test_options.thr_wc_size; i++)
+  for (int i {}; i < performance_test_options.thr_wc_size; i++)
     {
       if (performance_test_options.thr_work_count[i] != 0)
         {
@@ -71,7 +73,7 @@ void
 Performance_Test_Options::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("a:A:bBc:C:dDe:F:g:H:i:L:l:M:m:n:Np:P:s:S:t:T:uvX:Z:"), 0);
-  int c;
+  int c {};
 
   while ((c = get_opt ()) != -1)
     switch (c)
@@ -87,14 +89,20 @@ Performance_Test_Options::parse_args (int argc, ACE_TCHAR *argv[])
         break;
       case 'c':                 // Not used. (# of connections.)
         {
-          long connections = ACE_OS::atoi (get_opt.opt_arg ());
+          long const connections = ACE_OS::atoi (get_opt.opt_arg ());
 
           if (connections < 0)
-            this->physical_connections (size_t (-connections));
+            {
+              this->physical_connections (size_t (-connections));
+            }
           else if (connections > 0)
-            this->logical_connections (size_t (connections));
+            {
+              this->logical_connections (size_t (connections));
+            }
           else
-            ACE_DEBUG ((LM_WARNING, "warning, 0 connections!\n"));
+            {
+              ACE_DEBUG ((LM_WARNING, "warning, 0 connections!\n"));
+            }
 
           break;
         }
@@ -155,9 +163,13 @@ Performance_Test_Options::parse_args (int argc, ACE_TCHAR *argv[])
       case 'T':                 // Enable/disable tracing.
 #if defined (ACE_HAS_TRACE)
         if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT("ON")) == 0)
-          ACE_Trace::start_tracing ();
+          {
+            ACE_Trace::start_tracing ();
+          }
         else if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT("OFF")) == 0)
-          ACE_Trace::stop_tracing ();
+          {
+            ACE_Trace::stop_tracing ();
+          }
 #endif /* ACE_HAS_TRACE */
         break;
       case 't':                 // Set # of threads contending the lock.
@@ -288,9 +300,9 @@ Performance_Test_Options::print_results ()
   ACE_Profile_Timer::Rusage rusage;
   this->_itimer.elapsed_rusage (rusage);
 
-  size_t total    = this->count ();
-  double nbytes   = total * this->msg_size ();
-  double cpu_time = et.user_time + et.system_time;
+  size_t const total = this->count ();
+  double const nbytes = total * this->msg_size ();
+  double const cpu_time = et.user_time + et.system_time;
 
 #if 0
   mutex_timer.print_total ("ACE_Thread_Mutex overhead:", mutex_counter, 2);
@@ -459,7 +471,9 @@ Performance_Test_Options::print_results ()
 #endif /* ACE_HAS_PRUSAGE_T */
     }
   if (performance_test_options.do_eager_exit ())
+  {
     ACE_OS::_exit (0);
+  }
 }
 #endif /* ACE_HAS_THREADS */
 

@@ -2,7 +2,6 @@
 #include "ace/Truncate.h"
 #include "Event_Analyzer.h"
 
-
 #if defined (ACE_HAS_THREADS)
 
 int
@@ -20,7 +19,7 @@ Event_Analyzer::close (u_long)
 int
 Event_Analyzer::control (ACE_Message_Block *mb)
 {
-  ACE_IO_Cntl_Msg *ioc = (ACE_IO_Cntl_Msg *) mb->rd_ptr ();
+  ACE_IO_Cntl_Msg * const ioc = reinterpret_cast<ACE_IO_Cntl_Msg *> (mb->rd_ptr ());
   ACE_IO_Cntl_Msg::ACE_IO_Cntl_Cmds cmd;
 
   switch (cmd = ioc->cmd ())
@@ -39,7 +38,9 @@ int
 Event_Analyzer::put (ACE_Message_Block *mb, ACE_Time_Value *)
 {
   if (mb->msg_type () == ACE_Message_Block::MB_IOCTL)
+  {
     this->control (mb);
+  }
 
   return this->put_next (mb);
 }
@@ -59,12 +60,16 @@ Event_Analyzer::fini ()
 int
 Event_Analyzer::info (ACE_TCHAR **strp, size_t length) const
 {
-  const ACE_TCHAR *module_name = this->name ();
+  ACE_TCHAR const * const module_name = this->name ();
 
-  if (*strp == 0 && (*strp = ACE_OS::strdup (module_name)) == 0)
+  if (*strp == nullptr && (*strp = ACE_OS::strdup (module_name)) == nullptr)
+  {
     return -1;
+  }
   else
+  {
     ACE_OS::strncpy (*strp, module_name, length);
+  }
 
   return ACE_Utils::truncate_cast<int> (ACE_OS::strlen (module_name));
 }

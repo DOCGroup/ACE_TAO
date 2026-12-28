@@ -1,14 +1,7 @@
-/* -*- C++ -*- */
-
-
-//=============================================================================
 /**
- *  @file    PICurrent_Loader.h
- *
+ *  @file PICurrent_Loader.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
 
 #ifndef TAO_PICURRENT_LOADER_H
 #define TAO_PICURRENT_LOADER_H
@@ -36,11 +29,10 @@ class TAO_PI_Export TAO_PICurrent_Loader
 {
 public:
   /// Creates a PICurrent and returns it.
-  virtual CORBA::Object_ptr create_object (CORBA::ORB_ptr orb,
-                                           int argc,
-                                           ACE_TCHAR *argv []);
+  CORBA::Object_ptr create_object (CORBA::ORB_ptr orb,
+                                   int argc,
+                                   ACE_TCHAR *argv []) override;
 };
-
 
 ACE_STATIC_SVC_DECLARE (TAO_PICurrent_Loader)
 ACE_FACTORY_DECLARE (TAO_PI, TAO_PICurrent_Loader)

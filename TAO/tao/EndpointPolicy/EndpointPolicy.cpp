@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/EndpointPolicy/EndpointPolicy.h"
 #include "tao/EndpointPolicy/EndpointPolicy_ORBInitializer.h"
 #include "tao/EndpointPolicy/Endpoint_Acceptor_Filter_Factory.h"
@@ -40,7 +39,7 @@ TAO_EndpointPolicy_Initializer::init (int, ACE_TCHAR* [])
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
     }
-  catch (const ::CORBA::Exception& ex)
+  catch (::CORBA::Exception const &ex)
     {
       if (TAO_debug_level > 0)
         {
@@ -54,9 +53,6 @@ TAO_EndpointPolicy_Initializer::init (int, ACE_TCHAR* [])
 
   return 0;
 }
-
-
-/////////////////////////////////////////////////////////////////////
 
 ACE_FACTORY_DEFINE (TAO_EndpointPolicy, TAO_EndpointPolicy_Initializer)
 ACE_STATIC_SVC_DEFINE (TAO_EndpointPolicy_Initializer,

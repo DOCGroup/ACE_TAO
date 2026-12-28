@@ -1,11 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    Compiler_Features_22_DLL.h
- *
- *  Test DLL export with a template method specialization
+ *  @file Compiler_Features_22_DLL.h
+ *  @brief Test DLL export with a template method specialization
  */
-//=============================================================================
 
 #ifndef ACE_TESTS_COMPILER_FEATURES_22_DLL_H
 #define ACE_TESTS_COMPILER_FEATURES_22_DLL_H
@@ -22,7 +18,7 @@ public:
 A () {};
 };
 
-typedef A* A_ptr;
+using A_ptr = A *;
 
 template<typename T> inline bool is_nil (T x)
 {

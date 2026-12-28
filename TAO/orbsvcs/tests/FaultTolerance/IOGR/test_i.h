@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file   test_i.h
- *
+ *  @file test_i.h
  *  @author Bala Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_FT_IOGR_TEST_I_H
 #define TAO_FT_IOGR_TEST_I_H
@@ -28,14 +23,18 @@ public:
 
   /// ctor
   Simple_Server_i ();
+  Simple_Server_i (Simple_Server_i const&) = delete;
+  Simple_Server_i (Simple_Server_i&&) = delete;
+  Simple_Server_i& operator= (Simple_Server_i const&) = delete;
+  Simple_Server_i& operator= (Simple_Server_i&&) = delete;
 
   // = The Simple_Server methods.
-  void remote_call ();
+  void remote_call () override;
 
-  void shutdown ();
+  void shutdown () override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #endif /* TAO_FT_IOGR_TEST_I_H */

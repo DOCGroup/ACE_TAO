@@ -1,15 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file Server_Request_Interceptor.h
  *
- * Implementation header for the server request interceptor for the
+ * @brief Implementation header for the server request interceptor for the
  * PortableInterceptor::ForwardRequest test.
  *
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef SERVER_REQUEST_INTERCEPTOR_H
 #define SERVER_REQUEST_INTERCEPTOR_H
@@ -33,7 +29,7 @@ namespace Test
   /// A metod doing the actual testing, so we could change it for the
   /// different traits implementations
 
-  typedef int (*TEST) (CORBA::ORB_ptr);
+  using TEST = int (*) (CORBA::ORB_ptr);
 
   /**
    * @class Server_Request_Interceptor
@@ -46,13 +42,14 @@ namespace Test
       public virtual ::CORBA::LocalObject
   {
   public:
-    /// Constructor.
-    Server_Request_Interceptor (const char*orb_id, TEST test);
+    Server_Request_Interceptor (char const*orb_id, TEST test);
+    ~Server_Request_Interceptor () override;
+    Server_Request_Interceptor (Server_Request_Interceptor const &) = delete;
+    Server_Request_Interceptor (Server_Request_Interceptor &&) = delete;
+    Server_Request_Interceptor &operator= (Server_Request_Interceptor const &) = delete;
+    Server_Request_Interceptor &operator= (Server_Request_Interceptor &&) = delete;
 
-    /// Destructor.
-    virtual ~Server_Request_Interceptor ();
-
-    virtual void test_transport_current (const ACE_TCHAR* amethod);
+    virtual void test_transport_current (ACE_TCHAR const *amethod);
 
     /// Coherency test
     virtual bool self_test ();
@@ -65,22 +62,22 @@ namespace Test
      * virtual in the abstract base class.  They are the canonical
      * methods required for all server request interceptors.
      */
-    //@{
+    /// @{
     /// Return the name of this ServerRequestinterceptor.
-    virtual char * name ();
+    char * name () override;
 
-    virtual void destroy ();
+    void destroy () override;
 
-    virtual void receive_request_service_contexts (PortableInterceptor::ServerRequestInfo_ptr ri);
+    void receive_request_service_contexts (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-    virtual void receive_request (PortableInterceptor::ServerRequestInfo_ptr ri);
+    void receive_request (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-    virtual void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri);
+    void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-    virtual void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri);
+    void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-    virtual void send_other (PortableInterceptor::ServerRequestInfo_ptr ri);
-    //@}
+    void send_other (PortableInterceptor::ServerRequestInfo_ptr ri) override;
+    /// @}
 
   protected:
     /// The number of requests intercepted by this interceptor.

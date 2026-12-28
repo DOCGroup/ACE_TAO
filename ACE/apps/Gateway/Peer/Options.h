@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Options.h
- *
+ *  @file Options.h
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
-
 
 #ifndef OPTIONS_H
 #define OPTIONS_H
@@ -23,7 +17,12 @@
 class ACE_Svc_Export Options
 {
 public:
-  // = Options that can be enabled/disabled.
+  Options (Options const &) = delete;
+  Options (Options &&) = delete;
+  Options &operator= (Options const &) = delete;
+  Options &operator= (Options &&) = delete;
+
+  /// Options that can be enabled or disabled.
   enum
   {
     VERBOSE = 01,
@@ -39,7 +38,8 @@ public:
   /// Parse the arguments and set the options.
   void parse_args (int argc, ACE_TCHAR *argv[]);
 
-  // = Accessor methods.
+  /// @name Option accessors
+  /// @{
   /// Determine if an option is enabled.
   int enabled (int option) const;
 
@@ -67,7 +67,7 @@ public:
 
   /// Our connector port host, i.e., the host running the gatewayd
   /// process.
-  const ACE_TCHAR *connector_host () const;
+  ACE_TCHAR const *connector_host () const;
 
   /// Duration between disconnects.
   long timeout () const;
@@ -77,6 +77,7 @@ public:
 
   /// Returns a reference to the connection id.
   CONNECTION_ID &connection_id ();
+  /// @}
 
 private:
   enum
@@ -100,7 +101,7 @@ private:
   static Options *instance_;
 
   /// Flag to indicate if we want verbose diagnostics.
-  u_long options_;
+  u_long options_ {};
 
   /**
    * The acceptor port number, i.e., the one that we passively listen
@@ -125,7 +126,7 @@ private:
   u_short consumer_connector_port_;
 
   /// Our connector host, i.e., where the gatewayd process is running.
-  const ACE_TCHAR *connector_host_;
+  ACE_TCHAR const *connector_host_;
 
   /// The amount of time to wait before disconnecting from the Peerd.
   long timeout_;
@@ -134,7 +135,7 @@ private:
   long max_queue_size_;
 
   /// The connection id.
-  CONNECTION_ID connection_id_;
+  CONNECTION_ID connection_id_ {};
 };
 
 #endif /* OPTIONS_H */

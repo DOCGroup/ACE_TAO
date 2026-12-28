@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    LSOCK.h
- *
+ *  @file LSOCK.h
  *  @author Doug Schmidt
  */
-//=============================================================================
-
 
 #ifndef ACE_LOCAL_SOCK_H
 #define ACE_LOCAL_SOCK_H
@@ -37,12 +31,12 @@ class ACE_Export ACE_LSOCK
 public:
 #if defined (ACE_HAS_MSG)
   /// Send an open FD to another process.
-  ssize_t send_handle (const ACE_HANDLE handle) const;
+  ssize_t send_handle (ACE_HANDLE const handle) const;
 
   /// Recv an open FD from another process.
   ssize_t recv_handle (ACE_HANDLE &handles,
-                       char *pbuf = 0,
-                       ssize_t *len = 0) const;
+                       char *pbuf = nullptr,
+                       ssize_t *len = nullptr) const;
 #endif /* ACE_HAS_MSG */
 
   /// Dump the state of an object.
@@ -52,9 +46,8 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
-  // = Ensure that ACE_LSOCK is an abstract base class
+  /// ACE_LSOCK is an abstract base class.
 
-  /// Default constructor.
   ACE_LSOCK ();
 
   /// Initialize based on @a handle.

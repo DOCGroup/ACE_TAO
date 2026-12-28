@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    RT_ORB_Loader.h
- *
- *   Header file for Loading RT_ORB.
- *
+ *  @file RT_ORB_Loader.h
+ *   @brief Header file for Loading RT_ORB.
  *  @author  Priyanka Gontla <gontla_p@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_RT_ORB_LOADER_H
 #define TAO_RT_ORB_LOADER_H
@@ -33,20 +27,17 @@ class TAO_ORB_Core;
 class TAO_RTCORBA_Export TAO_RT_ORB_Loader : public ACE_Service_Object
 {
 public:
-  /// Constructor.
-  TAO_RT_ORB_Loader ();
+  TAO_RT_ORB_Loader () = default;
 
-  /// Destructor.
-  virtual ~TAO_RT_ORB_Loader ();
+  ~TAO_RT_ORB_Loader () override;
 
   /// Initialize the RT ORB loader hooks.
-  virtual int init (int argc, ACE_TCHAR* []);
+  int init (int argc, ACE_TCHAR* []) override;
 
 private:
   /// Set to true after init is called.
-  bool initialized_;
+  bool initialized_ {};
 };
-
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_RTCORBA, TAO_RT_ORB_Loader)
 ACE_FACTORY_DECLARE (TAO_RTCORBA, TAO_RT_ORB_Loader)

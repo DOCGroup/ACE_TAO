@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Collocated_Invocation.h
- *
+ *  @file Collocated_Invocation.h
  *  @author Balachandran Natarajan <bala@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_COLLOCATED_INVOCATION_H
 #define TAO_COLLOCATED_INVOCATION_H
@@ -47,6 +42,7 @@ namespace TAO
   class TAO_Export Collocated_Invocation : public Invocation_Base
   {
   public:
+    Collocated_Invocation () = delete;
     /// Constructor used by TAO::Invocation_Adapter
     /**
      * @param t The target on which invocation first started.
@@ -81,9 +77,6 @@ namespace TAO
      *
      */
     Invocation_Status invoke (Collocation_Strategy strat);
-
-  private:
-    Collocated_Invocation () = delete;
   };
 }
 

@@ -1,5 +1,3 @@
-
-
 Introduction
 ------------
 
@@ -23,13 +21,11 @@ for retransmission for a predefined amount of time. The "last message
 or lost message" dilemma is solved by periodic history transmissions
 in cases when there is no useful traffic (idle network).
 
-
 Examples
 --------
 
 There is a simple example available in examples/RMCast/Send_Msg with
 the corresponding README file.
-
 
 Protocol
 --------
@@ -37,8 +33,6 @@ Protocol
 Over-the-wire representation is little-endian CDR. The protocol is
 message-based with information encapsulated into one or multiple
 profiles (Protocol.h):
-
-
 
 struct Profile
 {
@@ -52,11 +46,7 @@ struct Message
   sequence<Profile> profiles; // Sequence of profiles.
 }
 
-
-
 The following profiles are defined (Protocol.h):
-
-
 
 struct From: Profile
 {
@@ -66,8 +56,6 @@ struct From: Profile
 
 The 'From' profile appears in each message. It is never transmitted
 over the wire. Instead the 'Link' layer (see below) adds it.
-
-
 
 struct To: Profile
 {
@@ -80,8 +68,6 @@ transmitted over the wire since all communications are done via
 well-known group address. It is added by the 'Link' layer and is used
 by a group member to identify messages from itself ('From' == 'To').
 
-
-
 struct Data: Profile
 {
   sequence<octet> data;
@@ -89,16 +75,12 @@ struct Data: Profile
 
 The 'Data' profile is used to transmit user payload.
 
-
-
 struct SN: Profile
 {
   u64 sn;
 };
 
 The 'SN' profile carries sequence number for 'Data' and 'NoData' profiles.
-
-
 
 struct NAK: Profile
 {
@@ -111,8 +93,6 @@ struct NAK: Profile
 The 'NAK' profile carries sequence numbers of all the messages originated
 from the member identified by addr:port that the receiver detected were
 lost.
-
-
 
 struct NRTM: Profile
 {
@@ -131,8 +111,6 @@ The 'NRTM' profile carries highest sequence numbers known to this member
 for (some sub-) set of members. It is used by other members to detect loses.
 This profile is normally combined with 'Data' transmission.
 
-
-
 struct NoData: Profile
 {
 };
@@ -140,11 +118,8 @@ struct NoData: Profile
 The 'NoData' profile is send in reply to 'NAK' when the lost message is
 no longer available.
 
-
-
 Below is the list of actions that trigger messages with various
 profiles:
-
 
 user calls send():  SN
                     Data
@@ -152,11 +127,9 @@ user calls send():  SN
 
 detected loss:      NAK
 
-
 received NAK:       SN     or   SN
                     Data        NoData
                     NRTM        NRTM
-
 
 Implementation
 --------------
@@ -188,7 +161,6 @@ retransmission in response to NAKs. Each message received from the 'Socket'
 element is held for predetermined amount of time in case retransmission is
 required. Upon reception of a NAK duplicate is send if the requested message
 is still available. Otherwise 'NoData' profile is sent.
-
 
 The 'Link' element is responsible for interfacing with the IPv4 multicast
 socket. It also parses over-the-wire representation into in-memory messages

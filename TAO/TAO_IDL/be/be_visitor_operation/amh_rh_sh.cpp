@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    amh_rh_sh.cpp
+ *  @file amh_rh_sh.cpp
  *
- *  Visitor generating AMH-RH skeleton code for Operation node in the
+ *  @brief Visitor generating AMH-RH skeleton code for Operation node in the
  *  skeleton header.
  *
  *  @author Mayur Deshpande <mayur@ics.uci.edu>
  */
-//=============================================================================
 
 #include "operation.h"
 
@@ -17,9 +15,7 @@ be_visitor_amh_rh_operation_sh::be_visitor_amh_rh_operation_sh (
 {
 }
 
-be_visitor_amh_rh_operation_sh::~be_visitor_amh_rh_operation_sh ()
-{
-}
+be_visitor_amh_rh_operation_sh::~be_visitor_amh_rh_operation_sh () = default;
 
 int
 be_visitor_amh_rh_operation_sh::visit_operation (be_operation *node)
@@ -37,7 +33,7 @@ be_visitor_amh_rh_operation_sh::visit_operation (be_operation *node)
     }
 
   // Output stream.
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
   this->ctx_->node (node);
 
   UTL_Scope *s =
@@ -75,7 +71,7 @@ be_visitor_amh_rh_operation_sh::visit_operation (be_operation *node)
         }
     }
 
-  *os << this->ctx_->port_prefix ().c_str ()
+  *os << this->ctx_->port_prefix ()
       << node->local_name();
 
   be_visitor_context ctx (*this->ctx_);

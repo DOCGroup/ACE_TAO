@@ -11,7 +11,7 @@ static void
 client ()
 {
   ACE_Shared_Memory *shm_client = new ACE_Shared_Memory_MM (shm_key);
-  char *shm = (char *) shm_client->malloc ();
+  char *shm = static_cast<char *> (shm_client->malloc ());
 
   for (char *s = shm; *s != '\0'; s++)
     putchar (*s);
@@ -24,7 +24,7 @@ static void
 server ()
 {
   ACE_Shared_Memory *shm_server = new ACE_Shared_Memory_MM (shm_key, SHMSZ);
-  char *shm = (char *) shm_server->malloc ();
+  char * const shm = static_cast<char *> (shm_server->malloc ());
   char *s   = shm;
 
   for (char c = 'a'; c <= 'z'; c++)
@@ -34,10 +34,14 @@ server ()
 
   // Perform a busy wait (ugh)
   while (*shm != '*')
+  {
     ACE_OS::sleep (1);
+  }
 
   if (shm_server->remove () < 0)
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("remove")));
+  }
   ACE_OS::unlink (shm_key);
 }
 
@@ -46,7 +50,9 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 {
   if (ACE_OS::mkstemp (shm_key) == 0
       || (ACE_OS::unlink (shm_key) == -1 && errno == EPERM))
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), shm_key), 1);
+  }
 
   switch (ACE_OS::fork ())
     {

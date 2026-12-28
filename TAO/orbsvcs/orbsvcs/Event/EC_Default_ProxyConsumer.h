@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   EC_Default_ProxyConsumer.h
- *
+ *  @file EC_Default_ProxyConsumer.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *  @author Marina Spivak (marina@atdesk.com)
  *  @author Jason Smith (jason@atdesk.com)
@@ -40,27 +37,24 @@ public:
   /// Constructor...
   TAO_EC_Default_ProxyPushConsumer (TAO_EC_Event_Channel_Base* event_channel);
 
-  /// Destructor...
   virtual ~TAO_EC_Default_ProxyPushConsumer () = default;
 
- virtual void activate (
-     RtecEventChannelAdmin::ProxyPushConsumer_ptr &proxy);
+  void activate (RtecEventChannelAdmin::ProxyPushConsumer_ptr &proxy) override;
 
   // = The RtecEventChannelAdmin::ProxyPushConsumer methods...
-  virtual void connect_push_supplier (
-                RtecEventComm::PushSupplier_ptr push_supplier,
-                const RtecEventChannelAdmin::SupplierQOS& qos);
-  virtual void push (const RtecEventComm::EventSet& event);
-  virtual void disconnect_push_consumer ();
+  void connect_push_supplier (
+    RtecEventComm::PushSupplier_ptr push_supplier,
+    RtecEventChannelAdmin::SupplierQOS const& qos) override;
+  void push (RtecEventComm::EventSet const & event) override;
+  void disconnect_push_consumer () override;
 
   // = The Servant methods
-  virtual PortableServer::POA_ptr _default_POA ();
-  virtual void _add_ref ();
-  virtual void _remove_ref ();
+  PortableServer::POA_ptr _default_POA () override;
+  void _add_ref () override;
+  void _remove_ref () override;
 
 private:
-  virtual PortableServer::ObjectId
-         object_id ();
+  PortableServer::ObjectId object_id () override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

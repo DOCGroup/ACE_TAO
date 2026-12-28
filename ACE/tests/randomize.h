@@ -1,16 +1,9 @@
-// -*- C++ -*-
-
-// ============================================================================
 /**
  * @file randomize.h
- *
- * Randomize the contents of an array.
- *
+ * @brief Randomize the contents of an array.
  * @author Ossama Othman
- *
  * @note Based on code originally found in test_config.h and Test_Output.cpp
  */
-// ============================================================================
 
 #ifndef ACE_TESTS_RANDOMIZE_H
 #define ACE_TESTS_RANDOMIZE_H
@@ -50,8 +43,8 @@ namespace
   class randomize_element
   {
   public:
-    typedef T &argument_type;
-    typedef void result_type;
+    using argument_type = T &;
+    using result_type = void;
 
     randomize_element (T * array, size_t size, unsigned int seed)
       : array_ (array)

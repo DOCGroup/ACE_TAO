@@ -1,16 +1,12 @@
-/* -*- c++ -*- */
-
-//=============================================================================
 /**
- *  @file    be_enum.h
+ *  @file be_enum.h
  *
- *  Extension of class AST_Enum that provides additional means for C++
+ *  @brief Extension of class AST_Enum that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef BE_ENUM_H
 #define BE_ENUM_H
@@ -31,14 +27,14 @@ public:
            bool abstract);
 
   /// Overridden from class be_type.
-  virtual void gen_ostream_operator (TAO_OutStream *os,
-                                     bool use_underscore);
+  void gen_ostream_operator (TAO_OutStream *os,
+                             bool use_underscore) override;
 
   /// Cleanup method.
-  virtual void destroy ();
+  void destroy () override;
 
   // Visiting.
-  virtual int accept (be_visitor *visitor);
+  int accept (be_visitor *visitor) override;
 };
 
 #endif

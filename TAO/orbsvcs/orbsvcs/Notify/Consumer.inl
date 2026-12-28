@@ -1,4 +1,3 @@
-// -*- C++ -*-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
@@ -18,7 +17,7 @@ TAO_Notify_Consumer::is_suspended ()
 ACE_INLINE void
 TAO_Notify_Consumer::suspend ()
 {
-  this->is_suspended_ = 1;
+  this->is_suspended_ = true;
 }
 
 ACE_INLINE size_t
@@ -26,6 +25,5 @@ TAO_Notify_Consumer::pending_count ()
 {
   return this->pending_events_->size();
 }
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL

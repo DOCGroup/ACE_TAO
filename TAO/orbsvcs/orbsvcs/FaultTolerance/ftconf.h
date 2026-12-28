@@ -1,16 +1,10 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     ftconf.h
- *
- *  Build configuration file.
- *
+ *  @file ftconf.h
+ *  @brief Build configuration file.
  *  @author  Copyright 1995 by Sun Microsystems, Inc.
  *  @author  Chris Cleeland
  *  @author  Douglas C. Schmidt
  */
-//=============================================================================
 
 #ifndef TAO_FTCONF_H
 #define TAO_FTCONF_H

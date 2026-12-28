@@ -24,4 +24,3 @@ To determine that no new connections have been opened or used the test
 relies on the fact that TAO uses a transport cache. It can provide us
 with the number of currently cashed transports before and after making an
 invocation. Both the client and at the server make this check.
-

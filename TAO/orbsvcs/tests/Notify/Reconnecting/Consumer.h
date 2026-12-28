@@ -1,13 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   Consumer.h
- *
- * Test Consumer reconnect to existing channel/admin/proxy Notification Service
- *
+ *  @file Consumer.h
+ * @brief Test Consumer reconnect to existing channel/admin/proxy Notification Service
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 
 
 #ifndef RECONNECTNG_CONSUMER_H
@@ -24,14 +19,17 @@ class StructuredPushConsumer_i : public virtual POA_CosNotifyComm::StructuredPus
 {
 public:
   StructuredPushConsumer_i ();
-  virtual void offer_change (
-      const CosNotification::EventTypeSeq & added,
-      const CosNotification::EventTypeSeq & removed);
+  StructuredPushConsumer_i (StructuredPushConsumer_i const&) = delete;
+  StructuredPushConsumer_i (StructuredPushConsumer_i&&) = delete;
+  StructuredPushConsumer_i& operator= (StructuredPushConsumer_i const&) = delete;
+  StructuredPushConsumer_i& operator= (StructuredPushConsumer_i&&) = delete;
+  void offer_change (
+      CosNotification::EventTypeSeq const & added,
+      CosNotification::EventTypeSeq const& removed) override;
 
-  virtual void push_structured_event (
-        const CosNotification::StructuredEvent & notification);
+  void push_structured_event (CosNotification::StructuredEvent const& notification) override;
 
-  virtual void disconnect_structured_push_consumer ();
+  void disconnect_structured_push_consumer () override;
 
   size_t received () const;
   void set_expectations (size_t expecte, size_t fail, size_t serial_number, bool verbose);
@@ -43,29 +41,33 @@ private:
   void check_serial_number (CORBA::ULong seq);
 
 private:
-  bool verbose_;
-  size_t received_;
+  bool verbose_ {};
+  size_t received_ {};
   size_t expect_;
-  size_t fail_;
-  size_t may_discard_;
-  size_t serial_number_;
-  size_t exceptions_thrown_;
-  bool problem_;
-  bool connected_;
+  size_t fail_ {};
+  size_t may_discard_ {};
+  size_t serial_number_ {};
+  size_t exceptions_thrown_ {};
+  bool problem_ {};
+  bool connected_ {};
 };
 
 class SequencePushConsumer_i : public virtual POA_CosNotifyComm::SequencePushConsumer
 {
 public:
   SequencePushConsumer_i ();
-  virtual void offer_change (
+  SequencePushConsumer_i (SequencePushConsumer_i const&) = delete;
+  SequencePushConsumer_i (SequencePushConsumer_i&&) = delete;
+  SequencePushConsumer_i& operator= (SequencePushConsumer_i const&) = delete;
+  SequencePushConsumer_i& operator= (SequencePushConsumer_i&&) = delete;
+  void offer_change (
       const CosNotification::EventTypeSeq & added,
-      const CosNotification::EventTypeSeq & removed);
+      const CosNotification::EventTypeSeq & removed) override;
 
-  virtual void push_structured_events (
-        const CosNotification::EventBatch & notifications);
+  void push_structured_events (
+        const CosNotification::EventBatch & notifications) override;
 
-  virtual void disconnect_sequence_push_consumer ();
+  void disconnect_sequence_push_consumer () override;
 
   size_t received () const;
   void set_expectations (size_t expecte, size_t fail, size_t serial_number, bool verbose);
@@ -77,29 +79,31 @@ private:
   void check_serial_number (CORBA::ULong seq);
 
 private:
-  bool verbose_;
-  size_t received_;
+  bool verbose_ {};
+  size_t received_ {};
   size_t expect_;
-  size_t fail_;
-  size_t may_discard_;
-  size_t serial_number_;
-  size_t exceptions_thrown_;
-  bool problem_;
-  bool connected_;
+  size_t fail_ {};
+  size_t may_discard_ {};
+  size_t serial_number_ {};
+  size_t exceptions_thrown_ {};
+  bool problem_ {};
+  bool connected_ {};
 };
 
 class AnyPushConsumer_i : public virtual POA_CosNotifyComm::PushConsumer
 {
 public:
   AnyPushConsumer_i ();
+  AnyPushConsumer_i (AnyPushConsumer_i const&) = delete;
+  AnyPushConsumer_i (AnyPushConsumer_i&&) = delete;
+  AnyPushConsumer_i& operator= (AnyPushConsumer_i const&) = delete;
+  AnyPushConsumer_i& operator= (AnyPushConsumer_i&&) = delete;
 
-  virtual void offer_change (
-      const CosNotification::EventTypeSeq & added,
-      const CosNotification::EventTypeSeq & removed);
+  void offer_change (CosNotification::EventTypeSeq const& added, CosNotification::EventTypeSeq const& removed) override;
 
-  virtual void push (const CORBA::Any & data);
+  void push (CORBA::Any const& data) override;
 
-  virtual void disconnect_push_consumer ();
+  void disconnect_push_consumer () override;
 
   size_t received () const;
   void set_expectations (size_t expecte, size_t fail, size_t serial_number, bool verbose);
@@ -111,23 +115,26 @@ private:
   void check_serial_number (CORBA::ULong seq);
 
 private:
-  bool verbose_;
-  size_t received_;
+  bool verbose_ {};
+  size_t received_ {};
   size_t expect_;
-  size_t fail_;
-  size_t may_discard_;
-  size_t serial_number_;
-  size_t exceptions_thrown_;
-  bool problem_;
-  bool connected_;
+  size_t fail_ {};
+  size_t may_discard_ {};
+  size_t serial_number_ {};
+  size_t exceptions_thrown_ {};
+  bool problem_ {};
+  bool connected_ {};
 };
 
 class ReconnectionCallback_i : public virtual POA_NotifyExt::ReconnectionCallback
 {
 public:
   ReconnectionCallback_i (Consumer_Main & consumer_main);
-
-  virtual ~ReconnectionCallback_i ();
+  ~ReconnectionCallback_i () override;
+  ReconnectionCallback_i (ReconnectionCallback_i const&) = delete;
+  ReconnectionCallback_i (ReconnectionCallback_i&&) = delete;
+  ReconnectionCallback_i& operator= (ReconnectionCallback_i const&) = delete;
+  ReconnectionCallback_i& operator= (ReconnectionCallback_i&&) = delete;
 
   void init (
     PortableServer::POA_ptr poa,
@@ -137,23 +144,25 @@ public:
 
   size_t reconnect_count () const;
 
-  virtual void reconnect (CORBA::Object_ptr reconnection);
+  void reconnect (CORBA::Object_ptr reconnection) override;
 
-  virtual CORBA::Boolean is_alive ();
+  CORBA::Boolean is_alive () override;
 
 private:
-  Consumer_Main & consumer_main_;
-  bool id_is_valid_;
-  NotifyExt::ReconnectionRegistry::ReconnectionID callback_id_;
+  Consumer_Main& consumer_main_;
+  bool id_is_valid_ {};
+  NotifyExt::ReconnectionRegistry::ReconnectionID callback_id_ {};
   CosNotifyChannelAdmin::EventChannelFactory_var ecf_;
-  size_t reconnect_count_;
+  size_t reconnect_count_ {};
 };
 
 class Consumer_Main
 {
  public:
   Consumer_Main ();
-  ~Consumer_Main ();
+  ~Consumer_Main () = default;
+  Consumer_Main (Consumer_Main&&) = delete;
+  Consumer_Main& operator= (Consumer_Main&&) = delete;
 
   int parse_args (int argc, ACE_TCHAR *argv[]);
   int parse_single_arg (int argc, ACE_TCHAR *argv[]);
@@ -197,20 +206,20 @@ class Consumer_Main
   // Data members
  private:
   // set by command line parameters
-  bool verbose_;            // -v make a glorious noise
+  bool verbose_ {};            // -v make a glorious noise
   enum Mode_T{
     MODE_ANY,
     MODE_STRUCTURED,
     MODE_SEQUENCE} mode_;   // -any, -structured, or -sequence
-  ACE_TString channel_file_; // -channel fileneame
+  ACE_TString channel_file_ {}; // -channel fileneame
   size_t expect_;           // -expect n
-  size_t fail_;             // -fail n
+  size_t fail_ {};             // -fail n
   bool use_naming_service_; // -nonamesvc
-  size_t serial_number_;    // -serial_number
-  bool disconnect_on_exit_; // -disconnect
-  size_t structured_count_;
-  size_t sequence_count_;
-  size_t any_count_;
+  size_t serial_number_ {};    // -serial_number
+  bool disconnect_on_exit_ {}; // -disconnect
+  size_t structured_count_ {};
+  size_t sequence_count_ {};
+  size_t any_count_ {};
 
   ACE_CString id_file_;     // -ids
   CORBA::ORB_var orb_;
@@ -219,29 +228,29 @@ class Consumer_Main
   CosNotifyChannelAdmin::EventChannelFactory_var ecf_;
 
   CosNotifyChannelAdmin::EventChannel_var ec_;
-  CosNotifyChannelAdmin::ChannelID ec_id_;
+  CosNotifyChannelAdmin::ChannelID ec_id_ {};
 
   CosNotifyChannelAdmin::ConsumerAdmin_var sa_;
-  CosNotifyChannelAdmin::AdminID sa_id_;
+  CosNotifyChannelAdmin::AdminID sa_id_ {};
 
   CosNotifyChannelAdmin::StructuredProxyPushSupplier_var structured_proxy_push_supplier_;
-  CosNotifyChannelAdmin::ProxyID structured_proxy_id_;
+  CosNotifyChannelAdmin::ProxyID structured_proxy_id_ {};
   StructuredPushConsumer_i structured_push_consumer_;
   CosNotifyComm::StructuredPushConsumer_var structured_push_consumer_ref_;
 
   CosNotifyChannelAdmin::SequenceProxyPushSupplier_var sequence_proxy_push_supplier_;
-  CosNotifyChannelAdmin::ProxyID sequence_proxy_id_;
+  CosNotifyChannelAdmin::ProxyID sequence_proxy_id_ {};
   SequencePushConsumer_i sequence_push_consumer_;
   CosNotifyComm::SequencePushConsumer_var sequence_push_consumer_ref_;
 
   CosNotifyChannelAdmin::ProxyPushSupplier_var any_proxy_push_supplier_;
-  CosNotifyChannelAdmin::ProxyID any_proxy_id_;
+  CosNotifyChannelAdmin::ProxyID any_proxy_id_ {};
   AnyPushConsumer_i any_push_consumer_;
   CosNotifyComm::PushConsumer_var any_push_consumer_ref_;
 
   ReconnectionCallback_i reconnection_callback_;
 
-  bool reconnecting_;
+  bool reconnecting_ {};
 };
 
 #endif /* RECONNECTNG_CONSUMER_H */

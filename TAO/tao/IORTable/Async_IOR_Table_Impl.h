@@ -1,14 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file Async_IOR_Table_Impl.h
- *
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
-
-
 #ifndef TAO_ASYNC_IOR_TABLE_IMPL_H
 #define TAO_ASYNC_IOR_TABLE_IMPL_H
 
@@ -37,16 +30,19 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Async_IOR_Table_Impl : public virtual TAO_IOR_Table_Impl
 {
 public:
-  /// Constructor
-  TAO_Async_IOR_Table_Impl ();
-  virtual ~TAO_Async_IOR_Table_Impl ();
+  TAO_Async_IOR_Table_Impl (TAO_Async_IOR_Table_Impl const &) = delete;
+  TAO_Async_IOR_Table_Impl &operator= (TAO_Async_IOR_Table_Impl const &) = delete;
+  TAO_Async_IOR_Table_Impl (TAO_Async_IOR_Table_Impl &&) = delete;
+  TAO_Async_IOR_Table_Impl &operator= (TAO_Async_IOR_Table_Impl &&) = delete;
+  TAO_Async_IOR_Table_Impl () = default;
+  ~TAO_Async_IOR_Table_Impl () override = default;
 
-  virtual bool async_available () { return true; }
+  bool async_available () override { return true; }
 
   virtual void async_find (::IORTable::Locate_ResponseHandler rh,
-                           const char *object_key);
+                           char const *object_key);
 
-  virtual void set_locator (IORTable::Locator_ptr locator);
+  void set_locator (IORTable::Locator_ptr locator) override;
 
 private:
   /// The locator

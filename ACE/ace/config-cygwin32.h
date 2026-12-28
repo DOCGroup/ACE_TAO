@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 // The following configuration file is designed to work for CygWin
 // platforms using GNU C++.
 
@@ -96,9 +95,6 @@
 
 #define ACE_HAS_CONSISTENT_SIGNAL_PROTOTYPES
 
-// Optimize ACE_Handle_Set for select().
-#define ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT
-
 #define ACE_HAS_IP_MULTICAST
 
 #define ACE_HAS_BIG_FD_SET
@@ -163,7 +159,8 @@
 
 #define ACE_HAS_P_READ_WRITE
 
-#define ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R
+#define ACE_HAS_2_PARAM_ASCTIME_R
+#define ACE_HAS_2_PARAM_CTIME_R
 
 // Cygwin DLL suffix is .dll
 #define ACE_DLL_SUFFIX ACE_TEXT (".dll")

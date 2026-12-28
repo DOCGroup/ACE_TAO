@@ -1,11 +1,9 @@
 /**
 
-
-
 @page Muxing Test README File
 
-A stress test for connection muxing.  Just send a lot of
-requests concurrently, using the muxed connections configuration.  The
+A stress test for connection muxing. Just send a lot of
+requests concurrently, using the muxed connections configuration. The
 test was written to rule out problems with this feature while testing
 something else.
 

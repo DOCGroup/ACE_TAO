@@ -1,14 +1,10 @@
 package GNUIDLObjectGenerator;
 
-# ************************************************************
 # Description   : Generates object files for GNU IDL Makefiles.
 # Author        : Chip Jones
 # Create Date   : 11/01/2011
-# ************************************************************
 
-# ************************************************************
 # Pragmas
-# ************************************************************
 
 use strict;
 use File::Spec;
@@ -17,9 +13,7 @@ use ObjectGenerator;
 use vars qw(@ISA);
 @ISA = qw(ObjectGenerator);
 
-# ************************************************************
 # Constants
-# ************************************************************
 my $prefix = '$(IDL_GEN_FILES_DIR)/';
 my @suffixes = qw/
     $(IDL_CLIENT_HDR_EXT)
@@ -32,9 +26,7 @@ my @suffixes = qw/
     $(IDL_SERVER_TSRC_EXT)
     /;
 
-# ************************************************************
 # Subroutine Section
-# ************************************************************
 
 sub process {
   my($noext) = $_[1];

@@ -1,12 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Timeprobe.h
- *
+ *  @file Timeprobe.h
  *  @author Irfan Pyarali
  *
- * If users want to use time probes, the ACE_COMPILE_TIMEPROBES
+ * @brief If users want to use time probes, the ACE_COMPILE_TIMEPROBES
  * flag must be defined when compiling ACE.  This can be achieved
  * by doing one of the following:
  *
@@ -31,7 +27,6 @@
  * compiling ACE. ACE_ENABLE_TIMEPROBES means that the
  * ACE_TIMEPROBE_* macros should spring to life.
  */
-//=============================================================================
 
 #ifndef ACE_TIMEPROBE_H
 #define ACE_TIMEPROBE_H
@@ -68,13 +63,13 @@ class ACE_Export ACE_Event_Descriptions
 {
 public:
   /// Event descriptions
-  const char **descriptions_;
+  char const **descriptions_;
 
   /// Minimum id of this description set
   u_long minimum_id_;
 
   /// Comparison
-  bool operator== (const ACE_Event_Descriptions &rhs) const;
+  bool operator== (ACE_Event_Descriptions const &rhs) const;
 };
 
 /**
@@ -89,7 +84,7 @@ public:
   union event
   {
     u_long event_number_;
-    const char *event_description_;
+    char const *event_description_;
   };
 
   /// Type of event.
@@ -129,15 +124,15 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 // internal state of ACE_Timerprobe.  This allows multiple threads to
 // use the same ACE_Timerprobe.
 #  if defined (ACE_MT_TIMEPROBES)
-typedef ACE_SYNCH_MUTEX ACE_TIMEPROBE_MUTEX;
+using ACE_TIMEPROBE_MUTEX = ACE_SYNCH_MUTEX;
 #  else /* ACE_MT_TIMEPROBES */
-typedef ACE_SYNCH_NULL_MUTEX ACE_TIMEPROBE_MUTEX;
+using ACE_TIMEPROBE_MUTEX = ACE_SYNCH_NULL_MUTEX;
 #  endif /* ACE_MT_TIMEPROBES */
 
-typedef ACE_New_Allocator ACE_TIMEPROBE_ALLOCATOR;
+using ACE_TIMEPROBE_ALLOCATOR = ACE_New_Allocator;
 
-typedef ACE_Timeprobe_Ex<ACE_TIMEPROBE_MUTEX, ACE_TIMEPROBE_ALLOCATOR>
-        ACE_TIMEPROBE_WITH_LOCKING;
+using ACE_TIMEPROBE_WITH_LOCKING =
+  ACE_Timeprobe_Ex<ACE_TIMEPROBE_MUTEX, ACE_TIMEPROBE_ALLOCATOR>;
 
 // If ACE_TSS_TIMEPROBES is defined, store the ACE_Timeprobe singleton
 // in thread specific storage.  This allows multiple threads to use
@@ -155,8 +150,8 @@ ACE_SINGLETON_DECLARE (ACE_TIMEPROBE_SINGLETON_TYPE, \
                        ACE_TIMEPROBE_WITH_LOCKING,   \
                        ACE_TIMEPROBE_SINGLETON_LOCK_TYPE)
 
-typedef ACE_TIMEPROBE_SINGLETON_TYPE<ACE_TIMEPROBE_WITH_LOCKING, ACE_TIMEPROBE_SINGLETON_LOCK_TYPE>
-        ACE_TIMEPROBE_SINGLETON;
+using ACE_TIMEPROBE_SINGLETON =
+  ACE_TIMEPROBE_SINGLETON_TYPE<ACE_TIMEPROBE_WITH_LOCKING, ACE_TIMEPROBE_SINGLETON_LOCK_TYPE>;
 
 ACE_END_VERSIONED_NAMESPACE_DECL
 

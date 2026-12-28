@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    IFR_Service_Utils_T.h
- *
- *  Template methods useful to IFR Service.
- *
+ *  @file IFR_Service_Utils_T.h
+ *  @brief Template methods useful to IFR Service.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_IFR_SERVICE_UTILS_T_H
 #define TAO_IFR_SERVICE_UTILS_T_H
@@ -37,15 +30,15 @@ template<typename T>
 class TAO_IFR_Generic_Utils
 {
 public:
-  static void destroy_special (const ACE_TCHAR *section_name,
+  static void destroy_special (ACE_TCHAR const *section_name,
                                TAO_Repository_i *repo,
                                ACE_Configuration_Section_Key &key);
 
+  /// Common to Container::create_value(), create_ext_value
+  /// and ValueDef::initializers().
   static void set_initializers (const T &initializers,
                                 ACE_Configuration *config,
                                 ACE_Configuration_Section_Key &key);
-  /// Common to Container::create_value(), create_ext_value
-  /// and ValueDef::initializers().
 };
 
 template<typename T_desc, typename T_impl>
@@ -61,7 +54,7 @@ template<typename T_strseq>
 class TAO_IFR_Strseq_Utils
 {
 public:
-  static void fill_string_seq (const char *section_name,
+  static void fill_string_seq (char const *section_name,
                                ACE_Configuration *config,
                                ACE_Configuration_Section_Key &key,
                                T_strseq &seq);
@@ -74,7 +67,7 @@ public:
   static void port_descriptions (T_desc_seq &desc_seq,
                                  ACE_Configuration *config,
                                  ACE_Configuration_Section_Key &key,
-                                 const char *sub_section);
+                                 char const *sub_section);
 
   static void get_is_multiple (T_desc_seq &desc_seq,
                                ACE_Configuration *config,
@@ -90,10 +83,10 @@ template<typename T>
 class TAO_Port_Utils
 {
 public:
-  static T *create_entry (const char *id,
-                          const char *name,
-                          const char *version,
-                          const char *sub_section,
+  static T *create_entry (char const *id,
+                          char const *name,
+                          char const *version,
+                          char const *sub_section,
                           CORBA::Container_ptr port_base_type,
                           CORBA::Boolean is_multiple,
                           TAO_Repository_i *repo,

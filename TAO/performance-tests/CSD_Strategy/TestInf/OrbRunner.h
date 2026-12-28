@@ -9,8 +9,12 @@ class CSD_PT_TestInf_Export OrbRunner
 public:
   OrbRunner(CORBA::ORB_ptr orb, unsigned num_orb_threads = 1);
   virtual ~OrbRunner();
+  OrbRunner (OrbRunner const &) = delete;
+  OrbRunner (OrbRunner &&) = delete;
+  OrbRunner &operator= (OrbRunner const &) = delete;
+  OrbRunner &operator= (OrbRunner &&) = delete;
 
-  void run();
+  void run ();
 
 private:
   CORBA::ORB_var orb_;

@@ -7,6 +7,7 @@
 #include "ace/OS_NS_sys_select.h"
 #include "ace/OS_NS_netdb.h"
 #include "ace/OS_NS_arpa_inet.h"
+#include <memory>
 #include "ace/os_include/os_string.h"
 
 // Creates and binds a UDP socket...
@@ -17,7 +18,9 @@ CM_Client::open (short port_number)
   Comm_Manager::sokfd_ = ACE_OS::socket (PF_INET, SOCK_DGRAM, 0);
 
   if (Comm_Manager::sokfd_ == ACE_INVALID_HANDLE)
+  {
     return -1;
+  }
 
   ACE_OS::memset ((char *) &this->sin_,
                   0,
@@ -31,40 +34,47 @@ CM_Client::open (short port_number)
 int
 CM_Client::receive (int timeout)
 {
-  FD_ZERO (&this->read_fd_);
-  FD_SET (Comm_Manager::sokfd_, &this->read_fd_);
+  this->read_fd_.reset ();
+  if (this->read_fd_.set_bit_checked (Comm_Manager::sokfd_) == -1)
+    {
+      return -1;
+    }
 
   if (timeout > 0)
     {
       this->time_out_.sec (timeout);
       this->time_out_.usec (0);
-      this->top_ = &time_out_;
+      this->top_ = std::addressof (time_out_);
     }
 
   while (Multicast_Manager::outstanding_hosts_remain ())
     {
-      if (ACE_OS::select (Comm_Manager::sokfd_ + 1,
-                          &this->read_fd_,
-                          0,
-                          0,
+      if (ACE_OS::select (this->read_fd_.select_width (),
+                          this->read_fd_,
+                          nullptr,
+                          nullptr,
                           this->top_) <= 0)
-        break;
+        {
+          break;
+        }
       else
         {
           int sin_len = sizeof this->sin_;
-          int n = ACE_OS::recvfrom ((int)Comm_Manager::sokfd_,
+          int n = ACE_OS::recvfrom (Comm_Manager::sokfd_,
                                     this->recv_packet_,
                                     UDP_PACKET_SIZE,
                                     0,
-                                    reinterpret_cast<sockaddr *> (&this->sin_),
-                                    &sin_len);
+                                    reinterpret_cast<sockaddr *> (std::addressof (this->sin_)),
+                                    std::addressof (sin_len));
           if (n < 0)
-            return -1;
+            {
+              return -1;
+            }
           else
             {
               if (Options::get_opt (Options::DEBUGGING) != 0)
                 {
-                  hostent *np = ACE_OS::gethostbyaddr ((char *) &this->sin_.sin_addr,
+                  hostent *np = ACE_OS::gethostbyaddr ((char *) std::addressof (this->sin_.sin_addr),
                                                        sizeof this->sin_.sin_addr,
                                                        AF_INET);
 
@@ -75,19 +85,23 @@ CM_Client::receive (int timeout)
                 }
 
               if (this->demux (this->recv_packet_, n) < 0)
+              {
                 return -1;
+              }
 
               Multicast_Manager::checkoff_host (this->sin_.sin_addr);
             }
         }
     }
 
-  for (const char *host_name;
+  for (char const *host_name;
        Multicast_Manager::get_next_non_responding_host (host_name);
        )
-    ACE_DEBUG ((LM_DEBUG,
-                "%s did not respond\n",
-                host_name));
+                {
+      ACE_DEBUG ((LM_DEBUG,
+                  "%s did not respond\n",
+                  host_name));
+                }
   return 1;
 }
 
@@ -97,7 +111,9 @@ CM_Client::send ()
   int packet_length = 0;
 
   if (this->mux (this->send_packet_, packet_length) < 0)
+  {
     return -1;
+  }
 
   // Ship off the info to all the hosts.
 
@@ -105,7 +121,7 @@ CM_Client::send ()
     {
       if (Options::get_opt (Options::DEBUGGING) != 0)
         {
-          hostent *np = ACE_OS::gethostbyaddr ((char *) &this->sin_.sin_addr,
+          hostent *np = ACE_OS::gethostbyaddr ((char *) std::addressof (this->sin_.sin_addr),
                                                sizeof this->sin_.sin_addr,
                                                AF_INET);
 
@@ -119,23 +135,22 @@ CM_Client::send ()
                          this->send_packet_,
                          packet_length,
                          0,
-                         reinterpret_cast<sockaddr *> (&this->sin_),
+                         reinterpret_cast<sockaddr *> (std::addressof (this->sin_)),
                          sizeof this->sin_) < 0)
+      {
         return -1;
+      }
     }
   return 1;
-}
-
-CM_Client::CM_Client ()
-  : top_ (0)
-{
 }
 
 CM_Client::~CM_Client ()
 {
   if (Options::get_opt (Options::DEBUGGING))
-    ACE_DEBUG ((LM_DEBUG,
-                "disposing CM_Client\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "disposing CM_Client\n"));
+    }
 
-  ACE_OS::closesocket ((int)Comm_Manager::sokfd_);
+  ACE_OS::closesocket (Comm_Manager::sokfd_);
 }

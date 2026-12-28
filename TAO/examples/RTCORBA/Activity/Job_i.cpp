@@ -4,17 +4,13 @@
 
 #include "Activity.h"
 
-Job_i::Job_i ()
-{
-}
-
-const ACE_CString&
+ACE_CString const &
 Job_i::name ()
 {
   return job_name_;
 }
 
-const ACE_CString&
+ACE_CString const &
 Job_i::poa ()
 {
   return POA_name_;
@@ -40,9 +36,11 @@ Job_i::work (CORBA::ULong work)
   static CORBA::ULong prime_number = 9619;
 
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "test_i::method: %hd units of work\n",
-                work));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "test_i::method: %hd units of work\n",
+                  work));
+    }
 
   for (; work != 0; work--)
     ACE::is_prime (prime_number,

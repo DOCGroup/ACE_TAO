@@ -1,5 +1,5 @@
-// -*- C++ -*-
 #include "ServerRequest_Interceptor2.h"
+#include <cstring>
 #include "orbsvcs/FT_CORBA_ORBC.h"
 #include "tao/IOPC.h"
 #include "tao/ORB_Constants.h"
@@ -19,10 +19,6 @@ ServerRequest_Interceptor2::has_ft_request_sc_ = false;
 
 ServerRequest_Interceptor2::ServerRequest_Interceptor2 ()
 : orb_ (0)
-{
-}
-
-ServerRequest_Interceptor2::~ServerRequest_Interceptor2 ()
 {
 }
 
@@ -47,9 +43,9 @@ void
 ServerRequest_Interceptor2::receive_request (
   PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
-  if (ACE_OS::strcmp (op.in (), "has_ft_request_service_context"))
+  if (std::strcmp (op.in (), "has_ft_request_service_context"))
   {
     // bail if not the op we are interested in -
     // avoid excess spurious error clutter when client calls ::shutdown; ::ping etc..
@@ -58,13 +54,12 @@ ServerRequest_Interceptor2::receive_request (
 
   try
     {
-      IOP::ServiceContext_var sc =
-        ri->get_request_service_context (IOP::FT_REQUEST);
+      IOP::ServiceContext_var const sc = ri->get_request_service_context (IOP::FT_REQUEST);
 
       // No exception therefore there was a context
       has_ft_request_sc_ = true;
     }
-  catch (const CORBA::BAD_PARAM& ex)
+  catch (CORBA::BAD_PARAM const& ex)
     {
       ACE_UNUSED_ARG (ex);
       // No group version context

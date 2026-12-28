@@ -1,14 +1,8 @@
-/* -*- c++ -*- */
-//=============================================================================
 /**
- *  @file    facet_exs.h
- *
- *  This provides code generation for facets in the exec impl source.
- *
+ *  @file facet_exs.h
+ *  @brief This provides code generation for facets in the exec impl source.
  *  @author Jeff Parsons
  */
-//=============================================================================
-
 
 #ifndef _BE_COMPONENT_FACET_EXS_H_
 #define _BE_COMPONENT_FACET_EXS_H_
@@ -21,18 +15,22 @@ class be_visitor_facet_exs
   : public be_visitor_component_scope
 {
 public:
-  be_visitor_facet_exs (be_visitor_context *ctx);
+  explicit be_visitor_facet_exs (be_visitor_context *ctx);
 
-  ~be_visitor_facet_exs ();
+  ~be_visitor_facet_exs () override;
+  be_visitor_facet_exs (be_visitor_facet_exs const &) = delete;
+  be_visitor_facet_exs (be_visitor_facet_exs &&) = delete;
+  be_visitor_facet_exs &operator= (be_visitor_facet_exs const &) = delete;
+  be_visitor_facet_exs &operator= (be_visitor_facet_exs &&) = delete;
 
-  virtual int visit_operation (be_operation *node);
-  virtual int visit_attribute (be_attribute *node);
-  virtual int visit_provides (be_provides *node);
+  int visit_operation (be_operation *node) override;
+  int visit_attribute (be_attribute *node) override;
+  int visit_provides (be_provides *node) override;
 
 private:
-  be_decl *op_scope_;
-  const char *comment_start_border_;
-  const char *comment_end_border_;
+  be_decl *op_scope_ {};
+  char const *comment_start_border_ {"/**"};
+  char const *comment_end_border_ {" */"};
 };
 
 #endif /* _BE_COMPONENT_FACET_EXS_H_ */

@@ -1,7 +1,8 @@
 #include "server.h"
+#include <memory>
 
 FTP_Server_FlowEndPoint::FTP_Server_FlowEndPoint ()
-  :TAO_FlowConsumer ("Data",FTP_SERVER::instance ()->protocols (),FTP_SERVER::instance ()->format ())
+  : TAO_FlowConsumer ("Data",FTP_SERVER::instance ()->protocols (),FTP_SERVER::instance ()->format ())
 {
   AVStreams::protocolSpec protocols (2);
   protocols.length (2);
@@ -11,7 +12,7 @@ FTP_Server_FlowEndPoint::FTP_Server_FlowEndPoint ()
     {
       this->set_protocol_restriction (protocols);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "FTP_Server_FlowEndPoint::FTP_Server_FlowEndPoint");
@@ -19,7 +20,7 @@ FTP_Server_FlowEndPoint::FTP_Server_FlowEndPoint ()
 }
 
 int
-FTP_Server_FlowEndPoint::get_callback (const char *,
+FTP_Server_FlowEndPoint::get_callback (char const *,
                                        TAO_AV_Callback *&callback)
 {
   ACE_DEBUG ((LM_DEBUG,"FTP_Server_StreamEndPoint::get_sfp_callback\n"));
@@ -32,7 +33,7 @@ FTP_Server_FlowEndPoint::get_callback (const char *,
 int
 FTP_Server_Callback::handle_stop ()
 {
-  ACE_DEBUG ((LM_DEBUG,"FTP_Server_Callback::stop\n"));
+  ACE_DEBUG ((LM_DEBUG, "FTP_Server_Callback::stop\n"));
   ACE_OS::fclose (FTP_SERVER::instance ()->file ());
   TAO_AV_CORE::instance ()->orb ()->shutdown ();
   return 0;
@@ -41,17 +42,19 @@ FTP_Server_Callback::handle_stop ()
 int
 FTP_Server_Callback::receive_frame (ACE_Message_Block *frame,
                                     TAO_AV_frame_info *,
-                                    const ACE_Addr &)
+                                    ACE_Addr const &)
 {
   ACE_DEBUG ((LM_DEBUG,"FTP_Server_Callback::receive_frame\n"));
-  while (frame != 0)
+  while (frame != nullptr)
     {
       int result = ACE_OS::fwrite (frame->rd_ptr (),
                                    frame->length (),
                                    1,
                                    FTP_SERVER::instance ()->file ());
       if (result == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,"FTP_Server_Flow_Handler::fwrite failed\n"),-1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, "FTP_Server_Flow_Handler::fwrite failed\n"), -1);
+      }
       frame = frame->cont ();
     }
   return 0;
@@ -102,7 +105,7 @@ Server::protocols ()
   return protocols;
 }
 
-const char*
+char const *
 Server::format ()
 {
   return "UNS:ftp";
@@ -120,18 +123,23 @@ Server::init (int argc, ACE_TCHAR *argv[])
 
       int result = this->parse_args (argc, argv);
       if (result == -1)
+      {
         ACE_ERROR_RETURN  ((LM_ERROR,"parse args failed\n"),-1);
+      }
       // Initialize the naming services
 
+      // Initialize the naming services
       if (my_naming_client_.init (TAO_AV_CORE::instance ()->orb ()) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize "
-                           "the TAO_Naming_Client.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize "
+                             "the TAO_Naming_Client.\n"),
+                            -1);
+        }
 
       // Register the video mmdevice object with the ORB
       ACE_NEW_RETURN (this->mmdevice_,
-                      TAO_MMDevice (&this->reactive_strategy_),
+                      TAO_MMDevice (std::addressof (this->reactive_strategy_)),
                       -1);
 
       ACE_NEW_RETURN (this->fdev_,
@@ -152,14 +160,14 @@ Server::init (int argc, ACE_TCHAR *argv[])
           this->my_naming_client_->bind (server_mmdevice_name,
                                          mmdevice.in ());
         }
-      catch (const CosNaming::NamingContext::AlreadyBound&)
+      catch (CosNaming::NamingContext::AlreadyBound const &)
         {
           server_mmdevice_name [0].id = CORBA::string_dup ("Server_MMDevice2");
           this->my_naming_client_->bind (server_mmdevice_name,
                                          mmdevice.in ());
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server::init");
       return -1;
@@ -174,7 +182,7 @@ Server::run ()
     {
       TAO_AV_CORE::instance ()->orb ()->run ();
     }
-    catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server::init");
       return -1;
@@ -187,7 +195,7 @@ Server::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:p:"));
 
-  int c;
+  int c {};
   while ((c = opts ()) != -1)
     {
       switch (c)
@@ -209,7 +217,7 @@ Server::parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-FILE*
+FILE *
 Server::file ()
 {
   return this->fp_;
@@ -231,7 +239,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO_AV_CORE::instance ()->init (orb.in (),
                                       poa.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server::init");
       return -1;
@@ -240,10 +248,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int result = 0;
   result = FTP_SERVER::instance ()->init (argc, argv);
   if (result < 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,"FTP_SERVER::init failed\n"),1);
+  }
   result = FTP_SERVER::instance ()->run ();
   if (result < 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,"FTP_SERVER::run failed\n"),1);
+  }
 
   FTP_SERVER::close ();  // Explicitly finalize the Unmanaged_Singleton.
 

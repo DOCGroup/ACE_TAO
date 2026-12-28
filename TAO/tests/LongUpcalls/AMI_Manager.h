@@ -9,20 +9,21 @@ class AMI_Manager
 {
 public:
   AMI_Manager (CORBA::ORB_ptr orb);
-  // Constructor
+  AMI_Manager (AMI_Manager const &) = delete;
+  AMI_Manager (AMI_Manager &&) = delete;
+  AMI_Manager &operator= (AMI_Manager const &) = delete;
+  AMI_Manager &operator= (AMI_Manager &&) = delete;
 
   // = The skeleton methods
-  virtual void start_workers (CORBA::Short worker_count,
-                              CORBA::Long milliseconds,
-                              Test::Controller_ptr controller);
-  virtual void shutdown ();
+  void start_workers (CORBA::Short worker_count,
+                      CORBA::Long milliseconds,
+                      Test::Controller_ptr controller) override;
+  void shutdown () override;
 
 private:
+  /// The ORB used to shut down the application.
   CORBA::ORB_var orb_;
-  // The ORB, to shutdown
 };
-
-// ****************************************************************
 
 class Worker : public ACE_Task_Base
 {
@@ -31,35 +32,41 @@ public:
           Test::Controller_ptr controller,
           CORBA::Long milliseconds,
           CORBA::ORB_ptr orb);
+  Worker (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker &operator= (Worker &&) = delete;
 
-  virtual int svc ();
+  /// Run the worker thread.
+  int svc () override;
   // The service method
 
 private:
+  /// Controller to report worker progress.
   Test::Controller_var controller_;
-  // The controller pointer
 
+  /// Number of milliseconds to run.
   CORBA::Long milliseconds_;
-  // The number of milliseconds.
 
+  /// ORB used for asynchronous calls.
   CORBA::ORB_var orb_;
-  // The orb
 };
 
-// ****************************************************************
-
 class Controller_Handler
-  :  public virtual POA_Test::AMI_ControllerHandler
+  : public virtual POA_Test::AMI_ControllerHandler
 {
 public:
   Controller_Handler (TAO_SYNCH_MUTEX *mutex,
                       int *pending_replies);
-  // Constructor
+  Controller_Handler (Controller_Handler const &) = delete;
+  Controller_Handler (Controller_Handler &&) = delete;
+  Controller_Handler &operator= (Controller_Handler const &) = delete;
+  Controller_Handler &operator= (Controller_Handler &&) = delete;
 
-  virtual void worker_started ();
-  virtual void worker_started_excep (::Messaging::ExceptionHolder*);
-  virtual void worker_finished ();
-  virtual void worker_finished_excep (::Messaging::ExceptionHolder*);
+  void worker_started () override;
+  void worker_started_excep (::Messaging::ExceptionHolder*) override;
+  void worker_finished () override;
+  void worker_finished_excep (::Messaging::ExceptionHolder*) override;
 
 private:
   TAO_SYNCH_MUTEX *mutex_;

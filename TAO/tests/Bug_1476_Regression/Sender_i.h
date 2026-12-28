@@ -1,10 +1,7 @@
-// ===================================================================
 /**
- *  @file   Sender_i.h
- *
- *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
- **/
-// ===================================================================
+ * @file Sender_i.h
+ * @author Johnny Willemsen <jwillemsen@remedy.nl>
+ */
 
 #ifndef TAO_TESTS_ONEWAYS_INVOKING_TWOWAYS_SENDER_I_H
 #define TAO_TESTS_ONEWAYS_INVOKING_TWOWAYS_SENDER_I_H
@@ -18,20 +15,27 @@
  * the receiver with two way invocations..
  */
 
+/// Implement the Test::Sender interface
+/// Handles a one-way callback by invoking the receiver synchronously.
 class Sender_i
   : public virtual POA_Test::Sender
 {
 public:
-  /// Constructor
   Sender_i (CORBA::ORB_ptr orb);
 
   ///Destructor
-  virtual ~Sender_i ();
+  ~Sender_i () override = default;
+  Sender_i (Sender_i const &) = delete;
+  Sender_i &operator= (Sender_i const &) = delete;
+  Sender_i (Sender_i &&) = delete;
+  Sender_i &operator= (Sender_i &&) = delete;
 
-  // = The skeleton methods
-  virtual void active_objects (CORBA::ULong ao);
+  /// @name Skeleton methods
+  /// @{
+  void active_objects (CORBA::ULong ao) override;
 
-  virtual void send_ready_message ();
+  void send_ready_message () override;
+  /// @}
 
   CORBA::ULong get_number_received () const;
 
@@ -42,7 +46,7 @@ private:
   CORBA::ORB_var orb_;
 
   /// Number of active objects who are trying to connect
-  CORBA::ULong active_objects_;
+  CORBA::ULong active_objects_ {};
 
   /// Number of invocations received
   CORBA::ULong number_received_;

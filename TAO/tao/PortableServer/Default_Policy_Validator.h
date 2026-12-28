@@ -1,16 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Default_Policy_Validator.h
- *
- *  This file contains the declaration for the default POA policy validator.
- *
+ *  @file Default_Policy_Validator.h
+ *  @brief This file contains the declaration for the default POA policy validator.
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  *  @author  Frank Hunleth  <fhuntleth@cs.wustl.edu>
  */
-//=============================================================================
-
 #ifndef TAO_DEFAULT_POLICY_VALIDATOR_H_
 #define TAO_DEFAULT_POLICY_VALIDATOR_H_
 
@@ -30,11 +23,9 @@ class TAO_PortableServer_Export TAO_POA_Default_Policy_Validator
   : public TAO_Policy_Validator
 {
 public:
-  /// Constructor.
-  TAO_POA_Default_Policy_Validator (TAO_ORB_Core &orb_core);
+  explicit TAO_POA_Default_Policy_Validator (TAO_ORB_Core &orb_core);
 
-  /// Destructor.
-  ~TAO_POA_Default_Policy_Validator () = default;
+  ~TAO_POA_Default_Policy_Validator () override = default;
 
 protected:
   /**
@@ -42,10 +33,10 @@ protected:
    * are consistent and legal.  Throw an appropriate exception
    * if that is not the case.
    */
-  void validate_impl (TAO_Policy_Set &policies);
+  void validate_impl (TAO_Policy_Set &policies) override;
 
   /// Add/merge policies.
-  void merge_policies_impl (TAO_Policy_Set &policies);
+  void merge_policies_impl (TAO_Policy_Set &policies) override;
 
   /**
    * Return whether the specified policy type is legal for the
@@ -53,7 +44,7 @@ protected:
    * potentially specify policies that are unknown to an
    * validate () routine, and these need to be caught.
    */
-  virtual CORBA::Boolean legal_policy_impl (CORBA::PolicyType type);
+  CORBA::Boolean legal_policy_impl (CORBA::PolicyType type) override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

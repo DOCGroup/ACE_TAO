@@ -1,16 +1,13 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file    FT_FaultDetectorFactory_i.h
+ *  @file FT_FaultDetectorFactory_i.h
  *
- *  This file is part of Fault Tolerant CORBA.
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  It declares the implementation of FaultDetectorFactory which
  *  creates and manages FaultDetectors as an agent for
  *  the ReplicationManager as defined in the FT CORBA specification.
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 
 #ifndef FT_FAULTDETECTORFACTORY_I_H_
 #define FT_FAULTDETECTORFACTORY_I_H_
@@ -27,7 +24,6 @@
 #include <orbsvcs/FT_FaultDetectorFactoryS.h>
 #include <orbsvcs/FT_ReplicationManagerC.h>
 #include <ace/Thread_Manager.h>
-
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -86,20 +82,13 @@ namespace TAO
   // Class Declarations
   class  FT_FaultDetectorFactory_i : public virtual POA_FT::FaultDetectorFactory
   {
-    typedef ACE_Vector<Fault_Detector_i *> DetectorVec;
+    using DetectorVec = ACE_Vector<Fault_Detector_i *>;
 
     //////////////////////
     // non-CORBA interface
   public:
-    /**
-     * Default constructor.
-     */
     FT_FaultDetectorFactory_i ();
-
-    /**
-     * Virtual destructor.
-     */
-    virtual ~FT_FaultDetectorFactory_i ();
+    ~FT_FaultDetectorFactory_i () override;
 
     /**
      * Parse command line arguments.
@@ -130,12 +119,11 @@ namespace TAO
      */
     int idle(int & result);
 
-
     /**
      * Identify this fault detector factory.
      * @return a string to identify this object for logging/console message purposes.
      */
-    const char * identity () const;
+    char const * identity () const;
 
     /**
      * Remove pointer to individual detector; delete Fault_Detector_i.
@@ -151,28 +139,33 @@ namespace TAO
 
     ///////////////////////////////////////////////
     // CORBA interface FaultDetectorFactory methods
-    virtual void change_properties (
-        const PortableGroup::Properties & property_set);
+    void change_properties (
+        PortableGroup::Properties const & property_set) override;
 
-    virtual void shutdown ();
+    void shutdown () override;
 
     /////////////////////////////////////////
     // CORBA interface GenericFactory methods
-    virtual CORBA::Object_ptr create_object (
-      const char * type_id,
-      const PortableGroup::Criteria & the_criteria,
-      PortableGroup::GenericFactory::FactoryCreationId_out factory_creation_id);
+    CORBA::Object_ptr create_object (
+      char const * type_id,
+      PortableGroup::Criteria const & the_criteria,
+      PortableGroup::GenericFactory::FactoryCreationId_out factory_creation_id) override;
 
-    virtual void delete_object (
-      const PortableGroup::GenericFactory::FactoryCreationId & factory_creation_id);
+    void delete_object (
+      PortableGroup::GenericFactory::FactoryCreationId const & factory_creation_id) override;
 
     //////////////////////////////////////////
     // CORBA interface PullMonitorable methods
 
-    virtual CORBA::Boolean is_alive ();
+    CORBA::Boolean is_alive () override;
 
-    /////////////////////////
-    // Implementation methods
+    /// @name Implementation methods
+    /// @{
+    FT_FaultDetectorFactory_i (FT_FaultDetectorFactory_i const &) = delete;
+    FT_FaultDetectorFactory_i (FT_FaultDetectorFactory_i &&) = delete;
+    FT_FaultDetectorFactory_i & operator= (FT_FaultDetectorFactory_i const &) = delete;
+    FT_FaultDetectorFactory_i & operator= (FT_FaultDetectorFactory_i &&) = delete;
+
   private:
     /**
      * Find or allocate an ID for a new detector
@@ -188,6 +181,7 @@ namespace TAO
      * Clean house for factory shut down.
      */
     void shutdown_i ();
+    /// @}
 
     ///////////////
     // Data Members
@@ -217,7 +211,6 @@ namespace TAO
      */
     PortableServer::ObjectId_var objectId_;
 
-
     /**
      * IOR of this object as assigned by orb.
      */
@@ -226,15 +219,11 @@ namespace TAO
     /**
      * A file to which the factory's IOR should be written.
      */
-    const ACE_TCHAR * ior_output_file_;
+    ACE_TCHAR const * ior_output_file_;
 
-    /**
-     * A name to be used to register the factory with the name service.
-     */
-    const char * ns_name_;
-
+    /// Optional Naming Service registration state.
+    char const * ns_name_ {};
     ::CosNaming::NamingContext_var naming_context_;
-
     ::CosNaming::Name this_name_;
 
     /**
@@ -300,7 +289,7 @@ namespace TAO
      * Used to determine when the factory is idle, and to avoid
      * fruitless searches for empty slots.
      */
-    size_t empty_slots_;
+    size_t empty_slots_ {};
 
     /**
      * boolean: starts false.  Set to true when it's time to quit.

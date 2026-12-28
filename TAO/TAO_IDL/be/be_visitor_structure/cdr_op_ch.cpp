@@ -1,20 +1,15 @@
-
-//=============================================================================
 /**
- *  @file    cdr_op_ch.cpp
+ *  @file cdr_op_ch.cpp
  *
- *  Visitor generating code for CDR operators for structures. This uses
+ *  @brief Visitor generating code for CDR operators for structures. This uses
  *  compiled marshaling.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "structure.h"
 
-// ***************************************************************************
 // Structure visitor for generating CDR operator declarations in the client header
-// ***************************************************************************
 
 be_visitor_structure_cdr_op_ch::be_visitor_structure_cdr_op_ch (
     be_visitor_context *ctx)
@@ -32,15 +27,15 @@ be_visitor_structure_cdr_op_ch::visit_structure (be_structure *node)
       return 0;
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
   *os << be_global->core_versioning_begin () << be_nl;
 
   *os << be_global->stub_export_macro () << " ::CORBA::Boolean"
-      << " operator<< (TAO_OutputCDR &, const " << node->name ()
-      << " &);" << be_nl;
+      << " operator<< (TAO_OutputCDR &, " << node->name ()
+      << " const &);" << be_nl;
 
   *os << be_global->stub_export_macro () << " ::CORBA::Boolean"
       << " operator>> (TAO_InputCDR &, "
@@ -49,8 +44,8 @@ be_visitor_structure_cdr_op_ch::visit_structure (be_structure *node)
   if (be_global->gen_ostream_operators ())
     {
       *os << be_global->stub_export_macro () << " std::ostream&"
-          << " operator<< (std::ostream &strm, const "
-          << node->name () << " &);" << be_nl;
+          << " operator<< (std::ostream &strm, "
+          << node->name () << " const &);" << be_nl;
     }
 
   *os << be_global->core_versioning_end () << be_nl;
@@ -66,7 +61,6 @@ be_visitor_structure_cdr_op_ch::visit_structure (be_structure *node)
                          "codegen for scope failed\n"),
                         -1);
     }
-
 
   node->cli_hdr_cdr_op_gen (true);
   return 0;

@@ -1,5 +1,4 @@
-// messenger.idl
-
+/// @file Messenger.idl
 
 interface Messenger
 {
@@ -9,6 +8,5 @@ interface Messenger
                        in string subject,
 
                        inout string message);
-
 };
 

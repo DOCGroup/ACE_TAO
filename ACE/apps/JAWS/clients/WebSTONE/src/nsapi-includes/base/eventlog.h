@@ -7,9 +7,7 @@
  * parties.
  */
 
-
 /* ------------------------------------------------------------------------ */
-
 
 // EVENTLOG.H
 //
@@ -36,20 +34,5 @@ VOID LogErrorEvent(PCHAR ServiceName, WORD fwEventType, WORD fwCategory, DWORD I
 
 VOID ReportError(PCHAR ErrorMsg);
 
-BOOL CALLBACK ErrorDialogProc(
-        HWND hDlg,
-        UINT message,
-        WPARAM wParam,
-        LPARAM lParam
-        );
-
-
-
-
-
-
-
-
-
-
+BOOL CALLBACK ErrorDialogProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
 

@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
  * @file ORB_Shutdown.inl
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 
@@ -13,5 +10,5 @@ ORB_Shutdown::operator () (CORBA::ORB_ptr orb)
     {
       orb->shutdown (false);
     }
-  catch (const CORBA::Exception&){ };
+  catch (CORBA::Exception const&){ };
 }

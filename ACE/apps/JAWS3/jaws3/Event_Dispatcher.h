@@ -1,4 +1,3 @@
-/* -*- c++ -*- */
 #ifndef JAWS_EVENT_DISPATCHER_H
 #define JAWS_EVENT_DISPATCHER_H
 
@@ -12,11 +11,9 @@
 // so if we are using the Select Reactor, get rid of the
 // big reactor lock.
 
-typedef ACE_Reactor_Token_T<ACE_Noop_Token>
-        ACE_Select_Reactor_Noop_Token;
+using ACE_Select_Reactor_Noop_Token = ACE_Reactor_Token_T<ACE_Noop_Token>;
 
-typedef ACE_Select_Reactor_T<ACE_Select_Reactor_Noop_Token>
-        ACE_Select_NULL_LOCK_Reactor;
+using ACE_Select_NULL_LOCK_Reactor = ACE_Select_Reactor_T<ACE_Select_Reactor_Noop_Token>;
 
 #if !defined (ACE_WIN32) \
  || !defined (ACE_HAS_WINSOCK2) || (ACE_HAS_WINSOCK2 == 0) \
@@ -27,7 +24,7 @@ typedef ACE_Select_Reactor_T<ACE_Select_Reactor_Noop_Token>
         do { \
         ACE_Select_NULL_LOCK_Reactor *select_reactor; \
         select_reactor = new ACE_Select_NULL_LOCK_Reactor; \
-        ACE_Reactor::instance (new ACE_Reactor (select_reactor, 1), 1); \
+        ACE_Reactor::instance (new ACE_Reactor (select_reactor, true), true); \
         } while (0)
 
 #else
@@ -41,6 +38,7 @@ class JAWS_Event_Dispatcher;
 class JAWS_Export JAWS_Event_Dispatcher
 {
 public:
+  JAWS_Event_Dispatcher () = delete;
   static void end_event_loop ();
   static void run_event_loop ();
 };

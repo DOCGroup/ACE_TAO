@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Message_Queue.h
- *
+ *  @file Message_Queue.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_MESSAGE_QUEUE_H
 #define ACE_MESSAGE_QUEUE_H
@@ -46,6 +41,8 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> class ACE_Message_Queue_Reverse_Ite
 class ACE_Export ACE_Message_Queue_Base
 {
 public:
+  ACE_Message_Queue_Base (const ACE_Message_Queue_Base &) = delete;
+  void operator= (const ACE_Message_Queue_Base &) = delete;
   // Default high and low watermarks.
   /// Default high watermark (16 K).
   static constexpr int DEFAULT_HWM = 16 * 1024;
@@ -69,7 +66,6 @@ public:
 
     /// Message queue was pulsed; enqueue and dequeue may proceed normally.
     PULSED = 3
-
   };
 
   ACE_Message_Queue_Base ();
@@ -79,8 +75,11 @@ public:
 
   /// Close down the message queue and release all resources.
   virtual ~ACE_Message_Queue_Base () = default;
+  ACE_Message_Queue_Base (ACE_Message_Queue_Base &&) = delete;
+  ACE_Message_Queue_Base &operator= (ACE_Message_Queue_Base &&) = delete;
 
-  // = Enqueue and dequeue methods.
+  /// @name Enqueue and dequeue methods
+  /// @{
 
   /**
    * Retrieve the first ACE_Message_Block without removing it.  Note
@@ -92,7 +91,7 @@ public:
    * on the queue.
    */
   virtual int peek_dequeue_head (ACE_Message_Block *&first_item,
-                                 ACE_Time_Value *timeout = 0) = 0;
+                                 ACE_Time_Value *timeout = nullptr) = 0;
 
   /**
    * Enqueue a <ACE_Message_Block *> into the tail of the queue.
@@ -104,9 +103,9 @@ public:
    * @c EWOULDBLOCK).
    */
   virtual int enqueue_tail (ACE_Message_Block *new_item,
-                            ACE_Time_Value *timeout = 0) = 0;
+                            ACE_Time_Value *timeout = nullptr) = 0;
   virtual int enqueue (ACE_Message_Block *new_item,
-                       ACE_Time_Value *timeout = 0) = 0;
+                       ACE_Time_Value *timeout = nullptr) = 0;
 
   /**
    * Dequeue and return the <ACE_Message_Block *> at the head of the
@@ -118,18 +117,22 @@ public:
    * @c EWOULDBLOCK).
    */
   virtual int dequeue_head (ACE_Message_Block *&first_item,
-                            ACE_Time_Value *timeout = 0) = 0;
+                            ACE_Time_Value *timeout = nullptr) = 0;
   virtual int dequeue (ACE_Message_Block *&first_item,
-                       ACE_Time_Value *timeout = 0) = 0;
+                       ACE_Time_Value *timeout = nullptr) = 0;
+  /// @}
 
-  // = Check if queue is full/empty.
+  /// @name Queue boundary conditions
+  /// @{
   /// True if queue is full, else false.
   virtual bool is_full () = 0;
 
   /// True if queue is empty, else false.
   virtual bool is_empty () = 0;
+  /// @}
 
-  // = Queue statistic methods.
+  /// @name Queue statistics
+  /// @{
 
   /// Number of total bytes on the queue, i.e., sum of the message
   /// block sizes.
@@ -149,8 +152,10 @@ public:
   /// New value of the number of total length on the queue, i.e.,
   /// sum of the message block lengths.
   virtual void message_length (size_t new_length) = 0;
+  /// @}
 
-  // = Activation control methods.
+  /// @name Activation state and notification control
+  /// @{
 
   /**
    * Deactivate the queue and wake up all threads waiting on the queue
@@ -192,19 +197,14 @@ public:
 
   /// Set the notification strategy for the Message_Queue
   virtual void notification_strategy (ACE_Notification_Strategy *s) = 0;
-
-  // = Notification hook.
+  /// @}
 
   /// Dump the state of an object.
   virtual void dump () const = 0;
 
-private:
-  ACE_Message_Queue_Base (const ACE_Message_Queue_Base &) = delete;
-  void operator= (const ACE_Message_Queue_Base &) = delete;
-
 protected:
   /// Indicates the state of the queue, which can be
-  /// <ACTIVATED>, <DEACTIVATED>, or <PULSED>.
+  /// @c ACTIVATED, @c DEACTIVATED, or @c PULSED.
   int state_;
 };
 

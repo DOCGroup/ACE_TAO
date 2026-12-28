@@ -1,4 +1,6 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstdlib>
+#include <cstring>
 #include "orbsvcs/Event/ECG_Complex_Address_Server.h"
 #include "ace/SString.h"
 #include "ace/streams.h"
@@ -15,25 +17,23 @@ TAO_ECG_Complex_Address_Server::TAO_ECG_Complex_Address_Server (
 {
 }
 
-TAO_ECG_Complex_Address_Server::~TAO_ECG_Complex_Address_Server ()
-{
-}
+TAO_ECG_Complex_Address_Server::~TAO_ECG_Complex_Address_Server () = default;
 
 int
-TAO_ECG_Complex_Address_Server::init (const char *arg)
+TAO_ECG_Complex_Address_Server::init (char const *arg)
 {
   ACE_CString key_string;
   ACE_CString mcast_string;
 
   // Our position in parsing initialization string.
-  const char * data = arg;
+  char const *data = arg;
 
   // Parse initialization string until we reach the end.
   while (*data != '\0')
     {
       // Extract lookup value (it is followed by '@').
-      const char * location = nullptr;
-      location = ACE_OS::strchr (data, '@');
+      char const *location {};
+      location = std::strchr (data, '@');
       if (!location)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -50,7 +50,7 @@ TAO_ECG_Complex_Address_Server::init (const char *arg)
       // Extract mcast address to be mapped to just extracted lookup
       // value.
       location = nullptr;
-      location = ACE_OS::strchr (data, ' ');
+      location = std::strchr (data, ' ');
       if (location)
         {
           len = location - data;
@@ -60,7 +60,7 @@ TAO_ECG_Complex_Address_Server::init (const char *arg)
       else
         {
           // This must be the last entry in the mapping.
-          len = ACE_OS::strlen (data);
+          len = std::strlen (data);
           mcast_string.set (data, len, true);
           data += len;
         }
@@ -68,30 +68,33 @@ TAO_ECG_Complex_Address_Server::init (const char *arg)
       // Add new entry to the mapping.
       if (this->add_entry (key_string.c_str (),
                            mcast_string.c_str ()) == -1)
+      {
         return -1;
+      }
     }
   return 0;
 }
 
 int
-TAO_ECG_Complex_Address_Server::add_entry (const char * key,
-                                           const char * mcast_addr)
+TAO_ECG_Complex_Address_Server::add_entry (char const *key, char const *mcast_addr)
 {
   // Check whether this is the default mcast address.
-  if (ACE_OS::strlen (key) == 1
+  if (std::strlen (key) == 1
       && *key == '*')
     {
       if (this->default_addr_.set (mcast_addr) == -1)
-        ORBSVCS_ERROR_RETURN ((LM_ERROR, "Unable to initialize: invalid "
-                                     "mcast address specified: %s.\n",
-                           mcast_addr),
-                          -1);
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR, "Unable to initialize: invalid "
+                                       "mcast address specified: %s.\n",
+                             mcast_addr),
+                            -1);
+        }
       return 0;
     }
 
   // Convert strings to values.
-  char * endptr = nullptr;
-  CORBA::Long header_value = ACE_OS::strtol (key, &endptr, 0);
+  char * endptr {};
+  CORBA::Long const header_value = std::strtol (key, &endptr, 0);
   if (*endptr != '\0')
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR, "Unable to initialize: invalid "
@@ -119,25 +122,28 @@ TAO_ECG_Complex_Address_Server::add_entry (const char * key,
   return 0;
 }
 
-
 void
-TAO_ECG_Complex_Address_Server::get_addr (
-                         const RtecEventComm::EventHeader& header,
-                         RtecUDPAdmin::UDP_Addr_out addr)
+TAO_ECG_Complex_Address_Server::get_addr (RtecEventComm::EventHeader const &header, RtecUDPAdmin::UDP_Addr_out addr)
 {
   CORBA::Long key;
   if (this->is_source_mapping_)
-    key = header.source;
+    {
+      key = header.source;
+    }
   else
+  {
     key = header.type;
+  }
 
-  MAP::ENTRY * mapping_entry = nullptr;
+  MAP::ENTRY * mapping_entry {};
   if (this->mcast_mapping_.find (key, mapping_entry) == -1)
     {
       // Key was not found in the mapping.  Use default.
 #if defined (ACE_HAS_IPV6)
       if (this->default_addr_.get_type() == PF_INET6)
-        throw CORBA::DATA_CONVERSION(0, CORBA::COMPLETED_YES);
+        {
+          throw CORBA::DATA_CONVERSION(0, CORBA::COMPLETED_YES);
+        }
 #endif /* ACE_HAS_IPV6 */
       addr.ipaddr = this->default_addr_.get_ip_address ();
       addr.port = this->default_addr_.get_port_number ();
@@ -146,7 +152,9 @@ TAO_ECG_Complex_Address_Server::get_addr (
     {
 #if defined (ACE_HAS_IPV6)
       if (mapping_entry->int_id_.get_type() == PF_INET6)
-        throw CORBA::DATA_CONVERSION(0, CORBA::COMPLETED_YES);
+        {
+          throw CORBA::DATA_CONVERSION(0, CORBA::COMPLETED_YES);
+        }
 #endif /* ACE_HAS_IPV6 */
       addr.ipaddr = mapping_entry->int_id_.get_ip_address ();
       addr.port = mapping_entry->int_id_.get_port_number ();
@@ -155,16 +163,20 @@ TAO_ECG_Complex_Address_Server::get_addr (
 
 void
 TAO_ECG_Complex_Address_Server::get_address (
-                         const RtecEventComm::EventHeader& header,
+                         RtecEventComm::EventHeader const &header,
                          RtecUDPAdmin::UDP_Address_out addr)
 {
   CORBA::Long key;
   if (this->is_source_mapping_)
-    key = header.source;
+    {
+      key = header.source;
+    }
   else
+  {
     key = header.type;
+  }
 
-  MAP::ENTRY * mapping_entry = nullptr;
+  MAP::ENTRY * mapping_entry {};
   ACE_INET_Addr &src_addr =
     (this->mcast_mapping_.find (key, mapping_entry) == -1) ?
     this->default_addr_ : mapping_entry->int_id_;
@@ -174,7 +186,7 @@ TAO_ECG_Complex_Address_Server::get_address (
       RtecUDPAdmin::UDP_Addr_v6 v6;
       sockaddr_in6 *in6 =
         reinterpret_cast<sockaddr_in6 *>(src_addr.get_addr());
-      ACE_OS::memcpy (v6.ipaddr,&in6->sin6_addr,16);
+      std::memcpy (v6.ipaddr, &in6->sin6_addr, 16);
       v6.port = src_addr.get_port_number();
       addr.v6_addr (v6);
       return;
@@ -186,7 +198,6 @@ TAO_ECG_Complex_Address_Server::get_address (
   addr.v4_addr (v4);
 }
 
-
 void
 TAO_ECG_Complex_Address_Server::dump_content ()
 {
@@ -196,7 +207,7 @@ TAO_ECG_Complex_Address_Server::dump_content ()
 
   for (MAP::iterator iter = this->mcast_mapping_.begin ();
        iter != this->mcast_mapping_.end ();
-       iter++)
+       ++iter)
     {
       MAP::ENTRY & entry = *iter;
       ORBSVCS_DEBUG ((LM_DEBUG, "%d --> %s:%d\n",

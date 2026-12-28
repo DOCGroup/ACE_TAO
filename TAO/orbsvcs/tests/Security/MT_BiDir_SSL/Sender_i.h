@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #ifndef MT_BIDIR_RECEIVER_H
 #define MT_BIDIR_RECEIVER_H
 #include /**/ "ace/pre.h"
@@ -16,14 +15,12 @@ class Sender_i
   : public virtual POA_Sender
 {
 public:
-  /// Constructor
   Sender_i (CORBA::ULong no_clients,
             ACE_Manual_Event &event);
 
-  virtual ~Sender_i ();
+  ~Sender_i () override;
 
-  // = The skeleton methods
-  virtual CORBA::Long receiver_object (Receiver *recv);
+  CORBA::Long receiver_object (Receiver *recv) override;
 
   /// Public method defined locally
   void send_message ();

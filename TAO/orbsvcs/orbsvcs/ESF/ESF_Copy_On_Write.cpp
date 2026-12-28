@@ -24,10 +24,12 @@ TAO_ESF_Copy_On_Write_Collection<COLLECTION,ITERATOR>::_decr_refcnt ()
   {
     --this->refcount_;
     if (this->refcount_ != 0)
-      return this->refcount_;
+      {
+        return this->refcount_;
+      }
   }
 
-  ITERATOR end = this->collection.end ();
+  ITERATOR const end = this->collection.end ();
   for (ITERATOR i = this->collection.begin (); i != end; ++i)
     {
       (*i)->_decr_refcnt ();
@@ -36,8 +38,6 @@ TAO_ESF_Copy_On_Write_Collection<COLLECTION,ITERATOR>::_decr_refcnt ()
   delete this;
   return 0;
 }
-
-// ****************************************************************
 
 template<class PROXY, class COLLECTION, class ITERATOR, ACE_SYNCH_DECL>
 TAO_ESF_Copy_On_Write<PROXY,COLLECTION,ITERATOR,ACE_SYNCH_USE>::
@@ -59,7 +59,7 @@ TAO_ESF_Copy_On_Write<PROXY,COLLECTION,ITERATOR,ACE_SYNCH_USE>::
     this->cond_.wait ();
 
   this->collection_->_decr_refcnt ();
-  this->collection_ = 0;
+  this->collection_ = nullptr;
 }
 
 template<class PROXY, class COLLECTION, class ITERATOR, ACE_SYNCH_DECL> void
@@ -69,8 +69,8 @@ TAO_ESF_Copy_On_Write<PROXY,COLLECTION,ITERATOR,ACE_SYNCH_USE>::
   Read_Guard ace_mon (this->mutex_,
                       this->collection_);
 
-  worker->set_size(ace_mon.collection->collection.size());
-  ITERATOR end = ace_mon.collection->collection.end ();
+  worker->set_size (ace_mon.collection->collection.size ());
+  ITERATOR const end = ace_mon.collection->collection.end ();
   for (ITERATOR i = ace_mon.collection->collection.begin (); i != end; ++i)
     {
       worker->work (*i);
@@ -138,7 +138,7 @@ TAO_ESF_Copy_On_Write_Write_Guard<COLLECTION,ITERATOR,ACE_SYNCH_USE>::
                                        int &p,
                                        int &w,
                                        Collection*& cr)
-      :  copy (0),
+      :  copy (nullptr),
          mutex (m),
          cond (c),
          pending_writes (p),
@@ -148,12 +148,12 @@ TAO_ESF_Copy_On_Write_Write_Guard<COLLECTION,ITERATOR,ACE_SYNCH_USE>::
   {
     ACE_GUARD (ACE_SYNCH_MUTEX_T, ace_mon, this->mutex);
 
-    this->pending_writes++;
+    ++this->pending_writes;
 
     while (this->writing_flag != 0)
       this->cond.wait ();
 
-    this->writing_flag = 1;
+    this->writing_flag = true;
   }
 
   // Copy outside the mutex, because it may take a long time.
@@ -166,7 +166,7 @@ TAO_ESF_Copy_On_Write_Write_Guard<COLLECTION,ITERATOR,ACE_SYNCH_USE>::
   this->copy->collection = this->collection->collection;
 
   // Increase the reference counts
-  ITERATOR end = this->copy->collection.end ();
+  ITERATOR const end = this->copy->collection.end ();
   for (ITERATOR i = this->copy->collection.begin (); i != end; ++i)
     {
       (*i)->_incr_refcnt ();
@@ -177,22 +177,20 @@ template<class COLLECTION, class ITERATOR, ACE_SYNCH_DECL>
 TAO_ESF_Copy_On_Write_Write_Guard<COLLECTION,ITERATOR,ACE_SYNCH_USE>::
     ~TAO_ESF_Copy_On_Write_Write_Guard ()
 {
-  Collection *tmp = 0;
+  Collection *tmp {};
   {
     ACE_GUARD (ACE_SYNCH_MUTEX_T, ace_mon, this->mutex);
 
     tmp = this->collection;
     this->collection = this->copy;
     this->writing_flag = 0;
-    this->pending_writes--;
+    --this->pending_writes;
 
     this->cond.signal ();
   }
   // Delete outside the mutex, because it may take a long time.
   tmp->_decr_refcnt ();
 }
-
-// ****************************************************************
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

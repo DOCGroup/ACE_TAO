@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/PI_Server/PortableServer_ORBInitializer.h"
 #include "tao/PI_Server/PortableServer_PolicyFactory.h"
 #include "tao/debug.h"
@@ -28,7 +27,7 @@ TAO_PortableServer_ORBInitializer::register_policy_factories (
 {
 #if !defined (CORBA_E_MICRO)
   // Register the PortableServer policy factories.
-  PortableInterceptor::PolicyFactory_ptr tmp;
+  PortableInterceptor::PolicyFactory_ptr tmp {};
   ACE_NEW_THROW_EX (tmp,
                     TAO_PortableServer_PolicyFactory,
                     CORBA::NO_MEMORY (
@@ -37,7 +36,7 @@ TAO_PortableServer_ORBInitializer::register_policy_factories (
                         ENOMEM),
                       CORBA::COMPLETED_NO));
 
-  PortableInterceptor::PolicyFactory_var policy_factory = tmp;
+  PortableInterceptor::PolicyFactory_var const policy_factory = tmp;
 
   // Bind the same policy factory to all PortableServer related policy
   // types since a single policy factory is used to create each of the
@@ -65,7 +64,7 @@ TAO_PortableServer_ORBInitializer::register_policy_factories (
         {
           info->register_policy_factory (*i, policy_factory.in ());
         }
-      catch (const ::CORBA::BAD_INV_ORDER& ex)
+      catch (::CORBA::BAD_INV_ORDER const &ex)
         {
           if (ex.minor () == (CORBA::OMGVMCID | 16))
             {

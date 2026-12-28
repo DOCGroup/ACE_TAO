@@ -1,12 +1,7 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   Observer.h
- *
+ *  @file Observer.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef EC_OBSERVER_H
 #define EC_OBSERVER_H
@@ -32,8 +27,11 @@ class EC_Master
 {
 public:
   EC_Master ();
-
   virtual ~EC_Master ();
+  EC_Master (EC_Master const &) = delete;
+  EC_Master &operator= (EC_Master const &) = delete;
+  EC_Master (EC_Master &&) = delete;
+  EC_Master &operator= (EC_Master &&) = delete;
 
   /// Execute the test.
   virtual int run (int argc, ACE_TCHAR* argv[]);
@@ -71,33 +69,35 @@ private:
 class EC_Observer : public EC_Driver
 {
 public:
-  /// Constructor
   EC_Observer (EC_Master *master,
                unsigned int seed,
                CORBA::ORB_ptr orb,
                PortableServer::POA_ptr root_poa,
                int id);
+  ~EC_Observer () override;
+  EC_Observer (EC_Observer const &) = delete;
+  EC_Observer &operator= (EC_Observer const &) = delete;
+  EC_Observer (EC_Observer &&) = delete;
+  EC_Observer &operator= (EC_Observer &&) = delete;
 
-  /// Destructor
-  ~EC_Observer ();
-
-  // = The EC_Driver methods
+  /// @name EC_Driver operations
+  /// @{
   /// add some command line args to enable/disable observerions
-  virtual void initialize_orb_and_poa (int& argc, ACE_TCHAR* argv[]);
-  virtual int parse_args (int& argc, ACE_TCHAR* argv[]);
-  virtual void print_args () const;
-  virtual void print_usage ();
+  void initialize_orb_and_poa (int& argc, ACE_TCHAR* argv[]) override;
+  int parse_args (int& argc, ACE_TCHAR* argv[]) override;
+  void print_args () const override;
+  void print_usage () override;
 
-  /// Run the suppliers, using the <thread_manager> parameter
-  void execute_test ();
-  void run_cleanup ();
+  /// Set up gateways to peer event channels and run the suppliers.
+  void execute_test () override;
+  void run_cleanup () override;
 
-  void dump_results ();
+  void dump_results () override;
   void connect_consumer (
     RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin,
-    int i);
-  void consumer_push (void*,
-                      const RtecEventComm::EventSet&);
+    int i) override;
+  void consumer_push (void*, RtecEventComm::EventSet const &) override;
+  /// @}
 
 private:
   EC_Master *master_;

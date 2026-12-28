@@ -1,11 +1,10 @@
-// -*- C++ -*-
 #include "ace/Get_Opt.h"
 
 #include "FooC.h"
 #include "orbsvcs/SecurityC.h"
 #include "ace/SString.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 const char *cert_file = "cacert.pem";
 
 void
@@ -14,9 +13,9 @@ insecure_invocation_test (CORBA::ORB_ptr orb,
 {
   // Disable protection for this insecure invocation test.
 
-  Security::QOP qop = Security::SecQOPNoProtection;
+  Security::QOP const qop = Security::SecQOPNoProtection;
 
-  CORBA::Any no_protection;
+  CORBA::Any no_protection {};
   no_protection <<= qop;
 
   // Create the Security::QOPPolicy.
@@ -53,7 +52,7 @@ insecure_invocation_test (CORBA::ORB_ptr orb,
       // exception.
       server->baz ();
     }
-  catch (const CORBA::NO_PERMISSION&)
+  catch (CORBA::NO_PERMISSION const &)
     {
       ACE_DEBUG ((LM_INFO,
                   "(%P|%t) Received CORBA::NO_PERMISSION from "
@@ -95,7 +94,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -117,7 +116,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -125,7 +124,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);
@@ -146,7 +147,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

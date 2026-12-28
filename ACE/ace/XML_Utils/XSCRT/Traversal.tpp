@@ -1,169 +1,124 @@
-// file      : XSCRT/Traversal.tpp
-// author    : Boris Kolpackov <boris@dre.vanderbilt.edu>
+/// @file XSCRT/Traversal.tpp
+/// @author Boris Kolpackov <boris@dre.vanderbilt.edu>
 
 namespace XSCRT
 {
   namespace Traversal
   {
-    //@@ merge after dropping VC6
     template <typename B>
-    void DispatcherBase<B>::
-    dispatch (B& n)
+    void DispatcherBase<B>::dispatch (B &n)
     {
       LevelMap levels;
 
-      //@@ VC6
-      ExtendedTypeInfo const& ti = extended_type_info (n);
+      ExtendedTypeInfo const &ti = extended_type_info (n);
 
-      unsigned long max = compute_levels (ti, 0, levels);
+      size_t const max_level (compute_levels (ti, 0, levels));
 
-
-      //wcerr << "starting dispatch process for "
-      //      << typeid (n).name () << " with "
-      //      << max << " levels" << endl;
-
-      for (unsigned long l = 0; l < max + 1; ++l)
+      for (size_t l{}; l <= max_level; ++l)
       {
         TypeInfoSet dispatched;
 
-        for (typename LevelMap::const_iterator
-               i (levels.begin ()), e (levels.end ());
-             i != e; ++i)
+        for (typename LevelMap::value_type const &level_entry : levels)
         {
-          if (i->second == l)
+          if (level_entry.second != l)
           {
-            typename TraversalMap::const_iterator v (
-              traversal_map_.find (i->first.type_id ()));
-
-            if (v != traversal_map_.end ())
-            {
-              //wcerr << "dispatching traversers for "
-              //      << typeid (n).name () << " as "
-              //      << i->first.type_id ().name () << endl;
-
-              //@@ VC6
-              Traversers const& traversers  = v->second;
-              for (typename Traversers::const_iterator
-                     ti (traversers.begin ()), te (traversers.end ());
-                   ti != te; ++ti)
-              {
-                (*ti)->trampoline (n);
-              }
-
-              flatten_tree (i->first, dispatched);
-            }
+            continue;
           }
+
+          typename TraversalMap::const_iterator const v =
+            traversal_map_.find (level_entry.first.type_id ());
+          if (v == traversal_map_.end ())
+          {
+            continue;
+          }
+
+          for (TraverserBase<B> *traverser : v->second)
+          {
+            traverser->trampoline (n);
+          }
+
+          flatten_tree (level_entry.first, dispatched);
         }
 
         // Remove traversed types from the level map.
-        //
-    //@@ VC6
+        for (ExtendedTypeInfo const &type_info : dispatched)
         {
-          for (typename TypeInfoSet::const_iterator i = dispatched.begin ();
-               i != dispatched.end ();
-               ++i)
-          {
-            levels.erase (*i);
-          }
-    }
+          levels.erase (type_info);
+        }
       }
     }
 
     template <typename B>
-    void DispatcherBase<B>::
-    dispatch (B const& n)
+    void DispatcherBase<B>::dispatch (B const &n)
     {
       LevelMap levels;
 
-      //@@ VC6
-      ExtendedTypeInfo const& ti = extended_type_info (n);
+      ExtendedTypeInfo const &ti = extended_type_info (n);
 
-      unsigned long max = compute_levels (ti, 0, levels);
+      size_t const max_level (compute_levels (ti, 0, levels));
 
-
-      //wcerr << "starting dispatch process for "
-      //      << typeid (n).name () << " with "
-      //      << max << " levels" << endl;
-
-      //wcerr << "using " << &traversal_map_ << " traversal map" << endl;
-
-      for (unsigned long l = 0; l < max + 1; ++l)
+      for (size_t l{}; l <= max_level; ++l)
       {
         TypeInfoSet dispatched;
 
-        for (typename LevelMap::const_iterator
-               i (levels.begin ()), e (levels.end ());
-             i != e; ++i)
+        for (typename LevelMap::value_type const &level_entry : levels)
         {
-          if (i->second == l)
+          if (level_entry.second != l)
           {
-            typename TraversalMap::const_iterator v (
-              traversal_map_.find (i->first.type_id ()));
-
-            if (v != traversal_map_.end ())
-            {
-              //wcerr << "dispatching traversers for "
-              //      << typeid (n).name () << " as "
-              //      << i->first.type_id ().name () << endl;
-
-              //@@ VC6
-              Traversers const& traversers  = v->second;
-              for (typename Traversers::const_iterator
-                     ti (traversers.begin ()), te (traversers.end ());
-                   ti != te; ++ti)
-              {
-                (*ti)->trampoline (n);
-              }
-
-              flatten_tree (i->first, dispatched);
-            }
+            continue;
           }
+
+          typename TraversalMap::const_iterator const v =
+            traversal_map_.find (level_entry.first.type_id ());
+          if (v == traversal_map_.end ())
+          {
+            continue;
+          }
+
+          for (TraverserBase<B> *traverser : v->second)
+          {
+            traverser->trampoline (n);
+          }
+
+          flatten_tree (level_entry.first, dispatched);
         }
 
         // Remove traversed types from the level map.
-        //
-    //@@ VC6
+        for (ExtendedTypeInfo const &type_info : dispatched)
         {
-          for (typename TypeInfoSet::const_iterator i = dispatched.begin ();
-               i != dispatched.end ();
-               ++i)
-          {
-            levels.erase (*i);
-          }
-    }
+          levels.erase (type_info);
+        }
       }
     }
 
     template <typename B>
-    unsigned long DispatcherBase<B>::
-    compute_levels (ExtendedTypeInfo const& ti,
-                    unsigned long cur,
-                    LevelMap& map)
+    size_t DispatcherBase<B>::compute_levels (ExtendedTypeInfo const &ti, size_t cur, LevelMap &map)
     {
-      unsigned long ret = cur;
+      size_t ret (cur);
 
-      if (map.find (ti) == map.end () || map[ti] < cur) map[ti] = cur;
-
-      for (ExtendedTypeInfo::BaseIterator i = ti.begin_base ();
-           i != ti.end_base ();
-           i++)
+      if (map.find (ti) == map.end () || map[ti] < cur)
       {
-        unsigned long t = compute_levels (i->type_info (), cur + 1, map);
-        if (t > ret) ret = t;
+        map[ti] = cur;
+      }
+
+      for (ExtendedTypeInfo::BaseIterator i = ti.begin_base (); i != ti.end_base (); ++i)
+      {
+        size_t const t (compute_levels (i->type_info (), cur + 1, map));
+        if (t > ret)
+        {
+          ret = t;
+        }
       }
 
       return ret;
     }
 
     template <typename B>
-    void DispatcherBase<B>::
-    flatten_tree (ExtendedTypeInfo const& ti, TypeInfoSet& set)
+    void DispatcherBase<B>::flatten_tree (ExtendedTypeInfo const &ti, TypeInfoSet &set)
     {
       set.insert (ti);
 
-      for (ExtendedTypeInfo::BaseIterator i = ti.begin_base ();
-           i != ti.end_base ();
-           i++)
+      for (ExtendedTypeInfo::BaseIterator i = ti.begin_base (); i != ti.end_base (); ++i)
       {
         flatten_tree (i->type_info (), set);
       }

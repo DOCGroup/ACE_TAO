@@ -1,14 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   Sequence.h
- *
- * Test Sequence support in Notification.
- *
+ *  @file Sequence.h
+ * @brief Test Sequence support in Notification.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_TESTS_SEQUENCE_H
 #define NOTIFY_TESTS_SEQUENCE_H
@@ -31,43 +25,37 @@ public:
   SequencePushConsumer (Sequence* client);
 
   // = SequencePushConsumer methods
-  virtual void push_structured_events (
-        const CosNotification::EventBatch & notifications);
+  void push_structured_events (CosNotification::EventBatch const &notifications) override;
 
 protected:
   Sequence* test_client_;
 };
-
-/***************************************************************************/
 
 class SequencePushSupplier : public TAO_Notify_Tests_SequencePushSupplier
 {
 public:
-  /// Constructor.
   SequencePushSupplier (Sequence * test_client);
-
-  /// Destructor.
-  virtual ~SequencePushSupplier ();
+  ~SequencePushSupplier () override;
 
 protected:
   Sequence* test_client_;
 };
 
-/***************************************************************************/
-
 class Sequence : public Notify_Test_Client
 {
 public:
-  // Initialization and termination code.
+  /// @name Initialization and termination
+  /// @{
   Sequence ();
-  virtual ~Sequence ();
+  ~Sequence () override;
+  /// @}
 
   int parse_args (int argc,
-                  ACE_TCHAR *argv[]) ;
+                  ACE_TCHAR *argv[]) override;
 
   /// Initialization.
   int init (int argc,
-            ACE_TCHAR *argv []);
+            ACE_TCHAR *argv []) override;
 
   /// Called when an event is received.
   void on_event_received ();
@@ -113,17 +101,15 @@ protected:
   CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin_;
 
   /// Consumer
-  TAO_Notify_Tests_SequencePushConsumer* consumer_;
+  TAO_Notify_Tests_SequencePushConsumer* consumer_ {};
 
   /// Supplier
-  TAO_Notify_Tests_SequencePushSupplier* supplier_;
+  TAO_Notify_Tests_SequencePushSupplier* supplier_ {};
 
 private:
   friend class SequencePushSupplier;
   friend class SequencePushConsumer;
 };
-
-/***************************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

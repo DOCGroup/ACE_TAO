@@ -9,6 +9,7 @@
 #include "ace/Truncate.h"
 #include "ace/Message_Block.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 #include "Logging_Handler.h"
 
@@ -24,7 +25,7 @@ int Logging_Handler::recv_log_record (ACE_Message_Block *&mblk)
   logging_peer_.get_remote_addr (peer_addr);
   mblk = new ACE_Message_Block (MAXHOSTNAMELEN + 1);
   peer_addr.get_host_name (mblk->wr_ptr (), MAXHOSTNAMELEN);
-  mblk->wr_ptr (ACE_OS::strlen (mblk->wr_ptr ()) + 1); // Go past name
+  mblk->wr_ptr (std::strlen (mblk->wr_ptr ()) + 1); // Go past name
 
   // Allocate a message block for the payload; initially at least
   // large enough to hold the header, but needs some room for
@@ -41,14 +42,14 @@ int Logging_Handler::recv_log_record (ACE_Message_Block *&mblk)
 
     // Extract the byte-order and use helper methods to
     // disambiguate octet, booleans, and chars.
-    ACE_CDR::Boolean byte_order;
+    ACE_CDR::Boolean byte_order {};
     cdr >> ACE_InputCDR::to_boolean (byte_order);
 
     // Set the byte-order on the stream...
     cdr.reset_byte_order (byte_order);
 
     // Extract the length
-    ACE_CDR::ULong length;
+    ACE_CDR::ULong length {};
     cdr >> length;
 
     // Ensure there's sufficient room for log record payload.
@@ -65,9 +66,9 @@ int Logging_Handler::recv_log_record (ACE_Message_Block *&mblk)
   // Error cases end up here, so we need to release the memory to
   // prevent a leak.
   payload->release ();
-  payload = 0;
+  payload = nullptr;
   mblk->release ();
-  mblk = 0;
+  mblk = nullptr;
   return -1;
 }
 
@@ -77,12 +78,14 @@ Logging_Handler::write_log_record (ACE_Message_Block *mblk)
   // Peer hostname is in the <mblk> and the log record data
   // is in its continuation.
   if (log_file_.send_n (mblk) == -1)
+  {
     return -1;
+  }
   if (ACE::debug ()) {
     // Build a CDR stream from the log record data.
     ACE_InputCDR cdr (mblk->cont ());
-    ACE_CDR::Boolean byte_order;
-    ACE_CDR::ULong length;
+    ACE_CDR::Boolean byte_order {};
+    ACE_CDR::ULong length {};
     // Extract the byte-order and length, ending up at the start
     // of the log record itself. Use the byte order to properly
     // set the CDR stream for extracting the contents.
@@ -96,14 +99,15 @@ Logging_Handler::write_log_record (ACE_Message_Block *mblk)
   return ACE_Utils::truncate_cast<int> (mblk->total_length ());
 }
 
-
 int Logging_Handler::log_record ()
 {
-  ACE_Message_Block *mblk = 0;
+  ACE_Message_Block *mblk = nullptr;
   if (recv_log_record (mblk) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else {
-    int result = write_log_record (mblk);
+    int const result = write_log_record (mblk);
     mblk->release (); // Free up the contents.
     return result == -1 ? -1 : 0;
   }

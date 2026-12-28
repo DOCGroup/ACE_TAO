@@ -1,7 +1,7 @@
 /**
  * @file Bug_2975_Regression_Test.cpp
  *
- * Reproduces the problems reported in bug 2975:
+ * @brief Reproduces the problems reported in bug 2975:
  *   https://github.com/DOCGroup/bugzilla/issues/2975
  *
  * @author Pavel Zaichenko <zaichep@mail.ru>

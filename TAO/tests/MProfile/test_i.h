@@ -1,13 +1,7 @@
-
-//=============================================================================
 /**
- *  @file   test_i.h
- *
+ *  @file test_i.h
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
-//=============================================================================
-
-
 #ifndef TAO_MPROFILE_TEST_I_H
 #define TAO_MPROFILE_TEST_I_H
 
@@ -28,11 +22,13 @@ public:
 
   /// ctor
   Simple_Server_i ();
+  Simple_Server_i (Simple_Server_i const &) = delete;
+  Simple_Server_i (Simple_Server_i &&) = delete;
+  Simple_Server_i &operator= (Simple_Server_i const &) = delete;
+  Simple_Server_i &operator= (Simple_Server_i &&) = delete;
+  CORBA::Long remote_call () override;
 
-  // = The Simple_Server methods.
-  CORBA::Long remote_call ();
-
-  void shutdown ();
+  void shutdown () override;
 
 private:
   CORBA::ORB_var orb_;

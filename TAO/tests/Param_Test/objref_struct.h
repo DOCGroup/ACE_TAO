@@ -1,28 +1,19 @@
-
-//=============================================================================
 /**
- *  @file    objref_struct.h
- *
- *   Tests variable sized structures
- *
+ *  @file objref_struct.h
+ *   @brief Tests variable sized structures
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_OBJREF_STRUCT_H
 #define PARAM_TEST_OBJREF_STRUCT_H
 
 #include "param_testC.h"
 
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
-//           test variable sized structs
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+/// test variable sized structs
 
 class Test_Objref_Struct
 {
 public:
-  /// ctor
   Test_Objref_Struct ();
 
   /// dtor
@@ -32,7 +23,7 @@ public:
   int run_sii_test (Param_Test_ptr objref);
 
   /// return operation name
-  const char *opname () const;
+  char const *opname () const;
 
   /// set values for parameters
   int init_parameters (Param_Test_ptr objref);

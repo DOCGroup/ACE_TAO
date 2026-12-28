@@ -1,4 +1,3 @@
-
 #include "ace/Task.h"
 #include "ace/Mutex.h"
 #include "Hello_Impl.h"
@@ -19,13 +18,13 @@ test_sleep (int microsec)
 {
   ACE_Time_Value tv (microsec / 1000000, microsec % 1000000);
 
-  ACE_OS::sleep ((const ACE_Time_Value &) tv);
+  ACE_OS::sleep (tv);
 }
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("u:c:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("u:c:"));
   const unsigned char full_success = 0x03;
   unsigned char success = 0;
 
@@ -62,27 +61,29 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 class ORBThread
   : public ACE_Task_Base
 {
 public:
-  ORBThread (CORBA::ORB_ptr orb, ACE_Manual_Event& me, ACE_Thread_Manager *thr_mgr)
+  ORBThread (CORBA::ORB_ptr orb, ACE_Manual_Event &me, ACE_Thread_Manager *thr_mgr)
     : ACE_Task_Base (thr_mgr)
     , orb_ (CORBA::ORB::_duplicate (orb))
     , me_ (me)
   {
   }
+  ORBThread (ORBThread const &) = delete;
+  ORBThread (ORBThread &&) = delete;
+  ORBThread &operator= (ORBThread const &) = delete;
+  ORBThread &operator= (ORBThread &&) = delete;
 
-  virtual int
-  svc ()
+  int svc () override
   {
     try
       {
         this->me_.signal ();
         this->orb_->run ();
       }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception ("Exception caught in ORBThread:");
         return -1;
@@ -93,9 +94,8 @@ public:
 
 private:
   CORBA::ORB_var orb_;
-  ACE_Manual_Event& me_;
+  ACE_Manual_Event &me_;
 };
-
 
 class ClientThread
   : public ACE_Task_Base
@@ -105,25 +105,30 @@ public:
     : hello_ (Test::Hello::_duplicate (hello))
     , logger_ (log)
     , call_count_ (calls)
-    , count_ (0)
+    , count_ {}
   {
   }
+  ClientThread (ClientThread const &) = delete;
+  ClientThread (ClientThread &&) = delete;
+  ClientThread &operator= (ClientThread const &) = delete;
+  ClientThread &operator= (ClientThread &&) = delete;
 
-  virtual int
-  svc ()
+  int svc () override
   {
     try
       {
         while (true)
           {
-            int c = 0;
+            int c {};
             {
               ACE_GUARD_RETURN (ACE_Mutex, ace_mon, this->mutex_, 0);
               c = this->count_++;
             }
 
             if (c >= this->call_count_)
+            {
               break;
+            }
 
             this->hello_->say_hello (c);
 
@@ -132,7 +137,7 @@ public:
             test_sleep (CLIENT_SLEEP_TIME);
           }
       }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception ("Exception caught in ClientThread:");
         return -1;
@@ -149,7 +154,6 @@ private:
   int count_;
 };
 
-
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
@@ -157,62 +161,58 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableGroup::GOA_var root_poa =
-        PortableGroup::GOA::_narrow (poa_object.in ());
+      PortableGroup::GOA_var const root_poa = PortableGroup::GOA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                           1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                             1);
+        }
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      Hello_Impl* hello_impl;
+      Hello_Impl *hello_impl {};
       ACE_NEW_RETURN (hello_impl,
                       Hello_Impl (orb.in (), &logger),
                       1);
+      // The ServantBase_var adopts the servant's initial reference.
       PortableServer::ServantBase_var owner_transfer (hello_impl);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 2;
+      }
 
       // create UIPMC reference
       CORBA::String_var multicast_url =
         CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(uipmc_url));
-      CORBA::Object_var miop_ref =
-        orb->string_to_object (multicast_url.in ());
+      CORBA::Object_var const miop_ref = orb->string_to_object (multicast_url.in ());
 
       // create UIPMC reference for client access
       CORBA::String_var client_multicast_url =
         CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(client_uipmc_url));
-      CORBA::Object_var client_miop_ref =
-        orb->string_to_object (client_multicast_url.in ());
+      CORBA::Object_var const client_miop_ref = orb->string_to_object (client_multicast_url.in ());
 
       // create ids
-      PortableServer::ObjectId_var id =
-        root_poa->create_id_for_reference (miop_ref.in ());
-      PortableServer::ObjectId_var client_id =
-        root_poa->create_id_for_reference (client_miop_ref.in ());
+      PortableServer::ObjectId_var const id = root_poa->create_id_for_reference (miop_ref.in ());
+      PortableServer::ObjectId_var const client_id = root_poa->create_id_for_reference (client_miop_ref.in ());
 
       // activate Hello Object
       root_poa->activate_object_with_id (id.in (),
                                          hello_impl);
 
       // create Hello reference
-      Test::Hello_var hello =
-        Test::Hello::_unchecked_narrow (client_miop_ref.in ());
+      Test::Hello_var const hello = Test::Hello::_unchecked_narrow (client_miop_ref.in ());
 
       poa_manager->activate ();
 
       {
-        // start orb thread
         ACE_Manual_Event me;
         ORBThread orb_thr (orb.in (), me, ACE_Thread_Manager::instance ());
         orb_thr.activate (THR_NEW_LWP | THR_JOINABLE, 1, 1);
@@ -225,8 +225,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         // shutdown the server, after 10 invocations of shutdown() we can be
         // more or less sure that server actually received that call
-        for (int i = 0; i < 10; i++)
-          hello->shutdown ();
+        for (int i = 0; i < 10; ++i)
+        {
+            hello->shutdown ();
+        }
         orb_thr.wait ();
       }
 
@@ -239,7 +241,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in main ():");
       return 4;

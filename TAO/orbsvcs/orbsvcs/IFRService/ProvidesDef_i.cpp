@@ -12,9 +12,7 @@ TAO_ProvidesDef_i::TAO_ProvidesDef_i (TAO_Repository_i *repo)
 {
 }
 
-TAO_ProvidesDef_i::~TAO_ProvidesDef_i ()
-{
-}
+TAO_ProvidesDef_i::~TAO_ProvidesDef_i () = default;
 
 CORBA::DefinitionKind
 TAO_ProvidesDef_i::def_kind ()
@@ -25,7 +23,7 @@ TAO_ProvidesDef_i::def_kind ()
 CORBA::Contained::Description *
 TAO_ProvidesDef_i::describe ()
 {
-  TAO_IFR_READ_GUARD_RETURN (0);
+  TAO_IFR_READ_GUARD_RETURN (nullptr);
 
   this->update_key ();
 
@@ -49,7 +47,7 @@ TAO_ProvidesDef_i::describe_i ()
                                             base_type_id);
   pd.interface_type = base_type_id.fast_rep ();
 
-  CORBA::Contained::Description *retval = 0;
+  CORBA::Contained::Description *retval {};
   ACE_NEW_RETURN (retval,
                   CORBA::Contained::Description,
                   0);
@@ -87,9 +85,7 @@ TAO_ProvidesDef_i::interface_type_i ()
 }
 
 void
-TAO_ProvidesDef_i::interface_type (
-    CORBA::InterfaceDef_ptr interface_type
-  )
+TAO_ProvidesDef_i::interface_type (CORBA::InterfaceDef_ptr interface_type)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -99,9 +95,7 @@ TAO_ProvidesDef_i::interface_type (
 }
 
 void
-TAO_ProvidesDef_i::interface_type_i (
-    CORBA::InterfaceDef_ptr interface_type
-  )
+TAO_ProvidesDef_i::interface_type_i (CORBA::InterfaceDef_ptr interface_type)
 {
   this->repo_->config ()->remove_value (this->section_key_,
                                         "base_type");
@@ -111,14 +105,14 @@ TAO_ProvidesDef_i::interface_type_i (
       return;
     }
 
-  const char *tmp =
+  char const *tmp =
     TAO_IFR_Service_Utils::reference_to_path (interface_type);
 
   ACE_Configuration_Section_Key new_key;
   this->repo_->config ()->expand_path (this->repo_->root_key (),
                                        tmp,
                                        new_key,
-                                       0);
+                                       false);
 
   ACE_TString holder;
   this->repo_->config ()->get_string_value (new_key,

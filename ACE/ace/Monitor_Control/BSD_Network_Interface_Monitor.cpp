@@ -1,4 +1,5 @@
 #include "ace/Monitor_Control/BSD_Network_Interface_Monitor.h"
+#include <cstring>
 
 #if defined (__NetBSD__) || defined (__OpenBSD__)
 
@@ -18,38 +19,38 @@ namespace ACE
   namespace Monitor_Control
   {
     BSD_Network_Interface_Monitor::BSD_Network_Interface_Monitor (
-      const ACE_TCHAR *lookup_str)
+      ACE_TCHAR const *lookup_str)
       : value_ (0UL),
         start_ (0UL),
         lookup_str_ (lookup_str)
     {
-      this->init();
+      this->init ();
     }
 
     void
     BSD_Network_Interface_Monitor::update_i ()
     {
-      this->fetch(this->value_);
+      this->fetch (this->value_);
       this->value_ -= this->start_;
     }
 
     void
     BSD_Network_Interface_Monitor::clear_impl ()
     {
-      this->init();
+      this->init ();
     }
 
     void
     BSD_Network_Interface_Monitor::init ()
     {
-      this->fetch(this->start_);
+      this->fetch (this->start_);
       this->value_ = 0UL;
     }
 
     void
     BSD_Network_Interface_Monitor::fetch (ACE_UINT64& value) const
     {
-      ACE_UINT64 count = 0;
+      ACE_UINT64 count {};
       int fd = socket (AF_INET, SOCK_DGRAM, 0);
 
       if (fd == -1)
@@ -67,11 +68,11 @@ namespace ACE
           return;
         }
 
-      char *p = 0;
+      char *p {};
 
-      for (ifa = ifap; ifa != 0; ifa = ifa->ifa_next)
+      for (ifa = ifap; ifa != nullptr; ifa = ifa->ifa_next)
         {
-          if (p && strcmp (p, ifa->ifa_name) == 0)
+          if (p && std::strcmp (p, ifa->ifa_name) == 0)
             {
               continue;
             }
@@ -98,9 +99,9 @@ namespace ACE
             }
 
 #if defined (__OpenBSD__)
-          struct if_data * const ifi = &if_data;
+          struct if_data *const ifi = &if_data;
 #else
-          struct if_data * const ifi = &ifdr.ifdr_data;
+          struct if_data *const ifi = &ifdr.ifdr_data;
 #endif
 
           if (this->lookup_str_ == "ibytes")

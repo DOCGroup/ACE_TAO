@@ -87,24 +87,32 @@ Policy_Verifier::init (int argc, ACE_TCHAR *argv[])
   CORBA::Object_var object = this->orb_->string_to_object (this->base_object_ref_);
 
   if (!Policy_Verifier::check_reference (object.in (), "Invalid IOR file!\n"))
-    return false;
+    {
+      return false;
+    }
 
   this->base_object_ = Counter::_narrow (object.in ());
 
   if (!Policy_Verifier::check_reference (this->base_object_.in (),
                                          "Unable to convert the IOR to the proper object reference.\n"))
-    return false;
+    {
+      return false;
+    }
 
   object = this->orb_->string_to_object (this->overridden_object_ref_);
 
   if (!Policy_Verifier::check_reference (object.in (), "Invalid IOR file!\n"))
-    return false;
+    {
+      return false;
+    }
 
   this->overridden_object_ = Counter::_narrow (object.in ());
 
   if (!Policy_Verifier::check_reference (this->overridden_object_.in (),
                                          "Unable to convert the IOR to the proper object reference.\n"))
-    return false;
+    {
+      return false;
+    }
 
   return true;
 }
@@ -130,19 +138,19 @@ Policy_Verifier::verify_reference (Counter_ptr object,
 
       if (Policy_Verifier::check_reference (policy_var.in (), "Unable to get Priority Policy.\n"))
         {
-          RTCORBA::PriorityModelPolicy_var priority_policy =
+          RTCORBA::PriorityModelPolicy_var const priority_policy =
             RTCORBA::PriorityModelPolicy::_narrow (policy_var.in ());
 
-          RTCORBA::PriorityModel priority_model =
-            priority_policy->priority_model ();
+          RTCORBA::PriorityModel const priority_model = priority_policy->priority_model ();
 
-          RTCORBA::Priority priority =
-            priority_policy->server_priority ();
+          RTCORBA::Priority const priority = priority_policy->server_priority ();
 
           if (priority_model == RTCORBA::SERVER_DECLARED)
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("\n\nPriority Model: RTCORBA::SERVER_DECLARED\n")
-                        ));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("\n\nPriority Model: RTCORBA::SERVER_DECLARED\n")
+                          ));
+            }
 
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("Priority Model: %d\nCORBA Priority: %d\n\n"),
@@ -152,8 +160,10 @@ Policy_Verifier::verify_reference (Counter_ptr object,
 
 
           if (priority != rt_properties->priority ())
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("Priority Value Mismatch.\n")));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("Priority Value Mismatch.\n")));
+            }
         }
 
       policy_var = object->_get_policy (RTCORBA::PRIORITY_BANDED_CONNECTION_POLICY_TYPE);
@@ -161,23 +171,23 @@ Policy_Verifier::verify_reference (Counter_ptr object,
       if (Policy_Verifier::check_reference (policy_var.in (),
                                           "Unable to get Priority Banded Policy\n"))
         {
-          RTCORBA::PriorityBandedConnectionPolicy_var priority_banded_policy =
+          RTCORBA::PriorityBandedConnectionPolicy_var const priority_banded_policy =
             RTCORBA::PriorityBandedConnectionPolicy::_narrow (policy_var.in ());
-
 
           if (Policy_Verifier::check_reference (priority_banded_policy.in (),
                                               "Unable to get Priority Banded Policy\n"))
             {
               // Here we have a priority banded connection policy.
 
-              RTCORBA::PriorityBands_var pb =
-                priority_banded_policy->priority_bands ();
+              RTCORBA::PriorityBands_var const pb = priority_banded_policy->priority_bands ();
               unsigned int band_num = pb->length ();
               if (band_num != this->priority_bands_)
-                ACE_DEBUG ((LM_DEBUG,
-                            ACE_TEXT ("Mismatching Number of Priority Bands!\n")));
+                {
+                  ACE_DEBUG ((LM_DEBUG,
+                              ACE_TEXT ("Mismatching Number of Priority Bands!\n")));
+                }
 
-              for (unsigned int i = 0; i < band_num; ++i)
+              for (unsigned int i {}; i < band_num; ++i)
                 {
                   ACE_DEBUG ((LM_DEBUG,
                               ACE_TEXT ("Priority Band <%d>: (%d, %d)\n"),
@@ -200,34 +210,31 @@ Policy_Verifier::verify_reference (Counter_ptr object,
       if (Policy_Verifier::check_reference (policy_var.in (),
                                             "Unable to get Client Protocol Policy\n"))
         {
-          RTCORBA::ClientProtocolPolicy_var client_protocol_policy =
+          RTCORBA::ClientProtocolPolicy_var const client_protocol_policy =
             RTCORBA::ClientProtocolPolicy::_narrow (policy_var.in ());
 
-          RTCORBA::ProtocolList_var protocol_list =
-            client_protocol_policy->protocols ();
+          RTCORBA::ProtocolList_var const protocol_list = client_protocol_policy->protocols ();
 
-          for (unsigned int  i = 0; i < protocol_list->length (); i++)
+          for (unsigned int  i {}; i < protocol_list->length (); i++)
             ACE_DEBUG ((LM_DEBUG,
                         ACE_TEXT ("\nThe Client Protocol Type: %d\n"),
                         protocol_list[i].protocol_type));
         }
-
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("CORBA Exception Raised");
     }
-
 }
 
 CORBA::Boolean
 Policy_Verifier::check_reference (CORBA::Object_ptr object,
-                                  const char *msg)
+                                  char const *msg)
 {
   if (CORBA::is_nil (object))
     {
       ACE_DEBUG ((LM_DEBUG, msg));
-      return 0;
+      return false;
     }
-  return 1;
+  return true;
 }

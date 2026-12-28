@@ -1,4 +1,3 @@
-// -*- C++ -*-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template<typename S,
@@ -9,16 +8,11 @@ TAO::In_Fixed_Size_SArgument_T<S,Insert_Policy>::arg () const
 {
   return this->x_;
 }
-
-// ==========================================================================
-
 template<typename S,
          template <typename> class Insert_Policy>
 ACE_INLINE
 TAO::Inout_Fixed_Size_SArgument_T<S,Insert_Policy>::
-Inout_Fixed_Size_SArgument_T ()
-{
-}
+Inout_Fixed_Size_SArgument_T () = default;
 
 template<typename S,
          template <typename> class Insert_Policy>
@@ -28,16 +22,12 @@ TAO::Inout_Fixed_Size_SArgument_T<S,Insert_Policy>::arg ()
 {
   return this->x_;
 }
-
-// ==========================================================================
-
 template<typename S,
          template <typename> class Insert_Policy>
 ACE_INLINE
 TAO::Out_Fixed_Size_SArgument_T<S,
                                 Insert_Policy>::
-Out_Fixed_Size_SArgument_T ()
-{}
+Out_Fixed_Size_SArgument_T () = default;
 
 template<typename S,
          template <typename> class Insert_Policy>
@@ -47,14 +37,10 @@ TAO::Out_Fixed_Size_SArgument_T<S,Insert_Policy>::arg ()
 {
   return this->x_;
 }
-
-// ==========================================================================
-
 template<typename S,
          template <typename> class Insert_Policy>
 ACE_INLINE
-TAO::Ret_Fixed_Size_SArgument_T<S,Insert_Policy>::Ret_Fixed_Size_SArgument_T ()
-{}
+TAO::Ret_Fixed_Size_SArgument_T<S,Insert_Policy>::Ret_Fixed_Size_SArgument_T () = default;
 
 template<typename S,
          template <typename> class Insert_Policy>

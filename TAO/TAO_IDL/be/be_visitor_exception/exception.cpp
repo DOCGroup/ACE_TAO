@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    exception.cpp
- *
- *  Generic visitor generating code for Exceptions.
- *
+ *  @file exception.cpp
+ *  @brief Generic visitor generating code for Exceptions.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "exception.h"
 
@@ -17,11 +12,8 @@ be_visitor_exception::be_visitor_exception (be_visitor_context *ctx)
 {
 }
 
-be_visitor_exception::~be_visitor_exception ()
-{
-}
+be_visitor_exception::~be_visitor_exception () = default;
 
-// Visit the Exception node and its scope.
 int
 be_visitor_exception::visit_exception (be_exception *)
 {
@@ -36,7 +28,7 @@ be_visitor_exception::visit_field (be_field *node)
   // will be modified based on what type of node we are visiting.
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   // This switch is acceptable rather than having derived visitors overriding
   // this method and differing only in what state they set

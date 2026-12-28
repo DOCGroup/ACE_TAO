@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Flows_T.h
- *
+ *  @file Flows_T.h
  *  @author Nagarajan Surendran <naga@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_AV_FLOWS_T_H
 #define TAO_AV_FLOWS_T_H
@@ -29,23 +23,25 @@ class TAO_FDev :
   public virtual TAO_PropertySet
 {
 public:
-  /// default constructor
   TAO_FDev ();
 
   /// constructor taking a flowname.
-  TAO_FDev (const char *flowname);
+  TAO_FDev (char const *flowname);
 
-  /// Destructor..
-  ~TAO_FDev ();
+  ~TAO_FDev () override;
+  TAO_FDev (TAO_FDev const &) = delete;
+  TAO_FDev &operator= (TAO_FDev const &) = delete;
+  TAO_FDev (TAO_FDev &&) = delete;
+  TAO_FDev &operator= (TAO_FDev &&) = delete;
 
   /// set/get the flowname.
   /// create a flow producer object.
-  const char *flowname ();
-  void flowname (const char *flowname);
+  char const *flowname ();
+  void flowname (char const *flowname);
   AVStreams::FlowProducer_ptr create_producer (AVStreams::FlowConnection_ptr the_requester,
-                                                       AVStreams::QoS & the_qos,
-                                                       CORBA::Boolean_out met_qos,
-                                                       char *& named_fdev);
+                                               AVStreams::QoS & the_qos,
+                                               CORBA::Boolean_out met_qos,
+                                               char *& named_fdev) override;
 
   /// bridge method for the application to override the producer object
   /// creation. Default implementation creates a TAO_FlowProducer.
@@ -55,10 +51,10 @@ public:
                                                        char *& named_fdev);
 
   /// create a flow consumer object.
-  virtual AVStreams::FlowConsumer_ptr create_consumer (AVStreams::FlowConnection_ptr the_requester,
-                                                       AVStreams::QoS & the_qos,
-                                                       CORBA::Boolean_out met_qos,
-                                                       char *& named_fdev);
+  AVStreams::FlowConsumer_ptr create_consumer (AVStreams::FlowConnection_ptr the_requester,
+                                               AVStreams::QoS & the_qos,
+                                               CORBA::Boolean_out met_qos,
+                                               char *& named_fdev) override;
 
   /// bridge method for the application to override the consumer object
   /// creation. Default implementation creates a TAO_FlowConsumer.
@@ -68,24 +64,23 @@ public:
                                                        char *& named_fdev);
 
   /// bind this FDev with another FDev.
-  virtual AVStreams::FlowConnection_ptr bind (AVStreams::FDev_ptr peer_device,
-                                              AVStreams::QoS & the_qos,
-                                              CORBA::Boolean_out is_met);
+  AVStreams::FlowConnection_ptr bind (AVStreams::FDev_ptr peer_device,
+                                      AVStreams::QoS & the_qos,
+                                      CORBA::Boolean_out is_met) override;
 
   /// multicast bind is not implemented yet.
-  virtual AVStreams::FlowConnection_ptr bind_mcast (AVStreams::FDev_ptr first_peer,
-                                                    AVStreams::QoS & the_qos,
-                                                    CORBA::Boolean_out is_met);
+  AVStreams::FlowConnection_ptr bind_mcast (AVStreams::FDev_ptr first_peer,
+                                            AVStreams::QoS & the_qos,
+                                            CORBA::Boolean_out is_met) override;
 
   /// destroys this FDev.
-  virtual void destroy (AVStreams::FlowEndPoint_ptr the_ep,
-                        const char * fdev_name);
+  void destroy (AVStreams::FlowEndPoint_ptr the_ep, char const *fdev_name) override;
 
 protected:
   ACE_DLList <TAO_FlowProducer> producer_list_;
-  typedef ACE_DLList_Iterator <TAO_FlowProducer> PRODUCER_LIST_ITERATOR;
+  using PRODUCER_LIST_ITERATOR = ACE_DLList_Iterator<TAO_FlowProducer>;
   ACE_DLList <TAO_FlowConsumer> consumer_list_;
-  typedef ACE_DLList_Iterator <TAO_FlowConsumer> CONSUMER_LIST_ITERATOR;
+  using CONSUMER_LIST_ITERATOR = ACE_DLList_Iterator<TAO_FlowConsumer>;
   CORBA::String_var flowname_;
 };
 

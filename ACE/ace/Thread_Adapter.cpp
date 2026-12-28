@@ -36,9 +36,7 @@ ACE_Thread_Adapter::ACE_Thread_Adapter (ACE_THR_FUNC user_func,
   ACE_OS_TRACE ("ACE_Thread_Adapter::ACE_Thread_Adapter");
 }
 
-ACE_Thread_Adapter::~ACE_Thread_Adapter ()
-{
-}
+ACE_Thread_Adapter::~ACE_Thread_Adapter () = default;
 
 ACE_ALLOC_HOOK_DEFINE(ACE_Thread_Adapter);
 
@@ -66,7 +64,7 @@ ACE_Thread_Adapter::invoke ()
   // -jxh
 
   ACE_Thread_Exit *exit_hook_instance = ACE_Thread_Exit::instance ();
-  ACE_Thread_Exit_Maybe exit_hook_maybe (exit_hook_instance == nullptr);
+  ACE_Thread_Exit_Maybe const exit_hook_maybe (exit_hook_instance == nullptr);
   ACE_Thread_Exit *exit_hook_ptr = exit_hook_instance
                                    ? exit_hook_instance
                                    : exit_hook_maybe.instance ();
@@ -106,7 +104,7 @@ ACE_Thread_Adapter::invoke_i ()
 #endif /* ACE_WIN32 && ACE_HAS_MFC && (ACE_HAS_MFC != 0) */
 
   // Pick up the cancel-related flags before deleting this.
-  long cancel_flags = this->flags_;
+  long const cancel_flags = this->flags_;
 
   // Delete ourselves since we don't need <this> anymore.  Make sure
   // not to access <this> anywhere below this point.
@@ -118,13 +116,17 @@ ACE_Thread_Adapter::invoke_i ()
       int old = 0;
       int val = cancel_flags & (THR_CANCEL_ENABLE | THR_CANCEL_DISABLE);
       if (val == THR_CANCEL_ENABLE || val == THR_CANCEL_DISABLE)
+      {
         ACE_OS::thr_setcancelstate (val, &old);
+      }
       val = cancel_flags & (THR_CANCEL_DEFERRED | THR_CANCEL_ASYNCHRONOUS);
       if (val == THR_CANCEL_DEFERRED || val == THR_CANCEL_ASYNCHRONOUS)
+      {
         ACE_OS::thr_setcanceltype (val, &old);
+      }
     }
 
-  ACE_THR_FUNC_RETURN status = 0;
+  ACE_THR_FUNC_RETURN status = ACE_THR_FUNC_RETURN_NULL;
 
   ACE_SEH_TRY
     {
@@ -177,7 +179,9 @@ ACE_Thread_Adapter::invoke_i ()
 # if defined (ACE_WIN32) && defined (ACE_HAS_MFC) && (ACE_HAS_MFC != 0)
       int using_afx = -1;
       if (thr_desc)
-        using_afx = ACE_BIT_ENABLED (thr_desc->flags (), THR_USE_AFX);
+        {
+          using_afx = ACE_BIT_ENABLED (thr_desc->flags (), THR_USE_AFX);
+        }
 # endif /* ACE_WIN32 && ACE_HAS_MFC && (ACE_HAS_MFC != 0) */
           // Call TSS destructors.
       ACE_OS::cleanup_tss (0 /* not main thread */);
@@ -191,9 +195,13 @@ ACE_Thread_Adapter::invoke_i ()
       if (using_afx != -1)
         {
           if (using_afx)
-            ::AfxEndThread ((DWORD) status);
+            {
+              ::AfxEndThread ((DWORD) status);
+            }
           else
-            ACE_ENDTHREADEX (status);
+            {
+              ACE_ENDTHREADEX (status);
+            }
         }
       else
         {
@@ -204,9 +212,13 @@ ACE_Thread_Adapter::invoke_i ()
           CWinThread *pThread = ::AfxGetThread ();
 
           if (!pThread || pThread->m_nThreadID != ACE_OS::thr_self ())
-            ACE_ENDTHREADEX (status);
+            {
+              ACE_ENDTHREADEX (status);
+            }
           else
-            ::AfxEndThread ((DWORD)status);
+            {
+              ::AfxEndThread ((DWORD)status);
+            }
         }
 #   else
 

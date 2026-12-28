@@ -2,12 +2,8 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Offer_Iterator::TAO_Offer_Iterator (const TAO_Property_Filter& pfilter)
+TAO_Offer_Iterator::TAO_Offer_Iterator (TAO_Property_Filter const& pfilter)
   : pfilter_ (pfilter)
-{
-}
-
-TAO_Offer_Iterator::~TAO_Offer_Iterator ()
 {
 }
 
@@ -26,18 +22,14 @@ TAO_Offer_Iterator::destroy ()
 }
 
 TAO_Query_Only_Offer_Iterator::
-TAO_Query_Only_Offer_Iterator(const TAO_Property_Filter& pfilter)
+TAO_Query_Only_Offer_Iterator (TAO_Property_Filter const& pfilter)
   : TAO_Offer_Iterator (pfilter)
-{
-}
-
-TAO_Query_Only_Offer_Iterator::~TAO_Query_Only_Offer_Iterator()
 {
 }
 
 void
 TAO_Query_Only_Offer_Iterator::add_offer (CosTrading::OfferId offer_id,
-                                          const CosTrading::Offer* offer)
+                                          CosTrading::Offer const* offer)
 {
   this->offers_.enqueue_tail ((CosTrading::Offer*) offer);
   CORBA::string_free (offer_id);
@@ -55,14 +47,14 @@ TAO_Query_Only_Offer_Iterator::next_n (CORBA::ULong n,
 {
   offers = new CosTrading::OfferSeq;
 
-  CORBA::ULong sequence_size = static_cast<CORBA::ULong> (this->offers_.size ());
-  CORBA::ULong offers_in_sequence = (n < sequence_size) ? n : sequence_size;
+  CORBA::ULong const sequence_size = static_cast<CORBA::ULong> (this->offers_.size ());
+  CORBA::ULong const offers_in_sequence = (n < sequence_size) ? n : sequence_size;
   offers->length (offers_in_sequence);
 
   // populate the sequence.
-  for (CORBA::ULong i = 0; i < offers_in_sequence; i++)
+  for (CORBA::ULong i {}; i < offers_in_sequence; i++)
     {
-      CosTrading::Offer *source = 0;
+      CosTrading::Offer* source = nullptr;
       this->offers_.dequeue_head (source);
       this->pfilter_.filter_offer (source, offers[i]);
     }
@@ -70,15 +62,11 @@ TAO_Query_Only_Offer_Iterator::next_n (CORBA::ULong n,
   return offers_in_sequence != 0;
 }
 
-TAO_Offer_Iterator_Collection::TAO_Offer_Iterator_Collection ()
-{
-}
-
 TAO_Offer_Iterator_Collection::~TAO_Offer_Iterator_Collection ()
 {
   while (! this->iters_.is_empty ())
     {
-      CosTrading::OfferIterator* offer_iter = 0;
+      CosTrading::OfferIterator* offer_iter = nullptr;
       this->iters_.dequeue_head (offer_iter);
 
       try
@@ -87,10 +75,9 @@ TAO_Offer_Iterator_Collection::~TAO_Offer_Iterator_Collection ()
 
           CORBA::release (offer_iter);
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // Don't let the exceptions propagate since we're in a
-          // destructor!
         }
     }
 }
@@ -100,7 +87,9 @@ TAO_Offer_Iterator_Collection::
 add_offer_iterator (CosTrading::OfferIterator_ptr offer_iter)
 {
   if (! CORBA::is_nil (offer_iter))
+  {
     this->iters_.enqueue_tail (offer_iter);
+  }
 }
 
 CORBA::Boolean
@@ -108,7 +97,7 @@ TAO_Offer_Iterator_Collection::next_n (CORBA::ULong n,
                                        CosTrading::OfferSeq_out offers)
 {
   CORBA::ULong offers_left = n;
-  CORBA::Boolean return_value = 1;
+  CORBA::Boolean return_value = true;
   CosTrading::OfferSeq_var out_offers;
 
   ACE_NEW_THROW_EX (offers,
@@ -117,9 +106,9 @@ TAO_Offer_Iterator_Collection::next_n (CORBA::ULong n,
 
   while (offers_left > 0 && ! this->iters_.is_empty ())
     {
-      CORBA::ULong offset = 0;
-      CORBA::Boolean any_left = 0;
-      CosTrading::OfferIterator* iter =  0;
+      CORBA::ULong offset {};
+      CORBA::Boolean any_left {};
+      CosTrading::OfferIterator* iter = nullptr;
       this->iters_.dequeue_head (iter);
 
       // Determine how many offers we should retrieve from this
@@ -131,18 +120,20 @@ TAO_Offer_Iterator_Collection::next_n (CORBA::ULong n,
                       CosTrading::OfferSeq_out (out_offers.out ()));
 
       // If we've exhausted this iterator, destroy it.
-      if (any_left == 0)
+      if (!any_left)
         {
           iter->destroy ();
           CORBA::release (iter);
         }
       else
+      {
         this->iters_.enqueue_head (iter);
+      }
 
       // Merge it with the passed set.
       offset = offers->length ();
       offers->length (out_offers->length () + offset);
-      for (CORBA::ULong j = out_offers->length (); j > 0; j--)
+      for (CORBA::ULong j = out_offers->length (); j > 0; --j)
         offers[j + offset - 1] = out_offers[j - 1];
 
       offers_left -= out_offers->length ();
@@ -150,7 +141,9 @@ TAO_Offer_Iterator_Collection::next_n (CORBA::ULong n,
 
   // Determine if we have anything left to offer.
   if (this->iters_.is_empty ())
-    return_value = 0;
+  {
+    return_value = false;
+  }
 
   return return_value;
 }
@@ -163,7 +156,7 @@ TAO_Offer_Iterator_Collection::destroy ()
        ! iters_iter.done ();
        iters_iter.advance ())
     {
-      CosTrading::OfferIterator** iter = 0;
+      CosTrading::OfferIterator** iter = nullptr;
 
       iters_iter.next (iter);
       (*iter)->destroy ();
@@ -184,10 +177,6 @@ CORBA::ULong
 TAO_Offer_Iterator_Collection::max_left ()
 {
   throw CosTrading::UnknownMaxLeft();
-}
-
-TAO_Offer_Id_Iterator::TAO_Offer_Id_Iterator ()
-{
 }
 
 TAO_Offer_Id_Iterator::~TAO_Offer_Id_Iterator ()
@@ -233,7 +222,7 @@ TAO_Offer_Id_Iterator::next_n (CORBA::ULong n,
   CORBA::ULong items_left = static_cast<CORBA::ULong> (this->ids_.size());
   int difference = items_left - n;
   CORBA::ULong returnable_items = (difference >= 0) ? n : items_left;
-  CORBA::Boolean return_value = (CORBA::Boolean) (difference > 0);
+  CORBA::Boolean const return_value = (CORBA::Boolean) (difference > 0);
 
   // Allocate result sequence.
   ACE_NEW_RETURN (_ids,
@@ -242,7 +231,7 @@ TAO_Offer_Id_Iterator::next_n (CORBA::ULong n,
   _ids->length(returnable_items);
 
   // Transfer OfferIds chunk.
-  for (CORBA::ULong i = 0; i < returnable_items; i++)
+  for (CORBA::ULong i {}; i < returnable_items; i++)
     {
       CosTrading::OfferId offer_id = 0;
       this->ids_.dequeue_head (offer_id);

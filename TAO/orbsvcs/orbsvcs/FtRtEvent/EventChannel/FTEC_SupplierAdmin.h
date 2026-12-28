@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   FTEC_SupplierAdmin.h
- *
+ *  @file FTEC_SupplierAdmin.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_FTEC_SUPPLIERADMIN_H
 #define TAO_FTEC_SUPPLIERADMIN_H
@@ -15,7 +10,6 @@
 #include "orbsvcs/FtRtEvent/EventChannel/FTEC_ProxyConsumer.h"
 #include "orbsvcs/FtRtEvent/EventChannel/FT_ProxyAdmin_T.h"
 #include "orbsvcs/FtRtEvent/EventChannel/ProxyConsumerStateWorker.h"
-
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -45,26 +39,27 @@ class TAO_FTEC_SupplierAdmin
 public:
   static const FtRtecEventChannelAdmin::OperationType OBTAIN_ID;
 
-  typedef FT_ProxyAdmin<TAO_FTEC_SupplierAdmin,
+  using FT_Aspect = FT_ProxyAdmin<TAO_FTEC_SupplierAdmin,
                          TAO_FTEC_ProxyPushConsumer,
              RtecEventChannelAdmin::ProxyPushConsumer,
-             FtRtecEventChannelAdmin::SupplierAdminState>
-          FT_Aspect;
+             FtRtecEventChannelAdmin::SupplierAdminState>;
 
-  typedef ProxyConsumerStateWorker  StateWorker;
+  using StateWorker = ProxyConsumerStateWorker;
 
-  /// constructor...
   TAO_FTEC_SupplierAdmin (TAO_EC_Event_Channel_Base* event_channel);
+  ~TAO_FTEC_SupplierAdmin () override = default;
+  TAO_FTEC_SupplierAdmin(TAO_FTEC_SupplierAdmin const&) = delete;
+  TAO_FTEC_SupplierAdmin(TAO_FTEC_SupplierAdmin&&) = delete;
+  TAO_FTEC_SupplierAdmin& operator=(TAO_FTEC_SupplierAdmin const&) = delete;
+  TAO_FTEC_SupplierAdmin& operator=(TAO_FTEC_SupplierAdmin&&) = delete;
 
-  /// destructor...
-  virtual ~TAO_FTEC_SupplierAdmin ();
-
-
-  // = The RtecEventChannelAdmin::SupplierAdmin methods...
-  virtual RtecEventChannelAdmin::ProxyPushConsumer_ptr
-      obtain_push_consumer ();
+  /// @name RtecEventChannelAdmin::SupplierAdmin methods
+  /// @{
+  RtecEventChannelAdmin::ProxyPushConsumer_ptr
+      obtain_push_consumer () override;
 
   void disconnect(RtecEventChannelAdmin::ProxyPushConsumer_ptr obj);
+  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

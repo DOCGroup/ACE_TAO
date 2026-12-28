@@ -1,5 +1,5 @@
-// -*- C++ -*-
 #include "orbsvcs/LoadBalancing/LB_RoundRobin.h"
+#include <cstring>
 
 #include "orbsvcs/PortableGroup/PG_conf.h"
 
@@ -15,9 +15,7 @@ TAO_LB_RoundRobin::TAO_LB_RoundRobin (PortableServer::POA_ptr poa)
 {
 }
 
-TAO_LB_RoundRobin::~TAO_LB_RoundRobin ()
-{
-}
+TAO_LB_RoundRobin::~TAO_LB_RoundRobin () = default;
 
 char *
 TAO_LB_RoundRobin::name ()
@@ -31,7 +29,7 @@ TAO_LB_RoundRobin::get_properties ()
   // There are no RoundRobin properties.  Return an empty property
   // list.
 
-  CosLoadBalancing::Properties * props = 0;
+  CosLoadBalancing::Properties * props {};
   ACE_NEW_THROW_EX (props,
                     CosLoadBalancing::Properties,
                     CORBA::NO_MEMORY (
@@ -45,18 +43,20 @@ TAO_LB_RoundRobin::get_properties ()
 
 void
 TAO_LB_RoundRobin::push_loads (
-    const PortableGroup::Location & /* the_location */,
-    const CosLoadBalancing::LoadList & /* loads */)
+    PortableGroup::Location const & /* the_location */,
+    CosLoadBalancing::LoadList const & /* loads */)
 {
   throw CosLoadBalancing::StrategyNotAdaptive ();
 }
 
 CosLoadBalancing::LoadList *
 TAO_LB_RoundRobin::get_loads (CosLoadBalancing::LoadManager_ptr load_manager,
-                              const PortableGroup::Location & the_location)
+                              PortableGroup::Location const & the_location)
 {
   if (CORBA::is_nil (load_manager))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   return load_manager->get_loads (the_location);
 }
@@ -67,9 +67,11 @@ TAO_LB_RoundRobin::next_member (
     CosLoadBalancing::LoadManager_ptr load_manager)
 {
   if (CORBA::is_nil (load_manager))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
-  const PortableGroup::ObjectGroupId id =
+  PortableGroup::ObjectGroupId const id =
     load_manager->get_object_group_id (object_group);
 
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
@@ -85,10 +87,12 @@ TAO_LB_RoundRobin::next_member (
   PortableGroup::Locations_var locations =
     load_manager->locations_of_members (object_group);
 
-  const CORBA::ULong len = locations->length ();
+  CORBA::ULong const len = locations->length ();
 
   if (len == 0)
+  {
     throw CORBA::TRANSIENT ();
+  }
 
   TAO_LB_Location_Index_Map::ENTRY * entry;
   if (this->location_index_map_.find (id, entry) == 0)
@@ -103,14 +107,13 @@ TAO_LB_RoundRobin::next_member (
       // location backwards one by one until we find an existing
       // one in current list then use the next location. If not
       // find a match, then start with 0 index.
-      bool found = false;
+      bool found {};
 
       for (CORBA::ULong k = i; k > 0 && !found; --k)
       {
-        for (CORBA::ULong j = 0; j < len && !found; ++j)
+        for (CORBA::ULong j {}; j < len && !found; ++j)
         {
-          if (ACE_OS::strcmp (this->last_locations_[k][0].id.in (),
-                              locations[j][0].id.in ()) == 0)
+          if (std::strcmp (this->last_locations_[k][0].id.in (), locations[j][0].id.in ()) == 0)
           {
             if (k == i)
             {
@@ -127,10 +130,14 @@ TAO_LB_RoundRobin::next_member (
       }
 
       if (!found)
+      {
         i = 0;
+      }
 
       if (len <= i)
-        i = 0;  // Reset, i.e. wrap around
+        {
+          i = 0;  // Reset, i.e. wrap around
+        }
 
       // No need to release the lock since the LoadManager is
       // collocated.
@@ -139,7 +146,7 @@ TAO_LB_RoundRobin::next_member (
                                       locations[i]);
 
       // Increment index to point to next location.
-      i++;
+      ++i;
 
       // Keep a copy of location list for use in next next_member call.
       this->copy_locations (locations);
@@ -154,25 +161,25 @@ TAO_LB_RoundRobin::next_member (
   // length of the sequence is 1 since the above code handles the
   // boundary case correctly by wrapping around.
 
-  const CORBA::ULong index = 0;
+  CORBA::ULong const index {};
   if (this->location_index_map_.bind (id, index + 1) != 0)
+  {
     throw CORBA::INTERNAL ();
+  }
 
   this->copy_locations (locations);
   return load_manager->get_member_ref (object_group,
                                        locations[index]);
 }
 
-
 void
-TAO_LB_RoundRobin::copy_locations (PortableGroup::Locations_var& locations)
+TAO_LB_RoundRobin::copy_locations (PortableGroup::Locations_var & locations)
 {
   this->last_locations_.clear ();
   CORBA::ULong len = locations->length ();
-  for (CORBA::ULong j = 0; j < len; ++j)
+  for (CORBA::ULong j {}; j < len; ++j)
     this->last_locations_.push_back (locations[j]);
 }
-
 
 void
 TAO_LB_RoundRobin::analyze_loads (

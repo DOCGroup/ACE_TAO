@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file LB_ClientORBInitializer.h
- *
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_LB_CLIENT_ORB_INITIALIZER_H
 #define TAO_LB_CLIENT_ORB_INITIALIZER_H
@@ -32,7 +26,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
- * @class TAO_LB_ORBInitializer
+ * @class TAO_LB_ClientORBInitializer
  *
  * @brief ORBInitializer for the LB_ClientComponent Service_Object.
  *
@@ -52,11 +46,11 @@ public:
    * Methods required by the PortableInterceptor::ORBInitializer
    * interface.
    */
-  //@{
-  virtual void pre_init (PortableInterceptor::ORBInitInfo_ptr info);
+  /// @{
+  void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
-  virtual void post_init (PortableInterceptor::ORBInitInfo_ptr info);
-  //@}
+  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
+  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

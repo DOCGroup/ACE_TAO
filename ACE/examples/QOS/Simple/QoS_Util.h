@@ -1,13 +1,7 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    QoS_Util.h
- *
+ *  @file QoS_Util.h
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef QOS_UTIL_H
 #define QOS_UTIL_H
@@ -24,13 +18,14 @@
 class QoS_Util
 {
 public:
-  // constructor.
   QoS_Util (int argc, ACE_TCHAR *argv[]);
-
-  // destructor.
   ~QoS_Util ();
+  QoS_Util (QoS_Util const &) = delete;
+  QoS_Util (QoS_Util &&) = delete;
+  QoS_Util &operator= (QoS_Util const &) = delete;
+  QoS_Util &operator= (QoS_Util &&) = delete;
 
-  // Parse command-line arguments.
+  /// Parse command-line arguments.
   int parse_args ();
 
   // GET methods.
@@ -55,7 +50,7 @@ private:
   // Unicast destination address of the receiver.
   ACE_INET_Addr *dest_addr_;
 
-  // Source port for the sender.
+  /// Source port for the sender.
   u_short source_port_;
 
   // Protocol.
@@ -66,4 +61,3 @@ private:
 };
 
 #endif /* QOS_UTIL_H */
-

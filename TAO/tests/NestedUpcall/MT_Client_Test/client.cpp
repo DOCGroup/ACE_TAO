@@ -1,16 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
+ *  @file client.cpp
  *
- *  Start one server thread calling a distant MT Object several times,
+ *  @brief Start one server thread calling a distant MT Object several times,
  *  also starting several client threads which call the MT Object too.
  *  The server does nested upcalls.
  *
  *  @author Michael Kircher
  */
-//=============================================================================
-
 
 #include "client.h"
 #include "local_server.h"
@@ -33,15 +29,14 @@ MT_Client_Task::MT_Client_Task (int argc, ACE_TCHAR **argv,
 int
 MT_Client_Task::svc ()
 {
-  if (this->mT_Client_.init (this->argc_,
-                             this->argv_,
-                             this->client_number_) == -1)
+  if (this->mT_Client_.init (this->argc_, this->argv_, this->client_number_) == -1)
+  {
     return 1;
+  }
   else
     return this->mT_Client_.run ();
 }
 
-// Constructor.
 MT_Client::MT_Client ()
   : object_key_ (0),
     iterations_ (1)
@@ -55,13 +50,15 @@ int
 MT_Client::read_ior (ACE_TCHAR *filename)
 {
   // Open the file for reading.
-  ACE_HANDLE f_handle = ACE_OS::open (filename,0);
+  ACE_HANDLE const f_handle = ACE_OS::open (filename, 0);
 
   if (f_handle == ACE_INVALID_HANDLE)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to open %s for reading\n",
-                       filename),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to open %s for reading\n",
+                         filename),
+                        -1);
+    }
 
   ACE_Read_Buffer ior_buffer (f_handle);
 
@@ -87,9 +84,9 @@ MT_Client::parse_args ()
 
   while ((c = get_opts ()) != -1)
     switch (c)
-    {
+      {
       case 'd':  // debug flag
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
         // Depending on the thread ID we pick the IOR
       case 'f': // read the IOR from the file.
@@ -98,10 +95,12 @@ MT_Client::parse_args ()
           result = this->read_ior (get_opts.opt_arg ());
           // read IOR for MT Object
           if (result < 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to read ior from %s\n",
-                               get_opts.opt_arg ()),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Unable to read ior from %s\n",
+                                 get_opts.opt_arg ()),
+                                -1);
+            }
         }
         break;
       case 'g': // read the IOR from the file.
@@ -110,13 +109,16 @@ MT_Client::parse_args ()
           result = this->read_ior (get_opts.opt_arg ());
           // read IOR for Object A
           if (result < 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to read ior from %s\n",
-                               get_opts.opt_arg ()),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Unable to read ior from %s\n",
+                                 get_opts.opt_arg ()),
+                                -1);
+            }
         }
         break;
-      case 'i': this->iterations_ = ACE_OS::atoi (get_opts.opt_arg ());
+      case 'i':
+        this->iterations_ = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'h':
       case 'n':
@@ -125,16 +127,16 @@ MT_Client::parse_args ()
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                          "usage:  %s\n"
+                           "usage:  %s\n"
                            " [-f] first server ior file\n"
                            " [-g] second server ior file\n"
                            " [-h] third server ior file\n"
                            " [-i] client iterations\n"
                            " [-n] number of client threads\n"
                            " [-s] number of server iterations\n",
-                          this->argv_ [0]),
+                           this->argv_[0]),
                           -1);
-    }
+      }
 
   // Indicates successful parsing of command line.
   return 0;
@@ -145,7 +147,7 @@ MT_Client::run ()
 {
   try
     {
-      for (unsigned long i = 0; i < this->iterations_; i++)
+      for (unsigned long i = 0; i < this->iterations_; ++i)
         {
 #if 0
           ACE_DEBUG ((LM_DEBUG,
@@ -156,11 +158,10 @@ MT_Client::run ()
 
           // call the recursive object MT_Object for nested upcalls
           // testing
-          this->mT_Object_var_->yadda (0,
-                                       0);
+          this->mT_Object_var_->yadda (0, nullptr);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("MT_Client:run");
       return -1;
@@ -192,7 +193,7 @@ MT_Client::init (int argc, ACE_TCHAR **argv,
 
   try
     {
-      char buf[64];
+      char buf[64] {};
       ACE_OS::sprintf (buf, "thread_%lx", ACE_Utils::truncate_cast<long> ((intptr_t)this));
 
       this->orb_var_ =
@@ -202,24 +203,30 @@ MT_Client::init (int argc, ACE_TCHAR **argv,
 
       // Parse command line and verify parameters.
       if (this->parse_args () == -1)
+      {
         return -1;
+      }
 
       if (this->object_key_ == 0)
+        {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "The IOR is nil, not able to get the object.\n"),
                             -1);
+        }
 
       CORBA::Object_var object_var =
         this->orb_var_->string_to_object (this->object_key_);
 
-      if (CORBA::is_nil (object_var.in()))
+      if (CORBA::is_nil (object_var.in ()))
+        {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "No proper object has been returned.\n"),
                             -1);
+        }
 
-      this->mT_Object_var_ = MT_Object::_narrow (object_var.in());
+      this->mT_Object_var_ = MT_Object::_narrow (object_var.in ());
 
-      if (CORBA::is_nil (this->mT_Object_var_.in()))
+      if (CORBA::is_nil (this->mT_Object_var_.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "We have no proper reference to the Object.\n"),
@@ -227,15 +234,19 @@ MT_Client::init (int argc, ACE_TCHAR **argv,
         }
 
       if (TAO_debug_level > 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "We have a proper reference to the Object.\n"));
+      }
 
       CORBA::Object_var poa_object =
-        this->orb_var_->resolve_initial_references("RootPOA");
+        this->orb_var_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -245,7 +256,7 @@ MT_Client::init (int argc, ACE_TCHAR **argv,
 
       poa_manager->activate ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("MT_Client::init");
       return -1;
@@ -258,7 +269,7 @@ MT_Client::init (int argc, ACE_TCHAR **argv,
 // This function runs the test.
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int result = 0;
 
@@ -270,18 +281,22 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                 argv);
 
       if (r != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "ERROR: ORB_Manager initialization failed.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "ERROR: ORB_Manager initialization failed.\n"),
+                            -1);
+        }
 
-      ACE_DEBUG ((LM_DEBUG,"\n\tMT_Client: client\n\n"));
+      ACE_DEBUG ((LM_DEBUG, "\n\tMT_Client: client\n\n"));
 
       int i;
       int threads = 1;
 
       for (i = 0; i < argc; i++)
-        if (ACE_OS::strcmp (argv[i], ACE_TEXT("-n")) == 0)
-          threads = ACE_OS::atoi(argv[i + 1]);
+        if (ACE_OS::strcmp (argv[i], ACE_TEXT ("-n")) == 0)
+        {
+          threads = ACE_OS::atoi (argv[i + 1]);
+        }
 
       // create a separate server thread
       ACE_Thread_Manager server_thr_mgr;
@@ -326,7 +341,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb_manager.fini ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("main");
     }

@@ -1,7 +1,3 @@
-// -*- C++ -*-
-
-//
-
 #ifndef LOG_WALKER_PEER_PROCESS_H
 #define LOG_WALKER_PEER_PROCESS_H
 
@@ -17,7 +13,6 @@ class HostProcess;
 class Invocation;
 class Session;
 class Thread;
-
 
 enum EndpointRole {
   ER_UNKNOWN,
@@ -58,11 +53,10 @@ public:
   ACE_CString close_time_;
 };
 
-
-typedef ACE_RB_Tree<u_long, PeerObject*, ACE_Less_Than<u_long>, ACE_Null_Mutex> PeerObjectTable;
-typedef ACE_RB_Tree<long, PeerObject*, ACE_Less_Than<long>, ACE_Null_Mutex> ObjectByIndex;
-typedef ACE_DLList<Invocation> InvocationList;
-typedef ACE_DLList<Transport> TransportList;
+using PeerObjectTable = ACE_RB_Tree<u_long, PeerObject *, ACE_Less_Than<u_long>, ACE_Null_Mutex>;
+using ObjectByIndex = ACE_RB_Tree<long, PeerObject *, ACE_Less_Than<long>, ACE_Null_Mutex>;
+using InvocationList = ACE_DLList<Invocation>;
+using TransportList = ACE_DLList<Transport>;
 
 class PeerProcess
 {
@@ -119,6 +113,5 @@ private:
   ObjectByIndex object_by_index_;
   ACE_CString first_time_;
 };
-
 
 #endif // LOG_WALKER_PEER_PROCESS_H

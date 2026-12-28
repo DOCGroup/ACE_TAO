@@ -65,23 +65,25 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 #ifndef _AST_CONSTANT_AST_CONSTANT_HH
 #define _AST_CONSTANT_AST_CONSTANT_HH
 
+#include <memory>
+
 #include "ast_expression.h"
 #include "ast_decl.h"
 #include "global_extern.h"
 
-// Representation of constant declaration:
-//
-// NOTE: Part of the job of the constructor is to convert
-// the AST_Constant_val it received to the type denoted by
-// the ConstantType it received.
-//
-// NOTE: There are two constructors here, one that gets a NodeType
-// parameter. This constructor is used from AST_EnumVal, which is
-// just a glorified AST_Constant
-
+/**
+ * @brief Represents a constant declaration.
+ *
+ * @note The constructor converts the supplied constant value to the
+ * requested constant type.
+ *
+ * @note The constructor accepting a node type is used by AST_EnumVal,
+ * which is a specialized AST_Constant.
+ */
 class TAO_IDL_FE_Export AST_Constant : public virtual AST_Decl
 {
 public:
+  AST_Constant () = delete;
   AST_Constant (AST_Expression::ExprType et,
                 AST_Decl::NodeType nt,
                 AST_Expression *ev,
@@ -90,42 +92,43 @@ public:
   AST_Constant (AST_Expression::ExprType et,
                 AST_Expression *ev,
                 UTL_ScopedName *n);
+  AST_Constant (AST_Constant const &) = delete;
+  AST_Constant (AST_Constant &&) = delete;
+  AST_Constant &operator= (AST_Constant const &) = delete;
+  AST_Constant &operator= (AST_Constant &&) = delete;
 
-  virtual ~AST_Constant ();
+  ~AST_Constant () override;
 
   // Data Accessors.
-  AST_Expression *constant_value ();
-  AST_Expression::ExprType et ();
+  AST_Expression *constant_value () const;
+  AST_Expression::ExprType et () const;
 
   // Accessors for the private member.
-  bool ifr_added ();
+  bool ifr_added () const;
   void ifr_added (bool val);
 
+  /// Generate the scoped name if the constant's type is an enum.
   UTL_ScopedName *enum_full_name ();
-  // If our type is enum, we have to generate the scoped name.
 
-  // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &o);
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
-  // Cleanup.
-  virtual void destroy ();
+  void destroy () override;
 
   static AST_Decl::NodeType const NT;
 
-  virtual bool annotatable () const { return true; }
+  bool annotatable () const override { return true; }
 
 protected:
-  AST_Expression *pd_constant_value;
-  // The value.
+  /// The value.
+  std::unique_ptr<AST_Expression> pd_constant_value;
 
+  /// The expression type.
   AST_Expression::ExprType pd_et;
-  // Its expression type.
 
-  bool ifr_added_;
-  // Has this node been added to the IFR?
+  /// Whether this node has been added to the IFR.
+  bool ifr_added_ {};
 };
 
 #endif           // _AST_CONSTANT_AST_CONSTANT_HH

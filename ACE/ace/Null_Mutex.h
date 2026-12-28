@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//==========================================================================
 /**
- *  @file    Null_Mutex.h
- *
+ *  @file Null_Mutex.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_NULL_MUTEX_H
 #define ACE_NULL_MUTEX_H
@@ -34,7 +29,7 @@ class ACE_Time_Value;
 class ACE_Export ACE_Null_Mutex
 {
 public:
-  ACE_Null_Mutex (const ACE_TCHAR * = 0)
+  ACE_Null_Mutex (ACE_TCHAR const * = nullptr)
     : lock_ (0) {}
   ~ACE_Null_Mutex () = default;
   /// Return 0.
@@ -76,7 +71,7 @@ public:
   /// Declare the dynamic allocation hooks.
   //ACE_ALLOC_HOOK_DECLARE;
 
-  int lock_; // A dummy lock.
+  int lock_ {}; // A dummy lock.
 
   ACE_ALLOC_HOOK_DECLARE;
 };
@@ -97,6 +92,11 @@ template<>
 class ACE_Export ACE_Guard<ACE_Null_Mutex>
 {
 public:
+  ACE_Guard () = delete;
+  ACE_Guard (ACE_Guard<ACE_Null_Mutex> const &) = delete;
+  void operator= (ACE_Guard<ACE_Null_Mutex> const &) = delete;
+  ACE_Guard (ACE_Guard<ACE_Null_Mutex> &&) = delete;
+  void operator= (ACE_Guard<ACE_Null_Mutex> &&) = delete;
   ACE_Guard (ACE_Null_Mutex &) {}
   ACE_Guard (ACE_Null_Mutex &, int) {}
   ACE_Guard (ACE_Null_Mutex &, int, int) {}
@@ -108,15 +108,9 @@ public:
   int tryacquire () { return 0; }
   int release () { return 0; }
   void disown () {}
-  int locked () { return 1; }
+  int locked () const { return 1; }
   int remove () { return 0; }
   void dump () const {}
-
-private:
-  ACE_Guard (const ACE_Guard<ACE_Null_Mutex> &) = delete;
-  void operator= (const ACE_Guard<ACE_Null_Mutex> &) = delete;
-  ACE_Guard (ACE_Guard<ACE_Null_Mutex> &&) = delete;
-  void operator= (ACE_Guard<ACE_Null_Mutex> &&) = delete;
 };
 
 template <class ACE_LOCK>
@@ -131,6 +125,7 @@ class ACE_Export ACE_Write_Guard<ACE_Null_Mutex>
   : public ACE_Guard<ACE_Null_Mutex>
 {
 public:
+  ACE_Write_Guard () = delete;
   ACE_Write_Guard (ACE_Null_Mutex &m)
     : ACE_Guard<ACE_Null_Mutex> (m) {}
   ACE_Write_Guard (ACE_Null_Mutex &m, int blocked)
@@ -155,6 +150,7 @@ class ACE_Export ACE_Read_Guard<ACE_Null_Mutex>
   : public ACE_Guard<ACE_Null_Mutex>
 {
 public:
+  ACE_Read_Guard () = delete;
   ACE_Read_Guard (ACE_Null_Mutex &m)
     : ACE_Guard<ACE_Null_Mutex> (m) {}
   ACE_Read_Guard (ACE_Null_Mutex &m, int blocked)
@@ -179,10 +175,10 @@ template<>
 class ACE_Export ACE_Malloc_Lock_Adapter_T<ACE_Null_Mutex>
 {
 public:
-  ACE_Null_Mutex * operator () (const ACE_TCHAR *name)
+  ACE_Null_Mutex * operator () (ACE_TCHAR const *name)
   {
     ACE_Null_Mutex *p;
-    ACE_NEW_RETURN (p, ACE_Null_Mutex (name), 0);
+    ACE_NEW_RETURN (p, ACE_Null_Mutex (name), nullptr);
     return p;
   }
 };

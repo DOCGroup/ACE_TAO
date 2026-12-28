@@ -1,16 +1,12 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    OctetSeq.cpp
+ *  @file OctetSeq.cpp
  *
- * TAO optimizes octet sequences, this test verifies that the
+ * @brief TAO optimizes octet sequences, this test verifies that the
  * optimizations do not break any code and that they effectively
  * improve performance.
  *
  *  @author Carlos O'Ryan
  */
-//=============================================================================
 
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
@@ -19,10 +15,11 @@
 #include "tao/CDR.h"
 #include "testC.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 static int
 test_write_octet (TAO_OutputCDR &cdr,
-                  char* /* buf */,
+                  char * /* buf */,
                   size_t bufsize)
 {
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
@@ -36,63 +33,67 @@ test_write_octet (TAO_OutputCDR &cdr,
 
 
   if ((cdr << os) == 0)
+  {
     return -1;
+  }
   return 0;
 }
 
 static int
 test_read_octet (TAO_InputCDR &cdr,
-                 char* /* buf */,
+                 char * /* buf */,
                  size_t /* bufsize */)
 {
   Test::OctetSeq os;
 
   if ((cdr >> os) == 0)
+  {
     return -1;
+  }
   return 0;
 }
 
 static int
 test_write_char (TAO_OutputCDR &cdr,
-                 char* buf,
+                 char *buf,
                  size_t bufsize)
 {
   Test::CharSeq cs (bufsize, bufsize, buf);
 
   if ((cdr << cs) == 0)
+  {
     return -1;
+  }
   return 0;
 }
 
 static int
 test_read_char (TAO_InputCDR &cdr,
-                char* /* buf */,
+                char * /* buf */,
                 size_t /* bufsize */)
 {
   Test::CharSeq cs;
 
   if ((cdr >> cs) == 0)
+  {
     return -1;
+  }
   return 0;
 }
 
-typedef
-int (*Writer)(TAO_OutputCDR& cdr,
-              char* buf, size_t bufsize);
-typedef
-int (*Reader)(TAO_InputCDR& cdr,
-              char* buf, size_t bufsize);
+using Writer = int (*) (TAO_OutputCDR &cdr, char *buf, size_t bufsize);
+using Reader = int (*) (TAO_InputCDR &cdr, char *buf, size_t bufsize);
 
 int
-run (char* buf, size_t bufsize,
+run (char *buf, size_t bufsize,
      size_t n, size_t lo, size_t s,
      int quiet,
-     const ACE_TCHAR* name,
+     ACE_TCHAR const *name,
      Writer writer, Reader reader)
 {
-  size_t count = 0;
-  double sum_read = 0;
-  double sum_write = 0;
+  size_t count {};
+  double sum_read {};
+  double sum_write {};
 
   for (size_t x = lo; x <= bufsize; x += s)
     {
@@ -105,17 +106,21 @@ run (char* buf, size_t bufsize,
           TAO_OutputCDR output;
 
           if (writer (output, buf, x) != 0)
+          {
             return -1;
+          }
           writing.stop_incr ();
 
           TAO_InputCDR input (output);
           reading.start_incr ();
           if (reader (input, buf, x) != 0)
+          {
             return -1;
+          }
           reading.stop_incr ();
         }
 
-      double m = n;
+      double const m = n;
 
       ACE_Time_Value wtv;
       writing.elapsed_time_incr (wtv);
@@ -129,10 +134,10 @@ run (char* buf, size_t bufsize,
       rusecs *= static_cast<ACE_UINT32> (ACE_ONE_SECOND_IN_USECS);
       rusecs += rtv.usec ();
 
-      double write_average = ACE_HRTIME_CONVERSION(wusecs) / m;
-      double read_average = ACE_HRTIME_CONVERSION(rusecs) / m;
+      double const write_average = ACE_HRTIME_CONVERSION(wusecs) / m;
+      double const read_average = ACE_HRTIME_CONVERSION(rusecs) / m;
 
-      count++;
+      ++count;
       sum_read += read_average;
       sum_write += write_average;
       if (quiet == 0)
@@ -152,19 +157,23 @@ run (char* buf, size_t bufsize,
   return 0;
 }
 
+struct Options
+{
+  int iterations {64};
+  int low {128};
+  int high {65536};
+  int step {32};
+  int quiet {};
+};
+
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      int n = 64;
-      int lo = 128;
-      int hi = 65536;
-      int s = 32;
-
-      int quiet = 0;
+      Options options {};
 
       ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("qn:l:h:s:"));
       int opt;
@@ -174,19 +183,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           switch (opt)
             {
             case 'n':
-              n = ACE_OS::atoi (get_opt.opt_arg ());
+              options.iterations = ACE_OS::atoi (get_opt.opt_arg ());
               break;
             case 'l':
-              lo = ACE_OS::atoi (get_opt.opt_arg ());
+              options.low = ACE_OS::atoi (get_opt.opt_arg ());
               break;
             case 'h':
-              hi = ACE_OS::atoi (get_opt.opt_arg ());
+              options.high = ACE_OS::atoi (get_opt.opt_arg ());
               break;
             case 's':
-              s = ACE_OS::atoi (get_opt.opt_arg ());
+              options.step = ACE_OS::atoi (get_opt.opt_arg ());
               break;
             case 'q':
-              quiet = 1;
+              options.quiet = 1;
               break;
 
             case '?':
@@ -213,28 +222,32 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   "  hi : %d\n"
                   "  s  : %d\n"
                   "  n  : %d\n",
-                  lo, hi, s, n));
+                  options.low, options.high, options.step, options.iterations));
 
       // Create a "big" buffer and fill it up.
-      char* buf = new char[hi];
-      CORBA::Long l = 0xdeadbeef;
-      for (int i = 0; i < hi / (int) sizeof (l); ++i)
+      char* buf = new char[options.high];
+      CORBA::Long const l = 0xdeadbeef;
+      for (int i = 0; i < options.high / static_cast<int> (sizeof (l)); ++i)
         {
-          ACE_OS::memcpy (buf + sizeof (l) * i, &l, sizeof (l));
+          std::memcpy (buf + sizeof (l) * i, &l, sizeof (l));
         }
 
-      if (run (buf, hi,
-               n, lo, s, quiet,
+      if (run (buf, options.high,
+               options.iterations, options.low, options.step, options.quiet,
                ACE_TEXT ("OCTET"), test_write_octet, test_read_octet) != 0)
+      {
         return 1;
+      }
 
-      if (run (buf, hi,
-               n, lo, s, quiet,
+      if (run (buf, options.high,
+               options.iterations, options.low, options.step, options.quiet,
                ACE_TEXT ("CHAR"), test_write_char, test_read_char) != 0)
+      {
         return 1;
+      }
       delete[] buf;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("OctetSeq");
     }

@@ -1,12 +1,8 @@
-//=============================================================================
 /**
-*  @file   Forwarder.cpp
-*
+*  @file Forwarder.cpp
 *  @brief  Definition of ImR_DSI_Forwarder
-*
 *  @author Phil Mesnier <mesnier_p@ociweb.com>
 */
-//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
 #include "Forwarder.h"
@@ -28,13 +24,11 @@
 
 ImR_DSI_Forwarder::ImR_DSI_Forwarder (ImR_Locator_i& imr_impl)
   : locator_ (imr_impl)
-  , orb_ (0)
+  , orb_ (nullptr)
 {
 }
 
-ImR_DSI_Forwarder::~ImR_DSI_Forwarder ()
-{
-}
+ImR_DSI_Forwarder::~ImR_DSI_Forwarder () = default;
 
 void
 ImR_DSI_Forwarder::init (CORBA::ORB_ptr orb)
@@ -49,7 +43,7 @@ ImR_DSI_Forwarder::init (CORBA::ORB_ptr orb)
       this->poa_current_var_ =
         PortableServer::Current::_narrow (tmp.in ());
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
   ACE_ASSERT (!CORBA::is_nil (this->poa_current_var_.in ()));
@@ -73,7 +67,7 @@ ImR_DSI_Forwarder::_dispatch (TAO_ServerRequest &request,
     }
 
   // Create DSI request object.
-  CORBA::ServerRequest *dsi_request = 0;
+  CORBA::ServerRequest *dsi_request {};
   ACE_NEW (dsi_request,
            CORBA::ServerRequest (request));
   try
@@ -82,11 +76,11 @@ ImR_DSI_Forwarder::_dispatch (TAO_ServerRequest &request,
       ACE_NEW (rhp, TAO_AMH_DSI_Response_Handler(request));
       TAO_AMH_DSI_Response_Handler_var rh(rhp);
 
-      rh->init (request, 0);
+      rh->init (request, nullptr);
       // Delegate to user.
       this->invoke (dsi_request, rh.in());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       // Only if the client is waiting.
       if (request.response_expected () && !request.sync_with_server ())
@@ -133,11 +127,11 @@ ImR_DSI_Forwarder::invoke (CORBA::ServerRequest_ptr request,
   TAO::Portable_Server::POA_Current* tao_current =
     dynamic_cast <TAO::Portable_Server::POA_Current*> (this->poa_current_var_.in ());
 
-  ACE_ASSERT(tao_current != 0);
+  ACE_ASSERT(tao_current != nullptr);
   TAO::Portable_Server::POA_Current_Impl* impl = tao_current->implementation ();
   TAO::ObjectKey::encode_sequence_to_string (key_str.out (), impl->object_key ());
 
-  ImR_DSI_ResponseHandler * rh = 0;
+  ImR_DSI_ResponseHandler *rh {};
   ACE_NEW (rh, ImR_DSI_ResponseHandler(key_str.in(),
                                     this->locator_.debug() > 0 ?
                                     server_name.in() : "",
@@ -158,10 +152,8 @@ ImR_DSI_Forwarder::invoke_primary_interface(CORBA::ServerRequest_ptr )
 }
 
 
-//--------------------------------------------------------------------
-
-ImR_DSI_ResponseHandler::ImR_DSI_ResponseHandler (const char *key,
-                                            const char *server_name,
+ImR_DSI_ResponseHandler::ImR_DSI_ResponseHandler (char const *key,
+                                            char const *server_name,
                                             CORBA::ORB_ptr orb,
                                             TAO_AMH_DSI_Response_Handler_ptr resp)
   :key_str_ (key),
@@ -171,12 +163,10 @@ ImR_DSI_ResponseHandler::ImR_DSI_ResponseHandler (const char *key,
 {
 }
 
-ImR_DSI_ResponseHandler::~ImR_DSI_ResponseHandler ()
-{
-}
+ImR_DSI_ResponseHandler::~ImR_DSI_ResponseHandler () = default;
 
 void
-ImR_DSI_ResponseHandler::send_ior (const char *pior)
+ImR_DSI_ResponseHandler::send_ior (char const *pior)
 {
   ACE_CString ior = pior;
 

@@ -13,10 +13,10 @@
 static unsigned short port_number = ACE_DEFAULT_SERVICE_PORT;
 
 // Name of remote host.
-static const ACE_TCHAR *host_name = ACE_DEFAULT_SERVER_HOST;
+static ACE_TCHAR const *host_name = ACE_DEFAULT_SERVER_HOST;
 
 // Trigger a remote reconfiguration.
-static int remote_reconfigure = 0;
+static int remote_reconfigure {};
 
 static void
 print_usage_and_die ()
@@ -57,18 +57,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   parse_args (argc, argv);
   // Default is to ask the server for ``help.''
   static char buf[BUFSIZ] = "help\n";
-  int n;
+  int n {};
   ACE_SOCK_Stream   sc;
   ACE_SOCK_Connector con;
 
   if (con.connect (sc,
                    ACE_INET_Addr (port_number,
                                   host_name)) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n%a",
-                       "connect",
-                       1),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n%a",
+                         "connect",
+                         1),
+                        -1);
+    }
 
   if (remote_reconfigure)
     // Remotely instruct the server to reconfigure itself.
@@ -78,10 +80,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (sc.send_n (buf,
                  ACE_OS::strlen (buf) + 1) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n%a",
-                       "send",
-                       1), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n%a",
+                         "send",
+                         1), -1);
+    }
 
   // Next, read the response.
 
@@ -90,18 +94,22 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (ACE_OS::write (ACE_STDOUT,
                        buf,
                        n) != n)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p\n%a",
-                         "write",
-                         1),
-                        -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           "%p\n%a",
+                           "write",
+                           1),
+                          -1);
+      }
 
   if (sc.close () == -1)
+    {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n%a",
                          "close",
                          1),
                         -1);
+    }
 
   return 0;
 }

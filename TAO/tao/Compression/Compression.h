@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file Compression.h
- *
- *  Dynamic loader object for Compression
- *
+ *  @brief Dynamic loader object for Compression
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
 
 #ifndef TAO_COMPRESSION_GIOP_H
 #define TAO_COMPRESSION_GIOP_H
@@ -35,9 +29,15 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Compression_Export TAO_Compression_Loader : public TAO_Object_Loader
 {
 public:
+  TAO_Compression_Loader (TAO_Compression_Loader const &) = delete;
+  TAO_Compression_Loader &operator= (TAO_Compression_Loader const &) = delete;
+  TAO_Compression_Loader (TAO_Compression_Loader &&) = delete;
+  TAO_Compression_Loader &operator= (TAO_Compression_Loader &&) = delete;
+  TAO_Compression_Loader () = default;
+
   /// Creates a Compression Manager and returns it.
-  virtual CORBA::Object_ptr create_object (CORBA::ORB_ptr orb, int argc,
-                                           ACE_TCHAR *argv []);
+  CORBA::Object_ptr create_object (CORBA::ORB_ptr orb, int argc,
+                                   ACE_TCHAR *argv []) override;
 
   /// Used to force the initialization of the ORB code.
   static int Initializer ();

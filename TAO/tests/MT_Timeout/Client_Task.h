@@ -1,4 +1,3 @@
-
 #ifndef MT_TIMEOUT_CLIENT_TASK_H
 #define MT_TIMEOUT_CLIENT_TASK_H
 #include /**/ "ace/pre.h"
@@ -14,7 +13,6 @@
 class Client_Task : public ACE_Task_Base
 {
 public:
-  /// Constructor
   /**
    * Each Client_Task runs the test for a certain number of
    * iterations, using pre-configured timeouts and sleep times.
@@ -36,6 +34,10 @@ public:
                int iterations,
                CORBA::ULong sleep_time,
                CORBA::ULong timeout);
+  Client_Task (Client_Task const&) = delete;
+  Client_Task (Client_Task&&) = delete;
+  Client_Task& operator= (Client_Task const&) = delete;
+  Client_Task& operator= (Client_Task&&) = delete;
 
   /// Return the total number of successful calls
   int successful_calls () const;
@@ -48,7 +50,7 @@ public:
   int too_big_difference_calls () const;
 
   /// Thread entry point
-  int svc ();
+  int svc () override;
 
 private:
   /// Run one iteration of the test

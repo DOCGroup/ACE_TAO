@@ -1,6 +1,5 @@
 /**
  * @file Auto_Disconnect.cpp
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 #ifndef TAO_PERF_RTEC_AUTO_DISCONNECT_CPP

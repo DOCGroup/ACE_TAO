@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    Task_Ex_Test.cpp
+ *  @file Task_Ex_Test.cpp
  *
- *  This test program illustrates the ACE_Task_Ex class which has the ACE_Message_Queue_Ex
+ *  @brief This test program illustrates the ACE_Task_Ex class which has the ACE_Message_Queue_Ex
  *  that has the capability to hold user-defined messages instead of ACE_Message_Block
  *
  *  @author Kobi Cohen-Arazi <kobi-co@barak-online.net>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "Task_Ex_Test.h"
@@ -58,7 +56,7 @@ int Consumer::open (void*)
 
 int Consumer::svc ()
 {
-  User_Defined_Msg* pMsg=nullptr;
+  User_Defined_Msg* pMsg{};
   while(this->getq (pMsg)!=-1)
   {
     ACE_TEST_ASSERT (pMsg!=nullptr);
@@ -67,7 +65,9 @@ int Consumer::svc ()
                ACE_TEXT("Consumer::svc got msg id=%d\n"),
                pMsg->msg_id ()));
     if(pMsg->msg_id ()==NUMBER_OF_MSGS-1)
+    {
       break;
+    }
   }
 
   ACE_DEBUG((LM_INFO,
@@ -75,7 +75,6 @@ int Consumer::svc ()
 
   return 0;
 }
-
 
 /// producer function produces user defined messages.
 ACE_THR_FUNC_RETURN producer (void *arg)
@@ -90,7 +89,7 @@ ACE_THR_FUNC_RETURN producer (void *arg)
   }
   for (int i=0;i!=NUMBER_OF_MSGS;++i)
   {
-    User_Defined_Msg* pMsg=nullptr;
+    User_Defined_Msg* pMsg{};
     ACE_NEW_NORETURN(pMsg, User_Defined_Msg(i));
     if (pMsg==nullptr)
     {
@@ -121,13 +120,14 @@ run_main (int, ACE_TCHAR *[])
 
   Consumer c;
   if(c.open (nullptr)==-1)
-    ACE_ERROR_RETURN((LM_ERROR,
-                      ACE_TEXT ("main Error opening consumer\n")),-1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("main Error opening consumer\n")), -1);
+    }
 
-
-  int result=ACE_Thread_Manager::instance()->spawn_n (PRODUCER_THREADS_NO,
-                                                      ACE_THR_FUNC(producer),
-                                                      static_cast<void*> (&c));
+  int const result=ACE_Thread_Manager::instance()->spawn_n (PRODUCER_THREADS_NO,
+                                                            ACE_THR_FUNC(producer),
+                                                            static_cast<void*> (&c));
   if (result==-1)
   {
     ACE_ERROR_RETURN((LM_ERROR,
@@ -136,7 +136,7 @@ run_main (int, ACE_TCHAR *[])
   }
 
   // wait all threads
-  int wait_result=ACE_Thread_Manager::instance()->wait();
+  int const wait_result=ACE_Thread_Manager::instance()->wait();
   if (wait_result==-1)
   {
     ACE_ERROR((LM_ERROR,

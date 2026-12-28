@@ -9,9 +9,6 @@
 #include "ace/OS_NS_fcntl.h"
 #include "ace/os_include/os_netdb.h"
 
-
-// Constructor.
-
 Client_i::Client_i ()
   : ior_ (0),
     loop_count_ (10),
@@ -20,9 +17,8 @@ Client_i::Client_i ()
 {
 }
 
-// The following test throws an exception that the operation
-// <secure_universal_time> has not been currently implemented in the
-// given server.
+/// This test expects the server to report that secure universal time is not
+/// implemented.
 
 void
 Client_i::test_for_secure_universal_time ()
@@ -35,16 +31,15 @@ Client_i::test_for_secure_universal_time ()
       CosTime::UTO_var UTO_server =
            this->clerk_->secure_universal_time ();
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const &sysex)
     {
       sysex._tao_print_exception ("System Exception");
       ACE_DEBUG ((LM_DEBUG,
                   "[CLIENT] Process/Thread Id : (%P/%t) test_for_secure_universal_time() successful !!\n"));
-        }
+    }
 }
 
-// The following test retrieves the current universal time as a UTO
-// from the clerk_ and prints out the various attributes of the UTO.
+/// Retrieves the current universal time from the clerk and prints its fields.
 
 void
 Client_i::test_for_universal_time ()
@@ -67,7 +62,7 @@ Client_i::test_for_universal_time ()
                   (UTO_server->utc_time ()).inacchi,
                   (UTO_server->utc_time ()).tdf));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Error:");
       ACE_DEBUG ((LM_DEBUG,
@@ -78,9 +73,9 @@ Client_i::test_for_universal_time ()
 void
 Client_i::test_for_new_universal_time ()
 {
-  TimeBase::TimeT time = 999999999;
-  TimeBase::InaccuracyT inaccuracy = 9999;
-  TimeBase::TdfT tdf = 99;
+  TimeBase::TimeT const time = 999999999;
+  TimeBase::InaccuracyT const inaccuracy = 9999;
+  TimeBase::TdfT const tdf = 99;
 
   ACE_DEBUG ((LM_DEBUG,
               "[CLIENT] Process/Thread Id : (%P/%t) Testing new_universal_time()\n"));
@@ -99,7 +94,7 @@ Client_i::test_for_new_universal_time ()
       ACE_ASSERT ((UTO_server->utc_time ()).inacclo == 9999);
       ACE_ASSERT ((UTO_server->utc_time ()).tdf == 99);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "[CLIENT] Process/Thread Id : (%P/%t) Test new_universal_time () fails.\n"));
@@ -136,7 +131,7 @@ Client_i::test_for_uto_from_utc ()
       ACE_ASSERT ((UTO_server->utc_time ()).inacchi == 50);
       ACE_ASSERT ((UTO_server->utc_time ()).tdf == 99);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "[CLIENT] Process/Thread Id : (%P/%t) Test uto_from_utc () fails.\n"));
@@ -147,8 +142,8 @@ Client_i::test_for_uto_from_utc ()
 void
 Client_i::test_for_new_interval ()
 {
-  TimeBase::TimeT lower = 666666666;
-  TimeBase::TimeT upper = 999999999;
+  TimeBase::TimeT const lower = 666666666;
+  TimeBase::TimeT const upper = 999999999;
 
   ACE_DEBUG ((LM_DEBUG,
               "[CLIENT] Process/Thread Id : (%P/%t) Testing new_interval ()\n"));
@@ -161,7 +156,7 @@ Client_i::test_for_new_interval ()
       ACE_ASSERT ((TIO_server->time_interval ()).lower_bound == 666666666);
       ACE_ASSERT ((TIO_server->time_interval ()).upper_bound == 999999999);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "[CLIENT] Process/Thread Id : (%P/%t) Test new_interval () fails.\n"));
@@ -171,19 +166,21 @@ Client_i::test_for_new_interval ()
   return;
 }
 
-// Reads the Time Service Server ior from a file
+/// Reads the Time Service server IOR from a file.
 
 int
 Client_i::read_ior (ACE_TCHAR *filename)
 {
   // Open the file for reading.
-  ACE_HANDLE f_handle = ACE_OS::open (filename, 0);
+  ACE_HANDLE const f_handle = ACE_OS::open (filename, 0);
 
   if (f_handle == ACE_INVALID_HANDLE)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "[CLIENT] Process/Thread Id : (%P/%t) Unable to open %s for writing: %p\n",
-                       filename),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "[CLIENT] Process/Thread Id : (%P/%t) Unable to open %s for writing: %p\n",
+                         filename),
+                        -1);
+    }
 
   ACE_Read_Buffer ior_buffer (f_handle);
   char *data = ior_buffer.read ();
@@ -201,7 +198,7 @@ Client_i::read_ior (ACE_TCHAR *filename)
   return 0;
 }
 
-// Parses the command line arguments and returns an error status.
+/// Parses the command-line arguments.
 
 int
 Client_i::parse_args ()
@@ -216,10 +213,10 @@ Client_i::parse_args ()
      switch (c)
        {
        case 'd':  // debug flag
-         TAO_debug_level++;
+         ++TAO_debug_level;
          break;
        case 'n':  // loop count
-         this->loop_count_ = (u_int) ACE_OS::atoi (get_opts.opt_arg ());
+         this->loop_count_ = static_cast<u_int> (ACE_OS::atoi (get_opts.opt_arg ()));
          break;
        case 'k':  // ior provide on command line
          this->ior_ = ACE_OS::strdup (ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ()));
@@ -249,11 +246,11 @@ Client_i::parse_args ()
                            -1);
        }
 
-   // Indicates successful parsing of command line.
+  // Indicates successful parsing of command line.
   return 0;
 }
 
-// Execute client example code.
+/// Executes the client tests.
 
 int
 Client_i::run ()
@@ -267,12 +264,10 @@ Client_i::run ()
   // Asserts the validity of the UTO created from a given UTC.
   test_for_uto_from_utc ();
 
-  // Asserts the validity of the TIO created using the given
-  // bounds.
+  // Asserts the validity of the TIO created using the given bounds.
   test_for_new_interval ();
 
-  // Throws an exception because the method has not been
-  // implemented currently.
+  // Throws an exception because the method has not been implemented.
   test_for_secure_universal_time ();
 
   return 0;
@@ -290,10 +285,12 @@ Client_i::obtain_initial_references ()
     {
       // Initialize the naming services.
       if (my_name_client_.init (orb_.in ()) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "[CLIENT] Process/Thread Id : (%P/%t) Unable to initialize "
-                           "the TAO_Naming_Client.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "[CLIENT] Process/Thread Id : (%P/%t) Unable to initialize "
+                             "the TAO_Naming_Client.\n"),
+                            -1);
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   "DONE\n"));
@@ -314,18 +311,19 @@ Client_i::obtain_initial_references ()
                   "%C|\n",
                   name));
 
-      CORBA::Object_var temp_object =
-        my_name_client_->resolve (clerk_name);
+      CORBA::Object_var const temp_object = my_name_client_->resolve (clerk_name);
 
       clerk_ = CosTime::TimeService::_narrow (temp_object.in ());
 
       if (CORBA::is_nil (clerk_.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "[CLIENT] Process/Thread Id : (%P/%t) Unable to Resolve "
-                           "Clerk Reference\n"),
-                           -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "[CLIENT] Process/Thread Id : (%P/%t) Unable to Resolve "
+                             "Clerk Reference\n"),
+                             -1);
+        }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Client :: obtain_initial_references\n");
@@ -335,8 +333,8 @@ Client_i::obtain_initial_references ()
   return 0;
 }
 
-// This method uses the IOR if specified on the command line or in a
-// file, else it uses the Naming Service
+/// Uses the command-line or file IOR when supplied; otherwise resolves the
+/// Time Service through the Naming Service.
 
 int
 Client_i::init (int argc, ACE_TCHAR **argv)
@@ -351,21 +349,24 @@ Client_i::init (int argc, ACE_TCHAR **argv)
 
       // Parse command line and verify parameters.
       if (this->parse_args () == -1)
+      {
         return -1;
+      }
 
       if (this->ior_)
         {
           // An ior is specified for the client through a commandline
           // option or a file.
 
-          CORBA::Object_var server_object =
-          this->orb_->string_to_object (this->ior_);
+          CORBA::Object_var const server_object = this->orb_->string_to_object (this->ior_);
 
           if (CORBA::is_nil (server_object.in ()))
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "invalid ior <%C>\n",
-                               this->ior_),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "invalid ior <%C>\n",
+                                 this->ior_),
+                                -1);
+            }
           this->clerk_ =
             CosTime::TimeService::_narrow (server_object.in ());
 
@@ -378,10 +379,12 @@ Client_i::init (int argc, ACE_TCHAR **argv)
                      "[CLIENT] Process/Thread Id : (%P/%t) Using the Naming Service\n"));
 
           if (this->obtain_initial_references () == -1)
+          {
             return -1;
+          }
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client_i::init\n");
       return -1;

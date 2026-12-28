@@ -8,7 +8,7 @@ static int
 parse_args (int argc, ACE_TCHAR **argv)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:x:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -38,36 +38,34 @@ parse_args (int argc, ACE_TCHAR **argv)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       int const result = parse_args (argc, argv);
 
       if (result != 0)
+      {
         return result;
+      }
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (ior);
 
-      test_factory_var test_factory =
-        test_factory::_narrow (object.in ());
+      test_factory_var const test_factory = test_factory::_narrow (object.in ());
 
-      test_var test =
-        test_factory->create_test ();
+      test_var const test = test_factory->create_test ();
 
       test->normal_method ();
 
-      int unknown_exception_raised = 0;
+      int unknown_exception_raised {};
 
       try
         {
           test->unknown_exception_in_method ();
         }
-      catch (const CORBA::UNKNOWN&)
+      catch (CORBA::UNKNOWN const &)
         {
           unknown_exception_raised = 1;
 
@@ -88,7 +86,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       test->unknown_exception_during_deactivation ();
 
       if (shutdown_server)
+      {
         test_factory->shutdown ();
+      }
 
       orb->destroy ();
     }

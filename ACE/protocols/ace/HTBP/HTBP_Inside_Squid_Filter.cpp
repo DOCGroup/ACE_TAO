@@ -1,5 +1,7 @@
 // ACE_HTBP_Filter.cpp
 #include "ace/Log_Msg.h"
+#include <cstdlib>
+#include <cstring>
 #include "ace/OS_NS_stdio.h"
 #include "HTBP_Session.h"
 #include "HTBP_Inside_Squid_Filter.h"
@@ -21,7 +23,7 @@ ACE::HTBP::Inside_Squid_Filter::send_data_trailer (ACE::HTBP::Channel *ch)
 
 int
 ACE::HTBP::Inside_Squid_Filter::make_request_header (ACE::HTBP::Channel *ch,
-                                                     const char *cmd,
+                                                     char const* cmd,
                                                      char *buffer,
                                                      size_t buffer_size)
 {
@@ -34,10 +36,10 @@ ACE::HTBP::Inside_Squid_Filter::make_request_header (ACE::HTBP::Channel *ch,
 
   ACE::HTBP::Session *session = ch->session();
 
-  const char * format = "%shttp://%s:%d/%s/%d/request%d.html HTTP/1.1\n";
+  char const* format = "%shttp://%s:%d/%s/%d/request%d.html HTTP/1.1\n";
   char remote_host[ACE_MAX_FULLY_QUALIFIED_NAME_LEN + 1];
-  unsigned remote_port = session->peer_addr().get_port_number();
-  const char *local_htid = session->local_addr().get_htid();
+  unsigned const remote_port = session->peer_addr().get_port_number();
+  char const* local_htid = session->local_addr().get_htid();
 
   ACE_UINT32 tempId = session->session_id().id_;
   size_t sid_size = 1;
@@ -52,37 +54,40 @@ ACE::HTBP::Inside_Squid_Filter::make_request_header (ACE::HTBP::Channel *ch,
   // be carried independent of the address to work with hosts that may
   // have dynamic IP addresses. For now that isn't a problem.
   if (session->peer_addr().get_host_addr(remote_host,
-                                         sizeof remote_host) == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("HTBP::Inside_Squid_Filter:could not get ")
-                       ACE_TEXT("peer_addr hostname\n")),
-                      -1);
+                                         sizeof remote_host) == nullptr)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT("HTBP::Inside_Squid_Filter:could not get ")
+                         ACE_TEXT("peer_addr hostname\n")),
+                        -1);
+    }
 
-
-  size_t size =
-    ACE_OS::strlen(format)
+  size_t const size =
+    std::strlen (format)
     - 12    // subtract out the size of the format specifiers
-    + ACE_OS::strlen (cmd)
-    + ACE_OS::strlen (remote_host)
+    + std::strlen (cmd)
+    + std::strlen (remote_host)
     + 5     // maximum size for a the remote port number
-    + ACE_OS::strlen (local_htid)
+    + std::strlen (local_htid)
     + sid_size // size of session id
     + rid_size; // size of request id
 
   if (size > buffer_size)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("HTBP::Inside_Squid_Filter: insufficient ")
-                       ACE_TEXT("buffer space for request header, need %d ")
-                       ACE_TEXT("got %d\n"),
-                       size, buffer_size),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT("HTBP::Inside_Squid_Filter: insufficient ")
+                         ACE_TEXT("buffer space for request header, need %d ")
+                         ACE_TEXT("got %d\n"),
+                         size, buffer_size),
+                        -1);
+    }
 
   ACE_OS::sprintf (buffer,format,
                    cmd,remote_host,remote_port,
                    local_htid, session->session_id().id_,
                    ch->request_count());
 
-  return ACE_OS::strlen(buffer);
+  return std::strlen (buffer);
 }
 
 ssize_t
@@ -114,16 +119,18 @@ ACE::HTBP::Inside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
   if (this->http_code() != 200 && this->http_code() != 0)
     {
       if (ACE::debug())
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT("HTBP::Inside_Squid_Filter::recv_data_header, ")
-                    ACE_TEXT("non-OK result code %d recvd\n"),
-                    this->http_code()));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT("HTBP::Inside_Squid_Filter::recv_data_header, ")
+                      ACE_TEXT("non-OK result code %d recvd\n"),
+                      this->http_code()));
+        }
 
       errno = ch->consume_error () ? EINVAL : EWOULDBLOCK;
       return 0;
     }
   char *header_end = this->header_complete(ch);
-  if (header_end == 0)
+  if (header_end == nullptr)
     {
       if (ch->state() != ACE::HTBP::Channel::Closed)
         {
@@ -137,14 +144,14 @@ ACE::HTBP::Inside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
                         0);
     }
   char *start = ch->leftovers().rd_ptr();
-  ACE_CString token = "Content-Length: ";
-  char *tpos = ACE_OS::strstr(start,token.c_str());
-  char *nl = ACE_OS::strchr (start,'\n');
-  if (tpos != 0)
+  ACE_CString const token = "Content-Length: ";
+  char *tpos = std::strstr (start, token.c_str ());
+  char *nl = std::strchr (start, '\n');
+  if (tpos != nullptr)
     {
       tpos += token.length();
       *nl = 0;
-      ch->data_len (ACE_OS::strtol(tpos,0,10));
+      ch->data_len (std::strtol (tpos, nullptr, 10));
       start = nl+1;
     }
 
@@ -200,10 +207,12 @@ int
 ACE::HTBP::Inside_Squid_Filter::recv_ack (ACE::HTBP::Channel *ch)
 {
   char *header_end = this->header_complete(ch);
-  if (header_end == 0)
+  if (header_end == nullptr)
     {
       if (ch->state() != ACE::HTBP::Channel::Closed)
+      {
         errno = EWOULDBLOCK;
+      }
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT("HTBP::Inside_Squid_Filter::")
                          ACE_TEXT("recv_ack, ")
@@ -217,14 +226,14 @@ ACE::HTBP::Inside_Squid_Filter::recv_ack (ACE::HTBP::Channel *ch)
     }
 
   char *start = ch->leftovers().rd_ptr();
-  ACE_CString token = "Content-Length: ";
-  char *tpos = ACE_OS::strstr(start,token.c_str());
-  char *nl = ACE_OS::strchr (start,'\n');
-  if (tpos != 0)
+  ACE_CString const token = "Content-Length: ";
+  char *tpos = std::strstr (start, token.c_str ());
+  char *nl = std::strchr (start, '\n');
+  if (tpos != nullptr)
     {
       tpos += token.length();
       *nl = 0;
-      ch->data_len (ACE_OS::strtol(tpos,0,10));
+      ch->data_len (std::strtol (tpos, nullptr, 10));
       start = nl+1;
     }
 

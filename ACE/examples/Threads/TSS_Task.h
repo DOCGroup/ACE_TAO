@@ -1,14 +1,7 @@
-/* -*- C++ -*- */
-
-
-//=============================================================================
 /**
- *  @file    TSS_Task.h
- *
+ *  @file TSS_Task.h
  *  @author Prashant Jain and Doug Schmidt
  */
-//=============================================================================
-
 
 #include "ace/config-all.h"
 
@@ -24,10 +17,14 @@ class Test_Task
 public:
   Test_Task ();
   ~Test_Task ();
+  Test_Task (Test_Task const &) = delete;
+  Test_Task (Test_Task &&) = delete;
+  Test_Task &operator= (Test_Task const &) = delete;
+  Test_Task &operator= (Test_Task &&) = delete;
 
   int open (void *arg);
 
-  static void *svc (void *arg);
+  static ACE_THR_FUNC_RETURN svc (void *arg);
 
   static ACE_Atomic_Op<ACE_Token, int> wait_count_;
   static ACE_Atomic_Op<ACE_Token, int> max_count_;

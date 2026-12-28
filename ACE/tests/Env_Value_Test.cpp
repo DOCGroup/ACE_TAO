@@ -1,16 +1,8 @@
-// ============================================================================
-//
-// = LIBRARY
-//    tests
-//
-// = DESCRIPTION
-//      This is a simple test to make sure the Env_Value template is
-//      working correctly.
-//
-// = AUTHOR
-//    Chris Cleeland <cleeland@cs.wustl.edu>
-//
-// ============================================================================
+/// @file Env_Value_Test.cpp
+/// @brief This is a simple test to make sure the Env_Value template is
+/// working correctly.
+///
+/// @author Chris Cleeland <cleeland@cs.wustl.edu>
 
 #include "test_config.h"
 #include "ace/OS_NS_stdlib.h"
@@ -62,7 +54,7 @@ run_main (int, ACE_TCHAR* [])
       TEST_THIS (short, ACE_TEXT ("TEST_VALUE_NEGATIVE"), 0, -10);
       TEST_THIS (unsigned short, ACE_TEXT ("TEST_VALUE_NEGATIVE"), 0, (unsigned short) -10);
 
-      const ACE_TCHAR* const defstr = ACE_TEXT ("Sarah Cleeland is Two!");
+      ACE_TCHAR const* const defstr = ACE_TEXT ("Sarah Cleeland is Two!");
 
       ACE_Env_Value<ACE_TString> sval1 (ACE_TEXT ("This_Shouldnt_Be_Set_Hopefully"),
                                         defstr);

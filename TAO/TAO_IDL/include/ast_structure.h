@@ -65,25 +65,27 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 #ifndef _AST_STRUCTURE_AST_STRUCTURE_HH
 #define _AST_STRUCTURE_AST_STRUCTURE_HH
 
-// Representation of structure:
-//
-// NOTE: add (AST_ConcreteType *) is defined here because a structure
-// can contain locally defined types in addition to fields.
-//
-// NOTE: add (AST_EnumValue *) is defined here because enums can
-// be defined manifest locally; the constants defined in these
-// enums are inserted in the enclosing scope. It is unlikely that
-// a BE writer will need to overload this function in AST_Structure.
-
 #include "ast_concrete_type.h"
 #include "utl_scope.h"
-#include "ace/Unbounded_Queue.h"
 
+#include <cstddef>
+#include <vector>
+
+/**
+ * @brief Represents a structure that can contain fields and local types.
+ *
+ * @note Constants of locally defined enums are inserted into this scope.
+ */
 class TAO_IDL_FE_Export AST_Structure
   : public virtual AST_ConcreteType,
     public virtual UTL_Scope
 {
 public:
+  AST_Structure () = delete;
+  AST_Structure (AST_Structure const &) = delete;
+  AST_Structure (AST_Structure &&) = delete;
+  AST_Structure &operator= (AST_Structure const &) = delete;
+  AST_Structure &operator= (AST_Structure &&) = delete;
   AST_Structure (UTL_ScopedName *n,
                  bool local,
                  bool abstract);
@@ -92,8 +94,7 @@ public:
                  UTL_ScopedName *n,
                  bool local,
                  bool abstract);
-
-  virtual ~AST_Structure ();
+  ~AST_Structure () override;
 
   // This serves for both structs and unions.
   static void fwd_redefinition_helper (AST_Structure *&i,
@@ -102,95 +103,90 @@ public:
   // Overridden for unions.
   virtual void redefine (AST_Structure *from);
 
+  /// Return the count of members.
   virtual int member_count ();
-  // Return the count of members.
 
+  /// Return the count of actual fields.
   virtual ACE_CDR::ULong nfields () const;
-  // Return the count of actual fields.
 
-  virtual int field (AST_Field **&result,
+  /// Get an individual field node.
+  virtual int field (AST_Field *&result,
                      ACE_CDR::ULong slot) const;
-  // Get an individual field node.
 
-  virtual bool is_local ();
-  // Overwrite the is_local method.
+  // Override the base class method.
+  bool is_local () override;
 
-  virtual bool in_recursion (ACE_Unbounded_Queue<AST_Type *> &list);
-  // Are we or the node represented by node involved in recursion.
+  /// Check whether this type or a type in the list is involved in recursion.
+  bool in_recursion (std::vector<AST_Type *> &list) override;
 
-  virtual int contains_wstring ();
-  // Do we contain a wstring at some nesting level?
+  /// Whether this scope contains a wstring at some nesting level.
+  int contains_wstring () override;
 
-  // Is this struct or union defined? This predicate returns FALSE when a
-  // forward declaration is not defined yet, and TRUE in
-  // all other cases.
-  virtual bool is_defined ();
+  /// Whether this struct or union is defined. A forward declaration that
+  /// has not yet been defined returns false; other cases return true.
+  bool is_defined () override;
 
-  // Recursively called on valuetype to check for legal use as
-  // a primary key. Overridden for valuetype, struct, sequence,
-  // union, array, typedef, and interface.
-  virtual bool legal_for_primary_key () const;
+  /// Recursively checks whether the type is legal as a primary key.
+  /// Overridden for valuetypes, structs, sequences, unions, arrays,
+  /// typedefs and interfaces.
+  bool legal_for_primary_key () const override;
 
   // Accessors for the member.
   AST_StructureFwd *fwd_decl () const;
   void fwd_decl (AST_StructureFwd *node);
 
-  // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &o);
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Cleanup function.
-  virtual void destroy ();
+  void destroy () override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
   // Accessor for the member.
-  ACE_Unbounded_Queue<AST_Field *> &fields ();
+  std::vector<AST_Field *> &fields ();
 
   static AST_Decl::NodeType const NT;
 
-  virtual bool annotatable () const;
+  bool annotatable () const override;
 
-  virtual AST_Field *fe_add_field (AST_Field *f);
+  AST_Field *fe_add_field (AST_Field *f) override;
 
-  /// Easy Member Access
-  ///{
-  virtual AST_Decl *operator[] (const size_t index);
-  virtual AST_Decl *operator[] (const char* name);
-  ///}
+  /// @name Member access
+  /// @{
+  virtual AST_Decl *operator[] (size_t const index);
+  virtual AST_Decl *operator[] (std::string const& name);
+  /// @}
 
 protected:
-  friend int tao_yyparse ();
+  friend class tao_yy::parser;
   // Scope Management Protocol.
 
-  virtual AST_Union *fe_add_union (AST_Union *u);
+  AST_Union *fe_add_union (AST_Union *u) override;
 
-  virtual AST_Structure *fe_add_structure (AST_Structure *s);
+  AST_Structure *fe_add_structure (AST_Structure *s) override;
 
-  virtual AST_Enum *fe_add_enum (AST_Enum *e);
+  AST_Enum *fe_add_enum (AST_Enum *e) override;
 
-  virtual AST_EnumVal *fe_add_enum_val (AST_EnumVal *v);
+  AST_EnumVal *fe_add_enum_val (AST_EnumVal *v) override;
 
-  virtual int compute_size_type ();
-  // Compute the size type if it is unknown.
+  /// Compute the size type if it is unknown.
+  int compute_size_type () override;
 
-  ACE_Unbounded_Queue<AST_Field *> fields_;
-  // Container for this struct's field nodes. Excludes nodes included
-  // in member_count, i.e., enum values of an enum declared inside
-  // the struct.
+  /// Field nodes, excluding other members such as values of an enum
+  /// declared inside the struct.
+  std::vector<AST_Field *> fields_;
 
 private:
+  /// Count the number of members.
   int compute_member_count ();
-  // Count the number of members.
 
-  int member_count_;
-  // Number of members.
+  /// Number of members.
+  int member_count_ {-1};
 
-  int local_struct_;
-  // We also need to determine whether we contain any local type.
+  /// Whether this structure contains a local type.
+  int local_struct_ {-1};
 
-  AST_StructureFwd *fwd_decl_;
-  // The forward declaration we may have been created from.
+  /// The forward declaration this structure may have been created from.
+  AST_StructureFwd *fwd_decl_ {};
 };
 
 #endif           // _AST_STRUCTURE_AST_STRUCTURE_HH

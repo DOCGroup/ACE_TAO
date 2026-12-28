@@ -1,4 +1,6 @@
 #include "ace/Get_Opt.h"
+#include <memory>
+#include <cstring>
 #include "ace/Monitor_Point_Registry.h"
 
 #include "orbsvcs/Notify/MonitorControl/NotificationServiceMCC.h"
@@ -20,7 +22,7 @@ sorter (const void* a, const void* b)
 
 // It's reasonable to assume that there is only one event channel
 // factory and that we know its name.
-class MonitorTestInterface_i: public virtual POA_MonitorTestInterface
+class MonitorTestInterface_i : public virtual POA_MonitorTestInterface
 {
 public:
   MonitorTestInterface_i (
@@ -28,20 +30,24 @@ public:
     : nsm_ (CosNotification::NotificationServiceMonitorControl::_duplicate (nsm))
   {
   }
+  MonitorTestInterface_i (MonitorTestInterface_i const&) = delete;
+  MonitorTestInterface_i (MonitorTestInterface_i&&) = delete;
+  MonitorTestInterface_i& operator= (MonitorTestInterface_i const&) = delete;
+  MonitorTestInterface_i& operator= (MonitorTestInterface_i&&) = delete;
 
-  virtual void
-  running (MonitorTestInterface::Which proc);
+  void
+  running (MonitorTestInterface::Which proc) override;
 
-  virtual void
-  finished (MonitorTestInterface::Which proc);
+  void
+  finished (MonitorTestInterface::Which proc) override;
 
 private:
   void brain_dump (const char * context);
   void stat_dump (const char * statName);
   void consumer_stats_check ();
 private:
-  ACE_CString base_;
-  CosNotification::NotificationServiceMonitorControl_var nsm_;
+  ACE_CString base_ {};
+  CosNotification::NotificationServiceMonitorControl_var nsm_ {};
 };
 
 void
@@ -60,38 +66,38 @@ MonitorTestInterface_i::running (MonitorTestInterface::Which proc)
         nsm_->get_statistic (NotifyMonitoringExt::EventChannelFactoryNames);
       list = data->data_union.list ();
 
-      if (list.length () != 1)
-        {
-          ACE_ERROR ((LM_ERROR,
-                      "ERROR: There should be only one Event "
-                      "Channel Factory\n"));
-        }
+        if (list.length () != 1)
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "ERROR: There should be only one Event "
+                        "Channel Factory\n"));
+          }
 
-      this->base_ = list[0];
-      this->base_ += "/";
-      str = this->base_ + NotifyMonitoringExt::ActiveEventChannelCount;
-      data = this->nsm_->get_statistic (str.c_str ());
-      num = data->data_union.num ();
+        this->base_ = list[0];
+        this->base_ += "/";
+        str = this->base_ + NotifyMonitoringExt::ActiveEventChannelCount;
+        data = this->nsm_->get_statistic (str.c_str ());
+        num = data->data_union.num ();
 
-      if (!ACE::is_equal (num.dlist[0].value, 0.0))
-        {
-          ACE_ERROR ((LM_ERROR,
-                      "ERROR: There should be no active Event "
-                      "Channels\n"));
-        }
+        if (!ACE::is_equal (num.dlist[0].value, 0.0))
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "ERROR: There should be no active Event "
+                        "Channels\n"));
+          }
 
-      str = this->base_ + NotifyMonitoringExt::InactiveEventChannelCount;
-      data = this->nsm_->get_statistic (str.c_str ());
-      num = data->data_union.num ();
+        str = this->base_ + NotifyMonitoringExt::InactiveEventChannelCount;
+        data = this->nsm_->get_statistic (str.c_str ());
+        num = data->data_union.num ();
 
-      if (!ACE::is_equal (num.dlist[0].value, 0.0))
-        {
-          ACE_ERROR ((LM_ERROR,
-                      "ERROR: There should be no inactive Event "
-                      "Channels\n"));
-        }
+        if (!ACE::is_equal (num.dlist[0].value, 0.0))
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "ERROR: There should be no inactive Event "
+                        "Channels\n"));
+          }
 
-      break;
+        break;
       }
     case MonitorTestInterface::Consumer:
       {
@@ -99,14 +105,14 @@ MonitorTestInterface_i::running (MonitorTestInterface::Which proc)
       data = nsm_->get_statistic (str.c_str ());
       list = data->data_union.list ();
 
-      if (list.length () != 1)
-        {
-          ACE_ERROR ((LM_ERROR,
-                      "ERROR: There should be only one active "
-                      "Event Channel\n"));
-        }
+        if (list.length () != 1)
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "ERROR: There should be only one active "
+                        "Event Channel\n"));
+          }
 
-      // Base will now be the factory plus the event channel.
+        // Base will now be the factory plus the event channel.
       this->base_ = list[0];
       this->base_ += "/";
 
@@ -114,20 +120,26 @@ MonitorTestInterface_i::running (MonitorTestInterface::Which proc)
       data = this->nsm_->get_statistic (str.c_str ());
       num = data->data_union.num ();
       if (!ACE::is_equal (num.dlist[0].value, 1.0))
-        ACE_ERROR ((LM_ERROR, "Monitor: ERROR: There should be only one Consumer\n"));
+        {
+          ACE_ERROR ((LM_ERROR, "Monitor: ERROR: There should be only one Consumer\n"));
+        }
 
       str = this->base_ + NotifyMonitoringExt::EventChannelConsumerAdminCount;
       data = nsm_->get_statistic(str.c_str ());
       num = data->data_union.num ();
       if (!ACE::is_equal (num.dlist[0].value, 1.0))
-        ACE_ERROR ((LM_ERROR,
-                        "Monitor: ERROR: There should be only one ConsumerAdmin\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                          "Monitor: ERROR: There should be only one ConsumerAdmin\n"));
+        }
 
       str = this->base_ + NotifyMonitoringExt::EventChannelQueueElementCount;
       data = nsm_->get_statistic(str.c_str ());
       num = data->data_union.num ();
       if (!ACE::is_equal (num.dlist[0].value, 0.0))
-        ACE_ERROR ((LM_ERROR, "Monitor: ERROR: There should be no events queued\n"));
+        {
+          ACE_ERROR ((LM_ERROR, "Monitor: ERROR: There should be no events queued\n"));
+        }
 
       brain_dump ("Running Consumer");
 
@@ -140,14 +152,18 @@ MonitorTestInterface_i::running (MonitorTestInterface::Which proc)
       num = data->data_union.num ();
 
       if (!ACE::is_equal (num.dlist[0].value, 1.0))
-        ACE_ERROR ((LM_ERROR, "Monitor: ERROR: There should be only one Supplier\n"));
+        {
+          ACE_ERROR ((LM_ERROR, "Monitor: ERROR: There should be only one Supplier\n"));
+        }
 
       str = this->base_ + NotifyMonitoringExt::EventChannelSupplierAdminCount;
       data = nsm_->get_statistic(str.c_str ());
       num = data->data_union.num ();
       if (!ACE::is_equal (num.dlist[0].value, 1.0))
-        ACE_ERROR ((LM_ERROR,
-              "Monitor: ERROR: There should be only one SupplierAdmin\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                "Monitor: ERROR: There should be only one SupplierAdmin\n"));
+        }
       brain_dump ("Running Supplier");
       break;
       }
@@ -158,11 +174,11 @@ MonitorTestInterface_i::running (MonitorTestInterface::Which proc)
 }
 
 void
-MonitorTestInterface_i::consumer_stats_check()
+MonitorTestInterface_i::consumer_stats_check ()
 {
   bool foundConsumerStats = false;
   Monitor::NameList_var names = nsm_->get_statistic_names ();
-  CORBA::ULong length = names->length ();
+  CORBA::ULong const length = names->length ();
   for(CORBA::ULong i = 0; i < length; i++)
     {
       const char * name = names[i].in ();
@@ -175,9 +191,7 @@ MonitorTestInterface_i::consumer_stats_check()
               slashcount += 1;
               if(slashcount == 3)
               {
-                isConsumerQueueSize = 0 == ACE_OS::strcmp(
-                  &name[nCh + 1],
-                  NotifyMonitoringExt::EventChannelQueueSize);
+                isConsumerQueueSize = 0 == std::strcmp(&name[nCh + 1], NotifyMonitoringExt::EventChannelQueueSize);
               }
             }
         }
@@ -208,7 +222,6 @@ MonitorTestInterface_i::consumer_stats_check()
             ex._tao_print_exception (name);
           }
       }
-
     }
   if(! foundConsumerStats)
     {
@@ -283,15 +296,9 @@ MonitorTestInterface_i::stat_dump (const char * statName)
     }
 }
 
-
 void
 MonitorTestInterface_i::finished (MonitorTestInterface::Which proc)
 {
-//  ACE_CString str;
-//  Monitor::Data_var data;
-//  Monitor::NameList list;
-//  Monitor::Numeric num;
-
   switch (proc)
     {
     case MonitorTestInterface::NotifyService:
@@ -356,14 +363,14 @@ MonitorTestInterface_i::finished (MonitorTestInterface::Which proc)
     }
 }
 
-static const ACE_TCHAR* ior_output_file = ACE_TEXT ("test_monitor.ior");
-static const ACE_TCHAR* monitor_ior = 0;
+static ACE_TCHAR const* ior_output_file = ACE_TEXT ("test_monitor.ior");
+static ACE_TCHAR const* monitor_ior {};
 
 static int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -392,7 +399,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
-  int status = 0;
+  int status {};
 
 #if defined (TAO_HAS_MONITOR_FRAMEWORK) && (TAO_HAS_MONITOR_FRAMEWORK == 1)
 
@@ -418,14 +425,12 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                             1);
         }
 
-      MonitorTestInterface_i* mti = 0;
+      MonitorTestInterface_i* mti {};
       ACE_NEW_RETURN (mti, MonitorTestInterface_i (nsm.in ()), 1);
       PortableServer::ServantBase_var owner_transfer (mti);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      CORBA::Object_var poa_object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       PortableServer::ObjectId_var id = root_poa->activate_object (mti);
       CORBA::Object_var object = root_poa->id_to_reference (id.in ());
@@ -438,18 +443,17 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       // before we write out our IOR
       mti->running (MonitorTestInterface::NotifyService);
 
-      FILE *output_file= ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_output_file), ACE_TEXT ("w"));
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_output_file), ACE_TEXT ("w")), &ACE_OS::fclose);
 
-      if (output_file == 0)
-        {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file for writing IOR: %s\n",
-                             ior_output_file),
-                             1);
-        }
+        if (!output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s\n", ior_output_file), 1);
+          }
 
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
@@ -458,10 +462,10 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       orb->run ();
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("test_monitor: ");
-      status++;
+      ++status;
     }
 
 #else

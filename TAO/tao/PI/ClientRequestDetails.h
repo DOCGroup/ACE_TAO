@@ -1,10 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    ClientRequestDetails.h
+ *  @file ClientRequestDetails.h
  *
- *   This file declares a class that manages the details
+ *   @brief This file declares a class that manages the details
  *   about a registered client request interceptor.  Policies can be
  *   used when interceptors are registered, and the policy values
  *   will be processed and used to modify the values of the
@@ -13,7 +10,6 @@
  *
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_CLIENT_REQUEST_DETAILS_H
 #define TAO_CLIENT_REQUEST_DETAILS_H
@@ -51,7 +47,7 @@ namespace TAO
   public:
     ClientRequestDetails ();
 
-    void apply_policies (const CORBA::PolicyList& policies);
+    void apply_policies (CORBA::PolicyList const &policies);
 
     /// Returns true if the ProcessingMode setting permits the "firing"
     /// of the associated client request interceptor based upon the
@@ -62,7 +58,8 @@ namespace TAO
   private:
     /// The ProcessingMode setting that can be adjusted via the
     /// PortableInterceptor::ProcessingModePolicy.
-    PortableInterceptor::ProcessingMode processing_mode_;
+    PortableInterceptor::ProcessingMode processing_mode_ {
+      PortableInterceptor::LOCAL_AND_REMOTE};
   };
 }
 

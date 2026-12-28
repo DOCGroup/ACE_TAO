@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    demux_test_server.h
- *
- *  Server-side demux_test class
- *
+ *  @file demux_test_server.h
+ *  @brief Server-side demux_test class
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef DOORS_DEMUX_TEST_SERVER_H
 #define DOORS_DEMUX_TEST_SERVER_H
@@ -27,11 +22,13 @@
 class Demux_Test_Server
 {
 public:
-  /// ctor
   Demux_Test_Server ();
-
   /// dtor
   ~Demux_Test_Server ();
+  Demux_Test_Server (Demux_Test_Server const &) = delete;
+  Demux_Test_Server &operator= (Demux_Test_Server const &) = delete;
+  Demux_Test_Server (Demux_Test_Server &&) = delete;
+  Demux_Test_Server &operator= (Demux_Test_Server &&) = delete;
 
   /// Execute client code.
   int run ();
@@ -53,7 +50,7 @@ private:
   int argc_;
 
   /// arguments from command line.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   /// the ORB
   CORBA::ORB_var orb_;
@@ -97,6 +94,5 @@ private:
   /// to persistent POAs.
   int use_transient_poas_;
 };
-
 
 #endif /* DOORS_DEMUX_TEST_SERVER_H */

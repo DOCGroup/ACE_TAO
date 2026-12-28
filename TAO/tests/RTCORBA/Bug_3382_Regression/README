@@ -1,4 +1,3 @@
-
 There's two bits to this test. First is a very simple client that checks the linear and continous priority mappings and also some basic spec compliance for the RT Current object. If it fails there's most definitely a rabbit off.
 
 The second bit is a clone of the RT CORBA client propagated test but using the linear rather than direct mapping. It will only run if you mod the svc.conf (like most of the other RT tests).
@@ -10,10 +9,7 @@ Testing : ././simple_client -ORBSvcConfDirective static RT_ORB_Loader '-ORBSched
 
 Testing part #1
 
-
-
 Testing part #2
-
 
 Testing part #3
 
@@ -21,13 +17,9 @@ Testing : ././simple_client -ORBSvcConfDirective static RT_ORB_Loader '-ORBSched
 
 Testing part #1
 
-
-
 Testing part #2
 
-
 Testing part #3
-
 
             RTCORBA CLIENT_PROPAGATED Linear Priority Mapping Unit Test
 
@@ -48,14 +40,12 @@ Testing part #1
 
 ERROR : Mapping reported false during CORBA 32767 -> Native -32768 -> CORBA -1 -> Native -1
 
-
 Testing part #2
 
 TAO (17584|3077498560) - RT_Protocols_Hooks::get_thread_priority: Priority_Mapping::to_CORBA
 (17584|3077498560) EXCEPTION, ERROR: Unexpected exception type accessing thread CORBA priority when it hadn't been set:
 system exception, ID 'IDL:omg.org/CORBA/DATA_CONVERSION:1.0'
 Unknown vendor minor code id (0), minor code = 1, completed = NO
-
 
 Testing part #3
 
@@ -30492,7 +30482,6 @@ ERROR - Not idem-thingy. Mapping went: CORBA 32764 -> Native 98 -> CORBA 32432 -
 ERROR - Not idem-thingy. Mapping went: CORBA 32765 -> Native 98 -> CORBA 32432 -> Native 97 - CORBA 32098
 ERROR - Not idem-thingy. Mapping went: CORBA 32766 -> Native 98 -> CORBA 32432 -> Native 97 - CORBA 32098
 
-
 Testing part #2
 
 TAO (17585|3077965504) - Linear_Priority_Mapping::to_CORBA:  priority 0 out of range [1,99]
@@ -30500,7 +30489,6 @@ TAO (17585|3077965504) - RT_Protocols_Hooks::get_thread_priority: Priority_Mappi
 (17585|3077965504) EXCEPTION, ERROR: Unexpected exception type accessing thread CORBA priority when it hadn't been set:
 system exception, ID 'IDL:omg.org/CORBA/DATA_CONVERSION:1.0'
 Unknown vendor minor code id (0), minor code = 1, completed = NO
-
 
 Testing part #3
 

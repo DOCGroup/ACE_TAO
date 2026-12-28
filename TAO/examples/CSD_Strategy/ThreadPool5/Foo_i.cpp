@@ -14,12 +14,6 @@ Foo_i::Foo_i(const char* servant_name,FooServantList* mgr)
 {
 }
 
-
-Foo_i::~Foo_i()
-{
-}
-
-
 void
 Foo_i::op1()
 {
@@ -28,14 +22,12 @@ Foo_i::op1()
   //ACE_OS::sleep(ACE_Time_Value(0,10000));
 }
 
-
 void
 Foo_i::op2(CORBA::Long value)
 {
   ++this->count_op2_;
   this->value_ = value;
 }
-
 
 CORBA::Long
 Foo_i::op3()
@@ -49,7 +41,6 @@ Foo_i::op3()
 
   return this->value_.value ();
 }
-
 
 void
 Foo_i::op4(CORBA::Long value)
@@ -68,7 +59,6 @@ Foo_i::op4(CORBA::Long value)
   //ACE_OS::sleep(ACE_Time_Value(0,10000));
 }
 
-
 void
 Foo_i::op5()
 {
@@ -76,12 +66,8 @@ Foo_i::op5()
   throw FooException();
 }
 
-
 CORBA::Boolean
-Foo_i::op6 (
-  const char * user_name,
-  char *& message
-)
+Foo_i::op6 (char const * user_name, char *& message)
 {
   ACE_CString str(message);
   str += user_name;
@@ -90,35 +76,26 @@ Foo_i::op6 (
   return 1;
 }
 
-
 void
-Foo_i::test_unbounded_string_arg (
-  const char * message
-)
+Foo_i::test_unbounded_string_arg (char const * message)
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_unbounded_string_arg ")
                        ACE_TEXT("got unbounded string %s\n"),
                        message));
 }
 
-
 void
-Foo_i::test_bounded_string_arg (
-  const char * message
-)
+Foo_i::test_bounded_string_arg (char const * message)
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_bounded_string_arg ")
                        ACE_TEXT("got bounded string %s\n"),
                        message));
 }
 
-
 void
-Foo_i::test_fixed_array_arg (
-  const ::Fixed_Array message
-)
+Foo_i::test_fixed_array_arg (::Fixed_Array const message)
 {
-  for (CORBA::ULong i = 0; i < 20; i++)
+  for (CORBA::ULong i = 0; i < 20; ++i)
     {
       ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_fixed_array_arg ")
                            ACE_TEXT("got fixed_array[i] = %d\n"),
@@ -126,33 +103,24 @@ Foo_i::test_fixed_array_arg (
     }
 }
 
-
 void
-Foo_i::test_bounded_var_size_arg (
-  const ::Bounded_Var_Size & message
-)
+Foo_i::test_bounded_var_size_arg (::Bounded_Var_Size const & message)
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_bounded_var_size_arg ")
                        ACE_TEXT("got var array chars %s\n"),
                        message.get_buffer ()));
 }
 
-
 void
-Foo_i::test_unbounded_var_size_arg (
-  const ::Unbounded_Var_Size & message
-)
+Foo_i::test_unbounded_var_size_arg (::Unbounded_Var_Size const & message)
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_unbounded_var_size_arg ")
                        ACE_TEXT("got var array chars %s\n"),
                        message.get_buffer ()));
 }
 
-
 void
-Foo_i::test_fixed_size_arg (
-  const ::TimeOfDay & t
-)
+Foo_i::test_fixed_size_arg (::TimeOfDay const & t)
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_fixed_size_arg ")
                        ACE_TEXT("got timeofday %d:%d:%d\n"),
@@ -160,9 +128,7 @@ Foo_i::test_fixed_size_arg (
 }
 
 void
-Foo_i::test_fixed_size_arg_two_way (
-  const ::TimeOfDay & t
-)
+Foo_i::test_fixed_size_arg_two_way (::TimeOfDay const & t)
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_fixed_size_arg_two_way ")
                        ACE_TEXT("got timeofday %d:%d:%d\n"),
@@ -170,9 +136,7 @@ Foo_i::test_fixed_size_arg_two_way (
 }
 
 void
-Foo_i::test_var_array_arg (
-  const ::Var_Array messages
-)
+Foo_i::test_var_array_arg (::Var_Array const messages)
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_var_array_arg ")
                        ACE_TEXT(" %s\n"), messages[0].in ()));
@@ -182,39 +146,29 @@ Foo_i::test_var_array_arg (
                        ACE_TEXT(" %s\n"), messages[2].in ()));
 }
 
-
 void
-Foo_i::test_special_basic_arg (
-  ::CORBA::Boolean value
-)
+Foo_i::test_special_basic_arg (::CORBA::Boolean value)
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_special_basic_arg ")
                        ACE_TEXT(" got special basic arg: %d\n"), value));
 }
 
-
 void
-Foo_i::test_objref_arg (
-  ::Callback_ptr cb
-)
+Foo_i::test_objref_arg (::Callback_ptr cb)
 {
   this->callback_ = Callback::_duplicate (cb);
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_objref_arg ")
                        ACE_TEXT(" got callback object.\n")));
 }
 
-
 void
-Foo_i::callback_object (
-  ::Callback_ptr cb
-)
+Foo_i::callback_object (::Callback_ptr cb)
 {
   this->callback_ = Callback::_duplicate (cb);
 }
 
 void
-Foo_i::test_callback (
-)
+Foo_i::test_callback ()
 {
   if (CORBA::is_nil (this->callback_.in ()))
     {
@@ -226,13 +180,11 @@ Foo_i::test_callback (
     }
 }
 
-
 void
 Foo_i::done()
 {
   this->mgr_->client_done();
 }
-
 
 void
 Foo_i::active (bool flag)
@@ -240,11 +192,9 @@ Foo_i::active (bool flag)
   active_ = flag;
 }
 
-
 bool
 Foo_i::active ()
 {
   return active_.value ();
 }
-
 

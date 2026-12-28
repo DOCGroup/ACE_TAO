@@ -1,16 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    DsNotifyLogAdmin.idl
+ *  @file DsNotifyLogAdmin.idl
  *
- *  This module defines the NotifyLog and
+ *  @brief This module defines the NotifyLog and
  *  NotifyLogFactory interfaces.
  *
  *
  *  @author David Hanvey (d.hanvey@qub.ac.uk)
  */
-//=============================================================================
-
 
 #ifndef DS_NOTIFY_LOG_ADMIN_IDL
 #define DS_NOTIFY_LOG_ADMIN_IDL
@@ -58,7 +54,6 @@ module DsNotifyLogAdmin
         CosNotification::UnsupportedQoS,
         CosNotification::UnsupportedAdmin);
   };
-
 };
 
 #endif /* DS_NOTIFY_LOG_ADMIN_IDL */

@@ -1,7 +1,5 @@
-/*
- * @author Iliyan jeliazkov <iliyan@ociweb.com>
- * @author Lothar Werzinger <lothar@tradescape.biz>
- */
+/// @author Iliyan Jeliazkov <iliyan@ociweb.com>
+/// @author Lothar Werzinger <lothar@tradescape.biz>
 
 #ifndef DllOrb_h
 #define DllOrb_h
@@ -18,25 +16,24 @@
   *
   */
 class DllOrb_Export DllOrb
-:
-  public ACE_Task_Base
+  : public ACE_Task_Base
 {
   public:
-    /// Default constructor.
     DllOrb (int nthreads = 1);
-
-    /// Destructor.
-    ~DllOrb () noexcept;
+    ~DllOrb () noexcept override;
+    DllOrb (DllOrb const &) = delete;
+    DllOrb (DllOrb &&) = delete;
+    DllOrb &operator= (DllOrb const &) = delete;
+    DllOrb &operator= (DllOrb &&) = delete;
 
     CORBA::ORB_ptr orb () const;
 
-    virtual int init (int argc, ACE_TCHAR *argv[]);
+    int init (int argc, ACE_TCHAR *argv[]) override;
 
-    virtual int fini ();
+    int fini () override;
 
-  // protected types and methods
-  protected:
-    virtual int svc ();
+protected:
+  int svc () override;
 
   // private methods and instance variables
   private:

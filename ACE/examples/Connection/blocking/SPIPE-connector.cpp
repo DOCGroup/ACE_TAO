@@ -3,27 +3,32 @@
 #define SPIPE_CONNECTOR_C
 
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/SPIPE_Addr.h"
 #include "ace/SPIPE_Connector.h"
 #include "ace/Get_Opt.h"
 #include "ace/Truncate.h"
 #include "ace/OS_NS_unistd.h"
 #include "SPIPE-connector.h"
+#include <memory>
 
+static void
+end_reactor_event_loop (int, siginfo_t *, ucontext_t *)
+{
+  ACE_Reactor::end_event_loop ();
+}
 
 Peer_Handler::Peer_Handler (int iterations)
   : iterations_ (iterations)
 {
 }
 
-Peer_Handler::~Peer_Handler ()
-{
-}
+Peer_Handler::~Peer_Handler () = default;
 
 int
 Peer_Handler::open (void *)
 {
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("activating %d\n"), this->get_handle ()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("activating %H\n"), this->get_handle ()));
 
   // If iterations_ has not been set, read from stdin.
   if (iterations_ == 0)
@@ -47,14 +52,14 @@ Peer_Handler::open (void *)
     }
   else // If iterations_ has been set, send iterations_ buffers.
     {
-      const char *buffer =
+      char const * const buffer =
         "Oh give me a home\n"
         "Where the buffalo roam,\n"
         "And the deer and the antelope play.\n"
         "Where seldom is heard\n"
         "A discouraging word,\n"
         "And the skies are not cloudy all day.\n";
-      int length = ACE_Utils::truncate_cast<int> (ACE_OS::strlen (buffer));
+      int const length = ACE_Utils::truncate_cast<int> (std::strlen (buffer));
 
       while (iterations_-- > 0
              && this->peer ().send_n (buffer, length) == length)
@@ -71,11 +76,9 @@ Peer_Handler::open (void *)
 int
 Peer_Handler::handle_input (ACE_HANDLE)
 {
-  char buf[BUFSIZ];
+  char buf[BUFSIZ] {};
 
-  ssize_t n = ACE_OS::read (ACE_STDIN,
-                            buf,
-                            sizeof buf);
+  ssize_t const n = ACE_OS::read (ACE_STDIN, buf, sizeof buf);
 
   if (n > 0)
     {
@@ -129,14 +132,12 @@ Peer_Handler::display_menu ()
 
 IPC_Client::IPC_Client ()
   : iterations_ (0),
-    done_handler_ (ACE_Sig_Handler_Ex (ACE_Reactor::end_event_loop))
+    done_handler_ (end_reactor_event_loop)
 {
   ACE_OS::strcpy (rendezvous_, ACE_TEXT ("acepipe"));
 }
 
-IPC_Client::~IPC_Client ()
-{
-}
+IPC_Client::~IPC_Client () = default;
 
 // Dynamic linking hooks.
 
@@ -144,16 +145,20 @@ int
 IPC_Client::init (int argc, ACE_TCHAR *argv[])
 {
   if (this->parse_args (argc, argv) == -1)
-    return -1;
+    {
+      return -1;
+    }
   // Handle signals through the ACE_Reactor.
   else if (ACE_Reactor::instance ()->register_handler
            (SIGINT,
-            &this->done_handler_) == -1)
-    return -1;
+            std::addressof (this->done_handler_)) == -1)
+    {
+      return -1;
+    }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Opening %s\n"), rendezvous_));
 
-  Peer_Handler *ph;
+  Peer_Handler *ph {};
 
   ACE_NEW_RETURN (ph,
                   Peer_Handler (iterations_),
@@ -167,10 +172,12 @@ IPC_Client::init (int argc, ACE_TCHAR *argv[])
                      0,
                      O_RDWR | FILE_FLAG_OVERLAPPED,
                      0) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("connect")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("connect")),
+                        -1);
+    }
 
   return 0;
 }
@@ -225,7 +232,6 @@ IPC_Client::parse_args (int argc, ACE_TCHAR *argv[])
 
   return 0;
 }
-
 
 #endif /* SPIPE_CONNECTOR */
 

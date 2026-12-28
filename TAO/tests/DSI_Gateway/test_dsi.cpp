@@ -1,4 +1,5 @@
 #include "test_dsi.h"
+#include <cstring>
 #include "tao/DynamicInterface/Request.h"
 #include "tao/DynamicInterface/Unknown_User_Exception.h"
 
@@ -14,18 +15,18 @@ DSI_Simple_Server::invoke (CORBA::ServerRequest_ptr request)
 
   request->arguments (list);
 
-  CORBA::Request_var target_request;
+  CORBA::Request_var target_request {};
 
-  this->target_->_create_request (0, // ctx
+  this->target_->_create_request (nullptr, // ctx
                                   request->operation (),
                                   list,
-                                  0, // result
-                                  0, // exception_list,
-                                  0, // context_list,
+                                  nullptr, // result
+                                  nullptr, // exception_list,
+                                  nullptr, // context_list,
                                   target_request.inout (),
                                   0);
 
-  target_request->_tao_lazy_evaluation (1);
+  target_request->_tao_lazy_evaluation (true);
 
   // Outgoing request must have the same byte order as the incoming one.
   target_request->_tao_byte_order (request->_tao_incoming_byte_order ());
@@ -35,7 +36,7 @@ DSI_Simple_Server::invoke (CORBA::ServerRequest_ptr request)
       // Updates the byte order state, if necessary.
       target_request->invoke ();
     }
-  catch (const CORBA::UNKNOWN&)
+  catch (CORBA::UNKNOWN const &)
     {
       // Outgoing reply must have the same byte order as the incoming one.
       request->_tao_reply_byte_order (target_request->_tao_byte_order ());
@@ -48,14 +49,14 @@ DSI_Simple_Server::invoke (CORBA::ServerRequest_ptr request)
   // Outgoing reply must have the same byte order as the incoming one.
   request->_tao_reply_byte_order (target_request->_tao_byte_order ());
 
-  if (ACE_OS::strcmp ("shutdown", request->operation ()) == 0)
+  if (std::strcmp ("shutdown", request->operation ()) == 0)
     {
       this->orb_->shutdown (false);
     }
 }
 
 CORBA::RepositoryId
-DSI_Simple_Server::_primary_interface (const PortableServer::ObjectId &,
+DSI_Simple_Server::_primary_interface (PortableServer::ObjectId const &,
                                        PortableServer::POA_ptr)
 {
   return CORBA::string_dup ("IDL:Simple_Server:1.0");

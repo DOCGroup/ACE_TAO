@@ -1,7 +1,5 @@
 /**
 
-
-
 @page Two_Objects Test README File
 
         This is used as an extended test for bug fix #575.
@@ -12,7 +10,6 @@ The connection handle in the reactor was not 'resumed' until
 the upcall after was completed. The fix resumes the handle
 before the upcall is made, so that another thread could listen
 for subsequent requests on the same connection handle.
-
 
 Description:
 
@@ -49,8 +46,3 @@ Client : length of returned data is 100000
 <pid>, <tid> will have actual values for process id and thread id.
 
 */
-
-
-
-
-

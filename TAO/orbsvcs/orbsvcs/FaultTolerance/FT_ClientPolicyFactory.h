@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     FT_ClientPolicyFactory.h
- *
+ *  @file FT_ClientPolicyFactory.h
  *  @author  Bala Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_FT_CLIENTPOLICY_FACTORY_H
 #define TAO_FT_CLIENTPOLICY_FACTORY_H
@@ -39,8 +33,8 @@ class TAO_FT_ClientPolicyFactory
   , public ::CORBA::LocalObject
 {
 public:
-  virtual CORBA::Policy_ptr create_policy (CORBA::PolicyType type,
-                                           const CORBA::Any &value);
+  CORBA::Policy_ptr create_policy (CORBA::PolicyType type,
+                                   CORBA::Any const& value) override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
@@ -48,7 +42,6 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 #if defined(_MSC_VER)
 #pragma warning(pop)
 #endif /* _MSC_VER */
-
 
 #include /**/ "ace/post.h"
 

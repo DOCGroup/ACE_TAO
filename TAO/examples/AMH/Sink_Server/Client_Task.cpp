@@ -9,7 +9,7 @@
 Client_Task::Client_Task (int &argc, ACE_TCHAR **argv)
   : argc_ (argc)
   , argv_ (argv)
-  , ior_ (ACE_TEXT("file://test.ior"))
+  , ior_ (ACE_TEXT ("file://test.ior"))
   , iterations_ (1000)
 {
 }
@@ -31,9 +31,11 @@ Client_Task::parse_args ()
             }
           case 'n':
             {
-              int iterations = ACE_OS::atoi (get_opts.opt_arg ());
-              if (iterations >= 0 )
+              int const iterations = ACE_OS::atoi (get_opts.opt_arg ());
+              if (iterations >= 0)
+              {
                 this->iterations_ = iterations;
+              }
               break;
             }
           case '?':
@@ -48,8 +50,8 @@ Client_Task::parse_args ()
             break;
           }
       }
-    // Indicates successful parsing of the command line
-    return 1;
+  // Indicates successful parsing of the command line
+  return 1;
 }
 
 void
@@ -73,8 +75,10 @@ Client_Task::try_RT_scheduling ()
                       "test runs in time-shared class\n"));
         }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "client (%P|%t): sched_params failed\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "client (%P|%t): sched_params failed\n"));
+        }
     }
 }
 
@@ -97,7 +101,7 @@ Client_Task::narrow_servant (CORBA::ORB_ptr orb)
                             0);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught trying to narrow servant\n");
       return 0;
@@ -108,8 +112,8 @@ Client_Task::narrow_servant (CORBA::ORB_ptr orb)
 int
 Client_Task::run_test ()
 {
-  ACE_hrtime_t test_start = 0;
-  ACE_hrtime_t test_end = 0;
+  ACE_hrtime_t test_start {};
+  ACE_hrtime_t test_end {};
 
   try
     {
@@ -123,15 +127,12 @@ Client_Task::run_test ()
 
       test_end = ACE_OS::gethrtime ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       return 0;
     }
-
-
   // High resolution timer calibration
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
 
   ACE_Basic_Stats totals;
 
@@ -153,15 +154,15 @@ Client_Task::svc ()
     {
       for (int i = 0; i != this->iterations_; ++i)
         {
-          CORBA::ULongLong start = ACE_OS::gethrtime ();
+          CORBA::ULongLong const start = ACE_OS::gethrtime ();
 
           (void) this->roundtrip_->test_method (start);
 
-          ACE_hrtime_t now = ACE_OS::gethrtime ();
+          ACE_hrtime_t const now = ACE_OS::gethrtime ();
           this->latency_.sample (now - start);
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       return 0;
     }
@@ -170,7 +171,7 @@ Client_Task::svc ()
 
 void
 Client_Task::accumulate_and_dump (ACE_Basic_Stats &totals,
-                                  const ACE_TCHAR *msg,
+                                  ACE_TCHAR const *msg,
                                   ACE_High_Res_Timer::global_scale_factor_type gsf)
 {
   totals.accumulate (this->latency_);

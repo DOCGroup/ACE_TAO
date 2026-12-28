@@ -1,4 +1,5 @@
 #include "orbsvcs/Event/EC_Thread_Flags.h"
+#include <cstdlib>
 
 #include "ace/OS_NS_Thread.h"
 #include "ace/OS_NS_string.h"
@@ -32,12 +33,10 @@ TAO_EC_Thread_Flags::Supported_Flag TAO_EC_Thread_Flags::supported_flags_[] = {
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_EC_Thread_Flags::~TAO_EC_Thread_Flags ()
-{
-}
+TAO_EC_Thread_Flags::~TAO_EC_Thread_Flags () = default;
 
 void
-TAO_EC_Thread_Flags::parse_symbols (const char* syms)
+TAO_EC_Thread_Flags::parse_symbols (char const *syms)
 {
   // PRE: we assume nothing other than that syms is valid
   // POST:
@@ -53,15 +52,17 @@ TAO_EC_Thread_Flags::parse_symbols (const char* syms)
 
   // short-circuit on the trivial case
   if (syms == nullptr || *syms == '\0')
-    return;
+    {
+      return;
+    }
 
   static size_t num_flags = sizeof(supported_flags_)/sizeof(Supported_Flag);
   char* s = ACE_OS::strdup (syms); // need a mutable string
   if (s == nullptr)
     return;
 
-  const char* SEPARATORS = " |"; // this should probably be at class level
-  char* ptr = nullptr;
+  char const * const SEPARATORS = " |"; // this should probably be at class level
+  char* ptr {};
   char* tok = ACE_OS::strtok_r (s, SEPARATORS, &ptr);
   while (tok != nullptr)
     {
@@ -75,12 +76,12 @@ TAO_EC_Thread_Flags::parse_symbols (const char* syms)
           // If somebody specifies the scheduler this way, then they
           // lose range checking on the priority.  Bummer, but those
           // are the breaks.
-          this->flags_ |= ACE_OS::strtol (tok, nullptr, 0);
+          this->flags_ |= std::strtol (tok, nullptr, 0);
         }
       else
         {
-          int found = 0;
-          for (size_t i = 0; !found && i < num_flags; ++i)
+          int found {};
+          for (size_t i {}; !found && i < num_flags; ++i)
             {
               if (ACE_OS::strcasecmp (tok, supported_flags_[i].n) == 0)
                 {
@@ -126,7 +127,9 @@ TAO_EC_Thread_Flags::default_priority () const
 
   // use the implementation
   if (this->sched() == 0)
+  {
     return priority;
+  }
 
   priority =
     ACE_Sched_Params::priority_min (this->sched()) +

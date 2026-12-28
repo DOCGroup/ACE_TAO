@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    WstringDef_i.h
- *
- *  WstringDef servant class.
- *
+ *  @file WstringDef_i.h
+ *  @brief WstringDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_WSTRINGDEF_I_H
 #define TAO_WSTRINGDEF_I_H
@@ -40,25 +32,23 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IFRService_Export TAO_WstringDef_i : public virtual TAO_IDLType_i
 {
 public:
-  /// Constructor.
-  TAO_WstringDef_i (TAO_Repository_i *repo);
+  explicit TAO_WstringDef_i (TAO_Repository_i *repo);
 
-  /// Destructor.
-  virtual ~TAO_WstringDef_i ();
+  ~TAO_WstringDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 
   /// Remove the repository entry.
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual void destroy_i ();
-
-  /// From IDLType_i's virtual function.
-  virtual CORBA::TypeCode_ptr type ();
+  void destroy_i () override;
 
   /// From IDLType_i's virtual function.
-  virtual CORBA::TypeCode_ptr type_i ();
+  CORBA::TypeCode_ptr type () override;
+
+  /// From IDLType_i's virtual function.
+  CORBA::TypeCode_ptr type_i () override;
 
   virtual CORBA::ULong bound ();
 

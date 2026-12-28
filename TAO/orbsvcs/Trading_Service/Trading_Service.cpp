@@ -2,20 +2,24 @@
 #include "ace/Arg_Shifter.h"
 #include "Trading_Service.h"
 
-Trading_Shutdown::Trading_Shutdown (Trading_Service& trader)
+Trading_Shutdown::Trading_Shutdown (Trading_Service &trader)
   : trader_ (trader)
 {
   if (this->shutdown_.register_handler (SIGINT,
                                         this) == -1)
-    ORBSVCS_ERROR ((LM_ERROR,
-                ACE_TEXT("%p\n"),
-                ACE_TEXT("register_handler")));
+    {
+      ORBSVCS_ERROR ((LM_ERROR,
+                      ACE_TEXT("%p\n"),
+                      ACE_TEXT("register_handler")));
+    }
 
   if (this->shutdown_.register_handler (SIGTERM,
                                         this) == -1)
-    ORBSVCS_ERROR ((LM_ERROR,
-                ACE_TEXT("%p\n"),
-                ACE_TEXT("register_handler")));
+    {
+      ORBSVCS_ERROR ((LM_ERROR,
+                      ACE_TEXT("%p\n"),
+                      ACE_TEXT("register_handler")));
+    }
 }
 
 int
@@ -34,12 +38,14 @@ Trading_Service::~Trading_Service ()
 }
 
 int
-Trading_Service::init (int argc, ACE_TCHAR *argv[])
+Trading_Service::init (int argc, ACE_TCHAR * argv[])
 {
   int const result_trader = this->trading_loader_.init (argc, argv);
 
   if (result_trader == -1)
+  {
     return -1;
+  }
 
   return 0;
 }
@@ -59,7 +65,9 @@ Trading_Service::shutdown ()
   int const shutdown_result = this->trading_loader_.fini ();
 
   if (shutdown_result == -1)
+  {
     return -1;
+  }
 
   return 0;
 }

@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file     ctr64.cpp
- *
- *  Implementation for Counter64 ( 64 bit counter class).
- *
+ *  @file ctr64.cpp
+ *  @brief Implementation for Counter64 ( 64 bit counter class).
  *  @author Peter E MellquistMichael R MacFaden  mrm@cisco.com - rework & ACE port
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -26,18 +21,17 @@
 =====================================================================*/
 
 #include "asnmp/ctr64.h"
+#include <memory>
 #include "ace/OS_NS_stdio.h"
 
 #define MAX32 4294967295u
 
-//-----------[ syntax type ]----------------------------------------------
 SmiUINT32 Counter64::get_syntax()
 {
   return sNMP_SYNTAX_CNTR64;
 }
 
-//------------------[ constructor with values ]--------------------------
-Counter64::Counter64( unsigned long hiparm, unsigned long loparm)
+Counter64::Counter64 (unsigned long hiparm, unsigned long loparm)
 {
   smival.syntax = sNMP_SYNTAX_CNTR64;
   smival.value.hNumber.hipart = hiparm;
@@ -45,15 +39,15 @@ Counter64::Counter64( unsigned long hiparm, unsigned long loparm)
 }
 
 //------------------[ constructor with low value only ]------------------
-Counter64::Counter64( ACE_UINT64 llw )
+Counter64::Counter64 (ACE_UINT64 llw)
 {
   smival.syntax = sNMP_SYNTAX_CNTR64;
-  smival.value.hNumber.hipart = (unsigned long) (llw >> 32);
-  smival.value.hNumber.lopart = (unsigned long) llw & 0xffffffff;
+  smival.value.hNumber.hipart = static_cast<unsigned long> (llw >> 32);
+  smival.value.hNumber.lopart = static_cast<unsigned long> (llw) & 0xffffffff;
 }
 
 //------------------[ copy constructor ]---------------------------------
-Counter64::Counter64( const Counter64 &ctr64 )
+Counter64::Counter64 (Counter64 const &ctr64)
   : SnmpSyntax (ctr64)
 {
   smival.syntax = sNMP_SYNTAX_CNTR64;
@@ -62,44 +56,34 @@ Counter64::Counter64( const Counter64 &ctr64 )
 }
 
 //------------------[ destructor ]---------------------------------
-Counter64::~Counter64()
-{
-}
+Counter64::~Counter64() = default;
 
-
-//------------------[ Counter64::high() ]------------------------------
-// return the high part
+/// Return the high part.
 unsigned long Counter64::high() const
 {
   return smival.value.hNumber.hipart;
 }
 
-
-//------------------[ Counter64::low() ]-------------------------------
-// return the low part
+/// Return the low part.
 unsigned long Counter64::low() const
 {
   return smival.value.hNumber.lopart;
 }
 
-//------------------[ set_high( const unsigned long h) ]-----------
-// set the high part
+/// Set the high part.
 void Counter64::set_high( const unsigned long h)
 {
   smival.value.hNumber.hipart = h;
 }
 
-//------------------[ set_low( const unsigned long l) ]------------
-// set the low part
+/// Set the low part.
 void Counter64::set_low( const unsigned long l)
 {
   smival.value.hNumber.lopart = l;
 }
 
-
-//-----------[ to_long_double( Counter64 c64) ]-----------------------------
-// convert a Counter 64 to a long double
-long double Counter64::to_long_double()  const
+/// Convert this Counter64 to a long double.
+long double Counter64::to_long_double () const
 {
   long double ld = this->high();
   ld *= MAX32;
@@ -107,24 +91,23 @@ long double Counter64::to_long_double()  const
   return ld;
 }
 
-
-//-----------[ ld_to_c64( long double ld) ]----------------------------
-// convert a long double to a Counter64
-// semantics changed from prior version
-Counter64& Counter64::assign( long double ld)
+/// Convert a long double to a Counter64.
+/// Conversion semantics differ from the prior version.
+Counter64 &Counter64::assign (long double ld)
 {
    smival.syntax = sNMP_SYNTAX_CNTR64;
-   unsigned long h = smival.value.hNumber.hipart = (unsigned long)(ld / MAX32);
-   smival.value.hNumber.lopart = (unsigned long)(ld - h);
-   return  *this;
+   unsigned long h = smival.value.hNumber.hipart = static_cast<unsigned long> (ld / MAX32);
+   smival.value.hNumber.lopart = static_cast<unsigned long> (ld - h);
+   return *this;
 }
 
-//----------------[ general Value = operator ]---------------------
 SnmpSyntax& Counter64::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
-  if ( this == &val )
-      return *this;
+  if (this == std::addressof (val))
+  {
+    return *this;
+  }
 
   smival.value.hNumber.lopart = 0;      // pessimsitic - assume no mapping
   smival.value.hNumber.hipart = 0;
@@ -153,23 +136,23 @@ SnmpSyntax& Counter64::operator=( SnmpSyntax &val)
   return *this;
 }
 
-// overloaded assignment
+/// Overloaded assignment.
 Counter64& Counter64::operator=( const ACE_UINT64 rhs)
 {
-   smival.value.hNumber.hipart =  (unsigned long) (rhs >> 32);
-   smival.value.hNumber.lopart = (unsigned long) rhs;
+   smival.value.hNumber.hipart = static_cast<unsigned long> (rhs >> 32);
+   smival.value.hNumber.lopart = static_cast<unsigned long> (rhs);
    return *this;
 }
 
-// overloaded assignment
-Counter64& Counter64::operator=( const Counter64 &rhs)
+/// Overloaded assignment.
+Counter64 &Counter64::operator= (Counter64 const &rhs)
 {
    smival.value.hNumber.hipart = rhs.high();
    smival.value.hNumber.lopart = rhs.low();
    return *this;
 }
 
-// otherwise, behave like an unsigned long int
+/// Otherwise, behave like an unsigned long integer.
 Counter64::operator ACE_UINT64()
 {
   ACE_UINT64 val = smival.value.hNumber.hipart;
@@ -178,28 +161,29 @@ Counter64::operator ACE_UINT64()
   return val;
 }
 
-//----------------[ Counter64::clone() ]-----------------------------------
-// create a new instance of this Value
+/// Create a new instance of this value.
 SnmpSyntax* Counter64::clone() const
 {
   return ( SnmpSyntax *) new Counter64(*this);
 }
 
-//----------------[ Counter64::valid() ]-------------------------------------
 int Counter64::valid() const
 {
   return 1;
 }
 
-//----------[ return ASCII format ]-------------------------
 // TODO:  Fix up to do real 64bit decimal value printing...
 //        For now, print > 32-bit values in hex
-const char * Counter64::to_string()
+char const *Counter64::to_string ()
 {
   if ( high() != 0 )
-    ACE_OS::sprintf(output_buffer, "0x%X%08X",
-                    (unsigned int)high(), (unsigned int)low());
+    {
+      ACE_OS::sprintf(output_buffer, "0x%X%08X",
+                      static_cast<unsigned int> (high()), static_cast<unsigned int> (low()));
+    }
   else
+  {
     ACE_OS::sprintf(output_buffer, "%d", (int) low());
+  }
   return output_buffer;
 }

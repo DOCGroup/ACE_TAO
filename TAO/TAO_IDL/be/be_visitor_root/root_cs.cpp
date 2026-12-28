@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    root_cs.cpp
- *
- *  Visitor generating code for Root in the client stubs file.
- *
+ *  @file root_cs.cpp
+ *  @brief Visitor generating code for Root in the client stubs file.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "root.h"
 
@@ -16,9 +11,7 @@ be_visitor_root_cs::be_visitor_root_cs (be_visitor_context *ctx)
 {
 }
 
-be_visitor_root_cs::~be_visitor_root_cs ()
-{
-}
+be_visitor_root_cs::~be_visitor_root_cs () = default;
 
 int
 be_visitor_root_cs::visit_root (be_root *node)
@@ -39,7 +32,6 @@ be_visitor_root_cs::visit_root (be_root *node)
                         -1);
     }
 
-
   if (this->gen_obv_defns (node) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -48,7 +40,6 @@ be_visitor_root_cs::visit_root (be_root *node)
                          ACE_TEXT ("failed to generate OBV_ defns\n")),
                         -1);
     }
-
 
   if (this->gen_any_ops (node) == -1)
     {
@@ -59,7 +50,6 @@ be_visitor_root_cs::visit_root (be_root *node)
                         -1);
     }
 
-
   if (this->gen_cdr_ops (node) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -68,7 +58,6 @@ be_visitor_root_cs::visit_root (be_root *node)
                          ACE_TEXT ("generate CDR operators\n")),
                         -1);
     }
-
 
   (void) tao_cg->end_client_stubs ();
 
@@ -79,7 +68,7 @@ int
 be_visitor_root_cs::init ()
 {
   /// First open the client-side file for writing
-  int status =
+  int const status =
     tao_cg->start_client_stubs (
       be_global->be_get_client_stub_fname ());
 
@@ -108,7 +97,7 @@ be_visitor_root_cs::gen_obv_defns (be_root *node)
 int
 be_visitor_root_cs::gen_any_ops (be_root *node)
 {
-  int status = 0;
+  int status {};
 
   if (be_global->any_support ())
     {
@@ -131,7 +120,7 @@ be_visitor_root_cs::gen_any_ops (be_root *node)
 int
 be_visitor_root_cs::gen_cdr_ops (be_root *node)
 {
-  int status = 0;
+  int status {};
 
   if (be_global->cdr_support ())
     {
@@ -143,5 +132,4 @@ be_visitor_root_cs::gen_cdr_ops (be_root *node)
 
   return status;
 }
-
 

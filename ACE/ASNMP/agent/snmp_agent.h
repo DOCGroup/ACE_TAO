@@ -1,16 +1,9 @@
-
-/* -*-C++-*- */
-
 #ifndef SNMP_AGENT_
 #define SNMP_AGENT_
-//=============================================================================
 /**
- *  @file    snmp_agent.h
- *
+ *  @file snmp_agent.h
  *  @author Michael R. MacFaden (mrm@cisco.com)
  */
-//=============================================================================
-
 
 class agent_impl;
 
@@ -26,16 +19,19 @@ class snmp_agent
 {
 public:
   snmp_agent(); // uses port 161, public, private
-  ~snmp_agent();
+  ~snmp_agent ();
+  snmp_agent (snmp_agent &&) = delete;
+  snmp_agent &operator= (snmp_agent const &) = delete;
+  snmp_agent &operator= (snmp_agent &&) = delete;
 
   int valid() const;
   // did object construct ok
 
-  int set_args(int argc, char *argv[]);
-  // runtime arguments such as community strings, port to use
+  /// Sets runtime arguments such as the community strings and port.
+  int set_args (int argc, char *argv[]);
 
-  int run();
-  // begin processing requests
+  /// Begins processing requests.
+  int run ();
 
 private:
   snmp_agent(const snmp_agent&);

@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <memory>
 #include "orbsvcs/Event/ECG_Mcast_EH.h"
 #include "orbsvcs/Event/ECG_UDP_Receiver.h"
 #include "orbsvcs/Event_Service_Constants.h"
@@ -12,11 +13,10 @@
 #include "orbsvcs/Event/ECG_Mcast_EH.inl"
 #endif /* __ACE_INLINE__ */
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_ECG_Mcast_EH::TAO_ECG_Mcast_EH (TAO_ECG_Dgram_Handler *recv,
-                                    const ACE_TCHAR *net_if,
+                                    ACE_TCHAR const *net_if,
                                     CORBA::ULong sz)
   : net_if_ (net_if ? ACE_OS::strdup (net_if) : nullptr)
   , subscriptions_ ()
@@ -81,7 +81,9 @@ TAO_ECG_Mcast_EH::shutdown ()
 {
   // Already shut down.
   if (!this->receiver_)
+  {
     return -1;
+  }
 
   // Disconnect Observer from EC.
   this->auto_observer_disconnect_.execute ();
@@ -98,7 +100,7 @@ TAO_ECG_Mcast_EH::shutdown ()
 
   // Deregister from reactor, close and clean up sockets.
   size_t const subscriptions_size = this->subscriptions_.size ();
-  for (size_t i = 0; i != subscriptions_size; ++i)
+  for (size_t i {}; i != subscriptions_size; ++i)
     {
       (void) this->reactor ()->remove_handler (
                                this->subscriptions_[i].dgram->get_handle (),
@@ -115,9 +117,9 @@ int
 TAO_ECG_Mcast_EH::handle_input (ACE_HANDLE fd)
 {
   size_t const subscriptions_size = this->subscriptions_.size ();
-  for (size_t i = 0; i != subscriptions_size; ++i)
+  for (size_t i {}; i != subscriptions_size; ++i)
     {
-      ACE_SOCK_Dgram_Mcast *socket = this->subscriptions_[i].dgram;
+      ACE_SOCK_Dgram_Mcast * const socket = this->subscriptions_[i].dgram;
       if (socket->get_handle () == fd)
         {
           return this->receiver_->handle_input (*socket);
@@ -127,8 +129,7 @@ TAO_ECG_Mcast_EH::handle_input (ACE_HANDLE fd)
 }
 
 void
-TAO_ECG_Mcast_EH::update_consumer (
-         const RtecEventChannelAdmin::ConsumerQOS& sub)
+TAO_ECG_Mcast_EH::update_consumer (RtecEventChannelAdmin::ConsumerQOS const &sub)
 {
   Address_Set multicast_addresses;
 
@@ -142,13 +143,13 @@ TAO_ECG_Mcast_EH::update_consumer (
 
 void
 TAO_ECG_Mcast_EH::compute_required_subscriptions (
-    const RtecEventChannelAdmin::ConsumerQOS& sub,
+    RtecEventChannelAdmin::ConsumerQOS const &sub,
     Address_Set& multicast_addresses)
 {
-  CORBA::ULong count = sub.dependencies.length ();
-  for (CORBA::ULong i = 0; i != count; ++i)
+  CORBA::ULong const count = sub.dependencies.length ();
+  for (CORBA::ULong i {}; i != count; ++i)
     {
-      const RtecEventComm::EventHeader& header =
+      RtecEventComm::EventHeader const &header =
                            sub.dependencies[i].event.header;
       if (0 < header.type && header.type < ACE_ES_EVENT_UNDEFINED)
         {
@@ -177,7 +178,7 @@ TAO_ECG_Mcast_EH::compute_required_subscriptions (
               break;
             }
         }
-      catch (const ::CORBA::BAD_OPERATION &)
+      catch (::CORBA::BAD_OPERATION const &)
         {
           // server only supports IPv4
            // Grab the right mcast group for this event...
@@ -196,9 +197,9 @@ int
 TAO_ECG_Mcast_EH::delete_unwanted_subscriptions (
     Address_Set& multicast_addresses)
 {
-  for (size_t i = 0; i < this->subscriptions_.size (); ++i)
+  for (size_t i {}; i < this->subscriptions_.size (); ++i)
     {
-      ACE_INET_Addr multicast_group = this->subscriptions_[i].mcast_addr;
+      ACE_INET_Addr const multicast_group = this->subscriptions_[i].mcast_addr;
       if (multicast_addresses.find (multicast_group))
         {
           // Remove from the list of subscriptions to be added,
@@ -209,7 +210,7 @@ TAO_ECG_Mcast_EH::delete_unwanted_subscriptions (
 
       // This subscription is no longer needed - remove from reactor,
       // close and delete the socket.
-      ACE_SOCK_Dgram_Mcast *socket = this->subscriptions_[i].dgram;
+      ACE_SOCK_Dgram_Mcast * const socket = this->subscriptions_[i].dgram;
       (void) this->reactor ()->remove_handler (socket->get_handle (),
                                                ACE_Event_Handler::READ_MASK);
       (void) socket->close();
@@ -228,7 +229,7 @@ TAO_ECG_Mcast_EH::delete_unwanted_subscriptions (
 void
 TAO_ECG_Mcast_EH::add_new_subscriptions (Address_Set& multicast_addresses)
 {
-  typedef ACE_Unbounded_Set_Iterator<ACE_INET_Addr> Address_Iterator;
+  using Address_Iterator = ACE_Unbounded_Set_Iterator<ACE_INET_Addr>;
   for (Address_Iterator k = multicast_addresses.begin ();
        k != multicast_addresses.end ();
        ++k)
@@ -249,11 +250,12 @@ TAO_ECG_Mcast_EH::add_new_subscriptions (Address_Set& multicast_addresses)
                     ACE_ERRNO_GET));
       }
 
-      if ( socket->enable (ACE_NONBLOCK) != 0 ) {
-        ORBSVCS_ERROR ((LM_ERROR,
-                    "Error: %d - Unable to enable nonblocking on mcast_eh\n",
-                    ACE_ERRNO_GET));
-      }
+      if (socket->enable (ACE_NONBLOCK) != 0)
+        {
+          ORBSVCS_ERROR ((LM_ERROR,
+                          "Error: %d - Unable to enable nonblocking on mcast_eh\n",
+                          ACE_ERRNO_GET));
+        }
 
       if (socket->join (new_subscription.mcast_addr, 1, this->net_if_) == -1) {
         ORBSVCS_ERROR ((LM_ERROR,
@@ -264,7 +266,7 @@ TAO_ECG_Mcast_EH::add_new_subscriptions (Address_Set& multicast_addresses)
       if (this->recvbuf_size_ != 0
           && (((ACE_SOCK_Dgram *)socket)->set_option(SOL_SOCKET,
                                                      SO_RCVBUF,
-                                                     (void *) &this->recvbuf_size_,
+                                                     std::addressof (this->recvbuf_size_),
                                                      sizeof (this->recvbuf_size_)) == -1)
           && errno != ENOTSUP )
         {
@@ -280,24 +282,22 @@ TAO_ECG_Mcast_EH::add_new_subscriptions (Address_Set& multicast_addresses)
     }
 }
 
-// ****************************************************************
-
 TAO_ECG_Mcast_EH::Observer::Observer (TAO_ECG_Mcast_EH* eh)
   :  eh_ (eh)
 {
 }
 
 void
-TAO_ECG_Mcast_EH::Observer::update_consumer (
-    const RtecEventChannelAdmin::ConsumerQOS& sub)
+TAO_ECG_Mcast_EH::Observer::update_consumer (RtecEventChannelAdmin::ConsumerQOS const &sub)
 {
   if (this->eh_)
+  {
     this->eh_->update_consumer (sub);
+  }
 }
 
 void
-TAO_ECG_Mcast_EH::Observer::update_supplier (
-    const RtecEventChannelAdmin::SupplierQOS&)
+TAO_ECG_Mcast_EH::Observer::update_supplier (RtecEventChannelAdmin::SupplierQOS const &)
 {
 }
 

@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// ============================================================================
 /**
- *  @file  sfp.h
- *
+ *  @file sfp.h
  *  @author  Nagarajan Surendran <naga@cs.wustl.edu>
  */
-// ============================================================================
 
 #ifndef TAO_AV_SFP_H
 #define TAO_AV_SFP_H
@@ -26,7 +21,6 @@
 #include "ace/SOCK_Dgram.h"
 #include "ace/INET_Addr.h"
 
-
 #define TAO_SFP_MAGIC_NUMBER_LEN 4
 #define TAO_SFP_MESSAGE_TYPE_OFFSET 5
 #define TAO_SFP_WRITEV_MAX 128
@@ -42,11 +36,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_SFP_Fragment_Node
 {
 public:
-  TAO_SFP_Fragment_Node () : data_ (0) {}
+  TAO_SFP_Fragment_Node () = default;
   flowProtocol::fragment fragment_info_;
-  ACE_Message_Block *data_;
-  friend bool operator< (const TAO_SFP_Fragment_Node& left,
-                         const TAO_SFP_Fragment_Node& right);
+  ACE_Message_Block *data_ {};
+  friend bool operator< (TAO_SFP_Fragment_Node const &left,
+                         TAO_SFP_Fragment_Node const &right);
 };
 
 /**
@@ -61,14 +55,16 @@ public:
      num_fragments_ (0)
     {}
   int last_received_;
-  size_t num_fragments_;
+  size_t num_fragments_ {};
   TAO_AV_frame_info frame_info;
   ACE_Ordered_MultiSet<TAO_SFP_Fragment_Node> fragment_set_;
 };
 
-typedef ACE_Ordered_MultiSet_Iterator<TAO_SFP_Fragment_Node> FRAGMENT_SET_ITERATOR;
-typedef ACE_Hash_Map_Manager<CORBA::ULong,TAO_SFP_Fragment_Table_Entry*,ACE_Null_Mutex> TAO_SFP_Fragment_Table;
-typedef ACE_Hash_Map_Manager<CORBA::ULong,TAO_SFP_Fragment_Table*,ACE_Null_Mutex> TAO_SFP_Fragment_Table_Map;
+using FRAGMENT_SET_ITERATOR = ACE_Ordered_MultiSet_Iterator<TAO_SFP_Fragment_Node>;
+using TAO_SFP_Fragment_Table =
+  ACE_Hash_Map_Manager<CORBA::ULong, TAO_SFP_Fragment_Table_Entry *, ACE_Null_Mutex>;
+using TAO_SFP_Fragment_Table_Map =
+  ACE_Hash_Map_Manager<CORBA::ULong, TAO_SFP_Fragment_Table *, ACE_Null_Mutex>;
 
 /**
  * @class TAO_SFP_Frame_State
@@ -78,17 +74,22 @@ class TAO_AV_Export TAO_SFP_Frame_State
 {
 public:
   TAO_SFP_Frame_State ();
+  TAO_SFP_Frame_State (TAO_SFP_Frame_State const &) = delete;
+  TAO_SFP_Frame_State (TAO_SFP_Frame_State &&) = delete;
+  TAO_SFP_Frame_State &operator= (TAO_SFP_Frame_State const &) = delete;
+  TAO_SFP_Frame_State &operator= (TAO_SFP_Frame_State &&) = delete;
   CORBA::Boolean is_complete ();
 
   int reset ();
 
+  /// InputCDR used to decode the message.
   TAO_InputCDR cdr;
   // This is the InputCDR that will be used to decode the message.
   flowProtocol::frameHeader frame_header_;
   flowProtocol::fragment fragment_;
   flowProtocol::frame frame_;
   CORBA::Boolean more_fragments_;
-  ACE_Message_Block *frame_block_;
+  ACE_Message_Block *frame_block_ {};
   // boolean flags indicating that there are more fragments.
   ACE_Message_Block static_frame_;
   TAO_SFP_Fragment_Table_Map fragment_table_map_;
@@ -104,10 +105,10 @@ class TAO_AV_Core;
 class TAO_AV_Export TAO_SFP_Base
 {
 public:
-  // default arguments to pass to use for the ORB
+  /// Default arguments passed to the ORB.
   static const char TAO_SFP_ORB_ARGUMENTS[];
 
-  // SFP magic numbers
+  /// SFP magic numbers.
   static const char TAO_SFP_MAGIC_NUMBER[];
   static const char TAO_SFP_FRAGMENT_MAGIC_NUMBER[];
   static const char TAO_SFP_START_MAGIC_NUMBER[];
@@ -139,6 +140,10 @@ public:
   };
 
   TAO_SFP_Base ();
+  TAO_SFP_Base (TAO_SFP_Base const &) = delete;
+  TAO_SFP_Base (TAO_SFP_Base &&) = delete;
+  TAO_SFP_Base &operator= (TAO_SFP_Base const &) = delete;
+  TAO_SFP_Base &operator= (TAO_SFP_Base &&) = delete;
   static CORBA::Boolean start_frame (CORBA::Octet flags,
                                      flowProtocol::MsgType type,
                                      TAO_OutputCDR &msg);
@@ -161,7 +166,7 @@ public:
 
   static int send_message (TAO_AV_Transport *transport,
                            TAO_OutputCDR &stream,
-                           ACE_Message_Block *mb = 0);
+                           ACE_Message_Block *mb = nullptr);
   static int peek_message_type (TAO_AV_Transport *transport,
                                 flowProtocol::MsgType &type);
   static int read_start_message (TAO_AV_Transport *transport,
@@ -202,8 +207,8 @@ public:
   static ACE_Message_Block* check_all_fragments (TAO_SFP_Fragment_Table_Entry *fragment_entry);
 
 protected:
+  /// Dumps the buffer to the screen.
   static void dump_buf (char *buf,int n);
-  // dumps the buffer to the screen.
 };
 
 /**
@@ -215,24 +220,27 @@ class TAO_AV_Export TAO_SFP_Object  : public TAO_AV_Protocol_Object
 public:
   TAO_SFP_Object (TAO_AV_Callback *callback,
                   TAO_AV_Transport *transport);
+  TAO_SFP_Object (TAO_SFP_Object const &) = delete;
+  TAO_SFP_Object (TAO_SFP_Object &&) = delete;
+  TAO_SFP_Object &operator= (TAO_SFP_Object const &) = delete;
+  TAO_SFP_Object &operator= (TAO_SFP_Object &&) = delete;
   // We should add a sfp options parameter.
 
-  virtual ~TAO_SFP_Object ();
-  // Dtor
+  ~TAO_SFP_Object () override;
 
-  virtual int handle_input () = 0;
+  int handle_input () override = 0;
   virtual int send_frame (ACE_Message_Block *frame,
-                          TAO_AV_frame_info *frame_info = 0);
+                          TAO_AV_frame_info *frame_info = nullptr) override;
 
-  virtual int send_frame (const iovec *iov,
+  virtual int send_frame (iovec const *iov,
                           int iovcnt,
-                          TAO_AV_frame_info *frame_info = 0);
+                          TAO_AV_frame_info *frame_info = nullptr) override;
 
-  virtual int send_frame (const char*buf,
-                          size_t len);
+  int send_frame (char const *buf,
+                  size_t len) override;
 
-  virtual int destroy ();
-  virtual int set_policies (const TAO_AV_PolicyList &policies);
+  int destroy () override;
+  int set_policies (TAO_AV_PolicyList const &policies) override;
 
 protected:
   ACE_Message_Block *get_fragment (ACE_Message_Block *&frame,
@@ -255,8 +263,8 @@ class TAO_AV_Export TAO_SFP_Producer_Object : public TAO_SFP_Object
 public:
   TAO_SFP_Producer_Object (TAO_AV_Callback *callback,
                            TAO_AV_Transport *transport,
-                           const char *flow_options);
-  virtual int handle_input ();
+                           char const *flow_options);
+  int handle_input () override;
 protected:
   CORBA::ULong credit_sequence_num_;
 };
@@ -271,7 +279,7 @@ public:
   TAO_SFP_Consumer_Object (TAO_AV_Callback *callback,
                            TAO_AV_Transport *transport,
                            ACE_CString& flow_options);
-  virtual int handle_input ();
+  int handle_input () override;
 };
 
 /**
@@ -282,14 +290,18 @@ class TAO_AV_Export TAO_AV_SFP_Factory : public TAO_AV_Flow_Protocol_Factory
 {
 public:
   TAO_AV_SFP_Factory ();
-  virtual ~TAO_AV_SFP_Factory ();
-  virtual int init (int argc, ACE_TCHAR *argv[]);
-  // Initialization hook.
-  virtual int match_protocol (const char *flow_string);
-  virtual TAO_AV_Protocol_Object* make_protocol_object (TAO_FlowSpec_Entry *entry,
-                                                        TAO_Base_StreamEndPoint *endpoint,
-                                                        TAO_AV_Flow_Handler *handler,
-                                                        TAO_AV_Transport *transport);
+  TAO_AV_SFP_Factory (TAO_AV_SFP_Factory const &) = delete;
+  TAO_AV_SFP_Factory (TAO_AV_SFP_Factory &&) = delete;
+  TAO_AV_SFP_Factory &operator= (TAO_AV_SFP_Factory const &) = delete;
+  TAO_AV_SFP_Factory &operator= (TAO_AV_SFP_Factory &&) = delete;
+  ~TAO_AV_SFP_Factory () override;
+  /// Initialization hook.
+  int init (int argc, ACE_TCHAR *argv[]) override;
+  int match_protocol (char const *flow_string) override;
+  TAO_AV_Protocol_Object *make_protocol_object (TAO_FlowSpec_Entry *entry,
+                                                TAO_Base_StreamEndPoint *endpoint,
+                                                TAO_AV_Flow_Handler *handler,
+                                                TAO_AV_Transport *transport) override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

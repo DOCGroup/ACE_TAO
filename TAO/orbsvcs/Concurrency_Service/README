@@ -1,8 +1,6 @@
-
-
 This file describes how to run the TAO Concurrency Service and its
-accompanying tests.  In addition, it describes the locations of the
-files that make up the service and tests.  For a general description
+accompanying tests. In addition, it describes the locations of the
+files that make up the service and tests. For a general description
 of the directory structure for the services please consult
 
         $TAO_ROOT/docs/orbsvcs.html
@@ -12,9 +10,9 @@ of the directory structure for the services please consult
 HOW TO RUN THE SERVICE
 
 The Concurrency Service server runs in a thread-per-connection
-concurrency model, which is specified by the svc.conf file.  This
+concurrency model, which is specified by the svc.conf file. This
 model is necessary to enable the server to block in a dedicated
-thread, i.e., one for each client.  The concurrency service will not
+thread, i.e., one for each client. The concurrency service will not
 run in the reactive model.
 
 The server itself is located in the
@@ -55,7 +53,7 @@ the following files:
         Concurrency_Utils.{h,cpp} Wrapper around the concurrency
                 server.
 
-The current implementation does not support transactions.  If you'd
+The current implementation does not support transactions. If you'd
 like to add support for transactions to TAO please let us know.
 
 ----------------------------------------
@@ -63,7 +61,7 @@ like to add support for transactions to TAO please let us know.
 THE TESTS
 
 The tests are located in the $TAO_ROOT/orbsvcs/tests/Concurrency
-directory.  There are two types of tests:
+directory. There are two types of tests:
 
         . A simple test -- which tests that it is possible to create
           locks and lock them in all the different lock modes

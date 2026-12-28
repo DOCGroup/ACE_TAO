@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Endpoint_Strategy.h
- *
+ *  @file Endpoint_Strategy.h
  *  @author Sumedh Mungee <sumedh@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_AV_ENDPOINT_STRATEGY_H
 #define TAO_AV_ENDPOINT_STRATEGY_H
@@ -38,11 +32,13 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_AV_Export TAO_AV_Endpoint_Strategy
 {
 public:
-  /// Constructor
   TAO_AV_Endpoint_Strategy ();
 
-  /// Destructor
   virtual ~TAO_AV_Endpoint_Strategy ();
+  TAO_AV_Endpoint_Strategy (TAO_AV_Endpoint_Strategy const &) = delete;
+  TAO_AV_Endpoint_Strategy &operator= (TAO_AV_Endpoint_Strategy const &) = delete;
+  TAO_AV_Endpoint_Strategy (TAO_AV_Endpoint_Strategy &&) = delete;
+  TAO_AV_Endpoint_Strategy &operator= (TAO_AV_Endpoint_Strategy &&) = delete;
 
   /// Called by the MMDevice, when it needs to create an A type endpoint
   virtual int create_A (AVStreams::StreamEndPoint_A_ptr &stream_endpoint,
@@ -63,7 +59,6 @@ protected:
   AVStreams::VDev_var vdev_;
 };
 
-// ----------------------------------------------------------------------
 /**
  * @class TAO_AV_Endpoint_Process_Strategy
  * @brief Process-based strategy for creating endpoints.
@@ -77,8 +72,11 @@ public:
   /// for the process to be created
   TAO_AV_Endpoint_Process_Strategy (ACE_Process_Options *process_options);
 
-  /// Destructor.
-  virtual ~TAO_AV_Endpoint_Process_Strategy ();
+  ~TAO_AV_Endpoint_Process_Strategy () override;
+  TAO_AV_Endpoint_Process_Strategy (TAO_AV_Endpoint_Process_Strategy const &) = delete;
+  TAO_AV_Endpoint_Process_Strategy &operator= (TAO_AV_Endpoint_Process_Strategy const &) = delete;
+  TAO_AV_Endpoint_Process_Strategy (TAO_AV_Endpoint_Process_Strategy &&) = delete;
+  TAO_AV_Endpoint_Process_Strategy &operator= (TAO_AV_Endpoint_Process_Strategy &&) = delete;
 
   /// creates a new child process, and waits on a semaphore
   /// until the child process has finished creating the endpoints
@@ -103,7 +101,7 @@ protected:
   CosNaming::NamingContext_var naming_context_;
 
   /// Name and arguments for the process to be created
-  ACE_Process_Options *process_options_;
+  ACE_Process_Options *process_options_ {};
 
   /// name of this host used for resolving unique names.
   char host_[MAXHOSTNAMELEN];
@@ -113,8 +111,6 @@ protected:
 };
 
 
-// ----------------------------------------------------------------------
-
 /**
  * @class TAO_AV_Endpoint_Process_Strategy_A
  * @brief Process-based strategy to create "A" type endpoints
@@ -123,22 +119,22 @@ class TAO_AV_Export TAO_AV_Endpoint_Process_Strategy_A
   : public TAO_AV_Endpoint_Process_Strategy
 {
 public:
-  /// Constructor
   TAO_AV_Endpoint_Process_Strategy_A (ACE_Process_Options *process_options);
 
-  /// Destructor.
-  virtual ~TAO_AV_Endpoint_Process_Strategy_A ();
+  ~TAO_AV_Endpoint_Process_Strategy_A () override;
+  TAO_AV_Endpoint_Process_Strategy_A (TAO_AV_Endpoint_Process_Strategy_A const &) = delete;
+  TAO_AV_Endpoint_Process_Strategy_A &operator= (TAO_AV_Endpoint_Process_Strategy_A const &) = delete;
+  TAO_AV_Endpoint_Process_Strategy_A (TAO_AV_Endpoint_Process_Strategy_A &&) = delete;
+  TAO_AV_Endpoint_Process_Strategy_A &operator= (TAO_AV_Endpoint_Process_Strategy_A &&) = delete;
 
 protected:
   /// Creates an "A" type stream endpoint, and a vdev
-  virtual int create_A (AVStreams::StreamEndPoint_A_ptr &stream_endpoint,
-                        AVStreams::VDev_ptr &vdev);
+  int create_A (AVStreams::StreamEndPoint_A_ptr &stream_endpoint,
+                AVStreams::VDev_ptr &vdev) override;
 
   /// Gets the "A" type stream endpoint from the child process
-  virtual int get_stream_endpoint ();
+  int get_stream_endpoint () override;
 };
-
-// ----------------------------------------------------------------------
 
 /**
  * @class TAO_AV_Endpoint_Process_Strategy_B
@@ -148,20 +144,21 @@ class TAO_AV_Export TAO_AV_Endpoint_Process_Strategy_B
   : public TAO_AV_Endpoint_Process_Strategy
 {
 public:
-  /// Constructor
   TAO_AV_Endpoint_Process_Strategy_B (ACE_Process_Options *process_options);
 
-  /// Destructor.
-  virtual ~TAO_AV_Endpoint_Process_Strategy_B ();
+  ~TAO_AV_Endpoint_Process_Strategy_B () override;
+  TAO_AV_Endpoint_Process_Strategy_B (TAO_AV_Endpoint_Process_Strategy_B const &) = delete;
+  TAO_AV_Endpoint_Process_Strategy_B &operator= (TAO_AV_Endpoint_Process_Strategy_B const &) = delete;
+  TAO_AV_Endpoint_Process_Strategy_B (TAO_AV_Endpoint_Process_Strategy_B &&) = delete;
+  TAO_AV_Endpoint_Process_Strategy_B &operator= (TAO_AV_Endpoint_Process_Strategy_B &&) = delete;
 
 protected:
   /// Creates a "B" type stream endpoint, and a vdev
-  virtual int create_B (AVStreams::StreamEndPoint_B_ptr &stream_endpoint,
-                        AVStreams::VDev_ptr &vdev);
-
+  int create_B (AVStreams::StreamEndPoint_B_ptr &stream_endpoint,
+                AVStreams::VDev_ptr &vdev) override;
 
   /// Gets the object reference of the "B" type streamendpoint.
-  virtual int get_stream_endpoint ();
+  int get_stream_endpoint () override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

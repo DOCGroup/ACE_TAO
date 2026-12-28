@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- *  @file   Storable_File_Guard.cpp
- *
+ *  @file Storable_File_Guard.cpp
  *  @author Rich Seibel (seibelr@ociweb.com)
  *  @author Byron Harris (harrisb@ociweb.com)
  */
-//=============================================================================
 
 #include "tao/Storable_File_Guard.h"
 #include "tao/Storable_Base.h"
@@ -30,7 +27,7 @@ TAO::Storable_File_Guard::
 }
 
 void
-TAO::Storable_File_Guard::init_no_load(Method_Type method_type)
+TAO::Storable_File_Guard::init_no_load (Method_Type method_type)
 {
   ACE_CString mode;
   this->rwflags_ = 0;
@@ -112,7 +109,7 @@ TAO::Storable_File_Guard::reload ()
     }
   else if ( ! this->is_loaded_from_stream () || (rwflags_ & mode_write) )
     {
-      bool file_has_data = fl_->exists ();
+      bool const file_has_data = fl_->exists ();
 
       if (fl_->open () != 0)
         {
@@ -129,7 +126,7 @@ TAO::Storable_File_Guard::reload ()
       // unlocked/closed before we leave this class
       closed_ = 0;
 
-      if (file_has_data && ! this->is_loaded_from_stream ())
+      if (file_has_data && !this->is_loaded_from_stream ())
         {
           this->load ();
         }
@@ -137,7 +134,7 @@ TAO::Storable_File_Guard::reload ()
 }
 
 void
-TAO::Storable_File_Guard::init(Method_Type method_type)
+TAO::Storable_File_Guard::init (Method_Type method_type)
 {
   this->init_no_load (method_type);
   this->reload ();
@@ -187,7 +184,6 @@ TAO::Storable_File_Guard::release ()
       fl_->close ();
       closed_ = 1;
     }
-
 }
 
 TAO::Storable_Base &
@@ -199,7 +195,7 @@ TAO::Storable_File_Guard::peer ()
 int
 TAO::Storable_File_Guard::load ()
 {
-  int result = 0;
+  int result {};
   if (!this->use_backup_)
     { // Not using a backup file. Just attempt to
       // load from the stream and return.
@@ -212,7 +208,7 @@ TAO::Storable_File_Guard::load ()
       // Attempt to load from the stream from the primary.
       result = this->load_from_stream ();
     }
-  catch (const Storable_Read_Exception &ex)
+  catch (Storable_Read_Exception const &ex)
     { // Failed to load from primary.
       ACE_CString state_str = Storable_Base::state_as_string (ex.get_state());
 
@@ -220,7 +216,7 @@ TAO::Storable_File_Guard::load ()
                      ACE_TEXT ("TAO: (%P|%t) ERROR: State %s ")
                      ACE_TEXT ("encountered reading persistent ")
                      ACE_TEXT ("state from file\n%s\n"),
-                     state_str.c_str (), ex.get_file_name().c_str ()));
+                     state_str.c_str (), ex.get_file_name ().c_str ()));
 
       // The following opens the backup file, and copies it
       // to the primary file location.
@@ -237,7 +233,7 @@ TAO::Storable_File_Guard::load ()
             { // Load the data from the newly restored primary.
               result = this->load_from_stream ();
             }
-          catch (const Storable_Read_Exception&)
+          catch (Storable_Read_Exception const &)
             { // Still having trouble reading from the file. Time to bail.
               TAOLIB_ERROR ((LM_ERROR,
                              ACE_TEXT ("TAO: (%P|%t) ERROR: Unable to restore ")
@@ -255,7 +251,6 @@ TAO::Storable_File_Guard::load ()
                          ACE_TEXT ("backup file\n")));
           throw;
         }
-
     }
 
   // Return a result value for the load operation.

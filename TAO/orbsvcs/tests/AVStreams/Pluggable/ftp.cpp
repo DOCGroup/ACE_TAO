@@ -2,6 +2,7 @@
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
+#include <memory>
 
 ACE_High_Res_Timer last_frame_sent_time;
 // The time taken for sending a frmae and preparing for the next frame
@@ -9,41 +10,37 @@ ACE_High_Res_Timer last_frame_sent_time;
 ACE_Time_Value inter_frame_time;
 // The time that should lapse between two consecutive frames sent.
 
-FTP_Client_Callback::FTP_Client_Callback ()
-{
-}
+FTP_Client_Callback::FTP_Client_Callback () = default;
 
-FTP_Client_StreamEndPoint::FTP_Client_StreamEndPoint ()
-{
-}
+FTP_Client_StreamEndPoint::FTP_Client_StreamEndPoint () = default;
 
 int
-FTP_Client_StreamEndPoint::get_callback (const char *,
+FTP_Client_StreamEndPoint::get_callback (char const *,
                                          TAO_AV_Callback *&callback)
 {
   // Create and return the clienmt application callback and return to the AVStreams
   // for further upcalls.
-  callback = &this->callback_;
+  callback = std::addressof (this->callback_);
   return 0;
 }
 
 int
-FTP_Client_StreamEndPoint::set_protocol_object (const char *,
+FTP_Client_StreamEndPoint::set_protocol_object (char const *,
                                                 TAO_AV_Protocol_Object *object)
 {
-  // Set the client protocol object corresponding to the transport protocol selected.
   CLIENT::instance ()->set_protocol_object (object);
   return 0;
 }
 
 Client::Client ()
-  :client_mmdevice_ (&endpoint_strategy_),
+  :client_mmdevice_ (std::addressof (endpoint_strategy_)),
    count_ (0),
-   address_ (0),
-   peer_addr_str_ (0),
-   fp_ (0),
+   address_ (nullptr),
+   peer_addr_str_ (nullptr),
+   fp_ (nullptr),
    protocol_ (ACE_OS::strdup ("UDP")),
-   frame_rate_ (30)
+   frame_rate_ (30),
+   protocol_object_ (nullptr)
 {
   this->mb.size (BUFSIZ);
 }
@@ -60,7 +57,7 @@ Client::parse_args (int argc,
                     ACE_TCHAR *argv[])
 {
   // Parse command line arguments
-  ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:l:a:p:r:sd"));
+  ACE_Get_Opt opts (argc, argv, ACE_TEXT ("f:l:a:p:r:sd"));
 
   this->use_sfp_ = 0;
 
@@ -88,7 +85,7 @@ Client::parse_args (int argc,
           this->use_sfp_ = 1;
           break;
         case 'd':
-          TAO_debug_level++;
+          ++TAO_debug_level;
           break;
         default:
           ACE_DEBUG ((LM_DEBUG,"Unknown Option\n"));
@@ -137,7 +134,7 @@ Client::bind_to_server ()
 
   CosNaming::Name server_mmdevice_name (1);
   server_mmdevice_name.length (1);
-  server_mmdevice_name [0].id = CORBA::string_dup ("Server_MMDevice");
+  server_mmdevice_name[0].id = CORBA::string_dup ("Server_MMDevice");
 
   // Resolve the server object reference from the Naming Service
   CORBA::Object_var server_mmdevice_obj =
@@ -147,9 +144,11 @@ Client::bind_to_server ()
     AVStreams::MMDevice::_narrow (server_mmdevice_obj.in ());
 
   if (CORBA::is_nil (this->server_mmdevice_.in ()))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Could not resolve Server_MMdevice in Naming service <%s>\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Could not resolve Server_MMdevice in Naming service <%s>\n"),
+                        -1);
+    }
 
   return 0;
 }
@@ -164,7 +163,7 @@ Client::init (int argc,
   CORBA::String_var ior;
 
   // Initialize the endpoint strategy with the orb and poa.
-  this->endpoint_strategy_.init(TAO_AV_CORE::instance ()->orb (),
+  this->endpoint_strategy_.init (TAO_AV_CORE::instance ()->orb (),
                                 TAO_AV_CORE::instance ()->poa ());
 
   // Parse the command line arguments
@@ -258,7 +257,7 @@ Client::init (int argc,
 
   AVStreams::flowSpec flow_spec (1);
   flow_spec.length (1);
-  flow_spec [0] = CORBA::string_dup (entry.entry_to_string ());
+  flow_spec[0] = CORBA::string_dup (entry.entry_to_string ());
 
   AVStreams::MMDevice_var client_mmdevice =
     this->client_mmdevice_._this ();
@@ -271,7 +270,9 @@ Client::init (int argc,
                                  flow_spec);
 
   if (bind_result == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,"streamctrl::bind_devs failed\n"),-1);
+  {
+    ACE_ERROR_RETURN ((LM_ERROR, "streamctrl::bind_devs failed\n"), -1);
+  }
 
   return 0;
 }
@@ -284,13 +285,15 @@ Client::pace_data ()
   this->frame_rate_ = CLIENT::instance ()->frame_rate ();
 
   // Time within which a frame should be sent.
-  double frame_time = 1/ (double) this->frame_rate_;
+  double const frame_time = 1/ (double) this->frame_rate_;
 
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "Frame Time ONE = %f\n Frame Rate = %d\n",
-                frame_time,
-                this->frame_rate_));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Frame Time ONE = %f\n Frame Rate = %d\n",
+                  frame_time,
+                  this->frame_rate_));
+    }
 
   // The time between two consecutive frames.
   inter_frame_time.set (frame_time);
@@ -323,7 +326,6 @@ Client::pace_data ()
                     ACE_DEBUG ((LM_DEBUG,"Handle_Start:End of file\n"));
                   break;
                 }
-
             }
 
           this->mb.wr_ptr (n);
@@ -371,7 +373,7 @@ Client::pace_data ()
             ACE_ERROR_RETURN ((LM_ERROR,
                                "send failed:%p","FTP_Client_Flow_Handler::send\n"),
                               -1);
-          ACE_DEBUG ((LM_DEBUG,"Client::pace_data buffer sent successfully\n"));
+          ACE_DEBUG ((LM_DEBUG, "Client::pace_data buffer sent successfully\n"));
 
           // Reset the mb.
           this->mb.reset ();
@@ -384,11 +386,12 @@ Client::pace_data ()
       // Shut the orb down.
       TAO_AV_CORE::instance ()->orb ()->shutdown (0);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client::pace_data Failed");
       return -1;
     }
+
   return 0;
 }
 
@@ -430,8 +433,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
-
+  catch (CORBA::Exception const &ex)
     {
     ex._tao_print_exception ("Client Failed\n");
     return -1;

@@ -1,15 +1,11 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    sender.h
+ *  @file sender.h
  *
- *  This application reads data from a file and sends it to s
+ *  @brief This application reads data from a file and sends it to s
  *  receiver.
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "Connection_Manager.h"
@@ -49,14 +45,14 @@ public:
    * to close down the connection. Also called when the distributer
    * tears down the connection when it switches to a new sender.
    */
-  int handle_destroy ();
+  int handle_destroy () override;
 
   /// Accessor methods for the flowname of the callback
   ACE_CString &flowname ();
-  void flowname (const ACE_CString &flowname);
+  void flowname (ACE_CString const &flowname);
 
 private:
-  //// Flowname of the callback.
+  /// Callback flow name.
   ACE_CString flowname_;
 };
 
@@ -70,28 +66,25 @@ class Sender_StreamEndPoint : public TAO_Client_StreamEndPoint
 public:
   //// Create the application callback and return its handle to
   //// AVStreams for further application callbacks.
-  int get_callback (const char *flowname,
-                    TAO_AV_Callback *&callback);
+  int get_callback (char const *flowname,
+                    TAO_AV_Callback *&callback) override;
 
-  //// Set protocol object corresponding to the transport protocol
-  //// chosen.
-  int set_protocol_object (const char *flowname,
-                           TAO_AV_Protocol_Object *object);
+  /// Set the protocol object selected for the transport.
+  int set_protocol_object (char const *flowname,
+                           TAO_AV_Protocol_Object *object) override;
 
-  //// Perform application specific actions before accepting new
-  //// connections.
-  CORBA::Boolean handle_preconnect (AVStreams::flowSpec &flowspec);
+  /// Handle stream setup before accepting a new connection.
+  CORBA::Boolean handle_preconnect (AVStreams::flowSpec &flowspec) override;
 
 protected:
-  //// Application callback.
+  /// Application callback.
   Sender_Callback callback_;
 };
 
-typedef TAO_AV_Endpoint_Reactive_Strategy_A
+using SENDER_ENDPOINT_STRATEGY = TAO_AV_Endpoint_Reactive_Strategy_A
           <Sender_StreamEndPoint,
            TAO_VDev,
-           AV_Null_MediaCtrl>
-        SENDER_ENDPOINT_STRATEGY;
+           AV_Null_MediaCtrl>;
 
 /**
  * @class Sender
@@ -107,30 +100,33 @@ public:
   //// Constructor
   Sender ();
 
-  //// Destructor
   ~Sender ();
+  Sender (Sender const &) = delete;
+  Sender &operator= (Sender const &) = delete;
+  Sender (Sender &&) = delete;
+  Sender &operator= (Sender &&) = delete;
 
   void shut_down ();
 
-  //// Method to initialize the various data components.
+  /// Initialize sender state and establish the streams.
   int init (int argc,
             ACE_TCHAR *argv[]);
 
-  //// Method to pace and send data from a file.
+  /// Pace and send data from the input file.
   int pace_data ();
 
-  //// Accessor to the connection manager.
+  /// Access the connection manager.
   Connection_Manager &connection_manager ();
 
 private:
-  //// Method to parse the command line arguments.
+  /// Parse command-line arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
-  //// The endpoint strategy used by the sender.
+  /// Endpoint strategy used by the sender.
   SENDER_ENDPOINT_STRATEGY endpoint_strategy_;
 
   //// The sender MMDevice.
-  TAO_MMDevice *sender_mmdevice_;
+  TAO_MMDevice *sender_mmdevice_ {};
 
   //// Number of frames sent.
   int frame_count_;

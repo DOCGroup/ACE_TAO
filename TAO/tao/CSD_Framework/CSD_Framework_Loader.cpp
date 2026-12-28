@@ -1,19 +1,10 @@
-// -*- C++ -*-
 #include "tao/CSD_Framework/CSD_Framework_Loader.h"
 #include "tao/CSD_Framework/CSD_Object_Adapter_Factory.h"
 #include "tao/CSD_Framework/CSD_Strategy_Repository.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_CSD_Framework_Loader::TAO_CSD_Framework_Loader ()
-  : initialized_ (false)
-{
-}
-
-TAO_CSD_Framework_Loader::~TAO_CSD_Framework_Loader ()
-{
-}
-
+TAO_CSD_Framework_Loader::~TAO_CSD_Framework_Loader () = default;
 
 int
 TAO_CSD_Framework_Loader::static_init ()
@@ -41,7 +32,6 @@ TAO_CSD_Framework_Loader::init (int, ACE_TCHAR* [])
 
   return 0;
 }
-
 
 /////////////////////////////////////////////////////////////////////
 

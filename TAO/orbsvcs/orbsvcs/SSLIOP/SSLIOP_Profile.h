@@ -1,16 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file SSLIOP_Profile.h
- *
- *  SSLIOP profile specific processing
- *
+ *  @brief SSLIOP profile specific processing
  *  @author Carlos O'Ryan <coryan@uci.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SSLIOP_PROFILE_H
 #define TAO_SSLIOP_PROFILE_H
@@ -33,7 +26,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 //   namespace SSLIOP
 //   {
     /**
-     * @class Profile
+     * @class TAO_SSLIOP_Profile
      *
      * @brief This class defines the protocol specific attributes
      *        required for locating ORBs over a TCP/IP network, using
@@ -47,35 +40,37 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
     public:
       /// Profile constructor, same as above except the object_key has
       /// already been marshaled.
-      TAO_SSLIOP_Profile (const ACE_INET_Addr & addr,
-                          const TAO::ObjectKey & object_key,
-                          const TAO_GIOP_Message_Version & version,
+      TAO_SSLIOP_Profile (ACE_INET_Addr const & addr,
+                          TAO::ObjectKey const & object_key,
+                          TAO_GIOP_Message_Version const & version,
                           TAO_ORB_Core * orb_core,
-                          const ::SSLIOP::SSL * ssl_component);
+                          ::SSLIOP::SSL const * ssl_component);
 
       ///  Profile constructor, this is the most efficient since it
       /// doesn't require any address resolution processing.
-      TAO_SSLIOP_Profile (const char *host,
+      TAO_SSLIOP_Profile (char const *host,
                           CORBA::UShort port,
-                          const TAO::ObjectKey & object_key,
-                          const ACE_INET_Addr & addr,
-                          const TAO_GIOP_Message_Version & version,
+                          TAO::ObjectKey const & object_key,
+                          ACE_INET_Addr const & addr,
+                          TAO_GIOP_Message_Version const & version,
                           TAO_ORB_Core * orb_core,
-                          const ::SSLIOP::SSL * ssl_component);
+                          ::SSLIOP::SSL const * ssl_component);
 
       /// Create profile with the given SSLIOP tagged component.
       TAO_SSLIOP_Profile (TAO_ORB_Core * orb_core,
-                          const ::SSLIOP::SSL * ssl_component);
+                          ::SSLIOP::SSL const * ssl_component);
 
       /// Profile constructor. ssl_only != 0 will force secure
       /// connections, pnly.
       TAO_SSLIOP_Profile (TAO_ORB_Core * orb_core, int ssl_only = 0);
 
 
-      // = Please see Profile.h for the documentation of these methods.
-      virtual int decode (TAO_InputCDR& cdr);
-      virtual int encode_endpoints ();
-      virtual TAO_Endpoint *endpoint ();
+      /// @name Profile.h overrides
+      /// @{
+      int decode (TAO_InputCDR& cdr) override;
+      int encode_endpoints () override;
+      TAO_Endpoint *endpoint () override;
+      /// @}
 
       /**
        * Override parse_string() from the base class to update the SSL
@@ -85,7 +80,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
        * Initialize this object using the given input string.
        * URL-style string contain only one endpoint.
        */
-      virtual void parse_string (const char * string);
+      void parse_string (char const * string) override;
 
       /**
        * Add @a endp to this profile's list of endpoints (it is
@@ -95,28 +90,26 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
        */
       void add_endpoint (TAO_SSLIOP_Endpoint * endp);
 
-
       /**
        * Remove @a endp from this profile's list of endpoints.
        */
       void remove_endpoint (TAO_SSLIOP_Endpoint * endp);
 
-      void remove_generic_endpoint (TAO_Endpoint *ep);
+      void remove_generic_endpoint (TAO_Endpoint *ep) override;
 
     protected:
-      /// Destructor.
       /**
        * Protected destructor to enforce proper memory management
        * through the reference counting mechanism.
        */
-      ~TAO_SSLIOP_Profile ();
+      ~TAO_SSLIOP_Profile () override;
 
       /// Profile equivalence template method.
       /**
        * @see TAO_Profile::do_is_equivalent()
        */
-      virtual CORBA::Boolean do_is_equivalent (
-        const TAO_Profile * other_profile);
+      CORBA::Boolean do_is_equivalent (
+        TAO_Profile const * other_profile) override;
 
     private:
       /**

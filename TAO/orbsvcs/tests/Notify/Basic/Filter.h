@@ -1,14 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   Filter.h
- *
- * Filter test any supplier to any consumer.
- *
+ *  @file Filter.h
+ * @brief Filter test any supplier to any consumer.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_TESTS_FILTER_H
 #define NOTIFY_TESTS_FILTER_H
@@ -27,13 +21,15 @@ class Filter;
 class Filter : public Notify_Test_Client
 {
 public:
-  // Initialization and termination code
+  /// @name Initialization and termination
+  /// @{
   Filter ();
-  virtual ~Filter ();
+  ~Filter () override;
+  /// @}
 
   /// initialization.
   int init (int argc,
-            ACE_TCHAR *argv []);
+            ACE_TCHAR *argv []) override;
 
   /// Run the test.
   void run_test ();
@@ -73,13 +69,11 @@ protected:
   CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin_;
 
   /// Consumer.
-  TAO_Notify_Tests_PushConsumer* consumer_;
+  TAO_Notify_Tests_PushConsumer* consumer_ {};
 
   /// Supplier.
-  TAO_Notify_Tests_PushSupplier* supplier_;
+  TAO_Notify_Tests_PushSupplier* supplier_ {};
 };
-
-/***************************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

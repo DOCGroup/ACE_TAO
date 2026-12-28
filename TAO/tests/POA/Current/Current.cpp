@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file     Current.cpp
+ *  @file Current.cpp
  *
- *   This program tests if accessing the POA current before the
+ *   @brief This program tests if accessing the POA current before the
  *   RootPOA can cause any problems.
  *
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "tao/ORB.h"
 #include "tao/PortableServer/PortableServer.h"
@@ -17,7 +13,7 @@
 #include "ace/Log_Msg.h"
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -40,9 +36,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,
                   "%s successful\n",
-                  argv[0]));
+                  argv [0]));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

@@ -1,4 +1,3 @@
-// -*- C++ -*-
 // Ossama Othman <ossama@uci.edu>
 
 #include "ace/FILE_Connector.h"
@@ -9,7 +8,7 @@
 #include "ace/OS_NS_string.h"
 
 Iterator_Handler::Iterator_Handler ()
-  : file_ (ACE_sap_any_cast (const ACE_FILE_Addr &)),
+  : file_ (ACE_sap_any_cast (ACE_FILE_Addr const&)),
     file_io_ (),
     contents_ (),
     metadata_ (),
@@ -26,8 +25,7 @@ Iterator_Handler::~Iterator_Handler ()
 }
 
 void
-Iterator_Handler::next_chunk (CORBA::Boolean pending_data,
-                              const Web_Server::Chunk_Type &chunk_data)
+Iterator_Handler::next_chunk (CORBA::Boolean pending_data, Web_Server::Chunk_Type const& chunk_data)
 {
   if (pending_data)
     {
@@ -45,7 +43,9 @@ Iterator_Handler::next_chunk (CORBA::Boolean pending_data,
           return;
         }
       else
+      {
         this->offset_ += chunk->length ();
+      }
 
       this->contents_->sendc_next_chunk (this->ami_handler_.in (),
                                          this->offset_);
@@ -74,10 +74,9 @@ Iterator_Handler::destroy ()
   this->deactivate ();
 }
 
-
 void
 Iterator_Handler::run (int *request_count,
-                       const char *pathname,
+                       char const *pathname,
                        Web_Server::Iterator_Factory_ptr factory)
 {
   if (request_count != 0)
@@ -99,7 +98,7 @@ Iterator_Handler::run (int *request_count,
 
 void
 Iterator_Handler::initialize_content_iterator
-  (const char *pathname,
+  (char const *pathname,
    Web_Server::Iterator_Factory_ptr factory)
 {
   // Obtain a Content Iterator for the desired file.
@@ -112,16 +111,20 @@ Iterator_Handler::initialize_content_iterator
 
   if (connector.connect (this->file_io_,
                          this->file_,
-                         0,
+                         nullptr,
                          ACE_Addr::sap_any,
                          0,
                          O_CREAT | O_TRUNC | O_WRONLY,
                          ACE_DEFAULT_FILE_PERMS) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("Could not open file %p\n"),
-                this->file_.get_path_name ()));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("Could not open file %p\n"),
+                  this->file_.get_path_name ()));
+    }
   else
+  {
     (*this->request_count_)++;
+  }
 }
 
 void
@@ -139,13 +142,11 @@ Iterator_Handler::deactivate ()
   poa->deactivate_object (oid.in ());
 }
 
-
 int
 Iterator_Handler::get_viewer (char *viewer,
                               size_t length)
 {
-  const char *content_type =
-    this->metadata_->content_type.in ();
+  char const *const content_type = this->metadata_->content_type.in ();
 
   if (ACE_OS::strcasecmp (content_type, "text/html") == 0)
     {
@@ -198,10 +199,12 @@ Iterator_Handler::get_viewer (char *viewer,
         ACE_OS::strcpy (viewer, xv);
     }
   else
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Unsupported MIME type: <%s>\n"),
-                       content_type),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Unsupported MIME type: <%s>\n"),
+                         content_type),
+                        -1);
+    }
 
   return 0;
 }
@@ -213,10 +216,12 @@ Iterator_Handler::spawn_viewer ()
 
   if (this->get_viewer (viewer,
                         sizeof viewer) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Problem determining which external ")
-                       ACE_TEXT ("viewer to use.\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Problem determining which external ")
+                         ACE_TEXT ("viewer to use.\n")),
+                        -1);
+    }
 
   // Set up the command line that will be used when spawning the
   // external viewer.
@@ -225,7 +230,7 @@ Iterator_Handler::spawn_viewer ()
                      viewer,
                      this->file_.get_path_name ());
 
-  pid_t result = ACE_Process_Manager::instance ()->spawn (opts);
+  pid_t const result = ACE_Process_Manager::instance ()->spawn (opts);
 
   switch (result)
     {

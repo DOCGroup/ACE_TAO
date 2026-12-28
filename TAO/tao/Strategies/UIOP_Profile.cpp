@@ -14,12 +14,11 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_ctype.h"
 #include <cstring>
+#include <memory>
 
-static const char prefix_[] = "uiop";
+static char const prefix_[] = "uiop";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-const char TAO_UIOP_Profile::object_key_delimiter_ = '|';
 
 char
 TAO_UIOP_Profile::object_key_delimiter () const
@@ -27,30 +26,28 @@ TAO_UIOP_Profile::object_key_delimiter () const
   return TAO_UIOP_Profile::object_key_delimiter_;
 }
 
-TAO_UIOP_Profile::TAO_UIOP_Profile (const ACE_UNIX_Addr &addr,
-                                    const TAO::ObjectKey &object_key,
-                                    const TAO_GIOP_Message_Version &version,
+TAO_UIOP_Profile::TAO_UIOP_Profile (ACE_UNIX_Addr const &addr,
+                                    TAO::ObjectKey const &object_key,
+                                    TAO_GIOP_Message_Version const &version,
                                     TAO_ORB_Core *orb_core)
   : TAO_Profile (TAO_TAG_UIOP_PROFILE,
                  orb_core,
                  object_key,
                  version),
-    endpoint_ (addr),
-    count_ (1)
+    endpoint_ (addr)
 {
 }
 
-TAO_UIOP_Profile::TAO_UIOP_Profile (const char *,
-                                    const TAO::ObjectKey &object_key,
-                                    const ACE_UNIX_Addr &addr,
-                                    const TAO_GIOP_Message_Version &version,
+TAO_UIOP_Profile::TAO_UIOP_Profile (char const *,
+                                    TAO::ObjectKey const &object_key,
+                                    ACE_UNIX_Addr const &addr,
+                                    TAO_GIOP_Message_Version const &version,
                                     TAO_ORB_Core *orb_core)
   : TAO_Profile (TAO_TAG_UIOP_PROFILE,
                  orb_core,
                  object_key,
                  version),
-    endpoint_ (addr),
-    count_ (1)
+    endpoint_ (addr)
 {
 }
 
@@ -59,8 +56,7 @@ TAO_UIOP_Profile::TAO_UIOP_Profile (TAO_ORB_Core *orb_core)
                  orb_core,
                  TAO_GIOP_Message_Version (TAO_DEF_GIOP_MAJOR,
                                            TAO_DEF_GIOP_MINOR)),
-    endpoint_ (),
-    count_ (1)
+    endpoint_ ()
 {
 }
 
@@ -68,10 +64,10 @@ TAO_UIOP_Profile::~TAO_UIOP_Profile ()
 {
   // Clean up the list of endpoints since we own it.
   // Skip the head, since it is not dynamically allocated.
-  TAO_Endpoint *tmp = 0;
+  TAO_Endpoint *tmp {};
 
   for (TAO_Endpoint *next = this->endpoint ()->next ();
-       next != 0;
+       next != nullptr;
        next = tmp)
     {
       tmp = next->next ();
@@ -82,7 +78,7 @@ TAO_UIOP_Profile::~TAO_UIOP_Profile ()
 TAO_Endpoint*
 TAO_UIOP_Profile::endpoint ()
 {
-  return &this->endpoint_;
+  return std::addressof (this->endpoint_);
 }
 
 CORBA::ULong
@@ -92,7 +88,7 @@ TAO_UIOP_Profile::endpoint_count () const
 }
 
 void
-TAO_UIOP_Profile::parse_string_i (const char *string)
+TAO_UIOP_Profile::parse_string_i (char const *string)
 {
   if (!string || !*string)
     {
@@ -130,7 +126,6 @@ TAO_UIOP_Profile::parse_string_i (const char *string)
                    CORBA::COMPLETED_NO);
     }
 
-
   // Pull off the "rendezvous point" part of the objref
   // Copy the string because we are going to modify it...
   CORBA::String_var copy (string);
@@ -138,7 +133,7 @@ TAO_UIOP_Profile::parse_string_i (const char *string)
   char *start = copy.inout ();
   char *cp = std::strchr (start, this->object_key_delimiter_);
 
-  if (cp == 0)
+  if (cp == nullptr)
     {
       throw ::CORBA::INV_OBJREF (
                    CORBA::SystemException::_tao_minor_code (
@@ -148,7 +143,7 @@ TAO_UIOP_Profile::parse_string_i (const char *string)
       // No rendezvous point specified
     }
 
-  CORBA::ULong length = cp - start;
+  CORBA::ULong const length = cp - start;
 
   CORBA::String_var rendezvous = CORBA::string_alloc (length);
 
@@ -175,24 +170,30 @@ TAO_UIOP_Profile::parse_string_i (const char *string)
 }
 
 CORBA::Boolean
-TAO_UIOP_Profile::do_is_equivalent (const TAO_Profile *other_profile)
+TAO_UIOP_Profile::do_is_equivalent (TAO_Profile const *other_profile)
 {
-  const TAO_UIOP_Profile *op =
-    dynamic_cast <const TAO_UIOP_Profile *> (other_profile);
+  TAO_UIOP_Profile const *op =
+    dynamic_cast <TAO_UIOP_Profile const *> (other_profile);
 
-  if (op == 0)
+  if (op == nullptr)
+  {
     return false;
+  }
 
   // Check endpoints equivalence.
-  const TAO_UIOP_Endpoint *other_endp = &op->endpoint_;
-  for (TAO_UIOP_Endpoint *endp = &this->endpoint_;
-       endp != 0;
+  TAO_UIOP_Endpoint const *other_endp = std::addressof (op->endpoint_);
+  for (TAO_UIOP_Endpoint *endp = std::addressof (this->endpoint_);
+       endp != nullptr;
        endp = endp->next_)
     {
       if (endp->is_equivalent (other_endp))
-        other_endp = other_endp->next_;
+        {
+          other_endp = other_endp->next_;
+        }
       else
+      {
         return false;
+      }
     }
 
   return true;
@@ -202,9 +203,9 @@ CORBA::ULong
 TAO_UIOP_Profile::hash (CORBA::ULong max)
 {
   // Get the hashvalue for all endpoints.
-  CORBA::ULong hashval = 0;
-  for (TAO_UIOP_Endpoint *endp = &this->endpoint_;
-       endp != 0;
+  CORBA::ULong hashval {};
+  for (TAO_UIOP_Endpoint *endp = std::addressof (this->endpoint_);
+       endp != nullptr;
        endp = endp->next_)
     {
       hashval += endp->hash ();
@@ -213,7 +214,7 @@ TAO_UIOP_Profile::hash (CORBA::ULong max)
   hashval += this->version_.minor;
   hashval += this->tag ();
 
-  const TAO::ObjectKey &ok =
+  TAO::ObjectKey const &ok =
     this->ref_object_key_->object_key ();
 
   if (ok.length () >= 4)
@@ -233,9 +234,8 @@ TAO_UIOP_Profile::add_endpoint (TAO_UIOP_Endpoint *endp)
   endp->next_ = this->endpoint_.next_;
   this->endpoint_.next_ = endp;
 
-  this->count_++;
+  ++this->count_;
 }
-
 
 char *
 TAO_UIOP_Profile::to_string () const
@@ -244,21 +244,21 @@ TAO_UIOP_Profile::to_string () const
   TAO::ObjectKey::encode_sequence_to_string (key.inout(),
                                             this->ref_object_key_->object_key ());
 
-  u_int buflen = (8 /* "corbaloc" */ +
-                  1 /* colon separator */ +
-                  ACE_OS::strlen (::prefix_) +
-                  1 /* colon separator */ +
-                  1 /* major version */ +
-                  1 /* decimal point */ +
-                  1 /* minor version */ +
-                  1 /* `@' character */ +
-                  ACE_OS::strlen (this->endpoint_.rendezvous_point ()) +
-                  1 /* object key separator */ +
-                  ACE_OS::strlen (key.in ()));
+  u_int const buflen = (8 /* "corbaloc" */ +
+                        1 /* colon separator */ +
+                        std::strlen (::prefix_) +
+                        1 /* colon separator */ +
+                        1 /* major version */ +
+                        1 /* decimal point */ +
+                        1 /* minor version */ +
+                        1 /* `@' character */ +
+                        std::strlen (this->endpoint_.rendezvous_point ()) +
+                        1 /* object key separator */ +
+                        std::strlen (key.in ()));
 
   char * buf = CORBA::string_alloc (buflen);
 
-  static const char digits [] = "0123456789";
+  static char const digits [] = "0123456789";
 
   ACE_OS::sprintf (buf,
                    "corbaloc:%s:%c.%c@%s%c%s",
@@ -271,7 +271,7 @@ TAO_UIOP_Profile::to_string () const
   return buf;
 }
 
-const char *
+char const *
 TAO_UIOP_Profile::prefix ()
 {
   return ::prefix_;
@@ -280,7 +280,7 @@ TAO_UIOP_Profile::prefix ()
 int
 TAO_UIOP_Profile::decode_profile (TAO_InputCDR& cdr)
 {
-  char *rendezvous = 0;
+  char *rendezvous {};
 
   // Get rendezvous_point
   if (cdr.read_string (rendezvous) == 0)
@@ -326,7 +326,9 @@ TAO_UIOP_Profile::create_profile_body (TAO_OutputCDR &encap) const
 
   // OCTET SEQUENCE for object key
   if (this->ref_object_key_)
-    encap << this->ref_object_key_->object_key ();
+    {
+      encap << this->ref_object_key_->object_key ();
+    }
   else
     {
       TAOLIB_ERROR ((LM_ERROR,
@@ -336,7 +338,9 @@ TAO_UIOP_Profile::create_profile_body (TAO_OutputCDR &encap) const
 
   if (this->version_.major > 1
       || this->version_.minor > 0)
+  {
     this->tagged_components ().encode (encap);
+  }
 }
 
 int
@@ -351,8 +355,8 @@ TAO_UIOP_Profile::encode_endpoints ()
   TAO_UIOPEndpointSequence endpoints;
   endpoints.length (this->count_);
 
-  TAO_UIOP_Endpoint *endpoint = &this->endpoint_;
-  for (size_t i = 0;
+  TAO_UIOP_Endpoint *endpoint = std::addressof (this->endpoint_);
+  for (size_t i {};
        i < this->count_;
        ++i)
     {
@@ -366,7 +370,9 @@ TAO_UIOP_Profile::encode_endpoints ()
   TAO_OutputCDR out_cdr;
   if ((out_cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER)) == 0
       || (out_cdr << endpoints) == 0)
+  {
     return -1;
+  }
 
   this->set_tagged_components (out_cdr);
 
@@ -381,23 +387,27 @@ TAO_UIOP_Profile::decode_endpoints ()
 
   if (this->tagged_components_.get_component (tagged_component))
     {
-      const CORBA::Octet *buf =
+      CORBA::Octet const *buf =
         tagged_component.component_data.get_buffer ();
 
-      TAO_InputCDR in_cdr (reinterpret_cast <const char*>(buf),
+      TAO_InputCDR in_cdr (reinterpret_cast <char const *>(buf),
                            tagged_component.component_data.length ());
 
       // Extract the Byte Order.
       CORBA::Boolean byte_order;
       if ((in_cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+      {
         return -1;
+      }
       in_cdr.reset_byte_order (static_cast<int>(byte_order));
 
       // Extract endpoints sequence.
       TAO_UIOPEndpointSequence endpoints;
 
       if ((in_cdr >> endpoints) == 0)
+      {
         return -1;
+      }
 
       // Get the priority of the first endpoint (head of the list.
       // It's other data is extracted as part of the standard profile
@@ -414,7 +424,7 @@ TAO_UIOP_Profile::decode_endpoints ()
            i > 0;
            --i)
         {
-          TAO_UIOP_Endpoint *endpoint = 0;
+          TAO_UIOP_Endpoint *endpoint {};
           ACE_NEW_RETURN (endpoint,
                           TAO_UIOP_Endpoint,
                           -1);
@@ -434,7 +444,6 @@ TAO_UIOP_Profile::decode_endpoints ()
                               ACE_TEXT ("TAO (%P|%t) UIOP_Profile::decode_endpoints - ")
                               ACE_TEXT ("ACE_UNIX_Addr::set() failed\n")));
                 }
-
             }
           endpoint->priority (endpoints[i].priority);
         }

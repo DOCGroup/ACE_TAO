@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   CEC_ProxyPullSupplier.h
- *
+ *  @file CEC_ProxyPullSupplier.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_PROXYPULLSUPPLIER_H
 #define TAO_CEC_PROXYPULLSUPPLIER_H
@@ -40,26 +34,29 @@ class TAO_CEC_ProxyPullConsumer;
  * remember that this class is used to communicate with a
  * PullConsumer, so, in effect, this is the ambassador for a
  * consumer inside the event channel.
- * = MEMORY MANAGEMENT
+ * @par Memory Management
  * It does not assume ownership of the TAO_CEC_Dispatching object.
  * It makes a copy of the ConsumerQOS and the consumer object
  * reference.
- * = LOCKING
+ * @par Locking
  * Locking is strategized, the event channel acts as a factory for
  * the locking strategies.
  */
 class TAO_Event_Serv_Export TAO_CEC_ProxyPullSupplier : public POA_CosEventChannelAdmin::ProxyPullSupplier
 {
 public:
-  typedef CosEventChannelAdmin::ProxyPullSupplier_ptr _ptr_type;
-  typedef CosEventChannelAdmin::ProxyPullSupplier_var _var_type;
+  using _ptr_type = CosEventChannelAdmin::ProxyPullSupplier_ptr;
+  using _var_type = CosEventChannelAdmin::ProxyPullSupplier_var;
 
-  /// constructor...
   TAO_CEC_ProxyPullSupplier (TAO_CEC_EventChannel* event_channel,
-                             const ACE_Time_Value &timeout);
+                             ACE_Time_Value const &timeout);
 
-  /// destructor...
-  virtual ~TAO_CEC_ProxyPullSupplier ();
+  ~TAO_CEC_ProxyPullSupplier () override;
+
+  TAO_CEC_ProxyPullSupplier (TAO_CEC_ProxyPullSupplier const &) = delete;
+  TAO_CEC_ProxyPullSupplier (TAO_CEC_ProxyPullSupplier &&) = delete;
+  TAO_CEC_ProxyPullSupplier &operator= (TAO_CEC_ProxyPullSupplier const &) = delete;
+  TAO_CEC_ProxyPullSupplier &operator= (TAO_CEC_ProxyPullSupplier &&) = delete;
 
   /// Activate in the POA
   virtual void activate (
@@ -90,24 +87,27 @@ public:
   CORBA::Boolean consumer_non_existent (CORBA::Boolean_out disconnected);
 
   /// Push an event into the queue.
-  void push (const CORBA::Any &event);
+  void push (CORBA::Any const &event);
 
-  // = The CosEventChannelAdmin::ProxyPullSupplier methods...
-  virtual void connect_pull_consumer (
-                CosEventComm::PullConsumer_ptr pull_consumer);
-  virtual CORBA::Any * pull ();
-  virtual CORBA::Any * try_pull (CORBA::Boolean_out has_event);
-  virtual void disconnect_pull_supplier ();
+  /// @name The CosEventChannelAdmin::ProxyPullSupplier methods
+  /// @{
+  void connect_pull_consumer (CosEventComm::PullConsumer_ptr pull_consumer) override;
+  CORBA::Any *pull () override;
+  CORBA::Any *try_pull (CORBA::Boolean_out has_event) override;
+  void disconnect_pull_supplier () override;
 
   /// Increment and decrement the reference count.
   CORBA::ULong _incr_refcnt ();
   CORBA::ULong _decr_refcnt ();
 
-  // = The Servant methods
-  virtual PortableServer::POA_ptr _default_POA ();
-  virtual void _add_ref ();
-  virtual void _remove_ref ();
+  /// @}
+  /// @name The Servant methods
+  /// @{
+  PortableServer::POA_ptr _default_POA () override;
+  void _add_ref () override;
+  void _remove_ref () override;
 
+  /// @}
 protected:
   /// Set the consumer, used by some implementations to change the
   /// policies used when invoking operations on the consumer.
@@ -127,12 +127,12 @@ protected:
 
 private:
   /// The Event Channel that owns this object.
-  TAO_CEC_EventChannel* event_channel_;
+  TAO_CEC_EventChannel* event_channel_ {};
 
   ACE_Time_Value timeout_;
 
   /// The locking strategy.
-  ACE_Lock* lock_;
+  ACE_Lock* lock_ {};
 
   /// The reference count.
   CORBA::ULong refcount_;

@@ -1,5 +1,3 @@
-
-
     TTCP for c_version and ACE-wrappers
     ----------------------------------------------------
 
@@ -31,6 +29,3 @@ LD_LIBRARY_PATH=/project/adaptive/ACE_wrappers/build/SunOS5.4/ace
 
 Ehab S. Al-Shaer
 6/30/1995
-
-
-

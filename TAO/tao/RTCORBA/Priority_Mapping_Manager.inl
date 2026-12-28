@@ -1,12 +1,10 @@
-// -*- C++ -*-
+#include <memory>
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// *************************************************************
 // Inline operations for class TAO_Priority_Mapping_Manager_var
-// *************************************************************
 
 ACE_INLINE
-TAO_Priority_Mapping_Manager_var::TAO_Priority_Mapping_Manager_var () // default constructor
+TAO_Priority_Mapping_Manager_var::TAO_Priority_Mapping_Manager_var ()
   : ptr_ (TAO_Priority_Mapping_Manager::_nil ())
 {}
 
@@ -28,7 +26,7 @@ TAO_Priority_Mapping_Manager_var::TAO_Priority_Mapping_Manager_var (const ::TAO_
 {}
 
 ACE_INLINE
-TAO_Priority_Mapping_Manager_var::~TAO_Priority_Mapping_Manager_var () // destructor
+TAO_Priority_Mapping_Manager_var::~TAO_Priority_Mapping_Manager_var ()
 {
   CORBA::release (this->ptr_);
 }
@@ -44,7 +42,7 @@ TAO_Priority_Mapping_Manager_var::operator= (TAO_Priority_Mapping_Manager_ptr p)
 ACE_INLINE TAO_Priority_Mapping_Manager_var &
 TAO_Priority_Mapping_Manager_var::operator= (const ::TAO_Priority_Mapping_Manager_var &p)
 {
-  if (this != &p)
+  if (this != std::addressof (p))
   {
     CORBA::release (this->ptr_);
     this->ptr_ = ::TAO_Priority_Mapping_Manager::_duplicate (p.ptr ());
@@ -53,7 +51,7 @@ TAO_Priority_Mapping_Manager_var::operator= (const ::TAO_Priority_Mapping_Manage
 }
 
 ACE_INLINE
-TAO_Priority_Mapping_Manager_var::operator const ::TAO_Priority_Mapping_Manager_ptr &() const // cast
+TAO_Priority_Mapping_Manager_var::operator ::TAO_Priority_Mapping_Manager_ptr const &() const // cast
 {
   return this->ptr_;
 }
@@ -134,10 +132,7 @@ TAO_Priority_Mapping_Manager_var::upcast (void *src)
   return *tmp;
 }
 
-
-// *************************************************************
 // Inline operations for class TAO_Priority_Mapping_Manager_out
-// *************************************************************
 
 ACE_INLINE
 TAO_Priority_Mapping_Manager_out::TAO_Priority_Mapping_Manager_out (TAO_Priority_Mapping_Manager_ptr &p)

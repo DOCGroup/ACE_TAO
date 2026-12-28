@@ -1,16 +1,9 @@
-// -*- C++ -*-
-
-//===========================================================================
 /**
- *  @file     SCIOP_Endpoint.h
- *
- *  SCIOP implementation of PP Framework Endpoint interface.
- *
+ *  @file SCIOP_Endpoint.h
+ *  @brief SCIOP implementation of PP Framework Endpoint interface.
  *  @author  Jason Cohen, Lockheed Martin ATL  <jcohen@atl.lmco.com>
  *  @author  Keith O'Hara, Lockheed Martin ATL
  */
-//==========================================================================
-
 
 #ifndef TAO_SCIOP_ENDPOINT_H
 #define TAO_SCIOP_ENDPOINT_H
@@ -44,58 +37,59 @@ class TAO_SCIOP_Connection_Handler;
 class TAO_Strategies_Export TAO_SCIOP_Endpoint : public TAO_Endpoint
 {
 public:
-  // @todo Lose these friends!
+  TAO_SCIOP_Endpoint &operator= (TAO_SCIOP_Endpoint const &) = delete;
+  TAO_SCIOP_Endpoint (TAO_SCIOP_Endpoint &&) = delete;
+  TAO_SCIOP_Endpoint &operator= (TAO_SCIOP_Endpoint &&) = delete;
+  /// @todo Lose these friends!
   friend class TAO_SCIOP_Profile;
   friend class TAO_SSLIOP_Profile;
 
-  /// Default constructor.
   TAO_SCIOP_Endpoint ();
 
   /// Constructor.  This is the most efficient constructor since it
   /// does not require any address resolution processing.
-  TAO_SCIOP_Endpoint (const char *host,
+  TAO_SCIOP_Endpoint (char const *host,
                       CORBA::UShort port,
-                      const ACE_INET_Addr &addr,
+                      ACE_INET_Addr const &addr,
                       CORBA::Short priority = TAO_INVALID_PRIORITY);
 
-  /// Constructor.
-  TAO_SCIOP_Endpoint (const ACE_INET_Addr &addr,
+  TAO_SCIOP_Endpoint (ACE_INET_Addr const &addr,
                      int use_dotted_decimal_addresses);
 
   /// Constructor.  This constructor is used when decoding endpoints.
-  TAO_SCIOP_Endpoint (const char *host,
+  TAO_SCIOP_Endpoint (char const *host,
                      CORBA::UShort port,
                      CORBA::Short priority);
+  ~TAO_SCIOP_Endpoint () override = default;
 
-  /// Destructor.
-  ~TAO_SCIOP_Endpoint () = default;
-
-  // = Implementation of abstract TAO_Endpoint methods.  See
-  // Endpoint.h for their documentation.
-
-  virtual TAO_Endpoint *next ();
-  virtual int addr_to_string (char *buffer, size_t length);
-  virtual TAO_Endpoint *duplicate ();
+  /// @name TAO_Endpoint methods
+  /// Please check the documentation in Endpoint.h for details.
+  /// @{
+  TAO_Endpoint *next () override;
+  int addr_to_string (char *buffer, size_t length) override;
+  TAO_Endpoint *duplicate () override;
 
   /// Return true if this endpoint is equivalent to @a other_endpoint.  Two
   /// endpoints are equivalent if their port and host are the same.
-  virtual CORBA::Boolean is_equivalent (const TAO_Endpoint *other_endpoint);
+  CORBA::Boolean is_equivalent (TAO_Endpoint const *other_endpoint) override;
 
   /// Return a hash value for this object.
-  virtual CORBA::ULong hash ();
+  CORBA::ULong hash () override;
+  /// @}
 
-  // = SCIOP_Endpoint-specific methods.
+  /// @name SCIOP-specific methods
+  /// @{
 
-  /// Return a reference to the <object_addr>.
-  const ACE_INET_Addr &object_addr () const;
+  /// Return a reference to the @c object_addr.
+  ACE_INET_Addr const &object_addr () const;
 
   /// Return a pointer to the host string.  This object maintains
   /// ownership of this string.
-  const char *host () const;
+  char const *host () const;
 
-  /// Copy the string @a h into <host_> and return the resulting pointer.
+  /// Copy the string @a h into @c host_ and return the resulting pointer.
   /// This object maintains ownership of this string.
-  const char *host (const char *h);
+  char const *host (char const *h);
 
   /// Return the port number.
   CORBA::UShort port () const;
@@ -107,11 +101,12 @@ public:
   bool is_preferred_network () const;
 
   /// Return the preferred network if any.
-  const char *preferred_network () const;
+  char const *preferred_network () const;
+  /// @}
 
 private:
   /// Helper method for setting INET_Addr.
-  int set (const ACE_INET_Addr &addr,
+  int set (ACE_INET_Addr const &addr,
            int use_dotted_decimal_addresses);
 
   /// Helper method for object_addr ().
@@ -127,31 +122,30 @@ private:
    * accidentally. Clients should only use duplicate () to make a deep
    * copy
    */
-  TAO_SCIOP_Endpoint (const TAO_SCIOP_Endpoint &);
-
+  TAO_SCIOP_Endpoint (TAO_SCIOP_Endpoint const &);
 
   /// String representing the host name.
   CORBA::String_var host_;
 
   /// TCP port number.
-  CORBA::UShort port_;
+  CORBA::UShort port_ {683};
 
-  /// Cached instance of <ACE_INET_Addr> for use in making
+  /// Cached instance of @c ACE_INET_Addr for use in making
   /// invocations, etc.
   mutable ACE_INET_Addr object_addr_;
 
   /// Flag to indicate if the address has been resolved and set.
-  mutable int object_addr_set_;
+  mutable int object_addr_set_ {};
 
   /// Preferred path for this endpoint.
   TAO::IIOP_Endpoint_Info preferred_path_;
 
   /// Is this endpoint created encodable as part of the IOR?
-  bool is_encodable_;
+  bool is_encodable_ {true};
 
   /// SCIOP Endpoints can be strung into a list.  Return the next
   /// endpoint in the list, if any.
-  TAO_SCIOP_Endpoint *next_;
+  TAO_SCIOP_Endpoint *next_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

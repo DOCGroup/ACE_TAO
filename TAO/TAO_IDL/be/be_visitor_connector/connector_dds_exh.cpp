@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    connector_dds_exh.cpp
- *
- *  Visitor generating code for DDS Connectors in the exec impl header.
- *
+ *  @file connector_dds_exh.cpp
+ *  @brief Visitor generating code for DDS Connectors in the exec impl header.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "connector.h"
 
@@ -22,6 +17,8 @@
 #include "ast_typedef.h"
 #include "ast_native.h"
 
+#include <memory>
+
 be_visitor_connector_dds_exh::be_visitor_connector_dds_exh (
       be_visitor_context *ctx)
   : be_visitor_connector_dds_ex_base (ctx)
@@ -33,9 +30,7 @@ be_visitor_connector_dds_exh::be_visitor_connector_dds_exh (
   export_macro_ = be_global->conn_export_macro ();
 }
 
-be_visitor_connector_dds_exh::~be_visitor_connector_dds_exh ()
-{
-}
+be_visitor_connector_dds_exh::~be_visitor_connector_dds_exh () = default;
 
 int
 be_visitor_connector_dds_exh::visit_connector (be_connector *node)
@@ -51,17 +46,11 @@ be_visitor_connector_dds_exh::visit_connector (be_connector *node)
     }
 
   // If we have a connector within a templated module
-  if (! this->t_args_.is_empty ())
+  if (!this->t_args_.empty ())
     {
       // Generate all needed dds_traits
-      for (FE_Utils::T_ARGLIST::CONST_ITERATOR i (this->t_args_);
-          !i.done ();
-          i.advance ())
+      for (AST_Decl *d : this->t_args_)
         {
-          AST_Decl **item = nullptr;
-          i.next (item);
-          AST_Decl *d = *item;
-
           if (this->is_dds_type (node, d))
             {
               this->gen_dds_traits (d);
@@ -72,7 +61,7 @@ be_visitor_connector_dds_exh::visit_connector (be_connector *node)
       this->gen_connector_traits ();
 
       os_ << be_nl_2
-          << "class " << this->export_macro_.c_str () << " "
+          << "class " << this->export_macro_ << " "
           << this->node_->local_name () << "_exec_i" << be_idt_nl
           << ": public " << this->base_tname_ << "_Connector_T";
 
@@ -81,16 +70,10 @@ be_visitor_connector_dds_exh::visit_connector (be_connector *node)
       os_ << "CCM_" << this->node_->flat_name ()
           << "_Traits," << be_nl;
 
-      size_t slot = 1UL;
+      size_t slot = 1;
 
-      for (FE_Utils::T_ARGLIST::CONST_ITERATOR i (this->t_args_);
-          !i.done ();
-          i.advance (), ++slot)
+      for (AST_Decl *d : this->t_args_)
         {
-          AST_Decl **item = nullptr;
-          i.next (item);
-          AST_Decl *d = *item;
-
           if (this->is_dds_type (node, d))
             {
               os_ << d->flat_name ()
@@ -101,11 +84,11 @@ be_visitor_connector_dds_exh::visit_connector (be_connector *node)
               os_ << d->name ();
             }
 
-          bool needs_bool = false;
-          bool is_fixed = false;
-          FE_Utils::T_Param_Info *param = nullptr;
+          bool needs_bool {};
+          bool is_fixed {};
+          FE_Utils::T_Param_Info *param {};
 
-          if (this->t_params_->get (param, slot - 1) != 0)
+          if (slot - 1 >= this->t_params_->size ())
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  ACE_TEXT ("be_visitor_connector_dds_exh::")
@@ -113,6 +96,7 @@ be_visitor_connector_dds_exh::visit_connector (be_connector *node)
                                  ACE_TEXT ("template param fetch failed\n ")),
                                 -1);
             }
+          param = std::addressof ((*this->t_params_)[slot - 1]);
 
           if (d->node_type () == AST_Decl::NT_typedef)
             {
@@ -147,6 +131,8 @@ be_visitor_connector_dds_exh::visit_connector (be_connector *node)
             {
               os_ << "," << be_nl;
             }
+
+          ++slot;
         }
 
       os_ << ">";
@@ -169,15 +155,9 @@ be_visitor_connector_dds_exh::visit_connector (be_connector *node)
   /// also done in visit_mirror_port(), but we must also do
   /// it here to catch a port interface that didn't come to
   /// us from an extended port or mirror port.
-  for (ACE_Unbounded_Queue<be_interface *>::ITERATOR iter (
-        this->port_ifaces_);
-      !iter.done ();
-      iter.advance ())
+  for (be_interface *iface : this->port_ifaces_)
     {
-      be_interface **item = nullptr;
-      iter.next (item);
-
-      (*item)->dds_connector_traits_done (false);
+      iface->dds_connector_traits_done (false);
     }
 
   return 0;
@@ -195,7 +175,7 @@ be_visitor_connector_dds_exh::visit_mirror_port (
   /// Reuse the code in the base class to flip the
   /// facet/receptacle elements in the scope. We will end up
   /// in visit_provides() and visit_uses() below.
-  int status =
+  int const status =
     this->be_visitor_component_scope::visit_mirror_port (node);
 
   if (status != 0)
@@ -212,15 +192,9 @@ be_visitor_connector_dds_exh::visit_mirror_port (
 
   /// Unset the flags in the port interfaces list so
   /// they can be used again in another port.
-  for (ACE_Unbounded_Queue<be_interface *>::ITERATOR iter (
-         this->port_ifaces_);
-       !iter.done ();
-       iter.advance ())
+  for (be_interface *iface : this->port_ifaces_)
     {
-      be_interface **item = nullptr;
-      iter.next (item);
-
-      (*item)->dds_connector_traits_done (false);
+      iface->dds_connector_traits_done (false);
     }
 
   return 0;
@@ -252,7 +226,7 @@ int
 be_visitor_connector_dds_exh::visit_attribute (
   be_attribute *node)
 {
-  AST_Decl::NodeType nt =
+  AST_Decl::NodeType const nt =
     ScopeAsDecl (node->defined_in ())->node_type ();
 
   /// We are interested in attributes in extended ports
@@ -263,9 +237,9 @@ be_visitor_connector_dds_exh::visit_attribute (
     }
 
   os_ << be_nl
-      << "typedef "
-      << node->field_type ()->full_name () << " "
-      << node->local_name ()->get_string () << "_type;";
+      << "using " << node->local_name ()->get_string ()
+      << "_type = "
+      << node->field_type ()->full_name () << ";";
 
   return 0;
 }
@@ -280,7 +254,7 @@ be_visitor_connector_dds_exh::gen_dds_traits (AST_Decl *datatype)
     (comp_scope->node_type () == AST_Decl::NT_root);
 
   UTL_ScopedName *dt_name = datatype->name ();
-  BE_GlobalData::DDS_IMPL the_dds_impl = be_global->dds_impl ();
+  BE_GlobalData::DDS_IMPL const the_dds_impl = be_global->dds_impl ();
 
   if (the_dds_impl != BE_GlobalData::DDS_NONE)
     {
@@ -288,66 +262,66 @@ be_visitor_connector_dds_exh::gen_dds_traits (AST_Decl *datatype)
           << "struct " << datatype->flat_name () << "_DDS_Traits" << be_nl
           << "{" << be_idt_nl
           << "static const char* get_type_name () { return \"" << dt_name << "\"; };" << be_nl
-          << "typedef ::" << dt_name << " value_type;" << be_nl
-          << "typedef ::" << dt_name;
+          << "using value_type = ::" << dt_name << ";" << be_nl
+          << "using dds_seq_type = ::" << dt_name;
 
       if (the_dds_impl == BE_GlobalData::NDDS)
         {
           os_ << "RTI";
         }
 
-      os_ << "Seq dds_seq_type;" << be_nl;
+      os_ << "Seq;" << be_nl;
 
       if (the_dds_impl == BE_GlobalData::NDDS)
         {
-          os_ << "typedef ::" << dt_name
-              << "TypeSupport type_support;" << be_nl;
+          os_ << "using type_support = ::" << dt_name
+              << "TypeSupport;" << be_nl;
         }
       else if (the_dds_impl == BE_GlobalData::COREDX)
         {
-          os_ << "typedef ::" << dt_name
-              << "TypeSupport type_support;" << be_nl;
+          os_ << "using type_support = ::" << dt_name
+              << "TypeSupport;" << be_nl;
         }
       else if (the_dds_impl == BE_GlobalData::OPENDDS)
         {
-          os_ << "typedef ::" << dt_name
-              << "TypeSupportImpl type_support;" << be_nl;
+          os_ << "using type_support = ::" << dt_name
+              << "TypeSupportImpl;" << be_nl;
         }
 
       if (the_dds_impl == BE_GlobalData::NDDS)
         {
-          os_ << "typedef ::DDS_SampleInfoSeq sampleinfo_seq_type;" << be_nl
-              << "typedef ::DDS_SampleInfo sampleinfo_type;" << be_nl;
+          os_ << "using sampleinfo_seq_type = ::DDS_SampleInfoSeq;" << be_nl
+              << "using sampleinfo_type = ::DDS_SampleInfo;" << be_nl;
         }
       else if (the_dds_impl == BE_GlobalData::COREDX)
         {
-          os_ << "typedef ::DDS_SampleInfoSeq sampleinfo_seq_type;" << be_nl
-              << "typedef ::DDS_SampleInfo sampleinfo_type;" << be_nl;
+          os_ << "using sampleinfo_seq_type = ::DDS_SampleInfoSeq;" << be_nl
+              << "using sampleinfo_type = ::DDS_SampleInfo;" << be_nl;
         }
       else if (the_dds_impl == BE_GlobalData::OPENDDS)
         {
-          os_ << "typedef ::DDS::SampleInfoSeq sampleinfo_seq_type;" << be_nl
-              << "typedef ::DDS::SampleInfo sampleinfo_type;" << be_nl;
+          os_ << "using sampleinfo_seq_type = ::DDS::SampleInfoSeq;" << be_nl
+              << "using sampleinfo_type = ::DDS::SampleInfo;" << be_nl;
         }
 
-      os_ << "typedef ::" << dt_name
-          << "DataWriter datawriter_type;" << be_nl
-          << "typedef ::" << dt_name
-          << "DataReader datareader_type;" << be_nl;
+      os_ << "using datawriter_type = ::" << dt_name
+          << "DataWriter;" << be_nl
+          << "using datareader_type = ::" << dt_name
+          << "DataReader;" << be_nl;
 
       if (the_dds_impl == BE_GlobalData::NDDS)
         {
-          os_ << "typedef " << (global_comp ? "" : "::") << comp_scope->full_name ()
-              << "::DataWriter typed_writer_type;" << be_nl
-              << "typedef " << (global_comp ? "" : "::") << comp_scope->full_name ()
-              << "::DataReader typed_reader_type;" ;
+          os_ << "using typed_writer_type = " << (global_comp ? "" : "::")
+              << comp_scope->full_name () << "::DataWriter;" << be_nl
+              << "using typed_reader_type = " << (global_comp ? "" : "::")
+              << comp_scope->full_name () << "::DataReader;";
         }
       else if (the_dds_impl == BE_GlobalData::OPENDDS)
         {
-          os_ << "typedef ::" << dt_name
-              << "DataWriter typed_writer_type;" << be_nl
-              << "typedef ::" << dt_name
-              << "DataReader typed_reader_type;";
+          os_ << "using typed_writer_type = ::" << dt_name
+              << "DataWriter;" << be_nl
+              << "using typed_reader_type = ::" << dt_name
+              << "DataReader;";
         }
 
       os_ << be_uidt_nl << "};";
@@ -360,18 +334,18 @@ be_visitor_connector_dds_exh::gen_connector_traits ()
   AST_Decl *comp_scope =
     ScopeAsDecl (this->node_->defined_in ());
 
-  bool global_comp =
+  bool const global_comp =
     (comp_scope->node_type () == AST_Decl::NT_root);
 
   os_ << be_nl_2
       << "struct CCM_" << this->node_->flat_name ()
       << "_Traits" << be_nl
       << "{" << be_idt_nl
-      << "typedef ::CIAO_" << this->node_->flat_name () << "_Impl::"
-      << this->node_->local_name () << "_Exec base_type;" << be_nl
-      << "typedef " << (global_comp ? "" : "::")
+      << "using base_type = ::CIAO_" << this->node_->flat_name () << "_Impl::"
+      << this->node_->local_name () << "_Exec;" << be_nl
+      << "using context_type = " << (global_comp ? "" : "::")
       << comp_scope->name () << "::CCM_"
-      << this->node_->local_name () << "_Context context_type;"
+      << this->node_->local_name () << "_Context;"
       << be_nl;
 
   if (this->visit_component_scope (this->node_) == -1)
@@ -396,17 +370,16 @@ be_visitor_connector_dds_exh::gen_interface_connector_trait (
   if (!iface->dds_connector_traits_done ())
     {
       AST_Decl *scope = ScopeAsDecl (iface->defined_in ());
-      bool global = (scope->node_type () == AST_Decl::NT_root);
-      const char *smart_scope = (global ? "" : "::");
-      const char *lname = iface->local_name ();
+      bool const global = (scope->node_type () == AST_Decl::NT_root);
+      std::string const smart_scope = global ? "" : "::";
+      std::string const lname = iface->local_name ();
 
       os_ << be_nl
-          << "typedef ::" << scope->name () << smart_scope
-          << (!for_facet ? "" : "CCM_") << lname
-          << " " << port_elem->local_name ()->get_string ()
-          << "_type;";
+          << "using " << port_elem->local_name ()->get_string () << "_type = ::"
+          << scope->name () << smart_scope << (!for_facet ? "" : "CCM_")
+          << lname << ";";
 
       iface->dds_connector_traits_done (true);
-      this->port_ifaces_.enqueue_tail (iface);
+      this->port_ifaces_.push_back (iface);
     }
 }

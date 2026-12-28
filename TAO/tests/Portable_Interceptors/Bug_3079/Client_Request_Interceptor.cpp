@@ -1,5 +1,5 @@
-// -*- C++ -*-
 #include "Client_Request_Interceptor.h"
+#include <cstring>
 #include "testC.h"
 #include "ace/Log_Msg.h"
 #include "tao/AnyTypeCode/TypeCode.h"
@@ -7,8 +7,8 @@
 #include "ace/OS_NS_string.h"
 
 Client_Request_Interceptor::Client_Request_Interceptor (
-  const char *orb_id,
-  const char *first_forward_str, const char *second_forward_str)
+  char const *orb_id,
+  char const *first_forward_str, char const *second_forward_str)
   : orb_id_ (CORBA::string_dup (orb_id)),
     orb_ (),
     request_count_ (0),
@@ -30,8 +30,7 @@ Client_Request_Interceptor::destroy ()
 }
 
 void
-Client_Request_Interceptor::send_request (
-      PortableInterceptor::ClientRequestInfo_ptr)
+Client_Request_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr)
 {
   ++this->request_count_;
 }
@@ -56,17 +55,16 @@ Client_Request_Interceptor::receive_exception (
   ACE_DEBUG ((LM_DEBUG, "received exception %d\n",
               this->exception_count_));
   if (CORBA::is_nil (this->orb_.in ()))
-  {
-    int argc = 0;
-    ACE_TCHAR **argv = 0;
-    this->orb_ = CORBA::ORB_init (argc, argv, this->orb_id_.in ());
-  }
+    {
+      int argc {};
+      ACE_TCHAR **argv {};
+      this->orb_ = CORBA::ORB_init (argc, argv, this->orb_id_.in ());
+    }
 
   if (this->exception_count_ == 1)
     {
       ACE_DEBUG ((LM_DEBUG, "forwarding client to the second server\n"));
-      CORBA::Object_var first_forward =
-        this->orb_->string_to_object (this->first_forward_str_.in ());
+      CORBA::Object_var const first_forward = this->orb_->string_to_object (this->first_forward_str_.in ());
 
       // Notice that this is not a permanent forward.
       throw PortableInterceptor::ForwardRequest (first_forward.in ());
@@ -74,8 +72,7 @@ Client_Request_Interceptor::receive_exception (
   else if (this->exception_count_ == 2)
     {
       ACE_DEBUG ((LM_DEBUG, "forwarding client to the third server\n"));
-      CORBA::Object_var second_forward =
-        this->orb_->string_to_object (this->second_forward_str_.in ());
+      CORBA::Object_var const second_forward = this->orb_->string_to_object (this->second_forward_str_.in ());
 
       // Notice that this is not a permanent forward.
       throw PortableInterceptor::ForwardRequest (second_forward.in ());
@@ -89,8 +86,10 @@ Client_Request_Interceptor::receive_exception (
       tc = ex->type ();
       id = tc->id ();
 
-      if (ACE_OS::strcmp (id, "IDL:omg.org/CORBA/TRANSIENT:1.0") == 0)
-          throw ::CORBA::TRANSIENT (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
+      if (std::strcmp (id, "IDL:omg.org/CORBA/TRANSIENT:1.0") == 0)
+      {
+        throw ::CORBA::TRANSIENT (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
+      }
     }
 }
 

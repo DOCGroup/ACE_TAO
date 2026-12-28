@@ -24,7 +24,9 @@ namespace {
     for (int i = 1; i < argc; ++i) {
       ACE_TString s (argv[i]);
       if (s == ACE_TEXT ("-h") || s == ACE_TEXT ("-help") || s == ACE_TEXT ("--help") || s == ACE_TEXT ("-?"))
+      {
         return false;
+      }
       if (s == ACE_TEXT ("-r")) {
         return true;
       }
@@ -37,7 +39,8 @@ namespace {
   }
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[]) {
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+{
   try {
     ORB_var orb = ORB_init (argc, argv);
 
@@ -48,21 +51,21 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[]) {
 
     ACE_DEBUG((LM_DEBUG, "Controller: Connecting to combined service...\n"));
 
-    Object_var obj = orb->resolve_initial_references("ServiceConfig");
-    ServiceConfigurator_var sc = ServiceConfigurator::_narrow(obj.in());
-    ACE_ASSERT(! is_nil(sc.in()));
+    Object_var obj = orb->resolve_initial_references ("ServiceConfig");
+    ServiceConfigurator_var sc = ServiceConfigurator::_narrow (obj.in ());
+    ACE_ASSERT (!is_nil (sc.in ()));
 
     if (directive.length() > 0) {
       ACE_DEBUG((LM_DEBUG, "Controller: sending directive <%s>...\n", directive.c_str()));
-      sc->process_directive (ACE_TEXT_ALWAYS_CHAR (directive.c_str()));
+      sc->process_directive (ACE_TEXT_ALWAYS_CHAR (directive.c_str ()));
     } else {
       ACE_DEBUG((LM_DEBUG, "Controller: reloading config file...\n"));
-      sc->reconfigure();
+      sc->reconfigure ();
     }
     ACE_DEBUG((LM_DEBUG, "Controller: done.\n"));
 
     return 0;
-  } catch (const CORBA::Exception& e) {
+  } catch (CORBA::Exception const &e) {
     e._tao_print_exception ("Controller:");
   }
   return 1;

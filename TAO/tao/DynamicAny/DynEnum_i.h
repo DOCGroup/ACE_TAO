@@ -1,14 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    DynEnum_i.h
- *
+ *  @file DynEnum_i.h
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
-
 #ifndef TAO_DYNENUM_I_H
 #define TAO_DYNENUM_I_H
 #include /**/ "ace/pre.h"
@@ -41,54 +34,62 @@ class TAO_DynamicAny_Export TAO_DynEnum_i
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
-  TAO_DynEnum_i (CORBA::Boolean allow_truncation=true);
-
-  /// Destructor.
-  ~TAO_DynEnum_i () = default;
+  // = Use copy() or assign() instead of these.
+  TAO_DynEnum_i (TAO_DynEnum_i const &src) = delete;
+  TAO_DynEnum_i &operator= (TAO_DynEnum_i const &src) = delete;
+  TAO_DynEnum_i (TAO_DynEnum_i &&) = delete;
+  TAO_DynEnum_i &operator= (TAO_DynEnum_i &&) = delete;
+  explicit TAO_DynEnum_i (CORBA::Boolean allow_truncation = true);
+  ~TAO_DynEnum_i () override = default;
 
   /// Initialize using just a TypeCode.
   void init (CORBA::TypeCode_ptr tc);
 
   /// Initialize using an Any.
-  void init (const CORBA::Any& any);
+  void init (CORBA::Any const& any);
 
-  // = LocalObject methods.
+  /// @name LocalObject methods
+  /// @{
+
   static TAO_DynEnum_i *_narrow (CORBA::Object_ptr obj);
 
-  // = Functions specific to DynEnum.
+  /// @}
 
-  virtual char * get_as_string ();
+  /// @name Functions specific to DynEnum
+  /// @{
 
-  virtual void set_as_string (const char * value);
+  char * get_as_string () override;
 
-  virtual CORBA::ULong get_as_ulong ();
+  void set_as_string (char const* value) override;
 
-  virtual void set_as_ulong (CORBA::ULong value);
+  CORBA::ULong get_as_ulong () override;
 
-  // = DynAny common functions not implemented in class TAO_DynCommon.
+  void set_as_ulong (CORBA::ULong value) override;
 
-  virtual void from_any (const CORBA::Any & value);
+  /// @}
 
-  virtual CORBA::Any * to_any ();
+  /// @name DynAny common functions not implemented in TAO_DynCommon
+  /// @{
 
-  virtual CORBA::Boolean equal (DynamicAny::DynAny_ptr dyn_any);
+  void from_any (CORBA::Any const& value) override;
 
-  virtual void destroy ();
+  CORBA::Any * to_any () override;
 
-  virtual DynamicAny::DynAny_ptr current_component ();
+  CORBA::Boolean equal (DynamicAny::DynAny_ptr dyn_any) override;
+
+  void destroy () override;
+
+  DynamicAny::DynAny_ptr current_component () override;
+
+  /// @}
 
 private:
-  // Called by both versions of init().
+  /// Called by both versions of init().
   void init_common ();
-
-  // = Use copy() or assign() instead of these.
-  TAO_DynEnum_i (const TAO_DynEnum_i &src) = delete;
-  TAO_DynEnum_i &operator= (const TAO_DynEnum_i &src) = delete;
 
 private:
   /// Current numeric value of the enum.
-  CORBA::ULong value_;
+  CORBA::ULong value_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

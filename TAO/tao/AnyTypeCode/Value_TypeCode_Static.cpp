@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/AnyTypeCode/Value_TypeCode_Static.h"
 #include "tao/AnyTypeCode/TypeCode_Value_Field.h"
 #include "tao/CDR.h"
@@ -55,7 +54,9 @@ TAO::TypeCode::Value<char const *,
     && (enc << this->nfields_);
 
   if (!success)
-    return false;
+    {
+      return false;
+    }
 
   Value_Field<char const *, CORBA::TypeCode_ptr const *> const * const begin =
     &this->fields_[0];
@@ -75,7 +76,9 @@ TAO::TypeCode::Value<char const *,
                        ACE_Utils::truncate_cast<CORBA::ULong> (
                            offset + enc.total_length ()))
           || !(enc << field.visibility))
+      {
         return false;
+      }
     }
 
   return
@@ -117,22 +120,28 @@ TAO::TypeCode::Value<char const *,
     tc->type_modifier ();
 
   if (tc_type_modifier != this->type_modifier_)
-    return false;
+    {
+      return false;
+    }
 
-  CORBA::TypeCode_var rhs_concrete_base_type = tc->concrete_base_type ();
+  CORBA::TypeCode_var const rhs_concrete_base_type = tc->concrete_base_type ();
 
   CORBA::Boolean const equal_concrete_base_types =
     this->equal (rhs_concrete_base_type.in ());
 
   if (!equal_concrete_base_types)
-    return false;
+    {
+      return false;
+    }
 
   CORBA::ULong const tc_nfields = tc->member_count ();
 
   if (tc_nfields != this->nfields_)
-    return false;
+    {
+      return false;
+    }
 
-  for (CORBA::ULong i = 0; i < this->nfields_; ++i)
+  for (CORBA::ULong i {}; i < this->nfields_; ++i)
     {
       Value_Field<char const *, CORBA::TypeCode_ptr const *> const & lhs_field =
         this->fields_[i];
@@ -141,14 +150,18 @@ TAO::TypeCode::Value<char const *,
       CORBA::Visibility const rhs_visibility = tc->member_visibility (i);
 
       if (lhs_visibility != rhs_visibility)
-        return false;
+        {
+          return false;
+        }
 
       char const * const lhs_name =
         Traits<char const *>::get_string (lhs_field.name);
       char const * const rhs_name = tc->member_name (i);
 
       if (std::strcmp (lhs_name, rhs_name) != 0)
-        return false;
+        {
+          return false;
+        }
 
       CORBA::TypeCode_ptr const lhs_tc =
         Traits<char const *>::get_typecode (lhs_field.type);
@@ -159,7 +172,9 @@ TAO::TypeCode::Value<char const *,
         lhs_tc->equal (rhs_tc.in ());
 
       if (!equal_members)
-        return false;
+        {
+          return false;
+        }
     }
 
   return true;
@@ -176,15 +191,19 @@ TAO::TypeCode::Value<char const *,
   CORBA::ValueModifier const tc_type_modifier = tc->type_modifier ();
 
   if (tc_type_modifier != this->type_modifier_)
-    return false;
+    {
+      return false;
+    }
 
-  CORBA::TypeCode_var rhs_concrete_base_type = tc->concrete_base_type ();
+  CORBA::TypeCode_var const rhs_concrete_base_type = tc->concrete_base_type ();
 
   CORBA::Boolean const equivalent_concrete_base_types =
     this->equivalent (rhs_concrete_base_type.in ());
 
   if (!equivalent_concrete_base_types)
-    return false;
+    {
+      return false;
+    }
 
   // Perform a structural comparison, excluding the name() and
   // member_name() operations.
@@ -192,9 +211,11 @@ TAO::TypeCode::Value<char const *,
   CORBA::ULong const tc_nfields = tc->member_count ();
 
   if (tc_nfields != this->nfields_)
-    return false;
+    {
+      return false;
+    }
 
-  for (CORBA::ULong i = 0; i < this->nfields_; ++i)
+  for (CORBA::ULong i {}; i < this->nfields_; ++i)
     {
       Value_Field<char const *,
                   CORBA::TypeCode_ptr const *> const & lhs_field =
@@ -204,7 +225,9 @@ TAO::TypeCode::Value<char const *,
       CORBA::Visibility const rhs_visibility = tc->member_visibility (i);
 
       if (lhs_visibility != rhs_visibility)
-        return false;
+        {
+          return false;
+        }
 
       CORBA::TypeCode_ptr const lhs_tc =
         Traits<char const *>::get_typecode (lhs_field.type);
@@ -213,7 +236,9 @@ TAO::TypeCode::Value<char const *,
       CORBA::Boolean const equiv_types = lhs_tc->equivalent (rhs_tc.in ());
 
       if (!equiv_types)
-        return false;
+        {
+          return false;
+        }
     }
 
   return true;
@@ -236,7 +261,7 @@ TAO::TypeCode::Value<char const *,
 
       static char const empty_name[] = "";
 
-      for (CORBA::ULong i = 0; i < this->nfields_; ++i)
+      for (CORBA::ULong i {}; i < this->nfields_; ++i)
         {
           // Member names will be stripped, i.e. not embedded within
           // the compact TypeCode.
@@ -253,7 +278,7 @@ TAO::TypeCode::Value<char const *,
     ACE_Dynamic_Service<TAO_TypeCodeFactory_Adapter>::instance (
       TAO_ORB_Core::typecodefactory_adapter_name ());
 
-  if (adapter == 0)
+  if (adapter == nullptr)
     {
       throw ::CORBA::INTERNAL ();
     }
@@ -314,7 +339,9 @@ TAO::TypeCode::Value<char const *,
   // Ownership is retained by the TypeCode, as required by the C++
   // mapping.
   if (index >= this->nfields_)
-    throw ::CORBA::TypeCode::Bounds ();
+    {
+      throw ::CORBA::TypeCode::Bounds ();
+    }
 
   return Traits<char const *>::get_string (this->fields_[index].name);
 }
@@ -328,7 +355,9 @@ TAO::TypeCode::Value<char const *,
   CORBA::ULong index) const
 {
   if (index >= this->nfields_)
-    throw ::CORBA::TypeCode::Bounds ();
+    {
+      throw ::CORBA::TypeCode::Bounds ();
+    }
 
   return
     CORBA::TypeCode::_duplicate (
@@ -344,7 +373,9 @@ TAO::TypeCode::Value<char const *,
   CORBA::ULong index) const
 {
   if (index >= this->nfields_)
-    throw ::CORBA::TypeCode::Bounds ();
+    {
+      throw ::CORBA::TypeCode::Bounds ();
+    }
 
   return this->fields_[index].visibility;
 }

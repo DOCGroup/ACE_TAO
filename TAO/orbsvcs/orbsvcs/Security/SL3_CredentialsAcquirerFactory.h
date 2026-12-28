@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file SL3_CredentialsAcquirerFactory.h
- *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SL3_CREDENTIALS_ACQUIRER_FACTORY_H
 #define TAO_SL3_CREDENTIALS_ACQUIRER_FACTORY_H
@@ -42,19 +36,17 @@ namespace TAO
     class TAO_Security_Export CredentialsAcquirerFactory
     {
     public:
-      /// Destructor.
       virtual ~CredentialsAcquirerFactory ();
 
       /// Create a TAO::SL3::CredentialsAcquirerFactory.
       virtual SecurityLevel3::CredentialsAcquirer_ptr make (
         TAO::SL3::CredentialsCurator_ptr curator,
-        const CORBA::Any & acquisition_arguments) = 0;
+        CORBA::Any const & acquisition_arguments) = 0;
     };
   } // End SL3 namespace
 }  // End TAO namespace
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
 
 #include /**/ "ace/post.h"
 

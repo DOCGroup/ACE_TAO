@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    PP_Test_i.cpp
- *
+ *  @file PP_Test_i.cpp
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "tao/Timeprobe.h"
 #include "tao/ORB_Constants.h"
@@ -14,7 +9,7 @@
 
 #if defined (ACE_ENABLE_TIMEPROBES)
 
-static const char *PP_Test_i_Timeprobe_Description[] =
+static char const *PP_Test_i_Timeprobe_Description[] =
 {
   "PP_Test_i::send_oneway - start",
   "PP_Test_i::send_oneway - end",
@@ -51,8 +46,6 @@ ACE_TIMEPROBE_EVENT_DESCRIPTIONS (PP_Test_i_Timeprobe_Description,
 
 #endif /* ACE_ENABLE_TIMEPROBES */
 
-// Factory Constructor
-
 Pluggable_Test_Factory_i::Pluggable_Test_Factory_i (CORBA::ORB_ptr orb)
   : my_pluggable_test_ (orb)
 {
@@ -60,9 +53,7 @@ Pluggable_Test_Factory_i::Pluggable_Test_Factory_i (CORBA::ORB_ptr orb)
 
 // Factory Destructor
 
-Pluggable_Test_Factory_i::~Pluggable_Test_Factory_i ()
-{
-}
+Pluggable_Test_Factory_i::~Pluggable_Test_Factory_i () = default;
 
 Pluggable_Test_ptr
 Pluggable_Test_Factory_i::make_pluggable_test ()
@@ -71,16 +62,8 @@ Pluggable_Test_Factory_i::make_pluggable_test ()
   return my_pluggable_test_._this ();
 }
 
-// Constructor
-
 PP_Test_i::PP_Test_i (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
-{
-}
-
-// Destructor
-
-PP_Test_i::~PP_Test_i ()
 {
 }
 
@@ -92,15 +75,11 @@ PP_Test_i::send_oneway ()
   ACE_FUNCTION_TIMEPROBE (PP_TEST_I_SEND_ONEWAY_START);
 }
 
-// Twoway send
-
 void
 PP_Test_i::send_void ()
 {
   ACE_FUNCTION_TIMEPROBE (PP_TEST_I_SEND_VOID_START);
 }
-
-// Shutdown.
 
 void PP_Test_i::shutdown ()
 {

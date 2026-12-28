@@ -1,4 +1,5 @@
 #include "TestS.h"
+#include <memory>
 
 #include "tao/Strategies/advanced_resource.h"
 
@@ -12,14 +13,18 @@ struct Servant : virtual POA_Test::Hello
   explicit Servant (const CORBA::ORB_var &orb)
     : orb_ (orb)
   {}
+  Servant (Servant const &) = delete;
+  Servant &operator= (Servant const &) = delete;
+  Servant (Servant &&) = delete;
+  Servant &operator= (Servant &&) = delete;
 
-  char *get_string ()
+  char *get_string () override
   {
     CORBA::String_var str ("hello");
     return str._retn ();
   }
 
-  void shutdown ()
+  void shutdown () override
   {
     this->orb_->shutdown (false);
   }
@@ -33,14 +38,14 @@ struct ORBTask : ACE_Task_Base
     : orb_ (orb)
   {}
 
-  int svc ()
+  int svc () override
   {
     try
       {
         this->orb_->run ();
         return 0;
       }
-    catch (const CORBA::Exception &e)
+    catch (CORBA::Exception const &e)
       {
         e._tao_print_exception ("Exception caught from ORB::run:");
       }
@@ -55,23 +60,29 @@ struct ORBTask : ACE_Task_Base
   CORBA::ORB_var orb_;
 };
 
+struct Options
+{
+  ACE_TCHAR const *server_ior_file {};
+  ACE_TCHAR const *client_ior_file {};
+};
+
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       ACE_Get_Opt opts (argc, argv, ACE_TEXT ("s:c:"));
-      const ACE_TCHAR *server = 0, *client = 0;
+      Options options {};
       for (int o; (o = opts ()) != -1;)
         {
           switch (o)
             {
             case 's':
-              server = opts.opt_arg ();
+              options.server_ior_file = opts.opt_arg ();
               break;
             case 'c':
-              client = opts.opt_arg ();
+              options.client_ior_file = opts.opt_arg ();
               break;
             }
         }
@@ -79,7 +90,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Servant srv (orb);
       ORBTask task (orb);
 
-      if (server)
+      if (options.server_ior_file)
         {
           CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
           PortableServer::POA_var poa = PortableServer::POA::_narrow (obj);
@@ -87,25 +98,31 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           pm->activate ();
           Test::Hello_var srv_obj = srv._this ();
           CORBA::String_var srv_str = orb->object_to_string (srv_obj);
-          FILE *f = ACE_OS::fopen (server, "w");
-          ACE_OS::fputs (srv_str, f);
-          ACE_OS::fclose (f);
-          if (!client)
+          {
+            std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
+              ACE_OS::fopen (options.server_ior_file, "w"), &ACE_OS::fclose);
+            if (!ior_file)
+              {
+                ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")), 1);
+              }
+            ACE_OS::fputs (srv_str, ior_file.get ());
+          }
+          if (!options.client_ior_file)
             task.activate();
         }
 
-      if (client)
+      if (options.client_ior_file)
         {
           ACE_CString ior ("file://");
-          ior += ACE_TEXT_ALWAYS_CHAR (client);
+          ior += ACE_TEXT_ALWAYS_CHAR (options.client_ior_file);
           CORBA::Object_var obj = orb->string_to_object (ior.c_str ());
-          Test::Hello_var hello = Test::Hello::_narrow (obj);
+          Test::Hello_var const hello = Test::Hello::_narrow (obj);
           CORBA::String_var str = hello->get_string ();
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) - returned <%C>\n"),
                       str.in ()));
           hello->shutdown ();
         }
-      else if (server)
+      else if (options.server_ior_file)
         {
           task.wait ();
         }
@@ -113,7 +130,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb->destroy ();
       return 0;
     }
-  catch (const CORBA::Exception &e)
+  catch (CORBA::Exception const &e)
     {
       e._tao_print_exception ("Exception caught:");
     }

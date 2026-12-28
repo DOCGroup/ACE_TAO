@@ -3,6 +3,7 @@
 */
 
 #include "ace/ACE.h"
+#include <iterator>
 #include "ace/CDR_Stream.h"
 #include "ace/FILE_Addr.h"
 #include "ace/FILE_Connector.h"
@@ -15,25 +16,26 @@
 #include "ace/Thread_Manager.h"
 #include "ace/Lock_Adapter_T.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_time.h"
 
 template <class TASK>
 class Logrec_Module : public ACE_Module<ACE_SYNCH>
 {
 public:
-  Logrec_Module (const ACE_TCHAR *name)
+  Logrec_Module (ACE_TCHAR const *name)
   {
     this->open (name,
                 &task_, // Initialize writer-side task.
-                0,      // Ignore reader-side task.
-                0,
+                nullptr, // Ignore reader-side task.
+                nullptr,
                 ACE_Module<ACE_SYNCH>::M_DELETE_READER);
   }
 private:
   TASK task_;
 };
 #define LOGREC_MODULE(NAME) \
-  typedef Logrec_Module<NAME> NAME##_Module
+  using NAME##_Module = Logrec_Module<NAME>
 
 class Logrec_Reader : public ACE_Task<ACE_SYNCH>
 {
@@ -45,29 +47,32 @@ public:
   enum {MB_CLIENT = ACE_Message_Block::MB_USER,
         MB_TYPE, MB_PID, MB_TIME, MB_TEXT};
 
-  Logrec_Reader (const ACE_TString &file): filename_ (file) {}
+  Logrec_Reader (ACE_TString const &file): filename_ (file) {}
 
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual int open (void *) {
+  int open (void *) override {
   //FUZZ: enable check_for_lack_ACE_OS
 
     ACE_FILE_Addr name (filename_.c_str ());
     ACE_FILE_Connector connector;
     if (connector.connect (logfile_, name) == -1)
+    {
       return -1;
+    }
     return activate ();
   }
 
-  virtual int svc () {
-    const size_t FileReadSize = 8 * 1024;
+  int svc () override {
+    size_t const FileReadSize = 8 * 1024;
     ACE_Message_Block mblk (FileReadSize);
 
     for (;; mblk.crunch ()) {
       // Read as much as will fit in the message block.
-      ssize_t bytes_read = logfile_.recv (mblk.wr_ptr (),
-                                          mblk.space ());
+      ssize_t const bytes_read = logfile_.recv (mblk.wr_ptr (), mblk.space ());
       if (bytes_read <= 0)
+      {
         break;
+      }
       mblk.wr_ptr (static_cast<size_t> (bytes_read));
 
       // We have a bunch of data from the log file. The data is
@@ -83,18 +88,20 @@ public:
       // extract what's needed, crunch the block to move all remaining
       // data to the beginning and read more from the file.
       for (;;) {
-        size_t name_len = ACE_OS::strnlen
-                             (mblk.rd_ptr (), mblk.length ());
-        if (name_len == mblk.length ()) break;
+        size_t const name_len = ACE_OS::strnlen (mblk.rd_ptr (), mblk.length ());
+        if (name_len == mblk.length ())
+        {
+          break;
+        }
 
-        char *name_p = mblk.rd_ptr ();
+        char * const name_p = mblk.rd_ptr ();
         ACE_Message_Block *rec, *head, *temp;
         ACE_NEW_RETURN
           (head, ACE_Message_Block (name_len, MB_CLIENT), 0);
         head->copy (name_p, name_len);
         mblk.rd_ptr (name_len + 1);   // Skip nul also
 
-        size_t need = mblk.length () + ACE_CDR::MAX_ALIGNMENT;
+        size_t const need = mblk.length () + ACE_CDR::MAX_ALIGNMENT;
         ACE_NEW_RETURN (rec, ACE_Message_Block (need), 0);
         ACE_CDR::mb_align (rec);
         rec->copy (mblk.rd_ptr (), mblk.length ());
@@ -106,7 +113,7 @@ public:
         // on rec, we release it upon return to prevent leaks.
         // The cdr 'read' methods return 0 on failure, 1 on success.
         ACE_InputCDR cdr (rec); rec->release ();
-        ACE_CDR::Boolean byte_order;
+        ACE_CDR::Boolean byte_order {};
         if (!cdr.read_boolean (byte_order)) {
           head->release (); rec->release (); break;
         }
@@ -114,7 +121,7 @@ public:
 
         // Now read the length of the record. From there, we'll know
         // if rec contains the complete record or not.
-        ACE_CDR::ULong length;
+        ACE_CDR::ULong length {};
         if (!cdr.read_ulong (length)) {
           head->release (); mblk.rd_ptr (name_p); break;
         }
@@ -145,7 +152,7 @@ public:
         head->cont (temp);
 
         // Extract the type
-        ACE_CDR::Long *lp;
+        ACE_CDR::Long *lp {};
         lp = reinterpret_cast<ACE_CDR::Long*> (temp->wr_ptr ());
         cdr >> *lp;
         temp->wr_ptr (sizeof (ACE_CDR::Long));
@@ -165,7 +172,7 @@ public:
 
         // Demarshal the length of the message text, then demarshal
         // the text into the block.
-        ACE_CDR::ULong text_len;
+        ACE_CDR::ULong text_len {};
         cdr >> text_len;
         cdr.read_char_array (temp->wr_ptr (), text_len);
         temp->wr_ptr (text_len);
@@ -183,7 +190,7 @@ public:
 
     // Now that the file is done, send a block down the stream to tell
     // the other modules to stop.
-    ACE_Message_Block *stop;
+    ACE_Message_Block *stop {};
     ACE_NEW_RETURN
       (stop, ACE_Message_Block (0, ACE_Message_Block::MB_STOP),
        0);
@@ -195,13 +202,13 @@ public:
 class Logrec_Reader_Module : public ACE_Module<ACE_SYNCH>
 {
 public:
-  Logrec_Reader_Module (const ACE_TString &filename)
+  Logrec_Reader_Module (ACE_TString const &filename)
     : task_ (filename)
   {
     this->open (ACE_TEXT ("Logrec Reader"),
                 &task_, // Initialize writer-side.
-                0,      // Ignore reader-side.
-                0,
+                nullptr, // Ignore reader-side.
+                nullptr,
                 ACE_Module<ACE_SYNCH>::M_DELETE_READER);
   }
 private:
@@ -213,19 +220,23 @@ class Logrec_Writer : public ACE_Task<ACE_SYNCH>
 public:
   //FUZZ: disable check_for_lack_ACE_OS
   // Initialization hook method.
-  virtual int open (void *) { return activate (); }
+  int open (void *) override { return activate (); }
   //FUZZ: enable check_for_lack_ACE_OS
 
-  virtual int put (ACE_Message_Block *mblk, ACE_Time_Value *to)
+  int put (ACE_Message_Block *mblk, ACE_Time_Value *to) override
   { return putq (mblk, to); }
 
-  virtual int svc () {
+  int svc () override {
     int stop = 0;
-    for (ACE_Message_Block *mb = 0; !stop && getq (mb) != -1; ) {
+    for (ACE_Message_Block *mb {}; !stop && getq (mb) != -1; ) {
       if (mb->msg_type () == ACE_Message_Block::MB_STOP)
-        stop = 1;
+        {
+          stop = 1;
+        }
       else
+      {
         ACE::write_n (ACE_STDOUT, mb);
+      }
       put_next (mb);
     }
     return 0;
@@ -237,18 +248,17 @@ LOGREC_MODULE (Logrec_Writer);
 class Logrec_Formatter : public ACE_Task<ACE_SYNCH>
 {
 public:
-  typedef void (*FORMATTER[5])(ACE_Message_Block *);
+  using FORMATTER = void (*[5])(ACE_Message_Block *);
 private:
   static FORMATTER format_; // Array of format static methods.
 
 public:
-  virtual int put (ACE_Message_Block *mblk, ACE_Time_Value *) {
+  int put (ACE_Message_Block *mblk, ACE_Time_Value *) override {
     if (mblk->msg_type () == Logrec_Reader::MB_CLIENT)
       for (ACE_Message_Block *temp = mblk;
-           temp != 0;
+           temp != nullptr;
            temp = temp->cont ()) {
-        int mb_type =
-          temp->msg_type () - ACE_Message_Block::MB_USER;
+        int const mb_type = temp->msg_type () - ACE_Message_Block::MB_USER;
         (*format_[mb_type])(temp);
       }
     return put_next (mblk);
@@ -259,39 +269,33 @@ public:
   }
 
   static void format_type (ACE_Message_Block *mblk) {
-    ACE_CDR::Long type = * (ACE_CDR::Long *)mblk->rd_ptr ();
+    ACE_CDR::Long const type = * (ACE_CDR::Long *)mblk->rd_ptr ();
     mblk->size (11); // Max size in ASCII of 32-bit word.
     mblk->reset ();
     mblk->wr_ptr ((size_t) ACE_OS::sprintf (mblk->wr_ptr (), "%d", type));
   }
 
   static void format_pid (ACE_Message_Block *mblk) {
-    ACE_CDR::Long pid = * (ACE_CDR::Long *)mblk->rd_ptr ();
+    ACE_CDR::Long const pid = * (ACE_CDR::Long *)mblk->rd_ptr ();
     mblk->size (11); // Max size in ASCII of 32-bit word.
     mblk->reset ();
     mblk->wr_ptr ((size_t) ACE_OS::sprintf (mblk->wr_ptr (), "%d", pid));
   }
 
   static void format_time (ACE_Message_Block *mblk) {
-    ACE_CDR::Long secs = *(ACE_CDR::Long *) mblk->rd_ptr ();
+    ACE_CDR::Long const secs = *(ACE_CDR::Long *) mblk->rd_ptr ();
     mblk->rd_ptr (sizeof (ACE_CDR::Long));
-    ACE_CDR::Long usecs = *(ACE_CDR::Long *) mblk->rd_ptr ();
+    ACE_CDR::Long const usecs = *(ACE_CDR::Long *) mblk->rd_ptr ();
     ACE_TCHAR timestamp_t[26];
     char timestamp[26]; // Max size of ctime_r() string.
     time_t time_secs (secs);
-    ACE_OS::ctime_r (&time_secs,
-                     timestamp_t,
-                     sizeof timestamp_t / sizeof (ACE_TCHAR));
+    ACE_OS::ctime_r (&time_secs, timestamp_t, std::size (timestamp_t));
     ACE_OS::strcpy (timestamp, ACE_TEXT_ALWAYS_CHAR (timestamp_t));
     mblk->size (26); // Max size of ctime_r() string.
     mblk->reset ();
     timestamp[19] = '\0'; // NUL-terminate after the time.
     timestamp[24] = '\0'; // NUL-terminate after the date.
-    size_t fmt_len (ACE_OS::sprintf (mblk->wr_ptr (),
-                                     "%s.%03d %s",
-                                     timestamp + 4,
-                                     usecs / 1000,
-                                     timestamp + 20));
+    size_t const fmt_len (ACE_OS::sprintf (mblk->wr_ptr (), "%s.%03d %s", timestamp + 4, usecs / 1000, timestamp + 20));
     mblk->wr_ptr (fmt_len);
   }
 
@@ -312,26 +316,26 @@ private:
   ACE_Lock_Adapter<ACE_SYNCH_MUTEX> lock_strategy_;
 
 public:
-  virtual int put (ACE_Message_Block *mblk,
-                   ACE_Time_Value *) {
+  int put (ACE_Message_Block *mblk,
+           ACE_Time_Value *) override {
     if (mblk->msg_type () != ACE_Message_Block::MB_STOP) {
-      ACE_Message_Block *separator;
+      ACE_Message_Block *separator {};
       ACE_NEW_RETURN
         (separator,
-         ACE_Message_Block (ACE_OS::strlen ("|") + 1,
+         ACE_Message_Block (std::strlen ("|") + 1,
                             ACE_Message_Block::MB_DATA,
-                            0, 0, 0, &lock_strategy_),
+                            nullptr, nullptr, nullptr, &lock_strategy_),
          -1);
       separator->copy ("|");
 
-      ACE_Message_Block *dup = 0;
-      for (ACE_Message_Block *temp = mblk; temp != 0; ) {
+      ACE_Message_Block *dup {};
+      for (ACE_Message_Block *temp = mblk; temp != nullptr; ) {
         dup = separator->duplicate ();
         dup->cont (temp->cont ());
         temp->cont (dup);
         temp = dup->cont ();
       }
-      ACE_Message_Block *nl;
+      ACE_Message_Block *nl {};
       ACE_NEW_RETURN (nl, ACE_Message_Block (2), 0);
       nl->copy ("\n");
       dup->cont (nl);
@@ -346,9 +350,11 @@ LOGREC_MODULE (Logrec_Separator);
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (argc != 2)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "usage: %s logfile\n", argv[0]),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "usage: %s logfile\n", argv[0]),
+                        1);
+    }
   ACE_TString logfile (argv[1]);
   ACE_Stream<ACE_SYNCH> stream;
 
@@ -360,7 +366,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       (new Logrec_Formatter_Module (ACE_TEXT ("Formatter"))) != -1
       && stream.push
       (new Logrec_Reader_Module (logfile)) != -1)
+  {
     return ACE_Thread_Manager::instance ()->wait () == 0 ? 0 : 1;
+  }
   return 1;
 }
 

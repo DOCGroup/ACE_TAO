@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file   Storable_Naming_Context_Activator.cpp
- *
+ *  @file Storable_Naming_Context_Activator.cpp
  *  @author Byron Harris <harris_b@ociweb.com>
  */
-//=============================================================================
 
 #include "orbsvcs/Naming/Storable_Naming_Context_Activator.h"
 
@@ -22,7 +19,7 @@ TAO_Storable_Naming_Context_Activator::TAO_Storable_Naming_Context_Activator (
   CORBA::ORB_ptr orb,
   TAO::Storable_Factory *persistence_factory,
   TAO_Storable_Naming_Context_Factory *context_impl_factory,
-  const ACE_TCHAR *)
+  ACE_TCHAR const *)
   : orb_(orb),
     persistence_factory_(persistence_factory),
     context_impl_factory_(context_impl_factory)
@@ -37,14 +34,14 @@ TAO_Storable_Naming_Context_Activator::~TAO_Storable_Naming_Context_Activator ()
 
 PortableServer::Servant
 TAO_Storable_Naming_Context_Activator::incarnate (
-    const PortableServer::ObjectId &oid,
+    PortableServer::ObjectId const &oid,
     PortableServer::POA_ptr poa)
 {
   // Make sure complete initialization has been done
-  ACE_ASSERT (persistence_factory_ != 0);
+  ACE_ASSERT (persistence_factory_ != nullptr);
 
   // Make sure complete initialization has been done
-  ACE_ASSERT (context_impl_factory_ != 0);
+  ACE_ASSERT (context_impl_factory_ != nullptr);
 
   CORBA::String_var poa_id = PortableServer::ObjectId_to_string (oid);
 
@@ -78,7 +75,7 @@ TAO_Storable_Naming_Context_Activator::incarnate (
   // allocation fails.
   std::unique_ptr<TAO_Storable_Naming_Context> temp (context_impl);
 
-  TAO_Naming_Context *context = 0;
+  TAO_Naming_Context *context {};
   ACE_NEW_THROW_EX (context,
                     TAO_Naming_Context (context_impl),
                     CORBA::NO_MEMORY ());
@@ -95,7 +92,7 @@ TAO_Storable_Naming_Context_Activator::incarnate (
 
 void
 TAO_Storable_Naming_Context_Activator::etherealize (
-    const PortableServer::ObjectId &/*oid*/,
+    PortableServer::ObjectId const &/*oid*/,
     PortableServer::POA_ptr /*adapter*/,
     PortableServer::Servant servant,
     CORBA::Boolean /*cleanup_in_progress*/,

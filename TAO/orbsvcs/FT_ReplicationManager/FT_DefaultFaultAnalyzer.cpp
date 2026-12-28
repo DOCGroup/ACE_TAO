@@ -1,15 +1,11 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file    FT_DefaultFaultAnalyzer.cpp
- *
- *  This file is part of TAO's implementation of Fault Tolerant CORBA.
- *
+ *  @file FT_DefaultFaultAnalyzer.cpp
+ *  @brief This file is part of TAO's implementation of Fault Tolerant CORBA.
  *  @author Steve Totten <totten_s@ociweb.com>
  */
-//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "FT_DefaultFaultAnalyzer.h"
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/FT_NotifierC.h"
@@ -21,23 +17,17 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-/// Default constructor.
-TAO::FT_DefaultFaultAnalyzer::FT_DefaultFaultAnalyzer ()
-{
-}
+TAO::FT_DefaultFaultAnalyzer::FT_DefaultFaultAnalyzer () = default;
 
-/// Destructor.
-TAO::FT_DefaultFaultAnalyzer::~FT_DefaultFaultAnalyzer ()
-{
-}
+TAO::FT_DefaultFaultAnalyzer::~FT_DefaultFaultAnalyzer () = default;
 
 // Validate the event to make sure it is one we can handle.
 // If it is not an event we can handle, this function logs the error
 // and returns -1.
 int TAO::FT_DefaultFaultAnalyzer::validate_event_type (
-  const CosNotification::StructuredEvent & event)
+  CosNotification::StructuredEvent const & event)
 {
-  int result = 0;
+  int result {};
 
   // CORBA 3.0.2, section 23.4.5.1 states:
   //
@@ -58,8 +48,8 @@ int TAO::FT_DefaultFaultAnalyzer::validate_event_type (
 
   if (result == 0)
   {
-    if (ACE_OS::strcmp (domain_name.in(), FT::FT_EVENT_TYPE_DOMAIN) != 0 ||
-        ACE_OS::strcmp (type_name.in(), FT::FT_EVENT_TYPE_NAME) != 0)
+    if (std::strcmp (domain_name.in(), FT::FT_EVENT_TYPE_DOMAIN) != 0 ||
+        std::strcmp (type_name.in(), FT::FT_EVENT_TYPE_NAME) != 0)
     {
       if (TAO_debug_level > 6)
       {
@@ -97,8 +87,7 @@ int TAO::FT_DefaultFaultAnalyzer::validate_event_type (
     if (event.filterable_data.length () >= 2)
     {
       // Check for FTDomainId.
-      if (ACE_OS::strcmp (
-            event.filterable_data[0].name.in(), FT::FT_DOMAIN_ID) != 0)
+      if (std::strcmp (event.filterable_data[0].name.in(), FT::FT_DOMAIN_ID) != 0)
       {
         if (TAO_debug_level > 6)
         {
@@ -111,8 +100,7 @@ int TAO::FT_DefaultFaultAnalyzer::validate_event_type (
         }
         result = -1;
       }
-      else if (ACE_OS::strcmp (
-            event.filterable_data[1].name.in(), FT::FT_LOCATION) != 0)
+      else if (std::strcmp (event.filterable_data[1].name.in(), FT::FT_LOCATION) != 0)
       {
         if (TAO_debug_level > 6)
         {
@@ -146,7 +134,7 @@ int TAO::FT_DefaultFaultAnalyzer::validate_event_type (
 
 /// Analyze a fault event.
 int TAO::FT_DefaultFaultAnalyzer::analyze_fault_event (
-  const CosNotification::StructuredEvent & event)
+  CosNotification::StructuredEvent const & event)
 {
   ACE_UNUSED_ARG (event);
   if (TAO_debug_level > 6)

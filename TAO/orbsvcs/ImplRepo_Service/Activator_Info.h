@@ -18,9 +18,9 @@ struct Activator_Info
   Activator_Info ();
   Activator_Info (const Activator_Info& other);
 
-  Activator_Info (const ACE_CString& aname,
+  Activator_Info (ACE_CString const& aname,
     CORBA::Long atoken,
-    const ACE_CString& aior,
+    ACE_CString const& aior,
     ImplementationRepository::Activator_ptr act =
     ImplementationRepository::Activator::_nil ());
 
@@ -30,11 +30,11 @@ struct Activator_Info
   void reset_runtime();
 
   ACE_CString name;
-  CORBA::Long token;
+  CORBA::Long token {};
   ACE_CString ior;
   ImplementationRepository::Activator_var activator;
 };
 
-typedef ACE_Strong_Bound_Ptr<Activator_Info, ACE_Null_Mutex> Activator_Info_Ptr;
+using Activator_Info_Ptr = ACE_Strong_Bound_Ptr<Activator_Info, ACE_Null_Mutex>;
 
 #endif /* ACTIVATOR_INFO_H */

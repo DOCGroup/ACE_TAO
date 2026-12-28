@@ -5,23 +5,25 @@
 
 class AST_Union;
 
-// Representation of a forward union declaration.
+/// Represents a forward union declaration.
 class TAO_IDL_FE_Export AST_UnionFwd : public virtual AST_StructureFwd
 {
 public:
+  AST_UnionFwd () = delete;
+  AST_UnionFwd (AST_UnionFwd const &) = delete;
+  AST_UnionFwd (AST_UnionFwd &&) = delete;
+  AST_UnionFwd &operator= (AST_UnionFwd const &) = delete;
+  AST_UnionFwd &operator= (AST_UnionFwd &&) = delete;
   AST_UnionFwd (AST_Union *dummy,
                 UTL_ScopedName *n);
+  ~AST_UnionFwd () override;
 
-  virtual ~AST_UnionFwd ();
-
-  // Cleanup function.
-  virtual void destroy ();
+  void destroy () override;
 
   // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &);
+  void dump (ACE_OSTREAM_TYPE &) override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
   static AST_Decl::NodeType const NT;
 };

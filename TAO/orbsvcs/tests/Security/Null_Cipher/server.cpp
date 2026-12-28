@@ -1,18 +1,17 @@
-// -*- C++ -*-
 #include "ace/Get_Opt.h"
+#include <memory>
 #include "ace/OS_NS_stdio.h"
 #include "Foo_i.h"
 #include "ace/SString.h"
 
-const ACE_TCHAR *ior_output_file = 0;
+ACE_TCHAR const *ior_output_file {};
 const char *cert_file = "cacert.pem";
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
-
   while ((c = get_opts ()) != -1)
     switch (c)
       {
@@ -25,7 +24,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "Usage:  %s "
                            "-o <iorfile>"
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -33,7 +32,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -56,14 +55,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         root_poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
-      Foo_i *server_impl = 0;
-
-      ACE_NEW_RETURN (server_impl,
-                      Foo_i (orb.in ()),
-                      -1);
-
+      Foo_i *server_impl {};
+      ACE_NEW_RETURN (server_impl, Foo_i (orb.in ()), -1);
       PortableServer::ServantBase_var owner_transfer (server_impl);
 
       Foo_var server =
@@ -77,18 +74,17 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // If the ior_output_file exists, output the ior to it
       if (ior_output_file != 0)
         {
-          FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-          if (output_file == 0)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+            ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+          if (!output_file)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Cannot open output file for writing IOR: %s",
                                ior_output_file),
                               1);
-          ACE_OS::fprintf (output_file, "%s", ior.in ());
-          ACE_OS::fclose (output_file);
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 
       poa_manager->activate ();
-
       orb->run ();
 
       ACE_DEBUG ((LM_DEBUG,
@@ -96,10 +92,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   "Event loop finished.\n"));
 
       root_poa->destroy (true, true);
-
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

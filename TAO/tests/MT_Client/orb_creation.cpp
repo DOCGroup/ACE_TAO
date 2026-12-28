@@ -11,7 +11,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:n:i:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -33,7 +33,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "-n <nthreads> "
                            "-i <niterations> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -42,18 +42,17 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 class Client : public ACE_Task_Base
 {
-  // = TITLE
-  //   Run the client thread
-  //
-  // = DESCRIPTION
-  //   Use the ACE_Task_Base class to run the client threads.
-  //
+  /// Runs the client work on a separate thread using `ACE_Task_Base`.
 public:
   Client (int niterations,
           const char* ior);
-  // ctor
+  Client (Client const &) = delete;
+  Client (Client &&) = delete;
+  Client &operator= (Client const &) = delete;
+  Client &operator= (Client &&) = delete;
 
-  virtual int svc ();
+  /// Entry point for the client thread.
+  int svc () override;
   // The thread entry point.
 
 private:
@@ -65,21 +64,20 @@ private:
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
-        return 1;
+        {
+          return 1;
+        }
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (ior);
 
-      Simple_Server_var server =
-        Simple_Server::_narrow (object.in ());
+      Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -102,7 +100,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       server->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -111,12 +109,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
-
 Client::Client (int niterations,
                 const char* ior)
-  :  niterations_ (niterations),
-     ior_ (ior)
+  : niterations_ (niterations),
+    ior_ (ior)
 {
 }
 
@@ -125,21 +121,18 @@ Client::svc ()
 {
   try
     {
-      for (int i = 0; i < this->niterations_; ++i)
+      for (int i {}; i < this->niterations_; ++i)
         {
           // If we are using a global ORB this is a nop, otherwise it
           // initializes the ORB resources for this thread.
           int argc = 0;
           CORBA::String_var argv0 = CORBA::string_dup ("dummy_argv");
           char* argv[1] = { argv0.inout () };
-          CORBA::ORB_var orb =
-            CORBA::ORB_init (argc, argv);
+          CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-          CORBA::Object_var object =
-            orb->string_to_object (this->ior_);
+          CORBA::Object_var const object = orb->string_to_object (this->ior_);
 
-          Simple_Server_var server =
-            Simple_Server::_narrow (object.in ());
+          Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
           if (CORBA::is_nil (server.in ()))
             {
@@ -151,10 +144,12 @@ Client::svc ()
 
           server->test_method ();
           if (TAO_debug_level > 0 && i % 100 == 0)
-            ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration = %d\n", i));
+    {
+      ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration = %d\n", i));
+    }
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("MT_Client: exception raised");
     }

@@ -1,16 +1,16 @@
 // file      : Receiver.cpp
 // author    : Boris Kolpackov <boris@kolpackov.net>
 #include "ace/Vector_T.h"
+#include <cstring>
 #include "ace/Log_Msg.h"
+#include <memory>
 #include "ace/OS_NS_string.h"
 
 #include "ace/RMCast/Socket.h"
 
 #include "Protocol.h"
 
-typedef
-ACE_Vector<unsigned char, ACE_VECTOR_DEFAULT_SIZE>
-Status_List;
+using Status_List = ACE_Vector<unsigned char, ACE_VECTOR_DEFAULT_SIZE>;
 
 class args {};
 
@@ -19,7 +19,10 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
   try
   {
-    if (argc < 2) throw args ();
+    if (argc < 2)
+    {
+      throw args ();
+    }
 
     ACE_INET_Addr addr (argv[1]);
 
@@ -36,7 +39,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     // VC6 does not know about the new rules.
     //
     {
-      for (unsigned short i = 0; i < payload_size; i++)
+      for (unsigned short i = 0; i < payload_size; ++i)
       {
         expected_msg.payload[i] = i;
       }
@@ -58,7 +61,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     }
 
 
-    Message msg;
+    Message msg {};
 
     while (true)
     {
@@ -70,19 +73,19 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
         // Receive it.
         //
-        socket.recv (&msg, sizeof (msg));
+        socket.recv (std::addressof (msg), sizeof (msg));
 
         continue;
       }
 
-      if (s != (ssize_t)sizeof (msg))
+      if (s != static_cast<ssize_t> (sizeof (msg)))
       {
         ACE_ERROR ((LM_ERROR, "unexpected message size %d, expected %d\n",
                     s, sizeof (msg)));
         continue;
       }
 
-      if (socket.recv (&msg, sizeof (msg)) != s)
+      if (socket.recv (std::addressof (msg), sizeof (msg)) != s)
       {
         ACE_ERROR ((LM_ERROR,
                     "recv() reported different size than size()\n"));
@@ -97,15 +100,16 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       {
         received[msg.sn] = 1;
 
-        if (ACE_OS::memcmp (expected_msg.payload,
-                            msg.payload,
-                            payload_size * sizeof(short)) != 0)
+        if (std::memcmp (expected_msg.payload, msg.payload, payload_size * sizeof (short)) != 0)
         {
           damaged[msg.sn] = 1;
         }
       }
 
-      if (msg.sn + 1 == message_count) break;
+      if (msg.sn + 1 == message_count)
+      {
+        break;
+      }
     }
 
     unsigned long lost_count (0), damaged_count (0), duplicate_count (0);
@@ -151,7 +155,9 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                 duplicate_count));
 
     if (damaged_count != 0 || duplicate_count != 0)
+    {
       return 1;
+    }
 
     if (lost_count != 0)
     {
@@ -165,13 +171,19 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         i.next (e);
 
         if (*e == 0)
+        {
           ++count;
+        }
         else
-          break; // Seen first ok message.
+          {
+            break; // Seen first ok message.
+          }
       }
 
       if (lost_count != count)
+      {
         return 1;
+      }
     }
 
     return 0;

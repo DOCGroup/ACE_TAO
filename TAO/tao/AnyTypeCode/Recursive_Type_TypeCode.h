@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Recursive_Type_TypeCode.h
- *
- *  Header file for a recursive type (@c struct, @c union or
+ *  @file Recursive_Type_TypeCode.h
+ *  @brief Header file for a recursive type (@c struct, @c union or
  *  @c valuetype) CORBA::TypeCode.
- *
  *  @author Ossama Othman
  */
-//=============================================================================
 
 #ifndef TAO_RECURSIVE_TYPE_TYPECODE_H
 #define TAO_RECURSIVE_TYPE_TYPECODE_H
@@ -87,11 +81,11 @@ namespace TAO
        *
        * @see @c CORBA::TypeCode
        */
-      //@{
-      virtual bool tao_marshal_kind (TAO_OutputCDR & cdr) const;
-      virtual bool tao_marshal (TAO_OutputCDR & cdr,
-                                CORBA::ULong offset) const;
-      //@}
+      /// @{
+      bool tao_marshal_kind (TAO_OutputCDR & cdr) const override;
+      bool tao_marshal (TAO_OutputCDR & cdr,
+                        CORBA::ULong offset) const override;
+      /// @}
 
     protected:
       /**
@@ -102,10 +96,10 @@ namespace TAO
        *
        * @see @c CORBA::TypeCode
        */
-      //@{
-      virtual CORBA::Boolean equal_i (CORBA::TypeCode_ptr tc) const;
-      virtual CORBA::Boolean equivalent_i (CORBA::TypeCode_ptr tc) const;
-      //@}
+      /// @{
+      CORBA::Boolean equal_i (CORBA::TypeCode_ptr tc) const override;
+      CORBA::Boolean equivalent_i (CORBA::TypeCode_ptr tc) const override;
+      /// @}
 
     public:
       /// Set @c struct @c TypeCode parameters.
@@ -139,7 +133,7 @@ namespace TAO
       class Reset
       {
       public:
-        Reset (CORBA::ULong & flag) : flag_ (flag) { }
+        explicit Reset (CORBA::ULong & flag) : flag_ (flag) { }
         ~Reset () { this->flag_ = 0; }
       private:
         CORBA::ULong & flag_;
@@ -155,7 +149,7 @@ namespace TAO
        * This flag is used to prevent @c TypeCode equality and
        * equivalence operations from recursing indefinitely.
        */
-      mutable CORBA::ULong recursion_start_offset_;
+      mutable CORBA::ULong recursion_start_offset_ {};
 
       /// Track whether data has been initialized.
       bool data_initialized_;
@@ -164,7 +158,6 @@ namespace TAO
 }  // End namespace TAO
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
 
 #ifdef __ACE_INLINE__
 # include "tao/AnyTypeCode/Recursive_Type_TypeCode.inl"

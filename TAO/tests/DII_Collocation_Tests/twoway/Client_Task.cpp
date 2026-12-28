@@ -1,6 +1,6 @@
-
 #include "tao/DynamicInterface/Request.h"  /* This must come first for
                                               G++ 3.4 or better */
+#include <cstring>
 #include "Client_Task.h"
 #include "TestC.h"
 #include "tao/Object.h"
@@ -13,8 +13,8 @@ CORBA::Short TEST_HOUR = 12;
 CORBA::Short TEST_MINUTE = 59;
 CORBA::Short TEST_SECOND = 59;
 
-Client_Task::Client_Task (const ACE_TCHAR *ior,
-                          const ACE_TCHAR *simple_test_ior,
+Client_Task::Client_Task (ACE_TCHAR const *ior,
+                          ACE_TCHAR const *simple_test_ior,
                           CORBA::ORB_ptr corb,
                           ACE_Thread_Manager *thr_mgr)
   : ACE_Task_Base (thr_mgr)
@@ -30,8 +30,7 @@ Client_Task::svc ()
 {
   try
     {
-      CORBA::Object_var obj =
-        this->corb_->string_to_object (input_);
+      CORBA::Object_var const obj = this->corb_->string_to_object (input_);
 
       if (CORBA::is_nil (obj.in ()))
       {
@@ -41,8 +40,7 @@ Client_Task::svc ()
           1);
       }
 
-      CORBA::Object_var simple_test_obj =
-        this->corb_->string_to_object (simple_test_input_);
+      CORBA::Object_var const simple_test_obj = this->corb_->string_to_object (simple_test_input_);
 
       if (CORBA::is_nil (simple_test_obj.in ()))
       {
@@ -52,9 +50,9 @@ Client_Task::svc ()
           1);
       }
 
-      Test::Simple_Test_var simple_test
+      Test::Simple_Test_var const simple_test
         = Test::Simple_Test::_narrow (simple_test_obj.in ());
-      CORBA::Long l = 200;
+      CORBA::Long const l = 200;
       CORBA::Request_var req (obj->_request ("test_basic_arg"));
       req->add_in_arg ("basic") <<= TEST_BASIC_VALUE;
       req->add_out_arg ("x") <<= l;
@@ -64,9 +62,9 @@ Client_Task::svc ()
         for (CORBA::ULong count=0; count<req->arguments ()->count (); ++count)
         {
             CORBA::NamedValue_ptr arg = req->arguments ()->item (count);
-            if (ACE_OS::strcmp (arg->name (), "x") == 0)
+            if (std::strcmp (arg->name (), "x") == 0)
             {
-              CORBA::Long y = 0;
+              CORBA::Long y {};
               if (*(arg->value()) >>= y)
                 {
                   if (y != 10)
@@ -112,12 +110,12 @@ Client_Task::svc ()
         for (CORBA::ULong count=0; count<req->arguments ()->count (); ++count)
         {
             CORBA::NamedValue_ptr arg = req->arguments ()->item (count);
-            if (ACE_OS::strcmp (arg->name (), "x") == 0)
+            if (std::strcmp (arg->name (), "x") == 0)
             {
-              const char * ystring = 0;
+              char const *ystring {};
               if (*(arg->value()) >>= ystring)
                 {
-                  if (ACE_OS::strcmp(ystring, TEST_STR) != 0)
+                  if (std::strcmp (ystring, TEST_STR) != 0)
                   {
                     ++error_count_;
                     ACE_ERROR_RETURN ((LM_ERROR, "Invalid out value, received %s\n", ystring), 1);
@@ -146,10 +144,9 @@ Client_Task::svc ()
         <<= CORBA::Any::from_string (bs.c_str (), ::Test::BOUNDED_STRING_SIZE);
       req->invoke ();
 
-
       req = obj->_request ("test_fixed_array_arg");
 
-      ::Test::Fixed_Array fixed_array;
+      ::Test::Fixed_Array fixed_array {};
 
       for (CORBA::ULong m = 0 ; m < ::Test::FIX_ARRAY_SIZE; m ++)
       {
@@ -159,10 +156,9 @@ Client_Task::svc ()
       req->add_in_arg ("fixed_array") <<= ::Test::Fixed_Array_forany (fixed_array);
       req->invoke ();
 
-
       req = obj->_request ("test_var_array_arg");
 
-      ::Test::Var_Array var_array;
+      ::Test::Var_Array var_array {};
 
       for (CORBA::ULong i = 0; i < ::Test::VAR_ARRAY_SIZE; ++i)
       {
@@ -171,7 +167,6 @@ Client_Task::svc ()
 
       req->add_in_arg ("var_array") <<= var_array;
       req->invoke ();
-
 
       req = obj->_request ("test_bounded_var_size_arg");
 
@@ -187,7 +182,6 @@ Client_Task::svc ()
       req->add_in_arg ("bd_var_size") <<= bd_var_size;
       req->invoke ();
 
-
       req = obj->_request ("test_unbounded_var_size_arg");
 
       ::Test::Unbounded_Var_Size_Arg* ub_var_size
@@ -199,10 +193,9 @@ Client_Task::svc ()
       req->add_in_arg ("ub_var_size") <<= ub_var_size;
       req->invoke ();
 
-
       req = obj->_request ("test_fixed_size_arg");
 
-      ::Test::TimeOfDay t;
+      ::Test::TimeOfDay t {};
       t.hour = TEST_HOUR;
       t.minute = TEST_MINUTE;
       t.second = TEST_SECOND;
@@ -210,24 +203,20 @@ Client_Task::svc ()
       req->add_in_arg ("fixed_size") <<= t;
       req->invoke ();
 
-
       req = obj->_request ("test_special_basic_arg");
 
       req->add_in_arg ("special") <<= CORBA::Any::from_char (TEST_SPECIAL_VALUE);
       req->invoke ();
-
 
       req = obj->_request ("test_object_arg");
 
       req->add_in_arg ("object") <<= simple_test_obj.in ();
       req->invoke ();
 
-
       req = obj->_request ("test_objref_arg");
 
       req->add_in_arg ("objref") <<= simple_test.in ();
       req->invoke ();
-
 
       req = obj->_request ("test_args_1");
 
@@ -236,14 +225,12 @@ Client_Task::svc ()
       req->add_in_arg ("arg3") <<= simple_test.in ();
       req->invoke ();
 
-
       req = obj->_request ("test_args_2");
 
       req->add_in_arg ("arg1") <<= TEST_STR;
       req->add_in_arg ("arg2") <<= ::Test::Fixed_Array_forany (fixed_array);
       req->add_in_arg ("arg3") <<= t;
       req->invoke ();
-
 
       req = obj->_request ("test_args_3");
 
@@ -271,12 +258,11 @@ Client_Task::svc ()
       req->add_in_arg ("arg4") <<= var_array;
       req->invoke ();
 
-
       req = obj->_request ("shutdown");
 
       req->send_oneway ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ++error_count_;
       ex._tao_print_exception ("Exception caught:");

@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    ComponentModuleDef_i.h
- *
- *  ComponentModuleDef_i servant class.
- *
+ *  @file ComponentModuleDef_i.h
+ *  @brief ComponentModuleDef_i servant class.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_COMPONENTMODULEDEF_I_H
 #define TAO_COMPONENTMODULEDEF_I_H
@@ -37,11 +29,9 @@ class TAO_IFRService_Export TAO_ComponentModuleDef_i
   : public virtual TAO_ComponentContainer_i
 {
 public:
-  /// Constructor
-  TAO_ComponentModuleDef_i (TAO_Repository_i *repo);
+  explicit TAO_ComponentModuleDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_ComponentModuleDef_i ();
+  ~TAO_ComponentModuleDef_i () override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -1,9 +1,11 @@
 // Defines the Internet domain address family address format.
 
 #include "ace/ATM_Addr.h"
+#include <cstring>
 #if defined (ACE_HAS_ATM)
 
 #include "ace/Log_Category.h"
+#include <memory>
 
 #if defined (ACE_HAS_FORE_ATM_WS2)
 #include /**/ "forews2.h"
@@ -39,8 +41,6 @@ const int ACE_ATM_Addr::OPT_FLAGS_PMP = 0;
 const int ACE_ATM_Addr::DEFAULT_SELECTOR = 0x0;
 #endif /* ACE_HAS_FORE_ATM_XTI || ACE_HAS_FORE_ATM_WS2 || ACE_HAS_LINUX_ATM */
 
-// Default constructor
-
 ACE_ATM_Addr::ACE_ATM_Addr (u_char selector)
 #if defined (ACE_HAS_FORE_ATM_XTI) || defined (ACE_HAS_FORE_ATM_WS2)
   : ACE_Addr (AF_ATM,
@@ -52,15 +52,11 @@ ACE_ATM_Addr::ACE_ATM_Addr (u_char selector)
               sizeof this->atm_addr_)
 {
   // ACE_TRACE ("ACE_ATM_Addr::ACE_ATM_Addr");
- (void) ACE_OS::memset ((void *) &this->atm_addr_,
-                         0,
-                         sizeof this->atm_addr_);
+  (void) ACE_OS::memset (&this->atm_addr_, 0, sizeof this->atm_addr_);
   this->init (selector);
 }
 
-// Copy constructor.
-
-ACE_ATM_Addr::ACE_ATM_Addr (const ACE_ATM_Addr &sap,
+ACE_ATM_Addr::ACE_ATM_Addr (ACE_ATM_Addr const &sap,
                             u_char selector)
 #if defined (ACE_HAS_FORE_ATM_XTI) || defined (ACE_HAS_FORE_ATM_WS2)
   : ACE_Addr (AF_ATM,
@@ -96,8 +92,7 @@ ACE_ATM_Addr::ACE_ATM_Addr (const ATM_Addr *sap,
   this->set (sap, selector);
 }
 
-
-ACE_ATM_Addr::ACE_ATM_Addr (const ACE_TCHAR sap[],
+ACE_ATM_Addr::ACE_ATM_Addr (ACE_TCHAR const sap[],
                             u_char selector)
 #if defined (ACE_HAS_FORE_ATM_XTI) || defined (ACE_HAS_FORE_ATM_WS2)
   : ACE_Addr (AF_ATM,
@@ -117,7 +112,7 @@ void *
 ACE_ATM_Addr::get_addr () const
 {
   ACE_TRACE ("ACE_ATM_Addr::get_addr");
-  return (void *) &this->atm_addr_;
+  return const_cast<ATM_Addr *> (std::addressof (this->atm_addr_));
 }
 
 void
@@ -145,11 +140,9 @@ ACE_ATM_Addr::init (u_char selector)
   atm_addr_.sap.t_atm_sap_appl.SVE_tag = (int8_t) T_ATM_PRESENT;
   atm_addr_.sap.t_atm_sap_appl.ID_type = (u_int8_t) T_ATM_USER_APP_ID;
 
-  ACE_OS::memcpy (atm_addr_.sap.t_atm_sap_appl.ID.user_defined_ID,
-                  BHLI_MAGIC,
-                  sizeof atm_addr_.sap.t_atm_sap_appl.ID);
+  ACE_OS::memcpy (atm_addr_.sap.t_atm_sap_appl.ID.user_defined_ID, BHLI_MAGIC, sizeof atm_addr_.sap.t_atm_sap_appl.ID);
 #elif defined (ACE_HAS_FORE_ATM_WS2)
-  ACE_OS::memset ((void *)&atm_addr_, 0, sizeof atm_addr_);
+  ACE_OS::memset (&atm_addr_, 0, sizeof atm_addr_);
   atm_addr_.satm_number.Addr[ ATM_ADDR_SIZE - 1 ] = (char)selector;
   atm_addr_.satm_family = AF_ATM;
   atm_addr_.satm_number.AddressType = ATM_NSAP;
@@ -176,7 +169,7 @@ ACE_ATM_Addr::init (u_char selector)
 }
 
 int
-ACE_ATM_Addr::set (const ACE_ATM_Addr &sap,
+ACE_ATM_Addr::set (ACE_ATM_Addr const &sap,
                    u_char selector)
 {
   ACE_TRACE ("ACE_ATM_Addr::set");
@@ -192,9 +185,7 @@ ACE_ATM_Addr::set (const ACE_ATM_Addr &sap,
   ACE_ASSERT (sap.get_type () == PF_ATMSVC);
 #endif /* ACE_HAS_FORE_ATM_XTI || ACE_HAS_FORE_ATM_WS2 */
 
- (void) ACE_OS::memcpy ((void *) &this->atm_addr_,
- (void *) &sap.atm_addr_,
-                         sizeof this->atm_addr_);
+  (void) ACE_OS::memcpy (&this->atm_addr_, &sap.atm_addr_, sizeof this->atm_addr_);
   return 0;
 }
 
@@ -215,14 +206,12 @@ ACE_ATM_Addr::set (const ATM_Addr *sap,
 #endif /* ACE_HAS_FORE_ATM_XTI || ACE_HAS_FORE_ATM_WS2 */
                             sizeof (*sap));
 
- (void) ACE_OS::memcpy ((void *) &this->atm_addr_,
- (void *) sap,
-                         sizeof this->atm_addr_);
+  (void) ACE_OS::memcpy (&this->atm_addr_, sap, sizeof this->atm_addr_);
   return 0;
 }
 
 int
-ACE_ATM_Addr::set (const ACE_TCHAR address[],
+ACE_ATM_Addr::set (ACE_TCHAR const address[],
                    u_char selector)
 {
   ACE_TRACE ("ACE_ATM_Addr::set");
@@ -243,7 +232,7 @@ ACE_ATM_Addr::set (const ACE_TCHAR address[],
 // Transform the string into the current addressing format.
 
 int
-ACE_ATM_Addr::string_to_addr (const ACE_TCHAR sap[])
+ACE_ATM_Addr::string_to_addr (ACE_TCHAR const sap[])
 {
   ACE_TRACE ("ACE_ATM_Addr::string_to_addr");
 
@@ -260,12 +249,12 @@ ACE_ATM_Addr::string_to_addr (const ACE_TCHAR sap[])
   struct atmnsap_addr *nsap;
 
   // Yow, someone gave us a NULL ATM address!
-  if (sap == 0)
+  if (sap == nullptr)
     {
       errno = EINVAL;
       return -1;
     }
-  else if ((entry = gethostbyname_atmnsap ((ACE_TCHAR *)sap)) != 0)
+  else if ((entry = gethostbyname_atmnsap (const_cast<ACE_TCHAR *> (sap))) != 0)
     {
       ACE_OS::memcpy (atm_addr_.sap.t_atm_sap_addr.address,
                       entry->h_addr_list[0],
@@ -335,7 +324,7 @@ ACE_ATM_Addr::string_to_addr (const ACE_TCHAR sap[])
       return -1;
    }
 #elif defined (ACE_HAS_LINUX_ATM)
-   if (sap == 0 || !ACE_OS::strcmp (sap,"")) {
+   if (sap == nullptr || !ACE_OS::strcmp (sap, "")) {
      errno = EINVAL;
      return -1;
    }
@@ -378,12 +367,16 @@ ACE_ATM_Addr::addr_to_string (ACE_TCHAR addr[],
                    ACE_TEXT ("%s"),
                    atmnsap_ntoa (nsap));
 
-  size_t total_len = ACE_OS::strlen (buffer) + sizeof ('\0');
+  size_t const total_len = ACE_OS::strlen (buffer) + sizeof ('\0');
 
   if (addrlen < total_len)
-    return -1;
+    {
+      return -1;
+    }
   else
-    ACE_OS::strcpy (addr, buffer);
+    {
+      ACE_OS::strcpy (addr, buffer);
+    }
 
   return 0;
 #elif defined (ACE_HAS_FORE_ATM_WS2)
@@ -391,7 +384,9 @@ ACE_ATM_Addr::addr_to_string (ACE_TCHAR addr[],
   int i;
 
   if (addrlen < ATM_ADDR_SIZE + 1)
-          return -1;
+    {
+      return -1;
+    }
 
   for (i = 0; i < ATM_ADDR_SIZE; i++) {
     buffer[ i * 3 ] = '\0';
@@ -415,10 +410,14 @@ ACE_ATM_Addr::addr_to_string (ACE_TCHAR addr[],
     return -1;
   }
   if (addrlen < (size_t)total_len)
-    return -1;
+    {
+      return -1;
+    }
   else
-    ACE_OS::strcpy (addr,
-                   buffer);
+    {
+      ACE_OS::strcpy (addr,
+                      buffer);
+    }
 
   return 0;
 #else
@@ -428,7 +427,7 @@ ACE_ATM_Addr::addr_to_string (ACE_TCHAR addr[],
 #endif /* ACE_HAS_FORE_ATM_XTI && ACE_HAS_FORE_ATM_WS2 */
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 ACE_ATM_Addr::addr_to_string () const
 {
   ACE_TRACE ("ACE_ATM_Addr::addr_to_string");
@@ -436,14 +435,16 @@ ACE_ATM_Addr::addr_to_string () const
   static ACE_TCHAR addr[MAXHOSTNAMELEN + 1];
   if (this->addr_to_string (addr,
                             MAXHOSTNAMELEN + 1) < 0)
-    return 0;
+    {
+      return nullptr;
+    }
 
   return addr;
 }
 
 // Set a pointer to the address.
 void
-ACE_ATM_Addr::set_addr (const void *addr, int len)
+ACE_ATM_Addr::set_addr (void const *addr, int len)
 {
   ACE_TRACE ("ACE_ATM_Addr::set_addr");
 
@@ -461,7 +462,7 @@ ACE_ATM_Addr::set_addr (const void *addr, int len)
 // Compare two addresses for inequality.
 
 bool
-ACE_ATM_Addr::operator != (const ACE_ATM_Addr &sap) const
+ACE_ATM_Addr::operator != (ACE_ATM_Addr const &sap) const
 {
   ACE_TRACE ("ACE_ATM_Addr::operator !=");
   return ! ((*this) == sap);
@@ -470,7 +471,7 @@ ACE_ATM_Addr::operator != (const ACE_ATM_Addr &sap) const
 // Compare two addresses for equality.
 
 bool
-ACE_ATM_Addr::operator == (const ACE_ATM_Addr &sap) const
+ACE_ATM_Addr::operator == (ACE_ATM_Addr const &sap) const
 {
   ACE_TRACE ("ACE_ATM_Addr::operator ==");
 
@@ -484,9 +485,7 @@ ACE_ATM_Addr::operator == (const ACE_ATM_Addr &sap) const
                     & (sap.atm_addr_.atmsap),
                     0));
 #else
-  return ACE_OS::memcmp (&atm_addr_,
-                         &sap.atm_addr_,
-                         sizeof (ATM_Addr)) == 0;
+  return std::memcmp (&atm_addr_, &sap.atm_addr_, sizeof (ATM_Addr)) == 0;
 #endif /*  ACE_HAS_LINUX_ATM */
 }
 

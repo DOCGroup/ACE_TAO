@@ -1,5 +1,3 @@
-
-
 There are three versions of the Cubit example. Individual README files
 in the respective directories explain these versions in further
 detail.
@@ -18,5 +16,3 @@ detail.
                  Cubit example with hand-generated stubs.  When
                  TAO supports the DII interface this will
                  illustrate how it works.
-
-

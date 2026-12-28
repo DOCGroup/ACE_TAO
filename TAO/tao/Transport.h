@@ -1,7 +1,7 @@
 /**
  *  @file Transport.h
  *
- *  Define the interface for the Transport component in TAO's
+ *  @brief Define the interface for the Transport component in TAO's
  *  pluggable protocol framework.
  *
  *  @author  Fred Kuhns <fredk@cs.wustl.edu>
@@ -49,17 +49,6 @@ class TAO_ServerRequest;
 
 namespace TAO
 {
-  /**
-   * @note Should this be in TAO namespace. Seems like a candidate
-   * that should be in the transport
-   */
-  enum Connection_Role
-    {
-      TAO_UNSPECIFIED_ROLE = 0,
-      TAO_SERVER_ROLE = 1,
-      TAO_CLIENT_ROLE = 2
-    };
-
   namespace Transport
   {
     /// Transport-level statistics. Initially introduced to support
@@ -101,14 +90,14 @@ namespace TAO
   class Drain_Constraints
   {
   public:
-    /// Default constructor
+    Drain_Constraints (Drain_Constraints const &) = delete;
+    Drain_Constraints &operator= (Drain_Constraints const &) = delete;
     Drain_Constraints()
       : timeout_(nullptr)
       , block_on_io_(false)
     {
     }
 
-    /// Constructor
     Drain_Constraints(
         ACE_Time_Value * timeout,
         bool block_on_io)
@@ -136,9 +125,6 @@ namespace TAO
     }
 
   private:
-    Drain_Constraints (const Drain_Constraints &) = delete;
-    Drain_Constraints &operator= (const Drain_Constraints &) = delete;
-
     ACE_Time_Value * timeout_;
     bool block_on_io_;
   };
@@ -313,12 +299,15 @@ namespace TAO
 class TAO_Export TAO_Transport
 {
 public:
+  TAO_Transport () = delete;
+  TAO_Transport (TAO_Transport &&) = delete;
+  TAO_Transport &operator= (TAO_Transport &&) = delete;
+  TAO_Transport (TAO_Transport const &) = delete;
+  TAO_Transport &operator= (TAO_Transport const &) = delete;
   /// Default creator, requires the tag value be supplied.
   TAO_Transport (CORBA::ULong tag,
                  TAO_ORB_Core *orb_core,
                  size_t input_cdr_size = ACE_CDR::DEFAULT_BUFSIZE);
-
-  /// Destructor
   virtual ~TAO_Transport ();
 
   /// Return the protocol tag.
@@ -427,7 +416,6 @@ public:
   /// Register with the reactor via the wait strategy
   bool register_if_necessary ();
 
-
   /// Added event handler to the handlers set.
   /**
    * Called by the cache when the cache is closing.
@@ -482,6 +470,7 @@ public:
    * compress the stream.
    *
    * @param iov contains the data that must be sent.
+   * @param iovcnt The number of entries in @a iov.
    *
    * @param timeout is the maximum time that the application is
    * willing to wait for the data to be sent, useful in platforms that
@@ -533,13 +522,14 @@ public:
    * thread can execute it on the same instance concurrently.
    *
    * @param buffer ORB allocated buffer where the data should be
+   * @param len Number of bytes to read into @a buffer.
    * @param timeout The ACE_Time_Value *s is just a place holder for now. It is
    * not clear this this is the best place to specify this. The actual
    * timeout values will be kept in the Policies.
    */
   virtual ssize_t recv (char *buffer,
                         size_t len,
-                        const ACE_Time_Value *timeout = nullptr) = 0;
+                        ACE_Time_Value const *timeout = nullptr) = 0;
 
   /**
    * @name Control connection lifecycle
@@ -547,7 +537,8 @@ public:
    * These methods are routed through the TMS object. The TMS
    * strategies implement them correctly.
    */
-  //@{
+  /// @{
+
   /// Request has been just sent, but the reply is not received. Idle
   /// the transport now.
   bool idle_after_send ();
@@ -558,7 +549,7 @@ public:
 
   /// Call the implementation method after obtaining the lock.
   virtual void close_connection ();
-  //@}
+  /// @}
 
   /** @name Template methods
    *
@@ -611,7 +602,8 @@ public:
    * Implementors of a pluggable protocol should override the
    * following methods with the semantics documented below.
    */
-  //@{
+  /// @{
+
   /// Return the event handler used to receive notifications from the
   /// Reactor.
   /**
@@ -688,6 +680,8 @@ public:
    * the Messaging layer to invoke the right upcall (on the server) or
    * the TAO_Reply_Dispatcher (on the client side).
    *
+   * @param rh The handle used to resume the connection handler when
+   * processing is complete.
    * @param max_wait_time In some cases the I/O is synchronous, e.g. a
    * thread-per-connection server or when Wait_On_Read is enabled.  In
    * those cases a maximum read time can be specified.
@@ -759,7 +753,7 @@ public:
    */
   virtual int send_message_shared (TAO_Stub *stub,
                                    TAO_Message_Semantics message_semantics,
-                                   const ACE_Message_Block *message_block,
+                                   ACE_Message_Block const *message_block,
                                    ACE_Time_Value *max_wait_time);
 
 protected:
@@ -772,15 +766,16 @@ protected:
   /// held.
   int send_message_shared_i (TAO_Stub *stub,
                              TAO_Message_Semantics message_semantics,
-                             const ACE_Message_Block *message_block,
+                             ACE_Message_Block const *message_block,
                              ACE_Time_Value *max_wait_time);
 
   /// Queue a message for @a message_block
+  /// @param message_block The message block chain to queue.
   /// @param max_wait_time The maximum time that the operation can
   ///            block, used in the implementation of timeouts.
   /// @param back If true, the message will be pushed to the back of the queue.
   ///        If false, the message will be pushed to the front of the queue.
-  int queue_message_i (const ACE_Message_Block *message_block,
+  int queue_message_i (ACE_Message_Block const *message_block,
                        ACE_Time_Value *max_wait_time, bool back=true);
 
   /**
@@ -800,8 +795,10 @@ protected:
 
 public:
   /// Format and queue a message for @a stream
+  /// @param stream The CDR stream containing the request.
   /// @param max_wait_time The maximum time that the operation can
   ///            block, used in the implementation of timeouts.
+  /// @param stub The object stub for the request.
   int format_queue_message (TAO_OutputCDR &stream,
                             ACE_Time_Value *max_wait_time,
                             TAO_Stub* stub);
@@ -814,12 +811,12 @@ public:
    * the connection.
    *
    */
-  int send_message_block_chain (const ACE_Message_Block *message_block,
+  int send_message_block_chain (ACE_Message_Block const *message_block,
                                 size_t &bytes_transferred,
                                 ACE_Time_Value *max_wait_time = nullptr);
 
   /// Send a message block chain, assuming the lock is held
-  int send_message_block_chain_i (const ACE_Message_Block *message_block,
+  int send_message_block_chain_i (ACE_Message_Block const *message_block,
                                   size_t &bytes_transferred,
                                   TAO::Transport::Drain_Constraints const & dc);
 
@@ -849,7 +846,7 @@ public:
    *       messages (oneways) that have been sitting for too long on
    *       the queue.
    */
-  int handle_timeout (const ACE_Time_Value &current_time, const void* act);
+  int handle_timeout (ACE_Time_Value const &current_time, void const* act);
 
   /// Accessor to recv_buffer_size_
   size_t recv_buffer_size () const;
@@ -954,18 +951,18 @@ private:
 
   /// Send a synchronous message, i.e. block until the message is on
   /// the wire
-  int send_synchronous_message_i (const ACE_Message_Block *message_block,
+  int send_synchronous_message_i (ACE_Message_Block const *message_block,
                                   ACE_Time_Value *max_wait_time);
 
   /// Send a reply message, i.e. do not block until the message is on
   /// the wire, but just return after adding them to the queue.
-  int send_reply_message_i (const ACE_Message_Block *message_block,
+  int send_reply_message_i (ACE_Message_Block const *message_block,
                             ACE_Time_Value *max_wait_time);
 
   /// Send an asynchronous message, i.e. do not block until the message is on
   /// the wire
   int send_asynchronous_message_i (TAO_Stub *stub,
-                                   const ACE_Message_Block *message_block,
+                                   ACE_Message_Block const *message_block,
                                    ACE_Time_Value *max_wait_time);
 
   /// A helper method used by send_synchronous_message_i() and
@@ -982,7 +979,7 @@ private:
   void reset_flush_timer ();
 
   /// Print out error messages if the event handler is not valid
-  void report_invalid_event_handler (const char *caller);
+  void report_invalid_event_handler (char const *caller);
 
   /// Is invoked by handle_input operation. It consolidate message on
   /// top of incoming_message_stack.  The amount of missing data is
@@ -1032,9 +1029,6 @@ protected:
   int notify_reactor_now ();
 
 private:
-  TAO_Transport (const TAO_Transport &) = delete;
-  TAO_Transport &operator= (const TAO_Transport &) = delete;
-
   /// Assume the lock is held
   void send_connection_closed_notifications_i ();
 
@@ -1108,7 +1102,7 @@ protected:
   /// are going to be enqueued in "incoming_message_queue_"
   TAO::Incoming_Message_Stack incoming_message_stack_;
 
-  /// The queue will start draining no later than <queeing_deadline_>
+  /// The queue will start draining no later than @c current_deadline_
   /// *if* the deadline is
   ACE_Time_Value current_deadline_;
 
@@ -1161,7 +1155,7 @@ protected:
 
   /// Track if connection was seen as closed during a read so that
   /// invocation can optionally be retried using a different profile.
-  /// Note that this could result in violate the "at most once" CORBA
+  /// @note This could violate the "at most once" CORBA
   /// semantics.
   bool connection_closed_on_read_;
 
@@ -1173,9 +1167,14 @@ private:
   class Active_Request_Guard
   {
   public:
+    Active_Request_Guard () = delete;
+    /// A guard represents one dispatch and cannot transfer ownership.
+    Active_Request_Guard (Active_Request_Guard const &) = delete;
+    Active_Request_Guard &operator= (Active_Request_Guard const &) = delete;
+    Active_Request_Guard (Active_Request_Guard &&) = delete;
+    Active_Request_Guard &operator= (Active_Request_Guard &&) = delete;
     /// Start tracking a synchronous request when idle expiry is enabled.
     explicit Active_Request_Guard (TAO_Transport &transport);
-
     /// Finish tracking and record request completion activity.
     ~Active_Request_Guard ();
 
@@ -1183,12 +1182,6 @@ private:
     bool acquired () const;
 
   private:
-    /// A guard represents one dispatch and cannot transfer ownership.
-    Active_Request_Guard (Active_Request_Guard const &) = delete;
-    Active_Request_Guard &operator= (Active_Request_Guard const &) = delete;
-    Active_Request_Guard (Active_Request_Guard &&) = delete;
-    Active_Request_Guard &operator= (Active_Request_Guard &&) = delete;
-
     /// Transport whose synchronous request is being tracked.
     TAO_Transport &transport_;
 
@@ -1211,7 +1204,6 @@ private:
 
   /// Caller must hold the owning transport cache manager's lock.
   bool is_idle ();
-
 
 private:
   /// Our messaging object.
@@ -1303,8 +1295,8 @@ namespace TAO
       CORBA::LongLong messages_received () const;
       CORBA::LongLong bytes_received () const;
 
-      void opened_since (const ACE_Time_Value& tv);
-      const ACE_Time_Value& opened_since () const;
+      void opened_since (ACE_Time_Value const& tv);
+      ACE_Time_Value const& opened_since () const;
 
     private:
       /// Mutex guarding the internal state of the statistics
@@ -1313,12 +1305,12 @@ namespace TAO
       /// The bytes_rcvd_.samples_count() could have been used instead,
       /// however there was a suspicion that 32 bits would be
       /// insufficient.
-      CORBA::LongLong messages_rcvd_;
+      CORBA::LongLong messages_rcvd_ {};
 
       /// The bytes_sent_.samples_count() could have been used instead,
       /// however there was a suspicion that 32 bits would be
       /// insufficient.
-      CORBA::LongLong messages_sent_;
+      CORBA::LongLong messages_sent_ {};
 
       ACE_Basic_Stats bytes_rcvd_;
       ACE_Basic_Stats bytes_sent_;

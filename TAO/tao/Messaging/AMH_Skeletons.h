@@ -1,9 +1,5 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    AMH_Skeletons.h
- *
+ *  @file AMH_Skeletons.h
  *  @author  Marcel Smit <msmit@remedy.nl>
  *
  *  @brief Upcall command exection classes for static AMH skeleton methods
@@ -20,7 +16,6 @@
  * Since we don't want to bother the regular core with AMH stuff,
  * we put these methods and classes here.
  */
-//=============================================================================
 
 #ifndef AMH_SKELETONS_H
 #define AMH_SKELETONS_H
@@ -61,7 +56,7 @@ public:
     , args_ (args)
   {}
 
-  virtual void execute ();
+  void execute () override;
 
 private:
   TAO_ServantBase * const servant_;
@@ -89,7 +84,7 @@ public:
   {
   }
 
-  virtual void execute ();
+  void execute () override;
 private:
   TAO_ServantBase * const servant_;
   TAO_Operation_Details const * const operation_details_;
@@ -116,7 +111,7 @@ public:
   {
   }
 
-  virtual void execute ();
+  void execute () override;
 
 private:
   TAO_ServantBase * const servant_;
@@ -144,7 +139,7 @@ public:
   {
   }
 
-  virtual void execute ();
+  void execute () override;
 
 private:
   TAO_ServantBase * const servant_;
@@ -152,7 +147,6 @@ private:
   TAO::Argument * const * const args_;
 };
 #endif /* TAO_HAS_MINIMUM_CORBA */
-
 
 class TAO_Messaging_Export TAO_AMH_Skeletons
 {

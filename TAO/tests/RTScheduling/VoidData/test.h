@@ -1,9 +1,9 @@
 #include "ace/Log_Msg.h"
 
-class test_impl :public test
+class test_impl : public test
 {
  public:
-  virtual void bar (CORBA::VoidData something)
+  void bar (CORBA::VoidData something) override
 
   {
     ACE_DEBUG ((LM_DEBUG,

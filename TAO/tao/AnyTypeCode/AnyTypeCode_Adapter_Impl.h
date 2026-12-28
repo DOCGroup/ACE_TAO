@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    AnyTypeCode_Adapter_Impl.h
- *
+ *  @file AnyTypeCode_Adapter_Impl.h
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
 
 #ifndef TAO_ANYTYPECODE_ADAPTER_IMPL_H
 #define TAO_ANYTYPECODE_ADAPTER_IMPL_H
@@ -31,7 +26,7 @@ class TAO_AnyTypeCode_Export TAO_AnyTypeCode_Adapter_Impl
   : public TAO_AnyTypeCode_Adapter
 {
 public:
-    // Used to force the initialization of the code.
+    /// Forces initialization of the code.
     static int Initializer ();
 
 #define ANYTYPECODE__EXCEPTION_LIST \
@@ -80,82 +75,81 @@ public:
     TAO_SYSTEM_EXCEPTION (InvalidPolicies)
 
 #define TAO_SYSTEM_EXCEPTION(name) \
-  virtual CORBA::TypeCode_ptr _tao_type_ ## name () const;
+  CORBA::TypeCode_ptr _tao_type_ ## name () const override;
 
 ANYTYPECODE__EXCEPTION_LIST
 #undef  TAO_SYSTEM_EXCEPTION
 
-  virtual void insert_into_any (CORBA::Any * any, CORBA::Char const * mychar);
+  void insert_into_any (CORBA::Any * any, CORBA::Char const * mychar) override;
 
-  virtual void insert_into_any (CORBA::Any * any, CORBA::WChar const * mywchar);
+  void insert_into_any (CORBA::Any * any, CORBA::WChar const * mywchar) override;
 
-  virtual void insert_into_any (CORBA::Any * any, const std::string & value);
+  void insert_into_any (CORBA::Any * any, std::string const & value) override;
 
 #if !defined(ACE_LACKS_STD_WSTRING)
-  virtual void insert_into_any (CORBA::Any * any, const std::wstring & value);
+  void insert_into_any (CORBA::Any * any, std::wstring const & value) override;
 #endif /* ACE_LACKS_STD_WSTRING */
 
-  virtual void insert_into_any (CORBA::Any * any, CORBA::Long value);
+  void insert_into_any (CORBA::Any * any, CORBA::Long value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, CORBA::Short value);
+  void insert_into_any (CORBA::Any * any, CORBA::Short value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, CORBA::UShort value);
+  void insert_into_any (CORBA::Any * any, CORBA::UShort value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, CORBA::Float value);
+  void insert_into_any (CORBA::Any * any, CORBA::Float value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, CORBA::Double value);
+  void insert_into_any (CORBA::Any * any, CORBA::Double value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, CORBA::LongLong value);
+  void insert_into_any (CORBA::Any * any, CORBA::LongLong value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, CORBA::ULongLong value);
+  void insert_into_any (CORBA::Any * any, CORBA::ULongLong value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, CORBA::LongDouble value);
+  void insert_into_any (CORBA::Any * any, CORBA::LongDouble value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, CORBA::Policy_ptr policy);
+  void insert_into_any (CORBA::Any * any, CORBA::Policy_ptr policy) override;
 
-  virtual void insert_into_any (CORBA::Any * any, CORBA::Policy_ptr * policy);
+  void insert_into_any (CORBA::Any * any, CORBA::Policy_ptr * policy) override;
 
-  virtual void insert_into_any (CORBA::Any * any, CORBA::ULong value);
+  void insert_into_any (CORBA::Any * any, CORBA::ULong value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, ACE_OutputCDR::from_wchar value);
+  void insert_into_any (CORBA::Any * any, ACE_OutputCDR::from_wchar value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, ACE_OutputCDR::from_char value);
+  void insert_into_any (CORBA::Any * any, ACE_OutputCDR::from_char value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, ACE_OutputCDR::from_octet value);
+  void insert_into_any (CORBA::Any * any, ACE_OutputCDR::from_octet value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, ACE_OutputCDR::from_boolean value);
+  void insert_into_any (CORBA::Any * any, ACE_OutputCDR::from_boolean value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, const CORBA::BooleanSeq & value);
+  void insert_into_any (CORBA::Any * any, CORBA::BooleanSeq const & value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, const CORBA::OctetSeq & value);
+  void insert_into_any (CORBA::Any * any, CORBA::OctetSeq const & value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, const CORBA::CharSeq & value);
+  void insert_into_any (CORBA::Any * any, CORBA::CharSeq const & value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, const CORBA::WCharSeq & value);
+  void insert_into_any (CORBA::Any * any, CORBA::WCharSeq const & value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, const CORBA::ShortSeq & value);
+  void insert_into_any (CORBA::Any * any, CORBA::ShortSeq const & value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, const CORBA::UShortSeq & value);
+  void insert_into_any (CORBA::Any * any, CORBA::UShortSeq const & value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, const CORBA::LongSeq & value);
+  void insert_into_any (CORBA::Any * any, CORBA::LongSeq const & value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, const CORBA::ULongSeq & value);
+  void insert_into_any (CORBA::Any * any, CORBA::ULongSeq const & value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, const CORBA::LongLongSeq & value);
+  void insert_into_any (CORBA::Any * any, CORBA::LongLongSeq const & value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, const CORBA::ULongLongSeq & value);
+  void insert_into_any (CORBA::Any * any, CORBA::ULongLongSeq const & value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, const CORBA::FloatSeq & value);
+  void insert_into_any (CORBA::Any * any, CORBA::FloatSeq const & value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, const CORBA::DoubleSeq & value);
+  void insert_into_any (CORBA::Any * any, CORBA::DoubleSeq const & value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, const CORBA::LongDoubleSeq & value);
+  void insert_into_any (CORBA::Any * any, CORBA::LongDoubleSeq const & value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, const CORBA::StringSeq & value);
+  void insert_into_any (CORBA::Any * any, CORBA::StringSeq const & value) override;
 
-  virtual void insert_into_any (CORBA::Any * any, const CORBA::WStringSeq & value);
+  void insert_into_any (CORBA::Any * any, CORBA::WStringSeq const & value) override;
 };
-
 
 ACE_STATIC_SVC_DECLARE (TAO_AnyTypeCode_Adapter_Impl)
 ACE_FACTORY_DECLARE (TAO_AnyTypeCode, TAO_AnyTypeCode_Adapter_Impl)

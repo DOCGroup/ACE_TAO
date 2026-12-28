@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
  *  @file Method_Request_Shutdown.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -30,20 +27,17 @@ class TAO_Notify_ThreadPool_Task;
 class TAO_Notify_Serv_Export TAO_Notify_Method_Request_Shutdown : public TAO_Notify_Method_Request_Queueable
 {
 public:
-  /// Constructor
   TAO_Notify_Method_Request_Shutdown (TAO_Notify_ThreadPool_Task* task);
-
-  /// Destructor
-  virtual ~TAO_Notify_Method_Request_Shutdown ();
+  ~TAO_Notify_Method_Request_Shutdown () override;
 
   /// Create a copy of this object.
-  TAO_Notify_Method_Request_Queueable* copy ();
+  TAO_Notify_Method_Request_Queueable* copy () override;
 
   /// Execute the Request
-  virtual int execute ();
+  int execute () override;
 
 private:
-  // Task to shutdown
+  /// Task to shut down.
   TAO_Notify_ThreadPool_Task* task_;
 };
 

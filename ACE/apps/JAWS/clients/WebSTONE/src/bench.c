@@ -39,7 +39,9 @@ void *ptr;
 
     ptr = malloc(size);
     if (ptr == 0)
-      errexit("Call to malloc() failed\n");
+      {
+        errexit("Call to malloc() failed\n");
+      }
     return ptr;
 }
 
@@ -71,7 +73,6 @@ recvdata(SOCKET sock, char *ptr, int nbytes) {
 
   /* return >= 0 */
   return(nbytes - nleft);
-
 } /* end recvdata */
 
 
@@ -98,7 +99,6 @@ senddata(SOCKET sock, char *ptr, int nbytes) {
       ptr += nwritten;
     }
   return(nbytes - nleft);
-
 } /* end senddata */
 
 /* GENERAL NOTE: the conversion routines that follow pass their results
@@ -318,7 +318,7 @@ text_to_stats(char *stats_as_text) {
   the_stats->datatime = text_to_timeval(strtok((char *)0, "\t"));
   the_stats->totalpages = (unsigned long) text_to_double(strtok((char *)0, "\t"));
   the_stats->total_num_of_files = (unsigned int) text_to_double(strtok((char *)0, "\t"));
-  for (i = 0; i < number_of_pages; i++)
+  for (i = 0; i < number_of_pages; ++i)
     {
       the_stats->page_numbers[i] = (unsigned int) text_to_double(strtok((char *)0, "\t"));
     }
@@ -360,7 +360,7 @@ stats_to_text(const stats_t *the_stats) {
   tmpbuf = double_to_text((the_stats->total_num_of_files));
   strcat(stats_as_text, tmpbuf);
 
-  for (i = 0; i < number_of_pages; i++)
+  for (i = 0; i < number_of_pages; ++i)
     {
       tmpbuf = double_to_text((the_stats->page_numbers[i]));
       strcat(stats_as_text, tmpbuf);
@@ -538,7 +538,6 @@ rqstat_sum(rqst_stats_t *sum, rqst_stats_t *incr)
     sum->totalbodysq   += incr->totalbodysq;
     sum->minbody       =  min(sum->minbody, incr->minbody);
     sum->maxbody       =  max(sum->maxbody, incr->maxbody);
-
 }
 
 

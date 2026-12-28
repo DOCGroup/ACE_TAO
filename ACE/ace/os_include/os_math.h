@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_math.h
- *
- *  mathematical declarations
- *
+ *  @file os_math.h
+ *  @brief mathematical declarations
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_MATH_H
 #define ACE_OS_INCLUDE_OS_MATH_H

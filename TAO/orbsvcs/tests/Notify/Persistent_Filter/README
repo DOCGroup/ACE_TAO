@@ -1,5 +1,3 @@
-
-
 This test is based on the Filter example.
 It tests the persistent filter changes. The filter constraints
 are saved to persistent data instead of filter IOR.
@@ -9,4 +7,3 @@ After they complete, restart them again with using the persistent
 data. The restarted consumer and supplier will verify the filters
 and modify the constraints. The test finally should pass with no
 errors.
-

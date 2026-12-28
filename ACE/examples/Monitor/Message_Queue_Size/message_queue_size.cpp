@@ -1,8 +1,10 @@
 #include "ace/OS_NS_unistd.h"
+#include <cstring>
 
 #include "ace/Monitor_Control/Monitor_Control.h"
 
 #include "examples/Monitor/MC_Test_Utilities.h"
+#include <memory>
 
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
 
@@ -19,8 +21,12 @@ public:
     : addr_ (addr)
   {
   }
+  Monitor_Checker (Monitor_Checker const &) = delete;
+  Monitor_Checker (Monitor_Checker &&) = delete;
+  Monitor_Checker &operator= (Monitor_Checker const &) = delete;
+  Monitor_Checker &operator= (Monitor_Checker &&) = delete;
 
-  int svc ()
+  int svc () override
   {
     /// Reconstruct the monitor's unique name using the queue's hex address.
     const int nibbles = 2 * sizeof (ptrdiff_t);
@@ -31,20 +37,19 @@ public:
     name_str += buf;
 
     /// Get an instance of the MC service singleton.
-    MC_ADMINMANAGER* mgr =
-      ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+    MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
     /// Call on the administrator class to look up the desired monitors.
     ACE::Monitor_Control::Monitor_Base *mq_monitor =
       mgr->admin ().monitor_point (name_str.c_str ());
 
-    if (mq_monitor != 0)
+    if (mq_monitor != nullptr)
       {
         ACE_OS::sleep (1);
 
-        /// Query each monitor for its data every 2 seconds, and call the
+        /// Query the monitor for its data every second, and call the
         /// appropriate display function.
-        for (int i = 0; i < 10; ++i)
+        for (int i {}; i < 10; ++i)
           {
             ACE_OS::sleep (1);
 
@@ -75,14 +80,14 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
 
   /// The message string is 11 bytes long so the message queue will
   /// grow and shrink in 11-byte increments.
-  ACE_Message_Block *mb = 0;
-  const char *msg = "Hidely Ho!";
+  ACE_Message_Block *mb {};
+  char const * const msg = "Hidely Ho!";
 
   /// Run the monitor checker in a separate thread.
-  Monitor_Checker monitor_checker (&monitored_queue);
+  Monitor_Checker monitor_checker (std::addressof (monitored_queue));
   monitor_checker.activate ();
 
-  for (int i = 0; i < 10; ++i)
+  for (int i {}; i < 10; ++i)
     {
       ACE_OS::sleep (1);
 
@@ -90,7 +95,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
       /// 4 of them.
       if (i < 6)
         {
-          mb = new ACE_Message_Block (ACE_OS::strlen (msg) + 1);
+          mb = new ACE_Message_Block (std::strlen (msg) + 1);
           mb->copy (msg);
           monitored_queue.enqueue_tail (mb);
         }

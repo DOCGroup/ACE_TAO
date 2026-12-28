@@ -1,8 +1,6 @@
 /**
  * @file
- *
  * @brief Unit test for bounded string sequences.
- *
  * @author Carlos O'Ryan
  */
 #define TAO_USER_DEFINED_SEQUENCE_RANGE_CHECKING_INCLUDE \
@@ -13,6 +11,7 @@
 #include "testing_allocation_traits.hpp"
 
 #include "tao/Bounded_Basic_String_Sequence_T.h"
+#include "tao/Bounded_BD_String_Sequence_T.h"
 #include "tao/CORBA_String.h"
 
 #include "string_sequence_tester.hpp"
@@ -21,22 +20,29 @@
 
 #include "test_macros.h"
 
+#include <type_traits>
 
 using namespace TAO_VERSIONED_NAMESPACE_NAME::TAO;
 
-CORBA::ULong const MAXIMUM = 32;
+CORBA::ULong constexpr MAXIMUM = 32;
+
+using bounded_bd_sequence = TAO::bounded_bd_string_sequence<char, MAXIMUM, 16>;
+static_assert (std::is_move_constructible<bounded_bd_sequence>::value);
+static_assert (!std::is_nothrow_move_constructible<bounded_bd_sequence>::value);
+static_assert (std::is_move_assignable<bounded_bd_sequence>::value);
+static_assert (!std::is_nothrow_move_assignable<bounded_bd_sequence>::value);
 
 template<class tested_sequence>
 struct Tester
 {
-  typedef typename tested_sequence::character_type char_type;
-  typedef string_sequence_test_helpers<char_type> helper;
-  typedef typename tested_sequence::value_type value_type;
-  typedef typename tested_sequence::const_value_type const_value_type;
+  using char_type = typename tested_sequence::character_type;
+  using helper = string_sequence_test_helpers<char_type>;
+  using value_type = typename tested_sequence::value_type;
+  using const_value_type = typename tested_sequence::const_value_type;
 
-  typedef typename tested_sequence::element_traits tested_element_traits;
-  typedef typename tested_sequence::allocation_traits tested_allocation_traits;
-  typedef TAO::details::range_checking<value_type,true> range;
+  using tested_element_traits = typename tested_sequence::element_traits;
+  using tested_allocation_traits = typename tested_sequence::allocation_traits;
+  using range = TAO::details::range_checking<value_type,true>;
 
   int test_set_length_less_than_maximum()
   {
@@ -288,7 +294,7 @@ struct Tester
   {
     value_type * buffer = alloc_and_init_buffer();
     tested_sequence a(4, buffer, false);
-    CHECK(0 == a.get_buffer(true));
+    CHECK(nullptr == a.get_buffer(true));
     tested_sequence::freebuf(buffer);
     return 0;
   }
@@ -306,7 +312,7 @@ struct Tester
       tested_sequence const & b = a;
       CHECK_EQUAL(CORBA::ULong(MAXIMUM), b.maximum());
       CHECK_EQUAL(CORBA::ULong(0), b.length());
-      CHECK(0 != b.get_buffer());
+      CHECK(nullptr != b.get_buffer());
       CHECK_EQUAL(true, b.release());
 
       // Ownership was taken by get_buffer(true) and later get_buffer call
@@ -327,9 +333,9 @@ struct Tester
 
   int test_all ()
   {
-    int status = 0;
+    int status {};
 
-    typedef string_sequence_tester<tested_sequence> common;
+    using common = string_sequence_tester<tested_sequence>;
     common X;
     status += X.test_all ();
 
@@ -352,19 +358,19 @@ struct Tester
 
 int ACE_TMAIN(int,ACE_TCHAR*[])
 {
-  int status = 0;
+  int status {};
 
   try
     {
-      typedef TAO::bounded_basic_string_sequence<char, MAXIMUM> s_sequence;
-      typedef Tester<s_sequence> nTester;
+      using s_sequence = TAO::bounded_basic_string_sequence<char, MAXIMUM>;
+      using nTester = Tester<s_sequence>;
       nTester myntester;
 
       status += myntester.test_all();
 
 #if defined(ACE_HAS_WCHAR) && !defined(TAO_LACKS_WCHAR_CXX_STDLIB)
-      typedef TAO::bounded_basic_string_sequence<CORBA::WChar, MAXIMUM> w_sequence;
-      typedef Tester<w_sequence> wTester;
+      using w_sequence = TAO::bounded_basic_string_sequence<CORBA::WChar, MAXIMUM>;
+      using wTester = Tester<w_sequence>;
       wTester mywtester;
       status += mywtester.test_all();
 #endif

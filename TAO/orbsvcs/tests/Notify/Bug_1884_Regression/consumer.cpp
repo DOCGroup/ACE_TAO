@@ -5,16 +5,19 @@
 
 int runtime = 5; //sec
 
-
-namespace CosNotifyCommImpl{
-  class StructuredPushConsumer: public virtual POA_CosNotifyComm:: StructuredPushConsumer
+namespace CosNotifyCommImpl
+{
+  class StructuredPushConsumer : public virtual POA_CosNotifyComm::StructuredPushConsumer
   {
   public:
     StructuredPushConsumer () : received_ (false) {};
-    virtual ~ StructuredPushConsumer () {};
+    StructuredPushConsumer (StructuredPushConsumer const&) = delete;
+    StructuredPushConsumer (StructuredPushConsumer&&) = delete;
+    StructuredPushConsumer& operator= (StructuredPushConsumer const&) = delete;
+    StructuredPushConsumer& operator= (StructuredPushConsumer&&) = delete;
+    ~ StructuredPushConsumer () override {};
 
-    void push_structured_event(
-      const CosNotification::StructuredEvent &event)
+    void push_structured_event (CosNotification::StructuredEvent const& event) override
     {
       received_ = true;
       std::cout << "Received an event...," << std::endl;
@@ -26,12 +29,10 @@ namespace CosNotifyCommImpl{
         << std::endl;
     };
 
-    void disconnect_structured_push_consumer()
+    void disconnect_structured_push_consumer () override
     {};
 
-    void offer_change (
-      const CosNotification::EventTypeSeq &,
-      const CosNotification::EventTypeSeq &)
+    void offer_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
     {};
 
     bool received_events ()
@@ -40,14 +41,14 @@ namespace CosNotifyCommImpl{
     };
 
   private:
-    bool received_;
+    bool received_ {};
   };
 }
 
 int parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, "t:");
-  int x;
+  int x {};
 
   while ((x = get_opts ()) != -1)
     switch (x)
@@ -72,21 +73,23 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   {
     PortableServer::POAManager_var poa_manager;
 
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-    CORBA::Object_var poa_obj = orb->resolve_initial_references("RootPOA");
-    PortableServer::POA_var root_poa = PortableServer::POA::_narrow(poa_obj.in());
+    CORBA::Object_var poa_obj = orb->resolve_initial_references ("RootPOA");
+    PortableServer::POA_var root_poa = PortableServer::POA::_narrow (poa_obj.in ());
 
-    poa_manager = root_poa->the_POAManager();
+    poa_manager = root_poa->the_POAManager ();
 
     if (parse_args (argc, argv) != 0)
+    {
       return 1;
+    }
 
-    poa_manager->activate();
+    poa_manager->activate ();
 
     /*Get event_channel*/
     std::cout << "Get event_channel now"  << std::endl;
-    CosNotifyChannelAdmin::EventChannel_var ec = get_event_channel(orb.in());
+    CosNotifyChannelAdmin::EventChannel_var ec = get_event_channel (orb.in ());
 
     //Instanciating the Consumer
     CosNotifyComm::StructuredPushConsumer_var spc =
@@ -96,7 +99,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     spc = pImpl_spc->_this();
 
     //Obtain a Consumer Admin
-    CosNotifyChannelAdmin::AdminID adminid = 0;
+    CosNotifyChannelAdmin::AdminID adminid {};
     CosNotifyChannelAdmin::ConsumerAdmin_var ca =
       ec->new_for_consumers (CosNotifyChannelAdmin::AND_OP, adminid);
 
@@ -106,13 +109,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     //Obtain a Proxy Consumer
-    CosNotifyChannelAdmin::ProxyID proxy_id;
-    CosNotifyChannelAdmin::ClientType ctype = CosNotifyChannelAdmin::STRUCTURED_EVENT;
+    CosNotifyChannelAdmin::ProxyID proxy_id {};
+    CosNotifyChannelAdmin::ClientType const ctype = CosNotifyChannelAdmin::STRUCTURED_EVENT;
 
     CosNotifyChannelAdmin::ProxySupplier_var proxySupplier_obj;
     try
     {
-      proxySupplier_obj = ca->obtain_notification_push_supplier(ctype, proxy_id);
+      proxySupplier_obj = ca->obtain_notification_push_supplier (ctype, proxy_id);
     }
     catch(CosNotifyChannelAdmin::AdminLimitExceeded& err)
     {
@@ -121,16 +124,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     CosNotifyChannelAdmin::StructuredProxyPushSupplier_var pps =
-      CosNotifyChannelAdmin::StructuredProxyPushSupplier::_narrow(proxySupplier_obj.in());
-
+      CosNotifyChannelAdmin::StructuredProxyPushSupplier::_narrow (proxySupplier_obj.in ());
 
     //Attaching a filter to pps
     CosNotifyFilter::FilterFactory_var dff =
-      ec->default_filter_factory();
+      ec->default_filter_factory ();
 
-    ACE_ASSERT(!CORBA::is_nil(dff.in()));
+    ACE_ASSERT (!CORBA::is_nil (dff.in ()));
 
-    CosNotifyFilter::Filter_var filter = dff->create_filter("EXTENDED_TCL");
+    CosNotifyFilter::Filter_var filter = dff->create_filter ("EXTENDED_TCL");
 
     CosNotification::EventTypeSeq event_types(1);
     event_types.length(2);
@@ -144,9 +146,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     constraints.length(1);
 
     constraints[0].event_types = event_types;
-    constraints[0].constraint_expr = CORBA::string_dup("");
+    constraints[0].constraint_expr = CORBA::string_dup ("");
 
-    CosNotifyFilter::ConstraintInfoSeq_var cons_info = filter->add_constraints(constraints);
+    CosNotifyFilter::ConstraintInfoSeq_var cons_info = filter->add_constraints (constraints);
 
     pps->add_filter(filter.in());
 
@@ -156,24 +158,22 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::cout << "The filter's event_types[1].domain_name=" <<  event_types[1].domain_name << std::endl;
     std::cout << "The filter's event_types[1].type_name=" <<  event_types[1].type_name << std::endl;
 
-
     //Connecting a Supplier to a Proxy Consumer
     try
     {
-      pps->connect_structured_push_consumer(spc.in());
+      pps->connect_structured_push_consumer (spc.in ());
     }
     catch (CosEventChannelAdmin::AlreadyConnected& ac)
     {
       std::cerr << "CosEventChannelAdmin::AlreadyConnected" << std::endl;
       throw;
     }
-    catch (const CORBA::SystemException& se)
+    catch (CORBA::SystemException const & se)
     {
       std::cerr << "System exception occurred during connect: " <<
         se << std::endl;
       throw;
     }
-
 
     ACE_Time_Value tv (runtime);
     orb->run (tv);
@@ -190,7 +190,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       std::cerr << "Test passed - did not receive test events as expected." << std::endl;
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("Consumer: ");
     return 1;
@@ -200,7 +200,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::cerr << "Consumer: Some exceptions was caught!" << std::endl;
     return 1;
   }
-
 
   return 0;
 }

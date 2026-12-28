@@ -1,15 +1,8 @@
-// -*- IDL -*-
-
-//=============================================================================
 /**
- *  @file   ATLAS.idl
- *
- *  IDL for Authorization Token Layer Acquisition Service (ATLAS).
- *
+ *  @file ATLAS.idl
+ *  @brief IDL for Authorization Token Layer Acquisition Service (ATLAS).
  *  @author Object Management Group
  */
-//=============================================================================
-
 
 #ifndef _ATLAS_IDL_
 #define _ATLAS_IDL_
@@ -54,9 +47,9 @@ module ATLAS {
     CosNaming::Name          the_name;
   };
 
-  //
-  // This type specifies a string encoded in UTF-8 form [IETF RFC 2044].
-  //
+  ///
+  /// This type specifies a string encoded in UTF-8 form [IETF RFC 2044].
+  ///
   typedef sequence<octet> UTF8String;
   typedef CosNaming::NamingContextExt::URLString URLocator;
 

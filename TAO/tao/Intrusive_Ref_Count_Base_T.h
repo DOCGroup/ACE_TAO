@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Intrusive_Ref_Count_Base_T.h
- *
+ *  @file Intrusive_Ref_Count_Base_T.h
  *  @authors Tim Bradley  <bradley_t@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_INTRUSIVE_REF_COUNT_BASE_T_H
 #define TAO_INTRUSIVE_REF_COUNT_BASE_T_H
@@ -38,6 +33,10 @@ template <class ACE_LOCK>
 class TAO_Intrusive_Ref_Count_Base
 {
 public:
+  TAO_Intrusive_Ref_Count_Base (TAO_Intrusive_Ref_Count_Base const &) = delete;
+  TAO_Intrusive_Ref_Count_Base &operator= (TAO_Intrusive_Ref_Count_Base const &) = delete;
+  TAO_Intrusive_Ref_Count_Base (TAO_Intrusive_Ref_Count_Base &&) = delete;
+  TAO_Intrusive_Ref_Count_Base &operator= (TAO_Intrusive_Ref_Count_Base &&) = delete;
   virtual ~TAO_Intrusive_Ref_Count_Base ();
 
   void _add_ref ();
@@ -47,11 +46,7 @@ protected:
   TAO_Intrusive_Ref_Count_Base ();
 
 private:
-    std::atomic<uint32_t> refcount_;
-
-  // Prevent copying/assignment.
-  TAO_Intrusive_Ref_Count_Base (const TAO_Intrusive_Ref_Count_Base&);
-  TAO_Intrusive_Ref_Count_Base& operator= (const TAO_Intrusive_Ref_Count_Base&);
+  std::atomic<uint32_t> refcount_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

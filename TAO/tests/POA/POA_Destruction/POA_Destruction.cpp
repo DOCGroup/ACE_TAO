@@ -1,71 +1,63 @@
-
-//=============================================================================
 /**
- *  @file     POA_Destruction.cpp
+ *  @file POA_Destruction.cpp
  *
- *   This program tests the destruction of a POA while there is an
+ *   @brief This program tests the destruction of a POA while there is an
  *   upcall in progress.
  *
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
-
 #include "testS.h"
+#include <memory>
 
 class test_i : public POA_test
 {
 public:
-  void destroy_poa ();
+  void destroy_poa () override;
 };
 
 void
 test_i::destroy_poa ()
 {
-  PortableServer::POA_var poa = this->_default_POA ();
+  PortableServer::POA_var const poa = this->_default_POA ();
 
-  CORBA::Boolean etherealize_objects = 1;
-  CORBA::Boolean wait_for_completion = 0;
+  CORBA::Boolean const etherealize_objects = true;
+  CORBA::Boolean const wait_for_completion {};
   poa->destroy (etherealize_objects,
                 wait_for_completion);
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
       // Initialize the ORB first.
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Obtain the RootPOA.
-      CORBA::Object_var obj =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
 
       // Get the POA_var object from Object_var.
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
       // Get the POAManager of the RootPOA.
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
       test_i servant;
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (&servant);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (servant));
 
-      CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      test_var test_object = test::_narrow (object_act.in ());
+      test_var const test_object = test::_narrow (object_act.in ());
 
       test_object->destroy_poa ();
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

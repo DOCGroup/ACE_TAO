@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    BasicTypeTraits_T.h
- *
- *  Template traits useful for programming with predefined types.
- *
+ *  @file BasicTypeTraits_T.h
+ *  @brief Template traits useful for programming with predefined types.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef BASIC_TYPE_TRAITS_T_H
 #define BASIC_TYPE_TRAITS_T_H
@@ -25,9 +19,9 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
-  // Forward declaration forces specialization for each type used,
-  // necessary since each instantiated struct has values that cannot
-  // be set generically, so they must be set explicitly and exported.
+  /// Forward declaration forces specialization for each type used,
+  /// necessary since each instantiated struct has values that cannot
+  /// be set generically, so they must be set explicitly and exported.
   template<typename T>
   struct BasicTypeTraits;
 }

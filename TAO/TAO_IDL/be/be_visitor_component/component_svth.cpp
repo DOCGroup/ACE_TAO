@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    component_svth.cpp
- *
- *  Visitor generating code for Components in the servant header.
- *
+ *  @file component_svth.cpp
+ *  @brief Visitor generating code for Components in the servant header.
  *  @author Marcel Smit
  */
-//=============================================================================
 
 #include "component.h"
 
@@ -26,9 +21,7 @@ be_visitor_component_svth::be_visitor_component_svth (be_visitor_context *ctx)
     }
 }
 
-be_visitor_component_svth::~be_visitor_component_svth ()
-{
-}
+be_visitor_component_svth::~be_visitor_component_svth () = default;
 
 int
 be_visitor_component_svth::visit_component (be_component *node)

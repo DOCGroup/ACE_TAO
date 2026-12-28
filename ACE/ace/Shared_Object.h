@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//==========================================================================
 /**
- *  @file    Shared_Object.h
- *
+ *  @file Shared_Object.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_SHARED_OBJECT_H
 #define ACE_SHARED_OBJECT_H
@@ -32,10 +27,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Shared_Object
 {
 public:
-  /// Constructor
   ACE_Shared_Object ();
 
-  /// Destructor
   virtual ~ACE_Shared_Object ();
 
   /// Initializes object when dynamic linking occurs.

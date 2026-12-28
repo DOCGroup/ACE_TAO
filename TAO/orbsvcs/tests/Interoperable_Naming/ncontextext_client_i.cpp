@@ -1,16 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    ncontextext_client_i.cpp
+ *  @file ncontextext_client_i.cpp
  *
- *  This class implements a simple CORBA client which
+ *  @brief This class implements a simple CORBA client which
  *  converts a Name to a string and viceversa, forms a IIOPNAME
  *  url address and can resolve a stringified name.
  *
  *  @author Priyanka Gontla <pgontla@ece.uci.edu>
  */
-//=============================================================================
-
 
 #include "ncontextext_client_i.h"
 #include "tao/debug.h"
@@ -20,11 +16,6 @@
 
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
-
-// Constructor
-NContextExt_Client_i::NContextExt_Client_i ()
-{
-}
 
 NContextExt_Client_i::~NContextExt_Client_i ()
 {
@@ -45,7 +36,7 @@ NContextExt_Client_i::parse_args ()
     switch (c)
       {
       case 'd':  // debug flag
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'v':  // output needed
         this->view_ = 0;
@@ -70,17 +61,17 @@ NContextExt_Client_i::parse_args ()
 char *
 NContextExt_Client_i::get_name ()
 {
-  // USe time (NULL) to produce the seed:
-  ACE_OS::srand (static_cast<u_int> (ACE_OS::time (0)));
+  // Use time to produce the seed.
+  ACE_OS::srand (static_cast<u_int> (ACE_OS::time (nullptr)));
 
-  const int len = 10;
+  constexpr int len {10};
   char *name_component = CORBA::string_alloc (len);
   char *name_componentPtr = name_component;
 
 
   for (int i = 0; i < len; ++i)
     {
-      int rand_value = ACE_OS::rand () % 10;
+      int const rand_value = ACE_OS::rand () % 10;
 
       switch (rand_value)
         {
@@ -142,7 +133,7 @@ NContextExt_Client_i::run ()
 {
   try
     {
-      CosNaming::Name name;
+      CosNaming::Name name {};
 
       name.length (2);
       name[0].id = CORBA::string_dup (this->get_name ());
@@ -151,10 +142,9 @@ NContextExt_Client_i::run ()
       name[1].kind = CORBA::string_dup ("factory");
 
       // Get the stringified form of the name
-       CORBA::String_var str_name =
-        this->naming_context_->to_string (name);
+      CORBA::String_var const str_name = this->naming_context_->to_string (name);
 
-      CORBA::Object_var factory_object;
+      CORBA::Object_var factory_object {};
 
       try
         {
@@ -162,18 +152,16 @@ NContextExt_Client_i::run ()
           factory_object =
             this->naming_context_->resolve_str (str_name.in ());
         }
-      catch (const CosNaming::NamingContext::NotFound&)
+      catch (CosNaming::NamingContext::NotFound const &)
         {
         }
 
       // Narrow
-      Web_Server::Iterator_Factory_var factory =
-        Web_Server::Iterator_Factory::_narrow (factory_object.in ());
-
+      Web_Server::Iterator_Factory_var const factory = Web_Server::Iterator_Factory::_narrow (factory_object.in ());
 
       // Create bindings
-      CosNaming::BindingIterator_var iter;
-      CosNaming::BindingList_var bindings_list;
+      CosNaming::BindingIterator_var iter {};
+      CosNaming::BindingList_var bindings_list {};
 
       this->naming_context_->list (2,
                                    bindings_list.out (),
@@ -202,10 +190,9 @@ NContextExt_Client_i::run ()
 
       // Since we are just testing the functionality of the to_url
       // function, use a random object name.
-      CORBA::String_var obj_name = get_name ();
+      CORBA::String_var const obj_name = get_name ();
 
-      CORBA::String_var url_string =
-        this->naming_context_->to_url (address.in (), obj_name.in());
+      CORBA::String_var const url_string = this->naming_context_->to_url (address.in (), obj_name.in());
 
       if (this->view_ == 0)
         {
@@ -221,12 +208,12 @@ NContextExt_Client_i::run ()
       ex._tao_print_exception ("A system exception oc client side");
       return -1;
     }
-  catch (const CORBA::SystemException& ex)
+  catch (CORBA::SystemException const &ex)
     {
       ex._tao_print_exception ("A system exception oc client side");
       return -1;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client");
       return -1;
@@ -244,33 +231,37 @@ NContextExt_Client_i::init (int argc, ACE_TCHAR *argv[])
   try
     {
       // First initialize the ORB, that will remove some arguments...
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (this->argc_, this->argv_);
+      CORBA::ORB_var const orb = CORBA::ORB_init (this->argc_, this->argv_);
 
       // There must be at least one argument, the file that has to be
       // retrieved
       if (this->parse_args () == -1)
+      {
         return 1;
+      }
 
       // Get a reference to the Naming Service
-      CORBA::Object_var naming_context_object =
-        orb->resolve_initial_references ("NameService");
+      CORBA::Object_var const naming_context_object = orb->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil (naming_context_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot resolve Naming Service\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot resolve Naming Service\n"),
+                            1);
+        }
 
       // Narrow to get the correct reference
       this->naming_context_ =
         CosNaming::NamingContextExt::_narrow (naming_context_object.in ());
 
       if (CORBA::is_nil (this->naming_context_.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot narrow Naming Service\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot narrow Naming Service\n"),
+                            1);
+        }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client");
       return 1;
@@ -286,7 +277,7 @@ NContextExt_Client_i::print_values (CosNaming::Name name,
                                     CORBA::String_var obj_name,
                                     CORBA::String_var url_string)
 {
-  ACE_DEBUG((LM_DEBUG, ACE_TEXT ("The first component id is %C,")
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The first component id is %C,")
              ACE_TEXT ("The first component kind is %C,")
              ACE_TEXT ("The second component id is %C,")
              ACE_TEXT ("The second component kind is %C\n\n"),
@@ -308,11 +299,11 @@ NContextExt_Client_i::print_values (CosNaming::Name name,
               nm[1].id.in (),
               nm[1].kind.in ()));
 
- ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("When the address of the NamingContext is:")
-             ACE_TEXT ("myhost.555xyz.com:9999")
-             ACE_TEXT ("and the Object name is \n%C\n"),
-             obj_name.in ()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("When the address of the NamingContext is:")
+              ACE_TEXT ("myhost.555xyz.com:9999")
+              ACE_TEXT ("and the Object name is \n%C\n"),
+              obj_name.in ()));
 
- ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("The URL form of the string is \n %C\n"),
-             url_string.in ()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The URL form of the string is \n %C\n"),
+              url_string.in ()));
 }

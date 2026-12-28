@@ -1,8 +1,6 @@
 /**
  * @file TC_IIOP.idl
- *
  * @brief Defines the TAO::Transport::IIOP::Current interface
- *
  * @author Iliyan Jeliazkov <iliyan@ociweb.com>
  */
 
@@ -17,16 +15,15 @@ module SSLIOP
   interface Current;
 };
 
-
 module TAO
 {
   module Transport
   {
     module IIOP
     {
-      // The primary interface, providing access to IIOP-specific
-      // transport information, if it is indeed an IIOP (-like) transport
-      // that has been selected.
+      /// The primary interface, providing access to IIOP-specific
+      /// transport information, if it is indeed an IIOP (-like) transport
+      /// that has been selected.
 
       local interface Current : TAO::Transport::Current
       {

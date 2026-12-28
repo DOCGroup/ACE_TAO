@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     test_i.h
- *
- *   Defines implementation classes for the interfaces
- *
+ *  @file test_i.h
+ *   @brief Defines implementation classes for the interfaces
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
-
 #include "testS.h"
 
 class Tie_i
@@ -18,11 +10,12 @@ class Tie_i
 public:
   // constructor - takes a POA and a value parameter
   Tie_i (CORBA::Long value);
+  virtual ~Tie_i () = default;
+  Tie_i (Tie_i const &) = delete;
+  Tie_i (Tie_i &&) = delete;
+  Tie_i &operator= (Tie_i const &) = delete;
+  Tie_i &operator= (Tie_i &&) = delete;
 
-  /// Destructor.
-  virtual ~Tie_i ();
-
-  // Simple doit method
   virtual CORBA::Long doit ();
 
 protected:
@@ -35,12 +28,16 @@ public:
   // constructor - takes a POA and a value parameter
   A_i (CORBA::Long value,
        PortableServer::POA_ptr poa);
+  A_i (A_i const &) = delete;
+  A_i (A_i &&) = delete;
+  A_i &operator= (A_i const &) = delete;
+  A_i &operator= (A_i &&) = delete;
 
   // Simple doit method
-  virtual CORBA::Long doit ();
+  CORBA::Long doit () override;
 
   // Returns the Default POA of this Servant object
-  virtual PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
 protected:
   CORBA::Long value_;
@@ -58,12 +55,16 @@ public:
     // constructor - takes a POA and a value parameter
     B_i (CORBA::Long value,
          PortableServer::POA_ptr poa);
+    B_i (B_i const &) = delete;
+    B_i (B_i &&) = delete;
+    B_i &operator= (B_i const &) = delete;
+    B_i &operator= (B_i &&) = delete;
 
     // Simple doit method
-    virtual CORBA::Long doit ();
+    CORBA::Long doit () override;
 
     // Returns the Default POA of this Servant object
-    virtual PortableServer::POA_ptr _default_POA ();
+    PortableServer::POA_ptr _default_POA () override;
 
   protected:
     CORBA::Long value_;
@@ -81,12 +82,16 @@ public:
       // constructor - takes a POA and a value parameter
       C_i (CORBA::Long value,
            PortableServer::POA_ptr poa);
+      C_i (C_i const &) = delete;
+      C_i (C_i &&) = delete;
+      C_i &operator= (C_i const &) = delete;
+      C_i &operator= (C_i &&) = delete;
 
       // Simple doit method
-      virtual CORBA::Long doit ();
+      CORBA::Long doit () override;
 
       // Returns the Default POA of this Servant object
-      virtual PortableServer::POA_ptr _default_POA ();
+      PortableServer::POA_ptr _default_POA () override;
 
     protected:
       CORBA::Long value_;

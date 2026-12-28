@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- * @file   Monitor_Signal_Handler.h
- *
+ * @file Monitor_Signal_Handler.h
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_LB_MONITOR_SIGNAL_HANDLER_H
 #define TAO_LB_MONITOR_SIGNAL_HANDLER_H
@@ -20,7 +14,6 @@
 
 #include "orbsvcs/CosLoadBalancingC.h"
 
-
 /**
  * @class TAO_LB_Monitor_Signal_Handler
  *
@@ -32,16 +25,19 @@
 class TAO_LB_Monitor_Signal_Handler : public TAO_LB_Signal_Handler
 {
 public:
-  /// Constructor.
+  TAO_LB_Monitor_Signal_Handler (TAO_LB_Monitor_Signal_Handler const &) = delete;
+  TAO_LB_Monitor_Signal_Handler (TAO_LB_Monitor_Signal_Handler &&) = delete;
+  TAO_LB_Monitor_Signal_Handler &operator= (TAO_LB_Monitor_Signal_Handler const &) = delete;
+  TAO_LB_Monitor_Signal_Handler &operator= (TAO_LB_Monitor_Signal_Handler &&) = delete;
   TAO_LB_Monitor_Signal_Handler (
     CORBA::ORB_ptr orb,
     PortableServer::POA_ptr poa,
     CosLoadBalancing::LoadManager_ptr load_manager,
-    const PortableGroup::Location & location);
+    PortableGroup::Location const &location);
 
 protected:
   /// Template method that initiates the cleanup process.
-  virtual int perform_cleanup (int signum);
+  int perform_cleanup (int signum) override;
 
 private:
   /// Reference to the LoadManager with which the LoadMonitor is
@@ -49,8 +45,7 @@ private:
   CosLoadBalancing::LoadManager_var load_manager_;
 
   /// Reference to the location the LoadMonitor resides at.
-  const PortableGroup::Location & location_;
+  PortableGroup::Location const & location_;
 };
-
 
 #endif  /* TAO_LB_MONITOR_SIGNAL_HANDLER_H */

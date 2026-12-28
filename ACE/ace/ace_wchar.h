@@ -1,12 +1,7 @@
-//* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    ace_wchar.h
- *
+ *  @file ace_wchar.h
  *  @author Darrell Brunsch <brunsch@uci.edu>
  */
-//=============================================================================
 
 #ifndef ACE_WCHAR_H
 #define ACE_WCHAR_H
@@ -61,7 +56,7 @@ using std::size_t;
 # endif /* ACE_WSTRING_HAS_USHORT_SUPPORT */
 #endif /* ACE_HAS_WCHAR && !ACE_LACKS_NATIVE_WCHAR_T */
 
-// Set the default behaviour for ACE_TEXT_WIDE to use the L-prefix
+/// Set the default behaviour for ACE_TEXT_WIDE to use the L-prefix.
 #if !defined (ACE_USES_L_PREFIX)
 # define ACE_USES_L_PREFIX 1
 #endif /* ACE_USES_L_PREFIX */
@@ -78,8 +73,8 @@ using std::size_t;
 # endif /* ACE_TEXT_WIDE */
 
 #if defined (ACE_USES_WCHAR)
-typedef wchar_t ACE_TCHAR;
-typedef char ACE_ANTI_TCHAR;
+using ACE_TCHAR = wchar_t;
+using ACE_ANTI_TCHAR = char;
 # define ACE_TEXT(STRING) ACE_TEXT_WIDE (STRING)
 # define ACE_TEXT_ALWAYS_CHAR(STRING) ACE_Wide_To_Ascii (STRING).char_rep ()
 # define ACE_TEXT_ALWAYS_WCHAR(STRING) STRING
@@ -144,9 +139,9 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Wide_To_Ascii
 {
 public:
+  ACE_Wide_To_Ascii () = delete;
   /// Constructor must take a wchar string.
-  ACE_Wide_To_Ascii (const wchar_t *s);
-
+  ACE_Wide_To_Ascii (wchar_t const *s);
   /// Destructor will free up the memory.
   ~ACE_Wide_To_Ascii ();
 
@@ -164,8 +159,6 @@ private:
   static iconv_t ACE_Wide_To_Ascii_iconv_env;
 #endif /* ACE_HAS_ICONV */
 
-  /// Disallow these operation.
-  ACE_Wide_To_Ascii ();
   ACE_Wide_To_Ascii (ACE_Wide_To_Ascii &);
   ACE_Wide_To_Ascii& operator= (ACE_Wide_To_Ascii &);
 };
@@ -182,9 +175,13 @@ private:
 class ACE_Ascii_To_Wide
 {
 public:
+  ACE_Ascii_To_Wide (ACE_Ascii_To_Wide &&) = delete;
+  ACE_Ascii_To_Wide &operator= (ACE_Ascii_To_Wide &&) = delete;
+  ACE_Ascii_To_Wide () = delete;
+  ACE_Ascii_To_Wide (ACE_Ascii_To_Wide &) = delete;
+  ACE_Ascii_To_Wide operator= (ACE_Ascii_To_Wide &) = delete;
   /// Constructor must take a wchar string.
-  ACE_Ascii_To_Wide (const char *s);
-
+  ACE_Ascii_To_Wide (char const *s);
   /// Destructor will free up the memory.
   ~ACE_Ascii_To_Wide ();
 
@@ -192,7 +189,7 @@ public:
   wchar_t *wchar_rep ();
 
   /// Converts an char string to unicode/wide and returns a new string.
-  static wchar_t *convert (const char *str);
+  static wchar_t *convert (char const *str);
 
 private:
   /// Internal pointer to the converted string.
@@ -201,11 +198,6 @@ private:
 #if defined (ACE_HAS_ICONV)
   static iconv_t ACE_Ascii_To_Wide_iconv_env;
 #endif /* ACE_HAS_ICONV */
-
-  /// Disallow these operation.
-  ACE_Ascii_To_Wide () = delete;
-  ACE_Ascii_To_Wide (ACE_Ascii_To_Wide &) = delete;
-  ACE_Ascii_To_Wide operator= (ACE_Ascii_To_Wide &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

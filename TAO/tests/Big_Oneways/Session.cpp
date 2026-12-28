@@ -18,10 +18,6 @@ Session::Session (Test::Session_Control_ptr control,
 {
 }
 
-Session::~Session ()
-{
-}
-
 int
 Session::svc ()
 {
@@ -40,8 +36,7 @@ Session::svc ()
         }
 
       // Get the number of peers just once.
-      CORBA::ULong session_count =
-        this->other_sessions_.length ();
+      CORBA::ULong const session_count = this->other_sessions_.length ();
 
       this->validate_connections ();
 
@@ -64,15 +59,15 @@ Session::svc ()
 
       {
         ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mutex_, -1);
-        this->active_thread_count_--;
+        --this->active_thread_count_;
         if (this->more_work ())
           {
             return 0;
           }
       }
-      this->terminate (1);
+      this->terminate (true);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR ((LM_ERROR,
                           "(%P|%t) ERROR: Session::svc, "
@@ -88,8 +83,7 @@ Session::svc ()
 void
 Session::validate_connections ()
 {
-  CORBA::ULong session_count =
-    this->other_sessions_.length ();
+  CORBA::ULong const session_count = this->other_sessions_.length ();
   for (CORBA::ULong i = 0; i != 100; ++i)
     {
       for (CORBA::ULong j = 0; j != session_count; ++j)
@@ -98,7 +92,7 @@ Session::validate_connections ()
             {
               this->other_sessions_[j]->ping ();
             }
-          catch (const CORBA::Exception&)
+          catch (CORBA::Exception const &)
             {
             }
         }
@@ -106,15 +100,19 @@ Session::validate_connections ()
 }
 
 void
-Session::start (const Test::Session_List &other_sessions)
+Session::start (Test::Session_List const &other_sessions)
 {
   if (other_sessions.length () == 0)
+  {
     throw Test::No_Peers ();
+  }
 
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mutex_);
     if (this->running_)
+    {
       throw Test::Already_Running ();
+    }
 
     this->other_sessions_ = other_sessions;
 
@@ -125,17 +123,19 @@ Session::start (const Test::Session_List &other_sessions)
             if (this->task_.activate (THR_NEW_LWP | THR_JOINABLE, 1, 1) != -1)
               {
                 this->running_ = 1;
-                this->active_thread_count_++;
+                ++this->active_thread_count_;
               }
           }
-        catch (const CORBA::Exception& ex)
+        catch (CORBA::Exception const &ex)
           {
             ex._tao_print_exception ("Session::start, ignored");
           }
       }
 
     if (this->active_thread_count_ != this->thread_count_)
+    {
       return;
+    }
   }
 
   this->validate_connections ();
@@ -143,11 +143,13 @@ Session::start (const Test::Session_List &other_sessions)
   this->barrier_.wait ();
 
   if (this->running_ != 0)
+  {
     return;
+  }
 
   /// None of the threads are running, this session is useless at
   /// this point, report the problem and destroy the local objects
-  this->terminate (0);
+  this->terminate (false);
 }
 
 void
@@ -156,7 +158,7 @@ Session::ping ()
 }
 
 void
-Session::receive_payload (const Test::Payload &the_payload)
+Session::receive_payload (Test::Payload const &the_payload)
 {
   if (the_payload.length () != this->payload_size_)
     {
@@ -190,11 +192,12 @@ Session::receive_payload (const Test::Payload &the_payload)
 #endif /* 0 */
 
     if (this->more_work ())
+    {
       return;
+    }
   }
-  this->terminate (1);
+  this->terminate (true);
 }
-
 
 void
 Session::destroy ()
@@ -227,7 +230,7 @@ Session::terminate (CORBA::Boolean success)
     {
       this->control_->session_finished (success);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Session::terminate, ignored");
     }

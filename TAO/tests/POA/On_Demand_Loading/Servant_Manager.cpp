@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file     Servant_Manager.cpp
+ *  @file Servant_Manager.cpp
  *
- *   Implementation of the helper class for the ServantActivator_i
+ *   @brief Implementation of the helper class for the ServantActivator_i
  *   and the ServantLocator_i.
  *
  *  @author  Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "Servant_Manager.h"
 #include "tao/debug.h"
@@ -20,7 +16,6 @@ ServantManager_i::ServantManager_i (CORBA::ORB_ptr orb)
 {
 }
 
-// Destruction.
 ServantManager_i::~ServantManager_i ()
 {
 }
@@ -30,7 +25,7 @@ ServantManager_i::~ServantManager_i ()
 // operations in the DLL.
 
 PortableServer::Servant
-ServantManager_i::obtain_servant (const ACE_TCHAR *str,
+ServantManager_i::obtain_servant (ACE_TCHAR const *str,
                                   PortableServer::POA_ptr poa)
 {
   // The string format is <dllname:factory_function> that must be
@@ -72,14 +67,13 @@ ServantManager_i::obtain_servant (const ACE_TCHAR *str,
 
   // Cannot go from void* to function pointer directly. Cast the void*
   // to long first.
-  void *symbol = dll->symbol (create_symbol_.c_str ());
-  intptr_t function = reinterpret_cast<intptr_t> (symbol);
+  void * const symbol = dll->symbol (create_symbol_.c_str ());
+  intptr_t const function = reinterpret_cast<intptr_t> (symbol);
 
-  SERVANT_FACTORY servant_creator =
-    reinterpret_cast<SERVANT_FACTORY> (function);
+  SERVANT_FACTORY const servant_creator = reinterpret_cast<SERVANT_FACTORY> (function);
 
   // Checking whether it is possible to create the servant.
-  if (servant_creator == 0)
+  if (servant_creator == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "%p",
                        dll->error ()),
@@ -95,15 +89,15 @@ ServantManager_i::obtain_servant (const ACE_TCHAR *str,
 // to be parsed and separated into tokens to be used.
 
 void
-ServantManager_i::parse_string (const ACE_TCHAR *s)
+ServantManager_i::parse_string (ACE_TCHAR const *s)
 {
   // The format of the objectid is <dll:factory_function>.  This
   // string is parsed to obtain the dll name and the function name
   // which will create trhe servant and return it to us.
 
-  ACE_TString str (s);
+  ACE_TString const str (s);
 
-  ACE_TString::size_type index = str.find (':');
+  ACE_TString::size_type const index = str.find (':');
   // On error, npos is returned.
   if (index == ACE_CString::npos)
     ACE_ERROR ((LM_ERROR,
@@ -118,10 +112,12 @@ ServantManager_i::parse_string (const ACE_TCHAR *s)
   this->create_symbol_ = str.substr (index + 1);
 
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "the servant dll:%s\n the factory_function:%s\n",
-                this->dllname_.c_str (),
-                this->create_symbol_.c_str ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "the servant dll:%s\n the factory_function:%s\n",
+                  this->dllname_.c_str (),
+                  this->create_symbol_.c_str ()));
+    }
 }
 
 // This method returns an ObjectId when given a DLL name and the
@@ -129,8 +125,8 @@ ServantManager_i::parse_string (const ACE_TCHAR *s)
 // ObjectId is libname:factory_function.
 
 PortableServer::ObjectId_var
-ServantManager_i::create_dll_object_id (const char *libname,
-                                        const char *factory_function)
+ServantManager_i::create_dll_object_id (char const *libname,
+                                        char const *factory_function)
 {
   ACE_CString format_string = libname;
   format_string += ":";
@@ -149,7 +145,7 @@ ServantManager_i::create_dll_object_id (const char *libname,
 
 void
 ServantManager_i::destroy_servant (PortableServer::Servant servant,
-                                   const PortableServer::ObjectId &oid)
+                                   PortableServer::ObjectId const &oid)
 {
   // The servant is destroyed.
   delete servant;

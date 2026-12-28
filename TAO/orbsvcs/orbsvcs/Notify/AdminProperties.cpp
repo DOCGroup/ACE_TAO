@@ -18,15 +18,15 @@ TAO_Notify_AdminProperties::TAO_Notify_AdminProperties ()
 {
 }
 
-TAO_Notify_AdminProperties::~TAO_Notify_AdminProperties ()
-{
-}
+TAO_Notify_AdminProperties::~TAO_Notify_AdminProperties () = default;
 
 int
-TAO_Notify_AdminProperties::init (const CosNotification::PropertySeq& prop_seq)
+TAO_Notify_AdminProperties::init (CosNotification::PropertySeq const& prop_seq)
 {
   if (TAO_Notify_PropertySeq::init (prop_seq) != 0)
+  {
     return -1;
+  }
 
   this->max_global_queue_length_.set (*this);
   this->max_consumers_.set (*this);
@@ -74,15 +74,19 @@ TAO_Notify_AdminProperties::init ()
 CORBA::Boolean
 TAO_Notify_AdminProperties::queue_full ()
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->global_queue_lock_, 1);
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->global_queue_lock_, true);
 
   if (this->max_global_queue_length () == 0)
-    return 0;
+    {
+      return false;
+    }
   else
     if (this->global_queue_length_ >= this->max_global_queue_length ().value ())
-      return 1;
+      {
+        return true;
+      }
 
-  return 0;
+  return false;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

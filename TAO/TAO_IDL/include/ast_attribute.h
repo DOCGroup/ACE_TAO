@@ -67,20 +67,24 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 
 #include "ast_field.h"
 #include "utl_scoped_name.h"
+#include "utl_exceptlist.h"
 
-class UTL_ExceptList;
 class UTL_NameList;
 
 class TAO_IDL_FE_Export AST_Attribute : public virtual AST_Field
 {
 public:
+  AST_Attribute () = delete;
   AST_Attribute (bool readonly,
                  AST_Type *ft,
                  UTL_ScopedName *n,
                  bool local,
                  bool abstract);
-
-  virtual ~AST_Attribute ();
+  ~AST_Attribute () override;
+  AST_Attribute (AST_Attribute const &) = delete;
+  AST_Attribute (AST_Attribute &&) = delete;
+  AST_Attribute &operator= (AST_Attribute const &) = delete;
+  AST_Attribute &operator= (AST_Attribute &&) = delete;
 
   // Data Accessors.
 
@@ -88,14 +92,11 @@ public:
   UTL_ExceptList *get_get_exceptions () const;
   UTL_ExceptList *get_set_exceptions () const;
 
-  // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &o);
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
-  // Cleanup.
-  virtual void destroy ();
+  void destroy () override;
 
   // Methods to add exceptions directly, used when copying node.
   UTL_ExceptList *be_add_get_exceptions (UTL_ExceptList *t);
@@ -103,22 +104,22 @@ public:
 
   static AST_Decl::NodeType const NT;
 
-  virtual bool annotatable () const;
+  bool annotatable () const override;
 
 private:
   // Data.
 
-  const bool pd_readonly;
-  // Is attribute read-only?
+  /// Whether the attribute is read-only.
+  bool const pd_readonly;
 
-  UTL_ExceptList *pd_get_exceptions;
-  UTL_ExceptList *pd_set_exceptions;
+  UTL_ExceptList_Owner pd_get_exceptions;
+  UTL_ExceptList_Owner pd_set_exceptions;
 
   // Operations.
 
   // Scope Management Protocol.
 
-  friend int tao_yyparse ();
+  friend class tao_yy::parser;
   virtual UTL_NameList *fe_add_get_exceptions (UTL_NameList *e);
   virtual UTL_NameList *fe_add_set_exceptions (UTL_NameList *e);
 };

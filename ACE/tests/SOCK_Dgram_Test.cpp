@@ -1,16 +1,13 @@
-//=============================================================================
 /**
- *  @file    SOCK_Dgram_Test.cpp
+ *  @file SOCK_Dgram_Test.cpp
  *
- *   Tests that a call to open with an any address binds to the any address
+ *   @brief Tests that a call to open with an any address binds to the any address
  *   for the protocol passed in.
  *
  *   This test uses the same test setup as SOCK_Test.
  *
  *  @author Brian Buesker (bbuesker@qualcomm.com)
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/OS_NS_string.h"
@@ -21,17 +18,18 @@
 #include "ace/Log_Msg.h"
 #include "ace/Time_Value.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 #define SERVER_PORT 20000
 #define TEST_DATA ACE_TEXT ("UDP Open Test")
 
-static void *
+static ACE_THR_FUNC_RETURN
 client (void *arg)
 {
-  ACE_INET_Addr *remote_addr = (ACE_INET_Addr *) arg;
+  ACE_INET_Addr *remote_addr = static_cast<ACE_INET_Addr *> (arg);
   ACE_INET_Addr server_addr, peer_addr;
   ACE_SOCK_Dgram cli_dgram;
-  ACE_Time_Value timeout (1);
+  ACE_Time_Value const timeout (1);
 
   ACE_TCHAR buf[20];
   ACE_TCHAR hostname_string[100];
@@ -64,7 +62,7 @@ client (void *arg)
                  ACE_TEXT("(%P|%t) protocol %d, %p\n"),
                  server_addr.get_type (),
                  ACE_TEXT ("SOCK_Dgram open")));
-      return nullptr;
+      return ACE_THR_FUNC_RETURN_NULL;
     }
 
   {
@@ -74,7 +72,7 @@ client (void *arg)
       if (cli_dgram.set_option(IPPROTO_IP, ACE_RECVPKTINFO, &sockopt, sizeof sockopt) == -1) {
         ACE_ERROR((LM_ERROR,
                    ACE_TEXT("(%P|%t) setsockopt failed\n")));
-        return nullptr;
+        return ACE_THR_FUNC_RETURN_NULL;
       } else {
         ACE_DEBUG((LM_DEBUG,
                    ACE_TEXT("(%P|%t) setsockopt succeeded\n")));
@@ -88,7 +86,7 @@ client (void *arg)
       if (cli_dgram.set_option(IPPROTO_IPV6, ACE_RECVPKTINFO6, &sockopt, sizeof sockopt) == -1) {
         ACE_ERROR((LM_ERROR,
                    ACE_TEXT("(%P|%t) setsockopt failed\n")));
-        return nullptr;
+        return ACE_THR_FUNC_RETURN_NULL;
       } else {
         ACE_DEBUG((LM_DEBUG,
                    ACE_TEXT("(%P|%t) setsockopt succeeded\n")));
@@ -104,7 +102,7 @@ client (void *arg)
                  ACE_TEXT("(%P|%t) UDP send to %s %p\n"),
                  hostname_string,
                  ACE_TEXT ("failed")));
-      return nullptr;
+      return ACE_THR_FUNC_RETURN_NULL;
     }
 
     {
@@ -135,18 +133,14 @@ client (void *arg)
                                         sizeof (buf),
                                         peer_addr,
                                         0,
-                                        &timeout);
+                                        std::addressof (timeout));
 #else
       iovec iov[1];
       // Some platforms define iov_base as char* instead of void*.
-      iov[0].iov_base = (char *)buf;
+      iov[0].iov_base = reinterpret_cast<char *> (buf);
       iov[0].iov_len = sizeof buf;
 
-      ssize_t rcv_cnt = cli_dgram.recv (iov,
-                                        1,
-                                        peer_addr,
-                                        0,
-                                        &to_addr);
+      ssize_t const rcv_cnt = cli_dgram.recv (iov, 1, peer_addr, 0, &to_addr);
 #endif
 
       if (rcv_cnt == -1)
@@ -168,7 +162,7 @@ client (void *arg)
       else
         {
           // recv() ok, check data, 'from', and 'to' address
-          size_t rcv_siz = static_cast<size_t> (rcv_cnt);
+          size_t const rcv_siz = static_cast<size_t> (rcv_cnt);
           if (rcv_siz != sizeof (TEST_DATA))
             {
               ACE_ERROR ((LM_ERROR,
@@ -186,15 +180,19 @@ client (void *arg)
                             TEST_DATA, buf));
             }
           if (peer_addr.get_type () != server_addr.get_type ())
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) recv addr type %d; should be %d\n"),
-                        peer_addr.get_type (),
-                        server_addr.get_type ()));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%P|%t) recv addr type %d; should be %d\n"),
+                          peer_addr.get_type (),
+                          server_addr.get_type ()));
+            }
           if (peer_addr.get_size () != server_addr.get_size ())
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) recv addr size %d; should be %d\n"),
-                        peer_addr.get_size (),
-                        server_addr.get_size ()));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%P|%t) recv addr size %d; should be %d\n"),
+                          peer_addr.get_size (),
+                          server_addr.get_size ()));
+            }
 #if (defined ACE_RECVPKTINFO6 || defined ACE_RECVPKTINFO) && !defined ACE_FACE_SAFETY_EXTENDED
           if (local_addr != to_addr)
             ACE_ERROR ((LM_ERROR,
@@ -205,13 +203,13 @@ client (void *arg)
 
   cli_dgram.close();
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 server (void *arg)
 {
-  ACE_SOCK_Dgram *server_dgram = (ACE_SOCK_Dgram *) arg;
+  ACE_SOCK_Dgram *server_dgram = static_cast<ACE_SOCK_Dgram *> (arg);
   ACE_INET_Addr peer_addr;
 
   ACE_TCHAR buf[20];
@@ -225,7 +223,7 @@ server (void *arg)
   else
     {
       // recv() ok, check data and 'from' address
-      size_t rcv_siz = static_cast<size_t> (rcv_cnt);
+      size_t const rcv_siz = static_cast<size_t> (rcv_cnt);
       if (rcv_siz != sizeof (TEST_DATA))
         {
           ACE_ERROR ((LM_ERROR,
@@ -245,13 +243,17 @@ server (void *arg)
 
       if (0 == peer_addr.addr_to_string (hostname_string,
           sizeof (hostname_string)))
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%P|%t) Echoing data to %s\n"),
-                    hostname_string));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%P|%t) Echoing data to %s\n"),
+                      hostname_string));
+        }
       else
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) %p\n"),
-                    ACE_TEXT ("addr_to_string")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) %p\n"),
+                      ACE_TEXT ("addr_to_string")));
+        }
       if (server_dgram->send (TEST_DATA, sizeof (TEST_DATA),
                               peer_addr, 0) == -1)
         {
@@ -262,7 +264,7 @@ server (void *arg)
     }
   server_dgram->close ();
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static int
@@ -315,27 +317,21 @@ spawn (int proto)
                                 ACE_TEXT ("fork failed")));
               /* NOTREACHED */
             case 0:
-              client (&server_addr);
+              client (std::addressof (server_addr));
               ACE_OS::exit (0);
               /* NOTREACHED */
             default:
-              server ((void *) &server_dgram);
+              server (std::addressof (server_dgram));
               ACE_OS::wait ();
             }
 #elif defined (ACE_HAS_THREADS)
-          if (ACE_Thread_Manager::instance ()->spawn
-              (ACE_THR_FUNC (server),
-               (void *) &server_dgram,
-               THR_NEW_LWP | THR_DETACHED) == -1)
+          if (ACE_Thread_Manager::instance ()->spawn (server, &server_dgram, THR_NEW_LWP | THR_DETACHED) == -1)
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("(%P|%t) %p\n"),
                                ACE_TEXT ("thread create failed")),
                                1);
 
-          if (ACE_Thread_Manager::instance ()->spawn
-              (ACE_THR_FUNC (client),
-               (void *) &server_addr,
-               THR_NEW_LWP | THR_DETACHED) == -1)
+          if (ACE_Thread_Manager::instance ()->spawn (client, &server_addr, THR_NEW_LWP | THR_DETACHED) == -1)
             ACE_ERROR_RETURN ((LM_ERROR,
                         ACE_TEXT ("(%P|%t) %p\n"),
                         ACE_TEXT ("thread create failed")),

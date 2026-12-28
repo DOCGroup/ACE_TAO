@@ -14,9 +14,7 @@ TAO_EnumDef_i::TAO_EnumDef_i (TAO_Repository_i *repo)
 {
 }
 
-TAO_EnumDef_i::~TAO_EnumDef_i ()
-{
-}
+TAO_EnumDef_i::~TAO_EnumDef_i () = default;
 
 CORBA::DefinitionKind
 TAO_EnumDef_i::def_kind ()
@@ -57,7 +55,7 @@ TAO_EnumDef_i::type_i ()
 CORBA::EnumMemberSeq *
 TAO_EnumDef_i::members ()
 {
-  TAO_IFR_READ_GUARD_RETURN (0);
+  TAO_IFR_READ_GUARD_RETURN (nullptr);
 
   this->update_key ();
 
@@ -72,20 +70,20 @@ TAO_EnumDef_i::members_i ()
                                              "count",
                                              count);
 
-  CORBA::EnumMemberSeq *retval = 0;
+  CORBA::EnumMemberSeq *retval {};
   ACE_NEW_THROW_EX (retval,
                     CORBA::EnumMemberSeq (count),
                     CORBA::NO_MEMORY ());
 
   retval->length (count);
 
-  for (u_int i = 0; i < count; ++i)
+  for (u_int i {}; i < count; ++i)
     {
       ACE_Configuration_Section_Key member_key;
       char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->repo_->config ()->open_section (this->section_key_,
                                             stringified,
-                                            0,
+                                            false,
                                             member_key);
 
       ACE_TString member_name;
@@ -100,7 +98,7 @@ TAO_EnumDef_i::members_i ()
 }
 
 void
-TAO_EnumDef_i::members (const CORBA::EnumMemberSeq &members)
+TAO_EnumDef_i::members (CORBA::EnumMemberSeq const &members)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -110,7 +108,7 @@ TAO_EnumDef_i::members (const CORBA::EnumMemberSeq &members)
 }
 
 void
-TAO_EnumDef_i::members_i (const CORBA::EnumMemberSeq &members)
+TAO_EnumDef_i::members_i (CORBA::EnumMemberSeq const &members)
 {
   this->repo_->config ()->remove_section (this->section_key_,
                                           "members",
@@ -121,13 +119,13 @@ TAO_EnumDef_i::members_i (const CORBA::EnumMemberSeq &members)
                                              "count",
                                              count);
 
- for (CORBA::ULong i = 0; i < count; ++i)
+ for (CORBA::ULong i {}; i < count; ++i)
     {
       ACE_Configuration_Section_Key member_key;
       char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->repo_->config ()->open_section (this->section_key_,
                                             stringified,
-                                            1,
+                                            true,
                                             member_key);
 
       ACE_TString member_name (members[i]);

@@ -7,7 +7,6 @@
 #include "ace/Task.h"
 #include "ace/Service_Config.h"
 
-
 #if defined (ACE_HAS_THREADS)
 
 #include "ace/Task.h"
@@ -19,18 +18,20 @@ public:
   Barrier_Task (ACE_Thread_Manager *thr_mgr,
                 int n_threads,
                 int n_iterations);
+  Barrier_Task (Barrier_Task const &) = delete;
+  Barrier_Task (Barrier_Task &&) = delete;
+  Barrier_Task &operator= (Barrier_Task const &) = delete;
+  Barrier_Task &operator= (Barrier_Task &&) = delete;
 
-  virtual int svc ();
-  // Iterate <n_iterations> time printing off a message and "waiting"
-  // for all other threads to complete this iteration.
+  /// Logs each iteration, then waits at the barrier for the other workers.
+  int svc () override;
 
 private:
+  /// Synchronizes the worker threads on each iteration.
   ACE_Barrier barrier_;
-  // Reference to the tester barrier.  This controls each
-  // iteration of the tester function running in every thread.
 
+  /// Number of iterations to run.
   int n_iterations_;
-  // Number of iterations to run.
 };
 
 Barrier_Task::Barrier_Task (ACE_Thread_Manager *thr_mgr,
@@ -42,7 +43,9 @@ Barrier_Task::Barrier_Task (ACE_Thread_Manager *thr_mgr,
 {
   // Create worker threads.
   if (this->activate (THR_NEW_LWP, n_threads) == -1)
+  {
     ACE_ERROR ((LM_ERROR, "%p\n", "activate failed"));
+  }
 }
 
 // Iterate <n_iterations> time printing off a message and "waiting"
@@ -56,7 +59,7 @@ Barrier_Task::svc ()
 
   for (int iterations = 1;
        iterations <= this->n_iterations_;
-       iterations++)
+       ++iterations)
     {
       ACE_DEBUG ((LM_DEBUG, "(%t) in iteration %d\n", iterations));
 
@@ -71,7 +74,7 @@ Barrier_Task::svc ()
 }
 
 // Default number of threads to spawn.
-static const int DEFAULT_ITERATIONS = 5;
+static constexpr int DEFAULT_ITERATIONS = 5;
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])

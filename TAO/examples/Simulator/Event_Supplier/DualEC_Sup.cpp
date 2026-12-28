@@ -1,17 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    DualEC_Sup.cpp
+ *  @file DualEC_Sup.cpp
  *
- * Event Supplier for visualizing scheduling behavior, using arrival
+ * @brief Event Supplier for visualizing scheduling behavior, using arrival
  * and dispatch data logged by an event channel dispatch command object
  *
  *  @author Chris Gill (cdgill@cs.wustl.edu) Adapted from the DOVE simulation event supplier originally David Levine (levine@cs.wustl.edu) and Tim Harrison (harrison@cs.wustl.edu) modified Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "DualEC_Sup.h"
+#include <cstring>
 #include "NavWeapC.h"
 
 #include "orbsvcs/Event_Utilities.h"
@@ -52,15 +49,15 @@ DualEC_Supplier::DualEC_Supplier (int argc, ACE_TCHAR** argv)
   channel_lo_name_ (1),
   sched_hi_name_ (1),
   sched_lo_name_ (1),
-  sched_hi_impl_ (0),
-  sched_lo_impl_ (0),
-  ec_hi_impl_ (0),
-  ec_lo_impl_ (0),
+  sched_hi_impl_ (nullptr),
+  sched_lo_impl_ (nullptr),
+  ec_hi_impl_ (nullptr),
+  ec_lo_impl_ (nullptr),
   argc_(argc),
   argv_(argv),
   total_messages_ (2000),
   break_count_(-1),
-  input_file_name_(0),
+  input_file_name_ (nullptr),
   update_data_ (1),
   dump_schedule_headers_ (0),
   use_runtime_schedulers_ (0),
@@ -86,7 +83,7 @@ DualEC_Supplier::DualEC_Supplier (int argc, ACE_TCHAR** argv)
 
       this->terminator_ = terminator_impl_._this ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
   {
       ex._tao_print_exception (
         "DualEC_Supplier::DualEC_Supplier : could "
@@ -141,7 +138,7 @@ DualEC_Supplier::~DualEC_Supplier ()
       this->naming_context_->unbind (this->channel_hi_name_);
       this->naming_context_->unbind (this->channel_lo_name_);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("DualEC_Supplier::~DualEC_Supplier");
     }
@@ -162,9 +159,11 @@ DualEC_Supplier::init ()
       TAO_ORB_Core_instance()->orb()->resolve_initial_references("RootPOA");
 
     if (CORBA::is_nil (poaObject_var.in ()))
-      ACE_ERROR_RETURN ((LM_ERROR,
-                        " (%P|%t) Unable to initialize the POA.\n"),
-                        1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                          " (%P|%t) Unable to initialize the POA.\n"),
+                          1);
+      }
 
     this->root_POA_var_ =
       PortableServer::POA::_narrow (poaObject_var.in ());
@@ -180,14 +179,16 @@ DualEC_Supplier::init ()
           "NameService");
 
     if (CORBA::is_nil (namingObj_var.in ()))
-      ACE_ERROR_RETURN ((LM_ERROR,
-                        " (%P|%t) Unable to get the Naming Service.\n"),
-                        -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                          " (%P|%t) Unable to get the Naming Service.\n"),
+                          -1);
+      }
 
     this->naming_context_ =
       CosNaming::NamingContext::_narrow (namingObj_var.in ());
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception ("DualEC_Supplier::init");
     return -1;
@@ -270,24 +271,21 @@ DualEC_Supplier::Terminator::shutdown ()
   TAO_ORB_Core_instance ()->orb ()->shutdown ();
 }
 
-
 // Run the ORB event loop.
 
 ACE_THR_FUNC_RETURN
 DualEC_Supplier::run_orb (void *)
 {
   TAO_ORB_Core_instance ()->orb ()->run ();
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
-
 
 // Run navigation event generation thread.
 
 ACE_THR_FUNC_RETURN
 DualEC_Supplier::run_nav_thread (void *arg)
 {
-  DualEC_Supplier * sup =
-    static_cast<DualEC_Supplier *> (arg);
+  DualEC_Supplier * sup = static_cast<DualEC_Supplier *> (arg);
 
   try
     {
@@ -296,9 +294,8 @@ DualEC_Supplier::run_nav_thread (void *arg)
 
       if (nav_iter.done ())
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "DualEC_Supplier::run_event_thread: "
-                             "there is no navigation data\n"), 0);
+          ACE_ERROR_RETURN ((LM_ERROR, "DualEC_Supplier::run_event_thread: there is no navigation data\n"),
+                            0);
         }
 
       CORBA::Any any;
@@ -338,11 +335,15 @@ DualEC_Supplier::run_nav_thread (void *arg)
           }
 
         if (total_sent < 5)
-          ACE_DEBUG ((LM_DEBUG,
-                      "Pushing event data.\n"));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        "Pushing event data.\n"));
+          }
         else if (total_sent == 5)
-          ACE_DEBUG ((LM_DEBUG,
-                      "Everything is running. Going to be mute.\n"));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        "Everything is running. Going to be mute.\n"));
+          }
 
         nav_iter.advance ();
 
@@ -351,21 +352,19 @@ DualEC_Supplier::run_nav_thread (void *arg)
       }
       while (++total_sent < sup->total_messages_);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
     }
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
-
 
 // Run weapons event generation thread.
 
 ACE_THR_FUNC_RETURN
 DualEC_Supplier::run_weap_thread (void *arg)
 {
-  DualEC_Supplier * sup =
-    static_cast<DualEC_Supplier *> (arg);
+  DualEC_Supplier * sup = static_cast<DualEC_Supplier *> (arg);
 
   try
     {
@@ -405,11 +404,15 @@ DualEC_Supplier::run_weap_thread (void *arg)
           }
 
         if (total_sent < 5)
-          ACE_DEBUG ((LM_DEBUG,
-                      "Pushing event data.\n"));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        "Pushing event data.\n"));
+          }
         else if (total_sent == 5)
-          ACE_DEBUG ((LM_DEBUG,
-                      "Everything is running. Going to be mute.\n"));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        "Everything is running. Going to be mute.\n"));
+          }
 
         weap_iter.advance ();
 
@@ -418,13 +421,12 @@ DualEC_Supplier::run_weap_thread (void *arg)
       }
       while (++total_sent < sup->total_messages_);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
     }
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
-
 
 // Create two scheduling service instances, register
 // them with the Naming Service.
@@ -476,7 +478,6 @@ DualEC_Supplier::create_schedulers ()
             this->sched_hi_->
               create (this->rt_info_dummy_hi_.entry_point);
 
-
           this->sched_hi_->
             set (this->sched_hi_rt_info_hi_,
                  static_cast<RtecScheduler::Criticality_t> (this->rt_info_dummy_hi_.criticality),
@@ -489,11 +490,9 @@ DualEC_Supplier::create_schedulers ()
                  this->rt_info_dummy_hi_.threads,
                  static_cast<RtecScheduler::Info_Type_t> (this->rt_info_dummy_hi_.info_type));
 
-
           this->sched_hi_rt_info_lo_ =
             this->sched_hi_->
               create (this->rt_info_dummy_lo_.entry_point);
-
 
           this->sched_hi_->
             set (this->sched_hi_rt_info_lo_,
@@ -507,11 +506,9 @@ DualEC_Supplier::create_schedulers ()
                  this->rt_info_dummy_lo_.threads,
                  static_cast<RtecScheduler::Info_Type_t> (this->rt_info_dummy_lo_.info_type));
 
-
           this->sched_hi_rt_info_hi_ =
             this->sched_lo_->
               create (this->rt_info_dummy_hi_.entry_point);
-
 
           this->sched_lo_->
             set (this->sched_hi_rt_info_hi_,
@@ -525,11 +522,9 @@ DualEC_Supplier::create_schedulers ()
                  this->rt_info_dummy_hi_.threads,
                  static_cast<RtecScheduler::Info_Type_t> (this->rt_info_dummy_hi_.info_type));
 
-
           this->sched_hi_rt_info_lo_ =
             this->sched_lo_->
               create (this->rt_info_dummy_lo_.entry_point);
-
 
           this->sched_lo_->
             set (this->sched_hi_rt_info_lo_,
@@ -544,7 +539,7 @@ DualEC_Supplier::create_schedulers ()
                  static_cast<RtecScheduler::Info_Type_t> (this->rt_info_dummy_lo_.info_type));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("DualEC_Supplier::create_schedulers");
       return -1;
@@ -552,7 +547,6 @@ DualEC_Supplier::create_schedulers ()
 
   return 0;
 }
-
 
 // Create two event service instances, registers
 // them with the Naming Service.
@@ -594,7 +588,7 @@ DualEC_Supplier::create_event_channels ()
       naming_context_->bind (this->channel_lo_name_,
                                      this->ec_lo_.in ());
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception ("DualEC_Supplier::create_event_channels");
     return -1;
@@ -628,7 +622,7 @@ DualEC_Supplier::compute_schedules ()
          this->configs_lo_.out (),
          this->anomalies_lo_.out ());
 
-      if (dump_schedule_headers_ && (this->hi_schedule_file_name_ != 0))
+      if (dump_schedule_headers_ && (this->hi_schedule_file_name_ != nullptr))
         {
           ACE_Scheduler_Factory::dump_schedule (infos_hi_.in (),
                                                 deps_hi_.in (),
@@ -637,7 +631,7 @@ DualEC_Supplier::compute_schedules ()
                                                 this->hi_schedule_file_name_);
         }
 
-      if (dump_schedule_headers_ && (this->lo_schedule_file_name_ != 0))
+      if (dump_schedule_headers_ && (this->lo_schedule_file_name_ != nullptr))
         {
           ACE_Scheduler_Factory::dump_schedule (infos_lo_.in (),
                                                 deps_lo_.in (),
@@ -646,7 +640,7 @@ DualEC_Supplier::compute_schedules ()
                                                 this->lo_schedule_file_name_);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
     ex._tao_print_exception ("SYS_EX");
     }
@@ -664,7 +658,6 @@ DualEC_Supplier::start_generating_events ()
       // Compute the scheduling information, based on the provided RT_Infos.
       this->compute_schedules ();
 
-
       // Load the scheduling data for the simulation.
       this->load_schedule_data ();
 
@@ -678,12 +671,10 @@ DualEC_Supplier::start_generating_events ()
 
       // Spawn thread to run over the navigation data and generate events.
       ACE_Thread_Manager event_thread_manager;
-      event_thread_manager.spawn (DualEC_Supplier::run_nav_thread,
-                                  this);
+      event_thread_manager.spawn (DualEC_Supplier::run_nav_thread, this);
 
       // Spawn thread to run over the weapons data and generate events.
-      event_thread_manager.spawn (DualEC_Supplier::run_weap_thread,
-                                  this);
+      event_thread_manager.spawn (DualEC_Supplier::run_weap_thread, this);
 
       // Wait for the threads that are generating events.
       event_thread_manager.wait ();
@@ -714,26 +705,25 @@ DualEC_Supplier::start_generating_events ()
         if (weap_iter.next (weap_temp) && weap_temp)
           delete (*weap_temp);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("SYS_EX");
     }
-
 }
 
 void
 DualEC_Supplier::load_schedule_data ()
 {
-  Navigation * nav = 0;
-  Weapons * weap = 0;
+  Navigation * nav {};
+  Weapons * weap {};
 
   Schedule_Viewer_Data data;
 
   // constants for periods (in units of one hundred nanoseconds)
-  const TimeBase::TimeT ONE_HZ_PERIOD = 10000000;
-  // const TimeBase::TimeT FIVE_HZ_PERIOD = ONE_HZ_PERIOD / 5;
-  // const TimeBase::TimeT TEN_HZ_PERIOD = ONE_HZ_PERIOD / 10;
-  const TimeBase::TimeT TWENTY_HZ_PERIOD = ONE_HZ_PERIOD / 20;
+  TimeBase::TimeT const ONE_HZ_PERIOD = 10000000;
+  // TimeBase::TimeT const FIVE_HZ_PERIOD = ONE_HZ_PERIOD / 5;
+  // TimeBase::TimeT const TEN_HZ_PERIOD = ONE_HZ_PERIOD / 10;
+  TimeBase::TimeT const TWENTY_HZ_PERIOD = ONE_HZ_PERIOD / 20;
 
   if (this->input_file_name_)
     {
@@ -753,12 +743,14 @@ DualEC_Supplier::load_schedule_data ()
               // Run through leading whitespace.
               char *temp = input_buf;
               while (*temp && ACE_OS::ace_isspace (*temp))
-                ++temp;
+                {
+                  ++temp;
+                }
 
               // If there is anything besides whitespace in the line
               // read, scan its fields into the scheduling data
               // structure.
-              if (ACE_OS::strlen (temp) > 0)
+              if (std::strlen (temp) > 0)
                 {
                   scan_count = sscanf (temp, "%s %lf %lf %lu %lu %lu %lu",
                                        data.operation_name,
@@ -776,12 +768,11 @@ DualEC_Supplier::load_schedule_data ()
                       return;
                     }
 
-
-                  if ((ACE_OS::strcmp(data.operation_name, "high_20") == 0) ||
-                      (ACE_OS::strcmp(data.operation_name, "low_20") == 0))
+                  if ((std::strcmp(data.operation_name, "high_20") == 0) ||
+                      (std::strcmp(data.operation_name, "low_20") == 0))
                     {
                       ACE_NEW (weap, Weapons);
-                      if (weap == 0)
+                      if (weap == nullptr)
                         {
                           ACE_ERROR ((LM_ERROR,
                                       "DOVE_Supplier::load_schedule_data: "
@@ -793,19 +784,19 @@ DualEC_Supplier::load_schedule_data ()
                       weap->deadline_time = TWENTY_HZ_PERIOD;
                       weap->number_of_weapons = 2;
                       weap->weapon1_identifier = CORBA::string_alloc (30);
-                      ACE_OS::strcpy (weap->weapon1_identifier.inout (),"Photon Torpedoes");
+                      std::strcpy (weap->weapon1_identifier.inout (),"Photon Torpedoes");
                       weap->weapon1_status =(ACE_OS::rand() % 4) == 0 ? 0 : 1 ;
                       weap->weapon2_identifier = CORBA::string_alloc (30);
-                      ACE_OS::strcpy (weap->weapon2_identifier.inout (),"Quantum Torpedoes");
+                      std::strcpy (weap->weapon2_identifier.inout (),"Quantum Torpedoes");
                       weap->weapon2_status = (ACE_OS::rand() % 4) == 0 ? 0 : 1;
                       weap->weapon3_identifier = CORBA::string_alloc (1);
-                      ACE_OS::strcpy (weap->weapon3_identifier.inout (), "");
+                      std::strcpy (weap->weapon3_identifier.inout (), "");
                       weap->weapon3_status = 0;
                       weap->weapon4_identifier = CORBA::string_alloc (1);
-                      ACE_OS::strcpy (weap->weapon4_identifier.inout (), "");
+                      std::strcpy (weap->weapon4_identifier.inout (), "");
                       weap->weapon4_status = 0;
                       weap->weapon5_identifier = CORBA::string_alloc (1);
-                      ACE_OS::strcpy (weap->weapon5_identifier.inout (), "");
+                      std::strcpy (weap->weapon5_identifier.inout (), "");
                       weap->weapon5_status = 0;
                       weap->utilization =       0.0;
                       weap->overhead =          0.0;
@@ -820,7 +811,7 @@ DualEC_Supplier::load_schedule_data ()
                   else
                     {
                       ACE_NEW (nav, Navigation);
-                      if (nav == 0)
+                      if (nav == nullptr)
                         {
                           ACE_ERROR ((LM_ERROR,
                                       "DOVE_Supplier::load_schedule_data: "
@@ -864,7 +855,6 @@ DualEC_Supplier::load_schedule_data ()
     }
 }
 
-
 // Get command line options.
 
 unsigned int
@@ -882,10 +872,12 @@ DualEC_Supplier::get_options (int argc, ACE_TCHAR *argv [])
           this->input_file_name_ = get_opt.opt_arg ();
 
           if (!this->input_file_name_ || ACE_OS::strlen (this->input_file_name_) > 0)
-            ACE_DEBUG ((LM_DEBUG,"Reading file!\n"));
+            {
+              ACE_DEBUG ((LM_DEBUG,"Reading file!\n"));
+            }
           else
             {
-              this->input_file_name_ = 0;
+              this->input_file_name_ = nullptr;
               ACE_ERROR_RETURN ((LM_ERROR,
                                  "%s: file name must be specified with -f option",
                                  argv[0]),
@@ -903,10 +895,12 @@ DualEC_Supplier::get_options (int argc, ACE_TCHAR *argv [])
                            this->total_messages_));
             }
           else
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%s: message count must be > 0",
-                               argv[0]),
-                               1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%s: message count must be > 0",
+                                 argv[0]),
+                                 1);
+            }
           break;
 
         case 'b':
@@ -919,10 +913,12 @@ DualEC_Supplier::get_options (int argc, ACE_TCHAR *argv [])
                            this->break_count_));
             }
           else
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%s: break count must be > 0",
-                               argv[0]),
-                               1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%s: break count must be > 0",
+                                 argv[0]),
+                                 1);
+            }
           break;
 
         case 'n':
@@ -936,12 +932,13 @@ DualEC_Supplier::get_options (int argc, ACE_TCHAR *argv [])
                           temp));
             }
           else
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%s: navigation pause must be >= 0",
-                               argv[0]),
-                               1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%s: navigation pause must be >= 0",
+                                 argv[0]),
+                                 1);
+            }
           break;
-
 
         case 'w':
           temp = ACE_OS::atoi (get_opt.opt_arg ());
@@ -954,10 +951,12 @@ DualEC_Supplier::get_options (int argc, ACE_TCHAR *argv [])
                           temp));
             }
           else
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%s: weapons pause must be >= 0",
-                               argv[0]),
-                               1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%s: weapons pause must be >= 0",
+                                 argv[0]),
+                                 1);
+            }
           break;
 
         case 'd':
@@ -988,13 +987,15 @@ DualEC_Supplier::get_options (int argc, ACE_TCHAR *argv [])
     }
 
   if (argc != get_opt.opt_ind ())
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%s: too many arguments\n"
-                       "Usage: %s %s\n",
-                       argv[0],
-                       argv[0],
-                       usage),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%s: too many arguments\n"
+                         "Usage: %s %s\n",
+                         argv[0],
+                         argv[0],
+                         usage),
+                        1);
+    }
 
   return 0;
 }
@@ -1014,14 +1015,17 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                               ACE_SCOPE_PROCESS)) != 0)
     {
       if (ACE_OS::last_error () == EPERM)
+        {
           ACE_DEBUG ((LM_DEBUG,
                       "%s: user is not superuser, "
                       "so remain in time-sharing class\n", argv[0]));
+        }
       else
+        {
           ACE_ERROR ((LM_ERROR,
                       "%s: ACE_OS::sched_params failed\n", argv[0]));
+        }
     }
-
 
   try
     {
@@ -1030,7 +1034,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb_Manager.init (argc,
                         argv);
-
 
       // Create the demo supplier.
       DualEC_Supplier *event_Supplier_ptr;
@@ -1041,7 +1044,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Initialize everthing
       if (event_Supplier_ptr->init () == -1)
+      {
         ACE_OS::exit (1);
+      }
 
       // now we can go ahead
       event_Supplier_ptr->start_generating_events ();
@@ -1049,7 +1054,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // when done, we clean up
       delete event_Supplier_ptr;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("SYS_EX");
     }

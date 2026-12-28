@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Abandoned.cpp
- *
- *  Tests the WFMO_Reactor's ability to handle abandoned mutexes.
- *
+ *  @file Abandoned.cpp
+ *  @brief Tests the WFMO_Reactor's ability to handle abandoned mutexes.
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "ace/OS_main.h"
 
@@ -17,20 +12,21 @@
 #include "ace/Thread_Manager.h"
 #include "ace/Process_Mutex.h"
 #include "ace/Auto_Event.h"
+#include <memory>
 
 class Event_Handler : public ACE_Event_Handler
 {
 public:
   int handle_signal (int signum,
-                     siginfo_t * = 0,
-                     ucontext_t * = 0);
+                     siginfo_t * = nullptr,
+                     ucontext_t * = nullptr);
 
-  int handle_timeout (const ACE_Time_Value &tv,
-                      const void *arg = 0);
+  int handle_timeout (ACE_Time_Value const &tv,
+                      void const *arg = nullptr);
 
   ACE_Auto_Event handle_;
   ACE_Process_Mutex *mutex_;
-  int iterations_;
+  int iterations_ {};
 };
 
 static int abandon = 1;
@@ -38,15 +34,17 @@ static int abandon = 1;
 static ACE_THR_FUNC_RETURN
 worker (void *data)
 {
-  Event_Handler *handler = (Event_Handler *) data;
+  Event_Handler *const handler = static_cast<Event_Handler *> (data);
 
   handler->handle_.signal ();
   handler->mutex_->acquire ();
 
   if (!abandon)
-    handler->mutex_->release ();
+    {
+      handler->mutex_->release ();
+    }
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int
@@ -54,10 +52,12 @@ Event_Handler::handle_signal (int,
                               siginfo_t *s,
                               ucontext_t *)
 {
-  ACE_HANDLE handle = s->si_handle_;
+  ACE_HANDLE const handle = s->si_handle_;
   if (handle == this->handle_.handle ())
-    ACE_Reactor::instance ()->register_handler (this,
-                                                this->mutex_->lock ().proc_mutex_);
+    {
+      ACE_Reactor::instance ()->register_handler (this,
+                                                  this->mutex_->lock ().proc_mutex_);
+    }
   else
     {
       ACE_Reactor::instance ()->remove_handler (this->mutex_->lock ().proc_mutex_,
@@ -69,8 +69,8 @@ Event_Handler::handle_signal (int,
 }
 
 int
-Event_Handler::handle_timeout (const ACE_Time_Value &,
-                               const void *)
+Event_Handler::handle_timeout (ACE_Time_Value const &,
+                               void const *)
 {
   --this->iterations_;
   ACE_DEBUG ((LM_DEBUG,
@@ -91,7 +91,7 @@ Event_Handler::handle_timeout (const ACE_Time_Value &,
       ACE_NEW_RETURN (this->mutex_,
                       ACE_Process_Mutex,
                       -1);
-      int result = ACE_Thread_Manager::instance ()->spawn (&worker, this);
+      int const result = ACE_Thread_Manager::instance ()->spawn (&worker, this);
       ACE_TEST_ASSERT (result != -1);
     }
 
@@ -105,12 +105,12 @@ ACE_TMAIN (int , ACE_TCHAR *[])
 
   event_handler.iterations_ = 5;
   int result = ACE_Reactor::instance ()->register_handler
-    (&event_handler,
+    (std::addressof (event_handler),
      event_handler.handle_.handle ());
   ACE_TEST_ASSERT (result == 0);
 
   ACE_Time_Value timeout (2);
-  result = ACE_Reactor::instance ()->schedule_timer (&event_handler,
+  result = ACE_Reactor::instance ()->schedule_timer (std::addressof (event_handler),
                                                      0,
                                                      timeout,
                                                      timeout);

@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Basic_SArguments.h
- *
+ *  @file Basic_SArguments.h
  *  @authors Jeff Parsons and Carlos O'Ryan
  */
-//=============================================================================
-
 #ifndef TAO_BASIC_SARGUMENTS_H
 #define TAO_BASIC_SARGUMENTS_H
 
@@ -36,8 +30,8 @@ namespace TAO
   class TAO_PortableServer_Export SArg_Traits<void>
   {
   public:
-    typedef void        ret_type;
-    typedef RetArgument ret_val;
+    using ret_type = void;
+    using ret_val = RetArgument;
   };
 
   /**

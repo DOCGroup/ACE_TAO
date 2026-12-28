@@ -1,23 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    sequence_ch.cpp
- *
- *  Visitor generating code for Sequence in the client header
- *
+ *  @file sequence_ch.cpp
+ *  @brief Visitor generating code for Sequence in the client header
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "sequence.h"
 
 // Root visitor for client header.
 be_visitor_sequence_ch::be_visitor_sequence_ch (be_visitor_context *ctx)
   : be_visitor_decl (ctx)
-{
-}
-
-be_visitor_sequence_ch::~be_visitor_sequence_ch ()
 {
 }
 
@@ -51,11 +42,11 @@ int be_visitor_sequence_ch::visit_sequence (be_sequence *node)
       return 0;
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   // Retrieve the base type since we may need to do some code
   // generation for the base type.
-  be_type *bt = dynamic_cast<be_type*> (node->base_type ());
+  be_type * const bt = dynamic_cast<be_type*> (node->base_type ());
 
   if (bt == nullptr)
     {
@@ -67,7 +58,7 @@ int be_visitor_sequence_ch::visit_sequence (be_sequence *node)
     }
 
   bt->seen_in_sequence (true);
-  AST_Decl::NodeType nt = bt->node_type ();
+  AST_Decl::NodeType const nt = bt->node_type ();
 
   // If our base type is an anonymous sequence, we must create a name
   // and generate a class declaration for it as well.
@@ -76,7 +67,7 @@ int be_visitor_sequence_ch::visit_sequence (be_sequence *node)
       // Temporarily make the context's tdef node 0 so the nested call
       // to create_name will not get confused and give our anonymous
       // sequence element type the same name as we have.
-      be_typedef *tmp = this->ctx_->tdef ();
+      be_typedef * const tmp = this->ctx_->tdef ();
       this->ctx_->tdef (nullptr);
 
       if (bt->accept (this) != 0)
@@ -101,10 +92,10 @@ int be_visitor_sequence_ch::visit_sequence (be_sequence *node)
     {
       // Special Implementation for OpenDDS
       *os << be_nl_2
-          << "typedef ::TAO::DCPS::ZeroCopyDataSeq< "
+          << "using " << node->original_local_name ()
+          << " = ::TAO::DCPS::ZeroCopyDataSeq< "
           << node->base_type ()->full_name ()
-          << ", DCPS_ZERO_COPY_SEQ_DEFAULT_SIZE> "
-          << node->original_local_name ()
+          << ", DCPS_ZERO_COPY_SEQ_DEFAULT_SIZE>"
           << ";" << be_nl;
     }
   else
@@ -129,7 +120,7 @@ int be_visitor_sequence_ch::visit_sequence (be_sequence *node)
         }
       else
         {
-          *os << "typedef std::vector< ";
+          *os << "using " << node->local_name () << " = std::vector< ";
 
           // Generate the base type for the buffer.
           be_visitor_context ctx (*this->ctx_);
@@ -145,7 +136,7 @@ int be_visitor_sequence_ch::visit_sequence (be_sequence *node)
                                 -1);
             }
 
-          *os << "> " << node->local_name () << ";";
+          *os << ">;";
 
           os->gen_endif ();
           node->cli_hdr_gen (true);
@@ -157,7 +148,7 @@ int be_visitor_sequence_ch::visit_sequence (be_sequence *node)
           << node->local_name () << be_idt_nl
           << ": public" << be_idt << be_idt_nl;
 
-      int status =
+      int const status =
         node->gen_base_class_name (os,
                                   "",
                                   this->ctx_->scope ()->decl ());
@@ -184,11 +175,10 @@ int be_visitor_sequence_ch::visit_sequence (be_sequence *node)
       if (node->unbounded ())
         {
           *os << be_nl
-              << node->local_name () << " (::CORBA::ULong max);";
+              << "explicit " << node->local_name () << " (::CORBA::ULong max);";
         }
 
-      /// If we are using std::vector, we can't implement this
-      /// constructor.
+      /// The buffer constructor is unavailable when using std::vector.
       if (!be_global->alt_mapping () || !node->unbounded ())
         {
           *os << be_nl
@@ -223,9 +213,11 @@ int be_visitor_sequence_ch::visit_sequence (be_sequence *node)
 
       // Default copy/move constructor and assignment operators
       *os << be_nl
-          << node->local_name () << " (const " << node->local_name () << " &) = default;" << be_nl
+          << node->local_name () << " (" << node->local_name ()
+          << " const &) = default;" << be_nl
           << node->local_name () << " (" << node->local_name () << " &&) = default;" << be_nl
-          << node->local_name () << "& operator= (const " << node->local_name () << " &) = default;" << be_nl
+          << node->local_name () << "& operator= (" << node->local_name ()
+          << " const &) = default;" << be_nl
           << node->local_name () << "& operator= (" << node->local_name () << " &&) = default;"
           << be_nl;
 
@@ -245,39 +237,34 @@ int be_visitor_sequence_ch::visit_sequence (be_sequence *node)
 
       node->gen_stub_decls (os);
 
-      // TAO provides extensions for octet sequences, first find out if
-      // the base type is an octet (or an alias for octet).
-      be_predefined_type *predef = nullptr;
-
+      // Generate the no-copy extension for unbounded octet sequences.
+      be_predefined_type *sequence_element_predef {};
       if (bt->base_node_type () == AST_Type::NT_pre_defined)
         {
-          be_typedef* alias =
-                dynamic_cast<be_typedef*> (bt);
-
+          be_typedef * const alias = dynamic_cast<be_typedef*> (bt);
           if (alias == nullptr)
             {
-              predef = dynamic_cast<be_predefined_type*> (bt);
+              sequence_element_predef = dynamic_cast<be_predefined_type*> (bt);
             }
           else
             {
-              predef =
-                dynamic_cast<be_predefined_type*> (
-                    alias->primitive_base_type ()
-                  );
+              sequence_element_predef =
+                dynamic_cast<be_predefined_type*> (alias->primitive_base_type ());
             }
         }
+      bool const is_unbounded_octet_sequence =
+        sequence_element_predef != nullptr
+        && sequence_element_predef->pt () == AST_PredefinedType::PT_octet
+        && node->unbounded ()
+        && !be_global->alt_mapping ();
 
-      // Now generate the extension...
-      if (predef != nullptr
-          && predef->pt () == AST_PredefinedType::PT_octet
-          && node->unbounded ()
-          && !be_global->alt_mapping ())
+      if (is_unbounded_octet_sequence)
         {
           *os << be_nl_2
               << "\n#if (TAO_NO_COPY_OCTET_SEQUENCES == 1)" << be_nl
-              << node->local_name () << " (::CORBA::ULong length, const ACE_Message_Block* mb)"
+              << node->local_name () << " (::CORBA::ULong length, ACE_Message_Block const *mb)"
               << be_idt_nl
-              << ": ::TAO::unbounded_value_sequence< ::CORBA::Octet>"
+              << ": ::TAO::unbounded_value_sequence<::CORBA::Octet>"
               << " (length, mb) {}" << be_uidt_nl
               << "\n#endif /* TAO_NO_COPY_OCTET_SEQUENCE == 1 */";
         }
@@ -296,21 +283,17 @@ void
 be_visitor_sequence_ch::gen_varout_typedefs (be_sequence *node,
                                              be_type *elem)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   *os << be_nl;
 
-  AST_Type::SIZE_TYPE st = elem->size_type ();
+  AST_Type::SIZE_TYPE const st = elem->size_type ();
 
-  *os << "typedef "
+  *os << "using " << node->local_name () << "_var = "
       << (st == AST_Type::FIXED ? "::TAO_FixedSeq_Var_T<"
                                 : "::TAO_VarSeq_Var_T<")
-      << node->local_name ();
+      << node->local_name () << ">;" << be_nl;
 
-  *os << "> "
-      << node->local_name () << "_var;" << be_nl;
-
-  *os << "typedef ::TAO_Seq_Out_T<"
-      << node->local_name ()
-      << "> " << node->local_name () << "_out;" << be_nl;
+  *os << "using " << node->local_name () << "_out = ::TAO_Seq_Out_T<"
+      << node->local_name () << ">;" << be_nl;
 }

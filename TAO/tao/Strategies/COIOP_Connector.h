@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    COIOP_Connector.h
- *
- *  COIOP specific connector processing
- *
+ *  @file COIOP_Connector.h
+ *  @brief COIOP specific connector processing
  *  @author  Johnny Willemsen <jwillemsen@remedy.nl>
  */
-//=============================================================================
 
 #ifndef TAO_COIOP_CONNECTOR_H
 #define TAO_COIOP_CONNECTOR_H
@@ -31,8 +25,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Endpoint;
 class TAO_COIOP_Endpoint;
 
-// ****************************************************************
-
 /**
  * @class TAO_COIOP_Connector
  *
@@ -45,27 +37,28 @@ class TAO_COIOP_Endpoint;
 class TAO_Strategies_Export TAO_COIOP_Connector : public TAO_Connector
 {
 public:
-  /// Constructor.
+  TAO_COIOP_Connector (TAO_COIOP_Connector const &) = delete;
+  TAO_COIOP_Connector &operator= (TAO_COIOP_Connector const &) = delete;
+  TAO_COIOP_Connector (TAO_COIOP_Connector &&) = delete;
+  TAO_COIOP_Connector &operator= (TAO_COIOP_Connector &&) = delete;
   TAO_COIOP_Connector ();
-
-  /// Destructor.
-  ~TAO_COIOP_Connector () = default;
+  ~TAO_COIOP_Connector () override = default;
 
   /**
    * @name The TAO_Connector Methods
    *
    * Please check the documentation in Transport_Connector.h for details.
    */
-  //@{
-  int open (TAO_ORB_Core *orb_core);
-  int close ();
+  /// @{
+  int open (TAO_ORB_Core *orb_core) override;
+  int close () override;
 
-  TAO_Profile *create_profile (TAO_InputCDR& cdr);
+  TAO_Profile *create_profile (TAO_InputCDR &cdr) override;
 
-  virtual int check_prefix (const char *endpoint);
+  int check_prefix (char const *endpoint) override;
 
-  virtual char object_key_delimiter () const;
-  //@}
+  char object_key_delimiter () const override;
+  /// @}
 
 protected:
   /**
@@ -73,18 +66,18 @@ protected:
    *
    * Please check the documentation in Transport_Connector.h for details.
    */
-  //@{
-  int set_validate_endpoint (TAO_Endpoint *ep);
+  /// @{
+  int set_validate_endpoint (TAO_Endpoint *ep) override;
 
   TAO_Transport *make_connection (TAO::Profile_Transport_Resolver *r,
                                   TAO_Transport_Descriptor_Interface &desc,
-                                  ACE_Time_Value *timeout = 0);
+                                  ACE_Time_Value *timeout = nullptr) override;
 
-  virtual TAO_Profile * make_profile ();
-  //@}
+  TAO_Profile *make_profile () override;
+  /// @}
 
   /// Cancel the passed cvs handler from the connector
-  int cancel_svc_handler (TAO_Connection_Handler * svc_handler);
+  int cancel_svc_handler (TAO_Connection_Handler *svc_handler) override;
 
 private:
   /// Return the remote endpoint, a helper function

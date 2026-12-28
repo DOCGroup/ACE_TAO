@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   FT_ProxyAdmin_Base.h
- *
+ *  @file FT_ProxyAdmin_Base.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 #ifndef FT_PROXYADMIN_BASE_H
 #define FT_PROXYADMIN_BASE_H
 
@@ -27,10 +22,15 @@ class FT_ProxyAdmin_Base
 public:
   FT_ProxyAdmin_Base(PortableServer::ServantBase* servant,
               PortableServer::POA_var poa);
-  virtual ~FT_ProxyAdmin_Base();
-  void activate(const FtRtecEventComm::ObjectId& oid);
+  virtual ~FT_ProxyAdmin_Base() = default;
 
-  const FtRtecEventComm::ObjectId& object_id() const;
+  FT_ProxyAdmin_Base(FT_ProxyAdmin_Base const&) = delete;
+  FT_ProxyAdmin_Base(FT_ProxyAdmin_Base&&) = delete;
+  FT_ProxyAdmin_Base& operator=(FT_ProxyAdmin_Base const&) = delete;
+  FT_ProxyAdmin_Base& operator=(FT_ProxyAdmin_Base&&) = delete;
+  void activate(FtRtecEventComm::ObjectId const& oid);
+
+  FtRtecEventComm::ObjectId const& object_id() const;
 
   /// Returns an CORBA object reference when the servant is activated
   CORBA::Object_var reference() const;

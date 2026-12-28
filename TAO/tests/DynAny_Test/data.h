@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    data.h
- *
- *  Header file for the class containing test constants.
- *
+ *  @file data.h
+ *  @brief Header file for the class containing test constants.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "tao/AnyTypeCode/TypeCode_Constants.h"
@@ -19,6 +15,10 @@ class Data
 public:
   Data (CORBA::ORB_var orb);
   ~Data ();
+  Data (Data const&) = delete;
+  Data (Data&&) = delete;
+  Data& operator= (Data const&) = delete;
+  Data& operator= (Data&&) = delete;
 
   CORBA::Boolean        m_bool1,      m_bool2;
   CORBA::Octet          m_octet1,     m_octet2;
@@ -39,7 +39,7 @@ public:
   CORBA::ShortSeq_var   m_shortseq2;
   CORBA::LongDouble     m_longdouble1, m_longdouble2;
 
-const char* labels[20];
+char const* labels[20];
 
 private:
   CORBA::ORB_var orb_;

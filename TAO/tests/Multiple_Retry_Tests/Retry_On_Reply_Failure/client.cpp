@@ -15,7 +15,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:e:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -41,7 +41,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
   if (ACE_OS::strncmp (ior,
                        corbaloc_prefix,
-                       ACE_OS::strlen(corbaloc_prefix)) != 0)
+                       ACE_OS::strlen (corbaloc_prefix)) != 0)
     return 1;
 
   // Indicates successful parsing of the command line
@@ -52,34 +52,36 @@ class Worker : public ACE_Task_Base
 {
 public:
   Worker (CORBA::ORB_ptr orb);
-  // Constructor
+  Worker (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker &operator= (Worker &&) = delete;
 
-  // = The Task_Base methods
-  virtual int svc ();
+  // Task_Base methods.
+  int svc () override;
 
-  // Caught any exception ?
+  /// Returns a bitmask of the exception kinds received by the worker.
   int received_ex_kind () const;
 
-  // Return number of received exceptions.
+  /// Returns the number of exceptions received by the worker.
   int num_received_ex () const;
 
-  // Indicate if the invocation completed.
+  /// Indicates whether the invocation completed.
   bool invocation_completed () const;
 
-  // Is test done ?
+  /// Marks the test as done.
   void done ();
 
 private:
-  // The ORB reference
+  /// The ORB reference.
   CORBA::ORB_var orb_;
   // The exceptions caught.
   int received_ex_kind_;
-  // The number of received exceptions.
+  /// The number of exceptions received by the worker.
   int num_received_ex_;
-  // Flag indicating that the invocation was completed.
+  /// Whether the invocation completed.
   bool invocation_completed_;
-  // Flag for test completion. The result is
-  // collected before done.
+  /// Whether the test is done; the result is collected before this is set.
   bool done_;
 };
 
@@ -92,7 +94,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       Worker worker (orb.in ());
 
@@ -102,7 +106,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                            "(%P|%t) Cannot activate worker threads\n"),
                           1);
 
-      int timeout = 30;
+      int const timeout = 30;
       int now = 0;
       while (now < timeout &&
              ((expect_ex_kind == 0 && !worker.invocation_completed ()) ||
@@ -116,16 +120,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
       ACE_ASSERT (now != 0);
 
-
       std::cout << std::endl;
 
       worker.done ();
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (ior);
 
-      Simple_Server_var server =
-        Simple_Server::_narrow (object.in ());
+      Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
       server->shutdown ();
 
@@ -136,9 +137,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       worker.thr_mgr ()->wait ();
 
 
-      bool expect_no_ex =
+      bool const expect_no_ex =
         expect_ex_kind == TAO::FOE_NON && worker.num_received_ex () == 0 && worker.invocation_completed ();
-      bool expect_ex_received =
+      bool const expect_ex_received =
         expect_ex_kind == worker.received_ex_kind () && worker.num_received_ex () > 0 && !worker.invocation_completed ();
       if (expect_no_ex || expect_ex_received)
         {
@@ -152,7 +153,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
     }
 
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in main:");
       return 1;
@@ -161,10 +162,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
-
 Worker::Worker (CORBA::ORB_ptr orb)
-     :    orb_ (CORBA::ORB::_duplicate (orb)),
+     : orb_ (CORBA::ORB::_duplicate (orb)),
           received_ex_kind_ (TAO::FOE_NON),
           num_received_ex_ (0),
           invocation_completed_ (false),
@@ -177,11 +176,9 @@ Worker::svc ()
 {
   try
     {
-      CORBA::Object_var object =
-        this->orb_->string_to_object (ior);
+      CORBA::Object_var const object = this->orb_->string_to_object (ior);
 
-      Simple_Server_var server =
-        Simple_Server::_narrow (object.in ());
+      Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -195,14 +192,14 @@ Worker::svc ()
         CORBA::Boolean r =
           server->test_is_a ("IDL:Foo:1.0");
 
-        this->invocation_completed_ = true;
+          this->invocation_completed_ = true;
 
         if (r != 0)
           ACE_DEBUG ((LM_DEBUG,
                       "(%P|%t) unexpected result = %d\n",
                       r));
       }
-      catch (const CORBA::OBJECT_NOT_EXIST &)
+      catch (CORBA::OBJECT_NOT_EXIST const &)
         {
           ACE_DEBUG ((LM_DEBUG, "(%P|%t)received OBJECT_NOT_EXIST \n"));
           if (!this->done_)
@@ -211,7 +208,7 @@ Worker::svc ()
               received_ex_kind_ |= TAO::FOE_OBJECT_NOT_EXIST;
             }
         }
-      catch (const CORBA::COMM_FAILURE &)
+      catch (CORBA::COMM_FAILURE const &)
         {
           ACE_DEBUG ((LM_DEBUG, "(%P|%t)received COMM_FAILURE \n"));
           if (!this->done_)
@@ -220,7 +217,7 @@ Worker::svc ()
               received_ex_kind_ |= TAO::FOE_COMM_FAILURE;
             }
         }
-      catch (const CORBA::TRANSIENT &)
+      catch (CORBA::TRANSIENT const &)
         {
           ACE_DEBUG ((LM_DEBUG, "(%P|%t)received TRANSIENT \n"));
           if (!this->done_)
@@ -229,7 +226,7 @@ Worker::svc ()
               received_ex_kind_ |= TAO::FOE_TRANSIENT;
             }
         }
-      catch (const CORBA::INV_OBJREF &)
+      catch (CORBA::INV_OBJREF const &)
         {
           ACE_DEBUG ((LM_DEBUG, "(%P|%t)received INV_OBJREF \n"));
           if (!this->done_)
@@ -239,14 +236,13 @@ Worker::svc ()
             }
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Unexpected exception caught");
     }
 
   return 0;
 }
-
 
 int
 Worker::received_ex_kind () const
@@ -271,4 +267,3 @@ Worker::done ()
 {
   done_ = true;
 }
-

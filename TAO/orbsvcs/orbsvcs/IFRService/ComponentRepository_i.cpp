@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 #include "orbsvcs/IFRService/ComponentRepository_i.h"
 #include "orbsvcs/IFRService/ModuleDef_i.h"
 #include "orbsvcs/IFRService/ComponentDef_i.h"
@@ -18,22 +17,19 @@ TAO_ComponentRepository_i::TAO_ComponentRepository_i (
     CORBA::ORB_ptr orb,
     PortableServer::POA_ptr poa,
     ACE_Configuration *config)
-  : TAO_IRObject_i (0),
-    TAO_Container_i (0),
+  : TAO_IRObject_i (nullptr),
+    TAO_Container_i (nullptr),
     TAO_Repository_i (orb,
                       poa,
                       config),
-    TAO_ComponentContainer_i (0)
+    TAO_ComponentContainer_i (nullptr)
 {
 }
 
-TAO_ComponentRepository_i::~TAO_ComponentRepository_i ()
-{
-}
+TAO_ComponentRepository_i::~TAO_ComponentRepository_i () = default;
 
 int
-TAO_ComponentRepository_i::create_servants_and_poas (
-  )
+TAO_ComponentRepository_i::create_servants_and_poas ()
 {
   int status =
     this->TAO_Repository_i::create_servants_and_poas (
@@ -79,7 +75,7 @@ TAO_ComponentRepository_i::create_servants_and_poas (
                                  poa_manager.in (), \
                                  policies); \
 \
-  TAO_ ## name ## _i * name ## _impl = 0; \
+  TAO_ ## name ## _i * name ## _impl {}; \
   ACE_NEW_RETURN (name ## _impl, \
                   TAO_ ## name ## _i (this), \
                   -1); \
@@ -102,7 +98,7 @@ TAO_ComponentRepository_i::create_servants_and_poas (
 
   CORBA::ULong length = policies.length ();
 
-  for (CORBA::ULong i = 0; i < length; ++i)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       CORBA::Policy_ptr policy = policies[i];
       policy->destroy ();

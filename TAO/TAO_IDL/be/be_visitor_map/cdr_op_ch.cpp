@@ -1,20 +1,15 @@
-
-//=============================================================================
 /**
- *  @file    cdr_op_ch.cpp
+ *  @file cdr_op_ch.cpp
  *
- *  Visitor generating code for CDR operators for maps. This uses
+ *  @brief Visitor generating code for CDR operators for maps. This uses
  *  compiled marshaling.
  *
  *  @author Tyler Mayoff
  */
-//=============================================================================
 
 #include "map.h"
 
-// ***************************************************************************
 // Map visitor for generating CDR operator declarations in the client header
-// ***************************************************************************
 
 be_visitor_map_cdr_op_ch::be_visitor_map_cdr_op_ch (
     be_visitor_context *ctx) : be_visitor_decl (ctx)
@@ -31,7 +26,7 @@ be_visitor_map_cdr_op_ch::visit_map (be_map *node)
       return 0;
     }
 
-  be_type *key_type = dynamic_cast<be_type*> (node->key_type ());
+  be_type * const key_type = dynamic_cast<be_type*> (node->key_type ());
 
   // If our base type is an anonymous map, generate code for it here.
   if (key_type->node_type () == AST_Decl::NT_map)
@@ -45,7 +40,7 @@ be_visitor_map_cdr_op_ch::visit_map (be_map *node)
         }
     }
 
-  be_type *value_type = dynamic_cast<be_type*> (node->value_type ());
+  be_type * const value_type = dynamic_cast<be_type*> (node->value_type ());
 
   // If our base type is an anonymous map, generate code for it here.
   if (value_type->node_type () == AST_Decl::NT_map)
@@ -59,10 +54,10 @@ be_visitor_map_cdr_op_ch::visit_map (be_map *node)
         }
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
-  be_type *bt = dynamic_cast<be_type*> (node);
-  be_typedef *tdef = dynamic_cast<be_typedef*> (bt);
+  be_type * const bt = dynamic_cast<be_type*> (node);
+  be_typedef * const tdef = dynamic_cast<be_typedef*> (bt);
 
   TAO_INSERT_COMMENT(os);
 
@@ -81,8 +76,7 @@ be_visitor_map_cdr_op_ch::visit_map (be_map *node)
       << be_global->stub_export_macro () << " ::CORBA::Boolean"
       << " operator<< (" << be_idt << be_idt_nl
       << "TAO_OutputCDR &strm," << be_nl
-      << "const " << node->name()
-      << " &_tao_map);"
+      << node->name() << " const &_tao_map);"
       << be_uidt << be_uidt_nl;
 
   *os << be_global->stub_export_macro () << " ::CORBA::Boolean"

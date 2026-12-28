@@ -1,21 +1,21 @@
-// -*- C++ -*-
-//
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE CORBA::Boolean
-TAO_Notify_FilterAdmin::match (const TAO_Notify_Event* event)
+TAO_Notify_FilterAdmin::match (TAO_Notify_Event const* event)
 {
   ACE_GUARD_THROW_EX (TAO_SYNCH_MUTEX, ace_mon, this->lock_,
                       CORBA::INTERNAL ());
 
   // If no filter is active, match is successfull.
   if (this->filter_list_.current_size () == 0)
-    return 1;
+    {
+      return true;
+    }
 
   // We want to return true if atleast one constraint matches.
   FILTER_LIST::ITERATOR iter (this->filter_list_);
-  FILTER_LIST::ENTRY *entry = 0;
-  CORBA::Boolean ret_val = 0;
+  FILTER_LIST::ENTRY *entry {};
+  CORBA::Boolean ret_val {};
 
   for (; iter.next (entry); iter.advance ())
     {
@@ -25,7 +25,7 @@ TAO_Notify_FilterAdmin::match (const TAO_Notify_Event* event)
         return 1;
     }
 
-  return 0;
+  return false;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

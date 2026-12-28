@@ -1,19 +1,13 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    streams.h
- *
+ *  @file streams.h
  *  @author Irfan Pyarali
  *
- *  This file contains the portability ugliness for the Standard C++
+ *  @brief This file contains the portability ugliness for the Standard C++
  *  Library.  As implementations of the "standard" emerge, this file
  *  will need to be updated.
  *
  *  This files deals with the streams includes.
  */
-//=============================================================================
-
 
 #ifndef ACE_STREAMS_H
 #define ACE_STREAMS_H

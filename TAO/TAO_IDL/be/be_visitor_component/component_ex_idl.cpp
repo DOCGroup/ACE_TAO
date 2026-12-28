@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    component_ex_idl.cpp
- *
- *  Visitor generating code for Components in the CIAO executor IDL.
- *
+ *  @file component_ex_idl.cpp
+ *  @brief Visitor generating code for Components in the CIAO executor IDL.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "component.h"
+
+#include <string>
 
 be_visitor_component_ex_idl::be_visitor_component_ex_idl (
       be_visitor_context *ctx)
@@ -18,9 +15,7 @@ be_visitor_component_ex_idl::be_visitor_component_ex_idl (
 {
 }
 
-be_visitor_component_ex_idl::~be_visitor_component_ex_idl ()
-{
-}
+be_visitor_component_ex_idl::~be_visitor_component_ex_idl () = default;
 
 int
 be_visitor_component_ex_idl::visit_component (
@@ -59,21 +54,19 @@ be_visitor_component_ex_idl::visit_component (
 
   AST_Decl *scope = ScopeAsDecl (node->defined_in ());
 
-  ACE_CString sname_str =
-    IdentifierHelper::orig_sn (scope->name ());
-  const char *sname = sname_str.c_str ();
+  std::string const sname_str (
+    IdentifierHelper::orig_sn (scope->name ()));
+  std::string const& lname =
+    node->original_local_name ();
 
-  const char *lname =
-    node->original_local_name ()->get_string ();
-
-  const char *global = (sname_str == "" ? "" : "::");
+  std::string const global = sname_str.empty () ? "" : "::";
 
   os_ << be_nl_2
       << "module CIAO_" << node->flat_name () << "_Impl" << be_nl
       << "{" << be_idt_nl;
 
   os_ << "local interface " << lname << "_Exec" << be_idt_nl
-      << ": " << global << sname << "::CCM_" << lname
+      << ": " << global << sname_str << "::CCM_" << lname
       << "," << be_idt_nl;
 
   os_ << "::Components::" << be_global->ciao_container_type ()

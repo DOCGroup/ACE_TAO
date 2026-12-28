@@ -1,15 +1,11 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    sender.h
+ *  @file sender.h
  *
- *  This application reads data from a file and sends it to s
+ *  @brief This application reads data from a file and sends it to s
  *  receiver.
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "Connection_Manager.h"
@@ -27,24 +23,23 @@ class Sender_StreamEndPoint : public TAO_Client_StreamEndPoint
 public:
   /// Create the application callback and return its handle to
   /// AVStreams for further application callbacks.
-  int get_callback (const char *flowname,
-                    TAO_AV_Callback *&callback);
+  int get_callback (char const *flowname,
+                    TAO_AV_Callback *&callback) override;
 
   /// Set protocol object corresponding to the transport protocol
   /// chosen.
-  int set_protocol_object (const char *flowname,
-                           TAO_AV_Protocol_Object *object);
+  int set_protocol_object (char const *flowname,
+                           TAO_AV_Protocol_Object *object) override;
 
 protected:
   /// Application callback.
   TAO_AV_Callback callback_;
 };
 
-typedef TAO_AV_Endpoint_Reactive_Strategy_A
+using SENDER_ENDPOINT_STRATEGY = TAO_AV_Endpoint_Reactive_Strategy_A
           <Sender_StreamEndPoint,
            TAO_VDev,
-           AV_Null_MediaCtrl>
-        SENDER_ENDPOINT_STRATEGY;
+           AV_Null_MediaCtrl>;
 
 /**
  * @class Sender
@@ -57,8 +52,11 @@ typedef TAO_AV_Endpoint_Reactive_Strategy_A
 class Sender
 {
 public:
-  /// Constructor
   Sender ();
+  Sender (Sender const &) = delete;
+  Sender &operator= (Sender const &) = delete;
+  Sender (Sender &&) = delete;
+  Sender &operator= (Sender &&) = delete;
 
   /// Method to initialize the various data components.
   int init (int argc,
@@ -81,7 +79,7 @@ private:
   TAO_MMDevice *sender_mmdevice_;
 
   /// Number of frames sent.
-  int frame_count_;
+  int frame_count_ {};
 
   /// File from which data is read.
   ACE_TString filename_;

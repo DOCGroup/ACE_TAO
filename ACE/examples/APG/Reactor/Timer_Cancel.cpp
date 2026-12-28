@@ -10,13 +10,13 @@
 class MyTimerHandler : public ACE_Event_Handler
 {
 public:
-  int handle_timeout (const ACE_Time_Value &current_time,
-                      const void * = 0)
+  int handle_timeout (ACE_Time_Value const &current_time,
+                      void const * = nullptr) override
   {
-    time_t epoch = ((timespec_t)current_time).tv_sec;
+    time_t const epoch = (static_cast<timespec_t> (current_time)).tv_sec;
     ACE_DEBUG ((LM_INFO,
                 ACE_TEXT ("handle_timeout: %s"),
-                ACE_OS::ctime(&epoch)));
+                ACE_OS::ctime (&epoch)));
     return 0;
   }
 };
@@ -30,11 +30,15 @@ public:
   SignalHandler (long timerId, int currentInterval)
     : ACE_Event_Handler(),
       timerId_(timerId),
-      currentInterval_(currentInterval)
+      currentInterval_ (currentInterval)
   {
   }
+  SignalHandler (SignalHandler const &) = delete;
+  SignalHandler (SignalHandler &&) = delete;
+  SignalHandler &operator= (SignalHandler const &) = delete;
+  SignalHandler &operator= (SignalHandler &&) = delete;
 
-  int handle_signal (int sig, siginfo_t * = 0, ucontext_t * = 0)
+  int handle_signal (int sig, siginfo_t * = nullptr, ucontext_t * = nullptr) override
   {
     if (sig == SIGINT)
       {
@@ -43,7 +47,7 @@ public:
                     ACE_TEXT ("%d to %d\n"),
                     this->timerId_,
                     ++this->currentInterval_));
-        ACE_Time_Value newInterval (this->currentInterval_);
+        ACE_Time_Value const newInterval (this->currentInterval_);
         ACE_Reactor::instance ()->
           reset_timer_interval (this->timerId_, newInterval);
       }
@@ -66,19 +70,14 @@ private:
 
 #endif /* ACE_LACKS_UNIX_SIGNALS */
 
-
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACE_Time_Value initialDelay (3);
-  ACE_Time_Value interval (5);
+  ACE_Time_Value const initialDelay (3);
+  ACE_Time_Value const interval (5);
 
   // Listing 2 code/ch07
   MyTimerHandler *handler = new MyTimerHandler ();
-  long timerId =
-    ACE_Reactor::instance ()->schedule_timer (handler,
-                                              0,
-                                              initialDelay,
-                                              interval);
+  long const timerId = ACE_Reactor::instance ()->schedule_timer (handler, nullptr, initialDelay, interval);
   // Listing 2
 
 #if !defined (ACE_LACKS_UNIX_SIGNALS)

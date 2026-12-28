@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   ECG_ConsumerEC_Control.h
- *
+ *  @file ECG_ConsumerEC_Control.h
  *  @author Johnny Willemsen (jwillemsen@remedy.nl)
  */
 
@@ -43,10 +40,7 @@ namespace CORBA
 class TAO_RTEvent_Serv_Export TAO_ECG_ConsumerEC_Control
 {
 public:
-  /// Constructor.
   TAO_ECG_ConsumerEC_Control ();
-
-  /// Destructor.
   virtual ~TAO_ECG_ConsumerEC_Control ();
 
   /// Activate any internal threads or timers used to poll the state of

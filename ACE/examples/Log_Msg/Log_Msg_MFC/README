@@ -1,5 +1,3 @@
-
-
                      MFC Logging Example documentation
                      =================================
                             by Craig Rodrigues <crodrigu@bbn.com>
@@ -32,11 +30,9 @@ NOTES
 
    This is also done in CLog_Msg_MFCApp::InitInstance().
 
-
 THANKS
 ======
 Thanks to the following people who provided assistance on the ACE
 mailing list:
 Chris Hafey <chafey@stentor.com>
 Don Hinton <dhinton@ieee.org>
-

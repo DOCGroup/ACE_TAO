@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
- *
- *  This is the client for the UDP simple performance test.
- *
+ *  @file client.cpp
+ *  @brief This is the client for the UDP simple performance test.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
@@ -24,7 +18,7 @@
 # define ACE_MAIN testClient
 #endif
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -58,27 +52,27 @@ ACE_UINT32 SIZE_BLOCK= 256;
 /**
  * @class Client
  *
- * @brief Run the client thread
- *
- * Use the ACE_Task_Base class to run the client threads.
+ * @brief Run the client benchmark.
  */
 class Client
 {
 public:
-  /// ctor
   Client (Simple_Server_ptr server, ACE_UINT32 niterations);
-
-  virtual ~Client () {};
+  virtual ~Client () = default;
+  Client (Client const &) = delete;
+  Client &operator= (Client const &) = delete;
+  Client (Client &&) = delete;
+  Client &operator= (Client &&) = delete;
 
   /// The thread entry point.
   virtual int svc ();
 
 private:
   /// The server.
-  Simple_Server_var server_;
+  Simple_Server_var server_ {};
 
   /// The number of iterations on each client thread.
-  ACE_UINT32 niterations_;
+  ACE_UINT32 niterations_ {};
 };
 
 
@@ -93,7 +87,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                            "ORB_Test_Client");
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);
@@ -120,11 +116,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       client.svc ();
 
-      //ACE_DEBUG ((LM_DEBUG, "threads finished\n"));
-
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -133,16 +127,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
-// ****************************************************************
-
 Client::Client (Simple_Server_ptr server,
                 ACE_UINT32 niterations)
   :  server_ (Simple_Server::_duplicate (server)),
      niterations_ (niterations)
 {
 }
-
 
 int
 Client::svc ()
@@ -154,7 +144,7 @@ Client::svc ()
       ACE_High_Res_Timer timer;
       ACE_OS::printf("Start sending %d Msgs...\n",this->niterations_);
 
-      charSeq.length(SIZE_BLOCK);
+      charSeq.length (SIZE_BLOCK);
       octetSeq.length(SIZE_BLOCK);
 
       // This sets up the connector, so that we do not incur
@@ -176,14 +166,16 @@ Client::svc ()
         }
       timer.stop ();
 
-      ACE_Time_Value measured;
+      ACE_Time_Value measured {};
       timer.elapsed_time (measured);
 
       //ACE_DEBUG ((LM_DEBUG, "...finished\n"));
 
       time_t dur = measured.sec () * 1000000 + measured.usec ();
       if (dur == 0 || this->niterations_ == 0)
-        ACE_DEBUG ((LM_DEBUG, "Time not measurable, calculation skipped\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG, "Time not measurable, calculation skipped\n"));
+        }
       else
       {
         ACE_DEBUG ((LM_DEBUG,
@@ -199,7 +191,7 @@ Client::svc ()
       for (int c = 0; c < 10; ++c)
         server_->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("MT_Client: exception raised");
     }

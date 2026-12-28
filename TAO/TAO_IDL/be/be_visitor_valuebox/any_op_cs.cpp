@@ -1,30 +1,21 @@
-
-//=============================================================================
 /**
- *  @file    any_op_cs.cpp
+ *  @file any_op_cs.cpp
  *
- *  Visitor generating code for Any operators for valueboxes in the stubs
+ *  @brief Visitor generating code for Any operators for valueboxes in the stubs
  *  file.
  *
  *  @author Gary Maxey
  */
-//=============================================================================
 
 #include "valuebox.h"
 
-// ***************************************************************************
 // Valuebox visitor for generating Any operator declarations in the client
 // stubs file
-// ***************************************************************************
 
 be_visitor_valuebox_any_op_cs::be_visitor_valuebox_any_op_cs (
     be_visitor_context *ctx
   )
   : be_visitor_valuebox (ctx)
-{
-}
-
-be_visitor_valuebox_any_op_cs::~be_visitor_valuebox_any_op_cs ()
 {
 }
 
@@ -38,7 +29,7 @@ be_visitor_valuebox_any_op_cs::visit_valuebox (be_valuebox *node)
       return 0;
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   // Generate the Any <<= and >>= operator declarations
 
@@ -97,7 +88,7 @@ be_visitor_valuebox_any_op_cs::visit_valuebox (be_valuebox *node)
 
   *os << "::CORBA::Boolean" << be_nl
       << "operator>>= (" << be_idt << be_idt_nl
-      << "const ::CORBA::Any &_tao_any," << be_nl
+      << "::CORBA::Any const &_tao_any," << be_nl
       << node->full_name () << " *&_tao_elem)" << be_uidt
       << be_uidt_nl
       << "{" << be_idt_nl

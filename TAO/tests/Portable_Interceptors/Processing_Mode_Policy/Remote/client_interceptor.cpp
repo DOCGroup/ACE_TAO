@@ -1,4 +1,5 @@
 #include "client_interceptor.h"
+#include <cstring>
 #include "tao/AnyTypeCode/AnyTypeCode_Adapter_Impl.h"
 #include "tao/AnyTypeCode/DynamicC.h"
 #include "tao/AnyTypeCode/TypeCode.h"
@@ -14,10 +15,6 @@ Echo_Client_Request_Interceptor::Echo_Client_Request_Interceptor ()
 {
 }
 
-Echo_Client_Request_Interceptor::~Echo_Client_Request_Interceptor ()
-{
-}
-
 char *
 Echo_Client_Request_Interceptor::name ()
 {
@@ -30,9 +27,7 @@ Echo_Client_Request_Interceptor::destroy ()
 }
 
 void
-Echo_Client_Request_Interceptor::send_poll (
-    PortableInterceptor::ClientRequestInfo_ptr
-    )
+Echo_Client_Request_Interceptor::send_poll (PortableInterceptor::ClientRequestInfo_ptr)
 {
   // Do nothing
 }
@@ -41,7 +36,7 @@ void
 Echo_Client_Request_Interceptor::send_request (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  client_interceptor_check_++;
+  ++client_interceptor_check_;
 
   CORBA::String_var op =
     ri->operation ();
@@ -54,13 +49,13 @@ Echo_Client_Request_Interceptor::send_request (
               "\"%C\"\n",
               op.in ()));
 
-  if (ACE_OS::strcmp (op.in (), "normal") == 0)
+  if (std::strcmp (op.in (), "normal") == 0)
     {
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      CORBA::Long param;
-      CORBA::ULong i = 0;  // index -- explicitly used to avoid
+      CORBA::Long param {};
+      CORBA::ULong i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i].argument >>= param;
 
@@ -74,7 +69,7 @@ void
 Echo_Client_Request_Interceptor::receive_other (
   PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  client_interceptor_check_++;
+  ++client_interceptor_check_;
 
   CORBA::String_var op = ri->operation ();
 
@@ -88,7 +83,7 @@ void
 Echo_Client_Request_Interceptor::receive_reply (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  client_interceptor_check_++;
+  ++client_interceptor_check_;
 
   CORBA::String_var op = ri->operation ();
 
@@ -97,23 +92,23 @@ Echo_Client_Request_Interceptor::receive_reply (
               "from \"%C\"\n",
               op.in ()));
 
-  if (ACE_OS::strcmp (op.in (), "normal") == 0)
+  if (std::strcmp (op.in (), "normal") == 0)
     {
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      CORBA::Long param;
-      CORBA::ULong i = 0;  // index -- explicitly used to avoid
+      CORBA::Long param {};
+      CORBA::ULong i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i].argument >>= param;
     }
-  else if (ACE_OS::strcmp (op.in (), "calculate") == 0)
+  else if (std::strcmp (op.in (), "calculate") == 0)
     {
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
       CORBA::Long param1, param2, result;
-      CORBA::ULong i = 0;  // index -- explicitly used to avoid
+      CORBA::ULong i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i++].argument >>= param1;
       paramlist[i].argument >>= param2;
@@ -134,7 +129,7 @@ void
 Echo_Client_Request_Interceptor::receive_exception (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  client_interceptor_check_++;
+  ++client_interceptor_check_;
 
   CORBA::String_var op = ri->operation ();
 

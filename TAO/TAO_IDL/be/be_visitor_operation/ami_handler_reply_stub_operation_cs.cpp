@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    ami_handler_reply_stub_operation_cs.cpp
- *
- *  Visitor generating code for Operation in the stubs file.
- *
+ *  @file ami_handler_reply_stub_operation_cs.cpp
+ *  @brief Visitor generating code for Operation in the stubs file.
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "operation.h"
+
+#include <string>
 
 be_visitor_operation_ami_handler_reply_stub_operation_cs::
 be_visitor_operation_ami_handler_reply_stub_operation_cs (
@@ -19,18 +16,15 @@ be_visitor_operation_ami_handler_reply_stub_operation_cs (
 }
 
 be_visitor_operation_ami_handler_reply_stub_operation_cs::
-~be_visitor_operation_ami_handler_reply_stub_operation_cs ()
-{
-}
+~be_visitor_operation_ami_handler_reply_stub_operation_cs () = default;
 
 // Processing to be done after every element in the scope is processed
 int
 be_visitor_operation_ami_handler_reply_stub_operation_cs::post_process (
-    be_decl *bd
-  )
+    be_decl *bd)
 {
   // All we do here is to insert a comma and a newline.
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   if (!this->last_node (bd))
     {
@@ -44,10 +38,10 @@ int
 be_visitor_operation_ami_handler_reply_stub_operation_cs::visit_operation (
   be_operation *node)
 {
-  be_type *bt = nullptr;
+  be_type *bt {};
   be_visitor_context ctx;
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
   this->ctx_->node (node);
 
   // Initialize the return type variable.
@@ -92,7 +86,7 @@ be_visitor_operation_ami_handler_reply_stub_operation_cs::visit_operation (
   // Generate the operation name.
   *os << "::";
 
-  *os << this->ctx_->port_prefix ().c_str ()
+  *os << this->ctx_->port_prefix ()
       << node->local_name () << "_reply_stub (" << be_idt_nl
       << "TAO_InputCDR &_tao_in," << be_nl
       << "::Messaging::ReplyHandler_ptr _tao_reply_handler," << be_nl
@@ -144,8 +138,8 @@ be_visitor_operation_ami_handler_reply_stub_operation_cs::visit_operation (
       << "{" << be_idt_nl
       << "const ACE_Message_Block* cdr = _tao_in.start ();" << be_nl ;
 
-  const char *exception_data_arg = "0";
-  int excep_count = 0;
+  std::string exception_data_arg = "0";
+  size_t excep_count {};
 
   // Don't do anything if the exception list is empty.
   if (node->exceptions ())
@@ -155,7 +149,7 @@ be_visitor_operation_ami_handler_reply_stub_operation_cs::visit_operation (
       *os << be_nl << "static TAO::Exception_Data " << "exceptions_data [] =" << be_nl;
       *os << "{" << be_idt_nl;
 
-      be_exception *ex = nullptr;
+      be_exception *ex {};
 
       // Initialize an iterator to iterate thru the exception list.
       // Continue until each element is visited.
@@ -189,7 +183,6 @@ be_visitor_operation_ami_handler_reply_stub_operation_cs::visit_operation (
             {
               *os << "," << be_nl;
             }
-
         }
 
       *os << be_uidt_nl << "};" << be_nl_2;
@@ -202,7 +195,7 @@ be_visitor_operation_ami_handler_reply_stub_operation_cs::visit_operation (
       << "static_cast <CORBA::ULong> (cdr->length ())," << be_nl
       << "static_cast <CORBA::ULong> (cdr->length ())," << be_nl
       << "reinterpret_cast <unsigned char*> (cdr->rd_ptr ())," << be_nl
-      << "0);" << be_uidt
+      << "false);" << be_uidt
       << be_uidt_nl;
 
  *os  << "::Messaging::ExceptionHolder* exception_holder_ptr {};" << be_nl
@@ -242,11 +235,10 @@ be_visitor_operation_ami_handler_reply_stub_operation_cs::visit_operation (
 // This method is used to generate the ParamData table entry.
 int
 be_visitor_operation_ami_handler_reply_stub_operation_cs::visit_argument (
-    be_argument *node
-  )
+    be_argument *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
-  be_type *bt = nullptr;
+  TAO_OutStream * const os = this->ctx_->stream ();
+  be_type *bt {};
 
   // Retrieve the type for this argument.
   bt = dynamic_cast<be_type*> (node->field_type ());
@@ -284,8 +276,7 @@ be_visitor_operation_ami_handler_reply_stub_operation_cs::visit_argument (
 int
 be_visitor_operation_ami_handler_reply_stub_operation_cs::gen_pre_stub_info (
     be_operation *node,
-    be_type *
-  )
+    be_type *)
 {
   // Check if this operation raises any exceptions. In that case, we must
   // generate a list of exception typecodes. This is not valid for
@@ -313,10 +304,9 @@ be_visitor_operation_ami_handler_reply_stub_operation_cs::gen_pre_stub_info (
 int
 be_visitor_operation_ami_handler_reply_stub_operation_cs::gen_marshal_and_invoke (
     be_operation *node,
-    be_type *
-  )
+    be_type *)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
   be_visitor_context ctx;
 
   os->indent ();
@@ -347,7 +337,6 @@ be_visitor_operation_ami_handler_reply_stub_operation_cs::gen_marshal_and_invoke
 
       *os << "throw ::CORBA::MARSHAL ();" << be_uidt_nl << be_nl;
     }
-
 
   // Invoke the callback method
   *os << "// Invoke the call back method." << be_nl

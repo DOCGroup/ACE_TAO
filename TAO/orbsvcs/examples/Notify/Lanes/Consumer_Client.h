@@ -1,7 +1,5 @@
-/* -*- C++ -*- */
 /**
  *  @file Consumer_Client.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -27,11 +25,12 @@ class TAO_Notify_Lanes_Consumer;
 class TAO_Notify_Lanes_Consumer_Client  : public ACE_Task_Base
 {
 public:
-  /// Constructor
   TAO_Notify_Lanes_Consumer_Client (TAO_Notify_ORB_Objects& orb_objects);
-
-  /// Destructor
-  ~TAO_Notify_Lanes_Consumer_Client ();
+  ~TAO_Notify_Lanes_Consumer_Client () override = default;
+  TAO_Notify_Lanes_Consumer_Client (TAO_Notify_Lanes_Consumer_Client const&) = delete;
+  TAO_Notify_Lanes_Consumer_Client& operator= (TAO_Notify_Lanes_Consumer_Client const&) = delete;
+  TAO_Notify_Lanes_Consumer_Client (TAO_Notify_Lanes_Consumer_Client&&) = delete;
+  TAO_Notify_Lanes_Consumer_Client& operator= (TAO_Notify_Lanes_Consumer_Client&&) = delete;
 
   /// Init
   void initialize ();
@@ -43,7 +42,7 @@ public:
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
   /// The thread entry point.
-  virtual int svc ();
+  int svc () override;
 
 protected:
   /// Create an RT POA with a single lane at the specified RT Priority.
@@ -59,10 +58,10 @@ protected:
   int consumer_done_count_;
 
   /// The Priority that we want the consumer lane to be at.
-  RTCORBA::Priority lane_priority_;
+  RTCORBA::Priority lane_priority_ {};
 
   /// The Consumer.
-  TAO_Notify_Lanes_Consumer* consumer_;
+  TAO_Notify_Lanes_Consumer* consumer_ {};
 
   /// The Type the Consumer should subscribe to.
   ACE_CString event_type_;

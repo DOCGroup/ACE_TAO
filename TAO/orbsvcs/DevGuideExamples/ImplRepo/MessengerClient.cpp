@@ -2,7 +2,7 @@
 #include <iostream>
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://Messenger.ior");
+ACE_TCHAR const * ior = ACE_TEXT("file://Messenger.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -23,7 +23,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "usage:  %s "
                            "-k <ior> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -35,34 +35,39 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     // Initialize orb
-    CORBA::ORB_var orb = CORBA::ORB_init( argc, argv );
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
-      return 1;
+      {
+        return 1;
+      }
 
     // Destringify ior
-    CORBA::Object_var obj = orb->string_to_object( ior );
-    if (CORBA::is_nil(obj.in())) {
-      std::cerr << "Nil Messenger reference" << std::endl;
-      return 1;
-    }
+    CORBA::Object_var const obj = orb->string_to_object (ior);
+    if (CORBA::is_nil (obj.in ()))
+      {
+        std::cerr << "Nil Messenger reference" << std::endl;
+        return 1;
+      }
 
     // Narrow
-    Messenger_var messenger = Messenger::_narrow( obj.in() );
-    if (CORBA::is_nil(messenger.in())) {
-      std::cerr << "Argument is not a Messenger reference" << std::endl;
-      return 1;
-    }
+    Messenger_var const messenger = Messenger::_narrow (obj.in ());
+    if (CORBA::is_nil (messenger.in ()))
+      {
+        std::cerr << "Argument is not a Messenger reference" << std::endl;
+        return 1;
+      }
 
-    CORBA::String_var message = CORBA::string_dup( "Hello!" );
-    messenger->send_message( "TAO User", "TAO Test", message.inout() );
+    CORBA::String_var message = CORBA::string_dup ("Hello!");
+    messenger->send_message ("TAO User", "TAO Test", message.inout ());
 
     std::cout << "message was sent" << std::endl;
   }
-  catch(const CORBA::Exception& ex) {
-    std::cerr << "Client main() Caught CORBA::Exception: " << ex << std::endl;
-    return 1;
-  }
+  catch (CORBA::Exception const &ex)
+    {
+      std::cerr << "Client main() Caught CORBA::Exception: " << ex << std::endl;
+      return 1;
+    }
 
   return 0;
 }

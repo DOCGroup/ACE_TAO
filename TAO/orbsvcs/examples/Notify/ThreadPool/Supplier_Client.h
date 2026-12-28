@@ -1,7 +1,5 @@
-/* -*- C++ -*- */
 /**
  *  @file Supplier_Client.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -23,11 +21,12 @@ class TAO_Notify_ThreadPool_Supplier;
 class TAO_Notify_ThreadPool_Supplier_Client : public ACE_Task_Base
 {
 public:
-  /// Constructor
   TAO_Notify_ThreadPool_Supplier_Client (TAO_Notify_ORB_Objects& orb_objects);
-
-  /// Destructor
-  ~TAO_Notify_ThreadPool_Supplier_Client ();
+  ~TAO_Notify_ThreadPool_Supplier_Client () override = default;
+  TAO_Notify_ThreadPool_Supplier_Client (TAO_Notify_ThreadPool_Supplier_Client const&) = delete;
+  TAO_Notify_ThreadPool_Supplier_Client (TAO_Notify_ThreadPool_Supplier_Client&&) = delete;
+  TAO_Notify_ThreadPool_Supplier_Client& operator= (TAO_Notify_ThreadPool_Supplier_Client const&) = delete;
+  TAO_Notify_ThreadPool_Supplier_Client& operator= (TAO_Notify_ThreadPool_Supplier_Client&&) = delete;
 
   /// Init
   void _init ();
@@ -39,7 +38,7 @@ public:
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
   /// The thread entry point.
-  virtual int svc ();
+  int svc () override;
 
 protected:
   /// Create an EC
@@ -52,7 +51,7 @@ protected:
   TAO_Notify_ORB_Objects orb_objects_;
 
   /// Supplier that sends events.
-  TAO_Notify_ThreadPool_Supplier* supplier_;
+  TAO_Notify_ThreadPool_Supplier* supplier_ {};
 
   /// The Number of consumers that we expect to send an event to.
   int consumer_count_;

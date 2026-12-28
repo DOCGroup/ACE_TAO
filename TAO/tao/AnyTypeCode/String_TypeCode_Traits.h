@@ -1,23 +1,16 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    String_TypeCode_Traits.h
- *
- *  Header file for bound
+ *  @file String_TypeCode_Traits.h
+ *  @brief Header file for bound
  *    @c tk_string,
  *    @c tk_wstring,
  *  @c CORBA::TypeCode factories.
- *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_STRING_TYPECODE_TRAITS_H
 #define TAO_STRING_TYPECODE_TRAITS_H
 
 #include /**/ "ace/pre.h"
-
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -26,7 +19,6 @@
 #include "tao/AnyTypeCode/String_TypeCode.h"
 #include "tao/AnyTypeCode/True_RefCount_Policy.h"
 #include "tao/AnyTypeCode/Any.h"
-
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -42,7 +34,7 @@ namespace TAO
       static CORBA::TypeCode_ptr create_typecode (CORBA::TCKind kind,
                                                   CORBA::ULong bound)
       {
-        typedef TAO::TypeCode::String<TAO::True_RefCount_Policy> typecode_type;
+        using typecode_type = TAO::TypeCode::String<TAO::True_RefCount_Policy>;
 
         CORBA::TypeCode_ptr tc = CORBA::TypeCode_ptr ();
         ACE_NEW_RETURN (tc,
@@ -59,7 +51,7 @@ namespace TAO
       static CORBA::TypeCode_ptr create_typecode (CORBA::TCKind kind,
                                                   CORBA::ULong bound)
       {
-        typedef TAO::TypeCode::String<TAO::True_RefCount_Policy> typecode_type;
+        using typecode_type = TAO::TypeCode::String<TAO::True_RefCount_Policy>;
 
         CORBA::TypeCode_ptr tc = CORBA::TypeCode_ptr ();
         ACE_NEW_RETURN (tc,

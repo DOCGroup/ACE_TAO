@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Identity_Server.cpp
- *
+ *  @file Identity_Server.cpp
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "Identity_Server.h"
 #include "Identity_i.h"
@@ -24,13 +20,13 @@ int
 Identity_Server::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("di:a:o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'd':  // debug flag.
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'i': // ior of the <Object_Group_Factory> object.
         this->group_factory_ior_ = get_opts.opt_arg ();
@@ -63,19 +59,23 @@ int
 Identity_Server::init (int argc,
                        ACE_TCHAR* argv[])
 {
-  int result;
+  int result {};
 
   try
     {
       result = this->orb_manager_.init (argc,
                                         argv);
       if (result == -1)
+      {
         return result;
+      }
 
       // Check the non-ORB arguments.
       result = this->parse_args (argc, argv);
       if (result < 0)
+      {
         return result;
+      }
 
       // Contact the <Object_Group_Factory> to create 2
       // <Object_Group>s, one random and one rr.
@@ -86,10 +86,12 @@ Identity_Server::init (int argc,
         Load_Balancer::Object_Group_Factory::_narrow (obj.in ());
 
       if (CORBA::is_nil (factory.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Identity_Server::init: "
-                           "problems using the factory ior\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Identity_Server::init: "
+                             "problems using the factory ior\n"),
+                            -1);
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   "Identity_Server: Requesting new Random Object "
@@ -123,7 +125,7 @@ Identity_Server::init (int argc,
       create_objects (rr_objects_,
                       rr_group.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Identity_Server::init");
       return -1;
@@ -138,7 +140,7 @@ Identity_Server::create_objects (size_t number_of_objects,
 {
   // Create the specified number of servants, and register each one
   // with the provided <Object_Group>.
-  for (size_t i = 0; i < number_of_objects; ++i)
+  for (size_t i {}; i < number_of_objects; ++i)
     {
       // Create an id for this servant.
       ACE_TCHAR id[BUFSIZ];
@@ -147,7 +149,7 @@ Identity_Server::create_objects (size_t number_of_objects,
                        i);
 
       // Create and activate a servant.
-      Identity_i * identity_servant = 0;
+      Identity_i * identity_servant {};
       ACE_NEW_THROW_EX (identity_servant,
                         Identity_i (ACE_TEXT_ALWAYS_CHAR(id)),
                         CORBA::NO_MEMORY ());
@@ -176,31 +178,31 @@ Identity_Server::run ()
   return result;
 }
 
-Identity_Server::~Identity_Server ()
-{
-}
-
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   Identity_Server server;
 
   if (server.init (argc, argv) == -1)
+  {
     return 1;
+  }
 
   try
     {
       result = server.run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Identity_Server");
       return 1;
     }
 
   if (result == -1)
+  {
     return 1;
+  }
   else
     return 0;
 }

@@ -21,6 +21,7 @@
 #endif /* ! __ACE_INLINE__ */
 
 #include <cstring>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -38,7 +39,9 @@ CORBA::Request::_decr_refcount ()
   CORBA::ULong const new_count = --this->refcount_;
 
   if (new_count == 0)
+  {
     delete this;
+  }
 
   return new_count;
 }
@@ -46,7 +49,7 @@ CORBA::Request::_decr_refcount ()
 // DII Request class implementation
 CORBA::Request::Request (CORBA::Object_ptr obj,
                          CORBA::ORB_ptr orb,
-                         const CORBA::Char *op,
+                         CORBA::Char const* op,
                          CORBA::NVList_ptr args,
                          CORBA::NamedValue_ptr result,
                          CORBA::Flags flags,
@@ -58,17 +61,11 @@ CORBA::Request::Request (CORBA::Object_ptr obj,
     result_ (CORBA::NamedValue::_duplicate (result)),
     flags_ (flags),
     // env_ (env),
-    exceptions_ (CORBA::ExceptionList::_duplicate (exceptions)),
-    contexts_ (0),
-    ctx_ (CORBA::Context::_nil ()),
-    refcount_ (1),
-    lazy_evaluation_ (false),
-    response_received_ (false),
-    byte_order_ (TAO_ENCAP_BYTE_ORDER)
+    exceptions_ (CORBA::ExceptionList::_duplicate (exceptions))
 {
-  if (this->exceptions_.in () == 0)
+  if (this->exceptions_.in () == nullptr)
     {
-      CORBA::ExceptionList *tmp = 0;
+      CORBA::ExceptionList *tmp {};
       ACE_NEW (tmp,
                CORBA::ExceptionList);
 
@@ -78,20 +75,14 @@ CORBA::Request::Request (CORBA::Object_ptr obj,
 
 CORBA::Request::Request (CORBA::Object_ptr obj,
                          CORBA::ORB_ptr orb,
-                         const CORBA::Char *op)
+                         CORBA::Char const* op)
   : target_ (CORBA::Object::_duplicate (obj)),
     orb_ (CORBA::ORB::_duplicate (orb)),
     opname_ (CORBA::string_dup (op)),
-    flags_ (0),
-    // env_ (env),
-    contexts_ (0),
-    ctx_ (CORBA::Context::_nil ()),
-    refcount_ (1),
-    lazy_evaluation_ (false),
-    response_received_ (false),
-    byte_order_ (TAO_ENCAP_BYTE_ORDER)
+    flags_ (0)
+    // env_ (env)
 {
-  CORBA::ExceptionList *tmp = 0;
+  CORBA::ExceptionList *tmp {};
   ACE_NEW (tmp,
            CORBA::ExceptionList);
 
@@ -110,7 +101,7 @@ CORBA::Request::~Request ()
 
   ::CORBA::release (this->target_);
   ::CORBA::string_free ((char*) this->opname_);
-  this->opname_ = 0;
+  this->opname_ = nullptr;
   ::CORBA::release (this->args_);
   ::CORBA::release (this->result_);
 }
@@ -131,8 +122,8 @@ CORBA::Request::invoke ()
                                      this->lazy_evaluation_);
 
   TAO::Argument *_tao_arg_list [] = {
-    &_tao_retval,
-    &_tao_in_list
+    std::addressof (_tao_retval),
+    std::addressof (_tao_in_list)
   };
 
   TAO::DII_Invocation_Adapter _tao_call (
@@ -147,7 +138,7 @@ CORBA::Request::invoke ()
   // forward requested byte order
   _tao_call._tao_byte_order (this->_tao_byte_order ());
 
-  _tao_call.invoke (0, 0);
+  _tao_call.invoke (nullptr, 0);
 
   // If we returned without an exception being thrown the response
   // (if any) is assumed to be received.
@@ -169,8 +160,8 @@ CORBA::Request::send_oneway ()
                                      this->lazy_evaluation_);
 
   TAO::Argument *_tao_arg_list [] = {
-    &_tao_retval,
-    &_tao_in_list
+    std::addressof (_tao_retval),
+    std::addressof (_tao_in_list)
   };
 
   TAO::DII_Oneway_Invocation_Adapter _tao_call (
@@ -184,7 +175,7 @@ CORBA::Request::send_oneway ()
   // forward requested byte order
   _tao_call._tao_byte_order (this->_tao_byte_order ());
 
-  _tao_call.invoke (0, 0);
+  _tao_call.invoke (nullptr, 0);
 }
 
 void
@@ -205,8 +196,8 @@ CORBA::Request::send_deferred ()
                                      this->lazy_evaluation_);
 
   TAO::Argument *_tao_arg_list [] = {
-    &_tao_retval,
-    &_tao_in_list
+    std::addressof (_tao_retval),
+    std::addressof (_tao_in_list)
   };
 
   size_t number_args = 0;
@@ -229,7 +220,7 @@ CORBA::Request::send_deferred ()
   // forward requested byte order
   _tao_call._tao_byte_order (this->_tao_byte_order ());
 
-  _tao_call.invoke (0, 0);
+  _tao_call.invoke (nullptr, 0);
 }
 
 #if defined (TAO_HAS_AMI)
@@ -242,8 +233,8 @@ CORBA::Request::sendc (CORBA::Object_ptr handler)
                                      this->lazy_evaluation_);
 
   TAO::Argument *_tao_arg_list [] = {
-    &_tao_retval,
-    &_tao_in_list
+    std::addressof (_tao_retval),
+    std::addressof (_tao_in_list)
   };
 
   TAO::Asynch_Invocation_Adapter _tao_call (
@@ -267,8 +258,7 @@ CORBA::Request::_tao_reply_stub (TAO_InputCDR &_tao_in,
                                  CORBA::ULong reply_status)
 {
   // Retrieve Reply Handler object.
-  TAO_DII_Reply_Handler* reply_handler =
-    dynamic_cast<TAO_DII_Reply_Handler*> (rh);
+  TAO_DII_Reply_Handler* const reply_handler = dynamic_cast<TAO_DII_Reply_Handler*> (rh);
 
   // Exception handling
   switch (reply_status)
@@ -328,7 +318,7 @@ CORBA::Request::poll_response ()
       // and the response never gets received, so let the ORB do an
       // atom of work, if necessary, each time we poll.
       ACE_Time_Value tv (0, 0);
-      (void) this->orb_->perform_work (&tv);
+      (void) this->orb_->perform_work (std::addressof (tv));
 
       {
         ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
@@ -337,7 +327,7 @@ CORBA::Request::poll_response ()
                           false);
         response_received = this->response_received_;
       }
-    }
+  }
 
   return response_received;
 }
@@ -355,7 +345,7 @@ CORBA::Request::handle_response (TAO_InputCDR &incoming,
   switch (reply_status)
   {
     case GIOP::NO_EXCEPTION:
-      if (this->result_ != 0)
+      if (this->result_ != nullptr)
         {
           // We can be sure that the impl is a TAO::Unknown_IDL_Type.
           this->result_->value ()->impl ()->_tao_decode (incoming);

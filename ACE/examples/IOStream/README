@@ -1,8 +1,6 @@
-
-
 This example illustrates the use of the ACE_IOStream and
 ACE_Streambuf_T templates to create an object based on ACE_*_Stream
-classes.  These classes provide C++ iostream functionality across a
+classes. These classes provide C++ iostream functionality across a
 socket.
 
 To run the tests simply build the executables in the client and server

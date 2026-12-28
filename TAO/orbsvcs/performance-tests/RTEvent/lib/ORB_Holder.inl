@@ -1,6 +1,5 @@
 /**
  * @file ORB_Holder.inl
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

@@ -1,14 +1,12 @@
-// -*- C++ -*-
-//
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
-TAO_Operation_Details::TAO_Operation_Details (const char *name,
+TAO_Operation_Details::TAO_Operation_Details (char const *name,
                                               const CORBA::ULong len,
                                               TAO::Argument **args,
                                               const CORBA::ULong num,
                                               const CORBA::Boolean has_in_args,
-                                              const TAO::Exception_Data *data,
+                                              TAO::Exception_Data const *data,
                                               const CORBA::ULong count)
   : opname_ (name)
     , opname_len_ (len)
@@ -30,7 +28,7 @@ TAO_Operation_Details::TAO_Operation_Details (const char *name,
 {
 }
 
-ACE_INLINE const char*
+ACE_INLINE char const *
 TAO_Operation_Details::opname () const
 {
   return this->opname_;
@@ -58,9 +56,9 @@ TAO_Operation_Details::in_argument_flag () const
 ACE_INLINE CORBA::Boolean
 TAO_Operation_Details::in_argument_flag () const
 {
-  for (CORBA::ULong i = 1; i < this->num_args_ && !this->has_in_args_; i++)
+  for (CORBA::ULong i = 1; i < this->num_args_ && !this->has_in_args_; ++i)
     {
-      if (dynamic_cast<TAO::InArgument *>(args_[i]) != 0 ||
+      if (dynamic_cast<TAO::InArgument *>(args_[i]) != nullptr ||
           dynamic_cast<TAO::InoutArgument *>(args_[i]))
         {
           return true;
@@ -76,7 +74,7 @@ TAO_Operation_Details::request_service_context ()
   return this->request_service_info_;
 }
 
-ACE_INLINE const TAO_Service_Context &
+ACE_INLINE TAO_Service_Context const &
 TAO_Operation_Details::request_service_context () const
 {
   return this->request_service_info_;
@@ -88,7 +86,7 @@ TAO_Operation_Details::request_service_info ()
   return this->request_service_context ().service_info ();
 }
 
-ACE_INLINE const IOP::ServiceContextList &
+ACE_INLINE IOP::ServiceContextList const &
 TAO_Operation_Details::request_service_info () const
 {
   return this->request_service_context ().service_info ();
@@ -100,7 +98,7 @@ TAO_Operation_Details::reply_service_context ()
   return this->reply_service_info_;
 }
 
-ACE_INLINE const TAO_Service_Context &
+ACE_INLINE TAO_Service_Context const &
 TAO_Operation_Details::reply_service_context () const
 {
   return this->reply_service_info_;
@@ -112,7 +110,7 @@ TAO_Operation_Details::reply_service_info ()
   return this->reply_service_context ().service_info ();
 }
 
-ACE_INLINE const IOP::ServiceContextList &
+ACE_INLINE IOP::ServiceContextList const &
 TAO_Operation_Details::reply_service_info () const
 {
   return this->reply_service_context ().service_info ();
@@ -175,11 +173,17 @@ ACE_INLINE void
 TAO_Operation_Details::addressing_mode (CORBA::Short mode)
 {
   if (mode == 0)
-    this->addressing_mode_ = TAO_Target_Specification::Key_Addr;
+    {
+      this->addressing_mode_ = TAO_Target_Specification::Key_Addr;
+    }
   else if (mode == 1)
-    this->addressing_mode_ = TAO_Target_Specification::Profile_Addr;
+    {
+      this->addressing_mode_ = TAO_Target_Specification::Profile_Addr;
+    }
   else if (mode == 2)
-    this->addressing_mode_ = TAO_Target_Specification::Reference_Addr;
+    {
+      this->addressing_mode_ = TAO_Target_Specification::Reference_Addr;
+    }
 }
 
 ACE_INLINE TAO::Argument **
@@ -255,6 +259,5 @@ TAO_Operation_Details::reply_dispatcher (TAO_Reply_Dispatcher *rd)
 {
   this->reply_dispatcher_ = rd;
 }
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL

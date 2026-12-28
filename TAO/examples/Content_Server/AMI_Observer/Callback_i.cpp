@@ -1,4 +1,3 @@
-// -*- C++ -*-
 // Ossama Othman <ossama@uci.edu>
 
 #include "ace/FILE_Connector.h"
@@ -13,7 +12,7 @@ Callback_i::Callback_i (int *request_count)
     file_io_ (),
     ami_handler_ (),
     metadata_ (),
-    last_chunk_ (0),
+    last_chunk_ (false),
     lock_ (),
     request_count_ (request_count)
 {
@@ -22,7 +21,7 @@ Callback_i::Callback_i (int *request_count)
 
   if (connector.connect (this->file_io_,
                          this->file_,
-                         0,
+                         nullptr,
                          ACE_Addr::sap_any,
                          0,
                          O_CREAT | O_TRUNC | O_WRONLY,
@@ -33,7 +32,9 @@ Callback_i::Callback_i (int *request_count)
                   this->file_.get_path_name ()));
     }
   else
+  {
     (*this->request_count_)++;
+  }
 }
 
 Callback_i::~Callback_i ()
@@ -42,8 +43,7 @@ Callback_i::~Callback_i ()
 }
 
 void
-Callback_i::next_chunk (const Web_Server::Chunk_Type & chunk_data,
-                        CORBA::Boolean last_chunk)
+Callback_i::next_chunk (Web_Server::Chunk_Type const& chunk_data, CORBA::Boolean last_chunk)
 {
   if (!last_chunk)
     {
@@ -71,7 +71,7 @@ Callback_i::next_chunk (const Web_Server::Chunk_Type & chunk_data,
                            guard,
                            this->lock_));
 
-        this->last_chunk_ = 1;  // Received entire content.
+        this->last_chunk_ = true;  // Received entire content.
       }
 
       ACE_DEBUG ((LM_INFO,
@@ -96,7 +96,7 @@ Callback_i::next_chunk (const Web_Server::Chunk_Type & chunk_data,
 }
 
 void
-Callback_i::metadata (const Web_Server::Metadata_Type &metadata)
+Callback_i::metadata (Web_Server::Metadata_Type const& metadata)
 {
   try
     {
@@ -124,7 +124,7 @@ Callback_i::metadata (const Web_Server::Metadata_Type &metadata)
           (void) this->spawn_viewer ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         ACE_TEXT ("Caught unexpected exception ")
@@ -132,24 +132,24 @@ Callback_i::metadata (const Web_Server::Metadata_Type &metadata)
     }
 }
 
-int
+bool
 Callback_i::metadata_received ()
 {
   ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                             guard,
                             this->lock_,
-                            0));
+                            false));
 
   return (this->metadata_.content_type.in () != 0);
 }
 
-int
+bool
 Callback_i::content_received ()
 {
   ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                             guard,
                             this->lock_,
-                            0));
+                            false));
 
   return this->last_chunk_;
 }
@@ -158,7 +158,7 @@ int
 Callback_i::get_viewer (char *viewer,
                         size_t length)
 {
-  const char *content_type =
+  char const *content_type =
     this->metadata_.content_type.in ();
 
   if (ACE_OS::strcasecmp (content_type, "text/html") == 0)
@@ -212,10 +212,12 @@ Callback_i::get_viewer (char *viewer,
         ACE_OS::strcpy (viewer, xv);
     }
   else
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Unsupported MIME type: <%s>\n"),
-                       content_type),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Unsupported MIME type: <%s>\n"),
+                         content_type),
+                        -1);
+    }
 
   return 0;
 }
@@ -227,10 +229,12 @@ Callback_i::spawn_viewer ()
 
   if (this->get_viewer (viewer,
                         sizeof (viewer)) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Problem determining which external ")
-                       ACE_TEXT ("viewer to use.\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Problem determining which external ")
+                         ACE_TEXT ("viewer to use.\n")),
+                        -1);
+    }
 
   // Set up the command line that will be used when spawning the
   // external viewer.
@@ -239,7 +243,7 @@ Callback_i::spawn_viewer ()
                      viewer,
                      this->file_.get_path_name ());
 
-  pid_t result = ACE_Process_Manager::instance ()->spawn (opts);
+  pid_t const result = ACE_Process_Manager::instance ()->spawn (opts);
 
   switch (result)
     {

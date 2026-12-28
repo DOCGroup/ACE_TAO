@@ -11,7 +11,6 @@
 #include "wxBindDialog.h"
 #include "wxViewIORDialog.h"
 
-
 BEGIN_EVENT_TABLE( WxNamingTree, wxTreeCtrl)
   EVT_MENU(
       contextPopupBindContext,
@@ -48,7 +47,6 @@ BEGIN_EVENT_TABLE( WxNamingTree, wxTreeCtrl)
   EVT_LEFT_DCLICK( WxNamingTree::onLeftDClick)
 END_EVENT_TABLE()
 
-
 WxNamingTree::WxNamingTree(
     wxWindow* parent,
     const wxWindowID id):
@@ -72,7 +70,6 @@ WxNamingTree::WxNamingTree(
   objectPopup->Append( objectPopupUnbind, "Unbind");
   objectPopup->Append( objectPopupViewReference, "View reference");
 }
-
 
 WxNamingTree::~WxNamingTree()
 {
@@ -99,7 +96,6 @@ void WxNamingTree::clearChildren( wxTreeItemId& item)
   }
 }
 
-
 void WxNamingTree::copySelectedToClipboard()
 {
   WxNamingObject* object = getTreeObject();
@@ -109,12 +105,10 @@ void WxNamingTree::copySelectedToClipboard()
       wxTheClipboard->SetData( new wxTextDataObject( ior));
       wxTheClipboard->Close();
     }
-
   } catch( CORBA::Exception& ex) {
     wxMessageBox( ex._rep_id(), "CORBA::Exception");
   }
 }
-
 
 WxNamingObject* WxNamingTree::getTreeObject() const
 {
@@ -132,14 +126,13 @@ WxNamingObject* WxNamingTree::getTreeObject( wxTreeItemId& item) const
   return object;
 }
 
-
 void WxNamingTree::listBindingList(
       wxTreeItemId& item,
       CosNaming::NamingContext_ptr context,
       CosNaming::BindingList_var& bl)
 {
   try {
-    for( unsigned int i=0; i < bl->length(); i++) {
+    for( unsigned int i=0; i < bl->length(); ++i) {
       // Add each entry into the tree control
       CORBA::Object_var object = context->resolve( bl[i].binding_name);
       bool isContext =(bl[i].binding_type == CosNaming::ncontext);
@@ -165,14 +158,11 @@ void WxNamingTree::listBindingList(
         case CosNaming::nobject:
           break;
       }
-
     }
-
   } catch( CORBA::Exception& ex) {
     wxMessageBox( ex._rep_id(), "CORBA::Exception");
   }
 }
-
 
 void WxNamingTree::listContext( wxTreeItemId& item)
 {
@@ -203,17 +193,13 @@ void WxNamingTree::listContext( wxTreeItemId& item)
           bi->next_n( listQuantum, bl);
           listBindingList( item, context.in(), bl);
         }
-
       }
       bi->destroy();
     }
-
   } catch( CORBA::Exception& ex) {
     wxMessageBox( ex._rep_id(), "CORBA::Exception");
   }
-
 }
-
 
 void WxNamingTree::onContextPopupBindContext( wxCommandEvent& event)
 {
@@ -251,7 +237,6 @@ void WxNamingTree::onContextPopupBindContext( wxCommandEvent& event)
   }
 }
 
-
 void WxNamingTree::onContextPopupBindObject( wxCommandEvent& event)
 {
   WxAutoDialog<WxBindDialog> dialog( new WxBindDialog(
@@ -277,7 +262,6 @@ void WxNamingTree::onContextPopupBindObject( wxCommandEvent& event)
   }
 }
 
-
 void WxNamingTree::onContextPopupBindNewContext( wxCommandEvent& event)
 {
   wxTreeItemId item = GetSelection();
@@ -300,7 +284,6 @@ void WxNamingTree::onContextPopupBindNewContext( wxCommandEvent& event)
         "CORBA::Exception");
   }
 }
-
 
 void WxNamingTree::onContextPopupDestroy( wxCommandEvent&)
 {
@@ -332,14 +315,12 @@ void WxNamingTree::onContextPopupDestroy( wxCommandEvent&)
   }
 }
 
-
 void WxNamingTree::onContextPopupRefresh( wxCommandEvent&)
 {
   wxTreeItemId item = GetSelection();
   clearChildren( item);
   listContext( item);
 }
-
 
 void WxNamingTree::onContextPopupUnbind( wxCommandEvent&)
 {
@@ -366,7 +347,6 @@ void WxNamingTree::onContextPopupUnbind( wxCommandEvent&)
   }
 }
 
-
 void WxNamingTree::onItemExpanding( wxTreeEvent& event)
 {
   wxTreeItemId item = event.GetItem();
@@ -376,7 +356,6 @@ void WxNamingTree::onItemExpanding( wxTreeEvent& event)
   }
   listContext( item);
 }
-
 
 void WxNamingTree::onLeftDClick( wxMouseEvent& event)
 {
@@ -391,7 +370,6 @@ void WxNamingTree::onLeftDClick( wxMouseEvent& event)
 
   dialog->ShowModal();
 }
-
 
 void WxNamingTree::onObjectPopupUnbind( wxCommandEvent& )
 {
@@ -420,7 +398,6 @@ void WxNamingTree::onObjectPopupUnbind( wxCommandEvent& )
   }
 }
 
-
 void WxNamingTree::onPopupViewReference( wxCommandEvent&)
 {
   WxAutoDialog<WxViewIORDialog> dialog( new WxViewIORDialog(
@@ -430,7 +407,6 @@ void WxNamingTree::onPopupViewReference( wxCommandEvent&)
 
   dialog->ShowModal();
 }
-
 
 void WxNamingTree::onRMouseUClick( wxMouseEvent& event)
 {

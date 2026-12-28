@@ -1,16 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    be_interface.cpp
+ *  @file be_interface.cpp
  *
- *  Extension of class AST_Interface that provides additional means for C++
+ *  @brief Extension of class AST_Interface that provides additional means for C++
  *  mapping of an interface.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  *  @author Michael Kircher
  */
-//=============================================================================
 
 #include "be_interface.h"
 #include "be_component.h"
@@ -45,22 +42,15 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_fcntl.h"
 
-const char *be_interface::suffix_table_[] =
-{
-  "_Proxy_Impl",
-};
-
-const char *be_interface::tag_table_[] =
-{
-  "_Direct",
-  "_TAO_"
-};
+#include <deque>
+#include <memory>
+#include <utility>
 
 be_interface::be_interface (UTL_ScopedName *n,
-                            AST_Type **ih,
+                            AST_Type_List const& ih,
                             long nih,
-                            AST_Interface **ih_flat,
-                            long nih_flat,
+                            AST_Interface_List const& ih_flat,
+                            size_t nih_flat,
                             bool local,
                             bool abstract)
   : COMMON_Base (local,
@@ -81,29 +71,9 @@ be_interface::be_interface (UTL_ScopedName *n,
     be_decl (AST_Decl::NT_interface,
              n),
     be_type (AST_Decl::NT_interface,
-             n),
-    direct_proxy_impl_name_ (nullptr),
-    full_direct_proxy_impl_name_ (nullptr),
-    client_scope_ (nullptr),
-    flat_client_scope_ (nullptr),
-    server_scope_ (nullptr),
-    flat_server_scope_ (nullptr),
-    var_out_seq_decls_gen_ (false),
-    skel_count_ (0),
-    in_mult_inheritance_ (-1),
-    original_interface_ (nullptr),
-    is_amh_rh_ (false),
-    is_ami_rh_ (false),
-    is_ami4ccm_rh_ (false),
-    full_skel_name_ (nullptr),
-    full_coll_name_ (nullptr),
-    local_coll_name_ (nullptr),
-    relative_skel_name_ (nullptr),
-    cached_type_ (-1),
-    has_rw_attributes_ (false),
-    dds_connector_traits_done_ (false)
+             n)
 {
-  AST_Decl::NodeType nt = this->node_type ();
+  AST_Decl::NodeType const nt = this->node_type ();
 
   if (this->imported ()
       || nt == AST_Decl::NT_valuetype
@@ -141,118 +111,56 @@ be_interface::be_interface (UTL_ScopedName *n,
     }
 }
 
-be_interface::~be_interface ()
-{
-}
+be_interface::~be_interface () = default;
 
-const char *
-be_interface::local_name ()
+std::string const&
+be_interface::local_name () const
 {
   // Return the local name.
 //  return this->strategy_->local_name ();
   return this->AST_Decl::local_name ()->get_string ();
 }
 
-const char *
-be_interface::full_skel_name ()
+std::string const&
+be_interface::full_skel_name () const
 {
-  if (this->full_skel_name_ == nullptr)
+  if (this->full_skel_name_.empty ())
     {
-      this->compute_full_skel_name ("POA_",
-                                    this->full_skel_name_);
+      this->full_skel_name_ = this->compute_full_skel_name ("POA_");
     }
 
   return this->full_skel_name_;
 }
 
-const char *
-be_interface::full_coll_name (int type)
+std::string const&
+be_interface::full_coll_name (int type) const
 {
-  this->compute_coll_names (type,
-                            nullptr,  // prefix
-                            nullptr); // suffix
+  this->compute_coll_names (type);
 
   return this->full_coll_name_;
 }
 
-const char *
-be_interface::local_coll_name (int type)
+std::string const&
+be_interface::local_coll_name (int type) const
 {
-  this->compute_coll_names (type,
-                            nullptr,  // prefix
-                            nullptr); // suffix
+  this->compute_coll_names (type);
 
   return this->local_coll_name_;
 }
 
-const char *
-be_interface::relative_skel_name (const char *skel_name)
+std::string
+be_interface::compute_full_skel_name (std::string const& prefix) const
 {
-  return be_interface::relative_name (this->full_skel_name (),
-                                      skel_name);
-}
-
-void
-be_interface::compute_full_skel_name (const char *prefix,
-                                      char *&skel_name)
-{
-  if (skel_name != nullptr)
-    {
-      return;
-    }
-
-  size_t namelen = ACE_OS::strlen (prefix);
-  long first = true;
-  long second = false;
-  char *item_name = nullptr;
-
-  // In the first loop compute the total length.
-  for (UTL_IdListActiveIterator i (this->name ());
-       !i.is_done ();
-       i.next ())
-    {
-      if (!first)
-        {
-          namelen += 2; // for "::"
-        }
-      else if (second)
-        {
-          first = second = false;
-        }
-
-      // Print the identifier.
-      item_name = i.item ()->get_string ();
-      namelen += ACE_OS::strlen (item_name);
-
-      // Additional 4 for the POA_ characters.
-      if (first)
-        {
-          if (ACE_OS::strcmp (item_name, "") != 0)
-            {
-              // Does not start with a "".
-              first = false;
-            }
-          else
-            {
-              second = true;
-            }
-        }
-    }
-
-  ACE_NEW (skel_name,
-           char [namelen + 1]);
-  skel_name[0] = '\0';
-  first = true;
-  second = false;
-  ACE_OS::strcat (skel_name, prefix);
-
+  std::string skel_name (prefix);
+  bool first = true;
+  bool second {};
   for (UTL_IdListActiveIterator j (this->name ());
        !j.is_done ();
        j.next ())
     {
       if (!first)
         {
-          ACE_OS::strcat (skel_name, "::");
+          skel_name += "::";
         }
       else if (second)
         {
@@ -260,12 +168,13 @@ be_interface::compute_full_skel_name (const char *prefix,
         }
 
       // Print the identifier.
-      item_name = j.item ()->get_string ();
-      ACE_OS::strcat (skel_name, item_name);
+      std::string const& item_name =
+        j.item ()->get_string ();
+      skel_name += item_name;
 
       if (first)
         {
-          if (ACE_OS::strcmp (item_name, "") != 0)
+          if (!item_name.empty ())
             {
               // Does not start with a "".
               first = false;
@@ -276,75 +185,41 @@ be_interface::compute_full_skel_name (const char *prefix,
             }
         }
     }
+
+  return skel_name;
 }
 
 // Compute stringified fully qualified collocated class name.
 void
-be_interface::compute_coll_names (int type,
-                                  const char *prefix,
-                                  const char *suffix)
+be_interface::compute_coll_names (int type) const
 {
-  if (type == this->cached_type_ && this->full_coll_name_ != nullptr)
+  if (type == this->cached_type_ && !this->full_coll_name_.empty ())
     {
       return;
     }
   else
     {
       this->cached_type_ = type;
-      delete [] this->full_coll_name_;
-      delete [] this->local_coll_name_;
-
-      // Reset to zero in case allocations below fail, and cause
-      // premature return to caller.
-      this->full_coll_name_ = nullptr;
-      this->local_coll_name_ = nullptr;
+      this->full_coll_name_.clear ();
+      this->local_coll_name_.clear ();
     }
 
-  static const char *collocated_names[] = {"_tao_thru_poa_collocated_",
-                                           "_tao_direct_collocated_"};
-  static const char *poa = "POA_";
+  static constexpr char const* collocated_names[] = {"_tao_thru_poa_collocated_",
+                                                      "_tao_direct_collocated_"};
+  static constexpr char const* poa = "POA_";
 
-  // Reserve enough room for the "POA_" prefix, the "_tao_collocated_"
-  // prefix and the local name and the (optional) "::"
-  const char *collocated = collocated_names[type];
-
-  size_t name_len = ACE_OS::strlen (collocated)
-                    + ACE_OS::strlen (poa)
-                    + 1;
-
-  if (prefix)
-    {
-      name_len += ACE_OS::strlen (prefix);
-    }
-
-  if (suffix)
-    {
-      name_len += ACE_OS::strlen (suffix);
-    }
-
-  for (UTL_IdListActiveIterator i (this->name ());
-       !i.is_done ();
-       i.next ())
-    {
-      // Reserve 2 characters for "::".
-      name_len += ACE_OS::strlen (i.item ()->get_string ()) + 2;
-    }
-
-  ACE_NEW (this->full_coll_name_,
-           char[name_len + 1]);
-
-  // Null terminate the string.
-  this->full_coll_name_[0] = 0;
+  char const* const collocated = collocated_names[type];
 
   // Only the first component get the "POA_" preffix.
-  int poa_added = 0;
+  bool poa_added {};
 
   // Iterate again.
   // Must advance the iterator explicitly inside the loop.
   for (UTL_IdListActiveIterator j (this->name ());
        !j.is_done ();)
     {
-      const char *item = j.item ()->get_string ();
+      std::string const& item =
+        j.item ()->get_string ();
 
       // Increase right away, so we can test for the final component
       // in the loop.
@@ -352,7 +227,7 @@ be_interface::compute_coll_names (int type,
 
       // We add the POA_ prefix only if the first component is not
       // the global scope...
-      if (ACE_OS::strcmp (item, "") != 0)
+      if (!item.empty ())
         {
           if (!j.is_done ())
             {
@@ -361,71 +236,28 @@ be_interface::compute_coll_names (int type,
               // class is inside some scope.
               if (!poa_added)
                 {
-                  ACE_OS::strcat (this->full_coll_name_, poa);
-                  poa_added = 1;
+                  this->full_coll_name_ += poa;
+                  poa_added = true;
                 }
-              ACE_OS::strcat (this->full_coll_name_, item);
-              ACE_OS::strcat (this->full_coll_name_, "::");
+              this->full_coll_name_ += item;
+              this->full_coll_name_ += "::";
             }
           else
             {
-              ACE_OS::strcat (this->full_coll_name_, collocated);
-
-              if (prefix)
-                {
-                  ACE_OS::strcat (this->full_coll_name_, prefix);
-                }
-
-              ACE_OS::strcat (this->full_coll_name_, item);
-
-              if (suffix)
-                {
-                  ACE_OS::strcat (this->full_coll_name_, suffix);
-                }
+              this->full_coll_name_ += collocated;
+              this->full_coll_name_ += item;
             }
         }
     }
 
   // Compute the local name for the collocated class.
-  char *local_name =
-    this->AST_Interface::local_name ()->get_string ();
-  size_t local_len = ACE_OS::strlen (collocated)
-                     + ACE_OS::strlen (local_name)
-                     + 1;
-  if (prefix)
-    {
-      local_len += ACE_OS::strlen (prefix);
-    }
-
-  if (suffix)
-    {
-      local_len += ACE_OS::strlen (suffix);
-    }
-
-  ACE_NEW (this->local_coll_name_,
-           char[local_len]);
-
-  ACE_OS::strcpy (this->local_coll_name_,
-                  collocated);
-
-  if (prefix)
-    {
-      ACE_OS::strcat (this->local_coll_name_,
-                      prefix);
-    }
-
-  ACE_OS::strcat (this->local_coll_name_,
-                  this->AST_Interface::local_name ()->get_string ());
-
-  if (suffix)
-    {
-      ACE_OS::strcat (this->local_coll_name_, suffix);
-    }
+  this->local_coll_name_ = collocated;
+  this->local_coll_name_ += this->AST_Interface::local_name ()->get_string ();
 }
 
-const char*
-be_interface::relative_name (const char *localname,
-                             const char *othername)
+std::string
+be_interface::relative_name (std::string const& localname,
+                             std::string const& othername)
 {
   // Some compilers do not like generating a fully scoped name for a
   // type that was defined in the same enclosing scope in which it was
@@ -439,93 +271,33 @@ be_interface::relative_name (const char *localname,
 
   // Thus we need some sort of relative name to be generated.
 
-  static char macro [NAMEBUFSIZE];
+  std::string def_curr = localname;
+  std::string use_curr = othername;
 
-  // Hold the fully scoped name.
-  char def_name [NAMEBUFSIZE];
-  char use_name [NAMEBUFSIZE];
-
-  // These point to the curr and next component in the scope.
-  char *def_curr = def_name;
-  char *def_next;
-  char *use_curr = use_name;
-  char *use_next;
-
-  ACE_OS::memset (macro,
-                  '\0',
-                  NAMEBUFSIZE);
-  ACE_OS::memset (def_name,
-                  '\0',
-                  NAMEBUFSIZE);
-  ACE_OS::memset (use_name,
-                  '\0',
-                  NAMEBUFSIZE);
-
-  // Traverse every component of the def_scope and use_scope beginning at the
-  // root and proceeding towards the leaf trying to see if the components
-  // match. Continue until there is a match and keep accumulating the path
-  // traversed.
-  ACE_OS::strcpy (def_name,
-                  localname);
-  ACE_OS::strcpy (use_name,
-                  othername);
-
-  while (def_curr && use_curr)
+  while (!def_curr.empty () && !use_curr.empty ())
     {
-      // Find the first occurrence of a ::
-      // and advance the next pointers accordingly.
-      def_next = ACE_OS::strstr (def_curr, "::");
-      use_next = ACE_OS::strstr (use_curr, "::");
+      size_t const def_separator = def_curr.find ("::");
+      size_t const use_separator = use_curr.find ("::");
+      std::string const def_component = def_curr.substr (0, def_separator);
+      std::string const use_component = use_curr.substr (0, use_separator);
 
-      if (def_next)
+      if (def_component == use_component)
         {
-          *def_next = 0;
-        }
-
-      if (use_next)
-        {
-          *use_next = 0;
-        }
-
-      if (!ACE_OS::strcmp (def_curr, use_curr))
-        {
-          // They have same prefix, append to arg1.
-          def_curr = (def_next ? (def_next+2) : nullptr); // Skip the ::
-          use_curr = (use_next ? (use_next+2) : nullptr); // Skip the ::
+          def_curr = (def_separator == std::string::npos
+                      ? std::string ()
+                      : def_curr.substr (def_separator + 2));
+          use_curr = (use_separator == std::string::npos
+                      ? std::string ()
+                      : use_curr.substr (use_separator + 2));
         }
       else
         {
-          // We had overwritten a ':' by a '\0' for string comparison. We
-          // revert back because we want the rest of the relative name to be
-          // used.
-          if (def_next)
-            {
-              *def_next = ':';
-            }
-
-          if (use_next)
-            {
-              *use_next = ':';
-            }
-
-          // No match. This is the end of the first argument. Get out
-          // of the loop as no more comparisons are necessary.
           break;
         }
     }
 
-  // Start the 2nd argument of the macro.
-
-  // Copy the remaining def_name (if any left)
-  if (def_curr)
-    {
-      ACE_OS::strcat (macro,
-                      def_curr);
-    }
-
-  return macro;
+  return def_curr;
 }
-
 
 // Am I in some kind of a multiple inheritance?
 int
@@ -574,22 +346,18 @@ be_interface::redefine (AST_Interface *from)
 
   if (bi->has_mixed_parentage_)
     {
-      ACE_Unbounded_Queue<AST_Interface *> &q =
+      std::deque<AST_Interface *> &q =
         idl_global->mixed_parentage_interfaces ();
-      size_t slot = 0;
-      AST_Interface **t = nullptr;
 
       // The queue of interfaces with mixed parentage must
       // replace each interface that has been forward
       // declared, since the pointer existing in the queue
       // will be deleted after redefine() returns.
-      for (slot = 0; slot < q.size (); ++slot)
+      for (size_t slot = 0; slot < q.size (); ++slot)
         {
-          (void) q.get (t, slot);
-
-          if (*t == bi)
+          if (q[slot] == bi)
             {
-              (void) q.set (this, slot);
+              q[slot] = this;
               break;
             }
         }
@@ -609,13 +377,12 @@ be_interface::gen_def_ctors (TAO_OutStream *os)
                 "error inheritance graph\n"));
 }
 
-
 int
 be_interface::gen_def_ctors_helper (be_interface* node,
                                     be_interface* base,
                                     TAO_OutStream *os)
 {
-  static int first = 0;
+  static bool first = false;
 
   if (node != base)
     {
@@ -624,7 +391,7 @@ be_interface::gen_def_ctors_helper (be_interface* node,
           *os << be_global->impl_class_prefix () << base->flat_name ()
               << be_global->impl_class_suffix () << " ()";
 
-          first = 0;
+          first = false;
         }
       else
         {
@@ -636,12 +403,11 @@ be_interface::gen_def_ctors_helper (be_interface* node,
   else
     {
       *os << ":";
-      first = 1;
+      first = true;
     }
 
    return 1;
 }
-
 
 void
 be_interface::gen_stub_ctor (TAO_OutStream *os)
@@ -654,15 +420,14 @@ be_interface::gen_stub_ctor (TAO_OutStream *os)
           << "ACE_INLINE" << be_nl;
       *os << this->name () << "::"
           << this->local_name () << " ("
-          << be_idt << be_idt_nl
-          << "TAO_Stub *objref," << be_nl
-          << "::CORBA::Boolean _tao_collocated," << be_nl
-          << "TAO_Abstract_ServantBase *servant," << be_nl
-          << "TAO_ORB_Core *" << (abstract ? "" : "oc") << ")"
-          << be_uidt_nl
+          << be_idt_nl
+          << "TAO_Stub *objref, ::CORBA::Boolean _tao_collocated, "
+          << "TAO_Abstract_ServantBase *servant, TAO_ORB_Core *"
+          << (abstract ? "" : "oc") << ")"
+          << be_nl
           << ": ";
 
-      bool the_check =
+      bool const the_check =
         (this->has_mixed_parentage_
          && !this->is_abstract_
          && this->pd_n_inherits > 0
@@ -736,7 +501,7 @@ be_interface::gen_var_out_seq_decls ()
       return;
     }
 
-  const char *lname = this->local_name ();
+  std::string const& lname = this->local_name ();
   TAO_OutStream *os = tao_cg->client_header ();
 
   TAO_INSERT_COMMENT (os);
@@ -752,10 +517,9 @@ be_interface::gen_var_out_seq_decls ()
   // execution of the IDL compiler) there is nothing
   // to tell the IDL compiler that this interface is in any
   // way special. All we can do is search for the prefix.
-  ACE_CString test (lname, nullptr, false);
-  bool has_ami4ccm_prefix = (test.find ("AMI4CCM_") == 0);
+  bool const has_ami4ccm_prefix = (lname.find ("AMI4CCM_") == 0);
 
-  bool already_ami =
+  bool const already_ami =
     (this->is_ami_rh ()
      || this->is_ami4ccm_rh ()
      || has_ami4ccm_prefix);
@@ -767,8 +531,8 @@ be_interface::gen_var_out_seq_decls ()
     {
       *os << be_nl_2
           << "class AMI_" << lname << "Handler;" << be_nl
-          << "typedef AMI_" << lname << "Handler *AMI_"
-          << lname << "Handler_ptr;";
+          << "using AMI_" << lname << "Handler_ptr = AMI_"
+          << lname << "Handler *;";
      }
 
   if (be_global->ami4ccm_call_back ()
@@ -776,8 +540,8 @@ be_interface::gen_var_out_seq_decls ()
     {
       *os << be_nl_2
           << "class AMI4CCM_" << lname << "Handler;" << be_nl
-          << "typedef AMI4CCM_" << lname << "Handler *AMI4CCM_"
-          << lname << "Handler_ptr;";
+          << "using AMI4CCM_" << lname << "Handler_ptr = AMI4CCM_"
+          << lname << "Handler *;";
     }
 
   *os << be_nl_2
@@ -797,30 +561,24 @@ be_interface::gen_var_out_seq_decls ()
   this->var_out_seq_decls_gen_ = true;
 }
 
-// ****************************************************************
-
-TAO_IDL_Inheritance_Hierarchy_Worker::~TAO_IDL_Inheritance_Hierarchy_Worker ()
-{
-}
-
-// =================================================================
+TAO_IDL_Inheritance_Hierarchy_Worker::~TAO_IDL_Inheritance_Hierarchy_Worker () = default;
 
 class TAO_IDL_Gen_OpTable_Worker
   : public TAO_IDL_Inheritance_Hierarchy_Worker
 {
 public:
-  TAO_IDL_Gen_OpTable_Worker (const char *skeleton_name);
+  TAO_IDL_Gen_OpTable_Worker (std::string const& skeleton_name);
 
-  virtual int emit (be_interface *derived_interface,
-                    TAO_OutStream *os,
-                    be_interface *base_interface);
+  int emit (be_interface *derived_interface,
+            TAO_OutStream *os,
+            be_interface *base_interface) override;
 
 private:
-  const char *skeleton_name_;
+  std::string skeleton_name_;
 };
 
 TAO_IDL_Gen_OpTable_Worker::TAO_IDL_Gen_OpTable_Worker (
-    const char *skeleton_name)
+    std::string const& skeleton_name)
   : skeleton_name_ (skeleton_name)
 {
 }
@@ -838,17 +596,15 @@ TAO_IDL_Gen_OpTable_Worker::emit (be_interface *derived_interface,
                                   os);
 }
 
-// =================================================================
-
 class Pure_Virtual_Regenerator
   : public TAO_IDL_Inheritance_Hierarchy_Worker
 {
 public:
   Pure_Virtual_Regenerator (be_visitor *visitor);
 
-  virtual int emit (be_interface *derived_interface,
-                    TAO_OutStream *os,
-                    be_interface *base_interface);
+  int emit (be_interface *derived_interface,
+            TAO_OutStream *os,
+            be_interface *base_interface) override;
 
 private:
   be_visitor *visitor_;
@@ -881,7 +637,7 @@ Pure_Virtual_Regenerator::emit (be_interface *derived_interface,
       return 0;
     }
 
-  be_decl *d = nullptr;
+  be_decl *d {};
 
   for (UTL_ScopeActiveIterator si (base_interface, UTL_Scope::IK_decls);
        !si.is_done ();
@@ -910,11 +666,9 @@ Pure_Virtual_Regenerator::emit (be_interface *derived_interface,
   return 0;
 }
 
-// =================================================================
-
 int
-be_interface::gen_operation_table (const char *flat_name,
-                                   const char *skeleton_class_name)
+be_interface::gen_operation_table (std::string const& flat_name,
+                                   std::string const& skeleton_class_name)
 {
   // TODO:
   // find another way to determine whether this is an AMH class
@@ -922,9 +676,8 @@ be_interface::gen_operation_table (const char *flat_name,
   // to invoke these methods since an AMH class is generated twice:
   // once for AMH and once the 'normal' way.
 
-  bool amh = false;
-  ACE_CString tmp (skeleton_class_name);
-  if (tmp.strstr ("AMH_") != ACE_String_Base_Const::npos)
+  bool amh {};
+  if (skeleton_class_name.find ("AMH_") != std::string::npos)
     {
       amh = true;
     }
@@ -943,21 +696,15 @@ be_interface::gen_operation_table (const char *flat_name,
 
         // Start the table generation.
         *os << be_nl_2
-            << "static const TAO_operation_db_entry " << flat_name
+            << "static TAO_operation_db_entry const " << flat_name
             << "_operations [] = {" << be_idt_nl;
 
         // Make sure the queues are empty.
-        this->insert_queue.reset ();
-        this->del_queue.reset ();
+        this->insert_queue.clear ();
+        this->del_queue.clear ();
 
         // Insert ourselves in the queue.
-        if (insert_queue.enqueue_tail (this) == -1)
-          {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "(%N:%l) be_interface::gen_operation_table - "
-                               "error generating entries\n"),
-                              -1);
-          }
+        insert_queue.push_back (this);
 
         // Traverse the graph.
         TAO_IDL_Gen_OpTable_Worker worker (skeleton_class_name);
@@ -1066,7 +813,7 @@ be_interface::gen_operation_table (const char *flat_name,
 
         *os << "};" << be_nl_2;
         *os << "static const ::CORBA::Long _tao_" << flat_name
-            << "_optable_size = sizeof (ACE_Hash_Map_Entry<const char *,"
+            << "_optable_size = sizeof (ACE_Hash_Map_Entry<char const *,"
             << " TAO::Operation_Skeletons>) * (" << (3 * this->skel_count_)
             << ");" << be_nl;
         *os << "static char _tao_" << flat_name << "_optable_pool "
@@ -1098,17 +845,6 @@ be_interface::gen_operation_table (const char *flat_name,
         // We must randomize this a bit in order to avoid problems with
         // processing more than one idl file (in separate processes) with
         // the same name (in different directories).
-        char *temp_file = nullptr;
-        ACE_NEW_RETURN (temp_file,
-                        char [ACE_OS::strlen (idl_global->temp_dir ())
-                              + 11 // The number of possible digits in
-                                   // a 32-bit number plus a dot
-                              + 11 // for process id
-                              + ACE_OS::strlen (flat_name)
-                              + ACE_OS::strlen (".gperf")
-                              + 1],
-                        -1);
-
         // This degree of randomness is necessary because there was an
         // obscure chance of even this arriving at colliding filenames
         // on multiprocessor machines when the IDL compiler was run at
@@ -1116,21 +852,23 @@ be_interface::gen_operation_table (const char *flat_name,
         unsigned int seed =
           (static_cast<unsigned int> (ACE_OS::time())
            + static_cast<unsigned int> (ACE_OS::getpid ()));
-        ACE_OS::sprintf (temp_file,
-                         "%s%d.%d.%s.gperf",
-                         idl_global->temp_dir (),
-                         ACE_OS::rand_r (&seed),
-                         static_cast<int> (ACE_OS::getpid ()),
-                         flat_name);
+        std::string const& temp_dir = idl_global->temp_dir ();
+        std::string temp_file (temp_dir);
+        temp_file += std::to_string (ACE_OS::rand_r (&seed));
+        temp_file += '.';
+        temp_file += std::to_string (static_cast<int> (ACE_OS::getpid ()));
+        temp_file += '.';
+        temp_file += flat_name;
+        temp_file += ".gperf";
 
         // QNX can't handle individual file names (path components)
         // longer than 48 characters.
 #if defined(__QNX__)
-        size_t const temp_dir_len = ACE_OS::strlen (idl_global->temp_dir ());
+        size_t const temp_dir_len = temp_dir.size ();
 
-        if (ACE_OS::strlen (temp_file) > temp_dir_len + 47)
+        if (temp_file.size () > temp_dir_len + 47)
           {
-            temp_file[temp_dir_len + 47] = 0;
+            temp_file.resize (temp_dir_len + 47);
           }
 #endif /* defined(__QNX__) */
 
@@ -1139,7 +877,7 @@ be_interface::gen_operation_table (const char *flat_name,
 
         // Make a new outstream to hold the gperf_temp_file for this
         // interface.
-        TAO_OutStream *os = nullptr;
+        TAO_OutStream *os {};
         ACE_NEW_NORETURN (os, TAO_OutStream);
 
         if (os == nullptr)
@@ -1152,8 +890,10 @@ be_interface::gen_operation_table (const char *flat_name,
                               -1);
           }
 
+        std::unique_ptr<TAO_OutStream> gperf_input (os);
+
         // Store the outstream with the codegen singleton.
-        tao_cg->gperf_input_stream (os);
+        tao_cg->gperf_input_stream (std::move (gperf_input));
 
         // Open the temp file.
         if (os->open (temp_file,
@@ -1171,17 +911,11 @@ be_interface::gen_operation_table (const char *flat_name,
         this->gen_gperf_input_header (os);
 
         // Make sure the queues are empty.
-        this->insert_queue.reset ();
-        this->del_queue.reset ();
+        this->insert_queue.clear ();
+        this->del_queue.clear ();
 
         // Insert ourselves in the queue.
-        if (insert_queue.enqueue_tail (this) == -1)
-          {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "(%N:%l) be_interface::gen_operation_table - "
-                               "error generating entries\n"),
-                              -1);
-          }
+        insert_queue.push_back (this);
 
         // Traverse the graph.
         TAO_IDL_Gen_OpTable_Worker worker (skeleton_class_name);
@@ -1293,7 +1027,8 @@ be_interface::gen_operation_table (const char *flat_name,
         // Input to the gperf is ready. Run gperf and get things
         // done. This method also unlinks the temp file that we used
         // for the gperf.
-        this->gen_gperf_things (flat_name);
+        std::string const flat_name_string (flat_name);
+        this->gen_gperf_things (flat_name_string);
       }
       break;
 
@@ -1313,17 +1048,11 @@ int
 be_interface::convert_parent_ops (be_visitor *visitor)
 {
   // Make sure the queues are empty.
-  this->insert_queue.reset ();
-  this->del_queue.reset ();
+  this->insert_queue.clear ();
+  this->del_queue.clear ();
 
   // Insert ourselves in the queue.
-  if (insert_queue.enqueue_tail (this) == -1)
-    {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                          "(%N:%l) be_interface::convert_parent_ops - "
-                          "error generating entries\n"),
-                        -1);
-    }
+  insert_queue.push_back (this);
 
   // Traverse the graph.
   Pure_Virtual_Regenerator worker (visitor);
@@ -1340,8 +1069,6 @@ be_interface::convert_parent_ops (be_visitor *visitor)
   return 0;
 }
 
-// Output the header (type declaration and %%) to the gperf's input
-// file.
 void
 be_interface::gen_gperf_input_header (TAO_OutStream *os)
 {
@@ -1360,7 +1087,7 @@ be_interface::gen_gperf_input_header (TAO_OutStream *os)
 // table is being built.
 int
 be_interface::gen_optable_entries (be_interface *derived_interface,
-                                   const char *full_skeleton_name,
+                                   std::string const& full_skeleton_name,
                                    TAO_OutStream *os)
 {
   int const lookup_strategy =
@@ -1411,7 +1138,9 @@ be_interface::gen_optable_entries (be_interface *derived_interface,
                 dynamic_cast<AST_Attribute*> (d);
 
               if (attr == nullptr)
-                return -1;
+                {
+                  return -1;
+                }
 
               // Generate only the "get" entry if we are
               // readonly.
@@ -1494,26 +1223,26 @@ be_interface::gen_optable_entries (be_interface *derived_interface,
               // we don't know whether this is an AMH class, we
               // need to check this, using the full_skeleton_name
               // TODO: find a more elegant solution for this
-              ACE_CString tmp (full_skeleton_name);
-              if (tmp.strstr ("AMH_") != ACE_String_Base_Const::npos)
+              if (full_skeleton_name.find ("AMH_") != std::string::npos)
                 {
-                  ACE_CString name (d->full_name ());
-                  ACE_String_Base_Const::size_type const last = name.rfind(':') - 1;
-                  name = name.substring (0, last);
-                  if (name.rfind (':') != ACE_String_Base_Const::npos)
+                  std::string name (d->full_name ());
+                  std::string::size_type const last = name.rfind (':') - 1;
+                  name = name.substr (0, last);
+                  if (name.rfind (':') != std::string::npos)
                     {
-                      ACE_CString nspace = name.substring (0, name.rfind (':') - 1);
-                      name = name.substring (name.rfind (':') + 1);
+                      std::string const nspace =
+                        name.substr (0, name.rfind (':') - 1);
+                      name = name.substr (name.rfind (':') + 1);
                       *os << d->original_local_name () << ",std::addressof(POA_"
-                          << nspace.c_str () << "::AMH_"
-                          << name.c_str () << "::"
+                          << nspace << "::AMH_"
+                          << name << "::"
                           << d->original_local_name ()
                           << "_skel),";
                     }
                   else
                     {
                       *os << d->original_local_name () << ",std::addressof(POA_AMH_"
-                          << name.c_str () << "::"
+                          << name << "::"
                           << d->original_local_name ()
                           << "_skel),";
                     }
@@ -1547,7 +1276,6 @@ be_interface::gen_optable_entries (be_interface *derived_interface,
                           << derived_interface->full_direct_proxy_impl_name ()
                           << "::" << d->local_name () << ")";
                     }
-
                 }
               else
                 {
@@ -1573,14 +1301,14 @@ be_interface::gen_optable_entries (be_interface *derived_interface,
               // or _get_ in between the namespace and attribute name.
 
               //determine the correct namespace
-              ACE_CString nspace (d->full_name ());
-              ACE_String_Base_Const::size_type const pos = nspace.rfind(':');
-              nspace = nspace.substring(0, pos + 1);
+              std::string nspace (d->full_name ());
+              std::string::size_type const pos = nspace.rfind (':');
+              nspace = nspace.substr (0, pos + 1);
 
               if (!d->is_abstract ())
                 {
                   *os << "_get_" << d->original_local_name () << ",std::addressof(POA_"
-                      << nspace.c_str () << "_get_"
+                      << nspace << "_get_"
                       << d->original_local_name () << "_skel),";
 
                   if (be_global->gen_direct_collocation ())
@@ -1591,7 +1319,7 @@ be_interface::gen_optable_entries (be_interface *derived_interface,
                     }
                   else
                     {
-                      *os << " 0";
+                      *os << " nullptr";
                     }
                 }
               else
@@ -1622,7 +1350,7 @@ be_interface::gen_optable_entries (be_interface *derived_interface,
                     {
                       // The set method
                       *os << "_set_" << d->original_local_name () << ",std::addressof(POA_"
-                          << nspace.c_str () << "_set_"
+                          << nspace << "_set_"
                           << d->original_local_name () << "_skel),";
 
                       if (be_global->gen_direct_collocation ())
@@ -1692,14 +1420,12 @@ be_interface::gen_ostream_operator (TAO_OutStream *os,
 
 void
 be_interface::gen_member_ostream_operator (TAO_OutStream *os,
-                                           const char *instance_name,
+                                           std::string const& instance_name,
                                            bool /* use_underscore */,
                                            bool accessor)
 {
   *os << instance_name << (accessor ? " ()" : ".in ()");
 }
-
-// ****************************************************************
 
 be_code_emitter_wrapper::be_code_emitter_wrapper (
       be_interface::tao_code_emitter emitter)
@@ -1717,8 +1443,6 @@ be_code_emitter_wrapper::emit (be_interface *derived_interface,
                          output_stream);
 }
 
-// ****************************************************************
-
 // Template method that traverses the inheritance graph in a breadth-first
 // style. The actual work on each element in the inheritance graph is carried
 // out by the function passed as argument.
@@ -1730,17 +1454,11 @@ be_interface::traverse_inheritance_graph (
   bool add_ccm_object)
 {
   // Make sure the queues are empty.
-  this->insert_queue.reset ();
-  this->del_queue.reset ();
+  this->insert_queue.clear ();
+  this->del_queue.clear ();
 
   // Insert ourselves in the queue.
-  if (insert_queue.enqueue_tail (this) == -1)
-    {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "(%N:%l) be_interface::traverse_inheritance_graph"
-                         " - error generating entries\n"),
-                        -1);
-    }
+  insert_queue.push_back (this);
 
   be_code_emitter_wrapper wrapper (gen);
 
@@ -1758,20 +1476,14 @@ be_interface::traverse_inheritance_graph (
   bool abstract_paths_only,
   bool add_ccm_object)
 {
-  AST_Type *intf = nullptr;  // element inside the queue
+  AST_Type *intf {};  // element inside the queue
 
-  if (!this->insert_queue.is_empty ())
+  if (!this->insert_queue.empty ())
     {
-      // Dequeue the element at the head of the queue.
-      if (this->insert_queue.dequeue_head (intf) != 0)
-        {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "(%N:%l) be_interface::traverse_graph - "
-                             "dequeue_head failed\n"),
-                            -1);
-        }
+      intf = this->insert_queue.front ();
+      this->insert_queue.pop_front ();
 
-      AST_Decl::NodeType nt = intf->node_type ();
+      AST_Decl::NodeType const nt = intf->node_type ();
 
       // If we are doing a home, we check for a parent.
       if (nt == AST_Decl::NT_home)
@@ -1796,7 +1508,7 @@ be_interface::traverse_inheritance_graph (
     }
 
   // Do until queue is empty.
-  while (!this->insert_queue.is_empty ())
+  while (!this->insert_queue.empty ())
     {
       // Use breadth-first strategy i.e., first generate entries for ourselves,
       // followed by nodes that we immediately inherit from, and so on. In the
@@ -1804,23 +1516,11 @@ be_interface::traverse_inheritance_graph (
       // than once. Such a case may arise due to multiple inheritance forming
       // a diamond-like inheritance graph.
 
-      // Dequeue the element at the head of the queue.
-      if (this->insert_queue.dequeue_head (intf))
-        {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "(%N:%l) be_interface::traverse_graph - "
-                             "dequeue_head failed\n"),
-                            -1);
-        }
+      intf = this->insert_queue.front ();
+      this->insert_queue.pop_front ();
 
       // Insert the dequeued element in the del_queue.
-      if (this->del_queue.enqueue_tail (intf) == -1)
-        {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "(%N:%l) be_interface::traverse_graph - "
-                             "enqueue_head failed\n"),
-                            -1);
-        }
+      this->del_queue.push_back (intf);
 
       be_interface *bi = dynamic_cast<be_interface*> (intf);
 
@@ -1843,7 +1543,7 @@ be_interface::traverse_inheritance_graph (
 // depending on which strategy we are using. Returns 0 on sucess, -1
 // on error.
 int
-be_interface::gen_gperf_things (const char *flat_name)
+be_interface::gen_gperf_things (std::string const &flat_name)
 {
   // GPERF can give Binary search, Linear search and Perfect Hash
   // methods. Generate the class definition according to that.
@@ -1851,6 +1551,11 @@ be_interface::gen_gperf_things (const char *flat_name)
   TAO_OutStream *os = tao_cg->server_skeletons ();
 
   TAO_INSERT_COMMENT (os);
+
+  if (!be_global->gen_source_info ())
+    {
+      *os << be_nl;
+    }
 
   // Generate the correct class definition for the operation lookup
   // strategy. Then, get the lookup method from GPERF. And then,
@@ -1919,10 +1624,8 @@ be_interface::gen_gperf_things (const char *flat_name)
   return 0;
 }
 
-// Outputs the class definition for the perfect hashing. This class
-// will inherit from the TAO_Perfect_Hash_OpTable.
 void
-be_interface::gen_perfect_hash_class_definition (const char *flat_name)
+be_interface::gen_perfect_hash_class_definition (std::string const &flat_name)
 {
   // Outstream.
   TAO_OutStream *os = tao_cg->server_skeletons ();
@@ -1932,11 +1635,11 @@ be_interface::gen_perfect_hash_class_definition (const char *flat_name)
       << ": public TAO_Perfect_Hash_OpTable" << be_uidt_nl
       << "{" << be_nl
       << "private:" << be_idt_nl
-      << "unsigned int hash (const char *str, unsigned int len) override;"
-      << be_uidt_nl << be_nl
+      << "size_t hash (char const *str, size_t len) override;"
+      << be_uidt_nl
       << "public:" << be_idt_nl
-      << "const TAO_operation_db_entry * lookup "
-      << "(const char *str, unsigned int len) override;"
+      << "TAO_operation_db_entry const * lookup "
+      << "(char const *str, size_t len) override;"
       << be_uidt_nl
       << "};\n\n";
 }
@@ -1944,7 +1647,7 @@ be_interface::gen_perfect_hash_class_definition (const char *flat_name)
 // Outputs the class definition for the binary searching. This class
 // will inherit from the TAO_Binary_Seach_OpTable.
 void
-be_interface::gen_binary_search_class_definition (const char *flat_name)
+be_interface::gen_binary_search_class_definition (std::string const &flat_name)
 {
   // Outstream.
   TAO_OutStream *os = tao_cg->server_skeletons ();
@@ -1954,7 +1657,7 @@ be_interface::gen_binary_search_class_definition (const char *flat_name)
       << ": public TAO_Binary_Search_OpTable" << be_uidt_nl
       << "{" << be_nl
       << "public:" << be_idt_nl
-      << "const TAO_operation_db_entry * lookup (const char *str) override;"
+      << "TAO_operation_db_entry const * lookup (char const *str) override;"
       << be_uidt_nl
       << "};\n\n";
 }
@@ -1962,7 +1665,7 @@ be_interface::gen_binary_search_class_definition (const char *flat_name)
 // Outputs the class definition for the linear search. This class
 // will inherit from the TAO_Linear_Search_OpTable.
 void
-be_interface::gen_linear_search_class_definition (const char *flat_name)
+be_interface::gen_linear_search_class_definition (std::string const &flat_name)
 {
   // Outstream.
   TAO_OutStream *ss = tao_cg->server_skeletons ();
@@ -1972,7 +1675,7 @@ be_interface::gen_linear_search_class_definition (const char *flat_name)
       << ": public TAO_Linear_Search_OpTable" << be_nl
       << "{" << be_nl
       << "public:" << be_idt_nl
-      << "const TAO_operation_db_entry * lookup (const char *str) override;"
+      << "TAO_operation_db_entry const * lookup (char const *str) override;"
       << be_uidt_nl
       << "};\n\n";
 }
@@ -1983,7 +1686,7 @@ be_interface::gen_linear_search_class_definition (const char *flat_name)
 // GPERF reads from our temp file and write to the Server Skeleton
 // file.
 int
-be_interface::gen_gperf_lookup_methods (const char *flat_name)
+be_interface::gen_gperf_lookup_methods (std::string const &flat_name)
 {
   // Using ACE_Process.
   ACE_Process process;
@@ -2012,9 +1715,9 @@ be_interface::gen_gperf_lookup_methods (const char *flat_name)
   tao_cg->gperf_input_stream ()->file () = nullptr;
 
   // Open the temp file.
-  ACE_HANDLE input =
+  ACE_HANDLE const input =
     ACE::open_temp_file (
-      ACE_TEXT_CHAR_TO_TCHAR (tao_cg->gperf_input_filename ()),
+      ACE_TEXT_CHAR_TO_TCHAR (tao_cg->gperf_input_filename ().c_str ()),
       O_RDONLY);
 
   if (input == ACE_INVALID_HANDLE)
@@ -2024,7 +1727,7 @@ be_interface::gen_gperf_lookup_methods (const char *flat_name)
         ACE_TEXT ("Error:%p:File open failed on ")
         ACE_TEXT ("gperf's temp input file %s\n"),
         "open_temp_file",
-        tao_cg->gperf_input_filename ()),
+        tao_cg->gperf_input_filename ().c_str ()),
         -1);
     }
 
@@ -2035,9 +1738,9 @@ be_interface::gen_gperf_lookup_methods (const char *flat_name)
   // Stdout is server skeleton.  Do *not* close the file, just open
   // again with <ACE_OS::open> with WRITE + APPEND option.. After
   // this, remember to update the file offset to the correct location.
-  ACE_HANDLE output =
-    ACE_OS::open (be_global->be_get_server_skeleton_fname (),
-                  O_WRONLY | O_APPEND);
+  std::string const skeleton_fname = be_global->be_get_server_skeleton_fname ();
+  ACE_HANDLE const output =
+    ACE_OS::open (skeleton_fname.c_str (), O_WRONLY | O_APPEND);
 
   if (output == ACE_INVALID_HANDLE)
     {
@@ -2055,7 +1758,7 @@ be_interface::gen_gperf_lookup_methods (const char *flat_name)
   // Set the handles now in the process options.
   process_options.set_handles (input, output);
 
-  int result = 0;
+  int result {};
 
   // Set the command line for the gperf program. Give the right
   // arguments for the operation lookup strategy that we are using.
@@ -2065,21 +1768,21 @@ be_interface::gen_gperf_lookup_methods (const char *flat_name)
     case BE_GlobalData::TAO_PERFECT_HASH:
       process_options.command_line (ACE_TEXT ("%s")
                                     ACE_TEXT (" ")
-                                    ACE_TEXT ("-m -M -J -c -C")
+                                    ACE_TEXT ("-m -M -J -Q -R -c -C")
                                     ACE_TEXT (" ")
                                     ACE_TEXT ("-D -E -T -f 0")
                                     ACE_TEXT (" ")
-                                    ACE_TEXT ("-F 0,0")
+                                    ACE_TEXT ("-F nullptr,nullptr")
                                     ACE_TEXT (" ")
-                                    ACE_TEXT ("-a -o -t -p -K")
+                                    ACE_TEXT ("-o -t -p -K")
                                     ACE_TEXT (" ")
-                                    ACE_TEXT ("opname -L C++")
+                                    ACE_TEXT ("opname")
                                     ACE_TEXT (" ")
                                     ACE_TEXT ("-Z TAO_%s_Perfect_Hash_OpTable")
                                     ACE_TEXT (" ")
                                     ACE_TEXT ("-N lookup"),
-                                    idl_global->gperf_path (),
-                                    flat_name);
+                                    idl_global->gperf_path ().c_str (),
+                                    flat_name.c_str ());
       break;
 
       // Binary search methods from GPERF. Everythis and the -B flag.
@@ -2088,21 +1791,21 @@ be_interface::gen_gperf_lookup_methods (const char *flat_name)
                                     ACE_TEXT (" ")
                                     ACE_TEXT ("-B")
                                     ACE_TEXT ("  ")
-                                    ACE_TEXT ("-m -M -J -c -C")
+                                    ACE_TEXT ("-m -M -J -Q -R -c -C")
                                     ACE_TEXT (" ")
                                     ACE_TEXT ("-D -E -T -f 0")
                                     ACE_TEXT (" ")
-                                    ACE_TEXT ("-F 0,0,0")
+                                    ACE_TEXT ("-F nullptr,nullptr")
                                     ACE_TEXT (" ")
-                                    ACE_TEXT ("-a -o -t -p -K")
+                                    ACE_TEXT ("-o -t -p -K")
                                     ACE_TEXT (" ")
-                                    ACE_TEXT ("opname -L C++")
+                                    ACE_TEXT ("opname")
                                     ACE_TEXT (" ")
                                     ACE_TEXT ("-Z TAO_%s_Binary_Search_OpTable")
                                     ACE_TEXT (" ")
                                     ACE_TEXT ("-N lookup"),
-                                    idl_global->gperf_path (),
-                                    flat_name);
+                                    idl_global->gperf_path ().c_str (),
+                                    flat_name.c_str ());
       break;
 
       // Linear search methods from GPERF. Everything and the -Z flag.
@@ -2111,21 +1814,21 @@ be_interface::gen_gperf_lookup_methods (const char *flat_name)
                                     ACE_TEXT (" ")
                                     ACE_TEXT ("-b")
                                     ACE_TEXT ("  ")
-                                    ACE_TEXT ("-m -M -J -c -C")
+                                    ACE_TEXT ("-m -M -J -Q -R -c -C")
                                     ACE_TEXT (" ")
                                     ACE_TEXT ("-D -E -T -f 0")
                                     ACE_TEXT (" ")
-                                    ACE_TEXT ("-F 0,0")
+                                    ACE_TEXT ("-F nullptr,nullptr")
                                     ACE_TEXT (" ")
-                                    ACE_TEXT ("-a -o -t -p -K")
+                                    ACE_TEXT ("-o -t -p -K")
                                     ACE_TEXT (" ")
-                                    ACE_TEXT ("opname -L C++")
+                                    ACE_TEXT ("opname")
                                     ACE_TEXT (" ")
                                     ACE_TEXT ("-Z TAO_%s_Linear_Search_OpTable")
                                     ACE_TEXT (" ")
                                     ACE_TEXT ("-N lookup"),
-                                    idl_global->gperf_path (),
-                                    flat_name);
+                                    idl_global->gperf_path ().c_str (),
+                                    flat_name.c_str ());
       break;
 
     default:
@@ -2176,9 +1879,8 @@ be_interface::gen_gperf_lookup_methods (const char *flat_name)
   return result;
 }
 
-// Create an instance of this perfect hash table.
 void
-be_interface::gen_perfect_hash_instance (const char *flat_name)
+be_interface::gen_perfect_hash_instance (std::string const &flat_name)
 {
   // Outstream.
   TAO_OutStream *os = tao_cg->server_skeletons ();
@@ -2189,9 +1891,8 @@ be_interface::gen_perfect_hash_instance (const char *flat_name)
       << "tao_" << flat_name << "_optable;";
 }
 
-// Create an instance of the binary search optable.
 void
-be_interface::gen_binary_search_instance (const char *flat_name)
+be_interface::gen_binary_search_instance (std::string const &flat_name)
 {
   // Outstream.
   TAO_OutStream *os = tao_cg->server_skeletons ();
@@ -2202,10 +1903,9 @@ be_interface::gen_binary_search_instance (const char *flat_name)
       << "tao_" << flat_name << "_optable;";
 }
 
-
 // Create an instance of this perfect hash table.
 void
-be_interface::gen_linear_search_instance (const char *flat_name)
+be_interface::gen_linear_search_instance (std::string const &flat_name)
 {
   // Outstream.
   TAO_OutStream *os = tao_cg->server_skeletons ();
@@ -2290,7 +1990,6 @@ be_interface::gen_abstract_init_helper (be_interface *node,
       << "servant" << be_uidt_nl
       << ")" << be_uidt;
 
-
   return 0;
 }
 
@@ -2314,7 +2013,7 @@ be_interface::op_attr_decl_helper (be_interface * /*derived */,
     {
       // Get the next AST decl node
       AST_Decl *d = si.item ();
-      AST_Decl::NodeType nt = d->node_type ();
+      AST_Decl::NodeType const nt = d->node_type ();
 
       if (nt == AST_Decl::NT_op)
         {
@@ -2363,35 +2062,20 @@ be_interface::op_attr_decl_helper (be_interface * /*derived */,
 void
 be_interface::destroy ()
 {
-  delete [] this->full_skel_name_;
-  this->full_skel_name_ = nullptr;
+  this->full_skel_name_.clear ();
 
-  delete [] this->full_coll_name_;
-  this->full_coll_name_ = nullptr;
+  this->full_coll_name_.clear ();
+  this->local_coll_name_.clear ();
 
-  delete [] this->local_coll_name_;
-  this->local_coll_name_ = nullptr;
+  this->direct_proxy_impl_name_.clear ();
 
-  delete [] this->relative_skel_name_;
-  this->relative_skel_name_ = nullptr;
+  this->full_direct_proxy_impl_name_.clear ();
 
-  delete [] this->direct_proxy_impl_name_;
-  this->direct_proxy_impl_name_ = nullptr;
+  this->client_scope_.clear ();
+  this->client_scope_computed_ = false;
 
-  delete [] this->full_direct_proxy_impl_name_;
-  this->full_direct_proxy_impl_name_ = nullptr;
-
-  delete [] this->client_scope_;
-  this->client_scope_ = nullptr;
-
-  delete [] this->flat_client_scope_;
-  this->flat_client_scope_ = nullptr;
-
-  delete [] this->server_scope_;
-  this->server_scope_ = nullptr;
-
-  delete [] this->flat_server_scope_;
-  this->flat_server_scope_ = nullptr;
+  this->server_scope_.clear ();
+  this->server_scope_computed_ = false;
 
   // Call the destroy methods of our base classes.
   this->AST_Interface::destroy ();
@@ -2418,12 +2102,11 @@ be_interface::original_interface ()
 }
 
 bool
-be_interface::is_event_consumer ()
+be_interface::is_event_consumer () const
 {
   return
     this->pd_n_inherits == 1
-    && ACE_OS::strcmp (this->pd_inherits[0]->full_name (),
-                       "Components::EventConsumerBase") == 0;
+    && this->pd_inherits[0]->full_name () == "Components::EventConsumerBase";
 }
 
 void
@@ -2438,9 +2121,9 @@ be_interface::gen_facet_idl (TAO_OutStream &os)
 
   os << be_nl
      << "local interface CCM_"
-     << this->original_local_name ()->get_string ()
+     << this->original_local_name ()
      << " : ::"
-     << IdentifierHelper::orig_sn (this->name ()).c_str ()
+     << IdentifierHelper::orig_sn (this->name ())
      << be_nl
      << "{" << be_idt;
 
@@ -2466,10 +2149,10 @@ be_interface::enqueue_base_component_r (AST_Component *node)
 
   (void) this->insert_non_dup (base);
 
-  long const n_supports = base->n_supports ();
-  AST_Type **supports = base->supports ();
+  AST_Type_List const& supports = base->supports ();
+  size_t const n_supports = supports.size ();
 
-  for (long j = 0; j < n_supports; ++j)
+  for (size_t j = 0; j < n_supports; ++j)
     {
       (void) this->insert_non_dup (supports[j]);
     }
@@ -2489,10 +2172,10 @@ be_interface::enqueue_base_home_r (AST_Home *node)
 
   (void) this->insert_non_dup (base);
 
-  long const n_supports = base->n_supports ();
-  AST_Type **supports = base->supports ();
+  AST_Type_List const& supports = base->supports ();
+  size_t const n_supports = supports.size ();
 
-  for (long j = 0; j < n_supports; ++j)
+  for (size_t j = 0; j < n_supports; ++j)
     {
       (void) this->insert_non_dup (supports[j]);
     }
@@ -2513,17 +2196,16 @@ be_interface::dds_connector_traits_done (bool val)
 void
 be_interface::gen_stub_inheritance (TAO_OutStream *os)
 {
-  long i;
-  long nparents = this->n_inherits ();
-  bool has_concrete_parent = false;
-  bool i_am_abs = this->is_abstract ();
+  size_t i {};
+  AST_Type_List const& parents = this->inherits ();
+  size_t const nparents = parents.size ();
+  bool has_concrete_parent {};
+  bool const i_am_abs = this->is_abstract ();
 
   // If node interface inherits from other interfaces.
   if (nparents > 0)
     {
       *os << be_idt;
-
-      AST_Type **parents = this->inherits ();
 
       for (i = 0; i < nparents; ++i)
         {
@@ -2546,7 +2228,7 @@ be_interface::gen_stub_inheritance (TAO_OutStream *os)
 
       if (has_concrete_parent || i_am_abs)
         {
-          *os << be_uidt << be_uidt_nl;
+          *os << be_uidt << be_uidt;
         }
       else if (! i_am_abs)
         {
@@ -2557,7 +2239,7 @@ be_interface::gen_stub_inheritance (TAO_OutStream *os)
   if (i_am_abs && nparents == 0)
     {
       *os << "public virtual ::CORBA::AbstractBase"
-          << be_uidt_nl;
+          << be_uidt;
     }
 
   if (! has_concrete_parent && ! i_am_abs)
@@ -2576,12 +2258,12 @@ be_interface::gen_stub_inheritance (TAO_OutStream *os)
 void
 be_interface::gen_skel_inheritance (TAO_OutStream *os)
 {
-  long n_parents = this->n_inherits ();
-  AST_Type *parent = nullptr;
-  AST_Type **parents = this->inherits ();
-  bool has_concrete_parent = false;
+  AST_Type_List const& parents = this->inherits ();
+  size_t const n_parents = parents.size ();
+  AST_Type *parent {};
+  bool has_concrete_parent {};
 
-  for (int i = 0; i < n_parents; ++i)
+  for (size_t i = 0; i < n_parents; ++i)
     {
       parent = parents[i];
 
@@ -2634,24 +2316,19 @@ be_interface::gen_is_a_ancestors (TAO_OutStream *os)
       *os << "std::strcmp (value, \"IDL:omg.org/CORBA/LocalObject:1.0\") == 0";
     }
 
-  if (this->has_mixed_parentage () || this->is_local ())
+  if (! this->is_abstract ()
+      && (this->has_mixed_parentage () || this->is_local ()))
     {
       *os << " ||" << be_nl;
-    }
-  else if (this->is_abstract ())
-    {
-      *os << be_nl;
     }
 
   if (! this->is_abstract ())
     {
-      *os << "std::strcmp (value, \"IDL:omg.org/CORBA/Object:1.0\") == 0" << be_nl;
+      *os << "std::strcmp (value, \"IDL:omg.org/CORBA/Object:1.0\") == 0";
     }
 
   return 0;
 }
-
-// =================================================================
 
 class Facet_Op_Attr_Helper
   : public TAO_IDL_Inheritance_Hierarchy_Worker
@@ -2659,9 +2336,9 @@ class Facet_Op_Attr_Helper
 public:
   Facet_Op_Attr_Helper (be_visitor *visitor);
 
-  virtual int emit (be_interface *derived_interface,
-                    TAO_OutStream *os,
-                    be_interface *base_interface);
+  int emit (be_interface *derived_interface,
+            TAO_OutStream *os,
+            be_interface *base_interface) override;
 
 private:
   be_visitor *visitor_;
@@ -2678,7 +2355,7 @@ Facet_Op_Attr_Helper::emit (be_interface * /*derived_interface */,
                             TAO_OutStream *,
                             be_interface *base_interface)
 {
-  AST_Decl::NodeType nt = base_interface->node_type ();
+  AST_Decl::NodeType const nt = base_interface->node_type ();
 
   if (nt == AST_Decl::NT_component || nt == AST_Decl::NT_connector)
     {
@@ -2687,8 +2364,6 @@ Facet_Op_Attr_Helper::emit (be_interface * /*derived_interface */,
 
   return visitor_->visit_scope (base_interface);
 }
-
-// ================================================================
 
 int
 be_interface::gen_ami4ccm_idl (TAO_OutStream *os)
@@ -2764,10 +2439,10 @@ be_interface::is_ami4ccm_rh (bool val)
   this->is_ami4ccm_rh_ = val;
 }
 
-const char *
-be_interface::direct_proxy_impl_name ()
+std::string const&
+be_interface::direct_proxy_impl_name () const
 {
-  if (this->direct_proxy_impl_name_ == nullptr)
+  if (this->direct_proxy_impl_name_.empty ())
     {
       this->direct_proxy_impl_name_ =
         this->create_with_prefix_suffix (
@@ -2780,123 +2455,62 @@ be_interface::direct_proxy_impl_name ()
   return this->direct_proxy_impl_name_;
 }
 
-const char *
-be_interface::full_direct_proxy_impl_name ()
+std::string const&
+be_interface::full_direct_proxy_impl_name () const
 {
-  if (this->full_direct_proxy_impl_name_ == nullptr)
+  if (this->full_direct_proxy_impl_name_.empty ())
     {
-      const char *scope = this->server_enclosing_scope ();
-      const char *base_name = this->direct_proxy_impl_name ();
-
-      size_t length =
-        ACE_OS::strlen (scope) + ACE_OS::strlen (base_name);
-
-      ACE_NEW_RETURN (this->full_direct_proxy_impl_name_,
-                      char[length + 1],
-                      nullptr);
-
-      ACE_OS::strcpy (this->full_direct_proxy_impl_name_,
-                      scope);
-      ACE_OS::strcat (this->full_direct_proxy_impl_name_,
-                      base_name);
+      this->full_direct_proxy_impl_name_ = this->server_enclosing_scope ();
+      this->full_direct_proxy_impl_name_ += this->direct_proxy_impl_name ();
     }
 
   return this->full_direct_proxy_impl_name_;
 }
 
-
-const char *
-be_interface::client_enclosing_scope ()
+std::string const&
+be_interface::client_enclosing_scope () const
 {
-  if (this->client_scope_ == nullptr)
+  if (!this->client_scope_computed_)
     {
-      const char *full_name = this->full_name ();
-      const char *name = this->local_name ();
+      std::string const& full_name = this->full_name ();
+      std::string const& name = this->local_name ();
 
-      size_t offset = ACE_OS::strlen (name);
-      size_t length = ACE_OS::strlen (full_name) - offset;
-      ACE_NEW_RETURN (this->client_scope_,
-                      char[length + 1],
-                      nullptr);
-
-      ACE_OS::strncpy (this->client_scope_, full_name, length);
-      this->client_scope_[length] = '\0';
+      size_t const length = full_name.size () - name.size ();
+      this->client_scope_ = full_name.substr (0, length);
+      this->client_scope_computed_ = true;
     }
 
   return this->client_scope_;
 }
 
-const char *
-be_interface::flat_client_enclosing_scope ()
+std::string const&
+be_interface::server_enclosing_scope () const
 {
-  if (this->flat_client_scope_ == nullptr)
+  if (!this->server_scope_computed_)
     {
-      const char *full_name = this->flat_name ();
-      const char *name =
-        this->original_local_name ()->get_string ();
-
-      size_t offset = ACE_OS::strlen (name);
-      size_t length = ACE_OS::strlen (full_name) - offset;
-
-      ACE_NEW_RETURN (this->flat_client_scope_,
-                      char[length + 1],
-                      nullptr);
-
-      ACE_OS::strncpy (this->flat_client_scope_,
-                       full_name,
-                       length);
-      this->flat_client_scope_[length] = '\0';
-    }
-
-  return this->flat_client_scope_;
-}
-
-const char *
-be_interface::server_enclosing_scope ()
-{
-  if (this->server_scope_ == nullptr)
-    {
-      const char *full_name =
+      std::string const& full_name =
         this->full_coll_name (be_interface::DIRECT);
 
-      const char *name =
+      std::string const& name =
         this->local_coll_name (be_interface::DIRECT);
 
-      size_t offset = ACE_OS::strlen (name);
-      size_t length = ACE_OS::strlen (full_name) - offset;
-      ACE_NEW_RETURN (this->server_scope_,
-                      char[length + 1],
-                      nullptr);
-
-      ACE_OS::strncpy (this->server_scope_, full_name, length);
-      this->server_scope_[length] = '\0';
+      size_t const length = full_name.size () - name.size ();
+      this->server_scope_ = full_name.substr (0, length);
+      this->server_scope_computed_ = true;
     }
 
   return this->server_scope_;
 }
 
-char *
-be_interface::create_with_prefix_suffix (const char *prefix,
-                                         const char *str,
-                                         const char *suffix,
-                                         const char *separator)
+std::string
+be_interface::create_with_prefix_suffix (std::string const& prefix,
+                                         std::string const& str,
+                                         std::string const& suffix,
+                                         std::string const& separator) const
 {
-  char *cat_string = nullptr;
-  size_t length =
-    ACE_OS::strlen (str) +
-    ACE_OS::strlen (prefix) +
-    ACE_OS::strlen (suffix) +
-    ACE_OS::strlen (separator) +
-    1; // The '/0'
-
-  ACE_NEW_RETURN (cat_string,
-                  char[length],
-                  nullptr);
-
-  ACE_OS::strcpy (cat_string, prefix);
-  ACE_OS::strcat (cat_string, str);
-  ACE_OS::strcat (cat_string, separator);
-  ACE_OS::strcat (cat_string, suffix);
-
-  return cat_string;
+  std::string result (prefix);
+  result += str;
+  result += separator;
+  result += suffix;
+  return result;
 }

@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Integer_Test.cpp
+ *  @file Integer_Test.cpp
  *
- *  Test all the member functions of the Integer class. An Object
+ *  @brief Test all the member functions of the Integer class. An Object
  *  representing an ASN.1 Integer64 SMI 32 bit Integer SYNTAX.
  *
  *  @author Michael R. MacFaden <mrm@cisco.com>
  */
-//=============================================================================
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 Copyright 1997 Cisco Systems, Inc.
@@ -63,7 +60,6 @@ static unsigned short si = 32768;
 static void TestInteger32()
 {
 #if !defined (ACE_WIN32)
-   // constructors
    SnmpInt32 i1;
    ACE_ASSERT(i1 == static_cast<long> (def));
    SnmpInt32 i2(l);
@@ -79,7 +75,7 @@ static void TestInteger32()
    SnmpInt32 i7(ui);
    ACE_ASSERT(i7 == static_cast<long> (ui));
    SnmpInt32 *i8 = new SnmpInt32(i5);
-   ACE_ASSERT(i8 != 0);
+   ACE_ASSERT(i8 != nullptr);
    delete i8;
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) i1(\"\") [%u]\n",
@@ -128,7 +124,6 @@ static void TestInteger32()
 static void TestUnsignedInteger32()
 {
 #if !defined (ACE_WIN32)
-  // constructors
    SnmpUInt32 u1;
    ACE_ASSERT(u1 == def);
    SnmpUInt32 u2(l);
@@ -144,23 +139,23 @@ static void TestUnsignedInteger32()
    SnmpUInt32 u7(ui);
    ACE_ASSERT(u7 == ui);
    SnmpUInt32 *u8 = new SnmpUInt32(u5);
-   ACE_ASSERT(u8 != 0);
+   ACE_ASSERT(u8 != nullptr);
    delete u8;
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) u1(\"\") [%u]\n",
-    (unsigned long)u1));
+    static_cast<unsigned long> (u1)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) u2(\"%u\") [%u]\n",
-    l, (unsigned long)u2));
+    l, static_cast<unsigned long> (u2)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) u3(\"%u\") [%u]\n",
-    nl, (unsigned long)u3));
+    nl, static_cast<unsigned long> (u3)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) u4(\"%u\") [%u]\n",
-    ul, (unsigned long)u4));
+    ul, static_cast<unsigned long> (u4)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) u5(\"%u\") [%u]\n",
-    i, (unsigned long)u5));
+    i, static_cast<unsigned long> (u5)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) u6(\"%u\") [%u]\n",
-    ni, (unsigned long)u6));
+    ni, static_cast<unsigned long> (u6)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) u7(\"%u\") [%u]\n",
-    ui, (unsigned long)u7));
+    ui, static_cast<unsigned long> (u7)));
 
  // assignent
   u1 = u2;  // obj

@@ -1,16 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    server_A.h
+ *  @file server_A.h
  *
- *    This class implements a simple server for the
+ *    @brief This class implements a simple server for the
  *    Nested Upcalls - Triangle test
  *
  *  @author Michael Kircher
  */
-//=============================================================================
-
-
 #ifndef _TRIANGLE_TEST_OBJECT_A_SERVER_H
 #define _TRIANGLE_TEST_OBJECT_A_SERVER_H
 
@@ -34,11 +29,12 @@
 class Object_A_Server
 {
 public:
-  /// Default constructor
   Object_A_Server ();
-
-  /// Destructor
-  ~Object_A_Server ();
+  ~Object_A_Server () = default;
+  Object_A_Server (Object_A_Server const &) = delete;
+  Object_A_Server (Object_A_Server &&) = delete;
+  Object_A_Server &operator= (Object_A_Server const &) = delete;
+  Object_A_Server &operator= (Object_A_Server &&) = delete;
 
   /// Initialize the NestedUpCalls_Server state - parsing arguments and ...
   int init (int argc,
@@ -61,10 +57,10 @@ private:
   Object_A_i object_A_i_;
 
   /// Number of commandline arguments.
-  int argc_;
+  int argc_ {};
 
   /// commandline arguments.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 };
 
 #endif /* _TRIANGLE_TEST_OBJECT_A_SERVER_H */

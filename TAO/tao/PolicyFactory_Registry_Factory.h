@@ -1,10 +1,7 @@
-// ================================================================
 /**
- *  @file   PolicyFactory_Registry_Factory.h
- *
+ *  @file PolicyFactory_Registry_Factory.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-// ================================================================
 
 #ifndef TAO_POLICYFACTORY_REGISTRY_FACTORY_H
 #define TAO_POLICYFACTORY_REGISTRY_FACTORY_H
@@ -34,9 +31,9 @@ class TAO_Export TAO_PolicyFactory_Registry_Factory :
   public ACE_Service_Object
 {
 public:
-  virtual ~TAO_PolicyFactory_Registry_Factory ();
+  ~TAO_PolicyFactory_Registry_Factory () override;
 
-  virtual TAO::PolicyFactory_Registry_Adapter* create () = 0;
+  virtual TAO::PolicyFactory_Registry_Adapter *create () = 0;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
- *
- *  This is the client for the UDP test.
- *
+ *  @file client.cpp
+ *  @brief This is the client for the UDP test.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
-
 
 #include "UDPC.h"
 
@@ -19,20 +13,24 @@
 
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
+#include <memory>
 
 // The following include file forces DIOP to be linked into the
 // executable and initialized for static builds.
 #include "tao/Strategies/advanced_resource.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-unsigned int msec = 500;
-unsigned int iterations = 1;
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  unsigned int msec {500};
+  unsigned int iterations {1};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("dk:t:i:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -41,13 +39,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ++TAO_debug_level;
         break;
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
       case 't':
-        msec = ACE_OS::atoi (get_opts.opt_arg ());
+        options.msec = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'i':
-        iterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case '?':
       default:
@@ -66,63 +64,62 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
+      {
         return 1;
+      }
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
 
-      UDP_var udp_var =
-        UDP::_narrow (object.in ());
+      UDP_var const udp_var = UDP::_narrow (object.in ());
 
       if (CORBA::is_nil (udp_var.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Object reference <%s> is nil.\n",
-                           ior),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Object reference <%s> is nil.\n",
+                             options.ior),
+                            1);
+        }
 
       // Activate POA to handle the call back.
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
       // Instantiate reply handler
       UDP_i udp_i (orb.in ());
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (&udp_i);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (udp_i));
 
-      CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      UDP_var udpHandler_var =
-        UDP::_narrow (object_act.in ());
+      UDP_var const udpHandler_var = UDP::_narrow (object_act.in ());
 
       // Instantiate client
       UDP_Client_i *client = new UDP_Client_i (orb.in (),
                                                udp_var.in (),
                                                udpHandler_var.in (),
-                                               msec,
-                                               iterations);
+                                               options.msec,
+                                               options.iterations);
 
       // let the client run in a separate thread
       client->activate ();
@@ -144,7 +141,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // event loop.
       delete client;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

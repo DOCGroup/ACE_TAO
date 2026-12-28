@@ -2,6 +2,7 @@
 #include "tao/PortableServer/Upcall_Command.h"
 #include "tao/PortableServer/Collocated_Arguments_Converter.h"
 #include "tao/SystemException.h"
+#include <memory>
 
 #if TAO_HAS_INTERCEPTORS == 1
 # include "tao/ServerRequestInterceptor_Adapter.h"
@@ -33,7 +34,7 @@ TAO::Upcall_Wrapper::upcall (TAO_ServerRequest & server_request,
                              )
 {
   if (server_request.collocated ()
-    && server_request.operation_details ()->cac () != 0)
+    && server_request.operation_details ()->cac () != nullptr)
     {
       server_request.operation_details ()->cac ()->convert_request (
         server_request, args, nargs);
@@ -80,7 +81,7 @@ TAO::Upcall_Wrapper::upcall (TAO_ServerRequest & server_request,
     {
       {
 #if TAO_HAS_INTERCEPTORS == 1
-        if (interceptor_adapter != 0)
+        if (interceptor_adapter != nullptr)
           {
             // Invoke intermediate server side interception points.
             interceptor_adapter->receive_request (server_request,
@@ -93,10 +94,10 @@ TAO::Upcall_Wrapper::upcall (TAO_ServerRequest & server_request,
 
         // Don't bother performing the upcall if an interceptor caused a
         // location forward.
-        CORBA::Object_var forward_to = server_request.forward_location ();
+        CORBA::Object_var const forward_to = server_request.forward_location ();
         if (!server_request.is_forwarded ())
           {
-            if (interceptor_adapter != 0)
+            if (interceptor_adapter != nullptr)
               {
                 interceptor_adapter->execute_command (server_request, command);
               }
@@ -111,7 +112,7 @@ TAO::Upcall_Wrapper::upcall (TAO_ServerRequest & server_request,
 #endif /* TAO_HAS_INTERCEPTORS */
       }
 #if TAO_HAS_INTERCEPTORS == 1
-      if (interceptor_adapter == 0)
+      if (interceptor_adapter == nullptr)
         {
           server_request.pi_reply_status (PortableInterceptor::SUCCESSFUL);
         }
@@ -127,7 +128,7 @@ TAO::Upcall_Wrapper::upcall (TAO_ServerRequest & server_request,
           // emptied by the send_other() interception point.  Note that
           // we'd still need to avoid resetting the reply status to
           // SUCCESSFUL, however.
-          CORBA::Object_var forward_to_after = server_request.forward_location ();
+          CORBA::Object_var const forward_to_after = server_request.forward_location ();
           if (!server_request.is_forwarded ())
             {
               // No location forward by interceptors and successful upcall.
@@ -152,9 +153,9 @@ TAO::Upcall_Wrapper::upcall (TAO_ServerRequest & server_request,
         PortableInterceptor::SYSTEM_EXCEPTION;
 
 #if TAO_HAS_INTERCEPTORS == 1
-      server_request.caught_exception (&ex);
+      server_request.caught_exception (std::addressof (ex));
 
-      if (interceptor_adapter != 0)
+      if (interceptor_adapter != nullptr)
         {
           interceptor_adapter->send_exception (server_request,
                                                the_args,
@@ -171,12 +172,12 @@ TAO::Upcall_Wrapper::upcall (TAO_ServerRequest & server_request,
           || status == PortableInterceptor::USER_EXCEPTION)
         {
           if (server_request.collocated ()
-               && server_request.operation_details ()->cac () != 0)
+               && server_request.operation_details ()->cac () != nullptr)
             {
               // If we have a cac it will handle the exception and no
               // need to do any further processing
               server_request.operation_details ()->cac ()->handle_corba_exception (
-                server_request, &ex);
+                server_request, std::addressof (ex));
               return;
             }
           else
@@ -205,7 +206,7 @@ TAO::Upcall_Wrapper::upcall (TAO_ServerRequest & server_request,
     }
 
   if (server_request.collocated ()
-    && server_request.operation_details ()->cac () != 0)
+    && server_request.operation_details ()->cac () != nullptr)
     {
       server_request.operation_details ()->cac ()->convert_reply (
         server_request, args, nargs);

@@ -12,7 +12,7 @@
 HTTP_Handler::HTTP_Handler (JAWS_IO &io,
                             HTTP_Handler_Factory &factory)
   : factory_ (factory),
-    request_data_ (0),
+    request_data_ {},
     handle_ (ACE_INVALID_HANDLE),
     response_ (io, request_),
     io_ (io)
@@ -40,7 +40,9 @@ HTTP_Handler::open (ACE_HANDLE handle,
                                    sizeof sockbufsize);
 
   if (result == -1)
+  {
     ACE_ERROR ((LM_ERROR, "%p\n", "SO_RCVBUF"));
+  }
 
   sockbufsize = HTTP_Handler::MAX_SOCKBUFSIZE;
 
@@ -50,7 +52,9 @@ HTTP_Handler::open (ACE_HANDLE handle,
                                (char *) &sockbufsize,
                                sizeof sockbufsize);
   if (result == -1)
+  {
     ACE_ERROR ((LM_ERROR, "%p\n", "SO_SNDBUF"));
+  }
 
   this->handle_ = handle;
   this->io_.handle (this->handle_);
@@ -81,7 +85,7 @@ HTTP_Handler::read_complete (ACE_Message_Block &message_block)
 
           this->io_.read (message_block, next_read_size);
         }
-      while (0);
+      while (false);
       break;
 
     default:
@@ -234,17 +238,13 @@ HTTP_Handler::done ()
   this->factory_.destroy_http_handler (*this, this->io_);
 }
 
-HTTP_Handler_Factory::~HTTP_Handler_Factory ()
-{
-}
-
 HTTP_Handler *
 Synch_HTTP_Handler_Factory::create_http_handler ()
 {
   JAWS_Synch_IO *io;
-  ACE_NEW_RETURN (io, JAWS_Synch_IO, 0);
-  HTTP_Handler *handler;
-  ACE_NEW_RETURN (handler, HTTP_Handler (*io, *this), 0);
+  ACE_NEW_RETURN (io, JAWS_Synch_IO, nullptr);
+  HTTP_Handler *handler {};
+  ACE_NEW_RETURN (handler, HTTP_Handler (*io, *this), nullptr);
 
   return handler;
 }
@@ -257,15 +257,13 @@ Synch_HTTP_Handler_Factory::destroy_http_handler (HTTP_Handler &handler,
   delete &handler;
 }
 
-//-------------SYNCH IO no Cache
-
 HTTP_Handler *
 No_Cache_Synch_HTTP_Handler_Factory::create_http_handler ()
 {
   JAWS_Synch_IO_No_Cache *io = 0;
   ACE_NEW_RETURN (io, JAWS_Synch_IO_No_Cache, 0);
-  HTTP_Handler *handler = 0;
-  ACE_NEW_RETURN (handler, HTTP_Handler (*io, *this), 0);
+  HTTP_Handler *handler {};
+  ACE_NEW_RETURN (handler, HTTP_Handler (*io, *this), nullptr);
 
   return handler;
 }
@@ -277,8 +275,6 @@ No_Cache_Synch_HTTP_Handler_Factory::destroy_http_handler (HTTP_Handler &handler
   delete &io;
   delete &handler;
 }
-
-//----------------
 
 // This only works on Win32
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO)
@@ -305,6 +301,6 @@ Asynch_HTTP_Handler_Factory::destroy_http_handler (HTTP_Handler &handler,
 HTTP_Handler *
 Asynch_HTTP_Handler_Factory::create_http_handler ()
 {
-  return 0;
+  return nullptr;
 }
 #endif /* ACE_HAS_WIN32_OVERLAPPED_IO */

@@ -8,7 +8,7 @@
 
 #if defined (ACE_HAS_THREADS)
 
-static const int DEFAULT_ITERATIONS = 100000000;
+static constexpr int DEFAULT_ITERATIONS = 100000000;
 
 enum
 {
@@ -18,24 +18,24 @@ enum
 };
 
 ACE_Thread_Mutex lock_;
-typedef void (*guard_func)();
+using guard_func = void (*) ();
 int test_type = TEST_GUARD;
-int dummy = 0;
+int dummy {};
 
 void guard ()
 {
   ACE_GUARD (ACE_Thread_Mutex, _ace_mon, lock_);
-  dummy++;
+  ++dummy;
 }
 
 // FUZZ: disable check_for_ACE_Guard
-const char *test_name[TEST_END] = { "ACE_Guard" };
+char const *test_name[TEST_END] = { "ACE_Guard" };
 // FUZZ: enable check_for_ACE_Guard
 
 guard_func test_function=guard;
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_Profile_Timer timer;
 
@@ -44,7 +44,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   int iterations = DEFAULT_ITERATIONS;
   int c, i;
 
-  while ((c = get_opt()) != -1)
+  while ((c = get_opt ()) != -1)
     switch (c)
       {
       case 'g':
@@ -67,7 +67,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   // binding).
 
   for (i = 0; i < iterations; i++)
-    test_function ();
+    {
+      test_function ();
+    }
 
   timer.stop ();
 

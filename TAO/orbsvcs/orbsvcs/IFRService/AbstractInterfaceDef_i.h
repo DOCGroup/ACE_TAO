@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    AbstractInterfaceDef_i.h
- *
- *  AbstractInterfaceDef servant class.
- *
+ *  @file AbstractInterfaceDef_i.h
+ *  @brief AbstractInterfaceDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_ABSTRACTINTERFACEDEF_I_H
 #define TAO_ABSTRACTINTERFACEDEF_I_H
@@ -36,23 +28,16 @@ class TAO_IFRService_Export TAO_AbstractInterfaceDef_i
   : public virtual TAO_InterfaceDef_i
 {
 public:
-  /// Constructor
-  TAO_AbstractInterfaceDef_i (TAO_Repository_i *repo);
+  explicit TAO_AbstractInterfaceDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_AbstractInterfaceDef_i ();
+  ~TAO_AbstractInterfaceDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind (
-    );
+  CORBA::DefinitionKind def_kind () override;
 
-  virtual CORBA::Boolean is_a (
-      const char *interface_id
-    );
+  CORBA::Boolean is_a (char const *interface_id) override;
 
-  CORBA::Boolean is_a_i (
-      const char *interface_id
-    );
+  CORBA::Boolean is_a_i (char const *interface_id);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
@@ -62,5 +47,4 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 #endif /* _MSC_VER */
 
 #endif /* TAO_ABSTRACTINTERFACEDEF_I_H */
-
 

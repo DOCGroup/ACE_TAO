@@ -3,16 +3,18 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/Argv_Type_Converter.h"
 
-NamingTask::NamingTask (const char* orbname, int argc, ACE_TCHAR **argv, unsigned short port)
+NamingTask::NamingTask (char const *orbname, int argc, ACE_TCHAR **argv, unsigned short port)
  : initialized_(false)
 {
   ACE_TCHAR **my_argv = new ACE_TCHAR *[argc + 2];
   ACE_TCHAR buf[128];
-  int my_argc = 0;
-  for(; my_argc<argc ;++my_argc)
-    my_argv[my_argc] = argv[my_argc];
+  int my_argc {};
+  for (; my_argc < argc; ++my_argc)
+    {
+      my_argv[my_argc] = argv[my_argc];
+    }
   ACE_OS::sprintf (buf, ACE_TEXT ("iiop://localhost:%d"), port);
-  const ACE_TCHAR* epopt = ACE_TEXT ("-ORBEndpoint");
+  ACE_TCHAR const *epopt = ACE_TEXT ("-ORBEndpoint");
   my_argv[my_argc++] = const_cast<ACE_TCHAR *> (epopt);
   my_argv[my_argc++] = buf;
 
@@ -25,27 +27,27 @@ void NamingTask::waitInit ()
 {
   // Wait for Naming Service initialized.
   while (! initialized_) {
-    ACE_OS::sleep(ACE_Time_Value(0, 100 * 1000));
+    ACE_OS::sleep (ACE_Time_Value (0, 100 * 1000));
   }
 }
 
-void NamingTask::end()
+void NamingTask::end ()
 {
-  orb_->shutdown(0);
-  this->wait();
+  orb_->shutdown(false);
+  this->wait ();
 }
 
-const char* NamingTask::ior()
+char const *NamingTask::ior ()
 {
   return ior_.in ();
 }
 
-int NamingTask::svc()
+int NamingTask::svc ()
 {
   try {
     // Get reference to Root POA
-    CORBA::Object_var obj = orb_->resolve_initial_references("RootPOA");
-    PortableServer::POA_var poa = PortableServer::POA::_narrow(obj.in());
+    CORBA::Object_var const obj = orb_->resolve_initial_references("RootPOA");
+    PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
     // Activate POA Manager
     PortableServer::POAManager_var poaManager = poa->the_POAManager();
@@ -55,7 +57,7 @@ int NamingTask::svc()
     // We are not going to look for other naming servers
     TAO_Naming_Server naming;
     if (naming.init(orb_.in(),
-                    poa.in(),
+                    poa.in (),
                     ACE_DEFAULT_MAP_SIZE,
                     0,
                     0,
@@ -75,10 +77,10 @@ int NamingTask::svc()
       ACE_ERROR ((LM_ERROR, "Unable to initialize the Naming Service.\n"));
     }
   }
-  catch (const CORBA::Exception& ex)
-  {
+  catch (CORBA::Exception const &ex)
+    {
       ex._tao_print_exception ("NamingTask::svc() CORBA::Exception: ");
-  }
+    }
 
   return -1;
 }

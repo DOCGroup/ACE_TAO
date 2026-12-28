@@ -5,7 +5,6 @@
 #include "ace/ACE.h"
 
 
-// Constructor.
 Nestea_Client_i::Nestea_Client_i ()
   : argc_ (0)
   , argv_ (0)
@@ -22,13 +21,13 @@ int
 Nestea_Client_i::parse_args ()
 {
   ACE_Get_Opt get_opts (argc_, argv_, ACE_TEXT("dsn:k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'd':  // debug flag
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'k':  // ior provide on command line
         delete [] this->server_key_;
@@ -107,7 +106,9 @@ Nestea_Client_i::init (int argc, ACE_TCHAR **argv)
 
       // Parse command line and verify parameters.
       if (this->parse_args () == -1)
+      {
         return -1;
+      }
 
       if (this->server_key_ == 0)
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -118,13 +119,15 @@ Nestea_Client_i::init (int argc, ACE_TCHAR **argv)
       CORBA::Object_var server_object =
         this->orb_->string_to_object (this->server_key_);
 
-      this->server_ = Nestea_Bookshelf::_narrow (server_object.in());
+      this->server_ = Nestea_Bookshelf::_narrow (server_object.in ());
 
       if (CORBA::is_nil (server_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-          "Error: invalid server key <%s>\n", this->server_key_), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+            "Error: invalid server key <%s>\n", this->server_key_), -1);
+        }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Nestea_Client_i::init");
       return -1;

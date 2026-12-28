@@ -1,27 +1,32 @@
-//=============================================================================
 /**
- *  @file    facet_ami_exs.cpp
+ *  @file facet_ami_exs.cpp
  *
- *  Visitor generating code for facets in the AMI connector
+ *  @brief Visitor generating code for facets in the AMI connector
  *  impl source.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "connector.h"
+
+#include <string>
+
 #include "ast_generator.h"
 #include "be_predefined_type.h"
 
-be_visitor_facet_ami_exs::be_visitor_facet_ami_exs (
-      be_visitor_context *ctx)
-  : be_visitor_component_scope (ctx),
-    for_reply_handler_ (true),
-    sync_(false)
+namespace
 {
+  std::string
+  remove_ami4ccm_prefix (std::string const& name)
+  {
+    std::string const prefix = "AMI4CCM_";
+    return name.size () >= prefix.size () ? name.substr (prefix.size ()) : std::string {};
+  }
 }
 
-be_visitor_facet_ami_exs::~be_visitor_facet_ami_exs ()
+be_visitor_facet_ami_exs::be_visitor_facet_ami_exs (
+      be_visitor_context *ctx)
+  : be_visitor_component_scope (ctx)
 {
 }
 
@@ -74,7 +79,7 @@ be_visitor_facet_ami_exs::visit_attribute (be_attribute *node)
                          node->name (),
                          false,
                          false);
-  get_op.set_name ((UTL_IdList *) node->name ()->copy ());
+  get_op.set_name (static_cast<UTL_IdList *> (node->name ()->copy ()));
   if (this->visit_operation (&get_op) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -103,7 +108,7 @@ be_visitor_facet_ami_exs::visit_attribute (be_attribute *node)
                                            node->field_type (),
                                            node->name ());
 
-  arg->set_name ((UTL_IdList *) node->name ()->copy ());
+  arg->set_name (static_cast<UTL_IdList *> (node->name ()->copy ()));
 
   // Create the operation.
   be_operation set_op (&rt,
@@ -112,7 +117,7 @@ be_visitor_facet_ami_exs::visit_attribute (be_attribute *node)
                        false,
                        false);
 
-  set_op.set_name ((UTL_IdList *) node->name ()->copy ());
+  set_op.set_name (static_cast<UTL_IdList *> (node->name ()->copy ()));
   set_op.be_add_argument (arg);
 
   if (this->visit_operation (&set_op) == -1)
@@ -170,7 +175,9 @@ be_visitor_facet_ami_exs::visit_operation (be_operation *node)
       return this->gen_facet_executor_op (node);
     }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 int
@@ -204,30 +211,29 @@ void
 be_visitor_facet_ami_exs::init ()
 {
   UTL_Scope *s = this->iface_->defined_in ();
-  ACE_CString handler_str (
+  std::string handler_str (
     ScopeAsDecl (this->iface_->defined_in ())->full_name ());
   handler_str += "::AMI_";
-  ACE_CString tmp (this->iface_->local_name ());
-  handler_str += tmp.substr (ACE_OS::strlen ("AMI4CCM_"));
+  std::string const iface_name = this->iface_->local_name ();
+  handler_str += remove_ami4ccm_prefix (iface_name);
   handler_str += "Handler";
 
-  UTL_ScopedName *sn =
-    FE_Utils::string_to_scoped_name (handler_str.c_str ());
-  AST_Decl *d = s->lookup_by_name (sn, true);
-
-  sn->destroy ();
-  delete sn;
-  sn = nullptr;
-
+  FE_Utils::Scoped_Name_Owner sn =
+    FE_Utils::string_to_scoped_name_owner (handler_str);
+  AST_Decl *d = s->lookup_by_name (sn.get (), true);
+  sn.reset ();
 
   be_interface *callback_iface =
     dynamic_cast<be_interface*> (d);
 
   if (callback_iface == nullptr)
-   this->sync_ = true;
+    {
+      this->sync_ = true;
+    }
   else
-    this->sync_ = false;
-
+    {
+      this->sync_ = false;
+    }
 }
 int
 be_visitor_facet_ami_exs::gen_reply_handler_class ()
@@ -236,16 +242,17 @@ be_visitor_facet_ami_exs::gen_reply_handler_class ()
 
   this->init ();
   if (this->sync_)
-    return 0;
+    {
+      return 0;
+    }
 
-
-  const char *suffix = "_reply_handler";
+  std::string const suffix = "_reply_handler";
   UTL_Scope *s = this->iface_->defined_in ();
   AST_Decl *scope = ScopeAsDecl (s);
-  const char *scope_name = scope->full_name ();
-  bool global = (scope->node_type () == AST_Decl::NT_root);
-  const char *smart_scope = (global ? "" : "::");
-  const char *iface_name = this->iface_->local_name ();
+  std::string const scope_name = scope->full_name ();
+  bool const global = (scope->node_type () == AST_Decl::NT_root);
+  std::string const smart_scope = global ? "" : "::";
+  std::string const iface_name = this->iface_->local_name ();
 
   os_ << be_nl
       << iface_name << suffix << "::"
@@ -275,30 +282,25 @@ be_visitor_facet_ami_exs::gen_reply_handler_class ()
   /// So to get the correct *_excep operation signatures, we
   /// visit the scope of the AMI_xxxHandler interface generated
   /// by -GC, which must be applied to this IDL file.
-  ACE_CString handler_str (
+  std::string handler_str (
     ScopeAsDecl (this->iface_->defined_in ())->full_name ());
   handler_str += "::AMI_";
-  ACE_CString tmp (this->iface_->local_name ());
-  handler_str += tmp.substr (ACE_OS::strlen ("AMI4CCM_"));
+  handler_str += remove_ami4ccm_prefix (iface_name);
   handler_str += "Handler";
 
-  UTL_ScopedName *sn =
-    FE_Utils::string_to_scoped_name (handler_str.c_str ());
-  AST_Decl *d = s->lookup_by_name (sn, true);
-
-  sn->destroy ();
-  delete sn;
-  sn = nullptr;
-
+  FE_Utils::Scoped_Name_Owner sn =
+    FE_Utils::string_to_scoped_name_owner (handler_str);
+  AST_Decl *d = s->lookup_by_name (sn.get (), true);
+  sn.reset ();
 
   be_interface *callback_iface =
     dynamic_cast<be_interface*> (d);
 
   /// The overload of traverse_inheritance_graph() used here
   /// doesn't automatically prime the queues.
-  callback_iface->get_insert_queue ().reset ();
-  callback_iface->get_del_queue ().reset ();
-  callback_iface->get_insert_queue ().enqueue_tail (callback_iface);
+  callback_iface->get_insert_queue ().clear ();
+  callback_iface->get_del_queue ().clear ();
+  callback_iface->get_insert_queue ().push_back (callback_iface);
 
   Facet_AMI_Exec_Op_Attr_Generator op_attr_gen (this);
 
@@ -326,10 +328,8 @@ be_visitor_facet_ami_exs::gen_facet_executor_class ()
 {
   this->for_reply_handler_ = false;
 
-  const char *suffix = "_exec_i";
-  const char *scope_name =
-    ScopeAsDecl (this->iface_->defined_in ())->full_name ();
-  const char *iface_name = this->iface_->local_name ();
+  std::string const suffix = "_exec_i";
+  std::string const iface_name = this->iface_->local_name ();
 
   os_ << be_nl_2
       << iface_name << suffix << "::"
@@ -343,32 +343,37 @@ be_visitor_facet_ami_exs::gen_facet_executor_class ()
       << "{" << be_nl
       << "}";
 
-    ACE_CString handler_str (
-    ScopeAsDecl (this->iface_->defined_in ())->full_name ());
-    ACE_CString tmp (this->iface_->local_name ());
+    std::string handler_str (
+      ScopeAsDecl (this->iface_->defined_in ())->full_name ());
     handler_str += "::";
-    handler_str += tmp;
+    handler_str += iface_name;
 
     UTL_Scope *ss = this->iface_->defined_in();
-    UTL_ScopedName *sn =
-       FE_Utils::string_to_scoped_name (handler_str.c_str ());
-    AST_Decl *d = ss->lookup_by_name (sn, true);
-
-    sn->destroy ();
-    delete sn;
-    sn = nullptr;
+    FE_Utils::Scoped_Name_Owner sn =
+      FE_Utils::string_to_scoped_name_owner (handler_str);
+    AST_Decl *d = ss->lookup_by_name (sn.get (), true);
+    sn.reset ();
 
     be_interface *sync_iface =
        dynamic_cast<be_interface*> (d);
 
+    if (sync_iface == nullptr)
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("be_visitor_facet_ami_exs::")
+                           ACE_TEXT ("gen_facet_executor_class - ")
+                           ACE_TEXT ("invalid synchronous interface\n")),
+                          -1);
+      }
+
     /// The overload of traverse_inheritance_graph() used here
     /// doesn't automatically prime the queues.
-    sync_iface->get_insert_queue ().reset ();
-    sync_iface->get_del_queue ().reset ();
-    sync_iface->get_insert_queue ().enqueue_tail (sync_iface);
+    sync_iface->get_insert_queue ().clear ();
+    sync_iface->get_del_queue ().clear ();
+    sync_iface->get_insert_queue ().push_back (sync_iface);
 
     Facet_AMI_Exec_Op_Attr_Generator op_attr_gen (this);
-    int status =
+    int const status =
            sync_iface->traverse_inheritance_graph(
                op_attr_gen,
                &os_,
@@ -384,14 +389,10 @@ be_visitor_facet_ami_exs::gen_facet_executor_class ()
                         ACE_TEXT ("interface failed\n")));
       }
 
-  ACE_CString scope_str (scope_name, nullptr, false);
-
-  const char *container_type = be_global->ciao_container_type ();
-
   os_ << be_nl_2
       << "void" << be_nl
       << iface_name << "_exec_i::set_"
-      << tao_cg->downcase (container_type)
+      << tao_cg->downcase (be_global->ciao_container_type ())
       << "_context ("
       << be_idt_nl
       << "::Components::" << be_global->ciao_container_type ()
@@ -410,9 +411,9 @@ be_visitor_facet_ami_exs::gen_facet_executor_class ()
       << "}";
 
   AST_Decl *s = ScopeAsDecl (this->node_->defined_in ());
-  bool is_global =
+  bool const is_global =
    (s->node_type () == AST_Decl::NT_root);
-  const char *smart_scope = (is_global ? "" : "::");
+  std::string const smart_scope = is_global ? "" : "::";
 
   os_ << be_nl_2
       << "::CORBA::Object_ptr" << be_nl
@@ -464,7 +465,7 @@ be_visitor_facet_ami_exs::gen_reply_hander_op (be_operation *node)
     }
 
   int const c = node->argument_count ();
-  bool is_excep = false;
+  bool is_excep {};
 
   if (c == 1)
     {
@@ -473,7 +474,7 @@ be_visitor_facet_ami_exs::gen_reply_hander_op (be_operation *node)
       AST_Argument *arg =
         dynamic_cast<AST_Argument*> (d);
       AST_Type *t = arg->field_type ();
-      ACE_CString type_name = t->full_name ();
+      std::string const type_name = t->full_name ();
 
       if (type_name == "Messaging::ExceptionHolder")
         {
@@ -532,8 +533,12 @@ int
 be_visitor_facet_ami_exs::gen_facet_executor_op (be_operation *node)
 {
   // do not handle not sendc operations.
-  if (ACE_OS::strstr (node->local_name()->get_string (), "sendc_")== nullptr)
-     return 0;
+  std::string const& local_name =
+    node->local_name ()->get_string ();
+  if (local_name.find ("sendc_") == std::string::npos)
+    {
+      return 0;
+    }
 
     os_ << be_nl_2
       << "void" << be_nl
@@ -553,14 +558,11 @@ be_visitor_facet_ami_exs::gen_facet_executor_op (be_operation *node)
     }
 
   AST_Decl *scope = ScopeAsDecl (this->iface_->defined_in ());
-  bool global = (scope->node_type () == AST_Decl::NT_root);
-  const char *smart_scope = (global ? "" : "::");
+  bool const global = (scope->node_type () == AST_Decl::NT_root);
+  std::string const smart_scope = global ? "" : "::";
 
-  const char *prefix = "AMI4CCM_";
-  ACE_CString iface_str (this->iface_->local_name ());
-  ACE_CString orig_iface_str (
-    iface_str.substr (ACE_OS::strlen (prefix)));
-  const char *orig_iface_name = orig_iface_str.c_str ();
+  std::string const iface_name = this->iface_->local_name ();
+  std::string const orig_iface_name = remove_ami4ccm_prefix (iface_name);
 
   os_ << be_nl
       << "{" << be_idt_nl
@@ -582,7 +584,7 @@ be_visitor_facet_ami_exs::gen_facet_executor_op (be_operation *node)
       << "this->context_->resolve_service_reference (\"POA\");" << be_uidt_nl
       << "::PortableServer::POA_var poa =" << be_idt_nl
       << "::PortableServer::POA::_narrow (objvar.in ());" << be_uidt_nl
-      << this->iface_->local_name () << "_reply_handler *handler = 0;"
+      << this->iface_->local_name () << "_reply_handler *handler {};"
       << be_nl
       << "ACE_NEW (handler," << be_nl
       << "         " << this->iface_->local_name ()
@@ -641,7 +643,9 @@ int
 be_visitor_facet_ami_exs::gen_facet_executor_sync_op (be_operation *node)
 {
    if (node->is_sendc_ami())
-     return 0;
+     {
+       return 0;
+     }
 
    os_ << be_nl_2;
   // generate the return type.
@@ -685,19 +689,20 @@ be_visitor_facet_ami_exs::gen_facet_executor_sync_op (be_operation *node)
     }
 
   AST_Decl *scope = ScopeAsDecl (this->iface_->defined_in ());
-  bool global = (scope->node_type () == AST_Decl::NT_root);
-  const char *smart_scope = (global ? "" : "::");
+  bool const global = (scope->node_type () == AST_Decl::NT_root);
+  std::string const smart_scope = global ? "" : "::";
 
-  ACE_CString iface_str (this->iface_->local_name ());
-  const char *orig_iface_name = iface_str.c_str ();
+  std::string const orig_iface_name = this->iface_->local_name ();
   os_ << be_nl
       << "{" << be_idt_nl;
 
-  AST_PredefinedType *pdt = nullptr;
+  AST_PredefinedType *pdt {};
   pdt = dynamic_cast<AST_PredefinedType*> (bt);
   bool ret = true;
   if ((pdt != nullptr) && (pdt->pt () == AST_PredefinedType::PT_void))
-    ret =false;
+    {
+      ret =false;
+    }
 
   os_  << "::" << scope->full_name () << smart_scope
       << orig_iface_name << "_var receptacle_objref =" << be_idt_nl
@@ -740,7 +745,6 @@ be_visitor_facet_ami_exs::gen_facet_executor_sync_op (be_operation *node)
 
   return 0;
 }
-// ==================================================
 
 Facet_AMI_Exec_Op_Attr_Generator::Facet_AMI_Exec_Op_Attr_Generator (
       be_visitor_scope * visitor)
@@ -755,5 +759,4 @@ Facet_AMI_Exec_Op_Attr_Generator::emit (be_interface * /*derived_interface*/,
 {
   return visitor_->visit_scope (base_interface);
 }
-
 

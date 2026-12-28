@@ -26,9 +26,7 @@ be_mirror_port::be_mirror_port (
 {
 }
 
-be_mirror_port::~be_mirror_port ()
-{
-}
+be_mirror_port::~be_mirror_port () = default;
 
 void
 be_mirror_port::destroy ()
@@ -36,7 +34,6 @@ be_mirror_port::destroy ()
   this->AST_Mirror_Port::destroy ();
   this->be_extended_port::destroy ();
 }
-
 
 int
 be_mirror_port::accept (be_visitor *visitor)

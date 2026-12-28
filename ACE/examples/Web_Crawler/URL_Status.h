@@ -1,13 +1,7 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    URL_Status.h
- *
+ *  @file URL_Status.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef _URL_STATUS_H
 #define _URL_STATUS_H
@@ -45,8 +39,8 @@ public:
   };
 
   URL_Status (STATUS_CODE = STATUS_INSUFFICIENT_DATA);
-  URL_Status (const URL_Status &) = default;
-  URL_Status& operator= (const URL_Status&) = default;
+  URL_Status (URL_Status const &) = default;
+  URL_Status& operator= (URL_Status const &) = default;
 
   STATUS_CODE status () const;
   void status (int);

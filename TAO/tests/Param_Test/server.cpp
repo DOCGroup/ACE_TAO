@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    server.cpp
- *
+ *  @file server.cpp
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "param_test_i.h"
 #include "tao/Codeset/Codeset.h"
@@ -14,15 +9,18 @@
 #include "ace/Get_Opt.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
 // Parses the command line arguments and returns an error status.
-static FILE *ior_output_file = 0;
-static const ACE_TCHAR *ior_output_filename = ACE_TEXT("test.ior");
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_filename {ACE_TEXT ("test.ior")};
+};
 
 static int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("do:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("do:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -32,7 +30,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         TAO_debug_level++;
         break;
       case 'o':
-        ior_output_filename = get_opts.opt_arg ();
+        options.ior_output_filename = get_opts.opt_arg ();
         break;
       case '?':
       default:
@@ -48,15 +46,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
 // Standard command line parsing utilities used.
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   Param_Test_i *param_test = 0;
 
   try
     {
-      const char *orb_name = "";
-      CORBA::ORB_var orb_ptr =
-        CORBA::ORB_init (argc, argv, orb_name);
+      char const * const orb_name = "";
+      CORBA::ORB_var const orb_ptr = CORBA::ORB_init (argc, argv, orb_name);
 
       CORBA::Object_var temp; // holder for the myriad of times we get
                               // an object which we then have to narrow.
@@ -64,15 +62,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Get the Root POA
       temp = orb_ptr->resolve_initial_references ("RootPOA");
 
-      if (CORBA::is_nil (temp.in()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P|%t) Unable to get root poa reference.\n"),
-                          1);
+      if (CORBA::is_nil (temp.in ()))
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%P|%t) Unable to get root poa reference.\n"),
+                            1);
+        }
 
-      PortableServer::POA_var oa_ptr = PortableServer::POA::_narrow (temp.in());
+      PortableServer::POA_var const oa_ptr = PortableServer::POA::_narrow (temp.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        oa_ptr->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = oa_ptr->the_POAManager ();
 
       CORBA::PolicyList policies (2);
       policies.length (2);
@@ -84,13 +83,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // We use a different POA, otherwise the user would have to
       // change the object key each time it invokes the server.
-      PortableServer::POA_var good_poa =
-        oa_ptr->create_POA ("child_poa",
-                            poa_manager.in (),
-                            policies);
+      PortableServer::POA_var const good_poa = oa_ptr->create_POA ("child_poa", poa_manager.in (), policies);
 
       // Parse remaining command line and verify parameters.
-      parse_args (argc, argv);
+      parse_args (argc, argv, options);
 
       // initialize a param_test target object and register it with the object
       // adapter
@@ -101,8 +97,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                     orb_ptr.in ()), 1);
 
       // Register with GoodPOA with a specific name
-      PortableServer::ObjectId_var id =
-        PortableServer::string_to_ObjectId ("param_test");
+      PortableServer::ObjectId_var const id = PortableServer::string_to_ObjectId ("param_test");
       good_poa->activate_object_with_id (id.in (),
                                          param_test);
 
@@ -112,8 +107,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       temp = good_poa->id_to_reference (id.in ());
 
-      CORBA::String_var str =
-        orb_ptr->object_to_string (temp.in ());
+      CORBA::String_var const str = orb_ptr->object_to_string (temp.in ());
 
       if (TAO_debug_level > 0)
         {
@@ -122,20 +116,17 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       str.in ()));
         }
 
-      ior_output_file = ACE_OS::fopen (ior_output_filename, "w");
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_output_file (
+          ACE_OS::fopen (options.ior_output_filename, "w"), &ACE_OS::fclose);
 
-      if (ior_output_file == 0)
-        {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to open %s for writing: %p\n",
-                             ior_output_filename),
-                            -1);
-        }
+        if (!ior_output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, "Unable to open %s for writing: %p\n", options.ior_output_filename), -1);
+          }
 
-      ACE_OS::fprintf (ior_output_file,
-                       "%s",
-                       str.in ());
-      ACE_OS::fclose (ior_output_file);
+        ACE_OS::fprintf (ior_output_file.get (), "%s", str.in ());
+      }
 
 
       // Make the POAs controlled by this manager active
@@ -145,14 +136,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       good_poa->destroy (true, true);
 
-      oa_ptr->destroy (1, 1);
+      oa_ptr->destroy (true, true);
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const& sysex)
     {
       sysex._tao_print_exception ("System Exception");
       return -1;
     }
-  catch (const CORBA::UserException& userex)
+  catch (CORBA::UserException const& userex)
     {
       userex._tao_print_exception ("User Exception");
       return -1;

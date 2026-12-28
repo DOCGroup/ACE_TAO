@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file   anyop.cpp
+ *  @file anyop.cpp
  *
- * Modified from anyop.cpp in Param_Test to benchmark Any insertion and
+ * @brief Modified from anyop.cpp in Param_Test to benchmark Any insertion and
  * extraction operators for various IDL types.
  *
  *  @author Carlos O'Ryan Jeff Parsons
  */
-//=============================================================================
-
 
 #include "testC.h"
 #include "tao/debug.h"
@@ -26,7 +22,7 @@
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int priority =
+  int const priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
      + ACE_Sched_Params::priority_max (ACE_SCHED_FIFO)) / 2;
 
@@ -72,7 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
 
-      CORBA::Boolean result = 0;
+      CORBA::Boolean result = false;
       int j;
 
       {
@@ -81,11 +77,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         Param_Test_var param_test =
           TAO::Narrow_Utils<Param_Test>::unchecked_narrow (obj.in ());
-        TAO_Stub *stub = param_test->_stubobj ();
+        TAO_Stub * const stub = param_test->_stubobj ();
         stub->type_id = CORBA::string_dup ("IDL:Param_Test:1.0");
 
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
         for (j = 0; j != n; ++j)
           {
@@ -93,11 +89,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= param_test.in ();
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
                 Param_Test_ptr o;
@@ -110,16 +106,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
                 Param_Test_ptr o;
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -134,7 +130,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         ACE_DEBUG ((LM_DEBUG,
                     "High resolution timer calibration...."));
-        ACE_High_Res_Timer::global_scale_factor_type gsf =
+        ACE_High_Res_Timer::global_scale_factor_type const gsf =
           ACE_High_Res_Timer::global_scale_factor ();
         ACE_DEBUG ((LM_DEBUG,
                     "done\n"));
@@ -153,7 +149,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       {
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
         for (j = 0; j != n; ++j)
           {
@@ -162,11 +158,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= i;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
                 CORBA::Short o;
@@ -179,16 +175,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
                 CORBA::Short o;
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -202,7 +198,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
         ACE_DEBUG ((LM_DEBUG,
                     "High resolution timer calibration...."));
-        ACE_High_Res_Timer::global_scale_factor_type gsf =
+        ACE_High_Res_Timer::global_scale_factor_type const gsf =
           ACE_High_Res_Timer::global_scale_factor ();
         ACE_DEBUG ((LM_DEBUG,
                     "done\n"));
@@ -221,7 +217,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       {
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
         for (j = 0; j != n; ++j)
           {
@@ -230,11 +226,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= i;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
                 CORBA::Long o;
@@ -247,16 +243,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
                 CORBA::Long o;
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -271,7 +267,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         ACE_DEBUG ((LM_DEBUG,
                     "High resolution timer calibration...."));
-        ACE_High_Res_Timer::global_scale_factor_type gsf =
+        ACE_High_Res_Timer::global_scale_factor_type const gsf =
           ACE_High_Res_Timer::global_scale_factor ();
         ACE_DEBUG ((LM_DEBUG,
                     "done\n"));
@@ -290,7 +286,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       {
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
         for (j = 0; j != n; ++j)
           {
@@ -299,11 +295,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= i;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
                 CORBA::Double o;
@@ -316,16 +312,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
                 CORBA::Double o;
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -340,7 +336,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         ACE_DEBUG ((LM_DEBUG,
                     "High resolution timer calibration...."));
-        ACE_High_Res_Timer::global_scale_factor_type gsf =
+        ACE_High_Res_Timer::global_scale_factor_type const gsf =
           ACE_High_Res_Timer::global_scale_factor ();
         ACE_DEBUG ((LM_DEBUG,
                     "done\n"));
@@ -364,11 +360,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         i.s = 5;
         i.o = 255;
         i.f = 2.3f;
-        i.b = 0;
+        i.b = false;
         i.d = 3.1416;
 
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
         for (j = 0; j != n; ++j)
           {
@@ -376,14 +372,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= i;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
-                const Param_Test::Fixed_Struct *o = 0;
+                Param_Test::Fixed_Struct const *o {};
 
                 result = any >>= o;
               }
@@ -391,18 +387,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               {
                 any <<= i;
 
-                const Param_Test::Fixed_Struct *o = 0;
+                Param_Test::Fixed_Struct const *o {};
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -417,7 +413,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         ACE_DEBUG ((LM_DEBUG,
                     "High resolution timer calibration...."));
-        ACE_High_Res_Timer::global_scale_factor_type gsf =
+        ACE_High_Res_Timer::global_scale_factor_type const gsf =
           ACE_High_Res_Timer::global_scale_factor ();
         ACE_DEBUG ((LM_DEBUG,
                     "done\n"));
@@ -436,7 +432,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       {
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
         for (j = 0; j != n; ++j)
           {
             CORBA::Any any;
@@ -449,19 +445,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             i->s = 5;
             i->o = 255;
             i->f = 2.3f;
-            i->b = 0;
+            i->b = false;
             i->d = 3.1416;
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= i;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
-                const Param_Test::Fixed_Struct *o = 0;
+                Param_Test::Fixed_Struct const *o {};
 
                 result = any >>= o;
               }
@@ -469,18 +465,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               {
                 any <<= i;
 
-                const Param_Test::Fixed_Struct *o = 0;
+                Param_Test::Fixed_Struct const *o {};
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -495,7 +491,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         ACE_DEBUG ((LM_DEBUG,
                     "High resolution timer calibration...."));
-        ACE_High_Res_Timer::global_scale_factor_type gsf =
+        ACE_High_Res_Timer::global_scale_factor_type const gsf =
           ACE_High_Res_Timer::global_scale_factor ();
         ACE_DEBUG ((LM_DEBUG,
                     "done\n"));
@@ -513,7 +509,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "\n"));
 
       {
-        CORBA::ULong len = 1024;
+        CORBA::ULong const len = 1024;
         Param_Test::Long_Seq i (len);
         i.length (len);
 
@@ -523,7 +519,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
 
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
         for (j = 0; j != n; ++j)
           {
@@ -531,14 +527,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= i;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
-                const Param_Test::Long_Seq *o = 0;
+                Param_Test::Long_Seq const *o {};
 
                 result = any >>= o;
               }
@@ -546,18 +542,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               {
                 any <<= i;
 
-                const Param_Test::Long_Seq *o = 0;
+                Param_Test::Long_Seq const *o {};
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -572,7 +568,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         ACE_DEBUG ((LM_DEBUG,
                     "High resolution timer calibration...."));
-        ACE_High_Res_Timer::global_scale_factor_type gsf =
+        ACE_High_Res_Timer::global_scale_factor_type const gsf =
           ACE_High_Res_Timer::global_scale_factor ();
         ACE_DEBUG ((LM_DEBUG,
                     "done\n"));
@@ -590,9 +586,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "\n"));
 
       {
-        CORBA::ULong len = 1024;
+        CORBA::ULong const len = 1024;
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
         for (j = 0; j != n; ++j)
           {
             CORBA::Any any;
@@ -609,14 +605,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= i;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
-                const Param_Test::Long_Seq *o = 0;
+                Param_Test::Long_Seq const *o {};
 
                 result = any >>= o;
               }
@@ -624,18 +620,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               {
                 any <<= i;
 
-                const Param_Test::Long_Seq *o = 0;
+                Param_Test::Long_Seq const *o {};
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -650,7 +646,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         ACE_DEBUG ((LM_DEBUG,
                     "High resolution timer calibration...."));
-        ACE_High_Res_Timer::global_scale_factor_type gsf =
+        ACE_High_Res_Timer::global_scale_factor_type const gsf =
           ACE_High_Res_Timer::global_scale_factor ();
         ACE_DEBUG ((LM_DEBUG,
                     "done\n"));
@@ -669,7 +665,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       {
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
         for (j = 0; j != n; ++j)
           {
@@ -679,14 +675,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= i;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
-                const CORBA::Any *o;
+                CORBA::Any const *o {};
                 CORBA::Short oo;
 
                 result = any >>= o;
@@ -696,21 +692,21 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               {
                 any <<= i;
 
-                const CORBA::Any *o;
+                CORBA::Any const *o {};
                 CORBA::Short oo;
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
                 result = *o >>= oo;
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -725,7 +721,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         ACE_DEBUG ((LM_DEBUG,
                     "High resolution timer calibration...."));
-        ACE_High_Res_Timer::global_scale_factor_type gsf =
+        ACE_High_Res_Timer::global_scale_factor_type const gsf =
           ACE_High_Res_Timer::global_scale_factor ();
         ACE_DEBUG ((LM_DEBUG,
                     "done\n"));
@@ -744,7 +740,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       {
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
         for (j = 0; j != n; ++j)
           {
@@ -757,14 +753,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= i;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
-                const CORBA::Any *o;
+                CORBA::Any const *o {};
                 CORBA::Short oo;
 
                 result = any >>= o;
@@ -774,21 +770,21 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               {
                 any <<= i;
 
-                const CORBA::Any *o;
+                CORBA::Any const *o {};
                 CORBA::Short oo;
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
                 result = *o >>= oo;
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -803,7 +799,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         ACE_DEBUG ((LM_DEBUG,
                     "High resolution timer calibration...."));
-        ACE_High_Res_Timer::global_scale_factor_type gsf =
+        ACE_High_Res_Timer::global_scale_factor_type const gsf =
           ACE_High_Res_Timer::global_scale_factor ();
         ACE_DEBUG ((LM_DEBUG,
                     "done\n"));
@@ -822,23 +818,23 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       {
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
         for (j = 0; j != n; ++j)
           {
             CORBA::Any any;
-            const char i[] = "1234567890";
+            char const i[] = "1234567890";
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= i;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
-                const char *o;
+                char const *o {};
 
                 result = any >>= o;
                   }
@@ -846,18 +842,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               {
                 any <<= i;
 
-                const char *o;
+                char const *o {};
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -874,7 +870,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         ACE_DEBUG ((LM_DEBUG,
                     "High resolution timer calibration...."));
-        ACE_High_Res_Timer::global_scale_factor_type gsf =
+        ACE_High_Res_Timer::global_scale_factor_type const gsf =
           ACE_High_Res_Timer::global_scale_factor ();
         ACE_DEBUG ((LM_DEBUG,
                     "done\n"));
@@ -893,31 +889,30 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       {
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
         for (j = 0; j != n; ++j)
           {
             CORBA::Any any;
-            const char i[] = "1234567890";
+            char const i[] = "1234567890";
             any <<= i;
             CORBA::Any copy;
 
-            ACE_hrtime_t start = ACE_OS::gethrtime ();
+            ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
             copy = any;
 
-            ACE_hrtime_t now = ACE_OS::gethrtime ();
+            ACE_hrtime_t const now = ACE_OS::gethrtime ();
             history.sample (now - start);
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         ACE_DEBUG ((LM_DEBUG,
                     "Copy test finished\n"));
         ACE_DEBUG ((LM_DEBUG,
                     "High resolution timer calibration...."));
-        ACE_High_Res_Timer::global_scale_factor_type gsf =
-          ACE_High_Res_Timer::global_scale_factor ();
+        ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
         ACE_DEBUG ((LM_DEBUG,
                     "done\n"));
 

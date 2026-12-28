@@ -1,13 +1,7 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    File_Parser.h
- *
+ *  @file File_Parser.h
  *  @author Doug Schmidt
  */
-//=============================================================================
-
 
 #ifndef _FILE_PARSER
 #define _FILE_PARSER
@@ -21,7 +15,7 @@
 /**
  * @class FPRT
  *
- * @brief This class serves as a namespace for the <Return_Type>.
+ * @brief This class serves as a namespace for the @c Return_Type.
  */
 class FPRT
 {
@@ -41,23 +35,22 @@ public:
  * @class File_Parser
  *
  * @brief Class used to parse the configuration file for the
- * <Consumer_Map>.
+ * @c Consumer_Map.
  */
 template <class ENTRY>
 class File_Parser
 {
 public:
-  /// Destructor.
   virtual ~File_Parser ();
 
-  // = Open and Close the file specified
-  int open (const ACE_TCHAR filename[]);
+  // Open or close the configured input file.
+  int open (ACE_TCHAR const filename[]);
   int close ();
 
+  /// Pure virtual hook for subclasses to fill in an entry using the
+  /// protected parsing methods.
   virtual FPRT::Return_Type read_entry (ENTRY &entry,
                                         int &line_number) = 0;
-  // Pure virtual hook that subclasses override and use the protected
-  // methods to fill in the <entry>.
 
 protected:
   /// Read the next ASCII word.
@@ -67,17 +60,17 @@ protected:
   FPRT::Return_Type getint (ACE_INT32 &value);
 
   /**
-   * Read the next "word," which is demarcated by <delimiter>s.
+   * Read the next "word," which is demarcated by @c delimiters.
    *
    * @@ This function is inherently flawed since it doesn't take a
-   * count of the size of <buf>...
+   * count of the size of @c buf...
    */
   FPRT::Return_Type readword (char buf[]);
 
-  /// Returns true if <ch> is a delimiter, i.e., ' ', ',', or '\t'.
+  /// Returns true if @a ch is a delimiter: a space, comma, or tab.
   int delimiter (char ch);
 
-  /// Returns true if <ch> is the comment character, i.e., '#'.
+  /// Returns true if @a ch is the comment character, i.e., '#'.
   int comments (char ch);
 
   /// Skips to the remainder of a line, e.g., when we find a comment

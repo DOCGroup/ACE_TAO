@@ -1,9 +1,7 @@
-// -*- C++ -*-
-
 #include "Server_ORBInitializer.h"
 #include "server_interceptor.h"
 
-Server_ORBInitializer::Server_ORBInitializer (void)
+Server_ORBInitializer::Server_ORBInitializer ()
 {
 }
 

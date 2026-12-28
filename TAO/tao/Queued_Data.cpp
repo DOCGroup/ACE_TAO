@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/Queued_Data.h"
 #include "tao/debug.h"
 
@@ -34,15 +33,15 @@ clone_mb_nocopy_size (ACE_Message_Block *mb, size_t span_size)
   size_t const aligned_size = ACE_CDR::first_size (span_size + ACE_CDR::MAX_ALIGNMENT);
 
   // Get the allocators
-  ACE_Allocator *data_allocator = nullptr;
-  ACE_Allocator *data_block_allocator = nullptr;
-  ACE_Allocator *message_block_allocator = nullptr;
+  ACE_Allocator *data_allocator {};
+  ACE_Allocator *data_block_allocator {};
+  ACE_Allocator *message_block_allocator {};
   mb->access_allocators (data_allocator,
                          data_block_allocator,
                          message_block_allocator);
 
   // Create a new Message Block
-  ACE_Message_Block *nb = nullptr;
+  ACE_Message_Block *nb {};
   ACE_NEW_MALLOC_RETURN (nb,
                          static_cast<ACE_Message_Block*> (
                                          message_block_allocator->malloc (
@@ -77,7 +76,7 @@ TAO_Queued_Data::make_queued_data (ACE_Allocator *message_buffer_alloc,
                                    ACE_Data_Block *db)
 {
   // Get a node for the queue..
-  TAO_Queued_Data *qd = nullptr;
+  TAO_Queued_Data *qd {};
 
   if (message_buffer_alloc)
     {
@@ -101,19 +100,22 @@ TAO_Queued_Data::make_queued_data (ACE_Allocator *message_buffer_alloc,
     {
       // If this allocation fails, the TAO_Queued_Data will be leaked.
       if (input_cdr_alloc == nullptr)
-        ACE_NEW_RETURN (qd->msg_block_,
-                        ACE_Message_Block (db,
-                                           0,
-                                           input_cdr_alloc),
-                        nullptr);
+        {
+          ACE_NEW_RETURN (qd->msg_block_,
+                          ACE_Message_Block (db,
+                                             0,
+                                             input_cdr_alloc),
+                          nullptr);
+        }
       else
-        ACE_NEW_MALLOC_RETURN (qd->msg_block_,
-                               static_cast<ACE_Message_Block*> (
-                                 input_cdr_alloc->malloc (sizeof (ACE_Message_Block))),
-                               ACE_Message_Block (db,
-                                                  0,
-                                                  input_cdr_alloc),
-                               nullptr);
+        {
+          ACE_NEW_MALLOC_RETURN (qd->msg_block_,
+                                 static_cast<ACE_Message_Block*> (
+                                   input_cdr_alloc->malloc (sizeof (ACE_Message_Block))), ACE_Message_Block (db,
+                                                    0,
+                                                    input_cdr_alloc),
+                                 nullptr);
+        }
 
       ACE_CDR::mb_align (qd->msg_block_);
     }
@@ -151,7 +153,6 @@ TAO_Queued_Data::release (TAO_Queued_Data *qd)
     }
 }
 
-
 TAO_Queued_Data *
 TAO_Queued_Data::duplicate (TAO_Queued_Data &sqd)
 {
@@ -161,15 +162,15 @@ TAO_Queued_Data::duplicate (TAO_Queued_Data &sqd)
   // @@ todo: Theoretically this should be within the Message Block,
   // but we dont have much scope to do this in that mess. Probably in
   // the next stage of MB rewrite we should be okay
-  ACE_Message_Block::Message_Flags fl =
-    sqd.msg_block_->self_flags ();
+  ACE_Message_Block::Message_Flags const fl = sqd.msg_block_->self_flags ();
 
   if (ACE_BIT_ENABLED (fl,
                        ACE_Message_Block::DONT_DELETE))
+  {
     (void) TAO_Queued_Data::replace_data_block (*sqd.msg_block_);
+  }
 
-
-  TAO_Queued_Data *qd = nullptr;
+  TAO_Queued_Data *qd {};
 
   if (sqd.allocator_)
     {
@@ -207,8 +208,7 @@ TAO_Queued_Data::consolidate ()
     {
       // Create a message block big enough to hold the entire chain
       ACE_Message_Block *dest = clone_mb_nocopy_size (
-                                      this->msg_block_,
-                                      this->msg_block_->total_length ());
+        this->msg_block_, this->msg_block_->total_length ());
 
       if (nullptr == dest)
         {

@@ -1,14 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Storable_Base.inl
- *
+ *  @file Storable_Base.inl
  *  @author Bruce Trask <trask_b@ociweb.com>
  *  @author Chanaka Liyanaarachchi <chanaka@ociweb.com>
  *  @author Byron Harris <harrisb@ociweb.com>
  */
-//=============================================================================
 
 #include "tao/Storable_Base.h"
 
@@ -23,9 +18,7 @@ TAO::Storable_Base::Storable_Base (bool use_backup, bool retry_ebadf)
 }
 
 ACE_INLINE
-TAO::Storable_Base::~Storable_Base ()
-{
-}
+TAO::Storable_Base::~Storable_Base () = default;
 
 ACE_INLINE void
 TAO::Storable_Base::clear (TAO::Storable_Base::Storable_State state)

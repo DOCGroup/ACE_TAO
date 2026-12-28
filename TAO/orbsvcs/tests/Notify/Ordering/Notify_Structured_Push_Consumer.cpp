@@ -1,4 +1,5 @@
 #include "Notify_Structured_Push_Consumer.h"
+#include <cstring>
 #include "Notify_Test_Client.h"
 #include "common.h"
 
@@ -9,7 +10,7 @@
 #include "ace/OS_NS_unistd.h"
 
 Notify_Structured_Push_Consumer::Notify_Structured_Push_Consumer (
-                                            const char* name,
+                                            char const* name,
                                             CORBA::Short policy,
                                             bool use_ordering,
                                             int expected,
@@ -24,7 +25,6 @@ Notify_Structured_Push_Consumer::Notify_Structured_Push_Consumer (
 {
   this->client_.consumer_start (this);
 }
-
 
 void
 Notify_Structured_Push_Consumer::_connect (
@@ -49,8 +49,8 @@ Notify_Structured_Push_Consumer::_connect (
     properties[0].name = CORBA::string_dup (CosNotification::OrderPolicy);
     properties[0].value <<= this->order_policy_;
 
-    this->proxy_->set_qos (properties);
-  }
+      this->proxy_->set_qos (properties);
+    }
 
   this->proxy_->connect_structured_push_consumer (objref.in ());
 
@@ -58,18 +58,17 @@ Notify_Structured_Push_Consumer::_connect (
   this->_remove_ref ();
 }
 
-
 void
 Notify_Structured_Push_Consumer::push_structured_event (
-                          const CosNotification::StructuredEvent& event)
+                          CosNotification::StructuredEvent const& event)
 {
-  ACE_DEBUG((LM_DEBUG, "-"));
+  ACE_DEBUG ((LM_DEBUG, "-"));
   if (count_ == 0)
   {
-    // Sleep long enough to force the channel to back up, otherwise
-    // there will be no ordering.
-    ACE_OS::sleep(2);
-  }
+      // Sleep long enough to force the channel to back up, otherwise
+      // there will be no ordering.
+      ACE_OS::sleep (2);
+    }
 
   ++count_;
 
@@ -83,10 +82,10 @@ Notify_Structured_Push_Consumer::push_structured_event (
     this->client_.consumer_done (this);
   }
 
-  CORBA::Long id = 0;
+  CORBA::Long id {};
 
-  ACE_ASSERT(event.header.variable_header.length() == 3);
-  ACE_ASSERT(ACE_OS::strcmp(event.header.variable_header[0].name.in(), "id") == 0);
+  ACE_ASSERT (event.header.variable_header.length () == 3);
+  ACE_ASSERT (std::strcmp (event.header.variable_header[0].name.in (), "id") == 0);
   event.header.variable_header[0].value >>= id;
 
   // The first event won't necessarilly be in order, because we hadn't yet forced
@@ -101,10 +100,12 @@ Notify_Structured_Push_Consumer::push_structured_event (
         --eid;
 
       if (id != eid)
-        ACE_ERROR((LM_ERROR, "\nError: "));
+      {
+        ACE_ERROR ((LM_ERROR, "\nError: "));
+      }
       ACE_DEBUG((LM_DEBUG, "Expected id:%d Received id:%d\n", eid, id));
     }
-    else
+  else
     {
       if (id != count_ - 1)
         ACE_ERROR((LM_ERROR, "\nError: Expected id:%d Received id:%d\n", count_ - 1, id));
@@ -112,7 +113,7 @@ Notify_Structured_Push_Consumer::push_structured_event (
   }
   else
   {
-    ACE_DEBUG((LM_DEBUG, "Ignoring first event. id=%d\n", id));
+    ACE_DEBUG ((LM_DEBUG, "Ignoring first event. id=%d\n", id));
     first_ = id;
   }
 }

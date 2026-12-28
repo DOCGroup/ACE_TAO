@@ -1,19 +1,16 @@
-
-//=============================================================================
 /**
- *  @file    Consumer_i.cpp
+ *  @file Consumer_i.cpp
  *
- *  Implements the Consumer_i class, which is used by the
+ *  @brief Implements the Consumer_i class, which is used by the
  *  callback quoter client.
  *
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "Consumer_i.h"
 
 void
-Consumer_i::push (const Callback_Quoter::Info &data)
+Consumer_i::push (Callback_Quoter::Info const &data)
 {
   // On getting the needed information you now proceed to the next
   // step, which could be obtaining the shares.

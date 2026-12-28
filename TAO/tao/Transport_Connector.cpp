@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/Transport_Connector.h"
 #include "tao/Transport.h"
 #include "tao/ORB_Core.h"
@@ -18,6 +17,7 @@
 
 #include "ace/OS_NS_string.h"
 #include <cstring>
+#include <memory>
 
 #if !defined (__ACE_INLINE__)
 # include "tao/Transport_Connector.inl"
@@ -78,24 +78,31 @@ TAO_Connector::~TAO_Connector ()
 }
 
 TAO_Profile *
-TAO_Connector::corbaloc_scan (const char *str, size_t &len)
+TAO_Connector::corbaloc_scan (char const *str, size_t &len)
 {
   if (this->check_prefix (str) != 0)
-    return nullptr;
-  const char *comma_pos = std::strchr (str,',');
-  const char *slash_pos = std::strchr (str,'/');
+    {
+      return nullptr;
+    }
+  char const *comma_pos = std::strchr (str,',');
+  char const *slash_pos = std::strchr (str,'/');
   if (comma_pos == nullptr && slash_pos == nullptr)
     {
       len = std::strlen (str);
     }
   else if (comma_pos == nullptr || comma_pos > slash_pos)
-    len = (slash_pos - str);
-  else len = comma_pos - str;
-  return this->make_profile();
+    {
+      len = (slash_pos - str);
+    }
+  else
+    {
+      len = comma_pos - str;
+    }
+  return this->make_profile ();
 }
 
 int
-TAO_Connector::make_mprofile (const char *string, TAO_MProfile &mprofile)
+TAO_Connector::make_mprofile (char const *string, TAO_MProfile &mprofile)
 {
   // This method utilizes the "Template Method" design pattern to
   // parse the given URL style IOR for the protocol being used
@@ -136,7 +143,7 @@ TAO_Connector::make_mprofile (const char *string, TAO_MProfile &mprofile)
 
   ACE_CString ior;
 
-  ior.set (string, std::strlen (string), 1);
+  ior.set (string, std::strlen (string), true);
 
   // Find out where the protocol ends
   ACE_CString::size_type ior_index = ior.find ("://");
@@ -154,7 +161,7 @@ TAO_Connector::make_mprofile (const char *string, TAO_MProfile &mprofile)
     }
 
   // Find the object key
-  const ACE_CString::size_type objkey_index =
+  ACE_CString::size_type const objkey_index =
     ior.find (this->object_key_delimiter (), ior_index);
 
   if (objkey_index == 0 || objkey_index == ACE_CString::npos)
@@ -177,7 +184,9 @@ TAO_Connector::make_mprofile (const char *string, TAO_MProfile &mprofile)
   for (ACE_CString::size_type i = ior_index; i < objkey_index; ++i)
     {
       if (ior[i] == endpoint_delimiter)
-        ++profile_count;
+        {
+          ++profile_count;
+        }
     }
 
   // Tell the MProfile object how many Profiles it should hold.
@@ -201,11 +210,11 @@ TAO_Connector::make_mprofile (const char *string, TAO_MProfile &mprofile)
   //    `shu/arf'
   //    `1.1@chicken/arf'
 
-  ACE_CString::size_type begin = 0;
+  ACE_CString::size_type begin {};
   ACE_CString::size_type end = ior_index - 1;
   // Initialize the end of the endpoint index
 
-  for (CORBA::ULong j = 0; j < profile_count; ++j)
+  for (CORBA::ULong j {}; j < profile_count; ++j)
     {
       begin = end + 1;
 
@@ -277,7 +286,6 @@ TAO_Connector::make_parallel_connection (TAO::Profile_Transport_Resolver *,
   return nullptr;
 }
 
-
 TAO_Transport*
 TAO_Connector::parallel_connect (TAO::Profile_Transport_Resolver *r,
                                  TAO_Transport_Descriptor_Interface *desc,
@@ -291,9 +299,11 @@ TAO_Connector::parallel_connect (TAO::Profile_Transport_Resolver *r,
 
   errno = 0; // need to clear errno to ensure a stale enotsup is not set
   if (desc == nullptr)
+  {
     return nullptr;
+  }
   TAO_Endpoint *root_ep = desc->endpoint();
-  TAO_Transport *base_transport = nullptr;
+  TAO_Transport *base_transport {};
 
   TAO::Transport_Cache_Manager &tcm =
     this->orb_core ()->lane_resources ().transport_cache ();
@@ -306,15 +316,15 @@ TAO_Connector::parallel_connect (TAO::Profile_Transport_Resolver *r,
        ep = ep->next_filtered(this->orb_core(),root_ep))
     {
       TAO_Base_Transport_Property desc2(ep,0);
-      size_t busy_count = 0;
-      if (tcm.find_transport (&desc2, base_transport, busy_count) ==
+      size_t busy_count {};
+      if (tcm.find_transport (std::addressof (desc2), base_transport, busy_count) ==
           TAO::Transport_Cache_Manager::CACHE_FOUND_AVAILABLE)
         {
           if (TAO_debug_level)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("TAO (%P|%t) - TAO_Connector::parallel_connect: ")
-                          ACE_TEXT ("found a transport [%d]\n"),
+                          ACE_TEXT ("found a transport [%B]\n"),
                           base_transport->id ()));
             }
           return base_transport;
@@ -328,15 +338,19 @@ TAO_Connector::parallel_connect (TAO::Profile_Transport_Resolver *r,
   // connection establishment. Maybe a custom wait strategy is needed
   // at this point to register several potential transports so that
   // when one succeeds the rest are cancelled or closed.
-  unsigned int endpoint_count = 0;
+  unsigned int endpoint_count {};
   for (TAO_Endpoint *ep = root_ep->next_filtered (this->orb_core(),nullptr);
        ep != nullptr;
        ep = ep->next_filtered(this->orb_core(),root_ep))
     if (this->set_validate_endpoint (ep) == 0)
-      ++endpoint_count;
+      {
+        ++endpoint_count;
+      }
   if (endpoint_count == 0)
-    return nullptr;
-  return this->make_parallel_connection (r,*desc,timeout);
+    {
+      return nullptr;
+    }
+  return this->make_parallel_connection (r, *desc, timeout);
 }
 
 bool
@@ -351,7 +365,7 @@ TAO_Connector::wait_for_transport (TAO::Profile_Transport_Resolver *r,
         {
           TAOLIB_DEBUG ((LM_DEBUG,
             ACE_TEXT ("TAO (%P|%t) - TAO_Connector::wait_for_transport, ")
-            ACE_TEXT ("transport [%d], Connection Timed out.\n"),
+            ACE_TEXT ("transport [%B], Connection Timed out.\n"),
                       transport->id ()));
         }
       transport->purge_entry ();
@@ -363,7 +377,7 @@ TAO_Connector::wait_for_transport (TAO::Profile_Transport_Resolver *r,
         {
           TAOLIB_DEBUG ((LM_DEBUG,
             ACE_TEXT ("TAO (%P|%t) - TAO_Connector::wait_for_transport, ")
-            ACE_TEXT ("transport [%d], Connection failed. (%d)\n"),
+            ACE_TEXT ("transport [%B], Connection failed. (%d)\n"),
                       transport->id (), ACE_ERRNO_GET));
         }
 
@@ -382,7 +396,7 @@ TAO_Connector::wait_for_transport (TAO::Profile_Transport_Resolver *r,
         {
           TAOLIB_DEBUG ((LM_DEBUG,
             ACE_TEXT("TAO (%P|%t) - TAO_Connector::wait_for_transport, ")
-            ACE_TEXT("transport [%d], connection is open: no wait.\n"),
+            ACE_TEXT("transport [%B], connection is open: no wait.\n"),
             transport->id () ));
         }
 
@@ -394,7 +408,7 @@ TAO_Connector::wait_for_transport (TAO::Profile_Transport_Resolver *r,
         {
           TAOLIB_DEBUG ((LM_DEBUG,
             ACE_TEXT("TAO (%P|%t) - TAO_Connector::wait_for_transport, ")
-            ACE_TEXT("waiting on transport [%d]\n"),
+            ACE_TEXT("waiting on transport [%B]\n"),
             transport->id () ));
         }
 
@@ -403,14 +417,16 @@ TAO_Connector::wait_for_transport (TAO::Profile_Transport_Resolver *r,
       // another thread has called ORB::run() prior to this attempted
       // connection, the wait() call will block forever (or until the ORB
       // thread leaves the reactor, which may not happen).
-      int result = 0;
+      int result {};
       if (timeout == nullptr && !r->blocked_connect ())
         {
           ACE_Time_Value tv (0, 500);
-          result = this->active_connect_strategy_->wait (transport, &tv);
+          result = this->active_connect_strategy_->wait (transport, std::addressof (tv));
         }
       else
+      {
         result = this->active_connect_strategy_->wait (transport, timeout);
+      }
 
       if (result == -1 && errno == ETIME)
         {
@@ -418,7 +434,7 @@ TAO_Connector::wait_for_transport (TAO::Profile_Transport_Resolver *r,
             {
               TAOLIB_DEBUG ((LM_DEBUG,
               ACE_TEXT("TAO (%P|%t) - TAO_Connector::wait_for_transport, ")
-              ACE_TEXT(" timeout while waiting on transport [%d]\n"),
+              ACE_TEXT(" timeout while waiting on transport [%B]\n"),
               transport->id () ));
             }
         }
@@ -432,7 +448,7 @@ TAO_Connector::wait_for_transport (TAO::Profile_Transport_Resolver *r,
                   --complain10times;
                   TAOLIB_DEBUG ((LM_DEBUG,
                     ACE_TEXT("TAO (%P|%t) - TAO_Connector::wait_for_transport, ")
-                    ACE_TEXT(" unknown error waiting on transport [%d] (%d)\n"),
+                    ACE_TEXT(" unknown error waiting on transport [%B] (%d)\n"),
                     transport->id (),
                     ACE_ERRNO_GET));
                 }
@@ -450,7 +466,7 @@ TAO_Connector::wait_for_transport (TAO::Profile_Transport_Resolver *r,
             {
               TAOLIB_DEBUG ((LM_DEBUG,
                 ACE_TEXT("TAO (%P|%t) - TAO_Connector::wait_for_transport, ")
-                ACE_TEXT("transport [%d], wait completed ok.\n"),
+                ACE_TEXT("transport [%B], wait completed ok.\n"),
                 transport->id () ));
             }
           return true;
@@ -462,7 +478,7 @@ TAO_Connector::wait_for_transport (TAO::Profile_Transport_Resolver *r,
         {
           TAOLIB_DEBUG ((LM_DEBUG,
             ACE_TEXT ("TAO (%P|%t) - TAO_Connector::wait_for_transport, ")
-            ACE_TEXT ("Connection not complete [%d] reset state to ")
+            ACE_TEXT ("Connection not complete [%B] reset state to ")
             ACE_TEXT ("LFS_CONNECTION_WAIT\n"), transport->id ()));
         }
       transport->connection_handler ()->reset_state (
@@ -488,12 +504,9 @@ TAO_Connector::connect (TAO::Profile_Transport_Resolver *r,
     {
       // Find a connection in the cache
       // If transport found, reference count is incremented on assignment
-      TAO_Transport *base_transport = nullptr;
-      size_t busy_count = 0;
-      TAO::Transport_Cache_Manager::Find_Result found =
-          tcm.find_transport (desc,
-                              base_transport,
-                              busy_count);
+      TAO_Transport *base_transport {};
+      size_t busy_count {};
+      TAO::Transport_Cache_Manager::Find_Result const found = tcm.find_transport (desc, base_transport, busy_count);
 
       if (found == TAO::Transport_Cache_Manager::CACHE_FOUND_AVAILABLE)
         {
@@ -526,11 +539,11 @@ TAO_Connector::connect (TAO::Profile_Transport_Resolver *r,
             {
               if (TAO_debug_level > 4)
                 {
-                  TAO::Connection_Role cr = base_transport->opened_as ();
+                  TAO::Connection_Role const cr = base_transport->opened_as ();
 
                   TAOLIB_DEBUG ((LM_DEBUG,
                               ACE_TEXT("TAO (%P|%t) - Transport_Connector::connect, ")
-                              ACE_TEXT("got an existing %C Transport[%d] in role %C\n"),
+                              ACE_TEXT("got an existing %C Transport[%B] in role %C\n"),
                               base_transport->is_connected () ? "connected" :
                                                                 "unconnected",
                               base_transport->id (),
@@ -541,7 +554,9 @@ TAO_Connector::connect (TAO::Profile_Transport_Resolver *r,
 
               // If connected return.
               if (base_transport->is_connected ())
+              {
                 return base_transport;
+              }
 
               // Is it possible to get a transport from the cache that
               // is not connected? If not, then the following code is
@@ -578,7 +593,7 @@ TAO_Connector::connect (TAO::Profile_Transport_Resolver *r,
                     {
                       TAOLIB_ERROR ((LM_ERROR,
                                   "TAO (%P|%t) - Transport_Connector::connect, "
-                                  "could not register the transport [%d]"
+                                  "could not register the transport [%B]"
                                   "in the reactor.\n",
                                   base_transport->id ()));
                     }
@@ -598,7 +613,7 @@ TAO_Connector::connect (TAO::Profile_Transport_Resolver *r,
                   TAOLIB_DEBUG ((LM_DEBUG,
                               ACE_TEXT("TAO (%P|%t) - ")
                               ACE_TEXT("Transport_Connector::waiting ")
-                              ACE_TEXT("for connection on transport [%d]\n"),
+                              ACE_TEXT("for connection on transport [%B]\n"),
                               base_transport->id ()));
                 }
 
@@ -628,7 +643,7 @@ TAO_Connector::connect (TAO::Profile_Transport_Resolver *r,
                               ACE_TEXT("TAO (%P|%t) - ")
                               ACE_TEXT("Transport_Connector::non-blocking:")
                               ACE_TEXT("returning unconnected ")
-                              ACE_TEXT("transport [%d]\n"),
+                              ACE_TEXT("transport [%B]\n"),
                     base_transport->id ()));
                 }
 
@@ -640,7 +655,9 @@ TAO_Connector::connect (TAO::Profile_Transport_Resolver *r,
         {
           if (desc == nullptr ||
               (this->set_validate_endpoint (desc->endpoint ()) == -1))
+          {
             return nullptr;
+          }
 
           // @todo: This is not the right place for this! (bugzilla 3023)
           // Purge connections (if necessary)
@@ -676,7 +693,7 @@ TAO_Connector::connect (TAO::Profile_Transport_Resolver *r,
                   TAOLIB_DEBUG ((LM_DEBUG,
                               ACE_TEXT("TAO (%P|%t) - ")
                               ACE_TEXT("Transport_Connector::connect, ")
-                              ACE_TEXT("opening Transport[%d] in ")
+                              ACE_TEXT("opening Transport[%B] in ")
                               ACE_TEXT("TAO_CLIENT_ROLE\n"),
                               base_transport->id ()));
                 }
@@ -690,7 +707,7 @@ TAO_Connector::connect (TAO::Profile_Transport_Resolver *r,
                       TAOLIB_DEBUG ((LM_DEBUG,
                                   ACE_TEXT("TAO (%P|%t) - Post_connect_hook ")
                                   ACE_TEXT("failed. ")
-                                  ACE_TEXT("Purging transport[%d]\n"),
+                                  ACE_TEXT("Purging transport[%B]\n"),
                                   base_transport->id ()));
                     }
                   (void) base_transport->purge_entry ();
@@ -723,7 +740,7 @@ TAO_Connector::wait_for_connection_completion (
     {
       TAO::Transport_Cache_Manager &tcm =
         this->orb_core ()->lane_resources ().transport_cache ();
-      result = tcm.cache_transport (&desc, transport);
+      result = tcm.cache_transport (std::addressof (desc), transport);
       if (result == -1)
       {
         if (TAO_debug_level > 2)
@@ -731,7 +748,7 @@ TAO_Connector::wait_for_connection_completion (
           TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT("TAO (%P|%t) - Transport_Connector::")
                       ACE_TEXT("wait_for_connection_completion, ")
-                      ACE_TEXT("transport [%d], Failed to cache transport.\n"),
+                      ACE_TEXT("transport [%B], Failed to cache transport.\n"),
                       transport->id ()));
         }
       }
@@ -743,7 +760,7 @@ TAO_Connector::wait_for_connection_completion (
           TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT("TAO (%P|%t) - Transport_Connector::")
                       ACE_TEXT("wait_for_connection_completion, ")
-                      ACE_TEXT("transport [%d], Connection timed out.\n"),
+                      ACE_TEXT("transport [%B], Connection timed out.\n"),
                       transport->id ()));
         }
       result = -1;
@@ -756,7 +773,7 @@ TAO_Connector::wait_for_connection_completion (
           TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT("TAO (%P|%t) - Transport_Connector::")
                       ACE_TEXT("wait_for_connection_completion, ")
-                      ACE_TEXT("transport [%d], Connection failed. (%d) %p\n"),
+                      ACE_TEXT("transport [%B], Connection failed. (%d) %p\n"),
                       transport->id (), ACE_ERRNO_GET, ACE_TEXT("")));
         }
       result = -1;
@@ -768,13 +785,13 @@ TAO_Connector::wait_for_connection_completion (
           TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT("TAO (%P|%t) - Transport_Connector::")
                       ACE_TEXT("wait_for_connection_completion, ")
-                      ACE_TEXT("transport [%d], Connection not complete.\n"),
+                      ACE_TEXT("transport [%B], Connection not complete.\n"),
                       transport->id ()));
         }
 
       TAO::Transport_Cache_Manager &tcm =
         this->orb_core ()->lane_resources ().transport_cache ();
-      result = tcm.cache_transport (&desc, transport, TAO::ENTRY_CONNECTING);
+      result = tcm.cache_transport (std::addressof (desc), transport, TAO::ENTRY_CONNECTING);
 
       if (result != -1)
         {
@@ -786,7 +803,7 @@ TAO_Connector::wait_for_connection_completion (
                               ACE_TEXT("TAO (%P|%t) - Transport_Connector::")
                               ACE_TEXT("wait_for_connection_completion, ")
                               ACE_TEXT("going to wait for connection completion on ")
-                              ACE_TEXT("transport[%d]\n"),
+                              ACE_TEXT("transport[%B]\n"),
                               transport->id ()));
                 }
 
@@ -797,10 +814,9 @@ TAO_Connector::wait_for_connection_completion (
                   TAOLIB_DEBUG ((LM_DEBUG,
                               ACE_TEXT("TAO (%P|%t) - Transport_Connector::")
                               ACE_TEXT("wait_for_connection_completion, ")
-                              ACE_TEXT("transport [%d], wait done result = %d\n"),
+                              ACE_TEXT("transport [%B], wait done result = %d\n"),
                               transport->id (), result));
                 }
-
 
               // There are three possibilities when wait() returns: (a)
               // connection succeeded; (b) connection failed; (c) wait()
@@ -827,7 +843,7 @@ TAO_Connector::wait_for_connection_completion (
                           TAOLIB_DEBUG ((LM_DEBUG,
                                       ACE_TEXT("TAO (%P|%t) - Transport_Connector::")
                                       ACE_TEXT("wait_for_connection_completion, ")
-                                      ACE_TEXT("transport [%d], Connection timed out.\n"),
+                                      ACE_TEXT("transport [%B], Connection timed out.\n"),
                                       transport->id ()));
                         }
                     }
@@ -840,7 +856,7 @@ TAO_Connector::wait_for_connection_completion (
                           TAOLIB_ERROR ((LM_ERROR,
                                       ACE_TEXT("TAO (%P|%t) - Transport_Connector::")
                                       ACE_TEXT("wait_for_connection_completion, ")
-                                      ACE_TEXT("transport [%d], wait for completion failed")
+                                      ACE_TEXT("transport [%B], wait for completion failed")
                                       ACE_TEXT(" (%d) %p\n"),
                                       transport->id (), ACE_ERRNO_GET, ACE_TEXT("")));
                         }
@@ -858,7 +874,7 @@ TAO_Connector::wait_for_connection_completion (
               if (TAO_debug_level > 9)
                 {
                   TAOLIB_DEBUG ((LM_DEBUG,
-                              ACE_TEXT("TAO (%P|%t) - TAO_Connector[%d]::")
+                              ACE_TEXT("TAO (%P|%t) - TAO_Connector[%B]::")
                               ACE_TEXT("wait_for_connection_completion reset_state to ")
                               ACE_TEXT("LFS_CONNECTION_WAIT\n"), transport->id ()));
                 }
@@ -889,10 +905,12 @@ TAO_Connector::cleanup_pending (TAO_Transport *&the_winner,
   // It is possible that we have more than one connection that happened
   // to complete, or that none completed. Therefore we need to traverse
   // the list and ensure that all of the losers are closed.
-  for (unsigned int i = 0; i < count; i++)
+  for (unsigned int i {}; i < count; i++)
     {
       if (transport[i] != the_winner)
+      {
         this->check_connection_closure (transport[i]->connection_handler());
+      }
       // since we are doing this on may connections, the result isn't
       // particularly important.
     }
@@ -915,10 +933,12 @@ TAO_Connector::wait_for_connection_completion (
                   ACE_TEXT("waiting for connection completion on ")
                   ACE_TEXT("%d transports, ["),
                   count));
-      for (unsigned int i = 0; i < count; i++)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT("%d%C"),transport[i]->id (),
-                    (i < (count -1) ? ", " : "]\n")));
+      for (unsigned int i {}; i < count; i++)
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                         ACE_TEXT("%B%C"), transport[i]->id (),
+                         (i < (count - 1) ? ", " : "]\n")));
+        }
     }
 
   int result = -1;
@@ -940,7 +960,7 @@ TAO_Connector::wait_for_connection_completion (
           TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("TAO (%P|%t) - Transport_Connector::")
                       ACE_TEXT ("wait_for_connection_completion, ")
-                      ACE_TEXT ("winner transport [%d]\n"),
+                      ACE_TEXT ("winner transport [%B]\n"),
                       the_winner->id ()));
         }
     }
@@ -951,7 +971,7 @@ TAO_Connector::wait_for_connection_completion (
       // the pending connections.
       // Of course, this shouldn't happen in any case, since the wait
       // strategy is called with a timeout value of 0.
-      for (unsigned int i = 0; i < count; i++)
+      for (unsigned int i {}; i < count; i++)
         if (!transport[i]->connection_handler()->is_closed())
           {
             the_winner = transport[i];
@@ -1026,10 +1046,11 @@ bool
 TAO_Connector::new_connection_is_ok (size_t busy_count)
 {
   if (this->orb_core_ == nullptr)
+  {
     return true;
+  }
 
-  unsigned int mux_limit = this->orb_core_->resource_factory ()
-    ->max_muxed_connections ();
+  unsigned int const mux_limit = this->orb_core_->resource_factory ()->max_muxed_connections ();
 
   return mux_limit == 0 || busy_count < mux_limit;
 }
@@ -1048,7 +1069,9 @@ TAO_Connector::check_connection_closure (
     {
       // First, cancel from connector.
       if (this->cancel_svc_handler (connection_handler) == -1)
+      {
         return -1;
+      }
 
       // Double check to make sure the handler has not been closed
       // yet.  This double check is required to ensure that the
@@ -1064,7 +1087,7 @@ TAO_Connector::check_connection_closure (
       if (!closed)
         {
           // Check if the handler has been opened.
-          const bool open = connection_handler->is_open ();
+          bool const open = connection_handler->is_open ();
 
           // Some other thread was able to open the handler even
           // though wait failed for this thread.

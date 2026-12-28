@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
  *  @file ThreadPool_Task.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -43,54 +40,54 @@ class TAO_Notify_Serv_Export TAO_Notify_ThreadPool_Task
   friend class TAO_Notify_Method_Request_Shutdown;
 
 public:
-  /// Constructor
   TAO_Notify_ThreadPool_Task ();
-
-  /// Destructor
-  virtual ~TAO_Notify_ThreadPool_Task ();
+  ~TAO_Notify_ThreadPool_Task () override;
+  TAO_Notify_ThreadPool_Task (TAO_Notify_ThreadPool_Task const &) = delete;
+  TAO_Notify_ThreadPool_Task (TAO_Notify_ThreadPool_Task &&) = delete;
+  TAO_Notify_ThreadPool_Task &operator= (TAO_Notify_ThreadPool_Task const &) = delete;
+  TAO_Notify_ThreadPool_Task &operator= (TAO_Notify_ThreadPool_Task &&) = delete;
 
   /// Call the base class init
-  virtual int init (int argc, ACE_TCHAR **argv);
+  int init (int argc, ACE_TCHAR **argv) override;
 
   /// release reference to my self.
-  virtual int close (u_long flags);
+  int close (u_long flags) override;
 
   /// Activate the threadpool
-  void init (const NotifyExt::ThreadPoolParams& tp_params, const TAO_Notify_AdminProperties::Ptr& admin_properties);
+  void init (NotifyExt::ThreadPoolParams const& tp_params, TAO_Notify_AdminProperties::Ptr const& admin_properties);
 
   /// Queue the request
-  virtual void execute (TAO_Notify_Method_Request& method_request);
+  void execute (TAO_Notify_Method_Request& method_request) override;
 
   /// Shutdown task
-  virtual void shutdown ();
+  void shutdown () override;
 
   /// Update QoS Properties.
-  virtual void update_qos_properties (const TAO_Notify_QoSProperties& qos_properties);
+  void update_qos_properties (TAO_Notify_QoSProperties const& qos_properties) override;
 
   /// The object used by clients to register timers.
-  virtual TAO_Notify_Timer* timer ();
+  TAO_Notify_Timer* timer () override;
 
   /// Provide access to the underlying buffering strategy
   TAO_Notify_Buffering_Strategy* buffering_strategy ();
 
 protected:
   /// Task svc
-  virtual int svc ();
+  int svc () override;
 
 private:
   /// Release
-  virtual void release ();
+  void release () override;
 
   /// The buffering strategy to use.
   std::unique_ptr<TAO_Notify_Buffering_Strategy> buffering_strategy_;
 
   /// Shutdown
-  bool shutdown_;
+  bool shutdown_ {};
 
   /// The Queue based timer.
   TAO_Notify_Timer_Queue::Ptr timer_;
 };
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

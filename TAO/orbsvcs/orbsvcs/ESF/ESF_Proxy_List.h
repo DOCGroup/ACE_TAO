@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   ESF_Proxy_List.h
- *
+ *  @file ESF_Proxy_List.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  *  http://doc.ece.uci.edu/~coryan/EC/index.html
@@ -31,13 +28,12 @@ template<class PROXY>
 class TAO_ESF_Proxy_List
 {
 public:
-  /// A typedef for the underlying implementaiton class
-  typedef ACE_Unbounded_Set<PROXY*> Implementation;
+  /// An alias for the underlying implementation class
+  using Implementation = ACE_Unbounded_Set<PROXY *>;
 
   /// A typedef for the underlying iterator
-  typedef ACE_Unbounded_Set_Iterator<PROXY*> Iterator;
+  using Iterator = ACE_Unbounded_Set_Iterator<PROXY *>;
 
-  /// Constructor
   TAO_ESF_Proxy_List ();
 
   /// Return the first element in the collection, or end() if there

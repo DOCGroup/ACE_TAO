@@ -1,4 +1,3 @@
-// -*- C++ -*-
 // This configuration file is designed to be included by another,
 // specific configuration file.  It provides config information common
 // to all g++ platforms, including egcs.
@@ -10,6 +9,11 @@
 #if !defined (ACE_CC_NAME)
 # define ACE_CC_NAME ACE_TEXT ("g++")
 #endif
+
+// g++ and clang++ require -x c++ when preprocessing IDL files directly.
+# define ACE_CC_PREPROCESSOR_DIRECT_INPUT 1
+# define ACE_CC_PREPROCESSOR_DIRECT_INPUT_ARGS "-x c++"
+
 #define ACE_CC_MAJOR_VERSION __GNUC__
 #define ACE_CC_MINOR_VERSION __GNUC_MINOR__
 #define ACE_CC_BETA_VERSION (0)

@@ -1,8 +1,8 @@
-
 #include "ace/Thread_Manager.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Get_Opt.h"
+#include <memory>
 
 #include "TestS.h"
 #include "TestC.h"
@@ -12,28 +12,28 @@ int num_calls = 10; // total calls client is going to make
 // This should equal num_calls within 'sleep * num_calls' seconds
 int calls_received = 0;
 
-const ACE_TCHAR *ior      = ACE_TEXT("file://test.ior");
-const ACE_TCHAR *ior_file = ACE_TEXT("test.ior");
+ACE_TCHAR const *ior      = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior_file = ACE_TEXT("test.ior");
 
-/***************************/
 /*** Servant Declaration ***/
-/***************************/
 
 class ST_AMH_Servant : public virtual POA_Test::AMH_Roundtrip
 {
 public:
   ST_AMH_Servant (CORBA::ORB_ptr orb);
+  ST_AMH_Servant (ST_AMH_Servant const &) = delete;
+  ST_AMH_Servant &operator= (ST_AMH_Servant const &) = delete;
+  ST_AMH_Servant (ST_AMH_Servant &&) = delete;
+  ST_AMH_Servant &operator= (ST_AMH_Servant &&) = delete;
 
   void test_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
-                    Test::Timestamp send_time);
+                    Test::Timestamp send_time) override;
 
 protected:
   CORBA::ORB_ptr orb_;
 };
 
-/****************************/
 /**** Server Declaration ****/
-/****************************/
 
 /**
  Class that performs all 'dirty' initialisation work that is common to
@@ -44,6 +44,10 @@ class ST_AMH_Server
 public:
   ST_AMH_Server () = default;
   virtual ~ST_AMH_Server ();
+  ST_AMH_Server (ST_AMH_Server const &) = delete;
+  ST_AMH_Server &operator= (ST_AMH_Server const &) = delete;
+  ST_AMH_Server (ST_AMH_Server &&) = delete;
+  ST_AMH_Server &operator= (ST_AMH_Server &&) = delete;
 
   /// ORB inititalisation stuff
   int start_orb_and_poa (const CORBA::ORB_var &_orb);
@@ -64,16 +68,11 @@ private:
   int write_ior_to_file (CORBA::String_var ior);
 };
 
-// ------------------------------------------------------------------------
-// ------------------------------------------------------------------------
-// ------------------------------------------------------------------------
-
-// ------------------------------------------------------------------------
 //
 int parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("n:o:k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -93,9 +92,7 @@ int parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-/***************************/
 /*** Servant Definition ***/
-/***************************/
 
 // ------------------------------------------------------------------------
 //
@@ -111,7 +108,7 @@ ST_AMH_Servant::test_method (Test::AMH_RoundtripResponseHandler_ptr,
                              Test::Timestamp)
 {
   ACE_OS::printf("Received Timestamp # %d\n", calls_received);
-  ACE_OS::sleep(1);
+  ACE_OS::sleep (1);
   ++calls_received;
 
   // When _tao_rh destructor is called, it shouldn't send anything to
@@ -120,7 +117,6 @@ ST_AMH_Servant::test_method (Test::AMH_RoundtripResponseHandler_ptr,
 
 /*** Server Declaration ***/
 
-// ------------------------------------------------------------------------
 //
 ST_AMH_Server::~ST_AMH_Server ()
 {
@@ -134,30 +130,29 @@ ST_AMH_Server::~ST_AMH_Server ()
     }
 }
 
-// ------------------------------------------------------------------------
 //
-int ST_AMH_Server::start_orb_and_poa (const CORBA::ORB_var &_orb)
+int ST_AMH_Server::start_orb_and_poa (CORBA::ORB_var const &_orb)
 {
   try
     {
       this->orb_ = CORBA::ORB::_duplicate(_orb.in ());
 
-      CORBA::Object_var poa_object =
-        this->orb_->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        this->root_poa_->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = this->root_poa_->the_POAManager ();
 
       poa_manager->activate ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -166,7 +161,6 @@ int ST_AMH_Server::start_orb_and_poa (const CORBA::ORB_var &_orb)
   return 0;
 }
 
-// ------------------------------------------------------------------------
 //
 void ST_AMH_Server::register_servant (ST_AMH_Servant *servant)
 {
@@ -189,61 +183,59 @@ void ST_AMH_Server::register_servant (ST_AMH_Servant *servant)
 
       (void) this->write_ior_to_file(iorstr);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
     }
 }
 
-// ------------------------------------------------------------------------
 //
 void ST_AMH_Server::run_event_loop ()
 {
   try
     {
       ACE_Time_Value period (1, 0);
-      while (1)
+      while (true)
         {
-          this->orb_->perform_work (&period);
+          this->orb_->perform_work (std::addressof (period));
 
           // when all calls from client have been received, exit
           if (calls_received == num_calls )
+          {
             return;
+          }
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
     }
 }
 
-// ------------------------------------------------------------------------
 //
 int
 ST_AMH_Server::write_ior_to_file (CORBA::String_var iorstr)
 {
   // If the ior_output_file exists, output the ior to it
-  FILE *output_file= ACE_OS::fopen (ior_file, "w");
-  if (output_file == 0)
-    {
-      ACE_ERROR ((LM_ERROR,
-                  "Cannot open output file for writing IOR: %s",
-                  ior_file));
-      return -1;
-    }
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+      ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
+    if (!output_file)
+      {
+        ACE_ERROR ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_file));
+        return -1;
+      }
 
-  ACE_OS::fprintf (output_file, "%s", iorstr.in ());
-  ACE_OS::fclose (output_file);
+    ACE_OS::fprintf (output_file.get (), "%s", iorstr.in ());
+  }
   return 0;
 }
 
-
-// ------------------------------------------------------------------------
 //
 static ACE_THR_FUNC_RETURN start_server(void* _arg)
 {
-  ST_AMH_Server *amh_server = static_cast<ST_AMH_Server*>(_arg);
-  amh_server->run_event_loop();
-  return 0;
+  ST_AMH_Server * const amh_server = static_cast<ST_AMH_Server*>(_arg);
+  amh_server->run_event_loop ();
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // ------------------------------------------------------------------------
@@ -255,39 +247,39 @@ static ACE_THR_FUNC_RETURN start_client(void* _arg)
   // Do a couple of calls on the server. If the sever is trying to
   // do something stupid like sending an exception to us, then it
   // won't be able to handle more than 1 request from us.
-  Test::Timestamp time = 10;
+  Test::Timestamp const time = 10;
 
-  for (int i = 0; i < num_calls; i++)
+  for (int i {}; i < num_calls; i++)
     {
-      roundtrip->test_method(time);
+      roundtrip->test_method (time);
       ACE_DEBUG ((LM_DEBUG, "Sent call # %d\n", i));
     }
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-
-// ------------------------------------------------------------------------
 //
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc, argv) != 0)
+  {
     return 1;
+  }
 
   ST_AMH_Server amh_server;
-  CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+  CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
   amh_server.start_orb_and_poa(orb);
 
   ST_AMH_Servant servant(orb.in());
 
-  amh_server.register_servant(&servant);
+  amh_server.register_servant (std::addressof (servant));
 
   CORBA::Object_var object =  orb->string_to_object(ior);
 
   Test::Roundtrip_var roundtrip = Test::Roundtrip::_narrow(object.in ());
 
-  if (CORBA::is_nil(roundtrip.in()))
+  if (CORBA::is_nil (roundtrip.in ()))
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Nil Test::Roundtrip reference <%s>\n",
@@ -309,11 +301,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                         &clientThr);
 
   ACE_Thread_Manager::instance()->join(clientThr);
-  ACE_OS::printf("End client\n");
+  ACE_OS::printf ("End client\n");
   ACE_Thread_Manager::instance()->join(serverThr);
-  ACE_OS::printf("End server\n");
+  ACE_OS::printf ("End server\n");
 
-  orb->destroy();
+  orb->destroy ();
 
   return 0;
 }

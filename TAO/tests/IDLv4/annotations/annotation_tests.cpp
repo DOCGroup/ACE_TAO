@@ -11,7 +11,7 @@
 
 namespace {
   void assert_node_has_annotation (
-    Annotation_Test &t, const char *node_name, AST_Annotation_Decl *annotation)
+    Annotation_Test &t, char const *node_name, AST_Annotation_Decl *annotation)
   {
     AST_Decl *node = t.assert_node (node_name);
     t.assert_annotation_appl_count (node, 1);
@@ -21,7 +21,7 @@ namespace {
   /**
    * Common Test IDL for what the IDL4 grammer calls "attr_dcl"
    */
-  const std::string common_attr_dcl_idl =
+  std::string const common_attr_dcl_idl =
     "  @test_annotation_1\n"
     "  attribute short rw_attribute;\n"
     "  @test_annotation_1\n"
@@ -37,7 +37,7 @@ namespace {
   /**
    * Common Test IDL for what the IDL4 grammer calls "export"
    */
-  const std::string common_export_idl =
+  std::string const common_export_idl =
     // op_dcl
     "  @test_annotation_1\n"
     "  void operation();\n"
@@ -84,7 +84,7 @@ namespace {
   /**
    * Common Test IDL for what the IDL4 grammer calls "value_element"
    */
-  const std::string common_value_element_idl =
+  std::string const common_value_element_idl =
     // export
     common_export_idl +
 
@@ -134,7 +134,7 @@ annotation_tests ()
    * These tests assert that annotations can be declared.
    */
 
-  AST_Annotation_Decl *test_annotation_1 = 0;
+  AST_Annotation_Decl *test_annotation_1 {};
   try {
     Annotation_Test t ("Annotation Declaration with No Members");
     test_annotation_1 = t.run (
@@ -210,7 +210,7 @@ annotation_tests ()
     t.assert_annotation_member_value<bool, ACE_CDR::Boolean> (boolean_value, false);
   } catch (Failed const &) {}
 
-  AST_Annotation_Decl *test_annotation_4 = 0;
+  AST_Annotation_Decl *test_annotation_4 {};
   try {
     Annotation_Test t ("Annotation Declaration with Mixed Members");
     test_annotation_4 = t.run (
@@ -232,7 +232,7 @@ annotation_tests ()
     t.assert_annotation_member_value<short, ACE_CDR::Short> (y, 0);
   } catch (Failed const &) {}
 
-  AST_Annotation_Decl *test_annotation_in_module = 0;
+  AST_Annotation_Decl *test_annotation_in_module {};
   try {
     Annotation_Test t ("Annotation Declaration In Module");
     test_annotation_in_module = t.run (
@@ -245,10 +245,10 @@ annotation_tests ()
     t.assert_annotation_member_count (test_annotation_in_module, 0);
   } catch (Failed const &) {}
 
-  AST_Annotation_Decl *enum_annotation = 0;
-  AST_Expression *enum_annotation_a = 0;
-  AST_Expression *enum_annotation_b = 0;
-  AST_Expression *enum_annotation_c = 0;
+  AST_Annotation_Decl *enum_annotation {};
+  AST_Expression *enum_annotation_a {};
+  AST_Expression *enum_annotation_b {};
+  AST_Expression *enum_annotation_c {};
   try {
     Annotation_Test t ("Annotation Declaration with Enum");
     enum_annotation = t.run (
@@ -278,7 +278,7 @@ annotation_tests ()
     t.assert_annotation_member_value (value, enum_annotation_a);
   } catch (Failed const &) {}
 
-  AST_Annotation_Decl *string_annotation = 0;
+  AST_Annotation_Decl *string_annotation {};
   try {
     Annotation_Test t ("Annotation Declaration with String");
     string_annotation = t.run (
@@ -290,14 +290,14 @@ annotation_tests ()
     AST_Annotation_Member *value =
       t.get_annotation_member (string_annotation, "value");
 
-    UTL_String test_string ("This is some text");
-    t.assert_annotation_member_value<UTL_String*, UTL_String*>
-      (value, &test_string);
+    std::string test_string ("This is some text");
+    t.assert_annotation_member_value<std::string, std::string>
+      (value, test_string);
   } catch (Failed const &) {}
 
-  AST_Expression *constant_annotation_x = 0;
-  AST_Expression *constant_annotation_y = 0;
-  AST_Annotation_Decl *constant_annotation = 0;
+  AST_Expression *constant_annotation_x {};
+  AST_Expression *constant_annotation_y {};
+  AST_Annotation_Decl *constant_annotation {};
   try {
     Annotation_Test t ("Annotation Declaration with Constant");
     constant_annotation = t.run (
@@ -318,7 +318,7 @@ annotation_tests ()
     t.assert_annotation_member_value (value, constant_annotation_x);
   } catch (Failed const &) {}
 
-  AST_Annotation_Decl *boolean_annotation = 0;
+  AST_Annotation_Decl *boolean_annotation {};
   try {
     Annotation_Test t ("Annotation Declaration with Single Boolean");
     boolean_annotation = t.run (
@@ -420,9 +420,15 @@ annotation_tests ()
 
     // Get Sequence
     AST_Typedef *typedef_node = dynamic_cast<AST_Typedef *> (value->field_type ());
-    if (!typedef_node) t.failed ("Could not get AST_Typedef");
+    if (!typedef_node)
+      {
+        t.failed ("Could not get AST_Typedef");
+      }
     AST_Sequence *seq = dynamic_cast<AST_Sequence *> (typedef_node->base_type ());
-    if (!seq) t.failed ("Could get AST_Sequence");
+    if (!seq)
+      {
+        t.failed ("Could get AST_Sequence");
+      }
 
     // Verify Annotation on Base Type
     AST_Annotation_Appls &annotations = seq->base_type_annotations ();
@@ -431,7 +437,7 @@ annotation_tests ()
       {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("Annotation Test Error: %C:\n")
           ACE_TEXT ("expected one annotation on test_seq_t base type, ")
-          ACE_TEXT ("it has %d annotations!\n"),
+          ACE_TEXT ("it has %B annotations!\n"),
           t.name_.c_str (), count));
         t.failed ();
       }
@@ -443,16 +449,12 @@ annotation_tests ()
     if (annotation->annotation_decl () != test_annotation_1)
       {
         UTL_ScopedName *scopedname = annotation->name ();
-        const char *name = scopedname ?
-          scopedname-> get_string_copy () : "UNKNOWN";
+        std::string const name = scopedname ?
+          scopedname->get_string_copy () : "UNKNOWN";
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("Annotation Test Error: %C:\n")
           ACE_TEXT ("expected annotation for test_seq_t base type to be ")
           ACE_TEXT ("test_annotation_1, but it was %C\n"),
-          t.name_.c_str (), name));
-        if (scopedname)
-          {
-            delete [] name;
-          }
+          t.name_.c_str (), name.c_str ()));
         t.failed ();
       }
   } catch (Failed const &) {}
@@ -561,7 +563,7 @@ annotation_tests ()
       {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("Annotation Test Error: %C:\n")
           ACE_TEXT ("expected one annotation on test_union discriminator, ")
-          ACE_TEXT ("it has %d annotations!\n"),
+          ACE_TEXT ("it has %B annotations!\n"),
           t.name_.c_str (), count));
         t.failed ();
       }
@@ -573,16 +575,12 @@ annotation_tests ()
     if (annotation->annotation_decl () != test_annotation_1)
       {
         UTL_ScopedName *scopedname = annotation->name ();
-        const char *name = scopedname ?
-          scopedname-> get_string_copy () : "UNKNOWN";
+        std::string const name = scopedname ?
+          scopedname->get_string_copy () : "UNKNOWN";
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("Annotation Test Error: %C:\n")
           ACE_TEXT ("expected annotation for test_union discriminator to be ")
           ACE_TEXT ("test_annotation_1, but it was %C\n"),
-          t.name_.c_str (), name));
-        if (scopedname)
-          {
-            delete [] name;
-          }
+          t.name_.c_str (), name.c_str ()));
         t.failed ();
       }
 
@@ -690,23 +688,23 @@ annotation_tests ()
     AST_Annotation_Member *member;
     AST_Annotation_Appl *annotation;
 
-    UTL_String first_string ("This is some text");
+    std::string first_string ("This is some text");
     annotation = t.assert_annotation_appl (value, 0, string_annotation);
     member = t.get_annotation_member (annotation, "value");
-    t.assert_annotation_member_value <UTL_String *, UTL_String *>
-      (member, &first_string);
+    t.assert_annotation_member_value <std::string, std::string>
+      (member, first_string);
 
-    UTL_String second_string ("Something else");
+    std::string second_string ("Something else");
     annotation = t.assert_annotation_appl (value, 1, string_annotation);
     member = t.get_annotation_member (annotation, "value");
-    t.assert_annotation_member_value <UTL_String *, UTL_String *>
-      (member, &second_string);
+    t.assert_annotation_member_value <std::string, std::string>
+      (member, second_string);
 
-    UTL_String third_string ("One last thing");
+    std::string third_string ("One last thing");
     annotation = t.assert_annotation_appl (value, 2, string_annotation);
     member = t.get_annotation_member (annotation, "value");
-    t.assert_annotation_member_value <UTL_String *, UTL_String *>
-      (member, &third_string);
+    t.assert_annotation_member_value <std::string, std::string>
+      (member, third_string);
   } catch (Failed const &) {}
 
   try {
@@ -743,7 +741,10 @@ annotation_tests ()
     ).assert_node<AST_Typedef> ("::struct12Array");
     AST_Array *struct12Array =
       dynamic_cast<AST_Array *> (thetypedef->base_type ());
-    if (!struct12Array) t.failed ("Could not get AST_Array");
+    if (!struct12Array)
+      {
+        t.failed ("Could not get AST_Array");
+      }
 
     // Verify Annotation on Base Type
     AST_Annotation_Appls &annotations =
@@ -753,7 +754,7 @@ annotation_tests ()
       {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("Annotation Test Error: %C:\n")
           ACE_TEXT ("expected one annotation on struct12Array base type, ")
-          ACE_TEXT ("it has %d annotations!\n"),
+          ACE_TEXT ("it has %B annotations!\n"),
           t.name_.c_str (), count));
         t.failed ();
       }
@@ -765,16 +766,12 @@ annotation_tests ()
     if (annotation->annotation_decl () != test_annotation_1)
       {
         UTL_ScopedName *scopedname = annotation->name ();
-        const char *name = scopedname ?
-          scopedname-> get_string_copy () : "UNKNOWN";
+        std::string const name = scopedname ?
+          scopedname->get_string_copy () : "UNKNOWN";
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("Annotation Test Error: %C:\n")
           ACE_TEXT ("expected annotation for struct12Array base type to be ")
           ACE_TEXT ("test_annotation_1, but it was %C\n"),
-          t.name_.c_str (), name));
-        if (scopedname)
-          {
-            delete [] name;
-          }
+          t.name_.c_str (), name.c_str ()));
         t.failed ();
       }
   } catch (Failed const &) {}
@@ -796,8 +793,8 @@ annotation_tests ()
       "};\n"
     );
 
-    AST_Decl *struct_member = 0;
-    AST_Annotation_Appl *appl = 0;
+    AST_Decl *struct_member {};
+    AST_Annotation_Appl *appl {};
 
     struct_member = t.assert_node ("struct13::test_member_1");
     t.assert_annotation_appl_count (struct_member, 1);
@@ -1066,10 +1063,10 @@ annotation_tests ()
     if (member->visibility () != AST_Field::vis_NA)
       {
         char buffer[100];
-        ACE_OS::snprintf (&buffer[0], 100,
+        ACE_OS::snprintf (buffer, 100,
           "struct field visibility is %u, which is not equal to vis_NA",
           static_cast<unsigned> (member->visibility ()));
-        t.failed (&buffer[0]);
+        t.failed (buffer);
       }
   } catch (Failed const &) {}
 
@@ -1095,9 +1092,9 @@ annotation_tests ()
                "case C:\n"
                "default: float cfloat;\n"
                "};\n").assert_node<AST_Union>("::empty_union");
-    AST_Field **af = 0;
+    AST_Field *af {};
     test_union->field(af, 2);
-    AST_UnionBranch *ub = dynamic_cast<AST_UnionBranch *>(*af);
+    AST_UnionBranch *ub = dynamic_cast<AST_UnionBranch *>(af);
     if (ub != nullptr)
       {
          AST_UnionLabel *ul = ub->label ();

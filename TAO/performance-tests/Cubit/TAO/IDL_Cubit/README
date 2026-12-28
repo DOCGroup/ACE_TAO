@@ -1,12 +1,10 @@
-
-
 This example uses the TAO IDL compiler to generate the SII stubs and
-skeletons.  You can either run the server in the background in the
+skeletons. You can either run the server in the background in the
 same window as the client or open a separate window for the client and
 server.
 
 The collocation_test demonstrates how the performance improves when
-objects are collocated.  The test runs both server and client in
+objects are collocated. The test runs both server and client in
 different threads.
 
 NOTES: The IDL_Cubit server used to run a Naming Service so the client
@@ -37,7 +35,7 @@ or
         IOR:000000000000001649444c3a43756269745...
         (-ORBobjrefstyle ior)
 
-Using -d turns on debugging messages.  It is additive, i.e., the more
+Using -d turns on debugging messages. It is additive, i.e., the more
 -d options provided, the more debugging you get.  At the moment, only
 2 levels of debugging are implemented, and more than 2 -d options are
 silently ignored.
@@ -95,19 +93,19 @@ collocation_test:
 -----------------
 
         This test demonstrates how collocation optimization improve
-performance of collocated objects.  Run the test as:
+performance of collocated objects. Run the test as:
 
   collocation_test [-c "client side auguments"] [-s "server side arguments"]
 
 You can specify any command line options understood by server and
-client in server-side and client-side options string.  The easiest way
+client in server-side and client-side options string. The easiest way
 to run the test is:
 
   collocation_test
 
-This will start testing the "thru_poa" collocation strategy.  Notice
+This will start testing the "thru_poa" collocation strategy. Notice
 that the ior filenames passed to both server side and client side must
-match.  To test the "direct" collocation strategy, run the test as:
+match. To test the "direct" collocation strategy, run the test as:
 
   collocation_test -s "-ORBCollocationStrategy direct"
 
@@ -131,7 +129,6 @@ run_test [-h] [-n num] [-mcast] [-sleeptime t] [-debug] [-release]
 -debug              -- sets the debug flag for both client and server
 -release            -- runs the Release version of the test (for NT use)
 
-
 Sample Run, Using files to communicate IOR:
 ------------------------------------------
 
@@ -154,7 +151,6 @@ Factory received OK
 .
 .
 
-
 Sample Run, passing the IOR on the command line, on VxWorks:
 ------------------------------------------------------------
     -> ld < server
@@ -169,7 +165,6 @@ Sample Run, passing the IOR on the command line, on VxWorks:
 
 The IOR provided to the client is the IOR that the server printed out.
 Be sure to replace the <> with "".
-
 
 Using JAVA to access the IDL Cubit test:
 ----------------------------------------

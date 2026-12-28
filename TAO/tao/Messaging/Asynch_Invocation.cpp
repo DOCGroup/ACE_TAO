@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/Messaging/Asynch_Invocation.h"
 #include "tao/Messaging/Asynch_Reply_Dispatcher.h"
 
@@ -42,7 +41,9 @@ namespace TAO
     s = this->send_request_interception ();
 
     if (s != TAO_INVOKE_SUCCESS)
-      return s;
+      {
+        return s;
+      }
 
     // We have started the interception flow. We need to call the
     // ending interception flow if things go wrong. The purpose of the
@@ -67,7 +68,7 @@ namespace TAO
           this->resolver_.transport ()->out_stream ();
 
         {
-          CDR_Byte_Order_Guard cdr_guard (cdr, this->_tao_byte_order ());
+          CDR_Byte_Order_Guard const cdr_guard (cdr, this->_tao_byte_order ());
 
           // Oneway semantics.  See comments for below send_message()
           // call.
@@ -117,14 +118,8 @@ namespace TAO
         ace_mon.release();
 
 #if TAO_HAS_INTERCEPTORS == 1
-        // NOTE: We don't need to do the auto_ptr <> trick. We got here
-        // in the first place since the message was sent properly,
-        // which implies a reply would be available. Therefore the
-        // reply dispatcher should be available for another thread to
-        // collect and dispatch the reply. In MT cases, things are
-        // more hairy. Just imagine what happens when another thread
-        // is collecting the reply when we are happily invoking
-        // interceptors?
+        // No cleanup transfer is needed here: the successful send leaves
+        // the reply dispatcher available for another thread to collect.
 
         // Nothing great on here. If we get a restart during send or a
         // proper send, we are supposed to call receiver_other ()
@@ -133,14 +128,18 @@ namespace TAO
 
         // We got an error during the interception.
         if (s == TAO_INVOKE_SUCCESS && tmp != TAO_INVOKE_SUCCESS)
-          s = tmp;
+          {
+            s = tmp;
+          }
 #endif /* TAO_HAS_INTERCEPTORS */
 
         // If an error occurred just return. At this point all the
         // endpoint interception would have been invoked. The callee
         // would take care of the rest.
         if (s != TAO_INVOKE_SUCCESS)
-          return s;
+          {
+            return s;
+          }
 
         // transport strategy takes care of idling transport or not
         transport->idle_after_send ();
@@ -158,10 +157,14 @@ namespace TAO
 
         if (status == PortableInterceptor::LOCATION_FORWARD ||
             status == PortableInterceptor::TRANSPORT_RETRY)
-          s = TAO_INVOKE_RESTART;
+          {
+            s = TAO_INVOKE_RESTART;
+          }
         else if (status == PortableInterceptor::SYSTEM_EXCEPTION
             || status == PortableInterceptor::USER_EXCEPTION)
-          throw;
+          {
+            throw;
+          }
       }
     catch (...)
       {
@@ -173,9 +176,13 @@ namespace TAO
 
          if (st == PortableInterceptor::LOCATION_FORWARD ||
              st == PortableInterceptor::TRANSPORT_RETRY)
-           s = TAO_INVOKE_RESTART;
+           {
+             s = TAO_INVOKE_RESTART;
+           }
          else
-           throw;
+           {
+             throw;
+           }
       }
 #endif /* TAO_HAS_INTERCEPTORS */
 

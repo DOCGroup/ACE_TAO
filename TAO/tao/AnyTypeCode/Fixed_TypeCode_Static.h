@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Fixed_TypeCode_Static.h
- *
- *  Header file for static @c CORBA::tk_fixed @c CORBA::TypeCodes.
- *
+ *  @file Fixed_TypeCode_Static.h
+ *  @brief Header file for static @c CORBA::tk_fixed @c CORBA::TypeCodes.
  *  @author Johnny Willemsen <jwillemsen@remedy.nl>
  */
-//=============================================================================
 
 #ifndef TAO_FIXED_TYPECODE_STATIC_H
 #define TAO_FIXED_TYPECODE_STATIC_H

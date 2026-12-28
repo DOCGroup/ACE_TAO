@@ -53,7 +53,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try {
     CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
 
-    const ACE_TCHAR *iorfile = ACE_TEXT ("");
+    ACE_TCHAR const *iorfile = ACE_TEXT ("");
 
     ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:?"));
     int c;
@@ -96,10 +96,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::String_var ior = orb->object_to_string (obj.in());
         FILE *output_file= ACE_OS::fopen (iorfile, "w");
         if (output_file == 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file for writing IOR: %s\n",
-                             iorfile),
-                            1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open output file for writing IOR: %s\n",
+                               iorfile),
+                              1);
+          }
         ACE_OS::fprintf (output_file, "%s", ior.in ());
         ACE_OS::fclose (output_file);
       }
@@ -159,10 +161,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       base.c_str()));
 
     orb->run();
-    root_poa->destroy(1,1);
+    root_poa->destroy(true,true);
     orb->destroy();
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const & ex) {
     ex._tao_print_exception ("Server main()");
     return 1;
   }

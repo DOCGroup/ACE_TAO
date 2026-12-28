@@ -1,7 +1,5 @@
-// -*- IDL -*-
-
 /**
- *  @file   Messaging.pidl
+ *  @file Messaging.pidl
  */
 
 #ifndef TAO_MESSAGING_PIDL

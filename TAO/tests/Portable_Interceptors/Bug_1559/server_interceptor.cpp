@@ -1,4 +1,5 @@
 #include "server_interceptor.h"
+#include <cstring>
 #include "tao/OctetSeqC.h"
 #include "ace/Log_Msg.h"
 #include "tao/ORB_Constants.h"
@@ -22,19 +23,17 @@ Echo_Server_Request_Interceptor::Echo_Server_Request_Interceptor (CORBA::Object_
 {
 }
 
-Echo_Server_Request_Interceptor::~Echo_Server_Request_Interceptor ()
-{
-}
-
 void
 Echo_Server_Request_Interceptor::forward_reference (CORBA::Object_ptr forward_location)
 {
   if (CORBA::is_nil (forward_location))
-    throw CORBA::INV_OBJREF (
-      CORBA::SystemException::_tao_minor_code (
-        TAO::VMCID,
-        EINVAL),
-      CORBA::COMPLETED_NO);
+    {
+      throw CORBA::INV_OBJREF (
+        CORBA::SystemException::_tao_minor_code (
+          TAO::VMCID,
+          EINVAL),
+        CORBA::COMPLETED_NO);
+    }
   this->forward_location_ = CORBA::Object::_duplicate (forward_location);
 }
 
@@ -53,7 +52,7 @@ void
 Echo_Server_Request_Interceptor::receive_request_service_contexts (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::String_var operation = ri->operation ();
+  CORBA::String_var const operation = ri->operation ();
 
   ACE_DEBUG ((LM_DEBUG,
               "%C.receive_request_service_contexts from "
@@ -65,12 +64,13 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
   // locally on the server side as a side effect of another call,
   // meaning that the client hasn't added the service context yet.
   // Same goes for the shutdown call
-  if (ACE_OS::strcmp ("shutdown", operation.in ()) == 0)
+  if (std::strcmp ("shutdown", operation.in ()) == 0)
+  {
     return;
+  }
 
-  IOP::ServiceId id = ::service_id;
-  IOP::ServiceContext_var sc =
-    ri->get_request_service_context (id);
+  IOP::ServiceId const id = ::service_id;
+  IOP::ServiceContext_var const sc = ri->get_request_service_context (id);
 
   const char *buf =
     reinterpret_cast<const char *> (sc->context_data.get_buffer ());
@@ -85,19 +85,19 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
   else if (ACE_OS::strcmp (buf, forward_msg) == 0)
     {
       // Make the context to send the context to the client
-      IOP::ServiceContext scc;
+      IOP::ServiceContext scc {};
 
       scc.context_id = ::service_id;
 
-      CORBA::ULong string_len = ACE_OS::strlen (reply_msg) + 1;
-      CORBA::Octet *buff = CORBA::OctetSeq::allocbuf (string_len);
+      CORBA::ULong const string_len = std::strlen (reply_msg) + 1;
+      CORBA::Octet *const buff = CORBA::OctetSeq::allocbuf (string_len);
 
-      ACE_OS::strcpy (reinterpret_cast<char *> (buff), reply_msg);
+      std::strcpy (reinterpret_cast<char *> (buff), reply_msg);
 
-      scc.context_data.replace (string_len, string_len, buff, 1);
+      scc.context_data.replace (string_len, string_len, buff, true);
 
       // Add this context to the service context list.
-      ri->add_reply_service_context (scc, 0);
+      ri->add_reply_service_context (scc, false);
     }
   else
     {
@@ -108,7 +108,6 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
                   forward_msg));
     }
 }
-
 
 void
 Echo_Server_Request_Interceptor::receive_request (
@@ -121,7 +120,7 @@ void
 Echo_Server_Request_Interceptor::send_reply (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::String_var operation = ri->operation ();
+  CORBA::String_var const operation = ri->operation ();
 
   ACE_DEBUG ((LM_DEBUG,
               "%C.send_reply from \"%C\"\n",
@@ -129,8 +128,7 @@ Echo_Server_Request_Interceptor::send_reply (
               operation.in ()));
 
   // Check that the reply service context is set as expected.
-  IOP::ServiceContext_var sc =
-    ri->get_reply_service_context (::service_id);
+  IOP::ServiceContext_var const sc = ri->get_reply_service_context (::service_id);
 
   const char *buf = reinterpret_cast<const char *> (sc->context_data.get_buffer ());
   ACE_DEBUG ((LM_DEBUG,
@@ -139,15 +137,14 @@ Echo_Server_Request_Interceptor::send_reply (
 
   if (ACE_OS::strcmp (buf, reply_msg) != 0)
     {
-        ACE_ERROR ((LM_ERROR,
-                    "ERROR: Echo_Server_Request_Interceptor::send_reply: "
-                    "Expected reply service context to be: %C\n",
-                    reply_msg));
+      ACE_ERROR ((LM_ERROR,
+                  "ERROR: Echo_Server_Request_Interceptor::send_reply: "
+                  "Expected reply service context to be: %C\n",
+                  reply_msg));
     }
 
   // Check that the request service context hasn't been changed.
-  IOP::ServiceContext_var sc2 =
-    ri->get_request_service_context (::service_id);
+  IOP::ServiceContext_var const sc2 = ri->get_request_service_context (::service_id);
 
   const char *buf2 = reinterpret_cast<const char *> (sc2->context_data.get_buffer ());
 
@@ -166,7 +163,7 @@ void
 Echo_Server_Request_Interceptor::send_exception (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::String_var operation = ri->operation ();
+  CORBA::String_var const operation = ri->operation ();
 
   ACE_DEBUG ((LM_DEBUG,
               "%C.send_exception from \"%C\"\n",
@@ -174,8 +171,7 @@ Echo_Server_Request_Interceptor::send_exception (
               operation.in ()));
 
   // Check that the reply service context is set as expected.
-  IOP::ServiceContext_var sc =
-    ri->get_reply_service_context (::service_id);
+  IOP::ServiceContext_var const sc = ri->get_reply_service_context (::service_id);
 
   const char *buf = reinterpret_cast<const char *> (sc->context_data.get_buffer ());
   ACE_DEBUG ((LM_DEBUG,
@@ -184,15 +180,14 @@ Echo_Server_Request_Interceptor::send_exception (
 
   if (ACE_OS::strcmp (buf, reply_msg) != 0)
     {
-        ACE_ERROR ((LM_ERROR,
-                    "ERROR: Echo_Server_Request_Interceptor::send_exception: "
-                    "Expected reply service context to be: %C\n",
-                    reply_msg));
+      ACE_ERROR ((LM_ERROR,
+                  "ERROR: Echo_Server_Request_Interceptor::send_exception: "
+                  "Expected reply service context to be: %C\n",
+                  reply_msg));
     }
 
   // Check that the request service context hasn't been changed.
-  IOP::ServiceContext_var sc2 =
-    ri->get_request_service_context (::service_id);
+  IOP::ServiceContext_var const sc2 = ri->get_request_service_context (::service_id);
 
   const char *buf2 = reinterpret_cast<const char *> (sc2->context_data.get_buffer ());
 
@@ -208,10 +203,9 @@ Echo_Server_Request_Interceptor::send_exception (
 }
 
 void
-Echo_Server_Request_Interceptor::send_other (
-             PortableInterceptor::ServerRequestInfo_ptr ri)
+Echo_Server_Request_Interceptor::send_other (PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::String_var operation = ri->operation ();
+  CORBA::String_var const operation = ri->operation ();
 
   ACE_DEBUG ((LM_DEBUG,
               "%C.send_other from \"%C\"\n",
@@ -219,8 +213,7 @@ Echo_Server_Request_Interceptor::send_other (
               operation.in ()));
 
   // Check that the request service context hasn't been changed.
-  IOP::ServiceContext_var sc =
-    ri->get_request_service_context (::service_id);
+  IOP::ServiceContext_var const sc = ri->get_request_service_context (::service_id);
 
   const char *buf = reinterpret_cast<const char *> (sc->context_data.get_buffer ());
 
@@ -240,8 +233,10 @@ Echo_Server_Request_Interceptor::send_other (
   // This will throw an exception if a location forward has not
   // occurred.  If an exception is thrown then something is wrong with
   // the PortableInterceptor::ForwardRequest support.
-  CORBA::Object_var forward = ri->forward_reference ();
+  CORBA::Object_var const forward = ri->forward_reference ();
 
   if (CORBA::is_nil (forward.in ()))
+  {
     throw CORBA::INTERNAL ();
+  }
 }

@@ -1,5 +1,3 @@
-
-
 Description
 -----------
 
@@ -26,7 +24,6 @@ ftp:
 
 ftp [-f <filename>] [-a <address>] [-p <protocol>] [-s] [-r <frame rate>] [-d]
 
-
 -f filename --> The file to be streamed to the server. It is currently
                 streamed at the rate of 0.5kbytes/s.
 
@@ -42,4 +39,3 @@ ftp [-f <filename>] [-a <address>] [-p <protocol>] [-s] [-r <frame rate>] [-d]
 -r framerate--> The rate at which tha data frames need to be sent.
 
 -d          --> Increament the TAO_debug_level for debug messages.
-

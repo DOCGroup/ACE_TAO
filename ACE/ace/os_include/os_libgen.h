@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_libgen.h
- *
- *  definitions for pattern matching functions
- *
+ *  @file os_libgen.h
+ *  @brief definitions for pattern matching functions
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_LIBGEN_H
 #define ACE_OS_INCLUDE_OS_LIBGEN_H

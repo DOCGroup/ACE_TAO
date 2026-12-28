@@ -130,7 +130,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // This call MUST come after ORB_init(), which may need to
       // extract -ORB options first.
       if (parse_args (argc, argv) != 0)
-        return 1;
+        {
+          return 1;
+        }
 
       // Get a reference to the RootPOA.
       CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
@@ -148,10 +150,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         Stock::StockDistributor::_narrow (obj.in ());
 
       if (CORBA::is_nil (stock_distributor.in ()))
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           "Nil StockDistributor object reference <%s>\n",
-                           ior.c_str ()),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             "Nil StockDistributor object reference <%s>\n",
+                             ior.c_str ()),
+                            1);
+        }
 
       // Create an instance of the <StockBroker>.
 
@@ -162,10 +166,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                   stock_name.c_str ());
 
       if (CORBA::is_nil (stock_broker.in ()))
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           "Nil StockBroker object reference <%s>\n",
-                           ior.c_str ()),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             "Nil StockBroker object reference <%s>\n",
+                             ior.c_str ()),
+                            1);
+        }
 
       // Create a new consumer and initialize it.
       Stock::StockNameConsumer_var consumer =
@@ -183,9 +189,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         stock_distributor->provide_quoter_info (cookie.in ());
 
       if (CORBA::is_nil (stock_quoter.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "ERROR: Quoter reference was nil!\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "ERROR: Quoter reference was nil!\n"),
+                            -1);
+        }
 
       // Stash the stock_quoter object reference away for later use.
       stock_broker->connect_quoter_info (stock_quoter.in ());
@@ -200,7 +208,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       poa->destroy (true, true);
       orb->destroy ();
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

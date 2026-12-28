@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Foo_C_Custom_ClientEngine.h
- *
+ *  @file Foo_C_Custom_ClientEngine.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
 
 #ifndef FOO_C_CUSTOM_CLIENT_ENGINE_H
 #define FOO_C_CUSTOM_CLIENT_ENGINE_H
@@ -20,9 +17,13 @@ public:
                             Foo_C_ptr              objref,
                             TAO::CSD::TP_Strategy* strategy,
                             unsigned               client_id);
-  virtual ~Foo_C_Custom_ClientEngine();
+  ~Foo_C_Custom_ClientEngine() override;
+  Foo_C_Custom_ClientEngine (Foo_C_Custom_ClientEngine const &) = delete;
+  Foo_C_Custom_ClientEngine (Foo_C_Custom_ClientEngine &&) = delete;
+  Foo_C_Custom_ClientEngine & operator= (Foo_C_Custom_ClientEngine const &) = delete;
+  Foo_C_Custom_ClientEngine & operator= (Foo_C_Custom_ClientEngine &&) = delete;
 
-  virtual bool execute();
+  bool execute() override;
 
   static void expected_results(Foo_C_Statistics& stats);
 

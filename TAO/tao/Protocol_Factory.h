@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Protocol_Factory.h
- *
+ *  @file Protocol_Factory.h
  *  @author Fred Kuhns <fredk@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_PROTOCOL_FACTORY_H
 #define TAO_PROTOCOL_FACTORY_H
@@ -32,11 +27,16 @@ class TAO_Connector;
 class TAO_Export TAO_Protocol_Factory : public ACE_Service_Object
 {
 public:
+  TAO_Protocol_Factory () = delete;
+  TAO_Protocol_Factory (TAO_Protocol_Factory const &) = delete;
+  TAO_Protocol_Factory &operator= (TAO_Protocol_Factory const &) = delete;
+  TAO_Protocol_Factory (TAO_Protocol_Factory &&) = delete;
+  TAO_Protocol_Factory &operator= (TAO_Protocol_Factory &&) = delete;
   TAO_Protocol_Factory (CORBA::ULong tag);
-  virtual ~TAO_Protocol_Factory ();
+  ~TAO_Protocol_Factory () override;
 
   /// Initialization hook.
-  virtual int init (int argc, ACE_TCHAR *argv[]) = 0;
+  int init (int argc, ACE_TCHAR *argv[]) override = 0;
 
   /// The protocol tag, each concrete class will have a specific tag
   /// value.
@@ -46,18 +46,21 @@ public:
   virtual int match_prefix (const ACE_CString &prefix) = 0;
 
   /// Returns the prefix used by the protocol.
-  virtual const char *prefix () const = 0;
+  virtual char const *prefix () const = 0;
 
   /// Return the character used to mark where an endpoint ends and
   /// where its options begin.
   virtual char options_delimiter () const = 0;
 
-  // Factory methods
+  /// @name Factory methods
+  /// @{
+
   /// Create an acceptor
   virtual TAO_Acceptor *make_acceptor () = 0;
 
   /// Create a connector
   virtual TAO_Connector *make_connector  () = 0;
+  /// @}
 
   /**
    * Some protocols should not create a default endpoint unless the

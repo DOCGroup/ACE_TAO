@@ -20,18 +20,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return supplier.run (argc, argv);
 }
 
-// ****************************************************************
-
-Supplier::Supplier ()
-{
-}
-
-Supplier::~Supplier ()
-{
-}
-
 int
-Supplier::run (int argc, ACE_TCHAR* argv[])
+Supplier::run (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -40,23 +30,22 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
         CORBA::ORB_init (argc, argv);
 
 
-      CORBA::Object_var naming_obj =
-      this->orb_->resolve_initial_references (NAMING_SERVICE_NAME);
+      CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references (NAMING_SERVICE_NAME);
 
       // Need to check return value for errors.
       if (CORBA::is_nil (naming_obj.in ()))
+      {
         throw CORBA::UNKNOWN ();
+      }
 
       this->naming_context_ =
         CosNaming::NamingContext::_narrow (naming_obj.in ());
-
 
       CosNaming::Name name (1);
       name.length (1);
       name[0].id = CORBA::string_dup (NOTIFY_TLS_LOG_FACTORY_NAME);
 
-      CORBA::Object_var obj =
-        this->naming_context_->resolve (name);
+      CORBA::Object_var const obj = this->naming_context_->resolve (name);
 
       this->notify_log_factory_ =
         DsNotifyLogAdmin::NotifyLogFactory::_narrow (obj.in ());
@@ -69,7 +58,7 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
                   "\nCalling NotifyLogFactory::create...\n"));
 
       DsLogAdmin::LogFullActionType logfullaction = DsLogAdmin::halt;
-      DsLogAdmin::CapacityAlarmThresholdList threshold = 0;
+      DsLogAdmin::CapacityAlarmThresholdList threshold {};
       CORBA::ULongLong max_size = 0; // 0 means "infinite"
 
       DsLogAdmin::LogId logid = 0;
@@ -105,12 +94,10 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
         notify_log_->new_for_suppliers (CosNotifyChannelAdmin::OR_OP, adminID);
       ACE_ASSERT (!CORBA::is_nil (supplier_admin_.in ()));
 
-      CosNotifyFilter::FilterFactory_var ffact =
-        notify_log_->default_filter_factory ();
+      CosNotifyFilter::FilterFactory_var const ffact = notify_log_->default_filter_factory ();
 
       // setup a filter at the consumer admin
-      CosNotifyFilter::Filter_var sa_filter =
-        ffact->create_filter (TCL_GRAMMAR);
+      CosNotifyFilter::Filter_var const sa_filter = ffact->create_filter (TCL_GRAMMAR);
 
       ACE_ASSERT (!CORBA::is_nil (sa_filter.in ()));
 
@@ -139,43 +126,43 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       // FixedEventHeader
       // EventType
       // string
-      event.header.fixed_header.event_type.domain_name = CORBA::string_dup("*");
+      event.header.fixed_header.event_type.domain_name = CORBA::string_dup ("*");
       // string
-      event.header.fixed_header.event_type.type_name = CORBA::string_dup("*");
+      event.header.fixed_header.event_type.type_name = CORBA::string_dup ("*");
       // string
-      event.header.fixed_header.event_name = CORBA::string_dup("myevent");
+      event.header.fixed_header.event_name = CORBA::string_dup ("myevent");
 
       // OptionalHeaderFields
       // PropertySeq
       // sequence<Property>: string name, any value
-      event.header.variable_header.length (1); // put nothing here
+      event.header.variable_header.length (1);
 
       // FilterableEventBody
       // PropertySeq
       // sequence<Property>: string name, any value
       event.filterable_data.length (3);
-      event.filterable_data[0].name = CORBA::string_dup("threshold");
+      event.filterable_data[0].name = CORBA::string_dup ("threshold");
 
-      event.filterable_data[1].name = CORBA::string_dup("temperature");
-      event.filterable_data[1].value <<= (CORBA::Long)70;
+      event.filterable_data[1].name = CORBA::string_dup ("temperature");
+      event.filterable_data[1].value <<= static_cast<CORBA::Long> (70);
 
-      event.filterable_data[2].name = CORBA::string_dup("pressure");
-      event.filterable_data[2].value <<= (CORBA::Long)80;
+      event.filterable_data[2].name = CORBA::string_dup ("pressure");
+      event.filterable_data[2].value <<= static_cast<CORBA::Long> (80);
 
-      event.filterable_data[0].value <<= (CORBA::Long)4;
+      event.filterable_data[0].value <<= static_cast<CORBA::Long> (4);
 
       // any
-      event.remainder_of_body <<= (CORBA::Long)4;
+      event.remainder_of_body <<= static_cast<CORBA::Long> (4);
 
-      for (int k = 0; k < EVENTS_TO_SEND; k++)
+      for (int k {}; k < EVENTS_TO_SEND; k++)
       {
-        event.filterable_data[0].value <<= (CORBA::Long)k;
+        event.filterable_data[0].value <<= static_cast<CORBA::Long> (k);
 
         // any
-        event.remainder_of_body <<= (CORBA::Long)k;
+        event.remainder_of_body <<= static_cast<CORBA::Long> (k);
 
-        supplier_1->send_event (event);
-      }
+          supplier_1->send_event (event);
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   "Calling NotifyLog get_n_records...\n"));
@@ -192,10 +179,9 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Querying the Log: %s\n", QUERY_1));
       DsLogAdmin::Iterator_var iter_out;
-      DsLogAdmin::RecordList_var rec_list =
-        notify_log_->query (QUERY_LANG, QUERY_1, iter_out);
+      DsLogAdmin::RecordList_var const rec_list = notify_log_->query (QUERY_LANG, QUERY_1, iter_out);
 
-      CORBA::ULong j = 0;
+      CORBA::ULong j {};
       for (; j < rec_list->length();++j)
       ACE_DEBUG ((LM_DEBUG,
                    "id = %Q, time= %Q\n",
@@ -218,23 +204,14 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
 
      ACE_DEBUG ((LM_DEBUG, "Size of data in Log = %d\n", retval));
 
-     this->notify_log_->destroy();
-     }
-  catch (const CORBA::Exception& ex)
+      this->notify_log_->destroy ();
+    }
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Supplier::run");
       return 1;
     }
   return 0;
-}
-
-
-Filter_StructuredPushSupplier::Filter_StructuredPushSupplier  ()
-{
-}
-
-Filter_StructuredPushSupplier::~Filter_StructuredPushSupplier ()
-{
 }
 
 void
@@ -262,20 +239,19 @@ Filter_StructuredPushSupplier::disconnect ()
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 
-  this->proxy_consumer_->disconnect_structured_push_consumer();
+  this->proxy_consumer_->disconnect_structured_push_consumer ();
 }
 
 void
 Filter_StructuredPushSupplier::subscription_change
-   (const CosNotification::EventTypeSeq & /*added*/,
-    const CosNotification::EventTypeSeq & /*removed */)
+   (CosNotification::EventTypeSeq const & /*added*/,
+    CosNotification::EventTypeSeq const & /*removed */)
 {
-  //No-Op.
+  // No-op.
 }
 
 void
-Filter_StructuredPushSupplier::send_event
-   (const CosNotification::StructuredEvent& event)
+Filter_StructuredPushSupplier::send_event (CosNotification::StructuredEvent const &event)
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 
@@ -283,8 +259,7 @@ Filter_StructuredPushSupplier::send_event
 }
 
 void
-Filter_StructuredPushSupplier::disconnect_structured_push_supplier
-   ()
+Filter_StructuredPushSupplier::disconnect_structured_push_supplier ()
 {
   // No-Op.
 }

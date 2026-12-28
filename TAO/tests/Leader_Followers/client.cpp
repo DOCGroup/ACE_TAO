@@ -1,14 +1,10 @@
-
-//=============================================================================
 /**
- *  @file     client.cpp
+ *  @file client.cpp
  *
  *   See README.
  *
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 #include "ace/Read_Buffer.h"
@@ -35,13 +31,13 @@ static u_long event_loop_timeout = 7000;
 
 // Flag indicates whether to shutdown remote server or not upon client
 // shutdown.
-static int shutdown_server = 0;
+static int shutdown_server {};
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:c:e:w:t:x"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:c:e:w:t:x"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -102,12 +98,16 @@ public:
       sleep_ (0)
     {
     }
+  Client_Task (Client_Task const &) = delete;
+  Client_Task (Client_Task &&) = delete;
+  Client_Task &operator= (Client_Task const &) = delete;
+  Client_Task &operator= (Client_Task &&) = delete;
 
-  int svc ()
+  int svc () override
     {
       try
         {
-          u_long work_from_this_thread = 0;
+          u_long work_from_this_thread {};
           ACE_Time_Value sleep_for_this_thread;
 
           {
@@ -128,7 +128,7 @@ public:
                       "Client: Invoking server from thread %t for time %d @ %T\n",
                       work_from_this_thread));
 
-          CORBA::ULong result = this->test_->method (work_from_this_thread);
+          CORBA::ULong const result = this->test_->method (work_from_this_thread);
 
           if (work_from_this_thread != result)
             {
@@ -139,12 +139,11 @@ public:
 
           ACE_DEBUG ((LM_DEBUG, "Client: client loop finished for thread %t @ %T\n"));
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Exception caught in thread:");
           return -1;
         }
-
 
       return 0;
     }
@@ -154,29 +153,33 @@ private:
   test_var test_;
 
   // Work counter.
-  u_long work_so_far_;
+  u_long work_so_far_ {};
 
   // Lock for work counter.
   TAO_SYNCH_MUTEX lock_;
 
   // Small pause to avoid overrunning the server.
-  long sleep_;
+  long sleep_ {};
 };
 
 class Event_Loop_Task : public ACE_Task_Base
 {
 public:
   Event_Loop_Task (CORBA::ORB_ptr orb)
-    :  orb_ (CORBA::ORB::_duplicate (orb)),
+    : orb_ (CORBA::ORB::_duplicate (orb)),
        event_loop_timeout_so_far_ (0)
     {
     }
+  Event_Loop_Task (Event_Loop_Task const &) = delete;
+  Event_Loop_Task (Event_Loop_Task &&) = delete;
+  Event_Loop_Task &operator= (Event_Loop_Task const &) = delete;
+  Event_Loop_Task &operator= (Event_Loop_Task &&) = delete;
 
-  int svc ()
+  int svc () override
     {
       try
         {
-          u_long event_loop_timeout_for_this_thread = 0;
+          u_long event_loop_timeout_for_this_thread {};
 
           {
             ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, -1);
@@ -196,12 +199,11 @@ public:
 
           ACE_DEBUG ((LM_DEBUG, "Client: Event loop finished for thread %t @ %T\n"));
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Exception caught in thread:");
           return -1;
         }
-
 
       return 0;
     }
@@ -211,7 +213,7 @@ private:
   CORBA::ORB_var orb_;
 
   // Event loop timeout counter.
-  u_long event_loop_timeout_so_far_;
+  u_long event_loop_timeout_so_far_ {};
 
   // Lock for event loop timeout counter.
   TAO_SYNCH_MUTEX lock_;
@@ -223,20 +225,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB.
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Initialize options based on command-line arguments.
-      int parse_args_result = parse_args (argc, argv);
+      int const parse_args_result = parse_args (argc, argv);
       if (parse_args_result != 0)
+      {
         return parse_args_result;
+      }
 
       // Get an object reference from the argument string.
-      CORBA::Object_var object =
-        orb->string_to_object (IOR);
+      CORBA::Object_var const object = orb->string_to_object (IOR);
 
       // Try to narrow the object reference to a <server> reference.
-      test_var server = test::_narrow (object.in ());
+      test_var const server = test::_narrow (object.in ());
 
       Client_Task client_task (server.in ());
 
@@ -269,12 +271,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           server->shutdown ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
     }
-
 
   return 0;
 }

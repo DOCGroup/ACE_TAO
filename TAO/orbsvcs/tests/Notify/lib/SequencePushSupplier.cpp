@@ -4,25 +4,17 @@
 #include "SequencePushSupplier.inl"
 #endif /* __ACE_INLINE__ */
 
-
 TAO_Notify_Tests_SequencePushSupplier_Traits::TAO_Notify_Tests_SequencePushSupplier_Traits ()
   :type_ (CosNotifyChannelAdmin::SEQUENCE_EVENT)
 {
 }
 
-/*******************************************************************/
+TAO_Notify_Tests_SequencePushSupplier::TAO_Notify_Tests_SequencePushSupplier () = default;
 
-TAO_Notify_Tests_SequencePushSupplier::TAO_Notify_Tests_SequencePushSupplier ()
-{
-}
-
-TAO_Notify_Tests_SequencePushSupplier::~TAO_Notify_Tests_SequencePushSupplier ()
-{
-}
+TAO_Notify_Tests_SequencePushSupplier::~TAO_Notify_Tests_SequencePushSupplier () = default;
 
 void
-TAO_Notify_Tests_SequencePushSupplier::send_events (const CosNotification::EventBatch& events
-                                          )
+TAO_Notify_Tests_SequencePushSupplier::send_events (CosNotification::EventBatch const & events)
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_.in ()));
 

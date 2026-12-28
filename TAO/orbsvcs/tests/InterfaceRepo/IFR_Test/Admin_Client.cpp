@@ -1,52 +1,12 @@
-// -*- C++ -*-
 #include "Admin_Client.h"
+
+#include <cstring>
+#include <string>
 
 #include "tao/AnyTypeCode/Any_Unknown_IDL_Type.h"
 #include "tao/CDR.h"
 
 #include "ace/Get_Opt.h"
-#include "ace/SString.h"
-
-Admin_Client::Admin_Client ()
-  : debug_ (0),
-    all_tests_ (1),
-    which_test_ (0),
-    iterations_ (1)
-{
-  // Initialize the array of pointers to member functions.
-  this->test_array_[0] = &Admin_Client::array_test;
-  this->test_array_[1] = &Admin_Client::enum_test;
-  this->test_array_[2] = &Admin_Client::alias_test;
-  this->test_array_[3] = &Admin_Client::native_test;
-  this->test_array_[4] = &Admin_Client::struct_test;
-  this->test_array_[5] = &Admin_Client::union_test;
-  this->test_array_[6] = &Admin_Client::exception_test;
-  this->test_array_[7] = &Admin_Client::constant_test;
-  this->test_array_[8] = &Admin_Client::interface_test;
-  this->test_array_[9] = &Admin_Client::move_test;
-  this->test_array_[10] = &Admin_Client::module_test;
-}
-
-Admin_Client::~Admin_Client ()
-{
-}
-
-// An array of test names, so we can step through them when
-// trying to find a match for a test selected on the command line.
-const char *Admin_Client::test_names_[] =
-{
-  "array",
-  "enum",
-  "alias",
-  "native",
-  "struct",
-  "union",
-  "exception",
-  "constant",
-  "interface",
-  "move",
-  "module"
-};
 
 int
 Admin_Client::init (int argc, ACE_TCHAR *argv[])
@@ -55,10 +15,12 @@ Admin_Client::init (int argc, ACE_TCHAR *argv[])
     {
       this->orb_ = CORBA::ORB_init (argc, argv);
 
-      int retval = this->parse_args (argc, argv);
+      int const retval = this->parse_args (argc, argv);
 
       if (retval != 0)
-        return retval;
+        {
+          return retval;
+        }
 
       CORBA::Object_var object =
         this->orb_->resolve_initial_references ("InterfaceRepository");
@@ -81,7 +43,7 @@ Admin_Client::init (int argc, ACE_TCHAR *argv[])
                             -1);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Admin_Client::init");
       return -1;
@@ -95,14 +57,14 @@ Admin_Client::run ()
 {
   try
     {
-      if (this->all_tests_ == 1)
+      if (this->all_tests_)
         {
-          for (CORBA::ULong i = 0; i < NUMBER_OF_TESTS; ++i)
+          for (size_t i {}; i < NUMBER_OF_TESTS; ++i)
             {
               // Each test is run twice to make sure everything
               // gets destroyed properly. If not, we get a
               // CORBA::BAD_PARAM exception the second time.
-              for (CORBA::ULong j = 0; j < this->iterations_; ++j)
+              for (CORBA::ULong j {}; j < this->iterations_; ++j)
                 {
                   (this->*test_array_[i])();
                 }
@@ -110,13 +72,13 @@ Admin_Client::run ()
         }
       else
         {
-          for (CORBA::ULong j = 0; j < this->iterations_; ++j)
+          for (CORBA::ULong j {}; j < this->iterations_; ++j)
             {
               (this->*test_array_[this->which_test_])();
             }
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Admin_Client::run");
       return -1;
@@ -129,34 +91,37 @@ int
 Admin_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt opts (argc, argv, ACE_TEXT("di:t:"));
-  int c;
-  int result = 0;
-  CORBA::ULong i = 0;
-  ACE_TCHAR *name = 0;
+  int c {};
 
   while ((c = opts ()) != -1)
     switch (c)
       {
       case 'd':   // debug flag
-        this->debug_ = 1;
+        this->debug_ = true;
         break;
       case 'i':   // iterations
-        result = ACE_OS::atoi (opts.opt_arg ());
-        if (result > 0)
-          this->iterations_ = result;
+        {
+          int const iterations = ACE_OS::atoi (opts.opt_arg ());
+          if (iterations > 0)
+            {
+              this->iterations_ = iterations;
+            }
+        }
         break;
       case 't':   // test selection
-        this->all_tests_ = 0;
-        name = opts.opt_arg ();
+        {
+          this->all_tests_ = false;
+          ACE_TCHAR const * const name = opts.opt_arg ();
 
-        for (i = 0; i < NUMBER_OF_TESTS; ++i)
-          {
-            if (ACE_OS::strcmp (ACE_TEXT_ALWAYS_CHAR (name), this->test_names_[i]) == 0)
-              {
-                this->which_test_ = i;
-                break;
-              }
-          }
+          for (size_t i {}; i < NUMBER_OF_TESTS; ++i)
+            {
+              if (std::strcmp (ACE_TEXT_ALWAYS_CHAR (name), this->test_names_[i]) == 0)
+                {
+                  this->which_test_ = i;
+                  break;
+                }
+            }
+        }
 
         break;
       case '?':
@@ -197,7 +162,7 @@ Admin_Client::array_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("ArrayDef::length: %d\n"),
+                  ACE_TEXT ("ArrayDef::length: %u\n"),
                   bound));
     }
 
@@ -339,7 +304,7 @@ Admin_Client::enum_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "IDL:my_enum:1.0") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "IDL:my_enum:1.0") == 0);
 
   str = evar->name ();
 
@@ -350,7 +315,7 @@ Admin_Client::enum_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "my_enum") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "my_enum") == 0);
 
   str = evar->absolute_name ();
 
@@ -361,7 +326,7 @@ Admin_Client::enum_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "::my_enum") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "::my_enum") == 0);
 
   str = evar->version ();
 
@@ -372,7 +337,7 @@ Admin_Client::enum_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "1.0") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "1.0") == 0);
 
   CORBA::DefinitionKind dkind =
     evar->def_kind ();
@@ -400,7 +365,7 @@ Admin_Client::enum_test ()
 
   ACE_TEST_ASSERT (dkind == CORBA::dk_Enum);
 
-  const CORBA::TypeDescription *td = 0;
+  CORBA::TypeDescription const *td {};
   desc->value >>= td;
 
   if (this->debug_)
@@ -410,7 +375,7 @@ Admin_Client::enum_test ()
                   td->name.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (td->name, "my_enum") == 0);
+  ACE_TEST_ASSERT (std::strcmp (td->name, "my_enum") == 0);
 
   if (this->debug_)
     {
@@ -419,7 +384,7 @@ Admin_Client::enum_test ()
                   td->id.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (td->id, "IDL:my_enum:1.0") == 0);
+  ACE_TEST_ASSERT (std::strcmp (td->id, "IDL:my_enum:1.0") == 0);
 
   if (this->debug_)
     {
@@ -428,7 +393,7 @@ Admin_Client::enum_test ()
                   td->defined_in.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (td->defined_in, "") == 0);
+  ACE_TEST_ASSERT (std::strcmp (td->defined_in, "") == 0);
 
   if (this->debug_)
     {
@@ -437,7 +402,7 @@ Admin_Client::enum_test ()
                   td->version.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (td->version, "1.0") == 0);
+  ACE_TEST_ASSERT (std::strcmp (td->version, "1.0") == 0);
 
   CORBA::TCKind kind = td->type->kind ();
 
@@ -459,7 +424,7 @@ Admin_Client::enum_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "IDL:my_enum:1.0") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "IDL:my_enum:1.0") == 0);
 
   str = td->type->name ();
 
@@ -470,7 +435,7 @@ Admin_Client::enum_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "my_enum") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "my_enum") == 0);
 
   CORBA::ULong count =
     td->type->member_count ();
@@ -486,7 +451,7 @@ Admin_Client::enum_test ()
 
   ACE_TEST_ASSERT (count == 3);
 
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   for (i = 0; i < count; ++i)
     {
@@ -501,9 +466,8 @@ Admin_Client::enum_test ()
                       str.in ()));
         }
 
-      ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), members[i]) == 0);
+      ACE_TEST_ASSERT (std::strcmp (str.in (), members[i]) == 0);
     }
-
 
   members.length (4);
   members[0] = CORBA::string_dup ("NOTHINGNESS");
@@ -523,7 +487,7 @@ Admin_Client::enum_test ()
     evar->members ();
 
   count = fellows->length ();
-  const char *tmp = 0;
+  char const *tmp {};
 
   for (i = 0; i < count; ++i)
     {
@@ -538,7 +502,7 @@ Admin_Client::enum_test ()
                       tmp));
         }
 
-      ACE_TEST_ASSERT (ACE_OS::strcmp (fellows[i], members[i]) == 0);
+      ACE_TEST_ASSERT (std::strcmp (fellows[i], members[i]) == 0);
     }
 
   evar->name ("another_enum");
@@ -557,7 +521,7 @@ Admin_Client::enum_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "another_enum") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "another_enum") == 0);
 
   str = evar->absolute_name ();
 
@@ -568,7 +532,7 @@ Admin_Client::enum_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "::another_enum") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "::another_enum") == 0);
 
   evar->destroy ();
 }
@@ -608,7 +572,7 @@ Admin_Client::alias_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "IDL:my_alias:1.0") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "IDL:my_alias:1.0") == 0);
 
   str = a_var->name ();
 
@@ -619,7 +583,7 @@ Admin_Client::alias_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "my_alias") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "my_alias") == 0);
 
   str = a_var->absolute_name ();
 
@@ -630,7 +594,7 @@ Admin_Client::alias_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "::my_alias") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "::my_alias") == 0);
 
   str = a_var->version ();
 
@@ -641,7 +605,7 @@ Admin_Client::alias_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "1.0") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "1.0") == 0);
 
   if (this->debug_)
     {
@@ -660,7 +624,7 @@ Admin_Client::alias_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "1.1") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "1.1") == 0);
 
   CORBA::TypeCode_var tc = a_var->type ();
 
@@ -673,7 +637,7 @@ Admin_Client::alias_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "my_alias") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "my_alias") == 0);
 
   CORBA::TCKind kind = tc->kind ();
 
@@ -705,7 +669,7 @@ Admin_Client::alias_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("AliasDef::type::content_type::length: %d\n"),
+                  ACE_TEXT ("AliasDef::type::content_type::length: %u\n"),
                   length));
     }
 
@@ -732,7 +696,7 @@ Admin_Client::alias_test ()
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("AliasDef::type::content_type::")
-                  ACE_TEXT ("content_type::length: %d\n"),
+                  ACE_TEXT ("content_type::length: %u\n"),
                   length));
     }
 
@@ -741,7 +705,7 @@ Admin_Client::alias_test ()
   CORBA::Contained::Description_var desc =
     a_var->describe ();
 
-  const CORBA::TypeDescription *td = 0;
+  CORBA::TypeDescription const *td {};
   desc->value >>= td;
 
   if (this->debug_)
@@ -751,7 +715,7 @@ Admin_Client::alias_test ()
                   td->name.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (td->name, "my_alias") == 0);
+  ACE_TEST_ASSERT (std::strcmp (td->name, "my_alias") == 0);
 
   if (this->debug_)
     {
@@ -760,7 +724,7 @@ Admin_Client::alias_test ()
                   td->version.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (td->version, "1.1") == 0);
+  ACE_TEST_ASSERT (std::strcmp (td->version, "1.1") == 0);
 
   kind = td->type->kind ();
 
@@ -782,7 +746,7 @@ Admin_Client::alias_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "IDL:my_alias:1.0") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "IDL:my_alias:1.0") == 0);
 
   str = td->type->name ();
 
@@ -793,7 +757,7 @@ Admin_Client::alias_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "my_alias") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "my_alias") == 0);
 
   CORBA::IDLType_var i_var =
     a_var->original_type_def ();
@@ -840,7 +804,7 @@ Admin_Client::native_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "IDL:my_native:1.0") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "IDL:my_native:1.0") == 0);
 
   str = nvar->name ();
 
@@ -851,7 +815,7 @@ Admin_Client::native_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "my_native") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "my_native") == 0);
 
   str = nvar->version ();
 
@@ -862,7 +826,7 @@ Admin_Client::native_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "1.0") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "1.0") == 0);
 
   str = nvar->absolute_name ();
 
@@ -873,7 +837,7 @@ Admin_Client::native_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "::my_native") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "::my_native") == 0);
 
   CORBA::DefinitionKind kind =
     nvar->def_kind ();
@@ -942,14 +906,14 @@ Admin_Client::struct_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("StructDef::type::length: %d\n"),
+                  ACE_TEXT ("StructDef::type::length: %u\n"),
                   length));
     }
 
   ACE_TEST_ASSERT (length == 3);
 
   CORBA::String_var str;
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   for (i = 0; i < length; ++i)
     {
@@ -963,13 +927,13 @@ Admin_Client::struct_test ()
                       str.in ()));
         }
 
-      ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), members[i].name) == 0);
+      ACE_TEST_ASSERT (std::strcmp (str.in (), members[i].name) == 0);
     }
 
   CORBA::Contained::Description_var desc =
     svar->describe ();
 
-  const CORBA::TypeDescription *td = 0;
+  CORBA::TypeDescription const *td {};
   desc->value >>= td;
 
   if (this->debug_)
@@ -979,7 +943,7 @@ Admin_Client::struct_test ()
                   td->name.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (td->name, "my_struct") == 0);
+  ACE_TEST_ASSERT (std::strcmp (td->name, "my_struct") == 0);
 
   if (this->debug_)
     {
@@ -988,7 +952,7 @@ Admin_Client::struct_test ()
                   td->id.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (td->id, "IDL:my_struct:1.0") == 0);
+  ACE_TEST_ASSERT (std::strcmp (td->id, "IDL:my_struct:1.0") == 0);
 
   if (this->debug_)
     {
@@ -997,7 +961,7 @@ Admin_Client::struct_test ()
                   td->version.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (td->version, "1.0") == 0);
+  ACE_TEST_ASSERT (std::strcmp (td->version, "1.0") == 0);
 
   members.length (2);
   members[0].name = CORBA::string_dup ("long_mem");
@@ -1033,7 +997,7 @@ Admin_Client::struct_test ()
     svar->members ();
 
   length = out_members->length ();
-  int cmp_result = 0;
+  int cmp_result {};
 
   for (i = 0; i < length; ++i)
     {
@@ -1048,13 +1012,13 @@ Admin_Client::struct_test ()
       if (i == length - 1)
         {
           cmp_result =
-            ACE_OS::strcmp (out_members[i].name, "my_enum");
+            std::strcmp (out_members[i].name, "my_enum");
           ACE_TEST_ASSERT (cmp_result == 0);
         }
       else
         {
           cmp_result =
-            ACE_OS::strcmp (out_members[i].name, members[i].name);
+            std::strcmp (out_members[i].name, members[i].name);
           ACE_TEST_ASSERT (cmp_result == 0);
         }
     }
@@ -1070,7 +1034,7 @@ Admin_Client::struct_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "::my_struct::my_enum") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "::my_struct::my_enum") == 0);
 
   fox = svar->lookup ("my_enum");
 
@@ -1083,7 +1047,7 @@ Admin_Client::struct_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "::my_struct::my_enum") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "::my_struct::my_enum") == 0);
 
   CORBA::Container_var outer = fox->defined_in ();
   CORBA::Contained_var schizo =
@@ -1099,7 +1063,7 @@ Admin_Client::struct_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "::my_struct") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "::my_struct") == 0);
 
   CORBA::ContainedSeq_var contents =
     this->repo_->contents (CORBA::dk_all,
@@ -1110,7 +1074,7 @@ Admin_Client::struct_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nRepository::contents::length: %d\n"),
+                  ACE_TEXT ("\nRepository::contents::length: %u\n"),
                   length));
     }
 
@@ -1124,7 +1088,7 @@ Admin_Client::struct_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("StructDef::contents::length: %d\n"),
+                  ACE_TEXT ("StructDef::contents::length: %u\n"),
                   length));
     }
 
@@ -1146,7 +1110,7 @@ Admin_Client::struct_test ()
 
       if (i == 0)
         {
-          ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "::my_struct::my_enum") == 0);
+          ACE_TEST_ASSERT (std::strcmp (str.in (), "::my_struct::my_enum") == 0);
         }
       else
         {
@@ -1164,7 +1128,7 @@ Admin_Client::struct_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nRepository::lookup_name::length: %d\n"),
+                  ACE_TEXT ("\nRepository::lookup_name::length: %u\n"),
                   length));
     }
 
@@ -1198,7 +1162,7 @@ Admin_Client::struct_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nRepository::describe_contents::length: %d\n"),
+                  ACE_TEXT ("\nRepository::describe_contents::length: %u\n"),
                   length));
     }
 
@@ -1206,7 +1170,7 @@ Admin_Client::struct_test ()
 
   for (i = 0; i < length; ++i)
     {
-      const CORBA::TypeDescription *td = 0;
+      CORBA::TypeDescription const *td {};
       cont_desc[i].value >>= td;
 
       str = td->type->id ();
@@ -1223,11 +1187,11 @@ Admin_Client::struct_test ()
 
       if (i == 0)
         {
-          ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "IDL:my_enum:1.0") == 0);
+          ACE_TEST_ASSERT (std::strcmp (str.in (), "IDL:my_enum:1.0") == 0);
         }
       else if (i == 1)
         {
-          ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "IDL:my_struct:1.0") == 0);
+          ACE_TEST_ASSERT (std::strcmp (str.in (), "IDL:my_struct:1.0") == 0);
         }
     }
 
@@ -1247,13 +1211,13 @@ Admin_Client::struct_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("StructDef::contents::length: %d\n"),
+                  ACE_TEXT ("StructDef::contents::length: %u\n"),
                   length));
     }
 
   ACE_TEST_ASSERT (length == 1);
 
-  const char *tmp = "::your_struct";
+  char const *tmp = "::your_struct";
 
   for (i = 0; i < length; ++i)
     {
@@ -1272,7 +1236,7 @@ Admin_Client::struct_test ()
       // Whatever the scoped name now is, it must begin
       // with "::your_struct".
       cmp_result =
-        ACE_OS::strncmp (str.in (), tmp, ACE_OS::strlen (tmp));
+        std::strncmp (str.in (), tmp, std::strlen (tmp));
       ACE_TEST_ASSERT (cmp_result == 0);
     }
 
@@ -1334,7 +1298,7 @@ Admin_Client::union_test ()
   TAO_OutputCDR maker2;
   maker2.write_ulong (3);  // THREE
   TAO_InputCDR maker2_in (maker2);
-  TAO::Unknown_IDL_Type *impl2 = 0;
+  TAO::Unknown_IDL_Type *impl2 {};
   ACE_NEW (impl2,
            TAO::Unknown_IDL_Type (d_type.in (),
                                   maker2_in));
@@ -1349,7 +1313,7 @@ Admin_Client::union_test ()
   TAO_OutputCDR maker0;
   maker0.write_ulong (2);  // TWO
   TAO_InputCDR maker0_in (maker0);
-  TAO::Unknown_IDL_Type *impl0 = 0;
+  TAO::Unknown_IDL_Type *impl0 {};
   ACE_NEW (impl0,
            TAO::Unknown_IDL_Type (d_type.in (),
                                   maker0_in));
@@ -1364,7 +1328,7 @@ Admin_Client::union_test ()
   TAO_OutputCDR maker1;
   maker1.write_ulong (0); // ZERO
   TAO_InputCDR maker1_in (maker1);
-  TAO::Unknown_IDL_Type *impl1 = 0;
+  TAO::Unknown_IDL_Type *impl1 {};
   ACE_NEW (impl1,
            TAO::Unknown_IDL_Type (d_type.in (),
                                   maker1_in));
@@ -1427,9 +1391,9 @@ Admin_Client::union_test ()
   ACE_TEST_ASSERT (slot == 2);
 
   CORBA::String_var str;
-  const char *tmp = 0;
+  char const *tmp {};
 
-  for (CORBA::ULong i = 0; i < length; ++i)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       str = tc->member_name (i);
 
@@ -1442,12 +1406,12 @@ Admin_Client::union_test ()
         }
 
       // Multiple labels for first member shifts index by 1.
-      ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), u_members[i + 1].name) == 0);
+      ACE_TEST_ASSERT (std::strcmp (str.in (), u_members[i + 1].name) == 0);
 
       CORBA::Any_var label = tc->member_label (i);
 
-      TAO_InputCDR cdr (static_cast<ACE_Message_Block *> (0));
-      CORBA::ULong val = 0;
+      TAO_InputCDR cdr (static_cast<ACE_Message_Block *> (nullptr));
+      CORBA::ULong val {};
 
       TAO::Any_Impl *impl = label->impl ();
       TAO_OutputCDR out;
@@ -1550,7 +1514,7 @@ Admin_Client::exception_test ()
   ACE_TEST_ASSERT (length == 3);
 
   CORBA::String_var str;
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   for (i = 0; i < length; ++i)
     {
@@ -1564,13 +1528,13 @@ Admin_Client::exception_test ()
                       str.in ()));
         }
 
-      ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), members[i].name) == 0);
+      ACE_TEST_ASSERT (std::strcmp (str.in (), members[i].name) == 0);
     }
 
   CORBA::Contained::Description_var desc =
     exvar->describe ();
 
-  const CORBA::ExceptionDescription *ed = 0;
+  CORBA::ExceptionDescription const *ed {};
   desc->value >>= ed;
 
   if (this->debug_)
@@ -1580,7 +1544,7 @@ Admin_Client::exception_test ()
                   ed->name.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (ed->name, "my_exception") == 0);
+  ACE_TEST_ASSERT (std::strcmp (ed->name, "my_exception") == 0);
 
   if (this->debug_)
     {
@@ -1589,7 +1553,7 @@ Admin_Client::exception_test ()
                   ed->id.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (ed->id, "IDL:my_exception:1.0") == 0);
+  ACE_TEST_ASSERT (std::strcmp (ed->id, "IDL:my_exception:1.0") == 0);
 
   if (this->debug_)
     {
@@ -1598,7 +1562,7 @@ Admin_Client::exception_test ()
                   ed->defined_in.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (ed->defined_in, "") == 0);
+  ACE_TEST_ASSERT (std::strcmp (ed->defined_in, "") == 0);
 
   if (this->debug_)
     {
@@ -1607,7 +1571,7 @@ Admin_Client::exception_test ()
                   ed->version.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (ed->version, "1.0") == 0);
+  ACE_TEST_ASSERT (std::strcmp (ed->version, "1.0") == 0);
 
   members.length (2);
   members[0].name = CORBA::string_dup ("long_mem");
@@ -1646,7 +1610,7 @@ Admin_Client::exception_test ()
     exvar->members ();
 
   length = out_members->length ();
-  int cmp_result = 0;
+  int cmp_result {};
 
   for (i = 0; i < length; ++i)
     {
@@ -1659,13 +1623,13 @@ Admin_Client::exception_test ()
       if (i == 2)
         {
           cmp_result =
-            ACE_OS::strcmp (out_members[i].name, "my_enum");
+            std::strcmp (out_members[i].name, "my_enum");
           ACE_TEST_ASSERT (cmp_result == 0);
         }
       else
         {
           cmp_result =
-            ACE_OS::strcmp (out_members[i].name, members[i].name);
+            std::strcmp (out_members[i].name, members[i].name);
           ACE_TEST_ASSERT (cmp_result == 0);
         }
     }
@@ -1694,13 +1658,13 @@ Admin_Client::exception_test ()
       if (i == 1)
         {
           cmp_result =
-            ACE_OS::strcmp (out_members[i].name, "my_enum");
+            std::strcmp (out_members[i].name, "my_enum");
           ACE_TEST_ASSERT (cmp_result == 0);
         }
       else
         {
           cmp_result =
-            ACE_OS::strcmp (out_members[i].name, members[i].name);
+            std::strcmp (out_members[i].name, members[i].name);
           ACE_TEST_ASSERT (cmp_result == 0);
         }
     }
@@ -1716,7 +1680,7 @@ Admin_Client::exception_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "::my_exception::my_enum") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "::my_exception::my_enum") == 0);
 
   fox = exvar->lookup ("my_enum");
 
@@ -1729,7 +1693,7 @@ Admin_Client::exception_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "::my_exception::my_enum") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "::my_exception::my_enum") == 0);
 
   CORBA::ContainedSeq_var contents =
     this->repo_->contents (CORBA::dk_all,
@@ -1740,7 +1704,7 @@ Admin_Client::exception_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nRepository::contents::length: %d\n"),
+                  ACE_TEXT ("\nRepository::contents::length: %u\n"),
                   length));
     }
 
@@ -1754,7 +1718,7 @@ Admin_Client::exception_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("ExceptionDef::contents::length: %d\n"),
+                  ACE_TEXT ("ExceptionDef::contents::length: %u\n"),
                   length));
     }
 
@@ -1775,7 +1739,7 @@ Admin_Client::exception_test ()
         }
 
       // Should be only the one member.
-      ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "::my_exception::my_enum") == 0);
+      ACE_TEST_ASSERT (std::strcmp (str.in (), "::my_exception::my_enum") == 0);
     }
 
   contents = this->repo_->lookup_name ("my_enum",
@@ -1788,7 +1752,7 @@ Admin_Client::exception_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nRepository::lookup_name::length: %d\n"),
+                  ACE_TEXT ("\nRepository::lookup_name::length: %u\n"),
                   length));
     }
 
@@ -1821,13 +1785,13 @@ Admin_Client::exception_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nRepository::describe_contents::length: %d\n"),
+                  ACE_TEXT ("\nRepository::describe_contents::length: %u\n"),
                   length));
     }
 
   ACE_TEST_ASSERT (length == 2);
 
-  const CORBA::TypeDescription *td = 0;
+  CORBA::TypeDescription const *td {};
 
   for (i = 0; i < length; ++i)
     {
@@ -1860,7 +1824,7 @@ Admin_Client::exception_test ()
                           ed->name.in ()));
             }
 
-          ACE_TEST_ASSERT (ACE_OS::strcmp (ed->name, "my_exception") == 0);
+          ACE_TEST_ASSERT (std::strcmp (ed->name, "my_exception") == 0);
         }
       else
         {
@@ -1889,7 +1853,7 @@ Admin_Client::exception_test ()
                           td->name.in ()));
             }
 
-          ACE_TEST_ASSERT (ACE_OS::strcmp (td->name, "my_enum") == 0);
+          ACE_TEST_ASSERT (std::strcmp (td->name, "my_enum") == 0);
         }
     }
 
@@ -1905,7 +1869,7 @@ Admin_Client::exception_test ()
                               0);
 
   length = contents->length ();
-  const char *tmp = "::your_exception";
+  char const *tmp = "::your_exception";
 
   for (i = 0; i < length; ++i)
     {
@@ -1921,7 +1885,7 @@ Admin_Client::exception_test ()
             ));
         }
 
-      ACE_TEST_ASSERT (ACE_OS::strncmp (str.in (), tmp, ACE_OS::strlen (tmp)) == 0);
+      ACE_TEST_ASSERT (std::strncmp (str.in (), tmp, std::strlen (tmp)) == 0);
     }
 
 #if defined (ACE_NDEBUG)
@@ -1948,7 +1912,7 @@ Admin_Client::constant_test ()
     this->repo_->get_primitive (CORBA::pk_string);
 
   CORBA::Any any;
-  const char *s = "hello";
+  char const *s = "hello";
   any <<= s;
 
   CORBA::ConstantDef_var cvar =
@@ -1987,7 +1951,7 @@ Admin_Client::constant_test ()
   CORBA::Any_var out_any;
   out_any = cvar->value ();
 
-  const char *out_s;
+  char const *out_s {};
   out_any >>= out_s;
 
   if (this->debug_)
@@ -1997,7 +1961,7 @@ Admin_Client::constant_test ()
                   out_s));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (out_s, s) == 0);
+  ACE_TEST_ASSERT (std::strcmp (out_s, s) == 0);
 
   ivar = this->repo_->get_primitive (CORBA::pk_double);
   cvar->type_def (ivar.in ());
@@ -2049,7 +2013,7 @@ Admin_Client::constant_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("ConstantDef::value (short): %hd\n"),
+                  ACE_TEXT ("ConstantDef::value (short): %d\n"),
                   out_short_val));
     }
 
@@ -2164,12 +2128,12 @@ Admin_Client::interface_test ()
                               p_string.in (),
                               CORBA::ATTR_READONLY);
 
-  const char *names[] = {"inarg", "inoutarg", "outarg"};
+  char const *names[] = {"inarg", "inoutarg", "outarg"};
 
-  const CORBA::ParameterMode modes[] =
+  CORBA::ParameterMode const modes[] =
     {CORBA::PARAM_IN, CORBA::PARAM_INOUT, CORBA::PARAM_OUT};
 
-  const char *contexts[] = {"straw", "sticks", "bricks"};
+  char const *contexts[] = {"straw", "sticks", "bricks"};
 
   length = 3;
   CORBA::ParDescriptionSeq par_seq (3);
@@ -2213,7 +2177,7 @@ Admin_Client::interface_test ()
   CORBA::Contained::Description_var desc =
     p_op->describe ();
 
-  const CORBA::OperationDescription *od = 0;
+  CORBA::OperationDescription const *od {};
   desc->value >>= od;
 
   if (this->debug_)
@@ -2224,7 +2188,7 @@ Admin_Client::interface_test ()
                   od->defined_in.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (od->defined_in, "IDL:p_iface:1.0") == 0);
+  ACE_TEST_ASSERT (std::strcmp (od->defined_in, "IDL:p_iface:1.0") == 0);
 
   CORBA::TypeCode_var result = od->result;
   CORBA::TCKind kind = result->kind ();
@@ -2245,13 +2209,13 @@ Admin_Client::interface_test ()
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("\nOperationDef::describe::parameters::")
-                  ACE_TEXT ("length: %d\n"),
+                  ACE_TEXT ("length: %u\n"),
                   length));
     }
 
   ACE_TEST_ASSERT (length == 3);
 
-  const char *tmp = 0;
+  char const *tmp {};
 
   for (i = 0; i < length; ++i)
     {
@@ -2266,7 +2230,7 @@ Admin_Client::interface_test ()
                       tmp));
         }
 
-      ACE_TEST_ASSERT (ACE_OS::strcmp (tmp, names[i]) == 0);
+      ACE_TEST_ASSERT (std::strcmp (tmp, names[i]) == 0);
 
       if (this->debug_)
         {
@@ -2285,7 +2249,7 @@ Admin_Client::interface_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nInterfaceDef::is_a (same class): %hd\n"),
+                  ACE_TEXT ("\nInterfaceDef::is_a (same class): %d\n"),
                   is_it));
     }
 
@@ -2296,7 +2260,7 @@ Admin_Client::interface_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("InterfaceDef::is_a (base class): %hd\n"),
+                  ACE_TEXT ("InterfaceDef::is_a (base class): %d\n"),
                   is_it));
     }
 
@@ -2307,7 +2271,7 @@ Admin_Client::interface_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("InterfaceDef::is_a (derived class): %hd\n"),
+                  ACE_TEXT ("InterfaceDef::is_a (derived class): %d\n"),
                   is_it));
     }
 
@@ -2326,7 +2290,7 @@ Admin_Client::interface_test ()
                   str.in ()));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "IDL:p_iface:1.0") == 0);
+  ACE_TEST_ASSERT (std::strcmp (str.in (), "IDL:p_iface:1.0") == 0);
 
   length = fifd->operations.length ();
 
@@ -2334,7 +2298,7 @@ Admin_Client::interface_test ()
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("\nInterfaceDef::describe_interface::")
-                  ACE_TEXT ("operations::length: %d\n"),
+                  ACE_TEXT ("operations::length: %u\n"),
                   length));
     }
 
@@ -2346,7 +2310,7 @@ Admin_Client::interface_test ()
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("\nInterfaceDef::describe_interface::")
-                  ACE_TEXT ("operations[3]::contexts::length: %d\n"),
+                  ACE_TEXT ("operations[3]::contexts::length: %u\n"),
                   length));
     }
 
@@ -2365,7 +2329,7 @@ Admin_Client::interface_test ()
                       tmp));
         }
 
-      ACE_TEST_ASSERT (ACE_OS::strcmp (tmp, contexts[i]) == 0);
+      ACE_TEST_ASSERT (std::strcmp (tmp, contexts[i]) == 0);
     }
 
   length = fifd->operations[0].exceptions.length ();
@@ -2374,7 +2338,7 @@ Admin_Client::interface_test ()
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("\nInterfaceDef::describe_interface::")
-                  ACE_TEXT ("operations[0]::exceptions::length: %d\n"),
+                  ACE_TEXT ("operations[0]::exceptions::length: %u\n"),
                   length));
     }
 
@@ -2382,7 +2346,7 @@ Admin_Client::interface_test ()
 
   for (i = 0; i < length; ++i)
     {
-      const char *tmp = fifd->operations[0].exceptions[i].name;
+      char const *tmp = fifd->operations[0].exceptions[i].name;
 
       if (this->debug_)
         {
@@ -2393,7 +2357,7 @@ Admin_Client::interface_test ()
                       tmp));
         }
 
-      ACE_TEST_ASSERT (ACE_OS::strcmp (tmp, "if_exception") == 0);
+      ACE_TEST_ASSERT (std::strcmp (tmp, "if_exception") == 0);
     }
 
   tmp = fifd->attributes[0].defined_in;
@@ -2406,7 +2370,7 @@ Admin_Client::interface_test ()
                   tmp));
     }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (tmp, "IDL:gp_iface:1.0") == 0);
+  ACE_TEST_ASSERT (std::strcmp (tmp, "IDL:gp_iface:1.0") == 0);
 
   in_bases[0] = CORBA::InterfaceDef::_duplicate (p_ivar.in ());
 
@@ -2418,7 +2382,7 @@ Admin_Client::interface_test ()
 
   desc = ivar->describe ();
 
-  const CORBA::InterfaceDescription *ifd = 0;
+  CORBA::InterfaceDescription const *ifd {};
   desc->value >>= ifd;
 
   length = ifd->base_interfaces.length ();
@@ -2427,13 +2391,13 @@ Admin_Client::interface_test ()
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("\nInterfaceDef::describe::")
-                  ACE_TEXT ("base_interfaces::length: %d\n"),
+                  ACE_TEXT ("base_interfaces::length: %u\n"),
                   length));
     }
 
   ACE_TEST_ASSERT (length == 2);
 
-  const char *base_iface_id = 0;
+  char const *base_iface_id {};
 
   for (i = 0; i < length; ++i)
     {
@@ -2457,7 +2421,7 @@ Admin_Client::interface_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nInterfaceDef::base_interfaces::length: %d\n"),
+                  ACE_TEXT ("\nInterfaceDef::base_interfaces::length: %u\n"),
                   length));
     }
 
@@ -2486,7 +2450,7 @@ Admin_Client::interface_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nInterfaceDef::contents::length: %d\n"),
+                  ACE_TEXT ("\nInterfaceDef::contents::length: %u\n"),
                   length));
     }
 
@@ -2521,8 +2485,8 @@ Admin_Client::interface_test ()
                       str.in ()));
         }
 
-      ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "p_iface") == 0
-                  || ACE_OS::strcmp (str.in (), "gp_iface") == 0);
+      ACE_TEST_ASSERT (std::strcmp (str.in (), "p_iface") == 0
+                  || std::strcmp (str.in (), "gp_iface") == 0);
     }
 
   ex_var->destroy ();
@@ -2566,7 +2530,7 @@ Admin_Client::move_test ()
   CORBA::StructMemberSeq s_members (2);
   s_members.length (2);
 
-  const char *s_names[] = {"s_string", "s_enum"};
+  char const *s_names[] = {"s_string", "s_enum"};
 
   s_members[0].name = s_names[0];
   s_members[0].type_def =
@@ -2588,12 +2552,12 @@ Admin_Client::move_test ()
   CORBA::UnionMemberSeq u_members (2);
   u_members.length (2);
 
-  const char *u_names[] = {"u_enum", "u_struct"};
+  char const *u_names[] = {"u_enum", "u_struct"};
 
   u_members[0].name = u_names[0];
   u_members[0].type_def = CORBA::EnumDef::_duplicate (e_var.in ());
   u_members[0].type = e_var->type ();
-  CORBA::Long label = 0;
+  CORBA::Long label {};
   CORBA::Any any;
   any <<= label;
   u_members[0].label = any;
@@ -2623,14 +2587,14 @@ Admin_Client::move_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("UnionDef::members::length: %d\n"),
+                  ACE_TEXT ("UnionDef::members::length: %u\n"),
                   length));
     }
 
   ACE_TEST_ASSERT (length == 2);
 
-  CORBA::ULong i = 0;
-  const char *tmp = 0;
+  CORBA::ULong i {};
+  char const *tmp {};
 
   for (i = 0; i < length; ++i)
     {
@@ -2644,7 +2608,7 @@ Admin_Client::move_test ()
                       tmp));
         }
 
-      ACE_TEST_ASSERT (ACE_OS::strcmp (tmp, u_members[i].name) == 0);
+      ACE_TEST_ASSERT (std::strcmp (tmp, u_members[i].name) == 0);
     }
 
   CORBA::ContainedSeq_var out_contents =
@@ -2656,7 +2620,7 @@ Admin_Client::move_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nUnionDef::contents::length: %d\n"),
+                  ACE_TEXT ("\nUnionDef::contents::length: %u\n"),
                   length));
     }
 
@@ -2679,7 +2643,7 @@ Admin_Client::move_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nUnionDef::members::length: %d\n"),
+                  ACE_TEXT ("\nUnionDef::members::length: %u\n"),
                   length));
     }
 
@@ -2699,11 +2663,11 @@ Admin_Client::move_test ()
 
       if (i == 0)
         {
-          ACE_TEST_ASSERT (ACE_OS::strcmp (tmp, "u_enum") == 0);
+          ACE_TEST_ASSERT (std::strcmp (tmp, "u_enum") == 0);
         }
       else
         {
-          ACE_TEST_ASSERT (ACE_OS::strcmp (tmp, u_members[i].name) == 0);
+          ACE_TEST_ASSERT (std::strcmp (tmp, u_members[i].name) == 0);
         }
     }
 
@@ -2715,7 +2679,7 @@ Admin_Client::move_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nUnionDef::contents::length: %d\n"),
+                  ACE_TEXT ("\nUnionDef::contents::length: %u\n"),
                   length));
     }
 
@@ -2739,7 +2703,7 @@ Admin_Client::move_test ()
 
       if (i == 0)
         {
-          ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "::the_union::u_enum") == 0);
+          ACE_TEST_ASSERT (std::strcmp (str.in (), "::the_union::u_enum") == 0);
         }
     }
 
@@ -2766,7 +2730,7 @@ Admin_Client::move_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nRepository::contents::length: %d\n"),
+                  ACE_TEXT ("\nRepository::contents::length: %u\n"),
                   length));
     }
 
@@ -2779,7 +2743,7 @@ Admin_Client::move_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nUnionDef::members::length: %d\n"),
+                  ACE_TEXT ("\nUnionDef::members::length: %u\n"),
                   length));
     }
 
@@ -2797,7 +2761,7 @@ Admin_Client::move_test ()
                       tmp));
         }
 
-      ACE_TEST_ASSERT (ACE_OS::strcmp (tmp, u_names[i]) == 0);
+      ACE_TEST_ASSERT (std::strcmp (tmp, u_names[i]) == 0);
     }
 
   out_contents = u_var->contents (CORBA::dk_all,
@@ -2808,15 +2772,15 @@ Admin_Client::move_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nUnionDef::contents::length: %d\n"),
+                  ACE_TEXT ("\nUnionDef::contents::length: %u\n"),
                   length));
     }
 
   ACE_TEST_ASSERT (length == 2);
 
-  ACE_CString scoped ("::the_union::");
+  std::string scoped {"::the_union::"};
   CORBA::StructDef_var s_tmp;
-  int cmp_result = 0;
+  int cmp_result {};
 
   for (i = 0; i < length; ++i)
     {
@@ -2831,7 +2795,7 @@ Admin_Client::move_test ()
         }
 
       cmp_result =
-        ACE_OS::strcmp (str.in (), (scoped + u_names[i]).c_str ());
+        std::strcmp (str.in (), (scoped + u_names[i]).c_str ());
 
       ACE_TEST_ASSERT (cmp_result == 0);
 
@@ -2849,13 +2813,13 @@ Admin_Client::move_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nStructDef::contents::length: %d\n"),
+                  ACE_TEXT ("\nStructDef::contents::length: %u\n"),
                   length));
     }
 
   ACE_TEST_ASSERT (length == 1);
 
-  const char *base = "::the_union::u_struct";
+  char const *base = "::the_union::u_struct";
 
   for (i = 0; i < length; ++i)
     {
@@ -2870,7 +2834,7 @@ Admin_Client::move_test ()
         }
 
       cmp_result =
-        ACE_OS::strncmp (str.in (), base, ACE_OS::strlen (base));
+        std::strncmp (str.in (), base, std::strlen (base));
 
       ACE_TEST_ASSERT (cmp_result == 0);
     }
@@ -2888,7 +2852,7 @@ Admin_Client::move_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nStructDef::members::length: %d\n"),
+                  ACE_TEXT ("\nStructDef::members::length: %u\n"),
                   length));
     }
 
@@ -2906,7 +2870,7 @@ Admin_Client::move_test ()
                       tmp));
         }
 
-      ACE_TEST_ASSERT (ACE_OS::strcmp (tmp, s_names[i]) == 0);
+      ACE_TEST_ASSERT (std::strcmp (tmp, s_names[i]) == 0);
    }
 
   u_var->destroy ();
@@ -2969,7 +2933,7 @@ Admin_Client::module_test ()
                                CORBA::ATTR_NORMAL);
 
   CORBA::ULong length = 3;
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   CORBA::ParDescriptionSeq par_seq (length);
   par_seq.length (length);
@@ -2977,8 +2941,8 @@ Admin_Client::module_test ()
   CORBA::ContextIdSeq con_seq (length);
   con_seq.length (length);
 
-  const char *p_names[] = {"inarg", "outarg", "inoutarg"};
-  const char *contexts[] = {"straw", "sticks", "bricks"};
+  char const *p_names[] = {"inarg", "outarg", "inoutarg"};
+  char const *contexts[] = {"straw", "sticks", "bricks"};
 
   for (i = 0; i < length; ++i)
     {
@@ -3030,7 +2994,7 @@ Admin_Client::module_test ()
     }
 
   int cmp_result =
-    ACE_OS::strcmp (str.in (), "::outer::middle::inner::iface::op");
+    std::strcmp (str.in (), "::outer::middle::inner::iface::op");
 
   ACE_TEST_ASSERT (cmp_result == 0);
 
@@ -3048,7 +3012,7 @@ Admin_Client::module_test ()
     }
 
   cmp_result =
-    ACE_OS::strcmp (str.in (), "::outer::middle::inner::iface::op");
+    std::strcmp (str.in (), "::outer::middle::inner::iface::op");
 
   ACE_TEST_ASSERT (cmp_result == 0);
 
@@ -3063,7 +3027,7 @@ Admin_Client::module_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Repository::lookup_name::length: %d\n"),
+                  ACE_TEXT ("Repository::lookup_name::length: %u\n"),
                   length));
     }
 
@@ -3084,7 +3048,7 @@ Admin_Client::module_test ()
         }
 
       cmp_result =
-        ACE_OS::strcmp (str.in (), "::outer::middle::inner::iface::op");
+        std::strcmp (str.in (), "::outer::middle::inner::iface::op");
 
       ACE_TEST_ASSERT (cmp_result == 0);
     }
@@ -3099,7 +3063,7 @@ Admin_Client::module_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Repository::lookup_name::length: %d\n"),
+                  ACE_TEXT ("Repository::lookup_name::length: %u\n"),
                   length));
     }
 
@@ -3119,7 +3083,7 @@ Admin_Client::module_test ()
             ));
         }
 
-      ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "::outer::p_iface::attr") == 0);
+      ACE_TEST_ASSERT (std::strcmp (str.in (), "::outer::p_iface::attr") == 0);
     }
 
   iface->move (outer.in (),
@@ -3142,7 +3106,7 @@ Admin_Client::module_test ()
   if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Repository::lookup_name::length: %d\n"),
+                  ACE_TEXT ("Repository::lookup_name::length: %u\n"),
                   length));
     }
 
@@ -3162,7 +3126,7 @@ Admin_Client::module_test ()
             ));
         }
 
-      ACE_TEST_ASSERT (ACE_OS::strcmp (str.in (), "::outer::iface::op") == 0);
+      ACE_TEST_ASSERT (std::strcmp (str.in (), "::outer::iface::op") == 0);
     }
 
   ex_var->destroy ();

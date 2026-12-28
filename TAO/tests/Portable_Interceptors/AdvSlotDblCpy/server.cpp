@@ -1,5 +1,7 @@
 // author    : Boris Kolpackov <boris@kolpackov.net>
 #include "tao/AnyTypeCode/AnyTypeCode_methods.h"
+#include <memory>
+#include <cstring>
 
 #include "tao/PI/PI.h"
 #include "tao/PI_Server/PI_Server.h"
@@ -16,7 +18,7 @@ using namespace CORBA;
 using namespace PortableServer;
 using namespace PortableInterceptor;
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("test.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -44,24 +46,23 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 namespace
 {
   PortableInterceptor::SlotId slot_id;
 
-  CORBA::Long getMySlot(
+  CORBA::Long getMySlot (
     PortableInterceptor::ServerRequestInfo_ptr ri,
     PortableInterceptor::Current_ptr pi_current,
-    const char *location,
-    const CORBA::Long correctTSCvalue,
-    const CORBA::Long correctRSCvalue)
+    char const *location,
+    CORBA::Long const correctTSCvalue,
+    CORBA::Long const correctRSCvalue)
   {
-    CORBA::Long number= 0;
+    CORBA::Long number {};
     CORBA::String_var
       op= ri->operation ();
 
-    const bool correctOperation=
-      (0 == ACE_OS::strcmp( op.in (), "invoke_me" ));
+    bool const correctOperation =
+      (0 == std::strcmp (op.in (), "invoke_me"));
 
     if (correctOperation)
     {
@@ -71,7 +72,7 @@ namespace
       data= pi_current->get_slot(slot_id);
       CORBA::TypeCode_var
         tc= data->type();
-      if (tc->kind() == CORBA::tk_null)
+      if (tc->kind () == CORBA::tk_null)
       {
         ACE_DEBUG ((LM_DEBUG, "EMPTY -> "));
         if (0 != correctTSCvalue)
@@ -81,7 +82,7 @@ namespace
         }
         ACE_DEBUG ((LM_DEBUG, "OK\n"));
       }
-      else if (data.in() >>= number)
+      else if (data.in () >>= number)
       {
         ACE_DEBUG ((LM_DEBUG, "long (%d) -> ", number));
         if ((0 != correctTSCvalue) && (correctTSCvalue != number))
@@ -130,40 +131,40 @@ namespace
       else
       {
         ACE_DEBUG ((LM_DEBUG, "WRONG TYPE\n"));
-        throw INTERNAL();
+        throw INTERNAL ();
       }
     }
 
     return number;
   }
 
-  void getAndSetMySlot(
+  void getAndSetMySlot (
     PortableInterceptor::ServerRequestInfo_ptr ri,
     PortableInterceptor::Current_ptr pi_current,
-    const char *location,
-    const CORBA::Long correctTSCvalue,
-    const CORBA::Long correctRSCvalue)
+    char const *location,
+    CORBA::Long const correctTSCvalue,
+    CORBA::Long const correctRSCvalue)
   {
-    const CORBA::Long number=
-      getMySlot(
+    CORBA::Long const number =
+      getMySlot (
         ri,
         pi_current,
         location,
         correctTSCvalue,
         correctRSCvalue);
 
-    if (number && (0 != ACE_OS::strcmp( location, "receive_request" )))
+    if (number && (0 != std::strcmp (location, "receive_request")))
     {
       // Insert data into the RSC (request scope current).
       CORBA::Any data;
       data <<= number;
 
       ACE_DEBUG ((LM_DEBUG, "SERVER %C -> set_slot(RSC)", location));
-      ri->set_slot( slot_id, data);
+      ri->set_slot (slot_id, data);
 
       ACE_DEBUG ((LM_DEBUG, " -> long (%d)\n", number));
 
-      getMySlot(
+      getMySlot (
           ri,
           pi_current,
           location,
@@ -174,22 +175,25 @@ namespace
 }
 
 //
-class InvokeMeImpl: public virtual POA_InvokeMe
+class InvokeMeImpl : public virtual POA_InvokeMe
 {
 public:
+  InvokeMeImpl (InvokeMeImpl const &) = delete;
+  InvokeMeImpl (InvokeMeImpl &&) = delete;
+  InvokeMeImpl & operator = (InvokeMeImpl const &) = delete;
+  InvokeMeImpl & operator = (InvokeMeImpl &&) = delete;
   InvokeMeImpl (ORB_ptr orb)
       : orb_ (ORB::_duplicate (orb))
   {
   }
 
-  virtual void invoke_me()
+  void invoke_me () override
   {
     ACE_DEBUG ((LM_DEBUG, "invoke_me\n"));
   }
 
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual void
-  shutdown ()
+  void shutdown () override
   {
     ACE_DEBUG ((LM_DEBUG, "\nServer is shutting down.\n"));
     this->orb_->shutdown (false);
@@ -200,10 +204,9 @@ private:
   ORB_var orb_;
 };
 
-
 //
-class ReplicaController: public virtual ServerRequestInterceptor,
-                         public virtual ::CORBA::LocalObject
+class ReplicaController : public virtual ServerRequestInterceptor,
+                          public virtual ::CORBA::LocalObject
 {
   PortableInterceptor::Current_ptr pi_current_;
 public:
@@ -211,28 +214,28 @@ public:
     : pi_current_( pi_current )
   {
   }
+  ReplicaController (ReplicaController const &) = delete;
+  ReplicaController (ReplicaController &&) = delete;
+  ReplicaController & operator = (ReplicaController const &) = delete;
+  ReplicaController & operator = (ReplicaController &&) = delete;
 
-  virtual char*
-  name ()
+  char * name () override
   {
     return string_dup ("ReplicaController");
   }
 
-  virtual void
-  destroy ()
+  void destroy () override
   {
   }
 
 #if TAO_HAS_EXTENDED_FT_INTERCEPTORS == 1
-  virtual void
-  tao_ft_interception_point (ServerRequestInfo_ptr ri, OctetSeq_out)
+  void tao_ft_interception_point (ServerRequestInfo_ptr ri, OctetSeq_out) override
   {
     getAndSetMySlot( ri, this->pi_current_, "tao_ft_interception_point", 0, 0);
   }
 #endif /*TAO_HAS_EXTENDED_FT_INTERCEPTORS*/
 
-  virtual void
-  receive_request_service_contexts (ServerRequestInfo_ptr ri)
+  void receive_request_service_contexts (ServerRequestInfo_ptr ri) override
   {
 #if TAO_HAS_EXTENDED_FT_INTERCEPTORS == 1
     getAndSetMySlot( ri, this->pi_current_, "receive_request_service_contexts", 0, 61);
@@ -241,26 +244,22 @@ public:
 #endif /* TAO_HAS_EXTENDED_FT_INTERCEPTORS == 1 */
   }
 
-  virtual void
-  receive_request (ServerRequestInfo_ptr ri)
+  void receive_request (ServerRequestInfo_ptr ri) override
   {
     getAndSetMySlot( ri, this->pi_current_, "receive_request", 62, 62);
   }
 
-  virtual void
-  send_reply (ServerRequestInfo_ptr ri)
+  void send_reply (ServerRequestInfo_ptr ri) override
   {
     getAndSetMySlot( ri, this->pi_current_, "send_reply", 62, 62);
   }
 
-  virtual void
-  send_exception (ServerRequestInfo_ptr ri)
+  void send_exception (ServerRequestInfo_ptr ri) override
   {
     getAndSetMySlot( ri, this->pi_current_, "send_exception", 62, 62);
   }
 
-  virtual void
-  send_other (ServerRequestInfo_ptr ri)
+  void send_other (ServerRequestInfo_ptr ri) override
   {
     getAndSetMySlot( ri, this->pi_current_, "send_other", 62, 62);
   }
@@ -270,19 +269,16 @@ class ORB_Initializer : public virtual ORBInitializer,
                         public virtual ::CORBA::LocalObject
 {
 public:
-  virtual void
-  pre_init (ORBInitInfo_ptr)
+  void
+  pre_init (ORBInitInfo_ptr) override
   {
   }
 
-  virtual void
-  post_init (ORBInitInfo_ptr info)
+  void post_init (ORBInitInfo_ptr info) override
   {
-    CORBA::Object_var obj =
-      info->resolve_initial_references ("PICurrent");
+    CORBA::Object_var const obj = info->resolve_initial_references ("PICurrent");
 
-    PortableInterceptor::Current_var pi_current =
-      PortableInterceptor::Current::_narrow (obj.in ());
+    PortableInterceptor::Current_var const pi_current = PortableInterceptor::Current::_narrow (obj.in ());
 
     slot_id = info->allocate_slot_id ();
     ACE_DEBUG ((LM_DEBUG, "Allocated slot with id %d.\n", slot_id));
@@ -294,49 +290,52 @@ public:
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  ORBInitializer_var orb_initializer (new ORB_Initializer ());
+  ORBInitializer_var const orb_initializer (new ORB_Initializer ());
   register_orb_initializer (orb_initializer.in ());
 
-  ORB_var orb (ORB_init (argc, argv));
+  ORB_var const orb (ORB_init (argc, argv));
 
   if (parse_args (argc, argv) != 0)
+  {
     return 1;
+  }
 
-  Object_var obj (orb->resolve_initial_references ("RootPOA"));
+  Object_var const obj (orb->resolve_initial_references ("RootPOA"));
 
-  POA_var root_poa (POA::_narrow (obj.in ()));
-  POAManager_var poa_manager (root_poa->the_POAManager ());
+  POA_var const root_poa (POA::_narrow (obj.in ()));
+  POAManager_var const poa_manager (root_poa->the_POAManager ());
 
-  InvokeMeImpl* impl = new InvokeMeImpl (orb.in ());
-  ServantBase_var impl_var (impl);
+  InvokeMeImpl * const impl = new InvokeMeImpl (orb.in ());
+  ServantBase_var const impl_var (impl);
 
-  PortableServer::ObjectId_var id_act =
-    root_poa->activate_object (impl);
+  PortableServer::ObjectId_var const id_act = root_poa->activate_object (impl);
 
-  CORBA::Object_var object = root_poa->id_to_reference (id_act.in ());
+  CORBA::Object_var const object = root_poa->id_to_reference (id_act.in ());
 
-  InvokeMe_var ref = InvokeMe::_narrow (object.in ());
-  String_var ior (orb->object_to_string (ref.in ()));
+  InvokeMe_var const ref = InvokeMe::_narrow (object.in ());
+  String_var const ior (orb->object_to_string (ref.in ()));
 
   poa_manager->activate ();
 
   // Dump the ior.
   //
-  FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-  if (output_file == 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Cannot open output file <%s> for writing "
-                       "IOR: %C",
-                       ior_output_file,
-                       ior.in ()),
-                      1);
-  }
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+      ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+    if (!output_file)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Cannot open output file <%s> for writing "
+                         "IOR: %C",
+                         ior_output_file,
+                         ior.in ()),
+                        1);
+    }
 
-  ACE_OS::fprintf (output_file, "%s", ior.in ());
-  ACE_OS::fclose (output_file);
+    ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+  }
 
   ACE_DEBUG ((LM_DEBUG, "Server is ready, IOR is in '%s'\n", ior_output_file));
 

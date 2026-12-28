@@ -42,9 +42,9 @@ ACE_Service_Type::dump () const
 #endif
 }
 
-ACE_Service_Type::ACE_Service_Type (const ACE_TCHAR *n,
+ACE_Service_Type::ACE_Service_Type (ACE_TCHAR const *n,
                                     ACE_Service_Type_Impl *t,
-                                    const ACE_DLL &dll,
+                                    ACE_DLL const &dll,
                                     bool active)
   : name_ (nullptr),
     type_ (t),
@@ -56,7 +56,7 @@ ACE_Service_Type::ACE_Service_Type (const ACE_TCHAR *n,
   this->name (n);
 }
 
-ACE_Service_Type::ACE_Service_Type (const ACE_TCHAR *n,
+ACE_Service_Type::ACE_Service_Type (ACE_TCHAR const *n,
                                     ACE_Service_Type_Impl *t,
                                     ACE_SHLIB_HANDLE handle,
                                     bool active)
@@ -86,13 +86,17 @@ int
 ACE_Service_Type::fini ()
 {
   if (ACE::debug ())
-    ACELIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("ACE (%P|%t) ST::fini - destroying name=%s, dll=%s\n"),
-                this->name_,
-                this->dll_.dll_name_));
+    {
+      ACELIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("ACE (%P|%t) ST::fini - destroying name=%s, dll=%s\n"),
+                  this->name_,
+                  this->dll_.dll_name_));
+    }
 
   if (this->fini_already_called_)
+  {
     return 0;
+  }
 
   this->fini_already_called_ = true;
 
@@ -161,7 +165,7 @@ ACE_Service_Object::resume ()
 }
 
 void
-ACE_Service_Type::name (const ACE_TCHAR *n)
+ACE_Service_Type::name (ACE_TCHAR const *n)
 {
   ACE_TRACE ("ACE_Service_Type::name");
 

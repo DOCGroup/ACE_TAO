@@ -1,4 +1,6 @@
 #include "orbsvcs/Notify/Notify_Constraint_Visitors.h"
+#include <memory>
+#include <cstring>
 
 #include "ace/ETCL/ETCL_y.h"
 
@@ -62,13 +64,13 @@ TAO_Notify_Constraint_Visitor::TAO_Notify_Constraint_Visitor ()
 }
 
 int
-TAO_Notify_Constraint_Visitor::bind_structured_event (const CosNotification::StructuredEvent &s_event)
+TAO_Notify_Constraint_Visitor::bind_structured_event (CosNotification::StructuredEvent const &s_event)
 {
   // The two sequences contained in a structured event are
   // copied into hash tables so iteration is done only once.
 
   CORBA::ULong length = s_event.filterable_data.length ();
-  CORBA::ULong index = 0;
+  CORBA::ULong index {};
 
   for (index = 0; index < length; ++index)
   {
@@ -81,7 +83,9 @@ TAO_Notify_Constraint_Visitor::bind_structured_event (const CosNotification::Str
         );
 
     if (status != 0)
+    {
       return -1;
+    }
   }
 
   length = s_event.header.variable_header.length ();
@@ -97,7 +101,9 @@ TAO_Notify_Constraint_Visitor::bind_structured_event (const CosNotification::Str
         );
 
     if (status != 0)
+    {
       return -1;
+    }
   }
 
   this->domain_name_ =
@@ -117,11 +123,11 @@ TAO_Notify_Constraint_Visitor::bind_structured_event (const CosNotification::Str
 CORBA::Boolean
 TAO_Notify_Constraint_Visitor::evaluate_constraint (ETCL_Constraint* root)
 {
-  CORBA::Boolean result = 0;
+  CORBA::Boolean result {};
   this->queue_.reset ();
 
   // Evaluate the constraint in root_;
-  if (root != 0)
+  if (root != nullptr)
     {
       if ((root->accept (this) == 0) && (! this->queue_.is_empty ()))
         {
@@ -136,9 +142,7 @@ TAO_Notify_Constraint_Visitor::evaluate_constraint (ETCL_Constraint* root)
 }
 
 int
-TAO_Notify_Constraint_Visitor::visit_literal (
-    ETCL_Literal_Constraint *literal
-  )
+TAO_Notify_Constraint_Visitor::visit_literal (ETCL_Literal_Constraint *literal)
 {
   TAO_ETCL_Literal_Constraint lit (literal);
   this->queue_.enqueue_head (lit);
@@ -149,16 +153,16 @@ int
 TAO_Notify_Constraint_Visitor::visit_identifier (ETCL_Identifier *ident)
 {
   int return_value = -1;
-  const char *name = ident->value ();
+  char const *name = ident->value ();
   ACE_CString key (name, 0, false);
 
   CORBA::Any any;
 
   if (this->filterable_data_.find (key, any) == 0)
     {
-      if (any.impl () != 0)
+      if (any.impl () != nullptr)
         {
-          this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (&any));
+          this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (std::addressof (any)));
           return_value = 0;
         }
     }
@@ -167,9 +171,7 @@ TAO_Notify_Constraint_Visitor::visit_identifier (ETCL_Identifier *ident)
 }
 
 int
-TAO_Notify_Constraint_Visitor::visit_union_value (
-    ETCL_Union_Value *union_value
-  )
+TAO_Notify_Constraint_Visitor::visit_union_value (ETCL_Union_Value *union_value)
 {
   switch (union_value->sign ())
   {
@@ -200,9 +202,7 @@ TAO_Notify_Constraint_Visitor::visit_union_value (
 }
 
 int
-TAO_Notify_Constraint_Visitor::visit_union_pos (
-    ETCL_Union_Pos *union_pos
-  )
+TAO_Notify_Constraint_Visitor::visit_union_pos (ETCL_Union_Pos *union_pos)
 {
   try
   {
@@ -250,7 +250,7 @@ TAO_Notify_Constraint_Visitor::visit_union_pos (
                 TAO_OutputCDR cdr;
                 cdr.write_ulong ((CORBA::ULong) disc_val);
                 TAO_InputCDR in_cdr (cdr);
-                TAO::Unknown_IDL_Type *unk = 0;
+                TAO::Unknown_IDL_Type *unk {};
                 ACE_NEW_RETURN (unk,
                                 TAO::Unknown_IDL_Type (disc_tc.in (),
                                 in_cdr),
@@ -272,7 +272,7 @@ TAO_Notify_Constraint_Visitor::visit_union_pos (
             }
 
             DynamicAny::DynAny_var dyn_any =
-              TAO::MakeDynAnyUtils::make_dyn_any_t<const CORBA::Any &> (
+              TAO::MakeDynAnyUtils::make_dyn_any_t<CORBA::Any const &> (
                 disc_tc.in (),
                 disc_any);
             dyn_union.set_discriminator (dyn_any.in ());
@@ -285,17 +285,17 @@ TAO_Notify_Constraint_Visitor::visit_union_pos (
           }
         case ETCL_STRING:
           {
-            const char *name = (const char *) disc_val;
+            char const *name = static_cast<char const *> (disc_val);
             CORBA::ULong count = tc->member_count ();
 
-            const char *member_name = 0;
-            CORBA::ULong i = 0;
+            const char *member_name = nullptr;
+            CORBA::ULong i {};
 
             for (i = 0; i < count; ++i)
               {
                 member_name = tc->member_name (i);
 
-                if (ACE_OS::strcmp (name, member_name) == 0)
+                if (std::strcmp (name, member_name) == 0)
                   {
                     break;
                   }
@@ -320,7 +320,7 @@ TAO_Notify_Constraint_Visitor::visit_union_pos (
         // union member value on the queue. Otherwise, we want
         // the member value in current_value_ while we visit
         // the nested component.
-        if (nested == 0)
+        if (nested == nullptr)
           {
             TAO_ETCL_Literal_Constraint lit (this->current_value_.ptr ());
             this->queue_.enqueue_head (lit);
@@ -336,16 +336,14 @@ TAO_Notify_Constraint_Visitor::visit_union_pos (
         return -1;
       }
   }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
   {
     return -1;
   }
 }
 
 int
-TAO_Notify_Constraint_Visitor::visit_component_pos (
-    ETCL_Component_Pos *pos
-  )
+TAO_Notify_Constraint_Visitor::visit_component_pos (ETCL_Component_Pos *pos)
 {
   try
   {
@@ -355,7 +353,7 @@ TAO_Notify_Constraint_Visitor::visit_component_pos (
     CORBA::TCKind kind = TAO_DynAnyFactory::unalias (tc.in ());
 
     DynamicAny::DynAny_var member;
-    CORBA::Boolean success = 0;
+    CORBA::Boolean success {};
     CORBA::ULong slot = (CORBA::ULong) *pos->integer ();
 
     switch (kind)
@@ -399,7 +397,7 @@ TAO_Notify_Constraint_Visitor::visit_component_pos (
     CORBA::Any_var value = member->to_any ();
     ETCL_Constraint *comp = pos->component ();
 
-    if (comp == 0)
+    if (comp == nullptr)
       {
         TAO_ETCL_Literal_Constraint result (value.ptr ());
         this->queue_.enqueue_head (result);
@@ -411,16 +409,14 @@ TAO_Notify_Constraint_Visitor::visit_component_pos (
         return comp->accept (this);
       }
   }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
   {
     return -1;
   }
 }
 
 int
-TAO_Notify_Constraint_Visitor::visit_component_assoc (
-    ETCL_Component_Assoc *assoc
-  )
+TAO_Notify_Constraint_Visitor::visit_component_assoc (ETCL_Component_Assoc *assoc)
 {
   CORBA::Any any;
   ACE_CString name (assoc->identifier ()->value (),
@@ -430,13 +426,13 @@ TAO_Notify_Constraint_Visitor::visit_component_assoc (
   switch (this->implicit_id_)
   {
   case FILTERABLE_DATA:
-    if (this->filterable_data_.find (name, any) != 0 || any.impl () == 0)
+    if (this->filterable_data_.find (name, any) != 0 || any.impl () == nullptr)
       {
         return -1;
       }
     break;
   case VARIABLE_HEADER:
-    if (this->variable_header_.find (name, any) != 0|| any.impl () == 0)
+    if (this->variable_header_.find (name, any) != 0|| any.impl () == nullptr)
       {
         return -1;
       }
@@ -448,9 +444,9 @@ TAO_Notify_Constraint_Visitor::visit_component_assoc (
   }
 
   ETCL_Constraint *comp = assoc->component ();
-  CORBA::Any *any_ptr = 0;
+  CORBA::Any *any_ptr {};
 
-  if (comp == 0)
+  if (comp == nullptr)
     {
       TAO_ETCL_Literal_Constraint result (&any);
       this->queue_.enqueue_head (result);
@@ -478,9 +474,7 @@ TAO_Notify_Constraint_Visitor::visit_component_assoc (
 }
 
 int
-TAO_Notify_Constraint_Visitor::visit_component_array (
-    ETCL_Component_Array *array
-  )
+TAO_Notify_Constraint_Visitor::visit_component_array (ETCL_Component_Array *array)
 {
   try
   {
@@ -491,7 +485,7 @@ TAO_Notify_Constraint_Visitor::visit_component_array (
     CORBA::TCKind kind = TAO_DynAnyFactory::unalias (tc.in ());
 
     DynamicAny::DynAny_var member;
-    CORBA::Boolean success = 0;
+    CORBA::Boolean success {};
     CORBA::ULong slot = (CORBA::ULong) *array->integer ();
 
     switch (kind)
@@ -533,7 +527,7 @@ TAO_Notify_Constraint_Visitor::visit_component_array (
     CORBA::Any_var value = member->to_any ();
     ETCL_Constraint *comp = array->component ();
 
-    if (comp == 0)
+    if (comp == nullptr)
       {
         TAO_ETCL_Literal_Constraint result (value.ptr ());
         this->queue_.enqueue_head (result);
@@ -545,7 +539,7 @@ TAO_Notify_Constraint_Visitor::visit_component_array (
         return comp->accept (this);
       }
   }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
   {
     return -1;
   }
@@ -608,7 +602,7 @@ TAO_Notify_Constraint_Visitor::visit_special (ETCL_Special *special)
       }
     case ETCL_TYPE_ID:
       {
-        const char *name = tc->name ();
+        char const *name = tc->name ();
 
         TAO_ETCL_Literal_Constraint lit (name);
         this->queue_.enqueue_head (lit);
@@ -616,7 +610,7 @@ TAO_Notify_Constraint_Visitor::visit_special (ETCL_Special *special)
       }
     case ETCL_REPOS_ID:
       {
-        const char *id = tc->id ();
+        char const *id = tc->id ();
 
         TAO_ETCL_Literal_Constraint lit (id);
         this->queue_.enqueue_head (lit);
@@ -626,23 +620,21 @@ TAO_Notify_Constraint_Visitor::visit_special (ETCL_Special *special)
       return -1;
     }
   }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
   {
     return -1;
   }
 }
 
 int
-TAO_Notify_Constraint_Visitor::visit_component (
-    ETCL_Component *component
-  )
+TAO_Notify_Constraint_Visitor::visit_component (ETCL_Component *component)
 {
   ETCL_Constraint *nested = component->component ();
   ETCL_Identifier *identifier = component->identifier ();
   ACE_CString component_name (identifier->value (),
                               0,
                               false);
-  CORBA::Any *any_ptr = 0;
+  CORBA::Any *any_ptr {};
   int result =
     this->implicit_ids_.find (component_name, this->implicit_id_);
 
@@ -665,7 +657,7 @@ TAO_Notify_Constraint_Visitor::visit_component (
                       CORBA::Any,
                       -1);
 
-      if (nested == 0)
+      if (nested == nullptr)
         {
           // If this is the end of the line, we put the component name
           // into current_value_ so visit_exist can use it.
@@ -691,7 +683,7 @@ TAO_Notify_Constraint_Visitor::visit_component (
         }
     }
 
-  if (nested != 0)
+  if (nested != nullptr)
     {
       return nested->accept (this);
     }
@@ -719,7 +711,7 @@ TAO_Notify_Constraint_Visitor::visit_component (
         }
       case REMAINDER_OF_BODY:
         {
-          TAO_ETCL_Literal_Constraint rob (&this->remainder_of_body_);
+          TAO_ETCL_Literal_Constraint rob (std::addressof (this->remainder_of_body_));
           this->queue_.enqueue_head (rob);
           return 0;
         }
@@ -753,7 +745,7 @@ TAO_Notify_Constraint_Visitor::visit_default (ETCL_Default *def)
 {
   ETCL_Constraint *comp = def->component ();
 
-  if (comp == 0)
+    if (comp == nullptr)
     {
       return -1;
     }
@@ -786,7 +778,7 @@ TAO_Notify_Constraint_Visitor::visit_default (ETCL_Default *def)
 
     return (disc_value == default_index_value);
   }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
   {
     return -1;
   }
@@ -799,8 +791,8 @@ TAO_Notify_Constraint_Visitor::visit_exist (ETCL_Exist *exist)
 
   if (component->accept (this) == 0)
     {
-      const char *value = 0;
-      CORBA::Boolean result = 0;
+      char const *value {};
+      CORBA::Boolean result {};
 
       // For the two cases below, we don't want the item at the top of
       // the queue, because it's the result of a hash table
@@ -819,7 +811,7 @@ TAO_Notify_Constraint_Visitor::visit_exist (ETCL_Exist *exist)
           ETCL_Identifier* ident =
             dynamic_cast<ETCL_Identifier*> (component);
 
-          if (ident != 0)
+          if (ident != nullptr)
             {
               this->implicit_id_ = FILTERABLE_DATA;
               value = ident->value ();
@@ -837,13 +829,13 @@ TAO_Notify_Constraint_Visitor::visit_exist (ETCL_Exist *exist)
           (this->variable_header_.find (ACE_CString (value, 0, false)) == 0);
         break;
       case TYPE_NAME:
-        result = (this->type_name_.in () != 0);
+        result = (this->type_name_.in () != nullptr);
         break;
       case EVENT_NAME:
-        result = (this->event_name_.in () != 0);
+        result = (this->event_name_.in () != nullptr);
         break;
       case DOMAIN_NAME:
-        result = (this->domain_name_.in () != 0);
+        result = (this->domain_name_.in () != nullptr);
         break;
         // Anything other than the above cases is an error.
       default:
@@ -859,16 +851,14 @@ TAO_Notify_Constraint_Visitor::visit_exist (ETCL_Exist *exist)
 }
 
 int
-TAO_Notify_Constraint_Visitor::visit_unary_expr (
-    ETCL_Unary_Expr *unary_expr
-  )
+TAO_Notify_Constraint_Visitor::visit_unary_expr (ETCL_Unary_Expr *unary_expr)
 {
   ETCL_Constraint *subexpr = unary_expr->subexpr ();
 
   if (subexpr->accept (this) == 0)
     {
       TAO_ETCL_Literal_Constraint subexpr_result;
-      CORBA::Boolean result = false;
+      CORBA::Boolean result {};
       int op_type = unary_expr->type ();
 
       switch (op_type)
@@ -900,9 +890,7 @@ TAO_Notify_Constraint_Visitor::visit_unary_expr (
 }
 
 int
-TAO_Notify_Constraint_Visitor::visit_binary_expr (
-    ETCL_Binary_Expr *binary_expr
-  )
+TAO_Notify_Constraint_Visitor::visit_binary_expr (ETCL_Binary_Expr *binary_expr)
 {
   int bin_op_type = binary_expr->type ();
 
@@ -933,12 +921,10 @@ TAO_Notify_Constraint_Visitor::visit_binary_expr (
 }
 
 int
-TAO_Notify_Constraint_Visitor::visit_or (
-    ETCL_Binary_Expr *binary
-  )
+TAO_Notify_Constraint_Visitor::visit_or (ETCL_Binary_Expr *binary)
 {
   int return_value = -1;
-  CORBA::Boolean result = false;
+  CORBA::Boolean result {};
   ETCL_Constraint *lhs = binary->lhs ();
 
   if (lhs->accept (this) == 0)
@@ -978,7 +964,7 @@ int
 TAO_Notify_Constraint_Visitor::visit_and (ETCL_Binary_Expr *binary)
 {
   int return_value = -1;
-  CORBA::Boolean result = false;
+  CORBA::Boolean result {};
   ETCL_Constraint *lhs = binary->lhs ();
 
   if (lhs->accept (this) == 0)
@@ -1020,7 +1006,7 @@ TAO_Notify_Constraint_Visitor::visit_binary_op (ETCL_Binary_Expr *binary,
 {
   int return_value = -1;
   ETCL_Constraint *lhs = binary->lhs ();
-  CORBA::Boolean result = false;
+  CORBA::Boolean result {};
 
   // Perform an operation on the results of evaluating the left and
   // right branches of this subtree.
@@ -1101,8 +1087,7 @@ TAO_Notify_Constraint_Visitor::visit_twiddle (ETCL_Binary_Expr *binary)
           TAO_ETCL_Literal_Constraint right;
           this->queue_.dequeue_head (right);
           CORBA::Boolean result =
-            (ACE_OS::strstr ((const char *) right,
-                             (const char *) left) != 0);
+            (std::strstr (static_cast<char const *> (right), static_cast<char const *> (left)) != nullptr);
           this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (result));
           return_value = 0;
         }
@@ -1132,7 +1117,7 @@ TAO_Notify_Constraint_Visitor::visit_in (ETCL_Binary_Expr *binary)
 
           if (bag.expr_type () == ETCL_COMPONENT)
             {
-              CORBA::Any_ptr any_ptr = 0;
+              CORBA::Any_ptr any_ptr = nullptr;
               ACE_NEW_RETURN (any_ptr,
                               CORBA::Any,
                               -1);
@@ -1147,33 +1132,33 @@ TAO_Notify_Constraint_Visitor::visit_in (ETCL_Binary_Expr *binary)
                 CORBA::TypeCode_var tc = component->type ();
                 kind = TAO_DynAnyFactory::unalias (tc.in ());
               }
-              catch (const CORBA::Exception&)
+              catch (CORBA::Exception const&)
               {
                 return return_value;
               }
 
-              CORBA::Boolean result = 0;
+              CORBA::Boolean result {};
 
               switch (kind)
               {
               case CORBA::tk_sequence:
-                result = this->sequence_does_contain (&component.in (),
+                result = this->sequence_does_contain (std::addressof (component.in ()),
                                                       left);
                 break;
               case CORBA::tk_array:
-                result = this->array_does_contain (&component.in (),
+                result = this->array_does_contain (std::addressof (component.in ()),
                                                    left);
                 break;
               case CORBA::tk_struct:
-                result = this->struct_does_contain (&component.in (),
+                result = this->struct_does_contain (std::addressof (component.in ()),
                                                     left);
                 break;
               case CORBA::tk_union:
-                result = this->union_does_contain (&component.in (),
+                result = this->union_does_contain (std::addressof (component.in ()),
                                                    left);
                 break;
               case CORBA::tk_any:
-                result = this->any_does_contain (&component.in (),
+                result = this->any_does_contain (std::addressof (component.in ()),
                                                  left);
                 break;
               default:
@@ -1200,10 +1185,7 @@ TAO_Notify_Constraint_Visitor::visit_preference (ETCL_Preference *)
 }
 
 CORBA::Boolean
-TAO_Notify_Constraint_Visitor::sequence_does_contain (
-    const CORBA::Any *any,
-    TAO_ETCL_Literal_Constraint &item
-  )
+TAO_Notify_Constraint_Visitor::sequence_does_contain (CORBA::Any const *any, TAO_ETCL_Literal_Constraint &item)
 {
   try
   {
@@ -1233,9 +1215,9 @@ TAO_Notify_Constraint_Visitor::sequence_does_contain (
 
     CORBA::ULong length = any_seq->length ();
 
-    for (CORBA::ULong i = 0; i < length; ++i)
+    for (CORBA::ULong i {}; i < length; ++i)
       {
-        TAO_ETCL_Literal_Constraint element (&any_seq[i]);
+        TAO_ETCL_Literal_Constraint element (std::addressof (any_seq[i]));
 
         if (item == element)
           {
@@ -1243,7 +1225,7 @@ TAO_Notify_Constraint_Visitor::sequence_does_contain (
           }
       }
   }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
   {
     return false;
   }
@@ -1252,10 +1234,7 @@ TAO_Notify_Constraint_Visitor::sequence_does_contain (
 }
 
 CORBA::Boolean
-TAO_Notify_Constraint_Visitor::array_does_contain (
-    const CORBA::Any *any,
-    TAO_ETCL_Literal_Constraint &item
-  )
+TAO_Notify_Constraint_Visitor::array_does_contain (CORBA::Any const *any, TAO_ETCL_Literal_Constraint &item)
 {
   try
   {
@@ -1280,9 +1259,9 @@ TAO_Notify_Constraint_Visitor::array_does_contain (
 
     CORBA::ULong length = any_seq->length ();
 
-    for (CORBA::ULong i = 0; i < length; ++i)
+    for (CORBA::ULong i {}; i < length; ++i)
       {
-        TAO_ETCL_Literal_Constraint element (&any_seq[i]);
+        TAO_ETCL_Literal_Constraint element (std::addressof (any_seq[i]));
 
         if (item == element)
           {
@@ -1290,7 +1269,7 @@ TAO_Notify_Constraint_Visitor::array_does_contain (
           }
       }
   }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
   {
     return false;
   }
@@ -1299,10 +1278,7 @@ TAO_Notify_Constraint_Visitor::array_does_contain (
 }
 
 CORBA::Boolean
-TAO_Notify_Constraint_Visitor::struct_does_contain (
-    const CORBA::Any *any,
-    TAO_ETCL_Literal_Constraint &item
-  )
+TAO_Notify_Constraint_Visitor::struct_does_contain (CORBA::Any const *any, TAO_ETCL_Literal_Constraint &item)
 {
   try
   {
@@ -1316,7 +1292,7 @@ TAO_Notify_Constraint_Visitor::struct_does_contain (
     CORBA::TypeCode_var tc;
     CORBA::TCKind kind;
 
-    for (CORBA::ULong i = 0; i < length; ++i)
+    for (CORBA::ULong i {}; i < length; ++i)
       {
         tc = members[i].value.type ();
         kind = TAO_DynAnyFactory::unalias (tc.in ());
@@ -1332,7 +1308,7 @@ TAO_Notify_Constraint_Visitor::struct_does_contain (
             continue;
           }
 
-        TAO_ETCL_Literal_Constraint element (&members[i].value);
+        TAO_ETCL_Literal_Constraint element (std::addressof (members[i].value));
 
         if (item == element)
           {
@@ -1340,7 +1316,7 @@ TAO_Notify_Constraint_Visitor::struct_does_contain (
           }
       }
   }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
   {
     return false;
   }
@@ -1349,10 +1325,7 @@ TAO_Notify_Constraint_Visitor::struct_does_contain (
 }
 
 CORBA::Boolean
-TAO_Notify_Constraint_Visitor::union_does_contain (
-    const CORBA::Any *any,
-    TAO_ETCL_Literal_Constraint &item
-  )
+TAO_Notify_Constraint_Visitor::union_does_contain (CORBA::Any const *any, TAO_ETCL_Literal_Constraint &item)
 {
   try
   {
@@ -1378,23 +1351,20 @@ TAO_Notify_Constraint_Visitor::union_does_contain (
         return false;
       }
 
-    TAO_ETCL_Literal_Constraint element (&member.inout ());
+    TAO_ETCL_Literal_Constraint element (std::addressof (member.inout ()));
 
     return (item == element);
   }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
   {
     return false;
   }
 }
 
 CORBA::Boolean
-TAO_Notify_Constraint_Visitor::any_does_contain (
-    const CORBA::Any *any,
-    TAO_ETCL_Literal_Constraint &item
-  )
+TAO_Notify_Constraint_Visitor::any_does_contain (CORBA::Any const *any, TAO_ETCL_Literal_Constraint &item)
 {
-  const CORBA::Any *result = 0;
+  CORBA::Any const *result {};
   *any >>= result;
 
   TAO_ETCL_Literal_Constraint element (const_cast<CORBA::Any *>(result));

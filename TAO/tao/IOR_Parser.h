@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   IOR_Parser.h
- *
+ *  @file IOR_Parser.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_IOR_PARSER_H
 #define TAO_IOR_PARSER_H
@@ -27,10 +21,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace CORBA
 {
   class Object;
-  typedef Object *Object_ptr;
+  using Object_ptr = Object *;
 
   class ORB;
-  typedef ORB *ORB_ptr;
+  using ORB_ptr = ORB *;
 }
 
 /**
@@ -46,20 +40,19 @@ namespace CORBA
 class TAO_Export TAO_IOR_Parser : public ACE_Service_Object
 {
 public:
-  /// The destructor
   TAO_IOR_Parser () = default;
-  virtual ~TAO_IOR_Parser ();
+  ~TAO_IOR_Parser () override;
 
   /// Return true if @a ior_string starts with a prefix known to this IOR
   /// parser
-  virtual bool match_prefix (const char *ior_string) const = 0;
+  virtual bool match_prefix (char const *ior_string) const = 0;
 
   /**
    * Parse the @a ior argument and return an object reference.
    * The call may raise the standard system exceptions (NO_MEMORY,
    * INV_OBJREF, etc.)
    */
-  virtual CORBA::Object_ptr parse_string (const char *ior, CORBA::ORB_ptr orb) = 0;
+  virtual CORBA::Object_ptr parse_string (char const *ior, CORBA::ORB_ptr orb) = 0;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

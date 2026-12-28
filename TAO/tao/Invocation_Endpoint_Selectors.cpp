@@ -7,22 +7,16 @@
 #include "tao/Profile_Transport_Resolver.h"
 #include "tao/ORB_Constants.h"
 #include "tao/SystemException.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Invocation_Endpoint_Selector::~TAO_Invocation_Endpoint_Selector ()
-{
-}
+TAO_Invocation_Endpoint_Selector::~TAO_Invocation_Endpoint_Selector () = default;
 
-// ****************************************************************
-
-TAO_Default_Endpoint_Selector::~TAO_Default_Endpoint_Selector ()
-{
-}
+TAO_Default_Endpoint_Selector::~TAO_Default_Endpoint_Selector () = default;
 
 void
-TAO_Default_Endpoint_Selector::select_endpoint (TAO::Profile_Transport_Resolver *r,
-                                                ACE_Time_Value *max_wait_time)
+  TAO_Default_Endpoint_Selector::select_endpoint (TAO::Profile_Transport_Resolver *r, ACE_Time_Value *max_wait_time)
 {
   do
     {
@@ -36,22 +30,26 @@ TAO_Default_Endpoint_Selector::select_endpoint (TAO::Profile_Transport_Resolver 
            r->profile ()->supports_non_blocking_oneways ()))
         {
           if (r->profile ()->endpoint_count () > 1 &&
-              r->use_parallel_connect())
+              r->use_parallel_connect ())
             {
-              TAO_Endpoint *ep = r->profile ()->endpoint ();
+              TAO_Endpoint * const ep = r->profile ()->endpoint ();
 
               TAO_Base_Transport_Property desc (ep);
 
               // Check if the connect has completed.
-              if (r->try_parallel_connect (&desc, max_wait_time))
-                return;
+              if (r->try_parallel_connect (std::addressof (desc), max_wait_time))
+                {
+                  return;
+                }
               // The default implementation of try_parallel_connect returns
               // a not supported errno. In this case, allow the ordinary
               // connection mechanism to be tried. OTOH, if the connection
               // attempt failed for some other reason, then abandon this
               // profile and try the next one in the list.
               else if (errno != ENOTSUP)
-                continue;
+                {
+                  continue;
+                }
             }
 
           for (TAO_Endpoint *ep = r->profile ()->first_filtered_endpoint ();
@@ -61,8 +59,10 @@ TAO_Default_Endpoint_Selector::select_endpoint (TAO::Profile_Transport_Resolver 
               TAO_Base_Transport_Property desc (ep);
 
               // Check if the connect has completed.
-              if (r->try_connect (&desc, max_wait_time))
+              if (r->try_connect (std::addressof (desc), max_wait_time))
+              {
                 return;
+              }
             }
         }
     }

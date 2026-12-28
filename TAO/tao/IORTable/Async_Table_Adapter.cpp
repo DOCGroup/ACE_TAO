@@ -1,6 +1,5 @@
 /**
  * @file Async_Table_Adapter.cpp
- *
  * @author Phil Mesnier <mesnier_p@ociweb.com>
  */
 
@@ -23,15 +22,13 @@ TAO_Async_Table_Adapter::TAO_Async_Table_Adapter (TAO_ORB_Core &orb_core)
 {
 }
 
-TAO_Async_Table_Adapter::~TAO_Async_Table_Adapter ()
-{
-}
+TAO_Async_Table_Adapter::~TAO_Async_Table_Adapter () = default;
 
 void
 TAO_Async_Table_Adapter::open ()
 {
   ACE_GUARD (ACE_Lock, ace_mon, *this->lock_);
-  TAO_Async_IOR_Table_Impl *impl = 0;
+  TAO_Async_IOR_Table_Impl *impl {};
   ACE_NEW_THROW_EX (impl,
                     TAO_Async_IOR_Table_Impl (),
                     CORBA::NO_MEMORY ());
@@ -61,11 +58,11 @@ TAO_Async_Table_Adapter::dispatch (TAO::ObjectKey &key,
   if (this->root_->async_available ())
     {
       // construct a callback handler
-      TAO_AMH_Locate_ResponseHandler_ptr rhp;
+      TAO_AMH_Locate_ResponseHandler_ptr rhp {};
       ACE_NEW_RETURN (rhp,
                       TAO_AMH_Locate_ResponseHandler (request),
                       DS_MISMATCHED_KEY);
-      TAO_AMH_Locate_ResponseHandler_var rh (rhp);
+      TAO_AMH_Locate_ResponseHandler_var const rh (rhp);
       this->find_object (rh, key);
       return 0;
     }
@@ -76,7 +73,9 @@ TAO_Async_Table_Adapter::dispatch (TAO::ObjectKey &key,
       return TAO_Adapter::DS_FORWARD;
     }
   else
+  {
     return TAO_Adapter::DS_MISMATCHED_KEY;
+  }
 }
 
 void
@@ -85,9 +84,8 @@ TAO_Async_Table_Adapter::find_object (IORTable::Locate_ResponseHandler rh,
 {
   CORBA::String_var object_key;
   TAO::ObjectKey::encode_sequence_to_string (object_key.out (), key);
-  TAO_Async_IOR_Table_Impl * aroot =
-    dynamic_cast<TAO_Async_IOR_Table_Impl *>(this->root_.ptr());
-  if (aroot != 0)
+  TAO_Async_IOR_Table_Impl * const aroot = dynamic_cast<TAO_Async_IOR_Table_Impl *>(this->root_.ptr());
+  if (aroot != nullptr)
     {
       aroot->async_find (rh, object_key.in ());
     }
@@ -97,19 +95,13 @@ TAO_Async_Table_Adapter::find_object (IORTable::Locate_ResponseHandler rh,
     }
 }
 
-// ****************************************************************
-
-TAO_Async_Table_Adapter_Factory::TAO_Async_Table_Adapter_Factory ()
-{
-}
-
 TAO_Adapter*
 TAO_Async_Table_Adapter_Factory::create (TAO_ORB_Core *oc)
 {
-  TAO_Adapter* ptr = 0;
+  TAO_Adapter *ptr {};
   ACE_NEW_RETURN (ptr,
                  TAO_Async_Table_Adapter (*oc),
-                 0);
+                 nullptr);
   return ptr;
 }
 

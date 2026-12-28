@@ -1,28 +1,27 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
- *
- *  A client, which uses the AMI callback model and timeouts.
- *
+ *  @file client.cpp
+ *  @brief A client, which uses the AMI callback model and timeouts.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
 
 #include "timeout_client.h"
 
 #include "tao/debug.h"
 
 #include "ace/Get_Opt.h"
+#include <memory>
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-unsigned int msec = 50;
+struct Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  unsigned int msec {50};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("dk:t:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -31,10 +30,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
         TAO_debug_level++;
         break;
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
       case 't':
-        msec = ACE_OS::atoi (get_opts.opt_arg ());
+        options.msec = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case '?':
       default:
@@ -54,63 +53,61 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
-        orb->string_to_object (ior);
+        orb->string_to_object (options.ior);
 
-      TimeoutObj_var timeout_var =
-        TimeoutObj::_narrow (object.in ());
+      TimeoutObj_var const timeout_var = TimeoutObj::_narrow (object.in ());
 
       if (CORBA::is_nil (timeout_var.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Object reference <%s> is nil.\n",
-                             ior),
+                             options.ior),
                             1);
         }
 
       // Activate POA to handle the call back.
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
       // Instantiate reply handler
       TimeoutHandler_i timeoutHandler_i;
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (&timeoutHandler_i);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (timeoutHandler_i));
 
-      CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      AMI_TimeoutObjHandler_var timeoutHandler_var =
-        AMI_TimeoutObjHandler::_narrow (object_act.in ());
+      AMI_TimeoutObjHandler_var const timeoutHandler_var = AMI_TimeoutObjHandler::_narrow (object_act.in ());
 
       // Instantiate client
       TimeoutClient client (orb.in (),
                             timeout_var.in (),
                             timeoutHandler_var.in (),
                             &timeoutHandler_i,
-                            msec);
+                            options.msec);
 
       client.activate ();
 
@@ -128,7 +125,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "ORB finished\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

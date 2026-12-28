@@ -1,5 +1,3 @@
-
-
 http_tester
 -----------
 
@@ -50,7 +48,6 @@ Experiment Id (string)
 Average throughput of connection (float)
 Average latency of connection (float)
 Maximum number of active connections at any given time (int)
-
 
 Sumedh Mungee
 <sumedh@cs.wustl.edu>

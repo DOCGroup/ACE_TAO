@@ -1,12 +1,8 @@
-// -*- C++ -*-
-//=============================================================================
 /**
- *  @file    SSL_Context.h
- *
+ *  @file SSL_Context.h
  *  @author Carlos O'Ryan <coryan@ece.uci.edu>
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_SSL_CONTEXT_H
 #define ACE_SSL_CONTEXT_H
@@ -27,6 +23,8 @@
 
 #include <openssl/ssl.h>
 
+#include <memory>
+
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class ACE_INET_Addr;
@@ -34,12 +32,11 @@ class ACE_INET_Addr;
 class ACE_SSL_Export ACE_SSL_Data_File
 {
 public:
-  /// Default constructor
   ACE_SSL_Data_File ();
 
   /// Constructor from a file name and the file type.
-  ACE_SSL_Data_File (const char *file_name,
-                     int type = SSL_FILETYPE_PEM);
+  explicit ACE_SSL_Data_File (char const *file_name,
+                              int type = SSL_FILETYPE_PEM);
 
   /// The file name
   const char *file_name () const;
@@ -52,10 +49,8 @@ private:
   ACE_CString file_name_;
 
   /// The type, used by the SSL library to parse the file contents.
-  int type_;
+  int type_ {-1};
 };
-
-// ****************************************************************
 
 // NOTE: Some compilers will issue warnings if the
 // the correct type of function pointer (i.e. extern "C" ) is not stored/used
@@ -77,9 +72,9 @@ private:
 //
 // Since we need an extern "C" function pointer as a parameter to be stored
 // in the class and handled by member functions, we are forced to declare
-// a typedef of that extern "C" function pointer that we can then use.
+// a type alias of that extern "C" function pointer that we can then use.
 // Again unfortunatly you also are not allowed to simply add the extern "C"
-// to the typedef itself, instead you have to place the typedef declaration
+// to the alias itself, instead you have to place the alias declaration
 // inside an extern "C" block, thus:
 
 extern "C" {
@@ -98,8 +93,13 @@ extern "C" {
 class ACE_SSL_Export ACE_SSL_Context
 {
 public:
+  ACE_SSL_Context (ACE_SSL_Context const &) = delete;
+  ACE_SSL_Context (ACE_SSL_Context &&) = delete;
+  ACE_SSL_Context &operator= (ACE_SSL_Context const &) = delete;
+  ACE_SSL_Context &operator= (ACE_SSL_Context &&) = delete;
+
 #ifdef ACE_HAS_THREADS
-  typedef ACE_SYNCH_MUTEX lock_type;
+  using lock_type = ACE_SYNCH_MUTEX;
 #endif  /* ACE_HAS_THREADS */
 
   enum {
@@ -110,10 +110,8 @@ public:
     SSLv23
   };
 
-  /// Constructor
   ACE_SSL_Context ();
 
-  /// Destructor
   ~ACE_SSL_Context ();
 
   /// The Singleton context, the SSL components use the singleton if
@@ -187,12 +185,12 @@ public:
    *  as a sequence of certificates in @a ca_file or as a set of
    *  individual certificates in @a ca_dir (or both).
    *
-   *  Note this method is called by set_mode() to load the default
+   *  @note This method is called by set_mode() to load the default
    *  environment settings for @a ca_file and @a ca_dir, if any. This
    *  allows for automatic service configuration (and backward
    *  compatibility with previous versions).
    *
-   *  Note that the underlying SSL function will add valid file and
+   *  @note The underlying SSL function will add valid file and
    *  directory names to the load location lists maintained as part of
    *  the SSL_CTX table.  It therefore doesn't make sense to keep a
    *  copy of the file and path name of the most recently added
@@ -267,19 +265,19 @@ public:
   /**
    *  @todo Complete this documentation where elipses(...) are used
    *
-   *  @doc Use this method when certificate chain verification is
+   *  Use this method when certificate chain verification is
    *  required.  The default server behaviour is SSL_VERIFY_NONE
    *  i.e. client certicates are requested for verified. This method
    *  can be used to configure server to request client certificates
-   *  and perform the certificate verification. If <strict> is set
+   *  and perform the certificate verification. If @a strict is set
    *  true the client connection is rejected when certificate
    *  verification fails.  Otherwise the session is accepted with a
-   *  warning, which is the default behaviour.  If <once> is set true
+   *  warning, which is the default behaviour. If @a once is set true
    *  (default), certificates are requested only once per session.
-   *  The last parameter <depth> can be used to set the verification
+   *  The last parameter @a depth can be used to set the verification
    *  depth.
    *
-   *  Note for verification to work correctly there should be a valid
+   *  @note For verification to work correctly there should be a valid
    *  CA name list set using load_trusted_ca().
    *
    *  @see OpenSSL documentation of SSL_CTX_set_verify(3) for details of
@@ -287,15 +285,13 @@ public:
    *
    *  @see OpenSSL documentation ... set_verify_depth(3) ...
    *
-   *  Note that this method overrides the use of the
+   *  @note This method overrides the use of the
    *  default_verify_mode() method.
    */
   void set_verify_peer (int strict = 0, int once = 1, int depth = 0);
 
-  /// TODO: a implementation that will lookup the CTX table for the list
-  /// of files and paths etc.
-  /// Query the location of trusted certification authority
-  /// certificates.
+  // TODO: Add an implementation that queries the context for trusted
+  // certification-authority certificate files and paths.
   // const char* ca_file_name() const;
   // const char* ca_dir_name() const;
 
@@ -322,7 +318,7 @@ public:
    * pseudo-random number generator.  These methods can be called more
    * than once.
    */
-  //@{
+  /// @{
   /// Seed the underlying random number generator.  This value should
   /// have at least 128 bits of entropy.
   static int random_seed (const char * seed);
@@ -337,7 +333,7 @@ public:
    * read.
    */
   static int seed_file (const char * seed_file, long bytes = -1);
-  //@}
+  /// @}
 
   /// Print SSL error corresponding to the given error code.
   static void report_error (unsigned long error_code);
@@ -354,7 +350,7 @@ public:
    * the code itself.  ACE_SSL supports loaded parameters.
    *
    */
-  //@{
+  /// @{
   /**
    * Load Diffie-Hellman parameters from file_name.  The specified file can be
    * a standalone file containing only DH parameters (e.g., as created
@@ -364,25 +360,29 @@ public:
   int dh_params (const char *file_name, int type = SSL_FILETYPE_PEM);
   const char *dh_params_file_name () const;
   int dh_params_file_type () const;
-  //@}
+  /// @}
 
 private:
   /// Verify if the context has been initialized or not.
   void check_context ();
 
+  struct SSL_CTX_Deleter
+  {
+    void operator() (SSL_CTX *context) const
+    {
+      ::SSL_CTX_free (context);
+    }
+  };
+
   /// @@ More to document
   void ssl_library_init ();
   void ssl_library_fini ();
 
-  ACE_SSL_Context (const ACE_SSL_Context &) = delete;
-  ACE_SSL_Context & operator= (const ACE_SSL_Context &) = delete;
-
-private:
   /// The SSL_CTX structure
-  SSL_CTX *context_;
+  std::unique_ptr<SSL_CTX, SSL_CTX_Deleter> context_ {};
 
   /// Cache the mode so we can answer fast
-  int mode_;
+  int mode_ {-1};
 
   /// The private key, certificate, and Diffie-Hellman parameters files
   ACE_SSL_Data_File private_key_;
@@ -390,19 +390,13 @@ private:
   ACE_SSL_Data_File dh_params_;
 
   /// The default verify mode.
-  int default_verify_mode_;
+  int default_verify_mode_ {SSL_VERIFY_NONE};
 
   /// The default verify callback.
-  extern_C_CallBackVerify_t  default_verify_callback_;
+  extern_C_CallBackVerify_t default_verify_callback_ {};
 
   /// count of successful CA load attempts
-  int have_ca_;
-
-#if defined(ACE_HAS_THREADS) && (OPENSSL_VERSION_NUMBER < 0x10100000L)
-  /// Array of mutexes used internally by OpenSSL when the SSL
-  /// application is multithreaded.
-  static lock_type * locks_;
-#endif /* ACE_HAS_THREADS && OPENSSL_VERSION_NUMBER < 0x10100000L */
+  int have_ca_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

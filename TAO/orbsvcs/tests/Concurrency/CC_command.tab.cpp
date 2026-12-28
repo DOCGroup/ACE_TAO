@@ -606,7 +606,9 @@ ace_cc_yynewstate:
 
   ace_cc_yyn = ace_cc_yypact[ace_cc_yystate];
   if (ace_cc_yyn == ACE_CC_YYFLAG)
+  {
     goto ace_cc_yydefault;
+  }
 
   /* Not known => get a lookahead token if don't already have one.  */
 
@@ -654,7 +656,9 @@ ace_cc_yynewstate:
 
   ace_cc_yyn += ace_cc_yychar1;
   if (ace_cc_yyn < 0 || ace_cc_yyn > ACE_CC_YYLAST || ace_cc_yycheck[ace_cc_yyn] != ace_cc_yychar1)
+  {
     goto ace_cc_yydefault;
+  }
 
   ace_cc_yyn = ace_cc_yytable[ace_cc_yyn];
 
@@ -673,10 +677,14 @@ ace_cc_yynewstate:
       goto ace_cc_yyreduce;
     }
   else if (ace_cc_yyn == 0)
-    goto ace_cc_yyerrlab;
+    {
+      goto ace_cc_yyerrlab;
+    }
 
   if (ace_cc_yyn == ACE_CC_YYFINAL)
+  {
     ACE_CC_YYACCEPT;
+  }
 
   /* Shift the lookahead token.  */
 
@@ -687,7 +695,9 @@ ace_cc_yynewstate:
 
   /* Discard the token being shifted unless it is eof.  */
   if (ace_cc_yychar != ACE_CC_YYEOF)
+  {
     ace_cc_yychar = ACE_CC_YYEMPTY;
+  }
 
   *++ace_cc_yyvsp = ace_cc_yylval;
 #ifdef ACE_CC_YYLSP_NEEDED
@@ -695,7 +705,10 @@ ace_cc_yynewstate:
 #endif
 
   /* count tokens shifted since error; after three, turn off error status.  */
-  if (ace_cc_yyerrstatus) ace_cc_yyerrstatus--;
+  if (ace_cc_yyerrstatus)
+  {
+    ace_cc_yyerrstatus--;
+  }
 
   ace_cc_yystate = ace_cc_yyn;
   goto ace_cc_yynewstate;
@@ -705,7 +718,9 @@ ace_cc_yydefault:
 
   ace_cc_yyn = ace_cc_yydefact[ace_cc_yystate];
   if (ace_cc_yyn == 0)
+  {
     goto ace_cc_yyerrlab;
+  }
 
 /* Do a reduction.  ace_cc_yyn is the number of a rule to reduce with.  */
 ace_cc_yyreduce:
@@ -872,9 +887,13 @@ case 30:
 
   ace_cc_yystate = ace_cc_yypgoto[ace_cc_yyn - ACE_CC_YYNTBASE] + *ace_cc_yyssp;
   if (ace_cc_yystate >= 0 && ace_cc_yystate <= ACE_CC_YYLAST && ace_cc_yycheck[ace_cc_yystate] == *ace_cc_yyssp)
-    ace_cc_yystate = ace_cc_yytable[ace_cc_yystate];
+    {
+      ace_cc_yystate = ace_cc_yytable[ace_cc_yystate];
+    }
   else
+  {
     ace_cc_yystate = ace_cc_yydefgoto[ace_cc_yyn - ACE_CC_YYNTBASE];
+  }
 
   goto ace_cc_yynewstate;
 
@@ -966,7 +985,10 @@ ace_cc_yyerrdefault:  /* current state does not do anything special for the erro
 
 ace_cc_yyerrpop:   /* pop the current state because it cannot handle the error token */
 
-  if (ace_cc_yyssp == ace_cc_yyss) ACE_CC_YYABORT;
+  if (ace_cc_yyssp == ace_cc_yyss)
+  {
+    ACE_CC_YYABORT;
+  }
   ace_cc_yyvsp--;
   ace_cc_yystate = *--ace_cc_yyssp;
 #ifdef ACE_CC_YYLSP_NEEDED
@@ -988,11 +1010,15 @@ ace_cc_yyerrhandle:
 
   ace_cc_yyn = ace_cc_yypact[ace_cc_yystate];
   if (ace_cc_yyn == ACE_CC_YYFLAG)
+  {
     goto ace_cc_yyerrdefault;
+  }
 
   ace_cc_yyn += ACE_CC_YYTERROR;
   if (ace_cc_yyn < 0 || ace_cc_yyn > ACE_CC_YYLAST || ace_cc_yycheck[ace_cc_yyn] != ACE_CC_YYTERROR)
+  {
     goto ace_cc_yyerrdefault;
+  }
 
   ace_cc_yyn = ace_cc_yytable[ace_cc_yyn];
   if (ace_cc_yyn < 0)
@@ -1003,10 +1029,14 @@ ace_cc_yyerrhandle:
       goto ace_cc_yyreduce;
     }
   else if (ace_cc_yyn == 0)
-    goto ace_cc_yyerrpop;
+    {
+      goto ace_cc_yyerrpop;
+    }
 
   if (ace_cc_yyn == ACE_CC_YYFINAL)
+  {
     ACE_CC_YYACCEPT;
+  }
 
 #if ACE_CC_YYDEBUG != 0
   if (ace_cc_yydebug)

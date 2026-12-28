@@ -7,8 +7,8 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
 
-const RtecEventComm::EventSourceID MY_SOURCE_ID  = ACE_ES_EVENT_SOURCE_ANY + 1;
-const RtecEventComm::EventType     MY_EVENT_TYPE = ACE_ES_EVENT_UNDEFINED + 1;
+constexpr RtecEventComm::EventSourceID MY_SOURCE_ID = ACE_ES_EVENT_SOURCE_ANY + 1;
+constexpr RtecEventComm::EventType MY_EVENT_TYPE = ACE_ES_EVENT_UNDEFINED + 1;
 
 static const ACE_TCHAR *ecname = 0;
 
@@ -20,21 +20,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return supplier.run (argc, argv);
 }
 
-// ****************************************************************
-
-Supplier::Supplier ()
-{
-}
-
 int
 Supplier::run (int argc, ACE_TCHAR* argv[])
 {
   try
     {
       // First parse our command line options
-      if (this->parse_args(argc, argv) != 0)
+      if (this->parse_args (argc, argv) != 0)
       {
-         return -1;
+        return -1;
       }
 
       // ORB initialization boiler plate...
@@ -54,9 +48,11 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
         orb->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil (naming_obj.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to get the Naming Service.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to get the Naming Service.\n"),
+                            1);
+        }
 
       CosNaming::NamingContext_var naming_context =
         CosNaming::NamingContext::_narrow (naming_obj.in ());
@@ -91,7 +87,7 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       consumer->connect_push_supplier (supplier.in (), qos);
 
       // Push the events...
-      ACE_Time_Value sleep_time (0, 10000); // 10 milliseconds
+      ACE_Time_Value const sleep_time (0, 10000); // 10 milliseconds
 
       RtecEventComm::EventSet event (1);
       event.length (1);
@@ -126,9 +122,9 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       poa->deactivate_object (id.in ());
 
       // Destroy the POA
-      poa->destroy (1, 0);
+      poa->destroy (true, false);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Supplier::run");
       return 1;
@@ -148,7 +144,7 @@ Supplier::parse_args (int argc, ACE_TCHAR *argv[])
 
   while (arg_shifter.is_anything_left ())
     {
-      const ACE_TCHAR *arg = arg_shifter.get_current ();
+      ACE_TCHAR const *arg = arg_shifter.get_current ();
 
       if (ACE_OS::strcmp (arg, ACE_TEXT("-e")) == 0)
         {

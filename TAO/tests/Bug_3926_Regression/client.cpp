@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "testC.h"
 #include "Client_ORBInitializer.h"
 
@@ -46,25 +45,23 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (temp_initializer,
                       Client_ORBInitializer,
                       -1);  // No exceptions yet!
-      PortableInterceptor::ORBInitializer_var orb_initializer =
-        temp_initializer;
+      PortableInterceptor::ORBInitializer_var const orb_initializer = temp_initializer;
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 #endif  /* TAO_HAS_INTERCEPTORS == 1 */
 
       ACE_Argv_Type_Converter narrow (argc, argv);
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (narrow.get_argc (), narrow.get_ASCII_argv (), "ClientORB");
+      CORBA::ORB_var const orb = CORBA::ORB_init (narrow.get_argc (), narrow.get_ASCII_argv (), "ClientORB");
 
       ACE_Argv_Type_Converter wide (narrow.get_argc (), narrow.get_ASCII_argv ());
       if (::parse_args (wide.get_argc (), wide.get_TCHAR_argv ()) != 0)
+      {
         return -1;
+      }
 
-      CORBA::Object_var object =
-        orb->string_to_object (ACE_TEXT_ALWAYS_CHAR (ior));
+      CORBA::Object_var const object = orb->string_to_object (ACE_TEXT_ALWAYS_CHAR (ior));
 
-      hello::GoodDay_var server =
-        hello::GoodDay::_narrow (object.in ());
+      hello::GoodDay_var const server = hello::GoodDay::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -80,7 +77,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       ACE_TEXT ("CLIENT: Issuing request %d.\n"),
                       i));
 
-          CORBA::Short number = server->number ();
+          CORBA::Short const number = server->number ();
 
           ACE_DEBUG ((LM_INFO,
                       ACE_TEXT ("CLIENT: Request %d returns %d.\n"),
@@ -92,7 +89,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;

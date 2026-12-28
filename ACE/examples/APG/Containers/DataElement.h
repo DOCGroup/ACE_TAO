@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 #if !defined(DATAELEMENT_H)
 #define DATAELEMENT_H
 
@@ -15,19 +14,19 @@ public:
 
   DataElement (int data) : data_(data) { count_++; }
 
-  DataElement (const DataElement& e)
+  DataElement (DataElement const& e)
   {
     data_ = e.getData ();
-    count_++;
+    ++count_;
   }
 
-  DataElement & operator= (const DataElement& e)
+  DataElement & operator= (DataElement const& e)
   {
     data_ = e.getData ();
     return *this;
   }
 
-  bool operator== (const DataElement& e)
+  bool operator== (DataElement const& e)
   { return this->data_ == e.data_; }
 
   ~DataElement () { count_--; }
@@ -39,7 +38,7 @@ public:
   static int numOfActiveObjects () { return count_; }
 
  private:
-  int data_;
+  int data_ {};
   static int count_;
 };
 // Listing 1

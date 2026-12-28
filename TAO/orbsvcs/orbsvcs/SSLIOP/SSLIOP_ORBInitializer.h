@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    SSLIOP_ORBInitializer.h
- *
+ *  @file SSLIOP_ORBInitializer.h
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SSLIOP_ORB_INITIALIZER_H
 #define TAO_SSLIOP_ORB_INITIALIZER_H
@@ -51,12 +45,11 @@ namespace TAO
         public virtual ::CORBA::LocalObject
     {
     public:
-      /// Constructor.
       ORBInitializer (::Security::QOP qop);
 
-      virtual void pre_init (PortableInterceptor::ORBInitInfo_ptr info);
+      void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
-      virtual void post_init (PortableInterceptor::ORBInitInfo_ptr info);
+      void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
     private:
       // Obtain the TSS slot ID assigned to the "SSLIOPCurrent" object.

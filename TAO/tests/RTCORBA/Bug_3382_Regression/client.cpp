@@ -7,8 +7,9 @@
 #include "tao/RTCORBA/Priority_Mapping_Manager.h"
 #include "ace/Get_Opt.h"
 #include "../check_supported_priorities.cpp"
+#include <memory>
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -40,15 +41,19 @@ class Task : public ACE_Task_Base
 public:
   Task (ACE_Thread_Manager &thread_manager,
         CORBA::ORB_ptr orb);
+  Task (Task const &) = delete;
+  Task (Task &&) = delete;
+  Task &operator= (Task const &) = delete;
+  Task &operator= (Task &&) = delete;
 
-  int svc ();
+  int svc () override;
 
   CORBA::ORB_var orb_;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
@@ -56,14 +61,13 @@ Task::Task (ACE_Thread_Manager &thread_manager,
 int
 Task::svc ()
 {
-  int result = 0;
+  int result {};
   try
     {
       CORBA::Object_var object =
         this->orb_->string_to_object (ior);
 
-      Test_var server =
-        Test::_narrow (object.in ());
+      Test_var const server = Test::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -75,54 +79,50 @@ Task::svc ()
 
       // Check that the object is configured with CLIENT_PROPAGATED
       // PriorityModelPolicy.
-      CORBA::Policy_var policy =
-        server->_get_policy (RTCORBA::PRIORITY_MODEL_POLICY_TYPE);
+      CORBA::Policy_var const policy = server->_get_policy (RTCORBA::PRIORITY_MODEL_POLICY_TYPE);
 
-      RTCORBA::PriorityModelPolicy_var priority_policy =
-        RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
+      RTCORBA::PriorityModelPolicy_var const priority_policy = RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
 
       if (CORBA::is_nil (priority_policy.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "ERROR: Priority Model Policy not exposed!\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "ERROR: Priority Model Policy not exposed!\n"),
+                            -1);
+        }
 
-      RTCORBA::PriorityModel priority_model =
-        priority_policy->priority_model ();
+      RTCORBA::PriorityModel const priority_model = priority_policy->priority_model ();
 
       if (priority_model != RTCORBA::CLIENT_PROPAGATED)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "ERROR: priority_model != "
-                           "RTCORBA::CLIENT_PROPAGATED!\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "ERROR: priority_model != "
+                             "RTCORBA::CLIENT_PROPAGATED!\n"),
+                            -1);
+        }
 
       // Make several invocations, changing the priority of this thread
       // for each.
       object =
         this->orb_->resolve_initial_references ("RTCurrent");
 
-      RTCORBA::Current_var current =
-        RTCORBA::Current::_narrow (object.in ());
+      RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
 
       object = this->orb_->resolve_initial_references ("PriorityMappingManager");
 
-      RTCORBA::PriorityMappingManager_var mapping_manager =
+      RTCORBA::PriorityMappingManager_var const mapping_manager =
         RTCORBA::PriorityMappingManager::_narrow (object.in ());
 
-      RTCORBA::PriorityMapping *pm =
-        mapping_manager->mapping ();
+      RTCORBA::PriorityMapping * const pm = mapping_manager->mapping ();
 
-      int sched_policy =
-        this->orb_->orb_core ()->orb_params ()->ace_sched_policy ();
+      int const sched_policy = this->orb_->orb_core ()->orb_params ()->ace_sched_policy ();
 
-      int max_priority =
-        ACE_Sched_Params::priority_max (sched_policy);
-      int min_priority =
-        ACE_Sched_Params::priority_min (sched_policy);
+      int const max_priority = ACE_Sched_Params::priority_max (sched_policy);
+      int const min_priority = ACE_Sched_Params::priority_min (sched_policy);
 
       CORBA::Short native_priority =
         (max_priority - min_priority) / 2;
 
-      CORBA::Short desired_priority = 0;
+      CORBA::Short desired_priority {};
 
       for (int i = 0; i < 3; ++i)
         {
@@ -137,8 +137,7 @@ Task::svc ()
 
           current->the_priority (desired_priority);
 
-          CORBA::Short priority =
-            current->the_priority ();
+          CORBA::Short const priority = current->the_priority ();
 
           if (desired_priority != priority)
             {
@@ -148,23 +147,21 @@ Task::svc ()
               result = -1;
             }
 
-
           server->test_method (priority);
 
-          native_priority++;
+          ++native_priority;
         }
 
       // Shut down Server ORB.
       server->shutdown ();
     }
-  catch (const CORBA::DATA_CONVERSION& ex)
+  catch (CORBA::DATA_CONVERSION const &ex)
     {
-      ex._tao_print_exception (
-                          "Most likely, this is due to the in-ability "
-                          "to set the thread priority.");
+      ex._tao_print_exception ("Most likely, this is due to the in-ability "
+                               "to set the thread priority.");
       return -1;
     }
-  catch (const CORBA::Exception & ae)
+  catch (CORBA::Exception const & ae)
     {
       ae._tao_print_exception (
                            "Caught exception:");
@@ -177,32 +174,34 @@ Task::svc ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   try
     {
       // Register the interceptors to check for the RTCORBA
       // service contexts in the reply messages.
-      PortableInterceptor::ORBInitializer_ptr temp_initializer;
+      PortableInterceptor::ORBInitializer_ptr temp_initializer {};
 
       ACE_NEW_RETURN (temp_initializer,
                       Client_ORBInitializer,
                       -1);  // No exceptions yet!
-      PortableInterceptor::ORBInitializer_var initializer =
-        temp_initializer;
+      PortableInterceptor::ORBInitializer_var const initializer = temp_initializer;
 
       PortableInterceptor::register_orb_initializer (initializer.in ());
 
       // Initialize and obtain reference to the Test object.
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       // Make sure we can support multiple priorities that are required
       // for this test.
       if (!check_supported_priorities (orb.in ()))
+      {
         return 2;
+      }
 
       // Thread Manager for managing task.
       ACE_Thread_Manager thread_manager;
@@ -212,10 +211,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                  orb.in ());
 
       // Task activation flags.
-      long flags =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
       result =
@@ -243,7 +239,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       result =
         thread_manager.wait ();
     }
-  catch (const CORBA::Exception & ae)
+  catch (CORBA::Exception const & ae)
     {
       ae._tao_print_exception (
                            "Caught exception:");

@@ -12,17 +12,16 @@
 /**
  * The port number used by client and server.
  */
-static const int PORT = 4711;
+inline constexpr int PORT = 4711;
 
 /**
  * The base size. 0x100000 = 1 MiB
  */
-static const int BASE = 0x100000;
+inline constexpr int BASE = 0x100000;
 
 /**
  * The timeout value for connections. (30 seconds)
  */
-static const ACE_Time_Value connTimeout(30);
+static ACE_Time_Value const connTimeout (30);
 
 #endif /* __COMMON_H__ */
-

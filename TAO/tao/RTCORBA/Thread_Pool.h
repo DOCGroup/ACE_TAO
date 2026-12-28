@@ -1,13 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Thread_Pool.h
- *
+ *  @file Thread_Pool.h
  *  @author Irfan Pyarali
  *  @author Johnny Willemsen
  */
-// ===================================================================
 
 #ifndef TAO_THREAD_POOL_H
 #define TAO_THREAD_POOL_H
@@ -45,12 +40,11 @@ class TAO_RTCORBA_Export TAO_RT_New_Leader_Generator
   : public TAO_New_Leader_Generator
 {
 public:
-  /// Constructor.
-  TAO_RT_New_Leader_Generator (TAO_Thread_Lane &lane);
+  explicit TAO_RT_New_Leader_Generator (TAO_Thread_Lane &lane);
 
   /// Leader/Follower class uses this method to notify the system that
   /// we are out of leaders.
-  bool no_leaders_available ();
+  bool no_leaders_available () override;
 
 private:
   /// Lane associated with this leader generator.
@@ -68,11 +62,15 @@ private:
 class TAO_Thread_Pool_Threads : public ACE_Task_Base
 {
 public:
-  /// Constructor.
-  TAO_Thread_Pool_Threads (TAO_Thread_Lane &lane);
+  TAO_Thread_Pool_Threads () = delete;
+  TAO_Thread_Pool_Threads (TAO_Thread_Pool_Threads const &) = delete;
+  TAO_Thread_Pool_Threads &operator= (TAO_Thread_Pool_Threads const &) = delete;
+  TAO_Thread_Pool_Threads (TAO_Thread_Pool_Threads &&) = delete;
+  TAO_Thread_Pool_Threads &operator= (TAO_Thread_Pool_Threads &&) = delete;
+  explicit TAO_Thread_Pool_Threads (TAO_Thread_Lane &lane);
 
   /// Method executed when a thread is spawned.
-  int svc ();
+  int svc () override;
 
   /// Accessor to the lane to which this thread belongs to.
   TAO_Thread_Lane &lane () const;
@@ -100,12 +98,18 @@ protected:
 class TAO_Dynamic_Thread_Pool_Threads : public TAO_Thread_Pool_Threads
 {
 public:
-  /// Constructor.
-  TAO_Dynamic_Thread_Pool_Threads (TAO_Thread_Lane &lane);
+  TAO_Dynamic_Thread_Pool_Threads () = delete;
+  TAO_Dynamic_Thread_Pool_Threads (TAO_Dynamic_Thread_Pool_Threads const &) = delete;
+  TAO_Dynamic_Thread_Pool_Threads &operator= (
+    TAO_Dynamic_Thread_Pool_Threads const &) = delete;
+  TAO_Dynamic_Thread_Pool_Threads (TAO_Dynamic_Thread_Pool_Threads &&) = delete;
+  TAO_Dynamic_Thread_Pool_Threads &operator= (
+    TAO_Dynamic_Thread_Pool_Threads &&) = delete;
+  explicit TAO_Dynamic_Thread_Pool_Threads (TAO_Thread_Lane &lane);
 
 protected:
   /// Do the real work
-  virtual int run (TAO_ORB_Core &orb_core);
+  int run (TAO_ORB_Core &orb_core) override;
 };
 
 class TAO_Thread_Pool;
@@ -121,7 +125,6 @@ class TAO_Thread_Pool;
 class TAO_RTCORBA_Export TAO_Thread_Lane
 {
 public:
-  /// Constructor.
   TAO_Thread_Lane (TAO_Thread_Pool &pool,
                    CORBA::ULong id,
                    CORBA::Short lane_priority,
@@ -129,8 +132,6 @@ public:
                    CORBA::ULong dynamic_threads,
                    TAO_RT_ORBInitializer::TAO_RTCORBA_DT_LifeSpan lifespan,
                    ACE_Time_Value const &dynamic_thread_time);
-
-  /// Destructor.
   ~TAO_Thread_Lane ();
 
   /// Open the lane.
@@ -146,7 +147,7 @@ public:
   void wait ();
 
   /// Does @a mprofile belong to us?
-  int is_collocated (const TAO_MProfile &mprofile);
+  int is_collocated (TAO_MProfile const &mprofile);
 
   /// Create the static threads - only called once.
   int create_static_threads ();
@@ -169,7 +170,7 @@ public:
   bool new_dynamic_thread ();
 
   /// @name Accessors
-  // @{
+  /// @{
   TAO_Thread_Pool &pool () const;
   CORBA::ULong id () const;
 
@@ -186,7 +187,7 @@ public:
   TAO_RT_ORBInitializer::TAO_RTCORBA_DT_LifeSpan lifespan () const;
 
   ACE_Time_Value const &dynamic_thread_time () const;
-  // @}
+  /// @}
 
 private:
   /// Validate lane's priority and map it to a native value.
@@ -210,7 +211,7 @@ private:
 
   /// This boolean is set when we are shutting down, then we will not create
   /// any new dynamic threads
-  bool shutdown_;
+  bool shutdown_ {};
 
   /// Number of static threads
   CORBA::ULong const static_threads_number_;
@@ -228,7 +229,7 @@ private:
 
   TAO_Thread_Lane_Resources resources_;
 
-  CORBA::Short native_priority_;
+  CORBA::Short native_priority_ {TAO_INVALID_PRIORITY};
 
   TAO_RT_ORBInitializer::TAO_RTCORBA_DT_LifeSpan const lifespan_;
 
@@ -252,6 +253,7 @@ class TAO_Thread_Pool_Manager;
 class TAO_RTCORBA_Export TAO_Thread_Pool
 {
 public:
+  TAO_Thread_Pool () = delete;
   /// Constructor (for pools without lanes).
   TAO_Thread_Pool (TAO_Thread_Pool_Manager &manager,
                    CORBA::ULong id,
@@ -269,16 +271,18 @@ public:
   TAO_Thread_Pool (TAO_Thread_Pool_Manager &manager,
                    CORBA::ULong id,
                    CORBA::ULong stack_size,
-                   const RTCORBA::ThreadpoolLanes &lanes,
+                   RTCORBA::ThreadpoolLanes const &lanes,
                    CORBA::Boolean allow_borrowing,
                    CORBA::Boolean allow_request_buffering,
                    CORBA::ULong max_buffered_requests,
                    CORBA::ULong max_request_buffer_size,
                    TAO_RT_ORBInitializer::TAO_RTCORBA_DT_LifeSpan lifespan,
                    ACE_Time_Value const &dynamic_thread_time);
-
-  /// Destructor.
   ~TAO_Thread_Pool ();
+  TAO_Thread_Pool (TAO_Thread_Pool const &) = delete;
+  TAO_Thread_Pool &operator= (TAO_Thread_Pool const &) = delete;
+  TAO_Thread_Pool (TAO_Thread_Pool &&) = delete;
+  TAO_Thread_Pool &operator= (TAO_Thread_Pool &&) = delete;
 
   /// Open the pool.
   void open ();
@@ -296,7 +300,7 @@ public:
   void shutting_down ();
 
   /// Does @a mprofile belong to us?
-  int is_collocated (const TAO_MProfile &mprofile);
+  int is_collocated (TAO_MProfile const &mprofile);
 
   /// Create the static threads - only called once.
   int create_static_threads ();
@@ -305,7 +309,7 @@ public:
   bool with_lanes () const;
 
   /// @name Accessors
-  // @{
+  /// @{
   TAO_Thread_Pool_Manager &manager () const;
   CORBA::ULong id () const;
 
@@ -317,7 +321,7 @@ public:
 
   TAO_Thread_Lane **lanes ();
   CORBA::ULong number_of_lanes () const;
-  // @}
+  /// @}
 
 private:
   TAO_Thread_Pool_Manager &manager_;
@@ -348,10 +352,7 @@ class TAO_ORB_Core;
 class TAO_RTCORBA_Export TAO_Thread_Pool_Manager
 {
 public:
-  /// Constructor.
-  TAO_Thread_Pool_Manager (TAO_ORB_Core &orb_core);
-
-  /// Destructor.
+  explicit TAO_Thread_Pool_Manager (TAO_ORB_Core &orb_core);
   ~TAO_Thread_Pool_Manager ();
 
   /// Finalize the resources.
@@ -364,7 +365,7 @@ public:
   void wait ();
 
   /// Does @a mprofile belong to us?
-  int is_collocated (const TAO_MProfile &mprofile);
+  int is_collocated (TAO_MProfile const &mprofile);
 
   /// Create a threadpool without lanes.
   RTCORBA::ThreadpoolId
@@ -381,7 +382,7 @@ public:
   /// Create a threadpool with lanes.
   RTCORBA::ThreadpoolId
   create_threadpool_with_lanes (CORBA::ULong stacksize,
-                                const RTCORBA::ThreadpoolLanes & lanes,
+                                RTCORBA::ThreadpoolLanes const & lanes,
                                 CORBA::Boolean allow_borrowing,
                                 CORBA::Boolean allow_request_buffering,
                                 CORBA::ULong max_buffered_requests,
@@ -395,16 +396,16 @@ public:
   TAO_Thread_Pool *get_threadpool (RTCORBA::ThreadpoolId thread_pool_id);
 
   /// Collection of thread pools.
-  typedef ACE_Hash_Map_Manager<RTCORBA::ThreadpoolId, TAO_Thread_Pool *, ACE_Null_Mutex> THREAD_POOLS;
+  using THREAD_POOLS = ACE_Hash_Map_Manager<RTCORBA::ThreadpoolId, TAO_Thread_Pool *, ACE_Null_Mutex>;
 
   /// @name Accessors
-  // @{
+  /// @{
   TAO_ORB_Core &orb_core () const;
-  // @}
+  /// @}
 
 private:
   /// @name Helpers
-  // @{
+  /// @{
   RTCORBA::ThreadpoolId
   create_threadpool_i (CORBA::ULong stacksize,
                        CORBA::ULong static_threads,
@@ -418,7 +419,7 @@ private:
 
   RTCORBA::ThreadpoolId
   create_threadpool_with_lanes_i (CORBA::ULong stacksize,
-                                  const RTCORBA::ThreadpoolLanes & lanes,
+                                  RTCORBA::ThreadpoolLanes const & lanes,
                                   CORBA::Boolean allow_borrowing,
                                   CORBA::Boolean allow_request_buffering,
                                   CORBA::ULong max_buffered_requests,
@@ -428,7 +429,7 @@ private:
 
   RTCORBA::ThreadpoolId
   create_threadpool_helper (TAO_Thread_Pool *thread_pool);
-  // @}
+  /// @}
 
 private:
   TAO_ORB_Core &orb_core_;

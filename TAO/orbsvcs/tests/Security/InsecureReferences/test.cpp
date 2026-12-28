@@ -1,4 +1,5 @@
 #include "tao/PortableServer/POAC.h"
+#include <memory>
 #include "tao/ORB_Constants.h"
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_stdio.h"
@@ -14,11 +15,11 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   for (int c = 1; c < argc; c++) {
-    if (ACE_OS::strcasecmp(argv[c], ACE_TEXT("-o")) == 0)
+    if (ACE_OS::strcasecmp (argv[c], ACE_TEXT ("-o")) == 0)
       {
         ior_file = argv[++c];
       }
-    else if (ACE_OS::strcasecmp(argv[c], ACE_TEXT("-k")) == 0)
+    else if (ACE_OS::strcasecmp (argv[c], ACE_TEXT ("-k")) == 0)
       {
         as_server = false;
         iorstr = argv[++c];
@@ -27,9 +28,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
       {
         endpoint_port = ACE_OS::atoi (argv[++c]);
       }
-    else if (ACE_OS::strstr(argv[c], ACE_TEXT("-ORB")) == argv[c])
+    else if (ACE_OS::strstr (argv[c], ACE_TEXT ("-ORB")) == argv[c])
       {
-        c++;
+        ++c;
         continue;
       }
     else
@@ -39,7 +40,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                          "-p <port> "
                          "-v "
                          "\n",
-                         argv [0]),
+                         argv[0]),
                         -1);
   }
   // Indicates successful parsing of the command line
@@ -96,13 +97,15 @@ gen_objref (int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (obj.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                            1);
+        }
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception("initialization error ");
+      ex._tao_print_exception ("initialization error ");
       return 1;
     }
 
@@ -117,17 +120,15 @@ gen_objref (int argc, ACE_TCHAR *argv[])
 
   CORBA::Object_var o = root_poa->create_reference ("IDL:JustATest:1.0");
 
-  CORBA::String_var ior =
-    orb->object_to_string (o.in ());
+  CORBA::String_var const ior = orb->object_to_string (o.in ());
 
-  FILE *output_file = ACE_OS::fopen (ior_file, "w");
-  if (output_file == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Cannot open output file for writing IOR: %s",
-                       ior_file),
-                      1);
-  ACE_OS::fprintf (output_file, "%s", ior.in ());
-  ACE_OS::fclose (output_file);
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+      ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
+    if (!output_file)
+      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_file), 1);
+    ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+  }
   return 0;
 }
 
@@ -146,9 +147,9 @@ parse_objref (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception("initialization error ");
+      ex._tao_print_exception ("initialization error ");
       return 1;
     }
 
@@ -156,12 +157,13 @@ parse_objref (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc, argv) != 0)
+  {
     return 1;
+  }
   if (as_server)
     return gen_objref(argc, argv);
   return parse_objref(argc, argv);
-
 }

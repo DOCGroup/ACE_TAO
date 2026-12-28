@@ -1,13 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Based_Pointer_Repository.h
- *
+ *  @file Based_Pointer_Repository.h
  *  @author Dietrich Quehl <Dietrich.Quehl@med.siemens.de>
  *  @author Douglas C. Schmidt <schmidt@.cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef ACE_BASED_POINTER_REPOSITORY_H
 #define ACE_BASED_POINTER_REPOSITORY_H
@@ -39,10 +34,14 @@ class ACE_Based_Pointer_Repository_Rep;
 class ACE_Export ACE_Based_Pointer_Repository
 {
 public:
-  // = Use ACE_Null_Mutex to allow locking while iterating.
+  void operator= (const ACE_Based_Pointer_Repository &) = delete;
+  ACE_Based_Pointer_Repository (const ACE_Based_Pointer_Repository &) = delete;
+  /// Uses ACE_Null_Mutex so the repository can be locked while iterating.
 
   ACE_Based_Pointer_Repository ();
   ~ACE_Based_Pointer_Repository ();
+  ACE_Based_Pointer_Repository (ACE_Based_Pointer_Repository &&) = delete;
+  ACE_Based_Pointer_Repository &operator= (ACE_Based_Pointer_Repository &&) = delete;
 
   // = Search structure methods.
   /**
@@ -58,7 +57,7 @@ public:
   int bind (void *addr,
             size_t size);
 
-  /// Unbind from the repository the <base_addr> that @a addr is
+  /// Unbind from the repository the @c base_addr that @a addr is
   /// contained within.
   int unbind (void *addr);
 
@@ -66,13 +65,7 @@ private:
   /// Use the "Cheshire-Cat" technique to hide the implementation in
   /// order to avoid circular #include dependencies.
   ACE_Based_Pointer_Repository_Rep *rep_;
-
-private:
-  void operator= (const ACE_Based_Pointer_Repository &) = delete;
-  ACE_Based_Pointer_Repository (const ACE_Based_Pointer_Repository &) = delete;
 };
-
-// ----------------------------------
 
 /// Declare a process wide singleton
 ACE_SINGLETON_DECLARE (ACE_Singleton, ACE_Based_Pointer_Repository, ACE_SYNCH_RW_MUTEX)

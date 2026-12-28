@@ -1,6 +1,3 @@
-// -*- C++ -*-
-
-
 #ifndef FACTORY_STRUCT_H
 #define FACTORY_STRUCT_H
 
@@ -16,15 +13,13 @@
 
 #include "ace/Array_Base.h"
 
-
 struct Factory_Node
 {
   /// FactoryCreationId assigned to the member.
   PortableGroup::GenericFactory::FactoryCreationId_var factory_creation_id;
 };
 
-typedef ACE_Array_Base<Factory_Node> Factory_Struct;
-
+using Factory_Struct = ACE_Array_Base<Factory_Node>;
 
 #include /**/ "ace/post.h"
 

@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    cdr_op_cs.cpp
- *
- *  Visitors for generation of code for Enum for the CDR operators
- *
+ *  @file cdr_op_cs.cpp
+ *  @brief Visitors for generation of code for Enum for the CDR operators
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "enum.h"
 
@@ -24,7 +19,7 @@ be_visitor_enum_cdr_op_cs::visit_enum (be_enum *node)
       return 0;
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -33,15 +28,15 @@ be_visitor_enum_cdr_op_cs::visit_enum (be_enum *node)
   *os << "::CORBA::Boolean operator<< (TAO_OutputCDR &strm, "
       << node->name () << " _tao_enumerator)" << be_nl
       << "{" << be_idt_nl
-      << "return strm << static_cast< ::CORBA::ULong> (_tao_enumerator);"
+      << "return strm << static_cast<::CORBA::ULong> (_tao_enumerator);"
       << be_uidt_nl
       << "}" << be_nl_2;
 
   *os << "::CORBA::Boolean operator>> (TAO_InputCDR &strm, "
       << node->name () << " & _tao_enumerator)" << be_nl
       << "{" << be_idt_nl
-      << "::CORBA::ULong _tao_temp = 0;" << be_nl
-      << "::CORBA::Boolean const _tao_success = strm >> _tao_temp;" << be_nl
+      << "::CORBA::ULong _tao_temp {};" << be_nl
+      << "const ::CORBA::Boolean _tao_success = strm >> _tao_temp;" << be_nl
       << be_nl
       << "if (_tao_success)" << be_idt_nl
       << "{" << be_idt_nl

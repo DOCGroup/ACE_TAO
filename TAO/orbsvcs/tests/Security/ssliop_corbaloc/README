@@ -76,7 +76,7 @@ Persistent test consists of two parts (below).
         host/port in order for the persistent IORs from the first
         run to be valid for the second run.
 
-If no option is specified, Simple test is run.  If more than one
+If no option is specified, Simple test is run. If more than one
 option is specified, only one test runs.
 
 DESCRIPTION AND EXPECTED OUTPUT FOR EACH TEST

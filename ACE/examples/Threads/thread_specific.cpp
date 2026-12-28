@@ -33,41 +33,47 @@ cleanup (void *ptr)
 
 // This worker function is the entry point for each thread.
 
-static void *
+static ACE_THR_FUNC_RETURN
 worker (void *c)
 {
   intptr_t count = reinterpret_cast<intptr_t> (c);
 
   ACE_thread_key_t key = ACE_OS::NULL_key;
-  int *ip = 0;
+  int *ip {};
 
   // Make one key that will be available when the thread exits so that
   // we'll have something to cleanup!
 
   if (ACE_Thread::keycreate (&key, cleanup) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "(%t) %p\n",
-                "ACE_Thread::keycreate"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%t) %p\n",
+                  "ACE_Thread::keycreate"));
+    }
 
   ACE_NEW_RETURN (ip,
                   int,
-                  0);
+                  ACE_THR_FUNC_RETURN_NULL);
 
-  if (ACE_Thread::setspecific (key, (void *) ip) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "(%t) %p\n",
-                "ACE_Thread::setspecific"));
+  if (ACE_Thread::setspecific (key, ip) == -1)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%t) %p\n",
+                  "ACE_Thread::setspecific"));
+    }
 
-  for (intptr_t i = 0; i < count; i++)
+  for (intptr_t i = 0; i < count; ++i)
     {
       if (ACE_Thread::keycreate (&key, cleanup) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "(%t) %p\n",
-                    "ACE_Thread::keycreate"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "(%t) %p\n",
+                      "ACE_Thread::keycreate"));
+        }
 
       ACE_NEW_RETURN (ip,
                       int,
-                      0);
+                      ACE_THR_FUNC_RETURN_NULL);
 
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) in worker 1, key = %d, ip = %x\n",
@@ -79,30 +85,38 @@ worker (void *c)
         void *tmp = reinterpret_cast <void *> (ip);
 
         if (ACE_Thread::setspecific (key, tmp) == -1)
-          ACE_ERROR ((LM_ERROR,
-                      "(%t) %p\n",
-                      "ACE_Thread::setspecific"));
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "(%t) %p\n",
+                        "ACE_Thread::setspecific"));
+          }
 
         if (ACE_Thread::getspecific (key, &tmp) == -1)
-          ACE_ERROR ((LM_ERROR,
-                      "(%t) %p\n",
-                      "ACE_Thread::setspecific"));
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "(%t) %p\n",
+                        "ACE_Thread::setspecific"));
+          }
 
         if (ACE_Thread::setspecific (key, (void *) 0) == -1)
-          ACE_ERROR ((LM_ERROR,
-                      "(%t) %p\n",
-                      "ACE_Thread::setspecific"));
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "(%t) %p\n",
+                        "ACE_Thread::setspecific"));
+          }
       }
 
       delete ip;
 
       if (ACE_Thread::keyfree (key) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "(%t) %p\n",
-                    "ACE_Thread::keyfree"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "(%t) %p\n",
+                      "ACE_Thread::keyfree"));
+        }
 
       // Cause an error.
-      ACE_OS::read (ACE_INVALID_HANDLE, 0, 0);
+      ACE_OS::read (ACE_INVALID_HANDLE, nullptr, 0);
 
       // The following two lines set the thread-specific state.
       tss_error->error (errno);
@@ -114,7 +128,7 @@ worker (void *c)
 
       {
         // Use the guard to serialize access to printf...
-        ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, printf_lock, 0);
+        ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, printf_lock, ACE_THR_FUNC_RETURN_NULL);
 
         // Print the thread id portably.
         ACE_DEBUG ((LM_DEBUG,
@@ -126,13 +140,15 @@ worker (void *c)
       key = ACE_OS::NULL_key;
 
       if (ACE_Thread::keycreate (&key, cleanup) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "(%t) %p\n",
-                    "ACE_Thread::keycreate"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "(%t) %p\n",
+                      "ACE_Thread::keycreate"));
+        }
 
       ACE_NEW_RETURN (ip,
                       int,
-                      0);
+                      ACE_THR_FUNC_RETURN_NULL);
 
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) in worker 2, key = %d, ip = %x\n",
@@ -144,32 +160,40 @@ worker (void *c)
         void *tmp (reinterpret_cast <void *> (ip));
 
         if (ACE_Thread::setspecific (key, tmp) == -1)
-          ACE_ERROR ((LM_ERROR,
-                      "(%t) %p\n",
-                      "ACE_Thread::setspecific"));
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "(%t) %p\n",
+                        "ACE_Thread::setspecific"));
+          }
 
         if (ACE_Thread::getspecific (key, &tmp) == -1)
-          ACE_ERROR ((LM_ERROR,
-                      "(%t) %p\n",
-                      "ACE_Thread::setspecific"));
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "(%t) %p\n",
+                        "ACE_Thread::setspecific"));
+          }
 
         if (ACE_Thread::setspecific (key, (void *) 0) == -1)
-          ACE_ERROR ((LM_ERROR,
-                      "(%t) %p\n",
-                      "ACE_Thread::setspecific"));
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "(%t) %p\n",
+                        "ACE_Thread::setspecific"));
+          }
       }
 
       delete ip;
 
       if (ACE_Thread::keyfree (key) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "(%t) %p\n",
-                    "ACE_Thread::keyfree"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "(%t) %p\n",
+                      "ACE_Thread::keyfree"));
+        }
     }
 
   ACE_DEBUG ((LM_DEBUG,
               "(%t) exiting\n"));
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 extern "C" void
@@ -177,7 +201,7 @@ handler (int signum)
 {
   ACE_DEBUG ((LM_DEBUG,
               "signal = %S\n", signum));
-  ACE_Thread_Manager::instance ()->exit (0);
+  ACE_Thread_Manager::instance ()->exit (ACE_THR_FUNC_RETURN_NULL);
 }
 
 int
@@ -198,14 +222,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                                ACE_THR_FUNC (&worker),
                                                reinterpret_cast<void *> (count),
                                                THR_BOUND | THR_DETACHED) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_Thread_Manager::spawn_n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_Thread_Manager::spawn_n"),
+                        -1);
+    }
 
   ACE_Thread_Manager::instance ()->wait ();
 #else
-  worker ((void *) count);
+  worker (reinterpret_cast<void *> (count));
 #endif /* ACE_HAS_THREADS */
   return 0;
 }

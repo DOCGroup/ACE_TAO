@@ -11,6 +11,7 @@
 #include "tao/ORB_Core.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 const ACE_TCHAR *udp_mcast_address =
     ACE_TEXT (ACE_DEFAULT_MULTICAST_ADDR) ACE_TEXT(":10001");
@@ -18,7 +19,7 @@ const ACE_TCHAR *udp_mcast_address =
 int parse_args (int argc, ACE_TCHAR *argv[]);
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   // Register the default factory in the Service Configurator.
   // If your platform supports static constructors then you can
@@ -120,7 +121,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "Multicast address is: %s\n",
                   udp_mcast_address));
-      RtecUDPAdmin::UDP_Addr addr;
+      RtecUDPAdmin::UDP_Addr addr {};
       addr.ipaddr = udp_addr.get_ip_address ();
       addr.port   = udp_addr.get_port_number ();
 
@@ -131,7 +132,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // We need a local socket to send the data, open it and check
       // that everything is OK:
-      TAO_ECG_Refcounted_Endpoint endpoint(new TAO_ECG_UDP_Out_Endpoint);
+      TAO_ECG_Refcounted_Endpoint endpoint (new TAO_ECG_UDP_Out_Endpoint);
       if (endpoint->dgram ().open (ACE_Addr::sap_any) == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR, "Cannot open send endpoint\n"),
@@ -140,7 +141,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Now we setup the sender:
       PortableServer::Servant_var<TAO_ECG_UDP_Sender> sender =
-        TAO_ECG_UDP_Sender::create();
+        TAO_ECG_UDP_Sender::create ();
       sender->init (event_channel.in (),
                     address_server.in (),
                     endpoint);
@@ -148,8 +149,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Now we connect the sender as a consumer of events, it will
       // receive any event from any source and send it to the "right"
       // multicast group, as defined by the address server set above:
-      RtecEventChannelAdmin::ConsumerQOS sub;
-      sub.is_gateway = 1;
+      RtecEventChannelAdmin::ConsumerQOS sub {};
+      sub.is_gateway = true;
 
       sub.dependencies.length (1);
       sub.dependencies[0].event.header.type =
@@ -161,8 +162,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // To receive events we need to setup an event handler:
       PortableServer::Servant_var<TAO_ECG_UDP_Receiver> receiver =
-        TAO_ECG_UDP_Receiver::create();
-      TAO_ECG_Mcast_EH mcast_eh (&(*receiver));
+        TAO_ECG_UDP_Receiver::create ();
+      TAO_ECG_Mcast_EH mcast_eh (std::addressof (*receiver));
 
       // The event handler uses the ORB reactor to wait for multicast
       // traffic:
@@ -194,11 +195,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // multicast groups that each receive subscribes to).
       // In a future version the event channel could perform some of
       // those tasks automatically
-      RtecEventChannelAdmin::SupplierQOS pub;
+      RtecEventChannelAdmin::SupplierQOS pub {};
       pub.publications.length (1);
       pub.publications[0].event.header.type   = ACE_ES_EVENT_ANY;
       pub.publications[0].event.header.source = ACE_ES_EVENT_SOURCE_ANY;
-      pub.is_gateway = 1;
+      pub.is_gateway = true;
 
       receiver->connect (pub);
 
@@ -255,7 +256,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Now let us close the Receiver
       receiver->shutdown ();
 
-      int r = mcast_eh.shutdown ();
+      int const r = mcast_eh.shutdown ();
 
       if (r == -1)
         {
@@ -283,7 +284,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ec_impl._default_POA ();
         // Get the Object Id used for the servant..
         PortableServer::ObjectId_var oid =
-          poa->servant_to_id (&ec_impl);
+          poa->servant_to_id (std::addressof (ec_impl));
         // Deactivate the object
         poa->deactivate_object (oid.in ());
       }
@@ -300,7 +301,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "MCast example terminated\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Service");
       return 1;
@@ -308,11 +309,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
-
 int parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("m:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("m:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -328,7 +327,7 @@ int parse_args (int argc, ACE_TCHAR *argv[])
                            "usage:  %s "
                            "[-m udp_mcast_address]"
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line

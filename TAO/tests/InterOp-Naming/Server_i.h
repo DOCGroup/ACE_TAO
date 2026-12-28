@@ -1,15 +1,8 @@
-
-//=============================================================================
 /**
- *  @file   Server_i.h
- *
- *  The class is the driver for the INS test server.
- *
+ *  @file Server_i.h
+ *  @brief The class is the driver for the INS test server.
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
-//=============================================================================
-
-
 #ifndef SERVER_I_H
 #define SERVER_I_H
 
@@ -21,11 +14,12 @@
 class Server_i
 {
 public:
-  /// Constructor.
   Server_i ();
-
-  /// Destructor.
-  ~Server_i ();
+  ~Server_i () = default;
+  Server_i (Server_i const &) = delete;
+  Server_i &operator= (Server_i const &) = delete;
+  Server_i (Server_i &&) = delete;
+  Server_i &operator= (Server_i &&) = delete;
 
   /// Initialize the Server state - parsing arguments and waiting.
   int init (int argc,

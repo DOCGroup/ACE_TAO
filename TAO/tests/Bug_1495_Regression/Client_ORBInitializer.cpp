@@ -1,17 +1,14 @@
-// -*- C++ -*-
-
 #include "Client_ORBInitializer.h"
 #include "interceptors.h"
 
 Client_ORBInitializer::Client_ORBInitializer ()
-{
-}
+= default;
 
 void
 Client_ORBInitializer::pre_init (
     PortableInterceptor::ORBInitInfo_ptr)
 {
-        // No Op
+  // No Op
 }
 
 void

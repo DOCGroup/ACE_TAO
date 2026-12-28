@@ -2,9 +2,7 @@
 #define guard_unbounded_basic_string_sequence_hpp
 /**
  * @file
- *
  * @brief Implement unbounded sequences for strings and wide-strings.
- *
  * @author Carlos O'Ryan
  */
 #include "tao/Unbounded_Reference_Allocation_Traits_T.h"
@@ -21,28 +19,26 @@ template<typename charT>
 class unbounded_basic_string_sequence
 {
 public:
-  typedef charT character_type;
-  typedef character_type * value_type;
-  typedef character_type const * const_value_type;
-  typedef ::CORBA::ULong size_type;
+  using character_type = charT;
+  using value_type = character_type *;
+  using const_value_type = character_type const *;
+  using size_type = ::CORBA::ULong;
 
-  typedef details::string_traits<character_type,true> element_traits;
-  typedef details::unbounded_reference_allocation_traits<value_type,element_traits,true> allocation_traits;
+  using element_traits = details::string_traits<character_type, true>;
+  using allocation_traits = details::unbounded_reference_allocation_traits<value_type, element_traits, true>;
 
-  typedef details::string_sequence_element<element_traits> element_type;
-  typedef details::string_const_sequence_element<element_traits> const_element_type;
+  using element_type = details::string_sequence_element<element_traits>;
+  using const_element_type = details::string_const_sequence_element<element_traits>;
 
-  typedef details::generic_sequence<value_type, allocation_traits, element_traits> implementation_type;
+  using implementation_type = details::generic_sequence<value_type, allocation_traits, element_traits>;
 
-  typedef element_type subscript_type;
-  typedef const_value_type const_subscript_type;
+  using subscript_type = element_type;
+  using const_subscript_type = const_value_type;
 
-
-  // @copydoc TAO::details::generic_sequence::generic_sequence()
+  /// @copydoc TAO::details::generic_sequence::generic_sequence()
   inline unbounded_basic_string_sequence()
     : impl_()
   {}
-
 
   inline explicit unbounded_basic_string_sequence(CORBA::ULong maximum)
     : impl_(maximum)
@@ -54,38 +50,42 @@ public:
       CORBA::Boolean release)
     : impl_(maximum, length, data, release)
   {}
+  unbounded_basic_string_sequence (unbounded_basic_string_sequence const &) = default;
+  unbounded_basic_string_sequence (unbounded_basic_string_sequence &&) = default;
+  unbounded_basic_string_sequence &operator= (unbounded_basic_string_sequence const &) = default;
+  unbounded_basic_string_sequence &operator= (unbounded_basic_string_sequence &&) = default;
 
   /* Use default ctor, operator= and dtor */
 
-  // @copydoc TAO::details::generic_sequence::maximum()
+  /// @copydoc TAO::details::generic_sequence::maximum()
   inline CORBA::ULong maximum() const {
     return impl_.maximum();
   }
-  // @copydoc TAO::details::generic_sequence::release()
+  /// @copydoc TAO::details::generic_sequence::release()
   inline CORBA::Boolean release() const {
     return impl_.release();
   }
-  // @copydoc TAO::details::generic_sequence::length()
+  /// @copydoc TAO::details::generic_sequence::length()
   inline CORBA::ULong length() const {
     return impl_.length();
   }
-  // @copydoc TAO::details::generic_sequence::length()
+  /// @copydoc TAO::details::generic_sequence::length()
   inline void length(CORBA::ULong length) {
     impl_.length(length);
   }
-  // @copydoc TAO::details::generic_sequence::operator[]
+  /// @copydoc TAO::details::generic_sequence::operator[]
   inline const_element_type operator[](CORBA::ULong i) const {
     return const_element_type (impl_[i], release());
   }
-  // @copydoc TAO::details::generic_sequence::operator[]
+  /// @copydoc TAO::details::generic_sequence::operator[]
   inline element_type operator[](CORBA::ULong i) {
     return element_type(impl_[i], release());
   }
-  // @copydoc TAO::details::generic_sequence::get_buffer()
+  /// @copydoc TAO::details::generic_sequence::get_buffer()
   inline const_value_type const * get_buffer() const {
     return impl_.get_buffer();
   }
-  // @copydoc TAO::details::generic_sequence::replace()
+  /// @copydoc TAO::details::generic_sequence::replace()
   inline void replace(
       CORBA::ULong maximum,
       CORBA::ULong length,
@@ -93,11 +93,11 @@ public:
       CORBA::Boolean release = false) {
     impl_.replace(maximum, length, data, release);
   }
-  // @copydoc TAO::details::generic_sequence::get_buffer(CORBA::Boolean)
+  /// @copydoc TAO::details::generic_sequence::get_buffer(CORBA::Boolean)
   inline value_type * get_buffer(CORBA::Boolean orphan = false) {
     return impl_.get_buffer(orphan);
   }
-  // @copydoc TAO::details::generic_sequence::swap
+  /// @copydoc TAO::details::generic_sequence::swap
   inline void swap(unbounded_basic_string_sequence & rhs) noexcept {
     impl_.swap(rhs.impl_);
   }

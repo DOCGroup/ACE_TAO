@@ -153,8 +153,9 @@ struct protoent *ppe;
     if (host[0] >= '0' && host[0] <= '9') {
   *addr = inet_addr(host);
   if (*addr == INADDR_NONE)
+    {
       return(returnerr("Invalid IP address %s\n", host));
-
+    }
     } else {
   /* look up by name */
   phe = gethostbyname(host);
@@ -232,7 +233,9 @@ connectsock(char *host, NETPORT portnum, char *protocol)
       short     host_type;       /* socket type */
 
       if (resolve_addrs(host, "tcp", &host_phe, &host_ppe, &host_addr, &host_type))
-    return returnerr("Can't resolve hostname %s in get()\n", host);
+        {
+          return returnerr("Can't resolve hostname %s in get()\n", host);
+        }
       sin.sin_addr.S_ADDR = host_addr;
       sin.sin_family = PF_INET;
       proto = host_ppe.p_proto;
@@ -270,7 +273,6 @@ connectsock(char *host, NETPORT portnum, char *protocol)
   /* all done, returning socket descriptor */
   D_PRINTF( "Returning %d from connectsock call\n", s );
   return(s);
-
 } /* END connectsock() */
 
 SOCKET
@@ -303,7 +305,7 @@ connecttomaster(char *str)
      * ZERO OUT THE COLON SO WE HAVE TWO STRINGS, THE HOSTNAME AND THE PORT
      */
     *tempch = '\0';
-    tempch++;
+    ++tempch;
 
     /* loop here to connect to webmaster - TCP/IP allows no more than 5
      * connection requests outstanding at once and thus the webmaster may
@@ -311,12 +313,14 @@ connecttomaster(char *str)
      */
 #define MAXTRIES 30
 #define TRYDELAY_SEC  1
-    for (tries = 0; tries < MAXTRIES; tries++) {
+    for (tries = 0; tries < MAXTRIES; ++tries) {
 
         sock = connectsock(ConnectStr,(NETPORT)atoi(tempch),"tcp");
 
   if (!BADSOCKET(sock))
+    {
       break;
+    }
 
   sleep(TRYDELAY_SEC);
     }
@@ -354,7 +358,6 @@ connecttomaster(char *str)
     }
 
     return(sock);
-
 } /* END connecttomaster() */
 
 
@@ -432,7 +435,7 @@ makeload(int maxcount, int pageval, THREAD rqst_timer_t *timerarray, THREAD stat
     page_stats_init(&page_stats_tmp);
     D_PRINTF( "Page stats initialized\n" );
 
-    for (cnt = 0; cnt < maxcount; cnt++)
+    for (cnt = 0; cnt < maxcount; ++cnt)
     {
   D_PRINTF( "Loop count %d in makeload()\n", cnt );
   if (pageval == -1)
@@ -502,7 +505,7 @@ makeload(int maxcount, int pageval, THREAD rqst_timer_t *timerarray, THREAD stat
   else if (!timeexpired) /* INVALID, INCREMENT THE ERROR COUNTER */
   {
       D_PRINTF( "GET error counter incremented\n" );
-      timestat->rs.totalerrs++;
+      ++timestat->rs.totalerrs;
   }
 
   if (amclient) {
@@ -523,7 +526,6 @@ makeload(int maxcount, int pageval, THREAD rqst_timer_t *timerarray, THREAD stat
     exit(2);
       }
   }
-
     } /* END for cnt */
 
     /*
@@ -556,7 +558,6 @@ makeload(int maxcount, int pageval, THREAD rqst_timer_t *timerarray, THREAD stat
     D_PRINTF( "Makeload returning %d\n", cnt );
 
     return(cnt);
-
 } /* END makeload() */
 
 #ifdef WIN32
@@ -698,7 +699,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     D_PRINTF( "Running in debug mode\n\n" );
 
     /* print the command line */
-    for (i = 0; i < argc; i++)
+    for (i = 0; i < argc; ++i)
   D_PRINTF( "%s ", argv[i] );
     D_PRINTF( "\n\n" );
 
@@ -737,8 +738,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
      usage(argv[0]);
        }
        sscanf(argv[currarg],"%s",filelist[numfiles]);
-       numfiles++;
-       currarg++;
+       ++numfiles;
+       ++currarg;
     }
 
     if ((numfiles != 0) && uil_filelist_f)
@@ -785,7 +786,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       strncpy(webmaster, connectstr, tempch-connectstr);
   }
   if(resolve_addrs(webmaster, "tcp", &webmast_phe, &webmast_ppe, &webmast_addr, &webmast_type))
+    {
       exit(1);
+    }
     }
 
     if (haveproxyserver)
@@ -795,7 +798,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
 
     if (resolve_addrs(webserver, "tcp", &webserv_phe, &webserv_ppe, &webserv_addr, &webserv_type))
-  exit(1);
+      {
+        exit(1);
+      }
 
     /*
      * INITIALIZE DATA
@@ -815,9 +820,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       /* allocate memory */
       D_PRINTF( "Allocating page list: %ld by %d\n",
   number_of_pages, numfiles );
-      for (i=0; i<number_of_pages; i++)
+      for (i=0; i<number_of_pages; ++i)
   {
-    for (j=0; j<MAXNUMOFFILES; j++)
+    for (j=0; j<MAXNUMOFFILES; ++j)
       {
         load_file_list[i].servername[j] =
     (char *)mymalloc(URL_SIZE);
@@ -859,7 +864,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
      * FIRST, SET UP SIGNAL HANDLING
      */
     signal(SIGCHLD, childhandler);
-    for(i = 0; i < numclients; i++)
+    for(i = 0; i < numclients; ++i)
     {
       thr_create (0, 0, ClientThread, 0, THR_BOUND, 0);
 
@@ -892,7 +897,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
        } */
 #else
     /* start threads on NT */
-    for (i = 0; i < numclients; i++)
+    for (i = 0; i < numclients; ++i)
     {
   if (_beginthread(ClientThread, 0, 0) == -1)
   {
@@ -960,7 +965,7 @@ void ClientThread(void *dummy)
     page_stats =
       (page_stats_t *)mymalloc((number_of_pages)*sizeof(page_stats_t));
 
-    for (i=0; i < number_of_pages; i++) {
+    for (i=0; i < number_of_pages; ++i) {
         page_stats_init(&(page_stats[i]));
     }
 
@@ -973,7 +978,9 @@ void ClientThread(void *dummy)
   sprintf(file_name, "%s.%d", DEBUG_FILE, (int)getpid());
   debugfile = fopen(file_name, "w+");
   if (debugfile == 0)
+    {
       errexit("Can't open debug file\n");
+    }
   D_PRINTF( "Running in debug mode, %d\n",amclient );
     }
 
@@ -992,7 +999,7 @@ void ClientThread(void *dummy)
     rand_r(&junk);
     D_PRINTF( "Random seed: %d\n", junk );
 
-    for (i=0; i < MAXNUMOFFILES; i++)
+    for (i=0; i < MAXNUMOFFILES; ++i)
     {
   rqtimer_init(&(timerarray[i]));
     }
@@ -1054,11 +1061,13 @@ void ClientThread(void *dummy)
      */
 
     if (testtime)
-  numloops = INFINITY;
+      {
+        numloops = INFINITY;
+      }
     GETTIMEOFDAY(&(timestat.starttime), &(timestat.starttimezone));
 
     /* LOOP UNTIL WE HIT numloops, OR WE RUN OUT OF TIME */
-    for(loopcnt = 0;  (loopcnt < numloops) && !timeexpired;  loopcnt++)
+    for(loopcnt = 0;  (loopcnt < numloops) && !timeexpired;  ++loopcnt)
     {
   /*
    * THIS IS WHERE LOAD TESTING IS DONE.
@@ -1068,7 +1077,7 @@ void ClientThread(void *dummy)
   if (uil_filelist_f) /* HAVE FILELIST */
   {
       D_PRINTF( "Have filelist\n" );
-      /* if (testtime != 0) /* RUNNING IN TIMED MODE */
+      /* if (testtime != 0) RUNNING IN TIMED MODE */
             if (1)
       {
     D_PRINTF( "Running in timed mode\n" );
@@ -1087,7 +1096,7 @@ void ClientThread(void *dummy)
     page_index = -1;
     while (ran_number >= 0)
       {
-        page_index++;
+        ++page_index;
         D_PRINTF( "Current page index %d: %ld - %d\n",
           page_index, ran_number,
           load_file_list[page_index].load_num
@@ -1106,11 +1115,10 @@ void ClientThread(void *dummy)
       {
     for (page_number = 0;
          page_number < number_of_pages;
-         page_number++)
+         ++page_number)
     {
         filecnt = makeload(load_file_list[page_number].num_of_files,
       page_number, timerarray, &timestat, mastersock, page_stats);
-
     } /* END for page_number */
       } /* END if/else TIMED MODE */
   }
@@ -1127,8 +1135,9 @@ void ClientThread(void *dummy)
   } /* END if HAVE FILELIST */
 
   if (filecnt > 0)
+    {
       file_count += filecnt;
-
+    }
     } /* END while loopcnt */
 
     GETTIMEOFDAY(&(timestat.endtime), &(timestat.endtimezone));
@@ -1151,7 +1160,7 @@ void ClientThread(void *dummy)
   /*
    * DUMP THE LOG FILE INFORMATION.
    */
-  for (loop=0; loop < (loopcnt * file_count); loop++)
+  for (loop=0; loop < (loopcnt * file_count); ++loop)
   {
       fprintf(logfile, " entertime \t%d.%d\n"
            " beforeconnect \t%d.%d\n"
@@ -1214,7 +1223,7 @@ void ClientThread(void *dummy)
     /* write pagestats */
     {
       char *page_stats_as_text;
-      for (i = 0; i < number_of_pages; i++)
+      for (i = 0; i < number_of_pages; ++i)
         {
     D_PRINTF( "On page_stats[%d]\n", i );
     page_stats_as_text = page_stats_to_text(&page_stats[i]);
@@ -1237,7 +1246,9 @@ void ClientThread(void *dummy)
 
   D_PRINTF( "About to close socket\n" );
         if (NETCLOSE(mastersock))
-      D_PRINTF( "Close socket error: %s\n", neterrstr() );
+          {
+            D_PRINTF( "Close socket error: %s\n", neterrstr() );
+          }
     }
     else /* NOT A CLIENT TO A WEBMASTER */
     {
@@ -1259,13 +1270,15 @@ void ClientThread(void *dummy)
   rqstat_print(&(timestat.rs));
 
   if (timestat.rs.totalconnects == 0)
+    {
       goto end;
+    }
   printf("Thruput = %5.2lf Kbytes/sec\n",
          thruputpersec(timestat.rs.totalbytes, &runningtime) / 1000);
 
   if (uil_filelist_f && numloops && verbose)
   {
-      for (loop = 0; loop < number_of_pages; loop++)
+      for (loop = 0; loop < number_of_pages; ++loop)
       {
     if (timestat.page_numbers[loop] != 0)
     {
@@ -1283,7 +1296,9 @@ void ClientThread(void *dummy)
 
 end:
     if(record_all_transactions)
-      fclose(logfile);
+      {
+        fclose(logfile);
+      }
     if(debug)
     {
   D_PRINTF( "Client exiting.\n" );
@@ -1294,5 +1309,4 @@ end:
     /* tell parent we're done */
     InterlockedIncrement(&CounterSemaphore);
 #endif /* WIN32 */
-
 } /* END ClientThread() */

@@ -1,7 +1,5 @@
-/* -*- C++ -*- */
 /**
  *  @file Factory.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -53,13 +51,13 @@ namespace CORBA
 
 template <class PROXY> class TAO_ESF_Proxy_Collection;
 
-typedef TAO_ESF_Proxy_Collection<TAO_Notify_ProxyConsumer> TAO_Notify_ProxyConsumer_Collection;
-typedef TAO_ESF_Proxy_Collection<TAO_Notify_ProxySupplier> TAO_Notify_ProxySupplier_Collection;
+using TAO_Notify_ProxyConsumer_Collection = TAO_ESF_Proxy_Collection<TAO_Notify_ProxyConsumer>;
+using TAO_Notify_ProxySupplier_Collection = TAO_ESF_Proxy_Collection<TAO_Notify_ProxySupplier>;
 
-typedef TAO_ESF_Proxy_Collection<TAO_Notify_EventChannel> TAO_Notify_EventChannel_Collection;
-typedef TAO_ESF_Proxy_Collection<TAO_Notify_ConsumerAdmin> TAO_Notify_ConsumerAdmin_Collection;
-typedef TAO_ESF_Proxy_Collection<TAO_Notify_SupplierAdmin> TAO_Notify_SupplierAdmin_Collection;
-typedef TAO_ESF_Proxy_Collection<TAO_Notify_Proxy> TAO_Notify_Proxy_Collection;
+using TAO_Notify_EventChannel_Collection = TAO_ESF_Proxy_Collection<TAO_Notify_EventChannel>;
+using TAO_Notify_ConsumerAdmin_Collection = TAO_ESF_Proxy_Collection<TAO_Notify_ConsumerAdmin>;
+using TAO_Notify_SupplierAdmin_Collection = TAO_ESF_Proxy_Collection<TAO_Notify_SupplierAdmin>;
+using TAO_Notify_Proxy_Collection = TAO_ESF_Proxy_Collection<TAO_Notify_Proxy>;
 
 /**
  * @class TAO_Notify_Factory
@@ -88,12 +86,10 @@ public:
   virtual void create (TAO_Notify_Proxy_Collection*& collection) = 0;
 
   /// Create EventChannelFactory
-  virtual void create (TAO_Notify_EventChannelFactory*& channel_factory,
-                       const char* factory_name) = 0;
+  virtual void create (TAO_Notify_EventChannelFactory*& channel_factory, char const *factory_name) = 0;
 
   /// Create EventChannel
-  virtual void create (TAO_Notify_EventChannel*& channel,
-                       const char* ec_name) = 0;
+  virtual void create (TAO_Notify_EventChannel*& channel, char const *ec_name) = 0;
 
   /// Create SupplierAdmin
   virtual void create (TAO_Notify_SupplierAdmin*& admin) = 0;

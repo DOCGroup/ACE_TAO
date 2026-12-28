@@ -1,7 +1,3 @@
-// -*- C++ -*-
-
-//=============================================================================
-//=============================================================================
 #ifndef TAO249_SERVER_ORBINITIALIZER2_H
 #define TAO249_SERVER_ORBINITIALIZER2_H
 
@@ -25,11 +21,16 @@ class Server_ORBInitializer2 :
   public virtual ::CORBA::LocalObject
 {
 public:
-  Server_ORBInitializer2 ();
+  Server_ORBInitializer2 () = default;
 
-  virtual void pre_init (PortableInterceptor::ORBInitInfo_ptr info);
+  Server_ORBInitializer2 (Server_ORBInitializer2 const &) = delete;
+  Server_ORBInitializer2 (Server_ORBInitializer2 &&) = delete;
+  Server_ORBInitializer2 &operator= (Server_ORBInitializer2 const &) = delete;
+  Server_ORBInitializer2 &operator= (Server_ORBInitializer2 &&) = delete;
 
-  virtual void post_init (PortableInterceptor::ORBInitInfo_ptr info);
+  void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
+
+  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
   void set_server_iogr (CORBA::Object_ptr obj);
 
@@ -38,7 +39,7 @@ private:
   void register_server_request_interceptors (PortableInterceptor::ORBInitInfo_ptr info);
 
   // Private temporary pointer
-  TAO249_ServerRequest_Interceptor2 *sri_;
+  TAO249_ServerRequest_Interceptor2 *sri_ {};
 };
 
 #include /**/ "ace/post.h"

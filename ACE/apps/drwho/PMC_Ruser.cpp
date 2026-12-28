@@ -1,10 +1,12 @@
 #include "global.h"
+#include <cstdlib>
 #include "Options.h"
 #include "HT_Client.h"
 #include "PMC_Ruser.h"
 #include "ace/ACE.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_Memory.h"
@@ -17,8 +19,10 @@ int
 PMC_Ruser::encode (char *packet, int &packet_length)
 {
   if (Options::get_opt (Options::DEBUGGING) != 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "in PMC_Ruser::encode\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "in PMC_Ruser::encode\n"));
+    }
 
   ACE_NEW_RETURN (this->ss,
                   HT_Client,
@@ -41,6 +45,11 @@ PMC_Ruser::encode (char *packet, int &packet_length)
 int
 PMC_Ruser::decode (char *packet, int &packet_length)
 {
+  if (packet == nullptr || packet_length <= 0)
+    {
+      return -1;
+    }
+
   if (Options::get_opt (Options::DEBUGGING) != 0)
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -50,27 +59,36 @@ PMC_Ruser::decode (char *packet, int &packet_length)
       ACE_DEBUG ((LM_DEBUG,
                   "\n"));
     }
-  char *cp = packet;
-  int remote_users = 0;
-
-  sscanf (cp,
-          "Users   %d",
-          &remote_users);
-
+  char const *const end = packet + packet_length;
+  char const *cp = next_field (packet, end);
+  if (cp == nullptr)
+    {
+      return -1;
+    }
+  int remote_users {};
+  if (sscanf (packet, "Users   %d", &remote_users) != 1)
+    {
+      return -1;
+    }
   this->increment_total_users (remote_users);
 
-  for (cp = (char *) ACE::strend (cp);
-       *cp != '\n';
-       cp++)
+  while (cp < end && *cp != '\n')
     {
-      char *host_name = cp;
-
-      for (cp = (char *) ACE::strend (cp);
-           *(cp = this->handle_protocol_entries (cp, host_name)) != '\t'; )
-        continue;
+      char const *const host_name = cp;
+      cp = next_field (cp, end);
+      do
+        {
+          cp = this->handle_protocol_entries (cp, end, host_name);
+          if (cp == nullptr || cp >= end)
+            {
+              return -1;
+            }
+        }
+      while (*cp != '\t');
+      ++cp;
     }
 
-  return 1;
+  return cp < end && *cp == '\n' ? 1 : -1;
 }
 
 Protocol_Record *
@@ -82,52 +100,80 @@ PMC_Ruser::insert_protocol_info (Protocol_Record &protocol_record)
   Drwho_Node *np = this->get_drwho_node (ACE::strnnew (current_node->get_login_name (),
                                                        MAXUSERIDNAMELEN),
                                          prp->drwho_list_);
-  int length = ACE_OS::strlen (prp->get_host ());
+  int const length = std::strlen (prp->get_host ());
 
   np->set_real_name (ACE::strnew (current_node->get_real_name ()));
 
   if (np->get_active_count () < current_node->get_active_count ())
+  {
     np->set_active_count (current_node->get_active_count ());
+  }
   if (np->get_inactive_count () < current_node->get_inactive_count())
+  {
     np->set_inactive_count (current_node->get_inactive_count ());
+  }
 
   if (length > this->max_key_length)
+  {
     this->max_key_length = length;
+  }
 
   return prp;
 }
 
 char *
-PMC_Ruser::handle_protocol_entries (const char *cp,
-                                    const char *host_name,
-                                    const char *)
+PMC_Ruser::handle_protocol_entries (char const *cp,
+                                    char const *end,
+                                    char const *host_name,
+                                    char const *)
 {
+  char const *const real_name = next_field (cp, end);
+  char const *const record_end = next_field (real_name, end);
+  if (record_end == nullptr)
+    {
+      return nullptr;
+    }
+  char const *active = std::strchr (cp, ' ');
+  if (active == nullptr)
+    {
+      return nullptr;
+    }
+  ++active;
+  char const *login_name = std::strchr (active, ' ');
+  if (login_name == nullptr)
+    {
+      return nullptr;
+    }
+  ++login_name;
+
   static Protocol_Record protocol_record (1);
   Drwho_Node *current_node = protocol_record.get_drwho_list ();
-
   protocol_record.set_host (host_name);
-  current_node->set_inactive_count (ACE_OS::atoi (cp));
-  current_node->set_active_count (ACE_OS::atoi (cp = ACE_OS::strchr (cp, ' ') + 1));
-  current_node->set_login_name (cp = ACE_OS::strchr (cp, ' ') + 1);
-  current_node->set_real_name (cp = ACE_OS::strchr (cp, '\0') + 1);
-
+  current_node->set_inactive_count (std::atoi (cp));
+  current_node->set_active_count (std::atoi (active));
+  current_node->set_login_name (login_name);
+  current_node->set_real_name (real_name);
   this->insert_protocol_info (protocol_record);
 
-  return (char *) ACE::strend (cp);
+  return const_cast<char *> (record_end);
 }
 
 void
 PMC_Ruser::process ()
 {
-  const char *(Drwho_Node::*get_name)();
+  char const *(Drwho_Node::*get_name)();
 
   if (Options::get_opt (Options::PRINT_LOGIN_NAME))
-    get_name = &Drwho_Node::get_login_name;
+    {
+      get_name = &Drwho_Node::get_login_name;
+    }
   else
+  {
     get_name = &Drwho_Node::get_real_name;
+  }
 
   for (Protocol_Record *prp;
-       (prp = this->Protocol_Manager::get_each_friend ()) != 0;
+       (prp = this->Protocol_Manager::get_each_friend ()) != nullptr;
        )
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -144,34 +190,42 @@ PMC_Ruser::process ()
           if (np->get_inactive_count () != 0)
             {
               if (np->get_active_count () != 0)
-                ACE_DEBUG ((LM_DEBUG,
-                            "*(%d)",
-                            np->get_active_count ()));
+                {
+                  ACE_DEBUG ((LM_DEBUG,
+                              "*(%d)",
+                              np->get_active_count ()));
+                }
             }
           else if (np->get_active_count () > 1)
-            ACE_DEBUG ((LM_DEBUG,
-                        "*(%d)",
-                        np->get_active_count ()));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "*(%d)",
+                          np->get_active_count ()));
+            }
           else if (np->get_active_count () == 1)
-            ACE_DEBUG ((LM_DEBUG,
-                        "*"));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "*"));
+            }
 
           np = np->next_;
-          if (np == 0)
-            break;
+          if (np == nullptr)
+            {
+              break;
+            }
           else if (Options::get_opt (Options::PRINT_LOGIN_NAME))
-            ACE_DEBUG ((LM_DEBUG,
-                        " "));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          " "));
+            }
           else
-            ACE_DEBUG ((LM_DEBUG,
-                        ", "));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          ", "));
+            }
         }
 
       ACE_DEBUG ((LM_DEBUG,
                   "\n"));
     }
-}
-
-PMC_Ruser::PMC_Ruser ()
-{
 }

@@ -7,19 +7,22 @@
 #include <algorithm>
 #include <functional>
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case '?':
@@ -29,11 +32,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "usage:  %s "
                            "-k <ior> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
-
-  // Successful command line parsing.
   return 0;
 }
 
@@ -100,39 +101,44 @@ dump<Test::RecursiveUnion> (Test::RecursiveUnion * data)
     }
 }
 
-template<typename T>
+template <typename T>
 void
-perform_invocation (Test::Hello_ptr hello,
-                    CORBA::Any const & the_any)
+perform_invocation (Test::Hello_ptr hello, CORBA::Any const& the_any)
 {
   // Execute more than once to help verify that mutable recursive
   // TypeCode state is managed correctly.
-  for (unsigned int n = 0; n < 2; ++n)
+  for (unsigned int n {}; n < 2; ++n)
     {
       CORBA::Any_var my_any =
         hello->get_any (the_any);
 
-      const T * my_foo = 0;
+      T const *my_foo {};
       if (!(my_any.in () >>= my_foo))
+      {
         throw Test::Demarshaling_From_Any_Failed ();
+      }
 
 //       ACE_DEBUG ((LM_DEBUG, "Data dump:\n"));
 //       dump<T> (my_foo);
 
-      CORBA::TypeCode_var the_tc = the_any.type ();
+      CORBA::TypeCode_var const the_tc = the_any.type ();
       CORBA::TypeCode_var my_tc  = my_any->type ();
 
       CORBA::Boolean const equal_tc =
         the_tc->equal (my_tc.in ());
 
       if (!equal_tc)
+      {
         throw Test::Recursive_Type_In_Any_Test_Failed ();
+      }
 
       CORBA::Boolean const equiv_tc =
         the_tc->equivalent (my_tc.in ());
 
       if (!equiv_tc)
+      {
         throw Test::Recursive_Type_In_Any_Test_Failed ();
+      }
     }
 }
 
@@ -143,35 +149,34 @@ recursive_struct_test (CORBA::ORB_ptr /* orb */,
   ACE_DEBUG ((LM_INFO,
               "Executing recursive struct test\n"));
 
-  Test::RecursiveStruct foo;
+  Test::RecursiveStruct foo {};
 
   foo.recursive_structs.length (2);
   foo.recursive_structs[0].i = 37;
   foo.recursive_structs[1].i = 11034;
   foo.i = 12;
 
-  CORBA::Any the_any;
+  CORBA::Any the_any {};
   the_any <<= foo;
 
-  ::perform_invocation<Test::RecursiveStruct> (hello,
-                                               the_any);
+  ::perform_invocation<Test::RecursiveStruct> (hello, the_any);
 }
 
 void
 nested_recursive_struct_test (CORBA::ORB_ptr /* orb */,
-                       Test::Hello_ptr hello)
+                             Test::Hello_ptr hello)
 {
   ACE_DEBUG ((LM_INFO,
               "Executing nested recursive struct test\n"));
 
-  Test::NestedRecursiveStruct foo;
+  Test::NestedRecursiveStruct foo {};
 
   foo.ins.recursive_structs.length (2);
   foo.ins.recursive_structs[0].i = 37;
   foo.ins.recursive_structs[1].i = 11034;
   foo.i = 12;
 
-  CORBA::Any the_any;
+  CORBA::Any the_any {};
   the_any <<= foo;
 
   ::perform_invocation<Test::NestedRecursiveStruct> (hello, the_any);
@@ -235,8 +240,7 @@ recursive_union_test (CORBA::ORB_ptr /* orb */,
 
   the_any <<= foo;
 
-  ::perform_invocation<Test::RecursiveUnion> (hello,
-                                              the_any);
+  ::perform_invocation<Test::RecursiveUnion> (hello, the_any);
 
   // Recursive member case with no default member
   Test::RecursiveUnionSeqNoDefault seqnodefault;
@@ -249,8 +253,7 @@ recursive_union_test (CORBA::ORB_ptr /* orb */,
 
   the_any <<= foonodefault;
 
-  ::perform_invocation<Test::RecursiveUnionNoDefault> (hello,
-                                                       the_any);
+  ::perform_invocation<Test::RecursiveUnionNoDefault> (hello, the_any);
 
   // Recursive member case with enum .
   Test::VSortRecursiveUnionSeq vsortseq;
@@ -263,15 +266,13 @@ recursive_union_test (CORBA::ORB_ptr /* orb */,
 
   the_any <<= vsort_foo;
 
-  ::perform_invocation<Test::VSortRecursiveUnion> (hello,
-                                                   the_any);
+  ::perform_invocation<Test::VSortRecursiveUnion> (hello, the_any);
 
   // Non-recursive member case with enum .
   Test::NonRecursiveUnionWithEnum val;
   the_any <<= val;
 
-  ::perform_invocation<Test::NonRecursiveUnionWithEnum> (hello,
-                                                         the_any);
+  ::perform_invocation<Test::NonRecursiveUnionWithEnum> (hello, the_any);
 
   // Non-recursive member case with recursive struct .
 
@@ -313,22 +314,19 @@ recursive_struct_typecodefactory_test (CORBA::ORB_ptr orb,
   ACE_DEBUG ((LM_INFO,
               "Executing recursive struct via TypeCodeFactory test\n"));
 
-  Test::RecursiveStruct foo;
+  Test::RecursiveStruct foo {};
 
   foo.recursive_structs.length (2);
   foo.recursive_structs[0].i = 37;
   foo.recursive_structs[1].i = 11034;
   foo.i = 12;
 
-  CORBA::Any the_any;
+  CORBA::Any the_any {};
   the_any <<= foo;
 
-  CORBA::TypeCode_var recursive_tc =
-    orb->create_recursive_tc ("IDL:Test/RecursiveStruct:1.0");
+  CORBA::TypeCode_var const recursive_tc = orb->create_recursive_tc ("IDL:Test/RecursiveStruct:1.0");
 
-  CORBA::TypeCode_var seq_tc =
-    orb->create_sequence_tc (0,
-                             recursive_tc.in ());
+  CORBA::TypeCode_var const seq_tc = orb->create_sequence_tc (0, recursive_tc.in ());
 
   CORBA::StructMemberSeq members (3);
   members.length (3);
@@ -339,7 +337,7 @@ recursive_struct_typecodefactory_test (CORBA::ORB_ptr orb,
   members[2].name = "recursive_structs_second";
   members[2].type = seq_tc;
 
-  CORBA::TypeCode_var struct_tc =
+  CORBA::TypeCode_var const struct_tc =
     orb->create_struct_tc ("IDL:Test/RecursiveStruct:1.0",
                            "RecursiveStruct",
                            members);
@@ -401,7 +399,6 @@ directly_recursive_valuetype_typecodefactory_test (CORBA::ORB_ptr /* orb */,
 template <typename T>
 struct Caller : public std::function<void(T)>
 {
-  /// Constructor.
   Caller (CORBA::ORB_ptr o, Test::Hello_ptr h)
     : orb (CORBA::ORB::_duplicate (o))
     , hello (Test::Hello::_duplicate (h))
@@ -431,32 +428,32 @@ struct Caller : public std::function<void(T)>
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
+      {
         return 1;
+      }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+      CORBA::Object_var const tmp = orb->string_to_object(options.ior);
 
-      Test::Hello_var hello =
-        Test::Hello::_narrow(tmp.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Nil Test::Hello reference <%s>\n",
-                             ior),
+                             options.ior),
                             1);
         }
 
-      typedef void (*test_func) (CORBA::ORB_ptr,
-                                 Test::Hello_ptr);
+      using test_func = void (*) (CORBA::ORB_ptr,
+                                  Test::Hello_ptr);
 
       static test_func const tests[] =
         {
@@ -483,13 +480,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                           hello.in ()));
 
       if (!c.success)
+      {
         throw Test::Recursive_Type_In_Any_Test_Failed ();
+      }
 
       hello->shutdown ();
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

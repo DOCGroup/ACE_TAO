@@ -1,4 +1,5 @@
-// -*- C++ -*-
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
@@ -15,7 +16,7 @@ TAO_EC_Object_Deactivator::TAO_EC_Object_Deactivator (
                                         PortableServer::ObjectId const & id)
   : poa_ (PortableServer::POA::_duplicate (poa))
   , id_ (id)
-  , deactivate_ (1)
+  , deactivate_ (true)
 {
 }
 
@@ -29,7 +30,7 @@ TAO_EC_Object_Deactivator::deactivate ()
       this->deactivate_ = 0;
       this->poa_->deactivate_object (id_);
     }
-    catch (const CORBA::Exception&)
+    catch (CORBA::Exception const&)
     {
       // The deactivation can throw...
     }
@@ -72,16 +73,16 @@ TAO_EC_Object_Deactivator::set_values (PortableServer::POA_ptr poa,
 ACE_INLINE void
 TAO_EC_Object_Deactivator::set_values (TAO_EC_Object_Deactivator & deactivator)
 {
-  if (this == &deactivator)
-    return;
+  if (this == std::addressof (deactivator))
+    {
+      return;
+    }
 
   this->poa_ = deactivator.poa_._retn ();
   this->id_ = deactivator.id_;
   this->deactivate_ = deactivator.deactivate_;
   deactivator.deactivate_ = 0;
 }
-
-// ****************************************************************
 
 ACE_INLINE
 TAO_EC_Deactivated_Object::TAO_EC_Deactivated_Object ()
@@ -103,8 +104,6 @@ TAO_EC_Deactivated_Object::set_deactivator (
   this->deactivator_.set_values (deactivator);
 }
 
-// ****************************************************************
-
 ACE_INLINE
 TAO_EC_ORB_Holder::TAO_EC_ORB_Holder ()
   : orb_ ()
@@ -120,7 +119,7 @@ TAO_EC_ORB_Holder::~TAO_EC_ORB_Holder ()
       {
         this->orb_->destroy ();
       }
-    catch (const CORBA::Exception&)
+    catch (CORBA::Exception const&)
       {
         // Ignore.
       }
@@ -132,8 +131,6 @@ TAO_EC_ORB_Holder::init (CORBA::ORB_var orb_var)
 {
   this->orb_ = orb_var;
 }
-
-// ****************************************************************
 
 ACE_INLINE
 TAO_EC_Event_Channel_Holder::TAO_EC_Event_Channel_Holder ()
@@ -150,7 +147,7 @@ TAO_EC_Event_Channel_Holder::~TAO_EC_Event_Channel_Holder ()
       {
         this->ec_->destroy ();
       }
-    catch (const CORBA::Exception&)
+    catch (CORBA::Exception const&)
       {
         // Ignore.
       }

@@ -6,7 +6,7 @@
 
 #include "DllORB.h"
 
-const int max_length = 1000;
+constexpr int max_length = 1000;
 
 #if defined (ACE_USES_WCHAR)
 # define LOAD_ORB_DIRECTIVE "testDllOrb -ORBDebugLevel 0 -ORBId testDllOrb -ORBDottedDecimalAddresses 1 -ORBInitRef NameService=iioploc://%ls:%ls/NameService"
@@ -19,8 +19,7 @@ ACE_TCHAR scpc_loadOrb[max_length] = ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE(
   "bug3646c",
   TAO_VERSION,
   "_make_DllORB",
-  LOAD_ORB_DIRECTIVE
-);
+  LOAD_ORB_DIRECTIVE);
 
 ACE_TCHAR const * const scpc_unloadOrb = ACE_REMOVE_SERVICE_DIRECTIVE("testDllOrb");
 
@@ -41,14 +40,14 @@ ACE_TCHAR scpc_loadNotifyService[max_length] = ACE_DYNAMIC_VERSIONED_SERVICE_DIR
 ACE_TCHAR const * const scpc_unloadNotifyService = ACE_REMOVE_SERVICE_DIRECTIVE("testNotifyService");
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR* argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("h:p:o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("h:p:o:"));
   int c;
 
-  ACE_TCHAR *hostname = 0;
-  ACE_TCHAR *port = 0;
-  ACE_TCHAR *ior_file = 0;
+  ACE_TCHAR *hostname {};
+  ACE_TCHAR *port {};
+  ACE_TCHAR *ior_file {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -74,7 +73,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
            argv [0]),-1);
       }
 // Indicates successful parsing of the command line
-if ( hostname == 0 || port == 0 || ior_file == 0){
+if ( hostname == nullptr || port == nullptr || ior_file == nullptr){
     ACE_ERROR_RETURN ((LM_ERROR,
            "usage:  %s "
            "-h <hostname> "
@@ -98,11 +97,10 @@ return 0;
 
 void loadunloadcycle()
 {
-  ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) loadunloadcycle - loading\n")));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) loadunloadcycle - loading\n")));
 
   int result = ACE_Service_Config::process_directive(scpc_loadOrb);
-  ACE_DEBUG(( LM_DEBUG,
+  ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) loadunloadcycle - loading ORB done. Result: <%d>\n"),
               result));
 
@@ -110,7 +108,7 @@ void loadunloadcycle()
     ACE_Dynamic_Service<DllORB>::instance("testDllOrb");
 
   CORBA::ORB_var v_orb = p_orb->orb();
-  ACE_DEBUG((LM_DEBUG,
+  ACE_DEBUG ((LM_DEBUG,
              ACE_TEXT ("(%P|%t) loadunloadcycle - v_orb OK\n")));
 
   CORBA::Object_var v_poa =
@@ -131,12 +129,11 @@ void loadunloadcycle()
              result));
 
   TAO_Notify_Service_Driver * p_notifyService =
-    ACE_Dynamic_Service<TAO_Notify_Service_Driver>::instance("testNotifyService");
+    ACE_Dynamic_Service<TAO_Notify_Service_Driver>::instance ("testNotifyService");
 
   if (p_notifyService == 0)
     {
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) Could not resolve testNotifyService\n")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Could not resolve testNotifyService\n")));
     }
   else
     {
@@ -149,25 +146,26 @@ void loadunloadcycle()
   ACE_DEBUG((LM_DEBUG,
              ACE_TEXT ("(%P|%t) loadunloadcycle - unloading NotifyService ...\n")));
   result = ACE_Service_Config::process_directive(scpc_unloadNotifyService);
-  ACE_DEBUG((LM_DEBUG,
+  ACE_DEBUG ((LM_DEBUG,
              ACE_TEXT ("(%P|%t) loadunloadcycle - unloading NotifyService done. Result: <%d>\n"),
              result));
 
   ACE_DEBUG((LM_DEBUG,
              ACE_TEXT ("(%P|%t) loadunloadcycle - unloading ORB ...\n")));
   result = ACE_Service_Config::process_directive(scpc_unloadOrb);
-  ACE_DEBUG((LM_DEBUG,
-             ACE_TEXT ("(%P|%t) loadunloadcycle - unloading ORB done. Result: <%d>\n"),
-             result));
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%P|%t) loadunloadcycle - unloading ORB done. Result: <%d>\n"),
+              result));
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
-  ACE_DEBUG((LM_DEBUG,
-             ACE_TEXT ("(%P|%t) main - entered\n")));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) main - entered\n")));
 
   if (parse_args (argc, argv) != 0)
+  {
     return 1;
+  }
 
   for (int cnt = 0, max = 2; cnt < max; ++cnt)
     {
@@ -181,8 +179,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   cnt));
     }
 
-  ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) main - leaving\n")));
-
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) main - leaving\n")));
   return 0;
 }

@@ -1,4 +1,5 @@
 #include "ace/Log_Msg.h"
+#include <memory>
 #include "server_i.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/SString.h"
@@ -10,8 +11,8 @@ const ACE_TCHAR *cert_file = ACE_TEXT("cacert.pem");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -19,7 +20,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'o':
         ior_output_file = get_opts.opt_arg ();
         break;
-
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -34,7 +34,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -49,7 +49,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       //
       // Get the Root POA.
@@ -81,13 +83,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Write the IOR to a file.
       //
       // Output the IOR to the <ior_output_file>
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR\n"),
-                            -1);
-      ACE_OS::fprintf (output_file, "%s", server_IORString.in ());
-      ACE_OS::fclose (output_file);
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        if (!output_file)
+          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR\n"), -1);
+        ACE_OS::fprintf (output_file.get (), "%s", server_IORString.in ());
+      }
 
       //
       // Activate the POA manager.
@@ -102,13 +104,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       orb->run ();
 
       poa->destroy (true, true);
-
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Caught exception\n"));
-
       return -1;
     }
 

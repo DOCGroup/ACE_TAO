@@ -1,5 +1,6 @@
-// -*- C++ -*-
 #include "tao/DynamicAny/DynValue_i.h"
+#include <cstring>
+#include <memory>
 #include "tao/DynamicAny/DynAnyFactory.h"
 #include "tao/DynamicAny/DynAnyUtils_T.h"
 
@@ -22,7 +23,7 @@ TAO_DynValue_i::TAO_DynValue_i (CORBA::Boolean allow_truncation)
 }
 
 void
-TAO_DynValue_i::init (const CORBA::Any & any)
+TAO_DynValue_i::init (CORBA::Any const& any)
 {
   this->init_helper (any._tao_get_typecode ());
   this->from_any_helper (any);
@@ -55,7 +56,7 @@ TAO_DynValue_i::init (CORBA::TypeCode_ptr tc)
   // Each member is now (recursively) set-up
   // with its own correct typecode.
 
-  for (CORBA::ULong i = 0u;
+  for (CORBA::ULong i {};
        i < this->component_count_;
        ++i)
     {
@@ -92,7 +93,7 @@ TAO_DynValue_i::init_helper (CORBA::TypeCode_ptr tc)
   get_base_types (
     tc,
     this->da_base_types_,
-    &this->component_count_);
+    std::addressof (this->component_count_));
   this->da_members_.size (this->component_count_);
 
   // And initialize all of the DynCommon mix-in
@@ -141,7 +142,7 @@ TAO_DynValue_i::get_base_types (
 
 CORBA::TypeCode_ptr
 TAO_DynValue_i::get_correct_base_type (
-  const BaseTypesList_t &base_types,
+  BaseTypesList_t const& base_types,
   CORBA::ULong &index)
 {
   // We work backwards through the list of derived types,
@@ -161,7 +162,7 @@ TAO_DynValue_i::get_correct_base_type (
             ACE_TEXT ("TAO (%P|%t) - %N:%l TAO_DynValue_i::get_correct_base_type () ")
             ACE_TEXT ("BaseTypesList_t is not initialised\n")));
         }
-      return 0;
+      return nullptr;
     }
 
   while (base_types[--currentBase]->member_count () <= index)
@@ -175,7 +176,7 @@ TAO_DynValue_i::get_correct_base_type (
                 ACE_TEXT ("TAO (%P|%t) - %N:%l TAO_DynValue_i::get_correct_base_type () ")
                 ACE_TEXT ("BaseTypesList_t is not large enough\n")));
             }
-          return 0;
+          return nullptr;
         }
     }
 
@@ -186,16 +187,16 @@ TAO_DynValue_i::get_correct_base_type (
 
 CORBA::TypeCode_ptr
 TAO_DynValue_i::get_member_type (
-  const BaseTypesList_t &base_types,
+  BaseTypesList_t const& base_types,
   CORBA::ULong index)
 {
   CORBA::TypeCode_ptr const base = get_correct_base_type (base_types, index);
   return base->member_type (index);
 }
 
-const char *
+char const*
 TAO_DynValue_i::get_member_name (
-  const BaseTypesList_t &base_types,
+  BaseTypesList_t const& base_types,
   CORBA::ULong index)
 {
   CORBA::TypeCode_ptr const base = get_correct_base_type (base_types, index);
@@ -261,10 +262,7 @@ TAO_DynValue_i::current_member_kind ()
       throw DynamicAny::DynAny::InvalidValue ();
     }
 
-  CORBA::TypeCode_var tc (
-    get_member_type (
-      this->da_base_types_,
-      this->current_position_));
+  CORBA::TypeCode_var const tc (get_member_type (this->da_base_types_, this->current_position_));
   return TAO_DynAnyFactory::unalias (tc.in ());
 }
 
@@ -277,7 +275,7 @@ TAO_DynValue_i::get_members ()
     }
 
   // Create the return NameValuePairSeq
-  DynamicAny::NameValuePairSeq *members = 0;
+  DynamicAny::NameValuePairSeq *members {};
   ACE_NEW_THROW_EX (
     members,
     DynamicAny::NameValuePairSeq (this->component_count_),
@@ -287,14 +285,14 @@ TAO_DynValue_i::get_members ()
     safe_retval (members);
 
   // Assign member name and value to each slot.
-  for (CORBA::ULong i = 0u;
+  for (CORBA::ULong i {};
        i < this->component_count_;
        ++i)
     {
       safe_retval[i].id = CORBA::string_dup (
         this->get_member_name (this->da_base_types_, i));
       CORBA::Any_var
-        temp (this->da_members_[i]->to_any ());
+        const temp (this->da_members_[i]->to_any ());
       safe_retval[i].value = temp.in ();
     }
 
@@ -303,7 +301,7 @@ TAO_DynValue_i::get_members ()
 
 void
 TAO_DynValue_i::set_members (
-  const DynamicAny::NameValuePairSeq &values)
+  DynamicAny::NameValuePairSeq const& values)
 {
   if (this->destroyed_)
     {
@@ -311,7 +309,7 @@ TAO_DynValue_i::set_members (
     }
 
   // Check lengths match.
-  const CORBA::ULong length = values.length ();
+  CORBA::ULong const length = values.length ();
   if (length !=
       static_cast <CORBA::ULong>
         (this->da_members_.size ()))
@@ -323,10 +321,8 @@ TAO_DynValue_i::set_members (
   CORBA::ULong i;
   for (i = 0u; i < length; ++i)
     {
-      CORBA::TypeCode_var my_member (
-        get_member_type (this->da_base_types_, i));
-      CORBA::TypeCode_var value_member (
-        values[i].value.type ());
+      CORBA::TypeCode_var const my_member (get_member_type (this->da_base_types_, i));
+      CORBA::TypeCode_var const value_member (values[i].value.type ());
       if (!my_member->equivalent (value_member.in ()))
         {
           throw DynamicAny::DynAny::TypeMismatch ();
@@ -337,7 +333,7 @@ TAO_DynValue_i::set_members (
   for (i = 0u; i < length; ++i)
     {
       this->da_members_[i] = TAO::MakeDynAnyUtils::
-        make_dyn_any_t<const CORBA::Any&> (
+        make_dyn_any_t<CORBA::Any const&> (
           values[i].value._tao_get_typecode (),
           values[i].value,
           this->allow_truncation_);
@@ -355,7 +351,7 @@ TAO_DynValue_i::get_members_as_dyn_any ()
     }
 
   // Create the return NameDynAnyPairSeq
-  DynamicAny::NameDynAnyPairSeq *members = 0;
+  DynamicAny::NameDynAnyPairSeq *members {};
   ACE_NEW_THROW_EX (
     members,
     DynamicAny::NameDynAnyPairSeq (this->component_count_),
@@ -365,7 +361,7 @@ TAO_DynValue_i::get_members_as_dyn_any ()
     safe_retval (members);
 
   // Assign name and value to each pearl on the string.
-  for (CORBA::ULong i = 0u;
+  for (CORBA::ULong i {};
        i < this->component_count_;
        ++i)
     {
@@ -375,7 +371,7 @@ TAO_DynValue_i::get_members_as_dyn_any ()
       // A deep copy is made only by copy()
       // (CORBA 2.4.2 section 9.2.3.6).
       // Set the flag so the caller can't destroy.
-      this->set_flag (this->da_members_[i].in (), 0);
+      this->set_flag (this->da_members_[i].in (), false);
 
       safe_retval[i].value =
         DynamicAny::DynAny::_duplicate (
@@ -387,7 +383,7 @@ TAO_DynValue_i::get_members_as_dyn_any ()
 
 void
 TAO_DynValue_i::set_members_as_dyn_any (
-  const DynamicAny::NameDynAnyPairSeq & values)
+  DynamicAny::NameDynAnyPairSeq const& values)
 {
   if (this->destroyed_)
     {
@@ -402,7 +398,7 @@ TAO_DynValue_i::set_members_as_dyn_any (
     }
 
   // Check each member typecodes match.
-  CORBA::ULong i = 0u;
+  CORBA::ULong i {};
   for (; i < length; ++i)
     {
       CORBA::TypeCode_var
@@ -426,14 +422,14 @@ TAO_DynValue_i::set_members_as_dyn_any (
 }
 
 void
-TAO_DynValue_i::from_any (const CORBA::Any &any)
+TAO_DynValue_i::from_any (CORBA::Any const& any)
 {
   if (this->destroyed_)
     {
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::TypeCode_var tc (any.type ());
+  CORBA::TypeCode_var const tc (any.type ());
   if (!this->type_->equivalent (tc.in ()))
     {
       throw DynamicAny::DynAny::TypeMismatch ();
@@ -450,7 +446,7 @@ TAO_DynValue_i::equal (DynamicAny::DynAny_ptr rhs)
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::TypeCode_var tc (rhs->type ());
+  CORBA::TypeCode_var const tc (rhs->type ());
   if (!tc->equivalent (this->type_.in ()) ||
       this->component_count_ !=
         rhs->component_count ()  )
@@ -461,14 +457,14 @@ TAO_DynValue_i::equal (DynamicAny::DynAny_ptr rhs)
   TAO_DynValue_i *rhs_v=
     dynamic_cast<TAO_DynValue_i *> (rhs);
 
-  if (!rhs_v || this->is_null () != rhs_v->is_null ())
+  if (rhs_v == nullptr || this->is_null () != rhs_v->is_null ())
     {
       return false;
     }
 
   if (!this->is_null ())
     {
-      for (CORBA::ULong i = 0u;
+      for (CORBA::ULong i {};
            i < this->component_count_;
            ++i)
         {
@@ -499,15 +495,15 @@ TAO_DynValue_i::destroy ()
         static_cast <CORBA::ULong> (
           this->da_members_.size () );
 
-      for (CORBA::ULong i = 0u;
+      for (CORBA::ULong i {};
            i < this->component_count_;
            ++i)
         {
-          this->set_flag (da_members_[i].in (), 1);
+          this->set_flag (da_members_[i].in (), true);
           this->da_members_[i]->destroy ();
         }
 
-      this->destroyed_ = 1;
+      this->destroyed_ = true;
     }
 }
 
@@ -525,7 +521,7 @@ TAO_DynValue_i::current_component ()
     }
 
   CORBA::ULong const index = static_cast <CORBA::ULong> (this->current_position_);
-  this->set_flag (this->da_members_[index].in (), 0);
+  this->set_flag (this->da_members_[index].in (), false);
 
   return DynamicAny::DynAny::_duplicate (
     this->da_members_[index].in () );
@@ -551,9 +547,9 @@ TAO_DynValue_i::insert_val (CORBA::ValueBase *value)
   // If the arg is 0 we can't do this kind of type
   // checking, and the call to _tao_marshal() below
   // will handle the null value correctly in any case.
-  if (value)
+  if (value != nullptr)
     {
-      const char
+      char const
         *value_id = value->_tao_obv_repository_id (),
         *my_id    = this->type_->id ();
 
@@ -563,7 +559,7 @@ TAO_DynValue_i::insert_val (CORBA::ValueBase *value)
       // have only a static _downcast() method, which
       // can't be used here, so if the repo ids don't
       // match, we're hosed.
-      if (ACE_OS::strcmp (value_id, my_id))
+      if (std::strcmp (value_id, my_id))
         {
           throw DynamicAny::DynAny::TypeMismatch ();
         }
@@ -610,7 +606,7 @@ TAO_DynValue_i::get_val ()
 
   // Now read in this stream to create the actual value.
   TAO_InputCDR for_reading (out_cdr);
-  CORBA::ValueBase *retval = nullptr;
+  CORBA::ValueBase *retval {};
   if (!CORBA::ValueBase::_tao_unmarshal (for_reading, retval ))
     {
       throw DynamicAny::DynAny::InvalidValue ();
@@ -633,12 +629,12 @@ TAO_DynValue_i::to_any ()
 
   // Convert the out_cdr into a new any.
   TAO_InputCDR in_cdr (out_cdr);
-  TAO::Unknown_IDL_Type *unk = nullptr;
+  TAO::Unknown_IDL_Type *unk {};
   ACE_NEW_THROW_EX (
     unk,
     TAO::Unknown_IDL_Type (this->type_.in (), in_cdr),
     CORBA::NO_MEMORY () );
-  CORBA::Any_ptr retval = 0;
+  CORBA::Any_ptr retval {};
   ACE_NEW_THROW_EX (
     retval,
     CORBA::Any,
@@ -652,19 +648,19 @@ TAO_DynValue_i::to_any ()
 // already been set-up, we are now just copying the any
 // value into our type.
 void
-TAO_DynValue_i::from_any_helper (const CORBA::Any & any)
+TAO_DynValue_i::from_any_helper (CORBA::Any const& any)
 {
   // Get the CDR stream of the Any, if there isn't one,
   // make one by marshalling the value into a new stream.
 
   TAO_OutputCDR out;
-  TAO_InputCDR in (static_cast<ACE_Message_Block *> (0));
+  TAO_InputCDR in (static_cast<ACE_Message_Block *> (nullptr));
   TAO::Any_Impl *impl = any.impl ();
   if (impl->encoded ())
     {
       TAO::Unknown_IDL_Type *unk =
         dynamic_cast<TAO::Unknown_IDL_Type *> (impl);
-      if (!unk)
+      if (unk == nullptr)
         {
           throw CORBA::INTERNAL ();
         }
@@ -674,7 +670,7 @@ TAO_DynValue_i::from_any_helper (const CORBA::Any & any)
   else
     {
       impl->marshal_value (out);
-      TAO_InputCDR tmp_in (out);
+      TAO_InputCDR const tmp_in (out);
       in = tmp_in;
     }
 
@@ -698,7 +694,7 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
   if (!CORBA::ValueBase::_tao_write_special_value (
         out_cdr,
         reinterpret_cast <CORBA::ValueBase *>
-          (this->is_null_ ? 0 : this)))
+          (this->is_null_ ? nullptr : this)))
     {
       // OK since a special_value hasn't been written we are
       // NOT a NULL or indirect ValueType. We need to create
@@ -713,9 +709,9 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
         TAO_OBV_GIOP_Flags::Value_tag_base |
         TAO_OBV_GIOP_Flags::Type_info_single;
 
-      const CORBA::ULong num_ids =
+      CORBA::ULong const num_ids =
           ACE_Utils::truncate_cast<CORBA::ULong> (this->da_base_types_.size ());
-      CORBA::ULong trunc_ids;
+      CORBA::ULong trunc_ids {};
       for (trunc_ids= 0u; trunc_ids < num_ids - 1u; ++trunc_ids)
         {
           if (CORBA::VM_TRUNCATABLE !=
@@ -815,7 +811,7 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
       CORBA::ULong
         currentBase= num_ids,  // Note NOT just the trunc_ids
         currentBaseMember = 0u;
-      for (CORBA::ULong currentMember= 0u;
+      for (CORBA::ULong currentMember {};
            currentMember < this->component_count_;
            ++currentMember)
         {
@@ -867,7 +863,7 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
                   // into an unknown and copy the stream over.
                   TAO::Unknown_IDL_Type
                     *unk= dynamic_cast<TAO::Unknown_IDL_Type *> (impl);
-                  if (!unk)
+                  if (unk == nullptr)
                     {
                       if (TAO_debug_level)
                         {
@@ -885,7 +881,7 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
 
                   // Ok append this member's value to the output stream.
                   CORBA::TypeCode_var
-                    tc (this->da_members_[currentMember]->type ());
+                    const tc (this->da_members_[currentMember]->type ());
 
                   (void) TAO_Marshal_Object::perform_append (
                     tc.in (),
@@ -1007,7 +1003,7 @@ TAO_DynValue_i::from_inputCDR (TAO_InputCDR &strm)
 
       // Read the offset from the stream (should be negative to point
       // back to original)
-      CORBA::Long offset = 0;
+      CORBA::Long offset {};
       if (!strm.read_long (offset) ||  0 <= offset)
         {
           if (TAO_debug_level)
@@ -1024,7 +1020,7 @@ TAO_DynValue_i::from_inputCDR (TAO_InputCDR &strm)
       // and find the address of the original TAO_DynValue_i that we
       // created last time and stored in the map.
       char *pos = strm.rd_ptr () + offset - sizeof (CORBA::Long);
-      void* original = nullptr;
+      void* original {};
       if (strm.get_value_map()->get()->find (pos, original))
         {
           if (TAO_debug_level)
@@ -1074,13 +1070,13 @@ TAO_DynValue_i::from_inputCDR (TAO_InputCDR &strm)
 
   // Work out if the encoded valuetype inside the any is
   // required to be truncated into our DynValue.
-  CORBA::Boolean requires_truncation = false;
-  const char *const our_id = this->da_base_types_[0]->id ();
-  CORBA::ULong i;
+  CORBA::Boolean requires_truncation {};
+  char const* const our_id = this->da_base_types_[0]->id ();
+  CORBA::ULong i {};
   for (i= 0u; i < num_ids; ++i)
     {
       // Does the current id match our DynValue id?
-      if (!strcmp (our_id, ids[i].c_str ()))
+      if (!std::strcmp (our_id, ids[i].c_str ()))
         {
           break; // Found a match, we have our answer
         }
@@ -1144,11 +1140,11 @@ TAO_DynValue_i::from_inputCDR (TAO_InputCDR &strm)
 
   // Now read in every member's value (reading further chunking
   // marks for each separate base-type's state we pass).
-  CORBA::Boolean need_first = true;
+  CORBA::Boolean const need_first = true;
   CORBA::ULong
     currentBase = ACE_Utils::truncate_cast<CORBA::ULong> (this->da_base_types_.size ()),
     currentBaseMember = 0u;
-  for (CORBA::ULong currentMember= 0u;
+  for (CORBA::ULong currentMember {};
        currentMember < num_fields;
        ++currentMember)
     {
@@ -1202,7 +1198,7 @@ TAO_DynValue_i::from_inputCDR (TAO_InputCDR &strm)
         {
           // Need to create an any for this field.
           TAO_InputCDR unk_in (strm);
-          TAO::Unknown_IDL_Type *unk= 0;
+          TAO::Unknown_IDL_Type *unk {};
           ACE_NEW_THROW_EX (
             unk,
             TAO::Unknown_IDL_Type (field_tc.in (), unk_in),
@@ -1214,7 +1210,7 @@ TAO_DynValue_i::from_inputCDR (TAO_InputCDR &strm)
           // This recursive step will call the correct
           // constructor based on the type of field_any.
           this->da_members_[currentMember] = TAO::MakeDynAnyUtils::
-            make_dyn_any_t<const CORBA::Any&> (
+            make_dyn_any_t<CORBA::Any const&> (
               field_any._tao_get_typecode (),
               field_any,
               this->allow_truncation_);

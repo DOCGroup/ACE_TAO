@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   EC_Reactive_Timeout_Generator.h
- *
+ *  @file EC_Reactive_Timeout_Generator.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -37,21 +34,17 @@ class TAO_RTEvent_Serv_Export TAO_EC_Reactive_Timeout_Generator
   : public TAO_EC_Timeout_Generator
 {
 public:
-  /// Constructor.
-  /// If <reactor> is 0 then we use the reactor in the ORB singleton.
-  TAO_EC_Reactive_Timeout_Generator (ACE_Reactor *reactor = 0);
-
-  /// destructor
-  virtual ~TAO_EC_Reactive_Timeout_Generator ();
+  /// If @a reactor is 0 then we use the reactor in the ORB singleton.
+  TAO_EC_Reactive_Timeout_Generator (ACE_Reactor *reactor = nullptr);
+  virtual ~TAO_EC_Reactive_Timeout_Generator () override;
 
   // = The TAO_EC_Timeout_Generator methods.
-  virtual void activate ();
-  virtual void shutdown ();
-  virtual int schedule_timer (TAO_EC_Timeout_Filter* filter,
-                              const ACE_Time_Value& delta,
-                              const ACE_Time_Value& interval);
-  virtual int cancel_timer (const TAO_EC_QOS_Info& info,
-                            int id);
+  virtual void activate () override;
+  virtual void shutdown () override;
+  int schedule_timer (TAO_EC_Timeout_Filter* filter,
+                      ACE_Time_Value const & delta,
+                      ACE_Time_Value const & interval) override;
+  int cancel_timer (TAO_EC_QOS_Info const & info, int id) override;
 
 private:
   /// The reactor

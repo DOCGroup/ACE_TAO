@@ -18,35 +18,19 @@ namespace TAO
 {
   namespace Portable_Server
   {
-    Cached_Policies::Cached_Policies () :
-        thread_ (::PortableServer::ORB_CTRL_MODEL),
-        lifespan_ (::PortableServer::TRANSIENT),
-        id_uniqueness_ (::PortableServer::UNIQUE_ID),
-        id_assignment_ (::PortableServer::SYSTEM_ID),
-        implicit_activation_ (::PortableServer::NO_IMPLICIT_ACTIVATION),
-        servant_retention_ (::PortableServer::RETAIN),
-        request_processing_ (::PortableServer::USE_ACTIVE_OBJECT_MAP_ONLY),
-        priority_model_ (Cached_Policies::NOT_SPECIFIED),
-        server_priority_ (TAO_INVALID_PRIORITY),
-        network_priority_model_ (Cached_Policies::NO_NETWORK_PRIORITY),
-        request_diffserv_codepoint_ (0),
-        reply_diffserv_codepoint_ (0)
-    {
-    }
-
     void
     Cached_Policies::update (TAO_POA_Policy_Set &policy_set)
     {
-      for (CORBA::ULong i = 0; i < policy_set.num_policies (); i++)
+      for (CORBA::ULong i {}; i < policy_set.num_policies (); i++)
         {
-          CORBA::Policy_var policy = policy_set.get_policy_by_index (i);
+          CORBA::Policy_var const policy = policy_set.get_policy_by_index (i);
 
           this->update_policy (policy.in ());
         }
     }
 
     void
-    Cached_Policies::update_policy (const CORBA::Policy_ptr policy)
+    Cached_Policies::update_policy (CORBA::Policy_ptr const policy)
     {
     #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
       ::PortableServer::ThreadPolicy_var thread

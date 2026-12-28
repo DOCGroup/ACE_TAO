@@ -15,19 +15,17 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Rtec_LogConsumer::TAO_Rtec_LogConsumer (TAO_RTEventLog_i *log)
+TAO_Rtec_LogConsumer::TAO_Rtec_LogConsumer (TAO_RTEventLog_i * log)
   : log_ (log)
 {
 }
 
-TAO_Rtec_LogConsumer::~TAO_Rtec_LogConsumer ()
-{
-}
+TAO_Rtec_LogConsumer::~TAO_Rtec_LogConsumer () = default;
 
 void
 TAO_Rtec_LogConsumer::connect (RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin)
 {
-  RtecEventComm::PushConsumer_var myself = this->_this ();
+  RtecEventComm::PushConsumer_var const myself = this->_this ();
   this->supplier_proxy_ = consumer_admin->obtain_push_supplier ();
 
   ACE_ConsumerQOS_Factory qos;
@@ -38,7 +36,7 @@ TAO_Rtec_LogConsumer::connect (RtecEventChannelAdmin::ConsumerAdmin_ptr consumer
 }
 
 void
-TAO_Rtec_LogConsumer::push (const RtecEventComm::EventSet& events)
+TAO_Rtec_LogConsumer::push (RtecEventComm::EventSet const & events)
 {
   // create a record list...
   DsLogAdmin::RecordList recList (1);
@@ -47,7 +45,6 @@ TAO_Rtec_LogConsumer::push (const RtecEventComm::EventSet& events)
   recList [0].info <<= events;
 
   this->log_->write_recordlist (recList);
-
 }
 
 void

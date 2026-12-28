@@ -8,28 +8,26 @@
 #include "bug2936_export.h"
 
 
-class bug2936_Export PersistentPoa
-:
-  public ACE_Service_Object
+class bug2936_Export PersistentPoa : public ACE_Service_Object
 {
-  // public types and methods
-  public:
-    /// Default constructor.
-    PersistentPoa ();
+public:
+  PersistentPoa () = default;
+  ~PersistentPoa () noexcept override;
+  PersistentPoa (PersistentPoa const &) = delete;
+  PersistentPoa &operator= (PersistentPoa const &) = delete;
+  PersistentPoa (PersistentPoa &&) = delete;
+  PersistentPoa &operator= (PersistentPoa &&) = delete;
 
-    /// Destructor.
-    ~PersistentPoa () noexcept;
+protected:
+  int init (int argc, ACE_TCHAR *argv[]) override;
 
-  protected:
-    virtual int init (int argc, ACE_TCHAR *argv[]);
+  int fini () override;
 
-    virtual int fini ();
-
-  private:
-    CORBA::ORB_var                 mv_orb;
-    PortableServer::POA_var        mv_rootPOA;
-    PortableServer::POA_var        mv_thisPOA;
-    PortableServer::POAManager_var mv_poaManager;
+private:
+  CORBA::ORB_var                 mv_orb;
+  PortableServer::POA_var        mv_rootPOA;
+  PortableServer::POA_var        mv_thisPOA;
+  PortableServer::POAManager_var mv_poaManager;
 }; /* end of class PersistentPoa */
 
 

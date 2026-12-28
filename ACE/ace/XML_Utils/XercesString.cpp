@@ -1,166 +1,187 @@
+#include <memory>
 #include <ostream>
-#include <algorithm>
+#include <utility>
 
 #include "XercesString.h"
 #include "xercesc/util/PlatformUtils.hpp"
 
-#include "ace/Truncate.h"
-
-using xercesc::XMLString;
-using xercesc::XMLPlatformUtils;
-
 namespace XML
 {
 // On unicode windows, ACE_TCHAR == XMLCh
-#if !defined (_MSC_VER) || !defined (ACE_USES_WCHAR)
-  XStr::XStr (const ACE_TCHAR* str)
-    : _wstr(0)
+#if !defined(_MSC_VER) || !defined(ACE_USES_WCHAR)
+  XStr::XStr (ACE_TCHAR const *str)
+    : _wstr (xercesc::XMLString::transcode (ACE_TEXT_ALWAYS_CHAR (str)))
   {
-    _wstr = XMLString::transcode(ACE_TEXT_ALWAYS_CHAR (str));
   }
 #endif
 
   XStr::XStr (XMLCh *wstr)
-    : _wstr(wstr)
+    : _wstr (wstr)
   {
   }
 
-  XStr::XStr (const XMLCh* wstr)
-    : _wstr(0)
+  XStr::XStr (XMLCh const *wstr)
+    : _wstr (xercesc::XMLString::replicate (wstr))
   {
-    _wstr = XMLString::replicate(wstr);
   }
 
-  XStr::XStr (const XStr &right)
-    : _wstr(0)
+  XStr::XStr (XStr const &right)
+    : _wstr (xercesc::XMLString::replicate (right._wstr.get ()))
   {
-    _wstr = XMLString::replicate(right._wstr);
   }
 
-  XStr& XStr::operator= (const XStr& rhs)
+  XStr::XStr (XStr &&other) noexcept
+    : _wstr (std::move (other._wstr))
   {
-    if (&rhs == this)
-      return *this;
-    XStr temp (rhs);
-    std::swap (this->_wstr, temp._wstr);
+  }
+
+  XStr &XStr::operator= (XStr const &rhs)
+  {
+    if (std::addressof (rhs) != this)
+      {
+        XStr temp (rhs);
+        std::swap (this->_wstr, temp._wstr);
+      }
+
     return *this;
   }
 
-  XStr::~XStr ()
+  XStr &XStr::operator= (XStr &&rhs) noexcept
   {
-    this->reset ();
-  }
-
-  const XMLCh* XStr::begin () const
-  {
-    return _wstr;
-  }
-
-  const XMLCh* XStr::end () const
-  {
-    return _wstr + size();
-  }
-
-  bool XStr::append(const XMLCh *tail)
-  {
-    XMLSize_t iTailLen = XMLString::stringLen(tail);
-    XMLSize_t iWorkLen = XMLString::stringLen(_wstr);
-
-    XMLSize_t bytes = (iWorkLen + iTailLen + 1) * sizeof (XMLCh);
-    void *tmp = XMLPlatformUtils::fgMemoryManager->allocate (bytes);
-    XMLCh *result = reinterpret_cast<XMLCh *> (tmp);
-
-    bool bOK = result != 0;
-    if (bOK)
+    if (this != std::addressof (rhs))
       {
-        XMLCh *target = result;
-        XMLString::moveChars(target, _wstr, iWorkLen);
-        target += iWorkLen;
-        XMLString::moveChars(target, tail, iTailLen);
-        target += iTailLen;
-        *target++ = 0;
-        XMLString::release(&_wstr);
-        _wstr = result;
+        _wstr = std::move (rhs._wstr);
       }
-    return bOK;
+
+    return *this;
   }
 
-  bool XStr::erase(const XMLCh *head, const XMLCh *tail)
+  XStr::~XStr () = default;
+
+  XMLCh const *XStr::begin () const
   {
-    bool bOK = head <= tail && head >= begin() && tail <= end();
-    if (bOK)
+    return _wstr.get ();
+  }
+
+  XMLCh const *XStr::end () const
+  {
+    XMLCh const *const wstr = _wstr.get ();
+    return wstr == nullptr ? nullptr : wstr + size ();
+  }
+
+  bool XStr::append (XMLCh const *tail)
+  {
+    if (tail == nullptr)
       {
-        XMLSize_t bytes = (size() - (tail - head) + 1 ) * sizeof (XMLCh);
-        void *tmp = XMLPlatformUtils::fgMemoryManager->allocate (bytes);
-        XMLCh *result = reinterpret_cast<XMLCh *> (tmp);
-
-        XMLCh *target = result;
-        bOK = target != 0;
-        if (bOK)
-          {
-            const XMLCh *cursor = begin();
-
-            while (cursor != head) *target++ = *cursor++;
-            cursor = tail;
-            while ( cursor != end() ) *target++ = *cursor++;
-            *target ++ = 0;
-            XMLString::release(&_wstr);
-            _wstr = result;
-          }
+        return false;
       }
-    return bOK;
+
+    XMLSize_t const iTailLen (xercesc::XMLString::stringLen (tail));
+    XMLSize_t const iWorkLen (
+      _wstr == nullptr ? 0 : xercesc::XMLString::stringLen (_wstr.get ()));
+
+    XMLSize_t const bytes ((iWorkLen + iTailLen + 1) * sizeof (XMLCh));
+    detail::Xerces_String result {
+      static_cast<XMLCh *> (xercesc::XMLPlatformUtils::fgMemoryManager->allocate (bytes))
+    };
+
+    if (!result)
+      {
+        return false;
+      }
+
+    XMLCh *target = result.get ();
+    if (iWorkLen != 0)
+      {
+        xercesc::XMLString::moveChars (target, _wstr.get (), iWorkLen);
+      }
+    target += iWorkLen;
+    xercesc::XMLString::moveChars (target, tail, iTailLen);
+    target += iTailLen;
+    *target = 0;
+    _wstr = std::move (result);
+    return true;
   }
 
-  int XStr::size () const
+  bool XStr::erase (XMLCh const *head, XMLCh const *tail)
   {
-    return ACE_Utils::truncate_cast<int> (XMLString::stringLen(_wstr));
+    if (!(head <= tail && head >= begin () && tail <= end ()))
+      {
+        return false;
+      }
+
+    XMLSize_t const bytes ((size () - (tail - head) + 1) * sizeof (XMLCh));
+    detail::Xerces_String result {
+      static_cast<XMLCh *> (xercesc::XMLPlatformUtils::fgMemoryManager->allocate (bytes))
+    };
+
+    if (!result)
+      {
+        return false;
+      }
+
+    XMLCh *target = result.get ();
+    XMLCh const *cursor = begin ();
+
+    while (cursor != head)
+      {
+        *target++ = *cursor++;
+      }
+    cursor = tail;
+    while (cursor != end ())
+      {
+        *target++ = *cursor++;
+      }
+    *target = 0;
+
+    _wstr = std::move (result);
+    return true;
   }
 
-  XMLCh XStr::operator [] (const int i)
+  XMLSize_t XStr::size () const
   {
-    return _wstr[i];
+    if (_wstr == nullptr)
+      {
+        return XMLSize_t{};
+      }
+
+    return xercesc::XMLString::stringLen (_wstr.get ());
   }
 
-  XMLCh XStr::operator [] (const int i) const
+  XMLCh XStr::operator[] (XMLSize_t i)
   {
-    return _wstr[i];
+    return _wstr.get ()[i];
   }
 
-  XMLCh * XStr::release ()
+  XMLCh XStr::operator[] (XMLSize_t i) const
   {
-    XMLCh* tmp = _wstr;
-    this->_wstr = 0;
-    return tmp;
+    return _wstr.get ()[i];
   }
 
-  void
-  XStr::reset ()
+  XMLCh *XStr::release ()
   {
-    if (_wstr)
-      XMLString::release(&_wstr);
-    _wstr = 0;
+    return this->_wstr.release ();
   }
 
-  bool operator== (const XStr& lhs, const XStr& rhs)
+  void XStr::reset ()
   {
-    return XMLString::compareIString (lhs,rhs) == 0;
+    this->_wstr.reset ();
   }
 
-  bool operator!= (const XStr& lhs, const XStr& rhs)
+  bool operator== (XStr const &lhs, XStr const &rhs)
   {
-    return !operator==(lhs, rhs);
+    return xercesc::XMLString::compareIString (lhs, rhs) == 0;
   }
 
-
-  std::ostream&
-  operator<< (std::ostream& o, XStr const& str)
+  bool operator!= (XStr const &lhs, XStr const &rhs)
   {
-    char* s = XMLString::transcode (str);
+    return !(lhs == rhs);
+  }
 
-    o << s;
-
-    XMLString::release (&s); // idiots?
+  std::ostream &operator<< (std::ostream &o, XStr const &str)
+  {
+    detail::Transcoded_String const s (xercesc::XMLString::transcode (str));
+    o << s.get ();
     return o;
   }
-
 }

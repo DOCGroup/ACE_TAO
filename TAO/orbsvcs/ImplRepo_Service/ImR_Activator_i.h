@@ -1,12 +1,8 @@
-// -*- C++ -*-
-//=============================================================================
 /**
- *  @file   ImR_Activator_i.h
- *
+ *  @file ImR_Activator_i.h
  *  @author Priyanka Gontla <gontla_p@ociweb.com>
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef IMR_ACTIVATOR_I_H
 #define IMR_ACTIVATOR_I_H
@@ -42,16 +38,16 @@ struct ACE_Hash_pid_t
 
 struct ACE_Equal_To_pid_t
 {
-  int operator () (const pid_t lhs, const pid_t rhs) const
+  int operator () (pid_t const lhs, pid_t const rhs) const
   {
     return lhs == rhs;
   }
 };
 
 #if (ACE_SIZEOF_VOID_P == 8)
-typedef ACE_INT64 Act_token_type;
+using Act_token_type = ACE_INT64;
 #else
-typedef ACE_INT32 Act_token_type;
+using Act_token_type = ACE_INT32;
 #endif
 
 #if defined (ACE_WIN32)
@@ -61,7 +57,7 @@ class Activator_Export Watchdog : public ACE_Task_Base
 {
 public:
   Watchdog (ACE_Process_Manager& procman);
-  virtual int svc ();
+  int svc () override;
   bool start ();
   void stop ();
 private:
@@ -86,17 +82,21 @@ public:
   friend class Active_Pid_Setter;
 
   ImR_Activator_i ();
+  ImR_Activator_i (ImR_Activator_i const &) = delete;
+  ImR_Activator_i &operator= (ImR_Activator_i const &) = delete;
+  ImR_Activator_i (ImR_Activator_i &&) = delete;
+  ImR_Activator_i &operator= (ImR_Activator_i &&) = delete;
 
-  void start_server (const char* name,
-                     const char* cmdline,
-                     const char* dir,
-                     const ImplementationRepository::EnvironmentList & env);
+  void start_server (char const *name,
+                     char const *cmdline,
+                     char const *dir,
+                     const ImplementationRepository::EnvironmentList & env) override;
 
-  CORBA::Boolean kill_server (const char* name, CORBA::Long pid, CORBA::Short signum);
+  CORBA::Boolean kill_server (char const *name, CORBA::Long pid, CORBA::Short signum) override;
 
-  CORBA::Boolean still_alive (CORBA::Long pid);
+  CORBA::Boolean still_alive (CORBA::Long pid) override;
 
-  void shutdown();
+  void shutdown() override;
 
   /// Initialize the Server state - parsing arguments and waiting.
   int init (Activator_Options& opts);
@@ -104,7 +104,7 @@ public:
   /// Cleans up any state created by init*.
   int fini ();
 
-  int handle_timeout (const ACE_Time_Value &, const void *tok);
+  int handle_timeout (ACE_Time_Value const &, void const *tok) override;
 
   /// Runs the orb.
   int run ();
@@ -119,21 +119,21 @@ private:
 
   // Handles the death of the child processes of the ImR_Activator.
   // Informs the ImR_Locator too.
-  int handle_exit (ACE_Process * process);
+  int handle_exit (ACE_Process * process) override;
   int handle_exit_i (pid_t pid);
 
-  bool still_running_i (const char *name, pid_t& pid);
+  bool still_running_i (char const *name, pid_t& pid);
 
   bool in_upcall ();
 
 private:
-  typedef ACE_Unbounded_Set<ACE_CString> UniqueServerList;
+  using UniqueServerList = ACE_Unbounded_Set<ACE_CString>;
 
-  typedef ACE_Hash_Map_Manager_Ex<pid_t,
-                                  ACE_CString,
-                                  ACE_Hash_pid_t,
-                                  ACE_Equal_To_pid_t,
-                                  ACE_Null_Mutex> ProcessMap;
+  using ProcessMap = ACE_Hash_Map_Manager_Ex<pid_t,
+                                              ACE_CString,
+                                              ACE_Hash_pid_t,
+                                              ACE_Equal_To_pid_t,
+                                              ACE_Null_Mutex>;
 
   ACE_Process_Manager process_mgr_;
 

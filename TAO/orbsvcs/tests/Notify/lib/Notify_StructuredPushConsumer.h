@@ -1,15 +1,11 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   Notify_StructuredPushConsumer.h
+ *  @file Notify_StructuredPushConsumer.h
  *
- * This is a utility class is to be used by clients of the Notification
+ * @brief This is a utility class is to be used by clients of the Notification
  * Service to implement the servant for CosNotifyComm::PushConsumer
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_STRUCTUREDPUSHCONSUMER_H
 #define NOTIFY_STRUCTUREDPUSHCONSUMER_H
@@ -17,7 +13,7 @@
 
 #include "StructuredPushConsumer.h"
 
-typedef TAO_Notify_Tests_StructuredPushConsumer TAO_Notify_StructuredPushConsumer;
+using TAO_Notify_StructuredPushConsumer = TAO_Notify_Tests_StructuredPushConsumer;
 
 #include /**/ "ace/post.h"
 #endif /* NOTIFY_STRUCTUREDPUSHCONSUMER_H */

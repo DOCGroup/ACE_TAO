@@ -10,6 +10,7 @@
  */
 
 #include "tao/Basic_Types.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -21,15 +22,16 @@ template<typename traits>
 class string_const_sequence_element
 {
 public:
-  typedef typename traits::char_type character_type;
-  typedef character_type * value_type;
-  typedef character_type const * const_value_type;
-  typedef typename traits::string_var string_var;
-  typedef typename traits::string_mgr string_mgr;
+  string_const_sequence_element() = delete;
+  using character_type = typename traits::char_type;
+  using value_type = character_type *;
+  using const_value_type = character_type const *;
+  using string_var = typename traits::string_var;
+  using string_mgr = typename traits::string_mgr;
 
 public:
   string_const_sequence_element(value_type const & e, CORBA::Boolean release)
-    : element_(&e)
+    : element_(std::addressof (e))
     , release_(release)
   {
   }
@@ -40,7 +42,6 @@ public:
     , release_(rhs.release_)
   {
   }
-
   ~string_const_sequence_element() = default;
 
   inline operator const_value_type() const
@@ -48,7 +49,7 @@ public:
     return *this->element_;
   }
 
-  inline const character_type *in () const
+  inline character_type const *in () const
   {
     return *this->element_;
   }
@@ -59,8 +60,6 @@ public:
   }
 
 private:
-  // This function is not implemented
-  string_const_sequence_element();
   string_const_sequence_element & operator=(string_const_sequence_element const & rhs);
 
 private:

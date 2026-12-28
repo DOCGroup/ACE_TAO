@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    test_timeout.cpp
+ *  @file test_timeout.cpp
  *
- *  This example application shows how to write event loops that
+ *  @brief This example application shows how to write event loops that
  *  handle events for some fixed amount of time. Note that any
  *  thread in the Proactor thread pool can call back the handler. On
  *  POSIX4 systems, this test works only with POSIX_SIG_Proactor,
@@ -11,7 +9,6 @@
  *
  *  @author Irfan Pyarali and Alexander Babu Arulanthu
  */
-//=============================================================================
 
 #include "ace/Proactor.h"
 #include "ace/Task.h"
@@ -37,13 +34,13 @@ public:
     {
     }
 
-  virtual void handle_time_out (const ACE_Time_Value &tv,
-                                const void *arg)
+  void handle_time_out (ACE_Time_Value const &tv,
+                                void const *arg) override
     {
       // Print out when timeouts occur.
       ACE_DEBUG ((LM_DEBUG, "(%t) %d timeout occurred for %s @ %d.\n",
                   ++count_,
-                  (char *) arg,
+                  static_cast<char const *> (arg),
                   (tv - this->start_time_).sec ()));
 
       // Sleep for a while
@@ -61,7 +58,7 @@ private:
 class Worker : public ACE_Task <ACE_NULL_SYNCH>
 {
 public:
-  int svc ()
+  int svc () override
     {
       // Handle events for 13 seconds.
       ACE_Time_Value run_time (13);
@@ -69,7 +66,9 @@ public:
       ACE_DEBUG ((LM_DEBUG, "(%t):Starting svc routine\n"));
 
       if (ACE_Proactor::run_event_loop(run_time) == -1)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "(%t):%p.\n", "Worker::svc"), -1);
+      }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) work complete\n"));
 
@@ -83,25 +82,31 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   Timeout_Handler handler;
 
   // Register a 2 second timer.
-  ACE_Time_Value foo_tv (2);
+  ACE_Time_Value const foo_tv (2);
   if (ACE_Proactor::instance ()->schedule_timer (handler,
-                                                 (void *) "Foo",
+                                                 "Foo",
                                                  ACE_Time_Value::zero,
                                                  foo_tv) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "schedule_timer"), -1);
+  }
 
   // Register a 3 second timer.
-  ACE_Time_Value bar_tv (3);
+  ACE_Time_Value const bar_tv (3);
   if (ACE_Proactor::instance ()->schedule_timer (handler,
-                                                 (void *) "Bar",
+                                                 "Bar",
                                                  ACE_Time_Value::zero,
                                                  bar_tv) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "schedule_timer"), -1);
+  }
 
   Worker worker;
 
   if (worker.activate (THR_NEW_LWP, 10) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p.\n", "main"), -1);
+  }
 
   ACE_Thread_Manager::instance ()->wait ();
 

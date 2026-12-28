@@ -6,21 +6,20 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_NotifyLogNotification::TAO_NotifyLogNotification (
-  CosNotifyChannelAdmin::EventChannel_ptr ec)
+  CosNotifyChannelAdmin::EventChannel_ptr event_channel)
   : TAO_LogNotification (),
-    event_channel_ (CosNotifyChannelAdmin::EventChannel::_duplicate (ec))
+    event_channel_ (CosNotifyChannelAdmin::EventChannel::_duplicate (event_channel))
 {
-  CosNotifyComm::PushSupplier_var objref =
-    this->_this ();
+  CosNotifyComm::PushSupplier_var const objref = this->_this ();
   ACE_ASSERT (!CORBA::is_nil (objref.in ()));
 
   CosNotifyChannelAdmin::AdminID adminID;
-  CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin =
+  CosNotifyChannelAdmin::SupplierAdmin_var const supplier_admin =
     this->event_channel_->new_for_suppliers (CosNotifyChannelAdmin::OR_OP, adminID);
 
   ACE_ASSERT (!CORBA::is_nil (supplier_admin.in ()));
 
-  CosNotifyChannelAdmin::ProxyConsumer_var proxyconsumer =
+  CosNotifyChannelAdmin::ProxyConsumer_var const proxyconsumer =
     supplier_admin->obtain_notification_push_consumer (CosNotifyChannelAdmin::ANY_EVENT, proxy_consumer_id_);
 
   ACE_ASSERT (!CORBA::is_nil (proxyconsumer.in ()));
@@ -40,15 +39,15 @@ TAO_NotifyLogNotification::~TAO_NotifyLogNotification ()
 }
 
 void
-TAO_NotifyLogNotification::send_notification (const CORBA::Any& any)
+TAO_NotifyLogNotification::send_notification (CORBA::Any const & any)
 {
   this->proxy_consumer_->push (any);
 }
 
 void
 TAO_NotifyLogNotification::subscription_change
-   (const CosNotification::EventTypeSeq & /*added*/,
-    const CosNotification::EventTypeSeq & /*removed */)
+   (CosNotification::EventTypeSeq const & /*added*/,
+    CosNotification::EventTypeSeq const & /*removed */)
 {
   //No-Op.
 }

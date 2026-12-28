@@ -1,10 +1,7 @@
-// -*- IDL -*-
-
-// ================================================================
 /**
  *  @file TAO.pidl
  *
- *  This file contains TAO-specific idl interfaces (not part of CORBA
+ *  @brief This file contains TAO-specific idl interfaces (not part of CORBA
  *  2.6).
  *
  *  The steps to regenerate the code are as follows:
@@ -21,8 +18,6 @@
  *
  * 2. The files are ready to use
  */
-// ================================================================
-
 #ifndef TAO_TAO_IDL
 #define TAO_TAO_IDL
 
@@ -34,7 +29,7 @@
 
 module TAO
 {
-  // = TAO specific.
+  /// TAO specific.
   const Messaging::SyncScope SYNC_DELAYED_BUFFERING = -2;
 };
 

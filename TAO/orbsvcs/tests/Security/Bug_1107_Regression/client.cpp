@@ -1,11 +1,10 @@
-// -*- C++ -*-
 #include "ace/Get_Opt.h"
 
 #include "FooC.h"
 #include "orbsvcs/SecurityC.h"
 #include "ace/SString.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 const char *cert_file = "cacert.pem";
 
 int
@@ -14,7 +13,7 @@ insecure_invocation_test (CORBA::ORB_ptr orb,
 {
   // Disable protection for this insecure invocation test.
 
-  Security::QOP qop = Security::SecQOPNoProtection;
+  Security::QOP const qop = Security::SecQOPNoProtection;
 
   CORBA::Any no_protection;
   no_protection <<= qop;
@@ -43,17 +42,15 @@ insecure_invocation_test (CORBA::ORB_ptr orb,
                   "(%P|%t) ERROR: Object reference <%s> is "
                   "nil.\n",
                   ior));
-
       return 1;
     }
 
   try
     {
-      // This invocation should result in a CORBA::NO_PERMISSION
-      // exception.
+      // This invocation should result in a CORBA::NO_PERMISSION exception.
       server->baz ();
     }
-  catch (const CORBA::NO_PERMISSION&)
+  catch (CORBA::NO_PERMISSION const &)
     {
       ACE_DEBUG ((LM_INFO,
                   "(%P|%t) Received CORBA::NO_PERMISSION from "
@@ -72,9 +69,7 @@ insecure_invocation_test (CORBA::ORB_ptr orb,
 int
 secure_invocation_test (CORBA::Object_ptr object)
 {
-  Foo::Bar_var server =
-    Foo::Bar::_narrow (object);
-
+  Foo::Bar_var server = Foo::Bar::_narrow (object);
   if (CORBA::is_nil (server.in ()))
     {
       ACE_ERROR ((LM_ERROR,
@@ -87,18 +82,15 @@ secure_invocation_test (CORBA::Object_ptr object)
 
   // This invocation should return successfully.
   server->baz ();
-
   server->shutdown ();
-
   return 0;
 }
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("nk:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("nk:"));
   int c;
-
   while ((c = get_opts ()) != -1)
     switch (c)
       {
@@ -113,7 +105,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "Usage:  %s "
                            "-k <ior>"
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -121,7 +113,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int status = 0;
   bool set_cert_file = true;
@@ -150,7 +142,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);
@@ -169,10 +163,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       status));
         }
 
-      // This test uses the default secure SSLIOP settings to securely
-      // invoke a method on the server.  No exception should occur.
-      //
-      // The server *is* shutdown by this test.
+      // The default secure SSLIOP invocation should succeed and stop the server.
       try
         {
           status = secure_invocation_test (object.in ());
@@ -180,7 +171,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       "secure_invocation_test returned <%d>\n",
                       status));
         }
-      catch (const CORBA::Exception &ex)
+      catch (CORBA::Exception const &ex)
         {
           if (set_cert_file)
             {
@@ -199,7 +190,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception in main:");
       return 1;

@@ -1,16 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    be_template_module.h
+ *  @file be_template_module.h
  *
- *  Extension of class AST_Template_Module that provides additional means for C++
+ *  @brief Extension of class AST_Template_Module that provides additional means for C++
  *  mapping of a module.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
-
 
 #ifndef TAO_BE_TEMPLATE_MODULE_H
 #define TAO_BE_TEMPLATE_MODULE_H
@@ -28,15 +23,20 @@ class be_template_module : public virtual AST_Template_Module,
                            public virtual be_decl
 {
 public:
+  be_template_module (be_template_module const &) = delete;
+  be_template_module (be_template_module &&) = delete;
+  be_template_module &operator= (be_template_module const &) = delete;
+  be_template_module &operator= (be_template_module &&) = delete;
+
   be_template_module (
     UTL_ScopedName *n,
     FE_Utils::T_PARAMLIST_INFO *template_params);
 
-  virtual ~be_template_module ();
+  ~be_template_module () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual int accept (be_visitor *visitor);
+  int accept (be_visitor *visitor) override;
 };
 
 #endif /* TAO_BE_TEMPLATE_MODULE_H */

@@ -5,6 +5,7 @@
 #include "ace/Dynamic_Service.h"
 #include "ace/OS_NS_strings.h"
 #include "ace/Truncate.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -13,30 +14,28 @@ namespace TAO_Notify
 Standard_Event_Persistence::Standard_Event_Persistence ()
   : filename_ (ACE_TEXT ("__PERSISTENT_EVENT__.DB"))
   , block_size_ (512)
-  , factory_ (0)
+  , factory_ (nullptr)
 {
 }
 
-Standard_Event_Persistence::~Standard_Event_Persistence ()
-{
-}
+Standard_Event_Persistence::~Standard_Event_Persistence () = default;
 
 // get the current factory, creating it if necessary
 Event_Persistence_Factory *
 Standard_Event_Persistence::get_factory ()
 {
   //@@todo guard? ; doublecheck?
-  if (this->factory_ == 0)
+  if (this->factory_ == nullptr)
   {
     ACE_NEW_NORETURN (
       this->factory_,
       Standard_Event_Persistence_Factory ());
 
-    if (this->factory_ != 0)
+    if (this->factory_ != nullptr)
     {
       if (!this->factory_->open (this->filename_.c_str ()))
       {
-        this->factory_ = 0;
+        this->factory_ = nullptr;
       }
     }
   }
@@ -48,15 +47,15 @@ void
 Standard_Event_Persistence::reset ()
 {
   delete this->factory_;
-  this->factory_ = 0;
+  this->factory_ = nullptr;
 }
 
 int
 Standard_Event_Persistence::init (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
-  bool verbose = false;
-  for (int narg = 0; narg < argc; ++narg)
+  int result {};
+  bool verbose {};
+  for (int narg {}; narg < argc; ++narg)
   {
     ACE_TCHAR * av = argv[narg];
     if (ACE_OS::strcasecmp (av, ACE_TEXT ("-v")) == 0)
@@ -106,30 +105,29 @@ int
 Standard_Event_Persistence::fini ()
 {
   delete this->factory_;
-  this->factory_ = 0;
+  this->factory_ = nullptr;
   return 0;
 }
 
 Standard_Event_Persistence_Factory::Standard_Event_Persistence_Factory ()
   : allocator_()
   , root_(this)
-  , psb_(0)
+  , psb_(nullptr)
   , serial_number_(ROUTING_SLIP_ROOT_SERIAL_NUMBER + 1)
   , is_reloading_ (false)
 {
 }
 
 bool
-Standard_Event_Persistence_Factory::open (const ACE_TCHAR* filename,
-                                          ACE_UINT32 block_size)
+Standard_Event_Persistence_Factory::open (ACE_TCHAR const *filename, ACE_UINT32 block_size)
 {
-  bool result = false;
+  bool result {};
   if (allocator_.open (filename, block_size))
   {
     this->is_reloading_ = this->root_.load(ROUTING_SLIP_ROOT_BLOCK_NUMBER, ROUTING_SLIP_ROOT_SERIAL_NUMBER);
     if (! this->is_reloading_)
     {
-      ACE_ASSERT (this->psb_ == 0);
+      ACE_ASSERT (this->psb_ == nullptr);
 //      this->psb_ = this->allocator_.allocate();
       this->root_.store_root();
     }
@@ -148,7 +146,7 @@ Standard_Event_Persistence_Factory::~Standard_Event_Persistence_Factory()
   }
   this->root_.release_all ();
   delete this->psb_;
-  this->psb_ = 0;
+  this->psb_ = nullptr;
   this->allocator_.shutdown();
 }
 
@@ -156,7 +154,7 @@ Routing_Slip_Persistence_Manager*
 Standard_Event_Persistence_Factory::create_routing_slip_persistence_manager(
   Persistent_Callback* callback)
 {
-  Routing_Slip_Persistence_Manager* rspm = 0;
+  Routing_Slip_Persistence_Manager* rspm {};
   ACE_NEW_RETURN(rspm, Routing_Slip_Persistence_Manager(this), rspm);
   rspm->set_callback(callback);
   return rspm;
@@ -165,7 +163,7 @@ Standard_Event_Persistence_Factory::create_routing_slip_persistence_manager(
 Routing_Slip_Persistence_Manager *
 Standard_Event_Persistence_Factory::first_reload_manager()
 {
-  Routing_Slip_Persistence_Manager * result = 0;
+  Routing_Slip_Persistence_Manager * result {};
   if (this->is_reloading_)
   {
     result = this->root_.load_next();
@@ -178,7 +176,7 @@ Standard_Event_Persistence_Factory::done_reloading(
   Persistent_Storage_Block * next_psb,
   ACE_UINT64 current_serial_number)
 {
-  ACE_ASSERT (this->psb_ == 0);
+  ACE_ASSERT (this->psb_ == nullptr);
   this->psb_ = next_psb;
   this->serial_number_ = current_serial_number;
   this->is_reloading_ = false;
@@ -215,7 +213,7 @@ Standard_Event_Persistence_Factory::get_preallocated_pointer(
 Persistent_File_Allocator*
 Standard_Event_Persistence_Factory::allocator()
 {
-  return &this->allocator_;
+  return std::addressof (this->allocator_);
 }
 
 Routing_Slip_Persistence_Manager &
@@ -223,7 +221,6 @@ Standard_Event_Persistence_Factory::root()
 {
   return this->root_;
 }
-
 } // End TAO_Notify_Namespace
 
 TAO_END_VERSIONED_NAMESPACE_DECL

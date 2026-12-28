@@ -8,15 +8,13 @@
 #include "ace/OS_NS_unistd.h"
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   RND_Driver driver;
   return driver.run (argc, argv);
 }
 
-// ****************************************************************
-
-const int base_type = 20;
+constexpr int base_type = 20;
 
 void
 deactivate_servant (PortableServer::Servant servant)
@@ -28,14 +26,13 @@ deactivate_servant (PortableServer::Servant servant)
   poa->deactivate_object (oid.in ());
 }
 
-
 RND_Driver::RND_Driver ()
-  :  timer_ (this),
-     supplier_ (0),
+  : timer_ (this),
+     supplier_ (false),
      nsuppliers_ (4),
      nconsumers_ (4),
      max_recursion_ (1),
-     verbose_ (0)
+     verbose_ (false)
 {
   TAO_EC_Default_Factory::init_svcs ();
 }
@@ -48,13 +45,11 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      // ****************************************************************
-
       ACE_Arg_Shifter arg_shifter (argc, argv);
 
       while (arg_shifter.is_anything_left ())
         {
-          const ACE_TCHAR *arg = arg_shifter.get_current ();
+          ACE_TCHAR const * const arg = arg_shifter.get_current ();
 
           if (ACE_OS::strcasecmp (arg, ACE_TEXT("-suppliers")) == 0)
             {
@@ -62,10 +57,12 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
               if (arg_shifter.is_parameter_next ())
                 {
-                  const ACE_TCHAR* opt = arg_shifter.get_current ();
+                  ACE_TCHAR const * const opt = arg_shifter.get_current ();
                   int n = ACE_OS::atoi (opt);
                   if (n >= 1)
+                  {
                     this->nsuppliers_ = n;
+                  }
                   arg_shifter.consume_arg ();
                 }
             }
@@ -75,10 +72,12 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
               if (arg_shifter.is_parameter_next ())
                 {
-                  const ACE_TCHAR* opt = arg_shifter.get_current ();
+                  ACE_TCHAR const * const opt = arg_shifter.get_current ();
                   int n = ACE_OS::atoi (opt);
                   if (n >= 1)
+                  {
                     this->nconsumers_ = n;
+                  }
                   arg_shifter.consume_arg ();
                 }
             }
@@ -88,10 +87,12 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
               if (arg_shifter.is_parameter_next ())
                 {
-                  const ACE_TCHAR* opt = arg_shifter.get_current ();
+                  ACE_TCHAR const * const opt = arg_shifter.get_current ();
                   int n = ACE_OS::atoi (opt);
                   if (n >= 0)
+                  {
                     this->max_recursion_ = n;
+                  }
                   arg_shifter.consume_arg ();
                 }
             }
@@ -102,10 +103,10 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
               this->verbose_ = 1;
             }
           else
+          {
             arg_shifter.ignore_arg ();
+          }
         }
-
-      // ****************************************************************
 
       CORBA::Object_var object =
         orb->resolve_initial_references ("RootPOA");
@@ -115,20 +116,16 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
         poa->the_POAManager ();
       poa_manager->activate ();
 
-      // ****************************************************************
-
       TAO_EC_Event_Channel_Attributes attributes (poa.in (),
                                                   poa.in ());
-      attributes.consumer_reconnect = 1;
-      attributes.supplier_reconnect = 1;
+      attributes.consumer_reconnect = true;
+      attributes.supplier_reconnect = true;
 
       TAO_EC_Event_Channel ec_impl (attributes);
       ec_impl.activate ();
 
       RtecEventChannelAdmin::EventChannel_var event_channel =
         ec_impl._this ();
-
-      // ****************************************************************
 
       // Obtain the consumer admin..
       this->consumer_admin_ =
@@ -137,8 +134,6 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
       // Obtain the supplier admin..
       this->supplier_admin_ =
         event_channel->for_suppliers ();
-
-      // ****************************************************************
 
       {
         // Let's say that the execution time for event 2 is 1
@@ -159,8 +154,6 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
                               qos.get_ConsumerQOS ());
       }
 
-      // ****************************************************************
-
       {
         ACE_SupplierQOS_Factory qos;
         qos.insert (0, base_type, 0, 1);
@@ -168,8 +161,6 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
         this->supplier_.connect (this->supplier_admin_.in (),
                                  qos.get_SupplierQOS ());
       }
-
-      // ****************************************************************
 
       ACE_NEW_RETURN (this->consumers_,
                       RND_Consumer*[this->nconsumers_],
@@ -183,8 +174,6 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
           CORBA::Object_var obj =
             this->consumers_[i]->_this ();
         }
-
-      // ****************************************************************
 
       ACE_NEW_RETURN (this->suppliers_,
                       RND_Supplier*[this->nsuppliers_],
@@ -200,14 +189,10 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
             this->suppliers_[j]->_this ();
         }
 
-      // ****************************************************************
-
       ACE_Time_Value tv (30, 0);
       orb->run (tv);
 
       ACE_Thread_Manager::instance ()->wait ();
-
-      // ****************************************************************
 
       {
         for (int k = 0; k != this->nsuppliers_; ++k)
@@ -216,16 +201,12 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
             this->suppliers_[k]->_remove_ref ();
           }
         delete[] this->suppliers_;
-        this->suppliers_ = 0;
+        this->suppliers_ = nullptr;
       }
-
-      // ****************************************************************
 
       // We destroy now to verify that the callbacks work and do not
       // produce any problems.
       event_channel->destroy ();
-
-      // ****************************************************************
 
       {
         for (int k = 0; k != this->nconsumers_; ++k)
@@ -234,22 +215,16 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
             this->consumers_[k]->_remove_ref ();
           }
         delete[] this->consumers_;
-        this->consumers_ = 0;
+        this->consumers_ = nullptr;
       }
-
-      // ****************************************************************
 
       deactivate_servant (&ec_impl);
 
-      // ****************************************************************
-
       poa->destroy (true, true);
-
-      // ****************************************************************
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Random");
       return 1;
@@ -258,7 +233,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 }
 
 void
-RND_Driver::timer (const RtecEventComm::Event &e)
+RND_Driver::timer (RtecEventComm::Event const &e)
 {
   int r = ACE_OS::rand ();
   if (r < 0)
@@ -295,7 +270,7 @@ RND_Driver::timer (const RtecEventComm::Event &e)
       {
         int n = ACE_OS::rand () % this->nsuppliers_;
 
-        // ACE_DEBUG ((LM_DEBUG, "Connecting supplier %d\n", n));
+        // ACE_DEBUG ((LM_DEBUG, "Connecting supplier %d\n", supplier_index));
 
         ACE_SupplierQOS_Factory qos;
         qos.insert (0, base_type, 0, 1);
@@ -309,7 +284,7 @@ RND_Driver::timer (const RtecEventComm::Event &e)
       {
         int n = ACE_OS::rand () % this->nconsumers_;
 
-        // ACE_DEBUG ((LM_DEBUG, "Connecting consumer %d\n", n));
+        // ACE_DEBUG ((LM_DEBUG, "Connecting consumer %d\n", consumer_index));
 
         ACE_ConsumerQOS_Factory qos;
         qos.start_disjunction_group ();
@@ -324,7 +299,7 @@ RND_Driver::timer (const RtecEventComm::Event &e)
       {
         int n = ACE_OS::rand () % this->nsuppliers_;
 
-        // ACE_DEBUG ((LM_DEBUG, "Disconnecting supplier %d\n", n));
+        // ACE_DEBUG ((LM_DEBUG, "Disconnecting supplier %d\n", supplier_index));
 
         this->suppliers_[n]->disconnect ();
       }
@@ -334,7 +309,7 @@ RND_Driver::timer (const RtecEventComm::Event &e)
       {
         int n = ACE_OS::rand () % this->nconsumers_;
 
-        // ACE_DEBUG ((LM_DEBUG, "Disconnecting consumer %d\n", n));
+        // ACE_DEBUG ((LM_DEBUG, "Disconnecting consumer %d\n", consumer_index));
 
         this->consumers_[n]->disconnect ();
       }
@@ -343,30 +318,26 @@ RND_Driver::timer (const RtecEventComm::Event &e)
 }
 
 void
-RND_Driver::event (const RtecEventComm::Event &e)
+RND_Driver::event (RtecEventComm::Event const &e)
 {
   this->timer (e);
 }
 
-// ****************************************************************
-
 void
-RND_Timer::push (const RtecEventComm::EventSet &event)
+RND_Timer::push (RtecEventComm::EventSet const &event)
 {
   try
     {
       this->driver_->timer (event[0]);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
     }
 }
 
-// ****************************************************************
-
 void
 RND_Consumer::connect (RtecEventChannelAdmin::ConsumerAdmin_ptr admin,
-                       const RtecEventChannelAdmin::ConsumerQOS &qos)
+                       RtecEventChannelAdmin::ConsumerQOS const &qos)
 {
   RtecEventChannelAdmin::ProxyPushSupplier_var proxy;
   {
@@ -391,14 +362,16 @@ RND_Consumer::disconnect ()
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
   if (CORBA::is_nil (this->proxy_.in ()))
+  {
     return;
+  }
   this->proxy_->disconnect_push_supplier ();
   this->proxy_ =
     RtecEventChannelAdmin::ProxyPushSupplier::_nil ();
 }
 
 void
-RND_Consumer::push (const RtecEventComm::EventSet &event)
+RND_Consumer::push (RtecEventComm::EventSet const &event)
 {
   this->driver_->event (event[0]);
 }
@@ -408,11 +381,9 @@ RND_Consumer::disconnect_push_consumer ()
 {
 }
 
-// ****************************************************************
-
 void
 RND_Supplier::connect (RtecEventChannelAdmin::SupplierAdmin_ptr admin,
-                       const RtecEventChannelAdmin::SupplierQOS &qos)
+                       RtecEventChannelAdmin::SupplierQOS const &qos)
 {
   RtecEventChannelAdmin::ProxyPushConsumer_var proxy;
   {
@@ -438,7 +409,9 @@ RND_Supplier::disconnect ()
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
   if (CORBA::is_nil (this->proxy_.in ()))
+  {
     return;
+  }
   this->proxy_->disconnect_push_consumer ();
   this->proxy_ =
     RtecEventChannelAdmin::ProxyPushConsumer::_nil ();
@@ -463,7 +436,9 @@ RND_Supplier::push (RtecEventComm::EventSet &event)
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
     if (CORBA::is_nil (this->proxy_.in ()))
+    {
       return;
+    }
 
     proxy =
       RtecEventChannelAdmin::ProxyPushConsumer::_duplicate(this->proxy_.in ());
@@ -482,7 +457,7 @@ RND_Supplier::svc ()
 {
   ACE_DEBUG ((LM_DEBUG, "Thread %t started\n"));
   int percent = 10;
-  int niterations = 5000;
+  int const niterations = 5000;
   for (int i = 0; i != niterations; ++i)
     {
       try
@@ -492,7 +467,7 @@ RND_Supplier::svc ()
 
           this->push_new_event ();
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const &)
         {
         }
       if (this->verbose_

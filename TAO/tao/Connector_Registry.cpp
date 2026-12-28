@@ -15,11 +15,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Connector_Registry::TAO_Connector_Registry ()
-  : connectors_ (nullptr),
-    size_ (0)
-{
-}
+TAO_Connector_Registry::TAO_Connector_Registry () = default;
 
 TAO_Connector_Registry::~TAO_Connector_Registry ()
 {
@@ -50,7 +46,7 @@ TAO_Connector_Registry::open (TAO_ORB_Core *orb_core)
   TAO_ProtocolFactorySet * const pfs =
     orb_core->protocol_factories ();
 
-  // The array containing the TAO_Connectors will never contain more
+  // The vector containing the TAO_Connectors will never contain more
   // than the number of loaded protocols in the ORB core.
   if (this->connectors_ == nullptr)
     ACE_NEW_RETURN (this->connectors_,
@@ -58,13 +54,13 @@ TAO_Connector_Registry::open (TAO_ORB_Core *orb_core)
                     -1);
 
   // Open one connector for each loaded protocol!
-  const TAO_ProtocolFactorySetItor end = pfs->end ();
+  TAO_ProtocolFactorySetItor const end = pfs->end ();
 
   for (TAO_ProtocolFactorySetItor factory = pfs->begin ();
        factory != end;
        ++factory)
     {
-      std::unique_ptr <TAO_Connector> connector ((*factory)->factory ()->make_connector ());
+      std::unique_ptr<TAO_Connector> connector ((*factory)->factory ()->make_connector ());
 
       if (connector.get ())
         {
@@ -81,7 +77,9 @@ TAO_Connector_Registry::open (TAO_ORB_Core *orb_core)
          this->connectors_[this->size_++] = connector.release ();
         }
       else
+      {
         return -1;
+      }
     }
 
   return 0;
@@ -110,7 +108,7 @@ TAO_Connector_Registry::close_all ()
 }
 
 int
-TAO_Connector_Registry::make_mprofile (const char *ior,
+TAO_Connector_Registry::make_mprofile (char const *ior,
                                        TAO_MProfile &mprofile)
 {
   if (!ior)
@@ -130,12 +128,14 @@ TAO_Connector_Registry::make_mprofile (const char *ior,
     {
       if (*connector)
         {
-          const int mp_result =
+          int const mp_result =
             (*connector)->make_mprofile (ior,
                                          mprofile);
 
           if (mp_result == 0)
-            return 0;  // Success
+            {
+              return 0;  // Success
+            }
         }
       else
         // Failure: Null pointer to connector in connector registry.
@@ -158,7 +158,7 @@ TAO_Connector_Registry::make_mprofile (const char *ior,
 TAO_Profile *
 TAO_Connector_Registry::create_profile (TAO_InputCDR &cdr)
 {
-  CORBA::ULong tag = 0;
+  CORBA::ULong tag {};
 
   // If there is an error we abort.
   if (!(cdr >> tag))
@@ -196,7 +196,7 @@ TAO_Connector_Registry::create_profile (TAO_InputCDR &cdr)
             }
         }
 
-      TAO_Profile *pfile = nullptr;
+      TAO_Profile *pfile {};
       ACE_NEW_RETURN (pfile,
                       TAO_Unknown_Profile (tag,
                                            orb_core),
@@ -219,7 +219,7 @@ TAO_Connector_Registry::create_profile (TAO_InputCDR &cdr)
 
   // ProfileData is encoded as a sequence of octet. So first get the
   // length of the sequence.
-  CORBA::ULong encap_len = 0;
+  CORBA::ULong encap_len {};
   if (!(cdr >> encap_len))
   {
     TAOLIB_ERROR ((LM_ERROR,
@@ -253,7 +253,7 @@ TAO_Connector_Registry::create_profile (TAO_InputCDR &cdr)
 }
 
 char
-TAO_Connector_Registry::object_key_delimiter (const char *ior)
+TAO_Connector_Registry::object_key_delimiter (char const *ior)
 {
   if (!ior)
     {

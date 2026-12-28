@@ -2,16 +2,11 @@
 #include "tao/debug.h"
 #include "tao/IORTable/IORTable.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
-// Constructor.
 Server_i::Server_i ()
   : ior_output_file_ (0),
     ins_ (0)
-{
-}
-
-// Destructor.
-Server_i::~Server_i ()
 {
 }
 
@@ -20,15 +15,15 @@ int
 Server_i::parse_args ()
 {
   ACE_Get_Opt get_opts (this->argc_, this->argv_, ACE_TEXT("do:ni:"));
-  int c = 0;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
-      case 'd':  // debug flag.
-        TAO_debug_level++;
+      case 'd':
+        ++TAO_debug_level;
         break;
-      case 'o':  // output the IOR to a file.
+      case 'o':
         this->ior_output_file_ = ACE_OS::fopen (get_opts.opt_arg (), "w");
         if (this->ior_output_file_ == 0)
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -56,30 +51,28 @@ Server_i::parse_args ()
   return 0;
 }
 
-// Add the ObjectID:IOR mapping to the IOR table of
-// the ORB.
-
+// Add the ObjectID:IOR mapping to the IOR table of the ORB.
 int
 Server_i::add_IOR_to_table (CORBA::String_var ior)
 {
   try
     {
       if (TAO_debug_level > 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "Adding (KEY:IOR) %C:%C\n",
-                    this->ins_,
-                    ior.in ()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Adding (KEY:IOR) %C:%C\n",
+                      this->ins_,
+                      ior.in ()));
+        }
 
-      CORBA::Object_var table_object =
-        this->orb_manager_.orb ()->resolve_initial_references (
-            "IORTable");
+      CORBA::Object_var const table_object = this->orb_manager_.orb ()->resolve_initial_references ("IORTable");
 
       IORTable::Table_var adapter =
         IORTable::Table::_narrow (table_object.in ());
 
       adapter->bind (this->ins_, ior.in ());
     }
-  catch (const CORBA::SystemException& ex)
+  catch (CORBA::SystemException const &ex)
     {
       ex._tao_print_exception ("Exception caugh in add_IOR_to_table");
     }
@@ -89,20 +82,18 @@ Server_i::add_IOR_to_table (CORBA::String_var ior)
 
 // Initialize the server.
 int
-Server_i::init (int argc,
-                ACE_TCHAR *argv[])
+Server_i::init (int argc, ACE_TCHAR *argv[])
 {
-  // Call the init of <TAO_ORB_Manager> to initialize the ORB and
-  // create a child POA under the root POA.
-  int result = this->orb_manager_.init_child_poa (argc,
-                                                  argv,
-                                                  "child_poa");
+  // Initialize the ORB and create a child POA under the root POA.
+  int const result = this->orb_manager_.init_child_poa (argc, argv, "child_poa");
 
   if (result == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        "%p\n",
                        "init_child_poa"),
                       -1);
+  }
 
   this->argc_ = argc;
   this->argv_ = argv;
@@ -121,7 +112,7 @@ Server_i::init (int argc,
     {
       CORBA::String_var str  =
         this->orb_manager_.activate_under_child_poa ("INS_servant",
-                                                     &this->servant_);
+                                                     std::addressof (this->servant_));
 
       ACE_DEBUG ((LM_DEBUG,
                   "The IOR is: <%C>\n",
@@ -140,9 +131,8 @@ Server_i::init (int argc,
                            str.in ());
           ACE_OS::fclose (this->ior_output_file_);
         }
-
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "\tException in activation of POA");
@@ -156,12 +146,14 @@ int
 Server_i::run ()
 {
   // Run the main event loop for the ORB.
-  int result = this->orb_manager_.run ();
+  int const result = this->orb_manager_.run ();
 
   if (result == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Server_i::run"),
                       -1);
+  }
 
   return 0;
 }

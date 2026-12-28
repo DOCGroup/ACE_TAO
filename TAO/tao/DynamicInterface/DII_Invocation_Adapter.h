@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    DII_Invocation_Adapter.h
- *
+ *  @file DII_Invocation_Adapter.h
  *  @author Balachandran Natarajan <bala@dre.vanderbilt.edu>
  */
-//=============================================================================
 #ifndef TAO_DII_INVOCATION_ADAPTER_H
 #define TAO_DII_INVOCATION_ADAPTER_H
 #include /**/ "ace/pre.h"
@@ -16,7 +11,6 @@
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
-
 
 #include "tao/Invocation_Adapter.h"
 #include "tao/Asynch_Reply_Dispatcher_Base.h"
@@ -30,7 +24,6 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Time_Value;
 ACE_END_VERSIONED_NAMESPACE_DECL
-
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Operation_Details;
@@ -58,6 +51,11 @@ namespace TAO
     public Invocation_Adapter
   {
   public:
+    DII_Invocation_Adapter () = delete;
+    DII_Invocation_Adapter (DII_Invocation_Adapter const &) = delete;
+    DII_Invocation_Adapter &operator= (DII_Invocation_Adapter const &) = delete;
+    DII_Invocation_Adapter (DII_Invocation_Adapter &&) = delete;
+    DII_Invocation_Adapter &operator= (DII_Invocation_Adapter &&) = delete;
     /// The only constructor used by the IDL compiler and only way to
     /// create this adapter.
     /**
@@ -78,47 +76,47 @@ namespace TAO
      * is an optimization which helps us to avoid calling strlen ()
      * while creating a message format.
      *
+     * @param exception Exception list used to determine the user
+     * exceptions declared for the operation.
+     *
+     * @param r DII request associated with the invocation.
+     *
      * @param mode Invocation mode. This information is also available
      * in the IDL file and in the generated code.
      */
     DII_Invocation_Adapter (CORBA::Object *target,
                             Argument **args,
                             int arg_number,
-                            const char *operation,
+                            char const* operation,
                             size_t op_len,
                             CORBA::ExceptionList *exception,
                             CORBA::Request *r,
                             Invocation_Mode mode = TAO_DII_INVOCATION);
-
-    virtual ~DII_Invocation_Adapter ();
+    ~DII_Invocation_Adapter () override;
 
     /// Invoke the target
-    virtual void invoke (const TAO::Exception_Data *ex, unsigned long ex_count);
+    void invoke (TAO::Exception_Data const* ex, unsigned long ex_count) override;
 
   protected:
-    virtual Invocation_Status invoke_twoway (
+    Invocation_Status invoke_twoway (
         TAO_Operation_Details &op,
         CORBA::Object_var &effective_target,
         Profile_Transport_Resolver &r,
         ACE_Time_Value *&max_wait_time,
-        Invocation_Retry_State *retry_state = 0);
+        Invocation_Retry_State *retry_state = nullptr) override;
 
-    virtual Invocation_Status invoke_collocated_i (
+    Invocation_Status invoke_collocated_i (
         TAO_Stub *stub,
         TAO_Operation_Details &details,
         CORBA::Object_var &effective_target,
-        Collocation_Strategy strat);
+        Collocation_Strategy strat) override;
 
   private:
-    CORBA::ExceptionList *exception_list_;
+    CORBA::ExceptionList *exception_list_ {};
 
-    CORBA::Request *request_;
+    CORBA::Request *request_ {};
 
-    TAO::Exception_Data *ex_data_;
-  private:
-    DII_Invocation_Adapter () = delete;
-    DII_Invocation_Adapter (const DII_Invocation_Adapter &) = delete;
-    DII_Invocation_Adapter & operator= (const DII_Invocation_Adapter &) = delete;
+    TAO::Exception_Data *ex_data_ {};
   };
 
   /**
@@ -130,11 +128,16 @@ namespace TAO
     : public Invocation_Adapter
   {
   public:
+    DII_Deferred_Invocation_Adapter () = delete;
+    DII_Deferred_Invocation_Adapter (DII_Deferred_Invocation_Adapter const &) = delete;
+    DII_Deferred_Invocation_Adapter &operator= (DII_Deferred_Invocation_Adapter const &) = delete;
+    DII_Deferred_Invocation_Adapter (DII_Deferred_Invocation_Adapter &&) = delete;
+    DII_Deferred_Invocation_Adapter &operator= (DII_Deferred_Invocation_Adapter &&) = delete;
     DII_Deferred_Invocation_Adapter (
         CORBA::Object *target,
         Argument **args,
         int arg_number,
-        const char *operation,
+        char const* operation,
         size_t op_len,
         int collocation_opportunity,
         TAO_ORB_Core *oc,
@@ -142,24 +145,24 @@ namespace TAO
         TAO::Invocation_Mode mode = TAO_DII_DEFERRED_INVOCATION);
 
     /// Invoke the target
-    virtual void invoke (const TAO::Exception_Data *ex, unsigned long ex_count);
+    void invoke (TAO::Exception_Data const* ex, unsigned long ex_count) override;
 
   protected:
-    virtual Invocation_Status invoke_twoway (
+    Invocation_Status invoke_twoway (
         TAO_Operation_Details &op,
         CORBA::Object_var &effective_target,
         Profile_Transport_Resolver &r,
         ACE_Time_Value *&max_wait_time,
-        Invocation_Retry_State *retry_state = 0);
+        Invocation_Retry_State *retry_state = nullptr) override;
 
-    virtual Invocation_Status invoke_collocated_i (
+    Invocation_Status invoke_collocated_i (
         TAO_Stub *stub,
         TAO_Operation_Details &details,
         CORBA::Object_var &effective_target,
-        Collocation_Strategy strat);
+        Collocation_Strategy strat) override;
 
   private:
-    CORBA::Request *request_;
+    CORBA::Request *request_ {};
 
     /// Reply dispatcher for the current Invocation.
     /// Use special autopointer like holder to prevent leaking memory from
@@ -180,20 +183,25 @@ namespace TAO
     : public Invocation_Adapter
   {
   public:
+    DII_Oneway_Invocation_Adapter () = delete;
+    DII_Oneway_Invocation_Adapter (DII_Oneway_Invocation_Adapter const &) = delete;
+    DII_Oneway_Invocation_Adapter &operator= (DII_Oneway_Invocation_Adapter const &) = delete;
+    DII_Oneway_Invocation_Adapter (DII_Oneway_Invocation_Adapter &&) = delete;
+    DII_Oneway_Invocation_Adapter &operator= (DII_Oneway_Invocation_Adapter &&) = delete;
     DII_Oneway_Invocation_Adapter (
        CORBA::Object *target,
        Argument **args,
        int arg_number,
-       const char *operation,
+       char const* operation,
        int op_len,
        TAO::Invocation_Mode mode = TAO_SYNCHRONOUS_INVOCATION);
 
   protected:
-    virtual Invocation_Status invoke_collocated_i (
+    Invocation_Status invoke_collocated_i (
         TAO_Stub *stub,
         TAO_Operation_Details &details,
         CORBA::Object_var &effective_target,
-        Collocation_Strategy strat);
+        Collocation_Strategy strat) override;
   };
 } // End namespace TAO
 

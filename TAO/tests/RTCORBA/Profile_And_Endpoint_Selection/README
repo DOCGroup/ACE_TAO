@@ -1,5 +1,3 @@
-
-
 This test exercises the profile and endpoint selection of the ORB.
 
 Server: The server creates a servant in a regular POA and another in
@@ -115,4 +113,3 @@ documented below:
       YES         YES        NO            YES         shmiop->iiop        iiop+shmiop
       YES         YES        NO            YES         iiop                iiop+shmiop
       YES         YES        NO            YES         shmiop              iiop+shmiop
-

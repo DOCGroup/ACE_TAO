@@ -1,6 +1,5 @@
 /**
  * @file LifespanPolicy.pidl
- *
  * @brief PIDL source for the PortableServer module.
  */
 

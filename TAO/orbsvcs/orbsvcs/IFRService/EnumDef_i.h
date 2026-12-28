@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    EnumDef_i.h
- *
- *  EnumDef servant class.
- *
+ *  @file EnumDef_i.h
+ *  @brief EnumDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_ENUMDEF_I_H
 #define TAO_ENUMDEF_I_H
@@ -35,28 +27,26 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IFRService_Export TAO_EnumDef_i : public virtual TAO_TypedefDef_i
 {
 public:
-  /// Constructor
-  TAO_EnumDef_i (TAO_Repository_i *repo);
+  explicit TAO_EnumDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_EnumDef_i ();
+  ~TAO_EnumDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 
   /// From IDLType_i's pure virtual function.
-  virtual CORBA::TypeCode_ptr type ();
+  CORBA::TypeCode_ptr type () override;
 
   /// From IDLType_i's pure virtual function.
-  virtual CORBA::TypeCode_ptr type_i ();
+  CORBA::TypeCode_ptr type_i () override;
 
   virtual CORBA::EnumMemberSeq *members ();
 
   CORBA::EnumMemberSeq *members_i ();
 
-  virtual void members (const CORBA::EnumMemberSeq &members);
+  virtual void members (CORBA::EnumMemberSeq const &members);
 
-  void members_i (const CORBA::EnumMemberSeq &members);
+  void members_i (CORBA::EnumMemberSeq const &members);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

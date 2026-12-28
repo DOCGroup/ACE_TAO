@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//==========================================================================
 /**
- *  @file    ATM_Params.h
- *
+ *  @file ATM_Params.h
  *  @author Joe Hoffert <joeh@cs.wustl.edu>
  */
-//==========================================================================
-
 
 #ifndef ACE_ATM_PARAMS_H
 #define ACE_ATM_PARAMS_H
@@ -26,25 +20,25 @@
 #if defined (ACE_HAS_FORE_ATM_XTI)
 #include "ace/TLI.h"
 #define ATM_PROTOCOL_DEFAULT 0
-typedef struct t_info Param_Info;
-typedef struct netbuf Param_Udata;
+using Param_Info = struct t_info;
+using Param_Udata = struct netbuf;
 #elif defined (ACE_HAS_FORE_ATM_WS2)
 #include "ace/SOCK.h"
 #define ATM_PROTOCOL_DEFAULT ATMPROTO_AAL5
 #define ACE_XTI_ATM_DEVICE ""
-typedef int Param_Info;
-typedef int Param_Udata;
+using Param_Info = int;
+using Param_Udata = int;
 #elif defined (ACE_HAS_LINUX_ATM)
 #include /**/ "atm.h"
 #define AF_ATM PF_ATMSVC
 #define ACE_XTI_ATM_DEVICE ""
 #define ATM_PROTOCOL_DEFAULT ATM_AAL5
-typedef int Param_Info;
-typedef int Param_Udata;
+using Param_Info = int;
+using Param_Udata = int;
 #else
 #define ACE_XTI_ATM_DEVICE ""
-typedef int Param_Info;
-typedef int Param_Udata;
+using Param_Info = int;
+using Param_Udata = int;
 #endif /* ACE_HAS_FORE_ATM_XTI || ACE_HAS_FORE_ATM_WS2 || ACE_HAS_LINUX_ATM */
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -60,15 +54,15 @@ class ACE_Export ACE_ATM_Params
 public:
   /**
    * Initialize the data members.  This class combines options from
-   * ACE_SOCK_Connector (@a protocol_family, @a protocol, <type>,
-   * @a protocol_info, <group>, and @a flags) and
-   * ACE_TLI_Connector (<device>, <info>, <rw_flag>, <oflag>, and <udata>)
+   * ACE_SOCK_Connector (@a protocol_family, @a protocol, @c type,
+   * @a protocol_info, @c group, and @a flags) and
+   * ACE_TLI_Connector (@c device, @c info, @c rw_flag, @c oflag, and @c udata)
    * so that either mechanism can be used transparently for ATM.
    */
   ACE_ATM_Params (int rw_flag = 1,
-                  const char device[] = ACE_XTI_ATM_DEVICE,
-                  Param_Info *info = 0,
-                  Param_Udata *udata = 0,
+                  char const device[] = ACE_XTI_ATM_DEVICE,
+                  Param_Info *info = nullptr,
+                  Param_Udata *udata = nullptr,
                   int oflag = O_RDWR,
                   int protocol_family = AF_ATM,
                   int protocol = ATM_PROTOCOL_DEFAULT,
@@ -78,14 +72,13 @@ public:
 #else
                   SOCK_RAW,
 #endif /* ACE_HAS_LINUX_ATM */
-                  ACE_Protocol_Info *protocol_info = 0,
+                  ACE_Protocol_Info *protocol_info = nullptr,
                   ACE_SOCK_GROUP g = 0,
                   u_long flags
                     = ACE_FLAG_MULTIPOINT_C_ROOT
                     | ACE_FLAG_MULTIPOINT_D_ROOT, // connector by default
                   int reuse_addr = 0);
 
-  /// Destructor.
   ~ACE_ATM_Params ();
 
   /// Get protocol family.
@@ -131,7 +124,7 @@ public:
   void set_reuse_addr (int);
 
   /// Get device.
-  const char* get_device () const;
+  char const* get_device () const;
 
   /// Get info.
   Param_Info* get_info () const;
@@ -186,7 +179,7 @@ private:
   int reuse_addr_;
 
   /// Device name for XTI/ATM connections.
-  const char *device_;
+  char const *device_;
 
   /// Info for XTI/ATM connections.
   Param_Info *info_;

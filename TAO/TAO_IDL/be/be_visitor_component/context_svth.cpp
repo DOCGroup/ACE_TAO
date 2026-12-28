@@ -1,25 +1,22 @@
-
-//=============================================================================
 /**
- *  @file    context_svth.cpp
+ *  @file context_svth.cpp
  *
- *  Visitor generating code for a context class in the
+ *  @brief Visitor generating code for a context class in the
  *  servant header.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "component.h"
+
+#include <string>
 
 be_visitor_context_svth::be_visitor_context_svth (be_visitor_context *ctx)
   : be_visitor_component_scope (ctx)
 {
 }
 
-be_visitor_context_svth::~be_visitor_context_svth ()
-{
-}
+be_visitor_context_svth::~be_visitor_context_svth () = default;
 
 int
 be_visitor_context_svth::visit_component (be_component *node)
@@ -30,19 +27,17 @@ be_visitor_context_svth::visit_component (be_component *node)
   node_ = node;
 
   AST_Decl *scope = ScopeAsDecl (node->defined_in ());
-  ACE_CString sname_str (scope->full_name ());
-  const char *sname = sname_str.c_str ();
+  std::string const sname_str (scope->full_name ());
 
   // No '_cxx_' prefix.
-  const char *lname =
-    node->original_local_name ()->get_string ();
+  std::string const& lname =
+    node->original_local_name ();
 
-  const char *global = (sname_str == "" ? "" : "::");
+  std::string const global = sname_str.empty () ? "" : "::";
 
   os_ << be_nl
       << "class " << lname << "_Servant;"
       << be_nl_2;
-
 
   os_ << "template <typename CONTAINER_TYPE, typename BASE>" << be_nl;
 
@@ -51,8 +46,8 @@ be_visitor_context_svth::visit_component (be_component *node)
   AST_Component * base = node->base_component ();
   if (base)
     {
-      const char *lbase_name =
-        base->original_local_name ()->get_string ();
+      std::string const& lbase_name =
+        base->original_local_name ();
 
       os_ << ": public " << global << "CIAO_" << base->flat_name ()
           << "_Impl::" << lbase_name << "_Context_T<CONTAINER_TYPE, BASE>";
@@ -61,7 +56,6 @@ be_visitor_context_svth::visit_component (be_component *node)
     {
       os_ << ": public BASE";
     }
-
 
   os_ << be_uidt_nl
       << "{" << be_nl
@@ -84,9 +78,9 @@ be_visitor_context_svth::visit_component (be_component *node)
 //       << "typedef base_type::component_type component_type;"
 //       << be_nl;
 
-  AST_Decl::NodeType nt = this->node_->node_type ();
+  AST_Decl::NodeType const nt = this->node_->node_type ();
   bool const is_connector = (nt == AST_Decl::NT_connector);
-  bool no_events = false;
+  bool no_events {};
 
   if (!is_connector)
     {
@@ -98,9 +92,9 @@ be_visitor_context_svth::visit_component (be_component *node)
 
   bool const de_facto = (is_connector || no_events);
 
-  os_ << "typedef ::CIAO::"
+  os_ << "using svnt_base_type = ::CIAO::"
       << (de_facto ? "Connector_" : "")
-      << "Servant_Impl_Base svnt_base_type;" << be_nl_2;
+      << "Servant_Impl_Base;" << be_nl_2;
 
   os_ << lname << "_Context_T (" << be_idt_nl
       << "::Components::CCMHome_ptr h," << be_nl
@@ -114,7 +108,7 @@ be_visitor_context_svth::visit_component (be_component *node)
       << "/** @name Operations and members for " << lname
       << " receptacles and event sources,"
       << be_nl
-      << " * defined in " << global << sname
+      << " * defined in " << global << sname_str
       << "::CCM_" << lname << "_Context." << be_nl << " */"
       << be_nl
       << "//@{";
@@ -146,11 +140,11 @@ be_visitor_context_svth::visit_connector (be_connector *node)
 int
 be_visitor_context_svth::visit_uses (be_uses *node)
 {
-  ACE_CString prefix (this->ctx_->port_prefix ());
+  std::string prefix (this->ctx_->port_prefix ());
   prefix += node->local_name ()->get_string ();
-  const char *port_name = prefix.c_str ();
+  std::string const& port_name = prefix;
 
-  const char *obj_name = node->uses_type ()->full_name ();
+  std::string const obj_name = node->uses_type ()->full_name ();
   bool const is_multiple = node->is_multiple ();
 
   os_ << be_uidt_nl << be_nl
@@ -196,11 +190,9 @@ be_visitor_context_svth::visit_uses (be_uses *node)
   if (is_multiple)
     {
       os_ << "/// Multiplex " << port_name << " connection." << be_nl
-          << "typedef std::map<ptrdiff_t," << be_nl
+          << "using " << tao_cg->upcase (port_name) << "_TABLE = std::map<ptrdiff_t," << be_nl
           << "                 ::"
-          << obj_name << "_var>" << be_idt_nl
-          << tao_cg->upcase (port_name)
-          << "_TABLE;" << be_uidt_nl
+          << obj_name << "_var>;" << be_uidt_nl
           << tao_cg->upcase (port_name) << "_TABLE "
           << "ciao_uses_" << port_name << "_;" << be_nl
           << "TAO_SYNCH_MUTEX " << port_name << "_lock_;";
@@ -218,8 +210,9 @@ be_visitor_context_svth::visit_uses (be_uses *node)
 int
 be_visitor_context_svth::visit_publishes (be_publishes *node)
 {
-  const char *obj_name = node->publishes_type ()->full_name ();
-  const char *port_name = node->local_name ()->get_string ();
+  std::string const obj_name = node->publishes_type ()->full_name ();
+  std::string const& port_name =
+    node->local_name ()->get_string ();
 
   os_ << be_uidt_nl << be_nl
       << "public:" << be_idt_nl
@@ -242,10 +235,9 @@ be_visitor_context_svth::visit_publishes (be_publishes *node)
   os_ << be_uidt_nl << be_nl
       << "protected:" << be_idt_nl;
 
-  os_ << "typedef std::map<ptrdiff_t," << be_nl
+  os_ << "using " << tao_cg->upcase (port_name) << "_TABLE = std::map<ptrdiff_t," << be_nl
       << "                 ::" << obj_name
-      << "Consumer_var>" << be_idt_nl
-      << tao_cg->upcase (port_name) << "_TABLE;" << be_uidt_nl
+      << "Consumer_var>;" << be_uidt_nl
       << tao_cg->upcase (port_name) << "_TABLE ciao_publishes_"
       << port_name << "_;" << be_nl
       << "TAO_SYNCH_MUTEX " << port_name << "_lock_;"
@@ -257,8 +249,9 @@ be_visitor_context_svth::visit_publishes (be_publishes *node)
 int
 be_visitor_context_svth::visit_emits (be_emits *node)
 {
-  const char *obj_name = node->emits_type ()->full_name ();
-  const char *port_name = node->local_name ()->get_string ();
+  std::string const obj_name = node->emits_type ()->full_name ();
+  std::string const& port_name =
+    node->local_name ()->get_string ();
 
   os_ << be_uidt_nl << be_nl
       << "public:" << be_idt_nl;

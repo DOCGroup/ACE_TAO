@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    interface_svts.cpp
+ *  @file interface_svts.cpp
  *
- *  Visitor generating code for Interfaces in the
+ *  @brief Visitor generating code for Interfaces in the
  *  CIAO template servant source file.
  *
  *  @author Marcel Smit
  */
-//=============================================================================
 
 #include "interface.h"
 
@@ -18,9 +15,7 @@ be_visitor_interface_svts::be_visitor_interface_svts (
 {
 }
 
-be_visitor_interface_svts::~be_visitor_interface_svts ()
-{
-}
+be_visitor_interface_svts::~be_visitor_interface_svts () = default;
 
 int
 be_visitor_interface_svts::visit_interface (be_interface *node)
@@ -59,5 +54,4 @@ be_visitor_interface_svts::visit_attribute (be_attribute *node)
 
   return v.visit_attribute (node);
 }
-
 

@@ -70,7 +70,9 @@ ACE_Streambuf_T<STREAM>::recv (char *buf,
   errno = ESUCCESS;
   ssize_t rval = peer_->recv (buf, len, flags, tv);
   if (errno == ETIME)
-    this->timeout_ = 1;
+    {
+      this->timeout_ = 1;
+    }
   return rval;
 }
 
@@ -84,7 +86,9 @@ ACE_Streambuf_T<STREAM>::recv_n (char *buf,
   errno = ESUCCESS;
   ssize_t rval = peer_->recv_n (buf, len, flags, tv);
   if (errno == ETIME)
-    this->timeout_ = 1;
+    {
+      this->timeout_ = 1;
+    }
   return rval;
 }
 
@@ -101,21 +105,21 @@ ACE_Streambuf_T<STREAM>::get_handle ()
 template <class STREAM>
 ACE_IOStream<STREAM>::ACE_IOStream (STREAM &stream,
                                     u_int streambuf_size)
-  : iostream (0),
+  : iostream (nullptr),
     STREAM (stream)
 {
   ACE_NEW (streambuf_,
-           ACE_Streambuf_T<STREAM> ((STREAM *) this,
+           ACE_Streambuf_T<STREAM> (static_cast<STREAM *> (this),
                                     streambuf_size));
   iostream::init (this->streambuf_);
 }
 
 template <class STREAM>
 ACE_IOStream<STREAM>::ACE_IOStream (u_int streambuf_size)
-  : iostream (0)
+  : iostream (nullptr)
 {
   ACE_NEW (this->streambuf_,
-           ACE_Streambuf_T<STREAM> ((STREAM *) this,
+           ACE_Streambuf_T<STREAM> (static_cast<STREAM *> (this),
                                     streambuf_size));
   iostream::init (this->streambuf_);
 }
@@ -146,8 +150,8 @@ ACE_IOStream<STREAM>::operator>> (ACE_Time_Value *&tv)
   return *this;
 }
 
-/// A simple string operator.  The base iostream has 'em for char* but
-/// that isn't always the best thing for a String.  If we don't provide
+/// A simple string operator. The base @c iostream has 'em for char* but
+/// that isn't always the best thing for @c String. If we don't provide
 /// our own here, we may not get what we want.
 template <class STREAM> ACE_IOStream<STREAM> &
 ACE_IOStream<STREAM>::operator>> (ACE_IOStream_String &v)
@@ -204,14 +208,18 @@ operator>> (STREAM &stream,
   // if we don't have a quote, append until we see space
   if (c != '"')
     for (str = c; stream.get (c) && !isspace (c); str += c)
-      continue;
+      {
+        continue;
+      }
   else
     for (; stream.get (c) && c != '"'; str += c)
       if (c == '\\')
         {
           stream.get (c);
           if (c != '"')
-            str += '\\';
+            {
+              str += '\\';
+            }
         }
 
   return stream;
@@ -226,7 +234,9 @@ operator<< (STREAM &stream,
   for (u_int i = 0; i < str.length (); ++i)
     {
       if (str[i] == '"')
-        stream.put ('\\');
+        {
+          stream.put ('\\');
+        }
       stream.put (str[i]);
     }
 

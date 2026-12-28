@@ -1,5 +1,3 @@
-
-
 This example shows the use of ORT Template by a simple application.
 
 Scenario:
@@ -17,7 +15,6 @@ Scenario:
 
 Files and Small Description
 =====================
-
 
 Gateway.idl			IDL for the Gateway
 

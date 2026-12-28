@@ -5,13 +5,12 @@ TAO_LB_Monitor_Signal_Handler::TAO_LB_Monitor_Signal_Handler (
   CORBA::ORB_ptr orb,
   PortableServer::POA_ptr poa,
   CosLoadBalancing::LoadManager_ptr load_manager,
-  const PortableGroup::Location & location)
+  PortableGroup::Location const & location)
   : TAO_LB_Signal_Handler (orb, poa),
     load_manager_ (CosLoadBalancing::LoadManager::_duplicate (load_manager)),
     location_ (location)
 {
 }
-
 
 int
 TAO_LB_Monitor_Signal_Handler::perform_cleanup (int signum)
@@ -25,7 +24,7 @@ TAO_LB_Monitor_Signal_Handler::perform_cleanup (int signum)
           this->load_manager_->remove_load_monitor (this->location_);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception");
 

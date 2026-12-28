@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/Strategies/UIOP_Factory.h"
 
 #if TAO_HAS_UIOP == 1
@@ -8,7 +7,7 @@
 #include "tao/ORB_Constants.h"
 #include "ace/OS_NS_strings.h"
 
-static const char prefix_[] = "uiop";
+static char const prefix_[] = "uiop";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -17,9 +16,7 @@ TAO_UIOP_Protocol_Factory::TAO_UIOP_Protocol_Factory ()
 {
 }
 
-TAO_UIOP_Protocol_Factory::~TAO_UIOP_Protocol_Factory ()
-{
-}
+TAO_UIOP_Protocol_Factory::~TAO_UIOP_Protocol_Factory () = default;
 
 int
 TAO_UIOP_Protocol_Factory::match_prefix (const ACE_CString &prefix)
@@ -28,7 +25,7 @@ TAO_UIOP_Protocol_Factory::match_prefix (const ACE_CString &prefix)
   return (ACE_OS::strcasecmp (prefix.c_str (), ::prefix_) == 0);
 }
 
-const char *
+char const *
 TAO_UIOP_Protocol_Factory::prefix () const
 {
   return ::prefix_;
@@ -43,11 +40,11 @@ TAO_UIOP_Protocol_Factory::options_delimiter () const
 TAO_Acceptor *
 TAO_UIOP_Protocol_Factory::make_acceptor ()
 {
-  TAO_Acceptor *acceptor = 0;
+  TAO_Acceptor *acceptor {};
 
   ACE_NEW_RETURN (acceptor,
                   TAO_UIOP_Acceptor,
-                  0);
+                  nullptr);
 
   return acceptor;
 }
@@ -61,11 +58,11 @@ TAO_UIOP_Protocol_Factory::init (int /* argc */, ACE_TCHAR* /* argv */ [])
 TAO_Connector *
 TAO_UIOP_Protocol_Factory::make_connector ()
 {
-  TAO_Connector *connector = 0;
+  TAO_Connector *connector {};
 
   ACE_NEW_RETURN (connector,
                   TAO_UIOP_Connector,
-                  0);
+                  nullptr);
 
   return connector;
 }
@@ -75,7 +72,6 @@ TAO_UIOP_Protocol_Factory::requires_explicit_endpoint () const
 {
   return 1;
 }
-
 
 ACE_STATIC_SVC_DEFINE (TAO_UIOP_Protocol_Factory,
                        ACE_TEXT ("UIOP_Factory"),
@@ -88,6 +84,5 @@ ACE_STATIC_SVC_DEFINE (TAO_UIOP_Protocol_Factory,
 ACE_FACTORY_DEFINE (TAO_Strategies, TAO_UIOP_Protocol_Factory)
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
 
 #endif  /* TAO_HAS_UIOP == 1 */

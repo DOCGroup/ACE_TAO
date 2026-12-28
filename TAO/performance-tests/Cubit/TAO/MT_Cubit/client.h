@@ -1,16 +1,10 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    client.h
- *
+ *  @file client.h
  *  @author Andy Gokhale
  *  @author Brian Mendel
  *  @author Sumedh Mungee
  *  @author Sergio Flores-Gaitan and Nagarajan Surendran.
  */
-//=============================================================================
-
 
 #include "ace/Task.h"
 
@@ -41,13 +35,14 @@ extern "C" STATUS vmeDevCreate (char *);
 class Client_i : public virtual MT_Priority
 {
 public:
-  ///constructor.
   Client_i ();
+  ~Client_i () override;
+  Client_i (Client_i const &) = delete;
+  Client_i (Client_i &&) = delete;
+  Client_i &operator= (Client_i const &) = delete;
+  Client_i &operator= (Client_i &&) = delete;
 
-  /// destructor.
-  virtual ~Client_i ();
-
-  /// Initialize the state of <Client_i>.
+  /// Initialize the state of @c Client_i.
   int init (int argc, ACE_TCHAR *argv[]);
 
   /// Run the tests.
@@ -106,7 +101,7 @@ private:
   Client *high_priority_client_;
 
   /// Array to hold pointers to the low priority tasks.
-  Client **low_priority_client_;
+  Client **low_priority_client_ {};
 
   /// Timer for timing the tests.
   ACE_High_Res_Timer timer_;
@@ -157,10 +152,10 @@ private:
   ACE_Time_Value delta_;
 
   /// number of command line arguments.
-  int argc_;
+  int argc_ {};
 
   /// command line argument array.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   /**
    * Create a separate manager for the client.  This allows the use of

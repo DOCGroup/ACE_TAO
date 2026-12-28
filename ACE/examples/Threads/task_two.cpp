@@ -11,7 +11,7 @@
 
 #if defined (ACE_HAS_THREADS)
 
-typedef ACE_Atomic_Op<ACE_Thread_Mutex, int> ATOMIC_INT;
+using ATOMIC_INT = ACE_Atomic_Op<ACE_Thread_Mutex, int>;
 
 static int zero = 0;
 static ATOMIC_INT task_count (zero);
@@ -21,20 +21,20 @@ static ATOMIC_INT wait_count (zero);
 static int n_threads = 0;
 
 // Default number of tasks.
-static const int default_threads = ACE_DEFAULT_THREADS;
+static constexpr int default_threads = ACE_DEFAULT_THREADS;
 
 // Default number of times to run the test.
-static const int default_iterations = 1000;
+static constexpr int default_iterations = 1000;
 
 class Task_Test : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual int open (void *args = 0);
-  virtual int close (u_long flags = 0);
+  int open (void *args = nullptr) override;
+  int close (u_long flags = 0) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
-  virtual int svc ();
+  int svc () override;
 
 private:
   static ACE_Thread_Mutex lock_;
@@ -76,9 +76,13 @@ Task_Test::svc ()
 
   for (;;)
     if (max_count >= n_threads)
+    {
       break;
+    }
     else
+    {
       ACE_Thread::yield ();
+    }
 
   ACE_DEBUG ((LM_DEBUG, "(%t) svc: finished waiting\n"));
   return 0;
@@ -92,7 +96,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   Task_Test **task_array = new Task_Test *[n_threads];
 
-  for (int i = 1; i <= n_iterations; i++)
+  for (int i = 1; i <= n_iterations; ++i)
     {
       ACE_DEBUG ((LM_DEBUG, "(%t) iteration = %d, max_count %d\n",
                   i, max_count.value ()));
@@ -102,7 +106,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   n_threads, n_threads == 1 ? "" : "s"));
 
       // Launch the new tasks.
-      for (int j = 0; j < n_threads; j++)
+      for (int j = 0; j < n_threads; ++j)
         {
           task_array[j] = new Task_Test;
           // Activate the task, i.e., make it an active object.
@@ -111,23 +115,27 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Wait for initialization to kick in.
       while (max_count == 0)
+      {
         ACE_Thread::yield ();
+      }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) waiting for threads to finish\n"));
 
       // Wait for the threads to finish this iteration.
       while (max_count != n_threads && wait_count != 0)
+      {
         ACE_Thread::yield ();
+      }
 
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) iteration %d finished, max_count %d, wait_count %d, waiting for tasks to exit\n",
                   i, max_count.value (), wait_count.value ()));
 
       // Wait for all the tasks to exit.
-          ACE_Thread_Manager::instance ()->wait ();
+      ACE_Thread_Manager::instance ()->wait ();
 
       // Delete the existing tasks.
-      for (int k = 0; k < n_threads; k++)
+      for (int k = 0; k < n_threads; ++k)
         delete task_array[k];
     }
 

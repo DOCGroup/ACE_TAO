@@ -5,9 +5,7 @@
 #include "ace/OS_NS_sys_select.h"
 #include "ace/Signal.h"
 
-Event_Channel::~Event_Channel ()
-{
-}
+Event_Channel::~Event_Channel () = default;
 
 #if defined (_MSC_VER)
 #  pragma warning (push)
@@ -35,28 +33,32 @@ Event_Channel::compute_performance_statistics ()
       != Options::REACTIVE)
     {
       if (ACE_Thread_Manager::instance ()->suspend_all () == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%t) %p\n",
-                           "suspend_all"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%t) %p\n",
+                             "suspend_all"),
+                            -1);
+        }
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) suspending all threads..."));
     }
 
-  size_t total_bytes_in = 0;
-  size_t total_bytes_out = 0;
+  size_t total_bytes_in {};
+  size_t total_bytes_out {};
 
   // Iterate through the connection map summing up the number of bytes
   // sent/received.
 
-  for (CONNECTION_MAP_ENTRY *me = 0;
+  for (CONNECTION_MAP_ENTRY *me {};
        cmi.next (me) != 0;
        cmi.advance ())
     {
       Connection_Handler *connection_handler = me->int_id_;
 
       if (connection_handler->connection_role () == 'C')
-        total_bytes_out += connection_handler->total_bytes ();
+        {
+          total_bytes_out += connection_handler->total_bytes ();
+        }
       else // connection_handler->connection_role () == 'S'
         total_bytes_in += connection_handler->total_bytes ();
     }
@@ -83,21 +85,22 @@ Event_Channel::compute_performance_statistics ()
       != Options::REACTIVE)
     {
       if (ACE_Thread_Manager::instance ()->resume_all () == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%t) %p\n",
-                           "resume_all"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%t) %p\n",
+                             "resume_all"),
+                            -1);
+        }
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) resuming all threads..."));
     }
-
 
   return 0;
 }
 
 int
-Event_Channel::handle_timeout (const ACE_Time_Value &,
-                               const void *)
+Event_Channel::handle_timeout (ACE_Time_Value const &,
+                               void const *)
 {
   // This is called periodically to compute performance statistics.
   return this->compute_performance_statistics ();
@@ -153,18 +156,19 @@ Event_Channel::subscription_event (ACE_Message_Block *data)
 
   for (ACE_INT32 i = 0;
        i < subscription->total_consumers_;
-       i++)
-    ACE_DEBUG ((LM_DEBUG,
-                "(%t) consumers_[%d] = %d\n",
-                i,
-                subscription->consumers_[i]));
+       ++i)
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "(%t) consumers_[%d] = %d\n",
+                  i, subscription->consumers_[i]));
+    }
 }
 
 void
 Event_Channel::routing_event (Event_Key *forwarding_address,
                               ACE_Message_Block *data)
 {
-  Consumer_Dispatch_Set *dispatch_set = 0;
+  Consumer_Dispatch_Set *dispatch_set {};
 
   // Initialize the <dispatch_set> to points to the set of Consumers
   // associated with this forwarding address.
@@ -180,8 +184,10 @@ Event_Channel::routing_event (Event_Key *forwarding_address,
     {
       // Check to see if there are any consumers.
       if (dispatch_set->size () == 0)
-        ACE_DEBUG ((LM_WARNING,
-                    "there are no active consumers for this event currently\n"));
+        {
+          ACE_DEBUG ((LM_WARNING,
+                      "there are no active consumers for this event currently\n"));
+        }
 
       else // There are consumers, so forward the event.
         {
@@ -193,7 +199,7 @@ Event_Channel::routing_event (Event_Key *forwarding_address,
           // multi-threaded configuration.
           data->locking_strategy (Options::instance ()->locking_strategy ());
 
-          for (Connection_Handler **connection_handler = 0;
+          for (Connection_Handler **connection_handler {};
                dsi.next (connection_handler) != 0;
                dsi.advance ())
             {
@@ -215,10 +221,12 @@ Event_Channel::routing_event (Event_Key *forwarding_address,
                                     "(%t) %p\n",
                                     "gateway is flow controlled, so we're dropping events"));
                       else
-                        ACE_ERROR ((LM_ERROR,
-                                    "(%t) %p transmission error to peer %d\n",
-                                    "put",
-                                    (*connection_handler)->connection_id ()));
+                        {
+                          ACE_ERROR ((LM_ERROR,
+                                      "(%t) %p transmission error to peer %d\n",
+                                      "put",
+                                      (*connection_handler)->connection_id ()));
+                        }
 
                       // We are responsible for releasing an
                       // ACE_Message_Block if failures occur.
@@ -241,9 +249,13 @@ Event_Channel::initiate_connection_connection (Connection_Handler *connection_ha
     // initiated by block mode (synch mode) directly.
     synch_options = ACE_Synch_Options::synch;
   else if (Options::instance ()->blocking_semantics () == ACE_NONBLOCK)
-    synch_options = ACE_Synch_Options::asynch;
+    {
+      synch_options = ACE_Synch_Options::asynch;
+    }
   else
-    synch_options = ACE_Synch_Options::synch;
+    {
+      synch_options = ACE_Synch_Options::synch;
+    }
 
   return this->connector_.initiate_connection (connection_handler,
                                                synch_options);
@@ -252,9 +264,7 @@ Event_Channel::initiate_connection_connection (Connection_Handler *connection_ha
 int
 Event_Channel::complete_connection_connection (Connection_Handler *connection_handler)
 {
-  int option = connection_handler->connection_role () == 'S'
-    ? SO_RCVBUF
-    : SO_SNDBUF;
+  int const option = connection_handler->connection_role () == 'S' ? SO_RCVBUF : SO_SNDBUF;
   int socket_queue_size =
     Options::instance ()->socket_queue_size ();
 
@@ -263,9 +273,11 @@ Event_Channel::complete_connection_connection (Connection_Handler *connection_ha
                                                 option,
                                                 &socket_queue_size,
                                                 sizeof (int)) == -1)
-      ACE_ERROR ((LM_ERROR,
-                  "(%t) %p\n",
-                  "set_option"));
+      {
+        ACE_ERROR ((LM_ERROR,
+                    "(%t) %p\n",
+                    "set_option"));
+      }
 
   connection_handler->thr_mgr (ACE_Thread_Manager::instance ());
 
@@ -279,14 +291,16 @@ Event_Channel::complete_connection_connection (Connection_Handler *connection_ha
 
   // Send the connection id to the peerd.
 
-  ssize_t const n = connection_handler->peer ().send ((const void *) &id,
+  ssize_t const n = connection_handler->peer ().send (&id,
                                                 sizeof id);
 
   if (n != (ssize_t) sizeof id)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%t) %p\n",
-                      n == 0 ? "peer has closed down unexpectedly" : "send"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%t) %p\n",
+                         n == 0 ? "peer has closed down unexpectedly" : "send"),
+                        -1);
+    }
   return 0;
 }
 
@@ -310,12 +324,14 @@ Event_Channel::reinitiate_connection_connection (Connection_Handler *connection_
       ACE_Time_Value const timeout (connection_handler->timeout ());
       if (ACE_Reactor::instance ()->schedule_timer
           (connection_handler,
-           0,
+           nullptr,
            timeout) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%t) %p\n",
-                           "schedule_timer"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%t) %p\n",
+                             "schedule_timer"),
+                            -1);
+        }
     }
   return 0;
 }
@@ -350,14 +366,16 @@ Event_Channel::initiate_connector ()
       // Iterate through the Consumer Map connecting all the
       // Connection_Handlers.
 
-      for (CONNECTION_MAP_ENTRY *me = 0;
+      for (CONNECTION_MAP_ENTRY *me {};
            cmi.next (me) != 0;
            cmi.advance ())
         {
           Connection_Handler *connection_handler = me->int_id_;
 
           if (this->initiate_connection_connection (connection_handler) == -1)
-            continue; // Failures are handled elsewhere...
+            {
+              continue; // Failures are handled elsewhere...
+            }
         }
     }
 }
@@ -376,14 +394,18 @@ Event_Channel::initiate_acceptors ()
           (consumer_addr,
            ACE_Reactor::instance (),
            Options::instance ()->blocking_semantics ()) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "cannot register acceptor"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "cannot register acceptor"),
+                            -1);
+        }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    "accepting Consumers at %d\n",
-                    Options::instance ()->consumer_acceptor_port ()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "accepting Consumers at %d\n",
+                      Options::instance ()->consumer_acceptor_port ()));
+        }
     }
   if (Options::instance ()->enabled (Options::SUPPLIER_ACCEPTOR))
     {
@@ -393,14 +415,18 @@ Event_Channel::initiate_acceptors ()
           (supplier_addr,
            ACE_Reactor::instance (),
            Options::instance ()->blocking_semantics ()) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "cannot register acceptor"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "cannot register acceptor"),
+                            -1);
+        }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    "accepting Suppliers at %d\n",
-                    Options::instance ()->supplier_acceptor_port ()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "accepting Suppliers at %d\n",
+                      Options::instance ()->supplier_acceptor_port ()));
+        }
     }
 
   return 0;
@@ -415,10 +441,12 @@ Event_Channel::close (u_long)
   if (Options::instance ()->threading_strategy () != Options::REACTIVE)
     {
       if (ACE_Thread_Manager::instance ()->suspend_all () == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%t) %p\n",
-                           "suspend_all"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%t) %p\n",
+                             "suspend_all"),
+                            -1);
+        }
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) suspending all threads\n"));
     }
@@ -429,7 +457,7 @@ Event_Channel::close (u_long)
 
     // Iterate over all the handlers and shut them down.
 
-    for (CONNECTION_MAP_ENTRY *me = 0; // It's safe to reset me to 0.
+    for (CONNECTION_MAP_ENTRY *me {}; // It's safe to reset me to 0.
          cmi.next (me) != 0;
          cmi.advance ())
       {
@@ -442,7 +470,9 @@ Event_Channel::close (u_long)
         // If have no this statement, the gatewayd will abort when exiting
         // with some Consumer/Supplier not connected.
         if (connection_handler->state()==Connection_Handler::CONNECTING)
+        {
           this->cancel_connection_connection(connection_handler);
+        }
         // Mark Connection_Handler as DISCONNECTING so we don't try to
         // reconnect...
         connection_handler->state (Connection_Handler::DISCONNECTING);
@@ -462,7 +492,7 @@ Event_Channel::close (u_long)
   {
     CONNECTION_MAP_ITERATOR cmi (this->connection_map_);
 
-    for (CONNECTION_MAP_ENTRY *me = 0; // It's safe to reset me to 0.
+    for (CONNECTION_MAP_ENTRY *me {}; // It's safe to reset me to 0.
          cmi.next (me) != 0;
          cmi.advance ())
       {
@@ -487,8 +517,7 @@ Event_Channel::find_proxy (ACE_INT32 connection_id,
 int
 Event_Channel::bind_proxy (Connection_Handler *connection_handler)
 {
-  int result = this->connection_map_.bind (connection_handler->connection_id (),
-                                           connection_handler);
+  int const result = this->connection_map_.bind (connection_handler->connection_id (), connection_handler);
 
   switch (result)
     {
@@ -520,10 +549,10 @@ Event_Channel::bind_proxy (Connection_Handler *connection_handler)
 }
 
 int
-Event_Channel::subscribe (const Event_Key &event_addr,
+Event_Channel::subscribe (Event_Key const &event_addr,
                           Consumer_Dispatch_Set *cds)
 {
-  int result = this->efd_.bind (event_addr, cds);
+  int const result = this->efd_.bind (event_addr, cds);
 
   // Bind with consumer map, keyed by peer address.
   switch (result)
@@ -559,7 +588,7 @@ int
 Event_Channel::open (void *)
 {
   // Ignore <SIGPIPE> so each <Consumer_Handler> can handle it.
-  ACE_Sig_Action sig ((ACE_SignalHandler) SIG_IGN, SIGPIPE);
+  ACE_Sig_Action const sig ((ACE_SignalHandler) SIG_IGN, SIGPIPE);
   ACE_UNUSED_ARG (sig);
 
   // Actively initiate Peer connections.
@@ -567,7 +596,9 @@ Event_Channel::open (void *)
 
   // Passively initiate Peer acceptor.
   if (this->initiate_acceptors () == -1)
+  {
     return -1;
+  }
 
   // If we're not running reactively, then we need to make sure that
   // <ACE_Message_Block> reference counting operations are

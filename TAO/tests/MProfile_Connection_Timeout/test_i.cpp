@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "test_i.h"
 
 // part of the famous caesium 133 atom transition for a
@@ -24,7 +23,6 @@ Simple_Server_i::remote_call ()
 
   return freq;
 }
-
 
 void
 Simple_Server_i::shutdown ()

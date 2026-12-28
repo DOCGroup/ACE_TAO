@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     objectid.h
- *
- *  ObjectIds redefined for TAO and recognized by CORBA
- *
+ *  @file objectid.h
+ *  @brief ObjectIds redefined for TAO and recognized by CORBA
  *  @author  Chris Cleeland
  *  @author  Douglas C. Schmidt
  */
-//=============================================================================
 
 #ifndef TAO_OBJECTID_H
 #define TAO_OBJECTID_H

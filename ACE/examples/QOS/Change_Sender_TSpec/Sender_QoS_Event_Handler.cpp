@@ -1,35 +1,20 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    Sender_QoS_Event_Handler.cpp
- *
+ *  @file Sender_QoS_Event_Handler.cpp
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "Sender_QoS_Event_Handler.h"
+#include <cstring>
 #include "ace/Log_Msg.h"
+#include <memory>
 
 #include "Fill_ACE_QoS.h"
 
-// Constructor.
-Sender_QoS_Event_Handler::Sender_QoS_Event_Handler ()
-{
-}
-
-// Constructor.
 Sender_QoS_Event_Handler::Sender_QoS_Event_Handler (const ACE_SOCK_Dgram_Mcast_QoS
                                                     &dgram_mcast_qos,
                                                     ACE_QoS_Session *qos_session)
   : dgram_mcast_qos_ (dgram_mcast_qos),
     qos_session_ (qos_session)
-{
-}
-
-// Destructor.
-Sender_QoS_Event_Handler::~Sender_QoS_Event_Handler ()
 {
 }
 
@@ -59,15 +44,19 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
   // Win2K example.
 
   if (this->qos_session_->update_qos () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Error in updating QoS\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Error in updating QoS\n"),
+                        -1);
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                " Updating QOS succeeds.\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  " Updating QOS succeeds.\n"));
+    }
 
   // Now proactively query the QoS object for QoS.
-  ACE_QoS ace_get_qos = this->qos_session_->qos ();
+  ACE_QoS const ace_get_qos = this->qos_session_->qos ();
 
   ACE_DEBUG ((LM_DEBUG,
               "\nReceiving Flowspec :\t\t\tSending Flowspec :\n\n"
@@ -116,9 +105,9 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
   const char* msg = "Hello sent on a QoS enabled session !!\n";
   iovec iov[1];
   iov[0].iov_base = const_cast<char *>(msg);
-  iov[0].iov_len = ACE_OS::strlen(msg);
+  iov[0].iov_len = std::strlen(msg);
 
-  size_t bytes_sent = 0;
+  size_t bytes_sent {};
 
   // Send "Hello" to the QoS session address to which the receiver has
   // subscribed.
@@ -127,20 +116,24 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
                                    bytes_sent,
                                    0,
                                    this->qos_session_->dest_addr (),
-                                   0,
-                                   0) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Error in dgram_mcast.send ()\n"),
-                      -1);
+                                   nullptr,
+                                   nullptr) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Error in dgram_mcast.send ()\n"),
+                        -1);
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                "Using ACE_OS::sendto () : Bytes sent : %d",
-                bytes_sent));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Using ACE_OS::sendto () : Bytes sent : %d",
+                  bytes_sent));
+    }
 
   //
   // create a dynamic flow spec on each callback to test QoS retransmits
   //
-  ACE_CString flow_id ("flow_id");
+  ACE_CString const flow_id ("flow_id");
 
   Fill_ACE_QoS flow_spec_list;
   ACE_DEBUG ((LM_DEBUG,
@@ -180,13 +173,17 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
   //
   ACE_QoS another_qos_sender;
   if (flow_spec_list.fill_simplex_sender_qos (another_qos_sender,
-                                              flow_id) !=0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to fill handler-simplex sender qos\n"),
-                      -1);
+                                              flow_id) != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to fill handler-simplex sender qos\n"),
+                        -1);
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                "Successfully built a new flowspec in handle_qos!\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Successfully built a new flowspec in handle_qos!\n"));
+    }
 
   //
   // change the qos for the current session
@@ -198,15 +195,19 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
 
   // Set the QoS for the session. Replaces the ioctl () call that
   // was being made previously.
-  if (this->qos_session_->qos (&this->dgram_mcast_qos_,
-                               &qos_manager,
+  if (this->qos_session_->qos (std::addressof (this->dgram_mcast_qos_),
+                               std::addressof (qos_manager),
                                another_qos_sender) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to set QoS\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to set QoS\n"),
+                        -1);
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                "Setting QOS succeeds.\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Setting QOS succeeds.\n"));
+    }
 
 
   // ACE_SOCK_Dgram_Mcast_QoS dgram_mcast_qos_;

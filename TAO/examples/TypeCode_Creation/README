@@ -1,10 +1,8 @@
-
-
 Normally, a typecode is created at compile time by the
 IDL compiler for each declaration in an IDL file, or at
-runtime by the  Interface Repository. However, in some
+runtime by the Interface Repository. However, in some
 situations, such as a bridge between ORBs, a typecode may
-have to be  created without any knowledge of the IDL and outside
+have to be created without any knowledge of the IDL and outside
 any Interface Repository. In such cases, the typecode
 creation methods of the pseudo-object CORBA::ORB are used.
 

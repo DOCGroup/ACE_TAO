@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    preempt.cpp
+ *  @file preempt.cpp
  *
- *    This is a simple test to illustrate OS thread preemption.  One
+ *    @brief This is a simple test to illustrate OS thread preemption.  One
  *    ore more high priority threads periodically (every half
  *    second, by default) reads the clock.  They use select () to
  *    block for that duration.  Meanwhile, a low priority thread
@@ -22,8 +20,6 @@
  *
  *  @author David L. Levine
  */
-//=============================================================================
-
 
 #include "ace/OS_main.h"
 #include "ace/ACE.h"
@@ -34,10 +30,11 @@
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 #if defined (ACE_HAS_THREADS) || ! defined (ACE_LACKS_FORK)
 
-static const char usage [] = "[-? |\n"
+static char const usage [] = "[-? |\n"
 #if defined (ACE_HAS_THREADS)
                             "       [-f use fork instead of spawn]\n"
 #endif /* ACE_HAS_THREADS */
@@ -49,7 +46,7 @@ static const char usage [] = "[-? |\n"
 
 // Configuration options.
 #if defined (ACE_HAS_THREADS)
-u_int use_fork = 0;
+u_int use_fork {};
 #else  /* ! ACE_HAS_THREADS */
 u_int use_fork = 1;
 #endif /* ! ACE_HAS_THREADS */
@@ -58,7 +55,7 @@ u_int high_priority_tasks = 1;
 u_int low_iterations = 25000;  /* Big enough to keep the low priority task
                                   cranking for a while */
 u_long read_period = 500000; /* usec */
-u_int low_yield = 0;
+u_int low_yield {};
 
 // To permit calculation of relative times.
 ACE_hrtime_t starttime;
@@ -73,14 +70,18 @@ ACE_hrtime_t starttime;
 class High_Priority_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
+  High_Priority_Task (High_Priority_Task const &) = delete;
+  High_Priority_Task &operator= (High_Priority_Task const &) = delete;
+  High_Priority_Task (High_Priority_Task &&) = delete;
+  High_Priority_Task &operator= (High_Priority_Task &&) = delete;
   High_Priority_Task ();
-  ~High_Priority_Task ();
+  ~High_Priority_Task () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  int open (void *);
+  int open (void *) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
-  int svc ();
+  int svc () override;
   int done () const { return done_; }
   void print_times () const;
 
@@ -113,17 +114,19 @@ High_Priority_Task::open (void *)
 {
   if (use_fork == 1)
     {
-      ACE_hthread_t thr_handle;
+      ACE_hthread_t thr_handle {};
       ACE_Thread::self (thr_handle);
 
       if (ACE_Thread::setprio (thr_handle, priority_) == -1)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "setprio failed"), -1);
+      }
 
       return svc ();
     }
   else
     {
-      long flags = THR_BOUND | THR_NEW_LWP | THR_SCHED_FIFO;
+      long const flags = THR_BOUND | THR_NEW_LWP | THR_SCHED_FIFO;
 
       // Become an active object.
       if (this->activate (flags, 1, 0, this->priority_) == -1)
@@ -139,12 +142,14 @@ High_Priority_Task::open (void *)
 int
 High_Priority_Task::svc ()
 {
-  ACE_hthread_t thr_handle;
+  ACE_hthread_t thr_handle {};
   ACE_Thread::self (thr_handle);
-  int prio;
+  int prio {};
 
   if (ACE_Thread::getprio (thr_handle, prio) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "getprio failed"), -1);
+  }
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) High: prio = %d, priority_ = %d\n",
               prio, this->priority_));
@@ -155,9 +160,9 @@ High_Priority_Task::svc ()
 
   for (u_int i = 0; i < high_iterations; ++i)
     {
-      time_ [i] = (u_long) ((ACE_OS::gethrtime () - starttime)/
-                            (ACE_UINT32) 1000000u);
-      ACE_OS::select (0, 0, 0, 0, &pause);
+      time_ [i] = static_cast<u_long> ((ACE_OS::gethrtime () - starttime) /
+                                       static_cast<ACE_UINT32> (1000000u));
+      ACE_OS::select (0, nullptr, nullptr, nullptr, std::addressof (pause));
     }
 
   done_ = 1;
@@ -175,7 +180,6 @@ High_Priority_Task::print_times () const
     }
 }
 
-
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 // class Low_Priority_Task
@@ -185,21 +189,25 @@ High_Priority_Task::print_times () const
 class Low_Priority_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
-  Low_Priority_Task (const High_Priority_Task &);
+  Low_Priority_Task (Low_Priority_Task const &) = delete;
+  Low_Priority_Task &operator= (Low_Priority_Task const &) = delete;
+  Low_Priority_Task (Low_Priority_Task &&) = delete;
+  Low_Priority_Task &operator= (Low_Priority_Task &&) = delete;
+  Low_Priority_Task () = delete;
+  Low_Priority_Task (High_Priority_Task const &);
 
   //FUZZ: disable check_for_lack_ACE_OS
-  int open (void *);
+  int open (void *) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
-  int svc ();
+  int svc () override;
 
 private:
   int priority_;
-  const High_Priority_Task &high_priority_task_;
+  High_Priority_Task const& high_priority_task_;
 };
 
-Low_Priority_Task::Low_Priority_Task (
-  const High_Priority_Task &high_priority_task)
+Low_Priority_Task::Low_Priority_Task (High_Priority_Task const& high_priority_task)
   : ACE_Task<ACE_SYNCH> (ACE_Thread_Manager::instance ()),
     priority_ (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO,
                                                ACE_SCOPE_THREAD)),
@@ -212,23 +220,27 @@ Low_Priority_Task::open (void *)
 {
   if (use_fork == 1)
     {
-      ACE_hthread_t thr_handle;
+      ACE_hthread_t thr_handle {};
       ACE_Thread::self (thr_handle);
 
       if (ACE_Thread::setprio (thr_handle, priority_) == -1)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "setprio failed"), -1);
+      }
 
       return svc ();
     }
   else
     {
-  long flags = THR_BOUND | THR_NEW_LWP | THR_SCHED_FIFO;
+      long const flags = THR_BOUND | THR_NEW_LWP | THR_SCHED_FIFO;
 
-  // Become an active object.
+      // Become an active object.
   if (this->activate (flags, 1, 0, this->priority_) == -1)
+  {
     ACE_ERROR ((LM_ERROR,
                 "(%P|%t) task activation failed, exiting!\n%a",
                 -1));
+  }
   return 0;
     }
 }
@@ -236,19 +248,21 @@ Low_Priority_Task::open (void *)
 int
 Low_Priority_Task::svc ()
 {
-  ACE_hthread_t thr_handle;
+  ACE_hthread_t thr_handle {};
   ACE_Thread::self (thr_handle);
-  int prio;
+  int prio {};
 
   if (ACE_Thread::getprio (thr_handle, prio) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "getprio failed"), -1);
+  }
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Low: prio = %d, priority_ = %d\n",
               prio, this->priority_));
 
   ACE_ASSERT (this->priority_ == prio);
 
-  u_long iterations = 0;
+  u_long iterations {};
 
   // Chew up CPU for the entire interval.
   for (;
@@ -261,14 +275,15 @@ Low_Priority_Task::svc ()
                      n/2 /* max_factor */);
 
       if (low_yield)
+      {
         ACE_OS::thr_yield ();
+      }
     }
 
   ACE_DEBUG ((LM_INFO, "Low completed %u iterations\n", iterations));
 
   return 0;
 }
-
 
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
@@ -290,14 +305,18 @@ get_options (int argc, ACE_TCHAR *argv[])
       if (ACE_OS::atoi (get_opt.opt_arg ()) >= 2)
         high_iterations = ACE_OS::atoi (get_opt.opt_arg ());
       else
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "%n: high iterations must be >= 2\n"),
                           -1);
+      }
       break;
     case 'l':
       if (ACE_OS::atoi (get_opt.opt_arg ()) >= 2)
         low_iterations = ACE_OS::atoi (get_opt.opt_arg ());
       else
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "%n: low iterations must be >= 2\n"), -1);
+      }
       break;
     case 'n':
       if (ACE_OS::atoi (get_opt.opt_arg ()) >= 1)
@@ -340,7 +359,6 @@ get_options (int argc, ACE_TCHAR *argv[])
 
 #endif /* ACE_HAS_THREADS || ! ACE_LACKS_FORK */
 
-
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 // function main
@@ -357,7 +375,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   u_int i;
 
   if (get_options (argc, argv))
+  {
     ACE_OS::exit (-1);
+  }
 
   // Enable FIFO scheduling
   if (ACE_OS::sched_params (
@@ -367,11 +387,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_SCOPE_PROCESS)) != 0)
     {
       if (ACE_OS::last_error () == EPERM)
+      {
         ACE_DEBUG ((LM_MAX, "preempt: user is not superuser, "
                     "so remain in time-sharing class\n"));
+      }
       else
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "%n: ACE_OS::sched_params failed\n%a"),
                           -1);
+      }
     }
 
   High_Priority_Task *high_priority_task;
@@ -390,7 +414,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   starttime = ACE_OS::gethrtime ();
 
   // Spawn the threads/processes . . .
-  pid_t child = 0;
+  pid_t child {};
   if (use_fork == 1)
     {
       switch ((child = ACE_OS::fork (ACE_TEXT("preempt-low_priority_process"))))
@@ -400,13 +424,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           return -1;
         case 0: // In child
           {
-            low_priority_task.open (0);
+            low_priority_task.open (nullptr);
             break;
           }
         default: // In parent
           for (i = 0; i < high_priority_tasks; ++i)
             {
-              high_priority_task[i].open (0);
+              high_priority_task[i].open (nullptr);
             }
           break;
         }
@@ -415,9 +439,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       for (i = 0; i < high_priority_tasks; ++i)
         {
-          high_priority_task[i].open (0);
+          high_priority_task[i].open (nullptr);
         }
-      low_priority_task.open (0);
+      low_priority_task.open (nullptr);
 
 #if defined (ACE_HAS_THREADS)
      // Wait for all threads to exit.

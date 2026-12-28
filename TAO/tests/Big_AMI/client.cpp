@@ -1,21 +1,16 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
- *
- *  A very simple client which uses the AMI callback model.
- *
+ *  @file client.cpp
+ *  @brief A very simple client which uses the AMI callback model.
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 
 #include "ami_testS.h"
+#include <memory>
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 int niterations = 5;
 int shutdown_flag = 0;
 int debug = 1;
@@ -25,7 +20,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("db:k:i:x"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -64,11 +59,12 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Handler : public POA_A::AMI_AMI_TestHandler
 {
 public:
-  /// Constructor.
   Handler () : reply_count_ (0) {};
-
-  /// Destructor.
-  ~Handler () = default;
+  ~Handler () override = default;
+  Handler (Handler const &) = delete;
+  Handler &operator= (Handler const &) = delete;
+  Handler (Handler &&) = delete;
+  Handler &operator= (Handler &&) = delete;
 
   /// Get the reply count
   long reply_count () const
@@ -77,7 +73,7 @@ public:
   }
 
   void foo (CORBA::Long ami_return_val,
-            CORBA::Long out_l)
+            CORBA::Long out_l) override
     {
       ++reply_count_;
       if (debug)
@@ -89,7 +85,7 @@ public:
         }
     };
 
-  void foo_excep (::Messaging::ExceptionHolder * excep_holder)
+  void foo_excep (::Messaging::ExceptionHolder *excep_holder) override
     {
       ++reply_count_;
 
@@ -100,7 +96,7 @@ public:
         {
           excep_holder->raise_exception ();
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const &)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "... caught the wrong exception -> ERROR\n"));
@@ -131,13 +127,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       poa_manager_var->activate ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // We reuse the object_var smart pointer!
-      CORBA::Object_var ior_object = orb->string_to_object (ior);
+      CORBA::Object_var const ior_object = orb->string_to_object (ior);
 
-      A::AMI_Test_var ami_test_var =
-        A::AMI_Test::_narrow (ior_object.in ());
+      A::AMI_Test_var const ami_test_var = A::AMI_Test::_narrow (ior_object.in ());
 
       if (CORBA::is_nil (ami_test_var.in ()))
         {
@@ -150,7 +147,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Instantiate the ReplyHandler and register that with the POA.
       Handler handler;
       PortableServer::ObjectId_var id =
-        poa_var->activate_object (&handler);
+        poa_var->activate_object (std::addressof (handler));
 
       CORBA::Object_var object = poa_var->id_to_reference (id.in ());
 
@@ -194,10 +191,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       "Issuing a synchronous method to collect the AMI replies\n"));
         }
 
-      CORBA::Long number = ami_test_var->foo (l,
-                                              l,
-                                              "Let's talk SMI.",
-                                              payload);
+      CORBA::Long const number = ami_test_var->foo (l, l, "Let's talk SMI.", payload);
 
       if (debug)
         {
@@ -211,12 +205,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ami_test_var->shutdown ();
         }
 
-      poa_var->destroy (1,  // ethernalize objects
-                        0);  // wait for completion
+      poa_var->destroy (true,  // ethernalize objects
+                        false);  // wait for completion
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

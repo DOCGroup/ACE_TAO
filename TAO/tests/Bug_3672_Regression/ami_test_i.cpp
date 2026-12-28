@@ -1,22 +1,16 @@
-
-//=============================================================================
 /**
- *  @file    ami_test_i.cpp
- *
- *  Implementation of the AMI Test interface.
- *
+ *  @file ami_test_i.cpp
+ *  @brief Implementation of the AMI Test interface.
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
-
 
 #include "ami_test_i.h"
 #include "tao/debug.h"
 #include "ace/OS_NS_unistd.h"
 
 AMI_Test_i::AMI_Test_i (CORBA::ORB_ptr orb)
-  :  orb_ (CORBA::ORB::_duplicate (orb))
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 

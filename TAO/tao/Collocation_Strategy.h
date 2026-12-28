@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Collocation_Strategy.h
- *
+ *  @file Collocation_Strategy.h
  *  @author  DOC Group - Wash U and UCI
  */
-//=============================================================================
 
 #ifndef TAO_COLLOCATION_STRATEGY_H
 #define TAO_COLLOCATION_STRATEGY_H
@@ -38,7 +33,7 @@ namespace TAO
       TAO_CS_LAST
     };
 
-  inline const char * translate_collocation_strategy (Collocation_Strategy cs)
+  inline char const *translate_collocation_strategy (Collocation_Strategy cs)
     {
 #define TAO_CS(X) case X: return #X
       switch (cs)
@@ -53,13 +48,13 @@ namespace TAO
     }
 
   /// No collocation possible
-  int const TAO_CO_NONE = 0x00;
+  inline constexpr int TAO_CO_NONE = 0x00;
 
   /// Through POA collocation is possible
-  int const TAO_CO_THRU_POA_STRATEGY = 0x01;
+  inline constexpr int TAO_CO_THRU_POA_STRATEGY = 0x01;
 
   /// Direct collocation is possible
-  int const TAO_CO_DIRECT_STRATEGY = 0x02;
+  inline constexpr int TAO_CO_DIRECT_STRATEGY = 0x02;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

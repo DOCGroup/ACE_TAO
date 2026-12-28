@@ -12,16 +12,11 @@
 #include "tao/ORBInitializer_Registry.h"
 #include "tao/ORB_Core.h"
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_DTP_POA_Loader::TAO_DTP_POA_Loader ()
-{
-}
+TAO_DTP_POA_Loader::~TAO_DTP_POA_Loader () = default;
 
-TAO_DTP_POA_Loader::~TAO_DTP_POA_Loader ()
-{
-}
+TAO_DTP_POA_Loader::TAO_DTP_POA_Loader () = default;
 
 int
 TAO_DTP_POA_Loader::init (int argc, ACE_TCHAR* argv[])
@@ -31,21 +26,22 @@ TAO_DTP_POA_Loader::init (int argc, ACE_TCHAR* argv[])
   ACE_TRACE ("TAO_DTP_POA_Loader::init");
 
   // Only allow initialization once.
-  static bool initialized = false;
+  static bool initialized {};
   if (initialized)
+  {
     return 0;
+  }
   initialized = true;
 
   TAO_CSD_Strategy_Repository * repo =
     ACE_Dynamic_Service<TAO_CSD_Strategy_Repository>::instance
     ("TAO_CSD_Strategy_Repository");
 
-
   /* Now create a POA Configuration Map Registry to look up what
      thread pool settings are associated with each POA
   */
 
-  if (repo == 0)
+  if (repo == nullptr)
     {
       ACE_Service_Config::process_directive(
         ace_svc_desc_TAO_CSD_Strategy_Repository);
@@ -53,7 +49,7 @@ TAO_DTP_POA_Loader::init (int argc, ACE_TCHAR* argv[])
         ("TAO_CSD_Strategy_Repository");
     }
 
-  if (repo == 0)
+  if (repo == nullptr)
     {
       if (TAO_debug_level > 0)
         {
@@ -64,9 +60,9 @@ TAO_DTP_POA_Loader::init (int argc, ACE_TCHAR* argv[])
       return -1;
     }
 
-  repo->init(0,0);
+  repo->init (0, nullptr);
 
-  for (int curarg = 0; curarg < argc; curarg++)
+  for (int curarg {}; curarg < argc; curarg++)
     {
       if (TAO_debug_level > 0)
         {
@@ -106,12 +102,10 @@ TAO_DTP_POA_Loader::init (int argc, ACE_TCHAR* argv[])
                           argv[curarg]));
             }
         }
-
     }
 
   return 0;
 }
-
 
 int
 TAO_DTP_POA_Loader::load_poa_map (ACE_TCHAR *map,
@@ -119,11 +113,11 @@ TAO_DTP_POA_Loader::load_poa_map (ACE_TCHAR *map,
 {
   ACE_CString poa_name;
   ACE_CString config_name;
-  TAO_DTP_POA_Strategy * strategy_container = 0;
+  TAO_DTP_POA_Strategy *strategy_container {};
 
   ACE_TCHAR *sep = ACE_OS::strchr (map, ':');
 
-  if (sep == 0)
+  if (sep == nullptr)
     {
       if (TAO_debug_level > 0)
         {
@@ -148,7 +142,7 @@ TAO_DTP_POA_Loader::load_poa_map (ACE_TCHAR *map,
                                       false), -1);
 
   sep = ACE_OS::strchr (map, ',');
-  while (sep != 0)
+  while (sep != nullptr)
     {
       *sep = 0;
       poa_name = ACE_TEXT_ALWAYS_CHAR (map);
@@ -165,8 +159,7 @@ TAO_DTP_POA_Loader::load_poa_map (ACE_TCHAR *map,
 }
 
 void
-TAO_DTP_POA_Loader::report_option_value_error (const ACE_TCHAR* name,
-                                               const ACE_TCHAR* value)
+TAO_DTP_POA_Loader::report_option_value_error (ACE_TCHAR const *name, ACE_TCHAR const *value)
 {
   if (TAO_debug_level > 0)
     {
@@ -176,10 +169,6 @@ TAO_DTP_POA_Loader::report_option_value_error (const ACE_TCHAR* name,
                  value, name));
     }
 }
-
-
-/////////////////////////////////////////////////////////////////////
-
 
 ACE_FACTORY_DEFINE (TAO_Dynamic_TP, TAO_DTP_POA_Loader)
 ACE_STATIC_SVC_DEFINE (TAO_DTP_POA_Loader,
@@ -191,6 +180,5 @@ ACE_STATIC_SVC_DEFINE (TAO_DTP_POA_Loader,
                        0)
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
 
 #endif /* TAO_HAS_CORBA_MESSAGING && TAO_HAS_CORBA_MESSAGING != 0 */

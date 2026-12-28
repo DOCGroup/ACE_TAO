@@ -1,6 +1,5 @@
 /**
 
-
 @page McastLocal Test README File
 
 This test is a copy of the McastHello test but modified so that the

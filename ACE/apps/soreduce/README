@@ -1,5 +1,3 @@
-
-
 Shared Library Reduction Tool
 -----------------------------
 
@@ -9,7 +7,7 @@ applications to be run simultaneously with a minimum of footprint
 consumed. Ordinarily a choice is made between static linking
 applications, where each application gets only the object modules
 needed, and shared object linkage, where multiple applications share
-access to full libraries.  Frequently a shared library will contain
+access to full libraries. Frequently a shared library will contain
 code and data which is not used by any of the applications in a
 particular configuration. The Shared Library Reduction Tool builds
 libraries that include only the modules needed to support a specified
@@ -18,7 +16,7 @@ set of applications.
 The analysis is performed very late in the application implementation,
 allowing the system implementors the freedom to use whatever TAO & ACE
 components are needed. Once an application is built and running, its
-shared object need may be evaluated.  The evaluation is straight
+shared object need may be evaluated. The evaluation is straight
 forward. Run the soreduce program, passing the path to all of the
 applications that will share the libraries. The soreduce program uses
 the following steps to generate its results.
@@ -55,7 +53,7 @@ possible to determine the first function using a given undefined
 symbol. While it is not (yet) possible to automate the refactoring of
 code based on this analysis, this information can provide a road map
 for breaking a single module into two or a few that will result in
-fewer incidental dependancies overall.  However this speculation has
+fewer incidental dependancies overall. However this speculation has
 not been tested.
 
 Test results
@@ -95,11 +93,10 @@ bash$ size libACE_subset.so
    text	   data	    bss	    dec	    hex	filename
  987167	 207452	   7580	1202199	 125817	libACE_subset.so
 
-
 2873234 - 1202199 = 1671035 bytes eliminated, a 58.2% reduction
 
 Here is another example, using the Naming Service, and its simple test
-client.  Note that the orbsvcs results are bogus, the libraries are
+client. Note that the orbsvcs results are bogus, the libraries are
 already fairly well factored so that the additional subsetting by
 soreduce is not effective. Also, due to the layout of the orbsvcs
 library source directory, the tool may not generate valid mpc files.
@@ -150,9 +147,7 @@ Size before & after:
 1931145	 326632	   7528	2265305	 2290d9	libTAO_PortableServer.so
   76561	  12504	    364	  89429	  15d55	libTAO_IORTable.so
 
-
 Sum: 9395354
-
 
    text	   data	    bss	    dec	    hex	filename
 1340017	 275440	   8140	1623597	 18c62d	libACE_subset.so

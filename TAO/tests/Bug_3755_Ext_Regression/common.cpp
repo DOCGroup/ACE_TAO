@@ -3,14 +3,14 @@
 #include "ace/Get_Opt.h"
 #include "ace/ARGV.h"
 
-ACE_TCHAR const *orb1_args = 0;
-ACE_TCHAR const *orb2_args = 0;
+ACE_TCHAR const *orb1_args = nullptr;
+ACE_TCHAR const *orb2_args = nullptr;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("a:b:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -56,11 +56,9 @@ do_main (int argc, ACE_TCHAR *argv[], orbs_check_callback check)
       ACE_DEBUG ((LM_DEBUG,
                   "Initialize ORB instances...\n"));
 
-      CORBA::ORB_var orb1 =
-        CORBA::ORB_init (orb1_argc, orb1_argv.argv (), FIRST_ORB_NAME);
+      CORBA::ORB_var const orb1 = CORBA::ORB_init (orb1_argc, orb1_argv.argv (), FIRST_ORB_NAME);
 
-      CORBA::ORB_var orb2 =
-        CORBA::ORB_init (orb2_argc, orb2_argv.argv (), SECOND_ORB_NAME);
+      CORBA::ORB_var const orb2 = CORBA::ORB_init (orb2_argc, orb2_argv.argv (), SECOND_ORB_NAME);
 
       ACE_DEBUG ((LM_DEBUG,
                   "After ORB_init...\n"));
@@ -72,7 +70,7 @@ do_main (int argc, ACE_TCHAR *argv[], orbs_check_callback check)
                             1);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught Exception in do_main:\n");
       return 1;

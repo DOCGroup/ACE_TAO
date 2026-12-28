@@ -1,11 +1,7 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file    Widget.h
- *
+ *  @file Widget.h
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
-//=============================================================================
 
 #ifndef WIDGET_H
 #define WIDGET_H
@@ -20,7 +16,6 @@
 class Widget
 {
 public:
-  /// Destructor.
   virtual ~Widget ();
 
   /// Add a new part to the widget. The widget takes ownership of the part

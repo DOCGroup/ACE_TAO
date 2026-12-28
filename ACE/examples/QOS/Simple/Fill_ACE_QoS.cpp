@@ -2,7 +2,7 @@
 #include "Fill_ACE_QoS.h"
 
 
-const iovec Fill_ACE_QoS::iov_ = {0,0};
+iovec const Fill_ACE_QoS::iov_ = {0,0};
 
 Fill_ACE_QoS::Fill_ACE_QoS ()
 {
@@ -19,21 +19,19 @@ Fill_ACE_QoS::Fill_ACE_QoS ()
                            1));
 }
 
-// destructor.
-Fill_ACE_QoS::~Fill_ACE_QoS ()
-{}
-
 int
 Fill_ACE_QoS::fill_simplex_receiver_qos (ACE_QoS &ace_qos,
-                                         const ACE_CString &recv_flow_name)
+                                         ACE_CString const &recv_flow_name)
 {
-  ACE_Flow_Spec *recv_flow_spec = 0;
+  ACE_Flow_Spec *recv_flow_spec {};
 
   if (this->map ().find (recv_flow_name, recv_flow_spec) != 0)
-    ACE_ERROR_RETURN ((LM_DEBUG,
-                       "Unable to find a FlowSpec with name %s",
-                       recv_flow_name.c_str ()),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG,
+                         "Unable to find a FlowSpec with name %s",
+                         recv_flow_name.c_str ()),
+                        -1);
+    }
   ace_qos.receiving_flowspec (recv_flow_spec);
   ace_qos.sending_flowspec ((this->default_traffic_));
   ace_qos.provider_specific (Fill_ACE_QoS::iov_);
@@ -41,18 +39,19 @@ Fill_ACE_QoS::fill_simplex_receiver_qos (ACE_QoS &ace_qos,
   return 0;
 }
 
-
 int
 Fill_ACE_QoS::fill_simplex_sender_qos (ACE_QoS &ace_qos,
-                                       const ACE_CString &send_flow_name)
+                                       ACE_CString const &send_flow_name)
 {
-  ACE_Flow_Spec *send_flow_spec = 0;
+  ACE_Flow_Spec *send_flow_spec {};
 
   if (this->map ().find (send_flow_name, send_flow_spec) != 0)
-    ACE_ERROR_RETURN ((LM_DEBUG,
-                       "Unable to find a FlowSpec with name %s",
-                       send_flow_name.c_str ()),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG,
+                         "Unable to find a FlowSpec with name %s",
+                         send_flow_name.c_str ()),
+                        -1);
+    }
 
   ace_qos.receiving_flowspec ((this->default_traffic_));
   ace_qos.sending_flowspec (send_flow_spec);
@@ -63,23 +62,27 @@ Fill_ACE_QoS::fill_simplex_sender_qos (ACE_QoS &ace_qos,
 
 int
 Fill_ACE_QoS::fill_duplex_qos (ACE_QoS &ace_qos,
-                               const ACE_CString &recv_flow_name,
-                               const ACE_CString &send_flow_name)
+                               ACE_CString const &recv_flow_name,
+                               ACE_CString const &send_flow_name)
 {
-  ACE_Flow_Spec *send_flow_spec = 0;
-  ACE_Flow_Spec *recv_flow_spec = 0;
+  ACE_Flow_Spec *send_flow_spec {};
+  ACE_Flow_Spec *recv_flow_spec {};
 
   if (this->map ().find (recv_flow_name, recv_flow_spec) != 0)
-    ACE_ERROR_RETURN ((LM_DEBUG,
-                       "Unable to find a FlowSpec with name %s",
-                       recv_flow_name.c_str ()),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG,
+                         "Unable to find a FlowSpec with name %s",
+                         recv_flow_name.c_str ()),
+                        -1);
+    }
 
   if (this->map ().find (send_flow_name, send_flow_spec) != 0)
-    ACE_ERROR_RETURN ((LM_DEBUG,
-                       "Unable to find a FlowSpec with name %s",
-                       send_flow_name.c_str ()),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG,
+                         "Unable to find a FlowSpec with name %s",
+                         send_flow_name.c_str ()),
+                        -1);
+    }
 
   ace_qos.receiving_flowspec (recv_flow_spec);
   ace_qos.sending_flowspec (send_flow_spec);
@@ -93,4 +96,3 @@ Fill_ACE_QoS::map ()
 {
   return this->flow_spec_map_;
 }
-

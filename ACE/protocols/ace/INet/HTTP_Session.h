@@ -1,6 +1,5 @@
 /**
  * @file HTTP_Session.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 
@@ -30,37 +29,41 @@ namespace ACE
         class Session_T : public SessionBase
           {
             public:
-              typedef ACE::IOS::StreamHandler<ACE_SOCK_STREAM, ACE_SYNCH_USE> connection_type;
+              using connection_type = ACE::IOS::StreamHandler<ACE_SOCK_STREAM, ACE_SYNCH_USE>;
 
               Session_T (bool keep_alive = false);
 
-              Session_T (const ACE_Time_Value& timeout,
+              Session_T (ACE_Time_Value const& timeout,
                          bool keep_alive = false,
-                         const ACE_Time_Value* alive_timeout = 0);
+                         ACE_Time_Value const* alive_timeout = nullptr);
+              ~Session_T () override;
+              Session_T (Session_T const&) = delete;
+              Session_T& operator= (Session_T const&) = delete;
+              Session_T (Session_T&&) = delete;
+              Session_T& operator= (Session_T&&) = delete;
 
-              virtual ~Session_T ();
-
-              virtual bool is_connected () const;
+              bool is_connected () const override;
 
               bool attach_connection (connection_type* connection);
 
             protected:
               void close_connection ();
 
-              virtual bool connect_i (const ACE_Synch_Options& sync_opt);
+              bool connect_i (ACE_Synch_Options const& sync_opt) override;
 
-              virtual void close_i ();
+              void close_i () override;
 
-              virtual std::iostream& sock_stream ();
+              std::iostream& sock_stream () override;
 
             private:
-              typedef ACE::IOS::Sock_IOStreamBase<ACE_SYNCH_USE> sock_stream_type;
+              using sock_stream_type = ACE::IOS::Sock_IOStreamBase<ACE_SYNCH_USE>;
 
-              connection_type* connection_;
+              /// The session holds an ACE event-handler reference to this connection.
+              connection_type* connection_ {};
               sock_stream_type* sock_stream_;
           };
 
-        typedef Session_T<ACE_NULL_SYNCH> Session;
+        using Session = Session_T<ACE_NULL_SYNCH>;
       }
   }
 

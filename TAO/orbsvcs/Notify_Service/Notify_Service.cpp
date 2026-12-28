@@ -32,10 +32,10 @@
 #include "ace/Logging_Strategy.h"
 
 TAO_Notify_Service_Driver::TAO_Notify_Service_Driver ()
-: notify_service_ (0)
+: notify_service_ (nullptr)
 , bootstrap_ (false)
 , use_name_svc_ (true)
-, ior_output_file_name_ (0)
+, ior_output_file_name_ (nullptr)
 , notify_factory_name_ (NOTIFY_KEY)
 , register_event_channel_ (false)
 , nthreads_ (1)
@@ -47,12 +47,10 @@ TAO_Notify_Service_Driver::TAO_Notify_Service_Driver ()
 {
 }
 
-TAO_Notify_Service_Driver::~TAO_Notify_Service_Driver ()
-{
-}
+TAO_Notify_Service_Driver::~TAO_Notify_Service_Driver () = default;
 
 int
-TAO_Notify_Service_Driver::init_ORB (int& argc, ACE_TCHAR *argv [])
+TAO_Notify_Service_Driver::init_ORB (int & argc, ACE_TCHAR * argv [])
 {
   this->orb_ = CORBA::ORB_init (argc, argv);
 
@@ -65,9 +63,11 @@ TAO_Notify_Service_Driver::init_ORB (int& argc, ACE_TCHAR *argv [])
     this->orb_->resolve_initial_references("RootPOA");
 
   if (CORBA::is_nil (object.in ()))
+  {
     ORBSVCS_ERROR_RETURN ((LM_ERROR,
                        " (%P|%t) Unable to resolve the RootPOA.\n"),
                       -1);
+  }
 
   this->poa_ =
     PortableServer::POA::_narrow (object.in ());
@@ -81,7 +81,7 @@ TAO_Notify_Service_Driver::init_ORB (int& argc, ACE_TCHAR *argv [])
 }
 
 int
-TAO_Notify_Service_Driver::init_dispatching_ORB (int& argc, ACE_TCHAR *argv [])
+TAO_Notify_Service_Driver::init_dispatching_ORB (int & argc, ACE_TCHAR * argv [])
 {
   this->dispatching_orb_ = CORBA::ORB_init (argc, argv, "dispatcher");
 
@@ -106,7 +106,9 @@ TAO_Notify_Service_Driver::apply_timeout (CORBA::ORB_ptr orb)
       CORBA::PolicyManager_var policy_manager =
         CORBA::PolicyManager::_narrow (object.in ());
       if (CORBA::is_nil (policy_manager.in ()))
+      {
         throw CORBA::INTERNAL ();
+      }
 
       CORBA::PolicyList policy_list (1);
       policy_list.length (1);
@@ -122,22 +124,26 @@ TAO_Notify_Service_Driver::apply_timeout (CORBA::ORB_ptr orb)
 }
 
 int
-TAO_Notify_Service_Driver::init (int argc, ACE_TCHAR *argv[])
+TAO_Notify_Service_Driver::init (int argc, ACE_TCHAR * argv[])
 {
   // Check if -ORBDaemon is specified and if so, daemonize at this moment,
   // -ORBDaemon in the ORB core is faulty, see bugzilla 3335
   TAO_Daemon_Utility::check_for_daemon (argc, argv);
 
   if (this->parse_args(argc, argv) != 0)
+  {
     return -1;
+  }
 
   // initialize the ORB.
   if (this->init_ORB (argc, argv) != 0)
+  {
     return -1;
+  }
 
   this->notify_service_ = TAO_Notify_Service::load_default ();
 
-  if (this->notify_service_ == 0)
+  if (this->notify_service_ == nullptr)
     {
       if (TAO_debug_level > 0)
         {
@@ -199,7 +205,9 @@ TAO_Notify_Service_Driver::init (int argc, ACE_TCHAR *argv[])
       int const ns_ret = this->resolve_naming_service ();
 
       if (ns_ret != 0)
+      {
         return -1;
+      }
     }
 
   if (TAO_debug_level > 0)
@@ -273,10 +281,10 @@ TAO_Notify_Service_Driver::init (int argc, ACE_TCHAR *argv[])
               CosNotification::AdminProperties initial_admin;
 
               CosNotifyChannelAdmin::EventChannel_var ec;
-              TAO_Notify_EventChannelFactory* factory_impl =
-                dynamic_cast<TAO_Notify_EventChannelFactory*> (
+              TAO_Notify_EventChannelFactory * factory_impl =
+                dynamic_cast<TAO_Notify_EventChannelFactory *> (
                   this->notify_factory_->_servant ());
-              if (factory_impl == 0)
+              if (factory_impl == nullptr)
                 {
                   ec = this->notify_factory_->create_channel (initial_qos,
                                                               initial_admin,
@@ -311,9 +319,9 @@ TAO_Notify_Service_Driver::init (int argc, ACE_TCHAR *argv[])
 
   if (this->ior_output_file_name_)
     {
-       FILE* ior_output_file = ACE_OS::fopen (ior_output_file_name_,
+       FILE * ior_output_file = ACE_OS::fopen (ior_output_file_name_,
                                               ACE_TEXT("w"));
-       if (ior_output_file == 0)
+       if (ior_output_file == nullptr)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
                              "Unable to open %s for writing: %p\n",
@@ -344,13 +352,15 @@ TAO_Notify_Service_Driver::resolve_naming_service ()
 
       // Need to check return value for errors.
       if (CORBA::is_nil (naming_obj.in ()))
+      {
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
                            " (%P|%t) Unable to resolve the Naming Service.\n"),
                           -1);
+      }
 
       this->naming_ = CosNaming::NamingContextExt::_narrow (naming_obj.in ());
     }
-  catch (const CORBA::Exception &)
+  catch (CORBA::Exception const &)
     {
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
                            " (%P|%t) Unable to resolve the Naming Service.\n"),
@@ -369,9 +379,11 @@ int
 TAO_Notify_Service_Driver::run ()
 {
   if (TAO_debug_level > 0 )
+  {
     ORBSVCS_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("%C: Running the Notification Service\n"),
                 __FILE__));
+  }
 
   if (this->nthreads_ > 0)
     {
@@ -472,11 +484,11 @@ TAO_Notify_Service_Driver::fini ()
 }
 
 int
-TAO_Notify_Service_Driver::parse_args (int argc, ACE_TCHAR *argv[])
+TAO_Notify_Service_Driver::parse_args (int argc, ACE_TCHAR * argv[])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-  const ACE_TCHAR* current_arg = 0;
+  ACE_TCHAR const * current_arg {};
   while (arg_shifter.is_anything_left ())
     {
       if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Factory"))))
@@ -488,35 +500,39 @@ TAO_Notify_Service_Driver::parse_args (int argc, ACE_TCHAR *argv[])
         {
           current_arg = arg_shifter.get_the_parameter
                               (ACE_TEXT("-ShutdownORB"));
-          if (current_arg != 0 &&
+          if (current_arg != nullptr &&
               (ACE_OS::strcmp(ACE_TEXT ("0"), current_arg) == 0 ||
                ACE_OS::strcmp(ACE_TEXT ("1"), current_arg) == 0))
             {
               this->shutdown_orb_ =
                             static_cast<bool> (ACE_OS::atoi(current_arg));
             }
-          if (current_arg != 0)
+          if (current_arg != nullptr)
+          {
             arg_shifter.consume_arg ();
+          }
         }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-ShutdownDispatchingORB")) == 0)
         {
           current_arg = arg_shifter.get_the_parameter
                               (ACE_TEXT("-ShutdownDispatchingORB"));
-          if (current_arg != 0 &&
+          if (current_arg != nullptr &&
               (ACE_OS::strcmp(ACE_TEXT ("0"), current_arg) == 0 ||
                ACE_OS::strcmp(ACE_TEXT ("1"), current_arg) == 0))
             {
               this->shutdown_dispatching_orb_ =
                             static_cast<bool> (ACE_OS::atoi(current_arg));
             }
-          if (current_arg != 0)
+          if (current_arg != nullptr)
+          {
             arg_shifter.consume_arg ();
+          }
         }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-UseSeparateDispatchingORB")) == 0)
         {
           current_arg = arg_shifter.get_the_parameter
                               (ACE_TEXT("-UseSeparateDispatchingORB"));
-          if (current_arg != 0 &&
+          if (current_arg != nullptr &&
               (ACE_OS::strcmp(ACE_TEXT ("0"), current_arg) == 0 ||
                ACE_OS::strcmp(ACE_TEXT ("1"), current_arg) == 0))
             {
@@ -536,11 +552,13 @@ TAO_Notify_Service_Driver::parse_args (int argc, ACE_TCHAR *argv[])
                               ACE_TEXT ("WARNING: Unrecognized ")
                               ACE_TEXT ("argument (%s) to ")
                               ACE_TEXT ("-UseSeparateDispatchingORB.\n"),
-                              (current_arg == 0 ? ACE_TEXT ("''") : current_arg)));
+                              (current_arg == nullptr ? ACE_TEXT ("''") : current_arg)));
                 }
             }
-          if (current_arg != 0)
+          if (current_arg != nullptr)
+          {
             arg_shifter.consume_arg ();
+          }
         }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-Boot")) == 0)
         {
@@ -643,8 +661,7 @@ TAO_Notify_Service_Driver::parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-/*****************************************************************/
-LoggingWorker::LoggingWorker(TAO_Notify_Service_Driver* ns)
+LoggingWorker::LoggingWorker (TAO_Notify_Service_Driver * ns)
 : ns_ (ns),
   started_ (false),
   timer_id_ (-1)
@@ -654,9 +671,9 @@ LoggingWorker::LoggingWorker(TAO_Notify_Service_Driver* ns)
 void
 LoggingWorker::start ()
 {
-  ACE_Logging_Strategy* logging_strategy =
+  ACE_Logging_Strategy * logging_strategy =
     ACE_Dynamic_Service<ACE_Logging_Strategy>::instance ("Logging_Strategy");
-  if (logging_strategy == 0)
+  if (logging_strategy == nullptr)
     {
       ORBSVCS_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) logging_strategy == 0\n")));
     }
@@ -675,7 +692,7 @@ LoggingWorker::start ()
         if (this->ns_->logging_interval_ > ACE_Time_Value::zero)
         {
           timer_id_ = this->ns_->orb_->orb_core()->reactor()->
-              schedule_timer (logging_strategy, 0, this->ns_->logging_interval_,
+              schedule_timer (logging_strategy, nullptr, this->ns_->logging_interval_,
                               this->ns_->logging_interval_);
           if (timer_id_ == -1)
             {
@@ -717,10 +734,6 @@ LoggingWorker::end ()
         cancel_timer (timer_id_);
       timer_id_ = -1;
     }
-}
-
-Worker::Worker ()
-{
 }
 
 void
@@ -769,7 +782,7 @@ Worker::svc ()
           this->orb_->run ();
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
   return 0;
@@ -782,17 +795,13 @@ ACE_STATIC_SVC_DEFINE (TAO_Notify_Service_Driver,
                        ACE_Service_Type::DELETE_THIS | ACE_Service_Type::DELETE_OBJ,
                        0)
 
-
 ACE_FACTORY_DEFINE (TAO_Notify_Service, TAO_Notify_Service_Driver)
-
 
 #if defined (TAO_HAS_NOTIFICATION_MONITOR_CONTROL) && defined (TAO_AS_STATIC_LIBS)
 ACE_STATIC_SVC_REQUIRE(TAO_MC_Notify_Service)
 ACE_STATIC_SVC_REQUIRE(TAO_MonitorAndControl)
 #endif
 
-
 #if defined (TAO_AS_STATIC_LIBS)
 ACE_STATIC_SVC_REQUIRE(ACE_Logging_Strategy)
 #endif
-

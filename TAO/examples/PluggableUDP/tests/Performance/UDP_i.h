@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    UDP_i.h
- *
- *  This class implements the server functionality of the UDP test.
- *
+ *  @file UDP_i.h
+ *  @brief This class implements the server functionality of the UDP test.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
-
 
 #ifndef UDP_I_H
 #define UDP_I_H
@@ -26,21 +19,22 @@
 class UDP_i: public POA_UDP
 {
 public:
-  /// Constructor
-  UDP_i ();
+  UDP_i () = default;
+  ~UDP_i () override = default;
+  UDP_i (UDP_i const &) = delete;
+  UDP_i &operator= (UDP_i const &) = delete;
+  UDP_i (UDP_i &&) = delete;
+  UDP_i &operator= (UDP_i &&) = delete;
 
-  /// Destructor
-  ~UDP_i ();
+  void setResponseHandler (UDP_ptr udpHandler) override;
 
-  virtual void setResponseHandler (UDP_ptr udpHandler);
+  void invoke (char const *client_name,
+               CORBA::Long request_id) override;
 
-  virtual void invoke (const char *client_name,
-                       CORBA::Long request_id);
-
-  virtual void reset (const char * client_name);
+  void reset (char const *client_name) override;
 
   /// Shutdown the server.
-  virtual void shutdown ();
+  void shutdown () override;
 
   /// Set the ORB pointer.
   void orb (CORBA::ORB_ptr o);
@@ -53,19 +47,19 @@ public:
 
 private:
   /// ORB pointer.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
-  ACE_Hash_Map_Manager_Ex < CORBA::String_var,
-                            CORBA::Long,
-                            ACE_Hash < const char * >,
-                            ACE_Equal_To < const char * >,
-                            ACE_Null_Mutex > request_id_table_;
+  ACE_Hash_Map_Manager_Ex<CORBA::String_var,
+                          CORBA::Long,
+                          ACE_Hash<char const *>,
+                          ACE_Equal_To<char const *>,
+                          ACE_Null_Mutex> request_id_table_;
 
-  ACE_UINT32 messages_count_;
+  ACE_UINT32 messages_count_ {};
 
-  ACE_UINT32 wrong_messages_count_;
+  ACE_UINT32 wrong_messages_count_ {};
 
-  UDP_var responseHandler_;
+  UDP_var responseHandler_ {};
 };
 
 #endif /* UDP_I_H */

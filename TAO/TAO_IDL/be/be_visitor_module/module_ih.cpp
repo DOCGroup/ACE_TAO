@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    module_ih.cpp
- *
- *  Visitor generating code for Module in the implementation header
- *
+ *  @file module_ih.cpp
+ *  @brief Visitor generating code for Module in the implementation header
  *  @author Yamuna Krishnamurthy (yamuna@cs.wustl.edu)
  */
-//=============================================================================
 
 #include "module.h"
 
@@ -16,9 +11,7 @@ be_visitor_module_ih::be_visitor_module_ih (be_visitor_context *ctx)
 {
 }
 
-be_visitor_module_ih::~be_visitor_module_ih ()
-{
-}
+be_visitor_module_ih::~be_visitor_module_ih () = default;
 
 int
 be_visitor_module_ih::visit_module (be_module *node)

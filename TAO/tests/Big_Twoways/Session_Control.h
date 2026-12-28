@@ -1,4 +1,3 @@
-
 #ifndef BIG_ONEWAYS_SESSION_CONTROL_H
 #define BIG_ONEWAYS_SESSION_CONTROL_H
 #include /**/ "ace/pre.h"
@@ -10,20 +9,24 @@ class Session_Control
   : public virtual POA_Test::Session_Control
 {
 public:
-  /// Constructor
   /**
    * @param session_count Number of session objects in the experiment.
    */
   Session_Control (CORBA::ULong session_count);
+  Session_Control (Session_Control const &) = delete;
+  Session_Control (Session_Control &&) = delete;
+  Session_Control &operator= (Session_Control const &) = delete;
+  Session_Control &operator= (Session_Control &&) = delete;
 
-  /// Destructor
-  virtual ~Session_Control ();
+  ~Session_Control () override;
 
   /// Return 1 when all sessions have finished
   int all_sessions_finished () const;
 
-  // = The skeleton methods
-  virtual void session_finished (CORBA::Boolean success);
+  /// @name Skeleton methods
+  /// @{
+  void session_finished (CORBA::Boolean success) override;
+  /// @}
 
 private:
   /// Synchronize the internal state

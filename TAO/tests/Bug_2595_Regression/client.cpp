@@ -1,13 +1,13 @@
 #include "TestC.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -29,24 +29,21 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-void get_stringList2(Test::Hello_var hello);
-
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+      CORBA::Object_var const tmp = orb->string_to_object (ior);
 
-      Test::Hello_var hello =
-        Test::Hello::_narrow(tmp.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
@@ -56,20 +53,20 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      Test::Fls_var fstruct;
-      Test::Vls_var vstruct;
+      Test::Fls_var fstruct {};
+      Test::Vls_var vstruct {};
 
       ACE_DEBUG ((LM_DEBUG, "\n(%P|%t) - op test 1\n"));
-      hello->op(fstruct.out(), vstruct.out());
+      hello->op (fstruct.out (), vstruct.out ());
 
       ACE_DEBUG ((LM_DEBUG, "\n(%P|%t) - op test 2\n"));
-      hello->op(fstruct, vstruct.out());
+      hello->op (fstruct, vstruct.out ());
 
       hello->shutdown ();
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

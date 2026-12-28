@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Seq_Var_T.h
- *
+ *  @file Seq_Var_T.h
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef TAO_SEQ_VAR_T_H
 #define TAO_SEQ_VAR_T_H
@@ -32,25 +27,25 @@ template <typename T>
 class TAO_Seq_Var_Base_T
 {
 public:
-  typedef typename T::subscript_type T_elem;
+  using T_elem = typename T::subscript_type;
 
   TAO_Seq_Var_Base_T ();
   TAO_Seq_Var_Base_T (T *);
-  TAO_Seq_Var_Base_T (const TAO_Seq_Var_Base_T<T> &);
+  TAO_Seq_Var_Base_T (TAO_Seq_Var_Base_T<T> const &);
 
   ~TAO_Seq_Var_Base_T ();
 
   T *operator-> ();
-  const T *operator-> () const;
+  T const *operator-> () const;
 
-  operator const T & () const;
+  operator T const & () const;
   operator T & ();
   operator T & () const;
 
-  typedef const T &   _in_type;
-  typedef       T &   _inout_type;
-  typedef       T *&  _out_type;
-  typedef       T *   _retn_type;
+  using _in_type = T const &;
+  using _inout_type = T &;
+  using _out_type = T *&;
+  using _retn_type = T *;
 
   // in, inout, out, _retn
   _in_type      in () const;
@@ -62,7 +57,7 @@ public:
   _retn_type    ptr () const;
 
 protected:
-  T * ptr_;
+  T * ptr_ {};
 };
 
 /**
@@ -75,24 +70,24 @@ template <typename T>
 class TAO_FixedSeq_Var_T : public TAO_Seq_Var_Base_T<T>
 {
 public:
-  typedef typename T::subscript_type T_elem;
-  typedef typename T::const_subscript_type T_const_elem;
+  using T_elem = typename T::subscript_type;
+  using T_const_elem = typename T::const_subscript_type;
 
   TAO_FixedSeq_Var_T ();
   TAO_FixedSeq_Var_T (T *);
-  TAO_FixedSeq_Var_T (const TAO_FixedSeq_Var_T<T> &);
+  TAO_FixedSeq_Var_T (TAO_FixedSeq_Var_T<T> const &);
 
-  // Fixed-size base types only.
-  TAO_FixedSeq_Var_T (const T &);
+  /// Fixed-size base types only.
+  TAO_FixedSeq_Var_T (T const &);
 
   TAO_FixedSeq_Var_T & operator= (T *);
-  TAO_FixedSeq_Var_T & operator= (const TAO_FixedSeq_Var_T<T> &);
+  TAO_FixedSeq_Var_T & operator= (TAO_FixedSeq_Var_T<T> const &);
 
   T_elem operator[] (CORBA::ULong index);
   T_const_elem operator[] (CORBA::ULong index) const;
 
   /// Fixed-size base types only.
-  TAO_FixedSeq_Var_T & operator= (const T &);
+  TAO_FixedSeq_Var_T & operator= (T const &);
 };
 
 /**
@@ -105,15 +100,15 @@ template <typename T>
 class TAO_VarSeq_Var_T : public TAO_Seq_Var_Base_T<T>
 {
 public:
-  typedef typename T::subscript_type T_elem;
-  typedef typename T::const_subscript_type T_const_elem;
+  using T_elem = typename T::subscript_type;
+  using T_const_elem = typename T::const_subscript_type;
 
   TAO_VarSeq_Var_T ();
   TAO_VarSeq_Var_T (T *);
-  TAO_VarSeq_Var_T (const TAO_VarSeq_Var_T<T> &);
+  TAO_VarSeq_Var_T (TAO_VarSeq_Var_T<T> const &);
 
   TAO_VarSeq_Var_T & operator= (T *);
-  TAO_VarSeq_Var_T & operator= (const TAO_VarSeq_Var_T<T> &);
+  TAO_VarSeq_Var_T & operator= (TAO_VarSeq_Var_T<T> const &);
 
   T_elem operator[] (CORBA::ULong index);
   T_const_elem operator[] (CORBA::ULong index) const;

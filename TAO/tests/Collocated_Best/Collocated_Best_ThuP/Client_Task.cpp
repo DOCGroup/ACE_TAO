@@ -1,14 +1,13 @@
-
 #include "Client_Task.h"
+#include <cstring>
 #include "TestC.h"
 
 Client_Task::Client_Task (const ACE_TCHAR *ior,
                           CORBA::ORB_ptr corb,
                           ACE_Thread_Manager *thr_mgr)
   : ACE_Task_Base (thr_mgr)
-    , input_ (ior)
-    , corb_ (CORBA::ORB::_duplicate (corb))
-
+  , input_ (ior)
+  , corb_ (CORBA::ORB::_duplicate (corb))
 {
 }
 
@@ -18,11 +17,9 @@ Client_Task::svc ()
   int status = 1;
   try
     {
-      CORBA::Object_var tmp =
-        this->corb_->string_to_object (input_);
+      CORBA::Object_var const tmp = this->corb_->string_to_object (input_);
 
-      Test::Hello_var hello =
-        Test::Hello::_narrow(tmp.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
@@ -32,10 +29,9 @@ Client_Task::svc ()
                              1);
         }
 
-      CORBA::String_var the_string =
-        hello->get_string ();
+      CORBA::String_var const the_string = hello->get_string ();
 
-      if (ACE_OS::strcmp (the_string.in (), "Hello there!") != 0)
+      if (std::strcmp (the_string.in (), "Hello there!") != 0)
         {
           ACE_ERROR ((LM_ERROR, "(%P|%t) - Error, incorrect string returned <%C>\n",
                       the_string.in ()));
@@ -49,7 +45,7 @@ Client_Task::svc ()
 
       hello->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       status = 1;

@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    CSD_Strategy_Repository.h
- *
+ *  @file CSD_Strategy_Repository.h
  *  @author  Yan Dai <dai_y@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_CSD_STRATEGY_FACTORY_H
 #define TAO_CSD_STRATEGY_FACTORY_H
@@ -36,35 +31,43 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_CSD_FW_Export TAO_CSD_Strategy_Repository : public ACE_Service_Object
 {
 public:
-  /// Constructor.
-  TAO_CSD_Strategy_Repository();
+  TAO_CSD_Strategy_Repository (TAO_CSD_Strategy_Repository const &) = delete;
+  TAO_CSD_Strategy_Repository &operator= (TAO_CSD_Strategy_Repository const &) = delete;
+  TAO_CSD_Strategy_Repository (TAO_CSD_Strategy_Repository &&) = delete;
+  TAO_CSD_Strategy_Repository &operator= (TAO_CSD_Strategy_Repository &&) = delete;
+  TAO_CSD_Strategy_Repository() = default;
+  ~TAO_CSD_Strategy_Repository() override;
 
-  /// Virtual Destructor.
-  virtual ~TAO_CSD_Strategy_Repository();
-
-  int init (int argc, ACE_TCHAR ** argv);
+  int init (int argc, ACE_TCHAR ** argv) override;
 
   /// Factory method used to create a CSD_Strategy object.
-  CSD_Framework::Strategy_ptr find (const ACE_CString& poa_name);
+  CSD_Framework::Strategy_ptr find (ACE_CString const &poa_name);
 
-  int add_strategy (const ACE_CString& poa_name,
+  int add_strategy (ACE_CString const &poa_name,
                     CSD_Framework::Strategy_ptr strategy);
 
 private:
   struct Strategy_Node {
-    Strategy_Node(const ACE_CString& poa_name,
+    Strategy_Node(ACE_CString const &poa_name,
                   CSD_Framework::Strategy_ptr strategy);
-    ~Strategy_Node();
+    ~Strategy_Node ();
     void add_node (Strategy_Node *);
-    Strategy_Node *find(const ACE_CString& name);
+    Strategy_Node *find(ACE_CString const &name);
 
+  public:
+    Strategy_Node (Strategy_Node const &) = delete;
+    Strategy_Node &operator= (Strategy_Node const &) = delete;
+    Strategy_Node (Strategy_Node &&) = delete;
+    Strategy_Node &operator= (Strategy_Node &&) = delete;
+
+  public:
     ACE_CString poa_name_;
     CSD_Framework::Strategy_var strategy_;
-    Strategy_Node * next_;
+    Strategy_Node *next_ {};
   };
-  Strategy_Node * strategy_list_head_;
-};
 
+  Strategy_Node *strategy_list_head_ {};
+};
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_CSD_FW, TAO_CSD_Strategy_Repository)
 ACE_FACTORY_DECLARE (TAO_CSD_FW, TAO_CSD_Strategy_Repository)

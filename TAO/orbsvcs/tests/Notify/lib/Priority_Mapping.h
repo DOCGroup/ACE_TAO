@@ -1,7 +1,5 @@
-/* -*- C++ -*- */
 /**
  *  @file Priority_Mapping.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -25,7 +23,6 @@
 class TAO_NOTIFY_TEST_Export TAO_Notify_Tests_Priority_Mapping
 {
 public:
-  /// The destructor
   virtual ~TAO_Notify_Tests_Priority_Mapping ();
 
   virtual CORBA::Boolean

@@ -1,7 +1,7 @@
-// -*- C++ -*-
 #include "ace/Get_Opt.h"
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
 #if TAO_HAS_INTERCEPTORS
 
@@ -13,13 +13,13 @@
 #include "orbsvcs/FaultTolerance/FT_IOGR_Property.h"
 #include "orbsvcs/FT_CORBA_ORBC.h"
 
-const ACE_TCHAR *ior_file = 0;
+const ACE_TCHAR *ior_file {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -46,10 +46,9 @@ add_ft_prop (CORBA::ORB_ptr o,
   // Get an object reference for the ORBs IORManipultion object!
   CORBA::Object_var IORM =
     o->resolve_initial_references (TAO_OBJID_IORMANIPULATION,
-                                   0);
+                                   nullptr);
 
-  TAO_IOP::TAO_IOR_Manipulation_var iorm =
-    TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in());
+  TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in());
 
   FT::TagFTGroupTaggedComponent ft_tag_component;
 
@@ -103,14 +102,13 @@ add_ft_prop (CORBA::ORB_ptr o,
 
 void test_colocal (ForwardRequestTest::test_ptr server)
 {
-  CORBA::ULong number = 0;
+  CORBA::ULong number {};
   for (int i = 1; i <= 25; ++i)
     {
       ACE_DEBUG ((LM_INFO,
                   "CLIENT: Issuing colocal request %d.\n",
                   i));
-      CORBA::ULong retval =
-         server->number ();
+      CORBA::ULong const retval = server->number ();
       if (retval != 1 && retval != 317)
         {
           // Not a valid return value, forwarding went wrong and
@@ -122,8 +120,6 @@ void test_colocal (ForwardRequestTest::test_ptr server)
         }
 
       number += retval;
-
-
       ACE_DEBUG ((LM_INFO,
                   "CLIENT: Number %d .\n",
                   number));
@@ -137,9 +133,8 @@ void test_colocal (ForwardRequestTest::test_ptr server)
     }
 }
 
-
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -152,22 +147,20 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv, "Server ORB");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "Server ORB");
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       if (::parse_args (argc, argv) != 0)
         return -1;
@@ -178,30 +171,21 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       test_i servant1 (1, orb.in ());
       test_i servant2 (317, orb.in ());
 
-      PortableServer::POA_var first_poa =
-        root_poa->create_POA ("first POA",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var const first_poa = root_poa->create_POA ("first POA", poa_manager.in (), policies);
 
+      PortableServer::ObjectId_var const oid1 = first_poa->activate_object (std::addressof (servant1));
 
-      PortableServer::ObjectId_var oid1 =
-        first_poa->activate_object (&servant1);
+      PortableServer::ObjectId_var const oid2 = first_poa->activate_object (std::addressof (servant2));
 
-      PortableServer::ObjectId_var oid2 =
-        first_poa->activate_object (&servant2);
+      CORBA::Object_var const obj1 = first_poa->servant_to_reference (&servant1);
 
-      CORBA::Object_var obj1 =
-        first_poa->servant_to_reference (&servant1);
+      CORBA::Object_var const obj2 = first_poa->servant_to_reference (&servant2);
 
-      CORBA::Object_var obj2 =
-        first_poa->servant_to_reference (&servant2);
-
-      (void) add_ft_prop (orb.in (),
+      add_ft_prop (orb.in (),
                           obj1.in (),
                           obj2.in ());
 
-      CORBA::String_var ior =
-        orb->object_to_string (obj1.in ());
+      CORBA::String_var const ior = orb->object_to_string (obj1.in ());
 
       ACE_DEBUG ((LM_DEBUG,
                   "ForwardRequestTest::test servant 1: <%s>\n",
@@ -213,15 +197,17 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       PortableInterceptor::ServerRequestInterceptor_var
         server_interceptor = temp_initializer->server_interceptor ();
 
-      ForwardRequestTest::ServerRequestInterceptor_var interceptor =
+      ForwardRequestTest::ServerRequestInterceptor_var const interceptor =
         ForwardRequestTest::ServerRequestInterceptor::_narrow (
            server_interceptor.in ());
 
       if (CORBA::is_nil (interceptor.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P|%t) Could not obtain reference to "
-                           "server request interceptor.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%P|%t) Could not obtain reference to "
+                             "server request interceptor.\n"),
+                            -1);
+        }
 
       interceptor->forward_references (obj1.in (),
                                        obj2.in ());
@@ -230,7 +216,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           ForwardRequestTest::test_var server =
             ForwardRequestTest::test::_narrow (obj1.in ());
-          test_colocal (server.in());
+          test_colocal (server.in ());
 
           // Reset interceptor for remote tests
           interceptor->reset ();
@@ -239,15 +225,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Write each IOR to a file.
 
       // IOR 1
-      FILE *output_file= ACE_OS::fopen (ior_file, "w");
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file <%s> for writing "
-                           "IOR: %s",
-                           ior.in ()),
-                          1);
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
+        if (!output_file)
+          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file <%s> for writing " "IOR: %s", ior.in ()), 1);
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       // Run the ORB event loop.
       orb->run ();
@@ -258,7 +242,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Event loop finished.\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;
@@ -270,7 +254,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 #else
 
 int
-ACE_TMAIN(int, ACE_TCHAR *[])
+ACE_TMAIN (int, ACE_TCHAR *[])
 {
   return 0;
 }

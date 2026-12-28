@@ -1,13 +1,7 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    PMS_Ruser.h
- *
+ *  @file PMS_Ruser.h
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
-
 
 #ifndef _PMS_RUSER_H
 #define _PMS_RUSER_H
@@ -22,13 +16,13 @@
 class PMS_Ruser : public PM_Server
 {
 public:
-  PMS_Ruser ();
+  PMS_Ruser () = default;
 
 protected:
-  virtual char *handle_protocol_entries (char *bp, Drwho_Node *hp);
-  virtual Protocol_Record *insert_protocol_info (Protocol_Record &protocol_record);
-  virtual int encode (char *packet, int &total_bytes);
-  virtual int decode (char *packet, int &total_bytes);
+  char *handle_protocol_entries (char *bp, Drwho_Node *hp) override;
+  Protocol_Record *insert_protocol_info (Protocol_Record &protocol_record) override;
+  int encode (char *packet, int &total_bytes) override;
+  int decode (char *packet, int &total_bytes) override;
 };
 
 #endif /* _PMS_RUSER_H */

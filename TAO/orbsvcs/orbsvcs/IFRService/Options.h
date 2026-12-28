@@ -1,17 +1,11 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    Options.h
+ *  @file Options.h
  *
- *  This class implements the Options container for the Interface
+ *  @brief This class implements the Options container for the Interface
  *  Repository.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
-
 
 #ifndef OPTIONS_H
 #define OPTIONS_H
@@ -21,6 +15,8 @@
 #include "orbsvcs/IFRService/ifr_service_export.h"
 #include "tao/Versioned_Namespace.h"
 
+#include <string>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
@@ -29,29 +25,30 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
  * @brief Maintains the global options.
  *
  * This class is converted into a Singleton by the
- * <ACE_Singleton> template.
+ * @c ACE_Singleton template.
  */
 class TAO_IFRService_Export Options
 {
 public:
-  /// Default Constructor
+  Options (Options const &) = delete;
+  Options (Options &&) = delete;
+  Options &operator= (Options const &) = delete;
+  Options &operator= (Options &&) = delete;
   Options ();
-
-  /// dtor
   ~Options();
 
-  /// Parse the command-line arguments and initialize the options.
+/// Parse the command-line arguments and initialize the options.
   int parse_args (int argc,
                   ACE_TCHAR *argv[]);
 
   /// Return the file where the IOR of the server object is stored.
-  const char *ior_output_file () const;
+  char const *ior_output_file () const;
 
   /// Is the Interface Repository persistent?
   int persistent () const;
 
   /// Return the default filename for persistent IFR.
-  const char *persistent_file () const;
+  char const *persistent_file () const;
 
   /// Are we using a WIN32 registry as the backing store?
   int using_registry () const;
@@ -64,26 +61,26 @@ public:
 
 private:
   /// File where the IOR of the server object is stored.
-  char *ior_output_file_;
+  std::string ior_output_file_;
 
   /// Is the Interface Repository persistent?
-  int persistent_;
+  bool persistent_ {};
 
   /// Default filename for persistent IFR.
-  char *persistent_file_;
+  std::string persistent_file_;
 
   /// Are we using a WIN32 registry as the backing store?
-  int using_registry_;
+  bool using_registry_ {};
 
   /// Should the repository have a real mutex or a null mutex?
-  int enable_locking_;
+  bool enable_locking_ {};
 
   /// If not zero multicast is enabled.
-  int support_multicast_;
+  bool support_multicast_ {};
 };
 
-// Typedef an Options Singleton.
-typedef ACE_Singleton <Options, ACE_Null_Mutex> OPTIONS;
+// Options Singleton.
+using OPTIONS = ACE_Singleton<Options, ACE_Null_Mutex>;
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

@@ -1,5 +1,3 @@
-
-
 The files in this directory support controlled benchmarking of the ACE
 synchronization mechanisms.
 
@@ -21,8 +19,8 @@ following conditions:
     threads in the same process
 
 There are many options available for this module that can be put into
-svc.conf files.  See the Performance_Test_Options.[Chi] file for more
-details.  Some reasonable options to use to run the tests are:
+svc.conf files. See the Performance_Test_Options.[Chi] file for more
+details. Some reasonable options to use to run the tests are:
 
  -v -B -s 15
  -v -n 4 -t 4 -s 15

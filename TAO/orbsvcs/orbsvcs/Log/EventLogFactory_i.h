@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   EventLogFactory_i.h
- *
- *  Implementation of the DsEventLogAdmin::EventLogFactory interface.
- *
+ *  @file EventLogFactory_i.h
+ *  @brief Implementation of the DsEventLogAdmin::EventLogFactory interface.
  *  @author Rob Ruff <rruff@scires.com>
  *  @author David A. Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
 
 #ifndef TAO_TLS_EVENTLOGFACTORY_I_H
 #define TAO_TLS_EVENTLOGFACTORY_I_H
@@ -50,13 +44,15 @@ class TAO_EventLog_Serv_Export TAO_EventLogFactory_i :
 
 {
 public:
-  //= Initialization and termination code.
-
-  /// Constructor.
+  TAO_EventLogFactory_i (TAO_EventLogFactory_i const &) = delete;
+  TAO_EventLogFactory_i (TAO_EventLogFactory_i &&) = delete;
+  TAO_EventLogFactory_i & operator= (TAO_EventLogFactory_i const &) = delete;
+  TAO_EventLogFactory_i & operator= (TAO_EventLogFactory_i &&) = delete;
+  /// @name Initialization and termination
+  /// @{
   TAO_EventLogFactory_i ();
-
-  /// Destructor.
-  ~TAO_EventLogFactory_i ();
+  ~TAO_EventLogFactory_i () override;
+  /// @}
 
   /// Initialise the EventChannel and obtain a
   /// pointer to it.
@@ -71,35 +67,36 @@ public:
   DsEventLogAdmin::EventLog_ptr create (
         DsLogAdmin::LogFullActionType full_action,
         CORBA::ULongLong max_size,
-        const DsLogAdmin::CapacityAlarmThresholdList & thresholds,
-        DsLogAdmin::LogId_out id);
+        DsLogAdmin::CapacityAlarmThresholdList const & thresholds,
+        DsLogAdmin::LogId_out id) override;
 
   /// Same as create (), but allows clients to specify the id.
   DsEventLogAdmin::EventLog_ptr create_with_id (
         DsLogAdmin::LogId id,
         DsLogAdmin::LogFullActionType full_action,
         CORBA::ULongLong max_size,
-        const DsLogAdmin::CapacityAlarmThresholdList & thresholds);
+        DsLogAdmin::CapacityAlarmThresholdList const & thresholds) override;
 
-  // = Implementation of the CosEventChannelAdmin::ConsumerAdmin methods.
-  CosEventChannelAdmin::ProxyPushSupplier_ptr obtain_push_supplier ();
+  /// @name CosEventChannelAdmin::ConsumerAdmin methods
+  /// @{
+  CosEventChannelAdmin::ProxyPushSupplier_ptr obtain_push_supplier () override;
 
-  CosEventChannelAdmin::ProxyPullSupplier_ptr obtain_pull_supplier ();
+  CosEventChannelAdmin::ProxyPullSupplier_ptr obtain_pull_supplier () override;
+  /// @}
 
 protected:
-  virtual CORBA::RepositoryId create_repositoryid ();
+  CORBA::RepositoryId create_repositoryid () override;
 
-  virtual PortableServer::ServantBase*
-    create_log_servant (DsLogAdmin::LogId id);
+  PortableServer::ServantBase * create_log_servant (DsLogAdmin::LogId id) override;
 
-  /// Our object ref. after <active>ation.
+  /// Our object reference after activation.
   DsLogAdmin::LogMgr_var log_mgr_;
 
   /// The event channel used for log generated events.
-  TAO_CEC_EventChannel *impl;
+  TAO_CEC_EventChannel * impl;
 
   /// The object used for log generated events.
-  TAO_EventLogNotification* notifier_;
+  TAO_EventLogNotification * notifier_;
 
   /// EventChannel used to obtain the ConsumerAdmin.
   CosEventChannelAdmin::EventChannel_var event_channel_;

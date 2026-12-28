@@ -1,5 +1,6 @@
 #ifndef ACE_PI_MALLOC_CPP
 #define ACE_PI_MALLOC_CPP
+#include <cstring>
 
 #include "ace/PI_Malloc.h"
 
@@ -11,6 +12,7 @@
 
 #include "ace/Object_Manager.h"
 #include "ace/Process_Mutex.h"
+#include <memory>
 #include "ace/OS_NS_string.h"
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -73,7 +75,7 @@ ACE_PI_Control_Block::dump () const
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("Name Node:\n")));
   for (ACE_Name_Node *nextn = this->name_head_;
-       nextn != 0;
+       nextn != nullptr;
        nextn = nextn->next_)
     nextn->dump ();
 
@@ -82,7 +84,7 @@ ACE_PI_Control_Block::dump () const
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nMalloc Header:\n")));
   for (ACE_Malloc_Header *nexth = ((ACE_Malloc_Header *)this->freep_)->next_block_;
-       nexth != 0 && nexth != &this->base_;
+       nexth != nullptr && nexth != std::addressof (this->base_);
        nexth = nexth->next_block_)
     nexth->dump ();
 
@@ -96,7 +98,7 @@ ACE_PI_Control_Block::ACE_Name_Node::ACE_Name_Node ()
   ACE_TRACE ("ACE_PI_Control_Block::ACE_Name_Node::ACE_Name_Node");
 }
 
-ACE_PI_Control_Block::ACE_Name_Node::ACE_Name_Node (const char *name,
+ACE_PI_Control_Block::ACE_Name_Node::ACE_Name_Node (char const *name,
                                                     char *name_ptr,
                                                     char *pointer,
                                                     ACE_Name_Node *next)
@@ -107,9 +109,11 @@ ACE_PI_Control_Block::ACE_Name_Node::ACE_Name_Node (const char *name,
 {
   ACE_TRACE ("ACE_PI_Control_Block::ACE_Name_Node::ACE_Name_Node");
   char *n = this->name_;
-  ACE_OS::strcpy (n, name);
+  std::strcpy (n, name);
   if (next != nullptr)
+  {
     next->prev_ = this;
+  }
 }
 
 ACE_PI_Control_Block::ACE_Name_Node::ACE_Name_Node (const ACE_Name_Node &)
@@ -118,16 +122,16 @@ ACE_PI_Control_Block::ACE_Name_Node::ACE_Name_Node (const ACE_Name_Node &)
   ACE_ASSERT (0); // not implemented!
 }
 
-const char *
+char const *
 ACE_PI_Control_Block::ACE_Name_Node::name () const
 {
   return this->name_;
 }
 
 void
-ACE_PI_Control_Block::ACE_Name_Node::name (const char *)
+ACE_PI_Control_Block::ACE_Name_Node::name (char const *)
 {
-  ACE_ASSERT (0); // not implemented yet.
+  ACE_ASSERT (false); // not implemented yet.
 }
 
 ACE_PI_Control_Block::ACE_Malloc_Header::ACE_Malloc_Header ()

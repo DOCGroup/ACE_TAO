@@ -1,12 +1,8 @@
-
-
 ACE reactor demonstration
 =========================
 
 Martin Kolleck
 Tino Riethmuller
-
-
 
 1. Introduction
 
@@ -17,8 +13,6 @@ called at a time. Tino found this to be not true and I wrote this example
 program showing the behavior. I do not exclude the possibility that we are
 using the ACE library in an unintended/wrong way. So comments on the code as
 well as any other remarks are welcome.
-
-
 
 2. The program
 
@@ -46,8 +40,6 @@ each successful connection. I found this an easy and unintrusive way of showing
 progress whithout flooding the console too fast. This also makes it easier to
 see when an error has occurred.
 
-
-
 3. Building the program
 
 This example was created on a Linux box. You will need the environment
@@ -61,8 +53,6 @@ To compile simply type 'make' on the command prompt.
 
 This will create two executable files. One for the server and one for the
 client. (named respectively)
-
-
 
 4. Running the program
 

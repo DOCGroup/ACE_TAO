@@ -1,4 +1,5 @@
 #include "Collocation_Tester.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 
 const char *Quote::top = "Ciao";
@@ -13,15 +14,14 @@ Collocation_Tester::Collocation_Tester (CORBA::Object_ptr object)
 
 Collocation_Tester::~Collocation_Tester ()
 {
-  // No-Op.
 }
 
 int
-Collocation_Tester::match_answer (const char *actual_answer,
-                                  const char *right_answer,
-                                  const char *method_name)
+Collocation_Tester::match_answer (char const *actual_answer,
+                                  char const *right_answer,
+                                  char const *method_name)
 {
-  if (ACE_OS::strcmp (actual_answer, right_answer))
+  if (std::strcmp (actual_answer, right_answer))
     {
       ACE_ERROR ((LM_DEBUG,
                   ACE_TEXT ("Call to <%C> returned the wrong value!\n"), method_name));
@@ -40,10 +40,9 @@ Collocation_Tester::test_top ()
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<TOP>-------------------------------\n")));
-  int failure = 0;
-  int call_num = 1;
-  Multiple::Top_var top =
-    Multiple::Top::_narrow (this->object_.in ());
+  int failure {};
+  int const call_num = 1;
+  Multiple::Top_var const top = Multiple::Top::_narrow (this->object_.in ());
 
   if (CORBA::is_nil (top.in ()))
     {
@@ -55,13 +54,15 @@ Collocation_Tester::test_top ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("\n\nCalling all method supported by the Interface Top\n\n")));
 
-  CORBA::String_var msg = top->top_quote ();
+  CORBA::String_var const msg = top->top_quote ();
 
   failure += this->match_answer (Quote::top, msg.in (), "top_quote");
 
   if (failure)
-    ACE_ERROR ((LM_DEBUG,
-                ACE_TEXT ("The test had %d/%d Failure\n"), failure, call_num));
+    {
+      ACE_ERROR ((LM_DEBUG,
+                  ACE_TEXT ("The test had %d/%d Failure\n"), failure, call_num));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<TOP>-------------------------------\n")));
@@ -74,10 +75,9 @@ Collocation_Tester::test_right ()
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<RIGHT>-------------------------------\n")));
-  int failure = 0;
-  int call_num = 2;
-  Multiple::Right_var right =
-    Multiple::Right::_narrow (this->object_.in ());
+  int failure {};
+  int const call_num = 2;
+  Multiple::Right_var const right = Multiple::Right::_narrow (this->object_.in ());
 
   if (CORBA::is_nil (right.in ()))
     {
@@ -98,8 +98,10 @@ Collocation_Tester::test_right ()
   failure += this->match_answer (Quote::right, msg.in (), "right_quote");
 
   if (failure)
-    ACE_ERROR ((LM_DEBUG,
-                ACE_TEXT ("The test had %d/%d Failure"), failure, call_num));
+    {
+      ACE_ERROR ((LM_DEBUG,
+                  ACE_TEXT ("The test had %d/%d Failure"), failure, call_num));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<RIGHT>-------------------------------\n")));
@@ -107,17 +109,15 @@ Collocation_Tester::test_right ()
   return failure;
 }
 
-
 int
 Collocation_Tester::test_left ()
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<LEFT>-------------------------------\n")));
-  int failure = 0;
-  int call_num = 2;
+  int failure {};
+  int const call_num = 2;
 
-  Multiple::Left_var left =
-    Multiple::Left::_narrow (this->object_.in ());
+  Multiple::Left_var const left = Multiple::Left::_narrow (this->object_.in ());
 
   if (CORBA::is_nil (left.in ()))
     {
@@ -138,8 +138,10 @@ Collocation_Tester::test_left ()
   failure += this->match_answer (Quote::left, msg.in (), "left_quote");
 
   if (failure)
-    ACE_ERROR ((LM_DEBUG,
-                ACE_TEXT ("The test had %d/%d Failure"), failure, call_num));
+    {
+      ACE_ERROR ((LM_DEBUG,
+                  ACE_TEXT ("The test had %d/%d Failure"), failure, call_num));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<LEFT>-------------------------------\n")));
@@ -147,17 +149,15 @@ Collocation_Tester::test_left ()
   return failure;
 }
 
-
 int
 Collocation_Tester::test_bottom ()
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n-----------------------<BOTTOM>-------------------------------\n")));
-  int failure = 0;
-  int call_num = 4;
+  int failure {};
+  int const call_num = 4;
 
-  Multiple::Bottom_var bottom =
-    Multiple::Bottom::_narrow (this->object_.in ());
+  Multiple::Bottom_var const bottom = Multiple::Bottom::_narrow (this->object_.in ());
 
   if (CORBA::is_nil (bottom.in ()))
     {
@@ -186,8 +186,10 @@ Collocation_Tester::test_bottom ()
   failure += this->match_answer (Quote::bottom, msg.in (), "bottom_quote");
 
   if (failure)
-    ACE_ERROR ((LM_DEBUG,
-                ACE_TEXT ("The test had %d/%d Failure"), failure, call_num));
+    {
+      ACE_ERROR ((LM_DEBUG,
+                  ACE_TEXT ("The test had %d/%d Failure"), failure, call_num));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n-----------------------<BOTTOM>-------------------------------\n")));
@@ -198,8 +200,7 @@ Collocation_Tester::test_bottom ()
 void
 Collocation_Tester::shutdown ()
 {
-  Multiple::Top_var top =
-    Multiple::Top::_narrow (this->object_.in ());
+  Multiple::Top_var const top = Multiple::Top::_narrow (this->object_.in ());
 
   if (CORBA::is_nil (top.in ()))
     {
@@ -217,7 +218,7 @@ Collocation_Tester::shutdown ()
 void
 Collocation_Tester::run ()
 {
-  int failure_num =   this->test_top ();
+  int failure_num = this->test_top ();
 
   failure_num += this->test_left ();
 
@@ -226,11 +227,15 @@ Collocation_Tester::run ()
   failure_num += this->test_bottom ();
 
   if (failure_num)
-    ACE_ERROR ((LM_DEBUG,
-                ACE_TEXT ("\n\nThe Test failed in %d cases."), failure_num));
+    {
+      ACE_ERROR ((LM_DEBUG,
+                  ACE_TEXT ("\n\nThe Test failed in %d cases."), failure_num));
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("\n\nThe Test Completed Successfully. Congratulations! ")));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("\n\nThe Test Completed Successfully. Congratulations! ")));
+    }
 
   this->shutdown ();
 }

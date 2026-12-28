@@ -1,15 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Dirent.h
+ *  @file Dirent.h
  *
- *  Define a portable C++ interface to ACE_OS_Dirent directory-entry
+ *  @brief Define a portable C++ interface to ACE_OS_Dirent directory-entry
  *  manipulation.
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_DIRENT_H
 #define ACE_DIRENT_H
@@ -33,15 +29,14 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Dirent
 {
 public:
-  /// Default constructor.
   ACE_Dirent () = default;
 
   /// Constructor calls @c opendir()
-  explicit ACE_Dirent (const ACE_TCHAR *dirname);
+  explicit ACE_Dirent (ACE_TCHAR const *dirname);
 
   /// Opens the directory named by filename and associates a directory
   /// stream with it.
-  int open (const ACE_TCHAR *filename);
+  int open (ACE_TCHAR const *filename);
 
   /// Destructor calls @c closedir().
   ~ACE_Dirent ();
@@ -49,7 +44,8 @@ public:
   /// Closes the directory stream and frees the ACE_DIR structure.
   void close ();
 
-  // = Iterator methods.
+  /// @name Iterator methods
+  /// @{
   /**
    * Returns a pointer to a structure representing the directory entry
    * at the current position in the directory stream to which dirp
@@ -68,8 +64,11 @@ public:
    * directory is actually read.
    */
   ACE_DIRENT *read ();
+  /// @}
 
-  // = Manipulators.
+  /// @name Position manipulators
+  /// @{
+
   /// Returns the current location associated with the directory
   /// stream.
   long tell ();
@@ -95,6 +94,7 @@ public:
    * @c opendir() would.
    */
   void rewind ();
+  /// @}
 
 private:
   /// Pointer to the directory stream.

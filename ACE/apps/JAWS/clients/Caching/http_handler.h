@@ -1,12 +1,7 @@
-/* -*- c++ -*- */
-
-//=============================================================================
 /**
- *  @file    http_handler.h
- *
+ *  @file http_handler.h
  *  @author James Hu
  */
-//=============================================================================
 
 
 #include "ace/SOCK_Connector.h"
@@ -30,14 +25,14 @@
 class HTTP_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>
 {
 public:
-  HTTP_Handler ();
+  HTTP_Handler () = default;
   HTTP_Handler (const char * path);
 
   /// Open hook.
-  virtual int open (void *);
+  int open (void *) override;
 
   /// Entry points defined by the abstract Svc_Handler.
-  virtual int svc ();
+  int svc () override;
 
   /// Accessor to the file being fetched.
   const char *filename () const;
@@ -47,7 +42,7 @@ private:
   size_t request_size_;
 
   char filename_[BUFSIZ];
-  size_t response_size_;
+  size_t response_size_ {};
 };
 
 /**

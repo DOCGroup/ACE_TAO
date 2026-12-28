@@ -1,19 +1,17 @@
 #include "receiver.h"
+#include <memory>
 #include "ace/Get_Opt.h"
 #include "tao/debug.h"
 
 #include "tao/Strategies/advanced_resource.h"
 
-static FILE *output_file = 0;
+static FILE *output_file {};
 /// File handle of the file into which received data is written.
 
-static int done = 0;
+static int done {};
 /// Flag set when a signal is raised.
 
-// constructor.
-Signal_Handler::Signal_Handler ()
-{
-}
+Signal_Handler::Signal_Handler () = default;
 
 int
 Signal_Handler::handle_signal (int signum, siginfo_t *, ucontext_t*)
@@ -21,8 +19,10 @@ Signal_Handler::handle_signal (int signum, siginfo_t *, ucontext_t*)
   if (signum == SIGINT)
     {
       if (TAO_debug_level > 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "In the signal handler\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "In the signal handler\n"));
+        }
 
       done = 1;
     }
@@ -30,17 +30,17 @@ Signal_Handler::handle_signal (int signum, siginfo_t *, ucontext_t*)
 }
 
 
-Connection_Manager *connection_manager;
+Connection_Manager *connection_manager {};
 
 int
-Receiver_StreamEndPoint::get_callback (const char *flow_name,
+Receiver_StreamEndPoint::get_callback (char const *flow_name,
                                        TAO_AV_Callback *&callback)
 {
-  /// Return the receiver application callback to the AVStreams for
-  /// future upcalls.
-  callback = &this->callback_;
+  // Return the receiver application callback to the AVStreams for
+  // future upcalls.
+  callback = std::addressof (this->callback_);
 
-  ACE_CString fname = flow_name;
+  ACE_CString const fname = flow_name;
   this->callback_.flowname (fname);
   return 0;
 }
@@ -49,12 +49,14 @@ CORBA::Boolean
 Receiver_StreamEndPoint::handle_connection_requested (AVStreams::flowSpec &flowspec)
 {
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "In Handle Connection Requested\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "In Handle Connection Requested\n"));
+    }
 
   for (CORBA::ULong i = 0;
        i < flowspec.length ();
-       i++)
+       ++i)
     {
       TAO_Forward_FlowSpec_Entry entry;
       entry.parse (flowspec[i]);
@@ -63,9 +65,9 @@ Receiver_StreamEndPoint::handle_connection_requested (AVStreams::flowSpec &flows
                   "Handle Connection Requested flowname %C\n",
                   entry.flowname ()));
 
-      ACE_CString flowname (entry.flowname ());
+      ACE_CString const flowname (entry.flowname ());
 
-      /// Store the related streamctrl.
+      // Store the related streamctrl.
       connection_manager->add_streamctrl (flowname.c_str (),
                                          this);
     }
@@ -84,7 +86,7 @@ Receiver_Callback::flowname ()
 }
 
 void
-Receiver_Callback::flowname (const ACE_CString &flowname)
+Receiver_Callback::flowname (ACE_CString const &flowname)
 {
   this->flowname_ = flowname;
 }
@@ -92,11 +94,11 @@ Receiver_Callback::flowname (const ACE_CString &flowname)
 int
 Receiver_Callback::handle_destroy ()
 {
-  /// Called when the sender requests the stream to be shutdown.
+  // Called when the sender requests the stream to be shutdown.
   ACE_DEBUG ((LM_DEBUG,
               "Receiver_Callback::end_stream\n"));
 
-  /// Remove the related stream control reference.
+  // Remove the related stream control reference.
   connection_manager->streamctrls ().unbind (this->flowname_.c_str ());
 
   return 0;
@@ -104,17 +106,18 @@ Receiver_Callback::handle_destroy ()
 int
 Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                                   TAO_AV_frame_info *,
-                                  const ACE_Addr &)
+                                  ACE_Addr const &)
 {
-  ///
-  /// Upcall from the AVStreams when there is data to be received from
-  /// the sender.
-  ///
+  //
+  // Upcall from the AVStreams when there is data to be received from
+  // the sender.
+  //
   ACE_DEBUG ((LM_DEBUG,
               "Receiver_Callback::receive_frame for frame %d\n",
-              this->frame_count_++));
+              this->frame_count_));
+  ++this->frame_count_;
 
-  while (frame != 0)
+  while (frame != nullptr)
     {
       /// Write the received data to the file.
       int result =
@@ -124,9 +127,11 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                         output_file);
 
       if (result == (signed) frame->length ())
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Receiver_Callback::fwrite failed\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Receiver_Callback::fwrite failed\n"),
+                            -1);
+        }
 
       frame = frame->cont ();
     }
@@ -162,37 +167,43 @@ int
 Receiver::init (int,
                 ACE_TCHAR *[])
 {
-  /// Initialize the endpoint strategy with the orb and poa.
+  // Initialize the endpoint strategy with the orb and poa.
   int result =
     this->reactive_strategy_.init (TAO_AV_CORE::instance ()->orb (),
                                    TAO_AV_CORE::instance ()->poa ());
   if (result != 0)
+  {
     return result;
+  }
 
-  /// Initialize the connection manager.
+  // Initialize the connection manager.
   result =
     this->connection_manager_.init (TAO_AV_CORE::instance ()->orb ());
   if (result != 0)
+  {
     return result;
+  }
 
-  connection_manager = &this->connection_manager_;
+  connection_manager = std::addressof (this->connection_manager_);
 
   ACE_Reactor *reactor =
     TAO_AV_CORE::instance ()->reactor ();
 
   if (reactor->register_handler (SIGINT,
-                                 &this->signal_handler_) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Error in handler register\n"),
-                      -1);
-  /// Register the signal handler for clean termination of the process.
+                                 std::addressof (this->signal_handler_)) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Error in handler register\n"),
+                        -1);
+    }
+  // Register the signal handler for clean termination of the process.
 
-  /// Register the receiver mmdevice object with the ORB
+  // Register the receiver mmdevice object with the ORB
   ACE_NEW_RETURN (this->mmdevice_,
-                  TAO_MMDevice (&this->reactive_strategy_),
+                  TAO_MMDevice (std::addressof (this->reactive_strategy_)),
                   -1);
 
-  /// Servant Reference Counting to manage lifetime
+  // Servant Reference Counting to manage lifetime
   PortableServer::ServantBase_var safe_mmdevice =
     this->mmdevice_;
 
@@ -204,7 +215,7 @@ Receiver::init (int,
                                             this->receiver_name_,
                                             mmdevice.in ());
 
-  /// Connect to the sender.
+  // Connect to the sender.
   this->connection_manager_.connect_to_sender ();
 
   return 0;
@@ -214,12 +225,12 @@ int
 Receiver::parse_args (int argc,
                       ACE_TCHAR *argv[])
 {
-  /// Parse the command line arguments
+  // Parse the command line arguments
   ACE_Get_Opt opts (argc,
                     argv,
                     "f:s:r:");
 
-  int c;
+  int c {};
   while ((c = opts ()) != -1)
     {
       switch (c)
@@ -262,11 +273,10 @@ Receiver::shut_down ()
                                                  this->receiver_name_,
                                                  mmdevice_obj.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Receiver::shut_down");
     }
-
 }
 
 int
@@ -275,14 +285,14 @@ ACE_TMAIN (int argc,
 {
   try
     {
-      /// Initialize the ORB first.
+      // Initialize the ORB first.
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var obj
         = orb->resolve_initial_references ("RootPOA");
 
-      /// Get the POA_var object from Object_var.
+      // Get the POA_var object from Object_var.
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (obj.in ());
 
@@ -291,37 +301,43 @@ ACE_TMAIN (int argc,
 
       mgr->activate ();
 
-      /// Initialize the AVStreams components.
+      // Initialize the AVStreams components.
       TAO_AV_CORE::instance ()->init (orb.in (),
                                       root_poa.in ());
 
       Receiver receiver;
-      int result =
-        receiver.parse_args (argc,
-                             argv);
+      int result = receiver.parse_args (argc, argv);
       if (result == -1)
+      {
         return -1;
+      }
 
       /// Make sure we have a valid <output_file>
       output_file =
         ACE_OS::fopen (receiver.output_file_name ().c_str (),
                        "w");
       if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           "Cannot open output file %C\n",
-                           receiver.output_file_name ().c_str ()),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             "Cannot open output file %C\n",
+                             receiver.output_file_name ().c_str ()),
+                            -1);
+        }
 
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    "File Opened Successfully\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "File Opened Successfully\n"));
+        }
 
       result =
         receiver.init (argc,
                        argv);
 
       if (result != 0)
+      {
         return result;
+      }
 
       while (!done)
         {
@@ -332,7 +348,7 @@ ACE_TMAIN (int argc,
 
       ACE_OS::fclose (output_file);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("receiver::init");
       return -1;

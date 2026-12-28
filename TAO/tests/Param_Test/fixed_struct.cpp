@@ -1,21 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    fixed_struct.cpp
- *
- *  tests fixed sized structs
- *
+ *  @file fixed_struct.cpp
+ *  @brief tests fixed sized structs
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include "fixed_struct.h"
 
-// ************************************************************************
 //               Test_Fixed_Struct
-// ************************************************************************
 
 Test_Fixed_Struct::Test_Fixed_Struct ()
   : opname_ (CORBA::string_dup ("test_fixed_struct"))
@@ -28,7 +20,7 @@ Test_Fixed_Struct::~Test_Fixed_Struct ()
   this->opname_ = 0;
 }
 
-const char *
+char const *
 Test_Fixed_Struct::opname () const
 {
   return this->opname_;
@@ -44,7 +36,7 @@ Test_Fixed_Struct::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  const Param_Test::Fixed_Struct *tmp = 0;
+  Param_Test::Fixed_Struct const *tmp {};
   req->return_value () >>= tmp;
   this->ret_ = *tmp;
 
@@ -103,7 +95,7 @@ Test_Fixed_Struct::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Fixed_Struct::run_sii_test\n");
     }
@@ -134,9 +126,11 @@ Test_Fixed_Struct::check_validity ()
       ACE::is_equal (this->in_.f, this->ret_.f) &&
       this->in_.b == this->ret_.b &&
       ACE::is_equal (this->in_.d, this->ret_.d))
-    return 1;
+    return true;
   else
-    return 0;
+  {
+    return false;
+  }
 }
 
 CORBA::Boolean

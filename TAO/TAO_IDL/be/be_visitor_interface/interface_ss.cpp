@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    interface_ss.cpp
- *
- *  Visitor generating code for Interfaces in the server skeletons file.
- *
+ *  @file interface_ss.cpp
+ *  @brief Visitor generating code for Interfaces in the server skeletons file.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "interface.h"
 #include "global_extern.h"
@@ -19,9 +14,7 @@ be_visitor_interface_ss::be_visitor_interface_ss (be_visitor_context *ctx)
 {
 }
 
-be_visitor_interface_ss::~be_visitor_interface_ss ()
-{
-}
+be_visitor_interface_ss::~be_visitor_interface_ss () = default;
 
 int
 be_visitor_interface_ss::visit_interface (be_interface *node)
@@ -49,17 +42,13 @@ be_visitor_interface_ss::visit_interface (be_interface *node)
     {
       return -1;
     }
-  ACE_CString full_skel_name_holder =
+  std::string const full_skel_name =
     this->generate_full_skel_name (node);
 
-  const char *full_skel_name = full_skel_name_holder.c_str ();
-
-  ACE_CString flat_name_holder =
+  std::string const flat_name =
     this->generate_flat_name (node);
 
-  const char *flat_name = flat_name_holder.c_str ();
-
-  int status =
+  int const status =
     node->gen_operation_table (flat_name,
                                full_skel_name);
 
@@ -84,26 +73,28 @@ be_visitor_interface_ss::visit_interface (be_interface *node)
 
   TAO_OutStream *os = this->ctx_->stream ();
 
-  *os << be_nl_2;
-
-  TAO_INSERT_COMMENT (os);
-
-  *os << be_nl_2;
+  if (be_global->gen_source_info ())
+    {
+      *os << be_nl_2;
+      TAO_INSERT_COMMENT (os);
+      *os << be_nl_2;
+    }
+  else
+    {
+      *os << be_nl_2;
+    }
 
   // Find if we are at the top scope or inside some module,
   // pre-compute the prefix that must be added to the local name in
   // each case.
-  const char *local_name_prefix = "";
+  std::string local_name_prefix;
 
   if (!node->is_nested ())
     {
       local_name_prefix = "POA_";
     }
 
-  ACE_CString node_local_name_holder =
-    this->generate_local_name (node);
-
-  const char *node_local_name = node_local_name_holder.c_str ();
+  std::string const node_local_name = this->generate_local_name (node);
 
   *os << full_skel_name << "::"
       << local_name_prefix << node_local_name
@@ -118,7 +109,6 @@ be_visitor_interface_ss::visit_interface (be_interface *node)
       *os << be_nl;
     }
 
-  // Default constructor body.
   *os << "{" << be_idt_nl
       << "this->optable_ = std::addressof (tao_" << flat_name
       << "_optable);" << be_uidt_nl
@@ -143,10 +133,9 @@ be_visitor_interface_ss::visit_interface (be_interface *node)
   // Generate code for the _is_a override.
   *os << be_nl_2
       << "::CORBA::Boolean " << full_skel_name
-      << "::_is_a (const char* value)" << be_nl
+      << "::_is_a (char const *value)" << be_nl
       << "{" << be_idt_nl
-      << "return" << be_idt_nl
-      << "(" << be_idt_nl;
+      << "return (" << be_idt_nl;
 
   if (node->traverse_inheritance_graph (be_interface::is_a_helper, os) == -1)
     {
@@ -166,11 +155,10 @@ be_visitor_interface_ss::visit_interface (be_interface *node)
           << "std::strcmp (value, \"IDL:omg.org/CORBA/AbstractBase:1.0\") == 0";
     }
 
-  *os << be_uidt_nl
-      << ");" << be_uidt << be_uidt_nl
+  *os << ");" << be_uidt << be_uidt_nl
       << "}" << be_nl_2;
 
-  *os << "const char* " << full_skel_name
+  *os << "char const *" << full_skel_name
       << "::_interface_repository_id () const"
       << be_nl;
   *os << "{" << be_idt_nl;
@@ -230,7 +218,7 @@ be_visitor_interface_ss::gen_abstract_ops_helper (
       return 0;
     }
 
-  AST_Decl *d = nullptr;
+  AST_Decl *d {};
   be_visitor_context ctx;
   ctx.stream (os);
   ctx.state (TAO_CodeGen::TAO_ROOT_SS);
@@ -250,10 +238,10 @@ be_visitor_interface_ss::gen_abstract_ops_helper (
                             -1);
         }
 
-      AST_Decl::NodeType nt = d->node_type ();
+      AST_Decl::NodeType const nt = d->node_type ();
 
-      UTL_ScopedName *item_new_name = nullptr;
-      UTL_ScopedName *new_name = nullptr;
+      UTL_ScopedName *item_new_name {};
+      UTL_ScopedName *new_name {};
 
       if (AST_Decl::NT_op == nt || AST_Decl::NT_attr == nt)
         {
@@ -262,7 +250,7 @@ be_visitor_interface_ss::gen_abstract_ops_helper (
                                           nullptr),
                           -1);
 
-          new_name = (UTL_ScopedName *) node->name ()->copy ();
+          new_name = static_cast<UTL_ScopedName *> (node->name ()->copy ());
           new_name->nconc (item_new_name);
         }
       else
@@ -278,7 +266,7 @@ be_visitor_interface_ss::gen_abstract_ops_helper (
         {
           be_operation *op = dynamic_cast<be_operation*> (d);
           UTL_ScopedName *old_name =
-            (UTL_ScopedName *) op->name ()->copy ();
+            static_cast<UTL_ScopedName *> (op->name ()->copy ());
           op->set_name (new_name);
           op->set_defined_in (node);
           op->is_abstract (node->is_abstract ());
@@ -347,7 +335,7 @@ be_visitor_interface_ss::this_method (be_interface *node)
       << "TAO_Stub_Auto_Ptr stub (this->_create_stub ());"
       << be_nl;
 
-  *os << "::CORBA::Boolean const _tao_opt_colloc = "
+  *os << "bool const _tao_opt_colloc = "
       << "stub->servant_orb_var ()->orb_core ()->"
       << "optimize_collocation_objects ();" << be_nl;
 
@@ -428,20 +416,20 @@ be_visitor_interface_ss::generate_proxy_classes (be_interface *node)
   return 0;
 }
 
-ACE_CString
+std::string
 be_visitor_interface_ss::generate_flat_name (be_interface *node)
 {
-  return ACE_CString (node->flat_name ());
+  return node->flat_name ();
 }
 
-ACE_CString
+std::string
 be_visitor_interface_ss::generate_local_name (be_interface *node)
 {
-  return ACE_CString (node->local_name ());
+  return node->local_name ();
 }
 
-ACE_CString
+std::string
 be_visitor_interface_ss::generate_full_skel_name  (be_interface *node)
 {
-  return ACE_CString (node->full_skel_name ());
+  return node->full_skel_name ();
 }

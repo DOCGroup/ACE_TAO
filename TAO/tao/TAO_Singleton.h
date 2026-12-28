@@ -1,16 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    TAO_Singleton.h
+ *  @file TAO_Singleton.h
  *
- *   Header file for the TAO-specific Singleton implementation.
+ *   @brief Header file for the TAO-specific Singleton implementation.
  *   Based entirely on ace/Singleton.*.
  *
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SINGLETON_H
 #define TAO_SINGLETON_H
@@ -26,7 +21,6 @@
 #include /**/ "tao/Versioned_Namespace.h"
 
 #include "ace/Cleanup.h"
-
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -50,13 +44,12 @@ public:
 
   /// Cleanup method, used by @c ace_cleanup_destroyer to destroy the
   /// singleton.
-  virtual void cleanup (void *param = nullptr);
+  void cleanup (void *param = nullptr) override;
 
   /// Dump the state of the object.
   static void dump ();
 
 protected:
-  /// Default constructor.
   TAO_Singleton ();
 
   /// Contained instance.
@@ -84,24 +77,22 @@ template <class TYPE, class ACE_LOCK>
 class TAO_TSS_Singleton : public ACE_Cleanup
 {
 public:
+  TAO_TSS_Singleton (TAO_TSS_Singleton const &) = delete;
+  TAO_TSS_Singleton (TAO_TSS_Singleton &&) = delete;
+  TAO_TSS_Singleton &operator= (TAO_TSS_Singleton const &) = delete;
+  TAO_TSS_Singleton &operator= (TAO_TSS_Singleton &&) = delete;
   /// Global access point to the Singleton.
   static TYPE *instance ();
 
   /// Cleanup method, used by @c ace_cleanup_destroyer to destroy the
   /// singleton.
-  virtual void cleanup (void *param = nullptr);
+  void cleanup (void *param = nullptr) override;
 
   /// Dump the state of the object.
   static void dump ();
 
 protected:
-  /// Default constructor.
   TAO_TSS_Singleton ();
-
-  TAO_TSS_Singleton (const TAO_TSS_Singleton &) = delete;
-  TAO_TSS_Singleton (TAO_TSS_Singleton &&) = delete;
-  TAO_TSS_Singleton &operator= (const TAO_TSS_Singleton &) = delete;
-  TAO_TSS_Singleton &operator= (TAO_TSS_Singleton &&) = delete;
 
   /// Contained instance.
   ACE_TSS_TYPE (TYPE) instance_;

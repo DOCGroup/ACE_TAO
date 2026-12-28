@@ -18,7 +18,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 size_t TAO_Active_Object_Map::system_id_size_ = 0;
 
 static void
-hexstring (ACE_CString& hexstr, const char* s, size_t l)
+hexstring (ACE_CString& hexstr, char const *s, size_t l)
 {
   char buf[3] = {0};
 
@@ -26,7 +26,7 @@ hexstring (ACE_CString& hexstr, const char* s, size_t l)
   hexstr.append ("0x", 2);
   while (--l)
     {
-      ACE_OS::sprintf (buf, "%02x", (unsigned int)(unsigned char)*s);
+      ACE_OS::sprintf (buf, "%02x", (unsigned int)static_cast<unsigned char> (*s));
       hexstr.append (buf, 2);
       ++s;
     }
@@ -34,7 +34,7 @@ hexstring (ACE_CString& hexstr, const char* s, size_t l)
 
 void
 TAO_Active_Object_Map::set_system_id_size (
-  const TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters &creation_parameters)
+  TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const &creation_parameters)
 {
   if (TAO_Active_Object_Map::system_id_size_ == 0)
     {
@@ -54,10 +54,12 @@ TAO_Active_Object_Map::set_system_id_size (
               break;
             }
 
-          size_t hint_size = 0;
+          size_t hint_size {};
 
           if (creation_parameters.use_active_hint_in_ids_)
+          {
             hint_size = ACE_Active_Map_Manager_Key::size ();
+          }
 
           TAO_Active_Object_Map::system_id_size_ += hint_size;
         }
@@ -89,9 +91,8 @@ TAO_Active_Object_Map::TAO_Active_Object_Map (
     int user_id_policy,
     int unique_id_policy,
     int persistent_id_policy,
-    const TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters &
+    TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const &
       creation_parameters)
-  : using_active_maps_ (false)
 {
   TAO_Active_Object_Map::set_system_id_size (creation_parameters);
 
@@ -309,12 +310,12 @@ TAO_Active_Object_Map::TAO_Active_Object_Map (
 
   // Finally everything is fine.  Make sure to take ownership away
   // from the unique pointer.
-  this->id_uniqueness_strategy_ = std::move(new_id_uniqueness_strategy);
-  this->lifespan_strategy_ =  std::move(new_lifespan_strategy);
-  this->id_assignment_strategy_ = std::move(new_id_assignment_strategy);
-  this->id_hint_strategy_ = std::move(new_id_hint_strategy);
-  this->servant_map_ = std::move(new_servant_map);
-  this->user_id_map_ = std::move(new_user_id_map);
+  this->id_uniqueness_strategy_ = std::move (new_id_uniqueness_strategy);
+  this->lifespan_strategy_ = std::move (new_lifespan_strategy);
+  this->id_assignment_strategy_ = std::move (new_id_assignment_strategy);
+  this->id_hint_strategy_ = std::move (new_id_hint_strategy);
+  this->servant_map_ = std::move (new_servant_map);
+  this->user_id_map_ = std::move (new_user_id_map);
 
 #if defined (TAO_HAS_MONITOR_POINTS) && (TAO_HAS_MONITOR_POINTS == 1)
   ACE_NEW (this->monitor_,
@@ -325,13 +326,13 @@ TAO_Active_Object_Map::TAO_Active_Object_Map (
 TAO_Active_Object_Map::~TAO_Active_Object_Map ()
 {
   user_id_map::iterator iterator = this->user_id_map_->begin ();
-  user_id_map::iterator end = this->user_id_map_->end ();
+  user_id_map::iterator const end = this->user_id_map_->end ();
 
   for (;
        iterator != end;
        ++iterator)
     {
-      user_id_map::value_type map_entry = *iterator;
+      user_id_map::value_type const map_entry = *iterator;
       delete map_entry.second ();
     }
 
@@ -343,13 +344,13 @@ TAO_Active_Object_Map::~TAO_Active_Object_Map ()
 
 bool
 TAO_Active_Object_Map::is_user_id_in_map (
-  const PortableServer::ObjectId &user_id,
+  PortableServer::ObjectId const &user_id,
   CORBA::Short priority,
   bool &priorities_match,
   bool &deactivated)
 {
   TAO_Active_Object_Map_Entry *entry {};
-  bool result = false;
+  bool result {};
   int const find_result = this->user_id_map_->find (user_id, entry);
 
   if (find_result == 0)
@@ -410,7 +411,7 @@ TAO_Unique_Id_Strategy::is_servant_in_map (PortableServer::Servant servant,
 int
 TAO_Unique_Id_Strategy::bind_using_user_id (
   PortableServer::Servant servant,
-  const PortableServer::ObjectId &user_id,
+  PortableServer::ObjectId const &user_id,
   CORBA::Short priority,
   TAO_Active_Object_Map_Entry *&entry)
 {
@@ -488,9 +489,8 @@ TAO_Unique_Id_Strategy::bind_using_user_id (
 #if (TAO_HAS_MINIMUM_CORBA == 0)
   if (result == 0 && TAO_debug_level > 7)
     {
-      CORBA::String_var idstr (PortableServer::ObjectId_to_string (user_id));
-      CORBA::String_var repository_id (
-          servant ? servant->_repository_id () : 0);
+      CORBA::String_var const idstr (PortableServer::ObjectId_to_string (user_id));
+      CORBA::String_var const repository_id (servant ? servant->_repository_id () : nullptr);
       ACE_CString hex_idstr;
       hexstring (hex_idstr, idstr.in (), user_id.length ());
 
@@ -507,7 +507,7 @@ TAO_Unique_Id_Strategy::bind_using_user_id (
 
 int
 TAO_Unique_Id_Strategy::unbind_using_user_id (
-  const PortableServer::ObjectId &user_id)
+  PortableServer::ObjectId const &user_id)
 {
   TAO_Active_Object_Map_Entry *entry {};
   int result = this->active_object_map_->user_id_map_->unbind (user_id, entry);
@@ -515,8 +515,7 @@ TAO_Unique_Id_Strategy::unbind_using_user_id (
     {
       if (TAO_debug_level > 7)
         {
-          CORBA::String_var idstr (
-              PortableServer::ObjectId_to_string (entry->user_id_));
+          CORBA::String_var const idstr (PortableServer::ObjectId_to_string (entry->user_id_));
           ACE_CString hex_idstr;
           hexstring (hex_idstr, idstr.in (), entry->user_id_.length ());
 
@@ -525,7 +524,7 @@ TAO_Unique_Id_Strategy::unbind_using_user_id (
                       hex_idstr.c_str()));
         }
 
-      if (entry->servant_ != 0)
+      if (entry->servant_ != nullptr)
         {
           result =
             this->active_object_map_->servant_map_->unbind (entry->servant_);
@@ -614,7 +613,7 @@ TAO_Unique_Id_Strategy::remaining_activations (
   ACE_UNUSED_ARG (servant);
 
   // Since servant are always unique here, return false.
-  return 0;
+  return false;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -629,7 +628,7 @@ TAO_Multiple_Id_Strategy::is_servant_in_map (PortableServer::Servant, bool &)
 int
 TAO_Multiple_Id_Strategy::bind_using_user_id (
   PortableServer::Servant servant,
-  const PortableServer::ObjectId &user_id,
+  PortableServer::ObjectId const &user_id,
   CORBA::Short priority,
   TAO_Active_Object_Map_Entry *&entry)
 {
@@ -681,9 +680,8 @@ TAO_Multiple_Id_Strategy::bind_using_user_id (
 #if (TAO_HAS_MINIMUM_CORBA == 0)
   if (result == 0 && TAO_debug_level > 7)
     {
-      CORBA::String_var idstr (PortableServer::ObjectId_to_string (user_id));
-      CORBA::String_var repository_id (
-          servant ? servant->_repository_id () : 0);
+      CORBA::String_var const idstr (PortableServer::ObjectId_to_string (user_id));
+      CORBA::String_var const repository_id (servant ? servant->_repository_id () : nullptr);
       ACE_CString hex_idstr;
       hexstring (hex_idstr, idstr.in (), user_id.length ());
 
@@ -701,7 +699,7 @@ TAO_Multiple_Id_Strategy::bind_using_user_id (
 
 int
 TAO_Multiple_Id_Strategy::unbind_using_user_id (
-  const PortableServer::ObjectId &user_id)
+  PortableServer::ObjectId const &user_id)
 {
   TAO_Active_Object_Map_Entry *entry {};
   int result = this->active_object_map_->user_id_map_->unbind (user_id,
@@ -710,8 +708,7 @@ TAO_Multiple_Id_Strategy::unbind_using_user_id (
     {
       if (TAO_debug_level > 7)
         {
-          CORBA::String_var idstr (
-              PortableServer::ObjectId_to_string (entry->user_id_));
+          CORBA::String_var const idstr (PortableServer::ObjectId_to_string (entry->user_id_));
           ACE_CString hex_idstr;
           hexstring (hex_idstr, idstr.in (), entry->user_id_.length ());
 
@@ -757,24 +754,23 @@ CORBA::Boolean
 TAO_Multiple_Id_Strategy::remaining_activations (
   PortableServer::Servant servant)
 {
-  TAO_Active_Object_Map::user_id_map::iterator end =
-    this->active_object_map_->user_id_map_->end ();
+  TAO_Active_Object_Map::user_id_map::iterator const end = this->active_object_map_->user_id_map_->end ();
 
   for (TAO_Active_Object_Map::user_id_map::iterator iter =
          this->active_object_map_->user_id_map_->begin ();
        iter != end;
        ++iter)
     {
-      TAO_Active_Object_Map::user_id_map::value_type map_pair = *iter;
+      TAO_Active_Object_Map::user_id_map::value_type const map_pair = *iter;
       TAO_Active_Object_Map_Entry *entry = map_pair.second ();
 
       if (entry->servant_ == servant)
         {
-          return 1;
+          return true;
         }
     }
 
-  return 0;
+  return false;
 }
 #endif
 
@@ -787,8 +783,8 @@ TAO_Lifespan_Strategy::set_active_object_map (
 
 int
 TAO_Transient_Strategy::find_servant_using_system_id_and_user_id (
-  const PortableServer::ObjectId &system_id,
-  const PortableServer::ObjectId &user_id,
+  PortableServer::ObjectId const &system_id,
+  PortableServer::ObjectId const &user_id,
   PortableServer::Servant &servant,
   TAO_Active_Object_Map_Entry *&entry)
 {
@@ -800,7 +796,7 @@ TAO_Transient_Strategy::find_servant_using_system_id_and_user_id (
         {
           result = -1;
         }
-      else if (entry->servant_ == 0)
+      else if (entry->servant_ == nullptr)
         {
           result = -1;
         }
@@ -819,7 +815,7 @@ TAO_Transient_Strategy::find_servant_using_system_id_and_user_id (
             {
               result = -1;
             }
-          else if (entry->servant_ == 0)
+          else if (entry->servant_ == nullptr)
             {
               result = -1;
             }
@@ -832,7 +828,7 @@ TAO_Transient_Strategy::find_servant_using_system_id_and_user_id (
 
   if (result == -1)
     {
-      entry = 0;
+      entry = nullptr;
     }
 
   return result;
@@ -843,8 +839,8 @@ TAO_Transient_Strategy::find_servant_using_system_id_and_user_id (
 #if !defined (CORBA_E_MICRO)
 int
 TAO_Persistent_Strategy::find_servant_using_system_id_and_user_id (
-  const PortableServer::ObjectId &system_id,
-  const PortableServer::ObjectId &user_id,
+  PortableServer::ObjectId const &system_id,
+  PortableServer::ObjectId const &user_id,
   PortableServer::Servant &servant,
 TAO_Active_Object_Map_Entry *&entry)
 {
@@ -857,7 +853,7 @@ TAO_Active_Object_Map_Entry *&entry)
         {
           result = -1;
         }
-      else if (entry->servant_ == 0)
+      else if (entry->servant_ == nullptr)
         {
           result = -1;
         }
@@ -877,7 +873,7 @@ TAO_Active_Object_Map_Entry *&entry)
             {
               result = -1;
             }
-          else if (entry->servant_ == 0)
+          else if (entry->servant_ == nullptr)
             {
               result = -1;
             }
@@ -890,7 +886,7 @@ TAO_Active_Object_Map_Entry *&entry)
 
   if (result == -1)
     {
-      entry = 0;
+      entry = nullptr;
     }
 
   return result;
@@ -971,10 +967,8 @@ TAO_System_Id_With_Unique_Id_Strategy::bind_using_system_id (
 #if (TAO_HAS_MINIMUM_CORBA == 0)
   if (result == 0 && TAO_debug_level > 7)
     {
-      CORBA::String_var idstr (
-          PortableServer::ObjectId_to_string (entry->user_id_));
-      CORBA::String_var repository_id (
-          servant ? servant->_repository_id () : 0);
+      CORBA::String_var const idstr (PortableServer::ObjectId_to_string (entry->user_id_));
+      CORBA::String_var const repository_id (servant ? servant->_repository_id () : nullptr);
       ACE_CString hex_idstr;
       hexstring (hex_idstr, idstr.in (), entry->user_id_.length ());
 
@@ -1029,10 +1023,8 @@ TAO_System_Id_With_Multiple_Id_Strategy::bind_using_system_id (
 #if (TAO_HAS_MINIMUM_CORBA == 0)
   if (result == 0 && TAO_debug_level > 7)
     {
-      CORBA::String_var idstr (
-          PortableServer::ObjectId_to_string (entry->user_id_));
-      CORBA::String_var repository_id (
-          servant ? servant->_repository_id () : 0);
+      CORBA::String_var const idstr (PortableServer::ObjectId_to_string (entry->user_id_));
+      CORBA::String_var const repository_id (servant ? servant->_repository_id () : nullptr);
       ACE_CString hex_idstr;
       hexstring (hex_idstr, idstr.in (), entry->user_id_.length ());
 
@@ -1058,7 +1050,7 @@ TAO_Active_Hint_Strategy::TAO_Active_Hint_Strategy (CORBA::ULong map_size)
 
 int
 TAO_Active_Hint_Strategy::recover_key (
-  const PortableServer::ObjectId &system_id,
+  PortableServer::ObjectId const &system_id,
   PortableServer::ObjectId &user_id)
 {
   return this->system_id_map_.recover_key (system_id, user_id);
@@ -1069,7 +1061,7 @@ TAO_Active_Hint_Strategy::bind (TAO_Active_Object_Map_Entry &entry)
 {
   entry.system_id_ = entry.user_id_;
 
-  return this->system_id_map_.bind_modify_key (&entry,
+  return this->system_id_map_.bind_modify_key (std::addressof (entry),
                                                entry.system_id_);
 }
 
@@ -1080,7 +1072,7 @@ TAO_Active_Hint_Strategy::unbind (TAO_Active_Object_Map_Entry &entry)
 }
 
 int
-TAO_Active_Hint_Strategy::find (const PortableServer::ObjectId &system_id,
+TAO_Active_Hint_Strategy::find (PortableServer::ObjectId const &system_id,
                                 TAO_Active_Object_Map_Entry *&entry)
 {
   return this->system_id_map_.find (system_id,
@@ -1106,14 +1098,14 @@ TAO_Active_Hint_Strategy::system_id (PortableServer::ObjectId_out system_id,
 ////////////////////////////////////////////////////////////////////////////////
 
 int
-TAO_No_Hint_Strategy::recover_key (const PortableServer::ObjectId &system_id,
+TAO_No_Hint_Strategy::recover_key (PortableServer::ObjectId const &system_id,
                                    PortableServer::ObjectId &user_id)
 {
   // Smartly copy all the data; <user_id does not own the data>.
   user_id.replace (system_id.maximum (),
                    system_id.length (),
                    const_cast<CORBA::Octet *> (system_id.get_buffer ()),
-                   0);
+                   false);
 
   return 0;
 }
@@ -1131,7 +1123,7 @@ TAO_No_Hint_Strategy::unbind (TAO_Active_Object_Map_Entry &)
 }
 
 int
-TAO_No_Hint_Strategy::find (const PortableServer::ObjectId &,
+TAO_No_Hint_Strategy::find (PortableServer::ObjectId const &,
                             TAO_Active_Object_Map_Entry *&)
 {
   return -1;

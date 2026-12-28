@@ -1,14 +1,10 @@
 package GNUObjectGenerator;
 
-# ************************************************************
 # Description   : Generates object files for GNU Makefiles.
 # Author        : Chad Elliott
 # Create Date   : 5/23/2003
-# ************************************************************
 
-# ************************************************************
 # Pragmas
-# ************************************************************
 
 use strict;
 use ObjectGenerator;
@@ -16,9 +12,7 @@ use ObjectGenerator;
 use vars qw(@ISA);
 @ISA = qw(ObjectGenerator);
 
-# ************************************************************
 # Subroutine Section
-# ************************************************************
 
 sub process {
   my($noext) = $_[1];

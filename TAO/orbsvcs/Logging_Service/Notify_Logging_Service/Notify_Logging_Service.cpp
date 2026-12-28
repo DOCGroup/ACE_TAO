@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <memory>
 #include "Notify_Logging_Service.h"
 #include "ace/Get_Opt.h"
 #include "tao/debug.h"
@@ -8,46 +9,45 @@
 #include "ace/OS_NS_unistd.h"
 
 Notify_Logging_Service::Notify_Logging_Service ()
-  : service_name_ (NOTIFY_KEY),
-    ior_file_name_ (0),
-    pid_file_name_ (0),
+  : notify_service_ (nullptr),
+    notify_log_factory_ (nullptr),
+    service_name_ (NOTIFY_KEY),
+    ior_file_name_ (nullptr),
+    pid_file_name_ (nullptr),
     bind_to_naming_service_ (true),
     nthreads_ (0)
 {
   // No-Op.
 }
 
-Notify_Logging_Service::~Notify_Logging_Service ()
-{
-  // No-Op.
-}
+Notify_Logging_Service::~Notify_Logging_Service () = default;
 
 int
-Notify_Logging_Service::init_ORB (int& argc, ACE_TCHAR *argv [])
+Notify_Logging_Service::init_ORB (int & argc, ACE_TCHAR * argv [])
 {
   this->orb_ = CORBA::ORB_init (argc, argv);
 
   this->notify_service_ = TAO_Notify_Service::load_default ();
 
-  if (this->notify_service_ == 0)
+  if (this->notify_service_ == nullptr)
     {
       ORBSVCS_DEBUG ((LM_DEBUG, "Notify Service not found! check conf. file\n"));
       return -1;
     }
 
-  CORBA::Object_var poa_object =
-    this->orb_->resolve_initial_references("RootPOA");
+  CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
   if (CORBA::is_nil (poa_object.in ()))
+  {
     ORBSVCS_ERROR_RETURN ((LM_ERROR,
                        " (%P|%t) Unable to resolve the RootPOA.\n"),
                       -1);
+  }
 
   this->poa_ =
     PortableServer::POA::_narrow (poa_object.in ());
 
-  PortableServer::POAManager_var poa_manager =
-    this->poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = this->poa_->the_POAManager ();
 
   poa_manager->activate ();
 
@@ -55,17 +55,17 @@ Notify_Logging_Service::init_ORB (int& argc, ACE_TCHAR *argv [])
 }
 
 int
-Notify_Logging_Service::parse_args (int argc, ACE_TCHAR *argv[])
+Notify_Logging_Service::parse_args (int argc, ACE_TCHAR * argv[])
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("n:o:p:t:x"));
-  int opt;
+  int opt {};
 
   while ((opt = get_opt ()) != EOF)
     {
       switch (opt)
         {
         case 'n':
-          this->service_name_ = ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ());
+          this->service_name_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
           break;
 
         case 'o':
@@ -103,14 +103,18 @@ Notify_Logging_Service::parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-Notify_Logging_Service::init (int argc, ACE_TCHAR *argv[])
+Notify_Logging_Service::init (int argc, ACE_TCHAR * argv[])
 {
   // initialize the ORB.
   if (this->init_ORB (argc, argv) != 0)
+  {
     return -1;
+  }
 
   if (this->parse_args (argc, argv) == -1)
+  {
     return -1;
+  }
 
   this->notify_service_->init_service (this->orb_.in ());
 
@@ -122,13 +126,10 @@ Notify_Logging_Service::init (int argc, ACE_TCHAR *argv[])
                       TAO_NotifyLogFactory_i (this->notify_factory_.in ()),
                       CORBA::NO_MEMORY ());
 
-  DsNotifyLogAdmin::NotifyLogFactory_var obj =
-    notify_log_factory_->activate (this->orb_.in (),
-                                   this->poa_.in ());
+  DsNotifyLogAdmin::NotifyLogFactory_var const obj = notify_log_factory_->activate (this->orb_.in (), this->poa_.in ());
 
 
-  CORBA::String_var ior =
-    this->orb_->object_to_string (obj.in ());
+  CORBA::String_var const ior = this->orb_->object_to_string (obj.in ());
 
   if (true)
     {
@@ -138,13 +139,14 @@ Notify_Logging_Service::init (int argc, ACE_TCHAR *argv[])
       IORTable::Table_var adapter =
         IORTable::Table::_narrow (table_object.in ());
 
-      adapter->bind("NotifyLogService", ior.in ());
+      adapter->bind ("NotifyLogService", ior.in ());
     }
 
-  if (this->ior_file_name_ != 0)
+  if (this->ior_file_name_ != nullptr)
     {
-      FILE* iorf = ACE_OS::fopen (this->ior_file_name_, ACE_TEXT("w"));
-      if (iorf == 0)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
+        ACE_OS::fopen (this->ior_file_name_, ACE_TEXT("w")), &ACE_OS::fclose);
+      if (!ior_file)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
                              "Cannot open output file for writing IOR: %s",
@@ -152,19 +154,16 @@ Notify_Logging_Service::init (int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      ACE_OS::fprintf (iorf, "%s\n", ior.in ());
-      ACE_OS::fclose (iorf);
+      ACE_OS::fprintf (ior_file.get (), "%s\n", ior.in ());
     }
 
-  if (this->pid_file_name_ != 0)
+  if (this->pid_file_name_ != nullptr)
     {
-      FILE* pidf = ACE_OS::fopen (this->pid_file_name_, ACE_TEXT("w"));
-      if (pidf != 0)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
+        ACE_OS::fopen (this->pid_file_name_, ACE_TEXT("w")), &ACE_OS::fclose);
+      if (pid_file)
         {
-          ACE_OS::fprintf (pidf,
-                           "%ld\n",
-                           static_cast<long> (ACE_OS::getpid ()));
-          ACE_OS::fclose (pidf);
+          ACE_OS::fprintf (pid_file.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
         }
     }
 
@@ -187,12 +186,13 @@ Notify_Logging_Service::init (int argc, ACE_TCHAR *argv[])
 void
 Notify_Logging_Service::resolve_naming_service ()
 {
-  CORBA::Object_var naming_obj =
-    this->orb_->resolve_initial_references ("NameService");
+  CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references ("NameService");
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))
+  {
     throw CORBA::UNKNOWN ();
+  }
 
   this->naming_ =
     CosNaming::NamingContext::_narrow (naming_obj.in ());
@@ -204,7 +204,9 @@ Notify_Logging_Service::run ()
   if (this->nthreads_ > 0)
     {
       if (this->activate ((THR_NEW_LWP | THR_JOINABLE), this->nthreads_) != 0)
+      {
         return -1;
+      }
 
       this->thr_mgr ()->wait ();
       return 0;
@@ -222,7 +224,7 @@ Notify_Logging_Service::svc ()
     {
       this->orb_->run ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       return -1;
     }
@@ -244,5 +246,7 @@ Notify_Logging_Service::shutdown ()
 
   // shutdown the ORB.
   if (!CORBA::is_nil (this->orb_.in ()))
+  {
     this->orb_->shutdown ();
+  }
 }

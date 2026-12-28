@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #ifndef AST_CONNECTOR_H
 #define AST_CONNECTOR_H
 
@@ -9,23 +8,25 @@ class TAO_IDL_FE_Export AST_Connector
   : public virtual AST_Component
 {
 public:
+  AST_Connector (AST_Connector const &) = delete;
+  AST_Connector (AST_Connector &&) = delete;
+  AST_Connector &operator= (AST_Connector const &) = delete;
+  AST_Connector &operator= (AST_Connector &&) = delete;
   AST_Connector ();
 
   AST_Connector (UTL_ScopedName *n,
                  AST_Connector *base_connector);
 
-  virtual ~AST_Connector ();
+  ~AST_Connector () override;
 
   AST_Connector *base_connector () const;
 
-  // Cleanup function.
-  virtual void destroy ();
+  void destroy () override;
 
   // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &);
+  void dump (ACE_OSTREAM_TYPE &) override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
   static AST_Decl::NodeType const NT;
 };

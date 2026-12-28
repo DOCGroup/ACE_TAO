@@ -16,7 +16,7 @@ TAO_Policy_Validator::~TAO_Policy_Validator ()
 }
 
 TAO_ORB_Core &
-TAO_Policy_Validator::orb_core() const
+TAO_Policy_Validator::orb_core () const
 {
   return this->orb_core_;
 }

@@ -1,6 +1,7 @@
 #include "Thread_Task.h"
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_unistd.h"
+#include <cstring>
 
 Thread_Task::Thread_Task (CORBA::ORB_ptr orb)
  : orb_ (CORBA::ORB::_duplicate (orb))
@@ -22,13 +23,13 @@ Thread_Task::activate_task (int thr_count)
 
       active_thread_count_ = thr_count;
 
-      CORBA::Object_var current_obj = this->orb_->resolve_initial_references ("RTScheduler_Current");
+      CORBA::Object_var const current_obj = this->orb_->resolve_initial_references ("RTScheduler_Current");
 
       this->current_ = RTScheduling::Current::_narrow (current_obj.in ());
 
-      const char * name = 0;
-      CORBA::Policy_ptr sched_param = 0;
-      CORBA::Policy_ptr implicit_sched_param = 0;
+      char const * const name {};
+      CORBA::Policy_ptr const sched_param {};
+      CORBA::Policy_ptr const implicit_sched_param {};
 
       try
         {
@@ -36,12 +37,12 @@ Thread_Task::activate_task (int thr_count)
                       "Making an end_scheduling_segment call without first calling begin_scheduling_segment\n"));
           this->current_->end_scheduling_segment (name);
         }
-      catch (const CORBA::BAD_INV_ORDER& )
+      catch (CORBA::BAD_INV_ORDER const &)
         {
           ACE_DEBUG ((LM_DEBUG,
             "End Scheduling Segment is out of context - Expected Exception\n"));
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const & ex)
         {
           ex._tao_print_exception ("\n");
         }
@@ -55,18 +56,18 @@ Thread_Task::activate_task (int thr_count)
                                                      sched_param,
                                                      implicit_sched_param);
         }
-      catch (const CORBA::BAD_INV_ORDER& )
+      catch (CORBA::BAD_INV_ORDER const &)
         {
         ACE_DEBUG ((LM_DEBUG,
               "Update Scheduling Segment is out of context - Expected Exception\n"));
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const & ex)
         {
           ex._tao_print_exception (
             "Update Scheduling Segment is out of context:");
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception:");
     }
@@ -76,31 +77,30 @@ Thread_Task::activate_task (int thr_count)
                       thr_count) == -1)
     {
       if (ACE_OS::last_error () == EPERM)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Insufficient privilege to run this test.\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Insufficient privilege to run this test.\n")),
+                            -1);
+        }
     }
   return 0;
 }
-
 int
 Thread_Task::svc ()
 {
   try
     {
-      const char * name = 0;
-      CORBA::Policy_ptr sched_param = 0;
-      CORBA::Policy_ptr implicit_sched_param = 0;
+      char const * const name {};
+      CORBA::Policy_ptr const sched_param {};
+      CORBA::Policy_ptr const implicit_sched_param {};
 
       this->current_->begin_scheduling_segment ("Fellowship of the Rings",
                                                 sched_param,
                                                 implicit_sched_param);
 
-      size_t count = 0;
-      RTScheduling::Current::IdType_var id = this->current_->id ();
-      ACE_OS::memcpy (&count,
-                      id->get_buffer (),
-                      id->length ());
+      size_t count {};
+      RTScheduling::Current::IdType_var const id = this->current_->id ();
+      std::memcpy (&count, id->get_buffer (), id->length ());
 
       ACE_DEBUG ((LM_DEBUG,
                   "Starting Distributable Thread %d with 3 nested scheduling segments....\n",
@@ -115,7 +115,6 @@ Thread_Task::svc ()
       this->current_->begin_scheduling_segment ("The Return of the King",
                                                 sched_param,
                                                 implicit_sched_param);
-
 
       RTScheduling::Current::NameList_var segment_name_list =
         this->current_->current_scheduling_segment_names ();
@@ -159,7 +158,7 @@ Thread_Task::svc ()
           }
       }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;

@@ -9,7 +9,8 @@
 #include "ace/config-g++-common.h"
 
 /* Uses ctime_r & asctime_r with only two parameters vs. three. */
-#define ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R 1
+#define ACE_HAS_2_PARAM_ASCTIME_R
+#define ACE_HAS_2_PARAM_CTIME_R
 
 /* Define to 1 if platform has 3 parameter wcstok() */
 #define ACE_HAS_3_PARAM_WCSTOK 1
@@ -75,10 +76,6 @@
 
 /* The GPERF utility is compiled for this platform */
 #define ACE_HAS_GPERF 1
-
-/* Optimize ACE_Handle_Set::count_bits for select() operations (common case)
-   */
-#define ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT 1
 
 /* Defined to 1 if platform supports ICMP over raw sockets */
 #define ACE_HAS_ICMP_SUPPORT 1
@@ -404,5 +401,4 @@
 #define __ACE_INLINE__ 1
 
 #endif  /* ACE_CONFIG_KFREEBSD_H */
-
 

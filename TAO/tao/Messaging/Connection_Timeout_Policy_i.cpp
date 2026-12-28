@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/Messaging/Connection_Timeout_Policy_i.h"
 #include "tao/ORB_Core.h"
 #include "tao/Stub.h"
@@ -12,7 +11,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_ConnectionTimeoutPolicy::TAO_ConnectionTimeoutPolicy (
-  const TimeBase::TimeT& relative_expiry)
+  TimeBase::TimeT const &relative_expiry)
   : ::CORBA::Object ()
   , ::CORBA::Policy ()
   , TAO::ConnectionTimeoutPolicy ()
@@ -22,7 +21,7 @@ TAO_ConnectionTimeoutPolicy::TAO_ConnectionTimeoutPolicy (
 }
 
 TAO_ConnectionTimeoutPolicy::TAO_ConnectionTimeoutPolicy (
-  const TAO_ConnectionTimeoutPolicy &rhs)
+  TAO_ConnectionTimeoutPolicy const &rhs)
   : ::CORBA::Object ()
   , ::CORBA::Policy ()
   , TAO::ConnectionTimeoutPolicy ()
@@ -53,7 +52,7 @@ TAO_ConnectionTimeoutPolicy::hook (TAO_ORB_Core *orb_core,
     {
       CORBA::Policy_var policy = CORBA::Policy::_nil ();
 
-      if (stub == 0)
+      if (stub == nullptr)
         {
           policy =
             orb_core->get_cached_policy_including_current (
@@ -71,7 +70,7 @@ TAO_ConnectionTimeoutPolicy::hook (TAO_ORB_Core *orb_core,
           return;
         }
 
-      TAO::ConnectionTimeoutPolicy_var p =
+      TAO::ConnectionTimeoutPolicy_var const p =
         TAO::ConnectionTimeoutPolicy::_narrow (policy.in ());
 
       TimeBase::TimeT const t = p->relative_expiry ();
@@ -85,7 +84,7 @@ TAO_ConnectionTimeoutPolicy::hook (TAO_ORB_Core *orb_core,
 
       if (TAO_debug_level > 0)
         {
-          ACE_UINT64 msecs;
+          ACE_UINT64 msecs {};
           const_cast<ACE_Time_Value const &> (time_value).msec (msecs);
           TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("TAO (%P|%t) - Connect timeout is ")
@@ -93,23 +92,25 @@ TAO_ConnectionTimeoutPolicy::hook (TAO_ORB_Core *orb_core,
                       msecs));
         }
     }
-  catch (const ::CORBA::Exception&)
+  catch (::CORBA::Exception const &)
     {
       // Ignore all exceptions...
     }
 }
 
 CORBA::Policy_ptr
-TAO_ConnectionTimeoutPolicy::create (const CORBA::Any& val)
+TAO_ConnectionTimeoutPolicy::create (CORBA::Any const &val)
 {
   // Future policy implementors: notice how the following code is
   // exception safe!
 
-  TimeBase::TimeT value;
-  if ((val >>= value) == 0)
-    throw ::CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
+  TimeBase::TimeT value {};
+  if (!(val >>= value))
+    {
+      throw ::CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
+    }
 
-  TAO_ConnectionTimeoutPolicy *tmp = 0;
+  TAO_ConnectionTimeoutPolicy *tmp {};
   ACE_NEW_THROW_EX (tmp,
                     TAO_ConnectionTimeoutPolicy (value),
                     CORBA::NO_MEMORY (TAO::VMCID,
@@ -121,10 +122,10 @@ TAO_ConnectionTimeoutPolicy::create (const CORBA::Any& val)
 TAO_ConnectionTimeoutPolicy *
 TAO_ConnectionTimeoutPolicy::clone () const
 {
-  TAO_ConnectionTimeoutPolicy *copy = 0;
+  TAO_ConnectionTimeoutPolicy *copy {};
   ACE_NEW_RETURN (copy,
                   TAO_ConnectionTimeoutPolicy (*this),
-                  0);
+                  nullptr);
   return copy;
 }
 
@@ -133,7 +134,7 @@ TAO_ConnectionTimeoutPolicy::copy ()
 {
   // Future policy implementors: notice how the following code is
   // exception safe!
-  TAO_ConnectionTimeoutPolicy* tmp = 0;
+  TAO_ConnectionTimeoutPolicy* tmp {};
   ACE_NEW_THROW_EX (tmp,
                     TAO_ConnectionTimeoutPolicy (*this),
                     CORBA::NO_MEMORY (TAO::VMCID,

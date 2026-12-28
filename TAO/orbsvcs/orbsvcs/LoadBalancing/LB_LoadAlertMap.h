@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=======================================================================
 /**
- *  @file    LB_LoadAlertMap.h
- *
+ *  @file LB_LoadAlertMap.h
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=======================================================================
-
 
 #ifndef TAO_LB_LOAD_ALERT_MAP_H
 #define TAO_LB_LOAD_ALERT_MAP_H
@@ -30,12 +24,12 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /// LoadAlertInfo hash map typedef.
-typedef ACE_Hash_Map_Manager_Ex<
+using TAO_LB_LoadAlertMap = ACE_Hash_Map_Manager_Ex<
   PortableGroup::Location,
   TAO_LB_LoadAlertInfo,
   TAO_PG_Location_Hash,
   TAO_PG_Location_Equal_To,
-  ACE_Null_Mutex> TAO_LB_LoadAlertMap;
+  ACE_Null_Mutex>;
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

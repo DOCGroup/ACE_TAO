@@ -2,6 +2,7 @@
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
+#include <memory>
 
 static u_long peak_bandwidth = 18400;
 
@@ -13,7 +14,7 @@ ACE_Time_Value inter_frame_time;
 
 CORBA::Boolean
 Sender_StreamEndPoint::modify_QoS (AVStreams::streamQoS &new_qos,
-                                   const AVStreams::flowSpec &the_flows)
+                                   AVStreams::flowSpec const &the_flows)
 {
   ACE_DEBUG ((LM_DEBUG,
               "Sender_StreamEndPoint::modify_QoS\n"));
@@ -27,12 +28,12 @@ Sender_StreamEndPoint::modify_QoS (AVStreams::streamQoS &new_qos,
 }
 
 int
-Sender_StreamEndPoint::get_callback (const char *,
+Sender_StreamEndPoint::get_callback (char const *,
                                      TAO_AV_Callback *&callback)
 {
   // Create and return the sender application callback to AVStreams
   // for further upcalls.
-  callback = &this->callback_;
+  callback = std::addressof (this->callback_);
 
   TAO_Negotiator *negotiator;
   ACE_NEW_RETURN (negotiator,
@@ -42,12 +43,11 @@ Sender_StreamEndPoint::get_callback (const char *,
     negotiator->_this ();
 
   this->set_negotiator (negotiator_obj.in ());
-
   return 0;
 }
 
 int
-Sender_StreamEndPoint::set_protocol_object (const char *,
+Sender_StreamEndPoint::set_protocol_object (char const *,
                                             TAO_AV_Protocol_Object *object)
 {
   // Set the sender protocol object corresponding to the transport
@@ -83,7 +83,7 @@ Sender::parse_args (int argc,
                     ACE_TCHAR *argv[])
 {
   // Parse command line arguments
-  ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:p:r:l:a:d"));
+  ACE_Get_Opt opts (argc, argv, ACE_TEXT ("f:p:r:l:a:d"));
 
   int c;
   while ((c= opts ()) != -1)
@@ -102,16 +102,18 @@ Sender::parse_args (int argc,
                                 -1);
 #else
             if (this->protocol_ == ACE_CString ("QoS_UDP"))
-              ACE_ERROR_RETURN ((LM_ERROR,
-                                 "When rapi=0 protocol must not be QoS_UDP\n"),
-                                -1);
+              {
+                ACE_ERROR_RETURN ((LM_ERROR,
+                                   "When rapi=0 protocol must not be QoS_UDP\n"),
+                                  -1);
+              }
 #endif //ACE_HAS_RAPI
             break;
         case 'r':
           this->frame_rate_ = (double)ACE_OS::atoi (opts.opt_arg ());
           break;
         case 'd':
-          TAO_debug_level++;
+          ++TAO_debug_level;
           break;
         case 'l':
           this->address_ = opts.opt_arg ();
@@ -137,48 +139,46 @@ Sender::fill_qos (AVStreams::streamQoS &qos)
               peak_bandwidth));
 
   qos.length (1);
-  qos [0].QoSType =  CORBA::string_dup ("Data_Receiver");
+  qos[0].QoSType = CORBA::string_dup ("Data_Receiver");
 
 #ifdef ACE_HAS_RAPI
-  qos [0].QoSParams.length (10);
+  qos[0].QoSParams.length (10);
 
-  qos [0].QoSParams [0].property_name = CORBA::string_dup ("Service_Type");
+  qos[0].QoSParams[0].property_name = CORBA::string_dup ("Service_Type");
   qos [0].QoSParams [0].property_value <<= (CORBA::Short) 1;//ACE_SERVICETYPE_CONTROLLEDLOAD;
 
-  qos [0].QoSParams [1].property_name = CORBA::string_dup ("Token_Rate");
+  qos[0].QoSParams[1].property_name = CORBA::string_dup ("Token_Rate");
   qos [0].QoSParams [1].property_value <<= (CORBA::ULong) 9200 ;
 
-  qos [0].QoSParams [2].property_name = CORBA::string_dup ("Token_Bucket_Size");
+  qos[0].QoSParams[2].property_name = CORBA::string_dup ("Token_Bucket_Size");
   qos [0].QoSParams [2].property_value <<= (CORBA::ULong) 708;
 
-  qos [0].QoSParams [3].property_name = CORBA::string_dup ("Peak_Bandwidth");
+  qos[0].QoSParams[3].property_name = CORBA::string_dup ("Peak_Bandwidth");
   qos [0].QoSParams [3].property_value <<= (CORBA::ULong) peak_bandwidth;
 
 
-  qos [0].QoSParams [4].property_name = CORBA::string_dup ("Latency");
+  qos[0].QoSParams[4].property_name = CORBA::string_dup ("Latency");
   qos [0].QoSParams [4].property_value <<= (CORBA::ULong) 0;
 
-  qos [0].QoSParams [5].property_name = CORBA::string_dup ("Delay_Variation");
+  qos[0].QoSParams[5].property_name = CORBA::string_dup ("Delay_Variation");
   qos [0].QoSParams [5].property_value <<= (CORBA::ULong) 0;
 
-  qos [0].QoSParams [6].property_name = CORBA::string_dup ("Max_SDU_Size");
+  qos[0].QoSParams[6].property_name = CORBA::string_dup ("Max_SDU_Size");
   qos [0].QoSParams [6].property_value <<= (CORBA::ULong) 368;
 
-  qos [0].QoSParams [7].property_name = CORBA::string_dup ("Minimum_Policed_Size");
+  qos[0].QoSParams[7].property_name = CORBA::string_dup ("Minimum_Policed_Size");
   qos [0].QoSParams [7].property_value <<= (CORBA::ULong) 368;
 
-  qos [0].QoSParams [8].property_name = CORBA::string_dup ("TTL");
+  qos[0].QoSParams[8].property_name = CORBA::string_dup ("TTL");
   qos [0].QoSParams [8].property_value <<= (CORBA::ULong) 25;
 
-  qos [0].QoSParams [9].property_name = CORBA::string_dup ("Priority");
+  qos[0].QoSParams[9].property_name = CORBA::string_dup ("Priority");
   qos [0].QoSParams [9].property_value <<= (CORBA::ULong) 1;
 #else
-  qos [0].QoSParams.length (1);
-  qos [0].QoSParams [0].property_name = CORBA::string_dup ("Diffserv_Codepoint");
+  qos[0].QoSParams.length (1);
+  qos[0].QoSParams[0].property_name = CORBA::string_dup ("Diffserv_Codepoint");
   qos [0].QoSParams [0].property_value <<= (CORBA::Long) 63;
-#endif //ACE_HAS_RAPI
-
-
+#endif
 }
 
 // Method to get the object reference of the receiver
@@ -187,8 +187,7 @@ Sender::bind_to_receiver ()
 {
   CosNaming::Name name (1);
   name.length (1);
-  name [0].id =
-    CORBA::string_dup ("Receiver");
+  name[0].id = CORBA::string_dup ("Receiver");
 
   // Resolve the receiver object reference from the Naming Service
   CORBA::Object_var receiver_mmdevice_obj =
@@ -198,10 +197,11 @@ Sender::bind_to_receiver ()
     AVStreams::MMDevice::_narrow (receiver_mmdevice_obj.in ());
 
   if (CORBA::is_nil (this->receiver_mmdevice_.in ()))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Could not resolve Receiver_MMdevice in Naming service\n"),
-                      -1);
-
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Could not resolve Receiver_MMdevice in Naming service\n"),
+                        -1);
+    }
   return 0;
 }
 
@@ -298,11 +298,11 @@ Sender::init (int argc,
 
   AVStreams::flowSpec flow_spec (1);
   flow_spec.length (1);
-  flow_spec [0] = CORBA::string_dup (entry.entry_to_string ());
+  flow_spec[0] = CORBA::string_dup (entry.entry_to_string ());
 
   // Register the sender mmdevice object with the ORB
   ACE_NEW_RETURN (this->sender_mmdevice_,
-                  TAO_MMDevice (&this->endpoint_strategy_),
+                  TAO_MMDevice (std::addressof (this->endpoint_strategy_)),
                   -1);
 
   // Servant Reference Counting to manage lifetime
@@ -346,11 +346,13 @@ Sender::pace_data ()
   inter_frame_time.set (1.0 / this->frame_rate_);
 
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "Frame Rate = %f / second\n"
-                "Inter Frame Time = %d (msec)\n",
-                this->frame_rate_,
-                inter_frame_time.msec ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Frame Rate = %f / second\n"
+                  "Inter Frame Time = %d (msec)\n",
+                  this->frame_rate_,
+                  inter_frame_time.msec ()));
+    }
 
   try
     {
@@ -423,7 +425,7 @@ Sender::pace_data ()
 
           // Send frame.
           int result =
-            this->protocol_object_->send_frame (&this->mb_);
+            this->protocol_object_->send_frame (std::addressof (this->mb_));
 
           if (result < 0)
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -445,17 +447,15 @@ Sender::pace_data ()
                                                 "USER_DEFINED",
                                                 "",
                                                 this->protocol_.c_str (),
-                                                0);
+                                                nullptr);
               AVStreams::flowSpec flow_spec (1);
               flow_spec.length (1);
-              flow_spec [0] = CORBA::string_dup (entry.entry_to_string ());
+              flow_spec[0] = CORBA::string_dup (entry.entry_to_string ());
 
               AVStreams::streamQoS qos;
               this->fill_qos (qos);
-              this->streamctrl_->modify_QoS (qos,
-                                             flow_spec);
+              this->streamctrl_->modify_QoS (qos, flow_spec);
             }
-
         } // end while
 
       // File reading is complete, destroy the stream.
@@ -465,7 +465,7 @@ Sender::pace_data ()
       // Shut the orb down.
       TAO_AV_CORE::instance ()->orb ()->shutdown (0);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Sender::pace_data Failed\n");
       return -1;
@@ -474,8 +474,7 @@ Sender::pace_data ()
 }
 
 int
-ACE_TMAIN (int argc,
-      ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -511,13 +510,13 @@ ACE_TMAIN (int argc,
       // Start sending data.
       result = SENDER::instance ()->pace_data ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Sender Failed\n");
       return -1;
     }
 
-  SENDER::close (); // Explicitly finalize the Unmanaged_Singleton.
+  SENDER::close ();
 
   return 0;
 }

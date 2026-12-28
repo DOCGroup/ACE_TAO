@@ -33,7 +33,7 @@
                                     return retval; } while(0)
 
 ReadHandler::ReadHandler() : ACE_Event_Handler(), mStream(), mDataSize(0),
-        mData(0), mCallCounter(0), mInvocationCounter(0) {
+        mData(nullptr), mCallCounter(0), mInvocationCounter(0) {
     ACE_TRACE("ReadHandler::ReadHandler()");
 }
 
@@ -41,8 +41,10 @@ ReadHandler::~ReadHandler() {
     ACE_TRACE("ReadHandler::~ReadHandler()");
 
     if (mStream.close() == -1)
-      ACE_ERROR((LM_ERROR, ACE_TEXT("%N:%l: Failed to close socket. ")
-                 ACE_TEXT ("(errno = %i: %m)\n"), ACE_ERRNO_GET));
+      {
+        ACE_ERROR((LM_ERROR, ACE_TEXT("%N:%l: Failed to close socket. ")
+                   ACE_TEXT ("(errno = %i: %m)\n"), ACE_ERRNO_GET));
+      }
 
     delete[] mData;
 }
@@ -71,7 +73,7 @@ int ReadHandler::handle_input(ACE_HANDLE) {
          */
 
         // increase the call counter so the next client request goes to else-if
-        mCallCounter++;
+        ++mCallCounter;
 
         // get the desired size from the client
         // Note: only use the sizeof and pointer to int on compatible
@@ -91,11 +93,15 @@ int ReadHandler::handle_input(ACE_HANDLE) {
         // check mDataSize for plausability then allocate memory
         if (mDataSize > 0) {
             mData = new (std::nothrow) char[mDataSize];
-            if (mData == 0)
-              ACE_DEBUG((LM_DEBUG, ACE_TEXT("%N:%l: Failed to allocate ")
-                         ACE_TEXT ("data buffer.\n")));
+            if (mData == nullptr)
+              {
+                ACE_DEBUG((LM_DEBUG, ACE_TEXT("%N:%l: Failed to allocate ")
+                           ACE_TEXT ("data buffer.\n")));
+              }
             else
-                response = 'K';
+            {
+              response = 'K';
+            }
         }
 
         // send the response to the client (which is still 0, if the
@@ -107,10 +113,13 @@ int ReadHandler::handle_input(ACE_HANDLE) {
         }
 
         if (response == 'K')
+          {
             INVOCATION_RETURN(0); // get another request from the same client
+          }
         else
+          {
             INVOCATION_RETURN(-1); // the client will not send data if response != 'K'
-
+          }
     } else if (mCallCounter == 1) {
         /*
          * This is the second request from the client.
@@ -118,7 +127,7 @@ int ReadHandler::handle_input(ACE_HANDLE) {
 
         // increase the call counter, this read handler should not be called
         // again
-        mCallCounter++;
+        ++mCallCounter;
 
         // receive the data from the client
         if (mStream.recv_n(mData, mDataSize, &connTimeout) != mDataSize) {

@@ -2,24 +2,28 @@
 // This initializes an ORB, a POA, an Object within that POA, and
 // obtains and prints an IOR for that Object.
 #include "tao/corba.h"
+#include <memory>
 #include "tao/PortableServer/PortableServer.h"
 #include "ace/Get_Opt.h"
 
 #include "bogus_i.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("test.ior");
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
 
       case '?':
@@ -36,48 +40,48 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var rp =
-        PortableServer::POA::_narrow(poa_object.in());
-      if  (CORBA::is_nil (rp.in()))
+      PortableServer::POA_var const rp = PortableServer::POA::_narrow (poa_object.in ());
+      if (CORBA::is_nil (rp.in ()))
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t) panic: nil root poa\n"), 1);
+      }
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
+      {
         return 1;
+      }
 
       bogus* bogus_impl = new bogus();
-      PortableServer::ServantBase_var owner_transfer(bogus_impl);
-      PortableServer::ObjectId_var id =
-        rp->activate_object (bogus_impl);
+      PortableServer::ServantBase_var const owner_transfer (bogus_impl);
+      PortableServer::ObjectId_var const id = rp->activate_object (bogus_impl);
 
-      CORBA::Object_var object = rp->id_to_reference (id.in ());
+      CORBA::Object_var const object = rp->id_to_reference (id.in ());
 
-      Test::bogus_var b = Test::bogus::_narrow (object.in ());
-      CORBA::String_var ior =
-        orb->object_to_string (b.in());
+      Test::bogus_var const b = Test::bogus::_narrow (object.in ());
+      CORBA::String_var const ior = orb->object_to_string (b.in ());
 
       // Output the IOR to the <ior_output_file>
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s\n",
-                           ior_output_file),
-                           1);
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+        if (!output_file)
+          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s\n", options.ior_output_file), 1);
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
-      orb->shutdown();
-      orb->destroy();
+      orb->shutdown ();
+      orb->destroy ();
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const &e)
     {
       e._tao_print_exception ("Caught exception:");
     }

@@ -9,35 +9,34 @@
 #include "ace/Signal.h"
 #include "SPIPE-acceptor.h"
 
-
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS)
 
 Svc_Handler::Svc_Handler ()
   : mb_ (BUFSIZ + 1)
 {
-  // An extra byte for null termination.
+  // Keep one extra byte for null termination after a full read.
   this->mb_.size (BUFSIZ);
 }
 
-Svc_Handler::~Svc_Handler ()
-{
-}
+Svc_Handler::~Svc_Handler () = default;
 
 int
 Svc_Handler::open (void *)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("client connected on handle %d\n"),
+              ACE_TEXT ("client connected on handle %H\n"),
               this->peer ().get_handle ()));
   if (this->ar_.open (*this,
                       this->peer ().get_handle ()) == -1)
-    return -1;
+    {
+      return -1;
+    }
   return this->ar_.read (this->mb_,
                          this->mb_.size ());
 }
 
 void
-Svc_Handler::handle_read_stream (const ACE_Asynch_Read_Stream::Result &result)
+Svc_Handler::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
 {
   if (result.success () && result.bytes_transferred () > 0)
     {
@@ -57,7 +56,9 @@ Svc_Handler::handle_read_stream (const ACE_Asynch_Read_Stream::Result &result)
       this->ar_.read (this->mb_, this->mb_.size ());
     }
   else
-    ACE_Proactor::end_event_loop ();
+    {
+      ACE_Proactor::end_event_loop ();
+    }
 }
 
 IPC_Server::IPC_Server ()
@@ -67,9 +68,7 @@ IPC_Server::IPC_Server ()
   ACE_OS::strcpy (rendezvous_, ACE_TEXT ("acepipe"));
 }
 
-IPC_Server::~IPC_Server ()
-{
-}
+IPC_Server::~IPC_Server () = default;
 
 int
 IPC_Server::handle_signal (int, siginfo_t *, ucontext_t *)
@@ -89,22 +88,29 @@ int
 IPC_Server::init (int argc, ACE_TCHAR *argv[])
 {
   if (this->parse_args (argc, argv) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Opening %s\n"), rendezvous_));
 
   // Initialize named pipe listener.
   if (this->open (ACE_SPIPE_Addr (rendezvous_)) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("open")), 1);
-
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("open")), 1);
+    }
   // Register to receive shutdowns using this handler.
   else if (ACE_Reactor::instance ()->register_handler
       (SIGINT, this) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 int
@@ -155,7 +161,7 @@ run_reactor_event_loop (void *)
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) worker thread starting\n")));
 
   ACE_Proactor::run_event_loop ();
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int
@@ -169,11 +175,13 @@ IPC_Server::svc ()
       // Create a new SH endpoint, which performs all processing in
       // its open() method (note no automatic restart if errno ==
       // EINTR).
-      if (this->accept (&sh, 0) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("accept")),
-                          1);
+      if (this->accept (&sh, nullptr) == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("accept")),
+                            1);
+        }
 
       // SH's destructor closes the stream implicitly but the
       // listening endpoint stays open.
@@ -181,18 +189,22 @@ IPC_Server::svc ()
         {
           // Run single-threaded.
           if (n_threads_ <= 1)
-            run_reactor_event_loop (0);
+            {
+              run_reactor_event_loop (nullptr);
+            }
           else
             {
               if (ACE_Thread_Manager::instance ()->spawn_n
                    (n_threads_,
                     run_reactor_event_loop,
-                    0,
+                    nullptr,
                     THR_NEW_LWP) == -1)
-                ACE_ERROR_RETURN ((LM_ERROR,
-                                   ACE_TEXT ("%p\n"),
-                                   ACE_TEXT ("spawn_n")),
-                                  1);
+                {
+                  ACE_ERROR_RETURN ((LM_ERROR,
+                                     ACE_TEXT ("%p\n"),
+                                     ACE_TEXT ("spawn_n")),
+                                    1);
+                }
 
               ACE_Thread_Manager::instance ()->wait ();
             }
@@ -200,7 +212,7 @@ IPC_Server::svc ()
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) main thread exiting.\n")));
 
           // Reset the Proactor so another accept will work.
-          ACE_Proactor::reset_event_loop();
+          ACE_Proactor::reset_event_loop ();
 
           // Must use some other method now to terminate this thing
           // instead of the ACE_Signal_Adapter just running
@@ -208,6 +220,7 @@ IPC_Server::svc ()
           // ACE_Event_Handler, doesn't it seem possible to implement
           // a handle_signal() hook, and catch the signal there?
         }
+      // The handler's destructor closes its stream; the listener stays open.
     }
 
   /* NOTREACHED */
@@ -216,4 +229,3 @@ IPC_Server::svc ()
 
 #endif /* ACE_HAS_WIN32_OVERLAPPED_IO || ACE_HAS_AIO_CALLS */
 #endif /* SPIPE_ACCEPTOR_C */
-

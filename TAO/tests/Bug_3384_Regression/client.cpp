@@ -5,13 +5,14 @@
 #include "ace/OS_NS_sys_time.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Task.h"
+#include <memory>
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR * argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -30,7 +31,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -43,9 +43,12 @@ class Worker : public ACE_Task_Base
 {
 public:
   Worker (CORBA::ORB_ptr orb);
-  // ctor
+  Worker (Worker const &) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker &&) = delete;
 
-  virtual int svc ();
+  int svc () override;
   // The thread entry point.
 
 private:
@@ -54,34 +57,37 @@ private:
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 {
   int result = 1;
 
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+        orb->string_to_object (ior);
 
-      Test::Server_var test_server =
-        Test::Server::_narrow(tmp.in ());
+      Test::Server_var const test_server = Test::Server::_narrow(tmp.in ());
 
       if (CORBA::is_nil (test_server.in ()))
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           "ERROR: Nil reference in Test::Server reference <%s>\n",
-                           ior),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             "ERROR: Nil reference in Test::Server reference <%s>\n",
+                             ior),
+                            1);
+        }
 
       CORBA::Any scope_as_any;
       scope_as_any <<= Messaging::SYNC_NONE;
 
-      CORBA::PolicyList policies(1); policies.length (1);
+      CORBA::PolicyList policies (1);
+      policies.length (1);
       policies[0] =
         orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
                             scope_as_any);
@@ -90,28 +96,28 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       policies[0]->destroy ();
 
-      Test::Server_var test_server_no_sync =
-        Test::Server::_narrow(tmp.in ());
+      Test::Server_var const test_server_no_sync = Test::Server::_narrow(tmp.in ());
 
       if (CORBA::is_nil (test_server_no_sync.in ()))
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           "ERROR: Nil reference in Test::Server reference <%s>\n",
-                           ior),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             "ERROR: Nil reference in Test::Server reference <%s>\n",
+                             ior),
+                            1);
+        }
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
@@ -126,13 +132,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       Client client_impl;
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (&client_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (client_impl));
 
       tmp = root_poa->id_to_reference (id.in ());
 
-      Test::Client_var test_client =
-        Test::Client::_narrow (tmp.in ());
+      Test::Client_var const test_client = Test::Client::_narrow (tmp.in ());
 
       // setup client callback at server
       test_server_no_sync->setup (test_client.in ());
@@ -180,7 +184,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -189,10 +193,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return result;
 }
 
-// ****************************************************************
-
 Worker::Worker (CORBA::ORB_ptr orb)
-  :  orb_ (CORBA::ORB::_duplicate (orb))
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
@@ -203,7 +205,7 @@ Worker::svc ()
     {
       this->orb_->run ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
     }
   return 0;

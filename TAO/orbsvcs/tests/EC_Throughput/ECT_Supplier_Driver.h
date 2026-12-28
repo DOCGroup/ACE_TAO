@@ -1,12 +1,7 @@
-/* -*- C++ -*- */
-//
-// ============================================================================
-//
-// = DESCRIPTION
-//   This is a helper class for the throughput tests of the Event
-//   Channel.
-//
-// ============================================================================
+/**
+ * @file ECT_Supplier_Driver.h
+ * @brief Driver for the remote Event Channel throughput supplier.
+ */
 
 #ifndef ECT_SUPPLIER_DRIVER_H
 #define ECT_SUPPLIER_DRIVER_H
@@ -22,18 +17,18 @@
 #include "ECT_Driver.h"
 #include "ECT_Supplier.h"
 
+/// Connects suppliers to a remote event channel and generates events.
 class ECT_Supplier_Driver : public ECT_Driver
 {
-  //
-  // = TITLE
-  //
-  // = DESCRIPTION
-  //
 public:
   ECT_Supplier_Driver ();
-  virtual ~ECT_Supplier_Driver ();
+  ~ECT_Supplier_Driver () override;
+  ECT_Supplier_Driver (ECT_Supplier_Driver const&) = delete;
+  ECT_Supplier_Driver (ECT_Supplier_Driver&&) = delete;
+  ECT_Supplier_Driver& operator= (ECT_Supplier_Driver const&) = delete;
+  ECT_Supplier_Driver& operator= (ECT_Supplier_Driver&&) = delete;
 
-  virtual void shutdown_consumer (void* consumer_cookie);
+  void shutdown_consumer (void* consumer_cookie) override;
   // Not used....
 
   enum {
@@ -41,21 +36,22 @@ public:
     // Maximum number of suppliers.
   };
 
+  /// Connect suppliers, generate events, and report throughput.
   int run (int argc, ACE_TCHAR* argv[]);
-  // Execute the test.
 
 private:
+  /// Parse test-specific command-line options.
   int parse_args (int argc, ACE_TCHAR* argv[]);
-  // parse the command line args
 
+  /// Connect and disconnect all configured suppliers.
   void connect_suppliers (RtecScheduler::Scheduler_ptr scheduler,
                           RtecEventChannelAdmin::EventChannel_ptr local_ec);
   void disconnect_suppliers ();
-  // Connect the suppliers.
 
+  /// Start all supplier tasks.
   void activate_suppliers ();
-  // Activate the suppliers, i.e. they start generating events.
 
+  /// Print per-supplier and aggregate throughput results.
   void dump_results ();
   // Dump the results for each supplier.
 
@@ -82,7 +78,7 @@ private:
   int type_count_;
   // We send two types of events, with different contents.
 
-  const ACE_TCHAR* pid_file_name_;
+  ACE_TCHAR const* pid_file_name_;
   // The name of a file where the process stores its pid
 };
 

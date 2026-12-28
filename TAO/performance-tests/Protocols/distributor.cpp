@@ -1,4 +1,6 @@
 #include "ace/Get_Opt.h"
+#include <memory>
+#include <cstring>
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
@@ -8,8 +10,8 @@
 #include "tao/debug.h"
 #include "testS.h"
 
-static const ACE_TCHAR *ior_file = ACE_TEXT ("distributor.ior");
-static const ACE_TCHAR *ior = ACE_TEXT ("file://receiver.ior");
+static ACE_TCHAR const *ior_file = ACE_TEXT ("distributor.ior");
+static ACE_TCHAR const *ior = ACE_TEXT ("file://receiver.ior");
 static int number_of_connection_attempts = 20;
 
 static int
@@ -53,34 +55,37 @@ public:
           RTCORBA::RTORB_ptr rtorb,
           CORBA::PolicyManager_ptr policy_manager,
           test_ptr receiver);
-
-  ~test_i ();
+  ~test_i () override;
+  test_i (test_i const &) = delete;
+  test_i (test_i &&) = delete;
+  test_i &operator= (test_i const &) = delete;
+  test_i &operator= (test_i &&) = delete;
 
   void start_test (CORBA::Long session_id,
-                   const char *protocol,
+                   char const *protocol,
                    CORBA::ULong invocation_rate,
                    CORBA::ULong message_size,
-                   CORBA::ULong iterations);
+                   CORBA::ULong iterations) override;
 
-  void end_test ();
+  void end_test () override;
 
-  void oneway_sync ();
+  void oneway_sync () override;
 
-  void twoway_sync ();
+  void twoway_sync () override;
 
   void oneway_method (CORBA::Long session_id,
                       CORBA::ULong iteration,
-                      const ::test::octets &payload);
+                      ::test::octets const &payload) override;
 
   void twoway_method (CORBA::Long &session_id,
                       CORBA::ULong &iteration,
-                      ::test::octets &payload);
+                      ::test::octets &payload) override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  void shutdown ();
+  void shutdown () override;
   //FUZZ: enable check_for_lack_ACE_OS
 
-  PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
 private:
   CORBA::ORB_var orb_;
@@ -125,13 +130,11 @@ test_i::test_i (CORBA::ORB_ptr orb,
     this->rtorb_->create_client_protocol_policy (protocols);
 }
 
-test_i::~test_i ()
-{
-}
+test_i::~test_i () = default;
 
 void
 test_i::start_test (CORBA::Long session_id,
-                    const char *protocol,
+                    char const *protocol,
                     CORBA::ULong invocation_rate,
                     CORBA::ULong message_size,
                     CORBA::ULong iterations)
@@ -143,19 +146,28 @@ test_i::start_test (CORBA::Long session_id,
   protocols[0].orb_protocol_properties =
     RTCORBA::ProtocolProperties::_nil ();
 
-  if (ACE_OS::strcmp (protocol, "DIOP") == 0)
+  if (std::strcmp (protocol, "DIOP") == 0)
     {
-      if (TAO_debug_level) ACE_DEBUG ((LM_DEBUG, "test protocol is DIOP\n"));
+      if (TAO_debug_level)
+      {
+        ACE_DEBUG ((LM_DEBUG, "test protocol is DIOP\n"));
+      }
       protocols[0].protocol_type = TAO_TAG_DIOP_PROFILE;
     }
-  else if (ACE_OS::strcmp (protocol, "SCIOP") == 0)
+  else if (std::strcmp (protocol, "SCIOP") == 0)
     {
-      if (TAO_debug_level) ACE_DEBUG ((LM_DEBUG, "test protocol is SCIOP\n"));
+      if (TAO_debug_level)
+      {
+        ACE_DEBUG ((LM_DEBUG, "test protocol is SCIOP\n"));
+      }
       protocols[0].protocol_type = TAO_TAG_SCIOP_PROFILE;
     }
   else
     {
-      if (TAO_debug_level) ACE_DEBUG ((LM_DEBUG, "test protocol is IIOP\n"));
+      if (TAO_debug_level)
+      {
+        ACE_DEBUG ((LM_DEBUG, "test protocol is IIOP\n"));
+      }
       protocols[0].protocol_type = 0;
     }
 
@@ -180,7 +192,7 @@ test_i::start_test (CORBA::Long session_id,
 
           goto test_protocol_success;
         }
-      catch (const CORBA::TRANSIENT&)
+      catch (CORBA::TRANSIENT const&)
         {
           ++j;
 
@@ -221,7 +233,7 @@ test_i::start_test (CORBA::Long session_id,
 
           goto base_protocol_success;
         }
-      catch (const CORBA::TRANSIENT&)
+      catch (CORBA::TRANSIENT const&)
         {
           ACE_OS::sleep (1);
 
@@ -270,7 +282,7 @@ test_i::twoway_sync ()
 void
 test_i::oneway_method (CORBA::Long session_id,
                        CORBA::ULong iteration,
-                       const ::test::octets &payload)
+                       ::test::octets const &payload)
 {
   this->receiver_->oneway_method (session_id,
                                   iteration,
@@ -321,10 +333,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::PolicyManager_var policy_manager =
         CORBA::PolicyManager::_narrow (object.in ());
 
-      int parse_args_result =
-        parse_args (argc, argv);
+      int const parse_args_result = parse_args (argc, argv);
       if (parse_args_result != 0)
+      {
         return parse_args_result;
+      }
 
       object =
         orb->resolve_initial_references ("RootPOA");
@@ -356,25 +369,25 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var ior =
         orb->object_to_string (test.in ());
 
-      FILE *output_file =
-        ACE_OS::fopen (ior_file, "w");
-      ACE_ASSERT (output_file != 0);
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
+        if (!output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")), -1);
+          }
 
-      u_int result =
-        ACE_OS::fprintf (output_file,
-                         "%s",
-                         ior.in ());
-      ACE_ASSERT (result == ACE_OS::strlen (ior.in ()));
-      ACE_UNUSED_ARG (result);
-
-      ACE_OS::fclose (output_file);
+        u_int const result = ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+        ACE_ASSERT (result == std::strlen (ior.in ()));
+        ACE_UNUSED_ARG (result);
+      }
 
       poa_manager->activate ();
 
       orb->run ();
       ACE_OS::sleep(1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

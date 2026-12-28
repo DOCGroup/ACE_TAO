@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "RedGreen_Test.h"
 
 int
@@ -12,11 +11,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   try
     {
-      client.init (argc, argv); //Init the Client
+      client.init (argc, argv); // Init the Client
 
       client.run ();
     }
-  catch (const CORBA::Exception& se)
+  catch (CORBA::Exception const& se)
     {
       se._tao_print_exception ("Error: ");
       return 1;

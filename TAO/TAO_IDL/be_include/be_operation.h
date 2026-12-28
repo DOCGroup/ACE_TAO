@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    be_operation.h
+ *  @file be_operation.h
  *
- *  Extension of class AST_Operation that provides additional means for C++
+ *  @brief Extension of class AST_Operation that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef BE_OPERATION_H
 #define BE_OPERATION_H
@@ -35,19 +32,16 @@ public:
                 bool local,
                 bool abstract);
 
-  ~be_operation ();
+  ~be_operation () override;
 
   /// Cleanup method.
-  virtual void destroy ();
+  void destroy () override;
 
   // Visiting.
-  virtual int accept (be_visitor *visitor);
+  int accept (be_visitor *visitor) override;
 
   /// Add an argument to the scope.
-  virtual AST_Argument *be_add_argument (AST_Argument *arg);
-
-  /// Insert an exception at the head of the list.
-  int be_insert_exception (AST_Exception *ex);
+  AST_Argument *be_add_argument (AST_Argument *arg) override;
 
   bool is_sendc_ami () const;
   void is_sendc_ami (bool val);
@@ -59,9 +53,9 @@ public:
   void is_attr_op (bool val);
 
 protected:
-  bool is_sendc_ami_;
-  bool is_excep_ami_;
-  bool is_attr_op_;
+  bool is_sendc_ami_ {};
+  bool is_excep_ami_ {};
+  bool is_attr_op_ {};
 };
 
 #endif

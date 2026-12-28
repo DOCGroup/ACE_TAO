@@ -6,9 +6,7 @@
 
 namespace Kokyu
 {
-   Dispatch_Command::~Dispatch_Command ()
-   {
-   }
+   Dispatch_Command::~Dispatch_Command () = default;
 
   DSRT_ConfigInfo::DSRT_ConfigInfo ()
     :sched_policy_ (ACE_SCHED_RR),
@@ -57,6 +55,5 @@ int Dispatcher_Attributes::thread_creation_flags () const
    }
    return thread_creation_flags;
 }
-
 }
 

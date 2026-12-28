@@ -1,25 +1,22 @@
-
-//=============================================================================
 /**
- *  @file    facet_svth.cpp
+ *  @file facet_svth.cpp
  *
- *  Visitor generating code for a facet servant class in the
+ *  @brief Visitor generating code for a facet servant class in the
  *  servant header.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "interface.h"
+
+#include <string>
 
 be_visitor_facet_svth::be_visitor_facet_svth (be_visitor_context *ctx)
   : be_visitor_interface (ctx)
 {
 }
 
-be_visitor_facet_svth::~be_visitor_facet_svth ()
-{
-}
+be_visitor_facet_svth::~be_visitor_facet_svth () = default;
 
 int
 be_visitor_facet_svth::visit_interface (be_interface *node)
@@ -33,31 +30,28 @@ be_visitor_facet_svth::visit_interface (be_interface *node)
       return 0;
     }
 
-  const char *lname = node->local_name ();
+  std::string const lname = node->local_name ();
 
   be_decl *scope =
     dynamic_cast<be_scope*> (node->defined_in ())->decl ();
-  ACE_CString suffix (scope->flat_name ());
+  std::string suffix (scope->flat_name ());
 
   if (suffix != "")
     {
-      suffix = ACE_CString ("_") + suffix;
+      suffix.insert (0, "_");
     }
 
   os_ << be_nl_2
-      << "namespace CIAO_FACET" << suffix.c_str () <<  be_nl
+      << "namespace CIAO_FACET" << suffix << be_nl
       << "{" << be_idt_nl;
 
-  bool is_intf = node->node_type () == AST_Decl::NT_interface;
+  bool const is_intf = node->node_type () == AST_Decl::NT_interface;
 
   os_ << "template <typename BASE, typename EXEC, typename CONTEXT>" << be_nl
       << "class " << lname << "_Servant_T" << be_idt_nl
       << ": public ::CIAO::Facet_Servant_Base_T<BASE, EXEC, "
       << "CONTEXT>" << be_uidt_nl << "{" << be_nl
       << "public:" << be_idt_nl;
-
-  AST_Decl *s = ScopeAsDecl (node->defined_in ());
-  ACE_CString sname_str (s->full_name ());
 
   os_ << lname << "_Servant_T (" << be_idt_nl
       << "typename EXEC::_ptr_type executor," << be_nl
@@ -72,7 +66,7 @@ be_visitor_facet_svth::visit_interface (be_interface *node)
 
       be_global->in_facet_servant (true);
 
-      int status =
+      int const status =
         intf->traverse_inheritance_graph (
           be_interface::op_attr_decl_helper,
           &os_);

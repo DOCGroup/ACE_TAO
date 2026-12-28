@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Dynamic_Adapter.h
- *
+ *  @file Dynamic_Adapter.h
  *  @author  Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_DYNAMIC_ADAPTER_H
 #define TAO_DYNAMIC_ADAPTER_H
@@ -26,30 +21,30 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace CORBA
 {
   class Object;
-  typedef Object *Object_ptr;
+  using Object_ptr = Object *;
 
   class ORB;
-  typedef ORB *ORB_ptr;
+  using ORB_ptr = ORB *;
 
   class NVList;
-  typedef NVList *NVList_ptr;
+  using NVList_ptr = NVList *;
 
   class NamedValue;
-  typedef NamedValue *NamedValue_ptr;
+  using NamedValue_ptr = NamedValue *;
 
   class ExceptionList;
-  typedef ExceptionList *ExceptionList_ptr;
+  using ExceptionList_ptr = ExceptionList *;
 
   class Request;
-  typedef Request *Request_ptr;
+  using Request_ptr = Request *;
 
   class Context;
-  typedef Context *Context_ptr;
+  using Context_ptr = Context *;
 
   class ServerRequest;
-  typedef ServerRequest *ServerRequest_ptr;
+  using ServerRequest_ptr = ServerRequest *;
 
-  typedef ULong Flags;
+  using Flags = ULong;
 }
 
 /**
@@ -65,12 +60,12 @@ namespace CORBA
 class TAO_Export TAO_Dynamic_Adapter : public ACE_Service_Object
 {
 public:
-  virtual ~TAO_Dynamic_Adapter ();
+  ~TAO_Dynamic_Adapter () override;
 
-  // CORBA::Object::_create_request and CORBA::Object::_request.
+  /// CORBA::Object::_create_request and CORBA::Object::_request.
   virtual void create_request (CORBA::Object_ptr obj,
                                CORBA::ORB_ptr orb,
-                               const char *operation,
+                               char const *operation,
                                CORBA::NVList_ptr arg_list,
                                CORBA::NamedValue_ptr result,
                                CORBA::ExceptionList_ptr exceptions,
@@ -79,9 +74,9 @@ public:
 
   virtual CORBA::Request_ptr request (CORBA::Object_ptr obj,
                                       CORBA::ORB_ptr orb,
-                                      const char *op) = 0;
+                                      char const *op) = 0;
 
-  // CORBA::is_nil and CORBA::release for Context, Request, and ServerRequest.
+  /// CORBA::is_nil and CORBA::release for Context, Request, and ServerRequest.
 
   virtual CORBA::Boolean context_is_nil (CORBA::Context_ptr ctx) = 0;
 
@@ -95,7 +90,7 @@ public:
 
   virtual void server_request_release (CORBA::ServerRequest_ptr req) = 0;
 
-  // CORBA::ORB::create_exception_list.
+  /// CORBA::ORB::create_exception_list.
   virtual void create_exception_list (CORBA::ExceptionList_ptr &) = 0;
 };
 

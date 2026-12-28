@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    CSD_TP_Synch_Helper.h
- *
+ *  @file CSD_TP_Synch_Helper.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
-
 #ifndef TAO_CSD_TP_SYNCH_HELPER_H
 #define TAO_CSD_TP_SYNCH_HELPER_H
 
@@ -40,10 +34,12 @@ namespace TAO
     class TAO_CSD_TP_Export TP_Synch_Helper
     {
     public:
-      /// Constructor.  Sets initial state to PENDING.
+      TP_Synch_Helper (TP_Synch_Helper const &) = delete;
+      TP_Synch_Helper &operator= (TP_Synch_Helper const &) = delete;
+      TP_Synch_Helper (TP_Synch_Helper &&) = delete;
+      TP_Synch_Helper &operator= (TP_Synch_Helper &&) = delete;
+      /// Starts in the PENDING state.
       TP_Synch_Helper();
-
-      /// Destructor.
       ~TP_Synch_Helper();
 
       /// Returns true if the helper state is DISPATCHED, and false if
@@ -71,16 +67,16 @@ namespace TAO
       };
 
       /// Thread lock type
-      typedef TAO_SYNCH_MUTEX LockType;
+      using LockType = TAO_SYNCH_MUTEX;
 
       /// Thread condition type
-      typedef TAO_Condition<LockType> ConditionType;
+      using ConditionType = TAO_Condition<LockType>;
 
       /// Lock used to protect the state and condition.
       LockType lock_;
 
       /// Used to denote the state of the request dispatching.
-      HelperState state_;
+      HelperState state_ {PENDING};
 
       /// The condition used to block the calling thread until the
       /// state is something other than the PENDING state.

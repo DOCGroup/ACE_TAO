@@ -1,15 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- * @file   FT_Naming_Replication_Manager.cpp
- *
+ * @file FT_Naming_Replication_Manager.cpp
  * @author Kevin Stanley <stanleyk@ociweb.com>
  * @author Phil Mesnier
  */
-//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/Naming/FaultTolerant/FT_Naming_Replication_Manager.h"
 #include "orbsvcs/Naming/FaultTolerant/FT_Naming_Server.h"
 #include "tao/ORB_Core.h"
@@ -58,15 +54,13 @@ FT_Update_Replicant_i::notify_update (CORBA::ULongLong seq_num,
 
 void
 FT_Update_Replicant_i::register_peer (FT_Naming::UpdatePushNotifier_ptr peer,
-                                      const FT_Naming::ReplicaInfo& iors,
+                                      FT_Naming::ReplicaInfo const &iors,
                                       CORBA::ULongLong seq_num)
 {
   this->owner_.peer_ = FT_Naming::UpdatePushNotifier::_duplicate (peer);
   this->owner_.replica_seq_num_ = seq_num;
   this->owner_.server_.update_iors (iors);
 }
-
-//---------------------------------------------------------------------------
 
 TAO_FT_Naming_Replication_Manager::TAO_FT_Naming_Replication_Manager (TAO_FT_Naming_Server &owner)
   : me_ (),
@@ -75,7 +69,6 @@ TAO_FT_Naming_Replication_Manager::TAO_FT_Naming_Replication_Manager (TAO_FT_Nam
     replica_seq_num_ (0),
     server_ (owner),
     orb_ (),
-    reactor_ (0),
     lock_ (),
     notified_ (false),
     to_send_ (10),
@@ -84,10 +77,6 @@ TAO_FT_Naming_Replication_Manager::TAO_FT_Naming_Replication_Manager (TAO_FT_Nam
     replica_ior_ (),
     send_combos_ (false),
     refresh_peer_ (false)
-{
-}
-
-TAO_FT_Naming_Replication_Manager::~TAO_FT_Naming_Replication_Manager()
 {
 }
 
@@ -146,7 +135,7 @@ TAO_FT_Naming_Replication_Manager::peer_available ()
 void
 TAO_FT_Naming_Replication_Manager::stop ()
 {
-  if (this->reactor_ == 0)
+  if (this->reactor_ == nullptr)
     {
       return;
     }
@@ -157,7 +146,7 @@ TAO_FT_Naming_Replication_Manager::stop ()
 int
 TAO_FT_Naming_Replication_Manager::svc ()
 {
-  if (this->reactor_ == 0)
+  if (this->reactor_ == nullptr)
     {
       return 0;
     }
@@ -165,7 +154,7 @@ TAO_FT_Naming_Replication_Manager::svc ()
     {
       this->orb_->run ();
     }
-  catch (const CORBA::SystemException &ex)
+  catch (CORBA::SystemException const &ex)
     {
       if (TAO_debug_level > 0)
         {
@@ -176,7 +165,6 @@ TAO_FT_Naming_Replication_Manager::svc ()
     }
   return 0;
 }
-
 
 int
 TAO_FT_Naming_Replication_Manager::handle_exception (ACE_HANDLE )
@@ -224,7 +212,7 @@ TAO_FT_Naming_Replication_Manager::handle_exception (ACE_HANDLE )
       FT_Naming::UpdateInfoSeq payload (len);
       payload.length (len);
       CORBA::Long p = 0;
-      for (CORBA::Long l = 0; l < len; l++)
+      for (CORBA::Long l {}; l < len; l++)
         {
            payload[p++] = this->to_send_[l];
         }
@@ -235,7 +223,7 @@ TAO_FT_Naming_Replication_Manager::handle_exception (ACE_HANDLE )
 
       this->peer_->notify_update (seq, payload);
     }
-  catch (const CORBA::Exception &)
+  catch (CORBA::Exception const &)
     {
       this->peer_ = FT_Naming::UpdatePushNotifier::_nil ();
     }
@@ -247,14 +235,14 @@ void
 TAO_FT_Naming_Replication_Manager::send_objgrp_update (PortableGroup::ObjectGroupId id,
                                    FT_Naming::ChangeType change)
 {
-  if (this->reactor_ == 0)
+  if (this->reactor_ == nullptr)
     {
       return;
     }
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
   CORBA::Long len = this->to_send_.length ();
   bool found = false;
-  for (CORBA::Long i = len -1; !found && i >= 0; i--)
+  for (CORBA::Long i = len -1; !found && i >= 0; --i)
     {
       if (this->to_send_[i]._d() == FT_Naming::obj_grp &&
           this->to_send_[i].grp().id == id)
@@ -296,7 +284,7 @@ void
 TAO_FT_Naming_Replication_Manager::send_context_update (const ACE_CString & name,
                                     FT_Naming::ChangeType change)
 {
-  if (this->reactor_ == 0)
+  if (this->reactor_ == nullptr)
     {
       return;
     }
@@ -305,11 +293,10 @@ TAO_FT_Naming_Replication_Manager::send_context_update (const ACE_CString & name
   CORBA::Long len = this->to_send_.length ();
   bool found = false;
 
-  for (CORBA::Long i = len -1; !found && i >= 0; i--)
+  for (CORBA::Long i = len -1; !found && i >= 0; --i)
     {
       if (this->to_send_[i]._d() == FT_Naming::ctx_name &&
-          ACE_OS::strcmp (this->to_send_[i].ctx().context_name,
-                          name.c_str()) == 0)
+          std::strcmp (this->to_send_[i].ctx().context_name, name.c_str()) == 0)
         {
           found = true;
           FT_Naming::ChangeType pending = this->to_send_[i].ctx().change_type;
@@ -353,7 +340,7 @@ TAO_FT_Naming_Replication_Manager::send_registration (bool use_combo_refs)
       ORBSVCS_DEBUG((LM_INFO,
         ACE_TEXT("(%P|%t) Registering with peer naming server \n")));
     }
-  if (this->reactor_ == 0)
+  if (this->reactor_ == nullptr)
     {
       return;
     }
@@ -381,7 +368,7 @@ TAO_FT_Naming_Replication_Manager::peer_init_i ()
           this->peer_ = FT_Naming::UpdatePushNotifier::_narrow (obj.in());
           non_exist = (this->peer_->_non_existent() == 1);
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const &ex)
         {
           if (TAO_debug_level > 0)
             {
@@ -440,12 +427,11 @@ TAO_FT_Naming_Replication_Manager::update_peer_registration ()
       this->peer_->register_peer (this->me_, info, this->seq_num_);
       success = true;
     }
-  catch (const CORBA::Exception &)
+  catch (CORBA::Exception const &)
     {
     }
   return success;
 }
-
 
 bool
 TAO_FT_Naming_Replication_Manager::init_peer ()

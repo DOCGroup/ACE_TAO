@@ -1,21 +1,16 @@
-
-//=============================================================================
 /**
- *  @file    cdr_op_cs.cpp
+ *  @file cdr_op_cs.cpp
  *
- *  Visitor for code generation of Maps for the CDR operators
+ *  @brief Visitor for code generation of Maps for the CDR operators
  *  in the client stubs.
  *
  *  @author Tyler Mayoff
  */
-//=============================================================================
 
 #include "map.h"
 
-// ***************************************************************************
 // Map visitor for generating CDR operator declarations in the client
 // stubs file.
-// ***************************************************************************
 
 be_visitor_map_cdr_op_cs::be_visitor_map_cdr_op_cs (be_visitor_context *ctx)
   : be_visitor_decl (ctx)
@@ -37,7 +32,7 @@ be_visitor_map_cdr_op_cs::visit_map (be_map *node)
       return 0;
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -53,8 +48,7 @@ be_visitor_map_cdr_op_cs::visit_map (be_map *node)
 
   *os << "::CORBA::Boolean operator<< (" << be_idt_nl
           << "TAO_OutputCDR &," << be_nl
-          << "const "
-          <<  node->name() << "&)"
+          << node->name() << " const &)"
           << be_uidt_nl
           << "{" << be_idt_nl
           << "throw ::CORBA::NO_IMPLEMENT ();" << be_uidt_nl
@@ -157,8 +151,7 @@ be_visitor_map_cdr_op_cs::visit_eventtype_fwd (be_eventtype_fwd *node)
 
 int
 be_visitor_map_cdr_op_cs::visit_predefined_type (
-    be_predefined_type *node
-  )
+    be_predefined_type *node)
 {
   return this->visit_node (node);
 }

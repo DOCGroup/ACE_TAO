@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    cdr_op_ch.cpp
+ *  @file cdr_op_ch.cpp
  *
- *  Visitor generating code for CDR operators for exceptions. This uses
+ *  @brief Visitor generating code for CDR operators for exceptions. This uses
  *  compiled marshaling.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "exception.h"
 
@@ -19,9 +16,7 @@ be_visitor_exception_cdr_op_ch::be_visitor_exception_cdr_op_ch (
 {
 }
 
-be_visitor_exception_cdr_op_ch::~be_visitor_exception_cdr_op_ch ()
-{
-}
+be_visitor_exception_cdr_op_ch::~be_visitor_exception_cdr_op_ch () = default;
 
 int
 be_visitor_exception_cdr_op_ch::visit_exception (be_exception *node)
@@ -31,7 +26,7 @@ be_visitor_exception_cdr_op_ch::visit_exception (be_exception *node)
       return 0;
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -39,8 +34,8 @@ be_visitor_exception_cdr_op_ch::visit_exception (be_exception *node)
 
   *os << be_nl_2
       << be_global->stub_export_macro () << " ::CORBA::Boolean"
-      << " operator<< (TAO_OutputCDR &, const " << node->name ()
-      << " &);" << be_nl;
+      << " operator<< (TAO_OutputCDR &, " << node->name ()
+      << " const &);" << be_nl;
   *os << be_global->stub_export_macro () << " ::CORBA::Boolean"
       << " operator>> (TAO_InputCDR &, "
       << node->name () << " &);" << be_nl;
@@ -48,8 +43,8 @@ be_visitor_exception_cdr_op_ch::visit_exception (be_exception *node)
   if (be_global->gen_ostream_operators ())
     {
       *os << be_global->stub_export_macro () << " std::ostream&"
-          << " operator<< (std::ostream &strm, const "
-          << node->name () << " &);" << be_nl;
+          << " operator<< (std::ostream &strm, "
+          << node->name () << " const &);" << be_nl;
     }
 
   *os << be_global->core_versioning_end () << be_nl;

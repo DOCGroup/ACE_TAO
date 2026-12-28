@@ -1,39 +1,34 @@
-
-//=============================================================================
 /**
- *  @file    Criteria_Evaluator.cpp
- *
- *  An Evaluator for the CosLifeCycle Criteria
- *
+ *  @file Criteria_Evaluator.cpp
+ *  @brief An Evaluator for the CosLifeCycle Criteria
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "Criteria_Evaluator.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 
 
-Criteria_Evaluator::Criteria_Evaluator (const CosLifeCycle::Criteria &criteria)
-: criteria_ (criteria)
+Criteria_Evaluator::Criteria_Evaluator (CosLifeCycle::Criteria const &criteria)
+  : criteria_ (criteria)
 {
 }
 
-Criteria_Evaluator::~Criteria_Evaluator ()
-{
-}
+Criteria_Evaluator::~Criteria_Evaluator () = default;
 
-const LifeCycleService::Criteria_Evaluator::SeqNamedValuePair *
+LifeCycleService::Criteria_Evaluator::SeqNamedValuePair const *
 Criteria_Evaluator::getInitialization ()
 {
-  const LifeCycleService::Criteria_Evaluator::SeqNamedValuePair *sequence_ptr {};
+  LifeCycleService::Criteria_Evaluator::SeqNamedValuePair const * sequence_ptr {};
 
   CORBA::Any_ptr any_ptr =
     this->getCriteriaMember ("initialization");
 
   if (any_ptr == nullptr)
-    throw LifeCycleService::Criteria_Evaluator::NotAvailable(
-      "No initialization member found.\n");
+    {
+      throw LifeCycleService::Criteria_Evaluator::NotAvailable (
+        "No initialization member found.\n");
+    }
 
   *any_ptr >>= sequence_ptr;
 
@@ -43,31 +38,32 @@ Criteria_Evaluator::getInitialization ()
 char *
 Criteria_Evaluator::getFilter ()
 {
-  const char* string;
+  char const * string {};
   CORBA::Any value;
   CORBA::Any_ptr any_ptr = this->getCriteriaMember ("filter");
 
-  if (any_ptr == 0)
-    throw LifeCycleService::Criteria_Evaluator::NotAvailable(
-      "No filter member found.\n");
+  if (any_ptr == nullptr)
+    {
+      throw LifeCycleService::Criteria_Evaluator::NotAvailable (
+        "No filter member found.\n");
+    }
   *any_ptr >>= string;
   return CORBA::string_dup (string);
 }
 
 CORBA::Any *
-Criteria_Evaluator::getCriteriaMember (const char *member_name)
+Criteria_Evaluator::getCriteriaMember (char const * member_name)
 {
   if (!ACE_OS::strcmp(member_name, "initialization")
       && !ACE_OS::strcmp(member_name, "filter")
       && !ACE_OS::strcmp(member_name, "logical location")
       && !ACE_OS::strcmp(member_name, "preferences"))
-    return 0;
+    return nullptr;
 
-  for (u_int i = 0;
+  for (u_int i {};
        i < criteria_.length();
        i++)
-    if (ACE_OS::strcmp (member_name,
-                        criteria_[i].name) == 0)
+    if (std::strcmp (member_name, criteria_[i].name) == 0)
       {
         CORBA::Any_ptr value_ptr;
 
@@ -78,5 +74,5 @@ Criteria_Evaluator::getCriteriaMember (const char *member_name)
         return value_ptr;
       }
 
-  return 0;
+  return nullptr;
 }

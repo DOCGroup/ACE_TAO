@@ -1,4 +1,5 @@
 #include "server.h"
+#include <memory>
 
 int done = 0;
 
@@ -8,7 +9,7 @@ FTP_Server_StreamEndPoint::FTP_Server_StreamEndPoint ()
 }
 
 int
-FTP_Server_StreamEndPoint::get_callback (const char *,
+FTP_Server_StreamEndPoint::get_callback (char const *,
                                          TAO_AV_Callback *&callback)
 {
   ACE_DEBUG ((LM_DEBUG,"FTP_Server_StreamEndPoint::get_callback\n"));
@@ -30,17 +31,19 @@ FTP_Server_Callback::handle_stop ()
 int
 FTP_Server_Callback::receive_frame (ACE_Message_Block *frame,
                                     TAO_AV_frame_info *,
-                                    const ACE_Addr &)
+                                    ACE_Addr const &)
 {
   ACE_DEBUG ((LM_DEBUG,"FTP_Server_Callback::receive_frame\n"));
-  while (frame != 0)
+  while (frame != nullptr)
     {
       int result = ACE_OS::fwrite (frame->rd_ptr (),
                                    frame->length (),
                                    1,
                                    FTP_SERVER::instance ()->file ());
       if (result == 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,"FTP_Server_Flow_Handler::fwrite failed\n"),-1);
+      }
       frame = frame->cont ();
     }
   return 0;
@@ -73,18 +76,22 @@ Server::init (int argc,
 
       int result = this->parse_args (argc, argv);
       if (result == -1)
+      {
         ACE_ERROR_RETURN  ((LM_ERROR,"parse args failed\n"),-1);
+      }
       // Initialize the naming services
 
       if (my_naming_client_.init (TAO_AV_CORE::instance ()->orb ()) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize "
-                           "the TAO_Naming_Client.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize "
+                             "the TAO_Naming_Client.\n"),
+                            -1);
+        }
 
       // Register the video mmdevice object with the ORB
       ACE_NEW_RETURN (this->mmdevice_,
-                      TAO_MMDevice (&this->reactive_strategy_),
+                      TAO_MMDevice (std::addressof (this->reactive_strategy_)),
                       -1);
 
       // Register the mmdevice with the naming service.
@@ -99,14 +106,14 @@ Server::init (int argc,
           this->my_naming_client_->bind (server_mmdevice_name,
                                          mmdevice.in ());
         }
-      catch (const CosNaming::NamingContext::AlreadyBound&)
+      catch (CosNaming::NamingContext::AlreadyBound const &)
         {
           server_mmdevice_name [0].id = CORBA::string_dup ("Server_MMDevice2");
           this->my_naming_client_->bind (server_mmdevice_name,
                                          mmdevice.in ());
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server::init");
       return -1;
@@ -117,27 +124,25 @@ Server::init (int argc,
 int
 Server::run ()
 {
-  CORBA::ORB_ptr orb = TAO_AV_CORE::instance ()->orb();
+  CORBA::ORB_ptr orb = TAO_AV_CORE::instance ()->orb ();
   try
     {
-      while( !done )
+      while (!done)
       {
         CORBA::Boolean wp = orb->work_pending ();
         if (wp)
          {
-              orb->perform_work();
+              orb->perform_work ();
          }
       }
 
-      orb->shutdown(true);
+      orb->shutdown (true);
     }
-    catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server::init");
       return -1;
     }
-
-
   return 0;
 }
 
@@ -146,7 +151,7 @@ Server::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt opts (argc,argv,"f:p:");
 
-  int c;
+  int c {};
   while ((c = opts ()) != -1)
     {
       switch (c)
@@ -177,10 +182,8 @@ Server::file ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
-  CORBA::ORB_var orb = CORBA::ORB_init (argc,
-                                        argv);
-
+  int result {};
+  CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
   try
     {
@@ -193,7 +196,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO_AV_CORE::instance ()->init (orb.in (),
                                       poa.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server::init");
       return -1;
@@ -201,10 +204,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   result = FTP_SERVER::instance ()->init (argc, argv);
   if (result < 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,"FTP_SERVER::init failed\n"),1);
+  }
   result = FTP_SERVER::instance ()->run ();
   if (result < 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,"FTP_SERVER::run failed\n"),1);
+  }
 
   FTP_SERVER::close ();  // Explicitly finalize the Unmanaged_Singleton.
 

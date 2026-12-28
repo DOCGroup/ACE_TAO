@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    be_visitor_scope.cpp
+ *  @file be_visitor_scope.cpp
  *
- *  Visitor for the base be_scope node. This serves to maintain the current
+ *  @brief Visitor for the base be_scope node. This serves to maintain the current
  *  state (context) of code generation for the derived visitor.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "be_argument.h"
 #include "be_scope.h"
@@ -17,21 +13,16 @@
 #include "be_visitor_context.h"
 #include "ace/Log_Msg.h"
 
-// ******************************************************
 //  Generic visitor for a scope.
 //  All elements that give rise to a scope inherit from
 //  this class.
-// ******************************************************
 
 be_visitor_scope::be_visitor_scope (be_visitor_context *ctx)
-  : be_visitor_decl (ctx),
-    elem_number_ (0)
+  : be_visitor_decl (ctx)
 {
 }
 
-be_visitor_scope::~be_visitor_scope ()
-{
-}
+be_visitor_scope::~be_visitor_scope () = default;
 
 // Visit the scope and its elements.
 int
@@ -134,7 +125,7 @@ be_visitor_scope::next_elem (be_decl *elem,
                              be_decl *&successor)
 {
   be_decl *ctx_scope = this->ctx_->scope ()->decl ();
-  be_scope *node = nullptr;
+  be_scope *node {};
 
   if (ctx_scope != nullptr)
     {
@@ -200,7 +191,7 @@ be_visitor_scope::next_elem (be_decl *elem,
 bool
 be_visitor_scope::last_node (be_decl *bd)
 {
-  be_decl *next = nullptr;
+  be_decl *next {};
   (void) this->next_elem (bd,
                           next);
 
@@ -211,7 +202,7 @@ bool
 be_visitor_scope::last_inout_or_out_node (be_decl *)
 {
   // Return true if we are the last inout or out argument.
-  be_decl *next = nullptr;
+  be_decl *next {};
   (void) this->next_elem (this->ctx_->node (),
                           next);
 
@@ -226,7 +217,7 @@ be_visitor_scope::last_inout_or_out_node (be_decl *)
           return false;
         }
 
-      be_decl *next_next = nullptr;
+      be_decl *next_next {};
       this->next_elem (next,
                        next_next);
 

@@ -12,7 +12,7 @@
 #include "orbsvcs/Event/EC_Kokyu_Filter_Builder.inl"
 #endif /* __ACE_INLINE__ */
 
-const char* designator (long dsgn)
+char const *designator (long dsgn)
 {
   switch(dsgn)
     {
@@ -31,19 +31,17 @@ const char* designator (long dsgn)
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_EC_Kokyu_Filter_Builder::~TAO_EC_Kokyu_Filter_Builder ()
-{
-}
+TAO_EC_Kokyu_Filter_Builder::~TAO_EC_Kokyu_Filter_Builder () = default;
 
 TAO_EC_Filter*
 TAO_EC_Kokyu_Filter_Builder::build (
     TAO_EC_ProxyPushSupplier *supplier,
     RtecEventChannelAdmin::ConsumerQOS& qos) const
 {
-  CORBA::ULong i=0,found=0;
-  CORBA::ULong pos = 0;
+  CORBA::ULong i {}, found {};
+  CORBA::ULong pos {};
   CORBA::Long npos = -1;
-  int establish_final_consumer_dependency=0;
+  int establish_final_consumer_dependency {};
 
   CORBA::Object_var tmp =
     this->event_channel_->scheduler ();
@@ -88,7 +86,7 @@ TAO_EC_Kokyu_Filter_Builder::build (
 
         default:
           npos = i;
-          found = 1;
+          found = true;
           break;
         }
     }
@@ -128,7 +126,6 @@ TAO_EC_Kokyu_Filter_Builder::build (
 #ifdef EC_KOKYU_LOGGING
       ORBSVCS_DEBUG ((LM_DEBUG, "consumer rep created\n"));
 #endif
-
     }
 
   //We are passing the final consumer as the parent. The final
@@ -178,7 +175,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
     RtecScheduler::Scheduler_ptr scheduler,
     RtecScheduler::handle_t parent_info) const
 {
-  const RtecEventComm::Event& e = qos.dependencies[pos].event;
+  RtecEventComm::Event const &e = qos.dependencies[pos].event;
 
 #ifdef EC_KOKYU_LOGGING
   ORBSVCS_DEBUG ((LM_DEBUG, "Filter_Builder::In recursive build\n"));
@@ -196,20 +193,20 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
 
       pos++; // Consume the designator
 
-      CORBA::ULong n = this->count_children (qos, pos);
+      CORBA::ULong const n = this->count_children (qos, pos);
 
       RtecBase::handle_t conj_rt_info = parent_info;
 
-      TAO_EC_Filter** children;
-      ACE_NEW_RETURN (children, TAO_EC_Filter*[n], 0);
-      for (CORBA::ULong i = 0; i != n; ++i)
+      TAO_EC_Filter** children {};
+      ACE_NEW_RETURN (children, TAO_EC_Filter*[n], nullptr);
+      for (CORBA::ULong i {}; i != n; ++i)
         {
           children[i] = this->recursive_build (supplier, qos, pos,
                                                scheduler,
                                                conj_rt_info);
         }
 
-      TAO_EC_Kokyu_Filter *filter;
+      TAO_EC_Kokyu_Filter *filter {};
       ACE_NEW_RETURN (filter,
                       TAO_EC_Kokyu_Filter (name.c_str (),
                                            conj_rt_info,
@@ -219,7 +216,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
                                            conj_rt_info,
                                            conj_rt_info,
                                            RtecScheduler::CONJUNCTION),
-                      0);
+                      nullptr);
       TAO_EC_QOS_Info qos_info;
       filter->get_qos_info (qos_info);
       // @@
@@ -240,17 +237,17 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
 
       RtecBase::handle_t disj_rt_info = parent_info;
 
-      CORBA::ULong n = this->count_children (qos, pos);
+      CORBA::ULong const n = this->count_children (qos, pos);
 
-      TAO_EC_Filter** children;
-      ACE_NEW_RETURN (children, TAO_EC_Filter*[n], 0);
-      for (CORBA::ULong i = 0; i != n; ++i)
+      TAO_EC_Filter** children {};
+      ACE_NEW_RETURN (children, TAO_EC_Filter*[n], nullptr);
+      for (CORBA::ULong i {}; i != n; ++i)
         {
           children[i] = this->recursive_build (supplier, qos, pos,
                                                scheduler,
                                                disj_rt_info);
         }
-      TAO_EC_Kokyu_Filter *filter;
+      TAO_EC_Kokyu_Filter *filter {};
       ACE_NEW_RETURN (filter,
                       TAO_EC_Kokyu_Filter (name.c_str (),
                                            disj_rt_info,
@@ -260,7 +257,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
                                            disj_rt_info,
                                            disj_rt_info,
                                            RtecScheduler::DISJUNCTION),
-                      0);
+                      nullptr);
 
       TAO_EC_QOS_Info qos_info;
       filter->get_qos_info (qos_info);
@@ -296,7 +293,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
           static_cast<RtecScheduler::Period_t> (e.header.creation_time);
 
 #if 1 //by VS original code replaced with this
-        RtecScheduler::RT_Info* consumer_rt_info_ptr;
+        RtecScheduler::RT_Info* consumer_rt_info_ptr {};
 
         consumer_rt_info_ptr = scheduler->get (h_consumer_rt_info);
         scheduler->set (qos_info.rt_info,
@@ -316,7 +313,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
                                    RtecBase::TWO_WAY_CALL);
 #endif //by VS
 
-        pos++;
+        ++pos;
         return new TAO_EC_Timeout_Filter (this->event_channel_,
                                           supplier,
                                           qos_info,
@@ -327,7 +324,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
 #if 1 //added by VS
   else if (e.header.type == ACE_ES_GLOBAL_DESIGNATOR)
     {
-      pos++;
+      ++pos;
       return this->recursive_build (supplier, qos, pos,
                                     scheduler,
                                     parent_info);
@@ -355,8 +352,8 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
 
   ACE_CString name = info->entry_point.in ();
 
-  pos++;
-  TAO_EC_Kokyu_Filter *filter;
+  ++pos;
+  TAO_EC_Kokyu_Filter *filter {};
   ACE_NEW_RETURN (filter,
                   TAO_EC_Kokyu_Filter (name.c_str (),
                                        parent_info,
@@ -365,7 +362,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
                                        parent_info,
                                        parent_info,
                                        RtecScheduler::OPERATION),
-                  0);
+                  nullptr);
 
   TAO_EC_QOS_Info qos_info;
   filter->get_qos_info (qos_info);
@@ -380,14 +377,14 @@ TAO_EC_Kokyu_Filter_Builder:: recursive_name (
     RtecScheduler::Scheduler_ptr scheduler,
     ACE_CString& name) const
 {
-  const RtecEventComm::Event& e = qos.dependencies[pos].event;
+  RtecEventComm::Event const &e = qos.dependencies[pos].event;
 
   if (e.header.type == ACE_ES_CONJUNCTION_DESIGNATOR)
     {
       pos++; // Consume the designator
-      CORBA::ULong n = this->count_children (qos, pos);
+      CORBA::ULong const n = this->count_children (qos, pos);
 
-      for (CORBA::ULong i = 0; i != n; ++i)
+      for (CORBA::ULong i {}; i != n; ++i)
         {
           ACE_CString child_name;
           this->recursive_name (qos, pos,
@@ -395,9 +392,13 @@ TAO_EC_Kokyu_Filter_Builder:: recursive_name (
                                 child_name);
 
           if (i == 0)
+          {
             name += "(";
+          }
           else
+          {
             name += "&&";
+          }
           name += child_name;
         }
       name += ")";
@@ -407,9 +408,9 @@ TAO_EC_Kokyu_Filter_Builder:: recursive_name (
   else if (e.header.type == ACE_ES_DISJUNCTION_DESIGNATOR)
     {
       pos++; // Consume the designator
-      CORBA::ULong n = this->count_children (qos, pos);
+      CORBA::ULong const n = this->count_children (qos, pos);
 
-      for (CORBA::ULong i = 0; i != n; ++i)
+      for (CORBA::ULong i {}; i != n; ++i)
         {
           ACE_CString child_name;
 
@@ -418,9 +419,13 @@ TAO_EC_Kokyu_Filter_Builder:: recursive_name (
                                 child_name);
 
           if (i == 0)
+          {
             name += "(";
+          }
           else
+          {
             name += "||";
+          }
           name += child_name;
         }
       name += ")";
@@ -431,7 +436,7 @@ TAO_EC_Kokyu_Filter_Builder:: recursive_name (
            || e.header.type == ACE_ES_EVENT_INTERVAL_TIMEOUT
            || e.header.type == ACE_ES_EVENT_DEADLINE_TIMEOUT)
     {
-      pos++;
+      ++pos;
 
       char buf[64];
       ACE_OS::sprintf (buf, "TIMEOUT:%umsec",
@@ -441,7 +446,7 @@ TAO_EC_Kokyu_Filter_Builder:: recursive_name (
       return;
     }
 
-  RtecScheduler::handle_t body_info = qos.dependencies[pos].rt_info;
+  RtecScheduler::handle_t const body_info = qos.dependencies[pos].rt_info;
 
   RtecScheduler::RT_Info_var info =
     scheduler->get (body_info);
@@ -449,7 +454,7 @@ TAO_EC_Kokyu_Filter_Builder:: recursive_name (
   name = info->entry_point.in ();
   name += "#rep";
 
-  pos++;
+  ++pos;
 }
 
 CORBA::ULong
@@ -457,14 +462,16 @@ TAO_EC_Kokyu_Filter_Builder::
     count_children (RtecEventChannelAdmin::ConsumerQOS& qos,
                     CORBA::ULong pos) const
 {
-  CORBA::ULong l = qos.dependencies.length ();
+  CORBA::ULong const l = qos.dependencies.length ();
   CORBA::ULong i;
   for (i = pos; i != l; ++i)
     {
-      const RtecEventComm::Event& e = qos.dependencies[i].event;
+      RtecEventComm::Event const &e = qos.dependencies[i].event;
       if (e.header.type == ACE_ES_CONJUNCTION_DESIGNATOR
           || e.header.type == ACE_ES_DISJUNCTION_DESIGNATOR)
+      {
         break;
+      }
     }
   return i - 1;
 }

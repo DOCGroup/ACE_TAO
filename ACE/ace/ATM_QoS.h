@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//==========================================================================
 /**
- *  @file    ATM_QoS.h
- *
+ *  @file ATM_QoS.h
  *  @author Joe Hoffert
  */
-//==========================================================================
 
 #ifndef ACE_ATM_QoS_H
 #define ACE_ATM_QoS_H
@@ -22,22 +17,22 @@
 
 #if defined (ACE_HAS_FORE_ATM_WS2)
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
-// just map to WS2 GQOS struct
-typedef ACE_QoS ATM_QoS;
+/// In the Winsock 2 build, ATM_QoS aliases ACE_QoS.
+using ATM_QoS = ACE_QoS;
 ACE_END_VERSIONED_NAMESPACE_DECL
 #elif defined (ACE_HAS_FORE_ATM_XTI)
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
-typedef struct netbuf ATM_QoS;
+using ATM_QoS = struct netbuf;
 ACE_END_VERSIONED_NAMESPACE_DECL
 #elif defined (ACE_HAS_LINUX_ATM)
 #include /**/ "atm.h"
 #include "ace/ATM_Params.h"
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
-typedef struct atm_qos ATM_QoS;
+using ATM_QoS = struct atm_qos;
 ACE_END_VERSIONED_NAMESPACE_DECL
 #else
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
-typedef int ATM_QoS;
+using ATM_QoS = int;
 ACE_END_VERSIONED_NAMESPACE_DECL
 #endif /* ACE_HAS_FORE_ATM_WS2 || ACE_HAS_FORE_ATM_XTI || ACE_HAS_LINUX_ATM */
 
@@ -55,14 +50,13 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_ATM_QoS
 {
 public:
-  // Constants used for ATM options
+  /// Constants used for ATM options.
   static const long LINE_RATE;
   static const int OPT_FLAGS_CPID;
   static const int OPT_FLAGS_PMP;
   static const int DEFAULT_SELECTOR;
   static const int DEFAULT_PKT_SIZE;
 
-  /// Default constructor.
   ACE_ATM_QoS(int = DEFAULT_PKT_SIZE);
 
   /// Constructor with a CBR rate.

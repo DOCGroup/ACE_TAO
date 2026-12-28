@@ -1,5 +1,3 @@
-// -*- C++ -*-
-//
 // The following configuration file is designed to work for win32 and win64
 // platforms using gcc/g++ with mingw64 (http://http://mingw-w64.sourceforge.net/).
 //
@@ -103,6 +101,7 @@
 #define ACE_LACKS_LOCALTIME_R
 #define ACE_LACKS_GMTIME_R
 #define ACE_LACKS_ASCTIME_R
+#define ACE_LACKS_CTIME_R
 #define ACE_HAS_NONCONST_WCSDUP
 #define ACE_ISCTYPE_EQUIVALENT ::_isctype
 #define ACE_LACKS_SET_ABORT_BEHAVIOR
@@ -122,7 +121,6 @@
 #if defined(_UCRT)
 # define ACE_HAS_3_PARAM_WCSTOK
 #endif
-
 
 #include /**/ "ace/post.h"
 #endif /* ACE_CONFIG_WIN32_MINGW64_H */

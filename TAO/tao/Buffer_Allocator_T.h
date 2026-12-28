@@ -1,12 +1,7 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    Buffer_Allocator_T.h
- *
+ *  @file Buffer_Allocator_T.h
  *  @author Johnny Willemsen (jwillemsen@remedy.nl)
  */
-//=============================================================================
 
 #ifndef TAO_BUFFER_ALLOCATOR_T_H
 #define TAO_BUFFER_ALLOCATOR_T_H
@@ -35,12 +30,13 @@ namespace TAO
   class TAO_Buffer_Allocator : public TAO_Allocator<handler_type>
   {
     public:
-      typedef handler_type HANDLER_TYPE;
-      typedef alloc_type ALLOC_TYPE;
+      TAO_Buffer_Allocator () = delete;
+      using HANDLER_TYPE = handler_type;
+      using ALLOC_TYPE = alloc_type;
       TAO_Buffer_Allocator (alloc_type *allocator);
 
-      virtual handler_type *allocate ();
-      virtual void release (handler_type *ptr);
+      handler_type *allocate () override;
+      void release (handler_type *ptr) override;
     private:
       alloc_type* allocator_;
   };

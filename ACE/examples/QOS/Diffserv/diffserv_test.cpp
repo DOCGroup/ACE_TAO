@@ -1,19 +1,15 @@
-//=============================================================================
 /**
-  *  @file   diffserv_test.cpp
-  *
-  *
-  *
+  *  @file diffserv_test.cpp
   *  @author Craig Rodrigues <crodrigu@bbn.com>
   *  @brief  Send UDP packets to a destination host and port.
   *          Change the Diffserv field to various values.
   */
-//=============================================================================
 
 #include "ace/Log_Msg.h"
 #include "ace/SOCK_CODgram.h"
 #include "ace/INET_Addr.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_stdio.h"
@@ -93,11 +89,11 @@ const char *dscp_char[]=
   };
 
 int
-ACE_TMAIN (int argc , ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  if(argc != 3)
+  if (argc != 3)
     {
-      ACE_DEBUG((LM_DEBUG, "Usage:\n  %s [destination host] [destination port]\n\n", argv[0]));
+      ACE_DEBUG ((LM_DEBUG, "Usage:\n  %s [destination host] [destination port]\n\n", argv[0]));
       ACE_OS::exit(1);
     }
 
@@ -106,7 +102,7 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
   ACE_OS::strcpy(buf, "Hello");
 
   ACE_SOCK_CODgram sock;
-  ACE_INET_Addr raddr(ACE_OS::atoi(argv[2]), argv[1]);
+  ACE_INET_Addr const raddr (ACE_OS::atoi (argv[2]), argv[1]);
 
   sock.open( raddr, ACE_Addr::sap_any, PF_INET, 0, 1);
   int opt=0;
@@ -115,19 +111,19 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
   for(i=0; i < 21; i++)
     {
       opt = dscp[i] << 2;
-      ret = sock.set_option(IPPROTO_IP, IP_TOS, (int *)&opt, (int)sizeof(opt) );
+      ret = sock.set_option(IPPROTO_IP, IP_TOS, (int *)&opt, static_cast<int> (sizeof(opt)) );
       if(ret == -1){
-        ACE_DEBUG((LM_DEBUG, "setsockopt error: %m\n"));
+        ACE_DEBUG ((LM_DEBUG, "setsockopt error: %m\n"));
       }
 
-      for (int j=0; j<3; j++)
+      for (int j=0; j<3; ++j)
         {
-          ret2 = sock.send(buf, ACE_OS::strlen(buf));
+          ret2 = sock.send(buf, std::strlen(buf));
           if(ret2 == -1){
-            ACE_DEBUG((LM_DEBUG, "send error: %m\n"));
+            ACE_DEBUG ((LM_DEBUG, "send error: %m\n"));
           }
           ACE_OS::printf("opt: %u dscp: %u, %s,  setsockopt returned: %d, send returned: %d\n", opt, opt >> 2, dscp_char[i], ret, ret2);
-          ACE_OS::sleep(1);
+          ACE_OS::sleep (1);
         }
     }
 

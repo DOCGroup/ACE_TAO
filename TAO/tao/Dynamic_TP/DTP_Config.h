@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file
- *
- *   Header file for Loading DynamicTP Configurations.
- *
+ *   @brief Header file for Loading DynamicTP Configurations.
  *  @author
  */
-//=============================================================================
 
 #ifndef TAO_DYNAMIC_TP_CONFIG_H
 #define TAO_DYNAMIC_TP_CONFIG_H
@@ -32,36 +26,44 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 struct TAO_Dynamic_TP_Export TAO_DTP_Definition
 {
-  int min_threads_;  // a default of -1 implies Lifespan of INFINITE, > 0 implies IDLE
-  int init_threads_; // default to 5
-  int max_threads_;  // a default of -1 implies no limit.
-  size_t stack_size_;
-  ACE_Time_Value timeout_;   // default to 60 seconds
-  int queue_depth_;
+  /// -1 means infinite lifespan; a positive value means idle lifespan.
+  int min_threads_ {-1};
+  /// Default thread count.
+  int init_threads_ {5};
+  /// -1 means no limit.
+  int max_threads_ {-1};
+  size_t stack_size_ {ACE_DEFAULT_THREAD_STACKSIZE};
+  /// Default timeout is 60 seconds.
+  ACE_Time_Value timeout_ {60, 0};
+  int queue_depth_ {};
 
   // Create explicit constructor to eliminate issues with non-initialized struct values.
-  TAO_DTP_Definition() :
-    min_threads_(-1),
-    init_threads_(5),
-    max_threads_(-1),
-    stack_size_(ACE_DEFAULT_THREAD_STACKSIZE),
-    timeout_(60,0),
-    queue_depth_(0){}
+  TAO_DTP_Definition () = default;
 };
 
 class TAO_Dynamic_TP_Export TAO_DTP_Config_Registry_Installer
 {
  public:
+  TAO_DTP_Config_Registry_Installer (TAO_DTP_Config_Registry_Installer const &) = delete;
+  TAO_DTP_Config_Registry_Installer &operator= (
+    TAO_DTP_Config_Registry_Installer const &) = delete;
+  TAO_DTP_Config_Registry_Installer (TAO_DTP_Config_Registry_Installer &&) = delete;
+  TAO_DTP_Config_Registry_Installer &operator= (
+    TAO_DTP_Config_Registry_Installer &&) = delete;
   TAO_DTP_Config_Registry_Installer ();
 };
 
 class TAO_Dynamic_TP_Export TAO_DTP_Config_Registry : public ACE_Service_Object
 {
 public:
+  TAO_DTP_Config_Registry (TAO_DTP_Config_Registry const &) = delete;
+  TAO_DTP_Config_Registry &operator= (TAO_DTP_Config_Registry const &) = delete;
+  TAO_DTP_Config_Registry (TAO_DTP_Config_Registry &&) = delete;
+  TAO_DTP_Config_Registry &operator= (TAO_DTP_Config_Registry &&) = delete;
   TAO_DTP_Config_Registry ();
-  virtual ~TAO_DTP_Config_Registry ();
+  ~TAO_DTP_Config_Registry () override;
 
-  virtual int init (int argc, ACE_TCHAR* []);
+  int init (int argc, ACE_TCHAR* []) override;
 
   /// initializes the supplied set value with the configuration associated with the name, or returns false.
   bool find (const ACE_CString& name, TAO_DTP_Definition &entry);
@@ -70,21 +72,23 @@ public:
   int rebind (const ACE_CString& name, TAO_DTP_Definition &entry);
 
  private:
-  typedef ACE_RB_Tree<ACE_CString, TAO_DTP_Definition, ACE_Less_Than<ACE_CString>, ACE_Null_Mutex> Registry;
+  using Registry =
+    ACE_RB_Tree<ACE_CString, TAO_DTP_Definition, ACE_Less_Than<ACE_CString>, ACE_Null_Mutex>;
   Registry registry_;
 };
 
 class TAO_Dynamic_TP_Export TAO_DTP_Config : public ACE_Service_Object
 {
 public:
-  /// Constructor.
+  TAO_DTP_Config (TAO_DTP_Config const &) = delete;
+  TAO_DTP_Config &operator= (TAO_DTP_Config const &) = delete;
+  TAO_DTP_Config (TAO_DTP_Config &&) = delete;
+  TAO_DTP_Config &operator= (TAO_DTP_Config &&) = delete;
   TAO_DTP_Config ();
-
-  /// Destructor.
-  virtual ~TAO_DTP_Config ();
+  ~TAO_DTP_Config () override;
 
   /// Read a definition parameter set from the supplied args.
-  /// There must be a -TPName argument, which, if replicated will cause the set to be ignored, unless -TPOverwrite is also set
+  /// A repeated -TPName is ignored unless -TPOverwrite is also set.
   /// constriants: min threads <= initial threads <= max_threads.
   /// defaults: min threads = initial = max = 5
   /// default lifespan = infinite
@@ -92,18 +96,16 @@ public:
   /// default stack size = 0, system defined default used.
   /// queue depth is in number of messages, default is infinite
   /// Init can be called multiple times,
-  virtual int init (int argc, ACE_TCHAR* []);
+  int init (int argc, ACE_TCHAR* []) override;
 
 private:
-  int parse_long (int &curarg, int argc, ACE_TCHAR* argv[], const ACE_TCHAR *match, long &value);
-  int parse_bool (int &curarg, int argc, ACE_TCHAR* argv[], const ACE_TCHAR *match, bool &value);
-  int parse_string (int &curarg, int argc, ACE_TCHAR* argv[], const ACE_TCHAR *match, ACE_TCHAR *&value);
-  void report_option_value_error (const ACE_TCHAR* option_name,
-                                  const ACE_TCHAR* option_value);
+  int parse_long (int &curarg, int argc, ACE_TCHAR* argv[], ACE_TCHAR const *match, long &value);
+  int parse_bool (int &curarg, int argc, ACE_TCHAR* argv[], ACE_TCHAR const *match, bool &value);
+  int parse_string (int &curarg, int argc, ACE_TCHAR* argv[], ACE_TCHAR const *match, ACE_TCHAR *&value);
+  void report_option_value_error (ACE_TCHAR const *option_name, ACE_TCHAR const *option_value);
 };
 
 static TAO_DTP_Config_Registry_Installer config_installer;
-
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_Dynamic_TP, TAO_DTP_Config_Registry)
 ACE_FACTORY_DECLARE (TAO_Dynamic_TP, TAO_DTP_Config_Registry)

@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   UpdateableHandler.h
- *
+ *  @file UpdateableHandler.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 
 #ifndef UPDATEABLEHANDLER_H
 #define UPDATEABLEHANDLER_H
@@ -25,17 +20,17 @@ class UpdateableHandler : public POA_FTRT::AMI_UpdateableHandler
 {
 public:
   UpdateableHandler(AMI_Primary_Replication_Strategy* strategy);
-  ~UpdateableHandler();
+  ~UpdateableHandler() override = default;
 
   FTRT::AMI_UpdateableHandler_ptr activate(
     Update_Manager* mgr, int id,
     PortableServer::ObjectId& oid);
-  typedef void (Update_Manager::*Handler)(int);
+  using Handler = void (Update_Manager::*) (int);
 
   void dispatch(Handler handler) ;
 
-  virtual void set_update ();
-  virtual void set_update_excep (::Messaging::ExceptionHolder * excep_holder);
+  void set_update () override;
+  void set_update_excep (::Messaging::ExceptionHolder * excep_holder) override;
 
 private:
   AMI_Primary_Replication_Strategy* strategy_;

@@ -1,38 +1,39 @@
-/* -*- c++ -*- */
-//=============================================================================
 /**
- *  @file    home_svh.h
+ *  @file home_svh.h
  *
- *  Concrete visitor for the Home node.
+ *  @brief Concrete visitor for the Home node.
  *  This provides for code generation in the servant header
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
-
 
 #ifndef _BE_HOME_HOME_SVH_H_
 #define _BE_HOME_HOME_SVH_H_
 
+#include <string>
+
 /**
  * @class be_visitor_home_svh
  *
- * @brief be_visitor_home_svh
- *
- * This is a concrete visitor to generate the servant header for component.
+ * @brief This is a concrete visitor to generate the servant header for component.
  */
 class be_visitor_home_svh : public be_visitor_scope
 {
 public:
-  be_visitor_home_svh (be_visitor_context *ctx);
+  explicit be_visitor_home_svh (be_visitor_context *ctx);
 
-  ~be_visitor_home_svh ();
+  ~be_visitor_home_svh () override;
 
-  virtual int visit_home (be_home *node);
-  virtual int visit_operation (be_operation *node);
-  virtual int visit_attribute (be_attribute *node);
-  virtual int visit_factory (be_factory *node);
-  virtual int visit_finder (be_finder *node);
+  be_visitor_home_svh (be_visitor_home_svh const &) = delete;
+  be_visitor_home_svh (be_visitor_home_svh &&) = delete;
+  be_visitor_home_svh &operator= (be_visitor_home_svh const &) = delete;
+  be_visitor_home_svh &operator= (be_visitor_home_svh &&) = delete;
+
+  int visit_home (be_home *node) override;
+  int visit_operation (be_operation *node) override;
+  int visit_attribute (be_attribute *node) override;
+  int visit_factory (be_factory *node) override;
+  int visit_finder (be_finder *node) override;
 
 private:
   int gen_servant_class ();
@@ -46,10 +47,10 @@ private:
                                   TAO_OutStream *);
 
 private:
-  be_home *node_;
-  AST_Component *comp_;
+  be_home *node_ {};
+  AST_Component *comp_ {};
   TAO_OutStream &os_;
-  ACE_CString export_macro_;
+  std::string export_macro_;
 };
 
 #endif /* _BE_HOME_HOME_SVH_H_ */

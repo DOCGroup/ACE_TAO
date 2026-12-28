@@ -3,9 +3,9 @@
 #include "tao/OctetSeqC.h"
 #include <iostream>
 
-const IOP::ServiceId service_id = 0xdeed;
+constexpr IOP::ServiceId service_id = 0xdeed;
 const CORBA::Long allowed_gid[4] = { 9006, 9007, 9008 };
-const char* restricted_interfaces[1] = {"IDL:Messenger:1.0"};
+char const* restricted_interfaces[1] = {"IDL:Messenger:1.0"};
 
 ServerInterceptor::ServerInterceptor (IOP::CodecFactory_var cf)
   : myname_ ("Server_Authentication_Interceptor")
@@ -21,10 +21,6 @@ ServerInterceptor::ServerInterceptor (IOP::CodecFactory_var cf)
 
   // Obtain the CDR encapsulation Codec.
   this->codec = cf->create_codec (encoding);
-}
-
-ServerInterceptor::~ServerInterceptor ()
-{
 }
 
 char *
@@ -55,19 +51,19 @@ ServerInterceptor::receive_request (
   std::cout << "Calling receive_request()." << std::endl;
 
   if (ri->target_is_a(restricted_interfaces[0])){
-    IOP::ServiceId id = service_id;
+    IOP::ServiceId const id = service_id;
     // Check that the request service context can be retrieved.
     IOP::ServiceContext_var sc =
       ri->get_request_service_context (id);
     // need to construct an octet seq for decoding
     CORBA::OctetSeq ocSeq = CORBA::OctetSeq(
                                             sc->context_data.length(),
-                                            sc->context_data.length(),
-                                            sc->context_data.get_buffer(),
+                                            sc->context_data.length (),
+                                            sc->context_data.get_buffer (),
                                             false);
 
     CORBA::Any gid_as_any;
-    gid_as_any = *codec->decode(ocSeq);
+    gid_as_any = *codec->decode (ocSeq);
 
     CORBA::Long gid;
     if (gid_as_any >>= gid) {

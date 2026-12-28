@@ -11,17 +11,20 @@ class TestServer
 {
 public:
   TestServer (CORBA::ORB_ptr, int argc, ACE_TCHAR *argv[]);
-
-  ~TestServer();
+  ~TestServer () = default;
+  TestServer (TestServer const &) = delete;
+  TestServer (TestServer &&) = delete;
+  TestServer &operator= (TestServer const &) = delete;
+  TestServer &operator= (TestServer &&) = delete;
 
   void run();
 
 private:
   int parseCommands (int argc, ACE_TCHAR *argv[]);
-  bool verifyEnvironment() const;
-  bool registerWithManager();
-  void buildObjects();
-  void pause(int milliseconds);
+  bool verifyEnvironment () const;
+  bool registerWithManager ();
+  void buildObjects ();
+  void pause (int milliseconds);
 
   int   serverID_;
   int   serverInstanceID_;
@@ -44,7 +47,7 @@ private:
   std::vector<std::pair<std::string, std::string> > expectedEnv_;
   PortableServer::Servant_var<Messenger_i> servant_;
 
-  CORBA::ORB_var                  orb_;
+  CORBA::ORB_var orb_;
   IORTable::Table_var             iorTable_;
   PortableServer::POA_var         root_;
   PortableServer::POAManager_var  mgr_;

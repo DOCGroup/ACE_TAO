@@ -1,15 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Encodable.h
+ *  @file Encodable.h
  *
- *   Defines the interface for classes that wish to be
+ *   @brief Defines the interface for classes that wish to be
  *   encodable/decodable into/from a CDR representation.
  *
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_ENCODABLE_H_
 #define TAO_ENCODABLE_H_
@@ -50,6 +46,14 @@ public:
   ///  Decodes the object implementing this method from a CDR stream.
   ///  Returns true on success and false on failure.
   virtual CORBA::Boolean _tao_decode (TAO_InputCDR &in_cdr) = 0;
+
+  TAO_Encodable (TAO_Encodable const &) = delete;
+  TAO_Encodable &operator= (TAO_Encodable const &) = delete;
+  TAO_Encodable (TAO_Encodable &&) = delete;
+  TAO_Encodable &operator= (TAO_Encodable &&) = delete;
+
+protected:
+  TAO_Encodable () = default;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

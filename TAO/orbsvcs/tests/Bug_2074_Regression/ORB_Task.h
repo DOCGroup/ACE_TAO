@@ -2,7 +2,6 @@
 #define ORB_Task__h_
 /**
  * @file ORB_Task.h
- *
  * @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #include "tao/ORB.h"
@@ -11,12 +10,17 @@
 class ORB_Task : public ACE_Task_Base
 {
 public:
-  ORB_Task(CORBA::ORB_ptr orb);
+  ORB_Task (CORBA::ORB_ptr orb);
 
-  virtual int svc ();
+  ORB_Task (ORB_Task const &) = delete;
+  ORB_Task (ORB_Task &&) = delete;
+  ORB_Task &operator= (ORB_Task const &) = delete;
+  ORB_Task &operator= (ORB_Task &&) = delete;
+
+  int svc () override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #endif /* ORB_Task__h_ */

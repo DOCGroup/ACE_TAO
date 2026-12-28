@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   ORBInitializer_Registry_Adapter.h
- *
+ *  @file ORBInitializer_Registry_Adapter.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-// ===================================================================
 
 #ifndef TAO_ORB_INITIALIZER_REGISTRY_ADAPTER_H
 #define TAO_ORB_INITIALIZER_REGISTRY_ADAPTER_H
@@ -29,9 +24,9 @@ class TAO_ORB_Core;
 namespace PortableInterceptor
 {
   class ORBInitializer;
-  typedef ORBInitializer *ORBInitializer_ptr;
+  using ORBInitializer_ptr = ORBInitializer *;
 
-  typedef CORBA::ULong SlotId;
+  using SlotId = CORBA::ULong;
 }
 
 namespace TAO
@@ -46,7 +41,7 @@ namespace TAO
     : public ACE_Service_Object
   {
     public:
-      virtual ~ORBInitializer_Registry_Adapter ();
+      ~ORBInitializer_Registry_Adapter () override;
 
       /// Register an ORBInitializer with the underlying ORBInitializer
       /// array.

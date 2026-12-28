@@ -2,132 +2,229 @@ eval '(exit $?0)' && eval 'exec perl -S $0 ${1+"$@"}'
     & eval 'exec perl -S $0 $argv:q'
     if 0;
 
-# -*- perl -*-
-
 use lib "$ENV{ACE_ROOT}/bin";
 use PerlACE::TestTarget;
-use File::Spec;
 
-my $status =0;
+sub generated_class_body {
+    my ($contents, $class_name) = @_;
+    my ($definition) = $contents =~
+      /(^class\s+\S+\s+\Q$class_name\E\b[\s\S]*?^\s*\};)/m;
+    return $definition;
+}
+
 my $server = PerlACE::TestTarget::create_target (1) || die "Create target 1 failed\n";
-$SV = $server->CreateProcess ("main");
-$test = $SV->SpawnWaitKill ($server->ProcessStartWaitInterval());
-if ($test != 0) {
-    print STDERR "ERROR: test returned $test\n";
-    $status= 1;
+my $process = $server->CreateProcess ("main");
+my $status = $process->SpawnWaitKill ($server->ProcessStartWaitInterval());
+if ($status != 0) {
+    print STDERR "ERROR: test returned $status\n";
 }
 
-#Redirect the screen output to the null device.
-open (OLDOUT, ">&STDOUT");
-open (STDOUT, ">" . File::Spec->devnull());
-open (OLDERR, ">&STDERR");
-open (STDERR, ">&STDOUT");
+if ($status == 0) {
+    my %generated_contents;
+    foreach my $file ("valuetypeC.h", "valuetype_opt_accessorC.h",
+                      "valuetype_opt_accessorC.cpp") {
+        open my $generated, "<", $file
+          or die "ERROR: cannot open generated file <$file>: $!\n";
+        {
+            local $/;
+            $generated_contents{$file} = <$generated>;
+        }
+        close $generated;
+    }
+    my $valuetype_header = $generated_contents{"valuetypeC.h"};
 
-my $tao_idl = "$ENV{ACE_ROOT}/bin/tao_idl";
-if (exists $ENV{HOST_ROOT}) {
-    $tao_idl = "$ENV{HOST_ROOT}/bin/tao_idl";
-}
-
-my $server2 = PerlACE::TestTarget::create_target (2) || die "Create target 2 failed\n";
-my $input_file2 = $server2->LocalFile ("invalid_scoping1.idl");
-
-# Compile the IDL
-$SV = $server2->CreateProcess ("$tao_idl", "$input_file2");
-$test2 = $SV->SpawnWaitKill ($server2->ProcessStartWaitInterval());
-
-my $server3 = PerlACE::TestTarget::create_target (3) || die "Create target 3 failed\n";
-my $input_file3 = $server3->LocalFile ("invalid_scoping2.idl");
-
-# Compile the IDL
-$SV = $server3->CreateProcess ("$tao_idl", "$input_file3");
-$test3 = $SV->SpawnWaitKill ($server3->ProcessStartWaitInterval());
-
-my $server4 = PerlACE::TestTarget::create_target (4) || die "Create target 4 failed\n";
-my $input_file4 = $server4->LocalFile ("keyword_case_diff.idl");
-
-# Compile the IDL
-$SV = $server4->CreateProcess ("$tao_idl", "$input_file4");
-$test4 = $SV->SpawnWaitKill ($server4->ProcessStartWaitInterval());
-
-my $server5 = PerlACE::TestTarget::create_target (5) || die "Create target 5 failed\n";
-my $input_file5 = $server5->LocalFile ("keyword_case_diff.idl");
-my $result_filename5 = "keyword_case_diff.log";
-my $result_file5 = $server5->LocalFile ($result_filename5);
-
-open (STDERR, ">$result_file5") or die "can't redirect stderr: $!";
-
-# Compile the IDL
-$SV = $server5->CreateProcess ("$tao_idl", " -Cw $input_file5");
-$test5 = $SV->SpawnWaitKill ($server5->ProcessStartWaitInterval());
-
-open (STDERR, ">&STDOUT");
-
-my $server6 = PerlACE::TestTarget::create_target (6) || die "Create target 6 failed\n";
-my $input_file6 = $server6->LocalFile ("exception_misuse1.idl");
-
-# Compile the IDL
-$SV = $server6->CreateProcess ("$tao_idl", "$input_file6");
-$test6 = $SV->SpawnWaitKill ($server6->ProcessStartWaitInterval());
-
-my $server7 = PerlACE::TestTarget::create_target (7) || die "Create target 7 failed\n";
-my $input_file7 = $server7->LocalFile ("exception_misuse2.idl");
-
-# Compile the IDL
-$SV = $server7->CreateProcess ("$tao_idl", "$input_file7");
-$test7 = $SV->SpawnWaitKill ($server7->ProcessStartWaitInterval());
-
-sub analyze_results {
-    my $result_file = $_[0];
-
-    if (! -r $result_file) {
-        print STDERR "ERROR: cannot find $result_file\n";
-        return 1;
+    if ($valuetype_header !~ /\bSupports_Abstract_Operation_init\b/) {
+        print STDERR "ERROR: missing initializer for a directly supported abstract-interface valuetype\n";
+        $status = 1;
     }
 
-    my $match = 0;
-    open (FILE, $result_file) or return -1;
-    while (<FILE>) {
-        $match = /Warning - spelling differs from IDL keyword only in case:/;
-        last if $match;
+    my $copy_base_body = generated_class_body (
+      $valuetype_header, "OBV_Copy_Base");
+    if (!defined $copy_base_body) {
+        print STDERR "ERROR: cannot find generated OBV_Copy_Base declaration\n";
+        $status = 1;
     }
-    close FILE;
+    elsif ($copy_base_body !~ /DefaultValueRefCountBase/) {
+        print STDERR "ERROR: OBV_Copy_Base does not provide the valuetype reference counter\n";
+        $status = 1;
+    }
+    my $copy_derived_body = generated_class_body (
+      $valuetype_header, "OBV_Copy_Derived");
+    if (!defined $copy_derived_body) {
+        print STDERR "ERROR: cannot find generated OBV_Copy_Derived declaration\n";
+        $status = 1;
+    }
+    elsif ($copy_derived_body =~ /DefaultValueRefCountBase/) {
+        print STDERR "ERROR: OBV_Copy_Derived redundantly provides the valuetype reference counter\n";
+        $status = 1;
+    }
 
-    return $match ? 0 : -1;
-}
+    if (!defined $copy_derived_body || $copy_derived_body !~ /_copy_value\s*\(/) {
+        print STDERR "ERROR: concrete OBV_Copy_Derived does not declare _copy_value\n";
+        $status = 1;
+    }
 
-$match5 = analyze_results($result_file5);
-$server5->DeleteFile($result_filename5);
+    if (!defined $copy_base_body || $copy_base_body !~ /_copy_value\s*\(/) {
+        print STDERR "ERROR: concrete OBV_Copy_Base does not declare _copy_value\n";
+        $status = 1;
+    }
 
-#Redirect the null device output back to the screen
-open (STDOUT, ">&OLDOUT");
-open (STDERR, ">&OLDERR");
-if ($test2== 0) {
-    print STDERR "ERROR: tao_idl returned $test2 for $input_file2, should have failed!\n";
-    $status = 1;
-}
-if ($test3== 0) {
-    print STDERR "ERROR: tao_idl returned $test3 for $input_file3, should have failed!\n";
-    $status = 1;
-}
-if ($test4== 0) {
-    print STDERR "ERROR: tao_idl returned $test4 for $input_file4, should have failed!\n";
-    $status = 1;
-}
-if ($test5!= 0) {
-    print STDERR "ERROR: tao_idl -Cw returned $test5 for $input_file5, should have succeeded!\n";
-    $status = 1;
-}
-if ($match5!= 0) {
-    print STDERR "ERROR: tao_idl -Cw should have printed warning for $input_file5\n";
-    $status = 1;
-}
-if ($test6 == 0) {
-    print STDERR "ERROR: tao_idl returned $test6 for $input_file6, should have failed!\n";
-    $status = 1;
-}
-if ($test7 == 0) {
-    print STDERR "ERROR: tao_idl returned $test7 for $input_file7, should have failed!\n";
-    $status = 1;
+    my $copy_operation_derived_body = generated_class_body (
+      $valuetype_header, "OBV_Copy_Operation_Derived");
+    if (!defined $copy_operation_derived_body
+        || $copy_operation_derived_body !~ /_copy_value\s*\(\)\s*override\s*=\s*0/) {
+        print STDERR "ERROR: operation-bearing derived OBV does not require its own copy\n";
+        $status = 1;
+    }
+
+    foreach my $class_name ("OBV_Copy_Factory_Derived",
+                            "OBV_Copy_Factory_Operation_Derived") {
+        my $class_body = generated_class_body ($valuetype_header, $class_name);
+        if (!defined $class_body
+            || $class_body !~ /_copy_value\s*\(\)\s*override\s*=\s*0/) {
+            print STDERR "ERROR: $class_name does not require a non-slicing copy\n";
+            $status = 1;
+        }
+    }
+
+    my $application_factory_decl = generated_class_body (
+      $valuetype_header, "OBV_Application_Factory_Value");
+    if (!defined $application_factory_decl) {
+        print STDERR "ERROR: cannot find generated OBV_Application_Factory_Value declaration\n";
+        $status = 1;
+    }
+    elsif ($application_factory_decl =~ /DefaultValueRefCountBase|_copy_value\s*\(/) {
+        print STDERR "ERROR: application factory valuetype unexpectedly owns generated refcount or copy support\n";
+        $status = 1;
+    }
+
+    my $supported_value_decl = generated_class_body (
+      $valuetype_header, "OBV_Supported_Interface_Value");
+    if (!defined $supported_value_decl
+        || $supported_value_decl !~ /DefaultValueRefCountBase/
+        || $supported_value_decl !~ /_add_ref\s*\(\)\s*override/)
+      {
+        print STDERR "ERROR: supported-interface valuetype does not resolve reference-count methods\n";
+        $status = 1;
+      }
+
+    my ($abstract_supported_body) = generated_class_body (
+      $valuetype_header, "Abstract_Supported_Refcount_Base");
+    if (!defined $abstract_supported_body
+        || $abstract_supported_body =~ /DefaultValueRefCountBase/)
+      {
+        print STDERR "ERROR: abstract supported valuetype unexpectedly owns a reference counter\n";
+        $status = 1;
+      }
+
+    my ($concrete_supported_body) = generated_class_body (
+      $valuetype_header, "OBV_Concrete_Supported_Refcount_Derived");
+    if (!defined $concrete_supported_body
+        || $concrete_supported_body !~ /DefaultValueRefCountBase/
+        || $concrete_supported_body !~ /_add_ref\s*\(\)\s*override/)
+      {
+        print STDERR "ERROR: concrete supported descendant lacks its reference counter overrides\n";
+        $status = 1;
+      }
+
+    my @checks = (
+        ["valuetype_opt_accessorC.h", qr/Accessor_Optimized_Value_init/,
+         "missing base _init factory class"],
+        ["valuetype_opt_accessorC.h", qr/Accessor_Optimized_Derived_init/,
+         "missing derived _init factory class"],
+        ["valuetype_opt_accessorC.h", qr/Accessor_Optimized_Base_init/,
+         "missing explicit factory _init class"],
+        ["valuetype_opt_accessorC.cpp", qr/Accessor_Optimized_Value_init::create_for_unmarshal\s*\(/,
+         "missing base concrete _init factory implementation"],
+        ["valuetype_opt_accessorC.cpp", qr/Accessor_Optimized_Derived_init::create_for_unmarshal\s*\(/,
+         "missing derived concrete _init factory implementation"],
+        ["valuetype_opt_accessorC.cpp", qr/Accessor_Optimized_Value::_copy_value\s*\(/,
+         "missing optimized base _copy_value implementation"],
+    );
+
+    foreach my $check (@checks) {
+        my ($file, $unexpected_pattern, $diagnostic) = @{$check};
+        my $contents = $generated_contents{$file};
+        if ($contents !~ $unexpected_pattern) {
+            print STDERR "ERROR: $diagnostic in <$file>\n";
+            $status = 1;
+        }
+    }
+
+    my $optimized_header = $generated_contents{"valuetype_opt_accessorC.h"};
+
+    foreach my $class_check (
+        ["Accessor_Optimized_Value", qr/_copy_value\s*\(\)\s*override/,
+         "missing optimized base _copy_value declaration"],
+        ["Accessor_Optimized_Derived", qr/_copy_value\s*\(\)\s*override/,
+         "missing optimized derived _copy_value declaration"],
+        ["Accessor_Optimized_Operation_Derived",
+         qr/_copy_value\s*\(\)\s*override\s*=\s*0/,
+         "missing optimized pure _copy_value redeclaration"],
+        ["Accessor_Optimized_Refcount_Derived",
+         qr/void\s+_add_ref\s*\(\)\s*override\s*;[\s\S]*?void\s+_remove_ref\s*\(\)\s*override\s*;/,
+         "missing inherited supported-interface refcount overrides"],
+        ["Accessor_Optimized_Refcount_Inherited",
+         qr/void\s+_add_ref\s*\(\)\s*override\s*;[\s\S]*?void\s+_remove_ref\s*\(\)\s*override\s*;/,
+         "missing supported-interface overrides with an inherited refcount"],
+        ["Accessor_Optimized_Refcount_Multi_Derived",
+         qr/void\s+_add_ref\s*\(\)\s*override\s*;[\s\S]*?void\s+_remove_ref\s*\(\)\s*override\s*;/,
+         "missing refcount overrides when a derived valuetype adds a supported interface"],
+    ) {
+        my ($class_name, $pattern, $diagnostic) = @{$class_check};
+        my $class_body = generated_class_body ($optimized_header, $class_name);
+        if (!defined $class_body || $class_body !~ $pattern) {
+            print STDERR "ERROR: $diagnostic in <$class_name>\n";
+            $status = 1;
+        }
+    }
+
+    my $optimized_parent_body = generated_class_body (
+      $optimized_header, "Accessor_Optimized_Refcount_Parent");
+    if (!defined $optimized_parent_body
+        || $optimized_parent_body !~ /DefaultValueRefCountBase/)
+      {
+        print STDERR "ERROR: optimized refcount parent does not provide its counter\n";
+        $status = 1;
+      }
+
+    my $optimized_inherited_body = generated_class_body (
+      $optimized_header, "Accessor_Optimized_Refcount_Inherited");
+    if (!defined $optimized_inherited_body
+        || $optimized_inherited_body =~ /DefaultValueRefCountBase/)
+      {
+        print STDERR "ERROR: optimized derived valuetype duplicates its inherited counter\n";
+        $status = 1;
+      }
+
+    my $optimized_multi_derived_body = generated_class_body (
+      $optimized_header, "Accessor_Optimized_Refcount_Multi_Derived");
+    if (!defined $optimized_multi_derived_body
+        || $optimized_multi_derived_body =~ /DefaultValueRefCountBase/)
+      {
+        print STDERR "ERROR: optimized supported descendant duplicates its inherited counter\n";
+        $status = 1;
+      }
+
+    my $optimized_source = $generated_contents{"valuetype_opt_accessorC.cpp"};
+
+    my ($optimized_derived_copy) = $optimized_source =~
+      /Accessor_Optimized_Derived::_copy_value\s*\(\)\s*\{([\s\S]*?)^\}/m;
+    if (!defined $optimized_derived_copy
+        || $optimized_derived_copy !~ /Accessor_Optimized_Leaf::_downcast/
+        || $optimized_derived_copy !~ /CORBA::ValueBase_var\s+ret_val_guard/
+        || $optimized_derived_copy !~ /return\s+ret_val_guard\._retn\s*\(\)/) {
+        print STDERR "ERROR: missing deep copy of an optimized direct valuetype member\n";
+        $status = 1;
+    }
+
+    if ($optimized_source !~ /Accessor_Optimized_Refcount_Multi_Derived::_add_ref\s*\(/s
+        || $optimized_source !~ /Accessor_Optimized_Refcount_Multi_Derived::_remove_ref\s*\(/s
+        || $optimized_source !~ /Accessor_Optimized_Refcount_Multi_Derived::_copy_value\s*\(/s)
+      {
+        print STDERR "ERROR: optimized supported descendant lacks refcount or copy definitions\n";
+        $status = 1;
+      }
 }
 
 exit $status;

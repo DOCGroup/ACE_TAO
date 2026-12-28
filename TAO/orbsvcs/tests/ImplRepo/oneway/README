@@ -1,5 +1,3 @@
-
-
 This test serves a dual purpose, verifying that the new feature allowing a
 default sync scope to be set via the resource factory, as well as a regression
 identified as bu4149 indicating that a sync scope of SYNC_WITH_SERVER doesn't

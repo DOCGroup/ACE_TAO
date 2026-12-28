@@ -1,14 +1,9 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   TSS_Resources.h
- *
+ *  @file TSS_Resources.h
  *  @author DOC Group - ISIS at Vanderbilt University
  *  @author DOC Center - Washington University at St. Louis
  *  @author DOC Laboratory - University of California at Irvine
  */
-// ===================================================================
 
 #ifndef TAO_TAO_TSS_RESOURCES_H
 #define TAO_TAO_TSS_RESOURCES_H
@@ -45,11 +40,10 @@ namespace TAO
 class TAO_Export TAO_TSS_Resources
 {
 public:
-  /// Constructor
   TAO_TSS_Resources ();
-
-  /// Destructor
   ~TAO_TSS_Resources ();
+  TAO_TSS_Resources (TAO_TSS_Resources &&) = delete;
+  TAO_TSS_Resources &operator= (TAO_TSS_Resources &&) = delete;
 
   /// Return a singleton instance of this class.
   static TAO_TSS_Resources * instance ();
@@ -64,18 +58,20 @@ private:
 public:
   /**
    * Points to structure containing state for the current upcall
-   * context in this thread.  Note that it does not come from the
+   * context in this thread.
+   *
+   * @note It does not come from the
    * resource factory because it must always be held in
    * thread-specific storage.  For now, since TAO_ORB_Core instances
    * are TSS singletons, we simply ride along and don't allocate
    * occupy another TSS slot since there are some platforms where
    * those are precious commodities (e.g., NT).
    */
-  void * poa_current_impl_;
+  void * poa_current_impl_ {};
 
-  void * rtscheduler_current_impl_;
+  void * rtscheduler_current_impl_ {};
 
-  void * rtscheduler_previous_current_impl_;
+  void * rtscheduler_previous_current_impl_ {};
 
   /// The CORBA priority of the thread if set via RTCORBA::Current.
   /// RTCORBA::minPriority - 1 otherwise.
@@ -113,7 +109,7 @@ public:
   /// been selected for use by the current thread, in the context of
   /// an upcall or client-side interceptor.
 
-  TAO::Transport_Selection_Guard* tsg_;
+  TAO::Transport_Selection_Guard* tsg_ {};
 
 #endif  /* TAO_HAS_TRANSPORT_CURRENT == 1 */
 };

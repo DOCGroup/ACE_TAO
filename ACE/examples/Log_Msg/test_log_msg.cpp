@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    test_log_msg.cpp
+ *  @file test_log_msg.cpp
  *
- *   This program tests the ACE_Log_Msg abstraction and demontrates
+ *   @brief This program tests the ACE_Log_Msg abstraction and demontrates
  *   several common use cases.
  *
  *  @author Douglas Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_main.h"
 
@@ -19,6 +15,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_stdlib.h"
+#include <memory>
 
 
 static void
@@ -45,35 +42,47 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       if (ACE_LOG_MSG->open (argv[0],
                              ACE_Log_Msg::OSTREAM) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "cannot open logger!!!\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "cannot open logger!!!\n"));
+        }
 
       cause_error ();
       // Check to see what happened.
       if (ACE_LOG_MSG->op_status () == -1
           && ACE_LOG_MSG->errnum () == EWOULDBLOCK)
-        ACE_DEBUG ((LM_DEBUG,
-                    "op_status and errnum work!\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "op_status and errnum work!\n"));
+        }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "op_status and errnum failed!\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "op_status and errnum failed!\n"));
+        }
     }
   else   // The default behavior is to log to STDERR...
     {
       if (ACE_LOG_MSG->open (argv[0]) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "cannot open logger!!!\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "cannot open logger!!!\n"));
+        }
 
       cause_error ();
 
       // Check to see what happened.
       if (ACE_LOG_MSG->op_status () == -1
           && ACE_LOG_MSG->errnum () == EWOULDBLOCK)
-        ACE_DEBUG ((LM_DEBUG,
-                    "op_status and errnum work!\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "op_status and errnum work!\n"));
+        }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "op_status and errnum failed!\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "op_status and errnum failed!\n"));
+        }
 
       // Exercise many different combinations of STDERR and OSTREAM.
 
@@ -91,7 +100,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
 
       ACE_LOG_MSG->set_flags (ACE_Log_Msg::OSTREAM);
-      ACE_LOG_MSG->msg_ostream (&cout);
+      ACE_LOG_MSG->msg_ostream (std::addressof (cout));
 
       f = 3.1416 * counter;
       i = 10000 * counter++;
@@ -120,7 +129,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   "world",
                   i));
 
-      ACE_LOG_MSG->msg_ostream (0);
+      ACE_LOG_MSG->msg_ostream (nullptr);
 
       ACE_LOG_MSG->set_flags (ACE_Log_Msg::STDERR);
 
@@ -136,7 +145,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   i));
 
       ACE_LOG_MSG->clr_flags (ACE_Log_Msg::OSTREAM);
-      ACE_LOG_MSG->msg_ostream (&cerr);
+      ACE_LOG_MSG->msg_ostream (std::addressof (cerr));
 
       f = 3.1416 * counter;
       i = 10000 * counter++;
@@ -155,7 +164,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Print out the binary bytes of the array in hex form.
       ACE_LOG_MSG->log_hexdump (LM_DEBUG,
-                                (char *) array,
+                                reinterpret_cast<char const *> (array),
                                 sizeof array);
 
       // Disable the LM_DEBUG and LM_INFO messages at the process level.
@@ -194,7 +203,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       char *l_argv[2];
       l_argv[0] = badname;
-      l_argv[1] = 0;
+      l_argv[1] = nullptr;
 
       if (ACE_OS::execv (badname,
                          l_argv) == -1)

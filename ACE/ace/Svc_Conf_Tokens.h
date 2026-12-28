@@ -1,12 +1,7 @@
-// -*- C++ -*-
-//====================================================================
 /**
- *  @file    Svc_Conf_Tokens.h
- *
+ *  @file Svc_Conf_Tokens.h
  *  @author Iliyan Jeliazkov <iliyan@ociweb.com>
  */
-//====================================================================
-
 
 #ifndef BISON_SVC_CONF_TAB_H
 #  define BISON_SVC_CONF_TAB_H

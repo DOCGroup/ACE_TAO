@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    pragma.idl
+ *  @file pragma.idl
  *
- *  This file contains examples of IDL code that has
+ *  @brief This file contains examples of IDL code that has
  *  caused problems in the past for the TAO IDL
  *  compiler. This test is to make sure the problems
  *  stay fixed.
@@ -11,15 +9,13 @@
  *
  *  @author Jeff Parsons <parsons@cs.wustl.edu> and TAO users.
  */
-//=============================================================================
-
 
 #pragma prefix "anvil.com"
 
 interface hello {};
 
-// These declarations all at one time caused the prefix above
-// to be dropped.
+/// These declarations all at one time caused the prefix above
+/// to be dropped.
 
 typedef string FuBar;
 
@@ -50,8 +46,19 @@ module salutation
   interface sayonara {};
 };
 
-// 'anvil.com' returns
+/// 'anvil.com' returns
 interface ciao {};
 
 interface aloha {};
+
+module DCPS_Test
+{
+  struct Sample
+  {
+    long key;
+  };
+};
+
+#pragma DCPS_DATA_TYPE "DCPS_Test::Sample"
+#pragma DCPS_DATA_KEY "DCPS_Test::Sample key"
 

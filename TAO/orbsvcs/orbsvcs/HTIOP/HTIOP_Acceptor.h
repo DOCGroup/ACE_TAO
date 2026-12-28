@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    HTIOP_Acceptor.h
- *
- *  HTIOP specific acceptor processing
- *
+ *  @file HTIOP_Acceptor.h
+ *  @brief HTIOP specific acceptor processing
  *  @author Priyanka Gontla <gontla_p@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef HTIOP_ACCEPTOR_H
 #define HTIOP_ACCEPTOR_H
@@ -61,54 +54,55 @@ namespace TAO
     class HTIOP_Export Acceptor : public TAO_Acceptor
     {
     public:
-      /// Constructor.
       Acceptor (ACE::HTBP::Environment *ht_env,
                 int is_inside);
-
-      /// Destructor.
-      ~Acceptor ();
+      ~Acceptor () override;
+      Acceptor (Acceptor const&) = delete;
+      Acceptor (Acceptor&&) = delete;
+      Acceptor& operator= (Acceptor const&) = delete;
+      Acceptor& operator= (Acceptor&&) = delete;
 
       /// @@ Helper method for the implementation repository, should go
       ///    away
-      const ACE::HTBP::Addr& address () const;
+      ACE::HTBP::Addr const& address () const;
 
       /// Returns the array of endpoints in this acceptor
-      const ACE::HTBP::Addr *endpoints ();
+      ACE::HTBP::Addr const *endpoints ();
 
-      typedef TAO_Strategy_Acceptor<Completion_Handler, ACE_SOCK_ACCEPTOR> BASE_ACCEPTOR;
-      typedef Creation_Strategy<Completion_Handler> CREATION_STRATEGY;
-      typedef Concurrency_Strategy<Completion_Handler> CONCURRENCY_STRATEGY;
-      typedef Accept_Strategy<Completion_Handler, ACE_SOCK_ACCEPTOR> ACCEPT_STRATEGY;
+      using BASE_ACCEPTOR = TAO_Strategy_Acceptor<Completion_Handler, ACE_SOCK_ACCEPTOR>;
+      using CREATION_STRATEGY = Creation_Strategy<Completion_Handler>;
+      using CONCURRENCY_STRATEGY = Concurrency_Strategy<Completion_Handler>;
+      using ACCEPT_STRATEGY = Accept_Strategy<Completion_Handler, ACE_SOCK_ACCEPTOR>;
 
       /**
        * The TAO::Acceptor methods, check the documentation in
        * Transport_Acceptor.h for details.
        */
-      virtual int open (TAO_ORB_Core *orb_core,
+      int open (TAO_ORB_Core *orb_core,
                         ACE_Reactor *reactor,
                         int version_major,
                         int version_minor,
-                        const char *address,
-                        const char *options = 0);
+                        char const *address,
+                        char const *options = nullptr) override;
 
-      virtual int open_default (TAO_ORB_Core *orb_core,
+      int open_default (TAO_ORB_Core *orb_core,
                                 ACE_Reactor *reactor,
                                 int version_major,
                                 int version_minor,
-                                const char *options = 0);
+                                char const *options = nullptr) override;
 
-      virtual int close ();
+      int close () override;
 
-      virtual int create_profile (const TAO::ObjectKey &object_key,
+      int create_profile (TAO::ObjectKey const &object_key,
                                   TAO_MProfile &mprofile,
-                                  CORBA::Short priority);
+                                  CORBA::Short priority) override;
 
-      virtual int is_collocated (const TAO_Endpoint *endpoint);
+      int is_collocated (TAO_Endpoint const *endpoint) override;
 
-      virtual CORBA::ULong endpoint_count ();
+      CORBA::ULong endpoint_count () override;
 
-      virtual int object_key (IOP::TaggedProfile &profile,
-                              TAO::ObjectKey &key);
+      int object_key (IOP::TaggedProfile &profile,
+                              TAO::ObjectKey &key) override;
 
       /**
        * Set the host name for the given addr.
@@ -120,7 +114,7 @@ namespace TAO
       int hostname (TAO_ORB_Core *orb_core,
                     ACE_INET_Addr &addr,
                     char *&host,
-                    const char *specified_hostname = 0);
+                    char const *specified_hostname = nullptr);
 
       /**
        * Set the host name for the given address using the dotted decimal
@@ -135,12 +129,12 @@ namespace TAO
        * virtual to allow a derived class implementation to be invoked
        * instead.
        */
-      virtual int open_i (const ACE::HTBP::Addr &addr,
+      virtual int open_i (ACE::HTBP::Addr const &addr,
                           ACE_Reactor *reactor);
 
       /**
        * Probe the system for available network interfaces, and initialize
-       * the <addrs_> array with an ACE::HTBP::Addr for each network
+       * the @c addrs_ array with an ACE::HTBP::Addr for each network
        * interface.  The port for each initialized ACE::HTBP::Addr will be
        * set in the open_i() method.  This method only gets invoked when
        * no explicit hostname is provided in the specified endpoint.
@@ -154,20 +148,19 @@ namespace TAO
        * in an alternative hostname in the object reference, such as that
        * of the outside of a firewall.
        */
-      virtual int parse_options (const char *options);
+      virtual int parse_options (char const *options);
 
       /// Helper method to add a new profile to the mprofile for
       /// each endpoint.
-      int create_new_profile (const TAO::ObjectKey &object_key,
+      int create_new_profile (TAO::ObjectKey const &object_key,
                               TAO_MProfile &mprofile,
                               CORBA::Short priority);
 
       /// Helper method to create a profile that contains all of
       /// our endpoints.
-      int create_shared_profile (const TAO::ObjectKey &object_key,
+      int create_shared_profile (TAO::ObjectKey const &object_key,
                                  TAO_MProfile &mprofile,
                                  CORBA::Short priority);
-
 
     protected:
       /// Array of ACE::HTBP::Addr instances, each one corresponding to a

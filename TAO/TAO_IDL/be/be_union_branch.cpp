@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    be_union_branch.cpp
+ *  @file be_union_branch.cpp
  *
- *  Extension of class AST_UnionBranch that provides additional means for C++
+ *  @brief Extension of class AST_UnionBranch that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_union_branch.h"
 #include "be_union.h"
@@ -41,7 +38,7 @@ be_union_branch::be_union_branch (UTL_LabelList *ll,
 }
 
 int
-be_union_branch::gen_label_value (TAO_OutStream *os, unsigned long index)
+be_union_branch::gen_label_value (TAO_OutStream *os, size_t index)
 {
   AST_Expression *e = this->label (index)->label_val ();
 

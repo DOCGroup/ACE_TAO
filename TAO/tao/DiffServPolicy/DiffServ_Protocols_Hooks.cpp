@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/DiffServPolicy/DiffServ_Protocols_Hooks.h"
 #include "tao/Stub.h"
 #include "tao/Profile.h"
@@ -7,12 +6,13 @@
 #include "tao/CDR.h"
 #include "tao/SystemException.h"
 #include "tao/DiffServPolicy/Client_Network_Priority_Policy.h"
+#include <memory>
 #include "ace/OS_NS_string.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 void
-TAO_DS_Network_Priority_Protocols_Hooks::init_hooks (TAO_ORB_Core *orb_core)
+TAO_DS_Network_Priority_Protocols_Hooks::init_hooks (TAO_ORB_Core * orb_core)
 {
   this->orb_core_ = orb_core;
 }
@@ -21,17 +21,17 @@ CORBA::Long
 TAO_DS_Network_Priority_Protocols_Hooks::get_dscp_codepoint (
   TAO_Service_Context &sc)
 {
-  CORBA::Long dscp_codepoint = 0;
-  const IOP::ServiceContext *context = 0;
+  CORBA::Long dscp_codepoint {};
+  IOP::ServiceContext const *context {};
 
-  if (sc.get_context (IOP::REP_NWPRIORITY, &context) == 1)
+  if (sc.get_context (IOP::REP_NWPRIORITY, std::addressof (context)) == 1)
     {
       TAO_InputCDR cdr (reinterpret_cast
-                        <const char*>
+                        <char const *>
                         (context->context_data.get_buffer ()),
                         context->context_data.length ());
 
-      CORBA::Boolean byte_order;
+      CORBA::Boolean byte_order {};
       if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
         {
           throw CORBA::MARSHAL ();
@@ -48,27 +48,26 @@ TAO_DS_Network_Priority_Protocols_Hooks::get_dscp_codepoint (
 }
 
 CORBA::Long
-TAO_DS_Network_Priority_Protocols_Hooks::get_dscp_codepoint (
-  TAO_Stub *stub, CORBA::Object *object)
+TAO_DS_Network_Priority_Protocols_Hooks::get_dscp_codepoint (TAO_Stub *stub, CORBA::Object *object)
 {
-  CORBA::Long dscp = 0;
+  CORBA::Long dscp {};
   TAO::DiffservCodepoint diffserv_codepoint;
   CORBA::Policy_var server_nw_priority_policy;
 
-  CORBA::Policy_var client_nw_priority_policy =
+  CORBA::Policy_var const client_nw_priority_policy =
     stub->get_cached_policy (
         TAO_CACHED_POLICY_CLIENT_NETWORK_PRIORITY);
 
   if (CORBA::is_nil (client_nw_priority_policy.in ()))
     {
-      TAO_Stub *server_stub = object->_stubobj ();
+      TAO_Stub * const server_stub = object->_stubobj ();
       TAO_MProfile server_profiles = server_stub->base_profiles ();
       CORBA::PolicyList_var policy_list =
         server_profiles.policy_list ();
 
-      CORBA::ULong length = policy_list->length ();
+      CORBA::ULong const length = policy_list->length ();
 
-      for (CORBA::ULong i = 0; i < length; ++i)
+      for (CORBA::ULong i {}; i < length; ++i)
         {
           if (policy_list[i]->policy_type () == TAO::NETWORK_PRIORITY_TYPE)
             {
@@ -105,7 +104,7 @@ TAO_DS_Network_Priority_Protocols_Hooks::get_dscp_codepoint (
     }
   else
     {
-      TAO::NetworkPriorityPolicy_var client_nw_priority =
+      TAO::NetworkPriorityPolicy_var const client_nw_priority =
         TAO::NetworkPriorityPolicy::_narrow (client_nw_priority_policy.in ());
 
       if (!CORBA::is_nil (client_nw_priority.in ()))
@@ -119,7 +118,6 @@ TAO_DS_Network_Priority_Protocols_Hooks::get_dscp_codepoint (
 
   return dscp;
 }
-
 
 ACE_STATIC_SVC_DEFINE (TAO_DS_Network_Priority_Protocols_Hooks,
                        ACE_TEXT ("DS_Network_Priority_Protocols_Hooks"),

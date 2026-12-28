@@ -1,17 +1,16 @@
-
-//=============================================================================
 /**
- *  @file    Naming_Test.cpp
+ *  @file Naming_Test.cpp
  *
- *    This is a test to illustrate the Naming Services. The test
+ *    @brief This is a test to illustrate the Naming Services. The test
  *    does binds, rebinds, finds, and unbinds on name bindings using
  *    the local naming context.
  *
  *  @author Prashant Jain <pjain@cs.wustl.edu> and Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "test_config.h"
+#include <iterator>
+#include <cstring>
 #include "randomize.h"
 #include "ace/Lib_Find.h"
 #include "ace/SString.h"
@@ -31,12 +30,14 @@ static void
 initialize_array (int * array, int size)
 {
   for (int n = 0; n < size; ++n)
-    array[n] = n;
+    {
+      array[n] = n;
+    }
 }
 
 static void
 print_time (ACE_Profile_Timer &timer,
-            const char *test)
+            char const *test)
 {
   ACE_Profile_Timer::ACE_Elapsed_Time et;
   timer.stop ();
@@ -55,20 +56,20 @@ test_bind (ACE_Naming_Context &ns_context)
 {
   int array [ACE_NS_MAX_ENTRIES];
 
-  initialize_array (array, sizeof (array) / sizeof (array[0]));
-  randomize (array, sizeof (array) / sizeof (array[0]));
+  initialize_array (array, std::size (array));
+  randomize (array, std::size (array));
 
   // do the binds
   for (size_t i = 0; i < ACE_NS_MAX_ENTRIES; i++)
     {
       ACE_OS::snprintf (name, BUFSIZ, "%s%d", "name", array[i]);
-      ACE_NS_WString w_name (name);
+      ACE_NS_WString const w_name (name);
 
       ACE_OS::snprintf (value, BUFSIZ, "%s%d", "value", array[i]);
-      ACE_NS_WString w_value (value);
+      ACE_NS_WString const w_value (value);
 
       ACE_OS::snprintf (type, BUFSIZ, "%s%d", "type", array [i]);
-      int bind_result = ns_context.bind (w_name, w_value, type);
+      int const bind_result = ns_context.bind (w_name, w_value, type);
       ACE_TEST_ASSERT (bind_result != -1);
     }
 }
@@ -77,14 +78,14 @@ static void
 test_find_failure (ACE_Naming_Context &ns_context)
 {
   ACE_OS::snprintf (name, BUFSIZ, "%s", "foo-bar");
-  ACE_NS_WString w_name (name);
+  ACE_NS_WString const w_name (name);
   ACE_NS_WString w_value;
-  char *l_type = nullptr;
+  char *l_type {};
 
   // Do the finds.
-  for (size_t i = 0; i < ACE_NS_MAX_ENTRIES; i++)
+  for (size_t i = 0; i < ACE_NS_MAX_ENTRIES; ++i)
     {
-      int resolve = ns_context.resolve (w_name, w_value, l_type);
+      int const resolve = ns_context.resolve (w_name, w_value, l_type);
       ACE_TEST_ASSERT (resolve == -1);
     }
 }
@@ -94,20 +95,20 @@ test_rebind (ACE_Naming_Context &ns_context)
 {
   int array [ACE_NS_MAX_ENTRIES];
 
-  initialize_array (array, sizeof (array) / sizeof (array[0]));
-  randomize (array, sizeof (array) / sizeof (array[0]));
+  initialize_array (array, std::size (array));
+  randomize (array, std::size (array));
 
   // do the rebinds
   for (size_t i = 0; i < ACE_NS_MAX_ENTRIES; i++)
     {
       ACE_OS::snprintf (name, BUFSIZ, "%s%d", "name", array[i]);
-      ACE_NS_WString w_name (name);
+      ACE_NS_WString const w_name (name);
 
       ACE_OS::snprintf (value, BUFSIZ, "%s%d", "value", -array[i]);
-      ACE_NS_WString w_value (value);
+      ACE_NS_WString const w_value (value);
 
       ACE_OS::snprintf (type, BUFSIZ, "%s%d", "type", -array[i]);
-      int rebind = ns_context.rebind (w_name, w_value, type);
+      int const rebind = ns_context.rebind (w_name, w_value, type);
       ACE_TEST_ASSERT (rebind != -1);
     }
 }
@@ -117,15 +118,15 @@ test_unbind (ACE_Naming_Context &ns_context)
 {
   int array [ACE_NS_MAX_ENTRIES];
 
-  initialize_array (array, sizeof (array) / sizeof (array[0]));
-  randomize (array, sizeof (array) / sizeof (array[0]));
+  initialize_array (array, std::size (array));
+  randomize (array, std::size (array));
 
   // do the unbinds
   for (size_t i = 0; i < ACE_NS_MAX_ENTRIES; i++)
     {
       ACE_OS::snprintf (name, BUFSIZ, "%s%d", "name", array[i]);
-      ACE_NS_WString w_name (name);
-      int unbind = ns_context.unbind (w_name);
+      ACE_NS_WString const w_name (name);
+      int const unbind = ns_context.unbind (w_name);
       ACE_TEST_ASSERT (unbind != -1);
     }
 }
@@ -138,8 +139,8 @@ test_find (ACE_Naming_Context &ns_context, int sign, int result)
 
   int array [ACE_NS_MAX_ENTRIES];
 
-  initialize_array (array, sizeof (array) / sizeof (array[0]));
-  randomize (array, sizeof (array) / sizeof (array[0]));
+  initialize_array (array, std::size (array));
+  randomize (array, std::size (array));
 
   // do the finds
   for (size_t i = 0; i < ACE_NS_MAX_ENTRIES; i++)
@@ -157,16 +158,18 @@ test_find (ACE_Naming_Context &ns_context, int sign, int result)
 
       ACE_OS::snprintf (name, BUFSIZ, "%s%d", "name", array[i]);
 
-      ACE_NS_WString w_name (name);
+      ACE_NS_WString const w_name (name);
       ACE_NS_WString w_value;
-      char *type_out = nullptr;
-      ACE_NS_WString val (temp_val);
+      char *type_out {};
+      ACE_NS_WString const val (temp_val);
 
       int const resolve_result = ns_context.resolve (w_name, w_value, type_out);
       if (resolve_result != result)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("Error, resolve result not equal to resutlt (%d != %d)\n"),
-                    resolve_result, result));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("Error, resolve result not equal to resutlt (%d != %d)\n"),
+                      resolve_result, result));
+        }
 
       char *l_value = w_value.char_rep ();
 
@@ -176,17 +179,21 @@ test_find (ACE_Naming_Context &ns_context, int sign, int result)
           if (ns_context.name_options ()->debug ())
             {
               if (type_out)
-                ACE_DEBUG ((LM_DEBUG,
-                            ACE_TEXT ("Name: %C\tValue: %C\tType: %C\n"),
-                            name, l_value, type_out));
+                {
+                  ACE_DEBUG ((LM_DEBUG,
+                              ACE_TEXT ("Name: %C\tValue: %C\tType: %C\n"),
+                              name, l_value, type_out));
+                }
               else
-                ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Name: %C\tValue: %C\n"),
-                            name, l_value));
+                {
+                  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Name: %C\tValue: %C\n"),
+                              name, l_value));
+                }
             }
 
           if (type_out)
             {
-              ACE_TEST_ASSERT (ACE_OS::strcmp (type_out, temp_type) == 0);
+              ACE_TEST_ASSERT (std::strcmp (type_out, temp_type) == 0);
               delete[] type_out;
             }
         }
@@ -205,7 +212,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_UNUSED_ARG (argv);
 #else
   ACE_TCHAR temp_file [BUFSIZ];
-  ACE_Naming_Context *ns_context = nullptr;
+  ACE_Naming_Context *ns_context {};
   ACE_NEW_RETURN (ns_context, ACE_Naming_Context, -1);
 
   ACE_Name_Options *name_options = ns_context->name_options ();
@@ -235,7 +242,7 @@ run_main (int argc, ACE_TCHAR *argv[])
     }
   else
     {
-      const ACE_TCHAR* pname = ACE::basename (name_options->process_name (),
+      ACE_TCHAR const * pname = ACE::basename (name_options->process_name (),
                                               ACE_DIRECTORY_SEPARATOR_CHAR);
       // Allow the user to determine where the context file will be
       // located just in case the current directory is not suitable for

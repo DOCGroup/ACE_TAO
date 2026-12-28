@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_inttypes.h
- *
- *  fixed size integer types
- *
+ *  @file os_inttypes.h
+ *  @brief fixed size integer types
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_INTTYPES_H
 #define ACE_OS_INCLUDE_OS_INTTYPES_H

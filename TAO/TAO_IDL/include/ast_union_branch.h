@@ -68,28 +68,35 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 #include "ast_field.h"
 #include "utl_scoped_name.h"
 
+#include <memory>
+
 class UTL_LabelList;
 class AST_Type;
 class AST_UnionLabel;
 class AST_Union;
 
-// Representation of union branch declaration.
-// A branch of a union is a field with a label.
-
+/// Represents a union branch as a field with a label.
 class TAO_IDL_FE_Export AST_UnionBranch : public virtual AST_Field
 {
 public:
+  AST_UnionBranch () = delete;
   AST_UnionBranch (UTL_LabelList *ll,
                    AST_Type *ft,
                    UTL_ScopedName *n);
+  AST_UnionBranch (AST_UnionBranch const &) = delete;
+  AST_UnionBranch (AST_UnionBranch &&) = delete;
+  AST_UnionBranch &operator= (AST_UnionBranch const &) = delete;
+  AST_UnionBranch &operator= (AST_UnionBranch &&) = delete;
 
-  virtual ~AST_UnionBranch ();
+  ~AST_UnionBranch () override;
 
-  UTL_LabelList *labels () const;
+  UTL_LabelList *labels ();
+  UTL_LabelList const *labels () const;
 
-  AST_UnionLabel *label (unsigned long index = 0);
+  AST_UnionLabel *label (size_t index = 0);
+  AST_UnionLabel const *label (size_t index = 0) const;
 
-  unsigned long label_list_length ();
+  size_t label_list_length () const;
 
   // Called if our labels are enum values - adds them to the
   // enclosing scope's name_referenced list.
@@ -102,22 +109,19 @@ public:
   // we call this at the end of fe_add_union_branch.
   void coerce_labels (AST_Union *u);
 
-  // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &o);
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
-  // Cleanup.
-  virtual void destroy ();
+  void destroy () override;
 
   static AST_Decl::NodeType const NT;
 
-  virtual bool auto_dump_annotations () const { return false; }
+  bool auto_dump_annotations () const override { return false; }
 
 private:
   // list of labels.
-  UTL_LabelList *pd_ll;
+  std::unique_ptr<UTL_LabelList> pd_ll;
 };
 
 #endif           // _AST_UNION_BRANCH_AST_UNION_BRAN_HH

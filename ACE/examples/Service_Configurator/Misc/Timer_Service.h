@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "ace/svc_export.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -10,23 +9,25 @@
 #include "ace/Service_Object.h"
 
 
+/// Demonstrates a timer service that can be configured statically.
 class ACE_Svc_Export Timer_Service_1 : public ACE_Service_Object
 {
-  // = TITLE
-  //   Demonstrates a simple timer service that can be configured
-  //   statically.
+  /// Demonstrates a simple timer service that can be configured statically.
 public:
   Timer_Service_1 ();
-  // Default constructor.
+  Timer_Service_1 (Timer_Service_1 const &) = delete;
+  Timer_Service_1 (Timer_Service_1 &&) = delete;
+  Timer_Service_1 &operator= (Timer_Service_1 const &) = delete;
+  Timer_Service_1 &operator= (Timer_Service_1 &&) = delete;
 
-  virtual int init (int argc, ACE_TCHAR *argv[]);
-  // Initialization hook.
+  /// Initialization hook.
+  int init (int argc, ACE_TCHAR *argv[]) override;
 
-  virtual int handle_timeout (const ACE_Time_Value &,
-                              const void *);
+  int handle_timeout (ACE_Time_Value const &,
+                      void const *) override;
   // Timeout hook.
 
-  virtual int handle_close (ACE_HANDLE, ACE_Reactor_Mask);
+  int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
   // Close hook.
 
 protected:
@@ -43,7 +44,7 @@ private:
   int max_timeouts_;
   // Maximum number of timeouts before shutting down the test.
 
-  int cur_timeouts_;
+  int cur_timeouts_ {};
   // Current number of timeouts.
 };
 
@@ -51,14 +52,20 @@ class ACE_Svc_Export Timer_Service_2 : public Timer_Service_1
 {
 public:
   Timer_Service_2 ();
-  // Default constructor.
+  Timer_Service_2 (Timer_Service_2 const &) = delete;
+  Timer_Service_2 (Timer_Service_2 &&) = delete;
+  Timer_Service_2 &operator= (Timer_Service_2 const &) = delete;
+  Timer_Service_2 &operator= (Timer_Service_2 &&) = delete;
 };
 
 class ACE_Svc_Export Timer_Service_3 : public Timer_Service_1
 {
 public:
   Timer_Service_3 ();
-  // Default constructor.
+  Timer_Service_3 (Timer_Service_3 const &) = delete;
+  Timer_Service_3 (Timer_Service_3 &&) = delete;
+  Timer_Service_3 &operator= (Timer_Service_3 const &) = delete;
+  Timer_Service_3 &operator= (Timer_Service_3 &&) = delete;
 };
 
 // Declare both static and dynamic services.

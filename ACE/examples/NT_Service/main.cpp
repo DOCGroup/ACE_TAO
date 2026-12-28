@@ -1,16 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    main.cpp
+ *  @file main.cpp
  *
- *  This is the main program - it just hands control off to the
+ *  @brief This is the main program - it just hands control off to the
  *  process instance to figure out what to do.  This program only
  *  runs on Win32.
  *
  *  @author Gonzalo Diethelm <gonzo@cs.wustl.edu> and Steve Huston <shuston@riverace.com>
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 #include "ace/Init_ACE.h"
@@ -29,6 +25,10 @@ class Process
 public:
   Process ();
   ~Process ();
+  Process (Process const &) = delete;
+  Process (Process &&) = delete;
+  Process &operator= (Process const &) = delete;
+  Process &operator= (Process &&) = delete;
 
   int run(int argc, ACE_TCHAR* argv[]);
 
@@ -50,7 +50,7 @@ private:
   int opt_startup;
 };
 
-typedef ACE_Singleton<Process, ACE_Mutex> PROCESS;
+using PROCESS = ACE_Singleton<Process, ACE_Mutex>;
 
 Process::Process ()
   : opt_install (0),
@@ -101,7 +101,9 @@ Process::parse_args (int argc, ACE_TCHAR* argv[])
       opt_install = 1;
       opt_startup = ACE_OS::atoi (get_opt.opt_arg ());
       if (opt_startup <= 0)
-         print_usage_and_die ();
+        {
+          print_usage_and_die ();
+        }
       break;
     case 'r':
       opt_remove = 1;
@@ -116,7 +118,9 @@ Process::parse_args (int argc, ACE_TCHAR* argv[])
       opt_type = 1;
       opt_startup = ACE_OS::atoi (get_opt.opt_arg ());
       if (opt_startup <= 0)
-         print_usage_and_die ();
+        {
+          print_usage_and_die ();
+        }
       break;
     case 'd':
       opt_debug = 1;
@@ -179,7 +183,9 @@ Process::run (int argc, ACE_TCHAR* argv[])
     }
 
   if (opt_start && opt_kill)
-    print_usage_and_die ();
+    {
+      print_usage_and_die ();
+    }
 
   if (opt_start)
     {
@@ -226,18 +232,22 @@ Process::run (int argc, ACE_TCHAR* argv[])
         ACE_LOG_MSG->msg_ostream(output_file, 1);
       ACE_LOG_MSG->open(argv[0],
                         ACE_Log_Msg::STDERR | ACE_Log_Msg::OSTREAM,
-                        0);
+                        nullptr);
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%T (%t): Starting service.\n")));
 
       ACE_NT_SERVICE_RUN (Beeper,
                           SERVICE::instance (),
                           ret);
       if (ret == 0)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("%p\n"),
-                    ACE_TEXT ("Couldn't start service")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("%p\n"),
+                      ACE_TEXT ("Couldn't start service")));
+        }
       else
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%T (%t): Service stopped.\n")));
+        {
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%T (%t): Service stopped.\n")));
+        }
     }
 
   return 0;

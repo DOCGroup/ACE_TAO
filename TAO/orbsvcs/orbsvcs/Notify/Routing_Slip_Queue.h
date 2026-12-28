@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 #ifndef TAO_NOTIFY_ROUTING_SLIP_QUEUE_H
 #define TAO_NOTIFY_ROUTING_SLIP_QUEUE_H
 #include /**/ "ace/pre.h"
@@ -40,9 +38,9 @@ namespace TAO_Notify
    */
   class TAO_Notify_Serv_Export Routing_Slip_Queue
   {
-    typedef ACE_Unbounded_Queue <Routing_Slip_Ptr> Queue;
+    using Queue = ACE_Unbounded_Queue <Routing_Slip_Ptr>;
 // FUZZ: disable check_for_ACE_Guard
-    typedef ACE_Guard< TAO_SYNCH_MUTEX > Guard;
+    using Guard = ACE_Guard<TAO_SYNCH_MUTEX>;
 // FUZZ: enable check_for_ACE_Guard
   public:
     /**
@@ -51,23 +49,21 @@ namespace TAO_Notify
      *  simultaneously by the persistent store.
      */
     Routing_Slip_Queue (size_t allowed = 1);
-
-    /// Destructor.
     ~Routing_Slip_Queue ();
+    Routing_Slip_Queue (Routing_Slip_Queue &&) = delete;
+    Routing_Slip_Queue &operator= (Routing_Slip_Queue &&) = delete;
 
     /**
      * \brief Add a routing slip to the tail of the queue and dispatch if necessary.
      */
-    void add (const Routing_Slip_Ptr & routing_slip);
+    void add (Routing_Slip_Ptr const & routing_slip);
     /**
      * \brief A call back to indicate that processing is complete for a previously-queued
      * Routing_Slip.
      */
     void complete ();
 
-    /**
-     * /brief Adjust the "allowed" value on-the-fly (not recommended, but it works.)
-     */
+    /// Adjust the "allowed" value on-the-fly (not recommended, but it works).
     void set_allowed (size_t allowed);
 
   private:
@@ -82,7 +78,7 @@ namespace TAO_Notify
     size_t allowed_;
     /// Protection for internal information
     TAO_SYNCH_MUTEX internals_;
-    size_t active_;
+    size_t active_ {};
     Queue queue_;
   };
 } // namespace

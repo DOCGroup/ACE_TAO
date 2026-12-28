@@ -1,26 +1,16 @@
-
-//=============================================================================
 /**
- *  @file    valuebox_ch.cpp
- *
- *  Visitor generating code for valueboxes in the client header
- *
+ *  @file valuebox_ch.cpp
+ *  @brief Visitor generating code for valueboxes in the client header
  *  @author Gary Maxey
  */
-//=============================================================================
 
 #include "valuebox.h"
+#include "valuebox_type_name.h"
 
-// ******************************************************
 // Valuebox visitor for client header
-// ******************************************************
 
 be_visitor_valuebox_ch::be_visitor_valuebox_ch (be_visitor_context *ctx)
   : be_visitor_valuebox (ctx)
-{
-}
-
-be_visitor_valuebox_ch::~be_visitor_valuebox_ch ()
 {
 }
 
@@ -33,7 +23,7 @@ be_visitor_valuebox_ch::visit_valuebox (be_valuebox *node)
       return 0;
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   this->ctx_->node (node); // save the node
 
@@ -44,16 +34,14 @@ be_visitor_valuebox_ch::visit_valuebox (be_valuebox *node)
 
   // Generate the _var and _out template class declarations.
   *os << be_nl_2
-      << "typedef" << be_idt_nl
+      << "using " << node->local_name () << "_var =" << be_idt_nl
       << "TAO_Value_Var_T<" << be_idt << be_idt_nl
       << node->local_name () << be_uidt_nl
-      << ">" << be_uidt_nl
-      << node->local_name () << "_var;" << be_uidt_nl << be_nl
-      << "typedef" << be_idt_nl
+      << ">;" << be_uidt_nl << be_nl
+      << "using " << node->local_name () << "_out =" << be_idt_nl
       << "TAO_Value_Out_T<" << be_idt << be_idt_nl
       << node->local_name () << be_uidt_nl
-      << ">" << be_uidt_nl
-      << node->local_name () << "_out;" << be_uidt;
+      << ">;" << be_uidt;
 
   *os << be_nl_2 << "class " << be_global->stub_export_macro ()
       << " " << node->local_name ();
@@ -71,16 +59,16 @@ be_visitor_valuebox_ch::visit_valuebox (be_valuebox *node)
       << "_downcast (::CORBA::ValueBase *);" << be_nl;
 
   // _copy_value method
-  *os << "::CORBA::ValueBase * _copy_value ();" << be_nl_2;
+  *os << "::CORBA::ValueBase * _copy_value () override;" << be_nl_2;
 
   // repository id methods
-  *os << "virtual const char* "
-      << "_tao_obv_repository_id () const;"
+  *os << "char const * "
+      << "_tao_obv_repository_id () const override;"
       << be_nl_2
-      << "virtual void "
-      << "_tao_obv_truncatable_repo_ids (Repository_Id_List &ids) const;"
+      << "void "
+      << "_tao_obv_truncatable_repo_ids (Repository_Id_List &ids) const override;"
       << be_nl_2
-      << "static const char* "
+      << "static char const * "
       << "_tao_obv_static_repository_id ();" << be_nl_2;
 
   // unmarshal method
@@ -91,7 +79,7 @@ be_visitor_valuebox_ch::visit_valuebox (be_valuebox *node)
 
   if (be_global->tc_support ())
     {
-      *os << "virtual ::CORBA::TypeCode_ptr _tao_type () const;"
+      *os << "::CORBA::TypeCode_ptr _tao_type () const override;"
           << be_nl_2;
     }
 
@@ -115,19 +103,19 @@ be_visitor_valuebox_ch::visit_valuebox (be_valuebox *node)
 
   *os << be_uidt_nl << be_nl << "protected:" << be_idt_nl;
 
-  *os << "virtual ~" << node->local_name () << " ();" << be_nl;
+  *os << "~" << node->local_name () << " () override;" << be_nl;
 
   // Methods for marshalling and unmarshalling the value
-  *os << "virtual ::CORBA::Boolean "
-      << "_tao_marshal_v (TAO_OutputCDR &) const;" << be_nl;
-  *os << "virtual ::CORBA::Boolean "
-      << "_tao_unmarshal_v (TAO_InputCDR &);" << be_nl;
-  *os << "virtual ::CORBA::Boolean "
-      << "_tao_match_formal_type (ptrdiff_t) const;" << be_nl;
+  *os << "::CORBA::Boolean "
+      << "_tao_marshal_v (TAO_OutputCDR &) const override;" << be_nl;
+  *os << "::CORBA::Boolean "
+      << "_tao_unmarshal_v (TAO_InputCDR &) override;" << be_nl;
+  *os << "::CORBA::Boolean "
+      << "_tao_match_formal_type (ptrdiff_t) const override;" << be_nl;
 
   // Private unimplemented default assignment operator
   *os << be_uidt_nl << "private:" << be_idt_nl;
-  *os << "void operator= (const " << node->local_name () << " & val);"
+  *os << "void operator= (" << node->local_name () << " const &val);"
       << be_nl;
 
   *os << be_uidt_nl
@@ -155,11 +143,10 @@ be_visitor_valuebox_ch::visit_valuebox (be_valuebox *node)
   return 0;
 }
 
-
 int
 be_visitor_valuebox_ch::visit_array (be_array *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -168,10 +155,7 @@ be_visitor_valuebox_ch::visit_array (be_array *node)
   // Public constructor that takes a const array argument
   this->emit_constructor_one_arg (node, "", "const ", "");
 
-  // Public copy constructor
   this->emit_copy_constructor ();
-
-  *os << be_nl << "// assignment operator" << be_nl;
 
   // Public assignment operator that takes a const array argument
   this->emit_assignment (node, "", "const ", "");
@@ -179,25 +163,25 @@ be_visitor_valuebox_ch::visit_array (be_array *node)
   // Public accessor and modifier methods
   *os << "// Accessors and modifier" << be_nl;
 
-  *os << "const " << node->full_name () << "_slice* "
+  *os << node->full_name () << "_slice const * "
       << "_value () const;" << be_nl;
 
   *os << node->full_name () << "_slice* " << "_value ();" << be_nl;
 
-  *os << "void" << " _value (const " << node->full_name () << " val);"
+  *os << "void" << " _value (" << node->full_name () << " const val);"
       << be_nl_2;
 
   // Overloaded subscript operators
-  *os << "const " << node->full_name ()
-      << "_slice & operator[] (::CORBA::ULong index) const;" << be_nl;
+  *os << node->full_name ()
+      << "_slice const &operator[] (::CORBA::ULong index) const;" << be_nl;
 
   *os << node->full_name ()
       << "_slice &  operator[] (::CORBA::ULong index);"
       << be_nl_2;
 
   // Explicit conversion functions
-  *os << "const " << node->full_name ()
-      << "_slice * _boxed_in () const;"
+  *os << node->full_name ()
+      << "_slice const *_boxed_in () const;"
       << be_nl;
 
   *os << node->full_name () << "_slice * _boxed_inout ();" << be_nl;
@@ -211,20 +195,17 @@ be_visitor_valuebox_ch::visit_array (be_array *node)
   return 0;
 }
 
-
 int
 be_visitor_valuebox_ch::visit_enum (be_enum *node)
 {
   return this->emit_for_predef_enum (node, "", false);
 }
 
-
 int
 be_visitor_valuebox_ch::visit_interface (be_interface *node)
 {
   return this->emit_for_predef_enum (node, "_ptr", false);
 }
-
 
 int
 be_visitor_valuebox_ch::visit_predefined_type (be_predefined_type *node)
@@ -235,14 +216,13 @@ be_visitor_valuebox_ch::visit_predefined_type (be_predefined_type *node)
     node->pt () == AST_PredefinedType::PT_any);
 }
 
-
 int
 be_visitor_valuebox_ch::visit_sequence (be_sequence *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   // Retrieve the node being visited by this be_visitor_valuebox_ch.
-  be_decl * vb_node = this->ctx_->node ();
+  be_decl * const vb_node = this->ctx_->node ();
 
   if (node->anonymous ())
     { // Our sequence is anonymous so we must generate a declaration
@@ -318,10 +298,7 @@ be_visitor_valuebox_ch::visit_sequence (be_sequence *node)
   // Public constructor with single argument of type const T&
   this->emit_constructor_one_arg (node, "", "const ", "&");
 
-  // Public copy constructor
   this->emit_copy_constructor ();
-
-  *os << be_nl << "// assignment operator" << be_nl;
 
   // Public assignment operator with one argument of type const T&
   this->emit_assignment (node, "", "const ", "&");
@@ -346,8 +323,6 @@ be_visitor_valuebox_ch::visit_sequence (be_sequence *node)
   *os << "& operator[] (::CORBA::ULong index);" << be_nl;
 
   // Generate base type for sequence then remainder of operator []
-  *os << "const ";
-
   if (bt->accept (&bt_visitor) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -357,7 +332,7 @@ be_visitor_valuebox_ch::visit_sequence (be_sequence *node)
                         -1);
     }
 
-  *os << "& operator[] (::CORBA::ULong index) const;" << be_nl_2
+  *os << " const &operator[] (::CORBA::ULong index) const;" << be_nl_2
       << "::CORBA::ULong maximum () const;" << be_nl
       << "::CORBA::ULong length () const;" << be_nl
       << "void length (::CORBA::ULong len);" << be_nl_2;
@@ -368,14 +343,13 @@ be_visitor_valuebox_ch::visit_sequence (be_sequence *node)
   return 0;
 }
 
-
 int
 be_visitor_valuebox_ch::visit_string (be_string *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
-  const char *string_type;
-  const char *char_type;
+  char const *string_type {};
+  char const *char_type {};
 
   if (node->node_type () == AST_Decl::NT_string)
     {
@@ -396,7 +370,7 @@ be_visitor_valuebox_ch::visit_string (be_string *node)
     }
 
   // Retrieve the node being visited by this be_visitor_valuebox_ch.
-  be_decl * vb_node = this->ctx_->node ();
+  be_decl * const vb_node = this->ctx_->node ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -407,29 +381,22 @@ be_visitor_valuebox_ch::visit_string (be_string *node)
   this->emit_constructor_one_arg (node, "", "const ", "");
 
   // Public constructor with one argument of type const CORBA::String_var&
-  *os << vb_node->local_name () << " (const ::CORBA::" << string_type
-      << "_var& var);" << be_nl;
+  *os << vb_node->local_name () << " (::CORBA::" << string_type
+      << "_var const &var);" << be_nl;
 
-  // Public copy constructor
   this->emit_copy_constructor ();
 
-  *os << "// assignment operators" << be_nl;
-
-  // Public assignment operator with one argument of type char *
   this->emit_assignment (node, "", "", "");
 
-  // Public assignment operator with one argument of type const char *
   this->emit_assignment (node, "", "const ", "");
 
-  // Public assignment operator with one argument of type
-  // const CORBA::String_var&
-  *os << vb_node->local_name () << "& operator= (const ::CORBA::"
-      << string_type << "_var& var);" << be_nl_2;
+  *os << vb_node->local_name () << "& operator= (::CORBA::"
+      << string_type << "_var const &var);" << be_nl_2;
 
   *os << "// Accessor" << be_nl;
 
   // Accessor function takes no arguments and returns a const char *
-  *os << "const " << node->full_name ()
+  *os << valuebox_type_name ("const ", node->full_name ())
       << " _value () const;" << be_nl_2;
 
   *os << "// Modifiers" << be_nl;
@@ -438,11 +405,13 @@ be_visitor_valuebox_ch::visit_string (be_string *node)
   *os << "void _value (" << node->full_name () << " val);" << be_nl;
 
   // Modifier function with one argument of type const char *
-  *os << "void _value (const " << node->full_name () << " val);"
+  *os << "void _value ("
+      << valuebox_type_name ("const ", node->full_name ())
+      << " val);"
       << be_nl;
 
   // Modifier function with one argument of type const CORBA::String_var&
-  *os << "void _value (const ::CORBA::" << string_type << "_var& var);"
+  *os << "void _value (::CORBA::" << string_type << "_var const &var);"
       << be_nl_2;
 
   // Access to the boxed value for method signatures
@@ -463,11 +432,10 @@ be_visitor_valuebox_ch::visit_string (be_string *node)
   return 0;
 }
 
-
 int
 be_visitor_valuebox_ch::visit_structure (be_structure *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -476,10 +444,7 @@ be_visitor_valuebox_ch::visit_structure (be_structure *node)
   // Public constructor with one argument of const T&
   this->emit_constructor_one_arg (node, "", "const ", "&");
 
-  // Public copy constructor
   this->emit_copy_constructor ();
-
-  *os << be_nl << "// Assignment operator" << be_nl;
 
   // Public assignment operator with one argument of type const T&
   this->emit_assignment (node, "", "const ", "&");
@@ -501,18 +466,16 @@ be_visitor_valuebox_ch::visit_structure (be_structure *node)
   // member.  These functions have the same signatures as
   // acessor and modifier functions for union members.
 
-  AST_Decl *d = nullptr;
-  AST_Field *field = nullptr;
-  be_type *bt = nullptr;
   be_visitor_context ctx (*this->ctx_);
 
   for (UTL_ScopeActiveIterator si (node, UTL_Scope::IK_decls);
        !si.is_done ();
         si.next ())
     {
-      d = si.item ();
+      AST_Decl * const d = si.item ();
+      AST_Field * const field = dynamic_cast<AST_Field*> (d);
 
-      if (d == nullptr || (field = dynamic_cast<AST_Field*> (d)) == nullptr)
+      if (d == nullptr || field == nullptr)
         {
           ACE_ERROR ((LM_ERROR,
                       "(%N:%l) be_visitor_valuebox_ch::visit_structure -"
@@ -520,7 +483,7 @@ be_visitor_valuebox_ch::visit_structure (be_structure *node)
           break;
         }
 
-      bt = dynamic_cast<be_type*> (field->field_type ());
+      be_type * const bt = dynamic_cast<be_type*> (field->field_type ());
 
       // Set the node to be visited
       ctx.node (dynamic_cast<be_decl*> (d));
@@ -544,7 +507,6 @@ be_visitor_valuebox_ch::visit_structure (be_structure *node)
   return 0;
 }
 
-
 int
 be_visitor_valuebox_ch::visit_typedef (be_typedef *node)
 {
@@ -563,11 +525,10 @@ be_visitor_valuebox_ch::visit_typedef (be_typedef *node)
   return 0;
 }
 
-
 int
 be_visitor_valuebox_ch::visit_union (be_union *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -576,10 +537,7 @@ be_visitor_valuebox_ch::visit_union (be_union *node)
   // Public constructor with single argument of type const T&
   this->emit_constructor_one_arg (node, "", "const ", "&");
 
-  // Public copy constructor
   this->emit_copy_constructor ();
-
-  *os << be_nl << "// Assignment operator" << be_nl;
 
   // Public assignment operator with one argument of type const T&
   this->emit_assignment (node, "", "const ", "&");
@@ -600,18 +558,16 @@ be_visitor_valuebox_ch::visit_union (be_union *node)
   // Now generate the accessor and modifier functions for each union
   // member.
 
-  AST_Decl *d = nullptr;
-  AST_Field *field = nullptr;
-  be_type *bt = nullptr;
   be_visitor_context ctx (*this->ctx_);
 
   for (UTL_ScopeActiveIterator si (node, UTL_Scope::IK_decls);
        !si.is_done ();
         si.next ())
     {
-      d = si.item ();
+      AST_Decl * const d = si.item ();
+      AST_Field * const field = dynamic_cast<AST_Field*> (d);
 
-      if (d == nullptr || (field = dynamic_cast<AST_Field*> (d)) == nullptr)
+      if (d == nullptr || field == nullptr)
         {
           ACE_ERROR ((LM_ERROR,
                       "(%N:%l) be_visitor_valuebox_ch::visit_union -"
@@ -619,7 +575,7 @@ be_visitor_valuebox_ch::visit_union (be_union *node)
           break;
         }
 
-      bt = dynamic_cast<be_type*> (field->field_type ());
+      be_type * const bt = dynamic_cast<be_type*> (field->field_type ());
 
       // Set the node to be visited
       ctx.node (dynamic_cast<be_decl*> (d));
@@ -636,7 +592,7 @@ be_visitor_valuebox_ch::visit_union (be_union *node)
     }
 
   // Retrieve the disriminant type.
-  bt = dynamic_cast<be_type*> (node->disc_type ());
+  be_type * const bt = dynamic_cast<be_type*> (node->disc_type ());
 
   if (!bt)
     {
@@ -668,13 +624,12 @@ be_visitor_valuebox_ch::visit_union (be_union *node)
   return 0;
 }
 
-
 int
 be_visitor_valuebox_ch::emit_for_predef_enum (be_type *node,
-                                              const char * type_suffix,
+                                              std::string const& type_suffix,
                                               bool is_any)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -689,10 +644,7 @@ be_visitor_valuebox_ch::emit_for_predef_enum (be_type *node,
       this->emit_constructor_one_arg (node, type_suffix, "", "");
     }
 
-  // Public copy constructor
   this->emit_copy_constructor ();
-
-  *os << be_nl << "// Assignment operator" << be_nl;
 
   if (is_any)
     { // Public assignment operator with one argument of type const T&
@@ -730,78 +682,76 @@ be_visitor_valuebox_ch::emit_for_predef_enum (be_type *node,
 }
 
 void
-be_visitor_valuebox_ch::emit_default_constructor ()
+be_visitor_valuebox_ch::emit_default_constructor () const
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   // Retrieve the node being visited by this be_visitor_valuebox_ch.
-  be_decl * vb_node = this->ctx_->node ();
+  be_decl * const vb_node = this->ctx_->node ();
 
-  *os << be_nl_2 << "// Constructors" << be_nl;
-
-  // Public default constructor
-  *os << vb_node->local_name () << " ();" << be_nl;
+  *os << be_nl_2 << vb_node->local_name () << " ();" << be_nl;
 }
 
 void
 be_visitor_valuebox_ch::emit_constructor_one_arg (be_decl *node,
-                                                  const char * type_suffix,
-                                                  const char * const_prefix,
-                                                  const char * ref_modifier)
+                                                  std::string const& type_suffix,
+                                                  std::string const& const_prefix,
+                                                  std::string const& ref_modifier)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   // Retrieve the node being visited by this be_visitor_valuebox_ch.
-  be_decl * vb_node = this->ctx_->node ();
+  be_decl * const vb_node = this->ctx_->node ();
 
   // Public constructor with one argument of underlying type
-  *os << vb_node->local_name () << " (" << const_prefix << node->full_name ()
-      << type_suffix << ref_modifier << " val);" << be_nl;
+  *os << vb_node->local_name () << " ("
+      << valuebox_type_name (const_prefix, node->full_name (), type_suffix)
+      << ref_modifier << " val);" << be_nl;
 }
 
 void
-be_visitor_valuebox_ch::emit_copy_constructor ()
+be_visitor_valuebox_ch::emit_copy_constructor () const
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   // Retrieve the node being visited by this be_visitor_valuebox_ch.
-  be_decl * vb_node = this->ctx_->node ();
+  be_decl * const vb_node = this->ctx_->node ();
 
-  // Public Copy constructor
   *os << vb_node->local_name ()
-      << " (const " << vb_node->local_name () << "& val);" << be_nl;
+      << " (" << vb_node->local_name () << " const &val);" << be_nl;
 }
 
 void
 be_visitor_valuebox_ch::emit_assignment (be_decl *node,
-                                         const char * type_suffix,
-                                         const char * const_prefix,
-                                         const char * ref_modifier)
+                                         std::string const& type_suffix,
+                                         std::string const& const_prefix,
+                                         std::string const& ref_modifier)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   // Retrieve the node being visited by this be_visitor_valuebox_ch.
-  be_decl * vb_node = this->ctx_->node ();
+  be_decl * const vb_node = this->ctx_->node ();
 
-  *os << vb_node->local_name () << "& operator= (" << const_prefix
-      << node->full_name () << type_suffix << ref_modifier << " val);"
+  *os << vb_node->local_name () << "& operator= ("
+      << valuebox_type_name (const_prefix, node->full_name (), type_suffix)
+      << ref_modifier << " val);"
       << be_nl_2;
 }
 
 void
 be_visitor_valuebox_ch::emit_boxed_access (be_decl *node,
-                                           const char * type_suffix,
-                                           const char *const_prefix,
-                                           const char *in_ref_modifier,
-                                           const char *out_ref_modifier)
+                                           std::string const& type_suffix,
+                                           std::string const& const_prefix,
+                                           std::string const& in_ref_modifier,
+                                           std::string const& out_ref_modifier)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   *os << "// Access to the boxed value for method signatures" << be_nl;
 
   // Access to the boxed value for method signatures
-  *os << const_prefix << node->full_name () << type_suffix << in_ref_modifier
-      << " _boxed_in () const;" << be_nl
+  *os << valuebox_type_name (const_prefix, node->full_name (), type_suffix)
+      << in_ref_modifier << " _boxed_in () const;" << be_nl
       << node->full_name () << type_suffix << "&"
       << " _boxed_inout ();" << be_nl
       << node->full_name () << type_suffix << out_ref_modifier << "&"
@@ -809,30 +759,29 @@ be_visitor_valuebox_ch::emit_boxed_access (be_decl *node,
 }
 
 void
-be_visitor_valuebox_ch::emit_accessor_modifier (be_decl *node)
+be_visitor_valuebox_ch::emit_accessor_modifier (be_decl *node) const
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   *os << "// Accessors and modifier" << be_nl;
 
   // Public accessor method (const)
-  *os << "const " << node->full_name () << "& _value () const;"
+  *os << node->full_name () << " const &_value () const;"
       << be_nl;
 
   // Public accessor method
   *os << node->full_name () << "& _value ();" << be_nl;
 
   // Public modifier method
-  *os << "void" << " _value (const " << node->full_name () << "& val);"
+  *os << "void" << " _value (" << node->full_name () << " const &val);"
       << be_nl_2;
 }
 
-
 void
 be_visitor_valuebox_ch::emit_boxed_member_var (be_decl *node,
-                                               const char * type_suffix)
+                                               std::string const& type_suffix)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   // Member variable of underlying type;
   *os << be_uidt_nl << "private:" << be_idt_nl

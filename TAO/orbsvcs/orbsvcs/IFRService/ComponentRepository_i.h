@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    ComponentRepository_i.h
- *
- *  ComponentRepository servant class.
- *
+ *  @file ComponentRepository_i.h
+ *  @brief ComponentRepository servant class.
  *  @author Jeff Parsons <j.parsons@vanderbiltl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_COMPONENTREPOSITORY_I_H
 #define TAO_COMPONENTREPOSITORY_I_H
@@ -23,7 +15,6 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "orbsvcs/IFRService/ComponentContainer_i.h"
-
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -54,25 +45,23 @@ class TAO_IFRService_Export TAO_ComponentRepository_i
     public virtual TAO_ComponentContainer_i
 {
 public:
-  /// Constructor.
   TAO_ComponentRepository_i (CORBA::ORB_ptr orb,
                              PortableServer::POA_ptr poa,
                              ACE_Configuration *config);
 
-  /// Destructor.
-  virtual ~TAO_ComponentRepository_i ();
+  ~TAO_ComponentRepository_i () override;
 
   /// We create a default servant servant for each IR Object
   /// type and its corresponding POA.
-  virtual int create_servants_and_poas ();
+  int create_servants_and_poas () override;
 
   /// Return one of our servants for internal use.
-  virtual TAO_IDLType_i *select_idltype (CORBA::DefinitionKind def_kind) const;
-  virtual TAO_Container_i *select_container (CORBA::DefinitionKind def_kind) const;
-  virtual TAO_Contained_i *select_contained (CORBA::DefinitionKind def_kind) const;
+  TAO_IDLType_i *select_idltype (CORBA::DefinitionKind def_kind) const override;
+  TAO_Container_i *select_container (CORBA::DefinitionKind def_kind) const override;
+  TAO_Contained_i *select_contained (CORBA::DefinitionKind def_kind) const override;
 
   /// Select the right POA for object creation.
-  virtual PortableServer::POA_ptr select_poa (CORBA::DefinitionKind def_kind) const;
+  PortableServer::POA_ptr select_poa (CORBA::DefinitionKind def_kind) const override;
 
 protected:
 #ifdef CONCRETE_IR_OBJECT_TYPES

@@ -8,8 +8,8 @@ const ACE_TCHAR *ior = ACE_TEXT ("file://ec.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -32,17 +32,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Supplier supplier;
 
   return supplier.run (argc, argv);
-}
-
-// ****************************************************************
-
-Supplier::Supplier ()
-{
 }
 
 int
@@ -51,18 +45,17 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
   try
     {
       // ORB initialization boiler plate...
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var poa =
-        PortableServer::POA::_narrow (object.in ());
-      PortableServer::POAManager_var poa_manager =
-        poa->the_POAManager ();
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
 
       // Obtain the event channel, we could use a naming service, a
@@ -71,28 +64,25 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       object =
         orb->string_to_object (ior);
 
-      CosEventChannelAdmin::EventChannel_var event_channel =
+      CosEventChannelAdmin::EventChannel_var const event_channel =
         CosEventChannelAdmin::EventChannel::_narrow (object.in ());
 
       // The canonical protocol to connect to the EC
-      CosEventChannelAdmin::SupplierAdmin_var supplier_admin =
-        event_channel->for_suppliers ();
+      CosEventChannelAdmin::SupplierAdmin_var const supplier_admin = event_channel->for_suppliers ();
 
-      CosEventChannelAdmin::ProxyPushConsumer_var consumer =
-        supplier_admin->obtain_push_consumer ();
+      CosEventChannelAdmin::ProxyPushConsumer_var const consumer = supplier_admin->obtain_push_consumer ();
 
-      CosEventComm::PushSupplier_var supplier =
-        this->_this ();
+      CosEventComm::PushSupplier_var const supplier = this->_this ();
 
       consumer->connect_push_supplier (supplier.in ());
 
       // Push the events...
       ACE_Time_Value sleep_time (0, 10000); // 10 milliseconds
 
-      CORBA::Any event;
+      CORBA::Any event {};
       event <<= CORBA::ULong (10);
 
-      for (int i = 0; i != 2000; ++i)
+      for (int i {}; i != 2000; ++i)
         {
           consumer->push (event);
           ACE_OS::sleep (sleep_time);
@@ -105,14 +95,13 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       event_channel->destroy ();
 
       // Deactivate this object...
-      PortableServer::ObjectId_var id =
-        poa->servant_to_id (this);
+      PortableServer::ObjectId_var const id = poa->servant_to_id (this);
       poa->deactivate_object (id.in ());
 
       // Destroy the POA
-      poa->destroy (1, 0);
+      poa->destroy (true, false);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Supplier::run");
       return 1;

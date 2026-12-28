@@ -1,7 +1,7 @@
 /**
  * @file Bug_3709_Regression_Test.cpp
  *
- * Reproduces the problems reported in bug 3709
+ * @brief Reproduces the problems reported in bug 3709
  *   https://github.com/DOCGroup/bugzilla/issues/3709
  */
 
@@ -12,8 +12,8 @@
 
 using namespace std;
 
-template<template<typename U, typename = std::allocator<U> > class container, typename DT>
-container<DT> initializer(const DT &d)
+template<template<typename U, typename = std::allocator<U>> class container, typename DT>
+container<DT> initializer(DT const &d)
 {
   container<DT> t ;
   t.insert(t.end(), d);

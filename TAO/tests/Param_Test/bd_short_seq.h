@@ -1,28 +1,19 @@
-
-//=============================================================================
 /**
- *  @file    bd_short_seq.h
- *
- *   Tests bounded short sequence
- *
+ *  @file bd_short_seq.h
+ *   @brief Tests bounded short sequence
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_BOUNDED_SHORT_SEQUENCE_H
 #define PARAM_TEST_BOUNDED_SHORT_SEQUENCE_H
 
 #include "param_testC.h"
 
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
-//           test bounded sequences of shorts
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+/// test bounded sequences of shorts
 
 class Test_Bounded_Short_Sequence
 {
 public:
-  /// ctor
   Test_Bounded_Short_Sequence ();
 
   /// dtor
@@ -32,7 +23,7 @@ public:
   int run_sii_test (Param_Test_ptr objref);
 
   /// return operation name
-  const char *opname () const;
+  char const *opname () const;
 
   /// set values for parameters
   int init_parameters (Param_Test_ptr objref);

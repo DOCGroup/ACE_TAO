@@ -26,12 +26,14 @@ class RTSCHEDTESTLIB_Export Thread_Task : public ACE_Task <ACE_SYNCH>
 
   time_t start_time ();
 
-  /// = Job get/set
+  /// @name Job accessors
+  /// @{
   /// Returns the name of the Job exec'ed by this Task.
-  const char* job ();
+  char const *job ();
 
   /// Sets the Job to exec.
   void job (Job_ptr job);
+  /// @}
 
   int dist ();
 
@@ -39,7 +41,7 @@ class RTSCHEDTESTLIB_Export Thread_Task : public ACE_Task <ACE_SYNCH>
 
  protected:
   /// task svc
-  virtual int svc ();
+  int svc () override;
   RTScheduling::Current_var current_;
   CORBA::Policy_var sched_param_;
   time_t start_time_;

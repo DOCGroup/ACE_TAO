@@ -6,7 +6,6 @@
 
 // This is the interface program that accesses the remote object
 
-// Constructor.
 UDP_PerformanceClient::UDP_PerformanceClient (CORBA::ORB_ptr orb,
                                               UDP_ptr udp,
                                               UDP_i *udpHandler,
@@ -19,7 +18,6 @@ UDP_PerformanceClient::UDP_PerformanceClient (CORBA::ORB_ptr orb,
 {
 }
 
-//Destructor.
 UDP_PerformanceClient::~UDP_PerformanceClient ()
 {
   //no-op
@@ -37,7 +35,7 @@ UDP_PerformanceClient::svc ()
   client_name += "_";
   client_name += pid;
 
-  ACE_UINT32 micro_seconds = 0;
+  ACE_UINT32 micro_seconds {};
   ACE_UINT32 delta_micro_seconds = 1;
 
   try
@@ -50,7 +48,7 @@ UDP_PerformanceClient::svc ()
       udp_->setResponseHandler (udpHandler_var.in ());
 
       ACE_High_Res_Timer timer;
-      while (1)
+      while (true)
         {
           //FUZZ: disable check_for_lack_ACE_OS
           ACE_DEBUG ((LM_DEBUG,
@@ -59,11 +57,11 @@ UDP_PerformanceClient::svc ()
                       delta_micro_seconds));
           //FUZZ: enable check_for_lack_ACE_OS
 
-          ACE_Time_Value tv (0, micro_seconds);
+          ACE_Time_Value const tv (0, micro_seconds);
           timer.start ();
           for (ACE_UINT32 j = 1;
                j <= burst_messages_;
-               j++)
+               ++j)
             {
               udp_->invoke (corba_client_name.in (),
                             j);
@@ -75,14 +73,12 @@ UDP_PerformanceClient::svc ()
             }
           timer.stop ();
 
-          ACE_Time_Value tv1 (1, 0); // 1 s
+          ACE_Time_Value const tv1 (1, 0); // 1 s
           ACE_OS::sleep (tv1);
 
-          ACE_UINT32 current_wrong_messages =
-            udpHandler_->getWrongMessagesCount ();
+          ACE_UINT32 const current_wrong_messages = udpHandler_->getWrongMessagesCount ();
 
-          ACE_UINT32 current_message_count =
-            udpHandler_->getMessagesCount ();
+          ACE_UINT32 const current_message_count = udpHandler_->getMessagesCount ();
 
           // Reset expected request ID
           udp_->reset (corba_client_name.in ());
@@ -98,18 +94,24 @@ UDP_PerformanceClient::svc ()
                 }
 
               if (micro_seconds >= delta_micro_seconds)
+              {
                 micro_seconds -= delta_micro_seconds;
+              }
             }
           else  // current_wrong_messages != 0
             {
               if (last_wrong_messages_ != 0)
                 {
                   if (delta_micro_seconds < ACE_INT32_MAX)
+                  {
                     delta_micro_seconds *= 2;
+                  }
                 }
 
               if (micro_seconds < (ACE_UINT32_MAX - delta_micro_seconds))
+              {
                 micro_seconds += delta_micro_seconds;
+              }
             }
           last_wrong_messages_ = current_wrong_messages;
 
@@ -123,11 +125,11 @@ UDP_PerformanceClient::svc ()
             ACE_Time_Value tv;
             timer.elapsed_time (tv);
 
-            time_t elapsed_sec = tv.sec ();
-            suseconds_t elapsed_usec = tv.usec ();
-            unsigned long elapsed_msec = tv.msec ();
+            time_t const elapsed_sec = tv.sec ();
+            suseconds_t const elapsed_usec = tv.usec ();
+            unsigned long const elapsed_msec = tv.msec ();
 
-            ACE_UINT32 calls_per_second = (1000L * burst_messages_) / tv.msec ();
+            ACE_UINT32 const calls_per_second = (1000L * burst_messages_) / tv.msec ();
 
             ACE_DEBUG ((LM_DEBUG,
                         "\n  Time needed %: s %d us  (%u ms) for %d messages"
@@ -140,7 +142,9 @@ UDP_PerformanceClient::svc ()
           }
 
           if (current_wrong_messages == 0)
+          {
             break;
+          }
         }
 
       // shut down remote ORB
@@ -154,7 +158,7 @@ UDP_PerformanceClient::svc ()
       // in the main thread.
       orb_->shutdown (false);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("\tException");
       return -1;

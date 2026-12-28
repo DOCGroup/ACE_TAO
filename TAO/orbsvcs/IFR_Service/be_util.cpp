@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    be_util.cpp
- *
- *  Static helper methods used by multiple visitors.
- *
+ *  @file be_util.cpp
+ *  @brief Static helper methods used by multiple visitors.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
 #include "be_util.h"
@@ -17,9 +12,12 @@
 
 #include "orbsvcs/Log_Macros.h"
 
+#include <memory>
+#include <new>
+
 // Prepare an argument for a BE.
 void
-be_util::prep_be_arg (char *)
+be_util::prep_be_arg (std::string const&)
 {
 }
 
@@ -43,13 +41,9 @@ be_util::usage ()
     ));
 }
 
-AST_Generator *
+std::unique_ptr<AST_Generator>
 be_util::generator_init ()
 {
-  AST_Generator *gen = 0;
-  ACE_NEW_RETURN (gen,
-                  AST_Generator,
-                  0);
-  return gen;
+  return std::unique_ptr<AST_Generator> (new (std::nothrow) AST_Generator);
 }
 

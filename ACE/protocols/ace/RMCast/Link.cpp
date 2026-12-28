@@ -6,6 +6,7 @@
 #include "ace/OS_NS_sys_socket.h"
 
 #include "Link.h"
+#include <memory>
 
 namespace ACE_RMCast
 {
@@ -28,7 +29,7 @@ namespace ACE_RMCast
         stop_ (false)
 
   {
-    ACE_OS::srand ((unsigned int) ACE_OS::time (0));
+    ACE_OS::srand (static_cast<unsigned int> (ACE_OS::time (0)));
 
 
     rsock_.set_option (IP_MULTICAST_LOOP, 0);
@@ -41,15 +42,15 @@ namespace ACE_RMCast
       int s (sizeof (r));
 
       static_cast<ACE_SOCK&> (rsock_).set_option (
-        SOL_SOCKET, SO_RCVBUF, &r, s);
+        SOL_SOCKET, SO_RCVBUF, std::addressof (r), s);
 
       static_cast<ACE_SOCK&> (ssock_).set_option (
-        SOL_SOCKET, SO_RCVBUF, &r, s);
+        SOL_SOCKET, SO_RCVBUF, std::addressof (r), s);
 
-      rsock_.get_option (SOL_SOCKET, SO_RCVBUF, &r, &s);
+      rsock_.get_option (SOL_SOCKET, SO_RCVBUF, std::addressof (r), std::addressof (s));
       //cerr << 5 << "recv buffer size: " << r << endl;
 
-      ssock_.get_option (SOL_SOCKET, SO_RCVBUF, &r, &s);
+      ssock_.get_option (SOL_SOCKET, SO_RCVBUF, std::addressof (r), std::addressof (s));
       //cerr << 5 << "send buffer size: " << r << endl;
     }
 
@@ -62,7 +63,6 @@ namespace ACE_RMCast
       ACE_OS::perror ("connect: ");
       ACE_OS::abort ();
     }
-
 
     ssock_.get_local_addr (self_);
 
@@ -115,7 +115,7 @@ namespace ACE_RMCast
         {
           send_ (m);
           send_ (hold_);
-          hold_ = Message_ptr (0);
+          hold_ = Message_ptr (nullptr);
         }
         else
         {
@@ -136,7 +136,9 @@ namespace ACE_RMCast
       }
     }
     else
+    {
       send_ (m);
+    }
 
     // Reliable loop.
     //
@@ -202,21 +204,24 @@ namespace ACE_RMCast
       for (;;)
       {
         ACE_Time_Value t (params_.tick ());
-        ssize_t r = rsock_.recv (data, 4, addr, MSG_PEEK, &t);
-
+        ssize_t r = rsock_.recv (data, 4, addr, MSG_PEEK, std::addressof (t));
 
         // Check for cancellation request.
         //
         {
           Lock l (mutex_);
           if (stop_)
+          {
             return;
+          }
         }
 
         if (r == -1)
         {
           if (errno != ETIME)
+          {
             ACE_OS::abort ();
+          }
         }
         else
         {
@@ -224,7 +229,6 @@ namespace ACE_RMCast
           break;
         }
       }
-
 
       if (size != 4 || addr == self_)
       {
@@ -276,7 +280,7 @@ namespace ACE_RMCast
         if (!((is >> id) && (is >> size))) break;
 
         //cerr << 6 << "reading profile with id " << id << " "
-        //     << size << " bytes long" << endl;
+        //     << profile_size << " bytes long" << endl;
 
         Profile::Header hdr (id, size);
 
@@ -319,7 +323,7 @@ namespace ACE_RMCast
   recv_thunk (void* obj)
   {
     reinterpret_cast<Link*> (obj)->recv ();
-    return 0;
+    return ACE_THR_FUNC_RETURN_NULL;
   }
 
   void Link::recv (Message_ptr)

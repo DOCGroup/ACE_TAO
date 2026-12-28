@@ -5,13 +5,13 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
-const ACE_TCHAR *control_ior = 0;
-const ACE_TCHAR *proxy_ior = 0;
+ACE_TCHAR const *control_ior {};
+ACE_TCHAR const *proxy_ior {};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR * argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("c:p:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("c:p:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -24,12 +24,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
         proxy_ior = get_opts.opt_arg ();
         break;
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
 int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 {
   try
     {
@@ -39,29 +38,33 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       manager.init (argc, argv);
 
       if (parse_args (argc, argv) == -1)
+      {
         return -1;
+      }
 
       manager.activate_servant ();
 
-      CORBA::ORB_var orb = manager.orb ();
-      CORBA::Object_var server_ref = manager.server ();
+      CORBA::ORB_var const orb = manager.orb ();
+      CORBA::Object_var const server_ref = manager.server ();
 
       CORBA::String_var ior =
         orb->object_to_string (server_ref.in ());
 
-      FILE *output_file = 0;
+      FILE *output_file = nullptr;
 
-      if (proxy_ior != 0)
+      if (proxy_ior != nullptr)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Writing the servant locator object ref out to file %s\n",
                       proxy_ior));
           output_file = ACE_OS::fopen (proxy_ior, "w");
-          if (output_file == 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               proxy_ior),
-                               1);
+          if (output_file == nullptr)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Cannot open output file for writing IOR: %s",
+                                 proxy_ior),
+                                1);
+            }
           ACE_OS::fprintf (output_file, "%s", ior.in ());
           ACE_OS::fclose (output_file);
         }
@@ -69,7 +72,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // this is only to shutdown the manager afterwards
       Simple_Server_i server_impl (orb.in ());
 
-      Simple_Server_var server = server_impl._this ();
+      Simple_Server_var const server = server_impl._this ();
 
       ior =
         orb->object_to_string (server.in ());
@@ -77,24 +80,26 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 
       // If the proxy_ior exists, output the ior to it
-      if (control_ior != 0)
+      if (control_ior != nullptr)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Writing the root poa servant server IOR out to file %s\n",
                       control_ior));
           output_file = ACE_OS::fopen (control_ior, "w");
-          if (output_file == 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               control_ior),
-                               1);
+          if (output_file == nullptr)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Cannot open output file for writing IOR: %s",
+                                 control_ior),
+                                1);
+            }
           ACE_OS::fprintf (output_file, "%s", ior.in ());
           ACE_OS::fclose (output_file);
         }
 
       manager.run ();
     }
-  catch (const CORBA::Exception & ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in manager:");
       return -1;
@@ -104,8 +109,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 }
 
 Manager::Manager ()
-  : orb_ (0),
-    new_poa_var_ (0)
+  : orb_ (nullptr),
+    new_poa_var_ (nullptr)
 {
   //no-op
 }
@@ -128,21 +133,18 @@ Manager::server ()
 }
 
 int
-Manager::init (int argc, ACE_TCHAR *argv[])
+Manager::init (int argc, ACE_TCHAR * argv[])
 {
   this->orb_ = CORBA::ORB_init (argc, argv);
 
   // Obtain the RootPOA.
-  CORBA::Object_var obj_var =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const obj_var = this->orb_->resolve_initial_references ("RootPOA");
 
   // Get the POA_var object from Object_var.
-  PortableServer::POA_var root_poa_var =
-    PortableServer::POA::_narrow (obj_var.in ());
+  PortableServer::POA_var const root_poa_var = PortableServer::POA::_narrow (obj_var.in ());
 
   // Get the POAManager of the RootPOA.
-  PortableServer::POAManager_var poa_manager_var =
-    root_poa_var->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager_var = root_poa_var->the_POAManager ();
 
   poa_manager_var->activate ();
 
@@ -189,7 +191,7 @@ Manager::init (int argc, ACE_TCHAR *argv[])
 int
 Manager::activate_servant ()
 {
-  Servant_Locator *tmp = 0;
+  Servant_Locator *tmp {};
 
   ACE_NEW_THROW_EX (tmp,
                     Servant_Locator,
@@ -203,8 +205,7 @@ Manager::activate_servant ()
 
   // Try to create a reference with user created ID in new_poa
   // which uses ServantLocator.
-  PortableServer::ObjectId_var oid_var =
-    PortableServer::string_to_ObjectId ("Simple_Server");
+  PortableServer::ObjectId_var const oid_var = PortableServer::string_to_ObjectId ("Simple_Server");
 
   this->server_ =
     new_poa_var_->create_reference_with_id (oid_var.in (),

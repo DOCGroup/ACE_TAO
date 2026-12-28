@@ -1,7 +1,5 @@
-/* -*- C++ -*- */
 /**
  * @file Condition_Attributes.cpp
- *
  * @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

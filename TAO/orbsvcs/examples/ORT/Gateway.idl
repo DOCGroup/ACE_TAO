@@ -8,7 +8,6 @@ module Gateway
     Object create_object (in string interface_repository_id,
                           in Object gatewayed_object);
   };
-
 };
 
 #endif  /* GATEWAY_IDL */

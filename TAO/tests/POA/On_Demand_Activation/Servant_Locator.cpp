@@ -1,17 +1,14 @@
-
-//=============================================================================
 /**
- *  @file     Servant_Locator.cpp
+ *  @file Servant_Locator.cpp
  *
- *   Implementation of ServantLocator class , used with a POA
+ *   @brief Implementation of ServantLocator class , used with a POA
  *   having a NON_RETAIN policy.
  *
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "Servant_Locator.h"
+#include <cstring>
 #include "test_i.h"
 #include "ace/OS_NS_string.h"
 
@@ -20,11 +17,10 @@ ServantLocator::ServantLocator (CORBA::ORB_ptr orb)
 {
 }
 
-
 PortableServer::Servant
-ServantLocator::preinvoke (const PortableServer::ObjectId &oid,
+ServantLocator::preinvoke (PortableServer::ObjectId const &oid,
                            PortableServer::POA_ptr poa,
-                           const char * /* operation */,
+                           char const * /* operation */,
                            PortableServer::ServantLocator::Cookie &cookie)
 {
   // Convert ObjectID to String.
@@ -33,12 +29,12 @@ ServantLocator::preinvoke (const PortableServer::ObjectId &oid,
   // If ObjectID string has a test substring, create and return a
   // test_i.
 
-  if (ACE_OS::strstr (s.in (), "test") != 0)
+  if (std::strstr (s.in (), "test") != nullptr)
     {
       PortableServer::Servant servant =
         new test_i (this->orb_.in (), poa);
 
-      // Return the servant as the cookie , used as a check when
+      // Return the servant as the cookie, used as a check when
       // postinvoke is called on this ServantLocator.
 
       cookie = servant;
@@ -51,15 +47,15 @@ ServantLocator::preinvoke (const PortableServer::ObjectId &oid,
 }
 
 void
-ServantLocator::postinvoke (const PortableServer::ObjectId & /* oid */,
+ServantLocator::postinvoke (PortableServer::ObjectId const & /* oid */,
                             PortableServer::POA_ptr /* poa */,
-                            const char * /* operation */,
+                            char const * /* operation */,
                             PortableServer::ServantLocator::Cookie cookie,
                             PortableServer::Servant servant)
 {
   // Check the passed servant with the cookie.
 
-  PortableServer::Servant my_servant = (PortableServer::Servant) cookie;
+  PortableServer::Servant const my_servant = static_cast<PortableServer::Servant> (cookie);
   ACE_ASSERT (servant == my_servant);
   delete servant;
 

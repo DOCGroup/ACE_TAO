@@ -5,7 +5,7 @@
 class ExitHandler : public ACE_At_Thread_Exit
 {
 public:
-  virtual void apply ()
+  void apply () override
   {
     ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%t) is exiting\n")));
 
@@ -19,8 +19,12 @@ class HA_CommandHandler : public ACE_Task_Base
 public:
   HA_CommandHandler(ExitHandler& eh) : eh_(eh)
   { }
+  HA_CommandHandler (HA_CommandHandler const &) = delete;
+  HA_CommandHandler (HA_CommandHandler &&) = delete;
+  HA_CommandHandler &operator= (HA_CommandHandler const &) = delete;
+  HA_CommandHandler &operator= (HA_CommandHandler &&) = delete;
 
-  virtual int svc ()
+  int svc () override
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) starting up\n")));
 
@@ -36,7 +40,7 @@ public:
   }
 
 private:
-  ExitHandler& eh_;
+  ExitHandler &eh_;
 };
 // Listing 2
 // Listing 3 code/ch13

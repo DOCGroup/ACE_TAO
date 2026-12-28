@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 #ifndef TAO_CLIENT_ORB_INITIALIZER_H
 #define TAO_CLIENT_ORB_INITIALIZER_H
 #include /**/ "ace/pre.h"
@@ -25,17 +23,20 @@ class Client_ORBInitializer :
   public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor
   Client_ORBInitializer (Client_ORBInitializer *second);
+  Client_ORBInitializer (Client_ORBInitializer const &) = delete;
+  Client_ORBInitializer (Client_ORBInitializer &&) = delete;
+  Client_ORBInitializer &operator= (Client_ORBInitializer const &) = delete;
+  Client_ORBInitializer &operator= (Client_ORBInitializer &&) = delete;
 
-  virtual void pre_init (PortableInterceptor::ORBInitInfo_ptr info);
+  void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
+  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
-  virtual void post_init (PortableInterceptor::ORBInitInfo_ptr info);
+  int pre_init_called {};
+  int post_init_called {};
 
-  int pre_init_called;
-  int post_init_called;
 private:
-  Client_ORBInitializer *second_;
+  Client_ORBInitializer *second_ {};
 };
 
 #if defined(_MSC_VER)

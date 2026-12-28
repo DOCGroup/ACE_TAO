@@ -11,6 +11,7 @@
 #include "tao/Basic_Types.h"
 
 #include <algorithm>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -22,10 +23,11 @@ template<typename obj_ref_traits>
 class valuetype_sequence_element
 {
 public:
-  typedef typename obj_ref_traits::object_type valuetype_type;
-  typedef valuetype_type * value_type;
-  typedef valuetype_type const * const_value_type;
-  typedef typename obj_ref_traits::object_type_var valuetype_var;
+  valuetype_sequence_element () = delete;
+  using valuetype_type = typename obj_ref_traits::object_type;
+  using value_type = valuetype_type *;
+  using const_value_type = valuetype_type const *;
+  using valuetype_var = typename obj_ref_traits::object_type_var;
 
 private:
   inline valuetype_sequence_element<obj_ref_traits> & pseudo_copy_swap(
@@ -42,7 +44,7 @@ private:
 public:
   valuetype_sequence_element(
       value_type & e, CORBA::Boolean release)
-    : element_(&e)
+    : element_ (std::addressof (e))
     , release_(release)
   {
   }
@@ -53,7 +55,6 @@ public:
     , release_(rhs.release_)
   {
   }
-
   ~valuetype_sequence_element() = default;
 
   valuetype_sequence_element & operator=(
@@ -106,10 +107,6 @@ public:
   {
     return release_;
   }
-
-private:
-  // This function is not implemented
-  valuetype_sequence_element();
 
 private:
   value_type * element_;

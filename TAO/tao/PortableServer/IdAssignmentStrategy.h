@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file IdAssignmentStrategy.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
 #ifndef TAO_ID_ASSIGNMENT_STRATEGY_H
 #define TAO_ID_ASSIGNMENT_STRATEGY_H
 #include /**/ "ace/pre.h"
@@ -40,7 +34,7 @@ namespace TAO
        */
       char key_type_length () const;
 
-      void create_key (CORBA::Octet *buffer, CORBA::ULong& starting_at);
+      void create_key (CORBA::Octet *buffer, CORBA::ULong &starting_at);
 
       virtual bool has_system_id () const = 0;
     };

@@ -1,10 +1,7 @@
-//=============================================================================
 /**
-*  @file    Reconnect_Worker_T.cpp
-*
+*  @file Reconnect_Worker_T.cpp
 *  @author Jonathan Pollack <pollack_j@ociweb.com>
 */
-//=============================================================================
 
 #ifndef RECONNECT_WORKER_CPP
 #define RECONNECT_WORKER_CPP
@@ -28,7 +25,7 @@ namespace TAO_Notify
   void
   Reconnect_Worker<TOPOOBJ>::work (TOPOOBJ* o)
   {
-    ACE_ASSERT(o != 0);
+  ACE_ASSERT(o != nullptr);
     o->reconnect ();
   }
 } // namespace TAO_Notify

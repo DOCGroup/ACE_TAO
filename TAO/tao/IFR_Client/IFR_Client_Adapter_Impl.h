@@ -1,14 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    IFR_Client_Adapter_Impl.h
- *
+ *  @file IFR_Client_Adapter_Impl.h
  *  @author  Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
-
 #ifndef TAO_IFR_CLIENT_ADAPTER_IMPL_H
 #define TAO_IFR_CLIENT_ADAPTER_IMPL_H
 
@@ -39,40 +32,44 @@ class TAO_IFR_CLIENT_Export TAO_IFR_Client_Adapter_Impl
   : public TAO_IFR_Client_Adapter
 {
 public:
-  virtual ~TAO_IFR_Client_Adapter_Impl ();
+  TAO_IFR_Client_Adapter_Impl (TAO_IFR_Client_Adapter_Impl const &) = delete;
+  TAO_IFR_Client_Adapter_Impl &operator= (TAO_IFR_Client_Adapter_Impl const &) = delete;
+  TAO_IFR_Client_Adapter_Impl (TAO_IFR_Client_Adapter_Impl &&) = delete;
+  TAO_IFR_Client_Adapter_Impl &operator= (TAO_IFR_Client_Adapter_Impl &&) = delete;
+  TAO_IFR_Client_Adapter_Impl () = default;
+  ~TAO_IFR_Client_Adapter_Impl () override;
 
-  virtual CORBA::Boolean interfacedef_cdr_insert (
+  CORBA::Boolean interfacedef_cdr_insert (
       TAO_OutputCDR &cdr,
-      CORBA::InterfaceDef_ptr object_type);
+      CORBA::InterfaceDef_ptr object_type) override;
 
-  virtual void interfacedef_any_insert (
+  void interfacedef_any_insert (
       CORBA::Any *any,
-      CORBA::InterfaceDef_ptr object_type);
+      CORBA::InterfaceDef_ptr object_type) override;
 
-  virtual void dispose (CORBA::InterfaceDef_ptr orphan);
+  void dispose (CORBA::InterfaceDef_ptr orphan) override;
 
-  virtual CORBA::InterfaceDef_ptr get_interface (
+  CORBA::InterfaceDef_ptr get_interface (
       CORBA::ORB_ptr orb,
-      const char *repo_id);
+      char const *repo_id) override;
 
-  virtual CORBA::InterfaceDef_ptr get_interface_remote (
-      CORBA::Object_ptr target);
+  CORBA::InterfaceDef_ptr get_interface_remote (
+      CORBA::Object_ptr target) override;
 
 #if (TAO_HAS_MINIMUM_CORBA == 0) && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
-  virtual void create_operation_list (
+  void create_operation_list (
       CORBA::ORB_ptr orb,
       CORBA::OperationDef_ptr,
-      CORBA::NVList_ptr&);
+      CORBA::NVList_ptr&) override;
 #endif /*TAO_HAS_MINIMUM_CORBA*/
 
-  // Used to force the initialization of the ORB code.
+  /// Used to force the initialization of the ORB code.
   static int Initializer ();
 };
 
 static int
 TAO_Requires_IFR_Client_Initializer =
   TAO_IFR_Client_Adapter_Impl::Initializer ();
-
 
 ACE_STATIC_SVC_DECLARE (TAO_IFR_Client_Adapter_Impl)
 ACE_FACTORY_DECLARE (TAO_IFR_CLIENT, TAO_IFR_Client_Adapter_Impl)

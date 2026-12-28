@@ -1,16 +1,9 @@
-// -*- C++ -*-
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
-CORBA::NamedValue::NamedValue ()
-  : refcount_ (1),
-    flags_ (0),
-    name_ (0)
-{
-}
-
-ACE_INLINE
-const char *
+char const *
 CORBA::NamedValue::name () const
 {
   return this->name_;
@@ -20,7 +13,7 @@ ACE_INLINE
 CORBA::Any_ptr
 CORBA::NamedValue::value () const
 {
-  return const_cast<CORBA::Any_ptr> (&this->any_);
+  return const_cast<CORBA::Any_ptr> (std::addressof (this->any_));
 }
 
 ACE_INLINE
@@ -47,17 +40,6 @@ CORBA::NamedValue*
 CORBA::NamedValue::_nil ()
 {
   return nullptr;
-}
-
-// *************************************************************
-
-ACE_INLINE
-CORBA::NVList::NVList ()
-  : max_ (0),
-    refcount_ (1),
-    incoming_ (0),
-    incoming_flag_ (0)
-{
 }
 
 ACE_INLINE

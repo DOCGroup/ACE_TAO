@@ -69,86 +69,79 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 
 #include "ast_concrete_type.h"
 
+#include <cstddef>
+#include <memory>
+#include <vector>
+
 class UTL_ExprList;
 class AST_Expression;
 class AST_Type;
 class ast_visitor;
 
-// Representation of array declaration:
-// An array is a combination of a list of dimensions and a base type.
+/// An array declaration combines dimensions and a base type.
 class TAO_IDL_FE_Export AST_Array : public virtual AST_ConcreteType
 {
 public:
+  AST_Array () = delete;
   AST_Array (UTL_ScopedName *n,
-             ACE_CDR::ULong ndims,
+             size_t ndims,
              UTL_ExprList *dims,
              bool local,
              bool abstract);
-
-  virtual ~AST_Array ();
+  ~AST_Array () override;
+  AST_Array (AST_Array const &) = delete;
+  AST_Array (AST_Array &&) = delete;
+  AST_Array &operator= (AST_Array const &) = delete;
+  AST_Array &operator= (AST_Array &&) = delete;
 
   // Data Accessors.
 
-  ACE_CDR::ULong n_dims ();
+  size_t n_dims () const;
 
-  AST_Expression **dims ();
-  void set_dims (AST_Expression **,
-                 ACE_CDR::ULong);
+  std::vector<std::unique_ptr<AST_Expression>> const &dims () const;
 
   AST_Type *base_type () const;
   void set_base_type (AST_Type *nbt);
 
-  // Recursively called on valuetype to check for legal use as
-  // a primary key. Overridden for valuetype, struct, sequence,
-  // union, array, typedef, and interface.
-  virtual bool legal_for_primary_key () const;
+  /// Recursively checks whether the type is legal as a primary key.
+  /// Overridden for valuetypes, structs, sequences, unions, arrays,
+  /// typedefs and interfaces.
+  bool legal_for_primary_key () const override;
 
-  // Cleanup.
-  virtual void destroy ();
+  void destroy () override;
 
-  // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &o);
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
   static AST_Decl::NodeType const NT;
 
-  /**
-   * Get and Set Annotations on the base type
-   */
-  ///{
+  /// @name Base type annotations
+  /// @{
   AST_Annotation_Appls &base_type_annotations ();
-  void base_type_annotations (const AST_Annotation_Appls &annotations);
-  ///}
+  void base_type_annotations (AST_Annotation_Appls const &annotations);
+  /// @}
 
 protected:
-  virtual int compute_size_type ();
-  // Compute the size type if it is unknown.
+  /// Compute the size type if it is unknown.
+  int compute_size_type () override;
 
 private:
   // Data.
 
-  ACE_CDR::ULong pd_n_dims;
-  // How many dimensions?
+  std::vector<std::unique_ptr<AST_Expression>> pd_dims;
 
-  AST_Expression **pd_dims;
-  // Their expressions.
-
+  /// Base type of the array.
   AST_Type *pd_base_type;
-  // Base type of array.
 
-  bool owns_base_type_;
-  // If our base type is anonymous array or sequence, we're
-  // responsible for destroying it.
+  std::unique_ptr<AST_Type> owned_base_type_;
 
-  // Compute how many dimensions.
-  AST_Expression **compute_dims (UTL_ExprList *dims,
-                                 ACE_CDR::ULong ndims);
+  /// Compute the dimensions.
+  std::vector<std::unique_ptr<AST_Expression>> compute_dims (
+    UTL_ExprList *dims,
+    size_t ndims);
 
-  /**
-   * Annotations on the base type
-   */
+  /// Annotations on the base type.
   AST_Annotation_Appls base_type_annotations_;
 };
 

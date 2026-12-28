@@ -25,7 +25,6 @@ TAO_Time_Policy_Manager::~TAO_Time_Policy_Manager ()
   TAO::ORB_Time_Policy::reset_time_policy ();
 }
 
-// = Service Configurator hooks.
 /// Dynamic linking hook
 int
 TAO_Time_Policy_Manager::init (int argc, ACE_TCHAR* argv[])
@@ -46,17 +45,21 @@ TAO_Time_Policy_Manager::parse_args (int argc, ACE_TCHAR* argv[])
       if (ACE_OS::strcasecmp (argv[curarg],
                                    ACE_TEXT("-ORBTimePolicyStrategy")) == 0)
         {
-          curarg++;
+          ++curarg;
           if (curarg < argc)
             {
               ACE_TCHAR* name = argv[curarg];
 
               if (ACE_OS::strcasecmp (name,
                                       ACE_TEXT("OS")) == 0)
-                this->time_policy_setting_ = TAO_OS_TIME_POLICY;
+                {
+                  this->time_policy_setting_ = TAO_OS_TIME_POLICY;
+                }
               else if (ACE_OS::strcasecmp (name,
                                            ACE_TEXT("HR")) == 0)
-                this->time_policy_setting_ = TAO_HR_TIME_POLICY;
+                {
+                  this->time_policy_setting_ = TAO_HR_TIME_POLICY;
+                }
               else
                 {
                   this->time_policy_setting_ = TAO_DYN_TIME_POLICY;
@@ -136,7 +139,6 @@ TAO_Time_Policy_Manager::destroy_timer_queue (ACE_Timer_Queue *tmq)
 
   this->time_policy_strategy_->destroy_timer_queue (tmq);
 }
-
 
 ACE_STATIC_SVC_DEFINE (TAO_Time_Policy_Manager,
                        ACE_TEXT ("Time_Policy_Manager"),

@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Set_Update_Interceptor.h
- *
+ *  @file Set_Update_Interceptor.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_SET_UPDATE_INTERCEPTOR_H
 #define TAO_SET_UPDATE_INTERCEPTOR_H
@@ -38,29 +33,30 @@ class TAO_Set_Update_Interceptor
   public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_Set_Update_Interceptor (TAO_Set_Update_Interceptor const &) = delete;
+  TAO_Set_Update_Interceptor &operator= (TAO_Set_Update_Interceptor const &) = delete;
+  TAO_Set_Update_Interceptor (TAO_Set_Update_Interceptor &&) = delete;
+  TAO_Set_Update_Interceptor &operator= (TAO_Set_Update_Interceptor &&) = delete;
   TAO_Set_Update_Interceptor ();
-  // ctor.
+  ~TAO_Set_Update_Interceptor () override = default;
 
-  virtual ~TAO_Set_Update_Interceptor ();
-  // dtor.
+  /// Canonical name of the interceptor.
+  char * name () override;
 
-  virtual char * name ();
-  // Canonical name of the interceptor.
+  void destroy () override;
 
-  virtual void destroy ();
+  void send_poll (PortableInterceptor::ClientRequestInfo_ptr) override;
 
-  virtual void send_poll (PortableInterceptor::ClientRequestInfo_ptr);
+  void send_request (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void send_request (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_other (PortableInterceptor::ClientRequestInfo_ptr) override;
 
-  virtual void receive_other (PortableInterceptor::ClientRequestInfo_ptr);
-
-  virtual void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
 private:
-  const char *myname_;
+  char const *myname_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

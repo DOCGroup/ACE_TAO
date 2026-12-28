@@ -1,16 +1,10 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    SStringfwd.h
- *
- *  Forward declarations and typedefs of ACE string types.
- *
+ *  @file SStringfwd.h
+ *  @brief Forward declarations and typedefs of ACE string types.
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef ACE_SSTRINGFWD_H
 #define ACE_SSTRINGFWD_H
@@ -35,7 +29,7 @@ using ACE_WString = ACE_String_Base<ACE_WSTRING_TYPE>;
 // This allows one to use W or C String based on the Unicode
 // setting
 #if defined (ACE_USES_WCHAR)
-typedef ACE_WString ACE_TString;
+using ACE_TString = ACE_WString;
 #else /* ACE_USES_WCHAR */
 using ACE_TString = ACE_CString;
 #endif /* ACE_USES_WCHAR */

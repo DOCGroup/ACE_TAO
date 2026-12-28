@@ -1,17 +1,10 @@
-// ============================================================================
-//
-// = LIBRARY
-//    tests
-//
-// = DESCRIPTION
-//    Test ACE_OS::strptime
-//
-// = AUTHOR
-//    Johnny Willemsen
-//
-// ============================================================================
+/// @file Bug_3432_Regression_Test.cpp
+/// @brief Test ACE_OS::strptime
+///
+/// @author Johnny Willemsen
 
 #include "test_config.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_stdlib.h"
@@ -28,12 +21,12 @@ strptime_test ()
   tm lTime;
   ACE_OS::strptime(original_time, "%Y-%m-%d %H:%M", &lTime);
   lTime.tm_isdst = 0; // do not change due to daylight saving time
-  time_t lNewTime = ACE_OS::mktime(&lTime);
-  ACE_Time_Value lValue(lNewTime - ACE_OS::timezone(), 0); // do  not change because of timezone
+  time_t const lNewTime = ACE_OS::mktime(&lTime);
+  ACE_Time_Value const lValue(lNewTime - ACE_OS::timezone(), 0); // do  not change because of timezone
 
   // convert UTC ACE_Time_Value to UTC time string
   char lBuffer[128];
-  time_t time = lValue.sec();
+  time_t const time = lValue.sec();
   struct tm tm_time;
   if (ACE_OS::gmtime_r (&time, &tm_time) == nullptr && errno == ENOTSUP)
     {
@@ -43,7 +36,7 @@ strptime_test ()
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("strftime is not supported on this platform\n")));
     }
-  else if (ACE_OS::strcmp (lBuffer, original_time) != 0)
+  else if (std::strcmp (lBuffer, original_time) != 0)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("%C != %C\n"), lBuffer, original_time));
       ++error_count;
@@ -65,7 +58,9 @@ run_main (int, ACE_TCHAR *[])
   int result = 0;
 
   if ((result = strptime_test ()) != 0)
-      status = result;
+  {
+    status = result;
+  }
 
   ACE_END_TEST;
   return status;

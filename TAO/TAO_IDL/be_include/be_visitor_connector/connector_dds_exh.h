@@ -1,47 +1,41 @@
-/* -*- c++ -*- */
-//=============================================================================
 /**
- *  @file    connector_dds_exh.h
+ *  @file connector_dds_exh.h
  *
- *  Concrete visitor for the DDS Connector node.
+ *  @brief Concrete visitor for the DDS Connector node.
  *  This provides for code generation in the exec impl header
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
-
 
 #ifndef _BE_CONNECTOR_CONNECTOR_DDS_EXH_H_
 #define _BE_CONNECTOR_CONNECTOR_DDS_EXH_H_
 
+#include <vector>
+
 class be_visitor_context;
 
+/// Generates DDS connector executor implementation headers.
 class be_visitor_connector_dds_exh
   : public be_visitor_connector_dds_ex_base
 {
-  //
-  // = TITLE
-  //   be_visitor_connector_dds_exh
-  //
-  // = DESCRIPTION
-  //   This is a concrete visitor to generate
-  //   the executor implementation header for DDS connectors.
-  //
-  //
 public:
-  be_visitor_connector_dds_exh (be_visitor_context *ctx);
+  explicit be_visitor_connector_dds_exh (be_visitor_context *ctx);
 
-  ~be_visitor_connector_dds_exh ();
+  ~be_visitor_connector_dds_exh () override;
+  be_visitor_connector_dds_exh (be_visitor_connector_dds_exh const &) = delete;
+  be_visitor_connector_dds_exh (be_visitor_connector_dds_exh &&) = delete;
+  be_visitor_connector_dds_exh &operator= (be_visitor_connector_dds_exh const &) = delete;
+  be_visitor_connector_dds_exh &operator= (be_visitor_connector_dds_exh &&) = delete;
 
-  virtual int visit_connector (be_connector *node);
+  int visit_connector (be_connector *node) override;
 
   /// Override which also calls the base class version.
-  virtual int visit_mirror_port (be_mirror_port *node);
+  int visit_mirror_port (be_mirror_port *node) override;
 
   /// Used to generate the traits structures.
-  virtual int visit_provides (be_provides *node);
-  virtual int visit_uses (be_uses *node);
-  virtual int visit_attribute (be_attribute *node);
+  int visit_provides (be_provides *node) override;
+  int visit_uses (be_uses *node) override;
+  int visit_attribute (be_attribute *node) override;
 
 private:
   /// Generate application-specific instantiations of
@@ -56,7 +50,7 @@ private:
 
   /// Have to keep a list of port interfaces so their
   /// dds
-  ACE_Unbounded_Queue<be_interface *> port_ifaces_;
+  std::vector<be_interface *> port_ifaces_;
 };
 
 #endif /* _BE_CONNECTOR_CONNECTOR_DDS_EXH_H_ */

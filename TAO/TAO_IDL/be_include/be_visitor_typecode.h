@@ -1,15 +1,8 @@
-/* -*- c++ -*- */
-
-//=============================================================================
 /**
- *  @file    be_visitor_typecode.h
- *
- *  Concrete visitor to generate code for TypeCodes
- *
+ *  @file be_visitor_typecode.h
+ *  @brief Concrete visitor to generate code for TypeCodes
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef TAO_BE_VISITOR_TYPECODE_H
 #define TAO_BE_VISITOR_TYPECODE_H
@@ -26,6 +19,5 @@
 #include "be_visitor_typecode/struct_typecode.h"
 #include "be_visitor_typecode/union_typecode.h"
 #include "be_visitor_typecode/value_typecode.h"
-
 
 #endif /* TAO_BE_VISITOR_TYPECODE_H */

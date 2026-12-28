@@ -5,17 +5,16 @@
 #include "ace/Task.h"
 #include "ClientContext.h"
 
-
 void*
-ClientContext::get_attribute (const char *name)
+ClientContext::get_attribute (char const *name)
 {
-  void * value = 0;
+  void *value {};
   attributeMap_.find (name, value);
   return value;
 }
 
 void
-ClientContext::set_attribute (const char *name, void *value)
+ClientContext::set_attribute (char const *name, void *value)
 {
   attributeMap_.bind (name, value);
 }
@@ -24,7 +23,7 @@ ClientContext::set_attribute (const char *name, void *value)
 class HA_CommandHandler : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  virtual int svc ()
+  int svc () override
   {
     ACE_thread_t tid = this->thr_mgr ()->thr_self ();
     // Set our identifier in TSS.
@@ -39,7 +38,7 @@ public:
   int handle_requests ()
   {
     ACE_thread_t *tid =
-      (ACE_thread_t*)this->tss_ctx_->get_attribute ("thread_id");
+      static_cast<ACE_thread_t *> (this->tss_ctx_->get_attribute ("thread_id"));
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) TSS TID: %d\n"),
                 *tid));
 

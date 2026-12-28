@@ -1,7 +1,7 @@
 /**
  * @file
  *
- * This program checks if the compiler / platform supports alternative
+ * @brief This program checks if the compiler / platform supports alternative
  * sorting functions in the std::set container.  The motivation for
  * this test was a discussion on the development mailing list, and the
  * documentation was captured
@@ -86,5 +86,4 @@ run_main (int, ACE_TCHAR *[])
   ACE_END_TEST;
   return status;
 }
-
 

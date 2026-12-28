@@ -1,23 +1,62 @@
-
-//=============================================================================
 /**
- *  @file    valuetype.cpp
- *
- *  Visitor generating code for Valuetypes. This is a generic visitor.
- *
+ *  @file valuetype.cpp
+ *  @brief Visitor generating code for Valuetypes. This is a generic visitor.
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de> based on interface.cpp from Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "valuetype.h"
+
+#include <string>
 
 be_visitor_valuetype::be_visitor_valuetype (be_visitor_context *ctx)
   : be_visitor_scope (ctx)
 {
 }
 
-be_visitor_valuetype::~be_visitor_valuetype ()
+be_visitor_valuetype::~be_visitor_valuetype () = default;
+
+void
+be_visitor_valuetype::gen_valuetype_field_copy_expression (
+  be_field *field,
+  char const *accessor_prefix,
+  char const *null_pointer,
+  bool multiline)
 {
+  be_type *field_type = dynamic_cast<be_type *> (field->field_type ());
+  be_typedef *field_typedef = dynamic_cast<be_typedef *> (field_type);
+  if (field_typedef != nullptr)
+    {
+      field_type = field_typedef->primitive_base_type ();
+    }
+
+  if (dynamic_cast<be_valuetype_fwd *> (field_type) == nullptr
+      && dynamic_cast<be_valuetype *> (field_type) == nullptr
+      && dynamic_cast<be_valuebox *> (field_type) == nullptr)
+    {
+      TAO_OutStream *os = this->ctx_->stream ();
+      *os << accessor_prefix << field->local_name () << " ()";
+      return;
+    }
+
+  TAO_OutStream *os = this->ctx_->stream ();
+  if (multiline)
+    {
+      *os << "(" << accessor_prefix << field->local_name () << " () ?"
+          << be_idt_nl
+          << field_type->full_name ()
+          << "::_downcast (::CORBA::ValueBase_var ("
+          << accessor_prefix << field->local_name ()
+          << " ()->_copy_value ()).in ())" << be_nl
+          << ": " << null_pointer << ")" << be_uidt;
+    }
+  else
+    {
+      *os << accessor_prefix << field->local_name () << " () ? "
+          << field_type->full_name ()
+          << "::_downcast (::CORBA::ValueBase_var ("
+          << accessor_prefix << field->local_name ()
+          << " ()->_copy_value ()).in ()) : " << null_pointer;
+    }
 }
 
 int
@@ -46,7 +85,7 @@ be_visitor_valuetype::visit_valuetype_scope (be_valuetype *node)
 
       this->ctx_->scope (node);
       this->ctx_->node (bd);
-      this->elem_number_++;
+      ++this->elem_number_;
 
       AST_Field *field = dynamic_cast<AST_Field*> (d);
 
@@ -98,7 +137,7 @@ be_visitor_valuetype::visit_attribute (be_attribute *node)
                        false,
                        false);
 
-  get_op.set_name ((UTL_IdList *) node->name ()->copy ());
+  get_op.set_name (static_cast<UTL_IdList *> (node->name ()->copy ()));
 
   if (this->visit_operation (&get_op) == -1)
     {
@@ -131,7 +170,7 @@ be_visitor_valuetype::visit_attribute (be_attribute *node)
                                          node->field_type (),
                                          node->name ());
 
-  arg->set_name ((UTL_IdList *) node->name ()->copy ());
+  arg->set_name (static_cast<UTL_IdList *> (node->name ()->copy ()));
 
   // Create the operation.
   be_operation set_op (&rt,
@@ -140,7 +179,7 @@ be_visitor_valuetype::visit_attribute (be_attribute *node)
                        false,
                        false);
 
-  set_op.set_name ((UTL_IdList *) node->name ()->copy ());
+  set_op.set_name (static_cast<UTL_IdList *> (node->name ()->copy ()));
   set_op.be_add_argument (arg);
 
  if (this->visit_operation (&set_op) == -1)
@@ -158,13 +197,12 @@ be_visitor_valuetype::visit_attribute (be_attribute *node)
   return 0;
 }
 
-
 int
 be_visitor_valuetype::visit_constant (be_constant *node)
 {
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {
@@ -220,7 +258,7 @@ be_visitor_valuetype::visit_enum (be_enum *node)
 {
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {
@@ -294,7 +332,7 @@ be_visitor_valuetype::visit_exception (be_exception *node)
 {
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {
@@ -361,7 +399,7 @@ be_visitor_valuetype::visit_structure (be_structure *node)
 {
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {
@@ -430,7 +468,7 @@ be_visitor_valuetype::visit_structure_fwd (be_structure_fwd *node)
   // will be modified based on what type of node we are visiting.
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {
@@ -461,7 +499,7 @@ be_visitor_valuetype::visit_union (be_union *node)
 {
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {
@@ -544,7 +582,7 @@ be_visitor_valuetype::visit_union_fwd (be_union_fwd *node)
   // will be modified based on what type of node we are visiting.
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {
@@ -575,7 +613,7 @@ be_visitor_valuetype::visit_typedef (be_typedef *node)
 {
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {
@@ -658,12 +696,10 @@ be_visitor_valuetype::visit_field (be_field *)
   return 0;
 }
 
-
 // Private data fields for scope.
 int
 be_visitor_valuetype::gen_pd (be_valuetype *node)
 {
-  int n_processed = 0;
   this->elem_number_ = 0;
 
   for (UTL_ScopeActiveIterator si (node, UTL_Scope::IK_decls);
@@ -688,8 +724,6 @@ be_visitor_valuetype::gen_pd (be_valuetype *node)
           continue;
         }
 
-      ++n_processed;
-
       // Set the scope node as "node" in which the code is being
       // generated so that elements in the node's scope can use it
       // for code generation.
@@ -697,7 +731,7 @@ be_visitor_valuetype::gen_pd (be_valuetype *node)
 
       // Set the node to be visited.
       this->ctx_->node (field);
-      this->elem_number_++;
+      ++this->elem_number_;
 
       if (this->gen_field_pd (field) == -1)
         {
@@ -790,12 +824,12 @@ be_visitor_valuetype::gen_obv_init_constructor_args (be_valuetype *node,
 
       *os << (index++ != 0 ? "," : "") << be_nl;
 
-      ACE_CString arg_name ("_tao_init_");
+      std::string arg_name ("_tao_init_");
       arg_name += f->local_name ()->get_string ();
-      Identifier id (arg_name.c_str ());
+      Identifier id {arg_name};
       UTL_ScopedName sn (&id, nullptr);
       be_type *ft = dynamic_cast<be_type*> (f->field_type ());
-      bool seen = ft->seen_in_operation ();
+      bool const seen = ft->seen_in_operation ();
 
       // This sets ft->seen_in_operation (true), so we have to
       // restore the original value below.
@@ -816,158 +850,19 @@ be_visitor_valuetype::gen_obv_init_constructor_args (be_valuetype *node,
       // its field type if it is anonymous - we don't want that.
       arg.be_decl::destroy ();
       arg.AST_Decl::destroy ();
-      id.destroy ();
     }
-}
-
-// Generate the _init definition.
-int
-be_visitor_valuetype::gen_init_defn (be_valuetype *node)
-{
-  if (node->is_abstract ())
-    {
-      return 0;
-    }
-
-  TAO_OutStream *os = this->ctx_->stream ();
-
-  TAO_INSERT_COMMENT (os);
-
-  *os << "class " << be_global->stub_export_macro ()
-      << " " << node->local_name ()
-      << "_init : public ::CORBA::ValueFactoryBase" << be_nl;
-
-  // Generate the body.
-  *os << "{" << be_nl
-      << "public:" << be_idt_nl
-      << "virtual ~" << node->local_name () << "_init ();" << be_nl;
-
-  *os << "virtual const char* tao_repository_id ();\n" << be_nl;
-  *os << "// create () goes here" << be_nl;
-  *os << be_uidt_nl << "};" << be_nl;
-
-  return 0;
-}
-
-int
-be_visitor_valuetype::gen_init_impl (be_valuetype *node)
-{
-  if (node->is_abstract ())
-    {
-      return 0;
-    }
-
-  TAO_OutStream *os = this->ctx_->stream ();
-  os->indent ();
-
-  char fname [NAMEBUFSIZE];  // to hold the full and
-  char lname [NAMEBUFSIZE];  // local _out names
-
-  ACE_OS::memset (fname,
-                  '\0',
-                  NAMEBUFSIZE);
-  ACE_OS::sprintf (fname,
-                   "%s_init",
-                   node->full_name ());
-
-  ACE_OS::memset (lname,
-                  '\0',
-                  NAMEBUFSIZE);
-  ACE_OS::sprintf (lname,
-                   "%s_init",
-                   node->local_name ());
-
-  // Destructor.
-  *os << fname << "::~" << lname << " ()" << be_nl
-      << "{" << be_nl << "}\n\n";
-
-  *os << "const char*" << be_nl
-      << fname << "::tao_repository_id ()" << be_nl
-      << "{" << be_idt_nl
-      <<   "return " << node->local_name ()
-      <<                "::_tao_obv_static_repository_id ();"
-      << be_uidt_nl << "}\n\n";
-
-  return 0;
-}
-
-bool
-be_visitor_valuetype::obv_need_ref_counter (be_valuetype* node)
-{
-  // Go thru our base VTs and see if one has already.
-  for (int i = 0; i < node->n_inherits (); ++i)
-    {
-      be_valuetype *vt =
-        dynamic_cast<be_valuetype*> (node->inherits ()[i]);
-
-      if (vt != nullptr)
-        {
-          if (be_visitor_valuetype::obv_have_ref_counter (vt))
-            {
-              return false;
-            }
-        }
-    }
-
-  // If we inherit from CORBA::Object and/or CORBA::AbstractBase
-  // (in addition to CORBA::ValueBase) we have to override _add_ref()
-  // and _remove_ref() by calling the one in DefaultValueRefCountBase
-  // to avoid ambiguity.
-  if (node->n_supports () > 0)
-    {
-      return true;
-    }
-
-  // VT needs RefCounter if it has concrete factory.
-  if (be_valuetype::FS_CONCRETE_FACTORY == node->determine_factory_style ())
-    {
-      return true;
-    }
-
-  return false;
-}
-
-bool
-be_visitor_valuetype::obv_have_ref_counter (be_valuetype* node)
-{
-  // Just try to find a VT with concrete factory in inheritance tree.
-  if (node == nullptr)
-    {
-      return false;
-    }
-
-  if (node->determine_factory_style () == be_valuetype::FS_CONCRETE_FACTORY)
-    {
-      return true;
-    }
-
-  // Now go thru our base VTs.
-  for (int i = 0; i < node->n_inherits (); ++i)
-    {
-      be_valuetype *vt = dynamic_cast<be_valuetype*> (node->inherits ()[i]);
-
-      if (vt != nullptr)
-        {
-          if (be_visitor_valuetype::obv_have_ref_counter (vt))
-            {
-              return true;
-            }
-        }
-    }
-
-  return false;
 }
 
 bool
 be_visitor_valuetype::is_amh_exception_holder (be_valuetype *node)
 {
- if (ACE_OS::strncmp (node->local_name (), "AMH_", 4) == 0)
+ if (node->local_name ().substr (0, 4) == "AMH_")
    {
-     const char *last_E =
-      ACE_OS::strrchr (node->full_name (), 'E');
+     std::string const& full_name = node->full_name ();
+     std::string::size_type const last_E = full_name.rfind ('E');
 
-     if (last_E != nullptr
-         && ACE_OS::strcmp (last_E, "ExceptionHolder") == 0)
+     if (last_E != std::string::npos
+         && full_name.substr (last_E) == "ExceptionHolder")
        {
          return true;
        }

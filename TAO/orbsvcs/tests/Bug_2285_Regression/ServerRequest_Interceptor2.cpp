@@ -1,5 +1,5 @@
-// -*- C++ -*-
 #include "ServerRequest_Interceptor2.h"
+#include <cstring>
 #include "orbsvcs/FT_CORBA_ORBC.h"
 #include "tao/IOPC.h"
 #include "tao/ORB_Constants.h"
@@ -14,14 +14,12 @@
 #include "ace/OS_NS_sys_time.h"
 
 TAO249_ServerRequest_Interceptor2::TAO249_ServerRequest_Interceptor2 ()
-: orb_ (0),
-  client_id_ (0)
+  : orb_ (nullptr)
+  , client_id_ (0)
 {
 }
 
-TAO249_ServerRequest_Interceptor2::~TAO249_ServerRequest_Interceptor2 ()
-{
-}
+TAO249_ServerRequest_Interceptor2::~TAO249_ServerRequest_Interceptor2 () = default;
 
 
 char *
@@ -45,9 +43,9 @@ void
 TAO249_ServerRequest_Interceptor2::receive_request (
   PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
-  if (ACE_OS::strcmp (op.in (), "drop_down_dead"))
+  if (std::strcmp (op.in (), "drop_down_dead"))
   {
     // bail if not the op we are interested in -
     // avoid excess spurious error clutter when client calls ::shutdown
@@ -56,27 +54,25 @@ TAO249_ServerRequest_Interceptor2::receive_request (
 
   try
   {
-    IOP::ServiceContext_var sc =
-      ri->get_request_service_context (IOP::FT_REQUEST);
+    IOP::ServiceContext_var const sc = ri->get_request_service_context (IOP::FT_REQUEST);
 
-    TAO_InputCDR cdr (reinterpret_cast <const char*>
-                                       (sc->context_data.get_buffer ()
-                                        ),
-                                       sc->context_data.length ());
+      TAO_InputCDR cdr (reinterpret_cast<char const *> (sc->context_data.get_buffer ()), sc->context_data.length ());
 
-    CORBA::Boolean byte_order;
+    CORBA::Boolean byte_order {};
 
-    if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+      if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
       {
         throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28, CORBA::COMPLETED_NO);
       }
 
-    cdr.reset_byte_order (static_cast <int>(byte_order));
+    cdr.reset_byte_order (static_cast<int> (byte_order));
 
     FT::FTRequestServiceContext ftrsc;
 
     if ((cdr >> ftrsc) == 0)
+    {
       throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28, CORBA::COMPLETED_NO);
+    }
 
     FILE* last_exp_time_file = ACE_OS::fopen ("last_expiration_time", "r+");
     TimeBase::TimeT last_exp_time = 0;
@@ -101,17 +97,15 @@ TAO249_ServerRequest_Interceptor2::receive_request (
     if (last_exp_time != ftrsc.expiration_time)
       {
         ACE_DEBUG ((LM_DEBUG, "Test Failed - REGRESSION !!! Different expiration times used on consecutive retries of the same op!!\n"));
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Previous expiration: %Q\n"), last_exp_time));
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Current expiration : %Q\n"), ftrsc.expiration_time));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Previous expiration: %Q\n"), last_exp_time));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Current expiration : %Q\n"), ftrsc.expiration_time));
         return;
       }
 
-
-    // This is the offset from UTC to posix - a value less than than this will
-    // indicate posix is (mistakenly) being used
+      // A value below this UTC offset indicates that POSIX time was used.
     TimeBase::TimeT the_seventies = ACE_UINT64_LITERAL (0x1B21DD213814000);
 
-    // @warning - this test is fragile. It will break in 2358 A.D. :-)
+      // @warning This test is fragile and will need updating in 2358 A.D.
     if (last_exp_time <= the_seventies)
       {
         ACE_DEBUG ((LM_ERROR, "Test Failed - REGRESSION !!! Expiration time is in wrong format - it is before 1970 A.D. !!\n"));
@@ -141,9 +135,9 @@ TAO249_ServerRequest_Interceptor2::receive_request (
 
             // There has already been an attempt after the last server passed the expiration time
             ACE_DEBUG ((LM_ERROR, "Test Failed - REGRESSION !!! Client ORB is still retrying after the expiration time!!\n"));
-            ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Expiration time  : %Q\n"), last_exp_time));
-            ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Previous attempt : %Q\n"), last_expired_attempt));
-            ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Time now         : %Q\n"), now));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Expiration time  : %Q\n"), last_exp_time));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Previous attempt : %Q\n"), last_expired_attempt));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Time now         : %Q\n"), now));
             return;
           }
         else
@@ -171,17 +165,16 @@ catch (const CORBA::Exception& ex)
       "Exception in TAO249_ServerRequest_Interceptor2::receive_request\n");
     throw;
   }
-
 }
 
 TimeBase::TimeT
 TAO249_ServerRequest_Interceptor2::get_now ()
 {
   // 1582...
-  const TimeBase::TimeT timeOffset = ACE_UINT64_LITERAL (0x1B21DD213814000);
+  TimeBase::TimeT const timeOffset = ACE_UINT64_LITERAL (0x1B21DD213814000);
 
   // Now in posix
-  ACE_Time_Value time_value = ACE_OS::gettimeofday ();
+  ACE_Time_Value const time_value = ACE_OS::gettimeofday ();
 
   TimeBase::TimeT sec_part  = time_value.sec ();
   sec_part = sec_part  * 10000000;

@@ -10,7 +10,7 @@
 #include "ace/OS_NS_sys_stat.h"
 #include "ace/ARGV.h"
 
-BE_GlobalData *be_global = 0;
+BE_GlobalData *be_global {};
 
 BE_GlobalData::BE_GlobalData ()
 {
@@ -21,7 +21,7 @@ BE_GlobalData::destroy ()
 {
 }
 
-ACE_CString
+std::string
 BE_GlobalData::spawn_options ()
 {
   return idl_global->idl_flags ();

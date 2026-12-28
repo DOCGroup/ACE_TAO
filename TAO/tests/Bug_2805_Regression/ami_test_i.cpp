@@ -1,39 +1,34 @@
-
-//=============================================================================
 /**
- *  @file    ami_test_i.cpp
- *
- *  Implementation of the AMI Test interface.
- *
+ *  @file ami_test_i.cpp
+ *  @brief Implementation of the AMI Test interface.
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
-
 
 #include "ami_test_i.h"
+#include <cstring>
 #include "tao/debug.h"
 
 AMI_Test_i::AMI_Test_i (CORBA::ORB_ptr orb,
                         CORBA::Long in_l,
-                        const char * in_str,
+                        char const *in_str,
                         bool check_params)
-  :  orb_ (CORBA::ORB::_duplicate (orb)),
-     yadda_ ((CORBA::Long) 140474),
-     in_l_ (in_l),
-     in_str_(CORBA::string_dup(in_str)),
-     check_params_(check_params)
+  : orb_ (CORBA::ORB::_duplicate (orb))
+  , yadda_ (140474)
+  , in_l_ (in_l)
+  , in_str_ (CORBA::string_dup (in_str))
+  , check_params_ (check_params)
 {
 }
 
 CORBA::Long
 AMI_Test_i::foo (CORBA::Long_out out_l,
                  CORBA::Long in_l,
-                 const char* in_str)
+                 char const *in_str)
 {
   out_l = 931233;
 
-  //if (TAO_debug_level > 0)
+  // if (TAO_debug_level > 0)
   ACE_DEBUG ((LM_DEBUG,
               "%N:%l:(%P:%t):AMI_Test_i::foo:  %d %C\n",
               in_l,
@@ -43,12 +38,12 @@ AMI_Test_i::foo (CORBA::Long_out out_l,
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Throwing Exception: A::DidTheRightThing\n"));
-      throw A::DidTheRightThing();
+      throw A::DidTheRightThing ();
     }
 
   if (check_params_)
     {
-      if (in_l_ != in_l || ACE_OS::strcmp(in_str_.in (), in_str) != 0)
+      if (in_l_ != in_l || std::strcmp (in_str_.in (), in_str) != 0)
         {
           ACE_ERROR ((LM_ERROR,
                       "ERROR: Parameter corruption on in parameters: %d %d %C %C.\n",
@@ -66,7 +61,6 @@ AMI_Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-
 CORBA::Long
 AMI_Test_i::yadda ()
 {
@@ -74,7 +68,6 @@ AMI_Test_i::yadda ()
               "%N:%l:(%P:%t):AMI_Test_i::(get_)yadda\n"));
   return yadda_;
 }
-
 
 void
 AMI_Test_i::yadda (CORBA::Long yadda)

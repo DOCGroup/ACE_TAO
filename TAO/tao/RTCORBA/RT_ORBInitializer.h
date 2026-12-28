@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file RT_ORBInitializer.h
- *
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_RT_ORB_INITIALIZER_H
 #define TAO_RT_ORB_INITIALIZER_H
@@ -79,9 +73,9 @@ public:
                          TAO_RT_ORBInitializer::TAO_RTCORBA_DT_LifeSpan lifespan,
                          ACE_Time_Value const &dynamic_thread_time);
 
-  virtual void pre_init (PortableInterceptor::ORBInitInfo_ptr info);
+  void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
-  virtual void post_init (PortableInterceptor::ORBInitInfo_ptr info);
+  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
 private:
   /// Register RTCORBA policy factories.

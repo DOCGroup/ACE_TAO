@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    any_op_ch.cpp
+ *  @file any_op_ch.cpp
  *
- *  Visitor generating code for Any operators for a forward declared
+ *  @brief Visitor generating code for Any operators for a forward declared
  *  component in the client header.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "component_fwd.h"
 
@@ -18,14 +15,11 @@ be_visitor_component_fwd_any_op_ch::be_visitor_component_fwd_any_op_ch (
 {
 }
 
-be_visitor_component_fwd_any_op_ch::~be_visitor_component_fwd_any_op_ch ()
-{
-}
+be_visitor_component_fwd_any_op_ch::~be_visitor_component_fwd_any_op_ch () = default;
 
 int
 be_visitor_component_fwd_any_op_ch::visit_component_fwd (
-    be_component_fwd *node
-  )
+    be_component_fwd *node)
 {
   be_visitor_context ctx (*this->ctx_);
   be_visitor_interface_fwd_any_op_ch visitor (&ctx);

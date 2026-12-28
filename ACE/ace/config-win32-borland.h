@@ -1,4 +1,3 @@
-//-*- C++ -*-
 // The following configuration file contains defines for Borland compilers.
 
 #ifndef ACE_CONFIG_WIN32_BORLAND_H
@@ -48,6 +47,8 @@
 
 #define ACE_CC_PREPROCESSOR_ARGS "--precompile -std=c++17 -q -o%s"
 #define ACE_CC_PREPROCESSOR "BCC64X.EXE"
+#define ACE_CC_PREPROCESSOR_DIRECT_INPUT 1
+#define ACE_CC_PREPROCESSOR_DIRECT_INPUT_ARGS "-x c++"
 
 # include "ace/config-win32-common.h"
 
@@ -119,6 +120,7 @@
 #define ACE_LACKS_ISCTYPE
 #define ACE_LACKS_STRTOK_R
 #define ACE_LACKS_ASCTIME_R
+#define ACE_LACKS_CTIME_R
 #define ACE_WCSDUP_EQUIVALENT ::_wcsdup
 #define ACE_STRCASECMP_EQUIVALENT ::stricmp
 #define ACE_STRNCASECMP_EQUIVALENT ::strnicmp

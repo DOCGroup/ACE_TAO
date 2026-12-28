@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #ifndef BIG_ONEWAYS_SESSION_H
 #define BIG_ONEWAYS_SESSION_H
 
@@ -18,27 +17,30 @@ class Session
   : public virtual POA_Test::Session
 {
 public:
-  /// Constructor
   Session (Test::Session_Control_ptr control,
            CORBA::ULong payload_size,
            CORBA::ULong thread_count,
            CORBA::ULong message_count,
            CORBA::ULong peer_count);
-
-  /// Destructor
-  virtual ~Session ();
+  Session (Session const &) = delete;
+  Session (Session &&) = delete;
+  Session &operator= (Session const &) = delete;
+  Session &operator= (Session &&) = delete;
+  ~Session () override = default;
 
   /// Run one of the experiment threads
   int svc ();
 
-  // = The skeleton methods
-  virtual void start (const Test::Session_List &other_sessions);
+  /// @name Skeleton methods
+  /// @{
+  void start (Test::Session_List const &other_sessions) override;
 
-  virtual void ping ();
+  void ping () override;
 
-  virtual void receive_payload (const Test::Payload &the_payload);
+  void receive_payload (Test::Payload const &the_payload) override;
 
-  virtual void destroy ();
+  void destroy () override;
+  /// @}
 
 private:
   /// Helper function used to report any problems and destroy local
@@ -48,7 +50,7 @@ private:
   /// Return 1 if all the work in this session has been completed
   int more_work () const;
 
-  /// Make sure that all threads have connections avaiable to the
+  /// Make sure that all threads have connections available to the
   /// other sessions.
   void validate_connections ();
 
@@ -77,7 +79,7 @@ private:
 
   /// The number of threads currently running, when this reaches 0 the
   /// session destroys itself.
-  CORBA::ULong active_thread_count_;
+  CORBA::ULong active_thread_count_ {};
 
   /// Number of messages expected
   CORBA::ULong expected_messages_;
@@ -87,9 +89,9 @@ private:
 
   /// Barrier to start all threads simultaneously
 #if defined(ACE_HAS_THREADS)
-  typedef ACE_Thread_Barrier Barrier;
+  using Barrier = ACE_Thread_Barrier;
 #else
-  typedef ACE_Null_Barrier Barrier;
+  using Barrier = ACE_Null_Barrier;
 #endif /* ACE_HAS_THREADS */
   Barrier barrier_;
 };

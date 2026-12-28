@@ -9,21 +9,20 @@ namespace Test
   const ACE_TCHAR *ior = ACE_TEXT("file://server.ior");
 
   ACE_Profile_Timer profile_timer;
-  bool blocked = false;
+  bool blocked {};
 
   bool
   parse_args (int argc, ACE_TCHAR *argv[])
   {
-    ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("b:k:"));
-    int c;
+    ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("b:k:"));
+    int c {};
 
     while ((c = get_opts ()) != -1)
       switch (c)
         {
         case 'b':
           {
-            int tmp =
-              ACE_OS::atoi (get_opts.opt_arg ());
+            int const tmp = ACE_OS::atoi (get_opts.opt_arg ());
 
             if (tmp)
               blocked = true;
@@ -56,8 +55,12 @@ namespace Test
     Client_Task (Hang_ptr h)
       : h_ (Hang::_duplicate (h))
     {}
+    Client_Task (Client_Task const &) = delete;
+    Client_Task (Client_Task &&) = delete;
+    Client_Task &operator= (Client_Task const &) = delete;
+    Client_Task &operator= (Client_Task &&) = delete;
 
-    virtual int svc ()
+    int svc () override
     {
       try
         {
@@ -70,7 +73,7 @@ namespace Test
           this->h_->send_stuff ("Testing",
                                 true);
         }
-      catch (const CORBA::COMM_FAILURE& f)
+      catch (CORBA::COMM_FAILURE const &f)
         {
           ACE_UNUSED_ARG (f);
           ACE_DEBUG ((LM_DEBUG,
@@ -81,7 +84,7 @@ namespace Test
 
           return 0;
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Caught CORBA Exception\n");
 
@@ -113,8 +116,12 @@ namespace Test
     Shutdown_Task (CORBA::ORB_ptr o)
       : o_ (CORBA::ORB::_duplicate (o))
     {}
+    Shutdown_Task (Shutdown_Task const &) = delete;
+    Shutdown_Task (Shutdown_Task &&) = delete;
+    Shutdown_Task &operator= (Shutdown_Task const &) = delete;
+    Shutdown_Task &operator= (Shutdown_Task &&) = delete;
 
-    virtual int svc ()
+    int svc () override
     {
       try
         {
@@ -169,17 +176,16 @@ namespace Test
   {
     try
       {
-        CORBA::ORB_var orb =
-          CORBA::ORB_init (argc, argv);
+        CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
         if (parse_args (argc, argv) == false)
+        {
           return -1;
+        }
 
-        CORBA::Object_var tmp =
-          orb->string_to_object (ior);
+        CORBA::Object_var const tmp = orb->string_to_object (ior);
 
-        Hang_var test =
-          Hang::_narrow (tmp.in ());
+        Hang_var const test = Hang::_narrow (tmp.in ());
 
         if (CORBA::is_nil (test.in ()))
           {
@@ -192,9 +198,11 @@ namespace Test
         Client_Task ct (test.in ());
 
         if (ct.activate (THR_NEW_LWP | THR_JOINABLE, 1) != 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot activate client threads\n"),
-                            1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot activate client threads\n"),
+                              1);
+          }
 
         ACE_DEBUG ((LM_DEBUG,
                     "(%P|%t) Activating shutdown thread\n"));
@@ -202,15 +210,17 @@ namespace Test
         Shutdown_Task st (orb.in ());
 
         if (st.activate (THR_NEW_LWP | THR_JOINABLE, 1) != 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot activate shutdown threads\n"),
-                            1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot activate shutdown threads\n"),
+                              1);
+          }
 
         ACE_Thread_Manager::instance ()->wait ();
 
         orb->destroy ();
       }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception ("CORBA Exception caught\n");
         ACE_ERROR ((LM_ERROR,

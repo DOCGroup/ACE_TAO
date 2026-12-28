@@ -1,16 +1,11 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    MT_Reactor_Timer_Test.h
+ *  @file MT_Reactor_Timer_Test.h
  *
- *    This file contains class definitions needed for template
+ *    @brief This file contains class definitions needed for template
  *    instantiation in the MT_Reactor_Timer_Test.cpp file.
  *
  *  @author Steve Huston <shuston@riverace.com>
  */
-//=============================================================================
-
 
 #ifndef ACE_TESTS_MT_REACTOR_TIMER_TEST_H
 #define ACE_TESTS_MT_REACTOR_TIMER_TEST_H
@@ -40,10 +35,10 @@ public:
   int verify_results();
 
   /// Run by a daemon thread to handle deferred processing.
-  virtual int svc ();
+  int svc () override;
 
-  virtual int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg);
+  int handle_timeout (ACE_Time_Value const &tv,
+                      void const *arg) override;
 
 private:
   enum
@@ -81,17 +76,17 @@ public:
 
   /// Clean up resources from the Reactor.
   int handle_close (ACE_HANDLE h,
-                    ACE_Reactor_Mask m);
+                    ACE_Reactor_Mask m) override;
 
   /// Keep track of the number of timeouts.
-  virtual int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg);
+  int handle_timeout (ACE_Time_Value const &tv,
+                      void const *arg) override;
 
   /// Keep track of the number of I/O events.
-  virtual int handle_input (ACE_HANDLE);
+  int handle_input (ACE_HANDLE) override;
 
   /// Keep track of the number of notifies.
-  virtual int handle_exception (ACE_HANDLE);
+  int handle_exception (ACE_HANDLE) override;
 
   /// Verify that the expected events did happen.
   int verify_results ();

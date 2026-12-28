@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    imore.cpp (imore stands for indirect more.)
+ *  @file imore.cpp (imore stands for indirect more.)
  *
- *  This program demonstrates how to redirect stdout of a parent
+ *  @brief This program demonstrates how to redirect stdout of a parent
  *  process to the stdin of its child process using either unnamed pipe
  *  or named pipes to relay data to subprocess which runs "more" to
  *  display data on the screen.  Run imore to see how to use this
@@ -13,8 +12,6 @@
  *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_errno.h"
@@ -30,15 +27,15 @@
 
 
 #if defined (ACE_WIN32)
-static const ACE_TCHAR *executable = ACE_TEXT("MORE.COM");
+static ACE_TCHAR const *executable = ACE_TEXT("MORE.COM");
 #else
 static const char * executable = "more"; // I like less better.
-static const ACE_TCHAR *rendezvous_dir = ACE_TEXT("/tmp");
-static const ACE_TCHAR *rendezvous_pfx = ACE_TEXT("imore");
+static ACE_TCHAR const *rendezvous_dir = ACE_TEXT("/tmp");
+static ACE_TCHAR const *rendezvous_pfx = ACE_TEXT("imore");
 #endif /* ACE_WIN32 */
 
-static ACE_TCHAR *fname = 0;   // File you want to view.
-static int use_named_pipe = 0; // Do we want to use named pipe?
+static ACE_TCHAR *fname {};   // File you want to view.
+static int use_named_pipe {}; // Do we want to use named pipe?
 
 static void
 usage ()
@@ -52,7 +49,7 @@ static int
 parse_args (int argc, ACE_TCHAR **argv)
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("un"));
-  int c;
+  int c {};
 
   while ((c = get_opt ()) != -1)
     {
@@ -80,7 +77,9 @@ parse_args (int argc, ACE_TCHAR **argv)
       return -1;
     }
   else
-    fname = argv[get_opt.opt_ind ()]; // Alright.
+    {
+      fname = argv[get_opt.opt_ind ()]; // Alright.
+    }
 
   return 0;
 }
@@ -94,8 +93,10 @@ setup_named_pipes (ACE_Process_Options &opt)
                                            rendezvous_pfx);
 
   // Out of memory?
-  if (rendezvous == 0)
+  if (rendezvous == nullptr)
+  {
     return -1;
+  }
 
   // Alright, this is indeed strange.  Named pipes are meant to be
   // used for unrelated processes.  Because of the constraints in
@@ -145,7 +146,9 @@ setup_unnamed_pipe (ACE_Process_Options &opt)
 
   // Check if the pipe is created successfully.
   if (pipe.open () == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "pipe.open"), -1);
+  }
 
   // Setting up pipe between parent and child process.  Use the pipe
   // as child process'es ACE_STDIN.  ACE_Process_Options will keep
@@ -203,17 +206,23 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 #if !defined (ACE_WIN32)
   ACE_Sig_Action sig_act (SIG_IGN);
   if (sig_act.register_action (SIGPIPE) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Sig_Action::register_action"), -1);
+  }
 #endif /* ACE_WIN32 */
 
   // Alright, what you want me to do now?
   if (::parse_args (argc, argv) == -1)
+  {
     return -1;
+  }
 
   // Can I find the file you want?
-  ACE_HANDLE infile = ACE_OS::open (fname, O_RDONLY);
+  ACE_HANDLE const infile = ACE_OS::open (fname, O_RDONLY);
   if (infile == ACE_INVALID_HANDLE)
-      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", fname), -1);
+  {
+    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", fname), -1);
+  }
 
   ACE_Process new_process;
 
@@ -231,13 +240,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                         -1);
 #  else
       if (::setup_named_pipes (options) == -1)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "Error, bailing out!\n"), -1);
+      }
 #  endif /* ACE_DISABLE_TEMPNAM */
     }
   else
     {
       if (::setup_unnamed_pipe (options) == -1)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "Error, bailing out!\n"), -1);
+      }
     }
 
   options.command_line (ACE_TEXT("%") ACE_TEXT_PRIs, executable);
@@ -250,7 +263,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // write file to ACE_STDOUT.
   if (::print_file (infile) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "Error, bailing out!\n"), -1);
+  }
 
   // Close the STDOUT to inform child eof.
   ACE_OS::close (ACE_STDOUT);
@@ -264,14 +279,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   options.set_handles (infile);
   if (new_process.spawn (options) == -1)
     {
-      int error = ACE_OS::last_error ();
+      int const error = ACE_OS::last_error ();
       ACE_ERROR_RETURN ((LM_ERROR, "%p errno = %d.\n",
                          "test_more", error), -1);
     }
 #endif /* ! ACE_WIN32 */
 
   // Wait till we are done.
-  ACE_exitcode status;
+  ACE_exitcode status {};
   new_process.wait (&status);
   ACE_DEBUG ((LM_DEBUG, "Process exit with status %d\n", status));
 

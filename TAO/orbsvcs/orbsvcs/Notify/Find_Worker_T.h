@@ -1,7 +1,5 @@
-/* -*- C++ -*- */
 /**
  *  @file Find_Worker_T.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -30,28 +28,27 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 template <class TYPE, class INTERFACE, class INTERFACE_PTR, class EXCEPTION>
 class TAO_Notify_Serv_Export TAO_Notify_Find_Worker_T : public TAO_ESF_Worker<TYPE>
 {
-  typedef TAO_Notify_Container_T<TYPE> CONTAINER;
-  typedef TAO_ESF_Proxy_Collection<TYPE> COLLECTION;
+  using CONTAINER = TAO_Notify_Container_T<TYPE>;
+  using COLLECTION = TAO_ESF_Proxy_Collection<TYPE>;
 
 public:
-  /// Constructor
   TAO_Notify_Find_Worker_T ();
 
   /// Find the Type.
-  TYPE* find (const TAO_Notify_Object::ID id, CONTAINER& container);
+  TYPE* find (TAO_Notify_Object::ID const id, CONTAINER& container);
 
   /// Find and resolve to the Interface.
-  INTERFACE_PTR resolve (const TAO_Notify_Object::ID id, CONTAINER& container);
+  INTERFACE_PTR resolve (TAO_Notify_Object::ID const id, CONTAINER& container);
 
 protected:
   ///= TAO_ESF_Worker method
-  void work (TYPE* object);
+  void work (TYPE* object) override;
 
   /// The id we're looking for.
-  TAO_Notify_Object::ID id_;
+  TAO_Notify_Object::ID id_ {};
 
   /// The result
-  TYPE* result_;
+  TYPE* result_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

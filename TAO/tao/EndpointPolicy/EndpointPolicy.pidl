@@ -1,7 +1,7 @@
 /**
  * @file EndpointPolicy.pidl
  *
- * This file contains idl definition for Endpoint policy interface and
+ * @brief This file contains idl definition for Endpoint policy interface and
  * the policy value. This TAO-specific policy is used to filter endpoints
  * in the profiles for use in Object References.
  */

@@ -2,17 +2,18 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "tao/XtResource/XtResource_Loader.h"
+#include <memory>
 #include <Xm/Xm.h>
 #include "Stopwatch_display.h"
 #include "timer.h"
 
-const ACE_TCHAR *ior_output_file = 0;
+ACE_TCHAR const *ior_output_file {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -35,28 +36,20 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   // We do the command line parsing first
   if (parse_args (argc, argv) != 0)
-    return 1;
+    {
+      return 1;
+    }
 
-  XtAppContext app;
-  Widget toplevel = XtAppInitialize (&app,
-                                     "Stopwatch",
-                                     0,
-                                     0,
-                                     &argc,
-                                     argv,
-                                     0,
-                                     0,
-                                     0);
+  XtAppContext app {};
+  Widget const toplevel = XtAppInitialize (&app, "Stopwatch", 0, nullptr, &argc, argv, nullptr, nullptr, 0);
 
   TAO::XtResource_Loader xt_loader (app);
 
   Stopwatch_display stopwatch (toplevel);
-
-
   try
     {
       CORBA::ORB_var orb =
@@ -79,17 +72,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       stopwatch.manage ();
 
       // Make a timer class
-      Timer_imp timer (app, 100, &stopwatch);
+      Timer_imp timer (app, 100, std::addressof (stopwatch));
 
-      Stopwatch_imp server_impl (orb.in (), &timer);
+      Stopwatch_imp server_impl (orb.in (), std::addressof (timer));
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&server_impl);
+        root_poa->activate_object (std::addressof (server_impl));
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Stopwatch_var server =
-        Stopwatch::_narrow (object.in ());
+      Stopwatch_var const server = Stopwatch::_narrow (object.in ());
 
       CORBA::String_var ior =
         orb->object_to_string (server.in ());
@@ -97,16 +89,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 
       // If the ior_output_file exists, output the ior to it
-      if (ior_output_file != 0)
+      if (ior_output_file != nullptr)
       {
-          FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-          if (output_file == 0)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+            ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+          if (!output_file)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Cannot open output file for writing IOR: %s",
                                ior_output_file),
                               1);
-          ACE_OS::fprintf (output_file, "%s", ior.in ());
-          ACE_OS::fclose (output_file);
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
       poa_manager->activate ();
@@ -124,7 +116,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       orb->run ();
 #endif /*ACE_HAS_THREADS*/
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

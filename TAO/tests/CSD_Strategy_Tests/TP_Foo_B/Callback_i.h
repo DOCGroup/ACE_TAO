@@ -5,23 +5,23 @@
 #include "CallbackS.h"
 #include "Foo_B_Statistics.h"
 
-
 class CSD_TP_Foo_B_Export Callback_i
                               : public virtual POA_Callback
 {
   public:
     Callback_i();
+    ~Callback_i() override;
+    Callback_i (Callback_i const &) = delete;
+    Callback_i (Callback_i &&) = delete;
+    Callback_i & operator= (Callback_i const &) = delete;
+    Callback_i & operator= (Callback_i &&) = delete;
 
-    virtual ~Callback_i();
-
-    virtual void test_method();
+    void test_method() override;
 
     void gather_stats(Foo_B_Statistics& stats);
 
-
   private:
-     unsigned num_callbacks_;
+     unsigned num_callbacks_ {};
 };
-
 
 #endif

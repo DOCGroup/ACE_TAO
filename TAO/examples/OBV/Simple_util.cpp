@@ -6,11 +6,10 @@
 # include "Simple_util.h"
 # include "tao/debug.h"
 # include "ace/OS_NS_stdio.h"
+#include <memory>
 # include "ace/OS_NS_fcntl.h"
 # include "ace/OS_NS_unistd.h"
 # include "ace/OS_NS_string.h"
-
-// Constructor.
 
 template <class Servant>
 Server<Servant>::Server ()
@@ -18,11 +17,8 @@ Server<Servant>::Server ()
 {
 }
 
-// Destructor.
 template <class Servant>
-Server<Servant>::~Server ()
-{
-}
+Server<Servant>::~Server () = default;
 
 // Parse the command-line arguments and set options.
 
@@ -30,13 +26,13 @@ template <class Servant> int
 Server<Servant>::parse_args ()
 {
   ACE_Get_Opt get_opts (this->argc_, this->argv_, ACE_TEXT("do:ni:"));
-  int c = 0;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'd':  // debug flag.
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'o':  // output the IOR to a file.
         this->ior_output_file_ = ACE_OS::fopen (get_opts.opt_arg (), "w");
@@ -63,7 +59,7 @@ Server<Servant>::parse_args ()
 
 // Initialize the server.
 template <class Servant> int
-Server<Servant>::init (const char *servant_name,
+Server<Servant>::init (char const *servant_name,
                        int argc,
                        ACE_TCHAR *argv[])
 {
@@ -72,19 +68,21 @@ Server<Servant>::init (const char *servant_name,
   if (this->orb_manager_.init_child_poa (argc,
                                          argv,
                                          "child_poa") == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "init_child_poa"),
-                      -1);
-
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "init_child_poa"),
+                        -1);
+    }
 
   this->argc_ = argc;
   this->argv_ = argv;
 
-  int retval = this->parse_args ();
-
+  int const retval = this->parse_args ();
   if (retval != 0)
-    return retval;
+    {
+      return retval;
+    }
 
   CORBA::ORB_var orb = this->orb_manager_.orb ();
 
@@ -99,7 +97,7 @@ Server<Servant>::init (const char *servant_name,
     {
       CORBA::String_var str  =
         this->orb_manager_.activate_under_child_poa (servant_name,
-                                                     &this->servant_);
+                                                     std::addressof (this->servant_));
 
       ACE_DEBUG ((LM_DEBUG,
                   "The IOR is: <%s>\n",
@@ -112,25 +110,25 @@ Server<Servant>::init (const char *servant_name,
                            str.in ());
           ACE_OS::fclose (this->ior_output_file_);
         }
-
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception in activation of POA");
       return -1;
     }
-
   return 0;
 }
 
-template <class Servant>int
+template <class Servant> int
 Server<Servant>::run ()
 {
-    // Run the main event loop for the ORB.
+  // Run the main event loop for the ORB.
   if (this->orb_manager_.run () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Server_i::run"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Server_i::run"),
+                        -1);
+    }
 
   return 0;
 }
@@ -140,8 +138,6 @@ Server<Servant>::register_name ()
 {
   return -1;
 }
-
-// Constructor.
 
 template <class InterfaceObj, class Var>
 Client<InterfaceObj, Var>::Client ()
@@ -186,14 +182,14 @@ template <class InterfaceObj, class Var> int
 Client<InterfaceObj, Var>::parse_args ()
 {
   ACE_Get_Opt get_opts (argc_, argv_, ACE_TEXT("df:nk:x"));
-  int c = 0;
+  int c {};
   int result = 0;
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'd':  // debug flag
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'k':  // ior provide on command line
         this->ior_ = ACE_OS::strdup (ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ()));
@@ -222,14 +218,12 @@ Client<InterfaceObj, Var>::~Client ()
 }
 
 template <class InterfaceObj, class Var> int
-Client<InterfaceObj, Var>::init (const char *name,
+Client<InterfaceObj, Var>::init (char const *name,
                                  int argc,
                                  ACE_TCHAR **argv)
 {
   this->argc_ = argc;
   this->argv_ = argv;
-
-
   try
     {
       // Retrieve the ORB.
@@ -239,7 +233,9 @@ Client<InterfaceObj, Var>::init (const char *name,
 
       // Parse command line and verify parameters.
       if (this->parse_args () == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       if(this->ior_ != 0)
         {
@@ -248,27 +244,29 @@ Client<InterfaceObj, Var>::init (const char *name,
 
 
           if (CORBA::is_nil (server_object.in ()))
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "invalid ior <%s>\n",
-                               this->ior_),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "invalid ior <%s>\n",
+                                 this->ior_),
+                                -1);
+            }
           this->server_ = InterfaceObj::_narrow (server_object.in ());
         }
       else
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "no ior or naming options  specified\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "no ior or naming options  specified\n"),
+                            -1);
+        }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client_i::init");
       return -1;
     }
 
-
   return 0;
 }
-
 
 template <class InterfaceObj, class Var> int
 Client<InterfaceObj, Var>::obtain_initial_references ()

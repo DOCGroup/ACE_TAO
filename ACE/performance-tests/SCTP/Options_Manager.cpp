@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "ace/Get_Opt.h"
 #include "ace/os_include/netinet/os_in.h"
 #include "ace/os_include/sys/os_types.h"
@@ -59,7 +58,9 @@ Options_Manager::Options_Manager(int argc, ACE_TCHAR **argv, ACE_TCHAR const * c
 
     // Remember argv[0]
     if (ACE_OS::strlen(argv[0]) < Options_Manager::string_len)
-      ACE_OS::strcpy(__program_name, argv[0]);
+      {
+        ACE_OS::strcpy(__program_name, argv[0]);
+      }
     else{
       ACE_OS::strncpy(__program_name, argv[0], (Options_Manager::string_len-1));
       __program_name[Options_Manager::string_len - 1] = '\0';
@@ -121,23 +122,29 @@ Options_Manager::Options_Manager(int argc, ACE_TCHAR **argv, ACE_TCHAR const * c
             test_iterations        = ACE_OS::atoi(get_opt->opt_arg ());
             break;
           case 'n':
-            test_enable_nagle     = 1;
+            test_enable_nagle     = true;
             break;
           case 't':{
             ACE_TCHAR const * const str = get_opt->opt_arg ();
             if (!ACE_OS::strcmp (str, ACE_TEXT ("tcp")))
-              test_transport_protocol = IPPROTO_TCP;
+              {
+                test_transport_protocol = IPPROTO_TCP;
+              }
             else if (!ACE_OS::strcmp (str, ACE_TEXT ("sctp")))
-              test_transport_protocol = IPPROTO_SCTP;
+              {
+                test_transport_protocol = IPPROTO_SCTP;
+              }
             else
-              test_transport_protocol = -1;
+              {
+                test_transport_protocol = -1;
+              }
             break;
           }
           case 'm':
-            histogram_min_bin      = ACE_OS::strtod(get_opt->opt_arg (), 0);
+            histogram_min_bin      = ACE_OS::strtod(get_opt->opt_arg (), nullptr);
             break;
           case 'M':
-            histogram_max_bin      = ACE_OS::strtod(get_opt->opt_arg (), 0);
+            histogram_max_bin      = ACE_OS::strtod(get_opt->opt_arg (), nullptr);
             break;
           case 'x':
             histogram_num_outliers = ACE_OS::atoi(get_opt->opt_arg ());
@@ -373,9 +380,11 @@ Options_Manager::Options_Manager(int argc, ACE_TCHAR **argv, ACE_TCHAR const * c
             break;
           }
           case 'H':{
-            ACE_TCHAR const * const str=get_opt->opt_arg();
+            ACE_TCHAR const * const str = get_opt->opt_arg ();
             if (ACE_OS::strlen (str) < Options_Manager::string_len)
-              ACE_OS::strcpy(server_host, str);
+              {
+                ACE_OS::strcpy(server_host, str);
+              }
             else{
               ACE_OS::strncpy(server_host, str, (Options_Manager::string_len-1));
               server_host[Options_Manager::string_len - 1] = '\0';
@@ -440,7 +449,7 @@ Options_Manager::Options_Manager(int argc, ACE_TCHAR **argv, ACE_TCHAR const * c
       _error_message = ACE_TEXT ("test_transport_protocol may only take 'sctp' and 'tcp' as values");
     }
 
-    __initialized = 1;
+    __initialized = true;
 
     delete get_opt;
   }

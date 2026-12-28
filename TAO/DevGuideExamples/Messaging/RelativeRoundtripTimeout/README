@@ -1,10 +1,6 @@
-
-
 CORBA Messaging
 
-
 File: DevGuideExamples/Messaging/RelativeRoundtripTimeout/README
-
 
 This directory contains an example illustrating the relative
 round trip timeout policy defined in CORBA Messaging.
@@ -17,7 +13,6 @@ exception is raised.
 This example is based on the Messenger example in GettingStarted
 directory.
 
-
 How to Run
 ----------
 
@@ -25,18 +20,14 @@ To start the server:
 ------------------
 ./MessengerServer
 
-
 To start the client:
 ------------------
 ./MessengerClient
-
-
 
 Exeuction via Perl Script
 -------------------------
 
 A Perl script has been created to automate the steps shown
-above.  This script can be run via the following command:
+above. This script can be run via the following command:
 
 ./run_test.pl
-

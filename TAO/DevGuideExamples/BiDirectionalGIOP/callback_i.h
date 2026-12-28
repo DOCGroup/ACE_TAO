@@ -7,16 +7,18 @@ class  Callback_i : public virtual POA_Callback
 {
 public:
   Callback_i (CORBA::ORB_ptr orb);
+  ~Callback_i () override = default;
+  Callback_i (Callback_i const &) = delete;
+  Callback_i (Callback_i &&) = delete;
+  Callback_i &operator= (Callback_i const &) = delete;
+  Callback_i &operator= (Callback_i &&) = delete;
 
-  virtual ~Callback_i () = default;
+  void shutdown () override;
 
-  virtual void shutdown ();
-
-  virtual void callback_method ();
+  void callback_method () override;
 
 private:
   CORBA::ORB_var orb_;
 };
-
 
 #endif /* CALLBACKI_H_  */

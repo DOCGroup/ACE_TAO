@@ -1,5 +1,3 @@
-
-
 This is a simple test for testing the multicast ior parser with format
 mcast://multicast_address:port:nicaddress:ttl
 
@@ -17,4 +15,3 @@ You can run the test as:
 requests to the server should be directed to.
 
 % ./client -ORBInitRef MCASTServer=mcast://224.0.1.27:12345:eth0:2/MCASTServer
-

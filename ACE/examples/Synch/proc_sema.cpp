@@ -15,7 +15,7 @@ int producer (ACE_SYNCH_PROCESS_SEMAPHORE &sema,
                   "Try releasing the semaphore (%d): ",
                   i));
 
-      int result = sema.release ();
+      int const result = sema.release ();
 
       ACE_DEBUG ((LM_DEBUG,
                   "%s",
@@ -33,7 +33,7 @@ int consumer (ACE_SYNCH_PROCESS_SEMAPHORE &sema,
                   "Try acquiring the semaphore (%d): ",
                   i));
 
-      int result = sema.acquire ();
+      int const result = sema.acquire ();
 
       ACE_DEBUG ((LM_DEBUG,
                   "%s",
@@ -54,7 +54,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int exit_delay = 0;
   const ACE_TCHAR *sema_name = ACE_TEXT ("Process_Semaphore_Test");
 
-  int opt;
+  int opt {};
 
   //FUZZ: disable check_for_lack_ACE_OS
   while ((opt = getopt ()) != -1)
@@ -90,11 +90,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (is_consumer != 0)
     consumer (sema, iteration);
   else
+  {
     producer (sema, iteration);
+  }
 
   ACE_OS::sleep (exit_delay);
 
   if (delete_sema != 0)
+  {
     sema.remove ();
+  }
   return 0;
 }

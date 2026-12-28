@@ -1,16 +1,13 @@
-/* -*- c++ -*- */
-//=============================================================================
 /**
- *  @file    valuetype_obv_cs.h
+ *  @file valuetype_obv_cs.h
  *
- *  Visitor generating code for Valuetypes
+ *  @brief Visitor generating code for Valuetypes
  *  OBV_ class implementation
  *  (see C++ mapping OMG 20.17)
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>
  *  @author derived from interface_ch.cpp from Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VALUETYPE_VALUETYPE_OBV_CS_H_
 #define _BE_VALUETYPE_VALUETYPE_OBV_CS_H_
@@ -18,23 +15,23 @@
 /**
  * @class be_visitor_valuetype_obv_cs
  *
- * @brief be_visitor_valuetype_obv_cs
- *
- * This is a concrete visitor to generate the implementation for valuetype
+ * @brief This is a concrete visitor to generate the implementation for valuetype
  * OBV_ class
  */
 class be_visitor_valuetype_obv_cs : public be_visitor_valuetype
 {
 public:
-  /// constructor
-  be_visitor_valuetype_obv_cs (be_visitor_context *ctx);
+  explicit be_visitor_valuetype_obv_cs (be_visitor_context *ctx);
 
-  /// destructor
-  ~be_visitor_valuetype_obv_cs ();
+  ~be_visitor_valuetype_obv_cs () override;
+  be_visitor_valuetype_obv_cs (be_visitor_valuetype_obv_cs const &) = delete;
+  be_visitor_valuetype_obv_cs (be_visitor_valuetype_obv_cs &&) = delete;
+  be_visitor_valuetype_obv_cs &operator= (be_visitor_valuetype_obv_cs const &) = delete;
+  be_visitor_valuetype_obv_cs &operator= (be_visitor_valuetype_obv_cs &&) = delete;
 
-  virtual int visit_valuetype (be_valuetype *node);
-  virtual int visit_eventtype (be_eventtype *node);
-  virtual int visit_field (be_field *node);
+  int visit_valuetype (be_valuetype *node) override;
+  int visit_eventtype (be_eventtype *node) override;
+  int visit_field (be_field *node) override;
 
 private:
   /// Generate member assignments for the initializing constructor.

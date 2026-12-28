@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    DII_Arguments_Converter_Impl.h
- *
+ *  @file DII_Arguments_Converter_Impl.h
  *  @author  Yan Dai <dai_y@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef TAO_DII_ARGUMENTS_CONVERTER_IMPL_H
 #define TAO_DII_ARGUMENTS_CONVERTER_IMPL_H
@@ -26,7 +20,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-
 /**
  * @class TAO_DII_Arguments_Converter_Impl
  *
@@ -39,24 +32,24 @@ class TAO_DynamicInterface_Export TAO_DII_Arguments_Converter_Impl
   : public TAO::Collocated_Arguments_Converter
 {
 public:
-  virtual void convert_request (TAO_ServerRequest & server_request,
-                                TAO::Argument * const args[],
-                                size_t nargs);
+  void convert_request (TAO_ServerRequest & server_request,
+                        TAO::Argument * const args[],
+                        size_t nargs) override;
 
-  virtual void dsi_convert_request (TAO_ServerRequest & server_request,
-                                    TAO_OutputCDR & output);
+  void dsi_convert_request (TAO_ServerRequest & server_request,
+                            TAO_OutputCDR & output) override;
 
-  virtual void convert_reply (TAO_ServerRequest & server_request,
-                              TAO::Argument * const args[],
-                              size_t nargs);
+  void convert_reply (TAO_ServerRequest & server_request,
+                      TAO::Argument * const args[],
+                      size_t nargs) override;
 
-  virtual void dsi_convert_reply (TAO_ServerRequest & server_request,
-                                  TAO_InputCDR & input);
+  void dsi_convert_reply (TAO_ServerRequest & server_request,
+                          TAO_InputCDR & input) override;
 
-  virtual void handle_corba_exception (TAO_ServerRequest & server_request,
-                                       CORBA::Exception *exception);
+  void handle_corba_exception (TAO_ServerRequest & server_request,
+                               CORBA::Exception *exception) override;
 
-  // Used to force the initialization of the ORB code.
+  /// Used to force the initialization of the ORB code.
   static int Initializer ();
 };
 
@@ -69,9 +62,7 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 ACE_STATIC_SVC_DECLARE (TAO_DII_Arguments_Converter_Impl)
 ACE_FACTORY_DECLARE (TAO_DynamicInterface, TAO_DII_Arguments_Converter_Impl)
 
-
 #include /**/ "ace/post.h"
 
 #endif /* TAO_DII_ARGUMENTS_CONVERTER_IMPL_H */
-
 

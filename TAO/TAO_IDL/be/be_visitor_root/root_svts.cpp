@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    root_svts.cpp
- *
- *  Visitor generating code for Root in the CIAO template servant source
- *
+ *  @file root_svts.cpp
+ *  @brief Visitor generating code for Root in the CIAO template servant source
  *  @author Marcel Smit
  */
-//=============================================================================
 
 #include "root.h"
 
@@ -16,9 +11,7 @@ be_visitor_root_svts::be_visitor_root_svts (be_visitor_context *ctx)
 {
 }
 
-be_visitor_root_svts::~be_visitor_root_svts ()
-{
-}
+be_visitor_root_svts::~be_visitor_root_svts () = default;
 
 int
 be_visitor_root_svts::visit_root (be_root *node)
@@ -48,7 +41,7 @@ int
 be_visitor_root_svts::init ()
 {
   // First open the client-side header file for writing.
-  int status =
+  int const status =
     tao_cg->start_ciao_svnt_template_source (
       be_global->be_get_ciao_tmpl_svnt_src_fname ());
 

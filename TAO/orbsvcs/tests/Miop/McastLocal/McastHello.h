@@ -1,4 +1,3 @@
-
 #ifndef MCASTHELLO_H
 #define MCASTHELLO_H
 #include /**/ "ace/pre.h"
@@ -10,20 +9,18 @@ class McastHello
   : public virtual POA_Test::McastHello
 {
 public:
-  /// Constructor
   McastHello (CORBA::ORB_ptr orb,
               int instance);
 
-  // = The skeleton methods
-  virtual void send_forty_two (CORBA::Long forty_two);
+  void send_forty_two (CORBA::Long forty_two) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
   /// Return whether all test requests have been received successfully.
   CORBA::Boolean get_status ();
 
   // Silence the builds
-  void send_large_octet_array (const Test::Octets &);
+  void send_large_octet_array (Test::Octets const&) override;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

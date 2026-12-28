@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/PortableServer/Servant_Upcall.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -48,6 +47,5 @@ TAO::ServerRequestInfo::server_request ()
 {
   return this->server_request_;
 }
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL

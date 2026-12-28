@@ -4,15 +4,7 @@
 
 // This is the interface program that accesses the remote object
 
-// Constructor.
-Time_Date_Client_i::Time_Date_Client_i ()
-{
-}
-
-//Destructor.
-Time_Date_Client_i::~Time_Date_Client_i ()
-{
-}
+Time_Date_Client_i::Time_Date_Client_i () = default;
 
 int
 Time_Date_Client_i::parse_args (int,
@@ -22,16 +14,20 @@ Time_Date_Client_i::parse_args (int,
 }
 
 int
-Time_Date_Client_i::run (const char *name,
+Time_Date_Client_i::run (char const *name,
                          int argc,
                          ACE_TCHAR *argv[])
 {
   // Initialize the client.
   if (client_.init (name, argc, argv) == -1)
+  {
     return -1;
+  }
 
   if (this->parse_args (argc, argv) == -1)
+  {
     return -1;
+  }
 
   try
     {
@@ -53,14 +49,16 @@ Time_Date_Client_i::run (const char *name,
                   str_var.in()));
 
       if (client_.do_shutdown () == 1)
+      {
         client_->shutdown ();
+      }
     }
-  catch (const CORBA::UserException& range_ex)
+  catch (CORBA::UserException const &range_ex)
     {
       range_ex._tao_print_exception ("\tFrom get and set time_date");
       return -1;
     }
-  catch (const CORBA::SystemException& memex)
+  catch (CORBA::SystemException const &memex)
     {
       memex._tao_print_exception ("Cannot make time_date");
       return -1;

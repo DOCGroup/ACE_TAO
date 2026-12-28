@@ -7,7 +7,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Implementation skeleton constructor
 TAO_CEC_TypedSupplierAdmin::TAO_CEC_TypedSupplierAdmin (TAO_CEC_TypedEventChannel *ec)
   :  typed_event_channel_ (ec),
      typed_push_admin_ (ec)
@@ -46,11 +45,10 @@ TAO_CEC_TypedSupplierAdmin::shutdown ()
 }
 
 CosTypedEventChannelAdmin::TypedProxyPushConsumer_ptr
-TAO_CEC_TypedSupplierAdmin::obtain_typed_push_consumer (
-    const char * supported_interface)
+TAO_CEC_TypedSupplierAdmin::obtain_typed_push_consumer (char const *supported_interface)
 
 {
-  int result = this->typed_event_channel_->supplier_register_supported_interface (supported_interface);
+  int const result = this->typed_event_channel_->supplier_register_supported_interface (supported_interface);
 
   if (result == -1)
     {
@@ -62,7 +60,7 @@ TAO_CEC_TypedSupplierAdmin::obtain_typed_push_consumer (
 
 CosEventChannelAdmin::ProxyPullConsumer_ptr
 TAO_CEC_TypedSupplierAdmin::obtain_typed_pull_consumer (
-    const char * /* uses_interface */)
+    char const * /* uses_interface */)
 
 {
   throw CosTypedEventChannelAdmin::NoSuchImplementation ();

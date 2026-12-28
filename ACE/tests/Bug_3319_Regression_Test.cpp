@@ -1,7 +1,7 @@
 /**
  * @file Bug_3319_Regression_Test.cpp
  *
- * Reproduces the problems reported in bug 2975:
+ * @brief Reproduces the problems reported in bug 2975:
  *   https://github.com/DOCGroup/bugzilla/issues/3319
  */
 
@@ -19,9 +19,7 @@ run_main (int, ACE_TCHAR *[])
   ACE_Log_Msg *log_msg = ACE_LOG_MSG;
   ACE_ARGV args;
   args.add (ACE_TEXT("MyProgram"), true);
-  int ret = ACE_Service_Config::open(args.argc(), args.argv(),
-                                     ACE_DEFAULT_LOGGER_KEY,
-                                     true, true, true);
+  int const ret = ACE_Service_Config::open(args.argc(), args.argv(), ACE_DEFAULT_LOGGER_KEY, true, true, true);
 
   if (ACE_OS::strcmp (log_msg->program_name (), ACE_TEXT("MyProgram")) != 0)
   {

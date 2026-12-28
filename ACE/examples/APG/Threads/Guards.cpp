@@ -16,7 +16,7 @@ public:
   int update_device (int device_id);
 
 private:
-  ACE_Thread_Mutex  mutex_;
+  ACE_Thread_Mutex mutex_;
 };
 
 class Object {

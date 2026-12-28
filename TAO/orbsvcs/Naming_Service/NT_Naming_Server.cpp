@@ -1,15 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    NT_Naming_Server.cpp
+ *  @file NT_Naming_Server.cpp
  *
- *  Driver program that runs the TAO Naming Service as a Windows NT
+ *  @brief Driver program that runs the TAO Naming Service as a Windows NT
  *  Service.
  *
  *  @author John Tucker <jtucker@infoglide.com> and Mike Vitalo <mvitalo@infoglide.com>
  */
-//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
 
@@ -45,6 +41,10 @@ class Options
 public:
   Options ();
   ~Options ();
+  Options (Options const &) = delete;
+  Options (Options &&) = delete;
+  Options &operator= (Options const &) = delete;
+  Options &operator= (Options &&) = delete;
 
   int run (int argc, ACE_TCHAR *argv[]);
 
@@ -57,7 +57,7 @@ private:
   ACE_TCHAR progname[128];
 
   int opt_setargs;
-  const ACE_TCHAR *opt_args;
+  ACE_TCHAR const *opt_args {};
   int opt_install;
   int opt_remove;
   int opt_start;
@@ -65,10 +65,10 @@ private:
   int opt_type;
   int opt_debug;
 
-  int opt_startup;
+  int opt_startup {};
 };
 
-typedef ACE_Singleton<Options, ACE_Mutex> OPTIONS;
+using OPTIONS = ACE_Singleton<Options, ACE_Mutex>;
 
 Options::Options ()
   : opt_setargs (0),
@@ -126,7 +126,9 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
         opt_install = 1;
         opt_startup = ACE_OS::atoi (get_opt.opt_arg ());
         if (opt_startup <= 0)
-          print_usage_and_die ();
+          {
+            print_usage_and_die ();
+          }
         break;
       case 'r':
         opt_remove = 1;
@@ -141,7 +143,9 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
         opt_type = 1;
         opt_startup = ACE_OS::atoi (get_opt.opt_arg ());
         if (opt_startup <= 0)
-          print_usage_and_die ();
+          {
+            print_usage_and_die ();
+          }
         break;
       case 'd':
         //opt_debug = 1;
@@ -149,7 +153,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
       default:
         // -c and -i can also be given without a value - if so, it defaults
         // to defined value.
-        const ACE_TCHAR *lastarg = get_opt.argv ()[get_opt.opt_ind () - 1];
+        ACE_TCHAR const *lastarg = get_opt.argv ()[get_opt.opt_ind () - 1];
         if (ACE_OS::strcmp (lastarg, ACE_TEXT ("-i")) == 0)
           {
             opt_install = 1;
@@ -158,10 +162,12 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
         else if (ACE_OS::strcmp (lastarg, ACE_TEXT ("-c")) == 0)
           {
             opt_setargs = 1;
-            opt_args = 0;
+            opt_args = nullptr;
           }
         else
-          this->print_usage_and_die ();
+          {
+            this->print_usage_and_die ();
+          }
         break;
       }
 }
@@ -188,25 +194,39 @@ Options::run (int argc, ACE_TCHAR* argv[])
   this->parse_args (argc, argv);
 
   if (opt_install && !opt_remove)
-    return SERVICE::instance ()->insert (opt_startup);
+    {
+      return SERVICE::instance ()->insert (opt_startup);
+    }
 
   if (opt_remove && !opt_install)
-    return SERVICE::instance ()->remove ();
+    {
+      return SERVICE::instance ()->remove ();
+    }
 
   if (opt_start && opt_kill)
-    print_usage_and_die ();
+    {
+      print_usage_and_die ();
+    }
 
   if (opt_setargs)
-    return SERVICE::instance ()->set_args (opt_args);
+    {
+      return SERVICE::instance ()->set_args (opt_args);
+    }
 
   if (opt_start)
-    return SERVICE::instance ()->start_svc ();
+    {
+      return SERVICE::instance ()->start_svc ();
+    }
 
   if (opt_kill)
-    return SERVICE::instance ()->stop_svc ();
+    {
+      return SERVICE::instance ()->stop_svc ();
+    }
 
   if (opt_type)
-    return SERVICE::instance ()->startup (opt_startup);
+    {
+      return SERVICE::instance ()->startup (opt_startup);
+    }
 
   // If we get here, we either run the app in debug mode (-d) or are
   // being called from the service manager to start the service.

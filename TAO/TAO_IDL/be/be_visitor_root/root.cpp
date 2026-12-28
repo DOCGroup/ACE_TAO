@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    root.cpp
- *
- *  Visitor generating code for the Root node. This is a generic visitor.
- *
+ *  @file root.cpp
+ *  @brief Visitor generating code for the Root node. This is a generic visitor.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "root.h"
 
@@ -17,9 +12,7 @@ be_visitor_root::be_visitor_root (be_visitor_context *ctx)
 {
 }
 
-be_visitor_root::~be_visitor_root ()
-{
-}
+be_visitor_root::~be_visitor_root () = default;
 
 int
 be_visitor_root::visit_module (be_module *node)
@@ -28,7 +21,7 @@ be_visitor_root::visit_module (be_module *node)
   // will be modified based on what type of node we are visiting.
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {

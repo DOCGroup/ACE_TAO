@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  * Copyright (C) 1989 Free Software Foundation, Inc.
  * written by Douglas C. Schmidt (d.schmidt@vanderbilt.edu)
@@ -32,6 +30,8 @@
 
 #include "Options.h"
 
+#include <memory>
+
 /**
  * Efficient lookup table abstraction implemented as a "Generation
  * Number" Array.
@@ -42,14 +42,16 @@
 class Bool_Array
 {
 public:
-  /// Constructor
   Bool_Array ();
 
   /// Initialize the array (requires O(n) time).
   int open (u_long);
 
-  /// Destructor.
   ~Bool_Array ();
+  Bool_Array (Bool_Array const &) = delete;
+  Bool_Array &operator= (Bool_Array const &) = delete;
+  Bool_Array (Bool_Array &&) = delete;
+  Bool_Array &operator= (Bool_Array &&) = delete;
 
   /// Locate the @a value in the array (requires O(1) time).
   int find (u_long value);
@@ -59,7 +61,7 @@ public:
 
 private:
   /// Initialization of the index space.
-  unsigned long *storage_array_;
+  std::unique_ptr<unsigned long[]> storage_array_;
 
   /// Keep track of the current Generation.
   unsigned long generation_number_;

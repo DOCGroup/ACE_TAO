@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Factory_Finder.h
- *
- *  Server for the Quoter Factory Finder
- *
+ *  @file Factory_Finder.h
+ *  @brief Server for the Quoter Factory Finder
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 
@@ -30,11 +24,12 @@
 class Quoter_Factory_Finder_Server
 {
 public:
-  /// Default constructor
   Quoter_Factory_Finder_Server ();
-
-  /// Destructor
   ~Quoter_Factory_Finder_Server ();
+  Quoter_Factory_Finder_Server (Quoter_Factory_Finder_Server const &) = delete;
+  Quoter_Factory_Finder_Server &operator= (Quoter_Factory_Finder_Server const &) = delete;
+  Quoter_Factory_Finder_Server (Quoter_Factory_Finder_Server &&) = delete;
+  Quoter_Factory_Finder_Server &operator= (Quoter_Factory_Finder_Server &&) = delete;
 
   /// Initialize the Quoter_Server state - parsing arguments and ...
   int init (int argc, ACE_TCHAR *argv[]);
@@ -53,10 +48,10 @@ private:
   Quoter_Factory_Finder_i *quoter_Factory_Finder_i_ptr_;
 
   /// reference to the Quoter naming context
-  CosNaming::NamingContext_var quoterNamingContext_var_;
+  CosNaming::NamingContext_var quoterNamingContext_var_ {};
 
-  /// Number of commandline arguments.
-  int argc_;
+  /// Number of application arguments remaining after ORB_init.
+  int argc_ {};
 
   /// commandline arguments.
   ACE_TCHAR **argv_;

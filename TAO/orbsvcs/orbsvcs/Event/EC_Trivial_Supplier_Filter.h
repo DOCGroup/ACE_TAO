@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   EC_Trivial_Supplier_Filter.h
- *
+ *  @file EC_Trivial_Supplier_Filter.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -30,8 +27,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_EC_Event_Channel_Base;
 class TAO_EC_ProxyPushSupplier_Set;
 
-// ****************************************************************
-
 /**
  * @class TAO_EC_Trivial_Supplier_Filter
  *
@@ -45,29 +40,26 @@ class TAO_EC_ProxyPushSupplier_Set;
 class TAO_RTEvent_Serv_Export TAO_EC_Trivial_Supplier_Filter : public TAO_EC_Supplier_Filter
 {
 public:
-  /// Constructor
   TAO_EC_Trivial_Supplier_Filter (TAO_EC_Event_Channel_Base* ec);
 
   // = The TAO_EC_Supplier_Filter methods.
-  virtual void bind (TAO_EC_ProxyPushConsumer* consumer);
-  virtual void unbind (TAO_EC_ProxyPushConsumer* consumer);
-  virtual void connected (TAO_EC_ProxyPushSupplier* supplier);
-  virtual void reconnected (TAO_EC_ProxyPushSupplier* supplier);
-  virtual void disconnected (TAO_EC_ProxyPushSupplier* supplier);
-  virtual void shutdown ();
-  virtual void push (const RtecEventComm::EventSet& event,
-                     TAO_EC_ProxyPushConsumer *consumer);
+  virtual void bind (TAO_EC_ProxyPushConsumer* consumer) override;
+  virtual void unbind (TAO_EC_ProxyPushConsumer* consumer) override;
+  virtual void connected (TAO_EC_ProxyPushSupplier* supplier) override;
+  virtual void reconnected (TAO_EC_ProxyPushSupplier* supplier) override;
+  virtual void disconnected (TAO_EC_ProxyPushSupplier* supplier) override;
+  virtual void shutdown () override;
+  virtual void push (RtecEventComm::EventSet const& event,
+                     TAO_EC_ProxyPushConsumer *consumer) override;
   virtual void push_scheduled_event (RtecEventComm::EventSet &event,
-                                     const TAO_EC_QOS_Info &event_info);
-  virtual CORBA::ULong _decr_refcnt ();
-  virtual CORBA::ULong _incr_refcnt ();
+                                     TAO_EC_QOS_Info const &event_info) override;
+  virtual CORBA::ULong _decr_refcnt () override;
+  virtual CORBA::ULong _incr_refcnt () override;
 
 private:
   /// The event channel, used to locate the set of consumers.
   TAO_EC_Event_Channel_Base *event_channel_;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_EC_Trivial_Supplier_Filter_Builder
@@ -86,9 +78,9 @@ public:
 
   // = The TAO_EC_Supplier_Filter_Builder methods...
   virtual TAO_EC_Supplier_Filter*
-      create (RtecEventChannelAdmin::SupplierQOS& qos);
+      create (RtecEventChannelAdmin::SupplierQOS& qos) override;
   virtual void
-      destroy (TAO_EC_Supplier_Filter *filter);
+      destroy (TAO_EC_Supplier_Filter *filter) override;
 
 private:
   /// The filter....

@@ -8,6 +8,7 @@
 #include "orbsvcs/RtecSchedulerC.h"
 
 #include "ace/Sched_Params.h"
+#include <memory>
 
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -24,7 +25,9 @@ void
 TAO_EC_Priority_Dispatching::activate ()
 {
   if (this->tasks_ != 0)
+  {
     return;
+  }
 
   // @@ Query the scheduler to obtain this....
   this->ntasks_ = ACE_Scheduler_MAX_PRIORITIES;
@@ -36,7 +39,7 @@ TAO_EC_Priority_Dispatching::activate ()
      ACE_Sched_Params::priority_max (ACE_SCHED_FIFO)) / 2;
   priority = ACE_Sched_Params::next_priority (ACE_SCHED_FIFO, priority);
 
-  for (int i = 0; i < this->ntasks_; ++i)
+  for (int i {}; i < this->ntasks_; ++i)
     {
       try
         {
@@ -59,13 +62,13 @@ TAO_EC_Priority_Dispatching::activate ()
                                  1, // threads
                                  RtecScheduler::OPERATION);
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // Ignore exceptions..
         }
 
       ACE_NEW (this->tasks_[i],
-               TAO_EC_Dispatching_Task (&this->thread_manager_));
+               TAO_EC_Dispatching_Task (std::addressof (this->thread_manager_)));
 
       // @@ Query the scheduler to obtain the priority...
       long flags = THR_BOUND | THR_SCHED_FIFO;
@@ -75,8 +78,10 @@ TAO_EC_Priority_Dispatching::activate ()
           priority = ACE_Sched_Params::priority_min (ACE_SCHED_OTHER,
                                                      ACE_SCOPE_THREAD);
           if (this->tasks_[i]->activate (flags, 1, 1, priority) == -1)
+          {
             ORBSVCS_ERROR ((LM_ERROR,
                         "EC (%P|%t) cannot activate queue %d", i));
+          }
         }
     }
 }
@@ -85,10 +90,14 @@ void
 TAO_EC_Priority_Dispatching::shutdown ()
 {
   if (this->tasks_ == 0)
+  {
     return;
+  }
 
-  for (int i = 0; i < this->ntasks_; ++i)
+  for (int i {}; i < this->ntasks_; ++i)
+  {
     this->tasks_[i]->putq (new TAO_EC_Shutdown_Task_Command);
+  }
 
   this->thread_manager_.wait ();
 
@@ -102,7 +111,7 @@ TAO_EC_Priority_Dispatching::shutdown ()
 void
 TAO_EC_Priority_Dispatching::push (TAO_EC_ProxyPushSupplier* proxy,
                                    RtecEventComm::PushConsumer_ptr consumer,
-                                   const RtecEventComm::EventSet& event,
+                                   RtecEventComm::EventSet const & event,
                                    TAO_EC_QOS_Info& qos_info)
 {
   RtecEventComm::EventSet event_copy = event;
@@ -116,7 +125,9 @@ TAO_EC_Priority_Dispatching::push_nocopy (TAO_EC_ProxyPushSupplier* proxy,
                                           TAO_EC_QOS_Info& qos_info)
 {
   if (this->tasks_ == 0)
+  {
     this->activate ();
+  }
 
   int i = qos_info.preemption_priority;
   if (i < 0 || i >= this->ntasks_)
@@ -124,7 +135,6 @@ TAO_EC_Priority_Dispatching::push_nocopy (TAO_EC_ProxyPushSupplier* proxy,
       // @@ Throw something?
       i = 0;
     }
-
 
   this->tasks_[i]->push (proxy, consumer, event);
 }

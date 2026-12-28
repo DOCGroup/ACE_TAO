@@ -1,14 +1,8 @@
-// -*- IDL -*-
-
-//=============================================================================
 /**
  * @file test.idl
- *
- * IDL file to test request interceptor flow.
- *
+ * @brief IDL file to test request interceptor flow.
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #include "tao/ULongSeq.pidl"
 
@@ -32,5 +26,4 @@ interface Test
 
   /// Shutdown the server.
   oneway void shutdown ();
-
 };

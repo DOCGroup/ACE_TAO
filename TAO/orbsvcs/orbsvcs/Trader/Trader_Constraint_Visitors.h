@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Trader_Constraint_Visitors.h
- *
+ *  @file Trader_Constraint_Visitors.h
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_TRADER_CONSTRAINT_VISITOR_H
 #define TAO_TRADER_CONSTRAINT_VISITOR_H
@@ -32,21 +26,19 @@ class TAO_Trading_Serv_Export TAO_Trader_Constraint_Validator
    * it. The map allows O(lg n) associative access, rather than the
    * O(n) sequential lookup from the CORBA data structures.
    */
-  TAO_Trader_Constraint_Validator (const CosTradingRepos::ServiceTypeRepository::TypeStruct&
+  TAO_Trader_Constraint_Validator (CosTradingRepos::ServiceTypeRepository::TypeStruct const&
                                    type_struct);
 
-  /// Desctructor.
-  virtual ~TAO_Trader_Constraint_Validator ();
+  ~TAO_Trader_Constraint_Validator () override;
 };
 
 class TAO_Trading_Serv_Export TAO_Trader_Constraint_Evaluator : public TAO_Constraint_Evaluator
 {
  public:
-  /// Constructor.
   TAO_Trader_Constraint_Evaluator (CosTrading::Offer* offer,
-                                   CORBA::Boolean supports_dynamic_properties = 1);
+                                   CORBA::Boolean supports_dynamic_properties = true);
 
-  virtual int visit_property (TAO_Property_Constraint* literal);
+  int visit_property (TAO_Property_Constraint* literal) override;
 
  private:
   /// Utility with which to evaluate the properties of an offer, be

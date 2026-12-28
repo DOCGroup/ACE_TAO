@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Notify/MonitorControlExt/MonitorEventChannel.h"
 
@@ -20,16 +21,14 @@ using namespace ACE_VERSIONED_NAMESPACE_NAME::ACE::Monitor_Control;
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// ******************************************************************
 // Dynamic Statistic Classes
-// ******************************************************************
 
 class EventChannelConsumersSuppliers
   : public TAO_Dynamic_Statistic<TAO_MonitorEventChannel>
 {
 public:
   EventChannelConsumersSuppliers (TAO_MonitorEventChannel* ec,
-                                  const ACE_CString& name,
+                                  ACE_CString const& name,
                                   Monitor_Control_Types::Information_Type type,
                                   bool is_supplier = false)
     : TAO_Dynamic_Statistic<TAO_MonitorEventChannel> (ec,
@@ -39,22 +38,30 @@ public:
   {
   }
 
-  virtual void update () {
+  void update () override {
     if (this->type () == Monitor_Control_Types::MC_LIST)
       {
         Monitor_Control_Types::NameList list;
         if (this->is_supplier_)
+        {
           this->interf_->get_suppliers (&list);
+        }
         else
+        {
           this->interf_->get_consumers (&list);
+        }
         this->receive (list);
       }
     else
       {
         if (this->is_supplier_)
-          this->receive (this->interf_->get_suppliers (0));
+        {
+          this->receive (this->interf_->get_suppliers (nullptr));
+        }
         else
-          this->receive (this->interf_->get_consumers (0));
+        {
+          this->receive (this->interf_->get_consumers (nullptr));
+        }
       }
   }
 
@@ -67,7 +74,7 @@ class EventChannelTimedoutConsumers
 {
 public:
   EventChannelTimedoutConsumers (TAO_MonitorEventChannel* ec,
-                                 const ACE_CString& name,
+                                 ACE_CString const& name,
                                  Monitor_Control_Types::Information_Type type)
     : TAO_Dynamic_Statistic<TAO_MonitorEventChannel> (ec,
                                                       name.c_str (),
@@ -75,7 +82,7 @@ public:
   {
   }
 
-  virtual void update () {
+  void update () override {
     Monitor_Control_Types::NameList list;
     this->interf_->get_timedout_consumers (&list);
     this->receive (list);
@@ -87,7 +94,7 @@ class EventChannelConsumerSupplierAdmins
 {
 public:
   EventChannelConsumerSupplierAdmins (TAO_MonitorEventChannel* ec,
-                                      const ACE_CString& name,
+                                      ACE_CString const& name,
                                       Monitor_Control_Types::Information_Type type,
                                       bool is_supplier = false)
     : TAO_Dynamic_Statistic<TAO_MonitorEventChannel> (ec,
@@ -97,7 +104,7 @@ public:
   {
   }
 
-  virtual void update ()
+  void update () override
   {
     if (this->type () == Monitor_Control_Types::MC_LIST)
       {
@@ -118,11 +125,11 @@ public:
       {
         if (this->is_supplier_)
           {
-            this->receive (this->interf_->get_supplieradmins (0));
+            this->receive (this->interf_->get_supplieradmins (nullptr));
           }
         else
           {
-            this->receive (this->interf_->get_consumeradmins (0));
+            this->receive (this->interf_->get_consumeradmins (nullptr));
           }
       }
   }
@@ -136,7 +143,7 @@ class QueuedEvents
 {
 public:
   QueuedEvents (TAO_MonitorEventChannel* ec,
-                const ACE_CString& name,
+                ACE_CString const& name,
                 Monitor_Control_Types::Information_Type type,
                 bool count)
     : TAO_Dynamic_Statistic<TAO_MonitorEventChannel> (ec,
@@ -146,7 +153,7 @@ public:
   {
   }
 
-  virtual void update ()
+  void update () override
   {
     this->receive (this->interf_->calculate_queue_size (this->count_));
   }
@@ -160,7 +167,7 @@ class OldestEvent
 {
 public:
   OldestEvent (TAO_MonitorEventChannel* ec,
-               const ACE_CString& name,
+               ACE_CString const& name,
                Monitor_Control_Types::Information_Type type)
     : TAO_Dynamic_Statistic<TAO_MonitorEventChannel> (ec,
                                                       name.c_str (),
@@ -168,7 +175,7 @@ public:
   {
   }
 
-  virtual void update ()
+  void update () override
   {
     this->receive (this->interf_->get_oldest_event ());
   }
@@ -179,7 +186,7 @@ class SlowestConsumers
 {
 public:
   SlowestConsumers (TAO_MonitorEventChannel* ec,
-                    const ACE_CString& name,
+                    ACE_CString const& name,
                     Monitor_Control_Types::Information_Type type)
     : TAO_Dynamic_Statistic<TAO_MonitorEventChannel> (ec,
                                                       name.c_str (),
@@ -187,7 +194,7 @@ public:
   {
   }
 
-  virtual void update ()
+  void update () override
   {
     Monitor_Control_Types::NameList list;
     this->interf_->determine_slowest_consumer (&list);
@@ -199,7 +206,7 @@ class QueueOverflows:
   public Monitor_Base
 {
 public:
-  QueueOverflows (const ACE_CString& name)
+  QueueOverflows (ACE_CString const& name)
   : Monitor_Base (
       name.c_str (),
       Monitor_Control_Types::MC_COUNTER) {
@@ -210,15 +217,15 @@ class ShutdownControl : public TAO_NS_Control
 {
 public:
   ShutdownControl (TAO_MonitorEventChannel* ec,
-                   const ACE_CString& name)
+                   ACE_CString const& name)
     : TAO_NS_Control (name.c_str ()),
       ec_ (ec)
   {
   }
 
-  virtual bool execute (const char* command)
+  bool execute (char const* command) override
   {
-    if (ACE_OS::strcmp (command, TAO_NS_CONTROL_SHUTDOWN) == 0)
+    if (std::strcmp (command, TAO_NS_CONTROL_SHUTDOWN) == 0)
       {
         this->ec_->destroy ();
       }
@@ -238,7 +245,7 @@ class RemoveConsumerSupplierControl : public TAO_NS_Control
 {
 public:
   RemoveConsumerSupplierControl (TAO_MonitorEventChannel* ec,
-                                 const ACE_CString& name,
+                                 ACE_CString const& name,
                                  CosNotifyChannelAdmin::ProxyID id,
                                  bool is_supplier)
     : TAO_NS_Control (name.c_str ()),
@@ -248,13 +255,13 @@ public:
   {
   }
 
-  virtual bool execute (const char* command)
+  bool execute (char const* command) override
   {
     bool status = true;
 
     if (this->is_supplier_)
       {
-        if (ACE_OS::strcmp (command, TAO_NS_CONTROL_REMOVE_SUPPLIER) == 0)
+        if (std::strcmp (command, TAO_NS_CONTROL_REMOVE_SUPPLIER) == 0)
           {
             status = this->ec_->destroy_supplier (this->id_);
           }
@@ -266,7 +273,7 @@ public:
       }
     else
       {
-        if (ACE_OS::strcmp (command, TAO_NS_CONTROL_REMOVE_CONSUMER) == 0)
+        if (std::strcmp (command, TAO_NS_CONTROL_REMOVE_CONSUMER) == 0)
           {
             status = this->ec_->destroy_consumer (this->id_);
           }
@@ -286,11 +293,9 @@ private:
   bool is_supplier_;
 };
 
-// ******************************************************************
 // TAO_MonitorEventChannel Methods
-// ******************************************************************
 
-TAO_MonitorEventChannel::TAO_MonitorEventChannel (const char* name)
+TAO_MonitorEventChannel::TAO_MonitorEventChannel (char const *name)
   : name_ (name)
 {
   this->add_stats ();
@@ -303,7 +308,7 @@ TAO_MonitorEventChannel::~TAO_MonitorEventChannel ()
   Monitor_Point_Registry* instance = Monitor_Point_Registry::instance ();
   size_t size = this->stat_names_.size ();
 
-  for (size_t i = 0; i < size; ++i)
+  for (size_t i {}; i < size; ++i)
     {
       instance->remove (this->stat_names_[i].c_str ());
     }
@@ -311,25 +316,24 @@ TAO_MonitorEventChannel::~TAO_MonitorEventChannel ()
   TAO_Control_Registry* cinstance = TAO_Control_Registry::instance ();
   size = this->control_names_.size ();
 
-  for (size_t i = 0; i < size; ++i)
+  for (size_t i {}; i < size; ++i)
     {
       cinstance->remove (this->control_names_[i]);
     }
 }
 
-const ACE_CString&
+ACE_CString const &
 TAO_MonitorEventChannel::name () const
 {
   return this->name_;
 }
 
 bool
-TAO_MonitorEventChannel::register_statistic (const ACE_CString& name,
-                                             Monitor_Base* stat)
+TAO_MonitorEventChannel::register_statistic (ACE_CString const &name, Monitor_Base* stat)
 {
   // Add the statistic to the registry and
   // add the name to the statistic names list.
-  bool added = Monitor_Point_Registry::instance ()->add (stat);
+  bool const added = Monitor_Point_Registry::instance ()->add (stat);
 
   if (added)
     {
@@ -342,11 +346,11 @@ TAO_MonitorEventChannel::register_statistic (const ACE_CString& name,
 }
 
 bool
-TAO_MonitorEventChannel::unregister_statistic (const ACE_CString& name)
+TAO_MonitorEventChannel::unregister_statistic (ACE_CString const &name)
 {
   // Remove the statistic from the registry and if it's successful
   // remove the name from the statistic names list.
-  bool removed = Monitor_Point_Registry::instance ()->remove (name.c_str ());
+  bool const removed = Monitor_Point_Registry::instance ()->remove (name.c_str ());
 
   if (removed)
     {
@@ -359,9 +363,7 @@ TAO_MonitorEventChannel::unregister_statistic (const ACE_CString& name)
 }
 
 void
-TAO_MonitorEventChannel::map_supplier_proxy (
-  CosNotifyChannelAdmin::ProxyID id,
-  const ACE_CString& name)
+TAO_MonitorEventChannel::map_supplier_proxy (CosNotifyChannelAdmin::ProxyID id, ACE_CString const &name)
 {
   if (name.length () == 0)
     {
@@ -385,7 +387,7 @@ TAO_MonitorEventChannel::map_supplier_proxy (
   // The view from the outside sees a supplier proxy as a consumer.
   // So, we'll register a RemoveConsumerSupplierControl for each supplier
   // proxy indicating a consumer (false)
-  RemoveConsumerSupplierControl* rcsc = 0;
+  RemoveConsumerSupplierControl* rcsc {};
   ACE_NEW_THROW_EX (rcsc,
                     RemoveConsumerSupplierControl (this, full, id, false),
                     CORBA::NO_MEMORY ());
@@ -408,9 +410,7 @@ TAO_MonitorEventChannel::map_supplier_proxy (
 }
 
 void
-TAO_MonitorEventChannel::map_consumer_proxy (
-  CosNotifyChannelAdmin::ProxyID id,
-  const ACE_CString& name)
+TAO_MonitorEventChannel::map_consumer_proxy (CosNotifyChannelAdmin::ProxyID id, ACE_CString const &name)
 {
   if (name.length () == 0)
     {
@@ -434,7 +434,7 @@ TAO_MonitorEventChannel::map_consumer_proxy (
   // The view from the outside sees a consumer proxy as a supplier.
   // So, we'll register a RemoveConsumerSupplierControl for each consumer
   // proxy indicating a supplier (true)
-  RemoveConsumerSupplierControl* rcsc = 0;
+  RemoveConsumerSupplierControl* rcsc {};
   ACE_NEW_THROW_EX (rcsc,
                     RemoveConsumerSupplierControl (this, full, id, true),
                     CORBA::NO_MEMORY ());
@@ -524,9 +524,9 @@ TAO_MonitorEventChannel::remove_supplieradmin (
 }
 
 void
-TAO_MonitorEventChannel::add_stats (const char* name)
+TAO_MonitorEventChannel::add_stats (char const *name)
 {
-  if (name != 0 && this->name_.length () == 0)
+  if (name != nullptr && this->name_.length () == 0)
     {
       this->name_ = name;
     }
@@ -536,7 +536,7 @@ TAO_MonitorEventChannel::add_stats (const char* name)
       ACE_CString dir_name (this->name_ + "/");
       ACE_CString stat_name = dir_name +
                               NotifyMonitoringExt::EventChannelCreationTime;
-      Monitor_Base* timestamp = 0;
+      Monitor_Base* timestamp {};
       ACE_NEW_THROW_EX (timestamp,
                         Timestamp_Monitor (stat_name.c_str ()),
                         CORBA::NO_MEMORY ());
@@ -555,7 +555,7 @@ TAO_MonitorEventChannel::add_stats (const char* name)
 
       stat_name = dir_name
                   + NotifyMonitoringExt::EventChannelConsumerCount;
-      EventChannelConsumersSuppliers* consumers = 0;
+      EventChannelConsumersSuppliers* consumers {};
       ACE_NEW_THROW_EX (consumers,
                         EventChannelConsumersSuppliers (
                           this,
@@ -575,7 +575,7 @@ TAO_MonitorEventChannel::add_stats (const char* name)
 
       stat_name = dir_name
                   + NotifyMonitoringExt::EventChannelConsumerNames;
-      consumers = 0;
+      consumers = nullptr;
       ACE_NEW_THROW_EX (consumers,
                         EventChannelConsumersSuppliers (
                           this,
@@ -595,7 +595,7 @@ TAO_MonitorEventChannel::add_stats (const char* name)
 
       stat_name = dir_name
                   + NotifyMonitoringExt::EventChannelTimedoutConsumerNames;
-      EventChannelTimedoutConsumers* tconsumers = 0;
+      EventChannelTimedoutConsumers* tconsumers {};
       ACE_NEW_THROW_EX (tconsumers,
                         EventChannelTimedoutConsumers (
                           this,
@@ -615,7 +615,7 @@ TAO_MonitorEventChannel::add_stats (const char* name)
 
       stat_name = dir_name
                   + NotifyMonitoringExt::EventChannelSupplierCount;
-      EventChannelConsumersSuppliers* suppliers = 0;
+      EventChannelConsumersSuppliers* suppliers {};
       ACE_NEW_THROW_EX (suppliers,
                         EventChannelConsumersSuppliers (
                           this,
@@ -636,7 +636,7 @@ TAO_MonitorEventChannel::add_stats (const char* name)
 
       stat_name = dir_name
                   + NotifyMonitoringExt::EventChannelSupplierNames;
-      suppliers = 0;
+      suppliers = nullptr;
       ACE_NEW_THROW_EX (suppliers,
                         EventChannelConsumersSuppliers (
                           this,
@@ -657,7 +657,7 @@ TAO_MonitorEventChannel::add_stats (const char* name)
 
       stat_name = dir_name
                   + NotifyMonitoringExt::EventChannelConsumerAdminCount;
-      EventChannelConsumerSupplierAdmins* conadmins = 0;
+      EventChannelConsumerSupplierAdmins* conadmins {};
       ACE_NEW_THROW_EX (conadmins,
                         EventChannelConsumerSupplierAdmins (
                           this,
@@ -677,7 +677,7 @@ TAO_MonitorEventChannel::add_stats (const char* name)
 
       stat_name = dir_name
                   + NotifyMonitoringExt::EventChannelConsumerAdminNames;
-      conadmins = 0;
+      conadmins = nullptr;
       ACE_NEW_THROW_EX (conadmins,
                         EventChannelConsumerSupplierAdmins (
                           this,
@@ -697,7 +697,7 @@ TAO_MonitorEventChannel::add_stats (const char* name)
 
       stat_name = dir_name
                   + NotifyMonitoringExt::EventChannelSupplierAdminCount;
-      EventChannelConsumerSupplierAdmins* supadmins = 0;
+      EventChannelConsumerSupplierAdmins* supadmins {};
       ACE_NEW_THROW_EX (supadmins,
                         EventChannelConsumerSupplierAdmins (
                           this,
@@ -718,7 +718,7 @@ TAO_MonitorEventChannel::add_stats (const char* name)
 
       stat_name = dir_name
                   + NotifyMonitoringExt::EventChannelSupplierAdminNames;
-      supadmins = 0;
+      supadmins = nullptr;
       ACE_NEW_THROW_EX (supadmins,
                         EventChannelConsumerSupplierAdmins (
                           this,
@@ -738,7 +738,7 @@ TAO_MonitorEventChannel::add_stats (const char* name)
       supadmins->remove_ref ();
 
       stat_name = dir_name + NotifyMonitoringExt::EventChannelQueueSize;
-      QueuedEvents* events = 0;
+      QueuedEvents* events {};
       ACE_NEW_THROW_EX (events,
                         QueuedEvents (this,
                                       stat_name.c_str (),
@@ -758,7 +758,7 @@ TAO_MonitorEventChannel::add_stats (const char* name)
 
       stat_name = dir_name
                   + NotifyMonitoringExt::EventChannelQueueElementCount;
-      events = 0;
+      events = nullptr;
       ACE_NEW_THROW_EX (events,
                         QueuedEvents (this,
                                       stat_name.c_str (),
@@ -770,7 +770,7 @@ TAO_MonitorEventChannel::add_stats (const char* name)
       events->remove_ref ();
 
       stat_name = dir_name + NotifyMonitoringExt::EventChannelOldestEvent;
-      OldestEvent* oldest = 0;
+      OldestEvent* oldest {};
       ACE_NEW_THROW_EX (oldest,
                         OldestEvent (this, stat_name.c_str (),
                                      Monitor_Control_Types::MC_TIME),
@@ -788,7 +788,7 @@ TAO_MonitorEventChannel::add_stats (const char* name)
 
       stat_name = dir_name
                   + NotifyMonitoringExt::EventChannelSlowestConsumers;
-      SlowestConsumers* slowest = 0;
+      SlowestConsumers* slowest {};
       ACE_NEW_THROW_EX (slowest,
                         SlowestConsumers (this,
                                           stat_name.c_str (),
@@ -807,7 +807,7 @@ TAO_MonitorEventChannel::add_stats (const char* name)
 
       stat_name = dir_name +
                   NotifyMonitoringExt::EventChannelQueueOverflows;
-      QueueOverflows* overflows = 0;
+      QueueOverflows* overflows {};
       ACE_NEW_THROW_EX (overflows,
                         QueueOverflows (stat_name.c_str ()),
                         CORBA::NO_MEMORY ());
@@ -821,7 +821,7 @@ TAO_MonitorEventChannel::add_stats (const char* name)
       TAO_Control_Registry* cinstance =
         TAO_Control_Registry::instance ();
 
-      ShutdownControl* sd = 0;
+      ShutdownControl* sd {};
       ACE_NEW_THROW_EX (sd,
                         ShutdownControl (this,
                                          this->name_),
@@ -847,16 +847,16 @@ TAO_MonitorEventChannel::new_for_consumers (
   CosNotifyChannelAdmin::InterFilterGroupOperator op,
   CosNotifyChannelAdmin::AdminID_out id)
 {
-  return this->named_new_for_consumers (op, id, 0);
+  return this->named_new_for_consumers (op, id, nullptr);
 }
 
 CosNotifyChannelAdmin::ConsumerAdmin_ptr
 TAO_MonitorEventChannel::named_new_for_consumers (
   CosNotifyChannelAdmin::InterFilterGroupOperator op,
   CosNotifyChannelAdmin::AdminID_out id,
-  const char* name)
+  char const *name)
 {
-  if (name != 0 && name[0] == 0)
+  if (name != nullptr && name[0] == 0)
     {
       throw NotifyMonitoringExt::NameMapError ();
     }
@@ -868,7 +868,7 @@ TAO_MonitorEventChannel::named_new_for_consumers (
   TAO_MonitorConsumerAdmin* low_admin =
     dynamic_cast<TAO_MonitorConsumerAdmin*> (admin->_servant ());
 
-  if (low_admin == 0)
+  if (low_admin == nullptr)
     {
       // This shouldn't happen.
       throw CORBA::INTERNAL ();
@@ -878,7 +878,7 @@ TAO_MonitorEventChannel::named_new_for_consumers (
       // Build up the full name.
       ACE_CString full = this->name_ + "/";
 
-      if (name == 0)
+      if (name == nullptr)
         {
           char idname[64];
           ACE_OS::sprintf (idname, "%d", id);
@@ -914,16 +914,16 @@ TAO_MonitorEventChannel::new_for_suppliers (
   CosNotifyChannelAdmin::InterFilterGroupOperator op,
   CosNotifyChannelAdmin::AdminID_out id)
 {
-  return this->named_new_for_suppliers (op, id, 0);
+  return this->named_new_for_suppliers (op, id, nullptr);
 }
 
 CosNotifyChannelAdmin::SupplierAdmin_ptr
 TAO_MonitorEventChannel::named_new_for_suppliers (
   CosNotifyChannelAdmin::InterFilterGroupOperator op,
   CosNotifyChannelAdmin::AdminID_out id,
-  const char* name)
+  char const *name)
 {
-  if (name != 0 && name[0] == 0)
+  if (name != nullptr && name[0] == 0)
     {
       throw NotifyMonitoringExt::NameMapError ();
     }
@@ -935,7 +935,7 @@ TAO_MonitorEventChannel::named_new_for_suppliers (
   TAO_MonitorSupplierAdmin* low_admin =
     dynamic_cast<TAO_MonitorSupplierAdmin*> (admin->_servant ());
 
-  if (low_admin == 0)
+  if (low_admin == nullptr)
     {
       // This shouldn't happen
       throw CORBA::INTERNAL ();
@@ -945,7 +945,7 @@ TAO_MonitorEventChannel::named_new_for_suppliers (
       // Build up the full name
       ACE_CString full = this->name_ + "/";
 
-      if (name == 0)
+      if (name == nullptr)
         {
           char idname[64];
           ACE_OS::sprintf (idname, "%d", id);
@@ -980,12 +980,12 @@ size_t
 TAO_MonitorEventChannel::get_consumers (
   Monitor_Control_Types::NameList* names)
 {
-  size_t count = 0;
+  size_t count {};
   CosNotifyChannelAdmin::AdminIDSeq_var conadmin_ids =
     this->get_all_consumeradmins ();
   CORBA::ULong length = conadmin_ids->length ();
 
-  for (CORBA::ULong j = 0; j < length; ++j)
+  for (CORBA::ULong j {}; j < length; ++j)
     {
       CosNotifyChannelAdmin::ConsumerAdmin_var admin =
         this->get_consumeradmin (conadmin_ids[j]);
@@ -1003,13 +1003,13 @@ TAO_MonitorEventChannel::get_consumers (
                                      this->supplier_mutex_,
                                      0);
 
-              for (CORBA::ULong i = 0; i < plen; ++i)
+              for (CORBA::ULong i {}; i < plen; ++i)
                 {
-                  if (names == 0)
+                  if (names == nullptr)
                     {
                       if (this->supplier_map_.find (proxys[i]) == 0)
                         {
-                          count++;
+                          ++count;
                         }
                     }
                   else
@@ -1018,7 +1018,7 @@ TAO_MonitorEventChannel::get_consumers (
 
                       if (this->supplier_map_.find (proxys[i], name) == 0)
                         {
-                          count++;
+                          ++count;
                           names->push_back (name);
                         }
                     }
@@ -1037,7 +1037,7 @@ TAO_MonitorEventChannel::get_timedout_consumers (
   ACE_READ_GUARD (ACE_SYNCH_RW_MUTEX, guard, this->timedout_supplier_mutex_);
 
   Map::const_iterator itr (this->timedout_supplier_map_);
-  Map::value_type* entry = 0;
+  Map::value_type* entry {};
   while (itr.next (entry))
     {
       names->push_back (entry->item ());
@@ -1049,12 +1049,12 @@ size_t
 TAO_MonitorEventChannel::get_suppliers (
   Monitor_Control_Types::NameList* names)
 {
-  size_t count = 0;
+  size_t count {};
   CosNotifyChannelAdmin::AdminIDSeq_var supadmin_ids =
     this->get_all_supplieradmins ();
   CORBA::ULong length = supadmin_ids->length ();
 
-  for (CORBA::ULong j = 0; j < length; ++j)
+  for (CORBA::ULong j {}; j < length; ++j)
     {
       CosNotifyChannelAdmin::SupplierAdmin_var admin =
         this->get_supplieradmin (supadmin_ids[j]);
@@ -1072,13 +1072,13 @@ TAO_MonitorEventChannel::get_suppliers (
                                      this->consumer_mutex_,
                                      0);
 
-              for (CORBA::ULong i = 0; i < plen; ++i)
+              for (CORBA::ULong i {}; i < plen; ++i)
                 {
-                  if (names == 0)
+                  if (names == nullptr)
                     {
                       if (this->consumer_map_.find (proxys[i]) == 0)
                         {
-                          count++;
+                          ++count;
                         }
                     }
                   else
@@ -1087,7 +1087,7 @@ TAO_MonitorEventChannel::get_suppliers (
 
                       if (this->consumer_map_.find (proxys[i], name) == 0)
                         {
-                          count++;
+                          ++count;
                           names->push_back (name);
                         }
                     }
@@ -1136,19 +1136,19 @@ TAO_MonitorEventChannel::get_supplieradmins (
 size_t
 TAO_MonitorEventChannel::get_admins (
   TAO_MonitorEventChannel::Map& map,
-  const CosNotifyChannelAdmin::AdminIDSeq& admin_ids,
+  CosNotifyChannelAdmin::AdminIDSeq const &admin_ids,
   Monitor_Control_Types::NameList* names)
 {
-  size_t count = 0;
+  size_t count {};
   CORBA::ULong length = admin_ids.length ();
 
-  for (CORBA::ULong j = 0; j < length; ++j)
+  for (CORBA::ULong j {}; j < length; ++j)
     {
-      if (names == 0)
+      if (names == nullptr)
         {
           if (map.find (admin_ids[j]) == 0)
             {
-              count++;
+              ++count;
             }
         }
       else
@@ -1157,7 +1157,7 @@ TAO_MonitorEventChannel::get_admins (
 
           if (map.find (admin_ids[j], name) == 0)
             {
-              count++;
+              ++count;
               names->push_back (name);
             }
         }
@@ -1180,7 +1180,7 @@ TAO_MonitorEventChannel::get_threadpool_task (
       TAO_Notify_ConsumerAdmin* low_admin =
         dynamic_cast<TAO_Notify_ConsumerAdmin*> (admin->_servant ());
 
-      if (low_admin != 0)
+      if (low_admin != nullptr)
         {
           return
             dynamic_cast<TAO_Notify_ThreadPool_Task*> (
@@ -1188,23 +1188,23 @@ TAO_MonitorEventChannel::get_threadpool_task (
         }
     }
 
-  return 0;
+  return nullptr;
 }
 
 size_t
 TAO_MonitorEventChannel::calculate_queue_size (bool count)
 {
-  size_t size = 0;
+  size_t size {};
   CosNotifyChannelAdmin::AdminIDSeq_var conadmin_ids =
     this->get_all_consumeradmins ();
   CORBA::ULong length = conadmin_ids->length ();
 
-  for (CORBA::ULong j = 0; j < length; j++)
+  for (CORBA::ULong j {}; j < length; j++)
     {
       TAO_Notify_ThreadPool_Task* task =
         this->get_threadpool_task (conadmin_ids[j]);
 
-      if (task != 0)
+      if (task != nullptr)
         {
           TAO_Notify_Message_Queue* queue = task->msg_queue ();
 
@@ -1231,19 +1231,19 @@ void
 TAO_MonitorEventChannel::determine_slowest_consumer (
   Monitor_Control_Types::NameList* names)
 {
-  size_t largest = 0;
-  CosNotifyChannelAdmin::AdminID id = 0;
+  size_t largest {};
+  CosNotifyChannelAdmin::AdminID id {};
 
   CosNotifyChannelAdmin::AdminIDSeq_var conadmin_ids =
     this->get_all_consumeradmins ();
   CORBA::ULong length = conadmin_ids->length ();
 
-  for (CORBA::ULong j = 0; j < length; ++j)
+  for (CORBA::ULong j {}; j < length; ++j)
     {
       TAO_Notify_ThreadPool_Task* task =
         this->get_threadpool_task (conadmin_ids[j]);
 
-      if (task != 0)
+      if (task != nullptr)
         {
           TAO_Notify_Message_Queue* queue = task->msg_queue ();
           size_t count = queue->message_count ();
@@ -1273,7 +1273,7 @@ TAO_MonitorEventChannel::determine_slowest_consumer (
                               guard,
                               this->supplier_mutex_);
 
-              for (CORBA::ULong i = 0; i < plen; ++i)
+              for (CORBA::ULong i {}; i < plen; ++i)
                 {
                   ACE_CString name;
 
@@ -1304,12 +1304,12 @@ TAO_MonitorEventChannel::get_oldest_event ()
   // buffering strategy give us the time of the oldest event.
   ACE_Time_Value tv (ACE_Time_Value::max_time);
 
-  for (CORBA::ULong j = 0; j < length; ++j)
+  for (CORBA::ULong j {}; j < length; ++j)
     {
       TAO_Notify_ThreadPool_Task* task =
         this->get_threadpool_task (conadmin_ids[j]);
 
-      if (task != 0)
+      if (task != nullptr)
         {
           ACE_Time_Value old =
             task->buffering_strategy ()->oldest_event ();
@@ -1333,12 +1333,10 @@ TAO_MonitorEventChannel::get_oldest_event ()
 }
 
 bool
-TAO_MonitorEventChannel::is_duplicate_name (
-  const TAO_MonitorEventChannel::Map& map,
-  const ACE_CString& name) const
+TAO_MonitorEventChannel::is_duplicate_name (TAO_MonitorEventChannel::Map const &map, ACE_CString const &name) const
 {
   Map::const_iterator itr (map);
-  Map::value_type* entry = 0;
+  Map::value_type* entry {};
 
   while (itr.next (entry))
     {
@@ -1354,13 +1352,11 @@ TAO_MonitorEventChannel::is_duplicate_name (
 }
 
 void
-TAO_MonitorEventChannel::remove_list_name (
-  Monitor_Control_Types::NameList& list,
-  const ACE_CString& name)
+TAO_MonitorEventChannel::remove_list_name (Monitor_Control_Types::NameList& list, ACE_CString const &name)
 {
-  size_t size = list.size ();
+  size_t const size = list.size ();
 
-  for (size_t i = 0; i < size; ++i)
+  for (size_t i {}; i < size; ++i)
     {
       if (list[i] == name)
         {
@@ -1393,7 +1389,7 @@ TAO_MonitorEventChannel::destroy_consumer (
     this->get_all_consumeradmins ();
   CORBA::ULong length = conadmin_ids->length ();
 
-  for (CORBA::ULong j = 0; j < length; ++j)
+  for (CORBA::ULong j {}; j < length; ++j)
     {
       CosNotifyChannelAdmin::ConsumerAdmin_var admin =
         this->get_consumeradmin (conadmin_ids[j]);
@@ -1417,7 +1413,7 @@ TAO_MonitorEventChannel::destroy_consumer (
                   return true;
                 }
             }
-          catch(const CosNotifyChannelAdmin::ProxyNotFound&)
+          catch(CosNotifyChannelAdmin::ProxyNotFound const&)
             {
             }
         }
@@ -1436,7 +1432,7 @@ TAO_MonitorEventChannel::destroy_supplier (
     this->get_all_supplieradmins ();
   CORBA::ULong length = supadmin_ids->length ();
 
-  for (CORBA::ULong j = 0; j < length; ++j)
+  for (CORBA::ULong j {}; j < length; ++j)
     {
       CosNotifyChannelAdmin::SupplierAdmin_var admin =
         this->get_supplieradmin (supadmin_ids[j]);
@@ -1460,7 +1456,7 @@ TAO_MonitorEventChannel::destroy_supplier (
                   return true;
                 }
             }
-          catch(const CosNotifyChannelAdmin::ProxyNotFound&)
+          catch(CosNotifyChannelAdmin::ProxyNotFound const&)
             {
             }
         }

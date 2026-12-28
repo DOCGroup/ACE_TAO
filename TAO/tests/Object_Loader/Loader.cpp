@@ -1,9 +1,7 @@
 #include "Loader.h"
 #include "Test_i.h"
 
-Loader::Loader ()
-{
-}
+Loader::Loader () = default;
 
 CORBA::Object_ptr
 Loader::create_object (CORBA::ORB_ptr orb,
@@ -23,7 +21,7 @@ Loader::create_object (CORBA::ORB_ptr orb,
 
       mgr->activate ();
 
-      Test_i *test = 0;
+      Test_i *test {};
       ACE_NEW_RETURN (test, Test_i (poa.in ()),
                       CORBA::Object::_nil ());
 
@@ -35,13 +33,11 @@ Loader::create_object (CORBA::ORB_ptr orb,
 
       return obj._retn ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
     }
   return CORBA::Object::_nil ();
 }
-
-// ****************************************************************
 
 #if 0
 ACE_STATIC_SVC_DEFINE (Loader,

@@ -7,17 +7,19 @@
 #include "ace/OS_NS_sys_time.h"
 
 int
-Checkpoint_Client_i::run (const char *name,
+Checkpoint_Client_i::run (char const *name,
                           int argc,
                           ACE_TCHAR *argv[])
 {
   // Initialize the client (read ior...).
   if (checkpoint.init (name,argc, argv) == -1)
+  {
     return -1;
+  }
 
   // Set random seed
-  ACE_Time_Value now (ACE_OS::gettimeofday ());
-  ACE_OS::srand ((unsigned int) now.sec () );
+  ACE_Time_Value const now (ACE_OS::gettimeofday ());
+  ACE_OS::srand (static_cast<unsigned int> (now.sec ()) );
 
 
   try
@@ -58,13 +60,12 @@ Checkpoint_Client_i::run (const char *name,
 
 
       int urgent = (random_number (0,2) > 1) ? 1 : 0;
-      const char *a_text = (random_number (0,2) > 1) ? "Coffee is cold."
+      char const *a_text = (random_number (0,2) > 1) ? "Coffee is cold."
                                                      : "I want pasta.";
       Log_Msg_var l_e (static_cast<Log_Msg*> (new Log_Msg_impl (urgent, a_text)));
       l_e->origin_id_ (JONAS);
       l_e->do_print ();
       checkpoint->put_event (l_e);
-
 
       ACE_DEBUG ((LM_DEBUG, "\nNow getting the alarms:\n"));
 
@@ -76,9 +77,11 @@ Checkpoint_Client_i::run (const char *name,
         }
 
       if (checkpoint.shutdown () == 1)
+      {
         checkpoint->shutdown ();
+      }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("\n Exception in RMI");
       return -1;
@@ -87,13 +90,11 @@ Checkpoint_Client_i::run (const char *name,
   return 0;
 }
 
-// Constructor.
 Checkpoint_Client_i::Checkpoint_Client_i ()
 {
   //no-op
 }
 
-//Destructor.
 Checkpoint_Client_i::~Checkpoint_Client_i ()
 {
   //no-op
@@ -103,7 +104,7 @@ Checkpoint_Client_i::~Checkpoint_Client_i ()
 // A random number in the range of min to max.
 CORBA::Float random_number (double min, double max)
 {
-  double range = max - min;
+  double const range = max - min;
   return static_cast<CORBA::Float> ((min + (range * ACE_OS::rand () / (RAND_MAX + 1.0))));
 }
 

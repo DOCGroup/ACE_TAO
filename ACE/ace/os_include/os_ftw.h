@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_ftw.h
- *
- *  file tree traversal
- *
+ *  @file os_ftw.h
+ *  @brief file tree traversal
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_FTW_H
 #define ACE_OS_INCLUDE_OS_FTW_H

@@ -4,6 +4,7 @@
 #include "ace/SString.h"
 #include "ace/OS_NS_string.h"
 #include "ace/Truncate.h"
+#include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -11,9 +12,9 @@ ACE_NS_String::~ACE_NS_String ()
 {
   if (this->delete_rep_)
 #if defined (ACE_HAS_ALLOC_HOOKS)
-    ACE_Allocator::instance()->free(this->rep_);
+      ACE_Allocator::instance()->free (this->rep_);
 #else
-    delete [] this->rep_;
+      delete [] this->rep_;
 #endif /* ACE_HAS_ALLOC_HOOKS */
 }
 
@@ -42,8 +43,7 @@ char *
 ACE_NS_String::char_rep () const
 {
   ACE_TRACE ("ACE_NS_String::char_rep");
-  ACE_NS_WString w_string (this->rep_,
-                           (this->len_ / sizeof (ACE_WCHAR_T)) - 1);
+  ACE_NS_WString const w_string (this->rep_, (this->len_ / sizeof (ACE_WCHAR_T)) - 1);
   return w_string.char_rep ();
 }
 
@@ -55,7 +55,7 @@ ACE_NS_String::ACE_NS_String ()
   ACE_TRACE ("ACE_NS_String::ACE_NS_String");
 }
 
-ACE_NS_String::ACE_NS_String (const ACE_NS_WString &s)
+ACE_NS_String::ACE_NS_String (ACE_NS_WString const &s)
   : len_ ((s.length () + 1) * sizeof (ACE_WCHAR_T)),
     rep_ (s.rep ()),
     delete_rep_ (true)
@@ -64,7 +64,7 @@ ACE_NS_String::ACE_NS_String (const ACE_NS_WString &s)
 }
 
 int
-ACE_NS_String::strstr (const ACE_NS_String &s) const
+ACE_NS_String::strstr (ACE_NS_String const &s) const
 {
   ACE_TRACE ("ACE_NS_String::strstr");
 
@@ -77,8 +77,8 @@ ACE_NS_String::strstr (const ACE_NS_String &s) const
   else
     {
       // They're smaller than we are...
-      const size_t len = (this->len_ - s.len_) / sizeof (ACE_WCHAR_T);
-      const size_t pat_len = s.len_ / sizeof (ACE_WCHAR_T) - 1;
+      size_t const len = (this->len_ - s.len_) / sizeof (ACE_WCHAR_T);
+      size_t const pat_len = s.len_ / sizeof (ACE_WCHAR_T) - 1;
 
       for (size_t i = 0; i <= len; ++i)
         {
@@ -86,7 +86,9 @@ ACE_NS_String::strstr (const ACE_NS_String &s) const
 
           for (j = 0; j < pat_len; ++j)
             if (this->rep_[i + j] != s.rep_[j])
-              break;
+              {
+                break;
+              }
 
           if (j == pat_len)
             // Found a match!  Return the index.
@@ -98,7 +100,7 @@ ACE_NS_String::strstr (const ACE_NS_String &s) const
 }
 
 bool
-ACE_NS_String::operator == (const ACE_NS_String &s) const
+ACE_NS_String::operator == (ACE_NS_String const &s) const
 {
   ACE_TRACE ("ACE_NS_String::operator ==");
   return this->len_ == s.len_
@@ -107,21 +109,21 @@ ACE_NS_String::operator == (const ACE_NS_String &s) const
 }
 
 bool
-ACE_NS_String::operator != (const ACE_NS_String &s) const
+ACE_NS_String::operator != (ACE_NS_String const &s) const
 {
   ACE_TRACE ("ACE_NS_String::operator !=");
   return !this->operator == (s);
 }
 
 ACE_NS_String::ACE_NS_String (ACE_WCHAR_T *dst,
-                              const ACE_WCHAR_T *src,
+                              ACE_WCHAR_T const *src,
                               size_t bytes)
   : len_ (bytes),
     rep_ (dst),
     delete_rep_ (false)
 {
   ACE_TRACE ("ACE_NS_String::ACE_NS_String");
-  ACE_OS::memcpy (this->rep_, src, bytes);
+  std::memcpy (this->rep_, src, bytes);
 }
 
 u_long
@@ -138,7 +140,7 @@ ACE_NS_Internal::ACE_NS_Internal ()
 {
 }
 
-ACE_NS_Internal::ACE_NS_Internal (ACE_NS_String &value, const char *type)
+ACE_NS_Internal::ACE_NS_Internal (ACE_NS_String &value, char const *type)
   : value_ (value),
     type_ (type)
 {
@@ -146,7 +148,7 @@ ACE_NS_Internal::ACE_NS_Internal (ACE_NS_String &value, const char *type)
 }
 
 bool
-ACE_NS_Internal::operator == (const ACE_NS_Internal &s) const
+ACE_NS_Internal::operator == (ACE_NS_Internal const &s) const
 {
   ACE_TRACE ("ACE_NS_Internal::operator ==");
   return this->value_ == s.value_;
@@ -159,7 +161,7 @@ ACE_NS_Internal::value ()
   return this->value_;
 }
 
-const char *
+char const *
 ACE_NS_Internal::type ()
 {
   ACE_TRACE ("ACE_NS_Internal::type");

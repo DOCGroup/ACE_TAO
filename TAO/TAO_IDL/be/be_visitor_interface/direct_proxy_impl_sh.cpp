@@ -7,40 +7,25 @@ be_visitor_interface_direct_proxy_impl_sh (be_visitor_context *ctx)
   // No-Op.
 }
 
-be_visitor_interface_direct_proxy_impl_sh::
-~be_visitor_interface_direct_proxy_impl_sh ()
-{
-  // No-Op.
-}
-
 int
 be_visitor_interface_direct_proxy_impl_sh::visit_interface (
-    be_interface *node
-  )
+    be_interface *node)
 {
   TAO_OutStream *os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
-  *os << be_nl_2
-      << "///////////////////////////////////////////////////////////////////////"
-      << be_nl
-      << "//                    Direct  Impl. Declaration" << be_nl
-      << "//" << be_nl_2;
-
   // Generate Class Declaration.
-  *os << "class " << be_global->skel_export_macro ()
+  *os << be_nl_2 << "class " << be_global->skel_export_macro ()
       << " " << node->direct_proxy_impl_name ();
 
   bool first_concrete = true;
 
   if (node->n_inherits () > 0)
     {
-      AST_Type *parent = nullptr;
-
       for (int i = 0; i < node->n_inherits (); ++i)
         {
-          parent = node->inherits ()[i];
+          AST_Type * const parent = node->inherits ()[i];
 
           if (parent->is_abstract ())
             {
@@ -75,7 +60,6 @@ be_visitor_interface_direct_proxy_impl_sh::visit_interface (
   *os << be_nl
       << "{" << be_nl << "public:" << be_idt_nl;
 
-  // Dtor
   *os << "virtual ~" << node->direct_proxy_impl_name () << " ();";
 
   if (this->visit_scope (node) == -1)
@@ -88,11 +72,7 @@ be_visitor_interface_direct_proxy_impl_sh::visit_interface (
     }
 
   *os << be_uidt_nl
-      << "};" << be_nl_2
-      << "//" << be_nl
-      << "//                Direct  Proxy Impl. Declaration" << be_nl
-      << "///////////////////////////////////////////////////////////////////////"
-      << be_nl_2;
+      << "};" << be_nl_2;
 
   return 0;
 }
@@ -101,15 +81,13 @@ int
 be_visitor_interface_direct_proxy_impl_sh::gen_abstract_ops_helper (
     be_interface *node,
     be_interface *base,
-    TAO_OutStream *os
-  )
+    TAO_OutStream *os)
 {
   if (!base->is_abstract ())
     {
       return 0;
     }
 
-  AST_Decl *d = nullptr;
   be_visitor_context ctx;
   ctx.stream (os);
   ctx.state (TAO_CodeGen::TAO_INTERFACE_DIRECT_PROXY_IMPL_SH);
@@ -118,7 +96,7 @@ be_visitor_interface_direct_proxy_impl_sh::gen_abstract_ops_helper (
        !si.is_done ();
        si.next ())
     {
-      d = si.item ();
+      AST_Decl * const d = si.item ();
 
       if (d == nullptr)
         {

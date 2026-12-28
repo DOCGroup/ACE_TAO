@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 #ifndef NAMING_CONTEXT_H
 #define NAMING_CONTEXT_H
 
@@ -10,18 +9,18 @@
 class Naming_Context : public ACE_Naming_Context
 {
 public:
-  typedef ACE_Naming_Context inherited;
+  using inherited = ACE_Naming_Context;
 
-  int rebind (const char *name_in,
-              const char *value_in,
-              const char *type_in = "")
+  int rebind (char const *name_in,
+              char const *value_in,
+              char const *type_in = "")
   {
     return this->inherited::rebind (name_in, value_in, type_in);
   }
 
-  int rebind (const char *name_in,
+  int rebind (char const *name_in,
               float value_in,
-              const char *type_in = "")
+              char const *type_in = "")
   {
     char buf[BUFSIZ];
     ACE_OS::sprintf (buf, "%2f", value_in);
@@ -30,9 +29,9 @@ public:
                                     type_in);
   }
 
-  int rebind (const char *name_in,
+  int rebind (char const *name_in,
               int value_in,
-              const char *type_in = "")
+              char const *type_in = "")
   {
     char buf[BUFSIZ];
     ACE_OS::sprintf (buf, "%d", value_in );
@@ -43,15 +42,15 @@ public:
   // Listing 1
 
   // Listing 2 code/ch21
-  Name_Binding *fetch (const char *name)
+  Name_Binding *fetch (char const *name)
   {
-    ACE_NS_WString value;
-    char *type = 0;
+    ACE_NS_WString value {};
+    char *type {};
 
     if (this->resolve (name, value, type) != 0 ||
         value.length () < 1)
       {
-        return 0;
+        return nullptr;
       }
 
     Name_Binding *rval =

@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file LB_Component.h
- *
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef TAO_LB_COMPONENT_H
 #define TAO_LB_COMPONENT_H
@@ -41,16 +36,16 @@ class TAO_LoadBalancing_Export TAO_LB_Component
 {
 public:
   /// Initializes object when dynamic linking occurs.
-  virtual int init (int argc, ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR * argv[]) override;
 
   /// Terminates object when dynamic unlinking occurs.
-  virtual int fini ();
+  int fini () override;
 
 protected:
   /// Register the LB_Component's ORBInitializer.
-  int register_orb_initializer (const CORBA::StringSeq & object_groups,
-                                const CORBA::StringSeq & repository_ids,
-                                const char * location);
+  int register_orb_initializer (CORBA::StringSeq const & object_groups,
+                                CORBA::StringSeq const & repository_ids,
+                                char const * location);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
@@ -58,7 +53,6 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_LoadBalancing, TAO_LB_Component)
 ACE_STATIC_SVC_REQUIRE (TAO_LB_Component)
 ACE_FACTORY_DECLARE (TAO_LoadBalancing, TAO_LB_Component)
-
 
 #include /**/ "ace/post.h"
 

@@ -1,10 +1,9 @@
-// -*- C++ -*-
 #include "Server_ORBInitializer.h"
 #include "Interceptor_Type.h"
 #include "server_interceptors.h"
 
 Server_ORBInitializer::Server_ORBInitializer (int interceptor_type)
-  :  interceptor_type_ (interceptor_type)
+  : interceptor_type_ (interceptor_type)
 {
 }
 
@@ -53,7 +52,7 @@ Server_ORBInitializer::post_init (
       }
     }
 
-  PortableInterceptor::ServerRequestInterceptor_var interceptor = tmp;
+  PortableInterceptor::ServerRequestInterceptor_var const interceptor = tmp;
 
   info->add_server_request_interceptor (interceptor.in ());
 }

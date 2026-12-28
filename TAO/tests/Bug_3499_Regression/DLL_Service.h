@@ -7,10 +7,13 @@ class ACE_DLL_SERVICE_Export ACE_DLL_Service
 {
 public:
   ACE_DLL_Service ();
-
   virtual ~ACE_DLL_Service ();
+  ACE_DLL_Service (ACE_DLL_Service const &) = delete;
+  ACE_DLL_Service (ACE_DLL_Service &&) = delete;
+  ACE_DLL_Service &operator= (ACE_DLL_Service const &) = delete;
+  ACE_DLL_Service &operator= (ACE_DLL_Service &&) = delete;
 
-  virtual int init (int , ACE_TCHAR * []);
+  virtual int init (int, ACE_TCHAR *[]);
 
   virtual int fini ();
 
@@ -24,7 +27,7 @@ public:
 #define ACE_DLL_SERVICE_IMPL(classname, symbol) \
   ACE_DLL_Service * symbol () \
   { \
-    classname * service = 0; \
+    classname * service {}; \
     ACE_NEW_RETURN (service, classname (), 0); \
     return service; \
   }

@@ -41,15 +41,15 @@ int
 Benchmark_Method_Base::exec (ACE_Service_Repository_Iterator *sri)
 {
   sri->advance ();
-  for (const ACE_Service_Type *sr;
+  for (ACE_Service_Type const *sr;
        sri->next (sr) != 0;
        sri->advance ())
     {
       // This would greatly benefit from RTTI typesafe downcasting...
-      const ACE_Service_Type_Impl *type = sr->type ();
+      ACE_Service_Type_Impl const *type = sr->type ();
       const void *obj = type->object ();
-      ACE_Service_Object *so = (ACE_Service_Object *) obj;
-      Benchmark_Base *bp = (Benchmark_Base *) so;
+      ACE_Service_Object * const so = static_cast<ACE_Service_Object *> (const_cast<void *> (obj));
+      Benchmark_Base * const bp = static_cast<Benchmark_Base *> (so);
 
       if (this->valid_test_object (bp))
         {
@@ -60,7 +60,9 @@ Benchmark_Method_Base::exec (ACE_Service_Repository_Iterator *sri)
           notused = notused;
         }
       else
+      {
         return 0;
+      }
     }
   return 0;
 }

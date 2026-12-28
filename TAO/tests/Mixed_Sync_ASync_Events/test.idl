@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    test.idl
- *
- *  IDL description of the Test interface
- *
+ *  @file test.idl
+ *  @brief IDL description of the Test interface
  *  @author Martin Corino <mcorino@remedy.nl>
  */
-//=============================================================================
 
 module A
   {

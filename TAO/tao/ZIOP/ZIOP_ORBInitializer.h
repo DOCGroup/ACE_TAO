@@ -1,13 +1,7 @@
-// -*- C -*-
-
-//=============================================================================
 /**
  *  @file ZIOP_ORBInitializer.h
- *
 *  @author  Johnny Willemsen
  */
-//=============================================================================
-
 
 #ifndef TAO_ZIOP_ORB_INITIALIZER_H
 #define TAO_ZIOP_ORB_INITIALIZER_H
@@ -43,7 +37,12 @@ class TAO_ZIOP_ORBInitializer
     public virtual ::CORBA::LocalObject
 {
 public:
-  TAO_ZIOP_ORBInitializer (TAO_ZIOP_Loader* loader);
+  TAO_ZIOP_ORBInitializer () = delete;
+  explicit TAO_ZIOP_ORBInitializer (TAO_ZIOP_Loader *loader);
+  TAO_ZIOP_ORBInitializer (TAO_ZIOP_ORBInitializer const &) = delete;
+  TAO_ZIOP_ORBInitializer &operator= (TAO_ZIOP_ORBInitializer const &) = delete;
+  TAO_ZIOP_ORBInitializer (TAO_ZIOP_ORBInitializer &&) = delete;
+  TAO_ZIOP_ORBInitializer &operator= (TAO_ZIOP_ORBInitializer &&) = delete;
 
   /**
    * @name PortableInterceptor::ORBInitializer Methods
@@ -51,17 +50,17 @@ public:
    * The following methods are required by the
    * PortableInterceptor::ORBInitializer interface.
    */
-  //@{
-  virtual void pre_init (PortableInterceptor::ORBInitInfo_ptr info);
+  /// @{
+  void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
-  virtual void post_init (PortableInterceptor::ORBInitInfo_ptr info);
-  //@}
+  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
+  /// @}
 
 private:
   /// Register policy factories.
   void register_policy_factories (PortableInterceptor::ORBInitInfo_ptr info);
 
-  TAO_ZIOP_Loader* loader_;
+  TAO_ZIOP_Loader *loader_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

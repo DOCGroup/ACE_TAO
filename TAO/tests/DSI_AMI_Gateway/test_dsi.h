@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file   test_dsi.h
- *
+ *  @file test_dsi.h
  *  @author Carlos O'Ryan
  */
-//=============================================================================
-
 
 #ifndef TAO_DSI_GATEWAY_TEST_DSI_H
 #define TAO_DSI_GATEWAY_TEST_DSI_H
@@ -27,33 +22,34 @@
 class DSI_Simple_Server : public TAO_DynamicImplementation
 {
 public:
-  /// ctor
   DSI_Simple_Server (CORBA::ORB_ptr orb,
                      CORBA::Object_ptr target,
                      PortableServer::POA_ptr poa);
+  DSI_Simple_Server (DSI_Simple_Server const &) = delete;
+  DSI_Simple_Server (DSI_Simple_Server &&) = delete;
+  DSI_Simple_Server &operator= (DSI_Simple_Server const &) = delete;
+  DSI_Simple_Server &operator= (DSI_Simple_Server &&) = delete;
 
   /**
    * Turns around and calls invoke, but using AMH style handler
-   * = The DynamicImplementation methods.
-   *
    */
-  virtual void _dispatch (TAO_ServerRequest &request,
-                          TAO::Portable_Server::Servant_Upcall *context);
+  void _dispatch (TAO_ServerRequest &request,
+                  TAO::Portable_Server::Servant_Upcall *context) override;
 
-  // we need this because it is a pure virtual method in
-  // its parent class
-  virtual void invoke (CORBA::ServerRequest_ptr request);
+  /// we need this because it is a pure virtual method in
+  /// its parent class
+  void invoke (CORBA::ServerRequest_ptr request) override;
   virtual void invoke (CORBA::ServerRequest_ptr request,
                        TAO_AMH_DSI_Response_Handler_ptr rh);
 
-  virtual CORBA::RepositoryId _primary_interface (
-      const PortableServer::ObjectId &oid,
-      PortableServer::POA_ptr poa);
+  CORBA::RepositoryId _primary_interface (
+      PortableServer::ObjectId const &oid,
+      PortableServer::POA_ptr poa) override;
 
-  virtual PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
 private:
-  /// The ORB
+  /// The ORB.
   CORBA::ORB_var orb_;
 
   /// Target object, forward requests to it...

@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #ifndef SIMPLE_H
 #define SIMPLE_H
 
@@ -15,14 +14,17 @@ class Simple
 {
 public:
   Simple (int server_id);
-  /// Constructor
+  Simple (Simple const &) = delete;
+  Simple &operator= (Simple const &) = delete;
+  Simple (Simple &&) = delete;
+  Simple &operator= (Simple &&) = delete;
 
   /// Default _non_existent: always returns false.
-  virtual CORBA::Boolean _non_existent ();
+  CORBA::Boolean _non_existent () override;
 
-  virtual char * get_string ();
+  char* get_string () override;
 
-  virtual void exit ();
+  void exit () override;
 
 private:
   int server_id_;

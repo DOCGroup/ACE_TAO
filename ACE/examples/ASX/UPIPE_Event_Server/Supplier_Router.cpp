@@ -7,12 +7,12 @@
 
 #if defined (ACE_HAS_THREADS)
 
-typedef Acceptor_Factory<Supplier_Handler, SUPPLIER_KEY> SUPPLIER_FACTORY;
+using SUPPLIER_FACTORY = Acceptor_Factory<Supplier_Handler, SUPPLIER_KEY>;
 
 int
 Supplier_Handler::open (void *a)
 {
-  SUPPLIER_FACTORY *af = (SUPPLIER_FACTORY *) a;
+  SUPPLIER_FACTORY *af = static_cast<SUPPLIER_FACTORY *> (a);
   this->router_task_ = af->router ();
   return this->Peer_Handler<SUPPLIER_ROUTER, SUPPLIER_KEY>::open (a);
 }
@@ -36,15 +36,19 @@ Supplier_Router::svc ()
 {
   ACE_ASSERT (this->is_writer ());
 
-  ACE_Message_Block *message_block = 0;
+  ACE_Message_Block *message_block {};
 
   if (options.debug ())
+  {
     ACE_DEBUG ((LM_DEBUG, "(%t) starting svc in %s\n", this->name ()));
+  }
 
   while (this->getq (message_block) > 0)
   {
     if (this->put_next (message_block) == -1)
+    {
       ACE_ERROR_RETURN ((LM_ERROR, "(%t) put_next failed in %s\n", this->name ()), -1);
+    }
   }
 
   return 0;
@@ -60,10 +64,12 @@ Supplier_Router::open (void *)
 
   argv[0] = (ACE_TCHAR *)this->name ();
   argv[1] = (ACE_TCHAR *)options.supplier_file ();
-  argv[2] = 0;
+  argv[2] = nullptr;
 
   if (this->init (1, &argv[1]) == -1)
+  {
     return -1;
+  }
 
   // Make this an active object.
   //   return this->activate (options.t_flags ());
@@ -109,11 +115,13 @@ Supplier_Router::info (ACE_TCHAR **strp, size_t length) const
 {
   ACE_TCHAR       buf[BUFSIZ];
   ACE_UPIPE_Addr  addr;
-  const ACE_TCHAR *module_name = this->name ();
+  ACE_TCHAR const * const module_name = this->name ();
   ACE_UPIPE_Acceptor &sa = (ACE_UPIPE_Acceptor &) *this->acceptor_;
 
   if (sa.get_local_addr (addr) == -1)
+  {
     return -1;
+  }
 
   ACE_OS::sprintf (buf,
                    ACE_TEXT ("%") ACE_TEXT_PRIs
@@ -122,10 +130,14 @@ Supplier_Router::info (ACE_TCHAR **strp, size_t length) const
                    module_name, ACE_TEXT ("upipe"),
                    ACE_TEXT ("# supplier router\n"));
 
-  if (*strp == 0 && (*strp = ACE_OS::strdup (module_name)) == 0)
+  if (*strp == nullptr && (*strp = ACE_OS::strdup (module_name)) == nullptr)
+  {
     return -1;
+  }
   else
+  {
     ACE_OS::strncpy (*strp, module_name, length);
+  }
 
   return ACE_Utils::truncate_cast<int> (ACE_OS::strlen (module_name));
 }

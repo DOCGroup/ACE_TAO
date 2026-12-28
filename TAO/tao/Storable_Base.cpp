@@ -1,12 +1,9 @@
-//=============================================================================
 /**
- *  @file   Storable_Base.cpp
- *
+ *  @file Storable_Base.cpp
  *  @author Bruce Trask <trask_b@ociweb.com>
  *  @author Chanaka Liyanaarachchi <chanaka@ociweb.com>
  *  @author Byron Harris <harrisb@ociweb.com>
  */
-//=============================================================================
 
 #include "tao/Storable_Base.h"
 
@@ -40,15 +37,23 @@ TAO::Storable_Base::state_as_string (Storable_State state)
 {
   ACE_CString state_string;
   if (state == goodbit)
-    state_string = "goodbit";
+    {
+      state_string = "goodbit";
+    }
   else
     {
       if (state & badbit)
-        state_string = "badbit ";
+        {
+          state_string = "badbit ";
+        }
       if (state & eofbit)
-        state_string += "eofbit ";
+        {
+          state_string += "eofbit ";
+        }
       if (state & failbit)
-        state_string += "failbit";
+        {
+          state_string += "failbit";
+        }
     }
   return state_string;
 }
@@ -59,10 +64,7 @@ Storable_Exception (const ACE_CString & file_name)
 {
 }
 
-TAO::Storable_Exception::
-~Storable_Exception ()
-{
-}
+TAO::Storable_Exception::~Storable_Exception () = default;
 
 const ACE_CString &
 TAO::Storable_Exception::get_file_name () const
@@ -84,7 +86,6 @@ TAO::Storable_Read_Exception::get_state () const
   return storable_state_;
 }
 
-
 TAO::Storable_Write_Exception::
 Storable_Write_Exception (Storable_Base::Storable_State state,
                           const ACE_CString & file_name)
@@ -98,6 +99,5 @@ TAO::Storable_Write_Exception::get_state () const
 {
   return storable_state_;
 }
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL

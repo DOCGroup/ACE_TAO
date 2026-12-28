@@ -1,17 +1,15 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    BPR_Drivers.h
+ *  @file BPR_Drivers.h
  *
- *  This code builds abstractions to factor out common code from
+ *  @brief This code builds abstractions to factor out common code from
  *  the different possible implementations of the Timer_Queue based
  *  bounded packet relay example.
  *
- *  @author Chris Gill           <cdgill@cs.wustl.edu>  and Douglas C. Schmidt   <d.schmidt@vanderbilt.edu> Based on the Timer Queue Test example written by Carlos O'Ryan        <coryan@cs.wustl.edu>  and Douglas C. Schmidt   <d.schmidt@vanderbilt.edu> and Sergio Flores-Gaitan <sergio@cs.wustl.edu>
+ *  @author Chris Gill <cdgill@cs.wustl.edu> and Douglas C. Schmidt
+ *          <d.schmidt@vanderbilt.edu>. Based on Timer Queue Test by Carlos O'Ryan
+ *          <coryan@cs.wustl.edu>, Douglas C. Schmidt <d.schmidt@vanderbilt.edu>,
+ *          and Sergio Flores-Gaitan <sergio@cs.wustl.edu>.
  */
-//=============================================================================
-
 
 #ifndef _BPR_DRIVERS_H_
 #define _BPR_DRIVERS_H_
@@ -46,7 +44,8 @@ class Output_Device_Wrapper_Base;
 class Bounded_Packet_Relay
 {
 public:
-  // = Enumerates possible status values for a transmission.
+  /// @name Transmission status
+  /// @{
   enum Transmission_Status
   {
     UN_INITIALIZED,
@@ -56,6 +55,7 @@ public:
     CANCELLED,
     ERROR_DETECTED
   };
+  /// @}
 
   enum Queue_Defaults
   {
@@ -64,15 +64,16 @@ public:
   };
 
   /// Command entry point type definition.
-  typedef int (Bounded_Packet_Relay::*ACTION) (void *);
+  using ACTION = int (Bounded_Packet_Relay::*) (void *);
 
-  /// Constructor.
   Bounded_Packet_Relay (ACE_Thread_Manager *input_task_mgr,
                         Input_Device_Wrapper_Base *input_wrapper,
                         Output_Device_Wrapper_Base *output_wrapper);
-
-  /// Destructor.
   virtual ~Bounded_Packet_Relay ();
+  Bounded_Packet_Relay (Bounded_Packet_Relay const &) = delete;
+  Bounded_Packet_Relay (Bounded_Packet_Relay &&) = delete;
+  Bounded_Packet_Relay &operator= (Bounded_Packet_Relay const &) = delete;
+  Bounded_Packet_Relay &operator= (Bounded_Packet_Relay &&) = delete;
 
   /// Requests output be sent to output device.
   int send_input ();
@@ -87,8 +88,6 @@ public:
 
   /// Requests a report of statistics from the last transmission.
   int report_statistics ();
-
-  // = Command accessible entry points.
 
   /// Public entry point to which to push input.
   int receive_input (void *);
@@ -114,13 +113,13 @@ private:
   int is_active_;
 
   /// Thread manager for the input device task.
-  ACE_Thread_Manager * input_task_mgr_;
+  ACE_Thread_Manager *input_task_mgr_ {};
 
   /// Pointer to the input device wrapper.
-  Input_Device_Wrapper_Base * input_wrapper_;
+  Input_Device_Wrapper_Base *input_wrapper_ {};
 
   /// Pointer to the output device wrapper.
-  Output_Device_Wrapper_Base * output_wrapper_;
+  Output_Device_Wrapper_Base *output_wrapper_ {};
 
   /// Queue used to buffer input messages.
   ACE_Message_Queue<ACE_SYNCH> queue_;
@@ -138,22 +137,22 @@ private:
   // = Transmission Statistics
 
   /// Returns string corresponding to current status.
-  const char *status_msg ();
+  char const *status_msg ();
 
   /// Number of transmissions sent.
-  u_long transmission_number_;
+  u_long transmission_number_ {};
 
   /// Count of packets sent in the most recent transmission.
-  u_long packets_sent_;
+  u_long packets_sent_ {};
 
   /// Status of the current or most recent transmission.
   Transmission_Status status_;
 
   /// Start time of the most recent transmission.
-  ACE_Time_Value transmission_start_;
+  ACE_Time_Value transmission_start_ {};
 
   /// Ending time of the most recent transmission.
-  ACE_Time_Value transmission_end_;
+  ACE_Time_Value transmission_end_ {};
 };
 
 /**
@@ -182,11 +181,12 @@ private:
 class Input_Device_Wrapper_Base : public ACE_Task_Base
 {
 public:
-  /// Constructor.
   Input_Device_Wrapper_Base (ACE_Thread_Manager *input_task_mgr);
-
-  /// Destructor.
-  virtual ~Input_Device_Wrapper_Base ();
+  ~Input_Device_Wrapper_Base () override;
+  Input_Device_Wrapper_Base (Input_Device_Wrapper_Base const &) = delete;
+  Input_Device_Wrapper_Base (Input_Device_Wrapper_Base &&) = delete;
+  Input_Device_Wrapper_Base &operator= (Input_Device_Wrapper_Base const &) = delete;
+  Input_Device_Wrapper_Base &operator= (Input_Device_Wrapper_Base &&) = delete;
 
   /// Sets send input message command in the input device driver
   /// object.
@@ -206,7 +206,7 @@ public:
   int request_stop ();
 
   /// This method runs the input device loop in the new thread.
-  virtual int svc ();
+  int svc () override;
 
   /// Provides an abstract interface to allow modifying device
   /// settings.
@@ -225,7 +225,7 @@ protected:
   virtual int send_input_message (ACE_Message_Block *);
 
   /// Send newly created input message.
-  ACE_Command_Base *send_input_msg_cmd_;
+  ACE_Command_Base *send_input_msg_cmd_ {};
 
   /// Period between when input values are produced (usecs).
   u_long input_period_;
@@ -239,11 +239,11 @@ protected:
 
   /// Count of messages to send before stopping (-1 indicates the
   /// device should not stop).
-  long send_count_;
+  long send_count_ {};
 
   /// Currently remaining count of messages to send before stopping
   /// (-1 indicates the device should not stop).
-  long current_count_;
+  long current_count_ {};
 };
 
 /**

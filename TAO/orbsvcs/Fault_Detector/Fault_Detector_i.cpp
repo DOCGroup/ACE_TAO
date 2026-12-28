@@ -1,14 +1,11 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file    Fault_Detector_i.cpp
+ *  @file Fault_Detector_i.cpp
  *
- *  This file is part of Fault Tolerant CORBA.
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  This file implements the Fault_Detector_i class as declared in Fault_Detector_i.h.
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 #include "orbsvcs/Log_Macros.h"
 #include "Fault_Detector_i.h"
 #include "FT_FaultDetectorFactory_i.h"
@@ -20,7 +17,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 // Fault_Detector_i static data
 
 ACE_Time_Value TAO::Fault_Detector_i::sleep_time_(1,0);
-
 
 /////////////////////////////////////////
 // Fault_Detector_i public static methods
@@ -39,7 +35,7 @@ TAO::Fault_Detector_i::Fault_Detector_i (
       FT::FaultNotifier_ptr & notifier,
       FT::PullMonitorable_ptr & monitorable,
       FT::FTDomainId domain_id,
-      const PortableGroup::Location & object_location,
+      PortableGroup::Location const & object_location,
       PortableGroup::TypeId object_type,
       PortableGroup::ObjectGroupId group_id
       )
@@ -59,13 +55,10 @@ TAO::Fault_Detector_i::Fault_Detector_i (
     ));
 }
 
-TAO::Fault_Detector_i::~Fault_Detector_i ()
-{
-}
+TAO::Fault_Detector_i::~Fault_Detector_i () = default;
 
 ////////////////////////////////////
 // Fault_Detector_i public interface
-
 
 void TAO::Fault_Detector_i::request_quit()
 {
@@ -104,7 +97,7 @@ void TAO::Fault_Detector_i::run()
         this->quit_requested_ = 1;
       }
     }
-    catch (const CORBA::Exception&)// todo refine this
+    catch (CORBA::Exception const &) // todo refine this
     {
       ORBSVCS_ERROR ((LM_ERROR,
         "FaultDetector FAULT: exception.\n"
@@ -125,10 +118,10 @@ void TAO::Fault_Detector_i::notify()
 {
   CosNotification::StructuredEvent_var vEvent;
   ACE_NEW_NORETURN(vEvent, CosNotification::StructuredEvent );
-  if (vEvent.ptr() != 0)
+  if (vEvent.ptr() != nullptr)
   {
     CORBA::ULong length = 2;
-    if( this->object_type_ != 0)
+    if( this->object_type_ != nullptr)
     {
       length = 3;
       if (this->group_id_!= 0)
@@ -144,7 +137,7 @@ void TAO::Fault_Detector_i::notify()
     (vEvent->filterable_data[0].value) <<= this->domain_id_;
     vEvent->filterable_data[1].name = FT::FT_LOCATION;
     (vEvent->filterable_data[1].value) <<= this->object_location_;
-    if (this->object_type_!= 0)
+    if (this->object_type_ != nullptr)
     {
       vEvent->filterable_data[2].name = FT::FT_TYPE_ID;
       (vEvent->filterable_data[2].value) <<= this->object_type_;
@@ -170,7 +163,7 @@ void TAO::Fault_Detector_i::notify()
         ));
       }
     }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Fault Detector cannot send notification.");
     }
@@ -183,7 +176,6 @@ void TAO::Fault_Detector_i::notify()
   }
 }
 
-
 /////////////////////////////////////////////////////////
 // Fault_Detector_i private static implementation methods
 
@@ -192,7 +184,7 @@ ACE_THR_FUNC_RETURN TAO::Fault_Detector_i::thr_func (void * arg)
 {
   TAO::Fault_Detector_i * detector = static_cast<TAO::Fault_Detector_i * > (arg);
   detector->run ();
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

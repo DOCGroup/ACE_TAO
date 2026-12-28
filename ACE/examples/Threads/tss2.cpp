@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    tss2.cpp
+ *  @file tss2.cpp
  *
- *   This program tests various features of ACE_Thread and the
- *   thread-specific storage variant of <ACE_Singleton>.
+ *   @brief This program tests various features of ACE_Thread and the
+ *   thread-specific storage variant of @c ACE_Singleton.
  *
  *  @author Prashant Jain and Doug Schmidt
  */
-//=============================================================================
-
 
 #include "ace/OS_main.h"
 #include "ace/Thread.h"
@@ -63,7 +59,7 @@ Test_Task::~Test_Task ()
   Test_Task::wait_count_--;
 }
 
-void *
+ACE_THR_FUNC_RETURN
 Test_Task::svc (void *arg)
 {
   // When the thread exits this thread-specific object will be deleted
@@ -96,14 +92,16 @@ Test_Task::svc (void *arg)
 
   delete (Test_Task *) arg;
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int
 Test_Task::open (void *arg)
 {
-  if (ACE_Thread::spawn ((ACE_THR_FUNC) Test_Task::svc, arg) == -1)
+  if (ACE_Thread::spawn (Test_Task::svc, arg) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Thread::spawn"), 0);
+  }
 
   return 0;
 }
@@ -113,11 +111,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   num_tasks = argc > 1 ? ACE_OS::atoi (argv[1]) : MAX_TASKS;
 
-  Test_Task **task_arr = 0;
+  Test_Task **task_arr = nullptr;
 
   ACE_NEW_RETURN (task_arr, Test_Task *[num_tasks], -1);
 
-  for (int i = 0; i < MAX_ITERATIONS; i++)
+  for (int i = 0; i < MAX_ITERATIONS; ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) ********* iteration %d **********\n"
@@ -126,7 +124,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   Test_Task::max_count_.value ()));
       Test_Task::max_count_ = 0;
 
-      for (int j = 0; j < num_tasks; j++)
+      for (int j = 0; j < num_tasks; ++j)
         {
           ACE_NEW_RETURN (task_arr[j], Test_Task, -1);
           task_arr[j]->open (task_arr[j]);
@@ -139,7 +137,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_Thread::yield ();
 
           if (Test_Task::max_count_ != 0 )
+          {
             break;
+          }
         }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) First thread started\n"
@@ -168,7 +168,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 }
 
 ACE_SINGLETON_TEMPLATE_INSTANTIATE(ACE_TSS_Singleton, TSS_Data, ACE_SYNCH_MUTEX);
-
 
 #else
 

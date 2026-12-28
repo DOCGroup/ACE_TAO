@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file SSLIOP_OwnCredentials.h
- *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SSLIOP_OWN_CREDENTIALS_H
 #define TAO_SSLIOP_OWN_CREDENTIALS_H
@@ -34,9 +28,9 @@ namespace TAO
   namespace SSLIOP
   {
     class OwnCredentials;
-    typedef OwnCredentials* OwnCredentials_ptr;
-    typedef TAO_Pseudo_Var_T<OwnCredentials> OwnCredentials_var;
-    typedef TAO_Pseudo_Out_T<OwnCredentials> OwnCredentials_out;
+    using OwnCredentials_ptr = OwnCredentials*;
+    using OwnCredentials_var = TAO_Pseudo_Var_T<OwnCredentials>;
+    using OwnCredentials_out = TAO_Pseudo_Out_T<OwnCredentials>;
 
     /**
      * @class OwnCredentials
@@ -52,11 +46,10 @@ namespace TAO
         public virtual SSLIOP_Credentials
     {
     public:
-      typedef OwnCredentials_ptr _ptr_type;
-      typedef OwnCredentials_var _var_type;
-      typedef OwnCredentials_out _out_type;
+      using _ptr_type = OwnCredentials_ptr;
+      using _var_type = OwnCredentials_var;
+      using _out_type = OwnCredentials_out;
 
-      /// Constructor
       OwnCredentials (::X509 *cert, ::EVP_PKEY *evp);
 
       static OwnCredentials_ptr _duplicate (OwnCredentials_ptr obj);
@@ -69,9 +62,9 @@ namespace TAO
        * Methods required by the SecurityLevel3::Credentials
        * interface.
        */
-      //@{
-      SecurityLevel3::CredentialsType creds_type ();
-      //@}
+      /// @{
+      SecurityLevel3::CredentialsType creds_type () override;
+      /// @}
 
       /**
        * @name SecurityLevel3::OwnCredentials Methods
@@ -79,25 +72,23 @@ namespace TAO
        * Methods required by the SecurityLevel3::OwnCredentials
        * interface.
        */
-      //@{
-      virtual SecurityLevel3::CredsInitiator_ptr creds_initiator ();
+      /// @{
+      SecurityLevel3::CredsInitiator_ptr creds_initiator () override;
 
-      virtual SecurityLevel3::CredsAcceptor_ptr creds_acceptor ();
+      SecurityLevel3::CredsAcceptor_ptr creds_acceptor () override;
 
-      virtual void release_credentials ();
-      //@}
+      void release_credentials () override;
+      /// @}
 
     protected:
-      /// Destructor
       /**
        * Protected destructor to enforce proper memory management
        * through the reference counting mechanism.
        */
-      ~OwnCredentials ();
+      ~OwnCredentials () override;
     };
   } // End SSLIOP namespace
 }  // End TAO namespace
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

@@ -2,6 +2,7 @@
 // using the config run generated C++ header file.
 
 #include "ace/Sched_Params.h"
+#include <cstring>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_string.h"
 #include "tao/corba.h"
@@ -45,13 +46,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_Scheduler_Factory::server ();
 
       // Some useful variables for retrieving values from the scheduler.
-      RtecScheduler::RT_Info *rt_info = 0;
-      RtecScheduler::OS_Priority priority;
-      RtecScheduler::Preemption_Subpriority_t subpriority;
-      RtecScheduler::Preemption_Priority_t p_priority;
-      RtecScheduler::Dispatching_Type_t dispatching_type;
+      RtecScheduler::RT_Info* rt_info = nullptr;
+      RtecScheduler::OS_Priority priority {};
+      RtecScheduler::Preemption_Subpriority_t subpriority {};
+      RtecScheduler::Preemption_Priority_t p_priority {};
+      RtecScheduler::Dispatching_Type_t dispatching_type {};
 
-      for (int i = 0; i < infos_size; ++i)
+      for (int i {}; i < infos_size; ++i)
         {
           // Make sure the correct handle is returned by the
           // run-time scheduler's create and lookup methods.
@@ -65,9 +66,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           delete rt_info;
           rt_info = runtime_scheduler->get (infos [i].handle);
 
-          ACE_ASSERT (rt_info != 0);
-          ACE_ASSERT (ACE_OS::strcmp (rt_info->entry_point,
-                                      infos [i].entry_point) == 0);
+          ACE_ASSERT (rt_info != nullptr);
+          ACE_ASSERT (std::strcmp (rt_info->entry_point, infos [i].entry_point) == 0);
           ACE_ASSERT (rt_info->handle ==
             infos [i].handle);
           ACE_ASSERT (rt_info->worst_case_execution_time ==
@@ -127,7 +127,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_ASSERT (p_priority == infos [i].preemption_priority);
         }
 
-      for (int j = 0; j < configs_size; ++j)
+      for (int j {}; j < configs_size; ++j)
         {
           // Make sure the correct preemption priority is stored.
           ACE_ASSERT (j == configs [j].preemption_priority);
@@ -142,7 +142,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_ASSERT (dispatching_type == configs [j].dispatching_type);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("SYS_EX");
     }

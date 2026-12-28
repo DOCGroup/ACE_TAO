@@ -1,17 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    Catior_i.cpp
- *
- *  Reads stringified IORs and outputs the encoded information.
- *
+ *  @file Catior_i.cpp
+ *  @brief Reads stringified IORs and outputs the encoded information.
  *  @author   Jeff Hopper <jrhopper@cts.com>   SCIOP and Tagged component modifications by:   Jason Cohen
  *  @author Lockheed Martin ATL <jcohen@atl.lmco.com>   Split into a separate library by:   Chad Elliott <elliott_c@ociweb.com>
  */
-//=============================================================================
-
 
 #include "Catior_i.h"
+#include <cstring>
 #include "tao/Messaging_PolicyValueC.h"
 #include "tao/Messaging/Messaging_TypesC.h"
 #include "tao/ZIOP/ZIOP.h"
@@ -31,6 +26,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/Argv_Type_Converter.h"
 #include "ace/Log_Msg.h"
+#include <memory>
 
 Catior_i::Catior_i()
  : trace_depth_(0),
@@ -47,7 +43,7 @@ Catior_i::decode (const ACE_CString& aString, ACE_CString& output)
   const ACE_CString poopPrefix = ":IR:";
 
   char * str = 0;
-  CORBA::Boolean b = false;
+  CORBA::Boolean b {};
   if (aString.find (iorPrefix) == 0)
     {
       buffer_ += "Decoding an IOR:\n";
@@ -89,7 +85,6 @@ Catior_i::decode (const ACE_CString& aString, ACE_CString& output)
   return b;
 }
 
-
 CORBA::Boolean
 Catior_i::catiiop (char* string)
 {
@@ -97,7 +92,9 @@ Catior_i::catiiop (char* string)
   // removed, so we see it as an empty string.
 
   if (!string || !*string)
+  {
     return false;
+  }
 
   // Type ID not encoded in this string ... makes narrowing rather
   // expensive, though it does ensure that type-safe narrowing code
@@ -108,7 +105,7 @@ Catior_i::catiiop (char* string)
   // accept
 
   CORBA::Short iiop_version_major = 1;
-  CORBA::Short iiop_version_minor = 0;
+  CORBA::Short iiop_version_minor {};
 
   if (ACE_OS::ace_isdigit (string [0])
       && ACE_OS::ace_isdigit (string [2])
@@ -136,7 +133,7 @@ Catior_i::catiiop (char* string)
   CORBA::UShort port_number;
   char *cp = ACE_OS::strchr (string, ':');
 
-  if (cp == 0)
+  if (cp == nullptr)
     {
       throw CORBA::DATA_CONVERSION ();
     }
@@ -154,7 +151,7 @@ Catior_i::catiiop (char* string)
 
   cp = ACE_OS::strchr ((char *) string, '/');
 
-  if (cp == 0)
+  if (cp == nullptr)
     {
       throw CORBA::DATA_CONVERSION ();
     }
@@ -184,13 +181,13 @@ Catior_i::catior (char const * str)
   // Unhex the bytes, and make a CDR deencapsulation stream from the
   // resulting data.
 
-  ACE_Message_Block mb (ACE_OS::strlen (str)  / 2 + 1
+  ACE_Message_Block mb (std::strlen (str)  / 2 + 1
                         + ACE_CDR::MAX_ALIGNMENT);
-  ACE_CDR::mb_align (&mb);
+  ACE_CDR::mb_align (std::addressof (mb));
 
   char * const buffer = mb.rd_ptr ();
-  char const * tmp = (char *) str;
-  size_t len = 0;
+  char const *tmp = str;
+  size_t len {};
 
   CORBA::Boolean continue_decoding;
 
@@ -202,7 +199,9 @@ Catior_i::catior (char const * str)
       u_char byte;
 
       if (! (ACE_OS::ace_isxdigit (tmp [0]) && ACE_OS::ace_isxdigit (tmp [1])))
+      {
         break;
+      }
 
       byte = (u_char) (ACE::hex2byte (tmp [0]) << 4);
       byte |= ACE::hex2byte (tmp [1]);
@@ -222,9 +221,13 @@ Catior_i::catior (char const * str)
 
   buffer_ += "The Byte Order:\t";
   if (byteOrder == 1)
-    buffer_ += "Little Endian\n";
+    {
+      buffer_ += "Little Endian\n";
+    }
   else
-    buffer_ += "Big Endian\n";
+    {
+      buffer_ += "Big Endian\n";
+    }
 
   // First, read the type hint. This will be the type_id encoded in an
   // object reference.
@@ -250,7 +253,7 @@ Catior_i::catior (char const * str)
   // just need to be able to access such preloaded libraries here as
   // we unmarshal objrefs.
 
-  CORBA::ULong profiles = 0;
+  CORBA::ULong profiles {};
 
   continue_decoding = stream.read_ulong (profiles);
 
@@ -262,7 +265,7 @@ Catior_i::catior (char const * str)
                          TAO::TRAVERSE_STOP);
     }
 
-  CORBA::ULong profile_counter = 0;
+  CORBA::ULong profile_counter {};
 
   static const size_t bufsize = 512;
   char buf[bufsize];
@@ -272,7 +275,9 @@ Catior_i::catior (char const * str)
 
   // No profiles means a NIL objref.
   if (profiles == 0)
-    return TAO::TRAVERSE_CONTINUE;
+    {
+      return TAO::TRAVERSE_CONTINUE;
+    }
   else
     while (profiles-- != 0)
       {
@@ -280,55 +285,55 @@ Catior_i::catior (char const * str)
                                         ++profile_counter);
         buffer_ += buf;
 
-        // We keep decoding until we find a valid IIOP profile.
-        CORBA::ULong tag;
+          // We keep decoding until we find a valid IIOP profile.
+          CORBA::ULong tag;
 
-        continue_decoding = stream.read_ulong (tag);
+          continue_decoding = stream.read_ulong (tag);
 
-        // Get the profile ID tag.
+          // Get the profile ID tag.
         if (!continue_decoding)
           {
             ACE_ERROR ((LM_ERROR, "cannot read profile tag\n"));
             continue;
           }
 
-        trace_depth_++;
+        ++trace_depth_;
         if (tag == IOP::TAG_INTERNET_IOP)
           {
             continue_decoding = cat_iiop_profile (stream);
           }
         else if (tag == IOP::TAG_MULTIPLE_COMPONENTS)
-          {
-            continue_decoding = cat_multiple_components (stream);
-          }
+            {
+              continue_decoding = cat_multiple_components (stream);
+            }
         else if (tag == TAO_TAG_SCIOP_PROFILE)
-          {
-            continue_decoding = cat_sciop_profile (stream);
-          }
+            {
+              continue_decoding = cat_sciop_profile (stream);
+            }
         else if (tag == TAO_TAG_UIOP_PROFILE)
-          {
-            continue_decoding = cat_uiop_profile (stream);
-          }
+            {
+              continue_decoding = cat_uiop_profile (stream);
+            }
         else if (tag == TAO_TAG_SHMEM_PROFILE)
-          {
-            continue_decoding = cat_shmiop_profile (stream);
-          }
+            {
+              continue_decoding = cat_shmiop_profile (stream);
+            }
         else if (tag == TAO_TAG_DIOP_PROFILE)
-          {
-            continue_decoding =  cat_profile_helper(stream, "DIOP (GIOP over UDP)");
-          }
+            {
+              continue_decoding =  cat_profile_helper(stream, "DIOP (GIOP over UDP)");
+            }
         else if (tag == TAO_TAG_COIOP_PROFILE)
-          {
-            continue_decoding =  cat_coiop_profile(stream);
-          }
+            {
+              continue_decoding =  cat_coiop_profile(stream);
+            }
         else if (tag == TAO_TAG_NSKPW_PROFILE)
-          {
-            continue_decoding = cat_nskpw_profile (stream);
-          }
+            {
+              continue_decoding = cat_nskpw_profile (stream);
+            }
         else if (tag == TAO_TAG_NSKFS_PROFILE)
-          {
-            continue_decoding = cat_nskfs_profile (stream);
-          }
+            {
+              continue_decoding = cat_nskfs_profile (stream);
+            }
         else
           {
             indent ();
@@ -337,7 +342,7 @@ Catior_i::catior (char const * str)
             buffer_ += buf;
             continue_decoding = cat_octet_seq("Profile body", stream);
           }
-        trace_depth_--;
+        --trace_depth_;
       }
   return true;
 }
@@ -355,7 +360,9 @@ CORBA::Boolean
 Catior_i::catpoop (char* string)
 {
   if (!string || !*string)
-    return false;
+    {
+      return false;
+    }
 
   //if (string [0] == ':'
   //    && string [1] == '\\')
@@ -472,10 +479,13 @@ Catior_i::catpoop (char* string)
 }
 
 CORBA::Boolean
-Catior_i::cat_tag_orb_type (TAO_InputCDR& stream) {
-  CORBA::ULong length = 0;
+Catior_i::cat_tag_orb_type (TAO_InputCDR& stream)
+{
+  CORBA::ULong length {};
   if (!stream.read_ulong (length))
+  {
     return true;
+  }
 
   TAO_InputCDR stream2 (stream, length);
   stream.skip_bytes(length);
@@ -483,7 +493,9 @@ Catior_i::cat_tag_orb_type (TAO_InputCDR& stream) {
   CORBA::ULong orbtype;
 
   if (!(stream2 >> orbtype))
+  {
     return false;
+  }
 
   static const size_t bufsize = 512;
   char buf[bufsize];
@@ -552,7 +564,8 @@ Catior_i::cat_tag_orb_type (TAO_InputCDR& stream) {
 }
 
 CORBA::Boolean
-Catior_i::cat_ibm_partner_version (TAO_InputCDR& stream) {
+Catior_i::cat_ibm_partner_version (TAO_InputCDR& stream)
+{
   /*
    * IBM Partner version looks like:
    * 49424d0a 00000008 00000000 1400 0005
@@ -568,16 +581,20 @@ Catior_i::cat_ibm_partner_version (TAO_InputCDR& stream) {
    * refreshes that contain changes that have affected the backward
    * compatibility
    */
-  CORBA::ULong length = 0;
+  CORBA::ULong length {};
   if (!(stream.read_ulong (length)))
+  {
     return true;
+  }
 
   TAO_InputCDR stream2 (stream, length);
   stream.skip_bytes(length);
 
   CORBA::ULong version;
   if (!(stream2 >> version))
+  {
     return false;
+  }
 
   static const size_t bufsize = 512;
   char buf[bufsize];
@@ -587,24 +604,27 @@ Catior_i::cat_ibm_partner_version (TAO_InputCDR& stream) {
   return true;
 }
 
-
 CORBA::Boolean
 Catior_i::cat_tao_tag_endpoints (TAO_InputCDR& stream)
 {
-  CORBA::ULong length = 0;
+  CORBA::ULong length {};
   if (!stream.read_ulong (length))
+  {
     return true;
+  }
 
   TAO_InputCDR stream2 (stream, length);
   stream.skip_bytes(length);
 
   TAO::IIOPEndpointSequence epseq;
   if (!(stream2 >> epseq))
+  {
     return true;
+  }
 
   static const size_t bufsize = 512;
   char buf[bufsize];
-  for (unsigned int iter=0; iter < epseq.length() ; iter++) {
+  for (unsigned int iter {}; iter < epseq.length() ; iter++) {
     const char *host = epseq[iter].host;
     CORBA::UShort port = epseq[iter].port;
     indent ();
@@ -629,10 +649,13 @@ Catior_i::cat_tao_tag_endpoints (TAO_InputCDR& stream)
 }
 
 CORBA::Boolean
-Catior_i::cat_tag_alternate_endpoints (TAO_InputCDR& stream) {
-  CORBA::ULong length = 0;
+Catior_i::cat_tag_alternate_endpoints (TAO_InputCDR& stream)
+{
+  CORBA::ULong length {};
   if (!stream.read_ulong (length))
+  {
     return true;
+  }
 
   TAO_InputCDR stream2 (stream, length);
   stream.skip_bytes(length);
@@ -658,17 +681,22 @@ Catior_i::cat_tag_alternate_endpoints (TAO_InputCDR& stream) {
 }
 
 CORBA::Boolean
-Catior_i::cat_tag_policies (TAO_InputCDR& stream) {
-  CORBA::ULong length = 0;
+Catior_i::cat_tag_policies (TAO_InputCDR& stream)
+{
+  CORBA::ULong length {};
   if (!stream.read_ulong (length))
+  {
     return true;
+  }
 
   TAO_InputCDR stream2 (stream, length);
   stream.skip_bytes(length);
 
   Messaging::PolicyValueSeq policies;
   if (!(stream2 >> policies))
+  {
     return true;
+  }
 
   static const size_t bufsize = 512;
   char buf[bufsize];
@@ -678,7 +706,7 @@ Catior_i::cat_tag_policies (TAO_InputCDR& stream) {
                    policies.length());
   buffer_ += buf;
 
-  for (unsigned int iter=0; iter < policies.length() ; iter++) {
+  for (unsigned int iter {}; iter < policies.length() ; iter++) {
     // Create new stream for pvalue contents
     const CORBA::Octet *pmbuf = policies[iter].pvalue.get_buffer ();
 
@@ -688,35 +716,47 @@ Catior_i::cat_tag_policies (TAO_InputCDR& stream) {
 
     CORBA::Boolean byte_order;
     if (!(stream3 >> ACE_InputCDR::to_boolean (byte_order)))
+    {
       return true;
+    }
 
     stream3.reset_byte_order (static_cast <int> (byte_order));
 
-    if (policies[iter].ptype == RTCORBA::PRIORITY_MODEL_POLICY_TYPE) {
+    if (policies[iter].ptype == RTCORBA::PRIORITY_MODEL_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (PRIORITY_MODEL_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
 
       RTCORBA::PriorityModel priority_model;
       RTCORBA::Priority server_priority;
 
       if (!(stream3 >> priority_model))
+      {
         return true;
+      }
       if (!(stream3 >> server_priority))
+      {
         return true;
+      }
 
       indent ();
-      if (priority_model == RTCORBA::CLIENT_PROPAGATED) {
+      if (priority_model == RTCORBA::CLIENT_PROPAGATED)
+      {
         ACE_OS::snprintf (buf, bufsize,
                          "\t Priority Model: %d (CLIENT_PROPAGATED)\n",
                          priority_model);
-      } else if (priority_model == RTCORBA::SERVER_DECLARED) {
+      }
+      else if (priority_model == RTCORBA::SERVER_DECLARED)
+      {
         ACE_OS::snprintf (buf, bufsize,
                           "\t Priority Model: %d (SERVER_DECLARED)\n",
                           priority_model);
-      } else {
+      }
+      else
+      {
         ACE_OS::snprintf (buf, bufsize,
                           "\t Priority Model: %d (UNKNOWN!)\n",
                           priority_model);
@@ -726,102 +766,134 @@ Catior_i::cat_tag_policies (TAO_InputCDR& stream) {
       ACE_OS::snprintf (buf, bufsize,
                        "\t Priority: %d\n", server_priority);
       buffer_ += buf;
-    } else if (policies[iter].ptype == RTCORBA::PRIORITY_BANDED_CONNECTION_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == RTCORBA::PRIORITY_BANDED_CONNECTION_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (PRIORITY_BANDED_CONNECTION_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::REBIND_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::REBIND_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                   "Policy #%d Type: %d (REBIND_POLICY_TYPE)\n",
-                  iter+1, policies[iter].ptype);
+                  iter + 1, policies[iter].ptype);
       buffer_ += buf;
 #if (TAO_HAS_SYNC_SCOPE_POLICY == 1)
-    } else if (policies[iter].ptype == Messaging::SYNC_SCOPE_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::SYNC_SCOPE_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (SYNC_SCOPE_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
 #endif
-    } else if (policies[iter].ptype == Messaging::REQUEST_PRIORITY_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::REQUEST_PRIORITY_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (REQUEST_PRIORITY_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::REPLY_PRIORITY_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::REPLY_PRIORITY_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (REPLY_PRIORITY_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::REQUEST_START_TIME_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::REQUEST_START_TIME_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (REQUEST_START_TIME_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::REQUEST_END_TIME_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::REQUEST_END_TIME_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (REQUEST_END_TIME_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::REPLY_START_TIME_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::REPLY_START_TIME_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (REPLY_START_TIME_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::REPLY_END_TIME_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::REPLY_END_TIME_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (REPLY_END_TIME_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::RELATIVE_REQ_TIMEOUT_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::RELATIVE_REQ_TIMEOUT_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (RELATIVE_REQ_TIMEOUT_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (RELATIVE_RT_TIMEOUT_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::ROUTING_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::ROUTING_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (ROUTING_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::MAX_HOPS_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::MAX_HOPS_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (MAX_HOPS_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == Messaging::QUEUE_ORDER_POLICY_TYPE) {
+    }
+    else if (policies[iter].ptype == Messaging::QUEUE_ORDER_POLICY_TYPE)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (QUEUE_ORDER_POLICY_TYPE)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
-    } else if (policies[iter].ptype == ZIOP::COMPRESSOR_ID_LEVEL_LIST_POLICY_ID) {
+    }
+    else if (policies[iter].ptype == ZIOP::COMPRESSOR_ID_LEVEL_LIST_POLICY_ID)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (COMPRESSOR_ID_LEVEL_LIST_POLICY_ID)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
       ::Compression::CompressorIdLevelList idlist;
       if (!(stream3 >> idlist))
+      {
         return true;
-      CORBA::ULong index = 0;
+      }
+      CORBA::ULong index {};
       for (; index < idlist.length(); index++)
         {
           indent ();
@@ -830,19 +902,25 @@ Catior_i::cat_tag_policies (TAO_InputCDR& stream) {
                             idlist[index].compressor_id, idlist[index].compression_level);
           buffer_ += buf;
         }
-    } else if (policies[iter].ptype == ZIOP::COMPRESSION_ENABLING_POLICY_ID) {
+    }
+    else if (policies[iter].ptype == ZIOP::COMPRESSION_ENABLING_POLICY_ID)
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (COMPRESSION_ENABLING_POLICY_ID)\n",
-                        iter+1, policies[iter].ptype);
+                        iter + 1, policies[iter].ptype);
       buffer_ += buf;
       CORBA::Boolean status;
       if (!(stream3 >> ACE_InputCDR::to_boolean (status)))
+      {
         return true;
+      }
       indent ();
       ACE_OS::snprintf (buf, bufsize, "\t Enabled: %d\n", status);
       buffer_ += buf;
-    } else {
+    }
+    else
+    {
       indent ();
       ACE_OS::snprintf (buf, bufsize,
                         "Policy #%d Type: %d (UNKNOWN)\n", iter+1,
@@ -857,7 +935,7 @@ Catior_i::cat_tag_policies (TAO_InputCDR& stream) {
 CORBA::Boolean
 Catior_i::cat_security_association (const CORBA::UShort& a) {
   // Copied from Security.idl
-  typedef CORBA::UShort AssociationOptions;
+  using AssociationOptions = CORBA::UShort;
   const AssociationOptions NoProtection = 1;
   const AssociationOptions Integrity = 2;
   const AssociationOptions Confidentiality = 4;
@@ -887,12 +965,13 @@ Catior_i::cat_security_association (const CORBA::UShort& a) {
 }
 
 CORBA::Boolean
-Catior_i::cat_tag_ssl_sec_trans (TAO_InputCDR& cdr) {
+Catior_i::cat_tag_ssl_sec_trans (TAO_InputCDR& cdr)
+{
   /*
     Decode the following from the stream (copied from SSLIOP.idl)
 
       module Security {
-        typedef unsigned short AssociationOptions;
+        using AssociationOptions = unsigned short;
       };
       ...
       module SSLIOP {
@@ -907,9 +986,11 @@ Catior_i::cat_tag_ssl_sec_trans (TAO_InputCDR& cdr) {
     utility to be dependent upon SSLIOP.
    */
 
-  CORBA::ULong length = 0;
+  CORBA::ULong length {};
   if (!cdr.read_ulong (length))
+  {
     return false;
+  }
 
   TAO_InputCDR stream (cdr, length);
   cdr.skip_bytes(length);
@@ -919,13 +1000,19 @@ Catior_i::cat_tag_ssl_sec_trans (TAO_InputCDR& cdr) {
   CORBA::UShort port;
 
   if (stream.read_ushort(target_supports) == 0)
+  {
     return false;
+  }
 
   if (stream.read_ushort(target_requires) == 0)
+  {
     return false;
+  }
 
   if (stream.read_ushort(port) == 0)
+  {
     return false;
+  }
 
   static const size_t bufsize = 512;
   char buf[bufsize];
@@ -936,26 +1023,28 @@ Catior_i::cat_tag_ssl_sec_trans (TAO_InputCDR& cdr) {
   indent ();
   ACE_OS::snprintf (buf, bufsize, "target_supports = 0x%x\n", target_supports);
   buffer_ += buf;
-  trace_depth_++;
+  ++trace_depth_;
   cat_security_association(target_supports);
-  trace_depth_--;
+  --trace_depth_;
   indent ();
   ACE_OS::snprintf (buf, bufsize, "target_requires = 0x%x\n", target_requires);
   buffer_ += buf;
-  trace_depth_++;
+  ++trace_depth_;
   cat_security_association(target_requires);
-  trace_depth_--;
+  --trace_depth_;
 
   return true;
 }
 
 CORBA::Boolean
-Catior_i::cat_octet_seq (const char *object_name,
+Catior_i::cat_octet_seq (char const *object_name,
                          TAO_InputCDR& stream)
 {
-  CORBA::ULong length = 0;
+  CORBA::ULong length {};
   if (!stream.read_ulong (length))
+  {
     return true;
+  }
 
   static const size_t bufsize = 512;
   char buf[bufsize];
@@ -974,7 +1063,7 @@ Catior_i::cat_octet_seq (const char *object_name,
   short counter = -1;
 
   indent ();
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   for (; i < length; ++i)
     {
@@ -986,7 +1075,9 @@ Catior_i::cat_octet_seq (const char *object_name,
         }
 
       if (!stream.read_octet (anOctet))
+      {
         return false;
+      }
 
       ACE_OS::snprintf (buf, bufsize, "%2.2x ", anOctet);
       buffer_ += buf;
@@ -1007,9 +1098,13 @@ Catior_i::cat_octet_seq (const char *object_name,
       char c = objKey[i];
       int tmp = (unsigned char) c; // isprint doesn't work with negative vals.(except EOF)
       if (ACE_OS::ace_isprint (static_cast<ACE_TCHAR> (tmp)))
-        buffer_ += c;
+        {
+          buffer_ += c;
+        }
       else
-        buffer_ += ".";
+        {
+          buffer_ += ".";
+        }
     }
 
   buffer_ += "\n";
@@ -1029,15 +1124,17 @@ ACE_CString
 Catior_i::_find_info (CORBA::ULong id)
 {
   ACE_CString locale = "";
-  ACE_Codeset_Registry::registry_to_locale (id, locale, 0, 0);
+  ACE_Codeset_Registry::registry_to_locale (id, locale, nullptr, nullptr);
   return locale;
 }
 
 void
-Catior_i::displayHex (TAO_InputCDR & str)
+Catior_i::displayHex (TAO_InputCDR &str)
 {
   if (!str.good_bit ())
+  {
     return;
+  }
 
   TAO_InputCDR clone_str (str);
   CORBA::ULong theSetId ;
@@ -1056,7 +1153,9 @@ Catior_i::displayHex (TAO_InputCDR & str)
   ACE_CString theDescr = _find_info (theSetId);
 
   if (theDescr.length () == 0)
-    buffer_ += "Unknown CodeSet\n";
+    {
+      buffer_ += "Unknown CodeSet\n";
+    }
   else
     {
       buffer_ += theDescr.c_str ();
@@ -1067,9 +1166,11 @@ Catior_i::displayHex (TAO_InputCDR & str)
 CORBA::Boolean
 Catior_i::cat_codeset_info (TAO_InputCDR& cdr)
 {
-  CORBA::ULong length = 0;
+  CORBA::ULong length {};
   if (cdr.read_ulong (length) == 0)
+  {
     return false;
+  }
 
   TAO_InputCDR stream (cdr, length);
   cdr.skip_bytes(length);
@@ -1090,22 +1191,26 @@ Catior_i::cat_codeset_info (TAO_InputCDR& cdr)
   displayHex (stream);
 
   // number of Conversion Codesets for char
-  CORBA::ULong c_ccslen = 0;
+  CORBA::ULong c_ccslen {};
 
   if (!(stream >> c_ccslen))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to read number of conversion codesets "
-                       "for char.\n"),
-                      false);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to read number of conversion codesets "
+                         "for char.\n"),
+                        false);
+    }
 
   ACE_OS::snprintf (buf, bufsize, "\tNumber of CCS for char: %u\n", c_ccslen);
   buffer_ += buf;
 
   if (c_ccslen)
+  {
     buffer_ += "\tConversion Codesets for char are:\n";
+  }
 
   //  Loop through and display them
-  CORBA::ULong index = 0;
+  CORBA::ULong index {};
   for ( ; index < c_ccslen; ++index)
     {
       // CodesetId for char
@@ -1121,19 +1226,23 @@ Catior_i::cat_codeset_info (TAO_InputCDR& cdr)
   displayHex (stream);
 
   // number of Conversion Codesets for wchar
-  CORBA::ULong w_ccslen=0;
+  CORBA::ULong w_ccslen {};
 
   if (!(stream >> w_ccslen))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to read number of conversion codesets "
-                       "for wchar.\n"),
-                      false);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to read number of conversion codesets "
+                         "for wchar.\n"),
+                        false);
+    }
 
   ACE_OS::snprintf (buf, bufsize, "\tNumber of CCS for wchar: %u\n", w_ccslen);
   buffer_ += buf;
 
   if (w_ccslen)
+  {
     buffer_ += "\tConversion Codesets for wchar are:\n";
+  }
 
   //  Loop through and display them
   for (index = 0; index < w_ccslen; ++index)
@@ -1154,12 +1263,14 @@ Catior_i::cat_tagged_components (TAO_InputCDR& stream)
 
   CORBA::ULong len;
   if (!(stream >> len))
+  {
     return false;
+  }
 
   static const size_t bufsize = 512;
   char buf[bufsize];
 
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i != len;
        ++i)
     {
@@ -1175,64 +1286,81 @@ Catior_i::cat_tagged_components (TAO_InputCDR& stream)
       ACE_OS::snprintf (buf, bufsize,
                         "The component <" ACE_UINT32_FORMAT_SPECIFIER_ASCII
                         "> ID is " ACE_UINT32_FORMAT_SPECIFIER_ASCII,
-                        i+1, tag);
+                        i + 1, tag);
       buffer_ += buf;
 
-      if (tag == IOP::TAG_ORB_TYPE) {
-        ACE_OS::snprintf (buf, bufsize, " (TAG_ORB_TYPE)\n");
-        buffer_ += buf;
-        trace_depth_ += 2;
-        cat_tag_orb_type(stream);
-        trace_depth_ -= 2;
-      } else if (tag == IOP::TAG_CODE_SETS) {
-        ACE_OS::snprintf (buf, bufsize, " (TAG_CODE_SETS)\n");
-        buffer_ += buf;
-        trace_depth_ += 2;
-        cat_codeset_info(stream);
-        trace_depth_ -= 2;
-      } else if (tag == IOP::TAG_ALTERNATE_IIOP_ADDRESS) {
-        ACE_OS::snprintf (buf, bufsize, " (TAG_ALTERNATE_IIOP_ADDRESS)\n");
-        buffer_ += buf;
-        trace_depth_ += 2;
-        cat_tag_alternate_endpoints (stream);
-        trace_depth_ -= 2;
-      } else if (tag == TAO_TAG_ENDPOINTS) {
-        ACE_OS::snprintf (buf, bufsize, " (TAO_TAG_ENDPOINTS)\n");
-        buffer_ += buf;
-        trace_depth_ += 2;
-        cat_tao_tag_endpoints(stream);
-        trace_depth_ -= 2;
-      } else if (tag == IOP::TAG_POLICIES) {
-        ACE_OS::snprintf (buf, bufsize, " (TAG_POLICIES)\n");
-        buffer_ += buf;
-        trace_depth_ += 2;
-        cat_tag_policies(stream);
-        trace_depth_ -= 2;
-      } else if (tag == 20U /* SSLIOP::TAG_SSL_SEC_TRANS */) {
-        ACE_OS::snprintf (buf, bufsize, " (TAG_SSL_SEC_TRANS)\n");
-        buffer_ += buf;
-        trace_depth_ += 2;
-        cat_tag_ssl_sec_trans(stream);
-        trace_depth_ -= 2;
-      }  else if (tag == 38U /* TAG_RMI_CUSTOM_MAX_STREAM_FORMAT */) {
-        ACE_OS::snprintf (buf, bufsize, "(TAG_RMI_CUSTOM_MAX_STREAM_FORMAT)\n");
-        buffer_ += buf;
-        trace_depth_ += 2;
-        cat_octet_seq ("Component Value", stream);
-        trace_depth_ -= 2;
-      } else if (tag == 1229081866U /* IBM_PARTNER_VERSION */) {
-        ACE_OS::snprintf (buf, bufsize, " (IBM_PARTNER_VERSION)\n");
-        buffer_ += buf;
-        trace_depth_ += 2;
-        cat_ibm_partner_version (stream);
-        trace_depth_ -= 2;
-      } else {
-        ACE_OS::snprintf (buf, bufsize, " (Unrecognized tag)\n");
-        buffer_ += buf;
-        trace_depth_ += 2;
-        cat_octet_seq ("Component Value", stream);
-        trace_depth_ -= 2;
-      }
+      if (tag == IOP::TAG_ORB_TYPE)
+        {
+          ACE_OS::snprintf (buf, bufsize, " (TAG_ORB_TYPE)\n");
+          buffer_ += buf;
+          trace_depth_ += 2;
+          cat_tag_orb_type (stream);
+          trace_depth_ -= 2;
+        }
+      else if (tag == IOP::TAG_CODE_SETS)
+        {
+          ACE_OS::snprintf (buf, bufsize, " (TAG_CODE_SETS)\n");
+          buffer_ += buf;
+          trace_depth_ += 2;
+          cat_codeset_info (stream);
+          trace_depth_ -= 2;
+        }
+      else if (tag == IOP::TAG_ALTERNATE_IIOP_ADDRESS)
+        {
+          ACE_OS::snprintf (buf, bufsize, " (TAG_ALTERNATE_IIOP_ADDRESS)\n");
+          buffer_ += buf;
+          trace_depth_ += 2;
+          cat_tag_alternate_endpoints (stream);
+          trace_depth_ -= 2;
+        }
+      else if (tag == TAO_TAG_ENDPOINTS)
+        {
+          ACE_OS::snprintf (buf, bufsize, " (TAO_TAG_ENDPOINTS)\n");
+          buffer_ += buf;
+          trace_depth_ += 2;
+          cat_tao_tag_endpoints (stream);
+          trace_depth_ -= 2;
+        }
+      else if (tag == IOP::TAG_POLICIES)
+        {
+          ACE_OS::snprintf (buf, bufsize, " (TAG_POLICIES)\n");
+          buffer_ += buf;
+          trace_depth_ += 2;
+          cat_tag_policies (stream);
+          trace_depth_ -= 2;
+        }
+      else if (tag == 20U /* SSLIOP::TAG_SSL_SEC_TRANS */)
+        {
+          ACE_OS::snprintf (buf, bufsize, " (TAG_SSL_SEC_TRANS)\n");
+          buffer_ += buf;
+          trace_depth_ += 2;
+          cat_tag_ssl_sec_trans (stream);
+          trace_depth_ -= 2;
+        }
+      else if (tag == 38U /* TAG_RMI_CUSTOM_MAX_STREAM_FORMAT */)
+        {
+          ACE_OS::snprintf (buf, bufsize, "(TAG_RMI_CUSTOM_MAX_STREAM_FORMAT)\n");
+          buffer_ += buf;
+          trace_depth_ += 2;
+          cat_octet_seq ("Component Value", stream);
+          trace_depth_ -= 2;
+        }
+      else if (tag == 1229081866U /* IBM_PARTNER_VERSION */)
+        {
+          ACE_OS::snprintf (buf, bufsize, " (IBM_PARTNER_VERSION)\n");
+          buffer_ += buf;
+          trace_depth_ += 2;
+          cat_ibm_partner_version (stream);
+          trace_depth_ -= 2;
+        }
+      else
+        {
+          ACE_OS::snprintf (buf, bufsize, " (Unrecognized tag)\n");
+          buffer_ += buf;
+          trace_depth_ += 2;
+          cat_octet_seq ("Component Value", stream);
+          trace_depth_ -= 2;
+        }
     }
 
   return true;
@@ -1240,7 +1368,7 @@ Catior_i::cat_tagged_components (TAO_InputCDR& stream)
 
 CORBA::Boolean
 Catior_i::cat_profile_helper (TAO_InputCDR& stream,
-                              const char *protocol)
+                              char const *protocol)
 {
   // OK, we've got an IIOP profile.  It's going to be
   // encapsulated ProfileData.  Create a new decoding stream and
@@ -1259,7 +1387,9 @@ Catior_i::cat_profile_helper (TAO_InputCDR& stream,
   TAO_InputCDR str (stream, encap_len);
 
   if (!str.good_bit () || stream.skip_bytes (encap_len) == 0)
+  {
     return false;
+  }
 
   static const size_t bufsize = 512;
   char buf[bufsize];
@@ -1270,7 +1400,7 @@ Catior_i::cat_profile_helper (TAO_InputCDR& stream,
   // XXX this doesn't actually go back and skip the whole
   // encapsulation...
   CORBA::Octet iiop_version_major = 1;
-  CORBA::Octet iiop_version_minor = 0;
+  CORBA::Octet iiop_version_minor {};
   if (! (str.read_octet (iiop_version_major)
          && iiop_version_major == 1
          && str.read_octet (iiop_version_minor)
@@ -1302,7 +1432,9 @@ Catior_i::cat_profile_helper (TAO_InputCDR& stream,
     }
 
   if (!(str >> port_number))
+  {
     return false;
+  }
 
   indent ();
   buffer_ += "Host Name:\t";
@@ -1314,18 +1446,24 @@ Catior_i::cat_profile_helper (TAO_InputCDR& stream,
   buffer_ += buf;
 
   if (!cat_object_key (str))
+  {
     return false;
+  }
 
   //IIOP 1.0 does not have tagged_components.
   if (!(iiop_version_major == 1 && iiop_version_minor == 0))
     {
       if (cat_tagged_components (str) == 0)
+      {
         return false;
+      }
 
       return true;
     }
   else
+  {
     return false;
+  }
 }
 
 CORBA::Boolean
@@ -1347,7 +1485,9 @@ Catior_i::cat_coiop_profile (TAO_InputCDR& stream)
   TAO_InputCDR str (stream, encap_len);
 
   if (!str.good_bit () || stream.skip_bytes (encap_len) == 0)
+  {
     return false;
+  }
 
   static const size_t bufsize = 512;
   char buf[bufsize];
@@ -1358,7 +1498,7 @@ Catior_i::cat_coiop_profile (TAO_InputCDR& stream)
   // XXX this doesn't actually go back and skip the whole
   // encapsulation...
   CORBA::Octet iiop_version_major = 1;
-  CORBA::Octet iiop_version_minor = 0;
+  CORBA::Octet iiop_version_minor {};
   if (! (str.read_octet (iiop_version_major)
          && iiop_version_major == 1
          && str.read_octet (iiop_version_minor)
@@ -1394,18 +1534,24 @@ Catior_i::cat_coiop_profile (TAO_InputCDR& stream)
   buffer_ += "\n";
 
   if (cat_object_key (str) == 0)
+  {
     return false;
+  }
 
   //IIOP 1.0 does not have tagged_components.
   if (!(iiop_version_major == 1 && iiop_version_minor == 0))
     {
       if (cat_tagged_components (str) == 0)
+      {
         return false;
+      }
 
       return true;
     }
   else
+  {
     return false;
+  }
 }
 
 CORBA::Boolean
@@ -1430,14 +1576,18 @@ Catior_i::cat_uiop_profile (TAO_InputCDR& stream)
 
   CORBA::ULong encap_len;
   if (stream.read_ulong (encap_len) == 0)
+  {
     return false;
+  }
 
   // Create the decoding stream from the encapsulation in the
   // buffer, and skip the encapsulation.
   TAO_InputCDR str (stream, encap_len);
 
   if (!str.good_bit () || stream.skip_bytes (encap_len) == 0)
+  {
     return false;
+  }
 
   static const size_t bufsize = 512;
   char buf[bufsize];
@@ -1448,7 +1598,7 @@ Catior_i::cat_uiop_profile (TAO_InputCDR& stream)
   // XXX this doesn't actually go back and skip the whole
   // encapsulation...
   CORBA::Octet uiop_version_major = 1;
-  CORBA::Octet uiop_version_minor = 0;
+  CORBA::Octet uiop_version_minor {};
   // It appears that as of April 2002 UIOP version is 1.2
   if (! (str.read_octet (uiop_version_major)
          && uiop_version_major == 1
@@ -1474,7 +1624,9 @@ Catior_i::cat_uiop_profile (TAO_InputCDR& stream)
   // Get host and port.
   CORBA::String_var rendezvous;
   if ((str >> rendezvous.out ()) == 0)
+  {
     return false;
+  }
 
   indent ();
   buffer_ += "Rendezvous point:\t";
@@ -1482,10 +1634,14 @@ Catior_i::cat_uiop_profile (TAO_InputCDR& stream)
   buffer_ += "\n";
 
   if (cat_object_key (str) == 0)
+  {
     return false;
+  }
 
   if (cat_tagged_components (str) == 0)
+  {
     return false;
+  }
 
   return true;
 }
@@ -1518,7 +1674,9 @@ Catior_i::cat_sciop_profile (TAO_InputCDR& stream)
   TAO_InputCDR str (stream, encap_len);
 
   if (!str.good_bit () || stream.skip_bytes (encap_len) == 0)
+  {
     return false;
+  }
 
   static const size_t bufsize = 512;
   char buf[bufsize];
@@ -1529,7 +1687,7 @@ Catior_i::cat_sciop_profile (TAO_InputCDR& stream)
   // XXX this doesn't actually go back and skip the whole
   // encapsulation...
   CORBA::Octet iiop_version_major = 1;
-  CORBA::Octet iiop_version_minor = 0;
+  CORBA::Octet iiop_version_minor {};
   if (! (str.read_octet (iiop_version_major)
          && iiop_version_major == 1
          && str.read_octet (iiop_version_minor)
@@ -1554,18 +1712,20 @@ Catior_i::cat_sciop_profile (TAO_InputCDR& stream)
   // Get host and port.
   CORBA::UShort port_number;
   CORBA::UShort max_streams;
-  CORBA::ULong addresses;
+  CORBA::ULong addresses {};
 
   if (!(str >> addresses))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to decode number of addresses\n."),
-                      false);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to decode number of addresses\n."),
+                        false);
+    }
 
   indent ();
   ACE_OS::snprintf (buf, bufsize, "Addresses:\t%d\n", addresses);
   buffer_ += buf;
 
-  for (CORBA::ULong i = 0; i < addresses; ++i)
+  for (CORBA::ULong i {}; i < addresses; ++i)
     {
       CORBA::String_var hostname;
       if (!(str >> hostname.inout ()))
@@ -1581,16 +1741,19 @@ Catior_i::cat_sciop_profile (TAO_InputCDR& stream)
       buffer_ += "\n";
     }
 
-
   if (!(str >> port_number))
+  {
     return false;
+  }
 
   indent ();
   ACE_OS::snprintf (buf, bufsize, "Port Number:\t%d\n", port_number);
   buffer_ += buf;
 
   if (!(str >> max_streams))
+  {
     return false;
+  }
 
   indent ();
   ACE_OS::snprintf (buf, bufsize, "Max Streams:\t%d\n", max_streams);
@@ -1598,15 +1761,16 @@ Catior_i::cat_sciop_profile (TAO_InputCDR& stream)
 
   // Unlike IIOP (1.0), SCIOP always has tagged_components.
   if (!cat_object_key (str) || !cat_tagged_components (str))
+  {
     return false;
+  }
 
   return true;
 }
 
-
 CORBA::Boolean
 Catior_i::cat_nsk_profile_helper (TAO_InputCDR& stream,
-                                  const char *protocol)
+                                  char const *protocol)
 {
   // OK, we've got an NSK profile.  It's going to be
   // encapsulated ProfileData.  Create a new decoding stream and
@@ -1624,7 +1788,9 @@ Catior_i::cat_nsk_profile_helper (TAO_InputCDR& stream,
   TAO_InputCDR str (stream, encap_len);
 
   if (!str.good_bit () || stream.skip_bytes (encap_len) == 0)
+  {
     return false;
+  }
 
   static const size_t bufsize = 512;
   char buf[bufsize];
@@ -1635,7 +1801,7 @@ Catior_i::cat_nsk_profile_helper (TAO_InputCDR& stream,
   // XXX this doesn't actually go back and skip the whole
   // encapsulation...
   CORBA::Octet iiop_version_major = 1;
-  CORBA::Octet iiop_version_minor = 0;
+  CORBA::Octet iiop_version_minor {};
   if (! (str.read_octet (iiop_version_major)
          && iiop_version_major == 1
          && str.read_octet (iiop_version_minor)
@@ -1667,7 +1833,6 @@ Catior_i::cat_nsk_profile_helper (TAO_InputCDR& stream,
       return true;
     }
 
-
   indent ();
   buffer_ += "FS Address:\t";
   buffer_ += fsaddress;
@@ -1675,18 +1840,24 @@ Catior_i::cat_nsk_profile_helper (TAO_InputCDR& stream,
   CORBA::string_free (fsaddress);
 
   if (cat_object_key (str) == 0)
+  {
     return false;
+  }
 
   // Version 1.0 does not have tagged_components.
   if (!(iiop_version_major == 1 && iiop_version_minor == 0))
     {
       if (cat_tagged_components (str) == 0)
+      {
         return false;
+      }
 
       return true;
     }
   else
+  {
     return false;
+  }
 }
 
 CORBA::Boolean
@@ -1706,7 +1877,9 @@ Catior_i::indent()
 {
   if (trace_depth_ != 0)
     {
-      for(size_t i = 0; i < trace_depth_; i++)
+      for(size_t i {}; i < trace_depth_; i++)
+      {
         buffer_ += "    ";
+      }
     }
 }

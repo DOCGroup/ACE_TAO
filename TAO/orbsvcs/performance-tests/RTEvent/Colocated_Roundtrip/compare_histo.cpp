@@ -9,24 +9,25 @@
 #include <iterator>
 #include <map>
 
-typedef std::map<long,double> Vector;
-typedef std::pair<long,double> Element;
+using Vector = std::map<long, double>;
+using Element = std::pair<long, double>;
 
 std::ostream &
 operator<< (std::ostream &os,
-            const Vector::value_type &p)
+            Vector::value_type const &p)
 {
   return os << p.first << " " << p.second;
 }
 
-
 void
 load_file (Vector &vector,
-           const char *filename)
+           char const *filename)
 {
   std::ifstream is (filename);
   if (!is)
-    throw "Cannot open file";
+    {
+      throw "Cannot open file";
+    }
 
   while (is && !is.eof ())
     {
@@ -53,9 +54,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       Vector::iterator k = Z.find (ki);
       if (k == Z.end ())
-        Z.insert (Element (ki, p));
+        {
+          Z.insert (Element (ki, p));
+        }
       else
-        Z[ki] += p;
+        {
+          Z[ki] += p;
+        }
     }
   }
 

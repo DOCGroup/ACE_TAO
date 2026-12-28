@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file  enum_typecode.cpp
- *
- *  Enumeration TypeCode generation visitor.
- *
+ *  @file enum_typecode.cpp
+ *  @brief Enumeration TypeCode generation visitor.
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #include "typecode.h"
 #include "utl_scope.h"
@@ -26,18 +20,19 @@ TAO::be_visitor_enum_typecode::visit_enum (be_enum * node)
 
   TAO_INSERT_COMMENT (&os);
 
-  ACE_CString const tao_enumerators ("_tao_enumerators_");
-  ACE_CString const enumerators_name (tao_enumerators
-                                      + node->flat_name ());
+  std::string enumerators_name ("_tao_enumerators_");
+  enumerators_name += node->flat_name ();
 
   // Generate array containing enum field characteristics.
   os << "static char const * const "
-     << enumerators_name.c_str ()
+     << enumerators_name
      << "[] =" << be_idt_nl
      << "{" << be_idt_nl;
 
   if (this->visit_members (node) != 0)
-    return -1;
+    {
+      return -1;
+    }
 
   os << be_uidt_nl
      << "};" << be_uidt_nl << be_nl;
@@ -56,7 +51,9 @@ TAO::be_visitor_enum_typecode::visit_enum (be_enum * node)
     << be_uidt_nl;
 
   if (this->gen_typecode_ptr (node) != 0)
-    return -1;
+    {
+      return -1;
+    }
 
   return 0;
 }
@@ -67,7 +64,7 @@ TAO::be_visitor_enum_typecode::visit_members (be_enum * node)
   TAO_OutStream & os = *this->ctx_->stream ();
 
   size_t const count = node->member_count ();
-  size_t n = 0;
+  size_t n {};
 
   for (UTL_ScopeActiveIterator i (node, UTL_Scope::IK_decls);
        !i.is_done ();

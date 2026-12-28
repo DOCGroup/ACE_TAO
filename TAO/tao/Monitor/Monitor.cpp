@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/Monitor/Monitor.h"
 #include "tao/Monitor/Monitor_Impl.h"
 
@@ -6,9 +5,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Monitor_Init::TAO_Monitor_Init ()
-{
-}
+TAO_Monitor_Init::TAO_Monitor_Init () = default;
 
 CORBA::Object_ptr
 TAO_Monitor_Init::create_object (CORBA::ORB_ptr orb,
@@ -20,28 +17,25 @@ TAO_Monitor_Init::create_object (CORBA::ORB_ptr orb,
       CORBA::Object_var obj =
         orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var poa =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
-      PortableServer::POAManager_var mgr =
-        poa->the_POAManager ();
+      PortableServer::POAManager_var const mgr = poa->the_POAManager ();
 
       mgr->activate ();
 
-      Monitor_Impl *servant = 0;
+      Monitor_Impl *servant {};
       ACE_NEW_RETURN (servant,
                       Monitor_Impl (orb),
                       CORBA::Object::_nil ());
 
-      PortableServer::ObjectId_var id =
-        poa->activate_object (servant);
+      PortableServer::ObjectId_var const id = poa->activate_object (servant);
 
-      PortableServer::ServantBase_var safe_servant = servant;
+      PortableServer::ServantBase_var const safe_servant = servant;
       obj = servant->_this ();
 
       return obj._retn ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
     }
 
@@ -56,7 +50,6 @@ TAO_Monitor_Init::Initializer ()
 {
   return ACE_Service_Config::process_directive (ace_svc_desc_TAO_Monitor_Init);
 }
-
 
 ACE_STATIC_SVC_DEFINE (TAO_Monitor_Init,
                        ACE_TEXT ("Monitor_Init"),

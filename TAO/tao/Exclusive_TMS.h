@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Exclusive_TMS.h
- *
+ *  @file Exclusive_TMS.h
  *  @author  Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #ifndef TAO_EXCLUSIVE_TMS_H
@@ -38,11 +33,9 @@ class TAO_Reply_Dispatcher;
 class TAO_Export TAO_Exclusive_TMS : public TAO_Transport_Mux_Strategy
 {
 public:
-  /// Constructor.
+  TAO_Exclusive_TMS () = delete;
   TAO_Exclusive_TMS (TAO_Transport *transport);
-
-  /// Destructor.
-  virtual ~TAO_Exclusive_TMS ();
+  ~TAO_Exclusive_TMS () override;
 
   /**
    * @name The TAO_Transport_Mux_Strategy overrided methods
@@ -50,32 +43,32 @@ public:
    * Please read the documentation in the TAO_Transport_Mux_Strategy class
    * for details.
    */
-  //@{
-  virtual CORBA::ULong request_id ();
-  virtual int bind_dispatcher (CORBA::ULong request_id,
-                               ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd);
-  virtual int unbind_dispatcher (CORBA::ULong request_id);
+  /// @{
+  CORBA::ULong request_id () override;
+  int bind_dispatcher (CORBA::ULong request_id,
+                       ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd) override;
+  int unbind_dispatcher (CORBA::ULong request_id) override;
 
-  virtual int dispatch_reply (TAO_Pluggable_Reply_Params &params);
-  virtual int reply_timed_out (CORBA::ULong request_id);
+  int dispatch_reply (TAO_Pluggable_Reply_Params &params) override;
+  int reply_timed_out (CORBA::ULong request_id) override;
 
-  virtual bool idle_after_send ();
-  virtual bool idle_after_reply ();
-  virtual void connection_closed ();
-  virtual bool has_request ();
+  bool idle_after_send () override;
+  bool idle_after_reply () override;
+  void connection_closed () override;
+  bool has_request () override;
   //@}
 
 protected:
   /// Used to generate a different request_id on each call to
   /// request_id().
-  CORBA::ULong request_id_generator_;
+  CORBA::ULong request_id_generator_ {};
 
   /// Request id for the current request.
-  CORBA::ULong request_id_;
+  CORBA::ULong request_id_ {};
 
   /// Reply Dispatcher corresponding to the request. If this is zero we don't
   /// have a reply, if it not zero we have one
-  ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd_;
+  ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

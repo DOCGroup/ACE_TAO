@@ -1,5 +1,7 @@
-// file      : XMLSchema/Traversal.hpp
-// author    : Boris Kolpackov <boris@dre.vanderbilt.edu>
+/**
+ * @file Traversal.hpp
+ * @author Boris Kolpackov <boris@dre.vanderbilt.edu>
+ */
 #ifndef XMLSCHEMA_TRAVERSAL_HPP
 #define XMLSCHEMA_TRAVERSAL_HPP
 
@@ -10,58 +12,62 @@ namespace XMLSchema
 {
   namespace Traversal
   {
-    // Automatic traversal of IDREFs.
-    struct IDREF :
-    XSCRT::Traversal::Traverser<XMLSchema::IDREF_Base, XSCRT::Type>
+    /// Automatic traversal of IDREFs.
+    struct IDREF : XSCRT::Traversal::Traverser<XMLSchema::IDREF_Base, XSCRT::Type>
     {
-      virtual void
-      traverse (XMLSchema::IDREF_Base& r)
+      void traverse (XMLSchema::IDREF_Base &r) override
       {
-        if (r.get ()) dispatch (*(r.get ()));
+        XSCRT::Type *const referenced (r.get ());
+        if (referenced != nullptr)
+          {
+            dispatch (*referenced);
+          }
       }
 
-      virtual void
-      traverse (XMLSchema::IDREF_Base const& r)
+      void traverse (XMLSchema::IDREF_Base const &r) override
       {
-        if (r.get ()) dispatch (*(r.get ()));
+        XSCRT::Type const *const referenced (r.get ());
+        if (referenced != nullptr)
+          {
+            dispatch (*referenced);
+          }
       }
     };
-
 
     template <typename T>
     struct Traverser : XSCRT::Traversal::Traverser<T, XSCRT::Type>
     {
     };
 
-    typedef Traverser<byte> byte;
-    typedef Traverser<unsignedByte> unsignedByte;
+    using byte = Traverser<byte>;
+    using unsignedByte = Traverser<unsignedByte>;
 
-    typedef Traverser<short_> short_;
-    typedef Traverser<unsignedShort> unsignedShort;
+    using short_ = Traverser<short_>;
+    using unsignedShort = Traverser<unsignedShort>;
 
-    typedef Traverser<int_> int_;
-    typedef Traverser<unsignedInt> unsignedInt;
+    using int_ = Traverser<int_>;
+    using unsignedInt = Traverser<unsignedInt>;
 
-    typedef Traverser<long_> long_;
-    typedef Traverser<unsignedLong> unsignedLong;
+    using long_ = Traverser<long_>;
+    using unsignedLong = Traverser<unsignedLong>;
 
-    typedef Traverser<boolean> boolean;
+    using boolean = Traverser<boolean>;
 
-    typedef Traverser<float_> float_;
-    typedef Traverser<double_> double_;
+    using float_ = Traverser<float_>;
+    using double_ = Traverser<double_>;
 
     template <typename C>
-    struct string : Traverser<XMLSchema::string<C> >
+    struct string : Traverser<XMLSchema::string<C>>
     {
     };
 
     template <typename C>
-    struct ID : Traverser<XMLSchema::ID<C> >
+    struct ID : Traverser<XMLSchema::ID<C>>
     {
     };
 
     template <typename C>
-    struct anyURI : Traverser <XMLSchema::anyURI<C> >
+    struct anyURI : Traverser<XMLSchema::anyURI<C>>
     {
     };
   }

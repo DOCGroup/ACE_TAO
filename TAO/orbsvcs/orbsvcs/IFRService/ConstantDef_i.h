@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    ConstantDef_i.h
- *
- *  ConstantDef servant class.
- *
+ *  @file ConstantDef_i.h
+ *  @brief ConstantDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_CONSTANTDEF_I_H
 #define TAO_CONSTANTDEF_I_H
@@ -38,20 +31,18 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IFRService_Export TAO_ConstantDef_i : public virtual TAO_Contained_i
 {
 public:
-  /// Constructor
-    TAO_ConstantDef_i (TAO_Repository_i *repo);
+    explicit TAO_ConstantDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_ConstantDef_i ();
+  ~TAO_ConstantDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 
   /// From Contained_i's pure virtual function.
-  virtual CORBA::Contained::Description *describe ();
+  CORBA::Contained::Description *describe () override;
 
   /// From Contained_i's pure virtual function.
-  virtual CORBA::Contained::Description *describe_i ();
+  CORBA::Contained::Description *describe_i () override;
 
   virtual CORBA::TypeCode_ptr type ();
 
@@ -69,9 +60,9 @@ public:
 
   CORBA::Any *value_i ();
 
-  virtual void value (const CORBA::Any &value);
+  virtual void value (CORBA::Any const &value);
 
-  void value_i (const CORBA::Any &value);
+  void value_i (CORBA::Any const &value);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

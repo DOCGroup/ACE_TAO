@@ -1,5 +1,5 @@
-// -*- C++ -*-
 #include "ace/ACE.h"
+#include <cstring>
 
 #include "ace/ETCL/ETCL_Constraint.h"
 #include "ace/ETCL/ETCL_Constraint_Visitor.h"
@@ -17,8 +17,6 @@ ETCL_Constraint::accept (ETCL_Constraint_Visitor * /* visitor */)
 {
   return 0;
 }
-
-// ****************************************************************
 
 ETCL_Literal_Constraint::ETCL_Literal_Constraint (
     const ETCL_Literal_Constraint & lit)
@@ -54,7 +52,7 @@ ETCL_Literal_Constraint::ETCL_Literal_Constraint (
 }
 
 ETCL_Literal_Constraint::ETCL_Literal_Constraint (
-    const char* str) : type_ (ACE_ETCL_STRING)
+    char const* str) : type_ (ACE_ETCL_STRING)
 {
   this->op_.str_ = ACE::strnew (str);
 }
@@ -68,7 +66,7 @@ ETCL_Literal_Constraint::~ETCL_Literal_Constraint ()
 }
 
 int
-ETCL_Literal_Constraint::accept (ETCL_Constraint_Visitor* visitor)
+ETCL_Literal_Constraint::accept (ETCL_Constraint_Visitor *visitor)
 {
   return visitor->visit_literal (this);
 }
@@ -121,7 +119,7 @@ ETCL_Literal_Constraint::operator ACE_CDR::Long () const
       return this->op_.integer_;
     case ACE_ETCL_UNSIGNED:
       return
-        (this->op_.uinteger_ > (ACE_CDR::ULong) ACE_INT32_MAX) ?
+        (this->op_.uinteger_ > static_cast<ACE_CDR::ULong> (ACE_INT32_MAX)) ?
         ACE_INT32_MAX : (ACE_CDR::Long) this->op_.uinteger_;
     case ACE_ETCL_DOUBLE:
       return
@@ -153,40 +151,40 @@ ETCL_Literal_Constraint::operator ACE_CDR::Double () const
   }
 }
 
-ETCL_Literal_Constraint::operator const char* () const
+ETCL_Literal_Constraint::operator char const * () const
 {
   switch (this->type_)
   {
     case ACE_ETCL_STRING:
       return this->op_.str_;
     default:
-      return 0;
+      return nullptr;
   }
 }
 
 bool
-ETCL_Literal_Constraint::operator== (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::operator== (ETCL_Literal_Constraint const &rhs)
 {
-  bool return_value = false;
-  Literal_Type widest_type = this->widest_type (rhs);
+  bool return_value {};
+  Literal_Type const widest_type = this->widest_type (rhs);
 
   switch (widest_type)
     {
     case ACE_ETCL_STRING:
-      return_value = (ACE_OS::strcmp ((const char*) *this, (const char*) rhs) == 0);
+      return_value = (std::strcmp (static_cast<char const *> (*this), static_cast<char const *> (rhs)) == 0);
       break;
     case ACE_ETCL_DOUBLE:
-      return_value = ACE::is_equal ((ACE_CDR::Double) *this, (ACE_CDR::Double) rhs);
+      return_value = ACE::is_equal (static_cast<ACE_CDR::Double> (*this), static_cast<ACE_CDR::Double> (rhs));
       break;
     case ACE_ETCL_INTEGER:
     case ACE_ETCL_SIGNED:
-      return_value = (ACE_CDR::Long) *this == (ACE_CDR::Long) rhs;
+      return_value = static_cast<ACE_CDR::Long> (*this) == static_cast<ACE_CDR::Long> (rhs);
       break;
     case ACE_ETCL_UNSIGNED:
-      return_value = (ACE_CDR::ULong) *this == (ACE_CDR::ULong) rhs;
+      return_value = static_cast<ACE_CDR::ULong> (*this) == static_cast<ACE_CDR::ULong> (rhs);
       break;
     case ACE_ETCL_BOOLEAN:
-      return_value = (ACE_CDR::Boolean) *this == (ACE_CDR::Boolean) rhs;
+      return_value = static_cast<ACE_CDR::Boolean> (*this) == static_cast<ACE_CDR::Boolean> (rhs);
       break;
     default:
      break;
@@ -196,28 +194,28 @@ ETCL_Literal_Constraint::operator== (const ETCL_Literal_Constraint & rhs)
 }
 
 bool
-ETCL_Literal_Constraint::operator< (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::operator< (ETCL_Literal_Constraint const &rhs)
 {
-  bool return_value = false;
-  Literal_Type widest_type = this->widest_type (rhs);
+  bool return_value {};
+  Literal_Type const widest_type = this->widest_type (rhs);
 
   switch (widest_type)
     {
     case ACE_ETCL_STRING:
-      return_value = (ACE_OS::strcmp ((const char*) *this, (const char*) rhs) < 0);
+      return_value = (std::strcmp (static_cast<char const *> (*this), static_cast<char const *> (rhs)) < 0);
       break;
     case ACE_ETCL_DOUBLE:
-      return_value = (ACE_CDR::Double) *this < (ACE_CDR::Double) rhs;
+      return_value = static_cast<ACE_CDR::Double> (*this) < static_cast<ACE_CDR::Double> (rhs);
       break;
     case ACE_ETCL_INTEGER:
     case ACE_ETCL_SIGNED:
-      return_value = (ACE_CDR::Long) *this < (ACE_CDR::Long) rhs;
+      return_value = static_cast<ACE_CDR::Long> (*this) < static_cast<ACE_CDR::Long> (rhs);
       break;
     case ACE_ETCL_UNSIGNED:
-      return_value = (ACE_CDR::ULong) *this < (ACE_CDR::ULong) rhs;
+      return_value = static_cast<ACE_CDR::ULong> (*this) < static_cast<ACE_CDR::ULong> (rhs);
       break;
     case ACE_ETCL_BOOLEAN:
-      return_value = (ACE_CDR::Boolean) *this < (ACE_CDR::Boolean) rhs;
+      return_value = static_cast<ACE_CDR::Boolean> (*this) < static_cast<ACE_CDR::Boolean> (rhs);
       break;
     default:
       break;
@@ -227,25 +225,25 @@ ETCL_Literal_Constraint::operator< (const ETCL_Literal_Constraint & rhs)
 }
 
 bool
-ETCL_Literal_Constraint::operator> (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::operator> (ETCL_Literal_Constraint const &rhs)
 {
-  bool return_value = false;
-  Literal_Type widest_type = this->widest_type (rhs);
+  bool return_value {};
+  Literal_Type const widest_type = this->widest_type (rhs);
 
   switch (widest_type)
     {
     case ACE_ETCL_STRING:
-      return_value = (ACE_OS::strcmp ((const char*) *this, (const char*) rhs) > 0);
+      return_value = (std::strcmp (static_cast<char const *> (*this), static_cast<char const *> (rhs)) > 0);
       break;
     case ACE_ETCL_DOUBLE:
-      return_value = (ACE_CDR::Double) *this > (ACE_CDR::Double) rhs;
+      return_value = static_cast<ACE_CDR::Double> (*this) > static_cast<ACE_CDR::Double> (rhs);
       break;
     case ACE_ETCL_INTEGER:
     case ACE_ETCL_SIGNED:
-      return_value = (ACE_CDR::Long) *this > (ACE_CDR::Long) rhs;
+      return_value = static_cast<ACE_CDR::Long> (*this) > static_cast<ACE_CDR::Long> (rhs);
       break;
     case ACE_ETCL_UNSIGNED:
-      return_value = (ACE_CDR::ULong) *this > (ACE_CDR::ULong) rhs;
+      return_value = static_cast<ACE_CDR::ULong> (*this) > static_cast<ACE_CDR::ULong> (rhs);
       break;
     default:
       break;
@@ -255,27 +253,27 @@ ETCL_Literal_Constraint::operator> (const ETCL_Literal_Constraint & rhs)
 }
 
 ETCL_Literal_Constraint
-ETCL_Literal_Constraint::operator+ (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::operator+ (ETCL_Literal_Constraint const &rhs)
 {
-  Literal_Type widest_type = this->widest_type (rhs);
+  Literal_Type const widest_type = this->widest_type (rhs);
 
   switch (widest_type)
     {
     case ACE_ETCL_DOUBLE:
       {
-        ACE_CDR::Double result = (ACE_CDR::Double) *this + (ACE_CDR::Double) rhs;
-        return ETCL_Literal_Constraint ((ACE_CDR::Double) result);
+        ACE_CDR::Double const result = static_cast<ACE_CDR::Double> (*this) + static_cast<ACE_CDR::Double> (rhs);
+        return ETCL_Literal_Constraint (result);
       }
     case ACE_ETCL_INTEGER:
     case ACE_ETCL_SIGNED:
       {
-        ACE_CDR::Long result = (ACE_CDR::Long) *this + (ACE_CDR::Long) rhs;
-        return ETCL_Literal_Constraint ((ACE_CDR::Long) result);
+        ACE_CDR::Long const result = static_cast<ACE_CDR::Long> (*this) + static_cast<ACE_CDR::Long> (rhs);
+        return ETCL_Literal_Constraint (result);
       }
     case ACE_ETCL_UNSIGNED:
       {
-        ACE_CDR::ULong result = (ACE_CDR::ULong) *this + (ACE_CDR::ULong) rhs;
-        return ETCL_Literal_Constraint ((ACE_CDR::ULong) result);
+        ACE_CDR::ULong const result = static_cast<ACE_CDR::ULong> (*this) + static_cast<ACE_CDR::ULong> (rhs);
+        return ETCL_Literal_Constraint (result);
       }
     default:
       return ETCL_Literal_Constraint ((ACE_CDR::Long) 0);
@@ -283,27 +281,27 @@ ETCL_Literal_Constraint::operator+ (const ETCL_Literal_Constraint & rhs)
 }
 
 ETCL_Literal_Constraint
-ETCL_Literal_Constraint::operator- (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::operator- (ETCL_Literal_Constraint const &rhs)
 {
-  Literal_Type widest_type = this->widest_type (rhs);
+  Literal_Type const widest_type = this->widest_type (rhs);
 
   switch (widest_type)
     {
     case ACE_ETCL_DOUBLE:
       {
-        ACE_CDR::Double result = (ACE_CDR::Double) *this - (ACE_CDR::Double) rhs;
-        return ETCL_Literal_Constraint ((ACE_CDR::Double) result);
+        ACE_CDR::Double const result = static_cast<ACE_CDR::Double> (*this) - static_cast<ACE_CDR::Double> (rhs);
+        return ETCL_Literal_Constraint (result);
       }
     case ACE_ETCL_INTEGER:
     case ACE_ETCL_SIGNED:
       {
-        ACE_CDR::Long result = (ACE_CDR::Long) *this - (ACE_CDR::Long) rhs;
-        return ETCL_Literal_Constraint ((ACE_CDR::Long) result);
+        ACE_CDR::Long const result = static_cast<ACE_CDR::Long> (*this) - static_cast<ACE_CDR::Long> (rhs);
+        return ETCL_Literal_Constraint (result);
       }
     case ACE_ETCL_UNSIGNED:
       {
-        ACE_CDR::ULong result = (ACE_CDR::ULong) *this - (ACE_CDR::ULong) rhs;
-        return ETCL_Literal_Constraint ((ACE_CDR::ULong) result);
+        ACE_CDR::ULong const result = static_cast<ACE_CDR::ULong> (*this) - static_cast<ACE_CDR::ULong> (rhs);
+        return ETCL_Literal_Constraint (result);
       }
     default:
       return ETCL_Literal_Constraint ((ACE_CDR::Long) 0);
@@ -311,27 +309,27 @@ ETCL_Literal_Constraint::operator- (const ETCL_Literal_Constraint & rhs)
 }
 
 ETCL_Literal_Constraint
-ETCL_Literal_Constraint::operator* (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::operator* (ETCL_Literal_Constraint const &rhs)
 {
-  Literal_Type widest_type = this->widest_type (rhs);
+  Literal_Type const widest_type = this->widest_type (rhs);
 
   switch (widest_type)
     {
     case ACE_ETCL_DOUBLE:
       {
-        ACE_CDR::Double result = (ACE_CDR::Double) *this * (ACE_CDR::Double) rhs;
-        return ETCL_Literal_Constraint ((ACE_CDR::Double) result);
+        ACE_CDR::Double const result = static_cast<ACE_CDR::Double> (*this) * static_cast<ACE_CDR::Double> (rhs);
+        return ETCL_Literal_Constraint (result);
       }
     case ACE_ETCL_INTEGER:
     case ACE_ETCL_SIGNED:
       {
-        ACE_CDR::Long result = (ACE_CDR::Long) *this * (ACE_CDR::Long) rhs;
-        return ETCL_Literal_Constraint ((ACE_CDR::Long) result);
+        ACE_CDR::Long const result = static_cast<ACE_CDR::Long> (*this) * static_cast<ACE_CDR::Long> (rhs);
+        return ETCL_Literal_Constraint (result);
       }
     case ACE_ETCL_UNSIGNED:
       {
-        ACE_CDR::ULong result = (ACE_CDR::ULong) *this * (ACE_CDR::ULong) rhs;
-        return ETCL_Literal_Constraint ((ACE_CDR::ULong) result);
+        ACE_CDR::ULong const result = static_cast<ACE_CDR::ULong> (*this) * static_cast<ACE_CDR::ULong> (rhs);
+        return ETCL_Literal_Constraint (result);
       }
     default:
       return ETCL_Literal_Constraint ((ACE_CDR::Long) 0);
@@ -339,36 +337,36 @@ ETCL_Literal_Constraint::operator* (const ETCL_Literal_Constraint & rhs)
 }
 
 ETCL_Literal_Constraint
-ETCL_Literal_Constraint::operator/ (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::operator/ (ETCL_Literal_Constraint const &rhs)
 {
-  Literal_Type widest_type = this->widest_type (rhs);
+  Literal_Type const widest_type = this->widest_type (rhs);
 
   switch (widest_type)
     {
     case ACE_ETCL_DOUBLE:
       {
-        if (ACE::is_equal ((ACE_CDR::Double) rhs, 0.0))
+        if (ACE::is_equal (static_cast<ACE_CDR::Double> (rhs), 0.0))
           return ETCL_Literal_Constraint ((ACE_CDR::Double) 0.0);
 
-        ACE_CDR::Double result = (ACE_CDR::Double) *this / (ACE_CDR::Double) rhs;
-        return ETCL_Literal_Constraint ((ACE_CDR::Double) result);
+        ACE_CDR::Double const result = static_cast<ACE_CDR::Double> (*this) / static_cast<ACE_CDR::Double> (rhs);
+        return ETCL_Literal_Constraint (result);
       }
     case ACE_ETCL_INTEGER:
     case ACE_ETCL_SIGNED:
       {
-        if ((ACE_CDR::Long) rhs == 0)
+        if (static_cast<ACE_CDR::Long> (rhs) == 0)
           return ETCL_Literal_Constraint ((ACE_CDR::Long) 0);
 
-        ACE_CDR::Long result = (ACE_CDR::Long) *this / (ACE_CDR::Long) rhs;
-        return ETCL_Literal_Constraint ((ACE_CDR::Long) result);
+        ACE_CDR::Long const result = static_cast<ACE_CDR::Long> (*this) / static_cast<ACE_CDR::Long> (rhs);
+        return ETCL_Literal_Constraint (result);
       }
     case ACE_ETCL_UNSIGNED:
       {
-        if ((ACE_CDR::ULong) rhs == 0)
+        if (static_cast<ACE_CDR::ULong> (rhs) == 0)
           return ETCL_Literal_Constraint ((ACE_CDR::ULong) 0);
 
-        ACE_CDR::ULong result = (ACE_CDR::ULong) *this / (ACE_CDR::ULong) rhs;
-        return ETCL_Literal_Constraint ((ACE_CDR::ULong) result);
+        ACE_CDR::ULong const result = static_cast<ACE_CDR::ULong> (*this) / static_cast<ACE_CDR::ULong> (rhs);
+        return ETCL_Literal_Constraint (result);
       }
     default:
       return ETCL_Literal_Constraint ((ACE_CDR::Long) 0);
@@ -393,9 +391,9 @@ ETCL_Literal_Constraint::operator- ()
 }
 
 Literal_Type
-ETCL_Literal_Constraint::widest_type (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::widest_type (ETCL_Literal_Constraint const &rhs)
 {
-  Literal_Type rhs_type = rhs.expr_type ();
+  Literal_Type const rhs_type = rhs.expr_type ();
   Literal_Type return_value = rhs_type;
 
   if (rhs_type != this->type_)
@@ -447,15 +445,11 @@ ETCL_Literal_Constraint::copy (const ETCL_Literal_Constraint &lit)
   }
 }
 
-// ****************************************************************
-
 int
 ETCL_Identifier::accept (ETCL_Constraint_Visitor *visitor)
 {
   return visitor->visit_identifier (this);
 }
-
-// ****************************************************************
 
 ETCL_Union_Value::~ETCL_Union_Value ()
 {
@@ -469,8 +463,6 @@ ETCL_Union_Value::accept (ETCL_Constraint_Visitor *visitor)
   return visitor->visit_union_value (this);
 }
 
-// ****************************************************************
-
 ETCL_Union_Pos::~ETCL_Union_Pos ()
 {
   delete this->component_;
@@ -482,8 +474,6 @@ ETCL_Union_Pos::accept (ETCL_Constraint_Visitor *visitor)
 {
   return visitor->visit_union_pos (this);
 }
-
-// ****************************************************************
 
 ETCL_Component_Pos::~ETCL_Component_Pos ()
 {
@@ -497,8 +487,6 @@ ETCL_Component_Pos::accept (ETCL_Constraint_Visitor *visitor)
   return visitor->visit_component_pos (this);
 }
 
-// ****************************************************************
-
 ETCL_Component_Assoc::~ETCL_Component_Assoc ()
 {
   delete this->component_;
@@ -510,8 +498,6 @@ ETCL_Component_Assoc::accept (ETCL_Constraint_Visitor *visitor)
 {
   return visitor->visit_component_assoc (this);
 }
-
-// ****************************************************************
 
 ETCL_Component_Array::~ETCL_Component_Array ()
 {
@@ -525,15 +511,11 @@ ETCL_Component_Array::accept (ETCL_Constraint_Visitor *visitor)
   return visitor->visit_component_array (this);
 }
 
-// ****************************************************************
-
 int
 ETCL_Special::accept (ETCL_Constraint_Visitor *visitor)
 {
   return visitor->visit_special (this);
 }
-
-// ****************************************************************
 
 ETCL_Component::~ETCL_Component ()
 {
@@ -547,8 +529,6 @@ ETCL_Component::accept (ETCL_Constraint_Visitor *visitor)
   return visitor->visit_component (this);
 }
 
-// ****************************************************************
-
 ETCL_Dot::~ETCL_Dot ()
 {
   delete this->component_;
@@ -559,8 +539,6 @@ ETCL_Dot::accept (ETCL_Constraint_Visitor *visitor)
 {
   return visitor->visit_dot (this);
 }
-
-// ****************************************************************
 
 ETCL_Eval::~ETCL_Eval ()
 {
@@ -573,8 +551,6 @@ ETCL_Eval::accept (ETCL_Constraint_Visitor *visitor)
   return visitor->visit_eval (this);
 }
 
-// ****************************************************************
-
 ETCL_Default::~ETCL_Default ()
 {
   delete this->component_;
@@ -585,8 +561,6 @@ ETCL_Default::accept (ETCL_Constraint_Visitor *visitor)
 {
   return visitor->visit_default (this);
 }
-
-// ****************************************************************
 
 ETCL_Exist::~ETCL_Exist ()
 {
@@ -599,8 +573,6 @@ ETCL_Exist::accept (ETCL_Constraint_Visitor *visitor)
   return visitor->visit_exist (this);
 }
 
-// ****************************************************************
-
 ETCL_Unary_Expr::~ETCL_Unary_Expr ()
 {
   delete this->subexpr_;
@@ -611,8 +583,6 @@ ETCL_Unary_Expr::accept (ETCL_Constraint_Visitor *visitor)
 {
   return visitor->visit_unary_expr (this);
 }
-
-// ****************************************************************
 
 ETCL_Binary_Expr::~ETCL_Binary_Expr ()
 {
@@ -625,8 +595,6 @@ ETCL_Binary_Expr::accept (ETCL_Constraint_Visitor *visitor)
 {
   return visitor->visit_binary_expr (this);
 }
-
-// ****************************************************************
 
 ETCL_Preference::~ETCL_Preference ()
 {

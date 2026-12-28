@@ -29,10 +29,12 @@ Sender_i::receiver_object (Receiver_ptr recv)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                     ace_mon,
-                    this->mutex_,-1);
+                    this->mutex_, -1);
 
   if (this->no_clients_ == this->last_index_)
+  {
     throw Sender::Table_Full ();
+  }
 
   this->receivers_[this->last_index_] =
     Receiver::_duplicate (recv);
@@ -47,14 +49,12 @@ Sender_i::receiver_object (Receiver_ptr recv)
   return this->last_index_;
 }
 
-
 void
 Sender_i::send_message ()
 {
   // NOTE:No synchronization with purpose. Synchrnozing this is
   // going to spoil the whole purpose of this test.
-  CORBA::ULong send_to =
-    static_cast<CORBA::ULong> (ACE_OS::rand () % this->no_clients_);
+  CORBA::ULong const send_to = static_cast<CORBA::ULong> (ACE_OS::rand () % this->no_clients_);
 
   this->receivers_[send_to]->receive_payload (this->payload_);
 }

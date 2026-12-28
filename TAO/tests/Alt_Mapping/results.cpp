@@ -1,22 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    results.cpp
- *
- *  Printing the results
- *
+ *  @file results.cpp
+ *  @brief Printing the results
  *  @author Jeff Parsons
  */
-//=============================================================================
-
 
 #include "results.h"
 #include "tao/debug.h"
 #include "ace/Log_Msg.h"
-
-Results::Results ()
-{
-}
 
 Results::~Results ()
 {
@@ -97,7 +87,7 @@ Results::print_stats ()
 }
 
 void
-Results::print_exception (const char * /* call_name */)
+Results::print_exception (char const * /* call_name */)
 {
   //ACE_PRINT_EXCEPTION (call_name);
 }

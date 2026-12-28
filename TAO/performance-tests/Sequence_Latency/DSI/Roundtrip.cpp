@@ -1,5 +1,5 @@
-
 #include "TestC.h"
+#include <cstring>
 #include "tao/AnyTypeCode/TypeCode_Constants.h"
 #include "tao/AnyTypeCode/NVList.h"
 #include "tao/AnyTypeCode/SystemExceptionA.h"
@@ -14,15 +14,15 @@ Roundtrip::Roundtrip (CORBA::ORB_ptr orb)
 void
 Roundtrip::invoke (CORBA::ServerRequest_ptr request)
 {
-  if (ACE_OS::strcmp ("shutdown", request->operation ()) == 0)
+  if (std::strcmp ("shutdown", request->operation ()) == 0)
     {
       this->orb_->shutdown (false);
 
       return;
     }
-  else if (ACE_OS::strcmp ("_is_a", request->operation ()) == 0)
+  else if (std::strcmp ("_is_a", request->operation ()) == 0)
     {
-      CORBA::NVList_ptr list;
+      CORBA::NVList_ptr list {};
       this->orb_->create_list (0, list);
 
       CORBA::Any type_id;
@@ -31,15 +31,15 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
 
       request->arguments (list);
 
-      CORBA::NamedValue_ptr nv = list->item (0);
+      CORBA::NamedValue_ptr const nv = list->item (0);
 
-      const char *arg;
+      char const *arg {};
       *(nv->value ()) >>= arg;
 
       CORBA::Boolean type_matches = 0;
-      if (ACE_OS::strcmp (arg, "IDL:Test/Roundtrip:1.0") == 0
-          || ACE_OS::strcmp (arg, "IDL:omg.org/CORBA/Object:1.0") == 0
-          || ACE_OS::strcmp (arg, "") == 0)
+      if (std::strcmp (arg, "IDL:Test/Roundtrip:1.0") == 0
+          || std::strcmp (arg, "IDL:omg.org/CORBA/Object:1.0") == 0
+          || std::strcmp (arg, "") == 0)
         type_matches = 1;
 
       CORBA::Any result;
@@ -49,9 +49,9 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
 
       return;
     }
-  else if (ACE_OS::strcmp ("test_octet_method", request->operation ()) == 0)
+  else if (std::strcmp ("test_octet_method", request->operation ()) == 0)
     {
-      CORBA::NVList_ptr list;
+      CORBA::NVList_ptr list {};
       this->orb_->create_list (0, list);
 
       // Set up the argument list
@@ -68,15 +68,15 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
 
       // Set up the return value
 
-      CORBA::NamedValue_ptr nv = list->item (1);
+      CORBA::NamedValue_ptr const nv = list->item (1);
 
       request->set_result (*(nv->value ()));
 
       return;
     }
-  else if (ACE_OS::strcmp ("test_long_method", request->operation ()) == 0)
+  else if (std::strcmp ("test_long_method", request->operation ()) == 0)
     {
-      CORBA::NVList_ptr list;
+      CORBA::NVList_ptr list {};
       this->orb_->create_list (0, list);
 
       // Set up the argument list
@@ -93,15 +93,15 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
 
       // Set up the return value
 
-      CORBA::NamedValue_ptr nv = list->item (1);
+      CORBA::NamedValue_ptr const nv = list->item (1);
 
       request->set_result (*(nv->value ()));
 
       return;
     }
-  else if (ACE_OS::strcmp ("test_short_method", request->operation ()) == 0)
+  else if (std::strcmp ("test_short_method", request->operation ()) == 0)
     {
-      CORBA::NVList_ptr list;
+      CORBA::NVList_ptr list {};
       this->orb_->create_list (0, list);
 
       // Set up the argument list
@@ -118,15 +118,15 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
 
       // Set up the return value
 
-      CORBA::NamedValue_ptr nv = list->item (1);
+      CORBA::NamedValue_ptr const nv = list->item (1);
 
       request->set_result (*(nv->value ()));
 
       return;
     }
-  else if (ACE_OS::strcmp ("test_char_method", request->operation ()) == 0)
+  else if (std::strcmp ("test_char_method", request->operation ()) == 0)
     {
-      CORBA::NVList_ptr list;
+      CORBA::NVList_ptr list {};
       this->orb_->create_list (0, list);
 
       // Set up the argument list
@@ -143,15 +143,15 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
 
       // Set up the return value
 
-      CORBA::NamedValue_ptr nv = list->item (1);
+      CORBA::NamedValue_ptr const nv = list->item (1);
 
       request->set_result (*(nv->value ()));
 
       return;
     }
-  else if (ACE_OS::strcmp ("test_longlong_method", request->operation ()) == 0)
+  else if (std::strcmp ("test_longlong_method", request->operation ()) == 0)
     {
-      CORBA::NVList_ptr list;
+      CORBA::NVList_ptr list {};
       this->orb_->create_list (0, list);
 
       // Set up the argument list
@@ -168,15 +168,15 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
 
       // Set up the return value
 
-      CORBA::NamedValue_ptr nv = list->item (1);
+      CORBA::NamedValue_ptr const nv = list->item (1);
 
       request->set_result (*(nv->value ()));
 
       return;
     }
-  else if (ACE_OS::strcmp ("test_double_method", request->operation ()) == 0)
+  else if (std::strcmp ("test_double_method", request->operation ()) == 0)
     {
-      CORBA::NVList_ptr list;
+      CORBA::NVList_ptr list {};
       this->orb_->create_list (0, list);
 
       // Set up the argument list
@@ -193,7 +193,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
 
       // Set up the return value
 
-      CORBA::NamedValue_ptr nv = list->item (1);
+      CORBA::NamedValue_ptr const nv = list->item (1);
 
       request->set_result (*(nv->value ()));
 
@@ -207,7 +207,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
 }
 
 CORBA::RepositoryId
-Roundtrip::_primary_interface (const PortableServer::ObjectId &,
+Roundtrip::_primary_interface (PortableServer::ObjectId const &,
                                PortableServer::POA_ptr)
 {
   return CORBA::string_dup ("IDL:Test/Roundtrip:1.0");

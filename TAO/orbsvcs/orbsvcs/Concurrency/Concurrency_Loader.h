@@ -1,18 +1,12 @@
-// -*- C++ -*-
-
-// ===========================================================================
-// FILENAME
-//   Concurrency_Loader.h
-//
-// DESCRIPTION
-//   This class loads the Concurrency Service dynamically
-//   either from svc.conf file or <string_to_object> call.
-//
-// AUTHORS
-//   Jaiganesh Balasubramanian <jai@doc.ece.uci.edu>
-//   Priyanka Gontla <pgontla<ece.uci.edu>
-//
-// ===========================================================================
+/**
+ * @file Concurrency_Loader.h
+ *
+ * @brief Loads the Concurrency Service dynamically from a @c svc.conf file
+ * or a @c string_to_object call.
+ *
+ * @author Jaiganesh Balasubramanian <jai@doc.ece.uci.edu>
+ * @author Priyanka Gontla <pgontla<ece.uci.edu>
+ */
 
 #ifndef TAO_CONCURRENCY_LOADER_H
 #define TAO_CONCURRENCY_LOADER_H
@@ -30,35 +24,29 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Concurrency_Serv_Export TAO_Concurrency_Loader : public TAO_Object_Loader
 {
 public:
-  /// Constructor
+  TAO_Concurrency_Loader (const TAO_Concurrency_Loader &) = delete;
+  TAO_Concurrency_Loader &operator = (const TAO_Concurrency_Loader &) = delete;
+  TAO_Concurrency_Loader (TAO_Concurrency_Loader &&) = delete;
+  TAO_Concurrency_Loader &operator= (TAO_Concurrency_Loader &&) = delete;
   TAO_Concurrency_Loader ();
-
-  /// Destructor
-  ~TAO_Concurrency_Loader ();
+  ~TAO_Concurrency_Loader () override;
 
   /// Called by the Service Configurator framework to initialize the
   /// Event Service. Defined in <ace/Service_Config.h>
-  virtual int init (int argc, ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR *argv[]) override;
 
   /// Called by the Service Configurator framework to remove the
   /// Event Service. Defined in <ace/Service_Config.h>
-  virtual int fini ();
+  int fini () override;
 
   /// This function call initializes the Concurrency Service given a
   /// reference to the ORB and the command line parameters.
   CORBA::Object_ptr create_object (CORBA::ORB_ptr orb,
-                                   int argc, ACE_TCHAR *argv[]);
-
+                                   int argc, ACE_TCHAR *argv[]) override;
 
  protected:
   /// Instance of the TAO_Concurrency_Server
   TAO_Concurrency_Server concurrency_server_;
-
-private:
-  TAO_Concurrency_Loader (const TAO_Concurrency_Loader &) = delete;
-  TAO_Concurrency_Loader &operator = (const TAO_Concurrency_Loader &) = delete;
-  TAO_Concurrency_Loader (TAO_Concurrency_Loader &&) = delete;
-  TAO_Concurrency_Loader &operator = (TAO_Concurrency_Loader &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

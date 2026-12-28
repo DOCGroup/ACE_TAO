@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    OrbTask.h
- *
+ *  @file OrbTask.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
 
 #ifndef ORB_TASK_H
 #define ORB_TASK_H
@@ -16,11 +13,15 @@ class OrbTask : public ACE_Task_Base
 {
 public:
   OrbTask(CORBA::ORB_ptr orb, unsigned num_threads = 1);
-  virtual ~OrbTask() = default;
+  ~OrbTask () override = default;
+  OrbTask (OrbTask const &) = delete;
+  OrbTask (OrbTask &&) = delete;
+  OrbTask &operator= (OrbTask const &) = delete;
+  OrbTask &operator= (OrbTask &&) = delete;
 
-  virtual int open(void* x = 0);
-  virtual int svc();
-  virtual int close(u_long);
+  int open(void* x = 0) override;
+  int svc() override;
+  int close(u_long) override;
 
 private:
   CORBA::ORB_var orb_;

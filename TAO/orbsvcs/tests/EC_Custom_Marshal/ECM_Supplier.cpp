@@ -14,7 +14,6 @@
 #include "ECM_Data.h"
 #include "ace/OS_NS_errno.h"
 
-
 ECMS_Driver::ECMS_Driver ()
   : n_suppliers_ (1),
     event_count_ (100),
@@ -22,11 +21,9 @@ ECMS_Driver::ECMS_Driver ()
     event_size_ (32),
     event_a_ (ACE_ES_EVENT_UNDEFINED),
     event_b_ (ACE_ES_EVENT_UNDEFINED + 1),
-    pid_file_name_ (0)
+    pid_file_name_ {}
 {
 }
-
-// ****************************************************************
 
 int
 ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
@@ -39,9 +36,11 @@ ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
       CORBA::Object_var poa_object =
         orb->resolve_initial_references("RootPOA");
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -50,7 +49,9 @@ ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
         root_poa->the_POAManager ();
 
       if (this->parse_args (argc, argv))
+      {
         return 1;
+      }
 
       ACE_DEBUG ((LM_DEBUG,
                   "Execution parameters:\n"
@@ -71,19 +72,17 @@ ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
 
                   this->pid_file_name_?this->pid_file_name_:ACE_TEXT("nil")));
 
-      if (this->pid_file_name_ != 0)
+      if (this->pid_file_name_ != nullptr)
         {
-          FILE* pid = ACE_OS::fopen (this->pid_file_name_, "w");
-          if (pid != 0)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
+            ACE_OS::fopen (this->pid_file_name_, "w"), &ACE_OS::fclose);
+          if (pid_file)
             {
-              ACE_OS::fprintf (pid, "%ld\n",
-                               static_cast<long> (ACE_OS::getpid ()));
-              ACE_OS::fclose (pid);
+              ACE_OS::fprintf (pid_file.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
             }
         }
 
-      int min_priority =
-        ACE_Sched_Params::priority_min (ACE_SCHED_FIFO);
+      int const min_priority = ACE_Sched_Params::priority_min (ACE_SCHED_FIFO);
       // Enable FIFO scheduling
 
       if (ACE_OS::sched_params (ACE_Sched_Params (ACE_SCHED_FIFO,
@@ -91,12 +90,16 @@ ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
                                                   ACE_SCOPE_PROCESS)) != 0)
         {
           if (ACE_OS::last_error () == EPERM)
-            ACE_DEBUG ((LM_DEBUG,
-                        "%s: user is not superuser, "
-                        "so remain in time-sharing class\n", argv[0]));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "%s: user is not superuser, "
+                          "so remain in time-sharing class\n", argv[0]));
+            }
           else
-            ACE_ERROR ((LM_ERROR,
-                        "%s: ACE_OS::sched_params failed\n", argv[0]));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "%s: ACE_OS::sched_params failed\n", argv[0]));
+            }
         }
 
       if (ACE_OS::thr_setprio (min_priority) == -1)
@@ -108,9 +111,11 @@ ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
       CORBA::Object_var naming_obj =
         orb->resolve_initial_references ("NameService");
       if (CORBA::is_nil (naming_obj.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to get the Naming Service.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to get the Naming Service.\n"),
+                            1);
+        }
 
       CosNaming::NamingContext_var naming_context =
         CosNaming::NamingContext::_narrow (naming_obj.in ());
@@ -124,9 +129,13 @@ ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
 
       RtecEventChannelAdmin::EventChannel_var channel;
       if (CORBA::is_nil (ec_obj.in ()))
-        channel = RtecEventChannelAdmin::EventChannel::_nil ();
+        {
+          channel = RtecEventChannelAdmin::EventChannel::_nil ();
+        }
       else
+      {
         channel = RtecEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
+      }
 
       poa_manager->activate ();
 
@@ -151,11 +160,11 @@ ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
 
       // @@ Deactivate the suppliers (as CORBA Objects?)
     }
-  catch (const CORBA::SystemException& sys_ex)
+  catch (CORBA::SystemException const & sys_ex)
     {
       sys_ex._tao_print_exception ("SYS_EX in Supplier");
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("NON SYS EX in Supplier");
     }
@@ -170,9 +179,9 @@ ECMS_Driver::supplier_task (Test_Supplier *supplier,
     {
       ACE_Time_Value tv (0, this->event_period_);
 
-      CORBA::ULong n = this->event_size_;
+      CORBA::ULong const n = this->event_size_;
 
-      ECM_IDLData::Info info;
+      ECM_IDLData::Info info {};
       info.mobile_name = CORBA::string_dup ("test");
       info.mobile_speed = 1;
       info.trajectory.length (n);
@@ -197,24 +206,28 @@ ECMS_Driver::supplier_task (Test_Supplier *supplier,
       // but we want to show that chaining works!
       TAO_OutputCDR cdr;
 
-      CORBA::Boolean byte_order = TAO_ENCAP_BYTE_ORDER;
+      CORBA::Boolean const byte_order = TAO_ENCAP_BYTE_ORDER;
       cdr << CORBA::Any::from_boolean (byte_order);
 
       // The typecode name standard, the encode method is not (in
       // general the CDR interface is not specified).
       if (!(cdr << info))
+      {
         throw CORBA::MARSHAL ();
+      }
 
       // Here we marshall a non-IDL type.
       cdr << other;
 
       if (!cdr.good_bit ())
+      {
         ACE_ERROR ((LM_ERROR, "Problem marshalling C++ data\n"));
+      }
 
-      const ACE_Message_Block* mb = cdr.begin ();
+      ACE_Message_Block const* const mb = cdr.begin ();
       // NOTE: total_length () return the length of the complete
       // chain.
-      CORBA::ULong mblen = cdr.total_length ();
+      CORBA::ULong const mblen = cdr.total_length ();
 
       for (CORBA::Long i = 0; i < this->event_count_; ++i)
         {
@@ -223,15 +236,21 @@ ECMS_Driver::supplier_task (Test_Supplier *supplier,
           event[0].header.source = supplier->supplier_id ();
           event[0].header.ttl = 1;
 
-          ACE_hrtime_t t = ACE_OS::gethrtime ();
+          ACE_hrtime_t const t = ACE_OS::gethrtime ();
           ORBSVCS_Time::hrtime_to_TimeT (event[0].header.creation_time, t);
 
           if (i == static_cast<CORBA::Long> (this->event_count_) - 1)
-            event[0].header.type = ACE_ES_EVENT_SHUTDOWN;
+            {
+              event[0].header.type = ACE_ES_EVENT_SHUTDOWN;
+            }
           else if (i % 2 == 0)
-            event[0].header.type = this->event_a_;
+            {
+              event[0].header.type = this->event_a_;
+            }
           else
+          {
             event[0].header.type = this->event_b_;
+          }
 
           // We use replace to minimize the copies, this should result
           // in just one memory allocation;
@@ -257,11 +276,11 @@ ECMS_Driver::supplier_task (Test_Supplier *supplier,
           ACE_OS::sleep (tv);
         }
     }
-  catch (const CORBA::SystemException& sys_ex)
+  catch (CORBA::SystemException const & sys_ex)
     {
       sys_ex._tao_print_exception ("SYS_EX");
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("NON SYS EX");
     }
@@ -271,7 +290,7 @@ ECMS_Driver::supplier_task (Test_Supplier *supplier,
 void
 ECMS_Driver::connect_suppliers (RtecEventChannelAdmin::EventChannel_ptr channel)
 {
-  for (int i = 0; i < this->n_suppliers_; ++i)
+  for (int i {}; i < this->n_suppliers_; ++i)
     {
       char buf[BUFSIZ];
       ACE_OS::sprintf (buf, "supplier_%02d", i);
@@ -288,7 +307,7 @@ ECMS_Driver::connect_suppliers (RtecEventChannelAdmin::EventChannel_ptr channel)
 void
 ECMS_Driver::activate_suppliers ()
 {
-  for (int i = 0; i < this->n_suppliers_; ++i)
+  for (int i {}; i < this->n_suppliers_; ++i)
     {
       this->suppliers_[i]->activate ();
     }
@@ -297,7 +316,7 @@ ECMS_Driver::activate_suppliers ()
 void
 ECMS_Driver::disconnect_suppliers ()
 {
-  for (int i = 0; i < this->n_suppliers_; ++i)
+  for (int i {}; i < this->n_suppliers_; ++i)
     {
       this->suppliers_[i]->disconnect ();
     }
@@ -393,16 +412,13 @@ ECMS_Driver::parse_args (int argc, ACE_TCHAR *argv [])
 }
 
 Test_Supplier::Test_Supplier (ECMS_Driver *driver)
-  :  driver_ (driver),
+  : driver_ (driver),
      supplier_ (this)
 {
 }
 
 void
-Test_Supplier::connect (const char* name,
-                        int event_a,
-                        int event_b,
-                        RtecEventChannelAdmin::EventChannel_ptr ec)
+Test_Supplier::connect (char const *name, int event_a, int event_b, RtecEventChannelAdmin::EventChannel_ptr ec)
 {
   this->supplier_id_ = ACE::crc32 (name);
   ACE_DEBUG ((LM_DEBUG,
@@ -438,7 +454,9 @@ void
 Test_Supplier::disconnect ()
 {
   if (CORBA::is_nil (this->consumer_proxy_.in ()))
+  {
     return;
+  }
 
   RtecEventChannelAdmin::ProxyPushConsumer_var proxy =
     this->consumer_proxy_._retn ();
@@ -447,17 +465,17 @@ Test_Supplier::disconnect ()
     {
       proxy->disconnect_push_consumer ();
     }
-  catch (const CORBA::OBJECT_NOT_EXIST&)
+  catch (CORBA::OBJECT_NOT_EXIST const &)
     {
       // Ignore, the EC can shutdown before we get a chance to
       // disconnect
     }
-  catch (const CORBA::TRANSIENT&)
+  catch (CORBA::TRANSIENT const &)
     {
       // Ignore, the EC can shutdown before we get a chance to
       // disconnect
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       throw;
     }

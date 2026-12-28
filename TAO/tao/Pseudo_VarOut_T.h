@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Pseudo_VarOut_T.h
+ *  @file Pseudo_VarOut_T.h
  *
  * @note This header should be included after all types to be passed
  * as template parameters to the TAO_Pseudo_{Var,Out}_T template
@@ -25,8 +22,6 @@
  *
  * @author Jeff Parsons
  */
-//=============================================================================
-
 
 #ifndef TAO_PSEUDO_VAROUT_T_H
 #define TAO_PSEUDO_VAROUT_T_H
@@ -55,22 +50,22 @@ class TAO_Pseudo_Var_T : private TAO_Base_var
 public:
   TAO_Pseudo_Var_T ();
   TAO_Pseudo_Var_T (typename T::_ptr_type);
-  TAO_Pseudo_Var_T (const TAO_Pseudo_Var_T<T> &);
+  TAO_Pseudo_Var_T (TAO_Pseudo_Var_T<T> const &);
 
   ~TAO_Pseudo_Var_T ();
 
   TAO_Pseudo_Var_T<T> & operator= (typename T::_ptr_type);
-  TAO_Pseudo_Var_T<T> & operator= (const TAO_Pseudo_Var_T<T> &);
+  TAO_Pseudo_Var_T<T> & operator= (TAO_Pseudo_Var_T<T> const &);
 
   typename T::_ptr_type operator-> () const;
 
   operator typename T::_ptr_type  const & () const;
   operator typename T::_ptr_type & ();
 
-  typedef typename T::_ptr_type    _in_type;
-  typedef typename T::_ptr_type &  _inout_type;
-  typedef typename T::_ptr_type &  _out_type;
-  typedef typename T::_ptr_type    _retn_type;
+  using _in_type = typename T::_ptr_type;
+  using _inout_type = typename T::_ptr_type &;
+  using _out_type = typename T::_ptr_type &;
+  using _retn_type = typename T::_ptr_type;
 
   _in_type      in () const;
   _inout_type   inout ();
@@ -102,9 +97,9 @@ class TAO_Pseudo_Out_T
 public:
   TAO_Pseudo_Out_T (typename T::_ptr_type &);
   TAO_Pseudo_Out_T (typename T::_var_type &);
-  TAO_Pseudo_Out_T (const TAO_Pseudo_Out_T<T> &);
+  TAO_Pseudo_Out_T (TAO_Pseudo_Out_T<T> const &);
 
-  TAO_Pseudo_Out_T<T> & operator= (const TAO_Pseudo_Out_T<T> &);
+  TAO_Pseudo_Out_T<T> & operator= (TAO_Pseudo_Out_T<T> const &);
   TAO_Pseudo_Out_T<T> & operator= (typename T::_ptr_type);
 
   operator typename T::_ptr_type & ();

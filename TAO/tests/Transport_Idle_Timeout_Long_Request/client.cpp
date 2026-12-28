@@ -15,7 +15,7 @@ cache_size (CORBA::ORB_ptr orb)
 static bool
 expect_cache (CORBA::ORB_ptr orb, size_t expected)
 {
-  const size_t actual = cache_size (orb);
+  size_t const actual = cache_size (orb);
   if (actual != expected)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) cache size %B, expected %B\n"),
@@ -39,10 +39,13 @@ wait_for_idle_close (CORBA::ORB_ptr orb, int seconds)
 }
 
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://server.ior");
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://server.ior")};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
@@ -52,7 +55,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
         {
         case 'k':
-          ior = get_opts.opt_arg ();
+          options.ior = get_opts.opt_arg ();
           break;
         default:
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -65,18 +68,23 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
-      if (parse_args (argc, argv) != 0)
-        return 1;
+      if (parse_args (argc, argv, options) != 0)
+        {
+          return 1;
+        }
 
-      CORBA::Object_var object = orb->string_to_object (ior);
-      Transport_Idle_Timeout_Long_Request_Test::Test_var test =
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
+      Transport_Idle_Timeout_Long_Request_Test::Test_var const test =
         Transport_Idle_Timeout_Long_Request_Test::Test::_narrow (object.in ());
 
       if (CORBA::is_nil (test.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR, "nil Test reference\n"), 1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "nil Test reference\n"), 1);
+        }
 
       // Y=1, X=1. The three-second request must remain protected even
       // though multiple idle scans fire while it is being dispatched.
@@ -101,7 +109,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       test->shutdown ();
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

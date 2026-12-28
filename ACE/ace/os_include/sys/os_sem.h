@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_sem.h
- *
- *  XSI semaphore facility
- *
+ *  @file os_sem.h
+ *  @brief XSI semaphore facility
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_SYS_OS_SEM_H
 #define ACE_OS_INCLUDE_SYS_OS_SEM_H

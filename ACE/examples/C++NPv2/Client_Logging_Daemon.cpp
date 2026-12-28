@@ -23,11 +23,11 @@
 #include "ace/Thread_Manager.h"
 #include "Logging_Acceptor.h"
 #include "CLD_export.h"
+#include <memory>
 
 #if !defined (FLUSH_TIMEOUT)
 #define FLUSH_TIMEOUT 120 /* 120 seconds == 2 minutes. */
 #endif /* FLUSH_TIMEOUT */
-
 
 class CLD_Connector;
 
@@ -45,9 +45,9 @@ public:
   virtual ACE_SOCK_Stream &peer () { return peer_; }
 
   // Reactor hook methods.
-  virtual int handle_input (ACE_HANDLE handle);
-  virtual int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
-                            ACE_Reactor_Mask = 0);
+  int handle_input (ACE_HANDLE handle) override;
+  int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
+                    ACE_Reactor_Mask = 0) override;
 
 protected:
   // Forward log records to the server logging daemon.
@@ -74,14 +74,13 @@ protected:
   ACE_SOCK_Stream peer_;
 };
 
-
 class CLD_Connector {
 public:
   //FUZZ: disable check_for_lack_ACE_OS
   // Establish a connection to the logging server
   // at the <remote_addr>.
   int connect (CLD_Handler *handler,
-               const ACE_INET_Addr &remote_addr);
+               ACE_INET_Addr const &remote_addr);
   //FUZZ: enable check_for_lack_ACE_OS
 
   // Re-establish a connection to the logging server.
@@ -89,27 +88,26 @@ public:
 
 private:
   // Pointer to the <CLD_Handler> that we're connecting.
-  CLD_Handler *handler_;
+  CLD_Handler *handler_ {};
 
   // Address at which the logging server is listening
   // for connections.
   ACE_INET_Addr remote_addr_;
 };
 
-
 class CLD_Acceptor : public ACE_Event_Handler {
 public:
   //FUZZ: disable check_for_lack_ACE_OS
   // Initialization hook method.
-  virtual int open (CLD_Handler *, const ACE_INET_Addr &,
+  virtual int open (CLD_Handler *, ACE_INET_Addr const &,
                     ACE_Reactor * = ACE_Reactor::instance ());
   //FUZZ: enable check_for_lack_ACE_OS
 
   // Reactor hook methods.
-  virtual int handle_input (ACE_HANDLE handle);
-  virtual int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
-                            ACE_Reactor_Mask = 0);
-  virtual ACE_HANDLE get_handle () const;
+  int handle_input (ACE_HANDLE handle) override;
+  int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
+                    ACE_Reactor_Mask = 0) override;
+  ACE_HANDLE get_handle () const override;
 
 protected:
   // Factory that passively connects <ACE_SOCK_Stream>s.
@@ -119,18 +117,16 @@ protected:
   CLD_Handler *handler_;
 };
 
-/****************************************************/
-
 int CLD_Handler::handle_input (ACE_HANDLE handle)
 {
-  ACE_Message_Block *mblk = 0;
+  ACE_Message_Block *mblk = nullptr;
   Logging_Handler logging_handler (handle);
 
   if (logging_handler.recv_log_record (mblk) != -1)
     {
       if (msg_queue_.enqueue_tail (mblk->cont ()) != -1)
         {
-          mblk->cont (0);
+          mblk->cont (nullptr);
           mblk->release ();
           return 0; // Success return.
         }
@@ -143,11 +139,9 @@ int CLD_Handler::handle_input (ACE_HANDLE handle)
   return -1; // Error return.
 }
 
-
 int CLD_Handler::handle_close (ACE_HANDLE handle,
                                ACE_Reactor_Mask)
 { return ACE_OS::closesocket (handle); }
-
 
 int CLD_Handler::open (CLD_Connector *connector) {
   connector_ = connector;
@@ -159,12 +153,10 @@ int CLD_Handler::open (CLD_Connector *connector) {
                          this, THR_SCOPE_SYSTEM);
 }
 
-
 ACE_THR_FUNC_RETURN CLD_Handler::run_svc (void *arg) {
   CLD_Handler *handler = static_cast<CLD_Handler *> (arg);
   return handler->forward ();
 }
-
 
 ACE_THR_FUNC_RETURN CLD_Handler::forward () {
   ACE_Message_Block *chunk[ACE_IOV_MAX];
@@ -180,10 +172,16 @@ ACE_THR_FUNC_RETURN CLD_Handler::forward () {
       timeout = ACE_OS::gettimeofday ();
       timeout += FLUSH_TIMEOUT;
     }
-    ACE_Message_Block *mblk = 0;
-    if (msg_queue_.dequeue_head (mblk, &timeout) == -1) {
-      if (errno != EWOULDBLOCK) break;
-      else if (message_index == 0) continue;
+    ACE_Message_Block *mblk {};
+    if (msg_queue_.dequeue_head (mblk, std::addressof (timeout)) == -1) {
+      if (errno != EWOULDBLOCK)
+        {
+          break;
+        }
+      else if (message_index == 0)
+        {
+          continue;
+        }
     } else {
       if (mblk->size () == 0
           && mblk->msg_type () == ACE_Message_Block::MB_STOP)
@@ -194,17 +192,22 @@ ACE_THR_FUNC_RETURN CLD_Handler::forward () {
     if (message_index >= ACE_IOV_MAX ||
         (ACE_OS::gettimeofday () - time_of_last_send
          >= ACE_Time_Value(FLUSH_TIMEOUT))) {
-      if (this->send (chunk, message_index) == -1) break;
+      if (this->send (chunk, message_index) == -1)
+      {
+        break;
+      }
       time_of_last_send = ACE_OS::gettimeofday ();
     }
   }
 
   if (message_index > 0)
+  {
     this->send (chunk, message_index);
+  }
 
   msg_queue_.close ();
   no_sigpipe.restore_action (SIGPIPE, original_action);
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 
@@ -231,9 +234,8 @@ int CLD_Handler::send (ACE_Message_Block *chunk[], size_t &count) {
   return result;
 }
 
-
 int CLD_Handler::close () {
-  ACE_Message_Block *shutdown_message = 0;
+  ACE_Message_Block *shutdown_message {};
   ACE_NEW_RETURN
     (shutdown_message,
      ACE_Message_Block (0, ACE_Message_Block::MB_STOP), -1);
@@ -241,37 +243,41 @@ int CLD_Handler::close () {
   return thr_mgr_.wait ();
 }
 
-/**************************************************************/
-
-
 int CLD_Acceptor::open (CLD_Handler *handler,
-                        const ACE_INET_Addr &local_addr,
+                        ACE_INET_Addr const &local_addr,
                         ACE_Reactor *r) {
   reactor (r); // Store the reactor pointer.
   handler_ = handler;
   if (acceptor_.open (local_addr) == -1
       || reactor ()->register_handler
            (this, ACE_Event_Handler::ACCEPT_MASK) == -1)
+  {
     return -1;
+  }
   return 0;
 }
-
 
 ACE_HANDLE CLD_Acceptor::get_handle () const
 { return acceptor_.get_handle (); }
 
-
 int CLD_Acceptor::handle_input (ACE_HANDLE) {
   ACE_SOCK_Stream peer_stream;
-  if (acceptor_.accept (peer_stream) == -1) return -1;
+  if (acceptor_.accept (peer_stream) == -1)
+    {
+      return -1;
+    }
   else if (reactor ()->register_handler
              (peer_stream.get_handle (),
               handler_,
               ACE_Event_Handler::READ_MASK) == -1)
-    return -1;
-  else return 0;
+    {
+      return -1;
+    }
+  else
+  {
+    return 0;
+  }
 }
-
 
 int CLD_Acceptor::handle_close (ACE_HANDLE, ACE_Reactor_Mask) {
   acceptor_.close ();
@@ -279,17 +285,15 @@ int CLD_Acceptor::handle_close (ACE_HANDLE, ACE_Reactor_Mask) {
   return 0;
 }
 
-
-/***************************************************/
-
-
 int CLD_Connector::connect
   (CLD_Handler *handler,
-   const ACE_INET_Addr &remote_addr) {
+   ACE_INET_Addr const &remote_addr) {
   ACE_SOCK_Connector connector;
 
   if (connector.connect (handler->peer (), remote_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (handler->open (this) == -1)
   { handler->handle_close (); return -1; }
   handler_ = handler;
@@ -297,20 +301,25 @@ int CLD_Connector::connect
   return 0;
 }
 
-
 int CLD_Connector::reconnect () {
   // Maximum number of times to retry connect.
-  const size_t MAX_RETRIES = 5;
+  size_t const MAX_RETRIES = 5;
 
   ACE_SOCK_Connector connector;
   ACE_Time_Value timeout (1); // Start with 1 second timeout.
   size_t i;
   for (i = 0; i < MAX_RETRIES; ++i) {
-    if (i > 0) ACE_OS::sleep (timeout);
+    if (i > 0)
+    {
+      ACE_OS::sleep (timeout);
+    }
     if (connector.connect (handler_->peer (), remote_addr_,
-                           &timeout) == -1)
+                           std::addressof (timeout)) == -1)
+    {
       timeout *= 2; // Exponential backoff.
-    else {
+    }
+    else
+    {
       int bufsiz = ACE_DEFAULT_MAX_SOCKET_BUFSIZ;
       handler_->peer ().set_option (SOL_SOCKET, SO_SNDBUF,
                                     &bufsiz, sizeof bufsiz);
@@ -320,16 +329,13 @@ int CLD_Connector::reconnect () {
   return i == MAX_RETRIES ? -1 : 0;
 }
 
-
-/*******************************************************/
-
 class Client_Logging_Daemon : public ACE_Service_Object {
 public:
-  virtual ~Client_Logging_Daemon () {}    // Turn off g++ warnings.
+  ~Client_Logging_Daemon () override = default;    // Turn off g++ warnings.
 
   // Service Configurator hook methods.
-  virtual int init (int argc, ACE_TCHAR *argv[]);
-  virtual int fini ();
+  int init (int argc, ACE_TCHAR *argv[]) override;
+  int fini () override;
 #if 0
   // Implementing these methods is left as an exercise for the reader.
   virtual int info (ACE_TCHAR **bufferp, size_t length = 0) const;
@@ -347,7 +353,6 @@ protected:
   // Factory that actively connects the <CLD_Handler>.
   CLD_Connector connector_;
 };
-
 
 int Client_Logging_Daemon::init (int argc, ACE_TCHAR *argv[]) {
   u_short cld_port = ACE_DEFAULT_SERVICE_PORT;
@@ -381,18 +386,21 @@ int Client_Logging_Daemon::init (int argc, ACE_TCHAR *argv[]) {
   ACE_INET_Addr sld_addr (sld_port, sld_host);
 
   if (acceptor_.open (&handler_, cld_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (connector_.connect (&handler_, sld_addr) == -1)
-  { acceptor_.handle_close (); return -1; }
+    {
+      acceptor_.handle_close ();
+      return -1;
+    }
   return 0;
 }
-
 
 int Client_Logging_Daemon::fini () {
   acceptor_.handle_close ();
   handler_.close ();
   return 0;
 }
-
 
 ACE_FACTORY_DEFINE (CLD, Client_Logging_Daemon)

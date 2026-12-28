@@ -1,15 +1,12 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file    RT_CORBA_Workers.h
+ *  @file RT_CORBA_Workers.h
  *
- *   The Workes test modified to suit RTCORBA tests. The  original
+ *   @brief The Workes test modified to suit RTCORBA tests. The  original
  *   Workers has too many things that doesnt get what we are looking
  *   for (read it as just confusing enough). Hence a new test.
  *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef PERF_TEST_RT_CORBA_WORKERS_H
 #define PERF_TEST_RT_CORBA_WORKERS_H
 #include /**/ "ace/pre.h"
@@ -29,9 +26,8 @@ enum DEBUGGING_RANGE
   DEBUG
 };
 
-typedef ACE_Message_Queue<ACE_MT_SYNCH> Message_Queue;
+using Message_Queue = ACE_Message_Queue<ACE_MT_SYNCH>;
 
-/**************************************************************/
 /**
  * @class Synchronisers
  *
@@ -46,6 +42,10 @@ class Worker_Task;
 class Synchronisers
 {
 public:
+  Synchronisers (Synchronisers const &) = delete;
+  Synchronisers &operator= (Synchronisers const &) = delete;
+  Synchronisers (Synchronisers &&) = delete;
+  Synchronisers &operator= (Synchronisers &&) = delete;
   friend class IO_Task;
   friend class Worker_Task;
 
@@ -56,7 +56,6 @@ public:
     MB_STOP_FLAG = 0x2000
   };
 
-  /// Ctor
   Synchronisers ();
 
   int  start_synchronization ();
@@ -70,8 +69,6 @@ private:
   ACE_Manual_Event event_;
 };
 
-
-/**************************************************************/
 /**
  * @class Input_Task
  *
@@ -82,19 +79,21 @@ private:
 class Input_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  /// Ctor
+  Input_Task (Input_Task const &) = delete;
+  Input_Task &operator= (Input_Task const &) = delete;
+  Input_Task (Input_Task &&) = delete;
+  Input_Task &operator= (Input_Task &&) = delete;
   Input_Task (Message_Queue *mq,
               Synchronisers &synch);
 
   /// The thread runs inside this method..
-  int svc ();
+  int svc () override;
 
 private:
   /// Our referance to Synchronisers
   Synchronisers &synch_;
 };
 
-/**************************************************************/
 /**
  * @class Output_Task
  *
@@ -105,23 +104,24 @@ private:
 class Output_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  /// Ctor
+  Output_Task (Output_Task const &) = delete;
+  Output_Task &operator= (Output_Task const &) = delete;
+  Output_Task (Output_Task &&) = delete;
+  Output_Task &operator= (Output_Task &&) = delete;
   Output_Task (Message_Queue *mq,
               Synchronisers &synch);
 
   /// The thread runs inside this method..
-  int svc ();
+  int svc () override;
 
   /// Need to overload this method to do anything useful..
-  virtual int put (ACE_Message_Block *, ACE_Time_Value * = 0);
+  int put (ACE_Message_Block *, ACE_Time_Value * = nullptr) override;
 
 private:
   /// Our referance to Synchronisers
   Synchronisers &synch_;
 };
 
-
-/**************************************************************/
 /**
  * @class Synchronisers
  *
@@ -132,12 +132,15 @@ private:
 class Worker_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  /// Ctor
+  Worker_Task (Worker_Task const &) = delete;
+  Worker_Task &operator= (Worker_Task const &) = delete;
+  Worker_Task (Worker_Task &&) = delete;
+  Worker_Task &operator= (Worker_Task &&) = delete;
   Worker_Task (Message_Queue *mq,
                Synchronisers &synch);
 
   /// Methods in which the threads run on
-  int svc ();
+  int svc () override;
 
   /// Processed messages
   int processed ();
@@ -148,8 +151,6 @@ private:
   /// Number of messages processed by us
   size_t messages_processed_;
 };
-
-
 
 #endif /*ACE_HAS_THREADS*/
 

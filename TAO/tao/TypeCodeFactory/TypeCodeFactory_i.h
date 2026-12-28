@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    TypeCodeFactory_i.h
- *
+ *  @file TypeCodeFactory_i.h
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_TYPECODEFACTORY_I_H
 #define TAO_TYPECODEFACTORY_I_H
@@ -31,10 +28,17 @@ namespace TAO
   {
     template <typename StringType, typename TypeCodeType> class Case;
 
-    typedef Case<CORBA::String_var, CORBA::TypeCode_var> Case_Dynamic;
+    using Case_Dynamic = Case<CORBA::String_var, CORBA::TypeCode_var>;
   }
 }
 
+/**
+ * @class TAO_TypeCodeFactory_i
+ *
+ * @brief TAO_TypeCodeFactory_i.
+ *
+ * Implementation of the CORBA::TypeCodeFactory interface
+ */
 class TAO_TypeCodeFactory_Export TAO_TypeCodeFactory_i
     : public virtual CORBA::TypeCodeFactory,
       public virtual ::CORBA::LocalObject
@@ -47,116 +51,119 @@ class TAO_TypeCodeFactory_Export TAO_TypeCodeFactory_i
  * Implementation of the CORBA::TypeCodeFactory interface
  */
 public:
+  TAO_TypeCodeFactory_i (const TAO_TypeCodeFactory_i &src) = delete;
+  TAO_TypeCodeFactory_i &operator= (const TAO_TypeCodeFactory_i &src) = delete;
+  TAO_TypeCodeFactory_i (TAO_TypeCodeFactory_i &&) = delete;
+  TAO_TypeCodeFactory_i &operator= (TAO_TypeCodeFactory_i &&) = delete;
   /// ctor
   TAO_TypeCodeFactory_i ();
-
   /// dtor
-  ~TAO_TypeCodeFactory_i ();
+  ~TAO_TypeCodeFactory_i () override;
 
-  /// = LocalObject methods
+  /// LocalObject methods
   static TAO_TypeCodeFactory_i *_narrow (CORBA::Object_ptr obj);
 
-  virtual CORBA::TypeCode_ptr create_struct_tc (
-      const char *id,
-      const char *name,
-      const CORBA::StructMemberSeq &members);
+  CORBA::TypeCode_ptr create_struct_tc (
+      char const *id,
+      char const *name,
+      CORBA::StructMemberSeq const &members) override;
 
-  virtual CORBA::TypeCode_ptr create_union_tc (
-      const char *id,
-      const char *name,
+  CORBA::TypeCode_ptr create_union_tc (
+      char const *id,
+      char const *name,
       CORBA::TypeCode_ptr discriminator_type,
-      const CORBA::UnionMemberSeq &members);
+      CORBA::UnionMemberSeq const &members) override;
 
-  virtual CORBA::TypeCode_ptr create_enum_tc (
-      const char *id,
-      const char *name,
-      const CORBA::EnumMemberSeq &members);
+  CORBA::TypeCode_ptr create_enum_tc (
+      char const *id,
+      char const *name,
+      CORBA::EnumMemberSeq const &members) override;
 
-  virtual CORBA::TypeCode_ptr create_alias_tc (
-      const char *id,
-      const char *name,
-      CORBA::TypeCode_ptr original_type);
+  CORBA::TypeCode_ptr create_alias_tc (
+      char const *id,
+      char const *name,
+      CORBA::TypeCode_ptr original_type) override;
 
-  virtual CORBA::TypeCode_ptr create_exception_tc (
-      const char *id,
-      const char *name,
-      const CORBA::StructMemberSeq &members);
+  CORBA::TypeCode_ptr create_exception_tc (
+      char const *id,
+      char const *name,
+      CORBA::StructMemberSeq const &members) override;
 
-  virtual CORBA::TypeCode_ptr create_interface_tc (
-      const char *id,
-      const char *name);
+  CORBA::TypeCode_ptr create_interface_tc (
+      char const *id,
+      char const *name) override;
 
-  virtual CORBA::TypeCode_ptr create_string_tc (
-      CORBA::ULong bound);
+  CORBA::TypeCode_ptr create_string_tc (
+      CORBA::ULong bound) override;
 
-  virtual CORBA::TypeCode_ptr create_wstring_tc (
-      CORBA::ULong bound);
+  CORBA::TypeCode_ptr create_wstring_tc (
+      CORBA::ULong bound) override;
 
-  virtual CORBA::TypeCode_ptr create_fixed_tc (
+  CORBA::TypeCode_ptr create_fixed_tc (
       CORBA::UShort digits,
-      CORBA::UShort scale);
+      CORBA::UShort scale) override;
 
-  virtual CORBA::TypeCode_ptr create_sequence_tc (
+  CORBA::TypeCode_ptr create_sequence_tc (
       CORBA::ULong bound,
-      CORBA::TypeCode_ptr element_type);
+      CORBA::TypeCode_ptr element_type) override;
 
-  virtual CORBA::TypeCode_ptr create_array_tc (
+  CORBA::TypeCode_ptr create_array_tc (
       CORBA::ULong length,
-      CORBA::TypeCode_ptr element_type);
+      CORBA::TypeCode_ptr element_type) override;
 
-  virtual CORBA::TypeCode_ptr create_value_tc (
-      const char *id,
-      const char *name,
+  CORBA::TypeCode_ptr create_value_tc (
+      char const *id,
+      char const *name,
       CORBA::ValueModifier type_modifier,
       CORBA::TypeCode_ptr concrete_base,
-      const CORBA::ValueMemberSeq &members);
+      CORBA::ValueMemberSeq const &members) override;
 
-  virtual CORBA::TypeCode_ptr create_value_box_tc (
-      const char *id,
-      const char *name,
-      CORBA::TypeCode_ptr boxed_type);
+  CORBA::TypeCode_ptr create_value_box_tc (
+      char const *id,
+      char const *name,
+      CORBA::TypeCode_ptr boxed_type) override;
 
-  virtual CORBA::TypeCode_ptr create_native_tc (
-      const char *id,
-      const char *name);
+  CORBA::TypeCode_ptr create_native_tc (
+      char const *id,
+      char const *name) override;
 
-  virtual CORBA::TypeCode_ptr create_recursive_tc (
-      const char *id);
+  CORBA::TypeCode_ptr create_recursive_tc (
+      char const *id) override;
 
-  virtual CORBA::TypeCode_ptr create_abstract_interface_tc (
-      const char *id,
-      const char *name);
+  CORBA::TypeCode_ptr create_abstract_interface_tc (
+      char const *id,
+      char const *name) override;
 
-  virtual CORBA::TypeCode_ptr create_local_interface_tc (
-      const char *id,
-      const char *name);
+  CORBA::TypeCode_ptr create_local_interface_tc (
+      char const *id,
+      char const *name) override;
 
-  virtual CORBA::TypeCode_ptr create_component_tc (
-      const char *id,
-      const char *name);
+  CORBA::TypeCode_ptr create_component_tc (
+      char const *id,
+      char const *name) override;
 
-  virtual CORBA::TypeCode_ptr create_home_tc (
-      const char *id,
-      const char *name);
+  CORBA::TypeCode_ptr create_home_tc (
+      char const *id,
+      char const *name) override;
 
-  virtual CORBA::TypeCode_ptr create_event_tc (
-      const char *id,
-      const char *name,
+  CORBA::TypeCode_ptr create_event_tc (
+      char const *id,
+      char const *name,
       CORBA::ValueModifier type_modifier,
       CORBA::TypeCode_ptr concrete_base,
-      const CORBA::ValueMemberSeq &members);
+      CORBA::ValueMemberSeq const &members) override;
 
 private:
   /// Finds a legal default label value.
   void compute_default_label (CORBA::TCKind kind,
                               CORBA::ULong skip_slot,
-                              const CORBA::UnionMemberSeq &members,
+                              CORBA::UnionMemberSeq const &members,
                               TAO::TypeCode::Case_Dynamic *& the_case);
 
   /// Called for all types that take just an id and a name.
   CORBA::TypeCode_ptr create_tc_common (
-      const char *id,
-      const char *name,
+      char const *id,
+      char const *name,
       CORBA::TCKind kind);
 
   /// Code for strings and wstrings is identical except for TCKind.
@@ -172,32 +179,32 @@ private:
 
   /// Code for structs and unions is identical except for TCKind.
   CORBA::TypeCode_ptr struct_except_tc_common (
-      const char *id,
-      const char *name,
-      const CORBA::StructMemberSeq &members,
+      char const *id,
+      char const *name,
+      CORBA::StructMemberSeq const &members,
       CORBA::TCKind kind);
 
   /// Code for aliases and boxed valuetypes is identical except for TCKind.
   CORBA::TypeCode_ptr alias_value_box_tc_common (
-      const char *id,
-      const char *name,
+      char const *id,
+      char const *name,
       CORBA::TypeCode_ptr underlying_type,
       CORBA::TCKind kind);
 
   CORBA::TypeCode_ptr value_event_tc_common (
-      const char *id,
-      const char *name,
+      char const *id,
+      char const *name,
       CORBA::ValueModifier type_modifier,
       CORBA::TypeCode_ptr concrete_base,
-      const CORBA::ValueMemberSeq &members,
+      CORBA::ValueMemberSeq const &members,
       CORBA::TCKind kind);
 
   /// If any of these fail, we raise a spec-defined minor code
   /// of BAD_PARAM or BAD_TYPECODE.
-  CORBA::Boolean valid_name (const char *name);
-  CORBA::Boolean valid_id (const char *id);
+  CORBA::Boolean valid_name (char const *name);
+  CORBA::Boolean valid_id (char const *id);
   CORBA::Boolean valid_content_type (CORBA::TypeCode_ptr tc);
-  CORBA::Boolean unique_label_values (const CORBA::UnionMemberSeq &members,
+  CORBA::Boolean unique_label_values (CORBA::UnionMemberSeq const &members,
                                       CORBA::TypeCode_ptr disc_tc,
                                       CORBA::ULong default_index_slot);
   CORBA::Boolean valid_disc_type (CORBA::TypeCode_ptr tc);
@@ -218,10 +225,6 @@ private:
   /// Make a recursive TypeCode with the given kind and repository ID.
   CORBA::TypeCode_ptr make_recursive_tc (CORBA::TCKind kind,
                                          char const * id);
-
-  /// Prohibited
-  TAO_TypeCodeFactory_i (const TAO_TypeCodeFactory_i &src) = delete;
-  TAO_TypeCodeFactory_i &operator= (const TAO_TypeCodeFactory_i &src) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

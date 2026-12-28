@@ -1,5 +1,3 @@
-
-
 Introduction
 ------------
 
@@ -8,7 +6,7 @@ transactional multicast protocol. In essence, the idea is to represent
 each message delivery to members of a multicast group as a transaction
 - an atomic, consistent and isolated action. A multicast transaction
 can be viewed as an atomic transition of the group members to a new
-state.  If we define [Mo] as a set of operational (non-faulty) members
+state. If we define [Mo] as a set of operational (non-faulty) members
 of the group, [Mf] as a set of faulty members of the group, [Ma] as a
 set of members that view transition [Tn] as aborted and [Mc] as a set
 of members that view transition [Tn] as committed, then this atomic
@@ -33,10 +31,8 @@ user-visible limitation is the fact that the lifetime of the group
 with only one member is very short. This is because there is not way
 for a member to distinguish "no members yet" case from "my link to the
 group is down". In such a situation, the member assumes the latter
-case.  There is also a military saying that puts it quite nicely: two
+case. There is also a military saying that puts it quite nicely: two
 is one, one is nothing.
-
-
 
 State of Implementation
 -----------------------
@@ -50,13 +46,11 @@ parts are not implemented or still under development:
 
 * Member failure detection (partial implementation)
 
-
 Examples
 --------
 
 There is a simple example available in examples/TMCast/Member with
 the corresponding README.
-
 
 Architecture
 ------------
@@ -87,10 +81,8 @@ identified by TransactionId:
 
 typedef unsigned short TransactionId;
 
-
 Each transaction has a status code which identifies its state, as viewed by
 a group member:
-
 
 typedef unsigned char  TransactionStatus;
 
@@ -113,7 +105,6 @@ in TransactionList:
 
 typedef Transaction TransactionList[TL_LENGTH];
 
-
 Each message sent to a multicast group has the following header:
 
 struct MessageHeader
@@ -134,14 +125,12 @@ Each member sends a periodic 'pulse' messages with some predefined interval
 advertising its current view of the group. This includes the state of the
 current transaction and the history of the recent transactions.
 
-
 If a member of the group needs a payload delivery it starts a new
 transaction by sending a message with current transaction set to
 
 {++current_id, TS_BEGIN}
 
 and payload appended after the header.
-
 
 Each member joins a transaction in one of the following ways:
 
@@ -152,7 +141,6 @@ Each member joins a transaction in one of the following ways:
 
 * A member that received TS_COMMIT or TS_ABORT but did not receive TS_BEGIN
   joins current transaction 'to abort' (TS_ABORT).
-
 
 After a member has joined the transaction it starts participating in the
 transaction's voting phase. On this phase members of the group decide the
@@ -195,7 +183,6 @@ Scenario 1. (two-step voting)
 5b. R1 announces TS_COMMITTED (end of vote)
 5c. R2 announces TS_COMMITTED (end of vote)
 
-
 Scenario 2. (two-step voting)
 
 1.  S  initiates a transaction (TS_BEGIN)
@@ -210,7 +197,6 @@ Scenario 2. (two-step voting)
 5a. S  announces TS_ABORTED (end of vote)
 5b. R1 announces TS_ABORTED (end of vote)
 5c. R2 announces TS_ABORTED (end of vote)
-
 
 Scenario 3. (three-step voting)
 
@@ -234,7 +220,6 @@ Scenario 3. (three-step voting)
 6b. R1 announces TS_COMMITTED (end of vote)
 6c. R2 discovers that the the majority has declared current transaction
        committed and thus declares itself failed.
-
 
 --
 Boris Kolpackov <boris@dre.vanderbilt.edu>

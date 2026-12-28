@@ -1,12 +1,7 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   Random.h
- *
+ *  @file Random.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef EC_RANDOM_H
 #define EC_RANDOM_H
@@ -31,18 +26,21 @@ class RND_Consumer
   : public POA_CosEventComm::PushConsumer
 {
 public:
-  /// Constructor
   RND_Consumer (RND_Driver *driver);
+  RND_Consumer (RND_Consumer const &) = delete;
+  RND_Consumer (RND_Consumer &&) = delete;
+  RND_Consumer &operator= (RND_Consumer const &) = delete;
+  RND_Consumer &operator= (RND_Consumer &&) = delete;
 
-  void push (const CORBA::Any &event);
-  void disconnect_push_consumer ();
+  void push (CORBA::Any const & event) override;
+  void disconnect_push_consumer () override;
 
   void connect (CosEventChannelAdmin::ConsumerAdmin_ptr admin);
   void disconnect ();
 
 protected:
   /// The driver
-  RND_Driver *driver_;
+  RND_Driver *driver_ {};
 
   /// The supplier.
   CosEventChannelAdmin::ProxyPushSupplier_var proxy_;
@@ -53,13 +51,9 @@ protected:
 
 inline
 RND_Consumer::RND_Consumer (RND_Driver *driver)
-  :  driver_ (driver)
+  : driver_ (driver)
 {
 }
-
-// ****************************************************************
-
-// ****************************************************************
 
 /// Simple supplier object
 class RND_Supplier
@@ -67,20 +61,23 @@ class RND_Supplier
   , public ACE_Task_Base
 {
 public:
-  /// Constructor
   RND_Supplier ();
+  RND_Supplier (RND_Supplier const &) = delete;
+  RND_Supplier (RND_Supplier &&) = delete;
+  RND_Supplier &operator= (RND_Supplier const &) = delete;
+  RND_Supplier &operator= (RND_Supplier &&) = delete;
 
   void connect (CosEventChannelAdmin::SupplierAdmin_ptr admin);
   void disconnect ();
 
   /// Push a single event...
   void push_new_event ();
-  void push (CORBA::Any &event);
+  void push (CORBA::Any& event);
 
-  virtual void disconnect_push_supplier ();
+  void disconnect_push_supplier () override;
 
   /// Active method
-  virtual int svc ();
+  int svc () override;
 
 private:
   /// The supplier.
@@ -91,25 +88,23 @@ private:
 };
 
 inline
-RND_Supplier::RND_Supplier ()
-{
-}
-
-// ****************************************************************
+RND_Supplier::RND_Supplier () = default;
 
 class RND_Driver
 {
 public:
   RND_Driver ();
+  RND_Driver (RND_Driver &&) = delete;
+  RND_Driver &operator= (RND_Driver &&) = delete;
 
   /// Run the test
   int run (int argc, ACE_TCHAR *argv[]);
 
   /// The main timer has expired
-  void timer (const CORBA::Any &e);
+  void timer (CORBA::Any const & e);
 
   /// One of the consumers has received an event
-  void event (const CORBA::Any &e);
+  void event (CORBA::Any const & e);
 
 private:
   RND_Driver (const RND_Driver &);
@@ -123,13 +118,13 @@ private:
   int nsuppliers_;
 
   /// The suppliers
-  RND_Supplier **suppliers_;
+  RND_Supplier** suppliers_ {};
 
   /// Number of consumers
   int nconsumers_;
 
   /// The consumers
-  RND_Consumer **consumers_;
+  RND_Consumer** consumers_ {};
 
   /// Maximum recursion
   int max_recursion_;

@@ -1,21 +1,20 @@
-
-//=============================================================================
 /**
- *  @file    be_array.h
+ *  @file be_array.h
  *
- *  Extension of class AST_Array that provides additional means for C++
+ *  @brief Extension of class AST_Array that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef BE_ARRAY_H
 #define BE_ARRAY_H
 
 #include "be_type.h"
 #include "ast_array.h"
+
+#include <string>
 
 class UTL_ExprList;
 class TAO_OutStream;
@@ -26,7 +25,7 @@ class be_array : public virtual AST_Array,
 {
 public:
   be_array (UTL_ScopedName *n,
-            unsigned long ndims,
+            size_t ndims,
             UTL_ExprList *dims,
             bool local,
             bool abstract);
@@ -42,7 +41,7 @@ public:
   void gen_ostream_operator (TAO_OutStream *os,
                              bool use_underscore) override;
   void gen_member_ostream_operator (TAO_OutStream *os,
-                                    const char *instance_name,
+                                    std::string const& instance_name,
                                     bool use_underscore,
                                     bool accessor) override;
 

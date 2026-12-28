@@ -1,10 +1,8 @@
-
-
 Description:
 
         This test a modification of MT_Server.  In this case the client is also
-multi-threaded.  The client sends very large strings to the server, which it
-echoes back, for the sake of keeping the server busy doing I/O.  When the
+multi-threaded. The client sends very large strings to the server, which it
+echoes back, for the sake of keeping the server busy doing I/O. When the
 client is abruptly killed, the server should close the connection and continue
 running.
 

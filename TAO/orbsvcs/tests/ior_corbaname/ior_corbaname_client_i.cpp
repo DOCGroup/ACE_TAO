@@ -1,28 +1,18 @@
-
-//=============================================================================
 /**
- *  @file    ior_corbaname_client_i.cpp
+ *  @file ior_corbaname_client_i.cpp
  *
- *  This example implements a simple client which sends a corbaname:
+ *  @brief This example implements a simple client which sends a corbaname:
  *  style url to the server and gets a response from the
  *  server to indicate that the server has received the request.
  *
  *  @author Priyanka Gontla <pgontla@ece.uci.edu>
  */
-//=============================================================================
-
 
 #include "ior_corbaname_client_i.h"
 #include "ace/Get_Opt.h"
 #include "ace/Read_Buffer.h"
 #include "ace/SString.h"
 
-// Constructor
-IOR_corbaname_Client_i::IOR_corbaname_Client_i ()
-{
-}
-
-// Destructor
 IOR_corbaname_Client_i::~IOR_corbaname_Client_i ()
 {
 }
@@ -54,12 +44,10 @@ IOR_corbaname_Client_i::run ()
       corbaname_url += "STATUS";
 
       // Resolve the stringified name.
-      CORBA::Object_var factory_object =
-        this->orb_->string_to_object (corbaname_url.c_str ());
+      CORBA::Object_var const factory_object = this->orb_->string_to_object (corbaname_url.c_str ());
 
       // Narrow
-      corbaname::Status_var factory =
-        corbaname::Status::_narrow (factory_object.in ());
+      corbaname::Status_var const factory = corbaname::Status::_narrow (factory_object.in ());
 
       if (CORBA::is_nil (factory.in ()))
         {
@@ -79,16 +67,16 @@ IOR_corbaname_Client_i::run ()
                       0));
         }
     }
-  catch (const CosNaming::NamingContext::NotFound& ex)
+  catch (CosNaming::NamingContext::NotFound const &ex)
     {
       ex._tao_print_exception ("CosNaming::NamingContext::NotFound");
     }
-  catch (const CORBA::SystemException& ex)
+  catch (CORBA::SystemException const &ex)
     {
       ex._tao_print_exception ("A system exception on client side");
       return -1;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client");
       return -1;
@@ -116,7 +104,7 @@ IOR_corbaname_Client_i::init (int argc, ACE_TCHAR **argv)
                            this->argv_[0]),
                            -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client");
       return 1;

@@ -1,4 +1,5 @@
 #include "Test_i.h"
+#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/Thread_Manager.h"
@@ -7,23 +8,26 @@
 #include "tao/ORB_Core.h"
 #include "tao/Dynamic_TP/DTP_Thread_Pool.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("middle.ior");
-const ACE_TCHAR *upstream_ior = ACE_TEXT ("file://server.ior");
+struct Middle_Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("middle.ior")};
+  ACE_TCHAR const *upstream_ior {ACE_TEXT ("file://server.ior")};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Middle_Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:o:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:o:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
       case 'k':
-        upstream_ior = get_opts.opt_arg ();
+        options.upstream_ior = get_opts.opt_arg ();
         break;
       case '?':
       default:
@@ -42,35 +46,40 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Middle_Options options {};
   try
     {
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var obj =
-        orb->resolve_initial_references("RootPOA");
+        orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Middle panic: nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Middle panic: nil RootPOA\n"),
+                            1);
+        }
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
-        return 1;
+      if (parse_args (argc, argv, options) != 0)
+        {
+          return 1;
+        }
 
-      obj = orb->string_to_object (upstream_ior);
+      obj = orb->string_to_object (options.upstream_ior);
       Test::Sleeper_var sleeper = Test::Sleeper::_narrow (obj.in ());
 
-      if (CORBA::is_nil (sleeper.in()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Middle panic: nil sleeper reference\n"),
-                          1);
+      if (CORBA::is_nil (sleeper.in ()))
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Middle panic: nil sleeper reference\n"),
+                            1);
+        }
 
 
       Middle_i *test_impl;
@@ -86,25 +95,26 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       // Output the IOR to the <ior_output_file>
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file %s for writing IOR: %C",
-                           ior_output_file,
-                           ior.in ()),
-                              1);
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+        if (!output_file)
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot open output file %s for writing IOR: %C",
+                             options.ior_output_file,
+                             ior.in ()),
+                                1);
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       TAO_ORB_Core_TSS_Resources &tss =
         *orb->orb_core ()->get_tss_resources ();
 
       // The API calls it a lane but DTP Thread Pools
       // are always a single lane.
-      TAO_DTP_Thread_Pool *pool =
-        static_cast <TAO_DTP_Thread_Pool *> (tss.lane_);
+      TAO_DTP_Thread_Pool * const pool = static_cast<TAO_DTP_Thread_Pool *> (tss.lane_);
 
-      if (pool == 0)
+      if (pool == nullptr)
         {
           ACE_DEBUG ((LM_DEBUG,"Middle calling orb->run()\n"));
           orb->run ();
@@ -112,13 +122,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       else
         {
           ACE_DEBUG ((LM_DEBUG,"Middle calling pool->wait()\n"));
-          pool->wait();
+          pool->wait ();
         }
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Middle - event loop finished\n"));
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Middle Exception caught:");
       return 1;

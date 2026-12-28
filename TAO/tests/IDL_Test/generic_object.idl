@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    generic_object.idl
+ *  @file generic_object.idl
  *
- *  This file contains examples of IDL code that has
+ *  @brief This file contains examples of IDL code that has
  *  caused problems in the past for the TAO IDL
  *  compiler. This test is to make sure the problems
  *  stay fixed.
@@ -11,11 +9,9 @@
  *
  *  @author Jeff Parsons <parsons@cs.wustl.edu> and TAO users.
  */
-//=============================================================================
 
-
-// The IDL compiler deals with these in a completely different way
-// that it deals with a derived object, i.e., an interface.
+/// The IDL compiler deals with these in a completely different way
+/// that it deals with a derived object, i.e., an interface.
 
 enum ObjectType
 {
@@ -29,7 +25,7 @@ union Selecter switch (ObjectType)
   case OT_THAT: Object that_object;
 };
 
-// Test stub code for generic object parameters.
+/// Test stub code for generic object parameters.
 interface generic
 {
   Object op (in Object inarg,

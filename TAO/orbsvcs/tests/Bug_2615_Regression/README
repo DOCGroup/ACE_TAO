@@ -1,5 +1,3 @@
-
-
 This test provides regression coverage for bug tao397.
 
 The server installs a server request interceptor and persistent servant and writes out a vanilla IOR and an IOGR for itself.

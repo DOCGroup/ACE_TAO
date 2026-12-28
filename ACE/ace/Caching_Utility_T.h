@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Caching_Utility_T.h
- *
+ *  @file Caching_Utility_T.h
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef ACE_CACHING_UTILITY_H
 #define ACE_CACHING_UTILITY_H
@@ -44,17 +39,14 @@ class ACE_Pair_Caching_Utility
 public:
   using CLEANUP_STRATEGY = ACLE<KEY, VALUE, CONTAINER>;
 
-  /// Constructor.
-  ACE_Pair_Caching_Utility (ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = 0,
+  ACE_Pair_Caching_Utility (ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = nullptr,
                             bool delete_cleanup_strategy = false);
-
-  /// Destructor.
   ~ACE_Pair_Caching_Utility ();
 
-  ACE_Pair_Caching_Utility (const ACE_Pair_Caching_Utility &) = delete;
-  ACE_Pair_Caching_Utility (ACE_Pair_Caching_Utility &&) = delete;
-  ACE_Pair_Caching_Utility &operator= (const ACE_Pair_Caching_Utility &) = delete;
-  ACE_Pair_Caching_Utility &operator= (ACE_Pair_Caching_Utility &&) = delete;
+  ACE_Pair_Caching_Utility (ACE_Pair_Caching_Utility const&) = delete;
+  ACE_Pair_Caching_Utility (ACE_Pair_Caching_Utility&&) = delete;
+  ACE_Pair_Caching_Utility &operator= (ACE_Pair_Caching_Utility const &) = delete;
+  ACE_Pair_Caching_Utility& operator= (ACE_Pair_Caching_Utility&&) = delete;
 
   /**
    * Purge entries from the @a container. The Cleanup_Strategy will do the
@@ -97,17 +89,14 @@ public:
   using CLEANUP_STRATEGY = ARHCLE<KEY, VALUE, CONTAINER>;
   using CLEANUP_STRATEGY_BASE = ACLE<KEY, VALUE, CONTAINER>;
 
-  /// Constructor.
-  ACE_Recyclable_Handler_Caching_Utility (ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = 0,
+  ACE_Recyclable_Handler_Caching_Utility (ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = nullptr,
                                           bool delete_cleanup_strategy = false);
-
-  /// Destructor.
   ~ACE_Recyclable_Handler_Caching_Utility ();
 
-  ACE_Recyclable_Handler_Caching_Utility (const ACE_Recyclable_Handler_Caching_Utility &) = delete;
-  ACE_Recyclable_Handler_Caching_Utility (ACE_Recyclable_Handler_Caching_Utility &&) = delete;
-  ACE_Recyclable_Handler_Caching_Utility &operator= (const ACE_Recyclable_Handler_Caching_Utility &) = delete;
-  ACE_Recyclable_Handler_Caching_Utility &operator= (ACE_Recyclable_Handler_Caching_Utility &&) = delete;
+  ACE_Recyclable_Handler_Caching_Utility (ACE_Recyclable_Handler_Caching_Utility const&) = delete;
+  ACE_Recyclable_Handler_Caching_Utility (ACE_Recyclable_Handler_Caching_Utility&&) = delete;
+  ACE_Recyclable_Handler_Caching_Utility &operator= (ACE_Recyclable_Handler_Caching_Utility const &) = delete;
+  ACE_Recyclable_Handler_Caching_Utility& operator= (ACE_Recyclable_Handler_Caching_Utility&&) = delete;
 
   /**
    * Purge entries from the @a container. The Cleanup_Strategy will do
@@ -152,16 +141,13 @@ public:
   using CLEANUP_STRATEGY = ARRHCLE<KEY, VALUE, CONTAINER>;
   using CLEANUP_STRATEGY_BASE = ACLE<KEY, VALUE, CONTAINER>;
 
-  /// Constructor.
-  ACE_Refcounted_Recyclable_Handler_Caching_Utility (ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = 0,
+  ACE_Refcounted_Recyclable_Handler_Caching_Utility (ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = nullptr,
                                                      bool delete_cleanup_strategy = false);
-
-  /// Destructor.
   ~ACE_Refcounted_Recyclable_Handler_Caching_Utility ();
 
-  ACE_Refcounted_Recyclable_Handler_Caching_Utility (const ACE_Refcounted_Recyclable_Handler_Caching_Utility &) = delete;
-  ACE_Refcounted_Recyclable_Handler_Caching_Utility (ACE_Refcounted_Recyclable_Handler_Caching_Utility &&) = delete;
-  ACE_Refcounted_Recyclable_Handler_Caching_Utility &operator= (const ACE_Refcounted_Recyclable_Handler_Caching_Utility &) = delete;
+  ACE_Refcounted_Recyclable_Handler_Caching_Utility (ACE_Refcounted_Recyclable_Handler_Caching_Utility const&) = delete;
+  ACE_Refcounted_Recyclable_Handler_Caching_Utility (ACE_Refcounted_Recyclable_Handler_Caching_Utility&&) = delete;
+  ACE_Refcounted_Recyclable_Handler_Caching_Utility &operator= (ACE_Refcounted_Recyclable_Handler_Caching_Utility const &) = delete;
   ACE_Refcounted_Recyclable_Handler_Caching_Utility &operator= (ACE_Refcounted_Recyclable_Handler_Caching_Utility &&) = delete;
 
   /**
@@ -189,7 +175,7 @@ protected:
    * container which have been marked as closed already but might
    * not have been unbound from the container.
    */
-  size_t marked_as_closed_entries_;
+  size_t marked_as_closed_entries_ {};
 };
 
 /**
@@ -213,16 +199,13 @@ public:
   using CLEANUP_STRATEGY = ACE_Handler_Cleanup_Strategy<KEY, VALUE, CONTAINER>;
   using CLEANUP_STRATEGY_BASE = ACLE<KEY, VALUE, CONTAINER>;
 
-  /// Constructor.
-  ACE_Handler_Caching_Utility (ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = 0,
+  ACE_Handler_Caching_Utility (ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = nullptr,
                                bool delete_cleanup_strategy = false);
 
-  ACE_Handler_Caching_Utility (const ACE_Handler_Caching_Utility &) = delete;
-  ACE_Handler_Caching_Utility (ACE_Handler_Caching_Utility &&) = delete;
-  ACE_Handler_Caching_Utility &operator= (const ACE_Handler_Caching_Utility &) = delete;
-  ACE_Handler_Caching_Utility &operator= (ACE_Handler_Caching_Utility &&) = delete;
-
-  /// Destructor.
+  ACE_Handler_Caching_Utility (ACE_Handler_Caching_Utility const&) = delete;
+  ACE_Handler_Caching_Utility (ACE_Handler_Caching_Utility&&) = delete;
+  ACE_Handler_Caching_Utility &operator= (ACE_Handler_Caching_Utility const &) = delete;
+  ACE_Handler_Caching_Utility& operator= (ACE_Handler_Caching_Utility&&) = delete;
   ~ACE_Handler_Caching_Utility ();
 
   /**
@@ -271,32 +254,32 @@ public:
   using CLEANUP_STRATEGY = ANCLE<KEY, VALUE, CONTAINER>;
   using CLEANUP_STRATEGY_BASE = ACLE<KEY, VALUE, CONTAINER>;
 
-  /// Constructor.
-  ACE_Null_Caching_Utility (ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = 0,
+  ACE_Null_Caching_Utility (ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = nullptr,
                             bool delete_cleanup_strategy = false);
 
-  ACE_Null_Caching_Utility (const ACE_Null_Caching_Utility &) = delete;
-  ACE_Null_Caching_Utility (ACE_Null_Caching_Utility &&) = delete;
-  ACE_Null_Caching_Utility &operator= (const ACE_Null_Caching_Utility &) = delete;
-  ACE_Null_Caching_Utility &operator= (ACE_Null_Caching_Utility &&) = delete;
-
-  /// Destructor.
+  ACE_Null_Caching_Utility (ACE_Null_Caching_Utility const&) = delete;
+  ACE_Null_Caching_Utility (ACE_Null_Caching_Utility&&) = delete;
+  ACE_Null_Caching_Utility &operator= (ACE_Null_Caching_Utility const &) = delete;
+  ACE_Null_Caching_Utility& operator= (ACE_Null_Caching_Utility&&) = delete;
   ~ACE_Null_Caching_Utility ();
 
   /**
    * Purge entries from the @a container. The Cleanup_Strategy will do
    * the actual job of cleanup once the entries to be cleaned up are
-   * decided. @note Here it is a no-op.
+   * decided.
+   *
+   * @note This is a no-op.
    */
   int clear_cache (CONTAINER &container,
                    double purge_percent);
 
 protected:
   /**
-   * Find the entry with minimum caching attributes.  This is handler
-   * specific since this utility is to be used very specifically for
-   * handler who have caching_attributes for server side acched
-   * connection management.@note Here it is a no-op.
+   * Find the entry with minimum caching attributes. This is handler
+   * specific since this utility is intended for handlers that have
+   * caching attributes for server-side cached connection management.
+   *
+   * @note This method is a no-op.
    */
   void minimum (CONTAINER &container,
                 KEY *&key_to_remove,

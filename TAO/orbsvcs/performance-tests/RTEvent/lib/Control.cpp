@@ -1,6 +1,5 @@
 /**
  * @file Control.cpp
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 
@@ -42,20 +41,24 @@ Control::join (Federated_Test::Peer_ptr peer)
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mutex_);
     if (this->peers_count_ == this->peers_expected_)
+    {
       return;
+    }
 
     this->peers_[this->peers_count_++] =
       Federated_Test::Peer::_duplicate (peer);
 
     if (this->peers_count_ < this->peers_expected_)
+    {
       return;
+    }
   }
 
   /// Automatically shutdown the ORB
   ACE_Utils::Auto_Functor<CORBA::ORB,ORB_Shutdown> orb_shutdown (this->orb_.in ());
 
   /// Automatically shutdown the peers
-  typedef ACE_Utils::Auto_Functor<Federated_Test::Peer,Shutdown<Federated_Test::Peer> > Peer_Shutdown;
+  using Peer_Shutdown = ACE_Utils::Auto_Functor<Federated_Test::Peer, Shutdown<Federated_Test::Peer>>;
   std::unique_ptr<Peer_Shutdown[]> peer_shutdown (new Peer_Shutdown[this->peers_count_]);
 
   size_t i;
@@ -87,7 +90,7 @@ Control::join (Federated_Test::Peer_ptr peer)
           new Federated_Test::Loopback_var[2*this->peers_count_]);
 
       /// ... and automatically disconnect the loopbacks ...
-      typedef Auto_Disconnect<Federated_Test::Loopback> Loopback_Disconnect;
+      using Loopback_Disconnect = Auto_Disconnect<Federated_Test::Loopback>;
       std::unique_ptr<std::unique_ptr<Loopback_Disconnect>[] > disconnects (
           new std::unique_ptr<Loopback_Disconnect>[2*this->peers_count_]);
 
@@ -109,14 +112,14 @@ Control::join (Federated_Test::Peer_ptr peer)
                                                  base_event_type);
 
               disconnects[lcount].reset (new Loopback_Disconnect (loopbacks[lcount].in ()));
-              lcount++;
+              ++lcount;
 
               loopbacks[lcount] =
                 this->peers_[j]->setup_loopback (experiment_id,
                                                  base_event_type + 2);
 
               disconnects[lcount].reset (new Loopback_Disconnect (loopbacks[lcount].in ()));
-              lcount++;
+              ++lcount;
             }
         }
 
@@ -130,7 +133,7 @@ Control::join (Federated_Test::Peer_ptr peer)
 
       // We use a fake scale factor because the peer already converted
       // to microseconds...
-      const ACE_UINT32 fake_scale_factor = 1;
+      ACE_UINT32 const fake_scale_factor = 1;
 
       ACE_Basic_Stats stats;
       history.collect_basic_stats (stats);

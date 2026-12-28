@@ -1,13 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Any_Impl.h
- *
+ *  @file Any_Impl.h
  *  @author Carlos O'Ryan
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef TAO_ANY_IMPL_H
 #define TAO_ANY_IMPL_H
@@ -32,14 +27,14 @@ class TAO_InputCDR;
 namespace CORBA
 {
   class TypeCode;
-  typedef TypeCode *TypeCode_ptr;
+  using TypeCode_ptr = TypeCode *;
 
   class Object;
-  typedef Object *Object_ptr;
+  using Object_ptr = Object *;
 
   class ValueBase;
   class AbstractBase;
-  typedef AbstractBase *AbstractBase_ptr;
+  using AbstractBase_ptr = AbstractBase *;
 }
 
 namespace TAO
@@ -54,9 +49,14 @@ namespace TAO
   class TAO_AnyTypeCode_Export Any_Impl
   {
   public:
+    Any_Impl () = delete;
+    Any_Impl (Any_Impl const &) = delete;
+    Any_Impl (Any_Impl &&) = delete;
+    Any_Impl &operator= (Any_Impl const &) = delete;
+    Any_Impl &operator= (Any_Impl &&) = delete;
     /// Generated data types define a 'destructor' function that
     /// correctly destroys an object stored in an Any.
-    typedef void (*_tao_destructor)(void *);
+    using _tao_destructor = void (*) (void *);
 
     CORBA::Boolean marshal (TAO_OutputCDR &);
     virtual CORBA::Boolean marshal_value (TAO_OutputCDR &) = 0;
@@ -96,7 +96,7 @@ namespace TAO
 
   private:
     /// Reference counter.
-    std::atomic<uint32_t> refcount_;
+    std::atomic<uint32_t> refcount_ {1};
   };
 }
 

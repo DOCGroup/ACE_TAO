@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   EC_ConsumerAdmin.h
- *
+ *  @file EC_ConsumerAdmin.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -59,13 +56,22 @@ public:
   /// Destructor...
   virtual ~TAO_EC_ConsumerAdmin ();
 
-  // = The RtecEventChannelAdmin::ConsumerAdmin methods...
-  virtual RtecEventChannelAdmin::ProxyPushSupplier_ptr
-      obtain_push_supplier ();
+  TAO_EC_ConsumerAdmin (TAO_EC_ConsumerAdmin const &) = delete;
+  TAO_EC_ConsumerAdmin (TAO_EC_ConsumerAdmin &&) = delete;
+  TAO_EC_ConsumerAdmin &operator= (TAO_EC_ConsumerAdmin const &) = delete;
+  TAO_EC_ConsumerAdmin &operator= (TAO_EC_ConsumerAdmin &&) = delete;
 
-  // = The PortableServer::ServantBase methods
-  virtual PortableServer::POA_ptr _default_POA ();
+  /// @name The RtecEventChannelAdmin::ConsumerAdmin methods
+  /// @{
+  RtecEventChannelAdmin::ProxyPushSupplier_ptr
+      obtain_push_supplier () override;
 
+  /// @}
+  /// @name The PortableServer::ServantBase methods
+  /// @{
+  PortableServer::POA_ptr _default_POA () override;
+
+  /// @}
 private:
   /// Store the default POA.
   PortableServer::POA_var default_POA_;

@@ -1,14 +1,10 @@
 package MonitorControl;
 
-# ************************************************************
 # Description   : Graphical interface for the Notify Service Monitor
 # Author        : Chad Elliott
 # Create Date   : 7/17/2007
-# ************************************************************
 
-# ************************************************************
 # Pragmas
-# ************************************************************
 
 use strict;
 use File::Basename;
@@ -33,9 +29,7 @@ use NotifyMonitoringExt::EventChannelQueueSize;
 use NotifyMonitoringExt::EventChannelOldestEvent;
 use NotifyMonitoringExt::EventChannelSlowestConsumers;
 
-# ************************************************************
 # Data Section
-# ************************************************************
 
 my($headingFont) = '-adobe-helvetica-bold-i-*-*-24-*-*-*-*-*-*-*';
 my(%help) = ('Basics',      => 'Click on an item in the tree view ' .
@@ -51,9 +45,7 @@ my(%help) = ('Basics',      => 'Click on an item in the tree view ' .
                                'event channel must already be selected.',
             );
 
-# ************************************************************
 # Subroutine Section
-# ************************************************************
 
 sub new {
   my($class) = shift;

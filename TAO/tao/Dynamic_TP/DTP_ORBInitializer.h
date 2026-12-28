@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file DTP_ORBInitializer.h
- *
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_DYNAMIC_TP_ORB_INITIALIZER_H
 #define TAO_DYNAMIC_TP_ORB_INITIALIZER_H
@@ -42,11 +36,15 @@ class TAO_DTP_ORBInitializer
   , public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_DTP_ORBInitializer (TAO_DTP_ORBInitializer const &) = delete;
+  TAO_DTP_ORBInitializer &operator= (TAO_DTP_ORBInitializer const &) = delete;
+  TAO_DTP_ORBInitializer (TAO_DTP_ORBInitializer &&) = delete;
+  TAO_DTP_ORBInitializer &operator= (TAO_DTP_ORBInitializer &&) = delete;
   TAO_DTP_ORBInitializer ();
 
-  virtual void pre_init (PortableInterceptor::ORBInitInfo_ptr info);
+  void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
-  virtual void post_init (PortableInterceptor::ORBInitInfo_ptr info);
+  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
 private:
   /// Register Dynamic_TP policy factories.

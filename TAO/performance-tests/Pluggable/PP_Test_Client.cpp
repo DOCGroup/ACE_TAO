@@ -13,7 +13,7 @@
 
 #if defined (ACE_ENABLE_TIMEPROBES)
 
-  static const char *PP_Test_Client_Timeprobe_Description[] =
+  static char const *PP_Test_Client_Timeprobe_Description[] =
 {
   "PP_Test_Client::send_oneway - start",
   "PP_Test_Client::send_oneway - end",
@@ -50,7 +50,6 @@ ACE_TIMEPROBE_EVENT_DESCRIPTIONS (PP_Test_Client_Timeprobe_Description,
 
 #endif /* ACE_ENABLE_TIMEPROBES */
 
-// Constructor.
 PP_Test_Client::PP_Test_Client (int shutdown)
   : orb_ (0),
     factory_key_ (0),
@@ -61,8 +60,8 @@ PP_Test_Client::PP_Test_Client (int shutdown)
     error_count_ (0),
     factory_ior_file_ (0),
     f_handle_ (ACE_INVALID_HANDLE),
-    only_void_ (0),
-    only_oneway_ (0)
+    only_void_ (false),
+    only_oneway_ (false)
 {
 }
 
@@ -119,7 +118,7 @@ PP_Test_Client::parse_args ()
         this->only_oneway_ = 1;
         break;
       case 'd':  // debug flag
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'n':                 // loop count
         this->loop_count_ =
@@ -128,10 +127,12 @@ PP_Test_Client::parse_args ()
       case 'f': // read the IOR from the file.
         result = this->read_ior (get_opts.opt_arg ());
         if (result < 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to read ior from %s : %p\n",
-                             get_opts.opt_arg ()),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to read ior from %s : %p\n",
+                               get_opts.opt_arg ()),
+                              -1);
+          }
         break;
       case 'k': // read the cubit IOR from the command-line.
         this->factory_key_ =
@@ -176,7 +177,7 @@ PP_Test_Client::send_oneway ()
     {
       ex._tao_print_exception ("from send_oneway");
 
-      this->error_count_++;
+      ++this->error_count_;
     }
 }
 
@@ -195,7 +196,7 @@ PP_Test_Client::send_void ()
     {
       ex._tao_print_exception ("from send_void");
 
-      this->error_count_++;
+      ++this->error_count_;
     }
 }
 
@@ -256,7 +257,6 @@ PP_Test_Client::shutdown_server (int do_shutdown)
                       "shutdown on Pluggable_Test object\n"));
 
           this->objref_->shutdown ();
-
 
           ACE_DEBUG ((LM_DEBUG,
                       "server, please ACE_OS::exit"));

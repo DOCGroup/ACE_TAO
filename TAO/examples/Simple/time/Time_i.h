@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Time_i.h
- *
- *  This class implements the Time IDL interface.
- *
+ *  @file Time_i.h
+ *  @brief This class implements the Time IDL interface.
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TIME_I_H
 #define TIME_I_H
@@ -28,24 +21,24 @@
 class Time_i: public POA_Time
 {
 public:
-  /// Constructor
-  Time_i ();
-
-  /// Destructor
-  virtual ~Time_i ();
+  Time_i () = default;
+  ~Time_i () override = default;
+  Time_i (Time_i const &) = delete;
+  Time_i (Time_i &&) = delete;
+  Time_i &operator= (Time_i &&) = delete;
 
   /// Return the current time/date on the server
-  virtual CORBA::Long current_time ();
+  CORBA::Long current_time () override;
 
   /// Shutdown the server.
-  virtual void shutdown ();
+  void shutdown () override;
 
   /// Set the ORB pointer.
   void orb (CORBA::ORB_ptr o);
 
 private:
   /// ORB pointer.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   void operator= (const Time_i &);
 };

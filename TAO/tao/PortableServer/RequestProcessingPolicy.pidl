@@ -38,7 +38,6 @@ module PortableServer
   };
 
 #endif
-
 };
 
 #endif // _PORTABLESERVER_REQUESTPROCESSINGPOLICY_IDL_

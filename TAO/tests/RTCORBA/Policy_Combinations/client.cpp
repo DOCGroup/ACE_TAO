@@ -4,17 +4,18 @@
 #include "tao/ORB_Core.h"
 #include "tao/RTCORBA/RTCORBA.h"
 #include "../check_supported_priorities.cpp"
+#include <memory>
 
-static const ACE_TCHAR *ior = 0;
+static ACE_TCHAR const *ior {};
 static int iterations = 5;
-static int shutdown_server = 0;
+static int shutdown_server {};
 static RTCORBA::Priority default_thread_priority;
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:i:x"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -44,9 +45,11 @@ parse_args (int argc, ACE_TCHAR **argv)
       }
 
   if (ior == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "An IOR must be specified\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "An IOR must be specified\n"),
+                        -1);
+    }
 
   return 0;
 }
@@ -56,15 +59,19 @@ class Task : public ACE_Task_Base
 public:
   Task (ACE_Thread_Manager &thread_manager,
         CORBA::ORB_ptr orb);
+  Task (Task const &) = delete;
+  Task (Task &&) = delete;
+  Task &operator= (Task const &) = delete;
+  Task &operator= (Task &&) = delete;
 
-  int svc ();
+  int svc () override;
 
   CORBA::ORB_var orb_;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
@@ -89,7 +96,7 @@ Task::svc ()
       test_var test =
         test::_narrow (object.in ());
 
-      for (int i = 0; i < iterations; i++)
+      for (int i {}; i < iterations; i++)
         {
           current->the_priority (default_thread_priority);
 
@@ -109,7 +116,7 @@ Task::svc ()
           test->shutdown ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Unexpected exception!");
       return -1;
@@ -129,18 +136,22 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int result =
         parse_args (argc, argv);
       if (result != 0)
+      {
         return result;
+      }
 
       // Make sure we can support multiple priorities that are required
       // for this test.
       if (!check_supported_priorities (orb.in ()))
+      {
         return 2;
+      }
 
       // The following finds out the lowest priority for this
       // scheduling policy.  This will give us the biggest range on NT
       // since the default priority is 0 where as the lowest priority
       // is -15.
-      int minimum_priority =
+      int const minimum_priority =
         ACE_Sched_Params::priority_min (orb->orb_core ()->orb_params ()->ace_sched_policy ());
 
       // Thread Manager for managing task.
@@ -182,7 +193,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Unexpected exception!");
       return -1;

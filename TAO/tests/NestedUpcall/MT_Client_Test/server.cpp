@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    server.cpp
+ *  @file server.cpp
  *
- *  This class implements a simple server for the
+ *  @brief This class implements a simple server for the
  *  Nested Upcalls - MT_Client test.
  *
  *  @author Michael Kircher
  */
-//=============================================================================
-
 
 #include "server.h"
 #include "tao/debug.h"
@@ -21,6 +17,10 @@
 class TestShutdown : public ACE_Event_Handler
 {
 public:
+  TestShutdown (TestShutdown const &) = delete;
+  TestShutdown (TestShutdown &&) = delete;
+  TestShutdown &operator= (TestShutdown const &) = delete;
+  TestShutdown &operator= (TestShutdown &&) = delete;
   TestShutdown (CORBA::ORB_ptr orb)
     : orb_(CORBA::ORB::_duplicate (orb))
   {
@@ -31,8 +31,7 @@ public:
     this->shutdown_.register_handler (SIGINT, this);
 #endif
   }
-
-  ~TestShutdown ()
+  ~TestShutdown () override
   {
 #if !defined(ACE_LACKS_UNIX_SIGNALS)
     this->shutdown_.remove_handler (SIGTERM);
@@ -42,7 +41,7 @@ public:
 #endif
   }
 
-  virtual int handle_signal (int, siginfo_t*, ucontext_t*)
+  int handle_signal (int, siginfo_t*, ucontext_t*) override
   {
     this->orb_->shutdown ();
     return 0;
@@ -69,7 +68,7 @@ MT_Object_Server::parse_args ()
     switch (c)
       {
       case 'd':  // debug flag.
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'o': // output the IOR to a file.
         this->ior_output_file_ = ACE_OS::fopen (get_opts.opt_arg (), "w");
@@ -125,11 +124,8 @@ MT_Object_Server::init (int argc, ACE_TCHAR** argv)
                        str.in ());
       ACE_OS::fclose (this->ior_output_file_);
     }
-
-
   return 0;
 }
-
 
 int
 MT_Object_Server::run ()
@@ -137,21 +133,19 @@ MT_Object_Server::run ()
   CORBA::ORB_var orb = this->orb_manager_.orb ();
   TestShutdown killer (orb.in ());
 
-  int result = this->orb_manager_.run ();
+  int const result = this->orb_manager_.run ();
 
   if (result == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "NestedUpCalls_Server::run"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "NestedUpCalls_Server::run"),
+                        -1);
+    }
   return 0;
 }
 
-MT_Object_Server::~MT_Object_Server ()
-{
-}
-
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_DEBUG ((LM_DEBUG,
               "\n \t NestedUpCalls.Triangle_Test: Object A Server \n\n"));
@@ -169,12 +163,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           MT_Object_Server.run ();
         }
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const &sysex)
     {
       sysex._tao_print_exception ("System Exception");
       return -1;
     }
-  catch (const CORBA::UserException& userex)
+  catch (CORBA::UserException const &userex)
     {
       userex._tao_print_exception ("User Exception");
       return -1;

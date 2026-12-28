@@ -1,4 +1,3 @@
-
 /// A simple module to avoid namespace pollution
 module Test
 {
@@ -22,6 +21,5 @@ module Test
      * request.
      */
     Timestamp test_method (in Timestamp send_time);
-
   };
 };

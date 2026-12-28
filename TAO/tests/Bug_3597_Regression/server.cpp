@@ -2,34 +2,41 @@
 #include "ace/Log_Msg.h"
 #include "ace/Log_Msg_Backend.h"
 #include "ace/Log_Record.h"
+#include <array>
+#include <memory>
 
-const ACE_TCHAR* mykey = ACE_TEXT("KEY");
+ACE_TCHAR const *mykey = ACE_TEXT ("KEY");
 
 class Backend : public ACE_Log_Msg_Backend
 {
 public:
-  Backend ()
-    : ok_ (false) {}
+  Backend () = default;
+  Backend (Backend const &) = delete;
+  Backend (Backend &&) = delete;
+  Backend &operator= (Backend const &) = delete;
+  Backend &operator= (Backend &&) = delete;
 
-  virtual int open (const ACE_TCHAR *logger_key);
+  int open (ACE_TCHAR const *logger_key) override;
 
-  virtual int reset ();
+  int reset () override;
 
-  virtual int close ();
+  int close () override;
 
-  virtual ssize_t log (ACE_Log_Record &log_record);
+  ssize_t log (ACE_Log_Record &log_record) override;
 
   bool ok () const;
 
 private:
-  bool ok_;
+  bool ok_ {};
 };
 
 int
-Backend::open (const ACE_TCHAR *key)
+Backend::open (ACE_TCHAR const *key)
 {
   if (ACE_OS::strcmp (key, mykey) == 0)
+  {
     this->ok_ = true;
+  }
   return 0;
 }
 
@@ -59,18 +66,18 @@ Backend::ok () const
 
 int ACE_TMAIN (int, ACE_TCHAR *argv[])
 {
-  Backend b;
-  ACE_Log_Msg_Backend *old_b = ACE_Log_Msg::msg_backend (&b);
+  Backend b {};
+  ACE_Log_Msg_Backend *old_b = ACE_Log_Msg::msg_backend (std::addressof (b));
 
   ACE_LOG_MSG->set_flags (ACE_Log_Msg::CUSTOM);
 
-  ACE_TCHAR *my_argv[3];
+  std::array<ACE_TCHAR *, 3> my_argv {};
   my_argv[0] = argv[0];
   my_argv[1] = const_cast<ACE_TCHAR *> (ACE_TEXT ("-ORBServiceConfigLoggerKey"));
   my_argv[2] = const_cast<ACE_TCHAR *> (mykey);
   int my_argc = 3;
 
-  CORBA::ORB_var orb2_ = CORBA::ORB_init (my_argc, my_argv, "ServerORB1");
+  CORBA::ORB_var orb2_ = CORBA::ORB_init (my_argc, my_argv.data (), "ServerORB1");
 
   if (!b.ok ())
     {

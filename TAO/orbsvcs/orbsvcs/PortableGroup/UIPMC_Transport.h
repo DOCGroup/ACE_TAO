@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     UIPMC_Transport.h
- *
+ *  @file UIPMC_Transport.h
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_UIPMC_TRANSPORT_H
 #define TAO_UIPMC_TRANSPORT_H
@@ -39,50 +34,51 @@ class TAO_UIPMC_Connection_Handler;
 class TAO_PortableGroup_Export TAO_UIPMC_Transport : public TAO_Transport
 {
 public:
-  /// Constructor.
   TAO_UIPMC_Transport (TAO_UIPMC_Connection_Handler *handler,
                        TAO_ORB_Core *orb_core);
-
-  /// Default destructor.
-  ~TAO_UIPMC_Transport () = default;
+  ~TAO_UIPMC_Transport () override = default;
+  TAO_UIPMC_Transport (TAO_UIPMC_Transport const &) = delete;
+  TAO_UIPMC_Transport (TAO_UIPMC_Transport &&) = delete;
+  TAO_UIPMC_Transport & operator= (TAO_UIPMC_Transport const &) = delete;
+  TAO_UIPMC_Transport & operator= (TAO_UIPMC_Transport &&) = delete;
 
 protected:
   /** @name Overridden Template Methods
    *
    * These are implementations of template methods declared by TAO_Transport.
    */
-  //@{
-  virtual ACE_Event_Handler *event_handler_i ();
-  virtual TAO_Connection_Handler *connection_handler_i ();
+  /// @{
+  ACE_Event_Handler *event_handler_i () override;
+  TAO_Connection_Handler *connection_handler_i () override;
 
   /// Write the complete Message_Block chain to the connection.
-  virtual ssize_t send (iovec *iov, int iovcnt,
+  ssize_t send (iovec *iov, int iovcnt,
                         size_t &bytes_transferred,
-                        const ACE_Time_Value *max_wait_time);
+                        ACE_Time_Value const *max_wait_time) override;
 
   /// Shouldn't ever be called on the client side (read len bytes into buf).
-  virtual ssize_t recv (char *buf,
+  ssize_t recv (char *buf,
                         size_t len,
-                        ACE_Time_Value const *s = 0);
+                        ACE_Time_Value const *s = nullptr) override;
 
-  virtual int register_handler ();
+  int register_handler () override;
 
 public:
   /// @@TODO: These methods IMHO should have more meaningful
   /// names. The names seem to indicate nothing.
-  virtual int send_request (TAO_Stub *stub,
+  int send_request (TAO_Stub *stub,
                             TAO_ORB_Core *orb_core,
                             TAO_OutputCDR &stream,
                             TAO_Message_Semantics message_semantics,
-                            ACE_Time_Value *max_wait_time);
+                            ACE_Time_Value *max_wait_time) override;
 
-  virtual int send_message (TAO_OutputCDR &stream,
-                            TAO_Stub *stub = 0,
-                            TAO_ServerRequest *request = 0,
+  int send_message (TAO_OutputCDR &stream,
+                            TAO_Stub *stub = nullptr,
+                            TAO_ServerRequest *request = nullptr,
                             TAO_Message_Semantics message_semantics =
                               TAO_Message_Semantics (),
-                            ACE_Time_Value *max_time_wait = 0);
-  //@}
+                            ACE_Time_Value *max_time_wait = nullptr) override;
+  /// @}
 
 private:
   /// Construct and write a unique ID to the MIOP header.
@@ -100,11 +96,11 @@ private:
   TAO_UIPMC_Connection_Handler *connection_handler_;
 
   /// This UUID used by client for making unique MIOP IDs.
-  u_long uuid_hash_;
+  u_long uuid_hash_ {};
 
   /// On the client side the total amount of outstanding data being
   /// transmitted and the time when this was last updated.
-  u_long total_bytes_outstanding_;
+  u_long total_bytes_outstanding_ {};
   ACE_Time_Value time_last_sent_;
 };
 

@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    facet_exh.cpp
- *
- *  Visitor generating code for facets in the exec impl header.
- *
+ *  @file facet_exh.cpp
+ *  @brief Visitor generating code for facets in the exec impl header.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "component.h"
+
+#include <string>
 
 be_visitor_facet_exh::be_visitor_facet_exh (
       be_visitor_context *ctx)
@@ -24,30 +21,27 @@ be_visitor_facet_exh::be_visitor_facet_exh (
   export_macro_ = be_global->exec_export_macro ();
 }
 
-be_visitor_facet_exh::~be_visitor_facet_exh ()
-{
-}
+be_visitor_facet_exh::~be_visitor_facet_exh () = default;
 
 int
 be_visitor_facet_exh::visit_provides (be_provides *node)
 {
   be_type *impl = node->provides_type ();
-  const char *iname =
-    impl->original_local_name ()->get_string ();
+  std::string const& iname =
+    impl->original_local_name ();
 
-  ACE_CString lname_str (this->ctx_->port_prefix ());
-  lname_str += node->original_local_name ()->get_string ();
-  const char *lname = lname_str.c_str ();
+  std::string lname_str (this->ctx_->port_prefix ());
+  lname_str += node->original_local_name ();
+  std::string const& lname = lname_str;
 
   AST_Decl *s = ScopeAsDecl (impl->defined_in ());
-  ACE_CString sname_str =
-    IdentifierHelper::orig_sn (s->name (), false);
-  const char *sname = sname_str.c_str ();
-  const char *global = (sname_str == "" ? "" : "::");
+  std::string const sname_str (
+    IdentifierHelper::orig_sn (s->name (), false));
+  std::string const global = sname_str.empty () ? "" : "::";
 
   AST_Decl *c_scope = ScopeAsDecl (this->node_->defined_in ());
-  bool is_global = (c_scope->node_type () == AST_Decl::NT_root);
-  const char *smart_scope = (is_global ? "" : "::");
+  bool const is_global = (c_scope->node_type () == AST_Decl::NT_root);
+  std::string const smart_scope = is_global ? "" : "::";
 
   os_ << be_nl_2
       << "///  Executor implementation class for "
@@ -56,19 +50,17 @@ be_visitor_facet_exh::visit_provides (be_provides *node)
   os_ << be_nl
       << "class "
       << lname << "_exec_i" << be_idt_nl
-      << ": public virtual " << global << sname << "::CCM_"
+      << ": public virtual " << global << sname_str << "::CCM_"
       << iname << "," << be_idt_nl
       << "public virtual ::CORBA::LocalObject"
       << be_uidt << be_uidt_nl
       << "{" << be_nl
       << "public:" << be_idt_nl
-      << "/// Constructor" << be_nl
       << "/// @param[in] ctx - Container context" << be_nl
       << lname << "_exec_i (" << be_idt_nl
       << smart_scope << c_scope->full_name () << "::CCM_"
       << this->node_->local_name ()
       << "_Context_ptr ctx);" << be_uidt_nl
-      << "/// Destructor" << be_nl
       << "virtual ~" << lname << "_exec_i ();";
 
   if (impl->node_type () == AST_Decl::NT_interface)

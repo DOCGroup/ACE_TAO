@@ -1,11 +1,8 @@
-// -*- C++ -*-
-
 /**
  * @file ECG_Adapters.h
- *
  * @author Marina Spivak <marina@atdesk.com>
  *
- * Define interfaces ECG Receivers and Mcast and UDP handlers can use
+ * @brief Define interfaces ECG Receivers and Mcast and UDP handlers can use
  * to communicate with each other.
  * Use of these interfaces eliminates the coupling of specific
  * Receivers on specific handlers, and vice versa.
@@ -39,8 +36,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTEvent_Serv_Export TAO_ECG_Handler_Shutdown
 {
 public:
-  // Define virtual destructor to make sure we can delete derived
-  // objects through a pointer to TAO_ECG_Handler_Shutdown.
+  /// Define virtual destructor to make sure we can delete derived
+  /// objects through a pointer to TAO_ECG_Handler_Shutdown.
   virtual ~TAO_ECG_Handler_Shutdown ();
   virtual int shutdown () = 0;
 };
@@ -62,17 +59,15 @@ public:
 
   /// Call the RtecUDPAdmin::AddrServer::get_addr.  Throws exception
   /// if nil Address Server was specified in init ().
-  virtual void get_addr (const RtecEventComm::EventHeader& header,
-                 RtecUDPAdmin::UDP_Addr_out addr) = 0;
+  virtual void get_addr (RtecEventComm::EventHeader const &header, RtecUDPAdmin::UDP_Addr_out addr) = 0;
 
   /// Call the RtecUDPAdmin::AddrServer::get_address.  Throws exception
   /// if nil Address Server was specified in init ().
-  virtual void get_address (const RtecEventComm::EventHeader& header,
-                               RtecUDPAdmin::UDP_Address_out addr) = 0;
+  virtual void get_address (RtecEventComm::EventHeader const &header, RtecUDPAdmin::UDP_Address_out addr) = 0;
 };
 
-typedef ACE_Refcounted_Auto_Ptr<TAO_ECG_Handler_Shutdown,
-  ACE_Null_Mutex> TAO_ECG_Refcounted_Handler;
+using TAO_ECG_Refcounted_Handler =
+  ACE_Refcounted_Auto_Ptr<TAO_ECG_Handler_Shutdown, ACE_Null_Mutex>;
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

@@ -1,16 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    Collection_Test.cpp
+ *  @file Collection_Test.cpp
  *
- *   This is a simple test of the ACE collection classes and its
+ *   @brief This is a simple test of the ACE collection classes and its
  *   iterators.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "test_config.h"
+#include <memory>
 
 #include "ace/Containers.h"
 #include "Collection_Test.h"
@@ -22,7 +20,7 @@ UglyThing::UglyThing (void* alloc, deletion_func dfunc)
 }
 
 bool
-UglyThing::operator== (const UglyThing& r) const
+UglyThing::operator== (UglyThing const& r) const
 {
   return this->alloc_ == r.alloc_;
 }
@@ -36,19 +34,19 @@ using ARRAY_DATA = int;
 using ARRAY = ACE_Array<ARRAY_DATA>;
 using ARRAY_ITERATOR = ACE_Array_Iterator<ARRAY_DATA>;
 
-void iterate_const(const UNBOUNDED_SET& set)
+void iterate_const (UNBOUNDED_SET const& set)
 {
   {
     UNBOUNDED_SET_CONST_ITERATOR iterator (set);
     while (!iterator.done ())
     {
-      DATA *data = nullptr;
+      DATA *data {};
       iterator.next (data);
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%x,%x\n"),
                   data->alloc_, (void *) data->dfunc_));
 
-      DATA data_second = *iterator;
+      DATA const data_second = *iterator;
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%x,%x\n"),
                   data_second.alloc_, (void *) data_second.dfunc_));
 
@@ -67,14 +65,14 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Collection_Test"));
 
-  deletion_func NO_DFUNC = (deletion_func)nullptr;
+  deletion_func const NO_DFUNC = (deletion_func)nullptr;
   DummyFunctor dummyfunc;
 
   {
     UNBOUNDED_SET unbounded_set;
 
-    unbounded_set.insert (UglyThing ((void*)&unbounded_set, NO_DFUNC));
-    unbounded_set.insert (UglyThing ((void*)&dummyfunc, NO_DFUNC));
+    unbounded_set.insert (UglyThing (std::addressof (unbounded_set), NO_DFUNC));
+    unbounded_set.insert (UglyThing (std::addressof (dummyfunc), NO_DFUNC));
 
     {
       for (UNBOUNDED_SET::iterator iterator = unbounded_set.begin ();
@@ -87,13 +85,13 @@ run_main (int, ACE_TCHAR *[])
     }
 
     unbounded_set.insert (UglyThing (nullptr, NO_DFUNC));
-    unbounded_set.remove (UglyThing ((void*)&dummyfunc, NO_DFUNC));
+    unbounded_set.remove (UglyThing (std::addressof (dummyfunc), NO_DFUNC));
 
     {
       UNBOUNDED_SET_ITERATOR iterator (unbounded_set);
       while (!iterator.done ())
         {
-          DATA *data = nullptr;
+          DATA *data {};
           iterator.next (data);
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%x,%x\n"),
                       data->alloc_, (void *) data->dfunc_));
@@ -122,7 +120,7 @@ run_main (int, ACE_TCHAR *[])
   }
 
   {
-    ARRAY array (0);
+    ARRAY const array (0);
   }
 
   {
@@ -131,9 +129,9 @@ run_main (int, ACE_TCHAR *[])
     array1[0] = 4;
     array1[1] = 4;
 
-    ARRAY array2 (2, 4);
+    ARRAY const array2 (2, 4);
 
-    ARRAY array3 (array2);
+    ARRAY const array3 (array2);
 
     ARRAY array4;
     array4 = array2;
@@ -157,7 +155,7 @@ run_main (int, ACE_TCHAR *[])
       ARRAY_ITERATOR iterator (array1);
       while (!iterator.done ())
         {
-          ARRAY_DATA *data = nullptr;
+          ARRAY_DATA *data {};
           iterator.next (data);
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d\n"),
                       (*data)));
@@ -166,7 +164,6 @@ run_main (int, ACE_TCHAR *[])
         }
     }
   }
-
 
   ACE_END_TEST;
 

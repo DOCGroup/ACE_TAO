@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   DiffServ_Protocols_Hooks.h
- *
+ *  @file DiffServ_Protocols_Hooks.h
  *  @author Jaiganesh Balasubramanian <jai@dre.vanderbilt.edu>
  *          Johnny Willemsen <jwillemsen@remedy.nl>
  */
-// ===================================================================
-
 #ifndef TAO_DIFFSERV_PROTOCOLS_HOOKS_H
 #define TAO_DIFFSERV_PROTOCOLS_HOOKS_H
 
@@ -30,20 +24,21 @@ class TAO_DiffServPolicy_Export TAO_DS_Network_Priority_Protocols_Hooks
       : public TAO_Network_Priority_Protocols_Hooks
 {
 public:
-  /// Constructor
+  TAO_DS_Network_Priority_Protocols_Hooks (TAO_DS_Network_Priority_Protocols_Hooks const &) = delete;
+  TAO_DS_Network_Priority_Protocols_Hooks &operator= (TAO_DS_Network_Priority_Protocols_Hooks const &) = delete;
+  TAO_DS_Network_Priority_Protocols_Hooks (TAO_DS_Network_Priority_Protocols_Hooks &&) = delete;
+  TAO_DS_Network_Priority_Protocols_Hooks &operator= (TAO_DS_Network_Priority_Protocols_Hooks &&) = delete;
   TAO_DS_Network_Priority_Protocols_Hooks () = default;
-
-  /// Destructor
-  virtual ~TAO_DS_Network_Priority_Protocols_Hooks () = default;
+  ~TAO_DS_Network_Priority_Protocols_Hooks () override = default;
 
   /// Initialize the network priority protocols hooks instance.
-  void init_hooks (TAO_ORB_Core *orb_core);
+  void init_hooks (TAO_ORB_Core * orb_core) override;
 
   /// This function is used by the client side ORB to figure out
   /// the DiffServ codepoint that needs to be added to the request
   /// to be sent to the server.
   ///
-  CORBA::Long get_dscp_codepoint (TAO_Stub *stub, CORBA::Object *object);
+  CORBA::Long get_dscp_codepoint (TAO_Stub * stub, CORBA::Object * object) override;
 
   /// This function is used by the server side to figure out the
   /// DiffServ codepoint that is attached and sent as part of the
@@ -53,12 +48,11 @@ public:
   /// want the server to use in the reply, as a service context
   /// entry in the request.
   ///
-  CORBA::Long get_dscp_codepoint (TAO_Service_Context &sc);
+  CORBA::Long get_dscp_codepoint (TAO_Service_Context &sc) override;
 
 protected:
-  TAO_ORB_Core *orb_core_ {};
+  TAO_ORB_Core * orb_core_ {};
 };
-
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_DiffServPolicy,
                                TAO_DS_Network_Priority_Protocols_Hooks)

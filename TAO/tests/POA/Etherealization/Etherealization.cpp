@@ -1,28 +1,24 @@
-
-//=============================================================================
 /**
- *  @file     Etherealization.cpp
+ *  @file Etherealization.cpp
  *
- *   This program tests for deactivation and etherealization of
+ *   @brief This program tests for deactivation and etherealization of
  *   reference counted and non reference counted servants.
  *
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
-
 #include "testS.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "tao/PortableServer/ServantActivatorC.h"
 
 class test_i : public POA_test
 {
 public:
-  void method ()
+  void method () override
   {
   }
 
-  ~test_i ()
+  ~test_i () override
   {
     ACE_DEBUG ((LM_DEBUG, "~test_i called\n"));
   }
@@ -32,11 +28,11 @@ class test_i_with_reference_counting :
   public virtual POA_test
 {
 public:
-  void method ()
+  void method () override
   {
   }
 
-  ~test_i_with_reference_counting ()
+  ~test_i_with_reference_counting () override
   {
     ACE_DEBUG ((LM_DEBUG, "~test_i_with_reference_counting called\n"));
   }
@@ -45,52 +41,53 @@ public:
 class Servant_Activator : public PortableServer::ServantActivator
 {
 public:
-  PortableServer::Servant incarnate (const PortableServer::ObjectId &oid,
-                                     PortableServer::POA_ptr poa);
+  PortableServer::Servant incarnate (PortableServer::ObjectId const &oid,
+                                     PortableServer::POA_ptr poa) override;
 
-  void etherealize (const PortableServer::ObjectId &oid,
+  void etherealize (PortableServer::ObjectId const &oid,
                     PortableServer::POA_ptr adapter,
                     PortableServer::Servant servant,
                     CORBA::Boolean cleanup_in_progress,
-                    CORBA::Boolean remaining_activations);
+                    CORBA::Boolean remaining_activations) override;
 };
 
 PortableServer::Servant
-Servant_Activator::incarnate (const PortableServer::ObjectId &id,
+Servant_Activator::incarnate (PortableServer::ObjectId const &id,
                               PortableServer::POA_ptr)
 {
-  CORBA::String_var object_name =
-    PortableServer::ObjectId_to_string (id);
+  CORBA::String_var const object_name = PortableServer::ObjectId_to_string (id);
 
   ACE_DEBUG ((LM_DEBUG,
               "\nIncarnate called with id = \"%C\"\n",
               object_name.in ()));
 
-  if (ACE_OS::strcmp (object_name.in (),
-                      "without reference counting") == 0)
-    return new test_i;
+  if (std::strcmp (object_name.in (), "without reference counting") == 0)
+    {
+      return new test_i;
+    }
   else
-    return new test_i_with_reference_counting;
+    {
+      return new test_i_with_reference_counting;
+    }
 }
 
-
 void
-Servant_Activator::etherealize (const PortableServer::ObjectId &id,
-                                PortableServer::POA_ptr ,
+Servant_Activator::etherealize (PortableServer::ObjectId const &id,
+                                PortableServer::POA_ptr,
                                 PortableServer::Servant servant,
                                 CORBA::Boolean,
                                 CORBA::Boolean)
 {
-  CORBA::String_var object_name =
-    PortableServer::ObjectId_to_string (id);
+  CORBA::String_var const object_name = PortableServer::ObjectId_to_string (id);
 
   ACE_DEBUG ((LM_DEBUG,
               "Etherealize called with id = \"%C\"\n",
               object_name.in ()));
 
-  if (ACE_OS::strcmp (object_name.in (),
-                      "without reference counting") == 0)
-    delete servant;
+  if (std::strcmp (object_name.in (), "without reference counting") == 0)
+    {
+      delete servant;
+    }
   else
     {
       servant->_remove_ref ();
@@ -98,24 +95,22 @@ Servant_Activator::etherealize (const PortableServer::ObjectId &id,
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
       // Initialize the ORB first.
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Obtain the RootPOA.
       CORBA::Object_var object =
         orb->resolve_initial_references ("RootPOA");
 
       // Get the POA_var object from Object_var.
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
       // Get the POAManager of the RootPOA.
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       CORBA::PolicyList policies (3);
       policies.length (3);
@@ -132,10 +127,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       policies[2] =
         root_poa->create_request_processing_policy (PortableServer::USE_SERVANT_MANAGER);
 
-      PortableServer::POA_var child_poa =
-        root_poa->create_POA ("child",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var const child_poa = root_poa->create_POA ("child", poa_manager.in (), policies);
 
       poa_manager->activate ();
 
@@ -148,15 +140,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       {
         // Create a reference with user created ID in child POA which
         // uses the Servant_Activator.
-        PortableServer::ObjectId_var id =
+        PortableServer::ObjectId_var const id =
           PortableServer::string_to_ObjectId ("without reference counting");
 
         object =
           child_poa->create_reference_with_id (id.in (),
                                                "IDL:test:1.0");
 
-        test_var test =
-          test::_narrow (object.in ());
+        test_var const test = test::_narrow (object.in ());
 
         test->method ();
 
@@ -166,15 +157,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       {
         // Create a reference with user created ID in child POA which
         // uses the Servant_Activator.
-        PortableServer::ObjectId_var id =
+        PortableServer::ObjectId_var const id =
           PortableServer::string_to_ObjectId ("with reference counting");
 
         object =
           child_poa->create_reference_with_id (id.in (),
                                                "IDL:test:1.0");
 
-        test_var test =
-          test::_narrow (object.in ());
+        test_var const test = test::_narrow (object.in ());
 
         test->method ();
 
@@ -184,7 +174,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       {
         // Create a reference with user created ID in child POA which
         // uses the Servant_Activator.
-        PortableServer::ObjectId_var id =
+        PortableServer::ObjectId_var const id =
           PortableServer::string_to_ObjectId ("no call made");
 
         object =
@@ -197,15 +187,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       {
         // Create a reference with user created ID in child POA which
         // uses the Servant_Activator but just don't call the reference at all
-        PortableServer::ObjectId_var id =
-          PortableServer::string_to_ObjectId ("no call");
+        PortableServer::ObjectId_var const id = PortableServer::string_to_ObjectId ("no call");
 
         object =
           child_poa->create_reference_with_id (id.in (),
                                                "IDL:test:1.0");
 
-        PortableServer::ObjectId_var oid =
-          child_poa->reference_to_id (object.in ());
+        PortableServer::ObjectId_var const oid = child_poa->reference_to_id (object.in ());
 
         child_poa->deactivate_object (oid.in ());
       }
@@ -215,7 +203,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

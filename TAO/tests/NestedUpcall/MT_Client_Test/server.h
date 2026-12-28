@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    server.h
+ *  @file server.h
  *
- *    This class implements a simple server for the
+ *    @brief This class implements a simple server for the
  *    Nested Upcalls - MT Client test
  *
  *  @author Michael Kircher
  */
-//=============================================================================
-
 
 #ifndef MT_CLIENT_TEST_MT_OBJECT_SERVER_H
 #define MT_CLIENT_TEST_MT_OBJECT_SERVER_H
@@ -34,11 +30,12 @@
 class MT_Object_Server
 {
 public:
-  /// Default constructor
   MT_Object_Server ();
-
-  /// Destructor
-  ~MT_Object_Server ();
+  ~MT_Object_Server () = default;
+  MT_Object_Server (MT_Object_Server const &) = delete;
+  MT_Object_Server (MT_Object_Server &&) = delete;
+  MT_Object_Server &operator= (MT_Object_Server const &) = delete;
+  MT_Object_Server &operator= (MT_Object_Server &&) = delete;
 
   /// Initialize the NestedUpCalls_Server state - parsing arguments and ...
   int init (int argc,
@@ -61,10 +58,10 @@ private:
   MT_Object_i mT_Object_i_;
 
   /// Number of commandline arguments.
-  int argc_;
+  int argc_ {};
 
   /// commandline arguments.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   u_char use_mt_object_;
 };

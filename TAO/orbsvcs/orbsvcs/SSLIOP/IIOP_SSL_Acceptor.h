@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    IIOP_SSL_Acceptor.h
- *
- *  SSL-aware IIOP specific acceptor processing
- *
+ *  @file IIOP_SSL_Acceptor.h
+ *  @brief SSL-aware IIOP specific acceptor processing
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_IIOP_SSL_ACCEPTOR_H
 #define TAO_IIOP_SSL_ACCEPTOR_H
@@ -42,21 +35,19 @@ namespace TAO
   class IIOP_SSL_Acceptor : public TAO_IIOP_Acceptor
   {
   public:
-    typedef ACE_Strategy_Acceptor<IIOP_SSL_Connection_Handler, ACE_SOCK_ACCEPTOR> TAO_IIOP_SSL_BASE_ACCEPTOR;
-    typedef TAO_Creation_Strategy<IIOP_SSL_Connection_Handler> TAO_IIOP_SSL_CREATION_STRATEGY;
-    typedef TAO_Concurrency_Strategy<IIOP_SSL_Connection_Handler> TAO_IIOP_SSL_CONCURRENCY_STRATEGY;
-    typedef TAO_Accept_Strategy<IIOP_SSL_Connection_Handler, ACE_SOCK_ACCEPTOR> TAO_IIOP_SSL_ACCEPT_STRATEGY;
+    using TAO_IIOP_SSL_BASE_ACCEPTOR = ACE_Strategy_Acceptor<IIOP_SSL_Connection_Handler, ACE_SOCK_ACCEPTOR>;
+    using TAO_IIOP_SSL_CREATION_STRATEGY = TAO_Creation_Strategy<IIOP_SSL_Connection_Handler>;
+    using TAO_IIOP_SSL_CONCURRENCY_STRATEGY = TAO_Concurrency_Strategy<IIOP_SSL_Connection_Handler>;
+    using TAO_IIOP_SSL_ACCEPT_STRATEGY = TAO_Accept_Strategy<IIOP_SSL_Connection_Handler, ACE_SOCK_ACCEPTOR>;
 
-    /// Constructor.
     IIOP_SSL_Acceptor ();
 
-    /// Destructor.
-    ~IIOP_SSL_Acceptor ();
+    ~IIOP_SSL_Acceptor () override;
 
-    virtual int close ();
+    int close () override;
 
   private:
-    /// The concrete acceptor, as a pointer to it's base class.
+    /// The concrete acceptor, as a pointer to its base class.
     TAO_IIOP_SSL_BASE_ACCEPTOR base_acceptor_;
 
     /**
@@ -65,9 +56,9 @@ namespace TAO
      * Server side creation, concurrency and accept strategies.
      */
     //@{
-    TAO_IIOP_SSL_CREATION_STRATEGY *creation_strategy_;
-    TAO_IIOP_SSL_CONCURRENCY_STRATEGY *concurrency_strategy_;
-    TAO_IIOP_SSL_ACCEPT_STRATEGY *accept_strategy_;
+    TAO_IIOP_SSL_CREATION_STRATEGY *creation_strategy_ {};
+    TAO_IIOP_SSL_CONCURRENCY_STRATEGY *concurrency_strategy_ {};
+    TAO_IIOP_SSL_ACCEPT_STRATEGY *accept_strategy_ {};
     //@}
   };
 } // End TAO namespace.

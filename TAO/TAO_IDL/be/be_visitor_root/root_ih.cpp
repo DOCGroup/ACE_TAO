@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    root_ih.cpp
- *
- *  Visitor generating code for Root in the server implementation header
- *
+ *  @file root_ih.cpp
+ *  @brief Visitor generating code for Root in the server implementation header
  *  @author Yamuna  Krishnamurthy (yamuna@cs.wustl.edu)
  */
-//=============================================================================
 
 #include "root.h"
 
@@ -16,9 +11,7 @@ be_visitor_root_ih::be_visitor_root_ih (be_visitor_context *ctx)
 {
 }
 
-be_visitor_root_ih::~be_visitor_root_ih ()
-{
-}
+be_visitor_root_ih::~be_visitor_root_ih () = default;
 
 int
 be_visitor_root_ih::visit_root (be_root *node)
@@ -49,7 +42,7 @@ int
 be_visitor_root_ih::init ()
 {
   /// First open the implementation header file for writing.
-  int status =
+  int const status =
     tao_cg->start_implementation_header (
       be_global->be_get_implementation_hdr_fname ());
 

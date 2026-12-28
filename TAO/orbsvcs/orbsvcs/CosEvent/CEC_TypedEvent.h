@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   CEC_TypedEvent.h
- *
+ *  @file CEC_TypedEvent.h
  *  @author Jon Astle (jon@astle45.fsnet.co.uk)
  */
-//=============================================================================
 
 #ifndef TAO_CEC_TYPEDEVENT_H_
 #define TAO_CEC_TYPEDEVENT_H_
@@ -21,8 +16,6 @@
 #include "tao/AnyTypeCode/NVList.h"
 #include "tao/CORBA_String.h"
 #include "tao/CORBA_methods.h"
-
-// ****************************************************************
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -40,19 +33,19 @@ class TAO_CEC_ProxyPushSupplier;
 class TAO_Event_Serv_Export TAO_CEC_TypedEvent
 {
 public:
-  /// constructors...
   TAO_CEC_TypedEvent ();
 
-  TAO_CEC_TypedEvent (CORBA::NVList_ptr list,
-                      const char * operation);
+  TAO_CEC_TypedEvent (CORBA::NVList_ptr list, char const *operation);
 
-  TAO_CEC_TypedEvent & operator= (const TAO_CEC_TypedEvent &);
+  TAO_CEC_TypedEvent (TAO_CEC_TypedEvent const &) = default;
+
+  TAO_CEC_TypedEvent &operator= (TAO_CEC_TypedEvent const &);
 
 private:
   /// Only the ProxyPushSupplier can read the private fields.
   friend class TAO_CEC_ProxyPushSupplier;
 
-  CORBA::NVList_ptr list_;
+  CORBA::NVList_var list_;
   CORBA::String_var operation_;
 };
 

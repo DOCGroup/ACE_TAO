@@ -17,7 +17,7 @@ template <class ACCEPTOR> int
 Reactor_Logging_Server_Adapter<ACCEPTOR>::init (int argc,
                                                 ACE_TCHAR *argv[]) {
   int i;
-  char **array = 0;
+  char **array = nullptr;
   ACE_NEW_RETURN (array, char*[argc], -1);
   std::unique_ptr<char *[]> char_argv (array);
 
@@ -27,7 +27,7 @@ Reactor_Logging_Server_Adapter<ACCEPTOR>::init (int argc,
                                (i, char_argv.get (),
                                 ACE_Reactor::instance ()));
   for (i = 0; i < argc; ++i) ACE::strdelete (char_argv[i]);
-  return server_ == 0 ? -1 : 0;
+  return server_ == nullptr ? -1 : 0;
 }
 
 // NOTE! The (ACCEPTOR*) cast below is NOT technically necessary, but it
@@ -35,8 +35,7 @@ Reactor_Logging_Server_Adapter<ACCEPTOR>::init (int argc,
 // handle_close().
 template <class ACCEPTOR> int
 Reactor_Logging_Server_Adapter<ACCEPTOR>::fini ()
-{ ((ACCEPTOR*)server_)->handle_close (); server_ = 0; return 0; }
-
+{ (static_cast<ACCEPTOR *> (server_))->handle_close (); server_ = nullptr; return 0; }
 
 template <class ACCEPTOR> int
 Reactor_Logging_Server_Adapter<ACCEPTOR>::info
@@ -50,19 +49,21 @@ Reactor_Logging_Server_Adapter<ACCEPTOR>::info
                    local_addr.get_port_number ());
   ACE_OS::strcat
     (buf, ACE_TEXT ("/tcp  # Reactor-based logging server\n"));
-  if (*bufferp == 0)
-    *bufferp = ACE::strnew (buf);
+  if (*bufferp == nullptr)
+    {
+      *bufferp = ACE::strnew (buf);
+    }
   else
-    ACE_OS::strncpy (*bufferp, buf, length);
+    {
+      ACE_OS::strncpy (*bufferp, buf, length);
+    }
 
   return ACE_Utils::truncate_cast<int> (ACE_OS::strlen (*bufferp));
 }
 
-
 template <class ACCEPTOR> int
 Reactor_Logging_Server_Adapter<ACCEPTOR>::suspend ()
 { return server_->reactor ()->suspend_handler (server_); }
-
 
 template <class ACCEPTOR> int
 Reactor_Logging_Server_Adapter<ACCEPTOR>::resume ()

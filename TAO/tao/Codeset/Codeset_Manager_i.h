@@ -1,4 +1,3 @@
-//======================================================================
 /*
  *  @file Codeset_Manager_i.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author  Phil Mesnier
  */
-//======================================================================
 
 #ifndef TAO_CODESET_MANAGER_I_H
 #define TAO_CODESET_MANAGER_I_H
@@ -35,8 +33,6 @@ class TAO_ServerRequest;
 class TAO_Tagged_Components;
 class TAO_Codeset_Descriptor;
 
-// ****************************************************************
-
 /**
  * @class TAO_Codeset_Manager
  *
@@ -57,6 +53,10 @@ class TAO_Codeset_Export TAO_Codeset_Manager_i :
   public TAO_Codeset_Manager
 {
 public:
+  TAO_Codeset_Manager_i (TAO_Codeset_Manager_i const &) = delete;
+  TAO_Codeset_Manager_i &operator= (TAO_Codeset_Manager_i const &) = delete;
+  TAO_Codeset_Manager_i (TAO_Codeset_Manager_i &&) = delete;
+  TAO_Codeset_Manager_i &operator= (TAO_Codeset_Manager_i &&) = delete;
   /// NCS for char is defaulted to ISO 8859-1:1987; Latin Alphabet
   /// No. 1
   static CONV_FRAME::CodeSetId default_char_codeset;
@@ -69,29 +69,29 @@ public:
 
   /// Called by an object of TAO_Acceptor to set NCS and CCS values
   /// for Char/Wchar in to the Object Reference.
-  void set_codeset (TAO_Tagged_Components&) const;
+  void set_codeset (TAO_Tagged_Components&) const override;
   ///
   /// Called from an object of "TAO_GIOP_Invocation" to set TCS on the
   /// Transport
-  void set_tcs (TAO_Profile &theProfile, TAO_Transport &);
+  void set_tcs (TAO_Profile &theProfile, TAO_Transport &) override;
 
   /// Called from an Object of TAO_Messaging for every request at
   /// server side to process service context and set TCS for
   /// Char/WChar
-  void process_service_context (TAO_ServerRequest &);
+  void process_service_context (TAO_ServerRequest &) override;
 
   /// Called by a client object to generate service context
   /// at this time Transport has the TCS for Char and WChar
-  void generate_service_context (TAO_Operation_Details&, TAO_Transport & );
+  void generate_service_context (TAO_Operation_Details&, TAO_Transport &) override;
 
   /// Called by the resource factory to signify the end of
   /// initialization.  This will traverse the list of named codeset
   /// translator factories and add any of those that have a native
   /// codeset id matching the manager's native codeset id.
-  void open(TAO_ORB_Core& core);
+  void open (TAO_ORB_Core& core) override;
 
-  virtual TAO_Codeset_Descriptor_Base *char_codeset_descriptor ();
-  virtual TAO_Codeset_Descriptor_Base *wchar_codeset_descriptor ();
+  TAO_Codeset_Descriptor_Base *char_codeset_descriptor () override;
+  TAO_Codeset_Descriptor_Base *wchar_codeset_descriptor () override;
 
 private:
   // Compute the TCS for Char/WChar asper the CORBA Specification
@@ -110,27 +110,27 @@ private:
   // registry
   int isCompatible (CONV_FRAME::CodeSetId,  CONV_FRAME::CodeSetId);
 
-  // traverse the list of codeset factories, populating the list of
-  // conversion codeset values with the translated codeset id from
-  // each factory that has a matching native codeset. Those factories
-  // that do not have a matching codeset are not retained in the list.
+  /// traverse the list of codeset factories, populating the list of
+  /// conversion codeset values with the translated codeset id from
+  /// each factory that has a matching native codeset. Those factories
+  /// that do not have a matching codeset are not retained in the list.
   int init_ccs (TAO_Codeset_Descriptor&,
                 CONV_FRAME::CodeSetComponent&);
 
-  // get the translator between our ncs_c and the supplied tcs_c
-  TAO_Codeset_Translator_Base * get_char_trans (CONV_FRAME::CodeSetId);
+  /// Get the translator between our ncs_c and the supplied tcs_c.
+  TAO_Codeset_Translator_Base *get_char_trans (CONV_FRAME::CodeSetId) override;
 
-  // get the translator between our ncs_w and the supplied tcs_w
-  TAO_Codeset_Translator_Base * get_wchar_trans (CONV_FRAME::CodeSetId);
+  /// Get the translator between our ncs_w and the supplied tcs_w.
+  TAO_Codeset_Translator_Base *get_wchar_trans (CONV_FRAME::CodeSetId) override;
 
   TAO_Codeset_Translator_Base * get_translator_i (TAO_Codeset_Descriptor&,
                                                   CONV_FRAME::CodeSetId);
 
-  void get_ncs (CONV_FRAME::CodeSetId &ncsc, CONV_FRAME::CodeSetId& ncsw);
+  void get_ncs (CONV_FRAME::CodeSetId &ncsc, CONV_FRAME::CodeSetId& ncsw) override;
 
-  // The CodeSetComponentInfo struct contains all of the information
-  // regarding the code sets this application recognizes. This is
-  // where the native code set for both char and wchar are stored.
+  /// The CodeSetComponentInfo struct contains all of the information
+  /// regarding the code sets this application recognizes. This is
+  /// where the native code set for both char and wchar are stored.
   CONV_FRAME::CodeSetComponentInfo codeset_info_;
 
   TAO_Codeset_Descriptor char_descriptor_;

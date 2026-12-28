@@ -1,11 +1,12 @@
 #include "FooServantList.h"
+#include <memory>
 #include "Foo_i.h"
 #include "Callback_i.h"
 #include "ClientTask.h"
 #include "OrbShutdownTask.h"
 #include "ace/OS_NS_unistd.h"
 
-FooServantList::FooServantList(const ACE_TCHAR* prefix,
+FooServantList::FooServantList(ACE_TCHAR const *prefix,
                                unsigned    num_servants,
                                unsigned    num_clients,
                                int         collocated_test,
@@ -15,7 +16,7 @@ FooServantList::FooServantList(const ACE_TCHAR* prefix,
     num_servants_(num_servants),
     num_clients_(num_clients),
     init_num_clients_ (num_clients_),
-    collocated_test_(collocated_test),
+    collocated_test_ (collocated_test),
     servant_to_deactivate_ (servant_to_deactivate),
     collocated_client_ (0),
     orb_ (CORBA::ORB::_duplicate(orb))
@@ -39,11 +40,11 @@ FooServantList::create_and_activate(CORBA::ORB_ptr orb,
 {
   poa_ = PortableServer::POA::_duplicate (poa);
 
-  for (unsigned i = 0; i < this->num_servants_; i++)
+  for (unsigned i = 0; i < this->num_servants_; ++i)
     {
       ACE_TCHAR buf[32];
       ACE_OS::sprintf(buf, ACE_TEXT("%02d"), i + 1);
-      ACE_TString servant_name = this->prefix_ + ACE_TEXT("_") + buf;
+      ACE_TString const servant_name = this->prefix_ + ACE_TEXT("_") + buf;
 
       this->servants_[i] = new Foo_i(ACE_TEXT_ALWAYS_CHAR(servant_name.c_str()),this);
       this->safe_servants_[i] = this->servants_[i];
@@ -107,10 +108,11 @@ FooServantList::create_and_activate(CORBA::ORB_ptr orb,
       CORBA::String_var ior
         = this->orb_->object_to_string(obj.in());
 
-      ACE_TString filename = servant_name + ACE_TEXT(".ior");
-      FILE* ior_file = ACE_OS::fopen(filename.c_str(), "w");
+      ACE_TString const filename = servant_name + ACE_TEXT(".ior");
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
+        ACE_OS::fopen(filename.c_str(), "w"), &ACE_OS::fclose);
 
-      if (ior_file == 0)
+      if (!ior_file)
         {
           ACE_ERROR((LM_ERROR,
                      "(%P|%t) Cannot open output file (%s) for writing IOR.",
@@ -123,11 +125,9 @@ FooServantList::create_and_activate(CORBA::ORB_ptr orb,
                      "(%P|%t) writing IOR to file %s\n",
                      filename.c_str()));
         }
-      ACE_OS::fprintf(ior_file, "%s", ior.in());
-      ACE_OS::fclose(ior_file);
+      ACE_OS::fprintf(ior_file.get (), "%s", ior.in());
     }
 }
-
 
 void
 FooServantList::client_done()
@@ -141,7 +141,7 @@ FooServantList::client_done()
 
   if (num_left == 0)
     {
-      if (TheOrbShutdownTask::instance()->open(0) != 0)
+      if (TheOrbShutdownTask::instance()->open(nullptr) != 0)
         {
           ACE_ERROR((LM_ERROR, "(%P|%t)FooServantList::client_done: "
             "failed to create orb shutdown thread.\n"));
@@ -150,17 +150,16 @@ FooServantList::client_done()
 }
 
 
-ClientTask*
+ClientTask *
 FooServantList::collocated_client () const
 {
   return collocated_client_;
 }
 
-
 void
 FooServantList::deactivate_servant ()
 {
-  for (unsigned i = 0; i < this->num_servants_; i++)
+  for (unsigned i = 0; i < this->num_servants_; ++i)
     {
       // To eliminate compiler warning about comparison of signed vs unsigned.
       int signed_i = i;
@@ -189,7 +188,7 @@ FooServantList::deactivate_servant ()
                   // will be cancelled by deactivate servant.
                   ACE_OS::sleep (5);
                   ACE_DEBUG((LM_DEBUG, "(%P|%t)shutdown ORB\n"));
-                  if (TheOrbShutdownTask::instance()->open(0) != 0)
+                  if (TheOrbShutdownTask::instance()->open(nullptr) != 0)
                     {
                       ACE_ERROR((LM_ERROR, "(%P|%t)FooServantList::deactivate_servant: "
                         "failed to create orb shutdown thread.\n"));

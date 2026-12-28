@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    Consumer_Handler.h
- *
- *  Definition of the Callback_Qouter Consumer Client class, Consumer_Handler.
- *
+ *  @file Consumer_Handler.h
+ *  @brief Definition of the Callback_Qouter Consumer Client class, Consumer_Handler.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef CONSUMER_HANDLER_H
 #define CONSUMER_HANDLER_H
@@ -41,11 +37,12 @@ class Consumer_Signal_Handler;
 class Consumer_Handler
 {
 public:
-  /// Constructor.
   Consumer_Handler ();
-
-  /// Destructor.
   ~Consumer_Handler ();
+  Consumer_Handler (Consumer_Handler const &) = delete;
+  Consumer_Handler &operator= (Consumer_Handler const &) = delete;
+  Consumer_Handler (Consumer_Handler &&) = delete;
+  Consumer_Handler &operator= (Consumer_Handler &&) = delete;
 
   /// Initialize the client communication with the server.
   int init (int argc, ACE_TCHAR *argv[]);
@@ -57,19 +54,19 @@ public:
   ACE_CString stock_name_;
 
   /// the desired price of the stock.
-  int threshold_value_;
+  int threshold_value_ {};
 
   /// Server object ptr.
-  Notifier_var server_;
+  Notifier_var server_ {};
 
   /// The consumer object.
   Consumer_i *consumer_servant_ {};
 
   /// Pointer to the consumer object registered with the ORB.
-  Callback_Quoter::Consumer_var consumer_var_;
+  Callback_Quoter::Consumer_var consumer_var_ {};
 
   /// This method gives the reactor pointer.
-  ACE_Reactor* reactor_used () const;
+  ACE_Reactor *reactor_used () const;
 
   /// Flag which notes whether the consumer has got registered with the
   /// Notifier-server.
@@ -81,7 +78,7 @@ public:
 
 private:
   /// Our orb.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// Function to read the server IOR from a file.
   int read_ior (ACE_TCHAR *filename);
@@ -95,7 +92,7 @@ private:
   int via_naming_service ();
 
   /// # of arguments on the command line.
-  int argc_;
+  int argc_ {};
 
   /// arguments from command line.
   ACE_TCHAR **argv_;
@@ -114,11 +111,12 @@ private:
   /// is used or not.
   int use_naming_service_;
 
-  /// Reference to the input_event_handler.
-  Consumer_Input_Handler *consumer_input_handler_;
+  /// The reactor uses this handler after registration; removal is managed
+  /// through remove_stdin_handler.
+  Consumer_Input_Handler *consumer_input_handler_ {};
 
-  /// Reference to the signal_event_handler.
-  Consumer_Signal_Handler *consumer_signal_handler_;
+  /// The signal handler deletes itself from handle_close.
+  Consumer_Signal_Handler *consumer_signal_handler_ {};
 
   /// Is the example interactive?
   int interactive_;

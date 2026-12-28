@@ -1,11 +1,7 @@
-// -*- C++ -*-
-// ===================================================================
 /**
- *  @file  Base_Transport_Property.h
- *
+ *  @file Base_Transport_Property.h
  *  @author Bala Natarajan <bala@cs.wustl.edu>
  */
-// ===================================================================
 
 #ifndef TAO_BASE_CONNECTION_PROPERTY_H
 #define TAO_BASE_CONNECTION_PROPERTY_H
@@ -35,29 +31,26 @@ class TAO_Export TAO_Base_Transport_Property
   : public TAO_Transport_Descriptor_Interface
 {
 public:
-  /// Default constructor
+  TAO_Base_Transport_Property &operator= (TAO_Base_Transport_Property const &) = delete;
+  TAO_Base_Transport_Property &operator= (TAO_Base_Transport_Property &&) = delete;
   TAO_Base_Transport_Property () = default;
-
-  /// Constructor
   TAO_Base_Transport_Property (TAO_Endpoint *endpoint,
                                CORBA::Boolean flag = false);
 
-  /// Destructor
-  virtual ~TAO_Base_Transport_Property () = default;
+  ~TAO_Base_Transport_Property () override = default;
 
-  /// The copy constructor.
-  TAO_Base_Transport_Property (const TAO_Base_Transport_Property &rhs);
+  TAO_Base_Transport_Property (TAO_Base_Transport_Property const &rhs);
 
   /// This call allocates and copies the contents of this class and
   /// returns the pointer
-  virtual  TAO_Transport_Descriptor_Interface *duplicate ();
+  TAO_Transport_Descriptor_Interface *duplicate () override;
 
   /// Try to determine if this object is same as the @a other_prop.
-  virtual CORBA::Boolean is_equivalent (
-      const TAO_Transport_Descriptor_Interface *other_prop);
+  CORBA::Boolean is_equivalent (
+      TAO_Transport_Descriptor_Interface const *other_prop) override;
 
   /// Generate hash value for our class
-  virtual u_long hash () const;
+  u_long hash () const override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

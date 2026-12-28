@@ -1,6 +1,5 @@
 /**
  * @file SyncScope_Setup.cpp
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 
@@ -44,6 +43,4 @@ SyncScope_Setup::init (CORBA::ORB_ptr orb,
   policy_list[0]->destroy ();
 }
 
-SyncScope_Setup::~SyncScope_Setup ()
-{
-}
+SyncScope_Setup::~SyncScope_Setup () = default;

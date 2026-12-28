@@ -31,7 +31,7 @@ void EventNode::registerHello (::Test::Hello_ptr h)
           TAO::ORB_Table * const orb_table =
             TAO::ORB_Table::instance ();
 
-          TAO_ORB_Core_Auto_Ptr tmp (orb_table->find ("server_orb"));
+          TAO_ORB_Core_Auto_Ptr const tmp (orb_table->find ("server_orb"));
           if (tmp.get () == nullptr)
             {
               // We are running on a single ORB and this is an error.
@@ -44,8 +44,7 @@ void EventNode::registerHello (::Test::Hello_ptr h)
         }
     }
 
-  CORBA::String_var str = h->get_string(
-    ACE_thread_t_to_integer< ::Test::ThreadId> (ACE_Thread::self ()));
+  CORBA::String_var const str = h->get_string(ACE_thread_t_to_integer< ::Test::ThreadId> (ACE_Thread::self ()));
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) - EventNode: string returned <%C>\n",
               str.in ()));

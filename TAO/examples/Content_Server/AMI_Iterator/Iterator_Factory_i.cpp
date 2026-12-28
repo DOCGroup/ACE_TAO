@@ -1,4 +1,3 @@
-// -*- C++ -*-
 // Ossama Othman <ossama@uci.edu>
 
 #include "Content_Iterator_i.h"
@@ -8,7 +7,7 @@
 #include "ace/OS_NS_string.h"
 
 void
-Iterator_Factory_i::get_iterator (const char *pathname,
+Iterator_Factory_i::get_iterator (char const *pathname,
                                   Web_Server::Content_Iterator_out contents,
                                   Web_Server::Metadata_Type_out metadata)
 {
@@ -16,12 +15,12 @@ Iterator_Factory_i::get_iterator (const char *pathname,
               ACE_TEXT ("Received request for file: <%s>\n"),
               pathname));
 
-  ACE_stat file_status;
+  ACE_stat file_status {};
   if (ACE_OS::stat (pathname, &file_status) == -1)
     // HTTP 1.1 "Internal Server Error".
     throw Web_Server::Error_Result (500);
 
-  Content_Iterator_i *iterator_servant = 0;
+  Content_Iterator_i *iterator_servant {};
   ACE_NEW_THROW_EX (iterator_servant,
                     Content_Iterator_i (pathname,
                                         file_status.st_size),
@@ -37,7 +36,6 @@ Iterator_Factory_i::get_iterator (const char *pathname,
         throw Web_Server::Error_Result (500);
     }
 
-
   // Activate the Content_Iterator object.
   Web_Server::Content_Iterator_var iterator =
     iterator_servant->_this ();
@@ -51,7 +49,7 @@ Iterator_Factory_i::get_iterator (const char *pathname,
 
   if (this->modification_date (&file_status,
                                metadata) != 0)
-    // HTTP 1.1 "Internal Server Error.
+      // HTTP 1.1 "Internal Server Error.
     throw Web_Server::Error_Result (500);
 
   if (this->content_type (pathname,
@@ -59,7 +57,7 @@ Iterator_Factory_i::get_iterator (const char *pathname,
     // HTTP 1.1 "Internal Server Error.
     throw Web_Server::Error_Result (500);
 
-  contents = iterator._retn (); // Make a copy
+  contents = iterator._retn ();
 }
 
 int
@@ -70,7 +68,7 @@ Iterator_Factory_i::modification_date (ACE_stat * file_status,
   struct tm *t_gmt = ACE_OS::gmtime (&(file_status->st_mtime));
 
   // A time string is probably never going to exceed 256 bytes.
-  const size_t buflen = 256;
+  constexpr size_t buflen = 256;
   char buf[buflen];
 
   // Format the time to conform to RFC 1123.
@@ -78,9 +76,13 @@ Iterator_Factory_i::modification_date (ACE_stat * file_status,
                         buflen,
                         "%a, %d %b %Y %H:%M:%S GMT",
                         t_gmt) == 0)
-    return -1;
+    {
+      return -1;
+    }
   else
+  {
     metadata->modification_date = CORBA::string_dup (buf);
+  }
 
   return 0;
 }

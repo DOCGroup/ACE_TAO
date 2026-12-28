@@ -3,18 +3,18 @@
 #include "orbsvcs/IFRService/IFR_Service_Utils.h"
 #include "ace/SString.h"
 
+#include <cstring>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-const char *TAO_Contained_i::tmp_name_holder_ = 0;
+char const *TAO_Contained_i::tmp_name_holder_ {};
 
 TAO_Contained_i::TAO_Contained_i (TAO_Repository_i *repo)
   : TAO_IRObject_i (repo)
 {
 }
 
-TAO_Contained_i::~TAO_Contained_i ()
-{
-}
+TAO_Contained_i::~TAO_Contained_i () = default;
 
 void
 TAO_Contained_i::destroy ()
@@ -66,7 +66,7 @@ TAO_Contained_i::destroy_i ()
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            parent_path,
                                            parent_key,
-                                           0);
+                                           false);
     }
 
   ACE_Configuration_Section_Key defns_key;
@@ -78,13 +78,13 @@ TAO_Contained_i::destroy_i ()
   ACE_TString last_seg = path.substr (path.rfind ('\\') + 1);
   this->repo_->config ()->remove_section (defns_key,
                                           last_seg.c_str (),
-                                          1);
+                                          true);
 }
 
 char *
 TAO_Contained_i::id ()
 {
-  TAO_IFR_READ_GUARD_RETURN (0);
+  TAO_IFR_READ_GUARD_RETURN (nullptr);
 
   this->update_key ();
 
@@ -103,7 +103,7 @@ TAO_Contained_i::id_i ()
 }
 
 void
-TAO_Contained_i::id (const char *id)
+TAO_Contained_i::id (char const *id)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -113,7 +113,7 @@ TAO_Contained_i::id (const char *id)
 }
 
 void
-TAO_Contained_i::id_i (const char *id)
+TAO_Contained_i::id_i (char const *id)
 {
   ACE_TString tmp;
   if (this->repo_->config ()->get_string_value (
@@ -156,7 +156,7 @@ TAO_Contained_i::id_i (const char *id)
 char *
 TAO_Contained_i::name ()
 {
-  TAO_IFR_READ_GUARD_RETURN (0);
+  TAO_IFR_READ_GUARD_RETURN (nullptr);
 
   this->update_key ();
 
@@ -177,7 +177,7 @@ TAO_Contained_i::name_i ()
 char *
 TAO_Contained_i::version ()
 {
-  TAO_IFR_READ_GUARD_RETURN (0);
+  TAO_IFR_READ_GUARD_RETURN (nullptr);
 
   this->update_key ();
 
@@ -196,7 +196,7 @@ TAO_Contained_i::version_i ()
 }
 
 void
-TAO_Contained_i::name (const char *name)
+TAO_Contained_i::name (char const *name)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -206,7 +206,7 @@ TAO_Contained_i::name (const char *name)
 }
 
 void
-TAO_Contained_i::name_i (const char *name)
+TAO_Contained_i::name_i (char const *name)
 {
   // Check if name already exists in this container.
   CORBA::Boolean exists = this->name_exists (name);
@@ -239,7 +239,7 @@ TAO_Contained_i::name_i (const char *name)
 }
 
 void
-TAO_Contained_i::version (const char *version)
+TAO_Contained_i::version (char const *version)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -249,7 +249,7 @@ TAO_Contained_i::version (const char *version)
 }
 
 void
-TAO_Contained_i::version_i (const char *version)
+TAO_Contained_i::version_i (char const *version)
 {
   this->repo_->config ()->set_string_value (this->section_key_,
                                             "version",
@@ -297,7 +297,7 @@ TAO_Contained_i::defined_in_i ()
 char *
 TAO_Contained_i::absolute_name ()
 {
-  TAO_IFR_READ_GUARD_RETURN (0);
+  TAO_IFR_READ_GUARD_RETURN (nullptr);
 
   this->update_key ();
 
@@ -322,25 +322,23 @@ TAO_Contained_i::containing_repository ()
 }
 
 CORBA::Contained::Description *
-TAO_Contained_i::describe (
-  )
+TAO_Contained_i::describe ()
 {
   // This will always be overridden by derived classes.
-  return 0;
+  return nullptr;
 }
 
 CORBA::Contained::Description *
-TAO_Contained_i::describe_i (
-  )
+TAO_Contained_i::describe_i ()
 {
   // This will always be overridden by derived classes.
-  return 0;
+  return nullptr;
 }
 
 void
 TAO_Contained_i::move (CORBA::Container_ptr new_container,
-                       const char *new_name,
-                       const char *new_version)
+                       char const *new_name,
+                       char const *new_version)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -349,11 +347,11 @@ TAO_Contained_i::move (CORBA::Container_ptr new_container,
   this->move_i (new_container,
                 new_name,
                 new_version,
-                1);
+                true);
 }
 
 CORBA::Boolean
-TAO_Contained_i::name_exists (const char *name)
+TAO_Contained_i::name_exists (char const *name)
 {
   ACE_TString container_id;
   this->repo_->config ()->get_string_value (this->section_key_,
@@ -368,7 +366,7 @@ TAO_Contained_i::name_exists (const char *name)
                                           root_key,
                                           this->repo_,
                                           CORBA::dk_Repository);
-      return 0;
+      return false;
     }
 
   ACE_TString container_path;
@@ -380,7 +378,7 @@ TAO_Contained_i::name_exists (const char *name)
   this->repo_->config ()->expand_path (this->repo_->root_key (),
                                        container_path,
                                        container_key,
-                                       0);
+                                       false);
 
   ACE_Configuration_Section_Key defns_key;
   this->repo_->config ()->open_section (container_key,
@@ -399,7 +397,7 @@ TAO_Contained_i::name_exists (const char *name)
     ACE_Configuration_Section_Key defn_key;
     this->repo_->config ()->open_section (defns_key,
                                           section_name.c_str (),
-                                          0,
+                                          false,
                                           defn_key);
 
     ACE_TString defn_name;
@@ -409,11 +407,11 @@ TAO_Contained_i::name_exists (const char *name)
 
     if (defn_name == name)
       {
-        return 1;
+        return true;
       }
   }
 
-  return 0;
+  return false;
 }
 
 void
@@ -441,7 +439,7 @@ TAO_Contained_i::contents_name_update (ACE_TString stem,
 
       this->repo_->config ()->open_section (defns_key,
                                             sub_section.c_str (),
-                                            0,
+                                            false,
                                             defn_key);
 
       ACE_TString name;
@@ -460,15 +458,15 @@ TAO_Contained_i::contents_name_update (ACE_TString stem,
 }
 
 int
-TAO_Contained_i::same_as_tmp_name (const char *name)
+TAO_Contained_i::same_as_tmp_name (char const *name)
 {
-  return ACE_OS::strcmp (TAO_Contained_i::tmp_name_holder_, name) == 0;
+  return std::strcmp (TAO_Contained_i::tmp_name_holder_, name) == 0;
 }
 
 void
 TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
-                         const char *new_name,
-                         const char *new_version,
+                         char const *new_name,
+                         char const *new_version,
                          CORBA::Boolean cleanup)
 {
   CORBA::Repository_var my_repo = this->repo_->repo_objref ();
@@ -494,7 +492,7 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            container_path,
                                            container_key,
-                                           0);
+                                           false);
     }
 
   CORBA::DefinitionKind my_dk =
@@ -866,7 +864,7 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
           break;
       }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       // If the move was not successful, we must restore this.
       this->repo_->config ()->set_string_value (
@@ -902,7 +900,7 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
           this->repo_->config ()->expand_path (this->repo_->root_key (),
                                                parent_path,
                                                parent_key,
-                                               0);
+                                               false);
         }
 
       ACE_Configuration_Section_Key defns_key;
@@ -914,14 +912,14 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
       ACE_TString last_seg = my_path.substr (my_path.rfind ('\\') + 1);
       this->repo_->config ()->remove_section (defns_key,
                                               last_seg.c_str (),
-                                              1);
+                                              true);
     }
 }
 
 void
 TAO_Contained_i::move_pre_process (CORBA::Container_ptr container,
-                                   const char *contained_path,
-                                   const char *name)
+                                   char const *contained_path,
+                                   char const *name)
 {
   char *container_path =
     TAO_IFR_Service_Utils::reference_to_path (container);
@@ -930,7 +928,7 @@ TAO_Contained_i::move_pre_process (CORBA::Container_ptr container,
   this->repo_->config ()->expand_path (this->repo_->root_key (),
                                        container_path,
                                        container_key,
-                                       0);
+                                       false);
 
   ACE_Configuration_Section_Key refs_key;
   this->repo_->config ()->open_section (container_key,
@@ -948,7 +946,7 @@ TAO_Contained_i::move_pre_process (CORBA::Container_ptr container,
       ACE_Configuration_Section_Key ref_key;
       this->repo_->config ()->open_section (refs_key,
                                             section_name.c_str (),
-                                            0,
+                                            false,
                                             ref_key);
 
       ACE_TString ref_name;
@@ -993,14 +991,14 @@ TAO_Contained_i::move_contents (CORBA::Container_ptr new_container)
                                                  "count",
                                                  count);
 
-      for (u_int i = 0; i < count; ++i)
+      for (u_int i {}; i < count; ++i)
         {
           ACE_Configuration_Section_Key defn_key;
           char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
           status =
             this->repo_->config ()->open_section (defns_key,
                                                   stringified,
-                                                  0,
+                                                  false,
                                                   defn_key);
 
           if (status == 0)
@@ -1056,7 +1054,7 @@ TAO_Contained_i::move_contents (CORBA::Container_ptr new_container)
               ACE_Configuration_Section_Key attr_key;
               this->repo_->config ()->open_section (attrs_key,
                                                     section_name.c_str (),
-                                                    0,
+                                                    false,
                                                     attr_key);
 
               this->repo_->config ()->get_string_value (attr_key,
@@ -1097,7 +1095,7 @@ TAO_Contained_i::move_contents (CORBA::Container_ptr new_container)
               ACE_Configuration_Section_Key op_key;
               this->repo_->config ()->open_section (ops_key,
                                                     section_name.c_str (),
-                                                    0,
+                                                    false,
                                                     op_key);
 
               this->repo_->config ()->get_string_value (op_key,

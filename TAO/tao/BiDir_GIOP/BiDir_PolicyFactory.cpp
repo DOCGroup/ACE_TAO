@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/BiDir_GIOP/BiDir_PolicyFactory.h"
 #include "tao/BiDir_GIOP/BiDirGIOP.h"
 #include "tao/BiDir_GIOP/BiDir_Policy_i.h"
@@ -11,16 +10,16 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 CORBA::Policy_ptr
 TAO_BiDir_PolicyFactory::create_policy (
     CORBA::PolicyType type,
-    const CORBA::Any &value)
+    CORBA::Any const &value)
 {
-  CORBA::Policy_ptr policy = CORBA::Policy_ptr ();
+  CORBA::Policy_ptr policy {};
 
   if (type == BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE)
     {
-      BiDirPolicy::BidirectionalPolicyValue val;
+      BiDirPolicy::BidirectionalPolicyValue val {};
 
       // Extract the value from the any.
-      if ((value >>= val) == 0)
+      if (!(value >>= val))
         {
           throw ::CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
         }

@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    EventPortDef_i.h
- *
- *  EventPortDef_i servant class.
- *
+ *  @file EventPortDef_i.h
+ *  @brief EventPortDef_i servant class.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_EVENTPORTDEF_I_H
 #define TAO_EVENTPORTDEF_I_H
@@ -39,11 +31,9 @@ class TAO_IFRService_Export TAO_EventPortDef_i
   : public virtual TAO_Contained_i
 {
 public:
-  //// Constructor
-  TAO_EventPortDef_i (TAO_Repository_i *repo);
+  explicit TAO_EventPortDef_i (TAO_Repository_i *repo);
 
-  //// Destructor
-  virtual ~TAO_EventPortDef_i ();
+  ~TAO_EventPortDef_i () override;
 
   virtual CORBA::ComponentIR::EventDef_ptr event ();
 
@@ -53,23 +43,23 @@ public:
 
   void event_i (CORBA::ComponentIR::EventDef_ptr event);
 
-  virtual CORBA::Boolean is_a (const char *event_id);
+  virtual CORBA::Boolean is_a (char const *event_id);
 
-  CORBA::Boolean is_a_i (const char *event_id);
+  CORBA::Boolean is_a_i (char const *event_id);
 
   /// This can be the same for the three derived classes, so it is
   /// implemented here.
 
   /// From Contained_i's pure virtual function.
-  virtual CORBA::Contained::Description *describe ();
+  CORBA::Contained::Description *describe () override;
 
   /// From Contained_i's pure virtual function.
-  virtual CORBA::Contained::Description *describe_i ();
+  CORBA::Contained::Description *describe_i () override;
 
 private:
   /// Dummy method so we can consolidate derived class methods
   /// in this 'abstract' base class.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
@@ -79,5 +69,4 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 #endif /* _MSC_VER */
 
 #endif /* TAO_EVENTPORTDEF_I_H */
-
 

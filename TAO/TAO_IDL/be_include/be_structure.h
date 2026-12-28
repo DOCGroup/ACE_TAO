@@ -1,16 +1,12 @@
-/* -*- c++ -*- */
-
-//=============================================================================
 /**
- *  @file    be_structure.h
+ *  @file be_structure.h
  *
- *  Extension of class AST_Structure that provides additional means for C++
+ *  @brief Extension of class AST_Structure that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef BE_STRUCTURE_H
 #define BE_STRUCTURE_H
@@ -37,17 +33,17 @@ public:
 
   /// Copy BE-specific values when redefining struct or union
   /// from a forward declaration.
-  virtual void redefine (AST_Structure *from);
+  void redefine (AST_Structure *from) override;
 
   /// Overridden from class be_type.
-  virtual void gen_ostream_operator (TAO_OutStream *os,
-                                     bool use_underscore);
+  void gen_ostream_operator (TAO_OutStream *os,
+                             bool use_underscore) override;
 
   /// Cleanup method.
-  virtual void destroy ();
+  void destroy () override;
 
   /// Visiting.
-  virtual int accept (be_visitor *visitor);
+  int accept (be_visitor *visitor) override;
 };
 
 #endif

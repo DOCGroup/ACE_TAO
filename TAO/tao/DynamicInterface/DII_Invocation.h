@@ -1,16 +1,10 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    DII_Invocation.h
- *
+ *  @file DII_Invocation.h
  *  @brief The DII invocation classes.
- *
  *  @author Carlos O'Ryan <coryan@cs.wustl.edu>
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_DII_INVOCATION_H
 #define TAO_DII_INVOCATION_H
@@ -42,6 +36,11 @@ namespace TAO
     public Synch_Twoway_Invocation
   {
   public:
+    DII_Invocation () = delete;
+    DII_Invocation (DII_Invocation const &) = delete;
+    DII_Invocation &operator= (DII_Invocation const &) = delete;
+    DII_Invocation (DII_Invocation &&) = delete;
+    DII_Invocation &operator= (DII_Invocation &&) = delete;
     friend class DII_Invocation_Adapter;
 
     DII_Invocation (CORBA::Object_ptr otarget,
@@ -56,19 +55,24 @@ namespace TAO
 #endif /*TAO_HAS_INTERCEPTORS == 1*/
 
   protected:
-    virtual Invocation_Status handle_user_exception (TAO_InputCDR &cdr);
+    Invocation_Status handle_user_exception (TAO_InputCDR &cdr) override;
 
   private:
-    CORBA::ExceptionList *excp_list_;
+    CORBA::ExceptionList *excp_list_ {};
 
     /// Back pointer to the DII request that created us.
-    CORBA::Request_ptr host_;
+    CORBA::Request_ptr host_ {};
   };
 
   class TAO_DynamicInterface_Export DII_Deferred_Invocation
     : public Asynch_Remote_Invocation
   {
   public:
+    DII_Deferred_Invocation () = delete;
+    DII_Deferred_Invocation (DII_Deferred_Invocation const &) = delete;
+    DII_Deferred_Invocation &operator= (DII_Deferred_Invocation const &) = delete;
+    DII_Deferred_Invocation (DII_Deferred_Invocation &&) = delete;
+    DII_Deferred_Invocation &operator= (DII_Deferred_Invocation &&) = delete;
     friend class DII_Deferred_Invocation_Adapter;
 
     DII_Deferred_Invocation (CORBA::Object_ptr otarget,

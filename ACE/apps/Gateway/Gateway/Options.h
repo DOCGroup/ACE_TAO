@@ -1,13 +1,7 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    Options.h
- *
+ *  @file Options.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef OPTIONS_H
 #define OPTIONS_H
@@ -31,10 +25,10 @@
 class ACE_Svc_Export Options
 {
 public:
-  // = Options that can be enabled/disabled.
+  /// Options that can be enabled or disabled.
   enum
   {
-    // = The types of threading strategies.
+    /// Threading strategies.
     REACTIVE = 0,
     OUTPUT_MT = 1,
     INPUT_MT = 2,
@@ -53,21 +47,23 @@ public:
 
   /// Termination.
   ~Options ();
+  Options (Options const &) = delete;
+  Options (Options &&) = delete;
+  Options &operator= (Options const &) = delete;
+  Options &operator= (Options &&) = delete;
 
   /// Parse the arguments and set the options.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
-  /**
-   * Print the gateway supported parameters.
-   * = Accessor methods.
-   * Determine if an option is enabled.
-   */
-  void print_usage();
+  /// Print the gateway's supported parameters.
+  void print_usage ();
+
+  /// Determine whether an option is enabled.
   int enabled (int option) const;
 
   /**
    * Gets the locking strategy used for serializing access to the
-   * reference count in <ACE_Message_Block>.  If it's 0, then there's
+   * reference count in @c ACE_Message_Block.  If it's 0, then there's
    * no locking strategy and we're using a REACTIVE concurrency
    * strategy.
    */
@@ -113,10 +109,10 @@ public:
   u_short consumer_connector_port () const;
 
   /// Name of the connection configuration file.
-  const ACE_TCHAR *connection_config_file () const;
+  ACE_TCHAR const *connection_config_file () const;
 
   /// Name of the consumer map configuration file.
-  const ACE_TCHAR *consumer_config_file () const;
+  ACE_TCHAR const *consumer_config_file () const;
 
   /// The maximum retry timeout delay.
   long max_timeout () const;

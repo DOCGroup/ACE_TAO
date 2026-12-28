@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   RLECompressor.h
- *
+ *  @file RLECompressor.h
  *  @author Derek Dominish  <derek.dominish@dsto.defence.gov.au>
  */
-// ===================================================================
 
 #ifndef TAO_RLECOMPRESSOR_H
 #define TAO_RLECOMPRESSOR_H
@@ -29,15 +24,20 @@ namespace TAO
     class TAO_RLECOMPRESSOR_Export RLECompressor : public ::TAO::BaseCompressor
     {
     public:
+        RLECompressor () = delete;
+        RLECompressor (RLECompressor const &) = delete;
+        RLECompressor &operator= (RLECompressor const &) = delete;
+        RLECompressor (RLECompressor &&) = delete;
+        RLECompressor &operator= (RLECompressor &&) = delete;
         RLECompressor(::Compression::CompressorFactory_ptr);
 
-        virtual void compress (
-            const ::Compression::Buffer &source,
-            ::Compression::Buffer &target);
+        void compress (
+            ::Compression::Buffer const &source,
+            ::Compression::Buffer &target) override;
 
-        virtual void decompress (
-            const ::Compression::Buffer &source,
-            ::Compression::Buffer &target);
+        void decompress (
+            ::Compression::Buffer const &source,
+            ::Compression::Buffer &target) override;
     };
 }
 

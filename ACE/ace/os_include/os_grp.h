@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_grp.h
- *
- *  group structure
- *
+ *  @file os_grp.h
+ *  @brief group structure
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_GRP_H
 #define ACE_OS_INCLUDE_OS_GRP_H

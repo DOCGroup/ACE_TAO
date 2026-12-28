@@ -1,13 +1,7 @@
-// -*- C++ -*-
-//=============================================================================
 /**
- *  @file    DynUnion_i.h
- *
+ *  @file DynUnion_i.h
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
-
 #ifndef TAO_DYNUNION_I_H
 #define TAO_DYNUNION_I_H
 #include /**/ "ace/pre.h"
@@ -39,68 +33,76 @@ class TAO_DynamicAny_Export TAO_DynUnion_i
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
-  TAO_DynUnion_i (CORBA::Boolean allow_truncation=true);
-
-  /// Destructor.
-  ~TAO_DynUnion_i () = default;
+  /// Use copy() or assign() instead of these.
+  TAO_DynUnion_i (TAO_DynUnion_i const &src) = delete;
+  TAO_DynUnion_i &operator= (TAO_DynUnion_i const &src) = delete;
+  TAO_DynUnion_i (TAO_DynUnion_i &&) = delete;
+  TAO_DynUnion_i &operator= (TAO_DynUnion_i &&) = delete;
+  explicit TAO_DynUnion_i (CORBA::Boolean allow_truncation = true);
+  ~TAO_DynUnion_i () override = default;
 
   /// Constructor taking an Any argument.
-  void init (const CORBA::Any& any);
+  void init (CORBA::Any const& any);
 
   /// Constructor taking a typecode argument.
   void init (CORBA::TypeCode_ptr tc);
 
-  // = LocalObject methods.
+  /// @name LocalObject methods
+  /// @{
+
   static TAO_DynUnion_i *_narrow (CORBA::Object_ptr obj);
 
-  // = Functions specific to DynUnion.
+  /// @}
 
-  virtual DynamicAny::DynAny_ptr get_discriminator ();
+  /// @name Functions specific to DynUnion
+  /// @{
 
-  virtual void set_discriminator (DynamicAny::DynAny_ptr d);
+  DynamicAny::DynAny_ptr get_discriminator () override;
 
-  virtual void set_to_default_member ();
+  void set_discriminator (DynamicAny::DynAny_ptr d) override;
 
-  virtual void set_to_no_active_member ();
+  void set_to_default_member () override;
 
-  virtual CORBA::Boolean has_no_active_member ();
+  void set_to_no_active_member () override;
 
-  virtual CORBA::TCKind discriminator_kind ();
+  CORBA::Boolean has_no_active_member () override;
 
-  virtual DynamicAny::DynAny_ptr member ();
+  CORBA::TCKind discriminator_kind () override;
 
-  virtual char * member_name ();
+  DynamicAny::DynAny_ptr member () override;
 
-  virtual CORBA::TCKind member_kind ();
+  char * member_name () override;
 
-  // = DynAny common functions not implemented in class TAO_DynCommon.
+  CORBA::TCKind member_kind () override;
 
-  virtual void from_any (const CORBA::Any & value);
+  /// @}
 
-  virtual CORBA::Any * to_any ();
+  /// @name DynAny common functions not implemented in TAO_DynCommon
+  /// @{
 
-  virtual CORBA::Boolean equal (DynamicAny::DynAny_ptr dyn_any);
+  void from_any (CORBA::Any const& value) override;
 
-  virtual void destroy ();
+  CORBA::Any * to_any () override;
 
-  virtual DynamicAny::DynAny_ptr current_component ();
+  CORBA::Boolean equal (DynamicAny::DynAny_ptr dyn_any) override;
+
+  void destroy () override;
+
+  DynamicAny::DynAny_ptr current_component () override;
+
+  /// @}
 
 private:
   /// Code common to the constructor from an Any arg and the member
   /// function from_any().
-  void set_from_any (const CORBA::Any &any);
+  void set_from_any (CORBA::Any const& any);
 
   /// Called by both versions of init().
   void init_common ();
 
   /// Iterative check for label value match.
-  CORBA::Boolean label_match (const CORBA::Any &my_any,
-                              const CORBA::Any &other_any);
-
-  /// Use copy() or assign() instead of these.
-  TAO_DynUnion_i (const TAO_DynUnion_i &src) = delete;
-  TAO_DynUnion_i &operator= (const TAO_DynUnion_i &src) = delete;
+  CORBA::Boolean label_match (CORBA::Any const& my_any,
+                              CORBA::Any const& other_any);
 
 private:
   /// Just two components.
@@ -108,7 +110,7 @@ private:
   DynamicAny::DynAny_var discriminator_;
 
   /// The active member's slot in the union type code.
-  CORBA::ULong member_slot_;
+  CORBA::ULong member_slot_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

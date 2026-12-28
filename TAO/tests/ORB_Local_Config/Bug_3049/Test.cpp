@@ -1,11 +1,4 @@
-// @author Phil Mesnier <mesnier_p@ociweb.com>
-
-// This test scenario is documented in bugzilla bug 3049. This test
-// creates 3 ORBs. ORB-A becomes the default ORB, which shares the
-// global config context, ORB-B initializes a local configuration
-// context which loads a service. ORB-C finally shares the configuration
-// from ORB-B. The demonstration is to show that a service is avialable
-// to ORB-C from the configuration initialized by ORB-B.
+/// @author Phil Mesnier <mesnier_p@ociweb.com>
 
 #include "tao/corba.h"
 #include "tao/ORB_Core.h"
@@ -17,8 +10,12 @@ const ACE_TCHAR argA[] = ACE_TEXT ("AAA -ORBGestalt LOCAL -ORBId ORB-A");
 const ACE_TCHAR argB[] = ACE_TEXT ("BBB -ORBGestalt LOCAL -ORBId ORB-B -ORBSvcConf a.conf");
 const ACE_TCHAR argC[] = ACE_TEXT ("BBB -ORBGestalt ORB:ORB-B -ORBId ORB-C");
 
+/// Tests Bug 3049 across three ORBs: ORB-A is the default ORB and uses the
+/// global configuration; ORB-B loads a service in its local configuration,
+/// and ORB-C shares ORB-B's configuration. The service should be visible
+/// through ORB-C but remain unavailable globally.
 int
-testBug3049 (int , ACE_TCHAR *[])
+testBug3049 (int, ACE_TCHAR *[])
 {
   ACE_TRACE ("testBug3049");
 
@@ -46,7 +43,7 @@ testBug3049 (int , ACE_TCHAR *[])
       {
         error++;
         ACE_ERROR ((LM_DEBUG,
-                    ACE_TEXT("Unexpected to find SHMIOP_Factory globally\n")));
+                    ACE_TEXT ("Unexpected to find SHMIOP_Factory globally\n")));
       }
 
     so = ACE_Dynamic_Service<ACE_Service_Object>::instance
@@ -68,23 +65,22 @@ testBug3049 (int , ACE_TCHAR *[])
     if (error > 0)
       return -1;
   }
-  catch(const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Unhandled exception caught");
       return -1;
     }
-  catch(...)
+  catch (...)
     {
-      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Unexpected exception\n")), -1);
+      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT ("Unexpected exception\n")), -1);
     }
 
   return 0;
 }
 
-// @brief the main driver
-
+/// Runs the Bug 3049 test.
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  return testBug3049(argc, argv);
+  return testBug3049 (argc, argv);
 }

@@ -1,4 +1,5 @@
 #include "ace/config-lite.h"
+#include <cstring>
 #if defined (ACE_HAS_THREADS)
 
 #include "ace/OS_NS_string.h"
@@ -7,16 +8,21 @@
 #include "ace/Containers.h"
 #include "ace/Synch.h"
 #include "ace/Condition_T.h"
+#include <memory>
 
 // Listing 4 code/ch16
 class Follower
 {
 public:
   Follower (ACE_Thread_Mutex &leader_lock)
-    : cond_(leader_lock)
+    : cond_ (leader_lock)
   {
     owner_ = ACE_Thread::self ();
   }
+  Follower (Follower const &) = delete;
+  Follower (Follower &&) = delete;
+  Follower &operator= (Follower const &) = delete;
+  Follower &operator= (Follower &&) = delete;
 
   //FUZZ: disable check_for_lack_ACE_OS
   int wait ()
@@ -48,8 +54,12 @@ public:
   {
     ACE_TRACE ("LF_ThreadPool::TP");
   }
+  LF_ThreadPool (LF_ThreadPool const &) = delete;
+  LF_ThreadPool (LF_ThreadPool &&) = delete;
+  LF_ThreadPool &operator= (LF_ThreadPool const &) = delete;
+  LF_ThreadPool &operator= (LF_ThreadPool &&) = delete;
 
-  virtual int svc ();
+  int svc () override;
 
   void shut_down ()
   {
@@ -84,7 +94,7 @@ private:
 
 private:
   int shutdown_;
-  ACE_thread_t current_leader_;
+  ACE_thread_t current_leader_ {};
   ACE_Thread_Mutex leader_lock_;
   ACE_Unbounded_Queue<Follower*> followers_;
   ACE_Thread_Mutex followers_lock_;
@@ -100,15 +110,17 @@ LF_ThreadPool::svc ()
     {
       become_leader ();  // Block until this thread is the leader.
 
-      ACE_Message_Block *mb = 0;
+      ACE_Message_Block *mb = nullptr;
       ACE_Time_Value tv (LONG_TIME);
       tv += ACE_OS::gettimeofday ();
 
       // Get a message, elect new leader, then process message.
-      if (this->getq (mb, &tv) < 0)
+      if (this->getq (mb, std::addressof (tv)) < 0)
         {
           if (elect_new_leader () == 0)
+          {
             break;
+          }
           continue;
         }
 
@@ -152,9 +164,9 @@ LF_ThreadPool::make_follower ()
   ACE_TRACE ("LF_ThreadPool::make_follower");
 
   ACE_GUARD_RETURN
-    (ACE_Thread_Mutex, follower_mon, this->followers_lock_, 0);
+    (ACE_Thread_Mutex, follower_mon, this->followers_lock_, nullptr);
   Follower *fw;
-  ACE_NEW_RETURN (fw, Follower (this->leader_lock_), 0);
+  ACE_NEW_RETURN (fw, Follower (this->leader_lock_), nullptr);
   this->followers_.enqueue_tail (fw);
   return fw;
 }
@@ -177,9 +189,11 @@ LF_ThreadPool::elect_new_leader ()
                         this->followers_lock_,
                         -1);
       // Get the old follower.
-      Follower *fw;
+      Follower *fw {};
       if (this->followers_.dequeue_head (fw) != 0)
+      {
         return -1;
+      }
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%t) Resigning and Electing %d\n"),
                   fw->owner ()));
@@ -198,8 +212,8 @@ void
 LF_ThreadPool::process_message (ACE_Message_Block *mb)
 {
   ACE_TRACE ("LF_ThreadPool::process_message");
-  int msgId;
-  ACE_OS::memcpy (&msgId, mb->rd_ptr (), sizeof(int));
+  int msgId {};
+  std::memcpy (&msgId, mb->rd_ptr (), sizeof(int));
   mb->release ();
 
   ACE_DEBUG ((LM_DEBUG,
@@ -222,11 +236,11 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_OS::sleep (2);
   ACE_Time_Value tv (1L);
 
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *mb = nullptr;
   for (int i = 0; i < 30; i++)
     {
       ACE_NEW_RETURN (mb, ACE_Message_Block (sizeof(int)), -1);
-      ACE_OS::memcpy (mb->wr_ptr (), &i, sizeof(int));
+      std::memcpy (mb->wr_ptr (), &i, sizeof(int));
       ACE_OS::sleep (tv);
 
       // Add a new work item.

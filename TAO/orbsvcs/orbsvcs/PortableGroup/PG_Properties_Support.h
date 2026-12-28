@@ -1,10 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    PG_Properties_Support.h
+ *  @file PG_Properties_Support.h
  *
- *  This file declares classes to help manage the PortableGroup::Properties
+ *  @brief This file declares classes to help manage the PortableGroup::Properties
  *  It serves roughly the same purpose as PG_PropertiesManager, but takes a
  *  different approach that suits the needs of FT CORBA.
  *  It would be possible to replace PG_PropertiesManager, or implement it in
@@ -12,7 +9,6 @@
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 #ifndef TAO_PG_PROPERTIES_SUPPORT_H
 #define TAO_PG_PROPERTIES_SUPPORT_H
 
@@ -44,24 +40,28 @@ namespace TAO
    *    the default property set, or
    *    the request will fail..
    *
-   *  Note that changes to type_id or default properties will be visible
+   *  @note Changes to type_id or default properties will be visible
    *  immediately at the ObjectGroup level.
    */
 
   class TAO_PortableGroup_Export PG_Properties_Support
   {
-    typedef ACE_Hash_Map_Manager<
+    using Properties_Map = ACE_Hash_Map_Manager<
       ACE_CString,
       ::TAO::PG_Property_Set_var,
-      TAO_SYNCH_MUTEX> Properties_Map;
-    typedef ACE_Hash_Map_Iterator<
+      TAO_SYNCH_MUTEX>;
+    using Properties_Map_Iterator = ACE_Hash_Map_Iterator<
       ACE_CString,
       ::TAO::PG_Property_Set_var,
-      TAO_SYNCH_MUTEX> Properties_Map_Iterator;
+      TAO_SYNCH_MUTEX>;
 
   public:
     PG_Properties_Support ();
     ~PG_Properties_Support ();
+    PG_Properties_Support (PG_Properties_Support const &) = delete;
+    PG_Properties_Support (PG_Properties_Support &&) = delete;
+    PG_Properties_Support &operator= (PG_Properties_Support const &) = delete;
+    PG_Properties_Support &operator= (PG_Properties_Support &&) = delete;
 
     /**
      * Set a single default property.
@@ -70,8 +70,8 @@ namespace TAO
      * @param name the name of the property to set
      * @param value an Any containing the value.
      */
-    void set_default_property (const char * name,
-          const PortableGroup::Value & value);
+    void set_default_property (char const * name,
+          PortableGroup::Value const & value);
 
     /**
      * Update the default property set.
@@ -81,7 +81,7 @@ namespace TAO
      *
      * @param props the set of properties to update the defaults.
      */
-    void set_default_properties (const PortableGroup::Properties & props);
+    void set_default_properties (PortableGroup::Properties const & props);
 
     /**
      * Export the default properties in PortableGroup::Properties format.
@@ -104,7 +104,7 @@ namespace TAO
      * @param props a set of properties to be removed by name.
      */
     void remove_default_properties (
-        const PortableGroup::Properties & props);
+        PortableGroup::Properties const & props);
 
     /**
      * Override or define properties associated with a type_id.
@@ -118,9 +118,7 @@ namespace TAO
      * the uses to which this class could be put (although one could strategize the
      * validation.)
      */
-    void set_type_properties (
-        const char *type_id,
-        const PortableGroup::Properties & overrides);
+    void set_type_properties (char const * type_id, PortableGroup::Properties const & overrides);
 
     /**
      * Export the property set in a PortableGroup::Properties format.
@@ -139,8 +137,7 @@ namespace TAO
      * @param type_id identifies the set of properties to be exported.
      * @returns a newly allocated PortableGroup::Properties that must be released by the caller.
      */
-    PortableGroup::Properties * get_type_properties (
-        const char *type_id);
+    PortableGroup::Properties * get_type_properties (char const * type_id);
 
     /**
      * Export the property set in a PortableGroup::Properties format.
@@ -155,8 +152,7 @@ namespace TAO
      * @param type_id identifies the set of properties to be found.
      * @returns a pointer to a Property_Set owned by this Properties_Support object.
      */
-    TAO::PG_Property_Set_var  find_typeid_properties (
-        const char *type_id);
+    TAO::PG_Property_Set_var  find_typeid_properties (char const * type_id);
 
     /**
      * Undefine default properties that appear in props.
@@ -168,9 +164,7 @@ namespace TAO
      * @param type_id identifies the set of properties to be removed.
      * @param props a set of properties to be removed by name from the type_id set.
      */
-    void remove_type_properties (
-        const char *type_id,
-        const PortableGroup::Properties & props);
+    void remove_type_properties (char const * type_id, PortableGroup::Properties const & props);
 
     ///////////////
     // Data Members

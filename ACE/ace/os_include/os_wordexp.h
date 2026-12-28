@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_wordexp.h
- *
- *  word-expansion types
- *
+ *  @file os_wordexp.h
+ *  @brief word-expansion types
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_WORDEXP_H
 #define ACE_OS_INCLUDE_OS_WORDEXP_H

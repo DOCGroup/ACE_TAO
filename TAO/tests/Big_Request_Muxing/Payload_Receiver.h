@@ -1,4 +1,3 @@
-
 #ifndef BIG_REQUEST_MUXING_PAYLOAD_RECEIVER_H
 #define BIG_REQUEST_MUXING_PAYLOAD_RECEIVER_H
 #include /**/ "ace/pre.h"
@@ -6,20 +5,22 @@
 #include "TestS.h"
 
 /// Implement the Test::Payload_Receiver interface
-/**
- * Simply print count how many bytes were received.
- */
+/// Counts received payload messages.
 class Payload_Receiver
   : public virtual POA_Test::Payload_Receiver
 {
 public:
   Payload_Receiver ();
+  Payload_Receiver (Payload_Receiver const &) = delete;
+  Payload_Receiver &operator= (Payload_Receiver const &) = delete;
+  Payload_Receiver (Payload_Receiver &&) = delete;
+  Payload_Receiver &operator= (Payload_Receiver &&) = delete;
 
   // = The skeleton methods
-  virtual void more_data (const Test::Payload &payload,
-                          CORBA::Boolean maybe_lost);
+  void more_data (Test::Payload const &payload,
+                  CORBA::Boolean maybe_lost) override;
 
-  virtual void ping ();
+  void ping () override;
 
   int count (bool maybe_lost = false) const;
 

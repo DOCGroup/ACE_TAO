@@ -1,19 +1,16 @@
-
-//=============================================================================
 /**
- *  @file    Mem_Map_Test.cpp
+ *  @file Mem_Map_Test.cpp
  *
- *    This test illustrates the use of ACE_Mem_Map to reverse a
+ *    @brief This test illustrates the use of ACE_Mem_Map to reverse a
  *    file. The test first creates a dummy file for testing, then
  *    reverses the file and then reverses it again to get back the
  *    original file.
  *
  *  @author Prashant Jain <pjain@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
+#include <cstring>
 #include "ace/Mem_Map.h"
 #include "ace/Lib_Find.h"
 #include "ace/OS_NS_string.h"
@@ -37,7 +34,9 @@ reverse_file (ACE_HANDLE file_handle,
   --i;
 
   if (array[i] == '\0')
-    array[i] = '\n';
+    {
+      array[i] = '\n';
+    }
 
   while (i-- > 0)
     {
@@ -48,7 +47,9 @@ reverse_file (ACE_HANDLE file_handle,
           count = 0;
         }
       else
-        count++;
+      {
+        ++count;
+      }
     }
   ACE_OS::write (file_handle, array, count+1);
 }
@@ -59,17 +60,15 @@ create_test_file (ACE_TCHAR *filename, int line_length, int num_lines)
   char *mybuf = nullptr;
 
   ACE_NEW_RETURN (mybuf, char[line_length + 1], -1);
-  const char *c = ACE_ALPHABET;
-  const char *d = c;
+  char const *c = ACE_ALPHABET;
+  char const *d = c;
 #if defined (__QNXNTO__) || (defined (ACE_VXWORKS) && (ACE_VXWORKS <= 0x670))
   // For NTO has to applied to open the file, as Mem_Map can map only shared memory
   ACE_Mem_Map mmap_4_open;
   mmap_4_open.open (filename, O_RDWR | O_CREAT | O_TRUNC, ACE_DEFAULT_FILE_PERMS);
   ACE_HANDLE file_handle  = mmap_4_open.handle();
 #else
-  ACE_HANDLE file_handle = ACE_OS::open (filename,
-                                         O_RDWR | O_CREAT | O_TRUNC,
-                                         ACE_DEFAULT_FILE_PERMS);
+  ACE_HANDLE const file_handle = ACE_OS::open (filename, O_RDWR | O_CREAT | O_TRUNC, ACE_DEFAULT_FILE_PERMS);
 #endif
   if (file_handle  == ACE_INVALID_HANDLE)
     {
@@ -80,12 +79,12 @@ create_test_file (ACE_TCHAR *filename, int line_length, int num_lines)
                         -1);
     }
 
-  for (int j = 0; j < num_lines; j++)
+  for (int j = 0; j < num_lines; ++j)
     {
-      for (int i = 0; i < line_length; i++)
+      for (int i = 0; i < line_length; ++i)
         {
           mybuf[i] = *c;
-          c++;
+          ++c;
         }
 
       mybuf[line_length] = '\0';
@@ -136,7 +135,7 @@ run_main (int, ACE_TCHAR *[])
                  ACE_TEXT ("mmap on QNX Neutrino/VxWorks can map only shared memory files\n")));
 #endif
 
-  // = Initialize the temporary variable names
+  // Initialize the temporary variable names.
 
   ACE_TCHAR test_file[MAXPATHLEN + 1];
   ACE_TCHAR temp_file1[MAXPATHLEN + 1];
@@ -145,9 +144,11 @@ run_main (int, ACE_TCHAR *[])
   // Get the temporary directory
   // - 18 is for the filenames, ace_mem_map_temp_1 is the longest
   if (ACE::get_temp_dir (test_file, MAXPATHLEN - 18) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Temporary path too long\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Temporary path too long\n")),
+                        -1);
+    }
 
   // Copy the temp directory to the other variables
   ACE_OS::strcpy (temp_file1, test_file);
@@ -163,18 +164,22 @@ run_main (int, ACE_TCHAR *[])
 
   // First create a test file to work on
   if (create_test_file (test_file, LINE_LENGTH, NUM_LINES) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Create test file failed\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Create test file failed\n")),
+                        -1);
+    }
   ACE_Mem_Map mmap;
 
   // First memory map the test file
   if (mmap.map (test_file) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%n: %p %s\n%a"),
-                       ACE_TEXT ("mmap"),
-                       test_file),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%n: %p %s\n%a"),
+                         ACE_TEXT ("mmap"),
+                         test_file),
+                        -1);
+    }
 
   // Now create a temporary file for intermediate processing
 #if defined (__QNXNTO__) || (defined (ACE_VXWORKS) && (ACE_VXWORKS <= 0x670))
@@ -190,14 +195,16 @@ run_main (int, ACE_TCHAR *[])
 #endif
 
   if (temp_file_handle == ACE_INVALID_HANDLE)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Open failed\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Open failed\n")),
+                        -1);
+    }
 
   // Reverse the original file and write the output to the temporary
   // file.
   reverse_file (temp_file_handle,
-                (char *) mmap.addr (),
+                static_cast<char *> (mmap.addr ()),
                 mmap.size ());
 #if defined (__QNXNTO__) || (defined (ACE_VXWORKS) && (ACE_VXWORKS <= 0x670))
   mmap_4_open.close();
@@ -209,11 +216,13 @@ run_main (int, ACE_TCHAR *[])
 
   // Now memory map the temporary file
   if (temp_mmap.map (temp_file1) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%n: %p %s\n%a"),
-                       ACE_TEXT ("mmap"),
-                       temp_file1),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%n: %p %s\n%a"),
+                         ACE_TEXT ("mmap"),
+                         temp_file1),
+                        -1);
+    }
 #if defined (__QNXNTO__) || (defined (ACE_VXWORKS) && (ACE_VXWORKS <= 0x670))
   mmap_4_open.open(temp_file2,
                    O_RDWR | O_TRUNC | O_CREAT,
@@ -225,13 +234,14 @@ run_main (int, ACE_TCHAR *[])
                                    ACE_DEFAULT_FILE_PERMS);
 #endif
   if ( temp_file_handle == ACE_INVALID_HANDLE)
-
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Open failed\n")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Open failed\n")), -1);
+    }
 
   // Now reverse the temporary file and write everything to the second
   // temporary file.
   reverse_file (temp_file_handle,
-                (char *) temp_mmap.addr (),
+                static_cast<char *> (temp_mmap.addr ()),
                 temp_mmap.size ());
 #if defined (__QNXNTO__) || (defined (ACE_VXWORKS) && (ACE_VXWORKS <= 0x670))
   mmap_4_open.close();
@@ -243,17 +253,17 @@ run_main (int, ACE_TCHAR *[])
   ACE_Mem_Map temp_mmap2;
 
   if (temp_mmap2.map (temp_file2) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%n: %p %s\n%a"),
-                       ACE_TEXT ("mmap"),
-                       temp_file2),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%n: %p %s\n%a"),
+                         ACE_TEXT ("mmap"),
+                         temp_file2),
+                        -1);
+    }
 
   // Now do a memcmp -- the orig file and the second temporary file
   // should be identical.
-  ACE_TEST_ASSERT (ACE_OS::memcmp (temp_mmap2.addr (),
-                              mmap.addr (),
-                              mmap.size ()) == 0);
+  ACE_TEST_ASSERT (std::memcmp (temp_mmap2.addr (), mmap.addr (), mmap.size ()) == 0);
 
   // Delete the test file
   mmap.remove ();

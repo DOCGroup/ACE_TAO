@@ -1,13 +1,9 @@
-// -*- C++ -*-
-
 /**
- *  @file   ESF_Shutdown_Proxy.h
- *
+ *  @file ESF_Shutdown_Proxy.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  *  http://doc.ece.uci.edu/~coryan/EC/index.html
  */
-
 
 #ifndef TAO_ESF_SHUTDOWN_PROXY_H
 #define TAO_ESF_SHUTDOWN_PROXY_H
@@ -27,10 +23,8 @@ class TAO_ESF_Shutdown_Proxy : public TAO_ESF_Worker<PROXY>
 public:
   TAO_ESF_Shutdown_Proxy ();
 
-  void work (PROXY *proxy);
+  void work (PROXY *proxy) override;
 };
-
-// ****************************************************************
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

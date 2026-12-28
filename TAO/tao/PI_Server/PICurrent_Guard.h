@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   PICurrent_Guard.h
- *
+ *  @file PICurrent_Guard.h
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-// ===================================================================
 
 #ifndef TAO_PI_CURRENT_GUARD_H
 #define TAO_PI_CURRENT_GUARD_H
@@ -48,7 +43,11 @@ namespace TAO
   class PICurrent_Guard
   {
   public:
-    /// Constructor
+    PICurrent_Guard () = delete;
+    PICurrent_Guard (PICurrent_Guard const &) = delete;
+    PICurrent_Guard &operator= (PICurrent_Guard const &) = delete;
+    PICurrent_Guard (PICurrent_Guard &&) = delete;
+    PICurrent_Guard &operator= (PICurrent_Guard &&) = delete;
     /**
      * This constructor sets up this guard to copy the data held in a
      * given PICurrent when transitioning from that PICurrent's scope
@@ -56,14 +55,14 @@ namespace TAO
      * immediately following receive_request_service_contexts() on
      * server side).
      *
+     * @param server_request The server request whose PICurrent data is
+     *                       copied between scopes.
      * @param tsc_to_rsc true when copying TSC slot table to RSC slot
      *                        table, i.e. after target operation
      *                        completes.
      */
     PICurrent_Guard (TAO_ServerRequest &server_request,
                      bool tsc_to_rsc);
-
-    /// Destructor
     /**
      * The destructor copies (a logical copy whenever possible) data
      * held in a given PICurrent when transitioning from one PICurrent
@@ -74,12 +73,12 @@ namespace TAO
     ~PICurrent_Guard ();
 
   private:
-    /// The PICurrent implementation whose slot table will be copied.
-    PICurrent_Impl *src_;
+    /// Non-owning source PICurrent implementation whose slot table is copied.
+    PICurrent_Impl *src_ {};
 
-    /// The PICurrent implementation whose slot table will be filled
-    /// with the contents of another PICurrent's slot table.
-    PICurrent_Impl *dest_;
+    /// Non-owning destination PICurrent implementation whose slot table is
+    /// filled with the source slot table contents.
+    PICurrent_Impl *dest_ {};
   };
 }
 

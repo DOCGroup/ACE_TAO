@@ -1,15 +1,10 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   CEC_TypedEventChannel.h
- *
+ *  @file CEC_TypedEventChannel.h
  *  @author Jon Astle (jon@astle45.fsnet.co.uk)
  *
- * A new implementation of the COS Typed Event Channel, based on
+ * @brief A new implementation of the COS Typed Event Channel, based on
  * the untyped version by Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
 
 #ifndef TAO_CEC_TYPEDEVENTCHANNEL_H_
 #define TAO_CEC_TYPEDEVENTCHANNEL_H_
@@ -86,7 +81,7 @@ public:
 
   /**
    * If not zero the event channel will deactive its Impl and call
-   * orb->shutdown(0), when destroy is invoked.
+   * orb->shutdown(false), when destroy is invoked.
    */
   int destroy_on_shutdown;
 
@@ -111,32 +106,34 @@ class TAO_CEC_Operation_Params;
 class TAO_Event_Serv_Export TAO_CEC_TypedEventChannel : public virtual POA_CosTypedEventChannelAdmin::TypedEventChannel
 {
 public:
+  TAO_CEC_TypedEventChannel (TAO_CEC_TypedEventChannel const &) = delete;
+  TAO_CEC_TypedEventChannel (TAO_CEC_TypedEventChannel &&) = delete;
+  TAO_CEC_TypedEventChannel &operator= (TAO_CEC_TypedEventChannel const &) = delete;
+  TAO_CEC_TypedEventChannel &operator= (TAO_CEC_TypedEventChannel &&) = delete;
   class ServantBaseHash
   {
   public:
-    u_long operator() (PortableServer::ServantBase* const & ptr) const {
+    u_long operator() (PortableServer::ServantBase *const &ptr) const {
       return ACE_Utils::truncate_cast<u_long> ((intptr_t)ptr);
     }
   };
 
-  typedef ACE_Hash_Map_Manager_Ex<PortableServer::ServantBase*,
-                                  unsigned int,
-                                  ServantBaseHash,
-                                  ACE_Equal_To<PortableServer::ServantBase*>,
-                                  TAO_SYNCH_MUTEX> ServantRetryMap;
+  using ServantRetryMap = ACE_Hash_Map_Manager_Ex<PortableServer::ServantBase*,
+                                                  unsigned int,
+                                                  ServantBaseHash,
+                                                  ACE_Equal_To<PortableServer::ServantBase*>,
+                                                  TAO_SYNCH_MUTEX>;
 
   /**
    * Constructor
    * If @a own_factory is not 0 it assumes ownership of the factory.
-   * If the @a factory is <nil> it uses the Service_Configurator to load
+   * If the @a factory is @c nullptr it uses the Service_Configurator to load
    * the Factory, if not found it uses TAO_CEC_Default_Resource_Factory
    */
-  TAO_CEC_TypedEventChannel (const TAO_CEC_TypedEventChannel_Attributes& attributes,
-                             TAO_CEC_Factory* factory = 0,
+  TAO_CEC_TypedEventChannel (TAO_CEC_TypedEventChannel_Attributes const &attributes,
+                             TAO_CEC_Factory *factory = nullptr,
                              int own_factory = 0);
-
-  /// Destructor
-  virtual ~TAO_CEC_TypedEventChannel ();
+  ~TAO_CEC_TypedEventChannel () override;
 
   /// Start the internal threads (if any), etc.
   /// After this call the EC can be used.
@@ -161,7 +158,8 @@ public:
   /// Access the supplier control strategy.
   TAO_CEC_SupplierControl* supplier_control () const;
 
-  // = The factory methods, they delegate on the CEC_Factory.
+  /// @name The factory methods, they delegate on the CEC_Factory
+  /// @{
   /// Create and destroy a ProxyPushSupplier
   void create_proxy (TAO_CEC_ProxyPushSupplier*&);
   void destroy_proxy (TAO_CEC_ProxyPushSupplier*);
@@ -214,20 +212,24 @@ public:
   int disconnect_callbacks () const;
 
   // Hash map which will operate as a IFR cache for the Supported Interface's operations and parameters
-  typedef ACE_Hash_Map_Manager_Ex<const char *, TAO_CEC_Operation_Params *, ACE_Hash<const char *>, ACE_Equal_To<const char *>, ACE_Null_Mutex> InterfaceDescription;
-  typedef InterfaceDescription::iterator Iterator;
+  using InterfaceDescription = ACE_Hash_Map_Manager_Ex<char const *,
+                                                       TAO_CEC_Operation_Params *,
+                                                       ACE_Hash<char const *>,
+                                                       ACE_Equal_To<char const *>,
+                                                       ACE_Null_Mutex>;
+  using Iterator = InterfaceDescription::iterator;
 
   /// Finds a operation/parameter from the IFR cache
-  TAO_CEC_Operation_Params * find_from_ifr_cache (const char *operation);
+  TAO_CEC_Operation_Params * find_from_ifr_cache (char const *operation);
 
   /// Function allows consumer admin to register the uses interface
-  int consumer_register_uses_interace (const char *uses_interface);
+  int consumer_register_uses_interace (char const *uses_interface);
 
   /// Function allows supplier admin to register the supported interface
-  int supplier_register_supported_interface (const char *supported_interface);
+  int supplier_register_supported_interface (char const *supported_interface);
 
   /// Function to return the supported_interface_
-  const char * supported_interface () const;
+  char const * supported_interface () const;
 
   /// Function to return the base_interfaces_
   CORBA::RepositoryId base_interfaces (CORBA::ULong index) const;
@@ -243,27 +245,28 @@ public:
   virtual void create_list (CORBA::Long count,
                             CORBA::NVList_out new_list);
 
-  // = The CosTypedEventChannelAdmin::TypedEventChannel methods...
-  virtual ::CosTypedEventChannelAdmin::TypedConsumerAdmin_ptr
-    for_consumers ();
+  /// @}
+  /// @name The CosTypedEventChannelAdmin::TypedEventChannel methods
+  /// @{
+  ::CosTypedEventChannelAdmin::TypedConsumerAdmin_ptr for_consumers () override;
 
-  virtual ::CosTypedEventChannelAdmin::TypedSupplierAdmin_ptr
-    for_suppliers ();
+  ::CosTypedEventChannelAdmin::TypedSupplierAdmin_ptr for_suppliers () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
   ServantRetryMap& get_servant_retry_map ();
 
   /// Forwarded to the factory
   CORBA::Policy_ptr
-  create_roundtrip_timeout_policy (const ACE_Time_Value &timeout);
+  create_roundtrip_timeout_policy (ACE_Time_Value const &timeout);
 
+  /// @}
 protected:
   /// Function caches the full interface description from the IFR
-  int cache_interface_description (const char *interface_);
+  int cache_interface_description (char const *interface_);
 
   /// Insert a operation/parameter into the IFR cache
-  int insert_into_ifr_cache (const char *operation, TAO_CEC_Operation_Params *parameters);
+  int insert_into_ifr_cache (char const *operation, TAO_CEC_Operation_Params *parameters);
 
   /// Function clears the IFR cache
   int clear_ifr_cache ();
@@ -291,13 +294,13 @@ private:
   int own_factory_;
 
   /// The dispatching "module"
-  TAO_CEC_Dispatching *dispatching_;
+  TAO_CEC_Dispatching *dispatching_ {};
 
   /// The ConsumerAdmin implementation
-  TAO_CEC_TypedConsumerAdmin *typed_consumer_admin_;
+  TAO_CEC_TypedConsumerAdmin *typed_consumer_admin_ {};
 
   /// The SupplierAdmin implementation
-  TAO_CEC_TypedSupplierAdmin *typed_supplier_admin_;
+  TAO_CEC_TypedSupplierAdmin *typed_supplier_admin_ {};
 
   /// Consumer reconnection flags
   int consumer_reconnect_;
@@ -316,10 +319,10 @@ private:
 
   /// Strategies to disconnect misbehaving or destroyed consumers and
   /// suppliers
-  TAO_CEC_ConsumerControl *consumer_control_;
+  TAO_CEC_ConsumerControl *consumer_control_ {};
   ServantRetryMap retry_map_;
 
-  TAO_CEC_SupplierControl *supplier_control_;
+  TAO_CEC_SupplierControl *supplier_control_ {};
 
   /// The uses_interface_ for the TypedConsumerAdmin.
   ACE_CString uses_interface_;
@@ -334,14 +337,10 @@ private:
   CORBA::RepositoryIdSeq base_interfaces_;
 };
 
-
 class TAO_Event_Serv_Export TAO_CEC_Param
 {
 public:
-  /// Constructor
   TAO_CEC_Param () = default;
-
-  /// Destructor
   ~TAO_CEC_Param () = default;
 
 private:
@@ -353,13 +352,16 @@ private:
   CORBA::Flags direction_;
 };
 
-
 class TAO_Event_Serv_Export TAO_CEC_Operation_Params
 {
-  /// constructor
   TAO_CEC_Operation_Params (CORBA::ULong num_params);
-  /// destructor
   ~TAO_CEC_Operation_Params ();
+
+public:
+  TAO_CEC_Operation_Params (TAO_CEC_Operation_Params const &) = delete;
+  TAO_CEC_Operation_Params (TAO_CEC_Operation_Params &&) = delete;
+  TAO_CEC_Operation_Params &operator= (TAO_CEC_Operation_Params const &) = delete;
+  TAO_CEC_Operation_Params &operator= (TAO_CEC_Operation_Params &&) = delete;
 
 private:
   /// Only the TypedEventChannel can read the private fields.

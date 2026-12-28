@@ -1,6 +1,3 @@
-// ============================================================================
-// ============================================================================
-
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Time_Utilities.h"
 #include "orbsvcs/Scheduler_Factory.h"
@@ -18,7 +15,6 @@ ACE_Config_Scheduler::ACE_Config_Scheduler ()
   : impl (new Scheduler_Generic)
 #endif /* defined (TAO_USES_STRATEGY_SCHEDULER) */
 {
-  // impl->output_level (10);
 }
 
 ACE_Config_Scheduler::~ACE_Config_Scheduler ()
@@ -27,16 +23,16 @@ ACE_Config_Scheduler::~ACE_Config_Scheduler ()
 }
 
 RtecScheduler::handle_t
-ACE_Config_Scheduler::create (const char * entry_point)
+ACE_Config_Scheduler::create (char const * entry_point)
 {
-  typedef RtecScheduler::RT_Info* RT_Info_ptr;
+  using RT_Info_ptr = RtecScheduler::RT_Info*;
 
-  RtecScheduler::RT_Info** rt_info = 0;
+  RtecScheduler::RT_Info** rt_info = nullptr;
   ACE_NEW_RETURN (rt_info, RT_Info_ptr[1], -1);
 
   ACE_NEW_RETURN (rt_info[0], RtecScheduler::RT_Info, -1);
 
-  rt_info[0]->entry_point = CORBA::string_dup(entry_point);
+  rt_info[0]->entry_point = CORBA::string_dup (entry_point);
   rt_info[0]->handle = -1;
   rt_info[0]->worst_case_execution_time = ORBSVCS_Time::zero ();
   rt_info[0]->typical_execution_time = ORBSVCS_Time::zero ();
@@ -76,9 +72,9 @@ ACE_Config_Scheduler::create (const char * entry_point)
 }
 
 RtecScheduler::handle_t
-ACE_Config_Scheduler::lookup (const char * entry_point)
+ACE_Config_Scheduler::lookup (char const * entry_point)
 {
-  RtecScheduler::RT_Info* rt_info = 0;
+  RtecScheduler::RT_Info* rt_info {};
   switch (impl->get_rt_info (entry_point, rt_info))
     {
     case BaseSchedImplType::SUCCEEDED:
@@ -98,14 +94,14 @@ ACE_Config_Scheduler::lookup (const char * entry_point)
 RtecScheduler::RT_Info*
 ACE_Config_Scheduler::get (RtecScheduler::handle_t handle)
 {
-  RtecScheduler::RT_Info* rt_info = 0;
+  RtecScheduler::RT_Info* rt_info {};
   switch (impl->lookup_rt_info (handle, rt_info))
     {
     case BaseSchedImplType::SUCCEEDED:
       {
         // IDL memory management semantics require that we return a copy.
-        RtecScheduler::RT_Info* copy;
-        ACE_NEW_RETURN (copy, RtecScheduler::RT_Info (*rt_info), 0);
+        RtecScheduler::RT_Info* copy {};
+        ACE_NEW_RETURN (copy, RtecScheduler::RT_Info (*rt_info), nullptr);
         return copy;
       }
       ACE_NOTREACHED (break);
@@ -117,7 +113,7 @@ ACE_Config_Scheduler::get (RtecScheduler::handle_t handle)
       // @@ TODO: throw something.
       break;
     }
-  return 0;
+  return nullptr;
 }
 
 void ACE_Config_Scheduler::set (RtecScheduler::handle_t handle,
@@ -131,7 +127,7 @@ void ACE_Config_Scheduler::set (RtecScheduler::handle_t handle,
                                 CORBA::Long threads,
                                 RtecScheduler::Info_Type_t info_type)
 {
-  RtecScheduler::RT_Info* rt_info = 0;
+  RtecScheduler::RT_Info* rt_info {};
   switch (impl->lookup_rt_info (handle, rt_info))
     {
     case BaseSchedImplType::SUCCEEDED:
@@ -168,7 +164,7 @@ void ACE_Config_Scheduler::priority (RtecScheduler::handle_t handle,
     }
 }
 
-void ACE_Config_Scheduler::entry_point_priority (const char * entry_point,
+void ACE_Config_Scheduler::entry_point_priority (char const * entry_point,
                                                  RtecScheduler::OS_Priority& priority,
                                                  RtecScheduler::Preemption_Subpriority_t& p_subpriority,
                                                  RtecScheduler::Preemption_Priority_t& p_priority)
@@ -183,7 +179,7 @@ void ACE_Config_Scheduler::add_dependency (RtecScheduler::handle_t handle,
                                            RtecScheduler::Dependency_Type_t
                                              dependency_type)
 {
-  RtecScheduler::RT_Info* rt_info = 0;
+  RtecScheduler::RT_Info* rt_info {};
   switch (impl->lookup_rt_info (handle, rt_info))
     {
     case BaseSchedImplType::SUCCEEDED:
@@ -197,7 +193,6 @@ void ACE_Config_Scheduler::add_dependency (RtecScheduler::handle_t handle,
 #else
         BaseSchedImplType::add_dependency (rt_info, dep);
 #endif /* defined (TAO_USES_STRATEGY_SCHEDULER) */
-
       }
       break;
     case BaseSchedImplType::FAILED:
@@ -227,7 +222,7 @@ void ACE_Config_Scheduler::compute_scheduling (CORBA::Long minimum_priority,
   BaseSchedImplType::status_t schedule_status;
   schedule_status = impl->schedule (anomaly_set);
 
-  if (dependencies.ptr () == 0)
+  if (dependencies.ptr () == nullptr)
     {
       dependencies = new RtecScheduler::Dependency_Set ();
     }
@@ -236,12 +231,11 @@ void ACE_Config_Scheduler::compute_scheduling (CORBA::Long minimum_priority,
   // it in the set of anomalies to return, and determining the worst
   // anomaly severity.
   RtecScheduler::Anomaly_Severity severity = RtecScheduler::ANOMALY_NONE;
-  RtecScheduler::Scheduling_Anomaly **anomaly = 0;
-  const char *anomaly_severity_msg = "NONE";
-  CORBA::ULong anomaly_index = 0;
-  CORBA::ULong anomaly_set_size =
-                    static_cast<CORBA::ULong> (anomaly_set.size ());
-  if (anomalies.ptr () == 0)
+  RtecScheduler::Scheduling_Anomaly **anomaly {};
+  char const *anomaly_severity_msg = "NONE";
+  CORBA::ULong anomaly_index {};
+  CORBA::ULong const anomaly_set_size = static_cast<CORBA::ULong> (anomaly_set.size ());
+  if (anomalies.ptr () == nullptr)
     {
       anomalies =
         new RtecScheduler::Scheduling_Anomaly_Set (anomaly_set_size);
@@ -253,7 +247,7 @@ void ACE_Config_Scheduler::compute_scheduling (CORBA::Long minimum_priority,
        anomaly_iter.next (anomaly);
        anomaly_iter.advance (), ++anomaly_index)
     {
-      if (0 == *anomaly)
+      if (nullptr == *anomaly)
         {
           // if for some reason we stored a null anomaly pointer,
           // just give default values to that entry in the sequence.
@@ -351,7 +345,7 @@ void ACE_Config_Scheduler::compute_scheduling (CORBA::Long minimum_priority,
     }
 
   // return the set of scheduled RT_Infos
-  if (infos.ptr () == 0)
+  if (infos.ptr () == nullptr)
     {
       infos = new RtecScheduler::RT_Info_Set (impl->tasks ());
     }
@@ -360,7 +354,7 @@ void ACE_Config_Scheduler::compute_scheduling (CORBA::Long minimum_priority,
        handle <= static_cast<RtecScheduler::handle_t> (impl->tasks ());
        ++handle)
     {
-      RtecScheduler::RT_Info* rt_info = 0;
+      RtecScheduler::RT_Info* rt_info {};
       switch (impl->lookup_rt_info (handle, rt_info))
         {
         case BaseSchedImplType::SUCCEEDED:
@@ -378,18 +372,18 @@ void ACE_Config_Scheduler::compute_scheduling (CORBA::Long minimum_priority,
     }
 
   // return the set of scheduled Config_Infos
-  if (configs.ptr () == 0)
+  if (configs.ptr () == nullptr)
     {
       configs =
         new RtecScheduler::Config_Info_Set(impl->minimum_priority_queue () + 1);
     }
   configs->length (impl->minimum_priority_queue () + 1);
-  for (RtecScheduler::Preemption_Priority_t priority = 0;
+  for (RtecScheduler::Preemption_Priority_t priority {};
        priority <=
          static_cast<RtecScheduler::Preemption_Priority_t> (impl->minimum_priority_queue ());
        ++priority)
     {
-      RtecScheduler::Config_Info* config_info = 0;
+      RtecScheduler::Config_Info* config_info {};
       switch (impl->lookup_config_info (priority, config_info))
         {
         case BaseSchedImplType::SUCCEEDED:
@@ -412,11 +406,11 @@ void ACE_Config_Scheduler::compute_scheduling (CORBA::Long minimum_priority,
   ACE_Scheduler_Factory::dump_schedule (*(infos.ptr()),
                                         *(dependencies.ptr()),
                                         *(configs.ptr()),
-                                        *(anomalies.ptr()), 0);
+                                        *(anomalies.ptr()), nullptr);
   ORBSVCS_DEBUG ((LM_DEBUG, "Dump done.\n"));
 }
 
-
+/// Provides the thread priority and queue type for the given priority level.
 void ACE_Config_Scheduler::dispatch_configuration (RtecScheduler::Preemption_Priority_t p_priority,
                                                    RtecScheduler::OS_Priority& priority,
                                                    RtecScheduler::Dispatching_Type_t & d_type)
@@ -429,9 +423,11 @@ void ACE_Config_Scheduler::dispatch_configuration (RtecScheduler::Preemption_Pri
       // TODO: throw something.
     }
 }
-  // provide the thread priority and queue type for the given priority level
 
-
+/// Returns the last priority number assigned to an operation in the schedule.
+/// The number returned is one less than the total number of scheduled
+/// priorities. All scheduled priorities range from 0 to the returned number,
+/// inclusive.
 RtecScheduler::Preemption_Priority_t
 ACE_Config_Scheduler::last_scheduled_priority ()
 {
@@ -446,9 +442,6 @@ ACE_Config_Scheduler::last_scheduled_priority ()
 
   return priority;
 }
-  // Returns the last priority number assigned to an operation in the schedule.
-  // The number returned is one less than the total number of scheduled priorities.
-  // All scheduled priorities range from 0 to the number returned, inclusive.
 
 void
 ACE_Config_Scheduler::get_config_infos (RtecScheduler::Config_Info_Set_out configs)
@@ -474,93 +467,91 @@ void ACE_Config_Scheduler::reset (RtecScheduler::handle_t,
   throw CORBA::NO_IMPLEMENT ();
 }
 
-void ACE_Config_Scheduler::set_seq (const RtecScheduler::RT_Info_Set&)
-// Set characteristics of the RT_Infos corresponding to the passed handles.
-// Tuples are added in the case of existing and/or multiple definitions.
+/// Sets characteristics of the RT_Infos corresponding to the passed handles.
+/// Tuples are added in the case of existing and/or multiple definitions.
+void ACE_Config_Scheduler::set_seq (RtecScheduler::RT_Info_Set const &)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
 
-void ACE_Config_Scheduler::reset_seq (const RtecScheduler::RT_Info_Set&)
-// Reset characteristics of the RT_Infos corresponding to the passed handles.
-// Tuples are replaced in the case of existing and/or multiple definitions.
+/// Resets characteristics of the RT_Infos corresponding to the passed handles.
+/// Tuples are replaced in the case of existing and/or multiple definitions.
+void ACE_Config_Scheduler::reset_seq (RtecScheduler::RT_Info_Set const &)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
 
-void ACE_Config_Scheduler::replace_seq (const RtecScheduler::RT_Info_Set&)
-// Replace all RT_Infos, resetting characteristics of the RT_Infos
-// corresponding to the passed handles.  All other RT_Infos are
-// reset to their uninitialized values, i.e., the same they have
-// just after the create call.
+/// Replaces all RT_Infos, resetting characteristics of the RT_Infos
+/// corresponding to the passed handles. All other RT_Infos are reset to
+/// their uninitialized values, as they were just after the create call.
+void ACE_Config_Scheduler::replace_seq (RtecScheduler::RT_Info_Set const &)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
 
+/// Removes a dependency between two RT_Infos.
 void ACE_Config_Scheduler::remove_dependency (RtecScheduler::handle_t,
                                 RtecScheduler::handle_t,
                                 CORBA::Long,
                                 RtecScheduler::Dependency_Type_t)
-// This method removes a dependency between two RT_Infos.
 {
   throw CORBA::NO_IMPLEMENT ();
 }
 
+/// Sets the enable state of a dependency between two RT_Infos.
 void ACE_Config_Scheduler::set_dependency_enable_state (RtecScheduler::handle_t,
                                   RtecScheduler::handle_t,
                                   CORBA::Long,
                                   RtecScheduler::Dependency_Type_t,
                                   RtecScheduler::Dependency_Enabled_Type_t)
-// This method sets the enable state of a dependency between two RT_Infos.
 {
   throw CORBA::NO_IMPLEMENT ();
 }
 
-void ACE_Config_Scheduler::set_dependency_enable_state_seq (const RtecScheduler::Dependency_Set &)
-// This method sets the enable state of a sequence of dependencies.
+/// Sets the enable state of a sequence of dependencies.
+void ACE_Config_Scheduler::set_dependency_enable_state_seq (RtecScheduler::Dependency_Set const &)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
 
+/// Enables or disables an RT_Info.
 void ACE_Config_Scheduler::set_rt_info_enable_state (RtecScheduler::handle_t,
                                RtecScheduler::RT_Info_Enabled_Type_t)
-// This method enables or disables an RT_Info.
 {
   throw CORBA::NO_IMPLEMENT ();
 }
 
+/// Enables or disables a sequence of RT_Infos.
 void ACE_Config_Scheduler::set_rt_info_enable_state_seq (
-                  const RtecScheduler::RT_Info_Enable_State_Pair_Set &)
-// This method enables or disables a sequence of RT_Infos.
+                  RtecScheduler::RT_Info_Enable_State_Pair_Set const &)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
 
+/// Recomputes the scheduling priorities, etc.
 void ACE_Config_Scheduler::recompute_scheduling (CORBA::Long,
                            CORBA::Long,
                            RtecScheduler::Scheduling_Anomaly_Set_out)
-// Recomputes the scheduling priorities, etc.
 {
   throw CORBA::NO_IMPLEMENT ();
 }
 
+/// Returns the set of rt_infos, with their assigned priorities (as
+/// of the last schedule re-computation).
 void ACE_Config_Scheduler::get_rt_info_set (RtecScheduler::RT_Info_Set_out)
-// Returns the set of rt_infos, with their assigned priorities (as
-// of the last schedule re-computation).
 {
   throw CORBA::NO_IMPLEMENT ();
 }
 
+/// Returns the set of dependencies in the schedule.
 void ACE_Config_Scheduler::get_dependency_set (RtecScheduler::Dependency_Set_out)
-// Returns the set of rt_infos, with their assigned priorities (as
-// of the last schedule re-computation).
 {
   throw CORBA::NO_IMPLEMENT ();
 }
 
+/// Returns the Config_Infos describing the number, types, and priority levels
+/// for the dispatching lanes.
 void ACE_Config_Scheduler::get_config_info_set (RtecScheduler::Config_Info_Set_out)
-// Returns the set of config_infos, describing the appropriate
-// number, types, and priority levels for the dispatching lanes.
 {
   throw CORBA::NO_IMPLEMENT ();
 }

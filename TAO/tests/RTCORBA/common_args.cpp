@@ -1,14 +1,16 @@
 #include "ace/Read_Buffer.h"
+#include <cstdlib>
+#include <cstring>
 #include "ace/Array_Base.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_math.h"
 #include "ace/OS_NS_stdlib.h"
 
-typedef ACE_Array_Base<CORBA::ULong> ULong_Array;
+using ULong_Array = ACE_Array_Base<CORBA::ULong>;
 
 int
-get_priority_bands (const char *test_type,
-                    const ACE_TCHAR *bands_file,
+get_priority_bands (char const *test_type,
+                    ACE_TCHAR const *bands_file,
                     RTCORBA::RTORB_ptr rt_orb,
                     CORBA::PolicyList &policies,
                     int debug)
@@ -19,19 +21,19 @@ get_priority_bands (const char *test_type,
   FILE* file =
     ACE_OS::fopen (bands_file, "r");
 
-  if (file == 0)
+  if (file == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Cannot open file %s\n",
                        bands_file),
                       -1);
 
-  ACE_Read_Buffer reader (file, 1);
+  ACE_Read_Buffer reader (file, true);
 
   char *string =
     reader.read (EOF, ' ', '\0');
 
   // Check for empty bands file.
-  if (string == 0)
+  if (string == nullptr)
     {
       if (debug)
         ACE_DEBUG ((LM_DEBUG,
@@ -60,18 +62,22 @@ get_priority_bands (const char *test_type,
                          "%hd",
                          &bands[i].low);
       if (result == 0 || result == EOF)
-        break;
+        {
+          break;
+        }
 
-      working_string += ACE_OS::strlen (working_string);
+      working_string += std::strlen (working_string);
       working_string += 1;
 
       result = ::sscanf (working_string,
                          "%hd",
                          &bands[i].high);
       if (result == 0 || result == EOF)
-        break;
+        {
+          break;
+        }
 
-      working_string += ACE_OS::strlen (working_string);
+      working_string += std::strlen (working_string);
       working_string += 1;
 
       if (debug)
@@ -104,9 +110,9 @@ get_priority_bands (const char *test_type,
 }
 
 int
-get_values (const char *test_type,
-            const ACE_TCHAR *file_name,
-            const char *name,
+get_values (char const *test_type,
+            ACE_TCHAR const *file_name,
+            char const *name,
             ULong_Array &values,
             int debug)
 {
@@ -116,19 +122,19 @@ get_values (const char *test_type,
   FILE* file =
     ACE_OS::fopen (file_name, "r");
 
-  if (file == 0)
+  if (file == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Cannot open file %s\n",
                        file_name),
                       -1);
 
-  ACE_Read_Buffer reader (file, 1);
+  ACE_Read_Buffer reader (file, true);
 
   char *string =
     reader.read (EOF, ' ', '\0');
 
   // Check for empty lanes file.
-  if (string == 0)
+  if (string == nullptr)
     {
       if (debug)
         ACE_DEBUG ((LM_DEBUG,
@@ -156,8 +162,8 @@ get_values (const char *test_type,
     {
       // sscanf with "%ul" doesn't seem to work properly on HP-UX.  So,
       // we will use strtoul instead.
-      char* endptr = 0;
-      values[i] = ACE_OS::strtoul (working_string, &endptr, 10);
+      char *endptr {};
+      values[i] = std::strtoul (working_string, &endptr, 10);
 
       if (endptr != working_string && endptr != 0 && *endptr != '\0')
         {
@@ -165,7 +171,7 @@ get_values (const char *test_type,
           break;
         }
 
-      working_string += ACE_OS::strlen (working_string);
+      working_string += std::strlen (working_string);
       working_string += 1;
 
       if (debug)
@@ -190,8 +196,8 @@ get_values (const char *test_type,
 }
 
 int
-get_priority_lanes (const char *test_type,
-                    const ACE_TCHAR *lanes_file,
+get_priority_lanes (char const *test_type,
+                    ACE_TCHAR const *lanes_file,
                     RTCORBA::RTORB_ptr rt_orb,
                     CORBA::ULong stacksize,
                     CORBA::ULong static_threads,
@@ -245,8 +251,8 @@ get_priority_lanes (const char *test_type,
 }
 
 int
-get_protocols (const char *test_type,
-               const ACE_TCHAR *lanes_file,
+get_protocols (char const *test_type,
+               ACE_TCHAR const *lanes_file,
                RTCORBA::RTORB_ptr rt_orb,
                CORBA::PolicyList &policies,
                int debug)

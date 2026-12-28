@@ -3,13 +3,14 @@
 #include "tao/Stub.h"
 #include "tao/debug.h"
 #include "tao/ORB_Constants.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
 CompressorIdLevelListPolicy::CompressorIdLevelListPolicy (
-    const ::Compression::CompressorIdLevelList& val)
+    ::Compression::CompressorIdLevelList const& val)
   : ::CORBA::Object ()
   , ::CORBA::Policy ()
   , ::ZIOP::CompressorIdLevelListPolicy ()
@@ -27,7 +28,7 @@ CompressorIdLevelListPolicy::CompressorIdLevelListPolicy ()
 {
 }
 
-CompressorIdLevelListPolicy::CompressorIdLevelListPolicy (const CompressorIdLevelListPolicy &rhs)
+CompressorIdLevelListPolicy::CompressorIdLevelListPolicy (CompressorIdLevelListPolicy const& rhs)
   : ::CORBA::Object ()
   , ::CORBA::Policy ()
   , ::ZIOP::CompressorIdLevelListPolicy ()
@@ -44,21 +45,20 @@ CompressorIdLevelListPolicy::policy_type ()
   return ZIOP::COMPRESSOR_ID_LEVEL_LIST_POLICY_ID;
 }
 
-
 CompressorIdLevelListPolicy *
 CompressorIdLevelListPolicy::clone () const
 {
-  CompressorIdLevelListPolicy *copy = 0;
+  CompressorIdLevelListPolicy *copy {};
   ACE_NEW_RETURN (copy,
                   CompressorIdLevelListPolicy (*this),
-                  0);
+                  nullptr);
   return copy;
 }
 
 CORBA::Policy_ptr
 CompressorIdLevelListPolicy::copy ()
 {
-  CompressorIdLevelListPolicy* tmp = 0;
+  CompressorIdLevelListPolicy *tmp {};
   ACE_NEW_THROW_EX (tmp, CompressorIdLevelListPolicy (*this),
                     CORBA::NO_MEMORY (TAO::VMCID,
                                       CORBA::COMPLETED_NO));
@@ -74,7 +74,7 @@ CompressorIdLevelListPolicy::destroy ()
 ::Compression::CompressorIdLevelList *
 CompressorIdLevelListPolicy::compressor_ids ()
 {
-  return &this->value_;
+  return std::addressof (this->value_);
 }
 
 TAO_Cached_Policy_Type
@@ -103,7 +103,7 @@ CompressorIdLevelListPolicy::_tao_decode (TAO_InputCDR &in_cdr)
 }
 
 CompressionEnablingPolicy::CompressionEnablingPolicy (
-    const ::CORBA::Boolean val)
+    ::CORBA::Boolean val)
   : ::CORBA::Object ()
   , ::CORBA::Policy ()
   , ::ZIOP::CompressionEnablingPolicy ()
@@ -112,16 +112,7 @@ CompressionEnablingPolicy::CompressionEnablingPolicy (
 {
 }
 
-CompressionEnablingPolicy::CompressionEnablingPolicy ()
-  : ::CORBA::Object ()
-  , ::CORBA::Policy ()
-  , ::ZIOP::CompressionEnablingPolicy ()
-  , ::CORBA::LocalObject ()
-  , value_ (false)
-{
-}
-
-CompressionEnablingPolicy::CompressionEnablingPolicy (const CompressionEnablingPolicy &rhs)
+CompressionEnablingPolicy::CompressionEnablingPolicy (CompressionEnablingPolicy const& rhs)
   : ::CORBA::Object ()
   , ::CORBA::Policy ()
   , ::ZIOP::CompressionEnablingPolicy ()
@@ -138,14 +129,13 @@ CompressionEnablingPolicy::policy_type ()
   return ZIOP::COMPRESSION_ENABLING_POLICY_ID;
 }
 
-
 CompressionEnablingPolicy *
 CompressionEnablingPolicy::clone () const
 {
-  CompressionEnablingPolicy *copy = 0;
+  CompressionEnablingPolicy *copy {};
   ACE_NEW_RETURN (copy,
                   CompressionEnablingPolicy (*this),
-                  0);
+                  nullptr);
   return copy;
 }
 
@@ -155,7 +145,7 @@ CompressionEnablingPolicy::copy ()
   // Future policy implementors: notice how the following code is
  // exception safe!
 
-  CompressionEnablingPolicy* tmp = 0;
+  CompressionEnablingPolicy *tmp {};
   ACE_NEW_THROW_EX (tmp, CompressionEnablingPolicy (*this),
                     CORBA::NO_MEMORY (TAO::VMCID,
                                       CORBA::COMPLETED_NO));
@@ -173,7 +163,6 @@ CompressionEnablingPolicy::compression_enabled ()
 {
   return this->value_;
 }
-
 
 TAO_Cached_Policy_Type
 CompressionEnablingPolicy::_tao_cached_type () const
@@ -201,7 +190,7 @@ CompressionEnablingPolicy::_tao_decode (TAO_InputCDR &in_cdr)
 }
 
 CompressionLowValuePolicy::CompressionLowValuePolicy (
-    const ::CORBA::ULong val)
+    ::CORBA::ULong val)
   : ::CORBA::Object ()
   , ::CORBA::Policy ()
   , ::ZIOP::CompressionLowValuePolicy ()
@@ -210,7 +199,7 @@ CompressionLowValuePolicy::CompressionLowValuePolicy (
 {
 }
 
-CompressionLowValuePolicy::CompressionLowValuePolicy (const CompressionLowValuePolicy &rhs)
+CompressionLowValuePolicy::CompressionLowValuePolicy (CompressionLowValuePolicy const& rhs)
   : ::CORBA::Object ()
   , ::CORBA::Policy ()
   , ::ZIOP::CompressionLowValuePolicy ()
@@ -227,14 +216,13 @@ CompressionLowValuePolicy::policy_type ()
   return ZIOP::COMPRESSION_LOW_VALUE_POLICY_ID;
 }
 
-
 CompressionLowValuePolicy *
 CompressionLowValuePolicy::clone () const
 {
-  CompressionLowValuePolicy *copy = 0;
+  CompressionLowValuePolicy *copy {};
   ACE_NEW_RETURN (copy,
                   CompressionLowValuePolicy (*this),
-                  0);
+                  nullptr);
   return copy;
 }
 
@@ -244,7 +232,7 @@ CompressionLowValuePolicy::copy ()
   // Future policy implementors: notice how the following code is
  // exception safe!
 
-  CompressionLowValuePolicy* tmp = 0;
+  CompressionLowValuePolicy *tmp {};
   ACE_NEW_THROW_EX (tmp, CompressionLowValuePolicy (*this),
                     CORBA::NO_MEMORY (TAO::VMCID,
                                       CORBA::COMPLETED_NO));
@@ -263,7 +251,6 @@ CompressionLowValuePolicy::low_value ()
   return this->value_;
 }
 
-
 TAO_Cached_Policy_Type
 CompressionLowValuePolicy::_tao_cached_type () const
 {
@@ -271,7 +258,7 @@ CompressionLowValuePolicy::_tao_cached_type () const
 }
 
 CompressionMinRatioPolicy::CompressionMinRatioPolicy (
-    const ::Compression::CompressionRatio val)
+    ::Compression::CompressionRatio val)
   : ::CORBA::Object ()
   , ::CORBA::Policy ()
   , ::ZIOP::CompressionMinRatioPolicy ()
@@ -280,7 +267,7 @@ CompressionMinRatioPolicy::CompressionMinRatioPolicy (
 {
 }
 
-CompressionMinRatioPolicy::CompressionMinRatioPolicy (const CompressionMinRatioPolicy &rhs)
+CompressionMinRatioPolicy::CompressionMinRatioPolicy (CompressionMinRatioPolicy const& rhs)
   : ::CORBA::Object ()
   , ::CORBA::Policy ()
   , ::ZIOP::CompressionMinRatioPolicy ()
@@ -297,14 +284,13 @@ CompressionMinRatioPolicy::policy_type ()
   return ZIOP::COMPRESSION_MIN_RATIO_POLICY_ID;
 }
 
-
 CompressionMinRatioPolicy *
 CompressionMinRatioPolicy::clone () const
 {
-  CompressionMinRatioPolicy *copy = 0;
+  CompressionMinRatioPolicy *copy {};
   ACE_NEW_RETURN (copy,
                   CompressionMinRatioPolicy (*this),
-                  0);
+                  nullptr);
   return copy;
 }
 
@@ -314,7 +300,7 @@ CompressionMinRatioPolicy::copy ()
   // Future policy implementors: notice how the following code is
  // exception safe!
 
-  CompressionMinRatioPolicy* tmp = 0;
+  CompressionMinRatioPolicy *tmp {};
   ACE_NEW_THROW_EX (tmp, CompressionMinRatioPolicy (*this),
                     CORBA::NO_MEMORY (TAO::VMCID,
                                       CORBA::COMPLETED_NO));
@@ -333,13 +319,11 @@ CompressionMinRatioPolicy::ratio ()
   return this->value_;
 }
 
-
 TAO_Cached_Policy_Type
 CompressionMinRatioPolicy::_tao_cached_type () const
 {
   return TAO_CACHED_MIN_COMPRESSION_RATIO_POLICY;
 }
-
 }
 TAO_END_VERSIONED_NAMESPACE_DECL
 

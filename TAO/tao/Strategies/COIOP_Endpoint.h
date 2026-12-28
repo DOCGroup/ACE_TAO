@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     COIOP_Endpoint.h
- *
- *   COIOP implementation of PP Framework Endpoint interface.
- *
+ *  @file COIOP_Endpoint.h
+ *   @brief COIOP implementation of PP Framework Endpoint interface.
  *  @author  Johnny Willemsen <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
 
 #ifndef TAO_COIOP_ENDPOINT_H
 #define TAO_COIOP_ENDPOINT_H
@@ -41,42 +34,41 @@ class TAO_COIOP_Connection_Handler;
 class TAO_Strategies_Export TAO_COIOP_Endpoint : public TAO_Endpoint
 {
 public:
+  TAO_COIOP_Endpoint (TAO_COIOP_Endpoint const &) = delete;
+  TAO_COIOP_Endpoint &operator= (TAO_COIOP_Endpoint const &) = delete;
+  TAO_COIOP_Endpoint (TAO_COIOP_Endpoint &&) = delete;
+  TAO_COIOP_Endpoint &operator= (TAO_COIOP_Endpoint &&) = delete;
   friend class TAO_COIOP_Profile;
   friend class TAO_SSLIOP_Profile;
 
-  /// Default constructor.
   TAO_COIOP_Endpoint ();
 
   /// Constructor.  This is the most efficient constructor since it
   /// does not require any address resolution processing.
-  TAO_COIOP_Endpoint (const ACE_Utils::UUID& uuid);
-
-  /// Destructor.
-  ~TAO_COIOP_Endpoint () = default;
+  explicit TAO_COIOP_Endpoint (ACE_Utils::UUID const &uuid);
+  ~TAO_COIOP_Endpoint () override = default;
 
   /**
    * @name TAO_Endpoint Methods
    *
    * Please check the documentation in Endpoint.h for details.
    */
-  //@{
-  virtual TAO_Endpoint *next ();
-  virtual int addr_to_string (char *buffer, size_t length);
-  virtual TAO_Endpoint *duplicate ();
+  /// @{
+  TAO_Endpoint *next () override;
+  int addr_to_string (char *buffer, size_t length) override;
+  TAO_Endpoint *duplicate () override;
 
   /// Return true if this endpoint is equivalent to @a other_endpoint.  Two
   /// endpoints are equivalent if their port and host are the same.
-  CORBA::Boolean is_equivalent (const TAO_Endpoint *other_endpoint);
+  CORBA::Boolean is_equivalent (TAO_Endpoint const *other_endpoint) override;
 
   /// Return a hash value for this object.
-  CORBA::ULong hash ();
-  //@}
-
-  // = COIOP_Endpoint-specific methods.
+  CORBA::ULong hash () override;
+  /// @}
 
   /// Return a pointer to the host string.  This object maintains
   /// ownership of this string.
-  const ACE_Utils::UUID& uuid () const;
+  ACE_Utils::UUID const &uuid () const;
 
 private:
   /// UUID uniquely identifying this COIOP endpoint
@@ -84,7 +76,7 @@ private:
 
   /// COIOP Endpoints can be strung into a list.  Return the next
   /// endpoint in the list, if any.
-  TAO_COIOP_Endpoint *next_;
+  TAO_COIOP_Endpoint *next_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

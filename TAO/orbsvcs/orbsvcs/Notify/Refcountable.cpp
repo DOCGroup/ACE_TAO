@@ -31,15 +31,15 @@ public:
     std::string               class_name;
   };
 
-  static TAO_Notify_Tracker& get_instance();
+  static TAO_Notify_Tracker &get_instance ();
 
-  void add( TAO_Notify_Refcountable* p);
+  void add (TAO_Notify_Refcountable *p);
 
-  void remove( const TAO_Notify_Refcountable* p);
+  void remove (TAO_Notify_Refcountable const *p);
 
-  Entry find( const TAO_Notify_Refcountable* p) const;
+  Entry find (TAO_Notify_Refcountable const *p) const;
 
-  void dump( const char* title = 0 );
+  void dump (char const *title = nullptr);
 
 private:
   TAO_Notify_Tracker();
@@ -48,30 +48,27 @@ private:
   friend class std::unique_ptr< TAO_Notify_Tracker >;
   static std::unique_ptr< TAO_Notify_Tracker > s_instance;
   mutable TAO_SYNCH_MUTEX lock_;
-  typedef std::map<int, Entry> EntityMap;
+  using EntityMap = std::map<int, Entry>;
   EntityMap map_;
   int id_counter_;
   int last_dump_count_;
 };
 
 void
-TAO_Notify_Refcountable::diagnostic_dump( const char* title )
+TAO_Notify_Refcountable::diagnostic_dump (char const *title)
 {
-  TAO_Notify_Tracker::get_instance().dump( title );
+  TAO_Notify_Tracker::get_instance ().dump (title);
 }
 
 #endif /* TAO_NOTIFY_REFCOUNT_DIAGNOSTICS */
 
-
-TAO_Notify_Refcountable::TAO_Notify_Refcountable ()
-{
-}
+TAO_Notify_Refcountable::TAO_Notify_Refcountable () = default;
 
 TAO_Notify_Refcountable::~TAO_Notify_Refcountable ()
 {
 #if (TAO_NOTIFY_REFCOUNT_DIAGNOSTICS != 0)
   TAO_Notify_Tracker::Entry e = TAO_Notify_Tracker::get_instance().find( this );
-  if ( e.obj != 0 )
+  if ( e.obj != nullptr )
   {
     ORBSVCS_DEBUG ((LM_DEBUG,"object:%x %s(%d) with refcount:%d destroyed incorrectly.\n",
         e.obj, e.class_name, e.obj->ref_id_, e.obj->refcount_.value() ));
@@ -88,7 +85,6 @@ TAO_Notify_Refcountable::~TAO_Notify_Refcountable ()
   ACE_ASSERT( refcount == 0 );
   ACE_UNUSED_ARG(refcount);
 }
-
 
 CORBA::ULong
 TAO_Notify_Refcountable::_incr_refcnt ()
@@ -142,15 +138,13 @@ TAO_Notify_Tracker::TAO_Notify_Tracker()
 {
 }
 
-
 TAO_Notify_Tracker::~TAO_Notify_Tracker()
 {
   dump( "destruction" );
 }
 
-
 void
-TAO_Notify_Tracker::dump( const char* title )
+TAO_Notify_Tracker::dump (char const *title)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
@@ -161,7 +155,7 @@ TAO_Notify_Tracker::dump( const char* title )
   {
     ORBSVCS_DEBUG ((LM_DEBUG,"object:%x %s(%d) with refcount:%d.\n",
       iter->second.obj, iter->second.class_name, iter->first, iter->second.obj->refcount_.value() ));
-    iter++;
+    ++iter;
   }
 
   EntityMap::size_type current_count = map_.size();
@@ -170,9 +164,8 @@ TAO_Notify_Tracker::dump( const char* title )
   last_dump_count_ = current_count;
 }
 
-
-TAO_Notify_Tracker&
-TAO_Notify_Tracker::get_instance()
+TAO_Notify_Tracker &
+TAO_Notify_Tracker::get_instance ()
 {
   if ( s_instance.get() == 0 )
   {
@@ -181,11 +174,13 @@ TAO_Notify_Tracker::get_instance()
   return *s_instance;
 }
 
-
 void
-TAO_Notify_Tracker::add( TAO_Notify_Refcountable* p )
+TAO_Notify_Tracker::add (TAO_Notify_Refcountable *p)
 {
-  if ( p == 0 ) return;
+  if ( p == nullptr )
+    {
+      return;
+    }
 
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
   int id = ++id_counter_;
@@ -205,18 +200,20 @@ TAO_Notify_Tracker::add( TAO_Notify_Refcountable* p )
   }
 }
 
-
 void
-TAO_Notify_Tracker::remove( const TAO_Notify_Refcountable* p )
+TAO_Notify_Tracker::remove (TAO_Notify_Refcountable const *p)
 {
-  if ( p == 0 ) return;
+  if ( p == nullptr )
+    {
+      return;
+    }
 
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
   int ref_id = p->ref_id_;
   EntityMap::iterator iter( map_.find( ref_id ) );
   if ( iter == map_.end() )
   {
-    const char* class_name = typeid(*iter->second.obj).name();
+    char const* class_name = typeid(*iter->second.obj).name();
     ORBSVCS_DEBUG ((LM_DEBUG,"object:%x %s(%d) not found.\n",
       p, class_name, ref_id ));
   }
@@ -226,12 +223,14 @@ TAO_Notify_Tracker::remove( const TAO_Notify_Refcountable* p )
   }
 }
 
-
 TAO_Notify_Tracker::Entry
-TAO_Notify_Tracker::find( const TAO_Notify_Refcountable* p) const
+TAO_Notify_Tracker::find (TAO_Notify_Refcountable const *p) const
 {
-  Entry e = { 0, "" };
-  if ( p == 0 ) return e;
+  Entry e = { nullptr, "" };
+  if ( p == nullptr )
+    {
+      return e;
+    }
 
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
   int ref_id = p->ref_id_;

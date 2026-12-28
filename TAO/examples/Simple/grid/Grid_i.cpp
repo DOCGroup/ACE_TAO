@@ -1,5 +1,5 @@
-// -*- C++ -*-
 #include "Grid_i.h"
+#include <cstring>
 
 // Some Windows compilers don't have min in std namespaces
 // moreover on Windows 'min' is a macro, so we have to avoid using it literally.
@@ -9,7 +9,6 @@ Grid_i::ushort_min (CORBA::UShort a, CORBA::UShort b)
   return a > b ? b : a;
 }
 
-// Default constructor.
 Grid_i::Grid_i ()
   : width_ (0),
     height_ (0),
@@ -18,7 +17,6 @@ Grid_i::Grid_i ()
   //no-op
 }
 
-//  Constructor.
 Grid_i::Grid_i (CORBA::Short x,
                 CORBA::Short y)
   : width_ (x),
@@ -27,10 +25,7 @@ Grid_i::Grid_i (CORBA::Short x,
 {
 }
 
-// Default destructor.
-Grid_i::~Grid_i ()
-{
-}
+Grid_i::~Grid_i () = default;
 
 //  Set a value in the grid.
 void
@@ -42,7 +37,9 @@ Grid_i::set (CORBA::Short x,
       || y < 0
       || x >= this->width_
       || y >= this->height_)
+  {
     throw Grid::RANGE_ERROR ();
+  }
   else
     {
       if (this->array_.get () == 0)
@@ -60,7 +57,9 @@ Grid_i::get (CORBA::Short x,
       || y < 0
       || x >= this->width_
       || y >= this->height_)
+  {
     throw Grid::RANGE_ERROR ();
+  }
   else
     {
       if (this->array_.get () == 0)
@@ -88,12 +87,12 @@ Grid_i::width (CORBA::Short x)
   if (x > 0 && x != this->width_)
     {
       GridArray array (allocate_array (x, this->height_));
-      for (CORBA::Short ctr = 0; ctr < this->height_; ++ctr)
+      for (CORBA::Short ctr {}; ctr < this->height_; ++ctr)
         {
-          ACE_OS::memcpy (array.get () + x * ctr, this->array_.get () + this->width_ * ctr,
+          std::memcpy (array.get () + x * ctr, this->array_.get () + this->width_ * ctr,
                           Grid_i::ushort_min (this->width_, x) * sizeof (CORBA::Long));
         }
-      this->array_ = std::move(array);
+      this->array_ = std::move (array);
       array.release ();
       this->width_ = x;
     }
@@ -105,12 +104,12 @@ Grid_i::height (CORBA::Short y)
   if (y > 0 && y != this->height_)
     {
       GridArray array (allocate_array (this->width_, y));
-      for (CORBA::Short ctr = 0; ctr < Grid_i::ushort_min (this->height_, y); ++ctr)
+      for (CORBA::Short ctr {}; ctr < Grid_i::ushort_min (this->height_, y); ++ctr)
         {
-          ACE_OS::memcpy (array.get () + this->width_ * ctr, this->array_.get () + this->width_ * ctr,
+          std::memcpy (array.get () + this->width_ * ctr, this->array_.get () + this->width_ * ctr,
                           this->width_ * sizeof (CORBA::Long));
         }
-      this->array_ = std::move(array);
+      this->array_ = std::move (array);
       array.release ();
       this->height_ = y;
     }
@@ -159,16 +158,6 @@ Grid_Factory_i::shutdown ()
   this->orb_->shutdown ();
 }
 
-// Constructor
-Grid_Factory_i::Grid_Factory_i ()
-{
-}
-
-// Destructor
-Grid_Factory_i::~Grid_Factory_i ()
-{
-}
-
 // Make a <Grid>.
 Grid_ptr
 Grid_Factory_i::make_grid (CORBA::Short width,
@@ -179,15 +168,19 @@ Grid_Factory_i::make_grid (CORBA::Short width,
 
   // Set a default value for width.
   if (width <= 0)
+  {
     width = Grid_Factory::DEFAULT_WIDTH;
+  }
 
   // Set a default value for height.
   if (height <= 0)
+  {
     height = Grid_Factory::DEFAULT_HEIGHT;
+  }
 
   // This attempts to create a new Grid_i and throws an exception and
   // returns a null value if it fails
-  Grid_i *grid = 0;
+  Grid_i *grid {};
   ACE_NEW_THROW_EX (grid,
                     Grid_i (width, height),
                     CORBA::NO_MEMORY ());

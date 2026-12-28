@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    cdr_op_ch.cpp
- *
- *  Visitor generating CDR operator declarator for field in the client header
- *
+ *  @file cdr_op_ch.cpp
+ *  @brief Visitor generating CDR operator declarator for field in the client header
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "field.h"
 #include "be_visitor_array/cdr_op_ch.h"
@@ -19,18 +14,13 @@
 #include "be_visitor_union/union.h"
 #include "be_visitor_union/cdr_op_ch.h"
 
-// Constructor.
 be_visitor_field_cdr_op_ch::be_visitor_field_cdr_op_ch (be_visitor_context *ctx)
   : be_visitor_decl (ctx)
 {
 }
 
-// Destructor.
-be_visitor_field_cdr_op_ch::~be_visitor_field_cdr_op_ch ()
-{
-}
+be_visitor_field_cdr_op_ch::~be_visitor_field_cdr_op_ch () = default;
 
-// Visit the field node.
 int
 be_visitor_field_cdr_op_ch::visit_field (be_field *node)
 {
@@ -58,8 +48,6 @@ be_visitor_field_cdr_op_ch::visit_field (be_field *node)
 
   return 0;
 }
-
-// Visit operations on all possible data types that a field can be.
 
 int
 be_visitor_field_cdr_op_ch::visit_array (be_array *node)

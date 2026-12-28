@@ -1,5 +1,3 @@
-
-
 Description:
 This is a simple test for AMI callback model.
 
@@ -32,8 +30,6 @@ synchronous request, which collects the replies.
 
 If you choose Muxed Transport configuration, then the synchronous
 request will collect all the asynchronous replies also, since the
-replies will arrive in order.  In the Exclusive Transport, however,
+replies will arrive in order. In the Exclusive Transport, however,
 the synchronous request might not collect all the AMI replies.
 Instead, it might return as soon as its reply arrives.
-
-

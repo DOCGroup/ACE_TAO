@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- *  @file    Parser_Registry.h
- *
+ *  @file Parser_Registry.h
  *  @author  Priyanka Gontla <pgontla@uci.edu>
  *  @author  Carlos O'Ryan <coryan@uci.edu>
  */
-//=============================================================================
 
 #ifndef TAO_PARSER_REGISTRY_H
 #define TAO_PARSER_REGISTRY_H
@@ -40,10 +37,11 @@ class TAO_IOR_Parser;
 class TAO_Export TAO_Parser_Registry
 {
 public:
-  /// Default constructor.
+  TAO_Parser_Registry (TAO_Parser_Registry const &) = delete;
+  TAO_Parser_Registry &operator= (TAO_Parser_Registry const &) = delete;
+  TAO_Parser_Registry (TAO_Parser_Registry &&) = delete;
+  TAO_Parser_Registry &operator= (TAO_Parser_Registry &&) = delete;
   TAO_Parser_Registry ();
-
-  /// Dstructor.
   ~TAO_Parser_Registry ();
 
   /// Initialize the parser registry with the list of known protocols.
@@ -52,24 +50,19 @@ public:
 
   /// Find the parser that can parse @a ior_string
   /// The lookup is based on the prefix in the string
-  TAO_IOR_Parser *match_parser (const char *ior_string);
+  TAO_IOR_Parser *match_parser (char const *ior_string);
 
   // = Iterator.
-  typedef TAO_IOR_Parser** Parser_Iterator;
+  using Parser_Iterator = TAO_IOR_Parser**;
   Parser_Iterator begin () const;
   Parser_Iterator end () const;
 
 private:
-  // The parser registry should not be copied.
-  TAO_Parser_Registry (const TAO_Parser_Registry&);
-  void operator= (const TAO_Parser_Registry&);
-
-private:
   /// List of parsers
-  TAO_IOR_Parser **parsers_;
+  TAO_IOR_Parser **parsers_ {};
 
   /// Number of parsers
-  size_t size_;
+  size_t size_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

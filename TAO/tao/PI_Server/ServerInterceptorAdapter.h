@@ -1,17 +1,13 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    ServerInterceptorAdapter.h
+ *  @file ServerInterceptorAdapter.h
  *
- *   This file contains a helper class to simplify the support of
+ *   @brief This file contains a helper class to simplify the support of
  *   interceptors in TAO_IDL generated skeletons.
  *
  *  @author  Nanbor Wang <nanbor@cs.wustl.edu>
  *  @author  Ossama Othman <ossama@uci.edu>
  *  @author  Kirthika Parameswaran  <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_SERVER_INTERCEPTOR_ADAPTER_H
 #define TAO_SERVER_INTERCEPTOR_ADAPTER_H
@@ -38,9 +34,9 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
-  typedef Interceptor_List< ::PortableInterceptor::ServerRequestInterceptor,
-                            ServerRequestDetails>
-    ServerRequestInterceptor_List;
+  using ServerRequestInterceptor_List =
+    Interceptor_List<::PortableInterceptor::ServerRequestInterceptor,
+                      ServerRequestDetails>;
 }
 
 namespace CORBA
@@ -67,8 +63,11 @@ namespace TAO
     , public TAO_RequestInterceptor_Adapter_Impl
   {
   public:
-    /// Constructor.
-    ServerRequestInterceptor_Adapter_Impl ();
+    ServerRequestInterceptor_Adapter_Impl (ServerRequestInterceptor_Adapter_Impl const &) = delete;
+    ServerRequestInterceptor_Adapter_Impl &operator= (ServerRequestInterceptor_Adapter_Impl const &) = delete;
+    ServerRequestInterceptor_Adapter_Impl (ServerRequestInterceptor_Adapter_Impl &&) = delete;
+    ServerRequestInterceptor_Adapter_Impl &operator= (ServerRequestInterceptor_Adapter_Impl &&) = delete;
+    ServerRequestInterceptor_Adapter_Impl () = default;
 
     /**
      * @name PortableInterceptor Server Side Interception Points
@@ -76,7 +75,7 @@ namespace TAO
      * Each of these methods corresponds to a server side interception
      * point.
      */
-    //@{
+    /// @{
 #if TAO_HAS_EXTENDED_FT_INTERCEPTORS == 1
     /// This method implements the "starting" server side interception
     /// point. It will be used as the first interception point and it is
@@ -92,7 +91,7 @@ namespace TAO
 #endif /*TAO_HAS_EXTENDED_FT_INTERCEPTORS*/
 
     /// This method implements the "intermediate" server side
-    /// interception point if the above #ifdef is set to 1 and a
+    /// interception point if the above \#ifdef is set to 1 and a
     /// starting interception point if it is not set to 1.
     ///
     /// @note This method should have been the "starting" interception
@@ -104,7 +103,7 @@ namespace TAO
         size_t nargs,
         TAO::Portable_Server::Servant_Upcall *servant_upcall,
         CORBA::TypeCode_ptr const * exceptions,
-        CORBA::ULong nexceptions);
+        CORBA::ULong nexceptions) override;
 
     /// This method an "intermediate" server side interception point.
     void receive_request (
@@ -113,7 +112,7 @@ namespace TAO
         size_t nargs,
         TAO::Portable_Server::Servant_Upcall *servant_upcall,
         CORBA::TypeCode_ptr const * exceptions,
-        CORBA::ULong nexceptions);
+        CORBA::ULong nexceptions) override;
 
     /// This method implements one of the "ending" server side
     /// interception points.
@@ -123,7 +122,7 @@ namespace TAO
         size_t nargs,
         TAO::Portable_Server::Servant_Upcall *servant_upcall,
         CORBA::TypeCode_ptr const * exceptions,
-        CORBA::ULong nexceptions);
+        CORBA::ULong nexceptions) override;
 
     /// This method implements one of the "ending" server side
     /// interception points.
@@ -133,7 +132,7 @@ namespace TAO
         size_t nargs,
         TAO::Portable_Server::Servant_Upcall *servant_upcall,
         CORBA::TypeCode_ptr const * exceptions,
-        CORBA::ULong nexceptions);
+        CORBA::ULong nexceptions) override;
 
     /// This method implements one of the "ending" server side
     /// interception points.
@@ -143,31 +142,37 @@ namespace TAO
         size_t nargs,
         TAO::Portable_Server::Servant_Upcall *servant_upcall,
         CORBA::TypeCode_ptr const * exceptions,
-        CORBA::ULong nexceptions);
-    //@}
+        CORBA::ULong nexceptions) override;
+    /// @}
 
     /// Register an interceptor.
-    virtual void add_interceptor (
-      PortableInterceptor::ServerRequestInterceptor_ptr interceptor);
+    void add_interceptor (
+      PortableInterceptor::ServerRequestInterceptor_ptr interceptor) override;
 
-    virtual void add_interceptor (
+    void add_interceptor (
       PortableInterceptor::ServerRequestInterceptor_ptr interceptor,
-      const CORBA::PolicyList& policies);
+      CORBA::PolicyList const &policies) override;
 
-    virtual void destroy_interceptors ();
+    void destroy_interceptors () override;
 
-    virtual TAO::PICurrent_Impl *allocate_pi_current ();
+    TAO::PICurrent_Impl *allocate_pi_current () override;
 
-    virtual void deallocate_pi_current (TAO::PICurrent_Impl *picurrent);
+    /// Releases the PICurrent implementation returned by allocate_pi_current().
+    void deallocate_pi_current (TAO::PICurrent_Impl *picurrent) override;
 
-    virtual void execute_command (
+    void execute_command (
         TAO_ServerRequest &server_request,
-        TAO::Upcall_Command &command);
+        TAO::Upcall_Command &command) override;
 
-    void popTSC (TAO_ORB_Core *orb_core)
-      {TAO_RequestInterceptor_Adapter_Impl::popTSC (orb_core);}
-    void pushTSC (TAO_ORB_Core *orb_core)
-      {TAO_RequestInterceptor_Adapter_Impl::pushTSC (orb_core);}
+    void popTSC (TAO_ORB_Core *orb_core) override
+    {
+      TAO_RequestInterceptor_Adapter_Impl::popTSC (orb_core);
+    }
+
+    void pushTSC (TAO_ORB_Core *orb_core) override
+    {
+      TAO_RequestInterceptor_Adapter_Impl::pushTSC (orb_core);
+    }
 
   private:
     /// List of registered interceptors.

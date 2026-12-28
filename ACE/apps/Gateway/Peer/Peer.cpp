@@ -1,6 +1,7 @@
 #define ACE_BUILD_SVC_DLL
 
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Signal.h"
@@ -24,22 +25,26 @@ int
 Peer_Handler::open (void *a)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("handle = %d\n"),
+              ACE_TEXT ("handle = %H\n"),
               this->peer ().get_handle ()));
 
   // Call down to the base class to activate and register this handler
   // with an <ACE_Reactor>.
   if (this->inherited::open (a) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("open")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("open")),
+                        -1);
+    }
 
   if (this->peer ().enable (ACE_NONBLOCK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("enable")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("enable")),
+                        -1);
+    }
 
   ACE_Time_Value timeout (Options::instance ()->timeout ());
 
@@ -47,19 +52,23 @@ Peer_Handler::open (void *a)
   // "tunable" parameter.
   if (ACE_Reactor::instance ()->schedule_timer
       (this, 0, timeout) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("schedule_timer")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("schedule_timer")));
+    }
 
   // If there are events left in the queue, make sure we enable the
   // <ACE_Reactor> appropriately to get them sent out.
   if (this->msg_queue ()->is_empty () == 0
       && ACE_Reactor::instance ()->schedule_wakeup
           (this, ACE_Event_Handler::WRITE_MASK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("schedule_wakeup")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("schedule_wakeup")),
+                        -1);
+    }
 
   // First action is to wait to be notified of our connection id.
   this->do_action_ = &Peer_Handler::await_connection_id;
@@ -71,13 +80,13 @@ Peer_Handler::transmit (ACE_Message_Block *mb,
                         size_t n,
                         int event_type)
 {
-  Event *event = (Event *) mb->rd_ptr ();
+  Event * const event = reinterpret_cast<Event *> (mb->rd_ptr ());
 
   // Initialize the header.
-  new (&event->header_) Event_Header (n,
-                                      this->connection_id_,
-                                      event_type,
-                                      0);
+  new (std::addressof (event->header_)) Event_Header (n,
+                                                      this->connection_id_,
+                                                      event_type,
+                                                      0);
 
   // Convert all the fields into network byte order.
   event->header_.encode ();
@@ -87,14 +96,18 @@ Peer_Handler::transmit (ACE_Message_Block *mb,
 
   if (this->put (mb) == -1)
     {
-      if (errno == EWOULDBLOCK) // The queue has filled up!
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("%p\n"),
-                    ACE_TEXT ("gateway is flow controlled, so we're dropping events")));
+      if (errno == EWOULDBLOCK)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("%p\n"),
+                      ACE_TEXT ("gateway is flow controlled, so we're dropping events")));
+        }
       else
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("%p\n"),
-                    ACE_TEXT ("transmission failure in transmit()"))); // Function name fixed.
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("%p\n"),
+                      ACE_TEXT ("transmission failure in transmit()"))); // Function name fixed.
+        }
       // Caller is responsible for freeing a ACE_Message_Block
       // if failures occur.
       mb->release ();
@@ -108,8 +121,8 @@ Peer_Handler::transmit (ACE_Message_Block *mb,
 int
 Peer_Handler::transmit_stdin ()
 {
-  // If return value is -1, then first_time_ must be reset to 1.
-  int result = 0;
+  // If return value is -1, then first_time_ must be reset to true.
+  int result {};
   if (this->connection_id_ != -1)
     {
       ACE_Message_Block *mb = 0;
@@ -119,11 +132,9 @@ Peer_Handler::transmit_stdin ()
                       -1);
 
       // Cast the message block payload into an <Event> pointer.
-      Event *event = (Event *) mb->rd_ptr ();
+      Event * const event = reinterpret_cast<Event *> (mb->rd_ptr ());
 
-      ssize_t n = ACE_OS::read (ACE_STDIN,
-                                event->data_,
-                                sizeof event->data_);
+      ssize_t const n = ACE_OS::read (ACE_STDIN, event->data_, sizeof event->data_);
       switch (n)
         {
         case 0:
@@ -138,7 +149,6 @@ Peer_Handler::transmit_stdin ()
           mb->release ();
           result = 0; //
           break;
-          /* NOTREACHED */
         case -1:
           mb->release ();
           ACE_ERROR ((LM_ERROR,
@@ -146,12 +156,10 @@ Peer_Handler::transmit_stdin ()
                       ACE_TEXT ("read")));
           result = 0; //
           break;
-          /* NOTREACHED */
         default:
           // Do not return directly, save the return value.
           result = this->transmit (mb, n, ROUTING_EVENT);
           break;
-          /* NOTREACHED */
         }
 
       // Do not return at here, but at exit of function.
@@ -164,9 +172,11 @@ Peer_Handler::transmit_stdin ()
     result = -1; // Save return value at here, return at exit of function.
   }
   // If transmit error, the stdin-thread will be cancelled, so should
-  // reset first_time_ to 1, which will register_stdin_handler again.
+  // reset first_time_ to true, which will register_stdin_handler again.
   if (result == -1)
-    first_time_ = 1;
+    {
+      first_time_ = 1;
+    }
 
   return result;
 }
@@ -183,7 +193,7 @@ Peer_Handler::nonblk_put (ACE_Message_Block *mb)
   // <ACE_Message_Queue> and ask the <ACE_Reactor> to inform us (via
   // <handle_output>) when it is possible to try again.
 
-  ssize_t n = this->send (mb);
+  ssize_t const n = this->send (mb);
 
   if (n == -1)
     // -1 is returned only when things have really gone wrong (i.e.,
@@ -193,25 +203,29 @@ Peer_Handler::nonblk_put (ACE_Message_Block *mb)
     {
       // We didn't manage to send everything, so requeue.
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("queueing activated on handle %d to connection id %d\n"),
-                 this->get_handle (),
+                  ACE_TEXT ("queueing activated on handle %H to connection id %d\n"),
+                  this->get_handle (),
                   this->connection_id_));
 
       // Re-queue in *front* of the list to preserve order.
       if (this->msg_queue ()->enqueue_head
           (mb,
            (ACE_Time_Value *) &ACE_Time_Value::zero) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("enqueue_head")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("enqueue_head")),
+                            -1);
+        }
       // Tell ACE_Reactor to call us back when we can send again.
       if (ACE_Reactor::instance ()->schedule_wakeup
           (this, ACE_Event_Handler::WRITE_MASK) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("schedule_wakeup")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("schedule_wakeup")),
+                            -1);
+        }
       return 0;
     }
   else
@@ -224,7 +238,7 @@ Peer_Handler::nonblk_put (ACE_Message_Block *mb)
 int
 Peer_Handler::handle_output (ACE_HANDLE)
 {
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *mb {};
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("in handle_output\n")));
@@ -258,15 +272,17 @@ Peer_Handler::handle_output (ACE_HANDLE)
           if (this->msg_queue ()->is_empty ())
             {
               ACE_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("queue now empty on handle %d to connection id %d\n"),
+                          ACE_TEXT ("queue now empty on handle %H to connection id %d\n"),
                           this->get_handle (),
                           this->connection_id_));
 
               if (ACE_Reactor::instance ()->cancel_wakeup
                   (this, ACE_Event_Handler::WRITE_MASK) == -1)
-                ACE_ERROR ((LM_ERROR,
-                            ACE_TEXT ("%p\n"),
-                            ACE_TEXT ("cancel_wakeup")));
+                {
+                  ACE_ERROR ((LM_ERROR,
+                              ACE_TEXT ("%p\n"),
+                              ACE_TEXT ("cancel_wakeup")));
+                }
             }
         }
       return 0;
@@ -299,12 +315,14 @@ Peer_Handler::put (ACE_Message_Block *mb, ACE_Time_Value *)
 int
 Peer_Handler::send (ACE_Message_Block *mb)
 {
-  size_t len = mb->length ();
+  size_t const len = mb->length ();
 
-  ssize_t n = this->peer ().send (mb->rd_ptr (), len);
+  ssize_t const n = this->peer ().send (mb->rd_ptr (), len);
 
   if (n <= 0)
-    return errno == EWOULDBLOCK ? 0 : n;
+    {
+      return errno == EWOULDBLOCK ? 0 : n;
+    }
   else if (n < (ssize_t) len)
     {
       // Re-adjust pointer to skip over the part we did send.
@@ -332,18 +350,17 @@ Peer_Handler::send (ACE_Message_Block *mb)
 int
 Peer_Handler::recv (ACE_Message_Block *&mb)
 {
-  if (this->msg_frag_ == 0)
+  if (this->msg_frag_ == nullptr)
     // No existing fragment...
     ACE_NEW_RETURN (this->msg_frag_,
                     ACE_Message_Block (sizeof (Event)),
                     -1);
 
-  Event *event = (Event *) this->msg_frag_->rd_ptr ();
-  ssize_t header_received = 0;
+  Event * const event = reinterpret_cast<Event *> (this->msg_frag_->rd_ptr ());
+  ssize_t header_received {};
 
-  const size_t HEADER_SIZE = sizeof (Event_Header);
-  ssize_t header_bytes_left_to_read =
-    HEADER_SIZE - this->msg_frag_->length ();
+  size_t const HEADER_SIZE = sizeof (Event_Header);
+  ssize_t const header_bytes_left_to_read = HEADER_SIZE - this->msg_frag_->length ();
 
   if (header_bytes_left_to_read > 0)
     {
@@ -403,11 +420,10 @@ Peer_Handler::recv (ACE_Message_Block *&mb)
   // <event->header_.len_> we complete the
   // <data_bytes_left_to_read>...
 
-  ssize_t data_bytes_left_to_read =
-    ssize_t (event->header_.len_ - (msg_frag_->wr_ptr () - event->data_));
+  ssize_t const data_bytes_left_to_read = ssize_t (event->header_.len_ - (msg_frag_->wr_ptr () - event->data_));
 
   // peer().recv() should not be called when data_bytes_left_to_read is 0.
-  ssize_t data_received = !data_bytes_left_to_read ? 0 :
+  ssize_t const data_received = !data_bytes_left_to_read ? 0 :
     this->peer ().recv (this->msg_frag_->wr_ptr (),
                         data_bytes_left_to_read);
 
@@ -454,10 +470,12 @@ Peer_Handler::recv (ACE_Message_Block *&mb)
                   event->header_.len_,
                   data_received + header_received));
       if (Options::instance ()->enabled (Options::VERBOSE))
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("data_ = %*s\n"),
-                    event->header_.len_ - 2,
-                    event->data_));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("data_ = %*s\n"),
+                      event->header_.len_ - 2,
+                      event->data_));
+        }
       return data_received + header_received;
     }
 }
@@ -469,10 +487,12 @@ int
 Peer_Handler::handle_input (ACE_HANDLE sd)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("in handle_input, sd = %d\n"),
+              ACE_TEXT ("in handle_input, sd = %H\n"),
               sd));
   if (sd == ACE_STDIN) // Handle event from stdin.
-    return this->transmit_stdin ();
+    {
+      return this->transmit_stdin ();
+    }
   else
     // Perform the appropriate action depending on the state we are
     // in.
@@ -484,22 +504,25 @@ Peer_Handler::handle_input (ACE_HANDLE sd)
 int
 Peer_Handler::await_connection_id ()
 {
-  ssize_t n = this->peer ().recv (&this->connection_id_,
-                                  sizeof this->connection_id_);
+  ssize_t const n = this->peer ().recv (std::addressof (this->connection_id_), sizeof this->connection_id_);
 
-  if (n != (ssize_t) sizeof this->connection_id_)
+  if (n != static_cast<ssize_t> (sizeof this->connection_id_))
     {
       if (n == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("gatewayd has closed down unexpectedly\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("gatewayd has closed down unexpectedly\n")),
+                            -1);
+        }
       else
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p, bytes received on handle %d = %d\n"),
-                           ACE_TEXT ("recv"),
-                           this->get_handle (),
-                           n),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p, bytes received on handle %H = %d\n"),
+                             ACE_TEXT ("recv"),
+                             this->get_handle (),
+                             n),
+                            -1);
+        }
     }
   else
     {
@@ -511,10 +534,12 @@ Peer_Handler::await_connection_id ()
 
   // Subscribe for events if we're a Consumer.
   if (Options::instance ()->enabled (Options::CONSUMER_CONNECTOR))
-    this->subscribe ();
+    {
+      this->subscribe ();
+    }
 
   // No need to disconnect by timeout.
-  ACE_Reactor::instance ()->cancel_timer(this);
+  ACE_Reactor::instance ()->cancel_timer (this);
   // Transition to the action that waits for Peer events.
   this->do_action_ = &Peer_Handler::await_events;
 
@@ -530,10 +555,12 @@ Peer_Handler::await_connection_id ()
           (this,
            ACE_Reactor::instance (),
            ACE_Thread_Manager::instance ()) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%t) %p\n"),
-                           ACE_TEXT ("register_stdin_handler")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("(%t) %p\n"),
+                             ACE_TEXT ("register_stdin_handler")),
+                            -1);
+        }
 
       // Next time in await_connection_id(), I'll don't call
       // register_stdin_handler().
@@ -551,8 +578,8 @@ Peer_Handler::subscribe ()
                   ACE_Message_Block (sizeof (Event)),
                   -1);
 
-  Subscription *subscription =
-    (Subscription *) ((Event *) mb->rd_ptr ())->data_;
+  Subscription * const subscription =
+    reinterpret_cast<Subscription *> ((reinterpret_cast<Event *> (mb->rd_ptr ()))->data_);
   subscription->connection_id_ =
     Options::instance ()->connection_id ();
 
@@ -564,9 +591,9 @@ Peer_Handler::subscribe ()
 int
 Peer_Handler::await_events ()
 {
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *mb {};
 
-  ssize_t n = this->recv (mb);
+  ssize_t const n = this->recv (mb);
 
   switch (n)
     {
@@ -580,17 +607,19 @@ Peer_Handler::await_events ()
         // A short-read, we'll come back and finish it up later on!
         return 0;
       else
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("recv")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("recv")),
+                            -1);
+        }
       /* NOTREACHED */
     default:
       {
         // We got a valid event, so let's process it now!  At the
         // moment, we just print out the event contents...
 
-        Event *event = (Event *) mb->rd_ptr ();
+        Event * const event = reinterpret_cast<Event *> (mb->rd_ptr ());
         this->total_bytes_ += mb->length ();
 
         ACE_DEBUG ((LM_DEBUG,
@@ -599,10 +628,12 @@ Peer_Handler::await_events ()
                     event->header_.len_,
                     this->total_bytes_));
         if (Options::instance ()->enabled (Options::VERBOSE))
-          ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("data_ = %*s\n"),
-                      event->header_.len_ - 2,
-                      event->data_));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        ACE_TEXT ("data_ = %*s\n"),
+                        event->header_.len_ - 2,
+                        event->data_));
+          }
         mb->release ();
         return 0;
       }
@@ -612,8 +643,8 @@ Peer_Handler::await_events ()
 // Periodically send events via ACE_Reactor timer mechanism.
 
 int
-Peer_Handler::handle_timeout (const ACE_Time_Value &,
-                              const void *)
+Peer_Handler::handle_timeout (ACE_Time_Value const &,
+                              void const *)
 {
   // Shut down the handler.
   return this->handle_close ();
@@ -634,11 +665,10 @@ Peer_Handler::handle_close (ACE_HANDLE,
   if (this->get_handle () != ACE_INVALID_HANDLE)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("shutting down Peer on handle %d\n"),
+                  ACE_TEXT ("shutting down Peer on handle %H\n"),
                   this->get_handle ()));
 
-      ACE_Reactor_Mask mask =
-        ACE_Event_Handler::DONT_CALL | ACE_Event_Handler::READ_MASK;
+      ACE_Reactor_Mask const mask = ACE_Event_Handler::DONT_CALL | ACE_Event_Handler::READ_MASK;
 
       // Explicitly remove ourselves for ACE_STDIN (the <ACE_Reactor>
       // removes the HANDLE.  Note that <ACE_Event_Handler::DONT_CALL>
@@ -650,11 +680,13 @@ Peer_Handler::handle_close (ACE_HANDLE,
       // Deregister this handler with the ACE_Reactor.
       if (ACE_Reactor::instance ()->remove_handler
           (this, mask) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("handle = %d: %p\n"),
-                           this->get_handle (),
-                           ACE_TEXT ("remove_handler")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("handle = %H: %p\n"),
+                             this->get_handle (),
+                             ACE_TEXT ("remove_handler")),
+                            -1);
+        }
       // Close down the peer.
       this->peer ().close ();
     }
@@ -676,10 +708,12 @@ Peer_Acceptor::start (u_short port)
 
   // Call down to the <Acceptor::open> method.
   if (this->inherited::open (this->addr_) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("open")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("open")),
+                        -1);
+    }
   else if (this->acceptor ().get_local_addr (this->addr_) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("%p\n"),
@@ -692,16 +726,13 @@ Peer_Acceptor::start (u_short port)
   return 0;
 }
 
-Peer_Acceptor::Peer_Acceptor ()
-  : peer_handler_ (0)
-{
-}
+Peer_Acceptor::Peer_Acceptor () = default;
 
 int
 Peer_Acceptor::close ()
 {
   // Will trigger a delete.
-  if (this->peer_handler_ != 0)
+  if (this->peer_handler_ != nullptr)
     this->peer_handler_->destroy ();
 
   // Close down the base class.
@@ -729,8 +760,7 @@ Peer_Connector::open_connector (Peer_Handler *&peer_handler,
                   Peer_Handler,
                   -1);
 
-  ACE_INET_Addr addr (port,
-                      Options::instance ()->connector_host ());
+  ACE_INET_Addr const addr (port, Options::instance ()->connector_host ());
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("connecting to %s:%d\n"),
@@ -759,12 +789,16 @@ Peer_Connector::open (ACE_Reactor *, int)
   if (Options::instance ()->enabled (Options::SUPPLIER_CONNECTOR)
       && this->open_connector (this->supplier_peer_handler_,
                                Options::instance ()->supplier_connector_port ()) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (Options::instance ()->enabled (Options::CONSUMER_CONNECTOR)
       && this->open_connector (this->consumer_peer_handler_,
                                Options::instance ()->consumer_connector_port ()) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   return 0;
 }
@@ -773,10 +807,10 @@ int
 Peer_Factory::handle_signal (int signum, siginfo_t *, ucontext_t *)
 {
   if (signum != SIGPIPE)
-  {
-    // Shut down the main event loop.
+    {
+      // Shut down the main event loop.
     ACE_DEBUG((LM_NOTICE, ACE_TEXT ("Exit case signal\n"))); // Why do I exit?
-    ACE_Reactor::instance ()->end_reactor_event_loop();
+    ACE_Reactor::instance ()->end_reactor_event_loop ();
   }
 
   return 0;
@@ -794,12 +828,16 @@ Peer_Factory::info (ACE_TCHAR **strp, size_t length) const
   ACE_INET_Addr addr;
 
   if (this->consumer_acceptor_.acceptor ().get_local_addr (addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (addr.addr_to_string (consumer_addr_str,
                                 sizeof addr) == -1)
     return -1;
   else if (this->supplier_acceptor_.acceptor ().get_local_addr (addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (addr.addr_to_string (supplier_addr_str,
                                 sizeof addr) == -1)
     return -1;
@@ -812,9 +850,13 @@ Peer_Factory::info (ACE_TCHAR **strp, size_t length) const
     (buf, ACE_TEXT ("/tcp # Gateway traffic generator and data sink\n"));
 
   if (*strp == 0 && (*strp = ACE_OS::strdup (buf)) == 0)
-    return -1;
+    {
+      return -1;
+    }
   else
-    ACE_OS::strncpy (*strp, buf, length);
+    {
+      ACE_OS::strncpy (*strp, buf, length);
+    }
   return ACE_OS::strlen (buf);
 }
 
@@ -848,30 +890,36 @@ Peer_Factory::init (int argc, ACE_TCHAR *argv[])
 
   if (ACE_Reactor::instance ()->register_handler (sig_set,
                                                   this) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("register_handler")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("register_handler")),
+                        -1);
+    }
 
   if (Options::instance ()->enabled (Options::SUPPLIER_ACCEPTOR)
-      && this->supplier_acceptor_.start
-      (Options::instance ()->supplier_acceptor_port ()) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("Acceptor::open")),
-                      -1);
+      && this->supplier_acceptor_.start (Options::instance ()->supplier_acceptor_port ()) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("Acceptor::open")),
+                        -1);
+    }
   else if (Options::instance ()->enabled (Options::CONSUMER_ACCEPTOR)
-           && this->consumer_acceptor_.start
-           (Options::instance ()->consumer_acceptor_port ()) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("Acceptor::open")),
-                      -1);
+           && this->consumer_acceptor_.start (Options::instance ()->consumer_acceptor_port ()) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("Acceptor::open")),
+                        -1);
+    }
   else if (this->connector_.open () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("Connector::open")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("Connector::open")),
+                        -1);
+    }
   return 0;
 }
 

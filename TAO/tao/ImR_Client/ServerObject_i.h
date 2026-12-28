@@ -1,13 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    ServerObject_i.h
- *
+ *  @file ServerObject_i.h
  *  @author  Darrell Brunsch
  *  @author  Irfan Pyarali
  */
-// ===================================================================
 
 #ifndef TAO_SERVEROBJECT_I_H
 #define TAO_SERVEROBJECT_I_H
@@ -38,17 +33,21 @@ class TAO_IMR_Client_Export ServerObject_i
   : public POA_ImplementationRepository::ServerObject
 {
 public:
-  /// Constructor.
+  ServerObject_i () = delete;
+  ServerObject_i (ServerObject_i const &) = delete;
+  ServerObject_i &operator= (ServerObject_i const &) = delete;
+  ServerObject_i (ServerObject_i &&) = delete;
+  ServerObject_i &operator= (ServerObject_i &&) = delete;
   ServerObject_i (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa);
 
   /// Ping method.
-  void ping ();
+  void ping () override;
 
   /// Shutdown the server.
-  void shutdown ();
+  void shutdown () override;
 
   /// Returns the default POA for this servant.
-  PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
 protected:
   /// Our ORB.  We need this member in case we need to shutdown the

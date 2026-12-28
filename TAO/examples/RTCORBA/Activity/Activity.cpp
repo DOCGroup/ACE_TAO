@@ -1,4 +1,5 @@
 #include "Activity.h"
+#include <cstdio>
 #include "Thread_Task.h"
 #include "Job_i.h"
 #include "POA_Holder.h"
@@ -16,15 +17,13 @@
 #include "ace/Argv_Type_Converter.h"
 #include "ace/Signal.h"
 #include "ace/Reactor.h"
+#include <memory>
 
 
-//***************************************************************//
 extern "C" void handler (int)
 {
   ACE_Service_Config::reconfig_occurred (1);
 }
-
-//***************************************************************//
 
 Activity::Activity ()
   :builder_ (0),
@@ -108,9 +107,11 @@ Activity::resolve_naming_service ()
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       " (%P|%t) Unable to resolve the Naming Service.\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         " (%P|%t) Unable to resolve the Naming Service.\n"),
+                        -1);
+    }
 
   this->naming_ =
     CosNaming::NamingContextExt::_narrow (naming_obj.in ());
@@ -142,11 +143,13 @@ Activity::activate_job_list ()
       job = list[i];
 
       if (TAO_debug_level > 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "Activating job:%C\n", job->name ().c_str ()));
+      }
 
       // find your poa
       PortableServer::POA_var host_poa =
-        root_poa_->find_POA (job->poa ().c_str (), 0);
+        root_poa_->find_POA (job->poa ().c_str (), false);
 
       PortableServer::ServantBase_var servant_var (job);
 
@@ -161,7 +164,7 @@ Activity::activate_job_list ()
       CORBA::String_var ior =
         orb_->object_to_string (server.in ());
 
-      const ACE_CString &job_name = job->name ();
+      ACE_CString const &job_name = job->name ();
 
       CosNaming::Name_var name =
         this->naming_->to_name (job_name.c_str ());
@@ -173,7 +176,7 @@ Activity::activate_job_list ()
                   "Registered %C with the naming service\n",
                   job_name.c_str ()));
 
-      active_job_count_++;
+      ++active_job_count_;
     } /* while */
 }
 
@@ -181,11 +184,13 @@ void
 Activity::activate_schedule ()
 {
   TASK_LIST list;
-  int count = builder_->task_list (list);
+  int const count = builder_->task_list (list);
 
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG, "Activating schedule, task count = %d\n",
-                count));
+    {
+      ACE_DEBUG ((LM_DEBUG, "Activating schedule, task count = %d\n",
+                  count));
+    }
 
   ACE_NEW (barrier_, ACE_Barrier (count+1));
 
@@ -234,7 +239,7 @@ Activity::activate_schedule ()
 
       task->job (job.in ());
       task->activate_task (this->barrier_, this->priority_mapping_);
-      active_task_count_++;
+      ++active_task_count_;
 
       ACE_DEBUG ((LM_DEBUG, "Job %C scheduled\n", task->job ()));
     }
@@ -308,7 +313,9 @@ Activity::get_server_priority (CORBA::Object_ptr server)
   RTCORBA::PriorityModel priority_model =
     priority_policy->priority_model ();
   if (priority_model != RTCORBA::SERVER_DECLARED)
+  {
     return -1;
+  }
 
   // Return the server priority.
   return priority_policy->server_priority ();
@@ -320,7 +327,9 @@ Activity::run (int argc, ACE_TCHAR *argv[])
   this->init (argc, argv);
 
   if (this->resolve_naming_service () == -1)
+  {
     return;
+  }
 
   this->activate_poa_list ();
 
@@ -347,7 +356,7 @@ Activity::create_started_flag_file (int argc, ACE_TCHAR *argv[])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-  const ACE_TCHAR* current_arg = 0;
+  ACE_TCHAR const *current_arg {};
 
   while (arg_shifter.is_anything_left ())
     {
@@ -355,14 +364,14 @@ Activity::create_started_flag_file (int argc, ACE_TCHAR *argv[])
         {
           FILE *file = ACE_OS::fopen (current_arg, ACE_TEXT("w"));
 
-          if (file == 0)
+          if (file == nullptr)
             ACE_ERROR ((LM_ERROR,
                         "Unable to open %s for writing: %p\n",
                         current_arg));
 
-          ACE_OS::fprintf (file, "ignore");
+          std::fprintf (file, "ignore");
 
-          ACE_OS::fclose (file);
+          std::fclose (file);
 
           arg_shifter.consume_arg ();
         }
@@ -381,14 +390,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   ACE_Sig_Action sa ((ACE_SignalHandler) handler, SIGHUP);
 
   ACE_Timer_Heap timer_queue;
-  ACE_Reactor::instance ()->timer_queue (&timer_queue);
+  ACE_Reactor::instance ()->timer_queue (std::addressof (timer_queue));
 
   int rc = 0;
   try
     {
       ACTIVITY::instance()->run (argc, argv);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Caught exception:");
       rc = 1;

@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   EC_Gateway.h
- *
+ *  @file EC_Gateway.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -20,7 +17,6 @@
 
 #include "orbsvcs/RtecEventChannelAdminS.h"
 #include "orbsvcs/RtecEventCommS.h"
-
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -43,10 +39,7 @@ class TAO_RTEvent_Serv_Export TAO_EC_Gateway
   : public POA_RtecEventChannelAdmin::Observer
 {
 public:
-  /// Default constructor.
   TAO_EC_Gateway ();
-
-  /// Destructor
   virtual ~TAO_EC_Gateway ();
 
   /// The gateway must disconnect from all the relevant event channels,
@@ -58,7 +51,7 @@ public:
   RtecEventChannelAdmin::Observer_Handle observer_handle () const;
 
 private:
-  RtecEventChannelAdmin::Observer_Handle handle_;
+  RtecEventChannelAdmin::Observer_Handle handle_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

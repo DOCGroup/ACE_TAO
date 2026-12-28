@@ -1,5 +1,3 @@
-
-
 ============================ TAO Time Service==============================
 
 This is a complete implementation of the CORBA time service spec. The
@@ -92,5 +90,3 @@ Thanks to Brian Dance <Brian_Dance@UECCS.co.uk> for reporting this.
 Future Versions of the service could include other measures of inaccuracy too,
 say the one based on precision in the time reported by servers. In this case
 the servers will have to supply an estimate of inaccuracy in their times.
-
-

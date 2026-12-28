@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Pipe_Test.cpp
- *
- *  Tests the construction of multiple pipes in a process.
- *
+ *  @file Pipe_Test.cpp
+ *  @brief Tests the construction of multiple pipes in a process.
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Pipe.h"
@@ -70,7 +64,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 #ifdef ACE_HAS_PROCESS_SPAWN
 static void
 open_pipe (ACE_Pipe &pipe,
-      const char *name)
+      char const *name)
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("opening %C\n"), name));
   int result = pipe.open ();
@@ -81,7 +75,9 @@ open_pipe (ACE_Pipe &pipe,
   ACE_TEST_ASSERT (result == 1);
 
   if (close_pipe)
+  {
     pipe.close ();
+  }
 }
 #endif
 
@@ -125,7 +121,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
       ACE_exitcode status = 0;
 
-      for (int i = 0; i < ::iterations; i++)
+      for (int i = 0; i < ::iterations; ++i)
         {
           ACE_Process server;
 

@@ -1,16 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    initiator.h
+ *  @file initiator.h
  *
- *    This class implements a simple server for the
+ *    @brief This class implements a simple server for the
  *    Nested Upcalls - Triangle test
  *
  *  @author Michael Kircher
  */
-//=============================================================================
-
-
 #ifndef _TRIANGLE_TEST_INITITATOR_SERVER_H
 #define _TRIANGLE_TEST_INITITATOR_SERVER_H
 
@@ -34,11 +29,12 @@
 class Initiator_Server
 {
 public:
-  /// Default constructor
   Initiator_Server ();
-
-  /// Destructor
   ~Initiator_Server ();
+  Initiator_Server (Initiator_Server const &) = delete;
+  Initiator_Server (Initiator_Server &&) = delete;
+  Initiator_Server &operator= (Initiator_Server const &) = delete;
+  Initiator_Server &operator= (Initiator_Server &&) = delete;
 
   /// read in the IOR's for the two objects A and B
   int read_ior (ACE_TCHAR *filename, unsigned int A_B);
@@ -73,10 +69,10 @@ private:
   Initiator_i *initiator_i_ptr_;
 
   /// Number of commandline arguments.
-  int argc_;
+  int argc_ {};
 
   /// commandline arguments.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   /// IOR of my servant.
   CORBA::String_var str_;

@@ -8,21 +8,17 @@
 #include "Options_Parser.h"
 #include "orbsvcs/NotifyExtC.h"
 
-TAO_Notify_Tests_Periodic_Consumer_Command::TAO_Notify_Tests_Periodic_Consumer_Command ()
-{
-}
+TAO_Notify_Tests_Periodic_Consumer_Command::TAO_Notify_Tests_Periodic_Consumer_Command () = default;
 
-TAO_Notify_Tests_Periodic_Consumer_Command::~TAO_Notify_Tests_Periodic_Consumer_Command ()
-{
-}
+TAO_Notify_Tests_Periodic_Consumer_Command::~TAO_Notify_Tests_Periodic_Consumer_Command () = default;
 
-const char*
+char const *
 TAO_Notify_Tests_Periodic_Consumer_Command::get_name ()
 {
   return TAO_Notify_Tests_Periodic_Consumer_Command::name ();
 }
 
-const char*
+char const *
 TAO_Notify_Tests_Periodic_Consumer_Command::name ()
 {
   return TAO_Notify_Tests_Name::periodic_consumer_command;
@@ -67,15 +63,21 @@ TAO_Notify_Tests_Periodic_Consumer_Command::init (ACE_Arg_Shifter& arg_shifter)
 
           // create the consumer
           if (is_relay == 1)
-            consumer = new TAO_Notify_Tests_Relay_Consumer (relay_destination);
+            {
+              consumer = new TAO_Notify_Tests_Relay_Consumer (relay_destination);
+            }
           else if (is_direct == 1)
-            consumer = new TAO_Notify_Tests_Direct_Consumer ();
+            {
+              consumer = new TAO_Notify_Tests_Direct_Consumer ();
+            }
           else
+          {
             consumer = new TAO_Notify_Tests_Periodic_Consumer ();
+          }
 
           consumer->set_name (this->name_);
 
-         TAO_Notify_Tests_Activation_Manager* act_mgr = 0;
+         TAO_Notify_Tests_Activation_Manager* act_mgr {};
          LOOKUP_MANAGER->resolve (act_mgr);
 
          {
@@ -142,7 +144,7 @@ TAO_Notify_Tests_Periodic_Consumer_Command::init (ACE_Arg_Shifter& arg_shifter)
 TAO_Notify_Tests_Periodic_Consumer*
 TAO_Notify_Tests_Periodic_Consumer_Command::consumer ()
 {
-  TAO_Notify_Tests_Activation_Manager* act_mgr = 0;
+  TAO_Notify_Tests_Activation_Manager* act_mgr {};
 
   LOOKUP_MANAGER->resolve (act_mgr);
 
@@ -154,7 +156,9 @@ TAO_Notify_Tests_Periodic_Consumer_Command::consumer ()
   }
 
   if (consumer == 0)
+  {
     ACE_DEBUG ((LM_DEBUG, "Consumer %s not found by Lookup Manager\n", this->name_.c_str ()));
+  }
 
   return consumer;
 }
@@ -171,7 +175,9 @@ TAO_Notify_Tests_Periodic_Consumer_Command::handle_create ()
   TAO_Notify_Tests_Periodic_Consumer* consumer = this->consumer ();
 
   if (consumer == 0)
+  {
     return;
+  }
 
   consumer->connect ();
 
@@ -183,7 +189,9 @@ TAO_Notify_Tests_Periodic_Consumer_Command::handle_subscriptions ()
 {
   TAO_Notify_Tests_Periodic_Consumer* consumer= this->consumer ();
   if (consumer == 0)
+  {
     return;
+  }
 
   consumer->subscription_change (this->added_, this->removed_);
 }
@@ -193,7 +201,9 @@ TAO_Notify_Tests_Periodic_Consumer_Command::handle_disconnect ()
 {
   TAO_Notify_Tests_Periodic_Consumer* consumer= this->consumer ();
   if (consumer == 0)
+  {
     return;
+  }
 
   consumer->disconnect ();
 }
@@ -203,7 +213,9 @@ TAO_Notify_Tests_Periodic_Consumer_Command::handle_deactivate ()
 {
   TAO_Notify_Tests_Periodic_Consumer* consumer = this->consumer ();
   if (consumer == 0)
+  {
     return;
+  }
 
   consumer->deactivate ();
 }
@@ -214,7 +226,9 @@ TAO_Notify_Tests_Periodic_Consumer_Command::handle_status ()
   TAO_Notify_Tests_Periodic_Consumer* consumer = this->consumer ();
 
   if (consumer == 0)
+  {
     return;
+  }
 
   consumer->status ();
 }

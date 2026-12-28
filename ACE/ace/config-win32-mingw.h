@@ -1,5 +1,3 @@
-// -*- C++ -*-
-//
 // The following configuration file is designed to work for win32
 // platforms using gcc/g++ with mingw32 (http://www.mingw.org).
 //
@@ -81,6 +79,7 @@
 #define ACE_LACKS_LOCALTIME_R
 #define ACE_LACKS_GMTIME_R
 #define ACE_LACKS_ASCTIME_R
+#define ACE_LACKS_CTIME_R
 #define ACE_HAS_NONCONST_WCSDUP
 #define ACE_HAS_WINSOCK2_GQOS
 #define ACE_ISCTYPE_EQUIVALENT ::_isctype

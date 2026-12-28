@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file Messaging_PolicyFactory.h
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_MESSAGING_POLICY_FACTORY_H
 #define TAO_MESSAGING_POLICY_FACTORY_H
@@ -39,8 +33,15 @@ class TAO_Messaging_PolicyFactory
     public virtual ::CORBA::LocalObject
 {
 public:
-  virtual CORBA::Policy_ptr create_policy (CORBA::PolicyType type,
-                                           const CORBA::Any & value);
+  TAO_Messaging_PolicyFactory () = default;
+
+  TAO_Messaging_PolicyFactory (TAO_Messaging_PolicyFactory const &) = delete;
+  TAO_Messaging_PolicyFactory &operator= (TAO_Messaging_PolicyFactory const &) = delete;
+  TAO_Messaging_PolicyFactory (TAO_Messaging_PolicyFactory &&) = delete;
+  TAO_Messaging_PolicyFactory &operator= (TAO_Messaging_PolicyFactory &&) = delete;
+
+  CORBA::Policy_ptr create_policy (CORBA::PolicyType type,
+                                   CORBA::Any const &value) override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -1,23 +1,22 @@
-
-/* -*- c++ -*- */
-//=============================================================================
 /**
- *  @file    be_visitor_ami_pre_proc.h
+ *  @file be_visitor_ami_pre_proc.h
  *
- *  This visitor creates for AMI implied IDL constructs
+ *  @brief This visitor creates for AMI implied IDL constructs
  *  the appropriate AST (Abstract Syntax Tree) node,
  *  sets the corresponding interface or operation strategy
  *  on it and enteres the nodes into the AST.
  *
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_AMI_PRE_PROC_H
 #define TAO_BE_VISITOR_AMI_PRE_PROC_H
 
 #include "be_visitor_scope.h"
-#include "ace/SString.h"
+#include "ast_interface.h"
+
+#include <memory>
+#include <string>
 
 class AST_Type;
 
@@ -31,27 +30,27 @@ class AST_Type;
 class be_visitor_ami_pre_proc : public be_visitor_scope
 {
 private:
- typedef enum
- {
-   NORMAL,
-   GET_OPERATION,
-   SET_OPERATION
- } Operation_Kind;
+  enum class Operation_Kind
+  {
+    NORMAL,
+    GET,
+    SET
+  };
 
 public:
-  be_visitor_ami_pre_proc (be_visitor_context *ctx);
+  explicit be_visitor_ami_pre_proc (be_visitor_context *ctx);
 
-  virtual ~be_visitor_ami_pre_proc ();
+  ~be_visitor_ami_pre_proc () override;
 
-  virtual int visit_root (be_root *node);
+  int visit_root (be_root *node) override;
 
-  virtual int visit_module (be_module *node);
+  int visit_module (be_module *node) override;
 
-  virtual int visit_interface (be_interface *node);
+  int visit_interface (be_interface *node) override;
 
-  virtual int visit_operation (be_operation *node);
+  int visit_operation (be_operation *node) override;
 
-  virtual int visit_attribute (be_attribute *node);
+  int visit_attribute (be_attribute *node) override;
 
 private:
   /// create the reply handler interface
@@ -74,14 +73,14 @@ private:
                                       be_interface *reply_handler);
 
   /// specialized visit_scope
-  int visit_scope (be_scope *node);
+  int visit_scope (be_scope *node) override;
 
   /// concatenate the prefix, middle_name and suffix
   /// and store the result in desination.
-  int generate_name (ACE_CString &desintation,
-                     const char *prefix,
-                     const char *middle_name,
-                     const char *suffix);
+  int generate_name (std::string &destination,
+                     std::string const& prefix,
+                     std::string const& middle_name,
+                     std::string const& suffix);
 
   /// generate a get operation out of the attribute.
   be_operation *generate_get_operation (be_attribute *node);
@@ -90,8 +89,7 @@ private:
   be_operation *generate_set_operation (be_attribute *node);
 
   /// Create an inheritance list for the reply handler.
-  AST_Type **create_inheritance_list (be_interface *node,
-                                      long &n_parents);
+  AST_Type_List create_inheritance_list (be_interface *node);
 
   /// Generate an *A.idl file for AMI4CCM.
   int generate_ami4ccm_idl ();

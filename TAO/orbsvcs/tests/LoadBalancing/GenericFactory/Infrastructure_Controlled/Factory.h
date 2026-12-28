@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #ifndef FACTORY_H
 #define FACTORY_H
 
@@ -15,30 +14,33 @@ class Factory
   : public virtual POA_PortableGroup::GenericFactory
 {
 public:
-  /// Constructor
   Factory ();
+  Factory (Factory const &) = delete;
+  Factory &operator= (Factory const &) = delete;
+  Factory (Factory &&) = delete;
+  Factory &operator= (Factory &&) = delete;
   /// creates a Test::Simple servant reference.
   /// This reference is then passed as a FactoryInfos property
   /// when the LoadManager creates the object group.
   /// In this way, LoadManager can decide when to create the object group
   /// members.
 
-  virtual CORBA::Object_ptr create_object (
-      const char * type_id,
-      const PortableGroup::Criteria & the_criteria,
+  CORBA::Object_ptr create_object (
+      char const* type_id,
+      PortableGroup::Criteria const& the_criteria,
       PortableGroup::GenericFactory::FactoryCreationId_out
-        factory_creation_id);
+        factory_creation_id) override;
 
   /// The LoadManager is passed the FactoryCreationId, it received
   /// from the create_object () call.
   /// The LoadManager destroys the factory object created.
 
-  virtual void delete_object (
-      const PortableGroup::GenericFactory::FactoryCreationId &
-        factory_creation_id);
+  void delete_object (
+      PortableGroup::GenericFactory::FactoryCreationId const&
+        factory_creation_id) override;
 private:
   /// The factory creation id.
-  CORBA::ULong fcid_;
+  CORBA::ULong fcid_ {};
 
   /// Table that maps FactoryCreationId to Factory_Node
   Factory_Map factory_map_;

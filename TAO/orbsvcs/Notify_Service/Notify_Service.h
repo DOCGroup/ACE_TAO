@@ -1,15 +1,9 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   Notify_Service.h
- *
- * Notification Service front end.
- *
+ *  @file Notify_Service.h
+ * @brief Notification Service front end.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  *  @author Service options code by Wei Chiang <Wei.Chiang@nokia.com>.
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_SERVICE_H
 #define NOTIFY_SERVICE_H
@@ -35,14 +29,18 @@ class TAO_Notify_Service_Driver;
 class LoggingWorker : public ACE_Task_Base
 {
 public:
-  LoggingWorker (TAO_Notify_Service_Driver* ns);
-  virtual int svc ();
+  LoggingWorker (TAO_Notify_Service_Driver * ns);
+  LoggingWorker (LoggingWorker const &) = delete;
+  LoggingWorker (LoggingWorker &&) = delete;
+  LoggingWorker &operator= (LoggingWorker const &) = delete;
+  LoggingWorker &operator= (LoggingWorker &&) = delete;
+  int svc () override;
   void start ();
   void end ();
 private:
   ACE_Reactor logging_reactor_;
-  TAO_Notify_Service_Driver* ns_;
-  bool started_;
+  TAO_Notify_Service_Driver * ns_ {};
+  bool started_ {};
   long timer_id_;
 };
 
@@ -56,13 +54,17 @@ private:
 class Worker : public ACE_Task_Base
 {
 public:
-  /// ctor
-  Worker ();
+  Worker () = default;
+
+  Worker (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker &operator= (Worker &&) = delete;
 
   void orb (CORBA::ORB_ptr orb);
 
   /// The thread entry point.
-  virtual int svc ();
+  int svc () override;
 
 private:
   /// The orb
@@ -81,15 +83,18 @@ class TAO_Notify_Service_Export TAO_Notify_Service_Driver : public ACE_Service_O
 friend class LoggingWorker;
 
 public:
-  /// Constructor.
   TAO_Notify_Service_Driver ();
 
-  /// Destructor.
-  virtual ~TAO_Notify_Service_Driver ();
+  ~TAO_Notify_Service_Driver () override;
 
   /// Initializes the Service.
   /// Returns 0 on success, -1 on error.
-  virtual int init (int argc, ACE_TCHAR *argv[]);
+  TAO_Notify_Service_Driver (TAO_Notify_Service_Driver const &) = delete;
+  TAO_Notify_Service_Driver (TAO_Notify_Service_Driver &&) = delete;
+  TAO_Notify_Service_Driver &operator= (TAO_Notify_Service_Driver const &) = delete;
+  TAO_Notify_Service_Driver &operator= (TAO_Notify_Service_Driver &&) = delete;
+
+  int init (int argc, ACE_TCHAR * argv[]) override;
 
   /// run the Service.
   /// Returns 0 on success, -1 on error.
@@ -97,36 +102,36 @@ public:
 
   /// Shutdown the Service.
   /// Returns 0 on success, -1 on error.
-  virtual int fini ();
+  int fini () override;
 
 protected:
   /// initialize the ORB.
-  int init_ORB (int& argc, ACE_TCHAR *argv []);
+  int init_ORB (int & argc, ACE_TCHAR * argv []);
 
   /// initialize the dispatching ORB.
-  int init_dispatching_ORB (int& argc, ACE_TCHAR *argv []);
+  int init_dispatching_ORB (int & argc, ACE_TCHAR * argv []);
 
   /// Apply a relative round-trip timeout to the ORB
   void apply_timeout (CORBA::ORB_ptr orb);
 
-  TAO_Notify_Service* notify_service_;
+  TAO_Notify_Service * notify_service_ {};
 
   /// Resolve the naming service.
   int resolve_naming_service ();
 
   /// Parses the command line arguments.
-  int parse_args (int argc, ACE_TCHAR *argv []);
+  int parse_args (int argc, ACE_TCHAR * argv []);
 
   // = Data members
 
   /// true: this service is bootstrappable
-  bool bootstrap_;
+  bool bootstrap_ {};
 
   /// true: register itself with the name service
   bool use_name_svc_;
 
   /// File name where the IOR of the server object is stored.
-  const ACE_TCHAR *ior_output_file_name_;
+  ACE_TCHAR const * ior_output_file_name_ {};
 
   /// The Factory name.
   ACE_CString notify_factory_name_;
@@ -135,8 +140,8 @@ protected:
   ACE_Unbounded_Set <ACE_CString> notify_channel_name_;
 
   /// true: create an event channel and registers it with the Naming Service
-  /// with the name <notify_channel_name_>
-  bool register_event_channel_;
+  /// with the name @c notify_channel_name_.
+  bool register_event_channel_ {};
 
   /// The Factory.
   CosNotifyChannelAdmin::EventChannelFactory_var notify_factory_;
@@ -160,10 +165,10 @@ protected:
   int nthreads_;
 
   /// indicate that a separate ORB is used for dispatching events.
-  bool separate_dispatching_orb_;
+  bool separate_dispatching_orb_ {};
 
   /// The relative round-trip timeout
-  suseconds_t timeout_;
+  suseconds_t timeout_ {};
 
   /// Logging interval
   ACE_Time_Value logging_interval_;

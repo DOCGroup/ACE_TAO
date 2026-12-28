@@ -1,20 +1,15 @@
-
-//=============================================================================
 /**
- *  @file    any_op_ch.cpp
+ *  @file any_op_ch.cpp
  *
- *  Visitor generating code for Any operators for a valuetype in the client
+ *  @brief Visitor generating code for Any operators for a valuetype in the client
  *  header.
  *
  *  @author Jeff Parsons <parsons@cs.wustl.edu> Boris Kolpackov <bosk@ipmce.ru>
  */
-//=============================================================================
 
 #include "valuetype.h"
 
-// ***************************************************************************
 // Valuetype visitor for generating Any operator declarations.
-// ***************************************************************************
 
 be_visitor_valuetype_any_op_ch::be_visitor_valuetype_any_op_ch (
     be_visitor_context *ctx
@@ -23,9 +18,7 @@ be_visitor_valuetype_any_op_ch::be_visitor_valuetype_any_op_ch (
 {
 }
 
-be_visitor_valuetype_any_op_ch::~be_visitor_valuetype_any_op_ch ()
-{
-}
+be_visitor_valuetype_any_op_ch::~be_visitor_valuetype_any_op_ch () = default;
 
 int
 be_visitor_valuetype_any_op_ch::visit_valuetype (be_valuetype *node)
@@ -37,7 +30,7 @@ be_visitor_valuetype_any_op_ch::visit_valuetype (be_valuetype *node)
     }
 
   TAO_OutStream *os = this->ctx_->stream ();
-  const char *macro = this->ctx_->export_macro ();
+  std::string const macro = this->ctx_->export_macro ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -49,7 +42,7 @@ be_visitor_valuetype_any_op_ch::visit_valuetype (be_valuetype *node)
   *os << macro << " void operator<<= (::CORBA::Any &, " << node->name ()
       << " **); // non-copying" << be_nl;
 
-  *os << macro << " ::CORBA::Boolean operator>>= (const ::CORBA::Any &, "
+  *os << macro << " ::CORBA::Boolean operator>>= (::CORBA::Any const &, "
       << node->name () << " *&);";
 
   *os << be_global->anyops_versioning_end () << be_nl;

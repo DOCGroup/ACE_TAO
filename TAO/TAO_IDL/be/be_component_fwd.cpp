@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    be_component_fwd.cpp
+ *  @file be_component_fwd.cpp
  *
- *  Extension of class AST_ComponentFwd that provides additional means for C++
+ *  @brief Extension of class AST_ComponentFwd that provides additional means for C++
  *  mapping of a forward declared component.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "be_component_fwd.h"
 #include "be_visitor.h"
@@ -36,9 +33,7 @@ be_component_fwd::be_component_fwd (AST_Interface *dummy,
   this->size_type (AST_Type::VARIABLE);
 }
 
-be_component_fwd::~be_component_fwd ()
-{
-}
+be_component_fwd::~be_component_fwd () = default;
 
 void
 be_component_fwd::destroy ()

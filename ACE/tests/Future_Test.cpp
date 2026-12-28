@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    Future_Test.cpp
+ *  @file Future_Test.cpp
  *
- *  This example tests the ACE Future and illustrates an
+ *  @brief This example tests the ACE Future and illustrates an
  *  implementation of the Active Object pattern, which is described in
  *  the POSA2 book <www.dre.vanderbilt.edu/~schmidt/POSA/> and in a
  *  paper at <www.dre.vanderbilt.edu/~schmidt/PDF/Act-Obj.pdf>.  The
@@ -14,7 +12,6 @@
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author and Per Andersson <pera@ipso.se>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/OS_NS_string.h"
@@ -59,8 +56,7 @@ class Prime_Scheduler : public ACE_Task_Base
   friend class Method_Request_name;
   friend class Method_Request_end;
 public:
-  /// Constructor.
-  Prime_Scheduler (const ACE_TCHAR *,
+  Prime_Scheduler (ACE_TCHAR const *,
                    Prime_Scheduler * = nullptr);
 
   //FUZZ: disable check_for_lack_ACE_OS
@@ -71,34 +67,39 @@ public:
   /// Terminator.
   virtual int shutdown ();
 
-  /// Destructor.
   ~Prime_Scheduler () override;
 
-  // = These methods are part of the Active Object Proxy interface.
+  /// @name Active Object proxy methods
+  /// @{
   ACE_Future<u_long> work (u_long param, int count = 1);
-  ACE_Future<const ACE_TCHAR*> name ();
+  ACE_Future<ACE_TCHAR const *> name ();
   void end ();
+  /// @}
 
 protected:
   /// Runs the Prime_Scheduler's event loop, which dequeues
-  /// <Method_Requests> and dispatches them.
+  /// method requests and dispatches them.
   int svc () override;
 
-  // = These are the Servant methods that do the actual work.
+  /// @name Servant methods
+  /// @{
   u_long work_i (u_long, int);
-  const ACE_TCHAR *name_i ();
+  ACE_TCHAR const *name_i ();
+  /// @}
 
 private:
-  // = These are the <Prime_Scheduler> implementation details.
+  /// @name Prime_Scheduler implementation details
+  /// @{
   ACE_TCHAR *name_;
   ACE_Activation_Queue activation_queue_;
   Prime_Scheduler *scheduler_;
+  /// @}
 };
 
 /**
  * @class Method_Request_work
  *
- * @brief Reification of the <work> method.
+ * @brief Reification of the @c work() method.
  */
 class Method_Request_work : public ACE_Method_Request
 {
@@ -158,13 +159,12 @@ Method_Request_work::call ()
 /**
  * @class Method_Request_name
  *
- * @brief Reification of the <name> method.
+ * @brief Reification of the @c name() method.
  */
 class Method_Request_name : public ACE_Method_Request
 {
 public:
-  Method_Request_name (Prime_Scheduler *,
-                       ACE_Future<const ACE_TCHAR*> &);
+  Method_Request_name (Prime_Scheduler *, ACE_Future<ACE_TCHAR const *> &);
   ~Method_Request_name () override;
 
   /// This is the entry point into the Active Object method.
@@ -172,11 +172,10 @@ public:
 
 private:
   Prime_Scheduler *scheduler_;
-  ACE_Future<const ACE_TCHAR*> future_result_;
+  ACE_Future<ACE_TCHAR const *> future_result_;
 };
 
-Method_Request_name::Method_Request_name (Prime_Scheduler *new_scheduler,
-                                          ACE_Future<const ACE_TCHAR*> &new_result)
+Method_Request_name::Method_Request_name (Prime_Scheduler *new_scheduler, ACE_Future<ACE_TCHAR const *> &new_result)
   : scheduler_ (new_scheduler),
     future_result_ (new_result)
 {
@@ -201,7 +200,7 @@ Method_Request_name::call ()
 /**
  * @class Method_Request_end
  *
- * @brief Reification of the <end> method.
+ * @brief Reification of the @c end() method.
  */
 class Method_Request_end : public ACE_Method_Request
 {
@@ -219,9 +218,7 @@ Method_Request_end::Method_Request_end (Prime_Scheduler *scheduler)
 {
 }
 
-Method_Request_end::~Method_Request_end ()
-{
-}
+Method_Request_end::~Method_Request_end () = default;
 
 int
 Method_Request_end::call ()
@@ -231,8 +228,7 @@ Method_Request_end::call ()
   return -1;
 }
 
-// Constructor
-Prime_Scheduler::Prime_Scheduler (const ACE_TCHAR *newname,
+Prime_Scheduler::Prime_Scheduler (ACE_TCHAR const *newname,
                                   Prime_Scheduler *new_scheduler)
   : scheduler_ (new_scheduler)
 {
@@ -244,8 +240,6 @@ Prime_Scheduler::Prime_Scheduler (const ACE_TCHAR *newname,
               ACE_TEXT ("(%t) Prime_Scheduler %s created\n"),
               this->name_));
 }
-
-// Destructor
 
 Prime_Scheduler::~Prime_Scheduler ()
 {
@@ -260,7 +254,7 @@ Prime_Scheduler::~Prime_Scheduler ()
 int
 Prime_Scheduler::open (void *)
 {
-  task_count++;
+  ++task_count;
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Prime_Scheduler %s open\n"),
               this->name_));
@@ -276,7 +270,7 @@ Prime_Scheduler::shutdown ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Prime_Scheduler %s shutdown\n"),
               this->name_));
-  task_count--;
+  --task_count;
   return 0;
 }
 
@@ -289,13 +283,15 @@ Prime_Scheduler::svc ()
     {
       // Dequeue the next method request (we use an unique pointer in
       // case an exception is thrown in the <call>).
-      std::unique_ptr<ACE_Method_Request> mo (this->activation_queue_.dequeue ());
+      std::unique_ptr<ACE_Method_Request> const mo (this->activation_queue_.dequeue ());
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%t) calling method request\n")));
       // Call it.
       if (mo->call () == -1)
+      {
         break;
+      }
       // Destructor automatically deletes it.
     }
 
@@ -321,13 +317,13 @@ Prime_Scheduler::work_i (u_long param,
   return ACE::is_prime (param, 2, param / 2);
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 Prime_Scheduler::name_i ()
 {
   return this->name_;
 }
 
-ACE_Future<const ACE_TCHAR *>
+ACE_Future<ACE_TCHAR const *>
 Prime_Scheduler::name ()
 {
   if (this->scheduler_)
@@ -335,7 +331,7 @@ Prime_Scheduler::name ()
     return this->scheduler_->name ();
   else
     {
-      ACE_Future<const ACE_TCHAR*> new_future;
+      ACE_Future<ACE_TCHAR const *> new_future;
 
       // @@ What happens if new fails here?
       this->activation_queue_.enqueue
@@ -405,7 +401,7 @@ run_main (int, ACE_TCHAR *[])
   result = matias->open ();
   ACE_TEST_ASSERT (result != -1);
 
-  for (int i = 0; i < n_loops; i++)
+  for (int i = 0; i < n_loops; ++i)
     {
       {
         ACE_Future<u_long> fresulta;
@@ -413,7 +409,7 @@ run_main (int, ACE_TCHAR *[])
         ACE_Future<u_long> fresultc;
         ACE_Future<u_long> fresultd;
         ACE_Future<u_long> fresulte;
-        ACE_Future<const ACE_TCHAR *> fname;
+        ACE_Future<ACE_TCHAR const *> fname;
 
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("(%t) going to do a non-blocking call\n")));
@@ -428,8 +424,10 @@ run_main (int, ACE_TCHAR *[])
 
         // See if the result is available...
         if (fresulta.ready ())
-          ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%t) wow.. work is ready.....\n")));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        ACE_TEXT ("(%t) wow.. work is ready.....\n")));
+          }
 
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("(%t) non-blocking call done... now blocking...\n")));
@@ -468,7 +466,7 @@ run_main (int, ACE_TCHAR *[])
                     (u_int) resultd,
                     (u_int) resulte));
 
-        const ACE_TCHAR *name = nullptr;
+        ACE_TCHAR const *name {};
         fname.get (name);
 
         ACE_DEBUG ((LM_DEBUG,
@@ -512,14 +510,18 @@ run_main (int, ACE_TCHAR *[])
     ACE_Time_Value timeout (ACE_OS::gettimeofday () + ACE_Time_Value (10));
     int value = 0;
 
-    if (f1.get (value, &timeout) == 0
+    if (f1.get (value, std::addressof (timeout)) == 0
         && value == 100)
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Ace_Future<T>::Set followed by Ace_Future<T>::Get works.\n")));
+      {
+        ACE_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("Ace_Future<T>::Set followed by Ace_Future<T>::Get works.\n")));
+      }
     else
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("ACE_Future<T>::Set followed by Ace_Future<T>::Get does ")
-                  ACE_TEXT ("not work, broken Ace_Future<> implementation.\n")));
+      {
+        ACE_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("ACE_Future<T>::Set followed by Ace_Future<T>::Get does ")
+                    ACE_TEXT ("not work, broken Ace_Future<> implementation.\n")));
+      }
   }
 
   {
@@ -550,7 +552,7 @@ run_main (int, ACE_TCHAR *[])
     ACE_Time_Value timeout (ACE_OS::gettimeofday () + ACE_Time_Value (10));
 
     f1.set (100);
-    f1.get (value, &timeout);
+    f1.get (value, std::addressof (timeout));
 
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("1.\n")));
@@ -558,7 +560,7 @@ run_main (int, ACE_TCHAR *[])
       // Might delete the same data a couple of times.
       ACE_Future<int> f2 (f1);
       f1.set (100);
-      f1.get (value, &timeout);
+      f1.get (value, std::addressof (timeout));
     }
 
     ACE_DEBUG ((LM_DEBUG,
@@ -566,7 +568,7 @@ run_main (int, ACE_TCHAR *[])
     {
       ACE_Future<int> f2 (f1);
       f1.set (100);
-      f1.get (value, &timeout);
+      f1.get (value, std::addressof (timeout));
     }
 
     ACE_DEBUG ((LM_DEBUG,
@@ -574,21 +576,21 @@ run_main (int, ACE_TCHAR *[])
     {
       ACE_Future<int> f2 (f1);
       f1.set (100);
-      f1.get (value, &timeout);
+      f1.get (value, std::addressof (timeout));
     }
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("4.\n")));
     {
       ACE_Future<int> f2 (f1);
       f1.set (100);
-      f1.get (value, &timeout);
+      f1.get (value, std::addressof (timeout));
     }
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("5.\n")));
     {
       ACE_Future<int> f2 (90);
-      f2.get (value, &timeout);
-      f1.get (value, &timeout);
+      f2.get (value, std::addressof (timeout));
+      f1.get (value, std::addressof (timeout));
     }
   }
   ACE_DEBUG ((LM_DEBUG,

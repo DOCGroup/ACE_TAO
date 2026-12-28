@@ -1,16 +1,11 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    ntsvc.h
+ *  @file ntsvc.h
  *
- *    This is the definition of the sample NT Service class.  This example
+ *    @brief This is the definition of the sample NT Service class.  This example
  *    only runs on Win32 platforms.
  *
  *  @author Gonzalo Diethelm and Steve Huston
  */
-//=============================================================================
-
 
 #ifndef NTSVC_H_
 #define NTSVC_H_
@@ -28,26 +23,29 @@ class Service : public ACE_NT_Service
 {
 public:
   Service ();
+  ~Service () override;
+  Service (Service const &) = delete;
+  Service (Service &&) = delete;
+  Service &operator= (Service const &) = delete;
+  Service &operator= (Service &&) = delete;
 
-  ~Service ();
-
-  /// We override <handle_control> because it handles stop requests
+  /// We override @c handle_control() because it handles stop requests
   /// privately.
-  virtual void handle_control (DWORD control_code);
+  void handle_control (DWORD control_code) override;
 
-  /// We override <handle_exception> so a 'stop' control code can pop
+  /// We override @c handle_exception() so a 'stop' control code can pop
   /// the reactor off of its wait.
-  virtual int  handle_exception (ACE_HANDLE h);
+  int handle_exception (ACE_HANDLE h) override;
 
   /// This is a virtual method inherited from ACE_NT_Service.
-  virtual int svc ();
+  int svc () override;
 
   /// Where the real work is done:
-  virtual int handle_timeout (const ACE_Time_Value& tv,
-                              const void *arg = 0);
+  virtual int handle_timeout (ACE_Time_Value const& tv,
+                              void const *arg = nullptr);
 
 private:
-  typedef ACE_NT_Service inherited;
+  using inherited = ACE_NT_Service;
 
 private:
   int stop_;
@@ -58,7 +56,7 @@ private:
 // multiple threads.  The first reference to it at runtime creates it,
 // and the ACE_Object_Manager deletes it at run-down.
 
-typedef ACE_Singleton<Service, ACE_Mutex> SERVICE;
+using SERVICE = ACE_Singleton<Service, ACE_Mutex>;
 
 #endif /* ACE_WIN32 && !ACE_LACKS_WIN32_SERVICES */
 

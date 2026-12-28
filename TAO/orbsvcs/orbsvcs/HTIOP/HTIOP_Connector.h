@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    HTIOP_Connector.h
- *
- *  HTIOP specific connector processing
- *
+ *  @file HTIOP_Connector.h
+ *  @brief HTIOP specific connector processing
  *  @author Priyanka Gontla <gontla_p@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef HTIOP_CONNECTOR_H
 #define HTIOP_CONNECTOR_H
@@ -38,8 +31,6 @@ namespace ACE
 }
 ACE_END_VERSIONED_NAMESPACE_DECL
 
-// ****************************************************************
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
@@ -60,54 +51,52 @@ namespace TAO
     class HTIOP_Export Connector : public TAO_Connector
     {
     public:
-      typedef TAO_Connect_Concurrency_Strategy<Connection_Handler>
-      CONNECT_CONCURRENCY_STRATEGY;
+      using CONNECT_CONCURRENCY_STRATEGY = TAO_Connect_Concurrency_Strategy<Connection_Handler>;
 
-      typedef TAO_Connect_Creation_Strategy<Connection_Handler>
-      CONNECT_CREATION_STRATEGY;
+      using CONNECT_CREATION_STRATEGY = TAO_Connect_Creation_Strategy<Connection_Handler>;
 
-      /// Initialization and termination methods.
-      /// Constructor.
-      /// {@
+      /// @name Initialization and termination
+      /// @{
       Connector (ACE::HTBP::Environment *ht_env);
-
-      /// Destructor.
-      ~Connector ();
+      ~Connector () override;
+      Connector (Connector const&) = delete;
+      Connector (Connector&&) = delete;
+      Connector& operator= (Connector const&) = delete;
+      Connector& operator= (Connector&&) = delete;
 
       /// @}
-
 
       /// The TAO_Connector methods, please check the documentation on
       /// Transport_Connector.h
-      /// {@
-      int open (TAO_ORB_Core *orb_core);
-      int close ();
+      /// @{
+      int open (TAO_ORB_Core *orb_core) override;
+      int close () override;
 
-      TAO_Profile *create_profile (TAO_InputCDR& cdr);
+      TAO_Profile *create_profile (TAO_InputCDR& cdr) override;
 
-      virtual int check_prefix (const char *endpoint);
+      int check_prefix (char const *endpoint) override;
 
-      virtual char object_key_delimiter () const;
+      char object_key_delimiter () const override;
       /// @}
 
     protected:
-      // = The TAO_Connector methods, please check the documentation on
-      // Transport_Connector.h
-      int set_validate_endpoint (TAO_Endpoint *ep);
+      /// @name Additional TAO_Connector overrides
+      /// @{
+      int set_validate_endpoint (TAO_Endpoint *ep) override;
 
       TAO_Transport *make_connection (TAO::Profile_Transport_Resolver *r,
                                       TAO_Transport_Descriptor_Interface &desc,
-                                      ACE_Time_Value *timeout = 0);
-
+                                      ACE_Time_Value *timeout = nullptr) override;
 
       /// More TAO_Connector methods, please check the documentation on
       /// Transport_Connector.h
-      virtual TAO_Profile *make_profile ();
+      TAO_Profile *make_profile () override;
 
       /// Cancel the passed cvs handler from the connector
       /// Its not clear what it means to cancel in HTIOP, since there's no
       /// base connector.
-      virtual int cancel_svc_handler (TAO_Connection_Handler * svc_handler);
+      int cancel_svc_handler (TAO_Connection_Handler *svc_handler) override;
+      /// @}
 
     private:
       /// Return the remote endpoint, a helper function

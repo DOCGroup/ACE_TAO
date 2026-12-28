@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    test_dynany.cpp
- *
- *  Implementation of the basic test for simple DynAnys
- *
+ *  @file test_dynany.cpp
+ *  @brief Implementation of the basic test for simple DynAnys
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "tao/AnyTypeCode/AnyTypeCode_methods.h"
 #include "tao/AnyTypeCode/Any_Unknown_IDL_Type.h"
@@ -21,7 +17,7 @@
 
 #include <cstring>
 
-Test_DynAny::Test_DynAny (CORBA::ORB_var orb, int debug)
+Test_DynAny::Test_DynAny (CORBA::ORB_var orb, bool debug)
   : orb_ (orb),
     test_name_ (CORBA::string_dup ("test_dynany")),
     error_count_ (0),
@@ -35,7 +31,7 @@ Test_DynAny::~Test_DynAny ()
   this->test_name_ = 0;
 }
 
-const char*
+char const*
 Test_DynAny::test_name () const
 {
   return this->test_name_;
@@ -356,7 +352,7 @@ Test_DynAny::run_test ()
               malformed_output.write_octet (0x12);
             }
           TAO_InputCDR malformed_input (malformed_output);
-          TAO::Unknown_IDL_Type *malformed_impl = nullptr;
+          TAO::Unknown_IDL_Type *malformed_impl {};
           ACE_NEW_THROW_EX (malformed_impl,
                             TAO::Unknown_IDL_Type (small_fixed_tc.in (),
                                                    malformed_input),
@@ -571,7 +567,6 @@ Test_DynAny::run_test ()
           ++this->error_count_;
         }
 
-
       ACE_DEBUG ((LM_DEBUG,
                   "testing: constructor(TypeCode)/from_any/to_any\n"));
 
@@ -585,7 +580,7 @@ Test_DynAny::run_test ()
       CORBA::TypeCode_ptr out_tc;
       out_any2 >>= out_tc;
 
-      CORBA::Boolean equal = out_tc->equal (data.m_typecode1);
+      CORBA::Boolean const equal = out_tc->equal (data.m_typecode1);
 
       if (equal)
         {
@@ -596,7 +591,6 @@ Test_DynAny::run_test ()
         {
           ++this->error_count_;
         }
-
 
       fa2->destroy ();
       ftc2->destroy ();
@@ -643,7 +637,6 @@ Test_DynAny::run_test ()
           ++this->error_count_;
         }
 
-
       ACE_DEBUG ((LM_DEBUG,
                   "testing: constructor(TypeCode)/from_any/to_any\n"));
 
@@ -655,7 +648,7 @@ Test_DynAny::run_test ()
       analyzer.analyze (ftc3.in ());
       CORBA::Any_var out_any3 = ftc3->to_any ();
 
-      const CORBA::ShortSeq *outseq = 0;
+      CORBA::ShortSeq const* outseq {};
       out_any3.in () >>= outseq;
 
       good =
@@ -712,7 +705,7 @@ Test_DynAny::run_test ()
       good = good && !fa4->equal(fa5.in ());
 
       CORBA::ShortSeq ss6(data.m_shortseq1);
-      ss6[0]++;
+      ++ss6[0];
       CORBA::Any in6;
       in6 <<= ss6;
 
@@ -722,16 +715,13 @@ Test_DynAny::run_test ()
       // is not equal for different values
       good = good && !fa4->equal(fa6.in ());
 
-
       CORBA::Any in7;
       in7 <<= data.m_shortseq1;
       DynamicAny::DynAny_var fa7 =
         dynany_factory->create_dyn_any (in7);
 
-
       // is equal to identical sequence, not self
       good = good && fa4->equal(fa7.in ());
-
 
       if (good)
         {
@@ -742,9 +732,8 @@ Test_DynAny::run_test ()
         {
           ++this->error_count_;
         }
-
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ACE_ERROR ((LM_ERROR,
                   "fixed DynAny test failed during %C\n",

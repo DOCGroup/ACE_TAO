@@ -19,8 +19,8 @@ IOR_QUEUE ior_strs;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -49,7 +49,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int status = 0;
 
@@ -70,9 +70,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // IOR occurs during the various interceptions executed during
       // this test.
 
-      CORBA::Object_var object;
+      CORBA::Object_var object {};
 
-      if (ior_strs.size() > 1)
+      if (ior_strs.size () > 1)
       {
         // merge case
 
@@ -125,7 +125,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         // Create a merged set 1;
         object = iorm->merge_iors (iors);
 
-
         FT::TagFTGroupTaggedComponent ft_tag_component;
 
         // Property values
@@ -134,16 +133,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         ft_tag_component.object_group_ref_version = 0;
 
         // Domain id
-        const char *id = "iogr_testing";
+        char const *id = "iogr_testing";
         ft_tag_component.group_domain_id = id;
 
         // Object group id
-        ft_tag_component.object_group_id =
-          (CORBA::ULongLong) 10;
+        ft_tag_component.object_group_id = static_cast<CORBA::ULongLong> (10);
 
         // Version
         ft_tag_component.object_group_ref_version =
-          (CORBA::ULong) 5;
+          static_cast<CORBA::ULong> (5);
 
         // Construct the IOGR Property class
         TAO_FT_IOGR_Property iogr_prop (ft_tag_component);
@@ -168,8 +166,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         object = orb->string_to_object (ior->c_str());
       }
 
-      RolyPoly_var server =
-        RolyPoly::_narrow (object.in ());
+      RolyPoly_var const server = RolyPoly::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
       {
@@ -178,12 +175,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                           1);
       }
 
-      CORBA::Short number = 0;
+      CORBA::Short number {};
 
 
       for (int i = 1; i < 500; ++i)
       {
-        CORBA::String_var str;
+        CORBA::String_var str {};
 
         try
         {
@@ -197,7 +194,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           continue;
         }
 
-
         ACE_DEBUG ((LM_INFO,
                     "client: received %d\n",
                     number));
@@ -206,7 +202,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       server->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;

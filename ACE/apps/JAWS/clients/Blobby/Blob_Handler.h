@@ -1,17 +1,12 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    Blob_Handler.h
+ *  @file Blob_Handler.h
  *
- *   ACE_Blob_Handler is a base class for ACE_Blob_Reader and
+ *   @brief ACE_Blob_Handler is a base class for ACE_Blob_Reader and
  *   ACE_Blob_Writer which are created in response to calls to
  *   read/write, as appropriate
  *
  *  @author Prashant Jain and Sumedh Mungee
  */
-//=============================================================================
-
 
 #ifndef ACE_BLOB_HANDLER_H
 #define ACE_BLOB_HANDLER_H
@@ -32,10 +27,10 @@
  * @brief Blob is intended to provide application API to
  * classes that wish to do network i/o at a very
  * high level of abstraction.
- * = This class provides the ability to retrieve data from
- * the network, of specified length and offset, and potentially
- * use any protocol "under the hood" to do so. It currently
- * uses HTTP. See Blob_Handler also.
+ *
+ * This class retrieves data of a specified length and offset over the
+ * network. It can use any protocol internally; currently it uses HTTP.
+ * See also ACE_Blob.
  */
 class ACE_Blob_Handler : public ACE_Svc_Handler <ACE_SOCK_STREAM, ACE_NULL_SYNCH>
 {
@@ -52,28 +47,32 @@ public:
   /// returns the number of bytes read/written in the last operation.
   int byte_count ();
 
-  /// Activate this instance of the <ACE_Blob_Handler>
-  virtual int open (void * = 0);
+  /// Activate this instance of the @c ACE_Blob_Handler
+  int open (void * = nullptr) override;
 
   /// Close down the Blob
-  virtual int close (u_long flags = 0);
+  int close (u_long flags = 0) override;
 
-  ~ACE_Blob_Handler ();
+  ~ACE_Blob_Handler () override;
+  ACE_Blob_Handler (ACE_Blob_Handler const &) = delete;
+  ACE_Blob_Handler (ACE_Blob_Handler &&) = delete;
+  ACE_Blob_Handler &operator= (ACE_Blob_Handler const &) = delete;
+  ACE_Blob_Handler &operator= (ACE_Blob_Handler &&) = delete;
 
 protected:
   virtual int send_request ();
   virtual int receive_reply ();
 
-  ACE_Message_Block *mb_;
-  size_t length_;
-  size_t offset_;
+  ACE_Message_Block *mb_ {};
+  size_t length_ {};
+  size_t offset_ {};
   ACE_TCHAR *filename_;
-  int bytecount_;
+  int bytecount_ {};
   enum
   {
+    /// The handler assumes that the first 2048 bytes of a server response
+    /// contains the header
     MAX_HEADER_SIZE = 2048
-    // The handler assumes that the first 2048 bytes of a server response
-    // contains the header
   };
 };
 
@@ -84,14 +83,18 @@ public:
                    size_t length,
                    size_t offset,
                    ACE_TCHAR *filename,
-                   const char *request_prefix = "GET",
-                   const char *request_suffix = "HTTP/1.0\r\n\r\n");
+                   char const *request_prefix = "GET",
+                   char const *request_suffix = "HTTP/1.0\r\n\r\n");
+  ACE_Blob_Reader (ACE_Blob_Reader const &) = delete;
+  ACE_Blob_Reader (ACE_Blob_Reader &&) = delete;
+  ACE_Blob_Reader &operator= (ACE_Blob_Reader const &) = delete;
+  ACE_Blob_Reader &operator= (ACE_Blob_Reader &&) = delete;
 
 private:
-  int send_request ();
-  int receive_reply ();
-  const char *request_prefix_;
-  const char *request_suffix_;
+  int send_request () override;
+  int receive_reply () override;
+  char const *request_prefix_;
+  char const *request_suffix_;
 };
 
 class ACE_Blob_Writer : public ACE_Blob_Handler
@@ -101,14 +104,18 @@ public:
                    size_t length,
                    size_t offset,
                    ACE_TCHAR *filename,
-                   const char *request_prefix = "PUT",
-                   const char *request_suffix = "HTTP/1.0\nContent-length:");
+                   char const *request_prefix = "PUT",
+                   char const *request_suffix = "HTTP/1.0\nContent-length:");
+  ACE_Blob_Writer (ACE_Blob_Writer const &) = delete;
+  ACE_Blob_Writer (ACE_Blob_Writer &&) = delete;
+  ACE_Blob_Writer &operator= (ACE_Blob_Writer const &) = delete;
+  ACE_Blob_Writer &operator= (ACE_Blob_Writer &&) = delete;
 
 private:
-  int send_request ();
-  int receive_reply ();
-  const char *request_prefix_;
-  const char *request_suffix_;
+  int send_request () override;
+  int receive_reply () override;
+  char const *request_prefix_;
+  char const *request_suffix_;
 };
 
 #endif /* ACE_BLOB_HANDLER_H */

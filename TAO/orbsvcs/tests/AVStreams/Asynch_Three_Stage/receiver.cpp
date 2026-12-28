@@ -1,19 +1,20 @@
 #include "receiver.h"
 #include "ace/Get_Opt.h"
+#include <memory>
 
 // File handle of the file into which received data is written.
-static FILE *output_file = 0;
+static FILE *output_file {};
 
 // Flag to tell us if we are done or not.
-static int done=0;
+static int done {};
 
 int
-Receiver_StreamEndPoint::get_callback (const char *,
+Receiver_StreamEndPoint::get_callback (char const *,
                                        TAO_AV_Callback *&callback)
 {
   // Return the receiver application callback to the AVStreams for
   // future upcalls.
-  callback = &this->callback_;
+  callback = std::addressof (this->callback_);
   return 0;
 }
 
@@ -25,7 +26,7 @@ Receiver_Callback::Receiver_Callback ()
 int
 Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                                   TAO_AV_frame_info *,
-                                  const ACE_Addr &)
+                                  ACE_Addr const &)
 {
   //
   // Upcall from the AVStreams when there is data to be received from
@@ -35,19 +36,17 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
               "Receiver_Callback::receive_frame for frame %d\n",
               this->frame_count_++));
 
-  while (frame != 0)
+  while (frame != nullptr)
     {
       // Write the received data to the file.
-      size_t result =
-        ACE_OS::fwrite (frame->rd_ptr (),
-                        frame->length (),
-                        1,
-                        output_file);
+      size_t const result = ACE_OS::fwrite (frame->rd_ptr (), frame->length (), 1, output_file);
 
       if (result == frame->length ())
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Receiver_Callback::fwrite failed\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Receiver_Callback::fwrite failed\n"),
+                            -1);
+        }
 
       frame = frame->cont ();
     }
@@ -96,19 +95,23 @@ Receiver::init (int, ACE_TCHAR *[])
     this->reactive_strategy_.init (TAO_AV_CORE::instance ()->orb (),
                                    TAO_AV_CORE::instance ()->poa ());
   if (result != 0)
+  {
     return result;
+  }
 
   // Initialize the connection manager.
   result =
     this->connection_manager_.init (TAO_AV_CORE::instance ()->orb ());
   if (result != 0)
+  {
     return result;
+  }
 
   this->connection_manager_.load_ep_addr (ACE_TEXT_ALWAYS_CHAR (this->addr_file_.c_str ()));
 
   // Register the receiver mmdevice object with the ORB
   ACE_NEW_RETURN (this->mmdevice_,
-                  TAO_MMDevice (&this->reactive_strategy_),
+                  TAO_MMDevice (std::addressof (this->reactive_strategy_)),
                   -1);
 
   // Servant Reference Counting to manage lifetime
@@ -137,7 +140,7 @@ Receiver::parse_args (int argc, ACE_TCHAR *argv[])
                     argv,
                     "f:s:r:a:");
 
-  int c;
+  int c {};
   while ((c = opts ()) != -1)
     {
       switch (c)
@@ -199,38 +202,46 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int result =
         receiver.parse_args (argc, argv);
       if (result == -1)
+      {
         return -1;
+      }
 
       // Make sure we have a valid <output_file>
       output_file =
         ACE_OS::fopen (receiver.output_file_name ().c_str (),
                        "w");
       if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           "Cannot open output file %s\n",
-                           receiver.output_file_name ().c_str () ),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             "Cannot open output file %s\n",
+                             receiver.output_file_name ().c_str () ),
+                            -1);
+        }
 
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    "File Opened Successfully\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "File Opened Successfully\n"));
+        }
 
       result =
         receiver.init (argc, argv);
 
       if (result != 0)
-        return result;
-
-      ACE_Time_Value tv(0, 10000);
-      while(!done)
       {
-         orb->run (tv);
+        return result;
       }
+
+      ACE_Time_Value tv (0, 10000);
+      while (!done)
+        {
+          orb->run (tv);
+        }
 
       // Hack for now....
       ACE_OS::sleep (1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("receiver::init");
       return -1;

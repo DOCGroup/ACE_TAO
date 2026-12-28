@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    FixedDef_i.h
- *
- *  FixedDef servant class.
- *
+ *  @file FixedDef_i.h
+ *  @brief FixedDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_FIXEDDEF_I_H
 #define TAO_FIXEDDEF_I_H
@@ -39,25 +31,23 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IFRService_Export TAO_FixedDef_i : public virtual TAO_IDLType_i
 {
 public:
-  /// Constructor
-  TAO_FixedDef_i (TAO_Repository_i *repo);
+  explicit TAO_FixedDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_FixedDef_i ();
+  ~TAO_FixedDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 
   /// Remove the repository entry.
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual void destroy_i ();
-
-  /// From IDLType_i's pure virtual function.
-  virtual CORBA::TypeCode_ptr type ();
+  void destroy_i () override;
 
   /// From IDLType_i's pure virtual function.
-  virtual CORBA::TypeCode_ptr type_i ();
+  CORBA::TypeCode_ptr type () override;
+
+  /// From IDLType_i's pure virtual function.
+  CORBA::TypeCode_ptr type_i () override;
 
   virtual CORBA::UShort digits ();
 

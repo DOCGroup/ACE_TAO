@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    registration.cpp
+ *  @file registration.cpp
  *
- *  This test is used to measure the time it takes to register and
+ *  @brief This test is used to measure the time it takes to register and
  *  activate an object in the POA.
  *
  *  @author Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "testS.h"
 #include "tao/Server_Strategy_Factory.h"
@@ -17,6 +13,7 @@
 #include "ace/Profile_Timer.h"
 #include "ace/Get_Opt.h"
 #include "ace/Truncate.h"
+#include <memory>
 
 //
 // The following macros help take a very precise look into the
@@ -71,7 +68,7 @@ class test_i : public POA_test
 };
 
 // Program statics
-static int measure_reverse_map_effectiveness = 0;
+static int measure_reverse_map_effectiveness {};
 static u_long iterations = 1000;
 
 static int
@@ -122,7 +119,7 @@ print_stats (ACE_Profile_Timer::ACE_Elapsed_Time &elapsed_time)
       elapsed_time.user_time /= iterations;
       elapsed_time.system_time /= iterations;
 
-      double tmp = 1000 / elapsed_time.real_time;
+      double const tmp = 1000 / elapsed_time.real_time;
 
       ACE_DEBUG ((LM_DEBUG,
                   "\titerations\t = %d,\n"
@@ -137,10 +134,11 @@ print_stats (ACE_Profile_Timer::ACE_Elapsed_Time &elapsed_time)
                   tmp < 0.0 ? 0.0 : tmp));
     }
   else
-    ACE_ERROR ((LM_ERROR,
-                "\tNo time stats printed.  Zero iterations or error occurred.\n"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "\tNo time stats printed.  Zero iterations or error occurred.\n"));
+    }
 }
-
 
 //
 // Measures how well the reverse hash map works.
@@ -149,10 +147,10 @@ void
 reverse_map_effectiveness (test_i *servants)
 {
   // Size of the active object map
-  const TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters &parameters =
+  TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const& parameters =
     TAO_ORB_Core_instance ()->server_factory ()->active_object_map_creation_parameters ();
 
-  u_long active_object_map_size = parameters.active_object_map_size_;
+  u_long const active_object_map_size = parameters.active_object_map_size_;
 
   // Hash counters
   u_long *hash_counter = new u_long[active_object_map_size];
@@ -169,8 +167,10 @@ reverse_map_effectiveness (test_i *servants)
   // Calculate the effectiveness of the hash.
   for (i = 0; i < iterations; i++)
     {
-      u_long hash_index = ACE_Utils::truncate_cast<u_long> ((intptr_t)&servants[i]) % active_object_map_size;
-      hash_counter[hash_index]++;
+      u_long const hash_index =
+        ACE_Utils::truncate_cast<u_long> (reinterpret_cast<intptr_t> (std::addressof (servants[i])))
+        % active_object_map_size;
+      ++hash_counter[hash_index];
     }
 
   for (i = 0; i < active_object_map_size; i++)
@@ -190,7 +190,7 @@ class stats
 {
 public:
   stats (int quantify,
-         const char *test_name)
+         char const *test_name)
     : quantify_ (quantify),
       test_name_ (test_name)
   {
@@ -206,7 +206,6 @@ public:
 #endif /* USING_QUANTIFY */
       }
   }
-
   ~stats ()
   {
     if (this->quantify_)
@@ -229,12 +228,16 @@ public:
                 this->test_name_));
     print_stats (elapsed_time);
   }
+  stats (stats const&) = delete;
+  stats& operator= (stats const&) = delete;
+  stats (stats&&) = delete;
+  stats& operator= (stats&&) = delete;
 
 private:
   // Profile timer
   ACE_Profile_Timer timer_;
   int quantify_;
-  const char *test_name_;
+  char const *test_name_;
 };
 
 void
@@ -302,7 +305,7 @@ child_poa_testing (PortableServer::POA_ptr root_poa)
     for (i = 0; i < iterations; i++)
       {
         child_poa->activate_object_with_id (object_ids[i].in (),
-                                            &servants[i]);
+                                            std::addressof (servants[i]));
       }
   }
 
@@ -332,9 +335,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Initialize the ORB first.
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      int result = parse_args (argc, argv);
+      int const result = parse_args (argc, argv);
       if (result != 0)
+      {
         return result;
+      }
 
       // Obtain the RootPOA.
       CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
@@ -371,7 +376,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         for (i = 0; i < iterations; i++)
           {
             PortableServer::ObjectId_var id =
-              root_poa->activate_object (&servants[i]);
+              root_poa->activate_object (std::addressof (servants[i]));
             CORBA::Object_var object = root_poa->id_to_reference (id.in ());
             objects[i] = test::_narrow (object.in ());
           }
@@ -384,7 +389,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         for (i = 0; i < iterations; i++)
           {
-            object_ids[i] = root_poa->servant_to_id (&servants[i]);
+            object_ids[i] = root_poa->servant_to_id (std::addressof (servants[i]));
           }
       }
 

@@ -1,5 +1,3 @@
-
-
 This is a unit test for RTCORBA::ServerProtocolPolicy.
 
 Scenario:
@@ -17,7 +15,6 @@ To run (on Unix):
 -------
 $./server [-o <ior_file> -p <profile_id>]
 $./client [-k <ior>]
-
 
 Options:
 --------
@@ -58,7 +55,6 @@ General guidelines:
 3) See OMG Real-Time CORBA specification and TAO's Real-Time CORBA
    documentation for more information.
 
-
 Sample Run/Output (on Unix):
 ----------------
 * Server:
@@ -82,7 +78,6 @@ Activated as <IOR:000000000000000d49444c3a546573743a312e30000000000000000154414f
 
 Received request to shut down the ORB
 Server ORB event loop finished
-
 
 * Client (in a separate window):
 

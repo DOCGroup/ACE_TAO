@@ -1,21 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    http_handler.cpp
- *
+ *  @file http_handler.cpp
  *  @author James Hu
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_stdio.h"
+#include <cstring>
+#include <memory>
 #include "ace/OS_NS_string.h"
 #include "ace/Filecache.h"
 #include "http_handler.h"
-
-HTTP_Handler::HTTP_Handler ()
-{
-}
 
 HTTP_Handler::HTTP_Handler (const char * path)
 {
@@ -35,12 +28,14 @@ HTTP_Handler::HTTP_Handler (const char * path)
   // Find the filename.
   const char *last = ACE_OS::strrchr (path, '/');
 
-  if (last == 0)
+  if (last == nullptr)
     last = path;
   else if (last[1] == '\0')
     last = "index.html";
   else
-    last = last+1;
+    {
+      last = last+1;
+    }
 
   ACE_OS::sprintf (this->filename_, "%s", last);
 }
@@ -65,15 +60,15 @@ int
 HTTP_Handler::svc ()
 {
   static char buf[BUFSIZ];
-  int count = 0;
+  int count {};
 
   ACE_DEBUG ((LM_DEBUG, "[%t] sending request --\n%s", this->request_));
 
   this->peer ().send_n (this->request_, this->request_size_);
 
   // Read in characters until encounter \r\n\r\n
-  int done = 0;
-  char *contentlength;
+  int done {};
+  char *contentlength {};
 
   do
     {
@@ -84,18 +79,24 @@ HTTP_Handler::svc ()
 
           if (count < 2)
             continue;
-          done = ACE_OS::strcmp (buf + count - 4, "\n\n") == 0;
+          done = std::strcmp (buf + count - 4, "\n\n") == 0;
 
           if (done)
-            break;
+            {
+              break;
+            }
 
           if (count < 4)
-            continue;
+            {
+              continue;
+            }
 
-          done = ACE_OS::strcmp (buf + count - 4, "\r\n\r\n") == 0;
+          done = std::strcmp (buf + count - 4, "\r\n\r\n") == 0;
 
           if (done)
-            break;
+            {
+              break;
+            }
         }
 
       if (!done)
@@ -109,19 +110,18 @@ HTTP_Handler::svc ()
           else
             {
               last[0] = '\n';
-              count = ACE_OS::strlen (last);
-              ACE_OS::memmove (buf, last, count + 1);
+              count = std::strlen (last);
+              std::memmove (buf, last, count + 1);
             }
         }
       else
         {
-          contentlength = ACE_OS::strstr (buf, "\nContent-length:");
+          contentlength = std::strstr (buf, "\nContent-length:");
 
           if (!contentlength)
             contentlength =
               ACE_OS::strstr (buf, "\nContent-Length:");
         }
-
     }
   while (!done);
 
@@ -169,7 +169,7 @@ int
 HTTP_Connector::connect (const char * url)
 {
   char host[BUFSIZ];
-  u_short port;
+  u_short port {};
   char path[BUFSIZ];
 
   if (this->parseurl (url, host, &port, path) == -1)
@@ -181,7 +181,7 @@ HTTP_Connector::connect (const char * url)
     }
 
   HTTP_Handler hh (path);
-  HTTP_Handler *hhptr = &hh;
+  HTTP_Handler *hhptr = std::addressof (hh);
 
   // First check the cache.
   if (ACE_Filecache::instance ()->find (ACE_TEXT_CHAR_TO_TCHAR (hh.filename ())) == 0)

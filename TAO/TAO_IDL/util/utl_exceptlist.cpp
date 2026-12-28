@@ -83,9 +83,14 @@ UTL_ExceptList::UTL_ExceptList (AST_Type *s,
 {
 }
 
-// Get list item.
 AST_Type *
 UTL_ExceptList::head ()
+{
+  return this->pd_car_data;
+}
+
+AST_Type const *
+UTL_ExceptList::head () const
 {
   return this->pd_car_data;
 }
@@ -109,7 +114,7 @@ UTL_ExceptList::destroy ()
 UTL_ExceptList *
 UTL_ExceptList::copy ()
 {
-  UTL_ExceptList *retval = nullptr;
+  UTL_ExceptList *retval {};
   ACE_NEW_RETURN (retval,
                   UTL_ExceptList (this->pd_car_data,
                                   nullptr),
@@ -117,7 +122,7 @@ UTL_ExceptList::copy ()
 
   if (this->tail () != nullptr)
     {
-      retval->nconc ((UTL_ExceptList *) this->tail ()->copy ());
+      retval->nconc (static_cast<UTL_ExceptList *> (this->tail ()->copy ()));
     }
 
   return retval;
@@ -130,13 +135,13 @@ UTL_ExceptlistActiveIterator::UTL_ExceptlistActiveIterator (UTL_ExceptList *s)
 
 // Get current item.
 AST_Type *
-UTL_ExceptlistActiveIterator::item ()
+UTL_ExceptlistActiveIterator::item () const
 {
   if (source == nullptr)
     {
       return nullptr;
     }
 
-  return ((UTL_ExceptList *) source)->head ();
+  return static_cast<UTL_ExceptList *> (source)->head ();
 }
 

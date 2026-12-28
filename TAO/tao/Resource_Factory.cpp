@@ -38,17 +38,9 @@ TAO_Protocol_Item::factory (TAO_Protocol_Factory *factory,
   this->factory_owner_ = owner;
 }
 
-// **********************************************************************
+TAO_Resource_Factory::TAO_Resource_Factory () = default;
 
-// ********************************************************************
-
-TAO_Resource_Factory::TAO_Resource_Factory ()
-{
-}
-
-TAO_Resource_Factory::~TAO_Resource_Factory ()
-{
-}
+TAO_Resource_Factory::~TAO_Resource_Factory () = default;
 
 int
 TAO_Resource_Factory::use_locked_data_blocks () const
@@ -174,7 +166,6 @@ TAO_Resource_Factory::max_muxed_connections () const
 {
   return 0;
 }
-
 
 int
 TAO_Resource_Factory::get_parser_names (char **&, int &)

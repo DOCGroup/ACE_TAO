@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <memory>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Notify/MonitorControl/MonitorManager.h"
 
@@ -16,11 +17,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_MonitorManager::TAO_MonitorManager ()
-  : run_ (false)
-  , initialized_ (false)
-{
-}
+TAO_MonitorManager::TAO_MonitorManager () = default;
 
 int
 TAO_MonitorManager::init (int argc, ACE_TCHAR* argv[])
@@ -37,8 +34,8 @@ TAO_MonitorManager::init (int argc, ACE_TCHAR* argv[])
                     ACE_Get_Opt::PERMUTE_ARGS,
                     1);
 
-  static const ACE_TCHAR* orbarg = ACE_TEXT ("ORBArg");
-  static const ACE_TCHAR* nonamesvc = ACE_TEXT ("NoNameSvc");
+  static ACE_TCHAR const* orbarg = ACE_TEXT ("ORBArg");
+  static ACE_TCHAR const* nonamesvc = ACE_TEXT ("NoNameSvc");
   opts.long_option (orbarg, ACE_Get_Opt::ARG_REQUIRED);
   opts.long_option (nonamesvc, ACE_Get_Opt::NO_ARG);
 
@@ -112,7 +109,7 @@ TAO_MonitorManager::fini ()
 int
 TAO_MonitorManager::run ()
 {
-  bool activate = false;
+  bool activate {};
 
   {
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->task_.mutex_, -1);
@@ -132,7 +129,7 @@ TAO_MonitorManager::run ()
       }
   }
 
-  int status = 0;
+  int status {};
 
   if (activate)
     {
@@ -164,7 +161,7 @@ TAO_MonitorManager::shutdown ()
     ACE_Dynamic_Service<TAO_MonitorManager>::instance (
       TAO_NOTIFY_MONITOR_CONTROL_MANAGER);
 
-  if (monitor != 0)
+  if (monitor != nullptr)
     {
       monitor->fini ();
     }
@@ -234,7 +231,7 @@ TAO_MonitorManager::ORBTask::svc ()
                               1);
           }
 
-        iortable->bind(ACE_TEXT_ALWAYS_CHAR(mc_orb_name_.c_str()), ior.in ());
+        iortable->bind (ACE_TEXT_ALWAYS_CHAR (mc_orb_name_.c_str ()), ior.in ());
 
         if (this->use_name_svc_)
           {
@@ -242,15 +239,16 @@ TAO_MonitorManager::ORBTask::svc ()
             nc.init (this->orb_.in ());
             CosNaming::Name name (1);
             name.length (1);
-            name[0].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(mc_orb_name_.c_str()));
+            name[0].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (mc_orb_name_.c_str ()));
             nc->rebind (name, monitor.in ());
           }
 
         if (this->ior_output_.length () > 0)
           {
-            FILE* fp = ACE_OS::fopen (this->ior_output_.c_str (), "w");
+            std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
+              ACE_OS::fopen (this->ior_output_.c_str (), "w"), &ACE_OS::fclose);
 
-            if (fp == 0)
+            if (!ior_file)
               {
                 ORBSVCS_ERROR_RETURN ((LM_ERROR,
                                    ACE_TEXT ("(%P|%t) TAO_MonitorManager: "
@@ -260,8 +258,7 @@ TAO_MonitorManager::ORBTask::svc ()
               }
             else
               {
-                ACE_OS::fprintf (fp, "%s", ior.in ());
-                ACE_OS::fclose (fp);
+                ACE_OS::fprintf (ior_file.get (), "%s", ior.in ());
               }
           }
       }
@@ -286,7 +283,7 @@ TAO_MonitorManager::ORBTask::svc ()
       // Set to nil to avoid double shutdown in TAO_MonitorManager::fini()
       this->orb_ = CORBA::ORB::_nil ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       if (!CORBA::is_nil (this->orb_.in ()))
         {
@@ -328,7 +325,7 @@ TAO_MonitorManager::ORBTask::svc ()
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 
-typedef TAO_MonitorManager TAO_MonitorAndControl;
+using TAO_MonitorAndControl = TAO_MonitorManager;
 ACE_STATIC_SVC_DEFINE (TAO_MonitorAndControl,
                        ACE_TEXT (TAO_NOTIFY_MONITOR_CONTROL_MANAGER),
                        ACE_Service_Type::SERVICE_OBJECT,

@@ -1,18 +1,13 @@
-//=============================================================================
 /**
- *  @file    demux_test_server.cpp
- *
+ *  @file demux_test_server.cpp
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "demux_test_server.h"
 #include "tao/debug.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 
-// Constructor
 Demux_Test_Server::Demux_Test_Server ()
   : argc_ (0),
     argv_ (0),
@@ -26,7 +21,6 @@ Demux_Test_Server::Demux_Test_Server ()
 {
 }
 
-// destructor
 Demux_Test_Server::~Demux_Test_Server ()
 {
   ACE_OS::fclose (this->poa_fp_);
@@ -68,9 +62,11 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
       temp =
         this->orb_->resolve_initial_references ("RootPOA");
       if (CORBA::is_nil (temp.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P|%t) Unable to get root poa reference.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%P|%t) Unable to get root poa reference.\n"),
+                            1);
+        }
 
       this->root_poa_ =
         PortableServer::POA::_narrow (temp.in ());
@@ -100,10 +96,12 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
               "Before Parse Args\n"));
 
   if (this->parse_args () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%N:%l) Demux_Test_Server::init - "
-                       "parse_args failed\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%N:%l) Demux_Test_Server::init - "
+                         "parse_args failed\n"),
+                        -1);
+    }
 
   // init the Policies used by all the POAs
   CORBA::PolicyList policies (2);
@@ -134,7 +132,6 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
             this->root_poa_->create_id_assignment_policy (PortableServer::SYSTEM_ID);
         }
 
-
       // Choose the LifeSpan Policy. Default is PERSISTENT.
       if (this->use_transient_poas_)
         {
@@ -152,7 +149,6 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
           policies[1] =
             this->root_poa_->create_lifespan_policy (PortableServer::PERSISTENT);
         }
-
     }
   catch (const CORBA::Exception& ex)
     {
@@ -187,7 +183,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
   PortableServer::POA *prev_poa = this->root_poa_.in ();
   for (i = 0; i < this->num_POAs_; i++)
     {
-      char poa_name [128];
+      char poa_name [128] {};
 
       ACE_OS::memset (poa_name, 0, 128);
       int n_matched = fscanf (this->poa_fp_, "%s", poa_name);
@@ -214,7 +210,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
               // activate the object
               try
                 {
-                  Demux_Test_i * demux_test_i_ptr = 0;
+                  Demux_Test_i *demux_test_i_ptr {};
                   ACE_NEW_RETURN (demux_test_i_ptr,
                                   Demux_Test_i,
                                   -1);
@@ -255,7 +251,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
 
               try
                 {
-                  Demux_Test_i * demux_test_i_ptr;
+                  Demux_Test_i *demux_test_i_ptr {};
                   ACE_NEW_RETURN (demux_test_i_ptr,
                                   Demux_Test_i (this->child_poa_[i].in ()),
                                   -1);
@@ -278,7 +274,6 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
                   // Get Object reference for demux_test_i impl object.
                   CORBA::Object_var demux_var = demux_test_i_ptr->_this ();
 
-
                   CORBA::String_var ior = this->orb_->object_to_string
                     (demux_var.in ());
 
@@ -290,9 +285,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
                   ex._tao_print_exception ("object_to_string");
                   throw;
                 }
-
             }// end of if (!use_user_id_)
-
         } // j loop
 
       prev_poa = this->child_poa_[i].in ();
@@ -329,14 +322,16 @@ Demux_Test_Server::parse_args ()
     switch (c)
       {
       case 'd':  // debug flag
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'f':
         this->ior_fp_ = ACE_OS::fopen (get_opts.opt_arg (), "w");
         if (this->ior_fp_ == 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to open %s for writing: %p\n",
-                             get_opts.opt_arg ()), -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to open %s for writing: %p\n",
+                               get_opts.opt_arg ()), -1);
+          }
         break;
       case 'o':
         this->num_objs_ = ACE_OS::atoi (get_opts.opt_arg ());
@@ -385,8 +380,10 @@ Demux_Test_Server::parse_args ()
       // open default IOR file
       this->ior_fp_ = ACE_OS::fopen ("ior.dat", "w");
       if (this->ior_fp_ == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Unable to open file ior.dat for writing\n"), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Unable to open file ior.dat for writing\n"), -1);
+        }
     }
   return 0;
 }
@@ -397,10 +394,12 @@ Demux_Test_Server::init_naming_service ()
 {
   // Initialize the naming services
   if (this->my_name_client_.init (this->orb_.in ()) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       " (%P|%t) Unable to initialize "
-                       "the ACE_Naming_Client.\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         " (%P|%t) Unable to initialize "
+                         "the ACE_Naming_Client.\n"),
+                        -1);
+    }
 
   // success
   return 0;

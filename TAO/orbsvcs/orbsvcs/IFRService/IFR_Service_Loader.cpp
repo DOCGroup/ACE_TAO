@@ -1,12 +1,9 @@
-// ================================================================
-// DESCRIPTION
-//   This class allows for dynamically loading
-//   the IFR Service.
-//
-// AUTHORS
-//   Jaiganesh Balasubramanian <jai@doc.ece.uci.edu>
-//   Priyanka Gontla <pgontla@ece.uci.edu>
-// ================================================================
+/**
+ * @file IFR_Service_Loader.cpp
+ * @brief Loads the IFR Service dynamically.
+ * @author Jaiganesh Balasubramanian <jai@doc.ece.uci.edu>
+ * @author Priyanka Gontla <pgontla@ece.uci.edu>
+ */
 
 #include "orbsvcs/IFRService/IFR_Service_Loader.h"
 #include "ace/Dynamic_Service.h"
@@ -14,15 +11,9 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_IFR_Service_Loader::TAO_IFR_Service_Loader ()
-{
-  // Constructor
-}
+TAO_IFR_Service_Loader::TAO_IFR_Service_Loader () = default;
 
-TAO_IFR_Service_Loader::~TAO_IFR_Service_Loader ()
-{
-  // Destructor
-}
+TAO_IFR_Service_Loader::~TAO_IFR_Service_Loader () = default;
 
 int
 TAO_IFR_Service_Loader::init (int argc,
@@ -41,7 +32,7 @@ TAO_IFR_Service_Loader::init (int argc,
       CORBA::Object_var object =
         this->create_object (orb.in (), argc, argv);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       // @@ Should we log this???
       return -1;

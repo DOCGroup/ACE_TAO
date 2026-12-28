@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   ESF_Peer_Workers.h
- *
+ *  @file ESF_Peer_Workers.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  *  http://doc.ece.uci.edu/~coryan/ESF/index.html
@@ -33,13 +30,11 @@ class TAO_ESF_Peer_Connected : public TAO_ESF_Worker<PROXY>
 public:
   TAO_ESF_Peer_Connected (PEER *peer);
 
-  void work (PROXY *proxy);
+  void work (PROXY *proxy) override;
 
 private:
-  PEER* peer_;
+  PEER *peer_;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_ESF_Peer_Reconnected
@@ -54,14 +49,16 @@ class TAO_ESF_Peer_Reconnected : public TAO_ESF_Worker<PROXY>
 {
 public:
   TAO_ESF_Peer_Reconnected (PEER *peer);
+  TAO_ESF_Peer_Reconnected (TAO_ESF_Peer_Reconnected const &) = delete;
+  TAO_ESF_Peer_Reconnected (TAO_ESF_Peer_Reconnected &&) = delete;
+  TAO_ESF_Peer_Reconnected &operator= (TAO_ESF_Peer_Reconnected const &) = delete;
+  TAO_ESF_Peer_Reconnected &operator= (TAO_ESF_Peer_Reconnected &&) = delete;
 
-  void work (PROXY *proxy);
+  void work (PROXY *proxy) override;
 
 private:
-  PEER* peer_;
+  PEER *peer_;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_ESF_Peer_Disconnected
@@ -76,11 +73,15 @@ class TAO_ESF_Peer_Disconnected : public TAO_ESF_Worker<PROXY>
 {
 public:
   TAO_ESF_Peer_Disconnected (PEER *peer);
+  TAO_ESF_Peer_Disconnected (TAO_ESF_Peer_Disconnected const &) = delete;
+  TAO_ESF_Peer_Disconnected (TAO_ESF_Peer_Disconnected &&) = delete;
+  TAO_ESF_Peer_Disconnected &operator= (TAO_ESF_Peer_Disconnected const &) = delete;
+  TAO_ESF_Peer_Disconnected &operator= (TAO_ESF_Peer_Disconnected &&) = delete;
 
-  void work (PROXY *proxy);
+  void work (PROXY *proxy) override;
 
 private:
-  PEER* peer_;
+  PEER *peer_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

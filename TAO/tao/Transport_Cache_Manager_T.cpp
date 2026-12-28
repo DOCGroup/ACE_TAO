@@ -3,10 +3,12 @@
 #include "tao/Connection_Purging_Strategy.h"
 #include "tao/Client_Strategy_Factory.h"
 #include "tao/Condition.h"
+#include "tao/GIOP_Message_Base.h"
 #include "tao/Wait_Strategy.h"
 #include "ace/ACE.h"
 #include "ace/Reactor.h"
 #include "ace/Lock_Adapter_T.h"
+#include <memory>
 #include <vector>
 
 #if !defined (__ACE_INLINE__)
@@ -83,7 +85,7 @@ namespace TAO
       {
         ACE_Time_Value const interval (this->idle_scan_interval_);
         this->idle_scan_timer_id_ = this->reactor_.schedule_timer (
-          &this->idle_scanner_, nullptr, interval, interval);
+          std::addressof (this->idle_scanner_), nullptr, interval, interval);
         if (this->idle_scan_timer_id_ == -1)
           {
             if (TAO_debug_level > 0)
@@ -202,7 +204,7 @@ namespace TAO
       for (HASH_MAP_ITER iter = this->cache_map_.begin ();
            iter != this->cache_map_.end ();)
         {
-          HASH_MAP_ENTRY * const entry = &(*iter);
+          HASH_MAP_ENTRY * const entry = std::addressof (*iter);
           transport_type * const transport = entry->int_id_.transport ();
           ++iter;
 
@@ -226,10 +228,19 @@ namespace TAO
           {
             TAOLIB_DEBUG ((LM_DEBUG,
               ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T::")
-              ACE_TEXT ("purge_idle_transports, closing idle Transport[%d]\n"),
+              ACE_TEXT ("purge_idle_transports, closing idle Transport[%B]\n"),
               transport->id ()));
           }
-        transport->close_connection ();
+        if (transport->opened_as () == TAO_SERVER_ROLE)
+          {
+            TAO_GIOP_Message_Version version;
+            transport->out_stream ().get_version (version);
+            transport->messaging_object ()->send_close_connection (version, transport);
+          }
+        else
+          {
+            transport->close_connection ();
+          }
       }
   }
 
@@ -273,19 +284,19 @@ namespace TAO
        {
          TAOLIB_DEBUG ((LM_INFO,
             ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T::bind_i, ")
-            ACE_TEXT ("Transport[%d] @ hash:index{%d:%d}\n"),
+            ACE_TEXT ("Transport[%B] @ hash:index{%d:%d}\n"),
             int_id.transport ()->id (),
             ext_id.hash (),
             ext_id.index ()));
        }
 
     // Get the entry too
-    HASH_MAP_ENTRY *entry = nullptr;
+    HASH_MAP_ENTRY *entry {};
 
     // Update the purging strategy information while we
     // are holding our lock
     this->purging_strategy_->update_item (*(int_id.transport ()));
-    int retval = 0;
+    int retval {};
     bool more_to_do = true;
     while (more_to_do)
       {
@@ -319,11 +330,13 @@ namespace TAO
                     entry->item ().recycle_state (int_id.recycle_state ());
                     if (TAO_debug_level > 9 &&
                         entry->item ().is_connected () != int_id.is_connected ())
-                      TAOLIB_DEBUG ((LM_DEBUG,
-                                  ACE_TEXT ("TAO (%P|%t) - Transport_Cache_")
-                                  ACE_TEXT ("Manager::bind_i, Updating existing ")
-                                  ACE_TEXT ("entry sets is_connected to %C\n"),
-                                  (int_id.is_connected () ? "true" : "false")));
+                      {
+                        TAOLIB_DEBUG ((LM_DEBUG,
+                                       ACE_TEXT ("TAO (%P|%t) - Transport_Cache_")
+                                       ACE_TEXT ("Manager::bind_i, Updating existing ")
+                                       ACE_TEXT ("entry sets is_connected to %C\n"),
+                                       (int_id.is_connected () ? "true" : "false")));
+                      }
 
                     entry->item ().is_connected (int_id.is_connected ());
                     retval = 0;
@@ -336,7 +349,7 @@ namespace TAO
                     {
                       TAOLIB_DEBUG ((LM_DEBUG,
                         ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T::bind_i, ")
-                        ACE_TEXT ("Unable to bind Transport[%d] @ hash:index{%d:%d}. ")
+                        ACE_TEXT ("Unable to bind Transport[%B] @ hash:index{%d:%d}. ")
                         ACE_TEXT ("Trying with a new index\n"),
                         int_id.transport ()->id (),
                         ext_id.hash (),
@@ -362,7 +375,7 @@ namespace TAO
           {
             TAOLIB_DEBUG ((LM_INFO,
               ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T::bind_i: ")
-              ACE_TEXT ("Success Transport[%d] @ hash:index{%d:%d}. ")
+              ACE_TEXT ("Success Transport[%B] @ hash:index{%d:%d}. ")
               ACE_TEXT ("Cache size is [%d]\n"),
               int_id.transport ()->id (),
               ext_id.hash (),
@@ -411,10 +424,12 @@ namespace TAO
                                        ACE_Event_Handler::DONT_CALL) == -1)
                   {
                     if (TAO_debug_level > 0)
-                      TAOLIB_ERROR ((LM_ERROR,
-                                  ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T[%d]")
-                                  ACE_TEXT ("::find_transport, remove_handler failed\n"),
-                                  transport->id ()));
+                      {
+                        TAOLIB_ERROR ((LM_ERROR,
+                                       ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T[%B]")
+                                       ACE_TEXT ("::find_transport, remove_handler failed\n"),
+                                       transport->id ()));
+                      }
                   }
                 else
                   {
@@ -438,10 +453,10 @@ namespace TAO
 
     // Make a temporary object. It does not do a copy.
     Cache_ExtId key (prop);
-    HASH_MAP_ENTRY *entry = nullptr;
+    HASH_MAP_ENTRY *entry {};
     busy_count = 0;
-    int cache_status = 0;
-    HASH_MAP_ENTRY *found_entry = nullptr;
+    int cache_status {};
+    HASH_MAP_ENTRY *found_entry {};
 
     // loop until we find a usable transport, or until we've checked
     // all cached entries for this endpoint
@@ -462,7 +477,7 @@ namespace TAO
                   {
                     TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T::find_i, ")
-                      ACE_TEXT ("found available Transport[%d] @hash:index {%d:%d}\n"),
+                      ACE_TEXT ("found available Transport[%B] @hash:index {%d:%d}\n"),
                       entry->item ().transport ()->id (),
                       entry->ext_id_.hash (),
                       entry->ext_id_.index ()));
@@ -474,7 +489,7 @@ namespace TAO
                   {
                     TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T::find_i, ")
-                      ACE_TEXT ("found connecting Transport[%d] @hash:index {%d:%d}\n"),
+                      ACE_TEXT ("found connecting Transport[%B] @hash:index {%d:%d}\n"),
                       entry->item ().transport ()->id (),
                       entry->ext_id_.hash (),
                       entry->ext_id_.index ()));
@@ -499,7 +514,7 @@ namespace TAO
                   {
                     TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T::find_i, ")
-                      ACE_TEXT ("found busy Transport[%d] @hash:index {%d:%d}\n"),
+                      ACE_TEXT ("found busy Transport[%B] @hash:index {%d:%d}\n"),
                       entry->item ().transport ()->id (),
                       entry->ext_id_.hash (),
                       entry->ext_id_.index ()
@@ -562,7 +577,7 @@ namespace TAO
   int
   Transport_Cache_Manager_T<TT, TRDT, PSTRAT>::close_i (Connection_Handler_Set &handlers)
   {
-    HASH_MAP_ITER end_iter = this->cache_map_.end ();
+    HASH_MAP_ITER const end_iter = this->cache_map_.end ();
 
     for (HASH_MAP_ITER iter = this->cache_map_.begin ();
          iter != end_iter;
@@ -589,7 +604,7 @@ namespace TAO
   Transport_Cache_Manager_T<TT, TRDT, PSTRAT>::blockable_client_transports_i (
     Connection_Handler_Set &h)
   {
-    HASH_MAP_ITER end_iter = this->cache_map_.end ();
+    HASH_MAP_ITER const end_iter = this->cache_map_.end ();
 
     for (HASH_MAP_ITER iter = this->cache_map_.begin ();
          iter != end_iter;
@@ -626,12 +641,12 @@ namespace TAO
 
   template <typename TT, typename TRDT, typename PSTRAT>
   bool
-  Transport_Cache_Manager_T<TT, TRDT, PSTRAT>::is_entry_available_i (const HASH_MAP_ENTRY &entry)
+  Transport_Cache_Manager_T<TT, TRDT, PSTRAT>::is_entry_available_i (HASH_MAP_ENTRY const &entry)
   {
-    Cache_Entries_State entry_state = entry.int_id_.recycle_state ();
+    Cache_Entries_State const entry_state = entry.int_id_.recycle_state ();
     bool result = (entry_state == ENTRY_IDLE_AND_PURGABLE);
 
-    if (result && entry.int_id_.transport () != 0)
+    if (result && entry.int_id_.transport () != nullptr)
     {
       // if it's not connected, it's not available
       result = entry.int_id_.is_connected ();
@@ -655,7 +670,7 @@ namespace TAO
   Transport_Cache_Manager_T<TT, TRDT, PSTRAT>::is_entry_purgable_i (HASH_MAP_ENTRY &entry)
   {
     Cache_Entries_State const entry_state = entry.int_id_.recycle_state ();
-    transport_type* transport = entry.int_id_.transport ();
+    transport_type * const transport = entry.int_id_.transport ();
     bool const result = (entry_state == ENTRY_IDLE_AND_PURGABLE ||
                          entry_state == ENTRY_PURGABLE_BUT_NOT_IDLE)
                          && transport->can_be_purged ();
@@ -675,12 +690,12 @@ namespace TAO
 
   template <typename TT, typename TRDT, typename PSTRAT>
   bool
-  Transport_Cache_Manager_T<TT, TRDT, PSTRAT>::is_entry_connecting_i (const HASH_MAP_ENTRY &entry)
+  Transport_Cache_Manager_T<TT, TRDT, PSTRAT>::is_entry_connecting_i (HASH_MAP_ENTRY const &entry)
   {
-    Cache_Entries_State entry_state = entry.int_id_.recycle_state ();
+    Cache_Entries_State const entry_state = entry.int_id_.recycle_state ();
     bool result = (entry_state == ENTRY_CONNECTING);
 
-    if (!result && entry.int_id_.transport () != 0)
+    if (!result && entry.int_id_.transport () != nullptr)
       {
         // if we're not connected, that counts, too.
         // Can this happen?  Not sure <wilsond@ociweb.com>
@@ -724,7 +739,7 @@ namespace TAO
   int
   Transport_Cache_Manager_T<TT, TRDT, PSTRAT>::purge ()
   {
-    typedef ACE_Unbounded_Set<transport_type*> transport_set_type;
+    using transport_set_type = ACE_Unbounded_Set<transport_type *>;
     transport_set_type transports_to_be_closed;
 
     {
@@ -736,7 +751,7 @@ namespace TAO
       // Only call close_entries () if sorted_set != 0.  It takes
       // control of sorted_set and cleans up any allocated memory.  If
       // sorted_set == 0, then there is nothing to de-allocate.
-      if (sorted_set != 0)
+      if (sorted_set != nullptr)
         {
           // BEGIN FORMER close_entries
           // Calculate the number of entries to purge, when we have
@@ -753,13 +768,13 @@ namespace TAO
                 sorted_size));
             }
 
-          int count = 0;
+          int count {};
 
-          for (int i = 0; count < amount && i < sorted_size; ++i)
+          for (int i {}; count < amount && i < sorted_size; ++i)
             {
               if (this->is_entry_purgable_i (*sorted_set[i]))
                 {
-                  transport_type* transport = sorted_set[i]->int_id_.transport ();
+                  transport_type * const transport = sorted_set[i]->int_id_.transport ();
                   sorted_set[i]->int_id_.recycle_state (ENTRY_BUSY);
                   transport->add_reference ();
 
@@ -767,7 +782,7 @@ namespace TAO
                     {
                       TAOLIB_DEBUG ((LM_INFO,
                         ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T::purge, ")
-                        ACE_TEXT ("Purgable Transport[%d] found in ")
+                        ACE_TEXT ("Purgable Transport[%B] found in ")
                         ACE_TEXT ("cache\n"),
                         transport->id ()));
                     }
@@ -778,7 +793,7 @@ namespace TAO
                         {
                           TAOLIB_ERROR ((LM_ERROR,
                             ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T")
-                            ACE_TEXT ("::purge, Unable to add transport[%d] ")
+                            ACE_TEXT ("::purge, Unable to add transport[%B] ")
                             ACE_TEXT ("on the to-be-closed set, so ")
                             ACE_TEXT ("it will not be purged\n"),
                             transport->id ()));
@@ -803,7 +818,7 @@ namespace TAO
         typename transport_set_type::iterator it (transports_to_be_closed);
         while (! it.done ())
           {
-            transport_type *transport = *it;
+            transport_type * const transport = *it;
 
             it.advance ();
 
@@ -869,11 +884,11 @@ namespace TAO
   Transport_Cache_Manager_T<TT, TRDT, PSTRAT>::
     fill_set_i (DESCRIPTOR_SET& sorted_set)
   {
-    int current_size = 0;
+    int current_size {};
     int const cache_maximum = this->purging_strategy_->cache_maximum ();
 
-    // set sorted_set to 0.  This signifies nothing to purge.
-    sorted_set = 0;
+    // Set sorted_set to nullptr. This signifies nothing to purge.
+    sorted_set = nullptr;
 
     // Do we need to worry about cache purging?
     if (cache_maximum >= 0)
@@ -894,9 +909,9 @@ namespace TAO
 
             HASH_MAP_ITER iter = this->cache_map_.begin ();
 
-            for (int i = 0; i < current_size; ++i)
+            for (int i {}; i < current_size; ++i)
               {
-                sorted_set[i] = &(*iter);
+                sorted_set[i] = std::addressof (*iter);
                 ++iter;
               }
 

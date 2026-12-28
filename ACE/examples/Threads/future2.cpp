@@ -1,14 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    future2.cpp
+ *  @file future2.cpp
  *
- *  This example tests the ACE Future.
+ *  @brief This example tests the ACE Future.
  *
- *  @author Andres Kruse <Andres.Kruse@cern.ch> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>                   and "Method_Request_work".                 - make the methods "work_i" and "name_i" private                  the tests so they are more modular.
+ *  @author Andres Kruse <Andres.Kruse@cern.ch> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
+ *          and "Method_Request_work".
+ *          - make the methods "work_i" and "name_i" private
+ *          - make the tests more modular.
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_time.h"
@@ -25,7 +24,7 @@
 
 #if defined (ACE_HAS_THREADS)
 
-typedef ACE_Atomic_Op<ACE_Thread_Mutex, int> ATOMIC_INT;
+using ATOMIC_INT = ACE_Atomic_Op<ACE_Thread_Mutex, int>;
 
 // a counter for the tasks..
 static ATOMIC_INT scheduler_open_count (0);
@@ -47,28 +46,33 @@ class Scheduler : public ACE_Task_Base
   friend class Method_Request_name;
   friend class Method_Request_end;
 public:
-  Scheduler (const char *, Scheduler * = 0);
-  virtual ~Scheduler ();
+  Scheduler (const char *, Scheduler * = nullptr);
+  ~Scheduler () override;
+  Scheduler (Scheduler const &) = delete;
+  Scheduler (Scheduler &&) = delete;
+  Scheduler &operator= (Scheduler const &) = delete;
+  Scheduler &operator= (Scheduler &&) = delete;
 
   //FUZZ: disable check_for_lack_ACE_OS
   /// The method that is used to start the active object.
   ///FUZZ: enable check_for_lack_ACE_OS
-  virtual int open (void *args = 0);
+  int open (void *args = nullptr) override;
 
-  // = Here are the methods exported by the class. They return an
-  // <ACE_Future>.
+  /// @name Future-returning methods
+  /// @{
   ACE_Future<u_long> work (u_long param, int count = 1);
   ACE_Future<char*> name ();
   void end ();
+  /// @}
 
 private:
   //FUZZ: disable check_for_lack_ACE_OS
   /// Should not be accessible from outside...  (use end () instead).
   ///FUZZ: enable check_for_lack_ACE_OS
-  virtual int close (u_long flags = 0);
+  int close (u_long flags = 0) override;
 
   /// Here the actual servicing of all requests is happening..
-  virtual int svc ();
+  int svc () override;
 
   // = Implementation methods.
   u_long work_i (u_long, int);
@@ -76,29 +80,33 @@ private:
 
   char *name_;
   ACE_Activation_Queue activation_queue_;
-  Scheduler *scheduler_;
+  Scheduler *scheduler_ {};
 };
 
 /**
  * @class Method_Request_work
  *
- * @brief Reification of the <work> method.
+ * @brief Reification of the @c work() method.
  */
 class Method_Request_work : public ACE_Method_Request
 {
 public:
   Method_Request_work (Scheduler *, u_long, int, ACE_Future<u_long> &);
-  virtual ~Method_Request_work ();
-  virtual int call ();
+  ~Method_Request_work () override;
+  Method_Request_work (Method_Request_work const &) = delete;
+  Method_Request_work (Method_Request_work &&) = delete;
+  Method_Request_work &operator= (Method_Request_work const &) = delete;
+  Method_Request_work &operator= (Method_Request_work &&) = delete;
+  int call () override;
 
 private:
-  Scheduler *scheduler_;
-  u_long param_;
-  int count_;
+  Scheduler *scheduler_ {};
+  u_long param_ {};
+  int count_ {};
   ACE_Future<u_long> future_result_;
 };
 
-Method_Request_work::Method_Request_work (Scheduler* new_Scheduler,
+Method_Request_work::Method_Request_work (Scheduler *new_Scheduler,
                                         u_long new_param,
                                         int new_count,
                                         ACE_Future<u_long> &new_result)
@@ -109,9 +117,7 @@ Method_Request_work::Method_Request_work (Scheduler* new_Scheduler,
 {
 }
 
-Method_Request_work::~Method_Request_work ()
-{
-}
+Method_Request_work::~Method_Request_work () = default;
 
 int
 Method_Request_work::call ()
@@ -122,20 +128,23 @@ Method_Request_work::call ()
 /**
  * @class Method_Request_name
  *
- * @brief Reification of the <name> method.
+ * @brief Reification of the @c name() method.
  */
 class Method_Request_name : public ACE_Method_Request
 {
 public:
   Method_Request_name (Scheduler *, ACE_Future<char*> &);
-  virtual ~Method_Request_name ();
-  virtual int call ();
+  ~Method_Request_name () override;
+  Method_Request_name (Method_Request_name const &) = delete;
+  Method_Request_name (Method_Request_name &&) = delete;
+  Method_Request_name &operator= (Method_Request_name const &) = delete;
+  Method_Request_name &operator= (Method_Request_name &&) = delete;
+  int call () override;
 
 private:
-  Scheduler *scheduler_;
+  Scheduler *scheduler_ {};
   ACE_Future<char*> future_result_;
 };
-
 
 Method_Request_name::Method_Request_name (Scheduler *new_scheduler,
                                         ACE_Future<char*> &new_result)
@@ -161,21 +170,24 @@ Method_Request_name::call ()
 /**
  * @class Method_Request_end
  *
- * @brief Reification of the <end> method.
+ * @brief Reification of the @c end() method.
  */
 class Method_Request_end : public ACE_Method_Request
 {
 public:
   Method_Request_end (Scheduler *new_Scheduler): scheduler_ (new_Scheduler) {}
-  virtual ~Method_Request_end () {}
-  virtual int call () { return -1; }
+  ~Method_Request_end () override = default;
+  Method_Request_end (Method_Request_end const &) = delete;
+  Method_Request_end (Method_Request_end &&) = delete;
+  Method_Request_end &operator= (Method_Request_end const &) = delete;
+  Method_Request_end &operator= (Method_Request_end &&) = delete;
+  int call () override { return -1; }
 
 private:
   /// Keep track of our scheduler.
   Scheduler *scheduler_;
 };
 
-// constructor
 Scheduler::Scheduler (const char *newname, Scheduler *new_Scheduler)
 {
   ACE_NEW (this->name_, char[ACE_OS::strlen (newname) + 1]);
@@ -184,7 +196,6 @@ Scheduler::Scheduler (const char *newname, Scheduler *new_Scheduler)
   ACE_DEBUG ((LM_DEBUG, " (%t) Scheduler %s created\n", this->name_));
 }
 
-// Destructor
 Scheduler::~Scheduler ()
 {
   ACE_DEBUG ((LM_DEBUG, " (%t) Scheduler %s will be destroyed\n", this->name_));
@@ -219,7 +230,9 @@ Scheduler::svc ()
       ACE_DEBUG ((LM_DEBUG, " (%t) calling method object\n"));
       // Call it.
       if (mo->call () == -1)
+      {
         break;
+      }
       // Smart pointer destructor automatically deletes mo.
     }
 
@@ -248,7 +261,7 @@ Scheduler::name_i ()
 {
   char *the_name;
 
-  ACE_NEW_RETURN (the_name, char[ACE_OS::strlen (this->name_) + 1], 0);
+  ACE_NEW_RETURN (the_name, char[ACE_OS::strlen (this->name_) + 1], nullptr);
   ACE_OS::strcpy (the_name, this->name_);
 
   return the_name;
@@ -286,7 +299,9 @@ ACE_Future<u_long>
 Scheduler::work (u_long newparam, int newcount)
 {
   if (this->scheduler_)
-    return this->scheduler_->work (newparam, newcount);
+    {
+      return this->scheduler_->work (newparam, newcount);
+    }
   else
     {
       ACE_Future<u_long> new_future;
@@ -367,7 +382,7 @@ test_active_object (int n_iterations)
   // loop 1:
   // do the same test but with the schedulers
   // activated
-  for (int i = 0; i < 2; i++)
+  for (int i = 0; i < 2; ++i)
     {
       if (i == 1)
         {
@@ -383,19 +398,25 @@ test_active_object (int n_iterations)
       if (i == 0)
         {
           if (!fresulta.ready ())
+          {
             ACE_DEBUG ((LM_DEBUG," (%t) ERROR: worker A is should be ready!!!\n"));
+          }
           if (!fresultb.ready ())
+          {
             ACE_DEBUG ((LM_DEBUG," (%t) ERROR: worker B is should be ready!!!\n"));
+          }
           if (!fresultc.ready ())
+          {
             ACE_DEBUG ((LM_DEBUG," (%t) ERROR: worker C is should be ready!!!\n"));
+          }
         }
 
       // When the workers are active we will block here until the
       // results are available.
 
-      u_long resulta = fresulta;
-      u_long resultb = fresultb;
-      u_long resultc = fresultc;
+      u_long const resulta = fresulta;
+      u_long const resultb = fresultb;
+      u_long const resultc = fresultc;
 
       ACE_Future<char *> fnamea = worker_a->name ();
       ACE_Future<char *> fnameb = worker_b->name ();
@@ -451,14 +472,18 @@ test_cancellation (int n_iterations)
   fresulta.cancel (10);
 
   if (!fresulta.ready ())
+  {
     ACE_DEBUG ((LM_DEBUG," (%t) ERROR: future A is should be ready!!!\n"));
+  }
 
   u_long resulta = fresulta;
 
   ACE_DEBUG ((LM_DEBUG, " (%t) cancelled result %u\n", (u_int) resulta));
 
   if (resulta != 10)
+  {
     ACE_DEBUG ((LM_DEBUG, " (%t) cancelled result should be 10!!\n", resulta));
+  }
 
   resulta = fresultb;
 
@@ -476,7 +501,7 @@ test_timeout (int n_iterations)
   ACE_NEW (worker_a, Scheduler ("worker A"));
   worker_a->open ();
 
-  ACE_Future<u_long> fresulta = worker_a->work (9013, 2 * n_iterations);
+  ACE_Future<u_long> const fresulta = worker_a->work (9013, 2 * n_iterations);
 
   // Should immediately return... and we should see an error...
   ACE_Time_Value *delay;
@@ -486,9 +511,13 @@ test_timeout (int n_iterations)
   fresulta.get (resulta, delay);
 
   if (fresulta.ready ())
-    ACE_DEBUG ((LM_DEBUG," (%t) ERROR: future A is should not be ready!!!\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG," (%t) ERROR: future A is should not be ready!!!\n"));
+    }
   else
+  {
     ACE_DEBUG ((LM_DEBUG," (%t) timed out on future A\n"));
+  }
 
   // now we wait until we are done...
   fresulta.get (resulta);
@@ -501,7 +530,7 @@ test_timeout (int n_iterations)
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  int n_iterations = determine_iterations ();
+  int const n_iterations = determine_iterations ();
 
   test_active_object (n_iterations);
   test_cancellation (n_iterations);

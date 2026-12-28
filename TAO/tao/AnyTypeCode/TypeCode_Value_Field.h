@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    TypeCode_Value_Field.h
- *
- *  Header file for @c TAO::TypeCode::Value_Field type.
- *
+ *  @file TypeCode_Value_Field.h
+ *  @brief Header file for @c TAO::TypeCode::Value_Field type.
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_TYPECODE_VALUE_FIELD_H
 #define TAO_TYPECODE_VALUE_FIELD_H
@@ -30,7 +24,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace CORBA
 {
   class TypeCode;
-  typedef TypeCode* TypeCode_ptr;
+  using TypeCode_ptr = TypeCode*;
 }
 
 namespace TAO

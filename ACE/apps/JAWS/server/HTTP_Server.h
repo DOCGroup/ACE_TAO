@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    HTTP_Server.h
- *
+ *  @file HTTP_Server.h
  *  @author James Hu
  */
-//=============================================================================
-
 
 #ifndef HTTP_SERVER_H
 #define HTTP_SERVER_H
@@ -36,12 +30,12 @@ class ACE_Proactor;
 ACE_END_VERSIONED_NAMESPACE_DECL
 
 #if defined (ACE_HAS_THREAD_SAFE_ACCEPT)
-typedef ACE_LOCK_SOCK_Acceptor<ACE_SYNCH_NULL_MUTEX> HTTP_SOCK_Acceptor;
+using HTTP_SOCK_Acceptor = ACE_LOCK_SOCK_Acceptor<ACE_SYNCH_NULL_MUTEX>;
 #else
-typedef ACE_LOCK_SOCK_Acceptor<ACE_SYNCH_MUTEX> HTTP_SOCK_Acceptor;
+using HTTP_SOCK_Acceptor = ACE_LOCK_SOCK_Acceptor<ACE_SYNCH_MUTEX>;
 #endif /* ACE_HAS_THREAD_SAFE_ACCEPT */
 
-typedef HTTP_SOCK_Acceptor HTTP_Acceptor;
+using HTTP_Acceptor = HTTP_SOCK_Acceptor;
 
 /**
  * @class HTTP_Server
@@ -53,10 +47,10 @@ class ACE_Svc_Export HTTP_Server : public ACE_Service_Object
 {
 public:
   /// Initialization
-  virtual int init (int argc, ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR *argv[]) override;
 
   /// Exit hooks
-  virtual int fini ();
+  int fini () override;
 
 protected:
   /// Thread Per Request implementation
@@ -71,11 +65,11 @@ protected:
 private:
   // James, comment these data members.
   void parse_args (int argc, ACE_TCHAR **argv);
-  int port_;
-  int threads_;
-  int strategy_;
-  int backlog_;
-  int throttle_;
+  int port_ {};
+  int threads_ {};
+  int strategy_ {};
+  int backlog_ {};
+  int throttle_ {};
   bool caching_;
   ACE_Thread_Manager tm_;
   HTTP_Acceptor acceptor_;
@@ -87,7 +81,7 @@ private:
  * @brief Used to implement Synch Thread Pool
  *
  * Describe this and the others below.
- * NOTE: this class was modified to make caching disabling possible
+ * @note This class was modified to make caching disabling possible
  */
 class Synch_Thread_Pool_Task : public ACE_Task<ACE_NULL_SYNCH>
 {
@@ -96,7 +90,11 @@ public:
                           ACE_Thread_Manager &tm,
                           int threads,
                           HTTP_Handler_Factory &factory);
-  virtual int svc ();
+  Synch_Thread_Pool_Task (Synch_Thread_Pool_Task const &) = delete;
+  Synch_Thread_Pool_Task (Synch_Thread_Pool_Task &&) = delete;
+  Synch_Thread_Pool_Task &operator= (Synch_Thread_Pool_Task const &) = delete;
+  Synch_Thread_Pool_Task &operator= (Synch_Thread_Pool_Task &&) = delete;
+  int svc () override;
 
 private:
   HTTP_Acceptor &acceptor_;
@@ -110,7 +108,7 @@ private:
  *
  * Spawns a new thread for every new incoming connection.  The
  * handle below is the socket stream of the incoming connection.
- * NOTE: this class was modified to make caching disabling possible
+ * @note This class was modified to make caching disabling possible
  */
 class Thread_Per_Request_Task : public ACE_Task<ACE_NULL_SYNCH>
 {
@@ -119,9 +117,13 @@ public:
                            ACE_Thread_Manager &tm,
                            int &grp_id,
                            HTTP_Handler_Factory &factory);
-  virtual int open (void *args = 0);
-  virtual int close (u_long);
-  virtual int svc ();
+  Thread_Per_Request_Task (Thread_Per_Request_Task const &) = delete;
+  Thread_Per_Request_Task (Thread_Per_Request_Task &&) = delete;
+  Thread_Per_Request_Task &operator= (Thread_Per_Request_Task const &) = delete;
+  Thread_Per_Request_Task &operator= (Thread_Per_Request_Task &&) = delete;
+  int open (void *args = nullptr) override;
+  int close (u_long) override;
+  int svc () override;
 
 private:
   ACE_HANDLE handle_;
@@ -143,7 +145,11 @@ class Asynch_Thread_Pool_Task : public ACE_Task<ACE_NULL_SYNCH>
 public:
   Asynch_Thread_Pool_Task (ACE_Proactor &proactor,
                            ACE_Thread_Manager &tm);
-  virtual int svc ();
+  Asynch_Thread_Pool_Task (Asynch_Thread_Pool_Task const &) = delete;
+  Asynch_Thread_Pool_Task (Asynch_Thread_Pool_Task &&) = delete;
+  Asynch_Thread_Pool_Task &operator= (Asynch_Thread_Pool_Task const &) = delete;
+  Asynch_Thread_Pool_Task &operator= (Asynch_Thread_Pool_Task &&) = delete;
+  int svc () override;
 
 private:
   ACE_Proactor &proactor_;

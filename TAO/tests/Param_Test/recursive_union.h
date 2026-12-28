@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    recursive_union.h
- *
- *  Tests a union that contains a sequence of itself
- *
+ *  @file recursive_union.h
+ *  @brief Tests a union that contains a sequence of itself
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_RECURSIVE_UNION_H
 #define PARAM_TEST_RECURSIVE_UNION_H
@@ -16,14 +10,11 @@
 #include "param_testC.h"
 #include "helper.h"
 
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
-//           test recursive unions
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+/// test recursive unions
 
 class Test_Recursive_Union
 {
 public:
-  /// ctor
   Test_Recursive_Union ();
 
   /// dtor
@@ -33,7 +24,7 @@ public:
   int run_sii_test (Param_Test_ptr objref);
 
   /// return operation name
-  const char *opname () const;
+  char const *opname () const;
 
   /// set values for parameters
   int init_parameters (Param_Test_ptr objref);

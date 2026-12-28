@@ -8,14 +8,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Messaging_Loader::TAO_Messaging_Loader ()
-  : initialized_ (false)
-{
-}
-
-TAO_Messaging_Loader::~TAO_Messaging_Loader ()
-{
-}
+TAO_Messaging_Loader::~TAO_Messaging_Loader () = default;
 
 int
 TAO_Messaging_Loader::init (int, ACE_TCHAR* [])
@@ -23,7 +16,9 @@ TAO_Messaging_Loader::init (int, ACE_TCHAR* [])
   ACE_TRACE ("TAO_Messaging_Loader::init");
 
   if (this->initialized_)
-    return 0;
+    {
+      return 0;
+    }
 
   this->initialized_ = true;
 
@@ -35,9 +30,9 @@ TAO_Messaging_Loader::init (int, ACE_TCHAR* [])
       "Messaging_Loader",
       true);
 
-  if (messaging_loader != 0 && messaging_loader != this)
+  if (messaging_loader != nullptr && messaging_loader != this)
     {
-      return messaging_loader->init (0, 0);
+      return messaging_loader->init (0, nullptr);
     }
 
   PortableInterceptor::ORBInitializer_ptr temp_orb_initializer =
@@ -60,7 +55,7 @@ TAO_Messaging_Loader::init (int, ACE_TCHAR* [])
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
     }
-  catch (const ::CORBA::Exception& ex)
+  catch (::CORBA::Exception const &ex)
     {
       if (TAO_debug_level > 0)
         {
@@ -71,7 +66,6 @@ TAO_Messaging_Loader::init (int, ACE_TCHAR* [])
 
   return 0;
 }
-
 
 /////////////////////////////////////////////////////////////////////
 

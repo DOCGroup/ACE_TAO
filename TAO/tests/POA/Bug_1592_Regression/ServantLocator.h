@@ -1,15 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file ServantLocator.h
  *
- * Implementation header for the PortableServer::ServantLocator for
+ * @brief Implementation header for the PortableServer::ServantLocator for
  * the PortableInterceptor / ServantLocator test.
  *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef SERVANT_LOCATOR_H
 #define SERVANT_LOCATOR_H
@@ -43,26 +39,28 @@ class ServantLocator
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   ServantLocator (CORBA::ORB_ptr orb);
+  ServantLocator (ServantLocator const &) = delete;
+  ServantLocator &operator= (ServantLocator const &) = delete;
+  ServantLocator (ServantLocator &&) = delete;
+  ServantLocator &operator= (ServantLocator &&) = delete;
 
-  virtual PortableServer::Servant preinvoke (
-      const PortableServer::ObjectId & oid,
-      PortableServer::POA_ptr adapter,
-      const char * operation,
-      PortableServer::ServantLocator::Cookie & the_cookie);
+  PortableServer::Servant preinvoke (
+    PortableServer::ObjectId const &oid,
+    PortableServer::POA_ptr adapter,
+    char const *operation,
+    PortableServer::ServantLocator::Cookie &the_cookie) override;
 
-  virtual void postinvoke (
-      const PortableServer::ObjectId & oid,
-      PortableServer::POA_ptr adapter,
-      const char * operation,
-      PortableServer::ServantLocator::Cookie the_cookie,
-      PortableServer::Servant the_servant);
+  void postinvoke (
+    PortableServer::ObjectId const &oid,
+    PortableServer::POA_ptr adapter,
+    char const *operation,
+    PortableServer::ServantLocator::Cookie the_cookie,
+    PortableServer::Servant the_servant) override;
 
-  bool error_status_;
+  bool error_status_ {};
 protected:
-  /// Destructor.
-  ~ServantLocator ();
+  ~ServantLocator () override = default;
 
 private:
   /// Pseudo-reference to the ORB.

@@ -1,5 +1,4 @@
-#include "tao/DynamicInterface/Request.h"  /* Must come first for G++
-                                              3.4 or better */
+#include "tao/DynamicInterface/Request.h"  /* Must come first for G++ 3.4 or better */
 
 #include "TestC.h"
 
@@ -22,7 +21,7 @@ int do_shutdown = 1;
 int do_dump_history = 0;
 int sz = 512;
 
-const ACE_TCHAR *data_type = ACE_TEXT("octet");
+ACE_TCHAR const *data_type = ACE_TEXT("octet");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -42,33 +41,29 @@ parse_args (int argc, ACE_TCHAR *argv[])
             ACE_OS::strcmp (data_type, ACE_TEXT("short")) != 0 &&
             ACE_OS::strcmp (data_type, ACE_TEXT("double")) != 0 &&
             ACE_OS::strcmp (data_type, ACE_TEXT("longlong")) != 0)
+        {
           return -1;
+        }
         break;
 
           case 's':
         sz = ACE_OS::atoi (get_opts.opt_arg ());
         break;
-
       case 'h':
         do_dump_history = 1;
         break;
-
       case 'x':
         do_shutdown = 0;
         break;
-
       case 'k':
         ior = get_opts.opt_arg ();
         break;
-
       case 'i':
         niterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
-
       case 'b':
         burst = ACE_OS::atoi (get_opts.opt_arg ());
         break;
-
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -81,7 +76,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "-x (disable shutdown) "
                            "-h (dump history) "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -108,7 +103,7 @@ test_octet_seq (Test::Roundtrip_ptr roundtrip)
 
       for (j = 0; j != burst; ++j)
         {
-          CORBA::ULongLong start = ACE_OS::gethrtime ();
+          CORBA::ULongLong const start = ACE_OS::gethrtime ();
 
           request[j] =
             roundtrip->_request ("test_octet_method");
@@ -227,7 +222,6 @@ test_long_seq (Test::Roundtrip_ptr roundtrip)
                                          stats.samples_count ());
   return 0;
 }
-
 
 int
 test_short_seq (Test::Roundtrip_ptr roundtrip)
@@ -447,7 +441,7 @@ test_double_seq (Test::Roundtrip_ptr roundtrip)
   Test::double_load dl (sz);
   dl.length (sz);
 
-  ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
   CORBA::Request_var *request;
   ACE_NEW_RETURN (request, CORBA::Request_var[burst], 1);
@@ -477,20 +471,17 @@ test_double_seq (Test::Roundtrip_ptr roundtrip)
           CORBA::ULongLong retval;
           if ((request[j]->return_value () >>= retval) == 1)
             {
-              ACE_hrtime_t now = ACE_OS::gethrtime ();
-              history.sample (ACE_HRTIME_TO_U64(now) - retval);
+              ACE_hrtime_t const now = ACE_OS::gethrtime ();
+              history.sample (ACE_HRTIME_TO_U64 (now) - retval);
             }
         }
     }
   delete[] request;
 
-  ACE_hrtime_t test_end = ACE_OS::gethrtime ();
-
+  ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
   ACE_DEBUG ((LM_DEBUG, "test finished\n"));
-
   ACE_DEBUG ((LM_DEBUG, "High resolution timer calibration...."));
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
   ACE_DEBUG ((LM_DEBUG, "done\n"));
 
   if (do_dump_history)
@@ -501,23 +492,18 @@ test_double_seq (Test::Roundtrip_ptr roundtrip)
   ACE_Basic_Stats stats;
   history.collect_basic_stats (stats);
   stats.dump_results (ACE_TEXT("Total"), gsf);
-
   ACE_Throughput_Stats::dump_throughput (ACE_TEXT("Total"), gsf,
                                          test_end - test_start,
                                          stats.samples_count ());
   return 0;
 }
 
-
-// The main() function starts here
-
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int priority =
+  int const priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
      + ACE_Sched_Params::priority_max (ACE_SCHED_FIFO)) / 2;
-  // Enable FIFO scheduling
 
   if (ACE_OS::sched_params (ACE_Sched_Params (ACE_SCHED_FIFO,
                                               priority,
@@ -530,8 +516,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       "test runs in time-shared class\n"));
         }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "client (%P|%t): sched_params failed\n"));
+      {
+        ACE_ERROR ((LM_ERROR, "client (%P|%t): sched_params failed\n"));
+      }
     }
 
   try
@@ -540,7 +527,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);
@@ -598,7 +587,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           roundtrip->shutdown ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (const CORBA::Exception &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Muxed_TMS.h
- *
+ *  @file Muxed_TMS.h
  *  @author  Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #ifndef TAO_MUXED_TMS_H
@@ -47,33 +42,30 @@ class TAO_Reply_Dispatcher;
 class TAO_Export TAO_Muxed_TMS : public TAO_Transport_Mux_Strategy
 {
 public:
-  /// Constructor.
+  TAO_Muxed_TMS () = delete;
+  TAO_Muxed_TMS (TAO_Muxed_TMS &&) = delete;
+  TAO_Muxed_TMS &operator= (TAO_Muxed_TMS &&) = delete;
+  TAO_Muxed_TMS (TAO_Muxed_TMS const &) = delete;
+  TAO_Muxed_TMS &operator= (TAO_Muxed_TMS const &) = delete;
   TAO_Muxed_TMS (TAO_Transport *transport);
-
-  /// Destructor.
-  virtual ~TAO_Muxed_TMS ();
+  ~TAO_Muxed_TMS () override;
 
   /// Generate and return an unique request id for the current
   /// invocation.
-  virtual CORBA::ULong request_id ();
+  CORBA::ULong request_id () override;
 
-  // = Please read the documentation in the TAO_Transport_Mux_Strategy
-  //   class.
-  virtual int bind_dispatcher (CORBA::ULong request_id,
-                               ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd);
-  virtual int unbind_dispatcher (CORBA::ULong request_id);
+  /// See TAO_Transport_Mux_Strategy for documentation.
+  int bind_dispatcher (CORBA::ULong request_id,
+                       ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd) override;
+  int unbind_dispatcher (CORBA::ULong request_id) override;
 
-  virtual int dispatch_reply (TAO_Pluggable_Reply_Params &params);
-  virtual int reply_timed_out (CORBA::ULong request_id);
+  int dispatch_reply (TAO_Pluggable_Reply_Params &params) override;
+  int reply_timed_out (CORBA::ULong request_id) override;
 
-  virtual bool idle_after_send ();
-  virtual bool idle_after_reply ();
-  virtual void connection_closed ();
-  virtual bool has_request ();
-
-private:
-  void operator= (const TAO_Muxed_TMS &);
-  TAO_Muxed_TMS (const TAO_Muxed_TMS &);
+  bool idle_after_send () override;
+  bool idle_after_reply () override;
+  void connection_closed () override;
+  bool has_request () override;
 
 private:
   /// Lock to protect the state of the object
@@ -81,18 +73,18 @@ private:
 
   /// Used to generate a different request_id on each call to
   /// request_id().
-  CORBA::ULong request_id_generator_;
+  CORBA::ULong request_id_generator_ {};
 
   /// Keep track of the orb core pointer. We need to this to create the
   /// Reply Dispatchers.
   TAO_ORB_Core * const orb_core_;
 
-  typedef ACE_Hash_Map_Manager_Ex <CORBA::ULong,
-                                   ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher>,
-                                   ACE_Hash <CORBA::ULong>,
-                                   ACE_Equal_To <CORBA::ULong>,
-                                   ACE_Null_Mutex>
-    REQUEST_DISPATCHER_TABLE;
+  using REQUEST_DISPATCHER_TABLE =
+    ACE_Hash_Map_Manager_Ex<CORBA::ULong,
+                            ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher>,
+                            ACE_Hash<CORBA::ULong>,
+                            ACE_Equal_To<CORBA::ULong>,
+                            ACE_Null_Mutex>;
 
   /// Table of <Request ID, Reply Dispatcher> pairs.
   REQUEST_DISPATCHER_TABLE dispatcher_table_;

@@ -2,7 +2,6 @@
 #include "tao/IFR_Client/IFR_BasicC.h"
 #include "tao/TypeCodeFactory/TypeCodeFactory_Adapter_Impl.h"
 
-
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
@@ -49,7 +48,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       foo_members[3].name = CORBA::string_dup ("foo_iface_member");
       foo_members[3].type = CORBA::TypeCode::_duplicate (iface_tc.in ());
       foo_members[3].type_def = CORBA::IDLType::_nil ();
-      CORBA::Octet default_label_value = 0;
+      CORBA::Octet default_label_value {};
       foo_members[3].label <<= CORBA::Any::from_octet (default_label_value);
 
       // The last member is the same type as the previous one, but has
@@ -72,7 +71,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       bar_members[0].name = CORBA::string_dup ("bar_long_member");
       bar_members[0].type = CORBA::TypeCode::_duplicate (CORBA::_tc_long);
-
       bar_members[0].type_def = CORBA::IDLType::_nil ();
 
       bar_members[1].name = CORBA::string_dup ("bar_foo_member");
@@ -95,7 +93,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              -1);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("exception:");
       return 1;

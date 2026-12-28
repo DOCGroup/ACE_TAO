@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    ExceptionHolder_i.h
- *
+ *  @file ExceptionHolder_i.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
 
 #ifndef TAO_MESSAGING_EXCEPTIONHOLDER_I_H
 #define TAO_MESSAGING_EXCEPTIONHOLDER_I_H
@@ -45,12 +40,17 @@ namespace TAO
       public virtual ::CORBA::DefaultValueRefCountBase
   {
   public:
-    ExceptionHolder ();
+    ExceptionHolder () = default;
+
+    ExceptionHolder (ExceptionHolder const &) = delete;
+    ExceptionHolder &operator= (ExceptionHolder const &) = delete;
+    ExceptionHolder (ExceptionHolder &&) = delete;
+    ExceptionHolder &operator= (ExceptionHolder &&) = delete;
 
     ExceptionHolder (
       ::CORBA::Boolean is_system_exception,
       ::CORBA::Boolean byte_order,
-      const ::CORBA::OctetSeq &marshaled_exception,
+      ::CORBA::OctetSeq const &marshaled_exception,
       ::TAO::Exception_Data* data,
       ::CORBA::ULong exceptions_count,
       ACE_Char_Codeset_Translator *char_translator,
@@ -59,21 +59,23 @@ namespace TAO
     void set_exception_data (::TAO::Exception_Data* data,
                              ::CORBA::ULong exceptions_count);
 
-    virtual void raise_exception ();
+    void raise_exception () override;
 
-    virtual void raise_exception_with_list (
-        const ::Dynamic::ExceptionList & exc_list);
+    void raise_exception_with_list (
+        ::Dynamic::ExceptionList const &exc_list) override;
 
-    virtual CORBA::ValueBase* _copy_value ();
+    CORBA::ValueBase* _copy_value () override;
 
   protected:
-    virtual ~ExceptionHolder ();
+    ~ExceptionHolder () override;
 
   private:
-    TAO::Exception_Data* data_;
-    CORBA::ULong count_;
-    ACE_Char_Codeset_Translator *char_translator_;
-    ACE_WChar_Codeset_Translator *wchar_translator_;
+    /// Non-owning pointer to generated exception decoder metadata.
+    TAO::Exception_Data* data_ {};
+    CORBA::ULong count_ {};
+    /// Non-owning pointers to the active CDR codeset translators.
+    ACE_Char_Codeset_Translator *char_translator_ {};
+    ACE_WChar_Codeset_Translator *wchar_translator_ {};
   };
 
   /**
@@ -87,7 +89,14 @@ namespace TAO
     public virtual CORBA::ValueFactoryBase
   {
   public:
-    virtual CORBA::ValueBase * create_for_unmarshal ();
+    ExceptionHolderFactory () = default;
+
+    ExceptionHolderFactory (ExceptionHolderFactory const &) = delete;
+    ExceptionHolderFactory &operator= (ExceptionHolderFactory const &) = delete;
+    ExceptionHolderFactory (ExceptionHolderFactory &&) = delete;
+    ExceptionHolderFactory &operator= (ExceptionHolderFactory &&) = delete;
+
+    CORBA::ValueBase * create_for_unmarshal () override;
   };
 }
 

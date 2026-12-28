@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file     test_i.h
- *
- *   Defines test_i class for the test interface
- *
+ *  @file test_i.h
+ *   @brief Defines test_i class for the test interface
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "testS.h"
 
@@ -18,13 +13,16 @@ public:
   test_i (CORBA::ORB_ptr orb,
           PortableServer::POA_ptr poa,
           ACE_thread_t thr_id);
+  test_i (test_i const &) = delete;
+  test_i (test_i &&) = delete;
+  test_i &operator= (test_i const &) = delete;
+  test_i &operator= (test_i &&) = delete;
 
   /// A twoway operation.
-  void method ();
+  void method () override;
 
   /// A twoway operation.
-  char *
-  get_string ();
+  char *get_string () override;
 
 protected:
   /// Our ORB.

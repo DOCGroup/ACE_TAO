@@ -1,20 +1,16 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    PG_Property_Set.h
+ *  @file PG_Property_Set.h
  *
- *  This file declares classes to help manage the Properties
+ *  @brief This file declares classes to help manage the Properties
  *  defined in the Portable Object Group.
  *
- *  Note: this started as a simple helper class to make decoding sets of properties
+ *  @note This started as a simple helper class to make decoding sets of properties
  *  easier, but expanded to provide more general support for managing sets of properties.
  *
  *  A more appropriate name would be PG_Properties_Set.  Maybe this can be changed someday.
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 #ifndef TAO_PG_PROPERTY_SET
 #define TAO_PG_PROPERTY_SET
 #include /**/ "ace/pre.h"
@@ -32,7 +28,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace TAO
 {
   class PG_Property_Set;
-  typedef ACE_Refcounted_Auto_Ptr<PG_Property_Set, TAO_SYNCH_MUTEX> PG_Property_Set_var;
+  using PG_Property_Set_var = ACE_Refcounted_Auto_Ptr<PG_Property_Set, TAO_SYNCH_MUTEX>;
 
   /**
    * The PG_Property_Set captures the set of properties from a
@@ -51,16 +47,18 @@ namespace TAO
 
   class TAO_PortableGroup_Export PG_Property_Set
   {
-    typedef ACE_Hash_Map_Manager<
+    using ValueMap = ACE_Hash_Map_Manager<
       ACE_CString,
-      const PortableGroup::Value *,
-      ACE_SYNCH_NULL_MUTEX> ValueMap;
-    typedef ACE_Hash_Map_Iterator<
+      PortableGroup::Value const *,
+      ACE_SYNCH_NULL_MUTEX>;
+    using ValueMapIterator = ACE_Hash_Map_Iterator<
       ACE_CString,
-      const PortableGroup::Value *,
-      ACE_SYNCH_NULL_MUTEX> ValueMapIterator;
+      PortableGroup::Value const *,
+      ACE_SYNCH_NULL_MUTEX>;
 
   public:
+    PG_Property_Set(const PG_Property_Set & rhs) = delete;
+    PG_Property_Set & operator = (const PG_Property_Set & rhs) = delete;
     /**
      * constructor: empty set with no defaults.
      */
@@ -70,44 +68,41 @@ namespace TAO
      * constructor
      * @param property_set the properties to be decoded
      */
-    PG_Property_Set (const PortableGroup::Properties & property_set);
+    PG_Property_Set (PortableGroup::Properties const & property_set);
 
     /**
      * constructor with defaults
      * @param property_set the properties to be decoded
      * @param defaults a propert set decoder that supplies default values.
      */
-    PG_Property_Set (const PortableGroup::Properties & property_set,
-                     const PG_Property_Set_var & defaults);
+    PG_Property_Set (PortableGroup::Properties const & property_set,
+                     PG_Property_Set_var const & defaults);
 
     /**
      * constructor with defaults, but no properties (yet)
      * (note this is not a copy constructor)
      * @param defaults a propert set decoder that supplies default values.
      */
-    PG_Property_Set (const PG_Property_Set_var & defaults);
-
+    PG_Property_Set (PG_Property_Set_var const & defaults);
     ~PG_Property_Set ();
+    PG_Property_Set (PG_Property_Set &&) = delete;
+    PG_Property_Set &operator= (PG_Property_Set &&) = delete;
 
     /**
-     * general purpose find. returns a pointer to an Any
-     *  if templated methods were available:
-     *    template <typename TYPE >
-     *    int find (const ACE_CString & key, TYPE & value) const;
-     *    instead, see global function below
+     * Find a property and return a pointer to its Any value.
+     * Use TAO::find to extract a value of a specific type.
      * @param key the (simple) name of the property
      * @param pValue an out parameter to receive a pointer to the Any containing the value
      * @returns boolean true if found
      */
-    int find (const ACE_CString & key, const PortableGroup::Value *& pValue) const;
-
+    int find (ACE_CString const & key, PortableGroup::Value const *& pValue) const;
 
     /**
      * Decode additional properties
      * Duplicate values replace previous values.
      * @param property_set the properties to be decoded
      */
-    void decode (const PortableGroup::Properties & property_set);
+    void decode (PortableGroup::Properties const & property_set);
 
     /**
      * Clear properties
@@ -115,15 +110,14 @@ namespace TAO
      */
     void clear ();
 
-    void remove (const PortableGroup::Properties & property_set);
+    void remove (PortableGroup::Properties const & property_set);
 
     /**
      * set or replace a single property
      */
     void set_property (
-      const char * name,
-      const PortableGroup::Value & value);
-
+      char const * name,
+      PortableGroup::Value const & value);
 
     /**
      * Export the properties to a PortableGroup::Properties
@@ -133,10 +127,8 @@ namespace TAO
      * them across a CORBA interface, it is much more efficient to use the find interface.
      *
      */
-    void export_properties(PortableGroup::Properties & property_set) const;
+    void export_properties (PortableGroup::Properties & property_set) const;
 
-    /////////////////////////
-    // Implementation Methods
  private:
     /**
      * populate a ValueMap with the properties known to this decoder
@@ -146,9 +138,6 @@ namespace TAO
 
     ////////////////////
     // Forbidden methods
-  private:
-    PG_Property_Set(const PG_Property_Set & rhs) = delete;
-    PG_Property_Set & operator = (const PG_Property_Set & rhs) = delete;
 
     ///////////////
     // Data Members
@@ -163,9 +152,8 @@ namespace TAO
      * a parent to another property decoder that provides default values
      * these can be chained indefinitely.
      */
-    PG_Property_Set_var defaults_;
+    PG_Property_Set_var defaults_ {};
   };
-
 
 #ifdef PG_PS_UNIT_TEST
 

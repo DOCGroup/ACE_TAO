@@ -1,4 +1,3 @@
-
 #ifndef TAO_MONITOR_IMPL_H
 #define TAO_MONITOR_IMPL_H
 
@@ -17,7 +16,7 @@ namespace TAO_Monitor
 {
   TAO_Monitor_Export void get_monitor_data (
    ::ACE::Monitor_Control::Monitor_Base *monitor,
-   Monitor::Data& data,
+   Monitor::Data &data,
    bool clear);
 }
 
@@ -25,27 +24,26 @@ class Monitor_Impl
   : public virtual POA_Monitor::MC
 {
 public:
-  /// Constructor
+  Monitor_Impl (Monitor_Impl const &) = delete;
+  Monitor_Impl &operator= (Monitor_Impl const &) = delete;
+  Monitor_Impl (Monitor_Impl &&) = delete;
+  Monitor_Impl &operator= (Monitor_Impl &&) = delete;
   Monitor_Impl (CORBA::ORB_ptr orb);
 
-  virtual ::Monitor::NameList * get_statistic_names (const char * filter);
+  ::Monitor::NameList * get_statistic_names (char const *filter) override;
 
-  virtual ::Monitor::DataList * get_statistics (
-      const ::Monitor::NameList & names);
+  ::Monitor::DataList * get_statistics (::Monitor::NameList const &names) override;
 
-  virtual ::Monitor::DataList * get_and_clear_statistics (
-      const ::Monitor::NameList & names);
+  ::Monitor::DataList * get_and_clear_statistics (::Monitor::NameList const &names) override;
 
-  virtual ::Monitor::NameList * clear_statistics (
-    const ::Monitor::NameList & names);
+  ::Monitor::NameList * clear_statistics (::Monitor::NameList const &names) override;
 
-  virtual ::Monitor::ConstraintStructList * register_constraint (
-      const ::Monitor::NameList & names,
-      const char * cs,
-      ::Monitor::Subscriber_ptr sub);
+  ::Monitor::ConstraintStructList * register_constraint (
+      ::Monitor::NameList const &names,
+      char const *cs,
+      ::Monitor::Subscriber_ptr sub) override;
 
-  virtual void unregister_constraints (
-      const ::Monitor::ConstraintStructList & constraint);
+  void unregister_constraints (::Monitor::ConstraintStructList const &constraint) override;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

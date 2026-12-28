@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/DynamicAny/DynStruct_i.h"
 #include "tao/DynamicAny/DynAnyFactory.h"
 #include "tao/DynamicAny/DynAnyUtils_T.h"
@@ -8,6 +7,7 @@
 #include "tao/AnyTypeCode/AnyTypeCode_methods.h"
 
 #include "tao/CDR.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -19,7 +19,7 @@ TAO_DynStruct_i::TAO_DynStruct_i (CORBA::Boolean allow_truncation)
 void
 TAO_DynStruct_i::check_typecode (CORBA::TypeCode_ptr tc)
 {
-  CORBA::TCKind kind = TAO_DynAnyFactory::unalias (tc);
+  CORBA::TCKind const kind = TAO_DynAnyFactory::unalias (tc);
 
   if (kind == CORBA::tk_struct || kind == CORBA::tk_except)
     {
@@ -41,7 +41,7 @@ TAO_DynStruct_i::init_common ()
 }
 
 void
-TAO_DynStruct_i::init (const CORBA::Any& any)
+TAO_DynStruct_i::init (CORBA::Any const& any)
 {
   CORBA::TypeCode_ptr tc = any._tao_get_typecode ();
   this->check_typecode (tc);
@@ -51,18 +51,15 @@ TAO_DynStruct_i::init (const CORBA::Any& any)
   this->set_from_any (any);
 }
 
-
 // This code is common to from_any() and the init() overload that takes
 // an Any argument.
 void
-TAO_DynStruct_i::set_from_any (const CORBA::Any & any)
+TAO_DynStruct_i::set_from_any (CORBA::Any const& any)
 {
   // member_type() does not work with aliased type codes.
-  CORBA::TypeCode_var unaliased_tc =
-    TAO_DynAnyFactory::strip_alias (any._tao_get_typecode ());
+  CORBA::TypeCode_var const unaliased_tc = TAO_DynAnyFactory::strip_alias (any._tao_get_typecode ());
 
-  CORBA::ULong numfields =
-    unaliased_tc->member_count ();
+  CORBA::ULong const numfields = unaliased_tc->member_count ();
 
   // Resize the array.
   this->da_members_.size (numfields);
@@ -72,27 +69,29 @@ TAO_DynStruct_i::set_from_any (const CORBA::Any & any)
   // Get the CDR stream of the Any, if there isn't one, make one.
   TAO::Any_Impl *impl = any.impl ();
   TAO_OutputCDR out;
-  TAO_InputCDR in (static_cast<ACE_Message_Block *> (0));
-  TAO::Unknown_IDL_Type *unk = 0;
+  TAO_InputCDR in (static_cast<ACE_Message_Block *> (nullptr));
+  TAO::Unknown_IDL_Type *unk {};
 
   if (impl->encoded ())
     {
       unk = dynamic_cast<TAO::Unknown_IDL_Type *> (impl);
 
-      if (!unk)
+      if (unk == nullptr)
+      {
         throw CORBA::INTERNAL ();
+      }
 
       in = unk->_tao_get_cdr ();
     }
   else
     {
       impl->marshal_value (out);
-      TAO_InputCDR tmp_in (out);
+      TAO_InputCDR const tmp_in (out);
       in = tmp_in;
     }
 
   // If we have an exception type, unmarshal the repository ID.
-  CORBA::TCKind kind = TAO_DynAnyFactory::unalias (any._tao_get_typecode ());
+  CORBA::TCKind const kind = TAO_DynAnyFactory::unalias (any._tao_get_typecode ());
 
   if (kind == CORBA::tk_except)
     {
@@ -100,9 +99,9 @@ TAO_DynStruct_i::set_from_any (const CORBA::Any & any)
       in >> str.out ();
     }
 
-  for (CORBA::ULong i = 0; i < numfields; i++)
+  for (CORBA::ULong i {}; i < numfields; i++)
     {
-      CORBA::TypeCode_var field_tc =
+      CORBA::TypeCode_var const field_tc =
         unaliased_tc->member_type (i);
 
       CORBA::Any field_any;
@@ -115,13 +114,13 @@ TAO_DynStruct_i::set_from_any (const CORBA::Any & any)
       // This recursive step will call the correct constructor
       // based on the type of field_any.
       this->da_members_[i] =
-        TAO::MakeDynAnyUtils::make_dyn_any_t<const CORBA::Any&> (
+        TAO::MakeDynAnyUtils::make_dyn_any_t<CORBA::Any const&> (
           field_any._tao_get_typecode (),
           field_any,
           this->allow_truncation_);
 
       // Move to the next field in the CDR stream.
-      (void) TAO_Marshal_Object::perform_skip (field_tc.in (), &in);
+      (void) TAO_Marshal_Object::perform_skip (field_tc.in (), std::addressof (in));
     }
 }
 
@@ -133,8 +132,7 @@ TAO_DynStruct_i::init (CORBA::TypeCode_ptr tc)
   this->type_ = CORBA::TypeCode::_duplicate (tc);
 
   // member_type() does not work with aliased type codes.
-  CORBA::TypeCode_var unaliased_tc =
-  TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const unaliased_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
   this->component_count_ =
     unaliased_tc->member_count ();
@@ -146,7 +144,7 @@ TAO_DynStruct_i::init (CORBA::TypeCode_ptr tc)
 
   CORBA::TypeCode_var mtype;
 
-  for (CORBA::ULong i = 0; i < this->component_count_; ++i)
+  for (CORBA::ULong i {}; i < this->component_count_; ++i)
     {
       mtype = unaliased_tc->member_type (i);
 
@@ -158,22 +156,16 @@ TAO_DynStruct_i::init (CORBA::TypeCode_ptr tc)
           this->allow_truncation_);
     }
 }
-
-// ****************************************************************
-
 TAO_DynStruct_i *
 TAO_DynStruct_i::_narrow (CORBA::Object_ptr _tao_objref)
 {
   if (CORBA::is_nil (_tao_objref))
     {
-      return 0;
+      return nullptr;
     }
 
   return dynamic_cast<TAO_DynStruct_i *> (_tao_objref);
 }
-
-// ****************************************************************
-
 DynamicAny::FieldName
 TAO_DynStruct_i::current_member_name ()
 {
@@ -194,9 +186,8 @@ TAO_DynStruct_i::current_member_name ()
     }
 
   // member_name() does not work with aliased type codes.
-  CORBA::TypeCode_var unaliased_tc =
-    TAO_DynAnyFactory::strip_alias (this->type_.in ());
-  const char *name =
+  CORBA::TypeCode_var const unaliased_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  char const* name =
     unaliased_tc->member_name (this->current_position_);
 
   return CORBA::string_dup (name);
@@ -223,12 +214,10 @@ TAO_DynStruct_i::current_member_kind ()
     }
 
   // member_type() does not work with aliased type codes.
-  CORBA::TypeCode_var unaliased_tc =
-    TAO_DynAnyFactory::strip_alias (this->type_.in ());
-  CORBA::TypeCode_var tc =
-  unaliased_tc->member_type (this->current_position_);
+  CORBA::TypeCode_var const unaliased_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const tc = unaliased_tc->member_type (this->current_position_);
 
-  CORBA::TCKind retval = TAO_DynAnyFactory::unalias (tc.in ());
+  CORBA::TCKind const retval = TAO_DynAnyFactory::unalias (tc.in ());
 
   return retval;
 }
@@ -266,7 +255,7 @@ TAO_DynStruct_i::get_members ()
     }
 
   // Assign name and value to each pearl on the string.
-  for (CORBA::ULong i = 0; i < this->component_count_; ++i)
+  for (CORBA::ULong i {}; i < this->component_count_; ++i)
     {
       safe_retval[i].id =
         CORBA::string_dup (unaliased_tc->member_name (i));
@@ -280,14 +269,14 @@ TAO_DynStruct_i::get_members ()
 }
 
 void
-TAO_DynStruct_i::set_members (const DynamicAny::NameValuePairSeq & values)
+TAO_DynStruct_i::set_members (DynamicAny::NameValuePairSeq const& values)
 {
   if (this->destroyed_)
     {
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::ULong length = values.length ();
+  CORBA::ULong const length = values.length ();
 
   // Check for length match.
   if (length != this->component_count_)
@@ -300,10 +289,9 @@ TAO_DynStruct_i::set_members (const DynamicAny::NameValuePairSeq & values)
   CORBA::Boolean equivalent;
 
   // member_type() does not work with aliased type codes.
-  CORBA::TypeCode_var unaliased_tc =
-    TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const unaliased_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
-  for (CORBA::ULong i = 0; i < length; ++i)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       // Check for type and name match.
       my_tc = unaliased_tc->member_type (i);
@@ -320,7 +308,7 @@ TAO_DynStruct_i::set_members (const DynamicAny::NameValuePairSeq & values)
       this->da_members_[i]->destroy ();
 
       this->da_members_[i] =
-        TAO::MakeDynAnyUtils::make_dyn_any_t<const CORBA::Any&> (
+        TAO::MakeDynAnyUtils::make_dyn_any_t<CORBA::Any const&> (
           values[i].value._tao_get_typecode (),
           values[i].value,
           this->allow_truncation_);
@@ -348,17 +336,16 @@ TAO_DynStruct_i::get_members_as_dyn_any ()
   DynamicAny::NameDynAnyPairSeq_var safe_retval = members;
 
   // member_name() does not work with aliased type codes.
-  CORBA::TypeCode_var unaliased_tc =
-    TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const unaliased_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
   // Assign name and value to each pearl on the string.
-  for (CORBA::ULong i = 0; i < this->component_count_; ++i)
+  for (CORBA::ULong i {}; i < this->component_count_; ++i)
     {
       safe_retval[i].id = CORBA::string_dup (unaliased_tc->member_name (i));
 
       // A deep copy is made only by copy() (CORBA 2.4.2 section 9.2.3.6).
       // Set the flag so the caller can't destroy.
-      this->set_flag (this->da_members_[i].in (), 0);
+      this->set_flag (this->da_members_[i].in (), false);
 
       safe_retval[i].value =
         DynamicAny::DynAny::_duplicate (this->da_members_[i].in ());
@@ -369,16 +356,14 @@ TAO_DynStruct_i::get_members_as_dyn_any ()
 
 void
 TAO_DynStruct_i::set_members_as_dyn_any (
-    const DynamicAny::NameDynAnyPairSeq & values
-
-  )
+    DynamicAny::NameDynAnyPairSeq const& values)
 {
   if (this->destroyed_)
     {
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::ULong length = values.length ();
+  CORBA::ULong const length = values.length ();
 
   // Check for length match.
   if (length != this->component_count_)
@@ -391,10 +376,9 @@ TAO_DynStruct_i::set_members_as_dyn_any (
   CORBA::Boolean equivalent;
 
   // member_type() does not work with aliased type codes.
-  CORBA::TypeCode_var unaliased_tc =
-    TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const unaliased_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
-  for (CORBA::ULong i = 0; i < length; ++i)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       // Check for type and name match.
       my_tc = unaliased_tc->member_type (i);
@@ -416,48 +400,45 @@ TAO_DynStruct_i::set_members_as_dyn_any (
 
   this->current_position_ = length ? 0 : -1;
 }
-
-// ****************************************************************
-
 void
-TAO_DynStruct_i::from_any (const CORBA::Any & any)
+TAO_DynStruct_i::from_any (CORBA::Any const& any)
 {
   if (this->destroyed_)
     {
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::TypeCode_var tc = any.type ();
-  CORBA::Boolean equivalent =
-    this->type_->equivalent (tc.in ());
+  CORBA::TypeCode_var const tc = any.type ();
+  CORBA::Boolean const equivalent = this->type_->equivalent (tc.in ());
 
   if (equivalent)
     {
       // Get the CDR stream of the Any, if there isn't one, make one.
       TAO::Any_Impl *impl = any.impl ();
       TAO_OutputCDR out;
-      TAO_InputCDR in (static_cast<ACE_Message_Block *> (0));
-      TAO::Unknown_IDL_Type *unk = 0;
+      TAO_InputCDR in (static_cast<ACE_Message_Block *> (nullptr));
+      TAO::Unknown_IDL_Type *unk {};
 
       if (impl->encoded ())
         {
           unk = dynamic_cast<TAO::Unknown_IDL_Type *> (impl);
 
-          if (!unk)
+          if (unk == nullptr)
+          {
             throw CORBA::INTERNAL ();
+          }
 
           in = unk->_tao_get_cdr ();
         }
       else
         {
           impl->marshal_value (out);
-          TAO_InputCDR tmp_in (out);
+          TAO_InputCDR const tmp_in (out);
           in = tmp_in;
         }
 
       // If we have an exception type, unmarshal the repository ID.
-      CORBA::TCKind kind =
-        TAO_DynAnyFactory::unalias (this->type_.in ());
+      CORBA::TCKind const kind = TAO_DynAnyFactory::unalias (this->type_.in ());
 
       if (kind == CORBA::tk_except)
         {
@@ -466,16 +447,15 @@ TAO_DynStruct_i::from_any (const CORBA::Any & any)
         }
 
       CORBA::TypeCode_var field_tc;
-      CORBA::TypeCode_var unaliased =
-        TAO::unaliased_typecode (this->type_.in ());
+      CORBA::TypeCode_var const unaliased = TAO::unaliased_typecode (this->type_.in ());
 
-      for (CORBA::ULong i = 0; i < this->component_count_; ++i)
+      for (CORBA::ULong i {}; i < this->component_count_; ++i)
         {
           field_tc = unaliased->member_type (i);
 
           CORBA::Any field_any;
           TAO_InputCDR unk_in (in);
-          TAO::Unknown_IDL_Type *unk = 0;
+          TAO::Unknown_IDL_Type *unk = nullptr;
           ACE_NEW (unk,
                    TAO::Unknown_IDL_Type (field_tc.in (),
                                           unk_in));
@@ -484,13 +464,13 @@ TAO_DynStruct_i::from_any (const CORBA::Any & any)
           this->da_members_[i]->destroy ();
 
           this->da_members_[i] =
-            TAO::MakeDynAnyUtils::make_dyn_any_t<const CORBA::Any&> (
+            TAO::MakeDynAnyUtils::make_dyn_any_t<CORBA::Any const&> (
               field_any._tao_get_typecode (),
               field_any,
               this->allow_truncation_);
 
           // Move to the next field in the CDR stream.
-          (void) TAO_Marshal_Object::perform_skip (field_tc.in (), &in);
+          (void) TAO_Marshal_Object::perform_skip (field_tc.in (), std::addressof (in));
         }
 
       this->current_position_ = this->component_count_ ? 0 : -1;
@@ -512,21 +492,20 @@ TAO_DynStruct_i::to_any ()
   TAO_OutputCDR out_cdr;
 
   // If we have an exception type, marshal the repository ID.
-  CORBA::TCKind kind = TAO_DynAnyFactory::unalias (this->type_.in ());
+  CORBA::TCKind const kind = TAO_DynAnyFactory::unalias (this->type_.in ());
 
   if (kind == CORBA::tk_except)
     {
       out_cdr << this->type_->id ();
     }
 
-  TAO::Any_Impl *field_impl = 0;
-  TAO::Unknown_IDL_Type *field_unk = 0;
-  TAO_InputCDR field_in_cdr (static_cast<ACE_Message_Block *> (0));
+  TAO::Any_Impl *field_impl = nullptr;
+  TAO::Unknown_IDL_Type *field_unk {};
+  TAO_InputCDR field_in_cdr (static_cast<ACE_Message_Block *> (nullptr));
 
-  for (CORBA::ULong i = 0; i < this->component_count_; ++i)
+  for (CORBA::ULong i {}; i < this->component_count_; ++i)
     {
-      CORBA::TypeCode_var field_tc =
-        this->da_members_[i]->type ();
+      CORBA::TypeCode_var const field_tc = this->da_members_[i]->type ();
 
       // Recursive step.
       CORBA::Any_var field_any =
@@ -540,15 +519,17 @@ TAO_DynStruct_i::to_any ()
           field_unk =
             dynamic_cast<TAO::Unknown_IDL_Type *> (field_impl);
 
-          if (!field_unk)
+          if (field_unk == nullptr)
+          {
             throw CORBA::INTERNAL ();
+          }
 
           field_in_cdr = field_unk->_tao_get_cdr ();
         }
       else
         {
           field_impl->marshal_value (field_out_cdr);
-          TAO_InputCDR tmp (field_out_cdr);
+          TAO_InputCDR const tmp (field_out_cdr);
           field_in_cdr = tmp;
         }
 
@@ -559,12 +540,12 @@ TAO_DynStruct_i::to_any ()
 
   TAO_InputCDR in_cdr (out_cdr);
 
-  CORBA::Any_ptr retval = 0;
+  CORBA::Any_ptr retval {};
   ACE_NEW_THROW_EX (retval,
                     CORBA::Any,
                     CORBA::NO_MEMORY ());
 
-  TAO::Unknown_IDL_Type *unk = 0;
+  TAO::Unknown_IDL_Type *unk {};
   ACE_NEW_THROW_EX (unk,
                     TAO::Unknown_IDL_Type (this->type_.in (),
                                            in_cdr),
@@ -582,7 +563,7 @@ TAO_DynStruct_i::equal (DynamicAny::DynAny_ptr rhs)
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::TypeCode_var tc = rhs->type ();
+  CORBA::TypeCode_var const tc = rhs->type ();
 
   if (!tc->equivalent (this->type_.in ()))
     {
@@ -592,7 +573,7 @@ TAO_DynStruct_i::equal (DynamicAny::DynAny_ptr rhs)
   DynamicAny::DynAny_var tmp;
   CORBA::Boolean member_equal;
 
-  for (CORBA::ULong i = 0; i < this->component_count_; ++i)
+  for (CORBA::ULong i {}; i < this->component_count_; ++i)
     {
       rhs->seek (static_cast <CORBA::Long> (i));
 
@@ -603,7 +584,7 @@ TAO_DynStruct_i::equal (DynamicAny::DynAny_ptr rhs)
 
       if (!member_equal)
         {
-          return 0;
+          return false;
         }
     }
 
@@ -621,14 +602,14 @@ TAO_DynStruct_i::destroy ()
   if (!this->ref_to_component_ || this->container_is_destroying_)
     {
       // Do a deep destroy.
-      for (CORBA::ULong i = 0; i < this->component_count_; ++i)
+      for (CORBA::ULong i {}; i < this->component_count_; ++i)
         {
-          this->set_flag (da_members_[i].in (), 1);
+          this->set_flag (da_members_[i].in (), true);
 
           this->da_members_[i]->destroy ();
         }
 
-      this->destroyed_ = 1;
+      this->destroyed_ = true;
     }
 }
 
@@ -651,9 +632,9 @@ TAO_DynStruct_i::current_component ()
       return DynamicAny::DynAny::_nil ();
     }
 
-  CORBA::ULong index = static_cast <CORBA::ULong> (this->current_position_);
+  CORBA::ULong const index = static_cast <CORBA::ULong> (this->current_position_);
 
-  this->set_flag (this->da_members_[index].in (), 0);
+  this->set_flag (this->da_members_[index].in (), false);
 
   return DynamicAny::DynAny::_duplicate (this->da_members_[index].in ());
 }

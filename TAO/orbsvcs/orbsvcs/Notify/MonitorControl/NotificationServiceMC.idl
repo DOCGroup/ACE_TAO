@@ -1,8 +1,6 @@
 /**
  * @file NotificationServiceMC.idl
- *
  * @brief Define the Monitor/Control interface
- *
  * @author Chad Elliott <elliott_c@ociweb.com>
  */
 
@@ -35,7 +33,7 @@ module CosNotification
     void clear_statistics (in Monitor::NameList names)
       raises (InvalidName);
 
-    // Control commands begin here
+    /// Control commands begin here
     void shutdown_event_channel (in string name)
       raises (InvalidName);
 

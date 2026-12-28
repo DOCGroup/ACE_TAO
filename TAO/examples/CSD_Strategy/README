@@ -1,5 +1,3 @@
-
-
 The example ThreadPool, ThreadPool2 and ThreadPool3 use the same idl file which
 defines some twoway calls and a simple oneway call and they are different just
 because of their configurations such as the number of servants, the number of
@@ -19,4 +17,3 @@ the operations defined in example ThreadPool, ThreadPool2 and ThreadPool3 in
 addition of callbacks and the oneway "IN" argument test. The ThreadPool4 is
 a collocated test. The ThreadPool5 combines all other test cases together except
 the ThreadPool6 example.
-

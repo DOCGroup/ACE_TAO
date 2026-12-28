@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    DII_CORBA_methods.h
- *
- *  Declarations of DII methods in the CORBA namespace.
- *
+ *  @file DII_CORBA_methods.h
+ *  @brief Declarations of DII methods in the CORBA namespace.
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_DII_CORBA_METHODS_H
 #define TAO_DII_CORBA_METHODS_H

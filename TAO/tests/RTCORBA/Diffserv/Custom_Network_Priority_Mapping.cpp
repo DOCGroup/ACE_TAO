@@ -90,13 +90,14 @@ Custom_Network_Priority_Mapping::corba_priority (RTCORBA::Priority corba_priorit
 }
 
 CORBA::Boolean
-Custom_Network_Priority_Mapping::to_network (RTCORBA::Priority,
-                                             RTCORBA::NetworkPriority &network_priority)
+Custom_Network_Priority_Mapping::to_network (RTCORBA::Priority, RTCORBA::NetworkPriority &network_priority)
 {
   if (TAO_debug_level)
-    ACE_DEBUG ((LM_DEBUG,
-                "Custom_Network_Priority_Mapping::to_network corba_priority %d\n",
-                this->corba_priority_));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Custom_Network_Priority_Mapping::to_network corba_priority %d\n",
+                  this->corba_priority_));
+    }
 
   const int total_slots = sizeof (dscp) / sizeof (int);
 
@@ -104,24 +105,27 @@ Custom_Network_Priority_Mapping::to_network (RTCORBA::Priority,
     static_cast<int> (((this->corba_priority_ - RTCORBA::minPriority) / double (RTCORBA::maxPriority - RTCORBA::minPriority)) * total_slots);
 
   if (array_slot == total_slots)
+  {
     array_slot -= 1;
+  }
 
   network_priority = dscp[array_slot];
 
   if (TAO_debug_level)
-    ACE_DEBUG ((LM_DEBUG,
-                "Custom_Network_Priority_Mapping::to_network = %x\n",
-                network_priority));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Custom_Network_Priority_Mapping::to_network = %x\n",
+                  network_priority));
+    }
 
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
-Custom_Network_Priority_Mapping::to_CORBA (RTCORBA::NetworkPriority,
-                                           RTCORBA::Priority &)
+Custom_Network_Priority_Mapping::to_CORBA (RTCORBA::NetworkPriority, RTCORBA::Priority &)
 {
   // This method should not be called.
   ACE_ASSERT (0);
 
-  return 0;
+  return false;
 }

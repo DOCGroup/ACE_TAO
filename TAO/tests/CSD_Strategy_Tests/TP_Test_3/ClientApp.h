@@ -10,19 +10,21 @@
 #include "tao/ORB.h"
 #include "ace/SString.h"
 
-
 class ClientApp : public TestAppBase
 {
   public:
+    ClientApp (ClientApp const &) = delete;
+    ClientApp (ClientApp &&) = delete;
+    ClientApp & operator= (ClientApp const &) = delete;
+    ClientApp & operator= (ClientApp &&) = delete;
     ClientApp();
-    virtual ~ClientApp();
+    ~ClientApp() override;
 
   protected:
-    virtual int run_i(int argc, ACE_TCHAR* argv[]);
-
+    int run_i(int argc, ACE_TCHAR* argv[]) override;
 
   private:
-    // These are all called, in order, by the run_i() method.
+    /// These are all called, in order, by the run_i() method.
     int init(int argc, ACE_TCHAR* argv[]);
     void poa_setup();
     void csd_setup();
@@ -33,23 +35,17 @@ class ClientApp : public TestAppBase
     bool check_validity ();
     void cleanup();
 
-    // Helper methods used by the methods above.
+    /// Helper methods used by the methods above.
     int parse_args(int argc, ACE_TCHAR* argv[]);
 
-    int set_arg(unsigned&   value,
-                 const ACE_TCHAR* arg,
-                 char        opt,
-                 const char* name,
-                 int         min = 0);
+    int set_arg(unsigned&   value, ACE_TCHAR const *arg, char        opt, char const *name, int         min = 0);
 
     void usage_statement();
     int arg_dependency_checks();
 
-    PortableServer::POA_ptr create_poa(CORBA::ORB_ptr orb,
-                                       const char* poa_name);
+    PortableServer::POA_ptr create_poa(CORBA::ORB_ptr orb, char const *poa_name);
 
-
-    typedef ServantList<Callback_i> ServantListType;
+    using ServantListType = ServantList<Callback_i>;
 
     CORBA::ORB_var               orb_;
     PortableServer::POA_var      poa_;

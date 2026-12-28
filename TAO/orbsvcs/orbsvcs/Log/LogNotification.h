@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   LogNotification.h
- *
- *  Implementation of the DsLogAdmin::LogNotification interface.
- *
+ *  @file LogNotification.h
+ *  @brief Implementation of the DsLogAdmin::LogNotification interface.
  *  @author D A Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
-
 
 #ifndef TAO_TLS_LOG_NOTIFICATION_H
 #define TAO_TLS_LOG_NOTIFICATION_H
@@ -38,10 +31,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Log_Serv_Export TAO_LogNotification
 {
 public:
-  /// Constructor.
   TAO_LogNotification ();
 
-  /// Destructor.
   virtual ~TAO_LogNotification ();
 
   /// Event generated when a new log is created.
@@ -51,7 +42,7 @@ public:
   void object_deletion (DsLogAdmin::LogId id);
 
   /// Event generated.
-  void processing_error_alarm (CORBA::ULong error_num, const char* error_string);
+  void processing_error_alarm (CORBA::ULong error_num, char const * error_string);
 
   /// AttributeValueChange event generation method.
   void attribute_value_change (DsLogAdmin::Log_ptr log,
@@ -63,8 +54,8 @@ public:
   /// AttributeValueChange event generation method.
   void capacity_alarm_threshold_value_change (DsLogAdmin::Log_ptr log,
                         DsLogAdmin::LogId id,
-                        const DsLogAdmin::CapacityAlarmThresholdList& oldValue,
-                        const DsLogAdmin::CapacityAlarmThresholdList& newValue);
+                        DsLogAdmin::CapacityAlarmThresholdList const & oldValue,
+                        DsLogAdmin::CapacityAlarmThresholdList const & newValue);
 
   /// AttributeValueChange event generation method.
   void log_full_action_value_change (DsLogAdmin::Log_ptr log,
@@ -93,8 +84,8 @@ public:
   /// AttributeValueChange event generation method.
   void week_mask_value_change (DsLogAdmin::Log_ptr log,
                               DsLogAdmin::LogId id,
-                              const DsLogAdmin::WeekMask& oldValue,
-                              const DsLogAdmin::WeekMask& newValue);
+                              DsLogAdmin::WeekMask const & oldValue,
+                              DsLogAdmin::WeekMask const & newValue);
 
   /// AttributeValueChange event generation method.
   void max_record_life_value_change (DsLogAdmin::Log_ptr log,
@@ -105,8 +96,8 @@ public:
   /// AttributeValueChange event generation method.
   void quality_of_service_value_change (DsLogAdmin::Log_ptr log,
                               DsLogAdmin::LogId id,
-                              const DsLogAdmin::QoSList& oldValue,
-                              const DsLogAdmin::QoSList& newValue);
+                              DsLogAdmin::QoSList const & oldValue,
+                              DsLogAdmin::QoSList const & newValue);
 
   /// StateChange event generation method.
   void state_change (DsLogAdmin::Log_ptr log,
@@ -138,7 +129,7 @@ public:
 
   /// Method overriden by by event-aware logging services to cause
   /// a notification event to be sent.
-  virtual void send_notification (const CORBA::Any &);
+  virtual void send_notification (CORBA::Any const &);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

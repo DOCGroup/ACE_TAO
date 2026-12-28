@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Storable.h
- *
+ *  @file Storable.h
  *  @author Bruce Trask <trask_b@ociweb.com>
  *  @author Chanaka Liyanaarachchi <chanaka@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef TAO_NAMING_STORABLE_H
 #define TAO_NAMING_STORABLE_H
@@ -25,9 +19,9 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-static const int szInt =  sizeof(int);
-static const int szChar = sizeof(char);
-static const int szBool = sizeof(int);
+inline constexpr int szInt = sizeof(int);
+inline constexpr int szChar = sizeof(char);
+inline constexpr int szBool = sizeof(int);
 
 class TAO_NS_Persistence_Header
 {
@@ -39,8 +33,8 @@ class TAO_NS_Persistence_Header
   int destroyed () const ;
 
   private:
-  unsigned int size_;
-  int destroyed_;
+  unsigned int size_ {};
+  int destroyed_ {};
 };
 
 class TAO_NS_Persistence_Record
@@ -76,7 +70,7 @@ class TAO_Naming_Serv_Export TAO_NS_Persistence_Global
   unsigned int counter () const ;
 
   private:
-  unsigned int counter_;
+  unsigned int counter_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

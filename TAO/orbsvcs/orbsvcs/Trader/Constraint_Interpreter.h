@@ -1,12 +1,7 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    Constraint_Interpreter.h
- *
+ *  @file Constraint_Interpreter.h
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_CONSTRAINT_INTERPRETER_H
 #define TAO_CONSTRAINT_INTERPRETER_H
@@ -43,8 +38,7 @@ class TAO_Constraint_Validator;
 class TAO_Trading_Serv_Export TAO_Constraint_Interpreter : public TAO_Interpreter
 {
 public:
-  TAO_Constraint_Interpreter (const CosTradingRepos::ServiceTypeRepository::TypeStruct& ts,
-                              const char* constraints);
+  TAO_Constraint_Interpreter (CosTradingRepos::ServiceTypeRepository::TypeStruct const& ts, char const *constraints);
 
   /**
    * This constructor builds an expression tree representing the
@@ -53,17 +47,16 @@ public:
    * semantic errors, such as mismatched types.
    */
   TAO_Constraint_Interpreter (TAO_Constraint_Validator& validator,
-                              const char* constraints);
-
-  /// Destructor
+                              char const* constraints);
   ~TAO_Constraint_Interpreter ();
 
+  /// @name Constraint evaluation
+  /// Determine whether an offer fits the constraints used to construct the tree.
+  /// @note The original documentation expects these methods to be thread safe.
+  /// @{
   CORBA::Boolean evaluate (CosTrading::Offer* offer);
-
   CORBA::Boolean evaluate (TAO_Constraint_Evaluator& evaluator);
-
-  // Determine whether an offer fits the constraints with which the
-  // tree was constructed. This method is thread safe (hopefully).
+  /// @}
 };
 
 /**
@@ -83,8 +76,12 @@ public:
 class TAO_Trading_Serv_Export TAO_Preference_Interpreter : public TAO_Interpreter
 {
 public:
-  TAO_Preference_Interpreter (const CosTradingRepos::ServiceTypeRepository::TypeStruct& ts,
-                              const char* preference);
+  TAO_Preference_Interpreter (const TAO_Preference_Interpreter&) = delete;
+  TAO_Preference_Interpreter& operator= (const TAO_Preference_Interpreter&) = delete;
+  TAO_Preference_Interpreter (TAO_Preference_Interpreter&&) = delete;
+  TAO_Preference_Interpreter& operator= (TAO_Preference_Interpreter&&) = delete;
+  TAO_Preference_Interpreter (CosTradingRepos::ServiceTypeRepository::TypeStruct const& ts,
+                              char const* preference);
 
   /**
     * Parse the preference string, determining first if it's
@@ -92,10 +89,8 @@ public:
     * doesn't conform to the BNF grammar for preferences.
     */
   TAO_Preference_Interpreter (TAO_Constraint_Validator& validator,
-                              const char* preference);
-
-  /// Destructor
-  ~TAO_Preference_Interpreter();
+                              char const* preference);
+  ~TAO_Preference_Interpreter ();
 
   void order_offer (CosTrading::Offer* offer,
                     CosTrading::OfferId offer_id = 0);
@@ -119,7 +114,7 @@ public:
   struct Preference_Info
   {
     /// True if the preference evaluation didn't return an error for this offer.
-    CORBA::Boolean evaluated_;
+    CORBA::Boolean evaluated_ {};
 
     /// The value of the preference evaluation.
     TAO_Literal_Constraint value_;
@@ -131,14 +126,9 @@ public:
     CosTrading::Offer* offer_;
   };
 
-  typedef ACE_Unbounded_Queue<Preference_Info> Ordered_Offers;
+  using Ordered_Offers = ACE_Unbounded_Queue<Preference_Info>;
 
 private:
-  TAO_Preference_Interpreter (const TAO_Preference_Interpreter&) = delete;
-  TAO_Preference_Interpreter& operator= (const TAO_Preference_Interpreter&) = delete;
-  TAO_Preference_Interpreter (TAO_Preference_Interpreter&&) = delete;
-  TAO_Preference_Interpreter& operator= (TAO_Preference_Interpreter&&) = delete;
-
   /// The ordered list of offers.
   Ordered_Offers offers_;
 };

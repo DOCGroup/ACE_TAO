@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_wchar.h
- *
- *  wide-character handling
- *
+ *  @file os_wchar.h
+ *  @brief wide-character handling
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_WCHAR_H
 #define ACE_OS_INCLUDE_OS_WCHAR_H

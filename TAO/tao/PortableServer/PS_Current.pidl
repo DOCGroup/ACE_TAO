@@ -1,6 +1,5 @@
 /**
  * @file PS_Current.pidl
- *
  * @brief PIDL source for the PortableServer module.
  */
 
@@ -17,7 +16,6 @@ module PortableServer
 {
 # pragma version PortableServer 2.3
 
-  // Current interface.
   local interface Current : CORBA::Current
   {
 #   pragma version Current 2.3

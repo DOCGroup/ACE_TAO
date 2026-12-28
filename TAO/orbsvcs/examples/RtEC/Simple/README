@@ -1,7 +1,5 @@
-
-
         This directory contains possibly the most simple example of
-the real-time event service.  It contains three executables; a
+the real-time event service. It contains three executables; a
 consumer, supplier and a program to create the event channel itself.
 
 	Run using the run_test.pl script or:

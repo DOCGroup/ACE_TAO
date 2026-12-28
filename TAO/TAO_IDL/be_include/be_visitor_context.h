@@ -1,10 +1,7 @@
-
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file    be_visitor_context.h
+ *  @file be_visitor_context.h
  *
- *  This class serves to provide all the necessary context information to the
+ *  @brief This class serves to provide all the necessary context information to the
  *  visitor as it generates code. This may include the scope inside which the
  *  code is generated, the output file that is being used, and others. This
  *  context information will be passed to the abstract/concrete visitor
@@ -12,7 +9,6 @@
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_CONTEXT_H
 #define TAO_BE_VISITOR_CONTEXT_H
@@ -22,6 +18,8 @@
 #include "fe_utils.h"
 
 #include "be_codegen.h"
+
+#include <string>
 
 class TAO_OutStream;
 class be_decl;
@@ -39,19 +37,17 @@ class be_scope;
 class be_visitor_context : public ast_visitor_context
 {
 public:
-  /// default constructor
   be_visitor_context ();
 
-  /// default constructor
-  be_visitor_context (const be_visitor_context &ctx);
+  be_visitor_context (be_visitor_context const& ctx);
 
-  /// destructor
+  be_visitor_context (be_visitor_context &&) = delete;
+
   ~be_visitor_context ();
 
-  /// assignment operator
-  be_visitor_context &operator= (const be_visitor_context &ctx);
+  be_visitor_context &operator= (be_visitor_context const& ctx);
 
-  // =helpers
+  be_visitor_context &operator= (be_visitor_context &&) = delete;
 
   /// reset the context
   void reset ();
@@ -127,50 +123,52 @@ public:
   void interface (be_interface *);
 
   /// Accessor for the member.
-  ACE_CString &port_prefix ();
+  std::string &port_prefix ();
+  void port_prefix (std::string const& prefix);
+  void append_port_prefix (std::string const& suffix);
 
   /// return the export macro currently in force
-  const char *export_macro () const;
+  std::string export_macro () const;
 
   /// if anyop export macro is empty, check stub.
-  const char *non_null_export_macro () const;
+  std::string const& non_null_export_macro () const;
 
 private:
   /// code generation state
-  TAO_CodeGen::CG_STATE state_;
+  TAO_CodeGen::CG_STATE state_ {TAO_CodeGen::TAO_INITIAL};
 
   /// code generation state
-  TAO_CodeGen::CG_SUB_STATE sub_state_;
+  TAO_CodeGen::CG_SUB_STATE sub_state_ {TAO_CodeGen::TAO_SUB_STATE_UNKNOWN};
 
   /// current output stream
-  TAO_OutStream *os_;
+  TAO_OutStream *os_ {};
 
   /// current scope in which code is generated
-  be_scope *scope_;
+  be_scope *scope_ {};
 
   /// current node
-  be_decl *node_;
+  be_decl *node_ {};
 
   /// aliased node used as a scoped name to define IDL types.
-  be_typedef *alias_;
+  be_typedef *alias_ {};
 
   /// typedef node
-  be_typedef *tdef_;
+  be_typedef *tdef_ {};
 
   /// attribute node stored here while generating its code
-  be_attribute *attr_;
+  be_attribute *attr_ {};
 
   /// is it the special ctor for exceptions?
-  bool exception_;
+  bool exception_ {};
 
   /// whether scope should generate a comma after every element
-  bool comma_;
+  bool comma_ {};
 
   /// See the method declaration above.
-  be_interface *interface_;
+  be_interface *interface_ {};
 
   /// Used in enough visitors to put it here.
-  ACE_CString port_prefix_;
+  std::string port_prefix_;
 };
 
 #if defined (interface)

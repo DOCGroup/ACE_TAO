@@ -1,14 +1,8 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    tao_imr_i.h
- *
- *  This class implements the Implementation Repository helper application.
- *
+ *  @file tao_imr_i.h
+ *  @brief This class implements the Implementation Repository helper application.
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef TAO_IMR_I_H
 #define TAO_IMR_I_H
 
@@ -30,7 +24,6 @@ class TAO_IMR_Op;
 class TAO_IMR_i
 {
 public:
-  // = Constructor and destructor.
   TAO_IMR_i ();
   ~TAO_IMR_i ();
 
@@ -64,7 +57,6 @@ private:
   std::unique_ptr<TAO_IMR_Op> op_;
 };
 
-
 /**
  * @class TAO_IMR_Op
  *
@@ -86,9 +78,8 @@ public:
   };
 
   /// Factory.
-  static TAO_IMR_Op *make_op (const ACE_TCHAR *op_name);
+  static TAO_IMR_Op *make_op (ACE_TCHAR const *op_name);
 
-  /// Destructor.
   virtual ~TAO_IMR_Op ();
 
   /// Parse arguments.
@@ -101,18 +92,18 @@ public:
   void set_imr (ImplementationRepository::Administration_ptr imr);
 
 protected:
-  TAO_IMR_Op () : imr_ (0), quiet_ (false) {}
+  TAO_IMR_Op () : imr_ (nullptr), quiet_ (false) {}
 
-  // = Helper methods
-
+  /// @name Helper methods
+  /// @{
   /// Prints out the information contained in a ServerInformation structure.
   void display_server_information (const ImplementationRepository::ServerInformation &info);
+  /// @}
 
   /// Reference to our implementation repository.
   ImplementationRepository::Administration_ptr imr_;
   bool quiet_;
 };
-
 
 /**
  * @class TAO_IMR_Op_Activate
@@ -124,8 +115,8 @@ protected:
 class TAO_IMR_Op_Activate : public TAO_IMR_Op
 {
 public:
-  virtual int parse (int argc, ACE_TCHAR **argv);
-  virtual int run ();
+  int parse (int argc, ACE_TCHAR **argv) override;
+  int run () override;
 
 protected:
   /// Prints a message about the usage
@@ -146,14 +137,13 @@ protected:
 class TAO_IMR_Op_Autostart : public TAO_IMR_Op
 {
 public:
-  virtual int parse (int argc, ACE_TCHAR **argv);
-  virtual int run ();
+  int parse (int argc, ACE_TCHAR **argv) override;
+  int run () override;
 
 protected:
   /// Prints a message about the usage
   void print_usage ();
 };
-
 
 /**
  * @class TAO_IMR_Op_IOR
@@ -166,8 +156,8 @@ protected:
 class TAO_IMR_Op_IOR : public TAO_IMR_Op
 {
 public:
-  virtual int parse (int argc, ACE_TCHAR **argv);
-  virtual int run ();
+  int parse (int argc, ACE_TCHAR **argv) override;
+  int run () override;
 
 protected:
   /// Prints a message about the usage
@@ -180,7 +170,6 @@ protected:
   ACE_TString filename_;
 };
 
-
 /**
  * @class TAO_IMR_Op_Kill
  *
@@ -191,8 +180,8 @@ protected:
 class TAO_IMR_Op_Kill : public TAO_IMR_Op
 {
 public:
-  virtual int parse (int argc, ACE_TCHAR **argv);
-  virtual int run ();
+  int parse (int argc, ACE_TCHAR **argv) override;
+  int run () override;
 
 protected:
   /// Prints a message about the usage
@@ -201,7 +190,6 @@ protected:
   ACE_CString server_name_;
   int signum_;
 };
-
 
 /**
  * @class TAO_IMR_Op_Link
@@ -213,8 +201,8 @@ protected:
 class TAO_IMR_Op_Link : public TAO_IMR_Op
 {
 public:
-  virtual int parse (int argc, ACE_TCHAR **argv);
-  virtual int run ();
+  int parse (int argc, ACE_TCHAR **argv) override;
+  int run () override;
 
 protected:
   /// Prints a message about the usage
@@ -224,7 +212,6 @@ protected:
 
   CORBA::StringSeq peers_;
 };
-
 
 /**
  * @class TAO_IMR_Op_List
@@ -239,8 +226,8 @@ class TAO_IMR_Op_List : public TAO_IMR_Op
 public:
   TAO_IMR_Op_List ();
 
-  virtual int parse (int argc, ACE_TCHAR **argv);
-  virtual int run ();
+  int parse (int argc, ACE_TCHAR **argv) override;
+  int run () override;
 
 protected:
   /// Prints a message about the usage
@@ -256,7 +243,7 @@ protected:
   int list_only_active_servers_;
 
   /// retrieve no more than this number of entries at a time
-  CORBA::ULong how_many_;
+  CORBA::ULong how_many_ {};
 
   /// If true, use minimum formatting.
   int terse_;
@@ -265,7 +252,6 @@ protected:
   /// Specialized to only print server information
   void display_server_information (const ImplementationRepository::ServerInformation &info);
 };
-
 
 /**
  * @class TAO_IMR_Op_Remove
@@ -277,18 +263,17 @@ protected:
 class TAO_IMR_Op_Remove : public TAO_IMR_Op
 {
 public:
-  virtual int parse (int argc, ACE_TCHAR **argv);
-  virtual int run ();
+  int parse (int argc, ACE_TCHAR **argv) override;
+  int run () override;
 
 protected:
   /// Prints a message about the usage
   void print_usage ();
 
   ACE_CString server_name_;
-  bool force_;
+  bool force_ {};
   int signum_;
 };
-
 
 /**
  * @class TAO_IMR_Op_Shutdown
@@ -300,8 +285,8 @@ protected:
 class TAO_IMR_Op_Shutdown : public TAO_IMR_Op
 {
 public:
-  virtual int parse (int argc, ACE_TCHAR **argv);
-  virtual int run ();
+  int parse (int argc, ACE_TCHAR **argv) override;
+  int run () override;
 
 protected:
   /// Prints a message about the usage
@@ -316,14 +301,14 @@ protected:
 class TAO_IMR_Op_ShutdownRepo : public TAO_IMR_Op
 {
 public:
-  TAO_IMR_Op_ShutdownRepo();
-  virtual int parse (int argc, ACE_TCHAR **argv);
-  virtual int run ();
+  TAO_IMR_Op_ShutdownRepo () = default;
+  int parse (int argc, ACE_TCHAR **argv) override;
+  int run () override;
 
 protected:
   void print_usage ();
 
-  bool activators_;
+  bool activators_ {};
 };
 
 /**
@@ -339,8 +324,8 @@ class TAO_IMR_Op_Register : public TAO_IMR_Op
 public:
   TAO_IMR_Op_Register(bool is_add);
 
-  virtual int parse (int argc, ACE_TCHAR **argv);
-  virtual int run ();
+  int parse (int argc, ACE_TCHAR **argv) override;
+  int run () override;
 
 protected:
   /// Enables pre-registration checks
@@ -355,22 +340,22 @@ protected:
   /// POA server name.
   ACE_CString server_name_;
 
-  bool set_command_line_;
+  bool set_command_line_ {};
   ACE_CString command_line_;
 
-  bool set_environment_vars_;
+  bool set_environment_vars_ {};
   ImplementationRepository::EnvironmentList environment_vars_;
 
-  bool set_working_dir_;
+  bool set_working_dir_ {};
   ACE_CString working_dir_;
 
-  bool set_activation_;
+  bool set_activation_ {};
   ImplementationRepository::ActivationMode activation_;
 
-  bool set_retry_count_;
+  bool set_retry_count_ {};
   int retry_count_;
 
-  bool set_activator_;
+  bool set_activator_ {};
   ACE_CString activator_;
 };
 

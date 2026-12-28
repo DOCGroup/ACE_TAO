@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Policy.h
- *
+ *  @file Policy.h
  *  @author Nagarajan Surendran <naga@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_AV_POLICY_H
 #define TAO_AV_POLICY_H
@@ -83,7 +77,7 @@ class TAO_AV_Export TAO_AV_RTCP_Sdes_Policy : public TAO_AV_Policy
 public:
   TAO_AV_RTCP_Sdes_Policy ();
   TAO_AV_RTCP_Sdes &value ();
-  void value (const TAO_AV_RTCP_Sdes& sdes_val);
+  void value (TAO_AV_RTCP_Sdes const &sdes_val);
 protected:
   TAO_AV_RTCP_Sdes sdes_;
 };
@@ -95,10 +89,10 @@ public:
   int value ();
   void value (int val);
 protected:
-  int value_;
+  int value_ {};
 };
 
-typedef TAO::unbounded_value_sequence<TAO_AV_Policy*> TAO_AV_PolicyList;
+using TAO_AV_PolicyList = TAO::unbounded_value_sequence<TAO_AV_Policy*>;
 
 class TAO_AV_Protocol_Object;
 class TAO_AV_Transport;
@@ -115,6 +109,10 @@ class TAO_AV_Export TAO_AV_Callback
 public:
   TAO_AV_Callback ();
   virtual ~TAO_AV_Callback ();
+  TAO_AV_Callback (TAO_AV_Callback const &) = delete;
+  TAO_AV_Callback &operator= (TAO_AV_Callback const &) = delete;
+  TAO_AV_Callback (TAO_AV_Callback &&) = delete;
+  TAO_AV_Callback &operator= (TAO_AV_Callback &&) = delete;
 
   /// Called for opening the callback.
   int open (TAO_AV_Protocol_Object *object,
@@ -132,14 +130,12 @@ public:
   virtual int schedule_timer ();
 
   virtual int receive_frame (ACE_Message_Block *frame,
-                             TAO_AV_frame_info *frame_info = 0,
-                             const ACE_Addr &address = ACE_Addr::sap_any);
+                             TAO_AV_frame_info *frame_info = nullptr,
+                             ACE_Addr const &address = ACE_Addr::sap_any);
 
-  // Called when a frame arrives for a FlowConsumer.
-
-  /// address from which the frame was received.
+  /// Called when a frame arrives for a FlowConsumer.
   virtual int receive_control_frame (ACE_Message_Block *frame,
-                                     const ACE_Addr &address = ACE_Addr::sap_any);
+                                     ACE_Addr const &address = ACE_Addr::sap_any);
 
   /// Called during Streamctrl->destroy i.e tear_down  of the stream
   virtual int handle_destroy ();
@@ -158,8 +154,8 @@ public:
   /// get the policies for the protocol object.
   virtual TAO_AV_PolicyList get_policies ();
 protected:
-  TAO_AV_Protocol_Object *protocol_object_;
-  TAO_AV_Flow_Handler *handler_;
+  TAO_AV_Protocol_Object *protocol_object_ {};
+  TAO_AV_Flow_Handler *handler_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

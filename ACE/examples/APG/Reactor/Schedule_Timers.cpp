@@ -11,10 +11,10 @@
 class MyTimerHandler : public ACE_Event_Handler
 {
 public:
-  int handle_timeout (const ACE_Time_Value &current_time,
-                      const void * = 0)
+  int handle_timeout (ACE_Time_Value const &current_time,
+                      void const * = nullptr) override
   {
-    time_t epoch = ((timespec_t)current_time).tv_sec;
+    time_t const epoch = (static_cast<timespec_t> (current_time)).tv_sec;
 
     ACE_DEBUG ((LM_INFO,
                 ACE_TEXT ("handle_timeout: %s\n"),
@@ -30,7 +30,7 @@ public:
 class SigintHandler : public ACE_Event_Handler
 {
 public:
-  int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0)
+  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override
   {
     if (signum == SIGINT)
       {
@@ -44,10 +44,10 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 {
   // Listing 2 code/ch07
   MyTimerHandler * timer = new MyTimerHandler ();
-  ACE_Time_Value initialDelay (3);
-  ACE_Time_Value interval (5);
+  ACE_Time_Value const initialDelay (3);
+  ACE_Time_Value const interval (5);
   ACE_Reactor::instance()->schedule_timer (timer,
-                                           0,
+                                           nullptr,
                                            initialDelay,
                                            interval);
   // Listing 2

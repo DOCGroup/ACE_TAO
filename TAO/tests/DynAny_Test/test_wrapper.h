@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    test_wrapper.h
- *
- *  Header file for the DynAny basic test manager
- *
+ *  @file test_wrapper.h
+ *  @brief Header file for the DynAny basic test manager
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #if !defined (TEST_WRAPPER_H)
 #define TEST_WRAPPER_H
@@ -19,10 +13,12 @@ class Test_Wrapper
 public:
   typedef T TEST_OBJECT;
 
-  // constructor and destructor
   Test_Wrapper (T *);
-
   ~Test_Wrapper ();
+  Test_Wrapper (Test_Wrapper const&) = delete;
+  Test_Wrapper (Test_Wrapper&&) = delete;
+  Test_Wrapper& operator= (Test_Wrapper const&) = delete;
+  Test_Wrapper& operator= (Test_Wrapper&&) = delete;
 
   /**
    * @brief Run the test.

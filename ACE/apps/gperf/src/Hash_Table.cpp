@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  * Copyright (C) 1989 Free Software Foundation, Inc.
  * written by Douglas C. Schmidt (d.schmidt@vanderbilt.edu)
@@ -23,8 +21,9 @@
 
 #include "Hash_Table.h"
 #include "ace/ACE.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_Memory.h"
+#include <algorithm>
+#include <cstring>
 
 // The size of the hash table is always the smallest power of 2 >= the
 // size indicated by the user.  This allows several optimizations,
@@ -37,44 +36,45 @@ Hash_Table::Hash_Table (size_t s)
     collisions_ (0)
 {
   if (this->size_ == 0)
-    this->size_ = 1;
-  ACE_NEW (this->table_,
-           List_Node*[this->size_]);
-  ACE_OS::memset ((char *) this->table_,
-                  0,
-                  this->size_ * sizeof *this->table_);
+    {
+      this->size_ = 1;
+    }
+  List_Node **table {};
+  ACE_NEW (table, List_Node*[this->size_]);
+  this->table_.reset (table);
+  std::fill_n (this->table_.get (), this->size_, nullptr);
 }
 
 Hash_Table::~Hash_Table ()
 {
   if (option[DEBUGGING])
     {
-      size_t keysig_width = option.max_keysig_size () > ACE_OS::strlen ("keysig")
-        ? option.max_keysig_size ()
-        : ACE_OS::strlen ("keysig");
+      int const keysig_width = option.max_keysig_size () > std::strlen ("keysig")
+        ? static_cast<int> (option.max_keysig_size ())
+        : static_cast<int> (std::strlen ("keysig"));
 
       ACE_DEBUG ((LM_DEBUG,
-                  "\ndumping the hash table\ntotal available table slots = %d, total bytes = %d, total collisions = %d\n"
+                  "\ndumping the hash table\ntotal available table slots = %B, total bytes = %B, total collisions = %d\n"
                   "location, %*s, keyword\n",
                   this->size_,
-                  this->size_ * (int) sizeof *this->table_,
+                  this->size_ * sizeof *this->table_.get (),
                   this->collisions_,
                   keysig_width,
                   "keysig"));
 
-      for (int i = static_cast<int> (this->size_ - 1); i >= 0; i--)
+      for (int i = static_cast<int> (this->size_ - 1); i >= 0; --i)
         if (this->table_[i])
-          ACE_DEBUG ((LM_DEBUG,
-                      "%8d, %*s, %s\n",
-                      i,
-                      keysig_width,
-                      this->table_[i]->keysig,
-                      this->table_[i]->key));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        "%8d, %*s, %s\n",
+                        i,
+                        keysig_width,
+                        this->table_[i]->keysig.c_str (),
+                        this->table_[i]->key.c_str ()));
+          }
       ACE_DEBUG ((LM_DEBUG,
                   "end dumping hash table\n\n"));
     }
-
-  delete [] this->table_;
 }
 
 // If the ITEM is already in the hash table return the item found in
@@ -85,16 +85,16 @@ List_Node *
 Hash_Table::find (List_Node *item,
                   int ignore_length)
 {
-  size_t hash_val = ACE::hash_pjw (item->keysig);
+  size_t const hash_val = ACE::hash_pjw (item->keysig.c_str ());
   // The following works since the hash table size_ is always a power
   // of 2...
-  size_t size = this->size_ - 1;
+  size_t const size = this->size_ - 1;
   size_t probe;
-  size_t increment = ((hash_val ^ (ignore_length == 0 ? item->length : 0)) | 1) & size;
+  size_t const increment = ((hash_val ^ (ignore_length == 0 ? item->length : 0)) | 1) & size;
 
   for (probe = hash_val & size;
        this->table_[probe]
-         && (ACE_OS::strcmp (this->table_[probe]->keysig, item->keysig) != 0
+         && (this->table_[probe]->keysig != item->keysig
              || (ignore_length == 0 && this->table_[probe]->length != item->length));
        probe = (probe + increment) & size)
     {

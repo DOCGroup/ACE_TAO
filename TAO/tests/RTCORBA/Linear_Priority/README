@@ -1,8 +1,6 @@
-
-
 Description:
 
-This is a test for the Linear Priority mapping in TAO.  In addition,
+This is a test for the Linear Priority mapping in TAO. In addition,
 this test combines and tests several RT policies in different ways.
 This test can also be used for testing the different scheduling
 policies (e.g., FIFO, RR, OTHER) by using the ORBSchedPolicy and

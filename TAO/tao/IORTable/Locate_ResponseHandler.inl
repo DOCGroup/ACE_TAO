@@ -1,17 +1,16 @@
-// -*- C++ -*-
+#include <memory>
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE TAO_AMH_Locate_ResponseHandler_ptr
 TAO_AMH_Locate_ResponseHandler::_duplicate (TAO_AMH_Locate_ResponseHandler_ptr x)
 {
-  if (x != 0)
+  if (x != nullptr)
     {
       x->_add_ref ();
     }
 
   return x;
 }
-
 
 // Inline operations for class TAO_AMH_Locate_ResponseHandler_var
 ACE_INLINE
@@ -38,7 +37,8 @@ TAO_AMH_Locate_ResponseHandler_var::ptr () const
 }
 
 ACE_INLINE
-TAO_AMH_Locate_ResponseHandler_var::TAO_AMH_Locate_ResponseHandler_var (const TAO_AMH_Locate_ResponseHandler_var &p)
+TAO_AMH_Locate_ResponseHandler_var::TAO_AMH_Locate_ResponseHandler_var (
+    TAO_AMH_Locate_ResponseHandler_var const &p)
   : ptr_ (TAO_AMH_Locate_ResponseHandler::_duplicate (p.ptr ()))
 {}
 
@@ -51,9 +51,10 @@ TAO_AMH_Locate_ResponseHandler_var::operator= (TAO_AMH_Locate_ResponseHandler_pt
 }
 
 ACE_INLINE TAO_AMH_Locate_ResponseHandler_var &
-TAO_AMH_Locate_ResponseHandler_var::operator= (const TAO_AMH_Locate_ResponseHandler_var &p)
+TAO_AMH_Locate_ResponseHandler_var::operator= (
+    TAO_AMH_Locate_ResponseHandler_var const &p)
 {
-  if (this != &p)
+  if (this != std::addressof (p))
     {
       CORBA::release (this->ptr_);
       this->ptr_ = TAO_AMH_Locate_ResponseHandler::_duplicate (p.ptr ());
@@ -62,7 +63,7 @@ TAO_AMH_Locate_ResponseHandler_var::operator= (const TAO_AMH_Locate_ResponseHand
 }
 
 ACE_INLINE
-TAO_AMH_Locate_ResponseHandler_var::operator const TAO_AMH_Locate_ResponseHandler_ptr &() const
+TAO_AMH_Locate_ResponseHandler_var::operator TAO_AMH_Locate_ResponseHandler_ptr const &() const
 {
   return this->ptr_;
 }

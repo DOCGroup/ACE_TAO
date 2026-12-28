@@ -1,14 +1,7 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    Reconfig_Sched_Utils_T.h
- *
+ *  @file Reconfig_Sched_Utils_T.h
  *  @author  Chris Gill <cdgill@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_RECONFIG_SCHED_UTILS_T_H
 #define TAO_RECONFIG_SCHED_UTILS_T_H
@@ -24,44 +17,40 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-//////////////////////////////////////////
-// Reconfig Sched Entry Visitor classes //
-//////////////////////////////////////////
+/**
+ * A base class for scheduler entry visitors that use a
+ * dependency map to traverse a dependency graph over entries.
+ *
+ * This class holds the maps and a constructor that
+ * derived classes may call to pass them in.
+ */
 
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK>
 class TAO_RSE_Dependency_Visitor :
   public TAO_Reconfig_Sched_Entry_Visitor
-  // = TITLE
-  //   A base class for scheduler entry visitors that use a
-  //   dependency map to traverse a dependency graph over entries.
-  //
-  // = DESCRIPTION
-  //   This class hold the maps and a constructor that
-  //   derived classes may call to pass them in.
 {
 public:
   /// Type of map used for O(1) lookup of RT_Info
   /// dependency sets by caller or called handle.
-  typedef ACE_Hash_Map_Manager_Ex<RtecScheduler::handle_t,
-                                  RtecScheduler::Dependency_Set*,
-                                  ACE_Hash<RtecScheduler::handle_t>,
-                                  ACE_Equal_To<RtecScheduler::handle_t>,
-                                  ACE_LOCK> DEPENDENCY_SET_MAP;
+  using DEPENDENCY_SET_MAP = ACE_Hash_Map_Manager_Ex<RtecScheduler::handle_t,
+                                                      RtecScheduler::Dependency_Set *,
+                                                      ACE_Hash<RtecScheduler::handle_t>,
+                                                      ACE_Equal_To<RtecScheduler::handle_t>,
+                                                      ACE_LOCK>;
 
   /// Type of map used for O(1) lookup of RT_Infos by their handles.
-  typedef ACE_Hash_Map_Manager_Ex<RtecScheduler::handle_t,
-                                  TAO_RT_Info_Ex*,
-                                  ACE_Hash<RtecScheduler::handle_t>,
-                                  ACE_Equal_To<RtecScheduler::handle_t>,
-                                  ACE_LOCK> RT_INFO_MAP;
+  using RT_INFO_MAP = ACE_Hash_Map_Manager_Ex<RtecScheduler::handle_t,
+                                              TAO_RT_Info_Ex *,
+                                              ACE_Hash<RtecScheduler::handle_t>,
+                                              ACE_Equal_To<RtecScheduler::handle_t>,
+                                              ACE_LOCK>;
 
-  /// Constructor.
   TAO_RSE_Dependency_Visitor
     (DEPENDENCY_SET_MAP & dependency_map,
      RT_INFO_MAP & rt_info_map);
 
   /// Visit a Reconfig Scheduler Entry.  This method calls
-  virtual int visit (TAO_Reconfig_Scheduler_Entry &);
+  int visit (TAO_Reconfig_Scheduler_Entry &) override;
   // protected hook methods that can be overridden by
   // derived classes, according to the Template Method
   // design pattern.
@@ -90,7 +79,7 @@ protected:
    */
   virtual int pre_recurse_action (TAO_Reconfig_Scheduler_Entry &entry,
                                   TAO_Reconfig_Scheduler_Entry &successor,
-                                  const RtecScheduler::Dependency_Info &di);
+                                  RtecScheduler::Dependency_Info const &di);
 
   /// Performs an action on the entry after visiting all of
   /// its successors.  Returns 0 on success and -1 on error.
@@ -103,20 +92,19 @@ protected:
   RT_INFO_MAP & rt_info_map_;
 };
 
+/**
+ * A scheduler entry visitor that marks nodes with DFS start
+ * and finish times.
+ *
+ * This class does DFS traversal marking of each node it visits,
+ * as appropriate according to DFS state markers.
+ */
 
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK>
 class TAO_RSE_DFS_Visitor :
   public TAO_RSE_Dependency_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>
-  // = TITLE
-  //   A scheduler entry visitor that marks nodes with DFS start
-  //   and finish times.
-  //
-  // = DESCRIPTION
-  //   This class does DFS traversal marking of each node it visits,
-  //   as appropriate according to DFS state markers.
 {
 public:
-  /// Constructor.
   TAO_RSE_DFS_Visitor
     (typename TAO_RSE_Dependency_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::DEPENDENCY_SET_MAP & dependency_map,
      typename TAO_RSE_Dependency_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::RT_INFO_MAP & rt_info_map);
@@ -127,47 +115,46 @@ protected:
    * Returns 0 if the actions should be applied, 1 if the entry
    * should be left alone, and -1 if an error occurred.
    */
-  virtual int precondition (TAO_Reconfig_Scheduler_Entry &rse);
+  int precondition (TAO_Reconfig_Scheduler_Entry &rse) override;
 
   /**
    * Marks entry as forward visited and sets its forward DFS start
    * time, prior to visiting any of its successors.  Returns 0 on
    * success and -1 on error.
    */
-  virtual int prefix_action (TAO_Reconfig_Scheduler_Entry &rse);
+  int prefix_action (TAO_Reconfig_Scheduler_Entry &rse) override;
 
   /// Marks whether or not successor is a thread delineator prior to
   /// visiting it.  Returns 0 on success and -1 on error.
-  virtual int pre_recurse_action (TAO_Reconfig_Scheduler_Entry &entry,
-                                  TAO_Reconfig_Scheduler_Entry &successor,
-                                  const RtecScheduler::Dependency_Info &di);
+  int pre_recurse_action (TAO_Reconfig_Scheduler_Entry &entry,
+                          TAO_Reconfig_Scheduler_Entry &successor,
+                          RtecScheduler::Dependency_Info const &di) override;
 
   /**
    * Marks entry as forward finished and sets its forward DFS finish
    * time, after all of its successors have been visited.  Returns 0
    * on success and -1 on error.
    */
-  virtual int postfix_action (TAO_Reconfig_Scheduler_Entry &rse);
+  int postfix_action (TAO_Reconfig_Scheduler_Entry &rse) override;
 
 private:
   /// Keeps track of DFS start and finish times.
   int DFS_time_;
 };
 
+/**
+ * A scheduler entry visitor that checks for cycles in the graph.
+ *
+ * This class, when applied to nodes in the transpose of the DFS graph as
+ * ordered for the strongly connected components algorithm, will
+ * flag cycles in the graph.
+ */
 
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK>
 class TAO_RSE_SCC_Visitor :
   public TAO_RSE_Dependency_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>
-  // = TITLE
-  //   A scheduler entry visitor that checks for cycles in the graph.
-  //
-  // = DESCRIPTION
-  //   This class, when applied to nodes in the transpose of the DFS graph as
-  //   ordered for the strongly connected components algorithm, will
-  //   flag cycles in the graph.
 {
 public:
-  /// Constructor.
   TAO_RSE_SCC_Visitor
     (typename TAO_RSE_Dependency_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::DEPENDENCY_SET_MAP & dependency_map,
      typename TAO_RSE_Dependency_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::RT_INFO_MAP & rt_info_map);
@@ -199,14 +186,14 @@ protected:
    * the actions should be applied, 1 if the entry should be left
    * alone, and -1 if an error occurred.
    */
-  virtual int precondition (TAO_Reconfig_Scheduler_Entry &rse);
+  int precondition (TAO_Reconfig_Scheduler_Entry &rse) override;
 
   /**
    * Marks reverse status as visited and sets reverse start time for
    * entry, prior to visiting any of its successors.  Returns 0 on
    * success and -1 on error.
    */
-  virtual int prefix_action (TAO_Reconfig_Scheduler_Entry &rse);
+  int prefix_action (TAO_Reconfig_Scheduler_Entry &rse) override;
 
   /**
    * Checks reverse status of each successor.  For any that have not
@@ -217,16 +204,16 @@ protected:
    * an error (finding a cycle is not considered an error, at least as
    * far as this method is concerned).
    */
-  virtual int pre_recurse_action (TAO_Reconfig_Scheduler_Entry &entry,
-                                  TAO_Reconfig_Scheduler_Entry &successor,
-                                  const RtecScheduler::Dependency_Info &di);
+  int pre_recurse_action (TAO_Reconfig_Scheduler_Entry &entry,
+                          TAO_Reconfig_Scheduler_Entry &successor,
+                          RtecScheduler::Dependency_Info const &di) override;
 
   /**
    * Sets the entry's reverse finish time and marks it as finished in
    * the reverse DFS traversal, after visiting all of its successors.
    * Returns 0 on success and -1 on error.
    */
-  virtual int postfix_action (TAO_Reconfig_Scheduler_Entry &rse);
+  int postfix_action (TAO_Reconfig_Scheduler_Entry &rse) override;
 
 private:
   /// Keeps track of DFS start and finish times.
@@ -240,20 +227,20 @@ private:
   int in_a_cycle_;
 };
 
+/**
+ * A scheduler entry visitor that propagates aggregate execution
+ * times from called to calling nodes in a topologically ordered
+ * graph.
+ *
+ * This class computes the aggregate execution time of each node
+ * and its dependants, according to its dependencies.
+ */
+
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK>
 class TAO_RSE_Reverse_Propagation_Visitor :
   public TAO_RSE_Dependency_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>
-  // = TITLE
-  //   A scheduler entry visitor that propagates aggregate execution
-  //   times from called to calling nodes in a topologically ordered
-  //   graph.
-  //
-  // = DESCRIPTION
-  //   This class computes the aggregate execution time of each node
-  //   and its dependants, according to its dependencies.
 {
 public:
-  /// Constructor.
   TAO_RSE_Reverse_Propagation_Visitor
     (typename TAO_RSE_Dependency_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::DEPENDENCY_SET_MAP & dependency_map,
      typename TAO_RSE_Dependency_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::RT_INFO_MAP & rt_info_map);
@@ -264,26 +251,25 @@ protected:
    * entry.  Returns 1 on success (to prevent recursion on the
    * successor), and -1 on error.
    */
-  virtual int pre_recurse_action (TAO_Reconfig_Scheduler_Entry &entry,
-                                  TAO_Reconfig_Scheduler_Entry &successor,
-                                  const RtecScheduler::Dependency_Info &di);
+  int pre_recurse_action (TAO_Reconfig_Scheduler_Entry &entry,
+                          TAO_Reconfig_Scheduler_Entry &successor,
+                          RtecScheduler::Dependency_Info const &di) override;
 };
 
+/**
+ * A scheduler entry visitor that propagates effective periods and
+ * execution time multipliers between nodes in a topologically
+ * ordered graph.
+ *
+ * This class computes the effective period of each node, according to
+ * its dependencies, and the period and threads it specifies.
+ */
 
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK>
 class TAO_RSE_Forward_Propagation_Visitor :
   public TAO_RSE_Dependency_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>
-  // = TITLE
-  //   A scheduler entry visitor that propagates effective periods and
-  //   execution time multipliers between nodes in a topologically
-  //   ordered graph.
-  //
-  // = DESCRIPTION
-  //   This class computes the effective period of each node, according to
-  //   its dependencies, and the period and threads it specifies.
 {
 public:
-  /// Constructor.
   TAO_RSE_Forward_Propagation_Visitor
     (typename TAO_RSE_Dependency_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::DEPENDENCY_SET_MAP & dependency_map,
      typename TAO_RSE_Dependency_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::RT_INFO_MAP & rt_info_map);
@@ -314,16 +300,16 @@ protected:
    * dependencies is not considered an error, at least for this
    * method).
    */
-  virtual int prefix_action (TAO_Reconfig_Scheduler_Entry &rse);
+  int prefix_action (TAO_Reconfig_Scheduler_Entry &rse) override;
 
   /**
    * Propagates effective period and execution time multiplier from
    * entry to successor prior to visiting successor.  Returns 1 on
    * success (to prevent recursion on the successor), and -1 on error.
    */
-  virtual int pre_recurse_action (TAO_Reconfig_Scheduler_Entry &entry,
-                                  TAO_Reconfig_Scheduler_Entry &successor,
-                                  const RtecScheduler::Dependency_Info &di);
+  int pre_recurse_action (TAO_Reconfig_Scheduler_Entry &entry,
+                          TAO_Reconfig_Scheduler_Entry &successor,
+                          RtecScheduler::Dependency_Info const &di) override;
 
 private:
   /// Number of nodes with unresolved local dependencies.
@@ -336,20 +322,20 @@ private:
   int thread_specification_errors_;
 };
 
+/**
+ * An entry visitor that assigns static priority and subpriority
+ * values to entries in an array already sorted in static
+ * <priority, subpriority> order.
+ *
+ * The visitor uses the parameterized strategy type to determine
+ * priority and subpriority boundaries.
+ */
+
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK>
 class TAO_RSE_Priority_Visitor :
   public TAO_Reconfig_Sched_Entry_Visitor
-  // = TITLE
-  //   An entry visitor that assigns static priority and subpriority
-  //   values to entries in an array already sorted in static
-  //   <priority, subpriority> order.
-  //
-  // = DESCRIPTION
-  //   The visitor uses the parameterized strategy type to determine
-  //   priority and subpriority boundaries.
 {
 public:
-  /// Constructor.
   TAO_RSE_Priority_Visitor (RtecScheduler::handle_t handles,
                             TAO_Reconfig_Scheduler_Entry ** entry_ptr_array);
 
@@ -360,7 +346,7 @@ public:
    * higher priorities.  Returns -1 on error, 1 if a new priority was
    * assigned, or 0 otherwise.
    */
-    virtual int visit (TAO_Reconfig_Scheduler_Entry &);
+    int visit (TAO_Reconfig_Scheduler_Entry &) override;
 
   /**
    * Finishes tuple priority assignment by iterating over the
@@ -371,10 +357,10 @@ public:
 
 private:
   /// Pointer to previous tuple in the iteration.
-  TAO_Reconfig_Scheduler_Entry *previous_entry_;
+  TAO_Reconfig_Scheduler_Entry *previous_entry_ {};
 
   /// Pointer to first subpriority tuple in the priority level.
-  TAO_Reconfig_Scheduler_Entry **first_subpriority_entry_;
+  TAO_Reconfig_Scheduler_Entry **first_subpriority_entry_ {};
 
   /// Current priority value.
   RtecScheduler::Preemption_Priority_t priority_;
@@ -392,25 +378,24 @@ private:
   TAO_Reconfig_Scheduler_Entry ** entry_ptr_array_;
 };
 
+/**
+ * A tuple visitor that accumulates utilization separately for
+ * critical and non-critical operations.  Operation tuples that
+ * fit within the threshold defined for their criticality level
+ * are admitted to the schedule, by updating the corresponding
+ * RT_Info with the tuple data.
+ *
+ * The visitor uses the parameterized strategy type to determine
+ * whether or not a given operation is critical.
+ */
+
 template <class RECONFIG_SCHED_STRATEGY>
 class TAO_Tuple_Admission_Visitor :
   public TAO_RT_Info_Tuple_Visitor
-  // = TITLE
-
-  //   A tuple visitor that accumulates utilization separately for
-  //   critical and non-critical operations.  Operation tuples that
-  //   fit within the threashold defined for their criticality level
-  //   are admitted to the schedule, by updating the corresponding
-  //   RT_Info with the tuple data.
-  //
-  // = DESCRIPTION
-  //   The visitor uses the parameterized strategy type to determine
-  //   whether or not a given operation is critical.
 {
 public:
-  /// Constructor.
-  TAO_Tuple_Admission_Visitor (const CORBA::Double & critical_utilization_threshold,
-                               const CORBA::Double & noncritical_utilization_threshold);
+  TAO_Tuple_Admission_Visitor (CORBA::Double const & critical_utilization_threshold,
+                               CORBA::Double const & noncritical_utilization_threshold);
 
   /**
    * Visit an RT_Info tuple.  This method determines the utilization by
@@ -418,7 +403,7 @@ public:
    * the critical or non-critical utilization, depending on whether or
    * not the strategy says the operation is critical.
    */
-    virtual int visit (TAO_RT_Info_Tuple &);
+    int visit (TAO_RT_Info_Tuple &) override;
 
   /// Accessor for utilization by critical operations.
   CORBA::Double critical_utilization ();
@@ -458,20 +443,20 @@ private:
   CORBA::Double noncritical_utilization_threshold_;
 };
 
+/**
+ * A scheduler entry visitor that propagates criticality
+ * from called to calling nodes in a topologically ordered
+ * graph.
+ *
+ * This class computes the criticality of each node
+ * and its dependants, according to its dependencies.
+ */
+
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK>
 class TAO_RSE_Criticality_Propagation_Visitor :
   public TAO_RSE_Dependency_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>
-  // = TITLE
-  //   A scheduler entry visitor that propagates criticality
-  //   from called to calling nodes in a topologically ordered
-  //   graph.
-  //
-  // = DESCRIPTION
-  //   This class computes the criticality of each node
-  //   and its dependants, according to its dependencies.
 {
 public:
-  /// Constructor.
   TAO_RSE_Criticality_Propagation_Visitor
     (typename TAO_RSE_Dependency_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::DEPENDENCY_SET_MAP & dependency_map,
      typename TAO_RSE_Dependency_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::RT_INFO_MAP & rt_info_map);
@@ -482,9 +467,9 @@ protected:
    * entry.  Returns 1 on success (to prevent recursion on the
    * successor), and -1 on error.
    */
-  virtual int pre_recurse_action (TAO_Reconfig_Scheduler_Entry &entry,
-                                  TAO_Reconfig_Scheduler_Entry &successor,
-                                  const RtecScheduler::Dependency_Info &di);
+  int pre_recurse_action (TAO_Reconfig_Scheduler_Entry &entry,
+                          TAO_Reconfig_Scheduler_Entry &successor,
+                          RtecScheduler::Dependency_Info const &di) override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

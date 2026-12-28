@@ -1,15 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file Server_ORBInitializer.h
  *
- * Implementation header for the IOR test interceptor ORB
+ * @brief Implementation header for the IOR test interceptor ORB
  * initializer.
  *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef SERVER_ORB_INITIALIZER_H
 #define SERVER_ORB_INITIALIZER_H
@@ -48,15 +44,15 @@ public:
    * virtual in the abstract base class.  They are the canonical
    * methods required for all ORB initializers.
    */
-  //@{
+  /// @{
   /// The pre-initialization hook.
-  virtual void pre_init (
-      PortableInterceptor::ORBInitInfo_ptr info);
+  void pre_init (
+      PortableInterceptor::ORBInitInfo_ptr info) override;
 
   /// The post-initialization hook.
-  virtual void post_init (
-      PortableInterceptor::ORBInitInfo_ptr info);
-  //@}
+  void post_init (
+      PortableInterceptor::ORBInitInfo_ptr info) override;
+  /// @}
 };
 
 #if defined(_MSC_VER)

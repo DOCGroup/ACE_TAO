@@ -1,4 +1,3 @@
-
 #ifndef BIG_REQUEST_MUXING_CLIENT_TASK_H
 #define BIG_REQUEST_MUXING_CLIENT_TASK_H
 #include /**/ "ace/pre.h"
@@ -18,20 +17,23 @@
 class Client_Task : public ACE_Task_Base
 {
 public:
-  /// Constructor
   Client_Task (ACE_Thread_Manager *thr_mgr,
                Test::Payload_Receiver_ptr receiver,
                CORBA::Long event_count,
                CORBA::ULong event_size,
                CORBA::ORB_ptr orb,
                Messaging::SyncScope sync_scope,
-               const ACE_CString& ident);
+               ACE_CString const& ident);
+  Client_Task (Client_Task const &) = delete;
+  Client_Task &operator= (Client_Task const &) = delete;
+  Client_Task (Client_Task &&) = delete;
+  Client_Task &operator= (Client_Task &&) = delete;
 
   /// Thread entry point
-  int svc ();
+  int svc () override;
 
-  bool done() const;
-  const char *ID () const;
+  bool done () const;
+  char const *ID () const;
 
 private:
   /// Make sure that all threads have connections available to

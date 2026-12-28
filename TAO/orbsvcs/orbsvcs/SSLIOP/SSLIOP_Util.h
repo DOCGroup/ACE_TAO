@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    SSLIOP_Util.h
- *
- *  Utility class used by the SSLIOP pluggable protocol.
- *
+ *  @file SSLIOP_Util.h
+ *  @brief Utility class used by the SSLIOP pluggable protocol.
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SSLIOP_UTIL_H
 #define TAO_SSLIOP_UTIL_H
@@ -45,6 +38,7 @@ namespace TAO
     class Util
     {
     public:
+      Util () = delete;
       /// Access Current.
       static TAO::SSLIOP::Current_ptr current (TAO_ORB_Core *orb_core);
     };

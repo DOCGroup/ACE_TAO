@@ -8,11 +8,11 @@
 #include "orbsvcs/Event/EC_Event_Channel.h"
 #include "orbsvcs/Event/EC_Default_Factory.h"
 
-const int event_type = 20;
-const int event_source = 10;
+constexpr int event_type = 20;
+constexpr int event_source = 10;
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   TAO_EC_Default_Factory::init_svcs ();
 
@@ -30,21 +30,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         poa->the_POAManager ();
       poa_manager->activate ();
 
-      // ****************************************************************
-
       TAO_EC_Event_Channel_Attributes attributes (poa.in (),
                                                   poa.in ());
-      attributes.consumer_reconnect = 1;
-      attributes.supplier_reconnect = 1;
+      attributes.consumer_reconnect = true;
+      attributes.supplier_reconnect = true;
 
       TAO_EC_Event_Channel ec_impl (attributes);
       ec_impl.activate ();
 
       RtecEventChannelAdmin::EventChannel_var event_channel =
         ec_impl._this ();
-
-
-      // ****************************************************************
 
       // Obtain the consumer admin..
       RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
@@ -54,8 +49,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       RtecEventChannelAdmin::SupplierAdmin_var supplier_admin =
         event_channel->for_suppliers ();
 
-      // ****************************************************************
-
       EC_Counting_Supplier supplier0;
 
       supplier0.connect (supplier_admin.in (),
@@ -63,8 +56,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                          event_type,
                          event_source,
                          event_type);
-
-      // ****************************************************************
 
       // Create a consumer, intialize its RT_Info structures, and
       // connnect to the event channel....
@@ -84,13 +75,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       consumer1.connect (consumer_admin.in (),
                          consumer_qos0.get_ConsumerQOS ());
 
-      // ****************************************************************
-
       EC_Counting_Supplier_Task task0 (&supplier0);
 
       task0.activate ();
-
-      // ****************************************************************
 
       ACE_Time_Value tv (10, 0);
       ACE_OS::sleep (tv);
@@ -99,8 +86,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_Thread_Manager::instance ()->wait ();
 
-      // ****************************************************************
-
       // Cleanup..
 
       // The consumers should be disconnected already, but make sure
@@ -108,23 +93,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       //consumer1.disconnect ();
       //consumer0.disconnect ();
 
-      // ****************************************************************
-
       supplier0.disconnect ();
-
-      // ****************************************************************
 
       event_channel->destroy ();
 
-      // ****************************************************************
-
       poa->destroy (true, true);
 
-      // ****************************************************************
-
       orb->destroy ();
-
-      // ****************************************************************
 
       ACE_DEBUG ((LM_DEBUG,
                   "Task 0 pushed %d events\n", task0.push_count ()));
@@ -134,7 +109,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       consumer0.dump_results (100, 5);
       consumer1.dump_results (200, 5);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Service");
       return 1;
@@ -142,9 +117,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
-
-Consumer::Consumer (const char* name,
+Consumer::Consumer (char const* name,
                     int shutdown_count)
   : EC_Counting_Consumer (name),
     shutdown_count_ (shutdown_count)
@@ -152,7 +125,7 @@ Consumer::Consumer (const char* name,
 }
 
 void
-Consumer::push (const RtecEventComm::EventSet& events)
+Consumer::push (RtecEventComm::EventSet const & events)
 {
   if (events.length () == 0)
     {
@@ -163,10 +136,12 @@ Consumer::push (const RtecEventComm::EventSet& events)
 
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
-    this->event_count++;
+    ++this->event_count;
 
     if (this->event_count != this->shutdown_count_)
+    {
       return;
+    }
   }
 
   this->deactivate ();

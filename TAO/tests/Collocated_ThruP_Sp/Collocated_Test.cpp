@@ -13,8 +13,8 @@ ACE_CString client_orb;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:o:n"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:o:n"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -35,23 +35,21 @@ parse_args (int argc, ACE_TCHAR *argv[])
         // This is a hack but that is okay!
         return 0;
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc, argv) == -1)
+  {
     return -1;
+  }
 
   try
     {
       ACE_Argv_Type_Converter satc (argc, argv);
-      CORBA::ORB_var sorb =
-        CORBA::ORB_init (satc.get_argc (),
-                         satc.get_TCHAR_argv (),
-                         server_orb.c_str ());
+      CORBA::ORB_var const sorb = CORBA::ORB_init (satc.get_argc (), satc.get_TCHAR_argv (), server_orb.c_str ());
 
       ACE_Manual_Event me;
       Server_Task server_task (output,
@@ -70,10 +68,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       me.wait ();
 
       ACE_Argv_Type_Converter catc (argc, argv);
-      CORBA::ORB_var corb =
-        CORBA::ORB_init (catc.get_argc (),
-                         catc.get_TCHAR_argv (),
-                         client_orb.c_str ());
+      CORBA::ORB_var const corb = CORBA::ORB_init (catc.get_argc (), catc.get_TCHAR_argv (), client_orb.c_str ());
 
       Client_Task client_task (input,
                                corb.in (),
@@ -96,7 +91,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           corb->destroy ();
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       // Ignore exceptions..
     }

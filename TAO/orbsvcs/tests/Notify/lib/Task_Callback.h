@@ -1,7 +1,5 @@
-/* -*- C++ -*- */
 /**
  *  @file Task_Callback.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

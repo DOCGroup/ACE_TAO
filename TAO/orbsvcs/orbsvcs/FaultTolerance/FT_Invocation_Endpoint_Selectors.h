@@ -1,16 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file FT_Invocation_Endpoint_Selectors.h
  *
- * Strategies for selecting profile/endpoint from an IOR for making an
+ * @brief Strategies for selecting profile/endpoint from an IOR for making an
  * invocation.
  *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_FT_INVOCATION_ENDPOINT_SELECTOR_H
 #define TAO_FT_INVOCATION_ENDPOINT_SELECTOR_H
@@ -45,17 +40,18 @@ class TAO_FT_ClientORB_Export TAO_FT_Invocation_Endpoint_Selector :
   public TAO_Default_Endpoint_Selector
 {
 public:
-  /// Constructor.
   TAO_FT_Invocation_Endpoint_Selector ();
-
-  /// Destructor.
-  virtual ~TAO_FT_Invocation_Endpoint_Selector ();
+  ~TAO_FT_Invocation_Endpoint_Selector () override;
+  TAO_FT_Invocation_Endpoint_Selector (TAO_FT_Invocation_Endpoint_Selector const&) = delete;
+  TAO_FT_Invocation_Endpoint_Selector& operator= (TAO_FT_Invocation_Endpoint_Selector const&) = delete;
+  TAO_FT_Invocation_Endpoint_Selector (TAO_FT_Invocation_Endpoint_Selector&&) = delete;
+  TAO_FT_Invocation_Endpoint_Selector& operator= (TAO_FT_Invocation_Endpoint_Selector&&) = delete;
 
   /// Implementation for FT. Please refer to
   /// $TAO_ROOT/tao/Invocation_Endpoint_Selectors.h  for details of
   /// documentation.
-  virtual void select_endpoint (TAO::Profile_Transport_Resolver *r,
-                                ACE_Time_Value *val);
+  void select_endpoint (TAO::Profile_Transport_Resolver *r,
+                        ACE_Time_Value *val) override;
 
 protected:
   /// Select the primary and try connecting to it.

@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file Windows_Monitor.h
- *
  * @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef WINDOWS_MONITOR_H
 #define WINDOWS_MONITOR_H
@@ -41,7 +36,7 @@ namespace ACE
       friend class Windows_Multi_Instance_Monitor;
 
     protected:
-      Windows_Monitor (const ACE_TCHAR *path);
+      Windows_Monitor (ACE_TCHAR const *path);
 
       /// Platform-specific implementation.
       void update_i ();
@@ -50,7 +45,7 @@ namespace ACE
       void clear_impl ();
 
     protected:
-      double value_;
+      double value_ {};
 
     private:
       /// Code common to constructor and clear_impl().
@@ -60,8 +55,8 @@ namespace ACE
     /// created & destroyed with each update.
     private:
       ACE_TString path_;
-      HQUERY query_;
-      HCOUNTER counter_;
+      HQUERY query_ {};
+      HCOUNTER counter_ {};
       PDH_STATUS status_;
     };
   }

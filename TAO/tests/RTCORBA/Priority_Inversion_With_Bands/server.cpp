@@ -4,11 +4,12 @@
 #include "ace/Task.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "../check_supported_priorities.cpp"
+#include <memory>
 
-static const ACE_TCHAR *ior_output_file = ACE_TEXT("ior");
+static ACE_TCHAR const *ior_output_file = ACE_TEXT("ior");
 static int ior_count = 1;
 static CORBA::ULong static_threads = 1;
-static CORBA::ULong dynamic_threads = 0;
+static CORBA::ULong dynamic_threads {};
 static RTCORBA::Priority low_priority;
 static RTCORBA::Priority high_priority;
 
@@ -16,7 +17,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:s:d:t:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -56,8 +57,7 @@ int
 write_ior_to_file (CORBA::ORB_ptr orb,
                    test_ptr test)
 {
-  CORBA::String_var ior =
-    orb->object_to_string (test);
+  CORBA::String_var const ior = orb->object_to_string (test);
 
   char filename[BUFSIZ];
   ACE_OS::sprintf (filename,
@@ -65,36 +65,32 @@ write_ior_to_file (CORBA::ORB_ptr orb,
                    ACE_TEXT_ALWAYS_CHAR (ior_output_file),
                    ior_count++);
 
-  FILE *output_file =
-    ACE_OS::fopen (filename,
-                   "w");
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+      ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
 
-  if (output_file == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Cannot open output file for writing IOR: %s",
-                       filename),
-                      -1);
+    if (!output_file)
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", filename), -1);
+      }
 
-  ACE_OS::fprintf (output_file,
-                   "%s",
-                   ior.in ());
-
-  ACE_OS::fclose (output_file);
+    ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+  }
 
   return 0;
 }
 
-
 int
 create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
-                                 const char *poa_name,
+                                 char const *poa_name,
                                  PortableServer::POAManager_ptr poa_manager,
                                  PortableServer::POA_ptr root_poa,
                                  CORBA::ORB_ptr orb,
                                  RTCORBA::RTORB_ptr rt_orb)
 {
   // Policies for the firstPOA to be created.
-  CORBA::PolicyList policies (3); policies.length (3);
+  CORBA::PolicyList policies (3);
+  policies.length (3);
 
   // Implicit_activation policy.
   policies[0] =
@@ -117,7 +113,7 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
                           policies);
 
   // Creation of POAs is over. Destroy the Policy objects.
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < policies.length ();
        ++i)
     {
@@ -136,10 +132,9 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
   PortableServer::ObjectId_var id =
     poa->activate_object (servant);
 
-  CORBA::Object_var object = poa->id_to_reference (id.in ());
+  CORBA::Object_var const object = poa->id_to_reference (id.in ());
 
-  test_var test =
-    test::_narrow (object.in ());
+  test_var const test = test::_narrow (object.in ());
 
   int const result =
     write_ior_to_file (orb,
@@ -153,15 +148,19 @@ class Task : public ACE_Task_Base
 public:
   Task (ACE_Thread_Manager &thread_manager,
         CORBA::ORB_ptr orb);
+  Task (Task const &) = delete;
+  Task (Task &&) = delete;
+  Task &operator= (Task const &) = delete;
+  Task &operator= (Task &&) = delete;
 
-  int svc ();
+  int svc () override;
 
   CORBA::ORB_var orb_;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
@@ -174,17 +173,14 @@ Task::svc ()
       CORBA::Object_var object =
         this->orb_->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       object =
         this->orb_->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       object =
         this->orb_->resolve_initial_references ("RTCurrent");
@@ -192,20 +188,19 @@ Task::svc ()
       RTCORBA::Current_var current =
         RTCORBA::Current::_narrow (object.in ());
 
-      RTCORBA::Priority default_thread_priority =
-        get_implicit_thread_CORBA_priority (this->orb_.in ());
+      RTCORBA::Priority const default_thread_priority = get_implicit_thread_CORBA_priority (this->orb_.in ());
 
       low_priority = default_thread_priority;
       high_priority = default_thread_priority + 1;
 
       poa_manager->activate ();
 
-      CORBA::ULong stacksize = 0;
-      CORBA::Boolean allow_request_buffering = 0;
-      CORBA::ULong max_buffered_requests = 0;
-      CORBA::ULong max_request_buffer_size = 0;
+      CORBA::ULong const stacksize {};
+      CORBA::Boolean const allow_request_buffering {};
+      CORBA::ULong const max_buffered_requests {};
+      CORBA::ULong const max_request_buffer_size {};
 
-      RTCORBA::ThreadpoolId threadpool_id_1 =
+      RTCORBA::ThreadpoolId const threadpool_id_1 =
         rt_orb->create_threadpool (stacksize,
                                    static_threads,
                                    dynamic_threads,
@@ -214,10 +209,9 @@ Task::svc ()
                                    max_buffered_requests,
                                    max_request_buffer_size);
 
-      CORBA::Policy_var threadpool_policy_1 =
-        rt_orb->create_threadpool_policy (threadpool_id_1);
+      CORBA::Policy_var const threadpool_policy_1 = rt_orb->create_threadpool_policy (threadpool_id_1);
 
-      CORBA::Boolean allow_borrowing = 0;
+      CORBA::Boolean const allow_borrowing {};
       RTCORBA::ThreadpoolLanes lanes (2);
       lanes.length (2);
 
@@ -229,7 +223,7 @@ Task::svc ()
       lanes[1].static_threads = static_threads;
       lanes[1].dynamic_threads = dynamic_threads;
 
-      RTCORBA::ThreadpoolId threadpool_id_2 =
+      RTCORBA::ThreadpoolId const threadpool_id_2 =
         rt_orb->create_threadpool_with_lanes (stacksize,
                                               lanes,
                                               allow_borrowing,
@@ -237,8 +231,7 @@ Task::svc ()
                                               max_buffered_requests,
                                               max_request_buffer_size);
 
-      CORBA::Policy_var threadpool_policy_2 =
-        rt_orb->create_threadpool_policy (threadpool_id_2);
+      CORBA::Policy_var const threadpool_policy_2 = rt_orb->create_threadpool_policy (threadpool_id_2);
 
       int result =
         create_POA_and_register_servant (threadpool_policy_1.in (),
@@ -248,7 +241,9 @@ Task::svc ()
                                          this->orb_.in (),
                                          rt_orb.in ());
       if (result != 0)
+      {
         return result;
+      }
 
       result =
         create_POA_and_register_servant (threadpool_policy_2.in (),
@@ -258,13 +253,15 @@ Task::svc ()
                                          this->orb_.in (),
                                          rt_orb.in ());
       if (result != 0)
+      {
         return result;
+      }
 
       this->orb_->run ();
 
       this->orb_->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -274,7 +271,7 @@ Task::svc ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -285,12 +282,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       int result =
         parse_args (argc, argv);
       if (result != 0)
+      {
         return result;
+      }
 
       // Make sure we can support multiple priorities that are required
       // for this test.
       if (!check_supported_priorities (orb.in ()))
+      {
         return 2;
+      }
 
       // Thread Manager for managing task.
       ACE_Thread_Manager thread_manager;
@@ -300,10 +301,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                  orb.in ());
 
       // Task activation flags.
-      long flags =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
       result =
@@ -329,7 +327,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

@@ -52,8 +52,6 @@ TAO::In_Fixed_Size_Clonable_Argument_T<S,Insert_Policy>::clone ()
   return clone_arg;
 }
 
-// ===========================================================
-
 template<typename S,
          template <typename> class Insert_Policy>
 CORBA::Boolean
@@ -82,8 +80,6 @@ TAO::Inout_Fixed_Size_Argument_T<S,Insert_Policy>::interceptor_value (CORBA::Any
 
 #endif /* TAO_HAS_INTERCEPTORS */
 
-// ==============================================================
-
 template<typename S,
          template <typename> class Insert_Policy>
 CORBA::Boolean
@@ -103,8 +99,6 @@ TAO::Out_Fixed_Size_Argument_T<S,Insert_Policy>::interceptor_value (CORBA::Any *
 }
 
 #endif /* TAO_HAS_INTERCEPTORS */
-
-// ============================================================
 
 template<typename S,
          template <typename> class Insert_Policy>

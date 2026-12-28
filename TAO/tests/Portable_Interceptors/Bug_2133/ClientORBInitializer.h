@@ -1,10 +1,6 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     ClientORBInitializer.h
+ *  @file ClientORBInitializer.h
  */
-//=============================================================================
 #ifndef CLIENTORBINITIALIZER_H
 #define CLIENTORBINITIALIZER_H
 
@@ -33,9 +29,9 @@ class ClientORBInitializer :
   public virtual ::CORBA::LocalObject
 {
 public:
-  virtual void pre_init (PortableInterceptor::ORBInitInfo_ptr info);
+  void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
-  virtual void post_init (PortableInterceptor::ORBInitInfo_ptr info);
+  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 };
 
 #if defined(_MSC_VER)

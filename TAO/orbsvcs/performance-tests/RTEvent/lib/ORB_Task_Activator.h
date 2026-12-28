@@ -1,6 +1,5 @@
 /**
  * @file ORB_Task_Activator.h
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 
@@ -22,7 +21,6 @@
 class TAO_RTEC_Perf_Export ORB_Task_Activator : public Task_Activator<ORB_Task>
 {
 public:
-  /// Constructor
   ORB_Task_Activator (int priority,
                       int scheduling_class,
                       int nthreads,

@@ -10,10 +10,10 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-typedef ACE_Reverse_Lock<ACE_Lock> TAO_CEC_Unlock;
+using TAO_CEC_Unlock = ACE_Reverse_Lock<ACE_Lock>;
 
 TAO_CEC_ProxyPullSupplier::TAO_CEC_ProxyPullSupplier
-(TAO_CEC_EventChannel* ec, const ACE_Time_Value &timeout)
+(TAO_CEC_EventChannel* ec, ACE_Time_Value const &timeout)
   : event_channel_ (ec),
     timeout_ (timeout),
     refcount_ (1),
@@ -43,7 +43,7 @@ TAO_CEC_ProxyPullSupplier::activate (
     {
       result = this->_this ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       result = CosEventChannelAdmin::ProxyPullSupplier::_nil ();
     }
@@ -55,13 +55,11 @@ TAO_CEC_ProxyPullSupplier::deactivate ()
 {
   try
     {
-      PortableServer::POA_var poa =
-        this->_default_POA ();
-      PortableServer::ObjectId_var id =
-        poa->servant_to_id (this);
+      PortableServer::POA_var const poa = this->_default_POA ();
+      PortableServer::ObjectId_var const id = poa->servant_to_id (this);
       poa->deactivate_object (id.in ());
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       // Exceptions here should not be propagated.  They usually
       // indicate that an object is being disconnected twice, or some
@@ -89,13 +87,15 @@ TAO_CEC_ProxyPullSupplier::shutdown ()
   this->deactivate ();
 
   if (CORBA::is_nil (consumer.in ()))
+  {
     return;
+  }
 
   try
     {
       consumer->disconnect_pull_consumer ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       // Ignore exceptions, we must isolate other clients from
       // problems on this one.
@@ -133,10 +133,12 @@ TAO_CEC_ProxyPullSupplier::consumer_non_existent (
 }
 
 void
-TAO_CEC_ProxyPullSupplier::push (const CORBA::Any &event)
+TAO_CEC_ProxyPullSupplier::push (CORBA::Any const &event)
 {
   if (this->is_connected () == 0)
+  {
     return;
+  }
 
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->queue_lock_);
 
@@ -150,9 +152,11 @@ CORBA::Any *
 TAO_CEC_ProxyPullSupplier::pull ()
 {
   if (this->is_connected () == 0)
+  {
     throw CosEventComm::Disconnected ();
+  }
 
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, queue_lock_, 0);
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, queue_lock_, nullptr);
   while (this->queue_.is_empty ())
     {
       this->wait_not_empty_.wait ();
@@ -170,9 +174,11 @@ TAO_CEC_ProxyPullSupplier::try_pull (CORBA::Boolean_out has_event)
 {
   has_event = 0;
   if (this->is_connected () == 0)
+  {
     throw CosEventComm::Disconnected ();
+  }
 
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, queue_lock_, 0);
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, queue_lock_, nullptr);
   CORBA::Any any;
   if (this->queue_.is_empty ())
     {
@@ -208,9 +214,11 @@ TAO_CEC_ProxyPullSupplier::_decr_refcnt ()
 {
   {
     ACE_GUARD_RETURN (ACE_Lock, ace_mon, *this->lock_, 0);
-    this->refcount_--;
+    --this->refcount_;
     if (this->refcount_ != 0)
+    {
       return this->refcount_;
+    }
   }
 
   // Notify the event channel
@@ -231,7 +239,9 @@ TAO_CEC_ProxyPullSupplier::connect_pull_consumer (
     if (this->is_connected_i ())
       {
         if (this->event_channel_->consumer_reconnect () == 0)
+        {
           throw CosEventChannelAdmin::AlreadyConnected ();
+        }
 
         // Re-connections are allowed....
         this->cleanup_i ();
@@ -263,7 +273,10 @@ TAO_CEC_ProxyPullSupplier::connect_pull_consumer (
 CosEventComm::PullConsumer_ptr
 TAO_CEC_ProxyPullSupplier::apply_policy (CosEventComm::PullConsumer_ptr pre)
 {
-  if (CORBA::is_nil (pre)) return pre;
+  if (CORBA::is_nil (pre))
+  {
+    return pre;
+  }
   this->nopolicy_consumer_ = CosEventComm::PullConsumer::_duplicate (pre);
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
   CosEventComm::PullConsumer_var post =
@@ -275,8 +288,7 @@ TAO_CEC_ProxyPullSupplier::apply_policy (CosEventComm::PullConsumer_ptr pre)
       policy_list[0] = this->event_channel_->
         create_roundtrip_timeout_policy (this->timeout_);
 
-      CORBA::Object_var post_obj = pre->_set_policy_overrides
-        (policy_list, CORBA::ADD_OVERRIDE);
+      CORBA::Object_var const post_obj = pre->_set_policy_overrides (policy_list, CORBA::ADD_OVERRIDE);
       post = CosEventComm::PullConsumer::_narrow(post_obj.in ());
 
       policy_list[0]->destroy ();
@@ -300,7 +312,9 @@ TAO_CEC_ProxyPullSupplier::disconnect_pull_supplier ()
     // @@ CosEventChannelAdmin::EventChannel::SYNCHRONIZATION_ERROR ());
 
     if (!this->is_connected_i ())
+    {
       throw CORBA::BAD_INV_ORDER ();
+    }
 
     consumer = this->consumer_._retn ();
 
@@ -311,7 +325,9 @@ TAO_CEC_ProxyPullSupplier::disconnect_pull_supplier ()
   this->event_channel_->disconnected (this);
 
   if (CORBA::is_nil (consumer.in ()))
+  {
     return;
+  }
 
   if (this->event_channel_->disconnect_callbacks ())
     {
@@ -319,7 +335,7 @@ TAO_CEC_ProxyPullSupplier::disconnect_pull_supplier ()
         {
           consumer->disconnect_pull_consumer ();
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const &ex)
         {
           // Ignore exceptions, we must isolate other clients from
           // problems on this one.

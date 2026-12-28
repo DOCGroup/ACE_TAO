@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_trace.h
- *
- *  tracing
- *
+ *  @file os_trace.h
+ *  @brief tracing
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_TRACE_H
 #define ACE_OS_INCLUDE_OS_TRACE_H

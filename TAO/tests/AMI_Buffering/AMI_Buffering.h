@@ -1,4 +1,3 @@
-
 #ifndef AMI_BUFFERING_H
 #define AMI_BUFFERING_H
 #include /**/ "ace/pre.h"
@@ -10,18 +9,23 @@ class AMI_Buffering
   : public virtual POA_Test::AMI_Buffering
 {
 public:
-  /// Constructor
   AMI_Buffering (CORBA::ORB_ptr orb,
                  Test::AMI_Buffering_Admin_ptr admin);
+  AMI_Buffering (AMI_Buffering const &) = delete;
+  AMI_Buffering &operator= (AMI_Buffering const &) = delete;
+  AMI_Buffering (AMI_Buffering &&) = delete;
+  AMI_Buffering &operator= (AMI_Buffering &&) = delete;
 
-  // = The skeleton methods
-  virtual void receive_data (const Test::Payload &the_payload);
+  /// @name Skeleton methods
+  /// @{
+  void receive_data (Test::Payload const &the_payload) override;
 
-  virtual void flush ();
+  void flush () override;
 
-  virtual void sync ();
+  void sync () override;
 
-  virtual void shutdown ();
+  void shutdown () override;
+  /// @}
 
   /// internal implementation of shutdown. This
   void try_shutdown ();
@@ -31,6 +35,10 @@ public:
     public:
       Nest_Guard (AMI_Buffering &);
       ~Nest_Guard ();
+      Nest_Guard (Nest_Guard const &) = delete;
+      Nest_Guard &operator= (Nest_Guard const &) = delete;
+      Nest_Guard (Nest_Guard &&) = delete;
+      Nest_Guard &operator= (Nest_Guard &&) = delete;
     private:
       AMI_Buffering &target_;
     };
@@ -42,14 +50,14 @@ public:
   Test::AMI_Buffering_Admin_var admin_;
 
   /// nesting depth count for receive_data processing
-  int nest_;
+  int nest_ {};
 
   /// maximum nesting depth reached during run
-  int max_nest_;
+  int max_nest_ {};
 
   /// flag indicating that a shutdown is required as soon
   /// as the nest count reaches 0.
-  bool must_shutdown_;
+  bool must_shutdown_ {};
 };
 
 #include /**/ "ace/post.h"

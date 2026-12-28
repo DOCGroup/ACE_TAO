@@ -38,7 +38,9 @@ ACE_Read_Buffer::ACE_Read_Buffer (FILE *fp,
 {
   ACE_TRACE ("ACE_Read_Buffer::ACE_Read_Buffer");
   if (this->allocator_ == nullptr)
-    this->allocator_ = ACE_Allocator::instance ();
+    {
+      this->allocator_ = ACE_Allocator::instance ();
+    }
 }
 
 ACE_Read_Buffer::ACE_Read_Buffer (ACE_HANDLE handle,
@@ -53,7 +55,9 @@ ACE_Read_Buffer::ACE_Read_Buffer (ACE_HANDLE handle,
   ACE_TRACE ("ACE_Read_Buffer::ACE_Read_Buffer");
 
   if (this->allocator_ == nullptr)
-    this->allocator_ = ACE_Allocator::instance ();
+    {
+      this->allocator_ = ACE_Allocator::instance ();
+    }
 }
 
 ACE_Read_Buffer::~ACE_Read_Buffer ()
@@ -61,15 +65,15 @@ ACE_Read_Buffer::~ACE_Read_Buffer ()
   ACE_TRACE ("ACE_Read_Buffer::~ACE_Read_Buffer");
 
   if (this->close_on_delete_)
-    ACE_OS::fclose (this->stream_);
+    {
+      ACE_OS::fclose (this->stream_);
+    }
 }
 
-// Input: term        the character to terminate on
-//        search      the character to search for
-//        replace     the character with which to replace search
-// Output: a buffer containing the contents of stream
-// Method: call the recursive helper function read_helper
-
+/// Reads from the stream up to the termination character.
+///
+/// If @a search is nonnegative, its occurrences are replaced with @a replace.
+/// The result is returned in a dynamically allocated buffer.
 char *
 ACE_Read_Buffer::read (int term, int search, int replace)
 {
@@ -79,17 +83,12 @@ ACE_Read_Buffer::read (int term, int search, int replace)
   return this->rec_read (term, search, replace);
 }
 
-// Input: term       the termination character
-//        search     the character to search for
-//        replace    the character with which to replace search
-// Purpose: read in a file to a buffer using only a single dynamic
-//          allocation.
-// Method: read until the local buffer is full and then recurse.
-//         Must continue until the termination character is reached.
-//         Allocate the final buffer based on the number of local
-//         buffers read and as the recursive calls bottom out,
-//         copy them in reverse order into the allocated buffer.
-
+/// Reads through the stream using a single dynamic allocation.
+///
+/// Reads until the local buffer is full and then recurses, continuing until
+/// the termination character is reached. It allocates the final buffer based
+/// on the number of local buffers read and copies them in reverse order as the
+/// recursive calls return.
 char *
 ACE_Read_Buffer::rec_read (int term, int search, int replace)
 {
@@ -98,8 +97,8 @@ ACE_Read_Buffer::rec_read (int term, int search, int replace)
   char buf[BUFSIZ];
 
   int c = EOF;
-  size_t slot = 0;
-  int done = 0;
+  size_t slot {};
+  int done {};
 
   // Read in the file char by char
   while (slot < BUFSIZ)
@@ -113,7 +112,9 @@ ACE_Read_Buffer::rec_read (int term, int search, int replace)
           break;
         }
       else if (c == term)
-        done = 1;
+        {
+          done = 1;
+        }
 
       // Check for possible substitutions.
       if (c == search)
@@ -121,14 +122,18 @@ ACE_Read_Buffer::rec_read (int term, int search, int replace)
           ++this->occurrences_;
 
           if (replace >= 0)
-            c = replace;
+            {
+              c = replace;
+            }
         }
 
-      buf[slot++] = (char) c;
+      buf[slot++] = static_cast<char> (c);
 
       // Substitutions must be made before checking for termination.
       if (done)
-        break;
+        {
+          break;
+        }
     }
 
   // Increment the number of bytes.
@@ -136,9 +141,11 @@ ACE_Read_Buffer::rec_read (int term, int search, int replace)
 
   // Don't bother going any farther if the total size is 0.
   if (this->size_ == 0)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
-  char *result = nullptr;
+  char *result {};
 
   // Recurse, when the recursion bottoms out, allocate the result
   // buffer.
@@ -146,7 +153,7 @@ ACE_Read_Buffer::rec_read (int term, int search, int replace)
     {
       // Use the allocator to acquire the memory.  The + 1 allows
       // space for the null terminator.
-      result = (char *) this->allocator_->malloc (this->size_ + 1);
+      result = static_cast<char *> (this->allocator_->malloc (this->size_ + 1));
 
       if (result == nullptr)
         {

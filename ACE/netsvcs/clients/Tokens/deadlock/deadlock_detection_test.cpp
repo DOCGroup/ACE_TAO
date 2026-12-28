@@ -1,11 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    deadlock_detection_test.cpp
- *
+ *  @file deadlock_detection_test.cpp
  *  @author Tim Harrison
  */
-//=============================================================================
 
 #include "ace/Token_Manager.h"
 #include "ace/Remote_Tokens.h"
@@ -16,7 +12,7 @@
 
 #if defined (ACE_HAS_THREADS) && defined (ACE_HAS_THREADS_LIBRARY)
 
-typedef ACE_Token_Invariant_Manager ACE_TOKEN_INVARIANTS;
+using ACE_TOKEN_INVARIANTS = ACE_Token_Invariant_Manager;
 
 static ACE_Token_Proxy *global_mutex;
 
@@ -24,8 +20,12 @@ struct Two_Tokens
 {
 public:
   Two_Tokens (ACE_Thread_Manager *tm): thr_mgr_ (tm) {}
-  ACE_Token_Proxy *first_;
-  ACE_Token_Proxy *second_;
+  Two_Tokens (Two_Tokens const &) = delete;
+  Two_Tokens (Two_Tokens &&) = delete;
+  Two_Tokens &operator= (Two_Tokens const &) = delete;
+  Two_Tokens &operator= (Two_Tokens &&) = delete;
+  ACE_Token_Proxy *first_ {};
+  ACE_Token_Proxy *second_ {};
   ACE_Thread_Manager *thr_mgr_;
 };
 
@@ -33,21 +33,25 @@ struct Four_Tokens
 {
 public:
   Four_Tokens (ACE_Thread_Manager *tm): thr_mgr_ (tm) {}
+  Four_Tokens (Four_Tokens const &) = delete;
+  Four_Tokens (Four_Tokens &&) = delete;
+  Four_Tokens &operator= (Four_Tokens const &) = delete;
+  Four_Tokens &operator= (Four_Tokens &&) = delete;
   ACE_Token_Proxy *first1_;
   ACE_Token_Proxy *first2_;
   ACE_Token_Proxy *first3_;
-  ACE_Token_Proxy *second_;
+  ACE_Token_Proxy *second_ {};
   ACE_Thread_Manager *thr_mgr_;
 };
 
-static int ignore_deadlock = 0;
-static int remote_mutexes = 0;
+static int ignore_deadlock {};
+static int remote_mutexes {};
 static const char *server_host = ACE_DEFAULT_SERVER_HOST;
 static int server_port = ACE_DEFAULT_SERVER_PORT;
 static int iterations = 100;
-static int rwlocks = 0;
+static int rwlocks {};
 
-static void *
+static ACE_THR_FUNC_RETURN
 two_token_thread (void *vp)
 {
   Two_Tokens* tm = (Two_Tokens *) vp;
@@ -88,14 +92,14 @@ two_token_thread (void *vp)
     }
 
   ACE_DEBUG ((LM_DEBUG, "thread %t exiting\n"));
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 run_writer (void *vp)
 {
   Four_Tokens *ft = (Four_Tokens *) vp;
-  int acquire_number = 0;
+  int acquire_number {};
 
   for (int x = 0; x < iterations; x++)
     {
@@ -153,7 +157,7 @@ run_writer (void *vp)
     }
 
   ACE_DEBUG ((LM_DEBUG, "thread %t exiting\n"));
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static int
@@ -299,7 +303,9 @@ rwlock_test ()
 
   if (thr_mgr.spawn (ACE_THR_FUNC (run_writer),
                                    (void *) &writer, THR_BOUND) == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "second spawn"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "second spawn"), -1);
+    }
 
   // Wait for all threads to exit.
   thr_mgr.wait ();
@@ -308,22 +314,26 @@ rwlock_test ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc, argv) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (rwlocks)
     rwlock_test ();
   else
-    mutex_test ();
+    {
+      mutex_test ();
+    }
 
   ACE_DEBUG ((LM_DEBUG, "test exiting.\n"));
   return 0;
 }
 #else
 int
-ACE_TMAIN(int, ACE_TCHAR *[])
+ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACE_ERROR_RETURN ((LM_ERROR,
                      "threads not supported on this platform\n"), -1);

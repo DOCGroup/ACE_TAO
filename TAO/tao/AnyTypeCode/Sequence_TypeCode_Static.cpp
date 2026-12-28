@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/AnyTypeCode/Sequence_TypeCode_Static.h"
 #include "tao/CDR.h"
 #include "tao/AnyTypeCode/TypeCode_Traits.h"
@@ -68,10 +67,11 @@ TAO::TypeCode::Sequence<CORBA::TypeCode_ptr const *,
   CORBA::ULong const tc_length = tc->length ();
 
   if (this->length_ != tc_length)
+  {
     return false;
+  }
 
-  CORBA::TypeCode_var rhs_content_type =
-    tc->content_type ();
+  CORBA::TypeCode_var const rhs_content_type = tc->content_type ();
 
   return
     Traits<CORBA::TypeCode_ptr const *>::get_typecode (this->content_type_)->equal (
@@ -88,10 +88,11 @@ TAO::TypeCode::Sequence<CORBA::TypeCode_ptr const *,
   CORBA::ULong const tc_length = tc->length ();
 
   if (this->length_ != tc_length)
-    return 0;
+  {
+    return false;
+  }
 
-  CORBA::TypeCode_var rhs_content_type =
-    tc->content_type ();
+  CORBA::TypeCode_var const rhs_content_type = tc->content_type ();
 
   return
     Traits<CORBA::TypeCode_ptr const *>::get_typecode (this->content_type_)->equivalent (

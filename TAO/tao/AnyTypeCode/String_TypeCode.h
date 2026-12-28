@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    String_TypeCode.h
- *
- *  Header file for @c CORBA::tk_string or @c CORBA::tk_wstring
+ *  @file String_TypeCode.h
+ *  @brief Header file for @c CORBA::tk_string or @c CORBA::tk_wstring
  *  @c CORBA::TypeCodes.
- *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_STRING_TYPECODE_H
 #define TAO_STRING_TYPECODE_H
@@ -43,7 +37,6 @@ namespace TAO
         private RefCountPolicy
     {
     public:
-      /// Constructor.
       String (CORBA::TCKind kind, CORBA::ULong length);
 
       /**
@@ -54,12 +47,12 @@ namespace TAO
        *
        * @see @c CORBA::TypeCode
        */
-      //@{
-      virtual bool tao_marshal (TAO_OutputCDR & cdr,
-                                CORBA::ULong offset) const;
-      virtual void tao_duplicate ();
-      virtual void tao_release ();
-      //@}
+      /// @{
+      bool tao_marshal (TAO_OutputCDR & cdr,
+                        CORBA::ULong offset) const override;
+      void tao_duplicate () override;
+      void tao_release () override;
+      /// @}
 
     protected:
       /**
@@ -70,11 +63,11 @@ namespace TAO
        *
        * @see @c CORBA::TypeCode
        */
-      //@{
-      virtual CORBA::Boolean equal_i (CORBA::TypeCode_ptr tc) const;
-      virtual CORBA::Boolean equivalent_i (CORBA::TypeCode_ptr tc) const;
-      virtual CORBA::TypeCode_ptr get_compact_typecode_i () const;
-      virtual CORBA::ULong length_i () const;
+      /// @{
+      CORBA::Boolean equal_i (CORBA::TypeCode_ptr tc) const override;
+      CORBA::Boolean equivalent_i (CORBA::TypeCode_ptr tc) const override;
+      CORBA::TypeCode_ptr get_compact_typecode_i () const override;
+      CORBA::ULong length_i () const override;
 
     private:
       /// Length of the @c string.  A length of zero indicates an
@@ -85,7 +78,6 @@ namespace TAO
 }  // End namespace TAO
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
 
 #ifdef __ACE_INLINE__
 # include "tao/AnyTypeCode/String_TypeCode.inl"

@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    StringDef_i.h
- *
- *  StringDef servant class.
- *
+ *  @file StringDef_i.h
+ *  @brief StringDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_STRINGDEF_I_H
 #define TAO_STRINGDEF_I_H
@@ -40,25 +32,23 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IFRService_Export TAO_StringDef_i : public virtual TAO_IDLType_i
 {
 public:
-  /// Constructor.
-  TAO_StringDef_i (TAO_Repository_i *repoy);
+  explicit TAO_StringDef_i (TAO_Repository_i *repoy);
 
-  /// Destructor.
-  virtual ~TAO_StringDef_i ();
+  ~TAO_StringDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 
   /// Remove the repository entry.
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual void destroy_i ();
-
-  /// From IDLType_i's pure virtual function.
-  virtual CORBA::TypeCode_ptr type ();
+  void destroy_i () override;
 
   /// From IDLType_i's pure virtual function.
-  virtual CORBA::TypeCode_ptr type_i ();
+  CORBA::TypeCode_ptr type () override;
+
+  /// From IDLType_i's pure virtual function.
+  CORBA::TypeCode_ptr type_i () override;
 
   virtual CORBA::ULong bound ();
 

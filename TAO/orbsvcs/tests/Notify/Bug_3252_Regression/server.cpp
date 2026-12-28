@@ -25,8 +25,7 @@ ACE_TCHAR const * const scpc_loadNotifyService = ACE_DYNAMIC_VERSIONED_SERVICE_D
   "TAO_CosNotification_Serv",
   TAO_VERSION,
   "_make_TAO_CosNotify_Service",
-  "-UseSeparateDispatchingORB 1"
-);
+  "-UseSeparateDispatchingORB 1");
 
 ACE_TCHAR const * const scpc_unloadNotifyService = ACE_REMOVE_SERVICE_DIRECTIVE("testNotifyService");
 
@@ -48,10 +47,10 @@ loadNotify(ACE_Service_Config & service_config)
 {
   try
   {
-    DllOrb * p_orb = ACE_Dynamic_Service<DllOrb>::instance ("testDllOrb");
-    CORBA::ORB_var v_orb = p_orb->orb();
+    DllOrb* const p_orb = ACE_Dynamic_Service<DllOrb>::instance ("testDllOrb");
+    CORBA::ORB_var const v_orb = p_orb->orb ();
 
-    CORBA::Object_var v_poa = v_orb->resolve_initial_references("RootPOA");
+    CORBA::Object_var const v_poa = v_orb->resolve_initial_references ("RootPOA");
     PortableServer::POA_var v_rootPOA = PortableServer::POA::_narrow(v_poa.in ());
     ACE_DEBUG ((LM_INFO, ACE_TEXT ("RootPOA OK.\n")));
 
@@ -64,7 +63,7 @@ loadNotify(ACE_Service_Config & service_config)
     ACE_DEBUG ((LM_INFO, ACE_TEXT ("Loading NotifyService done.\n")));
 
     TAO_CosNotify_Service * p_notifyService =
-      ACE_Dynamic_Service<TAO_CosNotify_Service>::instance("testNotifyService");
+      ACE_Dynamic_Service<TAO_CosNotify_Service>::instance ("testNotifyService");
 
     p_notifyService->init_service(v_orb.in());
 
@@ -98,7 +97,7 @@ loadNotify(ACE_Service_Config & service_config)
     rc_ex._tao_print_exception ("Unexpected CORBA Exception: ");
     return -1;
   }
-  catch(...)
+  catch (...)
   {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("Unexpected C++ Exception\n")));
     return -1;
@@ -132,24 +131,23 @@ int loadOrb(ACE_Service_Config & service_config)
   return 0;
 }
 
-
 int
-ACE_TMAIN(int, ACE_TCHAR **argv)
+ACE_TMAIN (int, ACE_TCHAR **argv)
 {
   int result = 0;
 
-  ACE_TCHAR signum[64];
-  ACE_OS::sprintf(signum, ACE_TEXT("%d"), SIGUSR1);
+  ACE_TCHAR signum[64] {};
+  ACE_OS::sprintf (signum, ACE_TEXT ("%d"), SIGUSR1);
 
   ACE_ARGV args;
-  args.add(argv[0]);
-  args.add(ACE_TEXT("-s"));
-  args.add(signum);
+  args.add (argv[0]);
+  args.add (ACE_TEXT ("-s"));
+  args.add (signum);
 
   ACE_Service_Config &serviceConfig = *ACE_Service_Config::singleton ();
 
   result = serviceConfig.open (args.argc(),
-                               args.argv(),
+                               args.argv (),
                                ACE_DEFAULT_LOGGER_KEY,
                                true, // ignore_static_svcs = 1,
                                true, // ignore_default_svc_conf_file = 0,
@@ -162,7 +160,7 @@ ACE_TMAIN(int, ACE_TCHAR **argv)
     }
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("serviceConfig.open done\n")));
 
-  for(int i = 0; i < 5; ++i)
+  for(int i {}; i < 5; ++i)
     {
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("loadOrb ...\n")));
       result = loadOrb(serviceConfig);
@@ -218,6 +216,5 @@ ACE_TMAIN(int, ACE_TCHAR **argv)
       return result;
     }
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("serviceConfig.close done\n")));
-
   return 0;
 }

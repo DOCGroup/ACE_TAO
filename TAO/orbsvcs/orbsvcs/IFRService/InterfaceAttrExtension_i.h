@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    InterfaceAttrExtension_i.h
- *
- *  InterfaceAttrExtension_i servant class.
- *
+ *  @file InterfaceAttrExtension_i.h
+ *  @brief InterfaceAttrExtension_i servant class.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_INTERFACEATTREXTENSION_I_H
 #define TAO_INTERFACEATTREXTENSION_I_H
@@ -28,21 +21,14 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+/// Provides IDL3 interface attribute extension operations.
 class TAO_IFRService_Export TAO_InterfaceAttrExtension_i
   : public virtual TAO_IRObject_i
 {
-  // = TITLE
-  //    TAO_InterfaceAttrExtension_i
-  //
-  // = DESCRIPTION
-  //    IDL3 attribute extension mixin class.
-  //
 public:
-  /// Constructor
-  TAO_InterfaceAttrExtension_i (TAO_Repository_i *repo);
+  explicit TAO_InterfaceAttrExtension_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_InterfaceAttrExtension_i ();
+  ~TAO_InterfaceAttrExtension_i () override;
 
   virtual
   CORBA::InterfaceAttrExtension::ExtFullInterfaceDescription *
@@ -52,22 +38,22 @@ public:
   describe_ext_interface_i ();
 
   virtual CORBA::ExtAttributeDef_ptr create_ext_attribute (
-      const char *id,
-      const char *name,
-      const char *version,
+      char const *id,
+      char const *name,
+      char const *version,
       CORBA::IDLType_ptr type,
       CORBA::AttributeMode mode,
-      const CORBA::ExceptionDefSeq &get_exceptions,
-      const CORBA::ExceptionDefSeq &set_exceptions);
+      CORBA::ExceptionDefSeq const &get_exceptions,
+      CORBA::ExceptionDefSeq const &set_exceptions);
 
   CORBA::ExtAttributeDef_ptr create_ext_attribute_i (
-      const char *id,
-      const char *name,
-      const char *version,
+      char const *id,
+      char const *name,
+      char const *version,
       CORBA::IDLType_ptr type,
       CORBA::AttributeMode mode,
-      const CORBA::ExceptionDefSeq &get_exceptions,
-      const CORBA::ExceptionDefSeq &set_exceptions);
+      CORBA::ExceptionDefSeq const &get_exceptions,
+      CORBA::ExceptionDefSeq const &set_exceptions);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

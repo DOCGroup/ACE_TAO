@@ -1,16 +1,11 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    Magazine.h
+ *  @file Magazine.h
  *
- *  Abstract class whose methods are implemented by the derived
+ *  @brief Abstract class whose methods are implemented by the derived
  *  classes.
  *
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef MAGAZINE_H
 #define MAGAZINE_H
@@ -27,7 +22,7 @@ class Magazine
 {
 public:
   /// No-op virtual destructor.
-  virtual ~Magazine () {};
+  virtual ~Magazine () = default;
 
   /// This method gives the title of the magazine.
   virtual void title () = 0;

@@ -103,17 +103,15 @@ AST_Sequence::AST_Sequence (AST_Expression *ms,
     AST_ConcreteType (AST_Decl::NT_sequence,
                       n),
     pd_max_size (ms),
-    pd_base_type (bt),
-    unbounded_ (true),
-    owns_base_type_ (false)
+    pd_base_type (bt)
 {
   FE_Utils::tmpl_mod_ref_check (this, bt);
 
-  AST_Decl::NodeType bnt = bt->node_type ();
+  AST_Decl::NodeType const bnt = bt->node_type ();
 
   if (bnt == AST_Decl::NT_param_holder)
     {
-      AST_Param_Holder *ph = dynamic_cast<AST_Param_Holder*> (bt);
+      AST_Param_Holder * const ph = dynamic_cast<AST_Param_Holder*> (bt);
 
       if (ph->info ()->type_ == AST_Decl::NT_const)
         {
@@ -136,28 +134,33 @@ AST_Sequence::AST_Sequence (AST_Expression *ms,
   // A sequence data type is always VARIABLE.
   this->size_type (AST_Type::VARIABLE);
 
-  AST_Decl::NodeType nt = bt->node_type ();
+  AST_Decl::NodeType const nt = bt->node_type ();
 
-  this->owns_base_type_ =
+  bool const owns_base_type =
     nt == AST_Decl::NT_array
     || nt == AST_Decl::NT_sequence
     || nt == AST_Decl::NT_map
     || nt == AST_Decl::NT_param_holder;
+
+  if (owns_base_type)
+    {
+      this->owned_base_type_.reset (bt);
+    }
 }
 
-AST_Sequence::~AST_Sequence ()
-{
-}
+AST_Sequence::~AST_Sequence () = default;
 
 // Public operations.
 
 bool
-AST_Sequence::in_recursion (ACE_Unbounded_Queue<AST_Type *> &list)
+AST_Sequence::in_recursion (std::vector<AST_Type *> &list)
 {
-  if (list.size () == 0) // only structs, unions and valuetypes can be recursive
-    return false;
+  if (list.empty ()) // only structs, unions and valuetypes can be recursive
+    {
+      return false;
+    }
 
-  list.enqueue_tail(this);
+  list.push_back (this);
 
   AST_Type *type = dynamic_cast<AST_Type*> (this->base_type ());
 
@@ -173,7 +176,7 @@ AST_Sequence::in_recursion (ACE_Unbounded_Queue<AST_Type *> &list)
 
   if (nt == AST_Decl::NT_typedef)
     {
-      AST_Typedef *td = dynamic_cast<AST_Typedef*> (type);
+      AST_Typedef * const td = dynamic_cast<AST_Typedef*> (type);
       type = td->primitive_base_type ();
       nt = type->node_type ();
     }
@@ -187,11 +190,9 @@ AST_Sequence::in_recursion (ACE_Unbounded_Queue<AST_Type *> &list)
       return false;
     }
 
-  bool recursion_found = false;
-  AST_Type** recursable_type = nullptr;
-  list.get (recursable_type, 0);
-  if (!ACE_OS::strcmp (type->full_name (),
-                           (*recursable_type)->full_name ()))
+  bool recursion_found {};
+  AST_Type * const recursable_type = list.front ();
+  if (type->full_name () == recursable_type->full_name ())
     {
       // They match.
       recursion_found = true;
@@ -213,11 +214,11 @@ void
 AST_Sequence::dump (ACE_OSTREAM_TYPE &o)
 {
   this->dump_i (o, "sequence <");
-  AST_Annotation_Appls::iterator i,
-    finished = base_type_annotations ().end ();
+  AST_Annotation_Appls::iterator i;
+  AST_Annotation_Appls::iterator const finished = base_type_annotations ().end ();
   for (i = base_type_annotations ().begin (); i != finished; ++i)
     {
-      AST_Annotation_Appl *a = i->get ();
+      AST_Annotation_Appl * const a = i->get ();
       a->dump (o);
       dump_i (o, " ");
     }
@@ -236,9 +237,9 @@ AST_Sequence::ast_accept (ast_visitor *visitor)
 // Data accessors.
 
 AST_Expression *
-AST_Sequence::max_size ()
+AST_Sequence::max_size () const
 {
-  return this->pd_max_size;
+  return this->pd_max_size.get ();
 }
 
 AST_Type *
@@ -253,8 +254,11 @@ AST_Sequence::primitive_base_type () const
   AST_Type *type_node = base_type ();
   if (type_node && type_node->node_type () == AST_Decl::NT_typedef)
     {
-      AST_Typedef *const typedef_node = dynamic_cast<AST_Typedef *> (type_node);
-      if (!typedef_node) return nullptr;
+      AST_Typedef * const typedef_node = dynamic_cast<AST_Typedef *> (type_node);
+      if (typedef_node == nullptr)
+        {
+          return nullptr;
+        }
       type_node = typedef_node->primitive_base_type ();
     }
   return type_node;
@@ -281,16 +285,14 @@ AST_Sequence::is_defined ()
 void
 AST_Sequence::destroy ()
 {
-  if (this->owns_base_type_)
+  if (this->owned_base_type_ != nullptr)
     {
-      this->pd_base_type->destroy ();
-      delete this->pd_base_type;
+      this->owned_base_type_->destroy ();
+      this->owned_base_type_.reset ();
       this->pd_base_type = nullptr;
     }
 
-  this->pd_max_size->destroy ();
-  delete this->pd_max_size;
-  this->pd_max_size = nullptr;
+  this->pd_max_size.reset ();
 
   this->AST_ConcreteType::destroy ();
 }

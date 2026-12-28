@@ -1,5 +1,3 @@
-
-
 The test should complete without exceptions or asserts.
 
 This test checks that simply calling GetSlot works at every
@@ -56,7 +54,6 @@ SERVER send_reply -> get_slot(RSC) -> is long (62) -> OK
 SERVER send_reply -> set_slot(RSC) -> long (63)
 SERVER send_reply -> get_slot(TSC) -> is long (62) -> OK
 SERVER send_reply -> get_slot(RSC) -> is long (63) -> OK
-
 
 Server is shutting down.
 Event loop finished.

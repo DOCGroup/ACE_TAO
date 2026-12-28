@@ -2,7 +2,6 @@ eval '(exit $?0)' && eval 'exec perl -S $0 ${1+"$@"}'
     & eval 'exec perl -S $0 $argv:q'
     if 0;
 
-# -*- perl -*-
 # Executes test list files (*.lst), which contain commands with conditions
 # called configurations under which the commands are run.
 
@@ -30,7 +29,7 @@ sub run_command {
 
   my $result = 0;
   if (system($command)) {
-    $result = $? >> 8;
+    $result = ($? & 127) ? 1 : $? >> 8;
     if ($print_error) {
       my $signal = $? & 127;
       my $coredump = $? & 128;
@@ -174,6 +173,7 @@ else {
   $startdir = "$ACE_ROOT";
 }
 
+my $failed = 0;
 foreach my $test_lst (@file_list) {
 
     my $config_list = new PerlACE::ConfigList;
@@ -244,18 +244,21 @@ foreach my $test_lst (@file_list) {
           } else {
             print STDERR "ERROR: Cannot chdir to $directory\n";
           }
+          $failed = 1;
           next;
         }
 
         if ($program =~ /(.*?) (.*)/) {
             if (! -e $1) {
                 print STDERR "ERROR: $directory.$1 does not exist\n";
+                $failed = 1;
                 next;
             }
         }
         else {
             if (! -e $program) {
                 print STDERR "ERROR: $directory.$program does not exist\n";
+                $failed = 1;
                 next;
             }
         }
@@ -286,6 +289,7 @@ foreach my $test_lst (@file_list) {
             my $start_time = time();
             my $result = run_command($test, $cmd, !$is_ace_test);
             my $time = time() - $start_time;
+            $failed = 1 if $result;
 
             # see note about tests/run_test.pl printing reports for ace tests individually
             if (!$is_ace_test) {
@@ -295,3 +299,5 @@ foreach my $test_lst (@file_list) {
         }
     }
 }
+
+exit $failed;

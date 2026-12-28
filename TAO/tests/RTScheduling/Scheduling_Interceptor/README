@@ -1,5 +1,3 @@
-
-
 Case
 ----
 
@@ -31,7 +29,6 @@ Start the following processes in that order.
 ./test_server -f <ior_filename>
 
 -f <ior_filename> --> Name of the file in which the server IOR will be written
-
 
 ./test_client -f <ior_filename>
 
@@ -78,9 +75,3 @@ system exception, ID 'IDL:omg.org/CORBA/THREAD_CANCELLED:1.0'
 TAO exception, minor code = 0 (unknown location; unspecified errno), completed = NO
 Client_Interceptor::send_request
 Client_Interceptor::receive_other
-
-
-
-
-
-

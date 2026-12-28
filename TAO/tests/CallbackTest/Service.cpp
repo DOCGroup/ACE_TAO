@@ -32,13 +32,13 @@ Service::run_test (Test::Callback_ptr callback)
     }
 
   /// Increment the number of tests completed
-  this->test_count_++;
+  ++this->test_count_;
 
   try
     {
       callback->shutdown ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       ACE_DEBUG ((LM_ERROR, "(%P|%t) - Service, client shutdown FAILED\n"));
     }
@@ -47,25 +47,24 @@ Service::run_test (Test::Callback_ptr callback)
   this->orb_->shutdown (false);
 }
 
-
 int
 Service::call_are_you_there (Test::Callback_ptr callback)
 {
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) - Service, calling are_you_there\n"));
-  const int iterations = 10;
+  int const iterations = 10;
 
-  int exception_count = 0;
+  int exception_count {};
   for (int i = 0; i != iterations; ++i)
     {
-      CORBA::String_var outstr;
+      CORBA::String_var outstr {};
       CORBA::String_out out_str (outstr.out ());
       try
         {
           (void) callback->are_you_there (out_str);
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const &)
         {
-          exception_count++;
+          ++exception_count;
         }
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - Service, answer = %C\n", outstr.in ()));
@@ -77,18 +76,18 @@ int
 Service::call_test_oneway (Test::Callback_ptr callback)
 {
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) - Service, calling test_oneway\n"));
-  const int iterations = 10;
+  int const iterations = 10;
 
-  int exception_count = 0;
+  int exception_count {};
   for (int i = 0; i != iterations; ++i)
     {
       try
         {
-          (void) callback->test_oneway ();
+          callback->test_oneway ();
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const &)
         {
-          exception_count++;
+          ++exception_count;
         }
     }
   return exception_count;

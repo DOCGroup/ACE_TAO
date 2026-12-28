@@ -7,7 +7,6 @@
 #include "ace/OS_NS_strings.h"
 
 
-// constructor.
 QoS_Util::QoS_Util (int argc,
                     ACE_TCHAR *argv[])
   : argc_ (argc),
@@ -23,7 +22,6 @@ QoS_Util::QoS_Util (int argc,
            ACE_INET_Addr (ACE_DEFAULT_SERVER_PORT));
 }
 
-// destructor.
 QoS_Util::~QoS_Util ()
 {
   delete this->mult_session_addr_;
@@ -34,7 +32,7 @@ int
 QoS_Util::parse_args ()
 {
   ACE_Get_Opt get_opts (this->argc_, this->argv_, ACE_TEXT("m:n:p:P:c"));
-  int c = 0;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -47,15 +45,21 @@ QoS_Util::parse_args ()
         this->dest_addr_->set (get_opts.opt_arg ());
         break;
       case 'p': // protocol.
-        if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT("tcp")) == 0)
-          this->protocol_ = IPPROTO_TCP;
+        if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT ("tcp")) == 0)
+          {
+            this->protocol_ = IPPROTO_TCP;
+          }
         else
-          if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT("udp")) == 0)
-            this->protocol_ = IPPROTO_UDP;
+          if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT ("udp")) == 0)
+            {
+              this->protocol_ = IPPROTO_UDP;
+            }
           else
-            ACE_DEBUG ((LM_DEBUG,
-                        "Unknown protocol specified\n"
-                        "UDP assumed\n"));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "Unknown protocol specified\n"
+                          "UDP assumed\n"));
+            }
         break;
       case 'P': // sender source port.
         this->source_port_ = ACE_OS::atoi (get_opts.opt_arg ());

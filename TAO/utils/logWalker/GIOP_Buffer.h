@@ -1,7 +1,3 @@
-// -*- C++ -*-
-
-//
-
 #ifndef LOG_WALKER_GIOP_BUFFER_H
 #define LOG_WALKER_GIOP_BUFFER_H
 
@@ -33,13 +29,13 @@ class GIOP_Buffer
 public:
   static const char *size_leadin;
   static size_t leadin_len;
-  static const size_t giop_header_len;
+  static size_t const giop_header_len;
   static void init_leadin (int version);
 
   GIOP_Buffer (const char *text,
                size_t offset,
                Thread *thread,
-               Invocation *owner = 0);
+               Invocation *owner = nullptr);
   GIOP_Buffer ();
   ~GIOP_Buffer ();
 

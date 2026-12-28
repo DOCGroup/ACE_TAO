@@ -1,15 +1,11 @@
-/* -*- C++ -*- */
-
-// ============================================================================
 /**
- *  @file   Notify_Logging_Service.h
+ *  @file Notify_Logging_Service.h
  *
- *  Front End of the Telecom Log Service
+ *  @brief Front End of the Telecom Log Service
  *  Notify_Logging_Service
  *
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
-// ============================================================================
 
 #ifndef NOTIFY_LOGGING_SERVICE_H
 #define NOTIFY_LOGGING_SERVICE_H
@@ -24,55 +20,51 @@
 
 #define NOTIFY_KEY "NotifyLogFactory"
 
+/// Implements the Telecom Log Service using Notification Service.
 class Notify_Logging_Service
   : public ACE_Task_Base
 {
-  // = TITLE
-  //   Notify_Logging_Service
-  //
-  // = DESCRIPTION
-  //   Implementation of the Telecom Log Service
 
  public:
   Notify_Logging_Service ();
-  // Constructor.
+  ~Notify_Logging_Service () override;
+  Notify_Logging_Service (Notify_Logging_Service const &) = delete;
+  Notify_Logging_Service (Notify_Logging_Service &&) = delete;
+  Notify_Logging_Service &operator= (Notify_Logging_Service const &) = delete;
+  Notify_Logging_Service &operator= (Notify_Logging_Service &&) = delete;
 
-  virtual ~Notify_Logging_Service ();
-  // Destructor.
+  /// Initializes the Telecom Log Service.
+  /// @return 0 on success, -1 on error.
+  int init (int argc, ACE_TCHAR * argv[]) override;
 
-  int init (int argc, ACE_TCHAR *argv[]);
-  // Initializes the Telecom Log Service.
-  // Returns 0 on success, -1 on error.
-
+  /// Runs the Telecom Log Service.
+  /// @return 0 on success, -1 on error.
   int run ();
-  // Run the Telecom Log Service.
-  // Returns 0 on success, -1 on error.
 
+  /// Shuts down the Telecom Log Service.
   void shutdown ();
-  // Shutdown the Telecom Service.
-  // Returns 0 on success, -1 on error.
 
 protected:
-  int init_ORB (int& argc, ACE_TCHAR *argv []);
-  // initialize the ORB.
+  /// Initializes the ORB.
+  int init_ORB (int & argc, ACE_TCHAR * argv []);
 
-  int parse_args (int argc, ACE_TCHAR *argv[]);
-  // Parses the command line arguments.
+  /// Parses the command-line arguments.
+  int parse_args (int argc, ACE_TCHAR * argv[]);
 
+  /// Resolves the naming service.
   void resolve_naming_service ();
-  // Resolve the naming service.
 
-  int svc ();
-  // Run worker threads.
+  /// Runs worker threads.
+  int svc () override;
 
   // = Data members
 
-  TAO_Notify_Service* notify_service_;
+  TAO_Notify_Service *notify_service_ {};
 
   CosNotifyChannelAdmin::EventChannelFactory_var notify_factory_;
   // The Factory.
 
-  TAO_NotifyLogFactory_i *notify_log_factory_;
+  TAO_NotifyLogFactory_i * notify_log_factory_;
   // The Notify Log Factory.
 
   CORBA::ORB_var orb_;
@@ -87,16 +79,16 @@ protected:
   ACE_CString service_name_;
   // The name we use to bind with the NameService
 
-  const ACE_TCHAR* ior_file_name_;
+  ACE_TCHAR const * ior_file_name_;
   // The name of the file where we output the factory IOR.
 
-  const ACE_TCHAR* pid_file_name_;
+  ACE_TCHAR const * pid_file_name_;
   // The name of the file where we output the process id.
 
   bool bind_to_naming_service_;
   // If true, bind to naming service
 
-  int nthreads_;
+  int nthreads_ {};
   // Number of worker threads.
 };
 #endif /* NOTIFY_LOGGING_SERVICE_H */

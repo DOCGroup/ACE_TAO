@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /*-
  * Copyright (c) 1993-1994 The Regents of the University of California.
  * All rights reserved.
@@ -34,14 +32,10 @@
  * SUCH DAMAGE.
  */
 
-
-//=============================================================================
 /**
- *  @file   RTP.h
- *
+ *  @file RTP.h
  *  @author Nagarajan Surendran <naga@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_AV_RTP_H
 #define TAO_AV_RTP_H
@@ -51,7 +45,6 @@
 #include "orbsvcs/AV/Protocol_Factory.h"
 
 #include "ace/Service_Config.h"
-
 
 #define RTP_PT_BVC              22      /* Berkeley video codec */
 
@@ -96,7 +89,6 @@
 #define RTP_P   0x2000  /* Padding is present */
 #define RTP_X   0x1000  /* Extension Header is present */
 
-
 #define RTCP_PT_SR      200     /* sender report */
 #define RTCP_PT_RR      201     /* receiver report */
 #define RTCP_PT_SDES    202     /* source description */
@@ -115,7 +107,6 @@
 #define RTCP_SDES_MIN   1
 
 #define RTP_SEQ_MOD (1<<16)
-
 
 /*
  * Parameters controling the RTCP report rate timer.
@@ -140,9 +131,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-//------------------------------------------------------------
 // TAO_AV_RTP
-//------------------------------------------------------------
 
 /**
  * @class TAO_AV_RTP
@@ -266,7 +255,6 @@ public:
              char *data,
              ACE_UINT16 dataSize);
 
-  /// Destructor
   ~RTP_Packet();
 
   /// Returns the size of the RTP packet in bytes.
@@ -338,7 +326,7 @@ private:
   char host_byte_order_payload_[RTP_MTU];
 
   /// The number of bytes in the header extension - 0 if no extension.
-  unsigned int extension_bytes_;
+  unsigned int extension_bytes_ {};
 
   /// The size of the overall data packet.
   ACE_UINT16 packet_size_;
@@ -357,29 +345,29 @@ public:
   TAO_AV_RTP_Object (TAO_AV_Callback *callback,
                      TAO_AV_Transport *transport);
 
-  virtual ~TAO_AV_RTP_Object ();
+  ~TAO_AV_RTP_Object () override;
 
-  virtual int start ();
-  virtual int stop ();
-  virtual int handle_input ();
-  virtual int send_frame (ACE_Message_Block *frame,
-                          TAO_AV_frame_info *frame_info = 0);
+  int start () override;
+  int stop () override;
+  int handle_input () override;
+  int send_frame (ACE_Message_Block *frame,
+                  TAO_AV_frame_info *frame_info = nullptr) override;
 
-  virtual int send_frame (const iovec *iov,
-                          int iovcnt,
-                          TAO_AV_frame_info *frame_info = 0);
+  int send_frame (iovec const *iov,
+                  int iovcnt,
+                  TAO_AV_frame_info *frame_info = nullptr) override;
 
-  virtual int send_frame (const char*buf,
-                          size_t len);
+  int send_frame (char const *buf,
+                  size_t len) override;
 
-  virtual int destroy ();
-  virtual int set_policies (const TAO_AV_PolicyList &policy_list);
-  virtual void control_object (TAO_AV_Protocol_Object *object);
+  int destroy () override;
+  int set_policies (TAO_AV_PolicyList const &policy_list) override;
+  void control_object (TAO_AV_Protocol_Object *object) override;
 
 protected:
   ACE_UINT16 sequence_num_;
   ACE_UINT32 timestamp_offset_;
-  int format_;
+  int format_ {};
   ACE_UINT32 ssrc_;
   TAO_AV_Protocol_Object *control_object_;
 
@@ -388,7 +376,6 @@ protected:
 
   int connection_gone_;
 };
-
 
 /**
  * @class TAO_AV_RTP_Flow_Factory
@@ -399,14 +386,14 @@ class TAO_AV_Export TAO_AV_RTP_Flow_Factory : public TAO_AV_Flow_Protocol_Factor
 public:
   /// Initialization hook.
   TAO_AV_RTP_Flow_Factory ();
-  virtual ~TAO_AV_RTP_Flow_Factory ();
-  virtual int init (int argc, ACE_TCHAR *argv[]);
-  virtual int match_protocol (const char *flow_string);
-  virtual TAO_AV_Protocol_Object* make_protocol_object (TAO_FlowSpec_Entry *entry,
-                                                        TAO_Base_StreamEndPoint *endpoint,
-                                                        TAO_AV_Flow_Handler *handler,
-                                                        TAO_AV_Transport *transport);
-  virtual const char*control_flow_factory ();
+  ~TAO_AV_RTP_Flow_Factory () override;
+  int init (int argc, ACE_TCHAR *argv[]) override;
+  int match_protocol (char const *flow_string) override;
+  TAO_AV_Protocol_Object *make_protocol_object (TAO_FlowSpec_Entry *entry,
+                                                TAO_Base_StreamEndPoint *endpoint,
+                                                TAO_AV_Flow_Handler *handler,
+                                                TAO_AV_Transport *transport) override;
+  char const *control_flow_factory () override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

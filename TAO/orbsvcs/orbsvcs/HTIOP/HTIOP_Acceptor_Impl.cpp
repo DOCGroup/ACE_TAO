@@ -30,7 +30,7 @@ TAO::HTIOP::Creation_Strategy<SVC_HANDLER>::Creation_Strategy (TAO_ORB_Core *orb
 template <class SVC_HANDLER> int
 TAO::HTIOP::Creation_Strategy<SVC_HANDLER>::make_svc_handler (SVC_HANDLER *&sh)
 {
-  if (sh == 0)
+  if (sh == nullptr)
     {
       ACE_NEW_RETURN (sh,
                       SVC_HANDLER (this->orb_core_),
@@ -50,7 +50,7 @@ TAO::HTIOP::Accept_Strategy<SVC_HANDLER, ACE_PEER_ACCEPTOR_2>::Accept_Strategy (
 
 template <class SVC_HANDLER, ACE_PEER_ACCEPTOR_1> int
 TAO::HTIOP::Accept_Strategy<SVC_HANDLER, ACE_PEER_ACCEPTOR_2>::open (
-                          const ACE_PEER_ACCEPTOR_ADDR &local_addr,
+                          ACE_PEER_ACCEPTOR_ADDR const &local_addr,
                           bool restart)
 {
   return ACCEPT_STRATEGY_BASE::open (local_addr, restart);

@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 // Option manager for Event Server.
 
 #ifndef DEVICE_OPTIONS_H
@@ -14,11 +13,16 @@
 
 #if defined (ACE_HAS_THREADS)
 
+/// Option manager for the event server.
 class Options
 {
 public:
   Options ();
   ~Options ();
+  Options (Options const &) = delete;
+  Options (Options &&) = delete;
+  Options &operator= (Options const &) = delete;
+  Options &operator= (Options &&) = delete;
   void parse_args (int argc, ACE_TCHAR *argv[]);
 
   void   stop_timer ();
@@ -63,13 +67,14 @@ public:
   void   print_results ();
 
 private:
-  ACE_Profile_Timer itimer_;            // Time the process.
+  /// Process timer.
+  ACE_Profile_Timer itimer_;
   size_t        thr_count_;             // Number of threads to spawn.
   long          t_flags_;               // Flags to thr_create().
   size_t        high_water_mark_;       // ACE_Task high water mark.
   size_t        low_water_mark_;        // ACE_Task low water mark.
   size_t        message_size_;          // Size of a message.
-  size_t        initial_queue_length_;  // Initial number of items in the queue.
+  size_t        initial_queue_length_ {};  // Initial number of items in the queue.
   size_t        iterations_;            // Number of iterations to run the test program.
   int           debugging_;             // Extra debugging info.
   int           verbosity_;             // Extra verbose messages.

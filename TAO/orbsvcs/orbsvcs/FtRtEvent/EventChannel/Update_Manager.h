@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Update_Manager.h
- *
+ *  @file Update_Manager.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 
 #ifndef UPDATE_MANAGER_H
 #define UPDATE_MANAGER_H
@@ -21,16 +16,20 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-typedef Dynamic_Bitset bit_vector;
+using bit_vector = Dynamic_Bitset;
 
 class Update_Manager
 {
 public:
+  Update_Manager(Update_Manager const&) = delete;
+  Update_Manager(Update_Manager&&) = delete;
+  Update_Manager& operator=(Update_Manager const&) = delete;
+  Update_Manager& operator=(Update_Manager&&) = delete;
   Update_Manager(ACE_Auto_Event& evt,
     int num_backups,
     int transaction_depth,
     bool& success);
-  ~Update_Manager();
+  ~Update_Manager() = default;
 
   void handle_reply(int id);
   void handle_exception(int id);

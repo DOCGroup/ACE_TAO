@@ -6,6 +6,7 @@
 #include "tao/Transport_Cache_Manager_T.h"
 #include "tao/ORB.h"
 #include "tao/ORB_Core.h"
+#include <memory>
 
 class mock_transport;
 class mock_tdi;
@@ -13,14 +14,14 @@ class mock_ps;
 
 static int global_purged_count = 0;
 
-typedef TAO::Transport_Cache_Manager_T<mock_transport, mock_tdi, mock_ps> TCM;
+using TCM = TAO::Transport_Cache_Manager_T<mock_transport, mock_tdi, mock_ps>;
 
 #include "mock_tdi.h"
 #include "mock_transport.h"
 #include "mock_ps.h"
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 {
   int result = 0;
 
@@ -33,18 +34,18 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       size_t const transport_max = 10;
       size_t const cache_maximum = 5;
-      int purging_percentage = 20;
+      int const purging_percentage = 20;
       size_t i = 0;
       mock_transport mytransport[transport_max];
       mock_tdi mytdi[transport_max];
       mock_ps* myps = new mock_ps(10);
       TCM my_cache (*orb->orb_core ()->reactor (), purging_percentage, myps,
-                    cache_maximum, false, 0, 0, 30);
+                    cache_maximum, false, nullptr, 0, 30);
 
       // Cache all transports in the cache
       for (i = 0; i < transport_max; i++)
         {
-          my_cache.cache_transport (&mytdi[i], &mytransport[i]);
+          my_cache.cache_transport (std::addressof (mytdi[i]), std::addressof (mytransport[i]));
           mytransport[i].purging_order (i);
         }
 
@@ -56,7 +57,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       // Ignore exceptions..
     }

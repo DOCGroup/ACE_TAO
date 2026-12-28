@@ -1,19 +1,10 @@
-
-//=============================================================================
 /**
- *  @file    invoke_cs.cpp
- *
- *  Visitor generating the code that passes arguments to the CDR operators
- *
+ *  @file invoke_cs.cpp
+ *  @brief Visitor generating the code that passes arguments to the CDR operators
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "argument.h"
-
-// ****************************************************************************
-// visitor for arguments passing to the CDR operators.
-// ****************************************************************************
 
 be_visitor_args_invoke_cs::
 be_visitor_args_invoke_cs (be_visitor_context *ctx)
@@ -21,10 +12,7 @@ be_visitor_args_invoke_cs (be_visitor_context *ctx)
 {
 }
 
-be_visitor_args_invoke_cs::
-~be_visitor_args_invoke_cs ()
-{
-}
+be_visitor_args_invoke_cs::~be_visitor_args_invoke_cs () = default;
 
 int be_visitor_args_invoke_cs::visit_argument (be_argument *node)
 {
@@ -256,13 +244,17 @@ int be_visitor_args_invoke_cs::visit_fixed (be_fixed *)
   be_argument * const arg = dynamic_cast<be_argument*> (this->ctx_->node ());
 
   if (arg == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   if ((this->ctx_->sub_state () == TAO_CodeGen::TAO_CDR_OUTPUT
        && this->direction () != AST_Argument::dir_OUT)
       || (this->ctx_->sub_state () == TAO_CodeGen::TAO_CDR_INPUT
           && this->direction () != AST_Argument::dir_IN))
+  {
     *os << arg->local_name ();
+  }
 
   return 0;
 }
@@ -355,7 +347,7 @@ int be_visitor_args_invoke_cs::visit_string (be_string *node)
             case AST_Argument::dir_IN:
               break;
             case AST_Argument::dir_INOUT:
-              if (node->width () == (long) sizeof (char))
+              if (node->width () == sizeof (char))
                 {
                   *os << "::ACE_InputCDR::to_string (";
                 }
@@ -368,7 +360,7 @@ int be_visitor_args_invoke_cs::visit_string (be_string *node)
                   << node->max_size ()->ev ()->u.ulval << ")";
               break;
             case AST_Argument::dir_OUT:
-              if (node->width () == (long) sizeof (char))
+              if (node->width () == sizeof (char))
                 {
                   *os << "::ACE_InputCDR::to_string (";
                 }
@@ -425,44 +417,38 @@ int be_visitor_args_invoke_cs::visit_typedef (be_typedef *node)
 
 int
 be_visitor_args_invoke_cs::visit_component (
-    be_component *node
-  )
+    be_component *node)
 {
   return this->visit_interface (node);
 }
 
 int
 be_visitor_args_invoke_cs::visit_component_fwd (
-    be_component_fwd *node
-  )
+    be_component_fwd *node)
 {
   return this->visit_interface_fwd (node);
 }
 
 int
 be_visitor_args_invoke_cs::visit_eventtype (
-    be_eventtype *node
-  )
+    be_eventtype *node)
 {
   return this->visit_valuetype (node);
 }
 
 int
 be_visitor_args_invoke_cs::visit_eventtype_fwd (
-    be_eventtype_fwd *node
-  )
+    be_eventtype_fwd *node)
 {
   return this->visit_valuetype_fwd (node);
 }
 
 int
 be_visitor_args_invoke_cs::visit_home (
-    be_home *node
-  )
+    be_home *node)
 {
   return this->visit_interface (node);
 }
-
 
 int be_visitor_args_invoke_cs::emit_common ()
 {
@@ -537,9 +523,13 @@ int be_visitor_args_invoke_cs::emit_common2 (be_type *node)
           break;
         case AST_Argument::dir_OUT:
           if (node->size_type () == AST_Type::VARIABLE)
-            *os << "*" << arg->local_name () << ".ptr ()";
+            {
+              *os << "*" << arg->local_name () << ".ptr ()";
+            }
           else
-            *os << arg->local_name ();
+            {
+              *os << arg->local_name ();
+            }
           break;
         }
     }

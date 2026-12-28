@@ -2,8 +2,6 @@
 
 @page ForwardUponObjectNotExist Test README File
 
-
-
 	This is test for feature of request forwarding when client receives
 	OBJECT_NOT_EXIST exception. The feature is enabled and disabled by
 	-ORBForwardInvocationOnObjectNotExist [0|1] option.

@@ -1,7 +1,5 @@
-/*
- * @author Iliyan jeliazkov <iliyan@ociweb.com>
- * @author Lothar Werzinger <lothar@tradescape.biz>
- */
+/// @author Iliyan Jeliazkov <iliyan@ociweb.com>
+/// @author Lothar Werzinger <lothar@tradescape.biz>
 
 #include "ace/Arg_Shifter.h"
 #include "ace/SString.h"
@@ -39,23 +37,27 @@ int DllOrb::init (int argc, ACE_TCHAR *argv[])
   try
   {
     ACE_Arg_Shifter as (argc, argv);
-    const ACE_TCHAR *currentArg = 0;
+    ACE_TCHAR const *currentArg = 0;
     while (as.is_anything_left ())
       {
         if (0 != (currentArg = as.get_the_parameter (ACE_TEXT ("-t"))))
           {
-            int num = ACE_OS::atoi (currentArg);
+            int const num = ACE_OS::atoi (currentArg);
             if (num >= 1)
+            {
               threadCnt = num;
+            }
             as.consume_arg ();
           }
         else
+        {
           as.ignore_arg ();
+        }
       }
 
     if (m_failPrePostInit < 3)
       {
-        ACE_DEBUG((LM_DEBUG, "TEST (%P|%t) Pre-ORB initialization ...\n"));
+        ACE_DEBUG ((LM_DEBUG, "TEST (%P|%t) Pre-ORB initialization ...\n"));
 
         // -----------------------------------------------------------------
         // Pre-ORB initialization steps necessary for proper DLL ORB
@@ -68,7 +70,7 @@ int DllOrb::init (int argc, ACE_TCHAR *argv[])
         // (dangling) references to instances of objects created by this
         // module and destroyed by this object when it is dynamically
         // unloaded.
-        int register_with_object_manager = 0;
+        int const register_with_object_manager {};
         TAO_Singleton_Manager * p_tsm = TAO_Singleton_Manager::instance ();
         result = p_tsm->init (register_with_object_manager);
 
@@ -79,17 +81,23 @@ int DllOrb::init (int argc, ACE_TCHAR *argv[])
     // Initialize the ORB
     mv_orb = CORBA::ORB_init (argc, argv);
     if (CORBA::is_nil (mv_orb.in ()))
+    {
       return -1;
+    }
 
     CORBA::Object_var v_poa = mv_orb->resolve_initial_references ("RootPOA");
 
     mv_rootPOA = PortableServer::POA::_narrow (v_poa.in ());
     if (CORBA::is_nil (mv_rootPOA.in ()))
+    {
       return -1;
+    }
 
     mv_poaManager = mv_rootPOA->the_POAManager ();
     if (CORBA::is_nil (mv_poaManager.in ()))
+    {
       return -1;
+    }
 
     mv_poaManager->activate ();
   }
@@ -99,11 +107,11 @@ int DllOrb::init (int argc, ACE_TCHAR *argv[])
     return -1;
   }
   catch (...)
-  {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) init failed\n")),
-                      -1);
-  }
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) init failed\n")),
+                        -1);
+    }
 
 #if defined (ACE_HAS_THREADS)
   mp_barrier = new ACE_Thread_Barrier (threadCnt + 1);
@@ -128,8 +136,8 @@ int DllOrb::fini ()
 #endif
       mv_poaManager = PortableServer::POAManager::_nil();
 
-      // attempt to protect against sporadic BAD_INV_ORDER exceptions
-      ACE_OS::sleep(ACE_Time_Value(0, 500));
+      // Attempt to protect against sporadic BAD_INV_ORDER exceptions.
+      ACE_OS::sleep (ACE_Time_Value (0, 500));
 
       mv_orb->shutdown(true);
     }
@@ -138,16 +146,15 @@ int DllOrb::fini ()
     ex._tao_print_exception (ACE_TEXT ("(%P|%t) fini failed:"));
     return -1;
   }
-  catch(...)
+  catch (...)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("(%P|%t) fini failed to deactivate/shutdown\n")),
                         -1);
     }
 
-
-  // wait for our threads to finish
-  this->wait();
+  // Wait for our threads to finish.
+  this->wait ();
 
 #if defined (ACE_HAS_THREADS)
   delete mp_barrier;
@@ -169,7 +176,7 @@ int DllOrb::fini ()
 
   if (m_failPrePostInit < 3)
     {
-      ACE_DEBUG((LM_DEBUG, "TEST (%P|%t) Post-ORB finalization ...\n"));
+      ACE_DEBUG ((LM_DEBUG, "TEST (%P|%t) Post-ORB finalization ...\n"));
 
       // -----------------------------------------------------------------
       // Post-ORB finalization steps necessary for proper DLL ORB
@@ -180,9 +187,11 @@ int DllOrb::fini ()
       TAO_Singleton_Manager * p_tsm = TAO_Singleton_Manager::instance();
       result = p_tsm->fini();
       if (result == -1 && m_failPrePostInit == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%P|%t) fini failed to destroy TAO_Singleton_Manager\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("(%P|%t) fini failed to destroy TAO_Singleton_Manager\n")),
+                            -1);
+        }
     } /* end of if */
 
   return 0;
@@ -200,19 +209,21 @@ int DllOrb::svc ()
     }
   catch(CORBA::BAD_INV_ORDER const & rc_ex)
     {
-      const CORBA::ULong VMCID = rc_ex.minor() & 0xFFFFF000U;
-      const CORBA::ULong minorCode = rc_ex.minor() & 0xFFFU;
+      CORBA::ULong const VMCID = rc_ex.minor() & 0xFFFFF000U;
+      CORBA::ULong const minorCode = rc_ex.minor() & 0xFFFU;
       if (VMCID != CORBA::OMGVMCID || minorCode != 4)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%P|%t) svc exits (-1)\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("(%P|%t) svc exits (-1)\n")),
+                            -1);
+        }
     }
   catch(CORBA::Exception& ex)
   {
     ex._tao_print_exception (ACE_TEXT ("(%P|%t) svc - orb->run() failed:"));
     return -1;
   }
-  catch(...)
+  catch (...)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("(%P|%t) svc got some exception\n")),

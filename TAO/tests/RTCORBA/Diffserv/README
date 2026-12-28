@@ -1,5 +1,3 @@
-
-
 This is a unit test for setting DiffServ Codepoint both in the
 requests sent and the replies received. It also illustrates how a
 Custom Network Priority Mapping can be plugged in.
@@ -10,7 +8,7 @@ Scenario:
 Testing the setting of dscp in the requests sent
 -------------------------------------------------
 
-Server creates a POA and registers a servant with it.  Client obtains
+Server creates a POA and registers a servant with it. Client obtains
 the object reference. It sets the desired corba and native
 priority. Client then performs several invocations on the object
 during which it sets and unsets diffserv codepoint at the ORB, THREAD
@@ -37,11 +35,3 @@ packets also have diffserv codepoints set on them.
 
 NOTE: The iterations have to be >=6 in order to test set/unset at the
 ORB, THREAD and OBJECT levels.
-
-
-
-
-
-
-
-

@@ -1,11 +1,9 @@
-
-
 This directory contains tests for the Custom Servant Dispatching (CSD)
-feature implemented within TAO.  Specifically, these tests use the reference
+feature implemented within TAO. Specifically, these tests use the reference
 implementation CSD Strategy, called the Thread Pool (TP) CSD Strategy.
 
 Each sub-directory should contain its own README file which describes the
-contents of the particular sub-directory in more detail.  The following
+contents of the particular sub-directory in more detail. The following
 is a list of sub-directories located here under the
 $TAO_ROOT/tests/CSD_Strategy_Tests directory:
 
@@ -19,7 +17,6 @@ TP_Test_Lib
     change/fix something in this library, and all applications using it
     will gain the benefit.)
 
-
 TP_Foo_A
 --------
 
@@ -28,7 +25,6 @@ TP_Foo_A
     one IDL file which declares the "Foo_A" interface.  All of the other
     source code in this library is used to support client and/or server
     applications that will use the Foo_A interface.
-
 
 TP_Foo_B
 --------
@@ -39,7 +35,6 @@ TP_Foo_B
     source code in this library is used to support client and/or server
     applications that will use the Foo_B interface.
 
-
 TP_Foo_C
 --------
 
@@ -48,7 +43,6 @@ TP_Foo_C
     one IDL file which declares the "Foo_C" interface.  All of the other
     source code in this library is used to support client and/or server
     applications that will use the Foo_C interface.
-
 
 TP_Test_1
 ---------
@@ -65,7 +59,6 @@ TP_Test_1
     infrastructure types provided by the TP_Test_Lib.  Another big difference
     is that the TP_Test_1 does not perform any "actual" vs. "expected"
     results checking - and the other TP tests do perform these checks.
-
 
 TP_Test_2
 ---------
@@ -84,7 +77,6 @@ TP_Test_2
     essentially a new thread in the server process that will perform the
     same logic that is performed by the remote client application.
 
-
 TP_Test_3
 ---------
 
@@ -98,7 +90,6 @@ TP_Test_3
     The TP_Test_3 applications are nearly identical to their TP_Test_2
     counterparts, except for the fact that Foo_B is the interface type
     used in TP_Test_3, and Foo_A is the interface type used in TP_Test_2.
-
 
 TP_Test_4
 ---------
@@ -116,4 +107,3 @@ TP_Test_4
     application makes use of the "custom requests" feature provided by
     the CSD Thread Pool Strategy.  These custom requests are performed
     by the collocated client code within the server application.
-

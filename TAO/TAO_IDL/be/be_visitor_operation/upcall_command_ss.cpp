@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    upcall_command_ss.cpp
+ *  @file upcall_command_ss.cpp
  *
- *  Visitor that generates operation-specific TAO::Upcall_Command
+ *  @brief Visitor that generates operation-specific TAO::Upcall_Command
  *  objects in skeletons.
  *
  *  @author Ossama Othman
  */
-//=============================================================================
 
 #include "operation.h"
 
@@ -18,16 +15,13 @@ be_visitor_operation_upcall_command_ss::be_visitor_operation_upcall_command_ss (
 {
 }
 
-be_visitor_operation_upcall_command_ss::~be_visitor_operation_upcall_command_ss (
-  )
-{
-}
+be_visitor_operation_upcall_command_ss::~be_visitor_operation_upcall_command_ss () = default;
 
 int
 be_visitor_operation_upcall_command_ss::visit (
   be_operation * node,
-  char const * full_skel_name,
-  char const * upcall_command_name)
+  std::string const& full_skel_name,
+  std::string const& upcall_command_name)
 {
   if (node->is_sendc_ami ())
     {
@@ -47,7 +41,7 @@ be_visitor_operation_upcall_command_ss::visit (
                         -1);
     }
 
-  be_module *module = nullptr;
+  be_module *module {};
 
   TAO_OutStream & os = *this->ctx_->stream ();
 
@@ -85,14 +79,22 @@ be_visitor_operation_upcall_command_ss::visit (
   // class, an instance of which will be invoked by the
   // TAO::Upcall_Wrapper object.
 
-  os << "class " << upcall_command_name  << be_nl
-     << "  : public TAO::Upcall_Command" << be_nl
-     << "{" << be_nl
-     << "public:" << be_idt_nl ;
+  os << "class " << upcall_command_name;
+  if (upcall_command_name.size () + 35 <= 120)
+    {
+      os << " : public TAO::Upcall_Command";
+    }
+  else
+    {
+      os << be_nl << "  : public TAO::Upcall_Command";
+    }
 
-  // Generate constructor
+  os << be_nl
+     << "{" << be_nl
+     << "public:" << be_idt_nl;
+
   os << "inline " << upcall_command_name
-     << " (" << be_idt_nl
+     << " (" << be_idt
      << full_skel_name << " * servant";
 
   // No need to accept an argument array parameter if the operation
@@ -102,7 +104,9 @@ be_visitor_operation_upcall_command_ss::visit (
       os << "," << be_nl;
 
       if (be_global->gen_thru_poa_collocation ())
-        os << "TAO_Operation_Details const * operation_details," << be_nl;
+        {
+          os << "TAO_Operation_Details const * operation_details," << be_nl;
+        }
 
       os << "TAO::Argument * const args[])" << be_nl;
     }
@@ -127,10 +131,7 @@ be_visitor_operation_upcall_command_ss::visit (
       os << ", args_ (args)" << be_uidt;
     }
 
-  os << be_uidt_nl;
-
-  os << "{" << be_nl
-     << "}" << be_nl_2;
+  os << be_uidt << " {}" << be_nl_2;
 
   // Generate execute() method.
   os << "void execute () override" << be_nl
@@ -138,18 +139,16 @@ be_visitor_operation_upcall_command_ss::visit (
 
   if (!node->void_return_type ())
     {
-      os << "TAO::SArg_Traits< ";
-
-
+      os << "TAO::SArg_Traits<";
       this->gen_arg_template_param_name (node,
                                          node->return_type (),
                                          &os);
 
-      os << ">::ret_arg_type retval =" << be_idt_nl;
+      os << ">::ret_arg_type retval =";
 
       if (be_global->gen_thru_poa_collocation ())
         {
-          os << "TAO::Portable_Server::get_ret_arg< ";
+          os << " TAO::Portable_Server::get_ret_arg<";
 
           this->gen_arg_template_param_name (node,
                                              node->return_type (),
@@ -161,7 +160,7 @@ be_visitor_operation_upcall_command_ss::visit (
         }
       else
         {
-          os << "static_cast<TAO::SArg_Traits< ";
+          os << be_idt_nl << "static_cast<TAO::SArg_Traits<";
 
           this->gen_arg_template_param_name (node,
                                              node->return_type (),
@@ -170,7 +169,14 @@ be_visitor_operation_upcall_command_ss::visit (
           os << ">::ret_val *> (this->args_[0])->arg ();";
         }
 
-      os << be_uidt_nl << be_nl;
+      if (be_global->gen_thru_poa_collocation ())
+        {
+          os << be_nl;
+        }
+      else
+        {
+          os << be_uidt_nl << be_nl;
+        }
     }
 
   if (this->gen_upcall (node) == -1)
@@ -191,7 +197,9 @@ be_visitor_operation_upcall_command_ss::visit (
       os << be_nl;
 
       if (be_global->gen_thru_poa_collocation ())
-        os << "TAO_Operation_Details const * const operation_details_;" << be_nl;
+        {
+          os << "TAO_Operation_Details const * const operation_details_;" << be_nl;
+        }
 
       os << "TAO::Argument * const * const args_;";
     }
@@ -217,11 +225,11 @@ be_visitor_operation_upcall_command_ss::gen_upcall (
                               UTL_Scope::IK_decls);
 
   unsigned int index = 1;
-  const char *op_name = node->flat_name ();
-  static const char *excep_suffix = "_excep";
-  static const size_t excep_suffix_len = ACE_OS::strlen (excep_suffix);
-  const char *substr = ACE_OS::strstr (op_name, excep_suffix);
-  bool excep_method = substr && substr + excep_suffix_len == op_name + ACE_OS::strlen (op_name);
+  std::string const& op_name = node->flat_name ();
+  std::string const excep_suffix = "_excep";
+  std::string::size_type const excep_suffix_len = excep_suffix.size ();
+  bool excep_method = op_name.size () >= excep_suffix_len
+    && op_name.substr (op_name.size () - excep_suffix_len) == excep_suffix;
 
   for (; !si.is_done (); si.next (), ++index)
     {
@@ -239,18 +247,17 @@ be_visitor_operation_upcall_command_ss::gen_upcall (
 
           if (value_type != nullptr)
             {
-              static const char *excepholder = "ExceptionHolder";
-              static const size_t excepholder_len =
-                                         ACE_OS::strlen (excepholder);
-              const char *param_name = value_type->full_name ();
-              excep_method =
-                 ((ACE_OS::strstr (param_name, excepholder) +
-                   excepholder_len) ==
-                  (param_name + ACE_OS::strlen (param_name)));
+              static std::string const excepholder = "ExceptionHolder";
+              std::string::size_type const excepholder_len =
+                excepholder.size ();
+              std::string const& param_name = value_type->full_name ();
+              size_t const excepholder_pos = param_name.find (excepholder);
+              excep_method = excepholder_pos != std::string::npos
+                && excepholder_pos + excepholder_len == param_name.size ();
             }
         }
 
-      os << "TAO::SArg_Traits< ";
+      os << "TAO::SArg_Traits<";
 
       this->gen_arg_template_param_name (arg,
                                          arg->field_type (),
@@ -292,7 +299,7 @@ be_visitor_operation_upcall_command_ss::gen_upcall (
               break;
             }
 
-          os << "_arg< ";
+          os << "_arg<";
 
           this->gen_arg_template_param_name (arg,
                                              arg->field_type (),
@@ -305,7 +312,7 @@ be_visitor_operation_upcall_command_ss::gen_upcall (
         }
       else
         {
-          os << "static_cast<TAO::SArg_Traits< ";
+          os << "static_cast<TAO::SArg_Traits<";
 
           this->gen_arg_template_param_name (arg,
                                              arg->field_type (),
@@ -343,7 +350,7 @@ be_visitor_operation_upcall_command_ss::gen_upcall (
       be_visitor_operation_exceptlist_cs exceplist (this->ctx ());
       exceplist.visit_operation (node);
 
-      unsigned int exceptions_count = 0;
+      unsigned int exceptions_count {};
 
       for (UTL_ExceptlistActiveIterator ei (node->exceptions ());
            !ei.is_done (); ei.next ())
@@ -363,17 +370,24 @@ be_visitor_operation_upcall_command_ss::gen_upcall (
          << be_nl;
     }
 
+  size_t const count = node->argument_count ();
   if (!node->void_return_type ())
     {
-      os << "retval =" << be_idt_nl;
+      os << "retval =";
+      if (count > 0)
+        {
+          os << be_idt_nl;
+        }
+      else
+        {
+          os << " ";
+        }
     }
 
   os << "this->servant_->" << node->local_name () << " ("
      << be_idt;
 
-  size_t const count = node->argument_count ();
-
-  for (unsigned int i = 0; i < count; ++i)
+  for (unsigned int i {}; i < count; ++i)
     {
       os << be_nl
          << (i == 0 ? "" : ", ") << "arg_" << i + 1;
@@ -381,13 +395,12 @@ be_visitor_operation_upcall_command_ss::gen_upcall (
 
   os << ");";
 
-  if (!node->void_return_type ())
+  os << be_uidt;
+  if (!node->void_return_type () && count > 0)
     {
       os << be_uidt;
     }
-
-  os << be_uidt
-     << be_uidt_nl;
+  os << be_uidt_nl;
 
   return 0;
 }

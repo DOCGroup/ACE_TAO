@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    be_array.cpp
+ *  @file be_array.cpp
  *
- *  Extension of class AST_Array that provides additional means for C++
+ *  @brief Extension of class AST_Array that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_array.h"
 #include "be_codegen.h"
@@ -22,8 +19,10 @@
 
 #include "ace/Log_Msg.h"
 
+#include <string>
+
 be_array::be_array (UTL_ScopedName *n,
-                    unsigned long ndims,
+                    size_t ndims,
                     UTL_ExprList *dims,
                     bool local,
                     bool abstract)
@@ -55,14 +54,8 @@ be_array::be_array (UTL_ScopedName *n,
 int
 be_array::create_name ()
 {
-  char namebuf [NAMEBUFSIZE];
-  unsigned long i;
-  UTL_ScopedName *n = nullptr;
-  be_decl *scope = nullptr;
+  size_t i;
 
-  ACE_OS::memset (namebuf,
-                  '\0',
-                  NAMEBUFSIZE);
   // Retrieve the base type.
   // The name always starts this way.
   be_type *bt = dynamic_cast<be_type*> (this->base_type ());
@@ -76,14 +69,13 @@ be_array::create_name ()
                         0);
     }
 
-  ACE_OS::sprintf (namebuf,
-                   "_tao_array_%s",
-                   bt->local_name ()->get_string ());
+  std::string namebuf ("_tao_array_");
+  namebuf += bt->local_name ()->get_string ();
 
   // Now append dimensions.
   for (i = 0; i < this->n_dims (); ++i)
     {
-      AST_Expression *expr = this->dims ()[i];
+      AST_Expression *expr = this->dims ()[i].get ();
 
       // Dimension value.
       if ((expr == nullptr) || ((expr != nullptr) && (expr->ev () == nullptr)))
@@ -96,10 +88,8 @@ be_array::create_name ()
         }
       if (expr->ev ()->et == AST_Expression::EV_ulong)
         {
-          ACE_OS::sprintf (namebuf,
-                           "%s_%d",
-                           namebuf,
-                           ((int)expr->ev ()->u.ulval));
+          namebuf.push_back ('_');
+          namebuf += std::to_string (static_cast<int> (expr->ev ()->u.ulval));
         }
       else
         {
@@ -112,19 +102,20 @@ be_array::create_name ()
     }
 
   // Now see if we have a fully scoped name and if so, generate one.
-  scope = dynamic_cast<be_scope*> (this->defined_in ())->decl ();
+  be_decl * const scope = dynamic_cast<be_scope*> (this->defined_in ())->decl ();
 
   if (scope)
     {
       // Make a copy of the enclosing scope's  name.
-      n = (UTL_ScopedName *)scope->name ()->copy ();
+      UTL_ScopedName * const n =
+        static_cast<UTL_ScopedName *> (scope->name ()->copy ());
 
-      Identifier *id = nullptr;
+      Identifier *id {};
       ACE_NEW_RETURN (id,
-                      Identifier (ACE_OS::strdup (namebuf)),
+                      Identifier (namebuf),
                       -1);
 
-      UTL_ScopedName *sn = nullptr;
+      UTL_ScopedName *sn {};
       ACE_NEW_RETURN (sn,
                       UTL_ScopedName (id,
                                       nullptr),
@@ -153,7 +144,7 @@ be_array::compute_tc_name ()
   // TypeCode.  Generate a TypeCode name that is meant for internal
   // use alone.
 
-  Identifier * tao_id = nullptr;
+  Identifier * tao_id {};
   ACE_NEW (tao_id,
            Identifier ("TAO"));
 
@@ -161,26 +152,25 @@ be_array::compute_tc_name ()
            UTL_ScopedName (tao_id,
                            nullptr));
 
-  ACE_CString local_tc_name =
-    ACE_CString ("tc_")
-    + ACE_CString (this->flat_name ());
+  std::string local_tc_name ("tc_");
+  local_tc_name += this->flat_name ();
 
-  Identifier * typecode_scope = nullptr;
+  Identifier * typecode_scope {};
   ACE_NEW (typecode_scope,
            Identifier ("TypeCode"));
 
-  UTL_ScopedName * tc_scope_conc_name = nullptr;
+  UTL_ScopedName * tc_scope_conc_name {};
   ACE_NEW (tc_scope_conc_name,
            UTL_ScopedName (typecode_scope,
                            nullptr));
 
   this->tc_name_->nconc (tc_scope_conc_name);
 
-  Identifier * id = nullptr;
+  Identifier * id {};
   ACE_NEW (id,
-           Identifier (local_tc_name.c_str ()));
+           Identifier (local_tc_name));
 
-  UTL_ScopedName * conc_name = nullptr;
+  UTL_ScopedName * conc_name {};
   ACE_NEW (conc_name,
            UTL_ScopedName (id,
                            nullptr));
@@ -195,13 +185,13 @@ be_array::gen_dimensions (TAO_OutStream *os,
                           unsigned short slice)
 {
    // Loop index.
-   unsigned long i;
+   size_t i;
 
   // Print our dimensions.
   for (i = (slice ? 1 : 0); i < this->n_dims (); ++i)
     {
       // Retrieve the ith.
-      AST_Expression *expr = this->dims ()[i];
+      AST_Expression *expr = this->dims ()[i].get ();
 
       // Dimension value.
       if ((expr == nullptr) || ((expr != nullptr) && (expr->ev () == nullptr)))
@@ -237,30 +227,30 @@ be_array::gen_ostream_operator (TAO_OutStream *os,
 {
   be_scope* scope = dynamic_cast<be_scope*> (this->defined_in ());
   be_decl* parent = scope->decl ();
-  ACE_CString arg_name (ACE_CString (parent->full_name ())
-                        + "::"
-                        + (use_underscore ? "_" : "")
-                        + this->local_name ()->get_string ()
-                        + "_forany &_tao_array");
+  std::string arg_name (parent->full_name ());
+  arg_name += "::";
+  arg_name += use_underscore ? "_" : "";
+  arg_name += this->local_name ()->get_string ();
+  arg_name += "_forany const &_tao_array";
 
   // Using 'const' with xxx_forany here prevents the compiler from
   // automatically converting back to xxx_slice *.
   *os << be_nl
       << "std::ostream& operator<< (" << be_idt << be_idt_nl
       << "std::ostream &strm," << be_nl
-      << "const " << arg_name.c_str () << be_uidt_nl
+      << arg_name << be_uidt_nl
       << ")" << be_uidt_nl
       << "{" << be_idt_nl
       << "strm << \"" << this->name () << "\";" <<  be_nl_2;
 
-  ACE_CDR::ULong ndims = this->n_dims ();
-  ACE_CDR::ULong i = 0;
+  size_t const ndims = this->n_dims ();
+  size_t i {};
 
   for (i = 0; i < ndims; ++i)
     {
       *os << "strm << \"[\";" << be_nl_2;
 
-      AST_Expression *expr = this->dims ()[i];
+      AST_Expression *expr = this->dims ()[i].get ();
 
       // Generate a loop for each dimension.
       *os << "for (::CORBA::ULong i" << i << " = 0; i" << i << " < "
@@ -274,19 +264,18 @@ be_array::gen_ostream_operator (TAO_OutStream *os,
 
   *os << "strm << ";
 
-  ACE_CString instance_name ("_tao_array.in ()");
+  std::string instance_name ("_tao_array.in ()");
 
   for (i = 0; i < ndims; ++i)
     {
-      char *working = instance_name.rep ();
       instance_name += "[i";
-      instance_name += ACE_OS::itoa (i, working, 10);
+      instance_name += std::to_string (i);
       instance_name += "]";
     }
 
   be_type *bt = dynamic_cast<be_type*> (this->base_type ());
   bt->gen_member_ostream_operator (os,
-                                   instance_name.c_str (),
+                                   instance_name,
                                    use_underscore,
                                    false);
 
@@ -306,21 +295,21 @@ be_array::gen_ostream_operator (TAO_OutStream *os,
 
 void
 be_array::gen_member_ostream_operator (TAO_OutStream *os,
-                                       const char *instance_name,
+                                       std::string const& instance_name,
                                        bool use_underscore,
                                        bool accessor)
 {
   be_scope* scope = dynamic_cast<be_scope*> (this->defined_in ());
   be_decl* parent = scope->decl ();
-  ACE_CString decl_name (ACE_CString (parent->full_name ())
-                         + "::"
-                         + (use_underscore ? "_" : "")
-                         + this->local_name ()->get_string ());
+  std::string decl_name (parent->full_name ());
+  decl_name += "::";
+  decl_name += use_underscore ? "_" : "";
+  decl_name += this->local_name ()->get_string ();
 
  // The container is always const, so the member is const as well,
  // but we have to cast it away for the forany constructor.
- *os << decl_name.c_str () << "_forany ("
-     << "const_cast< " << decl_name.c_str () << "_slice *> (";
+ *os << decl_name << "_forany ("
+     << "const_cast< " << decl_name << "_slice *> (";
 
   this->be_type::gen_member_ostream_operator (os,
                                               instance_name,

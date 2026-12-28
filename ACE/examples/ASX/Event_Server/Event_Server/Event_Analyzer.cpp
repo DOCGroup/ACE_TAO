@@ -3,7 +3,6 @@
 #include "Options.h"
 #include "Event_Analyzer.h"
 
-
 int
 Event_Analyzer::open (void *)
 {
@@ -21,7 +20,7 @@ Event_Analyzer::close (u_long)
 int
 Event_Analyzer::control (ACE_Message_Block *mb)
 {
-  ACE_IO_Cntl_Msg *ioc = (ACE_IO_Cntl_Msg *) mb->rd_ptr ();
+  ACE_IO_Cntl_Msg * const ioc = reinterpret_cast<ACE_IO_Cntl_Msg *> (mb->rd_ptr ());
   ACE_IO_Cntl_Msg::ACE_IO_Cntl_Cmds cmd;
 
   switch (cmd = ioc->cmd ())
@@ -40,12 +39,16 @@ int
 Event_Analyzer::put (ACE_Message_Block *mb, ACE_Time_Value *)
 {
   if (Options::instance ()->debug ())
+  {
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("(%t) passing through Event_Analyser::put() (%s)\n"),
                 this->is_reader () ? ACE_TEXT ("reader") : ACE_TEXT ("writer")));
+  }
 
   if (mb->msg_type () == ACE_Message_Block::MB_IOCTL)
+  {
     this->control (mb);
+  }
 
   // Just pass the message along to the next Module in the stream...
   return this->put_next (mb);
@@ -68,12 +71,16 @@ Event_Analyzer::fini ()
 int
 Event_Analyzer::info (ACE_TCHAR **strp, size_t length) const
 {
-  const ACE_TCHAR *module_name = this->name ();
+  ACE_TCHAR const * const module_name = this->name ();
 
   if (*strp == 0 && (*strp = ACE_OS::strdup (module_name)) == 0)
+  {
     return -1;
+  }
   else
+  {
     ACE_OS::strncpy (*strp, module_name, length);
+  }
 
   return ACE_Utils::truncate_cast<int> (ACE_OS::strlen (module_name));
 }

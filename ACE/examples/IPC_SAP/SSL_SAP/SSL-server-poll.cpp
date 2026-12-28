@@ -17,12 +17,11 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_poll.h"
 
-
 // Should we be verbose?
 static int verbose = 0;
 
 // Max number of open handles.
-static const int MAX_HANDLES = 200;
+static constexpr int MAX_HANDLES = 200;
 
 struct Buffer_Info
 {
@@ -44,7 +43,7 @@ init_poll_array ()
 {
   int i;
 
-  for (i = 0; i < MAX_HANDLES; i++)
+  for (i = 0; i < MAX_HANDLES; ++i)
     {
       poll_array[i].fd = ACE_INVALID_HANDLE;
       poll_array[i].events = POLLIN;
@@ -57,17 +56,19 @@ init_buffer (size_t index)
   ACE_INT32 len;
 
  if (ACE::recv_n (poll_array[index].fd,
-                  (void *) &len,
+                  &len,
                   sizeof (ACE_INT32)) != sizeof (ACE_INT32))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%P|%t) %p\n",
-                       "recv_n failed"),
-                      -1);
+   {
+     ACE_ERROR_RETURN ((LM_ERROR,
+                        "(%P|%t) %p\n",
+                        "recv_n failed"),
+                       -1);
+   }
   else
     {
       len = ntohl (len);
       ACE_DEBUG ((LM_DEBUG,
-                  "(%P|%t) reading messages of size %d from handle %d\n",
+                  "(%P|%t) reading messages of size %d from handle %H\n",
                   len,
                   poll_array[index].fd));
 
@@ -85,12 +86,12 @@ handle_data (size_t &n_handles)
   // Handle pending logging messages first (s_handle + 1 is guaranteed
   // to be lowest client descriptor).
 
-  for (size_t index = 1; index < n_handles; index++)
+  for (size_t index = 1; index < n_handles; ++index)
     {
       if (ACE_BIT_ENABLED (poll_array[index].revents, POLLIN))
         {
           // First time in, we need to initialize the buffer.
-          if (buffer_array[index].buf_ == 0
+          if (buffer_array[index].buf_ == nullptr
               && init_buffer (index) == -1)
             {
               ACE_ERROR ((LM_ERROR,
@@ -107,28 +108,32 @@ handle_data (size_t &n_handles)
           // <recv> will not block in this case!
 
           if (n == -1)
-            ACE_ERROR ((LM_ERROR,
-                        "%p\n",
-                        "read failed"));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "%p\n",
+                          "read failed"));
+            }
           else if (n == 0)
             {
               ACE_DEBUG ((LM_DEBUG,
-                          "(%P|%t) closing oneway server at handle %d\n",
+                          "(%P|%t) closing oneway server at handle %H\n",
                           poll_array[index].fd));
 
               // Handle client connection shutdown.
               ACE_OS::close (poll_array[index].fd);
               poll_array[index].fd = poll_array[--n_handles].fd;
 
-              ACE_OS::free ((void *) buffer_array[index].buf_);
-              buffer_array[index].buf_ = 0;
+              ACE_OS::free (buffer_array[index].buf_);
+              buffer_array[index].buf_ = nullptr;
               buffer_array[index].len_ = 0;
             }
           else if (verbose)
-            ACE_DEBUG ((LM_DEBUG,
-                        "(%P|%t) %*s",
-                        n,
-                        buffer_array[index].buf_));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "(%P|%t) %*s",
+                          n,
+                          buffer_array[index].buf_));
+            }
         }
     }
 }
@@ -149,12 +154,14 @@ handle_connections (ACE_SSL_SOCK_Acceptor &peer_acceptor,
 
       while (ACE_OS::poll (poll_array, 1, nonblock) > 0)
         if (peer_acceptor.accept (new_stream, &client) == -1)
-          ACE_OS::perror ("accept");
+          {
+            ACE_OS::perror ("accept");
+          }
         else
           {
-            const char *s = client.get_host_name ();
+            char const *s = client.get_host_name ();
 
-            ACE_ASSERT (s != 0);
+            ACE_ASSERT (s != nullptr);
             ACE_DEBUG ((LM_DEBUG,
                         "(%P|%t) client %s\n",
                         s));
@@ -166,10 +173,10 @@ handle_connections (ACE_SSL_SOCK_Acceptor &peer_acceptor,
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  u_short port = ACE_DEFAULT_SERVER_PORT + 1;
+  u_short const port = ACE_DEFAULT_SERVER_PORT + 1;
 
   // Create a server end-point.
-  ACE_INET_Addr addr (port);
+  ACE_INET_Addr const addr (port);
   ACE_SSL_SOCK_Acceptor peer_acceptor (addr);
 
   ACE_HANDLE s_handle = peer_acceptor.get_handle ();

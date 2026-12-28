@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_unistd.h
- *
- *  standard symbolic constants and types
- *
+ *  @file os_unistd.h
+ *  @brief standard symbolic constants and types
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_UNISTD_H
 #define ACE_OS_INCLUDE_OS_UNISTD_H

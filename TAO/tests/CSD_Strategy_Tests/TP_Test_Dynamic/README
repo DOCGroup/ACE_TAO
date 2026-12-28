@@ -1,5 +1,3 @@
-
-
 ===========================================================================
 Directory: $TAO_ROOT/tests/CSD_Strategy_Tests/TP_Test_5
 
@@ -29,10 +27,8 @@ e.g
 dynamic TAO_CSD_TP_Strategy_Factory Service_Object *
 TAO_CSD_ThreadPool:_make_TAO_CSD_TP_Strategy_Factory() "-CSDtp RootPOA:2 -CSDtp childpoa:4"
 
-
 To run the test use the run_test.pl script:
 
 $ ./run_test.pl
 
 	the script returns 0 if the test was successful.
-

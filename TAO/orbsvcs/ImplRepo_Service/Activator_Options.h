@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Activator_Options.h
- *
+ *  @file Activator_Options.h
  *  @brief  Definition of the Options class for the Implementation Repository.
- *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef ACTIVATOR_OPTIONS_H
 #define ACTIVATOR_OPTIONS_H
@@ -67,7 +61,7 @@ public:
   unsigned int debug () const;
 
   /// Returns the file where the IOR should be stored.
-  const ACE_TString& ior_filename () const;
+  ACE_TString const& ior_filename () const;
 
   /// The nt service command to run (install/remove)
   SERVICE_COMMAND service_command() const;
@@ -75,9 +69,9 @@ public:
   /// Save the command line arguments as registry settings. (Windows only)
   int save_registry_options ();
 
-  const char* cmdline() const;
+  char const* cmdline() const;
 
-  const ACE_CString& name() const;
+  ACE_CString const& name() const;
 
   int env_buf_len () const;
 
@@ -100,21 +94,21 @@ private:
   ACE_CString cmdline_;
 
   /// Debug level.
-  unsigned int debug_;
+  unsigned int debug_ {};
 
   /// File where the IOR of the server object is stored.
   ACE_TString ior_output_file_;
 
   /// Should we run as a service?
-  bool service_;
+  bool service_ {};
 
   /// Notify the ImR when server processes die.
   /// @note Currently this only works on Unix.
-  bool notify_imr_;
+  bool notify_imr_ {};
 
   /// When notifying of child death, pause this number of milliseconds
   /// to simulate a heavily loaded server.
-  unsigned int induce_delay_;
+  unsigned int induce_delay_ {};
 
   /// SC_NONE, SC_INSTALL, SC_REMOVE, ...
   SERVICE_COMMAND service_command_;
@@ -128,7 +122,7 @@ private:
   int max_env_vars_;
 
   /// Control signal handling related to child processes
-  bool detach_child_;
+  bool detach_child_ {};
 };
 
 #endif

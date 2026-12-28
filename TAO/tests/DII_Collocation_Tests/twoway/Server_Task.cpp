@@ -1,18 +1,20 @@
 #include "Server_Task.h"
+#include <memory>
 #include "TestS.h"
 #include "Hello.h"
 
-Server_Task::Server_Task (const ACE_TCHAR *output,
-                          const ACE_TCHAR *simple_test_output,
+Server_Task::Server_Task (ACE_TCHAR const *output,
+                          ACE_TCHAR const *simple_test_output,
                           CORBA::ORB_ptr sorb,
                           ACE_Manual_Event &me,
-                          ACE_Thread_Manager *thr_mgr)
+                          ACE_Thread_Manager *thr_mgr, bool debug)
   : ACE_Task_Base (thr_mgr)
     , output_ (output)
     , simple_test_output_ (simple_test_output)
     , me_ (me)
     , sorb_ (CORBA::ORB::_duplicate (sorb))
     , error_count_ (0)
+    , debug_ (debug)
 {
 }
 
@@ -21,27 +23,26 @@ Server_Task::svc ()
 {
  try
    {
-     CORBA::Object_var poa_object =
-       this->sorb_->resolve_initial_references("RootPOA");
+     CORBA::Object_var const poa_object = this->sorb_->resolve_initial_references ("RootPOA");
 
-     PortableServer::POA_var root_poa =
-       PortableServer::POA::_narrow (poa_object.in ());
+     PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
      if (CORBA::is_nil (root_poa.in ()))
-       ACE_ERROR_RETURN ((LM_ERROR,
-                          " (%P|%t) Panic: nil RootPOA\n"),
-                         1);
+       {
+         ACE_ERROR_RETURN ((LM_ERROR,
+                            " (%P|%t) Panic: nil RootPOA\n"),
+                           1);
+       }
 
-     PortableServer::POAManager_var poa_manager =
-       root_poa->the_POAManager ();
+     PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-     Hello *hello_impl = 0;
+     Hello *hello_impl {};
      ACE_NEW_RETURN (hello_impl,
                      Hello (this->sorb_.in (),
-                            ACE_Thread::self ()),
+                            ACE_Thread::self (), this->debug_),
                      1);
 
-     PortableServer::ServantBase_var owner_transfer(hello_impl);
+     PortableServer::ServantBase_var const owner_transfer (hello_impl);
 
      PortableServer::ObjectId_var id =
        root_poa->activate_object (hello_impl);
@@ -51,49 +52,45 @@ Server_Task::svc ()
      Test::Hello_var hello =
        Test::Hello::_narrow (object.in ());
 
-     CORBA::String_var ior =
-       this->sorb_->object_to_string (hello.in ());
+     CORBA::String_var const ior = this->sorb_->object_to_string (hello.in ());
 
      // Output the IOR to the <this->output_>
-     FILE *output_file= ACE_OS::fopen (this->output_,
-                                       "w");
-     if (output_file == 0)
-       ACE_ERROR_RETURN ((LM_ERROR,
-                          "Cannot open output file for writing Hello IOR: %s",
-                          this->output_),
-                         1);
+     {
+       std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+         ACE_OS::fopen (this->output_, "w"), &ACE_OS::fclose);
+       if (!output_file)
+         ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing Hello IOR: %s", this->output_), 1);
 
-     ACE_OS::fprintf (output_file, "%s", ior.in ());
-     ACE_OS::fclose (output_file);
+       ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+     }
 
-     Test_Simple_Test_i *simple_impl = 0;
+     Test_Simple_Test_i *simple_impl {};
      ACE_NEW_RETURN (simple_impl,
                      Test_Simple_Test_i (),
                      1);
 
-     PortableServer::ServantBase_var owner_transfer_simple(simple_impl);
+     PortableServer::ServantBase_var const owner_transfer_simple (simple_impl);
 
      id = root_poa->activate_object (simple_impl);
 
      object = root_poa->id_to_reference (id.in ());
 
-     Test::Simple_Test_var simple_test =
-       Test::Simple_Test::_narrow (object.in ());
+     Test::Simple_Test_var const simple_test = Test::Simple_Test::_narrow (object.in ());
 
-     CORBA::String_var simple_test_ior =
-       this->sorb_->object_to_string (simple_test.in ());
+     CORBA::String_var const simple_test_ior = this->sorb_->object_to_string (simple_test.in ());
 
      // Output the IOR to the <this->output_>
-     FILE *simple_test_output_file= ACE_OS::fopen (this->simple_test_output_,
-                                                   "w");
-     if (simple_test_output_file == 0)
-       ACE_ERROR_RETURN ((LM_ERROR,
-                          "Cannot open output file for writing Simple_Test IOR: %s",
-                          this->simple_test_output_),
-                         1);
+     {
+       std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const simple_test_output_file (
+         ACE_OS::fopen (this->simple_test_output_, "w"), &ACE_OS::fclose);
+       if (!simple_test_output_file)
+         ACE_ERROR_RETURN ((LM_ERROR,
+                            "Cannot open output file for writing Simple_Test IOR: %s",
+                            this->simple_test_output_),
+                           1);
 
-     ACE_OS::fprintf (simple_test_output_file, "%s", simple_test_ior.in ());
-     ACE_OS::fclose (simple_test_output_file);
+       ACE_OS::fprintf (simple_test_output_file.get (), "%s", simple_test_ior.in ());
+     }
 
      poa_manager->activate ();
 
@@ -106,11 +103,11 @@ Server_Task::svc ()
 
      ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - verifing results\n"));
 
-     CORBA::ULong errors = hello_impl->error_count ();
+     CORBA::ULong const errors = hello_impl->error_count ();
 
      error_count_ += errors;
    }
- catch (const CORBA::Exception& ex)
+ catch (CORBA::Exception const &ex)
    {
      error_count_ ++;
      ex._tao_print_exception ("Exception caught:");

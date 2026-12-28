@@ -8,7 +8,6 @@
 # define DEBUG_LEVEL TAO_debug_level
 #endif //DEBUG_LEVEL
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_Notify
@@ -19,12 +18,10 @@ namespace TAO_Notify
   {
   }
 
-  Routing_Slip_Queue::~Routing_Slip_Queue ()
-  {
-  }
+  Routing_Slip_Queue::~Routing_Slip_Queue () = default;
 
   void
-  Routing_Slip_Queue::add (const Routing_Slip_Ptr & routing_slip)
+  Routing_Slip_Queue::add (Routing_Slip_Ptr const & routing_slip)
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->internals_);
     if (this->allowed_ == 0)
@@ -72,7 +69,7 @@ namespace TAO_Notify
   bool
   Routing_Slip_Queue::dispatch_one (Guard & guard)
   {
-    bool ok = false;
+    bool ok {};
     Routing_Slip_Ptr routing_slip;
     if (this->queue_.dequeue_head (routing_slip) == 0)
     {

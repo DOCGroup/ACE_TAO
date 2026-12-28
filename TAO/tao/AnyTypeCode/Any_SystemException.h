@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Any_SystemException.h
- *
+ *  @file Any_SystemException.h
  *  @authors  Carlos O'Ryan and Jeff Parsons
  */
-//=============================================================================
 #ifndef TAO_ANY_SYSTEMEXCEPTION_H
 #define TAO_ANY_SYSTEMEXCEPTION_H
 
@@ -40,17 +35,21 @@ namespace TAO
   class Any_SystemException : public Any_Impl
   {
   public:
+    Any_SystemException () = delete;
     Any_SystemException (_tao_destructor destructor,
                          CORBA::TypeCode_ptr,
                          CORBA::SystemException* const);
 
     Any_SystemException (_tao_destructor destructor,
                          CORBA::TypeCode_ptr,
-                         const CORBA::SystemException &);
+                         CORBA::SystemException const &);
 
-    Any_SystemException (CORBA::TypeCode_ptr);
-
-    virtual ~Any_SystemException ();
+    explicit Any_SystemException (CORBA::TypeCode_ptr);
+    ~Any_SystemException () override = default;
+    Any_SystemException (Any_SystemException const &) = delete;
+    Any_SystemException (Any_SystemException &&) = delete;
+    Any_SystemException &operator= (Any_SystemException const &) = delete;
+    Any_SystemException &operator= (Any_SystemException &&) = delete;
 
     static void insert (CORBA::Any &,
                         _tao_destructor,
@@ -60,22 +59,22 @@ namespace TAO
     static void insert_copy (CORBA::Any &,
                              _tao_destructor destructor,
                              CORBA::TypeCode_ptr,
-                             const CORBA::SystemException &);
+                             CORBA::SystemException const &);
 
-    static CORBA::Boolean extract (const CORBA::Any &,
+    static CORBA::Boolean extract (CORBA::Any const &,
                                    _tao_destructor,
                                    CORBA::TypeCode_ptr,
-                                   const CORBA::SystemException *&,
+                                   CORBA::SystemException const *&,
                                    excp_factory f);
 
-    virtual CORBA::Boolean marshal_value (TAO_OutputCDR &);
+    CORBA::Boolean marshal_value (TAO_OutputCDR &) override;
     CORBA::Boolean demarshal_value (TAO_InputCDR &);
 
-    virtual const void *value () const;
-    virtual void free_value ();
+    void const *value () const;
+    void free_value () override;
 
   protected:
-    CORBA::SystemException *value_;
+    CORBA::SystemException *value_ {};
   };
 }
 

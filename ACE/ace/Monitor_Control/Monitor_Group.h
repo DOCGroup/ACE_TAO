@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file Monitor_Group.h
- *
  * @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef MONITOR_GROUP_H
 #define MONITOR_GROUP_H
@@ -37,24 +32,26 @@ namespace ACE
     class MONITOR_CONTROL_Export Monitor_Group : public Monitor_Base
     {
     public:
-      Monitor_Group (const char* name);
+      Monitor_Group (char const* name);
+      Monitor_Group (Monitor_Group const &) = delete;
+      Monitor_Group (Monitor_Group &&) = delete;
+      Monitor_Group &operator= (Monitor_Group const &) = delete;
+      Monitor_Group &operator= (Monitor_Group &&) = delete;
 
       void add_member (Monitor_Base* member);
 
-      virtual void update ();
+      void update () override;
 
       /// These are overridden to be no-ops.
-      virtual void receive (double data);
-      virtual void receive (size_t data);
-      virtual void receive (const Monitor_Control_Types::NameList& data);
+      void receive (double data) override;
+      void receive (size_t data) override;
+      void receive (Monitor_Control_Types::NameList const& data) override;
 
-      virtual void clear ();
+      void clear () override;
 
     private:
-      typedef ACE_Unbounded_Queue<Monitor_Base *>
-        MEMBERS;
-      typedef ACE_Unbounded_Queue_Const_Iterator<Monitor_Base *>
-        MEMBERS_ITERATOR;
+      using MEMBERS = ACE_Unbounded_Queue<Monitor_Base *>;
+      using MEMBERS_ITERATOR = ACE_Unbounded_Queue_Const_Iterator<Monitor_Base *>;
 
       MEMBERS members_;
     };

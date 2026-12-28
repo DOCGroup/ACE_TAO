@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Fault_Detector_T.h
- *
+ *  @file Fault_Detector_T.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 
 #ifndef FAULT_DETECTOR_T_H
 #define FAULT_DETECTOR_T_H
@@ -24,13 +19,13 @@ class Fault_Detector_T : public Fault_Detector
 {
 public:
   Fault_Detector_T();
-  ~Fault_Detector_T();
-  int connect(const FTRT::Location& addr);
+  ~Fault_Detector_T() override;
+  int connect(FTRT::Location const& addr) override;
 protected:
   ACCEPTOR acceptor_;
   CONNECTOR connector_;
 private:
-  virtual int init_acceptor();
+  int init_acceptor() override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

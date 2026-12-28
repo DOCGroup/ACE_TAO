@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Valuetype_Adapter.h
- *
+ *  @file Valuetype_Adapter.h
  *  @author  Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_VALUETYPE_ADAPTER_H
 #define TAO_VALUETYPE_ADAPTER_H
@@ -26,15 +21,15 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace CORBA
 {
   class Object;
-  typedef Object *Object_ptr;
+  using Object_ptr = Object *;
 
   class AbstractBase;
-  typedef AbstractBase *AbstractBase_ptr;
+  using AbstractBase_ptr = AbstractBase *;
 
   class ValueBase;
 
   class ValueFactoryBase;
-  typedef ValueFactoryBase *ValueFactory;
+  using ValueFactory = ValueFactoryBase *;
 }
 
 class TAO_InputCDR;
@@ -51,7 +46,7 @@ class TAO_InputCDR;
 class TAO_Export TAO_Valuetype_Adapter : public ACE_Service_Object
 {
 public:
-  virtual ~TAO_Valuetype_Adapter ();
+  ~TAO_Valuetype_Adapter () override;
 
   virtual CORBA::Object_ptr abstractbase_to_object (
       CORBA::AbstractBase_ptr p) = 0;
@@ -70,11 +65,11 @@ public:
   virtual CORBA::Boolean is_type_info_list (CORBA::Long) const = 0;
   virtual CORBA::Boolean is_value_chunked (CORBA::Long) const = 0;
 
-  virtual int vf_map_rebind (const char *, CORBA::ValueFactory &) = 0;
+  virtual int vf_map_rebind (char const *, CORBA::ValueFactory &) = 0;
 
-  virtual int vf_map_unbind (const char *) = 0;
+  virtual int vf_map_unbind (char const *) = 0;
 
-  virtual CORBA::ValueFactory vf_map_find (const char *) = 0;
+  virtual CORBA::ValueFactory vf_map_find (char const *) = 0;
 
   virtual CORBA::TypeCode_ptr derived_type (CORBA::ValueBase *) = 0;
 };

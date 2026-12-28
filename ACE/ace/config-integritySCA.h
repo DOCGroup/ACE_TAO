@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 #ifndef ACE_CONFIG_INTEGRITYSCA_H
 #define ACE_CONFIG_INTEGRITYSCA_H
 
@@ -15,6 +13,9 @@
 // are also assumed to be available.
 
 #define ACE_INTEGRITY
+
+#define ACE_LACKS_ASCTIME_R
+#define ACE_LACKS_CTIME_R
 
 /* compilation defines */
 #define ACE_LACKS_GETPGID
@@ -38,7 +39,6 @@
 #define ACE_LACKS_SENDMSG
 
 /***** End Stack Defines *****/
-
 
 /* SCA STUFF */
 #if defined(INTEGRITY_VERSION) && (INTEGRITY_VERSION >= 40108)

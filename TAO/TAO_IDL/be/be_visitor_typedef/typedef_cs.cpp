@@ -1,26 +1,15 @@
-
-//=============================================================================
 /**
- *  @file    typedef_cs.cpp
- *
- *  Visitor generating code for Typedef in the client stubs
- *
+ *  @file typedef_cs.cpp
+ *  @brief Visitor generating code for Typedef in the client stubs
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "typedef.h"
 
-// ******************************************************
 // Typedef visitor for client stubs
-// ******************************************************
 
 be_visitor_typedef_cs::be_visitor_typedef_cs (be_visitor_context *ctx)
   : be_visitor_typedef (ctx)
-{
-}
-
-be_visitor_typedef_cs::~be_visitor_typedef_cs ()
 {
 }
 
@@ -48,7 +37,7 @@ be_visitor_typedef_cs::visit_typedef (be_typedef *node)
   // the type maybe. In the latter, we just need typedefs for the type and all
   // associated _var, _out, and other types.
 
-  be_type *bt = nullptr; // base type
+  be_type *bt {}; // base type
 
   if (this->ctx_->tdef ())
     {
@@ -114,7 +103,6 @@ be_visitor_typedef_cs::visit_typedef (be_typedef *node)
       if (!node->imported () && be_global->tc_support ())
         {
           be_visitor_context ctx (*this->ctx_);
-          // ctx.sub_state (TAO_CodeGen::TAO_TC_DEFN_TYPECODE);
           TAO::be_visitor_alias_typecode visitor (&ctx);
 
           if (node->accept (&visitor) == -1)
@@ -125,7 +113,6 @@ be_visitor_typedef_cs::visit_typedef (be_typedef *node)
                                  "TypeCode definition failed\n"),
                                 -1);
             }
-
         }
 
       this->ctx_->tdef (nullptr);
@@ -137,7 +124,7 @@ be_visitor_typedef_cs::visit_typedef (be_typedef *node)
 int
 be_visitor_typedef_cs::visit_sequence (be_sequence *node)
 {
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Typedef of a typedef?
   if (this->ctx_->alias ())

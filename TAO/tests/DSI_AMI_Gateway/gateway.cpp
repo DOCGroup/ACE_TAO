@@ -1,17 +1,18 @@
 #include "test_dsi.h"
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
+#include <memory>
 
 const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 int niterations = 5;
-int do_shutdown = 0;
+int do_shutdown {};
 const ACE_TCHAR *ior_output_file = ACE_TEXT("gateway.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("xk:i:o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -50,15 +51,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -67,11 +66,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
@@ -80,29 +77,26 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           return 1;
         }
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (ior);
 
       DSI_Simple_Server server_impl (orb.in (),
                                      object.in (),
                                      root_poa.in ());
-      PortableServer::ObjectId_var oid =
-        root_poa->activate_object (&server_impl);
+      PortableServer::ObjectId_var const oid = root_poa->activate_object (std::addressof (server_impl));
 
-      CORBA::Object_var server =
-        root_poa->id_to_reference (oid.in ());
+      CORBA::Object_var const server = root_poa->id_to_reference (oid.in ());
 
-      CORBA::String_var ior =
-              orb->object_to_string (server.in ());
+      CORBA::String_var const ior = orb->object_to_string (server.in ());
 
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 
       // If the ior_output_file exists, output the ior to it
       if (ior_output_file != 0)
               {
-                FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
+                std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+                  ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
 
-                if (output_file == 0)
+                if (!output_file)
             {
                     ACE_ERROR_RETURN (
                         (LM_ERROR,
@@ -111,15 +105,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                         1);
             }
 
-                ACE_OS::fprintf (output_file, "%s", ior.in ());
-                ACE_OS::fclose (output_file);
+                ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
               }
 
       orb->run ();
 
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Gateway: exception caught - ");
       return 1;

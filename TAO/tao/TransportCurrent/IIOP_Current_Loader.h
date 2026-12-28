@@ -1,12 +1,7 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    IIOP_Current_Loader.h
- *
+ *  @file IIOP_Current_Loader.h
  *  @author Iliyan Jeliazkov <iliyan@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_TRANSPORT_IIOP_TRAITS_LOADER_H
 #define TAO_TRANSPORT_IIOP_TRAITS_LOADER_H
@@ -32,9 +27,13 @@ namespace TAO
       {
       public:
         /// Initializes object when dynamic linking occurs.
-        virtual int init (int argc, ACE_TCHAR *argv[]);
-        virtual ~Current_Loader ();
-        Current_Loader ();
+        int init (int argc, ACE_TCHAR *argv[]) override;
+        ~Current_Loader () override;
+        Current_Loader () = default;
+        Current_Loader (Current_Loader const &) = delete;
+        Current_Loader &operator= (Current_Loader const &) = delete;
+        Current_Loader (Current_Loader &&) = delete;
+        Current_Loader &operator= (Current_Loader &&) = delete;
       };
     }
   }

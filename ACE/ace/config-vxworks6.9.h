@@ -1,4 +1,3 @@
-//* -*- C++ -*- */
 // The following configuration file is designed to work for VxWorks
 // 6.9 platforms using one of these compilers:
 // 1) The GNU g++ compiler that is shipped with VxWorks 6.9
@@ -16,9 +15,14 @@
 
 #include "ace/config-vxworks6.8.h"
 
-#ifndef ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R
-// already defined for earlier RTP versions
-# define ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R 1
+// The 6.9 kernel API now uses the same two-parameter signatures as RTP.
+#undef ACE_HAS_3_PARAM_ASCTIME_R
+#undef ACE_HAS_3_PARAM_CTIME_R
+#ifndef ACE_HAS_2_PARAM_ASCTIME_R
+# define ACE_HAS_2_PARAM_ASCTIME_R
+#endif
+#ifndef ACE_HAS_2_PARAM_CTIME_R
+# define ACE_HAS_2_PARAM_CTIME_R
 #endif
 
 #if defined(__RTP__)

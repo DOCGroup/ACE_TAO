@@ -1,17 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    Logging_Sup.cpp
+ *  @file Logging_Sup.cpp
  *
- * Event Supplier for visualizing scheduling behavior, using arrival
+ * @brief Event Supplier for visualizing scheduling behavior, using arrival
  * and dispatch data logged by an event channel dispatch command object
  *
  *  @author Chris Gill (cdgill@cs.wustl.edu) Adapted from the DOVE simulation event supplier originally David Levine (levine@cs.wustl.edu) and Tim Harrison (harrison@cs.wustl.edu) modified Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "Logging_Sup.h"
+#include <cstring>
 #include "NavWeapC.h"
 
 #include "orbsvcs/Event_Utilities.h"
@@ -36,14 +33,13 @@ static const char usage [] =
 "                 [-d name of scheduler header dump file]\n"
 "                 [-s to suppress data updates by EC]]\n";
 
-
 Logging_Supplier::Logging_Supplier (int argc, ACE_TCHAR** argv)
 : argc_(argc),
   argv_(argv),
   total_messages_(10),
-  input_file_name_(0),
+  input_file_name_ (nullptr),
   update_data_ (1),
-  schedule_file_name_(0)
+  schedule_file_name_ (nullptr)
 {
   navigation_.roll = navigation_.pitch = 0;
 }
@@ -91,11 +87,15 @@ Logging_Supplier::start_generating_events ()
     dOVE_Supplier_.notify (any);
 
     if (total_sent < 5)
-      ACE_DEBUG ((LM_DEBUG,
-                  "Pushing event data.\n"));
+      {
+        ACE_DEBUG ((LM_DEBUG,
+                    "Pushing event data.\n"));
+      }
     else if (total_sent == 5)
-      ACE_DEBUG ((LM_DEBUG,
-                  "Everything is running. Going to be mute.\n"));
+      {
+        ACE_DEBUG ((LM_DEBUG,
+                    "Everything is running. Going to be mute.\n"));
+      }
   }
   while (++total_sent < this->total_messages_);
 
@@ -112,7 +112,7 @@ void
 Logging_Supplier::load_schedule_data
       (ACE_Unbounded_Queue<Schedule_Viewer_Data *> &schedule_data)
 {
-  Schedule_Viewer_Data *data = 0;
+  Schedule_Viewer_Data *data {};
 
   if (this->input_file_name_)
     {
@@ -132,12 +132,14 @@ Logging_Supplier::load_schedule_data
               // Run through leading whitespace.
               char *temp = input_buf;
               while (*temp && ACE_OS::ace_isspace (*temp))
-                ++temp;
+        {
+                  ++temp;
+        }
 
               // If there is anything besides whitespace in the line
               // read, scan its fields into the scheduling data
               // structure.
-              if (ACE_OS::strlen (temp) > 0)
+              if (std::strlen (temp) > 0)
                 {
                   ACE_NEW (data, Schedule_Viewer_Data);
                   scan_count = sscanf (temp, "%s %lf %lf %lu %lu %lu %lu",
@@ -181,7 +183,7 @@ Logging_Supplier::load_schedule_data
     {
       ACE_NEW (data, Schedule_Viewer_Data);
 
-      const char *oper_name = 0;
+      char const *oper_name {};
       switch (i % 4)
       {
       case 0:
@@ -249,13 +251,13 @@ Logging_Supplier::insert_event_data (CORBA::Any &data,
 
     if ((schedule_iter.next (sched_data)) && (sched_data) && (*sched_data))
     {
-      if ((ACE_OS::strcmp((*sched_data)->operation_name, "high_20") == 0) ||
-           (ACE_OS::strcmp((*sched_data)->operation_name, "low_20") == 0)  ||
-           (ACE_OS::strcmp((*sched_data)->operation_name, "high_1") == 0)  ||
-           (ACE_OS::strcmp((*sched_data)->operation_name, "low_1") == 0))
+      if ((std::strcmp((*sched_data)->operation_name, "high_20") == 0) ||
+           (std::strcmp((*sched_data)->operation_name, "low_20") == 0)  ||
+           (std::strcmp((*sched_data)->operation_name, "high_1") == 0)  ||
+           (std::strcmp((*sched_data)->operation_name, "low_1") == 0))
       {
-        if ((ACE_OS::strcmp((*sched_data)->operation_name, "high_20") == 0) ||
-            (ACE_OS::strcmp((*sched_data)->operation_name, "high_1") == 0))
+        if ((std::strcmp((*sched_data)->operation_name, "high_20") == 0) ||
+            (std::strcmp((*sched_data)->operation_name, "high_1") == 0))
           {
             navigation_.criticality = 1;
           }
@@ -264,8 +266,8 @@ Logging_Supplier::insert_event_data (CORBA::Any &data,
             navigation_.criticality = 0;
           }
 
-        if ((ACE_OS::strcmp((*sched_data)->operation_name, "high_20") == 0) ||
-            (ACE_OS::strcmp((*sched_data)->operation_name, "low_20") == 0))
+        if ((std::strcmp((*sched_data)->operation_name, "high_20") == 0) ||
+            (std::strcmp((*sched_data)->operation_name, "low_20") == 0))
           {
             navigation_.deadline_time = TWENTY_HZ_PERIOD;
           }
@@ -288,20 +290,19 @@ Logging_Supplier::insert_event_data (CORBA::Any &data,
         navigation_.computation_time =  ORBSVCS_Time::zero ();
         navigation_.update_data =       update_data_;
 
-
         // because the scheduler data does not supply these values
         navigation_.utilization = (double) (20.0 + ACE_OS::rand() % 10);
         navigation_.overhead = (double) (ACE_OS::rand() % 10);
 
         data <<= navigation_;
       }
-      else if ((ACE_OS::strcmp((*sched_data)->operation_name, "high_10") == 0) ||
-               (ACE_OS::strcmp((*sched_data)->operation_name, "low_10") == 0)  ||
-                (ACE_OS::strcmp((*sched_data)->operation_name, "high_5") == 0)  ||
-                (ACE_OS::strcmp((*sched_data)->operation_name, "low_5") == 0))
+      else if ((std::strcmp((*sched_data)->operation_name, "high_10") == 0) ||
+               (std::strcmp((*sched_data)->operation_name, "low_10") == 0)  ||
+                (std::strcmp((*sched_data)->operation_name, "high_5") == 0)  ||
+                (std::strcmp((*sched_data)->operation_name, "low_5") == 0))
       {
-        if ((ACE_OS::strcmp((*sched_data)->operation_name, "high_10") == 0) ||
-            (ACE_OS::strcmp((*sched_data)->operation_name, "high_5") == 0))
+        if ((std::strcmp((*sched_data)->operation_name, "high_10") == 0) ||
+            (std::strcmp((*sched_data)->operation_name, "high_5") == 0))
           {
             weapons_.criticality = 1;
           }
@@ -310,8 +311,8 @@ Logging_Supplier::insert_event_data (CORBA::Any &data,
             weapons_.criticality = 0;
           }
 
-        if ((ACE_OS::strcmp((*sched_data)->operation_name, "high_10") == 0) ||
-            (ACE_OS::strcmp((*sched_data)->operation_name, "low_10") == 0))
+        if ((std::strcmp((*sched_data)->operation_name, "high_10") == 0) ||
+            (std::strcmp((*sched_data)->operation_name, "low_10") == 0))
           {
             weapons_.deadline_time = TEN_HZ_PERIOD;
           }
@@ -320,22 +321,21 @@ Logging_Supplier::insert_event_data (CORBA::Any &data,
             weapons_.deadline_time = FIVE_HZ_PERIOD;
           }
 
-
         weapons_.number_of_weapons = 2;
         weapons_.weapon1_identifier = CORBA::string_alloc (30);
-        ACE_OS::strcpy (weapons_.weapon1_identifier.inout (),"Photon Torpedoes");
+        std::strcpy (weapons_.weapon1_identifier.inout (),"Photon Torpedoes");
         weapons_.weapon1_status =(ACE_OS::rand() % 4) == 0 ? 0 : 1 ;
         weapons_.weapon2_identifier = CORBA::string_alloc (30);
-        ACE_OS::strcpy (weapons_.weapon2_identifier.inout (),"Quantum Torpedoes");
+        std::strcpy (weapons_.weapon2_identifier.inout (),"Quantum Torpedoes");
         weapons_.weapon2_status = (ACE_OS::rand() % 4) == 0 ? 0 : 1;
         weapons_.weapon3_identifier = CORBA::string_alloc (1);
-        ACE_OS::strcpy (weapons_.weapon3_identifier.inout (), "");
+        std::strcpy (weapons_.weapon3_identifier.inout (), "");
         weapons_.weapon3_status = 0;
         weapons_.weapon4_identifier = CORBA::string_alloc (1);
-        ACE_OS::strcpy (weapons_.weapon4_identifier.inout (), "");
+        std::strcpy (weapons_.weapon4_identifier.inout (), "");
         weapons_.weapon4_status = 0;
         weapons_.weapon5_identifier = CORBA::string_alloc (1);
-        ACE_OS::strcpy (weapons_.weapon5_identifier.inout (), "");
+        std::strcpy (weapons_.weapon5_identifier.inout (), "");
         weapons_.weapon5_status = 0;
         weapons_.utilization =       0.0;
         weapons_.overhead =          0.0;
@@ -343,7 +343,6 @@ Logging_Supplier::insert_event_data (CORBA::Any &data,
         weapons_.completion_time  =  ORBSVCS_Time::zero ();
         weapons_.computation_time =  ORBSVCS_Time::zero ();
         weapons_.update_data =       update_data_;
-
 
         data <<= weapons_;
       }
@@ -354,9 +353,10 @@ Logging_Supplier::insert_event_data (CORBA::Any &data,
                     (*sched_data)->operation_name));
       }
 
-
             if (last_completion > (*sched_data)->completion_time)
+            {
               last_completion = 0;
+            }
 
       if ((*sched_data)->completion_time >= last_completion)
       {
@@ -368,16 +368,18 @@ Logging_Supplier::insert_event_data (CORBA::Any &data,
       }
     }
     else
-      ACE_ERROR ((LM_ERROR,
-                  "Logging_Supplier::insert_event_data:"
-                  "Could Not access scheduling data"));
+      {
+        ACE_ERROR ((LM_ERROR,
+                    "Logging_Supplier::insert_event_data:"
+                    "Could Not access scheduling data"));
+      }
 
     schedule_iter.advance ();
 
     if (schedule_iter.done ())
       schedule_iter.first ();
   }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
   {
     ACE_ERROR ((LM_ERROR,
                 "(%t)Error in Logging_Supplier::insert_event_data.\n"));
@@ -406,19 +408,23 @@ Logging_Supplier::get_options (int argc, ACE_TCHAR *argv [])
                            this->total_messages_));
             }
           else
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%s: count must be > 0",
-                               argv[0]),
-                               1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%s: count must be > 0",
+                                 argv[0]),
+                                 1);
+            }
           break;
         case 'f':
           this->input_file_name_ = get_opt.opt_arg ();
 
           if (!this->input_file_name_ || ACE_OS::strlen (this->input_file_name_) > 0)
-            ACE_DEBUG ((LM_DEBUG,"Reading file!\n"));
+            {
+              ACE_DEBUG ((LM_DEBUG,"Reading file!\n"));
+            }
           else
             {
-              this->input_file_name_ = 0;
+              this->input_file_name_ = nullptr;
               ACE_ERROR_RETURN ((LM_ERROR,
                                  "%s: file name must be specified with -f option",
                                  argv[0]),
@@ -429,10 +435,12 @@ Logging_Supplier::get_options (int argc, ACE_TCHAR *argv [])
           this->schedule_file_name_ = get_opt.opt_arg ();
 
           if (!this->schedule_file_name_ || ACE_OS::strlen (this->schedule_file_name_) > 0)
-            ACE_DEBUG ((LM_DEBUG,"Dumping file!\n"));
+            {
+              ACE_DEBUG ((LM_DEBUG,"Dumping file!\n"));
+            }
           else
             {
-              this->input_file_name_ = 0;
+              this->input_file_name_ = nullptr;
               ACE_ERROR_RETURN ((LM_ERROR,
                                  "%s: file name must be specified with -d option",
                                  argv[0]),
@@ -453,13 +461,15 @@ Logging_Supplier::get_options (int argc, ACE_TCHAR *argv [])
     }
 
   if (argc != get_opt.opt_ind ())
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%s: too many arguments\n"
-                       "Usage: %s %s\n",
-                       argv[0],
-                       argv[0],
-                       usage),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%s: too many arguments\n"
+                         "Usage: %s %s\n",
+                         argv[0],
+                         argv[0],
+                         usage),
+                        1);
+    }
 
   return 0;
 }
@@ -477,7 +487,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       orb_Manager.init (argc,
                         argv);
 
-
       // Create the demo supplier.
       Logging_Supplier *event_Supplier_ptr;
 
@@ -487,7 +496,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Initialize everthing
       if (event_Supplier_ptr->init () == -1)
+      {
         ACE_OS::exit (1);
+      }
 
       // now we can go ahead
       event_Supplier_ptr->start_generating_events ();
@@ -495,7 +506,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // when done, we clean up
       delete event_Supplier_ptr;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("SYS_EX");
     }

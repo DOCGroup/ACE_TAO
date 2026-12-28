@@ -1,32 +1,35 @@
 #include "Server_Task.h"
+#include <memory>
 #include "test_i.h"
 #include "server_interceptor.h"
 
 #include "ace/Manual_Event.h"
 
-Server_Task::Server_Task (const ACE_TCHAR *output,
+Server_Task::Server_Task (ACE_TCHAR const *output,
                           CORBA::ORB_ptr sorb,
                           ACE_Manual_Event &me,
                           ACE_Thread_Manager *thr_mgr)
   : ACE_Task_Base (thr_mgr)
-    , output_ (output)
-    , me_ (me)
-    , sorb_ (CORBA::ORB::_duplicate (sorb))
+  , output_ (output)
+  , me_ (me)
+  , sorb_ (CORBA::ORB::_duplicate (sorb))
 {
 }
 
 int
 Server_Task::svc ()
 {
- try
-   {
+  try
+    {
       CORBA::Object_var poa_object =
         sorb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -36,7 +39,7 @@ Server_Task::svc ()
 
       poa_manager->activate ();
 
-      Visual_i * server_impl = 0;
+      Visual_i *server_impl {};
       ACE_NEW_RETURN (server_impl, Visual_i (sorb_.in ()), 1);
 
       PortableServer::ObjectId_var id =
@@ -56,15 +59,15 @@ Server_Task::svc ()
       // If the ior_output_file exists, output the ior to it
       if (output_ != 0)
         {
-          FILE *output_file= ACE_OS::fopen (this->output_, "w");
-          if (output_file == 0)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+            ACE_OS::fopen (this->output_, "w"), &ACE_OS::fclose);
+          if (!output_file)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Cannot open output file %s for writing IOR: %C",
                                this->output_,
                                ior.in ()),
                               1);
-          ACE_OS::fprintf (output_file, "%s", ior.in ());
-          ACE_OS::fclose (output_file);
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 
       // Signal the main thread before we call orb->run ();
@@ -77,12 +80,12 @@ Server_Task::svc ()
       root_poa->destroy (true, true);
 
       this->sorb_->destroy ();
-   }
- catch (const CORBA::Exception& ex)
-   {
-     ex._tao_print_exception ("Exception caught in server task:");
-     return 1;
-   }
+    }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception ("Exception caught in server task:");
+      return 1;
+    }
 
- return 0;
+  return 0;
 }

@@ -1,4 +1,5 @@
 #include "ace/Monitor_Control_Types.h"
+#include <memory>
 
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
 
@@ -24,9 +25,7 @@ namespace ACE
       , last_ (0.0)
     {}
 
-    //=============================================================
-
-    Monitor_Control_Types::Constraint::Constraint (const Constraint& rhs)
+    Monitor_Control_Types::Constraint::Constraint (Constraint const& rhs)
       : expr (rhs.expr),
         control_action (rhs.control_action)
     {
@@ -45,9 +44,9 @@ namespace ACE
     }
 
     Monitor_Control_Types::Constraint&
-    Monitor_Control_Types::Constraint::operator= (const Constraint& rhs)
+    Monitor_Control_Types::Constraint::operator= (Constraint const& rhs)
     {
-      if (this != &rhs)
+      if (this != std::addressof (rhs))
         {
           if (this->control_action != nullptr)
             {
@@ -71,5 +70,4 @@ namespace ACE
 ACE_END_VERSIONED_NAMESPACE_DECL
 
 #endif /* ACE_HAS_MONITOR_FRAMEWORK==1 */
-
 

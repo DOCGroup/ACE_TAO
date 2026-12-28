@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    ServerApp.h
- *
+ *  @file ServerApp.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
 #ifndef SERVERAPP_H
 #define SERVERAPP_H
 
@@ -20,47 +17,45 @@ class ServerApp : public TestAppBase
 {
 public:
   ServerApp();
-  virtual ~ServerApp();
+  ~ServerApp() override;
+  ServerApp (ServerApp const &) = delete;
+  ServerApp (ServerApp &&) = delete;
+  ServerApp &operator= (ServerApp const &) = delete;
+  ServerApp &operator= (ServerApp &&) = delete;
 
 protected:
-  virtual int run_i(int argc, ACE_TCHAR* argv[]);
+  int run_i (int argc, ACE_TCHAR *argv[]) override;
 
 private:
   // These are all called, in order, by the run_i() method.
-  int init(int argc, ACE_TCHAR* argv[]);
-  void poa_setup();
-  void csd_setup();
-  void servant_setup();
-  void collocated_setup();
-  void poa_activate();
-  void run_collocated_clients();
-  void run_orb_event_loop();
-  bool check_results();
+  int init (int argc, ACE_TCHAR *argv[]);
+  void poa_setup ();
+  void csd_setup ();
+  void servant_setup ();
+  void collocated_setup ();
+  void poa_activate ();
+  void run_collocated_clients ();
+  void run_orb_event_loop ();
+  bool check_results ();
   void cleanup();
 
   // Helper methods used by the methods above.
-  int parse_args(int argc, ACE_TCHAR* argv[]);
+  int parse_args (int argc, ACE_TCHAR *argv[]);
 
-  int set_arg(unsigned&   value,
-                const ACE_TCHAR* arg,
-                char        opt,
-                const char* name,
-                int         min = 0);
+  int set_arg (unsigned &value, ACE_TCHAR const *arg, char opt, char const *name, int min = 0);
 
-  void usage_statement();
-  int arg_dependency_checks();
+  void usage_statement ();
+  int arg_dependency_checks ();
 
-  PortableServer::POA_ptr create_poa(CORBA::ORB_ptr orb,
-                                      const char* poa_name);
+  PortableServer::POA_ptr create_poa (CORBA::ORB_ptr orb, char const *poa_name);
 
-  typedef ServantList<Foo_i> ServantListType;
+  using ServantListType = ServantList<Foo_i>;
 
-  CORBA::ORB_var               orb_;
-  PortableServer::POA_var      poa_;
+  CORBA::ORB_var orb_;
+  PortableServer::POA_var poa_;
   TAO::CSD::TP_Strategy_Handle tp_strategy_;
 
   ServantListType servants_;
-
   ClientTask collocated_client_task_;
 
   ACE_TString exe_name_;
@@ -69,12 +64,12 @@ private:
   unsigned    num_csd_threads_;
   unsigned    num_orb_threads_;
   unsigned    num_remote_clients_;
-  unsigned    num_collocated_clients_;
+  unsigned num_collocated_clients_ {};
   unsigned    num_loops_;
   unsigned    use_csd_;
 
   ACE_CString scenario_id_;
-  unsigned    trial_id_;
+  unsigned trial_id_ {};
 
   Foo_Statistics stats_;
 };

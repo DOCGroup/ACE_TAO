@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file DiffServPolicy_ORBInitializer.h
- *
  *  @author Jaiganesh Balasubramanian <jai@dre.vanderbilt.edu>
  *          Johnny Willemsen <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
-
 #ifndef TAO_DIFFSERV_POLICY_ORB_INITIALIZER_H
 #define TAO_DIFFSERV_POLICY_ORB_INITIALIZER_H
 
@@ -39,15 +32,20 @@ class TAO_DiffServPolicy_Export TAO_DiffServPolicy_ORBInitializer
   , public virtual ::CORBA::LocalObject
 {
 public:
-  virtual void pre_init (PortableInterceptor::ORBInitInfo_ptr info);
+  TAO_DiffServPolicy_ORBInitializer (TAO_DiffServPolicy_ORBInitializer const &) = delete;
+  TAO_DiffServPolicy_ORBInitializer &operator= (TAO_DiffServPolicy_ORBInitializer const &) = delete;
+  TAO_DiffServPolicy_ORBInitializer (TAO_DiffServPolicy_ORBInitializer &&) = delete;
+  TAO_DiffServPolicy_ORBInitializer &operator= (TAO_DiffServPolicy_ORBInitializer &&) = delete;
+  TAO_DiffServPolicy_ORBInitializer () = default;
 
-  virtual void post_init (PortableInterceptor::ORBInitInfo_ptr info);
+  void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
+
+  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
 private:
   /// Register DiffServ policy factories.
   void register_policy_factories (PortableInterceptor::ORBInitInfo_ptr info);
 
-private:
   PortableInterceptor::PolicyFactory_var policy_factory_;
 };
 

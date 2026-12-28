@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
  *  @file Method_Request_Updates.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -23,11 +20,11 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-typedef TAO_Notify_Method_Request_Updates_T<const TAO_Notify_EventTypeSeq
-                                        , TAO_Notify_Proxy::Ptr
-                                        , const TAO_Notify_EventTypeSeq&
-                                        , TAO_Notify_Proxy*
-                                        > TAO_Notify_Method_Request_Updates_Base;
+using TAO_Notify_Method_Request_Updates_Base =
+  TAO_Notify_Method_Request_Updates_T<const TAO_Notify_EventTypeSeq,
+                                      TAO_Notify_Proxy::Ptr,
+                                      TAO_Notify_EventTypeSeq const&,
+                                      TAO_Notify_Proxy *>;
 
 /**
  * @class TAO_Notify_Method_Request_Updates
@@ -39,23 +36,18 @@ class TAO_Notify_Serv_Export TAO_Notify_Method_Request_Updates
   , public TAO_Notify_Method_Request_Queueable
 {
 public:
-  /// Constructor
-  TAO_Notify_Method_Request_Updates (const TAO_Notify_EventTypeSeq& added, const TAO_Notify_EventTypeSeq& removed, TAO_Notify_Proxy* proxy);
-
-  /// Destructor
-  virtual ~TAO_Notify_Method_Request_Updates ();
+  TAO_Notify_Method_Request_Updates (TAO_Notify_EventTypeSeq const& added, TAO_Notify_EventTypeSeq const& removed, TAO_Notify_Proxy* proxy);
+  ~TAO_Notify_Method_Request_Updates () override;
 
   /// Execute the Request
-  virtual int execute ();
+  int execute () override;
 };
 
-/*****************************************************************************/
-
-typedef TAO_Notify_Method_Request_Updates_T<const TAO_Notify_EventTypeSeq&
-                                        , TAO_Notify_Proxy*
-                                        , const TAO_Notify_EventTypeSeq&
-                                        , TAO_Notify_Proxy*
-                                        > TAO_Notify_Method_Request_Updates_No_Copy_Base;
+using TAO_Notify_Method_Request_Updates_No_Copy_Base =
+  TAO_Notify_Method_Request_Updates_T<TAO_Notify_EventTypeSeq const&,
+                                      TAO_Notify_Proxy *,
+                                      TAO_Notify_EventTypeSeq const&,
+                                      TAO_Notify_Proxy *>;
 
 /**
  * @class TAO_Notify_Method_Request_Updates_No_Copy
@@ -67,17 +59,14 @@ class TAO_Notify_Serv_Export TAO_Notify_Method_Request_Updates_No_Copy
   , public TAO_Notify_Method_Request
 {
 public:
-  /// Constructor
-  TAO_Notify_Method_Request_Updates_No_Copy (const TAO_Notify_EventTypeSeq& added, const TAO_Notify_EventTypeSeq& removed, TAO_Notify_Proxy* proxy);
-
-  /// Destructor
-  virtual ~TAO_Notify_Method_Request_Updates_No_Copy ();
+  TAO_Notify_Method_Request_Updates_No_Copy (TAO_Notify_EventTypeSeq const& added, TAO_Notify_EventTypeSeq const& removed, TAO_Notify_Proxy* proxy);
+  ~TAO_Notify_Method_Request_Updates_No_Copy () override;
 
   /// Create a copy of this object.
-  virtual TAO_Notify_Method_Request_Queueable* copy ();
+  TAO_Notify_Method_Request_Queueable* copy () override;
 
   /// Execute the Request
-  virtual int execute ();
+  int execute () override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

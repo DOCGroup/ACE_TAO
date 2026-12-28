@@ -15,27 +15,24 @@ class TAO_IDL_FE_Export AST_PortType
     public virtual UTL_Scope
 {
 public:
-  AST_PortType (UTL_ScopedName *n);
+  AST_PortType () = delete;
+  explicit AST_PortType (UTL_ScopedName *n);
+  ~AST_PortType () override;
 
-  virtual ~AST_PortType ();
+  void destroy () override;
 
-  // Cleanup function.
-  virtual void destroy ();
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &o);
-
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
   static AST_Decl::NodeType const NT;
 
 protected:
-  virtual AST_Provides *fe_add_provides (AST_Provides *p);
+  AST_Provides *fe_add_provides (AST_Provides *p) override;
 
-  virtual AST_Uses *fe_add_uses (AST_Uses *p);
+  AST_Uses *fe_add_uses (AST_Uses *p) override;
 
-  virtual AST_Attribute *fe_add_attribute (AST_Attribute *a);
+  AST_Attribute *fe_add_attribute (AST_Attribute *a) override;
 };
 
 #endif           // AST_PORTTYPE_H

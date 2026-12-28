@@ -12,6 +12,7 @@
 #include "tao/Basic_Types.h"
 
 #include <algorithm>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -23,12 +24,13 @@ template<typename traits>
 class string_sequence_element
 {
 public:
-  typedef typename traits::char_type character_type;
-  typedef character_type * value_type;
-  typedef character_type const * const_value_type;
-  typedef typename traits::string_var string_var;
-  typedef typename traits::string_out string_out;
-  typedef typename traits::string_mgr string_mgr;
+  string_sequence_element() = delete;
+  using character_type = typename traits::char_type;
+  using value_type = character_type *;
+  using const_value_type = character_type const *;
+  using string_var = typename traits::string_var;
+  using string_out = typename traits::string_out;
+  using string_mgr = typename traits::string_mgr;
 
 private:
   inline string_sequence_element<traits> & pseudo_copy_swap(string_var & rhs)
@@ -44,7 +46,7 @@ private:
 public:
   string_sequence_element(
       value_type & e, CORBA::Boolean release)
-    : element_(&e)
+    : element_(std::addressof (e))
     , release_(release)
   {
   }
@@ -55,7 +57,6 @@ public:
     , release_(rhs.release_)
   {
   }
-
   ~string_sequence_element() = default;
 
   string_sequence_element & operator=(const_value_type rhs)
@@ -93,7 +94,7 @@ public:
     return *this->element_;
   }
 
-  inline const character_type *in () const {
+  inline character_type const *in () const {
     return *this->element_;
   }
 
@@ -126,10 +127,6 @@ public:
   {
     return this->release_;
   }
-
-private:
-  // This function is not implemented
-  string_sequence_element();
 
 private:
   value_type * element_;

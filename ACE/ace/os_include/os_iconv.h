@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_iconv.h
- *
- *  codeset conversion facility
- *
+ *  @file os_iconv.h
+ *  @brief codeset conversion facility
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_ICONV_H
 #define ACE_OS_INCLUDE_OS_ICONV_H

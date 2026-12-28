@@ -5,16 +5,14 @@
 #include "ace/Log_Msg.h"
 
   CORBA::Boolean
-  ClientRequest_Interceptor::success_flag_ = 0;
+  ClientRequest_Interceptor::success_flag_ = false;
 
   ClientRequest_Interceptor::ClientRequest_Interceptor ()
     : name_ ("ClientRequest_Interceptor")
   {
   }
 
-  ClientRequest_Interceptor::~ClientRequest_Interceptor ()
-  {
-  }
+  ClientRequest_Interceptor::~ClientRequest_Interceptor () = default;
 
   char *
   ClientRequest_Interceptor::name ()
@@ -34,8 +32,7 @@
     )
   {
     // Print debug
-    CORBA::String_var op =
-      ri->operation ();
+    CORBA::String_var const op = ri->operation ();
 
 
     ACE_DEBUG ((LM_DEBUG,
@@ -61,14 +58,12 @@
   ClientRequest_Interceptor::receive_reply (
     PortableInterceptor::ClientRequestInfo_ptr)
   {
-    // No-op
   }
 
   void
   ClientRequest_Interceptor::receive_other (
     PortableInterceptor::ClientRequestInfo_ptr)
   {
-    // No-op
   }
 
   void

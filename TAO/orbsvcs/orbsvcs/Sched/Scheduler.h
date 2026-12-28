@@ -1,12 +1,7 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file    Scheduler.h
- *
+ *  @file Scheduler.h
  *  @author David Levine
  */
-//=============================================================================
-
 
 #ifndef SCHEDULER_H
 #define SCHEDULER_H
@@ -38,23 +33,27 @@
 class TAO_RTSched_Export ACE_Scheduler
 {
 public:
-  typedef u_int mode_t;
+  ACE_Scheduler (const ACE_Scheduler &) = delete;
+  ACE_Scheduler (ACE_Scheduler &&) = delete;
+  ACE_Scheduler &operator= (ACE_Scheduler const &) = delete;
+  ACE_Scheduler &operator= (ACE_Scheduler &&) = delete;
+  using mode_t = u_int;
 
-  typedef RtecScheduler::handle_t handle_t;
-  typedef RtecScheduler::Dependency_Info Dependency_Info;
-  typedef RtecScheduler::Preemption_Priority_t Preemption_Priority;
-  typedef RtecScheduler::OS_Priority OS_Thread_Priority;
-  typedef RtecScheduler::Preemption_Subpriority_t Sub_Priority;
-  typedef RtecScheduler::RT_Info RT_Info;
-  typedef RtecScheduler::Config_Info Config_Info;
-  typedef RtecScheduler::Time Time;
-  typedef RtecScheduler::Dispatching_Type_t Dispatching_Type;
-  typedef RtecScheduler::Scheduling_Anomaly Scheduling_Anomaly;
+  using handle_t = RtecScheduler::handle_t;
+  using Dependency_Info = RtecScheduler::Dependency_Info;
+  using Preemption_Priority = RtecScheduler::Preemption_Priority_t;
+  using OS_Thread_Priority = RtecScheduler::OS_Priority;
+  using Sub_Priority = RtecScheduler::Preemption_Subpriority_t;
+  using RT_Info = RtecScheduler::RT_Info;
+  using Config_Info = RtecScheduler::Config_Info;
+  using Time = RtecScheduler::Time;
+  using Dispatching_Type = RtecScheduler::Dispatching_Type_t;
+  using Scheduling_Anomaly = RtecScheduler::Scheduling_Anomaly;
 
   // Map some types to simplify re-use.
 
   /// Objects are named by unique strings.
-  typedef const char *Object_Name;
+  using Object_Name = char const *;
 
   static const mode_t CURRENT_MODE;
 
@@ -95,7 +94,7 @@ public:
   //   status_t value to a FILE.
   static void output (FILE *, const status_t);
 
-  // = Initialize the scheduler.
+  /// Initialize the scheduler.
   /**
    * The minimum and maximum priority are the OS-specific priorities that
    * are used when creating the schedule (assigning priorities).  The
@@ -118,11 +117,11 @@ public:
    */
   virtual void init (const int minimum_priority,
                      const int maximum_priority,
-                     const char *runtime_filename = 0,
-                     const char *rt_info_filename = 0,
-                     const char *timeline_filename = 0) = 0;
+                     char const *runtime_filename = nullptr,
+                     char const *rt_info_filename = nullptr,
+                     char const *timeline_filename = nullptr) = 0;
 
-  // = Registers a task.
+  /// Registers a task.
   /**
    * If the Task registration succeeds, this function returns SUCCEEDED
    * and sets "handle" to a unique identifier for the task.
@@ -139,9 +138,9 @@ public:
                                   handle_t &handle) = 0;
 
   /**
-   * Tries to find the RT_Info corresponding to <name> in the RT_Info
-   * database.  Returns SUCCEEDED if <name> was found and <rtinfo> was
-   * set.  Returns UNKNOWN_TASK if <name> was not found, but <rtinfo>
+   * Tries to find the RT_Info corresponding to @a name in the RT_Info
+   * database.  Returns SUCCEEDED if @a name was found and @a rtinfo was
+   * set.  Returns UNKNOWN_TASK if @a name was not found, but @a rtinfo
    * was set to a newly allocated RT_Info.  In this UNKNOWN_TASK case,
    * the task must call RT_Info::set to fill in execution properties.
    * In the SUCCEEDED and UNKNOWN_TASK cases, this->register_task
@@ -166,13 +165,12 @@ public:
   virtual status_t lookup_config_info (Preemption_Priority priority,
                                        Config_Info* &config_info) = 0;
 
-
-  // = Computes the schedule.
+  /// Computes the schedule.
   /// This actually generates the files.
   virtual status_t
     schedule (ACE_Unbounded_Set<Scheduling_Anomaly *> &anomaly_set) = 0;
 
-  // = Access a thread priority.
+  /// Access a thread priority.
   /**
    * Defines "priority" as the priority that was assigned to the Task that
    * was assigned "handle", for the specified mode.  Defines "subpriority"
@@ -190,42 +188,41 @@ public:
                         Preemption_Priority &preemption_prio,
                         const mode_t = CURRENT_MODE) const = 0;
 
-  // = Access the platform-independent priority value of the lowest-priority
-  //   thread.
+  /// Access the platform-independent priority value of the lowest-priority
+  /// thread.
   /// This is intended for use by the Event Channel, so it can determine the
   /// number of priority dispatch queues to create.
   u_int minimum_priority_queue () const { return minimum_priority_queue_; }
 
-  // = Access the number of modes.
+  /// Access the number of modes.
   u_int modes () const { return modes_; }
 
-  // = Access the number of tasks.
+  /// Access the number of tasks.
   u_int tasks () const { return tasks_; }
 
-  // = Access the number of threads.
+  /// Access the number of threads.
   u_int threads () const { return threads_; }
 
-  // = Access the current mode.
+  /// Access the current mode.
   mode_t mode () const { return mode_; }
 
-  // = Set the current mode.
+  /// Set the current mode.
   void mode (const mode_t mode) { mode_ = mode; }
 
-  // = Access the current scheduler status.
+  /// Access the current scheduler status.
   status_t status () const { return status_; }
 
-  // = Access the current output (debugging) level.
+  /// Access the current output (debugging) level.
   /// Default is 0; set to 1 to print out schedule, by task.  Set
   /// to higher than one for debugging info.
   u_int output_level () const { return output_level_; }
 
-  // = Set the scheduler output (debugging) level.
+  /// Set the scheduler output (debugging) level.
   /// the only supported levels are 0 (quiet), 1 (verbose) and 2
   /// (debug)
   void output_level (const u_int level) { output_level_ = level; }
 
-  static int add_dependency(RT_Info* rt_info,
-                            const Dependency_Info& d);
+  static int add_dependency (RT_Info *rt_info, Dependency_Info const &d);
 
   static int number_of_dependencies(RT_Info* rt_info);
   static int number_of_dependencies(RT_Info& rt_info);
@@ -234,10 +231,9 @@ public:
   static void export_to_file (RT_Info&, FILE* file);
 
   /// provide the thread priority and queue type for the given priority level
-  virtual int dispatch_configuration (const Preemption_Priority &p_priority,
+  virtual int dispatch_configuration (Preemption_Priority const &p_priority,
                                       OS_Thread_Priority& priority,
                                       Dispatching_Type & d_type);
-
 
 protected:
   ACE_Scheduler ();
@@ -246,25 +242,25 @@ protected:
   void minimum_priority_queue (const u_int minimum_priority_queue_number)
     { minimum_priority_queue_ = minimum_priority_queue_number; }
 
-  // = Set the number of modes.
+  /// Set the number of modes.
   void modes (const u_int modes) { modes_ = modes; }
 
-  // = Set the number of tasks.
+  /// Set the number of tasks.
   void tasks (const u_int tasks) { tasks_ = tasks; }
 
-  // = Set the number of threads.
+  /// Set the number of threads.
   void threads (const u_int threads) { threads_ = threads; }
 
-  // = Set the current scheduler status.
+  /// Set the current scheduler status.
   void status (const status_t new_status) { status_ = new_status; }
 
 private:
-  typedef ACE_CString EXT;
-  typedef RT_Info **INT;
+  using EXT = ACE_CString;
+  using INT = RT_Info **;
 
-  typedef ACE_Map_Manager<EXT, INT, TAO_SYNCH_MUTEX> Info_Collection;
-  typedef ACE_Map_Iterator<EXT, INT, TAO_SYNCH_MUTEX> Info_Collection_Iterator;
-  typedef ACE_Map_Entry<EXT, INT> Info_Collection_Entry;
+  using Info_Collection = ACE_Map_Manager<EXT, INT, TAO_SYNCH_MUTEX>;
+  using Info_Collection_Iterator = ACE_Map_Iterator<EXT, INT, TAO_SYNCH_MUTEX>;
+  using Info_Collection_Entry = ACE_Map_Entry<EXT, INT>;
 
   /// A binding of name to rt_info.  This is the mapping for every
   /// rt_info in the process.
@@ -277,25 +273,18 @@ private:
    * minimum priority dispatch queue.  The value of the maximum priority
    * dispatch queue is always 0.
    */
-  u_int minimum_priority_queue_;
+  u_int minimum_priority_queue_ {};
 
-  u_int modes_;
-  u_int tasks_;
-  u_int threads_;
+  u_int modes_ {};
+  u_int tasks_ {};
+  u_int threads_ {};
 
   mode_t mode_;
   status_t status_;
   u_int output_level_;
-
-  // the following functions are not implememented
-  ACE_Scheduler (const ACE_Scheduler &);
-  ACE_Scheduler &operator= (const ACE_Scheduler &);
 };
 
-typedef ACE_Scheduler Scheduler;
+using Scheduler = ACE_Scheduler;
 
 #include /**/ "ace/post.h"
 #endif /* SCHEDULER_H */
-
-
-// EOF

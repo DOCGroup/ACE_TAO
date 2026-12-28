@@ -9,7 +9,7 @@
 
 #include "ace/OS_NS_strings.h"
 
-static const char the_prefix[] = "COIOP";
+static char const the_prefix[] = "COIOP";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -25,7 +25,7 @@ TAO_COIOP_Protocol_Factory::match_prefix (const ACE_CString &prefix)
   return (ACE_OS::strcasecmp (prefix.c_str (), ::the_prefix) == 0);
 }
 
-const char *
+char const *
 TAO_COIOP_Protocol_Factory::prefix () const
 {
   return ::the_prefix;
@@ -40,11 +40,11 @@ TAO_COIOP_Protocol_Factory::options_delimiter () const
 TAO_Acceptor *
 TAO_COIOP_Protocol_Factory::make_acceptor ()
 {
-  TAO_Acceptor *acceptor = 0;
+  TAO_Acceptor *acceptor {};
 
   ACE_NEW_RETURN (acceptor,
                   TAO_COIOP_Acceptor,
-                  0);
+                  nullptr);
 
   return acceptor;
 }
@@ -59,11 +59,11 @@ TAO_COIOP_Protocol_Factory::init (int /* argc */,
 TAO_Connector *
 TAO_COIOP_Protocol_Factory::make_connector ()
 {
-  TAO_Connector *connector = 0;
+  TAO_Connector *connector {};
 
   ACE_NEW_RETURN (connector,
                   TAO_COIOP_Connector,
-                  0);
+                  nullptr);
   return connector;
 }
 
@@ -72,7 +72,6 @@ TAO_COIOP_Protocol_Factory::requires_explicit_endpoint () const
 {
   return 0;
 }
-
 
 ACE_STATIC_SVC_DEFINE (TAO_COIOP_Protocol_Factory,
                        ACE_TEXT ("COIOP_Factory"),

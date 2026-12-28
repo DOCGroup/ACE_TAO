@@ -1,10 +1,8 @@
-
-
 Description:
 
 This is the simplest example shows the use of a Custom Servant Dispatching (CSD)
-Strategy.  This test uses the reference implementation, known as the Thread Pool
-CSD Strategy.  This tests some simple remote two-way CORBA requests and a simple
+Strategy. This test uses the reference implementation, known as the Thread Pool
+CSD Strategy. This tests some simple remote two-way CORBA requests and a simple
 remote one-way request.
 
 The server application creates one servant object, runs the ORB event
@@ -12,7 +10,7 @@ loop using the main thread, and uses one worker thread for the
 Thread Pool CSD Strategy.
 
 The client application invokes simple two-way calls on the object
-reference.  There is also a simple one-way call that is also made on
+reference. There is also a simple one-way call that is also made on
 the object reference.
 
 The run_test.pl script will launch 1 sever process, and 40 client processes.
@@ -54,4 +52,3 @@ Executables:
       as follows:
 
           $ ./run_test.pl
-

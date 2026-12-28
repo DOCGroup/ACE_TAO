@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 #ifndef TAO_TWO_OBJECTS_FIRST_I_H
 #define TAO_TWO_OBJECTS_FIRST_I_H
 
@@ -18,7 +16,7 @@ public:
   First_i (CORBA::ORB_ptr orb, ACE_Auto_Event &two_way_done);
 
   /// Interface methods..
-  void oneway_method ();
+  void oneway_method () override;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

@@ -10,7 +10,7 @@
 #define BACKING_STORE "queue.dat"
 #define QUEUE_NAME "queue.db"
 
-typedef ACE_Allocator_Adapter<ACE_Malloc <ACE_MMAP_MEMORY_POOL, ACE_Process_Mutex> > ALLOCATOR;
+using ALLOCATOR = ACE_Allocator_Adapter<ACE_Malloc<ACE_MMAP_MEMORY_POOL, ACE_Process_Mutex>>;
 
 ACE_Process_Mutex coordMutex("Coord-Mutex");
 
@@ -19,25 +19,26 @@ template <class T>
 class Unbounded_Queue : public ACE_Unbounded_Queue<T>
 {
 public:
-  typedef ACE_Unbounded_Queue<T> BASE;
+  using BASE = ACE_Unbounded_Queue<T>;
 
-  Unbounded_Queue(ACE_Allocator* allocator)
+  Unbounded_Queue (ACE_Allocator *allocator)
     : ACE_Unbounded_Queue<T> (allocator)
-  { }
+  {
+  }
 
-  int enqueue_tail (const T &new_item, ACE_Allocator* allocator)
+  int enqueue_tail (T const &new_item, ACE_Allocator *allocator)
   {
     this->allocator_ = allocator;
     return BASE::enqueue_tail (new_item);
   }
 
-  int dequeue_head (T &item, ACE_Allocator* allocator)
+  int dequeue_head (T &item, ACE_Allocator *allocator)
   {
     this->allocator_ = allocator;
     return BASE::dequeue_head (item);
   }
 
-  void delete_nodes (ACE_Allocator* allocator)
+  void delete_nodes (ACE_Allocator *allocator)
   {
     this->allocator_ = allocator;
     delete_nodes ();
@@ -47,26 +48,30 @@ public:
 
 #include "Record.h"
 
-typedef Unbounded_Queue<Record> QUEUE;
+using QUEUE = Unbounded_Queue<Record>;
 
-QUEUE* squeue(ALLOCATOR* shmem_allocator)
+QUEUE *squeue (ALLOCATOR *shmem_allocator)
 {
-  void *queue = 0;
+  void *queue {};
 
   // This is the easy case since if we find hash table in the
   // memory-mapped file we know it's already initialized.
   if (shmem_allocator->find (QUEUE_NAME, queue) == 0)
-    return (QUEUE *) queue;
+    {
+      return static_cast<QUEUE *> (queue);
+    }
 
   // Create a new map (because we've just created a new
   // memory-mapped file).
-  size_t queue_size = sizeof (QUEUE);
+  size_t const queue_size = sizeof (QUEUE);
 
   queue = shmem_allocator->malloc (queue_size);
 
   // If allocation failed ...
-  if (queue == 0)
-    return 0;
+  if (queue == nullptr)
+    {
+      return nullptr;
+    }
 
   new (queue) QUEUE (shmem_allocator);
 
@@ -75,23 +80,23 @@ QUEUE* squeue(ALLOCATOR* shmem_allocator)
       // Attempt to clean up.
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("squeue bind\n")));
-      shmem_allocator->remove();
+      shmem_allocator->remove ();
 
-      return 0;
+      return nullptr;
     }
 
-  return (QUEUE*)queue;
+  return static_cast<QUEUE *> (queue);
 }
 
-static ALLOCATOR * g_shmem_allocator = 0;
+static ALLOCATOR *g_shmem_allocator {};
 
 // Listing 4 code/ch17
 int processRecord (ALLOCATOR *shmem_allocator)
 {
   ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, coordMutex, -1);
 
-  QUEUE* queue = squeue (shmem_allocator);
-  if (queue == 0)
+  QUEUE *queue = squeue (shmem_allocator);
+  if (queue == nullptr)
     {
       delete shmem_allocator;
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
@@ -100,7 +105,9 @@ int processRecord (ALLOCATOR *shmem_allocator)
     }
 
   if (queue->is_empty ())  // Check for anything to process.
-    return 0;
+    {
+      return 0;
+    }
 
   Record record;
   if (queue->dequeue_head (record, shmem_allocator) == -1)
@@ -115,7 +122,9 @@ int processRecord (ALLOCATOR *shmem_allocator)
               ACE_TEXT ("|Record id1:%d|Record id2:%d\n"),
               record.name (), record.id1 (), record.id2 ()));
   if (record.id1 () == -1)
-    queue->enqueue_tail (record, shmem_allocator);
+    {
+      queue->enqueue_tail (record, shmem_allocator);
+    }
   return record.id1 ();
 }
 // Listing 4
@@ -128,12 +137,16 @@ int handle_remap (EXCEPTION_POINTERS *ep)
 
   DWORD ecode = ep->ExceptionRecord->ExceptionCode;
   if (ecode != EXCEPTION_ACCESS_VIOLATION)
-    return EXCEPTION_CONTINUE_SEARCH;
+    {
+      return EXCEPTION_CONTINUE_SEARCH;
+    }
 
   void *addr =
     (void *) ep->ExceptionRecord->ExceptionInformation[1];
   if (g_shmem_allocator->alloc().memory_pool().remap (addr) == -1)
-    return EXCEPTION_CONTINUE_SEARCH;
+    {
+      return EXCEPTION_CONTINUE_SEARCH;
+    }
 #if __X86__
   // This is 80x86-specific.
   ep->ContextRecord->Edi = (DWORD) addr;
@@ -170,24 +183,26 @@ int sendRecord (int recordId,  ALLOCATOR *shmem_allocator)
               ACE_TEXT ("(%P|%t) Sending record %d\n"),
               recordId));
 
-  QUEUE * queue = squeue (shmem_allocator);
+  QUEUE *queue = squeue (shmem_allocator);
   char buf[128];
   ACE_OS::sprintf (buf, "%s:%d", "Record", recordId);
-  Record newRecord (recordId, recordId+1, buf);
+  Record const newRecord (recordId, recordId+1, buf);
 
-  int result = queue->enqueue_tail (newRecord, shmem_allocator);
+  int const result = queue->enqueue_tail (newRecord, shmem_allocator);
   if (result == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("enqueue failed\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("enqueue failed\n")),
+                        -1);
+    }
   return 0;
 }
 
 // Listing 2 code/ch17
 int handle_parent (ACE_TCHAR *cmdLine)
 {
-  ALLOCATOR *shmem_allocator = 0;
-  ACE_MMAP_Memory_Pool_Options options
+  ALLOCATOR *shmem_allocator {};
+  ACE_MMAP_Memory_Pool_Options const options
     (ACE_DEFAULT_BASE_ADDR,
      ACE_MMAP_Memory_Pool_Options::ALWAYS_FIXED);
 
@@ -200,10 +215,10 @@ int handle_parent (ACE_TCHAR *cmdLine)
 
   ACE_Process processa, processb;
   ACE_Process_Options poptions;
-  const ACE_TCHAR *args[3];
+  ACE_TCHAR const *args[3];
   args[0] = cmdLine;
   args[1] = ACE_TEXT ("a");
-  args[2] = 0;
+  args[2] = nullptr;
   poptions.command_line (args);
   processa.spawn (poptions);
   processb.spawn (poptions);
@@ -211,8 +226,10 @@ int handle_parent (ACE_TCHAR *cmdLine)
   // Make sure the child does map a partial pool in memory.
   ACE_OS::sleep (2);
 
-  for (int i = 0; i < 100; i++)
-    sendRecord (i, shmem_allocator);
+  for (int i = 0; i < 100; ++i)
+    {
+      sendRecord (i, shmem_allocator);
+    }
   sendRecord (-1, shmem_allocator);
 
   processa.wait ();
@@ -225,8 +242,8 @@ int handle_parent (ACE_TCHAR *cmdLine)
 // Listing 3 code/ch17
 int handle_child ()
 {
-  ALLOCATOR *shmem_allocator = 0;
-  ACE_MMAP_Memory_Pool_Options options
+  ALLOCATOR *shmem_allocator {};
+  ACE_MMAP_Memory_Pool_Options const options
     (ACE_DEFAULT_BASE_ADDR,
      ACE_MMAP_Memory_Pool_Options::ALWAYS_FIXED);
   ACE_NEW_RETURN (shmem_allocator,
@@ -250,9 +267,13 @@ int handle_child ()
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (argc == 1)
-    handle_parent(argv[0]);
+    {
+      handle_parent(argv[0]);
+    }
   else
-    handle_child();
+    {
+      handle_child();
+    }
 
   return 0;
 }

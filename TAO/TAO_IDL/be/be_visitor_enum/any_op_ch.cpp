@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    any_op_ch.cpp
- *
- *  Visitor generating code for Enums for the Any operators
- *
+ *  @file any_op_ch.cpp
+ *  @brief Visitor generating code for Enums for the Any operators
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "enum.h"
 
@@ -25,8 +20,8 @@ be_visitor_enum_any_op_ch::visit_enum (be_enum *node)
       return 0;
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
-  const char *macro = this->ctx_->export_macro ();
+  TAO_OutStream * const os = this->ctx_->stream ();
+  std::string const macro = this->ctx_->export_macro ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -36,7 +31,7 @@ be_visitor_enum_any_op_ch::visit_enum (be_enum *node)
   *os << be_nl_2
       << macro << " void operator<<= (::CORBA::Any &, " << node->name ()
       << ");" << be_nl;
-  *os << macro << " ::CORBA::Boolean operator>>= (const ::CORBA::Any &, "
+  *os << macro << " ::CORBA::Boolean operator>>= (::CORBA::Any const &, "
       << node->name () << " &);";
 
   *os << be_global->anyops_versioning_end () << be_nl;

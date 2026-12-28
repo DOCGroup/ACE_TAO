@@ -1,15 +1,12 @@
-/* -*- c++ -*- */
-//=============================================================================
 /**
- *  @file    be_module.h
+ *  @file be_module.h
  *
- *  Extension of class AST_Module that provides additional means for C++
+ *  @brief Extension of class AST_Module that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_MODULE_H
 #define _BE_MODULE_H
@@ -25,13 +22,13 @@ class be_module : public virtual AST_Module,
                   public virtual be_decl
 {
 public:
-  be_module (UTL_ScopedName *n, AST_Module *previous = 0);
+  be_module (UTL_ScopedName *n, AST_Module *previous = nullptr);
 
   /// Cleanup method.
-  virtual void destroy ();
+  void destroy () override;
 
   // Visiting
-  virtual int accept (be_visitor *visitor);
+  int accept (be_visitor *visitor) override;
 };
 
 #endif

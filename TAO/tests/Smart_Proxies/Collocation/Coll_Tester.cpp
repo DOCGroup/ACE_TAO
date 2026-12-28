@@ -1,22 +1,12 @@
-//============================================================================
-//
-//  =FILENAME
-//     Collocation_Test.h
-//
-//  =DESCRIPTION
-//     Server class to perform testing of TAO's collocation mechanism.
-//
-//  =AUTHOR
-//     Nanbor Wang
-//
-//=============================================================================
+/**
+ * @file Coll_Tester.cpp
+ * @brief Implements the collocation test.
+ * @author Nanbor Wang
+ */
 
 #include "Coll_Tester.h"
 #include "Smart_Proxy_Impl.h"
-
-Collocation_Test::Collocation_Test ()
-{
-}
+#include <memory>
 
 int
 Collocation_Test::init (int argc, ACE_TCHAR *argv[])
@@ -29,12 +19,10 @@ Collocation_Test::init (int argc, ACE_TCHAR *argv[])
     return result;
 
   // Get an Object reference to RootPOA.
-  CORBA::Object_var obj =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var obj = this->orb_->resolve_initial_references ("RootPOA");
 
   // Narrow the Object reference to a POA reference
-  this->root_poa_ =
-    PortableServer::POA::_narrow (obj.in ());
+  this->root_poa_ = PortableServer::POA::_narrow (obj.in ());
 
   // Get the POAManager of RootPOA
   this->poa_manager_ =
@@ -42,31 +30,27 @@ Collocation_Test::init (int argc, ACE_TCHAR *argv[])
 
   // Activate the diamond servant and its base classes under RootPOA.
   PortableServer::ObjectId_var id =
-    this->root_poa_->activate_object (&this->top_servant_);
+    this->root_poa_->activate_object (std::addressof (this->top_servant_));
 
 //    // We only care about the most derived class here.
 //    this->diamond_obj_ = this->diamond_servant_._this ();
 
   id =
-    this->root_poa_->activate_object (&this->diamond_servant_);
+    this->root_poa_->activate_object (std::addressof (this->diamond_servant_));
 
   // We only care about the most derived class here.
   this->diamond_obj_ = this->root_poa_->id_to_reference (id.in ());
 
-  id =
-    this->root_poa_->activate_object (&this->left_servant_);
-
-  id =
-    this->root_poa_->activate_object (&this->right_servant_);
+  id = this->root_poa_->activate_object (std::addressof (this->left_servant_));
+  id = this->root_poa_->activate_object (std::addressof (this->right_servant_));
 
   CORBA::String_var str =
     this->orb_->object_to_string (this->diamond_obj_.in ());
 
   ACE_DEBUG ((LM_DEBUG, "Diamond Servant activated:\n %s\n",
-              str.in()));
+              str.in ()));
 
   return 0;
-
 }
 
 int
@@ -81,7 +65,7 @@ Collocation_Test::test_narrow ()
   // Ensure that the smart proxy is the one which is used by registering
   // the user-defined factory. Its necessary to create one on the heap so
   // the lifetime of the factory object can be managed by the framework.
-  Smart_Diamond_Top_Factory *factory = 0;
+  Smart_Diamond_Top_Factory *factory {};
   ACE_NEW_RETURN (factory,
                   Smart_Diamond_Top_Factory,
                   -1);

@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    UnionDef_i.h
- *
- *  UnionDef servant class.
- *
+ *  @file UnionDef_i.h
+ *  @brief UnionDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_UNIONDEF_I_H
 #define TAO_UNIONDEF_I_H
@@ -37,25 +29,23 @@ class TAO_IFRService_Export TAO_UnionDef_i : public virtual TAO_TypedefDef_i,
                                              public virtual TAO_Container_i
 {
 public:
-  /// Constructor
-  TAO_UnionDef_i (TAO_Repository_i *repo);
+  explicit TAO_UnionDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_UnionDef_i ();
+  ~TAO_UnionDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 
   /// Remove the repository entry and its contents.
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual void destroy_i ();
-
-  /// From IDLType_i's pure virtual function.
-  virtual CORBA::TypeCode_ptr type ();
+  void destroy_i () override;
 
   /// From IDLType_i's pure virtual function.
-  virtual CORBA::TypeCode_ptr type_i ();
+  CORBA::TypeCode_ptr type () override;
+
+  /// From IDLType_i's pure virtual function.
+  CORBA::TypeCode_ptr type_i () override;
 
   virtual CORBA::TypeCode_ptr discriminator_type ();
 
@@ -75,14 +65,14 @@ public:
 
   CORBA::UnionMemberSeq *members_i ();
 
-  virtual void members (const CORBA::UnionMemberSeq &members);
+  virtual void members (CORBA::UnionMemberSeq const &members);
 
-  void members_i (const CORBA::UnionMemberSeq &members);
+  void members_i (CORBA::UnionMemberSeq const &members);
 
 private:
   /// Used by members() to get each member's label value.
   void fetch_label (
-    const ACE_Configuration_Section_Key member_key,
+    ACE_Configuration_Section_Key const member_key,
     CORBA::UnionMember &member);
 };
 

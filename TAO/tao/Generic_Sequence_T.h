@@ -55,8 +55,10 @@
  */
 
 #include "tao/Range_Checking_T.h"
+#include <memory>
 
 #include <algorithm>
+#include <utility>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -70,17 +72,16 @@ template<typename T,
 class generic_sequence
 {
 public:
-  typedef T value_type;
-  typedef ALLOCATION_TRAITS allocation_traits;
-  typedef ELEMENT_TRAITS element_traits;
-  typedef range_checking<value_type,true> range;
+  using value_type = T;
+  using allocation_traits = ALLOCATION_TRAITS;
+  using element_traits = ELEMENT_TRAITS;
+  using range = range_checking<value_type, true>;
 
-  /// Default constructor.
   generic_sequence()
     : maximum_(allocation_traits::default_maximum())
     , length_(0)
     , buffer_(allocation_traits::default_buffer_allocation())
-    , release_(buffer_ != 0)
+    , release_(buffer_ != nullptr)
   {
   }
 
@@ -105,14 +106,13 @@ public:
   {
   }
 
-  /// Copy constructor
   generic_sequence(generic_sequence const & rhs)
     : maximum_(0)
     , length_(0)
-    , buffer_(0)
+    , buffer_(nullptr)
     , release_(false)
   {
-    if (rhs.maximum_ == 0 || rhs.buffer_ == 0)
+    if (rhs.maximum_ == 0 || rhs.buffer_ == nullptr)
     {
       maximum_ = rhs.maximum_;
       length_ = rhs.length_;
@@ -130,7 +130,6 @@ public:
     swap(tmp);
   }
 
-  /// Assignment operator
   generic_sequence & operator=(generic_sequence const & rhs)
   {
     generic_sequence tmp(rhs);
@@ -138,7 +137,40 @@ public:
     return * this;
   }
 
-  /// Destructor.
+  generic_sequence (generic_sequence &&rhs)
+    : maximum_ (allocation_traits::default_maximum ())
+    , length_ (0)
+    , buffer_ (nullptr)
+    , release_ (false)
+  {
+    if (rhs.release_)
+      {
+        maximum_ = rhs.maximum_;
+        length_ = rhs.length_;
+        buffer_ = rhs.buffer_;
+        release_ = true;
+        rhs.maximum_ = allocation_traits::default_maximum ();
+        rhs.length_ = 0;
+        rhs.buffer_ = nullptr;
+        rhs.release_ = false;
+      }
+    else
+      {
+        generic_sequence tmp (static_cast<generic_sequence const &> (rhs));
+        this->swap (tmp);
+      }
+  }
+
+  generic_sequence &operator= (generic_sequence &&rhs)
+  {
+    if (this != std::addressof (rhs))
+      {
+        generic_sequence tmp (std::move (rhs));
+        this->swap (tmp);
+      }
+    return *this;
+  }
+
   ~generic_sequence()
   {
     if (release_)
@@ -170,7 +202,7 @@ public:
   {
     if (length <= maximum_)
     {
-      if (buffer_ == 0)
+      if (buffer_ == nullptr)
         {
           buffer_ = allocbuf(maximum_);
           release_ = true;
@@ -255,7 +287,7 @@ public:
    */
   value_type const * get_buffer() const
   {
-    if (buffer_ == 0)
+    if (buffer_ == nullptr)
     {
       buffer_ = allocbuf(maximum_);
       release_ = true;
@@ -295,9 +327,9 @@ public:
   {
     if (orphan && !release_)
     {
-      return 0;
+      return nullptr;
     }
-    if (buffer_ == 0)
+    if (buffer_ == nullptr)
     {
       buffer_ = allocbuf(maximum_);
       if (!orphan)

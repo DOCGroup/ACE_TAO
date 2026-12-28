@@ -1,7 +1,6 @@
 #ifndef SERVICE_CONFIGURATION_PER_ORB_H
 #  define SERVICE_CONFIGURATION_PER_ORB_H
 
-
 #include "ace/Trace.h"
 #include "ace/Service_Config.h"
 
@@ -25,7 +24,6 @@ class ACE_Service_Gestalt_Test : public ACE_Service_Gestalt
     , teardown_ (true)
     {
     };
-
   ~ACE_Service_Gestalt_Test ()
     {
       if (this->teardown_)
@@ -39,6 +37,10 @@ class ACE_Service_Gestalt_Test : public ACE_Service_Gestalt
           ACE_Service_Config::close ();
         }
     };
+  ACE_Service_Gestalt_Test (ACE_Service_Gestalt_Test const &) = delete;
+  ACE_Service_Gestalt_Test (ACE_Service_Gestalt_Test &&) = delete;
+  ACE_Service_Gestalt_Test &operator= (ACE_Service_Gestalt_Test const &) = delete;
+  ACE_Service_Gestalt_Test &operator= (ACE_Service_Gestalt_Test &&) = delete;
 
   size_t command_line_directives_count () const
   {
@@ -63,6 +65,5 @@ class ACE_Service_Gestalt_Test : public ACE_Service_Gestalt
 private:
   bool teardown_;
 };
-
 
 #endif /* SERVICE_CONFIGURATION_PER_ORB_H */

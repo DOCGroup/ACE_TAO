@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "test_i.h"
 #include "ace/ACE.h"
 
@@ -13,20 +12,22 @@ Database_i::~Database_i ()
 
 void
 Database_i::set (Test::Index i,
-                 const Test::OctetSeq& seq,
+                 Test::OctetSeq const &seq,
                  CORBA::Double verification_token,
                  CORBA::Double_out returned_token)
 {
   if (i >= this->max_range_)
+  {
     throw Test::OutOfRange (0, this->max_range_);
+  }
 
   returned_token = verification_token;
 
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
-  CORBA::ULong len = seq.length ();
+  CORBA::ULong const len = seq.length ();
   // CORBA::ULong max = seq.maximum ();
-  ACE_Message_Block *mb = seq.mb ();
-  if (mb == 0)
+  ACE_Message_Block * const mb = seq.mb ();
+  if (mb == nullptr)
     {
       this->elements_[i] = seq;
     }
@@ -43,9 +44,11 @@ Test::OctetSeq*
 Database_i::get (Test::Index i)
 {
   if (i >= this->max_range_)
+  {
     throw Test::OutOfRange (0, this->max_range_);
+  }
 
-  Test::OctetSeq* copy = 0;
+  Test::OctetSeq *copy {};
   ACE_NEW_THROW_EX (copy,
                     Test::OctetSeq (this->elements_[i]),
                     CORBA::NO_MEMORY ());
@@ -56,7 +59,9 @@ CORBA::ULong
 Database_i::get_crc (Test::Index i)
 {
   if (i >= this->max_range_)
+  {
     throw Test::OutOfRange (0, this->max_range_);
+  }
 
   return ACE::crc32 (this->elements_[i].get_buffer (),
                      this->elements_[i].length ());

@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    IRObject_i.h
- *
- *  IRObject servant class.
- *
+ *  @file IRObject_i.h
+ *  @brief IRObject servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_IROBJECT_I_H
 #define TAO_IROBJECT_I_H
@@ -46,16 +38,14 @@ class TAO_Container_i;
 class TAO_IFRService_Export TAO_IRObject_i : public POA_CORBA::IRObject
 {
 public:
-  /// Constructor.
-  TAO_IRObject_i (TAO_Repository_i *repo);
+  explicit TAO_IRObject_i (TAO_Repository_i *repo);
 
-  /// Destructor.
-  virtual ~TAO_IRObject_i ();
+  ~TAO_IRObject_i () override;
 
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 
   /// Pure virtual.
-  virtual void destroy () = 0;
+  void destroy () override = 0;
 
   /// Pure virtual - the unlocked version called by the destroy() wrapper.
   virtual void destroy_i () = 0;

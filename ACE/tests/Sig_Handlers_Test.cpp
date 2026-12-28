@@ -1,17 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    Sig_Handlers_Test.cpp
+ *  @file Sig_Handlers_Test.cpp
  *
- *  This is a simple program that tests whether the ACE_Sig_Handlers
+ *  @brief This is a simple program that tests whether the ACE_Sig_Handlers
  *  class works properly.  To run this test, start the application
  *  and then type ^C.  If everything is working properly the test
  *  will shutdown gracefully.
  *
  *  @author Douglas C. Schmidt <schmidt@dre.vanderbilt.edu> and Andreas Drescher <ace at anticat dot ch>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Reactor.h"
@@ -21,15 +17,16 @@
 #include "ace/Signal.h"
 #include "ace/Assert.h"
 #include "ace/SString.h"
+#include <memory>
 
 
 class Test_SIGINT_Handler : public ACE_Event_Handler
 {
 public:
-  Test_SIGINT_Handler (ACE_Reactor *reactor, const char *message)
+  Test_SIGINT_Handler (ACE_Reactor *reactor, char const *message)
     : message_ (message)
   {
-    int result = reactor->register_handler (SIGINT, this);
+    int const result = reactor->register_handler (SIGINT, this);
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT("Main::Test_SIGINT_Handler (%u) - Result %i\n"),
                 this,
@@ -69,7 +66,7 @@ class Test_SIGINT_Shutdown_Handler : public ACE_Event_Handler
 public:
   Test_SIGINT_Shutdown_Handler (ACE_Reactor *reactor)
   {
-    int result = reactor->register_handler (SIGINT, this);
+    int const result = reactor->register_handler (SIGINT, this);
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT("Main::Test_SIGINT_Shutdown_Handler (%u) - Result %i\n"),
                 this,
@@ -94,8 +91,8 @@ run_main (int, ACE_TCHAR *[])
 
   ACE_Sig_Handlers multi_handlers;
   ACE_Select_Reactor reactor_impl (&multi_handlers);
-  ACE_Reactor reactor (&reactor_impl);
-  ACE_Reactor::instance (&reactor);
+  ACE_Reactor reactor (std::addressof (reactor_impl));
+  ACE_Reactor::instance (std::addressof (reactor));
 
   // Create a bevy of handlers.
 
@@ -115,7 +112,9 @@ run_main (int, ACE_TCHAR *[])
     {
       ACE_DEBUG ((LM_DEBUG,"\nwaiting for SIGINT\n"));
       if (ACE_Reactor::instance ()->handle_events () == -1)
+      {
         ACE_ERROR ((LM_ERROR,"%p\n","handle_events"));
+      }
     }
 
   ACE_END_TEST;

@@ -1,4 +1,3 @@
-
 #ifndef SLEEP_SERVICE_H
 #define SLEEP_SERVICE_H
 #include /**/ "ace/pre.h"
@@ -10,13 +9,15 @@ class Sleep_Service
   : public virtual POA_Test::Sleep_Service
 {
 public:
-  /// Constructor
   Sleep_Service (CORBA::ORB_ptr orb);
+  Sleep_Service (Sleep_Service const&) = delete;
+  Sleep_Service (Sleep_Service&&) = delete;
+  Sleep_Service& operator= (Sleep_Service const&) = delete;
+  Sleep_Service& operator= (Sleep_Service&&) = delete;
 
-  // = The skeleton methods
-  virtual void go_to_sleep (CORBA::ULong microseconds);
+  void go_to_sleep (CORBA::ULong microseconds) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

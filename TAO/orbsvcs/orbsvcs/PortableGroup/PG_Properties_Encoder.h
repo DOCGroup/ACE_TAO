@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    PG_Properties_Encoder.h
- *
- *  This file declares a class to help manage PortableGroup::Properties
- *
+ *  @file PG_Properties_Encoder.h
+ *  @brief This file declares a class to help manage PortableGroup::Properties
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 #ifndef TAO_PG_PROPERTIES_ENCODER_H
 #define TAO_PG_PROPERTIES_ENCODER_H
 
@@ -47,29 +41,31 @@ namespace TAO_PG
       ACE_CString name_;
       PortableGroup::Value value_;
       NamedValue ();
-      NamedValue (const ACE_CString & name, const PortableGroup::Value & value);
-      NamedValue (const NamedValue & rhs);
-      NamedValue & operator = (const NamedValue & rhs);
+      NamedValue (ACE_CString const & name, PortableGroup::Value const & value);
+      NamedValue (NamedValue const & rhs);
+      NamedValue & operator = (NamedValue const & rhs);
       /// Meaningless method to keep ACE_Vector happy
-      bool operator == (const NamedValue &rhs) const;
+      bool operator == (NamedValue const &rhs) const;
       /// Meaningless method to keep ACE_Vector happy
-      bool operator != (const NamedValue &rhs) const;
+      bool operator != (NamedValue const &rhs) const;
     };
-    typedef ACE_Vector<NamedValue, 10> NamedValueVec;
+    using NamedValueVec = ACE_Vector<NamedValue, 10>;
 
   public:
+    Properties_Encoder (const Properties_Encoder & rhs) = delete;
+    Properties_Encoder & operator = (const Properties_Encoder & rhs) = delete;
     /**
      * Construct an empty set of properties.
      */
     Properties_Encoder ();
-
-    /// standard destructor
     ~Properties_Encoder () = default;
+    Properties_Encoder (Properties_Encoder &&) = delete;
+    Properties_Encoder &operator= (Properties_Encoder &&) = delete;
 
     /**
      * add a name/value property to the Properties_Encoder.
      */
-    void add (const char * name, const PortableGroup::Value & value);
+    void add (char const * name, PortableGroup::Value const & value);
 
     /**
      * Encode all properties in this Properties_Encoder into a PortableGroup::Properties.
@@ -77,9 +73,6 @@ namespace TAO_PG
      */
     void encode (PortableGroup::Properties * property_set) const;
 
-  private:
-    Properties_Encoder (const Properties_Encoder & rhs) = delete;
-    Properties_Encoder & operator = (const Properties_Encoder & rhs) = delete;
   private:
     NamedValueVec values_;
   };

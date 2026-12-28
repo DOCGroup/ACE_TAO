@@ -1,4 +1,5 @@
 #include "orbsvcs/Naming/Persistent_Naming_Context.h"
+#include <cstring>
 #include "orbsvcs/Naming/Persistent_Context_Index.h"
 #include "orbsvcs/Naming/Bindings_Iterator_T.h"
 #include "ace/OS_NS_stdio.h"
@@ -8,12 +9,14 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 int
-TAO_Persistent_Bindings_Map::unbind (const char *id, const char *kind)
+TAO_Persistent_Bindings_Map::unbind (char const *id, char const *kind)
 {
   TAO_Persistent_ExtId name (id, kind);
   TAO_Persistent_IntId entry;
   if (this->map_->unbind (name, entry, this->allocator_) != 0)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       // Free up the memory we allocated in shared_bind().  Note that
@@ -26,8 +29,8 @@ TAO_Persistent_Bindings_Map::unbind (const char *id, const char *kind)
 }
 
 int
-TAO_Persistent_Bindings_Map::bind (const char *id,
-                                   const char *kind,
+TAO_Persistent_Bindings_Map::bind (char const *id,
+                                   char const *kind,
                                    CORBA::Object_ptr obj,
                                    CosNaming::BindingType type)
 {
@@ -35,8 +38,8 @@ TAO_Persistent_Bindings_Map::bind (const char *id,
 }
 
 int
-TAO_Persistent_Bindings_Map::rebind (const char *id,
-                                     const char *kind,
+TAO_Persistent_Bindings_Map::rebind (char const *id,
+                                     char const *kind,
                                      CORBA::Object_ptr obj,
                                      CosNaming::BindingType type)
 {
@@ -44,8 +47,8 @@ TAO_Persistent_Bindings_Map::rebind (const char *id,
 }
 
 int
-TAO_Persistent_Bindings_Map::find (const char *id,
-                                   const char *kind,
+TAO_Persistent_Bindings_Map::find (char const *id,
+                                   char const *kind,
                                    CORBA::Object_ptr & obj,
                                    CosNaming::BindingType &type)
 {
@@ -53,7 +56,9 @@ TAO_Persistent_Bindings_Map::find (const char *id,
   TAO_Persistent_IntId entry;
 
   if (this->map_->find (name, entry, this->allocator_) != 0)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       obj = orb_->string_to_object (entry.ref_);
@@ -64,15 +69,13 @@ TAO_Persistent_Bindings_Map::find (const char *id,
 }
 
 TAO_Persistent_Bindings_Map::TAO_Persistent_Bindings_Map (CORBA::ORB_ptr orb)
-  : allocator_ (0),
-    map_ (0),
+  : allocator_ (nullptr),
+    map_ (nullptr),
     orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
-TAO_Persistent_Bindings_Map::~TAO_Persistent_Bindings_Map ()
-{
-}
+TAO_Persistent_Bindings_Map::~TAO_Persistent_Bindings_Map () = default;
 
 void
 TAO_Persistent_Bindings_Map::destroy ()
@@ -105,17 +108,21 @@ TAO_Persistent_Bindings_Map::open (size_t hash_table_size, ACE_Allocator *alloc)
   allocator_ = alloc;
 
   // Use allocator to allocate space for the hash map.
-  void *hash_map = 0;
+  void *hash_map {};
   size_t map_size = sizeof (HASH_MAP);
   hash_map = this->allocator_->malloc (map_size);
 
   // If allocation failed ...
-  if (hash_map == 0)
+  if (hash_map == nullptr)
+  {
     return -1;
+  }
 
   // Initialize allocated hash map through placement new.
   if (open_helper (hash_table_size, hash_map) == -1)
+  {
     this->allocator_->free (hash_map);
+  }
 
   return 0;
 }
@@ -136,8 +143,8 @@ TAO_Persistent_Bindings_Map::set (HASH_MAP *map, ACE_Allocator *alloc)
 }
 
 int
-TAO_Persistent_Bindings_Map::shared_bind (const char * id,
-                                          const char * kind,
+TAO_Persistent_Bindings_Map::shared_bind (char const *id,
+                                          char const *kind,
                                           CORBA::Object_ptr obj,
                                           CosNaming::BindingType type,
                                           int rebind)
@@ -147,15 +154,17 @@ TAO_Persistent_Bindings_Map::shared_bind (const char * id,
 
   // Calculate and allocate the memory we need to store this name to
   // object binding.
-  size_t id_len = ACE_OS::strlen (id) + 1;
-  size_t kind_len = ACE_OS::strlen (kind) + 1;
-  size_t ref_len = ACE_OS::strlen (ref.in ()) + 1;
-  size_t total_len = id_len + kind_len + ref_len;
-  char *ptr = (char *) this->allocator_->malloc (total_len);
+  size_t const id_len = std::strlen (id) + 1;
+  size_t const kind_len = std::strlen (kind) + 1;
+  size_t const ref_len = std::strlen (ref.in ()) + 1;
+  size_t const total_len = id_len + kind_len + ref_len;
+  char *ptr = static_cast<char *> (this->allocator_->malloc (total_len));
 
   // Allocation failed - bail out.
-  if (ptr == 0)
-    return -1;
+  if (ptr == nullptr)
+    {
+      return -1;
+    }
 
   // Allocation succeded - place the data into the allocated memory
   // and procceed.
@@ -166,9 +175,9 @@ TAO_Persistent_Bindings_Map::shared_bind (const char * id,
       char * ref_ptr = ptr;
       char * id_ptr =  ptr + ref_len;
       char * kind_ptr = ptr + ref_len + id_len;
-      ACE_OS::strcpy (ref_ptr, ref.in ());
-      ACE_OS::strcpy (id_ptr, id);
-      ACE_OS::strcpy (kind_ptr, kind);
+      std::strcpy (ref_ptr, ref.in ());
+      std::strcpy (id_ptr, id);
+      std::strcpy (kind_ptr, kind);
 
       TAO_Persistent_ExtId new_name (id_ptr, kind_ptr);
       TAO_Persistent_IntId new_entry (ref_ptr, type);
@@ -184,7 +193,7 @@ TAO_Persistent_Bindings_Map::shared_bind (const char * id,
             {
               // Entry already existed so bind failed. Free our
               // dynamically allocated  memory.
-              this->allocator_->free ((void *) ptr);
+              this->allocator_->free (ptr);
               return result;
             }
         }
@@ -199,13 +208,17 @@ TAO_Persistent_Bindings_Map::shared_bind (const char * id,
                                 old_entry,
                                 this->allocator_) == 0
               && type != old_entry.type_)
-            result = -2;
+            {
+              result = -2;
+            }
 
           // If types match, perform rebind.
           else
-            result = this->map_->rebind (new_name, new_entry,
-                                         old_name, old_entry,
-                                         this->allocator_);
+            {
+              result = this->map_->rebind (new_name, new_entry,
+                                           old_name, old_entry,
+                                           this->allocator_);
+            }
           if (result == 1)
             {
               // Free up the old binding's memory, if it was replaced.
@@ -219,27 +232,31 @@ TAO_Persistent_Bindings_Map::shared_bind (const char * id,
       // Check for failures, and clean up dynamically allocated memory
       // if necessary.
       if (result < 0)
-        this->allocator_->free ((void *) ptr);
+        {
+          this->allocator_->free (ptr);
+        }
 
       else
-        // If bind() or rebind() succeeded, they will automatically sync
-        // up the map manager entry.  However, we must sync up our
-        // name/value memory.
-        this->allocator_->sync (ptr, total_len);
+        {
+          // If bind() or rebind() succeeded, they will automatically sync
+          // up the map manager entry.  However, we must sync up our
+          // name/value memory.
+          this->allocator_->sync (ptr, total_len);
+        }
 
       return result;
     }
 }
 
 TAO_Persistent_Naming_Context::TAO_Persistent_Naming_Context (PortableServer::POA_ptr poa,
-                                                              const char *poa_id,
+                                                              char const *poa_id,
                                                               TAO_Persistent_Context_Index *context_index,
                                                               HASH_MAP *map,
                                                               ACE_UINT32 *counter)
   : TAO_Hash_Naming_Context (poa,
                              poa_id),
     counter_ (counter),
-    persistent_context_ (0),
+    persistent_context_ (nullptr),
     index_ (context_index)
 {
   ACE_NEW (this->persistent_context_,
@@ -250,8 +267,10 @@ TAO_Persistent_Naming_Context::TAO_Persistent_Naming_Context (PortableServer::PO
 
   // If a map was provided (i.e., not defaulted) then set it in the
   // persistent_context_
-  if (map != 0)
+  if (map != nullptr)
+  {
     persistent_context_->set (map, index_->allocator ());
+  }
 }
 
 int
@@ -284,7 +303,7 @@ TAO_Persistent_Naming_Context::set_cleanup_level (int level)
 
 CosNaming::NamingContext_ptr
 TAO_Persistent_Naming_Context::make_new_context (PortableServer::POA_ptr poa,
-                                                 const char *poa_id,
+                                                 char const *poa_id,
                                                  size_t context_size,
                                                  TAO_Persistent_Context_Index * ind)
 {
@@ -298,15 +317,19 @@ TAO_Persistent_Naming_Context::make_new_context (PortableServer::POA_ptr poa,
     poa_id);
 
   // Verify that a context implementation was created. If not, throw an exception
-  if (context_impl == 0)
+  if (context_impl == nullptr)
+  {
     throw CORBA::NO_MEMORY ();
+  }
 
   // Put <context_impl> into the unique pointer temporarily, in case next
   // allocation fails.
   std::unique_ptr<TAO_Persistent_Naming_Context> temp (context_impl);
 
   if (context_impl->init (context_size) == -1)
+  {
     throw CORBA::NO_MEMORY ();
+  }
 
   // Insure appropriate cleanup in case of exception conditions ahead.
   context_impl->set_cleanup_level (1);
@@ -315,12 +338,14 @@ TAO_Persistent_Naming_Context::make_new_context (PortableServer::POA_ptr poa,
   if (ind->bind (context_impl->poa_id_.c_str (),
                  context_impl->counter_,
                  context_impl->persistent_context_->map ()) == -1)
+  {
     throw CORBA::INTERNAL ();
+  }
 
   // Insure appropriate cleanup in case of exception conditions ahead.
   context_impl->set_cleanup_level (2);
 
-  TAO_Naming_Context *context = 0;
+  TAO_Naming_Context *context {};
   ACE_NEW_THROW_EX (context,
                     TAO_Naming_Context (context_impl),
                     CORBA::NO_MEMORY ());
@@ -354,7 +379,9 @@ TAO_Persistent_Naming_Context::new_context ()
   // Check to make sure this object didn't have <destroy> method
   // invoked on it.
   if (this->destroyed_)
+  {
     throw CORBA::OBJECT_NOT_EXIST ();
+  }
 
   // Generate a POA id for the new context.
   char poa_id[BUFSIZ];
@@ -387,10 +414,12 @@ TAO_Persistent_Naming_Context::list (CORBA::ULong how_many,
   // Check to make sure this object didn't have <destroy> method
   // invoked on it.
   if (this->destroyed_)
+  {
     throw CORBA::OBJECT_NOT_EXIST ();
+  }
 
   // Dynamically allocate hash map iterator.
-  HASH_MAP::ITERATOR *hash_iter = 0;
+  HASH_MAP::ITERATOR *hash_iter {};
   ACE_NEW_THROW_EX (hash_iter,
                     HASH_MAP::ITERATOR
                     (*persistent_context_->map ()),
@@ -402,28 +431,34 @@ TAO_Persistent_Naming_Context::list (CORBA::ULong how_many,
 
   // Silliness below is required because of broken old g++!!!  E.g.,
   // without it, we could have just said HASH_MAP::ITERATOR everywhere we use ITER_DEF.
-  typedef ACE_Hash_Map_With_Allocator<TAO_Persistent_ExtId, TAO_Persistent_IntId>::ITERATOR ITER_DEF;
-  typedef ACE_Hash_Map_With_Allocator<TAO_Persistent_ExtId, TAO_Persistent_IntId>::ENTRY ENTRY_DEF;
+  using ITER_DEF = ACE_Hash_Map_With_Allocator<TAO_Persistent_ExtId,
+                                                TAO_Persistent_IntId>::ITERATOR;
+  using ENTRY_DEF = ACE_Hash_Map_With_Allocator<TAO_Persistent_ExtId,
+                                                 TAO_Persistent_IntId>::ENTRY;
 
   // Typedef to the type of BindingIterator servant for ease of use.
-  typedef TAO_Bindings_Iterator<ITER_DEF, ENTRY_DEF> ITER_SERVANT;
+  using ITER_SERVANT = TAO_Bindings_Iterator<ITER_DEF, ENTRY_DEF>;
 
   // A pointer to BindingIterator servant.
-  ITER_SERVANT *bind_iter = 0;
+  ITER_SERVANT *bind_iter {};
 
   // Number of bindings that will go into the BindingList.
   CORBA::ULong n;
 
   // Calculate number of bindings that will go into bl.
   if (this->context_->current_size () > how_many)
-    n = how_many;
+    {
+      n = how_many;
+    }
   else
-    n = static_cast<CORBA::ULong> (this->context_->current_size ());
+    {
+      n = static_cast<CORBA::ULong> (this->context_->current_size ());
+    }
 
   // Use hash iterator to populate a BindingList with bindings.
   bl->length (n);
 
-  ENTRY_DEF *hash_entry = 0;
+  ENTRY_DEF *hash_entry {};
   {
     // Obtain a lock before we proceed with the operation.
     ACE_READ_GUARD_THROW_EX (TAO_SYNCH_RW_MUTEX,
@@ -431,13 +466,15 @@ TAO_Persistent_Naming_Context::list (CORBA::ULong how_many,
                              this->lock_,
                              CORBA::INTERNAL ());
 
-    for (CORBA::ULong i = 0; i < n; i++)
+    for (CORBA::ULong i {}; i < n; i++)
       {
         hash_iter->next (hash_entry);
         hash_iter->advance ();
 
         if (ITER_SERVANT::populate_binding (hash_entry, bl[i]) == 0)
+        {
           throw CORBA::NO_MEMORY();
+        }
       }
   }
   // Now we are done with the BindingsList, and we can follow up on
@@ -445,7 +482,9 @@ TAO_Persistent_Naming_Context::list (CORBA::ULong how_many,
 
   // If we do not need to pass back BindingIterator.
   if (this->context_->current_size () <= how_many)
-    return;
+    {
+      return;
+    }
   else
     {
       // Create a BindingIterator for return.

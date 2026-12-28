@@ -35,10 +35,12 @@ TAO_RT_Transport_Descriptor::duplicate ()
   // Get a copy of the underlying endpoint
   TAO_Endpoint *endpoint =
     this->endpoint_->duplicate ();
-  if (endpoint == 0)
-    return 0;
+  if (endpoint == nullptr)
+  {
+    return nullptr;
+  }
 
-  TAO_RT_Transport_Descriptor *new_descriptor = 0;
+  TAO_RT_Transport_Descriptor *new_descriptor = nullptr;
 
   ACE_NEW_RETURN (new_descriptor,
                   TAO_RT_Transport_Descriptor (endpoint, 1),
@@ -48,8 +50,8 @@ TAO_RT_Transport_Descriptor::duplicate ()
   TAO_RT_Transport_Descriptor_Property *current_property =
     this->property_list_;
 
-  TAO_RT_Transport_Descriptor_Property *current_new_property = 0;
-  TAO_RT_Transport_Descriptor_Property *new_property = 0;
+  TAO_RT_Transport_Descriptor_Property *current_new_property {};
+  TAO_RT_Transport_Descriptor_Property *new_property {};
 
   while (current_property)
     {
@@ -57,10 +59,14 @@ TAO_RT_Transport_Descriptor::duplicate ()
         current_property->duplicate ();
 
       // Note that we cannot use <insert> because that will reverse the stack.
-      if (new_descriptor->property_list_ == 0)
-        new_descriptor->property_list_ = new_property;
-      else if (current_new_property != 0)
-        current_new_property->next_ = new_property;
+      if (new_descriptor->property_list_ == nullptr)
+        {
+          new_descriptor->property_list_ = new_property;
+        }
+      else if (current_new_property != nullptr)
+        {
+          current_new_property->next_ = new_property;
+        }
 
       current_new_property = new_property;
       current_property = current_property->next_;
@@ -70,17 +76,21 @@ TAO_RT_Transport_Descriptor::duplicate ()
 }
 
 CORBA::Boolean
-TAO_RT_Transport_Descriptor::is_equivalent (const TAO_Transport_Descriptor_Interface *other_prop)
+TAO_RT_Transport_Descriptor::is_equivalent (TAO_Transport_Descriptor_Interface const *other_prop)
 {
-  const TAO_RT_Transport_Descriptor *rhs =
-    dynamic_cast<const TAO_RT_Transport_Descriptor*> (other_prop);
+  TAO_RT_Transport_Descriptor const *rhs =
+    dynamic_cast<TAO_RT_Transport_Descriptor const *> (other_prop);
 
-  if (rhs == 0)
+  if (rhs == nullptr)
+  {
     return false;
+  }
 
   // Check if endpoint is equivalent.
   if (this->endpoint_->is_equivalent (rhs->endpoint_) == 0)
+  {
     return false;
+  }
 
   // Check the property_list_.
   TAO_RT_Transport_Descriptor_Property *current =
@@ -91,11 +101,15 @@ TAO_RT_Transport_Descriptor::is_equivalent (const TAO_Transport_Descriptor_Inter
 
   while (current || rhs_current)
     {
-      if (rhs_current == 0 || current == 0)
+      if (rhs_current == nullptr || current == nullptr)
+      {
         return false;
+      }
 
       if (current->is_equivalent (rhs_current) == 0)
+      {
         return false;
+      }
 
       current = current->next_;
       rhs_current = rhs_current->next_;

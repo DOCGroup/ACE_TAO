@@ -1,6 +1,5 @@
 /**
  * @file BidirStreamBuffer.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 
@@ -40,33 +39,32 @@ namespace ACE
         * any streamed connection that can be represented by a stream
         * handler.
         */
-        template <class ACE_CHAR_T, class STREAM_HANDLER, class TR = std::char_traits<ACE_CHAR_T> >
+        template <class ACE_CHAR_T, class STREAM_HANDLER, class TR = std::char_traits<ACE_CHAR_T>>
         class BasicBidirStreamBuffer
           : public std::basic_streambuf<ACE_CHAR_T, TR>
           {
             public:
               // useful traits
-              typedef std::basic_streambuf<ACE_CHAR_T, TR> base_type;
-              typedef std::basic_ios<ACE_CHAR_T, TR> ios_type;
-              typedef ACE_CHAR_T char_type;
-              typedef TR char_traits;
-              typedef typename base_type::int_type int_type;
-              typedef typename base_type::pos_type pos_type;
-              typedef typename base_type::off_type off_type;
-              typedef typename ios_type::openmode openmode;
-              typedef StreamInterceptorBase<char_type, char_traits> interceptor_type;
+              using base_type = std::basic_streambuf<ACE_CHAR_T, TR>;
+              using ios_type = std::basic_ios<ACE_CHAR_T, TR>;
+              using char_type = ACE_CHAR_T;
+              using char_traits = TR;
+              using int_type = typename base_type::int_type;
+              using pos_type = typename base_type::pos_type;
+              using off_type = typename base_type::off_type;
+              using openmode = typename ios_type::openmode;
+              using interceptor_type = StreamInterceptorBase<char_type, char_traits>;
 
-              /// Constructor
               BasicBidirStreamBuffer (STREAM_HANDLER* sh, std::streamsize bufsz, openmode mode);
+              ~BasicBidirStreamBuffer () override;
+              BasicBidirStreamBuffer (BasicBidirStreamBuffer &&) = delete;
+              BasicBidirStreamBuffer &operator= (BasicBidirStreamBuffer &&) = delete;
 
-              /// Destructor
-              virtual ~BasicBidirStreamBuffer ();
+              int_type overflow (int_type c) override;
+              int_type underflow () override;
+              int sync () override;
 
-              virtual int_type overflow (int_type c);
-              virtual int_type underflow ();
-              virtual int sync ();
-
-              const STREAM_HANDLER& stream () const;
+              STREAM_HANDLER const& stream () const;
 
               void close_stream ();
 
@@ -82,7 +80,7 @@ namespace ACE
             private:
               virtual int read_from_stream (char_type* buffer, std::streamsize length);
 
-              virtual int write_to_stream (const char_type* buffer, std::streamsize length);
+              virtual int write_to_stream (char_type const* buffer, std::streamsize length);
 
               int flush_buffer ();
 
@@ -90,6 +88,7 @@ namespace ACE
               std::unique_ptr<char_type[]> read_buffer_;
               std::unique_ptr<char_type[]> write_buffer_;
               openmode        mode_;
+              /// Stream retained with the handler's ACE reference count.
               STREAM_HANDLER *stream_;
               interceptor_type* interceptor_;
 
@@ -109,15 +108,17 @@ namespace ACE
           : public BasicBidirStreamBuffer<char, STREAM_HANDLER>
           {
             public:
-              typedef BasicBidirStreamBuffer< char, STREAM_HANDLER> super;
-              typedef typename super::openmode openmode;
+              using super = BasicBidirStreamBuffer<char, STREAM_HANDLER>;
+              using openmode = typename super::openmode;
 
               BidirStreamBuffer (STREAM_HANDLER* sh, std::streamsize bufsz, openmode mode);
               virtual ~BidirStreamBuffer ();
+              BidirStreamBuffer (BidirStreamBuffer &&) = delete;
+              BidirStreamBuffer &operator= (BidirStreamBuffer &&) = delete;
 
             private:
-              BidirStreamBuffer(const BidirStreamBuffer&);
-              BidirStreamBuffer& operator = (const BidirStreamBuffer&);
+              BidirStreamBuffer(BidirStreamBuffer const&);
+              BidirStreamBuffer& operator = (BidirStreamBuffer const&);
           };
       }
   }

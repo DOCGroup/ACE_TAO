@@ -1,7 +1,4 @@
-// -*- C++ -*-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-// ****************************************************************
 
 template<>
 ACE_INLINE
@@ -15,8 +12,6 @@ CORBA::is_nil<> (CORBA::Object_ptr obj)
 
   return CORBA::Object::is_nil_i (obj);
 }
-
-// ****************************************************************
 
 ACE_INLINE
 CORBA::Object::Object (int)
@@ -74,7 +69,7 @@ CORBA::Object::steal_ior ()
   return this->ior_._retn ();
 }
 
-ACE_INLINE const IOP::IOR &
+ACE_INLINE IOP::IOR const &
 CORBA::Object::ior () const
 {
   return this->ior_.in ();

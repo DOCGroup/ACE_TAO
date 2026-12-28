@@ -13,41 +13,39 @@
 class TAO_IDL_FE_Export AST_Annotation_Decl : public virtual AST_Structure
 {
 public:
-  AST_Annotation_Decl (UTL_ScopedName *name);
-
-  virtual ~AST_Annotation_Decl ();
+  AST_Annotation_Decl () = delete;
+  explicit AST_Annotation_Decl (UTL_ScopedName *name);
+  ~AST_Annotation_Decl () override;
 
   /// AST Dumping
-  virtual void dump (ACE_OSTREAM_TYPE &o);
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
   /// Cleanup
-  virtual void destroy ();
+  void destroy () override;
 
   static AST_Decl::NodeType const NT;
 
-  /**
-   * Work around for AST node lookup, so that annotations do not conflict with
-   * other IDL types and variables that have the same name. This is done by
-   * prepending '@' to all annotation names.
-   */
-  ///{
+  /// @name Escape annotation names
+  /// Avoid AST lookup conflicts with IDL types and variables of the same name
+  /// by prepending '@' to annotation names.
+  /// @{
   static void escape_name (Identifier *name);
   static void escape_name (UTL_ScopedName *name);
-  ///}
+  /// @}
 
-  virtual bool annotatable () const;
+  bool annotatable () const override;
 
-  virtual AST_Annotation_Member *fe_add_annotation_member (
-    AST_Annotation_Member *annotation_member);
+  AST_Annotation_Member *fe_add_annotation_member (
+    AST_Annotation_Member *annotation_member) override;
 
-  virtual AST_Constant *fe_add_constant (AST_Constant *t);
+  AST_Constant *fe_add_constant (AST_Constant *t) override;
 
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
   /**
    * Should AMI visit this node? (NO)
    */
-  virtual bool ami_visit ();
+  bool ami_visit () const override;
 };
 
 #endif

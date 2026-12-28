@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file     test_i.h
- *
- *   Defines test_i class for the test interface
- *
+ *  @file test_i.h
+ *   @brief Defines test_i class for the test interface
  *  @author  Irfan Pyarali and Michael Kircher
  */
-//=============================================================================
-
 
 #include "testS.h"
 
@@ -21,16 +16,20 @@ public:
                 PortableServer::POA_ptr poa,
                 ServantActivator &activator,
                 CORBA::Long value);
+  test_i (test_i const &) = delete;
+  test_i &operator= (test_i const &) = delete;
+  test_i (test_i &&) = delete;
+  test_i &operator= (test_i &&) = delete;
 
-  virtual CORBA::Long doit ();
+  CORBA::Long doit () override;
 
-  // Setup forwarding
-  virtual void forward ();
+  /// Setup forwarding
+  void forward () override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
   /// Returns the default POA for this servant.
-  virtual PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
 protected:
   CORBA::ORB_var orb_;

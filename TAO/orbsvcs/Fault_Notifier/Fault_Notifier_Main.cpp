@@ -1,16 +1,13 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file    Fault_Notifier_Main.cpp
+ *  @file Fault_Notifier_Main.cpp
  *
- *  This file is part of Fault Tolerant CORBA.
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  This file provides the main routine for a process that
  *  implements the FaultNotifier interface and manages
  *  a set of FaultNotifiers.
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 
 #include "tao/Utils/Server_Main.h"
 #include "FT_Notifier_i.h"

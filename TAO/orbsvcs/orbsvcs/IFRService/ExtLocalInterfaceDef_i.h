@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    ExtLocalInterfaceDef_i.h
- *
- *  ExtLocalInterfaceDef_i servant class.
- *
+ *  @file ExtLocalInterfaceDef_i.h
+ *  @brief ExtLocalInterfaceDef_i servant class.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_EXTLOCALINTERFACEDEF_I_H
 #define TAO_EXTLOCALINTERFACEDEF_I_H
@@ -31,24 +23,17 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+/// Mixes IDL3 attribute exception support into local interface definitions.
 class TAO_IFRService_Export TAO_ExtLocalInterfaceDef_i
   : public virtual TAO_LocalInterfaceDef_i,
     public virtual TAO_InterfaceAttrExtension_i
 {
-  // = TITLE
-  //    TAO_ExtLocaltInterfaceDef_i
-  //
-  // = DESCRIPTION
-  //    Mixes in IDL3 attribute exceptions.
-  //
 public:
-  /// Constructor
-  TAO_ExtLocalInterfaceDef_i (TAO_Repository_i *repo);
+  explicit TAO_ExtLocalInterfaceDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_ExtLocalInterfaceDef_i ();
+  ~TAO_ExtLocalInterfaceDef_i () override;
 
-  virtual void destroy ();
+  void destroy () override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

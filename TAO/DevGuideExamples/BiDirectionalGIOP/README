@@ -17,10 +17,3 @@ connection the server will crash itself.
 
 Each time the client recieves a callback, it outputs:
 Callback method called.
-
-
-
-
-
-
-

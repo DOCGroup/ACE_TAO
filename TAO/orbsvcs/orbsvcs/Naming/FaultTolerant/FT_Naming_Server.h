@@ -1,17 +1,13 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    FT_Naming_Server.h
+ *  @file FT_Naming_Server.h
  *
  *
- *    Implement functionality necessary for fault tolerant naming service.
+ *    @brief Implement functionality necessary for fault tolerant naming service.
  *    Adds support for Object Group Manager interfaces as well.  This class
  *    extends the TAO_Naming_Server.
  *
  *  @author Kevin Stanley
  */
-//=============================================================================
 //
 
 #ifndef TAO_FT_NAMING_SERVER_H
@@ -32,6 +28,10 @@ class TAO_FT_Naming_Server;
 class TAO_FTNS_Notifier : public ACE_Event_Handler
 {
 public:
+  TAO_FTNS_Notifier (TAO_FTNS_Notifier const &) = delete;
+  TAO_FTNS_Notifier (TAO_FTNS_Notifier &&) = delete;
+  TAO_FTNS_Notifier &operator= (TAO_FTNS_Notifier const &) = delete;
+  TAO_FTNS_Notifier &operator= (TAO_FTNS_Notifier &&) = delete;
   TAO_FTNS_Notifier (TAO_FT_Naming_Server &owner, bool iors);
 
   int handle_exception (ACE_HANDLE) override;
@@ -39,7 +39,6 @@ public:
   TAO_FT_Naming_Server &owner_;
   bool iors_;
 };
-
 
 /**
  * @class TAO_FT_Naming_Server
@@ -55,18 +54,22 @@ public:
 class TAO_FtNaming_Export TAO_FT_Naming_Server : public TAO_Naming_Server
 {
 public:
+  TAO_FT_Naming_Server (TAO_FT_Naming_Server const &) = delete;
+  TAO_FT_Naming_Server (TAO_FT_Naming_Server &&) = delete;
+  TAO_FT_Naming_Server &operator= (TAO_FT_Naming_Server const &) = delete;
+  TAO_FT_Naming_Server &operator= (TAO_FT_Naming_Server &&) = delete;
   friend class TAO_FTNS_Notifier;
 
   TAO_FT_Naming_Server ();
 
   /// Initialize the Naming Service and Object Group Manager with the command line
   /// arguments and the ORB. Overrridden from TAO_Naming_Server
-  virtual int init_with_orb (int , ACE_TCHAR * [], CORBA::ORB_ptr orb);
+  int init_with_orb (int, ACE_TCHAR *[], CORBA::ORB_ptr orb) override;
 
   /**
    * Accessors and mutators for object references.
    */
-  /// Returns a <NamingContext_ptr> for the root Naming Context.
+  /// Returns a @c CosNaming::NamingContext_ptr for the root Naming Context.
   CosNaming::NamingContext_ptr my_root_context () const;
   CosNaming::NamingContext_ptr ft_root_context () const;
 
@@ -93,18 +96,17 @@ public:
 
   /// Overridden parse operation. Only allows options supported by the FT_Naming_Server
   /// and adds options for the object group manager
-  virtual int parse_args (int argc,
-                          ACE_TCHAR *argv[]);
+  int parse_args (int argc,
+                  ACE_TCHAR *argv[]) override;
 
   /// Factory method to create a naming context factory for use with
   /// the -u and -r options.
-  virtual TAO_Storable_Naming_Context_Factory *
-    storable_naming_context_factory (size_t context_size);
+  TAO_Storable_Naming_Context_Factory *storable_naming_context_factory (
+    size_t context_size) override;
 
   /// Factory method to create a naming context factory for use with
   /// the -f option.
-  virtual TAO_Persistent_Naming_Context_Factory *
-    persistent_naming_context_factory ();
+  TAO_Persistent_Naming_Context_Factory *persistent_naming_context_factory () override;
 
   /// Returns the IOR of the replication manager.
   char* replicator_ior ();
@@ -113,27 +115,26 @@ public:
   char * naming_manager_ior ();
 
   virtual int update_object_group (
-    const ::FT_Naming::ObjectGroupUpdate & group_info);
+    ::FT_Naming::ObjectGroupUpdate const & group_info);
 
   virtual int update_naming_context (
-    const ::FT_Naming::NamingContextUpdate & naming_context);
+    ::FT_Naming::NamingContextUpdate const & naming_context);
 
-  void update_ior (FT_Naming::EntityKind, const CORBA::Object_ptr);
-  void combine_iors (FT_Naming::EntityKind, const CORBA::Object_ptr);
+  void update_ior (FT_Naming::EntityKind, CORBA::Object_ptr const);
+  void combine_iors (FT_Naming::EntityKind, CORBA::Object_ptr const);
 
-  const ACE_CString & ft_endpoint ();
-  const ACE_Time_Value & ft_update_delay ();
+  ACE_CString const & ft_endpoint ();
+  ACE_Time_Value const & ft_update_delay ();
 
   /// Destroy the child POAs created in @c init_with_orb,
   /// @c init_naming_manager_with_orb, and
   /// @c init_replication_manager_with_orb
-  virtual int fini ();
+  int fini () override;
 
-  /// Destructor.
-  virtual ~TAO_FT_Naming_Server ();
+  ~TAO_FT_Naming_Server () override;
 
   void update_info (FT_Naming::UpdateInfoSeq &infos);
-  void update_iors (const FT_Naming::ReplicaInfo & iors);
+  void update_iors (FT_Naming::ReplicaInfo const & iors);
   void update_info_i ();
   void update_iors_i ();
 
@@ -154,9 +155,10 @@ protected:
   /// and GenericFactory interfaces.
   TAO_FT_Naming_Manager naming_manager_;
 
+protected:
   /// The object that implements the FT_Naming::Replication_Manager
   /// interface.
-  TAO_FT_Naming_Replication_Manager* replicator_;
+  TAO_FT_Naming_Replication_Manager *replicator_ {};
 
   /// The Object Group Manager POA.
   PortableServer::POA_var naming_manager_poa_;

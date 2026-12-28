@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/Valuetype/ValueFactory.h"
 #include "ace/Guard_T.h"
 
@@ -9,7 +8,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 void
 CORBA::add_ref (CORBA::ValueFactoryBase *val)
 {
-  if (val)
+  if (val != nullptr)
     {
       val->_add_ref ();
     }
@@ -18,22 +17,13 @@ CORBA::add_ref (CORBA::ValueFactoryBase *val)
 void
 CORBA::remove_ref (CORBA::ValueFactoryBase *val)
 {
-  if (val)
+  if (val != nullptr)
     {
       val->_remove_ref ();
     }
 }
 
-// ===========================================================
-
-CORBA::ValueFactoryBase::ValueFactoryBase ()
-  : refcount_ (1)
-{
-}
-
-CORBA::ValueFactoryBase::~ValueFactoryBase ()
-{
-}
+CORBA::ValueFactoryBase::~ValueFactoryBase () = default;
 
 void
 CORBA::ValueFactoryBase::_add_ref ()
@@ -47,17 +37,18 @@ CORBA::ValueFactoryBase::_remove_ref ()
   CORBA::ULong const new_count = --this->refcount_;
 
   if (new_count == 0)
+  {
     delete this;
+  }
 }
 
 // No-op. This should never be called, but it can't be pure virtual.
 CORBA::AbstractBase *
 CORBA::ValueFactoryBase::create_for_unmarshal_abstract ()
 {
-  return 0;
+  return nullptr;
 }
 
-// =============== Template Specializations =====================
 namespace TAO
 {
   using namespace CORBA;

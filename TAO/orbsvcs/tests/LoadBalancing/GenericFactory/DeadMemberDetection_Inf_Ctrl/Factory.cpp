@@ -12,16 +12,15 @@ Factory::Factory (int id)
 
 CORBA::Object_ptr
 Factory::create_object (
-    const char * /*type_id*/,
-    const PortableGroup::Criteria & /*the_criteria*/,
+    char const * /*type_id*/,
+    PortableGroup::Criteria const & /*the_criteria*/,
     PortableGroup::GenericFactory::FactoryCreationId_out fcid)
 {
-  Simple *servant;
+  Simple *servant {};
 
   ACE_NEW_THROW_EX (servant,
                     Simple (this->id_),
                     CORBA::NO_MEMORY ());
-
 
   PortableServer::ServantBase_var safe_servant = servant;
 
@@ -30,9 +29,11 @@ Factory::create_object (
 
   while (this->factory_map_.find (this->fcid_) == 0)
     {
-      this->fcid_++;
+      ++this->fcid_;
       if (this->fcid_ == tmp_fcid)
+      {
         throw PortableGroup::ObjectNotCreated ();
+      }
     }
 
   tmp_fcid = this->fcid_;
@@ -59,16 +60,16 @@ Factory::create_object (
 
 void
 Factory::delete_object (
-    const PortableGroup::GenericFactory::FactoryCreationId & fcid)
+    PortableGroup::GenericFactory::FactoryCreationId const & fcid)
 {
   ACE_DEBUG ((LM_DEBUG, "(%P|%t)%T delete_object \n"));
   ACE_OS::sleep (10);
-  CORBA::ULong my_fcid = 0;
+  CORBA::ULong my_fcid {};
 
   if (fcid >>= my_fcid)
     {
       ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->lock_);
-      Factory_Map::ENTRY *entry = 0;
+      Factory_Map::ENTRY *entry {};
       if (this->factory_map_.find (my_fcid, entry) == 0)
         {
           if (this->factory_map_.unbind (my_fcid) != 0)
@@ -86,7 +87,7 @@ Factory::delete_object (
     {
       throw PortableGroup::ObjectNotFound ();
     }
-}
+  }
 
 
 CORBA::Object_ptr
@@ -94,5 +95,3 @@ Factory::get_object () const
 {
   return this->obj_.in ();
 }
-
-

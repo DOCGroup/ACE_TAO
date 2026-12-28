@@ -1,7 +1,5 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   config-win32-msvc-143.h
+ *  @file config-win32-msvc-143.h
  *
  *  @brief  Microsoft Visual C++ 14.3 configuration file.
  *
@@ -9,7 +7,6 @@
  *
  *  @note Do not include this file directly, include config-win32.h instead.
  */
-//=============================================================================
 
 #ifndef ACE_CONFIG_WIN32_MSVC_143_H
 #define ACE_CONFIG_WIN32_MSVC_143_H

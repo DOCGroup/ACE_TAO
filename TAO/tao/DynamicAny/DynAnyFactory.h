@@ -1,13 +1,7 @@
-// -*- C++ -*-
-//=============================================================================
 /**
- *  @file    DynAnyFactory.h
- *
+ *  @file DynAnyFactory.h
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
-//=============================================================================
-
-
 #ifndef TAO_DYNANYFACTORY_H
 #define TAO_DYNANYFACTORY_H
 #include /**/ "ace/pre.h"
@@ -38,24 +32,30 @@ class TAO_DynamicAny_Export TAO_DynAnyFactory
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
+  TAO_DynAnyFactory (TAO_DynAnyFactory const &src) = delete;
+  TAO_DynAnyFactory &operator= (TAO_DynAnyFactory const &src) = delete;
+  TAO_DynAnyFactory (TAO_DynAnyFactory &&) = delete;
+  TAO_DynAnyFactory &operator= (TAO_DynAnyFactory &&) = delete;
   TAO_DynAnyFactory () = default;
 
-  // = The DynamicAnyFactory methods.
-  virtual DynamicAny::DynAny_ptr create_dyn_any (const CORBA::Any & value);
+  /// @name DynamicAnyFactory methods
+  /// @{
+  DynamicAny::DynAny_ptr create_dyn_any (CORBA::Any const& value) override;
 
-  virtual DynamicAny::DynAny_ptr create_dyn_any_from_type_code (
-      CORBA::TypeCode_ptr type);
+  DynamicAny::DynAny_ptr create_dyn_any_from_type_code (
+      CORBA::TypeCode_ptr type) override;
 
-  virtual DynamicAny::DynAny_ptr create_dyn_any_without_truncation (
-      const CORBA::Any & value);
+  DynamicAny::DynAny_ptr create_dyn_any_without_truncation (
+      CORBA::Any const& value) override;
 
-  virtual DynamicAny::DynAnySeq * create_multiple_dyn_anys (
-      const DynamicAny::AnySeq & values,
-      ::CORBA::Boolean allow_truncate);
+  DynamicAny::DynAnySeq * create_multiple_dyn_anys (
+      DynamicAny::AnySeq const& values,
+      ::CORBA::Boolean allow_truncate) override;
 
-  virtual DynamicAny::AnySeq * create_multiple_anys (
-      const DynamicAny::DynAnySeq & values);
+  DynamicAny::AnySeq * create_multiple_anys (
+      DynamicAny::DynAnySeq const& values) override;
+
+  /// @}
 
   /// TAO-specific methods.
 
@@ -65,10 +65,6 @@ public:
   /// Same as above, but returns type code instead of TCKind. Caller
   /// must release the return value.
   static CORBA::TypeCode_ptr strip_alias (CORBA::TypeCode_ptr tc);
-
-private:
-  TAO_DynAnyFactory (const TAO_DynAnyFactory &src) = delete;
-  TAO_DynAnyFactory &operator= (const TAO_DynAnyFactory &src) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

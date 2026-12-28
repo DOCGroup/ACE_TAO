@@ -1,7 +1,7 @@
 /**
  * @file
  *
- * This program checks if the compiler / platform supports the
+ * @brief This program checks if the compiler / platform supports the
  * std::list container.  The motivation for this test was a discussion
  * on the development mailing list, and the documentation was captured
  * in:
@@ -14,7 +14,6 @@
 // The first part of the test is to compile this line.  If the program
 // does not compile the platform is just too broken.
 #include <list>
-
 
 int
 run_main (int, ACE_TCHAR *[])
@@ -57,5 +56,4 @@ run_main (int, ACE_TCHAR *[])
   ACE_END_TEST;
   return status;
 }
-
 

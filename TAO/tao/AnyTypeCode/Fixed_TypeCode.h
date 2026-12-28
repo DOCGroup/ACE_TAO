@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Fixed_TypeCode.h
- *
- *  Header file for @c CORBA::tk_fixed @c CORBA::TypeCodes.
- *
+ *  @file Fixed_TypeCode.h
+ *  @brief Header file for @c CORBA::tk_fixed @c CORBA::TypeCodes.
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_FIXED_TYPECODE_H
 #define TAO_FIXED_TYPECODE_H
@@ -42,7 +36,6 @@ namespace TAO
       , private RefCountPolicy
     {
     public:
-      /// Constructor.
       Fixed (CORBA::UShort digits, CORBA::UShort scale);
 
       /**
@@ -53,11 +46,11 @@ namespace TAO
        *
        * @see @c CORBA::TypeCode
        */
-      //@{
-      virtual bool tao_marshal (TAO_OutputCDR & cdr, CORBA::ULong offset) const;
-      virtual void tao_duplicate ();
-      virtual void tao_release ();
-      //@}
+      /// @{
+      bool tao_marshal (TAO_OutputCDR & cdr, CORBA::ULong offset) const override;
+      void tao_duplicate () override;
+      void tao_release () override;
+      /// @}
 
     protected:
       /**
@@ -68,12 +61,12 @@ namespace TAO
        *
        * @see @c CORBA::TypeCode
        */
-      //@{
-      virtual CORBA::Boolean equal_i (CORBA::TypeCode_ptr tc) const;
-      virtual CORBA::Boolean equivalent_i (CORBA::TypeCode_ptr tc) const;
-      virtual CORBA::TypeCode_ptr get_compact_typecode_i () const;
-      virtual CORBA::UShort fixed_digits_i () const;
-      virtual CORBA::UShort fixed_scale_i () const;
+      /// @{
+      CORBA::Boolean equal_i (CORBA::TypeCode_ptr tc) const override;
+      CORBA::Boolean equivalent_i (CORBA::TypeCode_ptr tc) const override;
+      CORBA::TypeCode_ptr get_compact_typecode_i () const override;
+      CORBA::UShort fixed_digits_i () const override;
+      CORBA::UShort fixed_scale_i () const override;
 
     private:
       /// The number of significant digits.
@@ -86,7 +79,6 @@ namespace TAO
 }  // End namespace TAO
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
 
 #ifdef __ACE_INLINE__
 # include "tao/AnyTypeCode/Fixed_TypeCode.inl"

@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    Message_Queue_Test.cpp
+ *  @file Message_Queue_Test.cpp
  *
- *    This is:
+ *    @brief This is:
  *    0) a test that ensures key ACE_Message_Queue features are
  *       working properly, including timeouts and priorities
  *    1) a simple test of the ACE_Message_Queue that illustrates how to
@@ -18,10 +16,9 @@
  *  @author David L. Levine <levine@cs.wustl.edu>
  *  @author and Douglas C. Schmidt <schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
+#include <cstring>
 #include "ace/Atomic_Op.h"
 #include "ace/Thread_Manager.h"
 #include "ace/Message_Queue.h"
@@ -36,47 +33,41 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_time.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 
-const ACE_TCHAR usage[] = ACE_TEXT ("usage: Message_Queue_Test <number of messages>\n");
+ACE_TCHAR const usage[] = ACE_TEXT ("usage: Message_Queue_Test <number of messages>\n");
 
 using QUEUE = ACE_Message_Queue<ACE_NULL_SYNCH>;
 using ITERATOR = ACE_Message_Queue_Iterator<ACE_NULL_SYNCH>;
 using REVERSE_ITERATOR = ACE_Message_Queue_Reverse_Iterator<ACE_NULL_SYNCH>;
 
-static const int MESSAGE_FACTOR = 100000;
-static const int MAX_MESSAGES = 10000;
-static const int MAX_MESSAGE_SIZE = 32;
+static constexpr int MESSAGE_FACTOR = 100000;
+static constexpr int MAX_MESSAGES = 10000;
+static constexpr int MAX_MESSAGE_SIZE = 32;
 static const char test_message[] = "ACE_Message_Queue Test Message";
 
 static int max_messages = MAX_MESSAGES;
 
 // Dynamically allocate to avoid a static.
-static ACE_High_Res_Timer *timer = nullptr;
+static ACE_High_Res_Timer *timer {};
 
 #if defined (ACE_HAS_THREADS)
 using SYNCH_QUEUE = ACE_Message_Queue<ACE_MT_SYNCH>;
 
+/// Container for queue data shared by the multithreaded performance test.
 struct Queue_Wrapper
 {
-  // = TITLE
-  //     Container for data passed to sender and receiver in
-  //     performance test.
-  //
-  // = DESCRIPTION
-  //     For use in multithreaded performance test.
-
+  /// Queue used by the sender and receiver.
   ACE_Message_Queue_Base *q_;
-  // The message queue.
 
+  /// Message blocks for the sender to transmit to the receiver.
   ACE_Message_Block **send_block_;
-  // Pointer to messages blocks for sender to send to reciever.
 
   Queue_Wrapper ()
     : q_ (nullptr), send_block_ (nullptr)
   {
   }
-  // Default constructor.
 };
 
 // For the message counting test, there are two tasks, producer and consumer.
@@ -113,16 +104,16 @@ Counting_Test_Producer::svc ()
   // Also, to be sure there's not just 1 producer and 1 consumer pinging
   // back and forth, make the producers randomly delay between blocks.
   ACE_OS::srand (static_cast<unsigned int> (ACE_OS::time ()));
-  int multiple = ACE_OS::rand () % 10;
+  int const multiple = ACE_OS::rand () % 10;
   int delay_ms = (ACE_OS::rand () % 10) / 2;
   // The delay usually causes the test to time out in the automated
   // regression testing. I just left it here in case it's needed someday.
   delay_ms = 0;
-  long count = MESSAGE_FACTOR * (multiple ? multiple : 1);
+  long const count = MESSAGE_FACTOR * (multiple ? multiple : 1);
   long produced = 0;
   // Some of the threads enqueue single blocks, others sequences.
-  long lsequence = ++(this->sequence_);
-  int seq = static_cast<int> (lsequence);
+  long const lsequence = ++(this->sequence_);
+  int const seq = static_cast<int> (lsequence);
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Producer will enqueue %B blocks in seq of %d, ")
               ACE_TEXT ("%d msec delay\n"),
@@ -131,8 +122,8 @@ Counting_Test_Producer::svc ()
               delay_ms));
 
   ACE_Message_Block *first = nullptr, *prev = nullptr, *b = nullptr;
-  ACE_Time_Value delay (0, delay_ms);
-  ACE_Time_Value timeout (10);
+  ACE_Time_Value const delay (0, delay_ms);
+  ACE_Time_Value const timeout (10);
   while (produced < count)
     {
       ACE_NEW_NORETURN (b, ACE_Message_Block (1));
@@ -147,7 +138,9 @@ Counting_Test_Producer::svc ()
         {
           ACE_NEW_NORETURN (b, ACE_Message_Block (1));
           if (b == nullptr)
+          {
             break;
+          }
           prev->next (b);
           b->prev (prev);
           prev = b;
@@ -187,7 +180,9 @@ Counting_Test_Producer::svc ()
         }
       produced += seq;
       if (delay_ms)
+      {
         ACE_OS::sleep (delay);
+      }
     }
   this->produced_ += produced;
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Producer done\n")));
@@ -204,21 +199,21 @@ Counting_Test_Consumer::svc ()
   // number produced.
   unsigned int seed = static_cast<unsigned int> (ACE_OS::time ());
 
-  int multiple = ACE_OS::rand_r (&seed) % 10;
+  int const multiple = ACE_OS::rand_r (&seed) % 10;
   int delay_ms = ACE_OS::rand_r (&seed) % 10;
   // The delay usually causes the test to time out in the automated
   // regression testing. I just left it here in case it's needed someday.
   delay_ms = 0;
-  long count = MESSAGE_FACTOR * (multiple ? multiple : 1);
+  long const count = MESSAGE_FACTOR * (multiple ? multiple : 1);
   long consumed = 0;
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Consumer will dequeue %B blocks, ")
               ACE_TEXT ("%d msec delay\n"),
               (size_t)count,
               delay_ms));
-  ACE_Message_Block *b = nullptr;
-  ACE_Time_Value delay (0, delay_ms);
-  ACE_Time_Value timeout (2);
+  ACE_Message_Block *b {};
+  ACE_Time_Value const delay (0, delay_ms);
+  ACE_Time_Value const timeout (2);
   while (consumed < count)
     {
       // To be sure we can wait in the case of an empty queue, but not
@@ -229,17 +224,23 @@ Counting_Test_Consumer::svc ()
       if (this->getq (b, &block) == -1)
         {
           if (errno == EWOULDBLOCK)
-            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Consumer timed out\n")));
+            {
+              ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Consumer timed out\n")));
+            }
           else
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%t) Consumer %p\n"),
-                        ACE_TEXT ("getq")));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%t) Consumer %p\n"),
+                          ACE_TEXT ("getq")));
+            }
           break;
         }
       ++consumed;
       b->release ();
       if (delay_ms)
-        ACE_OS::sleep (delay);
+        {
+          ACE_OS::sleep (delay);
+        }
     }
   this->consumed_ += consumed;
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Consumer done\n")));
@@ -257,10 +258,12 @@ counting_test ()
   // Activate consumers first; if the producers fail to start, consumers will
   // stop quicker.
   if (c.activate (THR_NEW_LWP | THR_JOINABLE | THR_INHERIT_SCHED, 5) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Consumers %p\n"),
-                       ACE_TEXT ("activate")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Consumers %p\n"),
+                         ACE_TEXT ("activate")),
+                        -1);
+    }
   if (p.activate (THR_NEW_LWP | THR_JOINABLE | THR_INHERIT_SCHED, 5) == -1)
     {
       ACE_ERROR ((LM_ERROR,
@@ -276,8 +279,8 @@ counting_test ()
   // This compare relies on the flush() method counting blocks as it
   // walks the chain releasing them, and doesn't rely on the count.
   int status = 0;
-  long q_count = static_cast<long> (q.message_count ());
-  long remaining = q.flush ();
+  long const q_count = static_cast<long> (q.message_count ());
+  long const remaining = q.flush ();
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Queue message_count is %b; %b flushed\n"),
               (ssize_t)q_count,
@@ -288,7 +291,7 @@ counting_test ()
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("message_count and flushed should be equal!\n")));
     }
-  long expected = p.produced_.value () - c.consumed_.value ();
+  long const expected = p.produced_.value () - c.consumed_.value ();
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Produced %b, consumed %b; diff %b\n"),
               (ssize_t)p.produced_.value (),
@@ -322,26 +325,30 @@ iterator_test ()
 
   int i;
 
-  for (i = 0; i < ITERATIONS; i++)
+  for (i = 0; i < ITERATIONS; ++i)
     {
       ACE_OS::snprintf (buffer[i], BUFSIZ, ACE_TEXT ("%d"), i + 1);
 
-      ACE_Message_Block *entry = nullptr;
+      ACE_Message_Block *entry {};
       ACE_NEW_RETURN (entry,
-                      ACE_Message_Block ((char *) buffer[i],
+                      ACE_Message_Block (reinterpret_cast<char *> (buffer[i]),
                                          sizeof buffer[i]),
                       -1);
 
       if (queue.is_full ())
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("QUEUE:: the message queue is full on iteration %u!\n"),
-                           i + 1),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("QUEUE:: the message queue is full on iteration %u!\n"),
+                             i + 1),
+                            -1);
+        }
 
       if (queue.enqueue (entry) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("QUEUE::enqueue\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("QUEUE::enqueue\n")),
+                            -1);
+        }
     }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -352,9 +359,11 @@ iterator_test ()
     for (ACE_Message_Block *entry = nullptr;
          iterator.next (entry) != 0;
          iterator.advance ())
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("%s\n"),
-                  entry->base ()));
+      {
+        ACE_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("%s\n"),
+                    entry->base ()));
+      }
   }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -365,9 +374,11 @@ iterator_test ()
     for (ACE_Message_Block *entry = nullptr;
          iterator.next (entry) != 0;
          iterator.advance ())
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("%s\n"),
-                  entry->base ()));
+      {
+        ACE_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("%s\n"),
+                    entry->base ()));
+      }
   }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -378,9 +389,11 @@ iterator_test ()
     for (ACE_Message_Block *entry = nullptr;
          iterator.next (entry) != 0;
          iterator.advance ())
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("%s\n"),
-                  entry->base ()));
+      {
+        ACE_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("%s\n"),
+                    entry->base ()));
+      }
   }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -391,9 +404,11 @@ iterator_test ()
     for (ACE_Message_Block *entry = nullptr;
          iterator.next (entry) != 0;
          iterator.advance ())
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("%s\n"),
-                  entry->base ()));
+      {
+        ACE_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("%s\n"),
+                    entry->base ()));
+      }
   }
 
   return 0;
@@ -405,9 +420,9 @@ static int
 chained_block_test ()
 {
   QUEUE q;
-  const char * s = "123456789";      // Will be length 10 when copied to block
-  const size_t slen = 10;
-  const size_t num_blks = 10;
+  char const * s = "123456789";      // Will be length 10 when copied to block
+  size_t const slen = 10;
+  size_t const num_blks = 10;
   ACE_Message_Block b[num_blks];
   size_t i;
   int status = 0;
@@ -421,30 +436,30 @@ chained_block_test ()
   // Test enqueueing single and chained blocks and be sure they end up with
   // the proper enqueued block count and sizes. Then be sure they are dequeued
   // in the proper order.
-  b[0].next (&b[1]);
-  b[1].next (&b[2]);
+  b[0].next (std::addressof (b[1]));
+  b[1].next (std::addressof (b[2]));
   // b[3] and b[4] are unchained.
-  b[5].next (&b[6]);
-  b[6].next (&b[7]);
-  b[7].next (&b[8]);
+  b[5].next (std::addressof (b[6]));
+  b[6].next (std::addressof (b[7]));
+  b[7].next (std::addressof (b[8]));
   // b[9] is unchained
-  q.enqueue_tail (&b[3]);
-  q.enqueue_tail (&b[4]);
-  int num = q.enqueue_head (&b[0]);
+  q.enqueue_tail (std::addressof (b[3]));
+  q.enqueue_tail (std::addressof (b[4]));
+  int num = q.enqueue_head (std::addressof (b[0]));
   if (num != 5)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Chained enqueue expected 5; has %d\n"),
                   num));
       status = -1;
     }
-  num = q.enqueue_tail (&b[5]);
+  num = q.enqueue_tail (std::addressof (b[5]));
   if (num != 9)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Chained enqueue expected 9; has %d\n"),
                   num));
       status = -1;
     }
-  num = q.enqueue_tail (&b[9]);
+  num = q.enqueue_tail (std::addressof (b[9]));
   if (num != 10)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Chained enqueue expected 10; has %d\n"),
@@ -457,9 +472,9 @@ chained_block_test ()
   if (msgs != 10 || bytes != 100)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Chained enqueue totals: %d msgs, %d bytes; ")
+                  ACE_TEXT ("Chained enqueue totals: %B msgs, %B bytes; ")
                   ACE_TEXT ("should be 10 msgs, 100 bytes\n"),
-                  (int)msgs, (int)bytes));
+                  msgs, bytes));
       status = -1;
     }
 
@@ -477,7 +492,7 @@ chained_block_test ()
                       (int)i, ACE_TEXT ("dequeue_head")));
           status = -1;
         }
-      else if (bp != &b[i])
+      else if (bp != std::addressof (b[i]))
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("Checking chained blocks, pass %d: ")
@@ -488,7 +503,9 @@ chained_block_test ()
     }
 
   if (status == 0)
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Chained block test OK\n")));
+  }
   return status;
 }
 
@@ -497,17 +514,19 @@ single_thread_performance_test (int queue_type = 0)
 {
   const char test_message[] =
     "ACE_Message_Queue Test Message";
-  const ACE_TCHAR *message =
+  ACE_TCHAR const *message =
     ACE_TEXT ("ACE_Message_Queue<ACE_NULL_SYNCH>, single thread");
   int i = 0;
 
   // Create a message queue.
-  ACE_Message_Queue_Base *msgq = nullptr;
+  ACE_Message_Queue_Base *msgq {};
 
   if (queue_type == 0)
-    ACE_NEW_RETURN (msgq,
-                    QUEUE,
-                    -1);
+    {
+      ACE_NEW_RETURN (msgq,
+                      QUEUE,
+                      -1);
+    }
 #if defined (ACE_VXWORKS)
   else
     {
@@ -529,18 +548,20 @@ single_thread_performance_test (int queue_type = 0)
 
   // Create the messages.  Allocate off the heap in case messages
   // is large relative to the amount of stack space available.
-  ACE_Message_Block **send_block = nullptr;
+  ACE_Message_Block **send_block {};
   ACE_NEW_RETURN (send_block,
                   ACE_Message_Block *[max_messages],
                   -1);
 
   for (i = 0; i < max_messages; ++i)
-    ACE_NEW_RETURN (send_block[i],
-                    ACE_Message_Block (test_message,
-                                       MAX_MESSAGE_SIZE),
-                    -1);
+    {
+      ACE_NEW_RETURN (send_block[i],
+                      ACE_Message_Block (test_message,
+                                         MAX_MESSAGE_SIZE),
+                      -1);
+    }
 
-  ACE_Message_Block **receive_block_p = nullptr;
+  ACE_Message_Block **receive_block_p {};
   ACE_NEW_RETURN (receive_block_p,
                   ACE_Message_Block *[max_messages],
                   -1);
@@ -549,7 +570,7 @@ single_thread_performance_test (int queue_type = 0)
   // Set up blocks to receive the messages.  Allocate these off the
   // heap in case messages is large relative to the amount of
   // stack space available.
-  ACE_Message_Block *receive_block = 0;
+  ACE_Message_Block *receive_block {};
   ACE_NEW_RETURN (receive_block,
                   ACE_Message_Block[max_messages],
                   -1);
@@ -560,7 +581,7 @@ single_thread_performance_test (int queue_type = 0)
 
       // For VxWorks Message Queues, the receive block pointer must be
       // assigned.  It will be used by dequeue_head ().
-      receive_block_p[i] = &receive_block[i];
+      receive_block_p[i] = std::addressof (receive_block[i]);
     }
 #endif /* ACE_VXWORKS */
 
@@ -570,16 +591,20 @@ single_thread_performance_test (int queue_type = 0)
   for (i = 0; i < max_messages; ++i)
     {
       if (msgq->enqueue_tail (send_block[i]) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("enqueue")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("enqueue")),
+                            -1);
+        }
 
       if (msgq->dequeue_head (receive_block_p[i]) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("dequeue_head")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("dequeue_head")),
+                            -1);
+        }
     }
 
   timer->stop ();
@@ -600,24 +625,26 @@ single_thread_performance_test (int queue_type = 0)
 #endif /* ACE_VXWORKS */
 
   for (i = 0; i < max_messages; ++i)
-    delete send_block[i];
+    {
+      delete send_block[i];
+    }
   delete [] send_block;
   delete msgq;
 
   return 0;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 receiver (void *arg)
 {
   Queue_Wrapper *queue_wrapper =
     reinterpret_cast<Queue_Wrapper *> (arg);
   int i;
 
-  ACE_Message_Block **receive_block_p = nullptr;
+  ACE_Message_Block **receive_block_p {};
   ACE_NEW_RETURN (receive_block_p,
                   ACE_Message_Block *[max_messages],
-                  (void *) -1);
+                  ACE_THR_FUNC_RETURN_NULL);
 
 #if defined (ACE_VXWORKS)
   // Set up blocks to receive the messages.  Allocate these off the
@@ -626,7 +653,7 @@ receiver (void *arg)
   ACE_Message_Block *receive_block;
   ACE_NEW_RETURN (receive_block,
                   ACE_Message_Block[max_messages],
-                  (void *) -1);
+                  ACE_THR_FUNC_RETURN_NULL);
 
   for (i = 0; i < max_messages; ++i)
     {
@@ -634,16 +661,18 @@ receiver (void *arg)
 
       // For VxWorks Message Queues, the receive block pointer must be
       // assigned.  It will be used by <dequeue_head>.
-      receive_block_p[i] = &receive_block[i];
+      receive_block_p[i] = std::addressof (receive_block[i]);
     }
 #endif /* ACE_VXWORKS */
 
   for (i = 0; i < max_messages; ++i)
     if (queue_wrapper->q_->dequeue_head (receive_block_p[i]) == -1)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("dequeue_head")),
-                        0);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("dequeue_head")),
+                          0);
+      }
   timer->stop ();
 
   delete [] receive_block_p;
@@ -651,10 +680,10 @@ receiver (void *arg)
   delete [] receive_block;
 #endif /* ACE_VXWORKS */
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 sender (void *arg)
 {
   Queue_Wrapper *queue_wrapper =
@@ -667,11 +696,13 @@ sender (void *arg)
   for (i = 0; i < max_messages; ++i)
     if (queue_wrapper->q_->
         enqueue_tail (queue_wrapper->send_block_[i]) == -1)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("enqueue")),
-                        0);
-  return nullptr;
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("enqueue")),
+                          0);
+      }
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static
@@ -679,7 +710,7 @@ int
 performance_test (int queue_type = 0)
 {
   Queue_Wrapper queue_wrapper;
-  const ACE_TCHAR *message =
+  ACE_TCHAR const *message =
     ACE_TEXT ("ACE_Message_Queue<ACE_SYNCH>");
   int i = 0;
 
@@ -687,23 +718,27 @@ performance_test (int queue_type = 0)
   // large relative to the amount of stack space available.  Allocate
   // it here instead of in the sender, so that we can delete it after
   // the _receiver_ is done.
-  ACE_Message_Block **send_block = nullptr;
+  ACE_Message_Block **send_block {};
   ACE_NEW_RETURN (send_block,
                   ACE_Message_Block *[max_messages],
                   -1);
 
   for (i = 0; i < max_messages; ++i)
-    ACE_NEW_RETURN (send_block[i],
-                    ACE_Message_Block (test_message,
-                                       MAX_MESSAGE_SIZE),
-                    -1);
+    {
+      ACE_NEW_RETURN (send_block[i],
+                      ACE_Message_Block (test_message,
+                                         MAX_MESSAGE_SIZE),
+                      -1);
+    }
 
   queue_wrapper.send_block_ = send_block;
 
   if (queue_type == 0)
-    ACE_NEW_RETURN (queue_wrapper.q_,
-                    SYNCH_QUEUE,
-                    -1);
+    {
+      ACE_NEW_RETURN (queue_wrapper.q_,
+                      SYNCH_QUEUE,
+                      -1);
+    }
 #if defined (ACE_VXWORKS)
   else
     {
@@ -723,21 +758,25 @@ performance_test (int queue_type = 0)
     }
 #endif /* ACE_VXWORKS */
 
-  if (ACE_Thread_Manager::instance ()->spawn ((ACE_THR_FUNC) sender,
+  if (ACE_Thread_Manager::instance ()->spawn (sender,
                                               &queue_wrapper,
                                               THR_BOUND) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("spawning sender thread")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("spawning sender thread")),
+                        -1);
+    }
 
-  if (ACE_Thread_Manager::instance ()->spawn ((ACE_THR_FUNC) receiver,
+  if (ACE_Thread_Manager::instance ()->spawn (receiver,
                                               &queue_wrapper,
                                               THR_BOUND) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("spawning receiver thread")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("spawning receiver thread")),
+                        -1);
+    }
 
   ACE_Thread_Manager::instance ()->wait ();
   ACE_Time_Value tv;
@@ -753,7 +792,9 @@ performance_test (int queue_type = 0)
   queue_wrapper.q_ = nullptr;
 
   for (i = 0; i < max_messages; ++i)
-    delete send_block[i];
+    {
+      delete send_block[i];
+    }
   delete [] send_block;
 
   return 0;
@@ -778,7 +819,7 @@ timeout_test ()
       ACE_Message_Block *b;
       ACE_Time_Value tv (ACE_OS::gettimeofday ());   // Now
 
-      if (mq.dequeue_head (b, &tv) != -1)
+      if (mq.dequeue_head (b, std::addressof (tv)) != -1)
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("Dequeued from empty queue!\n")));
@@ -819,11 +860,11 @@ prio_test ()
   ACE_Message_Block mb1 (S1, sizeof S1, PRIORITY);
   ACE_Message_Block mb2 (S2, sizeof S2, PRIORITY);
 
-  mq.enqueue_prio (&mb1);
-  mq.enqueue_prio (&mb2);
+  mq.enqueue_prio (std::addressof (mb1));
+  mq.enqueue_prio (std::addressof (mb2));
 
-  ACE_Message_Block *mb1p = nullptr;
-  ACE_Message_Block *mb2p = nullptr;
+  ACE_Message_Block *mb1p {};
+  ACE_Message_Block *mb2p {};
 
   mq.dequeue_prio (mb1p);
   mq.dequeue_prio (mb2p);
@@ -832,11 +873,15 @@ prio_test ()
               mb1p->rd_ptr (),
               mb2p->rd_ptr ()));
 
-  if (ACE_OS::strcmp (mb1p->rd_ptr (), S1) == 0
-      && ACE_OS::strcmp (mb2p->rd_ptr (), S2) == 0)
-    status = 0;
+  if (std::strcmp (mb1p->rd_ptr (), S1) == 0
+      && std::strcmp (mb2p->rd_ptr (), S2) == 0)
+    {
+      status = 0;
+    }
   else
-    status = 1;
+    {
+      status = 1;
+    }
 
   return status;
 }
@@ -907,53 +952,71 @@ run_main (int argc, ACE_TCHAR *argv[])
   // The iterator test occasionally causes a page fault or a hang on
   // VxWorks.
   if (status == 0)
+  {
     status = iterator_test ();
+  }
 
   ACE_NEW_RETURN (timer,
                   ACE_High_Res_Timer,
                   -1);
 
   if (status == 0)
+  {
     status = close_test ();
+  }
 
 #if defined (ACE_HAS_THREADS)
   if (status == 0)
+  {
     status = timeout_test ();
+  }
 
   if (status == 0)
+  {
     status = chained_block_test ();
+  }
 
   if (status == 0)
+  {
     status = single_thread_performance_test ();
+  }
 
 # if defined (ACE_VXWORKS) || defined (ACE_HAS_WIN32_OVERLAPPED_IO)
   // Test ACE_Message_Queue_Vx. or ACE_Message_Queue_NT
   if (status == 0)
-    status = single_thread_performance_test (1);
+    {
+      status = single_thread_performance_test (1);
+    }
 # endif /* ACE_VXWORKS */
 
   if (status == 0)
+  {
     status = performance_test ();
+  }
 
 # if defined (ACE_VXWORKS) || defined (ACE_HAS_WIN32_OVERLAPPED_IO)
   // Test ACE_Message_Queue_Vx or ACE_Message_Queue_NT
   if (status == 0)
-    status = performance_test (1);
+    {
+      status = performance_test (1);
+    }
 # endif /* ACE_VXWORKS */
 
   if (counting_test () != 0)
-    status = -1;
+    {
+      status = -1;
+    }
 #endif /* ACE_HAS_THREADS */
 
   if (status != 0)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("test failed")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("test failed")));
+    }
   delete timer;
   timer = nullptr;
-
 
   ACE_END_TEST;
   return status;
 }
-

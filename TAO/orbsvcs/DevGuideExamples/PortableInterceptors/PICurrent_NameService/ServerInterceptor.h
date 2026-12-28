@@ -4,31 +4,35 @@
 #include "tao/PortableInterceptorC.h"
 #include "tao/PI_Server/ServerRequestInterceptorA.h"
 
-class ServerInterceptor
-: public PortableInterceptor::ServerRequestInterceptor
+class ServerInterceptor : public PortableInterceptor::ServerRequestInterceptor
 {
  public:
   ServerInterceptor ();
 
-  ~ServerInterceptor ();
+  ~ServerInterceptor () override = default;
 
-  virtual char * name ();
+  ServerInterceptor (ServerInterceptor const &) = delete;
+  ServerInterceptor (ServerInterceptor &&) = delete;
+  ServerInterceptor &operator= (ServerInterceptor const &) = delete;
+  ServerInterceptor &operator= (ServerInterceptor &&) = delete;
 
-  virtual void destroy ();
+  char * name () override;
 
-  virtual void receive_request (PortableInterceptor::ServerRequestInfo_ptr ri);
+  void destroy () override;
 
-  virtual void receive_request_service_contexts (
-                                                 PortableInterceptor::ServerRequestInfo_ptr ri);
+  void receive_request (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  virtual void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri);
+  void receive_request_service_contexts (
+    PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  virtual void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri);
+  void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  virtual void send_other (PortableInterceptor::ServerRequestInfo_ptr ri);
+  void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri) override;
+
+  void send_other (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
  private:
-  const char *myname_;
+  char const * myname_;
 };
 
 #endif

@@ -3,26 +3,30 @@
 #include "test_i.h"
 
 #include "tao/Strategies/advanced_resource.h"
+#include <memory>
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("ior");
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("ior")};
+  int event_loop_threads {1};
+};
 
-int number_of_event_loop_threads = 1;
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("e:o:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("e:o:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
 
       case 'e':
-        number_of_event_loop_threads = ACE_OS::atoi (get_opts.opt_arg ());
+        options.event_loop_threads = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case '?':
@@ -44,82 +48,79 @@ class Event_Loop_Task : public ACE_Task_Base
 {
 public:
   Event_Loop_Task (CORBA::ORB_ptr orb)
-    :  orb_ (CORBA::ORB::_duplicate (orb))
+    : orb_ (CORBA::ORB::_duplicate (orb))
     {
     }
+  Event_Loop_Task (Event_Loop_Task const &) = delete;
+  Event_Loop_Task (Event_Loop_Task &&) = delete;
+  Event_Loop_Task &operator= (Event_Loop_Task const &) = delete;
+  Event_Loop_Task &operator= (Event_Loop_Task &&) = delete;
 
-  int svc ()
+  int svc () override
     {
       try
         {
           this->orb_->run ();
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Exception caught in thread:");
           return -1;
         }
 
-
       return 0;
     }
 
 private:
-  CORBA::ORB_var orb_;
   // ORB reference.
+  CORBA::ORB_var orb_;
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc,
-                         argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
+      {
         return -1;
+      }
 
       test_i servant (orb.in ());
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (&servant);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (servant));
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      test_var server =
-        test::_narrow (object.in ());
+      test_var const server = test::_narrow (object.in ());
 
-      CORBA::String_var ior =
-        orb->object_to_string (server.in ());
+      CORBA::String_var const ior = orb->object_to_string (server.in ());
 
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 
-      FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s",
-                           ior_output_file),
-                          -1);
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+        if (!output_file)
+          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), -1);
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       Event_Loop_Task event_loop_task (orb.in ());
 
       if (event_loop_task.activate (THR_NEW_LWP | THR_JOINABLE,
-                                    number_of_event_loop_threads) != 0)
+                                    options.event_loop_threads) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot activate event_loop threads\n"),
                           -1);
@@ -130,7 +131,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       root_poa->destroy (true, true);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;

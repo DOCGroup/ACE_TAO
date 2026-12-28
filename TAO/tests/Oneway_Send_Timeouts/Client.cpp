@@ -10,7 +10,7 @@
 #include "Client.h"
 #include "TestC.h"
 
-Client::Client (int argc, ACE_TCHAR* argv[])
+Client::Client (int argc, ACE_TCHAR *argv[])
   : init_ (false), one_way_test_ (false)
 {
   if (this->init (argc, argv)) {
@@ -30,7 +30,7 @@ Client::~Client ()
 }
 
 bool
-Client::init (int argc, ACE_TCHAR* argv[])
+Client::init (int argc, ACE_TCHAR *argv[])
 {
   try {
     orb_ = CORBA::ORB_init (argc, argv, "Client");
@@ -54,7 +54,6 @@ Client::init (int argc, ACE_TCHAR* argv[])
       orb_->create_policy (Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE,
                            any_object);
 
-
     // Timeout with SYNC_SCOPE SYNC_WITH_TRANSPORT
     Messaging::SyncScope sync_with_transport = Messaging::SYNC_WITH_TRANSPORT;
     CORBA::Any sync_with_transport_any;
@@ -65,7 +64,6 @@ Client::init (int argc, ACE_TCHAR* argv[])
       (policy_list, CORBA::SET_OVERRIDE);
     test_obj_transport_timeout_ = Test::_narrow (obj.in ());
     policy_list[1]->destroy ();
-
 
     // Timeout with SYNC_SCOPE SYNC_NONE
     Messaging::SyncScope sync_none = Messaging::SYNC_NONE;
@@ -79,7 +77,6 @@ Client::init (int argc, ACE_TCHAR* argv[])
     test_obj_none_timeout_ = Test::_narrow (obj.in ());
     policy_list[1]->destroy ();
 
-
     // Timeout with TAO specific SYNC_SCOPE SYNC_EAGER_BUFFERING
     //Messaging::SyncScope eager_buffering = TAO::SYNC_EAGER_BUFFERING;
     Messaging::SyncScope eager_buffering = Messaging::SYNC_NONE;
@@ -92,7 +89,6 @@ Client::init (int argc, ACE_TCHAR* argv[])
     test_obj_eager_timeout_ = Test::_narrow (obj.in ());
     policy_list[1]->destroy ();
 
-
     // Timeout with TAO specific SYNC_SCOPE SYNC_DELAYED_BUFFERING
     Messaging::SyncScope delayed_buffering = TAO::SYNC_DELAYED_BUFFERING;
     CORBA::Any delayed_any;
@@ -104,7 +100,6 @@ Client::init (int argc, ACE_TCHAR* argv[])
     test_obj_delayed_timeout_ = Test::_narrow (obj.in ());
     policy_list[1]->destroy ();
 
-
     // Timeout with default SYNC_SCOPE SYNC_WITH_SERVER
     Messaging::SyncScope sync_with_server = Messaging::SYNC_WITH_SERVER;
     CORBA::Any sync_with_server_any;
@@ -115,7 +110,6 @@ Client::init (int argc, ACE_TCHAR* argv[])
       (policy_list, CORBA::SET_OVERRIDE);
     test_obj_server_timeout_ = Test::_narrow (obj.in ());
     policy_list[1]->destroy ();
-
 
     // Timeout with default SYNC_SCOPE (SYNC_WITH_TARGET)
     Messaging::SyncScope sync_with_target = Messaging::SYNC_WITH_TARGET;
@@ -142,10 +136,10 @@ Client::init (int argc, ACE_TCHAR* argv[])
 }
 
 bool
-Client::parse_args (int argc, ACE_TCHAR* argv[])
+Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("b:k:1::f:"), 0);
-  int c;
+  int c {};
   std::string test_ior;
   std::string back_ior;
   std::string flush_strategy ("lf");
@@ -247,6 +241,8 @@ Client::test_oneway_timeout (bool flood)
   ACE_OS::memset (msg,'A',5999999);
   msg[5999999] = 0;
 
+  // Keep the full payload when adding a scope name to its beginning.
+
   test_obj_->dummy_two_way (); // connection establishment
 
   ACE_Time_Value tv (0);
@@ -268,7 +264,7 @@ Client::test_oneway_timeout (bool flood)
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) As expected no Timeout received for SYNC_NONE\n"));
     }
   }
-  catch (const CORBA::TIMEOUT&) {
+  catch (CORBA::TIMEOUT const &) {
     if (flood && flush_strategy_ == BLOCKING) {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) As expected a timeout was received for SYNC_NONE.\n"));
     }
@@ -278,7 +274,6 @@ Client::test_oneway_timeout (bool flood)
       status = false;
     }
   }
-
 
   // Timeout with TAO specific SYNC_SCOPE SYNC_EAGER_BUFFERING
   try {
@@ -314,7 +309,7 @@ Client::test_oneway_timeout (bool flood)
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) As expected no Timeout received for SYNC_EAGER_BUFFERING\n"));
     }
   }
-  catch (const CORBA::TIMEOUT&) {
+  catch (CORBA::TIMEOUT const &) {
     if (flood && flush_strategy_ == BLOCKING) {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) As expected a timeout was received for SYNC_EAGER_BUFFERING\n"));
     }
@@ -350,7 +345,7 @@ Client::test_oneway_timeout (bool flood)
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) As expected no Timeout received for SYNC_DELAYED_BUFFERING\n"));
     }
   }
-  catch (const CORBA::TIMEOUT&) {
+  catch (CORBA::TIMEOUT const &) {
     if (flood && flush_strategy_ == BLOCKING) {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Expected timeout received for SYNC_DELAYED_BUFFERING\n"));
     }
@@ -394,7 +389,7 @@ Client::test_oneway_timeout (bool flood)
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) As expected no Timeout received for SYNC_WITH_TRANSPORT\n"));
     }
   }
-  catch (const CORBA::TIMEOUT&) {
+  catch (CORBA::TIMEOUT const &) {
     if (flood) {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Expected Timeout received for SYNC_WITH_TRANSPORT\n"));
     }
@@ -431,7 +426,7 @@ Client::test_oneway_timeout (bool flood)
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) As expected no Timeout received for SYNC_WITH_SERVER\n"));
     }
   }
-  catch (const CORBA::TIMEOUT&) {
+  catch (CORBA::TIMEOUT const &) {
     if (flood) {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Expected Timeout received for SYNC_WITH_SERVER\n"));
     }
@@ -441,7 +436,6 @@ Client::test_oneway_timeout (bool flood)
       status = false;
     }
   }
-
 
   // Timeout with default SYNC_SCOPE (SYNC_WITH_TARGET)
   try {
@@ -469,7 +463,7 @@ Client::test_oneway_timeout (bool flood)
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) As expected no Timeout received for SYNC_WITH_TARGET\n"));
     }
   }
-  catch (const CORBA::TIMEOUT&) {
+  catch (CORBA::TIMEOUT const &) {
     if (flood) {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Expected Timeout received for SYNC_WITH_TARGET\n"));
     }
@@ -488,7 +482,7 @@ Client::test_oneway_timeout (bool flood)
 }
 
 bool
-Client::flood_connection (ACE_Time_Value& tv)
+Client::flood_connection (ACE_Time_Value &tv)
 {
   // Block flushing currently blocks even on SYNC_DELAYED_BUFFERING
   //  so we can't use it to flood connections.

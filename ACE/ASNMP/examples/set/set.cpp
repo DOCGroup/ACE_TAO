@@ -1,12 +1,9 @@
-
-//=============================================================================
 /**
- *  @file    set.cpp
+ *  @file set.cpp
  *
- *  Sample application demonstrating synchronous Snmp::set API
+ *  @brief Sample application demonstrating synchronous Snmp::set API
  *  to update an oid in an SNMP Version 1 agent.
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -34,15 +31,19 @@
 //
 // SNMPv1 Set Application
 //
-class set {
+class set
+{
 public:
-  set(int argc, char **argv); // process command line args
+  set (set &&) = delete;
+  set &operator= (set const &) = delete;
+  set &operator= (set &&) = delete;
+  set (int argc, char **argv); // process command line args
   int valid() const;             // verify transaction can proceed
   int run();                     //  issue transaction
-  static void usage();           // operator help message
+  static void usage ();           // operator help message
 
 private:
-  set(const set&);
+  set(set const&);
 
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu
@@ -53,7 +54,6 @@ private:
   int valid_;
 };
 
-
 // main entry point
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
@@ -62,12 +62,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (get.valid())
      return get.run();
   else
-    set::usage();
+    set::usage ();
   return 1;
 }
 
 int
-set::valid() const
+set::valid () const
 {
  return valid_;
 }
@@ -76,9 +76,11 @@ set::set(int argc, char *argv[]): valid_(0)
 {
    Vb vb;                                  // construct a Vb object
    Oid req;
-   if ( argc < 2)
+   if (argc < 2)
+   {
      return;
-   target_.get_write_community(community_);
+   }
+   target_.get_write_community (community_);
    address_ = argv[argc - 1];
    if ( !address_.valid()) {
       cout << "ERROR: Invalid IPv4 address or DNS hostname: " \
@@ -102,16 +104,16 @@ set::set(int argc, char *argv[]): valid_(0)
          break;
 
        case 'c':
-         community_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg());
-         target_.set_write_community(community_);
+         community_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
+         target_.set_write_community (community_);
          break;
 
        case 'r':
-         target_.set_retry(ACE_OS::atoi (get_opt.opt_arg()));
+         target_.set_retry (ACE_OS::atoi (get_opt.opt_arg ()));
          break;
 
        case 't':
-         target_.set_timeout(ACE_OS::atoi (get_opt.opt_arg()));
+         target_.set_timeout (ACE_OS::atoi (get_opt.opt_arg ()));
          break;
 
        case 'I': // Integer32
@@ -120,7 +122,7 @@ set::set(int argc, char *argv[]): valid_(0)
          vb.set_value(o);
          pdu_ += vb;
          }
-        break;
+         break;
 
        case 'U': // Unsigned32
          {
@@ -128,7 +130,7 @@ set::set(int argc, char *argv[]): valid_(0)
          vb.set_value(o);
          pdu_ += vb;
          }
-        break;
+         break;
 
        case 'C': // Counter32
          {
@@ -144,7 +146,7 @@ set::set(int argc, char *argv[]): valid_(0)
          vb.set_value(o);
          pdu_ += vb;
          }
-        break;
+         break;
 
        case 'T': // TimeTicks
         {
@@ -152,12 +154,12 @@ set::set(int argc, char *argv[]): valid_(0)
          vb.set_value(o);
          pdu_ += vb;
          }
-        break;
+         break;
 
        case 'O': // Oid as a variable identifier
-        {
-         oid_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg());
-         vb.set_oid(oid_); // when value is set, pdu updated
+         {
+           oid_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
+           vb.set_oid (oid_); // when value is set, pdu updated
          }
          break;
 
@@ -183,10 +185,10 @@ set::set(int argc, char *argv[]): valid_(0)
 
   // if user didn't set anything use defaults
   if (pdu_.get_vb_count() == 0) {
-   Oid def_oid("1.3.6.1.2.1.1.4.0");      // defualt is sysName
-   OctetStr def_value("sysName.0 updated by ASNMP set command");
-   vb.set_oid(def_oid);
-   vb.set_value(def_value);
+   Oid const def_oid("1.3.6.1.2.1.1.4.0");      // defualt is sysName
+   OctetStr def_value ("sysName.0 updated by ASNMP set command");
+   vb.set_oid (def_oid);
+   vb.set_value (def_value);
    pdu_ += vb;
    cout << "INFO: using defaults, setting sysName to : " <<  \
         def_value.to_string() << endl;
@@ -195,7 +197,7 @@ set::set(int argc, char *argv[]): valid_(0)
   valid_ = 1;
 }
 
-void set::usage()
+void set::usage ()
 {
   cout << "Usage:\n";
   cout << "next [options] dotted-quad | DNSName[:port]\n";
@@ -207,27 +209,28 @@ void set::usage()
   cout << "      where I=int32, U=uint32, G=gauge32, S=octet, P=oid" << endl;
 }
 
-
-int set::run()
+int set::run ()
 {
-   //----------[ create a ASNMP session ]-----------------------------------
-   if ( snmp_.valid() != SNMP_CLASS_SUCCESS) {
+   // Create an ASNMP session.
+   if (snmp_.valid () != SNMP_CLASS_SUCCESS) {
       cout << "\nASNMP:ERROR:Create session failed: "<<
           snmp_.error_string()<< "\n";
       return 1;
    }
 
-   //--------[ build up ASNMP object needed ]-------------------------------
-   if (address_.get_port() == 0)
-     address_.set_port(DEF_AGENT_PORT);
-   target_.set_address( address_);         // make a target using the address
+   // Build the required ASNMP objects.
+   if (address_.get_port () == 0)
+   {
+     address_.set_port (DEF_AGENT_PORT);
+   }
+   target_.set_address (address_); // make a target using the address
 
    //-------[ issue the request, blocked mode ]-----------------------------
    cout << "\nASNMP:INFO:SNMP Version " << (target_.get_version()+ 1) << \
        " SET SAMPLE PROGRAM \nOID: " << oid_.to_string() << "\n";
-   target_.get_address(address_); // target updates port used
-   int rc;
-   const char *name = address_.resolve_hostname(rc);
+   target_.get_address (address_); // target updates port used
+   int rc {};
+   char const * const name = address_.resolve_hostname (rc);
 
    cout << "Device: " << address_ << " ";
 
@@ -239,23 +242,23 @@ int set::run()
         Timeout=" << target_.get_timeout() <<" ms " << "Community=" << \
          community_.to_string() << " ]"<< endl;
 
-   if (snmp_.set( pdu_, target_) == SNMP_CLASS_SUCCESS) {
-       Vb vb;
+   if (snmp_.set (pdu_, target_) == SNMP_CLASS_SUCCESS) {
+       Vb vb {};
       // check to see if there are any errors
-      if (pdu_.get_error_status()) {
+      if (pdu_.get_error_status ()) {
         cout << "ERROR: agent replied as follows\n";
         cout << pdu_.agent_error_reason() << endl;
       }
       else {
-        VbIter iter(pdu_);
-        while (iter.next(vb)) {
+        VbIter iter (pdu_);
+        while (iter.next (vb)) {
           cout << "\tOid = " << vb.to_string_oid() << "\n";
           cout << "\tValue = " << vb.to_string_value() << "\n";
        }
      }
    }
    else {
-    const char *ptr = snmp_.error_string();
+    char const * const ptr = snmp_.error_string ();
     cout << "ASNMP:ERROR: set command failed reason: " << ptr << endl;
   }
   cout << "ASNMP:INFO:command completed normally.\n"<< endl;

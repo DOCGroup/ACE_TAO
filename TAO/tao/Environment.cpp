@@ -1,4 +1,5 @@
 #include "tao/Environment.h"
+#include <cstring>
 #include "tao/ORB_Core.h"
 #include "tao/SystemException.h"
 #include "tao/default_environment.h"
@@ -11,12 +12,14 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-CORBA::Environment::Environment (const CORBA::Environment& rhs)
+CORBA::Environment::Environment (CORBA::Environment const &rhs)
   : exception_ (nullptr)
   , previous_ (nullptr)
 {
   if (rhs.exception_)
+  {
     this->exception_ = rhs.exception_->_tao_duplicate ();
+  }
 }
 
 CORBA::Environment::Environment (TAO_ORB_Core* orb_core)
@@ -26,8 +29,8 @@ CORBA::Environment::Environment (TAO_ORB_Core* orb_core)
   orb_core->default_environment (this);
 }
 
-CORBA::Environment&
-CORBA::Environment::operator= (const CORBA::Environment& rhs)
+CORBA::Environment &
+CORBA::Environment::operator= (CORBA::Environment const &rhs)
 {
   CORBA::Environment tmp (rhs);
   {
@@ -36,7 +39,7 @@ CORBA::Environment::operator= (const CORBA::Environment& rhs)
     tmp.exception_ = tmp_ex;
   }
   {
-    CORBA::Environment *tmp_env = this->previous_;
+    CORBA::Environment * const tmp_env = this->previous_;
     this->previous_ = rhs.previous_;
     tmp.previous_ = tmp_env;
   }
@@ -47,11 +50,13 @@ CORBA::Environment::~Environment ()
 {
   this->clear ();
 
-  // If previous is 0 then this is the first Environment, allocated
+  // If previous is nullptr then this is the first Environment, allocated
   // with the ORB, it shouldn't try to pop because the ORB is being
   // destroyed also.
   if (this->previous_ != nullptr)
+  {
     TAO_ORB_Core_instance ()->default_environment (this->previous_);
+  }
 }
 
 void
@@ -79,7 +84,9 @@ CORBA::Environment::exception (CORBA::Exception *ex)
   this->exception_ = ex;
 
   if (this->exception_ != nullptr)
+  {
     this->exception_->_raise ();
+  }
 }
 
 void
@@ -89,7 +96,7 @@ CORBA::Environment::clear ()
   this->exception_ = nullptr;
 }
 
-CORBA::Environment&
+CORBA::Environment &
 CORBA::Environment::default_environment ()
 {
   // If we are using native C++ exceptions the user is *not* supposed
@@ -124,8 +131,8 @@ CORBA::Environment::exception_type () const
   //    the IDL compiler vs. the ones hard-coded in
   //    $TAO_ROOT/tao/Typecode_Constants.cpp
 
-  static char sysex_prefix [] = "IDL:omg.org/CORBA/";
-  static char typecode_extra [] = "TypeCode/";
+  static char const sysex_prefix [] = "IDL:omg.org/CORBA/";
+  static char const typecode_extra [] = "TypeCode/";
 
   if (!this->exception_)
     {
@@ -136,24 +143,26 @@ CORBA::Environment::exception_type () const
   // are system exceptions ... except for a couple that are related to
   // TypeCodes.
 
-  const char *id = this->exception_->_rep_id ();
+  char const * const id = this->exception_->_rep_id ();
 
-  if ((ACE_OS::strncmp (id,
-                        sysex_prefix,
-                        sizeof sysex_prefix - 1) == 0
-       && ACE_OS::strncmp (id + sizeof sysex_prefix - 1,
-                           typecode_extra,
-                           sizeof typecode_extra - 1) != 0))
-    return CORBA::SYSTEM_EXCEPTION;
+  if ((std::strncmp (id, sysex_prefix, sizeof sysex_prefix - 1) == 0
+       && std::strncmp (id + sizeof sysex_prefix - 1, typecode_extra, sizeof typecode_extra - 1) != 0))
+    {
+      return CORBA::SYSTEM_EXCEPTION;
+    }
   else
-    return CORBA::USER_EXCEPTION;
+    {
+      return CORBA::USER_EXCEPTION;
+    }
 }
 
-const char*
+char const *
 CORBA::Environment::exception_id () const
 {
   if (this->exception_ == nullptr)
+  {
     return nullptr;
+  }
 
   return this->exception_->_rep_id ();
 }
@@ -162,22 +171,23 @@ CORBA::Environment::exception_id () const
 // standard I/O stream passed as a parameter.
 
 void
-CORBA::Environment::print_exception (const char *info,
+CORBA::Environment::print_exception (char const *info,
                                      FILE *) const
 {
   if (this->exception_)
     {
-      const char *id = this->exception_->_rep_id ();
+      char const * const id = this->exception_->_rep_id ();
 
       TAOLIB_ERROR ((LM_ERROR,
                   ACE_TEXT ("TAO: (%P|%t) EXCEPTION, %C\n"),
                   info));
 
-      CORBA::SystemException *x2 =
-        CORBA::SystemException::_downcast (this->exception_);
+      CORBA::SystemException * const x2 = CORBA::SystemException::_downcast (this->exception_);
 
       if (x2 != nullptr)
-        x2->_tao_print_system_exception ();
+        {
+          x2->_tao_print_system_exception ();
+        }
       else
         // @@ we can use the exception's typecode to dump all the data
         // held within it ...
@@ -187,8 +197,10 @@ CORBA::Environment::print_exception (const char *info,
                     id));
     }
   else
-    TAOLIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("TAO: (%P|%t) no exception, %C\n"), info));
+    {
+      TAOLIB_ERROR ((LM_ERROR,
+                    ACE_TEXT ("TAO: (%P|%t) no exception, %C\n"), info));
+    }
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
  *  @file Reconnection_Registry.cpp
- *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
 #include "orbsvcs/Log_Macros.h"
@@ -11,32 +8,30 @@
 #include "tao/debug.h"
 #include "orbsvcs/Notify/Properties.h"
 #include "orbsvcs/Notify/Topology_Saver.h"
+#include <memory>
 #include "ace/Vector_T.h"
 //#define DEBUG_LEVEL 10
 #ifndef DEBUG_LEVEL
 # define DEBUG_LEVEL TAO_debug_level
 #endif
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_Notify
 {
-  const char REGISTRY_TYPE[] = "reconnect_registry";
-  const char RECONNECT_ID[] = "ReconnectId";
-  const char RECONNECT_IOR[] = "IOR";
-  const char REGISTRY_CALLBACK_TYPE[] = "reconnect_callback";
+  char const REGISTRY_TYPE[] = "reconnect_registry";
+  char const RECONNECT_ID[] = "ReconnectId";
+  char const RECONNECT_IOR[] = "IOR";
+  char const REGISTRY_CALLBACK_TYPE[] = "reconnect_callback";
 
   Reconnection_Registry::Reconnection_Registry (Topology_Parent & parent)
     : highest_id_(0)
   {
     // not the best technique, here.  Take advantage of "protected"
-    Topology_Object::topology_parent_ = &parent;
+    Topology_Object::topology_parent_ = std::addressof (parent);
   }
 
-  Reconnection_Registry::~Reconnection_Registry ()
-  {
-  }
+  Reconnection_Registry::~Reconnection_Registry () = default;
 
   //////////////////////////
   // During normal operation
@@ -136,9 +131,9 @@ namespace TAO_Notify
   // During reload of persistent topology
 
   Topology_Object*
-  Reconnection_Registry::load_child (const ACE_CString & type,
+  Reconnection_Registry::load_child (ACE_CString const & type,
         CORBA::Long,
-        const NVPList& attrs)
+        NVPList const& attrs)
   {
     if (type == REGISTRY_CALLBACK_TYPE)
     {
@@ -213,7 +208,7 @@ namespace TAO_Notify
           bad_ids.push_back (entry->ext_id_);
         }
       }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
       {
         ORBSVCS_DEBUG ((LM_DEBUG,
           ACE_TEXT ("(%P|%t) Reconnection Registry: Exception sending reconnection to client -- discarding registry entry\n")
@@ -236,7 +231,6 @@ namespace TAO_Notify
     delete this;
     //@@ inform factory
   }
-
 } // namespace TAO_Notify
 
 TAO_END_VERSIONED_NAMESPACE_DECL

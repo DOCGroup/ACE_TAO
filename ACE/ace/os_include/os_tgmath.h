@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_tgmath.h
- *
- *  type-generic macros
- *
+ *  @file os_tgmath.h
+ *  @brief type-generic macros
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_TGMATH_H
 #define ACE_OS_INCLUDE_OS_TGMATH_H

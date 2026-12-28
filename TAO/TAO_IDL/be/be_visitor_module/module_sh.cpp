@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    module_sh.cpp
- *
- *  Visitor generating code for Module in the server header
- *
+ *  @file module_sh.cpp
+ *  @brief Visitor generating code for Module in the server header
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "module.h"
 
@@ -16,9 +11,7 @@ be_visitor_module_sh::be_visitor_module_sh (be_visitor_context *ctx)
 {
 }
 
-be_visitor_module_sh::~be_visitor_module_sh ()
-{
-}
+be_visitor_module_sh::~be_visitor_module_sh () = default;
 
 int
 be_visitor_module_sh::visit_module (be_module *node)
@@ -29,7 +22,7 @@ be_visitor_module_sh::visit_module (be_module *node)
       return 0;
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 

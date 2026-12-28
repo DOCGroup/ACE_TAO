@@ -9,7 +9,7 @@ static void
 client ()
 {
   ACE_Shared_Memory_SV shm_client (SHM_KEY, SHMSZ);
-  char *shm = (char *) shm_client.malloc ();
+  char *shm = static_cast<char *> (shm_client.malloc ());
 
   for (char *s = shm; *s != '\0'; s++)
     putchar (*s);
@@ -24,7 +24,7 @@ server ()
   ACE_Shared_Memory_SV shm_server (SHM_KEY,
                                    SHMSZ,
                                    ACE_Shared_Memory_SV::ACE_CREATE);
-  char *shm = (char *) shm_server.malloc ();
+  char *const shm = static_cast<char *> (shm_server.malloc ());
   char *s   = shm;
 
   for (char c = 'a'; c <= 'z'; c++)
@@ -33,10 +33,14 @@ server ()
   *s = '\0';
 
   while (*shm != '*')
+  {
     ACE_OS::sleep (1);
+  }
 
   if (shm_server.remove () < 0)
+  {
     ACE_ERROR ((LM_ERROR, "%p\n", "remove"));
+  }
 }
 
 int

@@ -4,13 +4,13 @@
 #include "testC.h"
 #include "tao/ORB_Constants.h"
 
-const ACE_TCHAR *proxy_ior = 0;
-const ACE_TCHAR *control_ior = 0;
+ACE_TCHAR const *proxy_ior {};
+ACE_TCHAR const *control_ior {};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR * argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("p:c:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("p:c:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -30,31 +30,31 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "-p <proxy>"
                            "\n",
                            argv [0]),
-                           -1);
+                          -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
 int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) == -1)
+      {
         return -1;
+      }
 
       CORBA::Object_var obj =
         orb->string_to_object (proxy_ior);
 
-      if (obj.in () == 0)
+      if (CORBA::is_nil (obj.in ()))
         {
-          ACE_ERROR_RETURN  ((LM_ERROR,
-                              "The received object is nil\n"),
-                              -1);
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "The received object is nil\n"),
+                            -1);
         }
 
       Simple_Server_var server =
@@ -64,7 +64,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Object reference is nil\n"),
-                             -1);
+                            -1);
         }
 
       try
@@ -76,7 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_OS::sleep (2);
           }
         }
-      catch (const CORBA::TRANSIENT& ex)
+      catch (CORBA::TRANSIENT const &ex)
         {
           CORBA::ULong m = ex.minor () & 0x00000F80u;
           if (m == TAO_INVOCATION_LOCATION_FORWARD_MINOR_CODE &&
@@ -97,9 +97,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (obj.in () == 0)
         {
-          ACE_ERROR_RETURN  ((LM_ERROR,
-                              "The received objref is NULL\n"),
-                              -1);
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "The received objref is NULL\n"),
+                            -1);
         }
 
       server =
@@ -109,7 +109,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception & ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in client:");
       return 1;

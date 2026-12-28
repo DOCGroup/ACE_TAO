@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    tests_svc_loader.cpp
+ *  @file tests_svc_loader.cpp
  *
- * This directory contains a client that checks if a given object
+ * @brief This directory contains a client that checks if a given object
  * reference points to an existing object or not and prints a debug
  * statement to reflect the same. This client is to be used in
  * conjunction with testing the dynamically loadable services. If
@@ -13,8 +11,6 @@
  *
  *  @author  Priyanka Gontla <pgontla@ece.uci.edu>
  */
-//=============================================================================
-
 
 #include "tao/ORB.h"
 #include "tao/Object.h"
@@ -24,13 +20,12 @@
 #include "ace/Log_Msg.h"
 #include "ace/CORBA_macros.h"
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
       // First initialize the ORB, that will remove some arguments...
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // There must be at least one argument, the file that has to be
       // retrieved
@@ -44,12 +39,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
         }
 
       // Use the first argument to create the object reference.
-      CORBA::Object_var object =
-        orb->string_to_object (argv[1]);
+      CORBA::Object_var const object = orb->string_to_object (argv[1]);
 
       // Check if this object reference is a valid one..
-      CORBA::Boolean not_exists =
-        object->_non_existent ();
+      CORBA::Boolean const not_exists = object->_non_existent ();
 
       if (not_exists)
         {
@@ -63,9 +56,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
           ACE_DEBUG ((LM_DEBUG,
                       "The object exists!!!\n"));
         }
-
     }
-  catch (const CORBA::SystemException&)
+  catch (CORBA::SystemException const &)
     {
       ACE_DEBUG ((LM_ERROR,
                   "CORBA System Exception Raised!\n"));

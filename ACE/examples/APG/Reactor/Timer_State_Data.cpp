@@ -38,8 +38,8 @@ public:
 
 private:
   const char *location_;
-  int count_;
-  float temperature_;
+  int count_ {};
+  float temperature_ {};
   // ...
 };
 // Listing 0
@@ -55,16 +55,19 @@ public:
     // ...
   {
   }
+  TemperatureQueryHandler (TemperatureQueryHandler const &) = delete;
+  TemperatureQueryHandler (TemperatureQueryHandler &&) = delete;
+  TemperatureQueryHandler &operator= (TemperatureQueryHandler const &) = delete;
+  TemperatureQueryHandler &operator= (TemperatureQueryHandler &&) = delete;
 
-  int handle_timeout (const ACE_Time_Value &current_time,
-                      const void *arg)
+  int handle_timeout (ACE_Time_Value const &current_time,
+                      void const *arg) override
   {
-    time_t epoch = ((timespec_t)current_time).tv_sec;
+    time_t const epoch = (static_cast<timespec_t> (current_time)).tv_sec;
 
-    const TemperatureSensor *const_sensor =
-      reinterpret_cast<const TemperatureSensor *> (arg);
-    TemperatureSensor *sensor =
-      const_cast<TemperatureSensor *> (const_sensor);
+    TemperatureSensor const *const_sensor =
+      reinterpret_cast<TemperatureSensor const *> (arg);
+    TemperatureSensor *const sensor = const_cast<TemperatureSensor *> (const_sensor);
 
     int queryCount = sensor->querySensor ();
     this->updateAverageTemperature (sensor);
@@ -79,7 +82,7 @@ public:
                 queryCount,
                 this->averageTemperature_,
                 sensor->temperature (),
-                ACE_OS::ctime(&epoch)));
+                ACE_OS::ctime (&epoch)));
     return 0;
   }
 
@@ -89,8 +92,8 @@ private:
     // ...
   }
 
-  int counter_;
-  float averageTemperature_;
+  int counter_ {};
+  float averageTemperature_ {};
 };
 // Listing 1
 
@@ -99,7 +102,7 @@ private:
 class SigintHandler : public ACE_Event_Handler
 {
 public:
-  int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0)
+  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override
   {
     if (signum == SIGINT)
       {
@@ -116,8 +119,8 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     new TemperatureQueryHandler ();
   // Listing 2
 
-  ACE_Time_Value initialDelay (3);
-  ACE_Time_Value intervalOne (5);
+  ACE_Time_Value const initialDelay (3);
+  ACE_Time_Value const intervalOne (5);
   // Listing 3 code/ch07
   TemperatureSensor *sensorOne =
     new TemperatureSensor ("Kitchen");
@@ -128,7 +131,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
                                             intervalOne);
   // Listing 3
 
-  ACE_Time_Value intervalTwo (4);
+  ACE_Time_Value const intervalTwo (4);
   // Listing 4 code/ch07
   TemperatureSensor *sensorTwo =
     new TemperatureSensor ("Foyer");

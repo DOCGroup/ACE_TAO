@@ -1,4 +1,5 @@
 #include "LB_Factory_Server.h"
+#include <memory>
 #include "Simple.h"
 #include "Factory.h"
 
@@ -38,14 +39,13 @@ LB_Factory_Server::run ()
       //    this->orb_->perform_work (&period);
       //  }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception caught while running LB_Factory_Server\n");
       return -1;
     }
   return 1;
 }
-
 
 int
 LB_Factory_Server::destroy ()
@@ -54,11 +54,11 @@ LB_Factory_Server::destroy ()
     {
       this->lm_->delete_object (this->fcid_.in ());
 
-      this->root_poa_->destroy (1, 1);
+      this->root_poa_->destroy (true, true);
 
       this->orb_->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception (
         "Exception caught while destroying LB_Factory_Server\n");
@@ -68,20 +68,20 @@ LB_Factory_Server::destroy ()
 }
 
 int
-LB_Factory_Server::write_ior_to_file (const char *ior, const char * ior_file)
+LB_Factory_Server::write_ior_to_file (char const *ior, char const * ior_file)
 {
-  FILE *output_file =
-    ACE_OS::fopen (ior_file, "w");
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+      ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
 
-  if (output_file == 0)
-    {
-      ACE_ERROR ((LM_ERROR,
-                  "Cannot open output file %s for writing IOR:", ior_file));
-      return -1;
-    }
+    if (!output_file)
+      {
+        ACE_ERROR ((LM_ERROR, "Cannot open output file %s for writing IOR:", ior_file));
+        return -1;
+      }
 
-  ACE_OS::fprintf (output_file, "%s", ior);
-  ACE_OS::fclose (output_file);
+    ACE_OS::fprintf (output_file.get (), "%s", ior);
+  }
   return 0;
 }
 
@@ -113,7 +113,7 @@ LB_Factory_Server::parse_args (int& argc, ACE_TCHAR **& argv)
                            "usage:  %s "
                            "-n <server_id> -o <factory_ior_file> -l <pong_delay>"
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
 
@@ -133,12 +133,14 @@ LB_Factory_Server::init ()
       this->parse_args (this->argc_, this->argv_);
 
       CORBA::Object_var poa_object =
-        this->orb_->resolve_initial_references("RootPOA");
+        this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
 
@@ -154,16 +156,17 @@ LB_Factory_Server::init ()
         CosLoadBalancing::LoadManager::_narrow (obj.in ());
 
       if (CORBA::is_nil (this->lm_.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to get Load Manager Reference\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to get Load Manager Reference\n"),
+                            1);
+        }
 
 
       Factory* servant = new Factory(server_id_);
-      PortableServer::ServantBase_var owner_transfer(servant);
+      PortableServer::ServantBase_var owner_transfer (servant);
       obj = servant->_this ();
-      PortableGroup::GenericFactory_var factory_obj
-        = PortableGroup::GenericFactory::_narrow (obj.in ());
+      PortableGroup::GenericFactory_var factory_obj = PortableGroup::GenericFactory::_narrow (obj.in ());
       CORBA::String_var ior =
         this->orb_->object_to_string (factory_obj.in ());
 
@@ -172,7 +175,7 @@ LB_Factory_Server::init ()
 
       if (this->server_id_ == 2)
       {
-        Simple *simple_servant;
+        Simple *simple_servant {};
 
         ACE_NEW_THROW_EX (simple_servant,
           Simple (this->server_id_),
@@ -186,7 +189,7 @@ LB_Factory_Server::init ()
           ACE_TEXT_ALWAYS_CHAR (direct_obj2_file));
       }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception raised in LB_Factory_Server::init()");
       return -1;

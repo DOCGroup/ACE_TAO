@@ -7,17 +7,16 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_EventLogFactory_i::TAO_EventLogFactory_i () :
-  impl (0),
-  notifier_ (0)
+  impl (nullptr),
+  notifier_ (nullptr)
 {
   TAO_CEC_Default_Factory::init_svcs ();
 
   try
     {
-      PortableServer::POA_var defPOA =
-        this->_default_POA ();
+      PortableServer::POA_var const defPOA = this->_default_POA ();
 
-      TAO_CEC_EventChannel_Attributes attr (defPOA.in (), defPOA.in ());
+      TAO_CEC_EventChannel_Attributes const attr (defPOA.in (), defPOA.in ());
 
       ACE_NEW_THROW_EX (impl,
                         TAO_CEC_EventChannel (attr),
@@ -25,7 +24,7 @@ TAO_EventLogFactory_i::TAO_EventLogFactory_i () :
 
       impl->activate ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Caught exception in "
@@ -47,13 +46,11 @@ TAO_EventLogFactory_i::init (PortableServer::POA_ptr /* poa */)
 
   std::unique_ptr <TAO_CEC_EventChannel> ec (impl);
 
-  PortableServer::ObjectId_var oid =
-    this->poa_->activate_object (ec.get ());
+  PortableServer::ObjectId_var const oid = this->poa_->activate_object (ec.get ());
 
   ec.release ();
 
-  CORBA::Object_var obj =
-    this->poa_->id_to_reference (oid.in ());
+  CORBA::Object_var const obj = this->poa_->id_to_reference (oid.in ());
 
   ec_return =
     CosEventChannelAdmin::EventChannel::_narrow (obj.in ());
@@ -67,7 +64,6 @@ TAO_EventLogFactory_i::activate (CORBA::ORB_ptr orb,
 {
   TAO_LogMgr_i::init (orb, poa);
 
-
   this->event_channel_ = init (this->poa_.in ());
 
   this->consumer_admin_ =
@@ -77,11 +73,9 @@ TAO_EventLogFactory_i::activate (CORBA::ORB_ptr orb,
                     TAO_EventLogNotification(this->event_channel_.in ()),
                     CORBA::NO_MEMORY ());
 
-  PortableServer::ObjectId_var oid =
-    this->factory_poa_->activate_object (this);
+  PortableServer::ObjectId_var const oid = this->factory_poa_->activate_object (this);
 
-  CORBA::Object_var obj =
-    this->factory_poa_->id_to_reference (oid.in ());
+  CORBA::Object_var const obj = this->factory_poa_->id_to_reference (oid.in ());
 
   // narrow and store the result..
   this->log_mgr_ =
@@ -97,21 +91,20 @@ DsEventLogAdmin::EventLog_ptr
 TAO_EventLogFactory_i::create (
     DsLogAdmin::LogFullActionType full_action,
     CORBA::ULongLong max_size,
-    const DsLogAdmin::CapacityAlarmThresholdList & thresholds,
+    DsLogAdmin::CapacityAlarmThresholdList const & thresholds,
     DsLogAdmin::LogId_out id_out)
 {
   this->create_i (full_action,
                   max_size,
                   & thresholds,
                   id_out);
-  DsLogAdmin::LogId id = id_out;
+  DsLogAdmin::LogId const id = id_out;
 
 #if (TAO_HAS_MINIMUM_POA == 0)
-  DsLogAdmin::Log_var log =
+  DsLogAdmin::Log_var const log =
     this->create_log_reference (id);
 #else
-  DsLogAdmin::Log_var log =
-    this->create_log_object (id);
+  DsLogAdmin::Log_var const log = this->create_log_object (id);
 #endif
 
   // narrow to EventLog
@@ -129,7 +122,7 @@ TAO_EventLogFactory_i::create_with_id (
     DsLogAdmin::LogId id,
     DsLogAdmin::LogFullActionType full_action,
     CORBA::ULongLong max_size,
-    const DsLogAdmin::CapacityAlarmThresholdList & thresholds)
+    DsLogAdmin::CapacityAlarmThresholdList const & thresholds)
 {
   this->create_with_id_i (id,
                           full_action,
@@ -163,7 +156,7 @@ TAO_EventLogFactory_i::create_repositoryid ()
 PortableServer::ServantBase*
 TAO_EventLogFactory_i::create_log_servant (DsLogAdmin::LogId id)
 {
-  TAO_EventLog_i* event_log_i;
+  TAO_EventLog_i * event_log_i;
 
   ACE_NEW_THROW_EX (event_log_i,
                     TAO_EventLog_i (this->orb_.in (),

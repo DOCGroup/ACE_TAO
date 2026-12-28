@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    TypeCode_Base_Attributes.h
- *
+ *  @file TypeCode_Base_Attributes.h
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_TYPECODE_BASE_ATTRIBUTES_H
 #define TAO_TYPECODE_BASE_ATTRIBUTES_H
@@ -41,12 +36,11 @@ namespace TAO
     class Base_Attributes
     {
     public:
-      /// Constructor.
       Base_Attributes (char const * id,
                        char const * name);
 
       /// Constructor used by recursive @c TypeCodes.
-      Base_Attributes (char const * id);
+      explicit Base_Attributes (char const * id);
 
       /// Get the @c RepositoryId globally identifying the type.
       char const * id () const;

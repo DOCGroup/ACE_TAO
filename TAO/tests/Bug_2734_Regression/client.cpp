@@ -4,7 +4,7 @@
 #include "tao/AnyTypeCode/Any.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 int min_timeout = 0;
 int max_timeout = 20;
 
@@ -12,7 +12,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:l:h:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -45,7 +45,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 enum TO_TYPE {none = 0, orb1 = 1, thread1 = 2, object1 = 3};
-const char *to_type_names[4] ={"none", "orb", "thread", "object"};
+char const *to_type_names[4] = {"none", "orb", "thread", "object"};
 
 static int timeout_count[4] = {0, 0, 0, 0};
 static int in_time_count[4] = {0, 0, 0, 0};
@@ -59,11 +59,11 @@ send_echo (TO_TYPE ctype, CORBA::ORB_ptr orb,
     {
       server->echo (0, t);
 
-      in_time_count[ctype]++;
+      ++in_time_count[ctype];
     }
-  catch (const CORBA::TIMEOUT& )
+  catch (CORBA::TIMEOUT const & )
     {
-      timeout_count[ctype]++;
+      ++timeout_count[ctype];
 
       // Trap this exception and continue...
       ACE_DEBUG ((LM_DEBUG,
@@ -80,22 +80,21 @@ send_echo (TO_TYPE ctype, CORBA::ORB_ptr orb,
     }
 }
 
-
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);
 
-      Simple_Server_var server =
-        Simple_Server::_narrow (object.in ());
+      Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -108,16 +107,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       object =
         orb->resolve_initial_references ("ORBPolicyManager");
 
-      CORBA::PolicyManager_var policy_manager =
-        CORBA::PolicyManager::_narrow (object.in ());
+      CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (object.in ());
 
       object =
         orb->resolve_initial_references ("PolicyCurrent");
 
-      CORBA::PolicyCurrent_var policy_current =
-        CORBA::PolicyCurrent::_narrow (object.in ());
+      CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
-      TimeBase::TimeT mid_value =
+      TimeBase::TimeT const mid_value =
         10000 * (min_timeout + max_timeout) / 2; // convert from msec to "TimeT" (0.1 usec units)
 
       CORBA::Any any_orb;
@@ -136,8 +133,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         server->_set_policy_overrides (policy_list,
                                        CORBA::SET_OVERRIDE);
 
-      Simple_Server_var timeout_server =
-        Simple_Server::_narrow (object.in ());
+      Simple_Server_var const timeout_server = Simple_Server::_narrow (object.in ());
 
       policy_list[0]->destroy ();
       policy_list[0] = CORBA::Policy::_nil ();
@@ -211,9 +207,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       server->shutdown ();
 
-      int timeout_count_total = 0;
-      int in_time_count_total = 0;
-      for (int i = 0; i < 4; i++) {
+      int timeout_count_total {};
+      int in_time_count_total {};
+      for (int i = 0; i < 4; ++i) {
         timeout_count_total += timeout_count[i];
         in_time_count_total += in_time_count[i];
         ACE_DEBUG ((LM_DEBUG, "in_time_count[%C]= %d timeout_count[%C]= %d\n",
@@ -222,13 +218,17 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       if (timeout_count_total == 0)
-        ACE_ERROR ((LM_ERROR,
-                    "ERROR: No messages timed out\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "ERROR: No messages timed out\n"));
+        }
 
       //FUZZ: disable check_for_lack_ACE_OS
       if (in_time_count_total == 0)
-        ACE_ERROR ((LM_ERROR,
-                    "ERROR: No messages on time (within time limit)\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "ERROR: No messages on time (within time limit)\n"));
+        }
       //FUZZ: enable check_for_lack_ACE_OS
 
       ACE_DEBUG ((LM_DEBUG, "in_time_count_total = %d, timeout_count_total = %d\n",
@@ -236,7 +236,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

@@ -1,15 +1,11 @@
-
-
 File: DevGuideExamples/GettingStarted/README
-
 
 This directory contains a CORBA example illustrating a simple client and
 a server with a Interface Messenger. The Messenger Interface has
-an operation for sending a message (send_message).  The MessengerClient
+an operation for sending a message (send_message). The MessengerClient
 will send a message which is displayed by the MessengerServer when
-received.  The MessengerClient will then confirm that the message has
+received. The MessengerClient will then confirm that the message has
 been sent successfully.
-
 
 How to Run
 ----------
@@ -18,21 +14,17 @@ To start the server :
 ------------------
 ./MessengerServer
 
-
 To start the client:
 ------------------
 ./MessengerClient
-
-
 
 Exeuction via Perl Script
 -------------------------
 
 A Perl script has been created to automate the steps shown
-above.  This script can be run via the following command:
+above. This script can be run via the following command:
 
 ./run_test.pl
-
 
 NOTE:
 
@@ -40,6 +32,3 @@ NOTE:
    script via following command:
 
    perl ../run_test.pl
-
-
-

@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    be_valuetype_fwd.cpp
+ *  @file be_valuetype_fwd.cpp
  *
- *  Extension of class be_interface_fwd that provides additional
+ *  @brief Extension of class be_interface_fwd that provides additional
  *  means for C++ mapping of an valuetype.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems Inc.
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>
  */
-//=============================================================================
 
 #include "be_valuetype_fwd.h"
 #include "be_visitor.h"
@@ -36,9 +33,7 @@ be_valuetype_fwd::be_valuetype_fwd (AST_Interface *dummy,
 {
 }
 
-be_valuetype_fwd::~be_valuetype_fwd ()
-{
-}
+be_valuetype_fwd::~be_valuetype_fwd () = default;
 
 int
 be_valuetype_fwd::accept (be_visitor *visitor)

@@ -18,13 +18,10 @@ Marker::accumulate_into (ACE_Throughput_Stats &throughput,
     default:
       break;
     }
-
 }
 
 void
-Marker::dump_stats (const ACE_TCHAR* msg,
-                    ACE_High_Res_Timer::global_scale_factor_type gsf,
-                    int which_method)
+Marker::dump_stats (ACE_TCHAR const *msg, ACE_High_Res_Timer::global_scale_factor_type gsf, int which_method)
 {
   switch (which_method)
     {
@@ -64,5 +61,4 @@ Marker::sample (ACE_hrtime_t throughput_diff,
     default:
       break;
     }
-
 }

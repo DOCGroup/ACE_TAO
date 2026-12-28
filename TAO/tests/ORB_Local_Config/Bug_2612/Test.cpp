@@ -1,7 +1,5 @@
-/*
- * @author Iliyan jeliazkov <iliyan@ociweb.com>
- * @author Lothar Werzinger <lothar@tradescape.biz>
- */
+/// @author Iliyan Jeliazkov <iliyan@ociweb.com>
+/// @author Lothar Werzinger <lothar@tradescape.biz>
 
 #include "ace/Service_Config.h"
 #include "tao/corba.h"
@@ -23,24 +21,32 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACE_DEBUG ((LM_DEBUG,"\nbefore first load process directive\n"));
   if (0 > ACE_Service_Config::process_directive (scpc_loadOrb))
+  {
     return -1;
+  }
 
-  ACE_OS::sleep(2);
+  ACE_OS::sleep (2);
 
   ACE_DEBUG ((LM_DEBUG,"\nbefore first unload process directive\n"));
   if (0 > ACE_Service_Config::process_directive (scpc_unloadOrb))
+  {
     return -1;
+  }
 
-  ACE_OS::sleep(2);
+  ACE_OS::sleep (2);
   ACE_DEBUG ((LM_DEBUG, "\nMAIN (%P|%t) Lather, Rince, Repeat ...\n"));
 
   if (0 > ACE_Service_Config::process_directive (scpc_loadOrb))
+  {
     return -1;
+  }
 
-  ACE_OS::sleep(2);
+  ACE_OS::sleep (2);
 
   if (0 > ACE_Service_Config::process_directive (scpc_unloadOrb))
+  {
     return -1;
+  }
 
   return 0;
 }

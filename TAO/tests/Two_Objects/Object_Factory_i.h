@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #ifndef OBJECT_FACTORY_I_H
 #define OBJECT_FACTORY_I_H
 
@@ -8,7 +7,6 @@
 
 #include "ace/Auto_Event.h"
 
-
 /// Implement the MTServer::Test interface
 class Object_Factory_i
   : public virtual POA_Two_Objects_Test::Object_Factory
@@ -16,10 +14,14 @@ class Object_Factory_i
 public:
   Object_Factory_i (CORBA::ORB_ptr orb,
                     CORBA::ULong len);
+  Object_Factory_i (Object_Factory_i const &) = delete;
+  Object_Factory_i (Object_Factory_i &&) = delete;
+  Object_Factory_i & operator= (Object_Factory_i const &) = delete;
+  Object_Factory_i & operator= (Object_Factory_i &&) = delete;
 
-  Two_Objects_Test::First_ptr create_first ();
+  Two_Objects_Test::First_ptr create_first () override;
 
-  Two_Objects_Test::Second_ptr create_second ();
+  Two_Objects_Test::Second_ptr create_second () override;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

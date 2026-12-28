@@ -1,21 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    typecode.cpp
- *
- *  tests typecodes
- *
+ *  @file typecode.cpp
+ *  @brief tests typecodes
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "helper.h"
+#include <iterator>
 #include "typecode.h"
 
-// ************************************************************************
 //               Test_TypeCode
-// ************************************************************************
 
 Test_TypeCode::Test_TypeCode ()
   : opname_ (CORBA::string_dup ("test_typecode"))
@@ -28,7 +21,7 @@ Test_TypeCode::~Test_TypeCode ()
   this->opname_ = 0;
 }
 
-const char *
+char const *
 Test_TypeCode::opname () const
 {
   return this->opname_;
@@ -86,9 +79,11 @@ Test_TypeCode::init_parameters (Param_Test_ptr)
   this->out_ = CORBA::TypeCode::_nil ();
   this->ret_ = CORBA::TypeCode::_nil ();
 
-  index++;
-  if (index >= sizeof(tc_table)/sizeof(tc_table[0]))
+  ++index;
+  if (index >= std::size (tc_table))
+  {
     index = 0;
+  }
 
   return 0;
 }
@@ -108,7 +103,7 @@ Test_TypeCode::run_sii_test (Param_Test_ptr objref)
     {
       this->init_parameters (objref);
 
-      CORBA::TypeCode_out out (this->out_);
+      CORBA::TypeCode_out const out (this->out_);
 
       this->ret_ = objref->test_typecode (this->in_.in (),
                                           this->inout_.inout (),
@@ -116,7 +111,7 @@ Test_TypeCode::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_TypeCode::run_sii_test\n");
     }
@@ -137,15 +132,19 @@ Test_TypeCode::check_validity ()
       three = this->in_.in ()->equal (this->ret_.in ());
 
       if (one && two && three)
-        return 1;
+        {
+          return true;
+        }
       else
-        return 0;
+      {
+        return false;
+      }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_TypeCode::check_validity\n");
     }
-  return 0;
+  return false;
 }
 
 CORBA::Boolean

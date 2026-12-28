@@ -13,7 +13,7 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
   ACE_STATIC_SVC_REGISTER(ACE_Naming_Context);
 
   ACE_Naming_Context ns;
-  ACE_Name_Options *name_options = ns.name_options ();
+  ACE_Name_Options * const name_options = ns.name_options ();
 
   const ACE_TCHAR *m_argv[] =
   {
@@ -21,10 +21,9 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
     ACE_TEXT("-cNET_LOCAL"),
     host,
     port,
-    0
+    nullptr
   };
-  int m_argc =
-    sizeof (m_argv) / sizeof (ACE_TCHAR *) -1;
+  int const m_argc = sizeof (m_argv) / sizeof (ACE_TCHAR *) -1;
 
   name_options->parse_args (m_argc,
                             (ACE_TCHAR **) m_argv);
@@ -34,7 +33,9 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
               "ACE_Naming_Context::open returned %d\n",
               result));
   if (result != 0)
+  {
     return result;
+  }
   else
     {
       char key[128];

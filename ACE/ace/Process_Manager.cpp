@@ -19,6 +19,7 @@
 #include "ace/OS_NS_sys_time.h"
 #include "ace/os_include/os_typeinfo.h"
 #include "ace/Truncate.h"
+#include <memory>
 
 #if defined (ACE_HAS_SIG_C_FUNC)
 extern "C" void
@@ -50,7 +51,6 @@ sigchld_nop (int, siginfo_t *, ucontext_t *)
 }
 #endif /* ACE_WIN32 */
 
-
 ACE_ALLOC_HOOK_DEFINE(ACE_Process_Manager)
 
 // Singleton instance.
@@ -60,9 +60,7 @@ ACE_Process_Manager *ACE_Process_Manager::instance_ = nullptr;
 // (we can only delete it safely if we created it!)
 bool ACE_Process_Manager::delete_instance_ = false;
 
-ACE_Process_Manager::Process_Descriptor::~Process_Descriptor ()
-{
-}
+ACE_Process_Manager::Process_Descriptor::~Process_Descriptor () = default;
 
 ACE_ALLOC_HOOK_DEFINE(ACE_Process_Manager::Process_Descriptor)
 
@@ -92,7 +90,7 @@ ACE_Process_Manager::dump () const
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\nmax_process_table_size_ = %d"), this->max_process_table_size_));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\ncurrent_count_ = %d"), this->current_count_));
 
-  for (size_t i = 0; i < this->current_count_; i++)
+  for (size_t i = 0; i < this->current_count_; ++i)
     this->process_table_[i].dump ();
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
@@ -182,9 +180,11 @@ ACE_Process_Manager::resize (size_t size)
   ACE_TRACE ("ACE_Process_Manager::resize");
 
   if (size <= this->max_process_table_size_)
+  {
     return 0;
+  }
 
-  Process_Descriptor *temp = nullptr;
+  Process_Descriptor *temp {};
 
   ACE_NEW_RETURN (temp,
                   Process_Descriptor[size],
@@ -192,7 +192,7 @@ ACE_Process_Manager::resize (size_t size)
 
   for (size_t i = 0;
        i < this->current_count_;
-       i++)
+       ++i)
     // Structure assignment.
     temp[i] = this->process_table_[i];
 
@@ -216,14 +216,18 @@ ACE_Process_Manager::open (size_t size, ACE_Reactor *r)
 #if !defined (ACE_WIN32) && !defined (ACE_LACKS_UNIX_SIGNALS)
       // Register signal handler object.
       if (r->register_handler (SIGCHLD, this) == -1)
+      {
         return -1;
+      }
 #endif /* !defined(ACE_WIN32) */
     }
 
   ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon, this->lock_, -1));
 
   if (this->max_process_table_size_ < size)
+  {
     this->resize (size);
+  }
   return 0;
 }
 
@@ -268,7 +272,9 @@ ACE_Process_Manager::close ()
   if (this->process_table_ != nullptr)
     {
       while (this->current_count_ > 0)
-        this->remove_proc (0);
+        {
+          this->remove_proc (0);
+        }
 
       delete [] this->process_table_;
       this->process_table_ = nullptr;
@@ -277,7 +283,9 @@ ACE_Process_Manager::close ()
     }
 
   if (this->default_exit_handler_ != nullptr)
-      this->default_exit_handler_->handle_close (ACE_INVALID_HANDLE,0);
+  {
+    this->default_exit_handler_->handle_close (ACE_INVALID_HANDLE,0);
+  }
   this->default_exit_handler_ = nullptr;
 
   return 0;
@@ -348,7 +356,9 @@ ACE_Process_Manager::handle_signal (int, siginfo_t *si, ucontext_t *)
 
             ssize_t const i = this->find_proc (proc);
             if (i == -1)
-              return -1;
+              {
+                return -1;
+              }
 #if 0
             pid_t pid = i != -1
               ? process_table_[i].process_->getpid ()
@@ -360,10 +370,12 @@ ACE_Process_Manager::handle_signal (int, siginfo_t *si, ucontext_t *)
           return -1; // remove this HANDLE/Event_Handler combination
         }
       else
-        ACELIB_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Process still active")
-                           ACE_TEXT (" -- shouldn't have been called yet!\n")),
-                          0); // return 0 : stay registered
+        {
+          ACELIB_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Process still active")
+                             ACE_TEXT (" -- shouldn't have been called yet!\n")),
+                            0); // return 0 : stay registered
+        }
     }
   else
     {
@@ -387,7 +399,9 @@ ACE_Process_Manager::register_handler (ACE_Event_Handler *eh,
   if (pid == ACE_INVALID_PID)
     {
       if (this->default_exit_handler_ != nullptr)
+      {
         this->default_exit_handler_->handle_close (ACE_INVALID_HANDLE, 0);
+      }
       this->default_exit_handler_ = eh;
       return 0;
     }
@@ -403,7 +417,9 @@ ACE_Process_Manager::register_handler (ACE_Event_Handler *eh,
   Process_Descriptor &proc_desc = this->process_table_[i];
 
   if (proc_desc.exit_notify_ != nullptr)
+  {
     proc_desc.exit_notify_->handle_close (ACE_INVALID_HANDLE, 0);
+  }
   proc_desc.exit_notify_ = eh;
   return 0;
 }
@@ -413,7 +429,7 @@ pid_t
 ACE_Process_Manager::spawn (ACE_Process_Options &options,
                             ACE_Event_Handler *event_handler)
 {
-  ACE_Process *process = nullptr;
+  ACE_Process *process {};
   ACE_NEW_RETURN (process,
                   ACE_Managed_Process,
                   ACE_INVALID_PID);
@@ -437,7 +453,9 @@ ACE_Process_Manager::spawn (ACE_Process *process,
 
   // Only include the pid in the parent's table.
   if (pid == ACE_INVALID_PID || pid == 0)
+  {
     return pid;
+  }
 
   ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex,
                             ace_mon, this->lock_, -1));
@@ -462,18 +480,22 @@ ACE_Process_Manager::spawn_n (size_t n,
     for (size_t i = 0;
          i < n;
          ++i)
-      child_pids[i] = ACE_INVALID_PID;
+      {
+        child_pids[i] = ACE_INVALID_PID;
+      }
 
   for (size_t i = 0;
        i < n;
-       i++)
+       ++i)
     {
       pid_t const pid = this->spawn (options, event_handler);
       if (pid == ACE_INVALID_PID || pid == 0)
         // We're in the child or something's gone wrong.
         return pid;
       else if (child_pids != nullptr)
-        child_pids[i] = pid;
+        {
+          child_pids[i] = pid;
+        }
     }
 
   return 0;
@@ -493,9 +515,13 @@ ACE_Process_Manager::append_proc (ACE_Process *proc,
     {
       size_t new_size = this->max_process_table_size_ * 2;
       if (new_size == 0)
+      {
         new_size = ACE_Process_Manager::DEFAULT_SIZE;
+      }
       if (this->resize (new_size) == -1)
+      {
         return -1;
+      }
     }
 
   Process_Descriptor &proc_desc =
@@ -509,8 +535,10 @@ ACE_Process_Manager::append_proc (ACE_Process *proc,
   // automagically.  Get a handle to this new Process and tell the
   // Reactor we're interested in <handling_input> on it.
   ACE_Reactor * const r = this->reactor ();
-  if (r != 0)
-    r->register_handler (this, proc->gethandle ());
+  if (r != nullptr)
+    {
+      r->register_handler (this, proc->gethandle ());
+    }
 #endif /* ACE_WIN32 */
 
   ++this->current_count_;
@@ -528,7 +556,9 @@ ACE_Process_Manager::insert_proc (ACE_Process *proc,
   // Check for duplicates and bail out if they're already
   // registered...
   if (this->find_proc (proc->getpid ()) != -1)
+  {
     return -1;
+  }
 
   return this->append_proc (proc, event_handler);
 }
@@ -544,7 +574,9 @@ ACE_Process_Manager::remove (pid_t pid)
   ssize_t const i = this->find_proc (pid);
 
   if (i != -1)
+  {
     return this->remove_proc (i);
+  }
 
   // set "process not found" error
   return -1;
@@ -570,15 +602,17 @@ ACE_Process_Manager::remove_proc (size_t i)
 #if defined (ACE_WIN32)
   ACE_Reactor * const r = this->reactor ();
   if (r != 0)
-    r->remove_handler (this->process_table_[i].process_->gethandle (),
-                       ACE_Event_Handler::DONT_CALL);
+    {
+      r->remove_handler (this->process_table_[i].process_->gethandle (),
+                         ACE_Event_Handler::DONT_CALL);
+    }
 #endif /* ACE_WIN32 */
 
   this->process_table_[i].process_->unmanage ();
 
   this->process_table_[i].process_ = nullptr;
 
-  this->current_count_--;
+  --this->current_count_;
 
   if (this->current_count_ > 0)
     // Compact the table by moving the last item into the slot vacated
@@ -626,7 +660,7 @@ ACE_Process_Manager::terminate (pid_t pid, int sig)
 }
 
 int
-ACE_Process_Manager::set_scheduler (const ACE_Sched_Params & params,
+ACE_Process_Manager::set_scheduler (ACE_Sched_Params const & params,
                                     pid_t pid)
 {
   ACE_TRACE ("ACE_Process_Manager::set_scheduler");
@@ -646,7 +680,7 @@ ACE_Process_Manager::set_scheduler (const ACE_Sched_Params & params,
 }
 
 int
-ACE_Process_Manager::set_scheduler_all (const ACE_Sched_Params & params)
+ACE_Process_Manager::set_scheduler_all (ACE_Sched_Params const & params)
 {
   ACE_TRACE ("ACE_Process_Manager::set_scheduler_all");
 
@@ -657,7 +691,9 @@ ACE_Process_Manager::set_scheduler_all (const ACE_Sched_Params & params)
     {
       pid_t const pid = this->process_table_[i].process_->getpid ();
       if (ACE_OS::sched_params (params, pid) != 0)
+      {
         return -1;
+      }
     }
   return 0;
 }
@@ -703,7 +739,7 @@ ACE_Process_Manager::find_proc (ACE_HANDLE h)
 // Wait for all the Processs to exit, or until @a timeout elapses.
 // Returns the number of Processes remaining, or -1 on an error.
 int
-ACE_Process_Manager::wait (const ACE_Time_Value &timeout)
+ACE_Process_Manager::wait (ACE_Time_Value const &timeout)
 {
   ACE_TRACE ("ACE_Process_Manager::wait");
 
@@ -711,7 +747,9 @@ ACE_Process_Manager::wait (const ACE_Time_Value &timeout)
   ACE_Time_Value remaining = timeout;
 
   if (until < ACE_Time_Value::max_time)
+  {
     until += ACE_OS::gettimeofday ();
+  }
 
   while (this->current_count_ > 0)
     {
@@ -727,7 +765,9 @@ ACE_Process_Manager::wait (const ACE_Time_Value &timeout)
         : ACE_Time_Value::max_time;
 
       if (remaining <= ACE_Time_Value::zero)
-        break;
+        {
+          break;
+        }
 
       // else Process terminated...wait for more...
     }
@@ -756,19 +796,21 @@ ACE_Process_Manager::wait (pid_t pid,
 // Process reaping on Unix as above.
 pid_t
 ACE_Process_Manager::wait (pid_t pid,
-                           const ACE_Time_Value &timeout,
+                           ACE_Time_Value const &timeout,
                            ACE_exitcode *status)
 {
   ACE_TRACE ("ACE_Process_Manager::wait");
 
   ACE_exitcode local_stat = 0;
   if (status == nullptr)
+  {
     status = &local_stat;
+  }
 
   *status = 0;
 
   ssize_t idx = -1;
-  ACE_Process *proc = nullptr;
+  ACE_Process *proc {};
 
   {
     // fake context after which the lock is released
@@ -778,20 +820,26 @@ ACE_Process_Manager::wait (pid_t pid,
       {
         idx = this->find_proc (pid);
         if (idx == -1)
-          return ACE_INVALID_PID;
+          {
+            return ACE_INVALID_PID;
+          }
         else
-          proc = process_table_[idx].process_;
+          {
+            proc = process_table_[idx].process_;
+          }
       }
     // release the lock.
   }
   if (proc != nullptr)
-    pid = proc->wait (timeout, status);
+    {
+      pid = proc->wait (timeout, status);
+    }
   else
     {
       ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon, this->lock_, -1));
       // Wait for any Process spawned by this Process_Manager.
 #if defined (ACE_WIN32)
-      HANDLE *handles = 0;
+      HANDLE *handles {};
 
       ACE_NEW_RETURN (handles,
                       HANDLE[this->current_count_],
@@ -811,9 +859,13 @@ ACE_Process_Manager::wait (pid_t pid,
                                                ? INFINITE
                                                : timeout.msec ());
       if (result == WAIT_FAILED)
-        pid = ACE_INVALID_PID;
+        {
+          pid = ACE_INVALID_PID;
+        }
       else if (result == WAIT_TIMEOUT)
-        pid = 0;
+        {
+          pid = 0;
+        }
       else
         {
           // Green Hills produces a warning that result >=
@@ -856,9 +908,13 @@ ACE_Process_Manager::wait (pid_t pid,
       delete [] handles;
 #else /* !defined(ACE_WIN32) */
       if (timeout == ACE_Time_Value::max_time)
-        pid = ACE_OS::waitpid (-1, status, 0);
+        {
+          pid = ACE_OS::waitpid (-1, status, 0);
+        }
       else if (timeout == ACE_Time_Value::zero)
-        pid = ACE_OS::waitpid (-1, status, WNOHANG);
+        {
+          pid = ACE_OS::waitpid (-1, status, WNOHANG);
+        }
       else
         {
 # if defined (ACE_LACKS_UNIX_SIGNALS)
@@ -867,11 +923,13 @@ ACE_Process_Manager::wait (pid_t pid,
           if (sleeptm > timeout)         // if sleeptime > waittime
             sleeptm = timeout;
           ACE_Time_Value tmo (timeout);  // Need one we can change
-          for (ACE_Countdown_Time time_left (&tmo); tmo > ACE_Time_Value::zero ; time_left.update ())
+          for (ACE_Countdown_Time time_left (std::addressof (tmo)); tmo > ACE_Time_Value::zero ; time_left.update ())
             {
               pid = ACE_OS::waitpid (-1, status, WNOHANG);
               if (pid > 0 || pid == ACE_INVALID_PID)
-                break;          // Got a child or an error - all done
+                {
+                  break;          // Got a child or an error - all done
+                }
 
               // pid 0, nothing is ready yet, so wait.
               // Do a (very) short sleep (only this thread sleeps).
@@ -892,7 +950,7 @@ ACE_Process_Manager::wait (pid_t pid,
             }
 
           ACE_Time_Value tmo (timeout);  // Need one we can change
-          for (ACE_Countdown_Time time_left (&tmo); ; time_left.update ())
+          for (ACE_Countdown_Time time_left (std::addressof (tmo)); ; time_left.update ())
             {
               pid = ACE_OS::waitpid (-1, status, WNOHANG);
 #   if defined (ACE_VXWORKS)
@@ -908,7 +966,9 @@ ACE_Process_Manager::wait (pid_t pid,
               // If SIGCHLD isn't delivered, we'll need to do something
               // with sigaction to force it.
               if (-1 == ACE_OS::sleep (tmo) && errno == EINTR)
+              {
                 continue;
+              }
               // Timed out
               pid = 0;
               break;
@@ -916,7 +976,9 @@ ACE_Process_Manager::wait (pid_t pid,
 
           // Restore the previous SIGCHLD action if it was changed.
           if (this->reactor () == nullptr)
+          {
             old_action.register_action (SIGCHLD);
+          }
 # endif /* !ACE_LACKS_UNIX_SIGNALS */
         }
 #endif /* !defined (ACE_WIN32) */
@@ -936,9 +998,13 @@ ACE_Process_Manager::wait (pid_t pid,
           return pid;
         }
       else
+      {
         proc = process_table_[idx].process_;
+      }
       if (proc != nullptr)
+      {
         ACE_ASSERT (pid == proc->getpid ());
+      }
 
       this->notify_proc_handler (idx,
                                  *status);
@@ -963,7 +1029,9 @@ ACE_Process_Manager::notify_proc_handler (size_t i,
       proc_desc.process_->exit_code (exit_code);
 
       if (proc_desc.exit_notify_ != nullptr)
-        proc_desc.exit_notify_->handle_exit (proc_desc.process_);
+        {
+          proc_desc.exit_notify_->handle_exit (proc_desc.process_);
+        }
       else if (this->default_exit_handler_ != nullptr
                && this->default_exit_handler_->handle_exit (proc_desc.process_) < 0)
         {

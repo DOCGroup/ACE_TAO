@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    future1.cpp
- *
- *  This example tests the ACE Future.
- *
+ *  @file future1.cpp
+ *  @brief This example tests the ACE Future.
  *  @author Andres Kruse <Andres.Kruse@cern.ch> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
@@ -25,7 +19,7 @@
 
 #if defined (ACE_HAS_THREADS)
 
-typedef ACE_Atomic_Op<ACE_Thread_Mutex, int> ATOMIC_INT;
+using ATOMIC_INT = ACE_Atomic_Op<ACE_Thread_Mutex, int>;
 
 // a counter for the tasks..
 static ATOMIC_INT task_count (0);
@@ -51,15 +45,19 @@ class Scheduler : public ACE_Task_Base
 {
   friend class Method_RequestWork;
 public:
-  Scheduler (const char *, Scheduler * = 0);
-  virtual ~Scheduler ();
+  Scheduler (const char *, Scheduler * = nullptr);
+  ~Scheduler () override;
+  Scheduler (Scheduler const &) = delete;
+  Scheduler (Scheduler &&) = delete;
+  Scheduler &operator= (Scheduler const &) = delete;
+  Scheduler &operator= (Scheduler &&) = delete;
 
   //FUZZ: disable check_for_lack_ACE_OS
   ///FUZZ: enable check_for_lack_ACE_OS
-  virtual int open (void *args = 0);
-  virtual int close (u_long flags = 0);
+  int open (void *args = nullptr) override;
+  int close (u_long flags = 0) override;
 
-  virtual int svc ();
+  int svc () override;
 
   ACE_Future<u_long> work (u_long param, int count = 1);
   ACE_Future<const char*> name ();
@@ -71,25 +69,29 @@ public:
 private:
   char *name_;
   ACE_Activation_Queue activation_queue_;
-  Scheduler *scheduler_;
+  Scheduler *scheduler_ {};
 };
 
 /**
  * @class Method_Request_work
  *
- * @brief Reification of the <work> method.
+ * @brief Reification of the @c work() method.
  */
 class Method_Request_work : public ACE_Method_Request
 {
 public:
   Method_Request_work (Scheduler *, u_long, int, ACE_Future<u_long> &);
-  virtual ~Method_Request_work ();
-  virtual int call ();
+  ~Method_Request_work () override;
+  Method_Request_work (Method_Request_work const &) = delete;
+  Method_Request_work (Method_Request_work &&) = delete;
+  Method_Request_work &operator= (Method_Request_work const &) = delete;
+  Method_Request_work &operator= (Method_Request_work &&) = delete;
+  int call () override;
 
 private:
-  Scheduler *scheduler_;
-  u_long param_;
-  int count_;
+  Scheduler *scheduler_ {};
+  u_long param_ {};
+  int count_ {};
   ACE_Future<u_long> future_result_;
 };
 
@@ -111,7 +113,6 @@ Method_Request_work::~Method_Request_work ()
   ACE_DEBUG ((LM_DEBUG, "(%t) Method_Request_work will be deleted.\n"));
 }
 
-
 int
 Method_Request_work::call ()
 {
@@ -121,17 +122,21 @@ Method_Request_work::call ()
 /**
  * @class Method_Request_name
  *
- * @brief Reification of the <name> method.
+ * @brief Reification of the @c name() method.
  */
 class Method_Request_name : public ACE_Method_Request
 {
 public:
   Method_Request_name (Scheduler *, ACE_Future<const char*> &);
-  virtual ~Method_Request_name ();
-  virtual int call ();
+  ~Method_Request_name () override;
+  Method_Request_name (Method_Request_name const &) = delete;
+  Method_Request_name (Method_Request_name &&) = delete;
+  Method_Request_name &operator= (Method_Request_name const &) = delete;
+  Method_Request_name &operator= (Method_Request_name &&) = delete;
+  int call () override;
 
 private:
-  Scheduler *scheduler_;
+  Scheduler *scheduler_ {};
   ACE_Future<const char *> future_result_;
 };
 
@@ -159,21 +164,24 @@ Method_Request_name::call ()
 /**
  * @class Method_Request_end
  *
- * @brief Reification of the <end> method.
+ * @brief Reification of the @c end() method.
  */
 class Method_Request_end : public ACE_Method_Request
 {
 public:
   Method_Request_end (Scheduler *new_scheduler): scheduler_ (new_scheduler) {}
-  virtual ~Method_Request_end () {}
-  virtual int call () { return -1; }
+  ~Method_Request_end () override = default;
+  Method_Request_end (Method_Request_end const &) = delete;
+  Method_Request_end (Method_Request_end &&) = delete;
+  Method_Request_end &operator= (Method_Request_end const &) = delete;
+  Method_Request_end &operator= (Method_Request_end &&) = delete;
+  int call () override { return -1; }
 
 private:
   /// Keep track of our scheduler.
   Scheduler *scheduler_;
 };
 
-// Constructor.
 Scheduler::Scheduler (const char *newname,
                       Scheduler *new_scheduler)
 {
@@ -183,7 +191,6 @@ Scheduler::Scheduler (const char *newname,
   ACE_DEBUG ((LM_DEBUG, "(%t) Scheduler %s created\n", this->name_));
 }
 
-// Destructor
 Scheduler::~Scheduler ()
 {
   ACE_DEBUG ((LM_DEBUG, "(%t) Scheduler %s will be destroyed\n", this->name_));
@@ -221,7 +228,9 @@ Scheduler::svc ()
       ACE_DEBUG ((LM_DEBUG, "(%t) calling method object\n"));
       // Call it.
       if (mo->call () == -1)
+      {
         break;
+      }
       // Destructor automatically deletes it.
     }
 
@@ -234,7 +243,6 @@ Scheduler::end ()
 {
   this->activation_queue_.enqueue (new Method_Request_end (this));
 }
-
 
 // Here's where the Work takes place.
 u_long
@@ -251,7 +259,7 @@ Scheduler::name_i ()
 {
   char *the_name;
 
-  ACE_NEW_RETURN (the_name, char[ACE_OS::strlen (this->name_) + 1], 0);
+  ACE_NEW_RETURN (the_name, char[ACE_OS::strlen (this->name_) + 1], nullptr);
   ACE_OS::strcpy (the_name, this->name_);
 
   return the_name;
@@ -279,7 +287,8 @@ ACE_Future<u_long>
 Scheduler::work (u_long newparam,
                  int newcount)
 {
-  if (this->scheduler_) {
+  if (this->scheduler_)
+  {
     return this->scheduler_->work (newparam, newcount);
   }
   else {
@@ -315,7 +324,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_NEW_RETURN (matias, Scheduler ("matias", andres), -1);
   matias->open ();
 
-  for (size_t i = 0; i < n_loops; i++)
+  for (size_t i = 0; i < n_loops; ++i)
     {
       {
         ACE_Future<u_long> fresulta, fresultb, fresultc, fresultd, fresulte;
@@ -331,7 +340,9 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
         // see if the result is available...
         if (fresulta.ready ())
+        {
           ACE_DEBUG ((LM_DEBUG, "(%t) wow.. work is ready.....\n"));
+        }
 
         ACE_DEBUG ((LM_DEBUG, "(%t) non-blocking call done... now blocking...\n"));
 
@@ -363,7 +374,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
         ACE_DEBUG ((LM_DEBUG, "(%t) result d %u\n", (u_int) resultc));
         ACE_DEBUG ((LM_DEBUG, "(%t) result e %u\n", (u_int) resultd));
 
-        const char *name = 0;
+        const char *name = nullptr;
 
         fname.get (name);
 

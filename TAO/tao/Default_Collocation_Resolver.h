@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Default_Collocation_Resolver.h
- *
+ *  @file Default_Collocation_Resolver.h
  *  @author  Irfan Pyarali
  */
-// ===================================================================
 
 #ifndef TAO_DEFAULT_COLLOCATION_RESOLVER_H
 #define TAO_DEFAULT_COLLOCATION_RESOLVER_H
@@ -36,7 +31,7 @@ class TAO_Export TAO_Default_Collocation_Resolver :
 {
 public:
   /// Is @a object collocated?
-  virtual CORBA::Boolean is_collocated (CORBA::Object_ptr object) const;
+  CORBA::Boolean is_collocated (CORBA::Object_ptr object) const override;
 };
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO, TAO_Default_Collocation_Resolver)

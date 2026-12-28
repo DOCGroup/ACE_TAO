@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- *  @file    Asynch_Reply_Dispatcher.h
- *
+ *  @file Asynch_Reply_Dispatcher.h
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_ASYNCH_REPLY_DISPATCHER_H
 #define TAO_ASYNCH_REPLY_DISPATCHER_H
@@ -31,29 +28,31 @@ class TAO_Asynch_Reply_Dispatcher
   : public TAO_Asynch_Reply_Dispatcher_Base
 {
 public:
-  /// Constructor.
+  TAO_Asynch_Reply_Dispatcher () = delete;
   TAO_Asynch_Reply_Dispatcher (
-      const TAO_Reply_Handler_Stub &reply_handler_stub,
+      TAO_Reply_Handler_Stub const &reply_handler_stub,
       Messaging::ReplyHandler_ptr reply_handler_ptr,
       TAO_ORB_Core *orb_core,
       ACE_Allocator *allocator);
-
-  /// Destructor.
-  virtual ~TAO_Asynch_Reply_Dispatcher () = default;
+  ~TAO_Asynch_Reply_Dispatcher () override = default;
+  TAO_Asynch_Reply_Dispatcher (TAO_Asynch_Reply_Dispatcher const &) = delete;
+  TAO_Asynch_Reply_Dispatcher &operator= (TAO_Asynch_Reply_Dispatcher const &) = delete;
+  TAO_Asynch_Reply_Dispatcher (TAO_Asynch_Reply_Dispatcher &&) = delete;
+  TAO_Asynch_Reply_Dispatcher &operator= (TAO_Asynch_Reply_Dispatcher &&) = delete;
 
   /// @name The Reply Dispatcher methods
-  //@{
-  virtual int dispatch_reply (TAO_Pluggable_Reply_Params &params);
+  /// @{
+  int dispatch_reply (TAO_Pluggable_Reply_Params &params) override;
 
-  virtual void connection_closed ();
-  //@}
+  void connection_closed () override;
+  /// @}
 
   /// Inform that the reply timed out
-  virtual void reply_timed_out ();
+  void reply_timed_out () override;
 
   /// Install the timeout handler
   long schedule_timer (CORBA::ULong request_id,
-                       const ACE_Time_Value &max_wait_time);
+                       ACE_Time_Value const &max_wait_time) override;
 
 private:
   /// Stub for the call back method in the Reply Handler.
@@ -62,8 +61,8 @@ private:
   /// Reply Handler passed in the Asynchronous Invocation.
   Messaging::ReplyHandler_var reply_handler_;
 
-  /// Timeout Handler in case of AMI timeouts
-  TAO_Asynch_Timeout_Handler *timeout_handler_;
+  /// The reference to the timeout handler retained by this dispatcher.
+  TAO_Asynch_Timeout_Handler *timeout_handler_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

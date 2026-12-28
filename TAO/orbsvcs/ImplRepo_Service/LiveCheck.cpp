@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "LiveCheck.h"
 #include "ImR_Locator_i.h"
 
@@ -10,17 +9,15 @@
 #include "ace/Timer_Queue.h"
 #include "ace/Timer_Queue_Iterator.h"
 
-LiveListener::LiveListener (const char *server)
+LiveListener::LiveListener (char const *server)
   : server_ (server),
     refcount_ (1)
 {
 }
 
-LiveListener::~LiveListener ()
-{
-}
+LiveListener::~LiveListener () = default;
 
-const char *
+char const *
 LiveListener::server () const
 {
   return this->server_.c_str ();
@@ -55,13 +52,10 @@ LiveListener::_remove_ref ()
     }
 }
 
-//---------------------------------------------------------------------------
-//---------------------------------------------------------------------------
-
 const int LiveEntry::reping_msec_[] = {10, 100, 500, 1000, 1000, 2000, 2000, 5000, 5000};
 int LiveEntry::reping_limit_ = sizeof (LiveEntry::reping_msec_) / sizeof (int);
 
-const char *
+char const *
 LiveEntry::status_name (LiveStatus s)
 {
   switch (s)
@@ -121,7 +115,7 @@ LiveEntry::max_retry_msec (int msec)
 }
 
 LiveEntry::LiveEntry (LiveCheck *owner,
-                      const char *server,
+                      char const *server,
                       bool may_ping,
                       ImplementationRepository::ServerObject_ptr ref,
                       int pid)
@@ -135,7 +129,7 @@ LiveEntry::LiveEntry (LiveCheck *owner,
     may_ping_ (may_ping),
     listeners_ (),
     lock_ (),
-    callback_ (0),
+    callback_ (nullptr),
     pid_ (pid)
 {
   if (ImR_Locator_i::debug () > 4)
@@ -148,10 +142,10 @@ LiveEntry::LiveEntry (LiveCheck *owner,
 
 LiveEntry::~LiveEntry ()
 {
-  if (this->callback_.in () != 0)
+  if (this->callback_.in () != nullptr)
     {
       PingReceiver *rec = dynamic_cast<PingReceiver *>(this->callback_.in());
-      if (rec != 0)
+      if (rec != nullptr)
         {
           rec->cancel ();
         }
@@ -161,7 +155,7 @@ LiveEntry::~LiveEntry ()
 void
 LiveEntry::release_callback ()
 {
-  this->callback_ = 0;
+  this->callback_ = nullptr;
 }
 
 void
@@ -214,7 +208,6 @@ LiveEntry::reset_status ()
                       this, this->server_.c_str(),
                       status_name (this->liveliness_)));
     }
-
 }
 
 LiveStatus
@@ -306,13 +299,13 @@ LiveEntry::status (LiveStatus l)
     }
 }
 
-const ACE_Time_Value &
+ACE_Time_Value const &
 LiveEntry::next_check () const
 {
   return this->next_check_;
 }
 
-const char *
+char const *
 LiveEntry::server_name () const
 {
   return this->server_.c_str();
@@ -472,7 +465,7 @@ LiveEntry::do_ping (PortableServer::POA_ptr poa)
                           this->server_.c_str()));
         }
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       if (ImR_Locator_i::debug () > 3)
         {
@@ -486,24 +479,21 @@ LiveEntry::do_ping (PortableServer::POA_ptr poa)
     }
 }
 
-//---------------------------------------------------------------------------
 PingReceiver::PingReceiver (LiveEntry *entry, PortableServer::POA_ptr poa)
   :poa_ (PortableServer::POA::_duplicate(poa)),
    entry_ (entry)
 {
 }
 
-PingReceiver::~PingReceiver ()
-{
-}
+PingReceiver::~PingReceiver () = default;
 
 void
 PingReceiver::cancel ()
 {
   if (ImR_Locator_i::debug () > 4)
     {
-      const char *server = "not available";
-      if (this->entry_ != 0)
+      char const *server = "not available";
+      if (this->entry_ != nullptr)
         {
           server = this->entry_->server_name ();
         }
@@ -512,13 +502,13 @@ PingReceiver::cancel ()
                       server));
     }
 
-  this->entry_ = 0;
+  this->entry_ = nullptr;
   try
     {
       PortableServer::ObjectId_var oid = this->poa_->servant_to_id (this);
       poa_->deactivate_object (oid.in());
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       if (ImR_Locator_i::debug () > 4)
         {
@@ -532,7 +522,7 @@ PingReceiver::cancel ()
 void
 PingReceiver::ping ()
 {
-  if (this->entry_ != 0)
+  if (this->entry_ != nullptr)
     {
       if (ImR_Locator_i::debug () > 5)
         {
@@ -550,7 +540,7 @@ PingReceiver::ping ()
 void
 PingReceiver::ping_excep (Messaging::ExceptionHolder * excep_holder)
 {
-  const CORBA::ULong TAO_MINOR_MASK = 0x00000f80;
+  CORBA::ULong const TAO_MINOR_MASK = 0x00000f80;
   try
     {
       if (ImR_Locator_i::debug () > 5)
@@ -561,14 +551,14 @@ PingReceiver::ping_excep (Messaging::ExceptionHolder * excep_holder)
         }
       excep_holder->raise_exception ();
     }
-  catch (const CORBA::TRANSIENT &ex)
+  catch (CORBA::TRANSIENT const &ex)
     {
       switch (ex.minor () & TAO_MINOR_MASK)
         {
         case TAO_POA_DISCARDING:
         case TAO_POA_HOLDING:
           {
-            if (this->entry_ != 0)
+            if (this->entry_ != nullptr)
               {
                 this->entry_->release_callback ();
                 this->entry_->status (LS_TRANSIENT);
@@ -577,7 +567,7 @@ PingReceiver::ping_excep (Messaging::ExceptionHolder * excep_holder)
           }
         default: //case TAO_INVOCATION_SEND_REQUEST_MINOR_CODE:
           {
-            if (this->entry_ != 0)
+            if (this->entry_ != nullptr)
               {
                 this->entry_->release_callback ();
                 this->entry_->status (LS_DEAD);
@@ -585,9 +575,9 @@ PingReceiver::ping_excep (Messaging::ExceptionHolder * excep_holder)
           }
         }
     }
-  catch (const CORBA::TIMEOUT &ex)
+  catch (CORBA::TIMEOUT const &ex)
     {
-      if (this->entry_ != 0)
+      if (this->entry_ != nullptr)
         {
           this->entry_->release_callback ();
           if ((ex.minor () & TAO_MINOR_MASK) == TAO_TIMEOUT_CONNECT_MINOR_CODE)
@@ -600,9 +590,9 @@ PingReceiver::ping_excep (Messaging::ExceptionHolder * excep_holder)
             }
         }
     }
-  catch (const CORBA::Exception &)
+  catch (CORBA::Exception const &)
     {
-      if (this->entry_ != 0)
+      if (this->entry_ != nullptr)
         {
           this->entry_->release_callback ();
           this->entry_->status (LS_DEAD);
@@ -612,9 +602,6 @@ PingReceiver::ping_excep (Messaging::ExceptionHolder * excep_holder)
   PortableServer::ObjectId_var oid = this->poa_->servant_to_id (this);
   poa_->deactivate_object (oid.in());
 }
-
-//---------------------------------------------------------------------------
-//---------------------------------------------------------------------------
 
 LC_TimeoutGuard::LC_TimeoutGuard (LiveCheck *owner, LC_token_type token)
   :owner_ (owner),
@@ -656,7 +643,9 @@ LC_TimeoutGuard::~LC_TimeoutGuard ()
         {
           ACE_Time_Value const now (ACE_OS::gettimeofday());
           if (owner_->deferred_timeout_ > now)
+          {
             delay = owner_->deferred_timeout_ - now;
+          }
         }
       ++owner_->token_;
       if (ImR_Locator_i::debug () > 2)
@@ -688,9 +677,6 @@ bool LC_TimeoutGuard::blocked () const
   return this->blocked_;
 }
 
-//---------------------------------------------------------------------------
-//---------------------------------------------------------------------------
-
 LiveCheck::LiveCheck ()
   :ping_interval_(),
    running_ (false),
@@ -703,13 +689,13 @@ LiveCheck::LiveCheck ()
 
 LiveCheck::~LiveCheck ()
 {
-  for (LiveEntryMap::iterator em (this->entry_map_); !em.done(); em++)
+  for (LiveEntryMap::iterator em (this->entry_map_); !em.done(); ++em)
     {
       delete em->int_id_;
     }
   this->entry_map_.unbind_all();
 
-  for (PerClientStack::iterator pc (this->per_client_); !pc.done(); pc++)
+  for (PerClientStack::iterator pc (this->per_client_); !pc.done(); ++pc)
     {
       delete *pc;
     }
@@ -737,7 +723,7 @@ LiveCheck::in_handle_timeout ()
 
 void
 LiveCheck::init (CORBA::ORB_ptr orb,
-                 const ACE_Time_Value &pi)
+                 ACE_Time_Value const &pi)
 {
   this->ping_interval_ = pi;
   ACE_Reactor *r = orb->orb_core()->reactor();
@@ -754,15 +740,15 @@ LiveCheck::shutdown ()
   this->reactor()->cancel_timer (this);
 }
 
-const ACE_Time_Value &
+ACE_Time_Value const &
 LiveCheck::ping_interval () const
 {
   return this->ping_interval_;
 }
 
 int
-LiveCheck::handle_timeout (const ACE_Time_Value &,
-                           const void * tok)
+LiveCheck::handle_timeout (ACE_Time_Value const &,
+                           void const * tok)
 {
   LC_token_type token = reinterpret_cast<LC_token_type>(tok);
   if (ImR_Locator_i::debug () > 2)
@@ -773,11 +759,15 @@ LiveCheck::handle_timeout (const ACE_Time_Value &,
                       token, this->running_));
     }
   if (!this->running_)
+  {
     return -1;
+  }
 
   LC_TimeoutGuard tg (this, token);
   if (tg.blocked ())
+  {
     return 0;
+  }
 
   LiveEntryMap::iterator le_end = this->entry_map_.end();
   for (LiveEntryMap::iterator le = this->entry_map_.begin();
@@ -814,7 +804,7 @@ LiveCheck::handle_timeout (const ACE_Time_Value &,
        ++pe)
     {
       LiveEntry *entry = *pe;
-      if (entry != 0)
+      if (entry != nullptr)
         {
           if (entry->validate_ping (this->want_timeout_, this->deferred_timeout_))
             {
@@ -833,16 +823,16 @@ LiveCheck::handle_timeout (const ACE_Time_Value &,
 }
 
 bool
-LiveCheck::has_server (const char *server)
+LiveCheck::has_server (char const *server)
 {
   ACE_CString s (server);
-  LiveEntry *entry = 0;
+  LiveEntry *entry {};
   int const result = entry_map_.find (s, entry);
-  return (result == 0 && entry != 0);
+  return (result == 0 && entry != nullptr);
 }
 
 void
-LiveCheck::add_server (const char *server,
+LiveCheck::add_server (char const *server,
                        bool may_ping,
                        ImplementationRepository::ServerObject_ptr ref,
                        int pid)
@@ -856,15 +846,17 @@ LiveCheck::add_server (const char *server,
     }
 
   if (!this->running_)
+  {
     return;
+  }
 
   ACE_CString s (server);
-  LiveEntry *entry = 0;
+  LiveEntry *entry {};
   ACE_NEW (entry, LiveEntry (this, server, may_ping, ref, pid));
   int result = entry_map_.bind (s, entry);
   if (result != 0)
     {
-      LiveEntry *old = 0;
+      LiveEntry *old {};
       result = entry_map_.rebind (s, entry, old);
       if (old)
         {
@@ -875,7 +867,7 @@ LiveCheck::add_server (const char *server,
 }
 
 void
-LiveCheck::set_pid (const char *server, int pid)
+LiveCheck::set_pid (char const *server, int pid)
 {
   if (ImR_Locator_i::debug () > 0)
     {
@@ -884,9 +876,9 @@ LiveCheck::set_pid (const char *server, int pid)
                       server, pid));
     }
   ACE_CString s(server);
-  LiveEntry *entry = 0;
+  LiveEntry *entry {};
   int const result = entry_map_.find (s, entry);
-  if (result != -1 && entry != 0)
+  if (result != -1 && entry != nullptr)
     {
       entry->set_pid (pid);
     }
@@ -902,7 +894,7 @@ LiveCheck::set_pid (const char *server, int pid)
 }
 
 void
-LiveCheck::remove_server (const char *server, int pid)
+LiveCheck::remove_server (char const *server, int pid)
 {
   if (ImR_Locator_i::debug () > 0)
     {
@@ -911,9 +903,9 @@ LiveCheck::remove_server (const char *server, int pid)
                       server, pid));
     }
   ACE_CString s(server);
-  LiveEntry *entry = 0;
+  LiveEntry *entry {};
   int const result = entry_map_.find (s, entry);
-  if (result != -1 && entry != 0 && entry->has_pid (pid))
+  if (result != -1 && entry != nullptr && entry->has_pid (pid))
     {
       if (!this->in_handle_timeout ())
         {
@@ -948,7 +940,7 @@ LiveCheck::remove_server (const char *server, int pid)
     {
       if (ImR_Locator_i::debug () > 0)
         {
-          if (entry == 0)
+          if (entry == nullptr)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
                               ACE_TEXT ("(%P|%t) LiveCheck::remove_server <%C> ")
@@ -993,9 +985,9 @@ LiveCheck::remove_deferred_servers ()
               // match when the server has already been restarted between the
               // moment it got in the removed_entries_ stack and this point
               // where we remove it from the internal administration
-              LiveEntry *entry = 0;
+              LiveEntry *entry {};
               int const result = entry_map_.find (name_pid_pair.first, entry);
-              if (result != -1 && entry != 0)
+              if (result != -1 && entry != nullptr)
                 {
                   if (entry->pid () == name_pid_pair.second)
                     {
@@ -1067,9 +1059,11 @@ LiveCheck::add_per_client_listener (LiveListener *l,
                                     ImplementationRepository::ServerObject_ptr ref)
 {
   if (!this->running_)
+  {
     return false;
+  }
 
-  LiveEntry *entry = 0;
+  LiveEntry *entry {};
   ACE_NEW_RETURN (entry, LiveEntry (this, l->server (), true, ref, 0), false);
 
   if (this->per_client_.insert_tail(entry) == 0)
@@ -1097,12 +1091,14 @@ bool
 LiveCheck::add_poll_listener (LiveListener *l)
 {
   if (!this->running_)
+  {
     return false;
+  }
 
-  LiveEntry *entry = 0;
+  LiveEntry *entry {};
   ACE_CString key (l->server());
   int const result = entry_map_.find (key, entry);
-  if (result == -1 || entry == 0)
+  if (result == -1 || entry == nullptr)
     {
       return false;
     }
@@ -1117,12 +1113,14 @@ bool
 LiveCheck::add_listener (LiveListener *l)
 {
   if (!this->running_)
+  {
     return false;
+  }
 
-  LiveEntry *entry = 0;
+  LiveEntry *entry {};
   ACE_CString key (l->server());
   int const result = entry_map_.find (key, entry);
-  if (result == -1 || entry == 0)
+  if (result == -1 || entry == nullptr)
     {
       return false;
     }
@@ -1135,12 +1133,14 @@ void
 LiveCheck::remove_listener (LiveListener *l)
 {
   if (!this->running_)
+  {
     return;
+  }
 
-  LiveEntry *entry = 0;
+  LiveEntry *entry {};
   ACE_CString key (l->server());
   int const result = entry_map_.find (key, entry);
-  if (result != -1 && entry != 0)
+  if (result != -1 && entry != nullptr)
     {
       entry->remove_listener (l);
     }
@@ -1150,7 +1150,9 @@ bool
 LiveCheck::schedule_ping (LiveEntry *entry)
 {
   if (!this->running_)
+  {
     return false;
+  }
 
   LiveStatus const status = entry->status();
   if (status == LS_PING_AWAY || status == LS_DEAD)
@@ -1220,10 +1222,12 @@ LiveCheck::schedule_ping (LiveEntry *entry)
 }
 
 LiveStatus
-LiveCheck::is_alive (const char *server)
+LiveCheck::is_alive (char const *server)
 {
   if (!this->running_)
+  {
     return LS_DEAD;
+  }
 
   if (this->ping_interval_ == ACE_Time_Value::zero)
     {
@@ -1231,9 +1235,9 @@ LiveCheck::is_alive (const char *server)
     }
 
   ACE_CString s(server);
-  LiveEntry *entry = 0;
+  LiveEntry *entry {};
   int const result = entry_map_.find (s, entry);
-  if (result == 0 && entry != 0)
+  if (result == 0 && entry != nullptr)
     {
       return entry->status ();
     }

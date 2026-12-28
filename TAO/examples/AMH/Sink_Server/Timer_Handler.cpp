@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-// =========================================================================
 /**
- *  @file  Timer_Handler.cpp
- *
+ *  @file Timer_Handler.cpp
  *  @desc  Fires servant upcall after a specified period of delay
- *
  *  @author Mayur Deshpande <mayur@ics.uci.edu>
  */
-// =========================================================================
 
 #include "Timer_Handler.h"
 
@@ -20,14 +14,14 @@ Timer_Handler::Timer_Handler (Test::AMH_RoundtripResponseHandler_ptr rh,
 }
 
 int
-Timer_Handler::handle_timeout (const ACE_Time_Value &,
-                               const void *)
+Timer_Handler::handle_timeout (ACE_Time_Value const &,
+                               void const *)
 {
   try
     {
       this->rh_->test_method (this->send_time_);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Exception in Timer_Handler::handle_timeout\n");
@@ -43,12 +37,11 @@ Timer_Handler::handle_timeout (const ACE_Time_Value &,
   return -1;
 }
 
-
 int
 Timer_Handler::handle_close (ACE_HANDLE,
                              ACE_Reactor_Mask)
 {
-  // deregister from the reactor and destruct
+  // The reactor calls this after the timeout; the callback deletes itself.
 
   delete this;
   return 0;

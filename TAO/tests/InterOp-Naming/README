@@ -1,5 +1,3 @@
-
-
 CORBA InterOperable Naming Service :
 -------------------------------------
 
@@ -27,7 +25,6 @@ InterOp-Naming> INS_test_server -i ins -nd -ORBObjRefStyle URL
 
 InterOp-Naming> INS_test_client arbit_service \
                 -ORBInitRef "arbit_service=corbaloc:iiop:<host-name>:<port>/ins"
-
 
 TEST 2: Multiple Profile corbalocs using -ORBInitRef
 
@@ -67,4 +64,3 @@ InterOp-Naming> INS_test_client \
 					    1.0@<host-name2>:<port2>,
 					    ...
 					    1.0@<host-namen>:<portN>"
-

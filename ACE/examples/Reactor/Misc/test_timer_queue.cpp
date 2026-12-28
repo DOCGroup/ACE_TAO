@@ -13,10 +13,14 @@ public:
   Example_Handler ()
     : count_ (1)
   {}
+  Example_Handler (Example_Handler const &) = delete;
+  Example_Handler (Example_Handler &&) = delete;
+  Example_Handler &operator= (Example_Handler const &) = delete;
+  Example_Handler &operator= (Example_Handler &&) = delete;
 
-  virtual int handle_timeout (const ACE_Time_Value &, const void *arg)
+  int handle_timeout (ACE_Time_Value const &, void const *arg) override
   {
-    int *times = (int *) arg;
+    int const *times = static_cast<int const *> (arg);
 
     ACE_DEBUG ((LM_DEBUG,
                 "yow, the time has come and gone %d times %d, Horatio!\n",
@@ -37,7 +41,7 @@ test_functionality (ACE_Timer_Queue *tq)
 
   ACE_TEST_ASSERT (tq->is_empty ());
   ACE_TEST_ASSERT (ACE_Time_Value::zero == ACE_Time_Value (0));
-  const void *timer_act = 0;
+  void const *timer_act {};
 
   ACE_NEW (timer_act, int (1));
   long timer_id1 = tq->schedule (&eh, timer_act, ACE_OS::gettimeofday ());
@@ -45,7 +49,9 @@ test_functionality (ACE_Timer_Queue *tq)
   // Use timer_id outside of an assert, so that we don't get compile
   // warnings with ACE_NDEBUG about it being unused.
   if (timer_id1 == -1)
+  {
     ACE_ERROR ((LM_ERROR, "%p\n", "schedule () failed"));
+  }
   ACE_TEST_ASSERT (timer_id1 != -1);
 
   ACE_NEW (timer_act, int (42));
@@ -57,7 +63,7 @@ test_functionality (ACE_Timer_Queue *tq)
 
   result = tq->cancel (timer_id1, &timer_act);
   ACE_TEST_ASSERT (result == 1);
-  delete (int *) timer_act;
+  delete static_cast<int const *> (timer_act);
   result = tq->is_empty ();
   ACE_TEST_ASSERT (!result);
 
@@ -73,10 +79,10 @@ test_functionality (ACE_Timer_Queue *tq)
 
   result = tq->cancel (timer_id1, &timer_act);
   ACE_TEST_ASSERT (result == 1);
-  delete (int *) timer_act;
+  delete static_cast<int const *> (timer_act);
   result = tq->cancel (timer_id2, &timer_act);
   ACE_TEST_ASSERT (result == 1);
-  delete (int *) timer_act;
+  delete static_cast<int const *> (timer_act);
   result = tq->is_empty ();
   ACE_TEST_ASSERT (result == 1);
   result = tq->expire ();
@@ -96,13 +102,13 @@ static Timer_Queues timer_queues[] =
 {
   { new ACE_Timer_List, "ACE_Timer_List" },
   { new ACE_Timer_Heap, "ACE_Timer_Heap" },
-  { 0, 0 },
+  { nullptr, nullptr },
 };
 
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  for (int i = 0; timer_queues[i].name_ != 0; i++)
+  for (int i = 0; timer_queues[i].name_ != nullptr; i++)
     {
       test_functionality (timer_queues[i].queue_);
       delete timer_queues[i].queue_;

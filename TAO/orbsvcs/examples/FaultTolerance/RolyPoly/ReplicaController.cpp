@@ -15,6 +15,7 @@
 #include "CrashPoint.h"
 #include "StateUpdate.h"
 #include "ReplicaController.h"
+#include <cstring>
 
 
 // State slot.
@@ -38,14 +39,12 @@ state_slot_id (PortableInterceptor::SlotId slot_id)
 }
 
 Checkpointable::
-~Checkpointable ()
-{
-}
+~Checkpointable () = default;
 
 CORBA::Any* Checkpointable::
 get_state ()
 {
-  return 0;
+  return nullptr;
 }
 
 void Checkpointable::
@@ -53,18 +52,13 @@ associate_state (CORBA::ORB_ptr orb, CORBA::Any const& state)
 {
   try
   {
-    CORBA::Object_var pic_obj =
-      orb->resolve_initial_references ("PICurrent");
+    CORBA::Object_var const pic_obj = orb->resolve_initial_references ("PICurrent");
 
-
-    PortableInterceptor::Current_var pic =
-      PortableInterceptor::Current::_narrow (
-        pic_obj.in ());
-
+    PortableInterceptor::Current_var const pic = PortableInterceptor::Current::_narrow (pic_obj.in ());
 
     pic->set_slot (state_slot_id (), state);
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception ("Caught exception:");
   }
@@ -80,17 +74,15 @@ ReplicaController::
 
 ReplicaController::
 ReplicaController (CORBA::ORB_ptr orb)
-    : orb_ (CORBA::ORB::_duplicate (orb))
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
   try
   {
-    CORBA::Object_var poa_object =
-      orb_->resolve_initial_references ("RootPOA");
+    CORBA::Object_var const poa_object = orb_->resolve_initial_references ("RootPOA");
 
-    root_poa_ = PortableServer::POA::_narrow (
-      poa_object.in ());
+    root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception ("Caught exception:");
     ACE_OS::abort ();
@@ -108,8 +100,7 @@ ReplicaController (CORBA::ORB_ptr orb)
 
   group_.reset (new ACE_TMCast::Group (address, uuid.to_string ()->c_str ()));
 
-  int r = ACE_Thread_Manager::instance ()->spawn (
-    &ReplicaController::listener_thunk, this);
+  int const r = ACE_Thread_Manager::instance ()->spawn (&ReplicaController::listener_thunk, this);
 
   if (r < 0)
   {
@@ -130,12 +121,12 @@ listener ()
 
       TAO_InputCDR cdr (buffer, n);
 
-      CORBA::OctetSeq object_id;
-      PortableInterceptor::AdapterName adapter_name;
+      CORBA::OctetSeq object_id {};
+      PortableInterceptor::AdapterName adapter_name {};
       CORBA::String_var client_id;
-      CORBA::Long retention_id;
-      CORBA::OctetSeq reply;
-      CORBA::Any state;
+      CORBA::Long retention_id {};
+      CORBA::OctetSeq reply {};
+      CORBA::Any state {};
 
       cdr >> object_id;
       cdr >> adapter_name;
@@ -147,32 +138,29 @@ listener ()
       if (!cdr.good_bit ())
       {
         ACE_DEBUG ((LM_DEBUG, "CDR failed\n"));
-        //@@ what to do?
-      }
+          //@@ what to do?
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   "Received log for %s with rid %i\n",
                   client_id.in (),
                   retention_id));
 
-
       RecordId rid (client_id.in (), retention_id);
 
-      CORBA::OctetSeq_var tmp (new CORBA::OctetSeq (reply));
+      CORBA::OctetSeq_var const tmp (new CORBA::OctetSeq (reply));
       log_.insert (rid, tmp);
 
       // Update state.
-      CORBA::TypeCode_var tc = state.type ();
+      CORBA::TypeCode_var const tc = state.type ();
 
       if (tc->kind () != CORBA::tk_null)
       {
-        PortableServer::POA_var poa = resolve_poa (adapter_name);
+        PortableServer::POA_var const poa = resolve_poa (adapter_name);
 
-        PortableServer::ServantBase_var servant =
-          poa->id_to_servant (object_id);
+        PortableServer::ServantBase_var const servant = poa->id_to_servant (object_id);
 
-        Checkpointable* target =
-          dynamic_cast<Checkpointable*> (servant.in ());
+        Checkpointable * const target = dynamic_cast<Checkpointable*> (servant.in ());
 
         if (target) target->set_state (state);
       }
@@ -198,13 +186,12 @@ resolve_poa (PortableInterceptor::AdapterName const&)
   return PortableServer::POA::_duplicate (root_poa_.in ());
 }
 
-
 ACE_THR_FUNC_RETURN ReplicaController::
 listener_thunk (void* p)
 {
-  ReplicaController* obj = reinterpret_cast<ReplicaController*> (p);
+  ReplicaController *obj = reinterpret_cast<ReplicaController*> (p);
   obj->listener();
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 namespace
@@ -256,12 +243,10 @@ ReplicaController::send_reply (
   FT::FTRequestServiceContext_var ftr (
     extract_context (ri));
 
-
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) Sending reply for %s with rid %i\n",
               ftr->client_id.in (),
               ftr->retention_id));
-
 
   // Prepare reply for logging.
 
@@ -274,9 +259,9 @@ ReplicaController::send_reply (
   Dynamic::ParameterList_var pl =
     ri->arguments ();
 
-  CORBA::ULong len = pl->length ();
+  CORBA::ULong const len = pl->length ();
 
-  for (CORBA::ULong index = 0; index != len ; ++index)
+  for (CORBA::ULong index {}; index != len ; ++index)
   {
     //@@ No chance for PARAM_OUT
     if ((*pl)[index].mode == CORBA::PARAM_INOUT)
@@ -296,10 +281,10 @@ ReplicaController::send_reply (
   // @@ What if this throws an exception??  We don't have any way to
   // check whether this succeeded
   for (ACE_Message_Block const* mb = cdr.begin ();
-       mb != 0;
+       mb != nullptr;
        mb = mb->cont ())
   {
-    ACE_OS::memcpy (buf, mb->rd_ptr (), mb->length ());
+    std::memcpy (buf, mb->rd_ptr (), mb->length ());
     buf += mb->length ();
   }
 
@@ -311,30 +296,31 @@ ReplicaController::send_reply (
   {
     // Extract state update.
 
-    CORBA::OctetSeq_var oid = ri->object_id ();
-    PortableInterceptor::AdapterName_var an = ri->adapter_name ();
+    CORBA::OctetSeq_var const oid = ri->object_id ();
+    PortableInterceptor::AdapterName_var const an = ri->adapter_name ();
 
     CORBA::Any_var state = ri->get_slot (state_slot_id ());
 
-    CORBA::TypeCode_var tc = state->type ();
+    CORBA::TypeCode_var const tc = state->type ();
 
     if (tc->kind () == CORBA::tk_null)
     {
       ACE_DEBUG ((LM_DEBUG, "Slot update is void\n"));
 
-      PortableServer::POA_var poa = resolve_poa (an.in ());
+      PortableServer::POA_var const poa = resolve_poa (an.in ());
 
-      PortableServer::ServantBase_var servant =
-        poa->id_to_servant (oid.in ());
+      PortableServer::ServantBase_var const servant = poa->id_to_servant (oid.in ());
 
-      Checkpointable* target =
-        dynamic_cast<Checkpointable*> (servant.in ());
+      Checkpointable * const target = dynamic_cast<Checkpointable*> (servant.in ());
 
       if (target)
       {
         CORBA::Any_var tmp = target->get_state ();
 
-        if (tmp.ptr () != 0) state = tmp._retn ();
+        if (tmp.ptr () != nullptr)
+        {
+          state = tmp._retn ();
+        }
       }
     }
 
@@ -359,10 +345,10 @@ ReplicaController::send_reply (
       CORBA::Octet* buf = msg->get_buffer ();
 
       for (ACE_Message_Block const* mb = cdr.begin ();
-           mb != 0;
+           mb != nullptr;
            mb = mb->cont ())
       {
-        ACE_OS::memcpy (buf, mb->rd_ptr (), mb->length ());
+        std::memcpy (buf, mb->rd_ptr (), mb->length ());
         buf += mb->length ();
       }
     }
@@ -396,7 +382,6 @@ ReplicaController::send_reply (
     }
   }
 
-
   // Now perform local logging.
   //
   RecordId rid (ftr->client_id.in (), ftr->retention_id);
@@ -405,25 +390,22 @@ ReplicaController::send_reply (
   //
   log_.insert (rid, reply);
 
-
   // Crash point 2.
   //
   if (crash_point == 2 && ftr->retention_id > 2) ACE_OS::exit (1);
 }
-
 
 namespace
 {
   FT::FTRequestServiceContext*
   extract_context (PortableInterceptor::ServerRequestInfo_ptr ri)
   {
-    IOP::ServiceContext_var svc =
-      ri->get_request_service_context (IOP::FT_REQUEST);
+    IOP::ServiceContext_var const svc = ri->get_request_service_context (IOP::FT_REQUEST);
 
-    TAO_InputCDR cdr (reinterpret_cast<const char*> (svc->context_data.get_buffer ()),
+    TAO_InputCDR cdr (reinterpret_cast<char const *> (svc->context_data.get_buffer ()),
                       svc->context_data.length ());
 
-    CORBA::Boolean byte_order;
+    CORBA::Boolean byte_order {};
 
     if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
     {
@@ -463,8 +445,7 @@ namespace
   }
 }
 
-
-char*
+char *
 ReplicaController::name ()
 {
   return CORBA::string_dup ("ReplicaController");

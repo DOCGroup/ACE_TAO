@@ -54,14 +54,14 @@ int QueueExample::runStackUnboundedQueue ()
   int i;
   for (i = 0; i < 10; i++)
     {
-      elem1[i].setData (9-i);
+      elem1[i].setData (9 - i);
       queue.enqueue_head (elem1[i]);
     }
 
   DataElement elem2[10];
   for (i = 0; i < 10; i++)
     {
-      elem2[i].setData (i+10);
+      elem2[i].setData (i + 10);
       queue.enqueue_tail (elem2[i]);
     }
 
@@ -69,7 +69,7 @@ int QueueExample::runStackUnboundedQueue ()
        !iter.done ();
        iter.advance ())
     {
-      DataElement *elem = 0;
+      DataElement *elem {};
       iter.next (elem);
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), elem->getData ()));
     }
@@ -83,9 +83,9 @@ int QueueExample::runHeapUnboundedQueue ()
   ACE_TRACE ("QueueExample::runHeapUnboundedQueue");
 
   ACE_Unbounded_Queue<DataElement*> queue;
-  for (int i = 0; i < 20; i++)
+  for (int i = 0; i < 20; ++i)
     {
-      DataElement *elem;
+      DataElement *elem {};
       ACE_NEW_RETURN(elem, DataElement (i), -1);
       queue.enqueue_head (elem);
     }
@@ -95,7 +95,7 @@ int QueueExample::runHeapUnboundedQueue ()
        !iter.done ();
        iter.advance ())
     {
-      DataElement **elem = 0;
+      DataElement **elem {};
       iter.next(elem);
       ACE_DEBUG
         ((LM_DEBUG, ACE_TEXT ("%d:"), (*elem)->getData ()));

@@ -1,11 +1,7 @@
-/* -*- C++ -*-  */
-//=============================================================================
 /**
- *  @file   Invocation_Retry_State.h
- *
+ *  @file Invocation_Retry_State.h
  *  @author Byron Harris (harrisb@ociweb.com)
  */
-//=============================================================================
 
 #ifndef TAO_INVOCATION_RETRY_STATE_H
 #define TAO_INVOCATION_RETRY_STATE_H
@@ -31,8 +27,12 @@ namespace TAO
   class Invocation_Retry_State
   {
   public:
+    Invocation_Retry_State () = delete;
+    Invocation_Retry_State (Invocation_Retry_State const &) = delete;
+    Invocation_Retry_State &operator= (Invocation_Retry_State const &) = delete;
+    Invocation_Retry_State (Invocation_Retry_State &&) = delete;
+    Invocation_Retry_State &operator= (Invocation_Retry_State &&) = delete;
     Invocation_Retry_State (TAO_Stub &stub);
-
     ~Invocation_Retry_State ();
 
     /**
@@ -47,7 +47,7 @@ namespace TAO
      * @return false if forward on exception is not
      * being used or the limit has been reached.
      */
-    bool forward_on_exception_increment (const int ef);
+    bool forward_on_exception_increment (int const ef);
 
     /**
      * Attempt to increment the count of retries
@@ -79,11 +79,11 @@ namespace TAO
     void sleep () const;
 
   private:
-    typedef ACE_Array_Map<int, int> Ex_Count_Map;
+    using Ex_Count_Map = ACE_Array_Map<int, int>;
     Ex_Count_Map ex_count_map_;
-    int forward_on_reply_closed_count_;
+    int forward_on_reply_closed_count_ {};
     Invocation_Retry_Params retry_params_;
-    bool forward_on_exception_limit_used_;
+    bool forward_on_exception_limit_used_ {};
   };
 }
 

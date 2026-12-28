@@ -1,17 +1,16 @@
-// -*- C++ -*-
+#include <memory>
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// *************************************************************
 // Inline operations for class TAO_Network_Priority_Mapping_Manager_var
-// *************************************************************
 
 ACE_INLINE
-TAO_Network_Priority_Mapping_Manager_var::TAO_Network_Priority_Mapping_Manager_var () // default constructor
+TAO_Network_Priority_Mapping_Manager_var::TAO_Network_Priority_Mapping_Manager_var ()
   : ptr_ (TAO_Network_Priority_Mapping_Manager::_nil ())
 {}
 
 ACE_INLINE
-TAO_Network_Priority_Mapping_Manager_var::TAO_Network_Priority_Mapping_Manager_var (TAO_Network_Priority_Mapping_Manager_ptr p)
+TAO_Network_Priority_Mapping_Manager_var::TAO_Network_Priority_Mapping_Manager_var (
+  TAO_Network_Priority_Mapping_Manager_ptr p)
   : ptr_ (p)
 {}
 
@@ -28,7 +27,7 @@ TAO_Network_Priority_Mapping_Manager_var::TAO_Network_Priority_Mapping_Manager_v
 {}
 
 ACE_INLINE
-TAO_Network_Priority_Mapping_Manager_var::~TAO_Network_Priority_Mapping_Manager_var () // destructor
+TAO_Network_Priority_Mapping_Manager_var::~TAO_Network_Priority_Mapping_Manager_var ()
 {
   CORBA::release (this->ptr_);
 }
@@ -44,7 +43,7 @@ TAO_Network_Priority_Mapping_Manager_var::operator= (TAO_Network_Priority_Mappin
 ACE_INLINE TAO_Network_Priority_Mapping_Manager_var &
 TAO_Network_Priority_Mapping_Manager_var::operator= (const ::TAO_Network_Priority_Mapping_Manager_var &p)
 {
-  if (this != &p)
+  if (this != std::addressof (p))
   {
     CORBA::release (this->ptr_);
     this->ptr_ = ::TAO_Network_Priority_Mapping_Manager::_duplicate (p.ptr ());
@@ -53,7 +52,7 @@ TAO_Network_Priority_Mapping_Manager_var::operator= (const ::TAO_Network_Priorit
 }
 
 ACE_INLINE
-TAO_Network_Priority_Mapping_Manager_var::operator const ::TAO_Network_Priority_Mapping_Manager_ptr &() const // cast
+TAO_Network_Priority_Mapping_Manager_var::operator ::TAO_Network_Priority_Mapping_Manager_ptr const &() const // cast
 {
   return this->ptr_;
 }
@@ -134,13 +133,11 @@ TAO_Network_Priority_Mapping_Manager_var::upcast (void *src)
   return *tmp;
 }
 
-
-// *************************************************************
 // Inline operations for class TAO_Network_Priority_Mapping_Manager_out
-// *************************************************************
 
 ACE_INLINE
-TAO_Network_Priority_Mapping_Manager_out::TAO_Network_Priority_Mapping_Manager_out (TAO_Network_Priority_Mapping_Manager_ptr &p)
+TAO_Network_Priority_Mapping_Manager_out::TAO_Network_Priority_Mapping_Manager_out (
+  TAO_Network_Priority_Mapping_Manager_ptr &p)
   : ptr_ (p)
 {
   this->ptr_ = ::TAO_Network_Priority_Mapping_Manager::_nil ();
@@ -217,6 +214,5 @@ TAO_Network_Priority_Mapping_Manager::mapping (RTCORBA::NetworkPriorityMapping *
   delete this->mapping_;
   this->mapping_ = mapping;
 }
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL

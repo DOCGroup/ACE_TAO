@@ -1,17 +1,12 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    ncontextext_client_i.h
+ *  @file ncontextext_client_i.h
  *
- *  This class implements a simple CORBA client which
+ *  @brief This class implements a simple CORBA client which
  *  converts a Name to a string and viceversa, forms a IIOPNAME
  *  url address and can resolve a stringified name.
  *
  *  @author Priyanka Gontla <pgontla@ece.uci.edu>
  */
-//=============================================================================
-
 
 #if !defined (NCONTEXTEXT_CLIENT_I_H)
 #define NCONTEXTEXT_CLIENT_I_H
@@ -27,9 +22,12 @@
 class NContextExt_Client_i
 {
  public:
-  // = COnstructor and destructor.
-  NContextExt_Client_i ();
+  NContextExt_Client_i () = default;
   ~NContextExt_Client_i ();
+  NContextExt_Client_i (NContextExt_Client_i const &) = delete;
+  NContextExt_Client_i (NContextExt_Client_i &&) = delete;
+  NContextExt_Client_i &operator= (NContextExt_Client_i const &) = delete;
+  NContextExt_Client_i &operator= (NContextExt_Client_i &&) = delete;
 
   /// Execute the client example code.
   int run ();
@@ -37,7 +35,7 @@ class NContextExt_Client_i
   /// Initialize the client communication endpoint with the server.
   int init (int argc, ACE_TCHAR *argv[]);
 
- private:
+private:
   /// Parses the arguments passed on the command line.
   int parse_args ();
 
@@ -64,7 +62,7 @@ class NContextExt_Client_i
   ACE_TCHAR **argv_;
 
   /// Naming context
-  CosNaming::NamingContextExt_var naming_context_;
+  CosNaming::NamingContextExt_var naming_context_ {};
 
   /// Flag to check if '-v' option is set.
   CORBA::Boolean view_;

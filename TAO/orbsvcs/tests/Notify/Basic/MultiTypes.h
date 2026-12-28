@@ -1,14 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   MultiTypes.h
- *
- * Test connect-disconnect methods of Notify.
- *
+ *  @file MultiTypes.h
+ * @brief Test connect-disconnect methods of Notify.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_MULTI_TYPES_H
 #define NOTIFY_MULTI_TYPES_H
@@ -28,20 +22,16 @@
 
 class MultiTypes;
 
-/***************************************************************************/
-
 class MultiTypes_PushConsumer : public TAO_Notify_Tests_PushConsumer
 {
 public:
   MultiTypes_PushConsumer (MultiTypes* client);
 
-  void push (const CORBA::Any & data);
+  void push (CORBA::Any const &data) override;
 
 protected:
   MultiTypes* client_;
 };
-
-/***************************************************************************/
 
 class MultiTypes_StructuredPushConsumer : public TAO_Notify_Tests_StructuredPushConsumer
 {
@@ -49,7 +39,7 @@ public:
   MultiTypes_StructuredPushConsumer (MultiTypes* client);
 
   // = StructuredPushSupplier methods
-  virtual void push_structured_event (const CosNotification::StructuredEvent & notification);
+  void push_structured_event (CosNotification::StructuredEvent const &notification) override;
 
 protected:
   MultiTypes* client_;
@@ -61,33 +51,31 @@ public:
   MultiTypes_SequencePushConsumer (MultiTypes* client);
 
   // = SequencePushConsumer methods
-  virtual void push_structured_events (
-        const CosNotification::EventBatch & notifications);
+  void push_structured_events (CosNotification::EventBatch const &notifications) override;
 
 protected:
   MultiTypes* client_;
 };
 
-
-/***************************************************************************/
-
 class MultiTypes : public Notify_Test_Client
 {
 public:
-  // Initialization and termination code.
+  /// @name Initialization and termination
+  /// @{
   MultiTypes ();
-  virtual ~MultiTypes ();
+  ~MultiTypes () override;
+  /// @}
 
   void on_received_event (MultiTypes_PushConsumer* consumer);
   void on_received_event (MultiTypes_StructuredPushConsumer* consumer);
   void on_received_event (MultiTypes_SequencePushConsumer* consumer);
 
   int parse_args (int argc,
-                  ACE_TCHAR *argv[]);
+                  ACE_TCHAR *argv[]) override;
 
   /// initialization.
   int init (int argc,
-            ACE_TCHAR *argv []);
+            ACE_TCHAR *argv []) override;
 
   /// Run the test.
   void run_test ();
@@ -133,11 +121,9 @@ protected:
   // Count of Sequence events received;
   ACE_Atomic_Op <TAO_SYNCH_MUTEX, int> seq_event_count_;
 
-  // disconnect_on_last_event_
+  /// disconnect_on_last_event_
   int disconnect_on_last_event_;
 };
-
-/***************************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

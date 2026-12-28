@@ -8,14 +8,14 @@
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_string.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 
 ACE_hrtime_t throughput_base;
 
 int niterations = 1000;
 int sz = 512;
 
-const ACE_TCHAR *data_type = ACE_TEXT("octet");
+ACE_TCHAR const *data_type = ACE_TEXT("octet");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -35,7 +35,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
             ACE_OS::strcmp (data_type, ACE_TEXT("short")) != 0 &&
             ACE_OS::strcmp (data_type, ACE_TEXT("double")) != 0 &&
             ACE_OS::strcmp (data_type, ACE_TEXT("longlong")) != 0)
+        {
           return -1;
+        }
         break;
 
           case 's':
@@ -45,11 +47,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
           case 'k':
         ior = get_opts.opt_arg ();
         break;
-
       case 'i':
         niterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
-
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -61,7 +61,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "-p <period (msecs)> "
                            "-b <burst size> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -99,11 +99,9 @@ void test_octet_seq (Test::Roundtrip_ptr roundtrip,
            orb->perform_work (tv);
          }
 
-  ACE_hrtime_t test_end = ACE_OS::gethrtime ();
-
+  ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
   ACE_DEBUG ((LM_DEBUG, "High resolution timer calibration...."));
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
   ACE_DEBUG ((LM_DEBUG, "done\n"));
 
   roundtrip_handler_impl->dump_results (gsf);
@@ -305,7 +303,7 @@ void test_longlong_seq (Test::Roundtrip_ptr roundtrip,
   Test::AMI_RoundtripHandler_var rth =
           Test::AMI_RoundtripHandler::_duplicate (roundtrip_handler);
 
-  ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
   for (int i = 0; i != niterations; ++i)
          {
@@ -314,7 +312,9 @@ void test_longlong_seq (Test::Roundtrip_ptr roundtrip,
                                                   ll,
                                                   ACE_OS::gethrtime ());
            if (orb->work_pending ())
+           {
                   orb->perform_work ();
+           }
          }
 
   ACE_Time_Value tv (0, 2000);
@@ -332,22 +332,17 @@ void test_longlong_seq (Test::Roundtrip_ptr roundtrip,
   ACE_DEBUG ((LM_DEBUG, "done\n"));
 
   roundtrip_handler_impl->dump_results (gsf);
-
   ACE_Throughput_Stats::dump_throughput (ACE_TEXT("Total"), gsf,
                                          test_end - test_start,
                                          niterations);
 }
 
-
-// Main function starts below
-
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int priority =
+  int const priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
      + ACE_Sched_Params::priority_max (ACE_SCHED_FIFO)) / 2;
-  // Enable FIFO scheduling
 
   if (ACE_OS::sched_params (ACE_Sched_Params (ACE_SCHED_FIFO,
                                               priority,
@@ -360,8 +355,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       "test runs in time-shared class\n"));
         }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "client (%P|%t): sched_params failed\n"));
+      {
+        ACE_ERROR ((LM_ERROR, "client (%P|%t): sched_params failed\n"));
+      }
     }
 
   try
@@ -373,9 +369,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -384,7 +382,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         root_poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);
@@ -393,29 +393,28 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         Test::Roundtrip::_narrow (object.in ());
 
       if (CORBA::is_nil (roundtrip.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Nil Test::Roundtrip reference <%s>\n",
-                           ior),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Nil Test::Roundtrip reference <%s>\n",
+                             ior),
+                            1);
+        }
 
           Test::octet_load oc;
 
       for (int j = 0; j < 100; ++j)
         {
-          ACE_hrtime_t start = 0;
+          ACE_hrtime_t start {};
           (void) roundtrip->test_octet_method (oc,
                                                start);
         }
 
-      Roundtrip_Handler *roundtrip_handler_impl;
+      Roundtrip_Handler *roundtrip_handler_impl {};
       ACE_NEW_RETURN (roundtrip_handler_impl,
                       Roundtrip_Handler (niterations),
                       1);
-      PortableServer::ServantBase_var owner_transfer(roundtrip_handler_impl);
-
-      Test::AMI_RoundtripHandler_var roundtrip_handler =
-        roundtrip_handler_impl->_this ();
-
+      PortableServer::ServantBase_var owner_transfer (roundtrip_handler_impl);
+      Test::AMI_RoundtripHandler_var roundtrip_handler = roundtrip_handler_impl->_this ();
       poa_manager->activate ();
 
       if (ACE_OS::strcmp (data_type, ACE_TEXT("octet")) == 0 )
@@ -462,12 +461,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       roundtrip->shutdown ();
-
       root_poa->destroy (true, true);
-
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught: ");
       return 1;

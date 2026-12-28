@@ -1,4 +1,3 @@
-
 #include "MT_AMH_Server.h"
 #include "tao/Strategies/advanced_resource.h"
 
@@ -10,12 +9,8 @@ MT_AMH_Server::MT_AMH_Server (int &argc, ACE_TCHAR **argv)
 {
 }
 
-MT_AMH_Server::~MT_AMH_Server ()
-{
-}
-
 void
-MT_AMH_Server::usage (const char *message)
+MT_AMH_Server::usage (char const *message)
 {
   static const char * usage =
     "invoke as: mt_server -o <ior_output_file>\n"
@@ -30,7 +25,6 @@ MT_AMH_Server::usage (const char *message)
   ACE_ERROR ((LM_ERROR, "%C : %C", message, usage));
 }
 
-
 int
 MT_AMH_Server::parse_args ()
 {
@@ -42,8 +36,8 @@ MT_AMH_Server::parse_args ()
     }
 
   ACE_Get_Opt get_opts (this->argc_, this->argv_, ACE_TEXT("n:"));
-  int c;
-  int count_argv = 0;
+  int c {};
+  int count_argv {};
 
   while ((c = get_opts ()) != -1)
     {

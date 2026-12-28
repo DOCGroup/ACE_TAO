@@ -14,12 +14,12 @@ static size_t number_of_threads = 10;
 static size_t burst_size = 10;
 static size_t timeout_between_bursts = 1;
 
-static size_t leader_available = 0;
-static size_t messages_in_this_burst = 0;
-static size_t total_messages_consumed = 0;
+static bool leader_available {};
+static size_t messages_in_this_burst {};
+static size_t total_messages_consumed {};
 static size_t burst = 1;
 
-static ACE_hrtime_t start_of_burst;
+static ACE_hrtime_t start_of_burst {};
 
 enum DEBUGGING_RANGE
 {
@@ -30,14 +30,14 @@ enum DEBUGGING_RANGE
 
 static DEBUGGING_RANGE debug = DEBUG_NONE;
 
-typedef ACE_Task<ACE_SYNCH> TASK;
+using TASK = ACE_Task<ACE_SYNCH>;
 
 class Leader_Follower_Task : public TASK
 {
 public:
   Leader_Follower_Task (ACE_SYNCH_MUTEX &mutex,
                         ACE_SYNCH_CONDITION &condition);
-  int svc ();
+  int svc () override;
 
   size_t messages_consumed_;
   ACE_SYNCH_MUTEX &mutex_;
@@ -66,7 +66,7 @@ Leader_Follower_Task::svc ()
         // Wait until there is no leader.
         while (leader_available)
           {
-            int result = this->condition_.wait ();
+            int const result = this->condition_.wait ();
             if (result == -1)
               {
                 ACE_ERROR_RETURN ((LM_ERROR,
@@ -77,7 +77,7 @@ Leader_Follower_Task::svc ()
           }
 
         // I am the leader.
-        leader_available = 1;
+        leader_available = true;
 
         //
         // We are letting go of the leader follower lock before going
@@ -101,7 +101,7 @@ Leader_Follower_Task::svc ()
             {
               ++burst;
               messages_in_this_burst = 0;
-              ACE_Time_Value tv (0, timeout_between_bursts);
+              ACE_Time_Value const tv (0, timeout_between_bursts);
               ACE_OS::sleep (tv);
             }
 
@@ -136,7 +136,7 @@ Leader_Follower_Task::svc ()
         ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->mutex_, -1);
 
         // I am no longer the leader.
-        leader_available = 0;
+        leader_available = false;
 
         // Wake up a follower.
         this->condition_.signal ();
@@ -156,15 +156,14 @@ Leader_Follower_Task::svc ()
             {
               // Eat a little CPU
               /* takes about 40.2 usecs on a 167 MHz Ultra2 */
-              u_long n = 11UL;
+              u_long const n = 11UL;
               ACE::is_prime (n, 2, n / 2);
             }
 
           //
           // Record stats for this message.
           //
-          ACE_hrtime_t latency_from_start_of_burst =
-            ACE_OS::gethrtime () - start_of_burst;
+          ACE_hrtime_t const latency_from_start_of_burst = ACE_OS::gethrtime () - start_of_burst;
           this->latency_stats_.sample (latency_from_start_of_burst);
 
           this->throughput_stats_.sample ();
@@ -185,7 +184,7 @@ static int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("m:s:w:b:t:d:"));
-  int c;
+  int c {};
 
   while ((c = get_opt ()) != -1)
     {
@@ -242,7 +241,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_SYNCH_CONDITION condition (mutex);
 
   // Leader Followers.
-  Leader_Follower_Task **leader_followers = 0;
+  Leader_Follower_Task **leader_followers {};
   ACE_NEW_RETURN (leader_followers,
                   Leader_Follower_Task *[number_of_threads],
                   -1);
@@ -256,8 +255,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   long flags = THR_BOUND | THR_SCHED_FIFO;
 
-  // Create and activate them.
-  size_t i = 0;
+  // Create and activate the tasks inside the timed section.
+  size_t i {};
   for (i = 0; i < number_of_threads; ++i)
     {
       ACE_NEW_RETURN (leader_followers[i],

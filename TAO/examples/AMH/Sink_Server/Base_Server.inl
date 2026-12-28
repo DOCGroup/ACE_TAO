@@ -3,5 +3,5 @@
 ACE_INLINE CORBA::ORB_ptr
 Base_Server::orb ()
 {
-  return this->orb_.in();
+  return this->orb_.in ();
 }

@@ -67,6 +67,7 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 
 #include "ast_concrete_type.h"
 
+#include <memory>
 
 class AST_Expression;
 class AST_Type;
@@ -74,17 +75,21 @@ class AST_Type;
 class TAO_IDL_FE_Export AST_Map : public virtual AST_ConcreteType
 {
 public:
+  AST_Map () = delete;
   AST_Map (AST_Expression *max_size,
            AST_Type *key_bt,
            AST_Type *val_bt,
            UTL_ScopedName *n,
            bool local,
            bool abstract);
+  ~AST_Map () override = default;
+  AST_Map (AST_Map const &) = delete;
+  AST_Map (AST_Map &&) = delete;
+  AST_Map &operator= (AST_Map const &) = delete;
+  AST_Map &operator= (AST_Map &&) = delete;
 
-  virtual ~AST_Map () = default;
-
-  virtual bool in_recursion (ACE_Unbounded_Queue<AST_Type *> &list);
-  // Are we or the node represented by node involved in recursion.
+  /// Check whether this type or a type in the list is involved in recursion.
+  bool in_recursion (std::vector<AST_Type *> &list) override;
 
   // Data Accessors.
   AST_Expression *max_size () const;
@@ -94,88 +99,68 @@ public:
 
   /**
    * Returns the fully dealiased base type if it's a typedef. If it's not a
-   * typedef, the it returns the same value as as key_type().
+   * typedef, it returns the same value as key_type().
    */
   AST_Type *primitive_key_type () const;
 
   /**
    * Returns the fully dealiased base type if it's a typedef. If it's not a
-   * typedef, the it returns the same value as as value_type().
+   * typedef, it returns the same value as value_type().
    */
   AST_Type *primitive_value_type () const;
 
+  /// Whether this map is unbounded.
   virtual bool unbounded () const;
-  // Is this map bounded or not.
 
-  // Recursively called on valuetype to check for legal use as
-  // a primary key. Overridden for valuetype, struct, map,
-  // union, array, typedef, and interface.
-  virtual bool legal_for_primary_key () const;
+  /// Recursively checks whether the type is legal as a primary key.
+  /// Overridden for valuetypes, structs, maps, unions, arrays,
+  /// typedefs and interfaces.
+  bool legal_for_primary_key () const override;
 
-  // Is the element type a forward declared struct or union
-  // that hasn't yet been fully defined?
-  virtual bool is_defined ();
+  /// Whether the element types are fully defined.
+  bool is_defined () override;
 
-  // Cleanup method.
-  virtual void destroy ();
+  void destroy () override;
 
-  // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &o);
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
   static AST_Decl::NodeType const NT;
 
-  /**
-   * Get and Set Annotations on the key type
-   */
-  ///{
+  /// @name Key type annotations
+  /// @{
   AST_Annotation_Appls &key_type_annotations ();
-  void key_type_annotations (const AST_Annotation_Appls &annotations);
-  ///}
+  void key_type_annotations (AST_Annotation_Appls const &annotations);
+  /// @}
 
-  /**
-   * Get and Set Annotations on the value type
-   */
-  ///{
+  /// @name Value type annotations
+  /// @{
   AST_Annotation_Appls &value_type_annotations ();
-  void value_type_annotations (const AST_Annotation_Appls &annotations);
-  ///}
+  void value_type_annotations (AST_Annotation_Appls const &annotations);
+  /// @}
 
 private:
   // Data.
-  AST_Expression *pd_max_size;
-  // Maximum map size.
+  /// Maximum map size.
+  std::unique_ptr<AST_Expression> pd_max_size;
 
-  /**
-  * Key type for map
-  **/
+  /// Key type for the map.
   AST_Type *key_pd_type;
 
-  /**
-  * Value type for map
-  **/
+  /// Value type for the map.
   AST_Type *value_pd_type;
 
-  bool unbounded_;
-  // Whether we are bounded or unbounded.
+  /// Whether the map is unbounded.
+  bool unbounded_ {true};
 
-  bool owns_key_type_;
-  // If our key type is anonymous array or map, we're
-  // responsible for destroying it.
-  bool owns_value_type_;
-  // If our value type is anonymous array or map, we're
-  // responsible for destroying it.
+  std::unique_ptr<AST_Type> owned_key_type_;
+  std::unique_ptr<AST_Type> owned_value_type_;
 
-  /**
-   * Annotations on the key type
-   */
+  /// Annotations on the key type.
   AST_Annotation_Appls key_type_annotations_;
 
-  /**
-   * Annotations on the value type
-   */
+  /// Annotations on the value type.
   AST_Annotation_Appls value_type_annotations_;
 };
 

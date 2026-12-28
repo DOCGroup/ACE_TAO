@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Value_CORBA_methods.h
- *
- *  Declarations of common ValueType methods in the CORBA namespace.
- *
+ *  @file Value_CORBA_methods.h
+ *  @brief Declarations of common ValueType methods in the CORBA namespace.
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_VALUETYPE_CORBA_METHODS_H
 #define TAO_VALUETYPE_CORBA_METHODS_H

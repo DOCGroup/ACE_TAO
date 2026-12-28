@@ -8,7 +8,11 @@ class MessengerTask : public ACE_Task_Base
 {
 public:
   MessengerTask();
-  virtual int svc();
+  MessengerTask (MessengerTask const &) = delete;
+  MessengerTask (MessengerTask &&) = delete;
+  MessengerTask &operator= (MessengerTask const &) = delete;
+  MessengerTask &operator= (MessengerTask &&) = delete;
+  int svc() override;
 
   void end();
 private:

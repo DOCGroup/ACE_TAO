@@ -1,17 +1,12 @@
-
-//=============================================================================
 /**
- *  @file     server.cpp
- *
- *   This is the server program that tests TAO's Smart Proxy extension.
- *
+ *  @file server.cpp
+ *   @brief This is the server program that tests TAO's Smart Proxy extension.
  *  @author  Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "testS.h"
 #include "ace/Get_Opt.h"
+#include <memory>
 #include "ace/OS_NS_string.h"
 
 // The servant
@@ -20,14 +15,18 @@ class Test_i : public POA_Test
 {
 public:
   Test_i (CORBA::ORB_ptr orb);
+  Test_i (Test_i const &) = delete;
+  Test_i (Test_i &&) = delete;
+  Test_i &operator= (Test_i const &) = delete;
+  Test_i &operator= (Test_i &&) = delete;
 
-  CORBA::Short box_prices  ();
+  CORBA::Short box_prices () override;
 
-  CORBA::Long tickets  (CORBA::Short number);
+  CORBA::Long tickets (CORBA::Short number) override;
 
   //FUZZ: disable check_for_lack_ACE_OS
   ///FUZZ: enable check_for_lack_ACE_OS
-  void shutdown  ();
+  void shutdown () override;
 
 private:
   CORBA::ORB_var orb_;
@@ -56,10 +55,13 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-static const ACE_TCHAR *ior_output_file = 0;
+struct Options
+{
+  ACE_TCHAR const *ior_output_file {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
   int c;
@@ -68,7 +70,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
       case '?':
       default:
@@ -84,14 +86,17 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc,
                                             argv);
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
+      {
         return 1;
+      }
 
       Test_i servant (orb.in ());
       // Obtain RootPOA.
@@ -101,13 +106,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (object.in ());
 
-
       // Get the POAManager of the RootPOA.
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&servant);
+        root_poa->activate_object (std::addressof (servant));
 
       CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
 
@@ -118,21 +122,18 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->object_to_string (Test_object.in ());
 
       // If the ior_output_file exists, output the ior to it
-      if (ior_output_file != 0)
+      if (options.ior_output_file != 0)
         {
-          FILE *output_file =
-            ACE_OS::fopen (ior_output_file, "w");
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+            ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
 
-          if (output_file == 0)
+          if (!output_file)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Cannot open output file for writing IOR: %s",
-                               ior_output_file),
+                               options.ior_output_file),
                               1);
 
-          ACE_OS::fprintf (output_file,
-                           "%s",
-                           ior.in ());
-          ACE_OS::fclose (output_file);
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 
       poa_manager->activate ();
@@ -146,7 +147,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception in setting up server");
       ACE_ASSERT (0);

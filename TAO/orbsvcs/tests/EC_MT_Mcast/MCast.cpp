@@ -14,6 +14,7 @@
 #include "tao/ORB_Core.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 const ACE_TCHAR *udp_mcast_address =
     ACE_TEXT (ACE_DEFAULT_MULTICAST_ADDR) ACE_TEXT(":10001");
@@ -42,7 +43,7 @@ run_orb_within_thread (void *)
               orb->perform_work (tv);
             }
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("perform work");
 
@@ -56,7 +57,7 @@ run_orb_within_thread (void *)
 int parse_args (int argc, ACE_TCHAR *argv[]);
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   // Register the default factory in the Service Configurator.
   // If your platform supports static constructors then you can
@@ -157,7 +158,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // We need a local socket to send the data, open it and check
       // that everything is OK:
-      TAO_ECG_UDP_Out_Endpoint* endpointptr = 0;
+      TAO_ECG_UDP_Out_Endpoint* endpointptr {};
 
       ACE_NEW_RETURN (endpointptr, TAO_ECG_UDP_Out_Endpoint, 0);
 
@@ -181,7 +182,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // receive any event from any source and send it to the "right"
       // multicast group, as defined by the address server set above:
       RtecEventChannelAdmin::ConsumerQOS sub;
-      sub.is_gateway = 1;
+      sub.is_gateway = true;
 
       sub.dependencies.length (1);
       sub.dependencies[0].event.header.type =
@@ -231,7 +232,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       pub.publications.length (1);
       pub.publications[0].event.header.type   = ACE_ES_EVENT_ANY;
       pub.publications[0].event.header.source = ACE_ES_EVENT_SOURCE_ANY;
-      pub.is_gateway = 1;
+      pub.is_gateway = true;
 
       receiver->connect (pub);
 
@@ -261,14 +262,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // creating thread pool
       ACE_Thread_Manager the_ace_manager;
       the_ace_manager.open ();
-      int thread_pool_id = the_ace_manager.spawn_n (
+      int const thread_pool_id = the_ace_manager.spawn_n (
         pool_size, ACE_THR_FUNC (run_orb_within_thread), 0, THR_DETACHED | THR_NEW_LWP);
       if (thread_pool_id == -1) {
         ACE_ERROR_RETURN ((LM_ERROR, "Cannot spawn thread pool\n"), 1);
       }
       ACE_OS::sleep (1); // simple solution ensures ready thread pool
 
-      for (int i = 0; i < data_items; i++)
+      for (int i {}; i < data_items; i++)
         {
           supplier.perform_push ();
         }
@@ -320,7 +321,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ec_impl._default_POA ();
         // Get the Object Id used for the servant..
         PortableServer::ObjectId_var oid =
-          poa->servant_to_id (&ec_impl);
+          poa->servant_to_id (std::addressof (ec_impl));
         // Deactivate the object
         poa->deactivate_object (oid.in ());
       }
@@ -337,7 +338,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "MCast example finished\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Service");
       return 1;
@@ -345,12 +346,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
-
 int parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("m:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)

@@ -13,9 +13,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-CORBA::LocalObject::~LocalObject ()
-{
-}
+CORBA::LocalObject::~LocalObject () = default;
 
 // Quickly hash an object reference's representation data.  Used to
 // create hash tables.
@@ -48,13 +46,14 @@ CORBA::LocalObject::_is_equivalent (CORBA::Object_ptr other_obj)
 
 // TAO's extensions
 
-
 TAO::ObjectKey *
 CORBA::LocalObject::_key ()
 {
   if (TAO_debug_level > 0)
-    TAOLIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("TAO (%P|%t) - Cannot get _key from a LocalObject!\n")));
+    {
+      TAOLIB_ERROR ((LM_ERROR,
+                     ACE_TEXT ("TAO (%P|%t) - Cannot get _key from a LocalObject!\n")));
+    }
 
   throw ::CORBA::NO_IMPLEMENT ();
 }
@@ -76,8 +75,10 @@ char *
 CORBA::LocalObject::_repository_id ()
 {
   if (TAO_debug_level > 0)
-    TAOLIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("TAO (%P|%t) - Cannot get _repository_id from a LocalObject!\n")));
+    {
+      TAOLIB_ERROR ((LM_ERROR,
+                     ACE_TEXT ("TAO (%P|%t) - Cannot get _repository_id from a LocalObject!\n")));
+    }
 
   throw ::CORBA::NO_IMPLEMENT (CORBA::OMGVMCID | 8, CORBA::COMPLETED_NO);
 }
@@ -85,22 +86,24 @@ CORBA::LocalObject::_repository_id ()
 #if ! defined (CORBA_E_COMPACT) && ! defined (CORBA_E_MICRO)
 void
 CORBA::LocalObject::_create_request (CORBA::Context_ptr,
-                                     const char *,
+                                     char const *,
                                      CORBA::NVList_ptr,
                                      CORBA::NamedValue_ptr,
                                      CORBA::Request_ptr &,
                                      CORBA::Flags)
 {
   if (TAO_debug_level > 0)
-    TAOLIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("TAO (%P|%t) - Cannot call _create_request for a LocalObject!\n")));
+    {
+      TAOLIB_ERROR ((LM_ERROR,
+                     ACE_TEXT ("TAO (%P|%t) - Cannot call _create_request for a LocalObject!\n")));
+    }
 
   throw ::CORBA::NO_IMPLEMENT (CORBA::OMGVMCID | 4, CORBA::COMPLETED_NO);
 }
 
 void
 CORBA::LocalObject::_create_request (CORBA::Context_ptr,
-                                     const char *,
+                                     char const *,
                                      CORBA::NVList_ptr,
                                      CORBA::NamedValue_ptr,
                                      CORBA::ExceptionList_ptr,
@@ -109,18 +112,22 @@ CORBA::LocalObject::_create_request (CORBA::Context_ptr,
                                      CORBA::Flags)
 {
   if (TAO_debug_level > 0)
-    TAOLIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("TAO (%P|%t) - Cannot call _create_request for a LocalObject!\n")));
+    {
+      TAOLIB_ERROR ((LM_ERROR,
+                     ACE_TEXT ("TAO (%P|%t) - Cannot call _create_request for a LocalObject!\n")));
+    }
 
   throw ::CORBA::NO_IMPLEMENT (CORBA::OMGVMCID | 4, CORBA::COMPLETED_NO);
 }
 
 CORBA::Request_ptr
-CORBA::LocalObject::_request (const char *)
+CORBA::LocalObject::_request (char const *)
 {
   if (TAO_debug_level > 0)
-    TAOLIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("TAO (%P|%t) - Cannot call _request for a LocalObject!\n")));
+    {
+      TAOLIB_ERROR ((LM_ERROR,
+                     ACE_TEXT ("TAO (%P|%t) - Cannot call _request for a LocalObject!\n")));
+    }
 
   throw ::CORBA::NO_IMPLEMENT (CORBA::OMGVMCID | 4, CORBA::COMPLETED_NO);
 }
@@ -129,8 +136,10 @@ CORBA::Object_ptr
 CORBA::LocalObject::_get_component ()
 {
   if (TAO_debug_level > 0)
-    TAOLIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("TAO (%P|%t) - Cannot call _get_component for a LocalObject!\n")));
+    {
+      TAOLIB_ERROR ((LM_ERROR,
+                     ACE_TEXT ("TAO (%P|%t) - Cannot call _get_component for a LocalObject!\n")));
+    }
 
   throw ::CORBA::NO_IMPLEMENT (CORBA::OMGVMCID | 8, CORBA::COMPLETED_NO);
 }
@@ -139,8 +148,10 @@ CORBA::InterfaceDef_ptr
 CORBA::LocalObject::_get_interface ()
 {
   if (TAO_debug_level > 0)
-    TAOLIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("TAO (%P|%t) - Cannot call _get_interface for a LocalObject!\n")));
+    {
+      TAOLIB_ERROR ((LM_ERROR,
+                     ACE_TEXT ("TAO (%P|%t) - Cannot call _get_interface for a LocalObject!\n")));
+    }
 
   throw ::CORBA::NO_IMPLEMENT (CORBA::OMGVMCID | 8, CORBA::COMPLETED_NO);
 }
@@ -154,8 +165,10 @@ CORBA::Policy_ptr
 CORBA::LocalObject::_get_policy (CORBA::PolicyType)
 {
   if (TAO_debug_level > 0)
-    TAOLIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("TAO (%P|%t) - Cannot call _get_policy for a LocalObject!\n")));
+    {
+      TAOLIB_ERROR ((LM_ERROR,
+                     ACE_TEXT ("TAO (%P|%t) - Cannot call _get_policy for a LocalObject!\n")));
+    }
 
   throw ::CORBA::NO_IMPLEMENT (CORBA::OMGVMCID | 8, CORBA::COMPLETED_NO);
 }
@@ -164,29 +177,35 @@ CORBA::Policy_ptr
 CORBA::LocalObject::_get_cached_policy (TAO_Cached_Policy_Type)
 {
   if (TAO_debug_level > 0)
-    TAOLIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("TAO (%P|%t) - Cannot call _get_cached_policy for a LocalObject!\n")));
+    {
+      TAOLIB_ERROR ((LM_ERROR,
+                     ACE_TEXT ("TAO (%P|%t) - Cannot call _get_cached_policy for a LocalObject!\n")));
+    }
 
   throw ::CORBA::NO_IMPLEMENT ();
 }
 
 CORBA::Object_ptr
-CORBA::LocalObject::_set_policy_overrides (const CORBA::PolicyList &,
+CORBA::LocalObject::_set_policy_overrides (CORBA::PolicyList const &,
                                            CORBA::SetOverrideType)
 {
   if (TAO_debug_level > 0)
-    TAOLIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("TAO (%P|%t) - Cannot call _set_policy_overrides for a LocalObject!\n")));
+    {
+      TAOLIB_ERROR ((LM_ERROR,
+                     ACE_TEXT ("TAO (%P|%t) - Cannot call _set_policy_overrides for a LocalObject!\n")));
+    }
 
   throw ::CORBA::NO_IMPLEMENT (CORBA::OMGVMCID | 8, CORBA::COMPLETED_NO);
 }
 
 CORBA::PolicyList *
-CORBA::LocalObject::_get_policy_overrides (const CORBA::PolicyTypeSeq &)
+CORBA::LocalObject::_get_policy_overrides (CORBA::PolicyTypeSeq const &)
 {
   if (TAO_debug_level > 0)
-    TAOLIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("TAO (%P|%t) - Cannot call _get_policy_overrides for a LocalObject!\n")));
+    {
+      TAOLIB_ERROR ((LM_ERROR,
+                     ACE_TEXT ("TAO (%P|%t) - Cannot call _get_policy_overrides for a LocalObject!\n")));
+    }
 
   throw ::CORBA::NO_IMPLEMENT (CORBA::OMGVMCID | 8, CORBA::COMPLETED_NO);
 }
@@ -195,8 +214,10 @@ CORBA::Boolean
 CORBA::LocalObject::_validate_connection (CORBA::PolicyList_out)
 {
   if (TAO_debug_level > 0)
-    TAOLIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("TAO (%P|%t) - Cannot call _validate_connection for a LocalObject!\n")));
+    {
+      TAOLIB_ERROR ((LM_ERROR,
+                     ACE_TEXT ("TAO (%P|%t) - Cannot call _validate_connection for a LocalObject!\n")));
+    }
 
   throw ::CORBA::NO_IMPLEMENT (CORBA::OMGVMCID | 8, CORBA::COMPLETED_NO);
 }
@@ -207,8 +228,10 @@ CORBA::ORB_ptr
 CORBA::LocalObject::_get_orb ()
 {
   if (TAO_debug_level > 0)
-    TAOLIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("TAO (%P|%t) - Cannot call _get_orb for a LocalObject!\n")));
+    {
+      TAOLIB_ERROR ((LM_ERROR,
+                     ACE_TEXT ("TAO (%P|%t) - Cannot call _get_orb for a LocalObject!\n")));
+    }
 
   throw ::CORBA::NO_IMPLEMENT (CORBA::OMGVMCID | 8, CORBA::COMPLETED_NO);
 }

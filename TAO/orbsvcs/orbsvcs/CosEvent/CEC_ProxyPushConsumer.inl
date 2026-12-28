@@ -1,4 +1,3 @@
-// -*- C++ -*-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE CORBA::Boolean
@@ -35,8 +34,6 @@ TAO_CEC_ProxyPushConsumer::supplier (CosEventComm::PushSupplier_ptr supplier)
 
   this->supplier_i (supplier);
 }
-
-// ****************************************************************
 
 ACE_INLINE bool
 TAO_CEC_ProxyPushConsumer_Guard::locked () const

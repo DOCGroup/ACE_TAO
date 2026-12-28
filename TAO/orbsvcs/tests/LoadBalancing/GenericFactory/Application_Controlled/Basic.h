@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #ifndef BASIC_H
 #define BASIC_H
 
@@ -18,17 +17,20 @@ class Basic
   : public virtual POA_Test::Basic
 {
 public:
-  /// Constructor
   Basic (CORBA::Object_ptr object_group,
          CosLoadBalancing::LoadManager_ptr lm,
          CORBA::ORB_ptr orb,
-         const char *loc);
+         char const* loc);
+  Basic (Basic const &) = delete;
+  Basic (Basic &&) = delete;
+  Basic &operator= (Basic const &) = delete;
+  Basic &operator= (Basic &&) = delete;
 
-  virtual char * get_string ();
+  char* get_string () override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
-  virtual void remove_member ();
+  void remove_member () override;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

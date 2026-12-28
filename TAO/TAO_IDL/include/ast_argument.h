@@ -65,15 +65,17 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 #ifndef _AST_ARGUMENT_AST_ARGUMENT_HH
 #define _AST_ARGUMENT_AST_ARGUMENT_HH
 
-// Representation of argument to operation:
-// An argument is a field with a direction attached
-
 #include "ast_field.h"
 
-
+/// An operation argument is a field with a direction.
 class TAO_IDL_FE_Export AST_Argument : public virtual AST_Field
 {
 public:
+  AST_Argument () = delete;
+  AST_Argument (AST_Argument const &) = delete;
+  AST_Argument (AST_Argument &&) = delete;
+  AST_Argument &operator= (AST_Argument const &) = delete;
+  AST_Argument &operator= (AST_Argument &&) = delete;
   // Define enum with values denoting argument passing directions.
   enum Direction
     {
@@ -85,26 +87,22 @@ public:
   AST_Argument (Direction direction,
                 AST_Type *ft,
                 UTL_ScopedName *n);
-
-  virtual ~AST_Argument ();
+  ~AST_Argument () override;
 
   // Data Accessors.
-  Direction direction ();
+  Direction direction () const;
 
-  // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &o);
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
-  // Cleanup.
-  virtual void destroy ();
+  void destroy () override;
 
   static AST_Decl::NodeType const NT;
 
 private:
-  const Direction pd_direction;
-  // Argument direction.
+  /// Argument direction.
+  Direction const pd_direction;
 };
 
 #endif           // _AST_ARGUMENT_AST_ARGUMENT_HH

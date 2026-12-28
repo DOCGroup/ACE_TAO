@@ -5,6 +5,7 @@
 #include "tao/corba.h"
 #include "ace/Task.h"
 
+/// Runs a server thread using `ACE_Task_Base`.
 class Worker : public ACE_Task_Base
 {
   // = TITLE
@@ -15,13 +16,17 @@ class Worker : public ACE_Task_Base
   //
 public:
   Worker (CORBA::ORB_ptr orb);
-  // ctor
+  Worker (Worker const&) = delete;
+  Worker (Worker&&) = delete;
+  Worker& operator= (Worker const&) = delete;
+  Worker& operator= (Worker&&) = delete;
 
-  virtual int svc ();
+  /// Entry point for the server thread.
+  int svc () override;
   // The thread entry point.
 
 public:
-  // The orb
+  /// ORB used by this worker.
   CORBA::ORB_var orb_;
 };
 

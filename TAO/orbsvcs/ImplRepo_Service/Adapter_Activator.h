@@ -1,13 +1,8 @@
-// -*- C++ -*-
-//=============================================================================
 /**
- *  @file   Adapter_Activator.h
- *
+ *  @file Adapter_Activator.h
  *  @brief  This class implements ImR's Adapter Activator.
- *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef IMR_ADAPTER_ACTIVATOR_H
 #define IMR_ADAPTER_ACTIVATOR_H
@@ -43,11 +38,11 @@ public:
   ImR_Adapter();
 
   /// Called when a POA needs to be created.
-  virtual CORBA::Boolean unknown_adapter (
+  CORBA::Boolean unknown_adapter (
     PortableServer::POA_ptr parent,
-    const char *name);
+    char const *name) override;
 
-  void init(TAO_ServantBase * servant);
+  void init (TAO_ServantBase *servant);
 private:
   /// the default servant used.
   TAO_ServantBase *default_servant_;

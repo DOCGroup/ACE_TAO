@@ -1,13 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   Notify_Structured_Push_Consumer.h
- *
- * A structured push consumer implementation.
- *
+ *  @file Notify_Structured_Push_Consumer.h
+ * @brief A structured push consumer implementation.
  *  @author Chad Elliott <elliott_c@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_NOTIFY_STRUCTURED_PUSH_CONSUMER_H
 #define TAO_NOTIFY_STRUCTURED_PUSH_CONSUMER_H
@@ -23,10 +18,14 @@ public:
                         const char* name,
                         unsigned int expected,
                         Notify_Test_Client& client);
+  Notify_Structured_Push_Consumer (Notify_Structured_Push_Consumer const&) = delete;
+  Notify_Structured_Push_Consumer (Notify_Structured_Push_Consumer&&) = delete;
+  Notify_Structured_Push_Consumer& operator= (Notify_Structured_Push_Consumer const&) = delete;
+  Notify_Structured_Push_Consumer& operator= (Notify_Structured_Push_Consumer&&) = delete;
   void set_delay_parameters (unsigned int delay_count, unsigned long delay_period);
 
 protected:
-  void push_structured_event (const CosNotification::StructuredEvent&);
+  void push_structured_event (CosNotification::StructuredEvent const&) override;
 
   ACE_CString name_;
   unsigned int expected_;

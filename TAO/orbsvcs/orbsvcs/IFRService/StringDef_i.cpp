@@ -11,9 +11,7 @@ TAO_StringDef_i::TAO_StringDef_i (TAO_Repository_i *repo)
 {
 }
 
-TAO_StringDef_i::~TAO_StringDef_i ()
-{
-}
+TAO_StringDef_i::~TAO_StringDef_i () = default;
 
 CORBA::DefinitionKind
 TAO_StringDef_i::def_kind ()
@@ -41,7 +39,7 @@ TAO_StringDef_i::destroy_i ()
 
   this->repo_->config ()->remove_section (this->repo_->strings_key (),
                                           name.c_str (),
-                                          0);
+                                          false);
 }
 
 CORBA::TypeCode_ptr

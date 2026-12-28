@@ -1,4 +1,5 @@
 #include "orbsvcs/FaultTolerance/FT_ServerRequest_Interceptor.h"
+#include <cstring>
 #include "tao/IOPC.h"
 #include "tao/ORB_Constants.h"
 #include "tao/AnyTypeCode/DynamicC.h"
@@ -15,14 +16,12 @@ namespace TAO
   FT_ServerRequest_Interceptor::FT_ServerRequest_Interceptor ()
     : object_group_ref_version_ (0)
     , is_primary_ (false)
-    , iogr_ (0)
-    , orb_ (0)
+    , iogr_ (nullptr)
+    , orb_ (nullptr)
   {
   }
 
-  FT_ServerRequest_Interceptor::~FT_ServerRequest_Interceptor ()
-  {
-  }
+  FT_ServerRequest_Interceptor::~FT_ServerRequest_Interceptor () = default;
 
   char *
   FT_ServerRequest_Interceptor::name ()
@@ -47,16 +46,15 @@ namespace TAO
 
         this->check_iogr_version (sc.in ());
       }
-    catch (const CORBA::BAD_PARAM&)
+    catch (CORBA::BAD_PARAM const &)
       {
         // No group version context, no problem just return.
         return;
       }
-    catch (const CORBA::Exception&)
+    catch (CORBA::Exception const &)
       {
         throw;
       }
-
   }
 
   void
@@ -67,8 +65,7 @@ namespace TAO
     CORBA::String_var op =
       ri->operation ();
 
-    if (ACE_OS::strcmp (op.in (),
-                        "tao_update_object_group") == 0)
+    if (std::strcmp (op.in (), "tao_update_object_group") == 0)
     {
       this->update_iogr (ri);
     }
@@ -96,23 +93,26 @@ namespace TAO
 
   void
   FT_ServerRequest_Interceptor::check_iogr_version (
-      const IOP::ServiceContext &svc)
+      IOP::ServiceContext const &svc)
   {
-    TAO_InputCDR cdr (reinterpret_cast<const char*> (svc.context_data.get_buffer ()),
+    TAO_InputCDR cdr (reinterpret_cast<char const *> (svc.context_data.get_buffer ()),
                       svc.context_data.length ());
 
-    CORBA::Boolean byte_order;
+    CORBA::Boolean byte_order {};
 
     if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+    {
       return;
+    }
 
     cdr.reset_byte_order (static_cast<int> (byte_order));
 
     FT::FTGroupVersionServiceContext fgvsc;
 
     if ((cdr >> fgvsc) == 0)
+    {
       throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28, CORBA::COMPLETED_NO);
-
+    }
 
     if (fgvsc.object_group_ref_version >
         this->object_group_ref_version_)
@@ -149,13 +149,13 @@ namespace TAO
   FT_ServerRequest_Interceptor::update_iogr (
       PortableInterceptor::ServerRequestInfo_ptr ri)
   {
-    if (this->orb_.in () == 0)
+    if (this->orb_.in () == nullptr)
       {
         CORBA::String_var orb_id =
           ri->orb_id ();
 
-        int argc = 0;
-        ACE_TCHAR **argv = 0;
+        int argc {};
+        ACE_TCHAR **argv {};
 
         this->orb_ =
           CORBA::ORB_init (argc,
@@ -170,9 +170,11 @@ namespace TAO
     // which accepts three parameters, i.e.,an iogr as a string,
     // a version object and a boolean.
     if (param->length () != 3 )
+    {
       throw CORBA::TRANSIENT ();
+    }
 
-    const char *str = 0;
+    char const* str {};
 
     (*param)[0].argument >>= str;
     (*param)[1].argument >>= this->object_group_ref_version_;
@@ -183,12 +185,13 @@ namespace TAO
     this->iogr_ =
       this->orb_->string_to_object (obj.in ());
 
-
     // @@ This exception is a hack to let the RM know that we have
     // received and updated the IOGR. We will add a special minor code
     // soon.
     if (this->iogr_.in ())
+    {
       throw CORBA::TRANSACTION_ROLLEDBACK ();
+    }
   }
 }
 

@@ -1,4 +1,6 @@
 #include "ace/Monitor_Control/CPU_Load_Monitor.h"
+#include <cstring>
+#include <memory>
 
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
 
@@ -15,10 +17,10 @@ namespace ACE
 {
   namespace Monitor_Control
   {
-    const char* CPU_Load_Monitor::default_name_ =
+    char const* CPU_Load_Monitor::default_name_ =
       "OS/Processor/CPULoad";
 
-    CPU_Load_Monitor::CPU_Load_Monitor (const char* name)
+    CPU_Load_Monitor::CPU_Load_Monitor (char const* name)
       : Monitor_Base (name, Monitor_Control_Types::MC_NUMBER)
 #if defined (ACE_HAS_WIN32_PDH)
       , Windows_Monitor (ACE_TEXT("\\Processor(_Total)\\% Processor Time"))
@@ -30,9 +32,6 @@ namespace ACE
       , idle_ (0)
       , prev_idle_ (0)
       , prev_total_ (0.0)
-#endif
-#if defined (ACE_LINUX)
-      , file_ptr_ (0)
 #endif
     {
       this->init ();
@@ -51,10 +50,9 @@ namespace ACE
 #endif
 
 #if defined (ACE_LINUX)
-      double delta_idle = this->idle_ - this->prev_idle_;
-      double total =
-        this->user_ + this->wait_ + this->kernel_ + this->idle_;
-      double delta_total = total - this->prev_total_;
+      double const delta_idle = this->idle_ - this->prev_idle_;
+      double const total = this->user_ + this->wait_ + this->kernel_ + this->idle_;
+      double const delta_total = total - this->prev_total_;
 
       if (ACE::is_equal (delta_total, 0.0))
         {
@@ -63,7 +61,7 @@ namespace ACE
           return;
         }
 
-      double percent_cpu_load = 100.0 - (delta_idle / delta_total * 100.0);
+      double const percent_cpu_load = 100.0 - (delta_idle / delta_total * 100.0);
 
       /// Stores value and timestamp with thread-safety.
       this->receive (percent_cpu_load);
@@ -73,7 +71,7 @@ namespace ACE
 #endif
     }
 
-    const char*
+    char const*
     CPU_Load_Monitor::default_name ()
     {
       return CPU_Load_Monitor::default_name_;
@@ -108,42 +106,40 @@ namespace ACE
     void
     CPU_Load_Monitor::access_proc_stat (unsigned long *which_idle)
     {
-      this->file_ptr_ = ACE_OS::fopen (ACE_TEXT ("/proc/stat"),
-                                       ACE_TEXT ("r"));
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const stat_file (
+        ACE_OS::fopen (ACE_TEXT ("/proc/stat"), ACE_TEXT ("r")), &ACE_OS::fclose);
 
-      if (this->file_ptr_ == 0)
+      if (!stat_file)
         {
           ACELIB_ERROR ((LM_ERROR,
                       ACE_TEXT ("CPU load - opening /proc/stat failed\n")));
           return;
         }
 
-      char *item = 0;
-      char *arg = 0;
+      char *item = nullptr;
+      char *arg = nullptr;
 
-      while ((ACE_OS::fgets (buf_, sizeof (buf_), file_ptr_)) != 0)
+      while ((ACE_OS::fgets (buf_, sizeof (buf_), stat_file.get ())) != nullptr)
         {
           item = ACE_OS::strtok (this->buf_, " \t\n");
-          arg = ACE_OS::strtok (0, "\n");
+          arg = ACE_OS::strtok (nullptr, "\n");
 
-          if (item == 0 || arg == 0)
+          if (item == nullptr || arg == nullptr)
             {
               continue;
             }
 
-          if (ACE_OS::strcmp (item, "cpu") == 0)
+          if (std::strcmp (item, "cpu") == 0)
             {
               sscanf (arg,
                       "%lu %lu %lu %lu",
-                      &this->user_,
-                      &this->wait_,
-                      &this->kernel_,
+                      std::addressof (this->user_),
+                      std::addressof (this->wait_),
+                      std::addressof (this->kernel_),
                       which_idle);
               break;
             }
         }
-
-      ACE_OS::fclose (this->file_ptr_);
     }
 #endif
   }

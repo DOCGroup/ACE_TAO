@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Interpreter.h
- *
+ *  @file Interpreter.h
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_TCL_INTERPRETER_H
 #define TAO_TCL_INTERPRETER_H
@@ -31,23 +26,26 @@ class TAO_Constraint_Validator;
 class TAO_Trading_Serv_Export TAO_Interpreter
 {
 protected:
-  /// Constructor.
   TAO_Interpreter ();
-
-  /// Destructor.
   ~TAO_Interpreter ();
 
   /// Using the Yacc generated parser, construct an expression tree
-  /// representing <constraints> from the tokens returned by it.
-  int build_tree (const char* preferences);
+  /// representing @a preferences from the tokens returned by it.
+  int build_tree (char const *preferences);
 
-  static int is_empty_string (const char* str);
+  static int is_empty_string (char const* str);
 
   /// The root of the expression tree, not equal to null if build_tree
   /// successfully builds a tree from the constraints.
   TAO_Constraint* root_;
+public:
+  TAO_Interpreter (TAO_Interpreter const&) = delete;
+  TAO_Interpreter& operator= (TAO_Interpreter const&) = delete;
+  TAO_Interpreter (TAO_Interpreter&&) = delete;
+  TAO_Interpreter& operator= (TAO_Interpreter&&) = delete;
+
 private:
-  /// This mutex protects the <build_tree> method from reentrance.
+  /// This mutex protects the @c build_tree method from reentrance.
   static TAO_SYNCH_MUTEX parserMutex__;
 };
 
@@ -74,6 +72,7 @@ extern int yylex ();
 class TAO_Lex_String_Input
 {
 public:
+  TAO_Lex_String_Input () = delete;
   /// Reset the lex input.
   static void reset (char* input_string);
 
@@ -89,10 +88,10 @@ private:
 
 // The union used by lex and yacc to build the Abstract Syntax Tree.
 #define YYSTYPE_IS_DECLARED
-typedef union
+union YYSTYPE
 {
   TAO_Constraint* constraint_;
-} YYSTYPE;
+};
 
 extern YYSTYPE yylval;
 extern YYSTYPE yyval;

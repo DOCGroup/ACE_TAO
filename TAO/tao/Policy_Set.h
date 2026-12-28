@@ -1,17 +1,13 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Policy_Set.h
+ *  @file Policy_Set.h
  *
- *  A Policy Container that provides O(1) time access for policy that
+ *  @brief A Policy Container that provides O(1) time access for policy that
  *  support caching (see orbconf.h).
  *
  *  @author Angelo Cosaro (corsaro@cs.wustl.edu)
  *  @author Frank Hunleth (fhunleth@cs.wustl.edu)
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
 
 #ifndef TAO_POLICY_SET_H
 #define TAO_POLICY_SET_H
@@ -37,16 +33,16 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_Policy_Set
 {
 public:
+  TAO_Policy_Set &operator= (TAO_Policy_Set const &) = delete;
+  TAO_Policy_Set &operator= (TAO_Policy_Set &&) = delete;
+  TAO_Policy_Set () = delete;
   /** Creates a TAO_Policy_Set that has a given scope. The
    * scope is used to determinate whether or not a given policy can
    * be set for the given Policy Manager Implementation.
    */
   TAO_Policy_Set (TAO_Policy_Scope scope);
 
-  /// Copy constructor.
-  TAO_Policy_Set (const TAO_Policy_Set &rhs);
-
-  /// Destructor
+  TAO_Policy_Set (TAO_Policy_Set const &rhs);
   ~TAO_Policy_Set ();
 
   /// Copy the state from @a source, it uses the copy() operator to
@@ -60,13 +56,12 @@ public:
    * policies in @a policies.
    * No attempt is made to validate the policies for consistency.
    */
-  void set_policy_overrides (const CORBA::PolicyList & policies,
-                             CORBA::SetOverrideType set_add);
+  void set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOverrideType set_add);
 
   /// Get the values (if any) for the policies in @a types, if @a
   /// types is an empty list the method returns *all* the current
   /// policies.
-  CORBA::PolicyList * get_policy_overrides (const CORBA::PolicyTypeSeq & types);
+  CORBA::PolicyList *get_policy_overrides (CORBA::PolicyTypeSeq const &types);
 
   /// Obtain a single policy.
   CORBA::Policy_ptr get_policy (CORBA::PolicyType policy);
@@ -86,7 +81,7 @@ public:
   CORBA::Policy_ptr get_cached_policy (TAO_Cached_Policy_Type type);
 
   /// Utility method to set a single policy.
-  void set_policy (const CORBA::Policy_ptr policy);
+  void set_policy (CORBA::Policy_ptr const policy);
 
   /// Returns the policy at the specified index.
   /// @c CORBA::Policy::_nil () is returned if the policy doesn't
@@ -95,8 +90,6 @@ public:
   CORBA::ULong num_policies () const;
 
 private:
-  TAO_Policy_Set & operator= (const TAO_Policy_Set&);
-
   /// Remove and destroy all the policy objects owned by this policy
   /// manager.
   void cleanup_i ();
@@ -109,7 +102,7 @@ private:
   CORBA::PolicyList policy_list_;
 
   /// List of caches.
-  CORBA::Policy *cached_policies_[TAO_CACHED_POLICY_MAX_CACHED];
+  CORBA::Policy *cached_policies_[TAO_CACHED_POLICY_MAX_CACHED] {};
 
   /// Scope associated to the Policy Manager Impl
   TAO_Policy_Scope scope_;

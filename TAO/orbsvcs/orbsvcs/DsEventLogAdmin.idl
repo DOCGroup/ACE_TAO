@@ -1,22 +1,18 @@
-
-//=============================================================================
 /**
- *  @file    DsEventLogAdmin.idl
+ *  @file DsEventLogAdmin.idl
  *
- *  This module defines the EventLog and
+ *  @brief This module defines the EventLog and
  *  EventLogFactory interfaces.
  *
  *
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
-//=============================================================================
-
 
 #ifndef DS_EVENT_LOG_ADMIN_IDL
 #define DS_EVENT_LOG_ADMIN_IDL
 
 #include "CosEventChannelAdmin.idl"
-// CORBA Event Service
+/// CORBA Event Service
 
 #include "DsLogAdmin.idl"
 
@@ -46,9 +42,7 @@ module DsEventLogAdmin
   ) raises (DsLogAdmin::LogIdAlreadyExists,
                     DsLogAdmin::InvalidLogFullAction,
         DsLogAdmin::InvalidThreshold);
-
   };
-
 };
 
 #endif /* DS_EVENT_LOG_ADMIN_IDL */

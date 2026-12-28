@@ -8,7 +8,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 template <class MAP_LOCK_TYPE>
 TAO_Register_Offer_Iterator<MAP_LOCK_TYPE>::
 TAO_Register_Offer_Iterator (TAO_Offer_Database<MAP_LOCK_TYPE> &db,
-                             const TAO_Property_Filter& pfilter)
+                             TAO_Property_Filter const& pfilter)
   : TAO_Offer_Iterator (pfilter),
     db_ (db)
 {
@@ -30,7 +30,7 @@ TAO_Register_Offer_Iterator<MAP_LOCK_TYPE>::
 template <class MAP_LOCK_TYPE> void
 TAO_Register_Offer_Iterator<MAP_LOCK_TYPE>::
 add_offer (CosTrading::OfferId id,
-           const CosTrading::Offer* /* offer */)
+           CosTrading::Offer const* /* offer */)
 {
   this->offer_ids_.enqueue_tail (id);
 }
@@ -47,9 +47,9 @@ TAO_Register_Offer_Iterator<MAP_LOCK_TYPE>::
 next_n (CORBA::ULong n,
         CosTrading::OfferSeq_out offers)
 {
-  CORBA::ULong ret_offers = 0;
+  CORBA::ULong ret_offers {};
 
-  CORBA::ULong max_possible_offers_in_sequence =
+  CORBA::ULong const max_possible_offers_in_sequence =
     (n <  this->offer_ids_.size ()) ? n :
        static_cast<CORBA::ULong> (this->offer_ids_.size ());
 
@@ -73,7 +73,7 @@ next_n (CORBA::ULong n,
       CosTrading::OfferId_var offerid_var (id);
       CosTrading::Offer* offer = this->db_.lookup_offer (id);
 
-      if (offer != 0)
+      if (offer != nullptr)
         this->pfilter_.filter_offer (offer,
                                      offers[ret_offers++]);
     }

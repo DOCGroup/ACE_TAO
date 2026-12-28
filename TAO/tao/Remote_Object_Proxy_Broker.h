@@ -1,16 +1,12 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Remote_Object_Proxy_Broker.h
+ *  @file Remote_Object_Proxy_Broker.h
  *
- *  This files contains the Remote Proxy Broker implementation
+ *  @brief This files contains the Remote Proxy Broker implementation
  *  for the CORBA Object.
  *
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  *  @author  Balachandran Natarajan (modified the implementation)
  */
-//=============================================================================
 
 #ifndef TAO_REMOTE_OBJECT_PROXY_BROKER_H
 #define TAO_REMOTE_OBJECT_PROXY_BROKER_H
@@ -43,24 +39,23 @@ namespace TAO
     /// Please see the documentation in Object_Proxy_Broker.h for
     /// details.
 
-    virtual CORBA::Boolean _is_a (CORBA::Object_ptr target,
-                                  const char *logical_type_id);
+    CORBA::Boolean _is_a (CORBA::Object_ptr target,
+                          char const *logical_type_id) override;
 
 #if (TAO_HAS_MINIMUM_CORBA == 0)
 
-  virtual CORBA::Boolean _non_existent (CORBA::Object_ptr target);
+  CORBA::Boolean _non_existent (CORBA::Object_ptr target) override;
 
-  virtual CORBA::InterfaceDef * _get_interface (CORBA::Object_ptr target);
+#if !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
+  CORBA::InterfaceDef * _get_interface (CORBA::Object_ptr target) override;
 
-  virtual CORBA::Object_ptr _get_component (CORBA::Object_ptr target);
+  CORBA::Object_ptr _get_component (CORBA::Object_ptr target) override;
+#endif /* !CORBA_E_COMPACT && !CORBA_E_MICRO */
 
-  virtual char * _repository_id (CORBA::Object_ptr target);
+  char * _repository_id (CORBA::Object_ptr target) override;
 #endif /* TAO_HAS_MINIMUM_CORBA == 0 */
-
   };
 }
-
-// -----------------------------------------------------
 
 TAO::Remote_Object_Proxy_Broker *the_tao_remote_object_proxy_broker ();
 

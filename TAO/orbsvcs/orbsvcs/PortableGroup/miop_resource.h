@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   miop_resource.h
- *
+ *  @file miop_resource.h
  *  @author Vladimir Zykov <vz@prismtech.com>
  */
-//=============================================================================
-
 
 #ifndef TAO_MIOP_RESOURCE_H
 #define TAO_MIOP_RESOURCE_H
@@ -48,24 +42,27 @@ class TAO_PortableGroup_Export TAO_MIOP_Resource_Factory
   : public ACE_Service_Object
 {
 public:
-  /// Constructor.
   TAO_MIOP_Resource_Factory ();
 
-  /// Destructor.
-  virtual ~TAO_MIOP_Resource_Factory ();
+  ~TAO_MIOP_Resource_Factory () override;
+
+  TAO_MIOP_Resource_Factory (TAO_MIOP_Resource_Factory const &) = delete;
+  TAO_MIOP_Resource_Factory (TAO_MIOP_Resource_Factory &&) = delete;
+  TAO_MIOP_Resource_Factory &operator= (TAO_MIOP_Resource_Factory const &) = delete;
+  TAO_MIOP_Resource_Factory &operator= (TAO_MIOP_Resource_Factory &&) = delete;
 
   /**
    * @name Service Configurator Hooks
    */
-  //@{
+  /// @{
   /// Dynamic linking hook
-  virtual int init (int argc, ACE_TCHAR *argv[]);
-  //@}
+  int init (int argc, ACE_TCHAR *argv[]) override;
+  /// @}
 
   /**
    * @name Member Accessors
    */
-  //@{
+  /// @{
   TAO_PG::Fragments_Cleanup_Strategy *fragments_cleanup_strategy () const;
 
   /// Get Maximum number of fragments allowed.
@@ -85,7 +82,7 @@ public:
 
   /// Get the desired socket receive buffer's size in bytes (Zero is unspecified).
   u_long receive_buffer_size () const;
-  //@}
+  /// @}
 
   /// Get the client-side transmission rate throttling enable flag.
   bool enable_throttling () const;

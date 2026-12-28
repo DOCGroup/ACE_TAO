@@ -1,34 +1,26 @@
-// -*- C++ -*-
-// ****************************************************************
-
 ACE_INLINE
 ETCL_Literal_Constraint::ETCL_Literal_Constraint ()
   : type_ (ACE_ETCL_UNKNOWN)
 {
 }
 
-// ****************************************************************
-
 ACE_INLINE
-ETCL_Identifier::ETCL_Identifier (const char *value)
+ETCL_Identifier::ETCL_Identifier (char const *value)
   : string_ (value)
 {
 }
 
-ACE_INLINE const char *
+ACE_INLINE char const *
 ETCL_Identifier::value () const
 {
   return this->string_.c_str ();
 }
 
-
-// ****************************************************************
-
 ACE_INLINE
 ETCL_Union_Value::ETCL_Union_Value (int sign,
                                     ETCL_Constraint *integer)
   : sign_ (sign),
-    string_ (0)
+    string_ {}
 {
   this->integer_ =
     dynamic_cast<ETCL_Literal_Constraint*> (integer);
@@ -36,8 +28,8 @@ ETCL_Union_Value::ETCL_Union_Value (int sign,
 
 ACE_INLINE
 ETCL_Union_Value::ETCL_Union_Value (ETCL_Constraint *string)
-  :  sign_ (0),
-     integer_ (0)
+  : sign_ {},
+     integer_ {}
 {
   this->string_ =
     dynamic_cast<ETCL_Literal_Constraint*> (string);
@@ -61,8 +53,6 @@ ETCL_Union_Value::string () const
   return this->string_;
 }
 
-// ****************************************************************
-
 ACE_INLINE
 ETCL_Union_Pos::ETCL_Union_Pos (ETCL_Constraint *union_value,
                                 ETCL_Constraint *component)
@@ -83,8 +73,6 @@ ETCL_Union_Pos::component () const
 {
   return this->component_;
 }
-
-// ****************************************************************
 
 ACE_INLINE
 ETCL_Component_Pos::ETCL_Component_Pos (
@@ -108,8 +96,6 @@ ETCL_Component_Pos::component () const
   return this->component_;
 }
 
-// ****************************************************************
-
 ACE_INLINE
 ETCL_Component_Assoc::ETCL_Component_Assoc (
     ETCL_Constraint *identifier,
@@ -131,8 +117,6 @@ ETCL_Component_Assoc::component () const
 {
   return this->component_;
 }
-
-// ****************************************************************
 
 ACE_INLINE
 ETCL_Component_Array::ETCL_Component_Array (
@@ -156,8 +140,6 @@ ETCL_Component_Array::component () const
   return this->component_;
 }
 
-// ****************************************************************
-
 ACE_INLINE
 ETCL_Special::ETCL_Special (int type)
   : type_ (type)
@@ -168,8 +150,6 @@ ETCL_Special::type () const
 {
   return this->type_;
 }
-
-// ****************************************************************
 
 ACE_INLINE
 ETCL_Component::ETCL_Component (ETCL_Constraint *identifier,
@@ -192,8 +172,6 @@ ETCL_Component::component () const
   return this->component_;
 }
 
-// ****************************************************************
-
 ACE_INLINE
 ETCL_Dot::ETCL_Dot (ETCL_Constraint *component)
   : component_ (component)
@@ -205,8 +183,6 @@ ETCL_Dot::component () const
 {
   return this->component_;
 }
-
-// ****************************************************************
 
 ACE_INLINE
 ETCL_Eval::ETCL_Eval (ETCL_Constraint *component)
@@ -220,8 +196,6 @@ ETCL_Eval::component () const
   return this->component_;
 }
 
-// ****************************************************************
-
 ACE_INLINE
 ETCL_Default::ETCL_Default (ETCL_Constraint *component)
   : component_ (component)
@@ -234,8 +208,6 @@ ETCL_Default::component () const
   return this->component_;
 }
 
-// ****************************************************************
-
 ACE_INLINE
 ETCL_Exist::ETCL_Exist (ETCL_Constraint *component)
   : component_ (component)
@@ -247,8 +219,6 @@ ETCL_Exist::component () const
 {
   return this->component_;
 }
-
-// ****************************************************************
 
 ACE_INLINE
 ETCL_Unary_Expr::ETCL_Unary_Expr (int type,
@@ -268,8 +238,6 @@ ETCL_Unary_Expr::subexpr () const
 {
   return this->subexpr_;
 }
-
-// ****************************************************************
 
 ACE_INLINE
 ETCL_Binary_Expr::ETCL_Binary_Expr (int type,
@@ -298,8 +266,6 @@ ETCL_Binary_Expr::lhs () const
   return this->lhs_;
 }
 
-// ****************************************************************
-
 ACE_INLINE
 ETCL_Preference::ETCL_Preference (int type,
                                   ETCL_Constraint *subexpr)
@@ -320,19 +286,19 @@ ETCL_Preference::subexpr () const
 }
 
 ACE_INLINE bool
-ETCL_Literal_Constraint::operator!= (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::operator!= (ETCL_Literal_Constraint const &rhs)
 {
   return !(*this == rhs);
 }
 
 ACE_INLINE bool
-ETCL_Literal_Constraint::operator<= (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::operator<= (ETCL_Literal_Constraint const &rhs)
 {
   return !(*this > rhs);
 }
 
 ACE_INLINE bool
-ETCL_Literal_Constraint::operator>= (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::operator>= (ETCL_Literal_Constraint const &rhs)
 {
   return !(*this < rhs);
 }

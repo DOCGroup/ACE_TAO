@@ -1,12 +1,8 @@
-//=============================================================================
 /**
-*  @file   be_visitor_arg_traits.cpp
-*
-*  This visitor generates template specializations for argument traits classes.
-*
+*  @file be_visitor_arg_traits.cpp
+*  @brief This visitor generates template specializations for argument traits classes.
 *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
 */
-//=============================================================================
 
 #include "be_visitor_arg_traits.h"
 #include "be_visitor_context.h"
@@ -45,18 +41,14 @@
 
 #include <string>
 
-be_visitor_arg_traits::be_visitor_arg_traits (const char *S,
+be_visitor_arg_traits::be_visitor_arg_traits (std::string const& S,
                                               be_visitor_context *ctx)
   : be_visitor_scope (ctx),
-    S_ (ACE::strnew (S)),
-    fixed_generated_ (false)
+    S_ (S)
 {
 }
 
-be_visitor_arg_traits::~be_visitor_arg_traits ()
-{
-  delete [] this->S_;
-}
+be_visitor_arg_traits::~be_visitor_arg_traits () = default;
 
 int
 be_visitor_arg_traits::visit_root (be_root *node)
@@ -143,17 +135,16 @@ be_visitor_arg_traits::visit_interface (be_interface *node)
 
   TAO_INSERT_COMMENT (os);
 
-  std::string guard_suffix =
-    std::string (this->S_) + std::string ("arg_traits");
+  std::string const guard_suffix = this->S_ + "arg_traits";
 
   // The guard should be generated to prevent multiple declarations,
   // since a forward declaration may appear more than once.
-  os->gen_ifdef_macro (node->flat_name (), guard_suffix.c_str (), false);
+  os->gen_ifdef_macro (node->flat_name (), guard_suffix, false);
 
   *os << be_nl_2
       << "template<>" << be_nl
       << "class "
-      << " " << this->S_ << "Arg_Traits< ::"
+      << " " << this->S_ << "Arg_Traits<::"
       << node->name () << ">" << be_idt_nl
       << ": public "
       << "Object_" << this->S_ << "Arg_Traits_T<" << be_idt << be_idt_nl
@@ -161,7 +152,7 @@ be_visitor_arg_traits::visit_interface (be_interface *node)
       << "::" << node->name () << "_var," << be_nl
       << "::" << node->name () << "_out";
 
-  if (ACE_OS::strlen (this->S_) == 0)
+  if (this->S_.empty ())
     {
       *os << "," << be_nl
           << "TAO::Objref_Traits<" << node->name () << ">";
@@ -248,7 +239,7 @@ be_visitor_arg_traits::visit_valuebox (be_valuebox *node)
   os << be_nl_2
       << "template<>" << be_nl
       << "class "
-      << this->S_ << "Arg_Traits< ::"
+      << this->S_ << "Arg_Traits<::"
       << node->name () << ">" << be_idt_nl
       << ": public" << be_idt << be_idt_nl
       << "Object_" << this->S_ << "Arg_Traits_T<" << be_idt << be_idt_nl
@@ -257,7 +248,7 @@ be_visitor_arg_traits::visit_valuebox (be_valuebox *node)
       << "::" << node->name () << "_out";
 
   // The SArgument classes don't need the traits parameter (yet?)
-  if (ACE_OS::strlen (this->S_) == 0)
+  if (this->S_.empty ())
     {
       os << "," << be_nl
           << "TAO::Value_Traits<" << node->name () << ">";
@@ -299,17 +290,16 @@ be_visitor_arg_traits::visit_valuetype (be_valuetype *node)
 
   TAO_INSERT_COMMENT (&os);
 
-  std::string guard_suffix =
-    std::string (this->S_) + std::string ("arg_traits");
+  std::string const guard_suffix = this->S_ + "arg_traits";
 
   // The guard should be generated to prevent multiple declarations,
   // since a forward declaration may appear more than once.
-  os.gen_ifdef_macro (node->flat_name (), guard_suffix.c_str (), false);
+  os.gen_ifdef_macro (node->flat_name (), guard_suffix, false);
 
   os << be_nl_2
       << "template<>" << be_nl
       << "class "
-      << this->S_ << "Arg_Traits< ::"
+      << this->S_ << "Arg_Traits<::"
       << node->name () << ">" << be_idt_nl
       << ": public" << be_idt << be_idt_nl
       << "Object_" << this->S_ << "Arg_Traits_T<" << be_idt << be_idt_nl
@@ -318,7 +308,7 @@ be_visitor_arg_traits::visit_valuetype (be_valuetype *node)
       << "::" << node->name () << "_out";
 
   // The SArgument classes don't need the traits parameter (yet?)
-  if (ACE_OS::strlen (this->S_) == 0)
+  if (this->S_.empty ())
     {
       os << "," << be_nl
           << "TAO::Value_Traits<" << node->name () << ">";
@@ -366,7 +356,7 @@ be_visitor_arg_traits::visit_valuetype_fwd (be_valuetype_fwd *node)
 
   // The logic in visit_valuetype() should handle what gets generated
   // and what doesn't.
-  int status = this->visit_valuetype (fd);
+  int const status = this->visit_valuetype (fd);
 
   if (status != 0)
     {
@@ -401,7 +391,7 @@ be_visitor_arg_traits::visit_operation (be_operation *node)
     }
 
   AST_Type *rt = node->return_type ();
-  AST_Decl::NodeType nt = rt->node_type ();
+  AST_Decl::NodeType const nt = rt->node_type ();
 
   // If our return type is an unaliased bounded (w)string, we create
   // an empty struct using the operation's flat name for the type,
@@ -413,7 +403,7 @@ be_visitor_arg_traits::visit_operation (be_operation *node)
   if (nt == AST_Decl::NT_string || nt == AST_Decl::NT_wstring)
     {
       AST_String *str = dynamic_cast<AST_String*> (rt);
-      ACE_CDR::ULong bound = str->max_size ()->ev ()->u.ulval;
+      ACE_CDR::ULong const bound = str->max_size ()->ev ()->u.ulval;
 
       if (bound > 0)
         {
@@ -421,21 +411,20 @@ be_visitor_arg_traits::visit_operation (be_operation *node)
 
           TAO_INSERT_COMMENT (os);
 
-          std::string guard_suffix =
-            std::string (this->S_) + std::string ("arg_traits");
+          std::string const guard_suffix = this->S_ + "arg_traits";
 
           // The guard should be generated to prevent multiple declarations,
           // since a bounded (w)string of the same length may be used or typedef'd
           // more than once.
 
-          os->gen_ifdef_macro (node->flat_name (), guard_suffix.c_str (), false);
+          os->gen_ifdef_macro (node->flat_name (), guard_suffix, false);
 
-          bool wide = (str->width () != 1);
+          bool const wide = (str->width () != 1);
 
           *os << be_nl_2;
 
           // Avoid generating a duplicate structure in the skeleton.
-          if (ACE_OS::strlen (this->S_) == 0)
+          if (this->S_.empty ())
             {
               *os << "struct " << node->flat_name () << " {};"
                   << be_nl_2;
@@ -489,7 +478,7 @@ be_visitor_arg_traits::visit_attribute (be_attribute *node)
       return 0;
     }
 
-  ACE_CDR::ULong bound = st->max_size ()->ev ()->u.ulval;
+  ACE_CDR::ULong const bound = st->max_size ()->ev ()->u.ulval;
 
   if (bound == 0)
     {
@@ -500,16 +489,15 @@ be_visitor_arg_traits::visit_attribute (be_attribute *node)
 
   TAO_INSERT_COMMENT (os);
 
-  std::string guard_suffix =
-    std::string (this->S_) + std::string ("arg_traits");
+  std::string const guard_suffix = this->S_ + "arg_traits";
 
   // The guard should be generated to prevent multiple declarations,
   // since a bounded (w)string of the same length may be used or typedef'd
   // more than once.
 
-  os->gen_ifdef_macro (node->flat_name (), guard_suffix.c_str (), false);
+  os->gen_ifdef_macro (node->flat_name (), guard_suffix, false);
 
-  bool wide = (st->width () != 1);
+  bool const wide = (st->width () != 1);
 
   // It is legal IDL to declare a bounded (w)string as an operation
   // parameter type. There could be any number of identical
@@ -521,7 +509,7 @@ be_visitor_arg_traits::visit_attribute (be_attribute *node)
   *os << be_nl;
 
   // Avoid generating a duplicate structure in the skeleton.
-  if (ACE_OS::strlen (this->S_) == 0)
+  if (this->S_.empty ())
     {
       *os << "struct " << node->flat_name () << " {};"
           << be_nl_2;
@@ -557,7 +545,7 @@ be_visitor_arg_traits::visit_argument (be_argument *node)
     }
 
   AST_Type *bt = node->field_type ();
-  AST_Decl::NodeType nt = bt->node_type ();
+  AST_Decl::NodeType const nt = bt->node_type ();
 
   // We are interested here only in unaliased, bounded
   // (w)strings.
@@ -568,7 +556,7 @@ be_visitor_arg_traits::visit_argument (be_argument *node)
     }
 
   be_string *st = dynamic_cast<be_string*> (bt);
-  ACE_CDR::ULong bound = st->max_size ()->ev ()->u.ulval;
+  ACE_CDR::ULong const bound = st->max_size ()->ev ()->u.ulval;
 
   if (bound == 0)
     {
@@ -579,16 +567,15 @@ be_visitor_arg_traits::visit_argument (be_argument *node)
 
   TAO_INSERT_COMMENT (os);
 
-  std::string guard_suffix =
-    std::string (this->S_) + std::string ("arg_traits");
+  std::string const guard_suffix = this->S_ + "arg_traits";
 
   // The guard should be generated to prevent multiple declarations,
   // since a bounded (w)string of the same length may be used or typedef'd
   // more than once.
 
-  os->gen_ifdef_macro (node->flat_name (), guard_suffix.c_str (), false);
+  os->gen_ifdef_macro (node->flat_name (), guard_suffix, false);
 
-  bool wide = (st->width () != 1);
+  bool const wide = (st->width () != 1);
 
   // It is legal IDL to declare a bounded (w)string as an operation
   // parameter type. There could be any number of identical
@@ -600,23 +587,23 @@ be_visitor_arg_traits::visit_argument (be_argument *node)
 
   AST_Decl *op = ScopeAsDecl (node->defined_in ());
   AST_Decl *intf = ScopeAsDecl (op->defined_in ());
-  ACE_CString arg_flat_name (intf->flat_name ());
+  std::string arg_flat_name (intf->flat_name ());
   arg_flat_name += '_';
   arg_flat_name += op->local_name ()->get_string ();
   arg_flat_name += '_';
   arg_flat_name += node->local_name ()->get_string ();
 
   // Avoid generating a duplicate structure in the skeleton.
-  if (ACE_OS::strlen (this->S_) == 0)
+  if (this->S_.empty ())
     {
-      *os << "struct " << arg_flat_name.c_str () << " {};"
+      *os << "struct " << arg_flat_name << " {};"
           << be_nl_2;
     }
 
   *os << "template<>" << be_nl
       << "class "
       << this->S_ << "Arg_Traits<"
-      << arg_flat_name.c_str ()
+      << arg_flat_name
       << ">" << be_idt_nl
       << ": public" << be_idt << be_idt_nl
       << "BD_String_" << this->S_ << "Arg_Traits_T<" << be_nl
@@ -672,12 +659,12 @@ be_visitor_arg_traits::visit_sequence (be_sequence *node)
 
   TAO_INSERT_COMMENT (os);
 
-  bool use_vec = (node->unbounded () && be_global->alt_mapping ());
+  bool const use_vec = (node->unbounded () && be_global->alt_mapping ());
   UTL_ScopedName *sn = alias->name ();
 
   *os << be_nl_2
       << "template<>" << be_nl
-      << "class " << this->S_ << "Arg_Traits< ::" << sn << ">"
+      << "class " << this->S_ << "Arg_Traits<::" << sn << ">"
       << be_idt_nl
       << ": public" << be_idt << be_idt_nl
       << (use_vec ? "Vector_" : "Var_Size_")
@@ -709,7 +696,7 @@ be_visitor_arg_traits::visit_string (be_string *node)
       return 0;
     }
 
-  ACE_CDR::ULong bound = node->max_size ()->ev ()->u.ulval;
+  ACE_CDR::ULong const bound = node->max_size ()->ev ()->u.ulval;
   be_type *alias = this->ctx_->alias ();
 
   // Unbounded (w)string args are handled as a predefined type.
@@ -720,12 +707,11 @@ be_visitor_arg_traits::visit_string (be_string *node)
       return 0;
     }
 
-  bool wide = (node->width () != 1);
+  bool const wide = (node->width () != 1);
 
   TAO_OutStream *os = this->ctx_->stream ();
 
-  std::string guard_suffix =
-    std::string (this->S_) + std::string ("arg_traits");
+  std::string const guard_suffix = this->S_ + "arg_traits";
 
   // The guard should be generated to prevent multiple declarations,
   // since a bounded (w)string of the same length may be used or typedef'd
@@ -733,42 +719,21 @@ be_visitor_arg_traits::visit_string (be_string *node)
 
   if (alias == nullptr)
     {
-      os->gen_ifdef_macro (node->flat_name (), guard_suffix.c_str (), false);
+      os->gen_ifdef_macro (node->flat_name (), guard_suffix, false);
     }
   else
     {
       // Form a unique macro name using the local name and the bound.
-      ACE_CDR::ULong l = bound;
-      int num_digits = 0;
+      std::string macro_name (
+        alias->local_name ()->get_string ());
+      macro_name += std::to_string (bound);
 
-      while (l > 0)
-        {
-          l /= 10 ;
-          ++num_digits ;
-        }
-
-      size_t bound_length = num_digits + 1;
-      char* bound_string = nullptr;
-      ACE_NEW_RETURN (bound_string, char[bound_length], -1) ;
-      ACE_OS::sprintf (bound_string, ACE_UINT32_FORMAT_SPECIFIER_ASCII, bound);
-
-      size_t cat_length = ACE_OS::strlen (alias->local_name ()->get_string ()) +
-                          ACE_OS::strlen (bound_string) +
-                          1;
-      char* cat_string = nullptr;
-      ACE_NEW_RETURN (cat_string, char[cat_length], -1) ;
-      ACE_OS::strcpy (cat_string, alias->local_name ()->get_string ()) ;
-      ACE_OS::strcat (cat_string, bound_string);
-
-      os->gen_ifdef_macro (cat_string, guard_suffix.c_str (), false);
-
-      delete [] cat_string;
-      delete [] bound_string;
+      os->gen_ifdef_macro (macro_name, guard_suffix, false);
     }
 
   // Avoid generating a duplicate structure in the skeleton since
   // it has already been generated in *C.h.
-  if (ACE_OS::strlen (this->S_) == 0)
+  if (this->S_.empty ())
     {
       // A workaround 'dummy' type, since bounded (w)strings are all
       // generated as typedefs of (w)char *.
@@ -845,7 +810,7 @@ be_visitor_arg_traits::visit_array (be_array *node)
   *os << be_nl_2
       << "template<>" << be_nl
       << "class "
-      << this->S_ << "Arg_Traits< ::"
+      << this->S_ << "Arg_Traits<::"
       << node->name () << "_tag>" << be_idt_nl
       << ": public" << be_idt << be_idt_nl;
 
@@ -893,7 +858,7 @@ be_visitor_arg_traits::visit_enum (be_enum *node)
   *os << be_nl_2
       << "template<>" << be_nl
       << "class "
-      << this->S_ << "Arg_Traits< ::"
+      << this->S_ << "Arg_Traits<::"
       << node->name () << ">" << be_idt_nl
       << ": public" << be_idt << be_idt_nl;
 
@@ -935,7 +900,7 @@ be_visitor_arg_traits::visit_structure (be_structure *node)
   *os << be_nl_2
       << "template<>" << be_nl
       << "class "
-      << this->S_ << "Arg_Traits< ::"
+      << this->S_ << "Arg_Traits<::"
       << node->name () << ">" << be_idt_nl
       << ": public" << be_idt << be_idt_nl;
 
@@ -995,7 +960,7 @@ be_visitor_arg_traits::visit_field (be_field *node)
   // get handled elsewhere, and will also avoid nested valuetype
   // recursion. So we set the field node as processed (the
   // field *type* may not have been reached yet) and return.
-  AST_Decl::NodeType nt = bt->base_node_type ();
+  AST_Decl::NodeType const nt = bt->base_node_type ();
 
   if (nt == AST_Decl::NT_valuetype || nt == AST_Decl::NT_eventtype)
     {
@@ -1045,7 +1010,7 @@ be_visitor_arg_traits::visit_union (be_union *node)
   *os << be_nl_2
       << "template<>" << be_nl
       << "class "
-      << this->S_ << "Arg_Traits< ::"
+      << this->S_ << "Arg_Traits<::"
       << node->name () << ">" << be_idt_nl
       << ": public" << be_idt << be_idt_nl;
 
@@ -1077,7 +1042,7 @@ be_visitor_arg_traits::visit_union (be_union *node)
 
   this->generated (node, true);
 
-  int status = this->visit_scope (node);
+  int const status = this->visit_scope (node);
 
   if (status != 0)
     {
@@ -1179,7 +1144,7 @@ be_visitor_arg_traits::visit_fixed (be_fixed *)
   // own Any operators before interceptor values can be represented.
   *os << be_nl_2
       << "template<>" << be_nl
-      << "class " << this->S_ << "Arg_Traits< ::ACE_CDR::Fixed>" << be_idt_nl
+      << "class " << this->S_ << "Arg_Traits<::ACE_CDR::Fixed>" << be_idt_nl
       << ": public Basic_" << this->S_ << "Arg_Traits_T<" << be_idt_nl
       << "::ACE_CDR::Fixed," << be_nl
       << "TAO::Any_Insert_Policy_Noop" << be_uidt_nl
@@ -1219,7 +1184,7 @@ be_visitor_arg_traits::visit_home (be_home *node)
 bool
 be_visitor_arg_traits::generated (be_decl *node) const
 {
-  if (ACE_OS::strcmp (this->S_, "") == 0)
+  if (this->S_.empty ())
     {
       switch (this->ctx_->state ())
         {
@@ -1239,7 +1204,7 @@ void
 be_visitor_arg_traits::generated (be_decl *node,
                                   bool val)
 {
-  if (ACE_OS::strcmp (this->S_, "") == 0)
+  if (this->S_.empty ())
     {
       switch (this->ctx_->state ())
         {
@@ -1257,8 +1222,8 @@ be_visitor_arg_traits::generated (be_decl *node,
   node->srv_sarg_traits_gen (val);
 }
 
-const char *
-be_visitor_arg_traits::insert_policy ()
+std::string
+be_visitor_arg_traits::insert_policy () const
 {
   if (be_global->any_support ())
     {

@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "Server_Request_Interceptor.h"
 #include "orbsvcs/FT_CORBA_ORBC.h"
 #include "tao/PI_Server/PI_Server.h"
@@ -33,11 +32,13 @@ Server_Request_Interceptor::forward_references (
   CORBA::Object_ptr obj2)
 {
   if (CORBA::is_nil (obj1) || CORBA::is_nil (obj2))
-    throw CORBA::INV_OBJREF (
-      CORBA::SystemException::_tao_minor_code (
-        TAO::VMCID,
-        EINVAL),
-      CORBA::COMPLETED_NO);
+    {
+      throw CORBA::INV_OBJREF (
+        CORBA::SystemException::_tao_minor_code (
+          TAO::VMCID,
+          EINVAL),
+        CORBA::COMPLETED_NO);
+    }
 
   ACE_TCHAR *argv[] = {NULL};
   int   argc = 0;
@@ -71,7 +72,7 @@ void
 Server_Request_Interceptor::receive_request_service_contexts (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  this->request_count_++;
+  ++this->request_count_;
 
 /*  ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) receive_request_service_context called [%d] times\n",
@@ -111,7 +112,6 @@ Server_Request_Interceptor::receive_request_service_contexts (
                       group_component.object_group_ref_version,
                       expected_version));
         }
-
     }
 }
 
@@ -167,7 +167,6 @@ Server_Request_Interceptor::receive_request (
                       group_component.object_group_ref_version,
                       expected_version));
         }
-
     }
 }
 

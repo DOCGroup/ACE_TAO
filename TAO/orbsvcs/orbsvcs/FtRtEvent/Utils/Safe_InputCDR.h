@@ -1,11 +1,7 @@
-// -*- C++ -*-
-//=============================================================================
 /**
- *  @file   Safe_InputCDR.h
- *
+ *  @file Safe_InputCDR.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 #ifndef SAFE_INPUTCDR_H
 #define SAFE_INPUTCDR_H
 #include /**/ "ace/pre.h"
@@ -25,7 +21,7 @@ public:
    * or not. If the buffer is not properly aligned, it will make a copy
    * of the buffer.
    */
-  Safe_InputCDR(const char* buf, int size);
+  Safe_InputCDR (char const *buf, int size);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

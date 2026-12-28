@@ -1,6 +1,5 @@
 /**
  * @file Response.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

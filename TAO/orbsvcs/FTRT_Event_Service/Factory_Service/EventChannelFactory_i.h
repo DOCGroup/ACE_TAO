@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   EventChannelFactory_i.h
- *
+ *  @file EventChannelFactory_i.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 
 #ifndef EVENTCHANNELFACTORY_I_H
 #define EVENTCHANNELFACTORY_I_H
@@ -19,30 +14,32 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-class EventChannelFactory_i : public POA_PortableGroup::GenericFactory {
+class EventChannelFactory_i : public POA_PortableGroup::GenericFactory
+{
 public:
-  EventChannelFactory_i(const char* conf_filename, CORBA::ORB_ptr);
+  EventChannelFactory_i (EventChannelFactory_i const &) = delete;
+  EventChannelFactory_i &operator= (EventChannelFactory_i const &) = delete;
+  EventChannelFactory_i (EventChannelFactory_i &&) = delete;
+  EventChannelFactory_i &operator= (EventChannelFactory_i &&) = delete;
+  EventChannelFactory_i (char const *conf_filename, CORBA::ORB_ptr);
 
-  virtual CORBA::Object_ptr create_object (
-    const char * type_id,
-    const PortableGroup::Criteria & the_criteria,
-    PortableGroup::GenericFactory::FactoryCreationId_out factory_creation_id
-    );
+  CORBA::Object_ptr create_object (
+    char const *type_id,
+    PortableGroup::Criteria const &the_criteria,
+    PortableGroup::GenericFactory::FactoryCreationId_out factory_creation_id) override;
 
-  virtual void delete_object (
-    const PortableGroup::GenericFactory::FactoryCreationId & factory_creation_id
-    );
+  void delete_object (PortableGroup::GenericFactory::FactoryCreationId const &factory_creation_id) override;
 
 private:
   CORBA::Object_ptr create_process (
     char * process,
-    const PortableGroup::Criteria & the_criteria,
+    PortableGroup::Criteria const &the_criteria,
     PortableGroup::GenericFactory::FactoryCreationId_out factory_creation_id);
 
-  const char* conf_file;
-  int id;
+  char const *conf_file;
+  int id {};
   CORBA::ORB_ptr orb;
-  typedef ACE_Hash_Map_Manager<int, CORBA::Object_var, ACE_Null_Mutex> Objects;
+  using Objects = ACE_Hash_Map_Manager<int, CORBA::Object_var, ACE_Null_Mutex>;
   Objects objects;
 };
 #endif

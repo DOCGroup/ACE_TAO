@@ -1,5 +1,5 @@
-/* -*- C++ -*- */
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -15,8 +15,8 @@ class Message_Data
 {
 public:
   Message_Data (long p = -1,
-                const char user[] = "",
-                const char text[] = ""): pid_ (p)
+                char const user[] = "",
+                char const text[] = ""): pid_ (p)
   {
     ACE_OS::strncpy (this->username_, user, 9);
     ACE_OS::strncpy (this->mtext_, text, MSGSZ);
@@ -28,27 +28,27 @@ public:
   void user (char user[]) { ACE_OS::strncpy (this->username_, user, 9); }
   char *text () { return this->mtext_; }
   void text (char text[]) { ACE_OS::strncpy (this->mtext_, text, MSGSZ); }
-  int length () { return sizeof *this - sizeof this->mtext_ + ACE_OS::strlen (this->mtext_) + 1; }
+  int length () { return sizeof *this - sizeof this->mtext_ + std::strlen (this->mtext_) + 1; }
 
 protected:
-  long  pid_;
-  char  username_[9];
-  char  mtext_[MSGSZ];
+  long pid_;
+  char username_[9];
+  char mtext_[MSGSZ];
 };
 
+/**
+ * @brief Stores message content.
+ *
+ * This may not be 100 percent portable on all C++ compilers since it relies
+ * on inheritance to be "concatenation."
+ */
 class Message_Block : public ACE_SV_Message, public Message_Data
 {
-  // = TITLE
-  //   Stores message content.
-  // = DESCRIPTION
-  //   This may not be 100 percent portable on all C++ compilers since
-  //   it relies on inheritance to be "concatenation."
-  //
 public:
   Message_Block (long t,
                  long p = 0,
-                 const char login[] = "",
-                 const char message[] = "")
+                 char const login[] = "",
+                 char const message[] = "")
   : ACE_SV_Message (t),
     Message_Data (p, login, message)
   {}

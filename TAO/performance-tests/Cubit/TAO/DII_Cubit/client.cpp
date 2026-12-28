@@ -1,15 +1,11 @@
-
-
-//=============================================================================
 /**
- *  @file      client.cpp
+ *  @file client.cpp
  *
- *    This class implements a simple CORBA client of the Cubit
+ *    @brief This class implements a simple CORBA client of the Cubit
  *    interface using DII functionality.
  *
  *  @author   Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "tao/DynamicInterface/Request.h"
@@ -25,13 +21,13 @@
 // interested in timing comparisons anyway.
 #include "../IDL_Cubit/cubitC.h"
 
-  // Some constants used below.
-const CORBA::ULong DEFAULT_LOOP_COUNT = 250;
+// Some constants used below.
+constexpr CORBA::ULong DEFAULT_LOOP_COUNT = 250;
 const char *DEFAULT_FACTORY_IOR = "ior00";
-const int SMALL_OCTET_SEQ_LENGTH = 16;
-const int LARGE_OCTET_SEQ_LENGTH = 4096;
-const int SMALL_LONG_SEQ_LENGTH = 4;
-const int LARGE_LONG_SEQ_LENGTH = 1024;
+constexpr int SMALL_OCTET_SEQ_LENGTH = 16;
+constexpr int LARGE_OCTET_SEQ_LENGTH = 4096;
+constexpr int SMALL_LONG_SEQ_LENGTH = 4;
+constexpr int LARGE_LONG_SEQ_LENGTH = 1024;
 const int NUMBER_OF_TESTS = 10;
 
 /**
@@ -48,12 +44,12 @@ const int NUMBER_OF_TESTS = 10;
 class DII_Cubit_Client
 {
 public:
-  // = Constructor and destructor.
-  /// Constructor.
   DII_Cubit_Client ();
-
-  /// Destructor.
-  ~DII_Cubit_Client ();
+  ~DII_Cubit_Client () = default;
+  DII_Cubit_Client (DII_Cubit_Client const &) = delete;
+  DII_Cubit_Client (DII_Cubit_Client &&) = delete;
+  DII_Cubit_Client &operator= (DII_Cubit_Client const &) = delete;
+  DII_Cubit_Client &operator= (DII_Cubit_Client &&) = delete;
 
   /// Initialize the ORB and gets the Cubit objref.
   int init (int argc, ACE_TCHAR **argv);
@@ -72,10 +68,11 @@ private:
   int read_ior (ACE_TCHAR *filename);
 
   /// Prints the timing stats.
-  void print_stats (const char *call_name,
+  void print_stats (char const *call_name,
                     ACE_Profile_Timer::ACE_Elapsed_Time &elapsed_time);
 
-  // = DII versions of Cubit operations:
+  /// @name DII versions of Cubit operations
+  /// @{
 
   void cube_short_dii ();
   void cube_long_dii ();
@@ -85,7 +82,10 @@ private:
   void cube_octet_seq_dii (int length);
   void cube_long_seq_dii (int length);
 
-  // = Wrappers for cubing small and large sequences w/o args:
+  /// @}
+
+  /// @name Wrappers for cubing small and large sequences without arguments
+  /// @{
 
   /// Wrapper for the mixin call, just to be neat.
   void cube_small_long_seq ();
@@ -93,18 +93,19 @@ private:
   void cube_small_octet_seq ();
   void cube_large_octet_seq ();
   void cube_mixin ();
+  /// @}
 
   /// Array of pointers to the operation functions.
   void (DII_Cubit_Client::*op_array_[NUMBER_OF_TESTS])();
 
   /// Array of labels for passing to print_stats.
-  static const char *stats_messages_[];
+  static char const *stats_messages_[];
 
   /// # of arguments on the command line.
-  int argc_;
+  int argc_ {};
 
   /// arguments from command line.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   /// # of calls in test loop.
   CORBA::ULong loop_count_;
@@ -113,7 +114,7 @@ private:
   int shutdown_;
 
   /// Storage of the ORB reference.
-  CORBA::ORB_var orb_var_;
+  CORBA::ORB_var orb_var_ {};
 
   /// Storage of the Cubit_factory objref
   CORBA::Object_var factory_var_;
@@ -122,10 +123,10 @@ private:
   CORBA::Object_var obj_var_;
 
   /// # of calls made to functions.
-  CORBA::ULong call_count_;
+  CORBA::ULong call_count_ {};
 
   /// # of errors incurred in the lifetime of the application.
-  CORBA::ULong error_count_;
+  CORBA::ULong error_count_ {};
 
   /// IOR of the factory used to make a Cubit object.
   ACE_CString factory_IOR_;
@@ -137,7 +138,6 @@ private:
   ACE_HANDLE f_handle_;
 };
 
-// Constructor
 DII_Cubit_Client::DII_Cubit_Client ()
   : loop_count_ (DEFAULT_LOOP_COUNT),
     shutdown_ (0),
@@ -159,11 +159,6 @@ DII_Cubit_Client::DII_Cubit_Client ()
   this->op_array_[7] = &DII_Cubit_Client::cube_small_octet_seq;
   this->op_array_[8] = &DII_Cubit_Client::cube_large_octet_seq;
   this->op_array_[9] = &DII_Cubit_Client::cube_mixin;
-}
-
-// Destructor
-DII_Cubit_Client::~DII_Cubit_Client ()
-{
 }
 
 // An array of messages to pass to print_stats, so we can step through
@@ -198,10 +193,12 @@ DII_Cubit_Client::init (int argc, ACE_TCHAR **argv)
 
       // Parse command line and verify parameters.
       if (this->parse_args () == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "DII_Cubit_Client::parse_args failed"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "DII_Cubit_Client::parse_args failed"),
+                            -1);
+        }
 
       // Get a factory object reference from the factory IOR.
       this->factory_var_ =
@@ -210,10 +207,9 @@ DII_Cubit_Client::init (int argc, ACE_TCHAR **argv)
       // Get a Cubit object with a DII request on the Cubit factory.
       CORBA::Request_var mc_req (this->factory_var_->_request ("make_cubit"));
 
-
       // make_cubit takes a char* arg that it doesn't use, but we must
       // still include it in the request.
-      const char * dummy = "";
+      char const * const dummy = "";
 
       mc_req->add_in_arg () <<= dummy;
 
@@ -227,11 +223,13 @@ DII_Cubit_Client::init (int argc, ACE_TCHAR **argv)
       mc_req->return_value () >>= CORBA::Any::to_object (this->obj_var_.out ());
 
       if (CORBA::is_nil (this->obj_var_.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " could not obtain Cubit object from Cubit factory <%s>\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " could not obtain Cubit object from Cubit factory <%s>\n"),
+                            -1);
+        }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("DII_Cubit_Client::init");
       return -1;
@@ -247,13 +245,13 @@ DII_Cubit_Client::parse_args ()
 {
   ACE_Get_Opt opts (argc_, argv_, ACE_TEXT("dn:i:f:x"));
   int c;
-  int result;
+  int result {};
 
   while ((c = opts ()) != -1)
     switch (c)
       {
       case 'd':   // debug flag
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'n':   // loop count
         this->loop_count_ = ACE_OS::atoi (opts.opt_arg ());
@@ -264,10 +262,12 @@ DII_Cubit_Client::parse_args ()
       case 'f':   // Read the IOR from the file.
         result = this->read_ior (opts.opt_arg ());
         if (result < 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to read ior from %s : %p\n",
-                             opts.opt_arg ()),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to read ior from %s : %p\n",
+                               opts.opt_arg ()),
+                              -1);
+          }
         break;
       case 'x':   // Shut down server after test run.
         this->shutdown_ = 1;
@@ -317,7 +317,7 @@ DII_Cubit_Client::read_ior (ACE_TCHAR *filename)
 // IDL_Cubit, for ease of comparison.
 
 void
-DII_Cubit_Client::print_stats (const char *call_name,
+DII_Cubit_Client::print_stats (char const *call_name,
                                ACE_Profile_Timer::ACE_Elapsed_Time &elapsed_time)
 {
   ACE_DEBUG ((LM_DEBUG,
@@ -328,8 +328,7 @@ DII_Cubit_Client::print_stats (const char *call_name,
       && this->error_count_ == 0)
     {
       // elapsed_time.real_time is in units of seconds.
-      double calls_per_sec =
-        this->call_count_ / elapsed_time.real_time;
+      double const calls_per_sec = this->call_count_ / elapsed_time.real_time;
 
       ACE_DEBUG ((LM_DEBUG,
                   "\treal_time\t= %0.06f ms, \n\t"
@@ -345,9 +344,11 @@ DII_Cubit_Client::print_stats (const char *call_name,
                   calls_per_sec < 0.0 ? 0.0 : calls_per_sec));
     }
   else
-    ACE_ERROR ((LM_ERROR,
-                "\tNo time stats printed.  "
-                "Call count zero or error occurred.\n"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "\tNo time stats printed.  "
+                  "Call count zero or error occurred.\n"));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "\t%d calls, %d errors\n",
@@ -363,16 +364,15 @@ DII_Cubit_Client::cube_short_dii ()
       // Create the request ...
       CORBA::Request_var req (this->obj_var_->_request ("cube_short"));
 
-
-      CORBA::Short ret_short = 0;
-      CORBA::Short arg_short = -3;
+      CORBA::Short ret_short {};
+      CORBA::Short const arg_short = -3;
 
       // Add the short to the request arg list.
       req->add_in_arg () <<= arg_short;
 
       req->set_return_type (CORBA::_tc_short);
 
-      this->call_count_++;
+      ++this->call_count_;
 
       req->invoke ();
 
@@ -383,12 +383,12 @@ DII_Cubit_Client::cube_short_dii ()
           ACE_ERROR ((LM_ERROR,
                       "cube_short_dii -- bad results\n"));
 
-          this->error_count_++;
+          ++this->error_count_;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
-      this->error_count_++;
+      ++this->error_count_;
       ex._tao_print_exception ("cube_short_dii");
       return;
     }
@@ -402,19 +402,17 @@ DII_Cubit_Client::cube_long_dii ()
       // Create the request ...
       CORBA::Request_var req (this->obj_var_->_request ("cube_long"));
 
-
-      CORBA::Long ret_long = 0;
-      CORBA::Long arg_long = -7;
+      CORBA::Long ret_long {};
+      CORBA::Long const arg_long = -7;
 
       // Add the long to the request arg list.
       req->add_in_arg () <<= arg_long;
 
       req->set_return_type (CORBA::_tc_long);
 
-      this->call_count_++;
+      ++this->call_count_;
 
       req->invoke ();
-
 
       req->return_value () >>= ret_long;
 
@@ -423,12 +421,12 @@ DII_Cubit_Client::cube_long_dii ()
           ACE_ERROR ((LM_ERROR,
                       "cube_long_dii -- bad results\n"));
 
-            this->error_count_++;
+            ++this->error_count_;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
-      this->error_count_++;
+      ++this->error_count_;
       ex._tao_print_exception ("cube_long_dii");
       return;
     }
@@ -442,9 +440,8 @@ DII_Cubit_Client::cube_octet_dii ()
       // Create the request ...
       CORBA::Request_var req (this->obj_var_->_request ("cube_octet"));
 
-
-      CORBA::Octet ret_octet = 0;
-      CORBA::Octet arg_octet = 5;
+      CORBA::Octet ret_octet {};
+      CORBA::Octet const arg_octet = 5;
 
       // Add the octet to the request arg list.
       CORBA::Any::from_octet from_arg_octet (arg_octet);
@@ -453,10 +450,9 @@ DII_Cubit_Client::cube_octet_dii ()
       req->set_return_type (CORBA::_tc_octet);
 
       // Invoke, check for an exception and verify the result.
-      this->call_count_++;
+      ++this->call_count_;
 
       req->invoke ();
-
 
       CORBA::Any::to_octet to_ret_octet (ret_octet);
       req->return_value () >>= to_ret_octet;
@@ -466,12 +462,12 @@ DII_Cubit_Client::cube_octet_dii ()
           ACE_ERROR ((LM_ERROR,
                       "cube_octet_dii -- bad results\n"));
 
-          this->error_count_++;
+          ++this->error_count_;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
-      this->error_count_++;
+      ++this->error_count_;
       ex._tao_print_exception ("cube_octet_dii");
       return;
     }
@@ -500,13 +496,12 @@ DII_Cubit_Client::cube_union_dii ()
 
       // Invoke, check for an exception and verify the result
 
-      this->call_count_++;
+      ++this->call_count_;
 
       req->invoke ();
 
-
       // Extract the result and check validity.
-      const Cubit::oneof* ret_ptr = 0;
+      Cubit::oneof const *ret_ptr {};
       req->return_value () >>= ret_ptr;
 
       if (ret_ptr->cm ().l != arg_union.cm ().l * arg_union.cm ().l * arg_union.cm ().l
@@ -516,12 +511,12 @@ DII_Cubit_Client::cube_union_dii ()
           ACE_ERROR ((LM_ERROR,
                       "cube_union_dii -- bad results\n"));
 
-          this->error_count_++;
+          ++this->error_count_;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
-      this->error_count_++;
+      ++this->error_count_;
       ex._tao_print_exception ("cube_union_dii");
       return;
     }
@@ -536,7 +531,7 @@ DII_Cubit_Client::cube_struct_dii ()
       CORBA::Request_var req (this->obj_var_->_request ("cube_struct"));
 
       Cubit::Many arg_struct;
-      const Cubit::Many*ret_struct_ptr;
+      Cubit::Many const *ret_struct_ptr {};
 
       arg_struct.l = 5;
       arg_struct.s = -7;
@@ -549,7 +544,7 @@ DII_Cubit_Client::cube_struct_dii ()
 
       // Invoke, check for an exception and verify the result.
 
-      this->call_count_++;
+      ++this->call_count_;
 
       req->invoke ();
 
@@ -562,12 +557,12 @@ DII_Cubit_Client::cube_struct_dii ()
           ACE_ERROR ((LM_ERROR,
                       "cube_struct_dii -- bad results\n"));
 
-          this->error_count_++;
+          ++this->error_count_;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
-      this->error_count_++;
+      ++this->error_count_;
       ex._tao_print_exception ("cube_struct_dii");
       return;
     }
@@ -581,11 +576,10 @@ DII_Cubit_Client::cube_octet_seq_dii (int length)
       // Create the request ...
       CORBA::Request_var req (this->obj_var_->_request ("cube_octet_sequence"));
 
-
       // Same length as in IDL_Cubit tests so timings can be compared.
       // Return value holder is set to a different length to test resizing.
       Cubit::octet_seq arg_octet_seq (length);
-      const Cubit::octet_seq *ret_octet_seq_ptr = 0;
+      Cubit::octet_seq const *ret_octet_seq_ptr {};
       arg_octet_seq.length (length);
       arg_octet_seq[0] = 4;
 
@@ -597,7 +591,7 @@ DII_Cubit_Client::cube_octet_seq_dii (int length)
 
       // Invoke, check for an exception and verify the result.
 
-      this->call_count_++;
+      ++this->call_count_;
 
       req->invoke ();
 
@@ -609,7 +603,7 @@ DII_Cubit_Client::cube_octet_seq_dii (int length)
           ACE_ERROR ((LM_ERROR,
                       "cube_octet_seq_dii -- bad length\n"));
 
-          this->error_count_++;
+          ++this->error_count_;
         }
 
       // Check for correct value(s).
@@ -618,12 +612,12 @@ DII_Cubit_Client::cube_octet_seq_dii (int length)
           ACE_ERROR ((LM_ERROR,
                       "cube_octet_seq_dii -- bad results\n"));
 
-          this->error_count_++;
+          ++this->error_count_;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
-      this->error_count_++;
+      ++this->error_count_;
       ex._tao_print_exception ("cube_octet_seq_dii");
       return;
     }
@@ -637,11 +631,10 @@ DII_Cubit_Client::cube_long_seq_dii (int length)
       // Create the request ...
       CORBA::Request_var req (this->obj_var_->_request ("cube_long_sequence"));
 
-
       // Same length as in IDL_Cubit tests so timings can be compared.
       // Return value holder is set to a different length to test
       // resizing.
-      const Cubit::long_seq *ret_long_seq_ptr = 0;
+      Cubit::long_seq const *ret_long_seq_ptr {};
       Cubit::long_seq arg_long_seq (length);
       arg_long_seq.length (length);
       arg_long_seq[0] = 4;
@@ -653,10 +646,9 @@ DII_Cubit_Client::cube_long_seq_dii (int length)
 
       // Invoke, check for an exception and verify the result.
 
-      this->call_count_++;
+      ++this->call_count_;
 
       req->invoke ();
-
 
       req->return_value () >>= ret_long_seq_ptr;
 
@@ -666,7 +658,7 @@ DII_Cubit_Client::cube_long_seq_dii (int length)
           ACE_ERROR ((LM_ERROR,
                       "cube_long_seq_dii -- bad length\n"));
 
-          this->error_count_++;
+          ++this->error_count_;
         }
 
       // Check for correct value(s).
@@ -675,12 +667,12 @@ DII_Cubit_Client::cube_long_seq_dii (int length)
           ACE_ERROR ((LM_ERROR,
                       "cube_long_seq_dii -- bad results\n"));
 
-          this->error_count_++;
+          ++this->error_count_;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
-      this->error_count_++;
+      ++this->error_count_;
       ex._tao_print_exception ("cube_long_seq_dii");
       return;
     }
@@ -728,6 +720,7 @@ DII_Cubit_Client::run ()
   // loop counter.
   CORBA::ULong i;
 
+  // loop counter.
   // Make a timer and an elapsed time holder.
   ACE_Profile_Timer dii_timer;
   ACE_Profile_Timer::ACE_Elapsed_Time dii_elapsed_time;
@@ -744,7 +737,9 @@ DII_Cubit_Client::run ()
       dii_timer.start ();
 
       for (i = 0; i < this->loop_count_; i++)
-        (this->*op_array_[j])();
+        {
+          (this->*op_array_[j]) ();
+        }
 
       dii_timer.stop ();
 
@@ -761,16 +756,14 @@ DII_Cubit_Client::run ()
         {
           CORBA::Request_var req (this->obj_var_->_request ("shutdown"));
 
-
           // Cubit::shutdown () is a oneway operation.
           req->send_oneway ();
-
 
           ACE_DEBUG ((LM_DEBUG,
                       "\n\t Shutting down IDL_Cubit server \n\n"));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("DII_Cubit_Client: server shutdown");
       return -1;
@@ -789,7 +782,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               "\n\t DII_Cubit::CLIENT \n\n"));
 
   if (cubit_client.init (argc, argv) == -1)
+  {
     return 1;
+  }
 
   return cubit_client.run ();
 }

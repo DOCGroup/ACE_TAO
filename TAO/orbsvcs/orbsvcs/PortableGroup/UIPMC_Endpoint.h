@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     UIPMC_Endpoint.h
- *
- *  UIPMC implementation of PP Framework Endpoint interface.
- *
+ *  @file UIPMC_Endpoint.h
+ *  @brief UIPMC implementation of PP Framework Endpoint interface.
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_UIPMC_ENDPOINT_H
 #define TAO_UIPMC_ENDPOINT_H
@@ -39,50 +33,47 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_PortableGroup_Export TAO_UIPMC_Endpoint : public TAO_Endpoint
 {
 public:
-  /// Default constructor.
   TAO_UIPMC_Endpoint ();
+  TAO_UIPMC_Endpoint (ACE_INET_Addr const &addr);
 
-  /// Constructor.
-  TAO_UIPMC_Endpoint (const ACE_INET_Addr &addr);
+  ~TAO_UIPMC_Endpoint () override;
 
-  /// Destructor.
-  ~TAO_UIPMC_Endpoint ();
+  /// @name TAO_Endpoint methods
+  /// @{
 
-  // = Implementation of abstract TAO_Endpoint methods.  See
-  // Endpoint.h for their documentation.
-
-  virtual TAO_Endpoint *next ();
-  virtual int addr_to_string (char *buffer, size_t length);
+  TAO_Endpoint *next () override;
+  int addr_to_string (char *buffer, size_t length) override;
 
   /// Makes a copy of this TAO_Endpoint.
-  virtual TAO_Endpoint *duplicate ();
+  TAO_Endpoint *duplicate () override;
 
   /// Return true if this endpoint is equivalent to @a other_endpoint.  Two
   /// endpoints are equivalent if their port and host are the same.
-  CORBA::Boolean is_equivalent (const TAO_Endpoint *other_endpoint);
+  CORBA::Boolean is_equivalent (TAO_Endpoint const *other_endpoint) override;
 
   /// Return a hash value for this object.
-  CORBA::ULong hash ();
+  CORBA::ULong hash () override;
+  /// @}
 
-  // Allocates memory and returns a copy of <this>
-
-  // = UIPMC_Endpoint-specific methods.
+  /// @name UIPMC_Endpoint-specific methods
+  /// @{
 
   /// Return a reference to the  object_addr .
-  const ACE_INET_Addr &object_addr () const;
+  ACE_INET_Addr const &object_addr () const;
 
   /// Set the IP multicast address and port.
-  void object_addr (const ACE_INET_Addr &addr);
+  void object_addr (ACE_INET_Addr const &addr);
 
   /// Return a pointer to the stringified host address (not including the
   /// port).  This class retains ownership of the address memory.
-  const char *host () const;
+  char const *host () const;
 
   /// Return the port number.
   CORBA::UShort port () const;
 
   /// Set the port number.
-  CORBA::UShort port (CORBA::UShort p); //@@ Frank - deprecate this.
+  /// @todo Deprecate this method.
+  CORBA::UShort port (CORBA::UShort p);
 
   //TAO_UIPMC_Connection_Handler *&hint ();
   // Access to our <hint_>.
@@ -90,7 +81,8 @@ public:
   bool is_preferred_network () const;
 
   /// Return the preferred network interface if any.
-  const char *preferred_network () const;
+  char const *preferred_network () const;
+  /// @}
 
   /// Transform this endpoint into (potentially) a chain of endpoints
   /// in preferrence order of specific local interface bind address (if
@@ -98,14 +90,14 @@ public:
   CORBA::ULong preferred_interfaces (TAO_ORB_Core *oc);
 
   /// Acessor for the preferred network interface name if set
-  const char *preferred_if () const;
+  char const *preferred_if () const;
 
 private:
   /// String representing the host address.
   CORBA::String_var host_;
 
   /// UDP port number.
-  CORBA::UShort port_;
+  CORBA::UShort port_ {};
 
   /// Cached instance of ACE_INET_Addr for use in making
   /// invocations, etc.

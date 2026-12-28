@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
@@ -13,11 +11,9 @@
 
 #include "Notify_Test_Client.h"
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
-static const ACE_TCHAR *ior = ACE_TEXT ("file://supplier.ior");
+static ACE_TCHAR const *ior = ACE_TEXT ("file://supplier.ior");
 // TimeT is in 10ths of a microsecond
 static TimeBase::TimeT blocking_timeout = 2 * 1000 * 1000 * 10; // 2 secs
 // Must match the number sent by supplier. (-1 if blocking_timeout less than 1)
@@ -27,15 +23,15 @@ static Notify_Structured_Push_Consumer* consumer_1 = 0;
 class Consumer_Client : public Notify_Test_Client
 {
 public:
-  virtual int parse_args (int argc, ACE_TCHAR *argv[]);
+  int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
 
 int
 Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:e:t:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:e:t:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -60,22 +56,20 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
         "-e <expected events> "
         "-t <relative blocking timeout milliseconds> "
         "\n",
-        argv [0]),
+        argv[0]),
         -1);
   }
   // Indicates successful parsing of the command line
   return 0;
 }
 
-
 static CosNotifyChannelAdmin::ConsumerAdmin_ptr
 create_consumeradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 {
-  CosNotifyChannelAdmin::AdminID adminid = 0;
+  CosNotifyChannelAdmin::AdminID adminid {};
   CosNotifyChannelAdmin::ConsumerAdmin_var admin =
     ec->new_for_consumers (CosNotifyChannelAdmin::OR_OP,
                            adminid);
-
 
   return CosNotifyChannelAdmin::ConsumerAdmin::_duplicate (admin.in ());
 }
@@ -98,20 +92,20 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
   consumer_1->_connect (admin);
 }
 
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int status = 0;
+  int status {};
   try
   {
     Consumer_Client client;
 
     status = client.init (argc, argv);
     if (status != 0)
-      ACE_ERROR_RETURN ((LM_ERROR, "Error: Client init failed.\n"),1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Error: Client init failed.\n"), 1);
+    }
 
     CosNotifyChannelAdmin::EventChannel_var ec =
       client.create_event_channel ("MyEventChannel", 1);
@@ -123,32 +117,36 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     sig_var sig = sig::_narrow (object.in ());
 
     if (CORBA::is_nil (sig.in ()))
-      ACE_ERROR_RETURN ((LM_ERROR, "Error: Narrow failed.\n"),1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Error: Narrow failed.\n"), 1);
+    }
 
     CosNotifyChannelAdmin::ConsumerAdmin_var admin =
       create_consumeradmin (ec.in ());
 
     if (CORBA::is_nil (admin.in ()))
-      ACE_ERROR_RETURN ((LM_ERROR, "Error: nil ConsumerAdmin.\n"),1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Error: nil ConsumerAdmin.\n"), 1);
+    }
 
     create_consumers (admin.in (), &client);
 
     sig->go ();
 
-    ACE_DEBUG((LM_DEBUG, "\nConsumer waiting for events...\n"));
+    ACE_DEBUG ((LM_DEBUG, "\nConsumer waiting for events...\n"));
 
-    client.ORB_run ();
+      client.ORB_run ();
 
-    ACE_DEBUG((LM_DEBUG, "Consumer done.\n"));
+    ACE_DEBUG ((LM_DEBUG, "Consumer done.\n"));
     consumer_1->disconnect();
 
     sig->done ();
   }
-  catch (const CORBA::Exception& e)
-  {
-    e._tao_print_exception ("Error: ");
-    status = 1;
-  }
+  catch (CORBA::Exception const& e)
+    {
+      e._tao_print_exception ("Error: ");
+      status = 1;
+    }
 
   return status;
 }

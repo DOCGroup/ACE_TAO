@@ -99,9 +99,7 @@ AST_Attribute::AST_Attribute (bool ro,
 {
 }
 
-AST_Attribute::~AST_Attribute ()
-{
-}
+AST_Attribute::~AST_Attribute () = default;
 
 // Redefinition of inherited virtual operations.
 
@@ -125,22 +123,8 @@ AST_Attribute::ast_accept (ast_visitor *visitor)
 void
 AST_Attribute::destroy ()
 {
-  // No need to delete our exception lists, the
-  // destroy() method does it. The UTL_ExceptList
-  // destroy() method does NOT delete the contained
-  // exception nodes.
-
-  if (this->pd_get_exceptions != nullptr)
-    {
-      this->pd_get_exceptions->destroy ();
-      this->pd_get_exceptions = nullptr;
-    }
-
-  if (this->pd_set_exceptions != nullptr)
-    {
-      this->pd_set_exceptions->destroy ();
-      this->pd_set_exceptions = nullptr;
-    }
+  this->pd_get_exceptions.reset ();
+  this->pd_set_exceptions.reset ();
 
   this->AST_Field::destroy ();
 }
@@ -155,10 +139,10 @@ AST_Attribute::be_add_get_exceptions (UTL_ExceptList *t)
     }
   else
     {
-      this->pd_get_exceptions = t;
+      this->pd_get_exceptions.reset (t);
     }
 
-  return this->pd_get_exceptions;
+  return this->pd_get_exceptions.get ();
 }
 
 UTL_ExceptList *
@@ -171,10 +155,10 @@ AST_Attribute::be_add_set_exceptions (UTL_ExceptList *t)
     }
   else
     {
-      this->pd_set_exceptions = t;
+      this->pd_set_exceptions.reset (t);
     }
 
-  return this->pd_set_exceptions;
+  return this->pd_set_exceptions.get ();
 }
 
 // Data accessors.
@@ -188,13 +172,13 @@ AST_Attribute::readonly () const
 UTL_ExceptList *
 AST_Attribute::get_get_exceptions () const
 {
-  return this->pd_get_exceptions;
+  return this->pd_get_exceptions.get ();
 }
 
 UTL_ExceptList *
 AST_Attribute::get_set_exceptions () const
 {
-  return this->pd_set_exceptions;
+  return this->pd_set_exceptions.get ();
 }
 
 // NOTE: No attempt is made to ensure that exceptions are mentioned
@@ -202,19 +186,15 @@ AST_Attribute::get_set_exceptions () const
 UTL_NameList *
 AST_Attribute::fe_add_get_exceptions (UTL_NameList *t)
 {
-  UTL_ScopedName *nl_n = nullptr;
-  AST_Type *fe = nullptr;
-  AST_Decl *d = nullptr;
-
-  this->pd_get_exceptions = nullptr;
+  this->pd_get_exceptions.reset ();
 
   for (UTL_NamelistActiveIterator nl_i (t);
        !nl_i.is_done ();
        nl_i.next ())
     {
-      nl_n = nl_i.item ();
+      UTL_ScopedName * const nl_n = nl_i.item ();
 
-      d = this->defined_in ()->lookup_by_name (nl_n, true);
+      AST_Decl * const d = this->defined_in ()->lookup_by_name (nl_n, true);
 
       if (d == nullptr)
         {
@@ -222,7 +202,7 @@ AST_Attribute::fe_add_get_exceptions (UTL_NameList *t)
           return nullptr;
         }
 
-      AST_Decl::NodeType nt = d->node_type ();
+      AST_Decl::NodeType const nt = d->node_type ();
 
       if (nt != AST_Decl::NT_except
           && nt != AST_Decl::NT_param_holder)
@@ -232,16 +212,16 @@ AST_Attribute::fe_add_get_exceptions (UTL_NameList *t)
           return nullptr;
         }
 
-      fe = dynamic_cast<AST_Type*> (d);
+      AST_Type * const fe = dynamic_cast<AST_Type*> (d);
 
-      UTL_ExceptList *el = nullptr;
+      UTL_ExceptList *el {};
       ACE_NEW_RETURN (el,
                       UTL_ExceptList (fe, nullptr),
                       nullptr);
 
       if (this->pd_get_exceptions == nullptr)
         {
-          this->pd_get_exceptions = el;
+          this->pd_get_exceptions.reset (el);
         }
       else
         {
@@ -257,17 +237,13 @@ AST_Attribute::fe_add_get_exceptions (UTL_NameList *t)
 UTL_NameList *
 AST_Attribute::fe_add_set_exceptions (UTL_NameList *t)
 {
-  UTL_ScopedName *nl_n = nullptr;
-  AST_Type *fe = nullptr;
-  AST_Decl *d = nullptr;
-
-  this->pd_set_exceptions = nullptr;
+  this->pd_set_exceptions.reset ();
 
   for (UTL_NamelistActiveIterator nl_i (t); !nl_i.is_done (); nl_i.next ())
     {
-      nl_n = nl_i.item ();
+      UTL_ScopedName * const nl_n = nl_i.item ();
 
-      d = this->defined_in ()->lookup_by_name (nl_n, true);
+      AST_Decl * const d = this->defined_in ()->lookup_by_name (nl_n, true);
 
       if (d == nullptr)
         {
@@ -275,7 +251,7 @@ AST_Attribute::fe_add_set_exceptions (UTL_NameList *t)
           return nullptr;
         }
 
-      AST_Decl::NodeType nt = d->node_type ();
+      AST_Decl::NodeType const nt = d->node_type ();
 
       if (nt != AST_Decl::NT_except
           && nt != AST_Decl::NT_param_holder)
@@ -285,16 +261,16 @@ AST_Attribute::fe_add_set_exceptions (UTL_NameList *t)
           return nullptr;
         }
 
-      fe = dynamic_cast<AST_Type*> (d);
+      AST_Type * const fe = dynamic_cast<AST_Type*> (d);
 
-      UTL_ExceptList *el = nullptr;
+      UTL_ExceptList *el {};
       ACE_NEW_RETURN (el,
                       UTL_ExceptList (fe, nullptr),
                       nullptr);
 
       if (this->pd_set_exceptions == nullptr)
         {
-          this->pd_set_exceptions = el;
+          this->pd_set_exceptions.reset (el);
         }
       else
         {

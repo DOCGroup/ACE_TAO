@@ -9,9 +9,7 @@ class LogMessage
 public:
   enum { CRITICAL, NORMAL};
 
-  virtual ~LogMessage ()
-  {
-  }
+  virtual ~LogMessage () = default;
 
   virtual int priority ()
   {
@@ -21,14 +19,14 @@ public:
 
 class CriticalLogMessage : public LogMessage
 {
-  virtual int priority ()
+  int priority () override
   {
     return LogMessage::CRITICAL;
   }
 };
 
 // Listing 1 code/ch14
-typedef ACE_Thread_Mutex MUTEX;
+using MUTEX = ACE_Thread_Mutex;
 class Logger
 {
 public:
@@ -42,14 +40,14 @@ public:
   void logCritical (LogMessage *)
   {
     // Acquires the same mutex as log()!
-    ACE_GUARD(MUTEX, mon, mutex_);
+    ACE_GUARD (MUTEX, mon, mutex_);
   }
 
 private:
-  MUTEX mutex_;
+  MUTEX mutex_ {};
 };
 
-static Logger logger;
+static Logger logger {};
 
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {

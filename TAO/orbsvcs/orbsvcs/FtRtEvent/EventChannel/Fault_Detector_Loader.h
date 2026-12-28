@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Fault_Detector_Loader.h
- *
+ *  @file Fault_Detector_Loader.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 
 #ifndef FAULT_DETECTOR_LOADER_H
 #define FAULT_DETECTOR_LOADER_H
@@ -33,14 +28,17 @@ namespace FTRTEC {
   class TAO_FTRTEC_Export Fault_Detector_Loader : public ACE_Service_Object
   {
   public:
-    /// Constructor.
     Fault_Detector_Loader ();
 
-    /// Destructor.
-    virtual ~Fault_Detector_Loader ();
+    ~Fault_Detector_Loader () override;
 
-    virtual int init (int argc,
-      ACE_TCHAR* []);
+    Fault_Detector_Loader (Fault_Detector_Loader const &) = delete;
+    Fault_Detector_Loader (Fault_Detector_Loader &&) = delete;
+    Fault_Detector_Loader & operator= (Fault_Detector_Loader const &) = delete;
+    Fault_Detector_Loader & operator= (Fault_Detector_Loader &&) = delete;
+
+    int init (int argc,
+      ACE_TCHAR* []) override;
     Fault_Detector* detector();
   private:
     std::unique_ptr<Fault_Detector> detector_;

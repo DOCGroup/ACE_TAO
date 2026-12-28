@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    RT_Acceptor_Filters.h
- *
- *  RTCORBA strategies for populating mprofile.
- *
+ *  @file RT_Acceptor_Filters.h
+ *  @brief RTCORBA strategies for populating mprofile.
  *  @author  Marina Spivak <marina@cs.wustl.edu>
  */
-// ===================================================================
 
 #ifndef TAO_RT_ACCEPTOR_FILTER_H
 #define TAO_RT_ACCEPTOR_FILTER_H
@@ -44,11 +38,15 @@ class TAO_RTPortableServer_Export TAO_Server_Protocol_Acceptor_Filter :
   public TAO_Acceptor_Filter
 {
 public:
-  /// Constructor
+  TAO_Server_Protocol_Acceptor_Filter () = delete;
+  TAO_Server_Protocol_Acceptor_Filter (TAO_Server_Protocol_Acceptor_Filter const &) = delete;
+  TAO_Server_Protocol_Acceptor_Filter &operator= (TAO_Server_Protocol_Acceptor_Filter const &) = delete;
+  TAO_Server_Protocol_Acceptor_Filter (TAO_Server_Protocol_Acceptor_Filter &&) = delete;
+  TAO_Server_Protocol_Acceptor_Filter &operator= (TAO_Server_Protocol_Acceptor_Filter &&) = delete;
   TAO_Server_Protocol_Acceptor_Filter (RTCORBA::ProtocolList &protocols);
 
-  /// Populate @a mprofile based on what's in <protocols_>.
-  int fill_profile (const TAO::ObjectKey &object_key,
+  /// Populate @a mprofile based on what's in @c protocols_.
+  int fill_profile (TAO::ObjectKey const &object_key,
                     TAO_MProfile &mprofile,
                     TAO_Acceptor **acceptors_begin,
                     TAO_Acceptor **acceptors_end,

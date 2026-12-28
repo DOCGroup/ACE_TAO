@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    Framework_Component_DLL.cpp
+ *  @file Framework_Component_DLL.cpp
  *
- * This is a simple server that can be loaded via the ACE
+ * @brief This is a simple server that can be loaded via the ACE
  * Service Configuration framework and uses the singleton that
  * also lives in this library.
  *
  *  @author Don Hinton <dhinton@ieee.org>
  */
-//=============================================================================
 
 #include "Framework_Component_DLL.h"
 #include "ace/Service_Config.h"
@@ -28,14 +25,12 @@ Simple_Service::~Simple_Service ()
   FRAMEWORK_COMPONENT_DLL_TRACE ("Simple_Service::~Simple_Service");
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 Simple_Service::name ()
 {
   FRAMEWORK_COMPONENT_DLL_TRACE ("Simple_Service::dll_name");
   return ACE_TEXT ("Simple_Service");
 }
-
-/***************************************************************************/
 
 template <int which>
 class Server_T : public ACE_Service_Object

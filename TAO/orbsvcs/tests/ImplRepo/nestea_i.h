@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    nestea_i.h
- *
- *  This class is an implementation of the Nestea Bookshelf interface.
- *
+ *  @file nestea_i.h
+ *  @brief This class is an implementation of the Nestea Bookshelf interface.
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #if !defined (NESTEA_I_H)
 #define NESTEA_I_H
@@ -35,25 +28,26 @@ typedef Nestea_i_ptr Nestea_i_ref;
 class Nestea_i: public POA_Nestea_Bookshelf
 {
 public:
-  /// Constructor
-  Nestea_i (CORBA::ORB_ptr orb, const ACE_TCHAR *filename = ACE_TEXT("nestea.dat"));
+  Nestea_i (CORBA::ORB_ptr orb, ACE_TCHAR const *filename = ACE_TEXT("nestea.dat"));
+  ~Nestea_i () override;
+  Nestea_i (Nestea_i const &) = delete;
+  Nestea_i &operator= (Nestea_i const &) = delete;
+  Nestea_i (Nestea_i &&) = delete;
+  Nestea_i &operator= (Nestea_i &&) = delete;
 
-  /// Destructor
-  virtual ~Nestea_i ();
+  /// Add @a cans cans to the bookshelf.
+  void drink (CORBA::Long cans) override;
 
-  /// Add <cans> number of cans to the bookshelf.
-  virtual void drink (CORBA::Long cans);
-
-  /// Removes <cans> number of cans from the bookshelf.
-  virtual void crush (CORBA::Long cans);
+  /// Remove @a cans cans from the bookshelf.
+  void crush (CORBA::Long cans) override;
 
   /// Returns the number of cans in the bookshelf.
-  virtual CORBA::Long bookshelf_size ();
+  CORBA::Long bookshelf_size () override;
 
   /// Returns comments about your collection.
-  virtual char *get_praise ();
+  char *get_praise () override;
 
-  virtual void shutdown();
+  void shutdown () override;
 private:
   /// Saves bookshelf data to a file.
   int save_data ();
@@ -65,9 +59,9 @@ private:
   ACE_TCHAR *data_filename_;
 
   /// Number of cans in the bookshelf.
-  ACE_UINT32 cans_;
+  ACE_UINT32 cans_ {};
 
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #endif /* NESTEA_I_H */
