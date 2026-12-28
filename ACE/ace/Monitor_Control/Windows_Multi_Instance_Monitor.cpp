@@ -64,7 +64,8 @@ namespace ACE
       /// Create a regular Windows monitor for each path name.
       while (*path != ACE_TEXT ('\0'))
         {
-          std::unique_ptr<Windows_Monitor> instance = std::make_unique<Windows_Monitor> (path);
+          // Construct here: make_unique cannot access the protected constructor.
+          std::unique_ptr<Windows_Monitor> instance (new Windows_Monitor (path));
 
           if (this->instances_.enqueue_tail (instance.get ()) == -1)
             {
