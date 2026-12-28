@@ -1,6 +1,5 @@
 /**
  * @file Send_Task.h
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 
@@ -27,12 +26,11 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class TAO_RTEC_Perf_Export Send_Task : public ACE_Task_Base
 {
 public:
-  /// Constructor
   Send_Task ();
 
   /// This is for compilers that are a PITA complaining that we are
   /// hiding something.
-  virtual int init (int argc, ACE_TCHAR *argv[])
+  int init (int argc, ACE_TCHAR *argv[]) override
   {
     return ACE_Task_Base::init (argc, argv);
   }
@@ -46,29 +44,28 @@ public:
              ACE_Barrier *barrier);
 
   /// Run the experiment
-  int svc ();
+  int svc () override;
 
   /// Stop the experiment
   void stop ();
 
 private:
-  int iterations_;
+  int iterations_ {};
 
-  int period_in_usecs_;
+  int period_in_usecs_ {};
 
-  int startup_sleep_;
+  int startup_sleep_ {};
 
-  int event_type_;
+  int event_type_ {};
 
-  int event_source_;
+  int event_source_ {};
 
   PortableServer::Servant_var<Supplier> supplier_;
 
-  ACE_Barrier *barrier_;
+  ACE_Barrier *barrier_ {};
 
   TAO_SYNCH_MUTEX mutex_;
   int stop_;
 };
-
 
 #endif /* TAO_PERF_RTEC_SEND_TASK_H */

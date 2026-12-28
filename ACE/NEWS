@@ -1,6 +1,50 @@
 USER VISIBLE CHANGES BETWEEN ACE-8.0.8 and ACE-8.0.9
 ====================================================
 
+. ACE_THR_FUNC_RETURN_ERROR provides the native thread error return value
+  corresponding to -1 for both integer and pointer thread return types.
+
+. The configuration macros ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R and
+  ACE_HAS_SIZET_PTR_ASCTIME_R_AND_CTIME_R have been split into separate
+  ACE_HAS_2_PARAM_ASCTIME_R, ACE_HAS_2_PARAM_CTIME_R,
+  ACE_HAS_3_PARAM_ASCTIME_R and ACE_HAS_3_PARAM_CTIME_R macros.
+  Configure exactly one signature per native function, or define
+  ACE_LACKS_ASCTIME_R or ACE_LACKS_CTIME_R to opt out.
+  The unused three-parameter variants taking an int length are no longer
+  supported; the size_t pointer signatures remain supported.
+  ACE_OS::asctime_r() and ACE_OS::ctime_r() now take a size_t buffer length.
+
+. Removed the unused ACE_LACKS_STRTOL and ACE_LACKS_STRTOUL configuration
+  macros and their emulations. The narrow-character ACE_OS wrappers now use
+  the standard C++ library implementations.
+
+. Added the checked `ACE_Handle_Set::set_bit_checked()`,
+  `clr_bit_checked()`, and `is_set_checked()` operations. Also added
+  `ACE_Handle_Set::select_width()` to centralize the platform-specific width
+  passed to `select()`. It returns the highest handle + 1 on bitmap builds,
+  the number of entries on MQX, and 0 on Windows, where Winsock ignores it. Use
+  it only as a `select()` or `sync()` width. The handle-set capacity
+  follows the native `FD_SETSIZE`, independently of the default select
+  reactor size.
+
+. `ACE_Handle_Set::sync()` now takes an `int` select width instead of an
+  `ACE_HANDLE`, and clears the bitmap words above the one that holds
+  handle `width - 1`, so a set never contains a handle it does not count.
+  Pass `select_width()` to keep the highest handle; the older
+  `sync (max_set ())` idiom drops it when it is the first handle of a word.
+  `sync (0)` does not empty the set: it rescans the full bitmap and keeps
+  its bits. On fd_array builds (Windows, MQX) `sync()` ignores the width.
+
+. The select-based reactors now reject handles at or above `FD_SETSIZE`
+  (`ACE_Handle_Set::MAXSIZE`) on builds where the handle set is a bitmap.
+  `register_handler()` fails with `EINVAL` for such a handle, and
+  `schedule_wakeup()`, `mask_ops()` and the other mask operations return -1,
+  even when the reactor was opened with a larger size. Before, the handle
+  was accepted and overflowed the `fd_set`.
+
+. `ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT` is obsolete and has been removed
+  from the ACE config files; `ACE_Handle_Set` no longer uses it.
+
 USER VISIBLE CHANGES BETWEEN ACE-8.0.7 and ACE-8.0.8
 ====================================================
 

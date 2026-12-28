@@ -1,19 +1,13 @@
-
-//=============================================================================
 /**
- *  @file     Servant_Activator.cpp
+ *  @file Servant_Activator.cpp
  *
- *   Implementation of <ServantActivator_i>, which is used by a POA
+ *   @brief Implementation of @c ServantActivator_i, which is used by a POA
  *   with a RETAIN policy.
  *
  *  @author  Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "Servant_Activator.h"
-
-// Initialization.
 
 ServantActivator_i::ServantActivator_i (CORBA::ORB_ptr orb)
   : servant_manager_ (orb)
@@ -23,19 +17,18 @@ ServantActivator_i::ServantActivator_i (CORBA::ORB_ptr orb)
 // This method associates an servant with the ObjectID.
 
 PortableServer::Servant
-ServantActivator_i::incarnate (const PortableServer::ObjectId &oid,
+ServantActivator_i::incarnate (PortableServer::ObjectId const &oid,
                                PortableServer::POA_ptr poa)
 {
   // Convert ObjectId to String.
-   CORBA::String_var s =
-     PortableServer::ObjectId_to_string (oid);
+  CORBA::String_var s = PortableServer::ObjectId_to_string (oid);
 
   // Activate and return the servant else exception.
-  PortableServer::Servant servant =
-    this->servant_manager_.obtain_servant (ACE_TEXT_CHAR_TO_TCHAR(s.in ()),
-                                           poa);
-  if (servant != 0)
+  PortableServer::Servant const servant = this->servant_manager_.obtain_servant (ACE_TEXT_CHAR_TO_TCHAR(s.in ()), poa);
+  if (servant != nullptr)
+  {
     return servant;
+  }
   else
     throw CORBA::OBJECT_NOT_EXIST ();
 }
@@ -44,7 +37,7 @@ ServantActivator_i::incarnate (const PortableServer::ObjectId &oid,
 // entire POA is is deactivated or destroyed.
 
 void
-ServantActivator_i::etherealize (const PortableServer::ObjectId &oid,
+ServantActivator_i::etherealize (PortableServer::ObjectId const &oid,
                                  PortableServer::POA_ptr,
                                  PortableServer::Servant servant,
                                  CORBA::Boolean,
@@ -55,7 +48,9 @@ ServantActivator_i::etherealize (const PortableServer::ObjectId &oid,
   // POA::destroy() and/or Object::deactivate().
 
   if (remaining_activations == 0)
+  {
     this->servant_manager_.destroy_servant (servant, oid);
+  }
 }
 
 // This method returns an ObjectId when given an dll name and the
@@ -63,8 +58,8 @@ ServantActivator_i::etherealize (const PortableServer::ObjectId &oid,
 // ObjectId is <dllname:factory_function>.
 
 PortableServer::ObjectId_var
-ServantActivator_i::create_dll_object_id (const char *dllname,
-                                          const char *factory_function)
+ServantActivator_i::create_dll_object_id (char const *dllname,
+                                          char const *factory_function)
 {
   return this->servant_manager_.create_dll_object_id (dllname,
                                                       factory_function);

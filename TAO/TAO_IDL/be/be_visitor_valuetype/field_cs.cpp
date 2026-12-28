@@ -1,29 +1,24 @@
-
-//=============================================================================
 /**
- *  @file    field_cs.cpp
+ *  @file field_cs.cpp
  *
- *   Visitor for the Valuetype class.
+ *   @brief Visitor for the Valuetype class.
  *   This one generates code for accessor and modifier functions of
  *   valuetype state members (in the stub file).
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de> derived from be_visitor_union_branch/public_ci.cpp
  */
-//=============================================================================
 
 #include "valuetype.h"
 
+#include <string>
 be_visitor_valuetype_field_cs::be_visitor_valuetype_field_cs (
     be_visitor_context *ctx)
-  : be_visitor_decl (ctx),
-    in_obv_space_ (false)
+  : be_visitor_decl (ctx)
 {
   setenclosings ("");
 }
 
-be_visitor_valuetype_field_cs::~be_visitor_valuetype_field_cs ()
-{
-}
+be_visitor_valuetype_field_cs::~be_visitor_valuetype_field_cs () = default;
 
 int
 be_visitor_valuetype_field_cs::visit_field (be_field *node)
@@ -53,15 +48,13 @@ be_visitor_valuetype_field_cs::visit_field (be_field *node)
   return 0;
 }
 
-// Visit operations on all possible data types that a field can be
-
 int
 be_visitor_valuetype_field_cs::visit_array (be_array *node)
 {
   be_decl *ub = this->ctx_->node ();
   be_valuetype *bu =
     dynamic_cast<be_valuetype*> (this->ctx_->scope ()->decl ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -103,10 +96,7 @@ be_visitor_valuetype_field_cs::visit_array (be_array *node)
 
   // For anonymous arrays, the type name has a _ prepended. We compute the
   // full_name with or without the underscore and use it later on.
-  char fname [NAMEBUFSIZE];
-  ACE_OS::memset (fname,
-                  '\0',
-                  NAMEBUFSIZE);
+  std::string fname;
 
   if (bt->node_type () != AST_Decl::NT_typedef
       && bt->is_child (bu))
@@ -118,24 +108,20 @@ be_visitor_valuetype_field_cs::visit_array (be_array *node)
         {
           be_decl *parent =
                  dynamic_cast<be_scope*> (bt->defined_in ())->decl ();
-          ACE_OS::sprintf (fname,
-                           "%s::_%s",
-                           parent->full_name (),
-                           bt->local_name ()->get_string ());
+          fname = parent->full_name ();
+          fname += "::_";
+          fname += bt->local_name ()->get_string ();
         }
       else
         {
-          ACE_OS::sprintf (fname,
-                           "_%s",
-                           bt->full_name ());
+          fname = "_";
+          fname += bt->full_name ();
         }
     }
   else
     {
       // Typedefed node.
-      ACE_OS::sprintf (fname,
-                       "%s",
-                       bt->full_name ());
+      fname = bt->full_name ();
     }
 
   TAO_INSERT_COMMENT (os);
@@ -146,7 +132,7 @@ be_visitor_valuetype_field_cs::visit_array (be_array *node)
   this->op_name (bu,
                  os);
 
-  *os << "::" << ub->local_name () << " (const " << fname
+  *os << "::" << ub->local_name () << " (" << fname << " const"
       << " val)" << be_nl
       << "{" << be_idt_nl;
   *os << fname << "_copy ("
@@ -156,7 +142,7 @@ be_visitor_valuetype_field_cs::visit_array (be_array *node)
   *os << "}" << be_nl;
 
   *os << "/// Retrieve the member." << be_nl
-      << this->pre_op () << "const " << fname << "_slice *" << be_nl;
+      << this->pre_op () << fname << "_slice const *" << be_nl;
 
   this->op_name (bu,
                  os);
@@ -190,7 +176,7 @@ be_visitor_valuetype_field_cs::visit_enum (be_enum *node)
   be_decl *ub = this->ctx_->node ();
   be_valuetype *bu =
     dynamic_cast<be_valuetype*> (this->ctx_->scope ()->decl ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -258,7 +244,7 @@ be_visitor_valuetype_field_cs::visit_interface (be_interface *node)
   be_decl *ub = this->ctx_->node ();
   be_valuetype *bu =
     dynamic_cast<be_valuetype*> (this->ctx_->scope ()->decl ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -296,7 +282,7 @@ be_visitor_valuetype_field_cs::visit_interface (be_interface *node)
   *os << "this->"
       << bu->field_pd_prefix () << ub->local_name ()
       << bu->field_pd_postfix () << " =" << be_idt_nl
-      << "TAO::Objref_Traits< ::" << bt->name ()
+      << "TAO::Objref_Traits<::" << bt->name ()
       << ">::duplicate (val);" << be_uidt << be_uidt_nl;
   *os << "}" << be_nl_2;
 
@@ -326,7 +312,7 @@ be_visitor_valuetype_field_cs::visit_interface_fwd (be_interface_fwd *node)
   be_decl *ub = this->ctx_->node ();
   be_valuetype *bu =
     dynamic_cast<be_valuetype*> (this->ctx_->scope ()->decl ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -399,7 +385,7 @@ be_visitor_valuetype_field_cs::valuetype_common (be_type *node)
   be_decl *ub = this->ctx_->node ();
   be_valuetype *bu =
     dynamic_cast<be_valuetype*> (this->ctx_->scope ()->decl ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -479,7 +465,7 @@ be_visitor_valuetype_field_cs::visit_valuetype_fwd (be_valuetype_fwd *node)
   be_decl *ub = this->ctx_->node ();
   be_valuetype *bu =
     dynamic_cast<be_valuetype*> (this->ctx_->scope ()->decl ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -554,7 +540,7 @@ be_visitor_valuetype_field_cs::visit_predefined_type (be_predefined_type *node)
   be_decl *ub = this->ctx_->node ();
   be_valuetype *bu =
     dynamic_cast<be_valuetype*> (this->ctx_->scope ()->decl ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -584,14 +570,14 @@ be_visitor_valuetype_field_cs::visit_predefined_type (be_predefined_type *node)
 
   this->op_name (bu, os);
 
-  AST_PredefinedType::PredefinedType pt = node->pt ();
-  bool is_object = (pt == AST_PredefinedType::PT_object
+  AST_PredefinedType::PredefinedType const pt = node->pt ();
+  bool const is_object = (pt == AST_PredefinedType::PT_object
                     || pt == AST_PredefinedType::PT_pseudo);
 
   // IN parameter semantics call for 'const' qualifier except
   // for interface types, which here are Object and TypeCode.
   *os << "::" << ub->local_name ()
-      << " (" << (is_object ? "" : "const ") << bt->name ();
+      << " (" << bt->name () << (is_object ? "" : " const");
 
   if (is_object)
     {
@@ -654,7 +640,7 @@ be_visitor_valuetype_field_cs::visit_predefined_type (be_predefined_type *node)
       break;
     case AST_PredefinedType::PT_any:
       *os << "// Retrieve the member." << be_nl
-          << this->pre_op () << "const ::" << bt->name () << " &" << be_nl;
+          << this->pre_op () << "::" << bt->name () << " const &" << be_nl;
 
       this->op_name (bu, os);
 
@@ -711,7 +697,7 @@ be_visitor_valuetype_field_cs::visit_sequence (be_sequence *node)
   be_decl *ub = this->ctx_->node ();
   be_valuetype *bu =
     dynamic_cast<be_valuetype*> (this->ctx_->scope ()->decl ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -761,7 +747,7 @@ be_visitor_valuetype_field_cs::visit_sequence (be_sequence *node)
                  os);
 
   *os << "::" << ub->local_name ()
-      << " (const " << bt->name () << " &val)" << be_nl
+      << " (" << bt->name () << " const &val)" << be_nl
       << "{" << be_idt_nl;
 
   *os << "this->"
@@ -771,7 +757,7 @@ be_visitor_valuetype_field_cs::visit_sequence (be_sequence *node)
   *os << "}" << be_nl_2;
 
   *os << "/// Readonly get method." << be_nl
-      << this->pre_op () << "const " << bt->name () << " &" << be_nl;
+      << this->pre_op () << bt->name () << " const &" << be_nl;
 
   this->op_name (bu,
                  os);
@@ -830,7 +816,7 @@ be_visitor_valuetype_field_cs::visit_string (be_string *node)
   this->op_name (bu,
                  os);
 
-  if (node->width () == (long) sizeof (char))
+  if (node->width () == sizeof (char))
     {
       *os << "::" << ub->local_name () << " (char *val)";
     }
@@ -855,13 +841,13 @@ be_visitor_valuetype_field_cs::visit_string (be_string *node)
                  os);
   *os << "::" << ub->local_name ();
 
-  if (node->width () == (long) sizeof (char))
+  if (node->width () == sizeof (char))
     {
-      *os << " (const char *val)" << be_nl;
+      *os << " (char const *val)" << be_nl;
     }
   else
     {
-      *os << " (const ::CORBA::WChar *val)" << be_nl;
+      *os << " (::CORBA::WChar const *val)" << be_nl;
     }
 
   *os << "{" << be_idt_nl;
@@ -872,7 +858,7 @@ be_visitor_valuetype_field_cs::visit_string (be_string *node)
       << bu->field_pd_postfix ()
       << " = ";
 
-  if (node->width () == (long) sizeof (char))
+  if (node->width () == sizeof (char))
     {
       *os << "::CORBA::string_dup (val);" << be_uidt_nl;
     }
@@ -892,18 +878,18 @@ be_visitor_valuetype_field_cs::visit_string (be_string *node)
 
   *os << "::" << ub->local_name ();
 
-  if (node->width () == (long) sizeof (char))
+  if (node->width () == sizeof (char))
     {
-      *os << " (const ::CORBA::String_var &val)" << be_nl;
+      *os << " (::CORBA::String_var const &val)" << be_nl;
     }
   else
     {
-      *os << " (const ::CORBA::WString_var &val)" << be_nl;
+      *os << " (::CORBA::WString_var const &val)" << be_nl;
     }
 
   *os << "{" << be_idt_nl;
 
-  if (node->width () == (long) sizeof (char))
+  if (node->width () == sizeof (char))
     {
       *os << "::CORBA::String_var " << ub->local_name ();
     }
@@ -920,13 +906,13 @@ be_visitor_valuetype_field_cs::visit_string (be_string *node)
       << ub->local_name () << "_var._retn ();" << be_uidt_nl;
   *os << "}" << be_nl_2;
 
-  if (node->width () == (long) sizeof (char))
+  if (node->width () == sizeof (char))
     {
-      *os << this->pre_op () << "const char *" << be_nl;
+      *os << this->pre_op () << "char const *" << be_nl;
     }
   else
     {
-      *os << this->pre_op () << "const ::CORBA::WChar *" << be_nl;
+      *os << this->pre_op () << "::CORBA::WChar const *" << be_nl;
     }
 
   this->op_name (bu,
@@ -950,7 +936,7 @@ be_visitor_valuetype_field_cs::visit_structure (be_structure *node)
   be_decl *ub = this->ctx_->node ();
   be_valuetype *bu =
     dynamic_cast<be_valuetype*> (this->ctx_->scope ()->decl ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -1000,7 +986,7 @@ be_visitor_valuetype_field_cs::visit_structure (be_structure *node)
                  os);
 
   *os << "::" << ub->local_name ()
-      << " (const " << bt->name () << " &val)" << be_nl
+      << " (" << bt->name () << " const &val)" << be_nl
       << "{" << be_idt_nl;
 
   *os << "this->"
@@ -1011,7 +997,7 @@ be_visitor_valuetype_field_cs::visit_structure (be_structure *node)
   *os << "}" << be_nl;
 
   *os << "/// Readonly get method." << be_nl
-      << this->pre_op () << "const " << bt->name () << " &" << be_nl;
+      << this->pre_op () << bt->name () << " const &" << be_nl;
 
   this->op_name (bu,
                  os);
@@ -1066,7 +1052,7 @@ be_visitor_valuetype_field_cs::visit_union (be_union *node)
   be_decl *ub = this->ctx_->node ();
   be_valuetype *bu =
     dynamic_cast<be_valuetype*> (this->ctx_->scope ()->decl ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -1115,14 +1101,14 @@ be_visitor_valuetype_field_cs::visit_union (be_union *node)
                  os);
 
   *os << "::" << ub->local_name ()
-      << " (const " << bt->name () << " &val)" << be_nl
+      << " (" << bt->name () << " const &val)" << be_nl
       << "{" << be_idt_nl;
   *os << "this->" << bu->field_pd_prefix () << ub->local_name ()
       << bu->field_pd_postfix () << " = val;" << be_uidt_nl;
   *os << "}" << be_nl;
 
   *os << "/// Readonly get method." << be_nl
-      << this->pre_op () << "const " << bt->name () << " &" << be_nl;
+      << this->pre_op () << bt->name () << " const &" << be_nl;
 
   this->op_name (bu,
                  os);
@@ -1153,13 +1139,13 @@ be_visitor_valuetype_field_cs::visit_union (be_union *node)
 }
 
 void
-be_visitor_valuetype_field_cs::setenclosings (const char *pre)
+be_visitor_valuetype_field_cs::setenclosings (std::string const& pre)
 {
   this->pre_op_ = pre;
 }
 
-const char*
-be_visitor_valuetype_field_cs::pre_op ()
+std::string const&
+be_visitor_valuetype_field_cs::pre_op () const
 {
   return this->pre_op_;
 }

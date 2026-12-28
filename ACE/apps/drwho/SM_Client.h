@@ -1,13 +1,7 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    SM_Client.h
- *
+ *  @file SM_Client.h
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
-
 
 #ifndef _SM_CLIENT_H
 #define _SM_CLIENT_H
@@ -19,11 +13,15 @@
 class SM_Client : public Select_Manager, public CM_Client
 {
 public:
-  SM_Client ();
-  virtual ~SM_Client ();
+  SM_Client () = default;
+  ~SM_Client () override = default;
+  SM_Client (SM_Client const &) = delete;
+  SM_Client (SM_Client &&) = delete;
+  SM_Client &operator= (SM_Client const &) = delete;
+  SM_Client &operator= (SM_Client &&) = delete;
 
-  virtual int mux (char *packet, int &packet_length);
-  virtual int demux (char *packet, int &packet_length);
+  int mux (char *packet, int &packet_length) override;
+  int demux (char *packet, int &packet_length) override;
   virtual void process ();
 
 private:

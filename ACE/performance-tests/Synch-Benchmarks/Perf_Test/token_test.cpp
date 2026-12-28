@@ -8,7 +8,7 @@
 class ACE_Svc_Export Token_Test : public Benchmark_Performance
 {
 public:
-  virtual int svc ();
+  int svc () override;
 
 private:
   static ACE_Token token;
@@ -21,14 +21,14 @@ Token_Test::svc ()
 {
   // Extract out the unique thread-specific value to be used as an
   // index...
-  int ni = this->thr_id ();
+  int const ni = this->thr_id ();
   synch_count = 2;
 
   while (!this->done ())
     {
       token.acquire ();
-      performance_test_options.thr_work_count[ni]++;
-      buffer++;
+      ++performance_test_options.thr_work_count[ni];
+      ++buffer;
       token.release ();
     }
   /* NOTREACHED */

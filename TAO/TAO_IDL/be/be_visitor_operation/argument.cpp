@@ -1,20 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    argument.cpp
- *
- *  Visitor that calls the visitor for arguments.
- *
+ *  @file argument.cpp
+ *  @brief Visitor that calls the visitor for arguments.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "operation.h"
 
-// ************************************************************
 // Generic operation visitor to handle the pre/post
 // do_static_call/upcall stuff with arguments.
-// ************************************************************
 
 be_visitor_operation_argument::be_visitor_operation_argument (
     be_visitor_context *ctx
@@ -23,14 +16,12 @@ be_visitor_operation_argument::be_visitor_operation_argument (
 {
 }
 
-be_visitor_operation_argument::~be_visitor_operation_argument ()
-{
-}
+be_visitor_operation_argument::~be_visitor_operation_argument () = default;
 
 int
 be_visitor_operation_argument::post_process (be_decl *bd)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   // If we are not the last parameter, we insert a comma. This is only
   // applicable for the upcalls or the call to (de)marshal that we use in the
@@ -116,7 +107,7 @@ be_visitor_operation_argument::visit_argument (be_argument *node)
     }
 
   ctx.scope (intf);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {

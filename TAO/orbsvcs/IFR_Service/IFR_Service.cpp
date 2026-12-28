@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 #include "IFR_Service.h"
 #include "orbsvcs/IFRService/ComponentRepository_i.h"
 #include "orbsvcs/IFRService/Options.h"
@@ -9,17 +8,13 @@
 #include "tao/ORB_Core.h"
 #include <memory>
 
-IFR_Service::IFR_Service ()
-{
-}
+IFR_Service::IFR_Service () = default;
 
-IFR_Service::~IFR_Service ()
-{
-}
+IFR_Service::~IFR_Service () = default;
 
 int
 IFR_Service::init (int argc,
-                   ACE_TCHAR *argv[])
+                   ACE_TCHAR * argv[])
 {
   int result;
   try
@@ -33,9 +28,8 @@ IFR_Service::init (int argc,
         {
           return result;
         }
-
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("IFR_Service::init");
 
@@ -47,7 +41,7 @@ IFR_Service::init (int argc,
 int
 IFR_Service::run ()
 {
-  this->orb_->run (0);
+  this->orb_->run (nullptr);
 
   return 0;
 }
@@ -59,7 +53,7 @@ IFR_Service::fini ()
     {
       this->my_ifr_server_.fini ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("IFR_Service::fini");
       throw;

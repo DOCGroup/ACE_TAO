@@ -13,6 +13,7 @@
 #include "tao/ORB_Core.h"
 
 #include "ace/Reactor.h"
+#include <memory>
 
 #if ! defined (__ACE_INLINE__)
 #include "orbsvcs/CosEvent/CEC_Reactive_Pulling_Strategy.inl"
@@ -21,8 +22,8 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_CEC_Reactive_Pulling_Strategy::
-    TAO_CEC_Reactive_Pulling_Strategy (const ACE_Time_Value &rate,
-                                       const ACE_Time_Value &relative_timeout,
+    TAO_CEC_Reactive_Pulling_Strategy (ACE_Time_Value const &rate,
+                                       ACE_Time_Value const &relative_timeout,
                                        TAO_CEC_EventChannel *event_channel,
                                        CORBA::ORB_ptr orb)
   :  adapter_ (this),
@@ -42,8 +43,8 @@ TAO_CEC_Reactive_Pulling_Strategy::
 
 void
 TAO_CEC_Reactive_Pulling_Strategy::handle_timeout (
-      const ACE_Time_Value &,
-      const void *)
+      ACE_Time_Value const &,
+      void const *)
 {
   try
     {
@@ -64,19 +65,19 @@ TAO_CEC_Reactive_Pulling_Strategy::handle_timeout (
 
           this->event_channel_->supplier_admin ()->for_each (&worker);
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const &)
         {
           // Ignore all exceptions
         }
 
       this->policy_current_->set_policy_overrides (policies.in (),
                                                    CORBA::SET_OVERRIDE);
-      for (CORBA::ULong i = 0; i != policies->length (); ++i)
+      for (CORBA::ULong i {}; i != policies->length (); ++i)
         {
           policies[i]->destroy ();
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       // Ignore all exceptions
     }
@@ -86,18 +87,19 @@ void
 TAO_CEC_Reactive_Pulling_Strategy::activate ()
 {
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
-  timer_id_ = this->reactor_->schedule_timer (&this->adapter_,
-                                            0,
+  timer_id_ = this->reactor_->schedule_timer (std::addressof (this->adapter_),
+                                            nullptr,
                                             this->rate_,
                                             this->rate_);
   if (timer_id_ == -1)
+  {
     return;
+  }
 
   try
     {
       // Get the PolicyCurrent object
-      CORBA::Object_var tmp =
-        this->orb_->resolve_initial_references ("PolicyCurrent");
+      CORBA::Object_var const tmp = this->orb_->resolve_initial_references ("PolicyCurrent");
 
       this->policy_current_ =
         CORBA::PolicyCurrent::_narrow (tmp.in ());
@@ -117,7 +119,7 @@ TAO_CEC_Reactive_Pulling_Strategy::activate ()
                Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE,
                any);
     }
-  catch (const CORBA::Exception&)
+    catch (CORBA::Exception const &)
     {
     }
 #endif /* TAO_HAS_CORBA_MESSAGING */
@@ -129,10 +131,8 @@ TAO_CEC_Reactive_Pulling_Strategy::shutdown ()
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
   this->reactor_->cancel_timer (timer_id_);
 #endif /* TAO_HAS_CORBA_MESSAGING */
-  this->adapter_.reactor (0);
+  this->adapter_.reactor (nullptr);
 }
-
-// ****************************************************************
 
 TAO_CEC_Pulling_Strategy_Adapter::TAO_CEC_Pulling_Strategy_Adapter (
       TAO_CEC_Reactive_Pulling_Strategy *adaptee)
@@ -142,26 +142,24 @@ TAO_CEC_Pulling_Strategy_Adapter::TAO_CEC_Pulling_Strategy_Adapter (
 
 int
 TAO_CEC_Pulling_Strategy_Adapter::handle_timeout (
-      const ACE_Time_Value &tv,
-      const void *arg)
+      ACE_Time_Value const &tv,
+      void const *arg)
 {
   this->adaptee_->handle_timeout (tv, arg);
   return 0;
 }
 
-// ****************************************************************
-
 void
 TAO_CEC_Pull_Event::work (TAO_CEC_ProxyPullConsumer *consumer)
 {
-  CORBA::Boolean has_event = 0;
+  CORBA::Boolean has_event {};
   CORBA::Any_var any;
 
   try
     {
       any = consumer->try_pull_from_supplier (has_event);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       // Ignore all exceptions
       return;

@@ -1,7 +1,7 @@
 #include "testImpl.h"
 
 static const CORBA::ULong maxd = 15;
-static const char* data[maxd] = { "Hi there",
+static char const* data[maxd] = { "Hi there",
                                   "This is a test",
                                   "of typedefed string",
                                   "arrays",
@@ -19,10 +19,9 @@ static const char* data[maxd] = { "Hi there",
                                 };
 
 TestImpl::TestImpl (CORBA::ORB_ptr orb)
- : orb_ (CORBA::ORB::_duplicate(orb))
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
-
 
 void
 TestImpl::get_strings (ArrayOfString_out strings)
@@ -34,5 +33,5 @@ TestImpl::get_strings (ArrayOfString_out strings)
       strings[i] = data[i];
     }
 
-  orb_->shutdown();
+  orb_->shutdown ();
 }

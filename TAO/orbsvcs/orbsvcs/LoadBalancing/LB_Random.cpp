@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "orbsvcs/LoadBalancing/LB_Random.h"
 
 #include "tao/ORB_Constants.h"
@@ -31,7 +30,7 @@ TAO_LB_Random::name ()
 CosLoadBalancing::Properties *
 TAO_LB_Random::get_properties ()
 {
-  CosLoadBalancing::Properties * props = 0;
+  CosLoadBalancing::Properties * props {};
   ACE_NEW_THROW_EX (props,
                     CosLoadBalancing::Properties,
                     CORBA::NO_MEMORY (
@@ -45,18 +44,20 @@ TAO_LB_Random::get_properties ()
 
 void
 TAO_LB_Random::push_loads (
-    const PortableGroup::Location & /* the_location */,
-    const CosLoadBalancing::LoadList & /* loads */)
+    PortableGroup::Location const & /* the_location */,
+    CosLoadBalancing::LoadList const & /* loads */)
 {
   throw CosLoadBalancing::StrategyNotAdaptive ();
 }
 
 CosLoadBalancing::LoadList *
 TAO_LB_Random::get_loads (CosLoadBalancing::LoadManager_ptr load_manager,
-                          const PortableGroup::Location & the_location)
+                          PortableGroup::Location const & the_location)
 {
   if (CORBA::is_nil (load_manager))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   return load_manager->get_loads (the_location);
 }
@@ -67,7 +68,9 @@ TAO_LB_Random::next_member (
     CosLoadBalancing::LoadManager_ptr load_manager)
 {
   if (CORBA::is_nil (load_manager))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   PortableGroup::Locations_var locations =
     load_manager->locations_of_members (object_group);
@@ -94,11 +97,13 @@ CORBA::Object_ptr
 TAO_LB_Random::_tao_next_member (
     PortableGroup::ObjectGroup_ptr object_group,
     CosLoadBalancing::LoadManager_ptr load_manager,
-    const PortableGroup::Locations & locations)
+    PortableGroup::Locations const & locations)
 {
-  const CORBA::ULong len = locations.length ();
+  CORBA::ULong const len = locations.length ();
   if (len == 0)
+  {
     throw CORBA::TRANSIENT ();
+  }
 
   // Pick a random location in the sequence using the higher order
   // bits (zero based indexing).
@@ -116,7 +121,7 @@ TAO_LB_Random::_tao_next_member (
   //       addition to the fact that the lower order bits should be as
   //       random as the higher order bits.
 
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
   if (len > 1)
     {
       // Prevent integer arithmetic overflow.

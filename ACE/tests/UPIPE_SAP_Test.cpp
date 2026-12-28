@@ -1,19 +1,16 @@
-
-//=============================================================================
 /**
- *  @file    UPIPE_SAP_Test.cpp
+ *  @file UPIPE_SAP_Test.cpp
  *
- *    This is a test that uses <ACE_UPIPE_SAP> and <ACE_Thread> for
+ *    @brief This is a test that uses @c ACE_UPIPE_SAP and @c ACE_Thread for
  *    intra-process communication.
  *
  *  @author Gerhard Lenzer <Gerhard.Lenzer@med.siemens.de>
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author and Prashant Jain <pjain@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
+#include <cstring>
 #include "ace/Stream.h"
 #include "ace/UPIPE_Acceptor.h"
 #include "ace/UPIPE_Connector.h"
@@ -28,7 +25,7 @@ static ACE_UPIPE_Addr addr (ACE_TEXT ("pattern"));
 
 // connector thread.
 
-static void *
+static ACE_THR_FUNC_RETURN
 connector (void *)
 {
   ACE_UPIPE_Stream c_stream;
@@ -39,21 +36,27 @@ connector (void *)
   ACE_UPIPE_Connector con;
 
   if (con.connect (c_stream, addr) == -1)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) connector ACE_UPIPE_Connector failed\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) connector ACE_UPIPE_Connector failed\n")));
+    }
 
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *mb {};
 
-  ACE_NEW_RETURN (mb, ACE_Message_Block (sizeof ("hello thanks") * sizeof (char)), 0);
+  ACE_NEW_RETURN (mb, ACE_Message_Block (sizeof ("hello thanks") * sizeof (char)), ACE_THR_FUNC_RETURN_NULL);
 
   mb->copy ("hello");
 
   if (c_stream.send (mb) == -1)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) error connector send\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) error connector send\n")));
+    }
 
   if (c_stream.recv (mb) == -1)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) error connector recv\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) error connector recv\n")));
+    }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (mb->rd_ptr (), "thanks") == 0);
+  ACE_TEST_ASSERT (std::strcmp (mb->rd_ptr (), "thanks") == 0);
 
   // Free up the memory block.
   mb->release ();
@@ -63,8 +66,10 @@ connector (void *)
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) connector sending text\n")));
   if (c_stream.send (mytext, sizeof (mytext)) == -1)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%t) buffer send from connector failed\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%t) buffer send from connector failed\n")));
+    }
 
   char conbuf[BUFSIZ];  // Buffer to receive response.
 
@@ -73,62 +78,77 @@ connector (void *)
   for (char c = ' '; c != '!'; i++)
     {
       if (c_stream.recv (&c, 1) == -1)
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%t) buffer recv from connector failed\n")));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%t) buffer recv from connector failed\n")));
+        }
       else
-        conbuf[i] = c;
+        {
+          conbuf[i] = c;
+        }
     }
 
   conbuf[i] = '\0';
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) conbuf = %s\n"), conbuf));
-  ACE_TEST_ASSERT (ACE_OS::strcmp (conbuf, "this is the acceptor response!") == 0);
+  ACE_TEST_ASSERT (std::strcmp (conbuf, "this is the acceptor response!") == 0);
 
   c_stream.close ();
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) exiting thread\n")));
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 acceptor (void *args)
 {
-  ACE_UPIPE_Acceptor *acceptor = (ACE_UPIPE_Acceptor *) args;
+  ACE_UPIPE_Acceptor *acceptor = static_cast<ACE_UPIPE_Acceptor *> (args);
   ACE_UPIPE_Stream s_stream;
 
   if (acceptor->accept (s_stream) == -1)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%t) ACE_UPIPE_Acceptor.accept failed\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%t) ACE_UPIPE_Acceptor.accept failed\n")));
+    }
 
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *mb {};
 
   if (s_stream.recv (mb) == -1)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) acceptor recv failed\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) acceptor recv failed\n")));
+    }
 
-  ACE_TEST_ASSERT (ACE_OS::strcmp (mb->rd_ptr (), "hello") == 0);
+  ACE_TEST_ASSERT (std::strcmp (mb->rd_ptr (), "hello") == 0);
 
   mb->wr_ptr (mb->rd_ptr ());
   mb->copy ("thanks");
 
   if (s_stream.send (mb) == -1)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) acceptor send failed\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) acceptor send failed\n")));
+    }
 
   char s_buf[BUFSIZ];
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) acceptor sleeping on recv\n")));
 
   if (s_stream.recv (s_buf, sizeof (s_buf)) == -1)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) acceptor recv failed\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) acceptor recv failed\n")));
+    }
   else
-    ACE_TEST_ASSERT (ACE_OS::strcmp (s_buf,
-                                "This string is sent by connector as a buffer") == 0);
+    {
+      ACE_TEST_ASSERT (std::strcmp (s_buf, "This string is sent by connector as a buffer") == 0);
+    }
 
   const char svr_response[] = "this is the acceptor response!";
   ACE_OS::strcpy (s_buf, svr_response);
 
   if (s_stream.send (s_buf, sizeof (svr_response)) == -1)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) acceptor send failed\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) acceptor send failed\n")));
+    }
 
   s_stream.close ();
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) exiting thread\n")));
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 #endif /* ACE_HAS_THREADS && (ACE_HAS_STREAM_PIPES || ACE_HAS_WIN32_NAMED_PIPES) */
 
@@ -144,7 +164,7 @@ run_main (int, ACE_TCHAR *[])
 
   // Spawn a acceptor thread.
   if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (acceptor),
-                                              (void *) &acc,
+                                              &acc,
                                               THR_NEW_LWP,
                                               0) == -1)
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("spawn")), 1);

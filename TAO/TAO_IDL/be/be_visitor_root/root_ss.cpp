@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    root_ss.cpp
- *
- *  Visitor generating code for the Root in the server skeletons file
- *
+ *  @file root_ss.cpp
+ *  @brief Visitor generating code for the Root in the server skeletons file
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "root.h"
 
@@ -16,9 +11,7 @@ be_visitor_root_ss::be_visitor_root_ss (be_visitor_context *ctx)
 {
 }
 
-be_visitor_root_ss::~be_visitor_root_ss ()
-{
-}
+be_visitor_root_ss::~be_visitor_root_ss () = default;
 
 int
 be_visitor_root_ss::visit_root (be_root *node)

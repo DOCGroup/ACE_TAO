@@ -10,11 +10,7 @@
 #include "ace/Service_Repository.h"
 #include "ace/Reactor.h"
 
-Performance_Test::Performance_Test ()
-  : n_lwps_ (0),
-    orig_n_lwps_ (0)
-{
-}
+Performance_Test::Performance_Test () = default;
 
 // Initialize and run the benchmarks tests.
 
@@ -31,18 +27,22 @@ Performance_Test::pre_run_test (Benchmark_Base *bb)
 {
   this->orig_n_lwps_ = ACE_Thread::getconcurrency ();
   this->n_lwps_ = performance_test_options.n_lwps ();
-  Benchmark_Performance *bp = (Benchmark_Performance *) bb;
+  Benchmark_Performance * const bp = static_cast<Benchmark_Performance *> (bb);
 
   if (this->n_lwps_ > 0)
+  {
     ACE_Thread::setconcurrency (this->n_lwps_);
+  }
 
       // We should probably use a "barrier" here rather than
       // THR_SUSPENDED since many OS platforms lack the ability to
       // create suspended threads...
   if (ACE_Thread_Manager::instance ()->spawn_n
       (performance_test_options.thr_count (), ACE_THR_FUNC (bp->svc_run),
-       (void *) bp, performance_test_options.t_flags () | THR_SUSPENDED) == -1)
+       static_cast<void *> (bp), performance_test_options.t_flags () | THR_SUSPENDED) == -1)
+  {
     ACE_ERROR ((LM_ERROR, "%p\n%a", "couldn't spawn threads", 1));
+  }
   return 0;
 }
 
@@ -87,7 +87,7 @@ Performance_Test::post_run_test ()
               (performance_test_options.t_flags () & THR_NEW_LWP)  ? "THR_NEW_LWP"  : "No New_LWP",
               this->orig_n_lwps_, this->n_lwps_, ACE_Thread::getconcurrency ()));
   int count = performance_test_options.count ();
-  float rate  = count / (float (performance_test_options.sleep_time ()));
+  float const rate  = count / (float (performance_test_options.sleep_time ()));
 
   ACE_DEBUG ((LM_DEBUG,
               "to count = %d\nrate = %.3f ops/sec, per operation = %.2f usec\n",

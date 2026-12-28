@@ -1,17 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    Hash_Map_Manager_Test.cpp
+ *  @file Hash_Map_Manager_Test.cpp
  *
- *    This test illustrates the use of <ACE_Hash_Map_Manager> to
+ *    @brief This test illustrates the use of @c ACE_Hash_Map_Manager to
  *    maintain a hash table using strings.  In addition, it also
- *    illustrates how the <ACE_Static_Allocator> works in
- *    conjunction with the <ACE_Hash_Map_Manager>.
+ *    illustrates how the @c ACE_Static_Allocator works in
+ *    conjunction with the @c ACE_Hash_Map_Manager.
  *
  *  @author James Hu <jxh@cs.wustl.edu> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "STL_algorithm_Test_T.h"
@@ -20,31 +16,31 @@
 #include "ace/Null_Mutex.h"
 
 
-static const size_t STRING_TABLE_ENTRIES = 3 * 2;
-static const size_t MAX_HASH = 6;
+static constexpr size_t STRING_TABLE_ENTRIES = 3 * 2;
+static constexpr size_t MAX_HASH = 6;
 
-using HASH_STRING_ENTRY = ACE_Hash_Map_Entry<const ACE_TCHAR *, const ACE_TCHAR *>;
+using HASH_STRING_ENTRY = ACE_Hash_Map_Entry<ACE_TCHAR const *, ACE_TCHAR const *>;
 
 // @@ The following requires too much internal implementation
 // information about the <ACE_Hash_Map_Manager>.  We need to figure
 // out how to simplify this.
-static const size_t STRING_TABLE_SIZE =
+static size_t const STRING_TABLE_SIZE =
   sizeof (HASH_STRING_ENTRY) * (STRING_TABLE_ENTRIES + MAX_HASH);
 
 static ACE_Static_Allocator<STRING_TABLE_SIZE> ace_test_allocator;
 
-using HASH_STRING_MAP = ACE_Hash_Map_Manager_Ex<const ACE_TCHAR *, const ACE_TCHAR *, ACE_Hash<const ACE_TCHAR *>, ACE_Equal_To<const ACE_TCHAR *>, ACE_Null_Mutex>;
+using HASH_STRING_MAP = ACE_Hash_Map_Manager_Ex<ACE_TCHAR const *, ACE_TCHAR const *, ACE_Hash<ACE_TCHAR const *>, ACE_Equal_To<ACE_TCHAR const *>, ACE_Null_Mutex>;
 
-using HASH_STRING_ITER = ACE_Hash_Map_Iterator_Ex<const ACE_TCHAR *, const ACE_TCHAR *, ACE_Hash<const ACE_TCHAR *>, ACE_Equal_To<const ACE_TCHAR *>, ACE_Null_Mutex>;
+using HASH_STRING_ITER = ACE_Hash_Map_Iterator_Ex<ACE_TCHAR const *, ACE_TCHAR const *, ACE_Hash<ACE_TCHAR const *>, ACE_Equal_To<ACE_TCHAR const *>, ACE_Null_Mutex>;
 
-using HASH_STRING_CONST_ITER = ACE_Hash_Map_Const_Iterator_Ex<const ACE_TCHAR *, const ACE_TCHAR *, ACE_Hash<const ACE_TCHAR *>, ACE_Equal_To<const ACE_TCHAR *>, ACE_Null_Mutex>;
+using HASH_STRING_CONST_ITER = ACE_Hash_Map_Const_Iterator_Ex<ACE_TCHAR const *, ACE_TCHAR const *, ACE_Hash<ACE_TCHAR const *>, ACE_Equal_To<ACE_TCHAR const *>, ACE_Null_Mutex>;
 
-using HASH_STRING_REVERSE_ITER = ACE_Hash_Map_Reverse_Iterator_Ex<const ACE_TCHAR *, const ACE_TCHAR *, ACE_Hash<const ACE_TCHAR *>, ACE_Equal_To<const ACE_TCHAR *>, ACE_Null_Mutex>;
+using HASH_STRING_REVERSE_ITER = ACE_Hash_Map_Reverse_Iterator_Ex<ACE_TCHAR const *, ACE_TCHAR const *, ACE_Hash<ACE_TCHAR const *>, ACE_Equal_To<ACE_TCHAR const *>, ACE_Null_Mutex>;
 
 struct String_Table
 {
-  const ACE_TCHAR *key_;
-  const ACE_TCHAR *value_;
+  ACE_TCHAR const *key_;
+  ACE_TCHAR const *value_;
 };
 
 static String_Table string_table[] =
@@ -92,10 +88,14 @@ int test_two_allocators ()
   ACE_OS::last_error (0);
   status = hash.open (chunks, &table_alloc_small, &entry_alloc);
   if (status < 0)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("OK, failed: %d (%s)\n"),
-                status, ACE_OS::strerror (ACE_OS::last_error ())));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("OK, failed: %d (%s)\n"),
+                  status, ACE_OS::strerror (ACE_OS::last_error ())));
+    }
   else
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("*** Something is wrong...\n")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("*** Something is wrong...\n")), -1);
+    }
 
   status = hash.close ();
 
@@ -110,43 +110,55 @@ int test_two_allocators ()
   ACE_OS::last_error (0);
   status = hash.open (chunks, &table_alloc, &entry_alloc);
   if (status < 0)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("*** Something is wrong: %d (%s)\n"),
-                       status, ACE_OS::strerror (ACE_OS::last_error ())), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("*** Something is wrong: %d (%s)\n"),
+                         status, ACE_OS::strerror (ACE_OS::last_error ())), -1);
+    }
   else
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("OK.\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("OK.\n")));
+    }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Table allocator depth: %d\n"),
               table_alloc.pool_depth ()));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Entry allocator depth: %d.\n"),
               entry_alloc.pool_depth ()));
 
-  for (size_t i = 0; i < chunks; i++)
+  for (size_t i = 0; i < chunks; ++i)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("- Binding ('%s', '%s'), should succeed...\n"),
                   string_table[i].key_ , string_table[i].value_));
       ACE_OS::last_error (0);
       status = hash.bind (string_table[i].key_, string_table[i].value_);
       if (status < 0)
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("*** Something is wrong: %d (%s)\n"),
-                           status, ACE_OS::strerror (ACE_OS::last_error ())), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("*** Something is wrong: %d (%s)\n"),
+                             status, ACE_OS::strerror (ACE_OS::last_error ())), -1);
+        }
       else
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("OK, entry allocator depth: %d\n"),
-                    entry_alloc.pool_depth ()));
+        {
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("OK, entry allocator depth: %d\n"),
+                      entry_alloc.pool_depth ()));
+        }
     }
 
-  const ACE_TCHAR *key = ACE_TEXT ("key");
-  const ACE_TCHAR *val = ACE_TEXT ("value");
+  ACE_TCHAR const *key = ACE_TEXT ("key");
+  ACE_TCHAR const *val = ACE_TEXT ("value");
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("- Binding ('%s', '%s'), should fail...\n"),
               key, val));
   ACE_OS::last_error (0);
   status = hash.bind (key, val);
   if (status < 0)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("OK, failed (%s).\n"),
-                ACE_OS::strerror (ACE_OS::last_error ())));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("OK, failed (%s).\n"),
+                  ACE_OS::strerror (ACE_OS::last_error ())));
+    }
   else
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("*** Something is wrong: %d (%s)\n"),
-                       status, ACE_OS::strerror (ACE_OS::last_error ())), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("*** Something is wrong: %d (%s)\n"),
+                         status, ACE_OS::strerror (ACE_OS::last_error ())), -1);
+    }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Closing hash map.\n")));
   status = hash.close ();
@@ -169,47 +181,57 @@ run_test ()
   size_t i;
 
   // Check the <bind> operation.
-  for (i = 0; string_table[i].key_ != nullptr; i++)
+  for (i = 0; string_table[i].key_ != nullptr; ++i)
     if (hash.bind (string_table[i].key_,
                    string_table[i].value_) == -1)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p failed for %s\n"),
-                         ACE_TEXT ("bind"),
-                         string_table[i].key_), -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("%p failed for %s\n"),
+                           ACE_TEXT ("bind"),
+                           string_table[i].key_), -1);
+      }
 
-  const ACE_TCHAR *entry = nullptr;
+  ACE_TCHAR const *entry {};
 
   // Check the <find> operation.
-  for (i = 0; string_table[i].key_ != nullptr; i++)
+  for (i = 0; string_table[i].key_ != nullptr; ++i)
     if (hash.find (string_table[i].key_,
                    entry) == 0)
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("`%s' found `%s'\n"),
-                  string_table[i].key_,
-                  entry));
+      {
+        ACE_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("`%s' found `%s'\n"),
+                    string_table[i].key_,
+                    entry));
+      }
     else
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("`%s' not found\n"),
-                         string_table[i].key_),
-                        -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("`%s' not found\n"),
+                           string_table[i].key_),
+                          -1);
+      }
 
   // Check the <trybind> operation.
   {
-    const ACE_TCHAR *pc = string_table[1].value_;
+    ACE_TCHAR const *pc = string_table[1].value_;
     if (hash.trybind (string_table[0].key_,
                       pc) != 1)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("::trybind missed existing entry.")),
-                        -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("::trybind missed existing entry.")),
+                          -1);
+      }
     else if (pc != string_table[0].value_)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("::trybind doesn't return existing value.")),
-                        -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("::trybind doesn't return existing value.")),
+                          -1);
+      }
   }
 
   // Let's test the iterator while we are at it.
   {
-    HASH_STRING_ENTRY *entry = nullptr;
+    HASH_STRING_ENTRY *entry {};
     size_t i = 0;
 
     for (HASH_STRING_ITER hash_iter (hash);
@@ -221,13 +243,13 @@ run_test ()
                     i,
                     entry->ext_id_,
                     entry->int_id_));
-        i++;
+        ++i;
       }
   }
 
   // And now test the const iterator
   {
-    HASH_STRING_ENTRY *entry = nullptr;
+    HASH_STRING_ENTRY *entry {};
     size_t i = 0;
 
     for (HASH_STRING_CONST_ITER hash_iter (hash);
@@ -239,29 +261,33 @@ run_test ()
                     i,
                     entry->ext_id_,
                     entry->int_id_));
-        i++;
+        ++i;
       }
   }
 
   hash.unbind (string_table[2].key_, entry);
 
   // Check the <find> operation again.
-  for (i = 0; string_table[i].key_ != nullptr; i++)
+  for (i = 0; string_table[i].key_ != nullptr; ++i)
     if (hash.find (string_table[i].key_,
                    entry) == 0)
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("`%s' found `%s'\n"),
-                  string_table[i].key_,
-                  entry));
+      {
+        ACE_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("`%s' found `%s'\n"),
+                    string_table[i].key_,
+                    entry));
+      }
     else if (i != 2)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("`%s' not found\n"),
-                         string_table[i].key_),
-                        -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("`%s' not found\n"),
+                           string_table[i].key_),
+                          -1);
+      }
 
   // Let's test the iterator backwards.
   {
-    HASH_STRING_ENTRY *entry = nullptr;
+    HASH_STRING_ENTRY *entry {};
     size_t i = 0;
 
     for (HASH_STRING_REVERSE_ITER hash_iter (hash);
@@ -273,24 +299,28 @@ run_test ()
                     i,
                     entry->ext_id_,
                     entry->int_id_));
-        i++;
+        ++i;
       }
   }
 
   // Remove all the entries.
   if (hash.unbind_all () != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("unbind_all failed\n")),
-                       -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("unbind_all failed\n")),
+                         -1);
+    }
 
   // Redo the <bind> operations.
-  for (i = 0; string_table[i].key_ != nullptr; i++)
+  for (i = 0; string_table[i].key_ != nullptr; ++i)
     if (hash.bind (string_table[i].key_,
                    string_table[i].value_) != 0)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p failed for %s\n"),
-                         ACE_TEXT ("bind"),
-                         string_table[i].key_), -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("%p failed for %s\n"),
+                           ACE_TEXT ("bind"),
+                           string_table[i].key_), -1);
+      }
 
   ace_test_allocator.dump ();
 

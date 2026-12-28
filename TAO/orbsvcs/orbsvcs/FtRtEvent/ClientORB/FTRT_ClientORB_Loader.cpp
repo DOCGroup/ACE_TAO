@@ -10,13 +10,9 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_FTRT {
-  FTRT_ClientORB_Loader::FTRT_ClientORB_Loader ()
-  {
-  }
+  FTRT_ClientORB_Loader::FTRT_ClientORB_Loader () = default;
 
-  FTRT_ClientORB_Loader::~FTRT_ClientORB_Loader ()
-  {
-  }
+  FTRT_ClientORB_Loader::~FTRT_ClientORB_Loader () = default;
 
   int FTRT_ClientORB_Loader::init (int argc,
     ACE_TCHAR* argv[])
@@ -39,9 +35,11 @@ namespace TAO_FTRT {
         if (ACE_OS::strcasecmp (argv[curarg],
           ACE_TEXT("-ORBTransactionDepth")) == 0)
         {
-          curarg++;
+          ++curarg;
           if (curarg < argc)
-            transaction_depth = ACE_OS::atoi(argv[curarg]);
+          {
+            transaction_depth = ACE_OS::atoi (argv[curarg]);
+          }
         }
       }
 
@@ -54,7 +52,7 @@ namespace TAO_FTRT {
 
         /// Register the RTCORBA ORBInitializer.
         ACE_NEW_THROW_EX (temp_orb_initializer,
-          FTRT_ClientORB_Initializer(transaction_depth),
+          FTRT_ClientORB_Initializer (transaction_depth),
           CORBA::NO_MEMORY (
           CORBA::SystemException::_tao_minor_code (
           TAO::VMCID,
@@ -64,7 +62,7 @@ namespace TAO_FTRT {
 
         PortableInterceptor::register_orb_initializer (orb_initializer.in ());
       }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception (
           "Unexpected exception caught while ""initializing the TransactionDepth");
@@ -92,5 +90,4 @@ ACE_STATIC_SVC_DEFINE (
   ACE_Service_Type::DELETE_THIS
   | ACE_Service_Type::DELETE_OBJ,
   0)
-
 

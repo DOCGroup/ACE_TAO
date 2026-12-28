@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    be_enum.cpp
+ *  @file be_enum.cpp
  *
- *  Extension of class AST_Enum that provides additional means for C++
+ *  @brief Extension of class AST_Enum that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_enum.h"
 #include "be_visitor.h"
@@ -50,8 +47,8 @@ be_enum::gen_ostream_operator (TAO_OutStream *os,
                                bool /* use_underscore */)
 {
   *os << be_nl
-      << "std::ostream& operator<< (std::ostream &strm, const "
-      << this->name () << " _tao_enumerator)" << be_nl
+      << "std::ostream& operator<< (std::ostream &strm, "
+      << this->name () << " const _tao_enumerator)" << be_nl
       << "{" << be_idt_nl
       << "switch (_tao_enumerator)" << be_idt_nl
       << "{" << be_idt_nl;

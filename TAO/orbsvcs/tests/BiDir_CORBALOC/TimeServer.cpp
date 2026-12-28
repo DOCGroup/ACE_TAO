@@ -3,6 +3,7 @@
 #include "tao/AnyTypeCode/Any.h"
 #include "tao/Utils/PolicyList_Destroyer.h"
 #include "orbsvcs/CosNamingC.h"
+#include <memory>
 #include "tao/AnyTypeCode/Any.h"
 #include "ace/OS_NS_time.h"
 
@@ -10,19 +11,23 @@ class Time_impl :
   public POA_TimeModule::Time
 {
 public:
-  virtual TimeModule::TimeOfDay
-    get_gmt ();
+  Time_impl () = default;
+  Time_impl (Time_impl const &) = delete;
+  Time_impl (Time_impl &&) = delete;
+  Time_impl &operator= (Time_impl const &) = delete;
+  Time_impl &operator= (Time_impl &&) = delete;
 
-  void Shutdown ();
+  TimeModule::TimeOfDay get_gmt () override;
+
+  void Shutdown () override;
 };
-
 
 TimeModule::TimeOfDay Time_impl::get_gmt ()
 {
-  time_t time_now   = ACE_OS::time(0);
-  struct tm *time_p = ACE_OS::gmtime(&time_now);
+  time_t const time_now = ACE_OS::time (nullptr);
+  tm *time_p = ACE_OS::gmtime (&time_now);
 
-  TimeModule::TimeOfDay tod;
+  TimeModule::TimeOfDay tod {};
 
   tod.hour   = time_p->tm_hour;
   tod.minute = time_p->tm_min;
@@ -34,7 +39,7 @@ TimeModule::TimeOfDay Time_impl::get_gmt ()
 void
 Time_impl::Shutdown ()
 {
-  ACE_OS::exit(0);
+  ACE_OS::exit (0);
 }
 
 int
@@ -72,14 +77,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Any CallbackPolicy;
       CallbackPolicy <<= BiDirPolicy::BOTH;
-      const char* sServerPoaName = "TelemetryServer";
+      char const * sServerPoaName = "TelemetryServer";
 
       PolicyList [2] =
         orb->create_policy (BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE,
                             CallbackPolicy);
 
       poa = rootpoa->create_POA (sServerPoaName,
-                                 mgr.in(),
+                                 mgr.in (),
                                  PolicyList);
 
 
@@ -87,7 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::string_to_ObjectId ("TimeServer");
 
       // Create an object
-      Time_impl *time_servant = new Time_impl;
+      Time_impl * const time_servant = new Time_impl;
       PortableServer::ServantBase_var self_manage (time_servant);
 
       poa->activate_object_with_id (ServerId.in (),
@@ -111,7 +116,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       CosNaming::Name service_name;
-      service_name.length(1);
+      service_name.length (1);
       service_name[0].id   =
         CORBA::string_dup ("Time");
 
@@ -122,13 +127,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_Time_Value tv (3, 0);
 
       // Accept requests
-      orb->run (&tv);
+      orb->run (std::addressof (tv));
 
-      rootpoa->destroy (0 , 0);
+      rootpoa->destroy (false, false);
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught an exception\n");
 

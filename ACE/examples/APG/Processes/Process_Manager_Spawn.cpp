@@ -3,7 +3,7 @@
 // Listing 0 code/ch10
 #include "ace/Process_Manager.h"
 
-static const int NCHILDREN = 2;
+static constexpr int NCHILDREN = 2;
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
@@ -14,11 +14,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   else             // Running as a parent.
     {
       // Get the processwide process manager.
-      ACE_Process_Manager* pm = ACE_Process_Manager::instance ();
+      ACE_Process_Manager *const pm = ACE_Process_Manager::instance ();
 
       // Specify the options for the new processes
       // to be spawned.
-      ACE_Process_Options options;
+      ACE_Process_Options options {};
       options.command_line (ACE_TEXT ("%s a"), argv[0]);
 
       // Spawn two child processes.
@@ -29,17 +29,19 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       pm->terminate (pids[0]);
 
       // Wait for the child we just terminated.
-      ACE_exitcode status;
+      ACE_exitcode status {};
       pm->wait (pids[0], &status);
 
       // Get the results of the termination.
 
 #if !defined(ACE_WIN32)
       if (WIFSIGNALED (status) != 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("%d died because of a signal ")
-                    ACE_TEXT ("of type %d\n"),
-                    pids[0], WTERMSIG (status)));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("%d died because of a signal ")
+                      ACE_TEXT ("of type %d\n"),
+                      pids[0], WTERMSIG (status)));
+        }
 #else
       ACE_DEBUG
         ((LM_DEBUG,

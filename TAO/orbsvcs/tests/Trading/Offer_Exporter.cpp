@@ -31,7 +31,7 @@ TAO_Offer_Exporter::export_offers ()
   ACE_DEBUG ((LM_DEBUG, "*** TAO_Offer_Exporter::Exporting offers.\n"));
 
   // Set the PROPERTY_NAMES - TRADER_NAME.
-  for (int i = 0; i < NUM_OFFERS; i++)
+  for (int i {}; i < NUM_OFFERS; i++)
     {
       this->props_plotters_[i][4].value <<= "Default";
       this->props_printers_[i][4].value <<= "Default";
@@ -46,7 +46,7 @@ TAO_Offer_Exporter::export_to (CosTrading::Register_ptr reg)
 {
   try
     {
-      for (int i = 0; i < NUM_OFFERS; i++)
+      for (int i {}; i < NUM_OFFERS; i++)
         {
           TAO_Trader_Test::Plotter_var pPlotter= this->plotter_[i]._this ();
           CosTrading::OfferId_var offer_id =
@@ -80,7 +80,7 @@ TAO_Offer_Exporter::export_to (CosTrading::Register_ptr reg)
             }
         }
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const &e)
     {
       e._tao_print_exception ("TAO_Offer_Exporter::export_to");
       throw;
@@ -97,7 +97,7 @@ TAO_Offer_Exporter::export_offers_to_all ()
       ACE_DEBUG ((LM_DEBUG, "Obtaining link interface.\n"));
     }
 
-  CosTrading::Link_var link_if = this->register_->link_if ();
+  CosTrading::Link_var const link_if = this->register_->link_if ();
 
   if (this->verbose_)
     {
@@ -105,7 +105,7 @@ TAO_Offer_Exporter::export_offers_to_all ()
                   " linked to the root trader.\n"));
     }
 
-  CosTrading::LinkNameSeq_var link_name_seq = link_if->list_links ();
+  CosTrading::LinkNameSeq_var const link_name_seq = link_if->list_links ();
 
   if (this->verbose_)
       {
@@ -113,21 +113,20 @@ TAO_Offer_Exporter::export_offers_to_all ()
                     " traders.\n"));
       }
 
-  for (CORBA::ULong i = link_name_seq->length () - 1; i > 0; i--)
+  for (CORBA::ULong i = link_name_seq->length () - 1; i > 0; --i)
     {
       try
         {
           if (this->verbose_)
             {
               ACE_DEBUG ((LM_DEBUG, "Getting link information for %C\n",
-                          static_cast<const char*> (link_name_seq[i])));
+                          static_cast<char const *> (link_name_seq[i])));
             }
 
-          CosTrading::Link::LinkInfo_var link_info =
-            link_if->describe_link (link_name_seq[i]);
+          CosTrading::Link::LinkInfo_var const link_info = link_if->describe_link (link_name_seq[i]);
 
           // Set the PROPERTY_NAMES - TRADER_NAME.
-          for (int j = 0; j < NUM_OFFERS; j++)
+          for (int j {}; j < NUM_OFFERS; j++)
             {
               this->props_plotters_[j][4].value <<= link_name_seq[i];
               this->props_printers_[j][4].value <<= link_name_seq[i];
@@ -137,19 +136,18 @@ TAO_Offer_Exporter::export_offers_to_all ()
           if (this->verbose_)
             {
               ACE_DEBUG ((LM_DEBUG, "Exporting offers to %C\n",
-                          static_cast<const char*> (link_name_seq[i])));
+                          static_cast<char const *> (link_name_seq[i])));
             }
 
           this->export_to (link_info->target_reg.in ());
         }
-      catch (const CORBA::Exception& e)
+      catch (CORBA::Exception const &e)
         {
           e._tao_print_exception ("TAO_Offer_Exporter::export_offers_to_all");
           throw;
         }
     }
 }
-
 
 void
 TAO_Offer_Exporter::withdraw_offers ()
@@ -160,18 +158,18 @@ TAO_Offer_Exporter::withdraw_offers ()
     {
       CORBA::ULong length;
 
-      CosTrading::OfferIdSeq_var offer_id_seq = this->grab_offerids ();
+      CosTrading::OfferIdSeq_var const offer_id_seq = this->grab_offerids ();
 
-      if (offer_id_seq.ptr () != 0)
+      if (offer_id_seq.ptr () != nullptr)
         {
           length = offer_id_seq->length ();
-          for (CORBA::ULong i = 0; i < length; i++)
+          for (CORBA::ULong i {}; i < length; i++)
             {
               this->register_->withdraw (offer_id_seq[i]);
             }
         }
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const &e)
     {
       e._tao_print_exception ("TAO_Offer_Exporter::withdraw_offers");
       throw;
@@ -186,31 +184,33 @@ TAO_Offer_Exporter::describe_offers ()
   try
     {
       CORBA::ULong length;
-      CosTrading::OfferIdSeq_var offer_id_seq = this->grab_offerids ();
+      CosTrading::OfferIdSeq_var const offer_id_seq = this->grab_offerids ();
 
-      if (offer_id_seq.ptr () != 0)
+      if (offer_id_seq.ptr () != nullptr)
         {
           length = offer_id_seq->length ();
 
           if (this->verbose_)
+          {
             ACE_DEBUG ((LM_DEBUG, "------------------------------\n"));
+          }
 
-          for (CORBA::ULong i = 0; i < length; i++)
+          for (CORBA::ULong i {}; i < length; i++)
             {
               CosTrading::Register::OfferInfo_var offer_info =
                 this->register_->describe (offer_id_seq[i]);
 
               if (this->verbose_)
                 {
-                  ACE_DEBUG ((LM_DEBUG, "Offer Id: %C\n", (const char *) offer_id_seq[i]));
+                  ACE_DEBUG ((LM_DEBUG, "Offer Id: %C\n", static_cast<char const *> (offer_id_seq[i])));
                   ACE_DEBUG ((LM_DEBUG, "Service Type: %C\n", offer_info->type.in ()));
-                  TT_Info::dump_properties (offer_info->properties, 0);
+                  TT_Info::dump_properties (offer_info->properties, false);
                   ACE_DEBUG ((LM_DEBUG, "------------------------------\n"));
                 }
             }
         }
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const &e)
     {
       e._tao_print_exception ("TAO_Offer_Exporter::describe_offers");
       throw;
@@ -224,11 +224,11 @@ TAO_Offer_Exporter::modify_offers ()
 
   try
     {
-      CosTrading::OfferIdSeq_var offer_id_seq = this->grab_offerids ();
+      CosTrading::OfferIdSeq_var const offer_id_seq = this->grab_offerids ();
 
-      if (offer_id_seq.ptr () != 0)
+      if (offer_id_seq.ptr () != nullptr)
         {
-          CORBA::ULong length = offer_id_seq->length ();
+          CORBA::ULong const length = offer_id_seq->length ();
           CosTrading::PropertyNameSeq del_list;
           CosTrading::PropertySeq modify_list;
 
@@ -240,7 +240,7 @@ TAO_Offer_Exporter::modify_offers ()
           modify_list[1].name = TT_Info::REMOTE_IO_PROPERTY_NAMES[TT_Info::MISCELLANEOUS];
           modify_list[1].value <<= "MODIFIED";
 
-          for (CORBA::ULong i = 0; i < length; i++)
+          for (CORBA::ULong i {}; i < length; i++)
             {
               this->register_->modify (offer_id_seq[i],
                                        del_list,
@@ -248,7 +248,7 @@ TAO_Offer_Exporter::modify_offers ()
             }
         }
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const &e)
     {
       e._tao_print_exception ("TAO_Offer_Exporter::modify_offers");
       throw;
@@ -261,11 +261,12 @@ withdraw_offers_using_constraints ()
 {
   ACE_DEBUG ((LM_DEBUG, "*** TAO_Offer_Exporter::Withdrawing with constraint.\n"));
 
-  const char* constraint =
-    "(not exist Description) and (Location == 'MODIFIED') and (exist Name)";
+  char const *const constraint = "(not exist Description) and (Location == 'MODIFIED') and (exist Name)";
 
   if (this->verbose_)
+  {
     ACE_DEBUG ((LM_DEBUG, "Constraint: %C\n", constraint));
+  }
 
   try
     {
@@ -281,7 +282,7 @@ withdraw_offers_using_constraints ()
         withdraw_using_constraint (TT_Info::INTERFACE_NAMES[TT_Info::FILESYSTEM],
                                    constraint);
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const &e)
     {
       e._tao_print_exception ("TAO_Offer_Exporter::withdraw_offers_using_constraints");
       throw;
@@ -292,12 +293,14 @@ CosTrading::OfferIdSeq*
 TAO_Offer_Exporter::grab_offerids ()
 {
   if (this->verbose_)
+  {
     ACE_DEBUG ((LM_DEBUG, "TAO_Offer_Exporter::Grabbing all offer ids.\n"));
+  }
 
   CosTrading::OfferIdSeq_var offer_id_seq_result;
   try
     {
-      CORBA::ULong length = NUM_OFFERS;
+      CORBA::ULong const length = NUM_OFFERS;
       CosTrading::OfferIdIterator_var offer_id_iter;
 
       this->admin_->list_offers (NUM_OFFERS,
@@ -306,10 +309,10 @@ TAO_Offer_Exporter::grab_offerids ()
 
       // We might already have seq results but may have to process additional
       // iterator result fragments.
-      if (!CORBA::is_nil (offer_id_iter.in()))
+      if (!CORBA::is_nil (offer_id_iter.in ()))
         {
           CosTrading::OfferIdSeq_var offer_id_seq_remaining;
-          CORBA::Boolean any_left = 0;
+          CORBA::Boolean any_left {};
           do
             {
               any_left =
@@ -317,15 +320,14 @@ TAO_Offer_Exporter::grab_offerids ()
                                        offer_id_seq_remaining.out());
 
               // Grow our result sequence with the remaining fragments.
-              CORBA::ULong offers = offer_id_seq_remaining->length ();
-              CORBA::ULong old_length = offer_id_seq_result->length ();
+              CORBA::ULong const offers = offer_id_seq_remaining->length ();
+              CORBA::ULong const old_length = offer_id_seq_result->length ();
               offer_id_seq_result->length (old_length + offers);
 
-              for (CORBA::ULong i = 0; i < offers; i++)
+              for (CORBA::ULong i {}; i < offers; i++)
                 {
                   offer_id_seq_result[i + old_length] = CORBA::string_dup (offer_id_seq_remaining[i].in ());
                 }
-
             }
           while (any_left);
 
@@ -335,11 +337,11 @@ TAO_Offer_Exporter::grab_offerids ()
       if (this->verbose_)
         {
           ACE_DEBUG ((LM_DEBUG, "The following offer ids are registered:\n"));
-          for (CORBA::ULong i=0; i<offer_id_seq_result->length(); i++)
-            ACE_DEBUG ((LM_DEBUG, "Offer Id: %C\n", offer_id_seq_result[i].in()));
+          for (CORBA::ULong i {}; i<offer_id_seq_result->length(); i++)
+            ACE_DEBUG ((LM_DEBUG, "Offer Id: %C\n", offer_id_seq_result[i].in ()));
         }
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const &e)
     {
       e._tao_print_exception ("TAO_Offer_Exporter::grab_offerids");
       throw;
@@ -353,7 +355,7 @@ void
 TAO_Offer_Exporter::create_offers ()
 {
   ACE_DEBUG ((LM_DEBUG, "*** TAO_Offer_Exporter::Creating offers.\n"));
-  const int QUEUE_SIZE = 4;
+  constexpr int QUEUE_SIZE {4};
 
   int counter = 0, i = 0;
   char name[BUFSIZ];
@@ -367,7 +369,7 @@ TAO_Offer_Exporter::create_offers ()
   CosTradingDynamic::DynamicProp* dp_space_left;
 
   ACE_INET_Addr addr ((u_short) 0);
-  const char* hostname = addr.get_host_name ();
+  char const *const hostname = addr.get_host_name ();
 
   // Initialize plotters
   string_seq.length (QUEUE_SIZE);
@@ -379,16 +381,14 @@ TAO_Offer_Exporter::create_offers ()
                        "%s is a plotter. It plots stuff.",
                        name);
 
-      for (int j = 0; j < QUEUE_SIZE; j++, counter = (counter + 1) % NUM_OFFERS)
+      for (int j {}; j < QUEUE_SIZE; j++, counter = (counter + 1) % NUM_OFFERS)
         {
           string_seq[j] = TT_Info::USERS [counter];
           ulong_seq[j] = counter * 10000;
         }
 
-      TAO_Dynamic_Property* user_queue =
-        new TAO_Simple_Dynamic_Property<TAO_Trader_Test::StringSeq> (string_seq);
-      TAO_Dynamic_Property* file_sizes =
-        new TAO_Simple_Dynamic_Property<TAO_Trader_Test::ULongSeq> (ulong_seq);
+      TAO_Dynamic_Property* const user_queue = new TAO_Simple_Dynamic_Property<TAO_Trader_Test::StringSeq> (string_seq);
+      TAO_Dynamic_Property* const file_sizes = new TAO_Simple_Dynamic_Property<TAO_Trader_Test::ULongSeq> (ulong_seq);
 
       this->clean_up_.enqueue_head (user_queue);
       this->clean_up_.enqueue_head (file_sizes);
@@ -415,11 +415,11 @@ TAO_Offer_Exporter::create_offers ()
       this->props_plotters_[i][4].name = TT_Info::REMOTE_IO_PROPERTY_NAMES[TT_Info::TRADER_NAME];
       this->props_plotters_[i][4].value <<= "Default";
       this->props_plotters_[i][5].name = TT_Info::PLOTTER_PROPERTY_NAMES[TT_Info::PLOTTER_NUM_COLORS];
-      this->props_plotters_[i][5].value <<= (CORBA::Long)(i * 2);
+      this->props_plotters_[i][5].value <<= static_cast<CORBA::Long> (i * 2);
       this->props_plotters_[i][6].name = TT_Info::PLOTTER_PROPERTY_NAMES[TT_Info::PLOTTER_AUTO_LOADING];
       this->props_plotters_[i][6].value <<= CORBA::Any::from_boolean ((CORBA::Boolean) (i % 2));
       this->props_plotters_[i][7].name = TT_Info::PLOTTER_PROPERTY_NAMES[TT_Info::PLOTTER_COST_PER_PAGE];
-      this->props_plotters_[i][7].value <<= (CORBA::Float) i;
+      this->props_plotters_[i][7].value <<= static_cast<CORBA::Float> (i);
       this->props_plotters_[i][8].name = TT_Info::PLOTTER_PROPERTY_NAMES[TT_Info::PLOTTER_MODEL_NUMBER];
       this->props_plotters_[i][8].value <<= TT_Info::MODEL_NUMBERS[i];
       this->props_plotters_[i][9].name = TT_Info::PLOTTER_PROPERTY_NAMES[TT_Info::PLOTTER_USER_QUEUE];
@@ -437,16 +437,14 @@ TAO_Offer_Exporter::create_offers ()
                        "%s is a printer. It prints stuff.",
                        name);
 
-      for (int j = 0; j < QUEUE_SIZE; j++, counter = (counter + 1) % NUM_OFFERS)
+      for (int j {}; j < QUEUE_SIZE; j++, counter = (counter + 1) % NUM_OFFERS)
         {
           string_seq[j] = TT_Info::USERS [counter];
           ulong_seq[j] = counter * 10000;
         }
 
-      TAO_Dynamic_Property* user_queue =
-        new TAO_Simple_Dynamic_Property<TAO_Trader_Test::StringSeq> (string_seq);
-      TAO_Dynamic_Property* file_sizes =
-        new TAO_Simple_Dynamic_Property<TAO_Trader_Test::ULongSeq> (ulong_seq);
+      TAO_Dynamic_Property* const user_queue = new TAO_Simple_Dynamic_Property<TAO_Trader_Test::StringSeq> (string_seq);
+      TAO_Dynamic_Property* const file_sizes = new TAO_Simple_Dynamic_Property<TAO_Trader_Test::ULongSeq> (ulong_seq);
 
       this->clean_up_.enqueue_head (user_queue);
       this->clean_up_.enqueue_head (file_sizes);
@@ -477,7 +475,7 @@ TAO_Offer_Exporter::create_offers ()
       this->props_printers_[i][6].name = TT_Info::PRINTER_PROPERTY_NAMES[TT_Info::PRINTER_DOUBLE_SIDED];
       this->props_printers_[i][6].value <<= CORBA::Any::from_boolean ((CORBA::Boolean) ((i + 1) % 2));
       this->props_printers_[i][7].name = TT_Info::PRINTER_PROPERTY_NAMES[TT_Info::PRINTER_COST_PER_PAGE];
-      this->props_printers_[i][7].value <<= (CORBA::Float) i;
+      this->props_printers_[i][7].value <<= static_cast<CORBA::Float> (i);
       this->props_printers_[i][8].name = TT_Info::PRINTER_PROPERTY_NAMES[TT_Info::PRINTER_MODEL_NUMBER];
       this->props_printers_[i][8].value <<= TT_Info::MODEL_NUMBERS[i];
       this->props_printers_[i][9].name = TT_Info::PRINTER_PROPERTY_NAMES[TT_Info::PRINTER_PAGES_PER_SEC];
@@ -496,8 +494,7 @@ TAO_Offer_Exporter::create_offers ()
                        "%s is a File System. It stores stuff.",
                        name);
 
-      TAO_Dynamic_Property* space_left =
-        new TAO_Simple_Dynamic_Property<CORBA::ULong> (i * 4434343);
+      TAO_Dynamic_Property *const space_left = new TAO_Simple_Dynamic_Property<CORBA::ULong> (i * 4434343);
 
       this->clean_up_.enqueue_head (space_left);
 

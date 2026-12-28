@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    ModuleDef_i.h
- *
- *  ModuleDef servant class.
- *
+ *  @file ModuleDef_i.h
+ *  @brief ModuleDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_MODULEDEF_I_H
 #define TAO_MODULEDEF_I_H
@@ -31,37 +23,30 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+/// Represents a module definition.
 class TAO_IFRService_Export TAO_ModuleDef_i
   : public virtual TAO_Contained_i,
     public virtual TAO_ComponentModuleDef_i
 {
-  // = TITLE
-  //    TAO_ModuleDef_i
-  //
-  // = DESCRIPTION
-  //    Represents a module definition.
-  //
 public:
-  /// Constructor
-  TAO_ModuleDef_i (TAO_Repository_i *repo);
+  explicit TAO_ModuleDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_ModuleDef_i ();
+  ~TAO_ModuleDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 
   /// Remove the repository entry.
-  virtual void destroy ();
+  void destroy () override;
 
   /// Remove the repository entry.
-  virtual void destroy_i ();
+  void destroy_i () override;
 
   /// From Contained_i's pure virtual function.
-  virtual CORBA::Contained::Description *describe ();
+  CORBA::Contained::Description *describe () override;
 
   /// From Contained_i's pure virtual function.
-  virtual CORBA::Contained::Description *describe_i ();
+  CORBA::Contained::Description *describe_i () override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

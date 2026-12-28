@@ -1,14 +1,10 @@
 package GNUACEWorkspaceCreator;
 
-# ************************************************************
 # Description   : A GNU Workspace (GNUmakefile) creator for ACE
 # Author        : Chad Elliott
 # Create Date   : 5/13/2002
-# ************************************************************
 
-# ************************************************************
 # Pragmas
-# ************************************************************
 
 use strict;
 
@@ -19,15 +15,11 @@ use WorkspaceCreator;
 use vars qw(@ISA);
 @ISA = qw(MakeWorkspaceBase WorkspaceCreator);
 
-# ************************************************************
 # Data Section
-# ************************************************************
 
 my($base) = 'GNUmakefile';
 
-# ************************************************************
 # Subroutine Section
-# ************************************************************
 
 sub targets {
   return 'clean depend idl_stubs realclean';
@@ -51,7 +43,6 @@ sub pre_workspace {
   my($fh)   = shift;
   my($crlf) = $self->crlf();
 
-  print $fh '# -*- makefile -*-', $crlf;
   $self->workspace_preamble($fh, $crlf, 'GNU ACE Workspace',
                             '');
   print $fh 'MAKEFILE = ', $self->get_modified_workspace_name($base, '', 1),

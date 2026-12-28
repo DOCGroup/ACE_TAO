@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file Leader_Follower_Flushing_Strategy.h
- *
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
-//=============================================================================
 
 #ifndef TAO_LEADER_FOLLOWER_FLUSHING_STRATEGY_H
 #define TAO_LEADER_FOLLOWER_FLUSHING_STRATEGY_H
@@ -31,12 +26,12 @@ class TAO_Leader_Follower_Flushing_Strategy
   : public TAO_Flushing_Strategy
 {
 public:
-  virtual int schedule_output (TAO_Transport *transport);
-  virtual int cancel_output (TAO_Transport *transport);
-  virtual int flush_message (TAO_Transport *transport,
-                             TAO_Queued_Message *msg,
-                             ACE_Time_Value *max_wait_time);
-  virtual int flush_transport (TAO_Transport *transport, ACE_Time_Value *max_wait_time);
+  int schedule_output (TAO_Transport *transport) override;
+  int cancel_output (TAO_Transport *transport) override;
+  int flush_message (TAO_Transport *transport,
+                     TAO_Queued_Message *msg,
+                     ACE_Time_Value *max_wait_time) override;
+  int flush_transport (TAO_Transport *transport, ACE_Time_Value *max_wait_time) override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

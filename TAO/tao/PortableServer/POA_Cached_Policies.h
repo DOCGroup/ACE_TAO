@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file POA_Cached_Policies.h
- *
- *   POA
- *
+ *   @brief POA
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
 #ifndef TAO_POA_CACHED_POLICIES_H
 #define TAO_POA_CACHED_POLICIES_H
 #include /**/ "ace/pre.h"
@@ -54,7 +47,7 @@ namespace TAO
         NO_NETWORK_PRIORITY
       };
 
-      Cached_Policies ();
+      Cached_Policies () = default;
 
       ~Cached_Policies () = default;
 
@@ -64,7 +57,7 @@ namespace TAO
       /**
        * @name Accessor methods to cached values.
        */
-      //@{
+      /// @{
       ::PortableServer::ThreadPolicyValue thread () const;
       ::PortableServer::LifespanPolicyValue lifespan () const;
       ::PortableServer::IdUniquenessPolicyValue id_uniqueness () const;
@@ -109,35 +102,37 @@ namespace TAO
       void priority_model (PriorityModel priority_model);
       void server_priority (CORBA::Short priority);
       void implicit_activation (::PortableServer::ImplicitActivationPolicyValue value);
-      //@}
+      /// @}
 
     protected:
       /// Helper method to update a particular policy.
-      void update_policy (const CORBA::Policy_ptr policy);
+      void update_policy (CORBA::Policy_ptr const policy);
 
-      ::PortableServer::ThreadPolicyValue thread_;
+      ::PortableServer::ThreadPolicyValue thread_ {::PortableServer::ORB_CTRL_MODEL};
 
-      ::PortableServer::LifespanPolicyValue lifespan_;
+      ::PortableServer::LifespanPolicyValue lifespan_ {::PortableServer::TRANSIENT};
 
-      ::PortableServer::IdUniquenessPolicyValue id_uniqueness_;
+      ::PortableServer::IdUniquenessPolicyValue id_uniqueness_ {::PortableServer::UNIQUE_ID};
 
-      ::PortableServer::IdAssignmentPolicyValue id_assignment_;
+      ::PortableServer::IdAssignmentPolicyValue id_assignment_ {::PortableServer::SYSTEM_ID};
 
-      ::PortableServer::ImplicitActivationPolicyValue implicit_activation_;
+      ::PortableServer::ImplicitActivationPolicyValue implicit_activation_ {
+        ::PortableServer::NO_IMPLICIT_ACTIVATION};
 
-      ::PortableServer::ServantRetentionPolicyValue servant_retention_;
+      ::PortableServer::ServantRetentionPolicyValue servant_retention_ {::PortableServer::RETAIN};
 
-      ::PortableServer::RequestProcessingPolicyValue request_processing_;
+      ::PortableServer::RequestProcessingPolicyValue request_processing_ {
+        ::PortableServer::USE_ACTIVE_OBJECT_MAP_ONLY};
 
-      PriorityModel priority_model_;
+      PriorityModel priority_model_ {NOT_SPECIFIED};
 
-      CORBA::Short server_priority_;
+      CORBA::Short server_priority_ {TAO_INVALID_PRIORITY};
 
-      NetworkPriorityModel network_priority_model_;
+      NetworkPriorityModel network_priority_model_ {NO_NETWORK_PRIORITY};
 
-      CORBA::Long request_diffserv_codepoint_;
+      CORBA::Long request_diffserv_codepoint_ {};
 
-      CORBA::Long reply_diffserv_codepoint_;
+      CORBA::Long reply_diffserv_codepoint_ {};
     };
   }
 }

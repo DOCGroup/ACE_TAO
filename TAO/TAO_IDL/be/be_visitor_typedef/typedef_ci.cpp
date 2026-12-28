@@ -1,26 +1,15 @@
-
-//=============================================================================
 /**
- *  @file    typedef_ci.cpp
- *
- *  Visitor generating code for Typedefs in the client inline file.
- *
+ *  @file typedef_ci.cpp
+ *  @brief Visitor generating code for Typedefs in the client inline file.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "typedef.h"
 
-// ******************************************************
 // Typedef visitor for client inline
-// ******************************************************
 
 be_visitor_typedef_ci::be_visitor_typedef_ci (be_visitor_context *ctx)
   : be_visitor_typedef (ctx)
-{
-}
-
-be_visitor_typedef_ci::~be_visitor_typedef_ci ()
 {
 }
 
@@ -48,7 +37,7 @@ be_visitor_typedef_ci::visit_typedef (be_typedef *node)
   // the type maybe. In the latter, we just need typedefs for the type and all
   // associated _var, _out, and other types.
 
-  be_type *bt = nullptr; // base type
+  be_type *bt {}; // base type
 
   if (this->ctx_->tdef ())
     {
@@ -120,9 +109,9 @@ be_visitor_typedef_ci::visit_typedef (be_typedef *node)
 int
 be_visitor_typedef_ci::visit_array (be_array *node)
 {
-  TAO_OutStream *os = this->ctx_->stream (); // output stream
-  be_typedef *tdef = this->ctx_->tdef (); // typedef node
-  be_type *bt = nullptr;
+  TAO_OutStream * const os = this->ctx_->stream (); // output stream
+  be_typedef * const tdef = this->ctx_->tdef (); // typedef node
+  be_type *bt {};
 
   // This doesn't catch 'typedef of a typedef' if the node is
   // imported, so we check for that below before generating
@@ -144,7 +133,7 @@ be_visitor_typedef_ci::visit_array (be_array *node)
   // check for cli_hdr_gen() to the IF statement keeps it in. Subsequent
   // layers of typedef, if any, assign the context alias to bt, so we go
   // straight to the ELSE branch.
-  if (bt->node_type () == AST_Decl::NT_array && bt->cli_inline_gen () == 0)
+  if (bt->node_type () == AST_Decl::NT_array && !bt->cli_inline_gen ())
     {
       // let the base class visitor handle this case
       if (this->be_visitor_typedef::visit_array (node) == -1)
@@ -179,8 +168,7 @@ be_visitor_typedef_ci::visit_array (be_array *node)
       *os << "ACE_INLINE" << be_nl
           << tdef->name () << "_slice *" << be_nl;
       *os << tdef->name () << "_dup (" << be_idt << be_idt_nl
-          << "const " << tdef->name ()
-          << "_slice *_tao_src" << be_uidt_nl
+          << tdef->name () << "_slice const *_tao_src" << be_uidt_nl
           << ")" << be_uidt_nl;
       *os << "{" << be_idt_nl;
       *os << "return " << bt->name () << "_dup (_tao_src);" << be_uidt_nl;
@@ -192,7 +180,7 @@ be_visitor_typedef_ci::visit_array (be_array *node)
       *os << tdef->name () << "_copy (" << be_idt << be_idt_nl
           << tdef->name ()
           << "_slice *_tao_dest," << be_nl
-          << "const " << tdef->name () << "_slice *_tao_src" << be_uidt_nl
+          << tdef->name () << "_slice const *_tao_src" << be_uidt_nl
           << ")" << be_uidt_nl;
       *os << "{" << be_idt_nl;
       *os << bt->name () << "_copy (_tao_dest, _tao_src);" << be_uidt_nl;
@@ -216,7 +204,7 @@ be_visitor_typedef_ci::visit_array (be_array *node)
 int
 be_visitor_typedef_ci::visit_sequence (be_sequence *node)
 {
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   if (this->ctx_->alias ()) // typedef of a typedef
     {
@@ -247,7 +235,7 @@ be_visitor_typedef_ci::visit_sequence (be_sequence *node)
 int
 be_visitor_typedef_ci::visit_structure (be_structure *node)
 {
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   if (this->ctx_->alias ()) // typedef of a typedef
     {
@@ -278,7 +266,7 @@ be_visitor_typedef_ci::visit_structure (be_structure *node)
 int
 be_visitor_typedef_ci::visit_union (be_union *node)
 {
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   if (this->ctx_->alias ()) // typedef of a typedef
     {

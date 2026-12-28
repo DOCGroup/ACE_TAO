@@ -1,8 +1,6 @@
 /**
  * @file IIOP_Current_Impl.h
- *
  * @brief Provide implementation for the IIOPTraits interface
- *
  * @author Iliyan Jeliazkov <iliyan@ociweb.com>
  */
 
@@ -45,31 +43,34 @@ namespace TAO
       , public virtual Current_Impl
     {
     public:
-      /// Constructor.
+      IIOP_Current_Impl () = delete;
+      IIOP_Current_Impl (IIOP_Current_Impl const &) = delete;
+      IIOP_Current_Impl &operator= (IIOP_Current_Impl const &) = delete;
+      IIOP_Current_Impl (IIOP_Current_Impl &&) = delete;
+      IIOP_Current_Impl &operator= (IIOP_Current_Impl &&) = delete;
       IIOP_Current_Impl (TAO_ORB_Core* core, size_t tss_slot_id);
 
-      //@{
-      virtual ::CORBA::Long id ();
+      /// @{
+      ::CORBA::Long id () override;
 
-      virtual ::SSLIOP::Current_ptr ssliop_current ();
+      ::SSLIOP::Current_ptr ssliop_current () override;
 
-      virtual ::CORBA::Long remote_port ();
+      ::CORBA::Long remote_port () override;
 
-      virtual char* remote_host ();
+      char* remote_host () override;
 
-      virtual ::CORBA::Long local_port ();
+      ::CORBA::Long local_port () override;
 
-      virtual char* local_host ();
-      //@}
+      char* local_host () override;
+      /// @}
 
     protected:
-      /// Destructor
       /**
         * Protected destructor to enforce the fact this class is reference
         * counted, and should not be destroyed using delete() by anything
         * other than the reference counting mechanism.
         */
-      virtual ~IIOP_Current_Impl ();
+      ~IIOP_Current_Impl () override;
 
     private:
       /// Returns the IIOP connection handler associated with the
@@ -77,10 +78,6 @@ namespace TAO
       /// () == 0, or if transport->connection_handler () == 0. Will
       /// throw NoContext, if no transport has been selected yet.
       TAO_IIOP_Connection_Handler* handler ();
-
-    private:
-      IIOP_Current_Impl (const IIOP_Current_Impl &) = delete;
-      void operator= (const IIOP_Current_Impl &) = delete;
     };
   }
 }

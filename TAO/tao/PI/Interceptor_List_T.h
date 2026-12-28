@@ -1,13 +1,8 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   Interceptor_List_T.h
- *
+ *  @file Interceptor_List_T.h
  *  @author Ossama Othman <ossama@uci.edu>
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-// ===================================================================
 
 #ifndef TAO_INTERCEPTOR_LIST_H
 #define TAO_INTERCEPTOR_LIST_H
@@ -27,7 +22,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace PortableInterceptor
 {
   class Interceptor;
-  typedef Interceptor *Interceptor_ptr;
+  using Interceptor_ptr = Interceptor *;
 }
 
 namespace CORBA
@@ -49,9 +44,13 @@ namespace TAO
   class Interceptor_List
   {
   public:
+    Interceptor_List (Interceptor_List const &) = delete;
+    Interceptor_List &operator= (Interceptor_List const &) = delete;
+    Interceptor_List (Interceptor_List &&) = delete;
+    Interceptor_List &operator= (Interceptor_List &&) = delete;
     /// Define the traits for the underlying portable interceptor array.
-    typedef typename InterceptorType::_var_type InterceptorType_var_type;
-    typedef typename InterceptorType::_ptr_type InterceptorType_ptr_type;
+    using InterceptorType_var_type = typename InterceptorType::_var_type;
+    using InterceptorType_ptr_type = typename InterceptorType::_ptr_type;
 
     struct RegisteredInterceptor
     {
@@ -59,14 +58,12 @@ namespace TAO
       DetailsType              details_;
     };
 
-    /// Constructor.
     Interceptor_List ();
 
     void add_interceptor (InterceptorType_ptr_type i);
 
     /// Register an interceptor with policies.
-    void add_interceptor (InterceptorType_ptr_type i,
-                          const CORBA::PolicyList& policies);
+    void add_interceptor (InterceptorType_ptr_type i, CORBA::PolicyList const &policies);
 
     void destroy_interceptors ();
 
@@ -79,7 +76,7 @@ namespace TAO
     size_t size () const;
 
   private:
-    typedef ACE_Array_Base<RegisteredInterceptor > RegisteredArray;
+    using RegisteredArray = ACE_Array_Base<RegisteredInterceptor>;
 
     /// Dynamic array of registered interceptors.
     RegisteredArray interceptors_;

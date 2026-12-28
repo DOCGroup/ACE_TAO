@@ -1,19 +1,17 @@
-
-//=============================================================================
 /**
- *  @file    WFMO_Reactor_Test.cpp
+ *  @file WFMO_Reactor_Test.cpp
  *
- *  This is a simple test of the WFMO_Reactor.  It makes sure that
+ *  @brief This is a simple test of the WFMO_Reactor.  It makes sure that
  *  removals and suspensions work correctly.
  *
  *  @author Irfan Pyarali <irfan@oomworks.com>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/Reactor.h"
 #include "ace/WFMO_Reactor.h"
 #include "ace/Pipe.h"
+#include <memory>
 
 #if defined (ACE_WIN32)
 
@@ -39,7 +37,7 @@ Event_Handler::Event_Handler (ACE_Reactor &reactor)
               "Reference count in Event_Handler() is %d\n",
               this->reference_count_.load ()));
 
-  this->reactor (&reactor);
+  this->reactor (std::addressof (reactor));
 
   int result =
     this->pipe_.open ();
@@ -98,7 +96,9 @@ test ()
   for (i = 0; i < number_of_handlers; ++i)
     {
       if (i % 2 == 0)
-        continue;
+        {
+          continue;
+        }
 
       result = reactor.suspend_handler (event_handlers[i]->pipe_.read_handle ());
       ACE_TEST_ASSERT (result == 0);

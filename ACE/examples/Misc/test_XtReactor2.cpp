@@ -7,30 +7,33 @@
 #include "ace/Message_Block.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 #include <Xm/PushB.h>
 
 class Stdin : public ACE_Event_Handler
 {
 public:
-  ACE_HANDLE get_handle () const { return ACE_STDIN; }
+  ACE_HANDLE get_handle () const override { return ACE_STDIN; }
 
-  int handle_input (ACE_HANDLE)
+  int handle_input (ACE_HANDLE) override
   {
     char c;
-    if (ACE_OS::read (ACE_STDIN, &c, 1)==1)
-      ACE_DEBUG ((LM_DEBUG,
-                  "Got input '%d'\n",
-                  (int) c));
+    if (ACE_OS::read (ACE_STDIN, &c, 1) == 1)
+      {
+        ACE_DEBUG ((LM_DEBUG,
+                    "Got input '%d'\n",
+                    static_cast<int> (c)));
+      }
     return 0;
   }
 
-  int handle_timeout (const ACE_Time_Value &tv,
-                      const void *)
+  int handle_timeout (ACE_Time_Value const &tv,
+                      void const *) override
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Timeout! %f\n",
-                (double) (tv.msec ()/1000.)));
+                static_cast<double> (tv.msec () / 1000.)));
     return 0;
   }
 };
@@ -46,29 +49,26 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR**argv)
 {
   // The worlds most useless user interface
-  Widget top_level = XtVaAppInitialize (0,
-                                        "buttontest",
-                                        0,
-                                        0,
-                                        &argc,
-                                        argv,
-                                        0,
-                                        static_cast<void *>(0));
+  Widget const top_level = XtVaAppInitialize (nullptr,
+                                              "buttontest",
+                                              nullptr,
+                                              0,
+                                              &argc,
+                                              argv,
+                                              nullptr,
+                                              static_cast<void *> (nullptr));
   char change[] = "change"; // XmCreatePushButton() wants a non-const
                             // string.
-  Widget button = XmCreatePushButton (top_level,
-                                      change,
-                                      0,
-                                      0);
+  Widget const button = XmCreatePushButton (top_level, change, nullptr, 0);
   XtManageChild (button);
   XtAddCallback (button,
                  XmNactivateCallback,
                  ActivateCB,
-                 0);
+                 nullptr);
 
   // A reactor beastie.
   ACE_XtReactor xreactor (XtWidgetToApplicationContext (top_level));
-  ACE_Reactor reactor (&xreactor);
+  ACE_Reactor reactor (std::addressof (xreactor));
 
   // Print a message when data is recv'd on stdin...
   ACE_Event_Handler * stdin_;
@@ -79,12 +79,14 @@ ACE_TMAIN (int argc, ACE_TCHAR**argv)
                             ACE_Event_Handler::READ_MASK);
 
   // Print a message every 10 seconds
-  if (reactor.schedule_timer (stdin_, 0,
+  if (reactor.schedule_timer (stdin_, nullptr,
                               ACE_Time_Value (10),
                               ACE_Time_Value (10)) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "schedule_timer"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "schedule_timer"), -1);
+    }
 
   // Show the top_level widget
   XtRealizeWidget (top_level);

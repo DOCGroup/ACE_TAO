@@ -1,12 +1,8 @@
-//=============================================================================
 /**
-*  @file   be_visitor_template_export.cpp
-*
-*  This visitor generates template instantiations with export macro
-*
+*  @file be_visitor_template_export.cpp
+*  @brief This visitor generates template instantiations with export macro
 *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
 */
-//=============================================================================
 
 #include "be_visitor_template_export.h"
 #include "be_visitor_context.h"
@@ -25,9 +21,7 @@ be_visitor_template_export::be_visitor_template_export (
 {
 }
 
-be_visitor_template_export::~be_visitor_template_export ()
-{
-}
+be_visitor_template_export::~be_visitor_template_export () = default;
 
 int
 be_visitor_template_export::visit_root (be_root *node)
@@ -74,7 +68,7 @@ be_visitor_template_export::visit_sequence (be_sequence *node)
 
   // TAO provides extensions for octet sequences, first find out if
   // the base type is an octet (or an alias for octet).
-  be_predefined_type *predef = nullptr;
+  be_predefined_type *predef {};
 
   if (bt->base_node_type () == AST_Type::NT_pre_defined)
     {

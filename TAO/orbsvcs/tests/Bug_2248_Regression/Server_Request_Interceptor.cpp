@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "Server_Request_Interceptor.h"
 #include "orbsvcs/FT_CORBA_ORBC.h"
 #include "tao/PI_Server/PI_Server.h"
@@ -7,17 +6,15 @@
 #include "testS.h"
 
 Server_Request_Interceptor::Server_Request_Interceptor ()
-    : request_forwarded_ (0)
+  : request_forwarded_ (0)
 {
 }
 
-Server_Request_Interceptor::~Server_Request_Interceptor ()
-{
-}
+Server_Request_Interceptor::~Server_Request_Interceptor () = default;
 
 void
 Server_Request_Interceptor::forward_reference (
-  const char* iorstr)
+  char const * iorstr)
 {
   this->iorstr_ = CORBA::string_dup (iorstr);
 }
@@ -48,10 +45,10 @@ Server_Request_Interceptor::receive_request (
     ri->get_request_service_context (IOP::FT_GROUP_VERSION);
 
   // extract the group component
-  TAO_InputCDR cdr (reinterpret_cast<const char*> (svc->context_data.get_buffer ()),
+  TAO_InputCDR cdr (reinterpret_cast<char const *> (svc->context_data.get_buffer ()),
                     svc->context_data.length ());
 
-  CORBA::Boolean byte_order;
+  CORBA::Boolean byte_order {};
 
   if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
     {
@@ -68,12 +65,12 @@ Server_Request_Interceptor::receive_request (
     {
       if (!request_forwarded_)
         {
-          int argc = 0;
-          ACE_TCHAR** argv = 0;
-          CORBA::String_var orb_id = ri->orb_id ();
-          CORBA::ORB_var orb = CORBA::ORB_init(argc,argv,orb_id.in ());
+          int argc {};
+          ACE_TCHAR **argv {};
+          CORBA::String_var const orb_id = ri->orb_id ();
+          CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, orb_id.in ());
 
-          CORBA::Object_var obj = orb->string_to_object (iorstr_.in());
+          CORBA::Object_var const obj = orb->string_to_object (iorstr_.in());
 
           ACE_DEBUG ((LM_DEBUG,
                     "SERVER (%P|%t) Request will be forwarded "
@@ -82,7 +79,7 @@ Server_Request_Interceptor::receive_request (
                     "receive_request_service_contexts().\n"));
           request_forwarded_ = 1;
           // Throw forward exception
-          throw PortableInterceptor::ForwardRequest (obj.in());
+          throw PortableInterceptor::ForwardRequest (obj.in ());
         }
       else
         {

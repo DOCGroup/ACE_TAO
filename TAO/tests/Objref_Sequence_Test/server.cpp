@@ -1,4 +1,5 @@
 #include "TestS.h"
+#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
@@ -7,36 +8,33 @@ class ServerServant :
   public POA_Server
 {
 public:
-  /// Ctor
   ServerServant (PortableServer::POA_ptr poa,
                  CORBA::ORB_ptr orb);
+  ServerServant (ServerServant const &) = delete;
+  ServerServant (ServerServant &&) = delete;
+  ServerServant &operator= (ServerServant const &) = delete;
+  ServerServant &operator= (ServerServant &&) = delete;
 
   void CreateExtra (CORBA::ULong length,
-                    ServerSequence_out seq);
-
-  void DeleteExtra (const ServerSequence &seq);
+                    ServerSequence_out seq) override;
+  void DeleteExtra (ServerSequence const &seq) override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  void shutdown ();
+  void shutdown () override;
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
-  /// Our root POA
   PortableServer::POA_var root_poa_;
-
-  /// The ORB on which we are running
   CORBA::ORB_var orb_;
 };
 
-/// Ctor
 ServerServant::ServerServant (PortableServer::POA_ptr poa,
                               CORBA::ORB_ptr orb)
-  :root_poa_ (PortableServer::POA::_duplicate (poa)),
-   orb_ (CORBA::ORB::_duplicate (orb))
+  : root_poa_ (PortableServer::POA::_duplicate (poa))
+  , orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
-/// Servant implementations
 void
 ServerServant::CreateExtra (CORBA::ULong len,
                             ServerSequence_out seq)
@@ -62,9 +60,8 @@ ServerServant::CreateExtra (CORBA::ULong len,
                                        this->orb_.in ()),
                         CORBA::NO_MEMORY ());
 
-      PortableServer::ObjectId_var id =
-        this->root_poa_->activate_object (servant);
-      CORBA::Object_var object = this->root_poa_->id_to_reference (id.in ());
+      PortableServer::ObjectId_var const id = this->root_poa_->activate_object (servant);
+      CORBA::Object_var const object = this->root_poa_->id_to_reference (id.in ());
       (*seq)[cnt] = Server::_narrow (object.in ());
     }
 
@@ -72,9 +69,8 @@ ServerServant::CreateExtra (CORBA::ULong len,
               "(%P|%t) Returned from CreateExtra ()\n"));
 }
 
-
 void
-ServerServant::DeleteExtra (const ServerSequence &seq)
+ServerServant::DeleteExtra (ServerSequence const &seq)
 {
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) Deleting %d sequences\n", seq.length ()));
@@ -106,11 +102,13 @@ ServerServant::shutdown ()
   this->orb_->shutdown (false);
 }
 
-/******************************************************/
-const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
+struct Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
   int c;
@@ -119,7 +117,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
 
       case '?':
@@ -136,16 +134,18 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
-
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   try
     {
       // Initialize the broker
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) == -1)
+      if (parse_args (argc, argv, options) == -1)
+      {
         return -1;
+      }
 
       CORBA::Object_var vRootPOABase =
         orb->resolve_initial_references ("RootPOA");
@@ -154,9 +154,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (vRootPOABase.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                            1);
+        }
 
       PortableServer::POAManager_ptr pRootPOAManager =
         root_poa->the_POAManager ();
@@ -184,30 +186,25 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->object_to_string (server.in ());
 
       // Output the IOR to the <ior_output_file>
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s",
-                           ior_output_file),
-                          1);
-      ACE_OS::fprintf (output_file, "%s", obj_ref.in ());
-      ACE_OS::fclose (output_file);
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+        if (!output_file)
+          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), 1);
+        ACE_OS::fprintf (output_file.get (), "%s", obj_ref.in ());
+      }
 
       pRootPOAManager->activate ();
 
       orb->run ();
-
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
-
       root_poa->destroy (true, true);
-
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
     }
-
   return 0;
 }

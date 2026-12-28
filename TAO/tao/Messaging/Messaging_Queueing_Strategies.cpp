@@ -10,7 +10,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
-// ****************************************************************
 
   #if (TAO_HAS_BUFFERING_CONSTRAINT_POLICY == 1)
 
@@ -26,7 +25,7 @@ namespace TAO
     size_t msg_count,
     size_t total_bytes,
     bool &must_flush,
-    const ACE_Time_Value &current_deadline,
+    ACE_Time_Value const &current_deadline,
     bool &set_timer,
     ACE_Time_Value &new_deadline) const
   {
@@ -37,25 +36,24 @@ namespace TAO
 
     try
       {
-        CORBA::Policy_var bcp_policy =
+        CORBA::Policy_var const bcp_policy =
           stub->get_cached_policy (TAO_CACHED_POLICY_BUFFERING_CONSTRAINT);
 
-        TAO::BufferingConstraintPolicy_var bcpv =
+        TAO::BufferingConstraintPolicy_var const bcpv =
           TAO::BufferingConstraintPolicy::_narrow (bcp_policy.in ());
 
-        TAO_Buffering_Constraint_Policy* bcp =
+        TAO_Buffering_Constraint_Policy * const bcp =
           dynamic_cast<TAO_Buffering_Constraint_Policy *> (bcpv.in ());
-        if (bcp == 0)
+        if (bcp == nullptr)
           {
             return true;
           }
         bcp->get_buffering_constraint (buffering_constraint);
       }
-    catch (const ::CORBA::Exception&)
+    catch (::CORBA::Exception const &)
       {
         return true;
       }
-
 
     if (buffering_constraint.mode == TAO::BUFFER_FLUSH)
       {
@@ -63,7 +61,7 @@ namespace TAO
         return true;
       }
 
-    bool constraints_reached = false;
+    bool constraints_reached {};
 
     if (ACE_BIT_ENABLED (buffering_constraint.mode,
                          TAO::BUFFER_MESSAGE_COUNT)
@@ -92,8 +90,8 @@ namespace TAO
 
   bool
   Eager_Transport_Queueing_Strategy::timer_check (
-    const TAO::BufferingConstraint &buffering_constraint,
-    const ACE_Time_Value &current_deadline,
+    TAO::BufferingConstraint const &buffering_constraint,
+    ACE_Time_Value const &current_deadline,
     bool &set_timer,
     ACE_Time_Value &new_deadline) const
   {
@@ -107,7 +105,7 @@ namespace TAO
 
     // Compute the next deadline...
     ACE_Time_Value const now = ACE_OS::gettimeofday ();
-    ACE_Time_Value timeout =
+    ACE_Time_Value const timeout =
       this->time_conversion (buffering_constraint.timeout);
     new_deadline = now + timeout;
 
@@ -143,15 +141,13 @@ namespace TAO
 
   ACE_Time_Value
   Eager_Transport_Queueing_Strategy::time_conversion (
-    const TimeBase::TimeT &time) const
+    TimeBase::TimeT const &time) const
   {
-    TimeBase::TimeT seconds = time / 10000000u;
-    TimeBase::TimeT microseconds = (time % 10000000u) / 10;
+    TimeBase::TimeT const seconds = time / 10000000u;
+    TimeBase::TimeT const microseconds = (time % 10000000u) / 10;
     return ACE_Time_Value (ACE_U64_TO_U32 (seconds),
                            ACE_U64_TO_U32 (microseconds));
   }
-
-// ****************************************************************
 
   bool
   Delayed_Transport_Queueing_Strategy::must_queue (bool queue_empty) const
@@ -161,7 +157,6 @@ namespace TAO
   }
 
   #endif /* TAO_HAS_BUFFERING_CONSTRAINT_POLICY == 1 */
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

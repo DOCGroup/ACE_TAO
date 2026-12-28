@@ -54,35 +54,23 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
       }
 }
 
-// ----------------------------------------
-
 // Our Reactor Singleton.
-typedef ACE_Singleton<ACE_Reactor, ACE_Null_Mutex>
-REACTOR;
+using REACTOR = ACE_Singleton<ACE_Reactor, ACE_Null_Mutex>;
 
 // Our Options Singleton.
-typedef ACE_Singleton<Options, ACE_Null_Mutex>
-OPTIONS;
+using OPTIONS = ACE_Singleton<Options, ACE_Null_Mutex>;
 
 // Our ACE_Test_and_Set Singleton.
-typedef ACE_Singleton<ACE_Test_and_Set <ACE_Null_Mutex, sig_atomic_t>, ACE_Null_Mutex>
-QUIT_HANDLER;
-
-// ----------------------------------------
+using QUIT_HANDLER = ACE_Singleton<ACE_Test_and_Set<ACE_Null_Mutex, sig_atomic_t>, ACE_Null_Mutex>;
 
 // Specialize a Logging Acceptor.
-typedef ACE_Acceptor <Logging_Handler, ACE_SOCK_ACCEPTOR>
-Logging_Acceptor;
+using Logging_Acceptor = ACE_Acceptor<Logging_Handler, ACE_SOCK_ACCEPTOR>;
 
-// Default constructor.
-
-Logging_Handler::Logging_Handler ()
-{
-}
+Logging_Handler::Logging_Handler () = default;
 
 int
-Logging_Handler::handle_timeout (const ACE_Time_Value &,
-                                 const void *arg)
+Logging_Handler::handle_timeout (ACE_Time_Value const &,
+                                 void const *arg)
 {
 #if defined (ACE_NDEBUG)
   ACE_UNUSED_ARG (arg);
@@ -119,9 +107,7 @@ Logging_Handler::handle_input (ACE_HANDLE)
   ACE_CDR::Boolean byte_order;
   ACE_CDR::ULong length;
 
-  ssize_t count = ACE::recv_n (this->peer ().get_handle (),
-                               header->wr_ptr (),
-                               8);
+  ssize_t const count = ACE::recv_n (this->peer ().get_handle (), header->wr_ptr (), 8);
   switch (count)
     {
       // Handle shutdown and error cases.
@@ -193,7 +179,9 @@ Logging_Handler::open (void *)
   ACE_INET_Addr addr;
 
   if (this->peer ().get_remote_addr (addr) == -1)
+  {
     return -1;
+  }
   else
     {
       ACE_OS::strncpy (this->peer_name_,
@@ -234,16 +222,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (peer_acceptor.open
       (ACE_INET_Addr (OPTIONS::instance ()->port ()),
        REACTOR::instance ()) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("open")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("open")), -1);
+    }
 
   // Register QUIT_HANDLER to receive SIGINT commands.  When received,
   // QUIT_HANDLER becomes "set" and thus, the event loop below will
   // exit.
   else if (REACTOR::instance ()->register_handler
            (SIGINT, QUIT_HANDLER::instance ()) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("registering service with ACE_Reactor\n")),
                       -1);
+  }
 
   // Run forever, performing logging service.
 
@@ -252,7 +244,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Perform logging service until QUIT_HANDLER receives SIGINT.
   while (QUIT_HANDLER::instance ()->is_set () == 0)
+  {
     REACTOR::instance ()->handle_events ();
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) shutting down server logging daemon\n")));
@@ -265,5 +259,4 @@ ACE_SINGLETON_TEMPLATE_INSTANTIATE(ACE_Singleton, Options, ACE_Null_Mutex);
 #define ACE_Test_and_Set_type \
   ACE_Test_and_Set<ACE_Null_Mutex, sig_atomic_t>
 ACE_SINGLETON_TEMPLATE_INSTANTIATE(ACE_Singleton, ACE_Test_and_Set_type, ACE_Null_Mutex);
-
 

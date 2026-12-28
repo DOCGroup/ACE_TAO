@@ -1,17 +1,11 @@
-// -*- C++ -*-
-
 #include "Server_ORBInitializer.h"
 #include "server_interceptor.h"
-
-Server_ORBInitializer::Server_ORBInitializer ()
-{
-}
 
 void
 Server_ORBInitializer::pre_init (
     PortableInterceptor::ORBInitInfo_ptr)
 {
-        // No Op
+  // No Op
 }
 
 void
@@ -23,8 +17,7 @@ Server_ORBInitializer::post_init (
                     Echo_Server_Request_Interceptor,
                     CORBA::NO_MEMORY ());
 
-  PortableInterceptor::ServerRequestInterceptor_var interceptor =
-    this->server_interceptor_;
+  PortableInterceptor::ServerRequestInterceptor_var const interceptor = this->server_interceptor_;
 
   info->add_server_request_interceptor (interceptor.in ());
 }

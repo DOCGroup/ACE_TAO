@@ -71,13 +71,7 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
 
-/*
- * Constructors
- */
-UTL_Indenter::UTL_Indenter ()
-  : pd_indent_level (0)
-{
-}
+#include <cstdio>
 
 // Reset indentation level.
 void
@@ -86,14 +80,12 @@ UTL_Indenter::reset ()
   this->pd_indent_level = 0;
 }
 
-// Increase indentation level.
 void
 UTL_Indenter::increase ()
 {
   ++this->pd_indent_level;
 }
 
-// Decrease indentation level.
 void
 UTL_Indenter::decrease ()
 {
@@ -107,7 +99,7 @@ UTL_Indenter::decrease ()
 void
 UTL_Indenter::skip_to (ACE_OSTREAM_TYPE &o)
 {
-  for (long i = 0; i < this->pd_indent_level; ++i)
+  for (long i {}; i < this->pd_indent_level; ++i)
     {
       o << "  ";
     }
@@ -117,10 +109,10 @@ UTL_Indenter::skip_to (ACE_OSTREAM_TYPE &o)
 void
 UTL_Indenter::skip_to (FILE *fp)
 {
-  for (long i = 0; i < this->pd_indent_level; ++i)
+  for (long i {}; i < this->pd_indent_level; ++i)
     {
-      ACE_OS::fprintf (fp,
-                       "  ");
+      std::fprintf (fp,
+                    "  ");
     }
 }
 

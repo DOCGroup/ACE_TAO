@@ -1,6 +1,4 @@
-//------------------------------------------------------------
 // TAO_FlowSpec_Entry
-//------------------------------------------------------------
 
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Log_Macros.h"
@@ -17,11 +15,10 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// constructor.
 TAO_FlowSpec_Entry::TAO_FlowSpec_Entry ()
-  :address_ (0),
+  :address_ (nullptr),
    clean_up_address_ (0),
-   control_address_ (0),
+   control_address_ (nullptr),
    clean_up_control_address_ (0),
    address_str_ (),
    format_ (),
@@ -35,30 +32,29 @@ TAO_FlowSpec_Entry::TAO_FlowSpec_Entry ()
    entry_ (),
    is_multicast_ (0),
    delete_peer_addr_ (false),
-   peer_addr_ (0),
-   local_sec_addr_ (0),
+   peer_addr_ (nullptr),
+   local_sec_addr_ (nullptr),
    num_local_sec_addrs_ (0),
-   peer_sec_addr_ (0),
+   peer_sec_addr_ (nullptr),
    num_peer_sec_addrs_ (0),
-   peer_control_addr_ (0),
-   local_addr_ (0),
-   local_control_addr_ (0),
-   transport_ (0),
-   control_transport_ (0),
-   handler_ (0),
-   control_handler_ (0),
-   protocol_object_ (0),
-   control_protocol_object_ (0),
+   peer_control_addr_ (nullptr),
+   local_addr_ (nullptr),
+   local_control_addr_ (nullptr),
+   transport_ (nullptr),
+   control_transport_ (nullptr),
+   handler_ (nullptr),
+   control_handler_ (nullptr),
+   protocol_object_ (nullptr),
+   control_protocol_object_ (nullptr),
    role_ (TAO_AV_INVALID_ROLE)
 {
 }
 
-// constructor.
-TAO_FlowSpec_Entry::TAO_FlowSpec_Entry (const char *flowname,
-                                        const char *direction,
-                                        const char *format_name,
-                                        const char *flow_protocol,
-                                        const char *carrier_protocol,
+TAO_FlowSpec_Entry::TAO_FlowSpec_Entry (char const *flowname,
+                                        char const *direction,
+                                        char const *format_name,
+                                        char const *flow_protocol,
+                                        char const *carrier_protocol,
                                         ACE_Addr *fwd_address,
                                         //ACE_Addr *peer_address,
                                         ACE_Addr *control_address)
@@ -76,20 +72,20 @@ TAO_FlowSpec_Entry::TAO_FlowSpec_Entry (const char *flowname,
    entry_ (),
    is_multicast_ (0),
    delete_peer_addr_ (false),
-   peer_addr_ (0),
-   local_sec_addr_ (0),
+   peer_addr_ (nullptr),
+   local_sec_addr_ (nullptr),
    num_local_sec_addrs_ (0),
-   peer_sec_addr_ (0),
+   peer_sec_addr_ (nullptr),
    num_peer_sec_addrs_ (0),
-   peer_control_addr_ (0),
-   local_addr_ (0),
-   local_control_addr_ (0),
-   transport_ (0),
-   control_transport_ (0),
-   handler_ (0),
-   control_handler_ (0),
-   protocol_object_ (0),
-   control_protocol_object_ (0),
+   peer_control_addr_ (nullptr),
+   local_addr_ (nullptr),
+   local_control_addr_ (nullptr),
+   transport_ (nullptr),
+   control_transport_ (nullptr),
+   handler_ (nullptr),
+   control_handler_ (nullptr),
+   protocol_object_ (nullptr),
+   control_protocol_object_ (nullptr),
    role_ (TAO_AV_INVALID_ROLE)
 {
   this->set_protocol ();
@@ -97,14 +93,14 @@ TAO_FlowSpec_Entry::TAO_FlowSpec_Entry (const char *flowname,
   this->parse_flow_protocol_string (this->flow_protocol_.c_str());
 }
 
-TAO_FlowSpec_Entry::TAO_FlowSpec_Entry (const char *flowname,
-                                        const char *direction,
-                                        const char *format_name,
-                                        const char *flow_protocol,
-                                        const char *address)
-  :address_ (0),
+TAO_FlowSpec_Entry::TAO_FlowSpec_Entry (char const *flowname,
+                                        char const *direction,
+                                        char const *format_name,
+                                        char const *flow_protocol,
+                                        char const *address)
+  :address_ (nullptr),
    clean_up_address_ (0),
-   control_address_ (0),
+   control_address_ (nullptr),
    clean_up_control_address_ (0),
    address_str_ ( address ),
    format_ ( format_name ),
@@ -115,20 +111,20 @@ TAO_FlowSpec_Entry::TAO_FlowSpec_Entry (const char *flowname,
    use_flow_protocol_ (0),
    entry_ (),
    is_multicast_ (0),
-   peer_addr_ (0),
-   local_sec_addr_ (0),
+   peer_addr_ (nullptr),
+   local_sec_addr_ (nullptr),
    num_local_sec_addrs_ (0),
-   peer_sec_addr_ (0),
+   peer_sec_addr_ (nullptr),
    num_peer_sec_addrs_ (0),
-   peer_control_addr_ (0),
-   local_addr_ (0),
-   local_control_addr_ (0),
-   transport_ (0),
-   control_transport_ (0),
-   handler_ (0),
-   control_handler_ (0),
-   protocol_object_ (0),
-   control_protocol_object_ (0),
+   peer_control_addr_ (nullptr),
+   local_addr_ (nullptr),
+   local_control_addr_ (nullptr),
+   transport_ (nullptr),
+   control_transport_ (nullptr),
+   handler_ (nullptr),
+   control_handler_ (nullptr),
+   protocol_object_ (nullptr),
+   control_protocol_object_ (nullptr),
    role_ (TAO_AV_INVALID_ROLE)
 {
   this->parse_flow_protocol_string (this->flow_protocol_.c_str() );
@@ -136,7 +132,6 @@ TAO_FlowSpec_Entry::TAO_FlowSpec_Entry (const char *flowname,
   this->set_direction (direction);
 }
 
-// Destructor.
 TAO_FlowSpec_Entry::~TAO_FlowSpec_Entry ()
 {
   if (this->delete_peer_addr_)
@@ -146,7 +141,7 @@ TAO_FlowSpec_Entry::~TAO_FlowSpec_Entry ()
     delete address_;
   if (this->clean_up_control_address_)
     delete control_address_;
-  if (local_control_addr_ != 0)
+  if (local_control_addr_ != nullptr)
     delete local_control_addr_;
 }
 
@@ -155,28 +150,47 @@ TAO_FlowSpec_Entry::set_protocol ()
 {
   if (!this->use_flow_protocol_)
     {
-      if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str(),"TCP") == 0)
-        this->protocol_ = TAO_AV_Core::TAO_AV_TCP;
-      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str(),"SCTP_SEQ") == 0)
+      if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str (), "TCP") == 0)
+        {
+          this->protocol_ = TAO_AV_Core::TAO_AV_TCP;
+        }
+      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str (), "SCTP_SEQ") == 0)
+        {
           this->protocol_ = TAO_AV_Core::TAO_AV_SCTP_SEQ;
-      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str(),"UDP") == 0)
+        }
+      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str (), "UDP") == 0)
+        {
           this->protocol_ = TAO_AV_Core::TAO_AV_UDP;
-      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str(),"QoS_UDP") == 0)
-        this->protocol_ = TAO_AV_Core::TAO_AV_QOS_UDP;
-      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str(),"AAL5") == 0)
-        this->protocol_ = TAO_AV_Core::TAO_AV_AAL5;
-      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str(),"AAL3_4") == 0)
-        this->protocol_ = TAO_AV_Core::TAO_AV_AAL3_4;
-      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str(),"AAL1") == 0)
-        this->protocol_ = TAO_AV_Core::TAO_AV_AAL1;
-      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str(),"RTP/UDP") == 0){
-        this->protocol_ = TAO_AV_Core::TAO_AV_UDP;
-        flow_protocol_ = "RTP";
-      }
-      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str(),"RTP/AAL5") == 0)
-        this->protocol_ = TAO_AV_Core::TAO_AV_RTP_AAL5;
-      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str(),"IPX") == 0)
-        this->protocol_ = TAO_AV_Core::TAO_AV_IPX;
+        }
+      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str (), "QoS_UDP") == 0)
+        {
+          this->protocol_ = TAO_AV_Core::TAO_AV_QOS_UDP;
+        }
+      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str (), "AAL5") == 0)
+        {
+          this->protocol_ = TAO_AV_Core::TAO_AV_AAL5;
+        }
+      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str (), "AAL3_4") == 0)
+        {
+          this->protocol_ = TAO_AV_Core::TAO_AV_AAL3_4;
+        }
+      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str (), "AAL1") == 0)
+        {
+          this->protocol_ = TAO_AV_Core::TAO_AV_AAL1;
+        }
+      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str (), "RTP/UDP") == 0)
+        {
+          this->protocol_ = TAO_AV_Core::TAO_AV_UDP;
+          flow_protocol_ = "RTP";
+        }
+      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str (), "RTP/AAL5") == 0)
+        {
+          this->protocol_ = TAO_AV_Core::TAO_AV_RTP_AAL5;
+        }
+      else if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str (), "IPX") == 0)
+        {
+          this->protocol_ = TAO_AV_Core::TAO_AV_IPX;
+        }
       else
         {
           this->protocol_ = TAO_AV_Core::TAO_AV_NOPROTOCOL;
@@ -191,7 +205,10 @@ TAO_FlowSpec_Entry::set_protocol ()
             {
               this->protocol_ = TAO_AV_Core::TAO_AV_SFP_UDP;
             }
-          else this->protocol_ = TAO_AV_Core::TAO_AV_USERDEFINED_UDP;
+          else
+          {
+            this->protocol_ = TAO_AV_Core::TAO_AV_USERDEFINED_UDP;
+          }
         }
       else
         {
@@ -200,15 +217,19 @@ TAO_FlowSpec_Entry::set_protocol ()
         }
     }
 
-  if (this->address_ != 0)
+  if (this->address_ != nullptr)
     {
       if (TAO_debug_level > 0)
+      {
         ORBSVCS_DEBUG ((LM_DEBUG, "TAO_FlowSpec_Entry::set_protocol address is not 0\n"));
+      }
       ACE_INET_Addr *inet_addr = dynamic_cast<ACE_INET_Addr*> (this->address_);
       ACE_TCHAR buf[BUFSIZ];
       inet_addr->addr_to_string (buf,BUFSIZ);
       if (TAO_debug_level > 0)
+      {
         ORBSVCS_DEBUG ((LM_DEBUG,"TAO_FlowSpec_Entry::set_protocol:%s %x\n",buf, inet_addr->get_ip_address ()));
+      }
       if (IN_CLASSD (inet_addr->get_ip_address ()))
         {
           this->is_multicast_ = 1;
@@ -235,25 +256,33 @@ TAO_FlowSpec_Entry::set_protocol ()
 }
 
 int
-TAO_FlowSpec_Entry::parse_address (const char *address,
+TAO_FlowSpec_Entry::parse_address (char const *address,
                                    TAO_AV_Core::Flow_Component flow_comp)
 {
   if (TAO_debug_level > 0)
+  {
     ORBSVCS_DEBUG ((LM_DEBUG, "TAO_FlowSpec_Entry::parse_address [%C]\n", address));
+  }
 
-  if (address == 0)
+  if (address == nullptr)
+  {
     return 0;
+  }
   if (ACE_OS::strcmp (address,"") == 0)
+  {
     return 0;
+  }
   TAO_Tokenizer protocol_tokenizer (address,'=');
 
   this->carrier_protocol_ = protocol_tokenizer[0];
 
   int result = this->set_protocol ();
   if (result < 0)
+  {
     return result;
+  }
 
-  if (protocol_tokenizer [1] != 0)
+  if (protocol_tokenizer [1] != nullptr)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
                   "Protocol tokenixer is not null\n"));
@@ -274,7 +303,7 @@ TAO_FlowSpec_Entry::parse_address (const char *address,
                 {
                   addr += addr_token [0];
                   ACE_NEW_RETURN (local_sec_addr_, char* [addr_token.num_tokens () - 1],-1);
-                  for (int j = 1; j <= addr_token.num_tokens () - 1; j++)
+                  for (int j = 1; j <= addr_token.num_tokens () - 1; ++j)
                     {
                       ORBSVCS_DEBUG ((LM_DEBUG,
                                   "adding addresses to sequence %s\n",
@@ -285,8 +314,10 @@ TAO_FlowSpec_Entry::parse_address (const char *address,
                   num_local_sec_addrs_ = addr_token.num_tokens () - 1;
                 }
             }
-          else addr += protocol_tokenizer[1];
-
+          else
+          {
+            addr += protocol_tokenizer[1];
+          }
 
           switch (this->protocol_)
             {
@@ -299,7 +330,9 @@ TAO_FlowSpec_Entry::parse_address (const char *address,
             case TAO_AV_Core::TAO_AV_QOS_UDP:
               {
                 if (flow_comp == TAO_AV_Core::TAO_AV_DATA)
+                {
                   this->address_str_ = addr;
+                }
                 ACE_INET_Addr *inet_addr;
                 ACE_NEW_RETURN (inet_addr,
                                 ACE_INET_Addr (addr.c_str() ),
@@ -318,7 +351,9 @@ TAO_FlowSpec_Entry::parse_address (const char *address,
                 if (IN_CLASSD (inet_addr->get_ip_address ()))
                   {
                     if (TAO_debug_level > 0)
+                    {
                       ORBSVCS_DEBUG ((LM_DEBUG, "TAO_FlowSpec_Entry::parse_address is multicast\n"));
+                    }
 
                     this->is_multicast_ = 1;
                     switch (this->protocol_)
@@ -342,7 +377,10 @@ TAO_FlowSpec_Entry::parse_address (const char *address,
               }
               break;
             default:
-              if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"ATM support not added yet\n"));
+              if (TAO_debug_level > 0)
+                {
+                  ORBSVCS_DEBUG ((LM_DEBUG,"ATM support not added yet\n"));
+                }
             }
         }
       else
@@ -367,7 +405,7 @@ TAO_FlowSpec_Entry::parse_address (const char *address,
               if (port_tokenizer.num_tokens () - 1 != 0)
                 {
                   ACE_NEW_RETURN (local_sec_addr_, char* [port_tokenizer.num_tokens () - 1],-1);
-                  for (int j = 1; j <= port_tokenizer.num_tokens () - 1; j++)
+                  for (int j = 1; j <= port_tokenizer.num_tokens () - 1; ++j)
                     {
                       ORBSVCS_DEBUG ((LM_DEBUG,
                                   "adding addresses to sequence %s\n",
@@ -388,7 +426,7 @@ TAO_FlowSpec_Entry::parse_address (const char *address,
             {
               control_addr += address_tokenizer[0];
               control_addr += ":";
-              if (port_tokenizer[1] != 0)
+              if (port_tokenizer[1] != nullptr)
                 control_addr += port_tokenizer[1];
               else
                 control_addr += control_port_str;
@@ -425,7 +463,9 @@ TAO_FlowSpec_Entry::parse_address (const char *address,
                 if (IN_CLASSD (inet_addr->get_ip_address ()))
                   {
                     if (TAO_debug_level > 0)
+                    {
                       ORBSVCS_DEBUG ((LM_DEBUG, "TAO_FlowSpec_Entry::parse_address is multicast\n"));
+                    }
 
                     this->is_multicast_ = 1;
                     switch (this->protocol_)
@@ -449,7 +489,10 @@ TAO_FlowSpec_Entry::parse_address (const char *address,
               }
               break;
             default:
-              if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"ATM support not added yet\n"));
+              if (TAO_debug_level > 0)
+                {
+                  ORBSVCS_DEBUG ((LM_DEBUG,"ATM support not added yet\n"));
+                }
             }
         }
     }
@@ -461,20 +504,22 @@ TAO_FlowSpec_Entry::parse_address (const char *address,
 char *
 TAO_FlowSpec_Entry::get_local_addr_str ()
 {
-  if (this->local_addr_ == 0)
-    return 0;
+  if (this->local_addr_ == nullptr)
+  {
+    return nullptr;
+  }
 
   switch (this->local_addr_->get_type ())
     {
     case AF_INET:
       {
-        ACE_TCHAR *buf = 0;
+        ACE_TCHAR *buf = nullptr;
         ACE_NEW_RETURN (buf,
                         ACE_TCHAR [BUFSIZ],
                         0);
 
         ACE_INET_Addr *inet_addr = dynamic_cast<ACE_INET_Addr *> (this->local_addr_);
-        inet_addr->addr_to_string (buf,BUFSIZ);
+        inet_addr->addr_to_string (buf, BUFSIZ);
         ACE_CString cstring (ACE_TEXT_ALWAYS_CHAR(buf), 0, false);
 
         return cstring.rep ();
@@ -484,21 +529,16 @@ TAO_FlowSpec_Entry::get_local_addr_str ()
     }
 }
 
-//------------------------------------------------------------
 // TAO_Forward_FlowSpec_Entry
-//------------------------------------------------------------
 
-// default constructor.
-TAO_Forward_FlowSpec_Entry::TAO_Forward_FlowSpec_Entry ()
-{
-}
+TAO_Forward_FlowSpec_Entry::TAO_Forward_FlowSpec_Entry () = default;
 
 // constructor to construct the entry from the arguments.
-TAO_Forward_FlowSpec_Entry::TAO_Forward_FlowSpec_Entry (const char *flowname,
-                                                        const char *direction,
-                                                        const char *format_name ,
-                                                        const char *flow_protocol ,
-                                                        const char *carrier_protocol ,
+TAO_Forward_FlowSpec_Entry::TAO_Forward_FlowSpec_Entry (char const *flowname,
+                                                        char const *direction,
+                                                        char const *format_name ,
+                                                        char const *flow_protocol ,
+                                                        char const *carrier_protocol ,
                                                         ACE_Addr *address,
                                                         ACE_Addr *control_address )
   :TAO_FlowSpec_Entry (flowname,
@@ -511,12 +551,11 @@ TAO_Forward_FlowSpec_Entry::TAO_Forward_FlowSpec_Entry (const char *flowname,
 {
 }
 
-// constructor to construct the entry from the arguments.
-TAO_Forward_FlowSpec_Entry::TAO_Forward_FlowSpec_Entry (const char *flowname,
-                                                        const char *direction,
-                                                        const char *format_name ,
-                                                        const char *flow_protocol ,
-                                                        const char *address )
+TAO_Forward_FlowSpec_Entry::TAO_Forward_FlowSpec_Entry (char const *flowname,
+                                                        char const *direction,
+                                                        char const *format_name ,
+                                                        char const *flow_protocol ,
+                                                        char const *address )
   :TAO_FlowSpec_Entry (flowname,
                        direction,
                        format_name,
@@ -525,36 +564,39 @@ TAO_Forward_FlowSpec_Entry::TAO_Forward_FlowSpec_Entry (const char *flowname,
 {
 }
 
-TAO_Forward_FlowSpec_Entry::~TAO_Forward_FlowSpec_Entry ()
-{
-}
+TAO_Forward_FlowSpec_Entry::~TAO_Forward_FlowSpec_Entry () = default;
 
 int
-TAO_Forward_FlowSpec_Entry::parse (const char *flowSpec_entry)
+TAO_Forward_FlowSpec_Entry::parse (char const *flowSpec_entry)
 {
   TAO_Tokenizer tokenizer (flowSpec_entry,'\\');
 
   this->flowname_ = tokenizer [TAO_AV_FLOWNAME];
 
   if (TAO_debug_level > 0)
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "TAO_Forward_FlowSpec_Entry::parse [%C]\n",
-                  flowSpec_entry));
-
-  if (tokenizer [TAO_AV_DIRECTION] != 0)
-    this->set_direction (tokenizer [TAO_AV_DIRECTION]);
-
-  if (tokenizer [TAO_AV_FORMAT] != 0)
-    this->format_ = tokenizer [TAO_AV_FORMAT];
-
-  if (tokenizer [TAO_AV_ADDRESS] != 0)
-    if (this->parse_address (tokenizer [TAO_AV_ADDRESS], TAO_AV_Core::TAO_AV_BOTH) < 0)
-      return -1;
-
-  if (tokenizer [TAO_AV_PEER_ADDR] != 0)
     {
-      ACE_INET_Addr *addr = 0;
+    ORBSVCS_DEBUG ((LM_DEBUG, "TAO_Forward_FlowSpec_Entry::parse [%C]\n", flowSpec_entry));
+    }
 
+  if (tokenizer [TAO_AV_DIRECTION] != nullptr)
+  {
+    this->set_direction (tokenizer [TAO_AV_DIRECTION]);
+  }
+
+  if (tokenizer [TAO_AV_FORMAT] != nullptr)
+  {
+    this->format_ = tokenizer [TAO_AV_FORMAT];
+  }
+
+  if (tokenizer[TAO_AV_ADDRESS] != nullptr)
+    if (this->parse_address (tokenizer [TAO_AV_ADDRESS], TAO_AV_Core::TAO_AV_BOTH) < 0)
+    {
+      return -1;
+    }
+
+  if (tokenizer [TAO_AV_PEER_ADDR] != nullptr)
+    {
+      ACE_INET_Addr *addr {};
 
       if (this->protocol_ == TAO_AV_Core::TAO_AV_SCTP_SEQ)
         {
@@ -571,7 +613,7 @@ TAO_Forward_FlowSpec_Entry::parse (const char *flowSpec_entry)
                               0);
 
               ACE_NEW_RETURN (peer_sec_addr_, char* [addr_token.num_tokens () - 1],-1);
-              for (int j = 1; j <= addr_token.num_tokens () - 1; j++)
+              for (int j = 1; j <= addr_token.num_tokens () - 1; ++j)
                 {
                   ORBSVCS_DEBUG ((LM_DEBUG,
                               "adding addresses to sequence %s\n",
@@ -598,9 +640,11 @@ TAO_Forward_FlowSpec_Entry::parse (const char *flowSpec_entry)
                   buf));
     }
 
-  if (tokenizer [TAO_AV_FLOW_PROTOCOL] != 0)
-    if (this->parse_flow_protocol_string (tokenizer [TAO_AV_FLOW_PROTOCOL]) < 0)
-      return -1;
+  if (tokenizer[TAO_AV_FLOW_PROTOCOL] != nullptr)
+    if (this->parse_flow_protocol_string (tokenizer[TAO_AV_FLOW_PROTOCOL]) < 0)
+      {
+        return -1;
+      }
 
   return 0;
 }
@@ -609,7 +653,9 @@ TAO_FlowSpec_Entry::Role
 TAO_Forward_FlowSpec_Entry::role ()
 {
   if (this->role_ != TAO_AV_INVALID_ROLE)
+  {
     return this->role_;
+  }
 
   switch (this->direction_)
     {
@@ -624,17 +670,19 @@ TAO_Forward_FlowSpec_Entry::role ()
     }
 }
 
-const char *
+char const *
 TAO_Forward_FlowSpec_Entry::entry_to_string ()
 {
   if (this->flowname_.length() == 0)
+  {
     return "";
+  }
 
   ACE_TCHAR address [BUFSIZ];
   ACE_CString address_str;
   ACE_CString peer_address_str;
 
-  if (this->address_ != 0)
+  if (this->address_ != nullptr)
     {
       switch (this->protocol_)
         {
@@ -671,16 +719,14 @@ TAO_Forward_FlowSpec_Entry::entry_to_string ()
               address_str += this->local_sec_addr_ [i];
             }
         }
-
     }
   else
     {
       address_str = this->carrier_protocol_;
     }
 
-
-  if ( (this->address_ != 0) &&
-       (this->control_address_ == 0) &&
+  if ( (this->address_ != nullptr) &&
+       (this->control_address_ == nullptr) &&
        (ACE_OS::strncasecmp (this->flow_protocol_.c_str(), "RTP", 3) == 0))
     {
       u_short control_port;
@@ -713,8 +759,7 @@ TAO_Forward_FlowSpec_Entry::entry_to_string ()
         }
     }
 
-
-  if (this->peer_addr_ != 0)
+  if (this->peer_addr_ != nullptr)
     {
       switch (this->protocol_)
         {
@@ -755,10 +800,9 @@ TAO_Forward_FlowSpec_Entry::entry_to_string ()
                   peer_address_str += this->peer_sec_addr_ [i];
                 }
             }
-
     }
 
-  if (this->control_address_ != 0)
+  if (this->control_address_ != nullptr)
     {
       u_short control_port = 0;
 
@@ -800,35 +844,35 @@ TAO_Forward_FlowSpec_Entry::entry_to_string ()
   this->entry_ += "\\";
   this->entry_ += address_str;
 
-  if (this->peer_addr_ != 0)
+  if (this->peer_addr_ != nullptr)
     {
       this->entry_ += "\\";
       this->entry_ += peer_address_str;
     }
-  else ORBSVCS_DEBUG ((LM_DEBUG,
-                   "No peer address specified\n"));
+  else
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                     "No peer address specified\n"));
+    }
 
   if (TAO_debug_level > 0)
+  {
     ORBSVCS_DEBUG ((LM_DEBUG,"Forward entry_to_string: entry = %C\n",this->entry_.c_str()));
+  }
 
   return this->entry_.c_str();
 }
 
-//------------------------------------------------------------
 // TAO_Reverse_FlowSpec_Entry
-//------------------------------------------------------------
 
-//default constructor.
-TAO_Reverse_FlowSpec_Entry::TAO_Reverse_FlowSpec_Entry ()
-{
-}
+TAO_Reverse_FlowSpec_Entry::TAO_Reverse_FlowSpec_Entry () = default;
 
 // constructor to construct an entry from the arguments.
-TAO_Reverse_FlowSpec_Entry::TAO_Reverse_FlowSpec_Entry (const char *flowname,
-                                                        const char *direction,
-                                                        const char *format_name ,
-                                                        const char *flow_protocol ,
-                                                        const char *carrier_protocol,
+TAO_Reverse_FlowSpec_Entry::TAO_Reverse_FlowSpec_Entry (char const *flowname,
+                                                        char const *direction,
+                                                        char const *format_name ,
+                                                        char const *flow_protocol ,
+                                                        char const *carrier_protocol,
                                                         ACE_Addr *address,
                                                         ACE_Addr *control_address )
   :TAO_FlowSpec_Entry (flowname,
@@ -841,12 +885,11 @@ TAO_Reverse_FlowSpec_Entry::TAO_Reverse_FlowSpec_Entry (const char *flowname,
 {
 }
 
-// constructor to construct an entry from the arguments.
-TAO_Reverse_FlowSpec_Entry::TAO_Reverse_FlowSpec_Entry (const char *flowname,
-                                                        const char *direction,
-                                                        const char *format_name ,
-                                                        const char *flow_protocol ,
-                                                        const char *address)
+TAO_Reverse_FlowSpec_Entry::TAO_Reverse_FlowSpec_Entry (char const *flowname,
+                                                        char const *direction,
+                                                        char const *format_name ,
+                                                        char const *flow_protocol ,
+                                                        char const *address)
   :TAO_FlowSpec_Entry (flowname,
                        direction,
                        format_name,
@@ -855,15 +898,15 @@ TAO_Reverse_FlowSpec_Entry::TAO_Reverse_FlowSpec_Entry (const char *flowname,
 {
 }
 
-TAO_Reverse_FlowSpec_Entry::~TAO_Reverse_FlowSpec_Entry ()
-{
-}
+TAO_Reverse_FlowSpec_Entry::~TAO_Reverse_FlowSpec_Entry () = default;
 
 TAO_FlowSpec_Entry::Role
 TAO_Reverse_FlowSpec_Entry::role ()
 {
   if (this->role_ != TAO_AV_INVALID_ROLE)
+  {
     return this->role_;
+  }
   switch (this->direction_)
     {
     case TAO_AV_DIR_IN:
@@ -878,37 +921,42 @@ TAO_Reverse_FlowSpec_Entry::role ()
 }
 
 int
-TAO_Reverse_FlowSpec_Entry::parse (const char *flowSpec_entry)
+TAO_Reverse_FlowSpec_Entry::parse (char const *flowSpec_entry)
 {
   TAO_Tokenizer tokenizer (flowSpec_entry,'\\');
   this->flowname_ = tokenizer [TAO_AV_FLOWNAME];
 
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "TAO_Reverse_FlowSpec_Entry::parse [%C]\n",
-                flowSpec_entry));
+    {
+    ORBSVCS_DEBUG ((LM_DEBUG, "TAO_Reverse_FlowSpec_Entry::parse [%C]\n", flowSpec_entry));
+    }
 
-  if (tokenizer [TAO_AV_ADDRESS] != 0)
+  if (tokenizer[TAO_AV_ADDRESS] != nullptr)
     if (this->parse_address (tokenizer [TAO_AV_ADDRESS], TAO_AV_Core::TAO_AV_BOTH) < 0)
+    {
       return -1;
+    }
 
-  if (tokenizer [TAO_AV_FLOW_PROTOCOL] != 0)
+  if (tokenizer[TAO_AV_FLOW_PROTOCOL] != nullptr)
     if (this->parse_flow_protocol_string (tokenizer [TAO_AV_FLOW_PROTOCOL]) < 0)
+    {
       return -1;
+    }
 
   return 0;
 }
 
-
-const char *
+char const *
 TAO_Reverse_FlowSpec_Entry::entry_to_string ()
 {
   if (this->flowname_.length() == 0)
+  {
     return "";
+  }
 
   ACE_TCHAR address [BUFSIZ];
   ACE_CString address_str;
-  if (this->address_ != 0)
+  if (this->address_ != nullptr)
     {
       switch (this->protocol_)
         {
@@ -942,17 +990,15 @@ TAO_Reverse_FlowSpec_Entry::entry_to_string ()
               address_str += this->local_sec_addr_ [i];
             }
         }
-
     }
   else
     {
       address_str = "";
     }
 
-  if (this->control_address_ != 0)
+  if (this->control_address_ != nullptr)
     {
       u_short control_port = 0;
-
 
       switch (this->protocol_)
         {
@@ -988,7 +1034,10 @@ TAO_Reverse_FlowSpec_Entry::entry_to_string ()
   this->entry_ += "\\";
   this->entry_ += this->flow_protocol_;
 
-  if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"Reverse entry_to_string: entry = %C\n",this->entry_.c_str() ));
+  if (TAO_debug_level > 0)
+  {
+    ORBSVCS_DEBUG ((LM_DEBUG,"Reverse entry_to_string: entry = %C\n",this->entry_.c_str() ));
+  }
   return this->entry_.c_str();
 }
 

@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    CC_naming_service.h
+ *  @file CC_naming_service.h
  *
- *    This class implements the naming services necessary to test the
+ *    @brief This class implements the naming services necessary to test the
  *    concurrency service.
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "orbsvcs/CosConcurrencyControlC.h"
 #include "orbsvcs/CosNamingC.h"
@@ -30,14 +26,14 @@
 class CC_naming_service
 {
 public:
-  /// Default constructor
   CC_naming_service ();
 
-  /// Constructor
   CC_naming_service (CORBA::ORB_var orb_);
-
-  /// Default destructor.
   ~CC_naming_service ();
+  CC_naming_service (CC_naming_service const &) = delete;
+  CC_naming_service (CC_naming_service &&) = delete;
+  CC_naming_service &operator= (CC_naming_service const &) = delete;
+  CC_naming_service &operator= (CC_naming_service &&) = delete;
 
   /// Initialization method must be called after first call of Instance()
   /// in order to initialize the object correctly
@@ -65,13 +61,13 @@ private:
   char *cc_factory_key_;
 
   /// Remember our orb.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// Name service wrapper class
   TAO_Naming_Client my_name_client_;
 
   /// factory pointer for the lock set.
-  CosConcurrencyControl::LockSetFactory_var factory_;
+  CosConcurrencyControl::LockSetFactory_var factory_ {};
 
   /// The instance of the naming service object
   static CC_naming_service *instance_;

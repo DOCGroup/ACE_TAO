@@ -1,16 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    ami_test.idl
- *
- *  IDL description of the AMI Test interface
- *
- *
+ *  @file ami_test.idl
+ *  @brief IDL description of the AMI Test interface
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
-
 
 module A
   {

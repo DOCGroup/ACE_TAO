@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    QoS_Decorator.h
- *
+ *  @file QoS_Decorator.h
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef QOS_DECORATOR_H
 #define QOS_DECORATOR_H
@@ -42,27 +36,23 @@ class ACE_QoS_Export ACE_QoS_Decorator_Base : public ACE_Event_Handler
 {
 public:
   // Initialization and termination methods.
-  /// Constructor.
   ACE_QoS_Decorator_Base ();
 
-  /// Constructor.
   ACE_QoS_Decorator_Base (ACE_Event_Handler *event_handler);
-
-  /// Destructor.
-  ~ACE_QoS_Decorator_Base ();
+  ~ACE_QoS_Decorator_Base () override;
 
   /// Forwards the request to its event_handler_ component.
-  virtual ACE_HANDLE get_handle () const;
+  ACE_HANDLE get_handle () const override;
 
   /// Forwards the request to its event_handler_ component.
-  virtual int handle_input (ACE_HANDLE fd);
+  int handle_input (ACE_HANDLE fd) override;
 
   /// Forwards the request to its event_handler_ component.
-  virtual int handle_qos (ACE_HANDLE fd);
+  int handle_qos (ACE_HANDLE fd) override;
 
 private:
   /// The event handler that is decorated by this class.
-  ACE_Event_Handler *event_handler_;
+  ACE_Event_Handler *event_handler_ {};
 };
 
 /**
@@ -77,14 +67,13 @@ private:
  */
 class ACE_QoS_Export ACE_QoS_Event_Handler : public ACE_Event_Handler
 {
-  /// Destructor.
-  ~ACE_QoS_Event_Handler ();
+  ~ACE_QoS_Event_Handler () override;
 
   /// Returns the RAPI file descriptor for receiving QoS events.
-  virtual ACE_HANDLE get_handle () const;
+  ACE_HANDLE get_handle () const override;
 
   /// Calls the base class handle_input ().
-  virtual int handle_input (ACE_HANDLE fd);
+  int handle_input (ACE_HANDLE fd) override;
 
   /// Sets the QoS session.
   void qos_session (ACE_QoS_Session *qos_session);
@@ -100,10 +89,10 @@ private:
   ACE_QoS_Event_Handler (ACE_QoS_Decorator_Base *decorator_base);
 
   /// Used to get to the RAPI file descriptor for QoS Events.
-  ACE_QoS_Session *qos_session_;
+  ACE_QoS_Session *qos_session_ {};
 
   /// Requests on the class are forwarded to this base class;
-  ACE_QoS_Decorator_Base *decorator_base_;
+  ACE_QoS_Decorator_Base *decorator_base_ {};
 };
 
 /**
@@ -119,25 +108,25 @@ class ACE_QoS_Export ACE_QoS_Decorator : public ACE_QoS_Decorator_Base
 {
 public:
   // Initialization and termination methods.
-  /// Constructor.
   ACE_QoS_Decorator ();
 
-  /// Constructor.
   ACE_QoS_Decorator (ACE_Event_Handler *event_handler,
                      ACE_QoS_Session *qos_session,
                      ACE_Reactor *reactor = ACE_Reactor::instance ());
-
-  /// Destructor.
-  ~ACE_QoS_Decorator ();
+  ~ACE_QoS_Decorator () override;
+  ACE_QoS_Decorator (ACE_QoS_Decorator const &) = delete;
+  ACE_QoS_Decorator &operator= (ACE_QoS_Decorator const &) = delete;
+  ACE_QoS_Decorator (ACE_QoS_Decorator &&) = delete;
+  ACE_QoS_Decorator &operator= (ACE_QoS_Decorator &&) = delete;
 
   /// Calls the base class get_handle ().
-  virtual ACE_HANDLE get_handle () const;
+  ACE_HANDLE get_handle () const override;
 
   /// Calls the base class handle_input ().
-  virtual int handle_input (ACE_HANDLE fd);
+  int handle_input (ACE_HANDLE fd) override;
 
   /// Calls the base class handle_qos ().
-  virtual int handle_qos (ACE_HANDLE fd);
+  int handle_qos (ACE_HANDLE fd) override;
 
   /// This method registers the QoS Event Handler with the Reactor
   /// to receive RAPI events.
@@ -145,19 +134,19 @@ public:
 
 private:
   /// Requests on the class are forwarded to this base class;
-  ACE_QoS_Decorator_Base *decorator_base_;
+  ACE_QoS_Decorator_Base *decorator_base_ {};
 
   /// Handles the QoS events and in that sense decorates the usual
   /// ACE_Event_Handler.
-  ACE_QoS_Event_Handler *qos_event_handler_;
+  ACE_QoS_Event_Handler *qos_event_handler_ {};
 
   /// Passed to the ACE_QoS_Event_Handler for retrieving the RAPI
   /// session specific information like rapi_fd.
-  ACE_QoS_Session *qos_session_;
+  ACE_QoS_Session *qos_session_ {};
 
   /// If the application wants to use an instance of Reactor other
   /// than the Singleton one.
-  ACE_Reactor *reactor_;
+  ACE_Reactor *reactor_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

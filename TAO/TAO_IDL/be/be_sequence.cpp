@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    be_sequence.cpp
+ *  @file be_sequence.cpp
  *
- *  Extension of class AST_Sequence that provides additional means for C++
+ *  @brief Extension of class AST_Sequence that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_sequence.h"
 #include "be_typedef.h"
@@ -26,6 +23,9 @@
 #include "idl_defines.h"
 #include "nr_extern.h"
 #include "global_extern.h"
+
+#include <cstdio>
+#include <string>
 
 #include "ace/Log_Msg.h"
 
@@ -53,9 +53,7 @@ be_sequence::be_sequence (AST_Expression *v,
     be_decl (AST_Decl::NT_sequence,
              n),
     be_type (AST_Decl::NT_sequence,
-             n),
-    mt_ (be_sequence::MNG_UNKNOWN),
-    field_node_ (nullptr)
+             n)
 {
   // Always the case.
   this->has_constructor (true);
@@ -125,34 +123,31 @@ be_sequence::primitive_base_type () const
   if (type_node && type_node->node_type () == AST_Decl::NT_typedef)
     {
       be_typedef *const typedef_node = dynamic_cast<be_typedef *> (type_node);
-      if (!typedef_node) return nullptr;
+      if (!typedef_node)
+        {
+          return nullptr;
+        }
       type_node = typedef_node->primitive_base_type ();
     }
   return type_node;
 }
 
 // Helper to create_name.
-char *
+std::string
 be_sequence::gen_name ()
 {
-  char namebuf [NAMEBUFSIZE];
-  be_type *bt = nullptr;
-
-  // Reset the buffer.
-  ACE_OS::memset (namebuf,
-                  '\0',
-                  NAMEBUFSIZE);
+  be_type *bt {};
 
   // Retrieve the base type.
   bt = dynamic_cast<be_type*> (this->base_type ());
 
   if (bt == nullptr)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "(%N:%l) be_sequence::"
-                         "gen_name - "
-                         "bad base type\n"),
-                        0);
+      ACE_ERROR ((LM_ERROR,
+                  "(%N:%l) be_sequence::"
+                  "gen_name - "
+                  "bad base type\n"));
+      return {};
     }
 
   // If this is non-zero, add its local name to the generated name,
@@ -166,11 +161,11 @@ be_sequence::gen_name ()
 
       if (seq == nullptr)
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "(%N:%l) be_sequence::"
-                             "gen_name - "
-                             "error converting base type to sequence\n"),
-                            0);
+          ACE_ERROR ((LM_ERROR,
+                      "(%N:%l) be_sequence::"
+                      "gen_name - "
+                      "error converting base type to sequence\n"));
+          return {};
         }
 
       // If the nested sequence were defined in
@@ -183,44 +178,44 @@ be_sequence::gen_name ()
       // template and non-template implementations of IDL sequences.
       UTL_Scope *parent = this->defined_in ();
       seq->set_defined_in (parent);
-      char *seq_name = seq->gen_name ();
+      std::string const seq_name = seq->gen_name ();
+      std::string namebuf = "_tao_seq_";
+      namebuf += seq_name;
+      namebuf += '_';
+      if (fn != nullptr)
+        {
+          namebuf += fn->local_name ()->get_string ();
+        }
 
-      ACE_OS::sprintf (namebuf,
-                       "_tao_seq_%s_%s",
-                       seq_name,
-                       fn ? fn->local_name ()->get_string () : "");
-      ACE::strdelete (seq_name);
+      if (this->unbounded () == false)
+        {
+          namebuf += '_';
+          namebuf += std::to_string (this->max_size ()->ev ()->u.ulval);
+        }
+
+      return namebuf;
     }
   else
     {
-      ACE_OS::sprintf (namebuf,
-                       "_tao_seq_%s_",
-                       bt->flat_name ());
-    }
+      std::string namebuf = "_tao_seq_";
+      namebuf += bt->flat_name ();
+      namebuf += '_';
 
-  // Append the size (if any).
-  if (this->unbounded () == false)
-    {
-      char ulval_str [NAMEBUFSIZE];
-      ACE_OS::sprintf (ulval_str,
-                       "_" ACE_UINT32_FORMAT_SPECIFIER_ASCII,
-                       this->max_size ()->ev ()->u.ulval);
-      ACE_OS::strcat (namebuf,
-                      ulval_str);
-    }
+      if (this->unbounded () == false)
+        {
+          namebuf += '_';
+          namebuf += std::to_string (this->max_size ()->ev ()->u.ulval);
+        }
 
-  return ACE::strnew (namebuf);
+      return namebuf;
+    }
 }
 
 // Create a name for ourselves.
 int
 be_sequence::create_name (be_typedef *node)
 {
-  static char *namebuf = nullptr;
-  UTL_ScopedName *n = nullptr;
-
-  // Scope in which we are defined.
-  be_decl *scope = nullptr;
+  std::string namebuf;
 
   // If there is a typedef node, we use its name as our name.
   if (node)
@@ -233,23 +228,28 @@ be_sequence::create_name (be_typedef *node)
     {
       // Generate a local name.
       namebuf = this->gen_name ();
+      if (namebuf.empty ())
+        {
+          return -1;
+        }
 
       // Now see if we have a fully scoped name and if so, generate one.
       UTL_Scope *us = this->defined_in ();
 
-      scope = dynamic_cast<be_scope*> (us)->decl ();
+      be_decl * const scope = dynamic_cast<be_scope*> (us)->decl ();
 
       if (scope != nullptr)
         {
           // Make a copy of the enclosing scope's name.
-          n = (UTL_ScopedName *) scope->name ()->copy ();
+          UTL_ScopedName * const n =
+            static_cast<UTL_ScopedName *> (scope->name ()->copy ());
 
-          Identifier *id = nullptr;
+          Identifier *id {};
           ACE_NEW_RETURN (id,
                           Identifier (namebuf),
                           -1);
 
-          UTL_ScopedName *conc_name = nullptr;
+          UTL_ScopedName *conc_name {};
           ACE_NEW_RETURN (conc_name,
                           UTL_ScopedName (id,
                                           nullptr),
@@ -267,8 +267,6 @@ be_sequence::create_name (be_typedef *node)
           // at least the ROOT scope.
           return -1;
         }
-
-      ACE::strdelete (namebuf);
     }
 
   return 0;
@@ -276,7 +274,7 @@ be_sequence::create_name (be_typedef *node)
 
 // Does this sequence have a managed type sequence element?
 be_sequence::MANAGED_TYPE
-be_sequence::managed_type ()
+be_sequence::managed_type () const
 {
   if (this->mt_ == be_sequence::MNG_UNKNOWN) // Not calculated yet.
     {
@@ -317,7 +315,7 @@ be_sequence::managed_type ()
               be_predefined_type * const bpd =
                 dynamic_cast<be_predefined_type*> (base_type);
 
-              AST_PredefinedType::PredefinedType pt = bpd->pt ();
+              AST_PredefinedType::PredefinedType const pt = bpd->pt ();
 
               switch (pt)
                 {
@@ -371,7 +369,7 @@ be_sequence::gen_ostream_operator (TAO_OutStream *os,
   *os << be_nl
       << "std::ostream& operator<< (" << be_idt << be_idt_nl
       << "std::ostream &strm," << be_nl
-      << "const " << this->name () << " &_tao_sequence" << be_uidt_nl
+      << this->name () << " const &_tao_sequence" << be_uidt_nl
       << ")" << be_uidt_nl
       << "{" << be_idt_nl
       << "strm << \"" << this->name () << "[\";" << be_nl_2;
@@ -403,15 +401,9 @@ be_sequence::accept (be_visitor *visitor)
   return visitor->visit_sequence (this);
 }
 
-
-const char *
-be_sequence::instance_name ()
+std::string
+be_sequence::instance_name () const
 {
-  static char namebuf[NAMEBUFSIZE];
-  ACE_OS::memset (namebuf,
-                  '\0',
-                  NAMEBUFSIZE);
-
   be_type *const prim_type = primitive_base_type ();
   if (!prim_type)
     {
@@ -420,7 +412,16 @@ be_sequence::instance_name ()
                   "gen_instantiate_name - "
                   "Bad element type\n"));
 
-      return namebuf;
+      return {};
+    }
+
+  std::string name;
+  std::string const primitive_name (
+    prim_type->local_name ()->get_string ());
+  std::string bound;
+  if (!this->unbounded ())
+    {
+      bound = std::to_string (this->max_size ()->ev ()->u.ulval);
     }
 
   // Generate the appropriate sequence type.
@@ -430,62 +431,44 @@ be_sequence::instance_name ()
     case be_sequence::MNG_OBJREF:
       if (this->unbounded ())
         {
-          ACE_OS::sprintf (namebuf,
-                           "_TAO_unbounded_object_reference_sequence_%s",
-                           prim_type->local_name ()->get_string ());
+          name = "_TAO_unbounded_object_reference_sequence_" + primitive_name;
         }
       else
         {
-          ACE_OS::sprintf (namebuf,
-                           "_TAO_bounded_object_reference_sequence_%s_"
-                           ACE_UINT32_FORMAT_SPECIFIER_ASCII,
-                           prim_type->local_name ()->get_string (),
-                           this->max_size ()->ev ()->u.ulval);
+          name = "_TAO_bounded_object_reference_sequence_" + primitive_name + "_" + bound;
         }
 
       break;
     case be_sequence::MNG_VALUE:
       if (this->unbounded ())
         {
-          ACE_OS::sprintf (namebuf,
-                           "_TAO_unbounded_valuetype_sequence_%s",
-                           prim_type->local_name ()->get_string ());
+          name = "_TAO_unbounded_valuetype_sequence_" + primitive_name;
         }
       else
         {
-          ACE_OS::sprintf (namebuf,
-                           "_TAO_bounded_valuetype_sequence_%s_"
-                           ACE_UINT32_FORMAT_SPECIFIER_ASCII,
-                           prim_type->local_name ()->get_string (),
-                           this->max_size ()->ev ()->u.ulval);
+          name = "_TAO_bounded_valuetype_sequence_" + primitive_name + "_" + bound;
         }
 
       break;
     case be_sequence::MNG_STRING:
       if (this->unbounded ())
         {
-          ACE_OS::sprintf (namebuf,
-                           "::TAO::unbounded_basic_string_sequence<char>");
+          name = "::TAO::unbounded_basic_string_sequence<char>";
         }
       else
         {
-          ACE_OS::sprintf (namebuf,
-                           "_TAO_unbounded_string_sequence_%s",
-                           prim_type->local_name ()->get_string ());
+          name = "_TAO_unbounded_string_sequence_" + primitive_name;
         }
 
       break;
     case be_sequence::MNG_WSTRING:
       if (this->unbounded ())
         {
-          ACE_OS::sprintf (namebuf,
-                           "::TAO::unbounded_basic_string_sequence<CORBA::WChar>");
+          name = "::TAO::unbounded_basic_string_sequence<CORBA::WChar>";
         }
       else
         {
-          ACE_OS::sprintf (namebuf,
-                           "_TAO_bounded_wstring_sequence_%s",
-                           prim_type->local_name ()->get_string ());
+          name = "_TAO_bounded_wstring_sequence_" + primitive_name;
         }
 
       break;
@@ -500,34 +483,27 @@ be_sequence::instance_name ()
           if (predef != nullptr
               && predef->pt() == AST_PredefinedType::PT_octet)
             {
-              ACE_OS::sprintf (namebuf,
-                               "::TAO::unbounded_value_sequence<CORBA::Octet>");
+              name = "::TAO::unbounded_value_sequence<CORBA::Octet>";
             }
           else
             {
-              ACE_OS::sprintf (namebuf,
-                               "_TAO_unbounded_value_sequence_%s",
-                               prim_type->local_name ()->get_string ());
+              name = "_TAO_unbounded_value_sequence_" + primitive_name;
             }
         }
       else
         {
-          ACE_OS::sprintf (namebuf,
-                           "_TAO_bounded_value_sequence_%s_"
-                           ACE_UINT32_FORMAT_SPECIFIER_ASCII,
-                           prim_type->local_name ()->get_string (),
-                           this->max_size ()->ev ()->u.ulval);
+          name = "_TAO_bounded_value_sequence_" + primitive_name + "_" + bound;
         }
 
       break;
     }
 
-  return namebuf;
+  return name;
 }
 
 int
 be_sequence::gen_base_class_name (TAO_OutStream *os,
-                                  const char * linebreak,
+                                  std::string const& linebreak,
                                   AST_Decl *ctx_scope)
 {
   be_type *elem = dynamic_cast<be_type*> (this->base_type ());
@@ -547,13 +523,20 @@ be_sequence::gen_base_class_name (TAO_OutStream *os,
     case be_sequence::MNG_PSEUDO:
       if (this->unbounded ())
         {
-          *os << "::TAO::unbounded_object_reference_sequence<" << linebreak
-              << be_idt << be_idt_nl
-              << elem->nested_type_name (ctx_scope) << "," << linebreak
-              << be_nl;
-          *os << elem->nested_type_name (ctx_scope, "_var") << linebreak
-              << be_uidt_nl
-              << ">" << be_uidt;
+          *os << "::TAO::unbounded_object_reference_sequence<";
+          if (linebreak.empty ())
+            {
+              *os << elem->nested_type_name (ctx_scope) << ", "
+                  << elem->nested_type_name (ctx_scope, "_var") << ">";
+            }
+          else
+            {
+              *os << linebreak << be_idt << be_idt_nl
+                  << elem->nested_type_name (ctx_scope) << "," << linebreak
+                  << be_nl
+                  << elem->nested_type_name (ctx_scope, "_var") << linebreak
+                  << be_uidt_nl << ">" << be_uidt;
+            }
         }
       else
         {
@@ -747,7 +730,7 @@ be_sequence::gen_base_class_name (TAO_OutStream *os,
                                     -1);
                 }
 
-              const char *tag = "";
+              std::string tag;
               if (base_type->node_type () == AST_Decl::NT_pre_defined)
                 {
                   be_predefined_type *const predefined_type =
@@ -772,10 +755,12 @@ be_sequence::gen_base_class_name (TAO_OutStream *os,
                 }
 
               *os
-                << "::TAO::" << (unbounded () ? "un" : "") << "bounded_value_sequence< "
+                << "::TAO::" << (unbounded () ? "un" : "") << "bounded_value_sequence<"
                 << elem->nested_type_name (ctx_scope);
               if (!unbounded ())
-                *os << "," << this->max_size ()->ev ()->u.ulval;
+                {
+                  *os << "," << this->max_size ()->ev ()->u.ulval;
+                }
               *os << tag << ">";
             }
             break;
@@ -807,7 +792,7 @@ be_sequence::compute_tc_name ()
   // TypeCode.  Generate a TypeCode name that is meant for internal
   // use alone.
 
-  Identifier * tao_id = nullptr;
+  Identifier * tao_id {};
   ACE_NEW (tao_id,
            Identifier ("TAO"));
 
@@ -815,33 +800,33 @@ be_sequence::compute_tc_name ()
            UTL_ScopedName (tao_id,
                            nullptr));
 
-  char bound[30] = { 0 };
+  char bound[30] {};
 
-  ACE_OS::sprintf (bound,
-                   "_" ACE_UINT32_FORMAT_SPECIFIER_ASCII,
-                   this->max_size ()->ev ()->u.ulval);
+  std::snprintf (bound,
+                 sizeof (bound),
+                 "_" ACE_UINT32_FORMAT_SPECIFIER_ASCII,
+                 this->max_size ()->ev ()->u.ulval);
 
-  ACE_CString local_tc_name =
-    ACE_CString ("tc_")
-    + ACE_CString (this->flat_name ())
-    + ACE_CString (bound);
+  std::string local_tc_name ("tc_");
+  local_tc_name += this->flat_name ();
+  local_tc_name += bound;
 
-  Identifier * typecode_scope = nullptr;
+  Identifier * typecode_scope {};
   ACE_NEW (typecode_scope,
            Identifier ("TypeCode"));
 
-  UTL_ScopedName * tc_scope_conc_name = nullptr;
+  UTL_ScopedName * tc_scope_conc_name {};
   ACE_NEW (tc_scope_conc_name,
            UTL_ScopedName (typecode_scope,
                            nullptr));
 
   this->tc_name_->nconc (tc_scope_conc_name);
 
-  Identifier * id = nullptr;
+  Identifier * id {};
   ACE_NEW (id,
-           Identifier (local_tc_name.c_str ()));
+           Identifier (local_tc_name));
 
-  UTL_ScopedName * conc_name = nullptr;
+  UTL_ScopedName * conc_name {};
   ACE_NEW (conc_name,
            UTL_ScopedName (id,
                            nullptr));
@@ -849,15 +834,15 @@ be_sequence::compute_tc_name ()
   this->tc_name_->nconc (conc_name);
 }
 
-const char *
+std::string
 be_sequence::smart_fwd_helper_name (AST_Decl *ctx_scope,
                                     be_type *elem)
 {
   if (ScopeAsDecl (elem->defined_in ()) == ctx_scope)
     {
-      ACE_CString retval = "tao_";
+      std::string retval = "tao_";
       retval += elem->local_name ()->get_string ();
-      return retval.rep ();
+      return retval;
     }
 
   return elem->fwd_helper_name ();

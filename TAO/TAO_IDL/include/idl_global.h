@@ -66,18 +66,25 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 #define _IDL_IDL_GLOBAL_HH
 
 // May of them could be forward declared..
-#include "ace/SString.h"
-#include "ace/Hash_Map_Manager_T.h"
-#include "ace/Containers_T.h"
+#include "ace/Functor_String.h"
 #include "ace/Synch_Traits.h"
-#include "ace/Null_Mutex.h"
 
 #include "ast_expression.h"
 #include "ast_predefined_type.h"
 #include "utl_identifier.h"
+#include "utl_strlist.h"
 #include "utl_stack.h"
 #include "fe_utils.h"
 #include "idl_version.h"
+
+#include <cstddef>
+#include <deque>
+#include <memory>
+#include <optional>
+#include <string>
+#include <unordered_map>
+#include <unordered_set>
+#include <vector>
 
 class AST_Root;
 class AST_Module;
@@ -87,11 +94,10 @@ class AST_Component;
 class AST_Uses;
 class AST_Generator;
 class UTL_Error;
-class UTL_String;
 class UTL_Indenter;
 
 /**
- * \file Defines a class containing all front end global data.
+ * @brief Defines a class containing all front end global data.
  *
  * Corresponding source file is util/utl_global.cpp.
  */
@@ -101,9 +107,8 @@ class TAO_IDL_FE_Export IDL_GlobalData
 public:
   // Types
 
-  // The ParseState type encodes the state of the Yacc parser so that
-  // better error messages can be produced, and for use by BEs in situations
-  // where context sensitive behavior is required
+  /// Encodes the Yacc parser state for error messages and backend operations
+  /// that require context-sensitive behavior.
   enum ParseState {
       PS_NoState                // No state
     , PS_TypeDeclSeen           // Seen complete type declaration
@@ -320,399 +325,475 @@ public:
 
   IDL_GlobalData ();
   ~IDL_GlobalData ();
+  IDL_GlobalData (IDL_GlobalData const&) = delete;
+  IDL_GlobalData (IDL_GlobalData&&) = delete;
+  IDL_GlobalData& operator= (IDL_GlobalData const&) = delete;
+  IDL_GlobalData& operator= (IDL_GlobalData&&) = delete;
 
   // Operations
+  /// Scope stack.
   UTL_ScopeStack   &scopes ();              // Scopes stack
 
-  AST_Root         *root ();                // Root of AST
-  void             set_root (AST_Root *);       // Set it
+  /// @name AST root accessors
+  /// @{
+  AST_Root         *root () const;          // Root of AST
+  void set_root (std::unique_ptr<AST_Root>);
+  /// @}
 
-  AST_Generator    *gen ();                 // Generator
-  void             set_gen (AST_Generator *);   // Set it
+  /// @name Generator accessors
+  /// @{
+  AST_Generator    *gen () const;           // Generator
+  void set_gen (std::unique_ptr<AST_Generator>);
+  /// @}
 
-  AST_ValueType    *primary_key_base ();    // PrimaryKeyBase
+  /// @name PrimaryKeyBase accessors
+  /// @{
+  AST_ValueType    *primary_key_base () const; // PrimaryKeyBase
   void             primary_key_base (AST_ValueType *);   // Set it
+  /// @}
 
-  UTL_Error        *err ();                 // Error reporter
-  void             set_err (UTL_Error *);       // Set it
+  /// @name Error reporter accessors
+  /// @{
+  UTL_Error        *err () const;           // Error reporter
+  void set_err (std::unique_ptr<UTL_Error>);
+  /// @}
 
-  int              err_count ();            // How many errors?
+  /// @name Error count accessors
+  /// @{
+  int              err_count () const;      // How many errors?
   void             set_err_count (int);         // Set it
+  /// @}
 
-  long             lineno ();               // Where in file?
+  /// @name Current line number accessors
+  /// @{
+  long             lineno () const;         // Where in file?
   void             set_lineno (long);           // Set it
+  /// @}
 
-  UTL_String       *filename ();            // What file?
-  void             set_filename (UTL_String *); // Set it
+  /// @name Current filename accessors
+  /// @{
+  std::string const& filename () const;
+  void set_filename (std::string const& filename);
+  /// @}
 
-  UTL_String       *main_filename ();       // What's the main
-                                                // file name?
-  void             set_main_filename (UTL_String *);
-                                                // Set it
+  /// @name Main filename accessors
+  /// @{
+  std::string const& main_filename () const;
+  void set_main_filename (std::string const& filename);
+  /// @}
 
-  UTL_String       *real_filename ();       // What's the real
-                                                // file name?
-  void             set_real_filename (UTL_String *);
-                                                // Set it
+  /// @name Real filename accessors
+  /// @{
+  std::string const& real_filename () const;
+  void set_real_filename (std::string const& filename);
+  /// @}
 
-  UTL_String       *stripped_filename ();   // Stripped filename
-  void             set_stripped_filename (UTL_String *);  // Set it
+  /// @name Stripped filename accessors
+  /// @{
+  std::string const& stripped_filename () const;
+  void set_stripped_filename (std::string const& filename);
+  /// @}
 
-  bool             imported ();             // Are we imported?
-  bool             import ();               // Is import on?
+  /// Whether the current file is imported.
+  bool             imported () const;       // Are we imported?
+  /// @name Import flag accessors
+  /// @{
+  bool             import () const;         // Is import on?
   void             set_import (bool);           // Set it
+  /// @}
 
-  bool             in_main_file ();         // Are we?
+  /// @name Main-file flag accessors
+  /// @{
+  bool             in_main_file () const;   // Are we?
   void             set_in_main_file (bool);     // Set it
+  /// @}
 
-  const char       *prog_name ();           // Invoked as..
-  void             set_prog_name (const char *);  // Set it
+  std::string const& prog_name () const;
+  void set_prog_name (std::string const& name);
+  void clear_prog_name ();
 
-  const char       *cpp_location ();        // Where's CPP?
-  void             set_cpp_location (const char *);// Set it
+  std::string const& cpp_location () const;
+  void set_cpp_location (std::string const& location);
 
-  long             compile_flags ();        // What flags are on?
+  /// @name Compiler flag accessors
+  /// @{
+  long             compile_flags () const;  // What flags are on?
   void             set_compile_flags (long);    // Turn some on or off
+  /// @}
 
-  char             *local_escapes ();       // Get local escapes
-  void             set_local_escapes (const char *);// Set it
+  std::string const& local_escapes () const;
+  void             append_local_escape (std::string const& escape);
+  void             set_local_escapes (std::string const& escapes);
 
-  UTL_Indenter     *indent ();              // Get indenter
-  void             set_indent (UTL_Indenter *); // Set it
+  /// @name Indenter accessors
+  /// @{
+  UTL_Indenter     *indent () const;        // Get indenter
+  void set_indent (std::unique_ptr<UTL_Indenter>);
+  /// @}
 
-  void             store_include_file_name (UTL_String *);
+  void store_include_file_name (std::string const& filename);
 
-  UTL_String       **include_file_names (); // Array of file names
-  void             set_include_file_names (UTL_String **); // Set it
+  std::vector<std::string> const& include_file_names () const;
 
-  unsigned long    n_include_file_names (); // How many
-  void             set_n_include_file_names (unsigned long n);
+  size_t n_include_file_names () const;
 
   void             reset_flag_seen ();
 
-  // = Types & methods supporting DDS DCPS sequence definitions (from #pragma)
-  typedef ACE_Unbounded_Queue<char *> DCPS_Sequence_Types_List;
+  /// @name DDS DCPS pragma support
+  /// Sequence definitions, data types, keys, and zero-copy read settings.
+  /// @{
 
-
-  // = Types & methods supporting DDS DCPS data type/key definition (from #pragma)
-  typedef ACE_Unbounded_Queue<ACE_TString> DCPS_Key_List;
+  using DCPS_Key_List = std::vector<std::string>;
 
   struct DCPS_Data_Type_Info
   {
-    UTL_ScopedName *name_;
+    DCPS_Data_Type_Info () = default;
+    DCPS_Data_Type_Info (DCPS_Data_Type_Info const&) = delete;
+    DCPS_Data_Type_Info (DCPS_Data_Type_Info&&) = delete;
+    DCPS_Data_Type_Info& operator= (DCPS_Data_Type_Info const&) = delete;
+    DCPS_Data_Type_Info& operator= (DCPS_Data_Type_Info&&) = delete;
+
+    std::unique_ptr<UTL_ScopedName> name_;
     DCPS_Key_List   key_list_;
   };
 
-  typedef ACE_Unbounded_Queue_Iterator<ACE_TString> DCPS_Data_Type_Info_Iter;
+  using DCPS_Type_Info_Map =
+    std::unordered_map<std::string, std::unique_ptr<DCPS_Data_Type_Info>>;
 
-  typedef ACE_Hash_Map_Manager_Ex< const char*,
-                                   DCPS_Data_Type_Info*,
-                                   ACE_Hash<char*>,
-                                   ACE_Equal_To<char*>,
-                                   ACE_Null_Mutex>
-    DCPS_Type_Info_Map;
+  /// Record a type when processing \#pragma DCPS_DATA_TYPE.
+  void add_dcps_data_type (std::string const& id);
 
-  // FE calls when #pragma DCPS_DATA_TYPE is processed
-  void add_dcps_data_type (const char* id);
+  /// Record a key when processing \#pragma DCPS_DATA_KEY.
+  bool add_dcps_data_key (std::string const& id, std::string const& key);
 
-  // FE calls when #pragma DCPS_DATA_KEY is processed
-  bool add_dcps_data_key (const char* id, const char* key);
-
-  // returns null if not matching; otherwise pointer to the info
+  /// Return the matching type information, or null if there is no match.
   DCPS_Data_Type_Info* is_dcps_type (UTL_ScopedName* target);
 
-  // FE calls when #pragma DCPS_SUPPORT_ZERO_COPY_READ is processed
+  /// Set zero-copy read support when processing \#pragma DCPS_SUPPORT_ZERO_COPY_READ.
   void dcps_support_zero_copy_read (bool value);
 
-  // BE calls to check the status of zero-copy read support
+  /// Return whether zero-copy read support is enabled.
   bool dcps_support_zero_copy_read () const;
 
-  // FE calls when #pragma DCPS_DATA_SEQUENCE_TYPE is processed
-  void set_dcps_sequence_type (const char* seq_type);
+  /// Set the sequence type when processing \#pragma DCPS_DATA_SEQUENCE_TYPE.
+  void set_dcps_sequence_type (std::string const& seq_type);
 
-  // BE calls to check whether pragma for this sequence has been set
-  bool dcps_sequence_type_defined (const char* seq_type);
+  /// Return whether the pragma for this sequence type has been set.
+  bool dcps_sequence_type_defined (std::string const& seq_type) const;
 
-  // FE calls when #pragma DCPS_GEN_ZERO_COPY_READ is processed
+  /// Set generated zero-copy read support when processing \#pragma DCPS_GEN_ZERO_COPY_READ.
   void dcps_gen_zero_copy_read (bool value);
 
-  // BE calls to check the status of zero-copy read support
+  /// Return whether zero-copy read generation is enabled.
   bool dcps_gen_zero_copy_read () const;
 
-  // = Access methods to deal with other IDL files included in the main
-  //   IDL file. These IDL files are exactly the same strings that are
-  //   "#include"d in the main IDL file, not the ones after CC
-  //   preprocessor parsed the file.
+  /// @}
 
-  // Just storing the pointer. No memory will be allocated.
-  void add_to_included_idl_files (const char *file_name);
+  /// @name Included IDL files
+  /// These are the original include strings, before C preprocessing.
+  /// @{
 
-  // Get all the files.
-  char** included_idl_files ();
+  /// Add an IDL file included in the main IDL file.
+  void add_to_included_idl_files (std::string const& file_name);
 
-  // The number of currently availabe include files.
+  /// Return all included IDL file names.
+  std::vector<std::string> & included_idl_files ();
+
+  /// Return the number of included IDL files.
   size_t n_included_idl_files ();
 
-  // Set the number of included_idl_files. Use this carefully. This
-  // method is used when we validate all the #included idl files,
-  // against the ones that we get after preprocessing.
-  void n_included_idl_files (size_t n);
+  /// @}
 
-  ParseState parse_state ();       // What state we're in
-  void set_parse_state (ParseState s); // Set it
+  /// Return the current parse state.
+  ParseState parse_state ();
+  /// Set the current parse state.
+  void set_parse_state (ParseState s);
 
-  UTL_String *idl_src_file ();
-  // Returns the IDL source file being compiled.
+  /// Return the IDL source file being compiled.
+  std::string const& idl_src_file () const;
 
-  void idl_src_file (UTL_String *);
-  // Set the source IDL file that is being parsed.
+  /// Set the source IDL file that is being parsed.
+  void idl_src_file (std::string const& filename);
 
-  void temp_dir (const char *s);
-  // Set the directory where the IDL compiler can keep all its temp
-  // files. By default, IDL compiler looks for TEMP env variable and
-  // if it is not set,  "/tmp/" is assigned.
+  /// Set the directory for temporary files. By default, the IDL compiler
+  /// uses the TEMP environment variable or "/tmp/" if it is not set.
+  void temp_dir (std::string const& s);
 
-  const char *temp_dir () const;
-  // Get the directory where the IDL compiler can keep all its temp
-  // files. By default, IDL compiler looks for TEMP env variable and
-  // if it is not set,  "/tmp/" is assigned.
+  /// Return the directory for temporary files. By default, the IDL compiler
+  /// uses the TEMP environment variable or "/tmp/" if it is not set.
+  std::string const& temp_dir () const;
 
-  void tao_root (const char *s);
-  // Set the path of TAO_ROOT.
+  /// Set the path of TAO_ROOT.
+  void tao_root (std::string const& s);
 
-  const char *tao_root () const;
-  // Get the path for TAO_ROOT.
+  /// Return the path of TAO_ROOT.
+  std::string const& tao_root () const;
 
-  void gperf_path (const char *s);
-  // Set the path for the perfect hashing program (GPERF).
+  /// Set the path for the perfect hashing program (GPERF).
+  void gperf_path (std::string const& s);
 
-  const char *gperf_path () const;
-  // Get the path for the perfect hashing program (GPERF).
+  /// Return the path for the perfect hashing program (GPERF).
+  std::string const& gperf_path () const;
 
-  void ident_string (const char *s);
-  // Set the value of the #ident string.
+  /// Set the value of the \#ident string.
+  void ident_string (std::string const& s);
 
-  const char *ident_string () const;
-  // Get the value of the #ident string.
+  /// Return the value of the \#ident string.
+  std::string const& ident_string () const;
 
+  /// Report an error when true, or a warning when false, for identifiers
+  /// in the same scope that differ only by case.
   void case_diff_error (bool);
-  // report an error (1) for indentifiers in the same scope
-  // that differ only by case, or report a warning (0).
 
+  /// Return whether case-only differences are errors.
   bool case_diff_error ();
-  // are we strict about case-only differences or not?
 
+  /// Set whether we are using the NEST ORB.
   void nest_orb (bool);
-  // Set on or off whether we are using the NEST ORB.
 
+  /// Return whether we are being used with the NEST ORB.
   bool nest_orb ();
-  // are we beIng used with the NEST ORB?
 
+  /// Clean up.
   void destroy ();
-  // Cleanup function.
 
-  void append_idl_flag (const char *s);
-  // Save each flag passed to the IDL compiler.
+  /// Save each flag passed to the IDL compiler.
+  void append_idl_flag (std::string const& s);
 
-  const char *idl_flags () const;
-  // Get a string representation of the flags
-  // passed to the idl compiler.
+  /// Return a string representation of the flags passed to the IDL compiler.
+  std::string const& idl_flags () const;
 
-  ACE_Hash_Map_Manager<ACE_CString, int, ACE_Null_Mutex> &
+  /// Access the IDL keyword container.
+  std::unordered_set<std::string> &
   idl_keywords ();
-  // Accessor for the IDL keyword container.
 
-  ACE_Unbounded_Stack<char *> & pragma_prefixes ();
-  // Accessor for the pragma prefix container.
+  /// Access the pragma prefix container.
+  std::vector<std::string> &pragma_prefixes ();
 
-  void update_prefix (char *filename);
-  // Do repo id prefix bookkeeping when the file changes.
+  /// Update repository ID prefix bookkeeping when the file changes.
+  void update_prefix (std::string const& filename);
 
-  long seen_include_file_before (char *);
-  // Seen this include before?
+  /// Return whether this include has been seen before.
+  long seen_include_file_before (std::string const& filename);
 
+  /// @name Accessors for the last-seen include index
+  /// @{
   long last_seen_index () const;
   void last_seen_index (long val);
-  // Accessors for last_seen_index_ member.
+  /// @}
 
+  /// Return whether IDL names that are C++ keywords retain their names
+  /// instead of receiving an _cxx_ prefix. This should be true for the IFR service.
   bool preserve_cpp_keywords ();
-  // Whether we should not mung idl element names that are
-  // C++ keywords e.g. delete, operator etc. with _cxx_ prefix.
-  // Should be true when being used by the IFR Service
 
+  /// Set whether IDL names that are C++ keywords retain their names.
+  /// This is set by the IFR service.
   void preserve_cpp_keywords (bool);
-  // Set whether we should not mung idl element names that are C++
-  // keywords e.g. delete, operator etc. with _cxx_ prefix.
-  // Is set by the IFR Service.
 
-  void add_include_path (const char *s, bool is_system);
-  // Add another path to 'include_paths_'. is_system is true for TAO/CIAO
-  // specific paths and false for paths provided by user.
+  /// Add an include path. @a is_system is true for TAO/CIAO paths and
+  /// false for paths provided by the user.
+  void add_include_path (std::string const& path, bool is_system);
 
-  void add_rel_include_path (const char *s);
-  ACE_Unbounded_Queue<char *> const & rel_include_paths () const;
-  // Accessor/mutator for the rel_include_paths_ member.
+  /// @name Relative include paths
+  /// @{
+  void add_rel_include_path (std::string const& path);
+  std::vector<std::string> const & rel_include_paths () const;
+  /// @}
 
-  void add_ciao_lem_file_names (const char *s);
-  ACE_Unbounded_Queue<char *> & ciao_lem_file_names ();
-  // Accessor/mutator for the ciao_lem_file_names_ member.
+  /// @name CIAO LEM file names
+  /// @{
+  void add_ciao_lem_file_names (std::string const& s);
+  std::vector<std::string> const & ciao_lem_file_names () const;
+  /// @}
 
-  void add_ciao_rti_ts_file_names (const char *s);
-  ACE_Unbounded_Queue<char *> & ciao_rti_ts_file_names ();
-  // Accessor/mutator for the ciao_rti_ts_file_names_ member.
+  /// @name CIAO RTI type support file names
+  /// @{
+  void add_ciao_rti_ts_file_names (std::string const& s);
+  std::vector<std::string> const & ciao_rti_ts_file_names () const;
+  /// @}
 
-  void add_ciao_spl_ts_file_names (const char *s);
-  ACE_Unbounded_Queue<char *> & ciao_spl_ts_file_names ();
-  // Accessor/mutator for the ciao_spl_ts_file_names_ member.
+  /// @name CIAO OpenSplice type support file names
+  /// @{
+  void add_ciao_spl_ts_file_names (std::string const& s);
+  std::vector<std::string> const & ciao_spl_ts_file_names () const;
+  /// @}
 
-  void add_ciao_oci_ts_file_names (const char *s);
-  ACE_Unbounded_Queue<char *> & ciao_oci_ts_file_names ();
-  // Accessor/mutator for the ciao_oci_ts_file_names_ member.
+  /// @name CIAO OpenDDS type support file names
+  /// @{
+  void add_ciao_oci_ts_file_names (std::string const& s);
+  std::vector<std::string> const & ciao_oci_ts_file_names () const;
+  /// @}
 
-    void add_ciao_coredx_ts_file_names (const char *s);
-  ACE_Unbounded_Queue<char *> & ciao_coredx_ts_file_names ();
-  // Accessor/mutator for the ciao_coredx_ts_file_names_ member.
+  /// @name CIAO CoreDX type support file names
+  /// @{
+  void add_ciao_coredx_ts_file_names (std::string const& s);
+  std::vector<std::string> const & ciao_coredx_ts_file_names () const;
+  /// @}
 
-  void add_ciao_ami_iface_names (const char *s);
-  ACE_Unbounded_Queue<char *> & ciao_ami_iface_names ();
-  // Accessor/mutator for the ciao_ami_iface_names_ member.
+  /// @name CIAO AMI interface names
+  /// @{
+  void add_ciao_ami_iface_names (std::string const& s);
+  std::vector<std::string> const & ciao_ami_iface_names () const;
+  /// @}
 
-  void add_ciao_ami_recep_names (const char *s);
-  ACE_Unbounded_Queue<char *> & ciao_ami_recep_names ();
-  // Accessor/mutator for the ciao_ami_recep_names_ member.
+  /// @name CIAO AMI receptacle names
+  /// @{
+  void add_ciao_ami_recep_names (std::string const& s);
+  std::vector<std::string> const & ciao_ami_recep_names () const;
+  /// @}
 
-  void add_included_ami_recep_names (const char *s);
-  ACE_Unbounded_Queue<char *> & included_ami_recep_names ();
-  // Accessor/mutator for the included_ami_recep_names_ member.
+  /// @name Included AMI receptacle names
+  /// @{
+  void add_included_ami_recep_names (std::string const& s);
+  std::vector<std::string> const & included_ami_recep_names () const;
+  /// @}
 
   bool included_ami_receps_done () const;
   void included_ami_receps_done (bool val);
 
-  void add_ciao_ami_idl_fnames (const char *s);
-  ACE_Unbounded_Queue<char *> & ciao_ami_idl_fnames ();
-  // Accessor/mutator for the included_ami_idl_fnames_ member.
+  /// @name CIAO AMI IDL file names
+  /// @{
+  void add_ciao_ami_idl_fnames (std::string const& s);
+  std::vector<std::string> const & ciao_ami_idl_fnames () const;
+  /// @}
 
-  void add_dds4ccm_impl_fnames (const char *s);
-  ACE_Unbounded_Queue<char *> & dds4ccm_impl_fnames ();
-  // Accessor mutator for the dds4ccm_impl_fnames_ member.
+  /// @name DDS4CCM implementation file names
+  /// @{
+  void add_dds4ccm_impl_fnames (std::string const& s);
+  std::vector<std::string> const & dds4ccm_impl_fnames () const;
+  /// @}
 
-  ACE_Unbounded_Queue<AST_Interface *> & mixed_parentage_interfaces ();
-  // Accessor for the member
+  /// Access the interfaces with mixed parentage.
+  std::deque<AST_Interface *> & mixed_parentage_interfaces ();
 
-  ACE_Hash_Map_Manager<char *, char *, ACE_Null_Mutex> &
-  file_prefixes ();
-  // Accessor for the IDL file prefix container.
+  using File_Prefix_Map = std::unordered_map<std::string, std::string>;
 
+  /// Access the IDL file prefix container.
+  File_Prefix_Map &file_prefixes ();
+
+  /// @name ORB IDL processing
+  /// @{
   bool pass_orb_idl () const;
   void pass_orb_idl (bool val);
-  // Accessor for the pass_orb_idl_ member.
+  /// @}
 
+  /// @name IFR backend selection
+  /// @{
   bool using_ifr_backend () const;
   void using_ifr_backend (bool val);
-  // Accessor for the using_ifr_backend_ member.
+  /// @}
 
+  /// @name IDL3 processing
+  /// @{
   bool ignore_idl3 () const;
   void ignore_idl3 (bool val);
-  // Accessor for the ignore_idl3_ member.
+  /// @}
 
+  /// Currently called only from the IDL backend, but could be useful elsewhere.
   int check_gperf ();
-  // Currently called only from IDL backend, but could be useful elsewhere.
 
+  /// Perform final cleanup before the process exits.
   void fini ();
-  // Do final cleanup just before process exits.
 
-  ACE_Unbounded_Queue<AST_ValueType *> &primary_keys ();
-  // Accessor for the member.
+  /// Access the primary key list.
+  std::deque<AST_ValueType *> &primary_keys ();
 
+  /// Check the primary key list after yy_parse() returns, when forward-declared
+  /// structs or unions used in a valuetype have been fully defined.
   void check_primary_keys ();
-  // Called affer yy_parse() returns - iterates over our list
-  // of primary keys. Must be called this late so that we can
-  // be sure that all forward declared stucts or unions that
-  // might be used in such a valuetype are fully defined.
 
-  const char *recursion_start () const;
-  void recursion_start (const char *val);
-  // Accessors for the member.
+  /// @name Recursion start
+  /// @{
+  std::optional<std::string> const& recursion_start () const;
+  void recursion_start (std::string const& val);
+  /// @}
 
+  /// @name Multiple-file input
+  /// @{
   bool multi_file_input () const;
   void multi_file_input (bool val);
-  // Accessors for the member.
+  /// @}
 
-  const char *big_file_name () const;
-  // Just get the const string.
+  /// Return the combined input file name.
+  std::string const& big_file_name () const;
 
+  /// @name Current template module parameters
+  /// If UTL_Scope::lookup_by_name() finds no match, it checks this list
+  /// when processing a referenced parameter of the enclosing template module.
+  /// @{
   FE_Utils::T_PARAMLIST_INFO const *current_params () const;
   void current_params (FE_Utils::T_PARAMLIST_INFO *params);
-  // Accessors for the member. If UTL_Scope::lookup_by_name()
-  // has a 0 result, it will check this param list (if it is not
-  // 0, meaning we are in the scope of a template module) for a
-  // match before returning, in case it is processing a
-  // referenced template parameter of the eclosing template
-  // module.
+  /// @}
 
-  UTL_StrList const *alias_params () const;
-  void alias_params (UTL_StrList *params);
-  // Accessors for the member. If we are parsing a template
-  // module reference, we traverse the scope of the referenced
-  // template module, but create param holders with the
-  // alias names.
+  /// @name Template module reference aliases
+  /// When parsing a reference, the referenced template module's scope is
+  /// traversed, but parameter holders are created with the alias names.
+  /// @{
+  std::optional<UTL_StrList> const& alias_params () const;
+  void alias_params (std::optional<UTL_StrList> params);
+  /// @}
 
-  UTL_StrList const *for_new_holder () const;
-  void for_new_holder (UTL_StrList *params);
-  // Accessors for the member. If a lookup matches something
-  // from current_params(), the actual created param holder must
-  // match the corresponding element on this list, if it is
-  // non-zero.
+  /// @name Parameter holders for lookup
+  /// If a lookup matches current_params(), the created parameter holder
+  /// must match the corresponding element of this list when it is present.
+  /// @{
+  std::optional<UTL_StrList> const& for_new_holder () const;
+  void for_new_holder (std::optional<UTL_StrList> params);
+  /// @}
 
+  /// @name CORBA module
+  /// @{
   AST_Module *corba_module () const;
   void corba_module (AST_Module *m);
-  // Accessors for the member.
+  /// @}
 
   struct Include_Path_Info
   {
-    char *path_;
-    bool is_system_;
+    std::string path_;
+    bool is_system_ {};
   };
 
-  typedef ACE_Unbounded_Queue<Include_Path_Info>
-    Unbounded_Paths_Queue;
-  typedef ACE_Unbounded_Queue_Iterator<Include_Path_Info>
-    Unbounded_Paths_Queue_Iterator;
+  /// Access the include paths.
+  std::vector<Include_Path_Info> const& include_paths () const;
 
-  Unbounded_Paths_Queue &include_paths ();
-  // Accessor for the member.
-
-  enum ANON_TYPE_DIAGNOSTIC
+  /// Determines which diagnostic, if any, to emit for an anonymous IDL construct.
+  enum class Anon_Type_Diagnostic
   {
-    ANON_TYPE_ERROR,
-    ANON_TYPE_WARNING,
-    ANON_TYPE_SILENT
+    Error,
+    Warning,
+    Silent
   };
-  // Determines which type of diagnostic to emit, if any, upon
-  // detecting the presence of an anonymous IDL construct.
 
-  void anon_type_diagnostic (ANON_TYPE_DIAGNOSTIC val);
-  // Mutator for the member.
+  /// Set the anonymous type diagnostic.
+  void anon_type_diagnostic (Anon_Type_Diagnostic val);
 
   /// Has anon_type_diagnostic () been called?
   bool explicit_anon_type_diagnostic () const;
 
+  /// @name Anonymous type diagnostic checks
+  /// @{
   bool anon_error () const;
   bool anon_warning () const;
   bool anon_silent () const;
-  // Simple checks for the value of anon_type_diagnostic_.
+  /// @}
 
+  /// @name Typedef context
+  /// @{
   bool in_typedef () const;
   void in_typedef (bool val);
-  // Accessors for the member.
+  /// @}
 
+  /// @name Template module context without an alias
+  /// @{
   bool in_tmpl_mod_no_alias () const;
   void in_tmpl_mod_no_alias (bool val);
-  // Accessors for the member.
+  /// @}
 
+  /// @name Template module alias context
+  /// @{
   bool in_tmpl_mod_alias () const;
   void in_tmpl_mod_alias (bool val);
-  // Accessors for the member.
+  /// @}
 
   /**
    * Convenience function that causes the program to exit with the given return
@@ -742,81 +823,82 @@ public:
    * to the Abstract Syntax Tree. It was added for use in be_post_init. THIS
    * SHOULD NOT BE CALLED WHILE IN THE MIDDLE OF PARSING.
    */
-  void eval (const char *string, bool disable_output = false);
+  void eval (char const *string, bool disable_output = false);
 
   /**
    * Dump AST after parsing files and exit
    */
   void dump_ast ();
 
-  /// flags for types of declarations seen while parsing.
-  ///{
-  bool abstract_iface_seen_;
-  bool abstractbase_seen_;
-  bool aggregate_seen_;
-  bool ambiguous_type_seen_;
-  bool any_arg_seen_;
-  bool any_seen_;
-  bool any_seq_seen_;
-  bool array_seen_;
-  bool array_seq_seen_;
-  bool base_object_seen_;
-  bool basic_type_seen_;
-  bool bd_string_seen_;
-  bool boolean_seq_seen_;
-  bool char_seq_seen_;
-  bool component_seen_;
-  bool connector_seen_;
-  bool double_seq_seen_;
-  bool enum_seen_;
-  bool exception_seen_;
-  bool fixed_array_decl_seen_;
-  bool fixed_size_decl_seen_;
-  bool float_seq_seen_;
-  bool fwd_iface_seen_;
-  bool fwd_valuetype_seen_;
-  bool iface_seq_seen_;
-  bool interface_seen_;
-  bool local_iface_seen_;
-  bool long_seq_seen_;
-  bool longdouble_seq_seen_;
-  bool longlong_seq_seen_;
-  bool non_local_fwd_iface_seen_;
-  bool non_local_iface_seen_;
-  bool non_local_op_seen_;
-  bool object_arg_seen_;
-  bool octet_seq_seen_;
-  bool octet_map_seen_;
-  bool operation_seen_;
-  bool pseudo_seq_seen_;
-  bool recursive_type_seen_;
-  bool map_seen_;
-  bool seq_seen_;
-  bool short_seq_seen_;
-  bool special_basic_decl_seen_;
-  bool string_seen_;
-  bool string_member_seen_;
-  bool string_seq_seen_;
-  bool typecode_seen_;
-  bool ub_string_seen_;
-  bool ulong_seq_seen_;
-  bool ulonglong_seq_seen_;
-  bool union_seen_;
-  bool ushort_seq_seen_;
-  bool valuebase_seen_;
-  bool valuefactory_seen_;
-  bool valuetype_seen_;
-  bool var_array_decl_seen_;
-  bool var_size_decl_seen_;
-  bool vt_seq_seen_;
-  bool wchar_seq_seen_;
-  bool wstring_seq_seen_;
-  bool dds_connector_seen_;
-  bool ami_connector_seen_;
-  ///}
+  /// @name Flags for types of declarations seen while parsing
+  /// @{
+  bool abstract_iface_seen_ {};
+  bool abstractbase_seen_ {};
+  bool aggregate_seen_ {};
+  bool ambiguous_type_seen_ {};
+  bool any_arg_seen_ {};
+  bool any_seen_ {};
+  bool any_seq_seen_ {};
+  bool array_seen_ {};
+  bool array_seq_seen_ {};
+  bool base_object_seen_ {};
+  bool basic_type_seen_ {};
+  bool bd_string_seen_ {};
+  bool boolean_seq_seen_ {};
+  bool char_seq_seen_ {};
+  bool component_seen_ {};
+  bool connector_seen_ {};
+  bool double_seq_seen_ {};
+  bool enum_seen_ {};
+  bool exception_seen_ {};
+  bool fixed_array_decl_seen_ {};
+  bool fixed_size_decl_seen_ {};
+  bool float_seq_seen_ {};
+  bool fwd_iface_seen_ {};
+  bool fwd_valuetype_seen_ {};
+  bool iface_seq_seen_ {};
+  bool interface_seen_ {};
+  bool local_iface_seen_ {};
+  bool long_seq_seen_ {};
+  bool longdouble_seq_seen_ {};
+  bool longlong_seq_seen_ {};
+  bool non_local_fwd_iface_seen_ {};
+  bool non_local_iface_seen_ {};
+  bool non_local_op_seen_ {};
+  bool object_arg_seen_ {};
+  bool octet_seq_seen_ {};
+  bool octet_map_seen_ {};
+  bool operation_seen_ {};
+  bool pseudo_seq_seen_ {};
+  bool recursive_type_seen_ {};
+  bool map_seen_ {};
+  bool seq_seen_ {};
+  bool short_seq_seen_ {};
+  bool special_basic_decl_seen_ {};
+  bool string_seen_ {};
+  bool string_member_seen_ {};
+  bool string_seq_seen_ {};
+  bool typecode_seen_ {};
+  bool ub_string_seen_ {};
+  bool ulong_seq_seen_ {};
+  bool ulonglong_seq_seen_ {};
+  bool union_seen_ {};
+  bool ushort_seq_seen_ {};
+  bool valuebase_seen_ {};
+  bool valuefactory_seen_ {};
+  bool valuetype_seen_ {};
+  bool var_array_decl_seen_ {};
+  bool var_size_decl_seen_ {};
+  bool vt_seq_seen_ {};
+  bool wchar_seq_seen_ {};
+  bool wstring_seq_seen_ {};
+  bool wstring_seen_ {};
+  bool dds_connector_seen_ {};
+  bool ami_connector_seen_ {};
+  /// @}
 
   /// flag to force generation of skeleton includes (see bug #2419).
-  bool need_skeleton_includes_;
+  bool need_skeleton_includes_ {};
 
   /**
    * Version of IDL to enforce
@@ -835,260 +917,237 @@ public:
    * In other words just check the syntax of the input files, do not create
    * any output.
    */
-  bool syntax_only_;
+  bool syntax_only_ {};
 
   /**
    * Exit when finished processing cli arguments
    * Default is false.
    */
-  bool parse_args_exit_;
+  bool parse_args_exit_ {};
 
   /**
    * If parse_args_exit_ is true, this is the program status to return from
    * main.
    * Default is 0.
    */
-  int parse_args_exit_status_;
+  int parse_args_exit_status_ {};
 
   /**
    * Print command line argument help message when finished processing
    * cli arguments.
    */
-  bool print_help_;
+  bool print_help_ {};
 
   /**
    * Print compiler version when finished processing cli arguments.
    */
-  bool print_version_;
+  bool print_version_ {};
 
   /**
    * If true, we are inside the eval() function
    */
-  bool in_eval_;
+  bool in_eval_ {};
 
   /**
    * Dump constructs defined using eval() if true.
    */
-  bool dump_builtins_;
+  bool dump_builtins_ {};
 
   /**
    * If true, Dump only the IDL defined using eval() and exit using
    * ignore_files_
    */
-  bool just_dump_builtins_;
+  bool just_dump_builtins_ {};
 
   /**
    * Exit right before parsing input files.
    */
-  bool ignore_files_;
+  bool ignore_files_ {};
 
   /**
    * If true, silently ignore lookup errors.
    */
-  bool ignore_lookup_errors_;
+  bool ignore_lookup_errors_ {};
 
   /**
    * Reaction to unknown annotations
    */
-  Unknown_Annotations unknown_annotations_;
+  Unknown_Annotations unknown_annotations_ {UNKNOWN_ANNOTATIONS_WARN_ONCE};
 
   /**
    * Set of the local names of unkown annotations already seen
    */
-  ACE_Unbounded_Set<Identifier> unknown_annotations_seen_;
+  std::unordered_set<std::string> unknown_annotations_seen_;
 
 private:
   // Data
   UTL_ScopeStack             pd_scopes;              // Store scopes stack
-  AST_Root                   *pd_root;               // Store AST root
-  AST_Generator              *pd_gen;                // Store generator
-  AST_ValueType              *pd_primary_key_base;   // Store PrimaryKeyBase
-  UTL_Error                  *pd_err;                // Error object
-  int                        pd_err_count;           // Count of errors
-  long                       pd_lineno;              // What line #
-  UTL_String                 *pd_filename;           // What file
-  UTL_String                 *pd_main_filename;      // What main filename
-  UTL_String                 *pd_real_filename;      // What real filename
-  UTL_String                 *pd_stripped_filename;  // Stripped filename
-  bool                       pd_import;              // Is import on?
-  bool                       pd_in_main_file;        // Are we in it?
-  const char                 *pd_prog_name;          // Argv[0]
-  const char                 *pd_cpp_location;       // Where to find CPP
-  long                       pd_compile_flags;       // Compile flags
-  char                       *pd_local_escapes;      // Trapdoor argument
-  UTL_Indenter               *pd_indent;             // Indent object
+  std::unique_ptr<AST_Root>      pd_root;              // Store AST root
+  std::unique_ptr<AST_Generator> pd_gen;               // Store generator
+  AST_ValueType              *pd_primary_key_base {}; // Store PrimaryKeyBase
+  std::unique_ptr<UTL_Error>     pd_err;               // Error object
+  int                        pd_err_count {};         // Count of errors
+  long                       pd_lineno {};            // What line #
+  std::string                pd_filename;          // What file
+  std::string                pd_main_filename;     // What main filename
+  std::string                pd_real_filename;     // What real filename
+  std::string                pd_stripped_filename; // Stripped filename
+  bool                       pd_import {};             // Is import on?
+  bool                       pd_in_main_file {};       // Are we in it?
+  std::string pd_prog_name {};
+  std::string pd_cpp_location;
+  long                       pd_compile_flags {};      // Compile flags
+  std::string                 pd_local_escapes {};     // Trapdoor argument
+  std::unique_ptr<UTL_Indenter>  pd_indent;            // Indent object
                                                      // as it's being built
-  UTL_String                 **pd_include_file_names;// Array of file names.
-  unsigned long              pd_n_include_file_names;// How many.
-  unsigned long              pd_n_alloced_file_names;// How many alloced.
+  std::vector<std::string> pd_include_file_names_;
+  std::vector<long> include_file_seen_count_;
 
-  char **included_idl_files_;
-  // IDL files that are "#include'd.
+  /// IDL files included with \#include.
+  std::vector<std::string> included_idl_files_;
 
-  size_t n_included_idl_files_;
-  // The number of such idl files that are currently stored.
+  ParseState                pd_parse_state {PS_NoState}; // Parse state we're in.
 
-  size_t n_allocated_idl_files_;
-  // For char*'s have been allocated for this.
+  std::string                pd_idl_src_file;    // IDL source file.
 
-  ParseState                pd_parse_state;         // Parse state we're in.
+  /// Needed if orb.idl is included.
+  std::string tao_root_;
 
-  UTL_String                *pd_idl_src_file;       // IDL source file.
+  /// Path to the perfect hash generator. By default this is
+  /// $ACE_ROOT/bin/ace_gperf unless ACE_GPERF specifies another name.
+  std::string gperf_path_;
 
-  char *tao_root_;
-  // Needed if orb.idl is included.
+  /// Temporary directory selected from TEMP or defaulting to /tmp/.
+  std::string temp_dir_;
 
-  char *gperf_path_;
-  // Path for the perfect hash generator(gperf) program. Default
-  // is $ACE_ROOT/bin/gperf.
+  /// A string beginning with \#ident, passed from IDL to generated files.
+  std::string ident_string_;
 
-  char *temp_dir_;
-  // Temp directory where which we can rewsolve in drv_preproc.cpp by
-  // checking for  TEMP env variable otherwise we assign to /tmp/.
+  /// Whether case-only identifier differences produce an error, not a warning.
+  bool case_diff_error_ {true};
 
-  char *ident_string_;
-  // Holds a string that begins with #ident, to be passed from the IDL
-  // file to the generated files.
+  /// Whether this front end is being used for the NEST ORB.
+  bool nest_orb_ {};
 
-  bool case_diff_error_;
-  // Do we report an error for indentifiers in the same scope that differ
-  // only by case? or just a warning?
+  /// Concatenation of all command-line options.
+  std::string idl_flags_;
 
-  bool nest_orb_;
-  // Is this front end being used for the NEST ORB?
+  /// IDL keywords used to check local names.
+  std::unordered_set<std::string> idl_keywords_;
 
-  ACE_CString idl_flags_;
-  // Concatenation of all the command line options.
+  /// Container for all \#pragma prefix declarations.
+  std::vector<std::string> pragma_prefixes_;
 
-  ACE_Hash_Map_Manager<ACE_CString, int, ACE_Null_Mutex> idl_keywords_;
-  // Container for all the IDL keywords so local names can be checked.
+  /// Whether C++ keywords are retained as IDL identifiers.
+  bool preserve_cpp_keywords_ {true};
 
-  ACE_Unbounded_Stack<char *> pragma_prefixes_;
-  // Container for all the #pragma prefix declarations.
+  /// Include paths passed with -I.
+  std::vector<Include_Path_Info> include_paths_;
 
-  bool preserve_cpp_keywords_;
-  // Do we allow C++ keywords as identifiers in the idl to stay as they are ?
+  /// Include paths used by backends with the -r option.
+  std::vector<std::string> rel_include_paths_;
 
-  Unbounded_Paths_Queue include_paths_;
-  // List of -I options passed to us.
+  /// Associates a prefix with a file.
+  File_Prefix_Map file_prefixes_;
 
-  ACE_Unbounded_Queue<char *> rel_include_paths_;
-  // Used by backends with the -r option.
+  /// Treat orb.idl like any other included IDL file.
+  bool pass_orb_idl_ {};
 
-  ACE_Hash_Map_Manager<char *, char *, ACE_Null_Mutex> file_prefixes_;
-  // Associates a prefix with a file.
+  /// Set by the IFR backend itself.
+  bool using_ifr_backend_ {};
 
-  bool pass_orb_idl_;
-  // Treat orb.idl like any other included IDL file.
+  /// Avoid generating another event consumer for eventtypes left by idl3_to_idl2.
+  bool ignore_idl3_ {};
 
-  bool using_ifr_backend_;
-  // Set by the IFR backend itself.
-
-  bool ignore_idl3_;
-  // Need this for eventtypes left over after running idl3_to_idl2,
-  // we don't want to try to generate another event consumer.
+  /// Map of \#pragma DCPS_DATA_TYPE and DCPS_DATA_KEY information.
   DCPS_Type_Info_Map dcps_type_info_map_;
-  // Map of #pragma DCPS_DATA_TYPE and DCPS_DATA_KEY infomation.
 
-  DCPS_Sequence_Types_List dcps_sequence_types_list_;
+  std::vector<std::string> dcps_sequence_types_list_ {};
 
-  bool dcps_support_zero_copy_read_;
-  // Are we enabled to support DCPS zero-copy read.
-  // Need this flag to avoid generating wrong code for pre v0.12 DDS
-  // with new TAO_IDL compiler.
+  /// Whether DCPS zero-copy read support is enabled. This avoids generating
+  /// incorrect code for DDS versions before 0.12 with a newer TAO_IDL.
+  bool dcps_support_zero_copy_read_ {};
 
-  bool dcps_gen_zero_copy_read_;
-  // Are we generating code insupport of DCPS zero-copy read data sequences?
+  /// Whether to generate support for DCPS zero-copy read sequences.
+  bool dcps_gen_zero_copy_read_ {};
 
-  ACE_Unbounded_Queue<AST_ValueType *>primary_keys_;
-  // List of valuetypes used as a primary key.
+  /// Valuetypes used as primary keys.
+  std::deque<AST_ValueType *> primary_keys_;
 
-  char *recursion_start_;
-  // Path to directory subtree we are iterating/recursing over.
-  // Not used by all backends.
+  /// Directory subtree being traversed; not used by all backends.
+  std::optional<std::string> recursion_start_;
 
-  bool multi_file_input_;
-  // Some backends process multiple files to a single output.
+  /// Whether multiple input files are processed into one output.
+  bool multi_file_input_ {};
 
-  const char *big_file_name_;
-  // Used if the above flag is set.
+  /// Parameters of the template module being parsed, or of the referenced
+  /// module when traversing an alias; null outside a template module scope.
+  FE_Utils::T_PARAMLIST_INFO *current_params_ {};
 
-  FE_Utils::T_PARAMLIST_INFO *current_params_;
-  // Stored if we are parsing the scope of a template module,
-  // 0 otherwise. Contains the params of the referenced
-  // template module if we are traversing an alias.
+  /// Alias names for parameter holders when parsing a template module reference.
+  std::optional<UTL_StrList> alias_params_;
 
-  UTL_StrList *alias_params_;
-  // Stored if we are parsing a template module reference. The
-  // scope traversed will be that of the referenced template
-  // module, but the param holder(s) created will use the
-  // aliased names.
+  /// Enclosing template parameters used to name holders while traversing an alias.
+  std::optional<UTL_StrList> for_new_holder_;
 
-  UTL_StrList *for_new_holder_;
-  // Stored if we are traversing an alias, this is a list of
-  // the enclosing template module's params. When we create
-  // a param holder, it will need this name rather than the
-  // name of the alias's referenced param.
+  /// Files parsed with the ciao lem pragma.
+  std::vector<std::string> ciao_lem_file_names_;
 
-  ACE_Unbounded_Queue<char *> ciao_lem_file_names_;
-  // Files parsed with ciao lem pragma
+  /// Files parsed with the RTI type support pragma.
+  std::vector<std::string> ciao_rti_ts_file_names_;
 
-  ACE_Unbounded_Queue<char *> ciao_rti_ts_file_names_;
-  // Files parsed with RTI typesupport pragma
+  /// Files parsed with the OpenSplice type support pragma.
+  std::vector<std::string> ciao_spl_ts_file_names_;
 
-  ACE_Unbounded_Queue<char *> ciao_spl_ts_file_names_;
-  // Files parsed with OpenSplice typesupport pragma
+  /// Files parsed with the OpenDDS type support pragma.
+  std::vector<std::string> ciao_oci_ts_file_names_;
 
-  ACE_Unbounded_Queue<char *> ciao_oci_ts_file_names_;
-  // Files parsed with OpenDDS typesupport pragma
+  /// Files parsed with the CoreDX type support pragma.
+  std::vector<std::string> ciao_coredx_ts_file_names_;
 
-  ACE_Unbounded_Queue<char *> ciao_coredx_ts_file_names_;
-  // Files parsed with CoreDX typesupport pragma
+  /// Interfaces that get a reply handler generated for AMI4CCM.
+  std::vector<std::string> ciao_ami_iface_names_;
 
-  ACE_Unbounded_Queue<char *> ciao_ami_iface_names_;
-  // Interfaces that get a reply handler generated for AMI4CCM.
+  /// Receptacles that get a sendc_ version added for AMI4CCM.
+  std::vector<std::string> ciao_ami_recep_names_;
 
-  ACE_Unbounded_Queue<char *> ciao_ami_recep_names_;
-  // Receptacles that get a sendc_ version added for AMI4CCM.
+  /// Included AMI receptacles that require different handling.
+  std::vector<std::string> included_ami_recep_names_;
 
-  ACE_Unbounded_Queue<char *> included_ami_recep_names_;
-  // We need to do something different with these...
+  /// Whether the included AMI receptacles have been handled.
+  bool included_ami_receps_done_ {};
 
-  bool included_ami_receps_done_;
-  // ...but we need to do it only once.
+  /// Directives from \#pragma ciao ami4ccm idl or \#pragma ami4ccm idl.
+  std::vector<std::string> ciao_ami_idl_fnames_;
 
-  ACE_Unbounded_Queue<char *> ciao_ami_idl_fnames_;
-  // Stores directives from #pragma ciao ami4ccm idl "xxx"
-  // or  #pragma ami4ccm idl "xxx".
-
-  ACE_Unbounded_Queue<char *> dds4ccm_impl_fnames_;
-  // Stores directives from #pragma dds4ccm impl "xxx".
+  /// Directives from \#pragma dds4ccm impl.
+  std::vector<std::string> dds4ccm_impl_fnames_;
 
   /**
    * Used in the generation of overrides for CORBA::release and
    * CORBA::is_nil, needed when the interface inherits versions from
    * both CORBA::Object and CORBA::AbstractBase.
    */
-  ACE_Unbounded_Queue<AST_Interface *> mixed_parentage_interfaces_;
+  std::deque<AST_Interface *> mixed_parentage_interfaces_;
 
   /// For quick access.
-  AST_Module *corba_module_;
+  AST_Module *corba_module_ {};
 
-  ANON_TYPE_DIAGNOSTIC anon_type_diagnostic_;
-  bool explicit_anon_type_diagnostic_;
+  Anon_Type_Diagnostic anon_type_diagnostic_ {Anon_Type_Diagnostic::Error};
+  bool explicit_anon_type_diagnostic_ {};
 
   /// Flag set in parser so we can decide whether to emit
   /// an anonymous type diagnostic.
-  bool in_typedef_;
+  bool in_typedef_ {};
 
   /// Used during AST creation, corresponding flag in each
   /// AST_Decl created is set to this flag's value.
-  bool in_tmpl_mod_no_alias_;
+  bool in_tmpl_mod_no_alias_ {};
 
   /// Disables the error check faciliated by the above flag.
   /// No errors are possible because created nodes are all
   /// implied IDL.
-  bool in_tmpl_mod_alias_;
+  bool in_tmpl_mod_alias_ {};
 };
 
 #endif  //_IDL_IDL_GLOBAL_HH

@@ -14,15 +14,12 @@ TAO_ExtAttributeDef_i::TAO_ExtAttributeDef_i (TAO_Repository_i *repo)
 {
 }
 
-TAO_ExtAttributeDef_i::~TAO_ExtAttributeDef_i ()
-{
-}
+TAO_ExtAttributeDef_i::~TAO_ExtAttributeDef_i () = default;
 
 CORBA::ExcDescriptionSeq *
-TAO_ExtAttributeDef_i::get_exceptions (
-  )
+TAO_ExtAttributeDef_i::get_exceptions ()
 {
-  TAO_IFR_READ_GUARD_RETURN (0);
+  TAO_IFR_READ_GUARD_RETURN (nullptr);
 
   this->update_key ();
 
@@ -30,10 +27,9 @@ TAO_ExtAttributeDef_i::get_exceptions (
 }
 
 CORBA::ExcDescriptionSeq *
-TAO_ExtAttributeDef_i::get_exceptions_i (
-  )
+TAO_ExtAttributeDef_i::get_exceptions_i ()
 {
-  CORBA::ExcDescriptionSeq *retval = 0;
+  CORBA::ExcDescriptionSeq *retval {};
   ACE_NEW_RETURN (retval,
                   CORBA::ExcDescriptionSeq,
                   0);
@@ -46,9 +42,7 @@ TAO_ExtAttributeDef_i::get_exceptions_i (
 }
 
 void
-TAO_ExtAttributeDef_i::get_exceptions (
-    const CORBA::ExcDescriptionSeq &get_exceptions
-  )
+TAO_ExtAttributeDef_i::get_exceptions (CORBA::ExcDescriptionSeq const &get_exceptions)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -58,19 +52,16 @@ TAO_ExtAttributeDef_i::get_exceptions (
 }
 
 void
-TAO_ExtAttributeDef_i::get_exceptions_i (
-    const CORBA::ExcDescriptionSeq &get_exceptions
-  )
+TAO_ExtAttributeDef_i::get_exceptions_i (CORBA::ExcDescriptionSeq const &get_exceptions)
 {
   this->exceptions ("get_excepts",
                     get_exceptions);
 }
 
 CORBA::ExcDescriptionSeq *
-TAO_ExtAttributeDef_i::set_exceptions (
-  )
+TAO_ExtAttributeDef_i::set_exceptions ()
 {
-  TAO_IFR_READ_GUARD_RETURN (0);
+  TAO_IFR_READ_GUARD_RETURN (nullptr);
 
   this->update_key ();
 
@@ -78,10 +69,9 @@ TAO_ExtAttributeDef_i::set_exceptions (
 }
 
 CORBA::ExcDescriptionSeq *
-TAO_ExtAttributeDef_i::set_exceptions_i (
-  )
+TAO_ExtAttributeDef_i::set_exceptions_i ()
 {
-  CORBA::ExcDescriptionSeq *retval = 0;
+  CORBA::ExcDescriptionSeq *retval {};
   ACE_NEW_RETURN (retval,
                   CORBA::ExcDescriptionSeq,
                   0);
@@ -94,9 +84,7 @@ TAO_ExtAttributeDef_i::set_exceptions_i (
 }
 
 void
-TAO_ExtAttributeDef_i::set_exceptions (
-    const CORBA::ExcDescriptionSeq &set_exceptions
-  )
+TAO_ExtAttributeDef_i::set_exceptions (CORBA::ExcDescriptionSeq const &set_exceptions)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -106,19 +94,16 @@ TAO_ExtAttributeDef_i::set_exceptions (
 }
 
 void
-TAO_ExtAttributeDef_i::set_exceptions_i (
-    const CORBA::ExcDescriptionSeq &set_exceptions
-  )
+TAO_ExtAttributeDef_i::set_exceptions_i (CORBA::ExcDescriptionSeq const &set_exceptions)
 {
   this->exceptions ("put_excepts",
                     set_exceptions);
 }
 
 CORBA::ExtAttributeDescription *
-TAO_ExtAttributeDef_i::describe_attribute (
-  )
+TAO_ExtAttributeDef_i::describe_attribute ()
 {
-  TAO_IFR_READ_GUARD_RETURN (0);
+  TAO_IFR_READ_GUARD_RETURN (nullptr);
 
   this->update_key ();
 
@@ -126,10 +111,9 @@ TAO_ExtAttributeDef_i::describe_attribute (
 }
 
 CORBA::ExtAttributeDescription *
-TAO_ExtAttributeDef_i::describe_attribute_i (
-  )
+TAO_ExtAttributeDef_i::describe_attribute_i ()
 {
-  CORBA::ExtAttributeDescription *retval = 0;
+  CORBA::ExtAttributeDescription *retval {};
   ACE_NEW_RETURN (retval,
                   CORBA::ExtAttributeDescription,
                   0);
@@ -141,9 +125,7 @@ TAO_ExtAttributeDef_i::describe_attribute_i (
 }
 
 void
-TAO_ExtAttributeDef_i::fill_description (
-    CORBA::ExtAttributeDescription &desc
-  )
+TAO_ExtAttributeDef_i::fill_description (CORBA::ExtAttributeDescription &desc)
 {
   desc.name = this->name_i ();
 
@@ -170,7 +152,7 @@ TAO_ExtAttributeDef_i::fill_description (
 
 void
 TAO_ExtAttributeDef_i::fill_exceptions (CORBA::ExcDescriptionSeq &exceptions,
-                                        const char *sub_section)
+                                        char const *sub_section)
 {
   ACE_Configuration_Section_Key excepts_key;
   int status =
@@ -190,20 +172,19 @@ TAO_ExtAttributeDef_i::fill_exceptions (CORBA::ExcDescriptionSeq &exceptions,
                                              "count",
                                              count);
   exceptions.length (count);
-  char *stringified = 0;
   ACE_TString holder;
   ACE_Configuration_Section_Key except_key;
 
-  for (CORBA::ULong i = 0; i < count; ++i)
+  for (CORBA::ULong i {}; i < count; ++i)
     {
-      stringified = TAO_IFR_Service_Utils::int_to_string (i);
+      char * const stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->repo_->config ()->get_string_value (excepts_key,
                                                 stringified,
                                                 holder);
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            holder,
                                            except_key,
-                                           0);
+                                           false);
       this->repo_->config ()->get_string_value (except_key,
                                                 "name",
                                                 holder);
@@ -229,8 +210,8 @@ TAO_ExtAttributeDef_i::fill_exceptions (CORBA::ExcDescriptionSeq &exceptions,
 }
 
 void
-TAO_ExtAttributeDef_i::exceptions (const char *sub_section,
-                                   const CORBA::ExcDescriptionSeq &exceptions)
+TAO_ExtAttributeDef_i::exceptions (char const *sub_section,
+                                   CORBA::ExcDescriptionSeq const &exceptions)
 {
   this->repo_->config ()->remove_section (this->section_key_,
                                           sub_section,
@@ -244,10 +225,10 @@ TAO_ExtAttributeDef_i::exceptions (const char *sub_section,
   this->repo_->config ()->set_integer_value (new_key,
                                              "count",
                                              count);
-  char *stringified = 0;
+  char *stringified {};
   ACE_TString path;
 
-  for (CORBA::ULong i = 0; i < count; ++i)
+  for (CORBA::ULong i {}; i < count; ++i)
     {
       this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (),
                                                 exceptions[i].id.in (),

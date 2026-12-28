@@ -1,12 +1,7 @@
-// -*- C++ -*-
-//=============================================================================
 /**
- *  @file   CEC_ConsumerAdmin.h
- *
+ *  @file CEC_ConsumerAdmin.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_CONSUMERADMIN_H
 #define TAO_CEC_CONSUMERADMIN_H
@@ -36,35 +31,38 @@ class TAO_CEC_EventChannel;
  *
  * Implements the ConsumerAdmin interface, i.e. the factory for
  * ProxyPushSupplier objects.
- * = MEMORY MANAGEMENT
+ * @par Memory Management
  * It does not assume ownership of the TAO_CEC_EventChannel
  * object; but it *does* assume ownership of the
  * TAO_CEC_ProxyPushSupplier_Set object.
- * = LOCKING
+ * @par Locking
  * No provisions for locking, access must be serialized
  * externally.
- * = TODO
  */
 class TAO_Event_Serv_Export TAO_CEC_ConsumerAdmin
   : public POA_CosEventChannelAdmin::ConsumerAdmin
 {
 public:
   /**
-   * Constructor. If <supplier_set> is nil then it builds one using
+   * Constructor. If @c supplier_set is nil then it builds one using
    * the @a event_channel argument.
    * In any case it assumes ownership.
    */
   TAO_CEC_ConsumerAdmin (TAO_CEC_EventChannel* event_channel);
 
-  /// Destructor...
-  virtual ~TAO_CEC_ConsumerAdmin () = default;
+  ~TAO_CEC_ConsumerAdmin () override = default;
+
+  TAO_CEC_ConsumerAdmin (TAO_CEC_ConsumerAdmin const &) = delete;
+  TAO_CEC_ConsumerAdmin (TAO_CEC_ConsumerAdmin &&) = delete;
+  TAO_CEC_ConsumerAdmin &operator= (TAO_CEC_ConsumerAdmin const &) = delete;
+  TAO_CEC_ConsumerAdmin &operator= (TAO_CEC_ConsumerAdmin &&) = delete;
 
   /// For each elements call <worker->work()>.
   void for_each (TAO_ESF_Worker<TAO_CEC_ProxyPushSupplier> *worker);
   void for_each (TAO_ESF_Worker<TAO_CEC_ProxyPullSupplier> *worker);
 
   /// Push the event to all the consumers
-  void push (const CORBA::Any &event);
+  void push (CORBA::Any const &event);
 
   /// Used to inform the EC that a Supplier has connected or
   /// disconnected from it.
@@ -79,15 +77,17 @@ public:
   /// this
   virtual void shutdown ();
 
-  // = The CosEventChannelAdmin::ConsumerAdmin methods...
-  virtual CosEventChannelAdmin::ProxyPushSupplier_ptr
-      obtain_push_supplier ();
-  virtual CosEventChannelAdmin::ProxyPullSupplier_ptr
-      obtain_pull_supplier ();
+  /// @name The CosEventChannelAdmin::ConsumerAdmin methods
+  /// @{
+  CosEventChannelAdmin::ProxyPushSupplier_ptr obtain_push_supplier () override;
+  CosEventChannelAdmin::ProxyPullSupplier_ptr obtain_pull_supplier () override;
 
-  // = The PortableServer::ServantBase methods
-  virtual PortableServer::POA_ptr _default_POA ();
+  /// @}
+  /// @name The PortableServer::ServantBase methods
+  /// @{
+  PortableServer::POA_ptr _default_POA () override;
 
+  /// @}
 private:
   /// The Event Channel we belong to
   TAO_CEC_EventChannel *event_channel_;
@@ -96,34 +96,44 @@ private:
   PortableServer::POA_var default_POA_;
 
   /// Implement the push side of this class
-  TAO_ESF_Proxy_Admin<TAO_CEC_EventChannel,TAO_CEC_ProxyPushSupplier,CosEventChannelAdmin::ProxyPushSupplier> push_admin_;
+  TAO_ESF_Proxy_Admin<TAO_CEC_EventChannel,
+                      TAO_CEC_ProxyPushSupplier,
+                      CosEventChannelAdmin::ProxyPushSupplier> push_admin_;
 
   /// Implement the pull side of this class
-  TAO_ESF_Proxy_Admin<TAO_CEC_EventChannel,TAO_CEC_ProxyPullSupplier,CosEventChannelAdmin::ProxyPullSupplier> pull_admin_;
+  TAO_ESF_Proxy_Admin<TAO_CEC_EventChannel,
+                      TAO_CEC_ProxyPullSupplier,
+                      CosEventChannelAdmin::ProxyPullSupplier> pull_admin_;
 };
-
-// ****************************************************************
 
 class TAO_CEC_Propagate_Event_Push : public TAO_ESF_Worker<TAO_CEC_ProxyPushSupplier>
 {
 public:
-  TAO_CEC_Propagate_Event_Push (const CORBA::Any& event);
+  TAO_CEC_Propagate_Event_Push (CORBA::Any const& event);
 
-  void work (TAO_CEC_ProxyPushSupplier *supplier);
+  TAO_CEC_Propagate_Event_Push (TAO_CEC_Propagate_Event_Push const &) = delete;
+  TAO_CEC_Propagate_Event_Push (TAO_CEC_Propagate_Event_Push &&) = delete;
+  TAO_CEC_Propagate_Event_Push &operator= (TAO_CEC_Propagate_Event_Push const &) = delete;
+  TAO_CEC_Propagate_Event_Push &operator= (TAO_CEC_Propagate_Event_Push &&) = delete;
+
+  void work (TAO_CEC_ProxyPushSupplier *supplier) override;
 
 private:
   /// The event
   CORBA::Any event_;
 };
 
-// ****************************************************************
-
 class TAO_CEC_Propagate_Event_Pull : public TAO_ESF_Worker<TAO_CEC_ProxyPullSupplier>
 {
 public:
-  TAO_CEC_Propagate_Event_Pull (const CORBA::Any& event);
+  TAO_CEC_Propagate_Event_Pull (CORBA::Any const& event);
 
-  void work (TAO_CEC_ProxyPullSupplier *supplier);
+  TAO_CEC_Propagate_Event_Pull (TAO_CEC_Propagate_Event_Pull const &) = delete;
+  TAO_CEC_Propagate_Event_Pull (TAO_CEC_Propagate_Event_Pull &&) = delete;
+  TAO_CEC_Propagate_Event_Pull &operator= (TAO_CEC_Propagate_Event_Pull const &) = delete;
+  TAO_CEC_Propagate_Event_Pull &operator= (TAO_CEC_Propagate_Event_Pull &&) = delete;
+
+  void work (TAO_CEC_ProxyPullSupplier *supplier) override;
 
 private:
   /// The event

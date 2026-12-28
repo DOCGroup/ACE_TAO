@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file   ex2.cpp
+ *  @file ex2.cpp
  *
- *  Example for using <ACE_UPIPE_SAP> and <ACE_Thread> for
+ *  @brief Example for using @c ACE_UPIPE_SAP and @c ACE_Thread for
  *  intra-process communication.
  *
  *  @author Gerhard Lenzer and Douglas C. Schmidt
  */
-//=============================================================================
-
 
 #include "ace/OS_main.h"
 #include "ace/UPIPE_Connector.h"
@@ -23,7 +19,7 @@
 static int size = 0;
 static int iterations = 0;
 
-static void *
+static ACE_THR_FUNC_RETURN
 supplier (void *)
 {
   ACE_UPIPE_Stream s_stream;
@@ -32,8 +28,10 @@ supplier (void *)
 
   std::unique_ptr<char[]> mybuf (new char[size]);
 
-  for (int i = 0; i < size; i++)
-    mybuf[i] = 'a';
+  for (int i = 0; i < size; ++i)
+    {
+      mybuf[i] = 'a';
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "(%t) supplier starting connect thread\n"));
@@ -41,46 +39,52 @@ supplier (void *)
   ACE_UPIPE_Connector con;
 
   if (con.connect (s_stream, c_addr) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "(%t) %p\n",
-                "ACE_UPIPE_Acceptor.connect failed"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%t) %p\n",
+                  "ACE_UPIPE_Acceptor.connect failed"));
+    }
 
   // Test asynchronicity (the "acausal principle" ;-)).
   s_stream.enable (ACE_SIGIO);
 
-  ACE_Message_Block *mb_p;
+  ACE_Message_Block *mb_p {};
 
-  for (int j = 0; j < iterations; j++)
+  for (int j = 0; j < iterations; ++j)
     {
       ACE_NEW_RETURN (mb_p,
                       ACE_Message_Block (size,
                                          ACE_Message_Block::MB_DATA,
-                                         (ACE_Message_Block *) 0,
+                                         (ACE_Message_Block *) nullptr,
                                          mybuf.get ()),
-                      0);
+                      ACE_THR_FUNC_RETURN_NULL);
       if (s_stream.send (mb_p) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%t) %p\n",
-                           "send failed"),
-                          0);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%t) %p\n",
+                             "send failed"),
+                            0);
+        }
     }
 
   ACE_NEW_RETURN (mb_p,
                   ACE_Message_Block ((size_t) 0),
-                  0);
+                  ACE_THR_FUNC_RETURN_NULL);
 
   // Insert a 0-sized message block to signal the other side to shut
   // down.
   if (s_stream.send (mb_p) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%t) %p\n",
-                       "send failed"),
-                          0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%t) %p\n",
+                         "send failed"),
+                        0);
+    }
   s_stream.close ();
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 consumer (void *)
 {
   ACE_UPIPE_Stream c_stream;
@@ -91,8 +95,10 @@ consumer (void *)
 
   if (c_stream.control (ACE_IO_Cntl_Msg::SET_HWM,
                         &wm) == -1)
-    ACE_DEBUG ((LM_DEBUG,
-                "set HWM failed\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "set HWM failed\n"));
+    }
 
   ACE_UPIPE_Addr serv_addr (ACE_TEXT("pattern"));
 
@@ -104,20 +110,24 @@ consumer (void *)
 
   // Spawn the supplier thread.
   if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (supplier),
-                                              (void *) 0,
+                                              nullptr,
                                               THR_NEW_LWP | THR_DETACHED) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "spawn"),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "spawn"),
+                        0);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "(%t) consumer starting accept\n"));
 
   if (acc.accept (c_stream) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "(%t) %p\n",
-                "ACE_UPIPE_Acceptor.accept failed"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%t) %p\n",
+                  "ACE_UPIPE_Acceptor.accept failed"));
+    }
 
   // Time measurement.
   time_t currsec;
@@ -126,10 +136,10 @@ consumer (void *)
 
   int received_messages = 0;
 
-  for (ACE_Message_Block *mb = 0;
+  for (ACE_Message_Block *mb = nullptr;
        c_stream.recv (mb) != -1 && mb->size () != 0;
        mb->release ())
-    received_messages++;
+    ++received_messages;
 
   ACE_OS::time (&currsec);
   time_t secs = (time_t) currsec - start;
@@ -139,7 +149,7 @@ consumer (void *)
               "The program ran %d seconds\n",
               received_messages, size, secs));
   c_stream.close ();
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int
@@ -150,12 +160,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Spawn the two threads.
   if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (consumer),
-                                              (void *) 0,
+                                              nullptr,
                                               THR_NEW_LWP | THR_DETACHED) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "spawn"),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "spawn"),
+                        1);
+    }
   // Wait for producer and consumer threads to exit.
   ACE_Thread_Manager::instance ()->wait ();
   return 0;

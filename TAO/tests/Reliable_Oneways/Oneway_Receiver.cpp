@@ -15,10 +15,9 @@ Oneway_Receiver::raise_no_permission ()
 void
 Oneway_Receiver::destroy ()
 {
-  PortableServer::POA_var poa = this->_default_POA ();
+  PortableServer::POA_var const poa = this->_default_POA ();
 
-  PortableServer::ObjectId_var id =
-    poa->servant_to_id (this);
+  PortableServer::ObjectId_var const id = poa->servant_to_id (this);
 
   poa->deactivate_object (id.in ());
 }
@@ -31,7 +30,7 @@ Oneway_Receiver::get_shutdown_helper ()
                     Shutdown_Helper (this->orb_.in ()),
                     CORBA::NO_MEMORY ());
 
-  PortableServer::ServantBase_var transfer_ownership(shutdown_helper);
+  PortableServer::ServantBase_var const transfer_ownership(shutdown_helper);
 
   return shutdown_helper->_this ();
 }

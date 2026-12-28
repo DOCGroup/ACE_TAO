@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     DiffServPolicy_Factory.h
- *
+ *  @file DiffServPolicy_Factory.h
  *  @author  Jaiganesh Balasubramanian <jai@dre.vanderbilt.edu>
  *  @author  Johnny Willemsen <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
-
 #ifndef TAO_DIFFSERV_POLICY_FACTORY_H
 #define TAO_DIFFSERV_POLICY_FACTORY_H
 
@@ -40,10 +33,15 @@ class TAO_DiffServPolicy_Export TAO_DiffServ_PolicyFactory
     public virtual ::CORBA::LocalObject
 {
 public:
-  CORBA::Policy_ptr create_policy (CORBA::PolicyType type,
-                                   const CORBA::Any &value);
+  TAO_DiffServ_PolicyFactory (TAO_DiffServ_PolicyFactory const &) = delete;
+  TAO_DiffServ_PolicyFactory &operator= (TAO_DiffServ_PolicyFactory const &) = delete;
+  TAO_DiffServ_PolicyFactory (TAO_DiffServ_PolicyFactory &&) = delete;
+  TAO_DiffServ_PolicyFactory &operator= (TAO_DiffServ_PolicyFactory &&) = delete;
+  TAO_DiffServ_PolicyFactory () = default;
 
-  CORBA::Policy_ptr _create_policy (CORBA::PolicyType type);
+  CORBA::Policy_ptr create_policy (CORBA::PolicyType type, CORBA::Any const &value) override;
+
+  CORBA::Policy_ptr _create_policy (CORBA::PolicyType type) override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include <algorithm>
 
 ACEXML_INLINE
@@ -6,7 +5,6 @@ ACEXML_Parser_Context::ACEXML_Parser_Context()
   : instream_ (0),
     locator_ (0)
 {
-
 }
 
 ACEXML_INLINE
@@ -15,7 +13,6 @@ ACEXML_Parser_Context::ACEXML_Parser_Context (ACEXML_InputSource* instream,
   : instream_ (instream),
     locator_ (locator)
 {
-
 }
 
 ACEXML_INLINE
@@ -23,11 +20,10 @@ ACEXML_Parser_Context::ACEXML_Parser_Context (const ACEXML_Parser_Context& src)
   : instream_ (src.instream_),
     locator_ (src.locator_)
 {
-
 }
 
 ACEXML_INLINE bool
-ACEXML_Parser_Context::operator!= (const ACEXML_Parser_Context& src)
+ACEXML_Parser_Context::operator!= (ACEXML_Parser_Context const& src)
 {
   return (this->instream_ != src.instream_ && this->locator_ != src.locator_);
 }

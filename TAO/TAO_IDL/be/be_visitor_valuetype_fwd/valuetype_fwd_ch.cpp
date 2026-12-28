@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    valuetype_fwd_ch.cpp
- *
- *  Visitor generating code for ValueTypeFwd node in the client header.
- *
+ *  @file valuetype_fwd_ch.cpp
+ *  @brief Visitor generating code for ValueTypeFwd node in the client header.
  *  @author Boris Kolpackov <bosk@ipmce.ru> based on code from  Torsten Kuepper based on code from Aniruddha Gokhale (interface_fwd_ch.cpp)
  */
-//=============================================================================
 
 #include "valuetype_fwd.h"
 
@@ -18,11 +13,6 @@ be_visitor_valuetype_fwd_ch::be_visitor_valuetype_fwd_ch (
 {
 }
 
-be_visitor_valuetype_fwd_ch::~be_visitor_valuetype_fwd_ch ()
-{
-}
-
-// Visit the valuetype_fwd node and its scope.
 int
 be_visitor_valuetype_fwd_ch::visit_valuetype_fwd (be_valuetype_fwd *node)
 {
@@ -31,8 +21,8 @@ be_visitor_valuetype_fwd_ch::visit_valuetype_fwd (be_valuetype_fwd *node)
       return 0;
     }
 
-  AST_Interface *fd = node->full_definition ();
-  be_valuetype *bfd = dynamic_cast<be_valuetype*> (fd);
+  AST_Interface * const fd = node->full_definition ();
+  be_valuetype * const bfd = dynamic_cast<be_valuetype*> (fd);
 
   // This will be a no-op if it has already been done for this node.
   bfd->gen_var_out_seq_decls ();

@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Buffering_Constraint_Policy.h
- *
+ *  @file Buffering_Constraint_Policy.h
  *  @author Irfan Pyarali (irfan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_BUFFERING_CONSTRAINT_POLICY_H
 #define TAO_BUFFERING_CONSTRAINT_POLICY_H
@@ -43,33 +37,32 @@ class TAO_Buffering_Constraint_Policy
     public ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
-  TAO_Buffering_Constraint_Policy (const TAO::BufferingConstraint &buffering_constraint);
-
-  /// Copy constructor.
-  TAO_Buffering_Constraint_Policy (const TAO_Buffering_Constraint_Policy &rhs);
+  TAO_Buffering_Constraint_Policy () = delete;
+  explicit TAO_Buffering_Constraint_Policy (TAO::BufferingConstraint const &buffering_constraint);
+  TAO_Buffering_Constraint_Policy (TAO_Buffering_Constraint_Policy const &rhs);
+  TAO_Buffering_Constraint_Policy &operator= (TAO_Buffering_Constraint_Policy const &) = delete;
+  TAO_Buffering_Constraint_Policy (TAO_Buffering_Constraint_Policy &&) = delete;
+  TAO_Buffering_Constraint_Policy &operator= (TAO_Buffering_Constraint_Policy &&) = delete;
 
   /// Helper method for the implementation of
   /// CORBA::ORB::create_policy.
-  static CORBA::Policy_ptr create (const CORBA::Any& val);
+  static CORBA::Policy_ptr create (CORBA::Any const &val);
 
   /// Returns a copy of @c this.
   virtual TAO_Buffering_Constraint_Policy *clone () const;
 
-  // = The TAO::Buffering_Constraint_Policy methods
-
-  virtual TAO::BufferingConstraint buffering_constraint ();
+  TAO::BufferingConstraint buffering_constraint () override;
 
   void get_buffering_constraint (TAO::BufferingConstraint &) const;
 
-  virtual CORBA::PolicyType policy_type ();
+  CORBA::PolicyType policy_type () override;
 
-  virtual CORBA::Policy_ptr copy ();
+  CORBA::Policy_ptr copy () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
   /// Return the cached policy type for this policy.
-  virtual TAO_Cached_Policy_Type _tao_cached_type () const;
+  TAO_Cached_Policy_Type _tao_cached_type () const override;
 
 private:
   /// The attribute

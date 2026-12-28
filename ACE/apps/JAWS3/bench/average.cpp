@@ -1,16 +1,16 @@
 int
-ACE_TMAIN(int, ACE_TCHAR *[])
+ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  double sum = 0;
-  double count = 0;
+  double sum {};
+  double count {};
   int input;
-  char buf[BUFSIZ];
+  char buf[BUFSIZ] {};
 
-  while (ACE_OS::fgets (buf, sizeof (buf), stdin) != 0)
+  while (ACE_OS::fgets (buf, sizeof (buf), stdin) != nullptr)
     {
       input = ACE_OS::atoi (buf);
       sum += input;
-      count++;
+      ++count;
     }
 
   ACE_OS::printf ("sum of input is: %f\n", sum);

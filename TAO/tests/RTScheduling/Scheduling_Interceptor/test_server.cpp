@@ -3,8 +3,9 @@
 #include "testS.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
-const ACE_TCHAR* filename = ACE_TEXT("test.ior");
+ACE_TCHAR const * filename = ACE_TEXT("test.ior");
 
 class test_impl : public POA_test
 {
@@ -15,15 +16,19 @@ public:
     current_ (RTScheduling::Current::_duplicate (current))
   {
   }
+  test_impl (test_impl const &) = delete;
+  test_impl (test_impl &&) = delete;
+  test_impl & operator= (test_impl const &) = delete;
+  test_impl & operator= (test_impl &&) = delete;
 
-  virtual void one_way (const char * message)
+  void one_way (char const * message) override
   {
     ACE_DEBUG ((LM_DEBUG,
                 "One-Way Message = %s\n",
                 message));
   }
 
-  virtual char * two_way (const char * message)
+  char * two_way (char const * message) override
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Two-Way Message = %s\n",
@@ -39,7 +44,7 @@ public:
   }
 
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual void shutdown ()
+  void shutdown () override
   {
     orb_->shutdown ();
   }
@@ -58,7 +63,7 @@ parse_args (int argc,
   ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:"));
 
   int c;
-  while ((c= opts ()) != -1)
+  while ((c = opts ()) != -1)
     {
       switch (c)
         {
@@ -95,11 +100,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-      CORBA::Object_var current_obj = orb->resolve_initial_references ("RTScheduler_Current");
+      CORBA::Object_var const current_obj = orb->resolve_initial_references ("RTScheduler_Current");
 
       RTScheduling::Current_var current = RTScheduling::Current::_narrow (current_obj.in ());
 
-      test_impl* test_i;
+      test_impl* test_i {};
       ACE_NEW_RETURN (test_i,
                       test_impl (orb.in (),
                       current.in ()),
@@ -110,8 +115,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       id = root_poa->activate_object (test_i);
 
-      CORBA::Object_var server =
-        root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const server = root_poa->id_to_reference (id.in ());
 
       CORBA::String_var ior;
       if (!CORBA::is_nil (server.in ()))
@@ -134,17 +138,19 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       TAO_RTScheduler_Manager_var manager = TAO_RTScheduler_Manager::_narrow (manager_obj.in ());
 
       TAO_Scheduler scheduler (orb.in ());
-      manager->rtscheduler (&scheduler);
+      manager->rtscheduler (std::addressof (scheduler));
 
       // Print ior to the file.
-      if (filename != 0)
+      if (filename != nullptr)
         {
-          FILE* output_file = ACE_OS::fopen (filename, "w");
-          if (output_file == 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               filename),
-                              -1);
+          FILE * const output_file = ACE_OS::fopen (filename, "w");
+          if (output_file == nullptr)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Cannot open output file for writing IOR: %s",
+                                 filename),
+                                -1);
+            }
           ACE_OS::fprintf (output_file, "%s", ior.in ());
           ACE_OS::fclose (output_file);
         }
@@ -153,7 +159,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

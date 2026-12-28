@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    client.h
- *
- *  Contains classes that do the work of the client side of the Quoter Test
- *
+ *  @file client.h
+ *  @brief Contains classes that do the work of the client side of the Quoter Test
  *  @author Darrell Brunsch
  */
-//=============================================================================
 
 #ifndef QUOTER_CLIENT_H
 #define QUOTER_CLIENT_H
@@ -36,9 +30,12 @@
 class Quoter_Client
 {
 public:
-  // = Constructor and destructor.
   Quoter_Client ();
   ~Quoter_Client ();
+  Quoter_Client (Quoter_Client const &) = delete;
+  Quoter_Client &operator= (Quoter_Client const &) = delete;
+  Quoter_Client (Quoter_Client &&) = delete;
+  Quoter_Client &operator= (Quoter_Client &&) = delete;
 
   /// Execute client example code.
   int run ();
@@ -48,7 +45,7 @@ public:
 
 private:
   /// Remember our orb.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// Function to initialize the naming service.
   int init_naming_service ();
@@ -57,7 +54,7 @@ private:
   int parse_args ();
 
   /// # of arguments on the command line.
-  int argc_;
+  int argc_ {};
 
   /// arguments from command line.
   ACE_TCHAR **argv_;
@@ -72,16 +69,16 @@ private:
   int shutdown_;
 
   /// Pointer to a factory finder
-  Stock::Quoter_Factory_Finder_var factory_Finder_var_;
+  Stock::Quoter_Factory_Finder_var factory_Finder_var_ {};
 
   /// Pointer to a factory
-  Stock::Quoter_Factory_var factory_var_;
+  Stock::Quoter_Factory_var factory_var_ {};
 
   /// Pointer to a generic factory
-  CosLifeCycle::GenericFactory_var generic_Factory_var_;
+  CosLifeCycle::GenericFactory_var generic_Factory_var_ {};
 
   /// Quoter obj ref.
-  Stock::Quoter_var quoter_var_;
+  Stock::Quoter_var quoter_var_ {};
 
   /// Flag to tell if the a Generic Factory is going to be used
   /// or the LifeCycle Service (0 means Generic Factory, 1 means LCS)
@@ -102,13 +99,17 @@ class Quoter_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
   Quoter_Task (int argc, ACE_TCHAR **argv);
+  Quoter_Task (Quoter_Task const &) = delete;
+  Quoter_Task &operator= (Quoter_Task const &) = delete;
+  Quoter_Task (Quoter_Task &&) = delete;
+  Quoter_Task &operator= (Quoter_Task &&) = delete;
 
-  virtual int svc ();
+  int svc () override;
 
 private:
   Quoter_Client quoter_client;
-  int argc_;
-  ACE_TCHAR **argv_;
+  int argc_ {};
+  ACE_TCHAR **argv_ {};
 };
 
 #endif /* QUOTER_CLIENT_H */

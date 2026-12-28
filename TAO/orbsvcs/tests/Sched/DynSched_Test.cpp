@@ -1,31 +1,31 @@
 #include "orbsvcs/Sched/Strategy_Scheduler.h"
 #include "orbsvcs/Time_Utilities.h"
+#include <memory>
+
 #if defined (ACE_HAS_QUANTIFY)
 # include <quantify.h>
 #endif /* ACE_HAS_QUANTIFY */
 
 // period times, in 100 nanoseconds
-#define ONE_HZ    10000000
-#define FIVE_HZ    2000000
-#define TEN_HZ     1000000
-#define TWENTY_HZ   500000
+constexpr u_long one_hz = 10000000;
+constexpr u_long five_hz = 2000000;
+constexpr u_long ten_hz = 1000000;
+constexpr u_long twenty_hz = 500000;
 
+/// Wraps static functions used by the dynamic scheduler test.
 class DynSched_Test
-  // = TITLE
-  //    DynSched Test wrapper
-  // = DESCRIPTION
-  //    Wraps static functions for test
 {
 public:
+  /// Initializes an RT_Info.
   static void setup_rt_info (RtecScheduler::RT_Info &info,
-                             const char *entry_point,
+                             char const *entry_point,
                              u_long period,
                              RtecScheduler::Time execution,
                              RtecScheduler::Criticality_t criticality,
                              RtecScheduler::Importance_t importance,
                              u_long threads);
-  // Initializes an RT_Info.
 
+  /// Registers an RT_Info.
   static int register_rt_info (ACE_DynScheduler &scheduler,
                                RtecScheduler::RT_Info &info);
   // Registers an RT_Info.
@@ -42,18 +42,16 @@ public:
 
 #endif /* not currently used */
 
+  /// Creates a schedule and writes its timeline.
   static int run_schedule (ACE_Scheduler_Strategy &strategy,
-                           const char *output_filename,
-                           const char *heading);
+                           char const *output_filename,
+                           char const *heading);
   // Creates the schedule, runs timelines.
 };
 
-
-// Initializes an RT_Info.
-
 void
 DynSched_Test::setup_rt_info (RtecScheduler::RT_Info &info,
-                              const char *entry_point,
+                              char const *entry_point,
                               u_long period,
                               RtecScheduler::Time execution,
                               RtecScheduler::Criticality_t criticality,
@@ -80,16 +78,13 @@ DynSched_Test::setup_rt_info (RtecScheduler::RT_Info &info,
   info.volatile_token = 0;
 }
 
-
-// Registers an RT_Info.
-
 int
 DynSched_Test::register_rt_info (ACE_DynScheduler &scheduler,
                                  RtecScheduler::RT_Info &info)
 {
-  int result = 0;
+  int result {};
 
-  if (scheduler.register_task (&info, info.handle) !=
+  if (scheduler.register_task (std::addressof (info), info.handle) !=
       ACE_DynScheduler::SUCCEEDED)
   {
      result = 1;
@@ -160,36 +155,36 @@ DynSched_Test::setup_disjunction (RtecScheduler::RT_Info &info,
 
 int
 DynSched_Test::run_schedule (ACE_Scheduler_Strategy &strategy,
-                             const char *output_filename,
-                             const char *heading)
+                             char const *output_filename,
+                             char const *heading)
 {
   RtecScheduler::RT_Info low_1, low_5, low_10, low_20;
   RtecScheduler::RT_Info high_1, high_5, high_10, high_20;
 
   ACE_Strategy_Scheduler scheduler (strategy);
 
-  DynSched_Test::setup_rt_info (low_1,   "low_1", ONE_HZ,    180000,
+  DynSched_Test::setup_rt_info (low_1,   "low_1", one_hz,    180000,
                                 RtecScheduler::LOW_CRITICALITY,
                                 RtecScheduler::HIGH_IMPORTANCE, 1);
-  DynSched_Test::setup_rt_info (low_5,   "low_5",   FIVE_HZ,   180000,
+  DynSched_Test::setup_rt_info (low_5,   "low_5",   five_hz,   180000,
                                 RtecScheduler::LOW_CRITICALITY,
                                 RtecScheduler::HIGH_IMPORTANCE, 1);
-  DynSched_Test::setup_rt_info (low_10,  "low_10",  TEN_HZ,    180000,
+  DynSched_Test::setup_rt_info (low_10,  "low_10",  ten_hz,    180000,
                                 RtecScheduler::LOW_CRITICALITY,
                                 RtecScheduler::HIGH_IMPORTANCE, 1);
-  DynSched_Test::setup_rt_info (low_20,  "low_20",  TWENTY_HZ, 180000,
+  DynSched_Test::setup_rt_info (low_20,  "low_20",  twenty_hz, 180000,
                                 RtecScheduler::LOW_CRITICALITY,
                                 RtecScheduler::HIGH_IMPORTANCE, 1);
-  DynSched_Test::setup_rt_info (high_1,  "high_1",  ONE_HZ,    180000,
+  DynSched_Test::setup_rt_info (high_1,  "high_1",  one_hz,    180000,
                                 RtecScheduler::HIGH_CRITICALITY,
                                 RtecScheduler::LOW_IMPORTANCE,  1);
-  DynSched_Test::setup_rt_info (high_5,  "high_5",  FIVE_HZ,   180000,
+  DynSched_Test::setup_rt_info (high_5,  "high_5",  five_hz,   180000,
                                 RtecScheduler::HIGH_CRITICALITY,
                                 RtecScheduler::LOW_IMPORTANCE,  1);
-  DynSched_Test::setup_rt_info (high_10, "high_10", TEN_HZ,    180000,
+  DynSched_Test::setup_rt_info (high_10, "high_10", ten_hz,    180000,
                                 RtecScheduler::HIGH_CRITICALITY,
                                 RtecScheduler::LOW_IMPORTANCE,  1);
-  DynSched_Test::setup_rt_info (high_20, "high_20", TWENTY_HZ, 180000,
+  DynSched_Test::setup_rt_info (high_20, "high_20", twenty_hz, 180000,
                                 RtecScheduler::HIGH_CRITICALITY,
                                 RtecScheduler::LOW_IMPORTANCE,  1);
 
@@ -252,7 +247,7 @@ DynSched_Test::run_schedule (ACE_Scheduler_Strategy &strategy,
 int
 ACE_TMAIN(int, ACE_TCHAR *[])
 {
-  int result = 0;
+  int result {};
 
   // create a bunch of different strategies, indicating the minimum critical
   // priority level (number of priority levels in critical set - 1) for each.

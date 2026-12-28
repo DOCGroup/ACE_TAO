@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    IORInterceptor_Adapter_Factory_Impl.h
- *
+ *  @file IORInterceptor_Adapter_Factory_Impl.h
  *  @author  George Edwards <g.edwards@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_IORINTERCEPTOR_ADAPTER_FACTORY_IMPL_H
 #define TAO_IORINTERCEPTOR_ADAPTER_FACTORY_IMPL_H
@@ -39,11 +33,16 @@ class TAO_IORInterceptor_Export TAO_IORInterceptor_Adapter_Factory_Impl
   : public TAO_IORInterceptor_Adapter_Factory
 {
 public:
-  virtual ~TAO_IORInterceptor_Adapter_Factory_Impl ();
+  TAO_IORInterceptor_Adapter_Factory_Impl (TAO_IORInterceptor_Adapter_Factory_Impl const &) = delete;
+  TAO_IORInterceptor_Adapter_Factory_Impl &operator= (TAO_IORInterceptor_Adapter_Factory_Impl const &) = delete;
+  TAO_IORInterceptor_Adapter_Factory_Impl (TAO_IORInterceptor_Adapter_Factory_Impl &&) = delete;
+  TAO_IORInterceptor_Adapter_Factory_Impl &operator= (TAO_IORInterceptor_Adapter_Factory_Impl &&) = delete;
+  TAO_IORInterceptor_Adapter_Factory_Impl () = default;
+  ~TAO_IORInterceptor_Adapter_Factory_Impl () override;
 
-  virtual TAO_IORInterceptor_Adapter *create ();
+  TAO_IORInterceptor_Adapter *create () override;
 
-  // Used to force the initialization of the ORB code.
+  /// Used to force the initialization of the ORB code.
   static int Initializer ();
 };
 

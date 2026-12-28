@@ -1,4 +1,5 @@
 #include "ftp.h"
+#include <memory>
 
 
 FTP_Client_Callback::FTP_Client_Callback ()
@@ -29,7 +30,7 @@ FTP_Client_Callback::handle_timeout (void *)
   try
     {
       ACE_Message_Block mb (BUFSIZ);
-      ACE_DEBUG ((LM_DEBUG,"FTP_Client_Callback::handle_timeout\n"));
+      ACE_DEBUG ((LM_DEBUG, "FTP_Client_Callback::handle_timeout\n"));
       char *buf = mb.rd_ptr ();
       int n = ACE_OS::fread(buf,1,mb.size (),CLIENT::instance ()->file ());
       if (n < 0)
@@ -42,10 +43,10 @@ FTP_Client_Callback::handle_timeout (void *)
           if (feof (CLIENT::instance ()->file ()))
             {
               // wait for sometime for the data to be flushed to the other side.
-              this->count_++;
+              ++this->count_;
               if (this->count_ == 2)
                 {
-                  ACE_DEBUG ((LM_DEBUG,"handle_timeout:End of file\n"));
+                  ACE_DEBUG ((LM_DEBUG, "handle_timeout:End of file\n"));
                   AVStreams::flowSpec stop_spec (1);
                   CLIENT::instance ()->streamctrl ()->stop (stop_spec);
                   //CLIENT::instance ()->streamctrl ()->destroy (stop_spec);
@@ -53,18 +54,24 @@ FTP_Client_Callback::handle_timeout (void *)
                   return 0;
                 }
               else
+              {
                 return 0;
+              }
             }
           else
-            ACE_ERROR_RETURN ((LM_ERROR,"FTP_Client_Flow_Handler::fread error\n"),-1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, "FTP_Client_Flow_Handler::fread error\n"), -1);
+          }
         }
       mb.wr_ptr (n);
-      int result = this->protocol_object_->send_frame (&mb);
+      int const result = this->protocol_object_->send_frame (&mb);
       if (result < 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,"send failed:%p","FTP_Client_Flow_Handler::send\n"),-1);
-      ACE_DEBUG ((LM_DEBUG,"handle_timeout::buffer sent successfully\n"));
+      }
+      ACE_DEBUG ((LM_DEBUG, "handle_timeout::buffer sent successfully\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "FTP_Client_Callback::handle_timeout Failed");
@@ -74,7 +81,7 @@ FTP_Client_Callback::handle_timeout (void *)
 }
 
 FTP_Client_Producer::FTP_Client_Producer ()
-  :TAO_FlowProducer ("Data",CLIENT::instance ()->protocols (),CLIENT::instance ()->format ())
+  : TAO_FlowProducer ("Data", CLIENT::instance ()->protocols (), CLIENT::instance ()->format ())
 {
 }
 
@@ -87,7 +94,7 @@ FTP_Client_Producer::set_protocol_object (const char *,
 }
 
 int
-FTP_Client_Producer::get_callback (const char *,
+FTP_Client_Producer::get_callback (char const *,
                                    TAO_AV_Callback *&callback)
 {
    ACE_NEW_RETURN (this->callback_,
@@ -107,7 +114,7 @@ Client::parse_args (int argc,
   int c;
   int p_addr = 0;
   int l_addr = 0;
-  while ((c= opts ()) != -1)
+  while ((c = opts ()) != -1)
     {
       switch (c)
         {
@@ -129,7 +136,7 @@ Client::parse_args (int argc,
           this->use_sfp_ = 1;
           break;
         default:
-          ACE_DEBUG ((LM_DEBUG,"Unknown option\n"));
+          ACE_DEBUG ((LM_DEBUG, "Unknown option\n"));
           return -1;
         }
     }
@@ -177,7 +184,7 @@ Client::protocols ()
   return protocols;
 }
 
-const char *
+char const *
 Client::format ()
 {
   return "UNS:ftp";
@@ -190,10 +197,10 @@ Client::address ()
   return this->address_.c_str ();
 }
 
-TAO_StreamCtrl*
+TAO_StreamCtrl *
 Client::streamctrl ()
 {
-  return &this->streamctrl_;
+  return std::addressof (this->streamctrl_);
 }
 
 Client::Client ()
@@ -205,7 +212,6 @@ Client::Client ()
   endpoint_strategy_.init (TAO_AV_CORE::instance ()->orb (),
                            TAO_AV_CORE::instance ()->poa ());
 }
-
 
 int
 Client::init (int argc, ACE_TCHAR *argv[])
@@ -235,7 +241,7 @@ Client::init (int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var s1 = sep_a_->add_fep( fep_a_obj_.in());
 
-      ACE_DEBUG ((LM_DEBUG, "(%N,%l) Added flowendpoint named: %C\n", s1.in() ));
+      ACE_DEBUG ((LM_DEBUG, "(%N,%l) Added flowendpoint named: %C\n", s1.in ()));
 
       this->fp_ = ACE_OS::fopen (this->filename_,"r");
 
@@ -249,7 +255,7 @@ Client::init (int argc, ACE_TCHAR *argv[])
                                        this->filename_), -1);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client::init\n");
       return -1;
@@ -278,43 +284,41 @@ Client::run ()
                                         "USER_DEFINED",
                                         flow_protocol_str,
                                         this->protocol_,
-                                        &addr);
+                                        std::addressof (addr));
 
       ACE_INET_Addr peer_addr (this->peer_addr_.c_str ());
-      entry.set_peer_addr (&peer_addr);
+      entry.set_peer_addr (std::addressof (peer_addr));
 
       flow_spec [0] = CORBA::string_dup (entry.entry_to_string ());
 
       ACE_High_Res_Timer timer;
-      ACE_Time_Value elapsed;
+      ACE_Time_Value elapsed {};
       timer.start ();
 
 
-      CORBA::Object_var obj_b = this->orb_->string_to_object("corbaname:rir:#Server_StreamEndPoint_b");
-      AVStreams::StreamEndPoint_B_var sep_b = AVStreams::StreamEndPoint_B::_narrow (obj_b.in());
+      CORBA::Object_var obj_b = this->orb_->string_to_object ("corbaname:rir:#Server_StreamEndPoint_b");
+      AVStreams::StreamEndPoint_B_var sep_b = AVStreams::StreamEndPoint_B::_narrow (obj_b.in ());
 
-      CORBA::Boolean result =
-        this->streamctrl_.bind (sep_a_.in(),
-                                sep_b.in(),
-                                the_qos.inout(),
-                                flow_spec);
+      CORBA::Boolean const result = this->streamctrl_.bind (sep_a_.in(), sep_b.in (), the_qos.inout (), flow_spec);
 
       timer.stop ();
       timer.elapsed_time (elapsed);
       elapsed.dump ();
       if (result == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,"streamctrl::bind failed\n"),-1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, "streamctrl::bind failed\n"), -1);
+      }
 
       AVStreams::flowSpec start_spec (1);
       this->streamctrl_.start (start_spec);
 
       // Schedule a timer for the for the flow handler.
-      ACE_Time_Value tv (10000,0);
+      ACE_Time_Value tv (10000, 0);
       this->orb_->run (tv);
 
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client::run\n");
       return -1;
@@ -323,27 +327,25 @@ Client::run ()
 }
 
 int
-ACE_TMAIN (int argc,
-      ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc,
-                                            argv);
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
       CORBA::Object_var obj
         = orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var poa
         = PortableServer::POA::_narrow (obj.in ());
 
-      TAO_AV_CORE::instance ()->init (orb.in (),
-                                      poa.in ());
-
+      TAO_AV_CORE::instance ()->init (orb.in (), poa.in ());
 
       int result = 0;
       result = CLIENT::instance ()->init (argc, argv);
       if (result < 0)
-        ACE_ERROR_RETURN ((LM_ERROR,"client::init failed\n"),1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, "client::init failed\n"), 1);
+      }
       result = CLIENT::instance ()->run ();
 
       poa->destroy (true, true);
@@ -351,7 +353,9 @@ ACE_TMAIN (int argc,
       orb->destroy ();
 
       if (result < 0)
-        ACE_ERROR_RETURN ((LM_ERROR,"client::run failed\n"),1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, "client::run failed\n"), 1);
+      }
     }
   catch (const CORBA::Exception& ex)
 

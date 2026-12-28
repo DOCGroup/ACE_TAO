@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "ace/Get_Opt.h"
 
@@ -12,25 +10,21 @@
 #include "Notify_Test_Client.h"
 #include "ace/OS_NS_sys_time.h"
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 static const ACE_TCHAR *ior = ACE_TEXT ("file://supplier.ior");
-static CORBA::Boolean filter = 0;
+static CORBA::Boolean filter {};
 static unsigned int consumers = 2;
 static unsigned int expected = 1000;
 
 #define GRAMMAR "TCL"
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 
 class Consumer_Client : public Notify_Test_Client
 {
 public:
-  virtual int parse_args (int argc, ACE_TCHAR *argv[]);
+  int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
 
@@ -74,11 +68,10 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 static CosNotifyChannelAdmin::ConsumerAdmin_ptr
 create_consumeradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 {
-  CosNotifyChannelAdmin::AdminID adminid = 0;
+  CosNotifyChannelAdmin::AdminID adminid {};
   CosNotifyChannelAdmin::ConsumerAdmin_var admin =
     ec->new_for_consumers (CosNotifyChannelAdmin::AND_OP,
                            adminid);
@@ -110,17 +103,16 @@ create_consumeradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
   return CosNotifyChannelAdmin::ConsumerAdmin::_duplicate (admin.in ());
 }
 
-
 static void
 create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
                   Notify_Test_Client* client)
 {
-  for(unsigned int i = 0; i < consumers; i++)
+  for(unsigned int i {}; i < consumers; i++)
     {
       // startup the first consumer
       char name[64] = "";
-      ACE_OS::sprintf(name, "consumer%u", i);
-      Notify_Structured_Push_Consumer* consumer;
+      ACE_OS::sprintf (name, "consumer%u", i);
+      Notify_Structured_Push_Consumer* consumer {};
       ACE_NEW_THROW_EX (consumer,
                         Notify_Structured_Push_Consumer (
                                          name,
@@ -134,13 +126,11 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
     }
 }
 
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int status = 0;
+  int status {};
   try
     {
       Consumer_Client client;
@@ -157,7 +147,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
 
           CosNotifyChannelAdmin::EventChannel_var ec =
-          client.create_event_channel ("MyEventChannel", 1);
+          client.create_event_channel ("MyEventChannel", true);
 
           CORBA::ORB_ptr orb = client.orb ();
           CORBA::Object_var object =
@@ -190,7 +180,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("Error: Consumer exception: ");
       status = 1;

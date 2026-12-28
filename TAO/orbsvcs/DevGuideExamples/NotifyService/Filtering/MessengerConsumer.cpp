@@ -3,7 +3,6 @@
 #include "orbsvcs/CosNotifyChannelAdminC.h"
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/CosNamingC.h"
-
 #include "StructuredEventConsumer_i.h"
 #include <iostream>
 
@@ -14,7 +13,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     CORBA::Object_var naming_obj =
       orb->resolve_initial_references ("NameService");
@@ -25,11 +24,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     CosNaming::NamingContext_var naming_context =
-      CosNaming::NamingContext::_narrow(naming_obj.in());
+      CosNaming::NamingContext::_narrow (naming_obj.in ());
 
-    CosNaming::Name name(1);
+    CosNaming::Name name (1);
     name.length (1);
-    name[0].id = CORBA::string_dup("NotifyEventChannelFactory");
+    name[0].id = CORBA::string_dup ("NotifyEventChannelFactory");
 
     CORBA::Object_var obj = naming_context->resolve(name);
 
@@ -42,7 +41,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     name.length (1);
-    name[0].id = CORBA::string_dup("MyEventChannel");
+    name[0].id = CORBA::string_dup ("MyEventChannel");
     CORBA::Object_var ecObj = naming_context->resolve(name);
 
     CosNotifyChannelAdmin::EventChannel_var ec =
@@ -87,12 +86,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     consumer_admin ->add_filter (ca_filter.in());
 
-    CosNotification::EventTypeSeq added(1);
+    CosNotification::EventTypeSeq added (1);
     CosNotification::EventTypeSeq removed (0);
     added.length (1);
     removed.length (0);
 
-    added[0].domain_name =  CORBA::string_dup ("*");
+    added[0].domain_name = CORBA::string_dup ("*");
     added[0].type_name = CORBA::string_dup ("*");
 
     consumer_admin->subscription_change (added, removed);

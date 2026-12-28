@@ -1,21 +1,16 @@
-
-//=============================================================================
 /**
- *  @file    server.cpp
- *
- *  Explicit creation of servants.
- *
+ *  @file server.cpp
+ *  @brief Explicit creation of servants.
  *  @author Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 #include "ace/SString.h"
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("ior");
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)
@@ -45,9 +40,9 @@ parse_args (int argc, ACE_TCHAR **argv)
 }
 
 static int
-write_iors_to_file (const char *first_ior,
-                    const char *second_ior,
-                    const char *third_ior)
+write_iors_to_file (char const *first_ior,
+                    char const *second_ior,
+                    char const *third_ior)
 {
   ACE_TCHAR ior_output_file_1[BUFSIZ];
   ACE_TCHAR ior_output_file_2[BUFSIZ];
@@ -57,13 +52,16 @@ write_iors_to_file (const char *first_ior,
   ACE_OS::sprintf (ior_output_file_2, ACE_TEXT("%s_2"), ior_output_file);
   ACE_OS::sprintf (ior_output_file_3, ACE_TEXT("%s_3"), ior_output_file);
 
-  FILE *output_file_1 = ACE_OS::fopen (ior_output_file_1, "w");
-  FILE *output_file_2 = ACE_OS::fopen (ior_output_file_2, "w");
-  FILE *output_file_3 = ACE_OS::fopen (ior_output_file_3, "w");
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_1 (
+    ACE_OS::fopen (ior_output_file_1, "w"), &ACE_OS::fclose);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_2 (
+    ACE_OS::fopen (ior_output_file_2, "w"), &ACE_OS::fclose);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_3 (
+    ACE_OS::fopen (ior_output_file_3, "w"), &ACE_OS::fclose);
 
-  if (output_file_1 == 0 ||
-      output_file_2 == 0 ||
-      output_file_3 == 0)
+  if (!output_file_1 ||
+      !output_file_2 ||
+      !output_file_3)
     ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IORs: %s, %s %s\n",
                        ior_output_file_1,
                        ior_output_file_2,
@@ -72,11 +70,9 @@ write_iors_to_file (const char *first_ior,
 
   u_int result = 0;
 
-  result = ACE_OS::fprintf (output_file_1,
+  result = ACE_OS::fprintf (output_file_1.get (),
                             "%s",
                             first_ior);
-
-  ACE_OS::fclose (output_file_1);
 
   if (result != ACE_OS::strlen (first_ior))
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -85,11 +81,9 @@ write_iors_to_file (const char *first_ior,
                        ior_output_file_1),
                       -1);
 
-  result = ACE_OS::fprintf (output_file_2,
+  result = ACE_OS::fprintf (output_file_2.get (),
                             "%s",
                             second_ior);
-
-  ACE_OS::fclose (output_file_2);
 
   if (result != ACE_OS::strlen (second_ior))
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -98,11 +92,9 @@ write_iors_to_file (const char *first_ior,
                        ior_output_file_2),
                       -1);
 
-  result = ACE_OS::fprintf (output_file_3,
+  result = ACE_OS::fprintf (output_file_3.get (),
                             "%s",
                             third_ior);
-
-  ACE_OS::fclose (output_file_3);
 
   if (result != ACE_OS::strlen (third_ior))
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -110,7 +102,6 @@ write_iors_to_file (const char *first_ior,
                        third_ior,
                        ior_output_file_3),
                       -1);
-
 
   return 0;
 }
@@ -124,9 +115,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      int result = parse_args (argc, argv);
+      int const result = parse_args (argc, argv);
       if (result != 0)
+      {
         return result;
+      }
 
       // Obtain the RootPOA.
       CORBA::Object_var obj =
@@ -197,7 +190,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       //  ObjectId activate_object(in Servant p_servant)
       //    raises (ServantAlreadyActive, WrongPolicy);
       PortableServer::ObjectId_var first_oid =
-        root_poa->activate_object (&first_servant);
+        root_poa->activate_object (std::addressof (first_servant));
 
       // Get Object Reference for the first_servant object.
       test_var first_test =
@@ -223,16 +216,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       //   Object create_reference_with_id (in ObjectId oid, in CORBA::RepositoryId intf );
       // This operation creates an object reference that encapsulates the
       // specified Object Id and interface repository Id values.
-      /*
-        PortableServer::ObjectId_var third_oid =
-        PortableServer::string_to_ObjectId ("thirdtest");
-      */
-
       // This will test how the POA handles a user given ID
       PortableServer::ObjectId_var third_oid =
         PortableServer::string_to_ObjectId ("third test");
 
-      third_oid[5] = (CORBA::Octet) '\0';
+      third_oid[5] = static_cast<CORBA::Octet> ('\0');
 
       CORBA::Object_var third_test =
         second_poa->create_reference_with_id (third_oid.in (),
@@ -259,7 +247,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             second_ior.in (),
                             third_ior.in ());
       if (write_result != 0)
+      {
         return write_result;
+      }
 
       // Activate third servant using its ObjectID.
       test_i third_servant (orb.in (),
@@ -273,7 +263,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

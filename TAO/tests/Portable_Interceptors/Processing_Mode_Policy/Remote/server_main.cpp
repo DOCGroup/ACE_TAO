@@ -7,43 +7,48 @@
 #include "tao/ORBInitializer_Registry.h"
 #include "server_interceptor.h"
 
-const ACE_TCHAR *output = ACE_TEXT ("test.ior");
+struct Options
+{
+  ACE_TCHAR const *output {ACE_TEXT ("test.ior")};
+};
 
 ACE_TString proc_mode_str;
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("p:o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("p:o:"));
   int c;
 
   proc_mode_str.set (ACE_TEXT ("LOCAL_AND_REMOTE"));
 
   while ((c = get_opts ()) != -1)
-  {
-    switch (c)
-      {
+    {
+      switch (c)
+        {
       case 'p':
         proc_mode_str.set (get_opts.opt_arg ());
         break;
       case 'o':
-        output = get_opts.opt_arg ();
+        options.output = get_opts.opt_arg ();
         break;
       case '?':
       default:
-       return 0;
+        return 0;
       }
-  }
-  // Indicates successful parsing of the command line
+    }
   return 0;
 }
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   if (parse_args (argc,
-                  argv) == -1)
+                  argv, options) == -1)
+  {
     return -1;
+  }
 
   try
     {
@@ -59,7 +64,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (proc_mode_str == ACE_TEXT ("LOCAL_ONLY"))
         {
           proc_mode = PortableInterceptor::LOCAL_ONLY;
-          ACE_DEBUG((LM_DEBUG,
+          ACE_DEBUG ((LM_DEBUG,
                      "Using LOCAL_ONLY for server-side ProcessingMode.\n"));
 
           // Since all of the calls are remote, setting the server-side
@@ -71,28 +76,26 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       else if (proc_mode_str == ACE_TEXT ("REMOTE_ONLY"))
         {
           proc_mode = PortableInterceptor::REMOTE_ONLY;
-          ACE_DEBUG((LM_DEBUG,
+          ACE_DEBUG ((LM_DEBUG,
                      "Using REMOTE_ONLY for server-side ProcessingMode.\n"));
         }
       else
         {
-          ACE_DEBUG((LM_DEBUG,
+          ACE_DEBUG ((LM_DEBUG,
                      "Using LOCAL_AND_REMOTE for server-side ProcessingMode.\n"));
         }
 
       ACE_NEW_RETURN (temp_initializer,
                       Echo_Server_ORBInitializer (proc_mode),
                       -1);  // No exceptions yet!
-      PortableInterceptor::ORBInitializer_var orb_initializer =
-        temp_initializer;
+      PortableInterceptor::ORBInitializer_var const orb_initializer = temp_initializer;
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       ACE_Manual_Event me;
-      Server_Task server_task (output,
+      Server_Task server_task (options.output,
                                orb.in (),
                                me,
                                ACE_Thread_Manager::instance ());
@@ -106,8 +109,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_Thread_Manager::instance ()->wait ();
 
-      CORBA::ULong number_called =
-        Echo_Server_Request_Interceptor::server_interceptor_check_;
+      CORBA::ULong const number_called = Echo_Server_Request_Interceptor::server_interceptor_check_;
 
       if (number_called != expected_interceptor_check)
         {
@@ -118,7 +120,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           return 1;
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       ACE_ERROR ((LM_ERROR,
                   "(%P|%t) ERROR: Some exception was caught in main().\n"));

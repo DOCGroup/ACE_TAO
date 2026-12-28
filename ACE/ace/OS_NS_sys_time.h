@@ -1,14 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   OS_NS_sys_time.h
- *
+ *  @file OS_NS_sys_time.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...
  */
-//=============================================================================
 
 #ifndef ACE_OS_NS_SYS_TIME_H
 # define ACE_OS_NS_SYS_TIME_H

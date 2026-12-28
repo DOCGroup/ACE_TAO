@@ -19,8 +19,12 @@ public:
       ACE_ERROR ((LM_ERROR, "ORB_Task> Ctr> Orb is NULL\n"));
     }
   };
+  ORB_Task (ORB_Task const &) = delete;
+  ORB_Task &operator= (ORB_Task const &) = delete;
+  ORB_Task (ORB_Task &&) = delete;
+  ORB_Task &operator= (ORB_Task &&) = delete;
 
-  virtual int svc ()
+  int svc () override
   {
     if (CORBA::is_nil (orb_.in ()) == 0)
     {

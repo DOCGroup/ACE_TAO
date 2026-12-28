@@ -1,10 +1,8 @@
-
-
 ORB_init Test
 -------------
 
 The ORB_init test simply verifies that the CORBA::ORB_init() call
-behaves as defined in the OMG CORBA specification.  Here are the
+behaves as defined in the OMG CORBA specification. Here are the
 behaviors it tests:
 
         1. Multiple ORB_init calls with the same ORBid but in
@@ -48,17 +46,15 @@ ORB_init also makes a call to CORBA::ORB::string_to_object() to aid in
 debugging during TAO_Stub destruction (memory leaks, etc).
 
 Simply run the `ORB_init' program with out any argument to begin the
-test.  The correct output is:
+test. The correct output is:
 
         The ORB <mighty_orb> was successfully returned from a second
         call to CORBA::ORB_init() after it was released in
         a previous scope.
 
-
         A new ORB with ORBid <mighty_orb> was successfully returned
         from a second call to CORBA::ORB_init() after the
         first ORB with the same ORBid was destroyed.
-
 
         Successfully caught CORBA system exception after the
         last ORB was released with the following repository ID:

@@ -1,28 +1,19 @@
-
-//=============================================================================
 /**
- *  @file    ub_objref_seq.h
- *
- *   Tests unbounded sequences of object references
- *
+ *  @file ub_objref_seq.h
+ *   @brief Tests unbounded sequences of object references
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_UNBOUNDED_OBJREF_SEQUENCE_H
 #define PARAM_TEST_UNBOUNDED_OBJREF_SEQUENCE_H
 
 #include "param_testC.h"
 
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
-//           test sequence of object references
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+/// test sequence of object references
 
 class Test_ObjRef_Sequence
 {
 public:
-  /// ctor
   Test_ObjRef_Sequence ();
 
   /// dtor
@@ -32,7 +23,7 @@ public:
   int run_sii_test (Param_Test_ptr objref);
 
   /// return operation name
-  const char *opname () const;
+  char const *opname () const;
 
   /// set values for parameters
   int init_parameters (Param_Test_ptr objref);

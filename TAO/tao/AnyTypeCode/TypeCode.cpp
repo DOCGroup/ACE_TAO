@@ -14,9 +14,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-CORBA::TypeCode::~TypeCode ()
-{
-}
+CORBA::TypeCode::~TypeCode () = default;
 
 bool
 CORBA::TypeCode::tao_marshal_kind (TAO_OutputCDR & cdr) const
@@ -39,7 +37,9 @@ CORBA::TypeCode::equal (TypeCode_ptr tc) const
   CORBA::TCKind const tc_kind = tc->kind ();
 
   if (tc_kind != this->kind_)
+  {
     return false;
+  }
 
   try
     {
@@ -48,16 +48,20 @@ CORBA::TypeCode::equal (TypeCode_ptr tc) const
       char const * const this_id = this->id ();
 
       if (std::strcmp (this_id, tc_id) != 0)
+      {
         return false;
+      }
 
       char const * const tc_name = tc->name ();
 
       char const * const this_name = this->name ();
 
       if (std::strcmp (this_name, tc_name) != 0)
+      {
         return false;
+      }
     }
-  catch (const ::CORBA::TypeCode::BadKind&)
+  catch (::CORBA::TypeCode::BadKind const &)
     {
       // Some TypeCodes do not support the id() and name()
       // operations.  Ignore the failure, and continue equality
@@ -83,14 +87,16 @@ CORBA::TypeCode::equivalent (TypeCode_ptr tc) const
   CORBA::TypeCode_ptr const mutable_this =
     const_cast<CORBA::TypeCode_ptr> (this);
 
-  CORBA::TypeCode_var unaliased_this = TAO::unaliased_typecode (mutable_this);
-  CORBA::TypeCode_var unaliased_tc = TAO::unaliased_typecode (tc);
+  CORBA::TypeCode_var const unaliased_this = TAO::unaliased_typecode (mutable_this);
+  CORBA::TypeCode_var const unaliased_tc = TAO::unaliased_typecode (tc);
 
   CORBA::TCKind const this_kind = unaliased_this->kind ();
   CORBA::TCKind const tc_kind = unaliased_tc->kind ();
 
   if (tc_kind != this_kind)
+  {
     return false;
+  }
 
   try
     {
@@ -103,7 +109,7 @@ CORBA::TypeCode::equivalent (TypeCode_ptr tc) const
           return std::strcmp (this_id, tc_id) == 0;
         }
     }
-  catch (const ::CORBA::TypeCode::BadKind&)
+  catch (::CORBA::TypeCode::BadKind const &)
     {
       // Some TypeCodes do not support the id() operation.  Ignore the
       // failure, and continue equivalence verification using TypeCode
@@ -203,8 +209,6 @@ CORBA::TypeCode::concrete_base_type_i () const
   throw ::CORBA::TypeCode::BadKind ();
 }
 
-// ---------------------------------------------------------------
-
 CORBA::TypeCode::Bounds::Bounds ()
   : CORBA::UserException ("IDL:omg.org/CORBA/TypeCode/Bounds:1.0",
                           "Bounds")
@@ -220,8 +224,8 @@ CORBA::TypeCode::Bounds::_downcast (CORBA::Exception *ex)
 CORBA::Exception *
 CORBA::TypeCode::Bounds::_alloc ()
 {
-  CORBA::Exception *retval = 0;
-  ACE_NEW_RETURN (retval, ::CORBA::TypeCode::Bounds, 0);
+  CORBA::Exception *retval {};
+  ACE_NEW_RETURN (retval, ::CORBA::TypeCode::Bounds, nullptr);
   return retval;
 }
 
@@ -231,7 +235,7 @@ CORBA::TypeCode::Bounds::_tao_duplicate () const
   CORBA::Exception *result;
   ACE_NEW_RETURN (result,
                   CORBA::TypeCode::Bounds (*this),
-                  0);
+                  nullptr);
   return result;
 }
 
@@ -257,8 +261,6 @@ CORBA::TypeCode::Bounds::_tao_decode (TAO_InputCDR &)
 {
 }
 
-// ****************************************************************
-
 CORBA::TypeCode::BadKind::BadKind ()
   : CORBA::UserException ("IDL:omg.org/CORBA/TypeCode/BadKind:1.0",
                           "BadKind")
@@ -274,10 +276,10 @@ CORBA::TypeCode::BadKind::_downcast (CORBA::Exception *ex)
 CORBA::Exception *
 CORBA::TypeCode::BadKind::_tao_duplicate () const
 {
-  CORBA::Exception *result = 0;
+  CORBA::Exception *result {};
   ACE_NEW_RETURN (result,
                   CORBA::TypeCode::BadKind (*this),
-                  0);
+                  nullptr);
   return result;
 }
 
@@ -303,8 +305,6 @@ CORBA::TypeCode::BadKind::_tao_decode (TAO_InputCDR &)
 {
 }
 
-// ---------------------------------------------------------------
-
 bool
 TAO::TypeCode::marshal (TAO_OutputCDR & cdr,
                         CORBA::TypeCode_ptr tc,
@@ -316,7 +316,7 @@ TAO::TypeCode::marshal (TAO_OutputCDR & cdr,
   // marshaled.
 
   return
-    tc != 0
+    tc != nullptr
     && tc->tao_marshal_kind (cdr)
     && tc->tao_marshal (cdr, aligned_offset (offset) + sizeof (CORBA::ULong));
 }
@@ -332,29 +332,23 @@ TAO::TypeCode::aligned_offset (CORBA::ULong offset)
                                                  ACE_CDR::LONG_ALIGN));
 }
 
-// ---------------------------------------------------------------
-
 CORBA::Boolean
 operator<< (TAO_OutputCDR & cdr,
-            const CORBA::TypeCode_ptr tc)
+            CORBA::TypeCode_ptr const tc)
 {
   return TAO::TypeCode::marshal (cdr, tc, 0);
 }
-
-// ---------------------------------------------------------------
 
 #if defined (GEN_OSTREAM_OPS)
 
 std::ostream &
 operator<< (std::ostream & strm,
-            const CORBA::TypeCode_ptr)
+            CORBA::TypeCode_ptr const)
 {
   return strm << "CORBA::TypeCode";
 }
 
 #endif /* GEN_OSTREAM_OPS */
-
-// ---------------------------------------------------------------
 
 CORBA::TypeCode_ptr
 TAO::unaliased_typecode (CORBA::TypeCode_ptr tc)
@@ -385,9 +379,7 @@ TAO::unaliased_typecode (CORBA::TypeCode_ptr tc)
   return CORBA::TypeCode::_duplicate (tc);
 }
 
-// =========================================================
-
-// Traits specializations for CORBA::TypeCode.
+/// Traits specializations for CORBA::TypeCode.
 namespace TAO
 {
   CORBA::TypeCode_ptr
@@ -430,12 +422,10 @@ namespace TAO
   }
 }
 
-// =========================================================
-
 CORBA::TCKind
 TAO::unaliased_kind (CORBA::TypeCode_ptr tc)
 {
-  CORBA::TypeCode_var unaliased_tc = TAO::unaliased_typecode (tc);
+  CORBA::TypeCode_var const unaliased_tc = TAO::unaliased_typecode (tc);
 
   return unaliased_tc->kind ();
 }

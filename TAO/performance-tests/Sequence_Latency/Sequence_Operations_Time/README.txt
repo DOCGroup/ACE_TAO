@@ -1,5 +1,3 @@
-
-
 This test is used to validate the peformance of sequence copying.
 
 The motivation of this test is that a comparison between DOC & OCI's

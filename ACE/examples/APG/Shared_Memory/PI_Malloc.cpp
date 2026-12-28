@@ -1,5 +1,6 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 // Listing 1 code/ch17
 #include "ace/MMAP_Memory_Pool.h"
@@ -7,14 +8,9 @@
 #include "ace/Null_Mutex.h"
 #include "ace/PI_Malloc.h"
 
-typedef ACE_Malloc_T <ACE_MMAP_MEMORY_POOL,
-                      ACE_Null_Mutex,
-                      ACE_PI_Control_Block>
-  ALLOCATOR;
-typedef ACE_Malloc_LIFO_Iterator_T<ACE_MMAP_MEMORY_POOL,
-                                   ACE_Null_Mutex,
-                                   ACE_PI_Control_Block>
-  MALLOC_LIFO_ITERATOR;
+using ALLOCATOR = ACE_Malloc_T<ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex, ACE_PI_Control_Block>;
+using MALLOC_LIFO_ITERATOR =
+  ACE_Malloc_LIFO_Iterator_T<ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex, ACE_PI_Control_Block>;
 
 ALLOCATOR  *g_allocator;
 // Listing 1
@@ -25,10 +21,10 @@ public:
   Record (int id1, int id2, char *name)
     : id1_(id1), id2_(id2)
   {
-    size_t len = ACE_OS::strlen (name) + 1;
+    size_t const len = std::strlen (name) + 1;
     char *buf =
       reinterpret_cast<char *> (g_allocator->malloc (len));
-    ACE_OS::strcpy (buf, name);
+    std::strcpy (buf, name);
     name_ = buf;
   }
 
@@ -53,7 +49,7 @@ void showRecords ()
   {
     MALLOC_LIFO_ITERATOR iter (*g_allocator);
 
-    for (void *temp = 0; iter.next (temp) != 0; iter.advance ())
+    for (void *temp = nullptr; iter.next (temp) != 0; iter.advance ())
       {
         Record *record =
           reinterpret_cast<Record *> (temp);
@@ -68,24 +64,28 @@ int addRecords ()
 {
   char buf[32];
 
-  for (int i = 0; i < 10; i++)
+  for (int i = 0; i < 10; ++i)
     {
       ACE_OS::sprintf (buf, "%s:%d", "Record", i);
 
       void *memory = g_allocator->malloc (sizeof (Record));
-      if (memory == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("Unable to malloc")),
-                          -1);
+      if (memory == nullptr)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("Unable to malloc")),
+                            -1);
+        }
 
       // Allocate and place record
       Record* newRecord = new (memory) Record (i, i+1, buf);
       if (g_allocator->bind (buf, newRecord) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("bind failed")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("bind failed")),
+                            -1);
+        }
     }
 
   return 0;
@@ -99,7 +99,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *[])
 {
   if (argc > 1)
     {
-      ACE_MMAP_Memory_Pool_Options options
+      ACE_MMAP_Memory_Pool_Options const options
         (ACE_DEFAULT_BASE_ADDR,
          ACE_MMAP_Memory_Pool_Options::ALWAYS_FIXED);
       ACE_NEW_RETURN (g_allocator,
@@ -115,8 +115,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *[])
     }
   else
     {
-      ACE_MMAP_Memory_Pool_Options options
-        (0, ACE_MMAP_Memory_Pool_Options::NEVER_FIXED);
+      ACE_MMAP_Memory_Pool_Options const options
+        (nullptr, ACE_MMAP_Memory_Pool_Options::NEVER_FIXED);
       ACE_NEW_RETURN (g_allocator,
                       ALLOCATOR (BACKING_STORE,
                                  BACKING_STORE,

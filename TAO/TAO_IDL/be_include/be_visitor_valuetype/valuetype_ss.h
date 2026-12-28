@@ -1,42 +1,36 @@
-/* -*- c++ -*- */
-//=============================================================================
 /**
- *  @file    valuetype_ss.h
- *
- *  Concrete visitor for the valuetype node.
- *  This provides for code generation in the server skeleton
- *
+ *  @file valuetype_ss.h
+ *  @brief Generates server skeletons for valuetypes that support a concrete interface.
  *  @author Jeff Parsons
  */
-//=============================================================================
-
 
 #ifndef _BE_VALUETYPE_VALUETYPE_SS_H_
 #define _BE_VALUETYPE_VALUETYPE_SS_H_
 
+#include <string>
+
 /**
  * @class be_visitor_valuetype_ss
  *
- * @brief be_visitor_valuetype_ss
- *
- * This is a concrete visitor to generate the server skeletons for
- * interface
+ * @brief Generates server skeleton code for valuetypes.
  */
 class be_visitor_valuetype_ss : public be_visitor_valuetype
 {
 public:
-  /// constructor
-  be_visitor_valuetype_ss (be_visitor_context *ctx);
+  explicit be_visitor_valuetype_ss (be_visitor_context *ctx);
 
-  /// destructor
-  ~be_visitor_valuetype_ss ();
+  ~be_visitor_valuetype_ss () override;
+  be_visitor_valuetype_ss (be_visitor_valuetype_ss const &) = delete;
+  be_visitor_valuetype_ss (be_visitor_valuetype_ss &&) = delete;
+  be_visitor_valuetype_ss &operator= (be_visitor_valuetype_ss const &) = delete;
+  be_visitor_valuetype_ss &operator= (be_visitor_valuetype_ss &&) = delete;
 
-  virtual int visit_valuetype (be_valuetype *node);
-  virtual int visit_eventtype (be_eventtype *node);
+  int visit_valuetype (be_valuetype *node) override;
+  int visit_eventtype (be_eventtype *node) override;
 
 protected:
-  ACE_CString generate_local_name (be_valuetype *node);
-  ACE_CString generate_full_skel_name (be_valuetype *node);
+  std::string const& generate_local_name (be_valuetype *node);
+  std::string const& generate_full_skel_name (be_valuetype *node);
 };
 
 #endif /* _BE_VALUETYPE_VALUETYPE_SS_H_ */

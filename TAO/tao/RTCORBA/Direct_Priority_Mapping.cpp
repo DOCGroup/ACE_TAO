@@ -11,10 +11,6 @@ TAO_Direct_Priority_Mapping::TAO_Direct_Priority_Mapping (long)
 {
 }
 
-TAO_Direct_Priority_Mapping::~TAO_Direct_Priority_Mapping ()
-{
-}
-
 CORBA::Boolean
 TAO_Direct_Priority_Mapping::to_native (RTCORBA::Priority corba_priority,
                                         RTCORBA::NativePriority &native_priority)

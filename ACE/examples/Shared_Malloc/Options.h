@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 #ifndef _OPTIONS
 #define _OPTIONS
 
@@ -9,14 +8,18 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
+/// Options singleton.
 class Options
-  // = TITLE
-  //   Options Singleton.
 {
 public:
+  Options (Options const &) = delete;
+  Options (Options &&) = delete;
+  Options &operator= (Options const &) = delete;
+  Options &operator= (Options &&) = delete;
+  /// Returns the singleton.
   static Options *instance ();
-  // Return Singleton.
 
+  /// Parses the command-line arguments.
   void parse_args (int argc, ACE_TCHAR *argv[]);
   // Parse the arguments.
 
@@ -41,8 +44,8 @@ private:
   static Options *instance_;
   // Singleton.
 
+  /// Prints usage information and exits.
   void print_usage_and_die ();
-  // Explain usage and exit.
 
   char program_name_[MAXPATHLEN];
   // Name of the program.

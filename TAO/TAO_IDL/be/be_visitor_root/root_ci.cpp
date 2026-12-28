@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    root_ci.cpp
- *
- *  Visitor generating code for the Root in the client inline
- *
+ *  @file root_ci.cpp
+ *  @brief Visitor generating code for the Root in the client inline
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "root.h"
 
@@ -16,9 +11,7 @@ be_visitor_root_ci::be_visitor_root_ci (be_visitor_context *ctx)
 {
 }
 
-be_visitor_root_ci::~be_visitor_root_ci ()
-{
-}
+be_visitor_root_ci::~be_visitor_root_ci () = default;
 
 int
 be_visitor_root_ci::visit_root (be_root *node)
@@ -39,7 +32,6 @@ be_visitor_root_ci::visit_root (be_root *node)
                         -1);
     }
 
-
   if (this->gen_obv_defns (node) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -58,7 +50,7 @@ int
 be_visitor_root_ci::init ()
 {
   /// First open the client-side file for writing
-  int status =
+  int const status =
     tao_cg->start_client_inline (
       be_global->be_get_client_inline_fname ());
 

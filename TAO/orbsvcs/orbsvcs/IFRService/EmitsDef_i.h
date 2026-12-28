@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    EmitsDef_i.h
- *
- *  EmitsDef servant class.
- *
+ *  @file EmitsDef_i.h
+ *  @brief EmitsDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_EMITSDEF_I_H
 #define TAO_EMITSDEF_I_H
@@ -37,14 +29,12 @@ class TAO_IFRService_Export TAO_EmitsDef_i
   : public virtual TAO_EventPortDef_i
 {
 public:
-  /// Constructor
-    TAO_EmitsDef_i (TAO_Repository_i *repo);
+    explicit TAO_EmitsDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_EmitsDef_i ();
+  ~TAO_EmitsDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

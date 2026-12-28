@@ -1,10 +1,10 @@
-// file      : XSCRT/Writer.hpp
-// author    : Boris Kolpackov <boris@dre.vanderbilt.edu>
+/// @file XSCRT/Writer.hpp
+/// @author Boris Kolpackov <boris@dre.vanderbilt.edu>
 #ifndef XSCRT_WRITER_HPP
 #define XSCRT_WRITER_HPP
 
+#include <cstdlib>
 #include <stack>
-#include <string>
 
 #include "ace/XML_Utils/XSCRT/XML.hpp"
 
@@ -14,63 +14,56 @@ namespace XSCRT
   class Writer
   {
   public:
-    Writer (XML::Element<C>& e)
-        : attr__ (0)
+    Writer (Writer const &) = delete;
+    Writer &operator= (Writer const &) = delete;
+    Writer (Writer &&) = delete;
+    Writer &operator= (Writer &&) = delete;
+    explicit Writer (XML::Element<C> const &e)
     {
       push_ (e);
     }
 
   protected:
-    // This c-tor should never be called.
-    //
+    // Intermediate derived writers need this constructor for the virtual base;
+    // the most-derived writer must initialize the base with an element.
     Writer ()
     {
-      abort ();
+      std::abort ();
     }
 
   public:
-    void
-    push_ (XML::Element<C> const& e)
+    void push_ (XML::Element<C> const &e)
     {
       stack_.push (e);
     }
 
-    void
-    pop_ ()
+    void pop_ ()
     {
       stack_.pop ();
     }
 
-    XML::Element<C>&
-    top_ ()
+    XML::Element<C> &top_ ()
     {
       return stack_.top ();
     }
 
   public:
-    XML::Attribute<C>*
-    attr_ ()
+    XML::Attribute<C> *attr_ () const
     {
       return attr__;
     }
 
-    void
-    attr_ (XML::Attribute<C>* a)
+    void attr_ (XML::Attribute<C> *a)
     {
       attr__ = a;
     }
 
   private:
-    std::stack<XML::Element<C> > stack_;
+    std::stack<XML::Element<C>> stack_;
 
-    XML::Attribute<C>* attr__;
-
-  private:
-    Writer (Writer const&);
-
-    void
-    operator= (Writer const&);
+    /// The active attribute is borrowed from the caller.
+    XML::Attribute<C> *attr__{};
   };
 }
 
-#endif  // XSCRT_WRITER_HPP
+#endif // XSCRT_WRITER_HPP

@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    SSLIOP_Connection_Handler.h
- *
+ *  @file SSLIOP_Connection_Handler.h
  *  @author  Carlos O'Ryan <coryan@uci.edu>
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SSLIOP_CONNECTION_HANDLER_H
 #define TAO_SSLIOP_CONNECTION_HANDLER_H
@@ -50,39 +44,36 @@ namespace TAO
         public TAO_Connection_Handler
     {
     public:
-      Connection_Handler (ACE_Thread_Manager* t = 0);
-
-      /// Constructor.
+      Connection_Handler (ACE_Thread_Manager* t = nullptr);
       Connection_Handler (TAO_ORB_Core *orb_core);
 
-      /// Destructor.
-      ~Connection_Handler ();
+      ~Connection_Handler () override;
 
       /**
        * @name Connection Handler overloads
        *
        * Connection Handler overloads.
        */
-      //@{
-      virtual int open_handler (void *);
-      //@}
+      /// @{
+      int open_handler (void *) override;
+      /// @}
 
       /// Close called by the Acceptor or Connector when connection
       /// establishment fails.
-      int close (u_long = 0);
+      int close (u_long = 0) override;
 
-      //@{
+      /// @{
       /** @name Event Handler overloads
        */
-      virtual int resume_handler ();
-      virtual int close_connection ();
-      virtual int handle_input (ACE_HANDLE);
-      virtual int handle_output (ACE_HANDLE);
-      virtual int handle_close (ACE_HANDLE, ACE_Reactor_Mask);
-      virtual int handle_timeout (const ACE_Time_Value &current_time,
-                                  const void *act = 0);
-      virtual int open (void *);
-      //@}
+      int resume_handler () override;
+      int close_connection () override;
+      int handle_input (ACE_HANDLE) override;
+      int handle_output (ACE_HANDLE) override;
+      int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
+      int handle_timeout (ACE_Time_Value const &current_time,
+                          void const *act = nullptr) override;
+      int open (void *) override;
+      /// @}
 
       /// Add ourselves to cache.
       int add_transport_to_cache ();
@@ -106,22 +97,20 @@ namespace TAO
       bool check_host ();
 
     protected:
-      //@{
+      /// @{
       /**
        * @name TAO_Connection Handler overloads
        */
-      virtual int release_os_resources ();
-      virtual void pos_io_hook (int & return_value);
-      virtual int handle_write_ready (const ACE_Time_Value *timeout);
-      //@}
+      int release_os_resources () override;
+      void pos_io_hook (int & return_value) override;
+      int handle_write_ready (ACE_Time_Value const *timeout) override;
+      /// @}
 
     protected:
       /// Reference to the SSLIOP::Current object (downcast to gain
       /// access to the low-level management methods).
       TAO::SSLIOP::Current_var current_;
     };
-
-    // ****************************************************************
 
     /**
      * @class State_Guard
@@ -148,6 +137,11 @@ namespace TAO
       /// Destructor that tears down the TSS SSL state.
       ~State_Guard ();
 
+      State_Guard (State_Guard const &) = delete;
+      State_Guard (State_Guard &&) = delete;
+      State_Guard &operator= (State_Guard const &) = delete;
+      State_Guard &operator= (State_Guard &&) = delete;
+
     private:
       /// Pointer to the connection handler currently handling the
       /// request/upcall.
@@ -159,7 +153,7 @@ namespace TAO
        * It is stored here until the invocation completes, after which it
        * placed back into TSS.
        */
-      Current_Impl *previous_current_impl_;
+      Current_Impl *previous_current_impl_ {};
 
       /// The SSLIOP::Current implementation to be associated with the
       /// current invocation.
@@ -167,18 +161,16 @@ namespace TAO
 
       /// Flag that specifies whether or not setup of the SSLIOP::Current
       /// object completed for the current thread and invocation.
-      bool setup_done_;
+      bool setup_done_ {};
     };
   }  // End SSLIOP namespace.
 }  // End TAO namespace.
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 
-
 #if defined (__ACE_INLINE__)
 #include "orbsvcs/SSLIOP/SSLIOP_Connection_Handler.inl"
 #endif /* __ACE_INLINE__ */
-
 
 #include /**/ "ace/post.h"
 

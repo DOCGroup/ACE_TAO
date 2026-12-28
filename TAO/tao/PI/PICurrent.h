@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   PICurrent.h
- *
+ *  @file PICurrent.h
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-// ===================================================================
 
 #ifndef TAO_PI_CURRENT_H
 #define TAO_PI_CURRENT_H
@@ -57,7 +52,11 @@ namespace TAO
       public virtual ::CORBA::LocalObject
   {
   public:
-    /// Constructor.
+    PICurrent () = delete;
+    PICurrent (PICurrent const &) = delete;
+    PICurrent &operator= (PICurrent const &) = delete;
+    PICurrent (PICurrent &&) = delete;
+    PICurrent &operator= (PICurrent &&) = delete;
     PICurrent (TAO_ORB_Core &orb_core);
 
     /**
@@ -66,17 +65,17 @@ namespace TAO
      * These are methods exposed by the PortableInterceptor::Current
      * interface.
      */
-    //@{
+    /// @{
+
     /// Retrieve information stored in the slot table at the given
     /// SlotId.
-    virtual CORBA::Any *get_slot (PortableInterceptor::SlotId id);
+    CORBA::Any *get_slot (PortableInterceptor::SlotId id) override;
 
     /// Set information in the slot table at the given SlotId.
-    virtual void set_slot (PortableInterceptor::SlotId identifier,
-                           const CORBA::Any & data);
-    //@}
+    void set_slot (PortableInterceptor::SlotId identifier, CORBA::Any const &data) override;
+    /// @}
 
-    virtual CORBA::ORB_ptr _get_orb ();
+    CORBA::ORB_ptr _get_orb () override;
 
     /// Number of slots allocated in the slot table.
     PortableInterceptor::SlotId slot_count () const;
@@ -86,23 +85,18 @@ namespace TAO
     PICurrent_Impl * tsc ();
 
     /// Verify the validity of the given SlotId.
-    void check_validity (const PortableInterceptor::SlotId &identifier);
+    void check_validity (PortableInterceptor::SlotId const &identifier);
 
     /// Initialize the PICurrent object.
     void initialize (PortableInterceptor::SlotId sc);
 
   protected:
-    /// Destructor
     /**
      * Protected destructor to enforce the fact this class is reference
      * counted, and should not be destroyed using delete() by anything
      * other than the reference counting mechanism.
      */
-    virtual ~PICurrent () = default;
-
-  private:
-    PICurrent (const PICurrent &) = delete;
-    void operator= (const PICurrent &) = delete;
+    ~PICurrent () override = default;
 
   private:
     /// Reference to the orb core.
@@ -111,11 +105,11 @@ namespace TAO
     /// TSS slot assigned to PICurrent_Impl objects in the OrbCore.
     /// Allocated by the orb_core_.add_tss_cleanup_func() when our
     /// initialize() method is called.
-    size_t tss_slot_;
+    size_t tss_slot_ {};
 
     /// The number of allocated PICurrent slots end user wants. (0 is
     /// uninitialized or PICurrent is not used as no data is to be stored).
-    PortableInterceptor::SlotId slot_count_;
+    PortableInterceptor::SlotId slot_count_ {};
   };
 }
 

@@ -18,7 +18,7 @@ ACE_CString outfile;
 #if defined (ACE_HAS_SSL) && ACE_HAS_SSL == 1
 int ssl_mode = ACE_SSL_Context::SSLv23;
 bool verify_peer = true;
-bool ignore_verify = false;
+bool ignore_verify {};
 ACE_CString certificate;
 ACE_CString private_key;
 ACE_CString ca_location;
@@ -64,7 +64,7 @@ parse_args (int argc, ACE_TCHAR *argv [])
           break;
 
         case 'p':
-          proxy_port = (u_short)ACE_OS::atoi (ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ()));
+          proxy_port = static_cast<u_short> (ACE_OS::atoi (ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ())));
           break;
 
         case 'o':
@@ -107,22 +107,26 @@ class My_HTTP_RequestHandler
 {
   public:
     My_HTTP_RequestHandler () : in_length_ (0), read_length_ (0) {}
-    virtual ~My_HTTP_RequestHandler () {}
+    ~My_HTTP_RequestHandler () override = default;
+    My_HTTP_RequestHandler (My_HTTP_RequestHandler const &) = delete;
+    My_HTTP_RequestHandler (My_HTTP_RequestHandler &&) = delete;
+    My_HTTP_RequestHandler &operator= (My_HTTP_RequestHandler const &) = delete;
+    My_HTTP_RequestHandler &operator= (My_HTTP_RequestHandler &&) = delete;
 
   protected:
-    virtual void handle_request_error (const ACE::HTTP::URL& url)
+    void handle_request_error (ACE::HTTP::URL const &url) override
       {
         std::cout << "ERROR" << std::endl;
         std::cerr << "Failed to handle request for " << url.to_string ().c_str () << std::endl;
       }
 
-    virtual void handle_connection_error (const ACE::HTTP::URL& url)
+    void handle_connection_error (ACE::HTTP::URL const &url) override
       {
         std::cout << "ERROR" << std::endl;
         std::cerr << "Failed to set up connection for " << url.to_string ().c_str () << std::endl;
       }
 
-    virtual void after_read (const char_type* /*buffer*/, int length_read)
+    void after_read (char_type const * /*buffer*/, int length_read) override
       {
         if (this->read_length_ == 0)
           {
@@ -135,11 +139,13 @@ class My_HTTP_RequestHandler
             std::cout << this->in_length_ << "] " << ((this->read_length_ * 100) / this->in_length_) << "%";
           }
         else
+        {
           std::cout << "???]";
+        }
         std::cout.flush ();
       }
 
-    virtual void on_eof ()
+    void on_eof () override
       {
         ACE::HTTP::ClientRequestHandler::on_eof ();
         std::cout << std::endl;
@@ -147,7 +153,7 @@ class My_HTTP_RequestHandler
       }
 
   private:
-    int in_length_;
+    int in_length_ {};
     int read_length_;
 };
 
@@ -155,7 +161,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 {
   std::unique_ptr<std::ofstream> fout;
-  std::ostream* sout = &std::cout;
+  std::ostream *sout = &std::cout;
 
   if (!parse_args (argc, argv))
     {
@@ -187,10 +193,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
           std::cerr << "ERROR: failed to load trusted CA from [" << ca_location << "]." << std::endl;
           return 1;
         }
-      INET_DEBUG (6, (LM_INFO, DLINFO ACE_TEXT ("loaded [%d] trusted CA\n"), ACE::HTTPS::Context::instance ().has_trusted_ca ()));
+      INET_DEBUG (6, (LM_INFO, DLINFO ACE_TEXT ("loaded [%d] trusted CA\n"),
+                      ACE::HTTPS::Context::instance ().has_trusted_ca ()));
     }
   if (ignore_verify)
+  {
     ACE::INet::SSL_CallbackManager::instance ()->set_certificate_callback (new ACE::INet::SSL_CertificateAcceptor);
+  }
 #endif
 
   std::cout << "Starting..." << std::endl;
@@ -235,7 +244,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
       if (urlin)
         {
           std::cout << "Received response "
-                    << (int)my_rh.response ().get_status ().get_status ()
+                    << static_cast<int> (my_rh.response ().get_status ().get_status ())
                     << " "
                     << my_rh.response ().get_status ().get_reason ().c_str ()
                     << std::endl;
@@ -243,13 +252,21 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
             {
               std::cout << "Length: ";
               if (my_rh.response ().get_content_length () != ACE::HTTP::Response::UNKNOWN_CONTENT_LENGTH)
-                std::cout << my_rh.response ().get_content_length () << " [";
+                {
+                  std::cout << my_rh.response ().get_content_length () << " [";
+                }
               else
+              {
                 std::cout << "(unknown) [";
+              }
               if (my_rh.response ().get_content_type () != ACE::HTTP::Response::UNKNOWN_CONTENT_TYPE)
-                std::cout << my_rh.response ().get_content_type ().c_str ();
+                {
+                  std::cout << my_rh.response ().get_content_type ().c_str ();
+                }
               else
+              {
                 std::cout << "(unknown)";
+              }
               std::cout  << "]" << std::endl;
             }
 
@@ -257,7 +274,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
           if (!outfile.empty ())
             std::cout << '\'' << outfile.c_str () << '\'' << std::endl;
           else
+          {
             std::cout << "(stdout)" << std::endl;
+          }
 
           (*sout) << urlin->rdbuf ();
           sout->flush ();

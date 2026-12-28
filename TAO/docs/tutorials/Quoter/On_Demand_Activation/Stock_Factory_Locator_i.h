@@ -1,4 +1,3 @@
-
 #ifndef STOCK_FACTORY_LOCATOR_I_H
 #define STOCK_FACTORY_LOCATOR_I_H
 
@@ -10,19 +9,23 @@ class Quoter_Stock_Factory_Locator_i : public PortableServer::ServantLocator
 {
  public:
   Quoter_Stock_Factory_Locator_i (CORBA::ORB_ptr orb);
+  Quoter_Stock_Factory_Locator_i (Quoter_Stock_Factory_Locator_i const &) = delete;
+  Quoter_Stock_Factory_Locator_i (Quoter_Stock_Factory_Locator_i &&) = delete;
+  Quoter_Stock_Factory_Locator_i &operator= (Quoter_Stock_Factory_Locator_i const &) = delete;
+  Quoter_Stock_Factory_Locator_i &operator= (Quoter_Stock_Factory_Locator_i &&) = delete;
 
-  // Preinvoke function
-  virtual PortableServer::Servant preinvoke (const PortableServer::ObjectId &oid,
-                                             PortableServer::POA_ptr poa,
-                                             const char * operation,
-                                             void * & cookie);
+  /// Preinvoke function
+  PortableServer::Servant preinvoke (PortableServer::ObjectId const &oid,
+                                     PortableServer::POA_ptr poa,
+                                     char const *operation,
+                                     void *&cookie) override;
 
   // Postinvoke function
-  virtual void postinvoke (const PortableServer::ObjectId & oid,
-                           PortableServer::POA_ptr poa,
-                           const char * operation,
-                           void * cookie,
-                           PortableServer::Servant servant);
+  void postinvoke (const PortableServer::ObjectId & oid,
+                   PortableServer::POA_ptr poa,
+                   const char * operation,
+                   void *cookie,
+                   PortableServer::Servant servant) override;
 
  private:
   CORBA::ORB_var orb_;

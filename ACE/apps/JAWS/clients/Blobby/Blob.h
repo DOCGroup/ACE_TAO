@@ -1,16 +1,11 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    Blob.h
+ *  @file Blob.h
  *
- *   This is the ACE_Blob class, which is the API for doing file
+ *   @brief This is the ACE_Blob class, which is the API for doing file
  *   uploads/downloads.
  *
  *  @author Prashant Jain and Sumedh Mungee
  */
-//=============================================================================
-
 
 #ifndef ACE_BLOB_H
 #define ACE_BLOB_H
@@ -34,23 +29,26 @@
  * @brief Blob is intended to provide application API to
  * classes that wish to do network i/o at a very
  * high level of abstraction.
- * = This class provides the ability to retrieve data from
- * the network, of specified length and offset, and potentially
- * use any protocol "under the hood" to do so. It currently
- * uses HTTP. See Blob_Handler also.
+ *
+ * This class retrieves data of a specified length and offset over the
+ * network. It can use any protocol internally; currently it uses HTTP.
+ * See also ACE_Blob_Handler.
  */
 class ACE_Blob
 {
 public:
-  ACE_Blob ();
+  ACE_Blob () = default;
   ~ACE_Blob ();
+  ACE_Blob (ACE_Blob const &) = delete;
+  ACE_Blob (ACE_Blob &&) = delete;
+  ACE_Blob &operator= (ACE_Blob const &) = delete;
+  ACE_Blob &operator= (ACE_Blob &&) = delete;
 
   /// initializes the class with the given filename, hostname and port.
   /// it should be called with the filename, before any read/write calls
-  int open (const ACE_TCHAR *filename,
-            const ACE_TCHAR *hostname = ACE_DEFAULT_SERVER_HOST,
+  int open (ACE_TCHAR const *filename,
+            ACE_TCHAR const *hostname = ACE_DEFAULT_SERVER_HOST,
             u_short port = 80);
-
 
   /**
    * starts a connection, and reads a file from the server,
@@ -68,8 +66,7 @@ public:
    */
   int write (ACE_Message_Block *mb, size_t length, size_t offset);
 
-
-  /// Frees memory allocated for filename.
+  /// Clears the filename.
   int close ();
 
 private:

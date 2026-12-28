@@ -1,20 +1,17 @@
-//=============================================================================
 /**
- *  @file     test_end_event_loop.cpp
+ *  @file test_end_event_loop.cpp
  *
- *  This program tests the event loop mechanism of the
+ *  @brief This program tests the event loop mechanism of the
  *  Proactor. To end the event loop, threads that are blocked in
  *  waiting for completions are  woken up and the event loop comes
  *  to the end. This is tested in this program.
- *  Threads are doing <run_event_loop> with/without time_out
- *  values and the main thread calls <end_event_loop>.
+ *  Threads are doing @c run_event_loop with/without time_out
+ *  values and the main thread calls @c end_event_loop.
  *  make
  *  ./test_end_event_loop
  *
  *  @author  Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_unistd.h"
 #include "ace/Proactor.h"
@@ -36,39 +33,43 @@
 class My_Task: public ACE_Task <ACE_NULL_SYNCH>
 {
 public:
-  // Constructor.
   My_Task ()
     : time_flag_ (0)
     {}
 
-  /// Destructor.
-  virtual ~My_Task () {}
+  ~My_Task () override = default;
 
   //FUZZ: disable check_for_lack_ACE_OS
   // If time_flag is zero do the eventloop indefinitely, otherwise do
   // it for finite amount of time (13secs!!!).
-  int open (void *timed_event_loop)
+  int open (void *timed_event_loop) override
     {
   //FUZZ: enble check_for_lack_ACE_OS
 
       // Set the local variable.
-      if (timed_event_loop == 0)
-        this->time_flag_ = 0;
+      if (timed_event_loop == nullptr)
+        {
+          this->time_flag_ = 0;
+        }
       else
-        this->time_flag_ = 1;
+        {
+          this->time_flag_ = 1;
+        }
 
       // Spawn the threads.
       if (this->activate (THR_NEW_LWP, 5) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%N:%l:%p\n",
-                           "My_Task:open: <activate> failed"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%N:%l:%p\n",
+                             "My_Task:open: <activate> failed"),
+                            -1);
+        }
 
       return 0;
     }
 
   // Thread function.
-  int svc ()
+  int svc () override
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t):Starting svc routine\n"));
@@ -81,9 +82,11 @@ public:
           ACE_Time_Value run_time (13);
 
           if (ACE_Proactor::instance ()->run_event_loop (run_time) == -1)
-            ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t):%p.\n",
-                               "<Proactor::run_event_loop> failed"),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t):%p.\n",
+                                 "<Proactor::run_event_loop> failed"),
+                                -1);
+            }
         }
       else
         {
@@ -91,9 +94,11 @@ public:
                       "(%P|%t):Going to do *indefinite* <run_event_loop>\n"));
 
           if (ACE_Proactor::instance ()->run_event_loop () == -1)
-            ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t):%p.\n",
-                               "<Proactor::run_event_loop> failed"),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t):%p.\n",
+                                 "<Proactor::run_event_loop> failed"),
+                                -1);
+            }
         }
       return 0;
     };
@@ -121,25 +126,31 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
   My_Task task1, task2;
 
   // Test the indefinite run event loop.
-  if (task1.open (0) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%N:%l:(%P | %t):Failed to <open> the task\n"),
-                      1);
+  if (task1.open (nullptr) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%N:%l:(%P | %t):Failed to <open> the task\n"),
+                        1);
+    }
 
   // Test the indefinite run event loop. Just pass a non-zero.
-  if (task2.open ((void *)&task2) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%N:%l:(%P | %t):Failed to <open> the task\n"),
-                      1);
+  if (task2.open (&task2) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%N:%l:(%P | %t):Failed to <open> the task\n"),
+                        1);
+    }
 
   // Give a gap.
   ACE_OS::sleep (3);
 
   // End the event loop.
   if (ACE_Proactor::instance ()->end_event_loop () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%N:%l:(%P | %t):Failed to <end_event_loop>\n"),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%N:%l:(%P | %t):Failed to <end_event_loop>\n"),
+                        1);
+    }
 
   ACE_Thread_Manager::instance ()->wait ();
 

@@ -1,10 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    airplane_i.h
+ *  @file airplane_i.h
  *
- *  This class implements a simple CORBA server which returns a random
+ *  @brief This class implements a simple CORBA server which returns a random
  *  paper airplane from the book "Oddballs, Wing-Flappers, & Spinners:
  *  Great Paper Airplanes" by John Bringhurst.  ISBN: 0-07-067910-X (pbk.)
  *  An excellent book to have!  I personally recommend getting it just
@@ -12,8 +9,6 @@
  *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #if !defined (AIRPLANE_I_H)
 #define AIRPLANE_I_H
@@ -38,14 +33,15 @@ typedef Airplane_i_ptr Airplane_i_ref;
 class Airplane_i: public POA_Paper_Airplane_Server
 {
 public:
-  /// Constructor
   Airplane_i ();
-
-  /// Destructor
-  ~Airplane_i ();
+  ~Airplane_i () override;
+  Airplane_i (Airplane_i const &) = delete;
+  Airplane_i &operator= (Airplane_i const &) = delete;
+  Airplane_i (Airplane_i &&) = delete;
+  Airplane_i &operator= (Airplane_i &&) = delete;
 
   /// Returns a random plane.
-  virtual char *get_plane ();
+  char *get_plane () override;
 };
 
 #endif /* AIRPLANE_I_H */

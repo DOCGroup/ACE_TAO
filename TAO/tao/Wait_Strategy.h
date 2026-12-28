@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Wait_Strategy.h
- *
+ *  @file Wait_Strategy.h
  *  @author  Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_WAIT_STRATEGY_H
 #define TAO_WAIT_STRATEGY_H
@@ -41,10 +36,8 @@ class TAO_Synch_Reply_Dispatcher;
 class TAO_Export TAO_Wait_Strategy
 {
 public:
-  /// Constructor.
+  TAO_Wait_Strategy () = delete;
   explicit TAO_Wait_Strategy (TAO_Transport *transport);
-
-  /// Destructor.
   virtual ~TAO_Wait_Strategy () = default;
 
   /**
@@ -54,8 +47,8 @@ public:
    */
   virtual int sending_request (TAO_ORB_Core *orb_core, TAO_Message_Semantics msg_semantics);
 
-  // The ORB finished handling the request; either the reply was received
-  // and dispatched, the request timed out or the connection was closed.
+  /// The ORB finished handling the request; either the reply was received
+  /// and dispatched, the request timed out or the connection was closed.
   virtual void finished_request ();
 
   /// Base class virtual method. Wait till the @c reply_received flag is
@@ -87,7 +80,7 @@ public:
   /// event to be deferred at the Leader_Follower which resumes
   /// the upcall at an opportune moment (when a new leader thread
   /// is activated).
-  virtual int defer_upcall (ACE_Event_Handler*);
+  virtual int defer_upcall (ACE_Event_Handler *);
 
   /// Get method for the flag
   bool is_registered () const;
@@ -102,11 +95,10 @@ protected:
   /// Flag to indicate whether the service handler that created the
   /// above transport has been registered with the reactor or not. The
   /// default is false.
-  bool is_registered_;
+  bool is_registered_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
 
 #if defined (__ACE_INLINE__)
 # include "tao/Wait_Strategy.inl"

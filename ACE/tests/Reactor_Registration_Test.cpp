@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Reactor_Registration_Test.cpp
- *
- *  This is a test of registering handlers with the Reactor.
- *
+ *  @file Reactor_Registration_Test.cpp
+ *  @brief This is a test of registering handlers with the Reactor.
  *  @author Irfan Pyarali <irfan@oomworks.com>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/Pipe.h"
@@ -16,9 +11,10 @@
 #include "ace/TP_Reactor.h"
 #include "ace/WFMO_Reactor.h"
 #include "ace/ACE.h"
+#include <memory>
 
 static const char message[] = "abcdefghijklmnopqrstuvwxyz";
-static const size_t message_size = 26;
+static constexpr size_t message_size = 26;
 static int iteration = 1;
 
 class Event_Handler : public ACE_Event_Handler
@@ -42,7 +38,7 @@ public:
 Event_Handler::Event_Handler (ACE_Reactor &reactor,
                               ACE_HANDLE read,
                               ACE_HANDLE write)
-  : ACE_Event_Handler (&reactor),
+  : ACE_Event_Handler (std::addressof (reactor)),
     pipe_ (read, write),
     ok_ (false)
 {
@@ -76,7 +72,9 @@ Event_Handler::Event_Handler (ACE_Reactor &reactor,
                   ACE_TEXT ("Event_Handler sent %b bytes; should be %B\n"),
                   result, message_size));
       if (result <= 0)
+      {
         return;
+      }
     }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -102,8 +100,10 @@ Event_Handler::handle_input (ACE_HANDLE handle)
                  buf,
                  sizeof buf - 1);
   if (result != static_cast<ssize_t> (message_size))
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("Handler recv'd %b bytes; expected %B\n"),
-                result, message_size));
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Handler recv'd %b bytes; expected %B\n"),
+                  result, message_size));
+    }
   buf[result > 0 ? result : 0] = '\0';
 
   ACE_DEBUG ((LM_DEBUG,
@@ -135,7 +135,7 @@ Event_Handler::handle_close (ACE_HANDLE,
       break;
     }
 
-  iteration++;
+  ++iteration;
   delete this;
 
   return 0;
@@ -143,13 +143,13 @@ Event_Handler::handle_close (ACE_HANDLE,
 
 void
 test (ACE_Reactor_Impl &reactor_impl,
-      const char *reactor_type)
+      char const *reactor_type)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("\nTesting with %C\n\n"),
               reactor_type));
 
-  ACE_Reactor reactor (&reactor_impl,
+  ACE_Reactor reactor (std::addressof (reactor_impl),
                        false);
 
   Event_Handler *e = new Event_Handler (reactor,
@@ -170,6 +170,20 @@ int
 run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Reactor_Registration_Test"));
+
+#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  if (ACE::max_handles () > ACE_Handle_Set::MAXSIZE)
+    {
+      // A larger handler repository cannot extend the native bitmap.
+      ACE_Select_Reactor reactor (ACE_Handle_Set::MAXSIZE + 1);
+      class Handler : public ACE_Event_Handler {} handler;
+      ACE_TEST_ASSERT (reactor.initialized ());
+      ACE_TEST_ASSERT (reactor.register_handler (ACE_Handle_Set::MAXSIZE, &handler,
+                                                 ACE_Event_Handler::NULL_MASK) == -1);
+      ACE_TEST_ASSERT (errno == EINVAL);
+      ACE_TEST_ASSERT (reactor.schedule_wakeup (ACE_Handle_Set::MAXSIZE, ACE_Event_Handler::NULL_MASK) == -1);
+    }
+#endif
 
   iteration = 1;
   ACE_Select_Reactor select_reactor;

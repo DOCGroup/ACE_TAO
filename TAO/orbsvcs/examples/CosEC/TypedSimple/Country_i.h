@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #ifndef COUNTRYI_H_
 #define COUNTRYI_H_
 
@@ -8,27 +7,28 @@
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-//Class Country_i
+// Class Country_i
 class Country_i : public virtual POA_Country
 {
 public:
-  //Constructor
   Country_i (CORBA::ORB_ptr orb);
-
-  //Destructor
   virtual ~Country_i ();
+  Country_i (Country_i const &) = delete;
+  Country_i (Country_i &&) = delete;
+  Country_i &operator= (Country_i const &) = delete;
+  Country_i &operator= (Country_i &&) = delete;
 
-  virtual void update_population (const char * country,
-                                  CORBA::Long population);
+  void update_population (const char * country,
+                          CORBA::Long population) override;
 
-  virtual CORBA::Object_ptr get_typed_consumer ();
+  CORBA::Object_ptr get_typed_consumer () override;
 
-  virtual void push (const CORBA::Any & data);
+  void push (const CORBA::Any & data) override;
 
-  virtual void disconnect_push_consumer ();
+  void disconnect_push_consumer () override;
 
 private:
-  /// The ORB
+  /// The ORB reference used to shut down the application.
   CORBA::ORB_var orb_;
 };
 

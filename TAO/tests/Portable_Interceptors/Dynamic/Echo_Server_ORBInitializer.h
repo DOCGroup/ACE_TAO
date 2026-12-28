@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #ifndef TAO_ECHO_SERVER_ORB_INITIALIZER_H
 #define TAO_ECHO_SERVER_ORB_INITIALIZER_H
 
@@ -29,9 +28,9 @@ class Echo_Server_ORBInitializer :
 public:
   Echo_Server_ORBInitializer (int& result);
 
-  virtual void pre_init (PortableInterceptor::ORBInitInfo_ptr info);
+  void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
-  virtual void post_init (PortableInterceptor::ORBInitInfo_ptr info);
+  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
 private:
   int& result_;

@@ -1,5 +1,3 @@
-
-
 Description:
 This test is used to test the bug fix on collocated dii oneway request
 invocation via send_oneway() crash on get_in_arg() when the request has multiple
@@ -21,33 +19,26 @@ The run_test.pl runs several test cases listed below. The test result will be pr
 after the test completes. To debug the test failure, the operation "-d" can be passed
 to have verbose log.
 
-
 ======== Running in Default Mode
 
 Collocated_Test -o test.ior -k file://test.ior
-
 
 ======== Running with per-orb
 
 Collocated_Test -o test.ior -k file://test.ior -ORBCollocation per-orb
 
-
 ======== Running with no collocation
 
 Collocated_Test -o test.ior -k file://test.ior -ORBCollocation no
-
 
 ======== Running in default mode and two ORBS
 
 Collocated_Test -o test.ior -k file://test.ior -n
 
-
 ======== Running in per-orb mode and two ORBS
 
 Collocated_Test -o test.ior -k file://test.ior -n -ORBCollocation per-orb
 
-
 ======== Running in no collocation mode and two ORBS
 
 Collocated_Test -o test.ior -k file://test.ior -n -ORBCollocation per-orb
-

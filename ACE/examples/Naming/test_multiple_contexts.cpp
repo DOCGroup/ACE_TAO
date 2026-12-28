@@ -5,8 +5,8 @@
 
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  static u_long ACE_DEFAULT_BASE_ADDR_1 = (1 * 64 * 1024 * 1024);
-  static u_long ACE_DEFAULT_BASE_ADDR_2 = (2 * 64 * 1024 * 1024);
+  static constexpr u_long ACE_DEFAULT_BASE_ADDR_1 = (1 * 64 * 1024 * 1024);
+  static constexpr u_long ACE_DEFAULT_BASE_ADDR_2 = (2 * 64 * 1024 * 1024);
 
   int i;
 
@@ -16,15 +16,13 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_NEW_RETURN (ns_ptr,
                   ACE_Naming_Context,
                   1);
-  ACE_Name_Options *name_options =
-    ns_ptr->name_options ();
+  ACE_Name_Options * const name_options = ns_ptr->name_options ();
 
   ACE_Naming_Context *ns_ptr1;
   ACE_NEW_RETURN (ns_ptr1,
                   ACE_Naming_Context,
                   1);
-  ACE_Name_Options *name_options1 =
-    ns_ptr1->name_options ();
+  ACE_Name_Options * const name_options1 = ns_ptr1->name_options ();
 
   ACE_TCHAR address_arg1[BUFSIZ];
   ACE_TCHAR address_arg2[BUFSIZ];
@@ -39,8 +37,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     address_arg1,
     0
   };
-  int m_argc =
-    sizeof (m_argv) / sizeof (ACE_TCHAR *) -1;
+  int const m_argc = sizeof (m_argv) / sizeof (ACE_TCHAR *) -1;
 
   ACE_OS::sprintf (address_arg2,
                    ACE_TEXT("-b%ld"),
@@ -65,7 +62,9 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
               i));
 
   if (i != 0)
+  {
     return -1;
+  }
 
   name_options1->parse_args (n_argc,
                              (ACE_TCHAR **) n_argv);
@@ -76,7 +75,9 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
               "(%P) 1 opened with %d\n",
               i));
   if (i != 0)
+  {
     return -1;
+  }
 
   return 0;
 }

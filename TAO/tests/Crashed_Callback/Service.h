@@ -1,4 +1,3 @@
-
 #ifndef CRASHED_CALLBACK_SERVICE_H
 #define CRASHED_CALLBACK_SERVICE_H
 #include /**/ "ace/pre.h"
@@ -10,8 +9,11 @@ class Service
   : public virtual POA_Test::Service
 {
 public:
-  /// Constructor
   Service ();
+  Service (Service const&) = delete;
+  Service (Service&&) = delete;
+  Service& operator= (Service const&) = delete;
+  Service& operator= (Service&&) = delete;
 
   /// Dump the results.
   /**
@@ -20,9 +22,9 @@ public:
   void dump_results ();
 
   // = The skeleton methods
-  virtual void run_test (Test::Crashed_Callback_ptr callback);
+  void run_test (Test::Crashed_Callback_ptr callback) override;
 
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
 private:
   /// Call the are_you_there callback multiple times.

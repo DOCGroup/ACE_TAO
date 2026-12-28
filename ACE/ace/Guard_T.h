@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//==========================================================================
 /**
- *  @file    Guard_T.h
- *
+ *  @file Guard_T.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_GUARD_T_H
 #define ACE_GUARD_T_H
@@ -63,6 +58,11 @@ template <class ACE_LOCK>
 class ACE_Guard
 {
 public:
+  ACE_Guard (ACE_Guard const &) = delete;
+  ACE_Guard (ACE_Guard &&) = delete;
+  ACE_Guard &operator= (ACE_Guard const &) = delete;
+  ACE_Guard &operator= (ACE_Guard &&) = delete;
+  ACE_Guard () = delete;
   ACE_Guard (ACE_LOCK &l);
 
   /// Implicitly and automatically acquire (or try to acquire) the
@@ -74,9 +74,7 @@ public:
   /// @a become_owner parameter indicates whether the guard should release
   /// the lock implicitly on destruction. The @a block parameter is
   /// ignored and is used here to disambiguate with the preceding
-  /// constructor.
   ACE_Guard (ACE_LOCK &l, bool block, int become_owner);
-
   /// Implicitly release the lock.
   ~ACE_Guard ();
 
@@ -118,10 +116,6 @@ protected:
 
   /// Keeps track of whether we acquired the lock or failed.
   int owner_;
-
-private:
-  void operator= (const ACE_Guard<ACE_LOCK> &) = delete;
-  ACE_Guard (const ACE_Guard<ACE_LOCK> &) = delete;
 };
 
 /**
@@ -129,7 +123,7 @@ private:
  *
  * @brief This class is similar to class ACE_Guard, though it
  * acquires/releases a write lock automatically (naturally, the
- * <ACE_LOCK> it is instantiated with must support the appropriate
+ * @c ACE_LOCK it is instantiated with must support the appropriate
  * API).
  *
  * @warning See important "WARNING" in comments at top of ACE_Guard.
@@ -138,6 +132,7 @@ template <class ACE_LOCK>
 class ACE_Write_Guard : public ACE_Guard<ACE_LOCK>
 {
 public:
+  ACE_Write_Guard () = delete;
   /// Implicitly and automatically acquire a write lock.
   ACE_Write_Guard (ACE_LOCK &m);
 
@@ -173,7 +168,7 @@ public:
  *
  * @brief This class is similar to class ACE_Guard, though it
  * acquires/releases a read lock automatically (naturally, the
- * <ACE_LOCK> it is instantiated with must support the appropriate
+ * @c ACE_LOCK it is instantiated with must support the appropriate
  * API).
  *
  * @warning See important "WARNING" in comments at top of ACE_Guard.
@@ -182,6 +177,7 @@ template <class ACE_LOCK>
 class ACE_Read_Guard : public ACE_Guard<ACE_LOCK>
 {
 public:
+  ACE_Read_Guard () = delete;
   /// Implicitly and automatically acquire a read lock.
   ACE_Read_Guard (ACE_LOCK& m);
 
@@ -228,15 +224,18 @@ public:
  * @brief This data structure is meant to be used within a method or
  * function...  It performs automatic aquisition and release of
  * a synchronization object.  Moreover, it ensures that the lock
- * is released even if a thread exits via <thr_exit>!
+ * is released even if a thread exits via @c thr_exit!
  */
 template <class ACE_LOCK>
 class ACE_TSS_Guard
 {
 public:
+  ACE_TSS_Guard (ACE_TSS_Guard &&) = delete;
+  ACE_TSS_Guard &operator= (ACE_TSS_Guard &&) = delete;
+  void operator= (const ACE_TSS_Guard<ACE_LOCK> &) = delete;
+  ACE_TSS_Guard (const ACE_TSS_Guard<ACE_LOCK> &) = delete;
   /// Implicitly and automatically acquire the thread-specific lock.
   ACE_TSS_Guard (ACE_LOCK &lock, bool block = true);
-
   /// Implicitly release the thread-specific lock.
   ~ACE_TSS_Guard ();
 
@@ -279,9 +278,6 @@ private:
   // FUZZ: disable check_for_ACE_Guard
   using Guard_Type = ACE_Guard<ACE_LOCK>;
   // FUZZ: enable check_for_ACE_Guard
-
-  void operator= (const ACE_TSS_Guard<ACE_LOCK> &) = delete;
-  ACE_TSS_Guard (const ACE_TSS_Guard<ACE_LOCK> &) = delete;
 };
 
 /**
@@ -296,6 +292,7 @@ template <class ACE_LOCK>
 class ACE_TSS_Write_Guard : public ACE_TSS_Guard<ACE_LOCK>
 {
 public:
+  ACE_TSS_Write_Guard () = delete;
   /// Implicitly and automatically acquire the thread-specific write lock.
   ACE_TSS_Write_Guard (ACE_LOCK &lock, bool block = true);
 
@@ -330,19 +327,21 @@ private:
 /**
  * @class ACE_TSS_Read_Guard
  *
- * @brief This class is similar to class <ACE_TSS_Guard>, though it
+ * @brief This class is similar to class @c ACE_TSS_Guard, though it
  * acquires/releases a read lock automatically (naturally, the
- * <ACE_LOCK> it is instantiated with must support the
+ * @c ACE_LOCK it is instantiated with must support the
  * appropriate API).
  */
 template <class ACE_LOCK>
 class ACE_TSS_Read_Guard : public ACE_TSS_Guard<ACE_LOCK>
 {
 public:
+  ACE_TSS_Read_Guard () = delete;
   /// Implicitly and automatically acquire the thread-specific read lock.
   ACE_TSS_Read_Guard (ACE_LOCK &lock, bool block = true);
 
-  // = Lock accessors.
+  /// @name Lock accessors
+  /// @{
   /// Explicitly acquire the thread-specific read lock.
   int acquire_read ();
 
@@ -356,6 +355,7 @@ public:
   /// Conditionally acquire the thread-specific read lock (i.e., won't
   /// block).
   int tryacquire ();
+  /// @}
 
   // = Utility methods.
   /// Dump the state of an object.

@@ -9,6 +9,7 @@
 #include "ace/Asynch_IO_Impl.h"
 #include "ace/os_include/os_errno.h"
 #include "ace/Truncate.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -18,7 +19,7 @@ ACE_Asynch_Result::bytes_transferred () const
   return this->implementation ()->bytes_transferred ();
 }
 
-const void *
+void const *
 ACE_Asynch_Result::act () const
 {
   return this->implementation ()->act ();
@@ -30,7 +31,7 @@ ACE_Asynch_Result::success () const
   return this->implementation ()->success ();
 }
 
-const void *
+void const *
 ACE_Asynch_Result::completion_key () const
 {
   return this->implementation ()->completion_key ();
@@ -88,12 +89,10 @@ ACE_Asynch_Result::implementation () const
   return this->implementation_;
 }
 
-// *********************************************************************
-
 int
 ACE_Asynch_Operation::open (ACE_Handler &handler,
                             ACE_HANDLE handle,
-                            const void *completion_key,
+                            void const *completion_key,
                             ACE_Proactor *proactor)
 {
   return this->implementation ()->open (handler.proxy (),
@@ -133,18 +132,15 @@ ACE_Asynch_Operation::get_proactor (ACE_Proactor *user_proactor,
       // Grab the singleton proactor if <handler->proactor> is zero
       user_proactor = handler.proactor ();
       if (user_proactor == nullptr)
-        user_proactor = ACE_Proactor::instance ();
+        {
+          user_proactor = ACE_Proactor::instance ();
+        }
     }
 
   return user_proactor;
 }
 
-// ************************************************************
-
-ACE_Asynch_Read_Stream::ACE_Asynch_Read_Stream ()
-  : implementation_ (nullptr)
-{
-}
+ACE_Asynch_Read_Stream::ACE_Asynch_Read_Stream () = default;
 
 ACE_Asynch_Read_Stream::~ACE_Asynch_Read_Stream ()
 {
@@ -156,7 +152,7 @@ ACE_Asynch_Read_Stream::~ACE_Asynch_Read_Stream ()
 int
 ACE_Asynch_Read_Stream::open (ACE_Handler &handler,
                               ACE_HANDLE handle,
-                              const void *completion_key,
+                              void const *completion_key,
                               ACE_Proactor *proactor)
 {
   // Get a proactor for/from the user.
@@ -164,7 +160,9 @@ ACE_Asynch_Read_Stream::open (ACE_Handler &handler,
 
   // Now let us get the implementation initialized.
   if ((this->implementation_ = proactor->create_asynch_read_stream ()) == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   // Call the <open> method of the base class.
   return ACE_Asynch_Operation::open (handler,
@@ -176,7 +174,7 @@ ACE_Asynch_Read_Stream::open (ACE_Handler &handler,
 int
 ACE_Asynch_Read_Stream::read (ACE_Message_Block &message_block,
                               size_t bytes_to_read,
-                              const void *act,
+                              void const *act,
                               int priority,
                               int signal_number)
 {
@@ -196,7 +194,7 @@ ACE_Asynch_Read_Stream::read (ACE_Message_Block &message_block,
 int
 ACE_Asynch_Read_Stream::readv (ACE_Message_Block &message_block,
                                size_t bytes_to_read,
-                               const void *act,
+                               void const *act,
                                int priority,
                                int signal_number)
 {
@@ -218,8 +216,6 @@ ACE_Asynch_Read_Stream::implementation () const
 {
   return this->implementation_;
 }
-
-// ************************************************************
 
 size_t
 ACE_Asynch_Read_Stream::Result::bytes_to_read () const
@@ -257,12 +253,7 @@ ACE_Asynch_Read_Stream::Result::implementation () const
   return this->implementation_;
 }
 
-// ***************************************************
-
-ACE_Asynch_Write_Stream::ACE_Asynch_Write_Stream ()
-  : implementation_ (nullptr)
-{
-}
+ACE_Asynch_Write_Stream::ACE_Asynch_Write_Stream () = default;
 
 ACE_Asynch_Write_Stream::~ACE_Asynch_Write_Stream ()
 {
@@ -274,7 +265,7 @@ ACE_Asynch_Write_Stream::~ACE_Asynch_Write_Stream ()
 int
 ACE_Asynch_Write_Stream::open (ACE_Handler &handler,
                                ACE_HANDLE handle,
-                               const void *completion_key,
+                               void const *completion_key,
                                ACE_Proactor *proactor)
 {
   // Get a proactor for/from the user.
@@ -282,7 +273,9 @@ ACE_Asynch_Write_Stream::open (ACE_Handler &handler,
 
   // Now let us get the implementation initialized.
   if ((this->implementation_ = proactor->create_asynch_write_stream ()) == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   // Call the <open> method of the base class.
   return ACE_Asynch_Operation::open (handler,
@@ -294,7 +287,7 @@ ACE_Asynch_Write_Stream::open (ACE_Handler &handler,
 int
 ACE_Asynch_Write_Stream::write (ACE_Message_Block &message_block,
                                 size_t bytes_to_write,
-                                const void *act,
+                                void const *act,
                                 int priority,
                                 int signal_number)
 {
@@ -314,7 +307,7 @@ ACE_Asynch_Write_Stream::write (ACE_Message_Block &message_block,
 int
 ACE_Asynch_Write_Stream::writev (ACE_Message_Block &message_block,
                                  size_t bytes_to_write,
-                                 const void *act,
+                                 void const *act,
                                  int priority,
                                  int signal_number)
 {
@@ -336,8 +329,6 @@ ACE_Asynch_Write_Stream::implementation () const
 {
   return this->implementation_;
 }
-
-// ************************************************************
 
 size_t
 ACE_Asynch_Write_Stream::Result::bytes_to_write () const
@@ -375,12 +366,7 @@ ACE_Asynch_Write_Stream::Result::implementation () const
   return this->implementation_;
 }
 
-// ************************************************************
-
-ACE_Asynch_Read_File::ACE_Asynch_Read_File ()
-  : implementation_ (nullptr)
-{
-}
+ACE_Asynch_Read_File::ACE_Asynch_Read_File () = default;
 
 ACE_Asynch_Read_File::~ACE_Asynch_Read_File ()
 {
@@ -392,7 +378,7 @@ ACE_Asynch_Read_File::~ACE_Asynch_Read_File ()
 int
 ACE_Asynch_Read_File::open (ACE_Handler &handler,
                             ACE_HANDLE handle,
-                            const void *completion_key,
+                            void const *completion_key,
                             ACE_Proactor *proactor)
 {
   // Get a proactor for/from the user.
@@ -400,7 +386,9 @@ ACE_Asynch_Read_File::open (ACE_Handler &handler,
 
   // Now let us get the implementation initialized.
   if ((this->implementation_ = proactor->create_asynch_read_file ()) == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   // Call the <open> method of the base class.
   return ACE_Asynch_Operation::open (handler,
@@ -414,7 +402,7 @@ ACE_Asynch_Read_File::read (ACE_Message_Block &message_block,
                             size_t bytes_to_read,
                             unsigned long offset,
                             unsigned long offset_high,
-                            const void *act,
+                            void const *act,
                             int priority,
                             int signal_number)
 {
@@ -438,7 +426,7 @@ ACE_Asynch_Read_File::readv (ACE_Message_Block &message_block,
                              size_t bytes_to_read,
                              unsigned long offset,
                              unsigned long offset_high,
-                             const void *act,
+                             void const *act,
                              int priority,
                              int signal_number)
 {
@@ -463,8 +451,6 @@ ACE_Asynch_Read_File::implementation () const
   return this->implementation_;
 }
 
-// ************************************************************
-
 ACE_Asynch_Read_File::Result::Result (ACE_Asynch_Read_File_Result_Impl *implementation)
   : ACE_Asynch_Read_Stream::Result (implementation),
     implementation_ (implementation)
@@ -483,12 +469,7 @@ ACE_Asynch_Read_File::Result::implementation () const
   return this->implementation_;
 }
 
-// ************************************************************
-
-ACE_Asynch_Write_File::ACE_Asynch_Write_File ()
-  : implementation_ (nullptr)
-{
-}
+ACE_Asynch_Write_File::ACE_Asynch_Write_File () = default;
 
 ACE_Asynch_Write_File::~ACE_Asynch_Write_File ()
 {
@@ -500,7 +481,7 @@ ACE_Asynch_Write_File::~ACE_Asynch_Write_File ()
 int
 ACE_Asynch_Write_File::open (ACE_Handler &handler,
                              ACE_HANDLE handle,
-                             const void *completion_key,
+                             void const *completion_key,
                              ACE_Proactor *proactor)
 {
   // Get a proactor for/from the user.
@@ -508,7 +489,9 @@ ACE_Asynch_Write_File::open (ACE_Handler &handler,
 
   // Now let us get the implementation initialized.
   if ((this->implementation_ = proactor->create_asynch_write_file ()) == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   // Call the <open> method of the base class.
   return ACE_Asynch_Operation::open (handler,
@@ -522,7 +505,7 @@ ACE_Asynch_Write_File::write (ACE_Message_Block &message_block,
                               size_t bytes_to_write,
                               unsigned long offset,
                               unsigned long offset_high,
-                              const void *act,
+                              void const *act,
                               int priority,
                               int signal_number)
 {
@@ -546,7 +529,7 @@ ACE_Asynch_Write_File::writev (ACE_Message_Block &message_block,
                                size_t bytes_to_write,
                                unsigned long offset,
                                unsigned long offset_high,
-                               const void *act,
+                               void const *act,
                                int priority,
                                int signal_number)
 {
@@ -571,8 +554,6 @@ ACE_Asynch_Write_File::implementation () const
   return this->implementation_;
 }
 
-// ************************************************************
-
 ACE_Asynch_Write_File::Result::Result (ACE_Asynch_Write_File_Result_Impl *implementation)
   : ACE_Asynch_Write_Stream::Result (implementation),
     implementation_ (implementation)
@@ -591,12 +572,7 @@ ACE_Asynch_Write_File::Result::implementation () const
   return this->implementation_;
 }
 
-// *********************************************************************
-
-ACE_Asynch_Accept::ACE_Asynch_Accept ()
-  : implementation_ (nullptr)
-{
-}
+ACE_Asynch_Accept::ACE_Asynch_Accept () = default;
 
 ACE_Asynch_Accept::~ACE_Asynch_Accept ()
 {
@@ -608,7 +584,7 @@ ACE_Asynch_Accept::~ACE_Asynch_Accept ()
 int
 ACE_Asynch_Accept::open (ACE_Handler &handler,
                          ACE_HANDLE handle,
-                         const void *completion_key,
+                         void const *completion_key,
                          ACE_Proactor *proactor)
 {
   // Get a proactor for/from the user.
@@ -616,7 +592,9 @@ ACE_Asynch_Accept::open (ACE_Handler &handler,
 
   // Now let us get the implementation initialized.
   if ((this->implementation_ = proactor->create_asynch_accept ()) == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   // Call the <open> method of the base class.
   return ACE_Asynch_Operation::open (handler,
@@ -629,7 +607,7 @@ int
 ACE_Asynch_Accept::accept (ACE_Message_Block &message_block,
                            size_t bytes_to_read,
                            ACE_HANDLE accept_handle,
-                           const void *act,
+                           void const *act,
                            int priority,
                            int signal_number,
                            int addr_family)
@@ -653,8 +631,6 @@ ACE_Asynch_Accept::implementation ()  const
 {
   return this->implementation_;
 }
-
-// ************************************************************
 
 size_t
 ACE_Asynch_Accept::Result::bytes_to_read () const
@@ -698,13 +674,7 @@ ACE_Asynch_Accept::Result::implementation () const
   return this->implementation_;
 }
 
-
-// *********************************************************************
-
-ACE_Asynch_Connect::ACE_Asynch_Connect ()
-  : implementation_ (nullptr)
-{
-}
+ACE_Asynch_Connect::ACE_Asynch_Connect () = default;
 
 ACE_Asynch_Connect::~ACE_Asynch_Connect ()
 {
@@ -716,7 +686,7 @@ ACE_Asynch_Connect::~ACE_Asynch_Connect ()
 int
 ACE_Asynch_Connect::open (ACE_Handler &handler,
                           ACE_HANDLE handle,
-                          const void *completion_key,
+                          void const *completion_key,
                           ACE_Proactor *proactor)
 {
   // Get a proactor for/from the user.
@@ -724,7 +694,9 @@ ACE_Asynch_Connect::open (ACE_Handler &handler,
 
   // Now let us get the implementation initialized.
   if ((this->implementation_ = proactor->create_asynch_connect ()) == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   // Call the <open> method of the base class.
   return ACE_Asynch_Operation::open (handler,
@@ -735,10 +707,10 @@ ACE_Asynch_Connect::open (ACE_Handler &handler,
 
 int
 ACE_Asynch_Connect::connect (ACE_HANDLE connect_handle,
-                             const ACE_Addr & remote_sap,
-                             const ACE_Addr & local_sap,
+                             ACE_Addr const & remote_sap,
+                             ACE_Addr const & local_sap,
                              int  reuse_addr,
-                             const void *act,
+                             void const *act,
                              int priority,
                              int signal_number)
 {
@@ -762,8 +734,6 @@ ACE_Asynch_Connect::implementation ()  const
   return this->implementation_;
 }
 
-// ************************************************************
-
 ACE_Asynch_Connect::Result::Result (ACE_Asynch_Connect_Result_Impl *implementation)
   : ACE_Asynch_Result (implementation),
     implementation_ (implementation)
@@ -782,19 +752,13 @@ ACE_Asynch_Connect::Result::connect_handle () const
   return this->implementation ()->connect_handle ();
 }
 
-
 ACE_Asynch_Connect_Result_Impl *
 ACE_Asynch_Connect::Result::implementation () const
 {
   return this->implementation_;
 }
 
-// ************************************************************
-
-ACE_Asynch_Transmit_File::ACE_Asynch_Transmit_File ()
-  : implementation_ (nullptr)
-{
-}
+ACE_Asynch_Transmit_File::ACE_Asynch_Transmit_File () = default;
 
 ACE_Asynch_Transmit_File::~ACE_Asynch_Transmit_File ()
 {
@@ -806,7 +770,7 @@ ACE_Asynch_Transmit_File::~ACE_Asynch_Transmit_File ()
 int
 ACE_Asynch_Transmit_File::open (ACE_Handler &handler,
                                 ACE_HANDLE handle,
-                                const void *completion_key,
+                                void const *completion_key,
                                 ACE_Proactor *proactor)
 {
   // Get a proactor for/from the user.
@@ -814,7 +778,9 @@ ACE_Asynch_Transmit_File::open (ACE_Handler &handler,
 
   // Now let us get the implementation initialized.
   if ((this->implementation_ = proactor->create_asynch_transmit_file ()) == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   // Call the <open> method of the base class.
   return ACE_Asynch_Operation::open (handler,
@@ -831,7 +797,7 @@ ACE_Asynch_Transmit_File::transmit_file (ACE_HANDLE file,
                                          unsigned long offset_high,
                                          size_t bytes_per_send,
                                          unsigned long flags,
-                                         const void *act,
+                                         void const *act,
                                          int priority,
                                          int signal_number)
 {
@@ -857,8 +823,6 @@ ACE_Asynch_Transmit_File::implementation () const
 {
   return this->implementation_;
 }
-
-// ****************************************************************************
 
 ACE_HANDLE
 ACE_Asynch_Transmit_File::Result::socket () const
@@ -902,17 +866,13 @@ ACE_Asynch_Transmit_File::Result::Result (ACE_Asynch_Transmit_File_Result_Impl *
 {
 }
 
-ACE_Asynch_Transmit_File::Result::~Result ()
-{
-}
+ACE_Asynch_Transmit_File::Result::~Result () = default;
 
 ACE_Asynch_Transmit_File_Result_Impl *
 ACE_Asynch_Transmit_File::Result::implementation () const
 {
   return this->implementation_;
 }
-
-// ************************************************************
 
 ACE_Asynch_Transmit_File::Header_And_Trailer::Header_And_Trailer (ACE_Message_Block *header,
                                                                   size_t header_bytes,
@@ -925,9 +885,7 @@ ACE_Asynch_Transmit_File::Header_And_Trailer::Header_And_Trailer (ACE_Message_Bl
 {
 }
 
-ACE_Asynch_Transmit_File::Header_And_Trailer::~Header_And_Trailer ()
-{
-}
+ACE_Asynch_Transmit_File::Header_And_Trailer::~Header_And_Trailer () = default;
 
 void
 ACE_Asynch_Transmit_File::Header_And_Trailer::header_and_trailer (ACE_Message_Block *header,
@@ -1036,11 +994,9 @@ ACE_Asynch_Transmit_File::Header_And_Trailer::transmit_buffers ()
         }
 
       // Return the transmit buffers
-      return &this->transmit_buffers_;
+      return std::addressof (this->transmit_buffers_);
     }
 }
-
-// *********************************************************************
 
 ACE_Handler::ACE_Handler ()
   : proactor_ (nullptr), handle_ (ACE_INVALID_HANDLE)
@@ -1062,57 +1018,59 @@ ACE_Handler::~ACE_Handler ()
 {
   ACE_Handler::Proxy *p = this->proxy_.get ();
   if (p)
-    p->reset ();
+    {
+      p->reset ();
+    }
 }
 
 void
-ACE_Handler::handle_read_stream (const ACE_Asynch_Read_Stream::Result & /* result */)
+ACE_Handler::handle_read_stream (ACE_Asynch_Read_Stream::Result const & /* result */)
 {
 }
 
 void
-ACE_Handler::handle_write_stream (const ACE_Asynch_Write_Stream::Result & /* result */)
+ACE_Handler::handle_write_stream (ACE_Asynch_Write_Stream::Result const & /* result */)
 {
 }
 
 void
-ACE_Handler::handle_write_dgram (const ACE_Asynch_Write_Dgram::Result & /* result */)
+ACE_Handler::handle_write_dgram (ACE_Asynch_Write_Dgram::Result const & /* result */)
 {
 }
 
 void
-ACE_Handler::handle_read_dgram (const ACE_Asynch_Read_Dgram::Result & /* result */)
+ACE_Handler::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const & /* result */)
 {
 }
 
 void
-ACE_Handler::handle_accept (const ACE_Asynch_Accept::Result & /* result */)
+ACE_Handler::handle_accept (ACE_Asynch_Accept::Result const & /* result */)
 {
 }
 
 void
-ACE_Handler::handle_connect (const ACE_Asynch_Connect::Result & /* result */)
+ACE_Handler::handle_connect (ACE_Asynch_Connect::Result const & /* result */)
 {
 }
 
 void
-ACE_Handler::handle_transmit_file (const ACE_Asynch_Transmit_File::Result & /* result */)
+ACE_Handler::handle_transmit_file (ACE_Asynch_Transmit_File::Result const & /* result */)
 {
 }
 
 void
-ACE_Handler::handle_read_file (const ACE_Asynch_Read_File::Result & /* result */)
+ACE_Handler::handle_read_file (ACE_Asynch_Read_File::Result const & /* result */)
 {
 }
 
 void
-ACE_Handler::handle_write_file (const ACE_Asynch_Write_File::Result & /* result */)
+ACE_Handler::handle_write_file (ACE_Asynch_Write_File::Result const & /* result */)
 {
 }
 
 void
-ACE_Handler::handle_time_out (const ACE_Time_Value & /* tv */,
-                              const void *           /* act */)
+ACE_Handler::handle_time_out (ACE_Time_Value const & /* tv */,
+                              void const *           /* act */)
 {
 }
 
@@ -1151,24 +1109,18 @@ ACE_Handler::proxy ()
   return this->proxy_;
 }
 
-// ************************************************************
+ACE_Service_Handler::ACE_Service_Handler () = default;
 
-ACE_Service_Handler::ACE_Service_Handler ()
-{
-}
+ACE_Service_Handler::~ACE_Service_Handler () = default;
 
-ACE_Service_Handler::~ACE_Service_Handler ()
+void
+ACE_Service_Handler::addresses (ACE_INET_Addr const & /* remote_address */,
+                                ACE_INET_Addr const & /* local_address */ )
 {
 }
 
 void
-ACE_Service_Handler::addresses (const ACE_INET_Addr & /* remote_address */,
-                                const ACE_INET_Addr & /* local_address */ )
-{
-}
-
-void
-ACE_Service_Handler::act (const void *)
+ACE_Service_Handler::act (void const *)
 {
 }
 
@@ -1178,13 +1130,7 @@ ACE_Service_Handler::open (ACE_HANDLE,
 {
 }
 
-
-// ************************************************************
-
-ACE_Asynch_Read_Dgram::ACE_Asynch_Read_Dgram ()
-  : implementation_ (nullptr)
-{
-}
+ACE_Asynch_Read_Dgram::ACE_Asynch_Read_Dgram () = default;
 
 ACE_Asynch_Read_Dgram::~ACE_Asynch_Read_Dgram ()
 {
@@ -1196,7 +1142,7 @@ ACE_Asynch_Read_Dgram::~ACE_Asynch_Read_Dgram ()
 int
 ACE_Asynch_Read_Dgram::open (ACE_Handler &handler,
                              ACE_HANDLE handle,
-                             const void *completion_key,
+                             void const *completion_key,
                              ACE_Proactor *proactor)
 {
   // Get a proactor for/from the user.
@@ -1204,7 +1150,9 @@ ACE_Asynch_Read_Dgram::open (ACE_Handler &handler,
 
   // Now let us get the implementation initialized.
   if ((this->implementation_ = proactor->create_asynch_read_dgram ()) == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   // Call the <open> method of the base class.
   return ACE_Asynch_Operation::open (handler,
@@ -1218,7 +1166,7 @@ ACE_Asynch_Read_Dgram::recv (ACE_Message_Block *message_block,
                              size_t &number_of_bytes_recvd,
                              int flags,
                              int protocol_family,
-                             const void *act,
+                             void const *act,
                              int priority,
                              int signal_number)
 {
@@ -1241,8 +1189,6 @@ ACE_Asynch_Read_Dgram::implementation () const
 {
   return this->implementation_;
 }
-
-// ************************************************************
 
 int
 ACE_Asynch_Read_Dgram::Result::remote_address (ACE_Addr& addr) const
@@ -1280,9 +1226,7 @@ ACE_Asynch_Read_Dgram::Result::Result (ACE_Asynch_Read_Dgram_Result_Impl *implem
 {
 }
 
-ACE_Asynch_Read_Dgram::Result::~Result ()
-{
-}
+ACE_Asynch_Read_Dgram::Result::~Result () = default;
 
 ACE_Asynch_Read_Dgram_Result_Impl *
 ACE_Asynch_Read_Dgram::Result::implementation () const
@@ -1290,13 +1234,7 @@ ACE_Asynch_Read_Dgram::Result::implementation () const
   return this->implementation_;
 }
 
-// ************************************************************
-
-
-ACE_Asynch_Write_Dgram::ACE_Asynch_Write_Dgram ()
-  : implementation_ (nullptr)
-{
-}
+ACE_Asynch_Write_Dgram::ACE_Asynch_Write_Dgram () = default;
 
 ACE_Asynch_Write_Dgram::~ACE_Asynch_Write_Dgram ()
 {
@@ -1308,7 +1246,7 @@ ACE_Asynch_Write_Dgram::~ACE_Asynch_Write_Dgram ()
 int
 ACE_Asynch_Write_Dgram::open (ACE_Handler &handler,
                               ACE_HANDLE handle,
-                              const void *completion_key,
+                              void const *completion_key,
                               ACE_Proactor *proactor)
 {
   // Get a proactor for/from the user.
@@ -1316,7 +1254,9 @@ ACE_Asynch_Write_Dgram::open (ACE_Handler &handler,
 
   // Now let us get the implementation initialized.
   if ((this->implementation_ = proactor->create_asynch_write_dgram ()) == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   // Call the <open> method of the base class.
   return ACE_Asynch_Operation::open (handler,
@@ -1329,8 +1269,8 @@ ssize_t
 ACE_Asynch_Write_Dgram::send (ACE_Message_Block *message_block,
                               size_t &number_of_bytes_sent,
                               int flags,
-                              const ACE_Addr& remote_addr,
-                              const void *act,
+                              ACE_Addr const & remote_addr,
+                              void const *act,
                               int priority,
                               int signal_number)
 {
@@ -1353,8 +1293,6 @@ ACE_Asynch_Write_Dgram::implementation () const
 {
   return this->implementation_;
 }
-
-// ************************************************************
 
 size_t
 ACE_Asynch_Write_Dgram::Result::bytes_to_write () const
@@ -1392,9 +1330,7 @@ ACE_Asynch_Write_Dgram::Result::Result (ACE_Asynch_Write_Dgram_Result_Impl *impl
 {
 }
 
-ACE_Asynch_Write_Dgram::Result::~Result ()
-{
-}
+ACE_Asynch_Write_Dgram::Result::~Result () = default;
 
 ACE_END_VERSIONED_NAMESPACE_DECL
 

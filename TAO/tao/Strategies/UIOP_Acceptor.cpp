@@ -13,6 +13,7 @@
 
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -20,12 +21,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO_UIOP_Acceptor::TAO_UIOP_Acceptor ()
   : TAO_Acceptor (TAO_TAG_UIOP_PROFILE),
     base_acceptor_ (this),
-    creation_strategy_ (0),
-    concurrency_strategy_ (0),
-    accept_strategy_ (0),
-    version_ (TAO_DEF_GIOP_MAJOR, TAO_DEF_GIOP_MINOR),
-    orb_core_ (0),
-    unlink_on_close_ (true)
+    version_ (TAO_DEF_GIOP_MAJOR, TAO_DEF_GIOP_MINOR)
 {
 }
 
@@ -41,38 +37,46 @@ TAO_UIOP_Acceptor::~TAO_UIOP_Acceptor ()
 }
 
 int
-TAO_UIOP_Acceptor::create_profile (const TAO::ObjectKey &object_key,
+TAO_UIOP_Acceptor::create_profile (TAO::ObjectKey const &object_key,
                                    TAO_MProfile &mprofile,
                                    CORBA::Short priority)
 {
   // Check if multiple endpoints should be put in one profile or
   // if they should be spread across multiple profiles.
   if (priority == TAO_INVALID_PRIORITY)
-    return this->create_new_profile (object_key,
-                                     mprofile,
-                                     priority);
+    {
+      return this->create_new_profile (object_key,
+                                       mprofile,
+                                       priority);
+    }
   else
-    return this->create_shared_profile (object_key,
-                                        mprofile,
-                                        priority);
+    {
+      return this->create_shared_profile (object_key,
+                                          mprofile,
+                                          priority);
+    }
 }
 
 int
-TAO_UIOP_Acceptor::create_new_profile (const TAO::ObjectKey &object_key,
+TAO_UIOP_Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
                                        TAO_MProfile &mprofile,
                                        CORBA::Short priority)
 {
   ACE_UNIX_Addr addr;
 
   if (this->base_acceptor_.acceptor ().get_local_addr (addr) == -1)
-    return 0;
+    {
+      return 0;
+    }
 
-  int count = mprofile.profile_count ();
+  int const count = mprofile.profile_count ();
   if ((mprofile.size () - count) < 1
       && mprofile.grow (count + 1) == -1)
+  {
     return -1;
+  }
 
-  TAO_UIOP_Profile *pfile = 0;
+  TAO_UIOP_Profile *pfile {};
   ACE_NEW_RETURN (pfile,
                   TAO_UIOP_Profile (addr,
                                     object_key,
@@ -84,7 +88,7 @@ TAO_UIOP_Acceptor::create_new_profile (const TAO::ObjectKey &object_key,
   if (mprofile.give_profile (pfile) == -1)
     {
       pfile->_decr_refcnt ();
-      pfile = 0;
+      pfile = nullptr;
       return -1;
     }
 
@@ -94,25 +98,29 @@ TAO_UIOP_Acceptor::create_new_profile (const TAO::ObjectKey &object_key,
   // the same convention for UIOP).
   if (this->orb_core_->orb_params ()->std_profile_components () == 0
       || (this->version_.major == 1 && this->version_.minor == 0))
+  {
     return 0;
+  }
 
   pfile->tagged_components ().set_orb_type (TAO_ORB_TYPE);
   TAO_Codeset_Manager *csm = this->orb_core_->codeset_manager();
   if (csm)
-    csm->set_codeset(pfile->tagged_components());
+    {
+      csm->set_codeset(pfile->tagged_components());
+    }
   return 0;
 }
 
 int
-TAO_UIOP_Acceptor::create_shared_profile (const TAO::ObjectKey &object_key,
+TAO_UIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
                                           TAO_MProfile &mprofile,
                                           CORBA::Short priority)
 {
-  TAO_Profile *pfile = 0;
-  TAO_UIOP_Profile *uiop_profile = 0;
+  TAO_Profile *pfile {};
+  TAO_UIOP_Profile *uiop_profile {};
 
   // First see if <mprofile> already contains a UIOP profile.
-  for (TAO_PHandle i = 0; i != mprofile.profile_count (); ++i)
+  for (TAO_PHandle i {}; i != mprofile.profile_count (); ++i)
     {
       pfile = mprofile.get_profile (i);
       if (pfile->tag () == TAO_TAG_UIOP_PROFILE)
@@ -122,7 +130,7 @@ TAO_UIOP_Acceptor::create_shared_profile (const TAO::ObjectKey &object_key,
       }
     }
 
-  if (uiop_profile == 0)
+  if (uiop_profile == nullptr)
     {
       // If <mprofile> doesn't contain UIOP_Profile, we need to create
       // one.
@@ -136,9 +144,11 @@ TAO_UIOP_Acceptor::create_shared_profile (const TAO::ObjectKey &object_key,
       ACE_UNIX_Addr addr;
 
       if (this->base_acceptor_.acceptor ().get_local_addr (addr) == -1)
-        return 0;
+        {
+          return 0;
+        }
 
-      TAO_UIOP_Endpoint *endpoint = 0;
+      TAO_UIOP_Endpoint *endpoint {};
       ACE_NEW_RETURN (endpoint,
                       TAO_UIOP_Endpoint (addr),
                       -1);
@@ -150,19 +160,23 @@ TAO_UIOP_Acceptor::create_shared_profile (const TAO::ObjectKey &object_key,
 }
 
 int
-TAO_UIOP_Acceptor::is_collocated (const TAO_Endpoint *endpoint)
+TAO_UIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 {
-  const TAO_UIOP_Endpoint *endp =
-    dynamic_cast<const TAO_UIOP_Endpoint *> (endpoint);
+  TAO_UIOP_Endpoint const *endp =
+    dynamic_cast<TAO_UIOP_Endpoint const *> (endpoint);
 
   // Make sure the dynamically cast pointer is valid.
-  if (endp == 0)
-    return 0;
+  if (endp == nullptr)
+    {
+      return 0;
+    }
 
   // For UNIX Files this is relatively cheap.
   ACE_UNIX_Addr address;
   if (this->base_acceptor_.acceptor ().get_local_addr (address) == -1)
-    return 0;
+    {
+      return 0;
+    }
 
   return endp->object_addr () == address;
 }
@@ -175,7 +189,9 @@ TAO_UIOP_Acceptor::close ()
       ACE_UNIX_Addr addr;
 
       if (this->base_acceptor_.acceptor ().get_local_addr (addr) == 0)
-        (void) ACE_OS::unlink (addr.get_path_name ());
+        {
+          (void) ACE_OS::unlink (addr.get_path_name ());
+        }
 
       this->unlink_on_close_ = false;
     }
@@ -188,23 +204,31 @@ TAO_UIOP_Acceptor::open (TAO_ORB_Core *orb_core,
                          ACE_Reactor *reactor,
                          int major,
                          int minor,
-                         const char *address,
-                         const char *options)
+                         char const *address,
+                         char const *options)
 {
   this->orb_core_ = orb_core;
 
-  if (address == 0)
-    return -1;
+  if (address == nullptr)
+    {
+      return -1;
+    }
 
   if (major >= 0 && minor >= 0)
-    this->version_.set_version (static_cast<CORBA::Octet> (major),
-                                static_cast<CORBA::Octet> (minor));
+    {
+      this->version_.set_version (static_cast<CORBA::Octet> (major),
+                                  static_cast<CORBA::Octet> (minor));
+    }
   // Parse options
   if (this->parse_options (options) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return this->open_i (address,
-                         reactor);
+    {
+      return this->open_i (address,
+                           reactor);
+    }
 }
 
 int
@@ -212,29 +236,35 @@ TAO_UIOP_Acceptor::open_default (TAO_ORB_Core *orb_core,
                                  ACE_Reactor *reactor,
                                  int major,
                                  int minor,
-                                 const char *options)
+                                 char const *options)
 {
   this->orb_core_ = orb_core;
 
   if (major >= 0 && minor >= 0)
-    this->version_.set_version (static_cast<CORBA::Octet> (major),
-                                static_cast<CORBA::Octet> (minor));
+    {
+      this->version_.set_version (static_cast<CORBA::Octet> (major),
+                                  static_cast<CORBA::Octet> (minor));
+    }
 
   // Parse options
   if (this->parse_options (options) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
-  ACE_Auto_String_Free tempname (ACE_OS::tempnam (0, "TAO"));
+  ACE_Auto_String_Free const tempname (ACE_OS::tempnam (nullptr, "TAO"));
 
-  if (tempname.get () == 0)
-    return -1;
+  if (tempname.get () == nullptr)
+    {
+      return -1;
+    }
 
   return this->open_i (tempname.get (),
                        reactor);
 }
 
 int
-TAO_UIOP_Acceptor::open_i (const char *rendezvous,
+TAO_UIOP_Acceptor::open_i (char const *rendezvous,
                            ACE_Reactor *reactor)
 {
   ACE_NEW_RETURN (this->creation_strategy_,
@@ -262,7 +292,9 @@ TAO_UIOP_Acceptor::open_i (const char *rendezvous,
       // Don't unlink an existing rendezvous point since it may be in
       // use by another UIOP server/client.
       if (errno == EADDRINUSE)
-        this->unlink_on_close_ = false;
+        {
+          this->unlink_on_close_ = false;
+        }
 
       return -1;
     }
@@ -276,10 +308,12 @@ TAO_UIOP_Acceptor::open_i (const char *rendezvous,
   //    rendezvous point here
 
   if (TAO_debug_level > 5)
-    TAOLIB_DEBUG ((LM_DEBUG,
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
                 "\nTAO (%P|%t) - UIOP_Acceptor::open_i - "
                 "listening on: <%C>\n",
                 addr.get_path_name ()));
+    }
 
   // In the event that an accept() fails, we can examine the reason.  If
   // the reason warrants it, we can try accepting again at a later time.
@@ -293,7 +327,7 @@ TAO_UIOP_Acceptor::open_i (const char *rendezvous,
 
 void
 TAO_UIOP_Acceptor::rendezvous_point (ACE_UNIX_Addr &addr,
-                                     const char *rendezvous)
+                                     char const *rendezvous)
 {
   // To guarantee portability, local IPC rendezvous points (including
   // the path and filename) should not be longer than 99 characters
@@ -320,17 +354,19 @@ TAO_UIOP_Acceptor::rendezvous_point (ACE_UNIX_Addr &addr,
 
   addr.set (rendezvous);
 
-  const size_t length = ACE_OS::strlen (addr.get_path_name ());
+  size_t const length = std::strlen (addr.get_path_name ());
 
   // Check if rendezvous point was truncated by ACE_UNIX_Addr since
   // most UNIX domain socket rendezvous points can only be less than
   // 108 characters long.
-  if (length < ACE_OS::strlen (rendezvous))
-    TAOLIB_DEBUG ((LM_WARNING,
-                "TAO (%P|%t) - UIOP rendezvous point was truncated to <%s>\n"
-                "since it was longer than %d characters long.\n",
-                addr.get_path_name (),
-                length));
+  if (length < std::strlen (rendezvous))
+    {
+      TAOLIB_DEBUG ((LM_WARNING,
+                  "TAO (%P|%t) - UIOP rendezvous point was truncated to <%s>\n"
+                  "since it was longer than %d characters long.\n",
+                  addr.get_path_name (),
+                  length));
+    }
 }
 
 CORBA::ULong
@@ -351,8 +387,8 @@ TAO_UIOP_Acceptor::object_key (IOP::TaggedProfile &profile,
                     profile.profile_data.length ());
 #endif /* TAO_NO_COPY_OCTET_SEQUENCES == 1 */
 
-  CORBA::Octet major = 0;
-  CORBA::Octet minor = 0;
+  CORBA::Octet major {};
+  CORBA::Octet minor {};
 
   // Read the version. We just read it here. We don't *do any*
   // processing.
@@ -369,7 +405,7 @@ TAO_UIOP_Acceptor::object_key (IOP::TaggedProfile &profile,
       return -1;
     }
 
-  char * rendezvous = 0;
+  char *rendezvous {};
 
   // Get rendezvous_point
   if (cdr.read_string (rendezvous) == 0)
@@ -384,26 +420,30 @@ TAO_UIOP_Acceptor::object_key (IOP::TaggedProfile &profile,
 
   // ... and object key.
   if ((cdr >> object_key) == 0)
-    return -1;
+    {
+      return -1;
+    }
 
   return 1;
 }
 
 int
-TAO_UIOP_Acceptor::parse_options (const char *str)
+TAO_UIOP_Acceptor::parse_options (char const *str)
 {
-  if (str == 0)
-    return 0;  // No options to parse.  Not a problem.
+  if (str == nullptr)
+    {
+      return 0;  // No options to parse.  Not a problem.
+    }
 
   // Use an option format similar to the one used for CGI scripts in
   // HTTP URLs.
   // e.g.:  option1=foo&option2=bar
 
-  ACE_CString options (str);
+  ACE_CString const options (str);
 
-  const size_t len = options.length ();
+  size_t const len = options.length ();
 
-  static const char option_delimiter = '&';
+  static constexpr char option_delimiter = '&';
 
   // Count the number of options.
 
@@ -412,9 +452,11 @@ TAO_UIOP_Acceptor::parse_options (const char *str)
 
   // Only check for endpoints after the protocol specification and
   // before the object key.
-  for (size_t i = 0; i < len; ++i)
+  for (size_t i {}; i < len; ++i)
     if (options[i] == option_delimiter)
-      ++option_count;
+      {
+        ++option_count;
+      }
 
   // The idea behind the following loop is to split the options into
   // (option, name) pairs.
@@ -424,45 +466,54 @@ TAO_UIOP_Acceptor::parse_options (const char *str)
   //    `option1=foo'
   //    `option2=bar'
 
-  ACE_CString::size_type begin = 0;
-  ACE_CString::size_type end = 0;
+  ACE_CString::size_type begin {};
+  ACE_CString::size_type end {};
 
-  for (CORBA::ULong j = 0; j < option_count; ++j)
+  for (CORBA::ULong j {}; j < option_count; ++j)
     {
       if (j < option_count - 1)
-        end = options.find (option_delimiter, begin);
+        {
+          end = options.find (option_delimiter, begin);
+        }
       else
+      {
         end = len;
+      }
 
       if (end == begin)
-        TAOLIB_ERROR_RETURN ((LM_ERROR,
-                           "TAO (%P|%t) Zero length UIOP option.\n"),
-                          -1);
+        {
+          TAOLIB_ERROR_RETURN ((LM_ERROR,
+                             "TAO (%P|%t) Zero length UIOP option.\n"),
+                            -1);
+        }
       else if (end != ACE_CString::npos)
         {
-          ACE_CString opt =
-            options.substring (begin, end - begin);
+          ACE_CString const opt = options.substring (begin, end - begin);
 
           ACE_CString::size_type const slot = opt.find ("=");
 
           if (slot == len - 1
               || slot == ACE_CString::npos)
-            TAOLIB_ERROR_RETURN ((LM_ERROR,
-                               "TAO (%P|%t) - UIOP option <%C> is "
-                               "missing a value.\n",
-                               opt.c_str ()),
-                              -1);
+            {
+              TAOLIB_ERROR_RETURN ((LM_ERROR,
+                                 "TAO (%P|%t) - UIOP option <%C> is "
+                                 "missing a value.\n",
+                                 opt.c_str ()),
+                                -1);
+            }
 
-          const ACE_CString name (opt.substring (0, slot));
-          ACE_CString value = opt.substring (slot + 1);
+          ACE_CString const name (opt.substring (0, slot));
+          ACE_CString const value = opt.substring (slot + 1);
 
           begin = end + 1;
 
           if (name.length () == 0)
-            TAOLIB_ERROR_RETURN ((LM_ERROR,
-                               "TAO (%P|%t) - Zero length UIOP "
-                               "option name.\n"),
-                              -1);
+            {
+              TAOLIB_ERROR_RETURN ((LM_ERROR,
+                                 "TAO (%P|%t) - Zero length UIOP "
+                                 "option name.\n"),
+                                -1);
+            }
 
           if (name == "priority")
             {
@@ -472,13 +523,17 @@ TAO_UIOP_Acceptor::parse_options (const char *str)
                                 -1);
             }
           else
-            TAOLIB_ERROR_RETURN ((LM_ERROR,
-                               "TAO (%P|%t) - Invalid UIOP option: <%C>\n",
-                               name.c_str ()),
-                              -1);
+            {
+              TAOLIB_ERROR_RETURN ((LM_ERROR,
+                                 "TAO (%P|%t) - Invalid UIOP option: <%C>\n",
+                                 name.c_str ()),
+                                -1);
+            }
         }
       else
-        break;  // No other options.
+        {
+          break;  // No other options.
+        }
     }
   return 0;
 }

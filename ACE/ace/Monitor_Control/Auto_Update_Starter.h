@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file Auto_Update_Starter.h
- *
  * @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef AUTO_UPDATE_STARTER_H
 #define AUTO_UPDATE_STARTER_H
@@ -44,13 +39,17 @@ namespace ACE
     {
     public:
       Auto_Update_Starter ();
+      Auto_Update_Starter (Auto_Update_Starter const &) = delete;
+      Auto_Update_Starter (Auto_Update_Starter &&) = delete;
+      Auto_Update_Starter &operator= (Auto_Update_Starter const &) = delete;
+      Auto_Update_Starter &operator= (Auto_Update_Starter &&) = delete;
 
-      int svc ();
+      int svc () override;
     };
   }
 }
 
-typedef ACE::Monitor_Control::Auto_Update_Starter STARTER;
+using STARTER = ACE::Monitor_Control::Auto_Update_Starter;
 
 ACE_END_VERSIONED_NAMESPACE_DECL
 

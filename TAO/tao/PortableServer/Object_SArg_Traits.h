@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Object_SArg_Traits.h
- *
+ *  @file Object_SArg_Traits.h
  *  @author  Ossama Othman
  */
-//=============================================================================
-
 #ifndef TAO_OBJECT_SARG_TRAITS_H
 #define TAO_OBJECT_SARG_TRAITS_H
 
@@ -30,14 +24,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace CORBA
 {
   class Object;
-  typedef Object *Object_ptr;
+  using Object_ptr = Object *;
 
-  typedef TAO_Pseudo_Var_T<Object> Object_var;
-  typedef TAO_Pseudo_Out_T<Object> Object_out;
+  using Object_var = TAO_Pseudo_Var_T<Object>;
+  using Object_out = TAO_Pseudo_Out_T<Object>;
 }
-
-// --------------------------------------------------------------
-
 namespace TAO
 {
   /// Used in generated code if CORBA::Object is an argument or

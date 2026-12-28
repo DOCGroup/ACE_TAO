@@ -1,6 +1,3 @@
-// -*- C++ -*-
-
-
 #include "tao/DynamicInterface/Request.h"  /* This must come first for
                                               G++ 3.4 or better */
 #include "tao/debug.h"
@@ -12,27 +9,28 @@
 #include "tao/PortableServer/POAC.h"
 #include "tao/PortableServer/POAManagerC.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://server.ior");
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://server.ior")};
+  int do_shutdown {};
+};
 
-int do_shutdown = 0;
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("xk:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("xk:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'x':
-        do_shutdown = 1;
+        options.do_shutdown = 1;
         break;
-
       case 'k':
-        ior = get_opts.optarg;
+        options.ior = get_opts.optarg;
         break;
-
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -40,7 +38,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "-x "
                            "-k <ior> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
 
@@ -50,30 +48,29 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 void
 do_primary_test (CORBA::Object_var &server,
-                 Messaging::ReplyHandler_var &callback)
+                 Messaging::ReplyHandler_var &callback, Client_Options const &options)
 {
   try
     {
-      CORBA::Request_var req = server->_request("do_forward");
+      CORBA::Request_var const req = server->_request ("do_forward");
 
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR ((LM_ERROR,
                       "Object reference <%s> is nil.\n",
-                      ior));
+                      options.ior));
           return;
         }
 
-      ACE_DEBUG((LM_DEBUG,"Client sending test string\n"));
-      CORBA::String_var test_string = CORBA::string_dup ("123 look at me");
+      ACE_DEBUG ((LM_DEBUG, "Client sending test string\n"));
+      CORBA::String_var const test_string = CORBA::string_dup ("123 look at me");
       req->add_in_arg ("text") <<=
-        CORBA::Any::from_string(test_string.in(),30);
-      req->sendc(callback.in());
+        CORBA::Any::from_string (test_string.in (), 30);
+      req->sendc (callback.in ());
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
-      ACE_ERROR ((LM_ERROR,
-                  "Client caught exception: %C\n",ex._name()));
+      ACE_ERROR ((LM_ERROR, "Client caught exception: %C\n", ex._name ()));
     }
 }
 
@@ -83,10 +80,10 @@ int do_shutdown_test (CORBA::Object_var &server)
               "[client] invoking shutdown on the server \n"));
   try
     {
-      CORBA::Request_var req = server->_request("shutdown");
-      req->invoke();
+      CORBA::Request_var const req = server->_request ("shutdown");
+      req->invoke ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client: exception caught during shutdown - ");
       return 1;
@@ -94,32 +91,33 @@ int do_shutdown_test (CORBA::Object_var &server)
   return 0;
 }
 
-
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  Client_Options options {};
+  int result {};
 
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
+      {
         return 1;
+      }
 
-      ACE_DEBUG ((LM_DEBUG,"Client using ior source %s\n", ior));
-      CORBA::Object_var server = orb->string_to_object (ior);
+      ACE_DEBUG ((LM_DEBUG,"Client using ior source %s\n", options.ior));
+      CORBA::Object_var server = orb->string_to_object (options.ior);
 
-      CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var root =
-        PortableServer::POA::_narrow (obj.in());
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const root = PortableServer::POA::_narrow (obj.in ());
 
       PortableServer::POAManager_var pm = root->the_POAManager();
       pm->activate();
-      bool got_reply = false;
+      bool got_reply {};
       Messaging::ReplyHandler_var callback = new DII_ReplyHandler(got_reply);
 
-      do_primary_test (server,callback);
+      do_primary_test (server,callback, options);
 
       for (int i = 0; i < 100 && !got_reply; i++)
         {
@@ -127,12 +125,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           orb->perform_work(t);
         }
 
-      if (do_shutdown)
+      if (options.do_shutdown)
+      {
         result = do_shutdown_test (server);
+      }
 
       ACE_DEBUG ((LM_DEBUG,"Shutting down and destrying ORB.\n"));
-      orb->destroy();
-      ACE_DEBUG ((LM_DEBUG,"ORB destroyed\n"));
+      orb->destroy ();
+      ACE_DEBUG ((LM_DEBUG, "ORB destroyed\n"));
     }
   catch (const ::CORBA::Exception &ex)
     {

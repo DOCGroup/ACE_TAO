@@ -18,6 +18,10 @@ public:
     ACE_TRACE("HA_ControllerAgent::HA_ControllerAgent");
     status_result_ = 1;
   }
+  HA_ControllerAgent (HA_ControllerAgent const &) = delete;
+  HA_ControllerAgent (HA_ControllerAgent &&) = delete;
+  HA_ControllerAgent &operator= (HA_ControllerAgent const &) = delete;
+  HA_ControllerAgent &operator= (HA_ControllerAgent &&) = delete;
 
   int status_update ()
   {
@@ -44,14 +48,17 @@ private:
 class StatusUpdate : public ACE_Method_Request
 {
 public:
-  StatusUpdate (HA_ControllerAgent& controller,
-                ACE_Future<int>& returnVal)
+  StatusUpdate (HA_ControllerAgent &controller, ACE_Future<int>& returnVal)
     : controller_(controller), returnVal_(returnVal)
   {
     ACE_TRACE ("StatusUpdate::StatusUpdate");
   }
+  StatusUpdate (StatusUpdate const &) = delete;
+  StatusUpdate (StatusUpdate &&) = delete;
+  StatusUpdate &operator= (StatusUpdate const &) = delete;
+  StatusUpdate &operator= (StatusUpdate &&) = delete;
 
-  virtual int call ()
+  int call () override
   {
     ACE_TRACE ("StatusUpdate::call");
 
@@ -61,7 +68,7 @@ public:
   }
 
 private:
-  HA_ControllerAgent& controller_;
+  HA_ControllerAgent &controller_;
   ACE_Future<int> returnVal_;
 };
 // Listing 2
@@ -69,7 +76,7 @@ private:
 class ExitMethod : public ACE_Method_Request
 {
 public:
-  virtual int call ()
+  int call () override
   {
     // Cause exit.
     return -1;
@@ -85,19 +92,25 @@ public:
     ACE_TRACE ("Scheduler::Scheduler");
     this->activate ();
   }
+  Scheduler (Scheduler const &) = delete;
+  Scheduler &operator= (Scheduler const &) = delete;
+  Scheduler (Scheduler &&) = delete;
+  Scheduler &operator= (Scheduler &&) = delete;
 
-  virtual int svc ()
+  int svc () override
   {
     ACE_TRACE ("Scheduler::svc");
 
-    while (1)
+    while (true)
       {
         // Dequeue the next method object
         std::unique_ptr<ACE_Method_Request> request (this->activation_queue_.dequeue ());
 
         // Invoke the method request.
         if (request->call () == -1)
-          break;
+          {
+            break;
+          }
       }
 
     return 0;
@@ -120,7 +133,7 @@ class HA_ControllerAgentProxy
 public:
   ACE_Future<int> status_update ()
   {
-    ACE_TRACE("HA_ControllerAgentProxy::status_update");
+    ACE_TRACE ("HA_ControllerAgentProxy::status_update");
     ACE_Future<int> result;
 
     // Create and enqueue a method request on the scheduler.
@@ -151,14 +164,16 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_Future<int> results[10];
 
   for (int i = 0 ; i < 10; i++)
-    results[i] = controller.status_update ();
+    {
+      results[i] = controller.status_update ();
+    }
 
   ACE_OS::sleep (5);  // Do other work.
 
   // Get results...
   for (int j = 0; j < 10; j++)
     {
-      int result = 0;
+      int result {};
       results[j].get (result);
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("New status_update %d\n"), result));

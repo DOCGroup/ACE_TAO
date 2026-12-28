@@ -1,7 +1,5 @@
 /**
 
-
-
 @page OBV/Any Test README File
 
         This test shows and verifies truncatable inheritence functionality.
@@ -17,6 +15,5 @@ $ client -k file://ior
 
 To get a detailed test report, run the server manually and then run the client as:
 $ client -v -k file://ior
-
 
 */

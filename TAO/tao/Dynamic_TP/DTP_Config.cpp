@@ -10,22 +10,19 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+TAO_DTP_Config_Registry::~TAO_DTP_Config_Registry () = default;
+TAO_DTP_Config::~TAO_DTP_Config () = default;
+
 TAO_DTP_Config_Registry_Installer::TAO_DTP_Config_Registry_Installer ()
 {
   ACE_Service_Config::process_directive (ace_svc_desc_TAO_DTP_Config_Registry);
 }
 
 
-TAO_DTP_Config_Registry::TAO_DTP_Config_Registry ()
-{
-}
-
-TAO_DTP_Config_Registry::~TAO_DTP_Config_Registry ()
-{
-}
+TAO_DTP_Config_Registry::TAO_DTP_Config_Registry () = default;
 
 int
-TAO_DTP_Config_Registry::init (int , ACE_TCHAR* [] )
+TAO_DTP_Config_Registry::init (int, ACE_TCHAR* [])
 {
   return 0;
 }
@@ -53,28 +50,22 @@ TAO_DTP_Config_Registry::rebind (const ACE_CString& name,
 
 //-------------------------------------------------------------------------
 
-TAO_DTP_Config::TAO_DTP_Config ()
-{
-}
-
-TAO_DTP_Config::~TAO_DTP_Config ()
-{
-}
+TAO_DTP_Config::TAO_DTP_Config () = default;
 
 int
 TAO_DTP_Config::init (int argc, ACE_TCHAR* argv[])
 {
-  TAO_DTP_Definition entry;
+  TAO_DTP_Definition entry {};
 
-  ACE_TCHAR *name = 0;
-  bool overwrite = false;
+  ACE_TCHAR *name {};
+  bool overwrite {};
 
-  int curarg = 0;
+  int curarg {};
   int r = 0;
 
   for (curarg = 0; curarg < argc; ++curarg)
     {
-      long val = 0;
+      long val {};
       if ((r = this->parse_string (curarg,
                                    argc,
                                    argv,
@@ -88,7 +79,7 @@ TAO_DTP_Config::init (int argc, ACE_TCHAR* argv[])
       else if ((r = this->parse_bool (curarg,
                                       argc,
                                       argv,
-                                      ACE_TEXT("-DTPOverwrite"),
+                                      ACE_TEXT ("-DTPOverwrite"),
                                       overwrite )) != 0)
         {
           if (r < 0)
@@ -99,7 +90,7 @@ TAO_DTP_Config::init (int argc, ACE_TCHAR* argv[])
       else if ((r = this->parse_long (curarg,
                                       argc,
                                       argv,
-                                      ACE_TEXT("-DTPMin"),
+                                      ACE_TEXT ("-DTPMin"),
                                       val )) != 0)
         {
           if (r < 0)
@@ -111,7 +102,7 @@ TAO_DTP_Config::init (int argc, ACE_TCHAR* argv[])
       else if ((r = this->parse_long (curarg,
                                       argc,
                                       argv,
-                                      ACE_TEXT("-DTPInit"),
+                                      ACE_TEXT ("-DTPInit"),
                                       val )) != 0)
         {
           if (r < 0)
@@ -123,7 +114,7 @@ TAO_DTP_Config::init (int argc, ACE_TCHAR* argv[])
       else if ((r = this->parse_long (curarg,
                                       argc,
                                       argv,
-                                      ACE_TEXT("-DTPMax"),
+                                      ACE_TEXT ("-DTPMax"),
                                       val )) != 0)
         {
           if (r < 0)
@@ -135,7 +126,7 @@ TAO_DTP_Config::init (int argc, ACE_TCHAR* argv[])
       else if ((r = this->parse_long (curarg,
                                       argc,
                                       argv,
-                                      ACE_TEXT("-DTPStack"),
+                                      ACE_TEXT ("-DTPStack"),
                                       val )) != 0)
         {
           if (r < 0)
@@ -147,7 +138,7 @@ TAO_DTP_Config::init (int argc, ACE_TCHAR* argv[])
       else if ((r = this->parse_long (curarg,
                                       argc,
                                       argv,
-                                      ACE_TEXT("-DTPTImeout"),
+                                      ACE_TEXT ("-DTPTImeout"),
                                       val )) != 0)
         {
           if (r < 0)
@@ -159,7 +150,7 @@ TAO_DTP_Config::init (int argc, ACE_TCHAR* argv[])
       else if ((r = this->parse_long (curarg,
                                       argc,
                                       argv,
-                                      ACE_TEXT("-DTPQueue"),
+                                      ACE_TEXT ("-DTPQueue"),
                                       val )) != 0)
         {
           if (r < 0)
@@ -199,17 +190,17 @@ TAO_DTP_Config::init (int argc, ACE_TCHAR* argv[])
     }
 
   ACE_CString name_str = ACE_TEXT_ALWAYS_CHAR (name);
-  ACE_Service_Gestalt *current = ACE_Service_Config::current();
+  ACE_Service_Gestalt * const current = ACE_Service_Config::current ();
   TAO_DTP_Config_Registry* registry =
     ACE_Dynamic_Service<TAO_DTP_Config_Registry>::instance
     (current, "DTP_Config_Registry", true);
 
-  if (registry == 0)
+  if (registry == nullptr)
     {
       current->process_directive (ace_svc_desc_TAO_DTP_Config_Registry);
       registry = ACE_Dynamic_Service<TAO_DTP_Config_Registry>::instance
         (current, "DTP_Config_Registry", true);
-      if (registry == 0)
+      if (registry == nullptr)
         {
           if (TAO_debug_level > 0)
             {
@@ -227,22 +218,22 @@ TAO_DTP_Config::init (int argc, ACE_TCHAR* argv[])
     }
   else
     {
-      return registry->rebind(name_str, entry);
+      return registry->rebind (name_str, entry);
     }
   return 0;
 }
 
 int
-TAO_DTP_Config::parse_long (int &curarg,
-                                   int argc, ACE_TCHAR *argv[],
-                                   const ACE_TCHAR *match, long &value)
+TAO_DTP_Config::parse_long (int &curarg, int argc, ACE_TCHAR *argv[], ACE_TCHAR const *match, long &value)
 {
-  ACE_TCHAR *str;
-  int result = this->parse_string (curarg, argc, argv, match, str);
+  ACE_TCHAR *str {};
+  int const result = this->parse_string (curarg, argc, argv, match, str);
   if (result < 1)
+  {
     return result;
+  }
 
-  ACE_TCHAR *err = 0;
+  ACE_TCHAR *err {};
   value = ACE_OS::strtol (str, &err, 10);
   if (err && *err != 0)
     {
@@ -253,27 +244,28 @@ TAO_DTP_Config::parse_long (int &curarg,
 }
 
 int
-TAO_DTP_Config::parse_bool (int &curarg,
-                                   int argc, ACE_TCHAR *argv[],
-                                   const ACE_TCHAR *match, bool &value)
+TAO_DTP_Config::parse_bool (int &curarg, int argc, ACE_TCHAR *argv[], ACE_TCHAR const *match, bool &value)
 {
-  long num;
-  int result = this->parse_long (curarg, argc, argv, match, num);
+  long num {};
+  int const result = this->parse_long (curarg, argc, argv, match, num);
   if (result < 1)
+  {
     return result;
+  }
 
   value = num != 0;
-
   return 1;
 }
 
 int
 TAO_DTP_Config::parse_string (int &curarg,
                               int argc, ACE_TCHAR *argv[],
-                              const ACE_TCHAR *match, ACE_TCHAR *&value)
+                              ACE_TCHAR const *match, ACE_TCHAR *&value)
 {
   if (ACE_OS::strcasecmp (argv[curarg], match) != 0)
+  {
     return 0;
+  }
 
   ++curarg;
   if (curarg >= argc)
@@ -286,10 +278,8 @@ TAO_DTP_Config::parse_string (int &curarg,
   return 1;
 }
 
-
 void
-TAO_DTP_Config::report_option_value_error (const ACE_TCHAR* option_name,
-                                           const ACE_TCHAR* option_value)
+TAO_DTP_Config::report_option_value_error (ACE_TCHAR const *option_name, ACE_TCHAR const *option_value)
 {
   if (TAO_debug_level > 0)
     {
@@ -299,9 +289,6 @@ TAO_DTP_Config::report_option_value_error (const ACE_TCHAR* option_name,
                  option_value, option_name));
     }
 }
-
-
-/////////////////////////////////////////////////////////////////////
 
 ACE_FACTORY_DEFINE (TAO_Dynamic_TP, TAO_DTP_Config_Registry)
 ACE_STATIC_SVC_DEFINE (TAO_DTP_Config_Registry,

@@ -1,18 +1,17 @@
-
-//=============================================================================
 /**
- *  @file    be_expression.cpp
+ *  @file be_expression.cpp
  *
- *  Extension of class AST_Expression that provides additional means for C++
+ *  @brief Extension of class AST_Expression that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_expression.h"
 #include "be_visitor.h"
+
+#include <utility>
 
 be_expression::be_expression (UTL_ScopedName *n)
   : AST_Expression (n)
@@ -65,13 +64,13 @@ be_expression::be_expression (ACE_CDR::ULong l,
 {
 }
 
-be_expression::be_expression (UTL_String *s)
-  : AST_Expression (s)
+be_expression::be_expression (std::string s)
+  : AST_Expression (std::move (s))
 {
 }
 
-be_expression::be_expression (char *s)
-  : AST_Expression (s)
+be_expression::be_expression (std::string s, ExprType t)
+  : AST_Expression (std::move (s), t)
 {
 }
 
@@ -90,7 +89,7 @@ be_expression::be_expression (ACE_CDR::Double d)
 {
 }
 
-be_expression::be_expression (const ACE_CDR::Fixed &f)
+be_expression::be_expression (ACE_CDR::Fixed const &f)
   : AST_Expression (f)
 {
 }

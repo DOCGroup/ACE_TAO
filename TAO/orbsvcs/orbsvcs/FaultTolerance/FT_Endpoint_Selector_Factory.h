@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   FT_Endpoint_Selector_Factory.h
- *
+ *  @file FT_Endpoint_Selector_Factory.h
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef TAO_FT_ENDPOINT_SELECTOR_FACTORY_H
 #define TAO_FT_ENDPOINT_SELECTOR_FACTORY_H
 
@@ -30,8 +25,8 @@ class TAO_FT_Invocation_Endpoint_Selector;
 /**
  * @class TAO_FT_Endpoint_Selector_Factory
  *
- * @brief Factory for initializing <Endpoint_Selection_State> and
- * obtaining appropriate <Invocation_Endpoint_Selector>.
+ * @brief Factory for initializing @c Endpoint_Selection_State and
+ * obtaining the appropriate @c Invocation_Endpoint_Selector.
  *
  * This class is specifically for the FT_Service in TAO to return the
  * right factory
@@ -41,20 +36,21 @@ class TAO_FT_ClientORB_Export TAO_FT_Endpoint_Selector_Factory
   : public TAO_Endpoint_Selector_Factory
 {
 public:
-  /// Constructor.
+  TAO_FT_Endpoint_Selector_Factory (TAO_FT_Endpoint_Selector_Factory const&) = delete;
+  TAO_FT_Endpoint_Selector_Factory& operator= (TAO_FT_Endpoint_Selector_Factory const&) = delete;
+  TAO_FT_Endpoint_Selector_Factory (TAO_FT_Endpoint_Selector_Factory&&) = delete;
+  TAO_FT_Endpoint_Selector_Factory& operator= (TAO_FT_Endpoint_Selector_Factory&&) = delete;
   TAO_FT_Endpoint_Selector_Factory ();
-
-  /// Destructor.
-  virtual ~TAO_FT_Endpoint_Selector_Factory ();
+  ~TAO_FT_Endpoint_Selector_Factory () override;
 
   /// Get an Invocation's endpoint selection strategy and
   /// initialize the endpoint selection state instance.
-  virtual TAO_Invocation_Endpoint_Selector *get_selector ();
+  TAO_Invocation_Endpoint_Selector *get_selector () override;
 
 private:
   /// The possible endpoint selector strategies that can be
   /// returned by this factory
-  TAO_FT_Invocation_Endpoint_Selector *ft_endpoint_selector_;
+  TAO_FT_Invocation_Endpoint_Selector *ft_endpoint_selector_ {};
 
   /// Mutex to prevent multiple initializations
   TAO_SYNCH_MUTEX mutex_;

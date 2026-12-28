@@ -31,7 +31,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 void
-set_priority()
+set_priority ()
 {
   int priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
@@ -50,8 +50,10 @@ set_priority()
                       "test runs in time-shared class\n"));
         }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "server (%P|%t): sched_params failed\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "server (%P|%t): sched_params failed\n"));
+        }
     }
 }
 
@@ -59,7 +61,7 @@ int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   //Use Real-time Scheduling class if possible
-  set_priority();
+  set_priority ();
 
   try
     {
@@ -67,7 +69,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc,argv) == -1)
+      {
         return -1;
+      }
 
       ACE_Manual_Event wait_for_event;
 
@@ -101,7 +105,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_Thread_Manager::instance ()->wait ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       // Ignore exceptions..
     }

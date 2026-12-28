@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/CSD_Framework/CSD_POA.h"
 #include "tao/CSD_Framework/CSD_Strategy_Repository.h"
 #include "tao/CSD_Framework/CSD_Strategy_Base.h"
@@ -11,10 +10,9 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Implementation skeleton constructor
-TAO_CSD_POA::TAO_CSD_POA (const String &name,
+TAO_CSD_POA::TAO_CSD_POA (String const &name,
                           PortableServer::POAManager_ptr poa_manager,
-                          const TAO_POA_Policy_Set &policies,
+                          TAO_POA_Policy_Set const &policies,
                           TAO_Root_POA *parent,
                           ACE_Lock &lock,
                           TAO_SYNCH_MUTEX &thread_lock,
@@ -51,16 +49,16 @@ void TAO_CSD_POA::set_csd_strategy (::CSD_Framework::Strategy_ptr strategy)
 }
 
 TAO_Root_POA *
-TAO_CSD_POA::new_POA (const String &name,
+TAO_CSD_POA::new_POA (String const &name,
                       PortableServer::POAManager_ptr poa_manager,
-                      const TAO_POA_Policy_Set &policies,
+                      TAO_POA_Policy_Set const &policies,
                       TAO_Root_POA *parent,
                       ACE_Lock &lock,
                       TAO_SYNCH_MUTEX &thread_lock,
                       TAO_ORB_Core &orb_core,
                       TAO_Object_Adapter *object_adapter)
 {
-  TAO_CSD_POA *poa = 0;
+  TAO_CSD_POA *poa {};
 
   ACE_NEW_THROW_EX (poa,
                     TAO_CSD_POA (name,
@@ -73,12 +71,12 @@ TAO_CSD_POA::new_POA (const String &name,
                              object_adapter),
                     CORBA::NO_MEMORY ());
 
-  TAO_CSD_Strategy_Repository *repo =
+  TAO_CSD_Strategy_Repository * const repo =
     ACE_Dynamic_Service<TAO_CSD_Strategy_Repository>::instance ("TAO_CSD_Strategy_Repository");
 
   if (repo)
     {
-      CSD_Framework::Strategy_var strategy = repo->find (name);
+      CSD_Framework::Strategy_var const strategy = repo->find (name);
 
       if (! ::CORBA::is_nil (strategy.in ()))
         {
@@ -99,14 +97,12 @@ void TAO_CSD_POA::poa_deactivated_hook ()
   this->sds_proxy_->poa_deactivated_event ();
 }
 
-void TAO_CSD_POA::servant_activated_hook (PortableServer::Servant servant,
-                                          const PortableServer::ObjectId& oid)
+void TAO_CSD_POA::servant_activated_hook (PortableServer::Servant servant, PortableServer::ObjectId const &oid)
 {
   this->sds_proxy_->servant_activated_event (servant, oid);
 }
 
-void TAO_CSD_POA::servant_deactivated_hook (PortableServer::Servant servant,
-                                 const PortableServer::ObjectId& oid)
+void TAO_CSD_POA::servant_deactivated_hook (PortableServer::Servant servant, PortableServer::ObjectId const &oid)
 {
   this->sds_proxy_->servant_deactivated_event (servant, oid);
 }

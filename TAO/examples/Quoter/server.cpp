@@ -1,14 +1,8 @@
-//=============================================================================
 /**
- *  @file    server.cpp
- *
- *  The Server for the Quoter Factory
- *
+ *  @file server.cpp
+ *  @brief The Server for the Quoter Factory
  *  @author Darrell Brunsch (brunsch@cs.wustl.edu) Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
-
 #include "server.h"
 #include "tao/ORB_Core.h"
 
@@ -23,7 +17,7 @@ int
 Quoter_Server::parse_args ()
 {
   ACE_Get_Opt get_opts (argc_, argv_, ACE_TEXT("d:n:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -45,11 +39,9 @@ Quoter_Server::parse_args ()
                           1);
       }
 
-
   // Indicates successful parsing of command line.
   return 0;
 }
-
 
 //Initialize the Quoter Server
 
@@ -57,19 +49,21 @@ int
 Quoter_Server::init (int argc,
                     ACE_TCHAR* argv[])
 {
-  const char *exception_message = "Null Message";
+  char const *exception_message = "Null Message";
   try
     {
       exception_message = "While ORB Manager init";
-      int result = this->orb_manager_.init (argc, argv);
+      int const result = this->orb_manager_.init (argc, argv);
 
       if (result == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "init"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "init"),
+                            -1);
+        }
 
-      // Copy them, because parse_args expects them there.
+      // Save the remaining arguments in argc_ and argv_ for parse_args().
       this->argc_ = argc;
       int i;
 
@@ -77,7 +71,9 @@ Quoter_Server::init (int argc,
       this->argv_ = new ACE_TCHAR *[argc];
 
       for (i = 0; i < argc; i++)
-        this->argv_[i] = argv[i];
+        {
+          this->argv_[i] = argv[i];
+        }
 
       this->parse_args ();
 
@@ -97,7 +93,7 @@ Quoter_Server::init (int argc,
 
       ACE_NEW_RETURN (quoter_Factory_i_ptr_,
                       Quoter_Factory_i(this->num_of_objs_,
-                                       root_poa.in()),
+                                       root_poa.in ()),
                       0);
 
       exception_message = "While initing the quoter factory";
@@ -124,9 +120,11 @@ Quoter_Server::init (int argc,
 
       // Print the IOR.
       if (this->debug_level_ >= 2)
+      {
         ACE_DEBUG ((LM_DEBUG, "Quoter Server: IOR is: <%C>\n", quoter_Factory_ior.in ()));
+      }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR ((LM_ERROR, "Quote_Server::init - %C\n", exception_message));
       ex._tao_print_exception ("Exception");
@@ -136,14 +134,13 @@ Quoter_Server::init (int argc,
   return this->init_naming_service ();
 }
 
-
 // Initialization of Naming Service and register IDL_Quoter Context
 // and Quoter_factory object.
 
 int
 Quoter_Server::init_naming_service ()
 {
-  const char *exception_message = "Null Message";
+  char const *exception_message = "Null Message";
   try
     {
       CORBA::ORB_ptr orb_ptr = TAO_ORB_Core_instance()->orb();
@@ -152,9 +149,11 @@ Quoter_Server::init_naming_service ()
         orb_ptr->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil (naming_obj.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                                       " (%P|%t) Unable to resolve the Name Service.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                                         " (%P|%t) Unable to resolve the Name Service.\n"),
+                            -1);
+        }
 
       exception_message = "While narrowing naming context";
       namingContext_var_ =
@@ -181,7 +180,7 @@ Quoter_Server::init_naming_service ()
       quoterNameContext->bind (quoterFactoryContextName,
                                quoter_factory_var.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR ((LM_ERROR, "Quote_Server::init_naming_service - %C", exception_message));
       ex._tao_print_exception ("Exception");
@@ -195,8 +194,10 @@ int
 Quoter_Server::run ()
 {
   if (this->debug_level_ >= 1)
-    ACE_DEBUG ((LM_DEBUG,
-                "\nQuoter Example: Quoter_Server is running\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "\nQuoter Example: Quoter_Server is running\n"));
+    }
 
   orb_manager_.orb()->run ();
 
@@ -213,13 +214,17 @@ Quoter_Server::~Quoter_Server ()
       factory_name[0].id = CORBA::string_dup ("IDL_Quoter");
       factory_name[1].id = CORBA::string_dup ("Quoter_Factory");
       if (!CORBA::is_nil (this->namingContext_var_.in ()))
+      {
         this->namingContext_var_->unbind (factory_name);
+      }
 
       factory_name.length (1);
       if (!CORBA::is_nil (this->namingContext_var_.in ()))
+      {
         this->namingContext_var_->unbind (factory_name);
+      }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR ((LM_ERROR,
                   "Could not unbind Quoter Server from the Name Service\n"));
@@ -236,19 +241,21 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   try
     {
-      int result = quoter_server.init (argc, argv);
+      int const result = quoter_server.init (argc, argv);
 
       if (result == -1)
+      {
         return 1;
+      }
 
       quoter_server.run ();
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const &sysex)
     {
       sysex._tao_print_exception ("System Exception");
       return -1;
     }
-  catch (const CORBA::UserException& userex)
+  catch (CORBA::UserException const &userex)
     {
       userex._tao_print_exception ("User Exception");
       return -1;

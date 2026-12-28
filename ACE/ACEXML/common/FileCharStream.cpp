@@ -21,7 +21,7 @@ ACEXML_FileCharStream::~ACEXML_FileCharStream ()
 }
 
 int
-ACEXML_FileCharStream::use_stream_i (FILE* open_file, const ACEXML_Char *name)
+ACEXML_FileCharStream::use_stream_i (FILE* open_file, ACEXML_Char const *name)
 {
   delete[] this->filename_;
   this->filename_ = 0;
@@ -30,12 +30,16 @@ ACEXML_FileCharStream::use_stream_i (FILE* open_file, const ACEXML_Char *name)
   this->encoding_ = 0;
 
   this->infile_ = open_file;
-  if (this->infile_ == 0)
+  if (this->infile_ == nullptr)
+  {
     return -1;
+  }
 
   ACE_stat statbuf;
   if (ACE_OS::stat (name, &statbuf) < 0)
+  {
     return -1;
+  }
 
   this->size_ = ACE_Utils::truncate_cast<ACE_OFF_T> (statbuf.st_size);
   this->filename_ = ACE::strnew (name);
@@ -43,17 +47,19 @@ ACEXML_FileCharStream::use_stream_i (FILE* open_file, const ACEXML_Char *name)
 }
 
 int
-ACEXML_FileCharStream::use_stream (FILE* open_file, const ACEXML_Char *name)
+ACEXML_FileCharStream::use_stream (FILE* open_file, ACEXML_Char const *name)
 {
-  if (open_file != 0)
+  if (open_file != nullptr)
+  {
     ACE_OS::rewind(open_file);
+  }
 
   this->close_infile_ = false;
   return use_stream_i(open_file, name);
 }
 
 int
-ACEXML_FileCharStream::open (const ACEXML_Char *name)
+ACEXML_FileCharStream::open (ACEXML_Char const *name)
 {
   this->close_infile_ = true;
   return use_stream_i(ACE_OS::fopen (name, ACE_TEXT ("r")), name);
@@ -62,23 +68,31 @@ ACEXML_FileCharStream::open (const ACEXML_Char *name)
 int
 ACEXML_FileCharStream::determine_encoding ()
 {
-  if (this->infile_ == 0)
+  if (this->infile_ == nullptr)
+  {
     return -1;
+  }
 
   char input[4];
   int retval = 0;
   int i = 0;
   for (; i < 4 && retval != -1; ++i)
-    retval = this->getchar_i(input[i]);
+    {
+      retval = this->getchar_i(input[i]);
+    }
   if (i < 4)
+  {
     return -1;
+  }
 
   // Rewind the stream
   ACE_OS::rewind (this->infile_);
 
-  const ACEXML_Char* temp = ACEXML_Encoding::get_encoding (input);
+  ACEXML_Char const * temp = ACEXML_Encoding::get_encoding (input);
   if (!temp)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       delete [] this->encoding_;
@@ -91,10 +105,14 @@ ACEXML_FileCharStream::determine_encoding ()
   for (int j = 0; j < 3; ++j)
     {
       if (this->getchar_i (ch) < 0)
+      {
         return -1;
+      }
       if (ch == '\xFF' || ch == '\xFE' || ch == '\xEF' || ch == '\xBB' ||
           ch == '\xBF')
-        continue;
+        {
+          continue;
+        }
       else
         {
           ACE_OS::ungetc (ch, this->infile_);
@@ -107,8 +125,10 @@ ACEXML_FileCharStream::determine_encoding ()
 void
 ACEXML_FileCharStream::rewind()
 {
-  if (this->infile_ == 0)
+  if (this->infile_ == nullptr)
+  {
     return;
+  }
   ACE_OS::rewind (this->infile_);
   this->determine_encoding();
 }
@@ -116,25 +136,29 @@ ACEXML_FileCharStream::rewind()
 int
 ACEXML_FileCharStream::available ()
 {
-  if (this->infile_ == 0)
+  if (this->infile_ == nullptr)
+  {
     return -1;
+  }
 
   long curr;
   if ((curr = ACE_OS::ftell (this->infile_)) < 0)
+  {
     return -1;
+  }
   return static_cast<int> (this->size_ - curr);
 }
 
 int
 ACEXML_FileCharStream::close ()
 {
-  if (this->infile_ != 0)
+  if (this->infile_ != nullptr)
     {
       if (this->close_infile_)
         {
           ACE_OS::fclose (this->infile_);
         }
-      this->infile_ = 0;
+      this->infile_ = nullptr;
     }
   delete[] this->filename_;
   this->filename_ = 0;
@@ -144,7 +168,6 @@ ACEXML_FileCharStream::close ()
   this->peek_ = 0;
   return 0;
 }
-
 
 int
 ACEXML_FileCharStream::getchar_i (char& ch)
@@ -157,8 +180,10 @@ int
 ACEXML_FileCharStream::read (ACEXML_Char *str,
                              size_t len)
 {
-  if (this->infile_ == 0)
+  if (this->infile_ == nullptr)
+  {
     return -1;
+  }
 
   return static_cast<int> (ACE_OS::fread (str, sizeof (ACEXML_Char), len, this->infile_));
 }
@@ -166,8 +191,10 @@ ACEXML_FileCharStream::read (ACEXML_Char *str,
 int
 ACEXML_FileCharStream::get (ACEXML_Char& ch)
 {
-  if (this->infile_ == 0)
+  if (this->infile_ == nullptr)
+  {
     return -1;
+  }
 #if defined (ACE_USES_WCHAR)
   return this->get_i (ch);
 #else
@@ -179,13 +206,15 @@ ACEXML_FileCharStream::get (ACEXML_Char& ch)
 int
 ACEXML_FileCharStream::peek ()
 {
-  if (this->infile_ == 0)
+  if (this->infile_ == nullptr)
+  {
     return -1;
+  }
 #if defined (ACE_USES_WCHAR)
   return this->peek_i();
 #else
 
-  ACEXML_Char ch = static_cast<ACEXML_Char> (ACE_OS::fgetc (this->infile_));
+  ACEXML_Char const ch = static_cast<ACEXML_Char> (ACE_OS::fgetc (this->infile_));
   ACE_OS::ungetc (ch, this->infile_);
   return ch;
 #endif /* ACE_USES_WCHAR */
@@ -239,7 +268,9 @@ ACEXML_FileCharStream::peek_i ()
   // If somebody had already called peek() and not consumed it, return the
   // value held in this->peek_.
   if (this->peek_ != 0)
-    return this->peek_;
+    {
+      return this->peek_;
+    }
 
   // Peek into the stream. This reads two characters off the stream, keeps
   // it in peek_.
@@ -261,13 +292,13 @@ ACEXML_FileCharStream::peek_i ()
 }
 #endif /* ACE_USES_WCHAR */
 
-const ACEXML_Char*
+ACEXML_Char const *
 ACEXML_FileCharStream::getEncoding ()
 {
   return this->encoding_;
 }
 
-const ACEXML_Char*
+ACEXML_Char const *
 ACEXML_FileCharStream::getSystemId ()
 {
   return this->filename_;

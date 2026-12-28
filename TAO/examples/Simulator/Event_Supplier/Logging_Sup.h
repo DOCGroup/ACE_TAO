@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Logging_Sup.h
+ *  @file Logging_Sup.h
  *
- * Event supplier for visualization of scheduling behavior, using
+ * @brief Event supplier for visualization of scheduling behavior, using
  * arrival and dispatch data logged by an EC dispatch command object
  *
  *  @author Chris Gill (cdgill@cs.wustl.edu) Adapted from the orginal DOVE simulation event supplier written by Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef LOGGING_SUP_H
 #define LOGGING_SUP_H
@@ -44,8 +40,11 @@ class Logging_Supplier
 {
 public:
   Logging_Supplier (int argc, ACE_TCHAR** argv);
-
   ~Logging_Supplier ();
+  Logging_Supplier (Logging_Supplier const &) = delete;
+  Logging_Supplier (Logging_Supplier &&) = delete;
+  Logging_Supplier &operator= (Logging_Supplier const &) = delete;
+  Logging_Supplier &operator= (Logging_Supplier &&) = delete;
 
   /// connect the DOVE_Supplier
   int init ();
@@ -74,7 +73,7 @@ private:
   unsigned long total_messages_;
   ACE_TCHAR *input_file_name_;
   unsigned long update_data_;
-  const ACE_TCHAR* schedule_file_name_;
+  ACE_TCHAR const *schedule_file_name_;
 };
 
 #endif /* LOGGING_SUP_H */

@@ -1,16 +1,13 @@
-//=============================================================================
 /**
- *  @file    array_ch.cpp
- *
+ *  @file array_ch.cpp
 
- *
- *  Visitor for Array code generation in client header
- *
+ *  @brief Visitor for Array code generation in client header
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "array.h"
+
+#include <string>
 
 be_visitor_array_ch::be_visitor_array_ch (be_visitor_context *ctx)
   : be_visitor_array (ctx)
@@ -42,7 +39,7 @@ int be_visitor_array_ch::visit_array (be_array *node)
                         -1);
     }
 
-  AST_Decl::NodeType nt = bt->node_type ();
+  AST_Decl::NodeType const nt = bt->node_type ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -68,7 +65,7 @@ int be_visitor_array_ch::visit_array (be_array *node)
   if (this->ctx_->alias () == nullptr // Not a typedef.
       && bt->is_child (this->ctx_->scope ()->decl ()))
     {
-      int status = 0;
+      int status {};
       be_visitor_context ctx (*this->ctx_);
 
       switch (nt)
@@ -106,7 +103,18 @@ int be_visitor_array_ch::visit_array (be_array *node)
     }
 
   *os << be_nl_2
-      << "typedef ";
+      << "using ";
+
+  be_typedef *td = this->ctx_->tdef ();
+
+  if (td == nullptr)
+    {
+      // We are dealing with an anonymous array case. Generate an alias with
+      // an _ prepended to the name.
+      *os << "_";
+    }
+
+  *os << node->local_name () << " = ";
 
   if (bt->accept (this) == -1)
     {
@@ -116,19 +124,6 @@ int be_visitor_array_ch::visit_array (be_array *node)
                          "base type decl failed\n"),
                         -1);
     }
-
-  *os << " ";
-
-  be_typedef *td = this->ctx_->tdef ();
-
-  if (td == nullptr)
-    {
-      // We are dealing with an anonymous array case. Generate a typedef with
-      // an _ prepended to the name.
-      *os << "_";
-    }
-
-  *os << node->local_name ();
 
   if (node->gen_dimensions (os) == -1)
     {
@@ -142,7 +137,11 @@ int be_visitor_array_ch::visit_array (be_array *node)
   *os << ";" << be_nl;
 
   // Now define the slice type and other required operations
-  *os << "typedef ";
+  *os << "using ";
+
+  std::string const anon_p = this->ctx_->tdef () != nullptr ? "" : "_";
+
+  *os << anon_p << node->local_name () << "_slice = ";
 
   if (bt->accept (this) == -1)
     {
@@ -152,25 +151,6 @@ int be_visitor_array_ch::visit_array (be_array *node)
                          "base type decl failed\n"),
                         -1);
     }
-
-  *os << " ";
-
-  char anon_p [2];
-  ACE_OS::memset (anon_p,
-                  '\0',
-                  2);
-
-  if (this->ctx_->tdef () != nullptr)
-    {
-      anon_p[0] = '\0';
-    }
-  else
-    {
-      ACE_OS::sprintf (anon_p,
-                       "_");
-    }
-
-  *os << anon_p << node->local_name () << "_slice";
 
   if (node->gen_dimensions (os, 1) == -1)
     {
@@ -195,54 +175,45 @@ int be_visitor_array_ch::visit_array (be_array *node)
       if (node->size_type () == AST_Type::VARIABLE)
         {
           *os << be_nl_2
-              << "typedef" << be_idt_nl
-              << "TAO_VarArray_Var_T<" << be_idt << be_idt_nl
-              << node->local_name () << "," << be_nl
-              << node->local_name () << "_slice," << be_nl
-              << node->local_name () << "_tag" << be_uidt_nl
-              << ">" << be_uidt_nl
-              << node->local_name () << "_var;" << be_uidt;
+              << "using " << node->local_name () << "_var = TAO_VarArray_Var_T<"
+              << node->local_name () << ", "
+              << node->local_name () << "_slice, "
+              << node->local_name () << "_tag>;";
 
           *os << be_nl_2
-              << "typedef" << be_idt_nl
-              << "TAO_Array_Out_T<" << be_idt << be_idt_nl
-              << node->local_name () << "," << be_nl
-              << node->local_name () << "_var," << be_nl
-              << node->local_name () << "_slice," << be_nl
-              << node->local_name () << "_tag" << be_uidt_nl
-              << ">" << be_uidt_nl
-              << node->local_name () << "_out;" << be_uidt;
+              << "using " << node->local_name () << "_out = TAO_Array_Out_T<"
+              << node->local_name () << ", "
+              << node->local_name () << "_var, "
+              << node->local_name () << "_slice, "
+              << node->local_name () << "_tag>;";
         }
       else
         {
           *os << be_nl_2
-              << "typedef" << be_idt_nl
-              << "TAO_FixedArray_Var_T<" << be_idt << be_idt_nl
-              << node->local_name () << "," << be_nl
-              << node->local_name () << "_slice," << be_nl
-              << node->local_name () << "_tag" << be_uidt_nl
-              << ">" << be_uidt_nl
-              << node->local_name () << "_var;" << be_uidt;
+              << "using " << node->local_name () << "_var = TAO_FixedArray_Var_T<"
+              << node->local_name () << ", "
+              << node->local_name () << "_slice, "
+              << node->local_name () << "_tag>;";
 
           *os << be_nl_2
-              << "typedef" << be_idt_nl << node->local_name () << be_nl
-              << node->local_name () << "_out;" << be_uidt;
+              << "using " << node->local_name () << "_out = "
+              << node->local_name () << ";";
         }
     }
 
   // Generate _forany decl.
   *os << be_nl_2
-      << "typedef TAO_Array_Forany_T<"
+      << "using " << anon_p << node->local_name () << "_forany = TAO_Array_Forany_T<"
       << anon_p << node->local_name () << ", "
       << anon_p << node->local_name () << "_slice, "
-      << anon_p << node->local_name () << "_tag> "
-      << anon_p << node->local_name () << "_forany;";
+      << anon_p << node->local_name () << "_tag>;";
 
   *os << be_nl_2;
 
   // The _alloc, _dup, copy, and free methods. If the node is nested, the
   // methods become static
-  ACE_CString storage_class;
+  std::string storage_class;
+  std::string const export_macro (be_global->stub_export_macro ());
 
   if (node->is_nested ())
     {
@@ -253,54 +224,54 @@ int be_visitor_array_ch::visit_array (be_array *node)
       else
         {
           storage_class = "extern ";
-          storage_class = storage_class + be_global->stub_export_macro ();
-          storage_class = storage_class + " ";
+          storage_class += export_macro;
+          storage_class += " ";
         }
     }
   else
     {
-      storage_class = be_global->stub_export_macro ();
-      storage_class = storage_class + " ";
+      storage_class = export_macro;
+      storage_class += " ";
     }
 
   if (td != nullptr)
     {
       // Typedefed array.
-      *os << storage_class.c_str() << node->nested_type_name (scope, "_slice")
+      *os << storage_class << node->nested_type_name (scope, "_slice")
           << " *" << node->nested_type_name (scope, "_alloc") << " ();"
           << be_nl_2;
-      *os << storage_class.c_str() << "void "
+      *os << storage_class << "void "
           << node->nested_type_name (scope, "_free")
           << " (" << node->nested_type_name (scope, "_slice")
           << " *_tao_slice);" << be_nl_2;
-      *os << storage_class.c_str() << node->nested_type_name (scope, "_slice")
+      *os << storage_class << node->nested_type_name (scope, "_slice")
           << " *" << node->nested_type_name (scope, "_dup")
-          << " (const " << node->nested_type_name (scope, "_slice")
-          << " *_tao_slice);" << be_nl_2;
-      *os << storage_class.c_str() << "void "
+          << " (" << node->nested_type_name (scope, "_slice")
+          << " const *_tao_slice);" << be_nl_2;
+      *os << storage_class << "void "
           << node->nested_type_name (scope, "_copy")
-          << " (" << node->nested_type_name (scope, "_slice") << " *_tao_to, const "
-          << node->nested_type_name (scope, "_slice") << " *_tao_from);";
+          << " (" << node->nested_type_name (scope, "_slice") << " *_tao_to, "
+          << node->nested_type_name (scope, "_slice") << " const *_tao_from);";
     }
   else
     {
       // Anonymous array.
-      *os << storage_class.c_str() << node->nested_type_name (scope, "_slice", "_")
+      *os << storage_class << node->nested_type_name (scope, "_slice", "_")
           << " *" << node->nested_type_name (scope, "_alloc", "_")
           << " ();" << be_nl_2;
-      *os << storage_class.c_str() << "void "
+      *os << storage_class << "void "
           << node->nested_type_name (scope, "_free", "_")
           << " (" << node->nested_type_name (scope, "_slice", "_")
           << " *_tao_slice);" << be_nl_2;
-      *os << storage_class.c_str() << node->nested_type_name (scope, "_slice", "_")
+      *os << storage_class << node->nested_type_name (scope, "_slice", "_")
           << " *" << node->nested_type_name (scope, "_dup", "_")
-          << " (const " << node->nested_type_name (scope, "_slice", "_")
-          << " *_tao_slice);" << be_nl_2;
-      *os << storage_class.c_str() << "void "
+          << " (" << node->nested_type_name (scope, "_slice", "_")
+          << " const *_tao_slice);" << be_nl_2;
+      *os << storage_class << "void "
           << node->nested_type_name (scope, "_copy", "_")
           << " (" << node->nested_type_name (scope, "_slice", "_")
-          << " *_tao_to, const " << node->nested_type_name (scope, "_slice", "_")
-          << " *_tao_from);";
+          << " *_tao_to, " << node->nested_type_name (scope, "_slice", "_")
+          << " const *_tao_from);";
     }
 
   node->cli_hdr_gen (true);

@@ -1,17 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    CC_command.h
+ *  @file CC_command.h
  *
- *    This file implements the command possible to execute on the
+ *    @brief This file implements the command possible to execute on the
  *    concurrency service's lock set interface. The file also contains
  *    an implementation of a command list used by the command parser to
  *    store the commands to be executed.
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "orbsvcs/CosConcurrencyControlC.h"
 
@@ -31,8 +27,11 @@
 class CC_Command
 {
  public:
-  /// Destructor
   virtual ~CC_Command();
+  CC_Command (CC_Command const&) = delete;
+  CC_Command (CC_Command&&) = delete;
+  CC_Command& operator= (CC_Command const&) = delete;
+  CC_Command& operator= (CC_Command&&) = delete;
 
   /// Abstract execute method
   virtual int execute() = 0;
@@ -41,7 +40,7 @@ class CC_Command
   /// Function to look up the lock set we are operating on, or if the
   /// name is "" return the global lock set variable
   CosConcurrencyControl::LockSet_var
-    GetLockSet (const char *lock_set_name);
+    GetLockSet (char const* lock_set_name);
 
   /// Default constructor. We do not want instances of this class
   CC_Command();
@@ -75,15 +74,12 @@ class CC_Command
 class CC_Start_Cmd : public CC_Command
 {
  public:
-  /// Constructor
-  CC_Start_Cmd (const char *config_file_name);
-
-  /// Destructor
-  virtual ~CC_Start_Cmd();
+  CC_Start_Cmd (char const *config_file_name);
+  ~CC_Start_Cmd() override;
 
   /// Start the child process. The current version does not wait for the
   /// process to terminate.
-  virtual int execute();
+  int execute() override;
 
 private:
   /// The name of the script file
@@ -102,15 +98,12 @@ private:
 class CC_CreateLockSet_Cmd : public CC_Command
 {
  public:
-  /// Constructor
-  CC_CreateLockSet_Cmd (const char *lock_set_name);
-
-  /// Destructor
-  virtual ~CC_CreateLockSet_Cmd ();
+  CC_CreateLockSet_Cmd (char const *lock_set_name);
+  ~CC_CreateLockSet_Cmd () override;
 
   /// Executes the command, i.e. creates the lock set and binds the name
   /// in the naming service.
-  virtual int execute();
+  int execute() override;
 
 private:
   /// The name used to bind in the naming service.
@@ -118,7 +111,7 @@ private:
 };
 
 /**
- * @class CC_Lock_Cmd:public
+ * @class CC_Lock_Cmd
  *
  * @brief Defines a class for the lock command on the lock set
  *
@@ -128,16 +121,13 @@ private:
 class CC_Lock_Cmd:public CC_Command
 {
  public:
-  /// Constructor.
-  CC_Lock_Cmd(const char *lock_set_name,
+  CC_Lock_Cmd(char const* lock_set_name,
               CosConcurrencyControl::lock_mode mode);
-
-  /// Destructor
-  virtual ~CC_Lock_Cmd();
+  ~CC_Lock_Cmd() override;
 
   /// Executes the command, i.e. looks up the lock set with the requested
   /// name in the naming server and executes the lock command on that lock set.
-  virtual int execute();
+  int execute() override;
 
 private:
   /// The name to look up in the naming service.
@@ -148,7 +138,7 @@ private:
 };
 
 /**
- * @class CC_UnLock_Cmd:public
+ * @class CC_UnLock_Cmd
  *
  * @brief Defines a class for the unlock command on the lock set
  *
@@ -158,19 +148,16 @@ private:
 class CC_UnLock_Cmd:public CC_Command
 {
  public:
-  /// Constructor.
-  CC_UnLock_Cmd(const char *lock_set_name,
+  CC_UnLock_Cmd(char const* lock_set_name,
                 CosConcurrencyControl::lock_mode mode);
-
-  /// Destructor
-  virtual ~CC_UnLock_Cmd();
+  ~CC_UnLock_Cmd() override;
 
   /**
    * Executes the command, i.e. looks up the lock set with the requested
    * name in the naming server and executes the unlock command on that
    * lock set.
    */
-  virtual int execute();
+  int execute() override;
 
 private:
   /// The name to look up in the naming service.
@@ -181,7 +168,7 @@ private:
 };
 
 /**
- * @class CC_TryLock_Cmd:public
+ * @class CC_TryLock_Cmd
  *
  * @brief Defines a class for the try_lock command on the lock set
  *
@@ -191,19 +178,16 @@ private:
 class CC_TryLock_Cmd:public CC_Command
 {
  public:
-  /// Constructor
-  CC_TryLock_Cmd(const char *lock_set_name,
+  CC_TryLock_Cmd(char const* lock_set_name,
                  CosConcurrencyControl::lock_mode mode);
-
-  /// Destructor
-  virtual ~CC_TryLock_Cmd();
+  ~CC_TryLock_Cmd() override;
 
   /**
    * Executes the command, i.e. looks up the lock set with the requested
    * name in the naming server and executes the try_lock command on that
    * lock set.
    */
-  virtual int execute();
+  int execute() override;
 
 private:
   /// The name to look up in the naming service.
@@ -214,7 +198,7 @@ private:
 };
 
 /**
- * @class CC_ChangeMode_Cmd:public
+ * @class CC_ChangeMode_Cmd
  *
  * @brief Defines a class for the change_mode command on the lock set
  *
@@ -224,20 +208,17 @@ private:
 class CC_ChangeMode_Cmd:public CC_Command
 {
  public:
-  /// Constructor
-  CC_ChangeMode_Cmd (const char *lock_set_name,
+  CC_ChangeMode_Cmd (char const* lock_set_name,
                      CosConcurrencyControl::lock_mode held_mode,
                      CosConcurrencyControl::lock_mode new_mode);
-
-  /// Destructor
-  virtual ~CC_ChangeMode_Cmd();
+  ~CC_ChangeMode_Cmd() override;
 
   /**
    * Executes the command, i.e. looks up the lock set with the requested
    * name in the naming server and executes the change_mode command on that
    * lock set.
    */
-  virtual int execute();
+  int execute() override;
 
 private:
   /// The name to look up in the naming service.
@@ -251,7 +232,7 @@ private:
 };
 
 /**
- * @class CC_Sleep_Cmd:public
+ * @class CC_Sleep_Cmd
  *
  * @brief Defines a class for the sleep command
  *
@@ -262,14 +243,11 @@ private:
 class CC_Sleep_Cmd:public CC_Command
 {
  public:
-  /// Constructor.
   CC_Sleep_Cmd(int seconds);
-
-  /// Destructor.
-  virtual ~CC_Sleep_Cmd();
+  ~CC_Sleep_Cmd() override = default;
 
   /// Executes the command.
-  virtual int execute();
+  int execute() override;
 
  private:
   /// The number of seconds to sleep
@@ -277,7 +255,7 @@ class CC_Sleep_Cmd:public CC_Command
 };
 
 /**
- * @class CC_Repeat_Cmd:public
+ * @class CC_Repeat_Cmd
  *
  * @brief Defines a class for the repeat command
  *
@@ -288,21 +266,18 @@ class CC_Sleep_Cmd:public CC_Command
 class CC_Repeat_Cmd:public CC_Command
 {
  public:
-  /// Constructor.
   CC_Repeat_Cmd(int times);
-
-  /// Destructor.
-  virtual ~CC_Repeat_Cmd();
+  ~CC_Repeat_Cmd() override = default;
 
   /// Executes the command.
-  virtual int execute();
+  int execute() override;
  private:
   /// The number of times the commands should be repeated
   int times_;
 };
 
 /**
- * @class CC_Wait_Cmd:public
+ * @class CC_Wait_Cmd
  *
  * @brief Defines a class for the wait command
  *
@@ -313,14 +288,11 @@ class CC_Repeat_Cmd:public CC_Command
 class CC_Wait_Cmd:public CC_Command
 {
  public:
-  /// Constructor.
-  CC_Wait_Cmd (const char *prompt);
-
-  /// Destructor.
-  virtual ~CC_Wait_Cmd();
+  CC_Wait_Cmd (char const *prompt);
+  ~CC_Wait_Cmd() override;
 
   /// Executes the command.
-  virtual int execute();
+  int execute() override;
 
 private:
   /// The prompt to print on the screen
@@ -339,18 +311,15 @@ private:
 class CC_Excep_Cmd : public CC_Command
 {
  public:
-  /// Constructor.
-  CC_Excep_Cmd (const char *excep);
-
-  /// Destructor.
-  virtual ~CC_Excep_Cmd();
+  CC_Excep_Cmd (char const *excep);
+  ~CC_Excep_Cmd() override;
 
   /**
    * Executes the command. Checks to see if the excep_ class variable is set,
    * and if that's the case check that it is of the expected type. If not the
    * test fails.
    */
-  virtual int execute();
+  int execute() override;
 
 private:
   /// The string representation of the expected exception
@@ -368,14 +337,11 @@ private:
 class CC_Dummy_Cmd: public CC_Command
 {
  public:
-  /// Constructor.
-  CC_Dummy_Cmd();
-
-  /// Destructor.
-  virtual ~CC_Dummy_Cmd();
+  CC_Dummy_Cmd() = default;
+  ~CC_Dummy_Cmd() override = default;
 
   /// Executes the command, i.e. does nothing.
-  virtual int execute();
+  int execute() override;
 
  private:
 };
@@ -391,14 +357,11 @@ class CC_Dummy_Cmd: public CC_Command
 class CC_Print_Cmd: public CC_Command
 {
 public:
-  /// Constructor.
-  CC_Print_Cmd (const char *message);
-
-  /// Destructor.
-  virtual ~CC_Print_Cmd();
+  CC_Print_Cmd (char const *message);
+  ~CC_Print_Cmd() override;
 
   /// Executes the command.
-  virtual int execute();
+  int execute() override;
 
 private:
   /// Holds the message to print
@@ -406,7 +369,7 @@ private:
 };
 
 /**
- * @class CC_Lookup_Cmd:public
+ * @class CC_Lookup_Cmd
  *
  * @brief Defines a class for the lookup command.
  *
@@ -417,15 +380,12 @@ private:
 class CC_Lookup_Cmd:public CC_Command
 {
 public:
-  /// Constructor
-  CC_Lookup_Cmd (const char *lock_set_name);
-
-  /// Destructor
-  virtual ~CC_Lookup_Cmd();
+  CC_Lookup_Cmd (char const *lock_set_name);
+  ~CC_Lookup_Cmd() override;
 
   /// Executes the command, i.e. looks up the lock set with the requested
   /// name in the naming server and sets the cc_lockset_ variable.
-  virtual int execute();
+  int execute() override;
 
 private:
   /// The name to look up in the naming service.
@@ -444,10 +404,7 @@ private:
 class CC_CommandElem
 {
  public:
-  /// Constructor.
   CC_CommandElem (CC_Command *cmd, CC_CommandElem *next);
-
-  /// Destructor.
   ~CC_CommandElem();
 
   /// Returns a pointer to the command in this element
@@ -479,11 +436,12 @@ class CC_CommandElem
 class CC_CommandList
 {
  public:
-  /// Constructor.
   CC_CommandList();
-
-  /// Destructor.
-  ~CC_CommandList();
+  ~CC_CommandList() = default;
+  CC_CommandList (CC_CommandList const&) = delete;
+  CC_CommandList (CC_CommandList&&) = delete;
+  CC_CommandList& operator= (CC_CommandList const&) = delete;
+  CC_CommandList& operator= (CC_CommandList&&) = delete;
 
   /// Adds the command to the list
   int add(CC_Command *cmd);

@@ -1,16 +1,14 @@
-/* -*- C++ -*-  */
-
 #include "Messenger_i.h"
 #include <iostream>
 #include <fstream>
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("Messenger.ior");
+ACE_TCHAR const * ior_output_file = ACE_TEXT ("Messenger.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -26,21 +24,22 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "usage:  %s "
                            "-o <iorfile>"
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
   return 0;
 }
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
-    CORBA::ORB_var orb = CORBA::ORB_init( argc, argv );
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
+    {
       return 1;
+    }
 
     CORBA::Object_var obj =
       orb->resolve_initial_references( "RootPOA" );
@@ -74,9 +73,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     iorFile.close();
 
-    std::cout << "IOR written to file " << ACE_TEXT_ALWAYS_CHAR(ior_output_file) << std::endl;
+    std::cout << "IOR written to file " << ACE_TEXT_ALWAYS_CHAR (ior_output_file) << std::endl;
 
-    orb->run();
+    orb->run ();
     poa->destroy (true, true);
     orb->destroy ();
 
@@ -84,8 +83,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
          << std::endl;
     std::cout << std::endl;
   }
-  catch(const CORBA::Exception& ex) {
-    ex._tao_print_exception("Server Error: main block");
+  catch (CORBA::Exception const & ex) {
+    ex._tao_print_exception ("Server Error: main block");
     return 1;
   }
 

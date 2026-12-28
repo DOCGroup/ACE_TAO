@@ -1,14 +1,8 @@
-/* -*- C++ -*- */
-
-// ============================================================================
 /**
- *  @file   Basic_Log_Test.h
- *
- *  An test of using the Basic_Logging_Service
- *
+ *  @file Basic_Log_Test.h
+ *  @brief An test of using the Basic_Logging_Service
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
-// ============================================================================
 
 #ifndef TAO_BASIC_LOG_TEST_H
 #define TAO_BASIC_LOG_TEST_H
@@ -16,24 +10,20 @@
 #include "orbsvcs/DsLogAdminC.h"
 #include "orbsvcs/CosNamingC.h"
 
+/// Tests the BasicLog interface by exercising operations on
+/// `DsLogAdmin::BasicLog`.
 class BasicLog_Test
 {
-   // = TITLE
-   //   Class to test the BasicLog interface.
-   // = DESCRIPTION
-   //  This class exercises various methods of the DsLogAdmin::BasicLog
-   //  interface.
  public:
   enum
   { MAX_LOG_SIZE = 8192 };
 
   BasicLog_Test();
-  // constructor
-
   ~BasicLog_Test();
-  // destructor
+  BasicLog_Test (BasicLog_Test &&) = delete;
+  BasicLog_Test &operator= (BasicLog_Test &&) = delete;
 
-  int init(int argc, ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR *argv[]);
 
   int
   test_CreateLog(CORBA::ULongLong maxSize = MAX_LOG_SIZE);
@@ -64,31 +54,22 @@ delete_records (CORBA::ULongLong numberOfRecords);
   // 3. write a record to the log.
   // 4. Catch exception DsLogAdmin::LogLocked
 
+  /// Verifies that a maximum size below the current log size raises InvalidParam,
+  /// then increases the maximum size and attempts another write.
   int test_logSize();
-  // 1. get current log size
-  // 2. set log to less than current size.  Exception DsLogAdmin::InvalidParam should be thrown.
-  // 3. set log to greater than current.
 
+  /// Checks the record count before and after compaction at the specified
+  /// record lifetime, then restores the original lifetime.
   int test_logCompaction(CORBA::ULong record_life = 1);
-  // 1. get number of records in log. Should have records from prior test.
-  //  If not write some.
-  // 2. get maximum record life.
-  // 3. set maximum record life. Wait record_life seconds.
-  // 4. get maximum record life.
-  // 5. get number of records in log.
-  // 6. set maximum record life to entry value.
 
+  /// Writes records and retrieves them forwards and backwards, directly and
+  /// through an iterator.
   int test_retrieval(CORBA::ULong numberOfRecordsToWrite = 1000);
-  // 1. get time.
-  // 2. write the records
-  // 3. retrieve the records forwards. Compare to records written.
-  // 4. retrieve the records backwards. Compare to records written.
-  // 5. repeat 3 and 4 using iterator.
 
+  /// Writes records using an NVList and compares them with query results.
   int test_query(CORBA::ULong numberOfRecords  = 1000);
-  // 1. write the records with NVList.
-  // 2. query the records and compare the records
 
+  /// Destroys the log and verifies that it can no longer be written to.
   int test_log_destroy();
   // 1. destroy the log.
   // 2. attemp to write to log. Should throw exception (?).
@@ -111,6 +92,7 @@ private:
     parse_args(int argc, ACE_TCHAR *argv[]);
   // command line argument parser
 
+  /// Writes records until the log is full.
   int write_records(CORBA::ULongLong numberOfRecordsToWrite);
   // writes enough records to fill the log. Default write enough to fill log. Hopefully, not infinite.
 

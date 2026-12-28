@@ -1,7 +1,3 @@
-// -*- C++ -*-
-
-//
-
 #ifndef LOG_WALKER_SESSION_H
 #define LOG_WALKER_SESSION_H
 
@@ -15,9 +11,9 @@ class Log;
 class HostProcess;
 class Endpoint;
 
-typedef ACE_RB_Tree<long, HostProcess *, ACE_Less_Than<long>, ACE_Null_Mutex> Processes;
-typedef ACE_RB_Tree<ACE_CString, HostProcess *, ACE_Less_Than<ACE_CString>, ACE_Null_Mutex> Procs_By_Name;
-typedef ACE_Hash_Map_Manager<const ACE_CString, ACE_CString, ACE_Null_Mutex> AltAddresses;
+using Processes = ACE_RB_Tree<long, HostProcess *, ACE_Less_Than<long>, ACE_Null_Mutex>;
+using Procs_By_Name = ACE_RB_Tree<ACE_CString, HostProcess *, ACE_Less_Than<ACE_CString>, ACE_Null_Mutex>;
+using AltAddresses = ACE_Hash_Map_Manager<const ACE_CString, ACE_CString, ACE_Null_Mutex>;
 
 class Session
 {
@@ -46,9 +42,9 @@ public:
 
   void dump ();
   ostream * stream_for (ostream *old,
-                        HostProcess *hp = 0,
-                        const char *sub = 0,
-                        const char *detail = 0);
+                        HostProcess *hp = nullptr,
+                        const char *sub = nullptr,
+                        const char *detail = nullptr);
 
 private:
   HostProcess *find_host_i (const Endpoint &endpoint, bool server);

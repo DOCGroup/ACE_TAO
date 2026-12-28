@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=======================================================================
 /**
- *  @file    PG_Factory_Set.h
- *
+ *  @file PG_Factory_Set.h
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=======================================================================
-
 
 #ifndef TAO_PG_FACTORY_SET_H
 #define TAO_PG_FACTORY_SET_H
@@ -46,7 +40,7 @@ struct TAO_PG_Factory_Node
   PortableGroup::GenericFactory::FactoryCreationId_var factory_creation_id;
 };
 
-typedef ACE_Array_Base<TAO_PG_Factory_Node> TAO_PG_Factory_Set;
+using TAO_PG_Factory_Set = ACE_Array_Base<TAO_PG_Factory_Node>;
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

@@ -3,9 +3,9 @@
 @page Big_Oneways Test README File
 
 This is a stress test for the non-blocking I/O features in the
-ORB.  The test connects multiple peer processes together.  Each
+ORB. The test connects multiple peer processes together. Each
 process sends messages to all its peers, using multiple threads to
-generate the messages.  Without non-blocking I/O the system soon
+generate the messages. Without non-blocking I/O the system soon
 deadlocks.
 
 This is part of the regression testsuite for:

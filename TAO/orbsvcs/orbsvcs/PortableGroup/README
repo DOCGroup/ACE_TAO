@@ -1,5 +1,5 @@
 This directory contains an implementation of the MIOP specification
-for TAO.  This currently includes:
+for TAO. This currently includes:
 
 . The UIPMC (Unreliable IP multicast) Pluggable Protocol
 . The PortableGroup extensions to the POA
@@ -10,13 +10,13 @@ For examples on how to use MIOP, see $TAO_ROOT/orbsvcs/tests/Miop.
 Compilation Note:
 
 The PortableGroup library requires the CosNaming library due to references
-to it in the IDL from the MIOP specification.  It is not really used in
+to it in the IDL from the MIOP specification. It is not really used in
 actual implementation.
 
 Implementation Notes:
 
 The current MIOP implementation is usable, but not complete according
-to the final MIOP specification.  The following are current limitations:
+to the final MIOP specification. The following are current limitations:
 
   1.  Disassociating a group reference from a servant is not implemented.
       If interested in fixing this, be aware of the race conditions if a

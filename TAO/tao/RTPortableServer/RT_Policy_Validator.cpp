@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/RTPortableServer/RT_Policy_Validator.h"
 
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
@@ -19,7 +18,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_POA_RT_Policy_Validator::TAO_POA_RT_Policy_Validator (TAO_ORB_Core &orb_core)
   : TAO_Policy_Validator (orb_core),
-    thread_pool_ (0)
+    thread_pool_ (nullptr)
 {
 }
 
@@ -68,17 +67,17 @@ TAO_POA_RT_Policy_Validator::validate_server_protocol (TAO_Policy_Set &policies)
         }
     }
 
-  RTCORBA::ServerProtocolPolicy_var server_protocol_policy =
+  RTCORBA::ServerProtocolPolicy_var const server_protocol_policy =
     RTCORBA::ServerProtocolPolicy::_narrow (protocol.in ());
 
-  TAO_ServerProtocolPolicy *server_protocol =
+  TAO_ServerProtocolPolicy * const server_protocol =
     dynamic_cast <TAO_ServerProtocolPolicy *>
                       (server_protocol_policy.in ());
 
   RTCORBA::ProtocolList &protocols =
     server_protocol->protocols_rep ();
 
-  for (CORBA::ULong j = 0; j < protocols.length (); ++j)
+  for (CORBA::ULong j {}; j < protocols.length (); ++j)
     {
       bool found = false;
       CORBA::ULong const protocol_type = protocols[j].protocol_type;
@@ -134,7 +133,9 @@ TAO_POA_RT_Policy_Validator::validate_server_protocol (TAO_Policy_Set &policies)
         }
 
       if (!found)
-        throw PortableServer::POA::InvalidPolicy ();
+        {
+          throw PortableServer::POA::InvalidPolicy ();
+        }
     }
 }
 
@@ -150,8 +151,7 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
   CORBA::Policy_var policy =
     policies.get_cached_policy (TAO_CACHED_POLICY_PRIORITY_MODEL);
 
-  RTCORBA::PriorityModelPolicy_var priority_model =
-    RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
+  RTCORBA::PriorityModelPolicy_var const priority_model = RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
 
   if (!CORBA::is_nil (priority_model.in ()))
     {
@@ -176,18 +176,20 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
     // If priority model was not specified, then we better not have a
     // thread pool with lanes.
     {
-      if (this->thread_pool_ != 0 &&
+      if (this->thread_pool_ != nullptr &&
           this->thread_pool_->with_lanes ())
-        throw PortableServer::POA::InvalidPolicy ();
+        {
+          throw PortableServer::POA::InvalidPolicy ();
+        }
     }
 
   policy =
     policies.get_cached_policy (TAO_CACHED_POLICY_RT_PRIORITY_BANDED_CONNECTION);
 
-  RTCORBA::PriorityBandedConnectionPolicy_var priority_bands
+  RTCORBA::PriorityBandedConnectionPolicy_var const priority_bands
     = RTCORBA::PriorityBandedConnectionPolicy::_narrow (policy.in ());
 
-  TAO_PriorityBandedConnectionPolicy *bands_policy =
+  TAO_PriorityBandedConnectionPolicy * const bands_policy =
     dynamic_cast<TAO_PriorityBandedConnectionPolicy *> (priority_bands.in ());
 
   // If priority banded connections are set, make sure that:
@@ -201,21 +203,25 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
   //  4. If this POA has a thread pool with lanes, then for each band,
   //  there must be at least one thread lane that can service it,
   //  i.e., whose priority falls into the band's range.
-  if (bands_policy != 0)
+  if (bands_policy != nullptr)
     {
       // Checks 0.
       if (rt_priority_model == TAO::Portable_Server::Cached_Policies::NOT_SPECIFIED)
-        throw PortableServer::POA::InvalidPolicy ();
+        {
+          throw PortableServer::POA::InvalidPolicy ();
+        }
 
       RTCORBA::PriorityBands &bands =
         bands_policy->priority_bands_rep ();
 
       // Checks 1.
       if (bands.length () == 0)
-        throw PortableServer::POA::InvalidPolicy ();
+        {
+          throw PortableServer::POA::InvalidPolicy ();
+        }
 
       // Checks 2.
-      for (CORBA::ULong i = 0; i < bands.length (); ++i)
+      for (CORBA::ULong i {}; i < bands.length (); ++i)
         {
           //  2a. low is not < RTCORBA::minPriority
           //  2b. low is not > high
@@ -235,8 +241,8 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
       // Check 3.
       if (rt_priority_model == TAO::Portable_Server::Cached_Policies::SERVER_DECLARED)
         {
-          int match = 0;
-          for (CORBA::ULong i = 0; i < bands.length (); ++i)
+          int match {};
+          for (CORBA::ULong i {}; i < bands.length (); ++i)
             {
               if (priority <= bands[i].high &&
                   priority >= bands[i].low)
@@ -247,7 +253,9 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
             }
 
           if (!match)
-            throw PortableServer::POA::InvalidPolicy ();
+            {
+              throw PortableServer::POA::InvalidPolicy ();
+            }
         }
 
       //
@@ -257,9 +265,11 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
       // If this POA is using the default thread pool (which doesn't
       // have lanes) or a thread pool without lanes, we are done with
       // the checks.
-      if (this->thread_pool_ == 0 ||
+      if (this->thread_pool_ == nullptr ||
           !this->thread_pool_->with_lanes ())
-        return;
+        {
+          return;
+        }
 
       // If this POA is using a thread pool with lanes, make sure we
       // have at least one thread lane that corresponds to these
@@ -267,16 +277,16 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
       TAO_Thread_Lane **lanes =
         this->thread_pool_->lanes ();
 
-      for (CORBA::ULong band = 0;
+      for (CORBA::ULong band {};
            band < bands.length ();
            ++band)
         {
-          int match = 0;
+          int match {};
           for (CORBA::ULong lane = 0;
                lane != this->thread_pool_->number_of_lanes () && !match;
                ++lane)
             {
-              CORBA::Short lane_priority =
+              CORBA::Short const lane_priority =
                 lanes[lane]->lane_priority ();
 
               if (lane_priority <= bands[band].high &&
@@ -284,7 +294,9 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
                 match = 1;
             }
           if (!match)
-            throw PortableServer::POA::InvalidPolicy ();
+            {
+              throw PortableServer::POA::InvalidPolicy ();
+            }
         }
 
       // Done with checks.
@@ -300,9 +312,11 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
       // If this POA is using the default thread pool (which doesn't
       // have lanes) or a thread pool without lanes, we are done with
       // the checks.
-      if (this->thread_pool_ == 0 ||
+      if (this->thread_pool_ == nullptr ||
           !this->thread_pool_->with_lanes ())
-        return;
+        {
+          return;
+        }
 
       // If this POA is using a thread pool with lanes, make sure we
       // have at least one thread lane that can provide service for
@@ -310,7 +324,7 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
       TAO_Thread_Lane **lanes =
         this->thread_pool_->lanes ();
 
-      int match = 0;
+      int match {};
       for (CORBA::ULong lane = 0;
            lane != this->thread_pool_->number_of_lanes () && !match;
            ++lane)
@@ -323,12 +337,13 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
             match = 1;
         }
       if (!match)
-        throw PortableServer::POA::InvalidPolicy ();
+        {
+          throw PortableServer::POA::InvalidPolicy ();
+        }
 
       // Done with checks.
       return;
     }
-
 }
 
 void
@@ -440,10 +455,10 @@ TAO_POA_RT_Policy_Validator::server_protocol_policy_from_thread_pool (TAO_Thread
     }
 
   // Set ServerProtocolPolicy.
-  TAO_ServerProtocolPolicy *server_protocol_policy = 0;
+  TAO_ServerProtocolPolicy *server_protocol_policy {};
   ACE_NEW_RETURN (server_protocol_policy,
                   TAO_ServerProtocolPolicy (protocols),
-                  0);
+                  nullptr);
 
   return server_protocol_policy;
 }
@@ -460,24 +475,30 @@ TAO_POA_RT_Policy_Validator::server_protocol_policy_from_acceptor_registry (RTCO
        acceptor != end;
        ++acceptor)
     {
-      if (*acceptor == 0)
-        continue;
+      if (*acceptor == nullptr)
+        {
+          continue;
+        }
 
-      CORBA::ULong current_length = protocols.length ();
+      CORBA::ULong const current_length = protocols.length ();
 
       // Make sure that this protocol is not already in the protocol
       // list.
-      bool protocol_already_present = false;
-      for (CORBA::ULong i = 0;
+      bool protocol_already_present {};
+      for (CORBA::ULong i {};
            i < current_length && !protocol_already_present;
            ++i)
         {
           if (protocols[i].protocol_type == (*acceptor)->tag ())
-            protocol_already_present = true;
+            {
+              protocol_already_present = true;
+            }
         }
 
       if (protocol_already_present)
-        continue;
+        {
+          continue;
+        }
 
       protocols.length (current_length + 1);
 
@@ -498,35 +519,39 @@ TAO_Thread_Pool *
 TAO_POA_RT_Policy_Validator::extract_thread_pool (TAO_ORB_Core &orb_core,
                                                   TAO_Policy_Set &policies)
 {
-  CORBA::Policy_var policy =
-    policies.get_cached_policy (TAO_CACHED_POLICY_THREADPOOL);
+  CORBA::Policy_var const policy = policies.get_cached_policy (TAO_CACHED_POLICY_THREADPOOL);
 
-  RTCORBA::ThreadpoolPolicy_var thread_pool_policy =
-    RTCORBA::ThreadpoolPolicy::_narrow (policy.in ());
+  RTCORBA::ThreadpoolPolicy_var const thread_pool_policy = RTCORBA::ThreadpoolPolicy::_narrow (policy.in ());
 
   if (CORBA::is_nil (thread_pool_policy.in ()))
-    return 0;
+    {
+      return nullptr;
+    }
 
-  RTCORBA::ThreadpoolId thread_pool_id = thread_pool_policy->threadpool ();
+  RTCORBA::ThreadpoolId const thread_pool_id = thread_pool_policy->threadpool ();
 
   // Get the RTORB.
-  CORBA::Object_var object = orb_core.resolve_rt_orb ();
+  CORBA::Object_var const object = orb_core.resolve_rt_orb ();
 
-  RTCORBA::RTORB_var rt_orb = RTCORBA::RTORB::_narrow (object.in ());
+  RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
   TAO_RT_ORB * const tao_rt_orb =
     dynamic_cast <TAO_RT_ORB *> (rt_orb.in ());
 
   if (!tao_rt_orb)
-    throw CORBA::INTERNAL ();
+    {
+      throw CORBA::INTERNAL ();
+    }
 
   TAO_Thread_Pool_Manager & tp_manager = tao_rt_orb->tp_manager ();
 
   TAO_Thread_Pool * const thread_pool =
     tp_manager.get_threadpool (thread_pool_id);
 
-  if (thread_pool == 0)
-    throw PortableServer::POA::InvalidPolicy ();
+  if (thread_pool == nullptr)
+    {
+      throw PortableServer::POA::InvalidPolicy ();
+    }
 
   return thread_pool;
 }

@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/LoadBalancing/LB_ObjectReferenceFactory.h"
 #include "tao/debug.h"
 #include "ace/SString.h"
@@ -10,14 +11,14 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // The number of different object groups to support.
 #ifndef TAO_LB_ORF_GROUP_TABLE_SIZE
-const size_t TAO_LB_ORF_GROUP_TABLE_SIZE = 16;
+constexpr size_t TAO_LB_ORF_GROUP_TABLE_SIZE = 16;
 #endif  /* TAO_LB_ORF_GROUP_TABLE_SIZE */
 
 TAO_LB_ObjectReferenceFactory::TAO_LB_ObjectReferenceFactory (
   PortableInterceptor::ObjectReferenceFactory * old_orf,
-  const CORBA::StringSeq & object_groups,
-  const CORBA::StringSeq & repository_ids,
-  const char * location,
+  CORBA::StringSeq const & object_groups,
+  CORBA::StringSeq const & repository_ids,
+  char const * location,
   CORBA::ORB_ptr orb,
   CosLoadBalancing::LoadManager_ptr lm)
   : old_orf_ (old_orf),
@@ -27,8 +28,7 @@ TAO_LB_ObjectReferenceFactory::TAO_LB_ObjectReferenceFactory (
     table_ (TAO_LB_ORF_GROUP_TABLE_SIZE),
     fcids_ (),
     orb_ (CORBA::ORB::_duplicate (orb)),
-    lm_ (CosLoadBalancing::LoadManager::_duplicate (lm)),
-    registered_members_ (0)
+    lm_ (CosLoadBalancing::LoadManager::_duplicate (lm))
 {
   // Claim ownership of the old ObjectReferenceFactory.
   CORBA::add_ref (old_orf);
@@ -40,7 +40,7 @@ TAO_LB_ObjectReferenceFactory::TAO_LB_ObjectReferenceFactory (
   ACE_NEW (this->registered_members_,
            CORBA::Boolean[len]);
 
-  ACE_ASSERT (this->registered_members_ != 0);
+  ACE_ASSERT (this->registered_members_ != nullptr);
   ACE_OS::memset (this->registered_members_,
                   0,
                   len * sizeof (CORBA::Boolean));
@@ -49,7 +49,7 @@ TAO_LB_ObjectReferenceFactory::TAO_LB_ObjectReferenceFactory (
 ::CORBA::ValueBase *
 TAO_LB_ObjectReferenceFactory::_copy_value ()
 {
-  ::CORBA::ValueBase *ret_val= 0;
+  ::CORBA::ValueBase * ret_val {};
   // Not implemented
   return ret_val;
 }
@@ -61,14 +61,14 @@ TAO_LB_ObjectReferenceFactory::~TAO_LB_ObjectReferenceFactory ()
   if (!CORBA::is_nil (this->lm_.in ()))
     {
       const CORBA::ULong len = this->fcids_.size ();
-      for (CORBA::ULong i = 0; i < len; ++i)
+      for (CORBA::ULong i {}; i < len; ++i)
         {
           try
             {
               // Clean up all object groups we created.
               this->lm_->delete_object (this->fcids_[i].in ());
             }
-          catch (const CORBA::Exception&)
+          catch (CORBA::Exception const &)
             {
               // Ignore all exceptions.
             }
@@ -83,11 +83,13 @@ TAO_LB_ObjectReferenceFactory::~TAO_LB_ObjectReferenceFactory ()
 
 CORBA::Object_ptr
 TAO_LB_ObjectReferenceFactory::make_object (
-    const char * repository_id,
-    const PortableInterceptor::ObjectId & id)
+    char const * repository_id,
+    PortableInterceptor::ObjectId const & id)
 {
-  if (repository_id == 0)
+  if (repository_id == nullptr)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   CORBA::Object_var obj =
     this->old_orf_->make_object (repository_id,
@@ -95,7 +97,7 @@ TAO_LB_ObjectReferenceFactory::make_object (
 
   PortableGroup::ObjectGroup_var object_group;
 
-  CORBA::ULong index = 0;
+  CORBA::ULong index {};
 
   CORBA::Boolean const found_group =
     this->find_object_group (repository_id,
@@ -115,27 +117,33 @@ TAO_LB_ObjectReferenceFactory::make_object (
                                        this->location_,
                                        obj.in ());
             }
-          catch (const PortableGroup::ObjectGroupNotFound& ex)
+          catch (PortableGroup::ObjectGroupNotFound const & ex)
             {
               if (TAO_debug_level > 0)
-                ex._tao_print_exception (
-                  "TAO_LB_ObjectReferenceFactory::""make_object");
+                {
+                  ex._tao_print_exception (
+                    "TAO_LB_ObjectReferenceFactory::""make_object");
+                }
 
               throw CORBA::BAD_PARAM ();
             }
-          catch (const PortableGroup::MemberAlreadyPresent& ex)
+          catch (PortableGroup::MemberAlreadyPresent const & ex)
             {
               if (TAO_debug_level > 0)
-                ex._tao_print_exception (
-                  "TAO_LB_ObjectReferenceFactory::""make_object");
+                {
+                  ex._tao_print_exception (
+                    "TAO_LB_ObjectReferenceFactory::""make_object");
+                }
 
               throw CORBA::BAD_INV_ORDER ();
             }
-          catch (const PortableGroup::ObjectNotAdded& ex)
+          catch (PortableGroup::ObjectNotAdded const & ex)
             {
               if (TAO_debug_level > 0)
-                ex._tao_print_exception (
-                  "TAO_LB_ObjectReferenceFactory::""make_object");
+                {
+                  ex._tao_print_exception (
+                    "TAO_LB_ObjectReferenceFactory::""make_object");
+                }
 
               throw CORBA::UNKNOWN ();
             }
@@ -154,12 +162,14 @@ TAO_LB_ObjectReferenceFactory::make_object (
 
 CORBA::Boolean
 TAO_LB_ObjectReferenceFactory::find_object_group (
-  const char * repository_id,
+  char const * repository_id,
   CORBA::ULong & index,
   PortableGroup::ObjectGroup_out object_group)
 {
   if (!this->load_managed_object (repository_id, index))
+  {
     return false;
+  }
 
   PortableGroup::ObjectGroup_var group;
   if (this->table_.find (repository_id, group) != 0)
@@ -201,10 +211,12 @@ TAO_LB_ObjectReferenceFactory::find_object_group (
       if (this->table_.bind (repository_id, group) != 0)
         {
           if (TAO_debug_level > 0)
-            ORBSVCS_ERROR ((LM_ERROR,
-                        "TAO_LB_ObjectReferenceFactory::"
-                        "find_object_group - "
-                        "Couldn't bind object group reference.\n"));
+            {
+              ORBSVCS_ERROR ((LM_ERROR,
+                              "TAO_LB_ObjectReferenceFactory::"
+                              "find_object_group - "
+                              "Couldn't bind object group reference.\n"));
+            }
 
           throw CORBA::INTERNAL ();
         }
@@ -212,19 +224,21 @@ TAO_LB_ObjectReferenceFactory::find_object_group (
       object_group = group._retn ();
     }
 
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
-TAO_LB_ObjectReferenceFactory::load_managed_object (const char * repository_id,
+TAO_LB_ObjectReferenceFactory::load_managed_object (char const * repository_id,
                                                     CORBA::ULong & i)
 {
   // @todo Make this more efficient.
 
   CORBA::ULong const len = this->repository_ids_.length ();
   for (i = 0; i < len; ++i)
-    if (ACE_OS::strcmp (this->repository_ids_[i], repository_id) == 0)
+    if (std::strcmp (this->repository_ids_[i], repository_id) == 0)
+    {
       return true;
+    }
 
   return false;
 }

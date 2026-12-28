@@ -1,15 +1,8 @@
-
-//=============================================================================
 /**
- *  @file     client.cpp
- *
- *   This is a client implementation.
- *
+ *  @file client.cpp
+ *   @brief This is a client implementation.
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
-
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 #include "tao/ORB_Core.h"
@@ -19,14 +12,15 @@
 #include "../check_supported_priorities.cpp"
 #include "../common_args.cpp"
 #include "testC.h"
+#include <memory>
 
 static int iterations = 1;
 static int debug = 1;
-static int shutdown_server = 0;
-static const ACE_TCHAR *ior = ACE_TEXT ("file://ior");
-static const ACE_TCHAR *invocation_priorities_file = ACE_TEXT ("empty_file");
-static const ACE_TCHAR *protocols_file = ACE_TEXT ("empty_file");
-static const ACE_TCHAR *bands_file = ACE_TEXT ("empty_file");
+static int shutdown_server {};
+static ACE_TCHAR const *ior = ACE_TEXT ("file://ior");
+static ACE_TCHAR const *invocation_priorities_file = ACE_TEXT ("empty_file");
+static ACE_TCHAR const *protocols_file = ACE_TEXT ("empty_file");
+static ACE_TCHAR const *bands_file = ACE_TEXT ("empty_file");
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)
@@ -110,7 +104,6 @@ public:
 
   void reset_policies ();
 
-
 private:
   test_var test_;
   CORBA::ORB_var orb_;
@@ -127,8 +120,12 @@ public:
                  test_ptr test,
                  RTCORBA::Current_ptr current,
                  CORBA::Short priority);
+  Worker_Thread (Worker_Thread const &) = delete;
+  Worker_Thread (Worker_Thread &&) = delete;
+  Worker_Thread &operator= (Worker_Thread const &) = delete;
+  Worker_Thread &operator= (Worker_Thread &&) = delete;
 
-  int svc ();
+  int svc () override;
 
   void validate_connection ();
 
@@ -144,7 +141,7 @@ Worker_Thread::Worker_Thread (ACE_Thread_Manager &thread_manager,
                               test_ptr test,
                               RTCORBA::Current_ptr current,
                               CORBA::Short priority)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     client_ (client),
     test_ (test::_duplicate (test)),
     current_ (RTCORBA::Current::_duplicate (current)),
@@ -159,8 +156,8 @@ Worker_Thread::validate_connection ()
   // exceptions.  If the connection can still not be setup, return
   // failure.
   CORBA::PolicyList_var inconsistent_policies;
-  int max_attempts = 10;
-  int current_attempt = 0;
+  int const max_attempts = 10;
+  int current_attempt {};
   for (;;)
     {
       try
@@ -171,14 +168,16 @@ Worker_Thread::validate_connection ()
           // If successful, we are done.
           return;
         }
-      catch (const CORBA::TRANSIENT& )
+      catch (CORBA::TRANSIENT const &)
         {
           // If we have reach our maximum number of tries, throw exception.
           if (current_attempt == max_attempts)
+          {
             throw;
+          }
           // Otherwise, ignore...
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const &)
         {
           // Rethrow any other exceptions.
           throw;
@@ -197,7 +196,7 @@ Worker_Thread::svc ()
 
       this->client_.vanilla_invocations ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Worker Thread exception:");
     }
@@ -266,10 +265,7 @@ Client::priority_invocations (int debug)
                                        priorities[i]),
                         CORBA::NO_MEMORY ());
 
-      long flags =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        this->orb_->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | this->orb_->orb_core ()->orb_params ()->thread_creation_flags ();
 
       result =
         workers[i]->activate (flags);
@@ -297,12 +293,7 @@ Client::set_client_protocols_policies (int debug)
 {
   CORBA::PolicyList policies;
 
-  int result =
-    get_protocols ("client",
-                   protocols_file,
-                   this->rt_orb_.in (),
-                   policies,
-                   debug);
+  int const result = get_protocols ("client", protocols_file, this->rt_orb_.in (), policies, debug);
   if (result != 0)
     {
       ACE_ERROR ((LM_ERROR,
@@ -320,12 +311,7 @@ Client::set_priority_bands (int debug)
 {
   CORBA::PolicyList policies;
 
-  int result =
-    get_priority_bands ("client",
-                        bands_file,
-                        this->rt_orb_.in (),
-                        policies,
-                        debug);
+  int const result = get_priority_bands ("client", bands_file, this->rt_orb_.in (), policies, debug);
   if (result != 0)
     {
       ACE_ERROR ((LM_ERROR,
@@ -365,15 +351,19 @@ class Task : public ACE_Task_Base
 public:
   Task (ACE_Thread_Manager &thread_manager,
         CORBA::ORB_ptr orb);
+  Task (Task const &) = delete;
+  Task (Task &&) = delete;
+  Task &operator= (Task const &) = delete;
+  Task &operator= (Task &&) = delete;
 
-  int svc ();
+  int svc () override;
 
   CORBA::ORB_var orb_;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
@@ -386,20 +376,17 @@ Task::svc ()
       CORBA::Object_var object =
         this->orb_->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       object =
         this->orb_->resolve_initial_references ("ORBPolicyManager");
 
-      CORBA::PolicyManager_var policy_manager =
-        CORBA::PolicyManager::_narrow (object.in ());
+      CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (object.in ());
 
       object =
         this->orb_->resolve_initial_references ("RTCurrent");
 
-      RTCORBA::Current_var current =
-        RTCORBA::Current::_narrow (object.in ());
+      RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
 
       current->the_priority (0);
 
@@ -460,7 +447,7 @@ Task::svc ()
           test->shutdown ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Error!");
       return -1;
@@ -474,18 +461,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      int parse_args_result =
-        parse_args (argc, argv);
+      int const parse_args_result = parse_args (argc, argv);
       if (parse_args_result != 0)
+      {
         return parse_args_result;
+      }
 
       // Make sure we can support multiple priorities that are required
       // for this test.
       if (!check_supported_priorities (orb.in ()))
+      {
         return 2;
+      }
 
       // Thread Manager for managing task.
       ACE_Thread_Manager thread_manager;
@@ -495,10 +484,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                  orb.in ());
 
       // Task activation flags.
-      long flags =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
       int result =
@@ -524,7 +510,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Error!");
       return -1;

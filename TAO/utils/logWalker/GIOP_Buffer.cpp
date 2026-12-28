@@ -1,4 +1,6 @@
 #include "GIOP_Buffer.h"
+#include <cstdlib>
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/Log_Msg.h"
 
@@ -8,14 +10,14 @@ static const char *size_leadin_1_6 = "GIOP message v1."; //2, ";
 static size_t leadin_len_1_6 = 19;
 
 
-const char *GIOP_Buffer::size_leadin = 0;
+char const *GIOP_Buffer::size_leadin = 0;
 size_t GIOP_Buffer::leadin_len = 0;
-const size_t GIOP_Buffer::giop_header_len = 12;
+size_t const GIOP_Buffer::giop_header_len = 12;
 
 void
 GIOP_Buffer::init_leadin (int version)
 {
-  if (size_leadin == 0)
+  if (size_leadin == nullptr)
     {
       if (version == 150)
         {
@@ -80,7 +82,7 @@ struct ReplyHeader_1_0 { // Renamed from ReplyHeader
          ReplyStatusType_1_0          reply_status;
     };
     // GIOP 1.1
-    typedef ReplyHeader_1_0 ReplyHeader_1_1;
+    using ReplyHeader_1_1 = ReplyHeader_1_0;
     // Same Header contents for 1.0 and 1.1
 #else
     // GIOP 1.2, 1.3
@@ -100,29 +102,28 @@ struct ReplyHeader_1_0 { // Renamed from ReplyHeader
 
  */
 
-
 //static const size_t target_offset_12 = GIOP_Buffer::giop_header_len + 12;
 
 // 12 = req_id + flags + RESVD + addr disp.
 
 GIOP_Buffer::GIOP_Buffer()
-  : cdr_ (0),
+  : cdr_ {},
     preamble_(),
     log_offset_(0),
-    thr_(0),
+    thr_ (nullptr),
     time_(),
     expected_req_id_(0),
     expected_size_(0),
     expected_type_(0),
     buffer_size_(0),
-    wr_pos_ (0),
-    octets_ (0),
-    owner_ (0),
+    wr_pos_ (nullptr),
+    octets_ {},
+    owner_ (nullptr),
     buffer_lost_ (false),
     sending_(false),
-    oid_ (0),
+    oid_ (nullptr),
     oid_len_ (0),
-    opname_ (0),
+    opname_ (nullptr),
     req_id_ (0),
     resp_exp_ (0),
     reply_status_ (0),
@@ -130,7 +131,7 @@ GIOP_Buffer::GIOP_Buffer()
     msg_size_ (0),
     num_contexts_ (0),
     header_parsed_ (false),
-    payload_start_ (0),
+    payload_start_ (nullptr),
     payload_size_ (0)
 {
 }
@@ -139,7 +140,7 @@ GIOP_Buffer::GIOP_Buffer(const char *text,
                          size_t offset,
                          Thread *thread,
                          Invocation *owner)
-  : cdr_ (0),
+  : cdr_ {},
     preamble_(text),
     log_offset_(offset),
     thr_(thread),
@@ -148,14 +149,14 @@ GIOP_Buffer::GIOP_Buffer(const char *text,
     expected_size_(0),
     expected_type_(0),
     buffer_size_(0),
-    wr_pos_ (0),
-    octets_ (0),
+    wr_pos_ (nullptr),
+    octets_ {},
     owner_ (owner),
     buffer_lost_ (false),
     sending_(false),
-    oid_ (0),
+    oid_ (nullptr),
     oid_len_ (0),
-    opname_ (0),
+    opname_ (nullptr),
     req_id_ (0),
     resp_exp_ (0),
     reply_status_ (0),
@@ -163,17 +164,17 @@ GIOP_Buffer::GIOP_Buffer(const char *text,
     msg_size_ (0),
     num_contexts_ (0),
     header_parsed_ (false),
-    payload_start_ (0),
+    payload_start_ (nullptr),
     payload_size_ (0)
 {
-  const char *size_str = ACE_OS::strstr(text, size_leadin);
-  if (size_str != 0)
+  const char *size_str = std::strstr (text, size_leadin);
+  if (size_str != nullptr)
     {
       size_str += leadin_len; //ACE_OS::strlen (size_leadin);
       //      size_str += 3;
-      this->expected_size_ = ACE_OS::strtol(size_str, 0, 10);
-      const char *id = ACE_OS::strchr(size_str, '[') + 1;
-      this->expected_req_id_ = ACE_OS::strtol(id, 0, 10);
+      this->expected_size_ = std::strtol (size_str, nullptr, 10);
+      const char *id = std::strchr (size_str, '[') + 1;
+      this->expected_req_id_ = std::strtol (id, nullptr, 10);
     }
   this->sending_ = ACE_OS::strstr(text,"send") ? 0 : 1;
   this->expected_type_ = ACE_OS::strstr(text,"Request") ? 0 : 1;
@@ -196,14 +197,14 @@ GIOP_Buffer::init_buf (const char *text, size_t offset)
 {
   // GIOP message -  HEXDUMP
   this->log_offset_ = offset;
-  const char * size_str = ACE_OS::strstr (text,"HEXDUMP ") + 8;
-  this->buffer_size_ = ACE_OS::strtol (size_str, 0, 10);
+  const char *size_str = std::strstr (text, "HEXDUMP ") + 8;
+  this->buffer_size_ = std::strtol (size_str, nullptr, 10);
   this->payload_size_ = this->buffer_size_ - 12;
-  size_str =  ACE_OS::strstr (text,"showing first ");
-  if (size_str != 0)
+  size_str = std::strstr (text, "showing first ");
+  if (size_str != nullptr)
     {
       size_str += 14;
-      this->buffer_size_ = ACE_OS::strtol (size_str, 0, 10);
+      this->buffer_size_ = std::strtol (size_str, nullptr, 10);
     }
   if (this->octets_ != 0)
     {
@@ -222,7 +223,7 @@ GIOP_Buffer::~GIOP_Buffer()
 int
 GIOP_Buffer::add_octets (const char *text, size_t offset)
 {
-  if (this->octets_ == 0)
+  if (this->octets_ == nullptr)
     {
       this->init_buf(text, offset);
       return 0;
@@ -230,25 +231,31 @@ GIOP_Buffer::add_octets (const char *text, size_t offset)
 
   const char *c = text;
   char *err;
-  for (int count = 0;
+  for (int count {};
        count < 16 && this->cur_size() < this->buffer_size_;
-       count++)
+       ++count)
     {
       if (count == 8)
+      {
         ++c;
+      }
       int o = ::strtol(c, &err, 16);
       if (err == c || *err == 0)
+      {
         return -1;
+      }
       *this->wr_pos_++ = o;
       c = err+1;
     }
   size_t cs = this->cur_size();
-  int rtn = 0;
+  int rtn {};
   if (!this->header_parsed_)
     {
       this->header_parsed_ = this->parse_header();
       if (this->header_parsed_ )
+      {
         rtn = 1;
+      }
     }
   if (cs == this->buffer_size_)
     {
@@ -280,8 +287,10 @@ GIOP_Buffer::is_full () const
 char
 GIOP_Buffer::type () const
 {
-  if (this->octets_ == 0)
+  if (this->octets_ == nullptr)
+  {
     return 127;
+  }
   return this->octets_[7];
 }
 
@@ -312,13 +321,15 @@ GIOP_Buffer::num_contexts () const
 bool
 GIOP_Buffer::is_oneway ()
 {
-  if (this->octets_ == 0)
+  if (this->octets_ == nullptr)
     {
       return false;
     }
 
   if (!this->header_parsed_)
+  {
     this->header_parsed_ = this->parse_header();
+  }
 
   return (resp_exp_ &1) == 0;
 }
@@ -363,9 +374,13 @@ size_t
 GIOP_Buffer::msg_size ()
 {
   if (this->cur_size() < 12)
+  {
     return 0;
+  }
   if (!this->header_parsed_)
+  {
     this->header_parsed_ = this->parse_header();
+  }
   return (size_leadin == size_leadin_1_5) ? this->payload_size_ : this->msg_size_;
 }
 
@@ -378,11 +393,15 @@ GIOP_Buffer::expected_req_id () const
 size_t
 GIOP_Buffer::actual_req_id ()
 {
-  if (this->octets_ == 0)
+  if (this->octets_ == nullptr)
+  {
     return 0;
+  }
 
   if (!this->header_parsed_)
+  {
     this->header_parsed_ = this->parse_header();
+  }
 
   return this->req_id_;
 }
@@ -399,14 +418,20 @@ GIOP_Buffer::parse_svc_contexts ()
   ACE_CDR::ULong temp;
   ACE_CDR::ULong num_svc_cont;
   if ( !(*this->cdr_ >> num_svc_cont))
+  {
     return false;
+  }
   this->num_contexts_ = static_cast<size_t>(num_svc_cont);
   while (num_svc_cont > 0)
     {
       if (!(*this->cdr_ >> temp))  // tag really
-        return false;
+        {
+          return false;
+        }
       if (!(*this->cdr_ >> temp))
+      {
         return false;
+      }
       if ((this->cur_size() == this->buffer_size_) && (this->cdr_->length() < temp))
         {
           return this->cdr_->skip_bytes (this->cdr_->length());
@@ -423,7 +448,7 @@ GIOP_Buffer::parse_svc_contexts ()
 bool
 GIOP_Buffer::parse_header ()
 {
-  if (this->octets_ == 0 || this->cur_size() < 12)
+  if (this->octets_ == nullptr || this->cur_size() < 12)
     {
       return false;
     }
@@ -445,7 +470,9 @@ GIOP_Buffer::parse_header ()
   this->payload_start_ = this->cdr_->rd_ptr();
   ACE_CDR::ULong len_ulong;
   if (!(*this->cdr_ >> len_ulong))
-      return false;
+  {
+    return false;
+  }
   this->msg_size_ = len_ulong;
 
   if (this->ver_minor_ < 2)
@@ -506,7 +533,9 @@ GIOP_Buffer::parse_header ()
   if (this->ver_minor_ > 1)
     {
       if (!this->parse_svc_contexts())
+      {
         return false;
+      }
     }
   this->cdr_->align_read_ptr (8);
   this->payload_start_ = this->cdr_->rd_ptr();
@@ -516,16 +545,20 @@ GIOP_Buffer::parse_header ()
 const char *
 GIOP_Buffer::target_oid (size_t &len)
 {
-  if (this->octets_ == 0)
+  if (this->octets_ == nullptr)
     {
-      return 0;
+      return nullptr;
     }
 
   if (!this->header_parsed_)
+  {
     this->header_parsed_ = this->parse_header();
+  }
 
-  if (this->oid_ == 0)
-    return 0;
+  if (this->oid_ == nullptr)
+  {
+    return nullptr;
+  }
 
   len = this->oid_len_;
   return this->oid_;
@@ -534,11 +567,15 @@ GIOP_Buffer::target_oid (size_t &len)
 const char *
 GIOP_Buffer::operation ()
 {
-  if (octets_ == 0)
-    return 0;
+  if (octets_ == nullptr)
+  {
+    return nullptr;
+  }
 
   if (!this->header_parsed_)
+  {
     this->header_parsed_ = this->parse_header();
+  }
 
   return this->opname_;
 }
@@ -546,15 +583,17 @@ GIOP_Buffer::operation ()
 ACE_InputCDR &
 GIOP_Buffer::payload ()
 {
-  if (octets_ != 0 && !this->header_parsed_)
+  if (octets_ != nullptr && !this->header_parsed_)
+  {
     this->header_parsed_ = this->parse_header();
+  }
   return *this->cdr_;
 }
 
 bool
 GIOP_Buffer::has_octets () const
 {
-  return (octets_ != 0);
+  return (octets_ != nullptr);
 }
 
 bool
@@ -586,12 +625,12 @@ void
 GIOP_Buffer::reset ()
 {
   this->octets_ = 0;
-  this->wr_pos_ = 0;
+  this->wr_pos_ = nullptr;
   this->buffer_size_ = 0;
   this->payload_size_ = 0;
   this->buffer_lost_ = true;
   this->header_parsed_ = false;
-  this->opname_ = 0;
+  this->opname_ = nullptr;
 }
 
 void

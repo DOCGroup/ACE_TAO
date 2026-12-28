@@ -1,12 +1,7 @@
-// -*- C -*-
-
-// ===================================================================
 /**
  *  @file ZIOP_Policy_i.h
- *
  *  @author Johnny Willemsen - jwillemsen@remedy.nl
  */
-// ===================================================================
 
 #ifndef TAO_ZIOP_POLICY_I_H
 #define TAO_ZIOP_POLICY_I_H
@@ -41,33 +36,31 @@ class CompressorIdLevelListPolicy
 public:
   CompressorIdLevelListPolicy ();
 
-  /// Constructor.
-  CompressorIdLevelListPolicy (const ::Compression::CompressorIdLevelList& val);
+  explicit CompressorIdLevelListPolicy (::Compression::CompressorIdLevelList const &val);
 
-  /// Copy constructor.
-  CompressorIdLevelListPolicy (const CompressorIdLevelListPolicy &rhs);
+  CompressorIdLevelListPolicy (CompressorIdLevelListPolicy const& rhs);
 
   /// Returns a copy of this CompressorIdLevelListPolicy.
-  virtual CompressorIdLevelListPolicy *clone () const;
+  CompressorIdLevelListPolicy *clone () const;
 
-  virtual ::Compression::CompressorIdLevelList * compressor_ids ();
+  ::Compression::CompressorIdLevelList * compressor_ids () override;
 
-  virtual CORBA::PolicyType policy_type ();
+  CORBA::PolicyType policy_type () override;
 
-  virtual CORBA::Policy_ptr copy ();
+  CORBA::Policy_ptr copy () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual TAO_Cached_Policy_Type _tao_cached_type () const;
+  TAO_Cached_Policy_Type _tao_cached_type () const override;
 
-  // Returns the scope at which this policy can be applied. See orbconf.h.
-  TAO_Policy_Scope _tao_scope () const;
+  /// Returns the scope at which this policy can be applied. See orbconf.h.
+  TAO_Policy_Scope _tao_scope () const override;
 
   /// This method writes a CDR representation of the current object.
-  CORBA::Boolean _tao_encode (TAO_OutputCDR &out_cdr);
+  CORBA::Boolean _tao_encode (TAO_OutputCDR &out_cdr) override;
 
   /// This method reads the object state from a CDR representation.
-  CORBA::Boolean _tao_decode (TAO_InputCDR &in_cdr);
+  CORBA::Boolean _tao_decode (TAO_InputCDR &in_cdr) override;
 
 private:
   /// The attribute
@@ -84,40 +77,38 @@ class CompressionEnablingPolicy
   , public virtual ::CORBA::LocalObject
 {
 public:
-  CompressionEnablingPolicy ();
+  CompressionEnablingPolicy () = default;
 
-  /// Constructor.
-  CompressionEnablingPolicy (const ::CORBA::Boolean val);
+  explicit CompressionEnablingPolicy (::CORBA::Boolean val);
 
-  /// Copy constructor.
-  CompressionEnablingPolicy (const CompressionEnablingPolicy &rhs);
+  CompressionEnablingPolicy (CompressionEnablingPolicy const& rhs);
 
   /// Returns a copy of this CompressionEnablingPolicy.
-  virtual CompressionEnablingPolicy *clone () const;
+  CompressionEnablingPolicy *clone () const;
 
-  /// = The ZIOP::BidirectionalPolicy methods
-  virtual ::CORBA::Boolean compression_enabled ();
+  /// The compression-enabled policy methods.
+  ::CORBA::Boolean compression_enabled () override;
 
-  virtual CORBA::PolicyType policy_type ();
+  CORBA::PolicyType policy_type () override;
 
-  virtual CORBA::Policy_ptr copy ();
+  CORBA::Policy_ptr copy () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual TAO_Cached_Policy_Type _tao_cached_type () const;
+  TAO_Cached_Policy_Type _tao_cached_type () const override;
 
-  // Returns the scope at which this policy can be applied. See orbconf.h.
-  TAO_Policy_Scope _tao_scope () const;
+  /// Returns the scope at which this policy can be applied. See orbconf.h.
+  TAO_Policy_Scope _tao_scope () const override;
 
   /// This method writes a CDR representation of the current object.
-  CORBA::Boolean _tao_encode (TAO_OutputCDR &out_cdr);
+  CORBA::Boolean _tao_encode (TAO_OutputCDR &out_cdr) override;
 
   /// This method reads the object state from a CDR representation.
-  CORBA::Boolean _tao_decode (TAO_InputCDR &in_cdr);
+  CORBA::Boolean _tao_decode (TAO_InputCDR &in_cdr) override;
 
 private:
   /// The attribute
-  ::CORBA::Boolean value_;
+  ::CORBA::Boolean value_ {};
 };
 
 /**
@@ -130,25 +121,23 @@ class CompressionLowValuePolicy
   , public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
-  CompressionLowValuePolicy (const ::CORBA::ULong val);
+  explicit CompressionLowValuePolicy (::CORBA::ULong val);
 
-  /// Copy constructor.
-  CompressionLowValuePolicy (const CompressionLowValuePolicy &rhs);
+  CompressionLowValuePolicy (CompressionLowValuePolicy const& rhs);
 
   /// Returns a copy of this CompressionLowValuePolicy.
-  virtual CompressionLowValuePolicy *clone () const;
+  CompressionLowValuePolicy *clone () const;
 
-  /// = The ZIOP::BidirectionalPolicy methods
-  virtual ::CORBA::ULong low_value ();
+  /// Returns the low compression threshold.
+  ::CORBA::ULong low_value () override;
 
-  virtual CORBA::PolicyType policy_type ();
+  CORBA::PolicyType policy_type () override;
 
-  virtual CORBA::Policy_ptr copy ();
+  CORBA::Policy_ptr copy () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual TAO_Cached_Policy_Type _tao_cached_type () const;
+  TAO_Cached_Policy_Type _tao_cached_type () const override;
 
 private:
   /// The attribute
@@ -165,24 +154,22 @@ class CompressionMinRatioPolicy
   , public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
-  CompressionMinRatioPolicy (const ::Compression::CompressionRatio val);
+  explicit CompressionMinRatioPolicy (::Compression::CompressionRatio val);
 
-  /// Copy constructor.
-  CompressionMinRatioPolicy (const CompressionMinRatioPolicy &rhs);
+  CompressionMinRatioPolicy (CompressionMinRatioPolicy const& rhs);
 
   /// Returns a copy of this CompressionMinRatioPolicy.
-  virtual CompressionMinRatioPolicy *clone () const;
+  CompressionMinRatioPolicy *clone () const;
 
-  virtual ::Compression::CompressionRatio ratio ();
+  ::Compression::CompressionRatio ratio () override;
 
-  virtual CORBA::PolicyType policy_type ();
+  CORBA::PolicyType policy_type () override;
 
-  virtual CORBA::Policy_ptr copy ();
+  CORBA::Policy_ptr copy () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual TAO_Cached_Policy_Type _tao_cached_type () const;
+  TAO_Cached_Policy_Type _tao_cached_type () const override;
 
 private:
   /// The attribute
@@ -198,5 +185,4 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 
 #include /**/ "ace/post.h"
 #endif /* TAO_BIDIR_POLICY_I_H */
-
 

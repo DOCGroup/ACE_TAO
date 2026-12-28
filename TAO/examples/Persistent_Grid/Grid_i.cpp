@@ -1,7 +1,4 @@
-// -*- C++ -*-
 #include "Grid_i.h"
-
-// Default constructor.
 
 Grid_i::Grid_i ()
   : width_ (0),
@@ -10,8 +7,6 @@ Grid_i::Grid_i ()
 {
   //no-op
 }
-
-//  Constructor.
 
 Grid_i::Grid_i (CORBA::Short x,
                 CORBA::Short y,
@@ -25,7 +20,7 @@ Grid_i::Grid_i (CORBA::Short x,
   // it has already been created. In such a case we just get that
   // memory and assign it to array_
 
-  void *tmp_array (0);
+  void *tmp_array {};
 
   if (mem_pool->find ("Array", tmp_array) != -1)
     {
@@ -40,26 +35,16 @@ Grid_i::Grid_i (CORBA::Short x,
 
       if (array_ != 0)
         {
-          for (int ctr = 0; ctr < y; ctr++)
+          for (int ctr = 0; ctr < y; ++ctr)
             {
               ACE_ALLOCATOR (array_[ctr],
                              static_cast<CORBA::Long *> (mem_pool->malloc (x *
-                                                                sizeof (CORBA::Long ))));
-
-              //array_[ctr] = (CORBA::Long *)mem_pool->malloc (x *
-              //                                            sizeof (CORBA::Long));
+                                                                sizeof (CORBA::Long))));
             }
 
           mem_pool->bind ("Array", array_);
         }
     }
-
-}
-
-// Default destructor.
-
-Grid_i::~Grid_i ()
-{
 }
 
 //  Set a value in the grid.
@@ -73,9 +58,13 @@ Grid_i::set (CORBA::Short x,
       || y < 0
       || x >= width_
       || y >= height_)
-    throw Grid::RANGE_ERROR ();
+    {
+      throw Grid::RANGE_ERROR ();
+    }
   else
+  {
     array_[x][y] = value;
+  }
 }
 
 //  Get a value from  the grid.
@@ -88,9 +77,13 @@ Grid_i::get (CORBA::Short x,
       || y < 0
       || x >= width_
       || y >= height_)
-    throw Grid::RANGE_ERROR ();
+    {
+      throw Grid::RANGE_ERROR ();
+    }
   else
+  {
     return array_[x][y];
+  }
 }
 
 // Access methods.
@@ -124,10 +117,11 @@ void
 Grid_i::destroy ( )
 {
   // Delete the array.
-  for (int i = 0; i < height_; i++)
-    this->pool_t_->free (array_[i]);
+  for (int i = 0; i < height_; ++i)
+    {
+      this->pool_t_->free (array_[i]);
+    }
 
-  //  delete [] array_;
   this->pool_t_->free (array_);
 
   ACE_DEBUG ((LM_DEBUG,
@@ -140,7 +134,6 @@ Grid_i::set_pool (pool_t *pool)
 {
   this->pool_t_ = pool;
 }
-// Constructor
 
 Grid_Factory_i::Grid_Factory_i ()
   : orb_ (0),
@@ -148,8 +141,6 @@ Grid_Factory_i::Grid_Factory_i ()
     pool_t_ (0)
 {
 }
-
-// Destructor
 
 Grid_Factory_i::~Grid_Factory_i ()
 {
@@ -167,11 +158,15 @@ Grid_Factory_i::make_grid (CORBA::Short width,
 
   // Set a default value for width.
   if (width <= 0)
+  {
     width = Grid_Factory::DEFAULT_WIDTH;
+  }
 
   // Set a default value for height.
   if (height <= 0)
+  {
     height = Grid_Factory::DEFAULT_HEIGHT;
+  }
 
   // Get a memory pool
   ACE_NEW_THROW_EX (pool_t_,
@@ -220,15 +215,17 @@ Grid_Factory_i::shutdown ()
 void
 Grid_Factory_i::cleanup ()
 {
-  const char *name = "Array";
+  char const * const name = "Array";
 
   if (this->pool_t_->unbind (name) == -1)
-    ACE_DEBUG ((LM_DEBUG,
-                "\n Failed to unbind "));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "\n Failed to unbind "));
+    }
 }
 
 void
-Grid_Factory_i::pool_name (const ACE_TCHAR *name)
+Grid_Factory_i::pool_name (ACE_TCHAR const *name)
 {
   this->pool_name_ = ACE_OS::strdup (name);
 }

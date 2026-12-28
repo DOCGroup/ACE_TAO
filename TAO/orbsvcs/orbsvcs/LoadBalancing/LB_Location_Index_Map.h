@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=======================================================================
 /**
- *  @file    LB_Location_Index_Map.h
- *
+ *  @file LB_Location_Index_Map.h
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=======================================================================
-
 
 #ifndef TAO_LB_LOCATION_INDEX_MAP_H
 #define TAO_LB_LOCATION_INDEX_MAP_H
@@ -28,12 +22,12 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /// Location index map.
-typedef ACE_Hash_Map_Manager_Ex<
+using TAO_LB_Location_Index_Map = ACE_Hash_Map_Manager_Ex<
   PortableGroup::ObjectGroupId,
   CORBA::ULong,
   ACE_Hash<ACE_UINT64>,
   ACE_Equal_To<ACE_UINT64>,
-  ACE_Null_Mutex> TAO_LB_Location_Index_Map;
+  ACE_Null_Mutex>;
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

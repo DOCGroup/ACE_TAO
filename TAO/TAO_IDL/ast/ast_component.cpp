@@ -18,10 +18,10 @@ AST_Component::NT = AST_Decl::NT_component;
 
 AST_Component::AST_Component (UTL_ScopedName *n,
                               AST_Component *base_component,
-                              AST_Type **supports,
+                              AST_Type_List const& supports,
                               long n_supports,
-                              AST_Interface **supports_flat,
-                              long n_supports_flat)
+                              AST_Interface_List const& supports_flat,
+                              size_t n_supports_flat)
   : COMMON_Base (false,
                  false),
     AST_Decl (AST_Decl::NT_component,
@@ -46,19 +46,18 @@ AST_Component::AST_Component (UTL_ScopedName *n,
     }
 }
 
-AST_Component::~AST_Component ()
-{
-}
+AST_Component::~AST_Component () = default;
 
 void
 AST_Component::redefine (AST_Interface *from)
 {
-  AST_Component *c = dynamic_cast<AST_Component*> (from);
+  AST_Component * const c = dynamic_cast<AST_Component*> (from);
 
   if (c == nullptr)
     {
-      idl_global->err ()->redef_error (from->local_name ()->get_string (),
-                                       this->local_name ()->get_string ());
+      idl_global->err ()->redef_error (
+        from->local_name ()->get_string (),
+        this->local_name ()->get_string ());
       return;
     }
 
@@ -72,7 +71,7 @@ AST_Decl *
 AST_Component::look_in_inherited (UTL_ScopedName *e,
                                   bool full_def_only)
 {
-  AST_Decl *d = nullptr;
+  AST_Decl *d {};
 
   if (this->pd_base_component != nullptr)
     {
@@ -90,9 +89,8 @@ AST_Decl *
 AST_Component::look_in_supported (UTL_ScopedName *e,
                                   bool full_def_only)
 {
-  AST_Decl *d = nullptr;
-  AST_Type **is = nullptr;
-  long nis = -1;
+  AST_Decl *d {};
+  AST_Type_List const& supported = this->supports ();
 
   // Can't look in an interface which was not yet defined.
   if (!this->is_defined ())
@@ -103,17 +101,15 @@ AST_Component::look_in_supported (UTL_ScopedName *e,
 
   // OK, loop through supported interfaces.
 
-  for (nis = this->n_supports (), is = this->supports ();
-       nis > 0;
-       nis--, is++)
+  for (size_t j {}; j < supported.size (); ++j)
     {
-      if ((*is)->node_type () == AST_Decl::NT_param_holder)
+      if (supported[j]->node_type () == AST_Decl::NT_param_holder)
         {
           continue;
         }
 
       AST_Interface *i =
-        dynamic_cast<AST_Interface*> (*is);
+        dynamic_cast<AST_Interface*> (supported[j]);
 
       d = (i)->lookup_by_name_r (e, full_def_only);
 
@@ -132,7 +128,7 @@ AST_Component::base_component () const
   return this->pd_base_component;
 }
 
-AST_Type **
+AST_Type_List const&
 AST_Component::supports () const
 {
   return this->inherits ();
@@ -184,7 +180,7 @@ AST_Component::dump (ACE_OSTREAM_TYPE &o)
     {
       this->dump_i (o, "supports ");
 
-      for (long i = 0; i < this->pd_n_inherits; ++i)
+      for (long i {}; i < this->pd_n_inherits; ++i)
         {
           this->pd_inherits[i]->local_name ()->dump (o);
 
@@ -249,22 +245,5 @@ AST_Mirror_Port *
 AST_Component::fe_add_mirror_port (AST_Mirror_Port *p)
 {
   return dynamic_cast<AST_Mirror_Port*> (this->fe_add_ref_decl (p));
-}
-
-int
-AST_Component::be_add_uses (AST_Uses *i,
-                            AST_Uses *ix)
-{
-  // Add it to scope.
-  this->add_to_scope (i,
-                      ix);
-
-  // Add it to set of locally referenced symbols.
-  this->add_to_referenced (i,
-                           false,
-                           i->local_name (),
-                           ix);
-
-  return 0;
 }
 

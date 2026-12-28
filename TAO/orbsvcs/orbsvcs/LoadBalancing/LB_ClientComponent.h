@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file LB_ClientComponent.h
- *
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef TAO_LB_CLIENTCOMPONENT_H
 #define TAO_LB_CLIENTCOMPONENT_H
@@ -41,10 +36,10 @@ class TAO_LoadBalancing_Export TAO_LB_ClientComponent
 {
 public:
   /// Initializes object when dynamic linking occurs.
-  virtual int init (int argc, ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR * argv[]) override;
 
   /// Terminates object when dynamic unlinking occurs.
-  virtual int fini ();
+  int fini () override;
 
 protected:
   /// Register the LB_ClientComponent's ORBInitializer.
@@ -56,7 +51,6 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_LoadBalancing, TAO_LB_ClientComponent)
 ACE_STATIC_SVC_REQUIRE (TAO_LB_ClientComponent)
 ACE_FACTORY_DECLARE (TAO_LoadBalancing, TAO_LB_ClientComponent)
-
 
 #include /**/ "ace/post.h"
 

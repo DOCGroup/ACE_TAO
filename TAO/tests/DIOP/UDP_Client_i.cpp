@@ -4,7 +4,6 @@
 
 // This is the interface program that accesses the remote object
 
-// Constructor.
 UDP_Client_i::UDP_Client_i (CORBA::ORB_ptr orb,
                             UDP_ptr udp,
                             UDP_ptr udpHandler,
@@ -18,7 +17,6 @@ UDP_Client_i::UDP_Client_i (CORBA::ORB_ptr orb,
 {
 }
 
-//Destructor.
 UDP_Client_i::~UDP_Client_i ()
 {
   //no-op
@@ -39,12 +37,11 @@ UDP_Client_i::svc ()
 
   try
     {
-      CORBA::String_var corba_client_name =
-        CORBA::string_dup (client_name.c_str ());
+      CORBA::String_var const corba_client_name = CORBA::string_dup (client_name.c_str ());
 
       for (ACE_UINT32 i = 0;
            i < iterations_;
-           i++)
+           ++i)
         {
           udp_->invoke (corba_client_name.in (),
                         udpHandler_.inout (),
@@ -60,7 +57,7 @@ UDP_Client_i::svc ()
         }
 
       // shut down remote ORB
-      for (int c = 0; c < 10; ++c)
+      for (int c {}; c < 10; ++c)
         udp_->shutdown ();
 
       ACE_Time_Value tv (0, 500); // 50ms
@@ -70,12 +67,11 @@ UDP_Client_i::svc ()
           // in the main thread.
       orb_->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("\tException");
       return -1;
     }
-
 
   return 0;
 }

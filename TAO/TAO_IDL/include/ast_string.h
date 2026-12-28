@@ -68,44 +68,46 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 #include "ast_concrete_type.h"
 #include "utl_scoped_name.h"
 
+#include <cstddef>
+#include <memory>
+
 class AST_Expression;
 
-// Representation of string declaration.
-// A string type is represented by a maximum size.
-
+/// Represents a string type by its maximum size.
 class TAO_IDL_FE_Export AST_String : public virtual AST_ConcreteType
 {
 public:
+  AST_String () = delete;
   AST_String (AST_Decl::NodeType nt,
               UTL_ScopedName *n,
               AST_Expression *max_size,
-              long wide = 1);
-
-  virtual ~AST_String ();
+              size_t wide = 1);
+  ~AST_String () override;
+  AST_String (AST_String const &) = delete;
+  AST_String (AST_String &&) = delete;
+  AST_String &operator= (AST_String const &) = delete;
+  AST_String &operator= (AST_String &&) = delete;
 
   // Data Accessors.
-  AST_Expression *max_size ();
-  long width ();
+  AST_Expression *max_size () const;
+  size_t width () const;
 
-  // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &o);
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
-  // Cleanup.
-  virtual void destroy ();
+  void destroy () override;
 
   static AST_Decl::NodeType const NT;
 
 private:
   // Data.
 
-  AST_Expression *pd_max_size;
-  // String maximum size.
+  /// String maximum size.
+  std::unique_ptr<AST_Expression> pd_max_size;
 
-  long pd_width;
-  // Width of string.
+  /// Width of the string.
+  size_t pd_width;
 };
 
 #endif           // _AST_STRING_AST_STRING_HH

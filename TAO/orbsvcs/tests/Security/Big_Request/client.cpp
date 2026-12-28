@@ -1,4 +1,5 @@
 #include "TX_ObjectC.h"
+#include <cstring>
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_string.h"
 #include "ace/Get_Opt.h"
@@ -13,8 +14,8 @@ bool shutdown_server = false;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:i:d:x"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:i:d:x"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -44,12 +45,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
                           -1);
       }
 
-  // Indicates successful parsing of the command line
   return 0;
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -57,18 +57,21 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       env += cert_file;
       ACE_OS::putenv (env.c_str ());
 
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (::parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
-      CORBA::Object_var obj =
-        orb->string_to_object (ior);
+      CORBA::Object_var const obj = orb->string_to_object (ior);
 
       if (CORBA::is_nil (obj.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "ERROR: Nil server object reference\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "ERROR: Nil server object reference\n"),
+                            -1);
+        }
 
       TX_Object_var txObject =
         TX_Object::_narrow (obj.in ());
@@ -85,7 +88,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           data_input[i] = i % 9;
         }
 
-      for (int iteration = 0; iteration < number_iterations; ++iteration)
+      for (int iteration {}; iteration < number_iterations; ++iteration)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Sending octet sequence of length:\t%u\n",
@@ -101,11 +104,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       "Received octet sequence of length:\t%u\n",
                       data_output->length ()));
 
-          // Sanity check
           if (data_output->length () != len
-              || ACE_OS::memcmp (data_input.get_buffer (),
-                                 data_output->get_buffer (),
-                                 len) != 0)
+              || std::memcmp (data_input.get_buffer (), data_output->get_buffer (), len) != 0)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  "ERROR: Received octet sequence does not match "
@@ -121,16 +121,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("ERROR");
-
       return -1;
     }
 
   ACE_DEBUG ((LM_DEBUG,
               "\n"
               "SSLIOP Big_Request test passed.\n"));
-
   return 0;
 }

@@ -1,6 +1,6 @@
-// -*- C++ -*-
 // This is needed on LynxOS 4.0 with GCC 2.95
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
 #include <openssl/crypto.h>
 
@@ -14,7 +14,7 @@ TAO::SSLIOP::_duplicate (T * st)
   // OpenSSL provides no structure-specific functions to increase the
   // reference count on the structure it defines, so we do it
   // manually.
-  if (st != 0)
+  if (st != nullptr)
   {
     TAO::SSLIOP::OpenSSL_traits<T>::_duplicate(st);
   }
@@ -35,11 +35,8 @@ TAO::SSLIOP::release (T * st)
   TAO::SSLIOP::OpenSSL_traits<T>::release (st);
 }
 
-// -------------------------------------------------------------------
-
 template <typename T> ACE_INLINE
 TAO::SSLIOP::OpenSSL_st_var<T>::OpenSSL_st_var ()
-  : st_ (0)
 {
 }
 
@@ -81,7 +78,7 @@ template <typename T> ACE_INLINE TAO::SSLIOP::OpenSSL_st_var<T> &
 TAO::SSLIOP::OpenSSL_st_var<T>::operator= (
   TAO::SSLIOP::OpenSSL_st_var<T> const & st)
 {
-  if (this != &st)
+  if (this != std::addressof (st))
     {
       TAO::SSLIOP::OpenSSL_traits<T>::release (this->st_);
       this->st_ = TAO::SSLIOP::OpenSSL_traits<T>::_duplicate (st.ptr ());
@@ -93,7 +90,7 @@ TAO::SSLIOP::OpenSSL_st_var<T>::operator= (
 template <typename T> ACE_INLINE TAO::SSLIOP::OpenSSL_st_var<T> &
 TAO::SSLIOP::OpenSSL_st_var<T>::operator= (T const & st)
 {
-  if (this->st_ != &st)
+  if (this->st_ != std::addressof (st))
     {
       TAO::SSLIOP::OpenSSL_traits<T>::release (this->st_);
       this->st_ = TAO::SSLIOP::OpenSSL_traits<T>::copy (st);
@@ -142,7 +139,7 @@ template <typename T> ACE_INLINE T *&
 TAO::SSLIOP::OpenSSL_st_var<T>::out ()
 {
   TAO::SSLIOP::OpenSSL_traits<T>::release (this->st_);
-  this->st_ = 0;
+  this->st_ = nullptr;
   return this->st_;
 }
 
@@ -151,7 +148,7 @@ TAO::SSLIOP::OpenSSL_st_var<T>::_retn ()
 {
   // Yield ownership of the OpenSSL structure.
   T * st = this->st_;
-  this->st_ = 0;
+  this->st_ = nullptr;
   return st;
 }
 

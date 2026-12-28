@@ -1,7 +1,5 @@
-
-
 In this example SENDER sends a number (defined in Protocol.h, 10000
-by default) of messages  to the multicast group. Each message has
+by default) of messages to the multicast group. Each message has
 an application-level sequence number. RECEIVER tries to receive them
 and checks for damaged, lost, and reordered messages. Since reliable
 multicast is used there should be no damaged or reordered messages.

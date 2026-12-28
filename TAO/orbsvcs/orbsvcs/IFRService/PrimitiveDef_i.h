@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    PrimitiveDef_i.h
- *
- *  PrimitiveDef servant class.
- *
+ *  @file PrimitiveDef_i.h
+ *  @brief PrimitiveDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_PRIMITIVEDEF_I_H
 #define TAO_PRIMITIVEDEF_I_H
@@ -39,26 +31,24 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IFRService_Export TAO_PrimitiveDef_i : public virtual TAO_IDLType_i
 {
 public:
-  /// Constructor.
-  TAO_PrimitiveDef_i (TAO_Repository_i *repo);
+  explicit TAO_PrimitiveDef_i (TAO_Repository_i *repo);
 
-  /// Destructor.
-  virtual ~TAO_PrimitiveDef_i ();
+  ~TAO_PrimitiveDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 
   /// May not be called on a primitive kind - raises BAD_INV_ORDER.
-  virtual void destroy ();
+  void destroy () override;
 
   /// Must implement this here because it's pure virtual in the
   /// base class.
-  virtual void destroy_i ();
+  void destroy_i () override;
 
   /// From IDLType_i's pure virtual function.
-  virtual CORBA::TypeCode_ptr type ();
+  CORBA::TypeCode_ptr type () override;
 
-  virtual CORBA::TypeCode_ptr type_i ();
+  CORBA::TypeCode_ptr type_i () override;
 
   virtual CORBA::PrimitiveKind kind ();
 

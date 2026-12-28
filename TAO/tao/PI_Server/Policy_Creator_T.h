@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file Policy_Creator_T.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
 
 #ifndef TAO_PORTABLESERVER_POLICY_CREATOR_T_H
 #define TAO_PORTABLESERVER_POLICY_CREATOR_T_H
@@ -27,14 +22,12 @@ namespace TAO
   namespace Portable_Server
   {
     template <class POLICYTYPE, typename POLICYVALUE>
-    void create_policy (
-        POLICYTYPE *& policy,
-        POLICYVALUE &value,
-        const CORBA::Any& val
-        )
+    void create_policy (POLICYTYPE *&policy, POLICYVALUE &value, CORBA::Any const &val)
     {
-      if ((val >>= value) == 0)
-        throw CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
+      if (!(val >>= value))
+        {
+          throw CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
+        }
 
       ACE_NEW_THROW_EX (policy,
                         POLICYTYPE (value),

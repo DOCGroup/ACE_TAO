@@ -11,11 +11,9 @@
 
 #include "PortableGroup_Simple_DS.idl"
 
-
 #pragma prefix "omg.org"
 
-
-// These have been moved to the file IOP.pidl
+/// These have been moved to the file IOP.pidl
 module FT
 {
   /// FTDomainId's are denoted as strings
@@ -130,6 +128,5 @@ module FT
   local interface HeartbeatEnabledPolicy : CORBA::Policy {
     readonly attribute boolean heartbeat_enabled_policy_value;
   };
-
 };
 #endif /*TAO_FT_CORBA_ORB_IDL*/

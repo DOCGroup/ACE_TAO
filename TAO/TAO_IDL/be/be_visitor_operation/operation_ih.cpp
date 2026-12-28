@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    operation_ih.cpp
- *
- *  Visitor generating code for Operation in the implementation header
- *
+ *  @file operation_ih.cpp
+ *  @brief Visitor generating code for Operation in the implementation header
  *  @author Yamuna Krishnamurthy (yamuna@cs.wustl.edu)
  */
-//=============================================================================
 
 #include "operation.h"
 
@@ -16,9 +11,7 @@ be_visitor_operation_ih::be_visitor_operation_ih (be_visitor_context *ctx)
 {
 }
 
-be_visitor_operation_ih::~be_visitor_operation_ih ()
-{
-}
+be_visitor_operation_ih::~be_visitor_operation_ih () = default;
 
 int
 be_visitor_operation_ih::visit_operation (be_operation *node)
@@ -29,7 +22,7 @@ be_visitor_operation_ih::visit_operation (be_operation *node)
       return 0;
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
   this->ctx_->node (node);
 
   *os << be_nl_2;
@@ -87,5 +80,4 @@ be_visitor_operation_ih::visit_operation (be_operation *node)
 
   return 0;
 }
-
 

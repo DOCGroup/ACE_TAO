@@ -1,8 +1,6 @@
-
-
 This is an short example to show how to integrate TAO and MFC base GUI
-applications.  The server is an MFC-based GUI application, which
-spawns an additional thread to invoke the ORBs event queue.  The
+applications. The server is an MFC-based GUI application, which
+spawns an additional thread to invoke the ORBs event queue. The
 client is a Win32 console application.
 
 The following are the steps used to integrate a Win32-GUI application
@@ -63,6 +61,3 @@ Step 5: Overwrite the default destructor of the Application-Class
 Have fun,
 
 	Martin Botzler <martin.botzler@mchp.siemens.de>
-
-
-

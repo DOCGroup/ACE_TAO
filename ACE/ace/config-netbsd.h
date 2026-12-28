@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 #ifndef ACE_CONFIG_H
 #define ACE_CONFIG_H
 
@@ -24,7 +23,8 @@
 #define ACE_HAS_CLOCK_GETTIME 1
 #define ACE_HAS_SETTIMEOFDAY 1
 #define ACE_HAS_GETTIMEOFDAY 1
-#define ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R 1
+#define ACE_HAS_2_PARAM_ASCTIME_R
+#define ACE_HAS_2_PARAM_CTIME_R
 #define ACE_HAS_3_PARAM_WCSTOK 1
 #define ACE_HAS_4_4BSD_SENDMSG_RECVMSG 1
 #define ACE_HAS_ALT_CUSERID 1
@@ -38,7 +38,6 @@
 #define ACE_HAS_GETRUSAGE 1
 #define ACE_HAS_GETRUSAGE_PROTOTYPE 1
 #define ACE_HAS_GPERF 1
-#define ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT 1
 #define ACE_HAS_IP_MULTICAST 1
 #define ACE_HAS_MSG 1
 #define ACE_HAS_NONCONST_SELECT_TIMEVAL 1
@@ -142,7 +141,3 @@
 #endif
 
 #endif  /* ACE_CONFIG_H */
-
-// Local Variables:
-// mode:C++
-// End:

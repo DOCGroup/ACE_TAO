@@ -1,9 +1,7 @@
-
-
 	Performance tests for the real-time event channel.
 
 This directory contains several tests to measure the performance of
-the real-time event channel.  Remember to compile ACE and TAO with
+the real-time event channel. Remember to compile ACE and TAO with
 optimizations enabled when running this tests.
 
 	Here are some canonical test configurations:
@@ -35,14 +33,12 @@ $ Throughput -ORBsvcconf ec.st.conf -burstsize 100000 -burstcount 1 \
 $ Throughput -ORBsvcconf ec.st.conf -burstsize 100000 -burstcount 1 \
   -consumers 4 -suppliers 4 -consumers_tshift 0 -suppliers_tshift 0
 
-
 # Measure the time required to connect the 100 consumers and 100
 # suppliers, inserting one supplier first and then one supplier.
 # Try -connection_order "consumers" or "suppliers"
 
 $ Connect -ORBsvcconf ec.st.conf -consumers 100 -suppliers 100 \
   -connection_order interleaved
-
 
 NOTES
 

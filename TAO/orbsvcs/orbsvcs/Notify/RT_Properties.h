@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
  *  @file RT_Properties.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -28,10 +25,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RT_Notify_Export TAO_Notify_RT_Properties
 {
 public:
-  /// Constructor
   TAO_Notify_RT_Properties ();
 
-  /// Destructor
   ~TAO_Notify_RT_Properties ();
 
   /// Return singleton instance of this class.
@@ -52,9 +47,9 @@ protected:
 };
 
 /**
- * @todo Remove this legacy TAO_Notify_RT_Properties typedef.
+ * @todo Remove this legacy TAO_Notify_RT_Properties alias.
  */
-typedef TAO_Notify_RT_Properties TAO_Notify_RT_PROPERTIES;
+using TAO_Notify_RT_PROPERTIES = TAO_Notify_RT_Properties;
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

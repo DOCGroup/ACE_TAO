@@ -1,4 +1,3 @@
-
 #ifndef HELLO_H
 #define HELLO_H
 #include /**/ "ace/pre.h"
@@ -11,19 +10,20 @@
       public virtual POA_Test::HelloAgain
   {
   public:
-    /// Constructor
-    HelloAgain(CORBA::ORB_ptr orb,
+    HelloAgain (CORBA::ORB_ptr orb,
            ACE_thread_t thr_id);
+    HelloAgain (HelloAgain const &) = delete;
+    HelloAgain (HelloAgain &&) = delete;
+    HelloAgain &operator= (HelloAgain const &) = delete;
+    HelloAgain &operator= (HelloAgain &&) = delete;
 
     // = The skeleton methods
-    virtual char * get_string_again ();
-    virtual char * get_string ();
-    virtual void shutdown ();
+    char *get_string_again () override;
+    char *get_string () override;
+    void shutdown () override;
 
-
-  private:
-    /// Use an ORB reference to convert strings to objects and shutdown
-    /// the application.
+private:
+  /// ORB used to shut down the application.
     CORBA::ORB_var orb_;
     ACE_thread_t thr_id_;
   };

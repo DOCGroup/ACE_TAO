@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 #ifndef TAO_NOTIFY_DELIVERY_REQUEST_H
 #define TAO_NOTIFY_DELIVERY_REQUEST_H
 #include /**/ "ace/pre.h"
@@ -24,15 +23,15 @@ namespace TAO_Notify
 // in this header
 class Delivery_Request;
 /// A reference-counted smart pointer to a Delivery_Request.
-typedef ACE_Strong_Bound_Ptr<Delivery_Request, TAO_SYNCH_MUTEX> Delivery_Request_Ptr;
+using Delivery_Request_Ptr = ACE_Strong_Bound_Ptr<Delivery_Request, TAO_SYNCH_MUTEX>;
 
-typedef ACE_Unbounded_Queue<Delivery_Request_Ptr> Delivery_Request_Queue;
+using Delivery_Request_Queue = ACE_Unbounded_Queue<Delivery_Request_Ptr>;
 
 // Forward declarations of TAO_Notify classes/pointers/collections referenced
 // in this header
 
 class Routing_Slip;
-typedef ACE_Strong_Bound_Ptr<Routing_Slip, TAO_SYNCH_MUTEX> Routing_Slip_Ptr;
+using Routing_Slip_Ptr = ACE_Strong_Bound_Ptr<Routing_Slip, TAO_SYNCH_MUTEX>;
 
 /// \brief Represents a request to deliver an event to a particular destination.
 ///
@@ -47,7 +46,7 @@ public:
   /// Normal constructor
   /// \param routing_slip the routing slip that owns this Delivery Request.
   /// \param request_id an id that identifies this Delivery Request to the Routing Slip.
-  Delivery_Request (const Routing_Slip_Ptr & routing_slip, size_t request_id);
+  Delivery_Request (Routing_Slip_Ptr const & routing_slip, size_t request_id);
 
   /// \brief A static "factory" method for use during restart.
   ///
@@ -57,13 +56,15 @@ public:
   /// \param cdr A CDR stream from which the peristent information for this Delivery Requect can be retrieved.
   /// \return a pointer to the newly-allocated Delivery Request
   static Delivery_Request_Ptr create (
-    const Routing_Slip_Ptr & routing_slip,
+    Routing_Slip_Ptr const & routing_slip,
     size_t request_id,
     TAO_Notify_EventChannelFactory & ecf,
     TAO_InputCDR & cdr);
 
   /// a normal destructor.
   ~Delivery_Request ();
+  Delivery_Request (Delivery_Request&&) = delete;
+  Delivery_Request& operator= (Delivery_Request&&) = delete;
 
   /// \brief A method to indicate the delivery is complete.
   ///
@@ -71,10 +72,10 @@ public:
   void complete ();
 
   /// \brief An accessor method for the event associated with the Routing Slip that owns this Delivery request.
-  const TAO_Notify_Event::Ptr & event () const;
+  TAO_Notify_Event::Ptr const & event () const;
 
   /// \brief An accessor method for the routing slip that owns this request.
-  const Routing_Slip_Ptr & routing_slip ()const;
+  Routing_Slip_Ptr const & routing_slip ()const;
 
   /// \brief Capture Delivery Type for the Delivery Method
   ///
@@ -116,7 +117,7 @@ private:
 private:
   Routing_Slip_Ptr routing_slip_;
   size_t request_id_;
-  ACE_CDR::Octet delivery_type_;
+  ACE_CDR::Octet delivery_type_ {};
   IdVec destination_id_;
 };
 } // namespace

@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 /*
 ** Example program from The ACE Programmer's Guide, Chapter 8.
 ** Copyright 2003 Addison-Wesley. All Rights Reserved.
@@ -15,26 +14,29 @@
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS)
 
+// The acceptor creates each service; callbacks destroy it on terminal errors.
 class HA_Proactive_Service : public ACE_Service_Handler
 {
 public:
-  ~HA_Proactive_Service ()
-   {
-     if (this->handle () != ACE_INVALID_HANDLE)
-       ACE_OS::closesocket (this->handle ());
-   }
+  ~HA_Proactive_Service () override
+  {
+    if (this->handle () != ACE_INVALID_HANDLE)
+      {
+        ACE_OS::closesocket (this->handle ());
+      }
+  }
 
-  virtual void open (ACE_HANDLE h, ACE_Message_Block&);
+  void open (ACE_HANDLE h, ACE_Message_Block &) override;
 
-  // This method will be called when an asynchronous read
-  // completes on a stream.
-  virtual void handle_read_stream
-    (const ACE_Asynch_Read_Stream::Result &result);
+  /// This method will be called when an asynchronous read
+  /// completes on a stream.
+  void handle_read_stream
+    (const ACE_Asynch_Read_Stream::Result &result) override;
 
-  // This method will be called when an asynchronous write
-  // completes on a stream.
-  virtual void handle_write_stream
-    (const ACE_Asynch_Write_Stream::Result &result);
+  /// This method will be called when an asynchronous write
+  /// completes on a stream.
+  void handle_write_stream
+    (ACE_Asynch_Write_Stream::Result const &result) override;
 
 private:
   ACE_Asynch_Read_Stream reader_;
@@ -50,10 +52,10 @@ class HA_Proactive_Acceptor :
     public ACE_Asynch_Acceptor<HA_Proactive_Service>
 {
 public:
-  virtual int validate_connection
-    (const ACE_Asynch_Accept::Result& result,
-     const ACE_INET_Addr &remote,
-     const ACE_INET_Addr &local);
+  int validate_connection
+    (ACE_Asynch_Accept::Result const &result,
+     ACE_INET_Addr const &remote,
+     ACE_INET_Addr const &local) override;
 };
 // Listing 2
 
@@ -75,11 +77,11 @@ protected:
 class HA_Proactive_Status : public ACE_Service_Object
 {
 public:
-  // Initializes object when dynamic linking occurs.
-  virtual int init (int argc, ACE_TCHAR *argv[]);
+  /// Initializes object when dynamic linking occurs.
+  int init (int argc, ACE_TCHAR *argv[]) override;
 
-  // Terminates object when dynamic unlinking occurs.
-  virtual int fini ();
+  /// Terminates object when dynamic unlinking occurs.
+  int fini () override;
 };
 
 #endif /* __HA_PROACTIVE_STATUS_H */

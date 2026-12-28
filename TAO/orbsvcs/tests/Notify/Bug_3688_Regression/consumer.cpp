@@ -7,31 +7,31 @@ int runtime = 5; //sec
 
 
 namespace CosNotifyCommImpl{
-  class StructuredPushConsumer: public virtual POA_CosNotifyComm:: StructuredPushConsumer
+  class StructuredPushConsumer : public virtual POA_CosNotifyComm::StructuredPushConsumer
   {
   public:
     StructuredPushConsumer () : received_ (false) {};
-    virtual ~ StructuredPushConsumer () {};
+    StructuredPushConsumer (StructuredPushConsumer const&) = delete;
+    StructuredPushConsumer (StructuredPushConsumer&&) = delete;
+    StructuredPushConsumer& operator= (StructuredPushConsumer const&) = delete;
+    StructuredPushConsumer& operator= (StructuredPushConsumer&&) = delete;
+    ~ StructuredPushConsumer () override {};
 
-    void push_structured_event(
-      const CosNotification::StructuredEvent &event)
+    void push_structured_event (CosNotification::StructuredEvent const& event) override
     {
       received_ = true;
       std::cout << "Received an event...," << std::endl;
       std::cout << "event.header.fixed_header.event_type.domain_name = "
-        << event.header.fixed_header.event_type.domain_name
-        << std::endl;
+                << event.header.fixed_header.event_type.domain_name << std::endl;
       std::cout << "event.header.fixed_header.event_type.type_name = "
         << event.header.fixed_header.event_type.type_name
         << std::endl;
     };
 
-    void disconnect_structured_push_consumer()
+    void disconnect_structured_push_consumer () override
     {};
 
-    void offer_change (
-      const CosNotification::EventTypeSeq &,
-      const CosNotification::EventTypeSeq &)
+    void offer_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
     {};
 
     bool received_events ()
@@ -40,7 +40,7 @@ namespace CosNotifyCommImpl{
     };
 
   private:
-    bool received_;
+    bool received_ {};
   };
 }
 
@@ -59,14 +59,14 @@ int parse_args (int argc, ACE_TCHAR *argv[])
     default:
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("usage:  %s -t <runtime>\n"),
-                         argv [0]),
+                         argv[0]),
                         -1);
   }
 
   return 0; // successful parse
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
   try
   {
@@ -82,7 +82,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (parse_args (argc, argv) != 0)
       return 1;
 
-    poa_manager->activate();
+    poa_manager->activate ();
 
     /*Get event_channel*/
     std::cout << "Get event_channel now"  << std::endl;
@@ -133,15 +133,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNotifyFilter::Filter_var filter = dff->create_filter("EXTENDED_TCL");
 
     CosNotification::EventTypeSeq event_types(1);
-    event_types.length(2);
+    event_types.length (2);
 
     event_types[0].domain_name = CORBA::string_dup("Test_domain");
     event_types[0].type_name = CORBA::string_dup("Test_type_name");
     event_types[1].domain_name = CORBA::string_dup("DomainB");
     event_types[1].type_name = CORBA::string_dup("TypeB");
 
-    CosNotifyFilter::ConstraintExpSeq constraints(1);
-    constraints.length(1);
+    CosNotifyFilter::ConstraintExpSeq constraints (1);
+    constraints.length (1);
 
     constraints[0].event_types = event_types;
     constraints[0].constraint_expr = CORBA::string_dup(
@@ -152,10 +152,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     pps->add_filter(filter.in());
 
     std::cout << "Attached a filter to ProxyPushSupplier" << std::endl;
-    std::cout << "The filter's event_types[0].domain_name = " <<  event_types[0].domain_name << std::endl;
-    std::cout << "The filter's event_types[0].type_name = " <<  event_types[0].type_name << std::endl;
-    std::cout << "The filter's event_types[1].domain_name = " <<  event_types[1].domain_name << std::endl;
-    std::cout << "The filter's event_types[1].type_name = " <<  event_types[1].type_name << std::endl;
+    std::cout << "The filter's event_types[0].domain_name = " << event_types[0].domain_name << std::endl;
+    std::cout << "The filter's event_types[0].type_name = " << event_types[0].type_name << std::endl;
+    std::cout << "The filter's event_types[1].domain_name = " << event_types[1].domain_name << std::endl;
+    std::cout << "The filter's event_types[1].type_name = " << event_types[1].type_name << std::endl;
     std::cout << "The filter's constraint_expr=" << constraints[0].constraint_expr << std::endl;
 
     //Connecting a Supplier to a Proxy Consumer

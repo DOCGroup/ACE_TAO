@@ -1,14 +1,8 @@
-
-/* -*- c++ -*- */
-//=============================================================================
 /**
- *  @file    valuebox.h
- *
- *  Concrete visitor for the Valuebox class
- *
+ *  @file valuebox.h
+ *  @brief Concrete visitor for the Valuebox class
  *  @author Gary Maxey
  */
-//=============================================================================
 
 #include "ace/Log_Msg.h"
 

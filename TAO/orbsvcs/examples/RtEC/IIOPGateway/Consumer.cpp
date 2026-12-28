@@ -6,8 +6,8 @@
 #include "ace/Arg_Shifter.h"
 #include "ace/OS_NS_string.h"
 
-const RtecEventComm::EventSourceID MY_SOURCE_ID  = ACE_ES_EVENT_SOURCE_ANY + 1;
-const RtecEventComm::EventType     MY_EVENT_TYPE = ACE_ES_EVENT_UNDEFINED + 1;
+constexpr RtecEventComm::EventSourceID MY_SOURCE_ID = ACE_ES_EVENT_SOURCE_ANY + 1;
+constexpr RtecEventComm::EventType MY_EVENT_TYPE = ACE_ES_EVENT_UNDEFINED + 1;
 
 static const ACE_TCHAR *ecname = 0;
 
@@ -19,22 +19,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return consumer.run (argc, argv);
 }
 
-// ****************************************************************
-
-Consumer::Consumer ()
-  : event_count_ (0)
-{
-}
-
 int
 Consumer::run (int argc, ACE_TCHAR* argv[])
 {
   try
     {
       // First parse our command line options
-      if (this->parse_args(argc, argv) != 0)
+      if (this->parse_args (argc, argv) != 0)
       {
-         return -1;
+        return -1;
       }
 
       // ORB initialization boiler plate...
@@ -58,9 +51,11 @@ Consumer::run (int argc, ACE_TCHAR* argv[])
         orb->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil (naming_obj.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to get the Naming Service.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to get the Naming Service.\n"),
+                            1);
+        }
 
       CosNaming::NamingContext_var naming_context =
         CosNaming::NamingContext::_narrow (naming_obj.in ());
@@ -76,9 +71,11 @@ Consumer::run (int argc, ACE_TCHAR* argv[])
         RtecEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
 
       if (CORBA::is_nil (event_channel.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to get Event Channel.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to get Event Channel.\n"),
+                            1);
+        }
 
       // The canonical protocol to connect to the EC
       RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
@@ -95,7 +92,7 @@ Consumer::run (int argc, ACE_TCHAR* argv[])
       qos.insert (MY_SOURCE_ID,   // Source ID
                   MY_EVENT_TYPE,  // Event Type
                   0);             // handle to the rt_info
-      for (int i = 0; i < 10; i++)
+      for (int i {}; i < 10; i++)
         {
           qos.insert (MY_SOURCE_ID  + i,   // Source ID
                       MY_EVENT_TYPE + i,  // Event Type
@@ -114,7 +111,7 @@ Consumer::run (int argc, ACE_TCHAR* argv[])
       // work_pending()/perform_work() to do more interesting stuff.
       // Check the supplier for the proper way to do cleanup.
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Consumer::run");
       return 1;
@@ -123,7 +120,7 @@ Consumer::run (int argc, ACE_TCHAR* argv[])
 }
 
 void
-Consumer::push (const RtecEventComm::EventSet& events)
+Consumer::push (RtecEventComm::EventSet const &events)
 {
   if (events.length () == 0)
     {
@@ -157,7 +154,7 @@ Consumer::parse_args (int argc, ACE_TCHAR *argv[])
 
   while (arg_shifter.is_anything_left ())
     {
-      const ACE_TCHAR *arg = arg_shifter.get_current ();
+      ACE_TCHAR const *arg = arg_shifter.get_current ();
 
       if (ACE_OS::strcmp (arg, ACE_TEXT("-e")) == 0)
         {

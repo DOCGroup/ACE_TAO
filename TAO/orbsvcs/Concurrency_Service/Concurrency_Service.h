@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Concurrency_Service.h
+ *  @file Concurrency_Service.h
  *
- *    This class implements a subset of the functionality of the
+ *    @brief This class implements a subset of the functionality of the
  *    CORBA Concurrency Service.
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef _CONCURRENCY_SERVICE_H
 #define _CONCURRENCY_SERVICE_H
@@ -38,14 +34,15 @@
 class Concurrency_Service : public TAO_ORB_Manager
 {
 public:
-  /// Default Constructor.
+  Concurrency_Service (Concurrency_Service const &) = delete;
+  Concurrency_Service (Concurrency_Service &&) = delete;
+  Concurrency_Service & operator= (Concurrency_Service const &) = delete;
+  Concurrency_Service & operator= (Concurrency_Service &&) = delete;
   Concurrency_Service ();
 
   /// Constructor taking the command-line arguments.
   Concurrency_Service (int argc,
                        ACE_TCHAR **argv);
-
-  /// Destructor.
   ~Concurrency_Service ();
 
   /// Initialize the Concurrency Service with the arguments.
@@ -57,7 +54,7 @@ public:
 
 private:
   /// Parses the commandline arguments.
-  int parse_args (int argc, ACE_TCHAR** argv);
+  int parse_args (int argc, ACE_TCHAR **argv);
 
   /**
    * Initialize the name server and register the concurency server
@@ -67,14 +64,14 @@ private:
    */
   int init_naming_service ();
 
-  /// Flag to tell wheter the naming service will be used.
-  int use_naming_service_;
+  /// Flag to tell whether the naming service will be used.
+  bool use_naming_service_ {true};
 
   /// The name of the file where we output the IOR.
-  const ACE_TCHAR *ior_file_name_;
+  ACE_TCHAR const *ior_file_name_ {};
 
   /// The name of a file where the process stores its pid.
-  const ACE_TCHAR *pid_file_name_;
+  ACE_TCHAR const *pid_file_name_ {};
 
   /// The ORB manager
   TAO_ORB_Manager orb_manager_;

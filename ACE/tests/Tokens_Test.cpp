@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    Tokens_Test.cpp
+ *  @file Tokens_Test.cpp
  *
- *   This application tests the ACE Token library including local
+ *   @brief This application tests the ACE Token library including local
  *   and remote readers/writer and mutex locks, and token
  *   collections.  This is accomplished with the ACE Token Invariant
  *   utilities that allow and application to check that
@@ -16,7 +14,6 @@
  *
  *  @author Tim Harrison <harrison@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/Process.h"
@@ -31,10 +28,10 @@
 
 #if defined (ACE_HAS_THREADS) && defined (ACE_HAS_TOKENS_LIBRARY)
 
-typedef ACE_Token_Invariant_Manager TOKEN_INVARIANTS;
+using TOKEN_INVARIANTS = ACE_Token_Invariant_Manager;
 
-static const ACE_TCHAR *server_host = ACE_DEFAULT_SERVER_HOST;
-static const int server_port = 23456;
+static ACE_TCHAR const *server_host = ACE_DEFAULT_SERVER_HOST;
+static constexpr int server_port = 23456;
 
 // Synchronize starts of threads, so that they all start before one
 // has a chance to finish and clean up the TSS objects.  To avoid
@@ -47,13 +44,13 @@ struct Test_Params
 public:
   ACE_Token_Proxy *token1_;
   ACE_Token_Proxy *token2_;
-  const ACE_TCHAR *collection_name_;
+  ACE_TCHAR const *collection_name_;
 };
 
-static void *
+static ACE_THR_FUNC_RETURN
 run_thread (void *vp)
 {
-  Test_Params *tp = (Test_Params *) vp;
+  Test_Params *tp = static_cast<Test_Params *> (vp);
   ACE_Token_Collection collection (1, tp->collection_name_);
   collection.insert (*(tp->token1_));
   collection.insert (*(tp->token2_));
@@ -76,7 +73,7 @@ run_thread (void *vp)
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%t) %p acquire failed\n"),
                       ACE_TEXT ("run_thread")));
-          return (void *) -1;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
 
       ACE_TEST_ASSERT ((TOKEN_INVARIANTS::instance ()->acquired (tp->token1_) == 1) ||
@@ -99,7 +96,7 @@ run_thread (void *vp)
             }
           ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t) %p renew failed\n"),
                       ACE_TEXT ("run_thread")));
-          return (void *) -1;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
 
       ACE_TEST_ASSERT (TOKEN_INVARIANTS::instance ()->acquired (tp->token1_) == 1 ||
@@ -119,7 +116,7 @@ run_thread (void *vp)
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%t) %p release failed\n"),
                       ACE_TEXT ("run_thread")));
-          return (void *) -1;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
 
       ACE_DEBUG ((LM_DEBUG,
@@ -127,11 +124,10 @@ run_thread (void *vp)
                   collection.name ()));
     }
 
-
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) thread finished.\n")));
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static int
@@ -160,25 +156,19 @@ run_test (ACE_Token_Proxy *A,
   // Spawn off three threads.
   ACE_Thread_Manager *mgr = ACE_Thread_Manager::instance ();
 
-  if (mgr->spawn (ACE_THR_FUNC (run_thread),
-                 (void *) &tp1,
-                  THR_BOUND) == -1)
+  if (mgr->spawn (run_thread, &tp1, THR_BOUND) == -1)
     ACE_ERROR_RETURN ((LM_DEBUG,
                        ACE_TEXT ("%p\n"),
                        ACE_TEXT ("spawn 1 failed")),
                       -1);
 
-  if (mgr->spawn (ACE_THR_FUNC (run_thread),
-                 (void *) &tp2,
-                  THR_BOUND) == -1)
+  if (mgr->spawn (run_thread, &tp2, THR_BOUND) == -1)
     ACE_ERROR_RETURN ((LM_DEBUG,
                        ACE_TEXT ("%p\n"),
                        ACE_TEXT ("spawn 2 failed")),
                       -1);
 
-  if (mgr->spawn (ACE_THR_FUNC (run_thread),
-                 (void *) &tp3,
-                  THR_BOUND) == -1)
+  if (mgr->spawn (run_thread, &tp3, THR_BOUND) == -1)
     ACE_ERROR_RETURN ((LM_DEBUG,
                        ACE_TEXT ("%p\n"),
                        ACE_TEXT ("spawn 3 failed")), -1);
@@ -218,7 +208,7 @@ run_main (int, ACE_TCHAR *[])
 
   run_test (A, B, R, W);
 
-  const ACE_TCHAR *token_exe =
+  ACE_TCHAR const *token_exe =
     ACE_TEXT ("..") ACE_DIRECTORY_SEPARATOR_STR
     ACE_TEXT ("netsvcs") ACE_DIRECTORY_SEPARATOR_STR
     ACE_TEXT ("servers") ACE_DIRECTORY_SEPARATOR_STR
@@ -226,12 +216,14 @@ run_main (int, ACE_TCHAR *[])
 
   int status = ACE_OS::access (token_exe, F_OK);
   if (status == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                token_exe));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  token_exe));
+    }
   else
     {
-      const ACE_TCHAR *cl =
+      ACE_TCHAR const *cl =
         ACE_TEXT ("..") ACE_DIRECTORY_SEPARATOR_STR
         ACE_TEXT ("netsvcs") ACE_DIRECTORY_SEPARATOR_STR
         ACE_TEXT ("servers") ACE_DIRECTORY_SEPARATOR_STR
@@ -248,10 +240,12 @@ run_main (int, ACE_TCHAR *[])
       // Start up the token server for the remote test.
       ACE_Process new_process;
       if (new_process.spawn (options) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("%n; %p (%s), will not run remote test.\n"),
-                    ACE_TEXT ("Server fork failed"),
-                    cl));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("%n; %p (%s), will not run remote test.\n"),
+                      ACE_TEXT ("Server fork failed"),
+                      cl));
+        }
       else
         {
           ACE_DEBUG ((LM_DEBUG,
@@ -293,9 +287,11 @@ run_main (int, ACE_TCHAR *[])
 
           // Kill the token server.
           if (new_process.terminate () == -1)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("Kill failed.\n")),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Kill failed.\n")),
+                                -1);
+            }
         }
 
       delete thread_start;

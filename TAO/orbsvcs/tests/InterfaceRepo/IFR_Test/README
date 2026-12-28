@@ -44,8 +44,6 @@ then
 
  ./IFR_Test -ORBInitRef InterfaceRepository=file://if_repo.ior
 
-
-
 You may use IP multicast discovery by starting the server with "-m 1"
 and use the default multicast address for the InterfaceRepository.
 
@@ -80,7 +78,6 @@ They are:
 			interface
 			move
 			module
-
 
 	-i	(followed by number of iterations). This will
 		cause each test function (or the selected one)

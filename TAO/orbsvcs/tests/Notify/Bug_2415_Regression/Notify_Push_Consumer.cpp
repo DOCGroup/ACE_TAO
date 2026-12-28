@@ -7,7 +7,7 @@
 
 Notify_Push_Consumer::Notify_Push_Consumer (
   Notify_Test_Client& client)
-  : client_ ( client )
+  : client_ (client)
   , messages_received_( 0 )
 {
   this->client_.consumer_start (this);
@@ -45,14 +45,13 @@ Notify_Push_Consumer::_connect (
   this->_remove_ref ();
 }
 
-
 void
 Notify_Push_Consumer::push_structured_event (
-  const CosNotification::StructuredEvent& event)
+  CosNotification::StructuredEvent const& event)
 {
   messages_received_++;
   ACE_DEBUG((LM_DEBUG, "{%d} domain = %s\n", messages_received_,
-    event.header.fixed_header.event_type.domain_name.in()));
+    event.header.fixed_header.event_type.domain_name.in ()));
   this->client_.consumer_done (this);
 }
 

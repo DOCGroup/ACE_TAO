@@ -1,4 +1,5 @@
-// -*- C++ -*-
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
@@ -28,11 +29,11 @@ ACE_INLINE
 TAO_EC_Dispatching_Task::
 TAO_EC_Dispatching_Task (ACE_Thread_Manager *thr_manager, TAO_EC_Queue_Full_Service_Object *so)
   :  ACE_Task<ACE_SYNCH> (thr_manager),
-     allocator_ (0),
+     allocator_ (nullptr),
      the_queue_ (TAO_EC_QUEUE_HWM, TAO_EC_QUEUE_LWM),
      queue_full_service_object_ (so)
 {
-  this->msg_queue (&this->the_queue_);
+  this->msg_queue (std::addressof (this->the_queue_));
 }
 
 #ifdef ACE_WIN32_VC14
@@ -40,11 +41,9 @@ TAO_EC_Dispatching_Task (ACE_Thread_Manager *thr_manager, TAO_EC_Queue_Full_Serv
 ACE_INLINE
 TAO_EC_Dispatching_Task::
 TAO_EC_Dispatching_Task ()
-  : TAO_EC_Dispatching_Task (0, 0)
+  : TAO_EC_Dispatching_Task (nullptr, nullptr)
 {}
 #endif
-
-// ****************************************************************
 
 ACE_INLINE
 TAO_EC_Dispatch_Command::TAO_EC_Dispatch_Command (ACE_Allocator *mb_allocator)
@@ -61,16 +60,12 @@ TAO_EC_Dispatch_Command::TAO_EC_Dispatch_Command (ACE_Data_Block *data_block,
 {
 }
 
-// ****************************************************************
-
 ACE_INLINE
 TAO_EC_Shutdown_Task_Command::
     TAO_EC_Shutdown_Task_Command (ACE_Allocator *mb_allocator)
   :  TAO_EC_Dispatch_Command (mb_allocator)
 {
 }
-
-// ****************************************************************
 
 ACE_INLINE
 TAO_EC_Push_Command::TAO_EC_Push_Command (
@@ -92,8 +87,8 @@ TAO_EC_Push_Command::TAO_EC_Push_Command (
   //
   CORBA::ULong maximum = event.maximum ();
   CORBA::ULong length = event.length ();
-  RtecEventComm::Event* buffer = event.get_buffer (1);
-  event_.replace (maximum, length, buffer, 1);
+  RtecEventComm::Event* buffer = event.get_buffer (true);
+  event_.replace (maximum, length, buffer, true);
 
   this->proxy_->_incr_refcnt ();
 }

@@ -9,10 +9,9 @@ void swap (CORBA::Long& x, CORBA::Long& y)
   y = temp;
 }
 
-
 void sort (LongVector & vector)
 {
-  unsigned size = vector.size ();
+  unsigned const size = vector.size ();
 
   if (size > 0)
     {
@@ -20,13 +19,15 @@ void sort (LongVector & vector)
       unsigned pass;
       unsigned j;
 
-      for (pass = 0; pass < size - 1; pass++ )
+      for (pass = 0; pass < size - 1; ++pass )
       {
         indexOfMin = pass;
 
-        for (j = pass + 1; j < size; j++ )
+        for (j = pass + 1; j < size; ++j )
           if (vector[j] < vector[indexOfMin] )
+          {
             indexOfMin = j;
+          }
 
         swap (vector[pass], vector[indexOfMin]);
       }

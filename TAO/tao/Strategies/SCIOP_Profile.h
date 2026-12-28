@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     SCIOP_Profile.h
- *
+ *  @file SCIOP_Profile.h
  *  @author  Jason Cohen, Lockheed Martin ATL  <jcohen@atl.lmco.com>
  *  @author  Keith O'Hara, Lockheed Martin ATL
  */
-//=============================================================================
-
 
 #ifndef TAO_SCIOP_PROFILE_H
 #define TAO_SCIOP_PROFILE_H
@@ -28,7 +22,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// TAO SCIOP_Profile concrete Profile definitions
 /**
  * @class TAO_SCIOP_Profile
  *
@@ -41,55 +34,58 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Strategies_Export TAO_SCIOP_Profile : public TAO_Profile
 {
 public:
+  TAO_SCIOP_Profile () = delete;
+  TAO_SCIOP_Profile (TAO_SCIOP_Profile const &) = delete;
+  TAO_SCIOP_Profile &operator= (TAO_SCIOP_Profile const &) = delete;
+  TAO_SCIOP_Profile (TAO_SCIOP_Profile &&) = delete;
+  TAO_SCIOP_Profile &operator= (TAO_SCIOP_Profile &&) = delete;
   /// The object key delimiter that SCIOP uses or expects.
-  static const char object_key_delimiter_;
-  virtual char object_key_delimiter () const;
+  static constexpr char object_key_delimiter_ {'/'};
+  char object_key_delimiter () const override;
 
   /// Return the char string prefix.
-  static const char *prefix ();
+  static char const *prefix ();
 
   /// Profile constructor, same as above except the object_key has
   /// already been marshaled.
-  TAO_SCIOP_Profile (const ACE_INET_Addr &addr,
-                    const TAO::ObjectKey &object_key,
-                    const TAO_GIOP_Message_Version &version,
+  TAO_SCIOP_Profile (ACE_INET_Addr const &addr,
+                    TAO::ObjectKey const &object_key,
+                    TAO_GIOP_Message_Version const &version,
                     TAO_ORB_Core *orb_core);
 
   ///  Profile constructor, this is the most efficient since it
   /// doesn't require any address resolution processing.
-  TAO_SCIOP_Profile (const char *host,
+  TAO_SCIOP_Profile (char const *host,
                     CORBA::UShort port,
-                    const TAO::ObjectKey &object_key,
-                    const ACE_INET_Addr &addr,
-                    const TAO_GIOP_Message_Version &version,
+                    TAO::ObjectKey const &object_key,
+                    ACE_INET_Addr const &addr,
+                    TAO_GIOP_Message_Version const &version,
                     TAO_ORB_Core *orb_core);
 
-  /// Profile constructor, default.
-  TAO_SCIOP_Profile (TAO_ORB_Core *orb_core);
-
-  /// Destructor is to be called only through <_decr_refcnt>.
+  explicit TAO_SCIOP_Profile (TAO_ORB_Core *orb_core);
+  /// Destructor is to be called only through @c _decr_refcnt.
   ~TAO_SCIOP_Profile ();
 
   /// Template methods. Please see Profile.h for documentation.
-  virtual char * to_string () const;
-  virtual int encode_endpoints ();
-  virtual TAO_Endpoint *endpoint ();
-  virtual CORBA::ULong endpoint_count () const;
-  virtual CORBA::ULong hash (CORBA::ULong max);
+  char *to_string () const override;
+  int encode_endpoints () override;
+  TAO_Endpoint *endpoint () override;
+  CORBA::ULong endpoint_count () const override;
+  CORBA::ULong hash (CORBA::ULong max) override;
   /**
-   * Add <endp> to this profile's list of endpoints (it is inserted
+   * Add @c endp to this profile's list of endpoints (it is inserted
    * next to the head of the list).  This profiles takes ownership of
-   * <endp>.
+   * @c endp.
    */
   void add_endpoint (TAO_SCIOP_Endpoint *endp);
 
 protected:
   /// Template methods. Please see Profile.h for the documentation.
-  virtual int decode_profile (TAO_InputCDR &cdr);
-  virtual int decode_endpoints ();
-  virtual void parse_string_i (const char *string);
-  virtual void create_profile_body (TAO_OutputCDR &cdr) const;
-  virtual CORBA::Boolean do_is_equivalent (const TAO_Profile *other_profile);
+  int decode_profile (TAO_InputCDR &cdr) override;
+  int decode_endpoints () override;
+  void parse_string_i (char const *string) override;
+  void create_profile_body (TAO_OutputCDR &cdr) const override;
+  CORBA::Boolean do_is_equivalent (TAO_Profile const *other_profile) override;
 
 protected:
   /**
@@ -108,7 +104,7 @@ protected:
    * endpoints is used for #2. If the ORB is configured to use
    * preferred interfaces for invocation, TAO creates an endpoint per
    * preferred interface. To be clear, every tuple
-   * <destination:target> will have an endpoint. What TAO essentially
+   * @c destination:target will have an endpoint. What TAO essentially
    * does is that creates it multiple endpoints so that the invocation
    * code path can use existing iterating techniques to try one
    * preferred interface after another (if the first did not work). If
@@ -119,13 +115,13 @@ protected:
    * local address.
    * Addressing info of the default endpoint, i.e., head of the list,
    * is transmitted using standard SCIOP ProfileBody components.  See
-   * <encode_endpoints> method documentation above for how the rest of
+   * @c encode_endpoints method documentation above for how the rest of
    * the endpoint list is transmitted.
    */
   TAO_SCIOP_Endpoint endpoint_;
 
-  /// Number of endpoints in the list headed by <endpoint_>.
-  CORBA::ULong count_;
+  /// Number of endpoints in the list headed by @c endpoint_.
+  CORBA::ULong count_ {1};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

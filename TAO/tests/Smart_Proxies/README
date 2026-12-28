@@ -1,5 +1,3 @@
-
-
 Smart Proxies Overview
 ----------------------
 
@@ -15,13 +13,13 @@ Smart Proxy Example
 -------------------
 
 This directory contains a simple example that demonstrates how the TAO
-Smart Proxy feature can be used.  In this example, just a single
+Smart Proxy feature can be used. In this example, just a single
 method has been "smartified" to illustrate how you just implement the
 methods you wish to customize since the rest will be taken care of the
 generated Smart Proxy base class.
 
 All you need to define in the client application is a new factory that
-will produce the kind of proxy desired by the user.  This factory must
+will produce the kind of proxy desired by the user. This factory must
 be provided by the user and must derive from the generated
 TAO_Default_Proxy_Factory class.
 
@@ -36,4 +34,3 @@ or simply use:
 run_test.pl
 
 Happy troubleshooting!
-

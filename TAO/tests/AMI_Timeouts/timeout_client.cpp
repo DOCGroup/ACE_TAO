@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    timeout_client.cpp
- *
- *  Tests for proper handling of timeouts with AMI
- *
+ *  @file timeout_client.cpp
+ *  @brief Tests for proper handling of timeouts with AMI
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
 
 #include "timeout_client.h"
 #include "tao/Messaging/Messaging.h"
@@ -27,10 +23,6 @@ TimeoutClient::TimeoutClient (CORBA::ORB_ptr orb,
   , INVOKE_SYNCH (0)
   , INVOKE_ASYNCH (1)
   , timeToWait_ (timeToWait)
-{
-}
-
-TimeoutClient::~TimeoutClient ()
 {
 }
 
@@ -62,7 +54,7 @@ TimeoutClient::svc ()
       // shut down local ORB
       orb_->shutdown (false);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -85,7 +77,7 @@ TimeoutClient::initialize ()
       policy_manager_ =
         CORBA::PolicyManager::_narrow (object.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -93,7 +85,6 @@ TimeoutClient::initialize ()
 
   return 0;
 }
-
 
 void
 TimeoutClient::send (CORBA::Boolean async,
@@ -103,11 +94,15 @@ TimeoutClient::send (CORBA::Boolean async,
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) Invoking "));
   if (async)
-    ACE_DEBUG ((LM_DEBUG,
-                "asynch "));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "asynch "));
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                "synch "));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "synch "));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "local: %dms remote: %dms  ... ",
@@ -120,7 +115,7 @@ TimeoutClient::send (CORBA::Boolean async,
     {
       if (local_timeout != 0)
         {
-          TimeBase::TimeT timeout = 10000 * local_timeout;
+          TimeBase::TimeT const timeout = 10000 * local_timeout;
 
           CORBA::Any any_orb;
           any_orb <<= timeout;
@@ -140,7 +135,6 @@ TimeoutClient::send (CORBA::Boolean async,
                                                  CORBA::SET_OVERRIDE);
         }
 
-
       // Start time measurement at the reply handler
       timeoutHandler_i_->start ();
 
@@ -154,9 +148,9 @@ TimeoutClient::send (CORBA::Boolean async,
           timeoutObject_->sendTimeToWait (remote_sleep);
         }
     }
-  catch (const CORBA::TIMEOUT& )
+  catch (CORBA::TIMEOUT const &)
     {
-      local_reply_excep_counter_++;
+      ++local_reply_excep_counter_;
 
       // Trap this exception and continue...
       ACE_DEBUG ((LM_DEBUG,
@@ -171,7 +165,7 @@ TimeoutClient::send (CORBA::Boolean async,
           policy_list[0]->destroy ();
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Error: Unexpected exception\n\n"));
@@ -184,14 +178,17 @@ TimeoutClient::send (CORBA::Boolean async,
   ACE_Time_Value &elapsed_time = timeoutHandler_i_->elapsed_time ();
 
   if (async)
-    ACE_DEBUG ((LM_DEBUG,
-                " .. needed %dms\n",
-                elapsed_time.msec()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  " .. needed %dms\n",
+                  elapsed_time.msec ()));
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                " .. done\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  " .. done\n"));
+    }
 }
-
 
 int
 TimeoutClient::synch_test ()

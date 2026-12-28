@@ -7,10 +7,10 @@
 #include "ace/OS_NS_string.h"
 #include "ace/Log_Msg.h"
 
-// Listing 1 code/ch04
 #include "ace/ARGV.h"
 #include "ace/Get_Opt.h"
 
+// Listing 1 code/ch04
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
   static const ACE_TCHAR options[] = ACE_TEXT (":f:h:");

@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <memory>
 #include "XML_Backing_Store.h"
 #include "Server_Info.h"
 #include "Activator_Info.h"
@@ -24,12 +25,10 @@ XML_Backing_Store::XML_Backing_Store(const Options& opts,
     }
 }
 
-XML_Backing_Store::~XML_Backing_Store()
-{
-}
+XML_Backing_Store::~XML_Backing_Store() = default;
 
 int
-XML_Backing_Store::persistent_remove (const ACE_CString& , bool )
+XML_Backing_Store::persistent_remove (ACE_CString const& , bool )
 {
   // one big XML file, need to persist everything
   return persist();
@@ -52,41 +51,42 @@ XML_Backing_Store::persistent_update(const Activator_Info_Ptr& , bool )
 int
 XML_Backing_Store::persist ()
 {
-  FILE* fp = ACE_OS::fopen (this->filename_.c_str (), "w");
-  if (fp == 0)
-    {
-      ORBSVCS_ERROR ((LM_ERROR, ACE_TEXT ("Couldn't write to file %C\n"),
-        this->filename_.c_str()));
-      return -1;
-    }
-  ACE_OS::fprintf (fp,"<?xml version=\"1.0\"?>\n");
-  ACE_OS::fprintf (fp,"<%s>\n", Locator_XMLHandler::ROOT_TAG);
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+      ACE_OS::fopen (this->filename_.c_str (), "w"), &ACE_OS::fclose);
+    if (!output_file)
+      {
+        ORBSVCS_ERROR ((LM_ERROR, ACE_TEXT ("Couldn't write to file %C\n"), this->filename_.c_str()));
+        return -1;
+      }
+    ACE_OS::fprintf (output_file.get (),"<?xml version=\"1.0\"?>\n");
+    ACE_OS::fprintf (output_file.get (),"<%s>\n", Locator_XMLHandler::ROOT_TAG);
 
-  // Save servers
-  Locator_Repository::SIMap::ENTRY* sientry = 0;
-  Locator_Repository::SIMap::ITERATOR siit (this->servers ());
-  for (; siit.next (sientry); siit.advance() )
-    {
-      persist(fp, *sientry->int_id_, "\t");
-    }
+    // Save servers
+    Locator_Repository::SIMap::ENTRY* sientry {};
+    Locator_Repository::SIMap::ITERATOR siit (this->servers ());
+    for (; siit.next (sientry); siit.advance() )
+      {
+        persist(output_file.get (), *sientry->int_id_, "\t");
+      }
 
-  // Save Activators
-  Locator_Repository::AIMap::ENTRY* aientry = 0;
-  Locator_Repository::AIMap::ITERATOR aiit (this->activators ());
-  for (; aiit.next (aientry); aiit.advance ())
-    {
-      ACE_CString aname = aientry->ext_id_;
-      persist(fp, *aientry->int_id_, "\t");
-    }
+    // Save Activators
+    Locator_Repository::AIMap::ENTRY* aientry {};
+    Locator_Repository::AIMap::ITERATOR aiit (this->activators ());
+    for (; aiit.next (aientry); aiit.advance ())
+      {
+        ACE_CString aname = aientry->ext_id_;
+        persist(output_file.get (), *aientry->int_id_, "\t");
+      }
 
-  ACE_OS::fprintf (fp,"</%s>\n", Locator_XMLHandler::ROOT_TAG);
-  ACE_OS::fclose (fp);
+    ACE_OS::fprintf (output_file.get (),"</%s>\n", Locator_XMLHandler::ROOT_TAG);
+  }
 
   return 0;
 }
 
 namespace {
-  ACE_CString ACEXML_escape_cstring (const ACE_CString &str)
+  ACE_CString ACEXML_escape_cstring (ACE_CString const &str)
   {
     return ACE_TEXT_ALWAYS_CHAR (ACEXML_escape_string (
       ACE_TEXT_CHAR_TO_TCHAR (str.c_str ())).c_str ());
@@ -94,10 +94,7 @@ namespace {
 }
 
 void
-XML_Backing_Store::persist (FILE* fp,
-                            const Server_Info& info,
-                            const char* tag_prepend,
-                            const NameValues& name_values)
+XML_Backing_Store::persist (FILE* fp, const Server_Info& info, char const *tag_prepend, const NameValues& name_values)
 {
   ACE_CString server_id = ACEXML_escape_cstring (info.server_id);
   ACE_CString pname = ACEXML_escape_cstring (info.poa_name);
@@ -112,7 +109,7 @@ XML_Backing_Store::persist (FILE* fp,
   ACE_CString cmdline = ACEXML_escape_cstring (info.cmdline);
   ACE_CString wdir = ACEXML_escape_cstring (info.dir);
   ACE_CString partial_ior = ACEXML_escape_cstring (info.partial_ior);
-  ACE_CString ior = ACEXML_escape_cstring (info.ior);
+  ACE_CString const ior = ACEXML_escape_cstring (info.ior);
   ACE_CString amodestr =
     ImR_Utils::activationModeToString (info.activation_mode_);
 
@@ -146,7 +143,7 @@ XML_Backing_Store::persist (FILE* fp,
   if (elen + plen > 0)
     {
       ACE_OS::fprintf (fp,">\n");
-      for (CORBA::ULong i = 0; i < elen; ++i)
+      for (CORBA::ULong i {}; i < elen; ++i)
         {
           ACE_OS::fprintf (fp,"%s\t<%s", tag_prepend,
             Locator_XMLHandler::ENVIRONMENT_TAG);
@@ -155,7 +152,7 @@ XML_Backing_Store::persist (FILE* fp,
           ACE_OS::fprintf (fp," value=\"%s\"", val.c_str());
           ACE_OS::fprintf (fp,"/>\n");
         }
-      for (CORBA::ULong i = 0; i < plen; ++i)
+      for (CORBA::ULong i {}; i < plen; ++i)
         {
           ACE_OS::fprintf (fp,"%s\t<%s", tag_prepend,
             Locator_XMLHandler::PEER_TAG);
@@ -175,7 +172,7 @@ XML_Backing_Store::persist (FILE* fp,
 void
 XML_Backing_Store::persist (FILE* fp,
                             const Activator_Info& info,
-                            const char* tag_prepend,
+                            char const *tag_prepend,
                             const NameValues& name_values)
 {
   ACE_OS::fprintf (fp,"%s<%s", tag_prepend,
@@ -203,7 +200,7 @@ XML_Backing_Store::init_repo (PortableServer::POA_ptr )
 }
 
 int
-XML_Backing_Store::load_file (const ACE_TString& filename, FILE* open_file)
+XML_Backing_Store::load_file (ACE_TString const& filename, FILE* open_file)
 {
   Locator_XMLHandler xml_handler (*this);
   return XML_Backing_Store::load_file (filename, xml_handler,
@@ -212,7 +209,7 @@ XML_Backing_Store::load_file (const ACE_TString& filename, FILE* open_file)
 
 /* static */
 int
-XML_Backing_Store::load_file (const ACE_TString& filename,
+XML_Backing_Store::load_file (ACE_TString const& filename,
                               ACEXML_DefaultHandler& xml_handler,
                               unsigned int debug,
                               FILE* open_file)
@@ -278,7 +275,7 @@ XML_Backing_Store::load_file (const ACE_TString& filename,
   return 0;
 }
 
-const ACE_TCHAR*
+ACE_TCHAR const *
 XML_Backing_Store::repo_mode() const
 {
   return this->filename_.c_str();
@@ -315,12 +312,12 @@ XML_Backing_Store::create_server (bool server_started,
 }
 
 void
-XML_Backing_Store::load_activator (const ACE_CString& activator_name,
+XML_Backing_Store::load_activator (ACE_CString const& activator_name,
                                    long token,
-                                   const ACE_CString& ior,
+                                   ACE_CString const& ior,
                                    const NameValues& )
 {
-  Activator_Info *ai = 0;
+  Activator_Info *ai {};
   ACE_NEW (ai,
            Activator_Info (activator_name, token, ior));
 

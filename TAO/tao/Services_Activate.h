@@ -1,15 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Services_Activate.h
+ *  @file Services_Activate.h
  *
- * This is a generic interface that would be used to activate
+ * @brief This is a generic interface that would be used to activate
  * the services that are loaded through the svc.conf file
  *
  *  @author Bala Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_SERVICES_ACTIVATE_H
 #define TAO_SERVICES_ACTIVATE_H
@@ -44,8 +40,7 @@ class TAO_Service_Callbacks;
 class TAO_Export TAO_Services_Activate : public ACE_Service_Object
 {
 public:
-  /// The destructor
-  virtual ~TAO_Services_Activate ();
+  ~TAO_Services_Activate () override;
 
   /**
    * Create and activate the service callbacks into the orb.

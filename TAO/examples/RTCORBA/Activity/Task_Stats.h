@@ -1,13 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
  *  @file Task_Stats.h
- *
- *  Utility Stats class that maintains the readings.
- *
+ *  @brief Utility Stats class that maintains the readings.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef TASK_STATS_H
 #define TASK_STATS_H
 
@@ -29,7 +24,7 @@ class Base_Time
   ACE_hrtime_t base_time_;
 };
 
-typedef ACE_Singleton<Base_Time, TAO_SYNCH_MUTEX> BASE_TIME;
+using BASE_TIME = ACE_Singleton<Base_Time, TAO_SYNCH_MUTEX>;
 
 /**
  * @class Task_Stats
@@ -39,11 +34,12 @@ typedef ACE_Singleton<Base_Time, TAO_SYNCH_MUTEX> BASE_TIME;
 class Task_Stats
 {
  public:
-  /// Constructor
   Task_Stats (size_t max_samples);
-
-  /// Destructor
   ~Task_Stats ();
+  Task_Stats (Task_Stats const &) = delete;
+  Task_Stats (Task_Stats &&) = delete;
+  Task_Stats &operator= (Task_Stats const &) = delete;
+  Task_Stats &operator= (Task_Stats &&) = delete;
 
   /// Init
   int init ();
@@ -57,7 +53,7 @@ class Task_Stats
   /// Record a sample
   int sample (ACE_UINT64 inv_start_time, ACE_UINT64 inv_end_time);
 
-  void dump_samples (const ACE_TCHAR *file_name, const ACE_TCHAR *msg,
+  void dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg,
                      ACE_High_Res_Timer::global_scale_factor_type scale_factor);
  protected:
   void dump_latency_stats (ACE_TCHAR *out_msg,

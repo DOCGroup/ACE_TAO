@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   TP_Task.h
- *
+ *  @file TP_Task.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 #ifndef TP_TASK_H
 #define TP_TASK_H
 
@@ -17,20 +12,27 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-class TP_Task : public ACE_Task_Base {
+class TP_Task : public ACE_Task_Base
+{
 public:
-  TP_Task(CORBA::ORB_var& orb)
-    : orb_(orb)
+  TP_Task (TP_Task const &) = delete;
+  TP_Task &operator= (TP_Task const &) = delete;
+  TP_Task (TP_Task &&) = delete;
+  TP_Task &operator= (TP_Task &&) = delete;
+  explicit TP_Task (CORBA::ORB_var &orb)
+    : orb_ (orb)
   {
   }
+  ~TP_Task () override = default;
 
-  ~TP_Task(){}
-  virtual int svc() {
-    this->orb_->run();
+  int svc () override
+  {
+    this->orb_->run ();
     return 0;
   }
+
 private:
-  CORBA::ORB_var& orb_;
+  CORBA::ORB_var &orb_;
 };
 
 #endif

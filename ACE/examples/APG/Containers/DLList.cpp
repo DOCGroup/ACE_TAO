@@ -6,7 +6,7 @@
 #include "DataElement.h"
 
 // Create a new type of list that can store only DataElements.
-typedef ACE_DLList<DataElement> MyList;
+using MyList = ACE_DLList<DataElement>;
 // Listing 1
 
 // Listing 2 code/ch05
@@ -14,7 +14,7 @@ class ListTest
 {
 public:
   int run ();
-  void displayList (MyList & list); // Display all elements.
+  void displayList (MyList &list); // Display all elements.
   void destroyList (MyList& list);  // Destroy all elements.
 };
 // Listing 2
@@ -29,7 +29,7 @@ ListTest::run ()
 
   for (int i = 0; i < 100; i++)
     {
-      DataElement *element;
+      DataElement *element {};
       ACE_NEW_RETURN (element, DataElement (i), -1);
       list1.insert_tail (element);
     }
@@ -42,7 +42,7 @@ ListTest::run ()
   list2 = list1;
 
   // Iterate over the copy and display it to output.
-  this->displayList(list2);
+  this->displayList (list2);
 
   // Get rid of the copy list and all its elements.
   // Since both lists had the *same* elements
@@ -81,7 +81,7 @@ ListTest::destroyList (MyList& list)
 // Listing 4
 // Listing 5 code/ch05
 void
-ListTest::displayList (MyList& list)
+ListTest::displayList (MyList &list)
 {
   ACE_TRACE ("ListTest::displayList");
 

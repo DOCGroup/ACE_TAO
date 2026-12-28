@@ -84,23 +84,19 @@ AST_InterfaceFwd::AST_InterfaceFwd (AST_Interface *dummy,
               n),
     AST_Type (AST_Decl::NT_interface_fwd,
               n),
-    is_defined_ (false),
-    has_ownership_ (true)
+    pd_full_definition (dummy),
+    owned_full_definition_ (dummy)
 {
   // Create a dummy placeholder for the forward declared interface. This
   // interface node is not yet defined (n_inherits < 0), so some operations
   // will fail.
-  this->pd_full_definition = dummy;
-
   if (! dummy->is_local ())
     {
       idl_global->non_local_fwd_iface_seen_ = true;
     }
 }
 
-AST_InterfaceFwd::~AST_InterfaceFwd ()
-{
-}
+AST_InterfaceFwd::~AST_InterfaceFwd () = default;
 
 // Private operations.
 
@@ -113,22 +109,15 @@ AST_InterfaceFwd::is_local ()
 bool
 AST_InterfaceFwd::is_valuetype ()
 {
-  AST_Decl::NodeType nt = this->full_definition ()->node_type ();
+  AST_Decl::NodeType const nt = this->full_definition ()->node_type ();
   return nt == AST_Decl::NT_valuetype || nt == AST_Decl::NT_eventtype;
-}
-
-bool
-AST_InterfaceFwd::is_abstract_valuetype ()
-{
-  return (this->full_definition ()->is_abstract ()
-          && this->is_valuetype ());
 }
 
 bool
 AST_InterfaceFwd::full_def_seen ()
 {
-  UTL_Scope *s = this->defined_in ();
-  AST_Interface *i = nullptr;
+  UTL_Scope * const s = this->defined_in ();
+  AST_Interface *i {};
 
   // If a full definition is seen in a previous module opening
   // or anywhere in the current scope (before or after our
@@ -137,7 +126,7 @@ AST_InterfaceFwd::full_def_seen ()
   if (AST_Decl::NT_module == s->scope_node_type ())
     {
       AST_Module *m = dynamic_cast<AST_Module*> (s);
-      AST_Decl *d =
+      AST_Decl * const d =
         m->look_in_prev_mods_local (this->local_name (),
                                     false);
 
@@ -207,13 +196,12 @@ AST_InterfaceFwd::full_definition ()
 void
 AST_InterfaceFwd::set_full_definition (AST_Interface *nfd)
 {
-  if (pd_full_definition && has_ownership_)
+  if (this->owned_full_definition_ != nullptr)
     {
-      pd_full_definition->destroy ();
-      delete pd_full_definition;
+      this->owned_full_definition_->destroy ();
+      this->owned_full_definition_.reset ();
     }
-  pd_full_definition = nfd;
-  has_ownership_ = false;
+  this->pd_full_definition = nfd;
 }
 
 bool
@@ -268,13 +256,13 @@ AST_InterfaceFwd::set_as_defined ()
 void
 AST_InterfaceFwd::disown_full_definition ()
 {
-  has_ownership_ = false;
+  this->owned_full_definition_.release ();
 }
 
 void
 AST_InterfaceFwd::destroy ()
 {
-  if (has_ownership_)
+  if (this->owned_full_definition_ != nullptr)
     {
       set_full_definition (nullptr);
     }
@@ -283,7 +271,7 @@ AST_InterfaceFwd::destroy ()
 }
 
 bool
-AST_InterfaceFwd::is_fwd ()
+AST_InterfaceFwd::is_fwd () const
 {
   return true; // This is a fwd declared type
 }

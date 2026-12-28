@@ -1,4 +1,3 @@
-
 #ifndef HELLO_H
 #define HELLO_H
 #include /**/ "ace/pre.h"
@@ -15,15 +14,18 @@ class Hello
   : public virtual POA_Test::Hello
 {
 public:
-  /// Constructor
   Hello (CORBA::ORB_ptr orb, Test::Hello_ptr server, CORBA::ULong server_id = 0);
 
-  // = The skeleton methods
-  virtual void shutdown ();
+  Hello (Hello const &) = delete;
+  Hello (Hello &&) = delete;
+  Hello &operator= (Hello const &) = delete;
+  Hello &operator= (Hello &&) = delete;
 
-  virtual void ping ();
+  void shutdown () override;
 
-  virtual CORBA::Boolean has_ft_request_service_context ();
+  void ping () override;
+
+  CORBA::Boolean has_ft_request_service_context () override;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

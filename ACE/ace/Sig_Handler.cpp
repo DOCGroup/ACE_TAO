@@ -50,7 +50,9 @@ ACE_Sig_Handler::~ACE_Sig_Handler ()
 {
   for (int s = 1; s < ACE_NSIG; ++s)
     if (ACE_Sig_Handler::signal_handlers_[s])
+    {
       ACE_Sig_Handler::remove_handler_i (s);
+    }
 }
 
 void
@@ -94,9 +96,13 @@ ACE_Sig_Handler::handler (int signum)
     ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, m, *lock, nullptr));
 
   if (ACE_Sig_Handler::in_range (signum))
-    return ACE_Sig_Handler::signal_handlers_[signum];
+    {
+      return ACE_Sig_Handler::signal_handlers_[signum];
+    }
   else
-    return nullptr;
+    {
+      return nullptr;
+    }
 }
 
 ACE_Event_Handler *
@@ -113,7 +119,9 @@ ACE_Sig_Handler::handler_i (int signum,
       return sh;
     }
   else
+  {
     return nullptr;
+  }
 }
 
 ACE_Event_Handler *
@@ -149,24 +157,30 @@ ACE_Sig_Handler::register_handler_i (int signum,
       // Return a pointer to the old ACE_Event_Handler if the user
       // asks for this.
       if (old_sh != nullptr)
+      {
         *old_sh = sh;
+      }
 
       // Make sure that @a new_disp points to a valid location if the
       // user doesn't care...
       if (new_disp == nullptr)
+      {
         new_disp = &sa;
+      }
 
       new_disp->handler (ace_signal_handler_dispatcher);
       new_disp->flags (new_disp->flags () | SA_SIGINFO);
       return new_disp->register_action (signum, old_disp);
     }
   else
+  {
     return -1;
+  }
 }
 
 /// Register an ACE_Event_Handler along with the corresponding SIGNUM.
 /// This method acquires a lock, so it can't be called from a signal
-/// handler, e.g., <dispatch>.
+/// handler, e.g., @c dispatch.
 int
 ACE_Sig_Handler::register_handler (int signum,
                                    ACE_Event_Handler *new_sh,
@@ -198,7 +212,9 @@ ACE_Sig_Handler::remove_handler_i (int signum,
   ACE_Sig_Action sa (SIG_DFL, (sigset_t *) nullptr); // Reset to default disposition.
 
   if (new_disp == nullptr)
+  {
     new_disp = &sa;
+  }
 
   ACE_Event_Handler *eh = ACE_Sig_Handler::signal_handlers_[signum];
   ACE_Sig_Handler::signal_handlers_[signum] = nullptr;
@@ -228,7 +244,9 @@ ACE_Sig_Handler::remove_handler (int signum,
     ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, m, *lock, -1));
 
   if (ACE_Sig_Handler::in_range (signum))
+  {
     return ACE_Sig_Handler::remove_handler_i (signum, new_disp, old_disp);
+  }
 
   return -1;
 }
@@ -255,7 +273,9 @@ ACE_Sig_Handler::dispatch (int signum, siginfo_t *siginfo, ucontext_t *ucontext)
   if (eh != nullptr)
     {
       if (eh->handle_signal (signum, siginfo, ucontext) == -1)
+      {
         ACE_Sig_Handler::remove_handler_i (signum);
+      }
 #if defined (ACE_WIN32)
       else
         // Win32 is weird in the sense that it resets the signal
@@ -268,7 +288,6 @@ ACE_Sig_Handler::dispatch (int signum, siginfo_t *siginfo, ucontext_t *ucontext)
     }
 }
 
-// ----------------------------------------
 // The following classes are local to this file.
 
 // There are bugs with HP/UX's C++ compiler that prevents this stuff
@@ -277,7 +296,7 @@ ACE_Sig_Handler::dispatch (int signum, siginfo_t *siginfo, ucontext_t *ucontext)
 
 /// Keeps track of the id that uniquely identifies each registered
 /// signal handler.  This id can be used to cancel a timer via the
-/// <remove_handler> method.
+/// @c remove_handler method.
 int ACE_Sig_Handlers::sigkey_ = 0;
 
 /// If this is true then a 3rd party library has registered a
@@ -305,19 +324,21 @@ ACE_SIG_HANDLERS_SET *
 ACE_Sig_Handlers_Set::instance (int signum)
 {
   if (signum <= 0 || signum >= ACE_NSIG)
-    return nullptr; // This will cause problems...
+    {
+      return nullptr; // This will cause problems...
+    }
   else if (ACE_Sig_Handlers_Set::sig_handlers_[signum] == nullptr)
-    ACE_NEW_RETURN (ACE_Sig_Handlers_Set::sig_handlers_[signum],
-                    ACE_SIG_HANDLERS_SET,
-                    nullptr);
+    {
+      ACE_NEW_RETURN (ACE_Sig_Handlers_Set::sig_handlers_[signum],
+                      ACE_SIG_HANDLERS_SET,
+                      nullptr);
+    }
   return ACE_Sig_Handlers_Set::sig_handlers_[signum];
 }
 
 ACE_ALLOC_HOOK_DEFINE(ACE_Sig_Handlers)
 
-ACE_Sig_Handlers::ACE_Sig_Handlers ()
-{
-}
+ACE_Sig_Handlers::ACE_Sig_Handlers () = default;
 
 void
 ACE_Sig_Handlers::dump () const
@@ -344,8 +365,8 @@ ACE_Sig_Handlers::register_handler (int signum,
 
   if (ACE_Sig_Handler::in_range (signum))
     {
-      ACE_Sig_Adapter *ace_sig_adapter = nullptr; // Our signal handler.
-      ACE_Sig_Adapter *extern_sh = nullptr; // An external signal handler.
+      ACE_Sig_Adapter *ace_sig_adapter {}; // Our signal handler.
+      ACE_Sig_Adapter *extern_sh {}; // An external signal handler.
       ACE_Sig_Action sa;
 
       // Get current signal disposition.
@@ -409,7 +430,9 @@ ACE_Sig_Handlers::register_handler (int signum,
         }
       // If ACE_Sig_Handlers::dispatch() was set we're done.
       else if (sa.handler () == ace_signal_handlers_dispatcher)
-        return ace_sig_adapter->sigkey ();
+        {
+          return ace_sig_adapter->sigkey ();
+        }
 
       // Otherwise, we need to register our handler function so that
       // all signals will be dispatched through ACE.
@@ -418,7 +441,9 @@ ACE_Sig_Handlers::register_handler (int signum,
           // Make sure that new_disp points to a valid location if the
           // user doesn't care...
           if (new_disp == nullptr)
+          {
             new_disp = &sa;
+          }
 
           new_disp->handler (ace_signal_handlers_dispatcher);
 
@@ -443,7 +468,9 @@ ACE_Sig_Handlers::register_handler (int signum,
             }
           else // Return the signal key so that programs can cancel this
             // handler if they want!
-            return ace_sig_adapter->sigkey ();
+            {
+              return ace_sig_adapter->sigkey ();
+            }
         }
     }
 
@@ -499,14 +526,18 @@ ACE_Sig_Handlers::remove_handler (int signum,
           ACE_Sig_Action sa (SIG_DFL, (sigset_t *) nullptr);
 
           if (new_disp == nullptr)
+          {
             new_disp = &sa;
+          }
 
           return new_disp->register_action (signum, old_disp);
         }
       return 0;
     }
   else
+  {
     return -1;
+  }
 }
 
 /// Master dispatcher function that gets called by a signal handler and
@@ -557,7 +588,7 @@ ACE_Sig_Handlers::handler (int signum)
   ACE_SIG_HANDLERS_SET *handler_set =
     ACE_Sig_Handlers_Set::instance (signum);
   ACE_SIG_HANDLERS_ITERATOR handler_iterator (*handler_set);
-  ACE_Event_Handler **eh = nullptr;
+  ACE_Event_Handler **eh {};
   handler_iterator.next (eh);
   return *eh;
 }
@@ -574,7 +605,7 @@ ACE_Sig_Handlers::handler (int signum, ACE_Event_Handler *new_sh)
   ACE_SIG_HANDLERS_SET *handler_set =
     ACE_Sig_Handlers_Set::instance (signum);
   ACE_SIG_HANDLERS_ITERATOR handler_iterator (*handler_set);
-  ACE_Event_Handler **eh = nullptr;
+  ACE_Event_Handler **eh {};
 
   // Find the first handler...
   handler_iterator.next (eh);
@@ -585,7 +616,7 @@ ACE_Sig_Handlers::handler (int signum, ACE_Event_Handler *new_sh)
   // ... and then insert the new signal handler into the beginning of
   // the set (note, this is a bit too tied up in the implementation of
   // ACE_Unbounded_Set...).
-  ACE_Sig_Adapter *temp = nullptr;
+  ACE_Sig_Adapter *temp {};
 
   ACE_NEW_RETURN (temp,
                   ACE_Sig_Adapter (new_sh,

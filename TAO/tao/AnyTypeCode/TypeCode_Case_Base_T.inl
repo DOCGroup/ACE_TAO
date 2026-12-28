@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/CDR.h"
 #include "tao/AnyTypeCode/TypeCode_Traits.h"
 #include "ace/Truncate.h"
@@ -13,16 +12,6 @@ TAO::TypeCode::Case<StringType, TypeCodeType>::Case (
   : name_ (member_name)
   , type_ (member_type)
 {
-}
-
-template <typename StringType, typename TypeCodeType>
-ACE_INLINE
-TAO::TypeCode::Case<StringType, TypeCodeType>::Case ()
-  : name_ ()
-  , type_ ()
-{
-  // Only used when StringType and TypeCodeType are CORBA::String_var
-  // and CORBA::TypeCode_var, respectively.
 }
 
 template <typename StringType, typename TypeCodeType>

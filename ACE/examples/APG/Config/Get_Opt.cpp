@@ -12,7 +12,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   // Example for a long option without a corresponding short option.
   // Just put some context here so the following compiles and runs.
-  static const ACE_TCHAR options[] = ACE_TEXT (":f:");
+  static constexpr ACE_TCHAR options[] = ACE_TEXT (":f:");
   ACE_Get_Opt cmd_opts (argc, argv, options);
 
   // Listing 1 code/ch04
@@ -31,21 +31,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                               MAXPATHLEN);
       break;
 
-      // Listing 2 code/ch04
-    case 0:
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Yes, very cool.\n")));
-      break;
+        // Listing 2 code/ch04
+        case 0:
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Yes, very cool.\n")));
+          break;
 
-    case 42:
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("the_answer is 42\n")));
-      break;
-      // Listing 2
+        case 42:
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("the_answer is 42\n")));
+          break;
+        // Listing 2
 
-    case ':':
-      ACE_ERROR_RETURN
-        ((LM_ERROR, ACE_TEXT ("-%c requires an argument\n"),
-          cmd_opts.opt_opt ()), -1);
-
+        case ':':
+          ACE_ERROR_RETURN
+            ((LM_ERROR, ACE_TEXT ("-%c requires an argument\n"),
+              cmd_opts.opt_opt ()), -1);
 
     default:
       ACE_ERROR_RETURN

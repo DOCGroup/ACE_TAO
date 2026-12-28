@@ -1,13 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file    FT_FaultDetectorFactory_i.cpp
- *
- *  This file is part of Fault Tolerant CORBA.
- *
+ *  @file FT_FaultDetectorFactory_i.cpp
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 #include "orbsvcs/Log_Macros.h"
 #include "FT_FaultDetectorFactory_i.h"
 #include "Fault_Detector_i.h"
@@ -42,28 +37,27 @@
       ));                     \
     return /* value goes here */
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 //////////////////////////////////////////////////////
 // FT_FaultDetectorFactory_i  Construction/destruction
 
 TAO::FT_FaultDetectorFactory_i::FT_FaultDetectorFactory_i ()
-  : orb_ (0)
-  , poa_ (0)
-  , objectId_ (0)
-  , ior_output_file_ (0)
-  , ns_name_ (0)
-  , naming_context_ (0)
+  : orb_ (nullptr)
+  , poa_ (nullptr)
+  , objectId_ (nullptr)
+  , ior_output_file_ (nullptr)
+  , ns_name_ (nullptr)
+  , naming_context_ (nullptr)
   , this_name_ (1)
   , quit_on_idle_ (0)
   , domain_ (CORBA::string_dup("default_domain"))
   , location_ (1)
-  , notifier_ (0)
+  , notifier_ (nullptr)
   , rm_register_ (1)
-  , replication_manager_ (0)
+  , replication_manager_ (nullptr)
   , registered_ (0)
-  , factory_registry_ (0)
+  , factory_registry_ (nullptr)
   , identity_ ("")
   , empty_slots_ (0)
   , quit_requested_ (0)
@@ -90,27 +84,27 @@ TAO::FT_FaultDetectorFactory_i::~FT_FaultDetectorFactory_i ()
 ////////////////////////////////////////////
 // FT_FaultDetectorFactory_i private methods
 
-void TAO::FT_FaultDetectorFactory_i::shutdown_i()
+void TAO::FT_FaultDetectorFactory_i::shutdown_i ()
 {
   // assume mutex is locked
   for (size_t nDetector = 0; nDetector < this->detectors_.size(); ++nDetector)
   {
     Fault_Detector_i * detector = this->detectors_[nDetector];
-    if (detector != 0)
+    if (detector != nullptr)
     {
       detector->request_quit();
     }
   }
 }
 
-int TAO::FT_FaultDetectorFactory_i::write_ior()
+int TAO::FT_FaultDetectorFactory_i::write_ior ()
 {
   int result = -1;
-  FILE* out = ACE_OS::fopen (this->ior_output_file_, "w");
-  if (out)
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
+    ACE_OS::fopen (this->ior_output_file_, "w"), &ACE_OS::fclose);
+  if (ior_file)
   {
-    ACE_OS::fprintf (out, "%s", this->ior_.in ());
-    ACE_OS::fclose (out);
+    ACE_OS::fprintf (ior_file.get (), "%s", this->ior_.in ());
     result = 0;
   }
   else
@@ -128,7 +122,7 @@ int TAO::FT_FaultDetectorFactory_i::write_ior()
 int TAO::FT_FaultDetectorFactory_i::parse_args (int argc, ACE_TCHAR * argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("d:l:o:qr"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
   {
@@ -136,13 +130,13 @@ int TAO::FT_FaultDetectorFactory_i::parse_args (int argc, ACE_TCHAR * argv[])
     {
       case 'd':
       {
-        this->domain_ = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ()));
+        this->domain_ = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
         break;
       }
       case 'l':
       {
         this->location_.length(1);
-        this->location_[0].id = CORBA::string_dup(ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ()));
+        this->location_[0].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
         break;
       }
       case 'o':
@@ -181,9 +175,9 @@ int TAO::FT_FaultDetectorFactory_i::parse_args (int argc, ACE_TCHAR * argv[])
   return 0;
 }
 
-const char * TAO::FT_FaultDetectorFactory_i::identity () const
+char const * TAO::FT_FaultDetectorFactory_i::identity () const
 {
-  return this->identity_.c_str();
+  return this->identity_.c_str ();
 }
 
 int TAO::FT_FaultDetectorFactory_i::idle (int & result)
@@ -205,7 +199,6 @@ int TAO::FT_FaultDetectorFactory_i::idle (int & result)
   return quit;
 }
 
-
 int TAO::FT_FaultDetectorFactory_i::init (CORBA::ORB_ptr orb)
 {
   int result = 0;
@@ -216,14 +209,15 @@ int TAO::FT_FaultDetectorFactory_i::init (CORBA::ORB_ptr orb)
     this->orb_->resolve_initial_references (TAO_OBJID_ROOTPOA);
 
   if (CORBA::is_nil (poa_object.in ()))
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
-                      -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
+                        -1);
+    }
 
   // Get the POA object.
   this->poa_ =
     PortableServer::POA::_narrow (poa_object.in ());
-
 
   if (CORBA::is_nil(this->poa_.in ()))
   {
@@ -300,7 +294,7 @@ int TAO::FT_FaultDetectorFactory_i::init (CORBA::ORB_ptr orb)
         ORBSVCS_ERROR ((LM_ERROR,"FaultNotifier: Can't resolve ReplicationManager, It will not be registered.\n" ));
       }
     }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "ReplicaFactory: Exception resolving ReplicationManager.  Factory will not be registered.\n");
@@ -313,14 +307,14 @@ int TAO::FT_FaultDetectorFactory_i::init (CORBA::ORB_ptr orb)
       ));
   }
 
-  if (this->ior_output_file_ != 0)
+  if (this->ior_output_file_ != nullptr)
   {
     this->identity_ = "file:";
     this->identity_ += ACE_TEXT_ALWAYS_CHAR(this->ior_output_file_);
     write_ior();
   }
 
-  if (this->ns_name_ != 0)
+  if (this->ns_name_ != nullptr)
   {
     this->identity_ = "name:";
     this->identity_ += this->ns_name_;
@@ -348,15 +342,15 @@ int TAO::FT_FaultDetectorFactory_i::init (CORBA::ORB_ptr orb)
 
 int TAO::FT_FaultDetectorFactory_i::fini ()
 {
-  if (this->ior_output_file_ != 0)
+  if (this->ior_output_file_ != nullptr)
   {
     ACE_OS::unlink (this->ior_output_file_);
-    this->ior_output_file_ = 0;
+    this->ior_output_file_ = nullptr;
   }
-  if (this->ns_name_ != 0)
+  if (this->ns_name_ != nullptr)
   {
     this->naming_context_->unbind (this_name_);
-    this->ns_name_ = 0;
+    this->ns_name_ = nullptr;
   }
 
   if (this->registered_)
@@ -369,15 +363,14 @@ int TAO::FT_FaultDetectorFactory_i::fini ()
   return 0;
 }
 
-
-CORBA::ULong TAO::FT_FaultDetectorFactory_i::allocate_id()
+CORBA::ULong TAO::FT_FaultDetectorFactory_i::allocate_id ()
 {
   CORBA::ULong id = this->detectors_.size();
   if (this->empty_slots_ != 0)
   {
-    for(CORBA::ULong pos = 0; pos < id; ++pos)
+    for(CORBA::ULong pos {}; pos < id; ++pos)
     {
-      if (this->detectors_[pos] == 0)
+      if (this->detectors_[pos] == nullptr)
       {
         id = pos;
       }
@@ -385,22 +378,22 @@ CORBA::ULong TAO::FT_FaultDetectorFactory_i::allocate_id()
   }
   else
   {
-    this->detectors_.push_back(0);
+    this->detectors_.push_back(nullptr);
     this->empty_slots_ += 1;
   }
   return id;
 }
 
-void TAO::FT_FaultDetectorFactory_i::remove_detector(CORBA::ULong id, TAO::Fault_Detector_i * detector)
+void TAO::FT_FaultDetectorFactory_i::remove_detector (CORBA::ULong id, TAO::Fault_Detector_i * detector)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->internals_);
 
-  if (id < this->detectors_.size())
+  if (id < this->detectors_.size ())
   {
     if(this->detectors_[id] == detector)
     {
       delete this->detectors_[id];
-      this->detectors_[id] = 0;
+      this->detectors_[id] = nullptr;
       this->empty_slots_ += 1;
       if (this->empty_slots_ == this->detectors_.size())
       {
@@ -431,13 +424,13 @@ void TAO::FT_FaultDetectorFactory_i::remove_detector(CORBA::ULong id, TAO::Fault
 // FT_FaultDetectorFactory_i CORBA methods
 
 void TAO::FT_FaultDetectorFactory_i::change_properties (
-    const PortableGroup::Properties & property_set)
+    PortableGroup::Properties const & property_set)
 {
   METHOD_ENTRY(TAO::FT_FaultDetectorFactory_i::change_properties);
 
     // TimeT is expressed in 10E-7 seconds (== 100 nSec == 0.1 uSec)
-  static const long timeT_per_uSec = 10L;
-  static const long uSec_per_sec = 1000000L;
+  constexpr long timeT_per_uSec = 10L;
+  constexpr long uSec_per_sec = 1000000L;
 
   ::TAO::PG_Property_Set decoder(property_set);
 
@@ -475,8 +468,8 @@ void TAO::FT_FaultDetectorFactory_i::shutdown ()
 }
 
 CORBA::Object_ptr TAO::FT_FaultDetectorFactory_i::create_object (
-    const char * type_id,
-    const PortableGroup::Criteria & the_criteria,
+    char const * type_id,
+    PortableGroup::Criteria const & the_criteria,
     PortableGroup::GenericFactory::FactoryCreationId_out factory_creation_id)
 {
   METHOD_ENTRY(TAO::FT_FaultDetectorFactory_i::create_object);
@@ -487,10 +480,10 @@ CORBA::Object_ptr TAO::FT_FaultDetectorFactory_i::create_object (
   ::TAO::PG_Property_Set decoder (the_criteria);
 
   // boolean, becomes true if a required parameter is missing
-  int missingParameter = 0;
-  const char * missingParameterName = 0;
+  bool missingParameter {};
+  char const * missingParameterName {};
 
-  FT::FaultNotifier_ptr notifier;
+  FT::FaultNotifier_ptr notifier {};
   if (! ::TAO::find (decoder, ::FT::FT_NOTIFIER, notifier) )
   {
     if (! CORBA::is_nil (this->notifier_.in ()))
@@ -503,25 +496,25 @@ CORBA::Object_ptr TAO::FT_FaultDetectorFactory_i::create_object (
         "FaultDetectorFactory::create_object: Missing parameter %s\n",
         ::FT::FT_NOTIFIER
         ));
-      missingParameter = 1;
+      missingParameter = true;
       missingParameterName = ::FT::FT_NOTIFIER;
     }
   }
 
-  FT::PullMonitorable_ptr monitorable;
+  FT::PullMonitorable_ptr monitorable {};
   if (! ::TAO::find (decoder, ::FT::FT_MONITORABLE, monitorable) )
   {
     ORBSVCS_ERROR ((LM_ERROR,
       "FaultDetectorFactory::create_object: Missing parameter %s\n",
       ::FT::FT_MONITORABLE
       ));
-    missingParameter = 1;
+    missingParameter = true;
     missingParameterName = ::FT::FT_MONITORABLE;
   }
 
-  FT::FTDomainId domain_id = 0;
+  FT::FTDomainId domain_id = nullptr;
   // note the cast in the next line makes ANY >>= work.
-  const char * domain_id_string = 0;
+  char const * domain_id_string {};
   if (::TAO::find (decoder, ::FT::FT_DOMAIN_ID, domain_id_string) )
   {
     // NOTE the assumption that we can assign a char * to a domain id
@@ -539,10 +532,10 @@ CORBA::Object_ptr TAO::FT_FaultDetectorFactory_i::create_object (
 //    missingParameterName = ::FT::FT_DOMAIN_ID;
   }
 
-  const PortableGroup::Location * object_location = 0;
+  PortableGroup::Location const * object_location {};
   if (! ::TAO::find (decoder, ::FT::FT_LOCATION, object_location) )
   {
-      object_location = & this->location_;
+      object_location = std::addressof (this->location_);
 
 //    ORBSVCS_ERROR ((LM_ERROR,
 //      "FaultDetectorFactory::create_object: Missing parameter %s\n",
@@ -552,8 +545,8 @@ CORBA::Object_ptr TAO::FT_FaultDetectorFactory_i::create_object (
 //    missingParameterName = ::FT::FT_LOCATION;
   }
 
-  PortableGroup::TypeId object_type = 0;
-  const char * object_type_string;
+  PortableGroup::TypeId object_type = nullptr;
+  char const * object_type_string {};
   if (::TAO::find (decoder, ::FT::FT_TYPE_ID, object_type_string))
   {
     object_type = const_cast<char *> (object_type_string);
@@ -565,7 +558,7 @@ CORBA::Object_ptr TAO::FT_FaultDetectorFactory_i::create_object (
     ORBSVCS_DEBUG ((LM_DEBUG, "Object type not given.\n"));
   }
 
-  FT::ObjectGroupId group_id = 0;
+  FT::ObjectGroupId group_id {};
   if (! ::TAO::find (decoder, ::FT::FT_GROUP_ID, group_id) )
   {
     // Not required: missingParameter = 1;
@@ -584,7 +577,7 @@ CORBA::Object_ptr TAO::FT_FaultDetectorFactory_i::create_object (
 
   // NOTE: ACE_NEW is incompatable with auto_ptr
   // so create a bare pointer first.
-  TAO::Fault_Detector_i * pFD = 0;
+  TAO::Fault_Detector_i * pFD {};
 
   ACE_NEW_NORETURN(pFD, TAO::Fault_Detector_i(
     *this,
@@ -595,18 +588,18 @@ CORBA::Object_ptr TAO::FT_FaultDetectorFactory_i::create_object (
     *object_location,
     object_type,
     group_id));
-  if (pFD == 0)
+  if (pFD == nullptr)
   {
     ORBSVCS_ERROR ((LM_ERROR,
       "New FaultDetector_i returned NULL.  Throwing ObjectNotCreated.\n"
       ));
-    throw PortableGroup::ObjectNotCreated();
+    throw PortableGroup::ObjectNotCreated ();
   }
-  std::unique_ptr<TAO::Fault_Detector_i> detector(pFD);
+  std::unique_ptr<TAO::Fault_Detector_i> detector (pFD);
 
   ACE_NEW_NORETURN ( factory_creation_id,
     PortableGroup::GenericFactory::FactoryCreationId);
-  if (factory_creation_id.ptr() == 0)
+  if (factory_creation_id.ptr() == nullptr)
   {
     ORBSVCS_ERROR ((LM_ERROR,
       "New factory_creation_id returned NULL.  Throwing ObjectNotCreated.\n"
@@ -628,7 +621,7 @@ CORBA::Object_ptr TAO::FT_FaultDetectorFactory_i::create_object (
 }
 
 void TAO::FT_FaultDetectorFactory_i::delete_object (
-    const PortableGroup::GenericFactory::FactoryCreationId & factory_creation_id)
+    PortableGroup::GenericFactory::FactoryCreationId const & factory_creation_id)
 {
   METHOD_ENTRY(TAO::FT_FaultDetectorFactory_i::delete_object);
 
@@ -638,7 +631,7 @@ void TAO::FT_FaultDetectorFactory_i::delete_object (
   factory_creation_id >>= detectorId;
   if (detectorId < this->detectors_.size())
   {
-    if(this->detectors_[detectorId] != 0)
+    if(this->detectors_[detectorId] != nullptr)
     {
       this->detectors_[detectorId]->request_quit();
     }
@@ -657,7 +650,7 @@ void TAO::FT_FaultDetectorFactory_i::delete_object (
 CORBA::Boolean TAO::FT_FaultDetectorFactory_i::is_alive ()
 {
   METHOD_RETURN(TAO::FT_FaultDetectorFactory_i::is_alive)
-    1;
+    true;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

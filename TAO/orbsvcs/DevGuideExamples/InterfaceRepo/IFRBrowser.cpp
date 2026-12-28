@@ -1,8 +1,7 @@
 //
 // IFRBrowser.cpp
 //
-// A rudimentary interface repository
-// browser, very rudimentary
+// A rudimentary interface repository browser.
 //
 
 #include "tao/IFR_Client/IFR_BasicC.h"
@@ -11,22 +10,22 @@
 
 #include <iostream>
 
-const char* programLabel = "IFR Browser";
+constexpr char const * programLabel = "IFR Browser";
 
-void listContents(const CORBA::ContainedSeq &repoContents);
-void listInterface(CORBA::InterfaceDef_ptr interfaceDef);
-void listOperation(CORBA::OperationDescription* operationDescr);
-void listParameter(CORBA::ParameterDescription* parameterDescr);
+void listContents (CORBA::ContainedSeq const & repoContents);
+void listInterface (CORBA::InterfaceDef_ptr interfaceDef);
+void listOperation (CORBA::OperationDescription const * operationDescr);
+void listParameter (CORBA::ParameterDescription const * parameterDescr);
 
-const char* decodeTypeCode(const CORBA::TypeCode_ptr typeCode);
-const char* decodeParameterMode(CORBA::ParameterMode mode);
-const char* decodeOperationMode(CORBA::OperationMode mode);
+char const * decodeTypeCode (CORBA::TypeCode_ptr typeCode);
+char const * decodeParameterMode (CORBA::ParameterMode mode);
+char const * decodeOperationMode (CORBA::OperationMode mode);
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     CORBA::Object_var obj =
       orb->resolve_initial_references("InterfaceRepository");
@@ -35,7 +34,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     if (CORBA::is_nil(ifrRepo.in()))
     {
-      ACE_DEBUG((LM_ERROR,
+      ACE_DEBUG ((LM_ERROR,
         ACE_TEXT("(%N) failed to narrow interface repository referece.\n")
         ));
       return -1;
@@ -43,7 +42,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     CORBA::ContainedSeq_var repoContents = ifrRepo->contents(CORBA::dk_all, 1);
 
-    ACE_DEBUG((LM_INFO,
+    ACE_DEBUG ((LM_INFO,
       ACE_TEXT("%s: the interface repository contains %d elements.\n"),
       programLabel,
       repoContents->length()
@@ -52,14 +51,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     return 0;
   }
-  catch(const CORBA::Exception& ex)
-  {
-    std::cerr << "main() Caught CORBA::Exception : " << ex << std::endl;
-  }
+  catch (CORBA::Exception const &ex)
+    {
+      std::cerr << "main() Caught CORBA::Exception : " << ex << std::endl;
+    }
   return 1;
 }
 
-void listContents(const CORBA::ContainedSeq& repoContents)
+void listContents (CORBA::ContainedSeq const & repoContents)
 {
   //
   // List the contents of each element.
@@ -70,21 +69,21 @@ void listContents(const CORBA::ContainedSeq& repoContents)
     switch(desc->kind)
     {
     case CORBA::dk_Constant:
-      ACE_DEBUG((LM_INFO,
+      ACE_DEBUG ((LM_INFO,
         ACE_TEXT("%s: element[%d] is a constant definition.\n"),
         programLabel,
         i + 1
         ));
       break;
     case CORBA::dk_Typedef:
-      ACE_DEBUG((LM_INFO,
+      ACE_DEBUG ((LM_INFO,
         ACE_TEXT("%s: element[%d] is a typedef definition.\n"),
         programLabel,
         i + 1
         ));
       break;
     case CORBA::dk_Exception:
-      ACE_DEBUG((LM_INFO,
+      ACE_DEBUG ((LM_INFO,
         ACE_TEXT("%s: element[%d] is an exception definition.\n"),
         programLabel,
         i + 1
@@ -92,7 +91,7 @@ void listContents(const CORBA::ContainedSeq& repoContents)
       break;
     case CORBA::dk_Interface:
       {
-        ACE_DEBUG((LM_INFO,
+        ACE_DEBUG ((LM_INFO,
           ACE_TEXT("%s: element[%d] is an interface definition.\n")
           ACE_TEXT("%s: listing element[%d]...\n"),
           programLabel,
@@ -106,7 +105,7 @@ void listContents(const CORBA::ContainedSeq& repoContents)
         break;
       }
     case CORBA::dk_Module: {
-      ACE_DEBUG((LM_INFO,
+      ACE_DEBUG ((LM_INFO,
         ACE_TEXT("%s: element[%d] is a module definition.\n"),
         programLabel,
         i + 1
@@ -118,7 +117,7 @@ void listContents(const CORBA::ContainedSeq& repoContents)
       CORBA::String_var moduleId = moduleDef->id();
       CORBA::String_var moduleName = moduleDef->name();
 
-      ACE_DEBUG((LM_INFO,
+      ACE_DEBUG ((LM_INFO,
         ACE_TEXT("%s:\n// %s\nmodule %s\n{\n")
         ACE_TEXT("%s: the module contains %d elements.\n"),
         programLabel,
@@ -128,7 +127,7 @@ void listContents(const CORBA::ContainedSeq& repoContents)
         moduleContents->length()
         ));
       listContents(moduleContents.in());
-      ACE_DEBUG((LM_INFO, ACE_TEXT("}\n")));
+      ACE_DEBUG ((LM_INFO, ACE_TEXT ("}\n")));
       break;
                            }
     default:
@@ -137,17 +136,17 @@ void listContents(const CORBA::ContainedSeq& repoContents)
   }
 }
 
-void listInterface(CORBA::InterfaceDef_ptr interfaceDef)
+void listInterface (CORBA::InterfaceDef_ptr interfaceDef)
 {
   CORBA::InterfaceDef::FullInterfaceDescription_var fullDescr =
     interfaceDef->describe_interface();
 
-  const char* interfaceName =
+  char const * interfaceName =
     fullDescr->name;
-  const char* interfaceRepoId =
+  char const * interfaceRepoId =
     fullDescr->id;
 
-  ACE_DEBUG((LM_INFO,
+  ACE_DEBUG ((LM_INFO,
     ACE_TEXT("%s:\n\t// %s\n\tinterface %s\n\t{"),
     programLabel,
     interfaceRepoId,
@@ -167,7 +166,7 @@ void listInterface(CORBA::InterfaceDef_ptr interfaceDef)
   unsigned int attributesCount;
   if ((attributesCount = fullDescr->attributes.length()) > 0)
   {
-    ACE_DEBUG((LM_INFO,
+    ACE_DEBUG ((LM_INFO,
       ACE_TEXT("%s: %s has %d attribute(s).\n"),
       programLabel,
       interfaceName,
@@ -178,18 +177,18 @@ void listInterface(CORBA::InterfaceDef_ptr interfaceDef)
   ACE_DEBUG((LM_INFO, "\n\t}\n"));
 }
 
-void listOperation(CORBA::OperationDescription* operationDescr)
+void listOperation (CORBA::OperationDescription const * operationDescr)
 {
-  const char* operationName =
+  char const * operationName =
     operationDescr->name;
-  const char* operationRepoId =
+  char const * operationRepoId =
     operationDescr->id;
-  const char* operationResult =
+  char const * operationResult =
     decodeTypeCode(operationDescr->result.in());
-  const char* operationMode =
+  char const * operationMode =
     decodeOperationMode(operationDescr->mode);
 
-  ACE_DEBUG((LM_INFO,
+  ACE_DEBUG ((LM_INFO,
     ACE_TEXT("\n\t\t// %s \n\t\t%s %s %s"),
     operationRepoId,
     operationResult,
@@ -197,7 +196,7 @@ void listOperation(CORBA::OperationDescription* operationDescr)
     operationMode
     ));
 
-  CORBA::ParDescriptionSeq* params = &(operationDescr->parameters);
+  CORBA::ParDescriptionSeq const * params = &(operationDescr->parameters);
   CORBA::ULong paramsCount = params->length();
   if (paramsCount > 0)
   {
@@ -218,11 +217,11 @@ void listOperation(CORBA::OperationDescription* operationDescr)
   }
 }
 
-void listParameter(CORBA::ParameterDescription *parameterDescr)
+void listParameter (CORBA::ParameterDescription const * parameterDescr)
 {
-  const char *typCode =
+  char const * typCode =
     decodeTypeCode(parameterDescr->type.in());
-  const char *paramMode =
+  char const * paramMode =
     decodeParameterMode(parameterDescr->mode);
   ACE_DEBUG((LM_INFO,
     ACE_TEXT("%s %s %s"),
@@ -232,9 +231,9 @@ void listParameter(CORBA::ParameterDescription *parameterDescr)
     ));
 }
 
-const char* decodeTypeCode(const CORBA::TypeCode_ptr typeCode)
+char const * decodeTypeCode (CORBA::TypeCode_ptr typeCode)
 {
-  const char* code = "";
+  char const * code = "";
   if (typeCode->equivalent(CORBA::_tc_void)) {
     code = "void";
   } else if (typeCode->equivalent(CORBA::_tc_boolean)) {
@@ -245,9 +244,9 @@ const char* decodeTypeCode(const CORBA::TypeCode_ptr typeCode)
   return code;
 }
 
-const char* decodeParameterMode(CORBA::ParameterMode mode)
+char const * decodeParameterMode (CORBA::ParameterMode mode)
 {
-  const char* paramMode;
+  char const * paramMode;
   switch(mode)
   {
   case CORBA::PARAM_IN:
@@ -271,7 +270,7 @@ const char* decodeParameterMode(CORBA::ParameterMode mode)
   return paramMode;
 }
 
-const char* decodeOperationMode(CORBA::OperationMode mode)
+char const * decodeOperationMode (CORBA::OperationMode mode)
 {
   return (mode == CORBA::OP_NORMAL) ? "synchronous" : "asynchronous";
 }

@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    driver.h
- *
- *  Header file for the driver program.
- *
+ *  @file driver.h
+ *  @brief Header file for the driver program.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #if !defined (DRIVER_H)
 #define DRIVER_H
@@ -18,9 +12,12 @@
 class Driver
 {
 public:
-  // = Constructor and destructor.
   Driver ();
   ~Driver ();
+  Driver (Driver const&) = delete;
+  Driver (Driver&&) = delete;
+  Driver& operator= (Driver const&) = delete;
+  Driver& operator= (Driver&&) = delete;
 
 enum TEST_TYPE
   {
@@ -51,7 +48,7 @@ private:
 
   TEST_TYPE test_type_;
 
-  int debug_;
+  bool debug_ {};
 };
 
 #endif /* DRIVER_H */

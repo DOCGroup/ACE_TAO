@@ -9,7 +9,7 @@ const ACE_TCHAR *ior_file = ACE_TEXT ("file://middle.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -35,10 +35,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
   try {
     // Initialize the ORB.
-    CORBA::ORB_var orb = CORBA::ORB_init( argc, argv );
+    CORBA::ORB_var const orb = CORBA::ORB_init( argc, argv );
 
     if (parse_args (argc, argv) != 0)
+    {
         return 1;
+    }
 
     // Read and destringify the Asynch_Except_Demo object's IOR.
     CORBA::Object_var obj = orb->string_to_object(ACE_TEXT_ALWAYS_CHAR(ior_file));
@@ -57,18 +59,18 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     CORBA::String_var question =
       CORBA::string_dup ("How much wood would a woodchuck chuck, if a woodchuck could chuck wood?");
 
-    std::cout << "Question is: " << question.in() << std::endl;
+    std::cout << "Question is: " << question.in () << std::endl;
 
 
     //  trigger the exception via AMI call
     CORBA::String_var answer =
       mid->get_the_answer (question.in());
 
-    std::cout << "Answer is: " << answer.in() << std::endl;
+    std::cout << "Answer is: " << answer.in () << std::endl;
 
     return 0;
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << "CORBA exception: " << ex << std::endl;
   }
 

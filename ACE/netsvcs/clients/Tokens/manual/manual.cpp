@@ -1,15 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    manual.cpp
- *
- *  Allows manual operations on local and remote tokens.
- *
+ *  @file manual.cpp
+ *  @brief Allows manual operations on local and remote tokens.
  *  @author Tim Harrison
  */
-//=============================================================================
-
-
 #include "ace/Get_Opt.h"
 #include "ace/Local_Tokens.h"
 #include "ace/Remote_Tokens.h"
@@ -23,7 +16,7 @@
 #if defined (ACE_HAS_THREADS) && defined (ACE_HAS_THREADS_LIBRARY)
 
 
-typedef ACE_Token_Invariant_Manager ACE_TOKEN_INVARIANTS;
+using ACE_TOKEN_INVARIANTS = ACE_Token_Invariant_Manager;
 
 /**
  * @class STDIN_Token
@@ -37,6 +30,10 @@ class STDIN_Token : public ACE_Event_Handler
 public:
   /// Construction.
   STDIN_Token ();
+  STDIN_Token (STDIN_Token const &) = delete;
+  STDIN_Token (STDIN_Token &&) = delete;
+  STDIN_Token &operator= (STDIN_Token const &) = delete;
+  STDIN_Token &operator= (STDIN_Token &&) = delete;
 
   /// Parse command-line arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);
@@ -47,10 +44,10 @@ public:
   int open (int argc, char *argv[]);
 
   // = Event_Handler methods.
-  int handle_input (ACE_HANDLE);
-  int handle_exception (ACE_HANDLE);
+  int handle_input (ACE_HANDLE) override;
+  int handle_exception (ACE_HANDLE) override;
 
-  typedef ACE_CString TID;
+  using TID = ACE_CString;
 
 private:
   /// Display options.
@@ -64,8 +61,7 @@ private:
 
   // = Mapping from tid to Token_Collection.
   /// COLLECTION maintains a mapping from tid to a collection.
-  typedef ACE_Map_Manager<TID, ACE_Token_Collection *, ACE_Null_Mutex>
-    COLLECTIONS;
+  using COLLECTIONS = ACE_Map_Manager<TID, ACE_Token_Collection *, ACE_Null_Mutex>;
 
   /// Allows iterations through collections_.
   typedef ACE_Map_Iterator<TID, ACE_Token_Collection *, ACE_Null_Mutex>
@@ -120,21 +116,23 @@ STDIN_Token::parse_args (int argc, ACE_TCHAR *argv[])
         ignore_deadlock_ = 1;
         break;
       case 'u':
-        // usage same as unknown
-        ACE_FALLTHROUGH;
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-        "%n:\n"
-        "[-h <remote host>]\n"
-        "[-p <remote port>]\n"
-        "[-i ignore deadlock]\n"
-        "[-d debug]\n", 1), -1);
-      }
+          // usage same as unknown
+          ACE_FALLTHROUGH;
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%n:\n"
+                             "[-h <remote host>]\n"
+                             "[-p <remote port>]\n"
+                             "[-i ignore deadlock]\n"
+                             "[-d debug]\n", 1), -1);
+        }
     }
 
   if (remote_)
-    ACE_Remote_Mutex::set_server_address (ACE_INET_Addr (server_port_,
-                                                         server_host_));
+    {
+      ACE_Remote_Mutex::set_server_address (ACE_INET_Addr (server_port_,
+                                                           server_host_));
+    }
 
   return 0;
 }
@@ -143,12 +141,16 @@ int
 STDIN_Token::open (int argc, char *argv[])
 {
   if (this->parse_args (argc, argv) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   // Register for signals.
   if (ACE_Reactor::instance ()->register_handler
       (SIGINT, this) == -1)
-    ACE_DEBUG ((LM_DEBUG, "Can't register signal handler\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG, "Can't register signal handler\n"));
+    }
 
 #if defined (ACE_WIN32)
 
@@ -156,11 +158,10 @@ STDIN_Token::open (int argc, char *argv[])
   // Register for STDIN events with Reactor.
   if (ACE_Reactor::instance ()->register_handler
       (ACE_STDIN, this, ACE_Event_Handler::READ_MASK) == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG, "Can't register signal handler\n"), 0);
-
-
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "Can't register signal handler\n"), 0);
+    }
 #endif /* ACE_WIN32 */
-
 
   this->display_menu ();
 
@@ -193,8 +194,10 @@ STDIN_Token::handle_input (ACE_HANDLE fd)
   ACE_Token_Proxy *proxy =
     this->get_proxy (tid, token, type[0]);
 
-  if (proxy == 0)
-    return -1;
+  if (proxy == nullptr)
+    {
+      return -1;
+    }
 
   switch (operation[0])
     {
@@ -204,10 +207,14 @@ STDIN_Token::handle_input (ACE_HANDLE fd)
         {
           ACE_OS::printf ("Succeeded.\n");
           if (ACE_TOKEN_INVARIANTS::instance ()->acquired (proxy) == 0)
-            ACE_OS::printf ("Violated invariant.\n");
+            {
+              ACE_OS::printf ("Violated invariant.\n");
+            }
         }
       else
-        ACE_ERROR ((LM_ERROR, "%p.\n", "Acquire failed"));
+        {
+          ACE_ERROR ((LM_ERROR, "%p.\n", "Acquire failed"));
+        }
       break;
     case 'n':
     case 'N':
@@ -216,19 +223,27 @@ STDIN_Token::handle_input (ACE_HANDLE fd)
         {
           ACE_OS::printf ("Succeeded.\n");
           if (ACE_TOKEN_INVARIANTS::instance ()->acquired (proxy) == 0)
-            ACE_OS::printf ("Violated invariant.\n");
+            {
+              ACE_OS::printf ("Violated invariant.\n");
+            }
         }
       else
-        ACE_ERROR ((LM_ERROR, "%p.\n", "Renew failed"));
+        {
+          ACE_ERROR ((LM_ERROR, "%p.\n", "Renew failed"));
+        }
       break;
 
     case 'r':
     case 'R':
       ACE_TOKEN_INVARIANTS::instance ()->releasing (proxy);
       if (proxy->release () == 0)
-        ACE_OS::printf ("Succeeded.\n");
+        {
+          ACE_OS::printf ("Succeeded.\n");
+        }
       else
-        ACE_ERROR ((LM_ERROR, "%p.\n", "Release failed"));
+        {
+          ACE_ERROR ((LM_ERROR, "%p.\n", "Release failed"));
+        }
       break;
 
     case 't':
@@ -237,10 +252,14 @@ STDIN_Token::handle_input (ACE_HANDLE fd)
         {
           ACE_OS::printf ("Succeeded.\n");
           if (ACE_TOKEN_INVARIANTS::instance ()->acquired (proxy) == 0)
-            ACE_OS::printf ("Violated invariant.\n");
+            {
+              ACE_OS::printf ("Violated invariant.\n");
+            }
         }
       else
-        ACE_ERROR ((LM_ERROR, "%p.\n", "Tryacquire failed"));
+        {
+          ACE_ERROR ((LM_ERROR, "%p.\n", "Tryacquire failed"));
+        }
       break;
     }
 
@@ -268,7 +287,7 @@ STDIN_Token::get_proxy (const char *_tid, const char *token, char type)
 {
   ACE_Token_Collection *proxy_collection;
 
-  TID tid (_tid);
+  TID const tid (_tid);
 
   if (collections_.find (tid, proxy_collection) == -1)
     // We did not find a proxy_collection.
@@ -290,7 +309,7 @@ STDIN_Token::get_proxy (const char *_tid, const char *token, char type)
   ACE_Token_Proxy *proxy = proxy_collection->is_member (token);
 
   // If not, create one.
-  if (proxy == 0)
+  if (proxy == nullptr)
     {
       proxy = this->create_proxy (token, type);
 
@@ -302,7 +321,7 @@ STDIN_Token::get_proxy (const char *_tid, const char *token, char type)
       delete proxy;
       proxy = proxy_collection->is_member (token);
 
-      if (proxy == 0)
+      if (proxy == nullptr)
         ACE_ERROR_RETURN ((LM_ERROR, "is_member failed\n"), 0);
 
       // Set the client_id (it was set to 1 since we're
@@ -321,31 +340,43 @@ STDIN_Token::create_proxy (const char *token, char type)
     case 'm':
     case 'M':
       if (remote_)
-        return new ACE_Remote_Mutex (token, ignore_deadlock_, debug_);
+        {
+          return new ACE_Remote_Mutex (token, ignore_deadlock_, debug_);
+        }
       else
-        return new ACE_Local_Mutex (token, ignore_deadlock_, debug_);
+        {
+          return new ACE_Local_Mutex (token, ignore_deadlock_, debug_);
+        }
 
     case 'r':
     case 'R':
       if (remote_)
-        return new ACE_Remote_RLock (token, ignore_deadlock_, debug_);
+        {
+          return new ACE_Remote_RLock (token, ignore_deadlock_, debug_);
+        }
       else
-        return new ACE_Local_RLock (token, ignore_deadlock_, debug_);
+        {
+          return new ACE_Local_RLock (token, ignore_deadlock_, debug_);
+        }
 
     case 'w':
     case 'W':
       if (remote_)
-        return new ACE_Remote_WLock (token, ignore_deadlock_, debug_);
+        {
+          return new ACE_Remote_WLock (token, ignore_deadlock_, debug_);
+        }
       else
-        return new ACE_Local_WLock (token, ignore_deadlock_, debug_);
+        {
+          return new ACE_Local_WLock (token, ignore_deadlock_, debug_);
+        }
     }
 
   // should never get here, but this avoids a compiler warning . . .
-  return 0;
+  return nullptr;
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   STDIN_Token st;
   return st.open (argc, argv);
@@ -353,7 +384,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
 #else
 int
-ACE_TMAIN(int, ACE_TCHAR *[])
+ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACE_ERROR_RETURN ((LM_ERROR,
                      "threads or ACE_HAS_TOKENS_LIBRARY not supported on this platform\n"), -1);

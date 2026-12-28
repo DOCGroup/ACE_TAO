@@ -8,6 +8,7 @@
 #include <ace/UUID.h>
 
 #include <fstream>
+#include <memory>
 #include <vector>
 template <typename CALLBACK_TYPE>
 struct Map_Init
@@ -17,7 +18,7 @@ struct Map_Init
   {
   }
 
-  void operator () (const typename Stock_Database<CALLBACK_TYPE>::Init_Map::value_type &item)
+  void operator () (typename Stock_Database<CALLBACK_TYPE>::Init_Map::value_type const &item)
   {
     typename Stock_Database<CALLBACK_TYPE>::StockInfo stock_info (item.first.c_str ());
 
@@ -59,7 +60,7 @@ Stock_Database<CALLBACK_TYPE>::Stock_Database (const char *file, u_int rate)
 }
 
 template <typename CALLBACK_TYPE>
-Stock_Database<CALLBACK_TYPE>::Stock_Database (const Init_Map &stockmap,
+Stock_Database<CALLBACK_TYPE>::Stock_Database (Init_Map const &stockmap,
                                                u_int rate)
   : rate_ (rate),
     active_ (false)
@@ -100,7 +101,7 @@ Stock_Database<CALLBACK_TYPE>::register_callback (CALLBACK_TYPE &obj)
   ACE_Utils::UUID uuid;
   ACE_Utils::UUID_GENERATOR::instance ()->generate_UUID (uuid);
 
-  this->callbacks_[uuid.to_string ()->c_str ()] = &obj;
+  this->callbacks_[uuid.to_string ()->c_str ()] = std::addressof (obj);
 
   return uuid.to_string ()->c_str ();
 }
@@ -134,8 +135,8 @@ void
 Stock_Database<CALLBACK_TYPE>::stop ()
 {
   ACE_WRITE_GUARD (ACE_RW_Thread_Mutex,
-                          guard,
-                          this->lock_);
+                   guard,
+                   this->lock_);
 
   this->active_ = false;
 }
@@ -154,7 +155,7 @@ Stock_Database<CALLBACK_TYPE>::handle_signal (int,
   std::ifstream input (this->filename_.c_str ());
 
   std::string name;
-  u_int value = 0;
+  u_int value {};
 
   typename Stock_Database<CALLBACK_TYPE>::Init_Map map;
 

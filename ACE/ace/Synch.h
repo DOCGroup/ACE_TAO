@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//==========================================================================
 /**
- *  @file    Synch.h
- *
- *   Wrapper Facades for various synchronization mechanisms.
- *
+ *  @file Synch.h
+ *   @brief Wrapper Facades for various synchronization mechanisms.
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_SYNCH_H
 #define ACE_SYNCH_H

@@ -1,13 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    ETCL_Constraint.h
- *
+ *  @file ETCL_Constraint.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *  @author Jeff Parsons (j.parsons@vanderbilt.edu)
  */
-//=============================================================================
 
 #ifndef ACE_ETCL_CONSTRAINT_H
 #define ACE_ETCL_CONSTRAINT_H
@@ -26,14 +21,13 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-typedef unsigned long Literal_Type;
+using Literal_Type = unsigned long;
 
 class ETCL_Constraint_Visitor;
 
 class ACE_ETCL_Export ETCL_Constraint
 {
 public:
-  /// Constructor and destructor
   ETCL_Constraint () = default;
   virtual ~ETCL_Constraint () = default;
 
@@ -53,8 +47,6 @@ protected:
   };
 };
 
-// ****************************************************************
-
 class ACE_ETCL_Export ETCL_Literal_Constraint
   : public ETCL_Constraint
 {
@@ -66,72 +58,67 @@ public:
   explicit ETCL_Literal_Constraint (ACE_CDR::Long integer);
   explicit ETCL_Literal_Constraint (ACE_CDR::Boolean boolean);
   explicit ETCL_Literal_Constraint (ACE_CDR::Double doub);
-  explicit ETCL_Literal_Constraint (const char* str);
+  explicit ETCL_Literal_Constraint (char const *str);
 
-  /// Copy constructor
-  ETCL_Literal_Constraint (const ETCL_Literal_Constraint& lit);
-
-  /// Destructor.
-  virtual ~ETCL_Literal_Constraint();
+  ETCL_Literal_Constraint (ETCL_Literal_Constraint const &lit);
+  ~ETCL_Literal_Constraint () override;
 
   /// Visitor accept method.
-  virtual int accept (ETCL_Constraint_Visitor* visitor);
+  int accept (ETCL_Constraint_Visitor *visitor) override;
 
   Literal_Type expr_type () const;
 
-  /// Assignment operator.
   void operator= (const ETCL_Literal_Constraint& co);
 
-  // Conversion routines.
   operator ACE_CDR::Boolean () const;
   operator ACE_CDR::ULong () const;
   operator ACE_CDR::Long () const;
   operator ACE_CDR::Double () const;
-  operator const char* () const;
+  operator char const * () const;
 
   // Return the type represented by this MysteryOperand.
 
   // = Boolean operators.
 
   bool
-  operator< (const ETCL_Literal_Constraint& rhs);
+  operator< (ETCL_Literal_Constraint const &rhs);
 
   bool
-  operator<= (const ETCL_Literal_Constraint& rhs);
+  operator<= (ETCL_Literal_Constraint const &rhs);
 
   bool
-  operator> (const ETCL_Literal_Constraint& rhs);
+  operator> (ETCL_Literal_Constraint const &rhs);
 
   bool
-  operator>= (const ETCL_Literal_Constraint& rhs);
+  operator>= (ETCL_Literal_Constraint const &rhs);
 
   bool
-  operator== (const ETCL_Literal_Constraint& rhs);
+  operator== (ETCL_Literal_Constraint const &rhs);
 
   bool
-  operator!= (const ETCL_Literal_Constraint& rhs);
+  operator!= (ETCL_Literal_Constraint const &rhs);
 
   // = Arithmetic operators.
 
   ETCL_Literal_Constraint
-  operator+ (const ETCL_Literal_Constraint& rhs);
+  operator+ (ETCL_Literal_Constraint const &rhs);
 
   ETCL_Literal_Constraint
-  operator- (const ETCL_Literal_Constraint& rhs);
+  operator- (ETCL_Literal_Constraint const &rhs);
 
   ETCL_Literal_Constraint
-  operator* (const ETCL_Literal_Constraint& rhs);
+  operator* (ETCL_Literal_Constraint const &rhs);
 
   ETCL_Literal_Constraint
-  operator/ (const ETCL_Literal_Constraint& rhs);
+  operator/ (ETCL_Literal_Constraint const &rhs);
 
-  // Unary minus.
+  /// Unary minus.
   ETCL_Literal_Constraint
   operator- ();
 
   /// Ensure both operands are of the same simple numeric type.
   virtual Literal_Type
-  widest_type (const ETCL_Literal_Constraint& rhs);
+  widest_type (ETCL_Literal_Constraint const &rhs);
 
 protected:
   /// Private copy method.
@@ -151,15 +138,13 @@ protected:
   Literal_Type type_;
 };
 
-// ****************************************************************
-
 class ACE_ETCL_Export ETCL_Identifier : public ETCL_Constraint
 {
 public:
-  ETCL_Identifier (const char *value);
+  ETCL_Identifier (char const *value);
 
   /// Get the value
-  const char *value () const;
+  char const *value () const;
 
   // = The Constraint methods.
   int accept (ETCL_Constraint_Visitor *visitor) override;
@@ -169,15 +154,17 @@ private:
   ACE_CString string_;
 };
 
-// ****************************************************************
-
 class ACE_ETCL_Export ETCL_Union_Value : public ETCL_Constraint
 {
 public:
   ETCL_Union_Value (int sign,
                     ETCL_Constraint *integer);
   explicit ETCL_Union_Value (ETCL_Constraint *string = nullptr);
-  virtual ~ETCL_Union_Value ();
+  ~ETCL_Union_Value () override;
+  ETCL_Union_Value (ETCL_Union_Value const &) = delete;
+  ETCL_Union_Value (ETCL_Union_Value &&) = delete;
+  ETCL_Union_Value &operator= (ETCL_Union_Value const &) = delete;
+  ETCL_Union_Value &operator= (ETCL_Union_Value &&) = delete;
 
   int sign () const;
   ETCL_Literal_Constraint *integer () const;
@@ -186,7 +173,7 @@ public:
   int accept (ETCL_Constraint_Visitor *visitor) override;
 
 private:
-  int sign_;
+  int sign_ {};
   ETCL_Literal_Constraint *integer_;
   ETCL_Literal_Constraint *string_;
 };
@@ -196,7 +183,11 @@ class ACE_ETCL_Export ETCL_Union_Pos : public ETCL_Constraint
 public:
   ETCL_Union_Pos (ETCL_Constraint *union_value = nullptr,
                   ETCL_Constraint *component = nullptr);
-  virtual ~ETCL_Union_Pos ();
+  ~ETCL_Union_Pos () override;
+  ETCL_Union_Pos (ETCL_Union_Pos const &) = delete;
+  ETCL_Union_Pos (ETCL_Union_Pos &&) = delete;
+  ETCL_Union_Pos &operator= (ETCL_Union_Pos const &) = delete;
+  ETCL_Union_Pos &operator= (ETCL_Union_Pos &&) = delete;
 
   ETCL_Union_Value *union_value () const;
   ETCL_Constraint *component () const;
@@ -213,7 +204,11 @@ class ACE_ETCL_Export ETCL_Component_Pos : public ETCL_Constraint
 public:
   ETCL_Component_Pos (ETCL_Constraint *integer = nullptr,
                       ETCL_Constraint *component = nullptr);
-  virtual ~ETCL_Component_Pos ();
+  ~ETCL_Component_Pos () override;
+  ETCL_Component_Pos (ETCL_Component_Pos const &) = delete;
+  ETCL_Component_Pos (ETCL_Component_Pos &&) = delete;
+  ETCL_Component_Pos &operator= (ETCL_Component_Pos const &) = delete;
+  ETCL_Component_Pos &operator= (ETCL_Component_Pos &&) = delete;
 
   ETCL_Literal_Constraint *integer () const;
   ETCL_Constraint *component () const;
@@ -230,7 +225,11 @@ class ACE_ETCL_Export ETCL_Component_Assoc : public ETCL_Constraint
 public:
   ETCL_Component_Assoc (ETCL_Constraint *identifier = nullptr,
                         ETCL_Constraint *component = nullptr);
-  virtual ~ETCL_Component_Assoc ();
+  ~ETCL_Component_Assoc () override;
+  ETCL_Component_Assoc (ETCL_Component_Assoc const &) = delete;
+  ETCL_Component_Assoc (ETCL_Component_Assoc &&) = delete;
+  ETCL_Component_Assoc &operator= (ETCL_Component_Assoc const &) = delete;
+  ETCL_Component_Assoc &operator= (ETCL_Component_Assoc &&) = delete;
 
   ETCL_Identifier *identifier () const;
   ETCL_Constraint *component () const;
@@ -247,7 +246,11 @@ class ACE_ETCL_Export ETCL_Component_Array : public ETCL_Constraint
 public:
   ETCL_Component_Array (ETCL_Constraint *integer = nullptr,
                         ETCL_Constraint *component = nullptr);
-  virtual ~ETCL_Component_Array ();
+  ~ETCL_Component_Array () override;
+  ETCL_Component_Array (ETCL_Component_Array const &) = delete;
+  ETCL_Component_Array (ETCL_Component_Array &&) = delete;
+  ETCL_Component_Array &operator= (ETCL_Component_Array const &) = delete;
+  ETCL_Component_Array &operator= (ETCL_Component_Array &&) = delete;
 
   ETCL_Literal_Constraint *integer () const;
   ETCL_Constraint *component () const;
@@ -279,7 +282,11 @@ class ACE_ETCL_Export ETCL_Component : public ETCL_Constraint
 public:
   ETCL_Component (ETCL_Constraint *identifier = nullptr,
                   ETCL_Constraint *component = nullptr);
-  virtual ~ETCL_Component ();
+  ~ETCL_Component () override;
+  ETCL_Component (ETCL_Component const &) = delete;
+  ETCL_Component (ETCL_Component &&) = delete;
+  ETCL_Component &operator= (ETCL_Component const &) = delete;
+  ETCL_Component &operator= (ETCL_Component &&) = delete;
 
   ETCL_Identifier *identifier () const;
   ETCL_Constraint *component () const;
@@ -295,7 +302,11 @@ class ACE_ETCL_Export ETCL_Dot : public ETCL_Constraint
 {
 public:
   explicit ETCL_Dot (ETCL_Constraint *component = nullptr);
-  virtual ~ETCL_Dot ();
+  ~ETCL_Dot () override;
+  ETCL_Dot (ETCL_Dot const &) = delete;
+  ETCL_Dot (ETCL_Dot &&) = delete;
+  ETCL_Dot &operator= (ETCL_Dot const &) = delete;
+  ETCL_Dot &operator= (ETCL_Dot &&) = delete;
 
   ETCL_Constraint *component () const;
 
@@ -309,7 +320,11 @@ class ACE_ETCL_Export ETCL_Eval : public ETCL_Constraint
 {
 public:
   explicit ETCL_Eval (ETCL_Constraint *component = nullptr);
-  virtual ~ETCL_Eval ();
+  ~ETCL_Eval () override;
+  ETCL_Eval (ETCL_Eval const &) = delete;
+  ETCL_Eval (ETCL_Eval &&) = delete;
+  ETCL_Eval &operator= (ETCL_Eval const &) = delete;
+  ETCL_Eval &operator= (ETCL_Eval &&) = delete;
 
   ETCL_Constraint *component () const;
 
@@ -323,7 +338,11 @@ class ACE_ETCL_Export ETCL_Default : public ETCL_Constraint
 {
 public:
   explicit ETCL_Default (ETCL_Constraint *component = nullptr);
-  virtual ~ETCL_Default ();
+  ~ETCL_Default () override;
+  ETCL_Default (ETCL_Default const &) = delete;
+  ETCL_Default (ETCL_Default &&) = delete;
+  ETCL_Default &operator= (ETCL_Default const &) = delete;
+  ETCL_Default &operator= (ETCL_Default &&) = delete;
 
   ETCL_Constraint *component () const;
 
@@ -337,7 +356,11 @@ class ACE_ETCL_Export ETCL_Exist : public ETCL_Constraint
 {
 public:
   explicit ETCL_Exist (ETCL_Constraint *component = nullptr);
-  virtual ~ETCL_Exist ();
+  ~ETCL_Exist () override;
+  ETCL_Exist (ETCL_Exist const &) = delete;
+  ETCL_Exist (ETCL_Exist &&) = delete;
+  ETCL_Exist &operator= (ETCL_Exist const &) = delete;
+  ETCL_Exist &operator= (ETCL_Exist &&) = delete;
 
   ETCL_Constraint *component () const;
 
@@ -352,7 +375,11 @@ class ACE_ETCL_Export ETCL_Unary_Expr : public ETCL_Constraint
 public:
   ETCL_Unary_Expr (int type,
                    ETCL_Constraint *subexpr);
-  virtual ~ETCL_Unary_Expr ();
+  ~ETCL_Unary_Expr () override;
+  ETCL_Unary_Expr (ETCL_Unary_Expr const &) = delete;
+  ETCL_Unary_Expr (ETCL_Unary_Expr &&) = delete;
+  ETCL_Unary_Expr &operator= (ETCL_Unary_Expr const &) = delete;
+  ETCL_Unary_Expr &operator= (ETCL_Unary_Expr &&) = delete;
 
   int type () const;
   ETCL_Constraint *subexpr () const;
@@ -360,7 +387,7 @@ public:
   int accept (ETCL_Constraint_Visitor *visitor) override;
 
 private:
-  int type_;
+  int type_ {};
   ETCL_Constraint *subexpr_;
 };
 
@@ -370,7 +397,11 @@ public:
   ETCL_Binary_Expr (int type,
                     ETCL_Constraint *lhs,
                     ETCL_Constraint *rhs);
-  virtual ~ETCL_Binary_Expr ();
+  ~ETCL_Binary_Expr () override;
+  ETCL_Binary_Expr (ETCL_Binary_Expr const &) = delete;
+  ETCL_Binary_Expr (ETCL_Binary_Expr &&) = delete;
+  ETCL_Binary_Expr &operator= (ETCL_Binary_Expr const &) = delete;
+  ETCL_Binary_Expr &operator= (ETCL_Binary_Expr &&) = delete;
 
   int type () const;
   ETCL_Constraint *rhs () const;
@@ -379,7 +410,7 @@ public:
   int accept (ETCL_Constraint_Visitor *visitor) override;
 
 private:
-  int type_;
+  int type_ {};
   ETCL_Constraint *lhs_;
   ETCL_Constraint *rhs_;
 };
@@ -390,7 +421,11 @@ public:
   ETCL_Preference () = default;
   ETCL_Preference (int type,
                    ETCL_Constraint *subexpr = nullptr);
-  virtual ~ETCL_Preference ();
+  ~ETCL_Preference () override;
+  ETCL_Preference (ETCL_Preference const &) = delete;
+  ETCL_Preference (ETCL_Preference &&) = delete;
+  ETCL_Preference &operator= (ETCL_Preference const &) = delete;
+  ETCL_Preference &operator= (ETCL_Preference &&) = delete;
 
   int type () const;
   ETCL_Constraint *subexpr () const;

@@ -1,13 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
  *  @file Builder.h
- *
- *  The builder creates Tasks, Jobs, POAs.
- *
+ *  @brief The builder creates Tasks, Jobs, POAs.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef BUILDER_H
 #define BUILDER_H
 
@@ -23,9 +18,9 @@ class Periodic_Task;
 class Job_i;
 class POA_Holder;
 
-typedef POA_Holder** POA_LIST;
-typedef Periodic_Task** TASK_LIST;
-typedef Job_i** JOB_LIST;
+using POA_LIST = POA_Holder**;
+using TASK_LIST = Periodic_Task**;
+using JOB_LIST = Job_i**;
 
 /**
  * @class Builder
@@ -36,11 +31,15 @@ class Builder : public ACE_Service_Object
 {
  public:
   Builder ();
-  ~Builder ();
+  ~Builder () override;
+  Builder (Builder const &) = delete;
+  Builder (Builder &&) = delete;
+  Builder &operator= (Builder const &) = delete;
+  Builder &operator= (Builder &&) = delete;
 
   /// = Service_Object virtual method overloads.
-  virtual int init (int argc, ACE_TCHAR *argv[]);
-  virtual int fini ();
+  int init (int argc, ACE_TCHAR *argv[]) override;
+  int fini () override;
 
   /// = List access
   int poa_list (POA_LIST& poa_list);

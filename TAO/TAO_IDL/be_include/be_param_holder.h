@@ -1,16 +1,11 @@
-/* -*- c++ -*- */
-
-//=============================================================================
 /**
- *  @file    be_param_holder.h
+ *  @file be_param_holder.h
  *
- *  Place holder referenced by AST_Field (or subclass)
+ *  @brief Place holder referenced by AST_Field (or subclass)
  *  representing a corresponding template parameter in IDL.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
-
 
 #ifndef TAO_BE_PARAM_HOLDER_H
 #define TAO_BE_PARAM_HOLDER_H
@@ -26,13 +21,13 @@ public:
   be_param_holder (UTL_ScopedName *parameter_name,
                    FE_Utils::T_Param_Info *info);
 
-  virtual ~be_param_holder ();
+  ~be_param_holder () override;
 
   // Cleanup function.
-  virtual void destroy ();
+  void destroy () override;
 
   // Visiting.
-  virtual int accept (be_visitor *visitor);
+  int accept (be_visitor *visitor) override;
 };
 
 #endif // TAO_BE_PARAM_HOLDER_H

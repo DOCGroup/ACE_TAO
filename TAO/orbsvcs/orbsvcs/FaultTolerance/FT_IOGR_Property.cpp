@@ -9,6 +9,7 @@
 #include "tao/CDR.h"
 
 #include <memory>
+#include <cstring>
 #include "tao/debug.h"
 
 #if !defined (__ACE_INLINE__)
@@ -19,7 +20,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 CORBA::Boolean
 TAO_FT_IOGR_Property::set_property (
-    CORBA::Object_ptr &ior)
+    CORBA::Object_ptr& ior)
 {
   // We need to apply the property for every profile in the IOR
 
@@ -28,12 +29,11 @@ TAO_FT_IOGR_Property::set_property (
     ior->_stubobj ()->base_profiles ();
 
   // Get the profile count.
-  CORBA::ULong count =
-    ior->_stubobj ()->base_profiles ().profile_count ();
+  CORBA::ULong const count = ior->_stubobj ()->base_profiles ().profile_count ();
 
   // Make the output CDR stream
   TAO_OutputCDR cdr;
-  CORBA::Boolean retval = 0;
+  CORBA::Boolean retval = false;
   retval =
     cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER);
 
@@ -45,13 +45,15 @@ TAO_FT_IOGR_Property::set_property (
     this->encode_properties (cdr,
                              tagged_components);
 
-  if (retval == 0)
+  if (! retval)
+  {
     return retval;
+  }
 
-  const IOP::TaggedComponent &tmp_tc = tagged_components;
+  IOP::TaggedComponent const &tmp_tc = tagged_components;
 
   // Go through every profile and set the TaggedComponent field
-  for (CORBA::ULong i = 0; i < count ; i++)
+  for (CORBA::ULong i {}; i < count ; i++)
     {
       // Get the tagged components in the profile
       TAO_Tagged_Components &tag_comp =
@@ -63,30 +65,31 @@ TAO_FT_IOGR_Property::set_property (
     }
 
   // Success
-  return 1;
+  return true;
 }
-
 
 CORBA::Boolean
 TAO_FT_IOGR_Property::is_primary_set (
     CORBA::Object_ptr ior)
 {
-  if (this->get_primary_profile (ior) != 0)
-    return 1;
+  if (this->get_primary_profile (ior) != nullptr)
+  {
+    return true;
+  }
 
-  return 0;
+  return false;
 }
-
 
 CORBA::Object_ptr
 TAO_FT_IOGR_Property::get_primary (
     CORBA::Object_ptr ior)
 {
-  TAO_Profile *pfile =
-    this->get_primary_profile (ior);
+  TAO_Profile * const pfile = this->get_primary_profile (ior);
 
-  if (pfile == 0)
+  if (pfile == nullptr)
+  {
     throw TAO_IOP::NotFound ();
+  }
 
   // Search for the IOP::TAG_FT_PRIMARY in the tagged component of
   // the profile
@@ -95,10 +98,10 @@ TAO_FT_IOGR_Property::get_primary (
   CORBA::String_var id =
     CORBA::string_dup (ior->_stubobj ()->type_id.in ());
 
-  TAO_ORB_Core *orb_core = TAO_ORB_Core_instance ();
+  TAO_ORB_Core * const orb_core = TAO_ORB_Core_instance ();
 
   // Make a stub Object
-  TAO_Stub *stub = 0;
+  TAO_Stub *stub {};
 
   // Make a MProfile object for the primary profile alone. So, the
   // size is 1
@@ -125,7 +128,6 @@ TAO_FT_IOGR_Property::get_primary (
 
   CORBA::Object_var new_obj = temp_obj;
 
-
   // Clean up in case of errors.
   if (CORBA::is_nil (new_obj.in ()))
     {
@@ -139,10 +141,9 @@ TAO_FT_IOGR_Property::get_primary (
   return new_obj._retn ();
 }
 
-
 CORBA::Boolean
 TAO_FT_IOGR_Property::set_primary (
-    CORBA::Object_ptr &ior1,
+    CORBA::Object_ptr& ior1,
     CORBA::Object_ptr ior2)
 {
   // Check for primary in <ior2>
@@ -152,15 +153,17 @@ TAO_FT_IOGR_Property::set_primary (
   TAO_MProfile &mprofile =
     ior2->_stubobj ()->base_profiles ();
 
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < mprofile.profile_count ();
-       i++)
+       ++i)
     {
       TAO_Tagged_Components &tag_comp =
         mprofile.get_profile (i)->tagged_components ();
 
       if (tag_comp.get_component (tagged_components) == 1)
+      {
         throw TAO_IOP::Duplicate ();
+      }
     }
 
   // Check whether ior1 exists in ior2
@@ -172,11 +175,10 @@ TAO_FT_IOGR_Property::set_primary (
   TAO_Profile *prim_profile =
     ior1->_stubobj ()->base_profiles ().get_profile (0);
 
-  CORBA::ULong count =
-    ior2->_stubobj ()->base_profiles ().profile_count ();
+  CORBA::ULong const count = ior2->_stubobj ()->base_profiles ().profile_count ();
 
 
-  for (CORBA::ULong ctr = 0;
+  for (CORBA::ULong ctr {};
        ctr < count;
        ctr ++)
     {
@@ -193,7 +195,9 @@ TAO_FT_IOGR_Property::set_primary (
   // At the end of the loop check whether we have seen <ior1> in
   // <ior2>
   if (index == -1)
+  {
     throw TAO_IOP::NotFound ();
+  }
 
   CORBA::Boolean val = 1;
 
@@ -202,7 +206,7 @@ TAO_FT_IOGR_Property::set_primary (
   cdr << ACE_OutputCDR::from_boolean (val);
 
   // Get the length of the CDR stream
-  CORBA::ULong length = static_cast<CORBA::ULong> (cdr.total_length ());
+  CORBA::ULong const length = static_cast<CORBA::ULong> (cdr.total_length ());
 
   // Set the length
   tagged_components.component_data.length (length);
@@ -211,11 +215,11 @@ TAO_FT_IOGR_Property::set_primary (
   CORBA::Octet *buf =
     tagged_components.component_data.get_buffer ();
 
-  for (const ACE_Message_Block *mb = cdr.begin ();
-       mb != 0;
+  for (ACE_Message_Block const* mb = cdr.begin ();
+       mb != nullptr;
        mb = mb->cont ())
     {
-      ACE_OS::memcpy (buf, mb->rd_ptr (), mb->length ());
+      std::memcpy (buf, mb->rd_ptr (), mb->length ());
       buf += mb->length ();
     }
 
@@ -225,21 +229,23 @@ TAO_FT_IOGR_Property::set_primary (
 
   tagg.set_component (tagged_components);
 
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
 TAO_FT_IOGR_Property::encode_properties (
-    TAO_OutputCDR &cdr,
-    IOP::TaggedComponent &tagged_components)
+    TAO_OutputCDR& cdr,
+    IOP::TaggedComponent& tagged_components)
 {
-  if (this->ft_group_tagged_component_ == 0)
+  if (this->ft_group_tagged_component_ == nullptr)
     {
       if (TAO_debug_level > 2)
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                           "TAO-FT (%P|%t) - The group tagged component ",
-                           "is null\n"),
-                          0);
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                             "TAO-FT (%P|%t) - The group tagged component ",
+                             "is null\n"),
+                            0);
+        }
     }
 
   // the version info
@@ -259,7 +265,7 @@ TAO_FT_IOGR_Property::encode_properties (
     cdr << this->ft_group_tagged_component_->object_group_ref_version;
 
   // Get the length of the CDR stream
-  CORBA::ULong length = static_cast<CORBA::ULong> (cdr.total_length ());
+  CORBA::ULong const length = static_cast<CORBA::ULong> (cdr.total_length ());
 
   // Set the length
   tagged_components.component_data.length (length);
@@ -268,18 +274,16 @@ TAO_FT_IOGR_Property::encode_properties (
   CORBA::Octet *buf =
     tagged_components.component_data.get_buffer ();
 
-  for (const ACE_Message_Block *i = cdr.begin ();
-       i != 0;
+  for (ACE_Message_Block const* i = cdr.begin ();
+       i != nullptr;
        i = i->cont ())
     {
-      ACE_OS::memcpy (buf, i->rd_ptr (), i->length ());
+      std::memcpy (buf, i->rd_ptr (), i->length ());
       buf += i->length ();
     }
 
-
   return status;
 }
-
 
 TAO_Profile *
 TAO_FT_IOGR_Property::get_primary_profile (
@@ -293,12 +297,12 @@ TAO_FT_IOGR_Property::get_primary_profile (
   IOP::TaggedComponent tagged_components;
   tagged_components.tag = IOP::TAG_FT_PRIMARY;
 
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < mprofile.profile_count ();
-       i++)
+       ++i)
     {
       // Get the Tagged Components
-      const TAO_Tagged_Components &pfile_tagged =
+      TAO_Tagged_Components const &pfile_tagged =
         mprofile.get_profile (i)->tagged_components ();
 
       // Look for the primary
@@ -308,20 +312,18 @@ TAO_FT_IOGR_Property::get_primary_profile (
           return mprofile.get_profile (i);
         }
     }
-  return 0;
+  return nullptr;
 }
 
-
 CORBA::Boolean
-TAO_FT_IOGR_Property::get_tagged_component (
-    const CORBA::Object_ptr iogr,
-    FT::TagFTGroupTaggedComponent &fgtc) const
+TAO_FT_IOGR_Property::get_tagged_component (CORBA::Object_ptr const iogr, FT::TagFTGroupTaggedComponent &fgtc) const
 {
-  TAO_Stub *stub =
-    iogr->_stubobj ();
+  TAO_Stub * const stub = iogr->_stubobj ();
 
-  if (stub == 0)
-    return 0;
+  if (stub == nullptr)
+  {
+    return false;
+  }
 
   // Get the MProfile
   TAO_MProfile &mprofile =
@@ -331,23 +333,25 @@ TAO_FT_IOGR_Property::get_tagged_component (
   IOP::TaggedComponent tc;
   tc.tag = IOP::TAG_FT_GROUP;
 
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < mprofile.profile_count ();
-       i++)
+       ++i)
     {
       // Get the Tagged Components
-      const TAO_Tagged_Components &pfile_tagged =
+      TAO_Tagged_Components const &pfile_tagged =
         mprofile.get_profile (i)->tagged_components ();
 
       // Look for the primary
       if (pfile_tagged.get_component (tc) == 1)
         {
-          TAO_InputCDR cdr (reinterpret_cast<const char*> (tc.component_data.get_buffer ()),
+          TAO_InputCDR cdr (reinterpret_cast<char const *> (tc.component_data.get_buffer ()),
                             tc.component_data.length ());
-          CORBA::Boolean byte_order;
+          CORBA::Boolean byte_order {};
 
           if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+          {
             throw CORBA::MARSHAL ();
+          }
 
           cdr.reset_byte_order (static_cast<int> (byte_order));
 
@@ -358,22 +362,22 @@ TAO_FT_IOGR_Property::get_tagged_component (
         }
     }
 
-  return 0;
+  return false;
 }
 
 CORBA::Boolean
 TAO_FT_IOGR_Property::remove_primary_tag (
-    CORBA::Object_ptr &iogr)
+    CORBA::Object_ptr& iogr)
 {
   // Get the MProfile
   TAO_MProfile &mprofile =
     iogr->_stubobj ()->base_profiles ();
 
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < mprofile.profile_count ();
        ++i)
     {
-      TAO_Profile* profile = mprofile.get_profile (i);
+      TAO_Profile * const profile = mprofile.get_profile (i);
 
       // Get the Tagged Components
       TAO_Tagged_Components &pfile_tagged =
@@ -381,10 +385,10 @@ TAO_FT_IOGR_Property::remove_primary_tag (
 
       if (pfile_tagged.remove_component (IOP::TAG_FT_PRIMARY))
         {
-          return 1;
+          return true;
         }
     }
-  return 0;
+  return false;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

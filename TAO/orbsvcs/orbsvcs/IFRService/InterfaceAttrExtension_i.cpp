@@ -7,8 +7,7 @@
 #include "orbsvcs/IFRService/IFR_Service_Utils.h"
 
 #include "ace/SString.h"
-
-// =====================================================================
+#include <deque>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -18,15 +17,12 @@ TAO_InterfaceAttrExtension_i::TAO_InterfaceAttrExtension_i (
 {
 }
 
-TAO_InterfaceAttrExtension_i::~TAO_InterfaceAttrExtension_i ()
-{
-}
-
+TAO_InterfaceAttrExtension_i::~TAO_InterfaceAttrExtension_i () = default;
 
 CORBA::InterfaceAttrExtension::ExtFullInterfaceDescription *
 TAO_InterfaceAttrExtension_i::describe_ext_interface ()
 {
-  TAO_IFR_READ_GUARD_RETURN (0);
+  TAO_IFR_READ_GUARD_RETURN (nullptr);
 
   this->update_key ();
 
@@ -36,7 +32,7 @@ TAO_InterfaceAttrExtension_i::describe_ext_interface ()
 CORBA::InterfaceAttrExtension::ExtFullInterfaceDescription *
 TAO_InterfaceAttrExtension_i::describe_ext_interface_i ()
 {
-  CORBA::InterfaceAttrExtension::ExtFullInterfaceDescription *fifd = 0;
+  CORBA::InterfaceAttrExtension::ExtFullInterfaceDescription *fifd {};
   ACE_NEW_RETURN (fifd,
                   CORBA::InterfaceAttrExtension::ExtFullInterfaceDescription,
                   0);
@@ -67,7 +63,7 @@ TAO_InterfaceAttrExtension_i::describe_ext_interface_i ()
 
   CORBA::ULong i = 0;
   CORBA::ULong j = 0;
-  ACE_Unbounded_Queue<ACE_Configuration_Section_Key> key_queue;
+  std::deque<ACE_Configuration_Section_Key> key_queue;
 
   // Store our section key for later restoration after we have
   // traversed entries for inherited interfaces.
@@ -103,12 +99,12 @@ TAO_InterfaceAttrExtension_i::describe_ext_interface_i ()
           status =
             this->repo_->config ()->open_section (ops_key,
                                                   stringified,
-                                                  0,
+                                                  false,
                                                   op_key);
 
           if (status == 0)
             {
-              key_queue.enqueue_tail (op_key);
+              key_queue.push_back (op_key);
             }
         }
     }
@@ -119,7 +115,8 @@ TAO_InterfaceAttrExtension_i::describe_ext_interface_i ()
   for (i = 0; i < size; ++i)
     {
       ACE_Configuration_Section_Key key;
-      key_queue.dequeue_head (key);
+      key = key_queue.front ();
+      key_queue.pop_front ();
 
       TAO_OperationDef_i op (this->repo_);
       op.section_key (key);
@@ -161,12 +158,12 @@ TAO_InterfaceAttrExtension_i::describe_ext_interface_i ()
           status =
             this->repo_->config ()->open_section (attrs_key,
                                                   stringified,
-                                                  0,
+                                                  false,
                                                   attr_key);
 
           if (status == 0)
             {
-              key_queue.enqueue_tail (attr_key);
+              key_queue.push_back (attr_key);
             }
         }
     }
@@ -177,7 +174,8 @@ TAO_InterfaceAttrExtension_i::describe_ext_interface_i ()
   for (i = 0; i < size; ++i)
     {
       ACE_Configuration_Section_Key key;
-      key_queue.dequeue_head (key);
+      key = key_queue.front ();
+      key_queue.pop_front ();
 
       TAO_ExtAttributeDef_i attr (this->repo_);
       attr.section_key (key);
@@ -198,17 +196,16 @@ TAO_InterfaceAttrExtension_i::describe_ext_interface_i ()
   repo_ids.length (length);
 
   PortableServer::ObjectId_var oid;
-  char *base_path = 0;
   ACE_Configuration_Section_Key base_key;
 
   for (i = 0; i < length; ++i)
     {
-      base_path = TAO_IFR_Service_Utils::reference_to_path (bases[i]);
+      char * const base_path = TAO_IFR_Service_Utils::reference_to_path (bases[i]);
 
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            base_path,
                                            base_key,
-                                           0);
+                                           false);
       this->repo_->config ()->get_string_value (base_key,
                                                 "id",
                                                 holder);
@@ -224,13 +221,13 @@ TAO_InterfaceAttrExtension_i::describe_ext_interface_i ()
 
 CORBA::ExtAttributeDef_ptr
 TAO_InterfaceAttrExtension_i::create_ext_attribute (
-    const char *id,
-    const char *name,
-    const char *version,
+    char const *id,
+    char const *name,
+    char const *version,
     CORBA::IDLType_ptr type,
     CORBA::AttributeMode mode,
-    const CORBA::ExceptionDefSeq &get_exceptions,
-    const CORBA::ExceptionDefSeq &set_exceptions)
+    CORBA::ExceptionDefSeq const &get_exceptions,
+    CORBA::ExceptionDefSeq const &set_exceptions)
 {
   TAO_IFR_WRITE_GUARD_RETURN (CORBA::ExtAttributeDef::_nil ());
 
@@ -247,13 +244,13 @@ TAO_InterfaceAttrExtension_i::create_ext_attribute (
 
 CORBA::ExtAttributeDef_ptr
 TAO_InterfaceAttrExtension_i::create_ext_attribute_i (
-    const char *id,
-    const char *name,
-    const char *version,
+    char const *id,
+    char const *name,
+    char const *version,
     CORBA::IDLType_ptr type,
     CORBA::AttributeMode mode,
-    const CORBA::ExceptionDefSeq &get_exceptions,
-    const CORBA::ExceptionDefSeq &set_exceptions)
+    CORBA::ExceptionDefSeq const &get_exceptions,
+    CORBA::ExceptionDefSeq const &set_exceptions)
 {
   TAO_Container_i::tmp_name_holder (name);
   ACE_Configuration_Section_Key new_key;

@@ -1,8 +1,9 @@
 #include "test_i.h"
+#include <memory>
 #include "ace/OS_NS_stdio.h"
 #include "ace/CORBA_macros.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -33,20 +34,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var ior =
         orb->object_to_string (server.in ());
 
-      FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
 
-      if (output_file == 0)
-        {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Can't open output file for writing IOR: %s",
-                             ior_output_file),
-                            1);
-        }
+        if (!output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, "Can't open output file for writing IOR: %s", ior_output_file), 1);
+          }
 
-      ACE_OS::fprintf (output_file,
-                        "%s",
-                        ior.in ());
-      ACE_OS::fclose (output_file);
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       poa_manager->activate ();
       orb->run ();
@@ -56,7 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       root_poa->destroy (true, true);
       orb->destroy ();
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Server: exception caught:");
       return 1;

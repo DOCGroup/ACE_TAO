@@ -1,24 +1,20 @@
-//=============================================================================
 /**
- *  @file    OrbTask.cpp
- *
+ *  @file OrbTask.cpp
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
 
 #include "OrbTask.h"
 
 namespace { enum { MAX_ORB_TASK_WORKER_THREADS = 20 }; }
 
-OrbTask::OrbTask(CORBA::ORB_ptr orb, unsigned num_threads)
+OrbTask::OrbTask (CORBA::ORB_ptr orb, unsigned num_threads)
   : num_threads_(num_threads)
 {
   this->orb_ = CORBA::ORB::_duplicate(orb);
 }
 
-
 int
-OrbTask::open(void*)
+OrbTask::open (void *)
 {
   if (this->num_threads_ < 1)
     {
@@ -60,7 +56,6 @@ OrbTask::open(void*)
   return 0;
 }
 
-
 int
 OrbTask::svc()
 {
@@ -77,7 +72,6 @@ OrbTask::svc()
 
   return 0;
 }
-
 
 int
 OrbTask::close(u_long)

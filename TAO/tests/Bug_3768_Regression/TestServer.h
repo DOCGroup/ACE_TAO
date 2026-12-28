@@ -9,15 +9,23 @@ class TestServer
   : public virtual POA_Test::TestServer
 {
 public:
-  // = The skeleton methods
-  virtual void pass_callback (Test::TestCallback_ptr test);
+  TestServer () = default;
+  TestServer (TestServer const &) = delete;
+  TestServer (TestServer &&) = delete;
+  TestServer &operator= (TestServer const &) = delete;
+  TestServer &operator= (TestServer &&) = delete;
+
+  /// @name Skeleton methods
+  /// @{
+  void pass_callback (Test::TestCallback_ptr test) override;
+  /// @}
 
   bool got_callback ();
   void make_callback ();
   void shutdown_client ();
 
 private:
-  Test::TestCallback_var callback_;
+  Test::TestCallback_var callback_ {};
 };
 
 #include /**/ "ace/post.h"

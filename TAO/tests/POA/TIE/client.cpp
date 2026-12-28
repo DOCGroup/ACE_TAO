@@ -1,15 +1,8 @@
-
-//=============================================================================
 /**
- *  @file     client.cpp
- *
- *   This is a simple client implementation.
- *
+ *  @file client.cpp
+ *   @brief This is a simple client implementation.
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
-
 #include "ace/streams.h"
 #include "ace/Get_Opt.h"
 #include "ace/Profile_Timer.h"
@@ -22,8 +15,8 @@ static int iterations = 1;
 static int
 parse_args (int argc, ACE_TCHAR **argv)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("a:b:c:d:e:f:i:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("a:b:c:d:e:f:i:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -82,7 +75,7 @@ print_stats (ACE_Profile_Timer::ACE_Elapsed_Time &elapsed_time,
       elapsed_time.user_time /= iterations;
       elapsed_time.system_time /= iterations;
 
-      double tmp = 1000 / elapsed_time.real_time;
+      double const tmp = 1000 / elapsed_time.real_time;
 
       ACE_DEBUG ((LM_DEBUG,
                   "\treal_time\t = %0.06f ms,\n"
@@ -95,8 +88,10 @@ print_stats (ACE_Profile_Timer::ACE_Elapsed_Time &elapsed_time,
                   tmp < 0.0 ? 0.0 : tmp));
     }
   else
-    ACE_ERROR ((LM_ERROR,
-                "\tNo time stats printed.  Zero iterations or error occurred.\n"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "\tNo time stats printed.  Zero iterations or error occurred.\n"));
+    }
 }
 
 template <class T, class T_var>
@@ -109,19 +104,19 @@ public:
     if (IOR != 0)
       {
         // Get an object reference from the argument string.
-        CORBA::Object_var object = orb->string_to_object (IOR);
+        CORBA::Object_var const object = orb->string_to_object (IOR);
 
         // Try to narrow the object reference to a reference.
-        T_var test = T::_narrow (object.in ());
+        T_var const test = T::_narrow (object.in ());
 
         ACE_Profile_Timer timer;
-        ACE_Profile_Timer::ACE_Elapsed_Time elapsed_time;
+        ACE_Profile_Timer::ACE_Elapsed_Time elapsed_time {};
 
         // We start an ACE_Profile_Timer here...
         timer.start ();
 
-        CORBA::Long result = 0;
-        int i = 0;
+        CORBA::Long result {};
+        int i {};
         for (i = 0; i < iterations ; i++)
           {
             // Invoke the doit() method on the reference.
@@ -144,17 +139,19 @@ public:
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
         // Initialize the ORB
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Initialize options based on command-line arguments.
-      int parse_args_result = parse_args (argc, argv);
+      int const parse_args_result = parse_args (argc, argv);
       if (parse_args_result != 0)
+      {
         return parse_args_result;
+      }
 
       int i = 1;
 
@@ -178,7 +175,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception Caught in main");
       return -1;

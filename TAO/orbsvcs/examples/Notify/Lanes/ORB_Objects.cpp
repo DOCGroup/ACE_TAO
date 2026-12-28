@@ -1,10 +1,5 @@
 #include "ORB_Objects.h"
 
-
-TAO_Notify_ORB_Objects::TAO_Notify_ORB_Objects ()
-{
-}
-
 void
 TAO_Notify_ORB_Objects::init (CORBA::ORB_var& orb)
 {
@@ -30,10 +25,6 @@ TAO_Notify_ORB_Objects::init (CORBA::ORB_var& orb)
   this->naming_ = CosNaming::NamingContextExt::_narrow (object.in ());
 }
 
-TAO_Notify_ORB_Objects::~TAO_Notify_ORB_Objects ()
-{
-}
-
 CosNotifyChannelAdmin::EventChannelFactory_ptr
 TAO_Notify_ORB_Objects::notify_factory ()
 {
@@ -44,7 +35,7 @@ TAO_Notify_ORB_Objects::notify_factory ()
   name.length (1);
   name[0].id = CORBA::string_dup ("NotifyEventChannelFactory");
 
-  CORBA::Object_var object = this->naming_->resolve (name);
+  CORBA::Object_var const object = this->naming_->resolve (name);
 
   ecf = CosNotifyChannelAdmin::EventChannelFactory::_narrow (object.in());
 

@@ -1,13 +1,8 @@
-// -*- C++ -*-
-//=============================================================================
 /**
- *  @file    CORBA_methods.h
- *
- *  Declarations of common methods in the CORBA namespace.
- *
+ *  @file CORBA_methods.h
+ *  @brief Declarations of common methods in the CORBA namespace.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef TAO_CORBA_METHODS_H
 #define TAO_CORBA_METHODS_H
@@ -28,22 +23,18 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace CORBA
 {
   class ORB;
-  typedef ORB *ORB_ptr;
+  using ORB_ptr = ORB *;
 
   /**
    * ORB Initialization
    */
-  extern TAO_Export ORB_ptr ORB_init (int & argc,
-                                      char * argv[],
-                                      const char * orb_name = nullptr);
+  extern TAO_Export ORB_ptr ORB_init (int & argc, char * argv[], char const *orb_name = nullptr);
 #if defined (ACE_USES_WCHAR)
   extern TAO_Export ORB_ptr ORB_init (int & argc,
                                       wchar_t * argv[],
-                                      const char * orb_name = 0);
+                                      char const * orb_name = nullptr);
 
-  extern TAO_Export ORB_ptr ORB_init (int & argc,
-                                      wchar_t * argv[],
-                                      const wchar_t * orb_name);
+  extern TAO_Export ORB_ptr ORB_init (int & argc, wchar_t * argv[], wchar_t const *orb_name);
 #endif
 
   template<typename T> inline Boolean is_nil (T x)

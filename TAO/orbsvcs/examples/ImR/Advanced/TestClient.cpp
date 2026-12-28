@@ -9,7 +9,7 @@
 #include "ace/Get_Opt.h"
 
 TestClient::TestClient (CORBA::ORB_ptr orb, int argc, ACE_TCHAR *argv[])
-: orb_(CORBA::ORB::_duplicate(orb))
+: orb_ (CORBA::ORB::_duplicate (orb))
 , pauseType_('s')
 , startupPause_(0)
 , threadCount_(0)
@@ -25,15 +25,11 @@ TestClient::TestClient (CORBA::ORB_ptr orb, int argc, ACE_TCHAR *argv[])
   parseCommands (argc, argv);
 }
 
-TestClient::~TestClient()
-{
-}
-
 int TestClient::parseCommands (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("s:t:i:r:x:e:z:k:"));
-  int c;
-  while ((c = get_opts()) != -1)
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("s:t:i:r:x:e:z:k:"));
+  int c {};
+  while ((c = get_opts ()) != -1)
   {
     switch (c)
     {
@@ -51,7 +47,7 @@ int TestClient::parseCommands (int argc, ACE_TCHAR *argv[])
 
     case 'r':
       {
-        const ACE_TCHAR* opt = get_opts.opt_arg();
+        ACE_TCHAR const *opt = get_opts.opt_arg ();
         if (opt[0] == 'r') { randomRequests_ = true; opt++; }
         requestCount_ = ACE_OS::atoi(opt);
         break;
@@ -59,19 +55,19 @@ int TestClient::parseCommands (int argc, ACE_TCHAR *argv[])
 
     case 'x':
       {
-        const ACE_TCHAR* opt = get_opts.opt_arg();
+        ACE_TCHAR const *opt = get_opts.opt_arg ();
         shutdownOrb_ = (opt && opt[0] != '0');
         break;
       }
 
     case 'e':
       {
-        const ACE_TCHAR* opt = get_opts.opt_arg();
+        ACE_TCHAR const *opt = get_opts.opt_arg ();
         while (opt && *opt != '\0')
         {
           if (*opt == 'h') expectHolding_ = true;
           else if (*opt == 'n') expectNoProfile_ = true;
-          opt++;
+          ++opt;
         }
         break;
       }
@@ -86,7 +82,7 @@ int TestClient::parseCommands (int argc, ACE_TCHAR *argv[])
 
     case '?':
     default:
-      ACE_ERROR_RETURN((LM_ERROR,
+      ACE_ERROR_RETURN ((LM_ERROR,
         "usage:  %s\n"
         "\t-s <startup pause in milliseconds>\n"
         "\t-t <number of threads>\n"
@@ -102,18 +98,18 @@ int TestClient::parseCommands (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-void TestClient::pause(int milliseconds)
+void TestClient::pause (int milliseconds)
 {
   if (milliseconds > 0)
   {
     if (pauseType_ == 's')
     {
-      ACE_OS::sleep(ACE_Time_Value(0, milliseconds * 1000));
+      ACE_OS::sleep (ACE_Time_Value (0, milliseconds * 1000));
     }
     else if (pauseType_ == 'r')
     {
-      ACE_Time_Value tv(0, milliseconds * 1000);
-      orb_->run(tv);
+      ACE_Time_Value tv (0, milliseconds * 1000);
+      orb_->run (tv);
     }
   }
 }
@@ -131,7 +127,7 @@ void TestClient::run()
     ACE_ERROR((LM_ERROR, "%p\n", "activate failed"));
   }
 
-  this->wait();
+  this->wait ();
 
   ACE_DEBUG((LM_DEBUG, "* Client ended.\n"));
 }
@@ -147,24 +143,28 @@ void TestClient::buildIORList()
   ACE_TString ior;
   while (getline(iorFile, ior) != EOF )
   {
-    if (ior.length() > 0)
-      iors_.push_back(ior);
+    if (ior.length () > 0)
+      {
+        iors_.push_back (ior);
+      }
     else
+    {
       break;
+    }
   }
 }
 
-int TestClient::svc()
+int TestClient::svc ()
 {
   // Every invocation of svc increates the thread count
   instance_++;
   int threadNum = instance_;
-  size_t vec_size = iors_.size();
+  size_t const vec_size = iors_.size ();
 
   ACE_DEBUG((LM_DEBUG, "* Client Thread started (%d.%d.%d.%d)\n",
              threadNum, iterations_, vec_size, requestCount_));
 
-  int     i           = 0;
+  int i {};
   size_t  objIter     = 0;
   int     requestIter = 0;
 
@@ -190,7 +190,7 @@ int TestClient::svc()
         if (CORBA::is_nil(obj.in()) == false)
         {
           requestIter = 0;
-          Messenger_var test = Messenger::_narrow(obj.in());
+          Messenger_var test = Messenger::_narrow (obj.in ());
 
           if (CORBA::is_nil(test.in()) == false)
           {

@@ -1,15 +1,8 @@
-
-/* -*- c++ -*- */
-//=============================================================================
 /**
- *  @file    ifr_removing_visitor.h
- *
- *  Header file for class ifr_removing_visitor.
- *
+ *  @file ifr_removing_visitor.h
+ *  @brief Header file for class ifr_removing_visitor.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_IFR_REMOVING_VISITOR_H
 #define TAO_IFR_REMOVING_VISITOR_H
@@ -31,17 +24,19 @@
 class ifr_removing_visitor : public ifr_visitor
 {
 public:
-  /// Constructor.
   ifr_removing_visitor ();
 
-  /// Destructor.
-  virtual ~ifr_removing_visitor ();
+  ~ifr_removing_visitor () override;
+  ifr_removing_visitor (ifr_removing_visitor const &) = delete;
+  ifr_removing_visitor (ifr_removing_visitor &&) = delete;
+  ifr_removing_visitor &operator= (ifr_removing_visitor const &) = delete;
+  ifr_removing_visitor &operator= (ifr_removing_visitor &&) = delete;
 
   /// Visit the scope.
-  virtual int visit_scope (UTL_Scope *node);
+  int visit_scope (UTL_Scope *node) override;
 
   /// Visit the root.
-  virtual int visit_root (AST_Root *node);
+  int visit_root (AST_Root *node) override;
 };
 
 #endif /* TAO_IFR_REMOVING_VISITOR_H */

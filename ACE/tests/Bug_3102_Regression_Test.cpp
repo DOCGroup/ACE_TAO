@@ -1,7 +1,7 @@
 /**
  * @file Bug_3102_Regression_Test.cpp
  *
- * Reproduces the problems reported in bug 3102
+ * @brief Reproduces the problems reported in bug 3102
  *   https://github.com/DOCGroup/bugzilla/issues/3102
  */
 

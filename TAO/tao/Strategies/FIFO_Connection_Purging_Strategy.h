@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// ================================================================
 /**
- *  @file   FIFO_Connection_Purging_Strategy.h
- *
+ *  @file FIFO_Connection_Purging_Strategy.h
  *  @author Chad Elliott (elliott_c@ociweb.com)
  */
-// ================================================================
 
 #ifndef TAO_FIFO_PURGING_STRATEGY_H
 #define TAO_FIFO_PURGING_STRATEGY_H
@@ -18,8 +13,6 @@
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
-
-// ****************************************************************
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -37,15 +30,22 @@ class TAO_Strategies_Export TAO_FIFO_Connection_Purging_Strategy:
                             public TAO_Connection_Purging_Strategy
 {
 public:
-  /// The constructor
-  TAO_FIFO_Connection_Purging_Strategy (int cache_maximum);
+  TAO_FIFO_Connection_Purging_Strategy () = delete;
+  TAO_FIFO_Connection_Purging_Strategy (TAO_FIFO_Connection_Purging_Strategy const &) = delete;
+  TAO_FIFO_Connection_Purging_Strategy &operator= (
+    TAO_FIFO_Connection_Purging_Strategy const &) = delete;
+  TAO_FIFO_Connection_Purging_Strategy (TAO_FIFO_Connection_Purging_Strategy &&) = delete;
+  TAO_FIFO_Connection_Purging_Strategy &operator= (
+    TAO_FIFO_Connection_Purging_Strategy &&) = delete;
+  explicit TAO_FIFO_Connection_Purging_Strategy (int cache_maximum);
 
   /// Called when accessing an item from the cache
   void update_item (TAO_Transport& transport) override;
 
 private:
-  /// The ordering information for each transport in the cache
-  unsigned long order_;
+  /// The ordering information for each transport in the cache.  Initialized
+  /// to 1 to ensure that a transport's purging order is only 0 initially.
+  unsigned long order_ {1};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

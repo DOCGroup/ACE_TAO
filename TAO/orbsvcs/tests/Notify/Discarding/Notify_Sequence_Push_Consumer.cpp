@@ -1,4 +1,5 @@
 #include "ace/OS_NS_unistd.h"
+#include <cstring>
 #include "Notify_Sequence_Push_Consumer.h"
 #include "Notify_Test_Client.h"
 #include "orbsvcs/TimeBaseC.h"
@@ -22,7 +23,7 @@ static const TimeBase::TimeT PACING = 20 * 1000 * 10000;
 static const int FIRST_SLEEP_SECS = 1;
 
 Notify_Sequence_Push_Consumer::Notify_Sequence_Push_Consumer (
-                                            const char* name,
+                                            char const* name,
                                             CORBA::Short policy,
                                             Notify_Test_Client& client,
                                             int sent)
@@ -35,7 +36,6 @@ Notify_Sequence_Push_Consumer::Notify_Sequence_Push_Consumer (
 {
   this->client_.consumer_start (this);
 }
-
 
 void
 Notify_Sequence_Push_Consumer::_connect (
@@ -55,7 +55,7 @@ Notify_Sequence_Push_Consumer::_connect (
 
   CosNotification::QoSProperties properties (4);
   properties.length (4);
-  CORBA::ULong idx = 0;
+  CORBA::ULong idx {};
   properties[idx].name = CORBA::string_dup (CosNotification::MaximumBatchSize);
   properties[idx].value <<= BATCH_SIZE;
   properties[++idx].name = CORBA::string_dup (CosNotification::PacingInterval);
@@ -74,37 +74,36 @@ Notify_Sequence_Push_Consumer::_connect (
   this->_remove_ref ();
 }
 
-
 void
 Notify_Sequence_Push_Consumer::push_structured_events (
-                          const CosNotification::EventBatch& events)
+                          CosNotification::EventBatch const& events)
 {
   ++count_;
 
   // The pacing interval is set large enough that it should never come into
   // play unless something goes wrong.
-  if (events.length() != static_cast<size_t>(BATCH_SIZE))
-  {
-    ACE_ERROR((LM_ERROR,
-      "Error : Unexpected batch size %u/%u\n", events.length(),
-      BATCH_SIZE));
-    this->client_.consumer_done (this);
-  }
-  ACE_ASSERT(ACE_OS::strcmp(events[0].header.variable_header[0].name.in(), "Id") == 0);
+  if (events.length () != static_cast<size_t> (BATCH_SIZE))
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "Error : Unexpected batch size %u/%u\n", events.length(),
+                  BATCH_SIZE));
+      this->client_.consumer_done (this);
+    }
+  ACE_ASSERT (std::strcmp (events[0].header.variable_header[0].name.in (), "Id") == 0);
 
-  CORBA::Long id1 = 0;
-  CORBA::Long id2 = 0;
+  CORBA::Long id1 {};
+  CORBA::Long id2 {};
   events[0].header.variable_header[0].value >>= id1;
   events[events.length() - 1].header.variable_header[0].value >>= id2;
 
-  ACE_DEBUG((LM_DEBUG, "{%d-%d}\n", id1, id2));
+  ACE_DEBUG ((LM_DEBUG, "{%d-%d}\n", id1, id2));
 
   if (count_ == 1)
   {
     // We sleep long enough after the first batch to ensure that
     // the supplier has time to send all the events. This will allow
     // the notify service to discard all but one batch.
-    ACE_OS::sleep(FIRST_SLEEP_SECS);
+      ACE_OS::sleep (FIRST_SLEEP_SECS);
 
     first_ = id1;
   }
@@ -116,13 +115,13 @@ Notify_Sequence_Push_Consumer::push_structured_events (
     events[i].header.variable_header[0].value >>= id;
     if (id != id1 + i)
     {
-      ACE_ERROR((LM_ERROR, "Error: Invalid batch. Expected %d, Was %d\n", id1 + i, id));
+      ACE_ERROR ((LM_ERROR, "Error: Invalid batch. Expected %d, Was %d\n", id1 + i, id));
       this->client_.consumer_done (this);
       return;
     }
   }
 
-  CORBA::Long expected = 0;
+  CORBA::Long expected {};
 
   if (discard_policy_ == CosNotification::PriorityOrder)
   {
@@ -145,8 +144,8 @@ Notify_Sequence_Push_Consumer::push_structured_events (
 
   if (count_ == 1 && id1 != expected && discard_policy_ != CosNotification::LifoOrder)
   {
-    // We expect to get another batch with the correct one.
-  }
+      // We expect to get another batch with the correct one.
+    }
   else
   {
     this->client_.consumer_done (this);
@@ -154,6 +153,6 @@ Notify_Sequence_Push_Consumer::push_structured_events (
 
   if (count_ > 2)
   {
-    ACE_ERROR((LM_ERROR, "Error : Too many batches received.\n"));
+    ACE_ERROR ((LM_ERROR, "Error : Too many batches received.\n"));
   }
 }

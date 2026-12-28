@@ -1,4 +1,3 @@
-// -*- C++ -*-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_Notify
@@ -17,8 +16,6 @@ Delivery_Request::set_destination_id (IdVec & destination_id)
 {
   this->destination_id_ = destination_id;
 }
-
 } // namespace TAO_Notify
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL

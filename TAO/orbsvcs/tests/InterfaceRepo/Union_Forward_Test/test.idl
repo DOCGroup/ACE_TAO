@@ -16,5 +16,4 @@ module IFR_Test
   {
     attribute test foo;
   };
-
 };

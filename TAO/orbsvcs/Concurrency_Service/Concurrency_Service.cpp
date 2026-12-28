@@ -1,16 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Concurrency_Service.cpp
- *
- *    This class implements a Concurrency_Service object.
- *
+ *  @file Concurrency_Service.cpp
+ *    @brief This class implements a Concurrency_Service object.
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "orbsvcs/Log_Macros.h"
+#include <memory>
 #include "Concurrency_Service.h"
 
 #include "orbsvcs/Daemon_Utilities.h"
@@ -21,12 +16,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 
-// Default Constructor.
-
 Concurrency_Service::Concurrency_Service ()
-  : use_naming_service_ (1),
-    ior_file_name_ (0),
-    pid_file_name_ (0)
 {
   ORBSVCS_DEBUG ((LM_DEBUG,
              ACE_TEXT("Concurrency_Service::Concurrency_Service ()\n")));
@@ -35,7 +25,7 @@ Concurrency_Service::Concurrency_Service ()
 // Constructor taking command-line arguments.
 
 Concurrency_Service::Concurrency_Service (int argc,
-                                          ACE_TCHAR** argv)
+                                          ACE_TCHAR **argv)
 {
   ORBSVCS_DEBUG ((LM_DEBUG,
               ACE_TEXT("Concurrency_Service::Concurrency_Service (...)\n")));
@@ -43,13 +33,13 @@ Concurrency_Service::Concurrency_Service (int argc,
 }
 
 int
-Concurrency_Service::parse_args (int argc, ACE_TCHAR** argv)
+Concurrency_Service::parse_args (int argc, ACE_TCHAR **argv)
 {
   ORBSVCS_DEBUG ((LM_DEBUG,
               ACE_TEXT("Concurrency_Service::parse_args\n")));
 
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("do:p:s"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -58,13 +48,13 @@ Concurrency_Service::parse_args (int argc, ACE_TCHAR** argv)
         ++TAO_debug_level;
         break;
       case 'o': // output the IOR to a file
-        this->ior_file_name_ = get_opts.opt_arg();
+        this->ior_file_name_ = get_opts.opt_arg ();
         break;
       case 'p':
-        this->pid_file_name_ = get_opts.opt_arg();
+        this->pid_file_name_ = get_opts.opt_arg ();
         break;
       case 's':
-        this->use_naming_service_ = 0;
+        this->use_naming_service_ = false;
         break;
       default:
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -93,30 +83,35 @@ Concurrency_Service::init (int argc,
   TAO_Daemon_Utility::check_for_daemon (argc, argv);
 
   // Copy command line parameter.
-  ACE_Argv_Type_Converter command_line(argc, argv);
+  ACE_Argv_Type_Converter command_line (argc, argv);
 
   if (this->orb_manager_.init_child_poa (command_line.get_argc(),
                                          command_line.get_TCHAR_argv(),
                                          "child_poa") == -1)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("%p\n"),
-                       ACE_TEXT("init_child_poa")),
-                      -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT("%p\n"),
+                             ACE_TEXT("init_child_poa")),
+                            -1);
+    }
 
-  if (this->parse_args (command_line.get_argc(), command_line.get_TCHAR_argv())!=0)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("Could not parse command line\n")),
-                     -1);
+  if (this->parse_args (command_line.get_argc (), command_line.get_TCHAR_argv ()) != 0)
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT("Could not parse command line\n")),
+                            -1);
+    }
   CORBA::String_var str =
     this->orb_manager_.activate (this->my_concurrency_server_.GetLockSetFactory ());
   ORBSVCS_DEBUG ((LM_DEBUG,
               "The IOR is: <%C>\n",
               str.in ()));
 
-  if (this->ior_file_name_ != 0)
+  if (this->ior_file_name_ != nullptr)
     {
-      FILE* iorf = ACE_OS::fopen (ior_file_name_, ACE_TEXT("w"));
-      if (iorf == 0)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
+        ACE_OS::fopen (ior_file_name_, ACE_TEXT("w")), &ACE_OS::fclose);
+      if (!ior_file)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
                              "Cannot open output file for writing IOR: %s",
@@ -124,24 +119,23 @@ Concurrency_Service::init (int argc,
                             -1);
         }
 
-      ACE_OS::fprintf (iorf, "%s\n", str.in ());
-      ACE_OS::fclose (iorf);
+      ACE_OS::fprintf (ior_file.get (), "%s\n", str.in ());
     }
 
-  if (this->pid_file_name_ != 0)
+  if (this->pid_file_name_ != nullptr)
     {
-      FILE* pidf = ACE_OS::fopen (pid_file_name_, ACE_TEXT("w"));
-      if (pidf != 0)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
+        ACE_OS::fopen (pid_file_name_, ACE_TEXT("w")), &ACE_OS::fclose);
+      if (pid_file)
         {
-          ACE_OS::fprintf (pidf,
-                           "%ld\n",
-                           static_cast<long> (ACE_OS::getpid ()));
-          ACE_OS::fclose (pidf);
+          ACE_OS::fprintf (pid_file.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
         }
     }
 
   if (this->use_naming_service_)
+  {
     return this->init_naming_service ();
+  }
 
   return 0;
 }
@@ -155,10 +149,12 @@ Concurrency_Service::init_naming_service ()
 
   orb = this->orb_manager_.orb ();
 
-  int result = this->naming_client_.init (orb.in ());
+  int const result = this->naming_client_.init (orb.in ());
 
   if (result == -1)
+  {
     return result;
+  }
   lockset_factory_ =
     this->my_concurrency_server_.GetLockSetFactory ()->_this ();
 
@@ -185,15 +181,15 @@ Concurrency_Service::run ()
   ORBSVCS_DEBUG ((LM_DEBUG,
               "Concurrency_Service::run (...)\n"));
 
-  int retval = this->orb_manager_.run ();
+  int const retval = this->orb_manager_.run ();
   if (retval == -1)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                      "Concurrency_Service::run"),
-                     -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                             "Concurrency_Service::run"),
+                            -1);
+    }
   return 0;
 }
-
-// Destructor.
 
 Concurrency_Service::~Concurrency_Service ()
 {
@@ -211,20 +207,22 @@ ACE_TMAIN (int argc, ACE_TCHAR ** argv)
 
   try
     {
-      int r = concurrency_service.init (argc, argv);
+      int const r = concurrency_service.init (argc, argv);
 
       if (r == -1)
+      {
         return 1;
+      }
 
       concurrency_service.run ();
     }
 
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const &sysex)
     {
       sysex._tao_print_exception ("System Exception");
       return -1;
     }
-  catch (const CORBA::UserException& userex)
+  catch (CORBA::UserException const &userex)
     {
       userex._tao_print_exception ("User Exception");
       return -1;

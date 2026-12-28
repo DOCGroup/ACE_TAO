@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file   Multi_Priority_Mapping.h
- *
- * Declares a priority mapping to support cross platform communication.
- *
+ *  @file Multi_Priority_Mapping.h
+ * @brief Declares a priority mapping to support cross platform communication.
  *  @author Brian Mendel (brian.r.mendel@boeing.com)
  */
-//=============================================================================
-
 
 #ifndef TAO_MULTI_PRIORITY_MAPPING_H
 #define TAO_MULTI_PRIORITY_MAPPING_H
@@ -42,7 +34,6 @@ class TAO_RTCORBA_Export TAO_Multi_Priority_Mapping
 : public TAO_Priority_Mapping
 {
 public:
-  /// Default constructor
   /**
    * @param base_native_priority The native priority to use for the highest
    * priority endpoint.
@@ -58,23 +49,22 @@ public:
                               int priorities_contiguous = 1,
                               int policy = ACE_SCHED_FIFO);
 
-  /// The destructor
-  virtual ~TAO_Multi_Priority_Mapping ();
+  ~TAO_Multi_Priority_Mapping () override = default;
 
-  virtual CORBA::Boolean
+  CORBA::Boolean
       to_native (RTCORBA::Priority corba_priority,
-                 RTCORBA::NativePriority &native_priority);
-  virtual CORBA::Boolean
+                 RTCORBA::NativePriority &native_priority) override;
+  CORBA::Boolean
       to_CORBA (RTCORBA::NativePriority native_priority,
-                RTCORBA::Priority &corba_priority);
+                RTCORBA::Priority &corba_priority) override;
 
 private:
   /// The base settings
   int base_native_priority_;
   int base_corba_priority_;
 
-  const int priority_spacing_;
-  const int priorities_contiguous_;
+  int const priority_spacing_;
+  int const priorities_contiguous_;
 
   /// The scheduling policy
   int policy_;

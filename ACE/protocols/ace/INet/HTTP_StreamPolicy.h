@@ -1,6 +1,5 @@
 /**
  * @file HTTP_StreamPolicy.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 
@@ -32,22 +31,22 @@ namespace ACE
           : public StreamPolicyBase<STREAM_BUFFER>
           {
             public:
-              typedef typename STREAM_BUFFER::char_type char_type;
+              using char_type = typename STREAM_BUFFER::char_type;
 
               FixedLengthStreamPolicyBase (std::streamsize length);
-              virtual ~FixedLengthStreamPolicyBase ();
+              ~FixedLengthStreamPolicyBase () override;
 
             protected:
-              virtual int read_from_stream (char_type* buffer, std::streamsize length);
+              int read_from_stream (char_type* buffer, std::streamsize length) override;
 
-              virtual int write_to_stream (const char_type* buffer, std::streamsize length);
+              int write_to_stream (char_type const* buffer, std::streamsize length) override;
 
             private:
               std::streamsize length_;
               std::streamsize count_;
           };
 
-        typedef FixedLengthStreamPolicyBase<StreamBuffer> FixedLengthStreamPolicy;
+        using FixedLengthStreamPolicy = FixedLengthStreamPolicyBase<StreamBuffer>;
 
         /**
         * @class ACE_HTTP_ChunkedTransferStreamPolicy
@@ -61,16 +60,16 @@ namespace ACE
           : public StreamPolicyBase<STREAM_BUFFER>
           {
             public:
-              typedef typename STREAM_BUFFER::char_type char_type;
-              typedef ACE::IOS::String_OStreamBase<char_type> buffer_type;
+              using char_type = typename STREAM_BUFFER::char_type;
+              using buffer_type = ACE::IOS::String_OStreamBase<char_type>;
 
               ChunkedTransferStreamPolicyBase ();
-              virtual ~ChunkedTransferStreamPolicyBase ();
+              ~ChunkedTransferStreamPolicyBase () override;
 
             protected:
-              virtual int read_from_stream (char_type* buffer, std::streamsize length);
+              int read_from_stream (char_type* buffer, std::streamsize length) override;
 
-              virtual int write_to_stream (const char_type* buffer, std::streamsize length);
+              int write_to_stream (char_type const* buffer, std::streamsize length) override;
 
               int getc ();
 
@@ -79,7 +78,7 @@ namespace ACE
               buffer_type chunk_;
           };
 
-        typedef ChunkedTransferStreamPolicyBase<StreamBuffer> ChunkedTransferStreamPolicy;
+        using ChunkedTransferStreamPolicy = ChunkedTransferStreamPolicyBase<StreamBuffer>;
       }
   }
 

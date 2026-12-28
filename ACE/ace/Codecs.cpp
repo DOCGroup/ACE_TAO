@@ -19,11 +19,11 @@ namespace
      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
   // The padding character used in the encoding
-  ACE_Byte const pad = '=';
+  constexpr ACE_Byte pad = '=';
 
   // Number of columns per line of encoded output (Can have a maximum
   // value of 76).
-  int const max_columns = 72;
+  constexpr int max_columns = 72;
 }
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -34,35 +34,35 @@ ACE_Byte ACE_Base64::decoder_[256];
 
 ACE_Byte ACE_Base64::member_[256];
 
-ACE_Byte*
-ACE_Base64::encode (const ACE_Byte* input,
-                    const size_t input_len,
-                    size_t* output_len,
-                    bool is_chunked)
+ACE_Byte *
+ACE_Base64::encode (ACE_Byte const *input, size_t const input_len, size_t *output_len, bool is_chunked)
 {
   if (!ACE_Base64::init_)
     ACE_Base64::init();
 
   if (!input)
+  {
     return nullptr;
+  }
 
-  ACE_Byte* result = nullptr;
+  ACE_Byte *result {};
 
   size_t length = ((input_len + 2) / 3) * 4;
-  size_t num_lines = length / max_columns + 1;
+  size_t const num_lines = length / max_columns + 1;
   length += num_lines + 1;
 #if defined (ACE_HAS_ALLOC_HOOKS)
-  ACE_ALLOCATOR_RETURN (result, static_cast<ACE_Byte*> (ACE_Allocator::instance()->malloc(sizeof (ACE_Byte) * length)), 0);
+  ACE_ALLOCATOR_RETURN (
+    result, static_cast<ACE_Byte *> (ACE_Allocator::instance ()->malloc (sizeof (ACE_Byte) * length)), nullptr);
 #else
   ACE_NEW_RETURN (result, ACE_Byte[length], nullptr);
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
-  int char_count = 0;
-  int bits = 0;
-  size_t pos = 0;
-  int cols = 0;
+  int char_count {};
+  int bits {};
+  size_t pos {};
+  int cols {};
 
-  for (size_t i = 0; i < input_len; ++i)
+  for (size_t i {}; i < input_len; ++i)
     {
       bits += input[i];
       ++char_count;
@@ -76,7 +76,9 @@ ACE_Base64::encode (const ACE_Byte* input,
           cols += 4;
           if (cols == max_columns) {
             if (is_chunked)
+            {
               result[pos++] = '\n';
+            }
             cols = 0;
           }
           bits = 0;
@@ -109,7 +111,9 @@ ACE_Base64::encode (const ACE_Byte* input,
     }
 
   if (cols > 0 && is_chunked)
+  {
     result[pos++] = '\n';
+  }
 
   result[pos] = 0;
   *output_len = pos;
@@ -117,7 +121,7 @@ ACE_Base64::encode (const ACE_Byte* input,
 }
 
 size_t
-ACE_Base64::length (const ACE_Byte* input)
+ACE_Base64::length (ACE_Byte const *input)
 {
   if (!ACE_Base64::init_)
     ACE_Base64::init();
@@ -126,26 +130,31 @@ ACE_Base64::length (const ACE_Byte* input)
   while (*ptr != 0 &&
          (member_[*(ptr)] == 1 || *ptr == pad
           || ACE_OS::ace_isspace (*ptr)))
-    ++ptr;
+    {
+      ++ptr;
+    }
   size_t len = ptr - input;
   len = ((len + 3) / 4) * 3 + 1 ;
   return len;
 }
 
-ACE_Byte*
-ACE_Base64::decode (const ACE_Byte* input, size_t* output_len)
+ACE_Byte *
+ACE_Base64::decode (ACE_Byte const *input, size_t *output_len)
 {
   if (!ACE_Base64::init_)
     ACE_Base64::init();
 
   if (!input)
+  {
     return nullptr;
+  }
 
-  size_t result_len = ACE_Base64::length (input);
-  ACE_Byte* result = nullptr;
+  size_t const result_len = ACE_Base64::length (input);
+  ACE_Byte *result {};
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
-  ACE_ALLOCATOR_RETURN (result, static_cast<ACE_Byte*> (ACE_Allocator::instance()->malloc(sizeof (ACE_Byte) * result_len)), 0);
+  ACE_ALLOCATOR_RETURN (
+    result, static_cast<ACE_Byte *> (ACE_Allocator::instance ()->malloc (sizeof (ACE_Byte) * result_len)), nullptr);
 #else
   ACE_NEW_RETURN (result, ACE_Byte[result_len], nullptr);
 #endif /* ACE_HAS_ALLOC_HOOKS */
@@ -154,20 +163,26 @@ ACE_Base64::decode (const ACE_Byte* input, size_t* output_len)
   while (*ptr != 0 &&
          (member_[*(ptr)] == 1 || *ptr == pad
           || ACE_OS::ace_isspace (*ptr)))
-    ++ptr;
-  size_t input_len = ptr - input;
+    {
+      ++ptr;
+    }
+  size_t const input_len = ptr - input;
 
-  int char_count = 0;
-  int bits = 0;
-  size_t pos = 0;
+  int char_count {};
+  int bits {};
+  size_t pos {};
 
-  size_t i = 0;
+  size_t i {};
   for (; i < input_len; ++i)
     {
       if (input[i] == pad)
+      {
         break;
+      }
       if (!ACE_Base64::member_[input[i]])
+      {
         continue;
+      }
       bits += decoder_[input[i]];
       ++char_count;
 

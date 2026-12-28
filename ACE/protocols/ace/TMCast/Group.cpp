@@ -1,7 +1,8 @@
 // author    : Boris Kolpackov <boris@dre.vanderbilt.edu>
 
 #include "Group.hpp"
-
+#include <cstring>
+#include <memory>
 #include <typeinfo>
 
 // OS primitives
@@ -35,12 +36,10 @@ namespace ACE_TMCast
   //
   class Terminate : public virtual Message {};
 
-
   //
   //
   //
   class Failure : public virtual Message {};
-
 
   //
   //
@@ -69,7 +68,7 @@ namespace ACE_TMCast
 
           transaction_controller_ (in_data_, out_send_data, out_recv_data)
     {
-      ACE_OS::strncpy (id_, id, Protocol::MEMBER_ID_LENGTH);
+      std::strncpy (id_, id, Protocol::MEMBER_ID_LENGTH);
       id_[Protocol::MEMBER_ID_LENGTH - 1] = '\0';
 
       sock_.set_option (IP_MULTICAST_TTL, 32); // @@ ttl is hardcoded
@@ -82,10 +81,12 @@ namespace ACE_TMCast
       if (ACE_OS::thr_create (&thread_thunk,
                               this,
                               THR_JOINABLE,
-                              &unused,
-                              &thread_) != 0) ACE_OS::abort ();
+                              std::addressof (unused),
+                              std::addressof (thread_)) != 0)
+        {
+          ACE_OS::abort ();
+        }
     }
-
     virtual ~Scheduler ()
     {
       {
@@ -94,10 +95,17 @@ namespace ACE_TMCast
         in_control_.push (MessagePtr (new Terminate));
       }
 
-      if (ACE_OS::thr_join (thread_, 0) != 0) ACE_OS::abort ();
+      if (ACE_OS::thr_join (thread_, nullptr) != 0)
+      {
+        ACE_OS::abort ();
+      }
 
       // cerr << "Scheduler is down." << endl;
     }
+    Scheduler (Scheduler const&) = delete;
+    Scheduler (Scheduler&&) = delete;
+    Scheduler& operator= (Scheduler const&) = delete;
+    Scheduler& operator= (Scheduler&&) = delete;
 
   public:
     MessageQueue&
@@ -112,7 +120,7 @@ namespace ACE_TMCast
     {
       Scheduler* obj = reinterpret_cast<Scheduler*> (arg);
       obj->execute ();
-      return 0;
+      return ACE_THR_FUNC_RETURN_NULL;
     }
 
     void
@@ -132,7 +140,7 @@ namespace ACE_TMCast
 
           while (true)
           {
-            cond_.wait (&sync_schedule);
+            cond_.wait (std::addressof (sync_schedule));
 
             // "Loop of Fairness"
 
@@ -169,12 +177,12 @@ namespace ACE_TMCast
               //
               if (!in_link_data_.empty ())
               {
-                MessagePtr m (in_link_data_.front ());
+                MessagePtr const m (in_link_data_.front ());
                 in_link_data_.pop ();
 
                 LinkData* data;
 
-                if (dynamic_cast<LinkFailure*>(m.get()))
+                if (dynamic_cast<LinkFailure *> (m.get ()))
                 {
                   // cerr << "link failure" << endl;
                   throw false;
@@ -185,7 +193,7 @@ namespace ACE_TMCast
 
                   // Filter out loopback.
                   //
-                  if (ACE_OS::strcmp (data->header().member_id.id, id_) != 0)
+                  if (std::strcmp (data->header().member_id.id, id_) != 0)
                   {
                     insync ();
                     transaction_list ();
@@ -211,11 +219,13 @@ namespace ACE_TMCast
 
                 api ();
               }
-
             } while (!in_link_data_.empty() ||
                      sync_schedule < ACE_OS::gettimeofday ());
 
-            if (done) break;
+            if (done)
+            {
+              break;
+            }
           }
         }
       }
@@ -295,7 +305,7 @@ namespace ACE_TMCast
     ACE_Condition<ACE_Thread_Mutex> cond_;
 
 // FUZZ: disable check_for_ACE_Guard
-    typedef ACE_Guard<ACE_Thread_Mutex> AutoLock;
+    using AutoLock = ACE_Guard<ACE_Thread_Mutex>;
 // FUZZ: enable check_for_ACE_Guard
 
     char id_[Protocol::MEMBER_ID_LENGTH];
@@ -319,7 +329,6 @@ namespace ACE_TMCast
     TransactionController transaction_controller_;
   };
 
-
   //
   //
   //
@@ -329,7 +338,6 @@ namespace ACE_TMCast
     virtual ~GroupImpl ()
     {
     }
-
     GroupImpl (ACE_INET_Addr const& addr, char const* id)
         : send_cond_ (mutex_),
           recv_cond_ (mutex_),
@@ -356,7 +364,10 @@ namespace ACE_TMCast
     {
     //FUZZ: enable check_for_lack_ACE_OS
 
-      if (size > Protocol::MAX_PAYLOAD_SIZE) throw InvalidArg ();
+      if (size > Protocol::MAX_PAYLOAD_SIZE)
+      {
+        throw InvalidArg ();
+      }
 
       // Note the potential deadlock if I lock mutex_ and out_data_ in
       // reverse order.
@@ -376,7 +387,7 @@ namespace ACE_TMCast
 
         if (!in_send_data_.empty ())
         {
-          MessagePtr m (in_send_data_.front ());
+          MessagePtr const m (in_send_data_.front ());
           in_send_data_.pop ();
 
           if (dynamic_cast<ACE_TMCast::Aborted*>(m.get()))
@@ -416,7 +427,7 @@ namespace ACE_TMCast
 
         if (!in_recv_data_.empty ())
         {
-          MessagePtr m (in_recv_data_.front ());
+          MessagePtr const m (in_recv_data_.front ());
           in_recv_data_.pop ();
 
           Recv* data = dynamic_cast<Recv*> (m.get ());
@@ -425,9 +436,11 @@ namespace ACE_TMCast
             Recv* data = dynamic_cast<Recv*> (m.get ());
 
             if (size < data->size ())
+            {
               throw Group::InsufficienSpace ();
+            }
 
-            ACE_OS::memcpy (msg, data->payload (), data->size ());
+            std::memcpy (msg, data->payload (), data->size ());
 
             return data->size ();
           }
@@ -448,9 +461,15 @@ namespace ACE_TMCast
     void
     throw_if_failed ()
     {
-      if (!failed_ && !in_control_.empty ()) failed_ = true;
+      if (!failed_ && !in_control_.empty ())
+      {
+        failed_ = true;
+      }
 
-      if (failed_) throw Group::Failed ();
+      if (failed_)
+      {
+        throw Group::Failed ();
+      }
     }
 
   private:
@@ -459,7 +478,7 @@ namespace ACE_TMCast
     ACE_Condition<ACE_Thread_Mutex> recv_cond_;
 
     // FUZZ: disable check_for_ACE_Guard
-    typedef ACE_Guard<ACE_Thread_Mutex> AutoLock;
+    using AutoLock = ACE_Guard<ACE_Thread_Mutex>;
     // FUZZ: enable check_for_ACE_Guard
 
     bool failed_;
@@ -473,7 +492,6 @@ namespace ACE_TMCast
     MessageQueue& out_data_;
   };
 
-
   // Group
   //
   //
@@ -484,9 +502,7 @@ namespace ACE_TMCast
   }
 
   Group::
-  ~Group ()
-  {
-  }
+  ~Group () = default;
 
   void
   Group::send (void const* msg, size_t size)
@@ -500,4 +516,3 @@ namespace ACE_TMCast
     return pimpl_->recv (msg, size);
   }
 }
-

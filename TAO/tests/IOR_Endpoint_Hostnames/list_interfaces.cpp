@@ -25,12 +25,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   ACE_UNUSED_ARG (argv);
 
 #if defined (ACE_HAS_IPV6)
-  int def_type = AF_UNSPEC;
+  int const def_type = AF_UNSPEC;
 #endif /* ACE_HAS_IPV6 */
 
   // network interfaces.
-  ACE_INET_Addr *if_addrs = 0;
-  size_t if_cnt = 0;
+  ACE_INET_Addr *if_addrs {};
+  size_t if_cnt {};
 
   if (ACE::get_ip_interfaces (if_cnt,
                               if_addrs) != 0
@@ -57,16 +57,18 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   // Scan for the loopback interface since it shouldn't be included in
   // the list of cached hostnames unless it is the only interface.
-  size_t lo_cnt = 0;  // Loopback interface count
+  size_t lo_cnt {};  // Loopback interface count
   for (size_t j = 0; j < if_cnt; ++j)
     if (if_addrs[j].is_loopback ())
+    {
       ++lo_cnt;
+    }
 
 #if defined (ACE_HAS_IPV6)
-  size_t ipv4_cnt = 0;
-  size_t ipv4_lo_cnt = 0;
+  size_t ipv4_cnt {};
+  size_t ipv4_lo_cnt {};
   size_t ipv6_ll = 0;
-  bool ipv6_non_ll = false;
+  bool ipv6_non_ll {};
   // Scan for IPv4 interfaces since these should not be included
   // when IPv6-only is selected.
   for (size_t j = 0; j < if_cnt; ++j)
@@ -97,21 +99,29 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   //    orb_core->orb_params ()->connect_ipv6_only ();
 #if defined (ACE_WIN32)
   if (default_address.get_type () == AF_INET)
-    ipv4_only = true;
+    {
+      ipv4_only = true;
+    }
   else
-    ipv6_only = true;
+    {
+      ipv6_only = true;
+    }
 #endif /* ACE_WIN32 */
   // If the loopback interface is the only interface then include it
   // in the list of interfaces to query for a hostname, otherwise
   // exclude it from the list.
-  bool ignore_lo;
+  bool ignore_lo {};
   if (ipv6_only)
     // only exclude loopback if non-local if exists
     ignore_lo = ipv6_non_ll;
   else if (ipv4_only)
-    ignore_lo = ipv4_cnt != ipv4_lo_cnt;
+    {
+      ignore_lo = ipv4_cnt != ipv4_lo_cnt;
+    }
   else
-    ignore_lo = if_cnt != lo_cnt;
+    {
+      ignore_lo = if_cnt != lo_cnt;
+    }
 
   // Adjust counts for IPv6 only if required
   size_t if_ok_cnt = if_cnt;
@@ -133,7 +143,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   // IPv6 loopback will be needed to successfully connect IPv6 clients
   // in a localhost environment.
   if (!ipv4_only && !ipv6_non_ll)
-    lo_cnt = ipv4_lo_cnt;
+    {
+      lo_cnt = ipv4_lo_cnt;
+    }
 #else /* ACE_HAS_IPV6 */
   // If the loopback interface is the only interface then include it
   // in the list of interfaces to query for a hostname, otherwise
@@ -179,7 +191,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // non-loopback interfaces.
       if (ignore_lo &&
           if_addrs[i].is_loopback ())
+      {
         continue;
+      }
 #endif /* !ACE_HAS_IPV6 */
 
       // Print the address as a string.

@@ -1,12 +1,7 @@
-// -*- IDL -*-
-
-//=============================================================================
 /**
- *  @file    FtRtecEventComm.idl
- *
+ *  @file FtRtecEventComm.idl
  *  @author Huang-Ming Huang
  */
-//=============================================================================
 
 #ifndef FTRTECEVNETCOMM_H
 #define FTRTECEVNETCOMM_H
@@ -24,7 +19,6 @@ module FtRtecEventComm {
     void push(in ObjectId oid, in RtecEventComm::EventSet data)
       raises(InvalidObjectID);
   };
-
 };
 
 #endif

@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "Notify_Push_Consumer.h"
 #include "goC.h"
@@ -9,22 +7,18 @@
 #include "ace/Get_Opt.h"
 #include "ace/Argv_Type_Converter.h"
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
-static const ACE_TCHAR* ior = ACE_TEXT ("file://supplier.ior");
+static ACE_TCHAR const* ior = ACE_TEXT ("file://supplier.ior");
 static Notify_Sequence_Push_Consumer* consumer_1;
 static bool go = false;
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 
 class Consumer_Client : public Notify_Test_Client
 {
 public:
-  virtual int parse_args (int argc, ACE_TCHAR* argv[]);
+  int parse_args (int argc, ACE_TCHAR* argv[]) override;
 };
 
 
@@ -34,7 +28,7 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
   ACE_Argv_Type_Converter argcon (argc, argv);
   ACE_Get_Opt get_opts (argcon.get_argc (),
                         argcon.get_TCHAR_argv (), ACE_TEXT ("gk:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -52,22 +46,20 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
                            "-g "
                            "-k <ior> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
   return 0;
 }
 
-
 static CosNotifyChannelAdmin::ConsumerAdmin_ptr
 create_consumeradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 {
-  CosNotifyChannelAdmin::AdminID adminid = 0;
+  CosNotifyChannelAdmin::AdminID adminid {};
   CosNotifyChannelAdmin::ConsumerAdmin_var admin =
     ec->new_for_consumers (CosNotifyChannelAdmin::OR_OP,
                            adminid);
-
 
   return CosNotifyChannelAdmin::ConsumerAdmin::_duplicate (admin.in ());
 }
@@ -86,14 +78,12 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
   consumer_1->_connect (admin);
 }
 
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
-  int status = 0;
+  int status {};
   try
     {
       Consumer_Client client;
@@ -103,7 +93,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       if (status == 0)
         {
           CosNotifyChannelAdmin::EventChannel_var ec =
-            client.create_event_channel ("MyEventChannel", 1);
+            client.create_event_channel ("MyEventChannel", true);
 
           CORBA::ORB_ptr orb = client.orb ();
           CORBA::Object_var object =
@@ -145,7 +135,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
             }
         }
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("Error: ");
       status = 1;

@@ -1,4 +1,5 @@
 #include "Supplier_Client.h"
+#include <memory>
 
 #include "ORB_Run_Task.h"
 #include "ace/Arg_Shifter.h"
@@ -17,22 +18,18 @@ TAO_Notify_Lanes_Supplier_Client::TAO_Notify_Lanes_Supplier_Client (TAO_Notify_O
 {
 }
 
-TAO_Notify_Lanes_Supplier_Client::~TAO_Notify_Lanes_Supplier_Client ()
-{
-}
-
 int
 TAO_Notify_Lanes_Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-  const ACE_TCHAR *current_arg = 0;
+  ACE_TCHAR const *current_arg {};
 
   while (arg_shifter.is_anything_left ())
     {
       if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Consumers")))) // Number of consumers that we need to send an event to.
         {
-          if (current_arg != 0)
+          if (current_arg != nullptr)
             {
               this->consumer_count_ = ACE_OS::atoi (current_arg);
             }
@@ -41,7 +38,7 @@ TAO_Notify_Lanes_Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
         }
       else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-IORoutput")))) // The file to output the supplier ior to.
         {
-          if (current_arg != 0)
+          if (current_arg != nullptr)
             {
               this->ior_file_name_ = current_arg;
             }
@@ -60,15 +57,14 @@ TAO_Notify_Lanes_Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
 void
 TAO_Notify_Lanes_Supplier_Client::initialize ()
 {
-  PortableServer::POAManager_var poa_manager =
-    this->orb_objects_.root_poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = this->orb_objects_.root_poa_->the_POAManager ();
 
   poa_manager->activate ();
 
-  CosNotifyChannelAdmin::EventChannel_var ec = this->create_ec ();
+  CosNotifyChannelAdmin::EventChannel_var const ec = this->create_ec ();
 
   // Create a Supplier Admin
-  CosNotifyChannelAdmin::AdminID adminid = 0;
+  CosNotifyChannelAdmin::AdminID adminid {};
 
   CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin =
     ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP, adminid);
@@ -85,23 +81,23 @@ TAO_Notify_Lanes_Supplier_Client::initialize ()
 CosNotifyChannelAdmin::EventChannel_ptr
 TAO_Notify_Lanes_Supplier_Client::create_ec ()
 {
-  CosNotifyChannelAdmin::EventChannel_var ec;
+  CosNotifyChannelAdmin::EventChannel_var ec {};
 
-  CosNotifyChannelAdmin::EventChannelFactory_var ecf = this->orb_objects_.notify_factory ();
+  CosNotifyChannelAdmin::EventChannelFactory_var const ecf = this->orb_objects_.notify_factory ();
 
   // Create an EventChannel
-  CosNotification::QoSProperties qos;
-  CosNotification::AdminProperties admin;
+  CosNotification::QoSProperties qos {};
+  CosNotification::AdminProperties const admin {};
 
   // Create an event channel
-  CosNotifyChannelAdmin::ChannelID id;
+  CosNotifyChannelAdmin::ChannelID id {};
 
   ec = ecf->create_channel (qos,
                             admin,
                             id);
 
   // Set the Qos : 2 Lanes
-  NotifyExt::ThreadPoolLanesParams tpl_params;
+  NotifyExt::ThreadPoolLanesParams tpl_params {};
 
   tpl_params.priority_model = NotifyExt::CLIENT_PROPAGATED;
   tpl_params.server_priority = 0;
@@ -158,17 +154,14 @@ TAO_Notify_Lanes_Supplier_Client::write_ior ()
   CosNotifyComm::StructuredPushSupplier_var objref = this->supplier_->_this ();
 
   // Write the ior to a file to signal waiting consumers.
-  FILE *ior_output_file = ACE_OS::fopen (this->ior_file_name_.c_str (), ACE_TEXT("w"));
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_output_file (
+    ACE_OS::fopen (this->ior_file_name_.c_str (), ACE_TEXT("w")), &ACE_OS::fclose);
 
-  if (ior_output_file != 0)
+  if (ior_output_file)
     {
-      CORBA::String_var str =
-        this->orb_objects_.orb_->object_to_string (objref.in ());
+      CORBA::String_var const str = this->orb_objects_.orb_->object_to_string (objref.in ());
 
-      ACE_OS::fprintf (ior_output_file,
-                       "%s",
-                       str.in ());
-      ACE_OS::fclose (ior_output_file);
+      ACE_OS::fprintf (ior_output_file.get (), "%s", str.in ());
     }
 }
 
@@ -179,11 +172,11 @@ TAO_Notify_Lanes_Supplier_Client::svc ()
     {
       this->orb_objects_.current_->the_priority (0);
 
-      this->initialize (); //Init the Client
+      this->initialize ();
 
       this->run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Supplier error "));
     }
@@ -225,18 +218,22 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (orb_run_task.activate (flags) == -1 || client.activate (flags) == -1)
         {
           if (ACE_OS::last_error () == EPERM)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("Insufficient privilege to activate ACE_Task.\n")),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Insufficient privilege to activate ACE_Task.\n")),
+                                -1);
+            }
           else
-            ACE_DEBUG ((LM_ERROR,
-                        ACE_TEXT ("(%t) Task activation at priority %d failed.\n")));
+            {
+              ACE_DEBUG ((LM_ERROR,
+                          ACE_TEXT ("(%t) Task activation at priority %d failed.\n")));
+            }
         }
 
       orb_run_task.thr_mgr ()->wait ();
       client.thr_mgr ()->wait ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Supplier Client error "));
     }

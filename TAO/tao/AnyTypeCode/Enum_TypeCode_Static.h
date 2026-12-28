@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Enum_TypeCode_Static.h
- *
- *  Header file for a static @c tk_enum CORBA::TypeCode.
- *
+ *  @file Enum_TypeCode_Static.h
+ *  @brief Header file for a static @c tk_enum CORBA::TypeCode.
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_ENUM_TYPECODE_STATIC_H
 #define TAO_ENUM_TYPECODE_STATIC_H
@@ -51,7 +45,6 @@ namespace TAO
         private TAO::Null_RefCount_Policy
     {
     public:
-      /// Constructor.
       Enum (char const * id,
             char const * name,
             char const * const * enumerators,
@@ -65,12 +58,12 @@ namespace TAO
        *
        * @see @c CORBA::TypeCode
        */
-      //@{
-      virtual bool tao_marshal (TAO_OutputCDR & cdr,
-                                CORBA::ULong offset) const;
-      virtual void tao_duplicate ();
-      virtual void tao_release ();
-      //@}
+      /// @{
+      bool tao_marshal (TAO_OutputCDR & cdr,
+                        CORBA::ULong offset) const override;
+      void tao_duplicate () override;
+      void tao_release () override;
+      /// @}
 
     protected:
       /**
@@ -80,19 +73,19 @@ namespace TAO
        *
        * @see @c CORBA::TypeCode
        */
-      //@{
-      virtual CORBA::Boolean equal_i (CORBA::TypeCode_ptr tc) const;
-      virtual CORBA::Boolean equivalent_i (CORBA::TypeCode_ptr tc) const;
-      virtual CORBA::TypeCode_ptr get_compact_typecode_i () const;
-      virtual char const * id_i () const;
-      virtual char const * name_i () const;
-      virtual CORBA::ULong member_count_i () const;
-      virtual char const * member_name_i (CORBA::ULong index) const;
-      //@}
+      /// @{
+      CORBA::Boolean equal_i (CORBA::TypeCode_ptr tc) const override;
+      CORBA::Boolean equivalent_i (CORBA::TypeCode_ptr tc) const override;
+      CORBA::TypeCode_ptr get_compact_typecode_i () const override;
+      char const * id_i () const override;
+      char const * name_i () const override;
+      CORBA::ULong member_count_i () const override;
+      char const * member_name_i (CORBA::ULong index) const override;
+      /// @}
 
     private:
       /**
-       * @c Enum Attributes
+       * @name Enum Attributes
        *
        * Attributes representing the structure of an OMG IDL
        * @c enum.
@@ -101,7 +94,8 @@ namespace TAO
        *       they are marshaled into a CDR stream in order to
        *       increase cache hits by improving spatial locality.
        */
-      //@{
+      /// @{
+
       /// Base attributes containing repository ID and name of
       /// structure type.
       Base_Attributes<char const *> base_attributes_;

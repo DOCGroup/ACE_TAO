@@ -1,16 +1,12 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Service_Callbacks.h
+ *  @file Service_Callbacks.h
  *
- * This is a generic interface that would be used to override many
+ * @brief This is a generic interface that would be used to override many
  * of the default functionalities that the ORB provides by the
  * services if they have been loaded in to the ORB_Core
  *
  *  @author Bala Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_SERVICE_CALLBACK_H
 #define TAO_SERVICE_CALLBACK_H
@@ -37,7 +33,7 @@ class TAO_Stub;
 namespace CORBA
 {
   class Object;
-  typedef Object *Object_ptr;
+  using Object_ptr = Object *;
 }
 
 namespace IOP
@@ -65,28 +61,27 @@ public:
     DONT_KNOW
   };
 
-  /// Dtor
   virtual ~TAO_Service_Callbacks ();
 
   /// Select the profile from MProfile as the needs of the services
   /// may be. Return the profile in @a pfile
-  virtual CORBA::Boolean select_profile (const TAO_MProfile &mprofile,
+  virtual CORBA::Boolean select_profile (TAO_MProfile const &mprofile,
                                          TAO_Profile *&pfile);
 
   /// Check whether @a obj is nil or not.
   virtual CORBA::Boolean object_is_nil (CORBA::Object_ptr obj);
 
   /// Check for equivalency of the two profiles
-  virtual Profile_Equivalence is_profile_equivalent (const TAO_Profile *,
-                                                     const TAO_Profile *);
+  virtual Profile_Equivalence is_profile_equivalent (TAO_Profile const *,
+                                                     TAO_Profile const *);
 
   /// Calculate the hash value..
   virtual CORBA::ULong hash_ft (TAO_Profile *p,
                                 CORBA::ULong m);
 
   /// Verify if condition is given for LOCATION_FORWARD_PERM reply
-  virtual CORBA::Boolean is_permanent_forward_condition (const CORBA::Object_ptr obj,
-                                                         const TAO_Service_Context &service_context) const;
+  virtual CORBA::Boolean is_permanent_forward_condition (CORBA::Object_ptr const obj,
+                                                         TAO_Service_Context const &service_context) const;
 
   /// Allow the service layer to decide whether the COMM_FAILURE
   /// exception should be thrown or a reinvocation is needed

@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    OrbTask.cpp
- *
+ *  @file OrbTask.cpp
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
 
 #include "OrbTask.h"
 #include "ace/CORBA_macros.h"
@@ -59,7 +56,6 @@ OrbTask::open(void*)
 
   return 0;
 }
-
 
 int
 OrbTask::svc()

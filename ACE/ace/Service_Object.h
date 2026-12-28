@@ -1,12 +1,7 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    Service_Object.h
- *
+ *  @file Service_Object.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_SERVICE_OBJECT_H
 #define ACE_SERVICE_OBJECT_H
@@ -44,11 +39,12 @@ class ACE_Export ACE_Service_Object
     public ACE_Shared_Object
 {
 public:
-  /// Constructor.
-  ACE_Service_Object (ACE_Reactor * = 0);
-
-  /// Destructor.
+  ACE_Service_Object (ACE_Reactor * = nullptr);
   ~ACE_Service_Object () override;
+  ACE_Service_Object (ACE_Service_Object const &) = delete;
+  ACE_Service_Object (ACE_Service_Object &&) = delete;
+  ACE_Service_Object &operator= (ACE_Service_Object const &) = delete;
+  ACE_Service_Object &operator= (ACE_Service_Object &&) = delete;
 
   /// Temporarily disable a service without removing it completely.
   virtual int suspend ();
@@ -91,21 +87,25 @@ public:
       INVALID_TYPE = -1
     };
 
-  ACE_Service_Type (const ACE_TCHAR *n,
+  ACE_Service_Type (ACE_TCHAR const *n,
                     ACE_Service_Type_Impl *o,
-                    const ACE_DLL &dll,
+                    ACE_DLL const &dll,
                     bool active);
-  ACE_Service_Type (const ACE_TCHAR *n,
+  ACE_Service_Type (ACE_TCHAR const *n,
                     ACE_Service_Type_Impl *o,
                     ACE_SHLIB_HANDLE handle,
                     bool active);
   ~ACE_Service_Type ();
+  ACE_Service_Type (ACE_Service_Type const &) = delete;
+  ACE_Service_Type (ACE_Service_Type &&) = delete;
+  ACE_Service_Type &operator= (ACE_Service_Type const &) = delete;
+  ACE_Service_Type &operator= (ACE_Service_Type &&) = delete;
 
   const ACE_TCHAR *name () const;
   void name (const ACE_TCHAR *);
 
-  const ACE_Service_Type_Impl *type () const;
-  void type (const ACE_Service_Type_Impl *, bool active = true);
+  ACE_Service_Type_Impl const *type () const;
+  void type (ACE_Service_Type_Impl const *, bool active = true);
 
   /// Is this just a stub for the real thing?
   bool is_forward_declaration () const;
@@ -125,10 +125,10 @@ public:
   void dump () const;
 
   /// Get to the DLL's implentation
-  const ACE_DLL & dll () const;
+  ACE_DLL const & dll () const;
 
   /// Sets the DLL
-  void dll (const ACE_DLL&);
+  void dll (ACE_DLL const&);
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
@@ -138,7 +138,7 @@ private:
   const ACE_TCHAR *name_;
 
   /// Pointer to C++ object that implements the svc.
-  const ACE_Service_Type_Impl *type_;
+  ACE_Service_Type_Impl const *type_;
 
   /// ACE_DLL representing the shared object file (non-zero if
   /// dynamically linked).
@@ -148,7 +148,7 @@ private:
   bool active_;
 
   /// true if @c fini on @c type_ has already been called, otherwise false.
-  bool fini_already_called_;
+  bool fini_already_called_ {};
 };
 
 /**
@@ -168,9 +168,12 @@ class ACE_Export ACE_Service_Object_Ptr
 public:
   /// Acquire ownership of the @a so.
   ACE_Service_Object_Ptr (ACE_Service_Object *so);
-
   /// Release the held ACE_Service_Object by calling its fini() hook.
   ~ACE_Service_Object_Ptr ();
+  ACE_Service_Object_Ptr (ACE_Service_Object_Ptr const &) = delete;
+  ACE_Service_Object_Ptr &operator= (ACE_Service_Object_Ptr const &) = delete;
+  ACE_Service_Object_Ptr (ACE_Service_Object_Ptr &&) = delete;
+  ACE_Service_Object_Ptr &operator= (ACE_Service_Object_Ptr &&) = delete;
 
   /// Smart pointer to access the underlying ACE_Service_Object.
   ACE_Service_Object *operator-> ();

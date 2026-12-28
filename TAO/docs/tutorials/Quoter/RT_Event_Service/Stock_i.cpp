@@ -2,7 +2,7 @@
 #include <orbsvcs/Event_Utilities.h>
 
 ///derive a class from the tie template class to release itself by ref_count
-class MyTieStock:public POA_RtecEventComm::PushSupplier_tie<Quoter_Stock_i>
+class MyTieStock : public POA_RtecEventComm::PushSupplier_tie<Quoter_Stock_i>
 {
   friend class Quoter_Stock_i;
   ACE_Atomic_Op<TAO_SYNCH_MUTEX, long> ref_count_;
@@ -14,24 +14,30 @@ protected:
       ref_count_(0) {}
 
 public:
-  virtual void _add_ref ()
+  MyTieStock (MyTieStock const &) = delete;
+  MyTieStock (MyTieStock &&) = delete;
+  MyTieStock &operator= (MyTieStock const &) = delete;
+  MyTieStock &operator= (MyTieStock &&) = delete;
+  void _add_ref () override
   {
     ++this->ref_count_;
   }
 
-  virtual void _remove_ref ()
+  void _remove_ref () override
   {
     CORBA::ULong new_count = --this->ref_count_;
 
     if (new_count == 0)
+    {
       delete this;
+    }
   }
 };
 
 Quoter_Stock_i::Quoter_Stock_i (const char *symbol,
                                 const char *full_name,
                                 CORBA::Double price)
-  : supplier_personality_ (*new MyTieStock (this, 0))
+  : supplier_personality_ (*new MyTieStock (this, false))
 {
   this->data_.symbol = symbol;
   this->data_.full_name = full_name;
@@ -67,7 +73,9 @@ Quoter_Stock_i::set_price (CORBA::Double new_price)
 {
   this->data_.price = new_price;
   if (CORBA::is_nil (this->consumer_proxy_.in ()))
+  {
     return;
+  }
 
   // Create the event
   RtecEventComm::EventSet event (1);
@@ -75,7 +83,7 @@ Quoter_Stock_i::set_price (CORBA::Double new_price)
   RtecEventComm::Event &e = event[0];
 
   // Initialize the header
-  const char *symbol = this->data_.symbol;
+  char const *symbol = this->data_.symbol;
   e.header.type = int(symbol[0]) << 24;
   e.header.type |= int(symbol[1]) << 16;
   e.header.type |= int(symbol[2]) << 8;
@@ -93,8 +101,7 @@ void
 Quoter_Stock_i::disconnect_push_supplier ()
 {
   // Forget about the consumer it is not there anymore
-  this->consumer_proxy_ =
-    RtecEventChannelAdmin::ProxyPushConsumer::_nil ();
+  this->consumer_proxy_ = RtecEventChannelAdmin::ProxyPushConsumer::_nil ();
 }
 
 void
@@ -105,7 +112,7 @@ Quoter_Stock_i::connect (RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin
   RtecEventComm::PushSupplier_var supplier =
     this->supplier_personality_._this ();
 
-   const char *symbol = this->data_.symbol;
+   char const *symbol = this->data_.symbol;
    CORBA::ULong type = int(symbol[0]) << 24;
    type |= int(symbol[1]) << 16;
    type |= int(symbol[2]) << 8;

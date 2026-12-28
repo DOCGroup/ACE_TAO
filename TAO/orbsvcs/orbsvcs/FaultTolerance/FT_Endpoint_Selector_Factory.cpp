@@ -4,10 +4,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_FT_Endpoint_Selector_Factory::TAO_FT_Endpoint_Selector_Factory ()
-  : ft_endpoint_selector_ (0)
-{
-}
+TAO_FT_Endpoint_Selector_Factory::TAO_FT_Endpoint_Selector_Factory () = default;
 
 TAO_FT_Endpoint_Selector_Factory::~TAO_FT_Endpoint_Selector_Factory ()
 {
@@ -18,15 +15,15 @@ TAO_FT_Endpoint_Selector_Factory::~TAO_FT_Endpoint_Selector_Factory ()
 TAO_Invocation_Endpoint_Selector *
 TAO_FT_Endpoint_Selector_Factory::get_selector ()
 {
-    if (this->ft_endpoint_selector_ == 0)
+    if (this->ft_endpoint_selector_ == nullptr)
     {
       ACE_MT (ACE_GUARD_RETURN  (TAO_SYNCH_MUTEX,
                                  guard,
                                  this->mutex_,
-                                 0));
+                                 nullptr));
 
       // Double checked locking..
-      if (this->ft_endpoint_selector_ == 0)
+      if (this->ft_endpoint_selector_ == nullptr)
         {
           ACE_NEW_THROW_EX (ft_endpoint_selector_,
                             TAO_FT_Invocation_Endpoint_Selector (),
@@ -38,8 +35,6 @@ TAO_FT_Endpoint_Selector_Factory::get_selector ()
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
-// ****************************************************************
 
 ACE_STATIC_SVC_DEFINE (TAO_FT_Endpoint_Selector_Factory,
                        ACE_TEXT ("FT_Endpoint_Selector_Factory"),

@@ -1,21 +1,18 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file IIOP_Server_Request_Interceptor.h
  *
- * Implementation header for the server request interceptor for the
+ * @brief Implementation header for the server request interceptor for the
  * IIOP_Threading test.
  *
  * @author Iliyan Jeliazkov <iliyan@ociweb.com>
  * @author Ciju John <johnc@ociweb.com>
  */
-//=============================================================================
 
 #ifndef ISERVER_REQUEST_INTERCEPTOR_H
 #define ISERVER_REQUEST_INTERCEPTOR_H
 
 #include "ace/config-all.h"
+#include <cstring>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -32,14 +29,15 @@ namespace Test
     , public virtual ::CORBA::LocalObject
   {
   public:
-    /// Constructor.
-    IIOP_Server_Request_Interceptor (const char* orbid, TEST test);
-
-    /// Destructor.
-    virtual ~IIOP_Server_Request_Interceptor () = default;
+    IIOP_Server_Request_Interceptor (char const* orbid, TEST test);
+    ~IIOP_Server_Request_Interceptor () override = default;
+    IIOP_Server_Request_Interceptor (IIOP_Server_Request_Interceptor const &) = delete;
+    IIOP_Server_Request_Interceptor (IIOP_Server_Request_Interceptor &&) = delete;
+    IIOP_Server_Request_Interceptor &operator= (IIOP_Server_Request_Interceptor const &) = delete;
+    IIOP_Server_Request_Interceptor &operator= (IIOP_Server_Request_Interceptor &&) = delete;
 
     /// queries the status of the test
-    virtual bool self_test ();
+    bool self_test () override;
 
     /**
      * @name Methods Required by the Server Request Interceptor
@@ -49,22 +47,22 @@ namespace Test
      * virtual in the abstract base class.  They are the canonical
      * methods required for all server request interceptors.
      */
-    //@{
+    /// @{
     /// Return the name of this ServerRequestinterceptor.
-    virtual char * name ();
+    char * name () override;
 
     /// incoming interception point
-    virtual void receive_request_service_contexts (PortableInterceptor::ServerRequestInfo_ptr);
+    void receive_request_service_contexts (PortableInterceptor::ServerRequestInfo_ptr) override;
 
     /// outgoing interception point
-    virtual void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri);
+    void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
     /// outgoing interception point
-    virtual void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri);
+    void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
     /// outgoing interception point
-    virtual void send_other (PortableInterceptor::ServerRequestInfo_ptr ri);
-    //@}
+    void send_other (PortableInterceptor::ServerRequestInfo_ptr ri) override;
+    /// @}
 
   protected:
     /// process incoming requests context
@@ -81,28 +79,28 @@ namespace Test
     /// clears the outgoing request info
     void pop_request_info (size_t requestID);
 
-    TAO::Transport::IIOP::Current_ptr resolve_iiop_transport_current (const char* orbid);
+    TAO::Transport::IIOP::Current_ptr resolve_iiop_transport_current (char const *orbid);
 
   private:
     /// transport ID dtata structure
     typedef struct EP {
-      CORBA::UShort port_;
-      CORBA::String_var host_;
+      CORBA::UShort port_ {};
+      CORBA::String_var host_ {};
 
       EP ()
         : port_(0)
         , host_ ()
       {};
 
-      EP (CORBA::UShort port, const char* host)
-        : port_(port)
+      EP (CORBA::UShort port, char const* host)
+        : port_ (port)
         , host_ (host)
       {};
 
       bool operator== (const struct EP &ep) const
       {
         return (this->port_ == ep.port_) &&
-          (strcmp (this->host_.in (), ep.host_.in ()) == 0);
+          (std::strcmp (this->host_.in (), ep.host_.in ()) == 0);
       };
       bool operator!= (const struct EP &ep) const
       {

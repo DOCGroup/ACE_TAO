@@ -12,16 +12,16 @@
 #if defined (ACE_HAS_TLI)
 
 // Name of the program.
-static const ACE_TCHAR *program_name;
+static ACE_TCHAR const * program_name {};
 
 // Port number to use.
 static u_short port_number = ACE_DEFAULT_THR_PORT;
 
 // Name of remote host.
-static const ACE_TCHAR *host_name = ACE_DEFAULT_SERVER_HOST;
+static ACE_TCHAR const *host_name = ACE_DEFAULT_SERVER_HOST;
 
 // Name of file to send.
-static const ACE_TCHAR *file_name = ACE_TEXT ("./remote_data");
+static ACE_TCHAR const *file_name = ACE_TEXT ("./remote_data");
 
 static void print_usage_and_die ()
 {
@@ -59,7 +59,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   parse_args (argc, argv);
-  void *cp;
+  void *cp {};
   char buf[BUFSIZ];
   ACE_TLI_Stream sc;
   ACE_TLI_Connector con;
@@ -67,46 +67,58 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (con.connect (sc,
                    ACE_INET_Addr (port_number,
                                   host_name)) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("open")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("open")),
+                        -1);
+    }
 
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_Mem_Map mmap (file_name, PROT_READ);
 
   if (mmap (cp) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("mmap")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("mmap")), -1);
+    }
   //FUZZ: enable check_for_lack_ACE_OS
 
   // Next, send the file's contents.
 
   if (sc.send_n (cp, mmap.size ()) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("send_n")),
-                       -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("send_n")),
+                        -1);
+    }
 
   if (sc.sndrel () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("close_writer")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("close_writer")),
+                        -1);
+    }
 
   for (int n; (n = sc.recv (buf, sizeof buf)) > 0; )
     if (ACE_OS::write (ACE_STDOUT, buf, n) != n)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("write")),
-                        -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("write")),
+                          -1);
+      }
 
   if (sc.close () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("close")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("close")),
+                        -1);
+    }
   return 0;
 }
 #else

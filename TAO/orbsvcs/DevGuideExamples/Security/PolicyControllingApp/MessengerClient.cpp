@@ -1,12 +1,9 @@
-/* -*- C++ -*-  */
-
 #include "ace/Get_Opt.h"
 
 #include "MessengerC.h"
 #include "orbsvcs/SecurityC.h"
 
 // Policy Example 1
-// ================
 //
 // Example of a client that downgrades
 // from message protection to no message
@@ -41,7 +38,6 @@
 // static Resource_Factory "-ORBProtocolFactory SSLIOP_Factory"
 //
 // Policy Example 2
-// ================
 //
 // Example of client upgrading from
 // no message protection and no
@@ -75,14 +71,14 @@
 // static Resource_Factory "-ORBProtocolFactory SSLIOP_Factory"
 //
 
-const ACE_TCHAR *ior = ACE_TEXT("file://Messenger.ior");
+ACE_TCHAR const * ior = ACE_TEXT("file://Messenger.ior");
 
 int which = 0;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("e:k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("e:k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -94,13 +90,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'e':
         which = ACE_OS::atoi(get_opts.optarg);
     if(which < 1 || 2 < which)
+      {
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Usage:  %s "
                                "-e [12] "
                                "-k <ior>"
                                "\n",
-                               argv [0]),
+                               argv[0]),
                               -1);
+      }
         break;
       case '?':
       default:
@@ -109,19 +107,17 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "-e [12] "
                            "-k <ior>"
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
   return 0;
 }
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
-    CORBA::ORB_var orb =
-      CORBA::ORB_init( argc, argv );
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
       return 1;
@@ -142,19 +138,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       qop = Security::SecQOPNoProtection;
       //qop = Security::SecQOPIntegrity;
 
-      establish_trust.trust_in_client = 0;
+      establish_trust.trust_in_client = false;
       establish_trust.trust_in_target = 1;
     }
     else
     {
       qop = Security::SecQOPIntegrityAndConfidentiality;
 
-      establish_trust.trust_in_client = 0;
+      establish_trust.trust_in_client = false;
       establish_trust.trust_in_target = 1;
     }
 
     protection <<= qop;
-    trust      <<= establish_trust;
+    trust <<= establish_trust;
 
     CORBA::Policy_var policy =
     orb->create_policy (Security::SecQOPPolicy, protection);
@@ -181,8 +177,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              "New Directive",
                              message.inout() );
   }
-  catch(const CORBA::Exception& ex) {
-    ex._tao_print_exception("Client: main block");
+  catch (CORBA::Exception const & ex) {
+    ex._tao_print_exception ("Client: main block");
     return 1;
   }
 

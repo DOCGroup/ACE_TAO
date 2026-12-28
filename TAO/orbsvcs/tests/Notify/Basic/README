@@ -1,5 +1,3 @@
-
-
 Basic Tests
 ===========
 
@@ -41,7 +39,6 @@ Command line parameters:
 "-ec_count <count>", count is number of ec objects to create
 "-ca_count <count>", count is number of consumer admin (ca) objects to create
 "-sa_count <count>\n", count is number of supplier admin (sa) objects to create
-
 
 AdminProperties
 --------------------
@@ -100,7 +97,7 @@ Sequence:
 ---------
 In the default run, this test sends 15 events in batches of 5 events
 via a sequence supplier. It sets the consumer's batch size to 3 and
-sets a pacing interval of 2 seconds.  It checks to see if 15 events are indeed received.
+sets a pacing interval of 2 seconds. It checks to see if 15 events are indeed received.
 
 command line options:
 -events [count]

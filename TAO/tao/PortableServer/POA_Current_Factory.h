@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    POA_Current_Factory.h
- *
+ *  @file POA_Current_Factory.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
 #ifndef TAO_POA_CURRENT_FACTORY_H
 #define TAO_POA_CURRENT_FACTORY_H
 
@@ -28,10 +22,16 @@ class TAO_PortableServer_Export TAO_POA_Current_Factory
   : public TAO_Object_Loader
 {
 public:
+  TAO_POA_Current_Factory () = default;
+  TAO_POA_Current_Factory (TAO_POA_Current_Factory const &) = delete;
+  TAO_POA_Current_Factory &operator= (TAO_POA_Current_Factory const &) = delete;
+  TAO_POA_Current_Factory (TAO_POA_Current_Factory &&) = delete;
+  TAO_POA_Current_Factory &operator= (TAO_POA_Current_Factory &&) = delete;
+
   /// Creates a PICurrent and returns it.
-  virtual CORBA::Object_ptr create_object (CORBA::ORB_ptr orb,
-                                           int argc,
-                                           ACE_TCHAR *argv []);
+  CORBA::Object_ptr create_object (CORBA::ORB_ptr orb,
+                                   int argc,
+                                   ACE_TCHAR *argv []) override;
 };
 
 ACE_STATIC_SVC_DECLARE (TAO_POA_Current_Factory)

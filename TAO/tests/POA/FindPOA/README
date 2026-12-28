@@ -1,10 +1,7 @@
-
-
 FindPOA test:
 ============
 
 Executable:	FindPOA
-
 
 Description:
 ===========
@@ -22,7 +19,7 @@ adapter activator; it is necessary only for the case in which POAs
 need to be created during request processing.
 
 The test program tests the "find_POA" method in RootPOA with a single
-POA named "firstPOA" and then with a POA namestring "secondPOA".  In
+POA named "firstPOA" and then with a POA namestring "secondPOA". In
 the second case the secondPOA is non-existent and is created.
 
 To check the findPOA method the names of the POA are queried and

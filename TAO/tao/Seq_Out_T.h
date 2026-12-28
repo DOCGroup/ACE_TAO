@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file Seq_Out_T.h
- *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef TAO_SEQ_OUT_T_H
 #define TAO_SEQ_OUT_T_H
@@ -31,15 +26,16 @@ template <typename T>
 class TAO_Seq_Out_T
 {
 public:
-  typedef typename T::subscript_type T_elem;
-  typedef typename T::_var_type T_var;
+  using T_elem = typename T::subscript_type;
+  using T_var = typename T::_var_type;
 
   TAO_Seq_Out_T (T *&);
   TAO_Seq_Out_T (T_var &);
-  TAO_Seq_Out_T (const TAO_Seq_Out_T<T> &);
+  TAO_Seq_Out_T (TAO_Seq_Out_T<T> const &);
 
-  TAO_Seq_Out_T &operator= (const TAO_Seq_Out_T<T> &);
+  TAO_Seq_Out_T &operator= (TAO_Seq_Out_T<T> const &);
   TAO_Seq_Out_T &operator= (T *);
+  TAO_Seq_Out_T &operator= (T_var const &) = delete;
 
   operator T *& ();
   T * operator-> ();
@@ -49,8 +45,6 @@ public:
 
 private:
   T *& ptr_;
-  // Assignment from T_var not allowed.
-  void operator= (const T_var &);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -19,14 +19,12 @@ Foo_B_i::op1()
   this->op_count_[0] ++;
 }
 
-
 void
 Foo_B_i::op2(CORBA::Long value)
 {
   this->op_count_[1] ++;
   this->in_long_[1].push_back (value);
 }
-
 
 CORBA::Long
 Foo_B_i::op3(CORBA::Long value)
@@ -36,14 +34,12 @@ Foo_B_i::op3(CORBA::Long value)
   return value;
 }
 
-
 void
 Foo_B_i::op4(CORBA::Long value)
 {
   this->op_count_[3] ++;
   this->in_long_[3].push_back (value);
 }
-
 
 void
 Foo_B_i::op5()
@@ -52,10 +48,8 @@ Foo_B_i::op5()
   throw FooException();
 }
 
-
 CORBA::Boolean
-Foo_B_i::op6(const TimeOfDay& t,
-             char*& message)
+Foo_B_i::op6(TimeOfDay const & t, char*& message)
 {
   this->op_count_[5] ++;
   char buf [20];
@@ -63,9 +57,8 @@ Foo_B_i::op6(const TimeOfDay& t,
   CORBA::string_free (message);
   message = CORBA::string_dup (buf);
 
-  return 1;
+  return true;
 }
-
 
 void
 Foo_B_i::op7(Callback_ptr cb)
@@ -85,9 +78,8 @@ Foo_B_i::op7(Callback_ptr cb)
     }
 }
 
-
 void
-Foo_B_i::test_unbounded_string_arg(const char* message)
+Foo_B_i::test_unbounded_string_arg(char const *message)
 {
   this->op_count_[7] ++;
   //ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_B_i::test_unbounded_string_arg ")
@@ -96,9 +88,8 @@ Foo_B_i::test_unbounded_string_arg(const char* message)
   this->in_string_[7].push_back (message);
 }
 
-
 void
-Foo_B_i::test_bounded_string_arg(const char* message)
+Foo_B_i::test_bounded_string_arg(char const *message)
 {
   this->op_count_[8] ++;
   //ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_B_i::test_bounded_string_arg ")
@@ -107,13 +98,12 @@ Foo_B_i::test_bounded_string_arg(const char* message)
   this->in_string_[8].push_back (message);
 }
 
-
 void
 Foo_B_i::test_fixed_array_arg(const Fixed_Array message)
 {
   this->op_count_[9] ++;
 
-  for (unsigned i = 0; i < 19; i++)
+  for (unsigned i = 0; i < 19; ++i)
     {
       //ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_B_i::test_fixed_array_arg ")
       //                     ACE_TEXT("got fixed array[i] = %d\n"),
@@ -129,13 +119,11 @@ Foo_B_i::test_fixed_array_arg(const Fixed_Array message)
         }
     }
 
-
   this->in_long_[9].push_back (message[0]);
 }
 
-
 void
-Foo_B_i::test_bounded_var_size_arg(const Bounded_Var_Size& message)
+Foo_B_i::test_bounded_var_size_arg(Bounded_Var_Size const & message)
 {
   this->op_count_[10] ++;
   //ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_B_i::test_bounded_var_size_arg ")
@@ -144,9 +132,8 @@ Foo_B_i::test_bounded_var_size_arg(const Bounded_Var_Size& message)
   this->in_string_[10].push_back (message.get_buffer ());
 }
 
-
 void
-Foo_B_i::test_unbounded_var_size_arg(const Unbounded_Var_Size& message)
+Foo_B_i::test_unbounded_var_size_arg(Unbounded_Var_Size const & message)
 {
   this->op_count_[11] ++;
   //ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_B_i::test_unbounded_var_size_arg ")
@@ -155,9 +142,8 @@ Foo_B_i::test_unbounded_var_size_arg(const Unbounded_Var_Size& message)
   this->in_string_[11].push_back (message.get_buffer ());
 }
 
-
 void
-Foo_B_i::test_fixed_size_arg(const TimeOfDay& t)
+Foo_B_i::test_fixed_size_arg(TimeOfDay const & t)
 {
   ACE_UNUSED_ARG(t);
 
@@ -166,7 +152,6 @@ Foo_B_i::test_fixed_size_arg(const TimeOfDay& t)
   //                     ACE_TEXT("got timeofday %d:%d:%d\n"),
   //                     t.hour, t.minute, t.second));
 }
-
 
 void
 Foo_B_i::test_var_array_arg(const Var_Array messages)
@@ -209,7 +194,6 @@ Foo_B_i::test_var_array_arg(const Var_Array messages)
   this->in_string_[13].push_back (messages[0].in ());
 }
 
-
 void
 Foo_B_i::test_special_basic_arg(CORBA::Boolean value,
                                 CORBA::Long client_id)
@@ -218,7 +202,7 @@ Foo_B_i::test_special_basic_arg(CORBA::Boolean value,
   //ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_B_i::test_special_basic_arg ")
   //                     ACE_TEXT(" got special basic arg: %d\n"), value));
 
-  CORBA::Boolean expected_special_value = client_id % 2;
+  CORBA::Boolean const expected_special_value = client_id % 2;
   if (expected_special_value != value)
     {
       error_count_ ++;
@@ -227,7 +211,6 @@ Foo_B_i::test_special_basic_arg(CORBA::Boolean value,
         client_id, value, error_count_));
     }
 }
-
 
 void
 Foo_B_i::test_objref_arg(Callback_ptr cb)
@@ -238,18 +221,16 @@ Foo_B_i::test_objref_arg(Callback_ptr cb)
   //                     ACE_TEXT(" got callback object.\n")));
 }
 
-
 void
 Foo_B_i::done()
 {
   TheAppShutdown->client_done();
 }
 
-
 void
 Foo_B_i::gather_stats (Foo_B_Statistics& stats)
 {
-  for (unsigned i = 0; i < 16; i++)
+  for (unsigned i = 0; i < 16; ++i)
     {
       stats.actual (i+1, this->op_count_[i]);
       stats.actual (i+1, this->in_string_[i]);

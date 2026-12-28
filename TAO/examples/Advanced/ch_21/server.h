@@ -1,21 +1,16 @@
-//=============================================================================
 /**
- *  @file    server.h
- *
+ *  @file server.h
  *  @author Source code used in TAO has been modified and adapted from the codeprovided in the book
  *  @author "Advanced CORBA Programming with C++" by MichiHenning and Steve Vinoski. Copyright 1999. Addison-Wesley
  *  @author Reading
  *  @author MA.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
-//=============================================================================
-
-
-
 
 #ifndef server_HH_
 #define server_HH_
 
 #include "CCSS.h"
+#include <cstring>
 #include "icp.h"
 #include <set>
 #include <list>
@@ -33,33 +28,34 @@ class Controller_impl;
 class Thermometer_impl : public virtual POA_CCS::Thermometer {
 public:
     // CORBA attributes
-    virtual CCS::ModelType  model();
-    virtual CCS::AssetType  asset_num();
-    virtual CCS::TempType   temperature();
-    virtual CCS::LocType    location();
-    virtual void            location(const char *loc);
-    virtual void            remove();
+    CCS::ModelType model () override;
+    CCS::AssetType asset_num () override;
+    CCS::TempType temperature () override;
+    CCS::LocType location () override;
+    void location (char const *loc) override;
+    void remove () override;
 
-    // Constructor & destructor
     Thermometer_impl(CCS::AssetType anum);
-    virtual ~Thermometer_impl();
+    ~Thermometer_impl () override;
+    Thermometer_impl (Thermometer_impl&&) = delete;
+    Thermometer_impl& operator= (Thermometer_impl&&) = delete;
 
     static Controller_impl *    m_ctrl; // My controller
-    const CCS::AssetType        m_anum; // My asset number
+    CCS::AssetType const        m_anum; // My asset number
 
-    void _add_ref();
-    void _remove_ref();
+    void _add_ref () override;
+    void _remove_ref () override;
 
 private:
     // Helper functions
     CCS::ModelType  get_model();
     CCS::TempType   get_temp();
     CCS::LocType    get_loc();
-    void            set_loc(const char * new_loc);
+    void set_loc (char const *new_loc);
 
     ACE_Mutex    m_count_mutex;
-    CORBA::ULong m_ref_count;
-    bool         m_removed;
+    CORBA::ULong m_ref_count {};
+    bool m_removed {};
 
     // Copy and assignment not supported
     Thermometer_impl(const Thermometer_impl &);
@@ -71,17 +67,18 @@ class Thermostat_impl :
     public virtual Thermometer_impl {
 public:
     // CORBA operations
-    virtual CCS::TempType   get_nominal();
-    virtual CCS::TempType   set_nominal(CCS::TempType new_temp);
+    CCS::TempType get_nominal () override;
+    CCS::TempType set_nominal (CCS::TempType new_temp) override;
 
-    // Constructor and destructor
     Thermostat_impl(CCS::AssetType anum);
-    virtual ~Thermostat_impl();
+    ~Thermostat_impl() override;
+    Thermostat_impl (Thermostat_impl&&) = delete;
+    Thermostat_impl& operator= (Thermostat_impl&&) = delete;
 
 private:
     // Helper functions
     CCS::TempType   get_nominal_temp();
-    CCS::TempType   set_nominal_temp(CCS::TempType new_temp);
+    CCS::TempType set_nominal_temp (CCS::TempType new_temp);
 
     // Copy and assignment not supported
     Thermostat_impl(const Thermostat_impl &);
@@ -91,39 +88,35 @@ private:
 class Controller_impl : public virtual POA_CCS::Controller {
 public:
     // CORBA operations
-    virtual CCS::Controller::ThermometerSeq* list();
-    virtual void find(CCS::Controller::SearchSeq & slist);
-    virtual void change(const CCS::Controller::ThermostatSeq & tlist,
-                        CORBA::Short                           delta);
+    CCS::Controller::ThermometerSeq* list () override;
+    void find (CCS::Controller::SearchSeq& slist) override;
+    void change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta) override;
 
-    virtual CCS::Thermometer_ptr create_thermometer(CCS::AssetType anum,
-                                                    const char*    loc);
+    CCS::Thermometer_ptr create_thermometer (CCS::AssetType anum, char const *loc) override;
 
-    virtual CCS::Thermostat_ptr create_thermostat(CCS::AssetType anum,
-                                                  const char*    loc,
-                                                  CCS::TempType  temp);
+    CCS::Thermostat_ptr create_thermostat (CCS::AssetType anum, char const *loc, CCS::TempType temp) override;
 
-    // Constructor and destructor
     Controller_impl(PortableServer::POA_ptr poa,
-                    const char *            asset_file);
-
-    virtual ~Controller_impl();
+                    char const *            asset_file);
+    ~Controller_impl() override;
+    Controller_impl (Controller_impl&&) = delete;
+    Controller_impl& operator= (Controller_impl&&) = delete;
 
     // Helper functions to allow access to the object map
-    void                add_impl(CCS::AssetType anum);
-    void                remove_impl(CCS::AssetType anum);
-    bool                exists(CCS::AssetType anum);
+    void add_impl (CCS::AssetType anum);
+    void remove_impl (CCS::AssetType anum);
+    bool exists (CCS::AssetType anum);
 
     ACE_Mutex m_assets_mutex;
 
 private:
-    typedef set<CCS::AssetType> AssetSet;
+    using AssetSet = set<CCS::AssetType>;
     AssetSet m_assets;
 
-    // POA for thermometers and thermostats
+    /// POA for thermometers and thermostats.
     PortableServer::POA_var m_poa;
 
-    // Name of asset number file
+    /// Name of asset number file.
     CORBA::String_var m_asset_file;
 
     // Copy and assignment not supported
@@ -134,29 +127,26 @@ private:
     // devices by location and model string.
     class StrFinder {
     public:
-        StrFinder(
-            CCS::Controller::SearchCriterion    sc,
-            const char *                        str
-        ) : m_sc(sc), m_str(str) {}
-        bool operator()(
-            CCS::AssetType anum) const
+        StrFinder (CCS::Controller::SearchCriterion sc, char const *str)
+          : m_sc (sc), m_str (str) {}
+        bool operator() (CCS::AssetType anum) const
         {
             char buf[32];
             switch (m_sc) {
             case CCS::Controller::LOCATION:
-                ICP_get(anum, "location", buf, sizeof(buf));
+                ICP_get (anum, "location", buf, sizeof (buf));
                 break;
             case CCS::Controller::MODEL:
-                ICP_get(anum, "model", buf, sizeof(buf));
+                ICP_get (anum, "model", buf, sizeof (buf));
                 break;
             default:
                 assert(0);  // Precondition violation
             }
-            return strcmp(buf, m_str) == 0;
+            return std::strcmp (buf, m_str) == 0;
         }
     private:
         CCS::Controller::SearchCriterion    m_sc;
-        const char *                        m_str;
+        char const *m_str;
     };
 };
 
@@ -164,33 +154,34 @@ class DeviceLocator_impl :
     public virtual PortableServer::ServantLocator {
 public:
     DeviceLocator_impl(Controller_impl * ctrl);
+    DeviceLocator_impl (DeviceLocator_impl&&) = delete;
+    DeviceLocator_impl& operator= (DeviceLocator_impl&&) = delete;
 
-    virtual PortableServer::Servant
+    PortableServer::Servant
                 preinvoke(
-                    const PortableServer::ObjectId & oid,
+                    PortableServer::ObjectId const & oid,
                     PortableServer::POA_ptr          /* poa */ ,
-                    const char *                     operation,
+                    char const *operation,
                     void * &                         /* cookie */
-                );
+                ) override;
 
-    virtual void
+    void
                 postinvoke(
-                    const PortableServer::ObjectId & /* oid */ ,
+                    PortableServer::ObjectId const & /* oid */ ,
                     PortableServer::POA_ptr          /* poa */ ,
-                    const char *                     /* operation */ ,
+                    char const *                     /* operation */ ,
                     void *                           /* cookie */ ,
                     PortableServer::Servant          /* servant */
-                ) {}
+                ) override {}
 private:
-    Controller_impl *                   m_ctrl;
+    Controller_impl *m_ctrl;
 
-    typedef list<Thermometer_impl *>    EvictorQueue;
-    typedef map<CCS::AssetType, EvictorQueue::iterator>
-                                        ActiveObjectMap;
+    using EvictorQueue = list<Thermometer_impl *>;
+    using ActiveObjectMap = map<CCS::AssetType, EvictorQueue::iterator>;
 
     static const unsigned int           MAX_EQ_SIZE;// = 100;
-    EvictorQueue                        m_eq;
-    ActiveObjectMap                     m_aom;
+    EvictorQueue m_eq;
+    ActiveObjectMap m_aom;
 
     // Copy and assignment not supported
     DeviceLocator_impl(const DeviceLocator_impl &);

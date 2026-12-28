@@ -1,12 +1,12 @@
-// -*- C++ -*-
 #include "Client_Request_Interceptor.h"
+#include <cstring>
 #include "testC.h"
 
 #include "tao/AnyTypeCode/TypeCode.h"
 #include "tao/AnyTypeCode/AnyTypeCode_Adapter_Impl.h"
 #include "ace/OS_NS_string.h"
 
-Client_Request_Interceptor::Client_Request_Interceptor (const char *name)
+Client_Request_Interceptor::Client_Request_Interceptor (char const *name)
   : Request_Interceptor (name)
 {
 }
@@ -19,20 +19,22 @@ Client_Request_Interceptor::send_request (
     this->client_side_test (ri);
 
   if (!client_side)
-    return;  // Don't continue if the server side is being tested.
+    {
+      return;  // Don't continue if the server side is being tested.
+    }
 
   ACE_DEBUG ((LM_INFO,
               "%C.send_request",
               this->name_.in ()));
 
-  if (ACE_OS::strcmp ("CLIENT B", this->name_.in ()) == 0)
+  if (std::strcmp ("CLIENT B", this->name_.in ()) == 0)
     {
       // Determine which test scenario we are in
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
       Test::TestScenario scenario;
-      CORBA::ULong i = 0;  // index -- explicitly used to avoid
+      CORBA::ULong const i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       if (paramlist[i].argument >>= scenario)
         {
@@ -54,15 +56,17 @@ Client_Request_Interceptor::send_request (
             }
         }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "\nERROR: send_request - Could not extract "
-                    "arguments.\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "\nERROR: send_request - Could not extract "
+                      "arguments.\n"));
+        }
     }
 
   ACE_DEBUG ((LM_DEBUG,
               "\n"));
 
-  this->starting_interception_point_count_++;
+  ++this->starting_interception_point_count_;
 }
 
 void
@@ -73,13 +77,15 @@ Client_Request_Interceptor::send_poll (
     this->client_side_test (ri);
 
   if (!client_side)
-    return;  // Don't continue if the server side is being tested.
+    {
+      return;  // Don't continue if the server side is being tested.
+    }
 
   ACE_DEBUG ((LM_INFO,
               "%C.send_poll\n",
               this->name_.in ()));
 
-  this->starting_interception_point_count_++;
+  ++this->starting_interception_point_count_;
 }
 
 void
@@ -90,22 +96,24 @@ Client_Request_Interceptor::receive_reply (
     this->client_side_test (ri);
 
   if (!client_side)
-    return;  // Don't continue if the server side is being tested.
+    {
+      return;  // Don't continue if the server side is being tested.
+    }
 
-  this->ending_interception_point_count_++;
+  ++this->ending_interception_point_count_;
 
   ACE_DEBUG ((LM_INFO,
               "%C.receive_reply",
               this->name_.in ()));
 
-  if (ACE_OS::strcmp ("CLIENT B", this->name_.in ()) == 0)
+  if (std::strcmp ("CLIENT B", this->name_.in ()) == 0)
     {
       // Determine which test scenario we are in
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
       Test::TestScenario scenario;
-      CORBA::ULong i = 0;  // index -- explicitly used to avoid
+      CORBA::ULong const i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       if (paramlist[i].argument >>= scenario)
         {
@@ -127,9 +135,11 @@ Client_Request_Interceptor::receive_reply (
             }
         }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "\nERROR: receive_reply - Could not extract "
-                    "arguments.\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "\nERROR: receive_reply - Could not extract "
+                      "arguments.\n"));
+        }
     }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -144,22 +154,24 @@ Client_Request_Interceptor::receive_exception (
     this->client_side_test (ri);
 
   if (!client_side)
-    return;  // Don't continue if the server side is being tested.
+    {
+      return;  // Don't continue if the server side is being tested.
+    }
 
-  this->ending_interception_point_count_++;
+  ++this->ending_interception_point_count_;
 
   ACE_DEBUG ((LM_INFO,
               "%C.receive_exception",
               this->name_.in ()));
 
-  if (ACE_OS::strcmp ("CLIENT B", this->name_.in ()) == 0)
+  if (std::strcmp ("CLIENT B", this->name_.in ()) == 0)
     {
       // Determine which test scenario we are in
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
       Test::TestScenario scenario;
-      CORBA::ULong i = 0;  // index -- explicitly used to avoid
+      CORBA::ULong const i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       if (paramlist[i].argument >>= scenario)
         {
@@ -176,7 +188,7 @@ Client_Request_Interceptor::receive_exception (
 
               id = tc->id ();
 
-              if (ACE_OS::strcmp (id, "IDL:Test/X:1.0") == 0)
+              if (std::strcmp (id, "IDL:Test/X:1.0") == 0)
                 {
                   // We can only throw a CORBA::SystemException or a
                   // PortableInteceptor::ForwardRequest exception due
@@ -203,9 +215,11 @@ Client_Request_Interceptor::receive_exception (
             }
         }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "\nERROR: receive_exception - Could not extract "
-                    "arguments.\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "\nERROR: receive_exception - Could not extract "
+                      "arguments.\n"));
+        }
     }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -220,9 +234,11 @@ Client_Request_Interceptor::receive_other (
     this->client_side_test (ri);
 
   if (!client_side)
-    return;  // Don't continue if the server side is being tested.
+    {
+      return;  // Don't continue if the server side is being tested.
+    }
 
-  this->ending_interception_point_count_++;
+  ++this->ending_interception_point_count_;
 
   ACE_DEBUG ((LM_INFO,
               "%C.receive_other\n",
@@ -235,5 +251,5 @@ Client_Request_Interceptor::client_side_test (
 {
   CORBA::String_var op = info->operation ();
 
-  return ACE_OS::strcmp (op.in (), "client_test") == 0 ? 1 : 0;
+  return std::strcmp (op.in (), "client_test") == 0 ? 1 : 0;
 }

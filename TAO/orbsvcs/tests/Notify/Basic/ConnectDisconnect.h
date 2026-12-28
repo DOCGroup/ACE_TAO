@@ -1,14 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   ConnectDisconnect.h
- *
- * Test connect-disconnect methods of Notify.
- *
+ *  @file ConnectDisconnect.h
+ * @brief Test connect-disconnect methods of Notify.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_CONNECT_DISCONNECT_H
 #define NOTIFY_CONNECT_DISCONNECT_H
@@ -57,24 +51,23 @@ CD_DECLARE_ENTITY(PushSupplier)
 CD_DECLARE_ENTITY(StructuredPushSupplier)
 CD_DECLARE_ENTITY(SequencePushSupplier)
 
-/***************************************************************************/
-
 class ConnectDisconnect : public Notify_Test_Client
 {
 public:
-  // Initialization and termination code.
+  /// @name Initialization and termination
+  /// @{
   ConnectDisconnect ();
-  virtual ~ConnectDisconnect ();
+  ~ConnectDisconnect () override;
 
   /// Keeps track of how many objects were destroyed.
   void on_entity_destroyed ();
 
   int parse_args (int argc,
-                  ACE_TCHAR *argv[]);
+                  ACE_TCHAR *argv[]) override;
 
   /// initialization.
   int init (int argc,
-            ACE_TCHAR *argv []);
+            ACE_TCHAR *argv []) override;
 
   /// Run the test.
   void run_test ();
@@ -112,7 +105,7 @@ protected:
   /// this should be (s+c)*t.
   ACE_Atomic_Op <TAO_SYNCH_MUTEX, int> result_count_;
 
-  int expected_count_; // (s+c)*t
+  int expected_count_ {}; // (s+c)*t
 
   // = command line params
 
@@ -124,9 +117,8 @@ protected:
 
   /// The number of suppliers to create.
   int suppliers_;
+  /// @}
 };
-
-/***************************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

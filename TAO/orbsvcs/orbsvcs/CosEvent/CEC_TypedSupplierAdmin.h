@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   CEC_TypedSupplierAdmin.h
- *
+ *  @file CEC_TypedSupplierAdmin.h
  *  @author Jon Astle (jon@astle45.fsnet.co.uk)
  *
  *  Based on the untyped version by Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_TYPEDSUPPLIERADMIN_H_
 #define TAO_CEC_TYPEDSUPPLIERADMIN_H_
@@ -35,11 +29,12 @@ class  TAO_Event_Serv_Export TAO_CEC_TypedSupplierAdmin
   : public POA_CosTypedEventChannelAdmin::TypedSupplierAdmin
 {
 public:
-  /// Constructor
+  TAO_CEC_TypedSupplierAdmin (TAO_CEC_TypedSupplierAdmin const &) = delete;
+  TAO_CEC_TypedSupplierAdmin (TAO_CEC_TypedSupplierAdmin &&) = delete;
+  TAO_CEC_TypedSupplierAdmin &operator= (TAO_CEC_TypedSupplierAdmin const &) = delete;
+  TAO_CEC_TypedSupplierAdmin &operator= (TAO_CEC_TypedSupplierAdmin &&) = delete;
    TAO_CEC_TypedSupplierAdmin (TAO_CEC_TypedEventChannel* event_channel);
-
-  /// Destructor
-  virtual ~TAO_CEC_TypedSupplierAdmin () = default;
+  ~TAO_CEC_TypedSupplierAdmin () override = default;
 
   /// For each elements call <worker->work()>.
   void for_each (TAO_ESF_Worker<TAO_CEC_TypedProxyPushConsumer> *worker);
@@ -53,22 +48,27 @@ public:
   /// this
   virtual void shutdown ();
 
-  // = The CosTypedEventChannelAdmin::TypedSupplierAdmin methods...
-  virtual CosTypedEventChannelAdmin::TypedProxyPushConsumer_ptr
-    obtain_typed_push_consumer (const char * supported_interface);
+  /// @name The CosTypedEventChannelAdmin::TypedSupplierAdmin methods
+  /// @{
+  CosTypedEventChannelAdmin::TypedProxyPushConsumer_ptr obtain_typed_push_consumer (
+      char const *supported_interface) override;
 
-  virtual CosEventChannelAdmin::ProxyPullConsumer_ptr
-    obtain_typed_pull_consumer (const char * uses_interface);
+  CosEventChannelAdmin::ProxyPullConsumer_ptr obtain_typed_pull_consumer (
+      char const *uses_interface) override;
 
-  // = The CosEventChannelAdmin::SupplierAdmin methods...
-  virtual CosEventChannelAdmin::ProxyPushConsumer_ptr
-    obtain_push_consumer ();
+  /// @}
+  /// @name The CosEventChannelAdmin::SupplierAdmin methods
+  /// @{
+  CosEventChannelAdmin::ProxyPushConsumer_ptr obtain_push_consumer () override;
 
-  virtual CosEventChannelAdmin::ProxyPullConsumer_ptr
-    obtain_pull_consumer ();
+  CosEventChannelAdmin::ProxyPullConsumer_ptr obtain_pull_consumer () override;
 
-  // = The PortableServer::ServantBase methods
-  virtual PortableServer::POA_ptr _default_POA ();
+  /// @}
+  /// @name The PortableServer::ServantBase methods
+  /// @{
+  PortableServer::POA_ptr _default_POA () override;
+
+  /// @}
 
 private:
   /// The Event Channel we belong to

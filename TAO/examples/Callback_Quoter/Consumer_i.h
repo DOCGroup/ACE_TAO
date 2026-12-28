@@ -1,15 +1,8 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    Consumer_i.h
- *
- *  Defines the implementation header for the Consumer interface.
- *
+ *  @file Consumer_i.h
+ *  @brief Defines the implementation header for the Consumer interface.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef CONSUMER_I_H
 #define CONSUMER_I_H
@@ -28,14 +21,15 @@
 class Consumer_i : public POA_Callback_Quoter::Consumer
 {
 public:
-  /// Constructor.
   Consumer_i () = default;
-
-  /// Destructor.
   ~Consumer_i () = default;
+  Consumer_i (Consumer_i const &) = delete;
+  Consumer_i &operator= (Consumer_i const &) = delete;
+  Consumer_i (Consumer_i &&) = delete;
+  Consumer_i &operator= (Consumer_i &&) = delete;
 
   /// Gets the stock information from the Notifier.
-  void push (const Callback_Quoter::Info & data) override;
+  void push (Callback_Quoter::Info const &data) override;
 
   /// Used to get the consumer to shut down.
   void shutdown () override;
@@ -45,11 +39,11 @@ public:
 
 private:
   /// ORB pointer.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   // @@ Please rename to Notifier.
   /// Smart pointer to the Notifier object.
-  Notifier_var server_;
+  Notifier_var server_ {};
 };
 
 #endif /* CONSUMER_I_H  */

@@ -12,21 +12,20 @@
 class Monitor_Checker : public ACE_Task_Base
 {
 public:
-  int svc ()
+  int svc () override
   {
     /// Get an instance of the MC service singleton.
-    MC_ADMINMANAGER* mgr =
-      ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+    MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
     /// Call on the administrator class to look up the desired monitors.
     ACE::Monitor_Control::Monitor_Base *memory_monitor =
       mgr->admin ().monitor_point ("OS/Memory/TotalUsage");
 
-    if (memory_monitor != 0)
+    if (memory_monitor != nullptr)
       {
         /// Query each monitor for its data every 2 seconds, and call the
         /// appropriate display function.
-        for (int i = 0; i < 10; ++i)
+        for (int i {}; i < 10; ++i)
           {
             ACE_OS::sleep (2);
 
@@ -37,7 +36,6 @@ public:
 
         memory_monitor->remove_ref ();
       }
-
     return 0;
   }
 };
@@ -48,22 +46,21 @@ int
 ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
 {
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
-
   /// Set the timer for memory usage check at 2 sec.
   Monitor_Base *memory_usage_monitor =
-    create_os_monitor<MEMORY_USAGE_MONITOR> (0, ACE_Time_Value (2));
+    create_os_monitor<MEMORY_USAGE_MONITOR> (nullptr, ACE_Time_Value (2));
 
   /// Runs the reactor's event loop in a separate thread so the timer(s)
   /// can run concurrently with the application.
   START_PERIODIC_MONITORS;
 
   /// Run the monitor checker in a separate thread.
-  Monitor_Checker monitor_checker;
+  Monitor_Checker monitor_checker {};
   monitor_checker.activate ();
 
-  char * str_array[5] = {0};
+  char * str_array[5] = {nullptr};
 
-  for (int i = 0; i < 10; ++i)
+  for (int i {}; i < 10; ++i)
     {
       ACE_OS::sleep (2);
 

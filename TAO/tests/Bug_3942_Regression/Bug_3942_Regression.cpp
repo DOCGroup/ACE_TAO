@@ -26,26 +26,32 @@ struct XImpl
   : POA_X
 #endif
 {
+  XImpl () = default;
+  XImpl (XImpl const &) = delete;
+  XImpl (XImpl &&) = delete;
+  XImpl &operator= (XImpl const &) = delete;
+  XImpl &operator= (XImpl &&) = delete;
+
 #if defined LOCAL && (TAO_MAJOR_VERSION < 2 && TAO_MINOR_VERSION < 6)
   unsigned long _refcount_value () const { return refcount_.value (); }
 #endif
 
-  void op () {}
+  void op () override {}
 };
 
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
 #ifdef LOCAL
-  XImpl* ximpl = new XImpl;
+  XImpl *ximpl = new XImpl;
   X_var x = ximpl;
 #else
-  int zero_args = 0;
+  int zero_args {};
   CORBA::ORB_var orb = CORBA::ORB_init (zero_args,
-                                        static_cast<ACE_TCHAR **> (0));
-  CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
-  PortableServer::POA_var poa = PortableServer::POA::_narrow (obj);
-  XImpl* x_servant = new XImpl;
-  PortableServer::ServantBase_var sbv (x_servant);
+                                        nullptr);
+  CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
+  PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj);
+  XImpl *x_servant = new XImpl;
+  PortableServer::ServantBase_var const sbv (x_servant);
   X_var x = x_servant->_this ();
   X* ximpl = x;
 #endif
@@ -70,12 +76,18 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 #ifdef _MSC_VER
     // For now, only attempt to compile this on MSVC -- it doesn't compile
     // on GCC (and possibly others) due to:
-    // error: conversion from 'TAO::details::object_reference_sequence_element<TAO::details::object_reference_traits<X, TAO_Objref_Var_T<X>, true> >' to non-scalar type 'X_var' requested
+    // error: conversion from
+    // 'TAO::details::object_reference_sequence_element<
+    //   TAO::details::object_reference_traits<X, TAO_Objref_Var_T<X>, true>>'
+    // to non-scalar type 'X_var' requested
     // When the bug is fixed, the #ifdef should be removed.  Until then, the
     // test will appear to pass on other compilers, but the MSVC failures should
     // be enough to notice that the bug needs fixing.
     X_var x2 = xseq[0];
-    if (ximpl->RV () < 3) x2._retn (); // avoid a crash
+    if (ximpl->RV () < 3)
+      {
+        x2._retn (); // avoid a crash
+      }
     ASSERT_REFCOUNT (3, "from sequence");
 #endif
   }

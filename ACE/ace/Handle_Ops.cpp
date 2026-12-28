@@ -4,12 +4,11 @@
 #include "ace/OS_NS_fcntl.h"
 #include "ace/Time_Value.h"
 
-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_HANDLE
 ACE::handle_timed_open (ACE_Time_Value *timeout,
-                        const ACE_TCHAR *name,
+                        ACE_TCHAR const *name,
                         int flags,
                         int perms,
                         LPSECURITY_ATTRIBUTES sa)
@@ -36,7 +35,9 @@ ACE::handle_timed_open (ACE_Time_Value *timeout,
       return handle;
     }
   else
+  {
     return ACE_OS::open (name, flags, static_cast<mode_t> (perms), sa);
+  }
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

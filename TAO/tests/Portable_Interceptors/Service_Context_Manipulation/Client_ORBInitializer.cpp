@@ -1,11 +1,5 @@
-// -*- C++ -*-
-
 #include "Client_ORBInitializer.h"
 #include "client_interceptor.h"
-
-Client_ORBInitializer::Client_ORBInitializer ()
-{
-}
 
 void
 Client_ORBInitializer::pre_init (
@@ -17,7 +11,7 @@ void
 Client_ORBInitializer::post_init (
     PortableInterceptor::ORBInitInfo_ptr info)
 {
-  CORBA::String_var orb_id =
+  CORBA::String_var const orb_id =
     info->orb_id ();
 
   PortableInterceptor::ClientRequestInterceptor_ptr interceptor =
@@ -33,4 +27,3 @@ Client_ORBInitializer::post_init (
 
   info->add_client_request_interceptor (client_interceptor.in ());
 }
-

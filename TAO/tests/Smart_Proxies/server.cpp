@@ -1,18 +1,13 @@
-
-//=============================================================================
 /**
- *  @file     server.cpp
- *
- *   This is the server program that tests TAO's Smart Proxy extension.
- *
+ *  @file server.cpp
+ *   @brief This is the server program that tests TAO's Smart Proxy extension.
  *  @author  Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "testS.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_string.h"
+#include <memory>
 
 // The servant
 
@@ -20,12 +15,16 @@ class Test_i : public POA_Test
 {
 public:
   Test_i (CORBA::ORB_ptr orb);
+  Test_i (Test_i const &) = delete;
+  Test_i (Test_i &&) = delete;
+  Test_i &operator= (Test_i const &) = delete;
+  Test_i &operator= (Test_i &&) = delete;
 
-  CORBA::Short method  (CORBA::Short boo);
+  CORBA::Short method (CORBA::Short boo) override;
 
   //FUZZ: disable check_for_lack_ACE_OS
   ///FUZZ: enable check_for_lack_ACE_OS
-  void shutdown  ();
+  void shutdown () override;
 
 private:
   CORBA::ORB_var orb_;
@@ -42,7 +41,9 @@ Test_i :: method (CORBA::Short boo)
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Test_i::method () invoked\n")));
   if (boo == 5)
+  {
     throw Test::Oops ("Invalid boo\n");
+  }
 
   return 0;
 }
@@ -53,13 +54,13 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-static const ACE_TCHAR *ior_output_file = 0;
+static ACE_TCHAR const *ior_output_file {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -89,7 +90,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                             argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       Test_i servant (orb.in ());
       // Obtain RootPOA.
@@ -99,13 +102,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (object.in ());
 
-
       // Get the POAManager of the RootPOA.
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&servant);
+        root_poa->activate_object (std::addressof (servant));
 
       CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
 
@@ -116,16 +118,18 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->object_to_string (Test_object.in ());
 
       // If the ior_output_file exists, output the ior to it
-      if (ior_output_file != 0)
+      if (ior_output_file != nullptr)
         {
           FILE *output_file =
             ACE_OS::fopen (ior_output_file, "w");
 
-          if (output_file == 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               ior_output_file),
-                              1);
+          if (output_file == nullptr)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Cannot open output file for writing IOR: %s",
+                                 ior_output_file),
+                                1);
+            }
 
           ACE_OS::fprintf (output_file,
                            "%s",
@@ -143,7 +147,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception in setting up server");
       return 1;

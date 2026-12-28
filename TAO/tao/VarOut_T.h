@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    VarOut_T.h
- *
+ *  @file VarOut_T.h
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef TAO_VAROUT_T_H
 #define TAO_VAROUT_T_H
@@ -35,15 +30,15 @@ class TAO_Var_Base_T
 public:
   TAO_Var_Base_T ();
   TAO_Var_Base_T (T *);
-  TAO_Var_Base_T (const TAO_Var_Base_T<T> &);
+  TAO_Var_Base_T (TAO_Var_Base_T<T> const &);
 
   ~TAO_Var_Base_T ();
 
   T * operator-> ();
-  const T * operator-> () const;
+  T const * operator-> () const;
 
-  typedef const T &   _in_type;
-  typedef       T &   _inout_type;
+  using _in_type = T const &;
+  using _inout_type = T &;
 
   // Common mapping for fixed and variable size types.
   _in_type      in () const;
@@ -54,7 +49,7 @@ public:
   operator T *& ();
 
 protected:
-  T * ptr_;
+  T * ptr_ {};
 };
 
 /**
@@ -69,23 +64,23 @@ class TAO_Fixed_Var_T : public TAO_Var_Base_T<T>
 public:
   TAO_Fixed_Var_T ();
   TAO_Fixed_Var_T (T *);
-  TAO_Fixed_Var_T (const TAO_Fixed_Var_T<T> &);
+  TAO_Fixed_Var_T (TAO_Fixed_Var_T<T> const &);
 
-  // Fixed-size types only.
-  TAO_Fixed_Var_T (const T &);
+  /// Fixed-size types only.
+  TAO_Fixed_Var_T (T const &);
 
   TAO_Fixed_Var_T & operator= (T *);
-  TAO_Fixed_Var_T & operator= (const TAO_Fixed_Var_T<T> &);
+  TAO_Fixed_Var_T & operator= (TAO_Fixed_Var_T<T> const &);
 
-  // Fixed-size types only.
-  TAO_Fixed_Var_T & operator= (const T &);
+  /// Fixed-size types only.
+  TAO_Fixed_Var_T & operator= (T const &);
 
-  operator const T & () const;
+  operator T const & () const;
   operator T & ();
   operator T & () const;
 
-  typedef T &   _out_type;
-  typedef T     _retn_type;
+  using _out_type = T &;
+  using _retn_type = T;
 
   // Mapping for fixed size types.
   _out_type     out ();
@@ -104,17 +99,17 @@ class TAO_Var_Var_T : public TAO_Var_Base_T<T>
 public:
   TAO_Var_Var_T ();
   TAO_Var_Var_T (T *);
-  TAO_Var_Var_T (const TAO_Var_Var_T<T> &);
+  TAO_Var_Var_T (TAO_Var_Var_T<T> const &);
 
   TAO_Var_Var_T & operator= (T *);
-  TAO_Var_Var_T & operator= (const TAO_Var_Var_T<T> &);
+  TAO_Var_Var_T & operator= (TAO_Var_Var_T<T> const &);
 
-  operator const T & () const;
+  operator T const & () const;
   operator T & ();
   operator T & () const;
 
-  typedef T *&  _out_type;
-  typedef T *   _retn_type;
+  using _out_type = T *&;
+  using _retn_type = T *;
 
   // Mapping for variable size types.
   _out_type     out ();
@@ -131,14 +126,15 @@ template<typename T>
 class TAO_Out_T
 {
 public:
-  typedef typename T::_var_type T_var;
+  using T_var = typename T::_var_type;
 
   TAO_Out_T (T *&);
   TAO_Out_T (T_var &);
-  TAO_Out_T (const TAO_Out_T<T> &);
+  TAO_Out_T (TAO_Out_T<T> const &);
 
-  TAO_Out_T &operator= (const TAO_Out_T<T> &);
+  TAO_Out_T &operator= (TAO_Out_T<T> const &);
   TAO_Out_T &operator= (T *);
+  TAO_Out_T &operator= (T_var const &) = delete;
 
   operator T *& ();
   T *& ptr ();
@@ -146,9 +142,6 @@ public:
 
 private:
   T *& ptr_;
-
-  /// Assignment from T_var not allowed.
-  void operator= (const T_var &);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

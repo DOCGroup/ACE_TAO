@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    be_attribute.h
+ *  @file be_attribute.h
  *
- *  Extension of class AST_Attribute that provides additional means for C++
+ *  @brief Extension of class AST_Attribute that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef BE_ATTRIBUTE_H
 #define BE_ATTRIBUTE_H
@@ -34,10 +31,10 @@ public:
   be_type *field_type () const;
 
   // Visiting.
-  virtual int accept (be_visitor *visitor);
+  int accept (be_visitor *visitor) override;
 
   /// Cleanup.
-  virtual void destroy ();
+  void destroy () override;
 
   /// Sets the original attribute from which this one was created,
   /// applies only to implied IDL.

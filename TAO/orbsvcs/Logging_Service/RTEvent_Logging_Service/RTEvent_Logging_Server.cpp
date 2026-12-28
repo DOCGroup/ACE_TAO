@@ -11,14 +11,18 @@ class Logging_Svc_Shutdown
 {
 public:
   Logging_Svc_Shutdown (RTEvent_Logging_Service& svc);
+  Logging_Svc_Shutdown (Logging_Svc_Shutdown const &) = delete;
+  Logging_Svc_Shutdown (Logging_Svc_Shutdown &&) = delete;
+  Logging_Svc_Shutdown &operator= (Logging_Svc_Shutdown const &) = delete;
+  Logging_Svc_Shutdown &operator= (Logging_Svc_Shutdown &&) = delete;
 
-  void operator() (int which_signal);
+  void operator() (int which_signal) override;
 
 private:
-  RTEvent_Logging_Service&        svc_;
+  RTEvent_Logging_Service &svc_;
 };
 
-Logging_Svc_Shutdown::Logging_Svc_Shutdown (RTEvent_Logging_Service& svc)
+Logging_Svc_Shutdown::Logging_Svc_Shutdown (RTEvent_Logging_Service &svc)
   : svc_ (svc)
 {
 }
@@ -27,11 +31,13 @@ void
 Logging_Svc_Shutdown::operator() (int which_signal)
 {
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "RTEvent_Logging_Service: shutting down on signal %d\n",
-                which_signal));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "RTEvent_Logging_Service: shutting down on signal %d\n",
+                  which_signal));
+    }
 
-  (void) this->svc_.shutdown ();
+  this->svc_.shutdown ();
 }
 
 // Driver function for the RTEvent_Logging_Service
@@ -41,7 +47,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   TAO_EC_Default_Factory::init_svcs ();
 
-  RTEvent_Logging_Service service;
+  RTEvent_Logging_Service service {};
 
   Logging_Svc_Shutdown killer (service);
   Service_Shutdown kill_contractor (killer);
@@ -62,7 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                            "Failed to start the Telecom Log Service.\n"),
                           1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Failed to start the Telecom Log Service.\n");
       return 1;

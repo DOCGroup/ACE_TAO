@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    ClientTask.h
- *
+ *  @file ClientTask.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
 
 #ifndef CLIENT_TASK_H
 #define CLIENT_TASK_H
@@ -19,18 +16,22 @@ class CSD_TP_Test_Export ClientTask : public ACE_Task_Base
 {
 public:
   ClientTask(bool shutdown_after_done = false);
-  virtual ~ClientTask();
+  ~ClientTask () override;
+  ClientTask (ClientTask const &) = delete;
+  ClientTask (ClientTask &&) = delete;
+  ClientTask & operator= (ClientTask const &) = delete;
+  ClientTask & operator= (ClientTask &&) = delete;
 
   void add_engine(ClientEngine* engine);
 
-  virtual int open(void* arg = 0);
-  virtual int svc();
-  virtual int close(u_long);
+  int open(void* arg = nullptr) override;
+  int svc() override;
+  int close(u_long) override;
 
   unsigned failure_count () const;
 
 private:
-  typedef ACE_Vector<ClientEngine_Handle> EngineVector;
+  using EngineVector = ACE_Vector<ClientEngine_Handle>;
 
   TAO_SYNCH_MUTEX lock_;
   EngineVector engines_;

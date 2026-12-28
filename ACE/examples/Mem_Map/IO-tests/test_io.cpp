@@ -1,6 +1,7 @@
 // Test program for different methods of copying files.
 
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 #include "ace/OS_NS_unistd.h"
 #include "ace/ACE.h"
 #include "ace/Profile_Timer.h"
@@ -119,16 +120,18 @@ run_tests (int iterations, FILE *input_fp, FILE *output_fp)
                   -1);
   i++;
 
-  test_vector[i] = (IO_Test *) 0;
+  test_vector[i] = (IO_Test *) nullptr;
 
-  for (i = 0; test_vector[i] != 0; i++)
+  for (i = 0; test_vector[i] != nullptr; i++)
     {
-      ACE_HANDLE hfile = fileno (output_fp);
+      ACE_HANDLE const hfile = fileno (output_fp);
       if (ACE_OS::ftruncate (hfile, 0) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%s\n"),
-                           ACE_TEXT ("ftruncate")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%s\n"),
+                             ACE_TEXT ("ftruncate")),
+                            -1);
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("--------------------\n")
@@ -158,7 +161,7 @@ run_tests (int iterations, FILE *input_fp, FILE *output_fp)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   program_name = ACE::basename (argv[0],
                                 ACE_DIRECTORY_SEPARATOR_CHAR);
@@ -167,40 +170,47 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   ACE_Sig_Action sa ((ACE_SignalHandler) cleanup, SIGINT);
   ACE_UNUSED_ARG (sa);
 
-  FILE *input_fp =
-    ACE_OS::fopen (input_filename, ACE_TEXT ("r"));
-  FILE *output_fp =
-    ACE_OS::fopen (output_filename, ACE_TEXT ("w+"));
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> input_file (
+    ACE_OS::fopen (input_filename, ACE_TEXT ("r")), &ACE_OS::fclose);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
+    ACE_OS::fopen (output_filename, ACE_TEXT ("w+")), &ACE_OS::fclose);
 
-  if (input_fp == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       input_filename),
-                      -1);
+  if (!input_file)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         input_filename),
+                        -1);
+    }
 
-  if (output_fp == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       output_filename),
-                      -1);
+  if (!output_file)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         output_filename),
+                        -1);
+    }
 
   ACE_OS::unlink (output_filename);
 
   if (run_tests (iteration_count,
-                 input_fp,
-                 output_fp) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("run_tests")),
-                      -1);
+                 input_file.get (),
+                 output_file.get ()) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("run_tests")),
+                        -1);
+    }
 
-  if (ACE_OS::fclose (input_fp) == -1
-      || ACE_OS::fclose (output_fp) == -1)
+  if (ACE_OS::fclose (input_file.release ()) == -1
+      || ACE_OS::fclose (output_file.release ()) == -1)
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fclose")),
                       -1);
   cleanup ();
   return 0;
 }
 #else
-int ACE_TMAIN (int, ACE_TCHAR*[]) {
+int ACE_TMAIN (int, ACE_TCHAR*[])
+{
   // not supported on win32
   return 0;
 }

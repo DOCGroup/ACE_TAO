@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_ulimit.h
- *
- *  ulimit commands
- *
+ *  @file os_ulimit.h
+ *  @brief ulimit commands
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_ULIMIT_H
 #define ACE_OS_INCLUDE_OS_ULIMIT_H

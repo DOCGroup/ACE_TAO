@@ -1,16 +1,15 @@
-
-//=============================================================================
 /**
- *  @file    tie_sh.cpp
+ *  @file tie_sh.cpp
  *
- *  Visitor generating code for TIE class for an Interface in the header
+ *  @brief Visitor generating code for TIE class for an Interface in the header
  *  file.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "interface.h"
+
+#include <string>
 
 be_visitor_interface_tie_sh::be_visitor_interface_tie_sh (
     be_visitor_context *ctx)
@@ -18,9 +17,7 @@ be_visitor_interface_tie_sh::be_visitor_interface_tie_sh (
 {
 }
 
-be_visitor_interface_tie_sh::~be_visitor_interface_tie_sh ()
-{
-}
+be_visitor_interface_tie_sh::~be_visitor_interface_tie_sh () = default;
 
 int
 be_visitor_interface_tie_sh::visit_interface (be_interface *node)
@@ -30,17 +27,11 @@ be_visitor_interface_tie_sh::visit_interface (be_interface *node)
       return 0;
     }
 
-  static char namebuf [NAMEBUFSIZE];
-  static char tiename [NAMEBUFSIZE];
-
-  ACE_OS::memset (namebuf,
-                  '\0',
-                  NAMEBUFSIZE);
-  ACE_OS::memset (tiename,
-                  '\0',
-                  NAMEBUFSIZE);
-
   TAO_OutStream *os = this->ctx_->stream ();
+
+  std::string const local_name (node->local_name ());
+  std::string namebuf;
+  std::string tiename;
 
   // Generate the skeleton class name which will be used to determine the TIE
   // class name.
@@ -48,23 +39,17 @@ be_visitor_interface_tie_sh::visit_interface (be_interface *node)
   // We shall have a POA_ prefix only if we are at the topmost level.
   if (node->is_nested ())
     {
-      ACE_OS::sprintf (namebuf,
-                       "%s",
-                       node->local_name ());
-      ACE_OS::sprintf (tiename,
-                       "%s_tie",
-                       node->local_name ());
+      namebuf = local_name;
+      tiename = local_name;
     }
   else
     {
       // We are outermost.
-      ACE_OS::sprintf (namebuf,
-                       "POA_%s",
-                       node->local_name ());
-      ACE_OS::sprintf (tiename,
-                       "POA_%s_tie",
-                       node->local_name ());
+      namebuf = "POA_";
+      namebuf += local_name;
+      tiename = namebuf;
     }
+  tiename += "_tie";
 
   // Now generate the class definition.
   TAO_INSERT_COMMENT (os);
@@ -74,20 +59,15 @@ be_visitor_interface_tie_sh::visit_interface (be_interface *node)
   *os << "class " << " " << tiename << " : public " << namebuf << be_nl;
   *os << "{" << be_nl
       << "public:" << be_idt_nl
-      << "/// the T& ctor" << be_nl
-      << tiename << " (T &t);" << be_nl
-      << "/// ctor taking a POA" << be_nl
+      << "explicit " << tiename << " (T &t);" << be_nl
       << tiename << " (T &t, PortableServer::POA_ptr poa);" << be_nl
-      << "/// ctor taking pointer and an ownership flag" << be_nl
-      << tiename << " (T *tp, ::CORBA::Boolean release = true);" << be_nl
-      << "/// ctor with T*, ownership flag and a POA" << be_nl
+      << "explicit " << tiename << " (T *tp, ::CORBA::Boolean release = true);" << be_nl
       << tiename << " (" << be_idt << be_idt_nl
       << "T *tp," << be_nl
       << "PortableServer::POA_ptr poa," << be_nl
       << "::CORBA::Boolean release = true);" << be_uidt
       << be_uidt_nl
-      << "/// dtor" << be_nl
-      << "~" << tiename << " ();" << be_nl
+      << "~" << tiename << " () override;" << be_nl
       << "// TIE specific functions" << be_nl
       << "/// return the underlying object" << be_nl
       << "T *_tied_object ();" << be_nl
@@ -100,9 +80,9 @@ be_visitor_interface_tie_sh::visit_interface (be_interface *node)
       << "/// set the ownership" << be_nl_2
       << "void _is_owner (::CORBA::Boolean b);" << be_nl
       << "// overridden ServantBase operations" << be_nl
-      << "PortableServer::POA_ptr _default_POA ();";
+      << "PortableServer::POA_ptr _default_POA () override;";
 
-  int status =
+  int const status =
     node->traverse_inheritance_graph (
               be_visitor_interface_tie_sh::method_helper,
               os
@@ -119,11 +99,14 @@ be_visitor_interface_tie_sh::visit_interface (be_interface *node)
 
   *os << be_uidt_nl << be_nl
       << "private:" << be_idt_nl
+      << "/// Non-owning unless rel_ is true; the tie deletes ptr_ when it owns it." << be_nl
       << "T *ptr_;" << be_nl
       << "PortableServer::POA_var poa_;" << be_nl
       << "::CORBA::Boolean rel_;" << be_nl_2
-      << tiename << " (const " << tiename << " &) = delete;" << be_nl
-      << "void operator= (const " << tiename << " &) = delete;" << be_uidt_nl
+      << tiename << " (" << tiename << " const &) = delete;" << be_nl
+      << tiename << " (" << tiename << " &&) = delete;" << be_nl
+      << tiename << " &operator= (" << tiename << " const &) = delete;" << be_nl
+      << tiename << " &operator= (" << tiename << " &&) = delete;" << be_uidt_nl
       << "};";
 
   return 0;

@@ -1,20 +1,14 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file    Gadget_Part_Impl.cpp
- *
+ *  @file Gadget_Part_Impl.cpp
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
-//=============================================================================
 
 #include "Gadget_Part_Impl.h"
 #include "ace/ACE.h"
 #include "ace/Log_Msg.h"
 #include "ace/Unbounded_Queue.h"
 
-Gadget_Part_Impl::Gadget_Part_Impl (Gadget_ptr owner,
-                                    const char* name,
-                                    int size)
+Gadget_Part_Impl::Gadget_Part_Impl (Gadget_ptr owner, char const *name, int size)
   : owner_ (owner),
     name_ (ACE::strnew (name)),
     size_ (size)
@@ -37,23 +31,29 @@ void Gadget_Part_Impl::print_info ()
 void Gadget_Part_Impl::remove_from_owner ()
 {
   // Need to guarantee the existence of the owner for the duration of this call.
-  Gadget_var owner = owner_;
+  Gadget_var const owner = owner_;
 
-  // Weak pointers are automatically set to NULL if the object they refer to
+  // Weak pointers are automatically set to nullptr if the object they refer to
   // is deleted. We can use this fact to check that our owner still exists.
   if (owner == 0)
+  {
     return;
+  }
 
   // Take all existing parts from the owner and build up a temporary list. If
   // we find ourselves then we won't add ourselves to the list.
   ACE_Unbounded_Queue<Gadget_Part_var> parts;
   for (;;)
     {
-      Gadget_Part_var part = owner->remove_part ();
+      Gadget_Part_var const part = owner->remove_part ();
       if (part == 0)
+      {
         break;
+      }
       if (part != this)
+      {
         parts.enqueue_tail (part);
+      }
     }
 
   // Add the remaining parts back to the gadget.

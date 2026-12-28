@@ -8,6 +8,8 @@
 #include "ast_field.h"
 #include "ast_expression.h"
 
+#include <memory>
+
 class AST_Expression;
 
 /**
@@ -16,6 +18,7 @@ class AST_Expression;
 class TAO_IDL_FE_Export AST_Annotation_Member : public virtual AST_Field
 {
 public:
+  AST_Annotation_Member () = delete;
   AST_Annotation_Member (
     AST_Expression::ExprType expr_type,
     AST_Type *type, UTL_ScopedName *name);
@@ -29,35 +32,40 @@ public:
   AST_Annotation_Member (
     UTL_ScopedName *name,
     AST_Annotation_Member *other);
+  AST_Annotation_Member (AST_Annotation_Member const &) = delete;
+  AST_Annotation_Member (AST_Annotation_Member &&) = delete;
+  AST_Annotation_Member &operator= (AST_Annotation_Member const &) = delete;
+  AST_Annotation_Member &operator= (AST_Annotation_Member &&) = delete;
 
-  virtual ~AST_Annotation_Member ();
+  ~AST_Annotation_Member () override;
 
   static AST_Decl::NodeType const NT;
 
   /// Cleanup
-  virtual void destroy ();
+  void destroy () override;
 
   /// AST Dumping
-  virtual void dump (ACE_OSTREAM_TYPE &o);
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
-  /// Get and Set the Value
-  ///{
-  AST_Expression *value ();
+  /// @name Get and set the value
+  /// @{
+  AST_Expression *value () const;
   void value (AST_Expression *value);
-  ///}
+  void value (std::unique_ptr<AST_Expression> value);
+  /// @}
 
   /// Get the ExprType
-  AST_Expression::ExprType expr_type ();
+  AST_Expression::ExprType expr_type () const;
 
   /// Returns true if the expression value is null or invalid
-  bool invalid_value ();
+  bool invalid_value () const;
 
 private:
   /// Keep ExprType at hand for convience
   AST_Expression::ExprType expr_type_;
 
   /// Value of the Member, can be null
-  AST_Expression *value_;
+  std::unique_ptr<AST_Expression> value_;
 };
 
 #endif

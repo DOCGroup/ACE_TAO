@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Intrusive_Ref_Count_Object_T.h
- *
+ *  @file Intrusive_Ref_Count_Object_T.h
  *  @authors Yan Dai  <dai_y@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_INTRUSIVE_REF_COUNT_OBJECT_T_H
 #define TAO_INTRUSIVE_REF_COUNT_OBJECT_T_H
@@ -36,21 +31,19 @@ template <class OBJ, class ACE_LOCK>
 class TAO_Intrusive_Ref_Count_Object : public TAO_Intrusive_Ref_Count_Base <ACE_LOCK>
 {
 public:
+  TAO_Intrusive_Ref_Count_Object () = delete;
+  TAO_Intrusive_Ref_Count_Object (TAO_Intrusive_Ref_Count_Object const &) = delete;
+  TAO_Intrusive_Ref_Count_Object &operator= (TAO_Intrusive_Ref_Count_Object const &) = delete;
+  TAO_Intrusive_Ref_Count_Object (TAO_Intrusive_Ref_Count_Object &&) = delete;
+  TAO_Intrusive_Ref_Count_Object &operator= (TAO_Intrusive_Ref_Count_Object &&) = delete;
   /// take ownership of obj.
-  TAO_Intrusive_Ref_Count_Object (OBJ* obj);
-  virtual ~TAO_Intrusive_Ref_Count_Object ();
+  TAO_Intrusive_Ref_Count_Object (OBJ *obj);
+  ~TAO_Intrusive_Ref_Count_Object () override;
 
-  OBJ* get () const;
+  OBJ *get () const;
 
 private:
-  // Prevent default constructor used.
-  TAO_Intrusive_Ref_Count_Object ();
-
-  // Prevent copying/assignment.
-  TAO_Intrusive_Ref_Count_Object (const TAO_Intrusive_Ref_Count_Object&);
-  TAO_Intrusive_Ref_Count_Object& operator= (const TAO_Intrusive_Ref_Count_Object&);
-
-  OBJ* obj_;
+  OBJ *obj_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

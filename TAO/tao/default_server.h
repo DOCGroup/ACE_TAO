@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file     default_server.h
- *
+ *  @file default_server.h
  *  @author  Chris Cleeland
  */
-//=============================================================================
 
 #ifndef TAO_DEFAULT_SERVER_FACTORY_H
 #define TAO_DEFAULT_SERVER_FACTORY_H
@@ -34,18 +31,15 @@ class TAO_Export TAO_Default_Server_Strategy_Factory
 {
 public:
   TAO_Default_Server_Strategy_Factory ();
-  virtual ~TAO_Default_Server_Strategy_Factory ();
+  ~TAO_Default_Server_Strategy_Factory () override;
 
-  // = Service Configurator hooks.
-  virtual int init (int argc, ACE_TCHAR* argv[]);
+  int init (int argc, ACE_TCHAR *argv[]) override;
 
-  // = The TAO_Server_Strategy_Factory methods, please read the
-  //   documentation in "tao/Server_Strategy_Factory.h"
-  virtual int open (TAO_ORB_Core*);
-  virtual int activate_server_connections ();
-  virtual int thread_per_connection_timeout (ACE_Time_Value &timeout);
-  virtual int server_connection_thread_flags ();
-  virtual int server_connection_thread_count ();
+  int open (TAO_ORB_Core *) override;
+  int activate_server_connections () override;
+  int thread_per_connection_timeout (ACE_Time_Value &timeout) override;
+  int server_connection_thread_flags () override;
+  int server_connection_thread_count () override;
 
   /// Parse the arguments, check the documentation in
   /// $TAO_ROOT/docs/Options.html for details
@@ -54,12 +48,11 @@ public:
 protected:
   void tokenize (ACE_TCHAR* flag_string);
 
-  void report_option_value_error (const ACE_TCHAR* option_name,
-                                  const ACE_TCHAR* option_value);
+  void report_option_value_error (ACE_TCHAR const *option_name, ACE_TCHAR const *option_value);
 
 protected:
   /// Should the server connection handlers run in their own thread?
-  int activate_server_connections_;
+  int activate_server_connections_ {};
 
   /// Default thread flags passed to thr_create().
   int thread_flags_;

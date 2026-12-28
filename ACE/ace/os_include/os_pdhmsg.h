@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_pdhmsg.h
- *
- *  definitions for the windows pdh API
- *
+ *  @file os_pdhmsg.h
+ *  @brief definitions for the windows pdh API
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_PDHMSG_H
 #define ACE_OS_INCLUDE_OS_PDHMSG_H

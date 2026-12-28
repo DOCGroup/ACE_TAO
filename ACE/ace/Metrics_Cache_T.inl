@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #ifndef ACE_METRICS_CACHE_T_INL
 #define ACE_METRICS_CACHE_T_INL
 
@@ -9,7 +8,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 /////////////////////////////
 // Class ACE_Metrics_Cache //
 /////////////////////////////
-
 
 template <class ACE_LOCK, class ALLOCATOR>
 ACE_INLINE void
@@ -40,7 +38,6 @@ ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::report_enqueue_start (u_long i)
     }
 }
 
-
 template <class ACE_LOCK, class ALLOCATOR>
 ACE_INLINE void
 ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::report_enqueue_stop (u_long i)
@@ -61,9 +58,7 @@ ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::report_enqueue_stop (u_long i)
       u_long & count = enqueue_count_ [this->supplier_index_][i];
       ++count;
     }
-
 }
-
 
 template <class ACE_LOCK, class ALLOCATOR>
 ACE_INLINE void
@@ -81,7 +76,6 @@ ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::report_enqueue_suspend (u_long i)
     }
 }
 
-
 template <class ACE_LOCK, class ALLOCATOR>
 ACE_INLINE void
 ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::report_enqueue_resume (u_long i)
@@ -97,7 +91,6 @@ ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::report_enqueue_resume (u_long i)
         timeprobe (ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::WORK_RESUME);
     }
 }
-
 
 template <class ACE_LOCK, class ALLOCATOR>
 ACE_INLINE void
@@ -128,7 +121,6 @@ ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::report_dequeue_start (u_long i)
     }
 }
 
-
 template <class ACE_LOCK, class ALLOCATOR>
 ACE_INLINE void
 ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::report_dequeue_stop (u_long i)
@@ -151,7 +143,6 @@ ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::report_dequeue_stop (u_long i)
     }
 }
 
-
 template <class ACE_LOCK, class ALLOCATOR>
 ACE_INLINE void
 ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::report_dequeue_suspend (u_long i)
@@ -168,7 +159,6 @@ ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::report_dequeue_suspend (u_long i)
     }
 }
 
-
 template <class ACE_LOCK, class ALLOCATOR>
 ACE_INLINE void
 ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::report_dequeue_resume (u_long i)
@@ -184,7 +174,6 @@ ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::report_dequeue_resume (u_long i)
         timeprobe (ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::WORK_RESUME);
     }
 }
-
 
 template <class ACE_LOCK, class ALLOCATOR>
 ACE_INLINE void
@@ -207,7 +196,6 @@ ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::reset_base_statistics ()
       probe->reset ();
     }
 }
-
 
 // Flips the supplier and consumer positions.
 

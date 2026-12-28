@@ -1,7 +1,7 @@
 /**
  * @file Bug_3710_Regression_Test.cpp
  *
- * Reproduces the problems reported in bug 3710
+ * @brief Reproduces the problems reported in bug 3710
  *   https://github.com/DOCGroup/bugzilla/issues/3710
  */
 
@@ -10,7 +10,6 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_Memory.h"
-
 
 // Main function.
 

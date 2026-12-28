@@ -2,10 +2,7 @@
 #include "LB_server.h"
 #include "orbsvcs/PortableGroup/PG_Property_Set.h"
 
-Basic::Basic (CORBA::Object_ptr object_group,
-              FT_Naming::NamingManager_ptr lm,
-              CORBA::ORB_ptr orb,
-              const char *loc)
+Basic::Basic (CORBA::Object_ptr object_group, FT_Naming::NamingManager_ptr lm, CORBA::ORB_ptr orb, char const *loc)
   : object_group_name_ ("Basic Group"), orb_ (CORBA::ORB::_duplicate (orb))
 {
   this->object_group_ = CORBA::Object::_duplicate (object_group);
@@ -34,23 +31,21 @@ Basic::remove_member ()
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - Removed Member at Location <%C>\n",
                       this->location_.in ()));
     }
-  catch (const PortableGroup::ObjectNotFound& ex)
+  catch (PortableGroup::ObjectNotFound const & ex)
     {
       ex._tao_print_exception ("Caught exception in remove_member");
       throw CORBA::INTERNAL ();
     }
-  catch (const PortableGroup::MemberNotFound& ex)
+  catch (PortableGroup::MemberNotFound const & ex)
     {
       ex._tao_print_exception ("Caught exception in remove_member");
       throw CORBA::INTERNAL ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception caught while destroying member\n");
     }
-
 }
-
 
 void
 Basic::shutdown ()

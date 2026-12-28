@@ -78,79 +78,89 @@ parse_args (int argc, ACE_TCHAR *argv[])
 // Iterate <n_iterations> each time checking that nobody modifies the
 // data while we have a read lock.
 
-static void *
+static ACE_THR_FUNC_RETURN
 reader (void *)
 {
   ACE_DEBUG ((LM_DEBUG, "(%t) reader starting\n"));
 
   for (int iterations = 1;
-       iterations <= n_iterations; iterations++)
+       iterations <= n_iterations; ++iterations)
     {
-      ACE_READ_GUARD_RETURN (ACE_RW_Mutex, g, rw_mutex, 0);
+      ACE_READ_GUARD_RETURN (ACE_RW_Mutex, g, rw_mutex, ACE_THR_FUNC_RETURN_NULL);
 
       ++current_readers;
 
       if (current_writers > 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "(%t) writers found!!!\n"));
+      }
 
-      ACE_thread_t thr_id = shared_thr_id;
+      ACE_thread_t const thr_id = shared_thr_id;
 
-      for (int loop = 1; loop <= n_loops; loop++)
+      for (int loop = 1; loop <= n_loops; ++loop)
         {
           ACE_Thread::yield();
 
           if (ACE_OS::thr_equal (shared_thr_id, thr_id) == 0)
-            ACE_DEBUG ((LM_DEBUG,
-                        "(%t) somebody changed %d to %d\n",
-                        thr_id, shared_thr_id));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "(%t) somebody changed %d to %d\n",
+                          thr_id, shared_thr_id));
+            }
         }
 
       --current_readers;
 
       ACE_Thread::yield ();
     }
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Iterate <n_iterations> each time modifying the global data
 // and checking that nobody steps on it while we can write it.
 
-static void *
+static ACE_THR_FUNC_RETURN
 writer (void *)
 {
   ACE_DEBUG ((LM_DEBUG, "(%t) writer starting\n"));
 
   for (int iterations = 1;
        iterations <= n_iterations;
-       iterations++)
+       ++iterations)
     {
-      ACE_WRITE_GUARD_RETURN (ACE_RW_Mutex, g, rw_mutex, 0);
+      ACE_WRITE_GUARD_RETURN (ACE_RW_Mutex, g, rw_mutex, ACE_THR_FUNC_RETURN_NULL);
 
       ++current_writers;
 
       if (current_writers > 1)
+      {
         ACE_DEBUG ((LM_DEBUG, "(%t) other writers found!!!\n"));
+      }
 
       if (current_readers > 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "(%t) readers found!!!\n"));
+      }
 
-      ACE_thread_t self = ACE_Thread::self ();
+      ACE_thread_t const self = ACE_Thread::self ();
       shared_thr_id = self;
 
-      for (int loop = 1; loop <= n_loops; loop++)
+      for (int loop = 1; loop <= n_loops; ++loop)
         {
           ACE_Thread::yield();
 
           if (ACE_OS::thr_equal (shared_thr_id, self) == 0)
-            ACE_DEBUG ((LM_DEBUG, "(%t) somebody wrote on my data %d\n",
-                        shared_thr_id));
+            {
+              ACE_DEBUG ((LM_DEBUG, "(%t) somebody wrote on my data %d\n",
+                          shared_thr_id));
+            }
         }
 
       --current_writers;
 
       ACE_Thread::yield ();
     }
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Spawn off threads.
@@ -165,9 +175,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_DEBUG ((LM_DEBUG, "(%t) main thread starting\n"));
 
-  if (thr_mgr.spawn_n (n_readers, (ACE_THR_FUNC) reader, 0, THR_NEW_LWP) == -1 ||
-      thr_mgr.spawn_n (n_writers, (ACE_THR_FUNC) writer, 0, THR_NEW_LWP) == -1)
-     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn_n"), 1);
+  if (thr_mgr.spawn_n (n_readers, (ACE_THR_FUNC) reader, nullptr, THR_NEW_LWP) == -1 ||
+      thr_mgr.spawn_n (n_writers, (ACE_THR_FUNC) writer, nullptr, THR_NEW_LWP) == -1)
+  {
+    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn_n"), 1);
+  }
 
   thr_mgr.wait ();
 

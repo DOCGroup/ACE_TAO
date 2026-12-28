@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Foo_B_ClientEngine.h
- *
+ *  @file Foo_B_ClientEngine.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
 
 #ifndef FOO_B_CLIENT_ENGINE_H
 #define FOO_B_CLIENT_ENGINE_H
@@ -22,10 +19,13 @@ public:
   Foo_B_ClientEngine(Foo_B_ptr obj,
                       Callback_ptr callback,
                       unsigned client_id = 0);
+  ~Foo_B_ClientEngine() override = default;
+  Foo_B_ClientEngine (Foo_B_ClientEngine const &) = delete;
+  Foo_B_ClientEngine (Foo_B_ClientEngine &&) = delete;
+  Foo_B_ClientEngine & operator= (Foo_B_ClientEngine const &) = delete;
+  Foo_B_ClientEngine & operator= (Foo_B_ClientEngine &&) = delete;
 
-  virtual ~Foo_B_ClientEngine() = default;
-
-  virtual bool execute();
+  bool execute() override;
 
   static void expected_results(Foo_B_Statistics& stats);
   static unsigned expected_callbacks ();

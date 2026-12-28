@@ -1,28 +1,20 @@
-
-//=============================================================================
 /**
- *  @file    enum_cs.cpp
- *
- *  Visitor generating code for Enums in the client stubs
- *
+ *  @file enum_cs.cpp
+ *  @brief Visitor generating code for Enums in the client stubs
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "enum.h"
 #include "be_visitor_typecode/enum_typecode.h"
 
-// ********************************************************************
 // Visitor implementation for the Enum type
 // This one for the client stubs file
-// ********************************************************************
 
 be_visitor_enum_cs::be_visitor_enum_cs (be_visitor_context *ctx)
   : be_visitor_scope (ctx)
 {
 }
 
-// visit the Enum_cs node and its scope
 int
 be_visitor_enum_cs::visit_enum (be_enum *node)
 {
@@ -35,7 +27,6 @@ be_visitor_enum_cs::visit_enum (be_enum *node)
   if (be_global->tc_support ())
     {
       be_visitor_context ctx (*this->ctx_);
-      // ctx.sub_state (TAO_CodeGen::TAO_TC_DEFN_TYPECODE);
       TAO::be_visitor_enum_typecode visitor (&ctx);
 
       if (visitor.visit_enum (node) == -1)

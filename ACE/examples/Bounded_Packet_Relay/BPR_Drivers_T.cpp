@@ -1,27 +1,24 @@
-
-//=============================================================================
 /**
- *  @file    BPR_Drivers_T.cpp
+ *  @file BPR_Drivers_T.cpp
  *
- *  This code builds an abstraction to factor out common code for
+ *  @brief This code builds an abstraction to factor out common code for
  *  the different implementations of the Timer_Queue.
  *
- *  @author Chris Gill           <cdgill@cs.wustl.edu>  and Douglas C. Schmidt   <d.schmidt@vanderbilt.edu> Based on the Timer Queue Test example written by Carlos O'Ryan        <coryan@cs.wustl.edu>  and Douglas C. Schmidt   <d.schmidt@vanderbilt.edu> and Sergio Flores-Gaitan <sergio@cs.wustl.edu>
+ *  @author Chris Gill <cdgill@cs.wustl.edu> and Douglas C. Schmidt
+ *          <d.schmidt@vanderbilt.edu>. Based on Timer Queue Test by Carlos O'Ryan
+ *          <coryan@cs.wustl.edu>, Douglas C. Schmidt <d.schmidt@vanderbilt.edu>,
+ *          and Sergio Flores-Gaitan <sergio@cs.wustl.edu>.
  */
-//=============================================================================
-
 
 #ifndef _BPR_DRIVER_T_CPP_
 #define _BPR_DRIVER_T_CPP_
 
 // #include BPR_Drivers.h instead of BPR_Drivers_T.h
 // to avoid problems with circular includes
+#include <cstring>
 #include "BPR_Drivers.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
-
-
-// Constructor.
 
 template <class TQ>
 Bounded_Packet_Relay_Driver<TQ>::Bounded_Packet_Relay_Driver ()
@@ -42,8 +39,6 @@ Bounded_Packet_Relay_Driver<TQ>::Bounded_Packet_Relay_Driver ()
 {
 }
 
-// Destructor.
-
 template <class TQ>
 Bounded_Packet_Relay_Driver<TQ>::~Bounded_Packet_Relay_Driver ()
 {
@@ -62,7 +57,7 @@ Bounded_Packet_Relay_Driver<TQ>::~Bounded_Packet_Relay_Driver ()
 // Parse the input and execute the corresponding command.
 
 template <class TQ> int
-Bounded_Packet_Relay_Driver<TQ>::parse_commands (const char *buf)
+Bounded_Packet_Relay_Driver<TQ>::parse_commands (char const *buf)
 {
   int option;
 
@@ -83,11 +78,13 @@ Bounded_Packet_Relay_Driver<TQ>::parse_commands (const char *buf)
             // If there was not enough information on the line, ignore
             // option and try the next line.
             return 0;
-          if (packet_count_cmd_->execute ((void *) &count) == -1)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%t %p\n",
-                               "set packet count failed"),
-                              -1);
+          if (packet_count_cmd_->execute (&count) == -1)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%t %p\n",
+                                 "set packet count failed"),
+                                -1);
+            }
           break;
         }
       case 2:  // Set the arrival period.
@@ -100,11 +97,13 @@ Bounded_Packet_Relay_Driver<TQ>::parse_commands (const char *buf)
             // If there was not enough information on the line, ignore
             // option and try the next line.
             return 0;
-          if (arrival_period_cmd_->execute ((void *) &usec) == -1)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%t %p\n",
-                               "set arrival period failed"),
-                              -1);
+          if (arrival_period_cmd_->execute (&usec) == -1)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%t %p\n",
+                                 "set arrival period failed"),
+                                -1);
+            }
           break;
         }
       case 3:  // Set transmit period.
@@ -117,11 +116,13 @@ Bounded_Packet_Relay_Driver<TQ>::parse_commands (const char *buf)
             // If there was not enough information on the line, ignore
             // option and try the next line.
             return 0;
-          if (transmit_period_cmd_->execute ((void *) &usec) == -1)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%t %p\n",
-                               "set transmit period failed"),
-                              -1);
+          if (transmit_period_cmd_->execute (&usec) == -1)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%t %p\n",
+                                 "set transmit period failed"),
+                                -1);
+            }
           break;
         }
       case 4:  // Set duration limit.
@@ -134,11 +135,13 @@ Bounded_Packet_Relay_Driver<TQ>::parse_commands (const char *buf)
             // If there was not enough information on the line, ignore
             // option and try the next line.
             return 0;
-          if (duration_limit_cmd_->execute ((void *) &usec) == -1)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%t %p\n",
-                               "\nSet duration limit failed."),
-                              -1);
+          if (duration_limit_cmd_->execute (&usec) == -1)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%t %p\n",
+                                 "\nSet duration limit failed."),
+                                -1);
+            }
           break;
         }
       case 5:  // Set logging level.
@@ -155,24 +158,26 @@ Bounded_Packet_Relay_Driver<TQ>::parse_commands (const char *buf)
               return 0;
             }
 
-          if (logging_level_cmd_->execute ((void *) &level) == -1)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%t %p\n",
-                               "set logging level failed"),
-                              -1);
+          if (logging_level_cmd_->execute (&level) == -1)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%t %p\n",
+                                 "set logging level failed"),
+                                -1);
+            }
           break;
         }
       case 6: // Run one transmission.
-        return run_transmission_cmd_->execute (0);
+        return run_transmission_cmd_->execute (nullptr);
         /* NOTREACHED */
       case 7: // Cancel current transmission.
-        return cancel_transmission_cmd_->execute (0);
+        return cancel_transmission_cmd_->execute (nullptr);
         /* NOTREACHED */
       case 8: // Report statistics.
-        return report_stats_cmd_->execute (0);
+        return report_stats_cmd_->execute (nullptr);
         /* NOTREACHED */
       case 9: // Shut down the driver.
-        return shutdown_cmd_->execute (0);
+        return shutdown_cmd_->execute (nullptr);
         /* NOTREACHED */
       default:
         // Display an error message.
@@ -194,7 +199,9 @@ Bounded_Packet_Relay_Driver<TQ>::run ()
 
   for (;;)
     if (this->get_next_request () == -1)
-      return -1;
+      {
+        return -1;
+      }
 
   ACE_NOTREACHED (return 0);
 }
@@ -210,7 +217,9 @@ Bounded_Packet_Relay_Driver<TQ>::get_next_request ()
 
   // Reads input from the user.
   if (this->read_input (buf, sizeof buf) <= 0)
-    return -1;
+    {
+      return -1;
+    }
 
   // Parse and run the command.
   return this->parse_commands (buf);
@@ -221,7 +230,7 @@ Bounded_Packet_Relay_Driver<TQ>::get_next_request ()
 template <class TQ> ssize_t
 Bounded_Packet_Relay_Driver<TQ>::read_input (char *buf, size_t bufsiz)
 {
-  ACE_OS::memset (buf, 0, bufsiz);
+  std::memset (buf, 0, bufsiz);
 
   // Wait for user to type commands.  This call is automatically
   // restarted when SIGINT or SIGALRM signals occur.

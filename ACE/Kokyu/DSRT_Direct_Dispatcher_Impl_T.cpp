@@ -38,7 +38,7 @@ DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::
 DSRT_Direct_Dispatcher_Impl (ACE_Sched_Params::Policy sched_policy,
                          int sched_scope)
   :DSRT_Dispatcher_Impl<DSRT_Scheduler_Traits>(sched_policy, sched_scope),
-   sched_queue_modified_ (0),
+   sched_queue_modified_ (false),
    sched_queue_modified_cond_ (sched_queue_modified_cond_lock_)
 {
   //Run scheduler thread at highest priority
@@ -48,14 +48,16 @@ DSRT_Direct_Dispatcher_Impl (ACE_Sched_Params::Policy sched_policy,
                   "(%t|%T) cannot activate scheduler thread in RT mode."
                   "Trying in non RT mode\n"));
       if (this->activate (this->non_rt_thr_flags_) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "(%t|%T) cannot activate scheduler thread\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "(%t|%T) cannot activate scheduler thread\n"));
+        }
     }
 }
 
 template <class DSRT_Scheduler_Traits> int
 DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::
-init_i (const DSRT_ConfigInfo&)
+init_i (DSRT_ConfigInfo const &)
 {
   return 0;
 }
@@ -63,11 +65,11 @@ init_i (const DSRT_ConfigInfo&)
 template <class DSRT_Scheduler_Traits> int
 DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::svc ()
 {
-  ACE_hthread_t scheduler_thr_handle;
+  ACE_hthread_t scheduler_thr_handle {};
   ACE_Thread::self (scheduler_thr_handle);
 
 #ifdef KOKYU_DSRT_LOGGING
-  int prio;
+  int prio {};
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("max prio=%d\n")
               ACE_TEXT ("min prio=%d\n")
@@ -105,7 +107,9 @@ DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::svc ()
                         0);
 
       if (this->shutdown_flagged_)
-        break;
+        {
+          break;
+        }
 
       while (!sched_queue_modified_)
         {
@@ -128,7 +132,9 @@ DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::svc ()
                         0);
 
       if (this->ready_queue_.current_size () <= 0)
-        continue;
+        {
+          continue;
+        }
 
 #ifdef KOKYU_DSRT_LOGGING
       ACE_DEBUG ((LM_DEBUG, "(%t|%T):Sched Queue contents===>\n"));
@@ -189,7 +195,7 @@ DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::svc ()
 
 template <class DSRT_Scheduler_Traits>
 int DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::
-schedule_i (Guid_t id, const DSRT_QoSDescriptor& qos)
+schedule_i (Guid_t id, DSRT_QoSDescriptor const &qos)
 {
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->synch_lock_, -1);
 
@@ -198,8 +204,8 @@ schedule_i (Guid_t id, const DSRT_QoSDescriptor& qos)
               "(%t|%T):schedule_i enter\n"));
 #endif
 
-  DSRT_Dispatch_Item<DSRT_Scheduler_Traits>* item;
-  ACE_hthread_t thr_handle;
+  DSRT_Dispatch_Item<DSRT_Scheduler_Traits> *item {};
+  ACE_hthread_t thr_handle {};
   ACE_Thread::self (thr_handle);
 
   ACE_NEW_RETURN (item,
@@ -208,7 +214,9 @@ schedule_i (Guid_t id, const DSRT_QoSDescriptor& qos)
   item->thread_handle (thr_handle);
 
   if (this->ready_queue_.insert (item) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
 #ifdef KOKYU_DSRT_LOGGING
   ACE_DEBUG ((LM_DEBUG,
@@ -261,7 +269,7 @@ schedule_i (Guid_t id, const DSRT_QoSDescriptor& qos)
 
 template <class DSRT_Scheduler_Traits>
 int DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::
-update_schedule_i (Guid_t guid, const DSRT_QoSDescriptor& qos)
+update_schedule_i (Guid_t guid, DSRT_QoSDescriptor const &qos)
 {
   return this->schedule (guid, qos);
 }
@@ -277,9 +285,9 @@ update_schedule_i (Guid_t guid, Block_Flag_t flag)
 #endif
 
   DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits> dispatch_item;
-  ACE_hthread_t thr_handle;
+  ACE_hthread_t thr_handle {};
 
-  int found = this->ready_queue_.find (guid, dispatch_item);
+  int const found = this->ready_queue_.find (guid, dispatch_item);
   if (found == 0 && flag == BLOCK)
     {
       thr_handle = dispatch_item->thread_handle ();
@@ -298,7 +306,7 @@ update_schedule_i (Guid_t guid, Block_Flag_t flag)
       //@@ Need to investigate this further. Also we can consider
       //using the Thread-Safe interface pattern.
       //mon.release ();
-      int rc = this->cancel_schedule (guid);
+      int const rc = this->cancel_schedule (guid);
 
 #ifdef KOKYU_DSRT_LOGGING
       ACE_DEBUG ((LM_DEBUG, "(%t): update schedule for block done\n"));
@@ -332,7 +340,7 @@ cancel_schedule_i (Guid_t guid)
 
   if (this->curr_scheduled_guid_ == guid)
     {
-      this->curr_scheduled_guid_ = 0;
+      this->curr_scheduled_guid_ = Guid_t {};
       this->curr_scheduled_thr_handle_ = 0;
     }
 
@@ -365,7 +373,6 @@ shutdown_i ()
   this->wait ();
   return 0;
 }
-
 }
 
 #endif /* DSRT_DIRECT_DISPATCHER_IMPL_T_CPP */

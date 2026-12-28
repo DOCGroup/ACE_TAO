@@ -8,7 +8,7 @@
 
 int dont_crash = 1;
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("inner.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("inner.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -44,10 +44,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     // Initialize the ORB.
-    CORBA::ORB_var orb = CORBA::ORB_init( argc, argv );
+    CORBA::ORB_var const orb = CORBA::ORB_init( argc, argv );
 
     if (parse_args (argc, argv) != 0)
+    {
             return 1;
+    }
 
     //Get reference to the RootPOA.
     CORBA::Object_var obj = orb->resolve_initial_references( "RootPOA" );
@@ -72,12 +74,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::cout << "IOR written to " << iorname << std::endl;
 
     // Accept requests from clients.
-    orb->run();
-    orb->destroy();
+    orb->run ();
+    orb->destroy ();
 
     return 0;
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << "CORBA exception: " << ex << std::endl;
   }
 

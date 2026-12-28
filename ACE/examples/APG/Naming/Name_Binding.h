@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 #ifndef NAME_BINDING_H
 #define NAME_BINDING_H
 
@@ -18,9 +17,9 @@ public:
     this->type_ = ACE_OS::strdup (entry->type_);
   }
 
-  Name_Binding (const ACE_NS_WString &n,
-                const ACE_NS_WString &v,
-                const char *t)
+  Name_Binding (ACE_NS_WString const &n,
+                ACE_NS_WString const &v,
+                char const *t)
   {
     this->name_ = n.char_rep ();
     this->value_ = v.char_rep ();
@@ -41,7 +40,7 @@ public:
   char *value ()
   { return this->value_; }
 
-  const char *type ()
+  char const *type ()
   { return this->type_; }
 
   int int_value ()
@@ -53,7 +52,7 @@ private:
   char *type_;
 };
 
-typedef std::unique_ptr<Name_Binding> Name_Binding_Ptr;
+using Name_Binding_Ptr = std::unique_ptr<Name_Binding>;
 // Listing 1
 
 #endif /* NAME_BINDING_H */

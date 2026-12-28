@@ -1,20 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    rettype.cpp
- *
- *  Visitor generating code for return type of the Operation node
- *
+ *  @file rettype.cpp
+ *  @brief Visitor generating code for return type of the Operation node
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "operation.h"
 
-// ****************************************************************************
 // Operation visitor for return types. This generates the mapping for a return
 // type in an operation signature
-// ****************************************************************************
 
 be_visitor_operation_rettype::be_visitor_operation_rettype (be_visitor_context
                                                             *ctx)
@@ -23,9 +16,7 @@ be_visitor_operation_rettype::be_visitor_operation_rettype (be_visitor_context
 {
 }
 
-be_visitor_operation_rettype::~be_visitor_operation_rettype ()
-{
-}
+be_visitor_operation_rettype::~be_visitor_operation_rettype () = default;
 
 int
 be_visitor_operation_rettype::visit_array (
@@ -76,7 +67,7 @@ int
 be_visitor_operation_rettype::visit_predefined_type (
   be_predefined_type *node)
 {
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   if (this->ctx_->alias ())
     {
@@ -88,7 +79,7 @@ be_visitor_operation_rettype::visit_predefined_type (
       bt = node;
     }
 
-  AST_PredefinedType::PredefinedType pt = node->pt ();
+  AST_PredefinedType::PredefinedType const pt = node->pt ();
 
   if (pt != AST_PredefinedType::PT_void)
     {
@@ -103,7 +94,7 @@ be_visitor_operation_rettype::visit_predefined_type (
       *os << bt->name ();
 
       // If it's not TCKind, it's either Object, TypeCode or ValueBase.
-      if (ACE_OS::strcmp (bt->local_name ()->get_string (), "TCKind") != 0)
+      if (bt->local_name ()->get_string () != "TCKind")
         {
           *os << "_ptr";
         }
@@ -159,8 +150,8 @@ be_visitor_operation_rettype::visit_sequence (
 int
 be_visitor_operation_rettype::visit_string (be_string *node)
 {
-  ACE_CDR::ULong bound = node->max_size ()->ev ()->u.ulval;
-  bool wide = (node->width () != (long) sizeof (char));
+  ACE_CDR::ULong const bound = node->max_size ()->ev ()->u.ulval;
+  bool const wide = (node->width () != sizeof (char));
 
   if (wide)
     {
@@ -298,10 +289,10 @@ be_visitor_operation_rettype::visit_valuebox (
   return 0;
 }
 
-const char *
-be_visitor_operation_rettype::type_name (be_type *node)
+std::string const&
+be_visitor_operation_rettype::type_name (be_type *node) const
 {
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   if (this->ctx_->alias () != nullptr)
     {

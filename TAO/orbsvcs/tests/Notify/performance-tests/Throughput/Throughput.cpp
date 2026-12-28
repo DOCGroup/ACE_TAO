@@ -9,8 +9,6 @@
 #include "orbsvcs/Notify/Service.h"
 #include "orbsvcs/Time_Utilities.h"
 
-/***************************************************************************/
-
 Throughput_StructuredPushConsumer::Throughput_StructuredPushConsumer (
     Notify_Throughput *test_client
   )
@@ -20,34 +18,33 @@ Throughput_StructuredPushConsumer::Throughput_StructuredPushConsumer (
 }
 
 void
-Throughput_StructuredPushConsumer::accumulate_into (
-    ACE_Throughput_Stats &throughput) const
+Throughput_StructuredPushConsumer::accumulate_into (ACE_Throughput_Stats& throughput) const
 {
   throughput.accumulate (this->throughput_);
 }
 
 void
 Throughput_StructuredPushConsumer::dump_stats (
-  const ACE_TCHAR* msg,
+  ACE_TCHAR const* msg,
   ACE_High_Res_Timer::global_scale_factor_type gsf)
 {
   this->throughput_.dump_results (msg, gsf);
 }
 
 void
-Throughput_StructuredPushConsumer::push_structured_event (
-    const CosNotification::StructuredEvent & notification
-  )
+Throughput_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const& notification)
 {
   // Extract payload.
-  const char* msg;
-  CORBA::Boolean ok = (notification.remainder_of_body >>= msg);
+  char const* msg {};
+  CORBA::Boolean const ok = (notification.remainder_of_body >>= msg);
 
   if (!ok)
+  {
     ACE_DEBUG ((LM_DEBUG, "(%t) Error extracting message body\n"));
+  }
 
-  TimeBase::TimeT Throughput_base_recorded;
-  ACE_hrtime_t Throughput_base;
+  TimeBase::TimeT Throughput_base_recorded {};
+  ACE_hrtime_t Throughput_base {};
 
   notification.filterable_data[0].value >>= Throughput_base_recorded;
 
@@ -64,13 +61,13 @@ Throughput_StructuredPushConsumer::push_structured_event (
   ++this->push_count_;
 
   // Grab timestamp again.
-  ACE_hrtime_t now = ACE_OS::gethrtime ();
+  ACE_hrtime_t const now = ACE_OS::gethrtime ();
 
   // Record statistics.
   this->throughput_.sample (now - this->throughput_start_,
                             now - Throughput_base);
 
-  if (this->push_count_%1000 == 0)
+  if (this->push_count_ % 1000 == 0)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%P)(%t) event count = %d\n",
@@ -85,8 +82,6 @@ Throughput_StructuredPushConsumer::push_structured_event (
   }
 }
 
-/***************************************************************************/
-
 Throughput_StructuredPushSupplier::Throughput_StructuredPushSupplier (
     Notify_Throughput* test_client
   )
@@ -95,20 +90,15 @@ Throughput_StructuredPushSupplier::Throughput_StructuredPushSupplier (
 {
 }
 
-Throughput_StructuredPushSupplier::~Throughput_StructuredPushSupplier ()
-{
-}
-
 void
-Throughput_StructuredPushSupplier::accumulate_into (
-    ACE_Throughput_Stats &throughput) const
+Throughput_StructuredPushSupplier::accumulate_into (ACE_Throughput_Stats& throughput) const
 {
   throughput.accumulate (this->throughput_);
 }
 
 void
 Throughput_StructuredPushSupplier::dump_stats (
-  const ACE_TCHAR* msg,
+  ACE_TCHAR const* msg,
   ACE_High_Res_Timer::global_scale_factor_type gsf)
 {
   this->throughput_.dump_results (msg, gsf);
@@ -118,7 +108,7 @@ int
 Throughput_StructuredPushSupplier::svc ()
 {
   // Initialize a time value to pace the test.
-  ACE_Time_Value tv (0, test_client_->burst_pause_);
+  ACE_Time_Value const tv (0, test_client_->burst_pause_);
 
   // Operations.
   CosNotification::StructuredEvent event;
@@ -137,7 +127,7 @@ Throughput_StructuredPushSupplier::svc ()
   // OptionalHeaderFields
   // PropertySeq
   // sequence<Property>: string name, any value
-  CosNotification::PropertySeq& qos =  event.header.variable_header;
+  CosNotification::PropertySeq& qos = event.header.variable_header;
   qos.length (0); // put nothing here
 
   // FilterableEventBody
@@ -151,13 +141,13 @@ Throughput_StructuredPushSupplier::svc ()
 
   this->throughput_start_ = ACE_OS::gethrtime ();
 
-  for (int i = 0; i < test_client_->burst_count_; ++i)
+  for (int i {}; i < test_client_->burst_count_; ++i)
     {
-      for (int j = 0; j < test_client_->burst_size_; ++j)
+      for (int j {}; j < test_client_->burst_size_; ++j)
         {
           // Record current time.
-          ACE_hrtime_t start = ACE_OS::gethrtime ();
-          TimeBase::TimeT Throughput_base;
+          ACE_hrtime_t const start = ACE_OS::gethrtime ();
+          TimeBase::TimeT Throughput_base {};
           ORBSVCS_Time::hrtime_to_TimeT (Throughput_base,
                                          start);
           // Any.
@@ -165,7 +155,7 @@ Throughput_StructuredPushSupplier::svc ()
 
           this->proxy_->push_structured_event (event);
 
-          ACE_hrtime_t end = ACE_OS::gethrtime ();
+          ACE_hrtime_t const end = ACE_OS::gethrtime ();
           this->throughput_.sample (end - this->throughput_start_,
                                     end - start);
         }
@@ -178,7 +168,6 @@ Throughput_StructuredPushSupplier::svc ()
   return 0;
 }
 
-/***************************************************************************/
 Notify_Throughput::Notify_Throughput ()
   : collocated_ec_ (0),
     burst_count_ (1),
@@ -246,7 +235,7 @@ Notify_Throughput::init (int argc, ACE_TCHAR* argv [])
   // Create all participents ...
   this->create_EC ();
 
-  CosNotifyChannelAdmin::AdminID adminid;
+  CosNotifyChannelAdmin::AdminID adminid {};
 
   supplier_admin_ =
     ec_->new_for_suppliers (this->ifgop_, adminid);
@@ -293,12 +282,12 @@ Notify_Throughput::init (int argc, ACE_TCHAR* argv [])
 }
 
 int
-Notify_Throughput::parse_args(int argc, ACE_TCHAR *argv[])
+Notify_Throughput::parse_args (int argc, ACE_TCHAR *argv [])
 {
-    ACE_Arg_Shifter arg_shifter (argc, argv);
+  ACE_Arg_Shifter arg_shifter (argc, argv);
 
-    const ACE_TCHAR* current_arg = 0;
-    while (arg_shifter.is_anything_left ())
+  ACE_TCHAR const* current_arg {};
+  while (arg_shifter.is_anything_left ())
     {
       if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-collocated_ec")) == 0)
         {
@@ -359,7 +348,7 @@ Notify_Throughput::parse_args(int argc, ACE_TCHAR *argv[])
         }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-?")) == 0)
         {
-          ACE_DEBUG((LM_DEBUG,
+          ACE_DEBUG ((LM_DEBUG,
                      "usage: %s "
                      "-collocated_ec, "
                      "-consumers [count], "
@@ -391,9 +380,10 @@ Notify_Throughput::create_EC ()
 {
   if (this->collocated_ec_ == 1)
     {
-      TAO_Notify_Service* notify_service = ACE_Dynamic_Service<TAO_Notify_Service>::instance (TAO_NOTIFICATION_SERVICE_NAME);
+      TAO_Notify_Service* const notify_service =
+        ACE_Dynamic_Service<TAO_Notify_Service>::instance (TAO_NOTIFICATION_SERVICE_NAME);
 
-      if (notify_service == 0)
+      if (notify_service == nullptr)
         {
           ACE_DEBUG ((LM_DEBUG, "Service not found! check conf. file\n"));
           return;
@@ -424,14 +414,14 @@ Notify_Throughput::create_EC ()
       this->ec_ =
         CosNotifyChannelAdmin::EventChannel::_narrow (obj.in ());
     }
-else
-  {
-    CosNotifyChannelAdmin::ChannelID id;
+  else
+    {
+      CosNotifyChannelAdmin::ChannelID id {};
 
-    ec_ = notify_factory_->create_channel (initial_qos_,
-                                           initial_admin_,
-                                           id);
-  }
+      ec_ = notify_factory_->create_channel (initial_qos_,
+                                             initial_admin_,
+                                             id);
+    }
 
   ACE_ASSERT (!CORBA::is_nil (ec_.in ()));
 }
@@ -456,7 +446,7 @@ Notify_Throughput::run_test ()
               supplier_count_ ,
               perconsumer_count_));
 
-  for (int i = 0; i < this->supplier_count_; ++i)
+  for (int i {}; i < this->supplier_count_; ++i)
     {
       suppliers_[i]->
         TAO_Notify_Tests_StructuredPushSupplier::init (root_poa_.in ());
@@ -509,9 +499,9 @@ Notify_Throughput::dump_results ()
     ACE_High_Res_Timer::global_scale_factor ();
   ACE_TCHAR buf[BUFSIZ];
 
-  for (int j = 0; j < this->consumer_count_; ++j)
+  for (int j {}; j < this->consumer_count_; ++j)
     {
-      ACE_OS::sprintf (buf, ACE_TEXT("Consumer [%02d]"), j);
+      ACE_OS::sprintf (buf, ACE_TEXT ("Consumer [%02d]"), j);
 
       this->consumers_[j]->dump_stats (buf, gsf);
       this->consumers_[j]->accumulate_into (throughput);
@@ -521,22 +511,20 @@ Notify_Throughput::dump_results ()
 
   ACE_Throughput_Stats suppliers;
 
-  for (int i = 0; i < this->supplier_count_; ++i)
+  for (int i {}; i < this->supplier_count_; ++i)
     {
-      ACE_OS::sprintf (buf, ACE_TEXT("Supplier [%02d]"), i);
+      ACE_OS::sprintf (buf, ACE_TEXT ("Supplier [%02d]"), i);
 
       this->suppliers_[i]->dump_stats (buf, gsf);
       this->suppliers_[i]->accumulate_into (suppliers);
     }
 
   ACE_DEBUG ((LM_DEBUG, "\nTotals:\n"));
-  throughput.dump_results (ACE_TEXT("Notify_Consumer/totals"), gsf);
+  throughput.dump_results (ACE_TEXT ("Notify_Consumer/totals"), gsf);
 
   ACE_DEBUG ((LM_DEBUG, "\n"));
-  suppliers.dump_results (ACE_TEXT("Notify_Supplier/totals"), gsf);
+  suppliers.dump_results (ACE_TEXT ("Notify_Supplier/totals"), gsf);
 }
-
-/***************************************************************************/
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
@@ -552,17 +540,17 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   try
     {
-      events.init (argc, argv); //Init the Client
+      events.init (argc, argv); // Init the Client
 
       events.run_test ();
 
       ACE_DEBUG ((LM_DEBUG, "Waiting for threads to exit...\n"));
       ACE_Thread_Manager::instance ()->wait ();
-      events.dump_results();
+      events.dump_results ();
 
       ACE_DEBUG ((LM_DEBUG, "ending main...\n"));
     }
-  catch (const CORBA::Exception& se)
+  catch (CORBA::Exception const& se)
     {
       se._tao_print_exception ("Error: ");
       return 1;
@@ -570,9 +558,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   return 0;
 }
-
-
-// ****************************************************************
 
 Worker::Worker ()
 :done_ (0)
@@ -588,7 +573,7 @@ Worker::orb (CORBA::ORB_ptr orb)
 int
 Worker::svc ()
 {
-  ACE_Time_Value tv(5);
+  ACE_Time_Value tv (5);
 
   do
     {

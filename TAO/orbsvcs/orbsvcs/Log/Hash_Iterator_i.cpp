@@ -7,28 +7,24 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Hash_Iterator_i::TAO_Hash_Iterator_i (
   PortableServer::POA_ptr poa,
-  ACE_Reactor* reactor,
-  TAO_Hash_LogRecordStore* recordstore,
+  ACE_Reactor * reactor,
+  TAO_Hash_LogRecordStore * recordstore,
   TAO_Hash_LogRecordStore::LOG_RECORD_STORE_ITER iter,
   TAO_Hash_LogRecordStore::LOG_RECORD_STORE_ITER iter_end,
   CORBA::ULong start,
-  const char *constraint,
+  char const * constraint,
   CORBA::ULong max_rec_list_len)
-  : TAO_Iterator_i(poa, reactor),
+  : TAO_Iterator_i (poa, reactor),
     recordstore_ (recordstore),
     iter_ (iter),
     iter_end_ (iter_end),
-    current_position_(start),
+    current_position_ (start),
     constraint_ (constraint),
     max_rec_list_len_ (max_rec_list_len)
 {
 }
 
-
-TAO_Hash_Iterator_i::~TAO_Hash_Iterator_i ()
-{
-}
-
+TAO_Hash_Iterator_i::~TAO_Hash_Iterator_i () = default;
 
 DsLogAdmin::RecordList*
 TAO_Hash_Iterator_i::get (CORBA::ULong position, CORBA::ULong how_many)
@@ -55,13 +51,13 @@ TAO_Hash_Iterator_i::get (CORBA::ULong position, CORBA::ULong how_many)
   // meet the constraints.
 
   // Allocate the list of <how_many> length.
-  DsLogAdmin::RecordList* rec_list = 0;
+  DsLogAdmin::RecordList *rec_list {};
   ACE_NEW_THROW_EX (rec_list,
                     DsLogAdmin::RecordList (how_many),
                     CORBA::NO_MEMORY ());
   rec_list->length (how_many);
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   CORBA::ULong current_position = this->current_position_;
 
   for ( ;
@@ -78,7 +74,7 @@ TAO_Hash_Iterator_i::get (CORBA::ULong position, CORBA::ULong how_many)
             {
               (*rec_list)[count] = this->iter_->item ();
               // copy the log record.
-              count++;
+              ++count;
             }
         }
     }

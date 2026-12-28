@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_utsname.h
- *
- *  system name structure
- *
+ *  @file os_utsname.h
+ *  @brief system name structure
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_SYS_OS_UTSNAME_H
 #define ACE_OS_INCLUDE_SYS_OS_UTSNAME_H

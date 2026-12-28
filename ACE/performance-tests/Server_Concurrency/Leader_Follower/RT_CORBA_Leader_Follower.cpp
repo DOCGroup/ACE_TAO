@@ -1,6 +1,5 @@
 #include "RT_CORBA_Leader_Follower.h"
 
-
 #if defined (ACE_HAS_THREADS)
 
 // We need the following only if we have threads enabled..
@@ -15,16 +14,16 @@
 static size_t number_of_messages = 1000;
 
 // Number of messages that are used in this experiment
-static size_t number_of_messages_left = 0;
+static size_t number_of_messages_left {};
 
 // Number of threads used in this experiment
 static size_t number_of_threads = 2;
 
 // Global variable for the availability of the leader
-static size_t leader_available = 0;
+static bool leader_available {};
 
 // Number of threads that are ready to go/dispatch
-static size_t ready_threads = 0;
+static size_t ready_threads {};
 
 // Work in the upcall
 static size_t message_size = 100;
@@ -37,15 +36,12 @@ ACE_High_Res_Timer test_timer;
 
 
 
-/*******************************************************************/
-// Constructor for Synchronisers
 Synchronisers::Synchronisers ()
   : mutex_ (),
     condition_ (mutex_),
     event_ ()
 {
 }
-
 
 int
 Synchronisers::start_synchronization ()
@@ -129,9 +125,6 @@ Synchronisers::end_synchronization ()
   return 0;
 }
 
-
-/*******************************************************************/
-
 Leader_Follower_Task::Leader_Follower_Task (Synchronisers &synch)
   : messages_consumed_ (0),
     synch_ (synch)
@@ -157,7 +150,7 @@ Leader_Follower_Task::svc ()
         // Wait until there is no leader.
         while (leader_available)
           {
-            int result = this->synch_.condition_.wait ();
+            int const result = this->synch_.condition_.wait ();
 
             if (result == -1)
               {
@@ -169,7 +162,7 @@ Leader_Follower_Task::svc ()
           }
 
         // I am the leader.
-        leader_available = 1;
+        leader_available = true;
 
         //
         // We are letting go of the leader follower lock before going
@@ -206,7 +199,7 @@ Leader_Follower_Task::svc ()
         ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->synch_.mutex_, -1);
 
         // I am no longer the leader.
-        leader_available = 0;
+        leader_available = false;
 
         // Wake up a follower.
         this->synch_.condition_.signal ();
@@ -225,10 +218,9 @@ Leader_Follower_Task::svc ()
             {
               // Eat a little CPU
               /* takes about 40.2 usecs on a 167 MHz Ultra2 */
-              u_long n = 11UL;
+              u_long const n = 11UL;
               ACE::is_prime (n, 2, n / 2);
             }
-
         }
     }
 
@@ -241,7 +233,7 @@ static int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("m:t:d:s:"));
-  int c;
+  int c {};
 
   while ((c = get_opt ()) != -1)
     {
@@ -276,8 +268,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-/*******************************************************************/
-
 // Entry point
 
 int
@@ -295,7 +285,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_High_Res_Timer::calibrate ();
 
   // Leader Followers.
-  Leader_Follower_Task **leader_followers = 0;
+  Leader_Follower_Task **leader_followers {};
   ACE_NEW_RETURN (leader_followers,
                   Leader_Follower_Task *[number_of_threads],
                   -1);
@@ -308,7 +298,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Number of messages left = Number_Of_messages
   number_of_messages_left = number_of_messages;
 
-  size_t i = 0;
+  size_t i {};
   // Create and activate them.
   for (i = 0; i < number_of_threads; ++i)
     {
@@ -345,25 +335,24 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
               return 0;
             }
-
         }
     }
 
   // Wait for all threads to terminate.
   result = ACE_Thread_Manager::instance ()->wait ();
 
-  ACE_hrtime_t elapsed_time = 0;
+  ACE_hrtime_t elapsed_time {};
 
   test_timer.elapsed_time (elapsed_time);
 
-  double elapsed_time_per_invocation =
+  double const elapsed_time_per_invocation =
     static_cast<double> (
         ACE_UINT64_DBLCAST_ADAPTER (elapsed_time / number_of_messages)
       );
 
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) Throughput is [%f]\n",
-              1000000000/ elapsed_time_per_invocation));
+              1000000000 / elapsed_time_per_invocation));
 
   for (i = 0; i < number_of_threads; ++i)
     {

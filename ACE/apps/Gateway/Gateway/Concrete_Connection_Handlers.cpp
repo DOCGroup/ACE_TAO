@@ -4,7 +4,7 @@
 #include "Event_Channel.h"
 #include "Concrete_Connection_Handlers.h"
 
-Consumer_Handler::Consumer_Handler (const Connection_Config_Info &pci)
+Consumer_Handler::Consumer_Handler (Connection_Config_Info const &pci)
   : Connection_Handler (pci)
 {
   this->connection_role_ = 'C';
@@ -24,7 +24,7 @@ Consumer_Handler::handle_input (ACE_HANDLE)
   // Do not set FAILED state at here, just at real failed place.
 
   char buf[BUFSIZ];
-  ssize_t received = this->peer ().recv (buf, sizeof buf);
+  ssize_t const received = this->peer ().recv (buf, sizeof buf);
 
   switch (received)
     {
@@ -65,7 +65,7 @@ Consumer_Handler::nonblk_put (ACE_Message_Block *event)
   // Event_List and ask the ACE_Reactor to inform us (via
   // handle_output()) when it is possible to try again.
 
-  ssize_t n = this->send (event);
+  ssize_t const n = this->send (event);
 
   if (n == -1)
     {
@@ -82,29 +82,35 @@ Consumer_Handler::nonblk_put (ACE_Message_Block *event)
       // things up.
 
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) queueing activated on handle %d to routing id %d\n",
+                  "(%t) queueing activated on handle %H to routing id %d\n",
                   this->get_handle (),
                   this->connection_id ()));
 
       // ACE_Queue in *front* of the list to preserve order.
       if (this->msg_queue ()->enqueue_head
           (event, (ACE_Time_Value *) &ACE_Time_Value::zero) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%t) %p\n",
-                           "enqueue_head"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%t) %p\n",
+                             "enqueue_head"),
+                            -1);
+        }
 
       // Tell ACE_Reactor to call us back when we can send again.
       else if (ACE_Reactor::instance ()->schedule_wakeup
                (this, ACE_Event_Handler::WRITE_MASK) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%t) %p\n",
-                           "schedule_wakeup"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%t) %p\n",
+                             "schedule_wakeup"),
+                            -1);
+        }
       return 0;
     }
   else
+  {
     return n;
+  }
 }
 
 ssize_t
@@ -115,11 +121,13 @@ Consumer_Handler::send (ACE_Message_Block *event)
               event->length (),
               this->connection_id ()));
 
-  ssize_t len = event->length ();
-  ssize_t n = this->peer ().send (event->rd_ptr (), len);
+  ssize_t const len = event->length ();
+  ssize_t const n = this->peer ().send (event->rd_ptr (), len);
 
   if (n <= 0)
-    return errno == EWOULDBLOCK ? 0 : n;
+    {
+      return errno == EWOULDBLOCK ? 0 : n;
+    }
   else if (n < len)
     {
       // Re-adjust pointer to skip over the part we did send.
@@ -143,10 +151,10 @@ Consumer_Handler::send (ACE_Message_Block *event)
 int
 Consumer_Handler::handle_output (ACE_HANDLE)
 {
-  ACE_Message_Block *event = 0;
+  ACE_Message_Block *event {};
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT("(%t) Receiver signalled 'resume transmission' %d\n"),
+              ACE_TEXT("(%t) Receiver signalled 'resume transmission' %H\n"),
               this->get_handle ()));
 
   // WIN32 Notes: When the receiver blocked, we started adding to the
@@ -223,7 +231,7 @@ Consumer_Handler::handle_output (ACE_HANDLE)
               ACE_TEXT ("%D Sent all messages from consumers message Q\n")));
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) queueing deactivated on handle %d to routing id %d\n"),
+              ACE_TEXT ("(%t) queueing deactivated on handle %H to routing id %d\n"),
               this->get_handle (),
               this->connection_id ()));
 #else /* !defined (ACE_WIN32) */
@@ -264,22 +272,26 @@ Consumer_Handler::handle_output (ACE_HANDLE)
           if (this->msg_queue ()->is_empty ())
             {
               ACE_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("(%t) queueing deactivated on handle %d to routing id %d\n"),
+                          ACE_TEXT ("(%t) queueing deactivated on handle %H to routing id %d\n"),
                           this->get_handle (),
                           this->connection_id ()));
 
               if (ACE_Reactor::instance ()->cancel_wakeup
                   (this, ACE_Event_Handler::WRITE_MASK) == -1)
-                ACE_ERROR ((LM_ERROR,
-                            ACE_TEXT ("(%t) %p\n"),
-                            ACE_TEXT ("cancel_wakeup")));
+                {
+                  ACE_ERROR ((LM_ERROR,
+                              ACE_TEXT ("(%t) %p\n"),
+                              ACE_TEXT ("cancel_wakeup")));
+                }
             }
         }
     }
   else
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%t) %p\n"),
-                ACE_TEXT ("dequeue_head - handle_output called by reactor but nothing in Q")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%t) %p\n"),
+                  ACE_TEXT ("dequeue_head - handle_output called by reactor but nothing in Q")));
+    }
 #endif /* ACE_WIN32 */
   return 0;
 }
@@ -300,7 +312,7 @@ Consumer_Handler::put (ACE_Message_Block *event,
       (event, (ACE_Time_Value *) &ACE_Time_Value::zero);
 }
 
-Supplier_Handler::Supplier_Handler (const Connection_Config_Info &pci)
+Supplier_Handler::Supplier_Handler (Connection_Config_Info const &pci)
   : Connection_Handler (pci),
     msg_frag_ (0)
 {
@@ -322,23 +334,22 @@ Supplier_Handler::Supplier_Handler (const Connection_Config_Info &pci)
 int
 Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
 {
-  if (this->msg_frag_ == 0)
+  if (this->msg_frag_ == nullptr)
     // No existing fragment...
     ACE_NEW_RETURN (this->msg_frag_,
                     ACE_Message_Block (sizeof (Event),
                                        ACE_Message_Block::MB_DATA,
-                                       0,
-                                       0,
-                                       0,
+                                       nullptr,
+                                       nullptr,
+                                       nullptr,
                                        Options::instance ()->locking_strategy ()),
                     -1);
 
   Event *event = (Event *) this->msg_frag_->rd_ptr ();
   ssize_t header_received = 0;
 
-  const size_t HEADER_SIZE = sizeof (Event_Header);
-  ssize_t header_bytes_left_to_read =
-    HEADER_SIZE - this->msg_frag_->length ();
+  size_t const HEADER_SIZE = sizeof (Event_Header);
+  ssize_t const header_bytes_left_to_read = HEADER_SIZE - this->msg_frag_->length ();
 
   if (header_bytes_left_to_read > 0)
     {
@@ -384,7 +395,6 @@ Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
                       event->header_.len_));
           return -1;
         }
-
     }
 
   // At this point there is a complete, valid header in Event.  Now we
@@ -396,10 +406,9 @@ Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
   // subtracting how much we've already read from the
   // event->header_.len_ we complete the data_bytes_left_to_read...
 
-  ssize_t data_bytes_left_to_read =
-    ssize_t (event->header_.len_ - (msg_frag_->wr_ptr () - event->data_));
+  ssize_t const data_bytes_left_to_read = ssize_t (event->header_.len_ - (msg_frag_->wr_ptr () - event->data_));
 
-  ssize_t data_received =
+  ssize_t const data_received =
     !data_bytes_left_to_read
     ? 0 // peer().recv() should not be called when data_bytes_left_to_read is 0.
     : this->peer ().recv (this->msg_frag_->wr_ptr (), data_bytes_left_to_read);
@@ -440,10 +449,10 @@ Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
           forward_addr = new ACE_Message_Block (sizeof (Event_Key),
                                                 ACE_Message_Block::MB_PROTO,
                                                 this->msg_frag_,
-                                                0,
-                                                0,
+                                                nullptr,
+                                                nullptr,
                                                 Options::instance ()->locking_strategy ());
-          if (forward_addr == 0)
+          if (forward_addr == nullptr)
             {
               this->msg_frag_ = this->msg_frag_->release ();
               errno = ENOMEM;
@@ -457,7 +466,7 @@ Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
           forward_addr->copy ((char *) &event_addr, sizeof (Event_Key));
 
           // Reset the pointer to indicate we've got an entire event.
-          this->msg_frag_ = 0;
+          this->msg_frag_ = nullptr;
         }
 
       this->total_bytes (data_received + header_received);
@@ -467,10 +476,12 @@ Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
                   event->header_.len_,
                   data_received + header_received));
       if (Options::instance ()->enabled (Options::VERBOSE))
-        ACE_DEBUG ((LM_DEBUG,
-                    "data_ = %*s\n",
-                    event->header_.len_ - 2,
-                    event->data_));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "data_ = %*s\n",
+                      event->header_.len_ - 2,
+                      event->data_));
+        }
 
       // Encode before returning so that we can set things out in
       // network byte order.
@@ -485,7 +496,7 @@ Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
 int
 Supplier_Handler::handle_input (ACE_HANDLE)
 {
-  ACE_Message_Block *event_key = 0;
+  ACE_Message_Block *event_key {};
 
   switch (this->recv (event_key))
     {
@@ -527,7 +538,7 @@ Supplier_Handler::process (ACE_Message_Block *event_key)
   return this->event_channel_->put (event_key);
 }
 
-Thr_Consumer_Handler::Thr_Consumer_Handler (const Connection_Config_Info &pci)
+Thr_Consumer_Handler::Thr_Consumer_Handler (Connection_Config_Info const &pci)
   : Consumer_Handler (pci)
 {
   // It is not in thread svc() now.
@@ -542,9 +553,13 @@ int
 Thr_Consumer_Handler::handle_close (ACE_HANDLE h, ACE_Reactor_Mask m)
 {
   if (in_thread_)
-    return 0;
+    {
+      return 0;
+    }
   else
+  {
     return Consumer_Handler::handle_close (h, m);
+  }
 }
 
 // This method should be called only when the Consumer shuts down
@@ -582,26 +597,32 @@ Thr_Consumer_Handler::open (void *)
 {
   // Turn off non-blocking I/O.
   if (this->peer ().disable (ACE_NONBLOCK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%t) %p\n",
-                       "disable"),
-                      -1); // Incorrect info fixed.
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%t) %p\n",
+                         "disable"),
+                        -1); // Incorrect info fixed.
+    }
 
   // Call back to the <Event_Channel> to complete our initialization.
   else if (this->event_channel_->complete_connection_connection (this) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%t) %p\n",
-                       "complete_connection_connection"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%t) %p\n",
+                         "complete_connection_connection"),
+                        -1);
+    }
 
   // Register ourselves to receive input events (which indicate that
   // the Consumer has shut down unexpectedly).
   else if (ACE_Reactor::instance ()->register_handler
       (this, ACE_Event_Handler::READ_MASK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%t) %p\n",
-                       "register_handler"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%t) %p\n",
+                         "register_handler"),
+                        -1);
+    }
 
   // Reactivate message queue.  If it was active then this is the
   // first time in and we need to spawn a thread, otherwise the queue
@@ -643,24 +664,26 @@ Thr_Consumer_Handler::svc ()
   for (in_thread_ = 1;;)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) Thr_Consumer_Handler's handle = %d\n",
+                  "(%t) Thr_Consumer_Handler's handle = %H\n",
                   this->peer ().get_handle ()));
 
       // Since this method runs in its own thread it is OK to block on
       // output.
 
-      for (ACE_Message_Block *mb = 0;
+      for (ACE_Message_Block *mb {};
            this->msg_queue ()->dequeue_head (mb) != -1;
            )
         if (this->send (mb) == -1)
-          ACE_ERROR ((LM_ERROR,
-                      "(%t) %p\n",
-                      "send failed"));
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "(%t) %p\n",
+                        "send failed"));
+          }
 
       ACE_ASSERT (errno == ESHUTDOWN);
 
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) shutting down threaded Consumer_Handler %d on handle %d\n",
+                  "(%t) shutting down threaded Consumer_Handler %d on handle %H\n",
                   this->connection_id (),
                   this->get_handle ()));
 
@@ -676,7 +699,7 @@ Thr_Consumer_Handler::svc ()
            // satisfy original design.
            )
         {
-          ACE_Time_Value tv (this->timeout ());
+          ACE_Time_Value const tv (this->timeout ());
 
           ACE_ERROR ((LM_ERROR,
                       "(%t) reattempting connection, sec = %d\n",
@@ -689,7 +712,7 @@ Thr_Consumer_Handler::svc ()
   ACE_NOTREACHED (return 0;)
 }
 
-Thr_Supplier_Handler::Thr_Supplier_Handler (const Connection_Config_Info &pci)
+Thr_Supplier_Handler::Thr_Supplier_Handler (Connection_Config_Info const &pci)
   : Supplier_Handler (pci)
 {
   // It is not in thread svc() now.
@@ -704,9 +727,13 @@ int
 Thr_Supplier_Handler::handle_close (ACE_HANDLE h, ACE_Reactor_Mask m)
 {
   if (in_thread_)
-    return 0;
+    {
+      return 0;
+    }
   else
+  {
     return Supplier_Handler::handle_close (h, m);
+  }
 }
 
 int
@@ -714,17 +741,21 @@ Thr_Supplier_Handler::open (void *)
 {
   // Turn off non-blocking I/O.
   if (this->peer ().disable (ACE_NONBLOCK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%t) %p\n",
-                       "disable"),
-                      -1); // Incorrect info fixed.
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%t) %p\n",
+                         "disable"),
+                        -1); // Incorrect info fixed.
+    }
 
   // Call back to the <Event_Channel> to complete our initialization.
   else if (this->event_channel_->complete_connection_connection (this) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%t) %p\n",
-                       "complete_connection_connection"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%t) %p\n",
+                         "complete_connection_connection"),
+                        -1);
+    }
 
   // Reactivate message queue.  If it was active then this is the
   // first time in and we need to spawn a thread, otherwise the queue
@@ -753,7 +784,7 @@ Thr_Supplier_Handler::svc ()
   for (in_thread_ = 1;;)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) Thr_Supplier_Handler's handle = %d\n",
+                  "(%t) Thr_Supplier_Handler's handle = %H\n",
                  this->peer ().get_handle ()));
 
       // Since this method runs in its own thread and processes events
@@ -762,10 +793,12 @@ Thr_Supplier_Handler::svc ()
       // input.
 
       while (this->Supplier_Handler::handle_input () != -1)
-        continue;
+        {
+          continue;
+        }
 
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) shutting down threaded Supplier_Handler %d on handle %d\n",
+                  "(%t) shutting down threaded Supplier_Handler %d on handle %H\n",
                   this->connection_id (),
                   this->get_handle ()));
 
@@ -784,7 +817,7 @@ Thr_Supplier_Handler::svc ()
            // satisfy original design.
            )
         {
-          ACE_Time_Value tv (this->timeout ());
+          ACE_Time_Value const tv (this->timeout ());
           ACE_ERROR ((LM_ERROR,
                       "(%t) reattempting connection, sec = %d\n",
                       tv.sec ()));

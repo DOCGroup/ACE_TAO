@@ -1,6 +1,4 @@
-
-
-Here are a few tests for the ImplRepo.  The best way to test is to
+Here are a few tests for the ImplRepo. The best way to test is to
 use the run_test.pl passing it one of the following arguments:
 
 airplane                  runs airplane client and server without ImplRepo.
@@ -95,7 +93,5 @@ airplane_client -k file://airplane.ior
 --or--
 airplane_client -k corbaloc::localhost:8888/airplane_server
 
-
 More information about the Implementation Repository can be found in
 TAO/docs.
-

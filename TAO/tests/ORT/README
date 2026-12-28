@@ -1,5 +1,3 @@
-
-
 This is to test the functionality of the Object Reference Template and
 the various other conditions that have to be met according to the ORT
 spec.
@@ -23,7 +21,7 @@ methods should be invoked when a POA is created.
 
 4. The other thing to test is that when ever the state of the POA
 manager changes, the adapter_manager_state_changed() method is
-invoked.  I am not going to do anything about it .. may be just have a
+invoked. I am not going to do anything about it .. may be just have a
 debug statement.
 
 5. And, of course that the application's implementation of the

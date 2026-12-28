@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Request_Dispatcher.h
- *
- *  A class that strategizes the request dispatching procedure.
- *
+ *  @file Request_Dispatcher.h
+ *  @brief A class that strategizes the request dispatching procedure.
  *  @author  Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_REQUEST_DISPATCHER_H
 #define TAO_REQUEST_DISPATCHER_H
@@ -33,8 +26,8 @@ class TAO_ServerRequest;
 namespace CORBA
 {
   class Object;
-  typedef TAO_Pseudo_Var_T<Object> Object_var;
-  typedef TAO_Pseudo_Out_T<Object> Object_out;
+  using Object_var = TAO_Pseudo_Var_T<Object>;
+  using Object_out = TAO_Pseudo_Out_T<Object>;
 }
 
 /**
@@ -45,7 +38,6 @@ namespace CORBA
 class TAO_Export TAO_Request_Dispatcher
 {
 public:
-  /// Destructor.
   virtual ~TAO_Request_Dispatcher ();
 
   /**

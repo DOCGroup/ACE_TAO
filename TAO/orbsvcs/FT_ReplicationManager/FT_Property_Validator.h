@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file FT_Property_Validator.h
- *
  * @author Curt Hibbs <hibbs_c@ociweb.com>
  */
-//=============================================================================
 
 #ifndef FT_PROPERTY_VALIDATOR_H
 #define FT_PROPERTY_VALIDATOR_H
@@ -35,23 +30,22 @@ namespace TAO
   class FT_Property_Validator : public TAO_PG_Default_Property_Validator
   {
   public:
-    /// Constructor.
+    FT_Property_Validator (FT_Property_Validator const &) = delete;
+    FT_Property_Validator (FT_Property_Validator &&) = delete;
+    FT_Property_Validator & operator= (FT_Property_Validator const &) = delete;
+    FT_Property_Validator & operator= (FT_Property_Validator &&) = delete;
     FT_Property_Validator ();
-
-    /// Destructor.
-    virtual ~FT_Property_Validator ();
+    ~FT_Property_Validator () override;
 
     /// Validate the given properties.  Throw an exception when the
     /// first invalid property is encountered.  The remaining properties
     /// will not be validated.
-    virtual
-    void validate_property (const PortableGroup::Properties & props);
+    void validate_property (PortableGroup::Properties const & props) override;
 
     /// Validate the given properties/criteria.  All criteria
     /// will be validated regardless of whether or not an invalid
     /// property was encountered.
-    virtual
-    void validate_criteria (const PortableGroup::Properties & criteria);
+    void validate_criteria (PortableGroup::Properties const & criteria) override;
 
   private:
     /**
@@ -65,15 +59,14 @@ namespace TAO
     *   FaultMonitoringInterval
     *   CheckpointInterval
     */
-    //@{
+    /// @{
     PortableGroup::Name replication_style_;
     PortableGroup::Name membership_style_;
     PortableGroup::Name consistency_style_;
     PortableGroup::Name fault_monitoring_style_;
     PortableGroup::Name fault_monitoring_granularity_;
     PortableGroup::Name factories_;
-    //@}
-
+    /// @}
   };
 } // namespace TAO
 

@@ -12,6 +12,7 @@
 #include "ace/Service_Types.h"
 #include "ace/Thread_Manager.h"
 #include "ace/WFMO_Reactor.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -30,9 +31,11 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
     connection_cache_ (caching_s)
 {
   if (this->open (cre_s, con_s, rec_s) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>\n")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>\n")));
+    }
 }
 
 template <class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class ATTRIBUTES, class MUTEX>
@@ -41,13 +44,12 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
   cleanup ();
 }
 
-
 template <class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class ATTRIBUTES, class MUTEX> int
 ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::check_hint_i
 (SVC_HANDLER *&sh,
- const ACE_PEER_CONNECTOR_ADDR &remote_addr,
+ ACE_PEER_CONNECTOR_ADDR const &remote_addr,
  ACE_Time_Value *timeout,
- const ACE_PEER_CONNECTOR_ADDR &local_addr,
+ ACE_PEER_CONNECTOR_ADDR const &local_addr,
  bool reuse_addr,
  int flags,
  int perms,
@@ -74,7 +76,7 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
       if (possible_entry->ext_id_.decrement () == 0)
         {
           // If refcount goes to zero, close down the svc_handler
-          possible_entry->int_id_.first->recycler (0, 0);
+          possible_entry->int_id_.first->recycler (nullptr, nullptr);
           possible_entry->int_id_.first->close ();
           this->purge_i (possible_entry);
         }
@@ -83,7 +85,7 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
       found = 0;
 
       // Reset hint
-      sh = 0;
+      sh = nullptr;
     }
 
   // If hint is not closed, see if it is connected to the correct
@@ -111,7 +113,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
                                                           possible_entry->int_id_.second);
 
       if (result == -1)
-        return result;
+        {
+          return result;
+        }
     }
   else
     {
@@ -123,11 +127,13 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
 
       // If <sh> is not connected to the correct address or is busy,
       // we will not use it.
-      sh = 0;
+      sh = nullptr;
     }
 
   if (found)
-    entry = possible_entry;
+    {
+      entry = possible_entry;
+    }
 
   return 0;
 }
@@ -135,9 +141,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
 template <class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class ATTRIBUTES, class MUTEX> int
 ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::find_or_create_svc_handler_i
 (SVC_HANDLER *&sh,
- const ACE_PEER_CONNECTOR_ADDR &remote_addr,
+ ACE_PEER_CONNECTOR_ADDR const &remote_addr,
  ACE_Time_Value *timeout,
- const ACE_PEER_CONNECTOR_ADDR &local_addr,
+ ACE_PEER_CONNECTOR_ADDR const &local_addr,
  bool reuse_addr,
  int flags,
  int perms,
@@ -149,12 +155,12 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
   // Try to find the address in the cache.  Only if we don't find it
   // do we create a new <SVC_HANDLER> and connect it with the server.
   while (this->find (search_addr, entry) != -1)
-  {
-    // We found a cached svc_handler.
-    // Get the cached <svc_handler>
-    sh = entry->int_id_.first;
+    {
+      // We found a cached svc_handler.
+      // Get the cached <svc_handler>
+      sh = entry->int_id_.first;
 
-    // Is the connection clean?
+      // Is the connection clean?
     int const state_result =
       ACE::handle_ready (sh->peer ().get_handle (),
                          &ACE_Time_Value::zero,
@@ -165,9 +171,11 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
     if (state_result == 1)
     {
       if (sh->close () == -1)
-        return -1;
+        {
+          return -1;
+        }
 
-      sh = 0;
+      sh = nullptr;
 
       // Cycle it once again..
     }
@@ -177,10 +185,12 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
       // Set the flag
       found = 1;
 
-      // Tell the <svc_handler> that it should prepare itself for
-      // being recycled.
+          // Tell the <svc_handler> that it should prepare itself for
+          // being recycled.
       if (this->prepare_for_recycling (sh) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       return 0;
     }
@@ -202,11 +212,13 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
   // Note that making a new svc_handler, connecting remotely,
   // binding to the map, and assigning of the hint and recycler
   // should be atomic to the outside world.
-  SVC_HANDLER *potential_handler = 0;
+  SVC_HANDLER *potential_handler {};
 
   // Create a new svc_handler
   if (this->make_svc_handler (potential_handler) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   // Connect using the svc_handler.
   if (this->cached_connect (potential_handler,
@@ -249,9 +261,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
 
 template <class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class ATTRIBUTES, class MUTEX> int
 ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::cached_connect (SVC_HANDLER *&sh,
-                                                        const ACE_PEER_CONNECTOR_ADDR &remote_addr,
+                                                        ACE_PEER_CONNECTOR_ADDR const &remote_addr,
                                                         ACE_Time_Value *timeout,
-                                                        const ACE_PEER_CONNECTOR_ADDR &local_addr,
+                                                        ACE_PEER_CONNECTOR_ADDR const &local_addr,
                                                         bool reuse_addr,
                                                         int flags,
                                                         int perms)
@@ -273,7 +285,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
       // connect().
 
       if (errno == EWOULDBLOCK || errno == ETIMEDOUT)
-        errno = ENOTSUP;
+        {
+          errno = ENOTSUP;
+        }
       else if (ACE::out_of_handles (errno) || errno == EADDRINUSE)
         {
           // If the connect failed due to the process running out of
@@ -282,7 +296,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
           // descriptors which get used in the connect process and
           // hence the same method is called again!
           if (this->purge_connections () == -1)
-            return -1;
+            {
+              return -1;
+            }
 
           // Try connecting again.
           if (this->new_connection (sh,
@@ -294,7 +310,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
                                     perms) == -1)
             {
               if (errno == EWOULDBLOCK || errno == ETIMEDOUT)
-                errno = ENOTSUP;
+                {
+                  errno = ENOTSUP;
+                }
               return -1;
             }
         }
@@ -307,22 +325,21 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
   return 0;
 }
 
-
 template <class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class ATTRIBUTES, class MUTEX> int
 ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::connect_svc_handler_i
 (SVC_HANDLER *&sh,
- const ACE_PEER_CONNECTOR_ADDR &remote_addr,
+ ACE_PEER_CONNECTOR_ADDR const &remote_addr,
  ACE_Time_Value *timeout,
- const ACE_PEER_CONNECTOR_ADDR &local_addr,
+ ACE_PEER_CONNECTOR_ADDR const &local_addr,
  bool reuse_addr,
  int flags,
  int perms,
  int& found)
 {
-  CONNECTION_CACHE_ENTRY *entry = 0;
+  CONNECTION_CACHE_ENTRY *entry {};
 
   // Check if the user passed a hint svc_handler
-  if (sh != 0)
+  if (sh != nullptr)
     {
       int result = this->check_hint_i (sh,
                                        remote_addr,
@@ -334,7 +351,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
                                        entry,
                                        found);
       if (result != 0)
-        return result;
+        {
+          return result;
+        }
     }
 
   // If not found
@@ -351,7 +370,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
                                                        found);
 
       if (result != 0)
-        return result;
+        {
+          return result;
+        }
 
       // Increment the refcount
       entry->ext_id_.increment ();
@@ -367,9 +388,8 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
   return 0;
 }
 
-
 template <class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class ATTRIBUTES, class MUTEX> int
-ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::cache_i (const void *recycling_act)
+ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::cache_i (void const *recycling_act)
 {
   // The wonders and perils of ACT
   CONNECTION_CACHE_ENTRY *entry = (CONNECTION_CACHE_ENTRY *) recycling_act;
@@ -382,7 +402,7 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
 }
 
 template<class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class ATTRIBUTES, class MUTEX> int
-ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::recycle_state_i (const void *recycling_act,
+ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::recycle_state_i (void const *recycling_act,
                                                          ACE_Recyclable_State new_state)
 {
   // The wonders and perils of ACT
@@ -396,7 +416,7 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
 }
 
 template<class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class ATTRIBUTES, class MUTEX> ACE_Recyclable_State
-ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::recycle_state_i (const void *recycling_act) const
+ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::recycle_state_i (void const *recycling_act) const
 {
   // The wonders and perils of ACT
   CONNECTION_CACHE_ENTRY *entry = (CONNECTION_CACHE_ENTRY *) recycling_act;
@@ -407,7 +427,7 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
 }
 
 template <class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class ATTRIBUTES, class MUTEX> int
-ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::purge_i (const void *recycling_act)
+ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::purge_i (void const *recycling_act)
 {
   // The wonders and perils of ACT
   CONNECTION_CACHE_ENTRY *entry = (CONNECTION_CACHE_ENTRY *) recycling_act;
@@ -415,9 +435,8 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
   return this->connection_cache_.unbind (entry);
 }
 
-
 template <class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class ATTRIBUTES, class MUTEX> int
-ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::mark_as_closed_i (const void *recycling_act)
+ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::mark_as_closed_i (void const *recycling_act)
 {
   // The wonders and perils of ACT
   CONNECTION_CACHE_ENTRY *entry = (CONNECTION_CACHE_ENTRY *) recycling_act;
@@ -429,13 +448,15 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
 }
 
 template <class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class ATTRIBUTES, class MUTEX> int
-ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::cleanup_hint_i (const void *recycling_act,
+ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::cleanup_hint_i (void const *recycling_act,
                                                         void **act_holder)
 {
   // Reset the <*act_holder> in the confines and protection of the
   // lock.
   if (act_holder)
-    *act_holder = nullptr;
+    {
+      *act_holder = nullptr;
+    }
 
   // The wonders and perils of ACT
   CONNECTION_CACHE_ENTRY *entry = (CONNECTION_CACHE_ENTRY *) recycling_act;
@@ -448,7 +469,7 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
   if (entry->ext_id_.recycle_state () == ACE_RECYCLABLE_CLOSED &&
       refcount == 0)
     {
-      entry->int_id_.first->recycler (0, 0);
+      entry->int_id_.first->recycler (nullptr, nullptr);
       entry->int_id_.first->close ();
       this->purge_i (entry);
     }
@@ -472,12 +493,12 @@ template <class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class
 ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::find (ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR> &search_addr,
                                               ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES> > *&entry)
 {
-  typedef ACE_Hash_Map_Bucket_Iterator<REFCOUNTED_HASH_RECYCLABLE_ADDRESS,
-                                       std::pair<SVC_HANDLER *, ATTRIBUTES>,
-                                       ACE_Hash<REFCOUNTED_HASH_RECYCLABLE_ADDRESS>,
-                                       ACE_Equal_To<REFCOUNTED_HASH_RECYCLABLE_ADDRESS>,
-                                       ACE_Null_Mutex>
-    CONNECTION_CACHE_BUCKET_ITERATOR;
+  using CONNECTION_CACHE_BUCKET_ITERATOR =
+    ACE_Hash_Map_Bucket_Iterator<REFCOUNTED_HASH_RECYCLABLE_ADDRESS,
+                                 std::pair<SVC_HANDLER *, ATTRIBUTES>,
+                                 ACE_Hash<REFCOUNTED_HASH_RECYCLABLE_ADDRESS>,
+                                 ACE_Equal_To<REFCOUNTED_HASH_RECYCLABLE_ADDRESS>,
+                                 ACE_Null_Mutex>;
 
   CONNECTION_CACHE_BUCKET_ITERATOR iterator (this->connection_cache_.map (),
                                              search_addr);
@@ -494,12 +515,16 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
 
       if (addr.recycle_state () != ACE_RECYCLABLE_IDLE_AND_PURGABLE &&
           addr.recycle_state () != ACE_RECYCLABLE_IDLE_BUT_NOT_PURGABLE)
-        continue;
+        {
+          continue;
+        }
 
       if (addr.subject () != search_addr.subject ())
-        continue;
+        {
+          continue;
+        }
 
-      entry = &(*iterator);
+      entry = std::addressof (*iterator);
 
       //
       // Update the caching attributes directly since we don't do a
@@ -513,7 +538,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
                                                           entry->int_id_.second);
 
       if (result == -1)
-        return result;
+        {
+          return result;
+        }
 
       return 0;
     }
@@ -531,14 +558,14 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
   typename CONNECTION_CACHE::ITERATOR iter = this->connection_cache_.begin ();
   while (iter != this->connection_cache_.end ())
     {
-      if ((*iter).second () != 0)
+      if ((*iter).second () != nullptr)
         {
           // save entry for future use
           CONNECTION_CACHE_ENTRY *entry = (CONNECTION_CACHE_ENTRY *)
             (*iter).second ()->recycling_act ();
 
           // close handler
-          (*iter).second ()->recycler (0, 0);
+          (*iter).second ()->recycler (nullptr, nullptr);
           (*iter).second ()->close ();
 
           // remember next iter
@@ -551,8 +578,10 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
           // assign next iter
           iter  = next_iter;
         }
-     else
-       ++iter;
+      else
+        {
+          ++iter;
+        }
     }
 }
 
@@ -576,14 +605,14 @@ template <class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class
 int
 ACE_Bounded_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::find_or_create_svc_handler_i
 (SVC_HANDLER *&sh,
- const ACE_PEER_CONNECTOR_ADDR &remote_addr,
+ ACE_PEER_CONNECTOR_ADDR const &remote_addr,
  ACE_Time_Value *timeout,
- const ACE_PEER_CONNECTOR_ADDR &local_addr,
+ ACE_PEER_CONNECTOR_ADDR const &local_addr,
  bool reuse_addr,
  int flags,
  int perms,
  ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>,
- std::pair<SVC_HANDLER *, ATTRIBUTES> > *&entry,
+ std::pair<SVC_HANDLER *, ATTRIBUTES>> *&entry,
  int &found)
 {
   REFCOUNTED_HASH_RECYCLABLE_ADDRESS search_addr (remote_addr);
@@ -609,10 +638,10 @@ ACE_Bounded_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_S
           // close the svc_handler down.
           if (sh->close () == -1)
             {
-              ACE_ASSERT (0);
+              ACE_ASSERT (false);
               return -1;
             }
-          sh = 0;
+          sh = nullptr;
           // and rotate once more...
         }
       else if ((state_result == -1) && (errno == ETIME))
@@ -625,7 +654,7 @@ ACE_Bounded_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_S
           // being recycled.
           if (this->prepare_for_recycling (sh) == -1)
             {
-              ACE_ASSERT (0);
+              ACE_ASSERT (false);
               return -1;
             }
 
@@ -633,7 +662,7 @@ ACE_Bounded_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_S
         }
       else  // some other return value or error...
         {
-          ACE_ASSERT (0); // just to see it coming
+          ACE_ASSERT (false); // just to see it coming
 
           ACELIB_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%t)ACE_Bounded_Cached_Connect_Strategy<>::")
@@ -655,7 +684,9 @@ ACE_Bounded_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_S
     {
       // Try to purge idle connections
       if (this->purge_connections () == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       // Check limit again.
       if (this->connection_cache_.current_size () >= this->max_size_)
@@ -672,11 +703,13 @@ ACE_Bounded_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_S
   // Note that making a new svc_handler, connecting remotely,
   // binding to the map, and assigning of the hint and recycler
   // should be atomic to the outside world.
-  SVC_HANDLER *potential_handler = 0;
+  SVC_HANDLER *potential_handler {};
 
   // Create a new svc_handler
   if (this->make_svc_handler (potential_handler) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   // Connect using the svc_handler.
   if (this->cached_connect (potential_handler,

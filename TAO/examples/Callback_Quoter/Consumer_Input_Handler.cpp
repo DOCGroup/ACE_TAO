@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    Consumer_Input_Handler.cpp
- *
- *  Implementation of the Consumer_Input_Handler class.
- *
+ *  @file Consumer_Input_Handler.cpp
+ *  @brief Implementation of the Consumer_Input_Handler class.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "Consumer_Input_Handler.h"
 #include "ace/Read_Buffer.h"
@@ -28,7 +24,9 @@ Consumer_Input_Handler::handle_input (ACE_HANDLE)
   // and remove the devil from the picture i.e '\n' ! ;)
   ssize_t strlen = ACE_OS::read (ACE_STDIN, buf, sizeof buf);
   if (buf[strlen -1] == '\n')
-    buf[strlen -1] = '\0';
+    {
+      buf[strlen -1] = '\0';
+    }
 
   switch (ACE_OS::ace_tolower (buf[0]))
     {
@@ -63,10 +61,14 @@ Consumer_Input_Handler::register_consumer ()
 
   // Taking care of platforms where an carriage return is padded with newline.
   if (stockname[strlen -2] == '\n' || stockname[strlen -2] == '\r')
-    stockname[strlen -2] = '\0';
+    {
+      stockname[strlen -2] = '\0';
+    }
   else
     if (stockname[strlen -1] == '\n' || stockname[strlen -1] == '\r')
-      stockname[strlen -1] = '\0';
+      {
+        stockname[strlen -1] = '\0';
+      }
 
   this->consumer_handler_->stock_name_ = stockname;
 
@@ -80,11 +82,12 @@ Consumer_Input_Handler::register_consumer ()
                          sizeof needed_stock_value);
 
   if (needed_stock_value[strlen -1] == '\n')
-    needed_stock_value[strlen -1] = '\0';
+    {
+      needed_stock_value[strlen -1] = '\0';
+    }
 
   this->consumer_handler_->threshold_value_ =
     ACE_OS::atoi (needed_stock_value);
-
 
   try
     {
@@ -100,7 +103,7 @@ Consumer_Input_Handler::register_consumer ()
       // @@ Up to this point..
       ACE_DEBUG ((LM_DEBUG, "Registration done!\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Consumer_Input_Handler::register_consumer()\n");
@@ -125,8 +128,10 @@ Consumer_Input_Handler::unregister_consumer ()
       consumer_handler_->registered_ = 0;
     }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                " Invalid Operation: Consumer not Registered\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  " Invalid Operation: Consumer not Registered\n"));
+    }
 
   return 0;
 }
@@ -136,7 +141,6 @@ Consumer_Input_Handler::quit_consumer_process ()
 {
   // Only if the consumer is registered and wants to shut
   // down, its necessary to unregister and then shutdown.
-
 
   try
     {
@@ -154,7 +158,7 @@ Consumer_Input_Handler::quit_consumer_process ()
         }
       this->consumer_handler_->consumer_servant_->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       // There would be an exception only if there is a communication
       // failure between the notifier and consumer. On catching the
@@ -165,7 +169,7 @@ Consumer_Input_Handler::quit_consumer_process ()
         {
           this->consumer_handler_->consumer_servant_->shutdown ();
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const &)
         {
         }
 

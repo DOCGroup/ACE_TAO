@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     GIOP_Message_Version.h
- *
- *   GIOP Version utility class definition
- *
+ *  @file GIOP_Message_Version.h
+ *   @brief GIOP Version utility class definition
  *  @author  Chris Cleeland <cleeland@cs.wustl.edu>
  *  @author  Carlos O' Ryan <coryan@uci.edu>
  */
-//=============================================================================
 
 #ifndef TAO_GIOP_MESSAGE_VERSION_H
 #define TAO_GIOP_MESSAGE_VERSION_H
@@ -49,11 +43,9 @@ public:
   /// Get minor version number
   CORBA::Octet minor_version () const;
 
-  /// Copy constructor
-  TAO_GIOP_Message_Version (const TAO_GIOP_Message_Version &) = default;
+  TAO_GIOP_Message_Version (TAO_GIOP_Message_Version const &) = default;
   TAO_GIOP_Message_Version (TAO_GIOP_Message_Version &&) = default;
 
-  /// Default constructor.
   TAO_GIOP_Message_Version (CORBA::Octet maj = TAO_DEF_GIOP_MAJOR,
                             CORBA::Octet min = TAO_DEF_GIOP_MINOR);
 
@@ -61,12 +53,12 @@ public:
   void set_version (CORBA::Octet maj, CORBA::Octet min);
 
   /// Copy operator.
-  TAO_GIOP_Message_Version &operator= (const TAO_GIOP_Message_Version &) = default;
+  TAO_GIOP_Message_Version &operator= (TAO_GIOP_Message_Version const &) = default;
   TAO_GIOP_Message_Version &operator= (TAO_GIOP_Message_Version &&) = default;
 
   /// Equality operator
-  bool operator== (const TAO_GIOP_Message_Version &src) const;
-  bool operator!= (const TAO_GIOP_Message_Version &src) const;
+  bool operator== (TAO_GIOP_Message_Version const &src) const;
+  bool operator!= (TAO_GIOP_Message_Version const &src) const;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

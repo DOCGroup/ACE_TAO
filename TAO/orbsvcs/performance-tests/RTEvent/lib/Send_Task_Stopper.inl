@@ -1,6 +1,5 @@
 /**
  * @file Send_Task_Stopper.inl
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

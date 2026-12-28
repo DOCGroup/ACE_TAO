@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    component.cpp
- *
- *  Visitor generating code for Components. This is a generic visitor.
- *
+ *  @file component.cpp
+ *  @brief Visitor generating code for Components. This is a generic visitor.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "component.h"
 
@@ -16,9 +11,7 @@ be_visitor_component::be_visitor_component (be_visitor_context *ctx)
 {
 }
 
-be_visitor_component::~be_visitor_component ()
-{
-}
+be_visitor_component::~be_visitor_component () = default;
 
 int
 be_visitor_component::visit_attribute (be_attribute *node)
@@ -153,7 +146,7 @@ be_visitor_component::visit_structure (be_structure *node)
   // will be modified based on what type of node we are visiting.
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {
@@ -222,7 +215,7 @@ be_visitor_component::visit_typedef (be_typedef *node)
   // will be modified based on what type of node we are visiting.
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {
@@ -308,9 +301,8 @@ int
 be_visitor_component::visit_extended_port (
   be_extended_port *node)
 {
-  this->ctx_->port_prefix () =
-    node->local_name ()->get_string ();
-  this->ctx_->port_prefix () += '_';
+  this->ctx_->port_prefix (node->local_name ()->get_string ());
+  this->ctx_->append_port_prefix ("_");
 
   /// If the port visit traverses any attributes defined in the
   /// original porttype, this is a way for visitors down the
@@ -329,7 +321,7 @@ be_visitor_component::visit_extended_port (
                         -1);
     }
 
-  this->ctx_->port_prefix () = "";
+  this->ctx_->port_prefix ({});
 
   return 0;
 }
@@ -337,9 +329,8 @@ be_visitor_component::visit_extended_port (
 int
 be_visitor_component::visit_mirror_port (be_mirror_port *node)
 {
-  this->ctx_->port_prefix () =
-    node->local_name ()->get_string ();
-  this->ctx_->port_prefix () += '_';
+  this->ctx_->port_prefix (node->local_name ()->get_string ());
+  this->ctx_->append_port_prefix ("_");
 
   /// If the port visit traverses any attributes defined in the
   /// original porttype, this is a way for visitors down the
@@ -358,9 +349,8 @@ be_visitor_component::visit_mirror_port (be_mirror_port *node)
                         -1);
     }
 
-  this->ctx_->port_prefix () = "";
+  this->ctx_->port_prefix ({});
 
   return 0;
 }
-
 

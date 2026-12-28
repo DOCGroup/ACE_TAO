@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    alt_mapping_i.cpp
- *
+ *  @file alt_mapping_i.cpp
  *  @author Jeff Parsons
  */
-//=============================================================================
-
 
 #include "alt_mapping_i.h"
 
@@ -17,10 +12,6 @@
 
 Alt_Mapping_i::Alt_Mapping_i (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
-{
-}
-
-Alt_Mapping_i::~Alt_Mapping_i ()
 {
 }
 
@@ -41,7 +32,7 @@ Alt_Mapping_i::test_unbounded_string (const std::string s1,
 // test for struct sequences
 Alt_Mapping::StructSeq
 Alt_Mapping_i::test_struct_sequence (
-  const Alt_Mapping::StructSeq & s1,
+  Alt_Mapping::StructSeq const &s1,
   Alt_Mapping::StructSeq & s2,
   Alt_Mapping::StructSeq & s3)
 {

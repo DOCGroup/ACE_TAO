@@ -1,4 +1,5 @@
 #include "tao/ORB_Table.h"
+#include <cstring>
 #include "tao/ORB_Core.h"
 #include "tao/TAO_Singleton.h"
 
@@ -67,7 +68,7 @@ TAO::ORB_Table::bind (char const * orb_id,
 TAO_ORB_Core *
 TAO::ORB_Table::find (char const * orb_id)
 {
-  TAO_ORB_Core * orb_core = nullptr;
+  TAO_ORB_Core * orb_core {};
 
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                     guard,
@@ -87,7 +88,7 @@ TAO::ORB_Table::find (char const * orb_id)
 }
 
 int
-TAO::ORB_Table::unbind (const char *orb_id)
+TAO::ORB_Table::unbind (char const *orb_id)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                     guard,
@@ -98,7 +99,7 @@ TAO::ORB_Table::unbind (const char *orb_id)
 
   if (result != this->end ())
     {
-      TAO::ORB_Core_Ref_Counter oc ((*result).second);
+      TAO::ORB_Core_Ref_Counter const oc ((*result).second);
 
       this->table_.erase (result);
 
@@ -128,7 +129,9 @@ TAO::ORB_Table::set_default (char const * orb_id)
   iterator const i = this->table_.find (key_type (orb_id));
 
   if (i != this->end ())
+  {
     this->first_orb_ = (*i).second.core ();
+  }
 }
 
 void
@@ -147,7 +150,7 @@ TAO::ORB_Table::not_default (char const * orb_id)
   // anything.
   if (this->first_orb_ != nullptr)
     {
-      if (ACE_OS::strcmp (this->first_orb_->orbid (), orb_id) != 0)
+      if (std::strcmp (this->first_orb_->orbid (), orb_id) != 0)
         {
           // There is another default ORB. No need to change anything
           return;

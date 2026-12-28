@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    CSD_TP_Strategy.h
- *
+ *  @file CSD_TP_Strategy.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
-
 #ifndef TAO_CSD_TP_STRATEGY_H
 #define TAO_CSD_TP_STRATEGY_H
 
@@ -25,7 +19,6 @@
 #include "tao/CSD_Framework/CSD_Strategy_Base.h"
 #include "tao/Intrusive_Ref_Count_Handle_T.h"
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
@@ -33,7 +26,7 @@ namespace TAO
   namespace CSD
   {
     class TP_Strategy;
-    typedef TAO_Intrusive_Ref_Count_Handle<TP_Strategy> TP_Strategy_Handle;
+    using TP_Strategy_Handle = TAO_Intrusive_Ref_Count_Handle<TP_Strategy>;
 
     class TP_Custom_Request_Operation;
 
@@ -55,12 +48,13 @@ namespace TAO
       : public Strategy_Base
     {
     public:
-      /// Constructor.
-      TP_Strategy(Thread_Counter  num_threads = 1,
-                  bool     serialize_servants = true);
-
-      /// Virtual Destructor.
-      virtual ~TP_Strategy();
+      TP_Strategy (TP_Strategy const &) = delete;
+      TP_Strategy &operator= (TP_Strategy const &) = delete;
+      TP_Strategy (TP_Strategy &&) = delete;
+      TP_Strategy &operator= (TP_Strategy &&) = delete;
+      explicit TP_Strategy(Thread_Counter num_threads = 1,
+                           bool serialize_servants = true);
+      ~TP_Strategy() override;
 
       /// Set the number of threads in the pool (must be > 0).
       void set_num_threads(Thread_Counter num_threads);
@@ -105,44 +99,40 @@ namespace TAO
       /// This will cause a new "request" object to be created and pushed
       /// on to a "request queue".  The worker threads are responsible for
       /// servicing the queue, and performing the actual dispatch logic.
-      virtual Strategy_Base::DispatchResult dispatch_remote_request_i
+      Strategy_Base::DispatchResult dispatch_remote_request_i
                              (TAO_ServerRequest&              server_request,
-                              const PortableServer::ObjectId& object_id,
+                              PortableServer::ObjectId const &object_id,
                               PortableServer::POA_ptr         poa,
-                              const char*                     operation,
-                              PortableServer::Servant         servant);
+                              char const *                    operation,
+                              PortableServer::Servant         servant) override;
 
       /// Handle the dispatching of a collocated request.
       ///
       /// This will cause a new "request" object to be created and pushed
       /// on to a "request queue".  The worker threads are responsible for
       /// servicing the queue, and performing the actual dispatch logic.
-      virtual Strategy_Base::DispatchResult dispatch_collocated_request_i
+      Strategy_Base::DispatchResult dispatch_collocated_request_i
                              (TAO_ServerRequest&              server_request,
-                              const PortableServer::ObjectId& object_id,
+                              PortableServer::ObjectId const &object_id,
                               PortableServer::POA_ptr         poa,
-                              const char*                     operation,
-                              PortableServer::Servant         servant);
+                              char const *                    operation,
+                              PortableServer::Servant         servant) override;
 
       /// Event - The POA has been activated.
       /// This will activate the worker thread(s).
       /// Returns true if the worker threads were activated successfully.
       /// Otherwise, returns false.
-      virtual bool poa_activated_event_i(TAO_ORB_Core& orb_core);
+      bool poa_activated_event_i(TAO_ORB_Core& orb_core) override;
 
       /// Event - The POA has been deactivated.
       /// This will shutdown the worker thread(s).
-      virtual void poa_deactivated_event_i();
+      void poa_deactivated_event_i() override;
 
       /// Event - A servant has been activated
-      virtual void servant_activated_event_i
-                                     (PortableServer::Servant servant,
-                                      const PortableServer::ObjectId& oid);
+      void servant_activated_event_i (PortableServer::Servant servant, PortableServer::ObjectId const &oid) override;
 
       /// Event - A servant has been deactivated
-      virtual void servant_deactivated_event_i
-                                    (PortableServer::Servant servant,
-                                     const PortableServer::ObjectId& oid);
+      void servant_deactivated_event_i (PortableServer::Servant servant, PortableServer::ObjectId const &oid) override;
 
     private:
       /**
@@ -161,7 +151,6 @@ namespace TAO
       */
       TP_Servant_State::HandleType get_servant_state
                                       (PortableServer::Servant servant);
-
 
       /// This is the active object used by the worker threads.
       /// The request queue is owned/managed by the task object.

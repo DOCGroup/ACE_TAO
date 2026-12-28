@@ -1,8 +1,6 @@
 /**
  * @file NotifyMonitoringExt.idl
- *
  * @brief Define the CosNotification extension interfaces
- *
  * @author Chad Elliott <elliott_c@ociweb.com>
  */
 

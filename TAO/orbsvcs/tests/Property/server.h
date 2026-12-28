@@ -1,15 +1,8 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    server.h
- *
- *  Test server for the CosPropertyService.
- *
+ *  @file server.h
+ *  @brief Test server for the CosPropertyService.
  *  @author Alexander Babu Arulanthu <alex.cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef COSPROPERTYSERVICE_SERVER_H
 #define COSPROPERTYSERVICE_SERVER_H

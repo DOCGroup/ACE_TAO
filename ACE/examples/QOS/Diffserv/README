@@ -1,5 +1,3 @@
-
-
 This directory contains an example which
 tests the setting of the Diffserv Codepoint (DSCP)
 values in the
@@ -26,9 +24,6 @@ Running the example
 (3)  Look at the Diffserv Field (formerly known as the TOS field)
      of your packets, using a protocol analyzer, such as Ethereal.
 
-
-
-
 Introduction
 ============
 In RFC 2474, the Type of Service (TOS) field in
@@ -48,7 +43,6 @@ Bits 6 and 7 of the DS field are reserved
 for Explicit Congestion Notification (ECN).
 ECN is defined in RFC 3168.
 
-
 Per-Hop Behaviors (PHB)
 =======================
 
@@ -57,10 +51,9 @@ observable forwarding treatment applied at a differentiated
 services compliant node.
 
 Certain PHB's are defined in RFC's and associated with
-different DSCP values.  Other values are undefined and left
-for experimentation.  Please refer to the RFC's for a full
+different DSCP values. Other values are undefined and left
+for experimentation. Please refer to the RFC's for a full
 explanation of the attributes of the various PHB's.
-
 
 DSCP value     PHB                          RFC
 (binary)
@@ -86,7 +79,6 @@ DSCP value     PHB                          RFC
 100100         Assured Forwarding (AF42)    2597
 100110         Assured Forwarding (AF43)    2597
 101110         Expedited Forwarding (EF)    2598
-
 
 References
 ==========

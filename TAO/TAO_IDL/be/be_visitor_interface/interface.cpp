@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    interface.cpp
- *
- *  Visitor generating code for Interfaces. This is a generic visitor.
- *
+ *  @file interface.cpp
+ *  @brief Visitor generating code for Interfaces. This is a generic visitor.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "interface.h"
 
@@ -16,9 +11,7 @@ be_visitor_interface::be_visitor_interface (be_visitor_context *ctx)
 {
 }
 
-be_visitor_interface::~be_visitor_interface ()
-{
-}
+be_visitor_interface::~be_visitor_interface () = default;
 
 // This method must be overridden by the derived interface visitors.
 int
@@ -52,7 +45,7 @@ be_visitor_interface::visit_scope (be_scope *node)
       return 0;
     }
 
-  be_interface::tao_code_emitter helper = nullptr;
+  be_interface::tao_code_emitter helper {};
 
   switch (this->ctx_->state ())
     {
@@ -92,7 +85,7 @@ be_visitor_interface::visit_scope (be_scope *node)
   // 'abstract_paths_only' arg is FALSE here because we want to traverse
   // through concrete parents to get to all the abstract ones. The helper
   // will do nothing unless the base interface passed to it is abstract.
-  int status =
+  int const status =
     intf->traverse_inheritance_graph (helper,
                                       this->ctx_->stream (),
                                       false);
@@ -109,43 +102,21 @@ be_visitor_interface::visit_scope (be_scope *node)
   return 0;
 }
 
-int
+bool
 be_visitor_interface::is_amh_rh_node (be_interface *node)
 {
    //If, is implied-IDL
   if (node->original_interface () != nullptr)
     {
       // and the name starts with AMH
-      if (ACE_OS::strncmp (node->local_name (), "AMH", 3) == 0)
+      if (node->local_name ().substr (0, 3) == "AMH")
         {
           // then it is an AMH node.
-          return 1;
+          return true;
         }
     }
 
-  return 0;
-}
-
-void
-be_visitor_interface::add_abstract_op_args (AST_Operation *old_op,
-                                            be_operation &new_op)
-{
-  AST_Decl *d = nullptr;
-
-  for (UTL_ScopeActiveIterator si (old_op, UTL_Scope::IK_decls);
-       !si.is_done ();
-       si.next ())
-    {
-      d = si.item ();
-      new_op.add_to_scope (d);
-    }
-
-  UTL_ExceptList *excep_list = old_op->exceptions ();
-
-  if (nullptr != excep_list)
-    {
-      new_op.be_add_exceptions (excep_list->copy ());
-    }
+  return false;
 }
 
 // All common visit methods for interface visitor.
@@ -180,7 +151,7 @@ be_visitor_interface::visit_constant (be_constant *node)
   // will be modified based on what type of node we are visiting
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {
@@ -219,7 +190,7 @@ be_visitor_interface::visit_native (be_native *node)
   // will be modified based on what type of node we are visiting
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {
@@ -252,7 +223,7 @@ be_visitor_interface::visit_enum (be_enum *node)
   // will be modified based on what type of node we are visiting
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {
@@ -316,7 +287,7 @@ be_visitor_interface::visit_exception (be_exception *node)
   // will be modified based on what type of node we are visiting.
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {
@@ -526,7 +497,7 @@ be_visitor_interface::visit_structure (be_structure *node)
   // will be modified based on what type of node we are visiting.
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {
@@ -595,7 +566,7 @@ be_visitor_interface::visit_structure_fwd (be_structure_fwd *node)
   // will be modified based on what type of node we are visiting.
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {
@@ -628,7 +599,7 @@ be_visitor_interface::visit_union (be_union *node)
   // will be modified based on what type of node we are visiting.
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {
@@ -697,7 +668,7 @@ be_visitor_interface::visit_union_fwd (be_union_fwd *node)
   // will be modified based on what type of node we are visiting.
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {
@@ -730,7 +701,7 @@ be_visitor_interface::visit_typedef (be_typedef *node)
   // will be modified based on what type of node we are visiting.
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
-  int status = 0;
+  int status {};
 
   switch (this->ctx_->state ())
     {

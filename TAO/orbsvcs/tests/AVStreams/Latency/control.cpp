@@ -5,12 +5,13 @@
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
 #include "ace/INET_Addr.h"
+#include <memory>
 
-const ACE_TCHAR *ping_ior = ACE_TEXT ("file://ping.ior");
-const ACE_TCHAR *pong_ior = ACE_TEXT ("file://pong.ior");
-const ACE_TCHAR *ping_address = ACE_TEXT ("localhost:12345");
-const ACE_TCHAR *pong_address = ACE_TEXT ("localhost:23456");
-const ACE_TCHAR *protocol = ACE_TEXT ("UDP");
+ACE_TCHAR const *ping_ior = ACE_TEXT ("file://ping.ior");
+ACE_TCHAR const *pong_ior = ACE_TEXT ("file://pong.ior");
+ACE_TCHAR const *ping_address = ACE_TEXT ("localhost:12345");
+ACE_TCHAR const *pong_address = ACE_TEXT ("localhost:23456");
+ACE_TCHAR const *protocol = ACE_TEXT ("UDP");
 
 int milliseconds = 30000;
 
@@ -18,7 +19,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("f:g:s:r:t:p:d"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -48,7 +49,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
 
       case 'd':
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
 
       case '?':
@@ -103,7 +104,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                        "UNS:ping",
                                        "",
                                        ACE_TEXT_ALWAYS_CHAR (protocol),
-                                       &ping_addr);
+                                       std::addressof (ping_addr));
       flow_spec[0] = CORBA::string_dup (ping.entry_to_string ());
 
       ACE_INET_Addr pong_addr;
@@ -113,7 +114,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                        "UNS:pong",
                                        "",
                                        ACE_TEXT_ALWAYS_CHAR (protocol),
-                                       &pong_addr);
+                                       std::addressof (pong_addr));
       flow_spec[1] = CORBA::string_dup (pong.entry_to_string ());
 
       TAO_StreamCtrl stream_control_impl;
@@ -149,7 +150,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
      // flow_spec.length (0);
      // stream_control->stop (flow_spec);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

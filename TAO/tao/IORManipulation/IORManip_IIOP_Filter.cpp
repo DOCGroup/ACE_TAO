@@ -10,20 +10,14 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_IORManip_IIOP_Filter::TAO_IORManip_IIOP_Filter ()
-{
-}
+TAO_IORManip_IIOP_Filter::~TAO_IORManip_IIOP_Filter () = default;
 
-
-TAO_IORManip_IIOP_Filter::~TAO_IORManip_IIOP_Filter ()
-{
-}
-
+TAO_IORManip_IIOP_Filter::TAO_IORManip_IIOP_Filter () = default;
 
 CORBA::Boolean
 TAO_IORManip_IIOP_Filter::compare_profile_info (
-                        const TAO_IORManip_IIOP_Filter::Profile_Info& left,
-                        const TAO_IORManip_IIOP_Filter::Profile_Info& right)
+    TAO_IORManip_IIOP_Filter::Profile_Info const &left,
+    TAO_IORManip_IIOP_Filter::Profile_Info const &right)
 {
   return (left.version_.major == right.version_.major &&
           left.version_.minor == right.version_.minor &&
@@ -31,19 +25,14 @@ TAO_IORManip_IIOP_Filter::compare_profile_info (
           left.host_name_     == right.host_name_);
 }
 
-
 CORBA::Boolean
-TAO_IORManip_IIOP_Filter::profile_info_matches (
-                            const TAO_IORManip_IIOP_Filter::Profile_Info&)
+TAO_IORManip_IIOP_Filter::profile_info_matches (TAO_IORManip_IIOP_Filter::Profile_Info const &)
 {
   return true;
 }
 
-
 void
-TAO_IORManip_IIOP_Filter::filter_and_add (TAO_Profile* profile,
-                                          TAO_MProfile& new_profiles,
-                                          TAO_Profile* guideline)
+TAO_IORManip_IIOP_Filter::filter_and_add (TAO_Profile *profile, TAO_MProfile &new_profiles, TAO_Profile *guideline)
 {
   TAO_IORManip_IIOP_Filter::Profile_Info ginfo;
   TAO_IORManip_IIOP_Filter::Profile_Info pinfo;
@@ -56,7 +45,7 @@ TAO_IORManip_IIOP_Filter::filter_and_add (TAO_Profile* profile,
       CORBA::Boolean matches = false;
       this->fill_profile_info (profile, pinfo);
 
-      if (guideline == 0)
+      if (guideline == nullptr)
         {
           matches = this->profile_info_matches (pinfo);
         }
@@ -93,7 +82,7 @@ TAO_IORManip_IIOP_Filter::filter_and_add (TAO_Profile* profile,
         pinfo.port_ = endpoints[i].port;
 
         CORBA::Boolean matches = false;
-        if (guideline == 0)
+        if (guideline == nullptr)
           {
             matches = this->profile_info_matches (pinfo);
           }
@@ -108,9 +97,8 @@ TAO_IORManip_IIOP_Filter::filter_and_add (TAO_Profile* profile,
             // Set the main endpoint on the profile
             if (i == 0)
               {
-                TAO_IIOP_Endpoint* ep = dynamic_cast<TAO_IIOP_Endpoint*> (
-                                          new_profile->endpoint ());
-                if (ep == 0)
+                TAO_IIOP_Endpoint * const ep = dynamic_cast<TAO_IIOP_Endpoint *> (new_profile->endpoint ());
+                if (ep == nullptr)
                   {
                     new_profile->_decr_refcnt ();
                     return;
@@ -154,19 +142,17 @@ TAO_IORManip_IIOP_Filter::filter_and_add (TAO_Profile* profile,
 
 
 int
-TAO_IORManip_IIOP_Filter::fill_profile_info (
-                             TAO_Profile* profile,
-                             TAO_IORManip_IIOP_Filter::Profile_Info& pinfo)
+TAO_IORManip_IIOP_Filter::fill_profile_info (TAO_Profile *profile, TAO_IORManip_IIOP_Filter::Profile_Info &pinfo)
 {
-  static const int host_length = 384;
+  static constexpr int host_length = 384;
   int status = 0;
-  if (profile != 0)
+  if (profile != nullptr)
     {
       char host[host_length] = "";
       if (profile->endpoint ()->addr_to_string (host, host_length) != -1)
         {
           char* delim = std::strchr (host, ':');
-          if (delim != 0)
+          if (delim != nullptr)
             {
               *delim = '\0';
               pinfo.port_ = static_cast<CORBA::UShort> (ACE_OS::atoi (delim + 1));
@@ -183,36 +169,38 @@ TAO_IORManip_IIOP_Filter::fill_profile_info (
 
 
 int
-TAO_IORManip_IIOP_Filter::get_endpoints (TAO_Profile* profile,
-                                         TAO::IIOPEndpointSequence& endpoints)
+TAO_IORManip_IIOP_Filter::get_endpoints (TAO_Profile *profile, TAO::IIOPEndpointSequence &endpoints)
 {
   // Reset the endpoints
   endpoints.length (0);
 
   // Get the endpoints tagged component
-  const TAO_Tagged_Components& comps = profile->tagged_components ();
-  IOP::TaggedComponent tagged_component;
+  TAO_Tagged_Components const &comps = profile->tagged_components ();
+  IOP::TaggedComponent tagged_component {};
   tagged_component.tag = TAO_TAG_ENDPOINTS;
 
   if (comps.get_component (tagged_component))
     {
       // Prepare the CDR for endpoint extraction
-      const CORBA::Octet *buf =
-        tagged_component.component_data.get_buffer ();
+      CORBA::Octet const * const buf = tagged_component.component_data.get_buffer ();
 
-      TAO_InputCDR in_cdr (reinterpret_cast<const char*> (buf),
+      TAO_InputCDR in_cdr (reinterpret_cast<char const *> (buf),
                           tagged_component.component_data.length ());
 
       // Extract the Byte Order.
-      CORBA::Boolean byte_order;
+      CORBA::Boolean byte_order {};
       if (!(in_cdr >> ACE_InputCDR::to_boolean (byte_order)))
+      {
         return 0;
+      }
 
       in_cdr.reset_byte_order (static_cast<int> (byte_order));
 
       // Extract endpoints sequence.
       if (!(in_cdr >> endpoints))
+      {
         return 0;
+      }
     }
   else
     {
@@ -222,12 +210,11 @@ TAO_IORManip_IIOP_Filter::get_endpoints (TAO_Profile* profile,
   return 1;
 }
 
-
-TAO_IIOP_Profile*
-TAO_IORManip_IIOP_Filter::create_profile (TAO_Profile* profile)
+TAO_IIOP_Profile *
+TAO_IORManip_IIOP_Filter::create_profile (TAO_Profile *profile)
 {
   ACE_INET_Addr addr;
-  TAO_IIOP_Profile* new_profile = 0;
+  TAO_IIOP_Profile *new_profile {};
   ACE_NEW_THROW_EX (new_profile,
                    TAO_IIOP_Profile (addr,
                                      profile->object_key (),
@@ -240,11 +227,11 @@ TAO_IORManip_IIOP_Filter::create_profile (TAO_Profile* profile)
                      CORBA::COMPLETED_NO));
 
   // Copy all of the tagged components
-  const TAO_Tagged_Components& comps = profile->tagged_components ();
+  TAO_Tagged_Components const &comps = profile->tagged_components ();
   new_profile->tagged_components () = comps;
 
   // Set the endpoints component to an empty list
-  IOP::TaggedComponent tagged_component;
+  IOP::TaggedComponent tagged_component {};
   tagged_component.tag = TAO_TAG_ENDPOINTS;
   new_profile->tagged_components ().set_component (tagged_component);
 

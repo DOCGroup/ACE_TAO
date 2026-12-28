@@ -1,16 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    CC_LockSetFactory.h
+ *  @file CC_LockSetFactory.h
  *
- *    This class implements the lock set factory interface from the
+ *    @brief This class implements the lock set factory interface from the
  *    concurrency service.
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef _CC_LOCKSETFACTORY_H
 #define _CC_LOCKSETFACTORY_H
@@ -36,16 +31,13 @@ class TAO_Concurrency_Serv_Export CC_LockSetFactory
   : public POA_CosConcurrencyControl::LockSetFactory
 {
 public:
-  /// Default constructor.
   CC_LockSetFactory ();
+  ~CC_LockSetFactory () override;
 
-  /// Destructor.
-  ~CC_LockSetFactory ();
+  CosConcurrencyControl::LockSet_ptr create () override;
 
-  virtual CosConcurrencyControl::LockSet_ptr create ();
-
-  virtual CosConcurrencyControl::LockSet_ptr create_related (
-      CosConcurrencyControl::LockSet_ptr which);
+  CosConcurrencyControl::LockSet_ptr create_related (
+    CosConcurrencyControl::LockSet_ptr which) override;
 
 private:
   /// Lock to serialize the access to the factory.

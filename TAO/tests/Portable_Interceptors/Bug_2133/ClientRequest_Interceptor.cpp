@@ -12,9 +12,7 @@
   {
   }
 
-  ClientRequest_Interceptor::~ClientRequest_Interceptor ()
-  {
-  }
+  ClientRequest_Interceptor::~ClientRequest_Interceptor () = default;
 
   char *
   ClientRequest_Interceptor::name ()
@@ -25,13 +23,12 @@
   void
   ClientRequest_Interceptor::destroy ()
   {
-    // No-op
+  // No-op
   }
 
   void
   ClientRequest_Interceptor::send_poll (
-    PortableInterceptor::ClientRequestInfo_ptr ri
-    )
+    PortableInterceptor::ClientRequestInfo_ptr ri)
   {
     // Print debug
     CORBA::String_var op =
@@ -60,24 +57,21 @@
   void
   ClientRequest_Interceptor::receive_reply (
     PortableInterceptor::ClientRequestInfo_ptr)
-  {
-    // No-op
-  }
+{
+  // No-op
+}
 
-  void
-  ClientRequest_Interceptor::receive_other (
-    PortableInterceptor::ClientRequestInfo_ptr)
-  {
-    // No-op
-  }
+void
+ClientRequest_Interceptor::receive_other (PortableInterceptor::ClientRequestInfo_ptr)
+{
+  // No-op
+}
 
-  void
-  ClientRequest_Interceptor::receive_exception (
-    PortableInterceptor::ClientRequestInfo_ptr ri)
+void
+ClientRequest_Interceptor::receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri)
   {
     // Print debug
-    CORBA::String_var op =
-      ri->operation ();
+    CORBA::String_var const op = ri->operation ();
 
 
     ACE_DEBUG ((LM_DEBUG,

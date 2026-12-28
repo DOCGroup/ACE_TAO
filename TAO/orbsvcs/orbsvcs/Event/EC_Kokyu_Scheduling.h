@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   EC_Kokyu_Scheduling.h
- *
+ *  @file EC_Kokyu_Scheduling.h
  *  @author Bryan Thrall (thrall@cs.wustl.edu)
  *
  * Based on previous work by Carlos O'Ryan (coryan@cs.wustl.edu) and
@@ -38,23 +35,21 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTKokyuEvent_Export TAO_EC_Kokyu_Scheduling : public TAO_EC_Scheduling_Strategy
 {
 public:
-  /// Constructor.
+  TAO_EC_Kokyu_Scheduling (TAO_EC_Kokyu_Scheduling const &) = delete;
+  TAO_EC_Kokyu_Scheduling (TAO_EC_Kokyu_Scheduling &&) = delete;
+  TAO_EC_Kokyu_Scheduling& operator= (TAO_EC_Kokyu_Scheduling const &) = delete;
+  TAO_EC_Kokyu_Scheduling& operator= (TAO_EC_Kokyu_Scheduling &&) = delete;
   TAO_EC_Kokyu_Scheduling (RtecScheduler::Scheduler_ptr scheduler);
-
-  /// Destructor
-  virtual ~TAO_EC_Kokyu_Scheduling ();
+  virtual ~TAO_EC_Kokyu_Scheduling () override;
 
   virtual void add_proxy_supplier_dependencies (
       TAO_EC_ProxyPushSupplier *supplier,
-      TAO_EC_ProxyPushConsumer *consumer);
-  virtual void schedule_event (const RtecEventComm::EventSet &event,
+      TAO_EC_ProxyPushConsumer *consumer) override;
+  virtual void schedule_event (RtecEventComm::EventSet const &event,
                                TAO_EC_ProxyPushConsumer *consumer,
-                               TAO_EC_Supplier_Filter *filter);
+                               TAO_EC_Supplier_Filter *filter) override;
 
 private:
-  TAO_EC_Kokyu_Scheduling (const TAO_EC_Kokyu_Scheduling&);
-  TAO_EC_Kokyu_Scheduling& operator= (const TAO_EC_Kokyu_Scheduling&);
-
   /// Initialize our RT_Info handle and dependencies
   void init_rt_info ();
 

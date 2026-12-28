@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    any_op.cpp
+ *  @file any_op.cpp
  *
- *  Visitor generating code for Any operators for elements in the scope of
+ *  @brief Visitor generating code for Any operators for elements in the scope of
  *  the Module.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "module.h"
 
@@ -17,9 +14,7 @@ be_visitor_module_any_op::be_visitor_module_any_op (be_visitor_context *ctx)
 {
 }
 
-be_visitor_module_any_op::~be_visitor_module_any_op ()
-{
-}
+be_visitor_module_any_op::~be_visitor_module_any_op () = default;
 
 int
 be_visitor_module_any_op::visit_module (be_module *node)

@@ -1,16 +1,16 @@
-//=============================================================================
 /**
- *  @file    nslist.cpp
+ *  @file nslist.cpp
  *
- *  Naming Service listing utility
+ *  @brief Naming Service listing utility
  *
  *  @author  Thomas Lockhart, NASA/JPL <Thomas.Lockhart@jpl.nasa.gov>
  *  @date 1999-06-03
  *  Enhanced 21 Jun, 2006 Simon Massey <sma@prismtech.com>
  */
-//=============================================================================
 
 #include "ace/SString.h"
+#include <cstdlib>
+#include <cstring>
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/Time_Utilities.h"
 #include "tao/Endpoint.h"
@@ -27,7 +27,6 @@
 #include "ace/Argv_Type_Converter.h"
 #include "ace/OS_NS_ctype.h"
 
-//============================================================================
 namespace
 {
   CORBA::ORB_var orb;
@@ -44,7 +43,7 @@ namespace
   ACE_Time_Value
     rtt = ACE_Time_Value::zero; // relative roundtrip timeout for ctx
 
-  const CORBA::ULong MAX_COUNT_DEFAULT = 100;
+  constexpr CORBA::ULong MAX_COUNT_DEFAULT = 100;
   CORBA::ULong max_count = MAX_COUNT_DEFAULT;
 
   void list_context (const CosNaming::NamingContext_ptr,
@@ -53,11 +52,12 @@ namespace
 
   CORBA::Object_ptr set_rtt(CORBA::Object_ptr obj);
 
-  //==========================================================================
   class NestedNamingContexts
   {
   public:
-    static void add (const CosNaming::NamingContext_ptr nc)
+    NestedNamingContexts (NestedNamingContexts &&) = delete;
+    NestedNamingContexts &operator= (NestedNamingContexts &&) = delete;
+    static void add (CosNaming::NamingContext_ptr const nc)
     {
       (void) new NestedNamingContexts( nc ); // This is not a leak (see constructor)
     }
@@ -67,7 +67,7 @@ namespace
       delete pBottom;
     }
 
-    static size_t hasBeenSeen (const CosNaming::NamingContext_ptr nc)
+    static size_t hasBeenSeen (CosNaming::NamingContext_ptr const nc)
     {
       size_t level = 1;
       for (const NestedNamingContexts *pMyNode= pBottom;
@@ -75,53 +75,62 @@ namespace
            ++level, pMyNode= pMyNode->pNext)
         {
           if (pMyNode->pnc->_is_equivalent (nc))
-            return level; // Loops backwards this number of levels
+            {
+              return level; // Loops backwards this number of levels
+            }
         }
 
       return 0; // Not seen before
     }
 
   private:
-    static const NestedNamingContexts
-      *pBottom; // Our current lowest level
-    const CosNaming::NamingContext_ptr
+    static NestedNamingContexts const *pBottom; // Our current lowest level
+    CosNaming::NamingContext_ptr const
       pnc; // This level's Naming Context
-    const NestedNamingContexts
-      *const pNext; // Next highest level
+    NestedNamingContexts const *const pNext; // Next highest level
 
     NestedNamingContexts (const CosNaming::NamingContext_ptr nc)
       :pnc(nc), pNext(pBottom) // Adds the old list to this!
     {
       this->pBottom= this; // Doesn't leak this (it's the new start)
     }
-
     ~NestedNamingContexts ()
     {
       this->pBottom= this->pNext; // this node removed from list.
     }
-
     // Outlaw copying
-    NestedNamingContexts (const NestedNamingContexts &);
-    NestedNamingContexts &operator= (const NestedNamingContexts &);
+    NestedNamingContexts (NestedNamingContexts const &);
+    NestedNamingContexts &operator= (NestedNamingContexts const &);
   };
-  const NestedNamingContexts *NestedNamingContexts::pBottom= 0;
+  NestedNamingContexts const *NestedNamingContexts::pBottom= 0;
 
-  //==========================================================================
   void
   get_tag_name (CORBA::ULong tag, ACE_CString& tag_string)
   {
     if (tag == IOP::TAG_INTERNET_IOP)
-      tag_string = "IIOP";
+      {
+        tag_string = "IIOP";
+      }
     else if (tag == TAO_TAG_UIOP_PROFILE)
-      tag_string = "UIOP";
+      {
+        tag_string = "UIOP";
+      }
     else if (tag == TAO_TAG_SHMEM_PROFILE)
-      tag_string = "SHMEM";
+      {
+        tag_string = "SHMEM";
+      }
     else if (tag == TAO_TAG_DIOP_PROFILE)
-      tag_string = "DIOP";
+      {
+        tag_string = "DIOP";
+      }
     else if (tag == TAO_TAG_COIOP_PROFILE)
-      tag_string = "COIOP";
+      {
+        tag_string = "COIOP";
+      }
     else if (tag == TAO_TAG_SCIOP_PROFILE)
-      tag_string = "SCIOP";
+      {
+        tag_string = "SCIOP";
+      }
     else
       {
         char buffer[32]= {'\0'};
@@ -130,9 +139,8 @@ namespace
       }
   }
 
-  //==========================================================================
   void
-  display_endpoint_info (CORBA::Object_ptr obj, const size_t level)
+  display_endpoint_info (CORBA::Object_ptr obj, size_t const level)
   {
     TAO_Stub *stub = obj->_stubobj ();
     if (!stub)
@@ -165,7 +173,9 @@ namespace
     for (count= 0; count < level; ++count)
       ACE_DEBUG ((LM_DEBUG, "%C ", myTree));
     for (count= 0; count < sizeMyNode; ++count)
-      ACE_DEBUG ((LM_DEBUG, " "));
+      {
+        ACE_DEBUG ((LM_DEBUG, " "));
+      }
     ACE_DEBUG ((LM_DEBUG, " Protocol: %C\n",
                tag_name.c_str()));
 
@@ -173,21 +183,24 @@ namespace
     for (count= 0; count < level; ++count)
       ACE_DEBUG ((LM_DEBUG, "%C ", myTree));
     for (count= 0; count < sizeMyNode; ++count)
-      ACE_DEBUG ((LM_DEBUG, " "));
+      {
+        ACE_DEBUG ((LM_DEBUG, " "));
+      }
     char buf[256]= {'\0'};
     if (endpoint->addr_to_string (buf, sizeof(buf)-1u) < 0)
-      ACE_OS::strcpy( buf, "{Endpoint too long}" );
+    {
+      std::strcpy (buf, "{Endpoint too long}");
+    }
     ACE_DEBUG ((LM_DEBUG, " Endpoint: %C\n", buf));
   }
 
-  //==========================================================================
   // Display NS entries from a finite list.
   void
   show_chunk (const CosNaming::NamingContext_ptr nc,
               const CosNaming::BindingList &bl,
               size_t level)
   {
-    for (CORBA::ULong i = 0;
+    for (CORBA::ULong i {};
          i < bl.length ();
          ++i)
       {
@@ -198,9 +211,11 @@ namespace
                    bl[i].binding_name[0].id.in ()));
 
         if (bl[i].binding_name[0].kind[0])
-          ACE_DEBUG ((LM_DEBUG,
-                     " (Kind: %C)",
-                     bl[i].binding_name[0].kind.in ()));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                       " (Kind: %C)",
+                       bl[i].binding_name[0].kind.in ()));
+          }
 
         CosNaming::Name Name;
         Name.length (1);
@@ -225,35 +240,39 @@ namespace
               }
             catch (const CORBA::OBJECT_NOT_EXIST&)
               {
-                xc= 0;
+                xc = nullptr;
                 ACE_DEBUG ((LM_DEBUG, " {Destroyed}"));
               }
             catch (const CORBA::TRANSIENT&)
               {
-                 xc= 0;
+                 xc = nullptr;
                  ACE_DEBUG ((LM_DEBUG, " {Transient context IOR}"));
               }
             catch (const CORBA::TIMEOUT&)
               {
-                 xc= 0;
+                 xc = nullptr;
                  ACE_DEBUG ((LM_DEBUG, " {Operation on conext IOR timed out}"));
               }
 
-            if (const size_t backwards= NestedNamingContexts::hasBeenSeen (xc.in ()))
+            if (size_t const backwards= NestedNamingContexts::hasBeenSeen (xc.in ()))
               {
                 ACE_DEBUG ((LM_DEBUG, " (Binding Loop)\n"));
                 if (!noLoops)
                   {
-                    size_t count_binding;
+                    size_t count_binding {};
                     for (count_binding= 0; count_binding < (level - backwards); ++count_binding)
                       ACE_DEBUG ((LM_DEBUG, "%C ", myTree));
                     ACE_DEBUG ((LM_DEBUG, "^"));
                     size_t chars;
                     while (++count_binding < level)
                       for (chars= 0; chars <= sizeMyTree; ++chars)
-                        ACE_DEBUG ((LM_DEBUG, "-"));
+                        {
+                          ACE_DEBUG ((LM_DEBUG, "-"));
+                        }
                     for (chars= 0; chars < sizeMyNode; ++chars)
-                      ACE_DEBUG ((LM_DEBUG, "-"));
+                      {
+                        ACE_DEBUG ((LM_DEBUG, "-"));
+                      }
                     ACE_DEBUG ((LM_DEBUG, "^\n"));
                   }
               }
@@ -275,7 +294,9 @@ namespace
                       }
                   }
                 else
+                {
                   ACE_DEBUG ((LM_DEBUG, " {Max depth reached}\n"));
+                }
               }
           }
         // Mark this node as a reference
@@ -283,7 +304,9 @@ namespace
           {
             ACE_DEBUG ((LM_DEBUG, ": Object Reference"));
             if (CORBA::is_nil (obj.in ()))
+            {
               ACE_DEBUG ((LM_DEBUG, " {Null}"));
+            }
 
             if (showIOR)
               {
@@ -292,14 +315,17 @@ namespace
                 ACE_DEBUG ((LM_DEBUG, ": %C\n", str.in ()));
               }
             else if (CORBA::is_nil (obj.in ()))
-              ACE_DEBUG ((LM_DEBUG, "\n"));
+              {
+                ACE_DEBUG ((LM_DEBUG, "\n"));
+              }
             else
+            {
               display_endpoint_info (obj.in(), level);
+            }
           }
       }
   }
 
-  //==========================================================================
   void
   list_context (const CosNaming::NamingContext_ptr nc,
                 size_t level,
@@ -329,7 +355,6 @@ namespace
     NestedNamingContexts::remove ();
   }
 
-  //==========================================================================
   CORBA::Object_ptr
   set_rtt(CORBA::Object_ptr obj)
   {
@@ -358,11 +383,10 @@ namespace
   }
 } // end of local unnamed namespace
 
-//============================================================================
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int err = 0;
+  int err {};
 
   try
     {
@@ -375,9 +399,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         showNSonly = false;
       ACE_TCHAR kindsep = ACE_TEXT('.');
       ACE_TCHAR ctxsep[] = ACE_TEXT("/");
-      ACE_TCHAR *name = 0;
-      const ACE_TCHAR *const pname = argv[0];
-      const ACE_TCHAR *nameService = 0;
+      ACE_TCHAR *name {};
+      ACE_TCHAR const *const pname = argv[0];
+      ACE_TCHAR const *nameService = 0;
 
       if (0 < argc)
         {
@@ -409,7 +433,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           failed = true;
                         }
                       else
+                      {
                         nameService = *argv;
+                      }
                     }
                 }
               else if (0 == ACE_OS::strcmp (*argv, ACE_TEXT ("--nsior")))
@@ -423,7 +449,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       failed = true;
                     }
                   else
+                  {
                     showNSonly = true;
+                  }
                 }
               else if (0 == ACE_OS::strcmp(*argv, ACE_TEXT ("--ior")))
                 {
@@ -435,7 +463,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       failed = true;
                     }
                   else
+                  {
                     showIOR = true;
+                  }
                 }
               else if (0 == ACE_OS::strcmp (*argv, ACE_TEXT ("--ctxior")))
                 {
@@ -447,7 +477,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       failed = true;
                     }
                   else
+                  {
                     showCtxIOR = true;
+                  }
                 }
               else if (0 == ACE_OS::strcmp (*argv, ACE_TEXT ("--tree")))
                 {
@@ -468,7 +500,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           failed = true;
                         }
                       else
+                      {
                         myTree = ACE_TEXT_ALWAYS_CHAR (*argv);
+                      }
                     }
                 }
               else if (0 == ACE_OS::strcmp (*argv, ACE_TEXT ("--node")))
@@ -490,7 +524,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           failed = true;
                         }
                       else
+                      {
                         myNode = ACE_TEXT_ALWAYS_CHAR (*argv);
+                      }
                     }
                 }
               else if (0 == ACE_OS::strcmp(*argv, ACE_TEXT ("--noloops")))
@@ -503,7 +539,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       failed = true;
                     }
                   else
+                  {
                     noLoops = true;
+                  }
                 }
               else if (0 == ACE_OS::strcmp (*argv, ACE_TEXT ("--name")))
                 {
@@ -530,7 +568,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           failed = true;
                         }
                       else
+                      {
                         name = *argv;
+                      }
                     }
                 }
               else if (0 == ACE_OS::strcmp (*argv, ACE_TEXT ("--ctxsep")))
@@ -555,7 +595,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       failed = true;
                     }
                   else
+                  {
                     ctxsep[0] = (*argv)[0];
+                  }
                 }
               else if (0 == ACE_OS::strcmp (*argv, ACE_TEXT ("--kindsep")))
                 {
@@ -580,7 +622,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       failed = true;
                     }
                   else
+                  {
                     kindsep = (*argv)[0];
+                  }
                 }
               else if (0 == ACE_OS::strcmp(*argv, ACE_TEXT ("--max")))
                 {
@@ -604,7 +648,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       failed = true;
                     }
                   else
+                  {
                      maxDepth= ACE_OS::atoi (*argv);
+                  }
                 }
               else if (0 == ACE_OS::strcmp(*argv, ACE_TEXT ("--rtt")))
                 {
@@ -621,7 +667,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       failed = true;
                     }
                  else
+                 {
                    rtt.set (ACE_OS::atoi (*argv), 0);
+                 }
                 }
               else if (0 == ACE_OS::strcmp(*argv, ACE_TEXT ("--count")))
                 {
@@ -639,7 +687,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                     }
                  else
                     {
-                     CORBA::ULong count = ACE_OS::strtoul (ACE_TEXT_ALWAYS_CHAR (*argv), 0, 10);
+                     CORBA::ULong count = std::strtoul (ACE_TEXT_ALWAYS_CHAR (*argv), nullptr, 10);
                      if (count > 0)
                        {
                         max_count = count;
@@ -695,7 +743,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (nameService)
         obj = orb->string_to_object (nameService);
       else
+      {
         obj = orb->resolve_initial_references ("NameService");
+      }
 
       obj = set_rtt(obj.in ());
 
@@ -724,7 +774,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   the_name[index].kind= CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(++kind));
                 }
               the_name[index].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(cp));
-              name = 0; // way strtok works
+              name = nullptr; // way strtok works
             }
 
           // Now find this sub-context and replace the root with it.

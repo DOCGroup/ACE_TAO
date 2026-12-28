@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Any_Basic_Impl.h
- *
+ *  @file Any_Basic_Impl.h
  *  @authors  Carlos O'Ryan and Jeff Parsons
  */
-//=============================================================================
 
 #ifndef TAO_ANY_BASIC_IMPL_H
 #define TAO_ANY_BASIC_IMPL_H
@@ -37,25 +32,29 @@ namespace TAO
   class TAO_AnyTypeCode_Export Any_Basic_Impl : public Any_Impl
   {
   public:
+    Any_Basic_Impl () = delete;
     Any_Basic_Impl (CORBA::TypeCode_ptr,
                     void *value);
-
-    virtual ~Any_Basic_Impl ();
+    ~Any_Basic_Impl () override;
+    Any_Basic_Impl (Any_Basic_Impl const &) = delete;
+    Any_Basic_Impl (Any_Basic_Impl &&) = delete;
+    Any_Basic_Impl &operator= (Any_Basic_Impl const &) = delete;
+    Any_Basic_Impl &operator= (Any_Basic_Impl &&) = delete;
 
     static void insert (CORBA::Any &,
                         CORBA::TypeCode_ptr,
-                        const void *);
-    static CORBA::Boolean extract (const CORBA::Any &,
+                        void const *);
+    static CORBA::Boolean extract (CORBA::Any const &,
                                    CORBA::TypeCode_ptr,
                                    void *);
 
-    virtual CORBA::Boolean marshal_value (TAO_OutputCDR &);
+    CORBA::Boolean marshal_value (TAO_OutputCDR &) override;
 
     CORBA::Boolean demarshal_value (TAO_InputCDR &);
     CORBA::Boolean demarshal_value (TAO_InputCDR &,
                                     CORBA::Long);
 
-    virtual void _tao_decode (TAO_InputCDR &);
+    void _tao_decode (TAO_InputCDR &) override;
 
     static Any_Basic_Impl *create_empty (CORBA::TypeCode_ptr);
 

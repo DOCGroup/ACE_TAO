@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    connector_ami_exs.cpp
+ *  @file connector_ami_exs.cpp
  *
- *  Visitor generating code for AMI4CCM Connectors in the exec
+ *  @brief Visitor generating code for AMI4CCM Connectors in the exec
  *  impl source.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "connector.h"
 
@@ -18,9 +15,7 @@ be_visitor_connector_ami_exs::be_visitor_connector_ami_exs (
 {
 }
 
-be_visitor_connector_ami_exs::~be_visitor_connector_ami_exs ()
-{
-}
+be_visitor_connector_ami_exs::~be_visitor_connector_ami_exs () = default;
 
 int
 be_visitor_connector_ami_exs::visit_connector (be_connector *node)

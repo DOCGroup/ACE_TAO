@@ -1,21 +1,17 @@
-//=============================================================================
 /**
- *  @file    valuetype_obv_ch.cpp
+ *  @file valuetype_obv_ch.cpp
  *
- *  Visitor generating code for Valuetypes in the client header
+ *  @brief Visitor generating code for Valuetypes in the client header
  *  OBV_ class
  *  (see C++ mapping OMG 20.17)
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>
  *  @author based on interface_ch.cpp from Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "valuetype.h"
 
-// ******************************************************
 // Valuetype visitor for client header
-// ******************************************************
 
 be_visitor_valuetype_obv_ch::be_visitor_valuetype_obv_ch (
     be_visitor_context *ctx
@@ -24,9 +20,7 @@ be_visitor_valuetype_obv_ch::be_visitor_valuetype_obv_ch (
 {
 }
 
-be_visitor_valuetype_obv_ch::~be_visitor_valuetype_obv_ch ()
-{
-}
+be_visitor_valuetype_obv_ch::~be_visitor_valuetype_obv_ch () = default;
 
 // OBV_ class must be in OBV_ namespace.
 int
@@ -45,14 +39,14 @@ be_visitor_valuetype_obv_ch::visit_valuetype (be_valuetype *node)
   // OBV_ class maps only to a typedef if we are optimizing accessors.
   if (node->opt_accessor ())
     {
-      *os << be_nl_2 << "typedef " << node->full_name () << " ";
+      *os << be_nl_2 << "using ";
 
       if (!node->is_nested ())
         {
           *os << "OBV_";
         }
 
-      *os << node->local_name () << ";" << be_nl;
+      *os << node->local_name () << " = " << node->full_name () << ";" << be_nl;
     }
   else
     {
@@ -90,12 +84,11 @@ be_visitor_valuetype_obv_ch::visit_valuetype (be_valuetype *node)
       //     whatever there is.
       //
 
-      int i = 0;
-      AST_Type *inherited = nullptr;
+      int i {};
 
       for (; i < node->n_inherits (); ++i)
         {
-          inherited = node->inherits ()[i];
+          AST_Type * const inherited = node->inherits ()[i];
 
           // We need only concrete valuetypes.
           if (inherited->is_abstract ())
@@ -110,7 +103,7 @@ be_visitor_valuetype_obv_ch::visit_valuetype (be_valuetype *node)
           *os << inherited->full_name();
         }  // end of for loop
 
-      if (this->obv_need_ref_counter (node))
+      if (node->obv_need_ref_counter ())
         {
           *os << "," << be_nl;
 
@@ -139,12 +132,12 @@ be_visitor_valuetype_obv_ch::visit_valuetype (be_valuetype *node)
       // If we inherit from CORBA::Object and/or CORBA::AbstractBase
       // (in addition to CORBA::ValueBase) we have to add these
       // to avoid ambiguity.
-      if (node->n_supports () > 0)
+      if (node->obv_has_refcount_overrides ())
         {
           TAO_INSERT_COMMENT (os);
 
-          *os << be_nl_2 << "virtual void _add_ref ();" << be_nl;
-          *os << "virtual void _remove_ref ();";
+          *os << be_nl_2 << "void _add_ref () override;" << be_nl;
+          *os << "void _remove_ref () override;";
         }
 
       if (node->have_operation ())
@@ -158,7 +151,6 @@ be_visitor_valuetype_obv_ch::visit_valuetype (be_valuetype *node)
 
       *os << be_nl;
 
-      // Default constructor.
       if (! node->is_nested ())
         {
           *os << "OBV_";
@@ -185,57 +177,50 @@ be_visitor_valuetype_obv_ch::visit_valuetype (be_valuetype *node)
               << ");" << be_uidt;
         }
 
-      // Virtual destructor.
-      *os << be_nl << "virtual ~";
+      *os << be_nl << "~";
       if (! node->is_nested ())
         {
-          *os << "OBV_";
+        *os << "OBV_";
         }
-      *os << node->local_name () << " ();";
+      *os << node->local_name () << " () override;";
 
-      // Virtual _copy_value() only provided in OBV_* class when
-      // ::CORBA::DefaultValueRefCountBase has been included.
-      // The OBV_ class is concrete in this case and so requires
-      // a _copy_value definition.
-      // Otherwise, the end user derives from this abstract
-      // OBV_* class and it is up to them to provide the correct
-      // implimentation of the _copy_value() there.
-      if (this->obv_need_ref_counter (node))
+      // The generated OBV_ class provides _copy_value() when it has the
+      // generated reference counter. Otherwise application code provides it.
+      if (node->generates_obv_copy_value ())
         {
           *os << be_uidt_nl << be_nl << "public:" << be_idt_nl
-              << "virtual ::CORBA::ValueBase *_copy_value ();";
+              << "::CORBA::ValueBase *_copy_value () override;";
+        }
+      else if (node->inherits_obv_copy_value ())
+        {
+          *os << be_uidt_nl << be_nl << "public:" << be_idt_nl
+              << "::CORBA::ValueBase *_copy_value () override = 0;";
         }
 
       // Map fields to private data.
-      if (!node->opt_accessor ())
+      if (be_global->cdr_support ())
         {
-          if (be_global->cdr_support ())
-            {
-              *os << be_nl << be_uidt_nl << "protected:" << be_idt_nl;
+          *os << be_nl << be_uidt_nl << "protected:" << be_idt_nl;
 
-              *os << "virtual ::CORBA::Boolean" << be_nl
-                  << "_tao_marshal__" << node->flat_name()
-                  << " (TAO_OutputCDR &, TAO_ChunkInfo &) const;" << be_nl_2;
+          *os << "::CORBA::Boolean _tao_marshal__" << node->flat_name ()
+              << " (TAO_OutputCDR &, TAO_ChunkInfo &) const override;" << be_nl_2;
 
-              *os << "virtual ::CORBA::Boolean" << be_nl
-                  << "_tao_unmarshal__" << node->flat_name()
-                  << " (TAO_InputCDR &, TAO_ChunkInfo &);" << be_nl_2;
+          *os << "::CORBA::Boolean _tao_unmarshal__" << node->flat_name ()
+              << " (TAO_InputCDR &, TAO_ChunkInfo &) override;" << be_nl_2;
 
-              *os << "::CORBA::Boolean "
-                  << "_tao_marshal_state (TAO_OutputCDR &, TAO_ChunkInfo &) const;"
-                  << be_nl
-                  << "::CORBA::Boolean "
-                  << "_tao_unmarshal_state (TAO_InputCDR &, TAO_ChunkInfo &);"
-                  << be_nl
-                  << "virtual void "
-                  << "truncation_hook ();"
-                  << be_uidt_nl << be_nl;
-            }
-
-          *os << "private:" << be_idt;
-
-          this->gen_pd (node);
+          *os << "::CORBA::Boolean "
+              << "_tao_marshal_state (TAO_OutputCDR &, TAO_ChunkInfo &) const;"
+              << be_nl
+              << "::CORBA::Boolean "
+              << "_tao_unmarshal_state (TAO_InputCDR &, TAO_ChunkInfo &);"
+              << be_nl
+              << "void truncation_hook () override;"
+              << be_uidt_nl << be_nl;
         }
+
+      *os << "private:" << be_idt;
+
+      this->gen_pd (node);
 
       if (be_global->cdr_support ())
         {
@@ -271,7 +256,7 @@ be_visitor_valuetype_obv_ch::visit_field (be_field *node)
       be_visitor_context ctx (*this->ctx_);
       be_visitor_valuetype_field_ch visitor (&ctx);
 
-      visitor.setenclosings ("virtual ",";");
+      visitor.setenclosings ("", " override;");
 
       if (node->accept (&visitor) == -1)
         {
@@ -288,7 +273,7 @@ be_visitor_valuetype_obv_ch::visit_field (be_field *node)
 void
 be_visitor_valuetype_obv_ch::begin_public ()
 {
-  AST_Decl::NodeType nt = this->ctx_->node ()->node_type ();
+  AST_Decl::NodeType const nt = this->ctx_->node ()->node_type ();
 
   // These types are skipped in the OBV class.
   if (nt == AST_Decl::NT_attr || nt == AST_Decl::NT_op)

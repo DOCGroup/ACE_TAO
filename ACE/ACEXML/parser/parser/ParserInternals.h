@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    ParserInternals.h
- *
+ *  @file ParserInternals.h
  *  @author Krishnakumar B <kitty@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef _ACEXML_PARSER_INTERNALS_H_
 #define _ACEXML_PARSER_INTERNALS_H_
@@ -31,55 +26,30 @@ class ACEXML_PARSER_Export ACEXML_ParserInt
 public:
 #if defined (ACE_USES_WCHAR)
 
-  /**
-   * Check if a character @a c is a BaseChar. This method checks for the
-   * complete set of characters allowed when WCHAR support is enabled.
-   *
-   * @retval 1 if @a c is a valid XML Character, 0 otherwise.
-   */
-  static int isBasechar_i (const ACEXML_Char c);
+  /// @return true if @a c matches the XML BaseChar production, otherwise false.
+  static bool isBasechar_i (ACEXML_Char const c);
 
-  /**
-   * Check if a character @a c is a Ideographic. This method checks for the
-   * complete set of characters allowed when WCHAR support is enabled.
-   *
-   * @retval 1 if @a c is a valid XML Character, 0 otherwise.
-   */
-  static int isIdeographic_i (const ACEXML_Char c);
+  /// @return true if @a c matches the XML Ideographic production, otherwise false.
+  static bool isIdeographic_i (ACEXML_Char const c);
 
-  /**
-   * Check if a character @a c is a CombiningChar. This method checks for the
-   * complete set of characters allowed when WCHAR support is enabled.
-   *
-   * @retval 1 if @a c is a valid XML Character, 0 otherwise.
-   */
-  static int isCombiningchar_i (const ACEXML_Char c);
+  /// @return true if @a c matches the XML CombiningChar production, otherwise false.
+  static bool isCombiningchar_i (ACEXML_Char const c);
 
-  /**
-   * Check if a character @a c is a Digit. This method checks for the
-   * complete set of characters allowed when WCHAR support is enabled.
-   *
-   * @retval 1 if @a c is a valid XML Character, 0 otherwise.
-   */
-  static int isDigit_i (const ACEXML_Char c);
+  /// @return true if @a c matches the XML Digit production, otherwise false.
+  static bool isDigit_i (ACEXML_Char const c);
 
-  /**
-   * Check if a character @a c is an Extender. This method checks for the
-   * complete set of characters allowed when WCHAR support is enabled.
-   *
-   * @retval 1 if @a c is a valid XML Character, 0 otherwise.
-   */
-  static int isExtender_i (const ACEXML_Char c);
+  /// @return true if @a c matches the XML Extender production, otherwise false.
+  static bool isExtender_i (ACEXML_Char const c);
 
 #endif /* ACE_USES_WCHAR */
 
-  static const ACEXML_Char base_char_table_[256];
+  static ACEXML_Char const base_char_table_[256];
 
-  static const ACEXML_Char* predef_ent_[];
+  static ACEXML_Char const *predef_ent_[];
 
-  static const ACEXML_Char* predef_val_[];
+  static ACEXML_Char const *predef_val_[];
 
-  // Enum describing the position in a document when a reference occurs.
+  /// Enum describing the position in a document when a reference occurs.
   enum ReferenceState {
     IN_CONTENT,
     IN_ATT_VALUE,

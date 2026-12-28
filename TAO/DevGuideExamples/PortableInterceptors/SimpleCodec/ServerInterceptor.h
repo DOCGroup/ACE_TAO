@@ -10,26 +10,28 @@ class ServerInterceptor
 {
  public:
   ServerInterceptor (IOP::CodecFactory_var);
+  ~ServerInterceptor () override = default;
+  ServerInterceptor (ServerInterceptor const &) = delete;
+  ServerInterceptor (ServerInterceptor &&) = delete;
+  ServerInterceptor &operator= (ServerInterceptor const &) = delete;
+  ServerInterceptor &operator= (ServerInterceptor &&) = delete;
 
-  ~ServerInterceptor ();
+  char * name () override;
 
-  virtual char * name ();
+  void destroy () override;
 
-  virtual void destroy ();
+  void receive_request (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  virtual void receive_request (PortableInterceptor::ServerRequestInfo_ptr ri);
+  void receive_request_service_contexts (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  virtual void receive_request_service_contexts (
-                                                 PortableInterceptor::ServerRequestInfo_ptr ri);
+  void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  virtual void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri);
+  void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  virtual void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri);
-
-  virtual void send_other (PortableInterceptor::ServerRequestInfo_ptr ri);
+  void send_other (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
  private:
-  const char *myname_;
+  char const *myname_;
   IOP::Codec_var codec;
 };
 

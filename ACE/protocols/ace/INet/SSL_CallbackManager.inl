@@ -1,4 +1,3 @@
-// -*- C++ -*-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace ACE
@@ -7,7 +6,7 @@ namespace ACE
   {
 
     ACE_INLINE
-    const ACE_SSL_Context* SSL_CallbackManager::context () const
+    ACE_SSL_Context const* SSL_CallbackManager::context () const
       {
         return this->ssl_ctx_;
       }
@@ -23,7 +22,6 @@ namespace ACE
       {
         this->passwd_callback_.reset (cb);
       }
-
   }
 }
 

@@ -6,23 +6,22 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_ALLOC_HOOK_DEFINE(ACE_QOS_MANAGER)
 
-ACE_QoS_Manager::ACE_QoS_Manager ()
-{}
+ACE_QoS_Manager::ACE_QoS_Manager () = default;
 
-ACE_QoS_Manager::~ACE_QoS_Manager ()
-{}
+ACE_QoS_Manager::~ACE_QoS_Manager () = default;
 
-// Adds the given session to the list of session objects joined by
-// this socket.
-
+/// Adds the given session to the list of session objects joined by
+/// this socket.
 int
 ACE_QoS_Manager::join_qos_session (ACE_QoS_Session *qos_session)
 {
   if (this->qos_session_set ().insert (qos_session) != 0)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Error in adding a new session to the ")
-                       ACE_TEXT ("socket session set\n")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                            ACE_TEXT ("Error in adding a new session to the ")
+                            ACE_TEXT ("socket session set\n")),
+                           -1);
+    }
   return 0;
 }
 

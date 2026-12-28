@@ -3,31 +3,26 @@
 #include "tao/debug.h"
 #include "Events.h"
 
-
-/***************************************************************************/
-
 Event_StructuredPushConsumer::Event_StructuredPushConsumer (Events *test_client)
   : test_client_ (test_client)
 {
 }
 
 void
-Event_StructuredPushConsumer::push_structured_event (
-    const CosNotification::StructuredEvent & notification
-  )
+Event_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const & notification)
 {
-  int event_num;
+  int event_num {};
   notification.filterable_data[0].value >>= event_num;
 
   if (TAO_debug_level)
-    ACE_DEBUG ((LM_DEBUG,
-                "Received event# %d\n",
-                event_num));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Received event# %d\n",
+                  event_num));
+    }
 
   this->test_client_->on_event_received ();
 }
-
-/***************************************************************************/
 
 Event_StructuredPushSupplier::Event_StructuredPushSupplier (
     Events* test_client
@@ -36,19 +31,14 @@ Event_StructuredPushSupplier::Event_StructuredPushSupplier (
 {
 }
 
-Event_StructuredPushSupplier::~Event_StructuredPushSupplier ()
-{
-}
+Event_StructuredPushSupplier::~Event_StructuredPushSupplier () = default;
 
-/***************************************************************************/
 Events::Events ()
   : use_default_admin_ (0), event_count_ (5)
 {
 }
 
-Events::~Events ()
-{
-}
+Events::~Events () = default;
 
 int
 Events::init (int argc,
@@ -97,7 +87,7 @@ Events::init (int argc,
   this->consumer_->init (root_poa_.in ());
   this->consumer_->connect (this->consumer_admin_.in ());
 
-  Event_StructuredPushConsumer* consumer2 = 0;
+  Event_StructuredPushConsumer* consumer2 {};
   ACE_NEW_RETURN (consumer2,
                   Event_StructuredPushConsumer (this),
                   -1);
@@ -122,7 +112,7 @@ Events::parse_args (int argc,
 {
     ACE_Arg_Shifter arg_shifter (argc,
                                  argv);
-    const ACE_TCHAR *current_arg = 0;
+    ACE_TCHAR const *current_arg {};
 
     while (arg_shifter.is_anything_left ())
     {
@@ -167,7 +157,6 @@ Events::create_EC ()
                                                this->initial_admin_,
                                                id);
 
-  /****************************************************************/
   /*
   CosNotification::AdminProperties admin(2);
   admin.length (2);
@@ -185,7 +174,6 @@ Events::create_EC ()
   ec_->set_admin (admin);
   */
 
-  /****************************************************************/
   ACE_ASSERT (!CORBA::is_nil (this->ec_.in ()));
 }
 
@@ -195,9 +183,11 @@ Events::on_event_received ()
   ++this->result_count_;
 
   if (TAO_debug_level)
-    ACE_DEBUG ((LM_DEBUG,
-                "event count = #%d\n",
-                this->result_count_.value ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "event count = #%d\n",
+                  this->result_count_.value ()));
+    }
 
   if (this->result_count_ == 2 * this->event_count_)
     {
@@ -242,7 +232,7 @@ Events::run_test ()
 
   CORBA::Short prio = CosNotification::LowestPriority;
 
-  for (int i = 0; i < this->event_count_; ++i)
+  for (int i {}; i < this->event_count_; ++i)
     {
       event.filterable_data[0].value <<= (CORBA::Long)i;
 
@@ -282,8 +272,6 @@ Events::check_results ()
     }
 }
 
-/***************************************************************************/
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
@@ -303,19 +291,19 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       events.ORB_run();
     }
-  catch (const CORBA::Exception& se)
+  catch (CORBA::Exception const &se)
     {
       se._tao_print_exception ("Error: ");
       return 1;
     }
 
-  int status = 0;
+  int status {};
 
   try
     {
       status = events.check_results ();
     }
-  catch (const CORBA::Exception& se)
+  catch (CORBA::Exception const &se)
     {
       se._tao_print_exception ("Error: ");
       status = 1;

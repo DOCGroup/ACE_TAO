@@ -1,15 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file test_i.h
  *
- * Implementation header for the "test" IDL interface for the
+ * @brief Implementation header for the "test" IDL interface for the
  * "PortableInterceptor / ServantLocator" test.
  *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TEST_I_H
 #define TEST_I_H
@@ -27,17 +23,19 @@ class test_i
   : public virtual POA_test
 {
 public:
-  /// Constructor.
   test_i (CORBA::ORB_ptr orb);
+  test_i (test_i const &) = delete;
+  test_i &operator= (test_i const &) = delete;
+  test_i (test_i &&) = delete;
+  test_i &operator= (test_i &&) = delete;
 
-  virtual void op ();
+  void op () override;
 
   /// Shutdown the ORB.
-  virtual void shutdown ();
+  void shutdown () override;
 
 protected:
-  /// Destructor.
-  ~test_i ();
+  ~test_i () override = default;
 
 private:
   /// Pseudo-reference to the ORB.

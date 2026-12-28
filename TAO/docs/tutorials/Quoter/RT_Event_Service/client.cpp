@@ -1,4 +1,3 @@
-
 #include "Stock_Consumer.h"
 #include <orbsvcs/CosNamingC.h>
 #include <orbsvcs/Event_Utilities.h>
@@ -6,7 +5,7 @@
 #include "ace/OS_NS_string.h"
 #include "tao/Exception.h"
 
-int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     // First initialize the ORB, that will remove some arguments...
@@ -36,26 +35,28 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     RtecEventChannelAdmin::EventChannel_var ec =
       RtecEventChannelAdmin::EventChannel::_narrow (ec_object.in ());
 
-    ACE_ConsumerQOS_Factory qos;
-    qos.start_disjunction_group ();
+      ACE_ConsumerQOS_Factory qos;
+      qos.start_disjunction_group ();
 
     for (int i = 1; i != argc; ++i) {
       if (ACE_OS::strlen (argv[i]) < 4)
+      {
         continue;
+      }
 
-      CORBA::ULong type =
+      CORBA::ULong const type =
         ((int(argv[i][0]) << 24)
          | (int(argv[i][1]) << 16)
          | (int(argv[i][2]) << 8)
          | int(argv[i][3]));
 
-      qos.insert_type (type, 0);
-    }
+          qos.insert_type (type, 0);
+        }
 
-    Stock_Consumer stock_consumer_i;
-    stock_consumer_i.connect (ec.in (), qos.get_ConsumerQOS ());
+      Stock_Consumer stock_consumer_i;
+      stock_consumer_i.connect (ec.in (), qos.get_ConsumerQOS ());
 
-    orb->run ();
+      orb->run ();
 
     stock_consumer_i.disconnect ();
 

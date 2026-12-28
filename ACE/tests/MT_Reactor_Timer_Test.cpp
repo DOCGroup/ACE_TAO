@@ -1,22 +1,19 @@
-
-//=============================================================================
 /**
- *  @file    MT_Reactor_Timer_Test.cpp
+ *  @file MT_Reactor_Timer_Test.cpp
  *
- *    This is a simple test that illustrates the timer mechanism of
+ *    @brief This is a simple test that illustrates the timer mechanism of
  *    the reactor scheduling timers, handling expired timers and
  *    cancelling scheduled timers from multiple threads.  No command
  *    line arguments are needed to run the test.
  *
  *  @author Steve Huston <shuston@riverace.com>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "MT_Reactor_Timer_Test.h"
 #include "ace/ACE.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 
 #if defined (ACE_HAS_THREADS)
@@ -53,13 +50,13 @@ Time_Handler::setup ()
   ACE_Reactor *r = ACE_Reactor::instance ();
 
   this->timer_id_[2] = r->schedule_timer (this,
-                                          (const void *) 2,
+                                          reinterpret_cast<void const *> (2),
                                           ACE_Time_Value (3));
   this->timer_id_[3] = r->schedule_timer (this,
-                                          (const void *) 3,
+                                          reinterpret_cast<void const *> (3),
                                           ACE_Time_Value (4));
   this->timer_id_[4] = r->schedule_timer (this,
-                                          (const void *) 4,
+                                          reinterpret_cast<void const *> (4),
                                           ACE_Time_Value (5));
   return;
 }
@@ -75,8 +72,10 @@ Time_Handler::verify_results ()
   ACE_TEST_ASSERT (this->timer_id_[5] == Time_Handler::TIMER_FIRED);
   ACE_TEST_ASSERT (this->timer_id_[6] == Time_Handler::TIMER_FIRED);
 
-  for (int i = 7; i < Time_Handler::TIMER_SLOTS; i++)
-    ACE_TEST_ASSERT (this->timer_id_[i] == Time_Handler::TIMER_NOTSET);
+  for (int i = 7; i < Time_Handler::TIMER_SLOTS; ++i)
+    {
+      ACE_TEST_ASSERT (this->timer_id_[i] == Time_Handler::TIMER_NOTSET);
+    }
 
   return 0;
 }
@@ -90,21 +89,21 @@ Time_Handler::svc ()
   this->timer_id_[2] = Time_Handler::TIMER_CANCELLED;
 
   this->timer_id_[1] = r->schedule_timer(this,
-                                         (const void *) 1,
+                                         reinterpret_cast<void const *> (1),
                                          ACE_Time_Value (2));
   // This one may get the callback before we return, so serialize.
   this->lock_.acquire ();
   this->timer_id_[0] = r->schedule_timer(this,
-                                         (const void *) nullptr,
+                                         nullptr,
                                          ACE_Time_Value (0, -5));
   this->lock_.release ();
   ACE_OS::sleep(3);
 
   this->timer_id_[5] = r->schedule_timer(this,
-                                         (const void *)5,
+                                         reinterpret_cast<void const *> (5),
                                          ACE_Time_Value (10));
   this->timer_id_[6] = r->schedule_timer(this,
-                                         (const void *)6,
+                                         reinterpret_cast<void const *> (6),
                                          ACE_Time_Value (12));
 
   ACE_TEST_ASSERT (r->cancel_timer (this->timer_id_[4]) == 1);
@@ -119,10 +118,10 @@ Time_Handler::svc ()
 }
 
 int
-Time_Handler::handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg)
+Time_Handler::handle_timeout (ACE_Time_Value const &tv,
+                              void const *arg)
 {
-  long time_tag = static_cast <long> (reinterpret_cast <size_t> (arg));
+  long const time_tag = static_cast <long> (reinterpret_cast <size_t> (arg));
   ACE_UNUSED_ARG(tv);
 
   ACE_GUARD_RETURN (ACE_Thread_Mutex, id_lock, this->lock_, 0);
@@ -153,28 +152,36 @@ Dispatch_Count_Handler::Dispatch_Count_Handler ()
 
   // Initialize the pipe.
   if (this->pipe_.open () == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_Pipe::open")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_Pipe::open")));
+    }
   // Register the "read" end of the pipe.
   else if (r->register_handler (this->pipe_.read_handle (),
                                 this,
                                 ACE_Event_Handler::READ_MASK) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("register_handler")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("register_handler")));
+    }
   // Put something in our pipe and smoke it... ;-)
   else if (ACE::send (this->pipe_.write_handle (),
                       "z",
                       1) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("send")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("send")));
+    }
   // Call notify to prime the pump for this, as well.
   else if (r->notify (this) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("notify")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("notify")));
+    }
 }
 
 int
@@ -199,10 +206,12 @@ Dispatch_Count_Handler::handle_input (ACE_HANDLE h)
   this->input_seen_ = 1;
 
   if (ACE::recv (h, &c, 1) != 1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("recv")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("recv")),
+                        -1);
+    }
 
   ACE_TEST_ASSERT (c == 'z');
   ACE_DEBUG ((LM_DEBUG,
@@ -225,14 +234,14 @@ Dispatch_Count_Handler::handle_exception (ACE_HANDLE h)
 }
 
 int
-Dispatch_Count_Handler::handle_timeout (const ACE_Time_Value &tv,
-                                        const void *arg)
+Dispatch_Count_Handler::handle_timeout (ACE_Time_Value const &tv,
+                                        void const *arg)
 {
   ACE_UNUSED_ARG (tv);
 
   ++this->timers_fired_;
 
-  long value = static_cast <long> (reinterpret_cast <size_t> (arg));
+  long const value = static_cast <long> (reinterpret_cast <size_t> (arg));
 
   // This case just tests to make sure the Reactor is counting timer
   // expiration correctly.
@@ -287,26 +296,30 @@ run_main (int, ACE_TCHAR *[])
 
   Dispatch_Count_Handler callback;
 
-  for (int i = ACE_MAX_TIMERS; i > 0; i--)
+  for (int i = ACE_MAX_TIMERS; i > 0; --i)
     // Schedule a timeout to expire immediately.
-    if (r->schedule_timer (&callback,
-                           reinterpret_cast <const void *> (static_cast <size_t> (i)),
+    if (r->schedule_timer (std::addressof (callback),
+                           reinterpret_cast <void const *> (static_cast <size_t> (i)),
                            ACE_Time_Value (0)) == -1)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("schedule_timer")),
-                        1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("schedule_timer")),
+                          1);
+      }
 
   ACE_Time_Value no_waiting (0);
   size_t events = 0;
 
   while (true)
     {
-      int result = r->handle_events (no_waiting);
+      int const result = r->handle_events (no_waiting);
 
       // Timeout.
       if (result == 0)
+      {
         break;
+      }
 
       // Make sure there were no errors.
       ACE_TEST_ASSERT (result != -1);
@@ -359,7 +372,9 @@ run_main (int, ACE_TCHAR *[])
 
   status = other_thread.verify_results ();
   if (status != 0)
+  {
     test_result = 1;
+  }
 
 #else
   ACE_ERROR ((LM_INFO,

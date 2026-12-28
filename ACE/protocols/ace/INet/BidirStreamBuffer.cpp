@@ -1,5 +1,6 @@
 #ifndef ACE_IOS_BIDIR_STREAM_BUFFER_CPP
 #define ACE_IOS_BIDIR_STREAM_BUFFER_CPP
+#include <cstring>
 
 #include "ace/INet/BidirStreamBuffer.h"
 #include "ace/OS_Memory.h"
@@ -19,7 +20,7 @@ namespace ACE
       : bufsize_ (bufsz),
         mode_ (mode),
         stream_ (sh),
-        interceptor_ (0)
+        interceptor_ (nullptr)
       {
         this->stream_->add_reference ();
 
@@ -43,7 +44,10 @@ namespace ACE
     typename BasicBidirStreamBuffer<ACE_CHAR_T, STREAM_HANDLER, TR>::int_type
     BasicBidirStreamBuffer<ACE_CHAR_T, STREAM_HANDLER, TR>::overflow (int_type c)
       {
-        if (!(this->mode_ & ios_type::out)) return char_traits::eof ();
+        if (!(this->mode_ & ios_type::out))
+          {
+            return char_traits::eof ();
+          }
 
         if (c != char_traits::eof ())
         {
@@ -59,31 +63,43 @@ namespace ACE
     typename BasicBidirStreamBuffer<ACE_CHAR_T, STREAM_HANDLER, TR>::int_type
     BasicBidirStreamBuffer<ACE_CHAR_T, STREAM_HANDLER, TR>::underflow ()
       {
-        if (!(this->mode_ & ios_type::in)) return char_traits::eof ();
+        if (!(this->mode_ & ios_type::in))
+          {
+            return char_traits::eof ();
+          }
 
         if (this->gptr () && (this->gptr () < this->egptr ()))
-          return char_traits::to_int_type (*this->gptr ());
+          {
+            return char_traits::to_int_type (*this->gptr ());
+          }
 
         int putback = int (this->gptr () - this->eback ());
-        if (putback > 4) putback = 4;
+        if (putback > 4)
+          {
+            putback = 4;
+          }
 
-        ACE_OS::memmove (this->read_buffer_.get () + (4 - putback),
-                         this->gptr () - putback,
-                         putback * sizeof (char_type));
+        std::memmove (this->read_buffer_.get () + (4 - putback), this->gptr () - putback, putback * sizeof (char_type));
 
         if (this->interceptor_)
-          this->interceptor_->before_read (this->bufsize_ - 4);
+          {
+            this->interceptor_->before_read (this->bufsize_ - 4);
+          }
 
         int n = this->read_from_stream (this->read_buffer_.get () + 4,
                                         this->bufsize_ - 4);
 
         if (this->interceptor_)
-          this->interceptor_->after_read (this->read_buffer_.get () + 4, n);
+          {
+            this->interceptor_->after_read (this->read_buffer_.get () + 4, n);
+          }
 
         if (n <= 0)
           {
             if (this->interceptor_)
-              this->interceptor_->on_eof ();
+              {
+                this->interceptor_->on_eof ();
+              }
 
             return char_traits::eof ();
           }
@@ -102,13 +118,16 @@ namespace ACE
       {
         if (this->pptr () && this->pptr () > this->pbase ())
         {
-          if (this->flush_buffer () == -1) return -1;
+          if (this->flush_buffer () == -1)
+            {
+              return -1;
+            }
         }
         return 0;
       }
 
     template <class ACE_CHAR_T, class STREAM_HANDLER, class TR>
-    const STREAM_HANDLER&
+    STREAM_HANDLER const&
     BasicBidirStreamBuffer<ACE_CHAR_T, STREAM_HANDLER, TR>::stream () const
       {
         return *this->stream_;
@@ -118,11 +137,11 @@ namespace ACE
     void
     BasicBidirStreamBuffer<ACE_CHAR_T, STREAM_HANDLER, TR>::close_stream ()
       {
-        if (this->stream_ != 0)
+        if (this->stream_ != nullptr)
           {
             ACE_Errno_Guard eguard (errno);
             this->stream_->remove_reference ();
-            this->stream_ = 0;
+            this->stream_ = nullptr;
           }
       }
 
@@ -162,14 +181,14 @@ namespace ACE
     int
     BasicBidirStreamBuffer<ACE_CHAR_T, STREAM_HANDLER, TR>::read_from_stream (char_type* buffer, std::streamsize length)
       {
-        return this->stream_ == 0 ? 0 : this->stream_->read_from_stream (buffer, length, sizeof(char_type));
+        return this->stream_ == nullptr ? 0 : this->stream_->read_from_stream (buffer, length, sizeof(char_type));
       }
 
     template <class ACE_CHAR_T, class STREAM_HANDLER, class TR>
     int
-    BasicBidirStreamBuffer<ACE_CHAR_T, STREAM_HANDLER, TR>::write_to_stream (const char_type* buffer, std::streamsize length)
+    BasicBidirStreamBuffer<ACE_CHAR_T, STREAM_HANDLER, TR>::write_to_stream (char_type const* buffer, std::streamsize length)
       {
-        return this->stream_ == 0 ? 0 : this->stream_->write_to_stream (buffer, length, sizeof(char_type));
+        return this->stream_ == nullptr ? 0 : this->stream_->write_to_stream (buffer, length, sizeof(char_type));
       }
 
     template <class ACE_CHAR_T, class STREAM_HANDLER, class TR>
@@ -179,12 +198,16 @@ namespace ACE
         int n = int (this->pptr () - this->pbase ());
 
         if (this->interceptor_)
-          this->interceptor_->before_write (this->pbase (), n);
+          {
+            this->interceptor_->before_write (this->pbase (), n);
+          }
 
         int n_out = this->write_to_stream (this->pbase (), n);
 
         if (this->interceptor_)
-          this->interceptor_->after_write (n_out);
+          {
+            this->interceptor_->after_write (n_out);
+          }
 
         if (n_out == n)
         {
@@ -204,10 +227,7 @@ namespace ACE
       }
 
     template <class STREAM_HANDLER>
-    BidirStreamBuffer<STREAM_HANDLER>::~BidirStreamBuffer ()
-      {
-      }
-
+    BidirStreamBuffer<STREAM_HANDLER>::~BidirStreamBuffer () = default;
   }
 }
 

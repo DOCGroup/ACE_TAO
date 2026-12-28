@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   EC_ObserverStrategy.h
- *
+ *  @file EC_ObserverStrategy.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *  @author Johnny Willemsen (jwillemsen@remedy.nl)
  *  @author Kees van Marle (kvmarle@remedy.nl)
@@ -57,7 +54,6 @@ class TAO_EC_ProxyPushSupplier;
 class TAO_RTEvent_Serv_Export TAO_EC_ObserverStrategy
 {
 public:
-  /// Destructor
   virtual ~TAO_EC_ObserverStrategy ();
 
   /// The basic methods to support the EC strategies.
@@ -77,8 +73,6 @@ public:
   virtual void disconnected (TAO_EC_ProxyPushSupplier*) = 0;
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_EC_Null_ObserverStrategy
  *
@@ -90,21 +84,18 @@ public:
 class TAO_RTEvent_Serv_Export TAO_EC_Null_ObserverStrategy : public TAO_EC_ObserverStrategy
 {
 public:
-  /// Constructor
   TAO_EC_Null_ObserverStrategy ();
 
   // = The TAO_EC_ObserverStrategy methods.
   virtual RtecEventChannelAdmin::Observer_Handle
-      append_observer (RtecEventChannelAdmin::Observer_ptr);
+      append_observer (RtecEventChannelAdmin::Observer_ptr) override;
   virtual void remove_observer (
-                        RtecEventChannelAdmin::Observer_Handle);
-  virtual void connected (TAO_EC_ProxyPushConsumer*);
-  virtual void disconnected (TAO_EC_ProxyPushConsumer*);
-  virtual void connected (TAO_EC_ProxyPushSupplier*);
-  virtual void disconnected (TAO_EC_ProxyPushSupplier*);
+                        RtecEventChannelAdmin::Observer_Handle) override;
+  virtual void connected (TAO_EC_ProxyPushConsumer*) override;
+  virtual void disconnected (TAO_EC_ProxyPushConsumer*) override;
+  virtual void connected (TAO_EC_ProxyPushSupplier*) override;
+  virtual void disconnected (TAO_EC_ProxyPushSupplier*) override;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_EC_Basic_ObserverStrategy
@@ -125,22 +116,19 @@ class TAO_RTEvent_Serv_Export TAO_EC_Basic_ObserverStrategy :
   public TAO_EC_ObserverStrategy
 {
 public:
-  /// Constructor
   TAO_EC_Basic_ObserverStrategy (TAO_EC_Event_Channel_Base* ec,
                                  ACE_Lock* lock);
-
-  /// Destructor
-  virtual ~TAO_EC_Basic_ObserverStrategy ();
+  virtual ~TAO_EC_Basic_ObserverStrategy () override;
 
   // = The TAO_EC_ObserverStrategy methods.
   virtual RtecEventChannelAdmin::Observer_Handle
-      append_observer (RtecEventChannelAdmin::Observer_ptr);
+      append_observer (RtecEventChannelAdmin::Observer_ptr) override;
   virtual void remove_observer (
-                        RtecEventChannelAdmin::Observer_Handle);
-  virtual void connected (TAO_EC_ProxyPushConsumer*);
-  virtual void disconnected (TAO_EC_ProxyPushConsumer*);
-  virtual void connected (TAO_EC_ProxyPushSupplier*);
-  virtual void disconnected (TAO_EC_ProxyPushSupplier*);
+                        RtecEventChannelAdmin::Observer_Handle) override;
+  virtual void connected (TAO_EC_ProxyPushConsumer*) override;
+  virtual void disconnected (TAO_EC_ProxyPushConsumer*) override;
+  virtual void connected (TAO_EC_ProxyPushSupplier*) override;
+  virtual void disconnected (TAO_EC_ProxyPushSupplier*) override;
 
   /**
    * @struct Observer_Entry
@@ -169,20 +157,21 @@ public:
 
   struct Header_Compare
   {
-    int operator () (const RtecEventComm::EventHeader& lhs,
-                     const RtecEventComm::EventHeader& rhs) const;
+    int operator () (RtecEventComm::EventHeader const & lhs, RtecEventComm::EventHeader const & rhs) const;
   };
 
-  typedef ACE_Map_Manager<RtecEventChannelAdmin::Observer_Handle,Observer_Entry,ACE_Null_Mutex> Observer_Map;
-  typedef ACE_Map_Iterator<RtecEventChannelAdmin::Observer_Handle,Observer_Entry,ACE_Null_Mutex> Observer_Map_Iterator;
+  using Observer_Map =
+    ACE_Map_Manager<RtecEventChannelAdmin::Observer_Handle, Observer_Entry, ACE_Null_Mutex>;
+  using Observer_Map_Iterator =
+    ACE_Map_Iterator<RtecEventChannelAdmin::Observer_Handle, Observer_Entry, ACE_Null_Mutex>;
 
-
-  typedef ACE_RB_Tree<RtecEventComm::EventHeader,int,Header_Compare,ACE_Null_Mutex> Headers;
-  typedef ACE_RB_Tree_Iterator<RtecEventComm::EventHeader,int,Header_Compare,ACE_Null_Mutex> HeadersIterator;
+  using Headers = ACE_RB_Tree<RtecEventComm::EventHeader, int, Header_Compare, ACE_Null_Mutex>;
+  using HeadersIterator =
+    ACE_RB_Tree_Iterator<RtecEventComm::EventHeader, int, Header_Compare, ACE_Null_Mutex>;
 
 protected:
   /// Helpers.
-  //@{
+  /// @{
   /// Recompute EC consumer subscriptions and send them out to all observers.
   virtual void consumer_qos_update (TAO_EC_ProxyPushSupplier *supplier);
 
@@ -197,7 +186,7 @@ protected:
   /// Copies all current observers into an array and passes it
   /// back to the caller through @a lst.  Returns the size of the array.
   int create_observer_list (RtecEventChannelAdmin::Observer_var *&lst);
-  //@}
+  /// @}
 
 protected:
   /// The event channel.
@@ -214,8 +203,6 @@ protected:
   Observer_Map observers_;
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_EC_Reactive_ObserverStrategy
  *
@@ -229,28 +216,25 @@ protected:
  * the observer list.
  *
  * <H2>Memory Management</H2>
- * It assumes ownership of the <lock>, but not of the
+ * It assumes ownership of the @c lock, but not of the
  * Event_Channel.
  */
 class TAO_RTEvent_Serv_Export TAO_EC_Reactive_ObserverStrategy :
   public TAO_EC_Basic_ObserverStrategy
 {
 public:
-  /// Constructor
   TAO_EC_Reactive_ObserverStrategy (TAO_EC_Event_Channel_Base* ec,
                                     ACE_Lock* lock);
-
-  /// Destructor
-  virtual ~TAO_EC_Reactive_ObserverStrategy ();
+  virtual ~TAO_EC_Reactive_ObserverStrategy () override;
 
 protected:
   /// Helpers.
-  //@{
+  /// @{
   /// Recompute EC consumer subscriptions and send them out to all observers.
-  virtual void consumer_qos_update (TAO_EC_ProxyPushSupplier *supplier);
+  virtual void consumer_qos_update (TAO_EC_ProxyPushSupplier *supplier) override;
 
   /// Recompute EC supplier publications and send them out to all observers.
-  virtual void supplier_qos_update (TAO_EC_ProxyPushConsumer *consumer);
+  virtual void supplier_qos_update (TAO_EC_ProxyPushConsumer *consumer) override;
 
   /**
    * Copies all current observers into a map and passes it
@@ -261,34 +245,28 @@ protected:
 
   /// The observer doesn't exist anymore
   void observer_not_exists (Observer_Entry& observer);
-  //@}
+  /// @}
 };
-
-// ****************************************************************
 
 class TAO_EC_Accumulate_Supplier_Headers :
   public TAO_ESF_Worker<TAO_EC_ProxyPushSupplier>
 {
 public:
-  /// Constructor
   TAO_EC_Accumulate_Supplier_Headers (TAO_EC_Basic_ObserverStrategy::Headers &headers);
 
-  virtual void work (TAO_EC_ProxyPushSupplier *supplier);
+  virtual void work (TAO_EC_ProxyPushSupplier *supplier) override;
 
 private:
   TAO_EC_Basic_ObserverStrategy::Headers &headers_;
 };
 
-// ****************************************************************
-
 class TAO_EC_Accumulate_Consumer_Headers :
   public TAO_ESF_Worker<TAO_EC_ProxyPushConsumer>
 {
 public:
-  /// Constructor
   TAO_EC_Accumulate_Consumer_Headers (TAO_EC_Basic_ObserverStrategy::Headers &headers);
 
-  virtual void work (TAO_EC_ProxyPushConsumer *consumer);
+  virtual void work (TAO_EC_ProxyPushConsumer *consumer) override;
 
 private:
   TAO_EC_Basic_ObserverStrategy::Headers &headers_;

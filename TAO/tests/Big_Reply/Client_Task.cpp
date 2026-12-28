@@ -1,6 +1,4 @@
-
 #include "Client_Task.h"
-
 
 Client_Task::Client_Task (Test::Big_Reply_ptr reply_gen,
                           int event_count,
@@ -8,7 +6,6 @@ Client_Task::Client_Task (Test::Big_Reply_ptr reply_gen,
   : ACE_Task_Base (thr_mgr)
   , reply_gen_ (Test::Big_Reply::_duplicate (reply_gen))
   , event_count_ (event_count)
-
 {
 }
 
@@ -26,13 +23,13 @@ Client_Task::svc ()
   // Now get the big replies..
   try
     {
-      for (int i = 0; i != this->event_count_; ++i)
+      for (int i {}; i != this->event_count_; ++i)
         {
           Test::Octet_Seq_var dummy =
           this->reply_gen_->get_big_reply ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception Caught\n");
       return -1;
@@ -52,13 +49,13 @@ Client_Task::validate_connection ()
   // exceptions that are expected (see bug 189 on why it is so). We
   // could use a a validate_connection for it . But we want this test
   // to work with Minimum CORBA builds too..
-  for (int i = 0; i != 100; ++i)
+  for (int i {}; i != 100; ++i)
     {
       try
         {
           this->reply_gen_->ping ();
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const &)
         {
         }
     }

@@ -1,26 +1,18 @@
-
-//=============================================================================
 /**
- *  @file    helper.cpp
+ *  @file helper.cpp
  *
- *  Defines a helper class that can generate values for the parameters used
+ *  @brief Defines a helper class that can generate values for the parameters used
  *  for the Param_Test example
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include "ace/OS_NS_ctype.h"
 
-const CORBA::ULong TEST_BUFSIZE = 128;
+CORBA::ULong const TEST_BUFSIZE = 128;
 
 Generator::Generator ()
-{
-}
-
-Generator::~Generator ()
 {
 }
 
@@ -45,17 +37,17 @@ Generator::gen_string ()
 char *
 Generator::gen_string (int max_length)
 {
-  CORBA::ULong len = (CORBA::ULong) (::ACE_OS::rand () % max_length);
+  CORBA::ULong const len = (CORBA::ULong) (::ACE_OS::rand () % max_length);
   char *buf = CORBA::string_alloc (len);
   CORBA::ULong i = 0;
 
   while (i < len)
     {
-      int c = ACE_OS::rand () % 128;
+      int const c = ACE_OS::rand () % 128;
       if (ACE_OS::ace_isprint (c) && !ACE_OS::ace_isspace (c))
         {
           buf [i] = c;
-          i++;
+          ++i;
         }
     }
 
@@ -72,18 +64,17 @@ Generator::gen_wstring ()
 CORBA::WChar *
 Generator::gen_wstring (int max_length)
 {
-  CORBA::ULong len = (CORBA::ULong) (::ACE_OS::rand () % max_length);
+  CORBA::ULong const len = (CORBA::ULong) (::ACE_OS::rand () % max_length);
   CORBA::WChar *buf = CORBA::wstring_alloc (len);
   CORBA::ULong i = 0;
-  CORBA::WChar limit =
-    ACE_OutputCDR::wchar_maxbytes() == 1 ? ACE_OCTET_MAX : ACE_WCHAR_MAX;
+  CORBA::WChar const limit = ACE_OutputCDR::wchar_maxbytes() == 1 ? ACE_OCTET_MAX : ACE_WCHAR_MAX;
   while (i < len)
     {
-      CORBA::WChar wc = ACE_OS::rand () % limit;
+      CORBA::WChar const wc = ACE_OS::rand () % limit;
       if (wc)
         {
           buf[i] = wc;
-          i++;
+          ++i;
         }
     }
 

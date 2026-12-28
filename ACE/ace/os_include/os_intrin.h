@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_intrin.h
- *
- *  Intrinsic methods
- *
+ *  @file os_intrin.h
+ *  @brief Intrinsic methods
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_INTRIN_H
 #define ACE_OS_INCLUDE_OS_INTRIN_H

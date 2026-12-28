@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file PolicyFactory.h
- *
- * Implementation header for the test policy factory.
- *
+ * @brief Implementation header for the test policy factory.
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef POLICY_FACTORY_H
 #define POLICY_FACTORY_H
@@ -47,12 +41,11 @@ public:
    * virtual in the abstract base class.  They are the canonical
    * methods required for all PolicyFactory sub-classes.
    */
-  //@{
+  /// @{
   /// Construct a Test::Policy object as a test.
-  virtual CORBA::Policy_ptr create_policy (CORBA::PolicyType type,
-                                           const CORBA::Any & value);
+  CORBA::Policy_ptr create_policy (CORBA::PolicyType type, CORBA::Any const &value) override;
 
-  //@}
+  /// @}
 };
 
 #if defined(_MSC_VER)

@@ -1,7 +1,5 @@
-/* -*- C++ -*- */
 /**
  *  @file CosNotify_Initializer.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -27,7 +25,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Notify_Serv_Export TAO_Notify_CosNotify_Initializer
 {
 public:
-  /// Constructor
   TAO_Notify_CosNotify_Initializer ();
 };
 

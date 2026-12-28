@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    cdr_op_cs.cpp
+ *  @file cdr_op_cs.cpp
  *
- *  Concrete visitor for valuetypes.
+ *  @brief Concrete visitor for valuetypes.
  *  This one provides code generation for the CDR operators.
  *
  *  @author Boris Kolpackov <bosk@ipmce.ru> based on code from Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de> based on code from Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "valuetype.h"
 
@@ -19,9 +16,7 @@ be_visitor_valuetype_cdr_op_cs::be_visitor_valuetype_cdr_op_cs (
 {
 }
 
-be_visitor_valuetype_cdr_op_cs::~be_visitor_valuetype_cdr_op_cs ()
-{
-}
+be_visitor_valuetype_cdr_op_cs::~be_visitor_valuetype_cdr_op_cs () = default;
 
 int
 be_visitor_valuetype_cdr_op_cs::visit_valuetype (be_valuetype *node)
@@ -66,7 +61,7 @@ be_visitor_valuetype_cdr_op_cs::visit_valuetype (be_valuetype *node)
   *os << "::CORBA::Boolean" << be_nl
       << "operator<< (" << be_idt << be_idt_nl
       << "TAO_OutputCDR &strm," << be_nl
-      << "const " << node->full_name ()
+      << node->full_name () << " const"
       << " *_tao_valuetype)" << be_uidt
       << be_uidt_nl
       << "{" << be_idt_nl;

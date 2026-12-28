@@ -3,7 +3,7 @@
 #include "UpdateableServerInfo.h"
 
 UpdateableServerInfo::UpdateableServerInfo (const Repository_Ptr& repo,
-                                            const ACE_CString& name,
+                                            ACE_CString const& name,
                                             int pid)
 : repo_(repo),
   si_(repo->get_active_server (name,pid)),
@@ -20,12 +20,12 @@ UpdateableServerInfo::UpdateableServerInfo (const Repository_Ptr& repo,
 {
   if (reset_start_count)
     {
-      needs_update_ = repo_.get() != 0;
+      needs_update_ = repo_.get () != nullptr;
       si_->active_info ()->start_count_ = 0;
     }
 }
 
-UpdateableServerInfo::UpdateableServerInfo (UpdateableServerInfo& other)
+UpdateableServerInfo::UpdateableServerInfo (UpdateableServerInfo &other)
   :repo_ (other.repo_),
    si_ (other.si_),
    needs_update_(other.needs_update_)
@@ -55,7 +55,9 @@ void
 UpdateableServerInfo::update_repo ()
 {
   if (!needs_update_)
+  {
     return;
+  }
 
   needs_update_ = false;
   int err = repo_->update_server (si_);
@@ -82,11 +84,10 @@ UpdateableServerInfo::operator* () const
   return *(si_.get());
 }
 
-
 const Server_Info_Ptr&
 UpdateableServerInfo::edit (bool active)
 {
-  needs_update_ = active && repo_.get() != 0;
+  needs_update_ = active && repo_.get () != nullptr;
   return si_;
 }
 

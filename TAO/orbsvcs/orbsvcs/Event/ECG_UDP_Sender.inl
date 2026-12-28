@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "ace/Null_Mutex.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -40,7 +39,6 @@ TAO_ECG_UDP_Sender::get_local_addr (ACE_INET_Addr& addr)
 {
   return this->cdr_sender_.get_local_addr (addr);
 }
-//***************************************************************************
 
 ACE_INLINE
 TAO_ECG_UDP_Sender_Disconnect_Command::
@@ -60,7 +58,7 @@ TAO_ECG_UDP_Sender_Disconnect_Command (
 ACE_INLINE
 TAO_ECG_UDP_Sender_Disconnect_Command::
 TAO_ECG_UDP_Sender_Disconnect_Command (
-                              const TAO_ECG_UDP_Sender_Disconnect_Command & rhs)
+                              TAO_ECG_UDP_Sender_Disconnect_Command const & rhs)
   : proxy_ (RtecEventChannelAdmin::ProxyPushSupplier::_duplicate
             (rhs.proxy_.in ()))
 {
@@ -68,7 +66,7 @@ TAO_ECG_UDP_Sender_Disconnect_Command (
 
 ACE_INLINE TAO_ECG_UDP_Sender_Disconnect_Command &
 TAO_ECG_UDP_Sender_Disconnect_Command::operator= (
-                             const TAO_ECG_UDP_Sender_Disconnect_Command & rhs)
+                             TAO_ECG_UDP_Sender_Disconnect_Command const & rhs)
 {
   this->proxy_ =
     RtecEventChannelAdmin::ProxyPushSupplier::_duplicate (rhs.proxy_.in ());

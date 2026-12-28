@@ -1,8 +1,6 @@
-// -*- C++ -*-
 // File: Sig_List.h
 
 // Author: Phil Mesnier
-
 
 #ifndef _SIG_LIST_H_
 #define _SIG_LIST_H_
@@ -20,16 +18,20 @@ class Sig_List {
 public:
   Sig_List (int cap = 500);
   ~Sig_List ();
-  void add (const ACE_CString &s);
-  void add (const Sig_List &other);
+  Sig_List (Sig_List const &) = delete;
+  Sig_List (Sig_List &&) = delete;
+  Sig_List &operator= (Sig_List const &) = delete;
+  Sig_List &operator= (Sig_List &&) = delete;
+  void add (ACE_CString const &s);
+  void add (Sig_List const &other);
   void remove (const Signature &s);
   void remove_current ();
 
-  int index_of (const Signature *s);
-  int index_of (const ACE_CString &s);
+  int index_of (Signature const *s);
+  int index_of (ACE_CString const &s);
   int hasmore();
-  const Signature *first();
-  const Signature *next();
+  Signature const *first();
+  Signature const *next();
 
   int modified ();
   int size();
@@ -42,6 +44,5 @@ private:
   int modified_;
   Signature ** array_;
 };
-
 
 #endif /* _SIG_LIST_H_ */

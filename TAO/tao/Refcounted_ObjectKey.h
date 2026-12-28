@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file Refcounted_ObjectKey.h
- *
  *  @author Balachandran Natarajan <bala@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_REFCOUNTED_OBJECTKEY_H
 #define TAO_REFCOUNTED_OBJECTKEY_H
@@ -38,16 +33,19 @@ namespace TAO
   class TAO_Export Refcounted_ObjectKey
   {
   public:
-    /// Constructor
-    Refcounted_ObjectKey (const ObjectKey &ref);
+    Refcounted_ObjectKey () = delete;
+    Refcounted_ObjectKey (Refcounted_ObjectKey const &) = delete;
+    Refcounted_ObjectKey &operator= (Refcounted_ObjectKey const &) = delete;
+    Refcounted_ObjectKey (Refcounted_ObjectKey &&) = delete;
+    Refcounted_ObjectKey &operator= (Refcounted_ObjectKey &&) = delete;
+    Refcounted_ObjectKey (ObjectKey const &ref);
 
     /// Accessor for the underlying ObjectKey.
-    const ObjectKey &object_key () const;
+    ObjectKey const &object_key () const;
 
   protected:
     friend class ObjectKey_Table;
 
-    /// Protected destructor
     ~Refcounted_ObjectKey ();
 
     /// Methods for incrementing refcount.
@@ -62,7 +60,7 @@ namespace TAO
     ObjectKey object_key_;
 
     /// The refcount on the object key..
-    CORBA::ULong refcount_;
+    CORBA::ULong refcount_ {};
   };
 }
 

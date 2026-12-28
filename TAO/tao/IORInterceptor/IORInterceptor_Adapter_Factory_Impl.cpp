@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/IORInterceptor/IORInterceptor_Adapter_Impl.h"
 #include "tao/IORInterceptor/IORInterceptor_Adapter_Factory_Impl.h"
 
@@ -6,24 +5,18 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_IORInterceptor_Adapter_Factory_Impl::~
-  TAO_IORInterceptor_Adapter_Factory_Impl ()
-{
-}
+TAO_IORInterceptor_Adapter_Factory_Impl::~TAO_IORInterceptor_Adapter_Factory_Impl () = default;
 
 TAO_IORInterceptor_Adapter *
 TAO_IORInterceptor_Adapter_Factory_Impl::create ()
 {
-  TAO_IORInterceptor_Adapter_Impl *nia = 0;
+  TAO_IORInterceptor_Adapter_Impl *nia {};
   ACE_NEW_THROW_EX (nia,
                     TAO_IORInterceptor_Adapter_Impl (),
                     CORBA::NO_MEMORY ());
 
   return nia;
 }
-
-
-// *********************************************************************
 
 // Initialization and registration of dynamic service object.
 

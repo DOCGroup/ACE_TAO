@@ -23,10 +23,6 @@ ServerApp::ServerApp()
 }
 
 
-ServerApp::~ServerApp()
-{
-}
-
 
 int
 ServerApp::run (int argc, ACE_TCHAR* argv[])
@@ -37,16 +33,16 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   // * Raises -1 if problems are encountered.
   // * Returns 1 if the usage statement was explicitly requested.
   // * Returns 0 otherwise.
-  int result = this->parse_args (argc, argv);
+  int const result = this->parse_args (argc, argv);
   if (result != 0)
     {
       return result;
     }
 
-  TheOrbShutdownTask::instance()->orb (orb.in ());
+  TheOrbShutdownTask::instance ()->orb (orb.in ());
 
   CORBA::Object_var obj
-    = orb->resolve_initial_references("RootPOA");
+    = orb->resolve_initial_references ("RootPOA");
 
   if (CORBA::is_nil(obj.in()))
     {
@@ -56,7 +52,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
     }
 
   PortableServer::POA_var root_poa
-    = PortableServer::POA::_narrow(obj.in());
+    = PortableServer::POA::_narrow (obj.in ());
 
   if (CORBA::is_nil(root_poa.in()))
     {
@@ -66,7 +62,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
     }
 
   PortableServer::POAManager_var poa_manager
-    = root_poa->the_POAManager();
+    = root_poa->the_POAManager ();
 
   // Create the child POA.
   CORBA::PolicyList policies(1);
@@ -122,18 +118,18 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   ACE_DEBUG((LM_DEBUG,
              "(%P|%t) ServerApp is ready.\n"));
 
-  // If the num_orb_threads_ is exactly one, then just use the current
+  // If num_orb_threads is exactly one, then just use the current
   // (mainline) thread to run the ORB event loop.
   if (this->num_orb_threads_ == 1)
     {
-      // Since the num_orb_threads_ is exactly one, we just use the current
+      // Since num_orb_threads is exactly one, we just use the current
       // (mainline) thread to run the ORB event loop.
       orb->run();
     }
   else
     {
-      // The num_orb_threads_ is greater than 1, so we will use an OrbTask
-      // (active object) to run the ORB event loop in (num_orb_threads_ - 1)
+      // num_orb_threads is greater than 1, so we will use an OrbTask
+      // (active object) to run the ORB event loop in (num_orb_threads - 1)
       // threads.  We use the current (mainline) thread as the other thread
       // running the ORB event loop.
       OrbTask orb_task(orb.in(), this->num_orb_threads_ - 1);
@@ -171,7 +167,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
              "(%P|%t) ServerApp is destroying the Root POA.\n"));
 
   // Tear-down the root poa and orb.
-  root_poa->destroy(1, 1);
+  root_poa->destroy(true, true);
 
   ACE_DEBUG((LM_DEBUG,
              "(%P|%t) ServerApp is destroying the ORB.\n"));
@@ -184,13 +180,12 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   return 0;
 }
 
-
 int
-ServerApp::parse_args(int argc, ACE_TCHAR* argv[])
+ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 {
   this->exe_name_ = argv[0];
 
-  ACE_Get_Opt get_opts(argc, argv, ACE_TEXT("p:s:c:t:l:d:n:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("p:s:c:t:l:d:n:"));
 
   int c;
   int tmp;
@@ -312,7 +307,6 @@ ServerApp::parse_args(int argc, ACE_TCHAR* argv[])
 
   return 0;
 }
-
 
 void
 ServerApp::usage_statement()

@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 #ifndef GATEWAY_EC_H
 #define GATEWAY_EC_H
 
@@ -20,8 +19,11 @@
 class ECMcastTests_Export Gateway_EC
 {
 public:
-  /// Constructor.
   Gateway_EC ();
+  Gateway_EC (Gateway_EC const&) = delete;
+  Gateway_EC (Gateway_EC&&) = delete;
+  Gateway_EC& operator= (Gateway_EC const&) = delete;
+  Gateway_EC& operator= (Gateway_EC&&) = delete;
 
   /// Run the server.
   /// Valid arguments: [-i ior_filename].
@@ -29,12 +31,12 @@ public:
 
 private:
   /// Helpers.
-  //@{
+  /// @{
   int parse_args (int argc, ACE_TCHAR *argv[]);
-  int check_for_nil (CORBA::Object_ptr obj, const char *message);
+  int check_for_nil (CORBA::Object_ptr obj, char const* message);
   void write_ior_file (CORBA::ORB_ptr orb,
                        RtecEventChannelAdmin::EventChannel_ptr ec);
-  //@}
+  /// @}
 
   /// Event Channel ior is written to this file.
   /// Default is "gateway-ec.ior", which can be overridden with the "-i"

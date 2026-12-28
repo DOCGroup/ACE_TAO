@@ -65,25 +65,31 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 #ifndef _UTL_LIST_UTL_LIST_HH
 #define _UTL_LIST_UTL_LIST_HH
 
-// General single-linked list.
-
-// NOTE: This list class only works correctly because we use single public
-//       inheritance, as opposed to multiple inheritance or public virtual.
-//       It relies on a type-unsafe cast from UTL_List to subclasses, which
-//       will cease to operate correctly if you use either multiple or
-//       public virtual inheritance.
-
 #include "TAO_IDL_FE_Export.h"
 
 #include "ace/CDR_Base.h"
 
+#include <cstddef>
+
 // Forward declare active iterator for UTL_List.
 class  UTL_ListActiveIterator;
 
+/**
+ * @brief General singly linked list.
+ *
+ * @note The type-unsafe cast from UTL_List to subclasses requires single
+ * public inheritance; multiple or virtual inheritance is not supported.
+ */
 class TAO_IDL_FE_Export UTL_List
 {
 public:
-  UTL_List (UTL_List *c);
+  UTL_List () = delete;
+  explicit UTL_List (UTL_List *c);
+
+  UTL_List (UTL_List const &) = delete;
+  UTL_List (UTL_List &&) = delete;
+  UTL_List &operator= (UTL_List const &) = delete;
+  UTL_List &operator= (UTL_List &&) = delete;
 
   virtual ~UTL_List ();
 
@@ -93,14 +99,15 @@ public:
   // Copy the list starting at "this".
   virtual UTL_List *copy ();
 
-  // Get next list.
+  /// Get next list.
   UTL_List *tail ();
+  UTL_List const *tail () const;
 
-  // Set next list
+  /// Set next list
   void set_tail (UTL_List *l);
 
-  // How long is this list?
-  ACE_CDR::Long length ();
+  /// How long is this list?
+  size_t length () const;
 
   // Cleanup.
   virtual void destroy ();
@@ -110,28 +117,28 @@ private:
   UTL_List *pd_cdr_data;
 
   // Operations
-  ACE_CDR::Long list_length (ACE_CDR::Long n);
+  size_t list_length (size_t n) const;
 
   // Friend class.
   friend class UTL_ListActiveIterator;
 };
 
-// Active iterator for lists.
+/// Active iterator for lists.
 class TAO_IDL_FE_Export UTL_ListActiveIterator
 {
 public:
-  UTL_ListActiveIterator (UTL_List *s);
+  UTL_ListActiveIterator () = delete;
+  explicit UTL_ListActiveIterator (UTL_List *s);
+  virtual ~UTL_ListActiveIterator () = default;
 
-  virtual ~UTL_ListActiveIterator () {}
-
-  // Get next list.
+  /// Advance to the next list item.
   virtual void next ();
 
-  // Are we at the end of this list?
-  virtual bool is_done ();
+  /// Whether the iterator is at the end of the list.
+  virtual bool is_done () const;
 
 protected:
-  // On what to iterate?
+  /// List position being iterated.
   UTL_List *source;
 };
 

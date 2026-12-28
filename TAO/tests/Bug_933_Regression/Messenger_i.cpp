@@ -12,16 +12,14 @@ Messenger_i::~Messenger_i ()
 
 
 void
-Messenger_i::send_message (const CORBA::OctetSeq & user_name)
+Messenger_i::send_message (CORBA::OctetSeq const &user_name)
 {
   try
     {
       // Obtain a reference to the CodecFactory.
-      CORBA::Object_var obj =
-        orb_->resolve_initial_references ("CodecFactory");
+      CORBA::Object_var const obj = orb_->resolve_initial_references ("CodecFactory");
 
-      IOP::CodecFactory_var codec_factory =
-        IOP::CodecFactory::_narrow (obj.in ());
+      IOP::CodecFactory_var const codec_factory = IOP::CodecFactory::_narrow (obj.in ());
 
       // Set up a structure that contains information necessary to
       // create a GIOP 1.2 CDR encapsulation Codec.
@@ -31,21 +29,20 @@ Messenger_i::send_message (const CORBA::OctetSeq & user_name)
       encoding.minor_version = 2;
 
       // Obtain the CDR encapsulation Codec.
-      IOP::Codec_var codec =
-        codec_factory->create_codec (encoding);
+      IOP::Codec_var const codec = codec_factory->create_codec (encoding);
 
-      CORBA::Any_var user_name_as_any;
-      user_name_as_any = codec->decode(user_name);
+      CORBA::Any_var user_name_as_any {};
+      user_name_as_any = codec->decode (user_name);
 
-      const char * name = 0;
+      char const *name {};
       user_name_as_any >>= name;
-      ACE_DEBUG ((LM_DEBUG,  "User's name: %C\n", name));
+      ACE_DEBUG ((LM_DEBUG, "User's name: %C\n", name));
     }
-  catch (const CORBA::SystemException &ex)
+  catch (CORBA::SystemException const &ex)
     {
       ex._tao_print_exception ("ERROR");
     }
-  catch (const CORBA::Exception &e)
+  catch (CORBA::Exception const &e)
     {
       e._tao_print_exception ("ERROR");
     }

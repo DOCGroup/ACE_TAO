@@ -1,4 +1,6 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
+#include <memory>
 #include "EventChannelFactory_i.h"
 #include "ace/Process.h"
 #include "ace/Read_Buffer.h"
@@ -7,66 +9,68 @@
 #include "orbsvcs/FtRtEvent/Utils/UUID.h"
 #include "ace/OS_NS_sys_time.h"
 
-const int WAIT_FOR_REGISTRATION_TIME = 10; //sec
-// const int MAX_ID_STRING = 10;
+constexpr int WAIT_FOR_REGISTRATION_TIME = 10; //sec
 
-EventChannelFactory_i::EventChannelFactory_i(const char* conf_filename, CORBA::ORB_ptr orb_ptr)
-: conf_file(conf_filename), id(0), orb(orb_ptr)
+EventChannelFactory_i::EventChannelFactory_i (char const *conf_filename, CORBA::ORB_ptr orb_ptr)
+  : conf_file (conf_filename)
+  , id {}
+  , orb (orb_ptr)
 {
 }
 
 CORBA::Object_ptr EventChannelFactory_i::create_object (
-  const char * type_id,
-  const PortableGroup::Criteria & the_criteria,
-  PortableGroup::GenericFactory::FactoryCreationId_out factory_creation_id
-  )
+  char const *type_id,
+  PortableGroup::Criteria const &the_criteria,
+  PortableGroup::GenericFactory::FactoryCreationId_out factory_creation_id)
 {
   ORBSVCS_DEBUG((LM_DEBUG,"EventChannelFactory_i::create_object\n"));
-  FILE* file = 0;
-  char *id_str=0, *prog=0;
+  FILE *file = nullptr;
+  char *id_str = nullptr;
+  char *prog = nullptr;
 
   try{
     file = ACE_OS::fopen(conf_file, "r");
-    if (file == 0)
+    if (file == nullptr)
+    {
       throw PortableGroup::NoFactory();
+    }
 
     ACE_Read_Buffer read_buf(file);
 
-    while ((id_str = read_buf.read(' ')) != 0 &&
-      (prog = read_buf.read('\n')) != 0) {
-        id_str[strlen(id_str)-1] = '\0';
-        if (ACE_OS::strcmp(id_str, type_id) == 0) {
+    while ((id_str = read_buf.read (' ')) != nullptr &&
+      (prog = read_buf.read ('\n')) != nullptr) {
+        id_str[std::strlen(id_str)-1] = '\0';
+        if (std::strcmp(id_str, type_id) == 0) {
           return create_process(prog, the_criteria, factory_creation_id);
       }
     }
   }
   catch (...){
-    if (file) ACE_OS::fclose(file);
-    if (id_str) ACE_Allocator::instance()->free(id_str);
-    if (prog) ACE_Allocator::instance()->free(prog);
+    if (file != nullptr) ACE_OS::fclose (file);
+    if (id_str != nullptr) ACE_Allocator::instance()->free (id_str);
+    if (prog != nullptr) ACE_Allocator::instance()->free (prog);
     throw;
   }
 
-    throw PortableGroup::ObjectNotCreated();
+  throw PortableGroup::ObjectNotCreated ();
 }
 
-void EventChannelFactory_i::delete_object (
-  const PortableGroup::GenericFactory::FactoryCreationId & factory_creation_id
-  )
+void EventChannelFactory_i::delete_object (PortableGroup::GenericFactory::FactoryCreationId const &factory_creation_id)
 {
   ACE_TRACE("EventChannelFactory_i::delete_object");
-  CORBA::ULong object_id;
+  CORBA::ULong object_id {};
   factory_creation_id >>= object_id;
-  CORBA::Object_var obj;
-  if (objects.find(object_id, obj) == 0) {
-    objects.unbind(object_id);
-    //obj->shutdown();
-  }
+  CORBA::Object_var obj {};
+  if (objects.find (object_id, obj) == 0)
+    {
+      objects.unbind (object_id);
+      //obj->shutdown();
+    }
 }
 
 CORBA::Object_ptr EventChannelFactory_i::create_process (
   char * process_str,
-  const PortableGroup::Criteria & the_criteria,
+  PortableGroup::Criteria const &the_criteria,
   PortableGroup::GenericFactory::FactoryCreationId_out factory_creation_id)
 {
   ACE_TRACE("EventChannelFactory_i::create_process");
@@ -78,12 +82,12 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
   ACE_NEW_RETURN(factory_creation_id,
     PortableGroup::GenericFactory::FactoryCreationId,
     CORBA::Object::_nil());
-  *factory_creation_id <<= (CORBA::ULong) ++id;
+  *factory_creation_id <<= static_cast<CORBA::ULong> (++id);
 
   // create an acceptor and get the listen address
 
-  ACE_SOCK_Acceptor acceptor;
-  ACE_INET_Addr server_addr;
+  ACE_SOCK_Acceptor acceptor {};
+  ACE_INET_Addr server_addr {};
   acceptor.open(server_addr);
   acceptor.get_local_addr(server_addr);
 
@@ -91,26 +95,26 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
   ACE_TString str;
 
   char* pos = ACE_OS::strrchr(process_str, '/');
-  if (pos !=0) { //
+  if (pos != nullptr) { //
     *pos = '\0';
     options.working_directory(process_str);
     *pos = '/';
   }
   str = ACE_TEXT_CHAR_TO_TCHAR(process_str);
 
-  const int ENV_BUF_LEN = 512;
+  constexpr int ENV_BUF_LEN = 512;
   ACE_TCHAR buf[ENV_BUF_LEN];
   server_addr.addr_to_string(buf,ENV_BUF_LEN,0);
   options.setenv(ACE_TEXT("EventChannelFactoryAddr"),
                  ACE_TEXT("%") ACE_TEXT_PRIs, buf);
 
   // extract the object ID from the criteria
-  for (CORBA::ULong i = 0; i < the_criteria.length(); ++i)
+  for (CORBA::ULong i {}; i < the_criteria.length(); ++i)
   {
-    const CosNaming::Name& name = the_criteria[i].nam;
+    CosNaming::Name const &name = the_criteria[i].nam;
     if (name.length() > 0) {
-      const char* val;
-      const char* id_str = name[0].id.in();
+      char const *val {};
+      char const *id_str = name[0].id.in ();
       the_criteria[i].val >>= val;
       if (id_str[0] != '-') // environment variable
         options.setenv(ACE_TEXT_CHAR_TO_TCHAR(id_str),
@@ -127,7 +131,7 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
   options.command_line(ACE_TEXT("%") ACE_TEXT_PRIs, str.c_str());
 
   // Try to create a new process running date.
-  ACE_Process new_process;
+  ACE_Process new_process {};
 
   ACE_Time_Value timeout(WAIT_FOR_REGISTRATION_TIME);
   timeout += ACE_OS::gettimeofday();
@@ -140,12 +144,14 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
     return result;
   }
 
-  ACE_INET_Addr client_addr;
-  ACE_SOCK_Stream stream;
+  ACE_INET_Addr client_addr {};
+  ACE_SOCK_Stream stream {};
 
   ORBSVCS_DEBUG((LM_DEBUG, "accepting connection from event channel\n"));
-  if (acceptor.accept(stream, &client_addr, &timeout) == -1)
-     ORBSVCS_ERROR_RETURN((LM_ERROR, "accept fail\n"), 0);
+  if (acceptor.accept (stream, std::addressof (client_addr), std::addressof (timeout)) == -1)
+  {
+    ORBSVCS_ERROR_RETURN ((LM_ERROR, "accept fail\n"), 0);
+  }
 
 
   ORBSVCS_DEBUG((LM_DEBUG, "Factory Connect established with %s:%d\n",
@@ -161,7 +167,9 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
   }
 
   if (ACE_OS::strlen(ior) == 0)
+  {
     return result;
+  }
 
   try{
     CORBA::Object_var result  = orb->string_to_object(ior);
@@ -173,5 +181,5 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
   catch (...){
   }
 
-  return 0;
+  return nullptr;
 }

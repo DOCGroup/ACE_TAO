@@ -5,17 +5,13 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Hash_LogStore::TAO_Hash_LogStore(TAO_LogMgr_i* logmgr_i)
+TAO_Hash_LogStore::TAO_Hash_LogStore (TAO_LogMgr_i * logmgr_i)
   : next_id_ (0),
     logmgr_i_ (logmgr_i)
 {
 }
 
-
-TAO_Hash_LogStore::~TAO_Hash_LogStore()
-{
-}
-
+TAO_Hash_LogStore::~TAO_Hash_LogStore () = default;
 
 DsLogAdmin::LogList*
 TAO_Hash_LogStore::list_logs ()
@@ -28,7 +24,7 @@ TAO_Hash_LogStore::list_logs ()
   DsLogAdmin::LogList* list;
 
   // Figure out the length of the list.
-  CORBA::ULong len = static_cast<CORBA::ULong> (hash_map_.current_size ());
+  CORBA::ULong const len = static_cast<CORBA::ULong> (hash_map_.current_size ());
 
   // Allocate the list of <len> length.
   ACE_NEW_THROW_EX (list,
@@ -41,9 +37,9 @@ TAO_Hash_LogStore::list_logs ()
   HASHMAP::ITERATOR iter (hash_map_);
 
   // Iterate over and populate the list.
-  HASHMAP::ENTRY *hash_entry = 0;
+  HASHMAP::ENTRY *hash_entry {};
 
-  for (CORBA::ULong i = 0; i < len; i++)
+  for (CORBA::ULong i {}; i < len; i++)
     {
       iter.next (hash_entry);
       iter.advance ();
@@ -64,7 +60,7 @@ TAO_Hash_LogStore::list_logs_by_id ()
   DsLogAdmin::LogIdList* list;
 
   // Figure out the length of the list.
-  CORBA::ULong len = static_cast<CORBA::ULong> (hash_map_.current_size ());
+  CORBA::ULong const len = static_cast<CORBA::ULong> (hash_map_.current_size ());
 
   // Allocate the list of <len> length.
   ACE_NEW_THROW_EX (list,
@@ -77,9 +73,9 @@ TAO_Hash_LogStore::list_logs_by_id ()
   HASHMAP::ITERATOR iter (hash_map_);
 
   // Iterate over and populate the list.
-  HASHMAP::ENTRY *hash_entry = 0;
+  HASHMAP::ENTRY *hash_entry {};
 
-  for (CORBA::ULong i = 0; i < len; i++)
+  for (CORBA::ULong i {}; i < len; i++)
     {
       iter.next (hash_entry);
       iter.advance ();
@@ -88,7 +84,6 @@ TAO_Hash_LogStore::list_logs_by_id ()
 
   return list;
 }
-
 
 DsLogAdmin::Log_ptr
 TAO_Hash_LogStore::find_log (DsLogAdmin::LogId id)
@@ -108,7 +103,6 @@ TAO_Hash_LogStore::find_log (DsLogAdmin::LogId id)
     }
 }
 
-
 bool
 TAO_Hash_LogStore::exists (DsLogAdmin::LogId id)
 {
@@ -120,7 +114,6 @@ TAO_Hash_LogStore::exists (DsLogAdmin::LogId id)
   return (this->hash_map_.find (id) == 0);
 }
 
-
 int
 TAO_Hash_LogStore::remove (DsLogAdmin::LogId id)
 {
@@ -129,9 +122,9 @@ TAO_Hash_LogStore::remove (DsLogAdmin::LogId id)
                             lock_,
                             CORBA::INTERNAL ());
 
-  TAO_Hash_LogRecordStore* recordstore = 0;
+  TAO_Hash_LogRecordStore *recordstore {};
 
-  int retval = this->hash_map_.unbind (id, recordstore);
+  int const retval = this->hash_map_.unbind (id, recordstore);
   if (retval == 0)
     {
       delete recordstore;
@@ -140,12 +133,11 @@ TAO_Hash_LogStore::remove (DsLogAdmin::LogId id)
   return retval;
 }
 
-
 void
-TAO_Hash_LogStore::create(DsLogAdmin::LogFullActionType full_action,
-                                      CORBA::ULongLong max_size,
-                                      const DsLogAdmin::CapacityAlarmThresholdList* thresholds,
-                                      DsLogAdmin::LogId_out id_out)
+TAO_Hash_LogStore::create (DsLogAdmin::LogFullActionType full_action,
+                           CORBA::ULongLong max_size,
+                           DsLogAdmin::CapacityAlarmThresholdList const * thresholds,
+                           DsLogAdmin::LogId_out id_out)
 {
   ACE_WRITE_GUARD_THROW_EX (ACE_SYNCH_RW_MUTEX,
                             guard,
@@ -158,7 +150,7 @@ TAO_Hash_LogStore::create(DsLogAdmin::LogFullActionType full_action,
     ;
   id_out = id;
 
-  TAO_Hash_LogRecordStore* impl = 0;
+  TAO_Hash_LogRecordStore *impl {};
   ACE_NEW_THROW_EX (impl,
                     TAO_Hash_LogRecordStore (this->logmgr_i_,
                                              id,
@@ -178,12 +170,11 @@ TAO_Hash_LogStore::create(DsLogAdmin::LogFullActionType full_action,
   recordstore.release ();
 }
 
-
 void
 TAO_Hash_LogStore::create_with_id (DsLogAdmin::LogId id,
-                                               DsLogAdmin::LogFullActionType full_action,
-                                               CORBA::ULongLong max_size,
-                                               const DsLogAdmin::CapacityAlarmThresholdList* thresholds)
+                                   DsLogAdmin::LogFullActionType full_action,
+                                   CORBA::ULongLong max_size,
+                                   DsLogAdmin::CapacityAlarmThresholdList const * thresholds)
 {
   ACE_WRITE_GUARD_THROW_EX (ACE_SYNCH_RW_MUTEX,
                             guard,
@@ -195,7 +186,7 @@ TAO_Hash_LogStore::create_with_id (DsLogAdmin::LogId id,
       throw DsLogAdmin::LogIdAlreadyExists ();
     }
 
-  TAO_Hash_LogRecordStore* impl = 0;
+  TAO_Hash_LogRecordStore *impl {};
   ACE_NEW_THROW_EX (impl,
                     TAO_Hash_LogRecordStore (this->logmgr_i_,
                                              id,
@@ -215,8 +206,7 @@ TAO_Hash_LogStore::create_with_id (DsLogAdmin::LogId id,
   recordstore.release ();
 }
 
-
-TAO_LogRecordStore*
+TAO_LogRecordStore *
 TAO_Hash_LogStore::get_log_record_store (DsLogAdmin::LogId id)
 {
   ACE_READ_GUARD_THROW_EX (ACE_SYNCH_RW_MUTEX,
@@ -224,11 +214,11 @@ TAO_Hash_LogStore::get_log_record_store (DsLogAdmin::LogId id)
                            lock_,
                            CORBA::INTERNAL ());
 
-  TAO_Hash_LogRecordStore* recordstore = 0;
+  TAO_Hash_LogRecordStore *recordstore {};
 
   if (hash_map_.find (id, recordstore) != 0)
     {
-      return 0;
+      return nullptr;
     }
 
   return recordstore;

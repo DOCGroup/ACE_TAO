@@ -3,13 +3,13 @@
 #include "TestC.h"
 
 
-const ACE_TCHAR *ior_server = 0;
+ACE_TCHAR const *ior_server = nullptr;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -35,24 +35,25 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
         ACE_ERROR_RETURN ((LM_ERROR, "Wrong arguments\n"), -1);
 
       CORBA::Object_var tmp = orb->string_to_object (ior_server);
 
-      Test::Server_var server =
-        Test::Server::_unchecked_narrow (tmp.in ());
+      Test::Server_var const server = Test::Server::_unchecked_narrow (tmp.in ());
 
       if (CORBA::is_nil (server.in ()))
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "Nil reference\n"), -1);
+      }
 
       server->shutdown ();
 
       orb->destroy ();
     }
-  catch (const ::CORBA::Exception &ex)
+  catch (::CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception in client.cpp:\n");
       return -1;

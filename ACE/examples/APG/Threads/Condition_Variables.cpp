@@ -11,6 +11,10 @@ class HA_Device_Repository
 public:
   HA_Device_Repository() : owner_(0)
   { }
+  HA_Device_Repository (HA_Device_Repository const &) = delete;
+  HA_Device_Repository (HA_Device_Repository &&) = delete;
+  HA_Device_Repository &operator= (HA_Device_Repository const &) = delete;
+  HA_Device_Repository &operator= (HA_Device_Repository &&) = delete;
 
   int is_free ()
     { return (this->owner_ == 0); }
@@ -27,22 +31,24 @@ public:
   int update_device (int device_id);
 
 private:
-  ACE_Task_Base * owner_;
+  ACE_Task_Base *owner_ {};
 };
 // Listing 1
 
 class HA_CommandHandler : public ACE_Task_Base
 {
 public:
-  enum {NUM_USES = 10};
+  static constexpr int NUM_USES {10};
 
-  HA_CommandHandler (HA_Device_Repository& rep,
-                     ACE_Condition<ACE_Thread_Mutex> &wait,
-                     ACE_Thread_Mutex& mutex)
+  HA_CommandHandler (HA_Device_Repository &rep, ACE_Condition<ACE_Thread_Mutex> &wait, ACE_Thread_Mutex &mutex)
     : rep_(rep), waitCond_(wait), mutex_(mutex)
   { }
+  HA_CommandHandler (HA_CommandHandler const &) = delete;
+  HA_CommandHandler (HA_CommandHandler &&) = delete;
+  HA_CommandHandler &operator= (HA_CommandHandler const &) = delete;
+  HA_CommandHandler &operator= (HA_CommandHandler &&) = delete;
 
-  virtual int svc ();
+  int svc () override;
 
 private:
   HA_Device_Repository &rep_;
@@ -56,18 +62,20 @@ HA_CommandHandler::svc ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Handler Thread running\n")));
 
-  for (int i = 0; i < NUM_USES; i++)
+  for (int i = 0; i < NUM_USES; ++i)
     {
       this->mutex_.acquire ();
       while (!this->rep_.is_free ())
+      {
         this->waitCond_.wait ();
+      }
       this->rep_.set_owner (this);
       this->mutex_.release ();
 
       this->rep_.update_device (i);
 
       ACE_ASSERT (this->rep_.is_owner (this));
-      this->rep_.set_owner (0);
+      this->rep_.set_owner (nullptr);
 
       this->waitCond_.signal ();
     }

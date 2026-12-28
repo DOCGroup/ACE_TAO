@@ -1,18 +1,18 @@
-// -*- C++ -*-
 #include "ace/Get_Opt.h"
+#include <cstring>
 #include "testC.h"
 // Ensure that the PI library is linked in when building statically
 #include "tao/PI/PI.h"
 #include "orbsvcs/FaultTolerance/FT_Service_Activate.h"
 
-const ACE_TCHAR *ior = 0;
+const ACE_TCHAR *ior {};
 
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -32,34 +32,31 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int status = 0;
 
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc,
-                                            argv,
-                                            "Client ORB");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "Client ORB");
 
       if (::parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       // Start out with the first IOR.  Interaction with the second
       // IOR occurs during the various interceptions executed during
       // this test.
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (ior);
 
-      ForwardRequestTest::test_var server =
-        ForwardRequestTest::test::_narrow (object.in ());
+      ForwardRequestTest::test_var const server = ForwardRequestTest::test::_narrow (object.in ());
 
       // Before and after the LOCATION_FORWARD_PERM the marshaled
       // object reference must differ.
 
       // Create a stringified/marshaled snapshot of Object reference
-      CORBA::String_var marshaled_obj_snapshot1 =
-          orb->object_to_string (server.in ());
+      CORBA::String_var const marshaled_obj_snapshot1 = orb->object_to_string (server.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -69,7 +66,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      CORBA::ULong number = 0;
+      CORBA::ULong number {};
       for (int i = 1; i <= 25; ++i)
         {
           ACE_DEBUG ((LM_INFO,
@@ -93,10 +90,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // One of the request triggerd a LOCATION_FORWARD_PERM, in
       // consequence the marshaled representation of "server" should
       // look different now, compare to snapshot1.
-      CORBA::String_var marshaled_obj_snapshot2 =
-          orb->object_to_string (server.in ());
+      CORBA::String_var const marshaled_obj_snapshot2 = orb->object_to_string (server.in ());
 
-      if (ACE_OS::strcmp (marshaled_obj_snapshot1.in (), marshaled_obj_snapshot2.in ()) == 0)
+      if (std::strcmp (marshaled_obj_snapshot1.in (), marshaled_obj_snapshot2.in ()) == 0)
         {
           // Error, before and after the marhaled object references look equal
           ACE_ERROR ((LM_ERROR,
@@ -106,7 +102,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       server->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;

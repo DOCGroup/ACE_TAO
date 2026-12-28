@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   FTEC_Group_Manager.h
- *
+ *  @file FTEC_Group_Manager.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_FTEC_GROUP_MANAGER_H
 #define TAO_FTEC_GROUP_MANAGER_H
@@ -26,7 +21,12 @@ class TAO_FTEC_Group_Manager : private TAO_FTEC_Fault_Listener
 {
 public:
   TAO_FTEC_Group_Manager();
-  virtual ~TAO_FTEC_Group_Manager();
+  ~TAO_FTEC_Group_Manager() override;
+
+  TAO_FTEC_Group_Manager (TAO_FTEC_Group_Manager const &) = delete;
+  TAO_FTEC_Group_Manager (TAO_FTEC_Group_Manager &&) = delete;
+  TAO_FTEC_Group_Manager & operator= (TAO_FTEC_Group_Manager const &) = delete;
+  TAO_FTEC_Group_Manager & operator= (TAO_FTEC_Group_Manager &&) = delete;
 
   bool init(CORBA::ORB_ptr orb);
 
@@ -35,25 +35,25 @@ public:
         FTRT::Location_out cur);
 
   void create_group (
-    const FTRT::ManagerInfoList & info_list,
+    FTRT::ManagerInfoList const & info_list,
     CORBA::ULong object_group_ref_version);
 
-  void join_group (const FTRT::ManagerInfo & info);
+  void join_group (FTRT::ManagerInfo const & info);
 
   void add_member (
-    const FTRT::ManagerInfo & info,
+    FTRT::ManagerInfo const & info,
     CORBA::ULong object_group_ref_version);
 
   void remove_member (
-    const FTRT::Location & crashed_location,
+    FTRT::Location const & crashed_location,
     CORBA::ULong object_group_ref_version);
 
-  void replica_crashed (const FTRT::Location & location);
+  void replica_crashed (FTRT::Location const & location);
 
 private:
   virtual void get_state (FtRtecEventChannelAdmin::EventChannelState & s)=0;
 
-  virtual void connection_closed();
+  void connection_closed() override;
 
 protected:
   FTRT::FaultListener_var listener_;

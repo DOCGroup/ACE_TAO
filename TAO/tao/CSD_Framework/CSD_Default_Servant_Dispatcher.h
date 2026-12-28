@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    CSD_Default_Servant_Dispatcher.h
- *
+ *  @file CSD_Default_Servant_Dispatcher.h
  *  @author Yan Dai (dai_y@ociweb.com)
  */
-//=============================================================================
 
 #ifndef TAO_CSD_DEFAULT_SERVANT_DISPATCHER_H
 #define TAO_CSD_DEFAULT_SERVANT_DISPATCHER_H
@@ -31,16 +26,16 @@ class TAO_CSD_FW_Export TAO_CSD_Default_Servant_Dispatcher
   : public virtual TAO_Default_Servant_Dispatcher
 {
 public:
-  virtual ~TAO_CSD_Default_Servant_Dispatcher ();
+  ~TAO_CSD_Default_Servant_Dispatcher () override;
 
   /// Factory method for creating new CSD Root POA.
-  virtual TAO_Root_POA *create_Root_POA (const ACE_CString &name,
-                                         PortableServer::POAManager_ptr poa_manager,
-                                         const TAO_POA_Policy_Set &policies,
-                                         ACE_Lock &lock,
-                                         TAO_SYNCH_MUTEX &thread_lock,
-                                         TAO_ORB_Core &orb_core,
-                                         TAO_Object_Adapter *object_adapter);
+  TAO_Root_POA *create_Root_POA (ACE_CString const &name,
+                                 PortableServer::POAManager_ptr poa_manager,
+                                 TAO_POA_Policy_Set const &policies,
+                                 ACE_Lock &lock,
+                                 TAO_SYNCH_MUTEX &thread_lock,
+                                 TAO_ORB_Core &orb_core,
+                                 TAO_Object_Adapter *object_adapter) override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

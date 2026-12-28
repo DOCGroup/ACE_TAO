@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    QoS_Manager.h
- *
+ *  @file QoS_Manager.h
  *  @author Vishal Kachroo
  */
-//=============================================================================
-
 
 #ifndef ACE_QOS_MANAGER_H
 #define ACE_QOS_MANAGER_H
@@ -23,7 +17,6 @@
 #include "ace/Containers_T.h"
 #include "ACE_QoS_Export.h"
 #include "QoS_Session.h"
-
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -41,10 +34,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_QoS_Export ACE_QoS_Manager
 {
 public:
-  /// Default constructor.
   ACE_QoS_Manager ();
 
-  /// Default destructor.
   ~ACE_QoS_Manager ();
 
   /**
@@ -54,7 +45,7 @@ public:
    */
   int join_qos_session (ACE_QoS_Session *qos_session);
 
-  typedef ACE_Unbounded_Set <ACE_QoS_Session *> ACE_QOS_SESSION_SET;
+  using ACE_QOS_SESSION_SET = ACE_Unbounded_Set<ACE_QoS_Session *>;
 
   /// Get the QoS session set.
   ACE_QOS_SESSION_SET qos_session_set ();

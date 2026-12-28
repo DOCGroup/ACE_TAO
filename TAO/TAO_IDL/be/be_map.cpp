@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    be_map.cpp
+ *  @file be_map.cpp
  *
- *  Extension of class AST_Sequence that provides additional means for C++
+ *  @brief Extension of class AST_Sequence that provides additional means for C++
  *  mapping.
  *
  *  @author Tyler Mayoff
  */
-//=============================================================================
 
 #include "be_map.h"
 #include "ast_decl.h"
@@ -29,6 +26,8 @@
 #include "global_extern.h"
 
 #include "ace/Log_Msg.h"
+
+#include <string>
 
 be_map::be_map (AST_Expression *v,
                 AST_Type *kt,
@@ -56,8 +55,7 @@ be_map::be_map (AST_Expression *v,
     be_decl (AST_Decl::NT_map,
              n),
     be_type (AST_Decl::NT_map,
-             n),
-    field_node_ (nullptr)
+             n)
 {
   // Always the case.
   this->has_constructor (true);
@@ -112,17 +110,11 @@ be_map::primitive_value_type () const
 }
 
 // Helper to create_name.
-char *
+std::string
 be_map::gen_name ()
 {
-  char namebuf [NAMEBUFSIZE];
-  be_type *kt = nullptr;
-  be_type *vt = nullptr;
-
-  // Reset the buffer.
-  ACE_OS::memset (namebuf,
-                  '\0',
-                  NAMEBUFSIZE);
+  be_type *kt {};
+  be_type *vt {};
 
   // Retrieve the base type.
   kt = dynamic_cast<be_type*> (this->key_type ());
@@ -130,40 +122,36 @@ be_map::gen_name ()
 
   if (kt == nullptr)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "(%N:%l) be_map::"
-                         "gen_name - "
-                         "bad key type\n"),
-                        0);
+      ACE_ERROR ((LM_ERROR,
+                  "(%N:%l) be_map::"
+                  "gen_name - "
+                  "bad key type\n"));
+      return {};
     }
 
-  if (kt == nullptr)
+  if (vt == nullptr)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "(%N:%l) be_map::"
-                         "gen_name - "
-                         "bad value type\n"),
-                        0);
+      ACE_ERROR ((LM_ERROR,
+                  "(%N:%l) be_map::"
+                  "gen_name - "
+                  "bad value type\n"));
+      return {};
     }
 
-  std::snprintf (namebuf,
-                    NAMEBUFSIZE,
-                    "_tao_map_%s_%s_",
-                    kt->flat_name (), vt->flat_name ());
+  std::string namebuf = "_tao_map_";
+  namebuf += kt->flat_name ();
+  namebuf += '_';
+  namebuf += vt->flat_name ();
+  namebuf += '_';
 
   // Append the size (if any).
   if (this->unbounded () == false)
     {
-      char ulval_str [NAMEBUFSIZE];
-      std::snprintf (ulval_str,
-                      NAMEBUFSIZE,
-                      "_" ACE_UINT32_FORMAT_SPECIFIER_ASCII,
-                      this->max_size ()->ev ()->u.ulval);
-      ACE_OS::strcat (namebuf,
-                      ulval_str);
+      namebuf += '_';
+      namebuf += std::to_string (this->max_size ()->ev ()->u.ulval);
     }
 
-  return ACE::strnew (namebuf);
+  return namebuf;
 }
 
 // Create a name for ourselves.
@@ -179,7 +167,11 @@ be_map::create_name (be_typedef *node)
   else
     {
       // Generate a local name.
-      char *namebuf = this->gen_name ();
+      std::string const namebuf = this->gen_name ();
+      if (namebuf.empty ())
+        {
+          return -1;
+        }
 
       // Now see if we have a fully scoped name and if so, generate one.
       be_decl *const scope = dynamic_cast<be_scope*> (defined_in ())->decl ();
@@ -189,12 +181,12 @@ be_map::create_name (be_typedef *node)
           // Make a copy of the enclosing scope's name.
           UTL_ScopedName *const n = static_cast<UTL_ScopedName *> (scope->name ()->copy ());
 
-          Identifier *id = nullptr;
+          Identifier *id {};
           ACE_NEW_RETURN (id,
                           Identifier (namebuf),
                           -1);
 
-          UTL_ScopedName *conc_name = nullptr;
+          UTL_ScopedName *conc_name {};
           ACE_NEW_RETURN (conc_name,
                           UTL_ScopedName (id,
                                           nullptr),
@@ -212,24 +204,9 @@ be_map::create_name (be_typedef *node)
           // at least the ROOT scope.
           return -1;
         }
-
-      ACE::strdelete (namebuf);
     }
 
   return 0;
-}
-
-// Add this be_sequence to the locally defined types in this scope
-AST_Map *
-be_map::fe_add_map (AST_Map *t)
-{
-  if (t == nullptr)
-    {
-      return nullptr;
-    }
-
-  this->add_to_local_types (t);
-  return t;
 }
 
 // Overridden method
@@ -252,9 +229,8 @@ be_map::accept (be_visitor *visitor)
   return visitor->visit_map (this);
 }
 
-
-const char *
-be_map::instance_name ()
+std::string
+be_map::instance_name () const
 {
   return "";
 }
@@ -271,15 +247,15 @@ be_map::field_node (be_field *node)
   this->field_node_ = node;
 }
 
-const char *
+std::string
 be_map::smart_fwd_helper_name (AST_Decl *ctx_scope,
                                     be_type *elem)
 {
   if (ScopeAsDecl (elem->defined_in ()) == ctx_scope)
     {
-      ACE_CString retval = "tao_";
+      std::string retval = "tao_";
       retval += elem->local_name ()->get_string ();
-      return retval.rep ();
+      return retval;
     }
 
   return elem->fwd_helper_name ();

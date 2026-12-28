@@ -1,16 +1,12 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Default_Endpoint_Selector_Factory.h
+ *  @file Default_Endpoint_Selector_Factory.h
  *
- * Strategies for selecting profile/endpoint from an IOR for making an
+ * @brief Strategies for selecting profile/endpoint from an IOR for making an
  * invocation.
  *
  *  @author Marina Spivak <marina@cs.wustl.edu>
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_DEFAULT_ENDPOINT_SELECTOR_FACTORY_H
 #define TAO_DEFAULT_ENDPOINT_SELECTOR_FACTORY_H
@@ -29,19 +25,17 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 // Forward references
 class TAO_Default_Endpoint_Selector;
 
-// ****************************************************************
-
 /**
  * @class TAO_Default_Endpoint_Selector_Factory
  *
- * @brief Factory for initializing <Endpoint_Selection_State> and
- * obtaining appropriate <Invocation_Endpoint_Selector>.
+ * @brief Factory for initializing @c Endpoint_Selection_State and
+ * obtaining appropriate @c Invocation_Endpoint_Selector.
  *
  * Used by Invocation classes to initialize its endpoint selection
  * strategy and state based on the effective policies.
  * Endpoint selection strategies are stateless objects - all the
  * state they need is contained by Invocation in
- * <Endpoint_Selection_State>.  Thus, rather than allocating an
+ * @c Endpoint_Selection_State.  Thus, rather than allocating an
  * endpoint selection strategy object for each Invocation, the
  * factory simply returns the appropriate one from the
  * set preallocated in the ORB_Core.  One endpoint selection
@@ -51,20 +45,20 @@ class TAO_Export TAO_Default_Endpoint_Selector_Factory
   : public TAO_Endpoint_Selector_Factory
 {
 public:
-  /// Constructor.
+  TAO_Default_Endpoint_Selector_Factory (
+    TAO_Default_Endpoint_Selector_Factory const &) = delete;
+  TAO_Default_Endpoint_Selector_Factory &operator= (
+    TAO_Default_Endpoint_Selector_Factory const &) = delete;
+  TAO_Default_Endpoint_Selector_Factory (
+    TAO_Default_Endpoint_Selector_Factory &&) = delete;
+  TAO_Default_Endpoint_Selector_Factory &operator= (
+    TAO_Default_Endpoint_Selector_Factory &&) = delete;
   TAO_Default_Endpoint_Selector_Factory ();
-
-  /// Destructor.
-  virtual ~TAO_Default_Endpoint_Selector_Factory ();
+  ~TAO_Default_Endpoint_Selector_Factory () override;
 
   /// Get an Invocation's endpoint selection strategy and
   /// initialize the endpoint selection state instance.
-  virtual TAO_Invocation_Endpoint_Selector *get_selector ();
-
-private:
-  // Prevent copying/assignment.
-  TAO_Default_Endpoint_Selector_Factory (TAO_Default_Endpoint_Selector_Factory const &);
-  void operator= (TAO_Default_Endpoint_Selector_Factory const &);
+  TAO_Invocation_Endpoint_Selector *get_selector () override;
 
 protected:
   /// The possible endpoint selector strategies that can be

@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    root_cns.cpp
+ *  @file root_cns.cpp
  *
- *  Visitor generating code for Root in the CIAO
+ *  @brief Visitor generating code for Root in the CIAO
  *  connector impl source
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "root.h"
 
@@ -17,9 +14,7 @@ be_visitor_root_cns::be_visitor_root_cns (be_visitor_context *ctx)
 {
 }
 
-be_visitor_root_cns::~be_visitor_root_cns ()
-{
-}
+be_visitor_root_cns::~be_visitor_root_cns () = default;
 
 int
 be_visitor_root_cns::visit_root (be_root *node)
@@ -49,7 +44,7 @@ int
 be_visitor_root_cns::init ()
 {
   // First open the client-side header file for writing.
-  int status =
+  int const status =
     tao_cg->start_ciao_conn_source (
       be_global->be_get_ciao_conn_src_fname ());
 

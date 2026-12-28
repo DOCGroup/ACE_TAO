@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    rw_locks.cpp
+ *  @file rw_locks.cpp
  *
- *  test_rw_locks shows how to use ACE_Local_RLock, ACE_Local_WLock,
+ *  @brief test_rw_locks shows how to use ACE_Local_RLock, ACE_Local_WLock,
  *  ACE_Remote_RLock, and ACE_Remote_WLock.
  *
  *  @author Tim Harrison
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 #include "ace/Local_Tokens.h"
@@ -20,28 +16,28 @@
 #if defined (ACE_HAS_THREADS) && defined (ACE_HAS_THREADS_LIBRARY)
 
 
-typedef ACE_Token_Invariant_Manager ACE_TOKEN_INVARIANTS;
+using ACE_TOKEN_INVARIANTS = ACE_Token_Invariant_Manager;
 
 static ACE_Token_Proxy *global_rlock;
 static ACE_Token_Proxy *global_wlock;
 
 static const char *server_host = ACE_DEFAULT_SERVER_HOST;
 static int server_port = ACE_DEFAULT_SERVER_PORT;
-static int ignore_deadlock = 0;
+static int ignore_deadlock {};
 static int threads = 2;
 static int iterations = 50;
-static int debug = 0;
-static int remote = 0;
+static int debug {};
+static int remote {};
 static int reads = 4;
-static int write_sleep = 0;
-static int renew = 0;
+static int write_sleep {};
+static int renew {};
 
-static void *
+static ACE_THR_FUNC_RETURN
 run_thread (void *)
 {
   for (int x = 0; x < iterations; x++)
     {
-      int y = 0;
+      int y {};
       for (; y < reads; y++)
         {
           if (global_rlock->acquire () == -1)
@@ -52,11 +48,15 @@ run_thread (void *)
                   goto READ_DEADLOCK;
                 }
               else
-                return 0;
+                {
+                  return ACE_THR_FUNC_RETURN_NULL;
+                }
             }
 
           if (ACE_TOKEN_INVARIANTS::instance ()->acquired (global_rlock) == 0)
-            ACE_ERROR_RETURN ((LM_ERROR, "reader acquire violated invariant.\n"), 0);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "reader acquire violated invariant.\n"), 0);
+            }
 
           ACE_DEBUG ((LM_DEBUG, "(%t) rlock acquired.\n"));
         }
@@ -73,13 +73,17 @@ run_thread (void *)
                   goto READ_DEADLOCK;
                 }
               else
-                return 0;
+                {
+                  return ACE_THR_FUNC_RETURN_NULL;
+                }
             }
 
           ACE_DEBUG ((LM_DEBUG, "(%t) rlock renewed.\n"));
 
           if (ACE_TOKEN_INVARIANTS::instance ()->acquired (global_rlock) == 0)
-            ACE_ERROR_RETURN ((LM_ERROR, "reader renew violated invariant.\n"), 0);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "reader renew violated invariant.\n"), 0);
+            }
         }
 
       READ_DEADLOCK:
@@ -88,19 +92,27 @@ run_thread (void *)
         {
           ACE_TOKEN_INVARIANTS::instance ()->releasing (global_rlock);
           if (global_rlock->release () == 0)
-            ACE_DEBUG ((LM_DEBUG, "(%t) r-released.\n"));
+            {
+              ACE_DEBUG ((LM_DEBUG, "(%t) r-released.\n"));
+            }
         }
 
       if (global_wlock->acquire () == -1)
-        ACE_DEBUG ((LM_DEBUG, "wlock deadlock detected\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG, "wlock deadlock detected\n"));
+        }
       else
         {
           if (write_sleep)
-            ACE_OS::sleep (1);
+            {
+              ACE_OS::sleep (1);
+            }
           ACE_DEBUG ((LM_DEBUG, "\t\t(%t) wlock acquired.\n"));
 
           if (ACE_TOKEN_INVARIANTS::instance ()->acquired (global_wlock) == 0)
-            ACE_ERROR_RETURN ((LM_ERROR, "writer acquire violated invariant.\n"), 0);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "writer acquire violated invariant.\n"), 0);
+            }
 
           if (renew)
             {
@@ -109,28 +121,34 @@ run_thread (void *)
               if (global_wlock->renew () == -1)
                 {
                   if (ACE_Log_Msg::instance ()->errnum () == EDEADLK)
-                  {
-                    ACE_DEBUG ((LM_DEBUG, "wlock deadlock detected during renew\n"));
-                  }
+                    {
+                      ACE_DEBUG ((LM_DEBUG, "wlock deadlock detected during renew\n"));
+                    }
                   else
-                    return 0;
+                    {
+                      return ACE_THR_FUNC_RETURN_NULL;
+                    }
                 }
 
               ACE_DEBUG ((LM_DEBUG, "(%t) rlock renewed.\n"));
 
               if (ACE_TOKEN_INVARIANTS::instance ()->acquired (global_wlock) == 0)
-                ACE_ERROR_RETURN ((LM_ERROR, "writer renew violated invariant.\n"), 0);
+                {
+                  ACE_ERROR_RETURN ((LM_ERROR, "writer renew violated invariant.\n"), 0);
+                }
             }
 
           ACE_TOKEN_INVARIANTS::instance ()->releasing (global_wlock);
 
           if (global_wlock->release () == 0)
-            ACE_DEBUG ((LM_DEBUG, "\t\t(%t) w-released.\n"));
+            {
+              ACE_DEBUG ((LM_DEBUG, "\t\t(%t) w-released.\n"));
+            }
         }
     }
 
   ACE_DEBUG ((LM_DEBUG, "(%t) thread exiting.\n"));
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static int
@@ -201,10 +219,12 @@ parse_args (int argc, ACE_TCHAR *argv[])
 #endif
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc, argv) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (remote)
     {
@@ -227,11 +247,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   if (mgr.spawn_n (threads, ACE_THR_FUNC (run_thread),
                    (void *) 0,
                    THR_BOUND | SUSPEND) == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn failed"), -1);
+    }
 
 #if ! defined (ACE_HAS_PTHREADS)
   if (mgr.resume_all () == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "resume failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "resume failed"), -1);
+    }
 #endif
 
   mgr.wait ();
@@ -241,7 +265,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
 #else
 int
-ACE_TMAIN(int, ACE_TCHAR *[])
+ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACE_ERROR_RETURN ((LM_ERROR,
                      "threads not supported on this platform\n"), -1);

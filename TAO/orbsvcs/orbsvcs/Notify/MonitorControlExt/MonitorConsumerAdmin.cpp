@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Notify/MonitorControlExt/MonitorConsumerAdmin.h"
 
@@ -17,18 +18,16 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class ConsumerAdminControl : public TAO_NS_Control
 {
 public:
-  ConsumerAdminControl (TAO_MonitorEventChannel* ec,
-                        const ACE_CString& name,
-                        CosNotifyChannelAdmin::AdminID id)
+  ConsumerAdminControl (TAO_MonitorEventChannel* ec, ACE_CString const &name, CosNotifyChannelAdmin::AdminID id)
     : TAO_NS_Control (name.c_str ()),
       ec_ (ec),
       id_ (id)
   {
   }
 
-  virtual bool execute (const char* command)
+  bool execute (char const *command) override
   {
-    if (ACE_OS::strcmp (command, TAO_NS_CONTROL_REMOVE_CONSUMERADMIN) == 0)
+    if (std::strcmp (command, TAO_NS_CONTROL_REMOVE_CONSUMERADMIN) == 0)
       {
         CosNotifyChannelAdmin::ConsumerAdmin_var admin =
           this->ec_->get_consumeradmin (this->id_);
@@ -69,9 +68,7 @@ TAO_MonitorConsumerAdmin::~TAO_MonitorConsumerAdmin ()
 }
 
 void
-TAO_MonitorConsumerAdmin::register_stats_controls (
-  TAO_MonitorEventChannel* mec,
-  const ACE_CString& base)
+TAO_MonitorConsumerAdmin::register_stats_controls (TAO_MonitorEventChannel* mec, ACE_CString const &base)
 {
   // Set up the statistic name, create it and register it
   this->stat_name_ = base + "/";
@@ -87,7 +84,7 @@ TAO_MonitorConsumerAdmin::register_stats_controls (
       // The constructor sets the refcount to 1 so this call will
       // delete the pointer.
       this->queue_size_->remove_ref ();
-      this->queue_size_ = 0;
+      this->queue_size_ = nullptr;
       throw NotifyMonitoringExt::NameAlreadyUsed ();
     }
 
@@ -100,12 +97,12 @@ TAO_MonitorConsumerAdmin::register_stats_controls (
   if (!mec->register_statistic (this->overflow_stat_name_, this->overflows_))
     {
       delete this->overflows_;
-      this->overflows_ = 0;
+      this->overflows_ = nullptr;
       throw NotifyMonitoringExt::NameAlreadyUsed ();
     }
 
   this->control_name_ = base;
-  ConsumerAdminControl* control = 0;
+  ConsumerAdminControl* control {};
   ACE_NEW_THROW_EX (control,
                     ConsumerAdminControl (mec,
                                           this->control_name_.c_str (),
@@ -126,13 +123,13 @@ CosNotifyChannelAdmin::ProxySupplier_ptr
 TAO_MonitorConsumerAdmin::obtain_named_notification_push_supplier (
   CosNotifyChannelAdmin::ClientType ctype,
   CosNotifyChannelAdmin::ProxyID_out proxy_id,
-  const char * name)
+  char const *name)
 {
   // First, make sure we can get down to the real ec type.
   TAO_MonitorEventChannel* ec =
     dynamic_cast<TAO_MonitorEventChannel*> (this->ec_.get ());
 
-  if (ec == 0)
+  if (ec == nullptr)
     {
       throw CORBA::INTERNAL ();
     }
@@ -157,7 +154,7 @@ TAO_MonitorConsumerAdmin::obtain_notification_push_supplier (
   TAO_MonitorEventChannel* ec =
     dynamic_cast<TAO_MonitorEventChannel*> (this->ec_.get ());
 
-  if (ec == 0)
+  if (ec == nullptr)
     {
       throw CORBA::INTERNAL ();
     }
@@ -182,12 +179,11 @@ TAO_MonitorConsumerAdmin::update_queue_count (size_t count)
   // constant, and only updated the statistic when the count was non-zero.
   this->queue_size_->receive (count);
 
-  if (this->child_ != 0)
+  if (this->child_ != nullptr)
     {
       this->child_->update_queue_count (count);
     }
 }
-
 
 void
 TAO_MonitorConsumerAdmin::count_queue_overflow (
@@ -198,7 +194,7 @@ TAO_MonitorConsumerAdmin::count_queue_overflow (
   // local and global overflows
   this->overflows_->receive ((size_t)1);
 
-  if (this->child_ != 0)
+  if (this->child_ != nullptr)
     {
       this->child_->count_queue_overflow (local_overflow, global_overflow);
     }
@@ -208,17 +204,18 @@ TAO_MonitorEventChannel *
 TAO_MonitorConsumerAdmin::get_ec () const
 {
   TAO_MonitorEventChannel* ec = dynamic_cast<TAO_MonitorEventChannel*> (this->ec_.get ());
-  if (ec == 0)
+  if (ec == nullptr)
+  {
     throw CORBA::INTERNAL ();
+  }
   return ec;
 }
 
-const ACE_CString &
-TAO_MonitorConsumerAdmin::stat_name ()const
+ACE_CString const &
+TAO_MonitorConsumerAdmin::stat_name () const
 {
   return stat_name_;
 }
-
 
 void
 TAO_MonitorConsumerAdmin::destroy ()
@@ -233,7 +230,7 @@ TAO_MonitorConsumerAdmin::remove ()
   // First, make sure we can get down to the real ec type
   TAO_MonitorEventChannel* ec =
     dynamic_cast<TAO_MonitorEventChannel*> (this->ec_.get ());
-  if (ec != 0)
+  if (ec != nullptr)
     {
       ec->unregister_statistic (this->queue_size_stat_name_);
       ec->unregister_statistic (this->overflow_stat_name_);
@@ -245,7 +242,6 @@ TAO_MonitorConsumerAdmin::remove ()
 
   // We don't own queue_size_, so we must not delete it
 }
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

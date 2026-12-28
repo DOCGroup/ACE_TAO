@@ -1,5 +1,5 @@
-// -*- C++ -*-
 #include "tao/AnyTypeCode/TypeCode.h"
+#include <cstring>
 #include "Server_Request_Interceptor.h"
 #include "tao/ORB_Constants.h"
 #include "ace/Log_Msg.h"
@@ -11,21 +11,19 @@ Server_Request_Interceptor::Server_Request_Interceptor ()
   this->obj_[1] = CORBA::Object::_nil ();
 }
 
-Server_Request_Interceptor::~Server_Request_Interceptor ()
-{
-}
-
 void
 Server_Request_Interceptor::forward_references (
   CORBA::Object_ptr obj1,
   CORBA::Object_ptr obj2)
 {
   if (CORBA::is_nil (obj1) || CORBA::is_nil (obj2))
-    throw CORBA::INV_OBJREF (
-      CORBA::SystemException::_tao_minor_code (
-        TAO::VMCID,
-        EINVAL),
-      CORBA::COMPLETED_NO);
+    {
+      throw CORBA::INV_OBJREF (
+        CORBA::SystemException::_tao_minor_code (
+          TAO::VMCID,
+          EINVAL),
+        CORBA::COMPLETED_NO);
+    }
 
   this->obj_[0] = CORBA::Object::_duplicate (obj1);
   this->obj_[1] = CORBA::Object::_duplicate (obj2);
@@ -48,13 +46,15 @@ void
 Server_Request_Interceptor::receive_request_service_contexts (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  this->request_count_++;
+  ++this->request_count_;
 
-  CORBA::Boolean response_expected =
-    ri->response_expected ();
+  CORBA::Boolean const response_expected = ri->response_expected ();
 
-  if (!response_expected)   // A one-way request.
-    return;
+  if (!response_expected)
+    {
+      // A one-way request.
+      return;
+    }
 
   // Request 1 -- non-forwarded
   // Request 2 -- forwarded by client request interceptor
@@ -81,11 +81,13 @@ void
 Server_Request_Interceptor::receive_request (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::Boolean response_expected =
-    ri->response_expected ();
+  CORBA::Boolean const response_expected = ri->response_expected ();
 
-  if (!response_expected)   // A one-way request.
-    return;
+  if (!response_expected)
+    {
+      // A one-way request.
+      return;
+    }
 
   // Request 1 -- non-forwarded
   // Request 2 -- forwarded by client request interceptor
@@ -100,7 +102,6 @@ Server_Request_Interceptor::receive_request (
       // This interceptor should have already forwarded the request to
       // obj_[0] so re-forward it to obj_[1].  This will be the last
       // location forward.
-
 
       ACE_DEBUG ((LM_DEBUG,
                   "SERVER (%P|%t) Request %d will be forwarded "
@@ -145,7 +146,7 @@ Server_Request_Interceptor::send_exception (
 
   CORBA::OBJECT_NOT_EXIST nonexist_exception;
 
-  if (ACE_OS::strcmp (id, nonexist_exception._rep_id ()) == 0)
+  if (std::strcmp (id, nonexist_exception._rep_id ()) == 0)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "SERVER (%P|%t) OBJ_NOT_EXIST exception caught for request %d\n"
@@ -155,18 +156,19 @@ Server_Request_Interceptor::send_exception (
 
       throw PortableInterceptor::ForwardRequest (this->obj_[0]);
     }
-
 }
 
 void
 Server_Request_Interceptor::send_other (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::Boolean response_expected =
-    ri->response_expected ();
+  CORBA::Boolean const response_expected = ri->response_expected ();
 
-  if (!response_expected)   // A one-way request.
-    return;
+  if (!response_expected)
+    {
+      // A one-way request.
+      return;
+    }
 
   // If we get this far then we should have received a
   // LOCATION_FORWARD reply.
@@ -174,8 +176,10 @@ Server_Request_Interceptor::send_other (
   // This will throw an exception if a location forward has not
   // occurred.  If an exception is thrown then something is wrong with
   // the PortableInterceptor::ForwardRequest support.
-  CORBA::Object_var forward = ri->forward_reference ();
+  CORBA::Object_var const forward = ri->forward_reference ();
 
   if (CORBA::is_nil (forward.in ()))
+  {
     throw CORBA::INTERNAL ();
+  }
 }

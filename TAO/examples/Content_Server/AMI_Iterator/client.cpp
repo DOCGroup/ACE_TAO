@@ -1,4 +1,3 @@
-// -*- C++ -*-
 // Ossama Othman <ossama@uci.edu>
 
 #include "ace/Process_Manager.h"
@@ -23,10 +22,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   try
     {
       if (argc < 2)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Usage: client filename ")
-                           ACE_TEXT ("[filename ...]\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Usage: client filename ")
+                             ACE_TEXT ("[filename ...]\n")),
+                            -1);
+        }
       // Initialize the ORB.
       CORBA::ORB_var orb = CORBA::ORB_init (argc,
                                             argv,
@@ -48,19 +49,21 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         ::get_iterator (orb.in ());
 
       if (CORBA::is_nil (factory.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Object pointed to by:\n  %s\n")
-                           ACE_TEXT ("is not an Iterator_Factory object.\n"),
-                           argv[1]),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Object pointed to by:\n  %s\n")
+                             ACE_TEXT ("is not an Iterator_Factory object.\n"),
+                             argv[1]),
+                            -1);
+        }
 
       // 1 millisecond delay to reduce "busy waiting" in ORB event
       // loop.  (simulating "work")
-      ACE_Time_Value tv (0, 1000);
+      ACE_Time_Value const tv (0, 1000);
 
       // Variable used to keep track of when file retrieval has
       // completed.
-      int request_count = 0;
+      int request_count {};
 
       ::invoke_requests (argc,
                          argv,
@@ -79,14 +82,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
               orb->perform_work ();
             }
           else
+          {
             ACE_OS::sleep (tv);
+          }
         }
 
       orb->shutdown (false);
 
       orb->destroy ();
     }
-  catch (const Web_Server::Error_Result& exc)
+  catch (Web_Server::Error_Result const& exc)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Caught Web Server exception with ")
@@ -94,7 +99,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                          exc.status),
                         -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Caught unexpected exception:"));
 
@@ -150,11 +155,11 @@ void invoke_requests (int argc,
     Web_Server::Iterator_Factory::_duplicate (f);
 
   // Activate and run the reply handlers.
-  for (int i = 0;
+  for (int i {};
        i < argc - 1;  // Don't include the program name.
        ++i)
     {
-      Iterator_Handler *handler = 0;
+      Iterator_Handler *handler {};
       ACE_NEW_THROW_EX (handler,
                         Iterator_Handler,
                         CORBA::NO_MEMORY ());

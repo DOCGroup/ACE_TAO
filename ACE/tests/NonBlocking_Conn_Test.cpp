@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    NonBlocking_Conn_Test.cpp
+ *  @file NonBlocking_Conn_Test.cpp
  *
- *  This test checks for the proper working of the following:
+ *  @brief This test checks for the proper working of the following:
  *  - blocking connections
  *  - blocking connections with timeouts
  *  - non-blocking connections
@@ -12,10 +10,9 @@
  *
  *  @author Irfan Pyarali <irfan@oomworks.com>
  */
-//=============================================================================
-
 
 #include "test_config.h"
+#include <iterator>
 #include "NonBlocking_Conn_Test.h"
 #include "ace/Connector.h"
 #include "ace/SOCK_Connector.h"
@@ -23,6 +20,7 @@
 #include "ace/TP_Reactor.h"
 #include "ace/WFMO_Reactor.h"
 #include "ace/Get_Opt.h"
+#include <memory>
 
 static bool test_select_reactor = true;
 static bool test_tp_reactor = true;
@@ -88,7 +86,7 @@ Svc_Handler::handle_close (ACE_HANDLE handle, ACE_Reactor_Mask mask)
 
 using CONNECTOR = ACE_Connector<Svc_Handler, ACE_SOCK_Connector>;
 
-static const char* hosts[] = {
+static char const * hosts[] = {
   "tweakers.net:80",
   "news.bbc.co.uk:80",
   "www.cnn.com:80",
@@ -109,7 +107,7 @@ test_connect (ACE_Reactor &reactor,
               ACE_Synch_Options &synch_options,
               Svc_Handler::Completion_Status complete_nonblocking_connections)
 {
-  CONNECTOR connector (&reactor);
+  CONNECTOR connector (std::addressof (reactor));
 
   int i = 0;
 
@@ -136,7 +134,9 @@ test_connect (ACE_Reactor &reactor,
                        synch_options);
 
   if (!synch_options[ACE_Synch_Options::USE_REACTOR])
+  {
     ACE_TEST_ASSERT (completion_counter == number_of_connections);
+  }
 
   if (complete_nonblocking_connections != Svc_Handler::Comp_NO)
     {
@@ -151,9 +151,7 @@ test_connect (ACE_Reactor &reactor,
   for (i = 0; i < number_of_connections; ++i)
     {
       ACE_TCHAR buffer[1024];
-      addresses[i].addr_to_string (buffer,
-                                   sizeof buffer / sizeof (ACE_TCHAR),
-                                   1);
+      addresses[i].addr_to_string (buffer, std::size (buffer), 1);
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Connection to %s %s\n"),
@@ -299,7 +297,9 @@ run_main (int argc, ACE_TCHAR *argv[])
   // Validate options.
   result = parse_args (argc, argv);
   if (result != 0)
+  {
     return result;
+  }
 
   if (test_select_reactor)
     {

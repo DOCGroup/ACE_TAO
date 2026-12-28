@@ -16,7 +16,7 @@
 #include "ace/Sample_History.h"
 #include "ace/OS_NS_errno.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 int niterations = 1000;
 int burst = 10;
 int do_shutdown = 1;
@@ -87,8 +87,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       "test runs in time-shared class\n"));
         }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "client (%P|%t): sched_params failed\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "client (%P|%t): sched_params failed\n"));
+        }
     }
 
   try
@@ -97,7 +99,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);
@@ -115,13 +119,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       for (int j = 0; j < 100; ++j)
         {
-          ACE_hrtime_t start = 0;
+          ACE_hrtime_t start {};
           (void) roundtrip->test_method (start);
         }
 
       ACE_Sample_History history (niterations);
 
-      ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+      ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
       CORBA::Request_var *request;
       ACE_NEW_RETURN (request, CORBA::Request_var[burst], 1);
@@ -132,7 +136,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
           for (j = 0; j != burst; ++j)
             {
-              CORBA::ULongLong start = ACE_OS::gethrtime ();
+              CORBA::ULongLong const start = ACE_OS::gethrtime ();
 
               request[j] =
                 roundtrip->_request ("test_method");
@@ -147,23 +151,22 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             {
               request[j]->get_response ();
 
-              CORBA::ULongLong retval;
+              CORBA::ULongLong retval {};
               if ((request[j]->return_value () >>= retval) == 1)
                 {
-                  ACE_hrtime_t now = ACE_OS::gethrtime ();
+                  ACE_hrtime_t const now = ACE_OS::gethrtime ();
                   history.sample (ACE_HRTIME_TO_U64(now) - retval);
                 }
             }
         }
       delete[] request;
 
-      ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+      ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
       ACE_DEBUG ((LM_DEBUG, "test finished\n"));
 
       ACE_DEBUG ((LM_DEBUG, "High resolution timer calibration...."));
-      ACE_High_Res_Timer::global_scale_factor_type gsf =
-        ACE_High_Res_Timer::global_scale_factor ();
+      ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
       ACE_DEBUG ((LM_DEBUG, "done\n"));
 
       if (do_dump_history)
@@ -184,7 +187,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           roundtrip->shutdown ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

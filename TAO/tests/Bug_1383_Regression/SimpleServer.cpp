@@ -2,7 +2,7 @@
 #include "tao/IORTable/IORTable.h"
 #include "simple_i.h"
 
-void advertise(CORBA::ORB_ptr orb, CORBA::Object_ptr obj)
+void advertise (CORBA::ORB_ptr orb, CORBA::Object_ptr obj)
 {
   // advertise our object in the IORTable so that it can be
   // accessed by a client using the "cobaloc" syntax
@@ -27,14 +27,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the orb.
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Get the "RootPOA"
-      CORBA::Object_var obj = orb->resolve_initial_references("RootPOA");
-      PortableServer::POA_var poa = PortableServer::POA::_narrow(obj.in ());
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
       // activate its managers so it can handle incoming requests
-      poa->the_POAManager()->activate();
+      poa->the_POAManager ()->activate ();
 
       // Create a CORBA object that can be called by a client. Note that
       // this does not create the CORBA object. It creates the object
@@ -48,7 +48,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var id =
         poa->activate_object (simple);
 
-      CORBA::Object_var object_act = poa->id_to_reference (id.in ());
+      CORBA::Object_var const object_act = poa->id_to_reference (id.in ());
 
       Simple_var simpleRef = Simple::_narrow (object_act.in ());
 
@@ -60,7 +60,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_Time_Value runTime(3);
         orb->run(runTime);
         for (int i = 0; i < 10000000; ++i) {}
-
       }
       ACE_DEBUG ((LM_DEBUG, "done running\n"));
 
@@ -68,7 +67,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

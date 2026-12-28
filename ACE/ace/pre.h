@@ -1,15 +1,10 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    pre.h
- *
+ *  @file pre.h
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  *
- *  This file saves the original alignment rules and changes the alignment
+ *  @brief This file saves the original alignment rules and changes the alignment
  *  boundary to ACE's default.
  */
-//=============================================================================
 
 // No header guard
 #if defined (_MSC_VER)

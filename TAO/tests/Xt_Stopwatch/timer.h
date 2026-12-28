@@ -1,32 +1,25 @@
-
-//=============================================================================
 /**
- *  @file   timer.h
- *
+ *  @file timer.h
  *  @author Bala <bala@cs.wustl.edu>
  */
-//=============================================================================
-
-
 #ifndef TIMER_H
 #define TIMER_H
 
 #include "Stopwatch_display.h"
 
-
 #include <Xm/Xm.h>
-
 
 class Timer_imp
 {
  public:
-  /// Constructor
   Timer_imp (XtAppContext &,
              CORBA::Long,
              Stopwatch_display *);
-
-  /// Destructor
-  virtual ~Timer_imp ();
+  virtual ~Timer_imp () = default;
+  Timer_imp (Timer_imp const &) = delete;
+  Timer_imp &operator= (Timer_imp const &) = delete;
+  Timer_imp (Timer_imp &&) = delete;
+  Timer_imp &operator= (Timer_imp &&) = delete;
 
   /// Resets, and starts the clock ticking
   void start ();
@@ -49,20 +42,19 @@ class Timer_imp
   virtual void report_time (CORBA::Float);
 
   /// A copy of the stopwatch object
-  Stopwatch_display *stopwatch_;
+  Stopwatch_display *stopwatch_ {};
 
   /// Current number of ticks
-  CORBA::Long counter_;
+  CORBA::Long counter_ {};
 
   /// Time in milliseconds between updates
-  CORBA::Long interval_;
+  CORBA::Long interval_ {};
 
   /// Identifier of current TimeOut
-  XtIntervalId id_;
+  XtIntervalId id_ {};
 
   /// Required by Xt functions
-  XtAppContext app_;
+  XtAppContext app_ {};
 };
-
 
 #endif /* TIMER_H */

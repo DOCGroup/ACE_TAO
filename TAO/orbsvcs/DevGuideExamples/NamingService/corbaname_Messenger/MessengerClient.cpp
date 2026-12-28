@@ -6,9 +6,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     // Initialize orb
-    CORBA::ORB_var orb = CORBA::ORB_init( argc, argv );
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-    const ACE_TCHAR *url = ACE_TEXT("corbaname:rir:#example/Messenger"); // default URL to InitRef
+    ACE_TCHAR const *url = ACE_TEXT("corbaname:rir:#example/Messenger"); // default URL to InitRef
     if ( argc < 2 ) {
       std::cout << "Defaulting URL to " << url << std::endl;
       std::cout << "Usage: " << argv[0]
@@ -28,8 +28,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-    CORBA::String_var message = CORBA::string_dup( "Hello!" );
-    messenger->send_message( "TAO User", "TAO Test", message.inout() );
+    CORBA::String_var message = CORBA::string_dup ("Hello!");
+    messenger->send_message ("TAO User", "TAO Test", message.inout ());
 
     std::cout << "Message was sent" << std::endl;
   }

@@ -23,9 +23,13 @@ ACE_Activation_Queue::dump () const
               this->delete_queue_));
   ACELIB_DEBUG ((LM_INFO, ACE_TEXT ("queue_:\n")));
   if (this->queue_)
-    this->queue_->dump();
+    {
+      this->queue_->dump ();
+    }
   else
-    ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("(nullptr)\n")));
+    {
+      ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("(nullptr)\n")));
+    }
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
@@ -36,13 +40,17 @@ ACE_Activation_Queue::ACE_Activation_Queue (ACE_Message_Queue<ACE_SYNCH> *new_qu
                                             ACE_Allocator *db_alloc)
   : delete_queue_ (false)
   , allocator_(alloc)
-  , data_block_allocator_(db_alloc)
+  , data_block_allocator_ (db_alloc)
 {
   if (this->allocator_ == nullptr)
+  {
     this->allocator_ = ACE_Allocator::instance ();
+  }
 
   if (new_queue)
-    this->queue_ = new_queue;
+    {
+      this->queue_ = new_queue;
+    }
   else
     {
       ACE_NEW (this->queue_,
@@ -81,7 +89,7 @@ ACE_Activation_Queue::~ACE_Activation_Queue ()
 ACE_Method_Request *
 ACE_Activation_Queue::dequeue (ACE_Time_Value *tv)
 {
-  ACE_Message_Block *mb = nullptr;
+  ACE_Message_Block *mb {};
 
   // Dequeue the message.
   if (this->queue_->dequeue_head (mb, tv) != -1)
@@ -94,14 +102,16 @@ ACE_Activation_Queue::dequeue (ACE_Time_Value *tv)
       return mr;
     }
   else
+  {
     return nullptr;
+  }
 }
 
 int
 ACE_Activation_Queue::enqueue (ACE_Method_Request *mr,
                                ACE_Time_Value *tv)
 {
-  ACE_Message_Block *mb = nullptr;
+  ACE_Message_Block *mb {};
 
   // We pass sizeof (*mr) here so that flow control will work
   // correctly.  Since we also pass <mr> note that no unnecessary

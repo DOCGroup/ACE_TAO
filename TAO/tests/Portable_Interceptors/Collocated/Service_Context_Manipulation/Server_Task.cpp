@@ -1,4 +1,5 @@
 #include "Server_Task.h"
+#include <memory>
 #include "test_i.h"
 #include "ace/OS_NS_time.h"
 #include "ace/Manual_Event.h"
@@ -17,51 +18,46 @@ Server_Task::Server_Task (const ACE_TCHAR *output,
 int
 Server_Task::svc ()
 {
- try
-   {
-     CORBA::Object_var poa_object =
-       this->sorb_->resolve_initial_references("RootPOA");
+  try
+    {
+     CORBA::Object_var const poa_object = this->sorb_->resolve_initial_references ("RootPOA");
 
-     PortableServer::POA_var root_poa =
-       PortableServer::POA::_narrow (poa_object.in ());
+     PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
      if (CORBA::is_nil (root_poa.in ()))
-       ACE_ERROR_RETURN ((LM_ERROR,
-                          " (%P|%t) Panic: nil RootPOA\n"),
-                         1);
+       {
+         ACE_ERROR_RETURN ((LM_ERROR,
+                            " (%P|%t) Panic: nil RootPOA\n"),
+                           1);
+       }
 
-     PortableServer::POAManager_var poa_manager =
-       root_poa->the_POAManager ();
+     PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
      poa_manager->activate ();
 
-     Visual_i *vi = 0;
+     Visual_i *vi {};
      ACE_NEW_RETURN (vi, Visual_i (sorb_.in ()), 1);
-     PortableServer::ServantBase_var server_impl = vi;
+     PortableServer::ServantBase_var const server_impl = vi;
 
-     PortableServer::ObjectId_var id =
-       root_poa->activate_object (server_impl.in());
+     PortableServer::ObjectId_var const id = root_poa->activate_object (server_impl.in ());
 
-     CORBA::Object_var test_obj =
-       root_poa->id_to_reference (id.in ());
+     CORBA::Object_var const test_obj = root_poa->id_to_reference (id.in ());
 
-     Test_Interceptors::Visual_var server =
-       Test_Interceptors::Visual::_narrow (test_obj.in ());
+     Test_Interceptors::Visual_var const server = Test_Interceptors::Visual::_narrow (test_obj.in ());
 
-     CORBA::String_var ior =
-       sorb_->object_to_string (server.in ());
+     CORBA::String_var const ior = sorb_->object_to_string (server.in ());
 
      // If the ior_output_file exists, output the ior to it
      if (output_ != 0)
        {
-         FILE *output_file= ACE_OS::fopen (output_, "w");
-         if (output_file == 0)
+         std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+           ACE_OS::fopen (output_, "w"), &ACE_OS::fclose);
+         if (!output_file)
            ACE_ERROR_RETURN ((LM_ERROR,
                               "Cannot open output file for writing IOR: %s",
                               output_),
                               1);
-         ACE_OS::fprintf (output_file, "%s", ior.in ());
-         ACE_OS::fclose (output_file);
+         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
        }
 
      // Signal the main thread before we call orb->run ();
@@ -76,12 +72,12 @@ Server_Task::svc ()
      root_poa->destroy (true, true);
 
      this->sorb_->destroy ();
-   }
- catch (const CORBA::Exception& ex)
-   {
+    }
+  catch (CORBA::Exception const &ex)
+    {
      ex._tao_print_exception ("Exception caught in server task:");
      return 1;
-   }
+    }
 
- return 0;
+  return 0;
 }

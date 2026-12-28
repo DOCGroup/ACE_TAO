@@ -1,16 +1,11 @@
 #include "RT_Application_Command.h"
 
-
 #include "../lib/LookupManager.h"
 #include "RT_Priority_Mapping.h"
 
-TAO_Notify_Tests_RT_Application_Command::TAO_Notify_Tests_RT_Application_Command ()
-{
-}
+TAO_Notify_Tests_RT_Application_Command::TAO_Notify_Tests_RT_Application_Command () = default;
 
-TAO_Notify_Tests_RT_Application_Command::~TAO_Notify_Tests_RT_Application_Command ()
-{
-}
+TAO_Notify_Tests_RT_Application_Command::~TAO_Notify_Tests_RT_Application_Command () = default;
 
 void
 TAO_Notify_Tests_RT_Application_Command::handle_init ()

@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Remote_Invocation.h
- *
+ *  @file Remote_Invocation.h
  *  @author Balachandran Natarajan <bala@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_REMOTE_INVOCATION_H
 #define TAO_REMOTE_INVOCATION_H
@@ -45,6 +40,11 @@ namespace TAO
   class TAO_Export Remote_Invocation : public Invocation_Base
   {
   public:
+    Remote_Invocation () = delete;
+    Remote_Invocation (Remote_Invocation const &) = delete;
+    Remote_Invocation &operator= (Remote_Invocation const &) = delete;
+    Remote_Invocation (Remote_Invocation &&) = delete;
+    Remote_Invocation &operator= (Remote_Invocation &&) = delete;
     /**
      * @param otarget The original target on which this invocation
      * was started. This is there to be passed up to its parent
@@ -107,6 +107,10 @@ namespace TAO
     void reset ();
     CDR_Byte_Order_Guard (TAO_OutputCDR&, int);
     ~CDR_Byte_Order_Guard ();
+    CDR_Byte_Order_Guard (CDR_Byte_Order_Guard const &) = delete;
+    CDR_Byte_Order_Guard &operator= (CDR_Byte_Order_Guard const &) = delete;
+    CDR_Byte_Order_Guard (CDR_Byte_Order_Guard &&) = delete;
+    CDR_Byte_Order_Guard &operator= (CDR_Byte_Order_Guard &&) = delete;
   };
 }
 

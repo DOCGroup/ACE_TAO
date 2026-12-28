@@ -9,14 +9,14 @@
 class ACE_Svc_Export Memory_Test : public Benchmark_Performance
 {
 public:
-  virtual int svc ();
+  int svc () override;
 };
 
 int
 Memory_Test::svc ()
 {
-  int ni = this->thr_id ();
-  size_t length = performance_test_options.msg_size ();
+  int const ni = this->thr_id ();
+  size_t const length = performance_test_options.msg_size ();
   char *from  = new char[length];
   char *to    = new char[length];
 
@@ -25,7 +25,7 @@ Memory_Test::svc ()
   while (!this->done ())
     {
       ACE_OS::memcpy (to, from, length);
-      performance_test_options.thr_work_count[ni]++;
+      ++performance_test_options.thr_work_count[ni];
     }
   /* NOTREACHED */
   return 0;

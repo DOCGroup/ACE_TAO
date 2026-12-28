@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    AttributeDef_i.h
- *
- *  AttributeDef servant class.
- *
+ *  @file AttributeDef_i.h
+ *  @brief AttributeDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_ATTRIBUTEDEF_I_H
 #define TAO_ATTRIBUTEDEF_I_H
@@ -39,20 +32,18 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IFRService_Export TAO_AttributeDef_i : public virtual TAO_Contained_i
 {
 public:
-  /// Constructor
-  TAO_AttributeDef_i (TAO_Repository_i *repo);
+  explicit TAO_AttributeDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_AttributeDef_i ();
+  ~TAO_AttributeDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 
   /// From Contained_i's pure virtual function.
-  virtual CORBA::Contained::Description *describe ();
+  CORBA::Contained::Description *describe () override;
 
   /// From Contained_i's pure virtual function.
-  virtual CORBA::Contained::Description *describe_i ();
+  CORBA::Contained::Description *describe_i () override;
 
   virtual CORBA::TypeCode_ptr type ();
 

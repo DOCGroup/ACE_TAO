@@ -1,5 +1,3 @@
-
-
 This test is to verify the Notification Service client connection
 validation feature.
 
@@ -12,4 +10,3 @@ The result should be that after a few seconds, a new persistence
 file is created that contains no proxy references.
 
 Run ./run_test.pl and it should output "test passed".
-

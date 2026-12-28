@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file  union_typecode.h
- *
- *  Union TypeCode generation visitor.
- *
+ *  @file union_typecode.h
+ *  @brief Union TypeCode generation visitor.
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_UNION_TYPECODE_H
 #define TAO_BE_VISITOR_UNION_TYPECODE_H
@@ -26,8 +20,12 @@ namespace TAO
     : public be_visitor_typecode_defn
   {
   public:
-    /// Constructor.
-    be_visitor_union_typecode (be_visitor_context * ctx);
+    explicit be_visitor_union_typecode (be_visitor_context * ctx);
+
+    be_visitor_union_typecode (be_visitor_union_typecode const &) = delete;
+    be_visitor_union_typecode (be_visitor_union_typecode &&) = delete;
+    be_visitor_union_typecode &operator= (be_visitor_union_typecode const &) = delete;
+    be_visitor_union_typecode &operator= (be_visitor_union_typecode &&) = delete;
 
     /// Visit a union.
     /**
@@ -37,7 +35,7 @@ namespace TAO
      *       the rest of the legacy method names and their call sites
      *       are updated accordingly.
      */
-    virtual int visit_union (be_union * node);
+    int visit_union (be_union * node) override;
 
   private:
     /// Generate union field TypeCode declarations, if necessary.
@@ -48,11 +46,11 @@ namespace TAO
 
   private:
     /// @c true if the union is recursive.
-    bool is_recursive_;
+    bool is_recursive_ {};
 
     /// @c true if this visitor is already visiting an outer scope
     /// struct or exception
-    bool is_nested_;
+    bool is_nested_ {};
   };
 }
 

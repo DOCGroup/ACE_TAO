@@ -1,11 +1,7 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file    Widget_Part_Impl.cpp
- *
+ *  @file Widget_Part_Impl.cpp
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
-//=============================================================================
 
 #include "Widget_Part_Impl.h"
 #include "ace/ACE.h"
@@ -14,7 +10,7 @@
 #include "ace/Unbounded_Queue.h"
 #include "ace/Null_Mutex.h"
 
-Widget_Part_Impl::Widget_Part_Impl (Widget *owner, const char* name, int size)
+Widget_Part_Impl::Widget_Part_Impl (Widget *owner, char const *name, int size)
   : owner_ (owner),
     name_ (ACE::strnew (name)),
     size_ (size)
@@ -54,10 +50,12 @@ void Widget_Part_Impl::remove_from_owner ()
     {
       ACE_Refcounted_Auto_Ptr<Widget_Part, ACE_Null_Mutex> part (owner_->remove_part ());
       if (part.null ())
+      {
         break;
+      }
       if (part.get () == this)
         // Someone else will be responsible for our lifetime.
-        part.release();
+        part.release ();
       else
         parts.enqueue_tail (part);
     }

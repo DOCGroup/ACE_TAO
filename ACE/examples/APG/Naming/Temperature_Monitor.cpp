@@ -10,7 +10,7 @@
 Temperature_Monitor::Temperature_Monitor
   (Temperature_Monitor_Options &opt,
    Naming_Context &naming_context)
-    : opt_(opt), naming_context_(naming_context)
+    : opt_ (opt), naming_context_ (naming_context)
 { }
 // Listing 1
 
@@ -46,7 +46,7 @@ void Temperature_Monitor::record_failure ()
 // Listing 41
 
 // Listing 42 code/ch21
-  int now = (int) ACE_OS::time ();
+  int const now = static_cast<int> (ACE_OS::time ());
   int lastResetTime;
   if (lastReset.get ())
     {
@@ -78,9 +78,9 @@ Temperature_Monitor::reset_device (Name_Binding_Ptr &resetCount)
       if (number_of_resets > this->opt_.excessive_resets ())
         {
           // Exclude 5
-          EMail notification;
+          EMail notification {};
 
-          char message[BUFSIZ];
+          char message[BUFSIZ] {};
           ACE_OS::sprintf (message,
                            "Thermometer: %s\n"
                            "Reset Count: %d\n",
@@ -96,7 +96,7 @@ Temperature_Monitor::reset_device (Name_Binding_Ptr &resetCount)
     }
   this->thermometer_->reset ();
   this->naming_context_.rebind ("lastReset",
-                                (int) ACE_OS::time ());
+                                static_cast<int> (ACE_OS::time ()));
   this->naming_context_.rebind ("resetCount",
                                 number_of_resets);
 }
@@ -110,7 +110,7 @@ void Temperature_Monitor::monitor ()
 
   for(;;)
     {
-      float temp = this->thermometer_->temperature ();
+      float const temp = this->thermometer_->temperature ();
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("Read temperature %.2f\n"),
                   temp));
 

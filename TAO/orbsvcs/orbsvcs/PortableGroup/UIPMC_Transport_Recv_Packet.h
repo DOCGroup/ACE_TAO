@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     UIPMC_Transport_Recv_Packet.h
- *
+ *  @file UIPMC_Transport_Recv_Packet.h
  *  @author Vladimir Zykov <vz@prismtech.com>
  */
-//=============================================================================
 
 #ifndef TAO_UIPMC_TRANSPORT_RECV_PACKET_H
 #define TAO_UIPMC_TRANSPORT_RECV_PACKET_H
@@ -38,6 +33,11 @@ namespace TAO_PG
 
     ~UIPMC_Recv_Packet_Cleanup_Guard ();
 
+    UIPMC_Recv_Packet_Cleanup_Guard (UIPMC_Recv_Packet_Cleanup_Guard const &) = delete;
+    UIPMC_Recv_Packet_Cleanup_Guard (UIPMC_Recv_Packet_Cleanup_Guard &&) = delete;
+    UIPMC_Recv_Packet_Cleanup_Guard &operator= (UIPMC_Recv_Packet_Cleanup_Guard const &) = delete;
+    UIPMC_Recv_Packet_Cleanup_Guard &operator= (UIPMC_Recv_Packet_Cleanup_Guard &&) = delete;
+
   private:
     TAO_UIPMC_Mcast_Transport *transport_;
   };
@@ -54,6 +54,11 @@ namespace TAO_PG
     UIPMC_Recv_Packet ();
 
     ~UIPMC_Recv_Packet ();
+
+    UIPMC_Recv_Packet (UIPMC_Recv_Packet const &) = delete;
+    UIPMC_Recv_Packet (UIPMC_Recv_Packet &&) = delete;
+    UIPMC_Recv_Packet &operator= (UIPMC_Recv_Packet const &) = delete;
+    UIPMC_Recv_Packet &operator= (UIPMC_Recv_Packet &&) = delete;
 
     /// Adds a new fragment to the packet and if it fails marks the packet
     /// as broken.
@@ -91,9 +96,9 @@ namespace TAO_PG
       CORBA::UShort len;
     };
 
-    typedef ACE_Hash_Map_Manager<CORBA::ULong,
+    using Fragments_Map = ACE_Hash_Map_Manager<CORBA::ULong,
                                  Fragment,
-                                 ACE_SYNCH_NULL_MUTEX> Fragments_Map;
+                                 ACE_SYNCH_NULL_MUTEX>;
     Fragments_Map fragments_;
   };
 } // namespace TAO_PG

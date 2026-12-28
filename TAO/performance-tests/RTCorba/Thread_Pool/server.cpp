@@ -8,6 +8,7 @@
 #include "testS.h"
 #include "tests/RTCORBA/common_args.cpp"
 #include "tests/RTCORBA/check_supported_priorities.cpp"
+#include <memory>
 
 class test_i :
   public POA_test
@@ -42,14 +43,18 @@ test_i::method (CORBA::ULong work,
                 CORBA::ULong prime_number)
 {
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "test_i::method: %hd units of work\n",
-                work));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "test_i::method: %hd units of work\n",
+                  work));
+    }
 
   for (; work != 0; work--)
-    ACE::is_prime (prime_number,
-                   2,
-                   prime_number / 2);
+    {
+      ACE::is_prime (prime_number,
+                     2,
+                     prime_number / 2);
+    }
 }
 
 PortableServer::POA_ptr
@@ -127,7 +132,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'x':
       case 'y':
       case 'z':
-        // client options: ignored.
+          // client options: ignored.
         break;
 
       case 'h':
@@ -169,10 +174,12 @@ write_ior_to_file (const ACE_TCHAR *ior_file,
                    "w");
 
   if (output_file == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Cannot open output file for writing IOR: %s",
-                       ior_file),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Cannot open output file for writing IOR: %s",
+                         ior_file),
+                        -1);
+    }
 
   ACE_OS::fprintf (output_file,
                    "%s",
@@ -196,7 +203,7 @@ public:
 
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
@@ -232,13 +239,13 @@ Task::svc ()
 
       int result = 0;
       CORBA::ULong stacksize = 0;
-      CORBA::Boolean allow_request_buffering = 0;
+      CORBA::Boolean allow_request_buffering = false;
       CORBA::ULong max_buffered_requests = 0;
       CORBA::ULong max_request_buffer_size = 0;
 
       CORBA::PolicyList policies;
 
-      CORBA::Boolean allow_borrowing = 0;
+      CORBA::Boolean allow_borrowing = false;
       if (number_of_lanes != 0)
         {
           get_auto_priority_lanes_and_bands (number_of_lanes,
@@ -270,7 +277,9 @@ Task::svc ()
                                 1);
 
           if (result != 0)
+          {
             return result;
+          }
 
           result =
             get_priority_bands ("server",
@@ -280,13 +289,17 @@ Task::svc ()
                                 1);
 
           if (result != 0)
+          {
             return result;
+          }
         }
       else
         {
           if (pool_priority == ACE_INT16_MIN)
-            pool_priority =
-              default_thread_priority;
+            {
+              pool_priority =
+                default_thread_priority;
+            }
 
           RTCORBA::ThreadpoolId threadpool_id =
             rt_orb->create_threadpool (stacksize,
@@ -311,7 +324,9 @@ Task::svc ()
                                     1);
 
               if (result != 0)
+              {
                 return result;
+              }
             }
         }
 
@@ -346,7 +361,9 @@ Task::svc ()
                            test.in ());
 
       if (result != 0)
+      {
         return result;
+      }
 
       poa_manager->activate ();
 
@@ -375,7 +392,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       int result =
         parse_args (argc, argv);
       if (result != 0)
+      {
         return result;
+      }
 
       // Make sure we can support multiple priorities that are required
       // for this test.

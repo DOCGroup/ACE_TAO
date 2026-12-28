@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    UTF16_BOM_Factory.cpp
- *
- *  Loader for an instance of the UTF16_BOM_Translator.
- *
+ *  @file UTF16_BOM_Factory.cpp
+ *  @brief Loader for an instance of the UTF16_BOM_Translator.
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
 
 #include "tao/debug.h"
 #include "tao/Codeset/UTF16_BOM_Factory.h"
@@ -37,7 +31,7 @@ TAO_UTF16_BOM_Factory::init (int argc, ACE_TCHAR *argv[])
 {
   TAO_Codeset_Translator_Factory::init (argc, argv);
 
-  for (int narg = 0; narg < argc;)
+  for (int narg {}; narg < argc;)
   {
     int consumed = parse_one_arg (argc - narg, &argv[narg]);
     if (consumed > 0)
@@ -83,8 +77,8 @@ TAO_UTF16_BOM_Factory::tcs () const
   return this->translator_->tcs();
 }
 
-// Assign either a reference to the existing translator or a new translator
-// for input CDR streams
+/// Assign either a reference to the existing translator or a new translator
+/// for input CDR streams
 void
 TAO_UTF16_BOM_Factory::assign (TAO_InputCDR *cdr) const
 {
@@ -95,8 +89,8 @@ TAO_UTF16_BOM_Factory::assign (TAO_InputCDR *cdr) const
     }
 }
 
-// Assign either a reference to the existing translator or a new translator
-// for output CDR streams
+/// Assign either a reference to the existing translator or a new translator
+/// for output CDR streams
 void
 TAO_UTF16_BOM_Factory::assign (TAO_OutputCDR *cdr) const
 {
@@ -110,17 +104,19 @@ TAO_UTF16_BOM_Factory::assign (TAO_OutputCDR *cdr) const
 void
 TAO_UTF16_BOM_Factory::create_translator () const
 {
-  if (this->translator_ == 0)
+  if (this->translator_ == nullptr)
   {
     TAO_UTF16_BOM_Factory * pthis = const_cast<TAO_UTF16_BOM_Factory *> (this);
     ACE_NEW (pthis->translator_, TAO_UTF16_BOM_Translator (this->forceBE_));
-    if (this->translator_ == 0)
+    if (this->translator_ == nullptr)
     {
       if (TAO_debug_level)
-        TAOLIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("TAO (%P|%t) - UTF16_BOM_Factory: ")
-                    ACE_TEXT ("Cannot create translator\n")
-        ));
+        {
+          TAOLIB_ERROR ((LM_ERROR,
+                      ACE_TEXT ("TAO (%P|%t) - UTF16_BOM_Factory: ")
+                      ACE_TEXT ("Cannot create translator\n")
+          ));
+        }
     }
   }
 }

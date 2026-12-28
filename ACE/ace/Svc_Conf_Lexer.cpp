@@ -1,4 +1,6 @@
 #include "ace/Svc_Conf_Lexer.h"
+#include <iterator>
+#include <cstring>
 
 #if (ACE_USES_CLASSIC_SVC_CONF == 1)
 
@@ -52,7 +54,7 @@ struct ace_yy_buffer_state
      state_ (ACE_NO_STATE),
      string_start_ (0)
 #if defined (ACE_USES_WCHAR)
-     , converter_ (0)
+     , converter_ {}
 #endif /* ACE_USES_WCHAR */
   {
   }
@@ -89,9 +91,7 @@ struct ace_yy_buffer_state
 
 ACE_ALLOC_HOOK_DEFINE(ace_yy_buffer_state)
 
-// ******************************************************************
 // Global functions
-// ******************************************************************
 
 int
 ace_yylex (ACE_YYSTYPE *ace_yylval, void *ACE_YYLEX_PARAM)
@@ -110,9 +110,7 @@ ace_yy_delete_buffer (ace_yy_buffer_state *buffer)
   delete buffer;
 }
 
-// ******************************************************************
 // Inline methods
-// ******************************************************************
 
 inline size_t
 normalize (size_t length)
@@ -122,9 +120,7 @@ normalize (size_t length)
           length);
 }
 
-// ******************************************************************
 // Static class methods
-// ******************************************************************
 
 int
 ACE_Svc_Conf_Lexer::yylex (ACE_YYSTYPE* ace_yylval,
@@ -180,9 +176,7 @@ ACE_Svc_Conf_Lexer::yylex (ACE_YYSTYPE* ace_yylval,
                     input (param,
                            param->buffer->input_ + amount,
                            read_more);
-                    ACE_OS::memmove (param->buffer->input_,
-                                     param->buffer->input_ + read_more,
-                                     amount);
+                    std::memmove (param->buffer->input_, param->buffer->input_ + read_more, amount);
                   }
               }
             skip_bytes = param->buffer->size_;
@@ -246,9 +240,7 @@ ACE_Svc_Conf_Lexer::input (ACE_Svc_Conf_Param* param,
             {
               result = max_size;
             }
-          ACE_OS::memcpy (buf,
-                          param->source.directive + param->buffer->start_,
-                          result);
+          std::memcpy (buf, param->source.directive + param->buffer->start_, result);
           param->buffer->start_ += (result / sizeof (ACE_TCHAR));
         }
       break;
@@ -286,11 +278,10 @@ ACE_Svc_Conf_Lexer::scan (ACE_YYSTYPE* ace_yylval,
 
   size_t current;
   size_t last = buffer->size_ + (buffer->eof_ ? 1 : 0);
-  for (current = buffer->index_; current < last; current++)
+  for (current = buffer->index_; current < last; ++current)
     {
       static const char* separators = " \t\r\n:*(){}";
-      char c = (buffer->eof_ && current == buffer->size_ ?
-                                     '\n' : buffer->input_[current]);
+      char const c = (buffer->eof_ && current == buffer->size_ ? '\n' : buffer->input_[current]);
       switch (buffer->state_)
         {
           case ACE_COMMENT:
@@ -425,57 +416,57 @@ ACE_Svc_Conf_Lexer::scan (ACE_YYSTYPE* ace_yylval,
                 ACE_OS::strncpy (str, buffer->input_ + buffer->index_, size - 1);
                 str[size - 1] = '\0';
 
-                if (ACE_OS::strcmp (str, "dynamic") == 0)
+                if (std::strcmp (str, "dynamic") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_DYNAMIC;
                   }
-                else if (ACE_OS::strcmp (str, "static") == 0)
+                else if (std::strcmp (str, "static") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_STATIC;
                   }
-                else if (ACE_OS::strcmp (str, "suspend") == 0)
+                else if (std::strcmp (str, "suspend") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_SUSPEND;
                   }
-                else if (ACE_OS::strcmp (str, "resume") == 0)
+                else if (std::strcmp (str, "resume") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_RESUME;
                   }
-                else if (ACE_OS::strcmp (str, "remove") == 0)
+                else if (std::strcmp (str, "remove") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_REMOVE;
                   }
-                else if (ACE_OS::strcmp (str, "stream") == 0)
+                else if (std::strcmp (str, "stream") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_USTREAM;
                   }
-                else if (ACE_OS::strcmp (str, "Module") == 0)
+                else if (std::strcmp (str, "Module") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_MODULE_T;
                   }
-                else if (ACE_OS::strcmp (str, "Service_Object") == 0)
+                else if (std::strcmp (str, "Service_Object") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_SVC_OBJ_T;
                   }
-                else if (ACE_OS::strcmp (str, "STREAM") == 0)
+                else if (std::strcmp (str, "STREAM") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_STREAM_T;
                   }
-                else if (ACE_OS::strcmp (str, "active") == 0)
+                else if (std::strcmp (str, "active") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_ACTIVE;
                   }
-                else if (ACE_OS::strcmp (str, "inactive") == 0)
+                else if (std::strcmp (str, "inactive") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_INACTIVE;
@@ -554,8 +545,9 @@ ACE_Svc_Conf_Lexer::scan (ACE_YYSTYPE* ace_yylval,
         {
           buffer->size_ = current - buffer->index_;
           if (buffer->size_ != 0 && buffer->index_ != 0)
-            ACE_OS::memmove (buffer->input_,
-                             buffer->input_ + buffer->index_, buffer->size_);
+            {
+              std::memmove (buffer->input_, buffer->input_ + buffer->index_, buffer->size_);
+            }
           buffer->index_ = 0;
           buffer->state_ = ACE_NO_STATE;
         }
@@ -590,8 +582,8 @@ ACE_Svc_Conf_Lexer::convert_to_utf8 (
             reinterpret_cast<ACE_Byte*> (target),
             ACE_YY_CONVERSION_SPACE) == ACE_Encoding_Converter::CONVERSION_OK)
         {
-          ACE_OS::strcpy (param->buffer->input_ + skip_bytes, target);
-          param->buffer->size_ = ACE_OS::strlen (target) + skip_bytes;
+          std::strcpy (param->buffer->input_ + skip_bytes, target);
+          param->buffer->size_ = std::strlen (target) + skip_bytes;
           status = true;
         }
     }
@@ -646,12 +638,11 @@ ACE_Svc_Conf_Lexer::locate_bom (char* source,
     { 3, "\xef\xbb\xbf",     ACE_Encoding_Converter_Factory::ACE_UTF_8    },
   };
 
-  for (size_t i = 0; i < sizeof (boms) / sizeof (bom); i++)
+  for (size_t i = 0; i < std::size (boms); ++i)
     {
       if (source_size >= boms[i].length_)
         {
-          if (ACE_OS::memcmp (source,
-                              boms[i].data_, boms[i].length_) == 0)
+          if (std::memcmp (source, boms[i].data_, boms[i].length_) == 0)
             {
               bytes_used = boms[i].length_;
               return boms[i].hint_;

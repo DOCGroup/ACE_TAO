@@ -89,7 +89,7 @@ Options::supplier_connector_port () const
   return this->supplier_connector_port_;
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 Options::connector_host () const
 {
   return this->connector_host_;
@@ -116,8 +116,8 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
 
             for (ACE_TCHAR *flag = ACE_OS::strtok (get_opt.opt_arg (),
                                                    ACE_TEXT ("|"));
-                 flag != 0;
-                 flag = ACE_OS::strtok (0, ACE_TEXT ("|")))
+                 flag != nullptr;
+                 flag = ACE_OS::strtok (nullptr, ACE_TEXT ("|")))
               if (ACE_OS::strncasecmp (flag, ACE_TEXT ("C"), 1) == 0)
                 {
                   ACE_SET_BITS (this->options_,
@@ -136,15 +136,14 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                 }
           }
           break;
-          /* NOTREACHED */
         case 'c':
           {
             // Become a Connector.
 
             for (ACE_TCHAR *flag = ACE_OS::strtok (get_opt.opt_arg (),
                                                    ACE_TEXT ("|"));
-                 flag != 0;
-                 flag = ACE_OS::strtok (0, ACE_TEXT ("|")))
+                 flag != nullptr;
+                 flag = ACE_OS::strtok (nullptr, ACE_TEXT ("|")))
               if (ACE_OS::strncasecmp (flag, ACE_TEXT ("C"), 1) == 0)
                 {
                   ACE_SET_BITS (this->options_,
@@ -163,31 +162,25 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                 }
           }
           break;
-          /* NOTREACHED */
         case 'C':
           this->connection_id_ = ACE_OS::atoi (get_opt.opt_arg ());
           break;
-          /* NOTREACHED */
         case 'h':
           // connector host
           this->connector_host_ = get_opt.opt_arg ();
           break;
-          /* NOTREACHED */
         case 'm':
           // max queue size.
           this->max_queue_size_ = ACE_OS::atoi (get_opt.opt_arg ());
           break;
-          /* NOTREACHED */
         case 't':
           // Timeout
           this->timeout_ = ACE_OS::atoi (get_opt.opt_arg ());
           break;
-          /* NOTREACHED */
         case 'v':
           // Verbose mode.
           ACE_SET_BITS (this->options_, Options::VERBOSE);
           break;
-          /* NOTREACHED */
         default:
           this->print_usage_and_die ();
           /* NOTREACHED */

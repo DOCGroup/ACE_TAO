@@ -42,8 +42,8 @@ FOO_IORInterceptor::establish_components (
 
   component.tag = FOO::COMPONENT_ID;
 
-  const CORBA::ULong maximum   = encoded_data->maximum ();
-  const CORBA::ULong length    = encoded_data->length ();
+  CORBA::ULong const maximum   = encoded_data->maximum ();
+  CORBA::ULong const length = encoded_data->length ();
   CORBA::Octet * buffer  = encoded_data->get_buffer ();
   const CORBA::Boolean release = 0;  // OctetSeq retains ownership.
 
@@ -63,7 +63,8 @@ FOO_IORInterceptor::establish_components (
               name.in ()));
 
 
-  // Add the tagged component to all IIOP profiles.
+  // Use a distinct tag so the client can verify the profile-specific registration.
+  component.tag = FOO::IIOP_COMPONENT_ID;
   info->add_ior_component_to_profile (component,
                                       IOP::TAG_INTERNET_IOP);
 
@@ -83,10 +84,12 @@ FOO_IORInterceptor::establish_components (
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) Successfully retrieved effective policy.\n"));
     }
-  catch (const CORBA::INV_POLICY& ex)
+  catch (CORBA::INV_POLICY const &ex)
     {
       if (ex.minor () != (CORBA::OMGVMCID | 3))
+      {
         throw;
+      }
     }
 }
 
@@ -100,7 +103,6 @@ FOO_IORInterceptor::components_established (
   component.tag = 0;
   component.component_data.length (1);
 
-
   try
     {
       // Add the tagged component to all profiles.
@@ -113,7 +115,7 @@ FOO_IORInterceptor::components_established (
       // The above call should NOT have succeeded.
       throw CORBA::INTERNAL ();
     }
-  catch (const CORBA::BAD_INV_ORDER& ex)
+  catch (CORBA::BAD_INV_ORDER const &ex)
     {
       if (ex.minor () != (CORBA::OMGVMCID | 14))
         {
@@ -136,7 +138,7 @@ FOO_IORInterceptor::components_established (
       // The above call should NOT have succeeded.
       throw CORBA::INTERNAL ();
     }
-  catch (const CORBA::BAD_INV_ORDER& ex)
+  catch (CORBA::BAD_INV_ORDER const &ex)
     {
       if (ex.minor () != (CORBA::OMGVMCID | 14))
         {
@@ -149,14 +151,14 @@ FOO_IORInterceptor::components_established (
 
 void
 FOO_IORInterceptor::adapter_manager_state_changed (
-    const char *,
+    char const *,
     PortableInterceptor::AdapterState)
 {
 }
 
 void
-FOO_IORInterceptor:: adapter_state_changed (
-    const PortableInterceptor::ObjectReferenceTemplateSeq &,
+FOO_IORInterceptor::adapter_state_changed (
+    PortableInterceptor::ObjectReferenceTemplateSeq const &,
     PortableInterceptor::AdapterState)
 {
 }

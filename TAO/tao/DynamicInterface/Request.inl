@@ -1,4 +1,3 @@
-// -*- C++ -*-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE CORBA::Request_ptr
@@ -24,42 +23,42 @@ CORBA::Request::target () const
   return this->target_;
 }
 
-// Return the operation name for the request.
-ACE_INLINE const CORBA::Char *
+/// Return the operation name for the request.
+ACE_INLINE CORBA::Char const*
 CORBA::Request::operation () const
 {
   return this->opname_;
 }
 
-// Return the arguments for the request.
+/// Return the arguments for the request.
 ACE_INLINE CORBA::NVList_ptr
 CORBA::Request::arguments ()
 {
   return this->args_;
 }
 
-// Return the result for the request.
+/// Return the result for the request.
 ACE_INLINE CORBA::NamedValue_ptr
 CORBA::Request::result ()
 {
   return this->result_;
 }
 
-// Return the exceptions resulting from this request.
+/// Return the exceptions resulting from this request.
 ACE_INLINE CORBA::ExceptionList_ptr
 CORBA::Request::exceptions ()
 {
   return this->exceptions_.in ();
 }
 
-// Return the request's contexts
+/// Return the request's contexts.
 ACE_INLINE CORBA::ContextList_ptr
 CORBA::Request::contexts ()
 {
   return this->contexts_;
 }
 
-// The argument manipulation helper functions
+/// The argument manipulation helper functions.
 ACE_INLINE CORBA::Any &
 CORBA::Request::add_in_arg ()
 {
@@ -67,7 +66,7 @@ CORBA::Request::add_in_arg ()
 }
 
 ACE_INLINE CORBA::Any &
-CORBA::Request::add_in_arg (const CORBA::Char *name)
+CORBA::Request::add_in_arg (CORBA::Char const* name)
 {
   return this->args_->add_item (name, CORBA::ARG_IN)->any_;
 }
@@ -79,7 +78,7 @@ CORBA::Request::add_inout_arg ()
 }
 
 ACE_INLINE CORBA::Any &
-CORBA::Request::add_inout_arg (const CORBA::Char *name)
+CORBA::Request::add_inout_arg (CORBA::Char const* name)
 {
   return this->args_->add_item (name, CORBA::ARG_INOUT)->any_;
 }
@@ -91,7 +90,7 @@ CORBA::Request::add_out_arg ()
 }
 
 ACE_INLINE CORBA::Any &
-CORBA::Request::add_out_arg (const CORBA::Char *name)
+CORBA::Request::add_out_arg (CORBA::Char const* name)
 {
   return this->args_->add_item (name, CORBA::ARG_OUT)->any_;
 }
@@ -143,7 +142,7 @@ CORBA::Request::raw_user_exception (TAO_InputCDR &cdr)
 {
   this->raw_user_exception_.set (cdr.start ()->rd_ptr (),
                                  cdr.start ()->length (),
-                                 1);
+                                 true);
 }
 
 ACE_INLINE ACE_CString &

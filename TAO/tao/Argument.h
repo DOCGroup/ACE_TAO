@@ -1,13 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Argument.h
- *
+ *  @file Argument.h
  *  @author Jeff Parsons
  *  @author Carlos O'Ryan
  */
-//=============================================================================
 
 #ifndef TAO_ARGUMENT_H
 #define TAO_ARGUMENT_H
@@ -49,7 +44,6 @@ namespace TAO
   class TAO_Export Argument
   {
   public:
-    /// Destructor.
     virtual ~Argument ();
 
     /// Marshal the argument into the given CDR output stream.
@@ -77,8 +71,9 @@ namespace TAO
      * appropriate operation-specific parameter list and return
      * value, if either or both exist.
      */
-    //@{
-    /// Populate the given @a CORBA::Any result argument.
+    /// @{
+
+    /// Populate the given @c CORBA::Any result argument.
     /**
      * @note The default implementation is a no-op.
      */
@@ -86,7 +81,7 @@ namespace TAO
 
     /// Get the parameter mode of this argument
     virtual CORBA::ParameterMode mode () const = 0;
-    //@}
+    /// @}
 
 #endif /* TAO_HAS_INTERCEPTORS == 1 */
   };
@@ -95,46 +90,46 @@ namespace TAO
   class TAO_Export InArgument : public Argument
   {
   public:
-    virtual CORBA::ParameterMode mode () const;
+    CORBA::ParameterMode mode () const override;
   };
 #else
-  typedef Argument InArgument;
+  using InArgument = Argument;
 #endif
 
 #if TAO_HAS_INTERCEPTORS == 1
   class TAO_Export InoutArgument : public Argument
   {
   public:
-    virtual CORBA::ParameterMode mode () const;
+    CORBA::ParameterMode mode () const override;
   };
 #else
-  typedef Argument InoutArgument;
+  using InoutArgument = Argument;
 #endif
 
 #if TAO_HAS_INTERCEPTORS == 1
   class TAO_Export OutArgument : public Argument
   {
   public:
-    virtual CORBA::ParameterMode mode () const;
+    CORBA::ParameterMode mode () const override;
   };
 #else
-  typedef Argument OutArgument;
+  using OutArgument = Argument;
 #endif
 
 #if TAO_HAS_INTERCEPTORS == 1
   class TAO_Export RetArgument : public Argument
   {
   public:
-    virtual CORBA::ParameterMode mode () const;
+    CORBA::ParameterMode mode () const override;
   };
 #else
-  typedef Argument RetArgument;
+  using RetArgument = Argument;
 #endif
 
   class TAO_Export Void_Return_Argument : public RetArgument
   {
   public:
-    virtual Argument* clone ();
+    Argument* clone () override;
   };
 }
 

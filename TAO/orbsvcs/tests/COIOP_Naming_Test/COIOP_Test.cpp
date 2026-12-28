@@ -14,13 +14,13 @@ CORBA::Boolean result = false;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("sk:o:n"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("sk:o:n"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
-      case 's' :
+      case 's':
         result = true;
         break;
       case 'n':
@@ -37,7 +37,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc,
                   argv) == -1)
@@ -47,15 +47,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       // Start the Naming Service tasks
       NamingTask name_service ("NamingORBA", argc, argv);
-      name_service.activate();
+      name_service.activate ();
       // Wait for the Naming Service initialized.
-      name_service.waitInit();
+      name_service.waitInit ();
 
       ACE_Argv_Type_Converter satc (argc, argv);
-      CORBA::ORB_var sorb =
-        CORBA::ORB_init (satc.get_argc (),
-                         satc.get_TCHAR_argv (),
-                         server_orb.c_str ());
+      CORBA::ORB_var const sorb = CORBA::ORB_init (satc.get_argc (), satc.get_TCHAR_argv (), server_orb.c_str ());
 
       ACE_Manual_Event me;
       Server_Task server_task (name_service.root (),
@@ -74,10 +71,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       me.wait ();
 
       ACE_Argv_Type_Converter catc (argc, argv);
-      CORBA::ORB_var corb =
-        CORBA::ORB_init (catc.get_argc (),
-                         catc.get_TCHAR_argv (),
-                         client_orb.c_str ());
+      CORBA::ORB_var const corb = CORBA::ORB_init (catc.get_argc (), catc.get_TCHAR_argv (), client_orb.c_str ());
 
       Client_Task client_task (name_service.root (),
                                corb.in (),
@@ -101,7 +95,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           corb->destroy ();
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       // Ignore exceptions..
     }

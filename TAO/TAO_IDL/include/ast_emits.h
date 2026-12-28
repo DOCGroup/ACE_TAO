@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #ifndef AST_EMITS_H
 #define AST_EMITS_H
 
@@ -9,22 +8,23 @@ class AST_EventType;
 class TAO_IDL_FE_Export AST_Emits : public virtual AST_Field
 {
 public:
+  AST_Emits () = delete;
+  AST_Emits (AST_Emits const &) = delete;
+  AST_Emits (AST_Emits &&) = delete;
+  AST_Emits &operator= (AST_Emits const &) = delete;
+  AST_Emits &operator= (AST_Emits &&) = delete;
   AST_Emits (UTL_ScopedName *n,
              AST_Type *emits_type);
-
-  virtual ~AST_Emits ();
+  ~AST_Emits () override;
 
   // Data Accessor.
   AST_Type *emits_type () const;
 
-  // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &o);
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
-  // Cleanup.
-  virtual void destroy ();
+  void destroy () override;
 
   static AST_Decl::NodeType const NT;
 };

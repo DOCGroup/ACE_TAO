@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   CEC_TypedConsumerAdmin.h
- *
+ *  @file CEC_TypedConsumerAdmin.h
  *  @author Jon Astle (jon@astle45.fsnet.co.uk)
  *
  *  Based on the untyped version by Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_TYPEDCONSUMERADMIN_H_
 #define TAO_CEC_TYPEDCONSUMERADMIN_H_
@@ -36,17 +30,18 @@ class TAO_Event_Serv_Export TAO_CEC_TypedConsumerAdmin
   : public POA_CosTypedEventChannelAdmin::TypedConsumerAdmin
 {
 public:
-  // Constructor
+  TAO_CEC_TypedConsumerAdmin (TAO_CEC_TypedConsumerAdmin const &) = delete;
+  TAO_CEC_TypedConsumerAdmin (TAO_CEC_TypedConsumerAdmin &&) = delete;
+  TAO_CEC_TypedConsumerAdmin &operator= (TAO_CEC_TypedConsumerAdmin const &) = delete;
+  TAO_CEC_TypedConsumerAdmin &operator= (TAO_CEC_TypedConsumerAdmin &&) = delete;
   TAO_CEC_TypedConsumerAdmin (TAO_CEC_TypedEventChannel* typed_event_channel);
-
-  // Destructor
-  virtual ~TAO_CEC_TypedConsumerAdmin () = default;
+  ~TAO_CEC_TypedConsumerAdmin () override = default;
 
   /// For each elements call <worker->work()>.
   void for_each (TAO_ESF_Worker<TAO_CEC_ProxyPushSupplier> *worker);
 
   /// Invoke the typed event on all the consumers
-  virtual void invoke (const TAO_CEC_TypedEvent& typed_event);
+  virtual void invoke (TAO_CEC_TypedEvent const &typed_event);
 
   /// Used to inform the EC that a Supplier has connected or
   /// disconnected from it.
@@ -58,21 +53,26 @@ public:
   /// this
   virtual void shutdown ();
 
-  // = The CosTypedEventChannelAdmin::TypedConsumerAdmin methods...
-  virtual CosEventChannelAdmin::ProxyPushSupplier_ptr
-    obtain_typed_push_supplier (const char * uses_interface);
-  virtual CosTypedEventChannelAdmin::TypedProxyPullSupplier_ptr
-    obtain_typed_pull_supplier (const char * supported_interface);
+  /// @name The CosTypedEventChannelAdmin::TypedConsumerAdmin methods
+  /// @{
+  CosEventChannelAdmin::ProxyPushSupplier_ptr obtain_typed_push_supplier (
+      char const *uses_interface) override;
+  CosTypedEventChannelAdmin::TypedProxyPullSupplier_ptr obtain_typed_pull_supplier (
+      char const *supported_interface) override;
 
-  // = The CosEventChannelAdmin::ConsumerAdmin methods...
-  virtual CosEventChannelAdmin::ProxyPushSupplier_ptr
-    obtain_push_supplier ();
+  /// @}
+  /// @name The CosEventChannelAdmin::ConsumerAdmin methods
+  /// @{
+  CosEventChannelAdmin::ProxyPushSupplier_ptr obtain_push_supplier () override;
 
-  virtual CosEventChannelAdmin::ProxyPullSupplier_ptr
-    obtain_pull_supplier ();
+  CosEventChannelAdmin::ProxyPullSupplier_ptr obtain_pull_supplier () override;
 
-  // = The PortableServer::ServantBase methods
-  virtual PortableServer::POA_ptr _default_POA ();
+  /// @}
+  /// @name The PortableServer::ServantBase methods
+  /// @{
+  PortableServer::POA_ptr _default_POA () override;
+
+  /// @}
 
 private:
   /// The Event Channel we belong to
@@ -82,22 +82,27 @@ private:
   PortableServer::POA_var default_POA_;
 
   /// Implement the push side of this class
-  TAO_ESF_Proxy_Admin<TAO_CEC_TypedEventChannel,TAO_CEC_ProxyPushSupplier,CosEventChannelAdmin::ProxyPushSupplier> typed_push_admin_;
+  TAO_ESF_Proxy_Admin<TAO_CEC_TypedEventChannel,
+                      TAO_CEC_ProxyPushSupplier,
+                      CosEventChannelAdmin::ProxyPushSupplier> typed_push_admin_;
 };
-
-// ****************************************************************
 
 class TAO_CEC_Propagate_Typed_Event : public TAO_ESF_Worker<TAO_CEC_ProxyPushSupplier>
 {
 public:
-  TAO_CEC_Propagate_Typed_Event (const TAO_CEC_TypedEvent& typed_event,
-                                 TAO_CEC_TypedEventChannel*);
+  TAO_CEC_Propagate_Typed_Event (TAO_CEC_TypedEvent const &typed_event, TAO_CEC_TypedEventChannel*);
 
-  void work (TAO_CEC_ProxyPushSupplier *supplier);
+  TAO_CEC_Propagate_Typed_Event (TAO_CEC_Propagate_Typed_Event const &) = delete;
+  TAO_CEC_Propagate_Typed_Event (TAO_CEC_Propagate_Typed_Event &&) = delete;
+  TAO_CEC_Propagate_Typed_Event &operator= (
+      TAO_CEC_Propagate_Typed_Event const &) = delete;
+  TAO_CEC_Propagate_Typed_Event &operator= (TAO_CEC_Propagate_Typed_Event &&) = delete;
+
+  void work (TAO_CEC_ProxyPushSupplier *supplier) override;
 
 private:
   /// The typed event
-  const TAO_CEC_TypedEvent typed_event_;
+  TAO_CEC_TypedEvent const typed_event_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

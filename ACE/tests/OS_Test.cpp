@@ -1,17 +1,10 @@
-// ============================================================================
-//
-// = LIBRARY
-//    tests
-//
-// = DESCRIPTION
-//    This simple test exercises and illustrates use of OS wrapper functions.
-//
-// = AUTHOR
-//    Steve Huston <shuston@riverace.com>
-//
-// ============================================================================
+/// @file OS_Test.cpp
+/// @brief This simple test exercises and illustrates use of OS wrapper functions.
+///
+/// @author Steve Huston <shuston@riverace.com>
 
 #include "test_config.h"
+#include <iterator>
 #include "ace/ACE.h"
 //FUZZ: disable check_for_include_OS_h
 #include "ace/OS.h"
@@ -32,6 +25,7 @@
 
 #include <clocale>
 #include <cmath>
+#include <cstring>
 #include <limits>
 #undef THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL
 #define THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL(X) \
@@ -48,13 +42,15 @@ access_test ()
 
   int test_status = 0;
 
-  int status = ACE_OS::access (ACE_TEXT ("missing_file.txt"), F_OK);
+  int const status = ACE_OS::access (ACE_TEXT ("missing_file.txt"), F_OK);
   if (status == -1)
     {
       if (errno == ENOTSUP)
-        ACE_ERROR_RETURN ((LM_INFO,
-                           ACE_TEXT ("ACE_OS::access() not supported\n")),
-                          0);
+        {
+          ACE_ERROR_RETURN ((LM_INFO,
+                             ACE_TEXT ("ACE_OS::access() not supported\n")),
+                            0);
+        }
     }
   else
     {
@@ -88,11 +84,13 @@ rename_test ()
   // is verified.
   FILE *f = ACE_OS::fopen (old_file, ACE_TEXT ("w+"));
   if (f == nullptr)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%s: %p\n"),
-                       old_file,
-                       ACE_TEXT ("fopen")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%s: %p\n"),
+                         old_file,
+                         ACE_TEXT ("fopen")),
+                        -1);
+    }
   // Write something in the old_file so it has non-zero length
   ACE_OS::fwrite (ACE_TEXT ("this is a test\n"), sizeof (ACE_TCHAR), 15, f);
   ACE_OS::fclose (f);
@@ -136,7 +134,9 @@ rename_test ()
                   ACE_TEXT ("Rename test 1: old_file still there\n")));
     }
   if (result == 0)
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Rename when dest. exists: success\n")));
+  }
 
   // Now test 2 - rename when the new file does not exist. If test 1 worked,
   // the old_file is now new_file and there is no old_file.
@@ -160,14 +160,18 @@ rename_test ()
                   ACE_TEXT ("Rename test 2: old_file still there\n")));
     }
   else
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Rename when dest. gone: success\n")));
+  }
 
   ACE_OS::unlink (new_file);
   ACE_OS::unlink (old_file);
 
   // Test 3: It should fail... there are no files.
   if (ACE_OS::rename (old_file, new_file) == -1)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Rename test 3 should bomb, and did.\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Rename test 3 should bomb, and did.\n")));
+    }
   else
     {
       result = -1;
@@ -184,56 +188,51 @@ int
 string_emulation_test ()
 {
   {
-    // ========================================================================
     // Test memchr
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing memchr\n")));
 
-    const char *memchr1 = "abcdefghijklmnopqrstuvwxyz";
+    char const *memchr1 = "abcdefghijklmnopqrstuvwxyz";
 
-    THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::memchr (static_cast<const void *> (nullptr),
+    THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::memchr (static_cast<void const *> (nullptr),
                                 'a',
                                 0) == nullptr);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::memchr (memchr1, 'a', sizeof (memchr1)) != nullptr);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::memchr (memchr1, '1', sizeof (memchr1)) == nullptr);
 
-    // ========================================================================
     // Test strchr
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strchr\n")));
 
-    const char *strchr1 = "abcdefghijkabcdefghijk";
+    char const *strchr1 = "abcdefghijkabcdefghijk";
 
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (*ACE_OS::strchr (strchr1, 'h') == 'h');
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strchr (strchr1, 'h') == strchr1 + 7);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strchr (strchr1, '1') == nullptr);
 
-    // ========================================================================
     // Test strrchr
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strrchr\n")));
 
-    const char *strrchr1 = "abcdefghijkabcdefghijk";
+    char const *strrchr1 = "abcdefghijkabcdefghijk";
 
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (*ACE_OS::strrchr (strrchr1, 'h') == 'h');
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strrchr (strrchr1, 'h') == strrchr1 + 18);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strrchr (strrchr1, '1') == nullptr);
 
-    // ========================================================================
     // Test strcspn
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strcspn\n")));
 
-    const char *strcspn1 = "abcdefghijkabcdefghijk";
+    char const *strcspn1 = "abcdefghijkabcdefghijk";
 
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strcspn (strcspn1, "d") == 3);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strcspn (strcspn1, "abcdefghijk") == 0);
 
-    // ========================================================================
     // Test strcasecmp
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strcasecmp\n")));
 
-    const char *strcasecmp1 = "stringf";
-    const char *strcasecmp2 = "stringfe";  // An extra character
-    const char *strcasecmp3 = "stringg";   // The last letter is higher
-    const char *strcasecmp4 = "STRINGF";   // Different case
-    const char *strcasecmp5 = "stringe";   // The last letter is lower
+    char const *strcasecmp1 = "stringf";
+    char const *strcasecmp2 = "stringfe";  // An extra character
+    char const *strcasecmp3 = "stringg";   // The last letter is higher
+    char const *strcasecmp4 = "STRINGF";   // Different case
+    char const *strcasecmp5 = "stringe";   // The last letter is lower
 
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strcasecmp (strcasecmp1, strcasecmp1) == 0);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strcasecmp (strcasecmp1, strcasecmp2) < 0);
@@ -241,7 +240,6 @@ string_emulation_test ()
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strcasecmp (strcasecmp1, strcasecmp4) == 0);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strcasecmp (strcasecmp1, strcasecmp5) > 0);
 
-    // ========================================================================
     // Test strtok_r
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strtok_r\n")));
 
@@ -266,7 +264,6 @@ string_emulation_test ()
                                 "tokens") == 0);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strtok_r (nullptr, " ", &strtok_r2) == nullptr);
 
-    // ========================================================================
     // Test itoa
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing itoa\n")));
 
@@ -303,7 +300,6 @@ string_emulation_test ()
 #if defined (ACE_HAS_WCHAR)
   {
     //FUZZ: disable check_for_lack_ACE_OS
-    // ========================================================================
     // Test itoa (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing itoa (wchar_t version)\n")));
     //FUZZ: enable check_for_lack_ACE_OS
@@ -319,18 +315,16 @@ string_emulation_test ()
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strcmp (ACE_OS::itoa (42, itow1, 16),
                                 ACE_TEXT_WIDE ("2a")) == 0);
 
-
     //FUZZ: disable check_for_lack_ACE_OS
-    // ========================================================================
     // Test strcmp (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strcmp (wchar_t version)\n")));
     //FUZZ: enable check_for_lack_ACE_OS
 
-    const wchar_t *strcmp1 = ACE_TEXT_WIDE ("stringf");
-    const wchar_t *strcmp2 = ACE_TEXT_WIDE ("stringfe");
-    const wchar_t *strcmp3 = ACE_TEXT_WIDE ("stringg");
-    const wchar_t *strcmp4 = ACE_TEXT_WIDE ("STRINGF");
-    const wchar_t *strcmp5 = ACE_TEXT_WIDE ("stringe");
+    wchar_t const *strcmp1 = ACE_TEXT_WIDE ("stringf");
+    wchar_t const *strcmp2 = ACE_TEXT_WIDE ("stringfe");
+    wchar_t const *strcmp3 = ACE_TEXT_WIDE ("stringg");
+    wchar_t const *strcmp4 = ACE_TEXT_WIDE ("STRINGF");
+    wchar_t const *strcmp5 = ACE_TEXT_WIDE ("stringe");
 
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strcmp (strcmp1, strcmp1) == 0);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strcmp (strcmp1, strcmp2) < 0);
@@ -339,12 +333,11 @@ string_emulation_test ()
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strcmp (strcmp1, strcmp5) > 0);
 
     //FUZZ: disable check_for_lack_ACE_OS
-    // ========================================================================
     // Test strcpy (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strcpy (wchar_t version)\n")));
     //FUZZ: enable check_for_lack_ACE_OS
 
-    const wchar_t *strcpy1 = ACE_TEXT_WIDE ("abcdefghijklmnopqrstuvwxyz");
+    wchar_t const *strcpy1 = ACE_TEXT_WIDE ("abcdefghijklmnopqrstuvwxyz");
     wchar_t strcpy2[27];
 
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL
@@ -353,14 +346,13 @@ string_emulation_test ()
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strcmp (strcpy2, strcpy1) == 0);
 
     //FUZZ: disable check_for_lack_ACE_OS
-    // ========================================================================
     // Test strcat (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strcat (wchar_t version)\n")));
     //FUZZ: enable check_for_lack_ACE_OS
 
-    const wchar_t *strcat1 = ACE_TEXT_WIDE ("abcdefghijklmnopqrstuvwxyz");
+    wchar_t const *strcat1 = ACE_TEXT_WIDE ("abcdefghijklmnopqrstuvwxyz");
     wchar_t strcat2[27] = ACE_TEXT_WIDE ("abcdefghijkl");
-    const wchar_t *strcat3 = ACE_TEXT_WIDE ("mnopqrstuvwxyz");
+    wchar_t const *strcat3 = ACE_TEXT_WIDE ("mnopqrstuvwxyz");
 
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL
       (ACE_OS::strcmp (ACE_OS::strcat (strcat2, strcat3),
@@ -368,14 +360,13 @@ string_emulation_test ()
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strcmp (strcat2, strcat1) == 0);
 
     //FUZZ: disable check_for_lack_ACE_OS
-    // ========================================================================
     // Test strncat (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strncat (wchar_t version)\n")));
     //FUZZ: enable check_for_lack_ACE_OS
 
-    const wchar_t *strncat1 = ACE_TEXT_WIDE ("abcdefghijklmnopqrstuvwxyz");
+    wchar_t const *strncat1 = ACE_TEXT_WIDE ("abcdefghijklmnopqrstuvwxyz");
     wchar_t strncat2[27] = ACE_TEXT_WIDE ("abcdefghijkl");
-    const wchar_t *strncat3 = ACE_TEXT_WIDE ("mnopqrstuvwxyzabc");
+    wchar_t const *strncat3 = ACE_TEXT_WIDE ("mnopqrstuvwxyzabc");
 
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL
       (ACE_OS::strcmp (ACE_OS::strncat (strncat2, strncat3, 14),
@@ -383,12 +374,11 @@ string_emulation_test ()
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strcmp (strncat2, strncat1) == 0);
 
     //FUZZ: disable check_for_lack_ACE_OS
-    // ========================================================================
     // Test strspn (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strspn (wchar_t version)\n")));
     //FUZZ: enable check_for_lack_ACE_OS
 
-    const wchar_t *strspn1 = ACE_TEXT_WIDE ("abcdefghijkabcdefghijk");
+    wchar_t const *strspn1 = ACE_TEXT_WIDE ("abcdefghijkabcdefghijk");
 
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strspn (strspn1,
                                 ACE_TEXT_WIDE ("abcdf")) == 4);
@@ -396,12 +386,11 @@ string_emulation_test ()
                                 ACE_TEXT_WIDE ("mno")) == 0);
 
     //FUZZ: disable check_for_lack_ACE_OS
-    // ========================================================================
     // Test strchr (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strchr (wchar_t version)\n")));
     //FUZZ: enable check_for_lack_ACE_OS
 
-    const wchar_t *strchr1 = ACE_TEXT_WIDE ("abcdefghijkabcdefghijk");
+    wchar_t const *strchr1 = ACE_TEXT_WIDE ("abcdefghijkabcdefghijk");
 
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (*ACE_OS::strchr (strchr1, ACE_TEXT_WIDE ('h'))
                 == ACE_TEXT_WIDE ('h'));
@@ -410,12 +399,11 @@ string_emulation_test ()
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strchr (strchr1, ACE_TEXT_WIDE ('1')) == nullptr);
 
     //FUZZ: disable check_for_lack_ACE_OS
-    // ========================================================================
     // Test strstr (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strstr (wchar_t version)\n")));
     //FUZZ: enable check_for_lack_ACE_OS
 
-    const wchar_t *strstr1 = ACE_TEXT_WIDE ("abcdefghijkabcdefghijk");
+    wchar_t const *strstr1 = ACE_TEXT_WIDE ("abcdefghijkabcdefghijk");
 
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strncmp (
                   ACE_OS::strstr (strstr1, ACE_TEXT_WIDE ("def")),
@@ -426,24 +414,22 @@ string_emulation_test ()
                                 ACE_TEXT_WIDE ("mno")) == nullptr);
 
     //FUZZ: disable check_for_lack_ACE_OS
-    // ========================================================================
     // Test strlen (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strlen (wchar_t version)\n")));
     //FUZZ: enable check_for_lack_ACE_OS
 
-    const wchar_t *strlen1 = ACE_TEXT_WIDE ("");
-    const wchar_t *strlen2 = ACE_TEXT_WIDE ("12345");
+    wchar_t const *strlen1 = ACE_TEXT_WIDE ("");
+    wchar_t const *strlen2 = ACE_TEXT_WIDE ("12345");
 
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strlen (strlen1) == 0);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strlen (strlen2) == 5);
 
     //FUZZ: disable check_for_lack_ACE_OS
-    // ========================================================================
     // Test strpbrk (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strpbrk (wchar_t version)\n")));
     //FUZZ: enable check_for_lack_ACE_OS
 
-    const wchar_t *strpbrk1 = ACE_TEXT_WIDE ("abcdefghijkabcdefghijk");
+    wchar_t const *strpbrk1 = ACE_TEXT_WIDE ("abcdefghijkabcdefghijk");
 
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strpbrk (strpbrk1,  ACE_TEXT_WIDE ("ijkb"))
                   == strpbrk1 + 1);
@@ -451,12 +437,11 @@ string_emulation_test ()
                                         ACE_TEXT_WIDE ("mno")) == nullptr);
 
     //FUZZ: disable check_for_lack_ACE_OS
-    // ========================================================================
     // Test strrchr (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strrchr (wchar_t version)\n")));
     //FUZZ: enable check_for_lack_ACE_OS
 
-    const wchar_t *strrchr1 = ACE_TEXT_WIDE ("abcdefghijkabcdefghijk");
+    wchar_t const *strrchr1 = ACE_TEXT_WIDE ("abcdefghijkabcdefghijk");
 
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (*ACE_OS::strrchr (strrchr1, ACE_TEXT_WIDE ('h'))
                   == ACE_TEXT_WIDE ('h'));
@@ -466,16 +451,15 @@ string_emulation_test ()
                   == nullptr);
 
     //FUZZ: disable check_for_lack_ACE_OS
-    // ========================================================================
     // Test strcasecmp (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strcasecmp (wchar_t version)\n")));
     //FUZZ: enable check_for_lack_ACE_OS
 
-    const wchar_t *strcasecmp1 = ACE_TEXT_WIDE ("stringf");
-    const wchar_t *strcasecmp2 = ACE_TEXT_WIDE ("stringfe");
-    const wchar_t *strcasecmp3 = ACE_TEXT_WIDE ("stringg");
-    const wchar_t *strcasecmp4 = ACE_TEXT_WIDE ("STRINGF");
-    const wchar_t *strcasecmp5 = ACE_TEXT_WIDE ("stringe");
+    wchar_t const *strcasecmp1 = ACE_TEXT_WIDE ("stringf");
+    wchar_t const *strcasecmp2 = ACE_TEXT_WIDE ("stringfe");
+    wchar_t const *strcasecmp3 = ACE_TEXT_WIDE ("stringg");
+    wchar_t const *strcasecmp4 = ACE_TEXT_WIDE ("STRINGF");
+    wchar_t const *strcasecmp5 = ACE_TEXT_WIDE ("stringe");
 
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strcasecmp (strcasecmp1, strcasecmp1) == 0);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strcasecmp (strcasecmp1, strcasecmp2) < 0);
@@ -484,16 +468,15 @@ string_emulation_test ()
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strcasecmp (strcasecmp1, strcasecmp5) > 0);
 
     //FUZZ: disable check_for_lack_ACE_OS
-    // ========================================================================
     // Test strncasecmp (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strncasecmp (wchar_t version)\n")));
     //FUZZ: enable check_for_lack_ACE_OS
 
-    const wchar_t *strncasecmp1 = ACE_TEXT_WIDE ("stringf");
-    const wchar_t *strncasecmp2 = ACE_TEXT_WIDE ("stringfe");
-    const wchar_t *strncasecmp3 = ACE_TEXT_WIDE ("stringg");
-    const wchar_t *strncasecmp4 = ACE_TEXT_WIDE ("STRINGF");
-    const wchar_t *strncasecmp5 = ACE_TEXT_WIDE ("stringe");
+    wchar_t const *strncasecmp1 = ACE_TEXT_WIDE ("stringf");
+    wchar_t const *strncasecmp2 = ACE_TEXT_WIDE ("stringfe");
+    wchar_t const *strncasecmp3 = ACE_TEXT_WIDE ("stringg");
+    wchar_t const *strncasecmp4 = ACE_TEXT_WIDE ("STRINGF");
+    wchar_t const *strncasecmp5 = ACE_TEXT_WIDE ("stringe");
 
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL
       (ACE_OS::strncasecmp (strncasecmp1, strncasecmp2, 7) == 0);
@@ -507,16 +490,15 @@ string_emulation_test ()
       (ACE_OS::strncasecmp (strncasecmp1, strncasecmp5, 7) > 0);
 
     //FUZZ: disable check_for_lack_ACE_OS
-    // ========================================================================
     // Test strncmp (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strncmp (wchar_t version)\n")));
     //FUZZ: enable check_for_lack_ACE_OS
 
-    const wchar_t *strncmp1 = ACE_TEXT_WIDE ("stringf");
-    const wchar_t *strncmp2 = ACE_TEXT_WIDE ("stringfe");
-    const wchar_t *strncmp3 = ACE_TEXT_WIDE ("stringg");
-    const wchar_t *strncmp4 = ACE_TEXT_WIDE ("STRINGF");
-    const wchar_t *strncmp5 = ACE_TEXT_WIDE ("stringe");
+    wchar_t const *strncmp1 = ACE_TEXT_WIDE ("stringf");
+    wchar_t const *strncmp2 = ACE_TEXT_WIDE ("stringfe");
+    wchar_t const *strncmp3 = ACE_TEXT_WIDE ("stringg");
+    wchar_t const *strncmp4 = ACE_TEXT_WIDE ("STRINGF");
+    wchar_t const *strncmp5 = ACE_TEXT_WIDE ("stringe");
 
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strncmp (strncmp1, strncmp2, 7) == 0);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strncmp (strncmp1, strncmp2, 8) < 0);
@@ -525,7 +507,6 @@ string_emulation_test ()
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strncmp (strncmp1, strncmp5, 7) > 0);
 
     //FUZZ: disable check_for_lack_ACE_OS
-    // ========================================================================
     // Test strncpy (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strncpy (wchar_t version)\n")));
     //FUZZ: enable check_for_lack_ACE_OS
@@ -545,7 +526,6 @@ string_emulation_test ()
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strcmp (strncpy2, strncpy1) == 0);
 
     //FUZZ: disable check_for_lack_ACE_OS
-    // ========================================================================
     // Test strtok (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strtok (wchar_t version)\n")));
 #  ifdef ACE_LACKS_WCSTOK
@@ -569,8 +549,6 @@ string_emulation_test ()
                                 ACE_TEXT_WIDE ("tokens") ) == 0);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strtok (nullptr, ACE_TEXT_WIDE (" ")) == nullptr);
 #  endif /* ACE_LACKS_WCSTOK */
-
-
   }
 #endif /* ACE_HAS_WCHAR */
 
@@ -578,7 +556,7 @@ string_emulation_test ()
 }
 
 // Test ACE_OS::snprintf
-using SNPrintF_t = int (*)(char *, size_t, const char *, ...);
+using SNPrintF_t = int (*)(char *, size_t, char const *, ...);
 
 int
 snprintf_test (SNPrintF_t fn)
@@ -661,9 +639,11 @@ getpwnam_r_test ()
   struct passwd *pwd_ptr;
   char buf[1024];
 
-  const char* login = getlogin ();
+  char const * login = getlogin ();
   if (login == nullptr)
+  {
     login = "root";
+  }
 
   if (ACE_OS::getpwnam_r (login,
                           &pwd,
@@ -719,8 +699,98 @@ version_test ()
               compile_time_check ? ACE_TEXT ("OK") : ACE_TEXT ("FAIL")));
 
   if(run_time_check && compile_time_check)
+  {
     return 0;
+  }
   return 1;
+}
+
+static constexpr size_t time_buf_size = 26;
+#if !defined (ACE_LACKS_ASCTIME) || !defined (ACE_LACKS_CTIME)
+static constexpr size_t short_time_buf_sizes[] = {10, 0};
+#endif
+
+static int
+asctime_test ()
+{
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing asctime and asctime_r\n")));
+
+  struct tm value {};
+  value.tm_year = 124;
+  value.tm_mon = 0;
+  value.tm_mday = 1;
+  value.tm_wday = 1;
+  errno = 0;
+  char const * const text = ACE_OS::asctime (&value);
+  char actual[time_buf_size + 1] {};
+  actual[time_buf_size] = 'Z';
+#if defined (ACE_LACKS_ASCTIME)
+  if (text != nullptr || errno != ENOTSUP)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime did not report unsupported operation\n")), -1);
+    }
+  errno = 0;
+  if (ACE_OS::asctime_r (&value, actual, time_buf_size) != nullptr || errno != ENOTSUP || actual[time_buf_size] != 'Z')
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime_r did not report unsupported operation\n")), -1);
+    }
+#else
+  if (text == nullptr || std::strlen (text) != time_buf_size - 1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime returned an invalid time string\n")), -1);
+    }
+
+  char expected[time_buf_size] {};
+  ACE_OS::strsncpy (expected, text, time_buf_size);
+  if (ACE_OS::asctime_r (&value, actual, time_buf_size) == nullptr
+      || std::strcmp (expected, actual) != 0
+      || actual[time_buf_size] != 'Z')
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime_r returned an invalid time string\n")), -1);
+    }
+  for (size_t len : short_time_buf_sizes)
+    {
+      errno = 0;
+      if (ACE_OS::asctime_r (&value, actual, len) != nullptr
+          || errno != ERANGE
+          || ACE_OS::memcmp (expected, actual, sizeof (expected)) != 0
+          || actual[time_buf_size] != 'Z')
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime_r failed for buffer length %B\n"), len), -1);
+        }
+    }
+#endif
+  return 0;
+}
+
+static int
+ctime_test ()
+{
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing ctime\n")));
+
+  time_t const secs = ACE_OS::gettimeofday ().sec ();
+  errno = 0;
+  ACE_TCHAR const * const text = ACE_OS::ctime (&secs);
+#if defined (ACE_LACKS_CTIME)
+  if (text != nullptr || errno != ENOTSUP)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("ctime did not report unsupported operation\n")), -1);
+    }
+#else
+  if (text == nullptr || ACE_OS::strlen (text) != time_buf_size - 1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("ctime returned an invalid time string\n")), -1);
+    }
+
+  ACE_TCHAR expected[time_buf_size] {};
+  ACE_OS::strsncpy (expected, text, time_buf_size);
+  ACE_TCHAR actual[time_buf_size] {};
+  if (ACE_OS::ctime_r (&secs, actual, time_buf_size) == nullptr || ACE_OS::strcmp (expected, actual) != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("ctime and ctime_r returned different results\n")), -1);
+    }
+#endif
+  return 0;
 }
 
 static int
@@ -728,20 +798,30 @@ ctime_r_test ()
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing ctime_r\n")));
 
+#if defined (ACE_LACKS_CTIME)
+  time_t const secs {};
+  ACE_TCHAR buf[time_buf_size] {};
+  buf[0] = ACE_TEXT ('Z');
+  errno = 0;
+  if (ACE_OS::ctime_r (&secs, buf, time_buf_size) != nullptr || errno != ENOTSUP || buf[0] != ACE_TEXT ('Z'))
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("ctime_r did not report unsupported operation\n")), -1);
+    }
+  return 0;
+#else
   int result = 0;
 
   // test 'normal' buffer
-  ACE_TCHAR buf[27];
-  buf[26] = 'Z';
+  ACE_TCHAR buf[time_buf_size + 1] {};
+  buf[time_buf_size] = 'Z';
 
-  ACE_Time_Value cur_time =
-    ACE_OS::gettimeofday ();
+  ACE_Time_Value const cur_time = ACE_OS::gettimeofday ();
 
   time_t const secs = cur_time.sec ();
-  if (ACE_OS::ctime_r (&secs, buf, 26) == nullptr)
+  if (ACE_OS::ctime_r (&secs, buf, time_buf_size) == nullptr)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ctime_r with 26 bytes")));
+                  ACE_TEXT ("ctime_r with 26 characters")));
       result = -1;
     }
   else if (buf[0] == '\0')
@@ -750,44 +830,48 @@ ctime_r_test ()
 
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Truncated input buffer\n")));
     }
-  else if (buf[26] != 'Z')
+  else if (buf[time_buf_size] != 'Z')
     {
       result = -1;
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Wrote past end of input buffer\n")));
     }
 
-  // test small buffer - should not do anything unless 3rd arg is at least 26.
   if (result == 0)
     {
-      ACE_TCHAR bufcheck[27];
-      ACE_OS::strcpy (bufcheck, buf);
-      if (ACE_OS::ctime_r (&secs, buf, 10) != nullptr)
+      ACE_TCHAR bufcheck[time_buf_size + 1];
+      ACE_OS::memcpy (bufcheck, buf, sizeof (buf));
+      for (size_t len : short_time_buf_sizes)
         {
-          ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("ctime_r with short len returned %s\n"),
-                      buf));
-          result = -1;
+          errno = 0;
+          if (ACE_OS::ctime_r (&secs, buf, len) != nullptr
+              || errno != ERANGE
+              || ACE_OS::memcmp (buf, bufcheck, sizeof (buf)) != 0)
+            {
+              ACE_ERROR ((LM_ERROR, ACE_TEXT ("ctime_r failed for buffer length %B\n"), len));
+              result = -1;
+            }
         }
-      else if (errno != ERANGE)
-        {
-          ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("%p\n"),
-                      ACE_TEXT ("ctime_r short; wrong error")));
-          result = -1;
-        }
-      // Make sure it didn't scribble
-      else if (ACE_OS::strcmp (buf, bufcheck) != 0)
-      {
-        result = -1;
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("ctime_r short; got %s, expected %s\n"),
-                    buf, bufcheck));
-      }
     }
 
-  return result;
-}
+#if !defined (ACE_HAS_TR24731_2005_CRT) && defined (ACE_LACKS_CTIME_R)
+  // Some time_t values cannot be represented by ctime(). Verify that the
+  // fallback reports that error and leaves the caller's buffer untouched.
+  time_t const invalid_time = (std::numeric_limits<time_t>::max) ();
+  if (ACE_OS::ctime (&invalid_time) == nullptr)
+    {
+      ACE_TCHAR invalid_buf[time_buf_size] {};
+      invalid_buf[0] = ACE_TEXT ('Z');
+      if (ACE_OS::ctime_r (&invalid_time, invalid_buf, time_buf_size) != nullptr || invalid_buf[0] != ACE_TEXT ('Z'))
+        {
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("ctime_r failed to report an invalid time\n")));
+          result = -1;
+        }
+    }
+#endif
 
+  return result;
+#endif /* ACE_LACKS_CTIME */
+}
 
 int
 string_strsncpy_test ()
@@ -934,7 +1018,6 @@ string_strsncpy_test ()
   return 0;
 }
 
-
 // Test conversion between narrow and wide chars.
 int
 string_convert_test ()
@@ -944,10 +1027,10 @@ string_convert_test ()
               ACE_TEXT ("Testing narrow/wide string conversion\n")));
 
   int result = 0;
-  const char *test1_n = "abcdefg";
-  const wchar_t *test1_w = ACE_TEXT_WIDE ("abcdefg");
-  const char *test2_n = "\xe9\xe8\xe0\xf9\xea";
-  const wchar_t *test2_w = ACE_TEXT_WIDE ("\xe9\xe8\xe0\xf9\xea");
+  char const *test1_n = "abcdefg";
+  wchar_t const *test1_w = ACE_TEXT_WIDE ("abcdefg");
+  char const *test2_n = "\xe9\xe8\xe0\xf9\xea";
+  wchar_t const *test2_w = ACE_TEXT_WIDE ("\xe9\xe8\xe0\xf9\xea");
   wchar_t str_w[10];
   char str_n[10];
   ACE_OS::strcpy (str_w, ACE_Ascii_To_Wide (test1_n).wchar_rep ());
@@ -993,7 +1076,7 @@ strsignal_test ()
 
   int test_status = 0;
 
-  const char* result = nullptr;
+  char const * result {};
 
   for (int i=-1; i < (ACE_NSIG + 1); ++i)
     {
@@ -1050,11 +1133,13 @@ cpu_info_test ()
 
   if ((number_processors_online != -1 && number_processors != -1) &&
       number_processors_online > number_processors)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%d online processors; should be <= %d\n"),
-                       number_processors_online,
-                       number_processors),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%d online processors; should be <= %d\n"),
+                         number_processors_online,
+                         number_processors),
+                        -1);
+    }
 
   return 0;
 }
@@ -1222,7 +1307,7 @@ ceilf_test ()
   float result = 0.0;
   int error_count = 0;
 
-  for (size_t i = 0 ; i < sizeof (values) / sizeof (float) ; i++)
+  for (size_t i = 0 ; i < std::size (values) ; ++i)
     {
       result = ACE_OS::ceil (values [i]);
       if (ACE::is_inequal(result, results[i]))
@@ -1250,7 +1335,7 @@ floorf_test ()
   float result = 0.0;
   int error_count = 0;
 
-  for (size_t i = 0 ; i < sizeof (values) / sizeof (float) ; i++)
+  for (size_t i = 0 ; i < std::size (values) ; ++i)
     {
       result = ACE_OS::floor (values [i]);
       if (ACE::is_inequal(result, results[i]))
@@ -1276,7 +1361,7 @@ ceil_test ()
   double result = 0.0;
   int error_count = 0;
 
-  for (size_t i = 0 ; i < sizeof (values) / sizeof (double) ; i++)
+  for (size_t i = 0 ; i < std::size (values) ; ++i)
     {
       result = ACE_OS::ceil (values [i]);
       if (ACE::is_inequal(result, results[i]))
@@ -1304,7 +1389,7 @@ floor_test ()
   double result = 0.0;
   int error_count = 0;
 
-  for (size_t i = 0 ; i < sizeof (values) / sizeof (double) ; i++)
+  for (size_t i = 0 ; i < std::size (values) ; ++i)
     {
       result = ACE_OS::floor (values [i]);
       if (ACE::is_inequal(result, results[i]))
@@ -1386,7 +1471,7 @@ log2_test ()
   int result = 0;
   int error_count = 0;
 
-  for (size_t i = 0 ; i < sizeof (values) / sizeof (double) ; i++)
+  for (size_t i = 0 ; i < std::size (values) ; ++i)
     {
       result = static_cast<int> (ACE_OS::log2 (values [i]) + 0.5);
       if (result != results [i])
@@ -1400,7 +1485,7 @@ log2_test ()
 }
 
 #if defined (ACE_HAS_VSNPRINTF_EMULATION)
-int snprintf_emulation (char *buf, size_t maxlen, const char *format, ...)
+int snprintf_emulation (char *buf, size_t maxlen, char const *format, ...)
 {
   va_list ap;
   va_start (ap, format);
@@ -1612,7 +1697,7 @@ gai_strerror_test ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Testing gai_strerror method\n")));
 
-  const ACE_TCHAR* error_text = ACE_OS::gai_strerror (EAI_FAMILY);
+  ACE_TCHAR const * error_text = ACE_OS::gai_strerror (EAI_FAMILY);
 
   ACE_UNUSED_ARG (error_text);
 
@@ -1637,81 +1722,141 @@ run_main (int, ACE_TCHAR *[])
   int result;
 
   if ((result = access_test ()) != 0)
+  {
     status = result;
+  }
 
   if ((result = rename_test ()) != 0)
+  {
     status = result;
+  }
 
   if ((result = string_emulation_test ()) != 0)
+  {
     status = result;
+  }
 
   if ((result = snprintf_test (ACE_OS::snprintf)) != 0)
+  {
     status = result;
+  }
 
 #if defined (ACE_HAS_VSNPRINTF_EMULATION)
   if ((result = snprintf_test (snprintf_emulation)) != 0)
-    status = result;
+    {
+      status = result;
+    }
 
   if ((result = snprintf_emulation_test ()) != 0)
-    status = result;
+    {
+      status = result;
+    }
 #endif
 
   if ((result = getpwnam_r_test ()) != 0)
+  {
     status = result;
+  }
+
+  if ((result = asctime_test ()) != 0)
+  {
+    status = result;
+  }
+
+  if ((result = ctime_test ()) != 0)
+  {
+    status = result;
+  }
 
   if ((result = ctime_r_test ()) != 0)
+  {
     status = result;
+  }
 
   if ((result = string_strsncpy_test ()) != 0)
-      status = result;
+  {
+    status = result;
+  }
 
   if ((result = strsignal_test ()) != 0)
-      status = result;
+  {
+    status = result;
+  }
 
   if ((result = cpu_info_test ()) != 0)
-      status = result;
+  {
+    status = result;
+  }
 
   if ((result = pagesize_test ()) != 0)
-      status = result;
+  {
+    status = result;
+  }
 
   if ((result = ceilf_test ()) != 0)
-      status = result;
+  {
+    status = result;
+  }
 
   if ((result = floorf_test ()) != 0)
-      status = result;
+  {
+    status = result;
+  }
 
   if ((result = ceil_test ()) != 0)
-      status = result;
+  {
+    status = result;
+  }
 
   if ((result = floor_test ()) != 0)
-      status = result;
+  {
+    status = result;
+  }
 
   if ((result = ceill_test ()) != 0)
-      status = result;
+  {
+    status = result;
+  }
 
   if ((result = floorl_test ()) != 0)
-      status = result;
+  {
+    status = result;
+  }
 
   if ((result = log2_test ()) != 0)
-      status = result;
+  {
+    status = result;
+  }
 
   if ((result = last_error_test ()) != 0)
-      status = result;
+  {
+    status = result;
+  }
 
   if ((result = ace_ctype_test ()) != 0)
-      status = result;
+  {
+    status = result;
+  }
 
   if ((result = swab_test ()) != 0)
-      status = result;
+  {
+    status = result;
+  }
 
   if ((result = compiler_test ()) != 0)
-      status = result;
+  {
+    status = result;
+  }
 
   if ((result = version_test ()) != 0)
-      status = result;
+  {
+    status = result;
+  }
 
   if ((result = gai_strerror_test   ()) != 0)
-      status = result;
+  {
+    status = result;
+  }
 
   ACE_END_TEST;
   return status;

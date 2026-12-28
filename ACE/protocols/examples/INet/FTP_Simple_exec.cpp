@@ -8,9 +8,9 @@
 
 ACE_CString url;
 ACE_CString outfile;
-bool do_login = false;
+bool do_login {};
 ACE_CString password;
-bool do_active = false;
+bool do_active {};
 
 void
 usage ()
@@ -70,25 +70,31 @@ class My_Authenticator
   public:
     My_Authenticator () {}
     ~My_Authenticator () {}
+    My_Authenticator (My_Authenticator const &) = delete;
+    My_Authenticator (My_Authenticator &&) = delete;
+    My_Authenticator &operator= (My_Authenticator const &) = delete;
+    My_Authenticator &operator= (My_Authenticator &&) = delete;
 
-    virtual bool authenticate(ACE::INet::AuthenticationBase& auth) const
+    bool authenticate (ACE::INet::AuthenticationBase &auth) const override
       {
         if (!password.empty ()) auth.password (password);
         if (do_login)
           {
-            std::cout << "Authentication (" << auth.scheme() << ") required." << std::endl;
+            std::cout << "Authentication (" << auth.scheme () << ") required." << std::endl;
             std::cout << "Realm : " << auth.realm () << std::endl
-                      << "User: " << auth.user() << std::endl
+                      << "User: " << auth.user () << std::endl
                       << "Password: \t\t\t (Enter password or press enter for default)\rPassword: ";
             char buf[80] = {0};
-            u_int n = 0;
-            int ch = 0;
+            u_int n {};
+            int ch {};
             while (n < (sizeof(buf)-1) && (ch = std::cin.get ()) != '\n' && ch != std::char_traits<char>::eof ())
               {
                 buf[n++] = char(ch);
               }
-            if (n>0)
+            if (n > 0)
+            {
               auth.password (buf);
+            }
           }
         return true;
       }
@@ -99,28 +105,32 @@ class My_FTP_RequestHandler
 {
   public:
     My_FTP_RequestHandler () : read_length_ (0) {}
-    virtual ~My_FTP_RequestHandler () {}
+    ~My_FTP_RequestHandler () override = default;
+    My_FTP_RequestHandler (My_FTP_RequestHandler const &) = delete;
+    My_FTP_RequestHandler (My_FTP_RequestHandler &&) = delete;
+    My_FTP_RequestHandler &operator= (My_FTP_RequestHandler const &) = delete;
+    My_FTP_RequestHandler &operator= (My_FTP_RequestHandler &&) = delete;
 
   protected:
-    virtual void handle_request_error (const ACE::FTP::URL& url)
+    void handle_request_error (ACE::FTP::URL const &url) override
       {
         std::cout << "ERROR" << std::endl;
         std::cerr << "Failed to handle download for " << url.to_string ().c_str () << std::endl;
       }
 
-    virtual void handle_connection_error (const ACE::FTP::URL& url)
+    void handle_connection_error (ACE::FTP::URL const &url) override
       {
         std::cout << "ERROR" << std::endl;
         std::cerr << "Failed to set up connection for " << url.to_string ().c_str () << std::endl;
       }
 
-    virtual void after_read (const char_type* /*buffer*/, int length_read)
+    void after_read (char_type const * /*buffer*/, int length_read) override
       {
         this->read_length_ += length_read;
         std::cout << "\r [" << this->read_length_ << "/???]";
       }
 
-    virtual void on_eof ()
+    void on_eof () override
       {
         ACE::FTP::ClientRequestHandler::on_eof ();
         std::cout << std::endl;
@@ -134,7 +144,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 {
   std::unique_ptr<std::ofstream> fout;
-  std::ostream* sout = &std::cout;
+  std::ostream *sout = &std::cout;
 
   if (!parse_args (argc, argv))
     {
@@ -182,7 +192,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
           if (!outfile.empty ())
             std::cout << '\'' << outfile.c_str () << '\'' << std::endl;
           else
+          {
             std::cout << "(stdout)" << std::endl;
+          }
 
           (*sout) << urlin->rdbuf ();
           sout->flush ();

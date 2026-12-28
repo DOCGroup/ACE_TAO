@@ -1,14 +1,11 @@
-
-
 Chapter 21 example.
 ______________________________________________________________________________
 This example been taken from the book "Advanced CORBA Programming with C++"
 by Michi Henning and Steve Vinoski. Copyright 1999. Addison-Wesley, Reading,
-MA.  To make the examples work with TAO, some minor modifications to the
+MA. To make the examples work with TAO, some minor modifications to the
 source code have been made, with permission, by Mike Moran <mm4@cs.wustl.edu>.
 All of these changes are documented in the file CHANGES, in this directory.
 ______________________________________________________________________________
-
 
 Summary:
     This is example modifies the climate control system of chapter 12 to have
@@ -38,10 +35,3 @@ run_test.pl:
     This is currently a UNIX only script!  It starts up the server, redirecting
     stdout to a file, then passes the file's contents to the command line of
     the client.  After the client terminates, the server is killed.
-
-
-
-
-
-
-

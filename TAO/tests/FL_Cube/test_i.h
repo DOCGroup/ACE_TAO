@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file   test_i.h
- *
+ *  @file test_i.h
  *  @author Carlos O'Ryan
  */
-//=============================================================================
-
 
 #ifndef TAO_FL_SERVER_TEST_I_H
 #define TAO_FL_SERVER_TEST_I_H
@@ -19,22 +14,25 @@
 class Simple_Window : public Fl_Gl_Window
 {
 public:
-  /// Constructor
   Simple_Window (int x, int y, int w, int h,
-                 const char * l = 0);
+                 char const * l = 0);
+  Simple_Window (Simple_Window const &) = delete;
+  Simple_Window (Simple_Window &&) = delete;
+  Simple_Window &operator= (Simple_Window const &) = delete;
+  Simple_Window &operator= (Simple_Window &&) = delete;
 
   void set_x_angle (CORBA::Long x);
   void set_y_angle (CORBA::Long y);
 
 private:
   /// from the Fl_Gl_Window...
-  virtual void draw ();
+  void draw () override;
 
   virtual void draw_cube ();
 
   /// The angles...
-  CORBA::Long x_angle_;
-  CORBA::Long y_angle_;
+  CORBA::Long x_angle_ {};
+  CORBA::Long y_angle_ {};
 
   /// The vertices of the cube
   float boxv0[3]; float boxv1[3];
@@ -56,11 +54,15 @@ public:
   /// ctor
   Simple_Server_i (CORBA::ORB_ptr orb,
                    Simple_Window* window);
+  Simple_Server_i (Simple_Server_i const &) = delete;
+  Simple_Server_i (Simple_Server_i &&) = delete;
+  Simple_Server_i &operator= (Simple_Server_i const &) = delete;
+  Simple_Server_i &operator= (Simple_Server_i &&) = delete;
 
   // = The Simple_Server methods.
-  void set_x_angle (CORBA::Long x);
-  void set_y_angle (CORBA::Long y);
-  void shutdown ();
+  void set_x_angle (CORBA::Long x) override;
+  void set_y_angle (CORBA::Long y) override;
+  void shutdown () override;
 
 private:
   /// The ORB

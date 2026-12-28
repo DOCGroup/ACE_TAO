@@ -1,7 +1,3 @@
-// -*- C++ -*-
-
-//
-
 #ifndef LOG_WALKER_LOG_H
 #define LOG_WALKER_LOG_H
 
@@ -17,19 +13,19 @@ class Session;
 class HostProcess;
 class Invocation;
 
-typedef ACE_DLList<HostProcess> HostProcesses;
+using HostProcesses = ACE_DLList<HostProcess>;
 
 class Incident
 {
 public:
   ACE_CString timestamp_;
-  size_t offset_;
-  int thread_;
+  size_t offset_ {};
+  int thread_ {};
   ACE_CString annotation_;
-  Invocation *invocation_;
+  Invocation *invocation_ {};
 };
 
-typedef ACE_Unbounded_Queue<Incident> IncidentList;
+using IncidentList = ACE_Unbounded_Queue<Incident>;
 
 
 class Log
@@ -37,7 +33,7 @@ class Log
 public:
   Log (Session &s);
 
-  virtual ~Log();
+  virtual ~Log () = default;
 
   bool process_file (const ACE_TCHAR *filename, const char *alias = "");
 
@@ -79,19 +75,19 @@ protected:
   Session &session_;
   HostProcesses procs_;
   GIOP_Buffer unknown_msg_;
-  GIOP_Buffer* dump_target_;
+  GIOP_Buffer* dump_target_ {};
   ThreadList giop_waiters_;
   ACE_DLList<PeerProcess> conn_waiters_;
   IncidentList history_;
 
-  // parsed for every line
+  /// Parsed for every line.
   ACE_CString timestamp_;
   ACE_Time_Value time_;
-  char *line_;
-  char *info_;
-  size_t offset_;
-  HostProcess *hostproc_;
-  Thread *thr_;
+  char *line_ {};
+  char *info_ {};
+  size_t offset_ {};
+  HostProcess *hostproc_ {};
+  Thread *thr_ {};
 };
 
 #endif // LOG_WALKER_LOG_H

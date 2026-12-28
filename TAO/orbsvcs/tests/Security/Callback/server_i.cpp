@@ -6,10 +6,6 @@ server_i::server_i (CORBA::ORB_ptr orb)
 {
 }
 
-server_i::~server_i ()
-{
-}
-
 void
 server_i::set_client (client_ptr c)
 {
@@ -17,7 +13,7 @@ server_i::set_client (client_ptr c)
 }
 
 void
-server_i::test_request (const char *msg)
+server_i::test_request (char const *msg)
 {
   this->client_->test_reply (msg);
 }

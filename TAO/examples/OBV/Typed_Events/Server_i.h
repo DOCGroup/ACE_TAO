@@ -1,40 +1,30 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Server_i.h
- *
- *  This class implements the Event_Types IDL interface.
- *
+ *  @file Server_i.h
+ *  @brief This class implements the Event_Types IDL interface.
  *  @author Torsten Kuepper derived from the Echo example TAO/example/Simple/echo of Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ECHO_I_H
 #define ECHO_I_H
 
 #include "Event_TypesS.h"
 
-
 class Checkpoint_i : public POA_Checkpoint
 {
 public:
-  /// Constructor.
-  Checkpoint_i ();
+  Checkpoint_i () = default;
+  ~Checkpoint_i () override = default;
+  Checkpoint_i (Checkpoint_i const&) = delete;
+  Checkpoint_i (Checkpoint_i&&) = delete;
+  Checkpoint_i& operator= (Checkpoint_i const&) = delete;
+  Checkpoint_i& operator= (Checkpoint_i&&) = delete;
 
-  /// Destructor.
-  ~Checkpoint_i ();
+  void put_event (Event * e) override;
 
-  virtual void put_event (
-        Event * e
-  );
-
-  virtual Event_List * get_critical_events (
-  );
+  Event_List *get_critical_events () override;
 
   /// Shutdown the server.
-  virtual void shutdown ();
+  void shutdown () override;
 
   /// Set the ORB pointer.
   void orb (CORBA::ORB_ptr o);

@@ -1,11 +1,9 @@
 /**
 
-
-
 @page Crash_On_Write Test README File
 
 	Test the behavior of the ORB when the server crashes in the
-middle of a write() operation.  This is a regression test for:
+middle of a write() operation. This is a regression test for:
 
 https://github.com/DOCGroup/bugzilla/issues/678
 https://github.com/DOCGroup/bugzilla/issues/856

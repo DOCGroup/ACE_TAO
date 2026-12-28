@@ -3,6 +3,7 @@
 #include "URL_Addr.h"
 #include "Options.h"
 #include "ace/OS_NS_string.h"
+#include <memory>
 
 
 int
@@ -19,7 +20,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
   this->recurse_ = 0;
   this->debug_ = 0;
   this->timeout_.sec (ACE_DEFAULT_TIMEOUT);
-  this->url_filter_ = 0;
+  this->url_filter_ = nullptr;
   this->verbose_ = 0;
   this->order_ = ACE_TEXT ("FIFO");
   this->port_no_ = ACE_DEFAULT_HTTP_PORT;
@@ -59,15 +60,17 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
         {
           this->hostname_ = getopt.opt_arg ();
           ACE_TCHAR *s = ACE_OS::strchr (getopt.opt_arg (), ACE_TEXT ('/'));
-          if (s != 0)
+          if (s != nullptr)
             {
               this->uri_ = s + 1;
               *s = ACE_TEXT ('\0');
             }
           else
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("invalid URL %s\n"),
-                        getopt.opt_arg ()));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("invalid URL %s\n"),
+                          getopt.opt_arg ()));
+            }
         }
         break;
       case ACE_TEXT ('v'):
@@ -87,8 +90,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                     ACE_TEXT (" [-l handle-limit] [-r] [-t timeout] [-u URI]")
                     ACE_TEXT (" [-v]\n%a"),
                     1));
-
-        /* NOTREACHED */
+          /* NOTREACHED */
       }
 
   return 0;
@@ -106,10 +108,10 @@ Options::recurse () const
   return this->recurse_;
 }
 
-const ACE_Time_Value *
+ACE_Time_Value const *
 Options::timeout () const
 {
-  return &this->timeout_;
+  return std::addressof (this->timeout_);
 }
 
 int
@@ -124,24 +126,24 @@ Options::verbose () const
   return this->verbose_;
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 Options::order () const
 {
   return this->order_;
 }
-const ACE_TCHAR *
+ACE_TCHAR const *
 Options::hostname () const
 {
   return this->hostname_;
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 Options::path_name () const
 {
   return this->uri_;
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 Options::url_filter () const
 {
   return this->url_filter_;

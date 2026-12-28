@@ -1,5 +1,3 @@
-
-
 This example simulates spacecraft constellation. Each spacecraft
 connects to a constellation-wide multicast group to which it
 forwards pre-filtered messages on behalf of its agents. To run
@@ -23,7 +21,5 @@ $ ./agent 2 c
 You should be able to observer that each agent receives only
 every third message from the agents on other spacecrafts.
 
-
 --
 Boris Kolpackov <boris@kolpackov.net>
-

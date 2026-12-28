@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_stat.h
- *
- *  data returned by the stat() function
- *
+ *  @file os_stat.h
+ *  @brief data returned by the stat() function
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_SYS_OS_STAT_H
 #define ACE_OS_INCLUDE_SYS_OS_STAT_H

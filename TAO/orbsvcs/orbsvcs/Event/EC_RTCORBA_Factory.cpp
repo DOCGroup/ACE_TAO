@@ -3,20 +3,17 @@
 
 #include "tao/RTCORBA/Priority_Mapping_Manager.h"
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_EC_RTCORBA_Factory::
     TAO_EC_RTCORBA_Factory (TAO_EC_Factory *body,
-                            const RTCORBA::ThreadpoolLanes &lanes)
+                            RTCORBA::ThreadpoolLanes const &lanes)
   : body_ (body)
   , lanes_ (lanes)
 {
 }
 
-TAO_EC_RTCORBA_Factory::~TAO_EC_RTCORBA_Factory ()
-{
-}
+TAO_EC_RTCORBA_Factory::~TAO_EC_RTCORBA_Factory () = default;
 
 
 int
@@ -31,16 +28,14 @@ TAO_EC_RTCORBA_Factory::fini ()
   return this->body_->fini ();
 }
 
-// ****************************************************************
-
 TAO_EC_Dispatching*
 TAO_EC_RTCORBA_Factory::create_dispatching (TAO_EC_Event_Channel_Base *)
 {
-  TAO_EC_Dispatching *dispatching = 0;
+  TAO_EC_Dispatching *dispatching {};
   try
     {
-      int argc = 0;
-      ACE_TCHAR **argv = 0;
+      int argc {};
+      ACE_TCHAR **argv {};
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
@@ -63,9 +58,9 @@ TAO_EC_RTCORBA_Factory::create_dispatching (TAO_EC_Event_Channel_Base *)
                       TAO_EC_RTCORBA_Dispatching (this->lanes_,
                                                   priority_mapping,
                                                   current.in ()),
-                      0);
+                      nullptr);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
 

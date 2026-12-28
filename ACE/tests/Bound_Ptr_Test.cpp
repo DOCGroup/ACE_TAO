@@ -1,16 +1,14 @@
-//=============================================================================
 /**
- *  @file    Bound_Ptr_Test.cpp
+ *  @file Bound_Ptr_Test.cpp
  *
- *  This example tests the <ACE_Strong_Bound_Ptr> and
- *  <ACE_Weak_Bound_Ptr> and illustrates how they may be dispersed
+ *  @brief This example tests the @c ACE_Strong_Bound_Ptr and
+ *  @c ACE_Weak_Bound_Ptr and illustrates how they may be dispersed
  *  between multiple threads using an implementation of the Active
  *  Object pattern, which is available in the POSA2 book
  *  <http://www.dre.vanderbilt.edu/~schmidt/POSA>.
  *
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/Null_Mutex.h"
@@ -67,9 +65,7 @@ struct Child : public Child_Base
   static size_t instance_count_;
 };
 
-Child_Base::~Child_Base ()
-{
-}
+Child_Base::~Child_Base () = default;
 
 size_t Parent::instance_count_ = 0;
 
@@ -131,15 +127,19 @@ void Child::do_something ()
   // case it is not strictly necessary since the child will only exist if the
   // parent still exists).
   if (strong_parent == nullptr)
+  {
     return;
+  }
 
   for (int i = 0; i < 5; ++i)
-    strong_parent->do_something ();
+    {
+      strong_parent->do_something ();
+    }
 }
 
 size_t Printer::instance_count_ = 0;
 
-Printer::Printer (const char *message)
+Printer::Printer (char const *message)
   : message_ (message)
 {
   ACE_DEBUG ((LM_DEBUG,
@@ -167,7 +167,7 @@ Printer::print ()
 /**
  * @class Method_Request_print
  *
- * @brief Reification of the <print> method.
+ * @brief Reification of the @c print() method.
  */
 class Method_Request_print : public ACE_Method_Request
 {
@@ -200,7 +200,7 @@ Method_Request_print::call ()
 {
   // Dispatch the Servant's operation and store the result into the
   // Future.
-  Printer_var temp = printer_;
+  Printer_var const temp = printer_;
 
   temp->print ();
 
@@ -210,7 +210,7 @@ Method_Request_print::call ()
 /**
  * @class Method_Request_end
  *
- * @brief Reification of the <end> method.
+ * @brief Reification of the @c end() method.
  */
 class Method_Request_end : public ACE_Method_Request
 {
@@ -228,9 +228,7 @@ Method_Request_end::Method_Request_end (Scheduler *scheduler)
 {
 }
 
-Method_Request_end::~Method_Request_end ()
-{
-}
+Method_Request_end::~Method_Request_end () = default;
 
 int
 Method_Request_end::call ()
@@ -242,7 +240,6 @@ Method_Request_end::call ()
   return -1;
 }
 
-// Constructor
 // Associates the activation queue with this task's message queue,
 // allowing easy access to the message queue for shutting it down
 // when it's time to stop this object's service threads.
@@ -252,8 +249,6 @@ Scheduler::Scheduler ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Scheduler created\n")));
 }
-
-// Destructor
 
 Scheduler::~Scheduler ()
 {
@@ -269,7 +264,7 @@ Scheduler::open (void *)
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Scheduler open\n")));
   // Become an Active Object.
-  int num_threads = 3;
+  int const num_threads = 3;
   return this->activate (THR_BOUND | THR_JOINABLE, num_threads);
 }
 
@@ -303,7 +298,9 @@ Scheduler::svc ()
                   ACE_TEXT ("(%t) calling method request\n")));
       // Call it.
       if (mo->call () == -1)
+      {
         break;
+      }
 
       // Destructor automatically deletes it.
     }
@@ -336,15 +333,13 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Bound_Ptr_Test"));
 
-
-  // =========================================================================
   // The following test uses the ACE_Strong_Bound_Ptr in a single
   // thread of control, hence we use the ACE_Null_Mutex
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) performing synchronous test...\n")));
 
-  Parent *parent1 = nullptr;
+  Parent *parent1 {};
   ACE_NEW_RETURN (parent1,
                   Parent,
                   -1);
@@ -356,8 +351,8 @@ run_main (int, ACE_TCHAR *[])
     ACE_Strong_Bound_Ptr<Parent, ACE_Null_Mutex> p2(p);
     ACE_Weak_Bound_Ptr<Parent, ACE_Null_Mutex> p3(p);
     ACE_Strong_Bound_Ptr<Parent, ACE_Null_Mutex> p4(p);
-    ACE_Strong_Bound_Ptr<Parent, ACE_Null_Mutex> p5 = p2;
-    ACE_Strong_Bound_Ptr<Parent, ACE_Null_Mutex> p6 = p3;
+    ACE_Strong_Bound_Ptr<Parent, ACE_Null_Mutex> const p5 = p2;
+    ACE_Strong_Bound_Ptr<Parent, ACE_Null_Mutex> const p6 = p3;
     ACE_Weak_Bound_Ptr<Parent, ACE_Null_Mutex> p7(p1);
     p8 = p2;
     p->child_->do_something ();
@@ -388,7 +383,7 @@ run_main (int, ACE_TCHAR *[])
                          -1);
     }
 
-  Printer *printer1 = nullptr;
+  Printer *printer1 {};
   ACE_NEW_RETURN (printer1,
                   Printer ("I am printer 1"),
                   -1);
@@ -399,10 +394,10 @@ run_main (int, ACE_TCHAR *[])
     ACE_Strong_Bound_Ptr<Printer, ACE_Null_Mutex> r2(r);
     ACE_Strong_Bound_Ptr<Printer, ACE_Null_Mutex> r3(r);
     ACE_Strong_Bound_Ptr<Printer, ACE_Null_Mutex> r4(r);
-    ACE_Strong_Bound_Ptr<Printer, ACE_Null_Mutex> r5 = r2;
-    ACE_Strong_Bound_Ptr<Printer, ACE_Null_Mutex> r6 = r1;
+    ACE_Strong_Bound_Ptr<Printer, ACE_Null_Mutex> const r5 = r2;
+    ACE_Strong_Bound_Ptr<Printer, ACE_Null_Mutex> const r6 = r1;
     ACE_Weak_Bound_Ptr<Printer, ACE_Null_Mutex> r7(r1);
-    ACE_Weak_Bound_Ptr<Printer, ACE_Null_Mutex> r8 = r2;
+    ACE_Weak_Bound_Ptr<Printer, ACE_Null_Mutex> const r8 = r2;
     r9 = r3;
     r9->print ();
   }
@@ -425,14 +420,13 @@ run_main (int, ACE_TCHAR *[])
 
 #if defined (ACE_HAS_THREADS)
 
-  // =========================================================================
   // The following test uses the ACE_Strong_Bound_Ptr in multiple
   // threads of control.
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) performing asynchronous test...\n")));
 
-  Scheduler *scheduler_ptr = nullptr;
+  Scheduler *scheduler_ptr {};
 
   // Create active objects..
   ACE_NEW_RETURN (scheduler_ptr,
@@ -449,14 +443,14 @@ run_main (int, ACE_TCHAR *[])
     }
 
   {
-    Printer *printer2 = nullptr;
+    Printer *printer2 {};
     ACE_NEW_RETURN (printer2,
                     Printer ("I am printer 2"),
                     -1);
 
     Printer_var r (printer2);
 
-    for (int i = 0; i < n_loops; i++)
+    for (int i = 0; i < n_loops; ++i)
       // Spawn off the methods, which run in a separate thread as
       // active object invocations.
       scheduler->print (r);
@@ -471,7 +465,9 @@ run_main (int, ACE_TCHAR *[])
               ACE_TEXT ("(%t) Printer instance count is %d, expecting 0\n"),
               Printer::instance_count_));
   if (Printer::instance_count_ != 0)
+  {
     return -1;
+  }
 
 #endif /* ACE_HAS_THREADS */
   ACE_END_TEST;

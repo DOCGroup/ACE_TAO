@@ -26,8 +26,8 @@ Event_Forwarding_Discriminator::find (Event_Key event_addr,
 int
 Event_Forwarding_Discriminator::unbind (Event_Key event_addr)
 {
-  Consumer_Dispatch_Set *cds = 0;
-  int result = this->map_.unbind (event_addr, cds);
+  Consumer_Dispatch_Set *cds {};
+  int const result = this->map_.unbind (event_addr, cds);
   delete cds;
   return result;
 }
@@ -44,7 +44,9 @@ Event_Forwarding_Discriminator_Iterator::next (Consumer_Dispatch_Set *&cds)
   ACE_Map_Entry<Event_Key, Consumer_Dispatch_Set *> *temp;
 
   if (this->map_iter_.next (temp) == 0)
-    return 0;
+    {
+      return 0;
+    }
   else
     {
       cds = temp->int_id_;

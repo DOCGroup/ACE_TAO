@@ -26,17 +26,21 @@ public:
     , barrier_ (the_barrier)
   {
   }
+  Roundtrip_Task (Roundtrip_Task const &) = delete;
+  Roundtrip_Task (Roundtrip_Task &&) = delete;
+  Roundtrip_Task &operator= (Roundtrip_Task const &) = delete;
+  Roundtrip_Task &operator= (Roundtrip_Task &&) = delete;
 
   virtual void run_test () = 0;
 
-  virtual int svc ()
+  int svc () override
   {
     this->barrier_->wait ();
     try
       {
         this->run_test ();
       }
-    catch (const CORBA::Exception&)
+    catch (CORBA::Exception const&)
       {
       }
 
@@ -66,7 +70,7 @@ public:
   {
   }
 
-  virtual void run_test ()
+  void run_test () override
   {
     for (int i = 0; i != this->iterations_; ++i)
       {
@@ -80,7 +84,7 @@ public:
           ACE_hrtime_t elapsed = ACE_OS::gethrtime () - start;
 
           this->sample_history.sample (elapsed);
-        } catch (const CORBA::Exception&) {
+        } catch (CORBA::Exception const&) {
         }
       }
   }
@@ -115,7 +119,7 @@ public:
     this->stopped_ = 1;
   }
 
-  virtual void run_test ()
+  void run_test () override
   {
     for (;;)
       {
@@ -125,14 +129,16 @@ public:
         {
           ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mutex_);
           if (this->stopped_)
+          {
             return;
+          }
         }
 
         try{
           CORBA::ULongLong dummy = 0;
           (void) this->roundtrip_->test_method (dummy,
                                                 this->workload_);
-        } catch (const CORBA::Exception&) {
+        } catch (CORBA::Exception const&) {
         }
       }
   }
@@ -202,7 +208,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       int per_thread_period = options.low_priority_period;
       if (options.global_low_priority_rate)
+      {
         per_thread_period = options.low_priority_period * options.nthreads;
+      }
       Low_Priority_Task low_priority (roundtrip.in (), &the_barrier,
                                       per_thread_period,
                                       options.low_priority_workload);
@@ -243,7 +251,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - starting cleanup\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

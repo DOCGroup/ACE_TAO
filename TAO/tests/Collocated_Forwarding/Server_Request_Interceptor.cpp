@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "Server_Request_Interceptor.h"
 #include "tao/PI_Server/PI_Server.h"
 #include "tao/ORB_Constants.h"
@@ -17,20 +16,21 @@ Server_Request_Interceptor::forward (
   CORBA::Object_ptr to)
 {
   if (CORBA::is_nil (to))
-    throw CORBA::INV_OBJREF (
-      CORBA::SystemException::_tao_minor_code (
-        TAO::VMCID,
-        EINVAL),
-      CORBA::COMPLETED_NO);
+    {
+      throw CORBA::INV_OBJREF (
+        CORBA::SystemException::_tao_minor_code (
+          TAO::VMCID,
+          EINVAL),
+        CORBA::COMPLETED_NO);
+    }
 
   ACE_TCHAR *argv[] = {NULL};
-  int   argc = 0;
+  int argc {};
 
   // Fetch the ORB having been initialized in main()
-  CORBA::ORB_var orb =
-    CORBA::ORB_init (argc, argv, "Server ORB");
+  CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "Server ORB");
 
-  CORBA::String_var s_to = orb->object_to_string (to);
+  CORBA::String_var const s_to = orb->object_to_string (to);
 
   this->to_ = orb->string_to_object (s_to.in ());
 }
@@ -51,7 +51,7 @@ void
 Server_Request_Interceptor::receive_request_service_contexts (
     PortableInterceptor::ServerRequestInfo_ptr)
 {
-  this->request_count_++;
+  ++this->request_count_;
 }
 
 void

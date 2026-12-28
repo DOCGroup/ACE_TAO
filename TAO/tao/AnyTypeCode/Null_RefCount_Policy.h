@@ -1,15 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Null_RefCount_Policy.h
+ *  @file Null_RefCount_Policy.h
  *
- *  Header file for TAO's reference count policy (unrelated to CORBA
+ *  @brief Header file for TAO's reference count policy (unrelated to CORBA
  *  policies).
  *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_NULL_REFCOUNT_POLICY_H
 #define TAO_NULL_REFCOUNT_POLICY_H
@@ -68,7 +64,6 @@ namespace TAO
 
     /// No-op reference decrement.
     void remove_ref () { }
-
   };
 }  // End namespace TAO
 

@@ -1,10 +1,7 @@
-// -*- C++ -*-
-
-// ============================================================================
 /**
  *  @file Test_Output.cpp
  *
- *   This file factors out common macros and other utilities used by the
+ *   @brief This file factors out common macros and other utilities used by the
  *   ACE automated regression tests.
  *
  *  @author Prashant Jain <pjain@cs.wustl.edu>
@@ -12,7 +9,6 @@
  *  @author David Levine <levine@cs.wustl.edu>
  *  @author Don Hinton <dhinton@dresystems.com>
  */
-// ============================================================================
 
 #include "test_config.h"
 #include "ace/OS_NS_stdio.h"
@@ -20,6 +16,7 @@
 #include "ace/OS_NS_sys_stat.h"
 #include "ace/Guard_T.h"
 #include "ace/Object_Manager.h"
+#include <memory>
 
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
@@ -46,7 +43,7 @@ ACE_Test_Output::ACE_Test_Output ()
 ACE_Test_Output::~ACE_Test_Output ()
 {
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
-  ACE_LOG_MSG->msg_ostream (&cerr, false);
+  ACE_LOG_MSG->msg_ostream (std::addressof (cerr), false);
 #endif /* ! ACE_LACKS_IOSTREAM_TOTALLY */
 
   ACE_LOG_MSG->clr_flags (ACE_Log_Msg::OSTREAM);
@@ -71,7 +68,7 @@ ACE_Test_Output::output_file ()
 }
 
 int
-ACE_Test_Output::set_output (const ACE_TCHAR *filename, int append)
+ACE_Test_Output::set_output (ACE_TCHAR const *filename, bool append)
 {
   ACE_TCHAR temp[MAXPATHLEN + 1] = { 0 };
   // Ignore the error value since the directory may already exist.
@@ -96,7 +93,9 @@ ACE_Test_Output::set_output (const ACE_TCHAR *filename, int append)
 
 #endif /* ACE_WIN32 */
   if (test_dir == nullptr)
+  {
     test_dir = ACE_DEFAULT_TEST_DIR;
+  }
 
   // This could be done with ACE_OS::sprintf() but it requires different
   // format strings for wide-char POSIX vs. narrow-char POSIX and Windows.
@@ -132,13 +131,19 @@ ACE_Test_Output::set_output (const ACE_TCHAR *filename, int append)
   this->output_file_->open (ACE_TEXT_ALWAYS_CHAR (temp),
                             ios::out | (append ? ios::app : ios::trunc));
   if (!this->output_file_->good ())
+  {
     return -1;
+  }
 #else /* when ACE_LACKS_IOSTREAM_TOTALLY */
-  const ACE_TCHAR *fmode = 0;
+  ACE_TCHAR const *fmode {};
   if (append)
-    fmode = ACE_TEXT ("a");
+    {
+      fmode = ACE_TEXT ("a");
+    }
   else
-    fmode = ACE_TEXT ("w");
+    {
+      fmode = ACE_TEXT ("w");
+    }
   this->output_file_ = ACE_OS::fopen (temp, fmode);
 # endif /* ACE_LACKS_IOSTREAM_TOTALLY */
 
@@ -188,13 +193,13 @@ ACE_Test_Output::instance ()
   return ACE_Test_Output::instance_;
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 ACE_Test_Output::dll_name ()
 {
   return ACE_TEXT ("Test_Output");
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 ACE_Test_Output::name ()
 {
   return ACE_TEXT ("ACE_Test_Output");

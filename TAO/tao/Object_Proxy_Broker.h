@@ -1,18 +1,13 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Object_Proxy_Broker.h
+ *  @file Object_Proxy_Broker.h
  *
- *  This files contains the abstract class for the CORBA Object
+ *  @brief This files contains the abstract class for the CORBA Object
  *  proxy brokers.
  *
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  *  Modified by
  *  @author Balachandran Natarajan <bala@dre.vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_OBJECT_PROXY_BROKER_H
 #define TAO_OBJECT_PROXY_BROKER_H
@@ -35,7 +30,7 @@ namespace CORBA
   class InterfaceDef;
 
   class Object;
-  typedef Object *Object_ptr;
+  using Object_ptr = Object *;
 }
 
 namespace TAO
@@ -49,11 +44,10 @@ namespace TAO
   class TAO_Export Object_Proxy_Broker
   {
   public:
-    /// Destructor
     virtual ~Object_Proxy_Broker ();
 
     virtual CORBA::Boolean _is_a (CORBA::Object_ptr target,
-                                  const char *logical_type_id) = 0;
+                                  char const *logical_type_id) = 0;
 
 #if (TAO_HAS_MINIMUM_CORBA == 0)
 

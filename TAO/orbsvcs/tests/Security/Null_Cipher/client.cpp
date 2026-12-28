@@ -1,26 +1,20 @@
-// -*- C++ -*-
-
 #include "ace/Get_Opt.h"
-
 #include "FooC.h"
 #include "ace/SString.h"
 #include "orbsvcs/SecurityC.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 const char *cert_file = "cacert.pem";
 
 void
 null_cipher_test (CORBA::ORB_ptr orb,
                   CORBA::Object_ptr obj)
 {
-  Security::QOP qop = Security::SecQOPIntegrity;
+  Security::QOP const qop = Security::SecQOPIntegrity;
   //  Security::EstablishTrust establish_trust = {0,1};
 
   CORBA::Any protection;
-  //CORBA::Any trust;
-
   protection <<= qop;
-  //trust <<= establish_trust;
 
   CORBA::PolicyList policy_list (2);
   policy_list.length (1);
@@ -44,17 +38,15 @@ null_cipher_test (CORBA::ORB_ptr orb,
                   "(%P|%t) ERROR: Object reference <%s> is "
                   "nil.\n",
                   ior));
-
       throw CORBA::INTERNAL ();
     }
 
   try
     {
-      // This invocation should result in a CORBA::NO_PERMISSION
-      // exception.
+      // This invocation should result in a CORBA::NO_PERMISSION exception.
       server->shutdown ();
     }
-  catch (const CORBA::NO_PERMISSION&)
+  catch (CORBA::NO_PERMISSION const &)
     {
       ACE_DEBUG ((LM_INFO,
                   "(%P|%t) Received CORBA::NO_PERMISSION from "
@@ -62,11 +54,10 @@ null_cipher_test (CORBA::ORB_ptr orb,
     }
 }
 
-
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -81,7 +72,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "Usage:  %s "
                            "-k <ior> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -89,7 +80,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -97,7 +88,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);
@@ -106,7 +99,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

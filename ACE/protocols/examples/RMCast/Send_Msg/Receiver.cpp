@@ -3,21 +3,19 @@
 #include "ace/Vector_T.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
-#include "ace/Time_Value.h"     // ACE_Time_Value
+#include "ace/Time_Value.h"
 #include "ace/OS_NS_sys_time.h" // gettimeofday
 
 #include "ace/RMCast/Socket.h"
 
 #include "Protocol.h"
 
-typedef
-ACE_Vector<unsigned char, ACE_VECTOR_DEFAULT_SIZE>
-Status_List;
+using Status_List = ACE_Vector<unsigned char, ACE_VECTOR_DEFAULT_SIZE>;
 
 class args {};
 
 int
-ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 {
   try
   {
@@ -57,32 +55,31 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     }
 
 
-    Message msg;
+    Message msg {};
     bool first (true);
     ACE_Time_Value start_time, time;
 
     while (true)
     {
-      ssize_t s = socket.size ();
+      ssize_t const s = socket.size ();
 
       if (first)
-      {
-        start_time = ACE_OS::gettimeofday ();
-        first = false;
-      }
+        {
+          start_time = ACE_OS::gettimeofday ();
+          first = false;
+        }
 
       if (s == -1 && errno == ENOENT)
       {
         ACE_ERROR ((LM_ERROR, "unavailable message detected\n"));
 
-        // Receive it.
-        //
+          // Receive it.
         socket.recv (&msg, sizeof (msg));
 
-        continue;
-      }
+          continue;
+        }
 
-      if (s != (ssize_t) sizeof (msg))
+      if (s != static_cast<ssize_t> (sizeof (msg)))
       {
         ACE_ERROR ((LM_ERROR, "unexpected message size %d, expected %d\n",
                     s, sizeof (msg)));
@@ -97,9 +94,9 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       }
 
       if (received[msg.sn] == 1)
-      {
-        duplicate[msg.sn] = 1;
-      }
+        {
+          duplicate[msg.sn] = 1;
+        }
       else
       {
         received[msg.sn] = 1;
@@ -112,7 +109,10 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         }
       }
 
-      if (msg.sn + 1 == message_count) break;
+      if (msg.sn + 1 == message_count)
+        {
+          break;
+        }
     }
 
     time = ACE_OS::gettimeofday () - start_time;

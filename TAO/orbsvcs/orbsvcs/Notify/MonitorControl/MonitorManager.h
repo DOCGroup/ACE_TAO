@@ -24,8 +24,8 @@ public:
   /// Perform member initialization
   TAO_MonitorManager ();
 
-  virtual int init (int argc, ACE_TCHAR* argv[]);
-  virtual int fini ();
+  int init (int argc, ACE_TCHAR* argv[]) override;
+  int fini () override;
 
   /// Start the ORB task which includes initializtion of the ORB,
   /// creation of the monitor servant and activation.
@@ -33,7 +33,7 @@ public:
   int run ();
 
   /// This will call the run() method.
-  virtual int resume ();
+  int resume () override;
 
   /// Get the dynamic instance of the TAO_MonitorManager and
   /// shut it down
@@ -44,7 +44,11 @@ private:
   {
   public:
     ORBTask ();
-    virtual int svc ();
+    ORBTask (ORBTask const&) = delete;
+    ORBTask (ORBTask&&) = delete;
+    ORBTask& operator= (ORBTask const&) = delete;
+    ORBTask& operator= (ORBTask&&) = delete;
+    int svc () override;
 
     TAO_SYNCH_MUTEX mutex_;
     ACE_ARGV_T<ACE_TCHAR> argv_;
@@ -55,8 +59,8 @@ private:
     ACE_TString mc_orb_name_;
   };
 
-  bool run_;
-  bool initialized_;
+  bool run_ {};
+  bool initialized_ {};
   ORBTask task_;
 };
 
@@ -66,7 +70,6 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 
 ACE_STATIC_SVC_DECLARE_EXPORT(TAO_Notify_MC, TAO_MonitorAndControl)
 ACE_FACTORY_DECLARE(TAO_Notify_MC, TAO_MonitorAndControl)
-
 
 #endif /* TAO_HAS_MONITOR_FRAMEWORK==1 */
 

@@ -1,5 +1,5 @@
-// -*- C++ -*-
 #include "tao/IORManipulation/IORManipulation.h"
+#include <cstring>
 
 #include "tao/MProfile.h"
 #include "tao/Profile.h"
@@ -11,17 +11,10 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_IOR_Manipulation_impl::TAO_IOR_Manipulation_impl ()
-{
-}
-
-TAO_IOR_Manipulation_impl::~TAO_IOR_Manipulation_impl ()
-{
-}
+TAO_IOR_Manipulation_impl::TAO_IOR_Manipulation_impl () = default;
 
 CORBA::Object_ptr
-TAO_IOR_Manipulation_impl::merge_iors (
-    const TAO_IOP::TAO_IOR_Manipulation::IORList & iors)
+TAO_IOR_Manipulation_impl::merge_iors (TAO_IOP::TAO_IOR_Manipulation::IORList const &iors)
 {
   // we need to create a new CORBA::Object which has the union of the
   // two profile lists.  However, if any profiles are duplicates (i.e. in
@@ -38,7 +31,9 @@ TAO_IOR_Manipulation_impl::merge_iors (
 
   // make sure we have some profiles
   if (count == 0)
-    throw TAO_IOP::EmptyProfileList ();
+    {
+      throw TAO_IOP::EmptyProfileList ();
+    }
 
   // initialize with estimated pfile count.
   TAO_MProfile Merged_Profiles (count);
@@ -48,9 +43,10 @@ TAO_IOR_Manipulation_impl::merge_iors (
   // they are the same type and they do not have duplicate profiles.
   std::unique_ptr<TAO_MProfile> tmp_pfiles (iors[0]->_stubobj ()->make_profiles ());
   if (Merged_Profiles.add_profiles (tmp_pfiles.get ())< 0)
-    throw TAO_IOP::Invalid_IOR ();
-  CORBA::String_var id =
-    CORBA::string_dup (iors[0]->_stubobj ()->type_id.in ());
+    {
+      throw TAO_IOP::Invalid_IOR ();
+    }
+  CORBA::String_var const id = CORBA::string_dup (iors[0]->_stubobj ()->type_id.in ());
 
   for (i = 1; i < iors.length () ; i++)
     {
@@ -60,21 +56,27 @@ TAO_IOR_Manipulation_impl::merge_iors (
       // check to see if any of the profiles in tmp_pfiles are already
       // in Merged_Profiles.  If so raise exception.
       if (Merged_Profiles.is_equivalent (tmp_pfiles.get ()))
+      {
         throw TAO_IOP::Duplicate ();
+      }
 
       // If the object type_id's differ then raise an exception.
       if (id.in () && iors[i]->_stubobj ()->type_id.in () &&
-          ACE_OS::strcmp (id.in (), iors[i]->_stubobj ()->type_id.in ()))
+          std::strcmp (id.in (), iors[i]->_stubobj ()->type_id.in ()))
+      {
         throw TAO_IOP::Invalid_IOR ();
+      }
 
       // append profiles
       if (Merged_Profiles.add_profiles (tmp_pfiles.get ()) < 0)
+      {
         throw TAO_IOP::Invalid_IOR ();
+      }
     }
 
   // MS C++ knows nothing about reset!
   // tmp_pfiles.reset (0); // get rid of last MProfile
-  TAO_ORB_Core *orb_core = TAO_ORB_Core_instance ();
+  TAO_ORB_Core * const orb_core = TAO_ORB_Core_instance ();
 
   TAO_Stub *stub = orb_core->create_stub (id.in (), // give the id string
                                           Merged_Profiles);
@@ -113,7 +115,7 @@ TAO_IOR_Manipulation_impl::add_profiles (
   CORBA::Object_ptr buffer [2];
   buffer [0] = ior1;
   buffer [1] = ior2;
-  TAO_IOP::TAO_IOR_Manipulation::IORList iors (2, 2, buffer, 0);
+  TAO_IOP::TAO_IOR_Manipulation::IORList const iors (2, 2, buffer, 0);
   return this->merge_iors (iors);
 }
 
@@ -123,26 +125,31 @@ TAO_IOR_Manipulation_impl::remove_profiles (
     CORBA::Object_ptr ior2)
 {
   // First verify they are the same type!
-  CORBA::String_var id =
-    CORBA::string_dup (group->_stubobj ()->type_id.in ());
+  CORBA::String_var const id = CORBA::string_dup (group->_stubobj ()->type_id.in ());
   if (id.in () && ior2->_stubobj ()->type_id.in () &&
-      ACE_OS::strcmp (id.in (), ior2->_stubobj ()->type_id.in ()))
+      std::strcmp (id.in (), ior2->_stubobj ()->type_id.in ()))
+  {
     throw TAO_IOP::Invalid_IOR ();
+  }
 
   // Since we are removing from group ...
-  CORBA::ULong count = group->_stubobj ()->base_profiles ().profile_count ();
+  CORBA::ULong const count = group->_stubobj ()->base_profiles ().profile_count ();
 
   // make sure we have some profiles
   if (count == 0 ||
       ior2->_stubobj ()->base_profiles ().profile_count () == 0)
+  {
     throw TAO_IOP::EmptyProfileList ();
+  }
 
   // initialize with estimated pfile count.
   TAO_MProfile Diff_Profiles (count);
 
   std::unique_ptr<TAO_MProfile> tmp_pfiles (group->_stubobj ()->make_profiles ());
   if (Diff_Profiles.add_profiles (tmp_pfiles.get ()) < 0)
-    throw TAO_IOP::Invalid_IOR ();
+    {
+      throw TAO_IOP::Invalid_IOR ();
+    }
 
   // We are done with add_profiles.
   // At this point, we don't do remove_profiles()
@@ -153,7 +160,7 @@ TAO_IOR_Manipulation_impl::remove_profiles (
   // Instead, we create the Object Reference right here, which is
   // earlier than before.(Actually, I just moved some code
   // from below up to here).
-  TAO_ORB_Core *orb_core = TAO_ORB_Core_instance ();
+  TAO_ORB_Core * const orb_core = TAO_ORB_Core_instance ();
 
   TAO_Stub *stub = orb_core->create_stub (id.in (), // give the id string
                                           Diff_Profiles);
@@ -184,9 +191,11 @@ TAO_IOR_Manipulation_impl::remove_profiles (
   // the Object.
   tmp_pfiles.reset (ior2->_stubobj ()->make_profiles ());
 
-  TAO_MProfile& mp = stub -> base_profiles();
+  TAO_MProfile &mp = stub->base_profiles ();
   if (mp.remove_profiles (tmp_pfiles.get ()) < 0)
-    throw TAO_IOP::NotFound ();
+    {
+      throw TAO_IOP::NotFound ();
+    }
 
   // MS C++ knows nothing about reset!
   // tmp_pfiles.reset (0); // get rid of last MProfile
@@ -201,7 +210,9 @@ TAO_IOR_Manipulation_impl::set_property (
 {
   // make sure we have some profiles
   if (group->_stubobj ()->base_profiles ().profile_count () == 0)
-    throw TAO_IOP::Invalid_IOR ();
+    {
+      throw TAO_IOP::Invalid_IOR ();
+    }
 
   // Call the implementation object to
   return prop->set_property (group);
@@ -216,7 +227,9 @@ TAO_IOR_Manipulation_impl::set_primary (
 {
   // make sure we have some profiles in GROUP
   if (group->_stubobj ()->base_profiles ().profile_count () == 0)
-    throw TAO_IOP::Invalid_IOR ();
+    {
+      throw TAO_IOP::Invalid_IOR ();
+    }
 
   // Make sure we have only one profile in new_primary
   // @@ Will fail if the object has been
@@ -234,7 +247,9 @@ TAO_IOR_Manipulation_impl::get_primary (
 {
   // make sure we have some profiles in IOR
   if (group->_stubobj ()->base_profiles ().profile_count () == 0)
-    throw TAO_IOP::NotFound ();
+    {
+      throw TAO_IOP::NotFound ();
+    }
   // @@ Bala: this was throwing TAO_IOP::Invalid_IOR, but it was not
   // in the throw spec, that will result in a CORBA::UNKNOWN at
   // run-time (if it does not crash).  Any idea about what is going on
@@ -264,25 +279,29 @@ TAO_IOR_Manipulation_impl::is_in_ior (
     CORBA::Object_ptr ior1,
     CORBA::Object_ptr ior2)
 {
-  CORBA::ULong count = 0;
-  TAO_Profile *pfile1 = 0;
-  TAO_Profile *pfile2 = 0;
+  CORBA::ULong count {};
+  TAO_Profile *pfile1 = nullptr;
+  TAO_Profile *pfile2 = nullptr;
   std::unique_ptr<TAO_MProfile> tmp_pfiles1 (ior1->_stubobj ()->make_profiles ());
   std::unique_ptr<TAO_MProfile> tmp_pfiles2 (ior2->_stubobj ()->make_profiles ());
 
   tmp_pfiles1->rewind ();
-  while ((pfile1 = tmp_pfiles1->get_next ()) != 0)
+  while ((pfile1 = tmp_pfiles1->get_next ()) != nullptr)
     {
       tmp_pfiles2->rewind ();
-      while ((pfile2 = tmp_pfiles2->get_next ()) != 0)
+      while ((pfile2 = tmp_pfiles2->get_next ()) != nullptr)
         {
           if (pfile1->is_equivalent (pfile2))
-            ++count;
+            {
+              ++count;
+            }
         }
     }
 
   if (count == 0)
-    throw TAO_IOP::NotFound ();
+    {
+      throw TAO_IOP::NotFound ();
+    }
 
   return count;
 }
@@ -293,7 +312,9 @@ TAO_IOR_Manipulation_impl::get_profile_count (CORBA::Object_ptr group)
   CORBA::ULong const count = group->_stubobj ()->base_profiles ().profile_count ();
 
   if (count == 0)
-    throw TAO_IOP::EmptyProfileList ();
+    {
+      throw TAO_IOP::EmptyProfileList ();
+    }
 
   return count;
 }

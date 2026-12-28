@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Offer_Database.h
- *
+ *  @file Offer_Database.h
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_OFFER_DATABASE_H
 #define TAO_OFFER_DATABASE_H
@@ -39,7 +33,7 @@ template <class LOCK_TYPE> class TAO_Service_Offer_Iterator;
  * maps. Needless to say the locks are acquired when the
  * TAO_Offer_Database performs operations on the structures they
  * guard.
- * NOTE: TAO_Offer_Database needs to be parameterized by a
+ * @note TAO_Offer_Database needs to be parameterized by a
  * READER/WRITER LOCK, a RECURSIVE MUTEX, or a NULL MUTEX, not a
  * simple binary mutex! Mutexes will cause deadlock when you try to
  * contruct an iterator (which acquires a read lock on the map under
@@ -50,18 +44,19 @@ class TAO_Offer_Database
 {
   friend class TAO_Service_Offer_Iterator<LOCK_TYPE>;
 public:
+  TAO_Offer_Database (TAO_Offer_Database const&) = delete;
+  TAO_Offer_Database& operator= (TAO_Offer_Database const&) = delete;
+  TAO_Offer_Database (TAO_Offer_Database&&) = delete;
+  TAO_Offer_Database& operator= (TAO_Offer_Database&&) = delete;
   // Traits
-  typedef TAO_Service_Offer_Iterator<LOCK_TYPE> offer_iterator;
+  using offer_iterator = TAO_Service_Offer_Iterator<LOCK_TYPE>;
 
-  /// No arg constructor.
   TAO_Offer_Database ();
-
   ~TAO_Offer_Database ();
 
   /// Add an offer of type @ type and generate a CosTrading::OfferId
   /// for it. Returns 0 on failure.
-  CosTrading::OfferId insert_offer (const char* type,
-                                    CosTrading::Offer* offer);
+  CosTrading::OfferId insert_offer (char const *type, CosTrading::Offer* offer);
 
   int remove_offer (const CosTrading::OfferId offer_id);
 
@@ -88,38 +83,27 @@ public:
     LOCK_TYPE lock_;
   };
 
-  typedef ACE_Hash_Map_Manager_Ex
-    <
-    CORBA::String_var,
-    Offer_Map_Entry*,
-    ACE_Hash<CORBA::String_var>,
-    ACE_Equal_To<CORBA::String_var>,
-    ACE_Null_Mutex
-    >
-    Offer_Database;
+  using Offer_Database = ACE_Hash_Map_Manager_Ex<CORBA::String_var,
+                                                  Offer_Map_Entry*,
+                                                  ACE_Hash<CORBA::String_var>,
+                                                  ACE_Equal_To<CORBA::String_var>,
+                                                  ACE_Null_Mutex>;
 
 private:
-  // The internal id is a pointer here, not only to avoid copying,
-  // since we would only copy on insertion, and we only insert once
-  // --- with an empty Offer_Map_Entry --- but also since most locks
-  // have unimplemented copy constructors.
-
-  /// Lookup an offer whose type is @ type and id, @a id. Return 0 on
+  /// Lookup an offer whose type is @a type and ID is @a id. Return 0 on
   /// failure.
-  CosTrading::Offer* lookup_offer (const char* type,
-                                   CORBA::ULong id);
+  CosTrading::Offer* lookup_offer (char const *type, CORBA::ULong id);
 
   /**
-   * Remove an offers whose id is @id. Returns 0 on success, -1
+   * Remove an offer whose id is @a id. Returns 0 on success, -1
    * on failure, and throws a CosTrading::IllegalOfferId if it can't
    * parse the CosTrading::OfferId.
    */
-  int remove_offer (const char* type, CORBA::ULong id);
+  int remove_offer (char const *type, CORBA::ULong id);
 
   /// Take in a service type name for the offer the current value of
   /// of the counter and generate an offer id.
-  static CosTrading::OfferId generate_offer_id (const char *type_name,
-                                                CORBA::ULong id);
+  static CosTrading::OfferId generate_offer_id (char const* type_name, CORBA::ULong id);
 
   /// Take in a previously generated offer id and return the type
   /// and id that were used to generate the offer id.
@@ -127,14 +111,10 @@ private:
                               char* &service_type,
                               CORBA::ULong& id);
 
-  // = Disallow these operations.
-  void operator= (const TAO_Offer_Database<LOCK_TYPE> &) = delete;
-  TAO_Offer_Database (const TAO_Offer_Database<LOCK_TYPE> &) = delete;
-
   LOCK_TYPE db_lock_;
 
+  /// The protected data structure.
   Offer_Database offer_db_;
-  // The protected data structure.
 };
 
 /**
@@ -149,11 +129,14 @@ template <class LOCK_TYPE>
 class TAO_Service_Offer_Iterator
 {
 public:
-  typedef TAO_Offer_Database<LOCK_TYPE> Offer_Database;
+  TAO_Service_Offer_Iterator (TAO_Service_Offer_Iterator const&) = delete;
+  TAO_Service_Offer_Iterator& operator= (TAO_Service_Offer_Iterator const&) = delete;
+  TAO_Service_Offer_Iterator (TAO_Service_Offer_Iterator&&) = delete;
+  TAO_Service_Offer_Iterator& operator= (TAO_Service_Offer_Iterator&&) = delete;
+  using Offer_Database = TAO_Offer_Database<LOCK_TYPE>;
 
-  TAO_Service_Offer_Iterator (const char* type,
+  TAO_Service_Offer_Iterator (char const *type,
                               TAO_Offer_Database<LOCK_TYPE>& offer_database);
-
   /// Release all the locks acquired.
   ~TAO_Service_Offer_Iterator ();
 
@@ -180,7 +163,7 @@ public:
   TAO_Offer_Map::iterator* offer_iter_;
 
   /// The name of the type. Used for constructing offer ids.
-  const char* type_;
+  char const *type_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

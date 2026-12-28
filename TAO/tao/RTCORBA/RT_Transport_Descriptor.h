@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
  *  @file RT_Transport_Descriptor.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -29,38 +26,39 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
  * @brief Transport Descriptor for RTCORBA.
  *
  * The TAO_RT_Transport_Descriptor contains Descriptor Properties.
- * It uses the "Chain of Command" pattern in the implementation of the <_is_equivalent> method.
+ * It uses the "Chain of Command" pattern in the implementation of the
+ * @c _is_equivalent() method.
  */
 class TAO_RTCORBA_Export TAO_RT_Transport_Descriptor
   : public TAO_Transport_Descriptor_Interface
 {
 public:
-  /// Constructor
+  TAO_RT_Transport_Descriptor () = delete;
   TAO_RT_Transport_Descriptor (TAO_Endpoint *endpoint,
                                CORBA::Boolean flag = false);
-
-  /// Destructor
-  ~TAO_RT_Transport_Descriptor ();
+  ~TAO_RT_Transport_Descriptor () override;
 
   /// Insert Properties.
   void insert (TAO_RT_Transport_Descriptor_Property *descriptor_property);
 
-  /// = TAO_Transport_Descriptor_Interface methods
+  /// @name TAO_Transport_Descriptor_Interface methods
+  /// @{
 
   /// This call allocates and copies the contents of this class and
   /// returns the pointer
-  virtual TAO_Transport_Descriptor_Interface *duplicate ();
+  TAO_Transport_Descriptor_Interface *duplicate () override;
 
-  /// Try to determine if this object is same as the <other_prop>.
-  virtual CORBA::Boolean is_equivalent (
-      const TAO_Transport_Descriptor_Interface *other_prop);
+  /// Try to determine if this object is same as the @a other_prop.
+  CORBA::Boolean is_equivalent (
+      TAO_Transport_Descriptor_Interface const *other_prop) override;
 
   /// Generate hash value for our class
-  virtual u_long hash () const;
+  u_long hash () const override;
+  /// @}
 
 private:
   /// Stack of properties.
-  TAO_RT_Transport_Descriptor_Property *property_list_;
+  TAO_RT_Transport_Descriptor_Property *property_list_ {};
 
   /// Flag to delete properties.
   int delete_properties_;

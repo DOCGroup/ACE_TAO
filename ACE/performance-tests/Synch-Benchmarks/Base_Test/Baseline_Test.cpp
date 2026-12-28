@@ -42,13 +42,17 @@ Baseline_Test_Base::parse_args (int argc, ACE_TCHAR *argv[])
       {
       case 'i':                 // Total iterations
         {
-          int tmp = ACE_OS::atoi (get_opt.opt_arg ());
+          int const tmp = ACE_OS::atoi (get_opt.opt_arg ());
           if (tmp <= 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%d is not a valid value for iteration\n",
-                               tmp), -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%d is not a valid value for iteration\n",
+                                 tmp), -1);
+            }
           else
-            this->iteration_ = static_cast<size_t> (tmp);
+            {
+              this->iteration_ = static_cast<size_t> (tmp);
+            }
         }
         break;
 
@@ -79,9 +83,13 @@ void
 Baseline_Test_Base::yield ()
 {
   if (this->yield_method_ == Baseline_Test_Options::USE_SLEEP_ZERO)
-    ACE_OS::sleep (0);
+    {
+      ACE_OS::sleep (0);
+    }
   else
+  {
     ACE_OS::thr_yield ();
+  }
 }
 
 Baseline_Test_Options::Baseline_Test_Options ()
@@ -134,8 +142,8 @@ Baseline_Test_Options::reset_params (size_t iteration,
 void
 Baseline_Test_Options::print_result ()
 {
-  ACE_Time_Value tv;
-  ACE_hrtime_t nsec;
+  ACE_Time_Value tv {};
+  ACE_hrtime_t nsec {};
 
   this->timer.elapsed_time_incr (tv);
   this->timer.elapsed_time_incr (nsec);
@@ -166,14 +174,12 @@ Baseline_Test::init (int argc, ACE_TCHAR **argv)
 int
 Baseline_Test::pre_run_test (Benchmark_Base *bb)
 {
-  this->current_test_ = (Baseline_Test_Base *) bb;
+  this->current_test_ = static_cast<Baseline_Test_Base *> (bb);
   baseline_options.reset_params (this->current_test_->iteration (),
                                  this->current_test_->yield_method ());
   if (baseline_options.test_try_lock ())
     {
-      ACE_Thread_Manager::instance ()->spawn
-        (ACE_THR_FUNC (Baseline_Test::hold_lock),
-         (void *) this);
+      ACE_Thread_Manager::instance ()->spawn (Baseline_Test::hold_lock, this);
 
       this->get_lock_.wait ();
       // Wait until the lock is held by the spawning thread.
@@ -186,9 +192,13 @@ int
 Baseline_Test::run_test ()
 {
   if (baseline_options.test_try_lock ())
-    return this->current_test_->test_try_lock ();
+    {
+      return this->current_test_->test_try_lock ();
+    }
   else
-    return this->current_test_->test_acquire_release ();
+    {
+      return this->current_test_->test_acquire_release ();
+    }
 }
 
 int
@@ -213,15 +223,15 @@ Baseline_Test::valid_test_object (Benchmark_Base *bb)
   return (bb->benchmark_type () == Benchmark_Base::BASELINE);
 }
 
-void *
+ACE_THR_FUNC_RETURN
 Baseline_Test::hold_lock (void *arg)
 {
-  Baseline_Test *this_test = (Baseline_Test *) arg;
+  Baseline_Test * const this_test = static_cast<Baseline_Test *> (arg);
   this_test->current_test_->acquire ();
   this_test->get_lock_.wait ();
 
   this_test->let_go_lock_.wait ();
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 ACE_SVC_FACTORY_DEFINE (Baseline_Test)

@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    server.cpp
+ *  @file server.cpp
  *
- *  This example is very similar to the Explicit_Activation example
+ *  @brief This example is very similar to the Explicit_Activation example
  *  except that the POAs are deleted once the object references have
  *  been created. After this, an adapter activator is install in the
  *  RootPOA to reactivate the POAs on demand.
@@ -13,10 +11,10 @@
  *
  *  @author Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
+#include <cstring>
+#include <memory>
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
@@ -35,6 +33,10 @@ public:
   /// Constructor - takes a POA and a value parameter
   reference_counted_test_i (CORBA::ORB_ptr orb,
                             PortableServer::POA_ptr poa);
+  reference_counted_test_i (reference_counted_test_i const &) = delete;
+  reference_counted_test_i &operator= (reference_counted_test_i const &) = delete;
+  reference_counted_test_i (reference_counted_test_i &&) = delete;
+  reference_counted_test_i &operator= (reference_counted_test_i &&) = delete;
 };
 
 reference_counted_test_i::reference_counted_test_i (CORBA::ORB_ptr orb,
@@ -49,9 +51,12 @@ class Adapter_Activator : public PortableServer::AdapterActivator
 public:
   Adapter_Activator (PortableServer::POAManager_ptr poa_manager,
                      CORBA::ORB_ptr orb);
+  Adapter_Activator (Adapter_Activator const &) = delete;
+  Adapter_Activator &operator= (Adapter_Activator const &) = delete;
+  Adapter_Activator (Adapter_Activator &&) = delete;
+  Adapter_Activator &operator= (Adapter_Activator &&) = delete;
 
-  CORBA::Boolean unknown_adapter (PortableServer::POA_ptr parent,
-                                  const char *name);
+  CORBA::Boolean unknown_adapter (PortableServer::POA_ptr parent, char const *name) override;
 
   CORBA::PolicyList first_poa_policies_;
   CORBA::PolicyList second_poa_policies_;
@@ -70,11 +75,11 @@ Adapter_Activator::Adapter_Activator (PortableServer::POAManager_ptr poa_manager
 
 CORBA::Boolean
 Adapter_Activator::unknown_adapter (PortableServer::POA_ptr parent,
-                                    const char *name)
+                                    char const *name)
 {
-  if (ACE_OS::strcmp (name, "firstPOA") == 0)
+  if (std::strcmp (name, "firstPOA") == 0)
     {
-      PortableServer::POA_var child = parent->create_POA (name,
+      PortableServer::POA_var const child = parent->create_POA (name,
                                                           this->poa_manager_.in (),
                                                           this->first_poa_policies_);
 
@@ -99,9 +104,9 @@ Adapter_Activator::unknown_adapter (PortableServer::POA_ptr parent,
       servant->_remove_ref ();
 
       // Finally everything is fine
-      return 1;
+      return true;
     }
-  else if (ACE_OS::strcmp (name, "secondPOA") == 0)
+  else if (std::strcmp (name, "secondPOA") == 0)
     {
       PortableServer::POA_var child = parent->create_POA (name,
                                                           this->poa_manager_.in (),
@@ -169,9 +174,9 @@ parse_args (int argc, ACE_TCHAR **argv)
 }
 
 static int
-write_iors_to_file (const char *first_ior,
-                    const char *second_ior,
-                    const char *third_ior)
+write_iors_to_file (char const *first_ior,
+                    char const *second_ior,
+                    char const *third_ior)
 {
   char ior_output_file_1[BUFSIZ];
   char ior_output_file_2[BUFSIZ];
@@ -181,13 +186,16 @@ write_iors_to_file (const char *first_ior,
   ACE_OS::sprintf (ior_output_file_2, "%s_2", ACE_TEXT_ALWAYS_CHAR(ior_output_file));
   ACE_OS::sprintf (ior_output_file_3, "%s_3", ACE_TEXT_ALWAYS_CHAR(ior_output_file));
 
-  FILE *output_file_1 = ACE_OS::fopen (ior_output_file_1, ACE_TEXT("w"));
-  FILE *output_file_2 = ACE_OS::fopen (ior_output_file_2, ACE_TEXT("w"));
-  FILE *output_file_3 = ACE_OS::fopen (ior_output_file_3, ACE_TEXT("w"));
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_1 (
+    ACE_OS::fopen (ior_output_file_1, ACE_TEXT("w")), &ACE_OS::fclose);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_2 (
+    ACE_OS::fopen (ior_output_file_2, ACE_TEXT("w")), &ACE_OS::fclose);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_3 (
+    ACE_OS::fopen (ior_output_file_3, ACE_TEXT("w")), &ACE_OS::fclose);
 
-  if (output_file_1 == 0 ||
-      output_file_2 == 0 ||
-      output_file_3 == 0)
+  if (!output_file_1 ||
+      !output_file_2 ||
+      !output_file_3)
     ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IORs: %C, %C %C\n",
                        ior_output_file_1,
                        ior_output_file_2,
@@ -196,39 +204,23 @@ write_iors_to_file (const char *first_ior,
 
   u_int result = 0;
 
-  result = ACE_OS::fprintf (output_file_1,
+  result = ACE_OS::fprintf (output_file_1.get (),
                             "%s",
                             first_ior);
   if (result != ACE_OS::strlen (first_ior))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ACE_OS::fprintf failed while writing %C to %s\n",
-                       first_ior,
-                       ior_output_file_1),
-                      -1);
+    ACE_ERROR_RETURN ((LM_ERROR, "ACE_OS::fprintf failed while writing %C to %s\n", first_ior, ior_output_file_1), -1);
 
-  result = ACE_OS::fprintf (output_file_2,
+  result = ACE_OS::fprintf (output_file_2.get (),
                             "%s",
                             second_ior);
   if (result != ACE_OS::strlen (second_ior))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ACE_OS::fprintf failed while writing %C to %s\n",
-                       second_ior,
-                       ior_output_file_2),
-                      -1);
+    ACE_ERROR_RETURN ((LM_ERROR, "ACE_OS::fprintf failed while writing %C to %s\n", second_ior, ior_output_file_2), -1);
 
-  result = ACE_OS::fprintf (output_file_3,
+  result = ACE_OS::fprintf (output_file_3.get (),
                             "%s",
                             third_ior);
   if (result != ACE_OS::strlen (third_ior))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ACE_OS::fprintf failed while writing %C to %s\n",
-                       third_ior,
-                       ior_output_file_3),
-                      -1);
-
-  ACE_OS::fclose (output_file_1);
-  ACE_OS::fclose (output_file_2);
-  ACE_OS::fclose (output_file_3);
+    ACE_ERROR_RETURN ((LM_ERROR, "ACE_OS::fprintf failed while writing %C to %s\n", third_ior, ior_output_file_3), -1);
 
   return 0;
 }
@@ -241,9 +233,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Initialize the ORB first.
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      int result = parse_args (argc, argv);
+      int const result = parse_args (argc, argv);
       if (result != 0)
+      {
         return result;
+      }
 
       // Obtain the RootPOA.
       CORBA::Object_var obj =
@@ -316,7 +310,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                               root_poa.in ());
 
       PortableServer::ObjectId_var first_oid =
-        root_poa->activate_object (&first_servant);
+        root_poa->activate_object (std::addressof (first_servant));
 
       // Get Object Reference for the first_servant object.
       test_var first_test = first_servant._this ();
@@ -347,11 +341,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   second_ior.in (),
                   third_ior.in ()));
 
-      int write_result = write_iors_to_file (first_ior.in (),
-                                             second_ior.in (),
-                                             third_ior.in ());
+      int const write_result = write_iors_to_file (first_ior.in (), second_ior.in (), third_ior.in ());
       if (write_result != 0)
+      {
         return write_result;
+      }
 
       first_poa->destroy (1,
                           1);
@@ -362,7 +356,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

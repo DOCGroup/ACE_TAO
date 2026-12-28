@@ -13,11 +13,11 @@ ACEXML_Debug_Element_Builder::~ACEXML_Debug_Element_Builder ()
 }
 
 int
-ACEXML_Debug_Element_Builder::setElementName (const ACEXML_Char *,
-                                              const ACEXML_Char *,
-                                              const ACEXML_Char *qName)
+ACEXML_Debug_Element_Builder::setElementName (ACEXML_Char const *,
+                                              ACEXML_Char const *,
+                                              ACEXML_Char const *qName)
 {
-  this->element_.set (qName, 0);
+  this->element_.set (qName, false);
   return 0;
 }
 
@@ -34,9 +34,9 @@ ACEXML_Debug_Element_Builder::setContentType (CONTENT_TYPE type)
 }
 
 int
-ACEXML_Debug_Element_Builder::insertMixedElement (const ACEXML_Char *,
-                                                  const ACEXML_Char *,
-                                                  const ACEXML_Char *qName)
+ACEXML_Debug_Element_Builder::insertMixedElement (ACEXML_Char const *,
+                                                  ACEXML_Char const *,
+                                                  ACEXML_Char const *qName)
 {
   ACEXML_Element_Tree_Name_Node *node = 0;
 
@@ -45,7 +45,7 @@ ACEXML_Debug_Element_Builder::insertMixedElement (const ACEXML_Char *,
                   ACEXML_Element_Tree_Name_Node (qName),
                   -1);
 
-  if (this->root_ == 0)
+  if (this->root_ == nullptr)
     // @@ Memory leak if fail?
     ACE_NEW_RETURN (this->root_,
                     ACEXML_Element_Tree_List_Node (),
@@ -64,7 +64,7 @@ ACEXML_Debug_Element_Builder::startChildGroup ()
                   ACEXML_Element_Tree_List_Node (),
                   -1);
 
-  if (this->root_ == 0)
+  if (this->root_ == nullptr)
     {
       this->root_ = lnode;
     }
@@ -100,9 +100,7 @@ ACEXML_Debug_Element_Builder::setSequence ()
 }
 
 int
-ACEXML_Debug_Element_Builder::insertElement  (const ACEXML_Char *,
-                                              const ACEXML_Char *,
-                                              const ACEXML_Char *qName)
+ACEXML_Debug_Element_Builder::insertElement (ACEXML_Char const *, ACEXML_Char const *, ACEXML_Char const *qName)
 {
   ACEXML_Element_Tree_Name_Node *node = 0;
 

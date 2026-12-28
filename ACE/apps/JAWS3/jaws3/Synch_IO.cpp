@@ -7,55 +7,47 @@
 #include "jaws3/Jaws_IO.h"
 #include "jaws3/Synch_IO.h"
 #include "jaws3/Event_Completer.h"
+#include <memory>
 
 static JAWS_Event_Result
 JAWS_synch_send ( ACE_HANDLE handle
                 , ACE_Message_Block *mb
-                , const ACE_Time_Value *tv = 0
-                )
+                , ACE_Time_Value const *tv = nullptr)
 {
   JAWS_Event_Result io_result;
 
-  ssize_t result = ACE::send_n (handle, mb->rd_ptr (), mb->length (), tv);
+  ssize_t const result = ACE::send_n (handle, mb->rd_ptr (), mb->length (), tv);
   if (result < 0)
     {
       if (errno == ETIME)
         {
-          JAWS_Event_Result tmp_io_result ( 0
-                                          , JAWS_Event_Result::JE_ERROR
-                                          , JAWS_Event_Result::JE_SEND_TIMEOUT
-                                          );
+          JAWS_Event_Result const tmp_io_result ( 0, JAWS_Event_Result::JE_ERROR, JAWS_Event_Result::JE_SEND_TIMEOUT);
           io_result = tmp_io_result;
         }
       else
         {
-          JAWS_Event_Result tmp_io_result ( 0
-                                          , JAWS_Event_Result::JE_ERROR
-                                          , JAWS_Event_Result::JE_SEND_FAIL
-                                          );
+          JAWS_Event_Result const tmp_io_result ( 0, JAWS_Event_Result::JE_ERROR, JAWS_Event_Result::JE_SEND_FAIL);
           io_result = tmp_io_result;
         }
     }
   else if ((size_t) result < mb->length ())
     {
       if (result > 0)
+      {
         mb->rd_ptr (result);
+      }
 
-      JAWS_Event_Result tmp_io_result ( result
-                                      , JAWS_Event_Result::JE_ERROR
-                                      , JAWS_Event_Result::JE_SEND_SHORT
-                                      );
+      JAWS_Event_Result const tmp_io_result ( result, JAWS_Event_Result::JE_ERROR, JAWS_Event_Result::JE_SEND_SHORT);
       io_result = tmp_io_result;
     }
   else
     {
       if (result > 0)
+      {
         mb->rd_ptr (result);
+      }
 
-      JAWS_Event_Result tmp_io_result ( result
-                                      , JAWS_Event_Result::JE_OK
-                                      , JAWS_Event_Result::JE_SEND_OK
-                                      );
+      JAWS_Event_Result const tmp_io_result ( result, JAWS_Event_Result::JE_OK, JAWS_Event_Result::JE_SEND_OK);
       io_result = tmp_io_result;
     }
 
@@ -66,100 +58,91 @@ void
 JAWS_Synch_IO::send ( ACE_HANDLE handle
                     , ACE_Message_Block *mb
                     , JAWS_Event_Completer *completer
-                    , const ACE_Time_Value &tv
-                    , void *act
-                    )
+                    , ACE_Time_Value const &tv
+                    , void *act)
 {
   JAWS_Event_Result io_result;
-  const ACE_Time_Value *tvp = 0;
+  ACE_Time_Value const *tvp {};
 
   if (ACE_Time_Value::zero < tv)
-    tvp = &tv;
+  {
+    tvp = std::addressof (tv);
+  }
 
   io_result = JAWS_synch_send (handle, mb, tvp);
 
   if (completer)
+  {
     completer->output_complete (io_result, act);
+  }
 }
 
-
 void
-JAWS_Synch_IO::send ( ACE_HANDLE handle
-                    , ACE_Message_Block *mb
-                    , JAWS_Event_Completer *completer
-                    , void *act
-                    )
+JAWS_Synch_IO::send ( ACE_HANDLE handle , ACE_Message_Block *mb , JAWS_Event_Completer *completer , void *act)
 {
   this->send (handle, mb, completer, ACE_Time_Value::zero, act);
 }
-
 
 void
 JAWS_Synch_IO::recv ( ACE_HANDLE handle
                     , ACE_Message_Block *mb
                     , JAWS_Event_Completer *completer
-                    , const ACE_Time_Value &tv
-                    , void *act
-                    )
+                    , ACE_Time_Value const &tv
+                    , void *act)
 {
   JAWS_Event_Result io_result;
-  const ACE_Time_Value *tvp = 0;
+  ACE_Time_Value const *tvp {};
 
   if (ACE_Time_Value::zero < tv)
-    tvp = &tv;
+  {
+    tvp = std::addressof (tv);
+  }
 
-  ssize_t result = ACE::recv (handle, mb->wr_ptr (), mb->space (), tvp);
+  ssize_t const result = ACE::recv (handle, mb->wr_ptr (), mb->space (), tvp);
   if (result < 0)
     {
-      JAWS_Event_Result tmp_io_result ( 0
-                                      , JAWS_Event_Result::JE_ERROR
-                                      , JAWS_Event_Result::JE_RECV_FAIL
-                                      );
+      JAWS_Event_Result const tmp_io_result ( 0, JAWS_Event_Result::JE_ERROR, JAWS_Event_Result::JE_RECV_FAIL);
       io_result = tmp_io_result;
     }
   else
     {
       if (result > 0)
+      {
         mb->wr_ptr (result);
+      }
 
-      JAWS_Event_Result tmp_io_result ( result
-                                      , JAWS_Event_Result::JE_OK
-                                      , JAWS_Event_Result::JE_RECV_OK
-                                      );
+      JAWS_Event_Result const tmp_io_result ( result, JAWS_Event_Result::JE_OK, JAWS_Event_Result::JE_RECV_OK);
       io_result = tmp_io_result;
     }
 
   if (completer)
+  {
     completer->input_complete (io_result, act);
+  }
 }
 
-
 void
-JAWS_Synch_IO::recv ( ACE_HANDLE handle
-                    , ACE_Message_Block *mb
-                    , JAWS_Event_Completer *completer
-                    , void *act
-                    )
+JAWS_Synch_IO::recv ( ACE_HANDLE handle , ACE_Message_Block *mb , JAWS_Event_Completer *completer , void *act)
 {
   this->recv (handle, mb, completer, ACE_Time_Value::zero, act);
 }
-
 
 void
 JAWS_Synch_IO::transmit ( ACE_HANDLE handle
                         , ACE_HANDLE source
                         , JAWS_Event_Completer *completer
-                        , const ACE_Time_Value &tv
+                        , ACE_Time_Value const &tv
                         , void *act
                         , ACE_Message_Block *header
-                        , ACE_Message_Block *trailer
-                        )
+                        , ACE_Message_Block *trailer)
 {
   JAWS_Event_Result io_result;
-  const ACE_Time_Value *tvp = 0;
+  ACE_Time_Value const *tvp {};
 
   if (ACE_Time_Value::zero < tv)
-    tvp = &tv;
+  {
+    tvp = std::addressof (tv);
+  }
 
   size_t bytes = 0;
 
@@ -170,7 +153,9 @@ JAWS_Synch_IO::transmit ( ACE_HANDLE handle
       if (io_result.status () != JAWS_Event_Result::JE_OK)
         {
           if (completer)
+          {
             completer->input_complete (io_result, act);
+          }
 
           return;
         }
@@ -181,20 +166,21 @@ JAWS_Synch_IO::transmit ( ACE_HANDLE handle
   while ((len = ACE::recv (source, buf.wr_ptr (), buf.space (), tvp)) >= 0)
     {
       if (len == 0)
+      {
         break;
+      }
 
       buf.wr_ptr (len);
       io_result = JAWS_synch_send (handle, & buf);
       bytes += io_result.bytes ();
       if (io_result.status () != JAWS_Event_Result::JE_OK)
         {
-          JAWS_Event_Result tmp_io_result ( bytes
-                                          , JAWS_Event_Result::JE_ERROR
-                                          , JAWS_Event_Result::JE_SEND_SHORT
-                                          );
+          JAWS_Event_Result const tmp_io_result ( bytes, JAWS_Event_Result::JE_ERROR, JAWS_Event_Result::JE_SEND_SHORT);
 
           if (completer)
+          {
             completer->input_complete (tmp_io_result, act);
+          }
 
           return;
         }
@@ -208,13 +194,12 @@ JAWS_Synch_IO::transmit ( ACE_HANDLE handle
       bytes += io_result.bytes ();
       if (io_result.status () != JAWS_Event_Result::JE_OK)
         {
-          JAWS_Event_Result tmp_io_result ( bytes
-                                          , JAWS_Event_Result::JE_ERROR
-                                          , JAWS_Event_Result::JE_SEND_SHORT
-                                          );
+          JAWS_Event_Result const tmp_io_result ( bytes, JAWS_Event_Result::JE_ERROR, JAWS_Event_Result::JE_SEND_SHORT);
 
           if (completer)
+          {
             completer->input_complete (tmp_io_result, act);
+          }
 
           return;
         }
@@ -222,25 +207,20 @@ JAWS_Synch_IO::transmit ( ACE_HANDLE handle
 
   if (len == 0)
     {
-      JAWS_Event_Result tmp_io_result ( bytes
-                                      , JAWS_Event_Result::JE_OK
-                                      , JAWS_Event_Result::JE_SEND_OK
-                                      );
+      JAWS_Event_Result const tmp_io_result ( bytes, JAWS_Event_Result::JE_OK, JAWS_Event_Result::JE_SEND_OK);
       io_result = tmp_io_result;
     }
   else
     {
-      JAWS_Event_Result tmp_io_result ( bytes
-                                      , JAWS_Event_Result::JE_ERROR
-                                      , JAWS_Event_Result::JE_SEND_SHORT
-                                      );
+      JAWS_Event_Result const tmp_io_result ( bytes, JAWS_Event_Result::JE_ERROR, JAWS_Event_Result::JE_SEND_SHORT);
       io_result = tmp_io_result;
     }
 
   if (completer)
+  {
     completer->input_complete (io_result, act);
+  }
 }
-
 
 void
 JAWS_Synch_IO::transmit ( ACE_HANDLE handle
@@ -248,8 +228,7 @@ JAWS_Synch_IO::transmit ( ACE_HANDLE handle
                         , JAWS_Event_Completer *completer
                         , void *act
                         , ACE_Message_Block *header
-                        , ACE_Message_Block *trailer
-                        )
+                        , ACE_Message_Block *trailer)
 {
   this->transmit ( handle
                  , source

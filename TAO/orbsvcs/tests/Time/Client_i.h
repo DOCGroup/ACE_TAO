@@ -1,16 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Client_i.h
+ *  @file Client_i.h
  *
- *  This class implements a simple CORBA client that accesses a Time Service
+ *  @brief This class implements a simple CORBA client that accesses a Time Service
  *  server.
  *
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "orbsvcs/TimeServiceC.h"
 #include "orbsvcs/Naming/Naming_Client.h"
@@ -27,11 +22,12 @@
 class Client_i
 {
 public:
-  /// Constructor.
   Client_i ();
-
-  /// Destructor.
   ~Client_i ();
+  Client_i (Client_i const &) = delete;
+  Client_i &operator= (Client_i const &) = delete;
+  Client_i (Client_i &&) = delete;
+  Client_i &operator= (Client_i &&) = delete;
 
   /// Execute client example code.
   int run ();
@@ -41,7 +37,7 @@ public:
 
   /**
    * This test throws an exception that the operation
-   * <secure_universal_time> has not been currently implemented in the
+   * @c secure_universal_time has not been currently implemented in the
    * given server.
    */
   void test_for_secure_universal_time ();
@@ -84,12 +80,12 @@ private:
   int shutdown_;
 
   /// Time Service Server object ptr.
-  CosTime::TimeService_var clerk_;
+  CosTime::TimeService_var clerk_ {};
 
   /// An instance of the name client used for resolving the Time
   /// Service object.
   TAO_Naming_Client my_name_client_;
 
   /// Remember our orb.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };

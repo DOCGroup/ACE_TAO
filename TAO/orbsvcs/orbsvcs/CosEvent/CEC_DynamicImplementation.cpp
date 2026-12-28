@@ -1,5 +1,5 @@
-// -*- C++ -*-
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/CosEvent/CEC_DynamicImplementation.h"
 #include "tao/DynamicInterface/Request.h"
 #include "tao/DynamicInterface/Unknown_User_Exception.h"
@@ -17,19 +17,17 @@ void
 TAO_CEC_DynamicImplementationServer::invoke (CORBA::ServerRequest_ptr request)
 {
   // Trap the _is_a request
-  if (ACE_OS::strcmp ("_is_a", request->operation () ) == 0)
+  if (std::strcmp ("_is_a", request->operation () ) == 0)
     {
       this->is_a (request);
     }
   else
     {
-      CORBA::NVList_ptr list;
-
-      // Get the operation paramter information from the IFR cache.
+      // Get the operation parameter information from the IFR cache.
       TAO_CEC_Operation_Params *oper_params =
         this->typed_event_channel_->find_from_ifr_cache (request->operation () );
 
-      if (oper_params == 0)
+      if (oper_params == nullptr)
         {
           if (TAO_debug_level >= 10)
             {
@@ -37,10 +35,12 @@ TAO_CEC_DynamicImplementationServer::invoke (CORBA::ServerRequest_ptr request)
                           ACE_TEXT ("***** Operation not found in IFR cache *****\n")));
             }
 
-          this->typed_event_channel_->create_list (0, list);
+          CORBA::NVList_var list;
+          this->typed_event_channel_->create_list (0, list.out ());
         }
       else
         {
+          CORBA::NVList_ptr list {};
           // Populate the NVList from the parameter information.
           this->typed_event_channel_->create_operation_list (oper_params, list);
 
@@ -48,7 +48,7 @@ TAO_CEC_DynamicImplementationServer::invoke (CORBA::ServerRequest_ptr request)
           request->arguments (list);
 
           // Populate the TypedEvent with the list and operation name.
-          TAO_CEC_TypedEvent typed_event (list, request->operation () );
+          TAO_CEC_TypedEvent const typed_event (list, request->operation () );
 
           // Pass the TypedEvent to the TypedProxyPushConsumer
           this->typed_pp_consumer_->invoke (typed_event);
@@ -57,7 +57,7 @@ TAO_CEC_DynamicImplementationServer::invoke (CORBA::ServerRequest_ptr request)
 }
 
 CORBA::RepositoryId
-TAO_CEC_DynamicImplementationServer::_primary_interface (const PortableServer::ObjectId &,
+TAO_CEC_DynamicImplementationServer::_primary_interface (PortableServer::ObjectId const &,
                                                          PortableServer::POA_ptr)
 {
   return CORBA::string_dup (repository_id_);
@@ -88,7 +88,7 @@ TAO_CEC_DynamicImplementationServer::is_a (CORBA::ServerRequest_ptr request)
   CORBA::NamedValue_ptr nv = list->item (0);
 
   CORBA::Any_ptr ap = nv->value ();
-  const char *value {};
+  char const *value {};
   *ap >>= value;
 
   if (TAO_debug_level >= 10)
@@ -98,7 +98,7 @@ TAO_CEC_DynamicImplementationServer::is_a (CORBA::ServerRequest_ptr request)
                   value));
     }
 
-  const char *object_id =
+  char const *object_id =
     CORBA::_tc_Object->id ();
 
   if (TAO_debug_level >= 10)
@@ -111,16 +111,16 @@ TAO_CEC_DynamicImplementationServer::is_a (CORBA::ServerRequest_ptr request)
                   object_id));
     }
 
-  CORBA::Boolean result = 0;
-  if (ACE_OS::strcmp (value, this->repository_id_) == 0
-      || ACE_OS::strcmp (value, object_id) == 0)
+  CORBA::Boolean result {};
+  if (std::strcmp (value, this->repository_id_) == 0
+      || std::strcmp (value, object_id) == 0)
     {
-      result = 1;
+      result = true;
     }
   else
     {
-      CORBA::ULong num = this->typed_event_channel_->number_of_base_interfaces ();
-      for (CORBA::ULong base=0; base<num; base++)
+      CORBA::ULong const num = this->typed_event_channel_->number_of_base_interfaces ();
+      for (CORBA::ULong base {}; base<num; base++)
         {
           if (TAO_debug_level >= 10)
             {
@@ -129,9 +129,9 @@ TAO_CEC_DynamicImplementationServer::is_a (CORBA::ServerRequest_ptr request)
                           this->typed_event_channel_->base_interfaces (base) ));
             }
 
-          if (ACE_OS::strcmp (value, this->typed_event_channel_->base_interfaces (base) ) == 0)
+          if (std::strcmp (value, this->typed_event_channel_->base_interfaces (base) ) == 0)
             {
-              result = 1;
+              result = true;
             }
         }
     }

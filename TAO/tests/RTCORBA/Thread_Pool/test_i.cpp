@@ -18,25 +18,27 @@ test_i::method (CORBA::Long client_id,
                 CORBA::Long iteration)
 {
   // Get the ORB_Core's TSS resources.
-  TAO_ORB_Core_TSS_Resources *tss =
-    this->orb_->orb_core ()->get_tss_resources ();
+  TAO_ORB_Core_TSS_Resources * const tss = this->orb_->orb_core ()->get_tss_resources ();
 
   /// Get the lane attribute in TSS.
-  TAO_Thread_Lane *lane =
-    static_cast <TAO_Thread_Lane *> (tss->lane_);
+  TAO_Thread_Lane * const lane = static_cast<TAO_Thread_Lane *> (tss->lane_);
 
   if (lane)
-    ACE_DEBUG ((LM_DEBUG,
-                "Request in thread %t (pool id = %d; lane id = %d) for client %d iteration %d\n",
-                lane->pool ().id (),
-                lane->id (),
-                client_id,
-                iteration));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Request in thread %t (pool id = %d; lane id = %d) for client %d iteration %d\n",
+                  lane->pool ().id (),
+                  lane->id (),
+                  client_id,
+                  iteration));
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                "Request in thread %t (default thread pool) for client %d iteration %d\n",
-                client_id,
-                iteration));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Request in thread %t (default thread pool) for client %d iteration %d\n",
+                  client_id,
+                  iteration));
+    }
 
   ACE_OS::sleep (this->nap_time_);
 

@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "Replicator.h"
 #include "Shared_Backing_Store.h"
 #include "tao/ORB_Core.h"
@@ -14,7 +15,7 @@ UPN_i::UPN_i (Replicator &owner)
 
 void
 UPN_i::notify_update (CORBA::ULongLong seq_num,
-                      const ImplementationRepository::UpdateInfoSeq& info)
+                      ImplementationRepository::UpdateInfoSeq const& info)
 {
   bool missed = false;
   CORBA::ULongLong expected = ++this->owner_.replica_seq_num_;
@@ -58,8 +59,6 @@ UPN_i::register_replica
   seq_num = this->owner_.seq_num_;
 }
 
-//---------------------------------------------------------------------------
-
 Replicator::Replicator (Shared_Backing_Store &repo, const Options& opts)
   : me_ (),
     peer_ (),
@@ -68,7 +67,7 @@ Replicator::Replicator (Shared_Backing_Store &repo, const Options& opts)
     repo_ (repo),
     prev_update_ (),
     orb_ (),
-    reactor_ (0),
+    reactor_ (nullptr),
     lock_ (),
     notified_ (false),
     to_send_ (10),
@@ -78,9 +77,7 @@ Replicator::Replicator (Shared_Backing_Store &repo, const Options& opts)
 {
 }
 
-Replicator::~Replicator()
-{
-}
+Replicator::~Replicator() = default;
 
 void
 Replicator::init_orb ()
@@ -100,8 +97,8 @@ Replicator::init_orb ()
     }
   else
     {
-      argv[6] = 0;
-      argv[7] = 0;
+      argv[6] = nullptr;
+      argv[7] = nullptr;
     }
   this->orb_ = CORBA::ORB_init (argc, argv, "replicator_orb");
   this->reactor_ = this->orb_->orb_core ()->reactor ();
@@ -133,7 +130,7 @@ Replicator::peer_available ()
 void
 Replicator::stop ()
 {
-  if (this->reactor_ == 0)
+  if (this->reactor_ == nullptr)
     {
       return;
     }
@@ -143,7 +140,7 @@ Replicator::stop ()
 int
 Replicator::svc ()
 {
-  if (this->reactor_ == 0)
+  if (this->reactor_ == nullptr)
     {
       return 0;
     }
@@ -151,7 +148,7 @@ Replicator::svc ()
     {
       this->orb_->run ();
     }
-  catch (const CORBA::SystemException &ex)
+  catch (CORBA::SystemException const &ex)
     {
       if (this->debug_ > 0)
         {
@@ -162,7 +159,6 @@ Replicator::svc ()
     }
   return 0;
 }
-
 
 int
 Replicator::handle_exception (ACE_HANDLE )
@@ -204,7 +200,7 @@ Replicator::handle_exception (ACE_HANDLE )
       mon.release ();
       this->peer_->notify_update (seq, payload);
     }
-  catch (const CORBA::Exception &)
+  catch (CORBA::Exception const &)
     {
       this->prev_update_.unbind_all ();
       this->peer_ =
@@ -214,9 +210,9 @@ Replicator::handle_exception (ACE_HANDLE )
 }
 
 void
-Replicator::send_access_state (const char *name, ImplementationRepository::AAM_Status state)
+Replicator::send_access_state (char const *name, ImplementationRepository::AAM_Status state)
 {
-  if (this->reactor_ == 0)
+  if (this->reactor_ == nullptr)
     {
       return;
     }
@@ -228,10 +224,10 @@ Replicator::send_access_state (const char *name, ImplementationRepository::AAM_S
 
   CORBA::Long len = this->to_send_.length ();
   bool found = false;
-  for (CORBA::Long i = 0; !found && i < len; i++)
+  for (CORBA::Long i {}; !found && i < len; i++)
     {
       if (this->to_send_[i].action._d () == ImplementationRepository::access &&
-          ACE_OS::strcmp (this->to_send_[i].name, name) == 0)
+          std::strcmp (this->to_send_[i].name, name) == 0)
         {
           found = true;
           this->to_send_[i].action.state
@@ -240,12 +236,14 @@ Replicator::send_access_state (const char *name, ImplementationRepository::AAM_S
     }
   if (!found && !prev)
     {
-      this->to_send_.length (len+1);
+      this->to_send_.length (len + 1);
       this->to_send_[len].name = CORBA::string_dup (name);
       this->to_send_[len].action.state (state);
     }
   if (this->notified_)
+  {
     return;
+  }
   this->notified_ = true;
   this->reactor_->notify (this);
 }
@@ -253,16 +251,16 @@ Replicator::send_access_state (const char *name, ImplementationRepository::AAM_S
 void
 Replicator::send_entity (ImplementationRepository::UpdateInfo &info)
 {
-  if (this->reactor_ == 0)
+  if (this->reactor_ == nullptr)
     {
       return;
     }
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
   CORBA::Long len = this->to_send_.length ();
   bool found = false;
-  for (CORBA::Long i = 0; !found && i < len; i++)
+  for (CORBA::Long i {}; !found && i < len; i++)
     {
-      if (ACE_OS::strcmp (this->to_send_[i].name, info.name) == 0)
+      if (std::strcmp (this->to_send_[i].name, info.name) == 0)
         {
           if (this->to_send_[i].action._d () == info.action._d ())
             {
@@ -314,11 +312,13 @@ Replicator::send_entity (ImplementationRepository::UpdateInfo &info)
     }
   if (!found)
     {
-      this->to_send_.length (len+1);
+      this->to_send_.length (len + 1);
       this->to_send_[len] = info;
     }
   if (this->notified_)
+  {
     return;
+  }
   this->notified_ = true;
   this->reactor_->notify (this);
 }
@@ -357,7 +357,7 @@ Replicator::send_registration (char *&imr_ior)
 }
 
 bool
-Replicator::init_peer (const ACE_CString &replica_ior_file)
+Replicator::init_peer (ACE_CString const &replica_ior_file)
 {
   if (this->debug_ > 1)
     {
@@ -386,7 +386,7 @@ Replicator::init_peer (const ACE_CString &replica_ior_file)
             UpdatePushNotification::_narrow (obj.in());
           non_exist = (this->peer_->_non_existent() == 1);
         }
-      catch (const CORBA::Exception& )
+      catch (CORBA::Exception const& )
         {
         }
 

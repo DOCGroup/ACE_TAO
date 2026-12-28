@@ -25,9 +25,7 @@ struct TAO_DynAny_i : virtual TAO_DynCommon, virtual DynamicAny::DynAny {
 struct TAO_DynValueCommon_i : virtual TAO_DynAny_i, virtual DynamicAny::DynValueCommon {
     ~TAO_DynValueCommon_i() override { ACE_DEBUG ((LM_DEBUG, ACE_TEXT("~TAO_DynValueCommon_i %@\n"), this)); }
 };
-// ============================================================
 // CreateDynAnyUtils<T>
-// ============================================================
 template<typename DA_IMPL>
 struct CreateDynAnyUtils {
     static DA_IMPL* create(bool trigger, int depth = 0) {
@@ -45,9 +43,7 @@ struct CreateDynAnyUtils {
         return guard.release();
     }
 };
-// ============================================================
 // TAO_DynValue_i
-// ============================================================
 struct TAO_DynValue_i : virtual DynamicAny::DynValue, virtual TAO_DynValueCommon_i {
     TAO_DynValue_i() { ACE_DEBUG ((LM_DEBUG, ACE_TEXT("TAO_DynValue_i ctor %@\n"), this)); }
     ~TAO_DynValue_i() override { ACE_DEBUG ((LM_DEBUG, ACE_TEXT("~TAO_DynValue_i dtor %@\n"), this)); }
@@ -72,7 +68,10 @@ struct TAO_DynValue_i : virtual DynamicAny::DynValue, virtual TAO_DynValueCommon
             cached->_add_ref();
             throw cached; // throw of the raw pointer
         }
-        if (!cached) cached = this;
+        if (!cached)
+          {
+            cached = this;
+          }
     }
     void _add_ref() { ACE_DEBUG ((LM_DEBUG, ACE_TEXT("    _add_ref on %@\n"), this)); }
 };
@@ -82,7 +81,7 @@ int run_main (int, ACE_TCHAR*[])
 {
   ACE_START_TEST (ACE_TEXT ("Compiler_Features_43_Test"));
 
-  int res = {};
+  int res {};
 
   TAO_DynValue_i::cached = nullptr;
   try

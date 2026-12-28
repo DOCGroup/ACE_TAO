@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   CEC_ProxyPushConsumer.h
- *
+ *  @file CEC_ProxyPushConsumer.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_PROXYPUSHCONSUMER_H
 #define TAO_CEC_PROXYPUSHCONSUMER_H
@@ -38,7 +32,7 @@ class TAO_CEC_ProxyPushSupplier;
  * remember that this class is used to communicate with a
  * PushSupplier, so, in effect, this is the ambassador for a
  * supplier inside the event channel.
- * = MEMORY MANAGEMENT
+ * @par Memory Management
  * The object commits suicide when disconnect_push_consumer() is
  * called.
  */
@@ -46,15 +40,18 @@ class TAO_Event_Serv_Export TAO_CEC_ProxyPushConsumer
   : public POA_CosEventChannelAdmin::ProxyPushConsumer
 {
 public:
-  typedef CosEventChannelAdmin::ProxyPushConsumer_ptr _ptr_type;
-  typedef CosEventChannelAdmin::ProxyPushConsumer_var _var_type;
+  using _ptr_type = CosEventChannelAdmin::ProxyPushConsumer_ptr;
+  using _var_type = CosEventChannelAdmin::ProxyPushConsumer_var;
 
-  /// constructor...
   TAO_CEC_ProxyPushConsumer (TAO_CEC_EventChannel* event_channel,
-                             const ACE_Time_Value &timeout);
+                             ACE_Time_Value const &timeout);
 
-  /// destructor...
-  virtual ~TAO_CEC_ProxyPushConsumer ();
+  ~TAO_CEC_ProxyPushConsumer () override;
+
+  TAO_CEC_ProxyPushConsumer (TAO_CEC_ProxyPushConsumer const &) = delete;
+  TAO_CEC_ProxyPushConsumer (TAO_CEC_ProxyPushConsumer &&) = delete;
+  TAO_CEC_ProxyPushConsumer &operator= (TAO_CEC_ProxyPushConsumer const &) = delete;
+  TAO_CEC_ProxyPushConsumer &operator= (TAO_CEC_ProxyPushConsumer &&) = delete;
 
   /// Activate in the POA
   virtual void activate (
@@ -84,17 +81,20 @@ public:
   CORBA::ULong _incr_refcnt ();
   CORBA::ULong _decr_refcnt ();
 
-  // = The CosEventChannelAdmin::ProxyPushConsumer methods...
-  virtual void connect_push_supplier (
-                CosEventComm::PushSupplier_ptr push_supplier);
-  virtual void push (const CORBA::Any& event);
-  virtual void disconnect_push_consumer ();
+  /// @name The CosEventChannelAdmin::ProxyPushConsumer methods
+  /// @{
+  void connect_push_supplier (CosEventComm::PushSupplier_ptr push_supplier) override;
+  void push (CORBA::Any const &event) override;
+  void disconnect_push_consumer () override;
 
-  // = The Servant methods
-  virtual PortableServer::POA_ptr _default_POA ();
-  virtual void _add_ref ();
-  virtual void _remove_ref ();
+  /// @}
+  /// @name The Servant methods
+  /// @{
+  PortableServer::POA_ptr _default_POA () override;
+  void _add_ref () override;
+  void _remove_ref () override;
 
+  /// @}
 protected:
   /// Set the supplier, used by some implementations to change the
   /// policies used when invoking operations on the supplier.
@@ -102,8 +102,8 @@ protected:
   void supplier_i (CosEventComm::PushSupplier_ptr supplier);
 
   friend class TAO_CEC_ProxyPushConsumer_Guard;
-  // The guard needs access to the following protected methods.
 
+  /// The guard needs access to the following protected methods.
   /// The private version (without locking) of is_connected().
   CORBA::Boolean is_connected_i () const;
 
@@ -117,12 +117,12 @@ protected:
 
 private:
   /// The supplier admin, used for activation and memory management.
-  TAO_CEC_EventChannel* event_channel_;
+  TAO_CEC_EventChannel* event_channel_ {};
 
   ACE_Time_Value timeout_;
 
   /// The locking strategy.
-  ACE_Lock* lock_;
+  ACE_Lock* lock_ {};
 
   /// The reference count.
   CORBA::ULong refcount_;
@@ -136,13 +136,11 @@ private:
 
   /// If the flag is true then we are connected, notice that the
   /// supplier can be nil.
-  bool connected_;
+  bool connected_ {};
 
   /// Store the default POA.
   PortableServer::POA_var default_POA_;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_CEC_ProxyPushConsumer_Guard
@@ -157,14 +155,17 @@ private:
 class TAO_Event_Serv_Export TAO_CEC_ProxyPushConsumer_Guard
 {
 public:
-  /// Constructor
   TAO_CEC_ProxyPushConsumer_Guard (ACE_Lock *lock,
                                    CORBA::ULong &refcount,
                                    TAO_CEC_EventChannel *ec,
                                    TAO_CEC_ProxyPushConsumer *proxy);
 
-  /// Destructor
   ~TAO_CEC_ProxyPushConsumer_Guard ();
+
+  TAO_CEC_ProxyPushConsumer_Guard (TAO_CEC_ProxyPushConsumer_Guard const &) = delete;
+  TAO_CEC_ProxyPushConsumer_Guard (TAO_CEC_ProxyPushConsumer_Guard &&) = delete;
+  TAO_CEC_ProxyPushConsumer_Guard &operator= (TAO_CEC_ProxyPushConsumer_Guard const &) = delete;
+  TAO_CEC_ProxyPushConsumer_Guard &operator= (TAO_CEC_ProxyPushConsumer_Guard &&) = delete;
 
   /// Returns true if the reference count successfully acquired
   bool locked () const;
@@ -184,7 +185,7 @@ private:
 
   /// This flag is set to true if the reference count was successfully
   /// acquired.
-  bool locked_;
+  bool locked_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

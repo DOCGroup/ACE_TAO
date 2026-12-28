@@ -138,9 +138,6 @@
 
 #define ACE_HAS_CONSISTENT_SIGNAL_PROTOTYPES
 
-// Optimize ACE_Handle_Set for select().
-#define ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT
-
 // ONLY define this if you have config'd multicast into a 2.0.34 or
 // prior kernel.  It is enabled by default in 2.0.35 kernels.
 #if !defined (ACE_HAS_IP_MULTICAST)
@@ -234,7 +231,8 @@
 #define ACE_HAS_RECURSIVE_MUTEXES
 #define ACE_HAS_THREAD_SPECIFIC_STORAGE
 #define ACE_HAS_RECURSIVE_THR_EXIT_SEMANTICS
-#define ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R
+#define ACE_HAS_2_PARAM_ASCTIME_R
+#define ACE_HAS_2_PARAM_CTIME_R
 #define ACE_HAS_REENTRANT_FUNCTIONS
 
 #include /**/ "ace/post.h"

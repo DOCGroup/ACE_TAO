@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   SSLIOP_Current_Impl.h
- *
+ *  @file SSLIOP_Current_Impl.h
  *  @author Ossama Othman <ossama@uci.edu>
  */
-// ===================================================================
 
 #ifndef TAO_SSLIOP_CURRENT_IMPL_H
 #define TAO_SSLIOP_CURRENT_IMPL_H
@@ -43,19 +38,20 @@ namespace TAO
     class Current_Impl : public TAO::SL3::SecurityCurrent_Impl
     {
     public:
-      /// Constructor.
+      Current_Impl (const Current_Impl &) = delete;
+      void operator= (const Current_Impl &) = delete;
       Current_Impl ();
-
-      /// Destructor
-      ~Current_Impl ();
+      ~Current_Impl () override;
+      Current_Impl (Current_Impl &&) = delete;
+      Current_Impl &operator= (Current_Impl &&) = delete;
 
       /// Implementation of the SSLIOP-specific
       /// SecurityLevel3::client_credentials() method.
-      virtual SecurityLevel3::ClientCredentials_ptr client_credentials ();
+      SecurityLevel3::ClientCredentials_ptr client_credentials () override;
 
       /// Implementation of the SSLIOP-specific
       /// SecurityLevel3::request_is_local() method.
-      virtual CORBA::Boolean request_is_local ();
+      CORBA::Boolean request_is_local () override;
 
       /// Return the SSL peer certificate associated with the
       /// current request as an octet sequence, i.e. a DER encoded
@@ -74,15 +70,11 @@ namespace TAO
 
     protected:
       /// Return the unique tag that identifies the concrete subclass.
-      virtual CORBA::ULong tag () const;
-
-    private:
-      Current_Impl (const Current_Impl &) = delete;
-      void operator= (const Current_Impl &) = delete;
+      CORBA::ULong tag () const override;
 
     private:
       /// The SSL session state corresponding to the current upcall.
-      SSL *ssl_;
+      SSL *ssl_ {};
     };
   }  // End SSLIOP namespace.
 }  // End TAO namespace.

@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    array_cs.cpp
- *
- *  Visitor for code generation of Arrays in the client stubs
- *
+ *  @file array_cs.cpp
+ *  @brief Visitor for code generation of Arrays in the client stubs
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "array.h"
+
+#include <string>
 
 be_visitor_array_cs::be_visitor_array_cs (be_visitor_context *ctx)
   : be_visitor_array (ctx)
@@ -25,7 +22,7 @@ int be_visitor_array_cs::visit_array (be_array *node)
     }
 
   TAO_OutStream *os = this->ctx_->stream ();
-  ACE_CDR::ULong i;
+  size_t i;
   this->ctx_->node (node);
 
   // Retrieve the type.
@@ -41,22 +38,16 @@ int be_visitor_array_cs::visit_array (be_array *node)
     }
 
   // To hold the full and local.
-  char fname [NAMEBUFSIZE];
-  char lname [NAMEBUFSIZE];
-  ACE_OS::memset (fname,
-                  '\0',
-                  NAMEBUFSIZE);
-  ACE_OS::memset (lname,
-                  '\0',
-                  NAMEBUFSIZE);
+  std::string const& local_name =
+    node->local_name ()->get_string ();
+  std::string fname;
+  std::string lname;
 
   if (this->ctx_->tdef ())
     {
       // Typedefed node.
-      ACE_OS::sprintf (fname, "%s",
-                       node->full_name ());
-      ACE_OS::sprintf (lname, "%s",
-                       node->local_name ()->get_string ());
+      fname = node->full_name ();
+      lname = local_name;
     }
   else
     {
@@ -67,22 +58,18 @@ int be_visitor_array_cs::visit_array (be_array *node)
         {
           be_decl *parent =
             dynamic_cast<be_scope*> (node->defined_in ())->decl ();
-          ACE_OS::sprintf (fname,
-                           "%s::_%s",
-                           parent->full_name (),
-                           node->local_name ()->get_string ());
-          ACE_OS::sprintf (lname,
-                           "_%s",
-                           node->local_name ()->get_string ());
+          fname = parent->full_name ();
+          fname += "::_";
+          fname += local_name;
+          lname = "_";
+          lname += local_name;
         }
       else
         {
-          ACE_OS::sprintf (fname,
-                           "_%s",
-                           node->full_name ());
-          ACE_OS::sprintf (lname,
-                           "_%s",
-                           node->local_name ()->get_string ());
+          fname = "_";
+          fname += node->full_name ();
+          lname = "_";
+          lname += local_name;
         }
     }
 
@@ -90,8 +77,8 @@ int be_visitor_array_cs::visit_array (be_array *node)
 
   // dup method.
   *os << fname << "_slice *" << be_nl
-      << fname << "_dup (const " << fname
-      << "_slice *_tao_src_array)" << be_nl;
+      << fname << "_dup (" << fname
+      << "_slice const *_tao_src_array)" << be_nl;
   *os << "{" << be_idt_nl;
   *os << fname << "_slice *_tao_dup_array = "
       << fname << "_alloc ();" << be_nl << be_nl;
@@ -143,18 +130,18 @@ int be_visitor_array_cs::visit_array (be_array *node)
   *os << "void" << be_nl;
   *os << fname << "_copy (" << be_idt << be_idt_nl
       << fname << "_slice * _tao_to," << be_nl
-      << "const " << fname << "_slice *_tao_from)" << be_uidt
+      << fname << "_slice const *_tao_from)" << be_uidt
       << be_uidt_nl;
   *os << "{" << be_idt_nl;
   *os << "// Copy each individual element." << be_nl;
 
-  ACE_CDR::ULong ndims = node->n_dims ();
+  size_t const ndims = node->n_dims ();
 
   // Generate nested loops for as many dimensions as there are.
   for (i = 0; i < ndims; ++i)
     {
       // Retrieve the ith dimension value.
-      AST_Expression *expr = node->dims ()[i];
+      AST_Expression *expr = node->dims ()[i].get ();
 
       if ((expr == nullptr) || ((expr != nullptr) && (expr->ev () == nullptr)))
         {
@@ -184,7 +171,7 @@ int be_visitor_array_cs::visit_array (be_array *node)
 
   // Now generate code such that every element of the array gets assigned
   // inside the innermost level of the  nested loops generated above.
-  be_array *primitive_type = nullptr;
+  be_array *primitive_type {};
 
   if (bt->node_type () == AST_Decl::NT_typedef)
     {
@@ -268,7 +255,7 @@ int be_visitor_array_cs::visit_array (be_array *node)
 
   *os << be_uidt_nl << "}";
 
-  AST_Decl::NodeType nt = bt->node_type ();
+  AST_Decl::NodeType const nt = bt->node_type ();
 
   // If we contain an anonymous sequence,
   // generate code for the sequence here.
@@ -292,7 +279,7 @@ int be_visitor_array_cs::visit_array (be_array *node)
   if (this->ctx_->alias () == nullptr // Not a typedef.
       && bt->is_child (this->ctx_->scope ()->decl ()))
     {
-      int status = 0;
+      int status {};
       be_visitor_context ctx (*this->ctx_);
 
       switch (nt)

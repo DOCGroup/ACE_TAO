@@ -1,30 +1,25 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    server.cpp
- *
- *  C++ server side for testing interoperability with wchar data.
- *
+ *  @file server.cpp
+ *  @brief C++ server side for testing interoperability with wchar data.
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
 
 #include "interop_wchar_i.h"
 #include "ace/Get_Opt.h"
 #include "ace/Argv_Type_Converter.h"
+#include <memory>
 #if defined (TAO_EXPLICIT_NEGOTIATE_CODESETS)
 #include "tao/Codeset/Codeset.h"
 #endif /* TAO_EXPLICIT_NEGOTIATE_CODESETS */
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("IOR");
-int verbose = 0;
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("IOR");
+int verbose {};
 
 int
-parse_args (int argc, ACE_TCHAR* argv[])
+parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:v"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -50,30 +45,33 @@ parse_args (int argc, ACE_TCHAR* argv[])
 }
 
 int
-ACE_TMAIN( int argc, ACE_TCHAR *argv[] )
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Argv_Type_Converter command_line(argc, argv);
+  ACE_Argv_Type_Converter const command_line (argc, argv);
 
 #if (!defined ACE_HAS_WCHAR) && (!defined ACE_HAS_XPG4_MULTIBYTE_CHAR)
   // the run_test script looks for the ior file. By touching it here, the
   // script can run at full speed, rather than timing out waiting for a
   // file that will never come.
-  FILE *output_file = ACE_OS::fopen (ior_output_file, ACE_TEXT("w"));
-  if (output_file == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("Cannot open output file ")
-                       ACE_TEXT("for writing IOR: %s"),
-                       ior_output_file),
-                      1);
-  ACE_OS::fprintf (output_file, "no ior\n");
-  ACE_OS::fclose (output_file);
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+      ACE_OS::fopen (ior_output_file, ACE_TEXT ("w")), &ACE_OS::fclose);
+    if (!output_file)
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT("Cannot open output file ")
+                           ACE_TEXT("for writing IOR: %s"),
+                           ior_output_file),
+                          1);
+      }
+    ACE_OS::fprintf (output_file.get (), "no ior\n");
+  }
   ACE_ERROR_RETURN ((LM_ERROR,"This test requires wchar support\n"),0);
 #else
   try
     {
         // Initialize orb
-        CORBA::ORB_var orb =
-          CORBA::ORB_init(argc, argv);
+        CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
         if (parse_args(argc, argv))
           {
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -92,38 +90,40 @@ ACE_TMAIN( int argc, ACE_TCHAR *argv[] )
           poa->the_POAManager( );
 
         // Activate POA Manager
-        mgr->activate( );
+        mgr->activate ();
 
         // Create an object
-        interop_WChar_Passer_i servant(orb.in(), verbose);
+        interop_WChar_Passer_i servant (orb.in (), verbose);
 
         // Register the servant with the RootPOA, obtain its object
         // reference, stringify it, and write it to a file.
-        obj = poa->servant_to_reference(&servant);
+        obj = poa->servant_to_reference(std::addressof (servant));
 
         CORBA::String_var str =
           orb->object_to_string( obj.in());
 
-        FILE *output_file = ACE_OS::fopen (ior_output_file, ACE_TEXT("w"));
-        if (output_file == 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT("Cannot open output file ")
-                             ACE_TEXT("for writing IOR: %s"),
-                            ior_output_file),
-                            1);
-        ACE_OS::fprintf (output_file, "%s", str.in ());
-        ACE_OS::fclose (output_file);
+        {
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+            ACE_OS::fopen (ior_output_file, ACE_TEXT("w")), &ACE_OS::fclose);
+          if (!output_file)
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT("Cannot open output file ")
+                               ACE_TEXT("for writing IOR: %s"),
+                              ior_output_file),
+                              1);
+          ACE_OS::fprintf (output_file.get (), "%s", str.in ());
+        }
 
         // Accept requests
-        orb->run( );
-        orb->destroy( );
+        orb->run ();
+        orb->destroy ();
       }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception ("uncaught exception");
         return 1;
       }
 
-    return 0;
+  return 0;
 #endif /* ACE_HAS_WCHAR */
 }

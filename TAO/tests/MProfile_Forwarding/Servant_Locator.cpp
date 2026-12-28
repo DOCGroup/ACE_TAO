@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file     Servant_Locator.cpp
+ *  @file Servant_Locator.cpp
  *
- *   Implementation of MyFooServantLocator class , used with a POA
+ *   @brief Implementation of MyFooServantLocator class , used with a POA
  *   having a NON_RETAIN policy.
  *
  *  @author  Irfan Pyarali  Michael Kircher
  */
-//=============================================================================
-
 
 #include "Servant_Locator.h"
 #include "ace/Log_Msg.h"
@@ -21,29 +17,24 @@ Servant_Locator::Servant_Locator (CORBA::ORB_ptr orb_ptr)
 {
 }
 
-Servant_Locator::~Servant_Locator ()
-{
-}
-
 
 PortableServer::Servant
 Servant_Locator::preinvoke (const PortableServer::ObjectId &oid,
                             PortableServer::POA_ptr /* poa_ptr */,
-                            const char * /*operation*/,
+                            char const */*operation*/,
                             PortableServer::ServantLocator::Cookie & /* cookie */)
 {
-  CORBA::String_var s = PortableServer::ObjectId_to_string (oid);
+  CORBA::String_var const s = PortableServer::ObjectId_to_string (oid);
 
   ACE_DEBUG ((LM_DEBUG,
               "The OID is <%s>\n", s.in ()));
-  if (ACE_OS::strstr (s.in (), "Simple_Server") == 0)
+  if (ACE_OS::strstr (s.in (), "Simple_Server") == nullptr)
     {
       throw CORBA::OBJECT_NOT_EXIST ();
     }
 
   // Combined IOR stuff
-  Simple_Server_var server =
-    Simple_Server::_narrow (this->objref_.in ());
+  Simple_Server_var const server = Simple_Server::_narrow (this->objref_.in ());
 
   ACE_DEBUG ((LM_DEBUG,
               "Got the narrowed secondary server too...\n"));
@@ -58,8 +49,8 @@ Servant_Locator::preinvoke (const PortableServer::ObjectId &oid,
 
 void
 Servant_Locator::postinvoke (const PortableServer::ObjectId &,
-                             PortableServer::POA_ptr ,
-                             const char *,
+                             PortableServer::POA_ptr,
+                             char const *,
                              PortableServer::ServantLocator::Cookie ,
                              PortableServer::Servant)
 {

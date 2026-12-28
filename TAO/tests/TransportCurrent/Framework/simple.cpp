@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/ORB.h"
 #include "tao/Object.h"
 
@@ -8,23 +7,23 @@
 int
 testCurrentORBInitializer (int argc, ACE_TCHAR *argv[])
 {
-  CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+  CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-  if (orb.in () == 0)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Unable to create orb\n")), -1);
+  if (orb.in () == nullptr)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Unable to create orb\n")), -1);
+    }
 
   CORBA::Object_var obj =
     orb->resolve_initial_references ("TAO::Transport::Current");
 
-  if (obj.in () == 0)
+  if (obj.in () == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Unable to get the Transport Current\n")), -1);
-
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("testCurrentORBInitializer: OK\n")));
   return 0;
 }
-
 
 int
 testCurrentLoader (int, char *[])
@@ -58,8 +57,8 @@ testCurrentLoader (int, char *[])
                                            ""));
           ACE_ASSERT (ret == 0);
 
-          factory = ACE_Dynamic_Service<ACE_Service_Object>::instance
-            (ACE_TEXT ("TAO_Transport_Current_Loader"));
+      factory = ACE_Dynamic_Service<ACE_Service_Object>::instance
+        (ACE_TEXT ("TAO_Transport_Current_Loader"));
 
 #endif /* !TAO_AS_STATIC_LIBS */
         }
@@ -69,7 +68,6 @@ testCurrentLoader (int, char *[])
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("testCurrentLoader: OK\n")));
   return 0;
 }
-
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

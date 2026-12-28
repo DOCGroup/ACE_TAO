@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Activator_Options.cpp
- *
+ *  @file Activator_Options.cpp
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
 #include "Activator_Options.h"
 
 #include "ace/Arg_Shifter.h"
@@ -14,7 +11,7 @@
 #if defined (ACE_WIN32)
 static const HKEY SERVICE_REG_ROOT = HKEY_LOCAL_MACHINE;
 // This string must agree with the one used in Activator_NT_Service.h
-static const ACE_TCHAR *SERVICE_REG_PATH =
+static ACE_TCHAR const *SERVICE_REG_PATH =
   ACE_TEXT ("SYSTEM\\CurrentControlSet\\Services\\TAOImRActivator\\Parameters");
 #endif /* ACE_WIN32 */
 
@@ -208,13 +205,13 @@ Activator_Options::init (int argc, ACE_TCHAR *argv[])
 {
   // Make an initial pass through and grab the arguments that we recognize.
   // This may also run the commands to install or remove the nt service.
-  int result = this->parse_args (argc, argv);
+  int const result = this->parse_args (argc, argv);
   if (result != 0)
     {
       return result;
     }
 
-  for (int i = 0; i < argc; ++i)
+  for (int i {}; i < argc; ++i)
     {
       this->cmdline_ += ACE_CString (ACE_TEXT_ALWAYS_CHAR(argv[i])) + ACE_CString (" ");
     }
@@ -362,25 +359,25 @@ Activator_Options::load_registry_options ()
       this->name_ = ACE_TEXT_ALWAYS_CHAR(tmpstr);
     }
 
-  DWORD tmpint = 0;
-  sz = sizeof(tmpint);
-  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT("NotifyImR"), 0, &type,
-    (LPBYTE) &tmpint , &sz);
+  DWORD tmpint {};
+  sz = sizeof (tmpint);
+  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("NotifyImR"), 0, &type,
+    reinterpret_cast<LPBYTE> (&tmpint), &sz);
   if (err == ERROR_SUCCESS)
     {
       ACE_ASSERT (type == REG_DWORD);
     }
   this->notify_imr_ = tmpint != 0;
 
-  err = ACE_TEXT_RegQueryValueEx(key, ACE_TEXT("EnvBufLen"), 0, &type,
-    (LPBYTE) &tmpint , &sz);
+  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("EnvBufLen"), 0, &type,
+    reinterpret_cast<LPBYTE> (&tmpint), &sz);
   if (err == ERROR_SUCCESS) {
     ACE_ASSERT(type == REG_DWORD);
   }
   this->env_buf_len_ = tmpint;
 
-  err = ACE_TEXT_RegQueryValueEx(key, ACE_TEXT("MaxEnvArgs"), 0, &type,
-    (LPBYTE) &tmpint , &sz);
+  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("MaxEnvArgs"), 0, &type,
+    reinterpret_cast<LPBYTE> (&tmpint), &sz);
   if (err == ERROR_SUCCESS) {
     ACE_ASSERT(type == REG_DWORD);
   }
@@ -416,7 +413,7 @@ Activator_Options::debug () const
   return this->debug_;
 }
 
-const ACE_TString&
+ACE_TString const&
 Activator_Options::ior_filename () const
 {
   return this->ior_output_file_;
@@ -428,13 +425,13 @@ Activator_Options::service_command () const
   return this->service_command_;
 }
 
-const char*
+char const*
 Activator_Options::cmdline () const
 {
   return this->cmdline_.c_str ();
 }
 
-const ACE_CString&
+ACE_CString const&
 Activator_Options::name () const
 {
   return this->name_;

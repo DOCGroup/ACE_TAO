@@ -13,14 +13,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_RT_ORB_Loader::TAO_RT_ORB_Loader ()
-  : initialized_ (false)
-{
-}
-
-TAO_RT_ORB_Loader::~TAO_RT_ORB_Loader ()
-{
-}
+TAO_RT_ORB_Loader::~TAO_RT_ORB_Loader () = default;
 
 int
 TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
@@ -29,11 +22,13 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
 
   // Only allow initialization once.
   if (this->initialized_)
+  {
     return 0;
+  }
 
   this->initialized_ = true;
 
-  ACE_Service_Gestalt *gestalt = ACE_Service_Config::current ();
+  ACE_Service_Gestalt * const gestalt = ACE_Service_Config::current ();
 
   ACE_Service_Object * const rt_loader =
     ACE_Dynamic_Service<ACE_Service_Object>::instance (
@@ -41,7 +36,7 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
       "RT_ORB_Loader",
       true);
 
-  if (rt_loader != 0 && rt_loader != this)
+  if (rt_loader != nullptr && rt_loader != this)
     {
       return rt_loader->init (argc, argv);
     }
@@ -55,7 +50,7 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
   long sched_policy = THR_SCHED_DEFAULT;
   long scope_policy = THR_SCOPE_PROCESS;
   int curarg = 0;
-  ACE_Time_Value dynamic_thread_time;
+  ACE_Time_Value dynamic_thread_time {};
   TAO_RT_ORBInitializer::TAO_RTCORBA_DT_LifeSpan lifespan = TAO_RT_ORBInitializer::TAO_RTCORBA_DT_INFINITIVE;
 
   ACE_Arg_Shifter arg_shifter (argc, argv);
@@ -63,34 +58,42 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
   // Parse any service configurator parameters.
   while (arg_shifter.is_anything_left ())
     {
-      const ACE_TCHAR *current_arg = 0;
+      ACE_TCHAR const *current_arg {};
       if (0 != (current_arg = arg_shifter.get_the_parameter
                   (ACE_TEXT("-ORBPriorityMapping"))))
         {
-          const ACE_TCHAR *name = current_arg;
+          ACE_TCHAR const * const name = current_arg;
           if (ACE_OS::strcasecmp (name,
                                   ACE_TEXT("continuous")) == 0)
-            priority_mapping_type =
-              TAO_RT_ORBInitializer::TAO_PRIORITY_MAPPING_CONTINUOUS;
+            {
+              priority_mapping_type =
+                TAO_RT_ORBInitializer::TAO_PRIORITY_MAPPING_CONTINUOUS;
+            }
           else if (ACE_OS::strcasecmp (name,
                                        ACE_TEXT("linear")) == 0)
-            priority_mapping_type =
-              TAO_RT_ORBInitializer::TAO_PRIORITY_MAPPING_LINEAR;
+            {
+              priority_mapping_type =
+                TAO_RT_ORBInitializer::TAO_PRIORITY_MAPPING_LINEAR;
+            }
           else if (ACE_OS::strcasecmp (name,
                                        ACE_TEXT("direct")) == 0)
-            priority_mapping_type =
-              TAO_RT_ORBInitializer::TAO_PRIORITY_MAPPING_DIRECT;
+            {
+              priority_mapping_type =
+                TAO_RT_ORBInitializer::TAO_PRIORITY_MAPPING_DIRECT;
+            }
           else
-            TAOLIB_DEBUG ((LM_DEBUG,
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
                         ACE_TEXT("RT_ORB_Loader - unknown argument")
                         ACE_TEXT(" <%s> for -ORBPriorityMapping\n"),
                         name));
+            }
           arg_shifter.consume_arg ();
         }
       else if (0 != (current_arg = arg_shifter.get_the_parameter
                                  (ACE_TEXT("-ORBSchedPolicy"))))
         {
-          const ACE_TCHAR *name = current_arg;
+          ACE_TCHAR const * const name = current_arg;
           if (ACE_OS::strcasecmp (name,
                                   ACE_TEXT("SCHED_OTHER")) == 0)
             {
@@ -110,43 +113,53 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
               sched_policy = THR_SCHED_RR;
             }
           else
-            TAOLIB_DEBUG ((LM_DEBUG,
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
                         ACE_TEXT("RT_ORB_Loader - unknown argument")
                         ACE_TEXT(" <%s> for -ORBSchedPolicy\n"),
                         name));
+            }
           arg_shifter.consume_arg ();
         }
       else if (0 != (current_arg = arg_shifter.get_the_parameter
                                  (ACE_TEXT("-ORBScopePolicy"))))
         {
-          const ACE_TCHAR *name = current_arg;
+          ACE_TCHAR const * const name = current_arg;
           if (ACE_OS::strcasecmp (name,
                                   ACE_TEXT("SYSTEM")) == 0)
-            scope_policy = THR_SCOPE_SYSTEM;
+            {
+              scope_policy = THR_SCOPE_SYSTEM;
+            }
           else if (ACE_OS::strcasecmp (name,
                                        ACE_TEXT("PROCESS")) == 0)
-            scope_policy = THR_SCOPE_PROCESS;
+            {
+              scope_policy = THR_SCOPE_PROCESS;
+            }
           else
-            TAOLIB_DEBUG ((LM_DEBUG,
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
                         ACE_TEXT("RT_ORB_Loader - unknown argument")
                         ACE_TEXT(" <%s> for -ORBScopePolicy\n"),
                         name));
+            }
           arg_shifter.consume_arg ();
         }
       else if (0 != (current_arg = arg_shifter.get_the_parameter
                                  (ACE_TEXT("-RTORBNetworkPriorityMapping"))))
         {
-          const ACE_TCHAR *name = current_arg;
+          ACE_TCHAR const * const name = current_arg;
           if (ACE_OS::strcasecmp (name,
                                   ACE_TEXT("linear")) == 0)
+            {
               network_priority_mapping_type =
                 TAO_RT_ORBInitializer::TAO_NETWORK_PRIORITY_MAPPING_LINEAR;
+            }
           arg_shifter.consume_arg ();
         }
       else if (0 != (current_arg = arg_shifter.get_the_parameter
                                    (ACE_TEXT("-RTORBDynamicThreadIdleTimeout"))))
         {
-          const ACE_TCHAR *name = current_arg;
+          ACE_TCHAR const * const name = current_arg;
           int const timeout = ACE_OS::atoi (name);
           dynamic_thread_time = ACE_Time_Value (0, timeout);
           lifespan = TAO_RT_ORBInitializer::TAO_RTCORBA_DT_IDLE;
@@ -155,7 +168,7 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
       else if (0 != (current_arg = arg_shifter.get_the_parameter
                                    (ACE_TEXT("-RTORBDynamicThreadRunTime"))))
         {
-          const ACE_TCHAR *name = current_arg;
+          ACE_TCHAR const * const name = current_arg;
           int const timeout = ACE_OS::atoi (name);
           dynamic_thread_time = ACE_Time_Value (0, timeout);
           lifespan = TAO_RT_ORBInitializer::TAO_RTCORBA_DT_FIXED;
@@ -200,7 +213,7 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
     }
-  catch (const ::CORBA::Exception& ex)
+  catch (::CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Unexpected exception caught while "
@@ -210,7 +223,6 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
 
   return 0;
 }
-
 
 /////////////////////////////////////////////////////////////////////
 

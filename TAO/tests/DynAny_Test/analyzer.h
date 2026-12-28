@@ -1,15 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    analyzer.h
+ *  @file analyzer.h
  *
- *  This file contains a DynAny analyzer that dumps the contents of a DynAny
+ *  @brief This file contains a DynAny analyzer that dumps the contents of a DynAny
  *  to the ace logging using ACE_DEBUG.
  *
  *  @author  Johnny Willemsen  (jwillemsen@remedy.nl)
  */
-//=============================================================================
 
 #ifndef ANALYZER_H
 #define ANALYZER_H
@@ -23,11 +19,15 @@ class DynAnyAnalyzer
 public:
   DynAnyAnalyzer (CORBA::ORB_ptr orb,
                   DynamicAny::DynAnyFactory_ptr dynany_factory,
-                  int debug);
+                  bool debug);
 
   void tab (int t);
 
-  ~DynAnyAnalyzer ();
+  ~DynAnyAnalyzer () = default;
+  DynAnyAnalyzer (DynAnyAnalyzer const&) = delete;
+  DynAnyAnalyzer (DynAnyAnalyzer&&) = delete;
+  DynAnyAnalyzer& operator= (DynAnyAnalyzer const&) = delete;
+  DynAnyAnalyzer& operator= (DynAnyAnalyzer&&) = delete;
 
   void resetTab ();
 
@@ -39,9 +39,8 @@ public:
 private:
   CORBA::ORB_var orb_;
   DynamicAny::DynAnyFactory_var dynany_factory_;
-  int level_;
-  int debug_;
+  int level_ {};
+  bool debug_ {};
 };
-
 
 #endif // ANALYZER_H

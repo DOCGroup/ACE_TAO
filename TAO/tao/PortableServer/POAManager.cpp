@@ -15,29 +15,28 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO_POA_Manager::TAO_POA_Manager (
   TAO_Object_Adapter &object_adapter,
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
-  const char * id,
+  char const *id,
   const ::CORBA::PolicyList &policies,
   PortableServer::POAManagerFactory_ptr poa_manager_factory)
 #else
-  const char * id)
+  char const *id)
 #endif
   : state_ (PortableServer::POAManager::HOLDING),
     lock_ (object_adapter.lock ()),
     poa_collection_ (),
     object_adapter_ (object_adapter),
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
-    id_ (id == 0 ? this->generate_manager_id () : CORBA::string_dup (id)),
+    id_ (id == nullptr ? this->generate_manager_id () : CORBA::string_dup (id)),
     poa_manager_factory_ (* dynamic_cast <TAO_POAManager_Factory*> (poa_manager_factory)),
     policies_ (policies)
 {
   poa_manager_factory_._add_ref ();
 }
 #else
-    id_ (id == 0 ? this->generate_manager_id () : CORBA::string_dup (id))
+    id_ (id == nullptr ? this->generate_manager_id () : CORBA::string_dup (id))
 {
 }
 #endif
-
 
 TAO_POA_Manager::~TAO_POA_Manager ()
 {
@@ -71,8 +70,8 @@ TAO_POA_Manager::activate_i ()
       // strategy to launch the dispatching threads.
 
       for (POA_COLLECTION::iterator iterator = this->poa_collection_.begin ();
-       iterator != this->poa_collection_.end ();
-       ++iterator)
+           iterator != this->poa_collection_.end ();
+           ++iterator)
         {
           (*iterator)->poa_activated_hook ();
         }
@@ -153,8 +152,7 @@ TAO_POA_Manager::deactivate_i (CORBA::Boolean etherealize_objects,
 void
 TAO_POA_Manager::adapter_manager_state_changed (PortableServer::POAManager::State state)
 {
-  PortableInterceptor::AdapterState adapter_state =
-    static_cast<PortableInterceptor::AdapterState> (state);
+  PortableInterceptor::AdapterState const adapter_state = static_cast<PortableInterceptor::AdapterState> (state);
 
   TAO_IORInterceptor_Adapter *ior_adapter =
     this->object_adapter_.orb_core ().ior_interceptor_adapter ();
@@ -166,7 +164,7 @@ TAO_POA_Manager::adapter_manager_state_changed (PortableServer::POAManager::Stat
     }
 }
 
-#if (TAO_HAS_MINIMUM_POA == 0)
+#if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
 
 void
 TAO_POA_Manager::hold_requests_i (CORBA::Boolean wait_for_completion)
@@ -269,7 +267,7 @@ TAO_POA_Manager::discard_requests_i (CORBA::Boolean wait_for_completion)
   this->adapter_manager_state_changed (this->state_);
 }
 
-#endif /* TAO_HAS_MINIMUM_POA == 0 */
+#endif /* TAO_HAS_MINIMUM_POA == 0 && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO) */
 
 int
 TAO_POA_Manager::remove_poa (TAO_Root_POA *poa)

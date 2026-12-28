@@ -84,7 +84,9 @@ ACE_Reactor::~ACE_Reactor ()
 {
   this->implementation ()->close ();
   if (this->delete_implementation_)
+  {
     delete this->implementation ();
+  }
 }
 
 // Process-wide ACE_Reactor.
@@ -133,7 +135,9 @@ ACE_Reactor::instance (ACE_Reactor *r, bool delete_reactor)
   // Therefore we test to see if we had an existing reactor instance, which
   // if so means it must have already been registered.
   if (t == nullptr)
-    ACE_REGISTER_FRAMEWORK_COMPONENT(ACE_Reactor, ACE_Reactor::reactor_);
+    {
+      ACE_REGISTER_FRAMEWORK_COMPONENT(ACE_Reactor, ACE_Reactor::reactor_);
+    }
 
   return t;
 }
@@ -154,13 +158,13 @@ ACE_Reactor::close_singleton ()
     }
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 ACE_Reactor::dll_name ()
 {
   return ACE_TEXT ("ACE");
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 ACE_Reactor::name ()
 {
   return ACE_TEXT ("ACE_Reactor");
@@ -185,18 +189,26 @@ ACE_Reactor::run_reactor_event_loop (REACTOR_EVENT_HOOK eh)
   ACE_TRACE ("ACE_Reactor::run_reactor_event_loop");
 
   if (this->reactor_event_loop_done ())
+  {
     return 0;
+  }
 
-  while (1)
+  while (true)
     {
       int const result = this->implementation_->handle_events ();
 
       if (eh != nullptr && (*eh)(this))
-        continue;
+        {
+          continue;
+        }
       else if (result == -1 && this->implementation_->deactivated ())
-        return 0;
+        {
+          return 0;
+        }
       else if (result == -1)
-        return -1;
+        {
+          return -1;
+        }
     }
 
   ACE_NOTREACHED (return 0;)
@@ -208,18 +220,26 @@ ACE_Reactor::run_alertable_reactor_event_loop (REACTOR_EVENT_HOOK eh)
   ACE_TRACE ("ACE_Reactor::run_alertable_reactor_event_loop");
 
   if (this->reactor_event_loop_done ())
+  {
     return 0;
+  }
 
-  while (1)
+  while (true)
     {
       int const result = this->implementation_->alertable_handle_events ();
 
       if (eh != nullptr && (*eh)(this))
-        continue;
+        {
+          continue;
+        }
       else if (result == -1 && this->implementation_->deactivated ())
-        return 0;
+        {
+          return 0;
+        }
       else if (result == -1)
-        return -1;
+        {
+          return -1;
+        }
     }
 
   ACE_NOTREACHED (return 0;)
@@ -232,18 +252,24 @@ ACE_Reactor::run_reactor_event_loop (ACE_Time_Value &tv,
   ACE_TRACE ("ACE_Reactor::run_reactor_event_loop");
 
   if (this->reactor_event_loop_done ())
+  {
     return 0;
+  }
 
-  while (1)
+  while (true)
     {
       int result = this->implementation_->handle_events (tv);
 
       if (eh != nullptr && (*eh) (this))
-        continue;
+        {
+          continue;
+        }
       else if (result == -1)
         {
           if (this->implementation_->deactivated ())
+          {
             result = 0;
+          }
           return result;
         }
       else if (result == 0)
@@ -258,7 +284,9 @@ ACE_Reactor::run_reactor_event_loop (ACE_Time_Value &tv,
           // way to 0, just return, as the entire time the caller
           // wanted to wait has been used up.
           if (tv.usec () > 0)
+          {
             continue;
+          }
           return 0;
         }
       // Else there were some events dispatched; go around again
@@ -274,18 +302,26 @@ ACE_Reactor::run_alertable_reactor_event_loop (ACE_Time_Value &tv,
   ACE_TRACE ("ACE_Reactor::run_alertable_reactor_event_loop");
 
   if (this->reactor_event_loop_done ())
+  {
     return 0;
+  }
 
   for (;;)
     {
-      int result = this->implementation_->alertable_handle_events (tv);
+      int const result = this->implementation_->alertable_handle_events (tv);
 
       if (eh != nullptr && (*eh)(this))
-        continue;
+        {
+          continue;
+        }
       else if (result == -1 && this->implementation_->deactivated ())
-        return 0;
+        {
+          return 0;
+        }
       else if (result <= 0)
-        return result;
+        {
+          return result;
+        }
     }
 }
 
@@ -299,7 +335,7 @@ ACE_Reactor::register_handler (ACE_Event_Handler *event_handler,
   // Assign *this* <Reactor> to the <Event_Handler>.
   event_handler->reactor (this);
 
-  int result = this->implementation ()->register_handler (event_handler, mask);
+  int const result = this->implementation ()->register_handler (event_handler, mask);
   if (result == -1)
     // Reset the old reactor in case of failures.
     event_handler->reactor (old_reactor);
@@ -318,9 +354,7 @@ ACE_Reactor::register_handler (ACE_HANDLE io_handle,
   // Assign *this* <Reactor> to the <Event_Handler>.
   event_handler->reactor (this);
 
-  int result = this->implementation ()->register_handler (io_handle,
-                                                          event_handler,
-                                                          mask);
+  int const result = this->implementation ()->register_handler (io_handle, event_handler, mask);
   if (result == -1)
     // Reset the old reactor in case of failures.
     event_handler->reactor (old_reactor);
@@ -363,10 +397,7 @@ ACE_Reactor::register_handler (ACE_HANDLE event_handle,
   // Assign *this* <Reactor> to the <Event_Handler>.
   event_handler->reactor (this);
 
-  int result = this->implementation ()->register_handler (event_handle,
-                                                          io_handle,
-                                                          event_handler,
-                                                          mask);
+  int const result = this->implementation ()->register_handler (event_handle, io_handle, event_handler, mask);
   if (result == -1)
     // Reset the old reactor in case of failures.
     event_handler->reactor (old_reactor);
@@ -375,7 +406,7 @@ ACE_Reactor::register_handler (ACE_HANDLE event_handle,
 }
 
 int
-ACE_Reactor::register_handler (const ACE_Handle_Set &handles,
+ACE_Reactor::register_handler (ACE_Handle_Set const &handles,
                                ACE_Event_Handler *event_handler,
                                ACE_Reactor_Mask mask)
 {
@@ -385,9 +416,7 @@ ACE_Reactor::register_handler (const ACE_Handle_Set &handles,
   // Assign *this* <Reactor> to the <Event_Handler>.
   event_handler->reactor (this);
 
-  int result = this->implementation ()->register_handler (handles,
-                                                          event_handler,
-                                                          mask);
+  int const result = this->implementation ()->register_handler (handles, event_handler, mask);
   if (result == -1)
     // Reset the old reactor in case of failures.
     event_handler->reactor (old_reactor);
@@ -397,9 +426,9 @@ ACE_Reactor::register_handler (const ACE_Handle_Set &handles,
 
 long
 ACE_Reactor::schedule_timer (ACE_Event_Handler *event_handler,
-                             const void *arg,
-                             const ACE_Time_Value &delta,
-                             const ACE_Time_Value &interval)
+                             void const *arg,
+                             ACE_Time_Value const &delta,
+                             ACE_Time_Value const &interval)
 {
   // Remember the old reactor.
   ACE_Reactor *old_reactor = event_handler->reactor ();
@@ -407,10 +436,7 @@ ACE_Reactor::schedule_timer (ACE_Event_Handler *event_handler,
   // Assign *this* <Reactor> to the <Event_Handler>.
   event_handler->reactor (this);
 
-  long result = this->implementation ()->schedule_timer (event_handler,
-                                                         arg,
-                                                         delta,
-                                                         interval);
+  long const result = this->implementation ()->schedule_timer (event_handler, arg, delta, interval);
   if (result == -1)
     // Reset the old reactor in case of failures.
     event_handler->reactor (old_reactor);
@@ -428,8 +454,7 @@ ACE_Reactor::schedule_wakeup (ACE_Event_Handler *event_handler,
   // Assign *this* <Reactor> to the <Event_Handler>.
   event_handler->reactor (this);
 
-  int result = this->implementation ()->schedule_wakeup (event_handler,
-                                                         masks_to_be_added);
+  int const result = this->implementation ()->schedule_wakeup (event_handler, masks_to_be_added);
   if (result == -1)
     // Reset the old reactor in case of failures.
     event_handler->reactor (old_reactor);
@@ -454,7 +479,7 @@ ACE_Reactor::notify (ACE_Event_Handler *event_handler,
 int
 ACE_Reactor::reset_timer_interval
   (long timer_id,
-   const ACE_Time_Value &interval)
+   ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_Reactor::reset_timer_interval");
 
@@ -471,7 +496,7 @@ ACE_Reactor::cancel_timer (ACE_Event_Handler *event_handler,
 
 int
 ACE_Reactor::cancel_timer (long timer_id,
-                           const void **arg,
+                           void const **arg,
                            int dont_call_handle_close)
 {
   return this->implementation ()->cancel_timer (timer_id,

@@ -13,10 +13,6 @@ Echo_Server_Request_Interceptor::Echo_Server_Request_Interceptor ()
 {
 }
 
-Echo_Server_Request_Interceptor::~Echo_Server_Request_Interceptor ()
-{
-}
-
 char *
 Echo_Server_Request_Interceptor::name ()
 {
@@ -59,9 +55,7 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
                     "Expected request service context to be: %C\n",
                     request_msg));
     }
-
 }
-
 
 void
 Echo_Server_Request_Interceptor::receive_request (

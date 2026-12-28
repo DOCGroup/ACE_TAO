@@ -1,17 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    OrdMultiSet_Test.cpp
+ *  @file OrdMultiSet_Test.cpp
  *
- *  This is a simple test of the <ACE_Ordered_MultiSet> and
- *  <ACE_Ordered_MultiSet_Iterator> class templates, instantiating
+ *  @brief This is a simple test of the @c ACE_Ordered_MultiSet and
+ *  @c ACE_Ordered_MultiSet_Iterator class templates, instantiating
  *  them with type int.  No command line arguments are needed to run
  *  the test.
  *
  *  @author Chris Gill <cdgill@cs.wustl.edu>
  */
-//=============================================================================
-
 
 // Note, for this test the config.h file *must* come first!
 #include "ace/config-all.h"
@@ -19,12 +15,11 @@
 #include "test_config.h"
 #include "ace/Containers.h"
 
-
 int
 run_main (int, ACE_TCHAR *[])
 {
-  int ret = 0;
-  int *ptr = nullptr;
+  int const ret = 0;
+  int *ptr {};
 
   ACE_START_TEST (ACE_TEXT ("OrdMultiSet_Test"));
 
@@ -35,11 +30,15 @@ run_main (int, ACE_TCHAR *[])
   // Put in a range of odd ints, without an iterator.
   int i;
   for (i = -10; i < 10; ++i)
-    set.insert (2 * i + 1);
+    {
+      set.insert (2 * i + 1);
+    }
 
   // Put in an interleaved range of even ints, using an iterator.
   for (i = -10; i <= 10; ++i)
-    set.insert (2 * i, iter);
+    {
+      set.insert (2 * i, iter);
+    }
 
   // Remove the first and last elements of range.
   while (set.remove (-20) == 0)

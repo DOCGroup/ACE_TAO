@@ -9,7 +9,6 @@
 #include "orbsvcs/CosNotifyChannelAdminS.h"
 #include "orbsvcs/CosNotifyCommC.h"
 
-
 struct bug3688_Export TestListener
 :
   public POA_CosNotifyComm::StructuredPushConsumer
@@ -18,17 +17,17 @@ struct bug3688_Export TestListener
     CORBA::ORB * p_orb,
     std::string const & rc_channelIor,
     std::string const & rc_filterExpression = "");
+  ~TestListener () override;
+  TestListener (TestListener const&) = delete;
+  TestListener (TestListener&&) = delete;
+  TestListener& operator= (TestListener const&) = delete;
+  TestListener& operator= (TestListener&&) = delete;
 
-  ~TestListener();
+  void push_structured_event (CosNotification::StructuredEvent const& notification) override;
 
-  virtual void push_structured_event (
-    const CosNotification::StructuredEvent & notification);
+  void disconnect_structured_push_consumer () override;
 
-  virtual void disconnect_structured_push_consumer ();
-
-  virtual void offer_change(
-    const CosNotification::EventTypeSeq & added,
-    const CosNotification::EventTypeSeq & removed);
+  void offer_change (CosNotification::EventTypeSeq const& added, CosNotification::EventTypeSeq const& removed) override;
 
   PortableServer::POA_var mv_rootPOA;
   PortableServer::ObjectId_var mv_oid;
@@ -42,6 +41,5 @@ struct bug3688_Export TestListener
 
   std::vector<CORBA::Long> m_receivedData;
 };
-
 
 #endif /* testListener_h */

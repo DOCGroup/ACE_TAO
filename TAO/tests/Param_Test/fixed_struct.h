@@ -1,27 +1,18 @@
-
-//=============================================================================
 /**
- *  @file    fixed_struct.h
- *
- *   Tests fixed size structs
- *
+ *  @file fixed_struct.h
+ *   @brief Tests fixed size structs
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_FIXED_STRUCT_H
 #define PARAM_TEST_FIXED_STRUCT_H
 
 #include "param_testC.h"
 
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
-//                        test fixed structs
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+/// test fixed structs
 class Test_Fixed_Struct
 {
 public:
-  /// ctor
   Test_Fixed_Struct ();
 
   /// dtor
@@ -31,7 +22,7 @@ public:
   int run_sii_test (Param_Test_ptr objref);
 
   /// return operation name
-  const char *opname () const;
+  char const *opname () const;
 
   /// set values for parameters
   int init_parameters (Param_Test_ptr objref);

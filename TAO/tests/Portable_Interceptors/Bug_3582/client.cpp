@@ -1,29 +1,33 @@
-// -*- C++ -*-
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
 #include "testC.h"
 #include "Client_ORBInitializer.h"
 #include "tao/ORBInitializer_Registry.h"
 
-const ACE_TCHAR *ior1 = 0;
-bool interceptor_invoked = false;
+struct Options
+{
+  ACE_TCHAR const *ior {};
+};
+bool interceptor_invoked {};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
-  if (argc != 3)  // foo -p IOR_1
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Wrong number of arguments.\n"),
-                      -1);
+  if (argc != 3)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Wrong number of arguments.\n"),
+                        -1);
+    }
 
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("p:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("p:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'p':
-        ior1 = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -37,9 +41,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int status = 0;
+  Options options {};
+  int status {};
 
   try
     {
@@ -49,31 +54,28 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_NEW_RETURN (temp_initializer,
                       Client_ORBInitializer,
-                      -1);  // No exceptions yet!
-      PortableInterceptor::ORBInitializer_var orb_initializer =
-        temp_initializer;
+                      -1);
+      PortableInterceptor::ORBInitializer_var const orb_initializer = temp_initializer;
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 #endif  /* TAO_HAS_INTERCEPTORS == 1 */
 
-      CORBA::ORB_var orb = CORBA::ORB_init (argc,
-                                            argv,
-                                            "Client ORB");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "Client ORB");
 
-      if (::parse_args (argc, argv) != 0)
+      if (::parse_args (argc, argv, options) != 0)
+      {
         return -1;
+      }
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior1);
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
 
-      RTTest::test_var server =
-        RTTest::test::_narrow (object.in ());
+      RTTest::test_var const server = RTTest::test::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Object reference <%s> is nil.\n",
-                             ior1),
+                             options.ior),
                             1);
         }
 
@@ -95,7 +97,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       server->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       if (!interceptor_invoked)
         {
@@ -105,8 +107,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
 
   if (status != -1)
-    ACE_DEBUG ((LM_INFO,
-                "PortableInterceptor::Redirection test passed.\n"));
+    {
+      ACE_DEBUG ((LM_INFO,
+                  "PortableInterceptor::Redirection test passed.\n"));
+    }
 
   return status;
 }

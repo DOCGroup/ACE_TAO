@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    target_specification.h
- *
- *  A class that encapsulates the target identification details.
- *
+ *  @file target_specification.h
+ *  @brief A class that encapsulates the target identification details.
  *  @author  Balachandran  Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_TARGET_SPECIFICATION_H
 #define TAO_TARGET_SPECIFICATION_H
@@ -62,7 +56,7 @@ public:
   /// @note Please do not pass in a identifiers that is allocated on
   /// stack. These methods does not make a copy but holds the pointer
   /// passed in.
-  void target_specifier (const TAO::ObjectKey &key);
+  void target_specifier (TAO::ObjectKey const &key);
 
   /// Set the target specification by passing in an IOP::TaggedProfile.
   void target_specifier (IOP::TaggedProfile &profile);
@@ -77,22 +71,22 @@ public:
   /**
    * Returns the object key after a check of the stored specifier. If
    * the stored specifier is not of the right type then this would
-   * return a NULL
+   * return nullptr
    */
-  const TAO::ObjectKey* object_key ();
+  TAO::ObjectKey const* object_key ();
 
   /**
    * Returns the IOP::TaggedProfile after a check of the stored specifier. If
    * the stored specifier is not of the right type then this would
-   * return a NULL
+   * return nullptr
    */
-  const IOP::TaggedProfile *profile ();
+  IOP::TaggedProfile const *profile ();
 
   /**
    * Returns a  pointer to IOP::IOR through the parameters and the
    * index of the selected profile as a return parameter after a check
    * of the stored specifier. If the stored specifier is not of the
-   * right type then this would return a NULL.
+   * right type then this would return nullptr.
    */
   CORBA::ULong iop_ior (IOP::IOR *&ior);
 
@@ -103,7 +97,7 @@ private:
   /// The union of all the possibilities
   union
   {
-    TAO::ObjectKey *object_key_;
+    TAO::ObjectKey *object_key_ {};
     IOP::TaggedProfile *profile_;
     IOP::IOR *ior_;
   } u_;
@@ -112,7 +106,7 @@ private:
   TAO_Target_Address specifier_;
 
   /// The profile index
-  CORBA::ULong profile_index_;
+  CORBA::ULong profile_index_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

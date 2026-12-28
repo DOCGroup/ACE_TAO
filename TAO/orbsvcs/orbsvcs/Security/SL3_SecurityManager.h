@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file SL3_SecurityManager.h
- *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SL3_SECURITY_MANAGER_H
 #define TAO_SL3_SECURITY_MANAGER_H
@@ -34,19 +28,15 @@ namespace TAO
 {
   namespace SL3
   {
-    /**
-     * @class SecurityManager
-     *
-     * @brief
-     *
-     *
-     */
     class SecurityManager
       : public virtual SecurityLevel3::SecurityManager,
         public virtual ::CORBA::LocalObject
     {
     public:
-      /// Constructor
+      SecurityManager (SecurityManager const &) = delete;
+      SecurityManager (SecurityManager &&) = delete;
+      SecurityManager &operator= (SecurityManager const &) = delete;
+      SecurityManager &operator= (SecurityManager &&) = delete;
       SecurityManager (SecurityLevel3::CredentialsCurator_ptr cc);
 
       /**
@@ -55,33 +45,32 @@ namespace TAO
        * Methods required by the SecurityLevel3::SecurityManager
        * interface.
        */
-      //@{
-      virtual SecurityLevel3::CredentialsCurator_ptr credentials_curator ();
+      /// @{
+      SecurityLevel3::CredentialsCurator_ptr credentials_curator () override;
 
-      virtual SecurityLevel3::TargetCredentials_ptr get_target_credentials (
-          CORBA::Object_ptr the_object);
+      SecurityLevel3::TargetCredentials_ptr get_target_credentials (
+          CORBA::Object_ptr the_object) override;
 
-      virtual SecurityLevel3::ContextEstablishmentPolicy_ptr
+      SecurityLevel3::ContextEstablishmentPolicy_ptr
       create_context_estab_policy (
           SecurityLevel3::CredsDirective creds_directive,
-          const SecurityLevel3::OwnCredentialsList & creds_list,
+          SecurityLevel3::OwnCredentialsList const & creds_list,
           SecurityLevel3::FeatureDirective use_client_auth,
           SecurityLevel3::FeatureDirective use_target_auth,
           SecurityLevel3::FeatureDirective use_confidentiality,
-          SecurityLevel3::FeatureDirective use_integrity);
+          SecurityLevel3::FeatureDirective use_integrity) override;
 
-      virtual SecurityLevel3::ObjectCredentialsPolicy_ptr
+      SecurityLevel3::ObjectCredentialsPolicy_ptr
       create_object_creds_policy (
-          const SecurityLevel3::OwnCredentialsList & cred_list);
-      //@}
+          SecurityLevel3::OwnCredentialsList const & cred_list) override;
+      /// @}
 
     protected:
-      /// Destructor
       /**
        * Protected destructor to enforce proper memory management
        * through the reference counting mechanism.
        */
-      virtual ~SecurityManager ();
+      ~SecurityManager () override;
 
     private:
       /// The ORB-specific SecurityLevel3::CredentialsCurator
@@ -92,7 +81,6 @@ namespace TAO
 }  // End TAO namespace
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

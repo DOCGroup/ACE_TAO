@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   RTEventLogNotification.h
- *
- *  Methods to enable log-generated events.
- *
+ *  @file RTEventLogNotification.h
+ *  @brief Methods to enable log-generated events.
  *  @author D A Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
 
 #ifndef TAO_TLS_RTEVENT_LOG_NOTIFICATION_H
 #define TAO_TLS_RTEVENT_LOG_NOTIFICATION_H
@@ -47,24 +41,25 @@ class TAO_RTEventLog_Serv_Export TAO_RTEventLogNotification :
   public POA_RtecEventComm::PushSupplier
 {
 public:
-  /// Constructor.
-  TAO_RTEventLogNotification (RtecEventChannelAdmin::EventChannel_ptr);
+  TAO_RTEventLogNotification (TAO_RTEventLogNotification const &) = delete;
+  TAO_RTEventLogNotification (TAO_RTEventLogNotification &&) = delete;
+  TAO_RTEventLogNotification & operator= (TAO_RTEventLogNotification const &) = delete;
+  TAO_RTEventLogNotification & operator= (TAO_RTEventLogNotification &&) = delete;
+  TAO_RTEventLogNotification (RtecEventChannelAdmin::EventChannel_ptr event_channel);
+  ~TAO_RTEventLogNotification () override;
 
-  /// Destructor.
-  ~TAO_RTEventLogNotification ();
-
-  /// The skeleton methods.
-  virtual void disconnect_push_supplier ();
+  void disconnect_push_supplier () override;
 
 protected:
-  // = Helper methods
-
+  /// @name Helper methods
+  /// @{
   /// Used to connect this PushSupplier to the EventChannel
   /// that will log these events.
   void obtainProxyConsumer ();
 
-  // Send the event on the event channel.
-  virtual void send_notification (const CORBA::Any& any);
+  /// Send the event on the event channel.
+  void send_notification (CORBA::Any const & any) override;
+  /// @}
 
 private:
   /// The ORB reference.

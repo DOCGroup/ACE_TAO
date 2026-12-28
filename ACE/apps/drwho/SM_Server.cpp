@@ -43,10 +43,14 @@ SM_Server::demux (char *packet, int &packet_length)
 
   if (pm_server->decode (SKIP_PACKET_TYPE (packet),
                          packet_length) < 0)
+  {
     return -1;
+  }
 
   if (pm_server->process () < 0)
+  {
     return -1;
+  }
 
   return 1;
 }
@@ -56,12 +60,4 @@ SM_Server::mux (char *packet,
                 int &packet_length)
 {
   return pm_server->encode (packet, packet_length);
-}
-
-SM_Server::SM_Server ()
-{
-}
-
-SM_Server::~SM_Server ()
-{
 }

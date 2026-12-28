@@ -1,4 +1,3 @@
-
 #include "Stock_Factory_i.h"
 #include "Stock_i.h"
 #include "ace/streams.h"
@@ -30,7 +29,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                        poa_manager.in (),
                        policies);
 
-    for (CORBA::ULong i = 0; i != policies.length (); ++i) {
+    for (CORBA::ULong i {}; i != policies.length (); ++i) {
       policies[i]->destroy ();
     }
 
@@ -74,7 +73,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     poa->destroy (true, true);
     orb->destroy ();
   }
-  catch (const CORBA::Exception &) {
+  catch (CORBA::Exception const &) {
     cerr << "CORBA exception raised!" << endl
          << endl;
   }

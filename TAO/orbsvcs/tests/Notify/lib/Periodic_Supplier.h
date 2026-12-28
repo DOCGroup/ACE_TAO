@@ -1,7 +1,5 @@
-/* -*- C++ -*- */
 /**
  *  @file Periodic_Supplier.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -32,29 +30,27 @@ class TAO_Notify_Tests_Task_Callback;
 class TAO_NOTIFY_TEST_Export TAO_Notify_Tests_Periodic_Supplier : public TAO_Notify_Tests_StructuredPushSupplier, public ACE_Task <ACE_SYNCH>
 {
 public:
-  /// Constructor
   TAO_Notify_Tests_Periodic_Supplier ();
 
-  /// Destructor
   ~TAO_Notify_Tests_Periodic_Supplier ();
 
   /// set the helper callback
   void task_callback(TAO_Notify_Tests_Task_Callback* client);
 
   /// Init the state of this object.
-  int init_state (ACE_Arg_Shifter& arg_shifter);
+  int init_state (ACE_Arg_Shifter& arg_shifter) override;
 
   /// Activate this task, synch on the given barrier.
   virtual int activate_task (ACE_Barrier* barrier);
 
   /// task svc
-  virtual int svc ();
+  int svc () override;
 
   /// Dump stats.
   void dump_stats (ACE_TCHAR* msg, int dump_samples);
 
   /// Get the name of the proxy
-  const char* proxy_name ();
+  char const *proxy_name ();
 
 protected:
   /// svc method.
@@ -67,7 +63,7 @@ protected:
   void send_prologue ();
 
   /// All tasks synch at this barrier.
-  ACE_Barrier* barrier_;
+  ACE_Barrier* barrier_ {};
 
   /// The event to send.
   TAO_Notify_Tests_StructuredEvent event_;
@@ -102,7 +98,7 @@ protected:
   Task_Stats stats_;
 
   /// Client
-  TAO_Notify_Tests_Task_Callback* client_;
+  TAO_Notify_Tests_Task_Callback* client_ {};
 };
 
 #include /**/ "ace/post.h"

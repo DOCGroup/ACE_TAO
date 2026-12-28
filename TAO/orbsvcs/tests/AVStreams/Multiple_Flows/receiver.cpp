@@ -1,22 +1,23 @@
 #include "receiver.h"
+#include <cstring>
+#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
 
-int endstream = 0;
+int endstream {};
 
-// Create a singleton instance of the Sender.
+// Create a singleton instance of the Receiver.
 
 // An Unmanaged_Singleton is used to avoid static object destruction
 // order related problems since the underlying singleton object
 // contains references to static TypeCodes.
-typedef ACE_Unmanaged_Singleton<Receiver,ACE_Null_Mutex> RECEIVER;
-
+using RECEIVER = ACE_Unmanaged_Singleton<Receiver, ACE_Null_Mutex>;
 
 int
-Receiver_StreamEndPoint::get_callback (const char *flow_name,
+Receiver_StreamEndPoint::get_callback (char const *flow_name,
                                        TAO_AV_Callback *&callback)
 {
-  Receiver_Callback *callback_;
+  Receiver_Callback *callback_ = nullptr;
   ACE_NEW_RETURN (callback_,
                   Receiver_Callback,
                   -1);
@@ -28,21 +29,22 @@ Receiver_StreamEndPoint::get_callback (const char *flow_name,
   return 0;
 }
 
-
 int
-Receiver_StreamEndPoint::set_protocol_object (const char * flowname,
-                                              TAO_AV_Protocol_Object *object)
+Receiver_StreamEndPoint::set_protocol_object (char const *flowname, TAO_AV_Protocol_Object *object)
 {
   // Set the sender protocol object corresponding to the transport
   // protocol selected.
-  if (ACE_OS::strcmp (flowname, "Data_Receiver1") == 0)
+  if (std::strcmp (flowname, "Data_Receiver1") == 0)
+  {
     RECEIVER::instance ()->protocol_object (object);
+  }
   return 0;
 }
 
 Receiver_Callback::Receiver_Callback ()
   : frame_count_ (1),
-      mb_ (BUFSIZ)
+      mb_ (BUFSIZ),
+      output_file_ (nullptr)
 {
   ACE_DEBUG ((LM_DEBUG,
               "Receiver_Callback::Receiver_Callback\n"));
@@ -56,7 +58,7 @@ Receiver_Callback::flowname (const char* flow_name)
   // Make sure we have a valid <output_file>
   this->output_file_ = ACE_OS::fopen (this->flowname_.c_str (),
                                       "w");
-  if (this->output_file_ == 0)
+  if (this->output_file_ == nullptr)
     ACE_ERROR ((LM_DEBUG,
                 "Cannot open output file %C\n",
                 this->flowname_.c_str ()));
@@ -65,13 +67,12 @@ Receiver_Callback::flowname (const char* flow_name)
     ACE_DEBUG ((LM_DEBUG,
                 "%C File Opened Successfully\n",
                 this->flowname_.c_str ()));
-
 }
 
 int
 Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                                   TAO_AV_frame_info *,
-                                  const ACE_Addr &)
+                                  ACE_Addr const &)
 {
   //
   // Upcall from the AVStreams when there is data to be received from
@@ -82,19 +83,17 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
               this->frame_count_++,
               this->flowname_.c_str ()));
 
-  while (frame != 0)
+  while (frame != nullptr)
     {
       // Write the received data to the file.
-      size_t result =
-        ACE_OS::fwrite (frame->rd_ptr (),
-                        frame->length (),
-                        1,
-                        this->output_file_);
+      size_t const result = ACE_OS::fwrite (frame->rd_ptr (), frame->length (), 1, this->output_file_);
 
       if (result == frame->length ())
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Receiver_Callback::fwrite failed\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Receiver_Callback::fwrite failed\n"),
+                            -1);
+        }
 
       frame = frame->cont ();
     }
@@ -109,23 +108,22 @@ Receiver_Callback::handle_destroy ()
   ACE_DEBUG ((LM_DEBUG,
               "Receiver_Callback::handle_destroy\n"));
 
-  endstream++;
+  ++endstream;
 
   return 0;
 }
 
 Receiver::Receiver ()
-  : mmdevice_ (0),
+  : mmdevice_ (nullptr),
     frame_rate_ (30),
+    protocol_object_ (nullptr),
     frame_count_ (0),
     filename_ ("input"),
     mb_ (BUFSIZ)
 {
 }
 
-Receiver::~Receiver ()
-{
-}
+Receiver::~Receiver () = default;
 
 void
 Receiver::protocol_object (TAO_AV_Protocol_Object *object)
@@ -143,7 +141,7 @@ Receiver::parse_args (int argc,
   ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:r:d"));
 
   int c;
-  while ((c= opts ()) != -1)
+  while ((c = opts ()) != -1)
     {
       switch (c)
         {
@@ -154,7 +152,7 @@ Receiver::parse_args (int argc,
           this->frame_rate_ = ACE_OS::atoi (opts.opt_arg ());
           break;
         case 'd':
-          TAO_debug_level++;
+          ++TAO_debug_level;
           break;
         default:
           ACE_DEBUG ((LM_DEBUG, "Unknown Option\n"));
@@ -173,19 +171,21 @@ Receiver::init (int argc,
     this->reactive_strategy_.init (TAO_AV_CORE::instance ()->orb (),
                                    TAO_AV_CORE::instance ()->poa ());
   if (result != 0)
+  {
     return result;
+  }
 
-    // Parse the command line arguments
+  // Parse the command line arguments
   result =
     this->parse_args (argc,
                       argv);
   if (result != 0)
+  {
     return result;
-
-
+  }
   // Register the receiver mmdevice object with the ORB
   ACE_NEW_RETURN (this->mmdevice_,
-                  TAO_MMDevice (&this->reactive_strategy_),
+                  TAO_MMDevice (std::addressof (this->reactive_strategy_)),
                   -1);
 
   // Servant Reference Counting to manage lifetime
@@ -203,10 +203,12 @@ Receiver::init (int argc,
 
   // Initialize the naming services
   if (this->naming_client_.init (TAO_AV_CORE::instance ()->orb ()) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to initialize "
-                       "the TAO_Naming_Client\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to initialize "
+                         "the TAO_Naming_Client\n"),
+                        -1);
+    }
 
   // Register the receiver object with the naming server.
   this->naming_client_->rebind (name,
@@ -215,7 +217,7 @@ Receiver::init (int argc,
   return 0;
 }
 
-TAO_AV_Protocol_Object*
+TAO_AV_Protocol_Object *
 Receiver::protocol_object ()
 {
   return this->protocol_object_;
@@ -252,7 +254,9 @@ ACE_TMAIN (int argc,
                                      argv);
 
       if (result != 0)
+      {
         return result;
+      }
 
       while (endstream != 2)
         {
@@ -264,17 +268,17 @@ ACE_TMAIN (int argc,
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("receiver::init");
       return -1;
     }
-
   RECEIVER::close ();  // Explicitly finalize the Unmanaged_Singleton.
 
   return 0;
 }
 
 #if defined (ACE_HAS_EXPLICIT_STATIC_TEMPLATE_MEMBER_INSTANTIATION)
-template ACE_Unmanaged_Singleton<Receiver, ACE_Null_Mutex> *ACE_Unmanaged_Singleton<Receiver, ACE_Null_Mutex>::singleton_;
+template ACE_Unmanaged_Singleton<Receiver, ACE_Null_Mutex> *
+ACE_Unmanaged_Singleton<Receiver, ACE_Null_Mutex>::singleton_;
 #endif /* ACE_HAS_EXPLICIT_STATIC_TEMPLATE_MEMBER_INSTANTIATION */

@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    cdr_op_ch.cpp
+ *  @file cdr_op_ch.cpp
  *
- *  Concrete visitor for valuetypes.
+ *  @brief Concrete visitor for valuetypes.
  *  This one provides code generation for the CDR operators.
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de> based on code from Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "valuetype.h"
 
@@ -19,9 +16,7 @@ be_visitor_valuetype_cdr_op_ch::be_visitor_valuetype_cdr_op_ch (
 {
 }
 
-be_visitor_valuetype_cdr_op_ch::~be_visitor_valuetype_cdr_op_ch ()
-{
-}
+be_visitor_valuetype_cdr_op_ch::~be_visitor_valuetype_cdr_op_ch () = default;
 
 int
 be_visitor_valuetype_cdr_op_ch::visit_valuetype (be_valuetype *node)
@@ -49,8 +44,8 @@ be_visitor_valuetype_cdr_op_ch::visit_valuetype (be_valuetype *node)
   *os << be_global->core_versioning_begin () << be_nl;
 
   *os << be_global->stub_export_macro () << " "
-      << "::CORBA::Boolean operator<< (TAO_OutputCDR &, const "
-      << node->full_name () << " *);" << be_nl;
+      << "::CORBA::Boolean operator<< (TAO_OutputCDR &, "
+      << node->full_name () << " const *);" << be_nl;
 
   *os << be_global->stub_export_macro () << " "
       << "::CORBA::Boolean operator>> (TAO_InputCDR &, "
@@ -59,8 +54,8 @@ be_visitor_valuetype_cdr_op_ch::visit_valuetype (be_valuetype *node)
   if (be_global->gen_ostream_operators ())
     {
       *os << be_global->stub_export_macro () << " std::ostream&"
-          << " operator<< (std::ostream &strm, const "
-          << node->full_name () << " *);" << be_nl;
+          << " operator<< (std::ostream &strm, "
+          << node->full_name () << " const *);" << be_nl;
     }
 
   *os << be_global->core_versioning_end () << be_nl;

@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   EC_QOS_Info.h
- *
+ *  @file EC_QOS_Info.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -39,15 +36,14 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTEvent_Serv_Export TAO_EC_QOS_Info
 {
 public:
-  /// Constructor
   TAO_EC_QOS_Info ();
 
   /// Copy constructor, it does the obvious thing, but if it is not
   /// here the HP/aCC compiler breaks.
-  TAO_EC_QOS_Info (const TAO_EC_QOS_Info &rhs);
+  TAO_EC_QOS_Info (TAO_EC_QOS_Info const &rhs);
 
   RtecBase::handle_t rt_info;
-  RtecBase::Preemption_Priority_t preemption_priority;
+  RtecBase::Preemption_Priority_t preemption_priority {};
 
   /**
    * Timer ids propagate their identity using this field, notice that

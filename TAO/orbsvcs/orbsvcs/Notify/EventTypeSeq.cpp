@@ -10,23 +10,21 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Notify_EventTypeSeq::TAO_Notify_EventTypeSeq ()
-{
-}
+TAO_Notify_EventTypeSeq::TAO_Notify_EventTypeSeq () = default;
 
-TAO_Notify_EventTypeSeq::TAO_Notify_EventTypeSeq (const CosNotification::EventTypeSeq& event_type_seq)
+TAO_Notify_EventTypeSeq::TAO_Notify_EventTypeSeq (CosNotification::EventTypeSeq const& event_type_seq)
 {
   this->insert_seq (event_type_seq);
 }
 
 TAO_Notify_EventTypeSeq &
-TAO_Notify_EventTypeSeq::operator = (const TAO_Notify_EventTypeSeq & rhs)
+TAO_Notify_EventTypeSeq::operator = (TAO_Notify_EventTypeSeq const & rhs)
 {
   ACE_Unbounded_Set <TAO_Notify_EventType>::operator = (rhs);
   return *this;
 }
 
-TAO_Notify_EventTypeSeq::TAO_Notify_EventTypeSeq (const TAO_Notify_EventTypeSeq & rhs)
+TAO_Notify_EventTypeSeq::TAO_Notify_EventTypeSeq (TAO_Notify_EventTypeSeq const & rhs)
   : TAO_Notify_Object ()
   , TAO_Notify::Topology_Savable ()
   , ACE_Unbounded_Set <TAO_Notify_EventType> (rhs)
@@ -41,9 +39,9 @@ TAO_Notify_EventTypeSeq::populate (CosNotification::EventTypeSeq& event_type_seq
 
   inherited::CONST_ITERATOR iter (*this);
 
-  TAO_Notify_EventType* event_type = 0;
+  TAO_Notify_EventType* event_type = nullptr;
 
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
   for (iter.first (); iter.next (event_type); iter.advance (), ++i)
     event_type_seq[i] = event_type->native ();
 }
@@ -52,20 +50,22 @@ void
 TAO_Notify_EventTypeSeq::populate_no_special (CosNotification::EventTypeSeq& event_type_seq) const
 {
   // If the special exists in us, don't include it.
-  const TAO_Notify_EventType& special = TAO_Notify_EventType::special ();
+  TAO_Notify_EventType const& special = TAO_Notify_EventType::special ();
 
   if (this->find (special) == 0)
     {
       event_type_seq.length (static_cast<CORBA::ULong> (this->size () - 1));
     }
   else
-      event_type_seq.length (static_cast<CORBA::ULong> (this->size ()));
+  {
+    event_type_seq.length (static_cast<CORBA::ULong> (this->size ()));
+  }
 
   inherited::CONST_ITERATOR iter (*this);
 
-  TAO_Notify_EventType* event_type = 0;
+  TAO_Notify_EventType* event_type = nullptr;
 
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
   for (iter.first (); iter.next (event_type); iter.advance (), ++i)
     {
       if (event_type->is_special () == 0) // if its not the special event type.
@@ -74,11 +74,11 @@ TAO_Notify_EventTypeSeq::populate_no_special (CosNotification::EventTypeSeq& eve
 }
 
 void
-TAO_Notify_EventTypeSeq::insert_seq (const CosNotification::EventTypeSeq& event_type_seq)
+TAO_Notify_EventTypeSeq::insert_seq (CosNotification::EventTypeSeq const& event_type_seq)
 {
   TAO_Notify_EventType event_type;
 
-  for (CORBA::ULong i = 0; i < event_type_seq.length (); ++i)
+  for (CORBA::ULong i {}; i < event_type_seq.length (); ++i)
     {
       event_type = event_type_seq[i];
       inherited::insert (event_type);
@@ -86,11 +86,11 @@ TAO_Notify_EventTypeSeq::insert_seq (const CosNotification::EventTypeSeq& event_
 }
 
 void
-TAO_Notify_EventTypeSeq::remove_seq (const CosNotification::EventTypeSeq& event_type_seq)
+TAO_Notify_EventTypeSeq::remove_seq (CosNotification::EventTypeSeq const& event_type_seq)
 {
   TAO_Notify_EventType event_type;
 
-  for (CORBA::ULong i = 0; i < event_type_seq.length (); ++i)
+  for (CORBA::ULong i {}; i < event_type_seq.length (); ++i)
     {
       event_type = event_type_seq[i];
       inherited::remove (event_type);
@@ -98,7 +98,7 @@ TAO_Notify_EventTypeSeq::remove_seq (const CosNotification::EventTypeSeq& event_
 }
 
 void
-TAO_Notify_EventTypeSeq::insert_seq (const TAO_Notify_EventTypeSeq& event_type_seq)
+TAO_Notify_EventTypeSeq::insert_seq (TAO_Notify_EventTypeSeq const& event_type_seq)
 {
   TAO_Notify_EventTypeSeq::CONST_ITERATOR iter (event_type_seq);
 
@@ -109,7 +109,7 @@ TAO_Notify_EventTypeSeq::insert_seq (const TAO_Notify_EventTypeSeq& event_type_s
 }
 
 void
-TAO_Notify_EventTypeSeq::remove_seq (const TAO_Notify_EventTypeSeq& event_type_seq)
+TAO_Notify_EventTypeSeq::remove_seq (TAO_Notify_EventTypeSeq const& event_type_seq)
 {
   TAO_Notify_EventTypeSeq::CONST_ITERATOR iter (event_type_seq);
 
@@ -122,7 +122,7 @@ TAO_Notify_EventTypeSeq::remove_seq (const TAO_Notify_EventTypeSeq& event_type_s
 void
 TAO_Notify_EventTypeSeq::add_and_remove (TAO_Notify_EventTypeSeq& seq_added, TAO_Notify_EventTypeSeq& seq_remove)
 {
-  const TAO_Notify_EventType& special = TAO_Notify_EventType::special ();
+  TAO_Notify_EventType const& special = TAO_Notify_EventType::special ();
 
   if (this->find (special) == 0) // If this object has the special type.
     {
@@ -188,7 +188,7 @@ TAO_Notify_EventTypeSeq::add_and_remove (TAO_Notify_EventTypeSeq& seq_added, TAO
 
           // so now there are no specials anywhere..
             {
-              //= First remove the duplicates in the added and removes lists.
+              // First remove the duplicates in the added and removes lists.
               // compute the intersection.
 
               TAO_Notify_EventTypeSeq common;
@@ -207,7 +207,6 @@ TAO_Notify_EventTypeSeq::add_and_remove (TAO_Notify_EventTypeSeq& seq_added, TAO
               // update the current subscription.
               this->insert_seq (seq_added);
 
-
               // Similarly for removed.. if we're removing EA and now our current list looks like ABC we should emd up with
               // current subscription BC and Removed {A}
               common.reset ();
@@ -223,7 +222,7 @@ TAO_Notify_EventTypeSeq::add_and_remove (TAO_Notify_EventTypeSeq& seq_added, TAO
 }
 
 void
-TAO_Notify_EventTypeSeq::intersection (const TAO_Notify_EventTypeSeq& rhs, const TAO_Notify_EventTypeSeq& lhs)
+TAO_Notify_EventTypeSeq::intersection (TAO_Notify_EventTypeSeq const& rhs, TAO_Notify_EventTypeSeq const& lhs)
 {
   // linear search.
   TAO_Notify_EventTypeSeq::CONST_ITERATOR rhs_iter (rhs);
@@ -285,8 +284,7 @@ TAO_Notify_EventTypeSeq::save_persistent (TAO_Notify::Topology_Saver& saver)
 }
 
 TAO_Notify::Topology_Object*
-TAO_Notify_EventTypeSeq::load_child (const ACE_CString &type, CORBA::Long id,
-  const TAO_Notify::NVPList& attrs)
+TAO_Notify_EventTypeSeq::load_child (ACE_CString const & type, CORBA::Long id, TAO_Notify::NVPList const & attrs)
 {
   ACE_UNUSED_ARG (id);
   TAO_Notify::Topology_Object *result = this;
@@ -294,9 +292,12 @@ TAO_Notify_EventTypeSeq::load_child (const ACE_CString &type, CORBA::Long id,
 
   if ((type == "subscription") && et.init(attrs))
   {
-    if (DEBUG_LEVEL) ORBSVCS_DEBUG ((LM_DEBUG,
-      ACE_TEXT ("(%P|%t) Event_Type reload subscription\n")
-      ));
+    if (DEBUG_LEVEL)
+      {
+        ORBSVCS_DEBUG ((LM_DEBUG,
+          ACE_TEXT ("(%P|%t) Event_Type reload subscription\n")
+          ));
+      }
     inherited::insert(et);
   }
   return result;

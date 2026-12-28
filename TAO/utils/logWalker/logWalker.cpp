@@ -9,6 +9,7 @@
 // that traverse many processes could be tracked.
 
 #include "ace/OS_NS_stdio.h"
+#include <cstring>
 #include "ace/Log_Msg.h"
 #include "ace/streams.h"
 #include "ace/OS_NS_strings.h"
@@ -26,7 +27,7 @@ void
 parse_filename (Session &session, char * buffer)
 {
   Log log(session);
-  if (ACE_OS::strchr(buffer,'=') == 0)
+  if (std::strchr (buffer, '=') == nullptr)
     {
       log.process_file (ACE_TEXT_CHAR_TO_TCHAR(buffer));
     }
@@ -34,7 +35,7 @@ parse_filename (Session &session, char * buffer)
     {
       ACE_Tokenizer_T<char> tokens(buffer);
       tokens.delimiter_replace('=', 0);
-      char *alias = tokens.next();
+      char * const alias = tokens.next();
       ACE_TString filename = ACE_TEXT_CHAR_TO_TCHAR(tokens.next());
       log.process_file (filename.c_str(), alias);
     }
@@ -135,14 +136,16 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
       return 0;
     }
   Session session;
-  for (int i = 1; i < argc; i++)
+  for (int i = 1; i < argc; ++i)
     {
       if (ACE_OS::strcasecmp (argv[i], ACE_TEXT("-o")) == 0)
         {
           if (session.has_dir())
+          {
             ACE_ERROR_RETURN ((LM_ERROR,
                                "supply either output file "
                                "or directory but not both\n"), 0);
+          }
           session.outfile(ACE_TEXT_ALWAYS_CHAR(argv[++i]));
           continue;
         }
@@ -150,10 +153,12 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
           ACE_OS::strcasecmp (argv[i], ACE_TEXT("-dd")) == 0)
         {
           if (session.has_outfile())
+          {
             ACE_ERROR_RETURN ((LM_ERROR,
                                "supply either output file "
                                "or directory but not both\n"), 0);
-          bool split = ACE_OS::strcasecmp (argv[i], ACE_TEXT("-dd")) == 0;
+          }
+          bool const split = ACE_OS::strcasecmp (argv[i], ACE_TEXT("-dd")) == 0;
           session.make_dir (ACE_TEXT_ALWAYS_CHAR(argv[++i]), split);
           continue;
         }
@@ -165,10 +170,14 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
       if (ACE_OS::strcasecmp (argv[i], ACE_TEXT("-t")) == 0)
         {
           if (Session::set_tao_version (argv[++i]))
+          {
             continue;
+          }
           else
+          {
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT("TAO version must be 1.5, 1.6, 1.7, 1.8, or 2.0 \n")), 0);
+          }
         }
       if (ACE_OS::strcasecmp (argv[i], ACE_TEXT("-a")) == 0)
         {

@@ -1,16 +1,10 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   CEC_EventChannel.h
- *
+ *  @file CEC_EventChannel.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
- * A new implementation of the COS Event Channel.
+ * @brief A new implementation of the COS Event Channel.
  * This version does not rely on the RTEC in its implementation.
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_EVENTCHANNEL_H
 #define TAO_CEC_EVENTCHANNEL_H
@@ -104,29 +98,33 @@ public:
   class ServantBaseHash
   {
   public:
-    u_long operator() (PortableServer::ServantBase* const & ptr) const {
+    u_long operator() (PortableServer::ServantBase *const &ptr) const {
       return ACE_Utils::truncate_cast<u_long> ((intptr_t)ptr);
     }
   };
 
-  typedef ACE_Hash_Map_Manager_Ex<PortableServer::ServantBase*,
-                                  unsigned int,
-                                  ServantBaseHash,
-                                  ACE_Equal_To<PortableServer::ServantBase*>,
-                                  TAO_SYNCH_MUTEX> ServantRetryMap;
+  using ServantRetryMap = ACE_Hash_Map_Manager_Ex<PortableServer::ServantBase*,
+                                                  unsigned int,
+                                                  ServantBaseHash,
+                                                  ACE_Equal_To<PortableServer::ServantBase*>,
+                                                  TAO_SYNCH_MUTEX>;
 
   /**
    * constructor
    * If @a own_factory is not 0 it assumes ownership of the factory.
-   * If the factory is <nil> it uses the Service_Configurator to load
+   * If the factory is @c nullptr it uses the Service_Configurator to load
    * the Factory, if not found it uses TAO_CEC_Default_Resource_Factory
    */
-  TAO_CEC_EventChannel (const TAO_CEC_EventChannel_Attributes& attributes,
-                        TAO_CEC_Factory* factory = 0,
+  TAO_CEC_EventChannel (TAO_CEC_EventChannel_Attributes const &attributes,
+                        TAO_CEC_Factory *factory = nullptr,
                         int own_factory = 0);
 
-  /// destructor
-  virtual ~TAO_CEC_EventChannel ();
+  ~TAO_CEC_EventChannel () override;
+
+  TAO_CEC_EventChannel (TAO_CEC_EventChannel const &) = delete;
+  TAO_CEC_EventChannel (TAO_CEC_EventChannel &&) = delete;
+  TAO_CEC_EventChannel &operator= (TAO_CEC_EventChannel const &) = delete;
+  TAO_CEC_EventChannel &operator= (TAO_CEC_EventChannel &&) = delete;
 
   /// Start the internal threads (if any), etc.
   /// After this call the EC can be used.
@@ -151,7 +149,8 @@ public:
   /// Access the supplier control strategy.
   TAO_CEC_SupplierControl* supplier_control () const;
 
-  // = The factory methods, they delegate on the CEC_Factory.
+  /// @name The factory methods, they delegate on the CEC_Factory
+  /// @{
   /// Create and destroy a ProxyPushSupplier
   void create_proxy (TAO_CEC_ProxyPushSupplier*&);
   void destroy_proxy (TAO_CEC_ProxyPushSupplier*);
@@ -224,26 +223,27 @@ public:
   /// disconnected by the client
   int disconnect_callbacks () const;
 
-  // = The CosEventChannelAdmin::EventChannel methods...
+  /// @}
+  /// @name The CosEventChannelAdmin::EventChannel methods
+  /// @{
   /// The default implementation is:
   ///    this->consumer_admin ()->_this (env);
-  virtual CosEventChannelAdmin::ConsumerAdmin_ptr
-      for_consumers ();
+  CosEventChannelAdmin::ConsumerAdmin_ptr for_consumers () override;
 
   /// The default implementation is:
   ///    this->supplier_admin ()->_this (env);
-  virtual CosEventChannelAdmin::SupplierAdmin_ptr
-      for_suppliers ();
+  CosEventChannelAdmin::SupplierAdmin_ptr for_suppliers () override;
 
   /// Commit suicide.
-  virtual void destroy ();
+  void destroy () override;
 
   ServantRetryMap& get_servant_retry_map ();
 
   /// Forwarded to the factory
   CORBA::Policy_ptr
-  create_roundtrip_timeout_policy (const ACE_Time_Value &timeout);
+  create_roundtrip_timeout_policy (ACE_Time_Value const &timeout);
 
+  /// @}
 private:
   /// The POAs used to activate "supplier-side" and "consumer-side"
   /// objects.
@@ -261,16 +261,16 @@ private:
   int own_factory_;
 
   /// The dispatching "module"
-  TAO_CEC_Dispatching *dispatching_;
+  TAO_CEC_Dispatching *dispatching_ {};
 
   /// The pulling strategy
-  TAO_CEC_Pulling_Strategy *pulling_strategy_;
+  TAO_CEC_Pulling_Strategy *pulling_strategy_ {};
 
   /// The ConsumerAdmin implementation
-  TAO_CEC_ConsumerAdmin *consumer_admin_;
+  TAO_CEC_ConsumerAdmin *consumer_admin_ {};
 
   /// The SupplierAdmin implementation
-  TAO_CEC_SupplierAdmin *supplier_admin_;
+  TAO_CEC_SupplierAdmin *supplier_admin_ {};
 
   /// Consumer/Supplier reconnection flags
   int consumer_reconnect_;
@@ -281,8 +281,8 @@ private:
 
   /// Strategies to disconnect misbehaving or destroyed consumers and
   /// suppliers
-  TAO_CEC_ConsumerControl *consumer_control_;
-  TAO_CEC_SupplierControl *supplier_control_;
+  TAO_CEC_ConsumerControl *consumer_control_ {};
+  TAO_CEC_SupplierControl *supplier_control_ {};
 
   ServantRetryMap retry_map_;
 };

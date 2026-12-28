@@ -1,10 +1,10 @@
-// -*- C++ -*-
 #include "tao/Messaging/AMI_Arguments_Converter_Impl.h"
 #include "tao/operation_details.h"
 #include "tao/SystemException.h"
 #include "tao/Pluggable_Messaging_Utils.h"
 #include "tao/Reply_Dispatcher.h"
 #include "tao/CDR.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -66,7 +66,7 @@ TAO_AMI_Arguments_Converter_Impl::convert_reply (
     {
       TAO_OutputCDR output;
       errno = 0;
-      for (CORBA::ULong j = 0; j < nargs; ++j)
+      for (CORBA::ULong j {}; j < nargs; ++j)
         {
           if (!(args[j]->marshal (output)))
             {
@@ -85,9 +85,9 @@ TAO_AMI_Arguments_Converter_Impl::dsi_convert_reply (
 {
   if (server_request.operation_details ()->reply_dispatcher ())
     {
-      TAO_Pluggable_Reply_Params params (0);
+      TAO_Pluggable_Reply_Params params (nullptr);
       params.reply_status (GIOP::NO_EXCEPTION);
-      params.input_cdr_ = &input;
+      params.input_cdr_ = std::addressof (input);
       server_request.operation_details ()->
         reply_dispatcher ()->dispatch_reply (params);
     }
@@ -99,9 +99,9 @@ TAO_AMI_Arguments_Converter_Impl::handle_corba_exception (
   CORBA::Exception *exception)
 {
   TAO_OutputCDR output;
-  TAO_Pluggable_Reply_Params params (0);
+  TAO_Pluggable_Reply_Params params (nullptr);
   exception->_tao_encode (output);
-  if (CORBA::SystemException::_downcast (exception) != 0)
+  if (CORBA::SystemException::_downcast (exception) != nullptr)
     {
       params.reply_status (GIOP::SYSTEM_EXCEPTION);
     }
@@ -110,12 +110,10 @@ TAO_AMI_Arguments_Converter_Impl::handle_corba_exception (
       params.reply_status (GIOP::USER_EXCEPTION);
     }
   TAO_InputCDR input (output);
-  params.input_cdr_ = &input;
+  params.input_cdr_ = std::addressof (input);
   server_request.operation_details ()->
     reply_dispatcher ()->dispatch_reply (params);
 }
-
-// *********************************************************************
 
 // Initialization and registration of dynamic service object.
 
@@ -125,7 +123,6 @@ TAO_AMI_Arguments_Converter_Impl::Initializer ()
   return ACE_Service_Config::process_directive (
     ace_svc_desc_TAO_AMI_Arguments_Converter_Impl);
 }
-
 
 ACE_STATIC_SVC_DEFINE (
   TAO_AMI_Arguments_Converter_Impl,

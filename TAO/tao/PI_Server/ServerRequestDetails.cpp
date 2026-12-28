@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/PI_Server/ServerRequestDetails.h"
 
 #if TAO_HAS_INTERCEPTORS == 1
@@ -14,16 +13,16 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace TAO
 {
   void
-  ServerRequestDetails::apply_policies (const CORBA::PolicyList &policies)
+  ServerRequestDetails::apply_policies (CORBA::PolicyList const &policies)
   {
     // Flag to check for duplicate ProcessingModePolicy objects in the list.
-    bool processing_mode_applied = false;
+    bool processing_mode_applied {};
 
     CORBA::ULong const plen = policies.length ();
 
-    for (CORBA::ULong i = 0; i < plen; ++i)
+    for (CORBA::ULong i {}; i < plen; ++i)
       {
-        CORBA::Policy_var policy = CORBA::Policy::_duplicate (policies[i]);
+        CORBA::Policy_var const policy = CORBA::Policy::_duplicate (policies[i]);
 
         if (CORBA::is_nil (policy.in ()))
           {
@@ -47,9 +46,9 @@ namespace TAO
             processing_mode_applied = true;
 
             // Narrow the Policy to the ProcessingModePolicy interface.
-            PortableInterceptor::ProcessingModePolicy_var pm_policy =
-                    PortableInterceptor::ProcessingModePolicy::_narrow (
-                                                 policy.in ());
+            PortableInterceptor::ProcessingModePolicy_var const pm_policy =
+              PortableInterceptor::ProcessingModePolicy::_narrow (
+                policy.in ());
 
             // Save the value of the ProcessingModePolicy in our data member.
             this->processing_mode_ = pm_policy->processing_mode ();

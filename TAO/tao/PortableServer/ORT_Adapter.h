@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    ORT_Adapter.h
- *
+ *  @file ORT_Adapter.h
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
 #ifndef TAO_ORT_ADAPTER_H
 #define TAO_ORT_ADAPTER_H
 
@@ -27,7 +22,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace CORBA
 {
   class Object;
-  typedef Object *Object_ptr;
+  using Object_ptr = Object *;
 }
 
 namespace PortableInterceptor
@@ -39,7 +34,7 @@ namespace PortableInterceptor
 namespace PortableServer
 {
   class POA;
-  typedef POA* POA_ptr;
+  using POA_ptr = POA *;
 }
 
 namespace TAO
@@ -57,8 +52,8 @@ namespace TAO
   {
   public:
     /// Activate the ORT library
-    virtual int activate (const char *server_id,
-                          const char *orb_id,
+    virtual int activate (char const *server_id,
+                          char const *orb_id,
                           PortableInterceptor::AdapterName *,
                           PortableServer::POA_ptr poa) = 0;
 
@@ -84,15 +79,12 @@ namespace TAO
      * Methods required by the
      * PortableInterceptor::ObjectReferenceFactory ValueType.
      */
-    //@{
-    virtual CORBA::Object_ptr make_object (
-      const char * repository_id,
-      const PortableInterceptor::ObjectId & id) = 0;
-    //@}
+    /// @{
+    virtual CORBA::Object_ptr make_object (char const *repository_id, PortableInterceptor::ObjectId const & id) = 0;
+    /// @}
   };
 
- typedef
-  ACE_Array_Base<PortableInterceptor::ObjectReferenceTemplate*> ORT_Array;
+  using ORT_Array = ACE_Array_Base<PortableInterceptor::ObjectReferenceTemplate*>;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

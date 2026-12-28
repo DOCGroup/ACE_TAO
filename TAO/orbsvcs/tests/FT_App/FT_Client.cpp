@@ -1,4 +1,6 @@
 #include "FT_TestReplicaC.h"
+#include <cstdlib>
+#include <cstring>
 #include <ace/Vector_T.h>
 #include <ace/SString.h>
 #include <ace/Get_Opt.h>
@@ -9,7 +11,7 @@
 
 class FTClientMain
 {
-  typedef ACE_Vector<ACE_CString> StringVec;
+  using StringVec = ACE_Vector<ACE_CString>;
 public:
   ///////////////////////////
   // construction/destruction
@@ -41,8 +43,8 @@ private:
   ////////////////////
   // forbidden methods
  private:
-    FTClientMain (const FTClientMain & rhs);
-    FTClientMain & operator = (const FTClientMain & rhs);
+    FTClientMain (FTClientMain const & rhs);
+    FTClientMain & operator = (FTClientMain const & rhs);
 
   ////////////////
   // Data members
@@ -51,7 +53,7 @@ private:
 
   int argc_;
   ACE_TCHAR ** argv_;
-  const ACE_TCHAR * inFileName_;
+  ACE_TCHAR const *inFileName_;
   FILE *inFile_;
   FILE *commandIn_;
 
@@ -63,16 +65,14 @@ private:
     LOUD}
     verbose_;
 
-
   StringVec replica_iors_;
   size_t replica_pos_;
-  const char * replica_name_;
+  char const *replica_name_;
   FT_TEST::TestReplica_var replica_;
 };
 
-
 FTClientMain::FTClientMain ()
-  : inFile_(0)
+  : inFile_ (nullptr)
   , commandIn_(stdin)
   , verbose_(NORMAL)
   , replica_pos_(0)
@@ -85,7 +85,7 @@ FTClientMain::~FTClientMain ()
   if (this->inFile_)
   {
     ACE_OS::fclose (this->inFile_);
-    this->inFile_ = 0;
+    this->inFile_ = nullptr;
   }
 }
 
@@ -231,12 +231,14 @@ int FTClientMain::pass (
     if (! retry || command.length () == 0 )
     {
       char buffer[1000];
-      char *str_ = ACE_OS::fgets (buffer, sizeof(buffer)-1, this->commandIn_);
+      char *str_ = ACE_OS::fgets (buffer, sizeof (buffer) - 1, this->commandIn_);
       if ( str_ )
       {
-        str_ = ACE_OS::strrchr (str_, '\n');
+        str_ = std::strrchr (str_, '\n');
         if ( str_ )
+        {
           *str_ = '\0';
+        }
       }
       command = buffer;
     }
@@ -247,7 +249,7 @@ int FTClientMain::pass (
       char op = command[0];
       ACE_CString cdr = command.substr(1);
       char * junque;
-      long operand = ACE_OS::strtol(cdr.c_str(),&junque, 10);
+      long operand = std::strtol (cdr.c_str (), &junque, 10);
 
       if (this->verbose_ >= NOISY)
       {
@@ -440,7 +442,7 @@ int FTClientMain::pass (
               // not quite sure why, yet.  Dale
               this->replica_->is_alive();
             }
-            catch (const CORBA::Exception&)
+            catch (CORBA::Exception const &)
             {
               ACE_OS::fprintf (stdout, "FT Client: Ignoring expected exception during shutdown.\n");
               ; // ignore exception during shutdown
@@ -515,7 +517,6 @@ int FTClientMain::next_replica ()
   return result;
 }
 
-
 int FTClientMain::run ()
 {
   int result = 0;
@@ -546,7 +547,7 @@ int FTClientMain::run ()
       {
         result = pass (counter, more, command, retry);
       }
-      catch (const CORBA::SystemException& sysex)
+      catch (CORBA::SystemException const & sysex)
       {
         ACE_OS::fprintf (stdout, "FT Client: Caught system exception:\n");
         sysex._tao_print_exception ("FT Client");
@@ -596,7 +597,6 @@ int FTClientMain::run ()
   return result;
 }
 
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
@@ -608,7 +608,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       result = app.run ();
     }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("FT_Client::main\t\n");
       result = -1;

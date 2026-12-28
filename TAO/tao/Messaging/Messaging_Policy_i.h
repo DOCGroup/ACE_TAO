@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Messaging_Policy_i.h
- *
+ *  @file Messaging_Policy_i.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
 
 #ifndef TAO_MESSAGING_POLICY_I_H
 #define TAO_MESSAGING_POLICY_I_H
@@ -25,7 +20,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 #if (TAO_HAS_RELATIVE_ROUNDTRIP_TIMEOUT_POLICY == 1)
 
-/*
+/**
  * @class TAO_RelativeRoundtripTimeoutPolicy
  *
  * @brief Messaging::RelativeRoundtripTimeoutPolicy implementation
@@ -38,11 +33,12 @@ class TAO_RelativeRoundtripTimeoutPolicy
     public ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
-  TAO_RelativeRoundtripTimeoutPolicy (const TimeBase::TimeT& relative_expiry);
-
-  /// Copy constructor.
-  TAO_RelativeRoundtripTimeoutPolicy (const TAO_RelativeRoundtripTimeoutPolicy &rhs);
+  TAO_RelativeRoundtripTimeoutPolicy () = delete;
+  explicit TAO_RelativeRoundtripTimeoutPolicy (TimeBase::TimeT const &relative_expiry);
+  TAO_RelativeRoundtripTimeoutPolicy (TAO_RelativeRoundtripTimeoutPolicy const &rhs);
+  TAO_RelativeRoundtripTimeoutPolicy &operator= (TAO_RelativeRoundtripTimeoutPolicy const &) = delete;
+  TAO_RelativeRoundtripTimeoutPolicy (TAO_RelativeRoundtripTimeoutPolicy &&) = delete;
+  TAO_RelativeRoundtripTimeoutPolicy &operator= (TAO_RelativeRoundtripTimeoutPolicy &&) = delete;
 
   /// Implement the timeout hook, this is set in the ORB_Core at
   /// initialization time.
@@ -53,25 +49,24 @@ public:
 
   /// Helper method for the implementation of
   /// CORBA::ORB::create_policy.
-  static CORBA::Policy_ptr create (const CORBA::Any& val);
+  static CORBA::Policy_ptr create (CORBA::Any const &val);
 
   /// Returns a copy of @c this.
   virtual TAO_RelativeRoundtripTimeoutPolicy *clone () const;
 
-  // = The Messaging::RelativeRoundtripTimeoutPolicy methods
-  virtual TimeBase::TimeT relative_expiry ();
+  TimeBase::TimeT relative_expiry () override;
 
-  virtual CORBA::PolicyType policy_type ();
+  CORBA::PolicyType policy_type () override;
 
-  virtual CORBA::Policy_ptr copy ();
+  CORBA::Policy_ptr copy () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
   /// Change the CORBA representation to the ACE representation.
   void set_time_value (ACE_Time_Value &time_value);
 
   /// Return the cached policy type for this policy.
-  virtual TAO_Cached_Policy_Type _tao_cached_type () const;
+  TAO_Cached_Policy_Type _tao_cached_type () const override;
 
 private:
   /// The attribute
@@ -84,7 +79,7 @@ private:
 
 #if (TAO_HAS_SYNC_SCOPE_POLICY == 1)
 
-/*
+/**
  * @class TAO_Sync_Scope_Policy
  *
  * @brief Messaging::SyncScopePolicy implementation.
@@ -97,11 +92,12 @@ class TAO_Messaging_Export TAO_Sync_Scope_Policy
     public ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
-  TAO_Sync_Scope_Policy (Messaging::SyncScope synchronization);
-
-  /// Copy constructor.
-  TAO_Sync_Scope_Policy (const TAO_Sync_Scope_Policy &rhs);
+  TAO_Sync_Scope_Policy () = delete;
+  explicit TAO_Sync_Scope_Policy (Messaging::SyncScope synchronization);
+  TAO_Sync_Scope_Policy (TAO_Sync_Scope_Policy const &rhs);
+  TAO_Sync_Scope_Policy &operator= (TAO_Sync_Scope_Policy const &) = delete;
+  TAO_Sync_Scope_Policy (TAO_Sync_Scope_Policy &&) = delete;
+  TAO_Sync_Scope_Policy &operator= (TAO_Sync_Scope_Policy &&) = delete;
 
   /// Implement the Sync_Scope hook, this is set in the ORB_Core at
   /// initialization time.
@@ -112,25 +108,23 @@ public:
 
   /// Helper method for the implementation of
   /// CORBA::ORB::create_policy.
-  static CORBA::Policy_ptr create (const CORBA::Any& val);
+  static CORBA::Policy_ptr create (CORBA::Any const &val);
 
-  /// Returns a copy of <this>.
+  /// Returns a copy of this object.
   virtual TAO_Sync_Scope_Policy *clone () const;
 
-  // = The Messaging::SyncScopePolicy methods.
-
-  virtual Messaging::SyncScope synchronization ();
+  Messaging::SyncScope synchronization () override;
 
   void get_synchronization (Messaging::SyncScope &synchronization) const;
 
-  virtual CORBA::PolicyType policy_type ();
+  CORBA::PolicyType policy_type () override;
 
-  virtual CORBA::Policy_ptr copy ();
+  CORBA::Policy_ptr copy () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
-  // Return the cached policy type for this policy.
-  virtual TAO_Cached_Policy_Type _tao_cached_type () const;
+  /// Returns the cached policy type for this policy.
+  TAO_Cached_Policy_Type _tao_cached_type () const override;
 private:
   /// The attribute
   Messaging::SyncScope synchronization_;

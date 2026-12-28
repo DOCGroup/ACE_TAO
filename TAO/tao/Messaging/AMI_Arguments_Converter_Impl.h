@@ -1,14 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    AMI_Arguments_Converter_Impl.h
- *
+ *  @file AMI_Arguments_Converter_Impl.h
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
-
 #ifndef TAO_AMI_ARGUMENTS_CONVERTER_IMPL_H
 #define TAO_AMI_ARGUMENTS_CONVERTER_IMPL_H
 
@@ -26,7 +19,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-
 /**
  * @class TAO_AMI_Arguments_Converter_Impl
  *
@@ -39,24 +31,31 @@ class TAO_Messaging_Export TAO_AMI_Arguments_Converter_Impl
   : public TAO::Collocated_Arguments_Converter
 {
 public:
-  virtual void convert_request (TAO_ServerRequest & server_request,
-                                TAO::Argument * const args[],
-                                size_t nargs);
+  TAO_AMI_Arguments_Converter_Impl () = default;
 
-  virtual void dsi_convert_request (TAO_ServerRequest & server_request,
-                                    TAO_OutputCDR & output);
+  TAO_AMI_Arguments_Converter_Impl (TAO_AMI_Arguments_Converter_Impl const &) = delete;
+  TAO_AMI_Arguments_Converter_Impl &operator= (TAO_AMI_Arguments_Converter_Impl const &) = delete;
+  TAO_AMI_Arguments_Converter_Impl (TAO_AMI_Arguments_Converter_Impl &&) = delete;
+  TAO_AMI_Arguments_Converter_Impl &operator= (TAO_AMI_Arguments_Converter_Impl &&) = delete;
 
-  virtual void convert_reply (TAO_ServerRequest & server_request,
-                              TAO::Argument * const args[],
-                              size_t nargs);
+  void convert_request (TAO_ServerRequest & server_request,
+                        TAO::Argument * const args[],
+                        size_t nargs) override;
 
-  virtual void dsi_convert_reply (TAO_ServerRequest & server_request,
-                                  TAO_InputCDR & input);
+  void dsi_convert_request (TAO_ServerRequest & server_request,
+                            TAO_OutputCDR & output) override;
 
-  virtual void handle_corba_exception (TAO_ServerRequest & server_request,
-                                       CORBA::Exception *exception);
+  void convert_reply (TAO_ServerRequest & server_request,
+                      TAO::Argument * const args[],
+                      size_t nargs) override;
 
-  // Used to force the initialization of the ORB code.
+  void dsi_convert_reply (TAO_ServerRequest & server_request,
+                          TAO_InputCDR & input) override;
+
+  void handle_corba_exception (TAO_ServerRequest & server_request,
+                               CORBA::Exception *exception) override;
+
+  /// Forces initialization of the ORB code.
   static int Initializer ();
 };
 
@@ -72,5 +71,4 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 #include /**/ "ace/post.h"
 
 #endif /* TAO_AMI_ARGUMENTS_CONVERTER_IMPL_H */
-
 

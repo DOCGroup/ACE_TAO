@@ -1,4 +1,3 @@
-// -*- C++ -*-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE void
@@ -7,7 +6,7 @@ TAO::Refcounted_ObjectKey::incr_refcount ()
   ++this->refcount_;
 }
 
-ACE_INLINE const TAO::ObjectKey &
+ACE_INLINE TAO::ObjectKey const &
 TAO::Refcounted_ObjectKey::object_key () const
 {
   return this->object_key_;
@@ -27,6 +26,5 @@ TAO::Refcounted_ObjectKey::decr_refcount ()
 
   return 0;
 }
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL

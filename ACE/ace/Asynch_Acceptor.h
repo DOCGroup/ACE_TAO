@@ -1,12 +1,7 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    Asynch_Acceptor.h
- *
+ *  @file Asynch_Acceptor.h
  *  @author Irfan Pyarali (irfan@cs.wustl.edu)
  */
-//=============================================================================
 
 #ifndef ACE_ASYNCH_ACCEPTOR_H
 #define ACE_ASYNCH_ACCEPTOR_H
@@ -104,12 +99,12 @@ public:
    * @see ACE_INET_Addr
    * @see ACE_Service_Handler
    */
-  virtual int open (const ACE_INET_Addr &address,
+  virtual int open (ACE_INET_Addr const &address,
                     size_t bytes_to_read = 0,
                     bool pass_addresses = false,
                     int backlog = ACE_DEFAULT_ASYNCH_BACKLOG,
                     int reuse_addr = 1,
-                    ACE_Proactor *proactor = 0,
+                    ACE_Proactor *proactor = nullptr,
                     bool validate_new_connection = false,
                     int reissue_accept = 1,
                     int number_of_initial_accepts = -1);
@@ -130,7 +125,7 @@ public:
    * You need only call this method if the @a reissue_accept argument
    * passed to @c open() was 0.
    */
-  virtual int accept (size_t bytes_to_read = 0, const void *act = 0);
+  virtual int accept (size_t bytes_to_read = 0, void const *act = nullptr);
 
   /**
    * Cancels all pending accepts operations issued by this object.
@@ -160,9 +155,9 @@ public:
    *              the service will not be opened.
    * @retval  0   Service opening will proceeed.
    */
-  virtual int validate_connection (const ACE_Asynch_Accept::Result& result,
-                                   const ACE_INET_Addr &remote,
-                                   const ACE_INET_Addr& local);
+  virtual int validate_connection (ACE_Asynch_Accept::Result const & result,
+                                   ACE_INET_Addr const &remote,
+                                   ACE_INET_Addr const & local);
 
   /**
    * Template method for deciding whether to reissue accept.
@@ -177,9 +172,8 @@ public:
    */
   virtual int should_reissue_accept ();
 
-  //
-  // These are low level tweaking methods
-  //
+  /// @name Low-level acceptor options
+  /// @{
 
   /// Get flag that indicates if parsing and passing of addresses to
   /// the service_handler is necessary.
@@ -203,15 +197,16 @@ public:
   /// completes.
   virtual void reissue_accept (int new_value);
 
-  /// Get bytes to be read with the <accept> call.
+  /// Get bytes to be read with the @c accept call.
   virtual size_t bytes_to_read () const;
 
-  /// Set bytes to be read with the <accept> call.
+  /// Set bytes to be read with the @c accept call.
   virtual void bytes_to_read (size_t new_value);
+  /// @}
 
 protected:
   /// This is called when an outstanding accept completes.
-  void handle_accept (const ACE_Asynch_Accept::Result &result) override;
+  void handle_accept (ACE_Asynch_Accept::Result const &result) override;
 
   /// Return the listen handle.
   ACE_HANDLE handle () const override;
@@ -219,7 +214,7 @@ protected:
   void handle (ACE_HANDLE h) override;
 
   /// This parses the address from read buffer.
-  void parse_address (const ACE_Asynch_Accept::Result &result,
+  void parse_address (ACE_Asynch_Accept::Result const &result,
                       ACE_INET_Addr &remote_address,
                       ACE_INET_Addr &local_address);
 
@@ -235,7 +230,7 @@ protected:
 
   /// Address family used to open this object. Obtained from @a address passed
   /// to @c open().
-  int addr_family_;
+  int addr_family_ {};
 
 private:
   /// Handle used to listen for new connections.
@@ -245,17 +240,17 @@ private:
   ACE_Asynch_Accept asynch_accept_;
 
   /// Flag that indicates if parsing of addresses is necessary.
-  bool pass_addresses_;
+  bool pass_addresses_ {};
 
   /// Flag that indicates if address validation is required.
-  bool validate_new_connection_;
+  bool validate_new_connection_ {};
 
   /// Flag that indicates if a new accept should be reissued when a
   /// accept completes.
   int reissue_accept_;
 
-  /// Bytes to be read with the <accept> call.
-  size_t bytes_to_read_;
+  /// Bytes to be read with the @c accept call.
+  size_t bytes_to_read_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

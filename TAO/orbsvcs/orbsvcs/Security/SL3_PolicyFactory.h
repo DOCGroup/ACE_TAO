@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file SL3_PolicyFactory.h
- *
- * PolicyFactory implementation for the SecurityLevel3 policies.
- *
+ * @brief PolicyFactory implementation for the SecurityLevel3 policies.
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_SL3_POLICY_FACTORY_H
 #define TAO_SL3_POLICY_FACTORY_H
@@ -34,7 +28,7 @@ namespace TAO
   namespace SL3
     {
       /**
-       * @class olicyFactory
+       * @class PolicyFactory
        *
        * @brief SecurityLevel3 PolicyFactory
        *
@@ -45,21 +39,8 @@ namespace TAO
           public virtual ::CORBA::LocalObject
       {
       public:
-        /**
-         * @name Methods Required by the PolicyFactory Interface
-         *
-         * These are methods that must be implemented since they are
-         * pure virtual in the abstract base class.  They are the
-         * canonical methods required for all PolicyFactory
-         * sub-classes.
-         */
-        //@{
-        /// Construct a Test::Policy object as a test.
-        virtual CORBA::Policy_ptr create_policy (CORBA::PolicyType type,
-                                                 const CORBA::Any & value);
-
-        //@}
-
+        CORBA::Policy_ptr create_policy (CORBA::PolicyType type,
+                                         CORBA::Any const & value) override;
       };
   }  // End SL3 namespace.
 }  // End TAO namespace.

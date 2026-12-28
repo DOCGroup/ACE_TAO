@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #ifndef AST_EXTENDED_PORT_H
 #define AST_EXTENDED_PORT_H
 
@@ -9,22 +8,23 @@ class TAO_IDL_FE_Export AST_Extended_Port
   : public virtual AST_Field
 {
 public:
+  AST_Extended_Port () = delete;
   AST_Extended_Port (
     UTL_ScopedName *n,
     AST_PortType *porttype_ref);
-
-  virtual ~AST_Extended_Port ();
+  ~AST_Extended_Port () override;
+  AST_Extended_Port (AST_Extended_Port const &) = delete;
+  AST_Extended_Port (AST_Extended_Port &&) = delete;
+  AST_Extended_Port &operator= (AST_Extended_Port const &) = delete;
+  AST_Extended_Port &operator= (AST_Extended_Port &&) = delete;
 
   AST_PortType *port_type () const;
 
-  // Cleanup function.
-  virtual void destroy ();
+  void destroy () override;
 
-  // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &o);
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
   static AST_Decl::NodeType const NT;
 };

@@ -11,9 +11,9 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace
 {
-  typedef TAO_UIPMC_Mcast_Transport::Packets_Map::iterator HASH_MAP_ITER;
-  typedef TAO_UIPMC_Mcast_Transport::Packets_Map::value_type HASH_MAP_ENTRY;
-  typedef HASH_MAP_ENTRY** DESCRIPTOR_SET;
+  using HASH_MAP_ITER = TAO_UIPMC_Mcast_Transport::Packets_Map::iterator;
+  using HASH_MAP_ENTRY = TAO_UIPMC_Mcast_Transport::Packets_Map::value_type;
+  using DESCRIPTOR_SET = HASH_MAP_ENTRY**;
 
   // The two functions below are stolen from Transport_Cache_Manager.
 #if !defined (ACE_LACKS_QSORT)
@@ -63,7 +63,6 @@ namespace
                    reinterpret_cast<ACE_COMPARE_FUNC> (cpscmp));
 #endif /* ACE_LACKS_QSORT */
   }
-
 }
 
 namespace TAO_PG
@@ -86,7 +85,9 @@ namespace TAO_PG
 
         if ((*cur_iter).item ()->started () != ACE_Time_Value::zero &&
             now <= (*cur_iter).item ()->started () + delay)
+        {
           continue;
+        }
 
         if (TAO_debug_level >= 8)
           {
@@ -114,7 +115,9 @@ namespace TAO_PG
 
     // bound_ is a number of packets.
     if (current_size <= this->bound_)
+    {
       return;
+    }
 
     DESCRIPTOR_SET sorted_set;
     ACE_NEW (sorted_set, HASH_MAP_ENTRY*[current_size]);
@@ -122,7 +125,7 @@ namespace TAO_PG
 
     HASH_MAP_ITER iter = packets.begin ();
 
-    for (int i = 0; i < current_size; ++i)
+    for (int i {}; i < current_size; ++i)
       {
         sorted_set[i] = &(*iter);
         ++iter;
@@ -133,10 +136,12 @@ namespace TAO_PG
 
     // Since started() can return ACE_Time_Value::zero (lowest possible value)
     // then those broken packets will in the beginning of the sorted_set.
-    for (int i = 0; i < current_size; ++i)
+    for (int i {}; i < current_size; ++i)
       {
         if (current_size - i <= this->bound_)
+        {
           break;
+        }
 
         if (TAO_debug_level >= 8)
           {
@@ -175,22 +180,28 @@ namespace TAO_PG
         if ((*cur_iter).item ()->started () == ACE_Time_Value::zero)
           {
             if (TAO_debug_level >= 8)
-              ORBSVCS_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - MBFCS::cleanup, ")
-                          ACE_TEXT ("cleaning broken %d bytes (hash %d)\n"),
-                          (*cur_iter).item ()->data_length (),
-                          (*cur_iter).key ()));
+              {
+                ORBSVCS_DEBUG ((LM_DEBUG,
+                            ACE_TEXT ("TAO (%P|%t) - MBFCS::cleanup, ")
+                            ACE_TEXT ("cleaning broken %d bytes (hash %d)\n"),
+                            (*cur_iter).item ()->data_length (),
+                            (*cur_iter).key ()));
+              }
 
             std::unique_ptr<TAO_PG::UIPMC_Recv_Packet> guard ((*cur_iter).item ());
             packets.unbind (cur_iter);
           }
         else
+        {
           size += (*cur_iter).item ()->data_length ();
+        }
       }
 
     // bound_ is a number of bytes.
     if (static_cast<int> (size) <= this->bound_)
+    {
       return;
+    }
 
     int const current_size = static_cast<int> (packets.current_size ());
 
@@ -200,7 +211,7 @@ namespace TAO_PG
 
     iter = packets.begin ();
 
-    for (int i = 0; i < current_size; ++i)
+    for (int i {}; i < current_size; ++i)
       {
         sorted_set[i] = &(*iter);
         ++iter;
@@ -209,24 +220,27 @@ namespace TAO_PG
     sort_set (sorted_set, current_size);
 
     // We have to clean all those packets above bound.
-    for (int i = 0; i < current_size; ++i)
+    for (int i {}; i < current_size; ++i)
       {
         if (static_cast<int> (size) <= this->bound_)
+        {
           break;
+        }
 
         if (TAO_debug_level >= 8)
-          ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) - MBFCS::cleanup, ")
-                      ACE_TEXT ("cleaning %d bytes (hash %d)\n"),
-                      sorted_set[i]->item ()->data_length (),
-                      sorted_set[i]->key ()));
+          {
+            ORBSVCS_DEBUG ((LM_DEBUG,
+                        ACE_TEXT ("TAO (%P|%t) - MBFCS::cleanup, ")
+                        ACE_TEXT ("cleaning %d bytes (hash %d)\n"),
+                        sorted_set[i]->item ()->data_length (),
+                        sorted_set[i]->key ()));
+          }
 
         size -= sorted_set[i]->item ()->data_length ();
         std::unique_ptr<TAO_PG::UIPMC_Recv_Packet> guard (sorted_set[i]->item ());
         packets.unbind (sorted_set[i]);
       }
   }
-
 } // namespace TAO_PG
 
 TAO_END_VERSIONED_NAMESPACE_DECL

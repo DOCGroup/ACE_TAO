@@ -1,7 +1,5 @@
-/* -*- C++ -*- */
 /**
- *  @file   Kokyu.h
- *
+ *  @file Kokyu.h
  *  @author Venkita Subramonian (venkita@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison Chris Gill,
@@ -59,24 +57,23 @@ namespace Kokyu
   {
   public:
     Dispatcher () = default;
-    Dispatcher (const Dispatcher &) = delete;
+    Dispatcher (Dispatcher const &) = delete;
     Dispatcher (Dispatcher &&) = delete;
-    Dispatcher &operator= (const Dispatcher &) = delete;
+    Dispatcher &operator= (Dispatcher const &) = delete;
     Dispatcher &operator= (Dispatcher &&) = delete;
 
     /// Dispatch a command object based on the qos info supplied.
-    int dispatch (const Dispatch_Command*, const QoSDescriptor&);
+    int dispatch (Dispatch_Command const *, QoSDescriptor const &);
 
     /// Shut down the dispatcher. The dispatcher will stop processing requests.
     int shutdown ();
 
     /// Supply this interface with an appripriate implementation.
-    void implementation (Dispatcher_Impl*);
+    void implementation (Dispatcher_Impl *);
 
     int activate ();
 
-    /// Non virtual destructor. Read as <b><i>this class not available
-    /// for inheritance<i></b>.
+    /// @note This class is not intended to be used as a base class.
     ~Dispatcher ();
   private:
     /// Auto ptr to the implementation. Implementation will be created on the
@@ -84,7 +81,7 @@ namespace Kokyu
     std::unique_ptr<Dispatcher_Impl> dispatcher_impl_;
   };
 
-  typedef std::unique_ptr<Dispatcher> Dispatcher_Auto_Ptr;
+  using Dispatcher_Auto_Ptr = std::unique_ptr<Dispatcher>;
 
   /**
    * @class Dispatcher_Factory
@@ -98,9 +95,9 @@ namespace Kokyu
   class Kokyu_Export Dispatcher_Factory
   {
   public:
-    Dispatcher_Factory (const Dispatcher_Factory &) = delete;
+    Dispatcher_Factory (Dispatcher_Factory const &) = delete;
     Dispatcher_Factory (Dispatcher_Factory &&) = delete;
-    Dispatcher_Factory &operator= (const Dispatcher_Factory &) = delete;
+    Dispatcher_Factory &operator= (Dispatcher_Factory const &) = delete;
     Dispatcher_Factory &operator= (Dispatcher_Factory &&) = delete;
 
     /**
@@ -108,12 +105,12 @@ namespace Kokyu
       * (eg. events). The caller is responsible for freeing the
       * returned dynamically allocated memory.
       *
-      * @param config Configuration information for the dispatcher.
+      * @param attr Configuration information for the dispatcher.
       *
       * @return pointer to the dispatcher.
       */
     static Dispatcher*
-    create_dispatcher (const Dispatcher_Attributes& attr);
+    create_dispatcher (Dispatcher_Attributes const &attr);
   };
 } //end of namespace
 

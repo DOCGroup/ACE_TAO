@@ -1,6 +1,5 @@
 /**
  * @file ORB_Task.cpp
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 #include "ORB_Task.h"
@@ -18,7 +17,7 @@ ORB_Task::svc ()
     {
       this->orb_->run ();
     }
-  catch (const CORBA::Exception& )
+  catch (CORBA::Exception const &)
     {
     }
   return 0;

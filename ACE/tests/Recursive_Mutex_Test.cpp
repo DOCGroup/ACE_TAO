@@ -1,16 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    Recursive_Mutex_Test.cpp
+ *  @file Recursive_Mutex_Test.cpp
  *
- *    This test program verifies the functionality of the ACE_OS
+ *    @brief This test program verifies the functionality of the ACE_OS
  *    implementation of recursive mutexes on Win32 and Posix
  *    pthreads.
  *
  *  @author Prashant Jain <pjain@cs.wustl.edu> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Get_Opt.h"
@@ -19,7 +15,6 @@
 #include "ace/OS_NS_sys_time.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Recursive_Thread_Mutex.h"
-
 
 #if defined (ACE_HAS_THREADS)
 
@@ -31,7 +26,7 @@
 // use ACE_Process_Mutex.
 #if defined (ACE_HAS_WTHREADS)
 # include "ace/Process_Mutex.h"
-  typedef ACE_Process_Mutex ACE_TEST_MUTEX;
+  using ACE_TEST_MUTEX = ACE_Process_Mutex;
 #else
 # include "ace/Thread_Mutex.h"
   using ACE_TEST_MUTEX = ACE_Recursive_Thread_Mutex;
@@ -124,13 +119,15 @@ test_timed_wait (int nesting_level,
 {
   // Make sure that we're inside of a recursive level.
   if (nesting_level == 0)
-    test_timed_wait (nesting_level + 1,
-                     rm);
+    {
+      test_timed_wait (nesting_level + 1,
+                       rm);
+    }
   else
     {
       u_int seed = (u_int) ACE_OS::time (nullptr);
 
-      for (size_t i = 0; i < ACE_MAX_ITERATIONS / 2; i++)
+      for (size_t i = 0; i < ACE_MAX_ITERATIONS / 2; ++i)
         {
           int result = 0;
 
@@ -149,9 +146,11 @@ test_timed_wait (int nesting_level,
           if (rm->acquire (timeout) != 0)
             {
               if (errno == ETIME)
-                ACE_DEBUG ((LM_DEBUG,
-                            ACE_TEXT ("(%P|%t) = mutex acquisition ")
-                            ACE_TEXT ("timed out\n")));
+                {
+                  ACE_DEBUG ((LM_DEBUG,
+                              ACE_TEXT ("(%P|%t) = mutex acquisition ")
+                              ACE_TEXT ("timed out\n")));
+                }
               else if (errno == ENOTSUP)
                 {
 #if !defined (ACE_HAS_MUTEX_TIMEOUTS)
@@ -319,7 +318,7 @@ test_timed_wait (int nesting_level,
     }
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 recursion_worker (void *arg)
 {
   ACE_TEST_MUTEX *rm =
@@ -328,10 +327,10 @@ recursion_worker (void *arg)
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%P|%t) Starting test of recursion depth\n")));
   test_recursion_depth (0, rm);
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 timed_worker (void *arg)
 {
   ACE_TEST_MUTEX *rm =
@@ -340,7 +339,7 @@ timed_worker (void *arg)
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%P|%t) Starting test of timed wait\n")));
   test_timed_wait (0, rm);
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 #endif /* ACE_HAS_THREADS */
@@ -367,12 +366,12 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   ACE_Thread_Manager::instance ()->spawn_n (n_threads,
                                             ACE_THR_FUNC (recursion_worker),
-                                            (void *) &rm);
+                                            &rm);
   ACE_Thread_Manager::instance ()->wait ();
 
   ACE_Thread_Manager::instance ()->spawn_n (n_threads,
                                             ACE_THR_FUNC (timed_worker),
-                                            (void *) &rm);
+                                            &rm);
   ACE_Thread_Manager::instance ()->wait ();
 #else
   ACE_UNUSED_ARG (argc);

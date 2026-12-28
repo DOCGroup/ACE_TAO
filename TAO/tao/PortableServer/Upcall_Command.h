@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Upcall_Command.h
- *
+ *  @file Upcall_Command.h
  *  @author Ossama Othman
  */
-//=============================================================================
-
 #ifndef TAO_UPCALL_COMMAND_H
 #define TAO_UPCALL_COMMAND_H
 
@@ -40,7 +34,6 @@ namespace TAO
   class TAO_PortableServer_Export Upcall_Command
   {
   public:
-    /// Destructor.
     virtual ~Upcall_Command ();
 
     /// Execute the upcall.

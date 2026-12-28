@@ -1,16 +1,14 @@
-/* -*- C++ -*-  */
-
 #include "Messenger_i.h"
 #include <iostream>
 #include <fstream>
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("Messenger.ior");
+ACE_TCHAR const * ior_output_file = ACE_TEXT ("Messenger.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -28,15 +26,16 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     // Initialize orb
-    CORBA::ORB_var orb = CORBA::ORB_init( argc, argv );
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
+    {
       return 1;
+    }
 
     //Get reference to Root POA
     CORBA::Object_var obj = orb->resolve_initial_references( "RootPOA" );
@@ -61,11 +60,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::cout << "IOR written to file "<< ior_output_file << std::endl;
 
     // Accept requests
-    orb->run();
-    orb->destroy();
+    orb->run ();
+    orb->destroy ();
   }
 
-  catch(const CORBA::Exception& ex) {
+  catch (CORBA::Exception const & ex) {
     std::cerr << "Caught a CORBA exception: " << ex << std::endl;
     return 1;
   }

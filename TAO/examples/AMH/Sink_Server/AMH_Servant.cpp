@@ -1,4 +1,3 @@
-
 #include "AMH_Servant.h"
 #include "Timer_Handler.h"
 
@@ -19,19 +18,15 @@ AMH_Servant::AMH_Servant (CORBA::ORB_ptr orb)
   this->reactor_ = orb->orb_core ()->reactor ();
 }
 
-AMH_Servant::~AMH_Servant ()
-{
-}
-
 int
 AMH_Servant::parse_args (int &argc, ACE_TCHAR **argv)
 {
   // *** To get correct behaviour, SET POSIXLY_CORECT=1 on Linux
   // systems!!! ***
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("s:"));
-  int c;
+  int c {};
 
-  int count_argv = 0;
+  int count_argv {};
   while ((c = get_opts ()) != -1)
     {
       ++count_argv;
@@ -39,14 +34,16 @@ AMH_Servant::parse_args (int &argc, ACE_TCHAR **argv)
         {
         case 's':
           {
-            int time = ACE_OS::atoi (get_opts.opt_arg ());
+            int const time = ACE_OS::atoi (get_opts.opt_arg ());
             if (time >= 0)
+            {
               this->sleep_time_ = time;
+            }
 
             // Remove the option '-s' from argv []
             // to avoid any confusion that might result.
             {
-              for (int i = count_argv; i < argc; i++)
+              for (int i = count_argv; i < argc; ++i)
                 argv [i] = argv [i+2];
             }
 
@@ -104,7 +101,7 @@ AMH_Servant::test_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
           return;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception in start_test\n");
     }
@@ -122,7 +119,7 @@ AMH_Servant::start_test (Test::AMH_RoundtripResponseHandler_ptr _tao_rh)
     {
       _tao_rh->start_test ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception in start_test\n");
     }
@@ -135,11 +132,10 @@ AMH_Servant::end_test (Test::AMH_RoundtripResponseHandler_ptr _tao_rh)
     {
       _tao_rh->end_test ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception in end_test\n");
     }
 }
 
-
-//Global Footnote: This whole class seems to be thread-safe (and look ma, no locks! :)
+// Global Footnote: This whole class seems to be thread-safe (and look ma, no locks! :)

@@ -2,12 +2,12 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_string.h"
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR * argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -37,12 +37,12 @@ class IF_Test_client
 {
 public:
   int
-  foo (int argc, ACE_TCHAR *argv[], bool shutdown)
+  foo (int argc, ACE_TCHAR * argv[], bool shutdown)
   {
-    IF_EXE_M_R::IF_ExeCtrlData_var client;
-    IF_EXE_M_R::Test_Struct ts;
-    IF_EXE_M_R::CORBA_BaseFOOG FOOG;
-    IF_EXE_M_R::CORBA_FOOIInPlan bs;
+    IF_EXE_M_R::IF_ExeCtrlData_var client {};
+    IF_EXE_M_R::Test_Struct ts {};
+    IF_EXE_M_R::CORBA_BaseFOOG FOOG {};
+    IF_EXE_M_R::CORBA_FOOIInPlan bs {};
 
     FOOG.FOOD = IF_EXE_M_R::ENUM_FOOD (0);
     FOOG.FOOIID = CORBA::string_dup ("A_FOOG");
@@ -82,29 +82,30 @@ public:
         if (parse_args (argc, argv) != 0)
           return 1;
 
-        CORBA::Object_var obj = m_ORB_p->string_to_object (ior);
+        CORBA::Object_var const obj = m_ORB_p->string_to_object (ior);
         if (CORBA::is_nil (obj.in ()))
           {
             ACE_ERROR_RETURN ((LM_DEBUG,
-                                               "Nil Test::Hello reference <%s>\n",
-                                               ior),
-                                              1);
+                               "Nil Test::Hello reference <%s>\n",
+                               ior),
+                              1);
           }
         ACE_DEBUG ((LM_DEBUG, "RepositoryID: %s\n", obj->_interface_repository_id()));
         client = IF_EXE_M_R::IF_ExeCtrlData::_narrow (obj.in ());
         if (CORBA::is_nil (client.in ()))
           {
             ACE_ERROR_RETURN ((LM_DEBUG,
-                                         "Reference is not of type IF_EXE_M_R::IF_ExeCtrlData\n"),
-                                        1);
+                               "Reference is not of type IF_EXE_M_R::IF_ExeCtrlData\n"),
+                              1);
           }
+
         client->foo (ts);
         if (shutdown)
-          {
-            client->shutdown ();
-          }
+        {
+          client->shutdown ();
+        }
       }
-    catch (const CORBA::Exception &ex)
+    catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception ("Exception caught:");
       }
@@ -115,7 +116,7 @@ public:
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int retval = 0;
+  int retval {};
   try
     {
       m_ORB_p = CORBA::ORB_init (argc, argv);
@@ -126,11 +127,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           retval += testclient.foo (argc, argv, i == 9);
         }
     }
-  catch (const ::CORBA::Exception &ex)
+  catch (::CORBA::Exception const &ex)
     {
-      ex._tao_print_exception("ERROR : unexpected CORBA exception caugth :");
+      ex._tao_print_exception ("ERROR : unexpected CORBA exception caugth :");
       ++retval;
     }
   return retval;
 }
-

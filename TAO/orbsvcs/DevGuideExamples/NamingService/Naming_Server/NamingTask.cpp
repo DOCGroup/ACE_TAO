@@ -15,22 +15,22 @@ void NamingTask::waitInit ()
 {
   // Wait for Naming Service initialized.
   while (! initialized_) {
-    ACE_OS::sleep(ACE_Time_Value(0, 100 * 1000));
+    ACE_OS::sleep (ACE_Time_Value (0, 100 * 1000));
   }
 }
 
-void NamingTask::end()
+void NamingTask::end ()
 {
   orb_->shutdown(0);
-  this->wait();
+  this->wait ();
 }
 
-int NamingTask::svc()
+int NamingTask::svc ()
 {
   try {
     // Get reference to Root POA
-    CORBA::Object_var obj = orb_->resolve_initial_references("RootPOA");
-    PortableServer::POA_var poa = PortableServer::POA::_narrow(obj.in());
+    CORBA::Object_var const obj = orb_->resolve_initial_references ("RootPOA");
+    PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
     // Activate POA Manager
     PortableServer::POAManager_var poaManager = poa->the_POAManager();
@@ -39,23 +39,23 @@ int NamingTask::svc()
     // Initialize the naming service
     // We are not going to look for other naming servers
     TAO_Naming_Server naming;
-    if (naming.init(orb_.in(),
-                    poa.in(),
+    if (naming.init (orb_.in (),
+                    poa.in (),
                     ACE_DEFAULT_MAP_SIZE,
-                    0,
+                    nullptr,
                     0) == 0) {
       std::cout << "The Naming Service Task is ready." << std::endl;
       initialized_ = true;
       // Accept requests
-      orb_->run();
-      orb_->destroy();
+      orb_->run ();
+      orb_->destroy ();
       return 0;
     }
     else {
       std::cerr << "Unable to initialize the Naming Service." << std::endl;
     }
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << "NamingTask::svc() CORBA::Exception: " << ex << std::endl;
   }
 

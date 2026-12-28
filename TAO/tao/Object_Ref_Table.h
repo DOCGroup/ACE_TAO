@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     Object_Ref_Table.h
- *
+ *  @file Object_Ref_Table.h
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_OBJECT_REF_TABLE_H
 #define TAO_OBJECT_REF_TABLE_H
@@ -49,13 +43,16 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_Object_Ref_Table
 {
 public:
-  typedef ACE_Array_Map<CORBA::String_var,
-                        CORBA::Object_var,
-                        TAO::String_Var_Equal_To> Table;
+  TAO_Object_Ref_Table (TAO_Object_Ref_Table const &) = delete;
+  TAO_Object_Ref_Table &operator= (TAO_Object_Ref_Table const &) = delete;
+  TAO_Object_Ref_Table (TAO_Object_Ref_Table &&) = delete;
+  TAO_Object_Ref_Table &operator= (TAO_Object_Ref_Table &&) = delete;
+  using Table = ACE_Array_Map<CORBA::String_var,
+                              CORBA::Object_var,
+                              TAO::String_Var_Equal_To>;
 
-  typedef Table::iterator iterator;
+  using iterator = Table::iterator;
 
-  /// Constructor
   TAO_Object_Ref_Table ();
 
   /**
@@ -64,18 +61,16 @@ public:
    * @retval 0 Success
    * @retval -1 Duplicate id if @c rebind is false
    */
-  int register_initial_reference (const char * id,
-                                  CORBA::Object_ptr obj,
-                                  bool rebind = false);
+  int register_initial_reference (char const *id, CORBA::Object_ptr obj, bool rebind = false);
 
   /**
    * Unregister an object reference with the table
    */
-  CORBA::Object_ptr unregister_initial_reference (const char * id);
+  CORBA::Object_ptr unregister_initial_reference (char const *id);
 
   /// Return the object reference associated with the given ID.
   /// A duplicate is returned.
-  CORBA::Object_ptr resolve_initial_reference (const char * id);
+  CORBA::Object_ptr resolve_initial_reference (char const *id);
 
   /// Explicitly destroy the contents of the object reference table.
   void destroy ();
@@ -83,10 +78,10 @@ public:
   /**
    * @name Forward Iterators
    */
-  //@{
+  /// @{
   iterator begin ();
   iterator end ();
-  //@}
+  /// @}
 
   /// Return the current size of the underlying table.
   size_t current_size () const;
@@ -95,17 +90,12 @@ private:
   /**
    * @name The canonical ACE_Map methods
    */
-  //@{
-  int bind_i (const char *orb_id, CORBA::Object_ptr obj);
-  CORBA::Object_ptr find_i (const char *orb_id); // Returns a duplicate.
-  int unbind_i (const char *orb_id);
-  //@}
-
-private:
-  TAO_Object_Ref_Table (const TAO_Object_Ref_Table &) = delete;
-  void operator= (const TAO_Object_Ref_Table &) = delete;
-  TAO_Object_Ref_Table (TAO_Object_Ref_Table &&) = delete;
-  void operator= (TAO_Object_Ref_Table &&) = delete;
+  /// @{
+  int bind_i (char const *orb_id, CORBA::Object_ptr obj);
+  /// Returns a duplicate.
+  CORBA::Object_ptr find_i (char const *orb_id); // Returns a duplicate.
+  int unbind_i (char const *orb_id);
+  /// @}
 
 private:
   /// The implementation.

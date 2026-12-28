@@ -20,7 +20,9 @@ HTTP_Request::parse_line ()
 
   this->url_.init (this->request_.url ());
   if (this->url_.error () != 0)
+  {
     this->status_ = STATUS_INTERNAL_SERVER_ERROR;
+  }
 }
 
 int
@@ -35,7 +37,9 @@ HTTP_Request::espouse_line ()
                                this->url_.url_path ());
 
       if (count < 0)
+      {
         return -1;
+      }
 
       this->mb_->wr_ptr (count);
 
@@ -48,20 +52,24 @@ HTTP_Request::espouse_line ()
                            this->request_.version ());
 
   if (count < 0)
+  {
     return -1;
+  }
 
   this->mb_->wr_ptr (count);
 
-  if (this->url_.host () != 0)
+  if (this->url_.host () != nullptr)
     {
       JAWS_Header_Data *hd = this->headers ()->find ("Host");
-      if (hd == 0)
+      if (hd == nullptr)
         {
           count = ACE_OS::sprintf (this->mb_->wr_ptr (), "Host: %s\r\n",
                                    this->url_.host ());
 
           if (count < 0)
+          {
             return -1;
+          }
 
           this->mb_->wr_ptr (count);
         }

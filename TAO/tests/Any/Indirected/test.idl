@@ -1,4 +1,3 @@
-
 module Test
 {
   struct RecursiveStruct3;
@@ -14,5 +13,4 @@ module Test
   {
           RecursiveUnion3 uni;
   };
-
 };

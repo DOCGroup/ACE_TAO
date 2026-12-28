@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  * Copyright (C) 1989 Free Software Foundation, Inc.
  * written by Douglas C. Schmidt (d.schmidt@vanderbilt.edu)
@@ -30,7 +28,7 @@
 #include "ace/Truncate.h"
 
 /// Current release version.
-extern const char *version_string;
+extern char const *version_string;
 
 /// Reads input keys, possibly applies the reordering heuristic, sets
 /// the maximum associated value size (rounded up to the nearest power
@@ -41,7 +39,7 @@ Gen_Perf::Gen_Perf ()
   : max_hash_value (0),
     fewest_collisions (0),
     num_done (1),
-    union_set (nullptr)
+    union_set {}
 {
 }
 
@@ -55,27 +53,38 @@ Gen_Perf::compute_disjoint_union (char *set1, char *set2, char *set3)
   char *base = set3;
 
   while (*set1 && *set2)
-    if (*set1 == *set2)
-      set1++, set2++;
-    else
-      {
-        *set3 = *set1 < *set2 ? *set1++ : *set2++;
-        if (set3 == base || *set3 != *(set3 - 1))
-          set3++;
-      }
+    {
+      if (*set1 == *set2)
+        {
+          ++set1;
+          ++set2;
+        }
+      else
+        {
+          *set3 = *set1 < *set2 ? *set1++ : *set2++;
+          if (set3 == base || *set3 != *(set3 - 1))
+            {
+              ++set3;
+            }
+        }
+    }
 
   while (*set1)
     {
       *set3 = *set1++;
       if (set3 == base || *set3 != *(set3 - 1))
-        set3++;
+        {
+          ++set3;
+        }
     }
 
   while (*set2)
     {
       *set3 = *set2++;
       if (set3 == base || *set3 != *(set3 - 1))
-        set3++;
+        {
+          ++set3;
+        }
     }
   *set3 = '\0';
   return ACE_Utils::truncate_cast<int> (set3 - base);
@@ -88,15 +97,19 @@ Gen_Perf::compute_disjoint_union (char *set1, char *set2, char *set3)
 void
 Gen_Perf::sort_set (char *union_set, int len)
 {
-  for (int i = 0, j = len - 1; i < j; i++)
+  for (int i {}, j = len - 1; i < j; ++i)
     {
-      int curr, tmp;
+      int curr {};
+      unsigned char tmp {};
 
-      for (curr = i + 1, tmp = (int) union_set[curr];
+      for (curr = i + 1, tmp = static_cast<unsigned char> (union_set[curr]);
            curr > 0
-           && Vectors::occurrences[tmp] < Vectors::occurrences[(int) union_set[curr - 1]];
-           curr--)
-        union_set[curr] = union_set[curr - 1];
+           && Vectors::occurrences[Vectors::character_index (tmp)] <
+             Vectors::occurrences[Vectors::character_index (union_set[curr - 1])];
+           --curr)
+        {
+          union_set[curr] = union_set[curr - 1];
+        }
 
       union_set[curr] = static_cast<char> (tmp);
     }
@@ -108,8 +121,10 @@ Gen_Perf::hash (List_Node *key_node)
 {
   int sum = option[NOLENGTH] ? 0 : key_node->length;
 
-  for (char *ptr = key_node->keysig; *ptr; ptr++)
-      sum += Vectors::asso_values[(int) *ptr];
+  for (char const ptr : key_node->keysig)
+    {
+      sum += Vectors::asso_values[Vectors::character_index (ptr)];
+    }
 
   key_node->hash_value = sum;
   return sum;
@@ -124,8 +139,9 @@ Gen_Perf::hash (List_Node *key_node)
 inline int
 Gen_Perf::affects_prev (char c, List_Node *curr)
 {
-  int const original_char = Vectors::asso_values[(int) c];
-  int total_iterations = 0;
+  size_t const index = Vectors::character_index (c);
+  int const original_char = Vectors::asso_values[index];
+  int total_iterations {};
 
   if (!option[FAST])
     {
@@ -136,22 +152,24 @@ Gen_Perf::affects_prev (char c, List_Node *curr)
       total_iterations = option.iterations ();
 
       if (total_iterations == 0)
-        total_iterations = this->key_list.keyword_list_length ();
+        {
+          total_iterations = this->key_list.keyword_list_length ();
+        }
     }
 
   // Try all legal associated values.
 
   for (int i = total_iterations - 1; i >= 0; --i)
     {
-      Vectors::asso_values[(int) c] =
-        (Vectors::asso_values[(int) c]
+      Vectors::asso_values[index] =
+        (Vectors::asso_values[index]
          + (option.jump () ? option.jump () : ACE_OS::rand ()))
         & (option.asso_max () - 1);
 
       // Iteration Number array is a win, O(1) intialization time!
       this->char_search.reset ();
 
-      int collisions = 0;
+      int collisions {};
 
       // See how this asso_value change affects previous keywords.  If
       // it does better than before we'll take it!
@@ -177,7 +195,7 @@ Gen_Perf::affects_prev (char c, List_Node *curr)
     }
 
   // Restore original values, no more tries.
-  Vectors::asso_values[(int) c] = original_char;
+  Vectors::asso_values[index] = original_char;
 
   // If we're this far it's time to try the next character....
   return 1;
@@ -188,67 +206,93 @@ int
 Gen_Perf::change (List_Node *prior, List_Node *curr)
 {
   if (option[DEBUGGING])
-    ACE_DEBUG ((LM_DEBUG,
-                "collision on keyword #%d, prior = \"%C\", curr = \"%C\" hash = %d\n",
-                num_done,
-                prior->key,
-                curr->key,
-                curr->hash_value));
-  Gen_Perf::sort_set (this->union_set,
-                      compute_disjoint_union (prior->keysig,
-                                              curr->keysig,
-                                              this->union_set));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "collision on keyword #%d, prior = \"%C\", curr = \"%C\" hash = %d\n",
+                  num_done,
+                  prior->key.c_str (),
+                  curr->key.c_str (),
+                  curr->hash_value));
+    }
+  Gen_Perf::sort_set (this->union_set.get (),
+                      compute_disjoint_union (prior->keysig.data (),
+                                              curr->keysig.data (),
+                                              this->union_set.get ()));
 
   // Try changing some values, if change doesn't alter other values
   // continue normal action.
   ++fewest_collisions;
 
-  for (char *temp = union_set; *temp != '\0'; temp++)
-    if (affects_prev (*temp, curr) == 0)
-      {
-        if (option[DEBUGGING])
-          ACE_DEBUG ((LM_DEBUG,
-                      " by changing asso_value['%c'] (char #%d) to %d\n",
-                      *temp,
-                      temp - union_set + 1,
-                      Vectors::asso_values[(int) *temp]));
-        // Good, doesn't affect previous hash values, we'll take it.
-        return 0;
-      }
+  for (char *temp = this->union_set.get (); *temp != '\0'; ++temp)
+    {
+      if (affects_prev (*temp, curr) == 0)
+        {
+          if (option[DEBUGGING])
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          " by changing asso_value['%c'] (char #%d) to %d\n",
+                          *temp,
+                          temp - this->union_set.get () + 1,
+                          Vectors::asso_values[Vectors::character_index (*temp)]));
+            }
+          // Good, doesn't affect previous hash values, we'll take it.
+          return 0;
+        }
+    }
 
   for (List_Node *ptr = this->key_list.head;
        ptr != curr;
        ptr = ptr->next)
-    this->hash (ptr);
+    {
+      this->hash (ptr);
+    }
 
   this->hash (curr);
 
   if (option[DEBUGGING])
-    ACE_DEBUG ((LM_DEBUG,
-                "** collision not resolved after %d iterations, %d duplicates remain, continuing...\n",
-               !option[FAST] ? option.asso_max () : option.iterations () ? option.iterations () : this->key_list.keyword_list_length (),
-                fewest_collisions + this->key_list.total_duplicates));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "** collision not resolved after %d iterations, %d duplicates remain, continuing...\n",
+                  !option[FAST] ? option.asso_max () : option.iterations () ? option.iterations () : this->key_list.keyword_list_length (),
+                  fewest_collisions + this->key_list.total_duplicates));
+    }
   return 0;
 }
 
+/// Reads input keys, possibly applies the reordering heuristic, sets
+/// the maximum associated value size (rounded up to the nearest power
+/// of 2), may initialize the associated values array, and determines
+/// the maximum hash table size.
+/// @note Using random numbers is often helpful, though it is less
+/// deterministic.
 int
 Gen_Perf::open ()
 {
   if (this->key_list.read_keys () == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (option[ORDER])
-    this->key_list.reorder ();
+    {
+      this->key_list.reorder ();
+    }
 
   int asso_value_max = option.asso_max ();
   int const non_linked_length = this->key_list.keyword_list_length ();
 
   if (asso_value_max == 0)
-    asso_value_max = non_linked_length;
+    {
+      asso_value_max = non_linked_length;
+    }
   else if (asso_value_max > 0)
-    asso_value_max *= non_linked_length;
+    {
+      asso_value_max *= non_linked_length;
+    }
   else // if (asso_value_max < 0)
-    asso_value_max = non_linked_length / -asso_value_max;
+    {
+      asso_value_max = non_linked_length / -asso_value_max;
+    }
 
   option.asso_max (ACE_POW (asso_value_max));
 
@@ -256,7 +300,7 @@ Gen_Perf::open ()
     {
       ACE_OS::srand ((u_int) ACE_OS::time (nullptr));
 
-      for (int i = 0; i < ACE_STANDARD_CHARACTER_SET_SIZE; ++i)
+      for (int i {}; i < ACE_STANDARD_CHARACTER_SET_SIZE; ++i)
         {
           Vectors::asso_values[i] = (ACE_OS::rand () & (asso_value_max - 1));
         }
@@ -280,33 +324,33 @@ Gen_Perf::open ()
     + option.asso_max ()
     * option.max_keysig_size ();
 
-  ACE_NEW_RETURN (this->union_set,
+  char *union_set {};
+  ACE_NEW_RETURN (union_set,
                   char[2 * option.max_keysig_size () + 1],
                   -1);
+  this->union_set.reset (union_set);
   ACE_OS::printf ("/* ");
 
-  if (option[C])
-    ACE_OS::printf ("C");
-
-  else if (option[CPLUSPLUS])
-    ACE_OS::printf ("C++");
-
-  ACE_OS::printf (" code produced by gperf version %s */\n",
+  ACE_OS::printf ("C++ code produced by ACE gperf version %s */\n",
                   version_string);
   Options::print_options ();
 
   if (option[DEBUGGING])
-    ACE_DEBUG ((LM_DEBUG,
-                "total non-linked keys = %d\n"
-                "total duplicates = %d\n"
-                "maximum associated value is %d\n"
-                "maximum size of generated hash table is %d\n",
-                non_linked_length,
-                this->key_list.total_duplicates,
-                asso_value_max,
-                max_hash_value));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "total non-linked keys = %d\n"
+                  "total duplicates = %d\n"
+                  "maximum associated value is %d\n"
+                  "maximum size of generated hash table is %d\n",
+                  non_linked_length,
+                  this->key_list.total_duplicates,
+                  asso_value_max,
+                  max_hash_value));
+    }
   if (this->char_search.open (max_hash_value + 1) == -1)
-    return -1;
+    {
+      return -1;
+    }
   return 0;
 }
 
@@ -320,11 +364,11 @@ Gen_Perf::compute_binary_search ()
   this->key_list.string_sort ();
 
   // Assign hash values.
-  List_Node *curr = nullptr;
-  int hash_value;
+  List_Node *curr {};
+  int hash_value {};
   for (hash_value = 0, curr = this->key_list.head;
        curr != nullptr;
-       curr = curr->next, hash_value++)
+       curr = curr->next, ++hash_value)
     {
       curr->hash_value = hash_value;
     }
@@ -340,11 +384,11 @@ Gen_Perf::compute_linear_search ()
   this->key_list.string_sort ();
 
   // Assign hash values.
-  List_Node *curr = nullptr;
-  int hash_value = 0;
+  List_Node *curr {};
+  int hash_value {};
   for (hash_value = 0, curr = this->key_list.head;
        curr != nullptr;
-       curr = curr->next, hash_value++)
+       curr = curr->next, ++hash_value)
     {
       curr->hash_value = hash_value;
     }
@@ -354,7 +398,7 @@ Gen_Perf::compute_linear_search ()
 int
 Gen_Perf::compute_perfect_hash ()
 {
-  List_Node *curr = nullptr;
+  List_Node *curr {};
 
   for (curr = this->key_list.head;
        curr != nullptr;
@@ -365,13 +409,17 @@ Gen_Perf::compute_perfect_hash ()
       for (List_Node *ptr = this->key_list.head;
            ptr != curr;
            ptr = ptr->next)
-        if (ptr->hash_value == curr->hash_value)
-          {
-            if (this->change (ptr, curr) == -1)
-              return -1;
-            break;
-          }
-      num_done++;
+        {
+          if (ptr->hash_value == curr->hash_value)
+            {
+              if (this->change (ptr, curr) == -1)
+                {
+                  return -1;
+                }
+              break;
+            }
+        }
+      ++num_done;
     }
 
   // Make one final check, just to make sure nothing weird happened...
@@ -389,7 +437,7 @@ Gen_Perf::compute_perfect_hash ()
               // Keep track of the number of "dynamic" links (i.e., keys
               // that hash to the same value) so that we can use it later
               // when generating the output.
-              this->key_list.total_duplicates++;
+              ++this->key_list.total_duplicates;
             }
           else
             {
@@ -419,22 +467,30 @@ int
 Gen_Perf::run ()
 {
   if (this->open () == -1)
-    return 1;
+    {
+      return 1;
+    }
 
   if (option[BINARYSEARCH])
     {
       if (this->compute_binary_search () == -1)
-        return 1;
+        {
+          return 1;
+        }
     }
   else if (option[LINEARSEARCH])
     {
       if (this->compute_linear_search () == -1)
-        return 1;
+        {
+          return 1;
+        }
     }
   else
     {
       if (this->compute_perfect_hash () == -1)
-        return 1;
+        {
+          return 1;
+        }
 
       // Sorts the key word list by hash value, and then outputs the
       // list.  The generated hash table code is only output if the
@@ -453,18 +509,20 @@ Gen_Perf::~Gen_Perf ()
     {
       ACE_DEBUG ((LM_DEBUG,
                   "\ndumping occurrence and associated values tables\n"));
-      for (int i = 0; i < ACE_STANDARD_CHARACTER_SET_SIZE; i++)
-        if (Vectors::occurrences[i])
-          ACE_DEBUG ((LM_DEBUG,
-                      "Vectors::asso_values[%c] = %6d, Vectors::occurrences[%c] = %6d\n",
-                      i,
-                      Vectors::asso_values[i],
-                      i,
-                      Vectors::occurrences[i]));
+      for (int i {}; i < ACE_STANDARD_CHARACTER_SET_SIZE; ++i)
+        {
+          if (Vectors::occurrences[i])
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "Vectors::asso_values[%c] = %6d, Vectors::occurrences[%c] = %6d\n",
+                          i,
+                          Vectors::asso_values[i],
+                          i,
+                          Vectors::occurrences[i]));
+            }
+        }
       ACE_DEBUG ((LM_DEBUG,
                   "end table dumping\n"));
     }
-
-  delete [] this->union_set;
 }
 

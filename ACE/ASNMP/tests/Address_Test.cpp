@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    Address_Test.cpp
+ *  @file Address_Test.cpp
  *
- *  Test all the member functions of the Address family:
+ *  @brief Test all the member functions of the Address family:
  *  GenAddress, MacAddress, IpxAddress, IpAddress, UdpAddress
  *  all which derive from abstract base class Address.
  *
  *  @author Michael R. MacFaden <mrm@cisco.com>
  */
-//=============================================================================
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 Copyright 1997 Cisco Systems, Inc.
@@ -34,6 +31,7 @@ DAMAGES.
 -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
 #include "ace/OS_main.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "asnmp/address.h"
 #include "test_config.h"
@@ -46,11 +44,11 @@ static void TestGenAddr()
   // the constructors and destructors
   GenAddress *ga1 = new GenAddress("1.2.3.4"); // use ipv4 address
   ACE_ASSERT(ga1->valid() == 1);
-  GenAddress ga2(*ga1); // copy constructor;
+  GenAddress ga2(*ga1);
   ACE_ASSERT(ga2.valid() == 1);
   GenAddress ga3("localhost");
   ACE_ASSERT(ga3.valid() == 1);
-  GenAddress ga4; // default constructor
+  GenAddress ga4;
   ACE_ASSERT(ga4.valid() == 0);
   GenAddress ga5; // default constructor
   ACE_ASSERT(ga5.valid() == 0);
@@ -58,12 +56,12 @@ static void TestGenAddr()
   ACE_ASSERT(ga6.valid() == 1);
   GenAddress ga7("01234567.89ABcDeF0123"); // ipx address
   ACE_ASSERT(ga7.valid() == 1);
-  IpAddress ip("1.2.3.4");
+  IpAddress const ip ("1.2.3.4");
   ACE_ASSERT(ip.valid() == 1);
   GenAddress ga8(ip); // Address conversion
   ACE_ASSERT(ga8.valid() == 1);
 
-  const char *ptr = (const char *)ga8;
+  char const * const ptr = static_cast<char const *> (ga8);
 
   ACE_ASSERT(ga1 != 0);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) GenAddress:ga1(\"1.2.3.4\") [%s]\n",
@@ -122,17 +120,16 @@ static void TestGenAddr()
   void mask( const IpAddress& ipaddr);
   virtual addr_type get_type() const;
   virtual SmiUINT32 get_syntax();
-  int is_loopback() const;
-  int is_multicast() const;
-  int is_broadcast() const;
+  bool is_loopback() const;
+  bool is_multicast() const;
+  bool is_broadcast() const;
   int is_arpanet() const;
  */
 static void TestIpAddress()
 {
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpAddress: Tests\n"));
 
-  // constructors
-  GenAddress ga("255.255.255.255");
+  GenAddress const ga("255.255.255.255");
   IpAddress ia1;
   IpAddress ia2("224.2.3.4");
   ACE_ASSERT(ia2.is_multicast());
@@ -145,15 +142,15 @@ static void TestIpAddress()
   ACE_ASSERT(!ia4.is_multicast());
   IpAddress ia5(ga);
   ACE_ASSERT(ia5.is_broadcast());
-  IpAddress ia6 = IpAddress("10.0.0.2");
+  IpAddress const ia6 = IpAddress("10.0.0.2");
   ACE_ASSERT(ia6.is_private());
   ACE_ASSERT(!ia6.is_multicast());
   ACE_ASSERT(!ia6.is_loopback());
 
-  IpAddress ia7("172.16.0.1");
+  IpAddress const ia7("172.16.0.1");
   ACE_ASSERT(ia7.is_private());
 
-  IpAddress ia8("192.168.0.1");
+  IpAddress const ia8("192.168.0.1");
   ACE_ASSERT(ia8.is_private());
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpAddress:ia1(\"\") [%s]\n",
@@ -169,7 +166,7 @@ static void TestIpAddress()
 
   // other routines
   int status = 1;
-  const char *ptr = ia5.resolve_hostname(status);
+  char const *ptr = ia5.resolve_hostname(status);
   ACE_ASSERT(status == 0);
   ACE_ASSERT(ptr != 0);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpAddress:ia5.resolve_hostname():(\"\") [%s]\n",
@@ -182,7 +179,7 @@ static void TestIpAddress()
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpAddress:ia3.resolve_hostname()(\"localhost\") [%s]\n",
     ptr));
 
-   ptr = (const char *)ia5;
+   ptr = static_cast<char const *> (ia5);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpAddress:(const char *)(\"255.255.255.255\") [%s]\n",
     ptr));
 
@@ -203,7 +200,6 @@ static void TestIpAddress()
    ACE_ASSERT(ia5.get_type() == type_ip);
    ACE_ASSERT(ia5.valid() == 1);
 }
-
 
 // --------------- Netbios ---------------
 /*
@@ -251,7 +247,7 @@ static void TestNetbiosAddress()
 
   n1 = n4;
   ACE_ASSERT(n1 == n4);
-  ACE_ASSERT(ACE_OS::strcmp((const char *)n1, (const char *)n4) == 0);
+  ACE_ASSERT(std::strcmp(static_cast<char const *> (n1), static_cast<char const *> (n4)) == 0);
 
   n1.set_service_type(nb_server);
   ACE_ASSERT(nb_server == n1.get_service_type());
@@ -295,7 +291,7 @@ static void TestIpxAddress()
   IpxAddress xa1;
   ACE_ASSERT(xa1.valid() == 0);
   ACE_ASSERT(xa1.get_type() == type_ipx);
-  GenAddress gen("01234567.0123456789AB");
+  GenAddress const gen("01234567.0123456789AB");
   ACE_ASSERT(gen.valid() == 1);
   IpxAddress xa2("01234567.0123456789AB");
   ACE_ASSERT(xa2.get_type() == type_ipx);
@@ -315,10 +311,10 @@ static void TestIpxAddress()
   IpxAddress xa7("01234567-012345-6789AB");
   ACE_ASSERT(xa7.get_type() == type_ipx);
   ACE_ASSERT(xa7.valid() == 1);
-  IpxAddress xa8("01234567.");
+  IpxAddress const xa8("01234567.");
   ACE_ASSERT(xa8.get_type() == type_ipx);
   ACE_ASSERT(xa8.valid() == 0);
-  IpxAddress xa9(gen);
+  IpxAddress const xa9(gen);
   ACE_ASSERT(xa9.valid() == 1);
   IpxAddress *xa10 = new IpxAddress(xa9);
   ACE_ASSERT(xa10->get_type() == type_ipx);
@@ -341,7 +337,6 @@ static void TestIpxAddress()
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpxAddress:xa7(\"01234567-012345-6789AB\") [%s]\n",
     xa7.to_string()));
 
-  // assignment
   xa1 = xa3;
   ACE_ASSERT(xa1 == xa3);
   MacAddress mac;
@@ -349,7 +344,7 @@ static void TestIpxAddress()
   ACE_ASSERT(mac.valid() == 1);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpxAddress:xa4:get_hostid(\"01:23:45:67:89:ab\") [%s]\n", mac.to_string()));
 
-  const char *ptr = (const char *)xa7;
+  char const * const ptr = static_cast<char const *> (xa7);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpxAddress:xa7-ptr(\"01234567-012345-6789AB\") [%s]\n", ptr));
 }
 
@@ -396,7 +391,7 @@ static void TestMacAddress()
   MacAddress ma3("0123456789ABCEFGHI"); // invalid string
   ACE_ASSERT(ma3.valid() == 0);
   ACE_ASSERT(ma3.get_type() == type_mac);
-  GenAddress ga("01:23:45:67:89:AB"); // mac address
+  GenAddress const ga("01:23:45:67:89:AB"); // mac address
   MacAddress ma4(ma2);
   ACE_ASSERT(ma4.valid() == 1);
   ACE_ASSERT(ma4.get_type() == type_mac);
@@ -416,12 +411,12 @@ static void TestMacAddress()
     ma4.to_string()));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) MacAddress:ma5(\"\") [%s]\n",
     ma5.to_string()));
-  const char * ptr = (const char *)ma5;
+  char const * const ptr = static_cast<char const *> (ma5);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) MacAddress:ma5(\"\") [%s]\n",
     ptr));
 
   // hashFunction crashes if not usedwith valid fn
-  int x = ma2.hashFunction();
+  int const x = ma2.hashFunction();
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) MacAddress:ma2.hashFunction(\"483201\") [%d]\n",
     x));
@@ -468,12 +463,12 @@ static void TestUdpAddress()
   ACE_ASSERT(ua3.valid() == 1);
   ACE_ASSERT(ua3.get_type() == type_udp);
 
-  GenAddress ga("localhost");
+  GenAddress const ga("localhost");
   UdpAddress ua4(ga);
   ACE_ASSERT(ua4.valid() == 1);
   ACE_ASSERT(ua4.get_type() == type_udp);
 
-  IpAddress ia("localhost");
+  IpAddress const ia("localhost");
   UdpAddress ua5(ga);
   ACE_ASSERT(ua5.valid() == 1);
   ACE_ASSERT(ua5.get_type() == type_udp);
@@ -516,7 +511,7 @@ static void TestUdpAddress()
   ua1.set_port(333);
   ACE_ASSERT(ua1.get_port() == 333);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) UdpAddress:ua1.set_port()(\"333\") [%s]\n",
-    (const char *)ua1));
+    static_cast<char const *> (ua1)));
 }
 
 int

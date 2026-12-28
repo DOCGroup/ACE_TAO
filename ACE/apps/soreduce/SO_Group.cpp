@@ -1,4 +1,3 @@
-// -*- C++ -*-
 // File: SO_Group.cpp
 
 #include "ace/OS_NS_string.h"
@@ -31,17 +30,17 @@ SO_Group::~SO_Group ()
 }
 
 void
-SO_Group::add_executable (const char * path)
+SO_Group::add_executable (char const *path)
 {
   ACE_Process proc;
   ACE_Process_Options opts;
 
-  ACE_HANDLE pipe[2];
-  ACE_Pipe io(pipe);
+  ACE_HANDLE pipe[2] {};
+  ACE_Pipe const io(pipe);
 
   opts.set_handles (ACE_STDIN,pipe[1]);
 
-  int result = opts.command_line ("ldd %s",path);
+  int const result = opts.command_line ("ldd %s",path);
   // Prevent compiler warning about "unused variable" if ACE_ASSERT is
   // an empty macro.
   ACE_UNUSED_ARG (result);
@@ -49,11 +48,13 @@ SO_Group::add_executable (const char * path)
 
   proc.spawn (opts);
   if (ACE_OS::close(pipe[1]) == -1)
+  {
     ACE_DEBUG ((LM_DEBUG, "%p\n", "close"));
+  }
   opts.release_handles();
 
   const int max_line_length = 1000;
-  char line[max_line_length];
+  char line[max_line_length] {};
 
   while (true)
   {
@@ -80,7 +81,7 @@ SO_Group::add_executable (const char * path)
     while ((nread = ACE_OS::read (pipe[0], line + len, 1)) == 1
            && (line[len] != ' '))
       {
-        if (! bogus && ++len == max_line_length)
+        if (!bogus && ++len == max_line_length)
           {
             bogus = 1;
             break;
@@ -95,12 +96,12 @@ SO_Group::add_executable (const char * path)
     line[len] = 0;
     char * dot = ACE_OS::strchr (line,'.');
 
-    if (dot != 0)
+    if (dot != nullptr)
       {
         *dot = 0;
       }
 
-    char * libname = line + 3; // skip over "lib"
+    char * const libname = line + 3; // skip over "lib"
 
     // check to see if this is a new library
     int found = 0;
@@ -127,7 +128,7 @@ SO_Group::add_executable (const char * path)
       while ((nread = ACE_OS::read(pipe[0],line + len,1)) == 1 &&
              (line[len] != ' '))
         {
-          if (! bogus && ++len == max_line_length)
+          if (!bogus && ++len == max_line_length)
             {
               bogus = 1;
               break;
@@ -212,8 +213,3 @@ SO_Group::list_libs ()
       }
   }
 }
-
-
-
-
-

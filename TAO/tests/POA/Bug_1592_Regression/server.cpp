@@ -1,11 +1,11 @@
-// -*- C++ -*-
 #include "ace/Get_Opt.h"
+#include <memory>
 #include "test_i.h"
 #include "ServantLocator.h"
 #include "Server_ORBInitializer.h"
 #include "tao/ORBInitializer_Registry.h"
 
-const ACE_TCHAR * ior_file = 0;
+const ACE_TCHAR * ior_file {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -25,7 +25,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Usage:  %s "
                            "-o IOR\n",
-                           argv[0]),
+                           argv [0]),
                           -1);
       }
 
@@ -33,11 +33,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      Server_ORBInitializer *temp_initializer = 0;
+      Server_ORBInitializer *temp_initializer {};
       ACE_NEW_RETURN (temp_initializer,
                       Server_ORBInitializer,
                       -1);  // No exceptions yet!
@@ -53,9 +53,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -79,7 +81,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                               poa_manager.in (),
                               policies);
 
-      ServantLocator* sl = 0;
+      ServantLocator *sl {};
       ACE_NEW_THROW_EX (sl,
                         ServantLocator (orb.in ()),
                         CORBA::NO_MEMORY ());
@@ -99,16 +101,20 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         return -1;
 
       // Write IOR to a file.
-      FILE *output_file= ACE_OS::fopen (ior_file, "w");
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file <%s> for writing "
-                           "IOR:\n%s\n",
-                           ior_file,
-                           ior.in ()),
-                          1);
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
+        if (!output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open output file <%s> for writing "
+                               "IOR:\n%s\n",
+                               ior_file,
+                               ior.in ()),
+                              1);
+          }
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       // Run the ORB event loop.
       orb->run ();
@@ -129,7 +135,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         return 1;
       }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;

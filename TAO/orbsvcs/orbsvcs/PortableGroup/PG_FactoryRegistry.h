@@ -1,15 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    PG_FactoryRegistry.h
+ *  @file PG_FactoryRegistry.h
  *
- *  This file declares the implementation of PortableGroup::FactoryRegistry.
+ *  @brief This file declares the implementation of PortableGroup::FactoryRegistry.
  *  Eventually this should be folded into the Fault Tolerance ReplicationManager
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_PG_FACTORYREGISTRY_H_
 #define TAO_PG_FACTORYREGISTRY_H_
@@ -46,7 +42,7 @@ namespace TAO
 {
   /**
    * Implement the PortableGroup::FactoryRegistry interface
-   * Note FactoryRegistry is not part of the OMG standard.  It was added
+   * @note FactoryRegistry is not part of the OMG standard.  It was added
    * as part of the TAO implementation of Fault Tolerant CORBA
    */
   class TAO_PortableGroup_Export PG_FactoryRegistry
@@ -58,20 +54,23 @@ namespace TAO
       PortableGroup::FactoryInfos infos_;
 
       RoleInfo(size_t estimated_number_entries = 5);
+      RoleInfo (RoleInfo const &) = delete;
+      RoleInfo (RoleInfo &&) = delete;
+      RoleInfo & operator= (RoleInfo const &) = delete;
+      RoleInfo & operator= (RoleInfo &&) = delete;
     };
-    typedef ACE_Null_Mutex MapMutex;
-    typedef ACE_Hash_Map_Manager <ACE_CString, RoleInfo *, MapMutex>  RegistryType;
-    typedef ACE_Hash_Map_Entry <ACE_CString, RoleInfo *> RegistryType_Entry;
-    typedef ACE_Hash_Map_Iterator <ACE_CString, RoleInfo *, MapMutex> RegistryType_Iterator;
+    using MapMutex = ACE_Null_Mutex;
+    using RegistryType = ACE_Hash_Map_Manager<ACE_CString, RoleInfo *, MapMutex>;
+    using RegistryType_Entry = ACE_Hash_Map_Entry<ACE_CString, RoleInfo *>;
+    using RegistryType_Iterator = ACE_Hash_Map_Iterator<ACE_CString, RoleInfo *, MapMutex>;
 
-    //////////////////////
-    // non-CORBA interface
   public:
-    /// Constructor
-    PG_FactoryRegistry (const char * name = "FactoryRegistry");
-
-    /// virtual Destructor
-    virtual ~PG_FactoryRegistry ();
+    PG_FactoryRegistry (char const * name = "FactoryRegistry");
+    ~PG_FactoryRegistry () override;
+    PG_FactoryRegistry (PG_FactoryRegistry const &) = delete;
+    PG_FactoryRegistry (PG_FactoryRegistry &&) = delete;
+    PG_FactoryRegistry & operator= (PG_FactoryRegistry const &) = delete;
+    PG_FactoryRegistry & operator= (PG_FactoryRegistry &&) = delete;
 
     /**
      * Parse command line arguments.
@@ -104,57 +103,47 @@ namespace TAO
      * @param result is a place to return status to be returned by the process
      * @returns 0 to continue.  1 to quit.
      */
-    int idle(int & result);
+    int idle (int &result);
 
     /**
      * Identify this object.
      * @return a string to identify this object for logging/console message purposes.
      */
-    const char * identity () const;
+    char const * identity () const;
 
     /**
      * An object reference to the this object.
      * Duplicated by the call so it may (and probably should) be assigned to a _var..
      */
-    ::PortableGroup::FactoryRegistry_ptr reference();
+    ::PortableGroup::FactoryRegistry_ptr reference ();
 
-    ////////////////////////////////
-    // override servant base methods
-    virtual void _remove_ref ();
+    /// Override the servant base reference-counting method.
+    void _remove_ref () override;
 
     //////////////////
     // CORBA interface
     // See IDL for documentation
 
-    virtual void register_factory (
-        const char * role,
-        const char * type_id,
-        const PortableGroup::FactoryInfo & factory_info);
+    void register_factory (
+        char const *role,
+        char const *type_id,
+        PortableGroup::FactoryInfo const &factory_info) override;
 
-    virtual void unregister_factory (
-        const char * role,
-        const PortableGroup::Location & location);
+    void unregister_factory (char const *role, PortableGroup::Location const &location) override;
 
-    virtual void unregister_factory_by_role (const char * role);
+    void unregister_factory_by_role (char const *role) override;
 
+    void unregister_factory_by_location (PortableGroup::Location const &location) override;
 
-    virtual void unregister_factory_by_location (
-      const PortableGroup::Location & location);
+    ::PortableGroup::FactoryInfos * list_factories_by_role (char const *role, CORBA::String_out type_id) override;
 
-    virtual ::PortableGroup::FactoryInfos * list_factories_by_role (
-        const char * role,
-        CORBA::String_out type_id);
+    ::PortableGroup::FactoryInfos * list_factories_by_location (PortableGroup::Location const &location) override;
 
-    virtual ::PortableGroup::FactoryInfos * list_factories_by_location (
-      const PortableGroup::Location & location);
-
-    /////////////////////////
-    // Implementation methods
   private:
     /**
      * Write this factory's IOR to a file
      */
-    int write_ior_file (const ACE_TCHAR * outputFile, const char * ior);
+    int write_ior_file (ACE_TCHAR const *outputFile, char const *ior);
 
     ///////////////
     // Data Members
@@ -192,7 +181,7 @@ namespace TAO
     /**
      * A file to which the factory's IOR should be written.
      */
-    const ACE_TCHAR * ior_output_file_;
+    ACE_TCHAR const * ior_output_file_ {};
 
     /**
      * A name to be used to register the factory with the name service.
@@ -213,7 +202,7 @@ namespace TAO
      */
     enum {LIVE, DEACTIVATED, GONE} quit_state_;
 
-    int linger_;
+    int linger_ {};
 
     RegistryType registry_;
   };

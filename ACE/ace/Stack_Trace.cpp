@@ -1,6 +1,5 @@
-//=============================================================================
 /**
- *  @file   Stack_Trace.cpp
+ *  @file Stack_Trace.cpp
  *
  *  @brief  Encapsulate string representation of stack trace.
  *
@@ -18,10 +17,11 @@
  *  If you add support for a new platform, please add a bullet to the
  *  above list with durable references to the origins of your code.
  */
-//=============================================================================
 
 #include "ace/Stack_Trace.h"
+#include <iterator>
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_stdio.h"
 #include <algorithm>
 
@@ -42,7 +42,7 @@ ACE_Stack_Trace::ACE_Stack_Trace (ssize_t starting_frame_offset, size_t num_fram
   this->generate_trace (starting_frame_offset, num_frames);
 }
 
-const char*
+char const *
 ACE_Stack_Trace::c_str () const
 {
   return &this->buf_[0];
@@ -73,20 +73,21 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset, size_t num_frame
 void
 ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset, size_t num_frames)
 {
-  const size_t MAX_FRAMES = 128;
-  const ssize_t INITIAL_FRAME = 3;
+  size_t const MAX_FRAMES = 128;
+  ssize_t const INITIAL_FRAME = 3;
 
   void* stack[MAX_FRAMES];
   size_t stack_size = 0;
   char** stack_syms;
 
   if (num_frames == 0)
+  {
     num_frames = MAX_FRAMES;
+  }
 
-  size_t starting_frame =
-    determine_starting_frame (INITIAL_FRAME, starting_frame_offset);
+  size_t const starting_frame = determine_starting_frame (INITIAL_FRAME, starting_frame_offset);
 
-  stack_size = ::backtrace (&stack[0], sizeof(stack)/sizeof(stack[0]));
+  stack_size = ::backtrace (&stack[0], std::size (stack));
   if (stack_size != 0)
     {
       stack_syms = ::backtrace_symbols (stack, stack_size);
@@ -130,7 +131,7 @@ struct ACE_Stack_Trace_stackstate
 
 //@TODO: Replace with a TSS-based pointer to avoid problems in multithreaded environs,
 //       or use a mutex to serialize access to this.
-static ACE_Stack_Trace_stackstate* ACE_Stack_Trace_stateptr = 0;
+static ACE_Stack_Trace_stackstate* ACE_Stack_Trace_stateptr {};
 
 static void
 ACE_Stack_Trace_Add_Frame_To_Buf (INSTR *caller,
@@ -139,7 +140,9 @@ ACE_Stack_Trace_Add_Frame_To_Buf (INSTR *caller,
                                   ACE_VX_USR_ARG_T *args)
 {
   if (ACE_Stack_Trace_stateptr == 0)
-    return;
+    {
+      return;
+    }
 
   ACE_Stack_Trace_stackstate *stackstate = ACE_Stack_Trace_stateptr;
 
@@ -149,7 +152,9 @@ ACE_Stack_Trace_Add_Frame_To_Buf (INSTR *caller,
   --stackstate->starting_frame;
 
   if (stackstate->num_frames == 0 || stackstate->starting_frame > 0)
-    return;
+    {
+      return;
+    }
 
   // These are references so that the structure gets updated
   // in the code below.
@@ -161,13 +166,17 @@ ACE_Stack_Trace_Add_Frame_To_Buf (INSTR *caller,
 
   // VxWorks can pass -1 for "nargs" if there was an error
   if (nargs == -1)
-    nargs = 0;
+    {
+      nargs = 0;
+    }
 
   len += ACE_OS::sprintf (&buf[len], "%p: %p (", caller, func);
   for (int i = 0; i < nargs; ++i)
     {
       if (i != 0)
-        len += ACE_OS::sprintf (&buf[len], ", ");
+        {
+          len += ACE_OS::sprintf (&buf[len], ", ");
+        }
       len += ACE_OS::sprintf(&buf[len], "0x" ACE_VX_ARG_FORMAT, args[i]);
     }
 
@@ -178,11 +187,13 @@ void
 ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
                                  size_t num_frames)
 {
-  const size_t MAX_FRAMES = 128;
-  const ssize_t INITIAL_FRAME = 3;
+  size_t const MAX_FRAMES = 128;
+  ssize_t const INITIAL_FRAME = 3;
 
   if (num_frames == 0)
-    num_frames = MAX_FRAMES;
+    {
+      num_frames = MAX_FRAMES;
+    }
 
   size_t starting_frame =
     determine_starting_frame (INITIAL_FRAME, starting_frame_offset);
@@ -197,7 +208,6 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
   ACE_Stack_Trace_stateptr = &state;
   trcStack (&regs, (FUNCPTR)ACE_Stack_Trace_Add_Frame_To_Buf, taskIdSelf ());
 }
-
 
 #elif defined(VXWORKS) && defined(__RTP__)
 #  include <setjmp.h>
@@ -215,10 +225,13 @@ void
 ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
                                  size_t num_frames)
 {
-  const size_t MAX_FRAMES = 128;
-  const ssize_t INITIAL_FRAME = 2;
+  size_t const MAX_FRAMES = 128;
+  ssize_t const INITIAL_FRAME = 2;
 
-  if (num_frames == 0) num_frames = MAX_FRAMES;
+  if (num_frames == 0)
+    {
+      num_frames = MAX_FRAMES;
+    }
   size_t starting_frame =
     determine_starting_frame (INITIAL_FRAME, starting_frame_offset);
 
@@ -226,7 +239,10 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
   setjmp (regs);
 
   TASK_DESC desc;
-  if (taskInfoGet (taskIdSelf (), &desc) == ERROR) return;
+  if (taskInfoGet (taskIdSelf (), &desc) == ERROR)
+    {
+      return;
+    }
 
   TRC_OS_CTX osCtx;
   osCtx.stackBase = desc.td_pStackBase;
@@ -250,30 +266,36 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
       if (trcLibFuncs.lvlInfoGet (fp, pc, &osCtx, &prevFp, &prevPc, &prevFn)
           == ERROR)
         {
-          ACE_OS::strcpy (this->buf_, UNABLE_TO_GET_TRACE);
+          std::strcpy (this->buf_, UNABLE_TO_GET_TRACE);
           return;
         }
 
-      if(prevPc == 0 || prevFp == 0) break;
+      if (prevPc == 0 || prevFp == 0)
+        {
+          break;
+        }
 
       if (depth >= starting_frame)
         {
           //Hopefully a future version of VxWorks will have a system call
           //for an RTP to query its own symbols, but this is not possible now.
           //An enhancement request has been filed under WIND00123307.
-          const char *fnName = "(no symbols)";
+          char const *fnName = "(no symbols)";
 
-          static const int N_ARGS = 12;
+          static constexpr int N_ARGS = 12;
           ACE_VX_USR_ARG_T buf[N_ARGS];
-          ACE_VX_USR_ARG_T *pArgs = 0;
+          ACE_VX_USR_ARG_T *pArgs {};
           int numArgs =
             trcLibFuncs.lvlArgsGet (prevPc, prevFn, prevFp,
                                     buf, N_ARGS, &pArgs);
 
           // VxWorks can return -1 for "numArgs" if there was an error
-          if (numArgs == -1) numArgs = 0;
+          if (numArgs == -1)
+            {
+              numArgs = 0;
+            }
 
-          size_t len = ACE_OS::strlen (this->buf_);
+          size_t const len = std::strlen (this->buf_);
           size_t space = SYMBUFSIZ - len - 1;
           char *cursor = this->buf_ + len;
           size_t written = ACE_OS::snprintf (cursor, space, "%p %s",
@@ -281,10 +303,16 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
           cursor += written;
           space -= written;
 
-          if (space < 1) return; //no point in logging when we're out of buffer
+          if (space < 1)
+            {
+              return; //no point in logging when we're out of buffer
+            }
           for (int arg = 0; numArgs != -1 && pArgs && arg < numArgs; ++arg)
             {
-              if (arg == 0) *cursor++ = '(', --space;
+              if (arg == 0)
+                {
+                  *cursor++ = '(', --space;
+                }
               written = ACE_OS::snprintf (cursor, space,
                                           (arg < numArgs - 1) ?
                                           ACE_VX_ARG_FORMAT ", " :
@@ -292,9 +320,15 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
                                           pArgs[arg]);
               cursor += written;
               space -= written;
-              if (space && arg == numArgs - 1) *cursor++ = ')', --space;
+              if (space && arg == numArgs - 1)
+                {
+                  *cursor++ = ')', --space;
+                }
             }
-          if (space) *cursor++ = '\n', --space;
+          if (space)
+            {
+              *cursor++ = '\n', --space;
+            }
           *cursor++ = 0; //we saved space for the null terminator
         }
 
@@ -337,38 +371,36 @@ typedef struct _dbghelp_functions
   DWORD64 (WINAPI *SymGetModuleBase64) (HANDLE hProc, DWORD64 dwAddr);
   PVOID (WINAPI *SymFunctionTableAccess64) (HANDLE hProc, DWORD64 AddrBase);
 
-  typedef BOOL (WINAPI *SymFromAddr_t)
+  using SymFromAddr_t = BOOL (WINAPI *)
     (HANDLE hProc, DWORD64 Addr, PDWORD64 Disp, PSYMBOL_INFO Symbol);
   SymFromAddr_t SymFromAddr;
 
-  typedef BOOL (WINAPI *SymGetLineFromAddr64_t) (HANDLE hProc, DWORD64 dwAddr,
-                                                 PDWORD pdwDisplacement,
-                                                 PIMAGEHLP_LINE64 Line);
+  using SymGetLineFromAddr64_t = BOOL (WINAPI *) (HANDLE hProc, DWORD64 dwAddr,
+                                                   PDWORD pdwDisplacement,
+                                                   PIMAGEHLP_LINE64 Line);
   SymGetLineFromAddr64_t SymGetLineFromAddr64;
 
-  typedef DWORD (WINAPI *SymSetOptions_t) (DWORD SymOptions);
+  using SymSetOptions_t = DWORD (WINAPI *) (DWORD SymOptions);
   SymSetOptions_t SymSetOptions;
 
-  typedef DWORD (WINAPI *SymGetOptions_t) ();
+  using SymGetOptions_t = DWORD (WINAPI *) ();
   SymGetOptions_t SymGetOptions;
 
-  typedef BOOL (WINAPI *SymInitialize_t) (HANDLE hProc, PCTSTR UserSearchPath,
-                                          BOOL invasive);
+  using SymInitialize_t = BOOL (WINAPI *) (HANDLE hProc, PCTSTR UserSearchPath,
+                                            BOOL invasive);
   SymInitialize_t SymInitialize;
 
-  typedef BOOL
-  (WINAPI *StackWalk64_t) (DWORD MachineType, HANDLE hPRoc, HANDLE hThr,
-                           LPSTACKFRAME64 StackFrame, PVOID ContextRecord,
-                           PREAD_PROCESS_MEMORY_ROUTINE64 RMRoutine,
-                           PFUNCTION_TABLE_ACCESS_ROUTINE64 FTARoutine,
-                           PGET_MODULE_BASE_ROUTINE64 GMBRoutine,
-                           PTRANSLATE_ADDRESS_ROUTINE64 TranslateAddress);
+  using StackWalk64_t = BOOL (WINAPI *) (DWORD MachineType, HANDLE hPRoc, HANDLE hThr,
+                                         LPSTACKFRAME64 StackFrame, PVOID ContextRecord,
+                                         PREAD_PROCESS_MEMORY_ROUTINE64 RMRoutine,
+                                         PFUNCTION_TABLE_ACCESS_ROUTINE64 FTARoutine,
+                                         PGET_MODULE_BASE_ROUTINE64 GMBRoutine,
+                                         PTRANSLATE_ADDRESS_ROUTINE64 TranslateAddress);
   StackWalk64_t StackWalk64;
 
-  typedef BOOL (WINAPI *SymCleanup_t) (HANDLE hProc);
+  using SymCleanup_t = BOOL (WINAPI *) (HANDLE hProc);
   SymCleanup_t SymCleanup;
 } dbghelp_functions;
-
 
 #  pragma warning (push)
 #  pragma warning (disable:4706)
@@ -378,7 +410,9 @@ static bool load_dbghelp_library_if_needed (dbghelp_functions *pDbg)
   //search so we get the "enhanced" dbghelp if the user has it but it is not
   //first on the path.
   if (!(pDbg->hMod = ACE_TEXT_LoadLibrary (ACE_TEXT ("Dbghelp"))))
-    return false;
+    {
+      return false;
+    }
 
   //@TODO: Cache this so we don't have to re-link every time.  When to unload?
 
@@ -395,7 +429,6 @@ static bool load_dbghelp_library_if_needed (dbghelp_functions *pDbg)
 }
 #  pragma warning (pop)
 
-
 struct frame_state {
   STACKFRAME64 sf;
   PSYMBOL_INFO pSym;
@@ -406,7 +439,9 @@ static int
 add_frame_to_buf (struct frame_state const *fs, void *usrarg)
 {
   if (fs == 0 || usrarg == 0)
-    return -1;
+    {
+      return -1;
+    }
 
   char *buf = static_cast<char *> (usrarg);
 
@@ -461,9 +496,11 @@ cs_operate(int (*func)(struct frame_state const *, void *), void *usrarg,
   dbghelp_functions dbg;
   if (!load_dbghelp_library_if_needed (&dbg))
     {
-      ACE_OS::strcpy (static_cast<char *> (usrarg),
-                      "<error loading dbghelp.dll>");
-      if (dbg.hMod) FreeLibrary (dbg.hMod);
+      std::strcpy (static_cast<char *> (usrarg), "<error loading dbghelp.dll>");
+      if (dbg.hMod)
+        {
+          FreeLibrary (dbg.hMod);
+        }
       return 1;
     }
 
@@ -549,10 +586,14 @@ cs_operate(int (*func)(struct frame_state const *, void *), void *usrarg,
                                  dbg.SymFunctionTableAccess64,
                                  dbg.SymGetModuleBase64, 0);
       if (!ok || fs.sf.AddrFrame.Offset == 0)
-        break;
+        {
+          break;
+        }
 
       if (current_frame < starting_frame)
-        continue;
+        {
+          continue;
+        }
 
       func (&fs, usrarg);
     }
@@ -573,11 +614,13 @@ void
 ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
                                  size_t num_frames)
 {
-  const size_t MAX_FRAMES = 128;
-  const ssize_t INITIAL_FRAME = 3;
+  size_t const MAX_FRAMES = 128;
+  ssize_t const INITIAL_FRAME = 3;
 
   if (num_frames == 0)
-    num_frames = MAX_FRAMES;
+    {
+      num_frames = MAX_FRAMES;
+    }
 
   size_t starting_frame =
     determine_starting_frame (INITIAL_FRAME, starting_frame_offset);

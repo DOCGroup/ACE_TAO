@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    CC_test_utils.cpp
+ *  @file CC_test_utils.cpp
  *
- *    This class provides a namespace for utility functions for the
+ *    @brief This class provides a namespace for utility functions for the
  *    concurrency service test.
  *
  *  @author   Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "CC_test_utils.h"
 #include "CC_naming_service.h"
@@ -17,20 +13,30 @@
 
 char *CC_TestUtils::get_lock_mode_name (CosConcurrencyControl::lock_mode mode)
 {
-  if (mode==CosConcurrencyControl::read)
+  if (mode == CosConcurrencyControl::read)
+  {
     return const_cast<char*> ("read");
+  }
 
-  if (mode==CosConcurrencyControl::write)
+  if (mode == CosConcurrencyControl::write)
+  {
     return  const_cast<char*> ("write");
+  }
 
-  if (mode==CosConcurrencyControl::upgrade)
+  if (mode == CosConcurrencyControl::upgrade)
+  {
     return const_cast<char*> ("upgrade");
+  }
 
-  if (mode==CosConcurrencyControl::intention_read)
+  if (mode == CosConcurrencyControl::intention_read)
+  {
     return const_cast<char*> ("intention_read");
+  }
 
-  if (mode==CosConcurrencyControl::intention_write)
+  if (mode == CosConcurrencyControl::intention_write)
+  {
     return const_cast<char*> ("intention_write");
+  }
 
   return const_cast<char*> ("unknown lock mode");
 }
@@ -51,10 +57,10 @@ CC_TestUtils::create_lock_set ()
                            "null lock set objref returned by factory\n"),
                           0);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("CC_Client::create_lock_set");
-      return 0;
+      return nullptr;
     }
   return lock_set;
 }

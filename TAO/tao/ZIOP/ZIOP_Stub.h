@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    ZIOP_Stub.h
- *
- *  This file contains the declaration for the ZIOP Stub.
- *
+ *  @file ZIOP_Stub.h
+ *  @brief This file contains the declaration for the ZIOP Stub.
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
 
 #ifndef TAO_ZIOP_STUB_H_
 #define TAO_ZIOP_STUB_H_
@@ -45,20 +39,24 @@ namespace TAO
 class TAO_ZIOP_Export TAO_ZIOP_Stub : public TAO_Stub
 {
 public:
-  TAO_ZIOP_Stub (const char *repository_id,
-                 const TAO_MProfile &profiles,
+  TAO_ZIOP_Stub () = delete;
+  TAO_ZIOP_Stub (TAO_ZIOP_Stub const &) = delete;
+  TAO_ZIOP_Stub (TAO_ZIOP_Stub &&) = delete;
+  TAO_ZIOP_Stub &operator= (TAO_ZIOP_Stub const &) = delete;
+  TAO_ZIOP_Stub &operator= (TAO_ZIOP_Stub &&) = delete;
+  TAO_ZIOP_Stub (char const *repository_id,
+                 TAO_MProfile const &profiles,
                  TAO_ORB_Core *orb_core);
-
-  virtual ~TAO_ZIOP_Stub ();
+  ~TAO_ZIOP_Stub () override;
 
   /**
    * Returns the effective policy if @a type is a known client-exposed
    * policy type.  Returns the effective override for all other policy
    * types.
    */
-  CORBA::Policy_ptr get_policy (CORBA::PolicyType type);
+  CORBA::Policy_ptr get_policy (CORBA::PolicyType type) override;
 
-  CORBA::Policy_ptr get_cached_policy (TAO_Cached_Policy_Type type);
+  CORBA::Policy_ptr get_cached_policy (TAO_Cached_Policy_Type type) override;
 
 private:
   /// Helper method used to parse the policies.
@@ -75,22 +73,12 @@ private:
   CORBA::Policy *effective_compression_enabling_policy ();
   CORBA::Policy *effective_compression_id_list_policy ();
 
-  // The following attribute are used to cache
-  // the different kind of policies and avoid to
-  // parse the MProfile's policy list each time we
-  // are asked about a given policy.
-
+  /// Cache policy references to avoid reparsing the MProfile policy list.
   CORBA::Policy_var compression_enabling_policy_;
 
   CORBA::Policy_var compression_id_list_policy_;
 
-  CORBA::Boolean are_policies_parsed_;
-
-private:
-  TAO_ZIOP_Stub (const TAO_ZIOP_Stub &) = delete;
-  TAO_ZIOP_Stub (TAO_ZIOP_Stub &&) = delete;
-  TAO_ZIOP_Stub &operator = (const TAO_ZIOP_Stub &) = delete;
-  TAO_ZIOP_Stub &operator = (TAO_ZIOP_Stub &&) = delete;
+  CORBA::Boolean are_policies_parsed_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

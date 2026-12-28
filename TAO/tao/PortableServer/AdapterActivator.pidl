@@ -1,6 +1,5 @@
 /**
  * @file AdapterActivator.pidl
- *
  * @brief PIDL source for the PortableServer module.
  */
 

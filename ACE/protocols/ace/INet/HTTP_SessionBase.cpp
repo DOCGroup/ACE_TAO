@@ -12,6 +12,7 @@
 #include "ace/INET_Addr.h"
 #include "ace/String_Base.h"
 #include <istream>
+#include <memory>
 #include <ostream>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -28,7 +29,7 @@ namespace ACE
         http_timeout_ (DEFAULT_TIMEOUT),
         keep_alive_timeout_ (DEFAULT_KEEP_ALIVE_TIMEOUT),
         reconnect_timer_ (DEFAULT_KEEP_ALIVE_TIMEOUT),
-        reconnect_countdown_ (&reconnect_timer_),
+        reconnect_countdown_ (std::addressof (reconnect_timer_)),
         keep_alive_ (keep_alive),
         needs_reconnect_ (false),
         cannot_reconnect_ (false),
@@ -38,9 +39,9 @@ namespace ACE
       }
 
     SessionBase::SessionBase (u_short port,
-                              const ACE_Time_Value& timeout,
+                              ACE_Time_Value const& timeout,
                               bool keep_alive,
-                              const ACE_Time_Value* alive_timeout)
+                              ACE_Time_Value const* alive_timeout)
       : port_ (port),
         reactive_ (false),
         in_stream_ (0),
@@ -48,7 +49,7 @@ namespace ACE
         http_timeout_ (timeout),
         keep_alive_timeout_ (DEFAULT_KEEP_ALIVE_TIMEOUT),
         reconnect_timer_ (DEFAULT_KEEP_ALIVE_TIMEOUT),
-        reconnect_countdown_ (&reconnect_timer_),
+        reconnect_countdown_ (std::addressof (reconnect_timer_)),
         keep_alive_ (keep_alive),
         needs_reconnect_ (false),
         cannot_reconnect_ (false),
@@ -73,9 +74,8 @@ namespace ACE
 
         this->close ();
 
-        unsigned long f_reactor = use_reactor ? ACE_Synch_Options::USE_REACTOR : 0;
-        ACE_Synch_Options sync_opt (ACE_Synch_Options::USE_TIMEOUT | f_reactor,
-                                    this->http_timeout_);
+        unsigned long const f_reactor = use_reactor ? ACE_Synch_Options::USE_REACTOR : 0;
+        ACE_Synch_Options const sync_opt (ACE_Synch_Options::USE_TIMEOUT | f_reactor, this->http_timeout_);
 
         return this->connect_i (sync_opt);
       }
@@ -90,7 +90,7 @@ namespace ACE
             this->in_stream_ = 0;
           }
 
-        bool keep_alive = this->keep_alive ();
+        bool const keep_alive = this->keep_alive ();
         if ((this->is_connected () && !keep_alive) || this->reconnect_needed ())
         {
           close();
@@ -108,21 +108,29 @@ namespace ACE
             if (this->cannot_reconnect_ || !this->connect(this->reactive_))
               {
                 if (!this->cannot_reconnect_)
-                  INET_ERROR (1, (LM_ERROR, DLINFO
-                                  ACE_TEXT ("(%d) HTTP_SessionBase::send_request - ")
-                                  ACE_TEXT ("reconnect failed\n"),
-                                  ACE_OS::last_error ()));
+                  {
+                    INET_ERROR (1, (LM_ERROR, DLINFO
+                                    ACE_TEXT ("(%d) HTTP_SessionBase::send_request - ")
+                                    ACE_TEXT ("reconnect failed\n"),
+                                    ACE_OS::last_error ()));
+                  }
                 return ACE::IOS::Null::out_stream_;
               }
           }
         if (!keep_alive)
+        {
           request.set_keep_alive (false);
+        }
         if (!request.has_host ())
           {
             if (this->port_ == URL::HTTP_PORT)
-              request.set_host (this->host_);
+              {
+                request.set_host (this->host_);
+              }
             else
-              request.set_host (this->host_, this->port_);
+              {
+                request.set_host (this->host_, this->port_);
+              }
           }
 
         this->expects_response_body_ = request.get_method() != Request::HTTP_HEAD;
@@ -181,9 +189,13 @@ namespace ACE
     std::ostream& SessionBase::request_stream ()
       {
         if (this->out_stream_)
-          return *this->out_stream_;
+          {
+            return *this->out_stream_;
+          }
         else
-          return ACE::IOS::Null::out_stream_;
+          {
+            return ACE::IOS::Null::out_stream_;
+          }
       }
 
     std::ostream& SessionBase::request_stream (
@@ -195,7 +207,9 @@ namespace ACE
             return *this->out_stream_;
           }
         else
+        {
           return ACE::IOS::Null::out_stream_;
+        }
       }
 
     std::istream& SessionBase::receive_response (Response& response)
@@ -279,9 +293,13 @@ namespace ACE
     std::istream& SessionBase::response_stream ()
       {
         if (this->in_stream_)
-          return *this->in_stream_;
+          {
+            return *this->in_stream_;
+          }
         else
-          return ACE::IOS::Null::in_stream_;
+          {
+            return ACE::IOS::Null::in_stream_;
+          }
       }
 
     std::istream& SessionBase::response_stream (
@@ -293,7 +311,9 @@ namespace ACE
             return *this->in_stream_;
           }
         else
+        {
           return ACE::IOS::Null::in_stream_;
+        }
       }
 
     void SessionBase::close ()
@@ -304,7 +324,6 @@ namespace ACE
 
         this->close_i ();
       }
-
   }
 }
 

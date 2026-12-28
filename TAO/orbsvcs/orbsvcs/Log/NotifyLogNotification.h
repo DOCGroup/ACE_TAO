@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   NotifyLogNotification.h
- *
- *  Methods to enable log-generated events.
- *
+ *  @file NotifyLogNotification.h
+ *  @brief Methods to enable log-generated events.
  *  @author D A Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
 
 #ifndef TAO_TLS_NOTIFY_LOG_NOTIFICATION_H
 #define TAO_TLS_NOTIFY_LOG_NOTIFICATION_H
@@ -44,32 +38,37 @@ class TAO_NotifyLog_Serv_Export TAO_NotifyLogNotification :
   public POA_CosNotifyComm::PushSupplier
 {
 public:
-  /// Constructor.
-  TAO_NotifyLogNotification (CosNotifyChannelAdmin::EventChannel_ptr);
-
-  /// Destructor.
-  ~TAO_NotifyLogNotification ();
+  TAO_NotifyLogNotification (TAO_NotifyLogNotification const &) = delete;
+  TAO_NotifyLogNotification (TAO_NotifyLogNotification &&) = delete;
+  TAO_NotifyLogNotification & operator= (TAO_NotifyLogNotification const &) = delete;
+  TAO_NotifyLogNotification & operator= (TAO_NotifyLogNotification &&) = delete;
+  TAO_NotifyLogNotification (CosNotifyChannelAdmin::EventChannel_ptr event_channel);
+  ~TAO_NotifyLogNotification () override;
 
 protected:
-  // = Helper methods
-  // = Data members
-
+  /// @name Data members
+  /// @{
   /// The proxy that we are connected to.
   CosNotifyChannelAdmin::ProxyPushConsumer_var proxy_consumer_;
 
   /// This supplier's id.
   CosNotifyChannelAdmin::ProxyID proxy_consumer_id_;
+  /// @}
 
-  // = NotifySubscribe
-  virtual void subscription_change (
-        const CosNotification::EventTypeSeq & added,
-        const CosNotification::EventTypeSeq & removed);
+  /// @name NotifySubscribe methods
+  /// @{
+  void subscription_change (
+    CosNotification::EventTypeSeq const & added,
+    CosNotification::EventTypeSeq const & removed) override;
+  /// @}
 
-  // = StructuredPushSupplier method
-    virtual void disconnect_push_supplier ();
+  /// @name StructuredPushSupplier method
+  /// @{
+  void disconnect_push_supplier () override;
+  /// @}
 
   /// Send the event on the event channel.
-  virtual void send_notification (const CORBA::Any& any);
+  void send_notification (CORBA::Any const & any) override;
 
 private:
   /// A reference to the ORB.

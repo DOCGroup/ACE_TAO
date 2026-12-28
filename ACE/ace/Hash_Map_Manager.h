@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Hash_Map_Manager.h
- *
- *  Backward compatibility header.
- *
+ *  @file Hash_Map_Manager.h
+ *  @brief Backward compatibility header.
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_HASH_MAP_MANAGER_H
 #define ACE_HASH_MAP_MANAGER_H

@@ -15,9 +15,7 @@ TAO_EC_ConsumerAdmin::TAO_EC_ConsumerAdmin (TAO_EC_Event_Channel_Base *ec)
     this->event_channel_->consumer_poa ();
 }
 
-TAO_EC_ConsumerAdmin::~TAO_EC_ConsumerAdmin ()
-{
-}
+TAO_EC_ConsumerAdmin::~TAO_EC_ConsumerAdmin () = default;
 
 RtecEventChannelAdmin::ProxyPushSupplier_ptr
 TAO_EC_ConsumerAdmin::obtain_push_supplier ()

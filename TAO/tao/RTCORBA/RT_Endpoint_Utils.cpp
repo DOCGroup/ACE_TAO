@@ -22,17 +22,19 @@ TAO_RT_Endpoint_Utils::policy (TAO_Cached_Policy_Type type,
     dynamic_cast<TAO_RT_Stub *> (r.stub ());
 
   if (!rt_stub)
+  {
     throw CORBA::INTERNAL ();
+  }
 
   try
     {
       policy = rt_stub->get_cached_policy (type);
     }
-  catch (const ::CORBA::INV_POLICY&)
+  catch (::CORBA::INV_POLICY const &)
     {
       if (r.inconsistent_policies ())
         {
-          CORBA::PolicyList *p = r.inconsistent_policies ();
+          CORBA::PolicyList * const p = r.inconsistent_policies ();
           p->length (1);
           (*p)[0u] = rt_stub->TAO_Stub::get_cached_policy (type);
         }

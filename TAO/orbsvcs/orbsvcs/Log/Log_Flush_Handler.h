@@ -1,10 +1,6 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Log_Flush_Handler.h
+ *  @file Log_Flush_Handler.h
  */
-//=============================================================================
 
 #ifndef TAO_TLS_FLUSH_HANDLER_H
 #define TAO_TLS_FLUSH_HANDLER_H
@@ -35,13 +31,14 @@ class TAO_Log_Serv_Export TAO_Log_Flush_Handler
   : public ACE_Event_Handler
 {
 public:
-  /// Constructor.
-  TAO_Log_Flush_Handler (ACE_Reactor* reactor,
-                         TAO_Log_i* log,
-                         const ACE_Time_Value& interval);
-
-  /// Destructor.
-  ~TAO_Log_Flush_Handler ();
+  TAO_Log_Flush_Handler (TAO_Log_Flush_Handler const &) = delete;
+  TAO_Log_Flush_Handler (TAO_Log_Flush_Handler &&) = delete;
+  TAO_Log_Flush_Handler &operator= (TAO_Log_Flush_Handler const &) = delete;
+  TAO_Log_Flush_Handler &operator= (TAO_Log_Flush_Handler &&) = delete;
+  TAO_Log_Flush_Handler (ACE_Reactor * reactor,
+                         TAO_Log_i * log,
+                         ACE_Time_Value const & interval);
+  ~TAO_Log_Flush_Handler () override;
 
   /// Schedule Timer.
   void schedule ();
@@ -49,13 +46,13 @@ public:
   /// Cancel Timer.
   void cancel ();
 
-  virtual int handle_timeout (const ACE_Time_Value &tv, const void *arg);
+  int handle_timeout (ACE_Time_Value const & tv, void const * arg) override;
 
 private:
-  long                          timer_id_;
-  ACE_Reactor*                  reactor_;
-  TAO_Log_i*                    log_;
-  ACE_Time_Value                interval_;
+  long timer_id_;
+  ACE_Reactor * reactor_;
+  TAO_Log_i * log_;
+  ACE_Time_Value interval_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

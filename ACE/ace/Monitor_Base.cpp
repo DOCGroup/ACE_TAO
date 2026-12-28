@@ -20,7 +20,7 @@ namespace ACE
 {
   namespace Monitor_Control
   {
-    Monitor_Base::Monitor_Base (const char* name,
+    Monitor_Base::Monitor_Base (char const * name,
                                 Monitor_Control_Types::Information_Type type)
       : ACE_Refcountable_T<ACE_SYNCH_MUTEX> (1)
       , data_ (type)
@@ -107,7 +107,7 @@ namespace ACE
     }
 
     void
-    Monitor_Base::receive (const Monitor_Control_Types::NameList& data)
+    Monitor_Base::receive (Monitor_Control_Types::NameList const& data)
     {
       if (this->data_.type_ != Monitor_Control_Types::MC_LIST)
         {
@@ -135,11 +135,11 @@ namespace ACE
     }
 
     long
-    Monitor_Base::add_constraint (const char* expression,
+    Monitor_Base::add_constraint (char const * expression,
                                   Control_Action* action)
     {
       /// Thread-safe and guaranteed to be unique.
-      long id = Monitor_Point_Registry::instance ()->constraint_id ();
+      long const id = Monitor_Point_Registry::instance ()->constraint_id ();
 
       CONSTRAINTS::value_type entry;
       entry.first = id;
@@ -162,9 +162,9 @@ namespace ACE
     }
 
     Control_Action*
-    Monitor_Base::remove_constraint (const long constraint_id)
+    Monitor_Base::remove_constraint (long const constraint_id)
     {
-      Control_Action* retval = nullptr;
+      Control_Action* retval {};
 
       {
         ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, nullptr);
@@ -207,7 +207,7 @@ namespace ACE
     }
 
     void
-    Monitor_Base::add_to_registry (const ACE_Time_Value& time)
+    Monitor_Base::add_to_registry (ACE_Time_Value const& time)
     {
       MC_ADMINMANAGER *mgr =
         ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");

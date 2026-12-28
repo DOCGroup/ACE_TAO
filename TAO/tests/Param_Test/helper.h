@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    helper.h
+ *  @file helper.h
  *
- *  Defines a helper class that can generate values for the parameters used
+ *  @brief Defines a helper class that can generate values for the parameters used
  *  for the Param_Test example
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef HELPER_H
 #define HELPER_H
@@ -21,11 +17,8 @@
 class Generator
 {
 public:
-  /// constructor
   Generator ();
-
-  /// destructor
-  ~Generator ();
+  ~Generator () = default;
 
   CORBA::Short gen_short ();
   CORBA::Long gen_long ();
@@ -40,6 +33,6 @@ public:
   Param_Test::Step step_;
 };
 
-typedef ACE_Singleton<Generator, TAO_SYNCH_RECURSIVE_MUTEX> GENERATOR;
+using GENERATOR = ACE_Singleton<Generator, TAO_SYNCH_RECURSIVE_MUTEX>;
 
 #endif /* HELPER_H */

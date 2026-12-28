@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    IFR_Service_Utils.h
- *
- *    Implement wrappers useful to IFR Service clients and servers.
- *
+ *  @file IFR_Service_Utils.h
+ *    @brief Implement wrappers useful to IFR Service clients and servers.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu> Jaiganesh Balasubramanian <jai@doc.ece.uci.edu> Priyanka Gontla <pgontla@doc.ece.uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_IFR_SERVICE_UTILS_H
 #define TAO_IFR_SERVICE_UTILS_H
@@ -23,6 +15,8 @@
 #include "tao/ORB.h"
 
 #include "ace/Configuration.h"
+
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Configuration;
@@ -39,6 +33,10 @@ class TAO_Contained_i;
 class TAO_IFRService_Export TAO_IFR_Server
 {
 public:
+  TAO_IFR_Server (TAO_IFR_Server const &) = delete;
+  TAO_IFR_Server (TAO_IFR_Server &&) = delete;
+  TAO_IFR_Server &operator= (TAO_IFR_Server const &) = delete;
+  TAO_IFR_Server &operator= (TAO_IFR_Server &&) = delete;
   TAO_IFR_Server ();
 
   /// Initialize the IFR Service with the command line arguments and
@@ -58,7 +56,6 @@ public:
   /// Destroy the child POA created in init_with_poa().
   int fini ();
 
-  /// Destructor.
   ~TAO_IFR_Server ();
 
 protected:
@@ -79,16 +76,16 @@ protected:
   CORBA::ORB_var orb_;
 
   /// Root POA reference.
-  PortableServer::POA_ptr root_poa_;
+  PortableServer::POA_ptr root_poa_ {};
 
   /// The Repository's POA reference.
-  PortableServer::POA_ptr repo_poa_;
+  PortableServer::POA_ptr repo_poa_ {};
 
   /// Event handler that responds to multicast requests.
-  TAO_IOR_Multicast *ior_multicast_;
+  std::unique_ptr<TAO_IOR_Multicast> ior_multicast_;
 
   /// Database for the IFR.
-  ACE_Configuration *config_;
+  std::unique_ptr<ACE_Configuration> config_;
 
   /// Interface Repository's IOR.
   CORBA::String_var ifr_ior_;
@@ -97,11 +94,14 @@ protected:
 class TAO_IFR_Service_Utils
 {
 public:
+  TAO_IFR_Service_Utils (TAO_IFR_Service_Utils const &) = delete;
+  TAO_IFR_Service_Utils (TAO_IFR_Service_Utils &&) = delete;
+  TAO_IFR_Service_Utils &operator= (TAO_IFR_Service_Utils const &) = delete;
+  TAO_IFR_Service_Utils &operator= (TAO_IFR_Service_Utils &&) = delete;
   TAO_IFR_Service_Utils ();
-
   ~TAO_IFR_Service_Utils ();
 
-  typedef int (*name_clash_checker)(const char *);
+  using name_clash_checker = int (*) (char const *);
 
   /// Convert the hex form of an 4-byte unsigned int to a string.
   static ACE_TCHAR *int_to_string (CORBA::ULong number);
@@ -115,14 +115,14 @@ public:
                                CORBA::DefinitionKind contained_kind);
 
   /// Wrapper for id_exists() and name_exists().
-  static void pre_exist (const char *id,
+  static void pre_exist (char const *id,
                          name_clash_checker checker,
                          ACE_Configuration_Section_Key &key,
                          TAO_Repository_i *repo,
                          CORBA::DefinitionKind kind);
 
   /// Checks for a global repository id clash.
-  static void id_exists (const char *id,
+  static void id_exists (char const *id,
                          TAO_Repository_i *repo);
 
   /// Checks for a local name clash.
@@ -134,14 +134,14 @@ public:
   /// Used by interfaces and components to check for name clashes
   /// in the attributes, operations, or component ports subsections.
   static void check_subsection (name_clash_checker checker,
-                                const char *sub_section,
+                                char const *sub_section,
                                 ACE_Configuration *config,
                                 ACE_Configuration_Section_Key &key);
 
   /// Top-level method which calls all the above error-checking methods.
   static void valid_creation (CORBA::DefinitionKind container_kind,
                               CORBA::DefinitionKind contained_kind,
-                              const char *id,
+                              char const *id,
                               name_clash_checker checker,
                               ACE_Configuration_Section_Key &key,
                               TAO_Repository_i *repo);
@@ -153,24 +153,24 @@ public:
       ACE_Configuration_Section_Key container_key,
       ACE_Configuration_Section_Key &new_key,
       TAO_Repository_i *repo,
-      const char *id,
-      const char *name,
+      char const *id,
+      char const *name,
       name_clash_checker checker,
-      const char *version,
-      const char *sub_section_name);
+      char const *version,
+      char const *sub_section_name);
 
   /// Common to Container::create_value() and ValueDef::supported_interfaces(),
   /// Container::create_component() and Component::supported_interfaces().
   static void set_supported_interfaces (
-      const CORBA::InterfaceDefSeq &supported_interfaces,
+      CORBA::InterfaceDefSeq const &supported_interfaces,
       ACE_Configuration *config,
       ACE_Configuration_Section_Key &key);
 
   /// Common code for operations, attributes, and valuetype initializers.
   static void set_exceptions (ACE_Configuration *config,
                               ACE_Configuration_Section_Key &key,
-                              const char *sub_section,
-                              const CORBA::ExceptionDefSeq &exceptions);
+                              char const *sub_section,
+                              CORBA::ExceptionDefSeq const &exceptions);
 
   /// Implemented here to avoid recursion in the servant classes.
   static CORBA::TypeCode_ptr gen_valuetype_tc_r (
@@ -212,7 +212,7 @@ public:
 
   /// Can be called from the above method or directly from a derived class.
   static CORBA::Object_ptr create_objref (CORBA::DefinitionKind def_kind,
-                                          const char *obj_id,
+                                          char const *obj_id,
                                           TAO_Repository_i *repo);
 
   /// Copy and octet sequence to a string..

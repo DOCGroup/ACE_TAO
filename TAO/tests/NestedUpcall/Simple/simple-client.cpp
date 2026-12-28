@@ -1,17 +1,18 @@
 #include "client_i.h"
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
+#include <memory>
 
-static const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
+static ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 // Server IOR.
 
-static int shutdown_server = 0;
+static int shutdown_server {};
 // Flag to tell server to shutdown.
 
 static CORBA::UShort call_count = 5;
 // # of nested calls to be made.
 
-static int quiet = 0;
+static int quiet {};
 // The test is quiet...
 
 static int number_of_threads = 1;
@@ -22,6 +23,10 @@ class Client_Task
 public:
   Client_Task (client_ptr c,
                server_ptr s);
+  Client_Task (Client_Task const &) = delete;
+  Client_Task (Client_Task &&) = delete;
+  Client_Task &operator= (Client_Task const &) = delete;
+  Client_Task &operator= (Client_Task &&) = delete;
   int svc ();
 
 private:
@@ -52,7 +57,7 @@ Client_Task::svc ()
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client_Task::svc");
       return -1;
@@ -102,7 +107,7 @@ parse_args (int argc, ACE_TCHAR **argv)
                           -1);
       }
 
-  if (ior == 0)
+  if (ior == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "%s: no nested up calls server ior specified\n",
                        argv[0]),
@@ -119,9 +124,11 @@ ACT_TMAIN (int argc, ACE_TCHAR **argv)
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      int result = parse_args (argc, argv);
+      int const result = parse_args (argc, argv);
       if (result != 0)
-        return result;
+        {
+          return result;
+        }
 
       CORBA::Object_var object = orb->resolve_initial_references ("RootPOA");
 
@@ -142,7 +149,7 @@ ACT_TMAIN (int argc, ACE_TCHAR **argv)
                                server.in ());
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&client_servant);
+        root_poa->activate_object (std::addressof (client_servant));
 
       CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
 
@@ -152,8 +159,6 @@ ACT_TMAIN (int argc, ACE_TCHAR **argv)
                                 server.in ());
 
       client_tasks.svc ();
-
-
       if (shutdown_server)
         {
           server->shutdown ();
@@ -161,7 +166,7 @@ ACT_TMAIN (int argc, ACE_TCHAR **argv)
 
       root_poa->destroy (true, true);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client::main");
       return -1;

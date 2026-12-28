@@ -10,23 +10,22 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_main.h"
 
-
 #if defined (ACE_WIN32)
 
 // Number of threads.
-static const int THREAD_COUNT = 5;
+static constexpr int THREAD_COUNT = 5;
 
 // Number of iterations.
-static const int MAX_ITERATIONS = 100;
+static constexpr int MAX_ITERATIONS = 100;
 
 class WFMO_Test : public ACE_Task <ACE_NULL_SYNCH>
 {
 public:
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual int open (void *);
+  int open (void *) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
-  virtual int svc ();
+  int svc () override;
 
   // Use two handles here..
   ACE_sema_t sema_handles_[2];
@@ -68,11 +67,10 @@ WFMO_Test::svc ()
         }
 
       // semaphore_count_ will be displayed by the "main" thread.
-      // It's value must be 2.  Note that although this is a shared
-      // resource it's not protected via a mutex because the ++
-      // operation on Intel is atomic.
+      // It's value must be 2. The atomic counter protects this shared
+      // resource without a separate mutex.
 
-      semaphore_count_++;
+      ++semaphore_count_;
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) thread has been signaled.\n"));
 
@@ -90,7 +88,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int thread_count = THREAD_COUNT;
 
   if (argc > 1)
-    thread_count = ACE_OS::atoi (argv[1]);
+    {
+      thread_count = ACE_OS::atoi (argv[1]);
+    }
 
   wfmo_test.open ((void *) thread_count);
 
@@ -101,7 +101,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   result = ACE_OS::sema_init (&wfmo_test.sema_handles_[1], thread_count + 5);
   ACE_ASSERT (result != -1);
 
-  for (int i = 0; i < MAX_ITERATIONS; i++)
+  for (int i = 0; i < MAX_ITERATIONS; ++i)
     {
       wfmo_test.semaphore_count_ = 0;
 

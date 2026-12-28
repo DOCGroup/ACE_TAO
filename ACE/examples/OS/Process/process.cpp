@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    process.cpp
+ *  @file process.cpp
  *
- *  This example tests the <ACE_Process>.  For more info, check the
+ *  @brief This example tests the @c ACE_Process.  For more info, check the
  *  README file in this directory.
  *
  *  @author Tim Harrison <harrison@cs.wustl.edu>.
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_fcntl.h"
@@ -28,33 +24,33 @@
 
 #if defined (ACE_WIN32)
 #define EXEC_NAME ACE_TEXT ("MORE.COM")
-const ACE_TCHAR *DATE_PATH = ACE_TEXT ("date.exe");
-const ACE_TCHAR *LS_PATH = ACE_TEXT ("ls.exe");
-const ACE_TCHAR *SLEEP_PATH = ACE_TEXT ("sleep.exe");
+ACE_TCHAR const *DATE_PATH = ACE_TEXT ("date.exe");
+ACE_TCHAR const *LS_PATH = ACE_TEXT ("ls.exe");
+ACE_TCHAR const *SLEEP_PATH = ACE_TEXT ("sleep.exe");
 #else
 #define EXEC_NAME ACE_TEXT ("less")
-const ACE_TCHAR *DATE_PATH = ACE_TEXT ("date");
-const ACE_TCHAR *LS_PATH = ACE_TEXT ("ls");
-const ACE_TCHAR *SLEEP_PATH = ACE_TEXT ("sleep");
+ACE_TCHAR const *DATE_PATH = ACE_TEXT ("date");
+ACE_TCHAR const *LS_PATH = ACE_TEXT ("ls");
+ACE_TCHAR const *SLEEP_PATH = ACE_TEXT ("sleep");
 #endif /* ACE_WIN32 */
 
-static const ACE_TCHAR *executable = EXEC_NAME;
-static ACE_TCHAR *print_file = 0;
-static ACE_TCHAR *environment_string = 0;
-static int get_env = 0;
-static int run_date = 0;
-static int run_ls = 0;
-static int run_all = 0;
-static int run_setenv = 0;
-static int run_tokenizer = 0;
-static int run_wait = 0;
+static ACE_TCHAR const *executable = EXEC_NAME;
+static ACE_TCHAR *print_file {};
+static ACE_TCHAR *environment_string {};
+static int get_env {};
+static int run_date {};
+static int run_ls {};
+static int run_all {};
+static int run_setenv {};
+static int run_tokenizer {};
+static int run_wait {};
 
 // Parse the command-line arguments and set options.
 static int
 parse_args (int argc, ACE_TCHAR **argv)
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("dlx:p:e:gastuw"));
-  int c;
+  int c {};
 
   while ((c = get_opt ()) != -1)
     {
@@ -114,7 +110,7 @@ parse_args (int argc, ACE_TCHAR **argv)
 static void
 test_more ()
 {
-  ACE_HANDLE infile = ACE_OS::open (print_file, O_RDONLY);
+  ACE_HANDLE const infile = ACE_OS::open (print_file, O_RDONLY);
 
   if (infile == ACE_INVALID_HANDLE)
     {
@@ -136,7 +132,7 @@ test_more ()
                   error_number));
     }
 
-  ACE_exitcode status;
+  ACE_exitcode status {};
   new_process.wait (&status);
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Process exit with status %d\n"),
@@ -167,7 +163,7 @@ test_date ()
       return;
     }
 
-  ACE_exitcode status;
+  ACE_exitcode status {};
   new_process.wait (&status);
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Process exit with status %d\n"),
@@ -184,14 +180,14 @@ test_ls ()
   ACE_Process new_process;
   if (new_process.spawn (options) == -1)
     {
-      int error_number = ACE_OS::last_error ();
+      int const error_number = ACE_OS::last_error ();
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("%p errno = %d.\n"),
                   ACE_TEXT ("test_ls"),
                   error_number));
     }
 
-  ACE_exitcode status;
+  ACE_exitcode status {};
   new_process.wait (&status);
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Process exit with status %d\n"),
@@ -213,8 +209,8 @@ test_wait ()
                   error_number));
     }
 
-  int result;
-  ACE_exitcode status;
+  int result {};
+  ACE_exitcode status {};
 
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_DEBUG ((LM_DEBUG,
@@ -277,8 +273,8 @@ test_wait ()
 static void
 win32_test_ls ()
 {
-  PROCESS_INFORMATION process_info;
-  ACE_TEXT_STARTUPINFO startup_info;
+  PROCESS_INFORMATION process_info {};
+  ACE_TEXT_STARTUPINFO startup_info {};
   ACE_OS::memset ((void *) &startup_info,
                   0,
                   sizeof startup_info);
@@ -288,7 +284,7 @@ win32_test_ls ()
   startup_info.cb = sizeof startup_info;
   startup_info.dwFlags = STARTF_USESTDHANDLES;
 
-  ACE_HANDLE std_out = ACE_STDOUT;
+  ACE_HANDLE const std_out = ACE_STDOUT;
 
   if (!::DuplicateHandle (::GetCurrentProcess (),
                           std_out,
@@ -304,26 +300,28 @@ win32_test_ls ()
       return;
     }
 
-  ACE_TCHAR cmd_line[8];
+  ACE_TCHAR cmd_line[8] {};
   ACE_OS::strncpy (cmd_line, ACE_TEXT ("-a"), sizeof (cmd_line));
-  BOOL fork_result =
+  BOOL const fork_result =
     ACE_TEXT_CreateProcess (ACE_TEXT ("c:\\Utils\\bin\\ls.exe"),
                             cmd_line,
-                            0, // No process attributes.
-                            0, // No thread attributes.
+                            nullptr, // No process attributes.
+                            nullptr, // No thread attributes.
                             TRUE, // Allow handle inheritance.
                             0, // CREATE_NEW_CONSOLE, // Create a new console window.
-                            0,
-                            0, // Current directory to start in.
+                            nullptr,
+                            nullptr, // Current directory to start in.
                             &startup_info,
                             &process_info);
 
   ::CloseHandle (startup_info.hStdOutput);
 
   if (fork_result == 0)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p CreateProcess failed.\n"),
-                ACE_TEXT ("test_ls")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p CreateProcess failed.\n"),
+                  ACE_TEXT ("test_ls")));
+    }
   else
     {
       ::WaitForSingleObject (process_info.hProcess,
@@ -340,8 +338,8 @@ win32_test_ls ()
 static void
 win32_spawn_environment_process ()
 {
-  PROCESS_INFORMATION process_info;
-  ACE_TEXT_STARTUPINFO startup_info;
+  PROCESS_INFORMATION process_info {};
+  ACE_TEXT_STARTUPINFO startup_info {};
   ACE_OS::memset ((void *) &startup_info,
                   0,
                   sizeof startup_info);
@@ -351,9 +349,9 @@ win32_spawn_environment_process ()
   startup_info.cb = sizeof (startup_info);
   startup_info.dwFlags = STARTF_USESTDHANDLES;
 
-  ACE_HANDLE std_in = ACE_STDIN;
-  ACE_HANDLE std_out = ACE_STDOUT;
-  ACE_HANDLE std_err = ACE_STDERR;
+  ACE_HANDLE const std_in = ACE_STDIN;
+  ACE_HANDLE const std_out = ACE_STDOUT;
+  ACE_HANDLE const std_err = ACE_STDERR;
 
   if (!::DuplicateHandle (::GetCurrentProcess(),
                           std_out,
@@ -400,12 +398,12 @@ win32_spawn_environment_process ()
   // Normally, this would be just GetEnvironmentStrings, but it
   // doesn't follow the same rules as the rest of the Win32 API
   ACE_TCHAR *existing_environment = ACE_OS::getenvstrings ();
-  ACE_TCHAR environment[10240];
+  ACE_TCHAR environment[10240] {};
   ACE_OS::sprintf (environment,
                    ACE_TEXT("ACE_PROCESS_TEST=%s"),
                    environment_string);
 
-  int size = 0;
+  int size {};
   while (existing_environment[size] != '\0')
     size +=
       ACE_Utils::truncate_cast<int> (
@@ -417,18 +415,18 @@ win32_spawn_environment_process ()
 
   ACE_TEXT_FreeEnvironmentStrings (existing_environment);
 
-  ACE_TCHAR cmd_line[16];
+  ACE_TCHAR cmd_line[16] {};
   ACE_OS::strncpy (cmd_line, ACE_TEXT ("process -g"), sizeof (cmd_line));
-  BOOL fork_result =
+  BOOL const fork_result =
     ACE_TEXT_CreateProcess (ACE_TEXT ("d:\\harrison\\ACE_wrappers\\examples\\OS\\Process\\process.exe"),
                             cmd_line,
-                            0, // No process attributes.
-                            0, // No thread attributes.
+                            nullptr, // No process attributes.
+                            nullptr, // No thread attributes.
                             TRUE, // Allow handle inheritance.
                             0, // CREATE_NEW_CONSOLE, // Create a new console window.
                             environment, // Environment.
                             //"d:\\harrison\\ACE_wrappers\\examples\\OS\\Process\\",
-                            0,
+                            nullptr,
                             &startup_info,
                             &process_info);
 
@@ -436,9 +434,11 @@ win32_spawn_environment_process ()
   ::CloseHandle (startup_info.hStdError);
 
   if (fork_result == 0)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p.\n"),
-                ACE_TEXT ("spawn_environment_process")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p.\n"),
+                  ACE_TEXT ("spawn_environment_process")));
+    }
   else
     {
       ::WaitForSingleObject (process_info.hProcess,
@@ -450,7 +450,7 @@ win32_spawn_environment_process ()
 #endif
 
 static void
-test_setenv (const ACE_TCHAR *argv0)
+test_setenv (ACE_TCHAR const *argv0)
 {
   ACE_Process_Options options;
   //  options.setenv ("ACE_PROCESS_TEST", "here's a really large number: %u", 0 - 1);
@@ -467,7 +467,7 @@ test_setenv (const ACE_TCHAR *argv0)
       return;
     }
 
-  ACE_exitcode status;
+  ACE_exitcode status {};
   process.wait (&status);
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Process exit with status %d\n"),
@@ -485,10 +485,10 @@ tokenize (ACE_TCHAR *buffer)
   parser.preserve_designators ('\"', '\"'); // "  This quote is for emacs
   parser.preserve_designators ('\'', '\'');
 
-  for (const ACE_TCHAR *temp; ;)
+  for (ACE_TCHAR const *temp; ;)
     {
       temp = parser.next ();
-      if (temp == 0)
+      if (temp == nullptr)
         break;
       ACE_DEBUG ((LM_DEBUG, temp));
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
@@ -499,13 +499,17 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (ACE_LOG_MSG->open (argv[0]) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("cannot open logger!!!\n")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("cannot open logger!!!\n")));
+    }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("starting...\n")));
 
   if (::parse_args (argc, argv) == -1)
+  {
     return -1;
+  }
 
   if (run_all)
     {
@@ -513,11 +517,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       options.command_line (ACE_TEXT ("%") ACE_TEXT_PRIs ACE_TEXT (" -d -l -s -w"), argv[0]);
       ACE_Process process;
       if (process.spawn (options) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p.\n"),
-                           ACE_TEXT ("main")),
-                          -1);
-      ACE_exitcode status;
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p.\n"),
+                             ACE_TEXT ("main")),
+                            -1);
+        }
+      ACE_exitcode status {};
       process.wait (&status);
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Process exit with status %d\n"),
@@ -525,10 +531,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   if (run_date)
+  {
     ::test_date ();
+  }
 
   if (run_setenv)
+  {
     ::test_setenv (argv[0]);
+  }
 
   if (get_env)
     {
@@ -538,30 +548,38 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "ACE_PROCESS_TEST = %C.\n"
                   "ACE_PROCESS_TEST2 = %C.\n",
-                  value == 0 ? "no value" : value,
-                  value2 == 0 ? "no value" : value2));
+                  value == nullptr ? "no value" : value,
+                  value2 == nullptr ? "no value" : value2));
     }
 
   if (run_ls)
+  {
     ::test_ls ();
+  }
 
   if (run_wait)
+  {
     ::test_wait ();
+  }
 
 #if defined (ACE_WIN32)
   ACE_UNUSED_ARG (&win32_test_ls);
 
-  if (environment_string != 0)
-    win32_spawn_environment_process ();
+  if (environment_string != nullptr)
+    {
+      win32_spawn_environment_process ();
+    }
 #endif /* ACE_WIN32 */
 
-  if (print_file != 0)
+  if (print_file != nullptr)
+  {
     test_more ();
+  }
 
-  ACE_TCHAR buf1[30];
-  ACE_TCHAR buf2[30];
-  ACE_OS::strcpy(buf1, ACE_TEXT (" -f hi honey -g \"I\'m home\""));
-  ACE_OS::strcpy(buf2, ACE_TEXT ("\"token 1\"\'token 2\'\"token 3\" "));
+  ACE_TCHAR buf1[30] {};
+  ACE_TCHAR buf2[30] {};
+  ACE_OS::strcpy (buf1, ACE_TEXT (" -f hi honey -g \"I\'m home\""));
+  ACE_OS::strcpy (buf2, ACE_TEXT ("\"token 1\"\'token 2\'\"token 3\" "));
 
   if (run_tokenizer)
     {

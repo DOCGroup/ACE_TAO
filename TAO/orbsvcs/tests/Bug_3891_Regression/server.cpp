@@ -1,4 +1,5 @@
 #include "TestS.h"
+#include <cstring>
 #include "tao/Stub.h"
 #include "ace/OS_NS_string.h"
 #ifdef TAO_AS_STATIC_LIBS
@@ -13,18 +14,18 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR, " (%P|%t) Panic: nil RootPOA\n"), 1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, " (%P|%t) Panic: nil RootPOA\n"), 1);
+        }
 
-      PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       PortableServer::LifespanPolicy_var life =
         root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
@@ -42,20 +43,19 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       life->destroy ();
       assign->destroy ();
 
-      Hello *hello_impl = 0;
+      Hello *hello_impl {};
       ACE_NEW_RETURN (hello_impl, Hello, 1);
+      // ServantBase_var adopts the initial reference returned by ACE_NEW_RETURN.
       PortableServer::ServantBase_var owner_transfer (hello_impl);
 
-      PortableServer::ObjectId_var id =
-        PortableServer::string_to_ObjectId ("Test 3891 Object");
+      PortableServer::ObjectId_var const id = PortableServer::string_to_ObjectId ("Test 3891 Object");
 
       poa->activate_object_with_id (id.in (), hello_impl);
 
-      CORBA::Object_var obj = poa->id_to_reference (id.in ());
+      CORBA::Object_var const obj = poa->id_to_reference (id.in ());
 
       if (!obj->_stubobj ()->type_id.in () ||
-          ACE_OS::strcmp (obj->_stubobj ()->type_id.in (),
-                          hello_impl->_repository_id ()))
+          std::strcmp (obj->_stubobj ()->type_id.in (), hello_impl->_repository_id ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR, "ERROR: type_id is incorrect\n"), 1);
         }
@@ -63,7 +63,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       root_poa->destroy (true, true);
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

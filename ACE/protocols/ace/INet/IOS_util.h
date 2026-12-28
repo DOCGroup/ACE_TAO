@@ -1,6 +1,5 @@
 /**
  * @file IOS_util.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 
@@ -34,7 +33,6 @@
 // init() is called in the derived IOS constructor.
 // So we replace each call to init() with the
 // ace_ios_init macro defined below.
-
 
 #if !defined(ACE_IOS_INIT_FIX)
   // Microsoft Visual Studio with Dinkumware STL (but not STLport)

@@ -11,15 +11,15 @@ static ACE_Token_Proxy *global_wlock;
 
 static char *server_host = ACE_DEFAULT_SERVER_HOST;
 static int server_port = ACE_DEFAULT_SERVER_PORT;
-static int ignore_deadlock = 0;
+static int ignore_deadlock {};
 static int threads = 2;
 static int iterations = 50;
-static int debug = 0;
-static int remote = 0;
+static int debug {};
+static int remote {};
 static int reads = 4;
-static int write_sleep = 0;
+static int write_sleep {};
 
-static void *
+static ACE_THR_FUNC_RETURN
 run_thread (void *vp)
 {
   for (int x = 0; x < iterations; x++)
@@ -35,7 +35,7 @@ run_thread (void *vp)
                 goto READ_DEADLOCK;
               }
             else
-              return 0;
+              return ACE_THR_FUNC_RETURN_NULL;
           }
 
           ACE_DEBUG ((LM_DEBUG, "(%t) rlock acquired.\n"));
@@ -63,7 +63,7 @@ run_thread (void *vp)
     }
 
   ACE_DEBUG ((LM_DEBUG, "(%t) thread exiting.\n"));
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static int
@@ -125,10 +125,12 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc, argv) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (remote)
     {
@@ -151,10 +153,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   if (mgr.spawn_n (threads, ACE_THR_FUNC (run_thread),
                    (void *) 0,
                     THR_BOUND | THR_SUSPENDED) == -1)
-                    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn failed"), -1);
+    }
 
   if (mgr.resume_all () == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "resume failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "resume failed"), -1);
+    }
 
   mgr.wait ();
 
@@ -163,7 +169,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
 #else
 int
-ACE_TMAIN(int, ACE_TCHAR *[])
+ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACE_ERROR_RETURN ((LM_ERROR,
                      "threads not supported on this platform\n"), -1);

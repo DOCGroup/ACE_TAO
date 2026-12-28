@@ -6,9 +6,9 @@
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
 
-   ACE_DEBUG ((LM_DEBUG, "Testing : "));
+  ACE_DEBUG ((LM_DEBUG, "Testing : "));
 
   for (int arg_i = 0; arg_i < argc; ++arg_i)
     {
@@ -19,22 +19,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var object =
         orb->resolve_initial_references ("RTCurrent");
 
-      RTCORBA::Current_var current =
-        RTCORBA::Current::_narrow (object.in ());
+      RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
 
       object = orb->resolve_initial_references ("PriorityMappingManager");
 
-      RTCORBA::PriorityMappingManager_var mapping_manager =
+      RTCORBA::PriorityMappingManager_var const mapping_manager =
         RTCORBA::PriorityMappingManager::_narrow (object.in ());
 
-      RTCORBA::PriorityMapping *pm =
-        mapping_manager->mapping ();
+      RTCORBA::PriorityMapping * const pm = mapping_manager->mapping ();
 
       ACE_DEBUG ((LM_DEBUG, "Testing part #1\n\n"));
 
@@ -50,12 +47,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                     pm->to_native (corba1, native2) &&
                     pm->to_CORBA (native2, corba2)))
                 {
-                  ACE_DEBUG ((LM_DEBUG, "ERROR : Mapping reported false during CORBA %d -> Native %d -> CORBA %d -> Native %d\n",
-                                                    i,
-                                                    native1,
-                                                    corba1,
-                                                    native2
-                                                    ));
+                  ACE_DEBUG ((LM_DEBUG,
+                              "ERROR : Mapping reported false during CORBA %d -> Native %d -> CORBA %d -> Native %d\n",
+                              i,
+                              native1,
+                              corba1,
+                              native2));
                 }
               else if (! (corba2 == corba1 && native1 == native2))
                 {
@@ -80,16 +77,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       try
         {
           i = current->the_priority ();
-          ACE_DEBUG ((LM_DEBUG, "ERROR: Unexpectedly was able to access thread CORBA priority of %d when it hadn't been set\n", i));
+          ACE_DEBUG ((LM_DEBUG,
+                      "ERROR: Unexpectedly was able to access thread CORBA priority of %d when it hadn't been set\n",
+                      i));
           result = -1;
         }
-      catch (const CORBA::INITIALIZE &)
+      catch (CORBA::INITIALIZE const &)
         {
           // This is what should happen
         }
-      catch (const CORBA::Exception & ex)
+      catch (CORBA::Exception const &ex)
         {
-          ex._tao_print_exception ("ERROR: Unexpected exception type accessing thread CORBA priority when it hadn't been set: ");
+          ex._tao_print_exception (
+            "ERROR: Unexpected exception type accessing thread CORBA priority when it hadn't been set: ");
           result = -1;
         }
       catch (...)
@@ -107,11 +107,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG, "ERROR: Unexpectedly was able to set a thread CORBA priority\n"));
           result = -1;
         }
-      catch (const CORBA::BAD_PARAM &)
+      catch (CORBA::BAD_PARAM const &)
         {
           // This is what should happen
         }
-      catch (const CORBA::Exception & ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("ERROR: Unexpected exception type setting an invalid CORBA priority");
           result = -1;
@@ -122,7 +122,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           result = -1;
         }
     }
-  catch (const CORBA::Exception & ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("ERROR: Unexpected exception ");
       result = -1;

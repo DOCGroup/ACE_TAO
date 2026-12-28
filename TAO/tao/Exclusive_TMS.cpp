@@ -13,9 +13,7 @@ TAO_Exclusive_TMS::TAO_Exclusive_TMS (TAO_Transport *transport)
 {
 }
 
-TAO_Exclusive_TMS::~TAO_Exclusive_TMS ()
-{
-}
+TAO_Exclusive_TMS::~TAO_Exclusive_TMS () = default;
 
 // Generate and return an unique request id for the current
 // invocation. We can actually return a predecided ULong, since we
@@ -36,12 +34,16 @@ TAO_Exclusive_TMS::request_id ()
 
   if ((bidir_flag == 1 && ACE_ODD (this->request_id_generator_))
        || (bidir_flag == 0 && ACE_EVEN (this->request_id_generator_)))
-    ++this->request_id_generator_;
+    {
+      ++this->request_id_generator_;
+    }
 
   if (TAO_debug_level > 4)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("TAO (%P|%t) - Exclusive_TMS::request_id - [%d]\n"),
-                this->request_id_generator_));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                     ACE_TEXT ("TAO (%P|%t) - Exclusive_TMS::request_id - [%d]\n"),
+                     this->request_id_generator_));
+    }
 
   return this->request_id_generator_;
 }
@@ -60,14 +62,16 @@ TAO_Exclusive_TMS::bind_dispatcher (CORBA::ULong request_id,
 bool
 TAO_Exclusive_TMS::has_request ()
 {
-  return this->rd_ != nullptr;
+  return this->rd_.get () != nullptr;
 }
 
 int
 TAO_Exclusive_TMS::unbind_dispatcher (CORBA::ULong request_id)
 {
   if (!this->rd_ || this->request_id_ != request_id)
-    return -1;
+    {
+      return -1;
+    }
 
   this->rd_.release ();
 
@@ -129,7 +133,7 @@ TAO_Exclusive_TMS::idle_after_send ()
 {
   // if there is no reply dispatcher (possible in case of AMI requests)
   // release the transport now
-  if (this->rd_ != nullptr)
+  if (this->rd_)
     {
       return false;
     }
@@ -154,19 +158,20 @@ TAO_Exclusive_TMS::idle_after_reply ()
   // transport no one can.
   if (this->transport_ != nullptr)
   {
-    // let WS know we're finished
+      // Let WS know we're finished.
     this->transport_->wait_strategy ()->finished_request ();
 
     (void) this->transport_->make_idle ();
   }
 
+  // The send completion path will idle the transport if it is still active.
   return true;
 }
 
 void
 TAO_Exclusive_TMS::connection_closed ()
 {
-  if (this->rd_ != nullptr)
+  if (this->rd_)
     this->rd_->connection_closed ();
 }
 

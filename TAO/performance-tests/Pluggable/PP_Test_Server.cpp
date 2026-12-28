@@ -18,7 +18,7 @@ PP_Test_Server::parse_args ()
     switch (c)
       {
       case 'd':  // debug flag.
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'o': // output the IOR to a file.
         this->ior_output_file_ = ACE_OS::fopen (get_opts.opt_arg (), "w");
@@ -44,26 +44,29 @@ PP_Test_Server::parse_args ()
 }
 
 int
-PP_Test_Server::init (int argc,
-                      ACE_TCHAR** argv)
+PP_Test_Server::init (int argc, ACE_TCHAR **argv)
 {
   // Call the init of <TAO_ORB_Manager> to initialize the ORB and
   // create a child POA under the root POA.
   if (this->orb_manager_.init_child_poa (argc,
                                          argv,
                                          "child_poa") == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "init_child_poa"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "init_child_poa"),
+                        -1);
+    }
   this->argc_ = argc;
   this->argv_ = argv;
 
   if (this->parse_args () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "parse_args"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "parse_args"),
+                        -1);
+    }
   // Get the orb
   CORBA::ORB_var orb = this->orb_manager_.orb ();
 
@@ -93,20 +96,24 @@ PP_Test_Server::init (int argc,
 int
 PP_Test_Server::run ()
 {
-  int result = this->orb_manager_.run ();
+  int const result = this->orb_manager_.run ();
 
 
   if (result == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "PP_Test_Server::run"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "PP_Test_Server::run"),
+                        -1);
+    }
   return 0;
 }
 
 PP_Test_Server::~PP_Test_Server ()
 {
   if (this->factory_id_.in ())
+  {
     this->orb_manager_.deactivate_under_child_poa (this->factory_id_.in ());
+  }
 
   delete this->factory_impl_;
 }

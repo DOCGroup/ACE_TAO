@@ -1,4 +1,3 @@
-
 #ifndef GOODDAY_H
 #define GOODDAY_H
 #include /**/ "ace/pre.h"
@@ -14,15 +13,18 @@ class GoodDay
   : public virtual POA_Test::GoodDay
 {
 public:
-  /// Constructor
   GoodDay (CORBA::ORB_ptr orb);
 
-  // = The skeleton methods
-  virtual char * get_string ();
+  GoodDay (GoodDay const&) = delete;
+  GoodDay (GoodDay&&) = delete;
+  GoodDay& operator= (GoodDay const&) = delete;
+  GoodDay& operator= (GoodDay&&) = delete;
 
-  virtual void shutdown ();
+  char* get_string () override;
 
-  virtual ::Test::GoodDay::RoughWeek * this_week ();
+  void shutdown () override;
+
+  ::Test::GoodDay::RoughWeek* this_week () override;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Servant_Upcall.h
- *
+ *  @file Servant_Upcall.h
  *  @author Irfan Pyarali
  */
-//=============================================================================
-
 #ifndef TAO_SERVANT_UPCALL_H
 #define TAO_SERVANT_UPCALL_H
 
@@ -38,9 +32,9 @@ struct TAO_Active_Object_Map_Entry;
 namespace CORBA
 {
   class Object;
-  typedef Object *Object_ptr;
-  typedef TAO_Pseudo_Var_T<Object> Object_var;
-  typedef TAO_Pseudo_Out_T<Object> Object_out;
+  using Object_ptr = Object *;
+  using Object_var = TAO_Pseudo_Var_T<Object>;
+  using Object_out = TAO_Pseudo_Out_T<Object>;
 }
 
 namespace TAO
@@ -58,6 +52,7 @@ namespace TAO
     class TAO_PortableServer_Export Servant_Upcall
     {
     public:
+      Servant_Upcall (Servant_Upcall &&) = delete;
       friend class ::TAO_RT_Collocation_Resolver;
 
       /**
@@ -69,7 +64,6 @@ namespace TAO
       class Pre_Invoke_State
       {
       public:
-        /// Constructor.
         Pre_Invoke_State ();
 
         enum State
@@ -80,29 +74,26 @@ namespace TAO
 
         /// Indicates whether the priority of the thread needs to be
         /// reset back to its original value.
-        State state_;
+        State state_ {NO_ACTION_REQUIRED};
 
         /// Original native priority of the thread.
-        CORBA::Short original_native_priority_;
+        CORBA::Short original_native_priority_ {};
 
         /// Original CORBA priority of the thread.
-        CORBA::Short original_CORBA_priority_;
+        CORBA::Short original_CORBA_priority_ {};
       };
 
-      /// Constructor.
       explicit Servant_Upcall (TAO_ORB_Core *orb_core);
-
-      /// Destructor.
       ~Servant_Upcall ();
 
       /// Locate POA and servant.
-      int prepare_for_upcall (const TAO::ObjectKey &key,
-                              const char *operation,
+      int prepare_for_upcall (TAO::ObjectKey const &key,
+                              char const *operation,
                               CORBA::Object_out forward_to);
 
       /// Helper.
-      int prepare_for_upcall_i (const TAO::ObjectKey &key,
-                                const char *operation,
+      int prepare_for_upcall_i (TAO::ObjectKey const &key,
+                                char const *operation,
                                 CORBA::Object_out forward_to,
                                 bool &wait_occurred_restart_call);
 
@@ -116,7 +107,7 @@ namespace TAO
       void post_invoke ();
 
       /// Locate POA.
-      ::TAO_Root_POA *lookup_POA (const TAO::ObjectKey &key);
+      ::TAO_Root_POA *lookup_POA (TAO::ObjectKey const &key);
 
       /// POA accessor.
       ::TAO_Root_POA &poa () const;
@@ -125,12 +116,12 @@ namespace TAO
       TAO_Object_Adapter &object_adapter () const;
 
       /// System ID accessor.
-      const PortableServer::ObjectId &id () const;
+      PortableServer::ObjectId const &id () const;
 
       /// User ID accessors.  This is the same value returned by
       /// PortableServer::Current::get_object_id().
-      void user_id (const PortableServer::ObjectId *);
-      const PortableServer::ObjectId &user_id () const;
+      void user_id (PortableServer::ObjectId const *);
+      PortableServer::ObjectId const &user_id () const;
 
       /// Servant accessor.
       PortableServer::Servant servant () const;
@@ -144,10 +135,10 @@ namespace TAO
       void locator_cookie (void* cookie);
 
       /// Get the operation name.
-      const char *operation () const;
+      char const *operation () const;
 
       /// Set the operation name.
-      void operation (const char *);
+      void operation (char const *);
 
   #endif /* TAO_HAS_MINIMUM_POA == 0 */
 
@@ -189,41 +180,41 @@ namespace TAO
       void upcall_cleanup ();
 
     protected:
-      TAO_Object_Adapter *object_adapter_;
+      TAO_Object_Adapter *object_adapter_ {};
 
-      ::TAO_Root_POA *poa_;
+      ::TAO_Root_POA *poa_ {};
 
-      PortableServer::Servant servant_;
+      PortableServer::Servant servant_ {};
 
-      State state_;
+      State state_ {INITIAL_STAGE};
 
       CORBA::Octet system_id_buf_[TAO_POA_OBJECT_ID_BUF_SIZE];
       PortableServer::ObjectId system_id_;
 
-      const PortableServer::ObjectId *user_id_;
+      PortableServer::ObjectId const *user_id_ {};
 
       POA_Current_Impl current_context_;
 
   #if (TAO_HAS_MINIMUM_POA == 0)
 
       /// Servant Locator's cookie
-      void* cookie_;
+      void *cookie_ {};
 
       /// Operation name for this current.
-      const char *operation_;
+      char const *operation_ {};
 
   #endif /* TAO_HAS_MINIMUM_POA == 0 */
 
       /// Pointer to the entry in the TAO_Active_Object_Map corresponding
       /// to the servant for this request.
-      TAO_Active_Object_Map_Entry *active_object_map_entry_;
+      TAO_Active_Object_Map_Entry *active_object_map_entry_ {};
 
       /// Preinvoke data for the upcall.
       Pre_Invoke_State pre_invoke_state_;
 
     private:
-      Servant_Upcall (const Servant_Upcall &);
-      void operator= (const Servant_Upcall &);
+      Servant_Upcall (Servant_Upcall const &);
+      void operator= (Servant_Upcall const &);
     };
   }
 }

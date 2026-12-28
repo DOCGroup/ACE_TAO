@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   Codeset_Translator_Factory.h
- *
+ *  @file Codeset_Translator_Factory.h
  *  @author   Phil Mesnier <mesnier_p@ociweb.com>
  */
-// ===================================================================
 
 #ifndef TAO_CODESET_TRANSLATOR_FACTORY_H
 #define TAO_CODESET_TRANSLATOR_FACTORY_H
@@ -22,7 +17,6 @@
 #include "tao/Codeset_Translator_Base.h"
 #include "tao/Codeset/codeset_export.h"
 
-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Char_Codeset_Translator;
 class ACE_WChar_Codeset_Translator;
@@ -32,8 +26,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_InputCDR;
 class TAO_OutputCDR;
-
-// ****************************************************************
 
 /**
  * @class TAO_Codeset_Translator_Factory
@@ -54,9 +46,13 @@ class TAO_Codeset_Export TAO_Codeset_Translator_Factory :
   public ACE_Service_Object
 {
 public:
+  TAO_Codeset_Translator_Factory (TAO_Codeset_Translator_Factory const &) = delete;
+  TAO_Codeset_Translator_Factory &operator= (TAO_Codeset_Translator_Factory const &) = delete;
+  TAO_Codeset_Translator_Factory (TAO_Codeset_Translator_Factory &&) = delete;
+  TAO_Codeset_Translator_Factory &operator= (TAO_Codeset_Translator_Factory &&) = delete;
   TAO_Codeset_Translator_Factory () = default;
-  virtual ~TAO_Codeset_Translator_Factory () = default;
-  virtual int init (int argc, ACE_TCHAR *argv[]);
+  ~TAO_Codeset_Translator_Factory () override = default;
+  int init (int argc, ACE_TCHAR *argv[]) override;
 
 protected:
   /// Assign the translator to the supplied input CDR. The template instance

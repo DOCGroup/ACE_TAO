@@ -7,14 +7,12 @@
 #include "ace/High_Res_Timer.h"
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   TAO_EC_Default_Factory::init_svcs ();
   EC_Master master;
   return master.run (argc, argv);
 }
-
-// ****************************************************************
 
 EC_Master::EC_Master ()
   :  seed_ (0),
@@ -47,7 +45,9 @@ EC_Master::run (int argc, ACE_TCHAR* argv[])
       this->initialize_orb_and_poa (argc, argv);
 
       if (this->parse_args (argc, argv))
+      {
         return 1;
+      }
 
       ACE_DEBUG ((LM_DEBUG,
                   "The seed value is %d\n", this->seed_));
@@ -78,7 +78,9 @@ EC_Master::run (int argc, ACE_TCHAR* argv[])
           {
             int targc = argc;
             for (int j = 0; j < targc; ++j)
+            {
               targv[j] = argv[j];
+            }
             this->channels_[i]->run_init (targc, targv);
           }
         delete[] targv;
@@ -126,12 +128,12 @@ EC_Master::run (int argc, ACE_TCHAR* argv[])
           }
       }
 
-      this->root_poa_->destroy (1,
-                                1);
+      this->root_poa_->destroy (true,
+                                true);
 
       this->orb_->destroy ();
    }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("EC_Driver::run");
     }
@@ -174,7 +176,7 @@ EC_Master::parse_args (int &argc, ACE_TCHAR *argv [])
 
   while (arg_shifter.is_anything_left ())
     {
-      const ACE_TCHAR *arg = arg_shifter.get_current ();
+      ACE_TCHAR const * const arg = arg_shifter.get_current ();
 
       if (ACE_OS::strcmp (arg, ACE_TEXT("-channels")) == 0)
         {
@@ -203,8 +205,6 @@ EC_Master::channel (int i) const
 {
   return this->channels_[i];
 }
-
-// ****************************************************************
 
 EC_Observer::EC_Observer (EC_Master *master,
                           unsigned int seed,
@@ -258,7 +258,9 @@ EC_Observer::execute_test ()
   for (int i = 0; i != peer_count; ++i)
     {
       if (i == this->id_)
+      {
         continue;
+      }
 
       RtecEventChannelAdmin::EventChannel_ptr rmt_ec =
         this->master_->channel (i)->event_channel_.in ();
@@ -276,13 +278,17 @@ EC_Observer::execute_test ()
     }
 
   if (this->allocate_tasks () == -1)
+  {
     return;
+  }
 
   this->activate_tasks ();
 
   if (this->verbose ())
-    ACE_DEBUG ((LM_DEBUG, "EC_Observer[%d] (%P|%t) suppliers are active\n",
-                this->id_));
+    {
+      ACE_DEBUG ((LM_DEBUG, "EC_Observer[%d] (%P|%t) suppliers are active\n",
+                  this->id_));
+    }
 }
 
 void
@@ -291,7 +297,9 @@ EC_Observer::run_cleanup ()
   for (int j = 0; j != this->master_->channel_count (); ++j)
     {
       if (j == this->id_)
+      {
         continue;
+      }
 
       RtecEventChannelAdmin::EventChannel_ptr rmt_ec =
         this->master_->channel (j)->event_channel_.in ();
@@ -340,19 +348,22 @@ EC_Observer::connect_consumer (
     }
   unsigned int x = ACE_OS::rand_r (&this->seed_);
   if (x < RAND_MAX / 8)
+  {
     this->EC_Driver::connect_consumer (consumer_admin, i);
+  }
 }
 
 void
-EC_Observer::consumer_push (void*,
-                            const RtecEventComm::EventSet&)
+EC_Observer::consumer_push (void*, RtecEventComm::EventSet const &)
 {
   unsigned int x = ACE_OS::rand_r (&this->seed_);
   if (x < (RAND_MAX / 64))
     {
       if (this->verbose ())
-        ACE_DEBUG ((LM_DEBUG,
-                    "EC_Observer[%d] (%P|%t) reconnecting\n", this->id_));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "EC_Observer[%d] (%P|%t) reconnecting\n", this->id_));
+        }
 
       RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
         this->event_channel_->for_consumers ();

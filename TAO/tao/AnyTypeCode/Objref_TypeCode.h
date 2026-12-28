@@ -1,10 +1,6 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Objref_TypeCode.h
- *
- *  Header file for
+ *  @file Objref_TypeCode.h
+ *  @brief Header file for
  *    @c tk_abstract_interface,
  *    @c tk_component,
  *    @c tk_home,
@@ -12,10 +8,8 @@
  *    @c tk_native and
  *    @c tk_objref
  *  @c CORBA::TypeCodes.
- *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_OBJREF_TYPECODE_H
 #define TAO_OBJREF_TYPECODE_H
@@ -52,7 +46,6 @@ namespace TAO
         private RefCountPolicy
     {
     public:
-      /// Constructor.
       Objref (CORBA::TCKind kind,
               char const * id,
               char const * name);
@@ -65,12 +58,12 @@ namespace TAO
        *
        * @see @c CORBA::TypeCode
        */
-      //@{
-      virtual bool tao_marshal (TAO_OutputCDR & cdr,
-                                CORBA::ULong offset) const;
-      virtual void tao_duplicate ();
-      virtual void tao_release ();
-      //@}
+      /// @{
+      bool tao_marshal (TAO_OutputCDR & cdr,
+                        CORBA::ULong offset) const override;
+      void tao_duplicate () override;
+      void tao_release () override;
+      /// @}
 
     protected:
       /**
@@ -82,12 +75,12 @@ namespace TAO
        *
        * @see @c CORBA::TypeCode
        */
-      //@{
-      virtual CORBA::Boolean equal_i (CORBA::TypeCode_ptr tc) const;
-      virtual CORBA::Boolean equivalent_i (CORBA::TypeCode_ptr tc) const;
-      virtual CORBA::TypeCode_ptr get_compact_typecode_i () const;
-      virtual char const * id_i () const;
-      virtual char const * name_i () const;
+      /// @{
+      CORBA::Boolean equal_i (CORBA::TypeCode_ptr tc) const override;
+      CORBA::Boolean equivalent_i (CORBA::TypeCode_ptr tc) const override;
+      CORBA::TypeCode_ptr get_compact_typecode_i () const override;
+      char const * id_i () const override;
+      char const * name_i () const override;
 
     protected:
       /// Base attributes (@c id and @c name).

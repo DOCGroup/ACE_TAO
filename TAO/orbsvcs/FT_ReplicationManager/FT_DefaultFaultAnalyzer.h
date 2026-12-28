@@ -1,17 +1,13 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file    FT_DefaultFaultAnalyzer.h
+ *  @file FT_DefaultFaultAnalyzer.h
  *
- *  This file is part of TAO's implementation of Fault Tolerant CORBA.
+ *  @brief This file is part of TAO's implementation of Fault Tolerant CORBA.
  *  This is the default implementation of a fault analyzer that
  *  implements the interface of the abstract base class
  *  TAO::FT_FaultAnalyzer.
  *
  *  @author Steve Totten <totten_s@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef FT_DEFAULT_FAULT_ANALYZER_H_
 #define FT_DEFAULT_FAULT_ANALYZER_H_
@@ -42,11 +38,7 @@ namespace TAO
     * Default constructor.
     */
     FT_DefaultFaultAnalyzer ();
-
-    /**
-    * Destructor.
-    */
-    virtual ~FT_DefaultFaultAnalyzer ();
+    ~FT_DefaultFaultAnalyzer () override;
 
   public:
     /**
@@ -54,24 +46,21 @@ namespace TAO
     * @param event The structured fault event, as from the Fault Notifier.
     * @return 0 if it is a valid event type, -1 otherwise.
     */
-    virtual int validate_event_type (
-      const CosNotification::StructuredEvent & event);
+    int validate_event_type (
+      CosNotification::StructuredEvent const & event) override;
 
     /**
     * Analyze a fault event.
     * @param event The structured fault event, as from the Fault Notifier.
     * @return 0 on success, -1 on failure.
     */
-    virtual int analyze_fault_event (
-      const CosNotification::StructuredEvent & event);
+    int analyze_fault_event (
+      CosNotification::StructuredEvent const & event) override;
 
-    ////////////////////
-    // Forbidden methods
-  private:
-    /// Copy constructor.
-    FT_DefaultFaultAnalyzer (const FT_DefaultFaultAnalyzer & rhs);
-    /// Assignment operator.
-    FT_DefaultFaultAnalyzer & operator = (const FT_DefaultFaultAnalyzer & rhs);
+    FT_DefaultFaultAnalyzer (FT_DefaultFaultAnalyzer const &) = delete;
+    FT_DefaultFaultAnalyzer (FT_DefaultFaultAnalyzer &&) = delete;
+    FT_DefaultFaultAnalyzer & operator= (FT_DefaultFaultAnalyzer const &) = delete;
+    FT_DefaultFaultAnalyzer & operator= (FT_DefaultFaultAnalyzer &&) = delete;
   };
 } // namespace TAO
 

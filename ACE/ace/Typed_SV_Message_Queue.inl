@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "ace/SV_Message_Queue.h"
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -33,13 +32,15 @@ ACE_Typed_SV_Message_Queue<T>::recv (ACE_Typed_SV_Message<T> &mb,
                                mb.type (),
                                mflags);
   if (length != -1)
-    mb.length (length);
+    {
+      mb.length (length);
+    }
 
   return length;
 }
 
 template <class T> ACE_INLINE int
-ACE_Typed_SV_Message_Queue<T>::send (const ACE_Typed_SV_Message<T> &mb,
+ACE_Typed_SV_Message_Queue<T>::send (ACE_Typed_SV_Message<T> const &mb,
                                      int mflags)
 {
   ACE_TRACE ("ACE_Typed_SV_Message_Queue<T>::send");

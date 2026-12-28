@@ -1,13 +1,7 @@
-// -*- C++ -*-
-//=============================================================================
 /**
- *  @file    DynAny_i.h
- *
+ *  @file DynAny_i.h
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
-
 #ifndef TAO_DYNANY_I_H
 #define TAO_DYNANY_I_H
 #include /**/ "ace/pre.h"
@@ -39,32 +33,41 @@ class TAO_DynamicAny_Export TAO_DynAny_i
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
-  TAO_DynAny_i (CORBA::Boolean allow_truncation=true);
-
-  /// Destructor.
-  ~TAO_DynAny_i ();
+  // Use copy() or assign() instead of these.
+  TAO_DynAny_i (TAO_DynAny_i const &src) = delete;
+  TAO_DynAny_i &operator= (TAO_DynAny_i const &src) = delete;
+  TAO_DynAny_i (TAO_DynAny_i &&) = delete;
+  TAO_DynAny_i &operator= (TAO_DynAny_i &&) = delete;
+  explicit TAO_DynAny_i (CORBA::Boolean allow_truncation = true);
+  ~TAO_DynAny_i () override;
 
   /// Initialize using just a TypeCode
   void init (CORBA::TypeCode_ptr tc);
 
   /// Initialize using an Any.
-  void init (const CORBA::Any& any);
+  void init (CORBA::Any const& any);
 
-  // = LocalObject methods.
+  /// @name LocalObject methods
+  /// @{
+
   static TAO_DynAny_i *_narrow (CORBA::Object_ptr obj);
 
-  // = DynAny common functions not implemented in class TAO_DynCommon.
+  /// @}
 
-  virtual void from_any (const CORBA::Any & value);
+  /// @name DynAny common functions not implemented in TAO_DynCommon
+  /// @{
 
-  virtual CORBA::Any * to_any ();
+  void from_any (CORBA::Any const& value) override;
 
-  virtual CORBA::Boolean equal (DynamicAny::DynAny_ptr dyn_any);
+  CORBA::Any * to_any () override;
 
-  virtual void destroy ();
+  CORBA::Boolean equal (DynamicAny::DynAny_ptr dyn_any) override;
 
-  virtual DynamicAny::DynAny_ptr current_component ();
+  void destroy () override;
+
+  DynamicAny::DynAny_ptr current_component () override;
+
+  /// @}
 
 private:
   /// Check if the typecode is acceptable.
@@ -75,10 +78,6 @@ private:
 
   /// Called by both versions of init().
   void init_common ();
-
-  // Use copy() or assign() instead of these.
-  TAO_DynAny_i (const TAO_DynAny_i &src) = delete;
-  TAO_DynAny_i &operator= (const TAO_DynAny_i &src) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

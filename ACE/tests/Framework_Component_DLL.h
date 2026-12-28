@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Framework_Component_DLL.h
- *
- *  Define class needed for generating templates.
- *
+ *  @file Framework_Component_DLL.h
+ *  @brief Define class needed for generating templates.
  *  @author Don Hinton <dhinton@ieee.org>
  */
-//=============================================================================
-
 
 #ifndef ACE_TESTS_FRAMEWORK_COMPONENT_DLL_H
 #define ACE_TESTS_FRAMEWORK_COMPONENT_DLL_H
@@ -26,7 +20,7 @@ public:
 
   virtual ~Simple_Service ();
 
-  virtual const ACE_TCHAR *name ();
+  virtual ACE_TCHAR const *name ();
 };
 
 // Adapter that contains the required dll_name() method and
@@ -35,13 +29,13 @@ template <class TYPE>
 class FWCT_DLL_Singleton_Adapter_T : public TYPE
 {
 public:
-  const ACE_TCHAR *dll_name ()
+  ACE_TCHAR const *dll_name ()
   {
     FRAMEWORK_COMPONENT_DLL_TRACE ("FWCT_DLL_Singleton_Adapter_T::dll_name");
     return ACE_TEXT("Framework_Component_DLL");
   }
 };
 
-typedef ACE_DLL_Singleton_T < FWCT_DLL_Singleton_Adapter_T <Simple_Service>, ACE_SYNCH_MUTEX > SS_SINGLETON;
+using SS_SINGLETON = ACE_DLL_Singleton_T<FWCT_DLL_Singleton_Adapter_T<Simple_Service>, ACE_SYNCH_MUTEX>;
 
 #endif /* ACE_TESTS_FRAMEWORK_COMPONENT_TEST_H */

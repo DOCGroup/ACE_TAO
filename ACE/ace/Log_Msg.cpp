@@ -1,5 +1,7 @@
 // We need this to get the status of ACE_NTRACE...
 #include "ace/config-all.h"
+#include <iterator>
+#include <cstring>
 
 // Turn off tracing for the duration of this file.
 #if defined (ACE_NTRACE)
@@ -17,6 +19,7 @@
 #include "ace/OS_NS_wchar.h"
 #include "ace/OS_NS_signal.h"
 #include "ace/os_include/os_typeinfo.h"
+#include <memory>
 
 #if !defined (ACE_MT_SAFE) || (ACE_MT_SAFE != 0)
 # include "ace/Object_Manager.h"
@@ -56,7 +59,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE_ALLOC_HOOK_DEFINE(ACE_Log_Msg)
 
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
-  bool ACE_Log_Msg::key_created_ = 0;
+  bool ACE_Log_Msg::key_created_ = false;
 # if defined (ACE_HAS_THREAD_SPECIFIC_STORAGE) || \
     defined (ACE_HAS_TSS_EMULATION)
 
@@ -69,13 +72,15 @@ ACE_thread_key_t *log_msg_tss_key ()
 
 # endif /* ACE_HAS_THREAD_SPECIFIC_STORAGE || ACE_HAS_TSS_EMULATION */
 #else
-static ACE_Cleanup_Adapter<ACE_Log_Msg>* log_msg_cleanup = 0;
+static ACE_Cleanup_Adapter<ACE_Log_Msg>* log_msg_cleanup {};
 class ACE_Msg_Log_Cleanup: public ACE_Cleanup_Adapter<ACE_Log_Msg>
 {
 public:
   virtual ~ACE_Msg_Log_Cleanup () {
     if (this == log_msg_cleanup)
-      log_msg_cleanup = 0;
+      {
+        log_msg_cleanup = nullptr;
+      }
   }
 };
 #endif /* ACE_MT_SAFE */
@@ -121,7 +126,7 @@ public:
 
   static u_long log_backend_flags_;
 
-  static int init_backend (const u_long *flags = nullptr);
+  static int init_backend (u_long const *flags = nullptr);
 
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
   //FUZZ: disable check_for_lack_ACE_OS
@@ -148,7 +153,7 @@ ACE_Log_Msg_Backend *ACE_Log_Msg_Manager::custom_backend_ = nullptr;
 
 u_long ACE_Log_Msg_Manager::log_backend_flags_ = ACE_DEFAULT_LOG_BACKEND_FLAGS;
 
-int ACE_Log_Msg_Manager::init_backend (const u_long *flags)
+int ACE_Log_Msg_Manager::init_backend (u_long const *flags)
 {
   // If flags have been supplied, and they are different from the flags
   // we had last time, then we may have to re-create the backend as a
@@ -179,9 +184,11 @@ int ACE_Log_Msg_Manager::init_backend (const u_long *flags)
 #ifdef ACE_LOG_MSG_SYSLOG_BACKEND
       // Allocate the ACE_Log_Msg_Backend instance.
       if (ACE_BIT_ENABLED (ACE_Log_Msg_Manager::log_backend_flags_, ACE_Log_Msg::SYSLOG))
-        ACE_NEW_RETURN (ACE_Log_Msg_Manager::log_backend_,
-                        ACE_LOG_MSG_SYSLOG_BACKEND,
-                        -1);
+        {
+          ACE_NEW_RETURN (ACE_Log_Msg_Manager::log_backend_,
+                          ACE_LOG_MSG_SYSLOG_BACKEND,
+                          -1);
+        }
       else
 #endif
         ACE_NEW_RETURN (ACE_Log_Msg_Manager::log_backend_,
@@ -209,7 +216,9 @@ ACE_Log_Msg_Manager::get_lock ()
     }
 
   if (init_backend () == -1)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   return ACE_Log_Msg_Manager::lock_;
 }
@@ -245,9 +254,13 @@ ACE_TSS_CLEANUP_NAME (void *ptr)
       // Delegate to thr_desc if this not has terminated
       ACE_Log_Msg *log_msg = (ACE_Log_Msg *) ptr;
       if (log_msg->thr_desc () != nullptr)
-        log_msg->thr_desc ()->log_msg_cleanup (log_msg);
+        {
+          log_msg->thr_desc ()->log_msg_cleanup (log_msg);
+        }
       else
+      {
         delete log_msg;
+      }
     }
 }
 # endif /* ACE_HAS_THREAD_SPECIFIC_STORAGE || ACE_HAS_TSS_EMULATION */
@@ -260,7 +273,7 @@ ACE_Log_Msg::exists ()
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
 # if defined (ACE_HAS_THREAD_SPECIFIC_STORAGE) || \
      defined (ACE_HAS_TSS_EMULATION)
-  void *tss_log_msg = nullptr; // The actual type is ACE_Log_Msg*, but we need this
+  void *tss_log_msg {}; // The actual type is ACE_Log_Msg*, but we need this
                          // void to keep G++ from complaining.
 
   // Get the tss_log_msg from thread-specific storage.
@@ -296,7 +309,9 @@ ACE_Log_Msg::instance ()
         //single threaded and so don't need the lock.
         ;
       else
+      {
         ACE_OS::thread_mutex_lock (lock);
+      }
 
       if (!ACE_Log_Msg::key_created_)
         {
@@ -312,7 +327,9 @@ ACE_Log_Msg::instance ()
                 //single threaded and so don't need the lock.
                 ;
               else
+              {
                 ACE_OS::thread_mutex_unlock (lock);
+              }
               return nullptr; // Major problems, this should *never* happen!
             }
 
@@ -325,15 +342,19 @@ ACE_Log_Msg::instance ()
         //single threaded and so don't need the lock.
         ;
       else
+      {
         ACE_OS::thread_mutex_unlock (lock);
+      }
     }
 
-  ACE_Log_Msg *tss_log_msg = nullptr;
-  void *temp = nullptr;
+  ACE_Log_Msg *tss_log_msg {};
+  void *temp {};
 
   // Get the tss_log_msg from thread-specific storage.
   if (ACE_Thread::getspecific (*(log_msg_tss_key ()), &temp) == -1)
-    return nullptr; // This should not happen!
+    {
+      return nullptr; // This should not happen!
+    }
 
   tss_log_msg = static_cast <ACE_Log_Msg *> (temp);
 
@@ -354,7 +375,9 @@ ACE_Log_Msg::instance ()
       if (ACE_Thread::setspecific (*(log_msg_tss_key()),
                                     reinterpret_cast<void *> (tss_log_msg))
           != 0)
-        return nullptr; // Major problems, this should *never* happen!
+        {
+          return nullptr; // Major problems, this should *never* happen!
+        }
     }
 
   return tss_log_msg;
@@ -366,20 +389,22 @@ ACE_Log_Msg::instance ()
   // ACE_Log_Msg_Manager::get_lock () to initialize the logger
   // callback, so instead we do it here.
   if (ACE_Log_Msg_Manager::init_backend () == -1)
-    return 0;
+    {
+      return nullptr;
+    }
 
   // Singleton implementation.
 
-  if (log_msg_cleanup == 0)
+  if (log_msg_cleanup == nullptr)
     {
-      ACE_NEW_RETURN (log_msg_cleanup, ACE_Msg_Log_Cleanup, 0);
+      ACE_NEW_RETURN (log_msg_cleanup, ACE_Msg_Log_Cleanup, nullptr);
       // Register the instance for destruction at program termination.
       ACE_Object_Manager::at_exit (log_msg_cleanup,
-                                   0,
+                                   nullptr,
                                    typeid (*log_msg_cleanup).name ());
     }
 
-  return &log_msg_cleanup->object ();
+  return std::addressof (log_msg_cleanup->object ());
 #endif /* ! ACE_MT_SAFE */
 }
 
@@ -413,17 +438,17 @@ ACE_Log_Msg::disable_debug_messages (ACE_Log_Priority priority)
   i->priority_mask (i->priority_mask () & ~priority);
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 ACE_Log_Msg::program_name ()
 {
   return ACE_Log_Msg::program_name_;
 }
 
 /// Name of the local host.
-const ACE_TCHAR *ACE_Log_Msg::local_host_ = nullptr;
+ACE_TCHAR const *ACE_Log_Msg::local_host_ = nullptr;
 
 /// Records the program name.
-const ACE_TCHAR *ACE_Log_Msg::program_name_ = nullptr;
+ACE_TCHAR const *ACE_Log_Msg::program_name_ = nullptr;
 
 /// Default is to use stderr.
 u_long ACE_Log_Msg::flags_ = ACE_DEFAULT_LOG_FLAGS;
@@ -470,7 +495,9 @@ ACE_Log_Msg::close ()
   (ACE_OS_Object_Manager::preallocated_object
    [ACE_OS_Object_Manager::ACE_LOG_MSG_INSTANCE_LOCK]);
       if (lock)
-        ACE_OS::thread_mutex_lock (lock);
+        {
+          ACE_OS::thread_mutex_lock (lock);
+        }
 
      if (ACE_Log_Msg::key_created_)
        {
@@ -480,7 +507,7 @@ ACE_Log_Msg::close ()
          // unload of libACE, by a program not linked with libACE,
          // ACE_TSS_cleanup will be invoked after libACE has been unloaded.
          // See Bugzilla 2980 for lots of details.
-         void *temp = nullptr;
+         void *temp {};
 
          // Get the tss_log_msg from thread-specific storage.
          if (ACE_Thread::getspecific (*(log_msg_tss_key ()), &temp) != -1
@@ -491,7 +518,9 @@ ACE_Log_Msg::close ()
              ACE_TSS_CLEANUP_NAME(tss_log_msg);
              if (ACE_Thread::setspecific(*(log_msg_tss_key()),
                                          reinterpret_cast <void *>(0)) != 0)
-               ACE_OS::printf ("ACE_Log_Msg::close failed to ACE_Thread::setspecific to 0\n");
+               {
+                 ACE_OS::printf ("ACE_Log_Msg::close failed to ACE_Thread::setspecific to 0\n");
+               }
            }
 
          // The key is not needed any longer; ACE_Log_Msg is closing
@@ -502,13 +531,15 @@ ACE_Log_Msg::close ()
        }
 
      if (lock)
-       ACE_OS::thread_mutex_unlock (lock);
+       {
+         ACE_OS::thread_mutex_unlock (lock);
+       }
     }
 #endif /* (ACE_HAS_THREAD_SPECIFIC_STORAGE || ACE_HAS_TSS_EMULATION) && ACE_MT_SAFE */
 }
 
 void
-ACE_Log_Msg::sync_hook (const ACE_TCHAR *prg_name)
+ACE_Log_Msg::sync_hook (ACE_TCHAR const *prg_name)
 {
   ACE_LOG_MSG->sync (prg_name);
 }
@@ -522,7 +553,7 @@ ACE_Log_Msg::thr_desc_hook ()
 // Call after a fork to resynchronize the PID and PROGRAM_NAME
 // variables.
 void
-ACE_Log_Msg::sync (const ACE_TCHAR *prog_name)
+ACE_Log_Msg::sync (ACE_TCHAR const *prog_name)
 {
   ACE_TRACE ("ACE_Log_Msg::sync");
 
@@ -638,11 +669,13 @@ ACE_Log_Msg::ACE_Log_Msg ()
   ++instance_count_;
 
   if (this->instance_count_ == 1)
-    ACE_Base_Thread_Adapter::set_log_msg_hooks (ACE_Log_Msg::init_hook,
-                                                ACE_Log_Msg::inherit_hook,
-                                                ACE_Log_Msg::close,
-                                                ACE_Log_Msg::sync_hook,
-                                                ACE_Log_Msg::thr_desc_hook);
+    {
+      ACE_Base_Thread_Adapter::set_log_msg_hooks (ACE_Log_Msg::init_hook,
+                                                  ACE_Log_Msg::inherit_hook,
+                                                  ACE_Log_Msg::close,
+                                                  ACE_Log_Msg::sync_hook,
+                                                  ACE_Log_Msg::thr_desc_hook);
+    }
 
   this->conditional_values_.is_set_ = false;
 
@@ -650,11 +683,11 @@ ACE_Log_Msg::ACE_Log_Msg ()
   if (timestamp != nullptr)
     {
       // If variable is set or is set to date tag so we print date and time.
-      if (ACE_OS::strcmp (timestamp, "TIME") == 0)
+      if (std::strcmp (timestamp, "TIME") == 0)
         {
           this->timestamp_ = 1;
         }
-      else if (ACE_OS::strcmp (timestamp, "DATE") == 0)
+      else if (std::strcmp (timestamp, "DATE") == 0)
         {
           this->timestamp_ = 2;
         }
@@ -694,11 +727,15 @@ ACE_Log_Msg::~ACE_Log_Msg ()
     {
       // Destroy the message queue instance.
       if (ACE_Log_Msg_Manager::log_backend_ != nullptr)
-        ACE_Log_Msg_Manager::log_backend_->close ();
+        {
+          ACE_Log_Msg_Manager::log_backend_->close ();
+        }
 
       // Close down custom backend
       if (ACE_Log_Msg_Manager::custom_backend_ != nullptr)
-        ACE_Log_Msg_Manager::custom_backend_->close ();
+        {
+          ACE_Log_Msg_Manager::custom_backend_->close ();
+        }
 
 #     if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
 #       if defined (ACE_HAS_TSS_EMULATION)
@@ -762,9 +799,9 @@ ACE_Log_Msg::cleanup_ostream ()
 
 // Open the sender-side of the message queue.
 int
-ACE_Log_Msg::open (const ACE_TCHAR *prog_name,
+ACE_Log_Msg::open (ACE_TCHAR const *prog_name,
                    u_long flags,
-                   const ACE_TCHAR *logger_key)
+                   ACE_TCHAR const *logger_key)
 {
   ACE_TRACE ("ACE_Log_Msg::open");
   ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
@@ -796,10 +833,14 @@ ACE_Log_Msg::open (const ACE_TCHAR *prog_name,
 
   // Always close the current handle before doing anything else.
   if (ACE_Log_Msg_Manager::log_backend_ != nullptr)
-    ACE_Log_Msg_Manager::log_backend_->reset ();
+    {
+      ACE_Log_Msg_Manager::log_backend_->reset ();
+    }
 
   if (ACE_Log_Msg_Manager::custom_backend_ != nullptr)
-    ACE_Log_Msg_Manager::custom_backend_->reset ();
+    {
+      ACE_Log_Msg_Manager::custom_backend_->reset ();
+    }
 
   // Note that if we fail to open the message queue the default action
   // is to use stderr (set via static initialization in the
@@ -812,18 +853,28 @@ ACE_Log_Msg::open (const ACE_TCHAR *prog_name,
       // without the logger_key - they will default to prog_name if
       // logger key is 0.
       if (logger_key == nullptr && ACE_BIT_ENABLED (flags, ACE_Log_Msg::LOGGER))
-        status = -1;
+        {
+          status = -1;
+        }
       else
+      {
         status = ACE_Log_Msg_Manager::log_backend_->open (logger_key);
+      }
 
       if (status == -1)
-        ACE_SET_BITS (ACE_Log_Msg::flags_, ACE_Log_Msg::STDERR);
+        {
+          ACE_SET_BITS (ACE_Log_Msg::flags_, ACE_Log_Msg::STDERR);
+        }
       else
         {
           if (ACE_BIT_ENABLED (flags, ACE_Log_Msg::LOGGER))
-            ACE_SET_BITS (ACE_Log_Msg::flags_, ACE_Log_Msg::LOGGER);
+            {
+              ACE_SET_BITS (ACE_Log_Msg::flags_, ACE_Log_Msg::LOGGER);
+            }
           if (ACE_BIT_ENABLED (flags, ACE_Log_Msg::SYSLOG))
-            ACE_SET_BITS (ACE_Log_Msg::flags_, ACE_Log_Msg::SYSLOG);
+            {
+              ACE_SET_BITS (ACE_Log_Msg::flags_, ACE_Log_Msg::SYSLOG);
+            }
         }
     }
   else if (ACE_BIT_ENABLED (ACE_Log_Msg::flags_, ACE_Log_Msg::LOGGER)
@@ -841,25 +892,33 @@ ACE_Log_Msg::open (const ACE_TCHAR *prog_name,
         ACE_Log_Msg_Manager::custom_backend_->open (logger_key);
 
       if (status != -1)
-        ACE_SET_BITS (ACE_Log_Msg::flags_, ACE_Log_Msg::CUSTOM);
+        {
+          ACE_SET_BITS (ACE_Log_Msg::flags_, ACE_Log_Msg::CUSTOM);
+        }
     }
 
   // Remember, ACE_Log_Msg::STDERR bit is on by default...
   if (status != -1
       && ACE_BIT_ENABLED (flags,
                           ACE_Log_Msg::STDERR) == 0)
-    ACE_CLR_BITS (ACE_Log_Msg::flags_,
-                  ACE_Log_Msg::STDERR);
+    {
+      ACE_CLR_BITS (ACE_Log_Msg::flags_,
+                    ACE_Log_Msg::STDERR);
+    }
 
   // VERBOSE takes precedence over VERBOSE_LITE...
   if (ACE_BIT_ENABLED (flags,
                        ACE_Log_Msg::VERBOSE_LITE))
-    ACE_SET_BITS (ACE_Log_Msg::flags_,
-                  ACE_Log_Msg::VERBOSE_LITE);
+    {
+      ACE_SET_BITS (ACE_Log_Msg::flags_,
+                    ACE_Log_Msg::VERBOSE_LITE);
+    }
   else if (ACE_BIT_ENABLED (flags,
                             ACE_Log_Msg::VERBOSE))
-    ACE_SET_BITS (ACE_Log_Msg::flags_,
-                  ACE_Log_Msg::VERBOSE);
+    {
+      ACE_SET_BITS (ACE_Log_Msg::flags_,
+                    ACE_Log_Msg::VERBOSE);
+    }
 
   if (ACE_BIT_ENABLED (flags,
                        ACE_Log_Msg::OSTREAM))
@@ -868,18 +927,24 @@ ACE_Log_Msg::open (const ACE_TCHAR *prog_name,
                     ACE_Log_Msg::OSTREAM);
       // Only set this to cerr if it hasn't already been set.
       if (this->msg_ostream () == nullptr)
-        this->msg_ostream (ACE_DEFAULT_LOG_STREAM);
+        {
+          this->msg_ostream (ACE_DEFAULT_LOG_STREAM);
+        }
     }
 
   if (ACE_BIT_ENABLED (flags,
                        ACE_Log_Msg::MSG_CALLBACK))
-    ACE_SET_BITS (ACE_Log_Msg::flags_,
-                  ACE_Log_Msg::MSG_CALLBACK);
+    {
+      ACE_SET_BITS (ACE_Log_Msg::flags_,
+                    ACE_Log_Msg::MSG_CALLBACK);
+    }
 
   if (ACE_BIT_ENABLED (flags,
                        ACE_Log_Msg::SILENT))
-    ACE_SET_BITS (ACE_Log_Msg::flags_,
-                  ACE_Log_Msg::SILENT);
+    {
+      ACE_SET_BITS (ACE_Log_Msg::flags_,
+                    ACE_Log_Msg::SILENT);
+    }
 
   return status;
 }
@@ -896,14 +961,16 @@ ACE_Log_Msg::open (const ACE_TCHAR *prog_name,
  *   'i', 'd': print a decimal number
  *   'I', indent according to nesting depth
  *   'e', 'E', 'f', 'F', 'g', 'G': print a double
+ *   'H': print an ACE_HANDLE
  *   'l', print line number where an error occurred.
+ *   'L': length modifier for signed or unsigned long integer conversions
  *   'M': print the name of the priority of the message.
- *   'm': Return the message corresponding to errno value, e.g., as done by <strerror>
+ *   'm': Return the message corresponding to errno value, e.g., as done by @c strerror
  *   'N': print file name where the error occurred.
- *   'n': print the name of the program (or "<unknown>" if not set)
+ *   'n': print the name of the program (or "&lt;unknown&gt;" if not set)
  *   'o': print as an octal number
  *   'P': format the current process id
- *   'p': format the appropriate errno message from sys_errlist, e.g., as done by <perror>
+ *   'p': format the appropriate errno message from sys_errlist, e.g., as done by @c perror
  *   'Q': print out the uint64 number
  *   'q': print out the int64 number
  *   '@': print a void* pointer (in hexadecimal)
@@ -927,7 +994,7 @@ ACE_Log_Msg::open (const ACE_TCHAR *prog_name,
  */
 ssize_t
 ACE_Log_Msg::log (ACE_Log_Priority log_priority,
-                  const ACE_TCHAR *format_str, ...)
+                  ACE_TCHAR const *format_str, ...)
 {
   ACE_TRACE ("ACE_Log_Msg::log");
   // Start of variable args section.
@@ -950,7 +1017,7 @@ ACE_Log_Msg::log (ACE_Log_Priority log_priority,
  */
 ssize_t
 ACE_Log_Msg::log (ACE_Log_Priority log_priority,
-                  const ACE_ANTI_TCHAR *format_str, ...)
+                  ACE_ANTI_TCHAR const *format_str, ...)
 {
   ACE_TRACE ("ACE_Log_Msg::log");
 
@@ -975,7 +1042,7 @@ ACE_Log_Msg::log (ACE_Log_Priority log_priority,
 #endif
 
 ssize_t
-ACE_Log_Msg::log (const ACE_TCHAR *format_str,
+ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                   ACE_Log_Priority log_priority,
                   va_list argp,
                   ACE_Log_Category_TSS* category)
@@ -1001,23 +1068,27 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
   // Only print the message if <priority_mask_> hasn't been reset to
   // exclude this logging priority.
   if (this->log_priority_enabled (log_priority) == 0)
-    return 0;
+    {
+      return 0;
+    }
 
   // If conditional values were set and the log priority is correct,
   // then the values are actually set.
   if (conditional_values)
-    this->set (this->conditional_values_.file_,
-               this->conditional_values_.line_,
-               this->conditional_values_.op_status_,
-               this->conditional_values_.errnum_,
-               this->restart (),
-               this->msg_ostream (),
-               this->msg_callback ());
+    {
+      this->set (this->conditional_values_.file_,
+                 this->conditional_values_.line_,
+                 this->conditional_values_.op_status_,
+                 this->conditional_values_.errnum_,
+                 this->restart (),
+                 this->msg_ostream (),
+                 this->msg_callback ());
+    }
 
   // Logging is supposed to be a benign activity (i.e., not interfer
   // with normal application operations), so don't inadvertently smash
   // errno!
-  ACE_Errno_Guard guard (errno);
+  ACE_Errno_Guard const guard (errno);
 
   ACE_Log_Record log_record (log_priority,
                              ACE_OS::gettimeofday (),
@@ -1030,7 +1101,9 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
   ACE_TCHAR *bp = const_cast<ACE_TCHAR *> (this->msg ());
   size_t bspace = ACE_MAXLOGMSGLEN;  // Leave room for Nul term.
   if (this->msg_off_ <= ACE_Log_Record::MAXLOGMSGLEN)
-    bspace -= static_cast<size_t> (this->msg_off_);
+    {
+      bspace -= static_cast<size_t> (this->msg_off_);
+    }
 
   // If this platform has snprintf() capability to prevent overrunning the
   // output buffer, use it. To avoid adding a maintenance-hassle compile-
@@ -1038,7 +1111,7 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
   // compile time. Instead, do a quick check now; if we get a -1 return,
   // the platform doesn't support the length-limiting capability.
   ACE_TCHAR test[2];
-  bool can_check = ACE_OS::snprintf (test, 1, ACE_TEXT ("x")) != -1;
+  bool const can_check = ACE_OS::snprintf (test, 1, ACE_TEXT ("x")) != -1;
 
   bool abort_prog = false;
   int exit_value = 0;
@@ -1046,17 +1119,19 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
   // Retrieve the flags in a local variable on the stack, it is
   // accessed by multiple threads and within this operation we
   // check it several times, so this way we only lock once
-  u_long flags = this->flags ();
+  u_long const flags = this->flags ();
 
   if (ACE_BIT_ENABLED (flags, ACE_Log_Msg::VERBOSE))
     {
       // Prepend the program name onto this message
       if (ACE_Log_Msg::program_name_ != nullptr)
         {
-          for (const ACE_TCHAR *s = ACE_Log_Msg::program_name_;
+          for (ACE_TCHAR const *s = ACE_Log_Msg::program_name_;
                bspace > 1 && (*bp = *s) != '\0';
                ++s, --bspace)
-            bp++;
+            {
+              ++bp;
+            }
 
           *bp++ = '|';
           --bspace;
@@ -1066,24 +1141,23 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
   if (timestamp_ > 0)
     {
       ACE_TCHAR day_and_time[27];
-      const ACE_TCHAR *s = nullptr;
+      ACE_TCHAR const *s {};
       if (timestamp_ == 1)
         {
           // Print just the time
-          s = ACE::timestamp (day_and_time,
-                              sizeof (day_and_time) / sizeof (ACE_TCHAR),
-                              true);
+          s = ACE::timestamp (day_and_time, std::size (day_and_time), true);
         }
       else
         {
           // Print time and date
-          ACE::timestamp (day_and_time,
-                          sizeof (day_and_time) / sizeof (ACE_TCHAR));
+          ACE::timestamp (day_and_time, std::size (day_and_time));
           s = day_and_time;
         }
 
       for (; bspace > 1 && (*bp = *s) != '\0'; ++s, --bspace)
-        ++bp;
+        {
+          ++bp;
+        }
 
       *bp++ = '|';
       --bspace;
@@ -1119,12 +1193,12 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
           // equivalent sprintf specifier, and run the new format spec
           // through sprintf, adding it to the bp string.
 
-          const ACE_TCHAR *abort_str = ACE_TEXT ("Aborting...");
-          const ACE_TCHAR *start_format = format_str;
+          ACE_TCHAR const *abort_str = ACE_TEXT ("Aborting...");
+          ACE_TCHAR const *start_format = format_str;
           size_t fspace = 128;
           ACE_TCHAR format[128]; // Converted format string
           ACE_OS::memset (format, '\0', 128); // Set this string to known values.
-          ACE_TCHAR *fp = nullptr;         // Current format pointer
+          ACE_TCHAR *fp {};         // Current format pointer
           int       wp = 0;      // Width/precision extracted from args
           bool      done = false;
           bool      skip_nul_locate = false;
@@ -1139,7 +1213,6 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
           *fp++ = *format_str++;   // Copy in the %
           --fspace;
 
-          // Initialization to satisfy VC6
           int tmp_indent = 0;
           // Work through the format string to copy in the format
           // from the caller. While it's going across, extract ints
@@ -1187,10 +1260,14 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                 case '*':
                   wp = va_arg (argp, int);
                   if (can_check)
-                    this_len = ACE_OS::snprintf (fp, fspace,
-                                                 ACE_TEXT ("%d"), wp);
+                    {
+                      this_len = ACE_OS::snprintf (fp, fspace,
+                                                   ACE_TEXT ("%d"), wp);
+                    }
                   else
+                  {
                     this_len = ACE_OS::sprintf (fp, ACE_TEXT ("%d"), wp);
+                  }
                   ACE_UPDATE_COUNT (fspace, this_len);
                   fp += ACE_OS::strlen (fp);
                   done = false;
@@ -1202,9 +1279,13 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                     --fspace;
                     double const value = va_arg (argp, double);
                     if (can_check)
-                      this_len = ACE_OS::snprintf (bp, bspace, format, value);
+                      {
+                        this_len = ACE_OS::snprintf (bp, bspace, format, value);
+                      }
                     else
+                    {
                       this_len = ACE_OS::sprintf (bp, format, value);
+                    }
                     ACE_UPDATE_COUNT (bspace, this_len);
                   }
                   break;
@@ -1214,62 +1295,82 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                   exit_value = va_arg (argp, int);
                   ACE_OS::strsncpy (bp, abort_str, bspace);
                   if (bspace > ACE_OS::strlen (abort_str))
-                    bspace -= ACE_OS::strlen (abort_str);
+                    {
+                      bspace -= ACE_OS::strlen (abort_str);
+                    }
                   else
+                  {
                     bspace = 0;
+                  }
                   break;
 
                 case 'l':             // Source file line number
                   ACE_OS::strcpy (fp, ACE_TEXT ("d"));
                   if (can_check)
-                    this_len = ACE_OS::snprintf (bp,
-                                                 bspace,
-                                                 format,
-                                                 this->linenum ());
+                    {
+                      this_len = ACE_OS::snprintf (bp,
+                                                   bspace,
+                                                   format,
+                                                   this->linenum ());
+                    }
                   else
+                  {
                     this_len = ACE_OS::sprintf (bp, format, this->linenum ());
+                  }
                   ACE_UPDATE_COUNT (bspace, this_len);
                   break;
 
                 case 'N':             // Source file name
                   ACE_OS::strcpy (fp, ACE_TEXT_PRIs);
                   if (can_check)
-                    this_len = ACE_OS::snprintf (bp, bspace, format,
-                                                 this->file () ?
-                                                 ACE_TEXT_CHAR_TO_TCHAR (this->file ())
-                                                 : ACE_TEXT ("<unknown file>"));
+                    {
+                      this_len = ACE_OS::snprintf (bp, bspace, format,
+                                                   this->file () ?
+                                                   ACE_TEXT_CHAR_TO_TCHAR (this->file ())
+                                                   : ACE_TEXT ("<unknown file>"));
+                    }
                   else
-                    this_len = ACE_OS::sprintf (bp, format,
-                                                this->file () ?
-                                                ACE_TEXT_CHAR_TO_TCHAR (this->file ())
-                                                : ACE_TEXT ("<unknown file>"));
+                    {
+                      this_len = ACE_OS::sprintf (bp, format,
+                                                  this->file () ?
+                                                  ACE_TEXT_CHAR_TO_TCHAR (this->file ())
+                                                  : ACE_TEXT ("<unknown file>"));
+                    }
                   ACE_UPDATE_COUNT (bspace, this_len);
                   break;
 
                 case 'n':             // Program name
                   ACE_OS::strcpy (fp, ACE_TEXT_PRIs);
                   if (can_check)
-                    this_len = ACE_OS::snprintf (bp, bspace, format,
-                                                 ACE_Log_Msg::program_name_ ?
-                                                 ACE_Log_Msg::program_name_ :
-                                                 ACE_TEXT ("<unknown>"));
+                    {
+                      this_len = ACE_OS::snprintf (bp, bspace, format,
+                                                   ACE_Log_Msg::program_name_ ?
+                                                   ACE_Log_Msg::program_name_ :
+                                                   ACE_TEXT ("<unknown>"));
+                    }
                   else
-                    this_len = ACE_OS::sprintf (bp, format,
-                                                ACE_Log_Msg::program_name_ ?
-                                                ACE_Log_Msg::program_name_ :
-                                                ACE_TEXT ("<unknown>"));
+                    {
+                      this_len = ACE_OS::sprintf (bp, format,
+                                                  ACE_Log_Msg::program_name_ ?
+                                                  ACE_Log_Msg::program_name_ :
+                                                  ACE_TEXT ("<unknown>"));
+                    }
                   ACE_UPDATE_COUNT (bspace, this_len);
                   break;
 
                 case 'P':             // Process ID
                   ACE_OS::strcpy (fp, ACE_TEXT ("d"));
                   if (can_check)
-                    this_len = ACE_OS::snprintf
-                      (bp, bspace, format,
-                       static_cast<int> (this->getpid ()));
+                    {
+                      this_len = ACE_OS::snprintf
+                        (bp, bspace, format,
+                         static_cast<int> (this->getpid ()));
+                    }
                   else
-                    this_len = ACE_OS::sprintf
-                      (bp, format, static_cast<int> (this->getpid ()));
+                    {
+                      this_len = ACE_OS::sprintf
+                        (bp, format, static_cast<int> (this->getpid ()));
+                    }
                   ACE_UPDATE_COUNT (bspace, this_len);
                   break;
 
@@ -1298,21 +1399,25 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                         ACE_TCHAR *str = va_arg (argp, ACE_TCHAR *);
 #endif
                         if (can_check)
-                          this_len = ACE_OS::snprintf
-                            (bp, bspace, format,
-                             str ? str : ACE_TEXT ("(null)"),
-                             ACE_TEXT_CHAR_TO_TCHAR (msg));
+                          {
+                            this_len = ACE_OS::snprintf
+                              (bp, bspace, format,
+                               str ? str : ACE_TEXT ("(null)"),
+                               ACE_TEXT_CHAR_TO_TCHAR (msg));
+                          }
                         else
-                          this_len = ACE_OS::sprintf
-                            (bp, format,
-                             str ? str : ACE_TEXT ("(null)"),
-                             ACE_TEXT_CHAR_TO_TCHAR (msg));
+                          {
+                            this_len = ACE_OS::sprintf
+                              (bp, format,
+                               str ? str : ACE_TEXT ("(null)"),
+                               ACE_TEXT_CHAR_TO_TCHAR (msg));
+                          }
 #if defined (ACE_WIN32)
                       }
                     else
                       {
                         errno = ACE::map_errno (this->errnum ());
-                        ACE_TCHAR *lpMsgBuf = 0;
+                        ACE_TCHAR *lpMsgBuf {};
                         ACE_TEXT_FormatMessage (FORMAT_MESSAGE_ALLOCATE_BUFFER
                                                   | FORMAT_MESSAGE_MAX_WIDTH_MASK
                                                   | FORMAT_MESSAGE_FROM_SYSTEM,
@@ -1334,33 +1439,41 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                         ACE_TCHAR *str = va_arg (argp, ACE_TCHAR *);
                         if (lpMsgBuf == 0)
                           {
-                            const ACE_TCHAR *message =
+                            ACE_TCHAR const *message =
                               ACE::sock_error (errno);
                             ACE_OS::strcpy (fp, ACE_TEXT ("s: %s"));
                             if (can_check)
-                              this_len = ACE_OS::snprintf
-                                (bp, bspace, format,
-                                 str ? str : ACE_TEXT ("(null)"),
-                                 message);
+                              {
+                                this_len = ACE_OS::snprintf
+                                  (bp, bspace, format,
+                                   str ? str : ACE_TEXT ("(null)"),
+                                   message);
+                              }
                             else
-                              this_len = ACE_OS::sprintf
-                                (bp, format,
-                                 str ? str : ACE_TEXT ("(null)"),
-                                 message);
+                              {
+                                this_len = ACE_OS::sprintf
+                                  (bp, format,
+                                   str ? str : ACE_TEXT ("(null)"),
+                                   message);
+                              }
                           }
                         else
                           {
                             ACE_OS::strcpy (fp, ACE_TEXT ("s: %s"));
                             if (can_check)
-                              this_len = ACE_OS::snprintf
-                                (bp, bspace, format,
-                                 str ? str : ACE_TEXT ("(null)"),
-                                 lpMsgBuf);
+                              {
+                                this_len = ACE_OS::snprintf
+                                  (bp, bspace, format,
+                                   str ? str : ACE_TEXT ("(null)"),
+                                   lpMsgBuf);
+                              }
                             else
-                              this_len = ACE_OS::sprintf
-                                (bp, format,
-                                 str ? str : ACE_TEXT ("(null)"),
-                                 lpMsgBuf);
+                              {
+                                this_len = ACE_OS::sprintf
+                                  (bp, format,
+                                   str ? str : ACE_TEXT ("(null)"),
+                                   lpMsgBuf);
+                              }
                             // Free the buffer.
                             ::LocalFree (lpMsgBuf);
                           }
@@ -1383,7 +1496,7 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                       // Yup.
                       // Print a single character signifying the severity of the message
                       fp = format;
-                      fp++;
+                      ++fp;
 
 # if defined (ACE_USES_WCHAR)
 
@@ -1475,13 +1588,17 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
 
                       ACE_OS::strcpy (fp, ACE_TEXT_PRIs);
                       if (can_check)
-                        this_len = ACE_OS::snprintf
-                          (bp, bspace, format,
-                           ACE_Log_Record::priority_name (log_priority));
+                        {
+                          this_len = ACE_OS::snprintf
+                            (bp, bspace, format,
+                             ACE_Log_Record::priority_name (log_priority));
+                        }
                       else
-                        this_len = ACE_OS::sprintf
-                          (bp, format,
-                           ACE_Log_Record::priority_name (log_priority));
+                        {
+                          this_len = ACE_OS::sprintf
+                            (bp, format,
+                             ACE_Log_Record::priority_name (log_priority));
+                        }
                       ACE_UPDATE_COUNT (bspace, this_len);
                   }
                   break;
@@ -1505,17 +1622,21 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
 
                         ACE_OS::strcpy (fp, ACE_TEXT_PRIs);
                         if (can_check)
-                          this_len = ACE_OS::snprintf
-                            (bp, bspace, format, ACE_TEXT_CHAR_TO_TCHAR (msg));
+                          {
+                            this_len = ACE_OS::snprintf
+                              (bp, bspace, format, ACE_TEXT_CHAR_TO_TCHAR (msg));
+                          }
                         else
-                          this_len = ACE_OS::sprintf
-                            (bp, format, ACE_TEXT_CHAR_TO_TCHAR (msg));
+                          {
+                            this_len = ACE_OS::sprintf
+                              (bp, format, ACE_TEXT_CHAR_TO_TCHAR (msg));
+                          }
 #if defined (ACE_WIN32)
                       }
                     else
                       {
                         errno = ACE::map_errno (this->errnum ());
-                        ACE_TCHAR *lpMsgBuf = 0;
+                        ACE_TCHAR *lpMsgBuf {};
                         ACE_TEXT_FormatMessage (FORMAT_MESSAGE_ALLOCATE_BUFFER
                                                   | FORMAT_MESSAGE_MAX_WIDTH_MASK
                                                   | FORMAT_MESSAGE_FROM_SYSTEM,
@@ -1536,24 +1657,32 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                         // our purposes.
                         if (lpMsgBuf == 0)
                           {
-                            const ACE_TCHAR *message =
+                            ACE_TCHAR const *message =
                               ACE::sock_error (errno);
                             ACE_OS::strcpy (fp, ACE_TEXT ("s"));
                             if (can_check)
-                              this_len = ACE_OS::snprintf
-                                (bp, bspace, format, message);
+                              {
+                                this_len = ACE_OS::snprintf
+                                  (bp, bspace, format, message);
+                              }
                             else
-                              this_len = ACE_OS::sprintf (bp, format, message);
+                              {
+                                this_len = ACE_OS::sprintf (bp, format, message);
+                              }
                           }
                         else
                           {
                             ACE_OS::strcpy (fp, ACE_TEXT ("s"));
                             if (can_check)
-                              this_len = ACE_OS::snprintf
-                                (bp, bspace, format, lpMsgBuf);
+                              {
+                                this_len = ACE_OS::snprintf
+                                  (bp, bspace, format, lpMsgBuf);
+                              }
                             else
-                              this_len = ACE_OS::sprintf
-                                (bp, format, lpMsgBuf);
+                              {
+                                this_len = ACE_OS::sprintf
+                                  (bp, format, lpMsgBuf);
+                              }
                             // Free the buffer.
                             ::LocalFree (lpMsgBuf);
                           }
@@ -1567,11 +1696,15 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                   this->op_status (va_arg (argp, int));
                   ACE_OS::strcpy (fp, ACE_TEXT ("d"));
                   if (can_check)
-                    this_len = ACE_OS::snprintf
-                      (bp, bspace, format, this->op_status ());
+                    {
+                      this_len = ACE_OS::snprintf
+                        (bp, bspace, format, this->op_status ());
+                    }
                   else
-                    this_len = ACE_OS::sprintf
-                      (bp, format, this->op_status ());
+                    {
+                      this_len = ACE_OS::sprintf
+                        (bp, format, this->op_status ());
+                    }
                   ACE_UPDATE_COUNT (bspace, this_len);
                   break;
 
@@ -1596,18 +1729,26 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                   // if %*I was done, wp has the extracted width.
 #if defined (ACE_HAS_TRACE)
                   if (0 == wp)
-                    wp = ACE_Trace::get_nesting_indent ();
+                    {
+                      wp = ACE_Trace::get_nesting_indent ();
+                    }
 #else
                   if (0 == wp)
-                    wp = 4;
+                    {
+                      wp = 4;
+                    }
 #endif /* ACE_HAS_TRACE */
                   wp *= this->trace_depth_;
                   if (static_cast<size_t> (wp) > bspace)
-                    wp = static_cast<int> (bspace);
+                    {
+                      wp = static_cast<int> (bspace);
+                    }
                   for (tmp_indent = wp;
                        tmp_indent;
                        --tmp_indent)
-                    *bp++ = ' ';
+                    {
+                      *bp++ = ' ';
+                    }
 
                   *bp = '\0';
                   bspace -= static_cast<size_t> (wp);
@@ -1648,11 +1789,13 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                     const int sig = va_arg (argp, int);
                     ACE_OS::strcpy (fp, ACE_TEXT ("s"));
                     if (can_check)
-                      this_len = ACE_OS::snprintf
-                        (bp, bspace, format, ACE_OS::strsignal(sig));
+                      {
+                        this_len = ACE_OS::snprintf (bp, bspace, format, ACE_OS::strsignal(sig));
+                      }
                     else
-                      this_len = ACE_OS::sprintf
-                        (bp, format, ACE_OS::strsignal(sig));
+                      {
+                        this_len = ACE_OS::sprintf (bp, format, ACE_OS::strsignal(sig));
+                      }
                     ACE_UPDATE_COUNT (bspace, this_len);
                     break;
                   }
@@ -1667,23 +1810,22 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                     if (format[1] == ACE_TEXT('#'))
                     {
                       ACE_Time_Value* time_value = va_arg (argp, ACE_Time_Value*);
-                      ACE::timestamp (*time_value,
-                                      day_and_time,
-                                      sizeof (day_and_time) / sizeof (ACE_TCHAR),
-                                      true);
+                      ACE::timestamp (*time_value, day_and_time, std::size (day_and_time), true);
                     }
                     else
                     {
-                      ACE::timestamp (day_and_time,
-                                      sizeof (day_and_time) / sizeof (ACE_TCHAR),
-                                      true);
+                      ACE::timestamp (day_and_time, std::size (day_and_time), true);
                     }
                     ACE_OS::strcpy (fp, ACE_TEXT_PRIs);
                     if (can_check)
-                      this_len = ACE_OS::snprintf
-                        (bp, bspace, format, day_and_time);
+                      {
+                        this_len = ACE_OS::snprintf
+                          (bp, bspace, format, day_and_time);
+                      }
                     else
+                    {
                       this_len = ACE_OS::sprintf (bp, format, day_and_time);
+                    }
                     ACE_UPDATE_COUNT (bspace, this_len);
                     break;
                   }
@@ -1698,29 +1840,29 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                     {
                       ACE_Time_Value* time_value = va_arg (argp, ACE_Time_Value*);
                       if (can_check)
-                        this_len = ACE_OS::snprintf
-                          (bp, bspace, format,
-                          ACE::timestamp (*time_value,
-                                         day_and_time,
-                                         sizeof day_and_time / sizeof (ACE_TCHAR),
-                                         true));
+                        {
+                          this_len = ACE_OS::snprintf
+                            (bp, bspace, format,
+                             ACE::timestamp (*time_value, day_and_time, std::size (day_and_time), true));
+                        }
                       else
-                        this_len = ACE_OS::sprintf
-                          (bp, format, ACE::timestamp (*time_value,
-                                                      day_and_time,
-                                                      sizeof day_and_time / sizeof (ACE_TCHAR),
-                                                      true));
+                        {
+                          this_len = ACE_OS::sprintf
+                            (bp, format, ACE::timestamp (*time_value, day_and_time, std::size (day_and_time), true));
+                        }
                     }
                     else
                     {
                       if (can_check)
-                        this_len = ACE_OS::snprintf
-                          (bp, bspace, format,
-                          ACE::timestamp (day_and_time, sizeof day_and_time / sizeof (ACE_TCHAR), true));
+                        {
+                          this_len = ACE_OS::snprintf
+                            (bp, bspace, format, ACE::timestamp (day_and_time, std::size (day_and_time), true));
+                        }
                       else
-                        this_len = ACE_OS::sprintf
-                          (bp, format, ACE::timestamp (day_and_time,
-                                                      sizeof day_and_time / sizeof (ACE_TCHAR), true));
+                        {
+                          this_len = ACE_OS::sprintf
+                            (bp, format, ACE::timestamp (day_and_time, std::size (day_and_time), true));
+                        }
                     }
                     ACE_UPDATE_COUNT (bspace, this_len);
                     break;
@@ -1730,14 +1872,18 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
 #if defined (ACE_WIN32)
                   ACE_OS::strcpy (fp, ACE_TEXT ("u"));
                   if (can_check)
-                    this_len = ACE_OS::snprintf
-                      (bp, bspace, format,
-                       static_cast<unsigned> (ACE_Thread::self ()));
+                    {
+                      this_len = ACE_OS::snprintf
+                        (bp, bspace, format,
+                         static_cast<unsigned> (ACE_Thread::self ()));
+                    }
                   else
-                    this_len =
-                      ACE_OS::sprintf (bp,
-                                       format,
-                                       static_cast <unsigned> (ACE_Thread::self ()));
+                    {
+                      this_len =
+                        ACE_OS::sprintf (bp,
+                                         format,
+                                         static_cast <unsigned> (ACE_Thread::self ()));
+                    }
 #else
 
 #  ifdef ACE_HAS_GETTID
@@ -1750,7 +1896,7 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
 
 #  if defined ACE_USES_WCHAR
                   {
-                    char tid_buf[ACE_LOG_MSG_GET_THREAD_ID_BUFFER_SIZE] = {};
+                    char tid_buf[ACE_LOG_MSG_GET_THREAD_ID_BUFFER_SIZE] {};
                     ACE_LOG_MSG_GET_THREAD_ID (tid_buf, sizeof tid_buf);
                     this_len = ACE_OS::strlen (tid_buf);
                     ACE_OS::strncpy (bp, ACE_TEXT_CHAR_TO_TCHAR (tid_buf),
@@ -1772,11 +1918,15 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
 #endif /* ACE_WIN32 && ACE_USES_WCHAR */
                     ACE_OS::strcpy (fp, ACE_TEXT_PRIs);
                     if (can_check)
-                      this_len = ACE_OS::snprintf
-                        (bp, bspace, format, str ? str : ACE_TEXT ("(null)"));
+                      {
+                        this_len = ACE_OS::snprintf
+                          (bp, bspace, format, str ? str : ACE_TEXT ("(null)"));
+                      }
                     else
-                      this_len = ACE_OS::sprintf
-                        (bp, format, str ? str : ACE_TEXT ("(null)"));
+                      {
+                        this_len = ACE_OS::sprintf
+                          (bp, format, str ? str : ACE_TEXT ("(null)"));
+                      }
                     ACE_UPDATE_COUNT (bspace, this_len);
                   }
                   break;
@@ -1790,11 +1940,15 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                     ACE_OS::strcpy (fp, ACE_TEXT ("s"));
 #endif /* ACE_WIN32 && ACE_USES_WCHAR */
                     if (can_check)
-                      this_len = ACE_OS::snprintf
-                        (bp, bspace, format, cstr ? cstr : "(null)");
+                      {
+                        this_len = ACE_OS::snprintf
+                          (bp, bspace, format, cstr ? cstr : "(null)");
+                      }
                     else
-                      this_len = ACE_OS::sprintf
-                        (bp, format, cstr ? cstr : "(null)");
+                      {
+                        this_len = ACE_OS::sprintf
+                          (bp, format, cstr ? cstr : "(null)");
+                      }
                     ACE_UPDATE_COUNT (bspace, this_len);
                   }
                   break;
@@ -1813,11 +1967,15 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                     ACE_OS::strcpy (fp, ACE_TEXT ("ls"));
 # endif /* ACE_HAS_WCHAR */
                     if (can_check)
-                      this_len = ACE_OS::snprintf
-                        (bp, bspace, format, wchar_str ? wchar_str : ACE_TEXT_WIDE("(null)"));
+                      {
+                        this_len = ACE_OS::snprintf
+                          (bp, bspace, format, wchar_str ? wchar_str : ACE_TEXT_WIDE("(null)"));
+                      }
                     else
-                      this_len = ACE_OS::sprintf
-                        (bp, format, wchar_str ? wchar_str : ACE_TEXT_WIDE("(null)"));
+                      {
+                        this_len = ACE_OS::sprintf
+                          (bp, format, wchar_str ? wchar_str : ACE_TEXT_WIDE("(null)"));
+                      }
 #endif /* ACE_HAS_WCHAR */
                     ACE_UPDATE_COUNT (bspace, this_len);
                   }
@@ -1831,27 +1989,39 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                   ACE_OS::strcpy (fp, ACE_TEXT ("C"));
 # endif /* ACE_USES_WCHAR */
                   if (can_check)
-                    this_len = ACE_OS::snprintf
-                      (bp, bspace, format, va_arg (argp, int));
+                    {
+                      this_len = ACE_OS::snprintf
+                        (bp, bspace, format, va_arg (argp, int));
+                    }
                   else
-                    this_len = ACE_OS::sprintf
-                      (bp, format, va_arg (argp, int));
+                    {
+                      this_len = ACE_OS::sprintf
+                        (bp, format, va_arg (argp, int));
+                    }
 #elif defined (ACE_USES_WCHAR)
                   ACE_OS::strcpy (fp, ACE_TEXT ("lc"));
                   if (can_check)
-                    this_len = ACE_OS::snprintf
-                      (bp, bspace, format, va_arg (argp, wint_t));
+                    {
+                      this_len = ACE_OS::snprintf
+                        (bp, bspace, format, va_arg (argp, wint_t));
+                    }
                   else
-                    this_len = ACE_OS::sprintf
-                      (bp, format, va_arg (argp, wint_t));
+                    {
+                      this_len = ACE_OS::sprintf
+                        (bp, format, va_arg (argp, wint_t));
+                    }
 #else /* ACE_WIN32 */
                   ACE_OS::strcpy (fp, ACE_TEXT ("u"));
                   if (can_check)
-                    this_len = ACE_OS::snprintf
-                      (bp, bspace, format, va_arg (argp, int));
+                    {
+                      this_len = ACE_OS::snprintf
+                        (bp, bspace, format, va_arg (argp, int));
+                    }
                   else
-                    this_len = ACE_OS::sprintf
-                      (bp, format, va_arg (argp, int));
+                    {
+                      this_len = ACE_OS::sprintf
+                        (bp, format, va_arg (argp, int));
+                    }
 #endif /* ACE_WIN32 */
                   ACE_UPDATE_COUNT (bspace, this_len);
                   break;
@@ -1860,8 +2030,7 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                   {
                     // On some platforms sizeof (wchar_t) can be 2
                     // on the others 4 ...
-                    wchar_t wtchar =
-                      static_cast<wchar_t> (va_arg (argp, int));
+                    wchar_t const wtchar = static_cast<wchar_t> (va_arg (argp, int));
 #if defined (ACE_WIN32)
 # if defined (ACE_USES_WCHAR)
                     ACE_OS::strcpy (fp, ACE_TEXT ("c"));
@@ -1874,9 +2043,13 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                     ACE_OS::strcpy (fp, ACE_TEXT ("u"));
 #endif /* ACE_WIN32 */
                     if (can_check)
-                      this_len = ACE_OS::snprintf (bp, bspace, format, wtchar);
+                      {
+                        this_len = ACE_OS::snprintf (bp, bspace, format, wtchar);
+                      }
                     else
+                    {
                       this_len = ACE_OS::sprintf (bp, format, wtchar);
+                    }
                     ACE_UPDATE_COUNT (bspace, this_len);
                     break;
                   }
@@ -1885,15 +2058,19 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                   {
                     ACE_OS::WChar *wchar_str = va_arg (argp, ACE_OS::WChar*);
                     if (wchar_str == nullptr)
-                      break;
+                      {
+                        break;
+                      }
 
-                    wchar_t *wchar_t_str = nullptr;
+                    wchar_t *wchar_t_str {};
                     if (sizeof (ACE_OS::WChar) != sizeof (wchar_t))
                       {
-                        size_t len = ACE_OS::wslen (wchar_str) + 1;
+                        size_t const len = ACE_OS::wslen (wchar_str) + 1;
                         ACE_NEW_NORETURN(wchar_t_str, wchar_t[len]);
                         if (wchar_t_str == nullptr)
-                          break;
+                          {
+                            break;
+                          }
 
                         for (size_t i = 0; i < len; ++i)
                           {
@@ -1915,10 +2092,14 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                   ACE_OS::strcpy (fp, ACE_TEXT ("ls"));
 #endif /* ACE_WIN32 / ACE_HAS_WCHAR */
                   if (can_check)
-                    this_len = ACE_OS::snprintf
-                      (bp, bspace, format, wchar_t_str);
+                    {
+                      this_len = ACE_OS::snprintf
+                        (bp, bspace, format, wchar_t_str);
+                    }
                   else
+                  {
                     this_len = ACE_OS::sprintf (bp, format, wchar_t_str);
+                  }
                   if(sizeof(ACE_OS::WChar) != sizeof(wchar_t))
                     {
                       delete [] wchar_t_str;
@@ -1934,11 +2115,15 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                   ACE_OS::strcpy (fp, ACE_TEXT ("c"));
 #endif /* ACE_WIN32 && ACE_USES_WCHAR */
                   if (can_check)
-                    this_len = ACE_OS::snprintf
-                      (bp, bspace, format, va_arg (argp, int));
+                    {
+                      this_len = ACE_OS::snprintf
+                        (bp, bspace, format, va_arg (argp, int));
+                    }
                   else
-                    this_len = ACE_OS::sprintf
-                      (bp, format, va_arg (argp, int));
+                    {
+                      this_len = ACE_OS::sprintf
+                        (bp, format, va_arg (argp, int));
+                    }
                   ACE_UPDATE_COUNT (bspace, this_len);
                   break;
 
@@ -1947,11 +2132,15 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                   fp[0] = *format_str;
                   fp[1] = '\0';
                   if (can_check)
-                    this_len = ACE_OS::snprintf
-                      (bp, bspace, format, va_arg (argp, int));
+                    {
+                      this_len = ACE_OS::snprintf
+                        (bp, bspace, format, va_arg (argp, int));
+                    }
                   else
-                    this_len = ACE_OS::sprintf
-                      (bp, format, va_arg (argp, int));
+                    {
+                      this_len = ACE_OS::sprintf
+                        (bp, format, va_arg (argp, int));
+                    }
                   ACE_UPDATE_COUNT (bspace, this_len);
                   break;
 
@@ -1960,106 +2149,157 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                   fp[0] = *format_str;
                   fp[1] = '\0';
                   if (can_check)
-                    this_len = ACE_OS::snprintf
-                      (bp, bspace, format, va_arg (argp, double));
+                    {
+                      this_len = ACE_OS::snprintf
+                        (bp, bspace, format, va_arg (argp, double));
+                    }
                   else
-                    this_len = ACE_OS::sprintf
-                      (bp, format, va_arg (argp, double));
+                    {
+                      this_len = ACE_OS::sprintf
+                        (bp, format, va_arg (argp, double));
+                    }
                   ACE_UPDATE_COUNT (bspace, this_len);
                   break;
 
                 case 'Q':
                   {
-                    const ACE_TCHAR *fmt = ACE_UINT64_FORMAT_SPECIFIER;
+                    ACE_TCHAR const *fmt = ACE_UINT64_FORMAT_SPECIFIER;
                     ACE_OS::strcpy (fp, &fmt[1]);    // Skip leading %
                     if (can_check)
-                      this_len = ACE_OS::snprintf (bp, bspace,
-                                                   format,
-                                                   va_arg (argp, ACE_UINT64));
+                      {
+                        this_len = ACE_OS::snprintf (bp, bspace,
+                                                     format,
+                                                     va_arg (argp, ACE_UINT64));
+                      }
                     else
-                      this_len = ACE_OS::sprintf (bp,
-                                                  format,
-                                                  va_arg (argp, ACE_UINT64));
+                      {
+                        this_len = ACE_OS::sprintf (bp,
+                                                    format,
+                                                    va_arg (argp, ACE_UINT64));
+                      }
                   }
                   ACE_UPDATE_COUNT (bspace, this_len);
                   break;
 
                 case 'q':
                    {
-                     const ACE_TCHAR *fmt = ACE_INT64_FORMAT_SPECIFIER;
+                     ACE_TCHAR const *fmt = ACE_INT64_FORMAT_SPECIFIER;
                      ACE_OS::strcpy (fp, &fmt[1]);    // Skip leading %
                      if (can_check)
-                       this_len = ACE_OS::snprintf (bp, bspace,
-                                                    format,
-                                                    va_arg (argp, ACE_INT64));
+                       {
+                         this_len = ACE_OS::snprintf (bp, bspace,
+                                                      format,
+                                                      va_arg (argp, ACE_INT64));
+                       }
                      else
-                       this_len = ACE_OS::sprintf (bp,
-                                                   format,
-                                                   va_arg (argp, ACE_INT64));
+                       {
+                         this_len = ACE_OS::sprintf (bp,
+                                                     format,
+                                                     va_arg (argp, ACE_INT64));
+                       }
                    }
                    ACE_UPDATE_COUNT (bspace, this_len);
                    break;
 
                 case 'b':
                   {
-                    const ACE_TCHAR *fmt = ACE_SSIZE_T_FORMAT_SPECIFIER;
+                    ACE_TCHAR const *fmt = ACE_SSIZE_T_FORMAT_SPECIFIER;
                     ACE_OS::strcpy (fp, &fmt[1]);    // Skip leading %
                   }
                   if (can_check)
-                    this_len = ACE_OS::snprintf (bp, bspace,
-                                                 format,
-                                                 va_arg (argp, ssize_t));
+                    {
+                      this_len = ACE_OS::snprintf (bp, bspace,
+                                                   format,
+                                                   va_arg (argp, ssize_t));
+                    }
                   else
-                    this_len = ACE_OS::sprintf (bp,
-                                                format,
-                                                va_arg (argp, ssize_t));
+                    {
+                      this_len = ACE_OS::sprintf (bp,
+                                                  format,
+                                                  va_arg (argp, ssize_t));
+                    }
                   ACE_UPDATE_COUNT (bspace, this_len);
                   break;
 
                 case 'B':
                   {
-                    const ACE_TCHAR *fmt = ACE_SIZE_T_FORMAT_SPECIFIER;
+                    ACE_TCHAR const *fmt = ACE_SIZE_T_FORMAT_SPECIFIER;
                     ACE_OS::strcpy (fp, &fmt[1]);    // Skip leading %
                   }
                   if (can_check)
-                    this_len = ACE_OS::snprintf (bp, bspace,
-                                                 format,
-                                                 va_arg (argp, size_t));
+                    {
+                      this_len = ACE_OS::snprintf (bp, bspace,
+                                                   format,
+                                                   va_arg (argp, size_t));
+                    }
                   else
-                    this_len = ACE_OS::sprintf (bp,
-                                                format,
-                                                va_arg (argp, size_t));
+                    {
+                      this_len = ACE_OS::sprintf (bp,
+                                                  format,
+                                                  va_arg (argp, size_t));
+                    }
                   ACE_UPDATE_COUNT (bspace, this_len);
+                  break;
+
+                case 'H':
+                  {
+                    ACE_HANDLE const handle = va_arg (argp, ACE_HANDLE);
+#if defined (ACE_WIN32)
+                    ACE_OS::strcpy (fp, ACE_TEXT ("p"));
+#else
+                    ACE_OS::strcpy (fp, ACE_TEXT ("d"));
+#endif
+                    if (can_check)
+                      {
+                        this_len = ACE_OS::snprintf (bp, bspace, format,
+                                                     handle);
+                      }
+                    else
+                      {
+                        this_len = ACE_OS::sprintf (bp, format, handle);
+                      }
+                    ACE_UPDATE_COUNT (bspace, this_len);
+                  }
                   break;
 
                 case ':':
                   {
                     // Assume a 32 bit time_t and change if needed.
-                    const ACE_TCHAR *fmt = ACE_TEXT ("%d");
+                    ACE_TCHAR const *fmt = ACE_TEXT ("%d");
                     if (sizeof (time_t) == 8)
-                      fmt = ACE_INT64_FORMAT_SPECIFIER;
+                      {
+                        fmt = ACE_INT64_FORMAT_SPECIFIER;
+                      }
 
                     ACE_OS::strcpy (fp, &fmt[1]);    // Skip leading %
                   }
                   if (can_check)
-                    this_len = ACE_OS::snprintf (bp, bspace,
-                                                 format,
-                                                 va_arg (argp, time_t));
+                    {
+                      this_len = ACE_OS::snprintf (bp, bspace,
+                                                   format,
+                                                   va_arg (argp, time_t));
+                    }
                   else
-                    this_len = ACE_OS::sprintf (bp,
-                                                format,
-                                                va_arg (argp, time_t));
+                    {
+                      this_len = ACE_OS::sprintf (bp,
+                                                  format,
+                                                  va_arg (argp, time_t));
+                    }
                   ACE_UPDATE_COUNT (bspace, this_len);
                   break;
 
                 case '@':
                     ACE_OS::strcpy (fp, ACE_TEXT ("p"));
                     if (can_check)
-                      this_len = ACE_OS::snprintf
-                        (bp, bspace, format, va_arg (argp, void*));
+                      {
+                        this_len = ACE_OS::snprintf
+                          (bp, bspace, format, va_arg (argp, void*));
+                      }
                     else
-                      this_len = ACE_OS::sprintf
-                        (bp, format, va_arg (argp, void*));
+                      {
+                        this_len = ACE_OS::sprintf
+                          (bp, format, va_arg (argp, void*));
+                      }
                     ACE_UPDATE_COUNT (bspace, this_len);
                     break;
 
@@ -2067,22 +2307,25 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                   // Stack trace up to this point
                   {
                     // skip the frame that we're currently in
-                    ACE_Stack_Trace t(2);
+                    ACE_Stack_Trace const t (2);
 #if defined (ACE_WIN32) && defined (ACE_USES_WCHAR)
                     ACE_OS::strcpy (fp, ACE_TEXT ("S"));
 #else /* ACE_WIN32 && ACE_USES_WCHAR */
                     ACE_OS::strcpy (fp, ACE_TEXT ("s"));
 #endif /* ACE_WIN32 && ACE_USES_WCHAR */
                     if (can_check)
-                      this_len = ACE_OS::snprintf
-                        (bp, bspace, format, t.c_str ());
+                      {
+                        this_len = ACE_OS::snprintf
+                          (bp, bspace, format, t.c_str ());
+                      }
                     else
-                      this_len = ACE_OS::sprintf
-                        (bp, format, t.c_str ());
+                      {
+                        this_len = ACE_OS::sprintf
+                          (bp, format, t.c_str ());
+                      }
                     ACE_UPDATE_COUNT (bspace, this_len);
                     break;
                   }
-
 
                 default:
                   // So, it's not a legit format specifier after all...
@@ -2152,12 +2395,12 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
 }
 
 #ifdef ACE_LACKS_VA_FUNCTIONS
-ACE_Log_Formatter operator, (ACE_Log_Priority prio, const char *fmt)
+ACE_Log_Formatter operator, (ACE_Log_Priority prio, char const *fmt)
 {
   return ACE_Log_Formatter (prio, fmt);
 }
 
-ACE_Log_Formatter::ACE_Log_Formatter (ACE_Log_Priority prio, const char *fmt)
+ACE_Log_Formatter::ACE_Log_Formatter (ACE_Log_Priority prio, char const *fmt)
   : saved_errno_ (errno)
   , priority_ (prio)
   , format_ (fmt)
@@ -2166,24 +2409,31 @@ ACE_Log_Formatter::ACE_Log_Formatter (ACE_Log_Priority prio, const char *fmt)
   , in_prog_ (' ')
   , last_star_ (0)
 {
-  const bool conditional_values = this->logger_->conditional_values_.is_set_;
+  bool const conditional_values = this->logger_->conditional_values_.is_set_;
   this->logger_->conditional_values_.is_set_ = false;
 
   this->enabled_ = this->logger_->log_priority_enabled (prio);
-  if (!this->enabled_) return;
+  if (!this->enabled_)
+    {
+      return;
+    }
 
   if (conditional_values)
-    this->logger_->set (this->logger_->conditional_values_.file_,
-                        this->logger_->conditional_values_.line_,
-                        this->logger_->conditional_values_.op_status_,
-                        this->logger_->conditional_values_.errnum_,
-                        this->logger_->restart (),
-                        this->logger_->msg_ostream (),
-                        this->logger_->msg_callback ());
+    {
+      this->logger_->set (this->logger_->conditional_values_.file_,
+                          this->logger_->conditional_values_.line_,
+                          this->logger_->conditional_values_.op_status_,
+                          this->logger_->conditional_values_.errnum_,
+                          this->logger_->restart (),
+                          this->logger_->msg_ostream (),
+                          this->logger_->msg_callback ());
+    }
   this->bp_ = this->logger_->msg_ + ACE_Log_Msg::msg_off_;
   this->bspace_ = ACE_Log_Record::MAXLOGMSGLEN;
   if (ACE_Log_Msg::msg_off_ <= ACE_Log_Record::MAXLOGMSGLEN)
-    this->bspace_ -= static_cast<size_t> (ACE_Log_Msg::msg_off_);
+    {
+      this->bspace_ -= static_cast<size_t> (ACE_Log_Msg::msg_off_);
+    }
 
   if (ACE_BIT_ENABLED (ACE_Log_Msg::flags_, ACE_Log_Msg::VERBOSE)
       && ACE_Log_Msg::program_name_ != 0)
@@ -2197,11 +2447,8 @@ ACE_Log_Formatter::ACE_Log_Formatter (ACE_Log_Priority prio, const char *fmt)
   if (this->logger_->timestamp_)
     {
       ACE_TCHAR day_and_time[27];
-      const bool time_only = this->logger_->timestamp_ == 1;
-      const ACE_TCHAR *const time =
-        ACE::timestamp (day_and_time,
-                        sizeof day_and_time / sizeof (ACE_TCHAR),
-                        time_only);
+      bool const time_only = this->logger_->timestamp_ == 1;
+      ACE_TCHAR const *const time = ACE::timestamp (day_and_time, std::size (day_and_time), time_only);
       const int n = ACE_OS::snprintf (this->bp_, this->bspace_, "%s|",
                                       time_only ? time : day_and_time);
       ACE_UPDATE_COUNT (this->bspace_, n);
@@ -2209,10 +2456,10 @@ ACE_Log_Formatter::ACE_Log_Formatter (ACE_Log_Priority prio, const char *fmt)
     }
 }
 
-int ACE_Log_Formatter::copy_trunc (const char *str, int limit)
+int ACE_Log_Formatter::copy_trunc (char const *str, int limit)
 {
-  const int n = std::min (static_cast<int> (this->bspace_), limit);
-  ACE_OS::memcpy (this->bp_, str, n);
+  const int n = (std::min) (static_cast<int> (this->bspace_), limit);
+  std::memcpy (this->bp_, str, n);
   ACE_UPDATE_COUNT (this->bspace_, n);
   this->bp_ += n;
   return n;
@@ -2220,12 +2467,15 @@ int ACE_Log_Formatter::copy_trunc (const char *str, int limit)
 
 void ACE_Log_Formatter::prepare_format ()
 {
-  const char in_progress = this->in_prog_;
+  char const in_progress = this->in_prog_;
   this->in_prog_ = ' ';
   switch (in_progress)
     {
     case '*':
-      if (!this->process_conversion ()) return;
+      if (!this->process_conversion ())
+        {
+          return;
+        }
       break;
     case 'p':
       {
@@ -2234,19 +2484,19 @@ void ACE_Log_Formatter::prepare_format ()
 #ifdef ACE_LOG_MSG_USE_STRERROR_R
         char strerror_buf[128]; // always narrow chars
         ACE_OS::strcpy (strerror_buf, "strerror_r failed");
-        const char *const msg = ACE_OS::strerror_r (mapped, strerror_buf,
+        char const *const msg = ACE_OS::strerror_r (mapped, strerror_buf,
                                                     sizeof strerror_buf);
 #else
-        const char *const msg = ACE_OS::strerror (mapped);
+        char const *const msg = ACE_OS::strerror (mapped);
 #endif
         this->copy_trunc (": ", 2);
-        this->copy_trunc (msg, ACE_OS::strlen (msg));
+        this->copy_trunc (msg, std::strlen (msg));
         break;
       }
     case 'r':
       if (ACE_BIT_ENABLED (ACE_Log_Msg::flags_, ACE_Log_Msg::SILENT))
         {
-          const size_t len = ACE_OS::strlen (this->bp_);
+          size_t const len = std::strlen (this->bp_);
           this->bspace_ -= len + 1;
           this->bp_ += len;
           this->copy_trunc ("}", 1);
@@ -2260,37 +2510,52 @@ void ACE_Log_Formatter::prepare_format ()
 
   while (const char *const pct = ACE_OS::strchr (this->format_, '%'))
     {
-      const bool escaped = pct[1] == '%';
+      bool const escaped = pct[1] == '%';
       this->format_ += 1 + this->copy_trunc (this->format_,
                                              pct - this->format_ + escaped);
-      if (!this->bspace_) return;
+      if (!this->bspace_)
+        {
+          return;
+        }
       if (!escaped)
         {
-          ACE_OS::strcpy (this->fmt_out_, "%");
+          std::strcpy (this->fmt_out_, "%");
           this->fp_ = this->fmt_out_ + 1;
           this->last_star_ = 0;
-          if (!this->process_conversion ()) return;
+          if (!this->process_conversion ())
+            {
+              return;
+            }
         }
     }
 
-  this->copy_trunc (this->format_, ACE_OS::strlen (this->format_));
+  this->copy_trunc (this->format_, std::strlen (this->format_));
 }
 
 bool ACE_Log_Formatter::process_conversion ()
 {
-  const size_t n = ACE_OS::strspn (this->format_, "-+ #0123456789.Lh");
-  const size_t fspace = sizeof this->fmt_out_ - (this->fp_ - this->fmt_out_);
-  if (n >= fspace || !this->format_[n]) return true;
+  size_t const n = std::strspn (this->format_, "-+ #0123456789.Lh");
+  size_t const fspace = sizeof this->fmt_out_ - (this->fp_ - this->fmt_out_);
+  if (n >= fspace || !this->format_[n])
+    {
+      return true;
+    }
 
   // when copying to fmt_out_, convert L (used by ACE) to l (used by std)
   for (size_t i = 0; i < n; ++i)
-    if (this->format_[i] == 'L') this->fp_[i] = 'l';
-    else this->fp_[i] = this->format_[i];
+    if (this->format_[i] == 'L')
+      {
+        this->fp_[i] = 'l';
+      }
+    else
+      {
+        this->fp_[i] = this->format_[i];
+      }
 
   this->fp_ += n;
   *this->fp_ = 0;
   this->in_prog_ = this->format_[n];
-  const char *const format_start = this->format_;
+  char const *const format_start = this->format_;
   this->format_ += n + (this->in_prog_ ? 1 : 0);
   int len;
 
@@ -2302,21 +2567,21 @@ bool ACE_Log_Formatter::process_conversion ()
       this->copy_trunc ("\n", 1);
       ACE_FALLTHROUGH;
     case 'I':
-      len = std::min (static_cast<int> (this->bspace_),
-                      this->logger_->trace_depth_ *
-                      (this->last_star_ ? this->last_star_ :
+      len = (std::min) (static_cast<int> (this->bspace_),
+                        this->logger_->trace_depth_ *
+                        (this->last_star_ ? this->last_star_ :
 #ifdef ACE_HAS_TRACE
-                       ACE_Trace::get_nesting_indent ()));
+                         ACE_Trace::get_nesting_indent ()));
 #else
-                       4));
+                         4));
 #endif
-      ACE_OS::memset (this->bp_, ' ', len);
+      std::memset (this->bp_, ' ', len);
       ACE_UPDATE_COUNT (this->bspace_, len);
       this->bp_ += len;
       break;
 
     case 'l':
-      ACE_OS::strcpy (this->fp_, "d");
+      std::strcpy (this->fp_, "d");
       len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_,
                               this->logger_->linenum ());
       ACE_UPDATE_COUNT (this->bspace_, len);
@@ -2329,12 +2594,12 @@ bool ACE_Log_Formatter::process_conversion ()
 #ifdef ACE_LOG_MSG_USE_STRERROR_R
         char strerror_buf[128]; // always narrow chars
         ACE_OS::strcpy (strerror_buf, "strerror_r failed");
-        const char *const msg = ACE_OS::strerror_r (mapped, strerror_buf,
+        char const *const msg = ACE_OS::strerror_r (mapped, strerror_buf,
                                                     sizeof strerror_buf);
 #else
-        const char *const msg = ACE_OS::strerror (mapped);
+        char const *const msg = ACE_OS::strerror (mapped);
 #endif
-        ACE_OS::strcpy (this->fp_, "s");
+        std::strcpy (this->fp_, "s");
         len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_, msg);
         ACE_UPDATE_COUNT (this->bspace_, len);
         this->bp_ += len;
@@ -2343,13 +2608,13 @@ bool ACE_Log_Formatter::process_conversion ()
 
     case 'M':
       {
-        const char *const pri = ACE_Log_Record::priority_name (this->priority_);
+        char const *const pri = ACE_Log_Record::priority_name (this->priority_);
 
         // special case for %.1M: unique 1-char abbreviation for log priority
         if (this->fp_ == this->fmt_out_ + 3 &&
             this->fmt_out_[1] == '.' && this->fmt_out_[2] == '1')
           {
-            const char abbrev =
+            char const abbrev =
               this->priority_ == LM_STARTUP ? 'U' :
               this->priority_ == LM_EMERGENCY ? '!' :
               (ACE_OS::strlen (pri) < 4) ? '?' : pri[3];
@@ -2357,7 +2622,7 @@ bool ACE_Log_Formatter::process_conversion ()
           }
         else
           {
-            ACE_OS::strcpy (this->fp_, "s");
+            std::strcpy (this->fp_, "s");
             len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_,
                                     pri);
             ACE_UPDATE_COUNT (this->bspace_, len);
@@ -2367,7 +2632,7 @@ bool ACE_Log_Formatter::process_conversion ()
       break;
 
     case 'n':
-      ACE_OS::strcpy (this->fp_, "s");
+      std::strcpy (this->fp_, "s");
       len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_,
                               ACE_Log_Msg::program_name_ ?
                               ACE_Log_Msg::program_name_ : "<unknown>");
@@ -2376,7 +2641,7 @@ bool ACE_Log_Formatter::process_conversion ()
       break;
 
     case 'N':
-      ACE_OS::strcpy (this->fp_, "s");
+      std::strcpy (this->fp_, "s");
       len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_,
                               this->logger_->file () ?
                               this->logger_->file () : "<unknown file>");
@@ -2385,7 +2650,7 @@ bool ACE_Log_Formatter::process_conversion ()
       break;
 
     case 'P':
-      ACE_OS::strcpy (this->fp_, "d");
+      std::strcpy (this->fp_, "d");
       len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_,
                               static_cast<int> (this->logger_->getpid ()));
       ACE_UPDATE_COUNT (this->bspace_, len);
@@ -2393,7 +2658,7 @@ bool ACE_Log_Formatter::process_conversion ()
       break;
 
     case 't':
-      ACE_OS::strcpy (this->fp_, "u");
+      std::strcpy (this->fp_, "u");
       len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_,
                               ACE_OS::thr_self ());
       ACE_UPDATE_COUNT (this->bspace_, len);
@@ -2402,12 +2667,12 @@ bool ACE_Log_Formatter::process_conversion ()
 
     // %D and %T with # in the conversion spec do take an arg (ACE_Time_Value*)
     case 'D': case 'T':
-      ACE_OS::strcpy (this->fp_, "s");
+      std::strcpy (this->fp_, "s");
       if (ACE_OS::memchr (this->fmt_out_, '#', this->fp_ - this->fmt_out_))
         return false;
       {
         char day_and_time[27];
-        const char *const time =
+        char const *const time =
           ACE::timestamp (day_and_time, sizeof day_and_time, true);
         len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_,
                                 this->in_prog_ == 'T' ? time : day_and_time);
@@ -2426,7 +2691,7 @@ bool ACE_Log_Formatter::process_conversion ()
     case '?':
       {
         ACE_Stack_Trace trc(3); // 3 stack frames between here and user code
-        ACE_OS::strcpy (this->fp_, "s");
+        std::strcpy (this->fp_, "s");
         len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_,
                                 trc.c_str ());
         ACE_UPDATE_COUNT (this->bspace_, len);
@@ -2445,68 +2710,82 @@ bool ACE_Log_Formatter::process_conversion ()
       this->copy_trunc ("Aborting...", 11);
       return false;
     case 'A': // ACE_timer_t is a typedef for double on all platforms
-      ACE_OS::strcpy (this->fp_, "f");
+      std::strcpy (this->fp_, "f");
       return false;
 
     case 'b':
-      ACE_OS::strcpy (this->fp_, ACE_SSIZE_T_FORMAT_SPECIFIER + 1); // skip %
+      std::strcpy (this->fp_, ACE_SSIZE_T_FORMAT_SPECIFIER_ASCII + 1); // skip %
       return false;
     case 'B':
-      ACE_OS::strcpy (this->fp_, ACE_SIZE_T_FORMAT_SPECIFIER + 1); // skip %
+      std::strcpy (this->fp_, ACE_SIZE_T_FORMAT_SPECIFIER_ASCII + 1); // skip %
+      return false;
+
+    case 'H':
+#if defined (ACE_WIN32)
+      std::strcpy (this->fp_, "p");
+#else
+      std::strcpy (this->fp_, "d");
+#endif
       return false;
 
     case 'C': case 'p': case 'S':
-      ACE_OS::strcpy (this->fp_, "s");
+      std::strcpy (this->fp_, "s");
       // the remaining parts of case 'p' are handled in prepare_format
       return false;
 
     case 'q':
-      ACE_OS::strcpy (this->fp_, ACE_INT64_FORMAT_SPECIFIER + 1); // skip %
+      std::strcpy (this->fp_, ACE_INT64_FORMAT_SPECIFIER_ASCII + 1); // skip %
       return false;
     case 'Q':
-      ACE_OS::strcpy (this->fp_, ACE_UINT64_FORMAT_SPECIFIER + 1); // skip %
+      std::strcpy (this->fp_, ACE_UINT64_FORMAT_SPECIFIER_ASCII + 1); // skip %
       return false;
 
     case 'r':
       this->offset_ = ACE_Log_Msg::msg_off_;
       if (ACE_BIT_ENABLED (ACE_Log_Msg::flags_, ACE_Log_Msg::SILENT))
-        this->copy_trunc ("{", 1);
+        {
+          this->copy_trunc ("{", 1);
+        }
       ACE_Log_Msg::msg_off_ = this->bp_ - this->logger_->msg_;
       return false;
 
     case 'R':
-      ACE_OS::strcpy (this->fp_, "d");
+      std::strcpy (this->fp_, "d");
       return false;
 
     case 'w': case 'z':
-      ACE_OS::strcpy (this->fp_, "u");
+      std::strcpy (this->fp_, "u");
       return false;
     case 'W':
-      ACE_OS::strcpy (this->fp_, "ls");
+      std::strcpy (this->fp_, "ls");
       return false;
     case 'Z':
 #if (defined ACE_WIN32 && !defined ACE_USES_WCHAR)
-      ACE_OS::strcpy (this->fp_, "S");
+      std::strcpy (this->fp_, "S");
 #elif defined ACE_WIN32
-      ACE_OS::strcpy (this->fp_, "s");
+      std::strcpy (this->fp_, "s");
 #else
-      ACE_OS::strcpy (this->fp_, "ls");
+      std::strcpy (this->fp_, "ls");
 #endif
       return false;
 
     case '@':
-      ACE_OS::strcpy (this->fp_, "p");
+      std::strcpy (this->fp_, "p");
       return false;
     case ':':
       if (sizeof (time_t) == 8)
-        ACE_OS::strcpy (this->fp_, ACE_INT64_FORMAT_SPECIFIER + 1); // skip %
+        {
+          std::strcpy (this->fp_, ACE_INT64_FORMAT_SPECIFIER_ASCII + 1); // skip %
+        }
       else
-        ACE_OS::strcpy (this->fp_, "d");
+        {
+          std::strcpy (this->fp_, "d");
+        }
       return false;
 
     case 'd': case 'i': case 'o': case 'u': case 'x': case 'X': // <- ints
     case 'e': case 'E': case 'f': case 'F': case 'g': case 'G': // <- doubles
-    case 'c': case 's': // <- char / const char*
+    case 'c': case 's': // <- char / char const *
       *this->fp_++ = this->in_prog_;
       *this->fp_ = 0;
       return false;
@@ -2531,7 +2810,10 @@ void ACE_Log_Formatter::insert_pct_S (int sig)
 template <typename ArgT>
 void ACE_Log_Formatter::insert_arg (ArgT arg, bool allow_star)
 {
-  if (!this->enabled_) return;
+  if (!this->enabled_)
+    {
+      return;
+    }
 
   this->prepare_format ();
 
@@ -2563,7 +2845,10 @@ void ACE_Log_Formatter::insert_arg (ArgT arg, bool allow_star)
 template <typename ArgT>
 void ACE_Log_Formatter::insert_arg (ArgT *arg)
 {
-  if (!this->enabled_) return;
+  if (!this->enabled_)
+    {
+      return;
+    }
 
   this->prepare_format ();
 
@@ -2617,7 +2902,7 @@ ACE_Log_Formatter &ACE_Log_Formatter::operator, (char pct_c)
   return *this;
 }
 
-ACE_Log_Formatter &ACE_Log_Formatter::operator, (const char *pct_Cps)
+ACE_Log_Formatter &ACE_Log_Formatter::operator, (char const *pct_Cps)
 {
   this->insert_arg (pct_Cps ? pct_Cps : "(null)");
   return *this;
@@ -2651,26 +2936,29 @@ ACE_Log_Formatter &ACE_Log_Formatter::operator, (ACE_WCHAR_T pct_wz)
   return *this;
 }
 
-ACE_Log_Formatter &ACE_Log_Formatter::operator, (const ACE_WCHAR_T *pct_WZ)
+ACE_Log_Formatter &ACE_Log_Formatter::operator, (ACE_WCHAR_T const *pct_WZ)
 {
-  this->insert_arg (pct_WZ ? pct_WZ : (const ACE_WCHAR_T *) L"(null)");
+  this->insert_arg (pct_WZ ? pct_WZ : (ACE_WCHAR_T const *) L"(null)");
   return *this;
 }
 
-ACE_Log_Formatter &ACE_Log_Formatter::operator, (const void *pct_at)
+ACE_Log_Formatter &ACE_Log_Formatter::operator, (void const *pct_at)
 {
   this->insert_arg (pct_at);
   return *this;
 }
 
-ACE_Log_Formatter &ACE_Log_Formatter::operator, (const ACE_Time_Value *pct_DT)
+ACE_Log_Formatter &ACE_Log_Formatter::operator, (ACE_Time_Value const *pct_DT)
 {
-  if (!this->enabled_) return *this;
+  if (!this->enabled_)
+    {
+      return *this;
+    }
 
   this->prepare_format ();
 
   char day_and_time[27];
-  const char *const time =
+  char const *const time =
     ACE::timestamp (*pct_DT, day_and_time, sizeof day_and_time, true);
   const int len =
     ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_,
@@ -2697,10 +2985,16 @@ ACE_Log_Formatter &ACE_Log_Formatter::operator, (unsigned long pct_Lmodifier)
 
 bool ACE_Log_Formatter::to_record (ACE_Log_Record &record)
 {
-  if (!this->enabled_) return false;
+  if (!this->enabled_)
+    {
+      return false;
+    }
 
   this->prepare_format ();
-  if (this->bspace_) *this->bp_ = 0;
+  if (this->bspace_)
+    {
+      *this->bp_ = 0;
+    }
 
   record.priority (this->priority_);
   record.time_stamp (ACE_OS::gettimeofday ());
@@ -2709,12 +3003,12 @@ bool ACE_Log_Formatter::to_record (ACE_Log_Record &record)
   return true;
 }
 
-ssize_t ACE_Log_Msg::log (const ACE_Log_Formatter &formatter)
+ssize_t ACE_Log_Msg::log (ACE_Log_Formatter const &formatter)
 {
   ACE_Log_Record record;
   if (const_cast<ACE_Log_Formatter &> (formatter).to_record (record))
     {
-      const ssize_t result = this->log (record, formatter.abort ());
+      ssize_t const result = this->log (record, formatter.abort ());
       if (formatter.abort ())
         {
 #ifndef ACE_LACKS_STDERR
@@ -2729,7 +3023,6 @@ ssize_t ACE_Log_Msg::log (const ACE_Log_Formatter &formatter)
 }
 
 #endif /* ACE_LACKS_VA_FUNCTIONS */
-
 
 #if !defined (ACE_WIN32)
 /**
@@ -2795,14 +3088,14 @@ ACE_Log_Msg::log (ACE_Log_Record &log_record,
   // Retrieve the flags in a local variable on the stack, it is
   // accessed by multiple threads and within this operation we
   // check it several times, so this way we only lock once
-  u_long flags = this->flags ();
+  u_long const flags = this->flags ();
 
   // Format the message and print it to stderr and/or ship it off to
   // the log_client daemon, and/or print it to the ostream.  Of
   // course, only print the message if "SILENT" mode is disabled.
   if (ACE_BIT_DISABLED (flags, ACE_Log_Msg::SILENT))
     {
-      bool tracing = this->tracing_enabled ();
+      bool const tracing = this->tracing_enabled ();
       this->stop_tracing ();
 
 #if !defined (ACE_WIN32)
@@ -2865,14 +3158,16 @@ ACE_Log_Msg::log (ACE_Log_Record &log_record,
         log_record.print (ACE_Log_Msg::local_host_,
                           flags,
 #if defined (ACE_LACKS_IOSTREAM_TOTALLY)
-                          static_cast<FILE *> (this->msg_ostream ())
+                            static_cast<FILE *> (this->msg_ostream ())
 #else  /* ! ACE_LACKS_IOSTREAM_TOTALLY */
-                          *this->msg_ostream ()
+                            *this->msg_ostream ()
 #endif /* ! ACE_LACKS_IOSTREAM_TOTALLY */
                           );
 
       if (tracing)
-        this->start_tracing ();
+        {
+          this->start_tracing ();
+        }
    }
 
   return result;
@@ -2882,36 +3177,44 @@ ACE_Log_Msg::log (ACE_Log_Record &log_record,
 
 int
 ACE_Log_Msg::log_hexdump (ACE_Log_Priority log_priority,
-                          const char *buffer,
+                          char const *buffer,
                           size_t size,
-                          const ACE_TCHAR *text,
+                          ACE_TCHAR const *text,
                           ACE_Log_Category_TSS* category)
 {
   // Only print the message if <priority_mask_> hasn't been reset to
   // exclude this logging priority.
   if (this->log_priority_enabled (log_priority) == 0)
-    return 0;
+    {
+      return 0;
+    }
 
   size_t text_sz = 0;
   if (text)
-    text_sz = ACE_OS::strlen (text);
+    {
+      text_sz = ACE_OS::strlen (text);
+    }
 
   size_t const total_buffer_size =
     ACE_Log_Record::MAXLOGMSGLEN - ACE_Log_Record::VERBOSE_LEN + text_sz;
 
   ACE_Array<ACE_TCHAR> msg_buf(total_buffer_size);
   if (msg_buf.size() == 0)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_TCHAR* end_ptr = &msg_buf[0] + total_buffer_size;
   ACE_TCHAR* wr_ptr = &msg_buf[0];
   msg_buf[0] = 0; // in case size = 0
 
   if (text)
-    wr_ptr += ACE_OS::snprintf (wr_ptr,
+    {
+      wr_ptr += ACE_OS::snprintf (wr_ptr,
                                   end_ptr - wr_ptr,
                                   ACE_TEXT ("%") ACE_TEXT_PRIs ACE_TEXT (" - "),
                                   text);
+    }
 
   wr_ptr += ACE_OS::snprintf (wr_ptr,
                             end_ptr - wr_ptr,
@@ -2923,7 +3226,7 @@ ACE_Log_Msg::log_hexdump (ACE_Log_Priority log_priority,
   // estimate how many bytes can be output
   // We can fit 16 bytes output in text mode per line, 4 chars per byte;
   // i.e. we need 68 bytes of buffer per line.
-  size_t hexdump_size = (end_ptr - wr_ptr -58)/68*16;
+  size_t const hexdump_size = (end_ptr - wr_ptr -58)/68*16;
 
   if (hexdump_size < size)
     {
@@ -2952,7 +3255,7 @@ ACE_Log_Msg::log_hexdump (ACE_Log_Priority log_priority,
 }
 
 void
-ACE_Log_Msg::set (const char *file,
+ACE_Log_Msg::set (char const *file,
                   int line,
                   int op_status,
                   int errnum,
@@ -2971,7 +3274,7 @@ ACE_Log_Msg::set (const char *file,
 }
 
 void
-ACE_Log_Msg::conditional_set (const char *filename,
+ACE_Log_Msg::conditional_set (char const *filename,
                               int line,
                               int status,
                               int err)
@@ -3015,8 +3318,10 @@ ACE_Log_Msg::dump () const
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\npriority_mask_ = 0x%x\n"),
               this->priority_mask_));
   if (this->thr_desc_ != 0 && this->thr_desc_->state () != 0)
-    ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nthr_state_ = %d\n"),
-                this->thr_desc_->state ()));
+    {
+      ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nthr_state_ = %d\n"),
+                     this->thr_desc_->state ()));
+    }
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nmsg_off_ = %d\n"), this->msg_off_));
 
   // Be sure that there is a message_queue_, with multiple threads.
@@ -3035,7 +3340,9 @@ ACE_Log_Msg::thr_desc (ACE_Thread_Descriptor *td)
   this->thr_desc_ = td;
 
   if (td != nullptr)
-    td->acquire_release ();
+    {
+      td->acquire_release ();
+    }
 }
 
 ACE_Log_Msg_Backend *
@@ -3107,7 +3414,7 @@ ACE_Log_Msg::msg_ostream (ACE_OSTREAM_TYPE *m, bool delete_ostream)
 }
 
 void
-ACE_Log_Msg::local_host (const ACE_TCHAR *s)
+ACE_Log_Msg::local_host (ACE_TCHAR const *s)
 {
   if (s)
     {
@@ -3124,7 +3431,7 @@ ACE_Log_Msg::local_host (const ACE_TCHAR *s)
 #ifndef ACE_LACKS_VA_FUNCTIONS
 int
 ACE_Log_Msg::log_priority_enabled (ACE_Log_Priority log_priority,
-                                   const char *,
+                                   char const *,
                                    ...)
 {
   return this->log_priority_enabled (log_priority);
@@ -3133,7 +3440,7 @@ ACE_Log_Msg::log_priority_enabled (ACE_Log_Priority log_priority,
 #if defined (ACE_USES_WCHAR)
 int
 ACE_Log_Msg::log_priority_enabled (ACE_Log_Priority log_priority,
-                                   const wchar_t *,
+                                   wchar_t const *,
                                    ...)
 {
   return this->log_priority_enabled (log_priority);
@@ -3141,8 +3448,6 @@ ACE_Log_Msg::log_priority_enabled (ACE_Log_Priority log_priority,
 #endif /* ACE_USES_WCHAR */
 
 #endif /* ACE_LACKS_VA_FUNCTIONS */
-
-// ****************************************************************
 
 void
 ACE_Log_Msg::init_hook (ACE_OS_Log_Msg_Attributes &attributes
@@ -3200,7 +3505,9 @@ ACE_Log_Msg::inherit_hook (ACE_OS_Thread_Descriptor *thr_desc,
       new_log->priority_mask (attributes.priority_mask_);
 
       if (attributes.tracing_enabled_)
-        new_log->start_tracing ();
+        {
+          new_log->start_tracing ();
+        }
 
       new_log->restart (attributes.restart_);
       new_log->trace_depth (attributes.trace_depth_);

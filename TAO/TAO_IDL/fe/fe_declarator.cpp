@@ -74,12 +74,22 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 #include "ace/config-all.h"
 
 FE_Declarator::FE_Declarator (UTL_ScopedName *n,
-                              DeclaratorType dt,
+                              Declarator_Type dt,
                               AST_Decl *cp)
  : pd_complex_part (cp),
+   pd_name (n),
    pd_decl_type (dt)
 {
-  this->pd_name = n;
+}
+
+void
+FE_Declarator::Scoped_Name_Deleter::operator() (UTL_ScopedName *name) const
+{
+  if (name != nullptr)
+    {
+      name->destroy ();
+      delete name;
+    }
 }
 
 // Compose the type of the complex declarator (if any) with the base
@@ -107,7 +117,7 @@ FE_Declarator::compose (AST_Decl *d)
         }
     }
 
-  AST_Decl::NodeType nt = d->node_type ();
+  AST_Decl::NodeType const nt = d->node_type ();
 
   if (nt == AST_Decl::NT_struct_fwd
       || nt == AST_Decl::NT_union_fwd
@@ -123,17 +133,15 @@ FE_Declarator::compose (AST_Decl *d)
         }
     }
 
-  AST_Array *arr = nullptr;
-
   // All uses of forward declared types must
   // not have a different prefix from the place of declaration.
   if (!ct->is_defined ())
     {
-      const char *original_prefix = d->prefix ();
+      std::string original_prefix = d->prefix ();
       AST_Decl *scope = d;
 
       // Maybe the prefix hasn't been applied yet.
-      while (ACE_OS::strcmp (original_prefix, "") == 0)
+      while (original_prefix.empty ())
         {
           scope = ScopeAsDecl (scope->defined_in ());
 
@@ -146,10 +154,10 @@ FE_Declarator::compose (AST_Decl *d)
           original_prefix = scope->prefix ();
         }
 
-      // Skip if the pointers are the same.
+      // Skip if the prefix is unchanged.
       if (d->prefix () != original_prefix)
         {
-          d->prefix (const_cast<char *> (original_prefix));
+          d->prefix (original_prefix);
         }
 
       // (JP) This could give a bogus error, since typeprefix can
@@ -157,11 +165,10 @@ FE_Declarator::compose (AST_Decl *d)
       // The right way to do this is with a separate traversal
       // after the entire AST is built.
       /*
-      char *current_prefix = 0;
-      idl_global->pragma_prefixes ().top (current_prefix);
+      std::vector<std::string> const& prefixes =
+        idl_global->pragma_prefixes ();
 
-      if (current_prefix != 0
-          && ACE_OS::strcmp (current_prefix, d->prefix ()) != 0)
+      if (!prefixes.empty () && prefixes.back () != d->prefix ())
         {
           idl_global->err ()->error1 (UTL_Error::EIDL_PREFIX_CONFLICT,
                                       d);
@@ -171,19 +178,20 @@ FE_Declarator::compose (AST_Decl *d)
       */
     }
 
-  if (this->pd_decl_type == FD_simple || this->pd_complex_part == nullptr)
+  if (this->pd_decl_type == Declarator_Type::Simple
+      || this->pd_complex_part == nullptr)
     {
       return ct;
     }
 
   if (this->pd_complex_part->node_type () == AST_Decl::NT_array)
     {
-      arr = dynamic_cast<AST_Array*> (this->pd_complex_part);
+      AST_Array * const arr = dynamic_cast<AST_Array*> (this->pd_complex_part);
 
       // The base type of an array isn't set until after the array
       // has been created, so the check below gets done at this point.
       arr->set_base_type (ct);
-      AST_Decl::NodeType nt_unailiased = ct->unaliased_type ()->node_type ();
+      AST_Decl::NodeType const nt_unailiased = ct->unaliased_type ()->node_type ();
 
       if (nt_unailiased == AST_Decl::NT_string || nt_unailiased == AST_Decl::NT_wstring)
         {
@@ -200,30 +208,19 @@ FE_Declarator::compose (AST_Decl *d)
 void
 FE_Declarator::destroy ()
 {
-  if (pd_name)
-    {
-      this->pd_name->destroy ();
-      delete this->pd_name;
-      this->pd_name = nullptr;
-    }
+  this->pd_name.reset ();
 }
 
 // Data accessors.
 
 AST_Decl *
-FE_Declarator::complex_part ()
+FE_Declarator::complex_part () const
 {
   return this->pd_complex_part;
 }
 
 UTL_ScopedName *
-FE_Declarator::name ()
+FE_Declarator::name () const
 {
-  return this->pd_name;
-}
-
-FE_Declarator::DeclaratorType
-FE_Declarator::decl_type ()
-{
-  return this->pd_decl_type;
+  return this->pd_name.get ();
 }

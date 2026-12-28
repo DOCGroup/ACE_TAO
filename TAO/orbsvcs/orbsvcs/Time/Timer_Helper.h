@@ -1,10 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file Timer_Helper.h
  *
- * This class is registered with the Reactor and extends from the
+ * @brief This class is registered with the Reactor and extends from the
  * event handler.It is a friend of the TAO_Time_Service_Clerk and
  * helps to update the clerk's notion of globally synchronized
  * time. This class obviates the need for multiple inheritance in
@@ -12,8 +9,6 @@
  *
  * @author Vishal Kachroo  <vishal@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TIMER_HELPER_H
 #define TIMER_HELPER_H
@@ -47,26 +42,26 @@ class TAO_Time_Service_Clerk;
 class TAO_Time_Serv_Export Timer_Helper : public ACE_Event_Handler
 {
 public:
-  /// Constructor.
+  Timer_Helper (Timer_Helper const &) = delete;
+  Timer_Helper (Timer_Helper &&) = delete;
+  Timer_Helper &operator= (Timer_Helper const &) = delete;
+  Timer_Helper &operator= (Timer_Helper &&) = delete;
   Timer_Helper ();
-
-  /// Destructor.
-  ~Timer_Helper ();
-
+  ~Timer_Helper () override;
   /// Constructor that sets the clerk.
-  Timer_Helper (TAO_Time_Service_Clerk *clerk);
+  Timer_Helper (TAO_Time_Service_Clerk * clerk);
 
   /// This method is called periodically by the Reactor to update the
   /// clerk's time.
-  int handle_timeout (const ACE_Time_Value &time,
-                      const void *arg);
+  int handle_timeout (ACE_Time_Value const & time,
+                      void const * arg) override;
 
 protected:
   /// Clerk's instance that this class helps to update time.
-  TAO_Time_Service_Clerk *clerk_;
+  TAO_Time_Service_Clerk *clerk_ {};
 
   /// The set of server IORs.
-  typedef ACE_Array_Base<CosTime::TimeService_var> IORS;
+  using IORS = ACE_Array_Base<CosTime::TimeService_var>;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

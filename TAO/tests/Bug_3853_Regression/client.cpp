@@ -16,9 +16,9 @@ const ACE_TCHAR *server2_ior = ACE_TEXT("file://server2.ior");
 const ACE_TCHAR *server1_shutdown_ior = ACE_TEXT("file://server1_shutdown.ior");
 const ACE_TCHAR *server2_shutdown_ior = ACE_TEXT("file://server2_shutdown.ior");
 
-CORBA::ORB_var orb;
-Demo::HelloWorld_var server1_shutdownObj;
-Demo::HelloWorld_var server2_shutdownObj;
+CORBA::ORB_var orb {};
+Demo::HelloWorld_var server1_shutdownObj {};
+Demo::HelloWorld_var server2_shutdownObj {};
 int test_duration = 30;
 bool reconnected = false;
 bool caught_exception = false;
@@ -27,15 +27,19 @@ class ClientTask : public ACE_Task_Base
 {
 public:
   ClientTask () = default;
+  ClientTask (ClientTask const &) = delete;
+  ClientTask (ClientTask &&) = delete;
+  ClientTask &operator= (ClientTask const &) = delete;
+  ClientTask &operator= (ClientTask &&) = delete;
   ~ ClientTask () = default;
 
-  virtual int svc ()
+  int svc () override
   {
     CORBA::Object_var helloObj = orb->string_to_object(server1_ior);
 
     Demo::HelloWorld_var hello = Demo::HelloWorld::_narrow(helloObj.in ());
 
-    if (CORBA::is_nil(hello.in ()))
+    if (CORBA::is_nil (hello.in ()))
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("hello reference is nil\n")));
       return 0;
@@ -43,34 +47,34 @@ public:
     else
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("ClientTask start.\n")));
-      int i = 0;
-      ACE_Time_Value due = ACE_OS::gettimeofday () + ACE_Time_Value (test_duration);
+      int i {};
+      ACE_Time_Value const due = ACE_OS::gettimeofday () + ACE_Time_Value (test_duration);
 
-      while (ACE_OS::gettimeofday () < due)
+    while (ACE_OS::gettimeofday () < due)
       {
         try
         {
-          ++ i;
-          ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)======client calling server1 sayHello %d\n"), i));
-          const char* pMsg = " server1 say Hello";
+          ++i;
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)======client calling server1 sayHello %d\n"), i));
+          char const* pMsg = " server1 say Hello";
           hello->sayHello(pMsg);
-          ACE_OS::sleep(2);
+          ACE_OS::sleep (2);
 
           if (caught_exception) {
             // Reconncted to server 1
-            ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t) client reconnected to server 1\n")));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) client reconnected to server 1\n")));
             reconnected = true;
           }
         }
-        catch (const CORBA::TRANSIENT &)
+        catch (CORBA::TRANSIENT const &)
         {
           caught_exception = true;
           if (TAO_debug_level > 0) {
-            ACE_DEBUG((LM_DEBUG, ACE_TEXT ("sayHello() expected TRANSIENT exceptions.\n")));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("sayHello() expected TRANSIENT exceptions.\n")));
           }
         }
         catch (...) {
-          ACE_ERROR((LM_ERROR, ACE_TEXT ("sayHello() caught unknown exception\n")));
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("sayHello() caught unknown exception\n")));
         }
       }
     }
@@ -89,7 +93,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 't':
-        test_duration = ACE_OS::atoi(get_opts.opt_arg());
+        test_duration = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case '?':
@@ -105,23 +109,21 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
-    PortableInterceptor::ORBInitializer_ptr temp_initializer;
+    PortableInterceptor::ORBInitializer_ptr temp_initializer {};
 
     ACE_NEW_RETURN (temp_initializer,
                     Client_ORBInitializer(),
                     -1);
-    PortableInterceptor::ORBInitializer_var initializer =
-      temp_initializer;
+    PortableInterceptor::ORBInitializer_var const initializer = temp_initializer;
 
     PortableInterceptor::register_orb_initializer (initializer.in ());
 
-    orb = CORBA::ORB_init (argc, argv);
+      orb = CORBA::ORB_init (argc, argv);
 
     // Initialize options based on command-line arguments.
     if (parse_args (argc, argv))
@@ -133,7 +135,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     server1_shutdownObj = Demo::HelloWorld::_narrow(shutdownObj.in ());
 
-    if (CORBA::is_nil(server1_shutdownObj.in ()))
+    if (CORBA::is_nil (server1_shutdownObj.in ()))
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("server1 shutdown object reference is nil\n")));
       return 1;
@@ -143,14 +145,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     server2_shutdownObj = Demo::HelloWorld::_narrow(shutdownObj.in ());
 
-    if (CORBA::is_nil(server2_shutdownObj.in ()))
+    if (CORBA::is_nil (server2_shutdownObj.in ()))
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("server2 shutdown object reference is nil\n")));
       return 1;
     }
 
     ClientTask task;
-    if (task.activate(THR_NEW_LWP | THR_JOINABLE, 1) != 0)
+    if (task.activate (THR_NEW_LWP | THR_JOINABLE, 1) != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                           "Cannot activate client threads\n"),

@@ -1,30 +1,18 @@
-
-//=============================================================================
 /**
- *  @file    structure_ch.cpp
- *
- *  Visitor generating code for Structure in the client header.
- *
+ *  @file structure_ch.cpp
+ *  @brief Visitor generating code for Structure in the client header.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "structure.h"
 
-// ******************************************************
 // for client header
-// ******************************************************
 
 be_visitor_structure_ch::be_visitor_structure_ch (be_visitor_context *ctx)
   : be_visitor_structure (ctx)
 {
 }
 
-be_visitor_structure_ch::~be_visitor_structure_ch ()
-{
-}
-
-// Visit the Structure node and its scope.
 int be_visitor_structure_ch::visit_structure (be_structure *node)
 {
   if (node->cli_hdr_gen () || node->imported ())
@@ -34,10 +22,10 @@ int be_visitor_structure_ch::visit_structure (be_structure *node)
 
   // Evaluate the member in time for the decision to generate
   // the recursive typecode include in the stub source file.
-  ACE_Unbounded_Queue<AST_Type *> list;
+  std::vector<AST_Type *> list;
   (void) node->in_recursion (list);
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   // Generate the _var and _out typedefs.
   node->gen_common_varout (os);

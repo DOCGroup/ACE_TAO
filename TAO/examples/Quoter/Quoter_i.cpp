@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    Quoter_i.cpp
- *
+ *  @file Quoter_i.cpp
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "Quoter_i.h"
 
@@ -21,19 +16,14 @@ Quoter_Factory_i::Quoter_Factory_i (size_t num, PortableServer::POA_ptr poa_ptr)
     quoter_num_ (num),
     next_quoter_ (0)
 {
-  // Nothing
 }
-
-
-// Destructor
 
 Quoter_Factory_i::~Quoter_Factory_i ()
 {
-  for (size_t i = 0; i < this->quoter_num_; i++)
+  for (size_t i = 0; i < this->quoter_num_; ++i)
     delete this->my_quoters_[i];
   delete [] this->my_quoters_;
 }
-
 
 // Initialize everything in the factory
 
@@ -43,7 +33,7 @@ int Quoter_Factory_i::init ()
                   Quoter_i *[this->quoter_num_],
                   -1);
 
-  for (size_t i = 0; i < this->quoter_num_; i++)
+  for (size_t i = 0; i < this->quoter_num_; ++i)
     {
       ACE_NEW_RETURN (this->my_quoters_[i],
                       Quoter_i("x",  // name
@@ -51,7 +41,7 @@ int Quoter_Factory_i::init ()
                                this->poa_ptr_), // a reference to the poa
                       -1);
 
-      const char *location_string = "POA::activate";
+      char const *location_string = "POA::activate";
       try
         {
           this->poa_ptr_->activate_object (this->my_quoters_[i]);
@@ -64,7 +54,7 @@ int Quoter_Factory_i::init ()
           CORBA::String_var quoter_ior =
             TAO_ORB_Core_instance()->orb()->object_to_string (quoter_var.in ());
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception (location_string);
           return -1;
@@ -75,22 +65,20 @@ int Quoter_Factory_i::init ()
   return 0;
 }
 
-
 // Return the quoter by the id <name>.
 
 Stock::Quoter_ptr
-Quoter_Factory_i::create_quoter (const char *)
+Quoter_Factory_i::create_quoter (char const *)
 {
   this->next_quoter_ = (this->next_quoter_ + 1) % this->quoter_num_;
 
   if (TAO_debug_level > 0)
+  {
     ACE_DEBUG ((LM_DEBUG, "Quoter %d Created\n", this->next_quoter_));
+  }
 
   return my_quoters_[this->next_quoter_]->_this ();
 }
-
-
-// Constructor
 
 Quoter_i::Quoter_i (const char *name,
                     const unsigned char use_LifeCycle_Service,
@@ -101,14 +89,10 @@ Quoter_i::Quoter_i (const char *name,
   ACE_UNUSED_ARG (name);
 }
 
-
-// Destructor
-
 Quoter_i::~Quoter_i ()
 {
   // Nothing
 }
-
 
 // Returns the current quote for the stock <stock_name>.
 // For now, just return 42.  It was a good day on Wall Street.
@@ -119,14 +103,13 @@ Quoter_i::get_quote (char const *)
   return 42;
 }
 
-
 // Make a copy of this object
 
 CosLifeCycle::LifeCycleObject_ptr
 Quoter_i::copy (CosLifeCycle::FactoryFinder_ptr there,
-                const CosLifeCycle::Criteria &/*the_criteria*/)
+                CosLifeCycle::Criteria const &/*the_criteria*/)
 {
-  const char *exception_message = "Null message";
+  char const *exception_message = "Null message";
   CosLifeCycle::LifeCycleObject_ptr lifeCycleObject_ptr =
     CosLifeCycle::LifeCycleObject::_nil ();
   try
@@ -159,7 +142,7 @@ Quoter_i::copy (CosLifeCycle::FactoryFinder_ptr there,
       for (u_int i = 0; i < factories_ptr->length (); i++)
       {
         // Get the first object reference to a factory.
-        CORBA::Object_ptr generic_FactoryObj_ptr = (*factories_ptr)[i];
+        CORBA::Object_ptr const generic_FactoryObj_ptr = (*factories_ptr)[i];
 
         // Narrow it to a Quoter Factory.
         exception_message = "While narrowing.\n";
@@ -208,17 +191,21 @@ Quoter_i::copy (CosLifeCycle::FactoryFinder_ptr there,
                 }
             }
           else
-            // if succeeded in creating a new Quoter over there, then stop trying
-            break;
+            {
+              // if succeeded in creating a new Quoter over there, then stop trying
+              break;
+            }
         }
 
       if (TAO_debug_level > 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "Quoter copied\n"));
+      }
 
       lifeCycleObject_ptr =
-        CosLifeCycle::LifeCycleObject::_duplicate ((CosLifeCycle::LifeCycleObject_ptr) quoter_var.in());
+        CosLifeCycle::LifeCycleObject::_duplicate (static_cast<CosLifeCycle::LifeCycleObject_ptr> (quoter_var.in ()));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR ((LM_ERROR, "Quoter_i::copy - %C\n", exception_message));
       ex._tao_print_exception ("Exception");
@@ -226,17 +213,14 @@ Quoter_i::copy (CosLifeCycle::FactoryFinder_ptr there,
       // Report a NoFactory exception back to the caller
       throw CosLifeCycle::NoFactory ();
     }
-
-
   return lifeCycleObject_ptr;
 }
-
 
 // Move this object using <there> and <the_criteria>
 
 void
 Quoter_i::move (CosLifeCycle::FactoryFinder_ptr /* there */,
-                const CosLifeCycle::Criteria & /* the_criteria */)
+                CosLifeCycle::Criteria const & /* the_criteria */)
 {
   ACE_ERROR ((LM_ERROR,
               "Quoter_i::move: The Quoter object is not movable!"));
@@ -244,14 +228,15 @@ Quoter_i::move (CosLifeCycle::FactoryFinder_ptr /* there */,
   throw CosLifeCycle::NotMovable();
 }
 
-
 // Removes the object.  Once we shut down the ORB we can call it a day.
 
 void
 Quoter_i::remove ()
 {
   if (TAO_debug_level > 0)
+  {
     ACE_DEBUG ((LM_DEBUG, "I have been asked to shut down.\n"));
+  }
 
   TAO_ORB_Core_instance ()->orb ()->shutdown ();
 }

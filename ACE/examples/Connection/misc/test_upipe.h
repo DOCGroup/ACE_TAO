@@ -1,5 +1,3 @@
-/* -*- C++ -*- */
-
 #ifndef ACE_TEST_UPIPE_H
 #define ACE_TEST_UPIPE_H
 
@@ -8,27 +6,32 @@
 #include "ace/Service_Config.h"
 #include "ace/UPIPE_Stream.h"
 
-typedef ACE_Svc_Handler <ACE_UPIPE_STREAM, ACE_NULL_SYNCH> SVC_HANDLER;
+using SVC_HANDLER = ACE_Svc_Handler<ACE_UPIPE_STREAM, ACE_NULL_SYNCH>;
 
+/**
+ * Defines a service that receives data from its client and writes it to
+ * standard output.
+ */
 class Server_Service : public SVC_HANDLER
-  // = TITLE
-  //     Defines the interface for a service that recvs data from its
-  //     client and writes the data to its stdout.
 {
 public:
   Server_Service (ACE_Thread_Manager * = 0) {}
+  Server_Service (Server_Service const &) = delete;
+  Server_Service (Server_Service &&) = delete;
+  Server_Service &operator= (Server_Service const &) = delete;
+  Server_Service &operator= (Server_Service &&) = delete;
 
-  virtual int open (void *)
+  int open (void *) override
     {
       ACE_TRACE ("Server_Service::open");
       return 0;
     }
 
-  virtual int svc ()
+  int svc () override
     {
       ACE_TRACE ("Server_Service::svc");
 
-      char buf[BUFSIZ];
+      char buf[BUFSIZ] {};
       ssize_t n;
 
       while ((n = this->peer ().recv (buf, sizeof buf)) > 0)
@@ -38,29 +41,33 @@ public:
     }
 };
 
-
+/**
+ * Defines a service that reads data from standard input and forwards it to
+ * its server.
+ */
 class Client_Service : public SVC_HANDLER
-  // = TITLE
-  //     Defines the interface for a service that recvs data from its
-  //     stdin and forward the data to its server.
 {
 public:
-  Client_Service (ACE_Thread_Manager *thr_mgr = 0)
+  Client_Service (ACE_Thread_Manager *thr_mgr = nullptr)
     : SVC_HANDLER (thr_mgr)
     {
       ACE_TRACE ("Client_Service::Client_Service");
     }
+  Client_Service (Client_Service const &) = delete;
+  Client_Service (Client_Service &&) = delete;
+  Client_Service &operator= (Client_Service const &) = delete;
+  Client_Service &operator= (Client_Service &&) = delete;
 
-  virtual int open (void *)
+  int open (void *) override
     {
       ACE_TRACE ("Client_Service::open");
       return this->activate (THR_DETACHED | THR_NEW_LWP);
     }
 
-  virtual int svc ()
+  int svc () override
     {
       ACE_TRACE ("Client_Service::svc");
-      char buf[BUFSIZ];
+      char buf[BUFSIZ] {};
       ssize_t n;
 
       while ((n = ACE_OS::read (ACE_STDIN, buf, sizeof buf)) > 0)

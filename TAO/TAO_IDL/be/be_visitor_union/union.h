@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    union.h
- *
- *  Visitors for generation of code for Union
- *
+ *  @file union.h
+ *  @brief Visitors for generation of code for Union
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "ace/Log_Msg.h"
 

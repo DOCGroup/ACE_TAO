@@ -1,16 +1,10 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Struct_TypeCode.h
- *
- *  Header file for a @c tk_struct and @c tk_except
+ *  @file Struct_TypeCode.h
+ *  @brief Header file for a @c tk_struct and @c tk_except
  *  @c CORBA::TypeCodes.
- *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  *  @author Carlos O'Ryan
  */
-//=============================================================================
 
 #ifndef TAO_STRUCT_TYPECODE_H
 #define TAO_STRUCT_TYPECODE_H
@@ -51,7 +45,6 @@ namespace TAO
         private RefCountPolicy
     {
     public:
-      /// Constructor.
       Struct (CORBA::TCKind kind,
               char const * id,
               char const * name,
@@ -69,14 +62,14 @@ namespace TAO
        *
        * @see @c CORBA::TypeCode
        */
-      //@{
-      virtual bool tao_marshal (TAO_OutputCDR & cdr, CORBA::ULong offset) const;
-      virtual void tao_duplicate ();
-      virtual void tao_release ();
-      //@}
+      /// @{
+      bool tao_marshal (TAO_OutputCDR & cdr, CORBA::ULong offset) const override;
+      void tao_duplicate () override;
+      void tao_release () override;
+      /// @}
 
       /// Accessor for fields_
-      const FieldArrayType& fields() const;
+      FieldArrayType const & fields() const;
 
     protected:
       /**
@@ -87,20 +80,20 @@ namespace TAO
        *
        * @see @c CORBA::TypeCode
        */
-      //@{
-      virtual CORBA::Boolean equal_i (CORBA::TypeCode_ptr tc) const;
-      virtual CORBA::Boolean equivalent_i (CORBA::TypeCode_ptr tc) const;
-      virtual CORBA::TypeCode_ptr get_compact_typecode_i () const;
-      virtual char const * id_i () const;
-      virtual char const * name_i () const;
-      virtual CORBA::ULong member_count_i () const;
-      virtual char const * member_name_i (CORBA::ULong index) const;
-      virtual CORBA::TypeCode_ptr member_type_i (CORBA::ULong index) const;
-      //@}
+      /// @{
+      CORBA::Boolean equal_i (CORBA::TypeCode_ptr tc) const override;
+      CORBA::Boolean equivalent_i (CORBA::TypeCode_ptr tc) const override;
+      CORBA::TypeCode_ptr get_compact_typecode_i () const override;
+      char const * id_i () const override;
+      char const * name_i () const override;
+      CORBA::ULong member_count_i () const override;
+      char const * member_name_i (CORBA::ULong index) const override;
+      CORBA::TypeCode_ptr member_type_i (CORBA::ULong index) const override;
+      /// @}
 
     protected:
       /**
-       * @c Struct Attributes
+       * @name Struct Attributes
        *
        * Attributes representing the structure of an OMG IDL
        * @c struct or @c exception.
@@ -109,7 +102,8 @@ namespace TAO
        *       they are marshaled into a CDR stream in order to
        *       increase cache hits by improving spatial locality.
        */
-      //@{
+      /// @{
+
       /// Base attributes containing repository ID and name of
       /// structure type.
       Base_Attributes<StringType> base_attributes_;
@@ -121,8 +115,7 @@ namespace TAO
       /// OMG IDL defined @c struct.
       FieldArrayType fields_;
 
-      //@}
-
+      /// @}
     };
   }  // End namespace TypeCode
 }  // End namespace TAO

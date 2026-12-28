@@ -1,14 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    DynArray_i.h
- *
+ *  @file DynArray_i.h
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
-
 #ifndef TAO_DYNARRAY_I_H
 #define TAO_DYNARRAY_I_H
 #include /**/ "ace/pre.h"
@@ -41,42 +34,54 @@ class TAO_DynamicAny_Export TAO_DynArray_i
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
-  TAO_DynArray_i (CORBA::Boolean allow_truncation=true);
-
-  /// Destructor.
-  ~TAO_DynArray_i ();
+  // Use copy() or assign() instead of these.
+  TAO_DynArray_i (TAO_DynArray_i const &src) = delete;
+  TAO_DynArray_i &operator= (TAO_DynArray_i const &src) = delete;
+  TAO_DynArray_i (TAO_DynArray_i &&) = delete;
+  TAO_DynArray_i &operator= (TAO_DynArray_i &&) = delete;
+  explicit TAO_DynArray_i (CORBA::Boolean allow_truncation = true);
+  ~TAO_DynArray_i () override;
 
   /// Initialize using just a TypeCode.
   void init (CORBA::TypeCode_ptr tc);
 
   /// Initialize using an Any.
-  void init (const CORBA::Any& any);
+  void init (CORBA::Any const& any);
 
-  // = LocalObject methods
+  /// @name LocalObject methods
+  /// @{
+
   static TAO_DynArray_i *_narrow (CORBA::Object_ptr obj);
 
-  // = Functions specific to DynArray.
+  /// @}
 
-  virtual DynamicAny::AnySeq * get_elements ();
+  /// @name Functions specific to DynArray
+  /// @{
 
-  virtual void set_elements (const DynamicAny::AnySeq & value);
+  DynamicAny::AnySeq * get_elements () override;
 
-  virtual DynamicAny::DynAnySeq * get_elements_as_dyn_any ();
+  void set_elements (DynamicAny::AnySeq const& value) override;
 
-  virtual void set_elements_as_dyn_any (const DynamicAny::DynAnySeq & value);
+  DynamicAny::DynAnySeq * get_elements_as_dyn_any () override;
 
-  // = DynAny common functions not implemented in class TAO_DynCommon.
+  void set_elements_as_dyn_any (DynamicAny::DynAnySeq const& value) override;
 
-  virtual void from_any (const CORBA::Any & value);
+  /// @}
 
-  virtual CORBA::Any * to_any ();
+  /// @name DynAny common functions not implemented in TAO_DynCommon
+  /// @{
 
-  virtual CORBA::Boolean equal (DynamicAny::DynAny_ptr dyn_any);
+  void from_any (CORBA::Any const& value) override;
 
-  virtual void destroy ();
+  CORBA::Any * to_any () override;
 
-  virtual DynamicAny::DynAny_ptr current_component ();
+  CORBA::Boolean equal (DynamicAny::DynAny_ptr dyn_any) override;
+
+  void destroy () override;
+
+  DynamicAny::DynAny_ptr current_component () override;
+
+  /// @}
 
 private:
   /// Returns the type of elements contained in the array.
@@ -87,10 +92,6 @@ private:
 
   /// Called by both versions of init().
   void init_common ();
-
-  // Use copy() or assign() instead of these.
-  TAO_DynArray_i (const TAO_DynArray_i &src) = delete;
-  TAO_DynArray_i &operator= (const TAO_DynArray_i &src) = delete;
 
 private:
   /// Each component is also a DynAny.

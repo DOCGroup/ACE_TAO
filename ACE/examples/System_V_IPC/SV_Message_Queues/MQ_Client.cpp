@@ -9,17 +9,16 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_stdlib.h"
 
-
 #if defined (ACE_HAS_SYSV_IPC) && !defined(ACE_LACKS_SYSV_SHMEM)
 
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  long pid = long (ACE_OS::getpid ());
+  long const pid = long (ACE_OS::getpid ());
   ACE_SV_Message_Queue msgque (SRV_KEY);
   Message_Block send_msg (SRV_ID,
                           pid,
-                          ACE_OS::cuserid (static_cast<char *> (0)),
+                          ACE_OS::cuserid (static_cast<char *> (nullptr)),
                           "did you get this?");
   Message_Block recv_msg (pid);
 

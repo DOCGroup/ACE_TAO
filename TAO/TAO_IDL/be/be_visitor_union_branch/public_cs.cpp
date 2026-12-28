@@ -1,19 +1,10 @@
-
-//=============================================================================
 /**
- *  @file    public_cs.cpp
- *
- *  Visitor generating code for Union Branch in the client stubs
- *
+ *  @file public_cs.cpp
+ *  @brief Generates client stub definitions for types declared within a union branch.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "union_branch.h"
-
-// **********************************************
-//  Visitor for union_branch in the client stubs file.
-// **********************************************
 
 be_visitor_union_branch_public_cs::be_visitor_union_branch_public_cs (
     be_visitor_context *ctx
@@ -22,14 +13,12 @@ be_visitor_union_branch_public_cs::be_visitor_union_branch_public_cs (
 {
 }
 
-be_visitor_union_branch_public_cs::~be_visitor_union_branch_public_cs ()
-{
-}
+be_visitor_union_branch_public_cs::~be_visitor_union_branch_public_cs () = default;
 
 int
 be_visitor_union_branch_public_cs::visit_union_branch (be_union_branch *node)
 {
-  be_type *bt = dynamic_cast<be_type*> (node->field_type ());
+  be_type * const bt = dynamic_cast<be_type*> (node->field_type ());
 
   if (!bt)
     {
@@ -166,7 +155,7 @@ be_visitor_union_branch_public_cs::visit_structure (be_structure *node)
 int
 be_visitor_union_branch_public_cs::visit_structure_fwd (be_structure_fwd *node)
 {
-  be_structure *s =
+  be_structure * const s =
     dynamic_cast<be_structure*> (node->full_definition ());
 
   return this->visit_structure (s);
@@ -194,7 +183,7 @@ be_visitor_union_branch_public_cs::visit_union (be_union *node)
 int
 be_visitor_union_branch_public_cs::visit_union_fwd (be_union_fwd *node)
 {
-  be_union *u =
+  be_union * const u =
     dynamic_cast<be_union*> (node->full_definition ());
 
   return this->visit_union (u);

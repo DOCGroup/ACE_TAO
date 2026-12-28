@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file RTScheduler_Initializer.h
- *
  *  @author Yamuna Krishnamurthy <yamuna@oomworks.com>
  */
-//=============================================================================
-
 
 #ifndef TAO_RTSCHEDULER_INITIALIZER_H
 #define TAO_RTSCHEDULER_INITIALIZER_H
@@ -40,6 +34,12 @@ class TAO_RTScheduler_ORB_Initializer
   , public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_RTScheduler_ORB_Initializer (TAO_RTScheduler_ORB_Initializer const &) = delete;
+  TAO_RTScheduler_ORB_Initializer &operator= (TAO_RTScheduler_ORB_Initializer const &) = delete;
+  TAO_RTScheduler_ORB_Initializer (TAO_RTScheduler_ORB_Initializer &&) = delete;
+  TAO_RTScheduler_ORB_Initializer &operator= (TAO_RTScheduler_ORB_Initializer &&) = delete;
+  TAO_RTScheduler_ORB_Initializer () = default;
+
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;

@@ -4,7 +4,6 @@
 #include "CSD_TP_Foo_B_Export.h"
 #include "StatisticsHelper.h"
 
-
 class CSD_TP_Foo_B_Export Foo_B_Statistics
 {
   public:
@@ -17,8 +16,11 @@ class CSD_TP_Foo_B_Export Foo_B_Statistics
 
     Foo_B_Statistics(unsigned num_remote_clients,
                      unsigned num_collcated_clients);
-
     virtual ~Foo_B_Statistics() = default;
+    Foo_B_Statistics (Foo_B_Statistics const &) = delete;
+    Foo_B_Statistics (Foo_B_Statistics &&) = delete;
+    Foo_B_Statistics & operator= (Foo_B_Statistics const &) = delete;
+    Foo_B_Statistics & operator= (Foo_B_Statistics &&) = delete;
 
     void expected(unsigned op_num, unsigned count, In_Value_Type type);
     void actual(unsigned op_num, unsigned count);
@@ -38,14 +40,14 @@ private:
     LongVector actual_in_long_ [16];
     StringVector actual_in_string_ [16];
 
-    unsigned expected_op_count_[16];
-    unsigned actual_op_count_[16];
-    unsigned expected_in_value_type_[16];
+    unsigned expected_op_count_[16] {};
+    unsigned actual_op_count_[16] {};
+    unsigned expected_in_value_type_[16] {};
 
-    unsigned expected_callbacks_;
-    unsigned actual_callbacks_;
+    unsigned expected_callbacks_ {};
+    unsigned actual_callbacks_ {};
 
-    unsigned servant_error_count_;
+    unsigned servant_error_count_ {};
 };
 
 #endif

@@ -3,7 +3,7 @@
  *
  * https://github.com/DOCGroup/ACE_TAO/issues/2015
  *
- * tao_idl shall reject use of exception for struct member
+ * @brief tao_idl shall reject use of exception for struct member
  *
  */
 module exception_misuse2 {

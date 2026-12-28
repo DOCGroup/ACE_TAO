@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
  *  @file Supplier_Map.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -21,12 +18,9 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-/**
- * @typedef TAO_Notify_Supplier_Map
- *
- * @brief The Event Map for Suppliers.
- */
-typedef TAO_Notify_Event_Map_T<TAO_Notify_ProxyConsumer, TAO_SYNCH_RW_MUTEX> TAO_Notify_Supplier_Map;
+/// The event map for suppliers.
+using TAO_Notify_Supplier_Map =
+  TAO_Notify_Event_Map_T<TAO_Notify_ProxyConsumer, TAO_SYNCH_RW_MUTEX>;
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

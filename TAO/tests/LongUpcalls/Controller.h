@@ -7,20 +7,24 @@ class Controller
   : public virtual POA_Test::Controller
 {
 public:
-  Controller ();
-  // Constructor
+  Controller () = default;
+  Controller (Controller const &) = delete;
+  Controller (Controller &&) = delete;
+  Controller & operator= (Controller const &) = delete;
+  Controller & operator= (Controller &&) = delete;
 
+  /// Print the results and any errors.
   void dump_results ();
   // Print out the results and any errors
 
   // = The skeleton methods
-  virtual void worker_started ();
-  virtual void worker_finished ();
+  void worker_started () override;
+  void worker_finished () override;
 
 private:
   TAO_SYNCH_MUTEX mutex_;
-  CORBA::ULong start_count_;
-  CORBA::ULong finish_count_;
+  CORBA::ULong start_count_ {};
+  CORBA::ULong finish_count_ {};
 };
 
 #endif /* LONGUPCALLS_CONTROLLER_H */

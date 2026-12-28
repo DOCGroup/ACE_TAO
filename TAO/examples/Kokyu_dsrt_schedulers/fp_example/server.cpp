@@ -1,4 +1,5 @@
 #include "test_i.h"
+#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 #include "ace/High_Res_Timer.h"
@@ -6,7 +7,7 @@
 #include "FP_Scheduler.h"
 #include "Task_Stats.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT("test.ior");
 
 int nthreads = 2;
 int enable_dynamic_scheduling = 0;
@@ -62,9 +63,12 @@ class Worker : public ACE_Task_Base
 {
 public:
   Worker (CORBA::ORB_ptr orb);
-  // ctor
+  Worker (Worker const &) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker &&) = delete;
 
-  virtual int svc ();
+  int svc () override;
   // The thread entry point.
 
 private:
@@ -75,18 +79,22 @@ private:
 Task_Stats task_stats;
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Fixed_Priority_Scheduler* scheduler=0;
+  Fixed_Priority_Scheduler *scheduler {};
   RTScheduling::Current_var current;
-  long flags;
+  long flags {};
   int sched_policy = ACE_SCHED_RR;
   int sched_scope = ACE_SCOPE_THREAD;
 
   if (sched_policy == ACE_SCHED_RR)
-    flags = THR_NEW_LWP | THR_BOUND | THR_JOINABLE | THR_SCHED_RR;
+    {
+      flags = THR_NEW_LWP | THR_BOUND | THR_JOINABLE | THR_SCHED_RR;
+    }
   else
+  {
     flags = THR_NEW_LWP | THR_BOUND | THR_JOINABLE | THR_SCHED_FIFO;
+  }
 
   task_stats.init (100000);
 
@@ -101,9 +109,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -164,14 +174,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // If the ior_output_file exists, output the ior to it
       if (ior_output_file != 0)
         {
-          FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-          if (output_file == 0)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+            ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+          if (!output_file)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Cannot open output file for writing IOR: %s",
                                ior_output_file),
                               1);
-          ACE_OS::fprintf (output_file, "%s", ior.in ());
-          ACE_OS::fclose (output_file);
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 
       poa_manager->activate ();
@@ -205,7 +215,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -216,8 +226,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                            ACE_TEXT("Time\t\tGUID"));
   return 0;
 }
-
-// ****************************************************************
 
 Worker::Worker (CORBA::ORB_ptr orb)
   :  orb_ (CORBA::ORB::_duplicate (orb))
@@ -233,7 +241,7 @@ Worker::svc ()
     {
       this->orb_->run (tv);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
     }
   ACE_DEBUG ((LM_DEBUG, "(%t|%T): Worker thread exiting...\n"));

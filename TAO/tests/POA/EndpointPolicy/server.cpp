@@ -1,4 +1,5 @@
 #include "Hello.h"
+#include <iterator>
 #include "tao/PolicyC.h"
 #include "tao/EndpointPolicy/EndpointPolicy.h"
 #include "tao/EndpointPolicy/IIOPEndpointValue_i.h"
@@ -9,10 +10,10 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 
-const ACE_TCHAR *good_ior_file = ACE_TEXT ("good.ior");
-const ACE_TCHAR *bad_ior_file = ACE_TEXT ("bad.ior");
-const ACE_TCHAR *root_ior_file = ACE_TEXT("root.ior");
-const ACE_TCHAR *svc_conf_file = ACE_TEXT("multi_prot.conf");
+ACE_TCHAR const *good_ior_file = ACE_TEXT ("good.ior");
+ACE_TCHAR const *bad_ior_file = ACE_TEXT ("bad.ior");
+ACE_TCHAR const *root_ior_file = ACE_TEXT ("root.ior");
+ACE_TCHAR const *svc_conf_file = ACE_TEXT ("multi_prot.conf");
 
 int load_advanced_resources =
 ACE_Service_Config::process_directive (ace_svc_desc_TAO_Advanced_Resource_Factory);
@@ -28,14 +29,14 @@ enum HostNameForm
     multi_protocol
   };
 
-const ACE_TCHAR *form_arg;
+ACE_TCHAR const *form_arg;
 
 HostNameForm host_form = from_hostname;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  for (int c = 1; c < argc; c++) {
+  for (int c = 1; c < argc; ++c) {
     if (ACE_OS::strcasecmp (argv[c], ACE_TEXT ("-g")) == 0)
       {
         good_ior_file = argv[++c];
@@ -60,35 +61,47 @@ parse_args (int argc, ACE_TCHAR *argv[])
       {
         ++c;
         if (c == argc)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "host form option requires an argument\n"),-1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "host form option requires an argument\n"),-1);
+          }
         form_arg = argv[c];
         if (ACE_OS::strcasecmp (form_arg, ACE_TEXT ("local")) == 0)
-          host_form = use_localhost;
+          {
+            host_form = use_localhost;
+          }
         else if (ACE_OS::strcasecmp (form_arg, ACE_TEXT ("default")) == 0)
-          host_form = use_defaulted;
+          {
+            host_form = use_defaulted;
+          }
         else if (ACE_OS::strcasecmp (form_arg, ACE_TEXT ("multi")) == 0)
-          host_form = multi_protocol;
+          {
+            host_form = multi_protocol;
+          }
         else
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "invalid host form arg, '%s'\n", form_arg), -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "invalid host form arg, '%s'\n", form_arg), -1);
+          }
       }
     else if (ACE_OS::strstr (argv[c], ACE_TEXT ("-ORB")) == argv[c])
       {
-        c++;
+        ++c;
         continue;
       }
     else
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "usage:  %s "
-                         "-g <goodiorfile> "
-                         "-b <badiorfile> "
-                         "-c <svc_conf_file>"
-                         "-p <port> "
-                         "-v "
-                         "\n",
-                         argv [0]),
-                        -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           "usage:  %s "
+                           "-g <goodiorfile> "
+                           "-b <badiorfile> "
+                           "-c <svc_conf_file>"
+                           "-p <port> "
+                           "-v "
+                           "\n",
+                           argv [0]),
+                          -1);
+      }
   }
   // Indicates successful parsing of the command line
   return 0;
@@ -98,7 +111,7 @@ int
 make_ior (CORBA::ORB_ptr orb,
           PortableServer::POA_ptr poa,
           Hello * servant,
-          const ACE_TCHAR *ior_file)
+          ACE_TCHAR const *ior_file)
 {
   CORBA::String_var poa_name = poa->the_name();
   ACE_DEBUG ((LM_DEBUG, "Creating IOR from %C\n", poa_name.in()));
@@ -112,19 +125,20 @@ make_ior (CORBA::ORB_ptr orb,
       CORBA::String_var ior =
         orb->object_to_string (o.in ());
 
-      FILE *output_file= ACE_OS::fopen (ior_file, "w");
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file %s for writing IOR: %C",
-                           ior_file,
-                           ior.in ()),
-                          1);
+      FILE *output_file = ACE_OS::fopen (ior_file, "w");
+      if (output_file == nullptr)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot open output file %s for writing IOR: %C",
+                             ior_file,
+                             ior.in ()),
+                            1);
+        }
       ACE_OS::fprintf (output_file, "%s", ior.in ());
       ACE_OS::fclose (output_file);
     }
   return 0;
 }
-
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -135,17 +149,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   PortableServer::POAManagerFactory_var poa_manager_factory;
 
   if (parse_args (argc, argv) != 0)
+  {
     return 1;
+  }
 
-  const ACE_TCHAR *e1_format= ACE_TEXT ("iiop://%s:%d");
-  const ACE_TCHAR *e2_format= ACE_TEXT ("iiop://%s:%d/hostname_in_ior=unreachable");
+  ACE_TCHAR const *e1_format = ACE_TEXT ("iiop://%s:%d");
+  ACE_TCHAR const *e2_format = ACE_TEXT ("iiop://%s:%d/hostname_in_ior=unreachable");
   ACE_TCHAR hostname[256];
   int num_extra = 4;
 
   switch (host_form)
     {
     case from_hostname:
-      ACE_OS::hostname (hostname, sizeof(hostname) / sizeof (ACE_TCHAR));
+      ACE_OS::hostname (hostname, std::size (hostname));
       break;
 
     case use_localhost:
@@ -163,9 +179,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       break;
     }
 
-  size_t hostname_len = ACE_OS::strlen (hostname);
-  size_t e1_len = ACE_OS::strlen (e1_format) + 5; // 5 for the port#
-  size_t e2_len = ACE_OS::strlen (e2_format) + 5;
+  size_t const hostname_len = ACE_OS::strlen (hostname);
+  size_t const e1_len = ACE_OS::strlen (e1_format) + 5; // 5 for the port#
+  size_t const e2_len = ACE_OS::strlen (e2_format) + 5;
   ACE_TCHAR **extra = 0;
   ACE_NEW_RETURN (extra, ACE_TCHAR *[num_extra], -1);
 
@@ -190,7 +206,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   for (i = 0; i < argc; i++)
     largv[i] = argv[i];
 
-  ACE_DEBUG ((LM_DEBUG,"server adding args: "));
+  ACE_DEBUG ((LM_DEBUG, "server adding args: "));
   for (i = 0; i < num_extra; i++)
     {
       ACE_DEBUG ((LM_DEBUG, "%s ", extra[i]));
@@ -212,14 +228,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (obj.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                            1);
+        }
 
       poa_manager_factory
         = root_poa->the_POAManagerFactory ();
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception("initialization error ");
       return 1;
@@ -259,7 +277,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              "defaulted hostname, but didn't.\n"),1);
         }
     }
-  catch (const CORBA::PolicyError &)
+  catch (CORBA::PolicyError const &)
     {
       if (host_form == use_defaulted)
         {
@@ -270,7 +288,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                          "ERROR: Unexpectedly caught PolicyError "
                          "exception host_form = %s\n", form_arg), 1);
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Failed to create reachable POA manager");
       return 1;
@@ -286,7 +304,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       bad_pm = poa_manager_factory->create_POAManager ("badPOAManager",
                                                         policies);
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Failed to create unreachable POA manager");
       return 1;
@@ -311,11 +329,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int result = 0;
       result = make_ior (orb.in(), root_poa.in(), hello_impl, root_ior_file);
       if (result != 0)
+      {
         return result;
+      }
 
       result = make_ior (orb.in(), good_poa.in(), hello_impl, good_ior_file);
       if (result != 0)
+      {
         return result;
+      }
 
       good_pm->activate ();
 
@@ -329,7 +351,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                 policies);
           result = make_ior (orb.in(), bad_poa.in(), hello_impl, bad_ior_file);
           if (result != 0)
+          {
             return result;
+          }
 
           bad_pm->activate ();
         }
@@ -340,7 +364,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
         }
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("cannot run server");
     }
@@ -350,7 +374,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("CORBA exception during shutdown");
     }

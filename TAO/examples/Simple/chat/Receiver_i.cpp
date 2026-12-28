@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Receiver_i.cpp
- *
- *  Implements the Receiver_i class, which is used by the chat client.
- *
+ *  @file Receiver_i.cpp
+ *  @brief Implements the Receiver_i class, which is used by the chat client.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "Receiver_i.h"
 
@@ -17,12 +11,8 @@ Receiver_i::Receiver_i ()
 {
 }
 
-Receiver_i::~Receiver_i ()
-{
-}
-
 void
-Receiver_i::message (const char *msg)
+Receiver_i::message (char const *msg)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT (": %C\n"),

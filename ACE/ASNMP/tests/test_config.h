@@ -1,20 +1,15 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    test_config.h
- *
+ *  @file test_config.h
  *  @author Prashant Jain <pjain@cs.wustl.edu>
  *  @author Tim Harrison <harrison@cs.wustl.edu>
  *  @author and David Levine <levine@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ACE_TEST_CONFIG_H
 #define ACE_TEST_CONFIG_H
 
 #include "ace/ACE.h"
+#include <memory>
 #include "ace/Log_Msg.h"
 #include "ace/OS_main.h"
 #include "ace/OS_NS_stdio.h"
@@ -43,7 +38,7 @@
 
 #ifndef ACE_START_TEST
 #define ACE_START_TEST(NAME) \
-  const ACE_TCHAR *program = NAME; \
+  ACE_TCHAR const *program = NAME; \
   ACE_LOG_MSG->open (program, ACE_Log_Msg::OSTREAM); \
   if (ace_file_stream.set_output (program) != 0) \
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("set_output failed")), -1); \
@@ -64,9 +59,9 @@ do {\
 } while (0)
 
 #define ACE_APPEND_LOG(NAME) \
-  const ACE_TCHAR *program = NAME; \
+  ACE_TCHAR const *program = NAME; \
   ACE_LOG_MSG->open (program, ACE_Log_Msg::OSTREAM); \
-  if (ace_file_stream.set_output (program, 1) != 0) \
+  if (ace_file_stream.set_output (program, true) != 0) \
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("set_output failed")), -1); \
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Starting %s test at %D\n"), program));
 
@@ -99,7 +94,11 @@ class ACE_Test_Output
 public:
   ACE_Test_Output ();
   ~ACE_Test_Output ();
-  int set_output (const ACE_TCHAR *filename, int append = 0);
+  ACE_Test_Output (ACE_Test_Output const &) = delete;
+  ACE_Test_Output (ACE_Test_Output &&) = delete;
+  ACE_Test_Output &operator= (ACE_Test_Output const &) = delete;
+  ACE_Test_Output &operator= (ACE_Test_Output &&) = delete;
+  int set_output (ACE_TCHAR const *filename, bool append = false);
   ofstream *output_file ();
   void close ();
 
@@ -109,16 +108,12 @@ private:
 
 static ACE_Test_Output ace_file_stream;
 
-ACE_Test_Output::ACE_Test_Output ()
-{
-}
+ACE_Test_Output::ACE_Test_Output () = default;
 
-ACE_Test_Output::~ACE_Test_Output ()
-{
-}
+ACE_Test_Output::~ACE_Test_Output () = default;
 
 int
-ACE_Test_Output::set_output (const ACE_TCHAR *filename, int append)
+ACE_Test_Output::set_output (ACE_TCHAR const *filename, bool append)
 {
   char temp[BUFSIZ];
   // Ignore the error value since the directory may already exist.
@@ -130,7 +125,9 @@ ACE_Test_Output::set_output (const ACE_TCHAR *filename, int append)
 
   this->output_file_.open (temp, ios::out | (append ? ios::app : ios::trunc));
   if (this->output_file_.bad ())
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_LOG_MSG->msg_ostream (ace_file_stream.output_file ());
   ACE_LOG_MSG->clr_flags (ACE_Log_Msg::STDERR | ACE_Log_Msg::LOGGER);
@@ -142,7 +139,7 @@ ACE_Test_Output::set_output (const ACE_TCHAR *filename, int append)
 ofstream *
 ACE_Test_Output::output_file ()
 {
-  return &this->output_file_;
+  return std::addressof (this->output_file_);
 }
 
 void

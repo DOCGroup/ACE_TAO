@@ -1,13 +1,7 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    Notifier_Server.h
- *
+ *  @file Notifier_Server.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef _NOTIFIER_SERVER_H
 #define _NOTIFIER_SERVER_H
@@ -26,11 +20,12 @@
 class Notifier_Server
 {
 public:
-  /// Constructor.
-  Notifier_Server ();
-
-  /// Destructor.
-  ~Notifier_Server ();
+  Notifier_Server () = default;
+  ~Notifier_Server () = default;
+  Notifier_Server (Notifier_Server const &) = delete;
+  Notifier_Server &operator= (Notifier_Server const &) = delete;
+  Notifier_Server (Notifier_Server &&) = delete;
+  Notifier_Server &operator= (Notifier_Server &&) = delete;
 
   /// Initialize the Server state.
  int init (int argc, ACE_TCHAR *argv[]);

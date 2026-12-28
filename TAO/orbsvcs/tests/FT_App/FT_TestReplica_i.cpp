@@ -1,13 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file    FT_TestReplica_i.cpp
- *
- *  Implements CORBA interface TestReplica.
- *
+ *  @file FT_TestReplica_i.cpp
+ *  @brief Implements CORBA interface TestReplica.
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 //
 
 #include "FT_TestReplica_i.h"
@@ -53,7 +48,7 @@ namespace
    * @returns value is the data loaded from state.
    */
   template<typename BUFFER>
-  long loadLong(const BUFFER & state, size_t offset)
+  long loadLong(BUFFER const & state, size_t offset)
   {
     long result
       = ((state[offset    ] & 0xFF) << 24)
@@ -109,11 +104,10 @@ namespace
      CORBA::COMPLETED_NO);                                         \
     }
 
-
 //////////////////////////////////////////////////
 // class FT_TestReplica_i construction/destruction
 
-FT_TestReplica_i::FT_TestReplica_i (FT_ReplicaFactory_i * factory, const char * name, unsigned long factory_id)
+FT_TestReplica_i::FT_TestReplica_i (FT_ReplicaFactory_i * factory, char const *name, unsigned long factory_id)
   : death_pending_ (FT_TEST::TestReplica::NOT_YET)
   , verbose_ (1)
   , name_ (name)
@@ -122,7 +116,7 @@ FT_TestReplica_i::FT_TestReplica_i (FT_ReplicaFactory_i * factory, const char * 
   , orb_ (0)
   , poa_ (0)
   , object_id_ (0)
-  , name_persistent_storage (0)
+  , name_persistent_storage (nullptr)
 {
 //  cout << name_.c_str() << '@' << this->factory_->location() << '#' << this->factory_id_ << " Construct" << endl;
 }
@@ -132,8 +126,7 @@ FT_TestReplica_i::~FT_TestReplica_i ()
 //  cout << name_.c_str() << '@' << this->factory_->location() << '#' << this->factory_id_ << " Destruct" << endl;
 }
 
-
-void FT_TestReplica_i::suicide(const char * note)
+void FT_TestReplica_i::suicide(char const *note)
 {
   ACE_OS::fprintf (stdout, "%s@%s#%lu Simulate FAULT_CODE fault: %s\n",
                    name_.c_str(), this->factory_->location(), this->factory_id_, note);
@@ -145,11 +138,10 @@ void FT_TestReplica_i::suicide(const char * note)
 /////////////////////////////////////////////////////
 // class FT_TestReplica_i public, non-CORBA interface
 
-
 //static
-const char * FT_TestReplica_i::repository_id()
+char const *FT_TestReplica_i::repository_id()
 {
-  const char * id =
+  char const *id =
     FT_TEST::_tc_TestReplica->id();
 
   return id;
@@ -164,7 +156,7 @@ FT_TestReplica_i::parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 //static
-const char *
+char const *
 FT_TestReplica_i::usage_options()
 {
   return "";
@@ -185,13 +177,12 @@ PortableServer::ObjectId FT_TestReplica_i::object_id()const
   return this->object_id_.in();
 }
 
-
 /**
  * Initialize this object.
  * @param orbManager our ORB -- we keep var to it.
  * @return zero for success; nonzero is process return code for failure.
  */
-int FT_TestReplica_i::init (CORBA::ORB_var & orb, const ACE_TCHAR* file_persistent)
+int FT_TestReplica_i::init (CORBA::ORB_var & orb, ACE_TCHAR const *file_persistent)
 {
   this->orb_ = orb;
 
@@ -202,14 +193,15 @@ int FT_TestReplica_i::init (CORBA::ORB_var & orb, const ACE_TCHAR* file_persiste
     this->orb_->resolve_initial_references (TAO_OBJID_ROOTPOA);
 
   if (CORBA::is_nil (poa_object.in ()))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
+                        -1);
+    }
 
   // Get the POA object.
   this->poa_ =
     PortableServer::POA::_narrow (poa_object.in ());
-
 
   if (CORBA::is_nil(this->poa_.in ()))
   {
@@ -222,7 +214,6 @@ int FT_TestReplica_i::init (CORBA::ORB_var & orb, const ACE_TCHAR* file_persiste
     this->poa_->the_POAManager ();
 
   poa_manager->activate ();
-
 
   // Register with the POA.
 
@@ -242,7 +233,6 @@ int FT_TestReplica_i::fini ()
 {
   return 0;
 }
-
 
 /////////////////////////////////////////////////////
 // class FT_TestReplica_i:  PullMonitorable interface
@@ -272,7 +262,7 @@ FT::State * FT_TestReplica_i::get_update ()
   return vState._retn();
 }
 
-void FT_TestReplica_i::set_update (const FT::State & s)
+void FT_TestReplica_i::set_update (FT::State const & s)
 {
 #if defined(FT_TEST_LACKS_UPDATE)
   throw FT::InvalidUpdate ();
@@ -300,7 +290,7 @@ void FT_TestReplica_i::set_update (const FT::State & s)
 #endif // FT_TEST_LACKS_STATE
 }
 
-void FT_TestReplica_i::set_state (const FT::State & s)
+void FT_TestReplica_i::set_state (FT::State const & s)
 {
 #if defined(FT_TEST_LACKS_STATE)
   throw FT::InvalidState ();
@@ -313,10 +303,9 @@ void FT_TestReplica_i::set_state (const FT::State & s)
 }
 
 void FT_TestReplica_i::tao_update_object_group (
-    const char * iogr,
+    char const *iogr,
     PortableGroup::ObjectGroupRefVersion version,
-    CORBA::Boolean is_primary
-  )
+    CORBA::Boolean is_primary)
 {
   ACE_UNUSED_ARG (iogr);
   ACE_UNUSED_ARG (version);
@@ -414,13 +403,12 @@ void FT_TestReplica_i::request_quit()
   this->death_pending_ = FT_TEST::TestReplica::WHILE_IDLE;
 }
 
-
 void FT_TestReplica_i::store(long counter)
 {
-  FILE * f = ACE_OS::fopen(this->name_persistent_storage, "w");
-  if(f != 0)
+  FILE *f = ACE_OS::fopen(this->name_persistent_storage, "w");
+  if (f != nullptr)
   {
-    unsigned char* buffer = 0;
+    unsigned char* buffer {};
     ACE_NEW (buffer, unsigned char [sizeof(long)]);
     storeLong(buffer, 0, counter);
     ACE_OS::fwrite(buffer, 1, sizeof(long), f);
@@ -438,8 +426,8 @@ void FT_TestReplica_i::store(long counter)
 long FT_TestReplica_i::load ()
 {
   long counter = 0;
-  FILE * f = ACE_OS::fopen(this->name_persistent_storage,"r");
-  if(f != 0)
+  FILE *f = ACE_OS::fopen(this->name_persistent_storage, "r");
+  if (f != nullptr)
   {
     unsigned char buffer[sizeof(long)];
     ACE_OS::fread(buffer, 1, sizeof(long), f);

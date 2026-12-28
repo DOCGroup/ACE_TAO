@@ -31,12 +31,12 @@ void Simple_i::callback_object (Callback_ptr cb)
 
 void Simple_i::shutdown ()
 {
-  CORBA::Boolean wait = false;
+  CORBA::Boolean const wait = false;
   orb_->shutdown(wait);
 }
 
 int
-Simple_i::call_client()
+Simple_i::call_client ()
 {
   if (ready_for_callback_) {
     ready_for_callback_ = 0;

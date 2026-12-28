@@ -15,9 +15,11 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class Logging_Handler
 {
 protected:
-  ACE_FILE_IO &log_file_; // Reference to a log file.
+  /// Reference to a log file.
+  ACE_FILE_IO &log_file_;
 
-  ACE_SOCK_Stream logging_peer_; // Connected to the client.
+  /// Connection to the client.
+  ACE_SOCK_Stream logging_peer_;
 
 public:
   // Initialization and termination methods.
@@ -26,7 +28,7 @@ public:
                    ACE_HANDLE handle): log_file_ (log_file)
   { logging_peer_.set_handle (handle); }
   Logging_Handler (ACE_FILE_IO &log_file,
-                   const ACE_SOCK_Stream &logging_peer)
+                   ACE_SOCK_Stream const &logging_peer)
     : log_file_ (log_file), logging_peer_ (logging_peer) {}
   int close () { return logging_peer_.close (); }
 
@@ -42,11 +44,11 @@ public:
   // Returns length of record written on success, or -1 on failure.
   int write_log_record (ACE_Message_Block *log_record);
 
-  // Log one record by calling <recv_log_record> and
-  // <write_log_record>.  Returns 0 on success and -1 on failure.
+  /// Log one record by calling @c recv_log_record and
+  /// @c write_log_record.  Returns 0 on success and -1 on failure.
   int log_record ();
 
-  // Accessor method.
+  /// Accessor method.
   ACE_SOCK_Stream &peer () { return logging_peer_; }
 };
 

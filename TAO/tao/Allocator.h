@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Allocator.h
- *
+ *  @file Allocator.h
  *  @author Johnny Willemsen (jwillemsen@remedy.nl)
  */
-//=============================================================================
 
 #ifndef TAO_ALLOCATOR_H
 #define TAO_ALLOCATOR_H
@@ -34,7 +29,7 @@ namespace TAO
   class TAO_Allocator
   {
   public:
-    virtual ~TAO_Allocator () {}
+    virtual ~TAO_Allocator () = default;
 
     virtual handler_type *allocate () = 0;
     virtual void release (handler_type *ptr) = 0;

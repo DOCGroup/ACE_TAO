@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_errno.h
- *
- *  system error numbers
- *
+ *  @file os_errno.h
+ *  @brief system error numbers
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_ERRNO_H
 #define ACE_OS_INCLUDE_OS_ERRNO_H

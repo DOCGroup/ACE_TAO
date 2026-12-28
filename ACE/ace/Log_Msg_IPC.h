@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Log_Msg_IPC.h
- *
+ *  @file Log_Msg_IPC.h
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
-//=============================================================================
 
 #ifndef ACE_LOG_MSG_LOGGER_H
 #define ACE_LOG_MSG_LOGGER_H
@@ -26,9 +21,9 @@
 #if (ACE_HAS_STREAM_LOG_MSG_IPC == 1)
 # include "ace/SPIPE_Connector.h"
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
-typedef ACE_SPIPE_Stream ACE_LOG_MSG_IPC_STREAM;
-typedef ACE_SPIPE_Connector ACE_LOG_MSG_IPC_CONNECTOR;
-typedef ACE_SPIPE_Addr ACE_LOG_MSG_IPC_ADDR;
+using ACE_LOG_MSG_IPC_STREAM = ACE_SPIPE_Stream;
+using ACE_LOG_MSG_IPC_CONNECTOR = ACE_SPIPE_Connector;
+using ACE_LOG_MSG_IPC_ADDR = ACE_SPIPE_Addr;
 ACE_END_VERSIONED_NAMESPACE_DECL
 #else
 # include "ace/SOCK_Connector.h"
@@ -49,14 +44,12 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Log_Msg_IPC : public ACE_Log_Msg_Backend
 {
 public:
-  /// Constructor
   ACE_Log_Msg_IPC () = default;
 
-  /// Destructor
   ~ACE_Log_Msg_IPC () override;
 
   /// Open a new connection
-  int open (const ACE_TCHAR *logger_key) override;
+  int open (ACE_TCHAR const *logger_key) override;
 
   /**
    * Reset the backend.  When changing the logging destination the

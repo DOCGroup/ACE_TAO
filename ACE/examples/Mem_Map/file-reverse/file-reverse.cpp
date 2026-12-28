@@ -6,9 +6,8 @@
 #include "ace/Log_Msg.h"
 #include "ace/Truncate.h"
 
-
 static void
-putline (const char *s)
+putline (char const *s)
 {
   while (putchar (*s++) != '\n')
     continue;
@@ -19,7 +18,9 @@ print_array_in_reverse (char *array,
                         int size)
 {
   if (size <= 0)
+  {
     return;
+  }
 
   size--;
 
@@ -39,19 +40,23 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
   ACE_LOG_MSG->open (argv[0]);
 
   if (argc != 2)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        "usage: %n file\n"),
                       -1);
+  }
 
   ACE_Mem_Map mmap;
 
   if (mmap.map (argv[1], static_cast<size_t> (-1), O_RDWR) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        "%n: %p\n",
                        "mmap"),
                       -1);
+  }
 
-  print_array_in_reverse ((char *) mmap.addr (),
+  print_array_in_reverse (static_cast<char *> (mmap.addr ()),
                           ACE_Utils::truncate_cast<int> (mmap.size ()));
   return 0;
 }

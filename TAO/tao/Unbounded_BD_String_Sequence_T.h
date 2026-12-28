@@ -2,9 +2,7 @@
 #define guard_unbounded_bd_string_sequence_hpp
 /**
  * @file
- *
  * @brief Implement unbounded sequences for bounded strings and wide-strings.
- *
  * @author Vladimir Zykov
  */
 #include "tao/Unbounded_Basic_String_Sequence_T.h"
@@ -32,6 +30,10 @@ public:
       CORBA::Boolean release)
     : unbounded_basic_string_sequence<charT>(maximum, length, data, release)
   {}
+  unbounded_bd_string_sequence (unbounded_bd_string_sequence const &) = default;
+  unbounded_bd_string_sequence (unbounded_bd_string_sequence &&) = default;
+  unbounded_bd_string_sequence &operator= (unbounded_bd_string_sequence const &) = default;
+  unbounded_bd_string_sequence &operator= (unbounded_bd_string_sequence &&) = default;
 
   inline CORBA::ULong bd_string_maximum() const
   {

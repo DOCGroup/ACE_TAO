@@ -8,40 +8,35 @@ int runStatic(CORBA::ORB_ptr orb)
 {
   try
     {
-        CORBA::Object_var obj =
-          orb->resolve_initial_references("DynAnyFactory");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("DynAnyFactory");
 
-        DynamicAny::DynAnyFactory_var dfact =
-          DynamicAny::DynAnyFactory::_narrow(obj.in ());
+        DynamicAny::DynAnyFactory_var const dfact = DynamicAny::DynAnyFactory::_narrow (obj.in ());
 
-        if (CORBA::is_nil (dfact.in ()))
-          {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Nil dynamic any factory after narrow\n"),
-                              -1);
-          }
+      if (CORBA::is_nil (dfact.in ()))
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Nil dynamic any factory after narrow\n"),
+                            -1);
+        }
 
-        DynamicAny::DynAny_var dany =
-           dfact->create_dyn_any_from_type_code(DynAnyTest::_tc_EventData);
+      DynamicAny::DynAny_var const dany = dfact->create_dyn_any_from_type_code (DynAnyTest::_tc_EventData);
 
-        DynamicAny::DynUnion_var dunion =
-          DynamicAny::DynUnion::_narrow(dany.in ());
+        DynamicAny::DynUnion_var const dunion = DynamicAny::DynUnion::_narrow (dany.in ());
 
-        DynamicAny::DynAny_var disc = dunion->get_discriminator();
+        DynamicAny::DynAny_var const disc = dunion->get_discriminator ();
 
-        DynamicAny::DynEnum_var denum =
-          DynamicAny::DynEnum::_narrow(disc.in ());
+        DynamicAny::DynEnum_var const denum = DynamicAny::DynEnum::_narrow (disc.in ());
 
-        if (CORBA::is_nil (denum.in ()))
-          {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Nil dynamic enum after narrow\n"),
-                              -1);
-          }
+      if (CORBA::is_nil (denum.in ()))
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Nil dynamic enum after narrow\n"),
+                            -1);
+        }
 
-        ACE_DEBUG ((LM_DEBUG, "Static Test Passed\n"));
+      ACE_DEBUG ((LM_DEBUG, "Static Test Passed\n"));
     }
-  catch (const CORBA::Exception & ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("runStatic");
       return -1;
@@ -56,14 +51,14 @@ int runDynamic(CORBA::ORB_ptr orb)
 {
   try
     {
-        // Create typecode for EventKind.
+      // Create typecode for EventKind.
 
-        CORBA::EnumMemberSeq eseq;
+      CORBA::EnumMemberSeq eseq {};
 
-        eseq.length(2);
+      eseq.length (2);
 
-        eseq[0] = CORBA::string_dup("ALARM_EVENT");
-        eseq[1] = CORBA::string_dup("LOG_EVENT");
+      eseq[0] = CORBA::string_dup ("ALARM_EVENT");
+      eseq[1] = CORBA::string_dup ("LOG_EVENT");
 
         CORBA::TypeCode_var eventKindTc;
 
@@ -76,18 +71,18 @@ int runDynamic(CORBA::ORB_ptr orb)
         CORBA::Any label;
         CORBA::UnionMemberSeq useq;
 
-        useq.length(2);
+        useq.length (2);
 
         label <<= DynAnyTest::ALARM_EVENT;
-        useq[0].name = CORBA::string_dup("ev_data");
+        useq[0].name = CORBA::string_dup ("ev_data");
         useq[0].label = label;
-        useq[0].type = CORBA::TypeCode::_duplicate(CORBA::_tc_any);
+        useq[0].type = CORBA::TypeCode::_duplicate (CORBA::_tc_any);
         useq[0].type_def = CORBA::IDLType::_nil ();
 
         label <<= DynAnyTest::LOG_EVENT;
-        useq[1].name = CORBA::string_dup("ev_desc");
+        useq[1].name = CORBA::string_dup ("ev_desc");
         useq[1].label = label;
-        useq[1].type = CORBA::TypeCode::_duplicate(CORBA::_tc_string);
+        useq[1].type = CORBA::TypeCode::_duplicate (CORBA::_tc_string);
         useq[1].type_def = CORBA::IDLType::_nil ();
 
         CORBA::TypeCode_var eventDataTc;
@@ -102,7 +97,7 @@ int runDynamic(CORBA::ORB_ptr orb)
         CORBA::Object_var obj = orb->resolve_initial_references("DynAnyFactory");
 
         DynamicAny::DynAnyFactory_var dfact =
-                    DynamicAny::DynAnyFactory::_narrow(obj.in ());
+                    DynamicAny::DynAnyFactory::_narrow (obj.in ());
 
         if (CORBA::is_nil (dfact.in ()))
           {
@@ -112,30 +107,29 @@ int runDynamic(CORBA::ORB_ptr orb)
           }
 
         DynamicAny::DynAny_var dany =
-                    dfact->create_dyn_any_from_type_code(eventDataTc.in ());
+                    dfact->create_dyn_any_from_type_code (eventDataTc.in ());
 
         DynamicAny::DynUnion_var dunion =
-          DynamicAny::DynUnion::_narrow(dany.in ());
+          DynamicAny::DynUnion::_narrow (dany.in ());
 
         DynamicAny::DynAny_var disc = dunion->get_discriminator();
 
-        DynamicAny::DynEnum_var denum =
-          DynamicAny::DynEnum::_narrow(disc.in ());
+        DynamicAny::DynEnum_var const denum = DynamicAny::DynEnum::_narrow (disc.in ());
 
-        // This fails. The type of discriminator is ulong
-        if (CORBA::is_nil (denum.in ()))
-          {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Nil dynamic enum after narrow\n"),
-                              -1);
-          }
+      // This fails. The type of discriminator is ulong
+      if (CORBA::is_nil (denum.in ()))
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Nil dynamic enum after narrow\n"),
+                            -1);
+        }
 
-        ACE_DEBUG ((LM_DEBUG, "Dynamic Test Passed\n"));
+      ACE_DEBUG ((LM_DEBUG, "Dynamic Test Passed\n"));
 
-        denum->destroy();
-        dunion->destroy();
+      denum->destroy ();
+      dunion->destroy ();
     }
-  catch (const CORBA::Exception & ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Dynamic Test Failed with exception");
     }
@@ -146,7 +140,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (runStatic(orb.in()) != 0)
         return -1;
@@ -154,7 +148,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (runDynamic(orb.in()) != 0)
         return -1;
   }
-  catch (const CORBA::Exception & ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Tests failed with exception");
       return 1;

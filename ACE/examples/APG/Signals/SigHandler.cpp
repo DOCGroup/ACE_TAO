@@ -2,6 +2,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/Signal.h"
 #include "ace/Sig_Handler.h"
+#include <memory>
 
 // Listing 1 code/ch11
 class MySignalHandler : public ACE_Event_Handler
@@ -9,10 +10,13 @@ class MySignalHandler : public ACE_Event_Handler
 public:
   MySignalHandler (int signum) : signum_(signum)
   { }
+  ~MySignalHandler() override = default;
+  MySignalHandler (MySignalHandler const &) = delete;
+  MySignalHandler (MySignalHandler &&) = delete;
+  MySignalHandler &operator= (MySignalHandler const &) = delete;
+  MySignalHandler &operator= (MySignalHandler &&) = delete;
 
-  virtual ~MySignalHandler() = default;
-
-  virtual int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0)
+  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override
   {
     ACE_TRACE ("MySignalHandler::handle_signal");
 
@@ -32,8 +36,8 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 {
   MySignalHandler h1 (SIGUSR1), h2 (SIGUSR2);
   ACE_Sig_Handler handler;
-  handler.register_handler (SIGUSR1, &h1);
-  handler.register_handler (SIGUSR2, &h2);
+  handler.register_handler (SIGUSR1, std::addressof (h1));
+  handler.register_handler (SIGUSR2, std::addressof (h2));
 
   ACE_OS::kill (ACE_OS::getpid (), SIGUSR1);
   ACE_OS::kill (ACE_OS::getpid (), SIGUSR2);
@@ -42,7 +46,9 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   while ((time = ACE_OS::sleep (time)) == -1)
     {
       if (errno == EINTR)
-        continue;
+        {
+          continue;
+        }
       else
         {
           ACE_ERROR_RETURN ((LM_ERROR,

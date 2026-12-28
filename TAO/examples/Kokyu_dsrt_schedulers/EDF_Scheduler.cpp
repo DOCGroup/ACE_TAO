@@ -1,4 +1,5 @@
 #include "EDF_Scheduler.h"
+#include <cstring>
 #include "Kokyu_qosC.h"
 #include "utils.h"
 #include "tao/RTScheduling/Request_Interceptor.h"
@@ -19,7 +20,7 @@ EDF_Sched_Param_Policy::value ()
 }
 
 void
-EDF_Sched_Param_Policy::value (const EDF_Scheduling::SchedulingParameter& value)
+EDF_Sched_Param_Policy::value (EDF_Scheduling::SchedulingParameter const & value)
 {
   this->value_ = value;
 }
@@ -73,9 +74,7 @@ EDF_Scheduler::EDF_Scheduler (CORBA::ORB_ptr orb,
   codec_ = codec_factory->create_codec (encoding);
 }
 
-EDF_Scheduler::~EDF_Scheduler ()
-{
-}
+EDF_Scheduler::~EDF_Scheduler () = default;
 
 void
 EDF_Scheduler::shutdown ()
@@ -86,7 +85,7 @@ EDF_Scheduler::shutdown ()
 }
 
 EDF_Scheduling::SchedulingParameterPolicy_ptr
-EDF_Scheduler::create_scheduling_parameter (const EDF_Scheduling::SchedulingParameter & value)
+EDF_Scheduler::create_scheduling_parameter (EDF_Scheduling::SchedulingParameter const & value)
 {
   /* MEASURE: Time to create scheduling parameter */
   DSUI_EVENT_LOG (EDF_SCHED_FAM, CREATE_SCHED_PARAM, 0, 0, 0);
@@ -105,10 +104,9 @@ EDF_Scheduler::create_scheduling_parameter (const EDF_Scheduling::SchedulingPara
   return sched_param_policy;
 }
 
-
 void
-EDF_Scheduler::begin_new_scheduling_segment (const RTScheduling::Current::IdType &guid,
-                                             const char *,
+EDF_Scheduler::begin_new_scheduling_segment (RTScheduling::Current::IdType const &guid,
+                                             char const *,
                                              CORBA::Policy_ptr sched_policy,
                                              CORBA::Policy_ptr)
 {
@@ -144,10 +142,9 @@ EDF_Scheduler::begin_new_scheduling_segment (const RTScheduling::Current::IdType
 #endif
 }
 
-
 void
-EDF_Scheduler::begin_nested_scheduling_segment (const RTScheduling::Current::IdType &guid,
-                                                const char *name,
+EDF_Scheduler::begin_nested_scheduling_segment (RTScheduling::Current::IdType const &guid,
+                                                char const *name,
                                                 CORBA::Policy_ptr sched_param,
                                                 CORBA::Policy_ptr implicit_sched_param)
 {
@@ -163,8 +160,8 @@ EDF_Scheduler::begin_nested_scheduling_segment (const RTScheduling::Current::IdT
 }
 
 void
-EDF_Scheduler::update_scheduling_segment (const RTScheduling::Current::IdType& guid,
-                                          const char* name,
+EDF_Scheduler::update_scheduling_segment (RTScheduling::Current::IdType const & guid,
+                                          char const *name,
                                           CORBA::Policy_ptr sched_policy,
                                           CORBA::Policy_ptr implicit_sched_param)
 {
@@ -194,8 +191,8 @@ EDF_Scheduler::update_scheduling_segment (const RTScheduling::Current::IdType& g
 }
 
 void
-EDF_Scheduler::end_scheduling_segment (const RTScheduling::Current::IdType &guid,
-                                       const char *)
+EDF_Scheduler::end_scheduling_segment (RTScheduling::Current::IdType const &guid,
+                                       char const *)
 {
   int int_guid;
   ACE_OS::memcpy (&int_guid,
@@ -210,8 +207,8 @@ EDF_Scheduler::end_scheduling_segment (const RTScheduling::Current::IdType &guid
 }
 
 void
-EDF_Scheduler::end_nested_scheduling_segment (const RTScheduling::Current::IdType & guid,
-                                              const char *,
+EDF_Scheduler::end_nested_scheduling_segment (RTScheduling::Current::IdType const & guid,
+                                              char const *,
                                               CORBA::Policy_ptr)
 {
   int int_guid;
@@ -220,7 +217,6 @@ EDF_Scheduler::end_nested_scheduling_segment (const RTScheduling::Current::IdTyp
                   guid.length ());
   DSUI_EVENT_LOG (EDF_SCHED_FAM, END_NESTED_SCHED_SEGMENT, int_guid, 0, 0);
 }
-
 
 void
 EDF_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
@@ -330,17 +326,15 @@ EDF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr ri,
                                 CORBA::Policy_out sched_param_out,
                                 CORBA::Policy_out /*implicit_sched_param_out*/)
 {
-  Kokyu::Svc_Ctxt_DSRT_QoS* sc_qos_ptr;
+  Kokyu::Svc_Ctxt_DSRT_QoS* sc_qos_ptr {};
   RTScheduling::Current::IdType guid;
   int int_guid;
 
   DSUI_EVENT_LOG (EDF_SCHED_FAM, ENTER_SERVER_SCHED_TIME, 0, 0, 0);
 
-
 #ifdef KOKYU_DSRT_LOGGING
   ACE_DEBUG ((LM_DEBUG, "(%t|%T):entered EDF_Scheduler::receive_request\n"));
 #endif
-
 
   CORBA::String_var operation = ri->operation ();
 
@@ -354,8 +348,10 @@ EDF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr ri,
   // Ignore the "_is_a" operation since it may have been invoked
   // locally on the server side as a side effect of another call,
   // meaning that the client hasn't added the service context yet.
-  if (ACE_OS::strcmp ("_is_a", operation.in ()) == 0)
-    return;
+  if (std::strcmp ("_is_a", operation.in ()) == 0)
+    {
+      return;
+    }
 
   IOP::ServiceContext_var sc =
     ri->get_request_service_context (Server_Interceptor::SchedulingInfo);
@@ -488,7 +484,6 @@ EDF_Scheduler::send_reply (PortableInterceptor::ServerRequestInfo_ptr ri)
   IOP::ServiceContext sc;
   sc.context_id = Server_Interceptor::SchedulingInfo;
 
-
   CORBA::Long importance;
   TimeBase::TimeT deadline;
 
@@ -517,7 +512,6 @@ EDF_Scheduler::send_reply (PortableInterceptor::ServerRequestInfo_ptr ri)
         EDF_Scheduling::SchedulingParameterPolicy::_narrow (sched_policy);
       EDF_Scheduling::SchedulingParameter_var sched_param = sched_param_policy->value ();
 
-
       sc_qos.guid.length (guid->length ());
       guid_copy (sc_qos.guid, guid.in ());
 
@@ -533,7 +527,7 @@ EDF_Scheduler::send_reply (PortableInterceptor::ServerRequestInfo_ptr ri)
       sc.context_data = cdtmp.in ();
 
       // Add this context to the service context list.
-      ri->add_reply_service_context (sc, 1);
+      ri->add_reply_service_context (sc, true);
 
 #ifdef KOKYU_DSRT_LOGGING
       ACE_DEBUG ((LM_DEBUG, "(%t|%T):reply sc added\n"));
@@ -622,7 +616,7 @@ EDF_Scheduler::receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri)
 
       //Don't store in a _var, since >>= returns a pointer to an internal buffer
       //and we are not supposed to free it.
-      Kokyu::Svc_Ctxt_DSRT_QoS* sc_qos_ptr;
+      Kokyu::Svc_Ctxt_DSRT_QoS* sc_qos_ptr {};
       CORBA::Any sc_qos_as_any;
       CORBA::Any_var scqostmp = codec_->decode (oc_seq);
       sc_qos_as_any = scqostmp.in ();
@@ -669,7 +663,7 @@ EDF_Scheduler::receive_other (PortableInterceptor::ClientRequestInfo_ptr ri)
 }
 
 void
-EDF_Scheduler::cancel (const RTScheduling::Current::IdType &)
+EDF_Scheduler::cancel (RTScheduling::Current::IdType const &)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
@@ -681,7 +675,7 @@ EDF_Scheduler::scheduling_policies ()
 }
 
 void
-EDF_Scheduler::scheduling_policies (const CORBA::PolicyList &)
+EDF_Scheduler::scheduling_policies (CORBA::PolicyList const &)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
@@ -699,7 +693,7 @@ EDF_Scheduler::scheduling_discipline_name ()
 }
 
 RTScheduling::ResourceManager_ptr
-EDF_Scheduler::create_resource_manager (const char *,
+EDF_Scheduler::create_resource_manager (char const *,
                                         CORBA::Policy_ptr)
 {
   throw CORBA::NO_IMPLEMENT ();
@@ -707,7 +701,7 @@ EDF_Scheduler::create_resource_manager (const char *,
 
 void
 EDF_Scheduler::set_scheduling_parameter (PortableServer::Servant &,
-                                         const char *,
+                                         char const *,
                                          CORBA::Policy_ptr)
 {
   throw CORBA::NO_IMPLEMENT ();

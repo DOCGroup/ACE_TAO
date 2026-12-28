@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    TypeCode_Case_T.h
- *
- *  Header file for @c TAO::TypeCode::Case_T template.
- *
+ *  @file TypeCode_Case_T.h
+ *  @brief Header file for @c TAO::TypeCode::Case_T template.
  *  @author Ossama Othman
  */
-//=============================================================================
 
 #ifndef TAO_TYPECODE_CASE_T_H
 #define TAO_TYPECODE_CASE_T_H
@@ -85,17 +79,15 @@ namespace TAO
     class Case_T : public Case<StringType, TypeCodeType>
     {
     public:
-      /// Constructor.
       Case_T (DiscriminatorType member_label,
               char const * member_name,
               TypeCodeType member_type);
 
-      /// Constructor.
       /**
        * Constructor only used in the dynamically constructed @c union
        * @c TypeCode case.
        */
-      Case_T (DiscriminatorType member_label);
+      explicit Case_T (DiscriminatorType member_label);
 
       /**
        * @name @c TAO::TypeCode::Case Methods
@@ -105,13 +97,13 @@ namespace TAO
        *
        * @see @c TAO::TypeCode::Case
        */
-      //@{
-      Case<StringType, TypeCodeType> * clone () const;
-      virtual CORBA::Any * label () const;
-      virtual bool marshal_label (TAO_OutputCDR & cdr) const;
-      virtual bool equal_label (CORBA::ULong index,
-                                CORBA::TypeCode_ptr tc) const;
-      //@}
+      /// @{
+      Case<StringType, TypeCodeType> * clone () const override;
+      CORBA::Any * label () const override;
+      bool marshal_label (TAO_OutputCDR & cdr) const override;
+      bool equal_label (CORBA::ULong index,
+                        CORBA::TypeCode_ptr tc) const override;
+      /// @}
 
     private:
       /// IDL @c union case/member label value.

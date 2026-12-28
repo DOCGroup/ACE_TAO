@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Locator_Options.h
- *
+ *  @file Locator_Options.h
  *  @brief  Definition of the Options class for the Implementation Repository.
- *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef LOCATOR_OPTIONS_H
 #define LOCATOR_OPTIONS_H
@@ -54,7 +48,7 @@ public:
   unsigned int debug () const;
 
   /// Returns the file where the IOR should be stored.
-  const ACE_TString& ior_filename () const;
+  ACE_TString const& ior_filename () const;
 
   /// Will we listen for multicast location requests?
   bool multicast () const;
@@ -64,11 +58,11 @@ public:
 
   int save_registry_options();
 
-  const char* cmdline() const;
+  char const *cmdline() const;
 
   /// File that contains the activator related information
   /// that the persistent locator has to save.
-  const ACE_TString& persist_file_name() const;
+  ACE_TString const& persist_file_name() const;
 
   /// Do we allow modifications to the servers?
   bool readonly () const;
@@ -100,9 +94,9 @@ public:
   /// rules, all registered servers.
   bool ping_external () const;
 
-  /// If the server hasn't been verified for a while, then we'll
-  /// ping it. Note : No timers are currently used. We simply ping()
-  /// during indirect invocations, if this interval has elapsed.
+  /// If the server hasn't been verified for a while, then we'll ping it.
+  /// @note No timers are currently used. We simply ping() during indirect
+  /// invocations if this interval has elapsed.
   ACE_Time_Value ping_interval () const;
 
   /// When pinging, this is the timeout
@@ -121,7 +115,7 @@ public:
   enum ImrType { BACKUP_IMR, PRIMARY_IMR, STANDALONE_IMR };
   ImrType imr_type() const;
 
-  const ACE_CString &ft_endpoint () const;
+  ACE_CString const &ft_endpoint () const;
 
   ACE_Time_Value ft_update_delay () const;
 
@@ -133,7 +127,7 @@ private:
   void print_usage () const;
 
   /// Run a service command.
-  int run_service_command (const ACE_TString& cmdline);
+  int run_service_command (ACE_TString const& cmdline);
 
   int load_registry_options();
 
@@ -141,22 +135,22 @@ private:
   RepoMode repo_mode_;
 
   /// Do we clear out the repository on load
-  bool erase_repo_;
+  bool erase_repo_ {};
 
   /// Debug level.
-  unsigned int debug_;
+  unsigned int debug_ {};
 
   /// File where the IOR of the server object is stored.
   ACE_TString ior_output_file_;
 
   /// Will we listen for multicast location requests?
-  bool multicast_;
+  bool multicast_ {};
 
   /// Are we running as a service?
-  bool service_;
+  bool service_ {};
 
   /// Should the ImR ping servers not started using the ImR?
-  bool ping_external_;
+  bool ping_external_ {};
 
   /// The amount of time between successive "are you started yet?" pings.
   ACE_Time_Value ping_interval_;
@@ -168,7 +162,7 @@ private:
   ACE_Time_Value startup_timeout_;
 
   /// Can the server_repository be modified?
-  bool readonly_;
+  bool readonly_ {};
 
   /// SC_NONE, SC_INSTALL, SC_REMOVE, ...
   SERVICE_COMMAND service_command_;
@@ -181,12 +175,12 @@ private:
 
   /// Should check the server address and remove previous server if
   /// the address is reused.
-  bool unregister_if_address_reused_;
+  bool unregister_if_address_reused_ {};
 
   /// If enabled, use a global start count and lock access to the
   /// server without user intervention. Otherwise start count is reset
   /// for every start request
-  bool lockout_;
+  bool lockout_ {};
 
   /// The type of ImR Locator this is.
   ImrType imr_type_;
@@ -196,13 +190,13 @@ private:
   /// that since doing so may break existing installations. There is
   /// no command line option for this yet, but I want to preserve the
   /// framework for future use.
-  bool throw_shutdown_exceptions_;
+  bool throw_shutdown_exceptions_ {};
 
-  LiveCheck *pinger_;
+  LiveCheck *pinger_ {};
 
   ACE_CString ft_endpoint_;
 
-  ACE_Time_Value ft_update_delay_;
+  ACE_Time_Value ft_update_delay_ {};
 };
 
 #endif

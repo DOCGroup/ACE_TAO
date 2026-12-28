@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #ifndef STUBFAULTNOTIFIER_H_
 #define STUBFAULTNOTIFIER_H_
 
@@ -28,14 +27,8 @@ class  StubFaultNotifier : public virtual POA_FT::FaultNotifier
   //////////////////////
   // non-CORBA interface
 public:
-  /**
-   * Default constructor.
-   */
   StubFaultNotifier ();
 
-  /**
-   * Virtual destructor.
-   */
   virtual ~StubFaultNotifier ();
 
   /**
@@ -56,7 +49,7 @@ public:
   /**
    * Return a string to identify this object for logging/console message purposes.
    */
-  const ACE_TCHAR * identity () const;
+  ACE_TCHAR const *identity () const;
 
   /**
    * idle time activity.
@@ -66,10 +59,9 @@ public:
   int idle(int &result);
 
   // override virtuals
-::PortableServer::POA_ptr _default_POA ();
+  ::PortableServer::POA_ptr _default_POA () override;
 
   PortableServer::ObjectId objectId()const;
-
 
   /**
    * Clean house for process shut down.
@@ -79,30 +71,27 @@ public:
   ////////////////////////////////
   // CORBA interface FaultNotifier
 
+  void push_structured_fault (
+      const CosNotification::StructuredEvent & event) override;
 
-  virtual void push_structured_fault (
-      const CosNotification::StructuredEvent & event);
+  void push_sequence_fault (CosNotification::EventBatch const &events) override;
 
-  virtual void push_sequence_fault (
-    const CosNotification::EventBatch & events);
+  ::CosNotifyFilter::Filter_ptr create_subscription_filter (char const *constraint_grammar) override;
 
-  virtual ::CosNotifyFilter::Filter_ptr create_subscription_filter (
-    const char * constraint_grammar);
-
-  virtual FT::FaultNotifier::ConsumerId connect_structured_fault_consumer (
+  FT::FaultNotifier::ConsumerId connect_structured_fault_consumer (
     CosNotifyComm::StructuredPushConsumer_ptr push_consumer,
-    CosNotifyFilter::Filter_ptr filter);
+    CosNotifyFilter::Filter_ptr filter) override;
 
-  virtual FT::FaultNotifier::ConsumerId connect_sequence_fault_consumer (
+  FT::FaultNotifier::ConsumerId connect_sequence_fault_consumer (
     CosNotifyComm::SequencePushConsumer_ptr push_consumer,
-    CosNotifyFilter::Filter_ptr filter);
+    CosNotifyFilter::Filter_ptr filter) override;
 
-  virtual void disconnect_consumer (
-    FT::FaultNotifier::ConsumerId connection);
+  void disconnect_consumer (
+    FT::FaultNotifier::ConsumerId connection) override;
 
   //////////////////////////////////////////
   // CORBA interface PullMonitorable methods
-  virtual CORBA::Boolean is_alive ();
+  CORBA::Boolean is_alive () override;
 
   /////////////////
   // Implementation
@@ -135,19 +124,19 @@ private:
   /**
    * A file to which the factory's IOR should be written.
    */
-  const ACE_TCHAR * ior_output_file_;
+  ACE_TCHAR const *ior_output_file_;
 
   /**
    * A file from which the detector's IOR should be read.
    */
-  const ACE_TCHAR * detector_ior_;
+  ACE_TCHAR const *detector_ior_;
 
   ::FT::FaultDetectorFactory_var factory_;
 
   /**
    * A collection of files containing replica IORs
    */
-  ACE_Vector < const char * > iorReplicaFiles_;
+  ACE_Vector < char const * > iorReplicaFiles_;
 
 
   ACE_Vector < FT::PullMonitorable_var > replicas_;

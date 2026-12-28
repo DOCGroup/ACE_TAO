@@ -7,6 +7,7 @@
 #include "tao/debug.h"
 #include "tao/ORB_Constants.h"
 
+#include <cstdio>
 #include <memory>
 #include "ace/Reverse_Lock_T.h"
 
@@ -16,7 +17,6 @@ TAO_PG_ObjectGroupManager::TAO_PG_ObjectGroupManager ()
   : poa_ (),
     object_group_map_ (TAO_PG_MAX_OBJECT_GROUPS),
     location_map_ (TAO_PG_MAX_LOCATIONS),
-    generic_factory_ (0),
     lock_ ()
 {
 }
@@ -45,9 +45,9 @@ TAO_PG_ObjectGroupManager::~TAO_PG_ObjectGroupManager ()
 PortableGroup::ObjectGroup_ptr
 TAO_PG_ObjectGroupManager::create_member (
     PortableGroup::ObjectGroup_ptr /* object_group */,
-    const PortableGroup::Location & /* the_location */,
-    const char * /* type_id */,
-    const PortableGroup::Criteria & /* the_criteria */)
+    PortableGroup::Location const & /* the_location */,
+    char const * /* type_id */,
+    PortableGroup::Criteria const & /* the_criteria */)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
@@ -55,11 +55,13 @@ TAO_PG_ObjectGroupManager::create_member (
 PortableGroup::ObjectGroup_ptr
 TAO_PG_ObjectGroupManager::add_member (
     PortableGroup::ObjectGroup_ptr object_group,
-    const PortableGroup::Location & the_location,
+    PortableGroup::Location const & the_location,
     CORBA::Object_ptr member)
 {
   if (CORBA::is_nil (member))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                     guard,
@@ -68,7 +70,7 @@ TAO_PG_ObjectGroupManager::add_member (
 
   // Verify that the member's RepositoryId matches the object group's
   // type ID.
-  const CORBA::Boolean check_type_id = 1;
+  CORBA::Boolean const check_type_id = true;
 
   return this->add_member_i (object_group,
                              the_location,
@@ -76,17 +78,18 @@ TAO_PG_ObjectGroupManager::add_member (
                              check_type_id);
 }
 
-
 PortableGroup::ObjectGroup_ptr
 TAO_PG_ObjectGroupManager::_tao_add_member (
     PortableGroup::ObjectGroup_ptr object_group,
-    const PortableGroup::Location & the_location,
+    PortableGroup::Location const & the_location,
     CORBA::Object_ptr member,
-    const char * type_id,
-    const CORBA::Boolean propagate_member_already_present)
+    char const * type_id,
+    CORBA::Boolean const propagate_member_already_present)
 {
   if (CORBA::is_nil (member))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                     guard,
@@ -98,25 +101,29 @@ TAO_PG_ObjectGroupManager::_tao_add_member (
   try
     {
       // TypeId already checked by GenericFactory.
-      const CORBA::Boolean check_type_id = 0;
+      CORBA::Boolean const check_type_id = false;
 
       new_group = this->add_member_i (object_group,
                                       the_location,
                                       member,
                                       check_type_id);
     }
-  catch (const PortableGroup::ObjectGroupNotFound&)
+  catch (PortableGroup::ObjectGroupNotFound const &)
     {
       throw CORBA::INTERNAL ();
     }
-  catch (const PortableGroup::MemberAlreadyPresent&)
+  catch (PortableGroup::MemberAlreadyPresent const &)
     {
       if (propagate_member_already_present)
-        throw;
+        {
+          throw;
+        }
       else
-        throw CORBA::INTERNAL ();
+        {
+          throw CORBA::INTERNAL ();
+        }
     }
-  catch (const PortableGroup::ObjectNotAdded&)
+  catch (PortableGroup::ObjectNotAdded const &)
     {
       throw PortableGroup::NoFactory (the_location, type_id);
     }
@@ -127,9 +134,9 @@ TAO_PG_ObjectGroupManager::_tao_add_member (
 PortableGroup::ObjectGroup_ptr
 TAO_PG_ObjectGroupManager::add_member_i (
     PortableGroup::ObjectGroup_ptr object_group,
-    const PortableGroup::Location & the_location,
+    PortableGroup::Location const & the_location,
     CORBA::Object_ptr member,
-    const CORBA::Boolean check_type_id)
+    CORBA::Boolean const check_type_id)
 {
   TAO_PG_ObjectGroup_Map_Entry * group_entry =
     this->get_group_entry (object_group);
@@ -149,10 +156,12 @@ TAO_PG_ObjectGroupManager::add_member_i (
         }
     }
 
-  TAO_PG_ObjectGroup_Array * groups = 0;
+  TAO_PG_ObjectGroup_Array * groups {};
   if (this->location_map_.find (the_location, groups) == 0
       && this->member_already_present (*groups, group_entry))
+  {
     throw PortableGroup::MemberAlreadyPresent ();
+  }
 
   TAO_PG_MemberInfo member_info;
   member_info.group    = PortableGroup::ObjectGroup::_duplicate (object_group);
@@ -160,7 +169,7 @@ TAO_PG_ObjectGroupManager::add_member_i (
   member_info.location = the_location;
   member_info.is_alive = true;
 
-  if (groups == 0)
+  if (groups == nullptr)
     {
       ACE_NEW_THROW_EX (groups,
                         TAO_PG_ObjectGroup_Array,
@@ -191,7 +200,9 @@ TAO_PG_ObjectGroupManager::add_member_i (
   // Don't bother checking for duplicates since a check is already
   // performed when binding to the location map above.
   if (group_entry->member_infos.insert_tail (member_info) != 0)
+  {
     throw PortableGroup::ObjectNotAdded ();
+  }
 
   return PortableGroup::ObjectGroup::_duplicate (object_group);
 }
@@ -199,16 +210,18 @@ TAO_PG_ObjectGroupManager::add_member_i (
 PortableGroup::ObjectGroup_ptr
 TAO_PG_ObjectGroupManager::remove_member (
     PortableGroup::ObjectGroup_ptr object_group,
-    const PortableGroup::Location & the_location)
+    PortableGroup::Location const & the_location)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->lock_, 0);
 
   TAO_PG_ObjectGroup_Map_Entry * group_entry =
     this->get_group_entry (object_group);
 
-  TAO_PG_ObjectGroup_Array * groups = 0;
+  TAO_PG_ObjectGroup_Array * groups {};
   if (this->location_map_.find (the_location, groups) != 0)
+  {
     throw PortableGroup::ObjectGroupNotFound ();
+  }
 
   // Multiple members from different object groups may reside at the
   // same location.  Iterate through the list to attempt to find a
@@ -216,7 +229,9 @@ TAO_PG_ObjectGroupManager::remove_member (
   int to_be_removed = this->get_object_group_position (*groups, group_entry);
 
   if (to_be_removed == -1)
+  {
     throw PortableGroup::ObjectGroupNotFound ();
+  }
 
   // remove the element from the array and resize the array.
   this->remove_entry_from_groups (to_be_removed, groups);
@@ -229,13 +244,13 @@ TAO_PG_ObjectGroupManager::remove_member (
        iter != end;
        ++iter)
     {
-      const TAO_PG_MemberInfo & info = *iter;
+      TAO_PG_MemberInfo const & info = *iter;
 
       if (info.location == the_location)
         {
           // Give the GenericFactory a chance to delete a member if
           // its membership is under infrastructure control.
-          if (this->generic_factory_)
+          if (this->generic_factory_ != nullptr)
             {
               CORBA::ULong group_id = group_entry->group_id;
               // Release the lock during the factory delete_member()
@@ -254,7 +269,7 @@ TAO_PG_ObjectGroupManager::remove_member (
 
           if (member_infos.remove (info) == 0)
             {
-              if (this->generic_factory_)
+              if (this->generic_factory_ != nullptr)
                 {
                   this->generic_factory_->check_minimum_number_members (
                     object_group,
@@ -265,13 +280,14 @@ TAO_PG_ObjectGroupManager::remove_member (
               return PortableGroup::ObjectGroup::_duplicate (object_group);
             }
           else
+          {
             break;
+          }
         }
     }
 
   throw PortableGroup::MemberNotFound ();
 }
-
 
 PortableGroup::Locations *
 TAO_PG_ObjectGroupManager::locations_of_members (
@@ -282,7 +298,7 @@ TAO_PG_ObjectGroupManager::locations_of_members (
   TAO_PG_ObjectGroup_Map_Entry * group_entry =
     this->get_group_entry (object_group);
 
-  PortableGroup::Locations *temp = 0;
+  PortableGroup::Locations *temp {};
   ACE_NEW_THROW_EX (temp,
                     PortableGroup::Locations,
                     CORBA::NO_MEMORY (
@@ -295,7 +311,7 @@ TAO_PG_ObjectGroupManager::locations_of_members (
 
   TAO_PG_MemberInfo_Set & member_infos = group_entry->member_infos;
 
-  CORBA::ULong loc = 0;
+  CORBA::ULong loc {};
   TAO_PG_MemberInfo_Set::iterator end = member_infos.end ();
 
   for (TAO_PG_MemberInfo_Set::iterator i = member_infos.begin ();
@@ -315,10 +331,9 @@ TAO_PG_ObjectGroupManager::locations_of_members (
   return locations._retn ();
 }
 
-
 PortableGroup::ObjectGroups *
 TAO_PG_ObjectGroupManager::groups_at_location (
-    const PortableGroup::Location & the_location)
+    PortableGroup::Location const & the_location)
 {
   PortableGroup::ObjectGroups * ogs;
   ACE_NEW_THROW_EX (ogs,
@@ -329,14 +344,14 @@ TAO_PG_ObjectGroupManager::groups_at_location (
 
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->lock_, 0);
 
-  TAO_PG_ObjectGroup_Array * groups = 0;
+  TAO_PG_ObjectGroup_Array * groups {};
   if (this->location_map_.find (the_location, groups) == 0)
     {
-      CORBA::ULong len = static_cast<CORBA::ULong> (groups->size ());
+      CORBA::ULong const len = static_cast<CORBA::ULong> (groups->size ());
 
       ogs->length (len);
 
-      for (CORBA::ULong i = 0; i < len; ++i)
+      for (CORBA::ULong i {}; i < len; ++i)
         {
           object_groups[i] =
             PortableGroup::ObjectGroup::_duplicate (
@@ -359,8 +374,10 @@ TAO_PG_ObjectGroupManager::get_object_group_id (
   TAO_PG_ObjectGroup_Map_Entry * entry =
     this->get_group_entry (object_group);
 
-  if (entry == 0)
+  if (entry == nullptr)
+  {
     throw CORBA::INTERNAL ();
+  }
 
   // Only the lower 32 bits of the 64 bit PortableGroup::ObjectGroupId
   // are ever used.
@@ -371,7 +388,7 @@ PortableGroup::ObjectGroup_ptr
 TAO_PG_ObjectGroupManager::get_object_group_ref (
     PortableGroup::ObjectGroup_ptr object_group)
 {
-  TAO_PG_ObjectGroup_Map_Entry * entry = 0;
+  TAO_PG_ObjectGroup_Map_Entry * entry {};
 
   {
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
@@ -379,12 +396,13 @@ TAO_PG_ObjectGroupManager::get_object_group_ref (
                       this->lock_,
                       PortableGroup::ObjectGroup::_nil ());
 
-
     entry = this->get_group_entry (object_group);
   }
 
-  if (entry == 0)
+  if (entry == nullptr)
+  {
     throw CORBA::INTERNAL ();
+  }
 
   // This implementation does not change the object group reference.
   return PortableGroup::ObjectGroup::_duplicate (object_group);
@@ -393,7 +411,7 @@ TAO_PG_ObjectGroupManager::get_object_group_ref (
 CORBA::Object_ptr
 TAO_PG_ObjectGroupManager::get_member_ref (
     PortableGroup::ObjectGroup_ptr object_group,
-    const PortableGroup::Location & loc)
+    PortableGroup::Location const & loc)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                     guard,
@@ -407,7 +425,7 @@ TAO_PG_ObjectGroupManager::get_member_ref (
   // of an object group (and hence the member) at a given location,
   // instead of existence of a member at a given location.
 
-  TAO_PG_ObjectGroup_Array * groups = 0;
+  TAO_PG_ObjectGroup_Array * groups {};
   if (this->location_map_.find (loc, groups) == 0
       && this->member_already_present (*groups, group_entry))
     {
@@ -423,7 +441,9 @@ TAO_PG_ObjectGroupManager::get_member_ref (
            i != end;
            ++i)
         if ((*i).location == loc)
+        {
           return CORBA::Object::_duplicate ((*i).member.in ());
+        }
     }
 
   // No member of the given object group is present at the given
@@ -432,30 +452,36 @@ TAO_PG_ObjectGroupManager::get_member_ref (
 }
 
 PortableGroup::ObjectGroup_ptr
-TAO_PG_ObjectGroupManager::get_object_group_ref_from_id (
-        PortableGroup::ObjectGroupId group_id
-      )
+TAO_PG_ObjectGroupManager::get_object_group_ref_from_id (PortableGroup::ObjectGroupId group_id)
 {
   //@@ If we change the PG's concept of ObjectGroupId from
   // PortableServer::ObjectId to PortableGroup::ObjectGroupId, can
   // just call TAO_PG_ObjectGroupManager::object_group() here.
 
-  TAO_PG_ObjectGroup_Map_Entry * group_entry = 0;
+  // The map is keyed by the decimal ObjectId generated from the
+  // 32-bit FactoryCreationId.
+  char object_id_string[14] {};
+  std::sprintf (object_id_string,
+                "%ul",
+                ACE_U64_TO_U32 (group_id));
+  PortableServer::ObjectId_var oid =
+    PortableServer::string_to_ObjectId (object_id_string);
+
+  TAO_PG_ObjectGroup_Map_Entry * group_entry {};
   {
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                       guard,
                       this->lock_,
                       PortableGroup::ObjectGroup::_nil ());
 
-    if (this->object_group_map_.find (ACE_U64_TO_U32 (group_id),
-                                      group_entry)
+    if (this->object_group_map_.find (oid.in (), group_entry)
          != 0)
       {
         throw PortableGroup::ObjectGroupNotFound ();
       }
   }
 
-  if (group_entry == 0)
+  if (group_entry == nullptr)
     {
       throw CORBA::INTERNAL ();
     }
@@ -467,12 +493,14 @@ TAO_PG_ObjectGroupManager::get_object_group_ref_from_id (
 PortableGroup::ObjectGroup_ptr
 TAO_PG_ObjectGroupManager::create_object_group (
   CORBA::ULong group_id,
-  const PortableServer::ObjectId &oid,
-  const char * type_id,
-  const PortableGroup::Criteria & the_criteria)
+  PortableServer::ObjectId const & oid,
+  char const * type_id,
+  PortableGroup::Criteria const & the_criteria)
 {
   if (CORBA::is_nil (this->poa_.in ()))
+  {
     throw CORBA::INTERNAL ();
+  }
 
   // Create a reference for the ObjectGroup corresponding to the
   // RepositoryId of the object being created.
@@ -480,7 +508,7 @@ TAO_PG_ObjectGroupManager::create_object_group (
     this->poa_->create_reference_with_id (oid,
                                           type_id);
 
-  TAO_PG_ObjectGroup_Map_Entry * group_entry = 0;
+  TAO_PG_ObjectGroup_Map_Entry * group_entry {};
   ACE_NEW_THROW_EX (group_entry,
                     TAO_PG_ObjectGroup_Map_Entry,
                     CORBA::NO_MEMORY (
@@ -501,7 +529,7 @@ TAO_PG_ObjectGroupManager::create_object_group (
 
   CORBA::ULong len = the_criteria.length ();
   group_entry->properties.length (len);
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
     group_entry->properties[i] = the_criteria[i];
 
   {
@@ -511,7 +539,9 @@ TAO_PG_ObjectGroupManager::create_object_group (
                       0);
 
     if (this->object_group_map_.bind (oid, group_entry) != 0)
+    {
       throw PortableGroup::ObjectNotCreated ();
+    }
   }
 
   (void) safe_group_entry.release ();
@@ -521,13 +551,15 @@ TAO_PG_ObjectGroupManager::create_object_group (
 
 void
 TAO_PG_ObjectGroupManager::destroy_object_group (
-  const PortableServer::ObjectId & oid)
+  PortableServer::ObjectId const & oid)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->lock_);
 
-  TAO_PG_ObjectGroup_Map_Entry * group_entry = 0;
+  TAO_PG_ObjectGroup_Map_Entry * group_entry {};
   if (this->object_group_map_.unbind (oid, group_entry) != 0)
+  {
     throw PortableGroup::ObjectNotFound ();
+  }
 
   // Must remove entries for group in location_map_ or they
   // will be accessed in later lookups.
@@ -553,19 +585,23 @@ TAO_PG_ObjectGroupManager::type_id (
 }
 
 PortableGroup::ObjectGroup_ptr
-TAO_PG_ObjectGroupManager::object_group (const PortableServer::ObjectId & oid)
+TAO_PG_ObjectGroupManager::object_group (PortableServer::ObjectId const & oid)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                     guard,
                     this->lock_,
                     PortableGroup::ObjectGroup::_nil ());
 
-  TAO_PG_ObjectGroup_Map_Entry * group_entry = 0;
+  TAO_PG_ObjectGroup_Map_Entry * group_entry {};
   if (this->object_group_map_.find (oid, group_entry) == 0)
-    return
-      PortableGroup::ObjectGroup::_duplicate (group_entry->object_group.in ());
+    {
+      return
+        PortableGroup::ObjectGroup::_duplicate (group_entry->object_group.in ());
+    }
   else
-    return PortableGroup::ObjectGroup::_nil ();
+    {
+      return PortableGroup::ObjectGroup::_nil ();
+    }
 }
 
 CORBA::ULong
@@ -589,12 +625,11 @@ TAO_PG_ObjectGroupManager::poa (PortableServer::POA_ptr p)
   this->poa_ = PortableServer::POA::_duplicate (p);
 }
 
-
 PortableGroup::Properties *
 TAO_PG_ObjectGroupManager::get_properties (
     PortableGroup::ObjectGroup_ptr object_group)
 {
-  PortableGroup::Properties * properties = 0;
+  PortableGroup::Properties * properties {};
   ACE_NEW_THROW_EX (properties,
                     PortableGroup::Properties,
                     CORBA::NO_MEMORY (
@@ -625,45 +660,53 @@ TAO_PG_ObjectGroupManager::get_group_entry (
     CORBA::Object_ptr object_group)
 {
   if (CORBA::is_nil (this->poa_.in ()))
+  {
     throw CORBA::INTERNAL ();
+  }
 
   PortableServer::ObjectId_var oid;
   try
     {
       oid = this->poa_->reference_to_id (object_group);
     }
-  catch (const PortableServer::POA::WrongAdapter& ex)
+  catch (PortableServer::POA::WrongAdapter const & ex)
     {
       if (TAO_debug_level > 0)
+      {
         ex._tao_print_exception ("TAO_PG (%P|%t) Unexpected exception\n");
+      }
 
       throw CORBA::INTERNAL ();
     }
-  catch (const PortableServer::POA::WrongPolicy& ex)
+  catch (PortableServer::POA::WrongPolicy const & ex)
     {
       if (TAO_debug_level > 0)
+      {
         ex._tao_print_exception ("TAO_PG (%P|%t) Unexpected exception\n");
+      }
 
       throw CORBA::INTERNAL ();
     }
 
-  TAO_PG_ObjectGroup_Map_Entry * group_entry = 0;
+  TAO_PG_ObjectGroup_Map_Entry * group_entry {};
   if (this->object_group_map_.find (oid.in (), group_entry) != 0)
+  {
     throw PortableGroup::ObjectGroupNotFound ();
+  }
 
   return group_entry;
 }
 
 CORBA::Boolean
 TAO_PG_ObjectGroupManager::member_already_present (
-  const TAO_PG_ObjectGroup_Array &groups,
+  TAO_PG_ObjectGroup_Array const & groups,
   TAO_PG_ObjectGroup_Map_Entry * group_entry)
 {
   // Multiple members from different object groups may reside at the
   // same location.  Iterate through the list to attempt to find a
   // match.
-  size_t len = groups.size ();
-  for (size_t i = 0; i < len; ++i)
+  size_t const len = groups.size ();
+  for (size_t i {}; i < len; ++i)
     {
       // It should be enough just to compare the group_entry pointers,
       // but that seems brittle.  Better to check a controlled value,
@@ -672,25 +715,24 @@ TAO_PG_ObjectGroupManager::member_already_present (
         {
           // Member with given type ID exists at the given
           // location.
-          return 1;
+          return true;
         }
     }
 
   // No member with given type ID present at the given location.
-  return 0;
+  return false;
 }
-
 
 int
 TAO_PG_ObjectGroupManager::get_object_group_position (
-  const TAO_PG_ObjectGroup_Array &groups,
+  TAO_PG_ObjectGroup_Array const & groups,
   TAO_PG_ObjectGroup_Map_Entry * group_entry)
 {
   // Multiple members from different object groups may reside at the
   // same location.  Iterate through the list to attempt to find a
   // match.
-  size_t len = groups.size ();
-  for (size_t i = 0; i < len; ++i)
+  size_t const len = groups.size ();
+  for (size_t i {}; i < len; ++i)
     {
       // It should be enough just to compare the group_entry pointers,
       // but that seems brittle.  Better to check a controlled value,
@@ -716,7 +758,9 @@ TAO_PG_ObjectGroupManager::valid_type_id (
   // @todo Strategize this -- e.g. strict type checking.
 
   if (CORBA::is_nil (member))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   // Before we can use this code, i.e. the reverse lock, the
   // TAO_PG_ObjectGroup_Entry should be made so that it is reference
@@ -731,7 +775,7 @@ TAO_PG_ObjectGroupManager::valid_type_id (
   CORBA::String_var type_id =
     CORBA::string_dup (group_entry->type_id.in ());
 
-  CORBA::Boolean right_type_id = 0;
+  CORBA::Boolean right_type_id {};
   {
     // Release the lock during the type_id check.  No need to block
     // other threads during the invocation.
@@ -775,17 +819,19 @@ TAO_PG_ObjectGroupManager::remove_group_from_location_map (
 
     // Now that we have a location, we must find the groups at that
     // location and remove this group from them
-    TAO_PG_ObjectGroup_Array * groups = 0;
+    TAO_PG_ObjectGroup_Array * groups {};
     if (this->location_map_.find (loc, groups) == 0)
       {
         int to_be_removed = this->get_object_group_position (*groups,
                                                              group_entry);
         if (TAO_debug_level > 8)
-          ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) TAO_PG_ObjectGroupManager::")
-                      ACE_TEXT ("remove_group_from_location_map -")
-                      ACE_TEXT ("Found group at location: %s, position %i, size = %i\n"),
-                      loc[0].id.in (), to_be_removed, groups->size ()));
+          {
+            ORBSVCS_DEBUG ((LM_DEBUG,
+                        ACE_TEXT ("(%P|%t) TAO_PG_ObjectGroupManager::")
+                        ACE_TEXT ("remove_group_from_location_map -")
+                        ACE_TEXT ("Found group at location: %s, position %i, size = %i\n"),
+                        loc[0].id.in (), to_be_removed, groups->size ()));
+          }
         // Dont need to destroy the entry. Just need to remove it from the
         // Groups Array.
         this->remove_entry_from_groups (to_be_removed, groups);
@@ -833,19 +879,20 @@ TAO_PG_ObjectGroupManager::generic_factory (
   this->generic_factory_ = generic_factory;
 }
 
-
 size_t
 TAO_PG_ObjectGroupManager::member_count (
-    const PortableServer::ObjectId & oid,
+    PortableServer::ObjectId const & oid,
     bool is_alive)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->lock_, 0);
 
-  TAO_PG_ObjectGroup_Map_Entry * group_entry = 0;
+  TAO_PG_ObjectGroup_Map_Entry * group_entry {};
   if (this->object_group_map_.find (oid, group_entry) != 0)
+  {
     throw PortableGroup::ObjectGroupNotFound ();
+  }
 
-  int count = 0;
+  int count {};
   TAO_PG_MemberInfo_Set & member_infos = group_entry->member_infos;
 
   TAO_PG_MemberInfo_Set::iterator end = member_infos.end ();
@@ -863,17 +910,18 @@ TAO_PG_ObjectGroupManager::member_count (
   return count;
 }
 
-
 bool
 TAO_PG_ObjectGroupManager::is_alive (
-    const PortableServer::ObjectId & oid,
+    PortableServer::ObjectId const & oid,
     CORBA::Object_ptr member)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->lock_, 0);
 
-  TAO_PG_ObjectGroup_Map_Entry * group_entry = 0;
+  TAO_PG_ObjectGroup_Map_Entry * group_entry {};
   if (this->object_group_map_.find (oid, group_entry) != 0)
+  {
     throw PortableGroup::ObjectGroupNotFound ();
+  }
 
   TAO_PG_MemberInfo_Set & member_infos = group_entry->member_infos;
 
@@ -891,7 +939,6 @@ TAO_PG_ObjectGroupManager::is_alive (
 
   throw PortableGroup::MemberNotFound ();
 }
-
 
 void TAO_PG_ObjectGroupManager::remove_inactive_members ()
 {
@@ -932,7 +979,7 @@ TAO_PG_ObjectGroupManager::get_members (bool is_alive)
       {
         if ((*i).is_alive == is_alive)
         {
-          if (members.insert_tail (*i) !=0)
+          if (members.insert_tail (*i) != 0)
           {
             throw CORBA::INTERNAL ();
           }
@@ -945,12 +992,13 @@ TAO_PG_ObjectGroupManager::get_members (bool is_alive)
 }
 
 void
-TAO_PG_ObjectGroupManager::validate_members (CORBA::ORB_ptr orb,
-                                             const TimeBase::TimeT& timeout)
+TAO_PG_ObjectGroupManager::validate_members (CORBA::ORB_ptr orb, TimeBase::TimeT const & timeout)
 {
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-      ACE_TEXT ("(%P|%t)TAO_PG_ObjectGroupManager::validate_members start\n")));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%P|%t)TAO_PG_ObjectGroupManager::validate_members start\n")));
+    }
 
   /// Get list of active member info.
   TAO_PG_MemberInfo_Set active_members = this->get_members (true);
@@ -964,7 +1012,7 @@ TAO_PG_ObjectGroupManager::validate_members (CORBA::ORB_ptr orb,
   {
     if (! this->ping (orb, (*j).member, timeout))
     {
-      if (inactive_members.insert_tail (*j) !=0)
+      if (inactive_members.insert_tail (*j) != 0)
       {
         throw CORBA::INTERNAL ();
       }
@@ -986,7 +1034,9 @@ TAO_PG_ObjectGroupManager::validate_members (CORBA::ORB_ptr orb,
         ++j)
       {
         if ((*j) == (*i))
+        {
           (*j).is_alive = false;
+        }
       }
     }
 
@@ -995,18 +1045,20 @@ TAO_PG_ObjectGroupManager::validate_members (CORBA::ORB_ptr orb,
   }
 
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-      ACE_TEXT ("(%P|%t)TAO_PG_ObjectGroupManager::validate_members end\n")));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%P|%t)TAO_PG_ObjectGroupManager::validate_members end\n")));
+    }
 }
 
 bool
-TAO_PG_ObjectGroupManager::ping (CORBA::ORB_ptr orb,
-                                 CORBA::Object_var& obj,
-                                 const TimeBase::TimeT& tt)
+TAO_PG_ObjectGroupManager::ping (CORBA::ORB_ptr orb, CORBA::Object_var& obj, TimeBase::TimeT const & tt)
 {
   bool status = true;
   if (CORBA::is_nil (obj.in ()))
+  {
     throw CORBA::OBJECT_NOT_EXIST ();
+  }
 
   // The ping() is used by LoadBalancer which may use RW strategy.
   // The validate thread invokes the _non_existent call to members
@@ -1030,20 +1082,20 @@ TAO_PG_ObjectGroupManager::ping (CORBA::ORB_ptr orb,
                                 CORBA::ADD_OVERRIDE);
 
   // Clean up the policy that was allocated in the try/catch
-  for (CORBA::ULong i = 0; i < policy_list.length (); i++)
+  for (CORBA::ULong i {}; i < policy_list.length (); i++)
     policy_list[i]->destroy ();
 
   try {
     status = ! rtt_obj->_non_existent ();
   }
-  catch (const CORBA::TIMEOUT& ex)
+  catch (CORBA::TIMEOUT const & ex)
   {
     if (TAO_debug_level > 8)
     {
       ex._tao_print_exception ("TAO_PG_ObjectGroupManager::ping");
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
   {
     if (TAO_debug_level > 8)
     {
@@ -1055,6 +1107,5 @@ TAO_PG_ObjectGroupManager::ping (CORBA::ORB_ptr orb,
 
   return status;
 }
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL

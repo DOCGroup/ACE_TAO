@@ -1,14 +1,9 @@
-// -*- C++ -*-
-//=============================================================================
 /**
- *  @file   Forwarder.h
- *
+ *  @file Forwarder.h
  *  @brief  This class implements ImR's forwarding ServantLocator
- *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  *  @author Priyanka Gontla <pgontla@doc.ece.uci.edu>
  */
-//=============================================================================
 
 #ifndef IMR_FORWARDER_H
 #define IMR_FORWARDER_H
@@ -29,7 +24,6 @@
 
 class ImR_Locator_i;
 
-//----------------------------------------------------------------------------
 /**
  * @class ImR_DSI_ReplyHandler
  *
@@ -43,22 +37,22 @@ class ImR_Locator_i;
 // forward declare the types used to manage AMH/DSI coupling
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_AMH_DSI_Response_Handler;
-typedef TAO_AMH_DSI_Response_Handler * TAO_AMH_DSI_Response_Handler_ptr;
+using TAO_AMH_DSI_Response_Handler_ptr = TAO_AMH_DSI_Response_Handler*;
 class TAO_AMH_DSI_Response_Handler_var;
 TAO_END_VERSIONED_NAMESPACE_DECL
 
 class ImR_DSI_ResponseHandler : public ImR_ResponseHandler
 {
 public:
-  ImR_DSI_ResponseHandler (const char *key,
-                        const char *server_name,
+  ImR_DSI_ResponseHandler (char const *key,
+                        char const *server_name,
                         CORBA::ORB_ptr orb,
                         TAO_AMH_DSI_Response_Handler_ptr resp);
 
-  virtual ~ImR_DSI_ResponseHandler ();
+  ~ImR_DSI_ResponseHandler () override;
 
-  void send_ior (const char *pior);
-  void send_exception (CORBA::Exception *ex);
+  void send_ior (char const* pior) override;
+  void send_exception (CORBA::Exception *ex) override;
 
 private:
   void invoke_excep_i (CORBA::Exception *ex);
@@ -69,8 +63,6 @@ private:
   TAO_AMH_DSI_Response_Handler_var resp_;
 };
 
-
-//---------------------------------------------------------------------------
 /**
  * @class ImR_Forwarder
  *
@@ -85,15 +77,15 @@ class Locator_Export ImR_DSI_Forwarder : public virtual TAO_DynamicImplementatio
 {
 public:
   ImR_DSI_Forwarder (ImR_Locator_i& imr_impl);
-  virtual ~ImR_DSI_Forwarder ();
+  ~ImR_DSI_Forwarder () override;
 
-  virtual void _dispatch (TAO_ServerRequest& request,
-                          TAO::Portable_Server::Servant_Upcall *context);
+  void _dispatch (TAO_ServerRequest& request,
+                  TAO::Portable_Server::Servant_Upcall *context) override;
 
-  void invoke (CORBA::ServerRequest_ptr request);
+  void invoke (CORBA::ServerRequest_ptr request) override;
 
-  char * _primary_interface(const PortableServer::ObjectId&,
-                            PortableServer::POA_ptr);
+  char* _primary_interface (PortableServer::ObjectId const&,
+                            PortableServer::POA_ptr) override;
 
   void invoke (CORBA::ServerRequest_ptr request,
                TAO_AMH_DSI_Response_Handler_ptr rh);
@@ -101,7 +93,6 @@ public:
   void invoke_get_interface(CORBA::ServerRequest_ptr request);
 
   void invoke_primary_interface(CORBA::ServerRequest_ptr request);
-
 
   void init(CORBA::ORB_ptr orb);
 
@@ -115,6 +106,5 @@ private:
   /// Variable to save the ORB reference passed to the constr.
   CORBA::ORB_ptr orb_;
 };
-
 
 #endif /* IMR_FORWARDER_H */

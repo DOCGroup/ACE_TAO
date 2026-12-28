@@ -1,5 +1,3 @@
-
-
 Test cases for the HTTP Tunneling Bidirectional Protocol. For more
 information on the protocol itself, refer to protocols/ace/HTBP/README.
 These tests are adaptations of essential ACE SOCK tests, with the minimal

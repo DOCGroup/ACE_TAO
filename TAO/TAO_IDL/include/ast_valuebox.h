@@ -6,22 +6,23 @@
 class TAO_IDL_FE_Export AST_ValueBox :  public virtual AST_ConcreteType
 {
 public:
+  AST_ValueBox () = delete;
+  AST_ValueBox (AST_ValueBox const &) = delete;
+  AST_ValueBox (AST_ValueBox &&) = delete;
+  AST_ValueBox &operator= (AST_ValueBox const &) = delete;
+  AST_ValueBox &operator= (AST_ValueBox &&) = delete;
   AST_ValueBox (UTL_ScopedName *n,
                 AST_Type       *boxed_type);
-
-  virtual ~AST_ValueBox ();
+  ~AST_ValueBox () override;
 
   // Data Accessors.
   AST_Type            *boxed_type () const;
 
-  // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &o);
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
-  // Cleanup.
-  virtual void destroy ();
+  void destroy () override;
 
   static AST_Decl::NodeType const NT;
 

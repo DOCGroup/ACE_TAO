@@ -3,11 +3,10 @@
 #include "ace/SString.h"
 #include "tao/Exception.h"
 
-
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  ACE_LOG_MSG->priority_mask(LM_TRACE     |
+  ACE_LOG_MSG->priority_mask (LM_TRACE     |
                              LM_DEBUG     |
                              LM_INFO      |
                              LM_NOTICE    |
@@ -18,7 +17,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                              LM_EMERGENCY,
                              ACE_Log_Msg::PROCESS);
 
-
   ClientApp app;
 
   try
@@ -26,13 +24,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     int ret = app.run(argc,argv);
     return ret == 1 ? 0 : ret;
   }
-  catch (const CORBA::Exception& ex)
-  {
-     ex._tao_print_exception ("Caught exception:");
-  }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception ("Caught exception:");
+    }
   catch (...)
   {
-    ACE_ERROR((LM_ERROR,
+    ACE_ERROR ((LM_ERROR,
                "(%P|%t) Unknown (...) exception caught in main() "
                "for ClientApp\n"));
   }

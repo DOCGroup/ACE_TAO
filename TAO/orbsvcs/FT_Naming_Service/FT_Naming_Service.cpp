@@ -8,7 +8,6 @@
 #include "ace/Argv_Type_Converter.h"
 #include "ace/Task.h"
 
-// Default Constructor.
 TAO_FT_Naming_Service::TAO_FT_Naming_Service ()
   : time_ (0),
     num_threads_ (1)
@@ -16,17 +15,16 @@ TAO_FT_Naming_Service::TAO_FT_Naming_Service ()
 }
 
 // Constructor taking command-line arguments.
-TAO_FT_Naming_Service::TAO_FT_Naming_Service (int argc, ACE_TCHAR* argv[])
+TAO_FT_Naming_Service::TAO_FT_Naming_Service (int argc, ACE_TCHAR * argv[])
   : time_ (0),
     num_threads_ (1)
 {
   this->init (argc, argv);
 }
 
-
 // Initialize the state of the TAO_FT_Naming_Service object
 int
-TAO_FT_Naming_Service::init (int argc, ACE_TCHAR* argv[])
+TAO_FT_Naming_Service::init (int argc, ACE_TCHAR * argv[])
 {
   try
     {
@@ -49,9 +47,11 @@ TAO_FT_Naming_Service::init (int argc, ACE_TCHAR* argv[])
                                                                 this->orb_.in ());
 
       if (result == -1)
+      {
         return result;
+      }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("TAO_FT_Naming_Service::init");
       return -1;
@@ -61,10 +61,10 @@ TAO_FT_Naming_Service::init (int argc, ACE_TCHAR* argv[])
 }
 
 int
-TAO_FT_Naming_Service::parse_args (int &argc, ACE_TCHAR* argv[])
+TAO_FT_Naming_Service::parse_args (int & argc, ACE_TCHAR * argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("-t:n:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     {
@@ -74,12 +74,14 @@ TAO_FT_Naming_Service::parse_args (int &argc, ACE_TCHAR* argv[])
           {
             int const time = ACE_OS::atoi (get_opts.opt_arg ());
             if (time >= 0)
+            {
               this->time_ = time;
+            }
 
             // Remove the option '-t' from argv []
             // to avoid any confusion that might result.
             for (int i = get_opts.opt_ind (); i != argc; ++i)
-              argv [i-2 ] = argv [i];
+              argv[i - 2] = argv[i];
 
             // Decrement the value of argc to reflect the removal
             // of '-t' option.
@@ -90,12 +92,14 @@ TAO_FT_Naming_Service::parse_args (int &argc, ACE_TCHAR* argv[])
           {
             int const nt = ACE_OS::atoi (get_opts.opt_arg ());
             if (nt >= 1)
+            {
               this->num_threads_ = nt;
+            }
 
             // Remove the option '-n' from argv []
             // to avoid any confusion that might result.
             for (int i = get_opts.opt_ind (); i != argc; ++i)
-              argv [i-2 ] = argv [i];
+              argv[i - 2] = argv[i];
 
             // Decrement the value of argc to reflect the removal
             // of '-n' option.
@@ -118,12 +122,16 @@ TAO_FT_Naming_Service::parse_args (int &argc, ACE_TCHAR* argv[])
 class ORB_Runner : public ACE_Task_Base
 {
 public:
+  ORB_Runner (ORB_Runner const &) = delete;
+  ORB_Runner (ORB_Runner &&) = delete;
+  ORB_Runner & operator= (ORB_Runner const &) = delete;
+  ORB_Runner & operator= (ORB_Runner &&) = delete;
   ORB_Runner (CORBA::ORB_ptr o, long t)
     : orb_(CORBA::ORB::_duplicate (o)),
       time_(t)
   {}
 
-  int svc ()
+  int svc () override
   {
   if (!CORBA::is_nil (orb_.in ()))
     {
@@ -138,7 +146,7 @@ public:
         }
     }
 
-  return 0;
+    return 0;
   }
 
 private:
@@ -151,7 +159,9 @@ TAO_FT_Naming_Service::run ()
 {
   ORB_Runner runner (this->orb_.in(), time_);
   if (this->num_threads_ == 1)
-    return runner.svc();
+    {
+      return runner.svc ();
+    }
   else
     {
       int grpid = runner.activate ( THR_NEW_LWP | THR_JOINABLE | THR_INHERIT_SCHED,
@@ -163,7 +173,7 @@ TAO_FT_Naming_Service::run ()
                           ACE_TEXT ("thread acitvation")));
           return -1;
         }
-      runner.wait();
+      runner.wait ();
     }
   return 0;
 }
@@ -180,7 +190,7 @@ TAO_FT_Naming_Service::shutdown ()
 int
 TAO_FT_Naming_Service::fini ()
 {
-  this->my_naming_server_.fini();
+  this->my_naming_server_.fini ();
 
   try
   {
@@ -190,7 +200,7 @@ TAO_FT_Naming_Service::fini ()
         this->orb_->destroy ();
       }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
   {
     ex._tao_print_exception ("TAO_FT_Naming_Service::fini");
     return -1;
@@ -198,7 +208,4 @@ TAO_FT_Naming_Service::fini ()
   return 0;
 }
 
-// Destructor.
-TAO_FT_Naming_Service::~TAO_FT_Naming_Service ()
-{
-}
+TAO_FT_Naming_Service::~TAO_FT_Naming_Service () = default;

@@ -10,6 +10,7 @@
 
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
+#include <cstdlib>
 
 #include "ace/Codeset_Registry.h"
 #include "ace/Log_Msg.h"
@@ -18,19 +19,24 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 
 class csdb_generator : public ACE_Codeset_Registry
 {
 public:
   csdb_generator ();
-  int read_from (const char *source);
-  int init_output (const char *srcfile);
+  csdb_generator (csdb_generator const &) = delete;
+  csdb_generator (csdb_generator &&) = delete;
+  csdb_generator &operator= (csdb_generator const &) = delete;
+  csdb_generator &operator= (csdb_generator &&) = delete;
+  int read_from (char const *source);
+  int init_output (char const *srcfile);
   int write_entry ();
-  int fini_output (const char *target);
+  int fini_output (char const *target);
   int read_line ();
-  void write_dummy_entry();
-  void fail(const char *msg);
+  void write_dummy_entry ();
+  void fail (char const *msg);
 private:
   static const char * tags_[];
   static int max_line_;
@@ -39,7 +45,7 @@ private:
   registry_entry entry_;
   int linecounter_;
   char *source_line_;
-  char *line_data_;
+  char *line_data_ {};
   ifstream *inf_;
   FILE *outf_;
   char tempfilename_[MAXPATHLEN];
@@ -47,7 +53,7 @@ private:
 };
 
 int csdb_generator::max_line_ = 1024;
-const char * csdb_generator::tags_[] = {
+char const * csdb_generator::tags_[] = {
   "start",
   "end",
   "description ",
@@ -72,7 +78,7 @@ csdb_generator::csdb_generator ()
 }
 
 void
-csdb_generator::fail (const char *msg)
+csdb_generator::fail (char const *msg)
 {
   ACE_ERROR ((LM_ERROR,"Error, line %d: %s\n",linecounter_,msg));
   ACE_OS::fclose (outf_);
@@ -81,13 +87,13 @@ csdb_generator::fail (const char *msg)
 }
 
 int
-csdb_generator::read_line()
+csdb_generator::read_line ()
 {
   inf_->getline (source_line_,max_line_);
   line_data_ = 0;
   char *cpos = ACE_OS::strchr (source_line_,'#');
-  if (cpos == 0)
-    cpos = source_line_ + ACE_OS::strlen(source_line_);
+  if (cpos == nullptr)
+    cpos = source_line_ + std::strlen(source_line_);
   while (cpos > source_line_ && ACE_OS::strchr(" \t",*(cpos - 1))) cpos--;
   *cpos = 0;
   if (cpos == source_line_)
@@ -95,17 +101,23 @@ csdb_generator::read_line()
   for (int i = 0; tags_[i]; i++)
     {
       cpos = ACE_OS::strstr (source_line_,tags_[i]);
-      if (cpos == 0) // not found
-        continue;
+      if (cpos == nullptr) // not found
+        {
+          continue;
+        }
       if (cpos > source_line_) // make sure it's first token
         {
-          char *tpos = cpos-1;
+          char *tpos = cpos - 1;
           while (tpos > source_line_ && ACE_OS::strchr(" \t",*tpos)) tpos--;
           if (tpos > source_line_)
-            continue;
+            {
+              continue;
+            }
         }
       if (i == 0 && in_entry_)
-        fail ("\"start\" encountered twice before \"end\"");
+        {
+          fail ("\"start\" encountered twice before \"end\"");
+        }
       if (i > 0 && !in_entry_)
         {
           char *emsg = new char[100];
@@ -114,7 +126,7 @@ csdb_generator::read_line()
         }
       if (i > 1)
         {
-          line_data_ = cpos + ACE_OS::strlen(tags_[i]);
+          line_data_ = cpos + std::strlen(tags_[i]);
           while (*line_data_ && ACE_OS::strchr(" \t",(*line_data_)))
             line_data_++;
         }
@@ -124,12 +136,12 @@ csdb_generator::read_line()
 }
 
 int
-csdb_generator::read_from (const char *srcfile)
+csdb_generator::read_from (char const *srcfile)
 {
   inf_ = new ifstream(srcfile);
   char *ptr;
   while (inf_->good() && !inf_->eof()) {
-    linecounter_++;
+    ++linecounter_;
     switch (read_line ()) {
     case -1: // bogus line
       fail ("unknown field tag");
@@ -137,8 +149,8 @@ csdb_generator::read_from (const char *srcfile)
     case 0: // comment or blank line
       break;
     case 1: // start
-      entry_.desc_ = 0;
-      entry_.loc_name_ = 0;
+      entry_.desc_ = nullptr;
+      entry_.loc_name_ = nullptr;
       entry_.codeset_id_ = 0;
       entry_.num_sets_ = 0;
       entry_.max_bytes_ = 0;
@@ -146,11 +158,17 @@ csdb_generator::read_from (const char *srcfile)
       break;
     case 2: // end
       if (entry_.codeset_id_ == 0)
-        fail ("entry missing rgy_value");
+        {
+          fail ("entry missing rgy_value");
+        }
       if (entry_.num_sets_ == 0)
-        fail ("entry does not include at least one char_value");
+        {
+          fail ("entry does not include at least one char_value");
+        }
       if (entry_.max_bytes_ == 0)
-        fail ("entry does not define max_bytes");
+        {
+          fail ("entry does not define max_bytes");
+        }
       write_entry ();
       delete [] const_cast<char *> (entry_.desc_);
       delete [] const_cast<char *> (entry_.loc_name_);
@@ -169,8 +187,10 @@ csdb_generator::read_from (const char *srcfile)
        break;
     case 5: // rgy_value
       if (entry_.codeset_id_ != 0)
-        fail ("duplicate rgy_value");
-      entry_.codeset_id_ = ACE_OS::strtoul(line_data_,&ptr,16);
+        {
+          fail ("duplicate rgy_value");
+        }
+      entry_.codeset_id_ = std::strtoul (line_data_, &ptr, 16);
       if (*ptr != 0 || entry_.codeset_id_ == 0)
         {
           char emsg [100];
@@ -180,13 +200,15 @@ csdb_generator::read_from (const char *srcfile)
       break;
     case 6: // char_values
       if (entry_.num_sets_ != 0)
-        fail ("duplicate char_values");
+        {
+          fail ("duplicate char_values");
+        }
       ptr = line_data_;
       do {
         if (*ptr == ':')
-          ptr++;
+          ++ptr;
         ACE_CDR::UShort tmp =
-          static_cast<ACE_CDR::UShort> (ACE_OS::strtoul(ptr,&ptr,16));
+          static_cast<ACE_CDR::UShort> (std::strtoul (ptr, &ptr, 16));
         if (*ptr != 0 && *ptr != ':')
           {
             char *emsg = new char [100];
@@ -206,9 +228,11 @@ csdb_generator::read_from (const char *srcfile)
       break;
     case 7: // max_bytes
       if (entry_.max_bytes_ != 0)
-        fail ("duplicate max_bytes");
+        {
+          fail ("duplicate max_bytes");
+        }
       entry_.max_bytes_ =
-        static_cast<ACE_CDR::UShort> (ACE_OS::strtol(line_data_,&ptr,10));
+        static_cast<ACE_CDR::UShort> (std::strtol (line_data_, &ptr, 10));
       if (*ptr != 0)
         fail ("invalid max_bytes");
       break;
@@ -218,16 +242,20 @@ csdb_generator::read_from (const char *srcfile)
 }
 
 int
-csdb_generator::init_output (const char *srcfile)
+csdb_generator::init_output (char const *srcfile)
 {
   ACE_stat buf;
-  if (ACE_OS::stat (srcfile,&buf) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,"Unable to open %s\n",srcfile),-1);
+  if (ACE_OS::stat (srcfile, &buf) != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,"Unable to open %s\n",srcfile),-1);
+    }
 
   if (ace_src_ == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,"You must first set $ACE_ROOT\n"),-1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,"You must first set $ACE_ROOT\n"),-1);
+    }
 
-  time_t now = ACE_OS::time();
+  time_t const now = ACE_OS::time ();
   if (ACE_OS::strlen(ace_src_) > 0)
     {
       ACE_OS::sprintf (tempfilename_,
@@ -240,12 +268,14 @@ csdb_generator::init_output (const char *srcfile)
     {
       ACE_OS::strcpy (tempfilename_, "csdbXXXXXX");
     }
-  ACE_HANDLE fd = ACE_OS::mkstemp (tempfilename_);
+  ACE_HANDLE const fd = ACE_OS::mkstemp (tempfilename_);
   if (fd == ACE_INVALID_HANDLE)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to open output file, %p\n",
-                       tempfilename_),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to open output file, %p\n",
+                         tempfilename_),
+                        -1);
+    }
   outf_ = ACE_OS::fdopen (fd, "w");
 
   ACE_OS::fprintf (outf_,"/*\n * Codeset registry DB, generated %s * source: %s\n",
@@ -274,16 +304,20 @@ csdb_generator::write_entry ()
                    entry_.codeset_id_,
                    entry_.num_sets_);
   for (ACE_CDR::UShort j = 0; j < entry_.num_sets_; j++)
-    if (j+1 < entry_.num_sets_)
-      ACE_OS::fprintf (outf_,"0x%04x,",entry_.char_sets_[j]);
+    if (j + 1 < entry_.num_sets_)
+      {
+        ACE_OS::fprintf (outf_,"0x%04x,",entry_.char_sets_[j]);
+      }
     else
-      ACE_OS::fprintf (outf_,"0x%04x",entry_.char_sets_[j]);
+      {
+        ACE_OS::fprintf (outf_,"0x%04x",entry_.char_sets_[j]);
+      }
   ACE_OS::fprintf (outf_,"},%d}",entry_.max_bytes_);
   return 0;
 }
 
 void
-csdb_generator::write_dummy_entry()
+csdb_generator::write_dummy_entry ()
 {
   entry_.desc_ = "No codesets defined";
   entry_.loc_name_ = "NONE";
@@ -295,12 +329,14 @@ csdb_generator::write_dummy_entry()
 }
 
 int
-csdb_generator::fini_output (const char *tgt)
+csdb_generator::fini_output (char const *tgt)
 {
   char *target = new char [ACE_OS::strlen(ace_src_) + ACE_OS::strlen(tgt) + 6];
   ACE_OS::sprintf (target,"%s/ace/%s",ace_src_,tgt);
   if (count_ == 0)
-    write_dummy_entry();
+    {
+      write_dummy_entry ();
+    }
   ACE_OS::fprintf (outf_,"\n};\n\nsize_t const ACE_Codeset_Registry::num_registry_entries_ = %d;\n\nACE_END_VERSIONED_NAMESPACE_DECL\n",count_);
   ACE_OS::fclose (outf_);
   ACE_stat buf;

@@ -2,15 +2,15 @@
         ======================================================
 
 The CosEventChannelFactory is a factory for creating COS Event
-Channels.  The ChannelFactory interface allows a client to create,
+Channels. The ChannelFactory interface allows a client to create,
 destroy and locate factories.
 
 IMPLEMENTATION
 ==============
 
 The TAO_CosEventChannelFactory_i class implements the C++ servant for
-the ChannelFactory interface.  The FactoryDriver class activates the
-ChannelFactory servant with the ORB.  During initialization the
+the ChannelFactory interface. The FactoryDriver class activates the
+ChannelFactory servant with the ORB. During initialization the
 ChannelFactory creates a child POA which is used to activate all the
 CosEC servants.The ChannelFactory uses the CosEC_ServantBase class to
 create the CosEvent Channels.
@@ -34,8 +34,8 @@ FACTORYCLIENT
 =============
 
 The factory client is a test driver for the factory. It exercises all
-the features of the factory.  A Naming Service and a factory must be
-running prior to running the factoryclient.  factoryclient does not
+the features of the factory. A Naming Service and a factory must be
+running prior to running the factoryclient. factoryclient does not
 take any command line options.
 
 AUTHOR

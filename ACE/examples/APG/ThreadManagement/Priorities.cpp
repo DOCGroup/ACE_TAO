@@ -10,16 +10,20 @@
 class HA_CommandHandler : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  HA_CommandHandler (const char *name) : name_ (name)
+  HA_CommandHandler (char const *name) : name_ (name)
   { }
+  HA_CommandHandler (HA_CommandHandler const &) = delete;
+  HA_CommandHandler (HA_CommandHandler &&) = delete;
+  HA_CommandHandler &operator= (HA_CommandHandler const &) = delete;
+  HA_CommandHandler &operator= (HA_CommandHandler &&) = delete;
 
-  virtual int svc ()
+  int svc () override
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) starting up %C\n"),
                 name_));
 
     ACE_OS::sleep (2);
-    ACE_Message_Block *mb = 0;
+    ACE_Message_Block *mb {};
     while (this->getq (mb) != -1)
       {
         if (mb->msg_type () == ACE_Message_Block::MB_BREAK)
@@ -39,12 +43,12 @@ public:
                 ACE_TEXT ("(%t) Processing message %C\n"),
                 name_));
     // Simulate compute bound task.
-    for (int i = 0; i < 100; i++)
+    for (int i = 0; i < 100; ++i)
       ;
   }
 
 private:
-  const char *name_;
+  char const *name_;
 };
 // Listing 2
 
@@ -70,7 +74,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
                        1, 1, ACE_THR_PRI_OTHER_DEF);
 
   ACE_Message_Block mb;
-  for (int i = 0; i < 100; i++)
+  for (int i = 0; i < 100; ++i)
     {
       ACE_Message_Block *mb_hp, *mb_lp;
       mb_hp = mb.clone ();
@@ -79,7 +83,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
       lp_handler.putq (mb_lp);
     }
 
-  ACE_Message_Block stop (0, ACE_Message_Block::MB_BREAK);
+  ACE_Message_Block const stop (0, ACE_Message_Block::MB_BREAK);
   hp_handler.putq (stop.clone ());
   lp_handler.putq (stop.clone ());
   hp_handler.wait ();

@@ -37,16 +37,26 @@ parent (char *shm)
   *s = '\0';
 
   if (mutex.release () == -1)
+  {
     ACE_ERROR ((LM_ERROR, "%p", "parent mutex.release"));
+  }
   else if (synch.acquire () == -1)
+  {
     ACE_ERROR ((LM_ERROR, "%p", "parent synch.acquire"));
+  }
 
   if (my_alloc.remove () == -1)
+  {
     ACE_ERROR ((LM_ERROR, "%p\n", "my_alloc.remove"));
+  }
   if (mutex.remove () == -1)
+  {
     ACE_ERROR ((LM_ERROR, "%p\n", "mutex.remove"));
+  }
   if (synch.remove () == -1)
+  {
     ACE_ERROR ((LM_ERROR, "%p\n", "synch.remove"));
+  }
   return 0;
 }
 
@@ -64,24 +74,32 @@ child (char *shm)
   // semaphore wrappers.
   while (mutex.tryacquire () == -1)
     if (errno == EAGAIN)
+    {
       ACE_DEBUG ((LM_DEBUG, "spinning in child!\n"));
+    }
     else
+    {
       ACE_ERROR_RETURN ((LM_ERROR, "child mutex.tryacquire"), 1);
+    }
 
   for (char *s = (char *) shm; *s != '\0'; s++)
+  {
     ACE_DEBUG ((LM_DEBUG, "%c", *s));
+  }
 
   ACE_DEBUG ((LM_DEBUG, "\n"));
 
   if (synch.release () == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "child synch.release"), 1);
+  }
   return 0;
 }
 
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  char *shm = (char *) my_alloc.malloc (27);
+  char * const shm = static_cast<char *> (my_alloc.malloc (27));
 
   switch (ACE_OS::fork ())
     {

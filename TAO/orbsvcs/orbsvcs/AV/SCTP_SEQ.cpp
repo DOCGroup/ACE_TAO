@@ -1,4 +1,6 @@
 #include "orbsvcs/AV/SCTP_SEQ.h"
+#include <cstring>
+#include <memory>
 
 #if defined (ACE_HAS_SCTP)
 
@@ -10,23 +12,16 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-//------------------------------------------------------------
 // TAO_AV_SCTP_SEQ_Transport
-//------------------------------------------------------------
 
-TAO_AV_SCTP_SEQ_Transport::TAO_AV_SCTP_SEQ_Transport ()
-  :handler_ (0)
-{
-}
+TAO_AV_SCTP_SEQ_Transport::TAO_AV_SCTP_SEQ_Transport () = default;
 
 TAO_AV_SCTP_SEQ_Transport::TAO_AV_SCTP_SEQ_Transport (TAO_AV_SCTP_SEQ_Flow_Handler *handler)
   :handler_ (handler)
 {
 }
 
-TAO_AV_SCTP_SEQ_Transport::~TAO_AV_SCTP_SEQ_Transport ()
-{
-}
+TAO_AV_SCTP_SEQ_Transport::~TAO_AV_SCTP_SEQ_Transport () = default;
 
 int
 TAO_AV_SCTP_SEQ_Transport::open (ACE_Addr * /*address*/)
@@ -49,11 +44,11 @@ TAO_AV_SCTP_SEQ_Transport::mtu ()
 ACE_Addr*
 TAO_AV_SCTP_SEQ_Transport::get_peer_addr ()
 {
-  return 0;
+  return nullptr;
 }
 
 ssize_t
-TAO_AV_SCTP_SEQ_Transport::send (const ACE_Message_Block *mblk, ACE_Time_Value *)
+TAO_AV_SCTP_SEQ_Transport::send (ACE_Message_Block const *mblk, ACE_Time_Value *)
 {
   // For the most part this was copied from GIOP::send_request and
   // friends.
@@ -65,8 +60,8 @@ TAO_AV_SCTP_SEQ_Transport::send (const ACE_Message_Block *mblk, ACE_Time_Value *
   ssize_t n = 0;
   ssize_t nbytes = 0;
 
-  for (const ACE_Message_Block *i = mblk;
-       i != 0;
+  for (ACE_Message_Block const *i = mblk;
+       i != nullptr;
        i = i->cont ())
     {
       // Make sure there is something to send!
@@ -74,7 +69,7 @@ TAO_AV_SCTP_SEQ_Transport::send (const ACE_Message_Block *mblk, ACE_Time_Value *
         {
           iov[iovcnt].iov_base = i->rd_ptr ();
           iov[iovcnt].iov_len  = static_cast<u_long> (i->length ());
-          iovcnt++;
+          ++iovcnt;
 
           // The buffer is full make a OS call.  @@ TODO this should
           // be optimized on a per-platform basis, for instance, some
@@ -84,11 +79,13 @@ TAO_AV_SCTP_SEQ_Transport::send (const ACE_Message_Block *mblk, ACE_Time_Value *
           // we should set ACE_IOV_MAX to that limit.
           if (iovcnt == ACE_IOV_MAX)
             {
-              n = this->handler_->peer ().sendv_n ((const iovec *) iov,
+              n = this->handler_->peer ().sendv_n ((iovec const *) iov,
                                                    iovcnt);
                                                    //&timeout);
               if (n < 1)
-                return n;
+                {
+                  return n;
+                }
 
               nbytes += n;
               iovcnt = 0;
@@ -99,10 +96,12 @@ TAO_AV_SCTP_SEQ_Transport::send (const ACE_Message_Block *mblk, ACE_Time_Value *
   // Check for remaining buffers to be sent!
   if (iovcnt != 0)
     {
-      n = this->handler_->peer ().sendv_n ((const iovec *) iov,
+      n = this->handler_->peer ().sendv_n ((iovec const *) iov,
                                            iovcnt);
       if (n < 1)
-        return n;
+        {
+          return n;
+        }
 
       nbytes += n;
     }
@@ -111,7 +110,7 @@ TAO_AV_SCTP_SEQ_Transport::send (const ACE_Message_Block *mblk, ACE_Time_Value *
 }
 
 ssize_t
-TAO_AV_SCTP_SEQ_Transport::send (const char *buf,
+TAO_AV_SCTP_SEQ_Transport::send (char const *buf,
                                  size_t len,
                                  ACE_Time_Value *)
 {
@@ -119,7 +118,7 @@ TAO_AV_SCTP_SEQ_Transport::send (const char *buf,
 }
 
 ssize_t
-TAO_AV_SCTP_SEQ_Transport::send (const iovec *iov,
+TAO_AV_SCTP_SEQ_Transport::send (iovec const *iov,
                                  int iovcnt,
                                  ACE_Time_Value *)
 {
@@ -154,14 +153,12 @@ TAO_AV_SCTP_SEQ_Transport::recv (iovec *iov,
   return handler_->peer ().recvv_n (iov, iovcnt);
 }
 
-//------------------------------------------------------------
 // TAO_AV_SCTP_SEQ_Base_Acceptor
-//------------------------------------------------------------
 
 int
 TAO_AV_SCTP_SEQ_Base_Acceptor::acceptor_open (TAO_AV_SCTP_SEQ_Acceptor *acceptor,
                                               ACE_Reactor *reactor,
-                                              const ACE_INET_Addr &local_addr,
+                                              ACE_INET_Addr const &local_addr,
                                               TAO_FlowSpec_Entry *entry)
 {
   ORBSVCS_DEBUG ((LM_DEBUG,
@@ -175,14 +172,13 @@ TAO_AV_SCTP_SEQ_Base_Acceptor::acceptor_open (TAO_AV_SCTP_SEQ_Acceptor *acceptor
     (new ACE_UINT32[entry->num_local_sec_addrs ()]);
   ACE_INET_Addr ip_addr;
   char** addrs = entry->get_local_sec_addr ();
-  for (int i = 0; i < entry->num_local_sec_addrs (); i++)
+  for (int i {}; i < entry->num_local_sec_addrs (); i++)
     {
       ACE_CString addr_str (addrs[i]);
       addr_str += ":";
       ip_addr.set (addr_str.c_str ());
       local_ip_addr[i] = ip_addr.get_ip_address ();
     }
-
 
   ACE_Multihomed_INET_Addr multi_addr;
   multi_addr.set (local_addr.get_port_number (),
@@ -195,12 +191,16 @@ TAO_AV_SCTP_SEQ_Base_Acceptor::acceptor_open (TAO_AV_SCTP_SEQ_Acceptor *acceptor
   multi_addr.addr_to_string (buf, BUFSIZ);
 
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "TAO_AV_SCTP_SEQ_Base_Acceptor::open: %s",
-                buf));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "TAO_AV_SCTP_SEQ_Base_Acceptor::open: %s",
+                  buf));
+    }
 
   if (this->open (multi_addr,reactor) < 0)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_Base_Acceptor::open failed\n"),-1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_Base_Acceptor::open failed\n"),-1);
+    }
 
   return 0;
 }
@@ -210,33 +210,31 @@ TAO_AV_SCTP_SEQ_Base_Acceptor::make_svc_handler (TAO_AV_SCTP_SEQ_Flow_Handler *&
 {
   int const result = this->acceptor_->make_svc_handler (handler);
   if (result < 0)
-    return result;
+    {
+      return result;
+    }
   handler->reactor (this->reactor_);
   this->entry_->handler (handler);
 
   return 0;
 }
 
-//------------------------------------------------------------
 // TAO_AV_SCTP_SEQ_Acceptor
-//------------------------------------------------------------
 
-TAO_AV_SCTP_SEQ_Acceptor::TAO_AV_SCTP_SEQ_Acceptor ()
-{
-}
+TAO_AV_SCTP_SEQ_Acceptor::TAO_AV_SCTP_SEQ_Acceptor () = default;
 
-TAO_AV_SCTP_SEQ_Acceptor::~TAO_AV_SCTP_SEQ_Acceptor ()
-{
-}
+TAO_AV_SCTP_SEQ_Acceptor::~TAO_AV_SCTP_SEQ_Acceptor () = default;
 
 int
 TAO_AV_SCTP_SEQ_Acceptor::make_svc_handler (TAO_AV_SCTP_SEQ_Flow_Handler *&sctp_handler)
 {
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "TAO_AV_SCTP_SEQ_Acceptor::make_svc_handler\n"));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "TAO_AV_SCTP_SEQ_Acceptor::make_svc_handler\n"));
+    }
 
-  if (this->endpoint_ != 0)
+  if (this->endpoint_ != nullptr)
     {
       ACE_NEW_RETURN (sctp_handler,
                       TAO_AV_SCTP_SEQ_Flow_Handler,
@@ -270,9 +268,13 @@ TAO_AV_SCTP_SEQ_Acceptor::open (TAO_Base_StreamEndPoint *endpoint,
   this->entry_ = entry;
 
   if (flow_comp == TAO_AV_Core::TAO_AV_CONTROL)
-    this->flowname_ = TAO_AV_Core::get_control_flowname (entry->flowname ());
+    {
+      this->flowname_ = TAO_AV_Core::get_control_flowname (entry->flowname ());
+    }
   else
-  this->flowname_ = entry->flowname ();
+    {
+      this->flowname_ = entry->flowname ();
+    }
 
   ACE_Addr *address = entry->address ();
 
@@ -282,9 +284,11 @@ TAO_AV_SCTP_SEQ_Acceptor::open (TAO_Base_StreamEndPoint *endpoint,
   inet_addr->addr_to_string (buf, BUFSIZ);
 
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "TAO_AV_SCTP_SEQ_Acceptor::open: %s",
-                buf));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "TAO_AV_SCTP_SEQ_Acceptor::open: %s",
+                  buf));
+    }
 
   //Add code for reading multihomed addresses and pass the multihomed
   //addr to the following method. ACE_Multihomed_addr derives from
@@ -294,9 +298,11 @@ TAO_AV_SCTP_SEQ_Acceptor::open (TAO_Base_StreamEndPoint *endpoint,
                                               *inet_addr,
                                               entry);
   if (result < 0)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       "TAO_AV_SCTP_SEQ_Acceptor::open failed"),
-                      -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                         "TAO_AV_SCTP_SEQ_Acceptor::open failed"),
+                        -1);
+    }
 
   entry->set_local_addr (address);
   return 0;
@@ -314,9 +320,13 @@ TAO_AV_SCTP_SEQ_Acceptor::open_default (TAO_Base_StreamEndPoint *endpoint,
   this->endpoint_ = endpoint;
   this->entry_ = entry;
   if (flow_comp == TAO_AV_Core::TAO_AV_CONTROL)
-    this->flowname_ = TAO_AV_Core::get_control_flowname (entry->flowname());
+    {
+      this->flowname_ = TAO_AV_Core::get_control_flowname (entry->flowname());
+    }
   else
-  this->flowname_ = entry->flowname ();
+    {
+      this->flowname_ = entry->flowname ();
+    }
 
   ACE_INET_Addr *address;
   ACE_NEW_RETURN (address,
@@ -328,11 +338,12 @@ TAO_AV_SCTP_SEQ_Acceptor::open_default (TAO_Base_StreamEndPoint *endpoint,
                                               *address,
                                               entry);
 
-
   if (result < 0)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       "TAO_AV_SCTP_SEQ_Acceptor::open failed"),
-                      -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                         "TAO_AV_SCTP_SEQ_Acceptor::open failed"),
+                        -1);
+    }
 
   this->acceptor_.acceptor ().get_local_addr (*address);
 
@@ -343,15 +354,16 @@ TAO_AV_SCTP_SEQ_Acceptor::open_default (TAO_Base_StreamEndPoint *endpoint,
   address->addr_to_string (buf,BUFSIZ);
 
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "TAO_AV_SCTP_SEQ_Acceptor::open_default: %s\n",
-                buf));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "TAO_AV_SCTP_SEQ_Acceptor::open_default: %s\n",
+                  buf));
+    }
 
   entry->set_local_addr (address);
 
   return 0;
 }
-
 
 int
 TAO_AV_SCTP_SEQ_Acceptor::close ()
@@ -359,9 +371,7 @@ TAO_AV_SCTP_SEQ_Acceptor::close ()
   return 0;
 }
 
-//------------------------------------------------------------
 // TAO_AV_SCTP_SEQ_Base_Connector
-//------------------------------------------------------------
 
 int
 TAO_AV_SCTP_SEQ_Base_Connector::connector_open (TAO_AV_SCTP_SEQ_Connector *connector,
@@ -371,7 +381,9 @@ TAO_AV_SCTP_SEQ_Base_Connector::connector_open (TAO_AV_SCTP_SEQ_Connector *conne
   this->reactor_ = reactor;
 
   if (this->open (reactor) < 0)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_Base_Connector::open failed\n"),-1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_Base_Connector::open failed\n"),-1);
+    }
   return 0;
 }
 
@@ -381,15 +393,17 @@ TAO_AV_SCTP_SEQ_Base_Connector::make_svc_handler (TAO_AV_SCTP_SEQ_Flow_Handler *
   int result =
     this->connector_->make_svc_handler (sctp_handler);
   if (result < 0)
-    return result;
+    {
+      return result;
+    }
   sctp_handler->reactor (this->reactor_);
   return 0;
 }
 
 int
 TAO_AV_SCTP_SEQ_Base_Connector::connector_connect (TAO_AV_SCTP_SEQ_Flow_Handler *&handler,
-                                                   const ACE_Multihomed_INET_Addr &remote_addr,
-                                                   const ACE_Multihomed_INET_Addr &local_addr)
+                                                   ACE_Multihomed_INET_Addr const &remote_addr,
+                                                   ACE_Multihomed_INET_Addr const &local_addr)
 {
   int result = this->connect (handler,
                               remote_addr,
@@ -397,29 +411,27 @@ TAO_AV_SCTP_SEQ_Base_Connector::connector_connect (TAO_AV_SCTP_SEQ_Flow_Handler 
                               local_addr);
 
   if (result < 0)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_Base_Connector::connect failed\n"),-1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_Base_Connector::connect failed\n"),-1);
+    }
   return 0;
 }
 
-//------------------------------------------------------------
 // TAO_AV_SCTP_SEQ_Connector
-//------------------------------------------------------------
-TAO_AV_SCTP_SEQ_Connector::TAO_AV_SCTP_SEQ_Connector ()
-{
-}
+TAO_AV_SCTP_SEQ_Connector::TAO_AV_SCTP_SEQ_Connector () = default;
 
-TAO_AV_SCTP_SEQ_Connector::~TAO_AV_SCTP_SEQ_Connector ()
-{
-}
+TAO_AV_SCTP_SEQ_Connector::~TAO_AV_SCTP_SEQ_Connector () = default;
 
 int
 TAO_AV_SCTP_SEQ_Connector::make_svc_handler (TAO_AV_SCTP_SEQ_Flow_Handler *&sctp_handler)
 {
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_SCTP_SEQ_Connector::make_svc_handler\n"));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_SCTP_SEQ_Connector::make_svc_handler\n"));
+    }
 
   //  TAO_AV_Callback *callback = 0;
-  if (this->endpoint_ != 0)
+  if (this->endpoint_ != nullptr)
     {
       //       this->endpoint_->get_callback (this->flowname_.c_str (),
       //                                      callback);
@@ -451,7 +463,9 @@ TAO_AV_SCTP_SEQ_Connector::open (TAO_Base_StreamEndPoint *endpoint,
   this->endpoint_ = endpoint;
   this->flow_protocol_factory_ = factory;
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_SCTP_SEQ_Connector::open "));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_SCTP_SEQ_Connector::open "));
+    }
   int result = this->connector_.connector_open(this,
                                                av_core->reactor ());
   return result;
@@ -464,23 +478,27 @@ TAO_AV_SCTP_SEQ_Connector::connect (TAO_FlowSpec_Entry *entry,
 {
   this->entry_ = entry;
   if (flow_comp == TAO_AV_Core::TAO_AV_CONTROL)
-    this->flowname_ = TAO_AV_Core::get_control_flowname (entry->flowname ());
+    {
+      this->flowname_ = TAO_AV_Core::get_control_flowname (entry->flowname ());
+    }
   else
-    this->flowname_ = entry->flowname ();
+    {
+      this->flowname_ = entry->flowname ();
+    }
   ACE_Addr *remote_addr = entry->address ();
   ACE_INET_Addr *inet_addr = dynamic_cast<ACE_INET_Addr *> (remote_addr);
-  TAO_AV_SCTP_SEQ_Flow_Handler *handler = 0;
+  TAO_AV_SCTP_SEQ_Flow_Handler *handler {};
 
   ACE_Multihomed_INET_Addr remote_multi_addr;
   remote_multi_addr.set (inet_addr->get_port_number (),
                          inet_addr->get_ip_address (),
-                         1,
-                         0,
+                         true,
+                         nullptr,
                          0);
 
   ACE_Multihomed_INET_Addr local_addr; //This can be a multihomed address
   ACE_INET_Addr *addr;
-  if (entry->get_peer_addr () != 0)
+  if (entry->get_peer_addr () != nullptr)
     {
       addr = dynamic_cast<ACE_INET_Addr *> (entry->get_peer_addr ());
     }
@@ -495,7 +513,7 @@ TAO_AV_SCTP_SEQ_Connector::connect (TAO_FlowSpec_Entry *entry,
     (new ACE_UINT32[entry->num_peer_sec_addrs ()]);
   ACE_INET_Addr ip_addr;
   char** addrs = entry->get_peer_sec_addr ();
-  for (int i = 0; i < entry->num_peer_sec_addrs (); i++)
+  for (int i {}; i < entry->num_peer_sec_addrs (); i++)
     {
       ACE_CString addr_str (addrs[i]);
       addr_str += ":";
@@ -504,25 +522,30 @@ TAO_AV_SCTP_SEQ_Connector::connect (TAO_FlowSpec_Entry *entry,
     }
 
   if (entry->num_peer_sec_addrs () != 0)
-    local_addr.set (addr->get_port_number (),
-                    addr->get_ip_address (),
-                    1,
-                    local_ip_addr.get(),
-                    entry->num_peer_sec_addrs ());
+    {
+      local_addr.set (addr->get_port_number (),
+                      addr->get_ip_address (),
+                      1,
+                      local_ip_addr.get(),
+                      entry->num_peer_sec_addrs ());
+    }
   else
-    local_addr.set (addr->get_port_number (),
-                    addr->get_ip_address (),
-                    1,
-                    0,
-                    entry->num_peer_sec_addrs ());
-
+    {
+      local_addr.set (addr->get_port_number (),
+                      addr->get_ip_address (),
+                      true,
+                      nullptr,
+                      entry->num_peer_sec_addrs ());
+    }
 
   int result = this->connector_.connector_connect (handler,
                                                    remote_multi_addr,
                                                    local_addr);
 
   if (result < 0)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_connector::connect failed\n"),-1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_connector::connect failed\n"),-1);
+    }
   entry->handler (handler);
   transport = handler->transport ();
 
@@ -532,13 +555,12 @@ TAO_AV_SCTP_SEQ_Connector::connect (TAO_FlowSpec_Entry *entry,
                   "Local Addrs\n"));
       char buf [BUFSIZ];
       size_t size = BUFSIZ;
-      ACE_INET_Addr *peer_addrs = 0;
+      ACE_INET_Addr *peer_addrs = nullptr;
       ACE_NEW_RETURN (peer_addrs,ACE_INET_Addr [size], -1);
       handler->peer ().get_local_addrs (peer_addrs, size);
-      for (unsigned int i=0; i < size;i++)
+      for (unsigned int i {}; i < size;i++)
         {
-          peer_addrs [i].addr_to_string (buf,
-                                         BUFSIZ);
+          peer_addrs[i].addr_to_string (buf, BUFSIZ);
           ORBSVCS_DEBUG ((LM_DEBUG,
                       "%s %d\n",
                       buf,
@@ -550,16 +572,14 @@ TAO_AV_SCTP_SEQ_Connector::connect (TAO_FlowSpec_Entry *entry,
 
       size = BUFSIZ;
       handler->peer ().get_remote_addrs (peer_addrs, size);
-      for (unsigned int i=0; i < size;i++)
+      for (unsigned int i {}; i < size;i++)
         {
-          peer_addrs [i].addr_to_string (buf,
-                                         BUFSIZ);
+          peer_addrs[i].addr_to_string (buf, BUFSIZ);
           ORBSVCS_DEBUG ((LM_DEBUG,
                       "%s %d\n",
                       buf,
                       size));
         }
-      //delete peer_addrs;
     }
 
   return 0;
@@ -571,25 +591,19 @@ TAO_AV_SCTP_SEQ_Connector::close ()
   return 0;
 }
 
-//------------------------------------------------------------
 // TAO_AV_SCTP_SEQ_Protocol_Factory
-//------------------------------------------------------------
 
+TAO_AV_SCTP_SEQ_Factory::TAO_AV_SCTP_SEQ_Factory () = default;
 
-TAO_AV_SCTP_SEQ_Factory::TAO_AV_SCTP_SEQ_Factory ()
-{
-}
-
-TAO_AV_SCTP_SEQ_Factory::~TAO_AV_SCTP_SEQ_Factory ()
-{
-}
-
+TAO_AV_SCTP_SEQ_Factory::~TAO_AV_SCTP_SEQ_Factory () = default;
 
 int
-TAO_AV_SCTP_SEQ_Factory::match_protocol (const char *protocol_string)
+TAO_AV_SCTP_SEQ_Factory::match_protocol (char const *protocol_string)
 {
   if (ACE_OS::strcasecmp (protocol_string,"SCTP_SEQ") == 0)
-    return 1;
+    {
+      return 1;
+    }
   return 0;
 }
 
@@ -597,11 +611,13 @@ TAO_AV_Acceptor*
 TAO_AV_SCTP_SEQ_Factory::make_acceptor ()
 {
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_SCTP_SEQ_Factory::make_acceptor\n"));
-  TAO_AV_Acceptor *acceptor = 0;
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_SCTP_SEQ_Factory::make_acceptor\n"));
+    }
+  TAO_AV_Acceptor *acceptor {};
   ACE_NEW_RETURN (acceptor,
                   TAO_AV_SCTP_SEQ_Acceptor,
-                  0);
+                  nullptr);
   return acceptor;
 }
 
@@ -609,14 +625,15 @@ TAO_AV_Connector*
 TAO_AV_SCTP_SEQ_Factory::make_connector ()
 {
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_SCTP_SEQ_Factory::make_connector\n"));
-  TAO_AV_Connector *connector = 0;
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_SCTP_SEQ_Factory::make_connector\n"));
+    }
+  TAO_AV_Connector *connector {};
   ACE_NEW_RETURN (connector,
                   TAO_AV_SCTP_SEQ_Connector,
-                  0);
+                  nullptr);
   return connector;
 }
-
 
 int
 TAO_AV_SCTP_SEQ_Factory::init (int, ACE_TCHAR *[])
@@ -624,9 +641,7 @@ TAO_AV_SCTP_SEQ_Factory::init (int, ACE_TCHAR *[])
   return 0;
 }
 
-//------------------------------------------------------------
 // TAO_AV_SCTP_SEQ_Object
-//------------------------------------------------------------
 
 int
 TAO_AV_SCTP_SEQ_Object::handle_input ()
@@ -634,12 +649,16 @@ TAO_AV_SCTP_SEQ_Object::handle_input ()
   int n = this->transport_->recv (this->frame_.rd_ptr (),
                                   this->frame_.size ());
   if (n == -1)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_Flow_Handler::handle_input recv failed\n"),-1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_Flow_Handler::handle_input recv failed\n"),-1);
+    }
   if (n == 0)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_Flow_Handler::handle_input connection closed\n"),-1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_Flow_Handler::handle_input connection closed\n"),-1);
+    }
   this->frame_.wr_ptr (this->frame_.rd_ptr () + n);
 
-  return this->callback_->receive_frame (&this->frame_);
+  return this->callback_->receive_frame (std::addressof (this->frame_));
 }
 
 int
@@ -651,7 +670,7 @@ TAO_AV_SCTP_SEQ_Object::send_frame (ACE_Message_Block *frame,
 }
 
 int
-TAO_AV_SCTP_SEQ_Object::send_frame (const iovec *iov,
+TAO_AV_SCTP_SEQ_Object::send_frame (iovec const *iov,
                                     int iovcnt,
                                     TAO_AV_frame_info * /*frame_info*/)
 {
@@ -659,13 +678,11 @@ TAO_AV_SCTP_SEQ_Object::send_frame (const iovec *iov,
 }
 
 int
-TAO_AV_SCTP_SEQ_Object::send_frame (const char*buf,
-                                    size_t len)
+TAO_AV_SCTP_SEQ_Object::send_frame (char const *buf, size_t len)
 {
-  int result = this->transport_->send (buf, len, 0);
+  int result = this->transport_->send (buf, len, nullptr);
   return result;
 }
-
 
 TAO_AV_SCTP_SEQ_Object::TAO_AV_SCTP_SEQ_Object (TAO_AV_Callback *callback,
                                                 TAO_AV_Transport *transport)
@@ -687,9 +704,7 @@ TAO_AV_SCTP_SEQ_Object::destroy ()
   return 0;
 }
 
-//------------------------------------------------------------
 // TAO_AV_SCTP_SEQ_Flow_Handler
-//------------------------------------------------------------
 
 TAO_AV_SCTP_SEQ_Flow_Handler::TAO_AV_SCTP_SEQ_Flow_Handler (TAO_AV_Callback * /*callback*/)
   //  :TAO_AV_Flow_Handler (callback)
@@ -724,9 +739,9 @@ TAO_AV_SCTP_SEQ_Flow_Handler::change_qos (AVStreams::QoS qos)
   CORBA::Long dscp = 0;
   CORBA::Long ecn = 0;
   int dscp_flag=0;
-  for(i=0; i < qos.QoSParams.length(); i++)
+  for(i=0; i < qos.QoSParams.length(); ++i)
     {
-      if( ACE_OS::strcmp( qos.QoSParams[i].property_name.in(), "Diffserv_Codepoint") == 0)
+      if( std::strcmp( qos.QoSParams[i].property_name.in(), "Diffserv_Codepoint") == 0)
         {
           qos.QoSParams[i].property_value >>= dscp;
           ORBSVCS_DEBUG ((LM_DEBUG,
@@ -742,7 +757,7 @@ TAO_AV_SCTP_SEQ_Flow_Handler::change_qos (AVStreams::QoS qos)
             }
         }
 
-      if( ACE_OS::strcmp( qos.QoSParams[i].property_name.in(), "ECN") == 0)
+      if( std::strcmp( qos.QoSParams[i].property_name.in(), "ECN") == 0)
         {
           qos.QoSParams[i].property_value >>= ecn;
           // ECN value can only occupy bits 6 and 7 of the
@@ -752,7 +767,6 @@ TAO_AV_SCTP_SEQ_Flow_Handler::change_qos (AVStreams::QoS qos)
               ORBSVCS_DEBUG((LM_DEBUG, "(%N,%l) ECN value can only be (0-3) not %d\n", ecn));
               ecn = 0;
             }
-
         }
     }
   // Set the Diffserv byte only if we specified
@@ -761,12 +775,12 @@ TAO_AV_SCTP_SEQ_Flow_Handler::change_qos (AVStreams::QoS qos)
   if(dscp_flag || ecn)
     {
       int tos;
-      tos = (int)(dscp << 2);
+      tos = static_cast<int> (dscp << 2);
       if(ecn)
         {
           tos |= ecn;
         }
-      ret = this->peer ().set_option(IPPROTO_IP, IP_TOS, (int *)&tos , (int)sizeof(tos));
+      ret = this->peer ().set_option (IPPROTO_IP, IP_TOS, std::addressof (tos), static_cast<int> (sizeof (tos)));
 
       if(TAO_debug_level > 0)
         {
@@ -794,9 +808,11 @@ TAO_AV_SCTP_SEQ_Flow_Handler::open (void * /*arg*/)
                                 SCTP_NODELAY,
                                 (void *) &nodelay,
                                 sizeof (nodelay)) == -1)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       "NODELAY failed\n"),
-                      -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                         "NODELAY failed\n"),
+                        -1);
+    }
 #endif /* SCTP_NODELAY */
 
   // Called by the <Strategy_Acceptor> when the handler is completely
@@ -804,7 +820,9 @@ TAO_AV_SCTP_SEQ_Flow_Handler::open (void * /*arg*/)
   ACE_INET_Addr addr;
 
   if (this->peer ().get_remote_addr (addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   char server[MAXHOSTNAMELEN + 16];
 
@@ -812,9 +830,11 @@ TAO_AV_SCTP_SEQ_Flow_Handler::open (void * /*arg*/)
 
   if (TAO_debug_level > 0)
     if (TAO_debug_level > 0)
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "(%P|%t) connection to server <%s> on %d\n",
-                  server, this->peer ().get_handle ()));
+      {
+        ORBSVCS_DEBUG ((LM_DEBUG,
+                    "(%P|%t) connection to server <%s> on %H\n",
+                    server, this->peer ().get_handle ()));
+      }
 
   this->peer ().disable (ACE_NONBLOCK);
 
@@ -823,10 +843,12 @@ TAO_AV_SCTP_SEQ_Flow_Handler::open (void * /*arg*/)
       && this->reactor ()->register_handler
       (this,
        ACE_Event_Handler::READ_MASK) == -1)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("unable to register client handler")),
-                      -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("unable to register client handler")),
+                        -1);
+    }
   return 0;
 }
 
@@ -837,23 +859,16 @@ TAO_AV_SCTP_SEQ_Flow_Handler::handle_input (ACE_HANDLE /*fd*/)
 }
 
 int
-TAO_AV_SCTP_SEQ_Flow_Handler::handle_timeout (const ACE_Time_Value &tv,
-                                              const void *arg)
+TAO_AV_SCTP_SEQ_Flow_Handler::handle_timeout (ACE_Time_Value const &tv,
+                                              void const *arg)
 {
   return TAO_AV_Flow_Handler::handle_timeout (tv,arg);
 }
 
-
-//------------------------------------------------------------
 // TAO_AV_SCTP_SEQ_Flow_Factory
-//------------------------------------------------------------
-TAO_AV_SCTP_SEQ_Flow_Factory::TAO_AV_SCTP_SEQ_Flow_Factory ()
-{
-}
+TAO_AV_SCTP_SEQ_Flow_Factory::TAO_AV_SCTP_SEQ_Flow_Factory () = default;
 
-TAO_AV_SCTP_SEQ_Flow_Factory::~TAO_AV_SCTP_SEQ_Flow_Factory ()
-{
-}
+TAO_AV_SCTP_SEQ_Flow_Factory::~TAO_AV_SCTP_SEQ_Flow_Factory () = default;
 
 int
 TAO_AV_SCTP_SEQ_Flow_Factory::init (int /* argc */,
@@ -863,10 +878,12 @@ TAO_AV_SCTP_SEQ_Flow_Factory::init (int /* argc */,
 }
 
 int
-TAO_AV_SCTP_SEQ_Flow_Factory::match_protocol (const char *flow_string)
+TAO_AV_SCTP_SEQ_Flow_Factory::match_protocol (char const *flow_string)
 {
   if (ACE_OS::strcasecmp (flow_string,"SCTP_SEQ") == 0)
-    return 1;
+    {
+      return 1;
+    }
   return 0;
 }
 
@@ -876,16 +893,16 @@ TAO_AV_SCTP_SEQ_Flow_Factory::make_protocol_object (TAO_FlowSpec_Entry *entry,
                                                     TAO_AV_Flow_Handler *handler,
                                                     TAO_AV_Transport *transport)
 {
-  TAO_AV_Callback *callback = 0;
+  TAO_AV_Callback *callback {};
   if( endpoint->get_callback (entry->flowname (), callback) ) {
     ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%N,%l) Invalid callback\n"), 0);
   }
 
-  TAO_AV_SCTP_SEQ_Object *object = 0;
+  TAO_AV_SCTP_SEQ_Object *object {};
   ACE_NEW_RETURN (object,
                   TAO_AV_SCTP_SEQ_Object (callback,
                                           transport),
-                  0);
+                  nullptr);
   callback->open (object,
                   handler);
   endpoint->set_protocol_object (entry->flowname (),

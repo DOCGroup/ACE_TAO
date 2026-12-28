@@ -1,4 +1,3 @@
-
 #ifndef STOCKFACTORY_H
 #define STOCKFACTORY_H
 
@@ -10,10 +9,14 @@ class StockFactory
 {
 public:
   StockFactory (CORBA::ORB_ptr orb, int number);
+  StockFactory (StockFactory const &) = delete;
+  StockFactory (StockFactory &&) = delete;
+  StockFactory &operator= (StockFactory const &) = delete;
+  StockFactory &operator= (StockFactory &&) = delete;
 
-  Test::Stock_ptr get_stock (const char *symbol);
+  Test::Stock_ptr get_stock (char const *symbol) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   CORBA::ORB_var orb_;

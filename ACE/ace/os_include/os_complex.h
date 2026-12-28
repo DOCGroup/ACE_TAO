@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_complex.h
- *
- *  complex arithmetic
- *
+ *  @file os_complex.h
+ *  @brief complex arithmetic
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_COMPLEX_H
 #define ACE_OS_INCLUDE_OS_COMPLEX_H

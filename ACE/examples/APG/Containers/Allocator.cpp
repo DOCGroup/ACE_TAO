@@ -20,8 +20,8 @@ int StackExample::run ()
 {
   ACE_TRACE ("StackExample::run");
 
-  ACE_Allocator *allocator = 0;
-  size_t block_size = sizeof(ACE_Node<DataElement>);
+  ACE_Allocator *allocator = nullptr;
+  size_t const block_size = sizeof (ACE_Node<DataElement>);
   ACE_NEW_RETURN
     (allocator,
      ACE_Dynamic_Cached_Allocator<ACE_Null_Mutex>
@@ -48,21 +48,23 @@ int StackExample::runUnboundedStack (ACE_Allocator* allocator)
   // Pass in an allocator during construction.
   ACE_Unbounded_Stack<DataElement> ustack (allocator);
 
-  for (int m = 0; m < 100; m++)
+  for (int m = 0; m < 100; ++m)
     {
-      DataElement elem (m);
-      int result = ustack.push (elem);
+      DataElement const elem (m);
+      int const result = ustack.push (elem);
       if (result == -1)
-        ACE_ERROR_RETURN
-          ((LM_ERROR, ACE_TEXT ("%p\n"),
-            ACE_TEXT ("Push Next Element")),
-           -1);
+        {
+          ACE_ERROR_RETURN
+            ((LM_ERROR, ACE_TEXT ("%p\n"),
+              ACE_TEXT ("Push Next Element")),
+             -1);
+        }
     }
 
-  void* furtherMemory = 0;
+  void* furtherMemory = nullptr;
   furtherMemory = allocator->malloc
     (sizeof(ACE_Node<DataElement>));
-  ACE_TEST_ASSERT (furtherMemory == 0);
+  ACE_TEST_ASSERT (furtherMemory == nullptr);
 
   // No memory left..
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%p\n"),
@@ -70,14 +72,14 @@ int StackExample::runUnboundedStack (ACE_Allocator* allocator)
 
   // Free up some memory in the allocator.
   DataElement e;
-  for (int n = 0; n < 10; n++)
+  for (int n = 0; n < 10; ++n)
     {
       ustack.pop (e);
     }
 
   furtherMemory =
     allocator->malloc (sizeof (ACE_Node<DataElement>));
-  ACE_TEST_ASSERT (furtherMemory != 0);
+  ACE_TEST_ASSERT (furtherMemory != nullptr);
 
   return 0;
 }

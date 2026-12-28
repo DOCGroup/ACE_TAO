@@ -9,6 +9,7 @@
  * @author Johnny Willemsen
  */
 #include "tao/Basic_Types.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -20,15 +21,16 @@ template<typename obj_ref_traits>
 class object_reference_const_sequence_element
 {
 public:
-  typedef typename obj_ref_traits::object_type object_reference_type;
-  typedef object_reference_type * value_type;
-  typedef object_reference_type const * const_value_type;
-  typedef typename obj_ref_traits::object_type_var object_reference_var;
+  object_reference_const_sequence_element() = delete;
+  using object_reference_type = typename obj_ref_traits::object_type;
+  using value_type = object_reference_type *;
+  using const_value_type = object_reference_type const *;
+  using object_reference_var = typename obj_ref_traits::object_type_var;
 
 public:
   object_reference_const_sequence_element(
       value_type const & e, CORBA::Boolean release)
-    : element_(&e)
+    : element_(std::addressof (e))
     , release_(release)
   {
   }
@@ -39,10 +41,7 @@ public:
     , release_(rhs.release_)
   {
   }
-
-  ~object_reference_const_sequence_element()
-  {
-  }
+  ~object_reference_const_sequence_element () = default;
 
   inline operator object_reference_type * () const
   {
@@ -65,8 +64,6 @@ public:
   }
 
 private:
-  // This function is not implemented
-  object_reference_const_sequence_element();
   object_reference_const_sequence_element & operator=(
       object_reference_const_sequence_element const & rhs);
 

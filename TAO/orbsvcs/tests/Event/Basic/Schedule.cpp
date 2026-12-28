@@ -11,13 +11,11 @@
 
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   EC_Schedule driver;
   return driver.run (argc, argv);
 }
-
-// ****************************************************************
 
 EC_Schedule::EC_Schedule ()
   :  scheduler_impl_ (0)
@@ -28,7 +26,9 @@ int
 EC_Schedule::parse_args (int& argc, ACE_TCHAR* argv[])
 {
   if (this->EC_Driver::parse_args (argc, argv) != 0)
-    return -1;
+    {
+      return -1;
+    }
 
   return 0;
 }

@@ -5,7 +5,9 @@ HTTP_Response::parse_line ()
 {
   this->response_.init (this->line ());
   if (this->response_.error () != Parse_HTTP_Response::HTTPU_OK)
+  {
     this->status_ = STATUS_INTERNAL_SERVER_ERROR;
+  }
 }
 
 int
@@ -14,7 +16,7 @@ HTTP_Response::espouse_line ()
   int count;
   int status;
 
-  if (this->status_ != (int)STATUS_OK)
+  if (this->status_ != static_cast<int> (STATUS_OK))
     status = this->status_;
   else
     status = this->response_line ()->code ();
@@ -22,13 +24,15 @@ HTTP_Response::espouse_line ()
   count = ACE_OS::sprintf (this->mb_->wr_ptr (), "%s %d %s\r\n",
                            "HTTP/1.1",
                            status,
-                           (char *)(*HTTP_SCode::instance ())[status]);
+                           (*HTTP_SCode::instance ())[status]);
   // Last arg is hard coded since we are suppose to report the
   // level of server we are, and not act like the level of the
   // client.  This information should be obtained from the config.
 
   if (count < 0)
+  {
     return -1;
+  }
 
   this->mb_->wr_ptr (count);
   return 0;

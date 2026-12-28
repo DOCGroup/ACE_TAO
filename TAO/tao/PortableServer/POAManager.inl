@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/SystemException.h"
 #include "ace/CORBA_macros.h"
 
@@ -19,7 +18,7 @@ TAO_POA_Manager::activate ()
   this->activate_i ();
 }
 
-#if (TAO_HAS_MINIMUM_POA == 0)
+#if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
 
 ACE_INLINE void
 TAO_POA_Manager::hold_requests (CORBA::Boolean wait_for_completion)
@@ -49,7 +48,7 @@ TAO_POA_Manager::deactivate (CORBA::Boolean etherealize_objects,
   this->deactivate_i (etherealize_objects, wait_for_completion);
 }
 
-#endif /* TAO_HAS_MINIMUM_POA == 0 */
+#endif /* TAO_HAS_MINIMUM_POA == 0 && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO) */
 
 ACE_INLINE PortableServer::POAManager::State
 TAO_POA_Manager::get_state_i ()
@@ -83,7 +82,7 @@ TAO_POA_Manager::generate_manager_id () const
   // shifting of 64 bit addresses is performed since the
   // TAO_POA_Manager object is not large enough to allow that trick.
 
-  CORBA::Long id = 0;
+  CORBA::Long id {};
 
   // Note that we reinterpret_cast to an "unsigned long" instead of
   // CORBA::ULong since we need to first cast to an integer large
@@ -91,10 +90,14 @@ TAO_POA_Manager::generate_manager_id () const
   // 64-bit platforms.
 
   if (sizeof (this) == 4)       // 32 bit address
-    id = static_cast<CORBA::Long> (reinterpret_cast <ptrdiff_t> (this));
+    {
+      id = static_cast<CORBA::Long> (reinterpret_cast <ptrdiff_t> (this));
+    }
 
   else if (sizeof (this) == 8)  // 64 bit address -- use lower 32 bits
-    id = static_cast<CORBA::Long> (reinterpret_cast <ptrdiff_t> (this) & 0xFFFFFFFFu);
+    {
+      id = static_cast<CORBA::Long> (reinterpret_cast <ptrdiff_t> (this) & 0xFFFFFFFFu);
+    }
 
   // @@ If we ever hit a platform where neither of the above cases are
   //    satisfied, we're up the creek!
@@ -109,7 +112,6 @@ TAO_POA_Manager::generate_manager_id () const
   return buf;
 }
 
-
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
 
 ACE_INLINE
@@ -119,6 +121,5 @@ CORBA::PolicyList& TAO_POA_Manager::get_policies ()
 }
 
 #endif
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL

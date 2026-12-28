@@ -11,7 +11,7 @@ POA_Holder::POA_Holder ()
 int
 POA_Holder::init (ACE_Arg_Shifter& arg_shifter)
 {
-  const ACE_TCHAR *current_arg = 0;
+  const ACE_TCHAR *current_arg {};
 
   POA_name_ = ACE_TEXT_ALWAYS_CHAR(arg_shifter.get_current ()); // Read the name of the POA
   arg_shifter.consume_arg ();
@@ -21,9 +21,13 @@ POA_Holder::init (ACE_Arg_Shifter& arg_shifter)
       if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-PriorityModel"))))
         {
           if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("CLIENT")) == 0)
-            priority_model_ = RTCORBA::CLIENT_PROPAGATED;
+            {
+              priority_model_ = RTCORBA::CLIENT_PROPAGATED;
+            }
           else
+          {
             priority_model_ = RTCORBA::SERVER_DECLARED;
+          }
           arg_shifter.consume_arg ();
 
           server_priority_ = ACE_OS::atoi (current_arg);
@@ -60,10 +64,12 @@ POA_Holder::init (ACE_Arg_Shifter& arg_shifter)
                               lanes_[l_index].lane_priority,
                               lanes_[l_index].static_threads,
                               lanes_[l_index].dynamic_threads));
-                  l_index++;
+                  ++l_index;
                 }
               else
+              {
                 break;
+              }
             } /* while -- lane values */
         } /* if -Lanes */
       else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Bands"))))
@@ -91,12 +97,13 @@ POA_Holder::init (ACE_Arg_Shifter& arg_shifter)
                   //if (TAO_debug_level > 0)
                   ACE_DEBUG ((LM_DEBUG, "band parsed - %d, %d\n",
                               bands_[b_index].low, bands_[b_index].high));
-                  b_index++;
+                  ++b_index;
                 }
               else
+              {
                 break;
+              }
             } /* while -- Band values */
-
         } /* if -Bands */
       else // something else is showing up ...
         {
@@ -138,10 +145,10 @@ POA_Holder::activate (RTCORBA::RTORB_ptr rt_orb, PortableServer::POA_ptr parent_
     {
       // Create a thread-pool.
       CORBA::ULong stacksize = 0;
-      CORBA::Boolean allow_request_buffering = 0;
+      CORBA::Boolean allow_request_buffering = false;
       CORBA::ULong max_buffered_requests = 0;
       CORBA::ULong max_request_buffer_size = 0;
-      CORBA::Boolean allow_borrowing = 0;
+      CORBA::Boolean allow_borrowing = false;
       // CORBA::ULong static_threads = 1;
       // CORBA::ULong dynamic_threads = 0;
 
@@ -153,7 +160,6 @@ POA_Holder::activate (RTCORBA::RTORB_ptr rt_orb, PortableServer::POA_ptr parent_
                                               allow_request_buffering,
                                               max_buffered_requests,
                                               max_request_buffer_size);
-
 
       // Create a thread-pool policy.
       lanes_policy =
@@ -195,7 +201,9 @@ POA_Holder::activate (RTCORBA::RTORB_ptr rt_orb, PortableServer::POA_ptr parent_
     }
 
   if (TAO_debug_level > 0)
+  {
     ACE_DEBUG ((LM_DEBUG, "creating POA %C\n", POA_name_.c_str ()));
+  }
 
   // Get the POA Manager.
   PortableServer::POAManager_var poa_manager =

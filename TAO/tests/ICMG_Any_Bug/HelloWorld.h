@@ -1,4 +1,3 @@
-
 #ifndef HELLOWORLD_H
 #define HELLOWORLD_H
 #include /**/ "ace/pre.h"
@@ -11,10 +10,13 @@ class HelloWorld
   : public virtual POA_Test::HelloWorld
 {
 public:
-  HelloWorld ();
-  /// Constructor
+  HelloWorld () = default;
+  HelloWorld (HelloWorld const &) = delete;
+  HelloWorld (HelloWorld &&) = delete;
+  HelloWorld &operator= (HelloWorld const &) = delete;
+  HelloWorld &operator= (HelloWorld &&) = delete;
 
-  virtual char * get_string ();
+  char * get_string () override;
 };
 
 #include /**/ "ace/post.h"

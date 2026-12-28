@@ -66,9 +66,6 @@ namespace TAO
   } // End TypeCode namespace
 }  // End TAO namespace
 
-// ----------------------------------------------------------------
-
-
 template <typename DiscriminatorType,
           typename StringType,
           typename TypeCodeType>
@@ -77,11 +74,11 @@ TAO::TypeCode::Case_T<DiscriminatorType,
                       StringType,
                       TypeCodeType>::clone () const
 {
-  Case<StringType, TypeCodeType> * p = 0;
+  Case<StringType, TypeCodeType> *p {};
 
-  typedef Case_T<DiscriminatorType,
-                 StringType,
-                 TypeCodeType> case_type;
+  using case_type = Case_T<DiscriminatorType,
+                           StringType,
+                           TypeCodeType>;
 
   // The compiler generated memberwise copy constructor is sufficient.
   ACE_NEW_RETURN (p,
@@ -139,7 +136,7 @@ TAO::TypeCode::Case_T<DiscriminatorType,
                       StringType,
                       TypeCodeType>::label () const
 {
-  CORBA::Any * value = 0;
+  CORBA::Any *value {};
 
   ACE_NEW_THROW_EX (value,
                     CORBA::Any,

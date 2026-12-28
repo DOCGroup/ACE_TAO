@@ -67,35 +67,36 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 
 #include "ast_structure.h"
 
-// NOTE: add (AST_ConcreteType *) is defined here because a union
-// can contain locally defined types in addition to fields.
-//
-// NOTE: add (AST_EnumValue *) is defined here because enums can
-// be defined manifest locally; the constants defined in these
-// enums are inserted in the enclosing scope. It is unlikely that
-// a BE writer will need to overload this function in AST_Union.
-
+/**
+ * @note A union can contain local types as well as fields. Constants
+ * of locally defined enums are inserted into this scope.
+ */
 class TAO_IDL_FE_Export AST_Union : public virtual AST_Structure
 {
 public:
+  AST_Union () = delete;
+  AST_Union (AST_Union const &) = delete;
+  AST_Union (AST_Union &&) = delete;
+  AST_Union &operator= (AST_Union const &) = delete;
+  AST_Union &operator= (AST_Union &&) = delete;
   AST_Union (AST_ConcreteType *disc_type,
              UTL_ScopedName *n,
              bool local,
              bool abstract);
+  ~AST_Union () override;
 
-  virtual ~AST_Union ();
+  /// Redefine this union and call the base class version.
+  void redefine (AST_Structure *from) override;
 
-  // This also calls the base class version.
-  virtual void redefine (AST_Structure *from);
-
-  virtual bool in_recursion (ACE_Unbounded_Queue<AST_Type *> &list);
-  // Are we or the parameter node involved in some kind of recursion?
+  /// Check whether this type or a type in the list is involved in recursion.
+  bool in_recursion (std::vector<AST_Type *> &list) override;
 
   // Data Accessors.
 
   AST_ConcreteType *disc_type ();
+  AST_ConcreteType const *disc_type () const;
 
-  AST_Expression::ExprType udisc_type ();
+  AST_Expression::ExprType udisc_type () const;
 
   struct DefaultValue
   {
@@ -111,97 +112,76 @@ public:
       ACE_CDR::ULong enum_val;
       ACE_CDR::LongLong longlong_val;
       ACE_CDR::ULongLong ulonglong_val;
-    } u;
-    long computed_;
-    // computed == -1 => error condition
-    //          == 0 => does not exist because all cases have been covered
-    //          == 1 => already computed
-    //          == -2 => initial value
+    } u {};
+    /// Computation state: -2 initially, -1 on error, 0 if all cases are
+    /// covered, and 1 if the default value has been computed.
+    long computed_ {-2};
   };
 
+  /// Get the default value.
   int default_value (DefaultValue &);
-  // Get the default value.
 
+  /// Return the default index used.
   virtual int default_index ();
-  // Return the default index used.
 
   // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &);
+  void dump (ACE_OSTREAM_TYPE &) override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
   static AST_Decl::NodeType const NT;
 
-  /**
-   * Get and Set Annotations on the discriminator
-   */
-  ///{
+  /// @name Discriminator annotations
+  /// @{
   AST_Annotation_Appls &disc_annotations ();
-  void disc_annotations (const AST_Annotation_Appls &annotations);
-  ///}
+  AST_Annotation_Appls const &disc_annotations () const;
+  void disc_annotations (AST_Annotation_Appls const &annotations);
+  /// @}
 
 protected:
-  virtual int compute_size_type ();
-  // Compute the size type if it is unknown.
+  /// Compute the size type if it is unknown.
+  int compute_size_type () override;
 
-  virtual AST_UnionBranch *fe_add_union_branch (AST_UnionBranch *b);
-  // Moved out of private section so it can be called from subclass.
+  // Protected so subclasses can call it.
+  AST_UnionBranch *fe_add_union_branch (AST_UnionBranch *b) override;
 
 private:
   // Data.
 
+  /// Discriminator type.
   AST_ConcreteType *pd_disc_type;
-  // Discriminator type.
 
+  /// Discriminator expression type; EV_enum denotes an enum value.
   AST_Expression::ExprType pd_udisc_type;
-  // Its expression type.
-  // Convention: udisc_type == EV_enum denotes an enum value.
 
   // Operations.
 
-  // Look up a branch by node pointer.
-  AST_UnionBranch *lookup_branch (AST_UnionBranch *branch);
-
-  // Look up the branch with the "default" label.
-  AST_UnionBranch *lookup_default ();
-
-  // Look up a branch given a branch with a label. This is used to
-  // check for duplicate labels.
-  AST_UnionBranch *lookup_label (AST_UnionBranch *b);
-
-  // Look up a union branch given an enumerator. This is used to
-  // check for duplicate enum labels.
-  AST_UnionBranch *lookup_enum (AST_UnionBranch *b);
-
-  friend int tao_yyparse ();
+  friend class tao_yy::parser;
   friend class ast_visitor_tmpl_module_inst;
 
   // Scope Management Protocol.
 
-  virtual AST_Union *fe_add_union (AST_Union *u);
+  AST_Union *fe_add_union (AST_Union *u) override;
 
-  virtual AST_Structure *fe_add_structure (AST_Structure *s);
+  AST_Structure *fe_add_structure (AST_Structure *s) override;
 
-  virtual AST_Enum *fe_add_enum (AST_Enum *e);
+  AST_Enum *fe_add_enum (AST_Enum *e) override;
 
-  virtual AST_EnumVal *fe_add_enum_val (AST_EnumVal *v);
+  AST_EnumVal *fe_add_enum_val (AST_EnumVal *v) override;
 
+  /// Compute the default value, if any.
   virtual int compute_default_value ();
-  // Compute the default value (if any).
 
+  /// Compute the default index.
   int compute_default_index ();
-  // Count the default index.
 
+  /// Default value, if any.
   DefaultValue default_value_;
-  // Default value (if any).
 
-  int default_index_;
-  // Default label index (zero based indexing).
+  /// Default label index, using zero-based indexing.
+  int default_index_ {-2};
 
-  /**
-   * Annotations on the discriminator
-   */
+  /// Annotations on the discriminator.
   AST_Annotation_Appls disc_annotations_;
 };
 

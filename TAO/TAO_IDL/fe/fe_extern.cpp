@@ -76,12 +76,14 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 
 #include "ace/OS_NS_stdio.h"
 
+#include <cstring>
+
 extern int tao_yyparse ();
 
 #ifdef USE_MCPP_BUFFER_LEXING
-char *tao_preproc_buffer = 0;
-int tao_preproc_buffer_length = 0;
-int tao_preproc_buffer_pos = 0;
+char *tao_preproc_buffer {};
+int tao_preproc_buffer_length {};
+int tao_preproc_buffer_pos {};
 #else
 extern FILE *tao_yyin;
 #endif /* USE_MCPP_BUFFER_LEXING */
@@ -116,7 +118,7 @@ void
 FE_set_yyin (char * f)
 {
   tao_preproc_buffer = f;
-  tao_preproc_buffer_length = ACE_OS::strlen (f);
+  tao_preproc_buffer_length = std::strlen (f);
 }
 #else
 void
@@ -131,7 +133,7 @@ FE_set_yyin (FILE * f)
 UTL_Error *
 FE_new_UTL_Error ()
 {
-  UTL_Error *retval = nullptr;
+  UTL_Error *retval {};
   ACE_NEW_RETURN (retval,
                   UTL_Error,
                   nullptr);
@@ -142,7 +144,7 @@ FE_new_UTL_Error ()
 UTL_Indenter *
 FE_new_UTL_Indenter ()
 {
-  UTL_Indenter *retval = nullptr;
+  UTL_Indenter *retval {};
   ACE_NEW_RETURN (retval,
                   UTL_Indenter,
                   nullptr);

@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    CSD_TP_Corba_Request.h
- *
+ *  @file CSD_TP_Corba_Request.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
-
 #ifndef TAO_CSD_TP_CORBA_REQUEST_H
 #define TAO_CSD_TP_CORBA_REQUEST_H
 
@@ -32,8 +26,7 @@ namespace TAO
   namespace CSD
   {
     class TP_Corba_Request;
-    typedef TAO_Intrusive_Ref_Count_Handle<TP_Corba_Request>
-                                             TP_Corba_Request_Handle;
+    using TP_Corba_Request_Handle = TAO_Intrusive_Ref_Count_Handle<TP_Corba_Request>;
 
     /**
      * @class TP_Corba_Request
@@ -46,14 +39,17 @@ namespace TAO
     class TAO_CSD_TP_Export TP_Corba_Request : public TP_Request
     {
     public:
-      /// Virtual Destructor.
-      virtual ~TP_Corba_Request();
+      TP_Corba_Request () = delete;
+      ~TP_Corba_Request() override;
+      TP_Corba_Request (TP_Corba_Request const &) = delete;
+      TP_Corba_Request &operator= (TP_Corba_Request const &) = delete;
+      TP_Corba_Request (TP_Corba_Request &&) = delete;
+      TP_Corba_Request &operator= (TP_Corba_Request &&) = delete;
 
     protected:
-      /// Constructor.
-      TP_Corba_Request(const PortableServer::ObjectId& object_id,
+      TP_Corba_Request(PortableServer::ObjectId const &object_id,
                        PortableServer::POA_ptr         poa,
-                       const char*                     operation,
+                       char const *                    operation,
                        PortableServer::Servant         servant,
                        TP_Servant_State*               servant_state,
                        TAO_ServerRequest&              server_request);

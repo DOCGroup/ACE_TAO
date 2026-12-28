@@ -1,7 +1,5 @@
-
-
 This test make sure that the collocation scheme works fine in case
-of diamond shaped multiple inheritance.  The case taken into account
+of diamond shaped multiple inheritance. The case taken into account
 is the following:
 
                       Top
@@ -23,12 +21,9 @@ To run the test you can do the following:
 $ make-----------------------<BOTTOM>-------------------------------
 The Test Completed Successfully. Congratulations!
 
-
 Calling ShutDown on Top.
 
-
 D:\Devel\ACE_wrappers\TAO\tests\Multiple>Client.exe
-
 
 $ run_test.pl
 
@@ -55,9 +50,7 @@ The right output of the client should in any case be the one outlined
 below. Anyhow the test is self checking so it will detect wrong answer
 caused by weirdness in the collocation.
 
-
 ------------------------<TOP>-------------------------------
-
 
 Calling all method supported by the Interface Top
 
@@ -66,7 +59,6 @@ Call to <top_quote> returned with success: Ciao
 ------------------------<TOP>-------------------------------
 
 ------------------------<LEFT>-------------------------------
-
 
 Calling all method supported by the Interface Left
 
@@ -77,7 +69,6 @@ Call to <left_quote> returned with success: Hola
 
 ------------------------<RIGHT>-------------------------------
 
-
 Calling all method supported by the Interface Right
 
 Call to <top_quote> returned with success: Ciao
@@ -87,7 +78,6 @@ Call to <right_quote> returned with success: Hello
 
 -----------------------<BOTTOM>-------------------------------
 
-
 Calling all method supported by the Interface Bottom
 
 Call to <top_quote> returned with success: Ciao
@@ -96,7 +86,6 @@ Call to <right_quote> returned with success: Hello
 Call to <bottom_quote> returned with success: Previet
 
 -----------------------<BOTTOM>-------------------------------
-
 
 The Test Completed Successfully. Congratulations!
 

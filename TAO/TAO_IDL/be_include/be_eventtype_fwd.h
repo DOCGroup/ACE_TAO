@@ -1,15 +1,11 @@
-/* -*- c++ -*- */
-
-//=============================================================================
 /**
- *  @file    be_eventtype_fwd.h
+ *  @file be_eventtype_fwd.h
  *
- *  Extension of class AST_EventType_Fwd that provides additional
+ *  @brief Extension of class AST_EventType_Fwd that provides additional
  *  means for C++ mapping of an eventtype.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef BE_EVENTTYPE_FWD_H
 #define BE_EVENTTYPE_FWD_H
@@ -17,25 +13,22 @@
 #include "be_valuetype_fwd.h"
 #include "ast_eventtype_fwd.h"
 
+/// Extends be_valuetype_fwd with additional means for C++ mapping of a
+/// forward-declared eventtype.
 class be_eventtype_fwd : public virtual be_valuetype_fwd,
                          public virtual AST_EventTypeFwd
 {
-  // =TITLE
-  //   be_valuetype_fwd
-  //
-  // =DESCRIPTION
-  //   Extensions to the be_interface_fwd class
 public:
   be_eventtype_fwd (AST_Interface *dummy,
                     UTL_ScopedName *n);
 
-  virtual ~be_eventtype_fwd ();
+  ~be_eventtype_fwd () override;
 
   // Visiting.
-  virtual int accept (be_visitor* visitor);
+  int accept (be_visitor* visitor) override;
 
   // Cleanup
-  virtual void destroy ();
+  void destroy () override;
 };
 
 #endif // if !defined

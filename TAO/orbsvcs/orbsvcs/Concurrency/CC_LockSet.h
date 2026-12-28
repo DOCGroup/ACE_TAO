@@ -1,10 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file      CC_LockSet.h
+ *  @file CC_LockSet.h
  *
- *    This class implements the lock set interface from the
+ *    @brief This class implements the lock set interface from the
  *    concurrency service.
  *
  *    In the present implementation the multiple possesion semantics
@@ -23,8 +20,6 @@
  *
  *  @author   Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef _CC_LOCKSET_H
 #define _CC_LOCKSET_H
@@ -60,7 +55,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 /// this: Firstly the lock modes are ordered from weakest to strongest
 /// in the internal representation, and secondly it is possible to
 /// indicate a 'non-mode' (CC_EM)
-typedef enum {CC_EM=-1, CC_IR=0, CC_R, CC_U, CC_IW, CC_W} CC_LockModeEnum;
+enum CC_LockModeEnum { CC_EM = -1, CC_IR = 0, CC_R, CC_U, CC_IW, CC_W };
 
 /**
  * @class CC_LockSet
@@ -72,38 +67,43 @@ typedef enum {CC_EM=-1, CC_IR=0, CC_R, CC_U, CC_IW, CC_W} CC_LockModeEnum;
  * detailed descriptions apart from the comments in this file At
  * present the lock set is not really a set, but only one lock.
  */
-class TAO_Concurrency_Serv_Export CC_LockSet :  public POA_CosConcurrencyControl::LockSet
+class TAO_Concurrency_Serv_Export CC_LockSet : public POA_CosConcurrencyControl::LockSet
 {
 public:
-  /// Default constructor
   CC_LockSet ();
 
   /// Constructor used if create_related is used to create the lock
   /// set.
   CC_LockSet (CosConcurrencyControl::LockSet_ptr related);
+  ~CC_LockSet () override;
+  CC_LockSet (CC_LockSet const &) = delete;
+  CC_LockSet &operator = (CC_LockSet const &) = delete;
+  CC_LockSet (CC_LockSet &&) = delete;
+  CC_LockSet &operator = (CC_LockSet &&) = delete;
 
-  /// Destructor.
-  ~CC_LockSet ();
-
-  // = CosConcurrencyControl methods
+  /// @name CosConcurrencyControl methods
+  /// @{
   /// Acquires this lock. Blocks until lock is obtained
-  virtual void lock (CosConcurrencyControl::lock_mode mode);
+  void lock (CosConcurrencyControl::lock_mode mode) override;
 
   /// Tries to acquire this lock. If it is not possible to acquire the
   /// lock, false is returned
-  virtual CORBA::Boolean try_lock (CosConcurrencyControl::lock_mode mode);
+  CORBA::Boolean try_lock (CosConcurrencyControl::lock_mode mode) override;
 
   /// Releases this lock.
-  virtual void unlock (CosConcurrencyControl::lock_mode mode);
+  void unlock (CosConcurrencyControl::lock_mode mode) override;
 
   /// Changes the mode of this lock.
-  virtual void change_mode (CosConcurrencyControl::lock_mode held_mode,
-                            CosConcurrencyControl::lock_mode new_mode);
+  void change_mode (CosConcurrencyControl::lock_mode held_mode,
+                    CosConcurrencyControl::lock_mode new_mode) override;
 
-  // = Debugging methods
+  /// @}
+  /// @name Debugging methods
+  /// @{
   /// Dump the state of the object to stdout
   void dump ();
 
+  /// @}
 private:
   /// Converts the CORBA specification's lock mode to the internal
   /// representation
@@ -116,15 +116,14 @@ private:
   /// Returns true if the held lock and the requested lock are compatible
   CORBA::Boolean compatible (CC_LockModeEnum mr);
 
-  // The _i functions below ensures atomical access the the state data
-  // for the lock set. The functions acquires a thread lock in order
-  // to insure consistency within the lock set. The return value
-  // typically indicates whether the current thread should be
-  // suspended or not (by locking the semaphore.
+  /// The _i functions below ensure atomic access to the lock set state.
+  /// They acquire a thread lock to maintain consistency. Their return
+  /// values typically indicate whether the current thread should be
+  /// suspended by locking the semaphore.
 
   /// Locks the access to the data and decides whether to lock or
-  /// not. Returns 1 if the semaphore should be locked.
-  int lock_i (CC_LockModeEnum lm);
+  /// not. Returns true if the semaphore should be locked.
+  bool lock_i (CC_LockModeEnum lm);
 
   // int unlock_i (CosConcurrencyControl::lock_mode lm);
   // This function is not necessary because we lock access to the data
@@ -132,40 +131,35 @@ private:
   // the queue. Thereafter we release the lock.
 
   /// Locks the access to the data and determines whether to return
-  /// true or false. Returns 1 if true should be returned.
-  int try_lock_i (CC_LockModeEnum lm);
+  /// true or false.
+  bool try_lock_i (CC_LockModeEnum lm);
 
   /// Locks access to the data and determines if the semaphore should
-  /// be locked. Returns 1 if the semaphore should be locked.
-  int change_mode_i (CC_LockModeEnum lm_held,
-                     CC_LockModeEnum lm_new);
+  /// be locked. Returns true if the semaphore should be locked.
+  bool change_mode_i (CC_LockModeEnum lm_held,
+                      CC_LockModeEnum lm_new);
 
   /// Locks access ti the data and checks whether the lock is held.
-  int lock_held (CC_LockModeEnum lm);
+  bool lock_held (CC_LockModeEnum lm);
 
   /// An array of lock counters that counts how many locks of that type
   /// that the lock set holds.
   int lock_[NUMBER_OF_LOCK_MODES];
 
-  // ACE_Thread_Semaphore semaphore_;
   /**
    * This is the semaphore for the lock set. The semaphore is used to
    * queue requests for locks in modes stronger than currently
-   * possible to grant.  Note that the <ACE_Token> provides strict
-   * FIFO ordering of acquisition/release of the lock.
+   * possible to grant.
+   *
+   * @note The @c ACE_Token provides strict FIFO ordering of
+   * acquisition and release of the lock.
    */
   ACE_Token semaphore_;
 
-  /**
-   * If this lock set is related to another lock set, this is the
-   * pointer to the related lock set. This is a really simple
-   * solution, but since transactions are not supported in the first
-   * version there should be no reason to drop lock sets together. The
-   * <LockSetCoordinator> is not implemented (it has the
-   * responsibilities of dropping the locks).
-   */
-  // CosConcurrencyControl::LockSet_ptr related_lockset_;
-
+  // A related lock set could be tracked by a pointer. Transactions are
+  // not supported, so there should be no reason to drop lock sets
+  // together. LockSetCoordinator, which would drop the locks, is not
+  // implemented.
   /// Mapping between requested and held lock modes. Used by compatible
   /// (...).  Uses the internal enumeration as indices.
   static CORBA::Boolean const compatible_[NUMBER_OF_LOCK_MODES][NUMBER_OF_LOCK_MODES];

@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     IIOP_Endpoint.h
- *
- *  IIOP implementation of PP Framework Endpoint interface.
- *
+ *  @file IIOP_Endpoint.h
+ *  @brief IIOP implementation of PP Framework Endpoint interface.
  *  @author  Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_IIOP_ENDPOINT_H
 #define TAO_IIOP_ENDPOINT_H
@@ -49,74 +43,66 @@ public:
   friend class TAO_IIOP_Profile;
   friend class TAO_SSLIOP_Profile;
 
-  /// Default constructor.
   TAO_IIOP_Endpoint ();
 
   /// Constructor.  This is the most efficient constructor since it
   /// does not require any address resolution processing.
-  TAO_IIOP_Endpoint (const char *host,
+  TAO_IIOP_Endpoint (char const *host,
                      CORBA::UShort port,
-                     const ACE_INET_Addr &addr,
+                     ACE_INET_Addr const &addr,
                      CORBA::Short priority = TAO_INVALID_PRIORITY);
 
-  /// Constructor.
-  TAO_IIOP_Endpoint (const ACE_INET_Addr &addr,
+  TAO_IIOP_Endpoint (ACE_INET_Addr const &addr,
                      int use_dotted_decimal_addresses);
 
   /// Constructor.  This constructor is used when decoding endpoints.
-  TAO_IIOP_Endpoint (const char *host,
+  TAO_IIOP_Endpoint (char const *host,
                      CORBA::UShort port,
                      CORBA::Short priority);
 
-  /// Destructor.
-  ~TAO_IIOP_Endpoint () = default;
+  ~TAO_IIOP_Endpoint () override = default;
 
-  // = Implementation of abstract TAO_Endpoint methods.  See
-  // Endpoint.h for their documentation.
-
-  virtual TAO_Endpoint *next ();
+  TAO_Endpoint *next () override;
 
   /**
    * Return the next endpoint in the list, but use protocol-specific
    * filtering to constrain the value. The orb core is needed to supply
    * any sort of filter arguments, and the root endpoint is needed in case
-   * the algorithm needs to rewind. If the supplied root is 0, then this
+   * the algorithm needs to rewind. If the supplied root is nullptr, then this
    * is assumed to be the candidate next endpoint.
    *
-   * To use this, the caller starts off the change with root == 0. This
+   * To use this, the caller starts off the change with root == nullptr. This
    * is a bit of a violation in logic, a more correct implementation would
-   * accept this == 0 and a non-null root.
+   * accept this == nullptr and a non-null root.
    * To do iteration using next_filtered, do:
-   *   for (TAO_Endpoint *ep = root_endpoint->next_filtered (orb_core, 0);
-   *        ep != 0;
+   *   for (TAO_Endpoint *ep = root_endpoint->next_filtered (orb_core, nullptr);
+   *        ep != nullptr;
    *        ep = ep->next_filtered(orb_core, root_endpoint)) { }
    */
-  virtual TAO_Endpoint *next_filtered (TAO_ORB_Core *, TAO_Endpoint *root);
+  TAO_Endpoint *next_filtered (TAO_ORB_Core *, TAO_Endpoint *root) override;
 
-  virtual int addr_to_string (char *buffer, size_t length);
+  int addr_to_string (char *buffer, size_t length) override;
 
   /// Makes a copy of @c this
-  virtual TAO_Endpoint *duplicate ();
+  TAO_Endpoint *duplicate () override;
 
   /// Return true if this endpoint is equivalent to @a other_endpoint.  Two
   /// endpoints are equivalent if their port and host are the same.
-  virtual CORBA::Boolean is_equivalent (const TAO_Endpoint *other_endpoint);
+  CORBA::Boolean is_equivalent (TAO_Endpoint const *other_endpoint) override;
 
   /// Return a hash value for this object.
-  virtual CORBA::ULong hash ();
+  CORBA::ULong hash () override;
 
-  // = IIOP_Endpoint-specific methods.
-
-  /// Return a reference to the <object_addr>.
-  const ACE_INET_Addr &object_addr () const;
+  /// Return a reference to the @c object_addr.
+  ACE_INET_Addr const &object_addr () const;
 
   /// Return a pointer to the host string.  This object maintains
   /// ownership of this string.
-  const char *host () const;
+  char const *host () const;
 
-  /// Copy the string @a h into <host_> and return the resulting pointer.
+  /// Copy the string @a h into @c host_ and return the resulting pointer.
   /// This object maintains ownership of this string.
-  const char *host (const char *h);
+  char const *host (char const *h);
 
   /// Return the port number.
   CORBA::UShort port () const;
@@ -128,7 +114,7 @@ public:
   bool is_preferred_network () const;
 
   /// Return the preferred network if any.
-  const char *preferred_network () const;
+  char const *preferred_network () const;
 
 #if defined (ACE_HAS_IPV6)
   /// Does the host string represent an IPv6 decimal address.
@@ -137,15 +123,15 @@ public:
 
   /// Need to have an assignment operator since the IIOP_Profile class may
   /// have to reorder its list of endpoints based on filtering by the EndpointPolicy.
-  TAO_IIOP_Endpoint & operator= (const TAO_IIOP_Endpoint& other);
+  TAO_IIOP_Endpoint &operator= (TAO_IIOP_Endpoint const &other);
 
   /// Given a comma separated list of preferred interface directives, which
-  /// are of the form <wild_remote>=<wild_local>, this function will retrieve
+  /// are of the form @c wild_remote = @c wild_local, this function will retrieve
   /// the list of preferred local ip addresses by matching wild_local against
   /// the list of all local ip interfaces, for any directive where wild_remote
   /// matches the host from our endpoint.
-  static void find_preferred_interfaces (const ACE_CString& host,
-                                         const ACE_CString& csvPreferred,
+  static void find_preferred_interfaces (ACE_CString const &host,
+                                         ACE_CString const& csvPreferred,
                                          ACE_Vector<ACE_CString>& preferred);
 
 private:
@@ -155,7 +141,7 @@ private:
                                       bool want_ipv6);
 
   /// Helper method for setting INET_Addr.
-  int set (const ACE_INET_Addr &addr,
+  int set (ACE_INET_Addr const &addr,
            int use_dotted_decimal_addresses);
 
   /// Helper method for object_addr () call.
@@ -163,14 +149,14 @@ private:
 
   /// Generate preferred interfaces from the options passed in by the
   /// user.
-  CORBA::ULong preferred_interfaces (const char *csvPreferred,
+  CORBA::ULong preferred_interfaces (char const *csvPreferred,
                                      bool enforce,
                                      TAO_IIOP_Profile &profile);
 
   /// Chain a new duplicate of ourself with the specified
   /// local preferred interface.
   TAO_IIOP_Endpoint *add_local_endpoint (TAO_IIOP_Endpoint *ep,
-                                         const char *local,
+                                         char const *local,
                                          TAO_IIOP_Profile &profile);
 
   /// Canonical copy constructor
@@ -179,36 +165,36 @@ private:
    * accidentally. Clients should only use duplicate () to make a deep
    * copy
    */
-  TAO_IIOP_Endpoint (const TAO_IIOP_Endpoint &);
+  TAO_IIOP_Endpoint (TAO_IIOP_Endpoint const &);
 
 private:
   /// String representing the host name.
-  CORBA::String_var host_;
+  CORBA::String_var host_ {};
 
   /// TCP port number.
   CORBA::UShort port_;
 
 #if defined (ACE_HAS_IPV6)
   /// Does the host string represent an IPv6 decimal address.
-  bool is_ipv6_decimal_;
+  bool is_ipv6_decimal_ {};
 #endif /* ACE_HAS_IPV6 */
 
   /// Is this endpoint created encodable as part of the IOR?
   bool is_encodable_;
 
   /// Flag to indicate if the address has been resolved and set.
-  mutable bool object_addr_set_;
+  mutable bool object_addr_set_ {};
 
   /// Cached instance of ACE_INET_Addr for use in making
   /// invocations, etc.
-  mutable ACE_INET_Addr object_addr_;
+  mutable ACE_INET_Addr object_addr_ {};
 
   /// Preferred path for this endpoint.
-  TAO::IIOP_Endpoint_Info preferred_path_;
+  TAO::IIOP_Endpoint_Info preferred_path_ {};
 
   /// IIOP Endpoints can be strung into a list.  Return the next
   /// endpoint in the list, if any.
-  TAO_IIOP_Endpoint *next_;
+  TAO_IIOP_Endpoint *next_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

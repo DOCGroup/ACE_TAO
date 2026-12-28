@@ -36,7 +36,7 @@ gen_size ()
 static int
 malloc_recurse (int count)
 {
-  static char default_char = 0;
+  static char default_char {};
 
   if (count <= 0)
     {
@@ -49,32 +49,38 @@ malloc_recurse (int count)
     }
   else
     {
-      int alloc_size = gen_size ();
-      void *ptr = Malloc::instance ()->malloc (alloc_size);
+      int const alloc_size = gen_size ();
+      void *const ptr = Malloc::instance ()->malloc (alloc_size);
 
-      if (ptr == 0)
+      if (ptr == nullptr)
+      {
         ACE_ERROR ((LM_ERROR,
                     "(%P|%t) *** malloc of size %d failed, %p\n%a",
                    "malloc",
                     alloc_size));
+      }
       else
         {
           ACE_OS::memset (ptr, default_char++, alloc_size);
 
           if (Options::instance ()->debug ())
+          {
             ACE_DEBUG ((LM_INFO,
                         "(%P|%t) %u (alloc), size = %d\n",
                         ptr,
                         alloc_size));
+          }
 
           // Call ourselves recursively
           malloc_recurse (count - 1);
 
           if (Options::instance ()->debug ())
+          {
             ACE_DEBUG ((LM_INFO,
                         "(%P|%t) %u (free), size = %d\n",
                         ptr,
                         alloc_size));
+          }
           Malloc::instance ()->free (ptr);
         }
     }
@@ -83,14 +89,14 @@ malloc_recurse (int count)
 }
 
 #if defined (ACE_HAS_THREADS)
-static void *
+static ACE_THR_FUNC_RETURN
 worker (void *arg)
 {
   // Cast the arg to a long, first, because a pointer is the same
   // size as a long on all current ACE platforms.
   malloc_recurse (static_cast<int> (reinterpret_cast<intptr_t> (arg)));
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 #endif /* ACE_HAS_THREADS */
 
@@ -105,12 +111,16 @@ spawn ()
       if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (worker),
                                                   (void *) Options::instance ()->iteration_count (),
                                                   THR_BOUND) == -1)
+      {
         ACE_ERROR ((LM_ERROR, "%p\n%a", "thread create failed"));
+      }
 #else
       if (Options::instance ()->spawn_count () > 1)
-        ACE_ERROR ((LM_ERROR,
-                    "only one thread may be run in a process on this platform\n%a",
-                    1));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "only one thread may be run in a process on this platform\n%a",
+                      1));
+        }
 #endif /* ACE_HAS_THREADS */
     }
 #if !defined (ACE_WIN32)
@@ -127,14 +137,14 @@ spawn ()
           ACE_OS::sprintf (msg_size, "%lu",
                            (unsigned long)
                              Options::instance ()->max_msg_size ());
-          const char *cp = 0;
+          char const *cp = nullptr;
 
           if (Options::instance ()->debug ())
             cp = "-d";
           else
             cp = "";
 
-          const char *argv[] =
+          char const *const argv[] =
           {
             Options::instance ()->slave_name (),
             "-p",
@@ -143,12 +153,14 @@ spawn ()
             "-L",
             msg_size,
             cp,
-            0
+            nullptr
           };
 
           if (ACE_OS::execv (Options::instance ()->program_name (),
-                             (char *const *) argv) == -1)
+                             const_cast<char *const *> (argv)) == -1)
+          {
             ACE_ERROR ((LM_ERROR, "%p\n", "exec failed"));
+          }
           ACE_OS::_exit (1);
         }
       else
@@ -184,8 +196,10 @@ wait_for_children ()
     {
       pid_t pid;
 
-      while ((pid = ACE_OS::wait (0)) != -1)
+      while ((pid = ACE_OS::wait (nullptr)) != -1)
+      {
         ACE_DEBUG ((LM_DEBUG, "(%P|%t) reaped pid = %d\n", pid));
+      }
     }
 #endif /* ACE_WIN32 */
 }
@@ -222,8 +236,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       for (size_t i = 0;
            i < Options::instance ()->spawn_count ();
-           i++)
+           ++i)
+      {
         spawn ();
+      }
 
       wait_for_children ();
       Malloc::instance ()->remove ();

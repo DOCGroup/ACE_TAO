@@ -1,5 +1,3 @@
-
-
 ========================================================================
     DYNAMIC LINK LIBRARY : labview_test_controller Project Overview
 ========================================================================
@@ -44,7 +42,6 @@ The remainder of this is what Visual Studio .NET generated for this project.
 AppWizard has created this labview_test_controller DLL for you.
 This file contains a summary of what you will find in each of the files that
 make up your labview_test_controller application.
-
 
 labview_test_controller.vcproj
     This is the main project file for VC++ projects generated using an Application Wizard.

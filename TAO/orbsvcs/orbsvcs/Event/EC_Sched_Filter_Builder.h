@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   EC_Sched_Filter_Builder.h
- *
+ *  @file EC_Sched_Filter_Builder.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -41,16 +38,17 @@ class TAO_EC_Event_Channel_Base;
 class TAO_RTSchedEvent_Export TAO_EC_Sched_Filter_Builder : public TAO_EC_Filter_Builder
 {
 public:
-  /// constructor.
   TAO_EC_Sched_Filter_Builder (TAO_EC_Event_Channel_Base* ec);
 
   /// destructor...
-  virtual ~TAO_EC_Sched_Filter_Builder ();
+  virtual ~TAO_EC_Sched_Filter_Builder () override;
 
-  // = The TAO_EC_Filter_Builder methods...
+  /// @name The TAO_EC_Filter_Builder methods
+  /// @{
   TAO_EC_Filter* build (TAO_EC_ProxyPushSupplier *supplier,
-                        RtecEventChannelAdmin::ConsumerQOS& qos) const;
+                        RtecEventChannelAdmin::ConsumerQOS& qos) const override;
 
+  /// @}
 private:
   /// Recursively build the filter tree.
   TAO_EC_Filter* recursive_build (TAO_EC_ProxyPushSupplier *supplier,

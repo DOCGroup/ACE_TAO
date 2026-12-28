@@ -13,9 +13,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_RT_Thread_Lane_Resources_Manager::TAO_RT_Thread_Lane_Resources_Manager (TAO_ORB_Core &orb_core)
-  : TAO_Thread_Lane_Resources_Manager (orb_core),
-    default_lane_resources_ (0),
-    tp_manager_ (0)
+  : TAO_Thread_Lane_Resources_Manager (orb_core)
 {
   // Create the default resources.
   ACE_NEW (this->default_lane_resources_,
@@ -38,14 +36,13 @@ TAO_RT_Thread_Lane_Resources_Manager::~TAO_RT_Thread_Lane_Resources_Manager ()
 int
 TAO_RT_Thread_Lane_Resources_Manager::open_default_resources ()
 {
-  TAO_ORB_Parameters *params =
-    this->orb_core_->orb_params ();
+  TAO_ORB_Parameters * const params = this->orb_core_->orb_params ();
 
   TAO_EndpointSet endpoint_set;
 
   params->get_endpoint_set (TAO_DEFAULT_LANE, endpoint_set);
 
-  bool ignore_address = false;
+  bool const ignore_address {};
 
   int const result =
     this->default_lane_resources_->open_acceptor_registry (endpoint_set,
@@ -82,7 +79,7 @@ TAO_RT_Thread_Lane_Resources_Manager::close_all_transports ()
 }
 
 int
-TAO_RT_Thread_Lane_Resources_Manager::is_collocated (const TAO_MProfile &mprofile)
+TAO_RT_Thread_Lane_Resources_Manager::is_collocated (TAO_MProfile const &mprofile)
 {
   int result =
     this->default_lane_resources_->is_collocated (mprofile);
@@ -101,12 +98,13 @@ TAO_RT_Thread_Lane_Resources_Manager::lane_resources ()
     *this->orb_core_->get_tss_resources ();
 
   // Get the lane for this thread.
-  TAO_Thread_Lane *lane =
-    static_cast <TAO_Thread_Lane *> (tss.lane_);
+  TAO_Thread_Lane * const lane = static_cast <TAO_Thread_Lane *> (tss.lane_);
 
   // If we have a valid lane, use that lane's resources.
   if (lane)
-    return lane->resources ();
+    {
+      return lane->resources ();
+    }
   else
     // Otherwise, return the default resources.
     return *this->default_lane_resources_;
@@ -127,12 +125,12 @@ TAO_RT_Thread_Lane_Resources_Manager::tp_manager ()
 TAO_Thread_Lane_Resources_Manager *
 TAO_RT_Thread_Lane_Resources_Manager_Factory::create_thread_lane_resources_manager (TAO_ORB_Core &core)
 {
-  TAO_Thread_Lane_Resources_Manager *manager = 0;
+  TAO_Thread_Lane_Resources_Manager *manager {};
 
   /// Create the RT Thread Lane Resources Manager.
   ACE_NEW_RETURN (manager,
                   TAO_RT_Thread_Lane_Resources_Manager (core),
-                  0);
+                  nullptr);
 
   return manager;
 }

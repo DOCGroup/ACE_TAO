@@ -6,16 +6,13 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO::CSD::TP_Remote_Request::~TP_Remote_Request()
-{
-}
+TAO::CSD::TP_Remote_Request::~TP_Remote_Request () = default;
 
 void
 TAO::CSD::TP_Remote_Request::prepare_for_queue_i()
 {
   this->do_clone();
 }
-
 
 void
 TAO::CSD::TP_Remote_Request::dispatch_i()
@@ -24,7 +21,7 @@ TAO::CSD::TP_Remote_Request::dispatch_i()
     {
       this->do_dispatch();
     }
-  catch (const ::CORBA::Exception&)
+  catch (::CORBA::Exception const &)
     {
       // Eat these.  We probably should log these, but since we have already
       // unblocked the requesting thread there is no point in saving it or
@@ -37,7 +34,6 @@ TAO::CSD::TP_Remote_Request::dispatch_i()
       // doing anything with it.
     }
 }
-
 
 void
 TAO::CSD::TP_Remote_Request::cancel_i()

@@ -1,5 +1,3 @@
-/* -*- C++ -*-  */
-
 #ifndef MESSENGERSHUTDOWNTIMER_H_
 #define MESSENGERSHUTDOWNTIMER_H_
 
@@ -9,16 +7,18 @@
 class MessengerShutdownTimer : public ACE_Event_Handler
 {
 public:
-  // Constructor
   MessengerShutdownTimer (CORBA::ORB_ptr orb);
+  MessengerShutdownTimer (MessengerShutdownTimer const &) = delete;
+  MessengerShutdownTimer (MessengerShutdownTimer &&) = delete;
+  MessengerShutdownTimer &operator= (MessengerShutdownTimer const &) = delete;
+  MessengerShutdownTimer &operator= (MessengerShutdownTimer &&) = delete;
 
-  virtual int handle_timeout (
+  int handle_timeout (
     const ACE_Time_Value & current_time,
-    const void * act);
+    const void * act) override;
 
 private:
   CORBA::ORB_var orb_;
 };
-
 
 #endif /* MESSENGERSHUTDOWNTIMER_H_  */

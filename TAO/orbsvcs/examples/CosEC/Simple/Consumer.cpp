@@ -7,8 +7,8 @@ const ACE_TCHAR *ior = ACE_TEXT ("file://ec.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -31,18 +31,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Consumer consumer;
 
   return consumer.run (argc, argv);
-}
-
-// ****************************************************************
-
-Consumer::Consumer ()
-  : event_count_ (0)
-{
 }
 
 int
@@ -51,11 +44,12 @@ Consumer::run (int argc, ACE_TCHAR* argv[])
   try
     {
       // ORB initialization boiler plate...
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // Do *NOT* make a copy because we don't want the ORB to outlive
       // the Consumer object.
@@ -63,10 +57,8 @@ Consumer::run (int argc, ACE_TCHAR* argv[])
 
       CORBA::Object_var object =
         orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var poa =
-        PortableServer::POA::_narrow (object.in ());
-      PortableServer::POAManager_var poa_manager =
-        poa->the_POAManager ();
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
 
       // Obtain the event channel, we could use a naming service, a
@@ -75,18 +67,15 @@ Consumer::run (int argc, ACE_TCHAR* argv[])
       object =
         orb->string_to_object (ior);
 
-      CosEventChannelAdmin::EventChannel_var event_channel =
+      CosEventChannelAdmin::EventChannel_var const event_channel =
         CosEventChannelAdmin::EventChannel::_narrow (object.in ());
 
       // The canonical protocol to connect to the EC
-      CosEventChannelAdmin::ConsumerAdmin_var consumer_admin =
-        event_channel->for_consumers ();
+      CosEventChannelAdmin::ConsumerAdmin_var const consumer_admin = event_channel->for_consumers ();
 
-      CosEventChannelAdmin::ProxyPushSupplier_var supplier =
-        consumer_admin->obtain_push_supplier ();
+      CosEventChannelAdmin::ProxyPushSupplier_var const supplier = consumer_admin->obtain_push_supplier ();
 
-      CosEventComm::PushConsumer_var consumer =
-        this->_this ();
+      CosEventComm::PushConsumer_var const consumer = this->_this ();
 
       supplier->connect_push_consumer (consumer.in ());
 
@@ -101,7 +90,7 @@ Consumer::run (int argc, ACE_TCHAR* argv[])
       // work_pending()/perform_work() to do more interesting stuff.
       // Check the supplier for the proper way to do cleanup.
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Consumer::run");
       return 1;
@@ -110,7 +99,7 @@ Consumer::run (int argc, ACE_TCHAR* argv[])
 }
 
 void
-Consumer::push (const CORBA::Any &)
+Consumer::push (CORBA::Any const &)
 {
   this->event_count_ ++;
   if (this->event_count_ % 100 == 0)

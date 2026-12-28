@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- * @file   LB_LoadAlert.h
- *
+ * @file LB_LoadAlert.h
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_LB_LOAD_ALERT_H
 #define TAO_LB_LOAD_ALERT_H
@@ -28,7 +22,6 @@ class TAO_LoadBalancing_Export TAO_LB_LoadAlert
   : public virtual POA_CosLoadBalancing::LoadAlert
 {
 public:
-  /// Constructor.
   TAO_LB_LoadAlert ();
 
   /**
@@ -36,32 +29,36 @@ public:
    *
    * Methods required by the CosLoadBalancing::LoadAlert interface.
    */
-  //@{
+  /// @{
   /// Forward requests back to the load manager via the object group
   /// reference.
-  virtual void enable_alert ();
+  void enable_alert () override;
 
   /// Stop forwarding requests, and begin accepting them again.
-  virtual void disable_alert ();
+  void disable_alert () override;
 
-  //@}
+  /// @}
 
   /// Has this LoadAlert servant been alerted of a high load condition
   /// by the LoadManager.
   CORBA::Boolean alerted () const;
 
+  TAO_LB_LoadAlert (TAO_LB_LoadAlert const &) = delete;
+  TAO_LB_LoadAlert (TAO_LB_LoadAlert &&) = delete;
+  TAO_LB_LoadAlert & operator= (TAO_LB_LoadAlert const &) = delete;
+  TAO_LB_LoadAlert & operator= (TAO_LB_LoadAlert &&) = delete;
+
 // protected:
-  /// Destructor.
   /**
    * Protected destructor to enforce correct memory management via
    * reference counting.
    */
-  virtual ~TAO_LB_LoadAlert ();
+  ~TAO_LB_LoadAlert () override;
 
 private:
   /// Has this LoadAlert servant been alerted of a high load condition
   /// by the LoadManager?
-  CORBA::Boolean alerted_;
+  CORBA::Boolean alerted_ {};
 
   /// Lock used to synchronized access to the LoadAlert state.
   mutable TAO_SYNCH_MUTEX lock_;

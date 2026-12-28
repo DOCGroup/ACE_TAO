@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Bank_Client_i.h
- *
- *  This class implements the  interface calls for RMI.
- *
+ *  @file Bank_Client_i.h
+ *  @brief This class implements the  interface calls for RMI.
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef BANK_CLIENT_I_H
 #define BANK_CLIENT_I_H
@@ -28,14 +21,15 @@
 class Bank_Client_i
 {
 public:
-  /// Constructor
   Bank_Client_i ();
-
-  /// Destructor
   ~Bank_Client_i ();
+  Bank_Client_i (Bank_Client_i const &) = delete;
+  Bank_Client_i &operator= (Bank_Client_i const &) = delete;
+  Bank_Client_i (Bank_Client_i &&) = delete;
+  Bank_Client_i &operator= (Bank_Client_i &&) = delete;
 
   /// Execute the methods.
-  int run (const char *, int, ACE_TCHAR *[]);
+  int run (char const *, int, ACE_TCHAR *[]);
 
 private:
   /// Method that calls all the test functions

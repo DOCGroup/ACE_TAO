@@ -1,5 +1,3 @@
-
-
 Description
 -----------
 
@@ -63,4 +61,4 @@ distributer [-s <sender name>] [-r <distributer name>]
                         name to receieve data from this distributer.
 
 When you start another distributer, the sender will switch to the new
-distributer.  See run_test.pl for details.
+distributer. See run_test.pl for details.

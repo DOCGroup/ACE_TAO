@@ -1,5 +1,3 @@
-// -*- IDL -*-
-
 /**
  * @file PI_Forward.pidl
  *
@@ -44,7 +42,6 @@ module PortableInterceptor
   typedef short AdapterState;
   typedef unsigned long SlotId;
   typedef short ReplyStatus;
-
 };
 
 #endif  /* _PI_FORWARD_IDL_ */

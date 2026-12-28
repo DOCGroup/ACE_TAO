@@ -11,9 +11,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace TAO
 {
   template <typename InterceptorType, typename DetailsType>
-  Interceptor_List<InterceptorType,DetailsType>::Interceptor_List ()
-  {
-  }
+  Interceptor_List<InterceptorType,DetailsType>::Interceptor_List () = default;
 
   template <typename InterceptorType, typename DetailsType>
   typename Interceptor_List<InterceptorType,DetailsType>::RegisteredInterceptor&
@@ -72,12 +70,12 @@ namespace TAO
 
                 // Prevent interceptors with the same name from being
                 // registered.  Anonymous interceptors are okay.
-                for (size_t i = 0; i < old_len; ++i)
+                for (size_t i {}; i < old_len; ++i)
                   {
                     CORBA::String_var existing_name =
                       this->interceptor (i)->name ();
 
-                    if (ACE_OS::strcmp (existing_name.in (), name.in ()) == 0)
+                    if (std::strcmp (existing_name.in (), name.in ()) == 0)
                       {
                         throw PortableInterceptor::ORBInitInfo::DuplicateName ();
                       }
@@ -109,8 +107,7 @@ namespace TAO
   void
   Interceptor_List<InterceptorType,DetailsType>::add_interceptor (
     InterceptorType_ptr_type interceptor,
-    const CORBA::PolicyList& policies
-    )
+    CORBA::PolicyList const &policies)
   {
     if (!CORBA::is_nil (interceptor))
       {
@@ -142,13 +139,12 @@ namespace TAO
 
                 // Prevent interceptors with the same name from being
                 // registered.  Anonymous interceptors are okay.
-                for (size_t i = 0; i < old_len; ++i)
+                for (size_t i {}; i < old_len; ++i)
                   {
                     CORBA::String_var existing_name =
                       this->interceptor (i)->name ();
 
-                    if (ACE_OS::strcmp (existing_name.in (),
-                                        name.in ()) == 0)
+                    if (std::strcmp (existing_name.in (), name.in ()) == 0)
                       {
                         throw PortableInterceptor::ORBInitInfo::DuplicateName ();
                       }
@@ -193,7 +189,7 @@ namespace TAO
 
     try
       {
-        for (size_t k = 0; k < len; ++k)
+        for (size_t k {}; k < len; ++k)
           {
             // Destroy the interceptors in reverse order in case the
             // array list is only partially destroyed and another

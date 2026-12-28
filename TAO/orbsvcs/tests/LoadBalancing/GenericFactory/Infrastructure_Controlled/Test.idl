@@ -6,7 +6,6 @@ module Test
   {
     /// Return a simple string
     string get_string ();
-
   };
 };
 

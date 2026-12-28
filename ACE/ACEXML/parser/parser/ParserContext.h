@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    ParserContext.h
- *
+ *  @file ParserContext.h
  *  @author Krishnakumar B <kitty@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef ACEXML_PARSER_CONTEXT_H
 #define ACEXML_PARSER_CONTEXT_H
@@ -28,7 +23,6 @@
 class ACEXML_PARSER_Export ACEXML_Parser_Context
 {
 public:
-  /// Default constructor
   ACEXML_Parser_Context();
 
   /// Constructor which initializes the context
@@ -36,10 +30,11 @@ public:
                          ACEXML_LocatorImpl* locator);
 
   /// Comparison operator
-  bool operator!= (const ACEXML_Parser_Context& src);
+  bool operator!= (ACEXML_Parser_Context const& src);
 
-  /// Destructor
   virtual ~ACEXML_Parser_Context();
+  ACEXML_Parser_Context (ACEXML_Parser_Context&&) = delete;
+  ACEXML_Parser_Context& operator= (ACEXML_Parser_Context&&) = delete;
 
   /// Reset the parser context. This does not free up the memory. Only sets
   /// it to zero. Meant to be called after a context is pushed on to a
@@ -59,10 +54,7 @@ public:
   virtual void setLocator(ACEXML_LocatorImpl* locator);
 
 private:
-  /// Copy constructor
   ACEXML_Parser_Context (const ACEXML_Parser_Context& src);
-
-  /// Assignment operator
   ACEXML_Parser_Context& operator= (const ACEXML_Parser_Context& src);
 
   /// Current input char stream.

@@ -56,7 +56,7 @@ ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::operator new (size_t n)
 
 template <typename PEER_STREAM, typename SYNCH_TRAITS> void *
 ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::operator new (size_t n,
-                                                          const std::nothrow_t&) noexcept
+                                                          std::nothrow_t const&) noexcept
 {
   ACE_TRACE ("ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::operator new(nothrow)");
 
@@ -83,7 +83,7 @@ ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::operator new (size_t n,
 
 template <typename PEER_STREAM, typename SYNCH_TRAITS> void
 ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::operator delete (void *p,
-                                         const std::nothrow_t&) noexcept
+                                         std::nothrow_t const&) noexcept
 {
   ACE_TRACE("ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::operator delete(nothrow)");
   ::delete [] static_cast <char *> (p);
@@ -96,7 +96,7 @@ ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::destroy ()
 
   // Only delete ourselves if we're not owned by a module and have
   // been allocated dynamically.
-  if (this->mod_ == 0 && this->dynamic_ && this->closing_ == false)
+  if (this->mod_ == nullptr && this->dynamic_ && this->closing_ == false)
     // Will call the destructor, which automatically calls <shutdown>.
     // Note that if we are *not* allocated dynamically then the
     // destructor will call <shutdown> automatically when it gets run
@@ -113,8 +113,6 @@ ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::operator delete (void *obj)
   // so we use a cast:
   ::delete [] static_cast <char *> (obj);
 }
-
-// Default constructor.
 
 template <typename PEER_STREAM, typename SYNCH_TRAITS>
 ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::ACE_Svc_Handler (ACE_Thread_Manager *tm,
@@ -155,17 +153,21 @@ ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::open (void *)
   ACE_PEER_STREAM_ADDR client_addr;
 
   if (this->peer_.get_remote_addr (client_addr) == -1)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("get_remote_addr")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                            ACE_TEXT ("%p\n"),
+                            ACE_TEXT ("get_remote_addr")),
+                           -1);
+    }
   else if (client_addr.addr_to_string (buf, sizeof buf) == -1)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("can't obtain peer's address")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                            ACE_TEXT ("%p\n"),
+                            ACE_TEXT ("can't obtain peer's address")),
+                           -1);
+    }
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("connected to %s on fd %d\n"),
+              ACE_TEXT ("connected to %s on fd %H\n"),
               buf,
               this->peer_.get_handle ()));
 #endif /* ACELIB_DEBUGGING */
@@ -173,10 +175,12 @@ ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::open (void *)
       && this->reactor ()->register_handler
       (this,
        ACE_Event_Handler::READ_MASK) == -1)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("unable to register client handler")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("unable to register client handler")),
+                        -1);
+    }
   return 0;
 }
 
@@ -203,7 +207,9 @@ ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::shutdown ()
 
   // Remove self from the recycler.
   if (this->recycler ())
-    this->recycler ()->purge (this->recycling_act_);
+    {
+      this->recycler ()->purge (this->recycling_act_);
+    }
 
   this->peer ().close ();
 }
@@ -215,8 +221,10 @@ ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::cleanup_hint (void **act_holder)
 
   // Remove as hint.
   if (this->recycler ())
-    this->recycler ()->cleanup_hint (this->recycling_act_,
-                                     act_holder);
+    {
+      this->recycler ()->cleanup_hint (this->recycling_act_,
+                                       act_holder);
+    }
 }
 
 template <typename PEER_STREAM, typename SYNCH_TRAITS> void
@@ -298,8 +306,8 @@ ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::handle_close (ACE_HANDLE,
 }
 
 template <typename PEER_STREAM, typename SYNCH_TRAITS> int
-ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::handle_timeout (const ACE_Time_Value &,
-                                                         const void *)
+ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::handle_timeout (ACE_Time_Value const &,
+                                                         void const *)
 {
   ACE_TRACE ("ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::handle_timeout");
   return this->handle_close ();
@@ -338,17 +346,23 @@ template <typename PEER_STREAM, typename SYNCH_TRAITS> int
 ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::idle (u_long flags)
 {
   if (this->recycler ())
-    return this->recycler ()->cache (this->recycling_act_);
+    {
+      return this->recycler ()->cache (this->recycling_act_);
+    }
   else
-    return this->close (flags);
+    {
+      return this->close (flags);
+    }
 }
 
 template <typename PEER_STREAM, typename SYNCH_TRAITS> int
 ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::recycle_state (ACE_Recyclable_State new_state)
 {
   if (this->recycler ())
-    return this->recycler ()->recycle_state (this->recycling_act_,
-                                             new_state);
+    {
+      return this->recycler ()->recycle_state (this->recycling_act_,
+                                               new_state);
+    }
 
   return 0;
 }
@@ -357,14 +371,16 @@ template <typename PEER_STREAM, typename SYNCH_TRAITS> ACE_Recyclable_State
 ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::recycle_state () const
 {
   if (this->recycler ())
-    return this->recycler ()->recycle_state (this->recycling_act_);
+    {
+      return this->recycler ()->recycle_state (this->recycling_act_);
+    }
 
   return ACE_RECYCLABLE_UNKNOWN;
 }
 
 template <typename PEER_STREAM, typename SYNCH_TRAITS> void
 ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::recycler (ACE_Connection_Recycling_Strategy *recycler,
-                                                   const void *recycling_act)
+                                                   void const *recycling_act)
 {
   ACE_TRACE ("ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::recycler");
   this->recycler_ = recycler;
@@ -378,7 +394,7 @@ ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::recycler () const
   return this->recycler_;
 }
 
-template <typename PEER_STREAM, typename SYNCH_TRAITS> const void *
+template <typename PEER_STREAM, typename SYNCH_TRAITS> void const *
 ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::recycling_act () const
 {
   ACE_TRACE ("ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::recycling_act");
@@ -412,7 +428,7 @@ ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::ACE_Buffered_Svc_Handler (A
 {
   ACE_TRACE ("ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::ACE_Buffered_Svc_Handler");
 
-  if (this->timeoutp_ != 0)
+  if (this->timeoutp_ != nullptr)
     {
       this->interval_ = *timeout;
       this->next_timeout_ = ACE_OS::gettimeofday () + this->interval_;
@@ -427,7 +443,9 @@ ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::put (ACE_Message_Block *mb,
 
   // Enqueue <mb> onto the message queue.
   if (this->putq (mb, tv) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       // Update the current number of bytes on the queue.
@@ -436,11 +454,15 @@ ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::put (ACE_Message_Block *mb,
       // Flush the buffer when the number of bytes exceeds the maximum
       // buffer size or when the timeout period has elapsed.
       if (this->current_buffer_size_ >= this->maximum_buffer_size_
-          || (this->timeoutp_ != 0
+          || (this->timeoutp_ != nullptr
               && this->next_timeout_ <= ACE_OS::gettimeofday ()))
-        return this->flush_i ();
+        {
+          return this->flush_i ();
+        }
       else
-        return 0;
+        {
+          return 0;
+        }
     }
 }
 
@@ -458,19 +480,23 @@ template <typename PEER_STREAM, typename SYNCH_TRAITS> int
 ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::flush_i ()
 {
   ACE_Message_Queue_Iterator<SYNCH_TRAITS> iterator (*this->msg_queue ());
-  ACE_Message_Block *mblk = nullptr;
+  ACE_Message_Block *mblk {};
   ssize_t result = 0;
 
   // Get the first <ACE_Message_Block> so that we can write everything
   // out via the <send_n>.
   if (iterator.next (mblk) != 0)
-    result = this->peer ().send_n (mblk);
+    {
+      result = this->peer ().send_n (mblk);
+    }
 
   // This method assumes the caller holds the queue's lock!
   if (result != -1)
-    this->msg_queue ()->flush_i ();
+    {
+      this->msg_queue ()->flush_i ();
+    }
 
-  if (this->timeoutp_ != 0)
+  if (this->timeoutp_ != nullptr)
     // Update the next timeout period by adding the interval.
     this->next_timeout_ += this->interval_;
 
@@ -493,16 +519,18 @@ ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::dump () const
               "current_buffer_size_ = %d\n",
               this->current_buffer_size_));
   if (this->timeoutp_ != 0)
-    ACELIB_DEBUG ((LM_DEBUG,
-                "next_timeout_.sec = %d, next_timeout_.usec = %d\n",
-                this->next_timeout_.sec (),
-                this->next_timeout_.usec ()));
+    {
+      ACELIB_DEBUG ((LM_DEBUG,
+                  "next_timeout_.sec = %d, next_timeout_.usec = %d\n",
+                  this->next_timeout_.sec (),
+                  this->next_timeout_.usec ()));
+    }
 #endif /* ACE_HAS_DUMP */
 }
 
 template <typename PEER_STREAM, typename SYNCH_TRAITS> int
-ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::handle_timeout (const ACE_Time_Value &,
-                                                                     const void *)
+ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::handle_timeout (ACE_Time_Value const &,
+                                                                     void const *)
 {
   ACE_TRACE ("ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::handle_timeout");
   return 0;

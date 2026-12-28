@@ -1,4 +1,6 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
+#include <memory>
 #include "orbsvcs/LoadBalancing/LB_LoadManager.h"
 #include "orbsvcs/LoadBalancing/LB_MemberLocator.h"
 #include "orbsvcs/LoadBalancing/LB_LoadAlert_Handler.h"
@@ -27,8 +29,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_LB_LoadManager::TAO_LB_LoadManager (int ping_timeout,
                                         int ping_interval)
-  : reactor_ (0),
-    poa_ (),
+  : poa_ (),
     root_poa_ (),
     monitor_lock_ (),
     load_lock_ (),
@@ -56,7 +57,7 @@ TAO_LB_LoadManager::TAO_LB_LoadManager (int ping_timeout,
     ping_timeout_ (ping_timeout * 10000),
     ping_interval_ (ping_interval)
 {
-  this->pull_handler_.initialize (&this->monitor_map_, this);
+  this->pull_handler_.initialize (std::addressof (this->monitor_map_), this);
 
   // @note "this->initialize()" is not called here (in the constructor)
   //       since it may thrown an exception.  Throwing an exception in
@@ -80,11 +81,13 @@ TAO_LB_LoadManager::~TAO_LB_LoadManager ()
 
 void
 TAO_LB_LoadManager::push_loads (
-    const PortableGroup::Location & the_location,
-    const CosLoadBalancing::LoadList & loads)
+    PortableGroup::Location const & the_location,
+    CosLoadBalancing::LoadList const & loads)
 {
   if (loads.length () == 0)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   {
     ACE_GUARD (TAO_SYNCH_MUTEX,
@@ -92,7 +95,9 @@ TAO_LB_LoadManager::push_loads (
                this->load_lock_);
 
     if (this->load_map_.rebind (the_location, loads) == -1)
+    {
       throw CORBA::INTERNAL ();
+    }
   }
 
   // Analyze loads for object groups that have members residing at the
@@ -100,9 +105,9 @@ TAO_LB_LoadManager::push_loads (
   PortableGroup::ObjectGroups_var groups =
     this->object_group_manager_.groups_at_location (the_location);
 
-  const CORBA::ULong len = groups->length ();
+  CORBA::ULong const len = groups->length ();
 
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
       PortableGroup::ObjectGroup_ptr object_group =
         groups[i];
@@ -130,7 +135,7 @@ TAO_LB_LoadManager::push_loads (
                                        this->lm_ref_.in ());
             }
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // Ignore all exceptions.
         }
@@ -138,7 +143,7 @@ TAO_LB_LoadManager::push_loads (
 }
 
 CosLoadBalancing::LoadList *
-TAO_LB_LoadManager::get_loads (const PortableGroup::Location & the_location)
+TAO_LB_LoadManager::get_loads (PortableGroup::Location const & the_location)
 {
   CosLoadBalancing::LoadList * tmp;
   ACE_NEW_THROW_EX (tmp,
@@ -157,17 +162,21 @@ TAO_LB_LoadManager::get_loads (const PortableGroup::Location & the_location)
                     0);
 
   if (this->load_map_.find (the_location, *tmp) == 0)
-    return loads._retn ();
+    {
+      return loads._retn ();
+    }
   else
-    throw CosLoadBalancing::LocationNotFound ();
+    {
+      throw CosLoadBalancing::LocationNotFound ();
+    }
 }
 
 void
-TAO_LB_LoadManager::enable_alert (const PortableGroup::Location & the_location)
+TAO_LB_LoadManager::enable_alert (PortableGroup::Location const & the_location)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->load_alert_lock_);
 
-  TAO_LB_LoadAlertMap::ENTRY * entry = 0;
+  TAO_LB_LoadAlertMap::ENTRY * entry {};
   if (this->load_alert_map_.find (the_location, entry) == 0)
     {
       TAO_LB_LoadAlertInfo & info = entry->int_id_;
@@ -213,15 +222,17 @@ TAO_LB_LoadManager::enable_alert (const PortableGroup::Location & the_location)
       }
     }
   else
+  {
     throw CosLoadBalancing::LoadAlertNotFound ();
+  }
 }
 
 void
-TAO_LB_LoadManager::disable_alert (const PortableGroup::Location & the_location)
+TAO_LB_LoadManager::disable_alert (PortableGroup::Location const & the_location)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->load_alert_lock_);
 
-  TAO_LB_LoadAlertMap::ENTRY * entry = 0;
+  TAO_LB_LoadAlertMap::ENTRY * entry {};
   if (this->load_alert_map_.find (the_location, entry) == 0)
     {
       TAO_LB_LoadAlertInfo & info = entry->int_id_;
@@ -266,16 +277,20 @@ TAO_LB_LoadManager::disable_alert (const PortableGroup::Location & the_location)
       }
     }
   else
+  {
     throw CosLoadBalancing::LoadAlertNotFound ();
+  }
 }
 
 void
 TAO_LB_LoadManager::register_load_alert (
-    const PortableGroup::Location & the_location,
+    PortableGroup::Location const & the_location,
     CosLoadBalancing::LoadAlert_ptr load_alert)
 {
   if (CORBA::is_nil (load_alert))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->load_alert_lock_);
 
@@ -297,14 +312,14 @@ TAO_LB_LoadManager::register_load_alert (
 
 CosLoadBalancing::LoadAlert_ptr
 TAO_LB_LoadManager::get_load_alert (
-    const PortableGroup::Location & the_location)
+    PortableGroup::Location const & the_location)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                     guard,
                     this->load_alert_lock_,
                     CosLoadBalancing::LoadAlert::_nil ());
 
-  TAO_LB_LoadAlertMap::ENTRY * entry = 0;
+  TAO_LB_LoadAlertMap::ENTRY * entry {};
   if (this->load_alert_map_.find (the_location, entry) == 0)
     {
       TAO_LB_LoadAlertInfo & info = entry->int_id_;
@@ -320,7 +335,7 @@ TAO_LB_LoadManager::get_load_alert (
 
 void
 TAO_LB_LoadManager::remove_load_alert (
-    const PortableGroup::Location & the_location)
+    PortableGroup::Location const & the_location)
 {
   // Disable the "alert" status on the LoadAlert object since it will
   // no longer be associated with the LoadManager.  In particular,
@@ -339,11 +354,13 @@ TAO_LB_LoadManager::remove_load_alert (
 
 void
 TAO_LB_LoadManager::register_load_monitor (
-    const PortableGroup::Location & the_location,
+    PortableGroup::Location const & the_location,
     CosLoadBalancing::LoadMonitor_ptr load_monitor)
 {
   if (CORBA::is_nil (load_monitor))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   const CosLoadBalancing::LoadMonitor_var the_monitor =
     CosLoadBalancing::LoadMonitor::_duplicate (load_monitor);
@@ -363,7 +380,7 @@ TAO_LB_LoadManager::register_load_monitor (
       // handler.
       ACE_Time_Value interval (TAO_LB_PULL_HANDLER_INTERVAL, 0);
       ACE_Time_Value restart (TAO_LB_PULL_HANDLER_RESTART, 0);
-      this->timer_id_ = this->reactor_->schedule_timer (&this->pull_handler_,
+      this->timer_id_ = this->reactor_->schedule_timer (std::addressof (this->pull_handler_),
                                                         0,
                                                         interval,
                                                         restart);
@@ -371,9 +388,11 @@ TAO_LB_LoadManager::register_load_monitor (
       if (this->timer_id_ == -1)
         {
           if (TAO_debug_level > 0)
-            ORBSVCS_ERROR ((LM_ERROR,
-                        "TAO_LB_LoadManager::register_load_monitor: "
-                        "Unable to schedule timer.\n"));
+            {
+              ORBSVCS_ERROR ((LM_ERROR,
+                              "TAO_LB_LoadManager::register_load_monitor: "
+                              "Unable to schedule timer.\n"));
+            }
 
           (void) this->monitor_map_.unbind (the_location);
 
@@ -387,9 +406,11 @@ TAO_LB_LoadManager::register_load_monitor (
   else if (result != 0)
     {
       if (TAO_debug_level > 0)
-        ORBSVCS_ERROR ((LM_ERROR,
-                    "TAO_LB_LoadManager::register_load_monitor: "
-                    "Unable to register load monitor.\n"));
+        {
+          ORBSVCS_ERROR ((LM_ERROR,
+                          "TAO_LB_LoadManager::register_load_monitor: "
+                          "Unable to register load monitor.\n"));
+        }
 
       throw CORBA::INTERNAL ();
     }
@@ -397,14 +418,14 @@ TAO_LB_LoadManager::register_load_monitor (
 
 CosLoadBalancing::LoadMonitor_ptr
 TAO_LB_LoadManager::get_load_monitor (
-    const PortableGroup::Location & the_location)
+    PortableGroup::Location const & the_location)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                     guard,
                     this->monitor_lock_,
                     CosLoadBalancing::LoadMonitor::_nil ());
 
-  TAO_LB_MonitorMap::ENTRY * entry = 0;
+  TAO_LB_MonitorMap::ENTRY * entry {};
   if (this->monitor_map_.find (the_location, entry) == 0)
     {
       return
@@ -416,14 +437,16 @@ TAO_LB_LoadManager::get_load_monitor (
 
 void
 TAO_LB_LoadManager::remove_load_monitor (
-    const PortableGroup::Location & the_location)
+    PortableGroup::Location const & the_location)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX,
              guard,
              this->monitor_lock_);
 
   if (this->monitor_map_.unbind (the_location) != 0)
+  {
     throw CosLoadBalancing::LocationNotFound ();
+  }
 
   // If no load monitors are registered with the load balancer than
   // shutdown the "pull monitoring."
@@ -433,9 +456,11 @@ TAO_LB_LoadManager::remove_load_monitor (
       if (this->reactor_->cancel_timer (this->timer_id_) == 0)
         {
           if (TAO_debug_level > 0)
-            ORBSVCS_ERROR ((LM_ERROR,
-                        "TAO_LB_LoadManager::remove_load_monitor: "
-                        "Unable to cancel timer.\n"));
+            {
+              ORBSVCS_ERROR ((LM_ERROR,
+                              "TAO_LB_LoadManager::remove_load_monitor: "
+                              "Unable to cancel timer.\n"));
+            }
 
           throw CORBA::INTERNAL ();
         }
@@ -446,7 +471,7 @@ TAO_LB_LoadManager::remove_load_monitor (
 
 void
 TAO_LB_LoadManager::set_default_properties (
-    const PortableGroup::Properties & props)
+    PortableGroup::Properties const & props)
 {
   PortableGroup::Properties new_props (props);
   this->preprocess_properties (new_props);
@@ -463,15 +488,15 @@ TAO_LB_LoadManager::get_default_properties ()
 
 void
 TAO_LB_LoadManager::remove_default_properties (
-    const PortableGroup::Properties & props)
+    PortableGroup::Properties const & props)
 {
   this->property_manager_.remove_default_properties (props);
 }
 
 void
 TAO_LB_LoadManager::set_type_properties (
-    const char *type_id,
-    const PortableGroup::Properties & overrides)
+    char const *type_id,
+    PortableGroup::Properties const & overrides)
 {
   PortableGroup::Properties new_overrides (overrides);
   this->preprocess_properties (new_overrides);
@@ -482,7 +507,7 @@ TAO_LB_LoadManager::set_type_properties (
 
 PortableGroup::Properties *
 TAO_LB_LoadManager::get_type_properties (
-    const char *type_id)
+    char const *type_id)
 {
   return
     this->property_manager_.get_type_properties (type_id);
@@ -490,8 +515,8 @@ TAO_LB_LoadManager::get_type_properties (
 
 void
 TAO_LB_LoadManager::remove_type_properties (
-    const char *type_id,
-    const PortableGroup::Properties & props)
+    char const *type_id,
+    PortableGroup::Properties const & props)
 {
   this->property_manager_.remove_type_properties (type_id,
                                                   props);
@@ -500,7 +525,7 @@ TAO_LB_LoadManager::remove_type_properties (
 void
 TAO_LB_LoadManager::set_properties_dynamically (
     PortableGroup::ObjectGroup_ptr object_group,
-    const PortableGroup::Properties & overrides)
+    PortableGroup::Properties const & overrides)
 {
   PortableGroup::Properties new_overrides (overrides);
   this->preprocess_properties (new_overrides);
@@ -520,9 +545,9 @@ TAO_LB_LoadManager::get_properties (
 PortableGroup::ObjectGroup_ptr
 TAO_LB_LoadManager::create_member (
     PortableGroup::ObjectGroup_ptr object_group,
-    const PortableGroup::Location & the_location,
-    const char * type_id,
-    const PortableGroup::Criteria & the_criteria)
+    PortableGroup::Location const & the_location,
+    char const *type_id,
+    PortableGroup::Criteria const & the_criteria)
 {
   return
     this->object_group_manager_.create_member (object_group,
@@ -534,7 +559,7 @@ TAO_LB_LoadManager::create_member (
 PortableGroup::ObjectGroup_ptr
 TAO_LB_LoadManager::add_member (
     PortableGroup::ObjectGroup_ptr object_group,
-    const PortableGroup::Location & the_location,
+    PortableGroup::Location const & the_location,
     CORBA::Object_ptr member)
 {
   PortableGroup::ObjectGroup_var ret =
@@ -546,17 +571,15 @@ TAO_LB_LoadManager::add_member (
   return ret._retn ();
 }
 
-
 PortableGroup::ObjectGroup_ptr
 TAO_LB_LoadManager::remove_member (
     PortableGroup::ObjectGroup_ptr object_group,
-    const PortableGroup::Location & the_location)
+    PortableGroup::Location const & the_location)
 {
   return
     this->object_group_manager_.remove_member (object_group,
                                                the_location);
 }
-
 
 PortableGroup::Locations *
 TAO_LB_LoadManager::locations_of_members (
@@ -568,7 +591,7 @@ TAO_LB_LoadManager::locations_of_members (
 
 PortableGroup::ObjectGroups *
 TAO_LB_LoadManager::groups_at_location (
-    const PortableGroup::Location & the_location)
+    PortableGroup::Location const & the_location)
 {
   return
     this->object_group_manager_.groups_at_location (the_location);
@@ -600,7 +623,7 @@ PortableGroup::ObjectGroup_ptr TAO_LB_LoadManager::get_object_group_ref_from_id 
 CORBA::Object_ptr
 TAO_LB_LoadManager::get_member_ref (
     PortableGroup::ObjectGroup_ptr object_group,
-    const PortableGroup::Location & the_location)
+    PortableGroup::Location const & the_location)
 {
   return
     this->object_group_manager_.get_member_ref (object_group,
@@ -609,13 +632,12 @@ TAO_LB_LoadManager::get_member_ref (
 
 CORBA::Object_ptr
 TAO_LB_LoadManager::create_object (
-    const char * type_id,
-    const PortableGroup::Criteria & the_criteria,
+    char const *type_id,
+    PortableGroup::Criteria const & the_criteria,
     PortableGroup::GenericFactory::FactoryCreationId_out
       factory_creation_id)
 {
 //   this->initialize ();
-
 
   PortableGroup::Criteria new_criteria (the_criteria);
   this->preprocess_properties (new_criteria);
@@ -624,7 +646,6 @@ TAO_LB_LoadManager::create_object (
     this->generic_factory_.create_object (type_id,
                                           new_criteria,
                                           factory_creation_id);
-
 
   return obj;
 }
@@ -683,20 +704,22 @@ TAO_LB_LoadManager::process_criteria (
 
 void
 TAO_LB_LoadManager::delete_object (
-    const PortableGroup::GenericFactory::FactoryCreationId &
+    PortableGroup::GenericFactory::FactoryCreationId const &
       factory_creation_id)
 {
   this->generic_factory_.delete_object (factory_creation_id);
 }
 
 CORBA::Object_ptr
-TAO_LB_LoadManager::next_member (const PortableServer::ObjectId & oid)
+TAO_LB_LoadManager::next_member (PortableServer::ObjectId const & oid)
 {
   PortableGroup::ObjectGroup_var object_group =
     this->object_group_manager_.object_group (oid);
 
   if (CORBA::is_nil (object_group.in ()))
+  {
     throw CORBA::OBJECT_NOT_EXIST ();
+  }
 
   PortableGroup::Properties_var properties =
     this->get_properties (object_group.in ());
@@ -725,9 +748,9 @@ TAO_LB_LoadManager::next_member (const PortableServer::ObjectId & oid)
       // to avoid synchnorize between ORB and validate thread.
       this->object_group_manager_.remove_inactive_members ();
 
-      size_t n_members = this->object_group_manager_.member_count (oid, true);
+      size_t const n_members = this->object_group_manager_.member_count (oid, true);
 
-      size_t count = 0;
+      size_t count {};
 
       while (count < n_members)
       {
@@ -738,7 +761,7 @@ TAO_LB_LoadManager::next_member (const PortableServer::ObjectId & oid)
           obj = strategy->next_member (object_group.in (),
                                        this->lm_ref_.in ());
         }
-        catch (const CORBA::TRANSIENT&) //no member
+        catch (CORBA::TRANSIENT const&) //no member
         {
           break;
         }
@@ -748,16 +771,24 @@ TAO_LB_LoadManager::next_member (const PortableServer::ObjectId & oid)
         }
 
         if (this->object_group_manager_.is_alive (oid, obj.in ()))
+        {
           break;
+        }
       }
 
       if (CORBA::is_nil (obj.in ()))
-        throw CORBA::OBJECT_NOT_EXIST ();
+        {
+          throw CORBA::OBJECT_NOT_EXIST ();
+        }
       else
-        return obj._retn ();
+        {
+          return obj._retn ();
+        }
     }
   else
+  {
     throw CORBA::OBJECT_NOT_EXIST ();
+  }
 }
 
 void
@@ -824,8 +855,8 @@ TAO_LB_LoadManager::initialize (ACE_Reactor * reactor,
       // four bytes will be used).  This is an attempt to prevent
       // different load manager servants within the same ORB from
       // using the same POA.
-      const ACE_Time_Value tv = ACE_OS::gettimeofday ();
-      const CORBA::Long time =
+      ACE_Time_Value const tv = ACE_OS::gettimeofday ();
+      CORBA::Long const time =
         static_cast<CORBA::Long> (tv.msec ()); // Time in milliseconds.
 
       char poa_name[] = "TAO_LB_LoadManager_POA - 0xZZZZZZZZ";
@@ -911,8 +942,8 @@ TAO_LB_LoadManager::preprocess_properties (PortableGroup::Properties & props)
 {
   // @@ This is slow.  Optimize this code.
 
-  const CORBA::ULong len = props.length ();
-  for (CORBA::ULong i = 0; i < len; ++i)
+  CORBA::ULong const len = props.length ();
+  for (CORBA::ULong i {}; i < len; ++i)
     {
       PortableGroup::Property & property = props[i];
       if (property.nam == this->custom_balancing_strategy_name_)
@@ -920,12 +951,14 @@ TAO_LB_LoadManager::preprocess_properties (PortableGroup::Properties & props)
           CosLoadBalancing::CustomStrategy_ptr strategy;
           if (!(property.val >>= strategy)
               || CORBA::is_nil (strategy))
+          {
             throw PortableGroup::InvalidProperty (property.nam, property.val);
+          }
         }
 
       else if (property.nam == this->built_in_balancing_strategy_info_name_)
         {
-          const CosLoadBalancing::StrategyInfo * info = 0;
+          CosLoadBalancing::StrategyInfo const * info {};
 
           if (property.val >>= info)
             {
@@ -942,12 +975,16 @@ TAO_LB_LoadManager::preprocess_properties (PortableGroup::Properties & props)
                   property.val <<= strategy.in ();
                 }
               else
-                throw PortableGroup::InvalidProperty (
-                  property.nam,
-                  property.val);
+                {
+                  throw PortableGroup::InvalidProperty (
+                    property.nam,
+                    property.val);
+                }
             }
           else
+          {
             throw PortableGroup::InvalidProperty (property.nam, property.val);
+          }
         }
       else if (property.nam == this->built_in_balancing_strategy_name_)
         {
@@ -958,13 +995,13 @@ TAO_LB_LoadManager::preprocess_properties (PortableGroup::Properties & props)
 }
 
 CosLoadBalancing::Strategy_ptr
-TAO_LB_LoadManager::make_strategy (const CosLoadBalancing::StrategyInfo * info)
+TAO_LB_LoadManager::make_strategy (CosLoadBalancing::StrategyInfo const * info)
 {
   /**
    * @todo We need a strategy factory.  This is just too messy.
    */
 
-  if (ACE_OS::strcmp (info->name.in (), "RoundRobin") == 0)
+  if (std::strcmp (info->name.in (), "RoundRobin") == 0)
     {
       {
         ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
@@ -989,7 +1026,7 @@ TAO_LB_LoadManager::make_strategy (const CosLoadBalancing::StrategyInfo * info)
       return CosLoadBalancing::Strategy::_duplicate (this->round_robin_.in ());
     }
 
-  else if (ACE_OS::strcmp (info->name.in (), "Random") == 0)
+  else if (std::strcmp (info->name.in (), "Random") == 0)
     {
       {
         ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
@@ -1014,7 +1051,7 @@ TAO_LB_LoadManager::make_strategy (const CosLoadBalancing::StrategyInfo * info)
       return CosLoadBalancing::Strategy::_duplicate (this->random_.in ());
     }
 
-  else if (ACE_OS::strcmp (info->name.in (), "LeastLoaded") == 0)
+  else if (std::strcmp (info->name.in (), "LeastLoaded") == 0)
     {
       // If no LeastLoaded properties have been set, just use the
       // default/cached LeastLoaded instance.  Otherwise create and
@@ -1060,7 +1097,7 @@ TAO_LB_LoadManager::make_strategy (const CosLoadBalancing::StrategyInfo * info)
           return ll_servant->_this ();
         }
     }
-  else if (ACE_OS::strcmp (info->name.in (), "LoadMinimum") == 0)
+  else if (std::strcmp (info->name.in (), "LoadMinimum") == 0)
     {
       if (info->props.length () == 0)
         {
@@ -1101,7 +1138,7 @@ TAO_LB_LoadManager::make_strategy (const CosLoadBalancing::StrategyInfo * info)
           return lm_servant->_this ();
         }
     }
-  else if (ACE_OS::strcmp (info->name.in (), "LoadAverage") == 0)
+  else if (std::strcmp (info->name.in (), "LoadAverage") == 0)
     {
       if (info->props.length () == 0)
         {
@@ -1158,7 +1195,6 @@ TAO_LB_LoadManager::make_strategy (const CosLoadBalancing::StrategyInfo * info)
 //   this->poa_->deactivate_object ();
 // }
 
-
 int
 TAO_LB_LoadManager::svc ()
 {
@@ -1179,6 +1215,5 @@ TAO_LB_LoadManager::svc ()
 
   return 0;
 }
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -1,19 +1,22 @@
 #include "TestC.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+struct Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case '?':
@@ -29,24 +32,23 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   try
     {
-      CORBA::ORB_var orb  =
-        CORBA::ORB_init (argc,
-                         argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) == -1)
+      if (parse_args (argc, argv, options) == -1)
+      {
         return -1;
+      }
 
       // Connect to the server
-      CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+      CORBA::Object_var const tmp = orb->string_to_object(options.ior);
 
-      Server_var server = Server::_narrow (tmp.in ());
+      Server_var const server = Server::_narrow (tmp.in ());
 
       // Create object instances
       // This portion of the test was given by Petr Tuma and am just
@@ -80,7 +82,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                 Server::_duplicate (vAddition [iCount]);
             };
 
-          vAddition = 0;
+          vAddition = nullptr;
 
           if (iStep * 5 > iSize)
             {
@@ -97,17 +99,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) Call delete on the server\n"));
-
       server->DeleteExtra (vServers.in ());
-
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) Calling shutdown\n"));
       server->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("");
     }
-
   return 0;
 }

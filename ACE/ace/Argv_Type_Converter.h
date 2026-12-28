@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Argv_Type_Converter.h
- *
+ *  @file Argv_Type_Converter.h
  *  @author Si Mong Park <spark@ociweb.com>
  */
-//=============================================================================
 
 #ifndef ACE_ARGV_TYPE_CONVERTER_H
 #define ACE_ARGV_TYPE_CONVERTER_H
@@ -31,12 +26,13 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  * wide-character (wchar_t) format and stores the copy of it.
  * This is useful for all classes that use 'char**' argv but cannot
  * be converted into 'ACE_TCHAR**' version.
- * Note that the converted data will be lost upon destruction, so
+ * @note The converted data will be lost upon destruction, so
  * classes should use this class as their data member.
  */
 class ACE_Export ACE_Argv_Type_Converter
 {
 public:
+  ACE_Argv_Type_Converter () = delete;
   ACE_Argv_Type_Converter (int &argc, char** argv);
 
 #if defined (ACE_USES_WCHAR)
@@ -44,6 +40,10 @@ public:
 #endif  // ACE_USES_WCHAR
 
   ~ACE_Argv_Type_Converter ();
+  ACE_Argv_Type_Converter (ACE_Argv_Type_Converter const &) = delete;
+  ACE_Argv_Type_Converter (ACE_Argv_Type_Converter &&) = delete;
+  ACE_Argv_Type_Converter &operator= (ACE_Argv_Type_Converter const &) = delete;
+  ACE_Argv_Type_Converter &operator= (ACE_Argv_Type_Converter &&) = delete;
 
   /// Returns the pointer of converted command line.
   ACE_TCHAR** get_TCHAR_argv ();
@@ -55,12 +55,6 @@ public:
   int& get_argc ();
 
 private:
-  /// Copy Constructor should not be used.
-  ACE_Argv_Type_Converter (const ACE_Argv_Type_Converter&);
-
-  /// Assignment '=' operator should not be used.
-  ACE_Argv_Type_Converter operator= (const ACE_Argv_Type_Converter&);
-
 #if defined (ACE_USES_WCHAR)
 
   /// Perform common initialization for two Ctor's.
@@ -83,11 +77,11 @@ private:
   int &saved_argc_;
 
   /// Data member pointer that contains converted argv in ACE_ANTI_TCHAR.
-  char** char_argv_;
+  char** char_argv_ {};
 
 #if defined (ACE_USES_WCHAR)
   /// Data member pointer that contains converted argv in ACE_TCHAR.
-  wchar_t** wchar_argv_;
+  wchar_t** wchar_argv_ {};
 
   /// argc value before any argv has been passed.
   int before_pass_argc_;
@@ -97,10 +91,10 @@ private:
   bool const original_type_;
 
   /// true indicates wchar_t type argv has been passed.
-  bool wchar_passed_;
+  bool wchar_passed_ {};
 
   /// true indicates char type argv has been passed.
-  bool char_passed_;
+  bool char_passed_ {};
 #endif  /* ACE_USES_WCHAR */
 };
 

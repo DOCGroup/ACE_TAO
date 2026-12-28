@@ -1,5 +1,3 @@
-
-
 A Regression test for ACE QoS features.
 ---------------------------------------
 
@@ -56,7 +54,7 @@ The sample Sender is started next as :
  -h: Displays the help on various options.
 
 On Win2K the user must have administrative access to the machine to
-run this program.  It seems to be a pre-requisite to opening QoS
+run this program. It seems to be a pre-requisite to opening QoS
 sockets.
 
 The sender and receiver should be run on different Win2K machines.
@@ -97,8 +95,6 @@ assuming that RAPI library is installed in /project/doc/vishal/rapi/rel4.2a4/
    sender merengue/5000 [ t 2000000 100000 2000000 512 1024 ]
    reserve wf [ cl 4000000 200000 4000000 256 2024 ]
 
-
-
    From ACE:
        dest udp macarena/5000
        sender ace/5000 [ t 2000000 100000 2000000 512 1024 ]
@@ -109,8 +105,6 @@ assuming that RAPI library is installed in /project/doc/vishal/rapi/rel4.2a4/
        wait until done with ACE
        dest udp macarena/5000          <session name>
        reserve wf [ cl 2000000 100000 2000000 512 1024 ]
-
-
 
 3. If RTAP runs fine and the daemons show the debug messages about
    RESV, PATH and other RSVP messages, run the QoS example, making sure

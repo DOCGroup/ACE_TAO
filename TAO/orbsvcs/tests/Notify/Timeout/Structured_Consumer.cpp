@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
@@ -9,9 +7,7 @@
 #include "Notify_Structured_Push_Consumer.h"
 #include "Notify_Test_Client.h"
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 static const ACE_TCHAR* ior = ACE_TEXT("file://supplier.ior");
 static unsigned int expected = 2;
@@ -20,7 +16,7 @@ static Notify_Structured_Push_Consumer* consumer_1 = 0;
 class Consumer_Client : public Notify_Test_Client
 {
 public:
-  virtual int parse_args (int argc, ACE_TCHAR* argv[]);
+  int parse_args (int argc, ACE_TCHAR* argv[]) override;
 };
 
 
@@ -28,7 +24,7 @@ int
 Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -49,7 +45,6 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 static CosNotifyChannelAdmin::ConsumerAdmin_ptr
 create_consumeradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 {
@@ -59,7 +54,6 @@ create_consumeradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 
   return CosNotifyChannelAdmin::ConsumerAdmin::_duplicate (admin.in ());
 }
-
 
 static void
 create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
@@ -75,23 +69,23 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
   consumer_1->_connect (admin);
 }
 
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
-  int status = 0;
+  int status {};
   try
     {
       Consumer_Client client;
 
       status = client.init (argc, argv);
       if (status != 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "Error: Client init failed.\n"),1);
+      }
 
       CosNotifyChannelAdmin::EventChannel_var ec =
-        client.create_event_channel ("MyEventChannel", 1);
+        client.create_event_channel ("MyEventChannel", true);
 
       CORBA::ORB_ptr orb = client.orb ();
       CORBA::Object_var object =
@@ -103,7 +97,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         create_consumeradmin (ec.in ());
 
       if (CORBA::is_nil (admin.in ()))
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "Error: nil ConsumerAdmin.\n"),1);
+      }
 
       create_consumers (admin.in (), &client);
 
@@ -115,7 +111,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Consumer done.\n"));
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("Consumer Error: ");
       status = 1;

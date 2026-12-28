@@ -5,34 +5,36 @@
 
 // This is the interface program that accesses the remote object
 
-// Constructor.
 Bank_Client_i::Bank_Client_i ()
 {
   //no-op
 }
 
-//Destructor.
 Bank_Client_i::~Bank_Client_i ()
 {
   //no-op
 }
 
 int
-Bank_Client_i::run (const char *name,
+Bank_Client_i::run (char const *name,
                     int argc,
                     ACE_TCHAR *argv[])
 {
   // Initialize the client.
   if (client_.init (name, argc, argv) == -1)
+  {
     return -1;
+  }
 
   try
     {
       this->check_accounts ();
       if (client_.do_shutdown () == 1)
+      {
         client_->shutdown ();
+      }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("\nException caught in run\n")));
@@ -58,7 +60,7 @@ Bank_Client_i::check_accounts ()
                   ACE_TEXT ("\nTests for overdrafts\n")));
       this->test_for_overdraft ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("From Bank_Client_i::check_accounts()")));
@@ -72,7 +74,7 @@ void
 Bank_Client_i::test_for_same_name ()
 {
   const char *name = "Name";
-  CORBA::Float initial_bal = 0.00;
+  constexpr CORBA::Float initial_bal = 0.00;
 
   Bank::Account_var acct_id1 = client_->open (name,
                                               initial_bal);
@@ -92,7 +94,7 @@ Bank_Client_i::test_for_different_name ()
   const char *name1 = "Name1";
   const char *name2 = "Name2";
 
-  CORBA::Float initial_bal = 0.0;
+  constexpr CORBA::Float initial_bal = 0.0;
 
   Bank::Account_var acct_id1 = client_->open (name1,
                                               initial_bal);
@@ -110,7 +112,7 @@ Bank_Client_i::test_for_different_name ()
 void
 Bank_Client_i::test_for_overdraft ()
 {
-  CORBA::Float initial_bal = 100.0;
+  constexpr CORBA::Float initial_bal = 100.0;
   const char *name = "Name";
   Bank::Account_var acct_id = client_->open (name, initial_bal);
   acct_id->deposit (100.00);

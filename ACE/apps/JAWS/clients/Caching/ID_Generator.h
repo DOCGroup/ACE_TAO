@@ -1,14 +1,7 @@
-/* -*- C++ -*- */
-
-
-//=============================================================================
 /**
- *  @file    ID_Generator.h
- *
+ *  @file ID_Generator.h
  *  @author Nanbor Wang
  */
-//=============================================================================
-
 
 #ifndef ACE_ID_GENERATOR_H
 #define ACE_ID_GENERATOR_h
@@ -24,7 +17,10 @@
 /**
  * @class ACE_ID_Generator
  *
- * @brief An unique ID generator.
+ * @brief Generates unique offer IDs.
+ *
+ * IDs are based on the current time and are unique within a process, including
+ * when generated concurrently by multiple threads.
  */
 class ACE_ID_Generator
 
@@ -34,7 +30,8 @@ class ACE_ID_Generator
   //     similar method like the backery algorithm.
 {
 public:
-  /// allocate a new ID string and point <id> to it.
+  ACE_ID_Generator () = delete;
+  /// allocate a new ID string and point @a id to it.
   static char *get_new_id (char *id);
 
 private:

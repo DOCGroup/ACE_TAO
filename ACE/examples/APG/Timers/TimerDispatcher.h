@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 #if !defined(TIMER_DISPATCHER_H)
 #define TIMER_DISPATCHER_H
 
@@ -15,24 +14,23 @@ public:
 
   long schedule (ACE_Event_Handler *cb,
                  void *arg,
-                 const ACE_Time_Value &abs_time,
-                 const ACE_Time_Value &interval);
+                 ACE_Time_Value const &abs_time,
+                 ACE_Time_Value const &interval);
 
   int cancel (ACE_Event_Handler *cb,
               int dont_call_handle_close = 1);
 
   int reset_interval (long timer_id,
-                      const ACE_Time_Value &interval);
+                      ACE_Time_Value const &interval);
 
   void set (ACE_Timer_Queue *timer_queue);
 
 private:
-  ACE_Timer_Queue *timer_queue_;
+  ACE_Timer_Queue *timer_queue_ {};
   ACE_Event timer_;
 };
 
-typedef ACE_Singleton<Timer_Dispatcher, ACE_Null_Mutex> Timer;
+using Timer = ACE_Singleton<Timer_Dispatcher, ACE_Null_Mutex>;
 // Listing 1
 
 #endif /*TIMER_DISPATCHER_H*/
-

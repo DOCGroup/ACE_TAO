@@ -21,8 +21,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return driver.run (argc, argv);
 }
 
-// ****************************************************************
-
 ECT_Consumer_Driver::ECT_Consumer_Driver ()
   : n_consumers_ (1),
     n_suppliers_ (1),
@@ -30,7 +28,7 @@ ECT_Consumer_Driver::ECT_Consumer_Driver ()
     type_count_ (1),
     stall_length_(0),
     shutdown_event_channel_ (1),
-    pid_file_name_ (0),
+    pid_file_name_ (nullptr),
     active_count_ (0)
 {
 }
@@ -51,9 +49,11 @@ ECT_Consumer_Driver::run (int argc, ACE_TCHAR* argv[])
         this->orb_->resolve_initial_references("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -62,7 +62,9 @@ ECT_Consumer_Driver::run (int argc, ACE_TCHAR* argv[])
         root_poa->the_POAManager ();
 
       if (this->parse_args (argc, argv))
+      {
         return 1;
+      }
 
       if (TAO_debug_level > 0)
         {
@@ -82,18 +84,17 @@ ECT_Consumer_Driver::run (int argc, ACE_TCHAR* argv[])
                       this->pid_file_name_?this->pid_file_name_:ACE_TEXT("nil")));
         }
 
-      if (this->pid_file_name_ != 0)
+      if (this->pid_file_name_ != nullptr)
         {
-          FILE* pid = ACE_OS::fopen (this->pid_file_name_, "w");
-          if (pid != 0)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
+            ACE_OS::fopen (this->pid_file_name_, "w"), &ACE_OS::fclose);
+          if (pid_file)
             {
-              ACE_OS::fprintf (pid, "%ld\n",
-                               static_cast<long> (ACE_OS::getpid ()));
-              ACE_OS::fclose (pid);
+              ACE_OS::fprintf (pid_file.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
             }
         }
 
-      int min_priority = ACE_Sched_Params::priority_min (ACE_SCHED_FIFO);
+      int const min_priority = ACE_Sched_Params::priority_min (ACE_SCHED_FIFO);
 
       // Enable FIFO scheduling
       if (ACE_OS::sched_params (ACE_Sched_Params (ACE_SCHED_FIFO,
@@ -101,12 +102,16 @@ ECT_Consumer_Driver::run (int argc, ACE_TCHAR* argv[])
                                                   ACE_SCOPE_PROCESS)) != 0)
         {
           if (ACE_OS::last_error () == EPERM)
-            ACE_DEBUG ((LM_DEBUG,
-                        "%s: user is not superuser, "
-                        "so remain in time-sharing class\n", argv[0]));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "%s: user is not superuser, "
+                          "so remain in time-sharing class\n", argv[0]));
+            }
           else
-            ACE_ERROR ((LM_ERROR,
-                        "%s: ACE_OS::sched_params failed\n", argv[0]));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "%s: ACE_OS::sched_params failed\n", argv[0]));
+            }
         }
 
       if (ACE_OS::thr_setprio (min_priority) == -1)
@@ -119,9 +124,11 @@ ECT_Consumer_Driver::run (int argc, ACE_TCHAR* argv[])
         this->orb_->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil (naming_obj.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to get the Naming Service.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to get the Naming Service.\n"),
+                            1);
+        }
 
       CosNaming::NamingContext_var naming_context =
         CosNaming::NamingContext::_narrow (naming_obj.in ());
@@ -133,7 +140,9 @@ ECT_Consumer_Driver::run (int argc, ACE_TCHAR* argv[])
       CORBA::Object_var sched_obj =
         naming_context->resolve (schedule_name);
       if (CORBA::is_nil (sched_obj.in ()))
+      {
         return 1;
+      }
       RtecScheduler::Scheduler_var scheduler =
         RtecScheduler::Scheduler::_narrow (sched_obj.in ());
 
@@ -146,9 +155,13 @@ ECT_Consumer_Driver::run (int argc, ACE_TCHAR* argv[])
 
       RtecEventChannelAdmin::EventChannel_var channel;
       if (CORBA::is_nil (ec_obj.in ()))
-        channel = RtecEventChannelAdmin::EventChannel::_nil ();
+        {
+          channel = RtecEventChannelAdmin::EventChannel::_nil ();
+        }
       else
+      {
         channel = RtecEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
+      }
 
       poa_manager->activate ();
 
@@ -163,7 +176,9 @@ ECT_Consumer_Driver::run (int argc, ACE_TCHAR* argv[])
           this->orb_->perform_work (tv);
           ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, 1);
           if (this->active_count_ <= 0)
+          {
             break;
+          }
         }
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
 
@@ -180,11 +195,11 @@ ECT_Consumer_Driver::run (int argc, ACE_TCHAR* argv[])
 
       this->orb_->destroy ();
     }
-  catch (const CORBA::SystemException& sys_ex)
+  catch (CORBA::SystemException const& sys_ex)
     {
       sys_ex._tao_print_exception ("SYS_EX");
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("NON SYS EX");
     }
@@ -201,7 +216,7 @@ ECT_Consumer_Driver::shutdown_consumer (void*)
   // ACE_DEBUG ((LM_DEBUG, "(%t) events received by consumer %d\n", ID));
 
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
-  this->active_count_--;
+  --this->active_count_;
 }
 
 void
@@ -213,7 +228,7 @@ ECT_Consumer_Driver::connect_consumers
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
     this->active_count_ = this->n_consumers_;
   }
-  for (int i = 0; i < this->n_consumers_; ++i)
+  for (int i {}; i < this->n_consumers_; ++i)
     {
       char buf[BUFSIZ];
       ACE_OS::sprintf (buf, "consumer_%02d", i);
@@ -235,11 +250,10 @@ ECT_Consumer_Driver::connect_consumers
 void
 ECT_Consumer_Driver::dump_results ()
 {
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
 
   ACE_Throughput_Stats throughput;
-  for (int i = 0; i < this->n_consumers_; ++i)
+  for (int i {}; i < this->n_consumers_; ++i)
     {
       ACE_TCHAR buf[BUFSIZ];
       ACE_OS::sprintf (buf, ACE_TEXT("consumer_%02d"), i);
@@ -253,12 +267,12 @@ ECT_Consumer_Driver::dump_results ()
 void
 ECT_Consumer_Driver::disconnect_consumers ()
 {
-  for (int i = 0; i < this->n_consumers_; ++i)
+  for (int i {}; i < this->n_consumers_; ++i)
     {
       this->consumers_[i]->disconnect ();
 
       delete this->consumers_[i];
-      this->consumers_[i] = 0;
+      this->consumers_[i] = nullptr;
     }
 }
 
@@ -286,11 +300,11 @@ ECT_Consumer_Driver::parse_args (int argc, ACE_TCHAR *argv [])
 
         case 'h':
           {
-            char* aux;
-                char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ()), ",", &aux);
+            char* aux {};
+            char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ()), ",", &aux);
 
             this->type_start_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
+                arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->type_count_ = ACE_OS::atoi (arg);
           }
           break;

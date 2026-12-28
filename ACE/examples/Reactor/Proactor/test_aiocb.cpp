@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    test_aiocb.cpp
+ *  @file test_aiocb.cpp
  *
- *  Checkout $ACE_ROOT/examples/Reactor/Proactor/test_aiocb_ace.cpp,
+ *  @brief Checkout $ACE_ROOT/examples/Reactor/Proactor/test_aiocb_ace.cpp,
  *  which is the ACE'ified version of this program.
  *
  * = COMPILE and RUN
@@ -12,8 +10,6 @@
  *
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
-
 
 //FUZZ: disable check_for_lack_ACE_OS
 //FUZZ: disable check_for_improper_main_declaration
@@ -33,7 +29,6 @@
 class Test_Aio
 {
 public:
-  /// Default constructor.
   Test_Aio ();
 
   /// Initting the output file and the buffer.
@@ -42,8 +37,11 @@ public:
   /// Doing the testing stuff.
   int do_aio ();
 
-  /// Destructor.
   ~Test_Aio ();
+  Test_Aio (Test_Aio const &) = delete;
+  Test_Aio (Test_Aio &&) = delete;
+  Test_Aio &operator= (Test_Aio const &) = delete;
+  Test_Aio &operator= (Test_Aio &&) = delete;
 private:
   /// Output file descriptor.
   int out_fd_;
@@ -103,7 +101,7 @@ Test_Aio::init ()
 int
 Test_Aio::do_aio ()
 {
-  // = Write to the file.
+  // Write to the file.
 
   // Setup AIOCB.
   this->aiocb_write_->aio_fildes = this->out_fd_;
@@ -123,7 +121,7 @@ Test_Aio::do_aio ()
       return -1;
     }
 
-  // = Read from that file.
+  // Read from that file.
 
   // Setup AIOCB.
   this->aiocb_read_->aio_fildes = this->out_fd_;
@@ -139,7 +137,9 @@ Test_Aio::do_aio ()
   // Fire off the aio write. If it doesnt get queued, carry on to get
   // the completion for the first one.
   if (aio_read (this->aiocb_read_) < 0)
-    perror ("aio_read");
+    {
+      perror ("aio_read");
+    }
 
   // Wait for the completion on aio_suspend.
   struct aiocb *list_aiocb[2];
@@ -153,11 +153,11 @@ Test_Aio::do_aio ()
     {
       return_val = aio_suspend (list_aiocb,
                                 2,
-                                0);
+                                nullptr);
       cerr << "Return value :" << return_val << endl;
 
       // Analyze return and error values.
-      if (list_aiocb[0] != 0)
+      if (list_aiocb[0] != nullptr)
         {
           if (aio_error (list_aiocb [0]) != EINPROGRESS)
             {
@@ -171,14 +171,16 @@ Test_Aio::do_aio ()
                   // Successful. Store the pointer somewhere and make the
                   // entry NULL in the list.
                   this->aiocb_write_ = list_aiocb [0];
-                  list_aiocb [0] = 0;
+                  list_aiocb [0] = nullptr;
                 }
             }
           else
-            cout << "AIO write in progress" << endl;
+            {
+              cout << "AIO write in progress" << endl;
+            }
         }
 
-      if (list_aiocb[1] != 0)
+      if (list_aiocb[1] != nullptr)
         {
           if (aio_error (list_aiocb [1]) != EINPROGRESS)
             {
@@ -193,12 +195,14 @@ Test_Aio::do_aio ()
                   // Successful. Store the pointer somewhere and make the
                   // entry NULL in the list.
                   this->aiocb_read_ = list_aiocb [1];
-                  list_aiocb [1] = 0;
+                  list_aiocb [1] = nullptr;
                   this->buffer_read_[read_return] = '\0';
                 }
             }
           else
-            cout << "AIO read in progress" << endl;
+            {
+              cout << "AIO read in progress" << endl;
+            }
         }
 
       // Is it done?

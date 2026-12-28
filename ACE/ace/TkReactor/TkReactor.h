@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    TkReactor.h
- *
+ *  @file TkReactor.h
  *  @author Nagarajan Surendran <naga@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ACE_TKREACTOR_H
 #define ACE_TKREACTOR_H
@@ -35,10 +29,10 @@ class ACE_TkReactor_Export ACE_TkReactorID
 {
 public:
   /// Underlying handle.
-  ACE_HANDLE handle_;
+  ACE_HANDLE handle_ {};
 
   /// Pointer to next node in the linked list.
-  ACE_TkReactorID *next_;
+  ACE_TkReactorID *next_ {};
 };
 
 class ACE_TkReactor;
@@ -46,8 +40,8 @@ class ACE_TkReactor;
 class ACE_TkReactor_Export ACE_TkReactor_Input_Callback
 {
 public:
-  ACE_TkReactor *reactor_;
-  ACE_HANDLE handle_;
+  ACE_TkReactor *reactor_ {};
+  ACE_HANDLE handle_ {};
 };
 
 /**
@@ -61,57 +55,59 @@ class ACE_TkReactor_Export ACE_TkReactor : public ACE_Select_Reactor
 public:
   ACE_TkReactor (size_t size = DEFAULT_SIZE,
                  bool restart = false,
-                 ACE_Sig_Handler * = 0);
-
-  virtual ~ACE_TkReactor ();
+                 ACE_Sig_Handler * = nullptr);
+  ~ACE_TkReactor () override;
+  ACE_TkReactor (ACE_TkReactor &&) = delete;
+  ACE_TkReactor &operator = (ACE_TkReactor &&) = delete;
 
   // = Timer operations.
-  virtual long schedule_timer (ACE_Event_Handler *event_handler,
-                               const void *arg,
-                               const ACE_Time_Value &delay,
-                               const ACE_Time_Value &interval);
-  virtual int reset_timer_interval (long timer_id,
-                                    const ACE_Time_Value &interval);
-  virtual int cancel_timer (ACE_Event_Handler *handler,
-                            int dont_call_handle_close = 1);
-  virtual int cancel_timer (long timer_id,
-                            const void **arg = 0,
-                            int dont_call_handle_close = 1);
+  long schedule_timer (ACE_Event_Handler *event_handler,
+                       void const *arg,
+                       ACE_Time_Value const &delay,
+                       ACE_Time_Value const &interval) override;
+  int reset_timer_interval (long timer_id,
+                            ACE_Time_Value const &interval) override;
+  int cancel_timer (ACE_Event_Handler *handler,
+                    int dont_call_handle_close = 1) override;
+  int cancel_timer (long timer_id,
+                    void const **arg = nullptr,
+                    int dont_call_handle_close = 1) override;
 
 protected:
   // = Register timers/handles with Tk.
   /// Register a single @a handler.
-  virtual int register_handler_i (ACE_HANDLE handle,
-                                  ACE_Event_Handler *handler,
-                                  ACE_Reactor_Mask mask);
+  int register_handler_i (ACE_HANDLE handle,
+                          ACE_Event_Handler *handler,
+                          ACE_Reactor_Mask mask) override;
 
-  /// Register a set of <handlers>.
-  virtual int register_handler_i (const ACE_Handle_Set &handles,
-                                  ACE_Event_Handler *handler,
-                                  ACE_Reactor_Mask mask);
+  /// Register the set of @a handles.
+  int register_handler_i (ACE_Handle_Set const &handles,
+                          ACE_Event_Handler *handler,
+                          ACE_Reactor_Mask mask) override;
 
   /// Remove the @a handler associated with this @a handle.
-  virtual int remove_handler_i (ACE_HANDLE handle,
-                                ACE_Reactor_Mask mask);
+  int remove_handler_i (ACE_HANDLE handle,
+                        ACE_Reactor_Mask mask) override;
 
-  /// Remove a set of <handles>.
-  virtual int remove_handler_i (const ACE_Handle_Set &handles,
-                                ACE_Reactor_Mask);
+  /// Remove the set of @a handles.
+  int remove_handler_i (ACE_Handle_Set const &handles,
+                        ACE_Reactor_Mask) override;
 
   /// Removes an Tk FileHandler.
   virtual void remove_TkFileHandler (ACE_HANDLE handle);
 
   /// Wait for events to occur.
-  virtual int wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &,
-                                        ACE_Time_Value *);
+  int wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &,
+                                ACE_Time_Value *) override;
 
   ///Wait for Tk events to occur.
   virtual int TkWaitForMultipleEvents (int,
                                        ACE_Select_Reactor_Handle_Set &,
                                        ACE_Time_Value *);
 
-  ACE_TkReactorID *ids_;
-  Tk_TimerToken timeout_;
+  /// Head of the manually managed linked list.
+  ACE_TkReactorID *ids_ {};
+  Tk_TimerToken timeout_ {};
 
 private:
   /// This method ensures there's a Tk timeout for the first timeout in
@@ -120,7 +116,7 @@ private:
 
   // = Integrate with the X callback function mechanism.
   static void TimerCallbackProc (ClientData cd);
-  static void InputCallbackProc (ClientData cd,int mask);
+  static void InputCallbackProc (ClientData cd, int mask);
 
   /// Deny access since member-wise won't work...
   ACE_TkReactor (const ACE_TkReactor &);

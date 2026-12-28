@@ -1,13 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
  *  @file Task_Stats.h
- *
- *  Utility Stats class that maintains the readings.
- *
+ *  @brief Utility Stats class that maintains the readings.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef TASK_STATS_H
 #define TASK_STATS_H
 
@@ -31,7 +26,7 @@ class RTSCHEDTESTLIB_Export Base_Time
   ACE_hrtime_t base_time_;
 };
 
-typedef ACE_Singleton<Base_Time, TAO_SYNCH_MUTEX> BASE_TIME;
+using BASE_TIME = ACE_Singleton<Base_Time, TAO_SYNCH_MUTEX>;
 
 /**
  * @class Task_Stats
@@ -41,10 +36,8 @@ typedef ACE_Singleton<Base_Time, TAO_SYNCH_MUTEX> BASE_TIME;
 class RTSCHEDTESTLIB_Export Task_Stats
 {
  public:
-  /// Constructor
   Task_Stats ();
 
-  /// Destructor
   ~Task_Stats ();
 
   /// Init
@@ -59,7 +52,7 @@ class RTSCHEDTESTLIB_Export Task_Stats
   /// Record a sample
   int sample (time_t thr_run_time, int thr_count);
 
-  void dump_samples (const ACE_TCHAR *file_name, const ACE_TCHAR *msg);
+  void dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg);
  protected:
   void dump_latency_stats (ACE_TCHAR *out_msg, ACE_UINT32 sf);
 
@@ -96,7 +89,7 @@ class RTSCHEDTESTLIB_Export Task_Stats
   ACE_UINT64 sum2_;
 };
 
-typedef ACE_Singleton<Task_Stats, TAO_SYNCH_MUTEX> TASK_STATS;
+using TASK_STATS = ACE_Singleton<Task_Stats, TAO_SYNCH_MUTEX>;
 
 #if defined (__ACE_INLINE__)
 #include "Task_Stats.inl"

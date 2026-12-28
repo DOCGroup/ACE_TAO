@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Semaphore_Test.cpp
+ *  @file Semaphore_Test.cpp
  *
- *  This test verifies the functionality of the <ACE_Thread_Semaphore>
+ *  @brief This test verifies the functionality of the @c ACE_Thread_Semaphore
  *  implementation.
  *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/Thread_Semaphore.h"
@@ -142,12 +139,12 @@ parse_args (int argc, ACE_TCHAR *argv[])
 // Worker tries to acquire the semaphore, hold it for a while, and
 // then releases it.
 
-static void *
+static ACE_THR_FUNC_RETURN
 worker (void *)
 {
   for (int iterations = 1;
        iterations <= n_iterations;
-       iterations++)
+       ++iterations)
     {
       //FUZZ: disable check_for_lack_ACE_OS
       ACE_Time_Value wait (0,
@@ -165,10 +162,12 @@ worker (void *)
                           ACE_TEXT ("Worker should be ETIME but is")));
             }
           else
+          {
             ++timeouts;
+          }
           ACE_Time_Value diff = ACE_OS::gettimeofday ();
           diff = diff - tv;       // tv should have been reset to time acquired
-          long diff_msec = diff.msec ();
+          long const diff_msec = diff.msec ();
 
           if (diff_msec > ACE_ALLOWED_SLACK)
             {
@@ -189,7 +188,7 @@ worker (void *)
       ACE_Thread::yield ();
     }
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 #endif /* ACE_HAS_THREADS */
@@ -205,33 +204,35 @@ int run_main (int argc, ACE_TCHAR *argv[])
   ACE_OS::srand ((u_int) ACE_OS::time (nullptr));
 
   //Test timed waits.
-  for (size_t i = 0; i < test_timeout_count; i++)
+  for (size_t i = 0; i < test_timeout_count; ++i)
     if (test_timeout () != 0)
-      test_result = 1;
+      {
+        test_result = 1;
+      }
 
   // Release the semaphore a certain number of times.
   s.release (n_release_count);
 
-  if (ACE_Thread_Manager::instance ()->spawn_n
-      (static_cast<size_t> (n_workers),
-       ACE_THR_FUNC (worker),
-       nullptr,
-       THR_NEW_LWP) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("spawn_n")),
-                      1);
+  if (ACE_Thread_Manager::instance ()->spawn_n (n_workers, worker, nullptr, THR_NEW_LWP) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("spawn_n")),
+                        1);
+    }
 
   ACE_Thread_Manager::instance ()->wait ();
 
-  size_t percent = (timeouts * 100) / (n_workers * n_iterations);
+  size_t const percent = (timeouts * 100) / (n_workers * n_iterations);
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Worker threads timed out %d percent of the time\n"),
               (int)percent));
 
   if (test_result == 0)
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Semaphore Test successful\n")));
+  }
 #else
   ACE_UNUSED_ARG (argc);
   ACE_UNUSED_ARG (argv);

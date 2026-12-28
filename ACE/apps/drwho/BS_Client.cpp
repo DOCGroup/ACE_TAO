@@ -1,4 +1,6 @@
 #include "Options.h"
+#include <cstring>
+#include <memory>
 #include "File_Manager.h"
 #include "BS_Client.h"
 #include "ace/Log_Msg.h"
@@ -10,9 +12,11 @@ BS_Client::BS_Client ()
   this->count_ = FILE_MANAGER::instance ()->open_file (Options::friend_file);
 
   if (this->count_ < 0)
-    ACE_ERROR ((LM_ERROR,
-                "%p\n",
-                Options::program_name));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "%p\n",
+                  Options::program_name));
+    }
   else
     {
       ACE_NEW (this->protocol_record_,
@@ -20,9 +24,9 @@ BS_Client::BS_Client ()
       ACE_NEW (this->sorted_record_,
                Protocol_Record *[this->count_]);
 
-      for (int i = 0; i < this->count_; i++)
+      for (int i = 0; i < this->count_; ++i)
         {
-          Protocol_Record *prp = &this->protocol_record_[i];
+          Protocol_Record * const prp = std::addressof (this->protocol_record_[i]);
 
           this->sorted_record_[i] = prp;
 
@@ -43,7 +47,7 @@ BS_Client::BS_Client ()
 // binary search.
 
 Protocol_Record *
-BS_Client::insert (const char *key_name, int)
+BS_Client::insert (char const *key_name, int)
 {
 #if 0
   Protocol_Record *pr = (Protocol_Record *)
@@ -60,16 +64,21 @@ BS_Client::insert (const char *key_name, int)
 
   while (lo <= hi)
     {
-      int mid   = (lo + hi) / 2;
+      int const mid = (lo + hi) / 2;
       Protocol_Record *prp = sorted_buffer[mid];
-      int cmp = ACE_OS::strcmp (key_name,
-                                prp->get_login ());
+      int const cmp = std::strcmp (key_name, prp->get_login ());
       if (cmp == 0)
-        return prp;
+        {
+          return prp;
+        }
       else if (cmp < 0)
-        hi = mid - 1;
+        {
+          hi = mid - 1;
+        }
       else
+      {
         lo = mid + 1;
+      }
     }
 
   return 0;
@@ -80,10 +89,12 @@ Protocol_Record *
 BS_Client::get_each_entry ()
 {
   for (Protocol_Record *prp = Binary_Search::get_each_entry ();
-       prp != 0;
+       prp != nullptr;
        prp = Binary_Search::get_each_entry ())
-    if (prp->get_drwho_list () != 0)
-      return prp;
+    if (prp->get_drwho_list () != nullptr)
+      {
+        return prp;
+      }
 
-  return 0;
+  return nullptr;
 }

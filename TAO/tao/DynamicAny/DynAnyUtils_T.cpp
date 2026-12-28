@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    DynAnyUtils_T.cpp
- *
- *  Implementation of templatized common code used in Dynamic Any
- *
+ *  @file DynAnyUtils_T.cpp
+ *  @brief Implementation of templatized common code used in Dynamic Any
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
-
 #ifndef TAO_DYNANYUTILS_T_CPP
 #define TAO_DYNANYUTILS_T_CPP
 
@@ -35,7 +28,7 @@ namespace TAO
 {
   template<typename T>
   void
-  DynAnyBasicTypeUtils<T>::insert_value (const T &val,
+  DynAnyBasicTypeUtils<T>::insert_value (T const &val,
                                          TAO_DynCommon *the_dynany)
   {
     if (the_dynany->destroyed ())
@@ -45,7 +38,7 @@ namespace TAO
 
     if (the_dynany->has_components ())
       {
-        DynamicAny::DynAny_var cc = the_dynany->check_component ();
+        DynamicAny::DynAny_var const cc = the_dynany->check_component ();
         TAO_DynCommon *dc = dynamic_cast<TAO_DynCommon *> (cc.in ());
         DynAnyBasicTypeUtils<T>::insert_value (val, dc);
       }
@@ -53,7 +46,7 @@ namespace TAO
       {
         the_dynany->check_type (BasicTypeTraits<T>::tc_value);
         CORBA::Any &my_any = the_dynany->the_any ();
-        typedef typename TAO::BasicTypeTraits<T>::insert_type i_type;
+        using i_type = typename TAO::BasicTypeTraits<T>::insert_type;
         i_type insert_arg (val);
         my_any <<= insert_arg;
       }
@@ -70,17 +63,17 @@ namespace TAO
 
     if (the_dynany->has_components ())
       {
-        DynamicAny::DynAny_var cc = the_dynany->check_component ();
+        DynamicAny::DynAny_var const cc = the_dynany->check_component ();
         TAO_DynCommon *dc = dynamic_cast<TAO_DynCommon *> (cc.in ());
         return DynAnyBasicTypeUtils<T>::get_value (dc);
       }
     else
       {
-        typedef typename BasicTypeTraits<T>::return_type ret_type;
-        typedef typename BasicTypeTraits<T>::extract_type ext_type;
+        using ret_type = typename BasicTypeTraits<T>::return_type;
+        using ext_type = typename BasicTypeTraits<T>::extract_type;
         ret_type retval = ret_type ();
         ext_type extval (retval);
-        const CORBA::Any &my_any = the_dynany->the_any ();
+        CORBA::Any const &my_any = the_dynany->the_any ();
 
         if (!(my_any >>= extval))
           {
@@ -114,7 +107,7 @@ namespace TAO
     ANY_TC any_tc,
     CORBA::Boolean allow_truncation)
   {
-    DA_IMPL *p = nullptr;
+    DA_IMPL *p {};
     ACE_NEW_THROW_EX (p,
                       DA_IMPL (allow_truncation),
                       CORBA::NO_MEMORY ());
@@ -143,7 +136,7 @@ namespace TAO
     ANY_TC any_tc,
     CORBA::Boolean allow_truncation)
   {
-    DA_IMPL *p = nullptr;
+    DA_IMPL *p {};
     ACE_NEW_THROW_EX (p,
                       DA_IMPL (allow_truncation),
                       CORBA::NO_MEMORY ());

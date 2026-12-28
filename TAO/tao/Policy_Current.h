@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Policy_Current.h
- *
- * An implementation for the CORBA::PolicyCurrent interface.
- *
+ *  @file Policy_Current.h
+ * @brief An implementation for the CORBA::PolicyCurrent interface.
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_POLICY_CURRENT_H
 #define TAO_POLICY_CURRENT_H
@@ -36,7 +29,6 @@ class TAO_Policy_Current
   , public ::CORBA::LocalObject
 {
 public:
-  /// Constructor
   TAO_Policy_Current ();
 
   /// Obtain a single policy.
@@ -47,12 +39,9 @@ public:
 
   // = The CORBA::PolicyManager operations
 
-  virtual CORBA::PolicyList * get_policy_overrides (
-        const CORBA::PolicyTypeSeq & ts);
+  CORBA::PolicyList *get_policy_overrides (CORBA::PolicyTypeSeq const &ts) override;
 
-  virtual void set_policy_overrides (
-        const CORBA::PolicyList & policies,
-        CORBA::SetOverrideType set_add);
+  void set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOverrideType set_add) override;
 
   // = Set and get the implementation.
   TAO_Policy_Current_Impl &implementation () const;

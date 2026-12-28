@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   Bzip2Compressor_Factory.h
- *
+ *  @file Bzip2Compressor_Factory.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-// ===================================================================
 
 #ifndef TAO_BZIP2COMPRESSOR_FACTORY_H
 #define TAO_BZIP2COMPRESSOR_FACTORY_H
@@ -26,17 +21,21 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
-    class TAO_BZIP2COMPRESSOR_Export Bzip2_CompressorFactory :
-      public ::TAO::CompressorFactory
-    {
-      public:
+  class TAO_BZIP2COMPRESSOR_Export Bzip2_CompressorFactory :
+    public ::TAO::CompressorFactory
+  {
+  public:
+    Bzip2_CompressorFactory (Bzip2_CompressorFactory const &) = delete;
+    Bzip2_CompressorFactory &operator= (Bzip2_CompressorFactory const &) = delete;
+    Bzip2_CompressorFactory (Bzip2_CompressorFactory &&) = delete;
+    Bzip2_CompressorFactory &operator= (Bzip2_CompressorFactory &&) = delete;
         Bzip2_CompressorFactory ();
 
-        virtual ::Compression::Compressor_ptr get_compressor (
-            ::Compression::CompressionLevel compression_level);
-       private:
-         ::Compression::Compressor_var compressor_;
-    };
+    ::Compression::Compressor_ptr get_compressor (::Compression::CompressionLevel compression_level) override;
+
+  private:
+    ::Compression::Compressor_var compressor_;
+  };
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

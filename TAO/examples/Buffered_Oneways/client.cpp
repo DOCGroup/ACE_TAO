@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file     client.cpp
- *
- *   This is a client that uses buffered oneways.
- *
+ *  @file client.cpp
+ *   @brief This is a client that uses buffered oneways.
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "testC.h"
 #include "tao/Messaging/Messaging.h"
@@ -41,13 +35,13 @@ static long interval = 1000;
 
 // Flag indicates whether to shutdown remote server or not upon client
 // shutdown.
-static int shutdown_server = 0;
+static int shutdown_server {};
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:f:c:b:i:z:t:x"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -102,8 +96,10 @@ parse_args (int argc, ACE_TCHAR **argv)
       }
 
   if (IOR == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Please specify the IOR for the servant\n"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Please specify the IOR for the servant\n"), -1);
+    }
 
   // Indicates successful parsing of command line.
   return 0;
@@ -119,9 +115,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       // Initialize options based on command-line arguments.
-      int parse_args_result = parse_args (argc, argv);
+      int const parse_args_result = parse_args (argc, argv);
       if (parse_args_result != 0)
+      {
         return parse_args_result;
+      }
 
       // Get an object reference from the argument string.
       CORBA::Object_var base =
@@ -139,7 +137,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Setup the none sync scope policy, i.e., the ORB will buffer
       // oneways.
-      Messaging::SyncScope sync_none = Messaging::SYNC_NONE;
+      Messaging::SyncScope const sync_none = Messaging::SYNC_NONE;
 
       // Setup the none sync scope any.
       CORBA::Any sync_none_any;
@@ -303,7 +301,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // queues before main() ends.
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;

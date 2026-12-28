@@ -1,14 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   RtEC_Based_CosEC.h
- *
+ *  @file RtEC_Based_CosEC.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
- *
- * The COS Event Channel service.
+ * @brief The COS Event Channel service.
  */
-//=============================================================================
-
 
 #ifndef RTEC_BASED_COSEC_H
 #define RTEC_BASED_COSEC_H
@@ -31,11 +25,12 @@
 class RtEC_Based_CosEC : public CosEC_ServantBase
 {
  public:
-  /// Constructor.
   RtEC_Based_CosEC ();
-
-  /// Destructor.
-  virtual ~RtEC_Based_CosEC ();
+  ~RtEC_Based_CosEC () override;
+  RtEC_Based_CosEC (RtEC_Based_CosEC const &) = delete;
+  RtEC_Based_CosEC (RtEC_Based_CosEC &&) = delete;
+  RtEC_Based_CosEC &operator= (RtEC_Based_CosEC const &) = delete;
+  RtEC_Based_CosEC &operator= (RtEC_Based_CosEC &&) = delete;
 
   /// Parses the command line arguments.
   int parse_args (int argc, ACE_TCHAR *argv []);
@@ -53,16 +48,17 @@ class RtEC_Based_CosEC : public CosEC_ServantBase
   void shutdown ();
 
 protected:
-  // = Methods from CosEC_ServantBase
+  /// @name CosEC_ServantBase hooks
+  /// @{
   /// Create a local rtec.
-  virtual POA_RtecEventChannelAdmin::EventChannel_ptr
-  create_rtec ();
+  POA_RtecEventChannelAdmin::EventChannel_ptr create_rtec () override;
 
   /// Activates the rtec.
-  virtual void activate_rtec ();
+  void activate_rtec () override;
 
   /// Deactivates the rtec.
-  virtual void deactivate_rtec ();
+  void deactivate_rtec () override;
+  /// @}
 
   /// initialize the ORB.
   void init_ORB (int& argc, ACE_TCHAR *argv []);
@@ -73,7 +69,6 @@ protected:
   /// Locate a rtec.
   void locate_rtec ();
 
-  // = Data members
   /// The name we use to register with the Naming Service.
   const ACE_TCHAR *service_name;
 
@@ -81,13 +76,13 @@ protected:
   const ACE_TCHAR *rt_service_name;
 
   /// The ORB that we use.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// Reference to the root poa.
-  PortableServer::POA_var poa_;
+  PortableServer::POA_var poa_ {};
 
   /// A naming context.
-  CosNaming::NamingContext_var naming_;
+  CosNaming::NamingContext_var naming_ {};
 
   /// Flag to indicate if the RtEC is local/remote,
   /// 0 => local, 1 => remote, default is local.

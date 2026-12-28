@@ -14,9 +14,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_DTP_Thread_Lane_Resources_Manager::TAO_DTP_Thread_Lane_Resources_Manager
   (TAO_ORB_Core &orb_core)
-    : TAO_Thread_Lane_Resources_Manager (orb_core),
-      default_lane_resources_ (0),
-      tp_manager_ (0)
+    : TAO_Thread_Lane_Resources_Manager (orb_core)
 {
   // Create the default resources.
   ACE_NEW (this->default_lane_resources_,
@@ -46,7 +44,7 @@ TAO_DTP_Thread_Lane_Resources_Manager::open_default_resources ()
 
   params->get_endpoint_set (TAO_DEFAULT_LANE, endpoint_set);
 
-  bool ignore_address = false;
+  bool const ignore_address {};
 
   int const result =
     this->default_lane_resources_->open_acceptor_registry (endpoint_set,
@@ -78,7 +76,7 @@ TAO_DTP_Thread_Lane_Resources_Manager::close_all_transports ()
 }
 
 int
-TAO_DTP_Thread_Lane_Resources_Manager::is_collocated (const TAO_MProfile &mprofile)
+TAO_DTP_Thread_Lane_Resources_Manager::is_collocated (TAO_MProfile const &mprofile)
 {
   return this->default_lane_resources_->is_collocated (mprofile);
 }
@@ -105,12 +103,12 @@ TAO_Thread_Lane_Resources_Manager *
 TAO_DTP_Thread_Lane_Resources_Manager_Factory::create_thread_lane_resources_manager (
   TAO_ORB_Core &core)
 {
-  TAO_Thread_Lane_Resources_Manager *manager = 0;
+  TAO_Thread_Lane_Resources_Manager *manager {};
 
   /// Create the RT Thread Lane Resources Manager.
   ACE_NEW_RETURN (manager,
                   TAO_DTP_Thread_Lane_Resources_Manager (core),
-                  0);
+                  nullptr);
 
   return manager;
 }

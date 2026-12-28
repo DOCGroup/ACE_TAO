@@ -3,20 +3,20 @@ class Latency_Stats
 public:
   Latency_Stats ();
 
-  void dump_results (const ACE_TCHAR* test_name,
-                     const ACE_TCHAR* sub_test);
+  void dump_results (ACE_TCHAR const *test_name, ACE_TCHAR const* sub_test);
 
   void sample (ACE_hrtime_t sample);
 
-  void accumulate (const Latency_Stats& stats);
+  /// Merge another latency sample set into this one.
+  void accumulate (Latency_Stats const &stats);
   // Useful to merge several Latency_Stats.
 
 private:
   u_long n_;
-  ACE_hrtime_t sum_;
-  ACE_hrtime_t sum2_;
-  ACE_hrtime_t min_;
-  ACE_hrtime_t max_;
+  ACE_hrtime_t sum_ {};
+  ACE_hrtime_t sum2_ {};
+  ACE_hrtime_t min_ {};
+  ACE_hrtime_t max_ {};
 };
 
 inline
@@ -40,18 +40,24 @@ Latency_Stats::sample (ACE_hrtime_t sample)
       this->max_ = sample;
     }
   if (this->min_ > sample)
-    this->min_ = sample;
+    {
+      this->min_ = sample;
+    }
   if (this->max_ < sample)
-    this->max_ = sample;
-  this->n_++;
+    {
+      this->max_ = sample;
+    }
+  ++this->n_;
 }
 
 inline void
-Latency_Stats::dump_results (const ACE_TCHAR *test_name,
-                             const ACE_TCHAR *sub_test)
+Latency_Stats::dump_results (ACE_TCHAR const *test_name,
+                             ACE_TCHAR const *sub_test)
 {
   if (this->n_ < 1)
-    return;
+    {
+      return;
+    }
 
   ACE_hrtime_t avg = this->sum_ / this->n_;
   ACE_hrtime_t dev =
@@ -70,10 +76,12 @@ Latency_Stats::dump_results (const ACE_TCHAR *test_name,
 }
 
 inline void
-Latency_Stats::accumulate (const Latency_Stats& rhs)
+Latency_Stats::accumulate (Latency_Stats const &rhs)
 {
   if (rhs.n_ == 0)
-    return;
+    {
+      return;
+    }
 
   if (this->n_ == 0)
     {
@@ -86,9 +94,13 @@ Latency_Stats::accumulate (const Latency_Stats& rhs)
     }
 
   if (this->min_ > rhs.min_)
-    this->min_ = rhs.min_;
+    {
+      this->min_ = rhs.min_;
+    }
   if (this->max_ < rhs.max_)
-    this->max_ = rhs.max_;
+    {
+      this->max_ = rhs.max_;
+    }
 
   this->sum_  += rhs.sum_;
   this->sum2_ += rhs.sum2_;
@@ -100,26 +112,29 @@ class Throughput_Stats
 public:
   Throughput_Stats ();
 
-  void dump_results (const ACE_TCHAR* test_name,
-                     const ACE_TCHAR* sub_test);
+  void dump_results (ACE_TCHAR const *test_name, ACE_TCHAR const* sub_test);
 
+  /// Record one received event.
   void sample ();
   // An event has been received
 
-  void accumulate (const Throughput_Stats& stats);
+  /// Merge another event count and its time range into this one.
+  void accumulate (Throughput_Stats const &stats);
   // Useful to merge several Throughput_Stats.
 
 private:
   u_long n_;
-  ACE_hrtime_t start_;
-  ACE_hrtime_t stop_;
+  ACE_hrtime_t start_ {};
+  ACE_hrtime_t stop_ {};
 };
 
 inline void
-Throughput_Stats::accumulate (const Throughput_Stats& rhs)
+Throughput_Stats::accumulate (Throughput_Stats const &rhs)
 {
   if (rhs.n_ == 0)
-    return;
+    {
+      return;
+    }
 
   if (this->n_ == 0)
     {
@@ -130,17 +145,21 @@ Throughput_Stats::accumulate (const Throughput_Stats& rhs)
     }
 
   if (this->start_ > rhs.start_)
-    this->start_ = rhs.start_;
+    {
+      this->start_ = rhs.start_;
+    }
 
   if (this->stop_ < rhs.stop_)
-    this->stop_ = rhs.stop_;
+    {
+      this->stop_ = rhs.stop_;
+    }
 
   this->n_ += rhs.n_;
 }
 
 inline void
-Throughput_Stats::dump_results (const ACE_TCHAR *test_name,
-                                const ACE_TCHAR *subtest)
+Throughput_Stats::dump_results (ACE_TCHAR const *test_name,
+                                ACE_TCHAR const *subtest)
 {
   if (this->n_ == 0)
     {
@@ -150,7 +169,7 @@ Throughput_Stats::dump_results (const ACE_TCHAR *test_name,
       return;
     }
 
-  ACE_Time_Value tv;
+  ACE_Time_Value tv {};
   ACE_High_Res_Timer::hrtime_to_tv (tv, this->stop_ - this->start_);
 
   double f = 1.0/(tv.sec () + tv.usec () / 1000000.0);
@@ -180,7 +199,7 @@ Throughput_Stats::sample ()
     {
       this->start_ = ACE_OS::gethrtime ();
     }
-  this->n_++;
+  ++this->n_;
   this->stop_ = ACE_OS::gethrtime ();
 }
 

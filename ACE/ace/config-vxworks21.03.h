@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 // The following configuration file is designed to work for VxWorks
 // 21.03 platforms using one of these compilers:
 // 1) The llvm compiler that is shipped with VxWorks 21.03
@@ -58,7 +57,6 @@
 #undef ACE_LACKS_STDINT_H
 #undef ACE_LACKS_SYS_TIME_H
 #undef ACE_LACKS_SYS_SELECT_H
-#undef ACE_HAS_SIZET_PTR_ASCTIME_R_AND_CTIME_R
 #undef ACE_LACKS_SEARCH_H
 
 #undef ACE_LACKS_TZSET

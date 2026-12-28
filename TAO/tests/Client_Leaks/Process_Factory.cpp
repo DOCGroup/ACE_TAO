@@ -17,34 +17,30 @@ Process_Factory::shutdown_received ()
 Test::Process_ptr
 Process_Factory::create_new_process ()
 {
-  Startup_Callback *startup_callback_impl;
+  Startup_Callback *startup_callback_impl {};
   ACE_NEW_THROW_EX (startup_callback_impl,
                     Startup_Callback,
                     CORBA::NO_MEMORY ());
 
-  PortableServer::ServantBase_var owner_transfer(startup_callback_impl);
+  PortableServer::ServantBase_var owner_transfer (startup_callback_impl);
 
-  CORBA::Object_var poa_object =
-    this->orb_->resolve_initial_references("RootPOA");
+  CORBA::Object_var const poa_object = this->orb_->resolve_initial_references("RootPOA");
 
-  PortableServer::POA_var root_poa =
-    PortableServer::POA::_narrow (poa_object.in ());
+  PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
   PortableServer::ObjectId_var id =
     root_poa->activate_object (startup_callback_impl);
 
-  CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+  CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-  Test::Startup_Callback_var startup_callback =
-    Test::Startup_Callback::_narrow (object.in ());
+  Test::Startup_Callback_var const startup_callback = Test::Startup_Callback::_narrow (object.in ());
 
-  CORBA::String_var ior =
-    this->orb_->object_to_string (startup_callback.in ());
+  CORBA::String_var const ior = this->orb_->object_to_string (startup_callback.in ());
 
-  const ACE_TCHAR* argv[3] = {
+  ACE_TCHAR const *argv[3] = {
     ACE_TEXT("child"),
     ACE_TEXT_CHAR_TO_TCHAR(ior.in ()),
-    0};
+    nullptr};
 
   ACE_Process_Options options;
 #if !defined(ACE_WIN32)
@@ -53,8 +49,7 @@ Process_Factory::create_new_process ()
   options.command_line (argv);
 
   ACE_Process child_process;
-  pid_t pid =
-    child_process.spawn (options);
+  pid_t const pid = child_process.spawn (options);
 
   if (pid == -1)
     {
@@ -65,8 +60,8 @@ Process_Factory::create_new_process ()
       throw Test::Spawn_Failed ();
     }
 
-  int process_has_started = 0;
-  Test::Process_var the_process;
+  int process_has_started {};
+  Test::Process_var the_process {};
   for (int i = 0; i != 500 && !process_has_started; ++i)
     {
       ACE_Time_Value interval (0, 10000);
@@ -78,13 +73,12 @@ Process_Factory::create_new_process ()
 
   try
     {
-      PortableServer::POA_var poa =
-        startup_callback_impl->_default_POA ();
+      PortableServer::POA_var const poa = startup_callback_impl->_default_POA ();
       PortableServer::ObjectId_var id =
         poa->servant_to_id (startup_callback_impl);
       poa->deactivate_object (id.in ());
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
     }
 

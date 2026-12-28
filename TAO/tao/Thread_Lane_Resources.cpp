@@ -10,6 +10,7 @@
 #include "tao/Transport_Descriptor_Interface.h"
 
 #include "ace/Reactor.h"
+#include <memory>
 
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -46,9 +47,7 @@ TAO_Thread_Lane_Resources::TAO_Thread_Lane_Resources (
             orb_core.resource_factory ()->transport_idle_scan_interval ()));
 }
 
-TAO_Thread_Lane_Resources::~TAO_Thread_Lane_Resources ()
-{
-}
+TAO_Thread_Lane_Resources::~TAO_Thread_Lane_Resources () = default;
 
 TAO::Transport_Cache_Manager &
 TAO_Thread_Lane_Resources::transport_cache ()
@@ -63,7 +62,7 @@ TAO_Thread_Lane_Resources::has_acceptor_registry_been_created () const
 }
 
 int
-TAO_Thread_Lane_Resources::is_collocated (const TAO_MProfile& mprofile)
+TAO_Thread_Lane_Resources::is_collocated (TAO_MProfile const & mprofile)
 {
   if (!this->has_acceptor_registry_been_created ())
     {
@@ -128,7 +127,7 @@ TAO_Thread_Lane_Resources::connector_registry ()
                 CORBA::COMPLETED_NO);
             }
 
-          if (connector_registry->open (&this->orb_core_) != 0)
+          if (connector_registry->open (std::addressof (this->orb_core_)) != 0)
             {
               throw ::CORBA::INITIALIZE (
                 CORBA::SystemException::_tao_minor_code (
@@ -147,7 +146,6 @@ TAO_Thread_Lane_Resources::connector_registry ()
   return this->connector_registry_;
 }
 
-
 TAO_Leader_Follower &
 TAO_Thread_Lane_Resources::leader_follower ()
 {
@@ -163,7 +161,7 @@ TAO_Thread_Lane_Resources::leader_follower ()
         {
           // Create a new Leader Follower object.
           ACE_NEW_RETURN (this->leader_follower_,
-                          TAO_Leader_Follower (&this->orb_core_,
+                          TAO_Leader_Follower (std::addressof (this->orb_core_),
                                                this->new_leader_generator_),
                           *this->leader_follower_);
         }
@@ -171,7 +169,6 @@ TAO_Thread_Lane_Resources::leader_follower ()
 
   return *this->leader_follower_;
 }
-
 
 ACE_Allocator*
 TAO_Thread_Lane_Resources::input_cdr_dblock_allocator ()
@@ -191,7 +188,6 @@ TAO_Thread_Lane_Resources::input_cdr_dblock_allocator ()
   return this->input_cdr_dblock_allocator_;
 }
 
-
 ACE_Allocator*
 TAO_Thread_Lane_Resources::input_cdr_buffer_allocator ()
 {
@@ -209,7 +205,6 @@ TAO_Thread_Lane_Resources::input_cdr_buffer_allocator ()
 
   return this->input_cdr_buffer_allocator_;
 }
-
 
 ACE_Allocator*
 TAO_Thread_Lane_Resources::input_cdr_msgblock_allocator ()
@@ -247,7 +242,6 @@ TAO_Thread_Lane_Resources::transport_message_buffer_allocator ()
   return this->transport_message_buffer_allocator_;
 }
 
-
 ACE_Allocator*
 TAO_Thread_Lane_Resources::output_cdr_dblock_allocator ()
 {
@@ -266,7 +260,6 @@ TAO_Thread_Lane_Resources::output_cdr_dblock_allocator ()
   return this->output_cdr_dblock_allocator_;
 }
 
-
 ACE_Allocator*
 TAO_Thread_Lane_Resources::output_cdr_buffer_allocator ()
 {
@@ -284,7 +277,6 @@ TAO_Thread_Lane_Resources::output_cdr_buffer_allocator ()
 
   return this->output_cdr_buffer_allocator_;
 }
-
 
 ACE_Allocator*
 TAO_Thread_Lane_Resources::output_cdr_msgblock_allocator ()
@@ -341,14 +333,14 @@ TAO_Thread_Lane_Resources::ami_response_handler_allocator ()
 }
 
 int
-TAO_Thread_Lane_Resources::open_acceptor_registry (const TAO_EndpointSet &endpoint_set,
+TAO_Thread_Lane_Resources::open_acceptor_registry (TAO_EndpointSet const &endpoint_set,
                                                    bool ignore_address)
 {
   // Access the acceptor registry.
   TAO_Acceptor_Registry &ar = this->acceptor_registry ();
 
   // Open it.
-  return ar.open (&this->orb_core_,
+  return ar.open (std::addressof (this->orb_core_),
                   this->leader_follower ().reactor (),
                   endpoint_set,
                   ignore_address);
@@ -392,7 +384,7 @@ TAO_Thread_Lane_Resources::finalize ()
 
   // Go through the handler set, closing the connections and removing
   // the references.
-  TAO_Connection_Handler **handler = nullptr;
+  TAO_Connection_Handler **handler {};
 
   for (TAO::Connection_Handler_Set::iterator iter (handlers);
        iter.next (handler);
@@ -516,7 +508,9 @@ TAO_Thread_Lane_Resources::close_all_transports ()
   // If we have no-drop-reply strategy or already fininalized simply return.
   if (!this->orb_core_.resource_factory ()->drop_replies_during_shutdown () ||
        this->transport_cache_ == nullptr)
+  {
     return;
+  }
 
   // Set of handlers still in the connection cache.
   TAO::Connection_Handler_Set handlers;
@@ -530,7 +524,7 @@ TAO_Thread_Lane_Resources::close_all_transports ()
 
   // Go through the handler set, closing the connections and removing
   // the references.
-  TAO_Connection_Handler **handler = nullptr;
+  TAO_Connection_Handler **handler {};
 
   for (TAO::Connection_Handler_Set::iterator iter (handlers);
        iter.next (handler);

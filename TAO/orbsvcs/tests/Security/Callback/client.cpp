@@ -10,8 +10,8 @@ const ACE_TCHAR  *cert_file = ACE_TEXT ("cacert.pem");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -19,7 +19,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'k':
         ior = get_opts.opt_arg ();
         break;
-
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -34,7 +33,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -45,8 +44,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       //
       // Initialize the ORB
       //
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
         return 1;
@@ -76,8 +74,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       //
       // Downcast the IOR to the appropriate object type.
       //
-      server_var server_obj =
-        server::_narrow (obj.in ());
+      server_var const server_obj = server::_narrow (obj.in ());
 
       if (CORBA::is_nil (server_obj.in ()))
         {
@@ -89,13 +86,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       //
       // Create and activate the client.
       //
-      client_i *servant = 0;
+      client_i *servant {};
       ACE_NEW_RETURN (servant,
                       client_i (server_obj.in ()),
                       -1);
       PortableServer::ServantBase_var theClient = servant;
 
-      client_var client_ref = servant->_this ();
+      client_var const client_ref = servant->_this ();
 
       //
       // Activate the POA manager.
@@ -109,25 +106,19 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Set the server's callback and invoke the test request.
       //
       server_obj->set_client (client_ref.in ());
-
       server_obj->test_request ("first secure callback to client");
 
-      //
-      // Repeat the callback test.
-      //
       server_obj->set_client (client_ref.in ());
       server_obj->test_request ("second secure callback to client");
 
       server_obj->shutdown ();
 
       poa->destroy (true, true);
-
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Caught exception\n"));
-
       return -1;
     }
 

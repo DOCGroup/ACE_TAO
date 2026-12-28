@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  * Copyright (C) 1989 Free Software Foundation, Inc.
  * written by Douglas C. Schmidt (d.schmidt@vanderbilt.edu)
@@ -30,6 +28,9 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
+#include <array>
+#include <cstddef>
+
 // Do not change these values wantonly since GPERF depends on them..
 #define ACE_ASCII_SIZE 128
 #define ACE_EBCDIC_SIZE 256
@@ -49,11 +50,21 @@
 class Vectors
 {
 public:
+  static constexpr size_t character_index (char character) noexcept
+  {
+    return character_index (static_cast<unsigned char> (character));
+  }
+
+  static constexpr size_t character_index (unsigned char character) noexcept
+  {
+    return character % ACE_STANDARD_CHARACTER_SET_SIZE;
+  }
+
   /// Counts occurrences of each key set character.
-  static int occurrences[ACE_STANDARD_CHARACTER_SET_SIZE];
+  static std::array<int, ACE_STANDARD_CHARACTER_SET_SIZE> occurrences;
 
   /// Value associated with each character.
-  static int asso_values[ACE_STANDARD_CHARACTER_SET_SIZE];
+  static std::array<int, ACE_STANDARD_CHARACTER_SET_SIZE> asso_values;
 };
 
 #endif /* VECTORS_H */

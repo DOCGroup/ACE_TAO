@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Context.h
- *
- *  Header file for CORBA Context class.
- *
+ *  @file Context.h
+ *  @brief Header file for CORBA Context class.
  *  @author  Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_CONTEXT_H
 #define TAO_CONTEXT_H
@@ -37,22 +31,22 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace CORBA
 {
-  typedef ULong Flags;
+  using Flags = ULong;
 
   class NVList;
-  typedef NVList *NVList_ptr;
+  using NVList_ptr = NVList *;
 
   class Context;
-  typedef Context * Context_ptr;
+  using Context_ptr = Context *;
 
   class ContextList;
-  typedef ContextList * ContextList_ptr;
+  using ContextList_ptr = ContextList *;
 
-  typedef TAO_Pseudo_Var_T<Context> Context_var;
-  typedef TAO_Pseudo_Out_T<Context> Context_out;
+  using Context_var = TAO_Pseudo_Var_T<Context>;
+  using Context_out = TAO_Pseudo_Out_T<Context>;
 
-  typedef TAO_Pseudo_Var_T<ContextList> ContextList_var;
-  typedef TAO_Pseudo_Out_T<ContextList> ContextList_out;
+  using ContextList_var = TAO_Pseudo_Var_T<ContextList>;
+  using ContextList_out = TAO_Pseudo_Out_T<ContextList>;
 
   /**
    * @class Context
@@ -64,47 +58,52 @@ namespace CORBA
    * the feature may eventaully disappear from CORBA.  It is
    * implemented only to make the arg list of
    * CORBA::Object::_create_request() compliant. The only (pointer)
-   * value that should be passed is 0.
+   * value that should be passed is nullptr.
    */
   class TAO_DynamicInterface_Export Context
   {
   public:
     Context () = default;
     ~Context () = default;
+    Context (Context const &) = delete;
+    Context &operator= (Context const &) = delete;
+    Context (Context &&) = delete;
+    Context &operator= (Context &&) = delete;
 
     // = Pseudo-object methods
     static Context *_duplicate (Context*);
     static Context *_nil ();
 
-    // = Reference counting.
+    /// @name Reference counting
+    /// @{
     CORBA::ULong _incr_refcount ();
     CORBA::ULong _decr_refcount ();
+    /// @}
 
-    // = All the spec-required functions below will just throw a
-    //   CORBA::NO_IMPLEMENT exception and do nothing else.
+    /// These specification-required operations throw CORBA::NO_IMPLEMENT.
 
-    const char *context_name () const;
+    char const* context_name () const;
 
     CORBA::Context_ptr parent () const;
 
-    void create_child (const char *child_ctx_name,
+    void create_child (char const* child_ctx_name,
                        CORBA::Context_out child_ctx);
 
-    void set_one_value (const char *propname, const CORBA::Any &propvalue);
+    void set_one_value (char const* propname, CORBA::Any const& propvalue);
 
     void set_values (CORBA::NVList_ptr values);
 
-    void delete_values (const char *propname);
+    void delete_values (char const* propname);
 
-    void get_values (const char *start_scope,
+    void get_values (char const* start_scope,
                      CORBA::Flags op_flags,
-                     const char *pattern,
+                     char const* pattern,
                      CORBA::NVList_ptr &values);
 
     // Useful for template programming.
-    typedef CORBA::Context_ptr _ptr_type;
-    typedef CORBA::Context_var _var_type;
-    typedef CORBA::Context_out _out_type;
+    using _ptr_type = CORBA::Context_ptr;
+    using _var_type = CORBA::Context_var;
+    using _out_type = CORBA::Context_out;
 
   private:
     /// Reference counter.
@@ -121,14 +120,14 @@ namespace CORBA
   class TAO_DynamicInterface_Export ContextList
   {
   public:
-    /// Constructor.
+    ContextList (ContextList const &) = delete;
+    ContextList &operator= (ContextList const &) = delete;
+    ContextList (ContextList &&) = delete;
+    ContextList &operator= (ContextList &&) = delete;
     ContextList () = default;
 
-    /// Constructor - initialize given a length and an array of
-    /// strings.
+    /// Initialize from an array of strings.
     ContextList (CORBA::ULong len, char **ctx_list);
-
-    /// Destructor.
     ~ContextList ();
 
     /// Return the number of elements.
@@ -146,7 +145,7 @@ namespace CORBA
     /// Return null pointer of this type.
     static ContextList_ptr _nil ();
 
-    /// Add a string to the list.
+    /// Duplicate a string and add it to the list.
     void add (char *ctx);
 
     /// Add and consume a string to the list.
@@ -163,16 +162,13 @@ namespace CORBA
     void  _decr_refcount ();
 
     // Useful for template programming.
-    typedef CORBA::ContextList_ptr _ptr_type;
-    typedef CORBA::ContextList_var _var_type;
-    typedef CORBA::ContextList_out _out_type;
+    using _ptr_type = CORBA::ContextList_ptr;
+    using _var_type = CORBA::ContextList_var;
+    using _out_type = CORBA::ContextList_out;
 
   private:
-    ContextList (const ContextList &) = delete;
-    ContextList &operator= (const ContextList &) = delete;
-
     /// Reference counter.
-    std::atomic<uint32_t> refcount_;
+    std::atomic<uint32_t> refcount_ { 1 };
 
     /// Internal list of typecodes.
     ACE_Unbounded_Queue<char *> ctx_list_;

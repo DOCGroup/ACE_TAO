@@ -1,6 +1,5 @@
 /**
  * @file Auto_Disconnect.h
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 #ifndef TAO_PERF_RTEC_AUTO_DISCONNECT_H
@@ -28,16 +27,14 @@ public:
  *        RTEC client.
  */
 template<class Client>
-class Auto_Disconnect : public ACE_Utils::Auto_Functor<Client,Disconnect<Client> >
+class Auto_Disconnect : public ACE_Utils::Auto_Functor<Client,Disconnect<Client>>
 {
 public:
-  /// Constructor
   /**
-   * @param client The client
+   * @param s The client
    */
-  explicit Auto_Disconnect (Client *s = 0);
+  explicit Auto_Disconnect (Client *s = nullptr);
 
-  /// Assignment operator
   Auto_Disconnect<Client>& operator= (Client *client);
 };
 

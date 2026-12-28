@@ -14,16 +14,12 @@ namespace ACE_TMCast
   {
   public:
     virtual
-    ~Message () {}
+    ~Message () = default;
   };
 
-  typedef
-  ACE_Strong_Bound_Ptr<Message, ACE_SYNCH_MUTEX>
-  MessagePtr;
+  using MessagePtr = ACE_Strong_Bound_Ptr<Message, ACE_SYNCH_MUTEX>;
 
-  typedef
-  MTQueue<MessagePtr, ACE_Thread_Mutex, ACE_Condition<ACE_Thread_Mutex> >
-  MessageQueue;
+  using MessageQueue = MTQueue<MessagePtr, ACE_Thread_Mutex, ACE_Condition<ACE_Thread_Mutex>>;
 
   struct MessageQueueAutoLock
   {
@@ -43,6 +39,10 @@ namespace ACE_TMCast
     {
     q_.unlock ();
     }
+    MessageQueueAutoLock (MessageQueueAutoLock const&) = delete;
+    MessageQueueAutoLock (MessageQueueAutoLock&&) = delete;
+    MessageQueueAutoLock& operator= (MessageQueueAutoLock const&) = delete;
+    MessageQueueAutoLock& operator= (MessageQueueAutoLock&&) = delete;
 
   private:
     MessageQueue& q_;

@@ -1,13 +1,7 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    PMS_All.h
- *
+ *  @file PMS_All.h
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
-
 
 #ifndef _PMS_ALL_H
 #define _PMS_ALL_H
@@ -22,12 +16,12 @@
 class PMS_All : public PM_Server
 {
 public:
-  PMS_All ();
+  PMS_All () = default;
 
 protected:
-  virtual Protocol_Record *insert_protocol_info (Protocol_Record &protocol_record);
-  virtual int encode (char *packet, int &total_bytes);
-  virtual int decode (char *packet, int &total_bytes);
+  Protocol_Record *insert_protocol_info (Protocol_Record &protocol_record) override;
+  int encode (char *packet, int &total_bytes) override;
+  int decode (char *packet, int &total_bytes) override;
 };
 
 #endif /* _PMS_ALL_H */

@@ -1,14 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   OS_NS_time.h
- *
+ *  @file OS_NS_time.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...
  */
-//=============================================================================
 
 #ifndef ACE_OS_NS_TIME_H
 #define ACE_OS_NS_TIME_H
@@ -34,10 +29,10 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Type-safe, and unsigned.
-static constexpr ACE_UINT32 ACE_U_ONE_SECOND_IN_MSECS = 1000U;
-static constexpr ACE_UINT32 ACE_U_ONE_SECOND_IN_USECS = 1000000U;
-static constexpr ACE_UINT32 ACE_U_ONE_SECOND_IN_NSECS = 1000000000U;
+/// Type-safe, and unsigned.
+inline constexpr ACE_UINT32 ACE_U_ONE_SECOND_IN_MSECS = 1000U;
+inline constexpr ACE_UINT32 ACE_U_ONE_SECOND_IN_USECS = 1000000U;
+inline constexpr ACE_UINT32 ACE_U_ONE_SECOND_IN_NSECS = 1000000000U;
 
 /// Helper for the ACE_OS::timezone() function
 /**
@@ -80,7 +75,7 @@ inline long ace_timezone ()
  * be usable later as there is no way to save the macro definition
  * using the pre-processor.
  */
-#if !defined (ACE_LACKS_ASCTIME_R)
+#if defined (ACE_HAS_2_PARAM_ASCTIME_R)
 inline char *ace_asctime_r_helper (const struct tm *t, char *buf)
 {
 #  if defined (asctime_r)
@@ -90,7 +85,7 @@ inline char *ace_asctime_r_helper (const struct tm *t, char *buf)
   return ::asctime_r (t, buf);
 #  endif /* asctime_r */
 }
-#endif /* !ACE_LACKS_ASCTIME_R */
+#endif /* ACE_HAS_2_PARAM_ASCTIME_R */
 
 #if !defined (ACE_LACKS_GMTIME_R)
 inline struct tm *ace_gmtime_r_helper (const time_t *clock, struct tm *res)
@@ -161,14 +156,15 @@ namespace ACE_OS
     ACE_HRTIMER_GETTIME = 0xFFFF
   };
 
-  //@{ @name A set of wrappers for operations on time.
+  /// @name A set of wrappers for operations on time.
+  /// @{
 
   ACE_NAMESPACE_INLINE_FUNCTION
   char *asctime (const struct tm *tm);
 
-  ACE_NAMESPACE_INLINE_FUNCTION
+  extern ACE_Export
   char *asctime_r (const struct tm *tm,
-                   char *buf, int buflen);
+                   char *buf, size_t buflen);
 
   ACE_NAMESPACE_INLINE_FUNCTION
   int clock_gettime (clockid_t,
@@ -181,15 +177,15 @@ namespace ACE_OS
   ACE_NAMESPACE_INLINE_FUNCTION
   ACE_TCHAR *ctime (const time_t *t);
 
-  ACE_NAMESPACE_INLINE_FUNCTION
-  ACE_TCHAR *ctime_r (const time_t *clock, ACE_TCHAR *buf, int buflen);
+  extern ACE_Export
+  ACE_TCHAR *ctime_r (const time_t *clock, ACE_TCHAR *buf, size_t buflen);
 
   ACE_NAMESPACE_INLINE_FUNCTION
   double difftime (time_t t1,
                    time_t t0);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  ACE_hrtime_t gethrtime (const ACE_HRTimer_Op = ACE_HRTIMER_GETTIME);
+  ACE_hrtime_t gethrtime (ACE_HRTimer_Op const = ACE_HRTIMER_GETTIME);
 
   ACE_NAMESPACE_INLINE_FUNCTION
   struct tm *gmtime (const time_t *clock);
@@ -210,7 +206,7 @@ namespace ACE_OS
   ACE_TCHAR *ctime (const unsigned long *t);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  ACE_TCHAR *ctime_r (const unsigned long *clock, ACE_TCHAR *buf, int buflen);
+  ACE_TCHAR *ctime_r (const unsigned long *clock, ACE_TCHAR *buf, size_t buflen);
 
   ACE_NAMESPACE_INLINE_FUNCTION
   struct tm *gmtime (const unsigned long *clock);
@@ -227,8 +223,6 @@ namespace ACE_OS
                           struct tm *res);
 #endif
 
-
-  // Get the current time.
   extern ACE_Export
   time_t mktime (struct tm *timeptr);
 
@@ -239,27 +233,28 @@ namespace ACE_OS
   ACE_NAMESPACE_INLINE_FUNCTION
   size_t strftime (char *s,
                    size_t maxsize,
-                   const char *format,
+                   char const *format,
                    const struct tm *timeptr)
     ACE_GCC_FORMAT_ATTRIBUTE (strftime, 3, 0);
 
   /**
-   * strptime wrapper. Note that the struct @a tm will always be set to
-   * zero
+   * strptime wrapper.
+   *
+   * @note The struct @a tm will always be set to zero.
    */
   ACE_NAMESPACE_INLINE_FUNCTION
-  char *strptime (const char *buf,
-                  const char *format,
+  char *strptime (char const *buf,
+                  char const *format,
                   struct tm *tm);
 
 #if defined (ACE_LACKS_STRPTIME)
   extern ACE_Export
-  char *strptime_emulation (const char *buf,
-                            const char *format,
+  char *strptime_emulation (char const *buf,
+                            char const *format,
                             struct tm *tm);
 
   extern ACE_Export
-  int strptime_getnum (const char *buf, int *num, int *bi,
+  int strptime_getnum (char const *buf, int *num, int *bi,
                        int *fi, int min, int max);
 #endif /* ACE_LACKS_STRPTIME  */
 
@@ -269,11 +264,11 @@ namespace ACE_OS
   ACE_NAMESPACE_INLINE_FUNCTION
   long timezone ();
 
-  // wrapper for time zone information.
+  /// Wrapper for time zone information.
   ACE_NAMESPACE_INLINE_FUNCTION
   void tzset ();
 
-  //@}
+  /// @}
 } /* namespace ACE_OS */
 
 ACE_END_VERSIONED_NAMESPACE_DECL
@@ -286,7 +281,6 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 #else
 #  define ACE_GETHRTIME_NAME ACE_gethrtime
 #endif  /* ACE_HAS_VERSIONED_NAMESPACE == 1 */
-
 
 #if defined (ACE_HAS_INLINED_OSCALLS)
 #  if defined (ACE_INLINE)

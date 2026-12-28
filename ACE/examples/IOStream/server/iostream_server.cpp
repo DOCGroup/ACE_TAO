@@ -10,6 +10,7 @@
 
 #include "iostream_server.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_ACE_IOSTREAM)
 
@@ -38,23 +39,29 @@ Handler::~Handler ()
 int
 Handler::handle_input (ACE_HANDLE)
 {
-  int i;
-  float f;
+  int i {};
+  float f {};
 
   // Check to see if the socket is closed down.
   if (this->peer ().eof ())
-    ACE_ERROR_RETURN ((LM_ERROR, "(%P) connection closed\n"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "(%P) connection closed\n"), -1);
+    }
 
   ACE_IOStream_String s;
 
   if (!(this->peer () >> i >> f >> s))
-    ACE_ERROR_RETURN ((LM_ERROR, "(%P) %p\n", "error getting data"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "(%P) %p\n", "error getting data"), -1);
+    }
 
   cerr << "(" << ACE_OS::getpid () << ") Client sent:\n\t";
-  cerr << "(" << i << ") (" << f << ") (" << s << ")" << endl ;
+  cerr << "(" << i << ") (" << f << ") (" << s << ")" << endl;
 
   if (!(this->peer () << "Received: " << i << " " << f << " " << s << endl))
-    ACE_ERROR_RETURN ((LM_ERROR, "(%P) %p\n", "error sending data"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "(%P) %p\n", "error sending data"), -1);
+    }
 
   // In order to flush the output to the peer, we have to use the sync
   // () function.  Some iostreams implementations let us use a 'flush'
@@ -67,7 +74,7 @@ Handler::handle_input (ACE_HANDLE)
 // Create a factory object that will accept new connection requests
 // and create handler objects for us.
 
-typedef ACE_Acceptor<Handler, ACE_SOCK_ACCEPTOR> IOStream_Acceptor;
+using IOStream_Acceptor = ACE_Acceptor<Handler, ACE_SOCK_ACCEPTOR>;
 #endif /* !ACE_LACKS_ACE_IOSTREAM */
 
 int
@@ -86,18 +93,22 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
   // Register ourselves to receive SIGINT and SIGQUIT so we can shut
   // down gracefully via signals.
   if (ACE_Reactor::instance ()->register_handler (sig_set,
-                                                  &sa) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n"), -1);
+                                                  std::addressof (sa)) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n"), -1);
+    }
 
   IOStream_Acceptor peer_acceptor;
 
-  ACE_INET_Addr addr (argc > 1 ? ACE_OS::atoi (argv[1]) : ACE_DEFAULT_SERVER_PORT);
+  ACE_INET_Addr const addr (argc > 1 ? ACE_OS::atoi (argv[1]) : ACE_DEFAULT_SERVER_PORT);
 
   if (peer_acceptor.open (addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "open"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "open"),
+                        -1);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "(%P) starting up daemon\n"));
@@ -114,4 +125,3 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 #endif /* !ACE_LACKS_ACE_IOSTREAM */
   return 0;
 }
-

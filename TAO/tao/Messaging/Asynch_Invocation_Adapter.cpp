@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/Messaging/Asynch_Invocation_Adapter.h"
 #include "tao/Messaging/Asynch_Reply_Dispatcher.h"
 #include "tao/Messaging/Asynch_Invocation.h"
@@ -23,7 +22,7 @@ namespace TAO
     CORBA::Object *target,
     Argument **args,
     int arg_number,
-    const char *operation,
+    char const *operation,
     size_t op_len,
     int collocation_opportunity,
     Invocation_Mode m,
@@ -44,7 +43,7 @@ namespace TAO
   void
   Asynch_Invocation_Adapter::invoke (
     Messaging::ReplyHandler_ptr reply_handler_ptr,
-    const TAO_Reply_Handler_Stub &reply_handler_stub)
+    TAO_Reply_Handler_Stub const &reply_handler_stub)
   {
     TAO_Stub * stub =
       this->get_stub ();
@@ -52,8 +51,8 @@ namespace TAO
     if (TAO_debug_level >= 4)
       {
         TAOLIB_DEBUG ((LM_DEBUG,
-                    "TAO_Messaging (%P|%t) - Asynch_Invocation_Adapter::"
-                    "invoke\n"));
+                      "TAO_Messaging (%P|%t) - Asynch_Invocation_Adapter::"
+                      "invoke\n"));
       }
 
     // If the reply handler is nil, we do not create a reply dispatcher.
@@ -64,7 +63,7 @@ namespace TAO
         // New reply dispatcher on the heap or allocator, because
         // we will go out of scope and hand over the reply dispatcher
         // to the ORB.
-        TAO_Asynch_Reply_Dispatcher *rd = 0;
+        TAO_Asynch_Reply_Dispatcher *rd {};
 
         // Get the allocator we could use.
         ACE_Allocator* ami_allocator =
@@ -88,10 +87,10 @@ namespace TAO
                      TAO_Asynch_Reply_Dispatcher (reply_handler_stub,
                                                   reply_handler_ptr,
                                                   stub->orb_core (),
-                                                  0));
+                                                  nullptr));
           }
 
-        if (rd == 0)
+        if (rd == nullptr)
           {
             throw ::CORBA::NO_MEMORY ();
           }
@@ -99,12 +98,12 @@ namespace TAO
         this->safe_rd_.reset (rd);
       }
 
-    Invocation_Adapter::invoke (0, 0);
+    Invocation_Adapter::invoke (nullptr, 0);
   }
 
   void
   Asynch_Invocation_Adapter::invoke (
-    const TAO::Exception_Data *ex,
+    TAO::Exception_Data const *ex,
     unsigned long ex_count)
   {
     Invocation_Adapter::invoke (ex, ex_count );
@@ -138,7 +137,7 @@ namespace TAO
       }
     else
       {
-        ACE_Time_Value *max_wait_time = 0;
+        ACE_Time_Value *max_wait_time {};
         return Invocation_Adapter::invoke_remote_i (stub,
                                                     details,
                                                     effective_target,
@@ -205,7 +204,6 @@ namespace TAO
 
     return s;
   }
-
 } // End namespace TAO
 
 TAO_END_VERSIONED_NAMESPACE_DECL

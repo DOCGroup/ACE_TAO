@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <memory>
 #include "RTEvent_Logging_Service.h"
 #include "tao/IORTable/IORTable.h"
 #include "ace/Get_Opt.h"
@@ -6,50 +7,45 @@
 #include "ace/OS_NS_unistd.h"
 
 RTEvent_Logging_Service::RTEvent_Logging_Service ()
-  : service_name_ ("RTEventLogFactory"),
-    ior_file_name_ (0),
-    pid_file_name_ (0),
+  : rtevent_log_factory_ (nullptr),
+    service_name_ ("RTEventLogFactory"),
+    ior_file_name_ (nullptr),
+    pid_file_name_ (nullptr),
     bind_to_naming_service_ (true),
     nthreads_ (0)
 {
   // No-Op.
 }
 
-RTEvent_Logging_Service::~RTEvent_Logging_Service ()
-{
-  // No-Op.
-}
+RTEvent_Logging_Service::~RTEvent_Logging_Service () = default;
 
 void
-RTEvent_Logging_Service::init_ORB (int& argc, ACE_TCHAR *argv[])
+RTEvent_Logging_Service::init_ORB (int & argc, ACE_TCHAR * argv[])
 {
   this->orb_ = CORBA::ORB_init (argc, argv);
 
-  CORBA::Object_var poa_object =
-    this->orb_->resolve_initial_references("RootPOA");
+  CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
   this->poa_ =
     PortableServer::POA::_narrow (poa_object.in ());
 
-  PortableServer::POAManager_var poa_manager =
-    this->poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = this->poa_->the_POAManager ();
 
   poa_manager->activate ();
 }
 
-
 int
-RTEvent_Logging_Service::parse_args (int argc, ACE_TCHAR *argv[])
+RTEvent_Logging_Service::parse_args (int argc, ACE_TCHAR * argv[])
 {
-  ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("n:o:p:t:x"));
-  int opt;
+  ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("n:o:p:t:x"));
+  int opt {};
 
   while ((opt = get_opt ()) != EOF)
     {
       switch (opt)
         {
         case 'n':
-          this->service_name_ = ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ());
+          this->service_name_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
           break;
 
         case 'o':
@@ -87,13 +83,15 @@ RTEvent_Logging_Service::parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-RTEvent_Logging_Service::init (int argc, ACE_TCHAR* argv[])
+RTEvent_Logging_Service::init (int argc, ACE_TCHAR * argv[])
 {
   // initialize the ORB.
   this->init_ORB (argc, argv);
 
   if (this->parse_args (argc, argv) == -1)
+  {
     return -1;
+  }
 
   // Activate the rtevent log factory
   ACE_NEW_THROW_EX (this->rtevent_log_factory_,
@@ -109,11 +107,9 @@ RTEvent_Logging_Service::init (int argc, ACE_TCHAR* argv[])
                         -1);
     }
 
-  RTEventLogAdmin::EventLogFactory_var obj =
-    this->rtevent_log_factory_->activate ();
+  RTEventLogAdmin::EventLogFactory_var const obj = this->rtevent_log_factory_->activate ();
 
-  CORBA::String_var ior =
-    this->orb_->object_to_string (obj.in ());
+  CORBA::String_var const ior = this->orb_->object_to_string (obj.in ());
 
   if (true)
     {
@@ -123,32 +119,30 @@ RTEvent_Logging_Service::init (int argc, ACE_TCHAR* argv[])
       IORTable::Table_var adapter =
         IORTable::Table::_narrow (table_object.in ());
 
-      adapter->bind("RTEventLogService", ior.in ());
+      adapter->bind ("RTEventLogService", ior.in ());
     }
 
-  if (this->ior_file_name_ != 0)
+  if (this->ior_file_name_ != nullptr)
     {
-      FILE* iorf = ACE_OS::fopen (this->ior_file_name_, ACE_TEXT("w"));
-      if (iorf == 0)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
+        ACE_OS::fopen (this->ior_file_name_, ACE_TEXT("w")), &ACE_OS::fclose);
+      if (!ior_file)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
                              "Cannot open output file for writing IOR: %s",
                              this->ior_file_name_),
                             -1);
         }
-      ACE_OS::fprintf (iorf, "%s\n", ior.in ());
-      ACE_OS::fclose (iorf);
+      ACE_OS::fprintf (ior_file.get (), "%s\n", ior.in ());
     }
 
-  if (this->pid_file_name_ != 0)
+  if (this->pid_file_name_ != nullptr)
     {
-      FILE* pidf = ACE_OS::fopen (this->pid_file_name_, ACE_TEXT("w"));
-      if (pidf != 0)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
+        ACE_OS::fopen (this->pid_file_name_, ACE_TEXT("w")), &ACE_OS::fclose);
+      if (pid_file)
         {
-          ACE_OS::fprintf (pidf,
-                           "%ld\n",
-                           static_cast<long> (ACE_OS::getpid ()));
-          ACE_OS::fclose (pidf);
+          ACE_OS::fprintf (pid_file.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
         }
     }
 
@@ -171,12 +165,13 @@ RTEvent_Logging_Service::init (int argc, ACE_TCHAR* argv[])
 void
 RTEvent_Logging_Service::resolve_naming_service ()
 {
-  CORBA::Object_var naming_obj =
-    this->orb_->resolve_initial_references ("NameService");
+  CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references ("NameService");
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))
+  {
     throw CORBA::UNKNOWN ();
+  }
 
   this->naming_ =
     CosNaming::NamingContext::_narrow (naming_obj.in ());
@@ -188,7 +183,9 @@ RTEvent_Logging_Service::run ()
   if (this->nthreads_ > 0)
     {
       if (this->activate ((THR_NEW_LWP | THR_JOINABLE), this->nthreads_) != 0)
+      {
         return -1;
+      }
 
       this->thr_mgr ()->wait ();
       return 0;
@@ -206,7 +203,7 @@ RTEvent_Logging_Service::svc ()
     {
       this->orb_->run ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }
@@ -228,5 +225,7 @@ RTEvent_Logging_Service::shutdown ()
 
   // shutdown the ORB.
   if (!CORBA::is_nil (this->orb_.in ()))
+  {
     this->orb_->shutdown ();
+  }
 }

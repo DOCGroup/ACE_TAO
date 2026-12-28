@@ -5,7 +5,7 @@
 #include "ace/OS_NS_string.h"
 #include <iostream>
 
-const CORBA::ULong service_ctx_id = 0xdeed;
+constexpr CORBA::ULong service_ctx_id = 0xdeed;
 
 ClientInterceptor::
 ClientInterceptor (Messenger_var theMessenger,
@@ -17,10 +17,6 @@ ClientInterceptor (Messenger_var theMessenger,
   this->messenger = theMessenger;
   this->pic = thePic;
   this->slot = theSlot;
-}
-
-ClientInterceptor::~ClientInterceptor ()
-{
 }
 
 char *
@@ -38,10 +34,9 @@ ClientInterceptor::destroy ()
 void
 ClientInterceptor::send_poll (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  ACE_UNUSED_ARG(ri);
+  ACE_UNUSED_ARG (ri);
   std::cout << "Calling send_poll()." << std::endl;
 }
-
 
 void
 ClientInterceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
@@ -51,9 +46,9 @@ ClientInterceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
   IOP::ServiceContext sc;
   sc.context_id = service_ctx_id;
 
-  const char user_name[] = "Ron Klein";
+  char const user_name[] = "Ron Klein";
   std::cout << "User's Name: " << user_name << std::endl;
-  CORBA::ULong string_len = sizeof (user_name) + 1;
+  CORBA::ULong const string_len = sizeof (user_name) + 1;
   CORBA::Octet *buf = 0;
   buf = new CORBA::Octet [string_len];
 
@@ -65,7 +60,7 @@ ClientInterceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
   CORBA::Any *recurse = ri->get_slot(slot);
   CORBA::Boolean x;
   CORBA::Any flag;
-  if (*recurse >>= CORBA::Any::to_boolean(x)) {
+  if (*recurse >>= CORBA::Any::to_boolean (x)) {
     if (x == false)
       {
         x = true;
@@ -76,7 +71,9 @@ ClientInterceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
         // get server time
         std::cout << "Server Time = " << messenger->get_time() << std::endl;
       }
-  } else {
+  }
+  else
+  {
     std::cerr << "Could not extract a boolean value from any" << std::endl;
   }
 
@@ -92,20 +89,20 @@ ClientInterceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
 void
 ClientInterceptor::receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  ACE_UNUSED_ARG(ri);
+  ACE_UNUSED_ARG (ri);
   std::cout << "Calling receive_reply()." << std::endl;
 }
 
 void
 ClientInterceptor::receive_other (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  ACE_UNUSED_ARG(ri);
+  ACE_UNUSED_ARG (ri);
   std::cout << "Calling receive_other()." << std::endl;
 }
 
 void
 ClientInterceptor::receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  ACE_UNUSED_ARG(ri);
+  ACE_UNUSED_ARG (ri);
   std::cout << "Calling receive_exception()." << std::endl;
 }

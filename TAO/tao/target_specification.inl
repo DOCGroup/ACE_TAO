@@ -1,5 +1,4 @@
-// -*- C++ -*-
-//
+#include <memory>
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
@@ -11,7 +10,7 @@ TAO_Target_Specification::TAO_Target_Specification ()
 }
 
 ACE_INLINE void
-TAO_Target_Specification::target_specifier (const TAO::ObjectKey &key)
+TAO_Target_Specification::target_specifier (TAO::ObjectKey const &key)
 {
   this->specifier_ = TAO_Target_Specification::Key_Addr;
   // @@ Bala: this is a good recipe for a crash, if the <key> was on
@@ -31,8 +30,7 @@ TAO_Target_Specification::target_specifier (IOP::TaggedProfile &profile)
 
 {
   this->specifier_ = TAO_Target_Specification::Profile_Addr;
-  this->u_.profile_ = const_cast<IOP::TaggedProfile *> (&profile);
-
+  this->u_.profile_ = const_cast<IOP::TaggedProfile *> (std::addressof (profile));
 }
 
 ACE_INLINE void
@@ -42,25 +40,28 @@ TAO_Target_Specification::target_specifier (IOP::IOR &ior,
   this->specifier_ = TAO_Target_Specification::Reference_Addr;
   this->u_.ior_ = const_cast<IOP::IOR *> (&ior);
   this->profile_index_ = prof_index;
-
 }
 
-ACE_INLINE const TAO::ObjectKey*
+ACE_INLINE TAO::ObjectKey const *
 TAO_Target_Specification::object_key ()
 {
   if (this->specifier_ == TAO_Target_Specification::Key_Addr)
-    return this->u_.object_key_;
+    {
+      return this->u_.object_key_;
+    }
 
-  return 0;
+  return nullptr;
 }
 
-ACE_INLINE const IOP::TaggedProfile *
+ACE_INLINE IOP::TaggedProfile const *
 TAO_Target_Specification::profile ()
 {
   if (this->specifier_ == TAO_Target_Specification::Profile_Addr)
-    return this->u_.profile_;
+    {
+      return this->u_.profile_;
+    }
 
-  return 0;
+  return nullptr;
 }
 
 ACE_INLINE CORBA::ULong
@@ -72,7 +73,7 @@ TAO_Target_Specification::iop_ior (IOP::IOR *& ior)
       return this->profile_index_;
     }
 
-  ior = 0;
+  ior = nullptr;
   return 0;
 }
 

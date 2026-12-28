@@ -43,19 +43,16 @@ static const char *format_errmsg (unsigned int errcode, const char *prefix);
 static const char *LogName = "acetao.log";
 static HANDLE logf = INVALID_HANDLE_VALUE;
 
-BOOL APIENTRY DllMain( HANDLE hModule,
-                       DWORD  ul_reason_for_call,
-                       LPVOID lpReserved
-                      )
+BOOL APIENTRY DllMain( HANDLE hModule, DWORD  ul_reason_for_call, LPVOID lpReserved)
 {
   if (ul_reason_for_call == DLL_PROCESS_ATTACH)
     {
-      return (0 != _beginthreadex (0,            // security
+      return (0 != _beginthreadex (nullptr,      // security
                                    8 * 1024,     // stack size
                                    test_control, // entrypoint
-                                   0,            // param
+                                   nullptr,      // param
                                    0,            // creation flags
-                                   0));          // ptr to thread id
+                                   nullptr));    // ptr to thread id
     }
 
   return TRUE;
@@ -65,8 +62,8 @@ class Test
 {
 public:
   Test () : dll_handle_ (NULL),
-            thr_handle_ (0),
-            entry_ (0),
+            thr_handle_ (nullptr),
+            entry_ (nullptr),
             running_ (false),
             status_ (-1)
     {}
@@ -89,10 +86,10 @@ private:
   bool running_;
   int status_;
   enum { CMDLINE_LEN = 1024, ARGV_SIZE = 100 };
-  char name_[CMDLINE_LEN];
-  char cmdline_[CMDLINE_LEN];
-  int argc_;
-  char *argv_[ARGV_SIZE];
+  char name_[CMDLINE_LEN] {};
+  char cmdline_[CMDLINE_LEN] {};
+  int argc_ {};
+  char *argv_[ARGV_SIZE] {};
 };
 
 class Peer
@@ -151,17 +148,21 @@ Peer::command ()
       p += count;
       char *nl;
       if ((nl = strchr (line, '\n')) == 0)
-        continue;
+        {
+          continue;
+        }
 
       // At this point we have a 0-terminated string with a newline ending
       // the command line. Break out and process the command.
       break;
     }
   if (count <= 0)
-    return -1;         // Relay closed/error socket to caller
+    {
+      return -1;         // Relay closed/error socket to caller
+    }
 
   char *cmd = strtok (line, "\t \n\r");
-  if (cmd == 0)
+  if (cmd == nullptr)
     {
       char err[1024];
       sprintf (err, "Can't parse input: %s\n", line);
@@ -183,18 +184,22 @@ Peer::command ()
   //     name and reset the stdout/stderr log.
   if (strcmp ("run", cmd) == 0)
     {
-      char *test = strtok (0, "\t \n\r");
-      if (test == 0)
+      char *test = strtok (nullptr, "\t \n\r");
+      if (test == nullptr)
         {
           this->reply ("Malformed run command\n");
           return -1;
         }
       // start() pulls apart the rest of the command line...
       const char *errmsg = this->test_.start (test);
-      if (errmsg == 0)
-        this->reply ("OK\n");
+      if (errmsg == nullptr)
+        {
+          this->reply ("OK\n");
+        }
       else
-        this->reply (errmsg);
+        {
+          this->reply (errmsg);
+        }
     }
   else if (strcmp ("status", cmd) == 0)
     {
@@ -206,7 +211,9 @@ Peer::command ()
           this->reply (retvalmsg);
         }
       else
-        this->reply ("RUNNING\n");
+        {
+          this->reply ("RUNNING\n");
+        }
     }
   else if (strcmp ("wait", cmd) == 0)
     {
@@ -222,13 +229,13 @@ Peer::command ()
     }
   else if (strcmp ("waitforfile", cmd) == 0)
     {
-      char *name = strtok (0, "\t \n\r");
-      if (name == 0)
+      char *name = strtok (nullptr, "\t \n\r");
+      if (name == nullptr)
         {
           this->reply ("Malformed waitforfile command\n");
           return -1;
         }
-      char *secs_s = strtok (0, "\t \n\r");
+      char *secs_s = strtok (nullptr, "\t \n\r");
       int secs = 0;
       if (secs_s == 0 || (secs = atoi (secs_s)) <= 0)
         {
@@ -236,7 +243,7 @@ Peer::command ()
           return -1;
         }
       struct _stat info;
-      const char *msg = 0;
+      const char *msg {};
       bool found = false;
       while (secs > 0)
         {
@@ -262,11 +269,17 @@ Peer::command ()
           --secs;
         }
       if (found)
-        this->reply ("OK\n");
+        {
+          this->reply ("OK\n");
+        }
       else if (secs == 0)
-        this->reply ("TIMEOUT\n");
+        {
+          this->reply ("TIMEOUT\n");
+        }
       else
-        this->reply (msg);
+        {
+          this->reply (msg);
+        }
     }
   else if (strcmp ("snaplog", cmd) == 0)
     {
@@ -299,10 +312,10 @@ Peer::command ()
           logf = CreateFile (LogName,
                              FILE_ALL_ACCESS,
                              FILE_SHARE_READ,
-                             0,    // security
+                             nullptr, // security
                              CREATE_ALWAYS,
                              FILE_ATTRIBUTE_NORMAL,
-                             0);
+                             nullptr);
           SetStdHandle (STD_OUTPUT_HANDLE, logf);
           SetStdHandle (STD_ERROR_HANDLE, logf);
         }
@@ -342,7 +355,7 @@ Test::run ()
       char msg[256];
       sprintf (msg, "Exception in %s caught by labview_test_controller\n",
                this->name_);
-      WriteFile (logf, msg, (DWORD)strlen(msg), &bl, 0);
+      WriteFile (logf, msg, (DWORD)strlen(msg), &bl, nullptr);
       FlushFileBuffers (logf);
       CloseHandle (logf);
       throw;
@@ -359,9 +372,11 @@ const char *
 Test::start (const char *name)
 {
   if (this->running_)
-    return "Already running\n";
+    {
+      return "Already running\n";
+    }
 
-  const char *msg = 0;
+  const char *msg {};
 
   // Reset test status to not inadvertantly report a previous test.
   this->status_ = -1;
@@ -375,9 +390,9 @@ Test::start (const char *name)
   this->argv_[0] = this->name_;
   this->argc_ = 1;
   size_t cmdchars = 0;
-  for (char *token = strtok (0, "\t \n\r");
-       token != 0 && (cmdchars + strlen (token) + 1) < CMDLINE_LEN;
-       token = strtok (0, "\t \n\r"))
+  for (char *token = strtok (nullptr, "\t \n\r");
+       token != nullptr && (cmdchars + strlen (token) + 1) < CMDLINE_LEN;
+       token = strtok (nullptr, "\t \n\r"))
     {
       // We have a new token and it will fit in cmdline_. Copy it to the
       // next spot in cmdline_, add it to argv_/argc_ then update cmdchars
@@ -390,7 +405,9 @@ Test::start (const char *name)
   char libspec[1024];
   sprintf (libspec, "%s.dll", name);
   if ((this->dll_handle_ = LoadLibrary (libspec)) == NULL)
-    return format_errmsg (GetLastError (), libspec);
+    {
+      return format_errmsg (GetLastError (), libspec);
+    }
 
   this->entry_ = (TEST_FUNC) GetProcAddress (this->dll_handle_, "main");
   if (this->entry_ == NULL)
@@ -402,13 +419,13 @@ Test::start (const char *name)
   else
     {
       unsigned int thread_id; /* unused */
-      uintptr_t h = _beginthreadex (0,             // security
+      uintptr_t h = _beginthreadex (nullptr,       // security
                                     1024 * 1024,   // stack size
                                     run_test,      // entrypoint
-                                    (void *)this,  // arglist
+                                    static_cast<void *> (this),  // arglist
                                     0,             // initflag
                                     &thread_id);   // thread ID
-      this->thr_handle_ = (HANDLE) h;
+      this->thr_handle_ = reinterpret_cast<HANDLE> (h);
       if (h == 0)         // Test thread may have access to thr_handle_
         {
           msg = format_errmsg (GetLastError (), "spawn");
@@ -423,7 +440,9 @@ bool
 Test::status (int *exit_status)
 {
   if (this->running_)
-    return false;   // still running
+    {
+      return false;   // still running
+    }
 
   *exit_status = this->status_;
   this->cleanup ();
@@ -435,7 +454,9 @@ Test::wait ()
 {
   WaitForSingleObject (this->thr_handle_, INFINITE);
   if (!this->running_)
-    this->cleanup ();
+    {
+      this->cleanup ();
+    }
   return this->status_;
 }
 
@@ -457,15 +478,15 @@ Test::cleanup ()
       FreeLibrary (this->dll_handle_);
       this->dll_handle_ = NULL;
     }
-  if (this->thr_handle_ != 0)
+  if (this->thr_handle_ != nullptr)
     {
       CloseHandle (this->thr_handle_);
-      this->thr_handle_ = 0;
+      this->thr_handle_ = nullptr;
     }
-  this->entry_   = 0;
+  this->entry_   = nullptr;
   this->argc_ = 0;
   for (int i = 0; i < ARGV_SIZE; ++i)
-    this->argv_[i] = 0;
+    this->argv_[i] = nullptr;
   memset (this->cmdline_, 0, CMDLINE_LEN);
 }
 
@@ -483,7 +504,9 @@ test_control (void * /* param */)
                      FILE_ATTRIBUTE_NORMAL,
                      0);
   if (logf == INVALID_HANDLE_VALUE)
-    perror (LogName);
+    {
+      perror (LogName);
+    }
   else
     {
       SetFilePointer (logf, 0, 0, FILE_END);   // Append new content
@@ -518,10 +541,10 @@ test_control (void * /* param */)
     {
       listen (acceptor, 10);
       SOCKET peer;
-      while ((peer = accept (acceptor, 0, 0)) != INVALID_SOCKET)
+      while ((peer = accept (acceptor, nullptr, nullptr)) != INVALID_SOCKET)
         {
           Peer *p = new Peer (peer);
-          if (p == 0)
+          if (p == nullptr)
             {
               perror ("Out of memory");
               closesocket (peer);
@@ -555,7 +578,7 @@ test_control (void * /* param */)
 static unsigned int __stdcall
 peer_svc (void *peer_p)
 {
-  Peer *p = (Peer *)peer_p;
+  Peer *p = static_cast<Peer *> (peer_p);
   DWORD status = p->svc ();
   delete p;
   return status;
@@ -567,7 +590,7 @@ peer_svc (void *peer_p)
 static unsigned int __stdcall
 run_test (void *test_p)
 {
-  Test *t = (Test *)test_p;
+  Test *t = static_cast<Test *> (test_p);
   return t->run ();
 }
 
@@ -579,9 +602,9 @@ format_errmsg (unsigned int errcode, const char *prefix)
   static char errmsg[errmsgsize];
 
   sprintf (errmsg, "%s: ", prefix);
-  size_t len = strlen (errmsg);
+  size_t const len = strlen (errmsg);
   char *next = &errmsg[len];
-  size_t max_fmt = errmsgsize - len;
+  size_t const max_fmt = errmsgsize - len;
   if (0 != FormatMessage (FORMAT_MESSAGE_FROM_SYSTEM |
                           FORMAT_MESSAGE_IGNORE_INSERTS,
                           0,

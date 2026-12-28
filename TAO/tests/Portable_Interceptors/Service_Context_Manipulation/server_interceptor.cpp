@@ -3,19 +3,18 @@
 
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 const IOP::ServiceId service_id = 0xdeadbeef;
-const char *request_msg = "The Echo_Request_Interceptor request message";
-const char *reply_msg = "The Echo_Request_Interceptor reply message";
+char const *request_msg = "The Echo_Request_Interceptor request message";
+char const *reply_msg = "The Echo_Request_Interceptor reply message";
 
 Echo_Server_Request_Interceptor::Echo_Server_Request_Interceptor ()
   : myname_ ("Echo_Server_Interceptor")
 {
 }
 
-Echo_Server_Request_Interceptor::~Echo_Server_Request_Interceptor ()
-{
-}
+Echo_Server_Request_Interceptor::~Echo_Server_Request_Interceptor () = default;
 
 char *
 Echo_Server_Request_Interceptor::name ()
@@ -65,17 +64,16 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
 
   scc.context_id = ::service_id;
 
-  CORBA::ULong string_len = ACE_OS::strlen (reply_msg) + 1;
+  CORBA::ULong const string_len = std::strlen (reply_msg) + 1;
   CORBA::Octet *buff = CORBA::OctetSeq::allocbuf (string_len);
 
-  ACE_OS::strcpy (reinterpret_cast<char *> (buff), reply_msg);
+  std::strcpy (reinterpret_cast<char *> (buff), reply_msg);
 
-  scc.context_data.replace (string_len, string_len, buff, 1);
+  scc.context_data.replace (string_len, string_len, buff, true);
 
   // Add this context to the service context list.
-  ri->add_reply_service_context (scc, 0);
+  ri->add_reply_service_context (scc, false);
 }
-
 
 void
 Echo_Server_Request_Interceptor::receive_request (

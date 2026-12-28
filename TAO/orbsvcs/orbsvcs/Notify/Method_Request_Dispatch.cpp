@@ -8,6 +8,7 @@
 
 #include "tao/debug.h"
 #include "tao/CDR.h"
+#include <memory>
 
 #include "ace/OS_NS_stdio.h"
 
@@ -19,7 +20,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Constuct from event
 TAO_Notify_Method_Request_Dispatch::TAO_Notify_Method_Request_Dispatch (
-      const TAO_Notify_Event * event,
+      TAO_Notify_Event const * event,
       TAO_Notify_ProxySupplier* proxy_supplier,
       bool filtering)
   : TAO_Notify_Method_Request_Event (event)
@@ -30,7 +31,7 @@ TAO_Notify_Method_Request_Dispatch::TAO_Notify_Method_Request_Dispatch (
 
 // Construct from a delivery rquest
 TAO_Notify_Method_Request_Dispatch::TAO_Notify_Method_Request_Dispatch (
-      const TAO_Notify::Delivery_Request_Ptr & delivery,
+      TAO_Notify::Delivery_Request_Ptr const & delivery,
       TAO_Notify_ProxySupplier* proxy_supplier,
       bool filtering)
   : TAO_Notify_Method_Request_Event (delivery)
@@ -43,8 +44,8 @@ TAO_Notify_Method_Request_Dispatch::TAO_Notify_Method_Request_Dispatch (
 // event is passed separately because we may be using a copy
 // of the one in the previous method request
 TAO_Notify_Method_Request_Dispatch::TAO_Notify_Method_Request_Dispatch (
-      const TAO_Notify_Method_Request_Event & request,
-      const TAO_Notify_Event * event,
+      TAO_Notify_Method_Request_Event const & request,
+      TAO_Notify_Event const * event,
       TAO_Notify_ProxySupplier* proxy_supplier,
       bool filtering)
   : TAO_Notify_Method_Request_Event (request, event)
@@ -53,14 +54,14 @@ TAO_Notify_Method_Request_Dispatch::TAO_Notify_Method_Request_Dispatch (
 {
 }
 
-TAO_Notify_Method_Request_Dispatch::~TAO_Notify_Method_Request_Dispatch ()
-{
-}
+TAO_Notify_Method_Request_Dispatch::~TAO_Notify_Method_Request_Dispatch () = default;
 
 int TAO_Notify_Method_Request_Dispatch::execute_i ()
 {
   if (this->proxy_supplier_->has_shutdown ())
-    return 0; // If we were shutdown while waiting in the queue, return with no action.
+    {
+      return 0; // If we were shutdown while waiting in the queue, return with no action.
+    }
 
   if (this->filtering_ == 1)
     {
@@ -70,31 +71,37 @@ int TAO_Notify_Method_Request_Dispatch::execute_i ()
                                                                   parent.filter_operator ());
 
       if (TAO_debug_level > 1)
-        ORBSVCS_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("Notify (%P|%t) Proxysupplier %x filter ")
-                    ACE_TEXT ("eval result = %d\n"),
-          &this->proxy_supplier_ , val));
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("Notify (%P|%t) Proxysupplier %x filter ")
+                      ACE_TEXT ("eval result = %d\n"),
+            std::addressof (this->proxy_supplier_), val));
+        }
 
       // Filter failed - do nothing.
       if (!val)
+      {
         return 0;
+      }
     }
 
   try
     {
       TAO_Notify_Consumer* consumer = this->proxy_supplier_->consumer ();
 
-      if (consumer != 0)
+      if (consumer != nullptr)
         {
           consumer->deliver (this);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       if (TAO_debug_level > 0)
-        ex._tao_print_exception (
-          ACE_TEXT (
-            "TAO_Notify_Method_Request_Dispatch::: error sending event.\n"));
+        {
+          ex._tao_print_exception (
+            ACE_TEXT (
+              "TAO_Notify_Method_Request_Dispatch::: error sending event.\n"));
+        }
     }
 
   return 0;
@@ -108,15 +115,15 @@ TAO_Notify_Method_Request_Dispatch::unmarshal (
     TAO_InputCDR & cdr)
 {
   bool ok = true;
-  TAO_Notify_Method_Request_Dispatch_Queueable * result = 0;
+  TAO_Notify_Method_Request_Dispatch_Queueable * result {};
   ACE_CString textpath;
   CORBA::ULong count;
   if (cdr.read_ulong (count))
   {
     TAO_Notify::IdVec id_path (count);
-    for (size_t nid = 0; ok && nid < count; ++nid)
+    for (size_t nid {}; ok && nid < count; ++nid)
     {
-      TAO_Notify_Object::ID id = 0;
+      TAO_Notify_Object::ID id {};
       if ( cdr.read_long (id))
       {
         id_path.push_back (id);
@@ -134,20 +141,22 @@ TAO_Notify_Method_Request_Dispatch::unmarshal (
     {
       TAO_Notify_ProxySupplier* proxy_supplier = ecf.find_proxy_supplier (id_path,
         0);
-      if (proxy_supplier != 0)
+      if (proxy_supplier != nullptr)
       {
         if (DEBUG_LEVEL > 6)
-          ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) TAO_Notify_Method_Request_Dispatch")
-                      ACE_TEXT (" reload event for %C\n"),
-                      textpath.c_str()));
+          {
+            ORBSVCS_DEBUG ((LM_DEBUG,
+                            ACE_TEXT ("(%P|%t) TAO_Notify_Method_Request_Dispatch")
+                            ACE_TEXT (" reload event for %C\n"),
+                            textpath.c_str()));
+          }
         ACE_NEW_NORETURN (result,
           TAO_Notify_Method_Request_Dispatch_Queueable (delivery_request, proxy_supplier, true));
       }
       else
       {
         TAO_Notify_ProxyConsumer * proxy_consumer = ecf.find_proxy_consumer (id_path, 0); //@@todo
-        if (proxy_consumer == 0)
+        if (proxy_consumer == nullptr)
         {
           ORBSVCS_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%P|%t) TAO_Notify_Method_Request_Dispatch")
@@ -175,14 +184,11 @@ TAO_Notify_Method_Request_Dispatch::unmarshal (
 
 ///////////////////////////////////////////////////////////////////////////////
 
-
-/*******************************************************************/
-
 // Constuct construct from another method request+event
 // event is passed separately because we may be using a copy
 // of the one in the previous method request
 TAO_Notify_Method_Request_Dispatch_Queueable::TAO_Notify_Method_Request_Dispatch_Queueable (
-      const TAO_Notify_Method_Request_Event & request,
+      TAO_Notify_Method_Request_Event const & request,
       TAO_Notify_Event::Ptr & event,
       TAO_Notify_ProxySupplier* proxy_supplier,
       bool filtering)
@@ -195,7 +201,7 @@ TAO_Notify_Method_Request_Dispatch_Queueable::TAO_Notify_Method_Request_Dispatch
   /// Constuct construct from Delivery Request
   /// should ONLY be used by unmarshall
 TAO_Notify_Method_Request_Dispatch_Queueable::TAO_Notify_Method_Request_Dispatch_Queueable (
-        const TAO_Notify::Delivery_Request_Ptr & request,
+        TAO_Notify::Delivery_Request_Ptr const & request,
         TAO_Notify_ProxySupplier* proxy_supplier,
         bool filtering)
   : TAO_Notify_Method_Request_Dispatch (request, request->event ().get (), proxy_supplier, filtering)
@@ -205,9 +211,7 @@ TAO_Notify_Method_Request_Dispatch_Queueable::TAO_Notify_Method_Request_Dispatch
 {
 }
 
-TAO_Notify_Method_Request_Dispatch_Queueable::~TAO_Notify_Method_Request_Dispatch_Queueable ()
-{
-}
+TAO_Notify_Method_Request_Dispatch_Queueable::~TAO_Notify_Method_Request_Dispatch_Queueable () = default;
 
 int
 TAO_Notify_Method_Request_Dispatch_Queueable::execute ()
@@ -215,20 +219,16 @@ TAO_Notify_Method_Request_Dispatch_Queueable::execute ()
   return this->execute_i ();
 }
 
-/*********************************************************************************************************/
-
   /// Constuct construct from another method request
 TAO_Notify_Method_Request_Dispatch_No_Copy::TAO_Notify_Method_Request_Dispatch_No_Copy (
-      const TAO_Notify_Method_Request_Event & request,
+      TAO_Notify_Method_Request_Event const & request,
       TAO_Notify_ProxySupplier* proxy_supplier,
       bool filtering)
   : TAO_Notify_Method_Request_Dispatch (request, request.event (), proxy_supplier, filtering)
 {
 }
 
-TAO_Notify_Method_Request_Dispatch_No_Copy:: ~TAO_Notify_Method_Request_Dispatch_No_Copy ()
-{
-}
+TAO_Notify_Method_Request_Dispatch_No_Copy:: ~TAO_Notify_Method_Request_Dispatch_No_Copy () = default;
 
 int
 TAO_Notify_Method_Request_Dispatch_No_Copy::execute ()
@@ -239,7 +239,7 @@ TAO_Notify_Method_Request_Dispatch_No_Copy::execute ()
 TAO_Notify_Method_Request_Queueable*
 TAO_Notify_Method_Request_Dispatch_No_Copy::copy ()
 {
-  TAO_Notify_Method_Request_Queueable* request = 0;
+  TAO_Notify_Method_Request_Queueable* request {};
 
   TAO_Notify_Event::Ptr event_var (
     this->event_->queueable_copy () );

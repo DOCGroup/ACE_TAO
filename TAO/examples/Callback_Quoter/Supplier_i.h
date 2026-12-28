@@ -1,14 +1,11 @@
-// -*- C++ -*-
-//=============================================================================
 /**
- *  @file    Supplier_i.h
+ *  @file Supplier_i.h
  *
- *  This class implements a simple CORBA server that keeps
+ *  @brief This class implements a simple CORBA server that keeps
  *   on sending stock values to the Notifier.
  *
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef SUPPLIER_I_H
 #define SUPPLIER_I_H
@@ -36,11 +33,12 @@ class Supplier_Timer_Handler;
 class Supplier
 {
 public:
-  /// Constructor.
   Supplier ();
-
-  /// Destructor.
   ~Supplier ();
+  Supplier (Supplier const &) = delete;
+  Supplier &operator= (Supplier const &) = delete;
+  Supplier (Supplier &&) = delete;
+  Supplier &operator= (Supplier &&) = delete;
 
   /// Execute  the daemon.
   int run ();
@@ -49,7 +47,7 @@ public:
   int init (int argc, ACE_TCHAR *argv[]);
 
   /// Sends the stock name and its value.
-  int send_market_status (const char *stock_name,
+  int send_market_status (char const *stock_name,
                           long value);
 
 private:
@@ -58,7 +56,7 @@ private:
   Supplier_Timer_Handler *supplier_timer_handler_ {};
 
   /// Remember our orb.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// Function to read the Notifier IOR from a file.
   int read_ior (ACE_TCHAR *filename);
@@ -70,14 +68,14 @@ private:
   /// object with the POA.
   int via_naming_service();
 
-  /// returns the TAO instance of the singleton Reactor.
+  /// Returns the TAO instance of the singleton Reactor.
    ACE_Reactor *reactor_used () const;
 
   /// This method used for getting stock information from a file.
   int read_file (ACE_TCHAR *filename);
 
   /// # of arguments on the command line.
-  int argc_;
+  int argc_ {};
 
   /// arguments from command line.
   ACE_TCHAR **argv_;
@@ -94,7 +92,7 @@ private:
   int use_naming_service_;
 
   /// Notifier object reference.
-  Notifier_var notifier_;
+  Notifier_var notifier_ {};
 
   /// The pointer for accessing the input stream.
   FILE  *f_ptr_;

@@ -6,7 +6,6 @@
 #include "Options.h"
 #include "Peer_Router.h"
 
-
 // Send the <ACE_Message_Block> to all the peers.  Note that in a
 // "real" application this logic would most likely be more selective,
 // i.e., it would actually do "routing" based on addressing
@@ -16,11 +15,11 @@ int
 Peer_Router_Context::send_peers (ACE_Message_Block *mb)
 {
   PEER_ITERATOR map_iter = this->peer_map_;
-  int bytes = 0;
-  int iterations = 0;
+  int bytes {};
+  int iterations {};
 
   // Skip past the header and get the message to send.
-  ACE_Message_Block *data_block = mb->cont ();
+  ACE_Message_Block * const data_block = mb->cont ();
 
   // Use an iterator to "multicast" the data to *all* the registered
   // peers.  Note that this doesn't really multicast, it just makes a
@@ -29,16 +28,18 @@ Peer_Router_Context::send_peers (ACE_Message_Block *mb)
   // a "real" application would probably "route" the data to a subset
   // of connected peers here, rather than send it to all the peers.
 
-  for (PEER_ENTRY *ss = 0;
+  for (PEER_ENTRY *ss = nullptr;
        map_iter.next (ss) != 0;
        map_iter.advance ())
     {
       if (Options::instance ()->debug ())
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%t) sending to peer via handle %d\n"),
-                    ss->ext_id_));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%t) sending to peer via handle %H\n"),
+                      ss->ext_id_));
+        }
 
-      iterations++;
+      ++iterations;
 
       // Increment reference count before sending since the
       // <Peer_Handler> might be running in its own thread of control.
@@ -69,50 +70,60 @@ Peer_Router_Context::bind_peer (ROUTING_KEY key,
 void
 Peer_Router_Context::duplicate ()
 {
-  this->reference_count_++;
+  ++this->reference_count_;
 }
 
 void
 Peer_Router_Context::release ()
 {
   ACE_ASSERT (this->reference_count_ > 0);
-  this->reference_count_--;
+  --this->reference_count_;
 
   if (this->reference_count_ == 0)
-    delete this;
+    {
+      delete this;
+    }
 }
 
 Peer_Router_Context::Peer_Router_Context (u_short port)
   : reference_count_ (0)
 {
   // Initialize the Acceptor's "listen-mode" socket.
-  ACE_INET_Addr endpoint (port);
+  ACE_INET_Addr const endpoint (port);
   if (this->open (endpoint) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("Acceptor::open")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("Acceptor::open")));
+    }
 
   // Initialize the connection map.
   else if (this->peer_map_.open () == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("Map_Manager::open")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("Map_Manager::open")));
+    }
   else
     {
       ACE_INET_Addr addr;
 
       if (this->acceptor ().get_local_addr (addr) != -1)
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%t) initializing %C on port = %d, handle = %d, this = %u\n"),
-                    addr.get_port_number () == Options::instance ()->supplier_port ()
-                      ? "Supplier_Handler" : "Consumer_Handler",
-                    addr.get_port_number (),
-                    this->acceptor().get_handle (),
-                    this));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%t) initializing %C on port = %d, handle = %H, this = %@\n"),
+                      addr.get_port_number () == Options::instance ()->supplier_port ()
+                        ? "Supplier_Handler" : "Consumer_Handler",
+                      addr.get_port_number (),
+                      this->acceptor ().get_handle (),
+                      static_cast<void *> (this)));
+        }
       else
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("%p\n"),
-                    ACE_TEXT ("get_local_addr")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("%p\n"),
+                      ACE_TEXT ("get_local_addr")));
+        }
     }
 }
 
@@ -130,20 +141,24 @@ Peer_Router_Context::~Peer_Router_Context ()
   // Make sure to take all the handles out of the map to avoid
   // "resource leaks."
 
-  for (PEER_ENTRY *ss = 0;
+  for (PEER_ENTRY *ss = nullptr;
        map_iter.next (ss) != 0;
        map_iter.advance ())
     {
       if (Options::instance ()->debug ())
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%t) closing down peer on handle %d\n"),
-                    ss->ext_id_));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%t) closing down peer on handle %H\n"),
+                      ss->ext_id_));
+        }
 
-      if (ACE_Reactor::instance ()->remove_handler(ss->ext_id_,
+      if (ACE_Reactor::instance ()->remove_handler (ss->ext_id_,
                                                    ACE_Event_Handler::READ_MASK) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%t) p\n"),
-                    ACE_TEXT ("remove_handle")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%t) p\n"),
+                      ACE_TEXT ("remove_handle")));
+        }
     }
 
   // Close down the map.
@@ -213,15 +228,19 @@ Peer_Handler::open (void *)
 
   if (this->peer_router_context_->peer_router ()->info (&p,
                                                         sizeof buf) != -1)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%t) creating handler for %s, handle = %d\n"),
-                buf,
-                this->get_handle ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%t) creating handler for %s, handle = %H\n"),
+                  buf,
+                  this->get_handle ()));
+    }
   else
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("info")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("info")),
+                        -1);
+    }
 #if 0
   // If we're running as an Active Object activate the Peer_Handler
   // here.
@@ -237,21 +256,27 @@ Peer_Handler::open (void *)
   // Register with the Reactor to receive messages from our Peer.
   if (ACE_Reactor::instance ()->register_handler
       (this, ACE_Event_Handler::READ_MASK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("register_handler")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("register_handler")),
+                        -1);
+    }
 #endif /* 0 */
 
   // Insert outselves into the routing map.
   else if (this->peer_router_context_->bind_peer (this->get_handle (),
                                                   this) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("bind_peer")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("bind_peer")),
+                        -1);
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 // Receive a message from a Peer.
@@ -260,10 +285,10 @@ int
 Peer_Handler::handle_input (ACE_HANDLE h)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) input arrived on handle %d\n"),
+              ACE_TEXT ("(%t) input arrived on handle %H\n"),
               h));
 
-  ACE_Message_Block *db;
+  ACE_Message_Block *db {};
 
   ACE_NEW_RETURN (db, ACE_Message_Block (BUFSIZ), -1);
 
@@ -277,24 +302,27 @@ Peer_Handler::handle_input (ACE_HANDLE h)
       return -1;
     }
 
-  ssize_t n = this->peer ().recv (db->rd_ptr (),
-                                  db->size ());
+  ssize_t const n = this->peer ().recv (db->rd_ptr (), db->size ());
 
   if (n == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p"),
-                       ACE_TEXT ("recv failed")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p"),
+                         ACE_TEXT ("recv failed")),
+                        -1);
+    }
   else if (n == 0) // Client has closed down the connection.
     {
       if (this->peer_router_context_->unbind_peer (this->get_handle ()) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p"),
-                           ACE_TEXT ("unbind failed")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p"),
+                             ACE_TEXT ("unbind failed")),
+                            -1);
+        }
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) shutting down handle %d\n"), h));
+                  ACE_TEXT ("(%t) shutting down handle %H\n"), h));
       // Instruct the <ACE_Reactor> to deregister us by returning -1.
       return -1;
     }
@@ -310,7 +338,7 @@ Peer_Handler::handle_input (ACE_HANDLE h)
       // for this implementation the HANDLE we receive the message on
       // is considered the "address."  A "real" application would want
       // to do something more sophisticated.
-      *(ACE_HANDLE *) hb->rd_ptr () = this->get_handle ();
+      *reinterpret_cast<ACE_HANDLE *> (hb->rd_ptr ()) = this->get_handle ();
 
       // Third, update the write pointer in the header block.
       hb->wr_ptr (sizeof (ACE_HANDLE));
@@ -349,7 +377,7 @@ Peer_Router::context () const
 int
 Peer_Router::control (ACE_Message_Block *mb)
 {
-  ACE_IO_Cntl_Msg *ioc = (ACE_IO_Cntl_Msg *) mb->rd_ptr ();
+  ACE_IO_Cntl_Msg * const ioc = reinterpret_cast<ACE_IO_Cntl_Msg *> (mb->rd_ptr ());
   ACE_IO_Cntl_Msg::ACE_IO_Cntl_Cmds command;
 
   switch (command = ioc->cmd ())

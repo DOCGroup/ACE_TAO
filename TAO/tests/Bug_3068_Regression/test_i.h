@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   test_i.h
- *
+ *  @file test_i.h
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_BIDIRECTIONAL_TEST_I_H
 #define TAO_BIDIRECTIONAL_TEST_I_H
@@ -21,19 +15,22 @@ class Caller : public ACE_Task_Base
 {
 public:
   Caller (Callback_ptr cb, CORBA::ORB_ptr orb);
+  Caller (Caller const &) = delete;
+  Caller &operator= (Caller const &) = delete;
+  Caller (Caller &&) = delete;
+  Caller &operator= (Caller &&) = delete;
   void go ();
 
-  int svc ();
+  int svc () override;
 
 private:
   Callback_var cbobj_;
   CORBA::ORB_var orb_;
   TAO_SYNCH_MUTEX lock_;
   ACE_Condition<TAO_SYNCH_MUTEX> cond_;
-  bool going_;
+  bool going_ {};
   CORBA::OctetSeq payload_;
 };
-
 
 /**
  * @class Callback_i
@@ -48,12 +45,16 @@ class Callback_i : public POA_Callback
 public:
   /// ctor
   Callback_i (CORBA::ORB_ptr orb);
+  Callback_i (Callback_i const &) = delete;
+  Callback_i &operator= (Callback_i const &) = delete;
+  Callback_i (Callback_i &&) = delete;
+  Callback_i &operator= (Callback_i &&) = delete;
 
   /// Safe way to shutdown
-  void shutdown ();
+  void shutdown () override;
 
   /// The callback method
-  void callback_method (const CORBA::OctetSeq& payload);
+  void callback_method (CORBA::OctetSeq const &payload) override;
 
 private:
   /// The orb
@@ -73,25 +74,29 @@ class Simple_Server_i : public POA_Simple_Server
 public:
   /// ctor
   Simple_Server_i (CORBA::ORB_ptr orb);
+  Simple_Server_i (Simple_Server_i const &) = delete;
+  Simple_Server_i &operator= (Simple_Server_i const &) = delete;
+  Simple_Server_i (Simple_Server_i &&) = delete;
+  Simple_Server_i &operator= (Simple_Server_i &&) = delete;
 
   // = The Simple_Server methods.
-  void ow_test ();
+  void ow_test () override;
 
-  CORBA::Long test_method (CORBA::Boolean do_callback);
+  CORBA::Long test_method (CORBA::Boolean do_callback) override;
 
-  void callback_object (Callback_ptr callback);
+  void callback_object (Callback_ptr callback) override;
 
-  void shutdown ();
+  void shutdown () override;
 
 private:
   /// The ORB
   CORBA::ORB_var orb_;
 
   /// Callback Object
-  Caller *caller_;
+  Caller *caller_ {};
 
   /// Number of times the callback needs to be called
-  int ow_count_;
+  int ow_count_ {};
 };
 
 #if defined(__ACE_INLINE__)

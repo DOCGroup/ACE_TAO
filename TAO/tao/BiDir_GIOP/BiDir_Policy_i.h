@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
  *  @file BiDir_Policy_i.h
- *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-// ===================================================================
 
 #ifndef TAO_BIDIR_POLICY_I_H
 #define TAO_BIDIR_POLICY_I_H
@@ -42,16 +37,13 @@ class TAO_BidirectionalPolicy
   , public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
-  TAO_BidirectionalPolicy (const BiDirPolicy::BidirectionalPolicyValue val);
-
-  /// Copy constructor.
-  TAO_BidirectionalPolicy (const TAO_BidirectionalPolicy &rhs);
+  explicit TAO_BidirectionalPolicy (BiDirPolicy::BidirectionalPolicyValue val);
+  TAO_BidirectionalPolicy () = delete;
+  TAO_BidirectionalPolicy (TAO_BidirectionalPolicy const &rhs);
 
   /// Returns a copy of this.
-  virtual TAO_BidirectionalPolicy *clone () const;
+  TAO_BidirectionalPolicy *clone () const;
 
-  /// = The BiDir::BidirectionalPolicy methods
   BiDirPolicy::BidirectionalPolicyValue value () override;
 
   CORBA::PolicyType policy_type () override;
@@ -62,9 +54,13 @@ public:
 
   TAO_Cached_Policy_Type _tao_cached_type () const override;
 
+  TAO_BidirectionalPolicy (TAO_BidirectionalPolicy &&) = delete;
+  TAO_BidirectionalPolicy &operator= (TAO_BidirectionalPolicy const &) = delete;
+  TAO_BidirectionalPolicy &operator= (TAO_BidirectionalPolicy &&) = delete;
+
 private:
   /// The attribute
-  BiDirPolicy::BidirectionalPolicyValue value_;
+  BiDirPolicy::BidirectionalPolicyValue const value_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

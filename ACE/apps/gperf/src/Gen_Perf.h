@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  * Copyright (C) 1989 Free Software Foundation, Inc.
  * written by Douglas C. Schmidt (d.schmidt@vanderbilt.edu)
@@ -28,6 +26,8 @@
 #include "Key_List.h"
 #include "Bool_Array.h"
 
+#include <memory>
+
 /*
  * Provides high-level routines to manipulate the keyword list
  * structures the code generation output.
@@ -35,15 +35,13 @@
 class Gen_Perf
 {
 public:
-  /// Constructor.
   Gen_Perf ();
 
-  Gen_Perf (const Gen_Perf &) = delete;
+  Gen_Perf (Gen_Perf const &) = delete;
   Gen_Perf (Gen_Perf &&) = delete;
-  Gen_Perf &operator= (const Gen_Perf &) = delete;
+  Gen_Perf &operator= (Gen_Perf const &) = delete;
   Gen_Perf &operator= (Gen_Perf &&) = delete;
 
-  /// Destructor
   ~Gen_Perf ();
 
   /// Attempt to generate a perfect hash function.
@@ -61,16 +59,16 @@ private:
   static void sort_set (char *union_set, int len);
 
   /// Maximum possible hash value.
-  int max_hash_value;
+  int max_hash_value {};
 
   /// Records fewest # of collisions for asso value.
-  int fewest_collisions;
+  int fewest_collisions {};
 
   /// Number of keywords processed without a collision.
   int num_done;
 
   /// Disjoint union.
-  char *union_set;
+  std::unique_ptr<char[]> union_set;
 
   /// List of the keys we're trying to map into a perfect hash
   /// function.

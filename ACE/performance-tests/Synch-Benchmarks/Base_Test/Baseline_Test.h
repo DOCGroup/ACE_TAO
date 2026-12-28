@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #ifndef ACE_BASELINE_TEST_H
 #define ACE_BASELINE_TEST_H
 
@@ -10,32 +9,39 @@
 #include "ace/svc_export.h"
 #include "ace/Barrier.h"
 
-const unsigned long DEFAULT_ITERATIONS = 1000000;
+inline constexpr unsigned long DEFAULT_ITERATIONS = 1000000;
 
+/// Base class for baseline performance tests.
 class ACE_Svc_Export Baseline_Test_Base : public Benchmark_Base
 {
-  // = TITLE
-  //     This class identifies itself as Benmarking Performance Test class.
 public:
+  Baseline_Test_Base (Baseline_Test_Base const &) = delete;
+  Baseline_Test_Base (Baseline_Test_Base &&) = delete;
+  Baseline_Test_Base &operator= (Baseline_Test_Base const &) = delete;
+  Baseline_Test_Base &operator= (Baseline_Test_Base &&) = delete;
   enum {
     TEST_LOCK,
     TEST_READLOCK,
     TEST_WRITELOCK
   };
 
-  virtual int init (int argc, ACE_TCHAR *argv[]);
+  /// Initializes the baseline test.
+  int init (int argc, ACE_TCHAR *argv[]) override;
   // Standard initializing method for Baseline Test.
 
+  /// Parses arguments from the service configuration.
   int parse_args (int argc, ACE_TCHAR *argv[]);
-  // Parsing the svc.conf file arguments.
 
+  /// Acquires the lock type selected for the test.
   virtual int acquire () = 0;
+  /// Releases the lock type selected for the test.
   virtual int release () = 0;
   // These two method are used to test try_acquire performance.
 
+  /// Runs the acquire/release performance test.
   virtual int test_acquire_release () = 0;
+  /// Runs the try-lock performance test.
   virtual int test_try_lock () = 0;
-  // Real test methods.
 
   virtual int yield_method ();
   // Query the yield method used.
@@ -59,10 +65,9 @@ protected:
   // What test should be performed?
 };
 
+/// Holds global settings for the baseline test.
 class ACE_Svc_Export Baseline_Test_Options
 {
-  // = TITLE
-  //    This class holds the global settings for Baseline Test.
 public:
   friend class Baseline_Test;
 
@@ -73,7 +78,10 @@ public:
   };
 
   Baseline_Test_Options ();
-  // ctor.
+  Baseline_Test_Options (Baseline_Test_Options const &) = delete;
+  Baseline_Test_Options (Baseline_Test_Options &&) = delete;
+  Baseline_Test_Options &operator= (Baseline_Test_Options const &) = delete;
+  Baseline_Test_Options &operator= (Baseline_Test_Options &&) = delete;
 
   int parse_args (int argc, ACE_TCHAR *argv[]);
   // Parse and set the Baseline_Test options and flags.
@@ -84,9 +92,9 @@ public:
   int test_try_lock ();
   // Return test configuration.
 
+  /// Starts and stops timing each increment operation.
   void start_inc_timer ();
   void stop_inc_timer ();
-  // Start/stop measuring time.
 
   int inc_loop_counter ();
   // Returns
@@ -94,8 +102,8 @@ public:
   size_t current_iteration ();
   // Return <iteration_>.
 
+  /// Prints the measured results.
   void print_result ();
-  // Print out the result.
 
 private:
   int test_try_lock_;
@@ -108,14 +116,15 @@ private:
   int current_yield_method_;
   // yield or sleep.
 
-  size_t current_iteration_;
+  /// Number of iterations completed in the current round.
+  size_t current_iteration_ {};
   // Number of iteration.
 
   size_t total_iteration_;
   // Total number of target iteration.
 
+  /// Measures elapsed time for the current run.
   ACE_High_Res_Timer timer;
-  // Profile timer result.
 };
 
 extern Baseline_Test_Options baseline_options;
@@ -124,18 +133,21 @@ class ACE_Svc_Export Baseline_Test : public Benchmark_Method_Base
 {
 public:
   Baseline_Test ();
-  virtual int init (int argc, ACE_TCHAR *argv[]);
-  virtual int pre_run_test (Benchmark_Base *bp);
-  virtual int run_test ();
-  virtual int post_run_test ();
-  virtual int valid_test_object (Benchmark_Base *);
+  Baseline_Test (Baseline_Test const &) = delete;
+  Baseline_Test (Baseline_Test &&) = delete;
+  Baseline_Test &operator= (Baseline_Test const &) = delete;
+  Baseline_Test &operator= (Baseline_Test &&) = delete;
+  int init (int argc, ACE_TCHAR *argv[]) override;
+  int pre_run_test (Benchmark_Base *bp) override;
+  int run_test () override;
+  int post_run_test () override;
+  int valid_test_object (Benchmark_Base *) override;
 
-  static void *hold_lock (void * arg);
-  // This method runs in a separate thread, and is used to hold the lock while
-  // we test the performance of try lock.
+  /// Holds the lock from another thread during the try-lock test.
+  static ACE_THR_FUNC_RETURN hold_lock (void *arg);
 
 private:
-  Baseline_Test_Base *current_test_;
+  Baseline_Test_Base *current_test_ {};
   ACE_Barrier get_lock_;
   ACE_Barrier let_go_lock_;
 };

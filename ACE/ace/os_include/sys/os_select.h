@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_select.h
- *
- *  select types
- *
+ *  @file os_select.h
+ *  @brief select types
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_SYS_OS_SELECT_H
 #define ACE_OS_INCLUDE_SYS_OS_SELECT_H

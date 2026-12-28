@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    FinderDef_i.h
- *
- *  FinderDef servant class.
- *
+ *  @file FinderDef_i.h
+ *  @brief FinderDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_FINDERDEF_I_H
 #define TAO_FINDERDEF_I_H
@@ -27,7 +19,6 @@
 #pragma warning(disable:4250)
 #endif /* _MSC_VER */
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
@@ -40,14 +31,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IFRService_Export TAO_FinderDef_i : public virtual TAO_OperationDef_i
 {
 public:
-  /// Constructor
-  TAO_FinderDef_i (TAO_Repository_i *repo);
+  explicit TAO_FinderDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_FinderDef_i ();
+  ~TAO_FinderDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

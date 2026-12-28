@@ -1,11 +1,7 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file    Widget_Impl.cpp
- *
+ *  @file Widget_Impl.cpp
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
-//=============================================================================
 
 #include "Widget_Impl.h"
 #include "ace/Log_Msg.h"
@@ -32,7 +28,7 @@ Widget_Part *Widget_Impl::remove_part ()
 {
   ACE_Refcounted_Auto_Ptr<Widget_Part, ACE_SYNCH_MUTEX> removed_part;
   if (parts_.dequeue_head (removed_part) == -1)
-    return 0;
+    return nullptr;
 
   // Ownership of the part object is released and transferred to the caller.
   return removed_part.release();

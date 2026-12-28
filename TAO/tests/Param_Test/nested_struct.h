@@ -1,28 +1,19 @@
-
-//=============================================================================
 /**
- *  @file    nested_struct.h
- *
- *   Tests nested structures
- *
+ *  @file nested_struct.h
+ *   @brief Tests nested structures
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_NESTED_STRUCT_H
 #define PARAM_TEST_NESTED_STRUCT_H
 
 #include "param_testC.h"
 
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
-//           test nested structs
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+/// test nested structs
 
 class Test_Nested_Struct
 {
 public:
-  /// ctor
   Test_Nested_Struct ();
 
   /// dtor
@@ -32,7 +23,7 @@ public:
   int run_sii_test (Param_Test_ptr objref);
 
   /// return operation name
-  const char *opname () const;
+  char const *opname () const;
 
   /// set values for parameters
   int init_parameters (Param_Test_ptr objref);

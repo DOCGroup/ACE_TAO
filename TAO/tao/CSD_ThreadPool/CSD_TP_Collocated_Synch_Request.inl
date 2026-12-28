@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -6,9 +5,9 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE_INLINE
 TAO::CSD::TP_Collocated_Synch_Request::TP_Collocated_Synch_Request
                              (TAO_ServerRequest&              server_request,
-                              const PortableServer::ObjectId& object_id,
+                              PortableServer::ObjectId const &object_id,
                               PortableServer::POA_ptr         poa,
-                              const char*                     operation,
+                              char const *                    operation,
                               PortableServer::Servant         servant,
                               TP_Servant_State*               servant_state)
   : TP_Corba_Request(object_id,
@@ -16,29 +15,27 @@ TAO::CSD::TP_Collocated_Synch_Request::TP_Collocated_Synch_Request
                      operation,
                      servant,
                      servant_state,
-                     server_request),
-    exception_(0)
+                     server_request)
 {
 }
-
 
 ACE_INLINE
 bool
 TAO::CSD::TP_Collocated_Synch_Request::wait()
 {
-  bool dispatched = this->synch_helper_.wait_while_pending();
+  bool const dispatched = this->synch_helper_.wait_while_pending();
 
   if (dispatched)
     {
       // Check to see if the dispatching caused an exception to be raised.
-      if (this->exception_ != 0)
+      if (this->exception_ != nullptr)
         {
           // An exception was raised during the actual dispatching to
           // the servant.  We need to raise the exception to our caller,
           // which is the thread that made the collocated request in the
           // first place.
           CORBA::Exception* ex = this->exception_;
-          this->exception_ = 0;
+          this->exception_ = nullptr;
 
           std::unique_ptr<CORBA::Exception> ex_holder(ex);
           ex->_raise ();
@@ -46,7 +43,6 @@ TAO::CSD::TP_Collocated_Synch_Request::wait()
     }
 
   return dispatched;
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

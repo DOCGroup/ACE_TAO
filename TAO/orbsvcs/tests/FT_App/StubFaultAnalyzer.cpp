@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "StubFaultAnalyzer.h"
 #include "ace/Get_Opt.h"
 #include "orbsvcs/PortableGroup/PG_Properties_Encoder.h"
@@ -13,10 +12,6 @@ StubFaultAnalyzer::StubFaultAnalyzer ()
 {
 }
 
-
-StubFaultAnalyzer::~StubFaultAnalyzer ()
-{
-}
 
 
 int StubFaultAnalyzer::parse_args (int argc, ACE_TCHAR * argv[])
@@ -128,7 +123,6 @@ int StubFaultAnalyzer::init (CORBA::ORB_ptr orb)
     result = -1;
   }
 
-
   //////////////////////////////////
   // register fault consumers
   if (result == 0)
@@ -196,7 +190,7 @@ int StubFaultAnalyzer::init (CORBA::ORB_ptr orb)
         PortableGroup::Criteria_var criteria;
         ACE_NEW_NORETURN (criteria,
           PortableGroup::Criteria);
-        if (criteria.ptr() == 0)
+        if (criteria.ptr() == nullptr)
         {
           ACE_ERROR((LM_ERROR,
             "Error cannot allocate criteria.\n"
@@ -232,11 +226,10 @@ int StubFaultAnalyzer::init (CORBA::ORB_ptr orb)
   return result;
 }
 
-
 /**
  * Return a string to identify this object for logging/console message purposes.
  */
-const char * StubFaultAnalyzer::identity () const
+char const *StubFaultAnalyzer::identity () const
 {
   return this->identity_.c_str();
 }
@@ -250,7 +243,6 @@ int StubFaultAnalyzer::fini ()
   this->batchConsumer_.fini();
   return 0;
 }
-
 
 int StubFaultAnalyzer::idle(int & result)
 {

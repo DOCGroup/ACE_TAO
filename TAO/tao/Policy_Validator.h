@@ -1,16 +1,12 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Policy_Validator.h
+ *  @file Policy_Validator.h
  *
- *  This file contains the declaration for the POA policy validator
+ *  @brief This file contains the declaration for the POA policy validator
  *  interface.
  *
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  *  @author  Frank Hunleth  <fhuntleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_POLICY_VALIDATOR_H
 #define TAO_POLICY_VALIDATOR_H
@@ -33,7 +29,7 @@ class TAO_ORB_Core;
 
 namespace CORBA
 {
-  typedef ULong PolicyType;
+  using PolicyType = ULong;
 }
 
 /**
@@ -50,10 +46,10 @@ namespace CORBA
 class TAO_Export TAO_Policy_Validator
 {
 public:
-  /// Constructor.
+  TAO_Policy_Validator () = delete;
+  TAO_Policy_Validator (TAO_Policy_Validator &&) = delete;
+  TAO_Policy_Validator &operator= (TAO_Policy_Validator &&) = delete;
   TAO_Policy_Validator (TAO_ORB_Core &orb_core);
-
-  /// Destructor.
   virtual ~TAO_Policy_Validator ();
 
   /**
@@ -88,7 +84,7 @@ public:
   /**
    * Accessor for the stored ORB core reference
    */
- TAO_ORB_Core & orb_core() const;
+  TAO_ORB_Core &orb_core () const;
 
 protected:
   virtual void validate_impl (TAO_Policy_Set &policies) = 0;
@@ -100,8 +96,8 @@ protected:
   TAO_ORB_Core &orb_core_;
 
 private:
-  void operator= (const TAO_Policy_Validator &);
-  TAO_Policy_Validator (const TAO_Policy_Validator &);
+  void operator= (TAO_Policy_Validator const &);
+  TAO_Policy_Validator (TAO_Policy_Validator const &);
 
 private:
   TAO_Policy_Validator *next_;

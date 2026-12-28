@@ -3,10 +3,10 @@
 #include "ace/Service_Config.h"
 #include "ace/Log_Msg.h"
 
-static const ACE_TCHAR* server_strat =
+static ACE_TCHAR const *server_strat =
   ACE_STATIC_SERVICE_DIRECTIVE ("Server_Strategy_Factory",
                                 "-ORBConcurrency thread-per-connection");
-static const ACE_TCHAR* foo_strat =
+static ACE_TCHAR const *foo_strat =
   ACE_STATIC_SERVICE_DIRECTIVE ("Foo_Strategy_Factory", "");
 
 enum Factory_Strategy { SERVER_STRATEGY, FOO_STRATEGY };
@@ -17,7 +17,7 @@ static int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("fs"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -41,18 +41,19 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
       if (parse_args (argc, argv) == -1)
+      {
         return -1;
+      }
 
       int targc = 3;
-      const ACE_TCHAR *targv[] =
-        { ACE_TEXT ("server"), ACE_TEXT ("-ORBSvcConfDirective"), 0, 0 }; // null-terminated!
+      ACE_TCHAR const *targv[] =
+        { ACE_TEXT ("server"), ACE_TEXT ("-ORBSvcConfDirective"), nullptr, nullptr };
       switch (factory_strategy)
         {
         case FOO_STRATEGY:
@@ -62,10 +63,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           targv[2] = server_strat;
           break;
         }
-      CORBA::ORB_var orb = CORBA::ORB_init (targc, const_cast<ACE_TCHAR**> (targv));
+      CORBA::ORB_var const orb = CORBA::ORB_init (targc, const_cast<ACE_TCHAR **> (targv));
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

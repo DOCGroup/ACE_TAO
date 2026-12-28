@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE TAO_IIOP_Endpoint *
@@ -12,29 +10,32 @@ ACE_INLINE void
 TAO_SSLIOP_Endpoint::iiop_endpoint (TAO_IIOP_Endpoint *iiop_endpoint,
                                       bool destroy)
 {
-  if (iiop_endpoint != 0)
+  if (iiop_endpoint != nullptr)
     {
-      TAO_IIOP_Endpoint *new_endpoint = 0;
+      TAO_IIOP_Endpoint *new_endpoint {};
 
       if (destroy)
         {
           TAO_Endpoint *endpoint = iiop_endpoint->duplicate ();
 
           new_endpoint = dynamic_cast<TAO_IIOP_Endpoint *> (endpoint);
-
         }
       else
-        new_endpoint = iiop_endpoint;
+        {
+          new_endpoint = iiop_endpoint;
+        }
 
       if (this->destroy_iiop_endpoint_)
-        delete this->iiop_endpoint_;
+        {
+          delete this->iiop_endpoint_;
+        }
 
       this->iiop_endpoint_ = new_endpoint;
       this->destroy_iiop_endpoint_ = destroy;
     }
 }
 
-ACE_INLINE const ::SSLIOP::SSL &
+ACE_INLINE ::SSLIOP::SSL const &
 TAO_SSLIOP_Endpoint::ssl_component () const
 {
   return this->ssl_component_;

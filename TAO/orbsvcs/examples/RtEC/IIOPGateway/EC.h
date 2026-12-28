@@ -1,10 +1,7 @@
-/* -*- C++ -*- */
 /**
- *  @file   EC.h
- *
+ *  @file EC.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
- *
- *  Event channel
+ *  @brief Event channel
  */
 
 #ifndef EC_H
@@ -24,8 +21,11 @@
 class EC
 {
 public:
-  /// Constructor
-  EC ();
+  EC () = default;
+  EC (EC const &) = delete;
+  EC (EC &&) = delete;
+  EC &operator= (EC const &) = delete;
+  EC &operator= (EC &&) = delete;
 
   /// Run the test
   int run (int argc, ACE_TCHAR* argv[]);

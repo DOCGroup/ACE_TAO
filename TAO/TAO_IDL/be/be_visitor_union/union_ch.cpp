@@ -1,22 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    union_ch.cpp
- *
- *  Visitor generating code for Unions in the client header
- *
+ *  @file union_ch.cpp
+ *  @brief Visitor generating code for Unions in the client header
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "union.h"
 
 be_visitor_union_ch::be_visitor_union_ch (be_visitor_context *ctx)
   : be_visitor_union (ctx)
-{
-}
-
-be_visitor_union_ch::~be_visitor_union_ch ()
 {
 }
 
@@ -29,7 +20,7 @@ int be_visitor_union_ch::visit_union (be_union *node)
 
   // Evaluate the member in time for the decision to generate
   // the recursive typecode include in the stub source file.
-  ACE_Unbounded_Queue<AST_Type *> list;
+  std::vector<AST_Type *> list;
   (void) node->in_recursion (list);
 
   // Instantiate a visitor context with a copy of our context. This info
@@ -37,7 +28,7 @@ int be_visitor_union_ch::visit_union (be_union *node)
   be_visitor_context ctx (*this->ctx_);
   ctx.node (node);
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   // Generate _var and _out class typedefs.
   node->gen_common_varout (os);
@@ -48,20 +39,17 @@ int be_visitor_union_ch::visit_union (be_union *node)
       << "{" << be_nl
       << "public:" << be_idt_nl
 
-    // Generate default and copy constructors.
       << node->local_name () << " ();" << be_nl
-      << node->local_name () << " (const " << node->local_name ()
-      << " &);" << be_nl
-    // Generate destructor.
+      << node->local_name () << " (" << node->local_name ()
+      << " const &);" << be_nl
       << "~" << node->local_name () << " ();";
 
-    // Generate assignment operator.
   *os << be_nl_2
-      << node->local_name () << " &operator= (const "
-      << node->local_name () << " &);";
+      << node->local_name () << " &operator= ("
+      << node->local_name () << " const &);";
 
   // Retrieve the disriminant type.
-  be_type *bt = dynamic_cast<be_type*> (node->disc_type ());
+  be_type * const bt = dynamic_cast<be_type*> (node->disc_type ());
 
   if (!bt)
     {
@@ -103,7 +91,7 @@ int be_visitor_union_ch::visit_union (be_union *node)
     }
 
   // Now check if we need to generate the _default () method.
-  be_union::DefaultValue dv;
+  be_union::DefaultValue dv {};
 
   if (node->default_value (dv) == -1)
     {

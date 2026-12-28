@@ -1,4 +1,5 @@
 #include "tao/Messaging/AMH_Response_Handler.h"
+#include <memory>
 #include "tao/TAO_Server_Request.h"
 #include "tao/Transport.h"
 #include "tao/CDR.h"
@@ -13,19 +14,6 @@
 #include "tao/PortableServer/ForwardRequestC.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-TAO_AMH_Response_Handler::TAO_AMH_Response_Handler ()
-  : reply_status_ (GIOP::NO_EXCEPTION)
-  , mesg_base_ (0)
-  , request_id_ (0)
-  , response_expected_ (false)
-  , transport_ (nullptr)
-  , orb_core_ (nullptr)
-  , argument_flag_ (1)
-  , rh_reply_status_ (TAO_RS_UNINITIALIZED)
-  , allocator_ (nullptr)
-{
-}
 
 TAO_AMH_Response_Handler::~TAO_AMH_Response_Handler ()
 {
@@ -54,7 +42,7 @@ TAO_AMH_Response_Handler::~TAO_AMH_Response_Handler ()
   // up, release the transport and return.
   try
     {
-      CORBA::NO_RESPONSE ex (CORBA::SystemException::_tao_minor_code
+      CORBA::NO_RESPONSE const ex (CORBA::SystemException::_tao_minor_code
                              (TAO_AMH_REPLY_LOCATION_CODE,
                               EFAULT),
                              CORBA::COMPLETED_NO);
@@ -79,7 +67,7 @@ TAO_AMH_Response_Handler::init(TAO_ServerRequest &server_request,
   TAO_GIOP_Message_Version v;
   server_request.outgoing()->get_version(v);
   this->_tao_out.set_version(v.major, v.minor);
-  this->transport_->assign_translators (0, &this->_tao_out);
+  this->transport_->assign_translators (nullptr, std::addressof (this->_tao_out));
   this->transport_->add_reference ();
 }
 
@@ -120,7 +108,6 @@ TAO_AMH_Response_Handler::_tao_rh_init_reply ()
     // We are done initialising the reply
     this->rh_reply_status_ = TAO_RS_INITIALIZED;
   }
-
 }
 
 void
@@ -143,9 +130,9 @@ TAO_AMH_Response_Handler::_tao_rh_send_reply ()
   }
 
   // Send the message.
-  int result = this->transport_->send_message (this->_tao_out,
-                                               0,
-                                               0,
+  int const result = this->transport_->send_message (this->_tao_out,
+                                               nullptr,
+                                               nullptr,
                                                TAO_Message_Semantics (TAO_Message_Semantics::TAO_REPLY));
 
   if (result == -1)
@@ -169,7 +156,7 @@ TAO_AMH_Response_Handler::_tao_rh_send_reply ()
 }
 
 void
-TAO_AMH_Response_Handler::_tao_rh_send_exception (const CORBA::Exception &ex)
+TAO_AMH_Response_Handler::_tao_rh_send_exception (CORBA::Exception const &ex)
 {
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mutex_);
@@ -187,16 +174,16 @@ TAO_AMH_Response_Handler::_tao_rh_send_exception (const CORBA::Exception &ex)
   TAO_Pluggable_Reply_Params_Base reply_params;
   reply_params.request_id_ = this->request_id_;
   reply_params.svc_ctx_.length (0);
-  reply_params.service_context_notowned (&this->reply_service_context_.service_info ());
+  reply_params.service_context_notowned (std::addressof (this->reply_service_context_.service_info ()));
   reply_params.argument_flag_ = true;
   // @@ It appears as if there should be a more efficient way to do
   //    this: the caller already knows this because it is part of the
   //    ExceptionHolder information.
 
 #if !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO) && (TAO_HAS_MINIMUM_POA == 0)
-  const PortableServer::ForwardRequest *fr =
+  PortableServer::ForwardRequest const *fr =
     PortableServer::ForwardRequest::_downcast (&ex);
-  if (fr != 0)
+  if (fr != nullptr)
     {
       reply_params.reply_status (GIOP::LOCATION_FORWARD);
       if (this->mesg_base_->generate_reply_header (this->_tao_out,
@@ -226,15 +213,17 @@ TAO_AMH_Response_Handler::_tao_rh_send_exception (const CORBA::Exception &ex)
     }
   // Send the Exception
   if (this->transport_->send_message (this->_tao_out,
-                                      0,
-                                      0,
+                                      nullptr,
+                                      nullptr,
                                       TAO_Message_Semantics (TAO_Message_Semantics::TAO_REPLY)) == -1)
     {
       if (TAO_debug_level > 0)
-        TAOLIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("TAO: (%P|%t|%N|%l):  ")
-                    ACE_TEXT ("TAO_AMH_Response_Handler:")
-                    ACE_TEXT (" could not send exception reply\n")));
+        {
+          TAOLIB_ERROR ((LM_ERROR,
+                        ACE_TEXT ("TAO: (%P|%t|%N|%l):  ")
+                        ACE_TEXT ("TAO_AMH_Response_Handler:")
+                        ACE_TEXT (" could not send exception reply\n")));
+        }
     }
 
   {
@@ -263,7 +252,7 @@ TAO_AMH_Response_Handler::_tao_rh_send_location_forward (CORBA::Object_ptr fwd,
   TAO_Pluggable_Reply_Params_Base reply_params;
   reply_params.request_id_ = this->request_id_;
   reply_params.svc_ctx_.length (0);
-  reply_params.service_context_notowned (&this->reply_service_context_.service_info ());
+  reply_params.service_context_notowned (std::addressof (this->reply_service_context_.service_info ()));
   reply_params.argument_flag_ = true;
   if (is_perm)
     {
@@ -283,23 +272,27 @@ TAO_AMH_Response_Handler::_tao_rh_send_location_forward (CORBA::Object_ptr fwd,
   if (!(this->_tao_out << fwd))
     {
       if (TAO_debug_level > 0)
-        TAOLIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("TAO (%P|%t) ERROR: Unable to marshal ")
-                    ACE_TEXT ("forward reference.\n")));
+        {
+          TAOLIB_ERROR ((LM_ERROR,
+                        ACE_TEXT ("TAO (%P|%t) ERROR: Unable to marshal ")
+                        ACE_TEXT ("forward reference.\n")));
+        }
       return;
     }
 
   // Send the Exception
   if (this->transport_->send_message (this->_tao_out,
-                                      0,
-                                      0,
+                                      nullptr,
+                                      nullptr,
                                       TAO_Message_Semantics (TAO_Message_Semantics::TAO_REPLY)) == -1)
     {
       if (TAO_debug_level > 0)
-        TAOLIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("TAO: (%P|%t|%N|%l):  ")
-                    ACE_TEXT ("TAO_AMH_Response_Handler: could not send ")
-                    ACE_TEXT ("location forward reply\n")));
+        {
+          TAOLIB_ERROR ((LM_ERROR,
+                        ACE_TEXT ("TAO: (%P|%t|%N|%l):  ")
+                        ACE_TEXT ("TAO_AMH_Response_Handler: could not send ")
+                        ACE_TEXT ("location forward reply\n")));
+        }
     }
 
   {

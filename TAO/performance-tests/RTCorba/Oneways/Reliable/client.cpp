@@ -90,21 +90,33 @@ print_params ()
     }
   else
     {
-      const char *one_way_style = 0;
+      const char *one_way_style {};
       if (sync_scope == Messaging::SYNC_NONE)
-        one_way_style = "SYNC_NONE";
+        {
+          one_way_style = "SYNC_NONE";
+        }
       else if (sync_scope == Messaging::SYNC_WITH_TRANSPORT)
-        one_way_style = "SYNC_WITH_TRANSPORT";
+        {
+          one_way_style = "SYNC_WITH_TRANSPORT";
+        }
       else if (sync_scope == Messaging::SYNC_WITH_SERVER)
-        one_way_style = "SYNC_WITH_SERVER";
+        {
+          one_way_style = "SYNC_WITH_SERVER";
+        }
       else if (sync_scope == Messaging::SYNC_WITH_TARGET)
-        one_way_style = "SYNC_WITH_TARGET";
+        {
+          one_way_style = "SYNC_WITH_TARGET";
+        }
 
-      const char *payload_style = 0;
+      const char *payload_style {};
       if (payload_test)
-        payload_style = "Payload based";
+        {
+          payload_style = "Payload based";
+        }
       else
-        payload_style = "Work based";
+        {
+          payload_style = "Work based";
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   "\nTesting oneway requests: %C : %C\n",
@@ -291,17 +303,29 @@ parse_args (int argc, ACE_TCHAR *argv[])
           ACE_TCHAR *tmp = get_opts.opt_arg ();
 
           if (!ACE_OS::strcmp (tmp, ACE_TEXT("none")))
-            sync_scope = Messaging::SYNC_NONE;
+            {
+              sync_scope = Messaging::SYNC_NONE;
+            }
           else if (!ACE_OS::strcmp (tmp, ACE_TEXT("transport")))
-            sync_scope = Messaging::SYNC_WITH_TRANSPORT;
+            {
+              sync_scope = Messaging::SYNC_WITH_TRANSPORT;
+            }
           else if (!ACE_OS::strcmp (tmp, ACE_TEXT("server")))
-            sync_scope = Messaging::SYNC_WITH_SERVER;
+            {
+              sync_scope = Messaging::SYNC_WITH_SERVER;
+            }
           else if (!ACE_OS::strcmp (tmp, ACE_TEXT("target")))
-            sync_scope = Messaging::SYNC_WITH_TARGET;
+            {
+              sync_scope = Messaging::SYNC_WITH_TARGET;
+            }
           else if (!ACE_OS::strcmp (tmp, ACE_TEXT("twoway")))
-            test_twoway = 1;
+            {
+              test_twoway = 1;
+            }
           else
-            error = 1;
+            {
+              error = 1;
+            }
           break;
         }
 
@@ -310,13 +334,21 @@ parse_args (int argc, ACE_TCHAR *argv[])
           ACE_TCHAR *tmp = get_opts.opt_arg ();
 
           if (!ACE_OS::strcmp (tmp, ACE_TEXT("orb")))
-            level = ORB_LEVEL;
+            {
+              level = ORB_LEVEL;
+            }
           else if (!ACE_OS::strcmp (tmp, ACE_TEXT("thread")))
-            level = THREAD_LEVEL;
+            {
+              level = THREAD_LEVEL;
+            }
           else if (!ACE_OS::strcmp (tmp, ACE_TEXT("object")))
-            level = OBJECT_LEVEL;
+            {
+              level = OBJECT_LEVEL;
+            }
           else
-            error = 1;
+            {
+              error = 1;
+            }
           break;
         }
 
@@ -339,20 +371,22 @@ parse_args (int argc, ACE_TCHAR *argv[])
       }
 
   if (error)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "usage:  %s "
-                       "-k <ior> "
-                       "-s <payload size> "
-                       "-p <payload based test> "
-                       "-i <# of iterations> "
-                       "-t <none|transport|server|target|twoway> "
-                       "-l <orb|thread|object> "
-                       "-m <message count> "
-                       "-w <# of server loops> "
-                       "-x shutdown server "
-                       "\n",
-                       argv [0]),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "usage:  %s "
+                         "-k <ior> "
+                         "-s <payload size> "
+                         "-p <payload based test> "
+                         "-i <# of iterations> "
+                         "-t <none|transport|server|target|twoway> "
+                         "-l <orb|thread|object> "
+                         "-m <message count> "
+                         "-w <# of server loops> "
+                         "-x shutdown server "
+                         "\n",
+                         argv [0]),
+                        -1);
+    }
 
   // Indicates successful parsing of the command line
   return 0;
@@ -380,9 +414,11 @@ set_rt_mode ()
                       "test runs in time-shared class\n"));
         }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "client (%P|%t): sched_params failed %p\n",
-                    "set_rt_mode"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "client (%P|%t): sched_params failed %p\n",
+                      "set_rt_mode"));
+        }
     }
 
   // Get our thread handle.
@@ -391,15 +427,19 @@ set_rt_mode ()
 
   // Set our thread priority.
   if (ACE_OS::thr_setprio (self, priority) != 0)
-    ACE_ERROR ((LM_ERROR,
-                "server (%P|%t):thr_setprio failed %p\n",
-                "set_rt_mode"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "server (%P|%t):thr_setprio failed %p\n",
+                  "set_rt_mode"));
+    }
 
   // Do a sanity check.
   if (ACE_OS::thr_getprio (self, priority) == 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "client (%P|%t): thread priority = %d.\n",
-                priority));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "client (%P|%t): thread priority = %d.\n",
+                  priority));
+    }
 
   return 0;
 }
@@ -409,7 +449,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   int result = set_rt_mode ();
   if (result != 0)
+  {
     return result;
+  }
 
   try
     {
@@ -439,7 +481,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::PolicyCurrent_var policy_current =
         CORBA::PolicyCurrent::_narrow (obj.in ());
-
 
       obj = orb->string_to_object (ior);
 
@@ -533,9 +574,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
           // Run the oneway test.
           if (payload_test)
-            oneway_payload_test (server.in ());
+            {
+              oneway_payload_test (server.in ());
+            }
           else
-            oneway_work_test (server.in ());
+            {
+              oneway_work_test (server.in ());
+            }
         }
 
       if (shutdown_server)

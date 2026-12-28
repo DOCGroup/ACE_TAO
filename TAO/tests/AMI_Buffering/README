@@ -1,7 +1,5 @@
 /**
 
-
-
 @page AMI_Buffering Test README File
 
 	A regression test for AMI buffering.  The test verifies
@@ -22,7 +20,7 @@ ORB. Three separate tests are possible:
 $ ./run_test.pl
 
 	the nightly regression builds impose severe constraints on the
-maximum time allowed for a single test.  Three separate scripts are
+maximum time allowed for a single test. Three separate scripts are
 used to stay within those bounds:
 
 $ ./run_message_count.pl

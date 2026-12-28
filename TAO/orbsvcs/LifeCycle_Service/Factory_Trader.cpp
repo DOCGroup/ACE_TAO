@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file   Factory_Trader.cpp
+ *  @file Factory_Trader.cpp
  *
- * A colocated instance of the Trading Service, only part of
+ * @brief A colocated instance of the Trading Service, only part of
  * the functionality provided is used. This class serves
  * as Wrapper around the Trading Service and provides
  * smaller interfaces.
@@ -11,33 +9,32 @@
  *
  *  @author Michael Kircher  (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "orbsvcs/Log_Macros.h"
 #include "Factory_Trader.h"
 #include "orbsvcs/CosTradingC.h"
+#include <memory>
 
 // This const char * is used for adding a new type to the service repository
 // the added types will be subclasses of this.
-const char * Factory_Trader::GENERIC_FACTORY_INTERFACE_REPOSITORY_ID =
+char const * Factory_Trader::GENERIC_FACTORY_INTERFACE_REPOSITORY_ID =
   "IDL:omg.org/CosLifeCycle/GenericFactory:1.0";
 
 
 Factory_Trader::Factory_Trader (int debug_level)
-  : trader_ptr_(0),
-    trading_Components_ptr_ (0),
-    support_Attributes_ptr_(0),
+  : trader_ptr_(nullptr),
+    trading_Components_ptr_ (nullptr),
+    support_Attributes_ptr_(nullptr),
     debug_level_ (debug_level)
 {
   try
     {
-      int argc = 0;
+      int argc {};
       // create the trader
-      this->trader_ptr_ = TAO_Trader_Factory::create_trader (argc, 0);
-      this->support_Attributes_ptr_ = &(trader_ptr_->support_attributes ());
+      this->trader_ptr_ = TAO_Trader_Factory::create_trader (argc, nullptr);
+      this->support_Attributes_ptr_ = std::addressof (trader_ptr_->support_attributes ());
       // this pointer is deleted when the trader_ptr is deleted
-      this->trading_Components_ptr_ = &(trader_ptr_->trading_components ());
+      this->trading_Components_ptr_ = std::addressof (trader_ptr_->trading_components ());
       // this pointer is deleted when the trader_ptr is deleted
 
       // Set the service type repository
@@ -47,7 +44,7 @@ Factory_Trader::Factory_Trader (int debug_level)
       // Add the "Factory" type to the repository
       this->add_type ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "LifeCycle Server: (Factory_Trader::Factory_Trader) Failed adding a new type.\n");
@@ -96,19 +93,18 @@ Factory_Trader::add_type ()
                                   propStructSeq,
                                   superTypeSeq);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("LifeCycle Server: (Factory_Trader::init).\n");
     }
   // @@ ACE_CHECK
 }
 
-
 void
-Factory_Trader::_cxx_export (const char * name,
-                             const char * location,
-                             const char * description,
-                             const CORBA::Object_ptr object_ptr)
+Factory_Trader::_cxx_export (char const * name,
+                             char const * location,
+                             char const * description,
+                             CORBA::Object_ptr object_ptr)
 {
   try
     {
@@ -137,7 +133,7 @@ Factory_Trader::_cxx_export (const char * name,
                                  CORBA::string_dup("GenericFactory"),
                                  propertySeq);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "LifeCycle Server (Factory_Trader::export): ""Failed to export factory.\n");
@@ -145,9 +141,8 @@ Factory_Trader::_cxx_export (const char * name,
   // @@ ACE_CHECK*
 }
 
-
 CORBA::Object_ptr
-Factory_Trader::query (const char* constraint)
+Factory_Trader::query (char const * constraint)
 {
   try
     {
@@ -155,9 +150,9 @@ Factory_Trader::query (const char* constraint)
       specifiedProps._d(CosTrading::Lookup::all);
 
       // Get some pointers for the out parameters of the call.
-      CosTrading::OfferSeq *offerSeq_ptr =  0;
-      CosTrading::OfferIterator_ptr offerIterator_ptr = 0;
-      CosTrading::PolicyNameSeq *policyNameSeq_ptr = 0;
+      CosTrading::OfferSeq * offerSeq_ptr = nullptr;
+      CosTrading::OfferIterator_ptr offerIterator_ptr = nullptr;
+      CosTrading::PolicyNameSeq * policyNameSeq_ptr = nullptr;
 
       // An empty policy sequence
       CosTrading::PolicySeq policySeq;
@@ -179,10 +174,10 @@ Factory_Trader::query (const char* constraint)
                          );
 
       // Initialize
-      CORBA::Object_ptr object_ptr = 0;
+      CORBA::Object_ptr object_ptr = nullptr;
 
       // Check if an offer was made
-      if (offerSeq_ptr != 0)
+      if (offerSeq_ptr != nullptr)
         {
           // Insert the pointer into the out class
           CosTrading::OfferSeq_var offerSeq_var(offerSeq_ptr);
@@ -194,21 +189,27 @@ Factory_Trader::query (const char* constraint)
               object_ptr = CORBA::Object::_duplicate (offerSeq_var[0u].reference.in());
 
               if (CORBA::is_nil (object_ptr))
-                ORBSVCS_ERROR_RETURN ((LM_ERROR,"Factory_Trader::query: Object reference is nil.\n"), 0);
+                {
+                  ORBSVCS_ERROR_RETURN ((LM_ERROR, "Factory_Trader::query: Object reference is nil.\n"), 0);
+                }
               else
                 if (this->debug_level_ >= 2)
+                {
                   ORBSVCS_DEBUG ((LM_DEBUG, "Factory_Trader::query: Received a proper object reference.\n"));
+                }
             }
           else
+          {
             ORBSVCS_ERROR ((LM_ERROR, "Factory_Trader::query: OfferSequence.length is smaller than 1.\n"));
+          }
         }
       return object_ptr;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Factory_Trader::query: Failed.\n");
     }
   // @@ ACE_CHECK_RETURN (?)
-  return 0;
+  return nullptr;
 }

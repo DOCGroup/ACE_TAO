@@ -1,13 +1,7 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    Hash_Table.h
- *
+ *  @file Hash_Table.h
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
-
 
 #ifndef _HASH_TABLE_H
 #define _HASH_TABLE_H
@@ -23,11 +17,15 @@ class Hash_Table : public Search_Struct
 {
 public:
   Hash_Table ();
-  virtual ~Hash_Table ();
-  virtual Protocol_Record *insert (const char *key_name,
-                                   int max_len = MAXUSERIDNAMELEN) = 0;
-  virtual Protocol_Record *get_next_entry ();
-  virtual Protocol_Record *get_each_entry ();
+  ~Hash_Table () override;
+  Hash_Table (Hash_Table const &) = delete;
+  Hash_Table &operator= (Hash_Table const &) = delete;
+  Hash_Table (Hash_Table &&) = delete;
+  Hash_Table &operator= (Hash_Table &&) = delete;
+  Protocol_Record *insert (char const *key_name,
+                           int max_len = MAXUSERIDNAMELEN) override = 0;
+  Protocol_Record *get_next_entry () override;
+  Protocol_Record *get_each_entry () override;
 
 protected:
   enum
@@ -36,8 +34,8 @@ protected:
   };
 
   Protocol_Record **hash_table;
-  Protocol_Record *current_ptr;
-  int current_index;
+  Protocol_Record *current_ptr {};
+  int current_index {};
   int hash_table_size;
 };
 #endif /* _HASH_TABLE_H */

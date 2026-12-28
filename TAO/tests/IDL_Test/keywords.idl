@@ -1,20 +1,18 @@
-//=============================================================================
 /**
- *  @file    keywords.idl
+ *  @file keywords.idl
  *
- *  This file contains examples of IDL code that has
+ *  @brief This file contains examples of IDL code that has
  *  caused problems in the past for the TAO IDL
  *  compiler. This test is to make sure the problems
  *  stay fixed.
  *
  *  @author Jeff Parsons <parsons@cs.wustl.edu> and TAO users.
  */
-//=============================================================================
 
-// All these identifiers should be accepted, but
-// prepended with _cxx_.
+/// All these identifiers should be accepted, but
+/// prepended with _cxx_.
 
-// IDL identifiers are escaped using _
+/// IDL identifiers are escaped using _
 
 struct Keywords
 {
@@ -29,6 +27,12 @@ struct Keywords
 struct _Object {
   long long id;
 };
+
+/// This identifier is a prefix of the C++ keyword "continue".
+interface con
+{
+};
+
 typedef sequence<_Object> ObjectSeq;
 struct Objects {
   ObjectSeq objs;

@@ -1,4 +1,5 @@
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 #include "TestImpl.h"
 #include "Server_Task.h"
 
@@ -24,7 +25,9 @@ Server_Task::svc ()
         sorb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR, " (%P|%t) Unable to initialize the POA.\n"), 1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, " (%P|%t) Unable to initialize the POA.\n"), 1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -34,7 +37,7 @@ Server_Task::svc ()
 
       poa_manager->activate ();
 
-      TestImpl * server_impl = 0;
+      TestImpl *server_impl {};
       ACE_NEW_RETURN (server_impl, TestImpl (sorb_.in ()), 1);
 
       PortableServer::ObjectId_var id =
@@ -49,14 +52,15 @@ Server_Task::svc ()
         sorb_->object_to_string (test_obj.in ());
 
       // Output the IOR to the <ior_output_file>
-      FILE *output_file= ACE_OS::fopen (output_, "w");
-      if (output_file != 0)
-        {
-          ACE_OS::fprintf (output_file, "%s", ior.in ());
-          ACE_OS::fclose (output_file);
-
-          ACE_DEBUG ((LM_ERROR, "(%P): Server's IOR was written to file: %s.\n", output_));
-        }
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (output_, "w"), &ACE_OS::fclose);
+        if (output_file)
+          {
+            ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+            ACE_DEBUG ((LM_ERROR, "(%P): Server's IOR was written to file: %s.\n", output_));
+          }
+      }
 
       // Signal the main thread before we call orb->run ();
       this->me_.signal ();
@@ -67,7 +71,7 @@ Server_Task::svc ()
 
       root_poa->destroy (true, true);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in server task:");
       return 1;

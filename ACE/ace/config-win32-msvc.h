@@ -1,6 +1,5 @@
-//=============================================================================
 /**
- *  @file   config-win32-msvc.h
+ *  @file config-win32-msvc.h
  *
  *  @brief  Microsoft Visual C++ configuration file.
  *
@@ -8,7 +7,6 @@
  *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef ACE_CONFIG_WIN32_MSVC_H
 #define ACE_CONFIG_WIN32_MSVC_H
@@ -20,7 +18,8 @@
 
 #define ACE_CC_NAME ACE_TEXT ("Visual C++")
 #define ACE_CC_PREPROCESSOR "CL.EXE"
-#define ACE_CC_PREPROCESSOR_ARGS "-nologo -E"
+#define ACE_CC_PREPROCESSOR_ARGS "-nologo -E /TP"
+#define ACE_CC_PREPROCESSOR_DIRECT_INPUT 1
 
 #define ACE_CC_MAJOR_VERSION (_MSC_VER / 100 - 6)
 #define ACE_CC_MINOR_VERSION (_MSC_VER % 100)
@@ -94,6 +93,7 @@
 #define ACE_LACKS_LOCALTIME_R
 #define ACE_LACKS_GMTIME_R
 #define ACE_LACKS_ASCTIME_R
+#define ACE_LACKS_CTIME_R
 
 #define ACE_INT64_FORMAT_SPECIFIER_ASCII "%I64d"
 #define ACE_UINT64_FORMAT_SPECIFIER_ASCII "%I64u"

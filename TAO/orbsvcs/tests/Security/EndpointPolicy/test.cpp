@@ -16,17 +16,17 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   for (int c = 1; c < argc; c++) {
-    if (ACE_OS::strcasecmp(argv[c],ACE_TEXT("-o")) == 0)
+    if (ACE_OS::strcasecmp (argv[c], ACE_TEXT ("-o")) == 0)
       {
         ior_file = argv[++c];
       }
-    else if (ACE_OS::strcasecmp(argv[c],ACE_TEXT("-p")) == 0)
+    else if (ACE_OS::strcasecmp (argv[c], ACE_TEXT ("-p")) == 0)
       {
         endpoint_port = ACE_OS::atoi (argv[++c]);
       }
-    else if (ACE_OS::strstr(argv[c],ACE_TEXT("-ORB")) == argv[c])
+    else if (ACE_OS::strstr (argv[c], ACE_TEXT ("-ORB")) == argv[c])
       {
-        c++;
+        ++c;
         continue;
       }
     else
@@ -36,7 +36,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                          "-p <port> "
                          "-v "
                          "\n",
-                         argv [0]),
+                         argv[0]),
                         -1);
   }
   // Indicates successful parsing of the command line
@@ -44,7 +44,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   CORBA::ORB_var orb;
   CORBA::Object_var obj;
@@ -52,7 +52,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   PortableServer::POAManagerFactory_var poa_manager_factory;
 
   if (parse_args (argc, argv) != 0)
+  {
     return 1;
+  }
   ACE_TCHAR *extra[4];
 #ifdef ACE_USES_WCHAR
   extra[0] = CORBA::wstring_dup (ACE_TEXT ("-ORBEndpoint"));
@@ -96,16 +98,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (obj.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                          1);
-
-      poa_manager_factory
-        = root_poa->the_POAManagerFactory ();
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                            1);
+        }
+      poa_manager_factory = root_poa->the_POAManagerFactory ();
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception("initialization error ");
+      ex._tao_print_exception ("initialization error ");
       return 1;
     }
 
@@ -128,7 +130,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   PortableServer::POAManager_var bad_pm;
   CORBA::PolicyList policies;
   policies.length (1);
-
   EndpointPolicy::EndpointList list;
   list.length (1);
   list[0] = new IIOPEndpointValue_i("localhost", endpoint_port);
@@ -142,7 +143,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       good_pm = poa_manager_factory->create_POAManager ("goodPOAManager",
                                                         policies);
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Failed to create reachable POA manager");
       return 1;
@@ -155,18 +156,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       FILE *output_file= 0;
       // Create poas assiciated with the each the good poa manager and the
       // bad poa manager.
-      policies.length(0);
-      PortableServer::POA_var good_poa =
-        root_poa->create_POA ("goodPOA",
-                              good_pm.in (),
-                              policies);
-
+      policies.length (0);
+      PortableServer::POA_var const good_poa = root_poa->create_POA ("goodPOA", good_pm.in (), policies);
       ACE_DEBUG ((LM_DEBUG, "Creating IOR from good poa\n"));
 
       o = good_poa->create_reference ("IDL:JustATest:1.0");
 
-      CORBA::String_var good_ior =
-        orb->object_to_string (o.in ());
+      CORBA::String_var const good_ior = orb->object_to_string (o.in ());
 
       output_file= ACE_OS::fopen (ior_file, "w");
       if (output_file == 0)
@@ -177,13 +173,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_OS::fprintf (output_file, "%s", good_ior.in ());
       ACE_OS::fclose (output_file);
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("cannot run server");
     }
   root_poa->destroy (true, true);
 
   orb->destroy ();
-
   return 0;
 }

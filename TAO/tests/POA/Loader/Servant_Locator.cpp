@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file     Servant_Locator.cpp
+ *  @file Servant_Locator.cpp
  *
- *   Implementation of ServantLocator class, used with a POA
+ *   @brief Implementation of ServantLocator class, used with a POA
  *   having a NON_RETAIN policy.
  *
  *  @author  Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "Servant_Locator.h"
 #include "ace/OS_NS_string.h"
@@ -20,16 +16,18 @@
 // is used to kill the servant.
 
 ServantLocator::ServantLocator (CORBA::ORB_ptr orb,
-                                const ACE_TCHAR *dllname,
-                                const ACE_TCHAR *factory_function,
-                                const ACE_TCHAR *garbage_collection_function)
+                                ACE_TCHAR const *dllname,
+                                ACE_TCHAR const *factory_function,
+                                ACE_TCHAR const *garbage_collection_function)
   : orb_ (CORBA::ORB::_duplicate (orb))
 {
   // The dll is opened using the dllname passed.
   if (this->dll_.open (dllname) == -1)
+  {
     ACE_ERROR ((LM_ERROR,
                 "%p",
                 this->dll_.error ()));
+  }
 
   // Obtain the symbol for the function that will get the servant
   // object.
@@ -56,16 +54,13 @@ ServantLocator::ServantLocator (CORBA::ORB_ptr orb,
 // This method associates an servant with the ObjectID.
 
 PortableServer::Servant
-ServantLocator::preinvoke (const PortableServer::ObjectId &oid,
+ServantLocator::preinvoke (PortableServer::ObjectId const &oid,
                            PortableServer::POA_ptr poa,
-                           const char * /* operation */,
+                           char const * /* operation */,
                            PortableServer::ServantLocator::Cookie &cookie)
 {
-  PortableServer::Servant servant =
-    (*servant_supplier_) (oid,
-                          poa,
-                          this->orb_.in ());
-  if (servant != 0)
+  PortableServer::Servant const servant = (*servant_supplier_) (oid, poa, this->orb_.in ());
+  if (servant != nullptr)
     {
       // Return the servant as the cookie , used as a check when
       // postinvoke is called on this ServantLocator.
@@ -74,7 +69,9 @@ ServantLocator::preinvoke (const PortableServer::ObjectId &oid,
       return servant;
     }
   else
+  {
     throw CORBA::OBJECT_NOT_EXIST ();
+  }
 }
 
 // Since the servant gets invoked per operation, the servant has to be
@@ -82,15 +79,14 @@ ServantLocator::preinvoke (const PortableServer::ObjectId &oid,
 // postinvoke method.
 
 void
-ServantLocator::postinvoke (const PortableServer::ObjectId &oid,
+ServantLocator::postinvoke (PortableServer::ObjectId const &oid,
                             PortableServer::POA_ptr poa ,
-                            const char * /* operation */,
+                            char const * /* operation */,
                             PortableServer::ServantLocator::Cookie cookie,
                             PortableServer::Servant servant)
 {
   // Check the passed servant with the cookie.
-  PortableServer::Servant my_servant =
-    reinterpret_cast<PortableServer::Servant> (cookie);
+  PortableServer::Servant const my_servant = reinterpret_cast<PortableServer::Servant> (cookie);
 
   ACE_ASSERT (servant == my_servant);
 

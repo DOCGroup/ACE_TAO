@@ -1,29 +1,20 @@
-
-//=============================================================================
 /**
- *  @file     complex_any.h
- *
- *   Tests complex Anys
- *
+ *  @file complex_any.h
+ *   @brief Tests complex Anys
  *  @author  Aniruddha Gokhale
  *  @author Jeff Parsons
  *  @author Frank Buschmann
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_COMPLEX_ANY_H
 #define PARAM_TEST_COMPLEX_ANY_H
 
 #include "param_testC.h"
 
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
-//                        test complex Anys
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+/// test complex Anys
 class Test_Complex_Any
 {
 public:
-  /// ctor
   Test_Complex_Any ();
 
   /// dtor
@@ -33,7 +24,7 @@ public:
   int run_sii_test (Param_Test_ptr objref);
 
   /// return operation name
-  const char *opname () const;
+  char const *opname () const;
 
   /// set values for parameters
   int init_parameters (Param_Test_ptr objref);
@@ -73,8 +64,8 @@ private:
   CORBA::Any_var ret_;
 
   /// Compares the sequence extracted from in_ to one of the others.
-  CORBA::Boolean comp_engine (const CORBA::AnySeq *in_seq,
-                              const CORBA::AnySeq *comp_seq);
+  CORBA::Boolean comp_engine (CORBA::AnySeq const *in_seq,
+                              CORBA::AnySeq const *comp_seq);
 };
 
 #endif /* PARAM_TEST_COMPLEX_ANY_H */

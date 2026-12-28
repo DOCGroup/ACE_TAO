@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    component_svts.cpp
- *
- *  Visitor generating code for Components in the templated servant source.
- *
+ *  @file component_svts.cpp
+ *  @brief Visitor generating code for Components in the templated servant source.
  *  @author Marcel Smit
  */
-//=============================================================================
 
 #include "component.h"
 
@@ -26,9 +21,7 @@ be_visitor_component_svts::be_visitor_component_svts (be_visitor_context *ctx)
     }
 }
 
-be_visitor_component_svts::~be_visitor_component_svts ()
-{
-}
+be_visitor_component_svts::~be_visitor_component_svts () = default;
 
 int
 be_visitor_component_svts::visit_component (be_component *node)

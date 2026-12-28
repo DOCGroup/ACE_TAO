@@ -1,15 +1,11 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    receiver.h
+ *  @file receiver.h
  *
- *  This application receives data from a AV sender and writes it to
+ *  @brief This application receives data from a AV sender and writes it to
  *  a file.
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "Connection_Manager.h"
@@ -19,17 +15,19 @@
 
 /**
  * @class Signal_Handler
- TITLE
- * This class Handles the SIGINT signal through the Reactor.
- * Useful to gracefully release the process
+ * @brief Handles SIGINT through the Reactor to shut down gracefully.
  */
 class Signal_Handler : public ACE_Event_Handler
 {
 public:
   Signal_Handler ();
+  Signal_Handler (Signal_Handler const &) = delete;
+  Signal_Handler &operator= (Signal_Handler const &) = delete;
+  Signal_Handler (Signal_Handler &&) = delete;
+  Signal_Handler &operator= (Signal_Handler &&) = delete;
 
   /// Override this method to implement graceful shutdown.
-  int handle_signal(int signum, siginfo_t*,ucontext_t*);
+  int handle_signal (int signum, siginfo_t *, ucontext_t *) override;
 };
 
 /**
@@ -42,26 +40,28 @@ public:
 class Receiver_Callback : public TAO_AV_Callback
 {
 public:
-  //// Constructor.
   Receiver_Callback ();
+  Receiver_Callback (Receiver_Callback const &) = delete;
+  Receiver_Callback &operator= (Receiver_Callback const &) = delete;
+  Receiver_Callback (Receiver_Callback &&) = delete;
+  Receiver_Callback &operator= (Receiver_Callback &&) = delete;
 
-  /// Method that is called when there is data to be received from a
-  /// sender.
+  /// Receive a frame from a sender.
   int receive_frame (ACE_Message_Block *frame,
                      TAO_AV_frame_info *frame_info,
-                     const ACE_Addr &peer_address);
+                     ACE_Addr const &peer_address) override;
 
-  int handle_destroy ();
+  int handle_destroy () override;
 
   /// Accessor methods for the flowname of the callback.
   ACE_CString &flowname ();
-  void flowname (const ACE_CString &flowname);
+  void flowname (ACE_CString const &flowname);
 
 private:
   //// Keeping a count of the incoming frames.
   int frame_count_;
 
-  //// Flowname of the flow.
+  /// Flow name associated with this callback.
   ACE_CString flowname_;
 };
 
@@ -76,14 +76,14 @@ class Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 {
 public:
   /// Create a receiver application callback.
-  int get_callback (const char *flowname,
-                    TAO_AV_Callback *&callback);
+  int get_callback (char const *flowname,
+                    TAO_AV_Callback *&callback) override;
 
-  //// Called when a distributor tries to connect to the receiver
-  virtual CORBA::Boolean handle_connection_requested (AVStreams::flowSpec &the_spec);
+  /// Validate a connection request from a distributor.
+  CORBA::Boolean handle_connection_requested (AVStreams::flowSpec &the_spec) override;
 
 private:
-  //// Receiver application callback.
+  /// Receiver application callback.
   Receiver_Callback callback_;
 };
 
@@ -98,17 +98,18 @@ private:
 class Receiver
 {
 public:
-  //// Constructor
   Receiver ();
-
-  //// Destructor.
   virtual ~Receiver ();
+  Receiver (Receiver const &) = delete;
+  Receiver &operator= (Receiver const &) = delete;
+  Receiver (Receiver &&) = delete;
+  Receiver &operator= (Receiver &&) = delete;
 
-  //// Initialize data components.
+  /// Initialize receiver state and establish its stream.
   int init (int argc,
             ACE_TCHAR **argv);
 
-  //// Parse args.
+  /// Parse command-line arguments.
   int parse_args (int argc,
                   ACE_TCHAR **argv);
 
@@ -121,10 +122,10 @@ public:
   void shut_down ();
 
 protected:
-  //// Connection manager.
+  /// Connection manager.
   Connection_Manager connection_manager_;
 
-  //// The endpoint reactive strategy.
+  /// Endpoint reactive strategy.
   TAO_AV_Endpoint_Reactive_Strategy_B
   <Receiver_StreamEndPoint,TAO_VDev,AV_Null_MediaCtrl> reactive_strategy_;
 
@@ -132,7 +133,7 @@ protected:
   AVStreams::MMDevice_var mmdevice_obj_;
 
   //// Receiver MMDevice.
-  TAO_MMDevice *mmdevice_;
+  TAO_MMDevice *mmdevice_ {};
 
   //// The sender MMDevice
   AVStreams::MMDevice_var sender_mmdevice_;

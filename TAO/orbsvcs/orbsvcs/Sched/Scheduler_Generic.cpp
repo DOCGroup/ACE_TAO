@@ -1,15 +1,12 @@
-//=============================================================================
 /**
- *  @file    Scheduler_Generic.cpp
- *
+ *  @file Scheduler_Generic.cpp
  *  @author David Levine
  */
-//=============================================================================
-
 
 #include "ace/Sched_Params.h"
 
 #include "orbsvcs/Sched/Scheduler_Generic.h"
+#include <memory>
 #include "ace/OS_NS_stdio.h"
 
 
@@ -24,18 +21,13 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 // Structure for storing the RT_Info information for each task, per mode.
 struct Mode_Entry
 {
-  RtecScheduler::RT_Info *rt_info_;
-  u_long start_time_; // microseconds
-  u_long stop_time_;  // microseconds
+  RtecScheduler::RT_Info *rt_info_ = nullptr;
+  u_long start_time_ {}; // microseconds
+  u_long stop_time_ {};  // microseconds
 
-  Mode_Entry() :
-    rt_info_ (0),
-    start_time_ (0),
-    stop_time_ (0)
-  {
-  }
+  Mode_Entry () = default;
 
-  Mode_Entry(RtecScheduler::RT_Info *const rt_info,
+  Mode_Entry (RtecScheduler::RT_Info * const rt_info,
              const u_long start_time = 0,
              const u_long stop_time = 0) :
     rt_info_ (rt_info),
@@ -44,19 +36,9 @@ struct Mode_Entry
   {
   }
 
-  ~Mode_Entry () {}
+  ~Mode_Entry () = default;
 
-  Mode_Entry &operator= (const Mode_Entry &entry)
-  {
-    if (this != &entry)
-      {
-        rt_info_ = entry.rt_info_;
-        start_time_ = entry.start_time_;
-        stop_time_ = entry.stop_time_;
-      }
-
-    return *this;
-  }
+  Mode_Entry &operator= (const Mode_Entry &) = default;
 };
 
 
@@ -98,16 +80,16 @@ Scheduler::status_t
 Scheduler_Generic::lookup_rt_info (handle_t handle,
                                    RT_Info*& rtinfo)
 {
-  if (handle < 0 || (size_t) handle > task_entries_.size ())
+  if (handle < 0 || static_cast<size_t> (handle) > task_entries_.size ())
     {
       return ST_UNKNOWN_TASK;
     }
-  RT_Info*** entry;
+  RT_Info ***entry;
   ACE_Unbounded_Set_Iterator <RT_Info **> i (task_entries_);
   while (i.next (entry) != 0)
     {
       i.advance ();
-      RT_Info** array = *entry;
+      RT_Info **array = *entry;
       if (array[0]->handle == handle)
         {
           rtinfo = array[0];
@@ -118,13 +100,14 @@ Scheduler_Generic::lookup_rt_info (handle_t handle,
   return ST_UNKNOWN_TASK;
 }
 
+/// Obtains a Config_Info based on its priority.
 Scheduler::status_t
 Scheduler_Generic::lookup_config_info (Preemption_Priority priority,
                                        Config_Info* &config_info)
 {
   if (priority == config_info_.preemption_priority)
   {
-    config_info = &config_info_;
+    config_info = std::addressof (config_info_);
     return SUCCEEDED;
   }
   else
@@ -132,8 +115,6 @@ Scheduler_Generic::lookup_config_info (Preemption_Priority priority,
     return ST_UNKNOWN_PRIORITY;
   }
 }
-  // Obtains a Config_Info based on its priority.
-
 
 Scheduler::status_t
 Scheduler_Generic::register_task (RT_Info *rt_info [],
@@ -152,8 +133,10 @@ Scheduler_Generic::register_task (RT_Info *rt_info [],
           // assigned the same handle to the RT_Info for each of its modes
           for (u_int i = 1; i < number_of_modes; ++i)
             {
-              if (rt_info [i] != 0)
+              if (rt_info [i] != nullptr)
+              {
                 rt_info [i]->handle = handle;
+              }
             }
 
           if (number_of_modes > modes ())
@@ -166,9 +149,9 @@ Scheduler_Generic::register_task (RT_Info *rt_info [],
           if (output_level () >= 5)
             {
               ACE_OS::printf ("registered task \"%s\" with RT_Info starting "
-                              "at %p\n",
-                              (const char*)rt_info[0]->entry_point,
-                              rt_info[0]);
+                           "at %p\n",
+                           static_cast<char const *> (rt_info[0]->entry_point),
+                           rt_info[0]);
             }
         }
         break;
@@ -188,13 +171,12 @@ Scheduler_Generic::register_task (RT_Info *rt_info [],
   return ret;
 }
 
-
 void
 Scheduler_Generic::init (const int minimum_priority,
                           const int maximum_priority,
-                          const char *runtime_filename,
-                          const char *rt_info_filename,
-                          const char *timeline_filename)
+                          char const *runtime_filename,
+                          char const *rt_info_filename,
+                          char const *timeline_filename)
 {
   minimum_priority_ = minimum_priority;
   maximum_priority_ = maximum_priority;
@@ -203,7 +185,6 @@ Scheduler_Generic::init (const int minimum_priority,
   timeline_filename_ = timeline_filename;
   config_info_.thread_priority = minimum_priority_;
 }
-
 
 Scheduler::status_t
 Scheduler_Generic::schedule (ACE_Unbounded_Set<Scheduling_Anomaly *> &
@@ -228,7 +209,6 @@ Scheduler_Generic::schedule (ACE_Unbounded_Set<Scheduling_Anomaly *> &
   return status;
 }
 
-
 int
 Scheduler_Generic::priority (const handle_t /* handle */,
                              OS_Thread_Priority &priority,
@@ -242,14 +222,13 @@ Scheduler_Generic::priority (const handle_t /* handle */,
 
   if (output_level () >= 3)
     {
-      ACE_OS::printf ("preemption_prio %d: min %d, pri %d, min_pri %d\n",
-                      preemption_prio, minimum_priority_queue (),
-                      priority, minimum_priority_);
+      ACE_OS::printf ("preemption_prio %u: min %d, pri %d, min_pri %d\n",
+                   preemption_prio, minimum_priority_queue (),
+                   priority, minimum_priority_);
     }
 
   return 0;
 }
-
 
 void
 Scheduler_Generic::print_schedule ()

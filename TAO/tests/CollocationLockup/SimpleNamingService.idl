@@ -3,5 +3,4 @@ interface SimpleNamingService {
 
   void bind (in Object o);
   Object resolve ();
-
 };

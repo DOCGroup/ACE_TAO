@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   EC_MT_Dispatching.h
- *
+ *  @file EC_MT_Dispatching.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -37,7 +34,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTEvent_Serv_Export TAO_EC_MT_Dispatching : public TAO_EC_Dispatching
 {
 public:
-  /// Constructor
   /// It will create @a nthreads servicing threads...
   TAO_EC_MT_Dispatching (int nthreads,
                          int thread_creation_flags,
@@ -46,16 +42,16 @@ public:
                          TAO_EC_Queue_Full_Service_Object* queue_full_service_object_name);
 
   // = The EC_Dispatching methods.
-  virtual void activate ();
-  virtual void shutdown ();
+  virtual void activate () override;
+  virtual void shutdown () override;
   virtual void push (TAO_EC_ProxyPushSupplier* proxy,
                      RtecEventComm::PushConsumer_ptr consumer,
-                     const RtecEventComm::EventSet& event,
-                     TAO_EC_QOS_Info& qos_info);
+                     RtecEventComm::EventSet const & event,
+                     TAO_EC_QOS_Info& qos_info) override;
   virtual void push_nocopy (TAO_EC_ProxyPushSupplier* proxy,
                             RtecEventComm::PushConsumer_ptr consumer,
                             RtecEventComm::EventSet& event,
-                            TAO_EC_QOS_Info& qos_info);
+                            TAO_EC_QOS_Info& qos_info) override;
 
 private:
   /// Use our own thread manager.

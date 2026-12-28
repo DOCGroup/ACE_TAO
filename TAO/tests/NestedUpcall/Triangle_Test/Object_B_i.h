@@ -1,16 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Object_B_i.h
+ *  @file Object_B_i.h
  *
- *  This class implements the Object B of the
+ *  @brief This class implements the Object B of the
  *  Nested Upcalls - Triangle test.
  *
  *  @author Michael Kircher
  */
-//=============================================================================
-
-
 #ifndef OBJECT_B_IMPL_H
 #  define OBJECT_B_IMPL_H
 
@@ -19,20 +14,21 @@
 /**
  * @class Object_B_i
  *
- * @brief Implement the <Object_B> IDL interface.
+ * @brief Implement the @c Object_B IDL interface.
  */
 class Object_B_i : public POA_Object_B
 {
 public:
-  /// Constructor.
-  Object_B_i ();
+  Object_B_i () = default;
+  ~Object_B_i () override = default;
+  Object_B_i (Object_B_i const &) = delete;
+  Object_B_i (Object_B_i &&) = delete;
+  Object_B_i &operator= (Object_B_i const &) = delete;
+  Object_B_i &operator= (Object_B_i &&) = delete;
 
-  /// Destructor.
-  virtual ~Object_B_i ();
+  void foo (Object_A_ptr theObject_A_ptr) override;
 
-  virtual void foo(Object_A_ptr theObject_A_ptr);
-
-  virtual void shutdown ();
+  void shutdown () override;
 };
 
 #endif /* OBJECT_B_IMPL_H */

@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    ValueBoxDef_i.h
- *
- *  ValueBoxDef servant class.
- *
+ *  @file ValueBoxDef_i.h
+ *  @brief ValueBoxDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_VALUEBOXDEF_I_H
 #define TAO_VALUEBOXDEF_I_H
@@ -36,20 +28,18 @@ class TAO_IFRService_Export TAO_ValueBoxDef_i : public virtual TAO_TypedefDef_i
 {
 public:
 public:
-  /// Constructor
-  TAO_ValueBoxDef_i (TAO_Repository_i *repo);
+  explicit TAO_ValueBoxDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_ValueBoxDef_i ();
+  ~TAO_ValueBoxDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 
   /// From IDLType_i's pure virtual function.
-  virtual CORBA::TypeCode_ptr type ();
+  CORBA::TypeCode_ptr type () override;
 
   /// From IDLType_i's pure virtual function.
-  virtual CORBA::TypeCode_ptr type_i ();
+  CORBA::TypeCode_ptr type_i () override;
 
   virtual CORBA::IDLType_ptr original_type_def ();
 

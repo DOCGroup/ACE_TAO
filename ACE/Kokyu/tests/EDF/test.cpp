@@ -18,23 +18,27 @@ public:
     :Kokyu::Dispatch_Command(1),id_(i)
   {
   }
-  int execute();
+  MyCommand (MyCommand const &) = delete;
+  MyCommand (MyCommand &&) = delete;
+  MyCommand &operator= (MyCommand const &) = delete;
+  MyCommand &operator= (MyCommand &&) = delete;
+  int execute () override;
 
 private:
   int id_;
 };
 
-int MyCommand::execute()
+int MyCommand::execute ()
 {
-  ACE_hthread_t thr_handle;
+  ACE_hthread_t thr_handle {};
   ACE_Thread::self (thr_handle);
-  int prio;
+  int prio {};
 
   if (ACE_Thread::getprio (thr_handle, prio) == -1)
   {
     if (errno == ENOTSUP)
     {
-      ACE_DEBUG((LM_DEBUG,
+      ACE_DEBUG ((LM_DEBUG,
                  ACE_TEXT ("getprior not supported on this platform\n")
                ));
       return 0;
@@ -45,15 +49,15 @@ int MyCommand::execute()
                       -1);
   }
 
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%t|prio=%d) | command %d executed\n"),
-                prio, id_));
-    return 0;
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%t|prio=%d) | command %d executed\n"),
+              prio, id_));
+  return 0;
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR** argv)
+int ACE_TMAIN (int argc, ACE_TCHAR **argv)
 {
-  Kokyu::ConfigInfoSet config_info(3);
+  Kokyu::ConfigInfoSet config_info (3);
 
   int sched_policy=ACE_SCHED_FIFO;
 
@@ -62,29 +66,28 @@ int ACE_TMAIN (int argc, ACE_TCHAR** argv)
   if (parse_args (argc, argv) == -1)
     return 0;
 
-  if (ACE_OS::strcasecmp(sched_policy_str.c_str(), "fifo") == 0)
+  if (ACE_OS::strcasecmp (sched_policy_str.c_str (), "fifo") == 0)
     {
       sched_policy = ACE_SCHED_FIFO;
     }
-  else if (ACE_OS::strcasecmp(sched_policy_str.c_str(), "other") == 0)
+  else if (ACE_OS::strcasecmp (sched_policy_str.c_str (), "other") == 0)
     {
       sched_policy = ACE_SCHED_OTHER;
     }
-  else if (ACE_OS::strcasecmp(sched_policy_str.c_str(), "rr") == 0)
+  else if (ACE_OS::strcasecmp (sched_policy_str.c_str (), "rr") == 0)
     {
       sched_policy = ACE_SCHED_RR;
     }
 
   attrs.sched_policy (sched_policy);
 
-  Kokyu::Priority_t min_prio =
-    ACE_Sched_Params::priority_min (sched_policy);
+  Kokyu::Priority_t const min_prio = ACE_Sched_Params::priority_min (sched_policy);
 
   config_info[0].preemption_priority_ = 1;
   config_info[0].thread_priority_ = min_prio;
   config_info[0].dispatching_type_ = Kokyu::DEADLINE_DISPATCHING;
 
-  ACE_DEBUG ((LM_DEBUG, "before create_dispatcher\n" ));
+  ACE_DEBUG ((LM_DEBUG, "before create_dispatcher\n"));
 
   attrs.config_info_set_ = config_info;
   std::unique_ptr<Kokyu::Dispatcher>
@@ -97,7 +100,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR** argv)
   Kokyu::QoSDescriptor qos1, qos2, qos3;
 
   // Get the current time.
-  ACE_Time_Value current_time = ACE_OS::gettimeofday ();
+  ACE_Time_Value const current_time = ACE_OS::gettimeofday ();
 
   ACE_Time_Value deadline1, deadline2, deadline3;
 

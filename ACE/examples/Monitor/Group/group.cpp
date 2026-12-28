@@ -17,11 +17,10 @@ using namespace ACE_VERSIONED_NAMESPACE_NAME::ACE::Monitor_Control;
 class Monitor_Checker : public ACE_Task_Base
 {
 public:
-  int svc ()
+  int svc () override
   {
     /// Get an instance of the MC service singleton.
-    MC_ADMINMANAGER* mgr =
-      ACE_Dynamic_Service<Monitor_Admin_Manager>::instance ("MC_ADMINMANAGER");
+    MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<Monitor_Admin_Manager>::instance ("MC_ADMINMANAGER");
 
     ACE::Monitor_Control::Monitor_Base *cpu_monitor =
       mgr->admin ().monitor_point ("OS/Processor/CPULoad");
@@ -34,7 +33,7 @@ public:
 
     /// Query the monitor for its data every 2 seconds, and call the
     /// appropriate display function.
-    for (int i = 0; i < 10; ++i)
+    for (int i {}; i < 10; ++i)
       {
         ACE_OS::sleep (2);
 
@@ -85,7 +84,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
   /// Register the group as an auto-updated monitor point.
   MC_ADMINMANAGER* mgr =
     ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
-  bool good_add = mgr->admin ().monitor_point (group, ACE_Time_Value (2));
+  bool const good_add = mgr->admin ().monitor_point (group, ACE_Time_Value (2));
 
   if (!good_add)
     {
@@ -104,7 +103,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
        !i.done ();
        i.advance ())
     {
-      ACE_CString *item = 0;
+      ACE_CString *item {};
       i.next (item);
 
       cout << item->c_str () << endl;
@@ -122,26 +121,24 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
 
   char * str_array[5] = {0};
 
-  for (int i = 0; i < 10; ++i)
+  for (int i {}; i < 10; ++i)
     {
       ACE_OS::sleep (1);
 
-      /// Alternate between letting the CPU sleep and keeping it
-      /// busy.
+      // Alternate between letting the CPU sleep and keeping it busy.
       if (i % 2 == 0)
         {
           ACE_OS::sleep (1);
         }
       else
         {
-          for (unsigned long j = 0; j < 5050505; j++)
+          for (unsigned long j {}; j < 5050505; j++)
             {
               (void) ACE::gcd (2419233733UL, 567715713UL);
             }
         }
 
-      /// Allocate a large string in each of the first 5 loops,
-      /// free them in the last 5 loops.
+      // Allocate a large string in the first five loops and free it later.
       if (i < 5)
         {
           str_array[i] = new char[1024*1024*10];

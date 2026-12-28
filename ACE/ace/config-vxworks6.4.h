@@ -1,4 +1,3 @@
-//* -*- C++ -*- */
 // The following configuration file is designed to work for VxWorks
 // 6.4 platforms using one of these compilers:
 // 1) The GNU g++ compiler that is shipped with VxWorks 6.4
@@ -92,7 +91,6 @@
 #define ACE_HAS_CLOCK_SETTIME
 #define ACE_HAS_CONSISTENT_SIGNAL_PROTOTYPES
 #define ACE_HAS_DIRENT
-#define ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT
 #define ACE_HAS_MSG
 #define ACE_HAS_NONCONST_READV
 #define ACE_HAS_NONCONST_SELECT_TIMEVAL
@@ -200,7 +198,8 @@
   #if !defined (ACE_AS_STATIC_LIBS)
   #  define ACE_HAS_SVR4_DYNAMIC_LINKING
   #endif
-  #define ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R
+  #define ACE_HAS_2_PARAM_ASCTIME_R
+  #define ACE_HAS_2_PARAM_CTIME_R
   #define ACE_LACKS_REGEX_H
   #if defined ACE_HAS_PENTIUM
   // Bug to workaround VxWorks 6.4 x86
@@ -237,7 +236,8 @@
   #define ACE_LACKS_SYS_TIME_H
   #define ACE_LACKS_SYS_SELECT_H
   #define ACE_MKDIR_LACKS_MODE
-  #define ACE_HAS_SIZET_PTR_ASCTIME_R_AND_CTIME_R
+  #define ACE_HAS_3_PARAM_ASCTIME_R
+  #define ACE_HAS_3_PARAM_CTIME_R
   #define ACE_LACKS_SEARCH_H
   #define ACE_LACKS_SYSCONF
   #define ACE_LACKS_GETPPID

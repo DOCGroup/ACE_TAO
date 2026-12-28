@@ -1,13 +1,10 @@
 /**
  * @file Loopback_Pair.inl
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 
 ACE_INLINE
-Loopback_Pair::Loopback_Pair ()
-{
-}
+Loopback_Pair::Loopback_Pair () = default;
 
 ACE_INLINE Loopback_Supplier *
 Loopback_Pair::loopback_supplier () const

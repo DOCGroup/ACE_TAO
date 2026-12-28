@@ -8,22 +8,25 @@
 
 CORBA::String_var testIOR;
 
-//*************************************************************************
 class Task
   : public virtual IORTable::Locator,
     public virtual CORBA::LocalObject
 {
 public:
   Task (CORBA::ORB_ptr orb);
+  Task (Task const &) = delete;
+  Task (Task &&) = delete;
+  Task &operator= (Task const &) = delete;
+  Task &operator= (Task &&) = delete;
 
-  char * locate (const char *);
+  char *locate (char const *) override;
 
 private:
   CORBA::ORB_var orb_;
 };
 
 char *
-Task::locate (const char * id)
+Task::locate (char const *id)
 {
   CORBA::Object_var fwdObj = orb_->string_to_object(testIOR.in ());
   CORBA::String_var fwdString = orb_->object_to_string(fwdObj.in ());
@@ -42,36 +45,35 @@ Task::Task (CORBA::ORB_ptr orb)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                            1);
+        }
 
-      PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      Simple_Test_i *test_impl = 0;
+      Simple_Test_i *test_impl {};
       ACE_NEW_RETURN (test_impl,
                       Simple_Test_i (orb.in ()),
                       1);
       PortableServer::ServantBase_var owner_transfer (test_impl);
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (test_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (test_impl);
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
       simple::SimpleTest_T_var theServer =
         simple::SimpleTest_T::_narrow (object.in ());
@@ -81,18 +83,17 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       // Create task.
-      Task *task = 0;
+      Task *task {};
       ACE_NEW_RETURN (task,
                       Task (orb.in ()),
                       1);
-      IORTable::Locator_var iorloc_transfer (task);
+      IORTable::Locator_var const iorloc_transfer (task);
 
       // Resolve the IORTable and set the locator
       CORBA::Object_var iorTableObj =
         orb->resolve_initial_references("IORTable");
 
-      IORTable::Table_var local_ior_table =
-        IORTable::Table::_narrow (iorTableObj.in ());
+      IORTable::Table_var const local_ior_table = IORTable::Table::_narrow (iorTableObj.in ());
 
       local_ior_table->set_locator (task);
 
@@ -104,7 +105,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Server - Exception caught:");
       return 1;

@@ -17,9 +17,8 @@ ACE_TMAIN (int, ACE_TCHAR *argv[])
 #include "ace/UNIX_Addr.h"
 #include "CPP-connector.h"
 
-
-typedef Peer_Handler<ACE_LSOCK_STREAM> PEER_HANDLER;
-typedef IPC_Client<PEER_HANDLER, ACE_LSOCK_CONNECTOR> IPC_CLIENT;
+using PEER_HANDLER = Peer_Handler<ACE_LSOCK_STREAM>;
+using IPC_CLIENT = IPC_Client<PEER_HANDLER, ACE_LSOCK_CONNECTOR>;
 
 // ACE_LSOCK Client.
 
@@ -27,15 +26,17 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   // Perform Service_Config initializations
-  ACE_Service_Config daemon (argv[0]);
+  ACE_Service_Config const daemon (argv[0]);
 
   IPC_CLIENT peer_connector;
 
   if (peer_connector.init (argc, argv) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("%p\n"),
                        ACE_TEXT ("init")),
                       -1);
+  }
 
   return peer_connector.svc ();
 }

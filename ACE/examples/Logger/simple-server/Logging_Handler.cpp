@@ -25,8 +25,8 @@ Logging_Handler::peer ()
 }
 
 int
-Logging_Handler::handle_timeout (const ACE_Time_Value &,
-                                 const void *arg)
+Logging_Handler::handle_timeout (ACE_Time_Value const &,
+                                 void const *arg)
 {
 #if defined (ACE_NDEBUG)
   ACE_UNUSED_ARG (arg);
@@ -63,9 +63,7 @@ Logging_Handler::handle_input (ACE_HANDLE)
   ACE_CDR::Boolean byte_order;
   ACE_CDR::ULong length;
 
-  ssize_t count = ACE::recv_n (this->peer ().get_handle (),
-                               header->wr_ptr (),
-                               8);
+  ssize_t const count = ACE::recv_n (this->peer ().get_handle (), header->wr_ptr (), 8);
   switch (count)
     {
       // Handle shutdown and error cases.
@@ -145,7 +143,9 @@ Logging_Handler::open ()
   ACE_INET_Addr addr;
 
   if (this->cli_stream_.get_remote_addr (addr) == -1)
+  {
     return -1;
+  }
   else
     {
       ACE_OS::strncpy (this->host_name_,

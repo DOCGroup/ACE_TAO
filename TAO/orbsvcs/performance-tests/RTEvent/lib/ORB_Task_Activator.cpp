@@ -1,6 +1,5 @@
 /**
  * @file ORB_Task_Activator.cpp
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 
@@ -12,10 +11,12 @@
 
 ORB_Task_Activator::~ORB_Task_Activator ()
 {
-  if (this->task_ == 0)
+  if (this->task_ == nullptr)
+  {
     return;
+  }
   try{
-    (*this->task_)->shutdown (0);
-  } catch (const CORBA::Exception&) {
+    (*this->task_)->shutdown (false);
+  } catch (CORBA::Exception const&) {
   }
 }

@@ -1,6 +1,5 @@
 /**
  * @file Async_IOR_Table_Impl.cpp
- *
  * @author Phil Mesnier <mesnier_p@ociweb.com>
  */
 
@@ -11,24 +10,16 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Async_IOR_Table_Impl::TAO_Async_IOR_Table_Impl ()
-{
-}
-
-TAO_Async_IOR_Table_Impl::~TAO_Async_IOR_Table_Impl ()
-{
-}
-
 void
 TAO_Async_IOR_Table_Impl::async_find (::IORTable::Locate_ResponseHandler handler,
-                                      const char *object_key)
+                                      char const *object_key)
 {
   // We don't want the lock held during locate, so make it go out
   // of scope before then.
   {
     ACE_CString key (object_key);
     ACE_CString ior;
-    TAO_AMH_Locate_ResponseHandler_var rh = handler;
+    TAO_AMH_Locate_ResponseHandler_var const rh = handler;
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
     if (this->map_.find (key, ior) == 0)
       {
@@ -46,9 +37,9 @@ TAO_Async_IOR_Table_Impl::async_find (::IORTable::Locate_ResponseHandler handler
             try
               {
                 ior = this->locator_->locate (object_key);
-                rh->forward_ior (ior.c_str(), false);
+                rh->forward_ior (ior.c_str (), false);
               }
-            catch (const CORBA::Exception &ex)
+            catch (CORBA::Exception const &ex)
               {
                 rh->raise_excep (ex);
               }

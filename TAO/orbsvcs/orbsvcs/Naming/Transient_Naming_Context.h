@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Transient_Naming_Context.h
- *
+ *  @file Transient_Naming_Context.h
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_TRANSIENT_NAMING_CONTEXT_H
 #define TAO_TRANSIENT_NAMING_CONTEXT_H
@@ -20,7 +14,6 @@
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
-
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -36,16 +29,15 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Naming_Serv_Export TAO_Transient_Bindings_Map : public TAO_Bindings_Map
 {
 public:
-  /// Underlying data structure - typedef for ease of use.
-  typedef ACE_Hash_Map_Manager<TAO_ExtId, TAO_IntId, ACE_Null_Mutex> HASH_MAP;
+  /// Underlying data structure.
+  using HASH_MAP = ACE_Hash_Map_Manager<TAO_ExtId, TAO_IntId, ACE_Null_Mutex>;
 
-  /// Constructor.
   TAO_Transient_Bindings_Map (size_t hash_table_size);
 
-  /// Destructor.
-  virtual ~TAO_Transient_Bindings_Map ();
+  ~TAO_Transient_Bindings_Map () override;
 
-  // = Accessors.
+  /// @name Accessors
+  /// @{
 
   /// Get a reference to the underlying hash map.
   HASH_MAP &map ();
@@ -55,54 +47,53 @@ public:
 
   /// Return current number of entries (name bindings) in the
   /// underlying hash map.
-  virtual size_t current_size ();
+  size_t current_size () override;
 
-  // = Name bindings manipulation methods.
+  /// @}
+  /// @name Name bindings manipulation methods
+  /// @{
 
   /**
    * Add a binding with the specified parameters to the table.
    * Return 0 on success and -1 on failure, 1 if there already is a
-   * binding with <id> and <kind>.
+   * binding with @c id and @c kind.
    */
-  virtual int bind (const char *id,
-                    const char *kind,
+  int bind (char const *id,
+                    char const *kind,
                     CORBA::Object_ptr obj,
-                    CosNaming::BindingType type);
+                    CosNaming::BindingType type) override;
 
   /**
-   * Overwrite a binding containing <id> and <kind> (or create a new
+   * Overwrite a binding containing @c id and @c kind (or create a new
    * one if one doesn't exist) with the specified parameters.  Return
    * 0 or 1 on success.  Return -1 or -2 on failure. (-2 is returned
    * if the new and old bindings differ in type).
    */
-  virtual int rebind (const char *id,
-                      const char *kind,
+  int rebind (char const *id,
+                      char const *kind,
                       CORBA::Object_ptr obj,
-                      CosNaming::BindingType type);
+                      CosNaming::BindingType type) override;
 
   /**
-   * Remove a binding containing <id> and <kind> from the table.
+   * Remove a binding containing @c id and @c kind from the table.
    * Return 0 on success and -1 on failure.
    */
-  virtual int unbind (const char * id,
-                      const char * kind);
+  int unbind (char const *id, char const *kind) override;
 
   /**
-   * Find the binding containing <id> and <kind> in the table, and
+   * Find the binding containing @c id and @c kind in the table, and
    * pass binding's type and object back to the caller by reference.
-   * Return 0 on success and -1 on failure.  Note: a 'duplicated' object
-   * reference is assigned to <obj>, so the caller is responsible for
-   * its deallocation.
+   * Return 0 on success and -1 on failure.
+   * @note A duplicated object reference is assigned to @a obj, so the caller
+   * is responsible for its deallocation.
    */
-  virtual int find (const char * id,
-                    const char * kind,
-                    CORBA::Object_ptr & obj,
-                    CosNaming::BindingType &type);
+  int find (char const *id, char const *kind, CORBA::Object_ptr & obj, CosNaming::BindingType &type) override;
 
+  /// @}
 private:
-  /// Helper: factors common code from <bind> and <rebind>.
-  int shared_bind (const char *id,
-                   const char *kind,
+  /// Helper: factors common code from @c bind and @c rebind.
+  int shared_bind (char const *id,
+                   char const *kind,
                    CORBA::Object_ptr obj,
                    CosNaming::BindingType type,
                    int rebind);
@@ -127,49 +118,51 @@ private:
 class TAO_Naming_Serv_Export TAO_Transient_Naming_Context : public TAO_Hash_Naming_Context
 {
 public:
-  /// Underlying data structure - typedef for ease of use.
-  typedef TAO_Transient_Bindings_Map::HASH_MAP HASH_MAP;
+  /// Underlying data structure.
+  using HASH_MAP = TAO_Transient_Bindings_Map::HASH_MAP;
 
-  /// Constructor.
   TAO_Transient_Naming_Context (PortableServer::POA_ptr poa,
-                                const char *poa_id,
+                                char const *poa_id,
                                 size_t hash_table_size
                                 = ACE_DEFAULT_MAP_SIZE);
 
-  /// Destructor.
-  virtual ~TAO_Transient_Naming_Context ();
+  ~TAO_Transient_Naming_Context () override;
 
-  // = Utility methods.
+  /// @name Utility methods
+  /// @{
   /**
    * This utility method factors out the code needed to create a new
    * Transient Naming Context servant and activate it under the
    * specified POA with the specified id.  This function is static so
-   * that the code can be used, both from inside the class (e.g., <new_context>),
+   * that the code can be used, both from inside the class (e.g., @c new_context),
    * and from outside (e.g., Naming_Utils.cpp).
    */
   static CosNaming::NamingContext_ptr make_new_context (PortableServer::POA_ptr poa,
-                                                        const char *poa_id,
+                                                        char const *poa_id,
                                                         size_t context_size);
 
-  // = Methods not implemented in TAO_Hash_Naming_Context.
+  /// @}
+  /// @name Methods not implemented in TAO_Hash_Naming_Context
+  /// @{
 
   /**
    * This operation returns a new naming context implemented by the
    * same naming server in which the operation was invoked.  The
    * context is not bound.
    */
-  virtual CosNaming::NamingContext_ptr new_context ();
+  CosNaming::NamingContext_ptr new_context () override;
 
   /**
-   * Returns at most the requested number of bindings <how_many> in
-   * <bl>.  If the naming context contains additional bindings, they
+   * Returns at most the requested number of bindings @c how_many in
+   * @c bl.  If the naming context contains additional bindings, they
    * are returned with a BindingIterator.  In the naming context does
-   * not contain any additional bindings <bi> returned as null.
+   * not contain any additional bindings @c bi returned as null.
    */
-  virtual void list (CORBA::ULong how_many,
-                     CosNaming::BindingList_out &bl,
-                     CosNaming::BindingIterator_out &bi);
+  void list (CORBA::ULong how_many,
+             CosNaming::BindingList_out &bl,
+             CosNaming::BindingIterator_out &bi) override;
 
+  /// @}
 protected:
   /// Counter used for generation of POA ids for children Naming
   /// Contexts.

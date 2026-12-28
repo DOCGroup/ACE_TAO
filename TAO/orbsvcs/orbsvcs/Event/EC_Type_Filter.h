@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   EC_Type_Filter.h
- *
+ *  @file EC_Type_Filter.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -35,32 +32,31 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTEvent_Serv_Export TAO_EC_Type_Filter : public TAO_EC_Filter
 {
 public:
-  /// Constructor.
-  TAO_EC_Type_Filter (const RtecEventComm::EventHeader& header);
+  TAO_EC_Type_Filter (TAO_EC_Type_Filter const &) = delete;
+  TAO_EC_Type_Filter (TAO_EC_Type_Filter &&) = delete;
+  TAO_EC_Type_Filter& operator= (TAO_EC_Type_Filter const &) = delete;
+  TAO_EC_Type_Filter& operator= (TAO_EC_Type_Filter &&) = delete;
+  TAO_EC_Type_Filter (RtecEventComm::EventHeader const& header);
 
   // = The TAO_EC_Filter methods, please check the documentation in
   // TAO_EC_Filter.
-  virtual int filter (const RtecEventComm::EventSet& event,
-                      TAO_EC_QOS_Info& qos_info);
+  virtual int filter (RtecEventComm::EventSet const& event,
+                      TAO_EC_QOS_Info& qos_info) override;
   virtual int filter_nocopy (RtecEventComm::EventSet& event,
-                             TAO_EC_QOS_Info& qos_info);
-  virtual void push (const RtecEventComm::EventSet& event,
-                     TAO_EC_QOS_Info& qos_info);
+                             TAO_EC_QOS_Info& qos_info) override;
+  virtual void push (RtecEventComm::EventSet const& event,
+                     TAO_EC_QOS_Info& qos_info) override;
   virtual void push_nocopy (RtecEventComm::EventSet& event,
-                            TAO_EC_QOS_Info& qos_info);
-  virtual void clear ();
-  virtual CORBA::ULong max_event_size () const;
-  virtual int can_match (const RtecEventComm::EventHeader& header) const;
-  virtual int add_dependencies (const RtecEventComm::EventHeader& header,
-                                const TAO_EC_QOS_Info &qos_info);
+                            TAO_EC_QOS_Info& qos_info) override;
+  virtual void clear () override;
+  virtual CORBA::ULong max_event_size () const override;
+  virtual int can_match (RtecEventComm::EventHeader const& header) const override;
+  virtual int add_dependencies (RtecEventComm::EventHeader const& header,
+                                TAO_EC_QOS_Info const &qos_info) override;
 
 private:
-  TAO_EC_Type_Filter (const TAO_EC_Type_Filter&);
-  TAO_EC_Type_Filter& operator= (const TAO_EC_Type_Filter&);
-
   /// Filter an EventSet that contains more than one event.
-  int filter_set (const RtecEventComm::EventSet& event,
-                  TAO_EC_QOS_Info& qos_info);
+  int filter_set (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info);
 
 private:
   /// Encapsulate the type/source that we must match.

@@ -6,6 +6,7 @@
 #include "tao/ORB_Core.h"
 #include <iostream>
 #include <fstream>
+#include <memory>
 
 ACE_TString ior_output_file = ACE_TEXT ("test.ior");
 
@@ -15,14 +16,12 @@ MessengerServer::ShutdownMethod s_method = MessengerServer::s_client_call;
 int loop_iterations;
 int timeout;
 
-// Constructor.
 MessengerServer::MessengerServer (CORBA::ORB_ptr orb)
   : orb_(CORBA::ORB::_duplicate(orb))
   , monitor_(0)
 {
 }
 
-// Destructor.
 MessengerServer::~MessengerServer ()
 {
   if (monitor_ != 0)
@@ -43,7 +42,7 @@ void MessengerServer::run (int seconds)
 {
   std::cout << "Running the ORB event loop for " << seconds
        << " seconds..." << std::endl;
-  ACE_Time_Value tv ((long)seconds, 0);
+  ACE_Time_Value tv (static_cast<long> (seconds), 0);
   orb_->run (tv);
   std::cout << "Finished running the ORB." << std::endl;
 }
@@ -73,11 +72,11 @@ void MessengerServer::schedule_shutdown_timer (int seconds)
   MessengerShutdownTimer * timer = new MessengerShutdownTimer (orb_.in());
 
   // Schedule the timer to shutdown the ORB, with no repeat.
-  ACE_Time_Value tv ((long)seconds, 0);
+  ACE_Time_Value const tv (static_cast<long> (seconds), 0);
   std::cout << "Scheduling shutdown timer" << std::endl;
   orb_->orb_core ()->reactor ()->schedule_timer (
     timer, // handler : ACE_Event_Handler *
-    0,     // args : void *
+    nullptr, // args : void *
     tv     // relative timeout value : ACE_Time_Value &
     );
 }
@@ -95,7 +94,7 @@ void MessengerServer::shutdown_on_console_input ()
 int MessengerServer::parse_args (int argc, ACE_TCHAR* argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("xp:t:cr:o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
   {
@@ -139,16 +138,13 @@ int MessengerServer::parse_args (int argc, ACE_TCHAR* argv[])
   return 0;
 }
 
-
-// ------------------------------------------------------------------
 // main
-// ------------------------------------------------------------------
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     // Initialize the ORB.
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     // Create a MessengerServer object.
     MessengerServer * server = new MessengerServer (orb.in());
@@ -156,14 +152,16 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Parse arguments to determine how we should shutdown.
     if (server->parse_args (argc, argv) != 0)
+    {
       return 1;
+    }
 
     //Get reference to the RootPOA.
-    CORBA::Object_var obj = orb->resolve_initial_references( "RootPOA" );
-    PortableServer::POA_var poa = PortableServer::POA::_narrow( obj.in() );
+    CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
+    PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
     // Activate the POAManager.
-    PortableServer::POAManager_var mgr = poa->the_POAManager();
+    PortableServer::POAManager_var const mgr = poa->the_POAManager ();
     mgr->activate();
 
     // Create a servant.
@@ -171,10 +169,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Register the servant with the RootPOA, obtain its object
     // reference, stringify it, and write it to a file.
-    PortableServer::ObjectId_var oid =
-      poa->activate_object( &messenger_servant );
-    CORBA::Object_var messenger_obj = poa->id_to_reference( oid.in() );
-    CORBA::String_var str = orb->object_to_string( messenger_obj.in() );
+    PortableServer::ObjectId_var const oid = poa->activate_object (std::addressof (messenger_servant));
+    CORBA::Object_var const messenger_obj = poa->id_to_reference (oid.in ());
+    CORBA::String_var const str = orb->object_to_string (messenger_obj.in ());
     std::ofstream iorFile(ACE_TEXT_ALWAYS_CHAR (ior_output_file.c_str ()));
     iorFile << str.in() << std::endl;
     iorFile.close();
@@ -212,7 +209,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         break;
     }
   }
-  catch(const CORBA::Exception& ex) {
+  catch (CORBA::Exception const &ex) {
     std::cerr << "CORBA exception: " << ex << std::endl;
     return 1;
   }

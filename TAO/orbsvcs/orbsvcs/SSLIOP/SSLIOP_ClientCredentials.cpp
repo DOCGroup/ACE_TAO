@@ -8,13 +8,11 @@ TAO::SSLIOP::ClientCredentials::ClientCredentials (
   EVP_PKEY *evp,
   SSL * ssl)
   : SSLIOP_Credentials (cert, evp),
-    ssl_ (TAO::SSLIOP::OpenSSL_traits< ::SSL >::_duplicate (ssl))
+    ssl_ (TAO::SSLIOP::OpenSSL_traits<::SSL>::_duplicate (ssl))
 {
 }
 
-TAO::SSLIOP::ClientCredentials::~ClientCredentials ()
-{
-}
+TAO::SSLIOP::ClientCredentials::~ClientCredentials () = default;
 
 SecurityLevel3::CredentialsType
 TAO::SSLIOP::ClientCredentials::creds_type ()
@@ -82,12 +80,12 @@ TAO::SSLIOP::ClientCredentials::parent_credentials ()
 CORBA::Boolean
 TAO::SSLIOP::ClientCredentials::client_authentication ()
 {
-  // If the client presented no certificate (i.e. cert_.ptr() == 0),
+  // If the client presented no certificate (i.e. cert_.ptr() == nullptr),
   // the client was not authenticated.  Otherwise, verify the peer's
   // certificate.
 
   return
-    this->x509_.in () != 0
+    this->x509_.in () != nullptr
     && SSL_get_verify_result (this->ssl_.in ()) == X509_V_OK;
 }
 

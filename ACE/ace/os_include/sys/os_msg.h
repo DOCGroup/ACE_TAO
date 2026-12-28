@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_msg.h
- *
- *  XSI message queue structures
- *
+ *  @file os_msg.h
+ *  @brief XSI message queue structures
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_SYS_OS_MSG_H
 #define ACE_OS_INCLUDE_SYS_OS_MSG_H

@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Framework_Component_Test.h
- *
- *  Define class needed for generating templates.
- *
+ *  @file Framework_Component_Test.h
+ *  @brief Define class needed for generating templates.
  *  @author Don Hinton <dhinton@ieee.org>
  */
-//=============================================================================
-
 
 #ifndef ACE_TESTS_FRAMEWORK_COMPONENT_TEST_H
 #define ACE_TESTS_FRAMEWORK_COMPONENT_TEST_H

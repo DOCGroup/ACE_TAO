@@ -11,16 +11,17 @@
 #include "ace/Future.h"
 #include "ace/Activation_Queue.h"
 #include "ace/Condition_T.h"
+#include <memory>
 
 #define OUTSTANDING_REQUESTS 20
 
 // Listing 2 code/ch16
-class CompletionCallBack: public ACE_Future_Observer<ACE_CString*>
+class CompletionCallBack : public ACE_Future_Observer<ACE_CString *>
 {
 public:
-  virtual void update (const ACE_Future<ACE_CString*> & future)
+  void update (ACE_Future<ACE_CString *> const &future) override
   {
-    ACE_CString *result = 0;
+    ACE_CString *result {};
 
     // Block for the result.
     future.get (result);
@@ -33,7 +34,7 @@ public:
 class LongWork : public ACE_Method_Request
 {
 public:
-  virtual int call ()
+  int call () override
   {
     ACE_TRACE ("LongWork::call");
     ACE_DEBUG
@@ -42,7 +43,7 @@ public:
 
     char buf[1024];
     ACE_OS::strcpy (buf, "Completed assigned task\n");
-    ACE_CString *msg;
+    ACE_CString *msg {};
     ACE_NEW_RETURN
       (msg, ACE_CString (buf, ACE_OS::strlen (buf) + 1), -1);
     result_.set (msg);
@@ -61,14 +62,14 @@ public:
   }
 
 private:
-  ACE_Future<ACE_CString*> result_;
+  ACE_Future<ACE_CString *> result_;
 };
 // Listing 1
 
 class Exit : public ACE_Method_Request
 {
 public:
-  virtual int call ()
+  int call () override
   {
     ACE_TRACE ("Exit::call");
     return -1;
@@ -86,12 +87,16 @@ public:
 };
 
 // Listing 3 code/ch16
-class Worker: public ACE_Task<ACE_MT_SYNCH>
+class Worker : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
   Worker (IManager *manager)
-    : manager_(manager), queue_ (msg_queue ())
+    : manager_ (manager), queue_ (msg_queue ())
   { }
+  Worker (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker &operator= (Worker &&) = delete;
 
   int perform (ACE_Method_Request *req)
   {
@@ -99,19 +104,23 @@ public:
     return this->queue_.enqueue (req);
   }
 
-  virtual int svc ()
+  int svc () override
   {
     thread_id_ = ACE_Thread::self ();
     while (1)
       {
-        ACE_Method_Request *request = this->queue_.dequeue();
-        if (request == 0)
+        ACE_Method_Request *request = this->queue_.dequeue ();
+        if (request == nullptr)
+        {
           return -1;
+        }
 
         // Invoke the request
-        int result = request->call ();
+        int const result = request->call ();
         if (result == -1)
+        {
           break;
+        }
 
         // Return to work.
         this->manager_->return_to_work (this);
@@ -145,6 +154,10 @@ public:
   {
     ACE_TRACE ("Manager");
   }
+  Manager (Manager const &) = delete;
+  Manager (Manager &&) = delete;
+  Manager &operator= (Manager const &) = delete;
+  Manager &operator= (Manager &&) = delete;
 
   int perform (ACE_Method_Request *req)
   {
@@ -152,7 +165,7 @@ public:
     return this->queue_.enqueue (req);
   }
 
-  int svc ()
+  int svc () override
   {
     ACE_TRACE ("svc");
 
@@ -163,19 +176,19 @@ public:
 
     while (!done ())
       {
-        ACE_Time_Value tv ((long)MAX_TIMEOUT);
-        tv += ACE_OS::time (0);
+        ACE_Time_Value tv (static_cast<long> (MAX_TIMEOUT));
+        tv += ACE_OS::time (nullptr);
 
         // Get the next message
-        ACE_Method_Request *request = this->queue_.dequeue (&tv);
-        if (request == 0)
+        ACE_Method_Request *request = this->queue_.dequeue (std::addressof (tv));
+        if (request == nullptr)
           {
             shut_down ();
             break;
           }
 
         // Choose a worker.
-        Worker *worker = choose_worker ();
+        Worker *const worker = choose_worker ();
 
         // Ask the worker to do the job.
         worker->perform (request);
@@ -186,7 +199,7 @@ public:
 
   int shut_down ();
 
-  virtual int return_to_work (Worker *worker)
+  int return_to_work (Worker *worker) override
   {
     ACE_GUARD_RETURN
       (ACE_Thread_Mutex, worker_mon, this->workers_lock_, -1);
@@ -202,12 +215,14 @@ private:
   Worker *choose_worker ()
   {
     ACE_GUARD_RETURN
-      (ACE_Thread_Mutex, worker_mon, this->workers_lock_, 0)
+      (ACE_Thread_Mutex, worker_mon, this->workers_lock_, nullptr)
 
       while (this->workers_.is_empty ())
-        workers_cond_.wait ();
+        {
+          workers_cond_.wait ();
+        }
 
-    Worker *worker = 0;
+    Worker *worker {};
     this->workers_.dequeue_head (worker);
     return worker;
   }
@@ -216,7 +231,7 @@ private:
   {
     ACE_GUARD_RETURN
       (ACE_Thread_Mutex, worker_mon, this->workers_lock_, -1);
-    for (int i = 0; i < POOL_SIZE; i++)
+    for (int i = 0; i < POOL_SIZE; ++i)
       {
         Worker *worker;
         ACE_NEW_RETURN (worker, Worker (this), -1);
@@ -250,17 +265,17 @@ int
 Manager::shut_down ()
 {
   ACE_TRACE ("Manager::shut_down");
-  ACE_Unbounded_Queue<Worker* >::ITERATOR iter = this->workers_.begin ();
-  Worker **worker_ptr = 0;
+  ACE_Unbounded_Queue<Worker *>::ITERATOR iter = this->workers_.begin ();
+  Worker **worker_ptr {};
   do
     {
       iter.next (worker_ptr);
-      Worker *worker = (*worker_ptr);
+      Worker * const worker = (*worker_ptr);
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Attempting shutdown of %d\n"),
                   thread_id (worker)));
 
-      Exit *req;
-      ACE_NEW_RETURN (req, Exit(), -1);
+      Exit *req {};
+      ACE_NEW_RETURN (req, Exit (), -1);
 
       // Send the hangup message
       worker->perform (req);
@@ -294,9 +309,9 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   // Wait for a few seconds every time you send a message.
   CompletionCallBack cb;
   LongWork workArray[OUTSTANDING_REQUESTS];
-  for (int i = 0; i < OUTSTANDING_REQUESTS; i++)
+  for (int i = 0; i < OUTSTANDING_REQUESTS; ++i)
     {
-      workArray[i].attach (&cb);
+      workArray[i].attach (std::addressof (cb));
       ACE_OS::sleep (tv);
       tp.perform (&workArray[i]);
     }

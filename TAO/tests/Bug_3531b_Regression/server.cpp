@@ -36,7 +36,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("d"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -61,7 +61,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Command: public ACE_Message_Block
 {
 public:
-  virtual int execute (Worker*) = 0;
+  virtual int execute (Worker *) = 0;
 };
 
 
@@ -75,10 +75,14 @@ public:
   Worker ()
     : shutdown_ (false)
   {}
+  Worker (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker &operator= (Worker &&) = delete;
 
-  virtual int svc ();
-  virtual int close (u_long = 0);
-  virtual int put (ACE_Message_Block * mblk, ACE_Time_Value * tv = 0);
+  int svc () override;
+  int close (u_long = 0) override;
+  int put (ACE_Message_Block *mblk, ACE_Time_Value *tv = nullptr) override;
   int process_cmd ();
   void shutdown (bool do_shutdown);
   bool shutdown ();
@@ -87,29 +91,33 @@ private:
   bool shutdown_;
 };
 
-ACE_TSS<Worker> *workers_p = 0;
+ACE_TSS<Worker> *workers_p = nullptr;
 #define workers (*workers_p)
 
 int Worker::svc ()
 {
   if (debug)
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Worker thread starting up.\n")));
+  }
   // Register this worker
   workers.ts_object (const_cast<Worker*> (this));
-  int retval = 0;
+  int retval {};
   while (!shutdown_ && retval != -1)
     {
       retval = this->process_cmd ();
     }
   if (debug)
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Worker thread shutting down.\n")));
+  }
   return retval;
 }
 
 int Worker::close (u_long)
 {
   // de-register this worker, otherwise the ACE_TSS will try to destroy it
-  workers.ts_object (0);
+  workers.ts_object (nullptr);
   return 0;
 }
 
@@ -120,17 +128,19 @@ int Worker::put (ACE_Message_Block * mblk, ACE_Time_Value * tv)
 
 int Worker::process_cmd ()
 {
-  ACE_Message_Block *mb = 0;
-  if (this->getq (mb, 0) == -1)
+  ACE_Message_Block *mb {};
+  if (this->getq (mb, nullptr) == -1)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Error calling getq: $!\n")));
       // Strangely, message queues return this instead of ETIME
       if (errno == EWOULDBLOCK || errno == ESHUTDOWN)
+      {
         return 0;
+      }
       return -1;
     }
-  Command* cmd = dynamic_cast <Command*> (mb);
-  ACE_ASSERT (cmd != 0);
+  Command *const cmd = dynamic_cast<Command *> (mb);
+  ACE_ASSERT (cmd != nullptr);
   cmd->execute (this);
   cmd->release ();
   return 0;
@@ -150,19 +160,20 @@ class Test_Reactor: public ACE_TP_Reactor
 {
 public:
   Test_Reactor (size_t max_number_of_handles,
-                  bool restart = false,
-                  ACE_Sig_Handler *sh = 0,
-                  ACE_Timer_Queue *tq = 0,
-                  bool mask_signals = true,
-                  int s_queue = ACE_Select_Reactor_Token::FIFO)
-  : ACE_TP_Reactor(max_number_of_handles, restart, sh, tq, mask_signals, s_queue) {}
-
+                bool restart = false,
+                ACE_Sig_Handler *sh = nullptr,
+                ACE_Timer_Queue *tq = nullptr,
+                bool mask_signals = true,
+                int s_queue = ACE_Select_Reactor_Token::FIFO)
+    : ACE_TP_Reactor (max_number_of_handles, restart, sh, tq, mask_signals, s_queue) {}
 
   // This is the method that the Leader_Follower object calls.
-  virtual int handle_events (ACE_Time_Value * = 0)
+  int handle_events (ACE_Time_Value * = nullptr) override
   {
     if (TAO_debug_level > 10)
+    {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing Test_Reactor::handle_events\n")));
+    }
     // This is called by client leader threads.  Note, the loop here
     // glosses over the fact that the Leader_Follower code does not
     // work quite the way we want it to.  Namely, this logic:
@@ -181,13 +192,13 @@ public:
     // give the leader follower multiple chances to hand off to an
     // event loop thread.  This is not ideal but it will have to do
     // until the leader follower code is fixed (if possible)
-    while (!workers->shutdown())
+    while (!workers->shutdown ())
       // call this thread's (worker's) process_cmd method
       workers->process_cmd ();
     return 0;
   };
 
-  virtual int handle_events (ACE_Time_Value &)
+  int handle_events (ACE_Time_Value &) override
   {
     return this->handle_events ();
   }
@@ -201,17 +212,17 @@ public:
   Test_Resource_Factory ()
   {}
 
-  virtual ACE_Reactor_Impl* allocate_reactor_impl () const
+  ACE_Reactor_Impl *allocate_reactor_impl () const override
   {
-    ACE_Reactor_Impl *impl = 0;
+    ACE_Reactor_Impl *impl {};
     ACE_NEW_RETURN (impl,
                     Test_Reactor (ACE::max_handles (),
                                     1,
-                                    (ACE_Sig_Handler*)0,
-                                    (ACE_Timer_Queue*)0,
+                                    nullptr,
+                                    nullptr,
                                     this->reactor_mask_signals_,
                                     ACE_Select_Reactor_Token::LIFO),
-                    0);
+                    nullptr);
     return impl;
   }
 
@@ -243,32 +254,36 @@ public:
   void complete_event (TAO_Leader_Follower &lf)
   {
     if (debug)
+    {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Completing event\n")));
+    }
     this->state_changed (TAO_LF_Event::LFS_SUCCESS, lf);
   }
 
 protected:
-  virtual bool successful_i () const
+  bool successful_i () const override
   {
     return this->state_ == TAO_LF_Event::LFS_SUCCESS;
   }
 
-  virtual bool error_detected_i () const
+  bool error_detected_i () const override
   {
     return (this->state_ == TAO_LF_Event::LFS_FAILURE
             || this->state_ == TAO_LF_Event::LFS_TIMEOUT
             || this->state_ == TAO_LF_Event::LFS_CONNECTION_CLOSED);
   }
-  virtual void state_changed_i (LFS_STATE new_state)
+  void state_changed_i (LFS_STATE new_state) override
   {
     this->state_ = new_state;
   }
 
-  virtual bool is_state_final () const
+  bool is_state_final () const override
   {
     if (this->state_ == TAO_LF_Event::LFS_TIMEOUT ||
         this->state_ == TAO_LF_Event::LFS_FAILURE)
+    {
       return true;
+    }
     return false;
   }
 };
@@ -281,51 +296,51 @@ public:
     : TAO_Transport (tag, orb_core)
   {}
 
-  virtual int send_message (TAO_OutputCDR &,
-                            TAO_Stub * = 0,
-                            TAO_ServerRequest * = 0,
-                            TAO_Message_Semantics  = TAO_Message_Semantics (),
-                            ACE_Time_Value * = 0)
+  int send_message (TAO_OutputCDR &,
+                    TAO_Stub * = nullptr,
+                    TAO_ServerRequest * = nullptr,
+                    TAO_Message_Semantics = TAO_Message_Semantics (),
+                    ACE_Time_Value * = nullptr) override
   {
     return 0;
   }
 
-  virtual ssize_t send (iovec *, int ,
-                        size_t &,
-                        const ACE_Time_Value * = 0)
+  ssize_t send (iovec *, int,
+                size_t &,
+                ACE_Time_Value const * = nullptr) override
   {
     return 0;
   }
 
-  virtual ssize_t recv (char *,
-                        size_t,
-                        const ACE_Time_Value * = 0)
+  ssize_t recv (char *,
+                size_t,
+                ACE_Time_Value const * = nullptr) override
   {
     return 0;
   }
 
-  virtual int messaging_init (CORBA::Octet,
-                              CORBA::Octet)
+  int messaging_init (CORBA::Octet,
+                      CORBA::Octet)
   {
     return 0;
   }
 
-  virtual ACE_Event_Handler * event_handler_i ()
+  ACE_Event_Handler *event_handler_i () override
   {
-    return 0;
+    return nullptr;
   }
 
 protected:
-  virtual TAO_Connection_Handler * connection_handler_i ()
+  TAO_Connection_Handler *connection_handler_i () override
   {
-    return 0;
+    return nullptr;
   }
 
-  virtual int send_request (TAO_Stub *,
+  int send_request (TAO_Stub *,
                             TAO_ORB_Core *,
                             TAO_OutputCDR &,
                             TAO_Message_Semantics,
-                            ACE_Time_Value *)
+                            ACE_Time_Value *) override
   {
     return 0;
   }
@@ -334,10 +349,12 @@ protected:
 class Shutdown: public Command
 {
 public:
-  virtual int execute (Worker* worker)
+  int execute (Worker *worker) override
   {
     if (debug)
+    {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Shutdown cmd\n")));
+    }
     worker->shutdown (true);
     return 0;
   }
@@ -346,49 +363,48 @@ public:
 class TSS_Assert: public Command
 {
 public:
-  TSS_Assert (TAO_ORB_Core* orb_core,
-              int elt_count,
-              int clt_count,
-              bool leader_available)
+  TSS_Assert (TAO_ORB_Core *orb_core, int elt_count, int clt_count, bool leader_available)
     : orb_core_ (orb_core),
       elt_count_ (elt_count),
       clt_count_ (clt_count),
       leader_available_ (leader_available)
   {}
 
-  virtual int execute (Worker*)
+  int execute (Worker *) override
   {
     if (debug)
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing TSS_Assert(%d,%d,%d) cmd\n"),
-                  elt_count_, clt_count_, leader_available_));
+      {
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing TSS_Assert(%d,%d,%d) cmd\n"),
+                    elt_count_, clt_count_, leader_available_));
+      }
     TAO_Leader_Follower &leader_follower = orb_core_->leader_follower ();
-    TAO_ORB_Core_TSS_Resources* tss = orb_core_->get_tss_resources ();
+    TAO_ORB_Core_TSS_Resources *const tss = orb_core_->get_tss_resources ();
     TSS_ASSERT (tss, leader_follower,
                 elt_count_, clt_count_, leader_available_);
     return 0;
   }
 private:
   TAO_ORB_Core*        orb_core_;
-  const int            elt_count_;
-  const int            clt_count_;
-  const bool           leader_available_;
+  int const elt_count_;
+  int const clt_count_;
+  bool const leader_available_;
 };
 
 class Wait_For_Event: public Command
 {
 public:
-  Wait_For_Event (Test_LF_Event& event,
-                  Test_Transport& transport,
-                  TAO_Leader_Follower& lf)
+  Wait_For_Event (Test_LF_Event &event, Test_Transport &transport, TAO_Leader_Follower &lf)
     : event_ (event),
       transport_ (transport),
       lf_ (lf)
   {}
-  virtual int execute (Worker*)
+  int execute (Worker *) override
   {
     if (debug)
+    {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing Wait_For_Event cmd\n")));
-    int retval = lf_.wait_for_event (&event_, &transport_, 0);
+    }
+    int const retval = lf_.wait_for_event (&event_, &transport_, nullptr);
     // The worker has probably been shutdown in order for the client
     // leader event loop to exit - reactivate the worker so it from
     // process msgs once we return
@@ -396,9 +412,9 @@ public:
     return retval;
   }
 private:
-  Test_LF_Event&       event_;
-  Test_Transport&      transport_;
-  TAO_Leader_Follower& lf_;
+  Test_LF_Event &event_;
+  Test_Transport &transport_;
+  TAO_Leader_Follower &lf_;
 };
 
 class Cond_Signal: public Command
@@ -410,29 +426,33 @@ public:
       ref_count_ (2)
   {}
 
-  virtual int execute (Worker*)
+  int execute (Worker *) override
   {
     if (debug)
+    {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing Cond_Signal cmd\n")));
-    ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard ,this->cond_.mutex (), 0);
+    }
+    ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->cond_.mutex (), 0);
     return this->cond_.signal ();
   }
-  TAO_SYNCH_MUTEX& lock ()
+  TAO_SYNCH_MUTEX &lock ()
   {
     return lock_;
   }
-  ACE_Condition_Thread_Mutex& cond ()
+  ACE_Condition_Thread_Mutex &cond ()
   {
     return cond_;
   }
-  virtual ACE_Message_Block *release ()
+  ACE_Message_Block *release () override
   {
     // we need to only release once both the main and worker thread
     // are done with this object - each signals this by calling this
     // method
     --this->ref_count_;
     if (this->ref_count_ == 0)
+    {
       return ACE_Message_Block::release ();
+    }
     return this;
   }
 
@@ -445,17 +465,18 @@ private:
 class Event_Loop_Thread: public Command
 {
 public:
-  Event_Loop_Thread(TAO_Leader_Follower& lf,
-                    TAO_LF_Strategy& lf_strategy)
+  Event_Loop_Thread (TAO_Leader_Follower &lf, TAO_LF_Strategy &lf_strategy)
     : lf_ (lf), lf_strategy_ (lf_strategy)
   {}
 
-  virtual int execute (Worker* worker)
+  int execute (Worker *worker) override
   {
     if (debug)
+    {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing Event_Loop_Thread cmd\n")));
-    TAO_LF_Event_Loop_Thread_Helper elt (lf_, lf_strategy_, 0);
-    while (!worker->shutdown())
+    }
+    TAO_LF_Event_Loop_Thread_Helper elt (lf_, lf_strategy_, nullptr);
+    while (!worker->shutdown ())
       worker->process_cmd ();
     // The worker has been shutdown in order for this event loop
     // thread to exit - reactivate the worker so it from process msgs
@@ -464,8 +485,8 @@ public:
     return 0;
   }
 private:
-  TAO_Leader_Follower& lf_;
-  TAO_LF_Strategy&     lf_strategy_;
+  TAO_Leader_Follower &lf_;
+  TAO_LF_Strategy &lf_strategy_;
 };
 
 class Set_Upcall_Thread: public Command
@@ -475,29 +496,30 @@ public:
     : lf_ (lf)
   {}
 
-  virtual int execute (Worker*)
+  int execute (Worker *) override
   {
     if (debug)
+    {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing Set_Upcall_Thread cmd\n")));
+    }
     lf_.set_upcall_thread ();
     return 0;
   }
 
 private:
-  TAO_Leader_Follower& lf_;
+  TAO_Leader_Follower &lf_;
 };
 
-void synch_with_worker (Worker& worker)
+void synch_with_worker (Worker &worker)
 {
-  // This object is released by the worker thread after it has
-  // executed the cmd
-  Cond_Signal* cond = new Cond_Signal;
+  // The command is shared by this thread and the worker; its reference count tracks both lifetimes.
+  Cond_Signal *const cond = new Cond_Signal;
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, guard, cond->lock ());
     worker.put (cond);
     ACE_Time_Value tv (1, 0);
     tv += ACE_OS::gettimeofday ();
-    TEST_ASSERT ((cond->cond ().wait (&tv) == 0));
+    TEST_ASSERT ((cond->cond ().wait (std::addressof (tv)) == 0));
   }
 }
 
@@ -506,7 +528,7 @@ void Test_1 (TAO_ORB_Core* orb_core)
 {
   TAO_LF_Strategy &lf_strategy = orb_core->lf_strategy ();
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
-  TAO_ORB_Core_TSS_Resources* tss = orb_core->get_tss_resources ();
+  TAO_ORB_Core_TSS_Resources *const tss = orb_core->get_tss_resources ();
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("==========\n")));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TEST #1 - Simple Event Loop call\n")));
@@ -528,7 +550,7 @@ void Test_2 (TAO_ORB_Core* orb_core)
 {
   TAO_LF_Strategy &lf_strategy = orb_core->lf_strategy ();
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
-  TAO_ORB_Core_TSS_Resources* tss = orb_core->get_tss_resources ();
+  TAO_ORB_Core_TSS_Resources *const tss = orb_core->get_tss_resources ();
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("==========\n")));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TEST #2 - 2 nested Event Loop calls\n")));
 
@@ -556,7 +578,7 @@ void Test_3 (TAO_ORB_Core* orb_core)
 {
   TAO_LF_Strategy &lf_strategy = orb_core->lf_strategy ();
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
-  TAO_ORB_Core_TSS_Resources* tss = orb_core->get_tss_resources ();
+  TAO_ORB_Core_TSS_Resources *const tss = orb_core->get_tss_resources ();
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("==========\n")));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TEST #3 - 2 nested Event Loop calls with set_upcall_thread\n")));
 
@@ -1049,26 +1071,27 @@ void Test_10 (TAO_ORB_Core* orb_core )
   wrk1.wait ();
 }
 
-
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   // scope TSS holder within main scope
   // so we're certain it gets destroyed before the
   // ACE object manager
-  ACE_TSS<Worker> workers_;
+  ACE_TSS<Worker> workers_ {};
   // provide global access
   workers_p = &workers_;
 
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // Make sure the reactor is initialised in the leader_follower
-      ACE_Reactor* reactor = orb->orb_core ()->leader_follower ().reactor ();
-      TEST_ASSERT ((reactor != 0));
+      ACE_Reactor *const reactor = orb->orb_core ()->leader_follower ().reactor ();
+      TEST_ASSERT ((reactor != nullptr));
 
       // Ready to go
       Test_1 (orb->orb_core ());
@@ -1087,7 +1110,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // cleanup
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -1099,7 +1122,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 #else
 
 int
-ACE_TMAIN(int /*argc*/, ACE_TCHAR * /*argv*/ [])
+ACE_TMAIN (int /*argc*/, ACE_TCHAR * /*argv*/ [])
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("This test only makes sense in an MT build.\n")));
 
@@ -1107,5 +1130,3 @@ ACE_TMAIN(int /*argc*/, ACE_TCHAR * /*argv*/ [])
 }
 
 #endif // !ACE_HAS_THREADS
-
-// ****************************************************************

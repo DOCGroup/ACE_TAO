@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Vector_Test.cpp
- *
- *   This is a simple test of the ACE_Vector class and its iterators.
- *
+ *  @file Vector_Test.cpp
+ *   @brief This is a simple test of the ACE_Vector class and its iterators.
  *  @author Gonzalo A. Diethelm <gonzalo.diethelm@aditiva.com> and Karl-Heinz Wind <wind@itq.de>
  */
-//=============================================================================
 
 #include <algorithm>
 
@@ -19,12 +14,12 @@ using DATA = size_t;
 using VECTOR = ACE_Vector<DATA>;
 using ITERATOR = ACE_Vector<DATA>::Iterator;
 
-const size_t TOP = 100;
-const size_t LEFT = 10;
-const size_t RESIZE = 20;
+size_t const TOP = 100;
+size_t const LEFT = 10;
+size_t const RESIZE = 20;
 
-const size_t FILLER1 = 1;
-const size_t FILLER2 = 2;
+size_t const FILLER1 = 1;
+size_t const FILLER2 = 2;
 
 int run_main (int, ACE_TCHAR *[])
 {
@@ -34,7 +29,9 @@ int run_main (int, ACE_TCHAR *[])
   size_t i;
 
   for (i = 0; i < TOP; ++i)
-    vector.push_back (i);
+    {
+      vector.push_back (i);
+    }
 
   ACE_TEST_ASSERT (vector.size () == TOP);
   ACE_DEBUG ((LM_DEBUG,
@@ -42,29 +39,39 @@ int run_main (int, ACE_TCHAR *[])
               vector.size ()));
 
   for (i = 0; i < TOP; ++i)
-    ACE_TEST_ASSERT (vector[i] == i);
+    {
+      ACE_TEST_ASSERT (vector[i] == i);
+    }
 
   // Test to be sure the iterator gets the correct count and entries.
   ITERATOR iter (vector);
-  DATA *p_item = nullptr ;
+  DATA *p_item {} ;
   size_t iter_count = 0;
   while (!iter.done ())
     {
       if (iter.next (p_item) == 0)
-        ACE_ERROR ((LM_ERROR, ACE_TEXT ("Fail to get value on iter pass %d\n"),
-                    iter_count));
+        {
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("Fail to get value on iter pass %d\n"),
+                      iter_count));
+        }
       if (*p_item != iter_count)
-        ACE_ERROR ((LM_ERROR, ACE_TEXT ("Iter pass %d got %d\n"),
-                    iter_count, *p_item));
-      iter_count++;
+        {
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("Iter pass %d got %d\n"),
+                      iter_count, *p_item));
+        }
+      ++iter_count;
       iter.advance();
     }
   if (iter_count != TOP)
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("Iterated %d elements; expected %d\n"),
-                iter_count, TOP));
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Iterated %d elements; expected %d\n"),
+                  iter_count, TOP));
+    }
 
   for (i = 0; i < (TOP - LEFT); ++i)
-    vector.pop_back ();
+    {
+      vector.pop_back ();
+    }
 
   ACE_TEST_ASSERT (vector.size () == LEFT);
   ACE_DEBUG ((LM_DEBUG,
@@ -110,7 +117,7 @@ int run_main (int, ACE_TCHAR *[])
   VECTOR vector2;
 
   // should be around 32
-  size_t boundary = vector2.capacity ();
+  size_t const boundary = vector2.capacity ();
 
   // we fill everything up with 1
   // 1, 1, 1, 1, 1, 1, 1, 1,
@@ -118,7 +125,9 @@ int run_main (int, ACE_TCHAR *[])
   // 1, 1, 1, 1, 1, 1, 1, 1,
   // 1, 1, 1, 1, 1, 1, 1, 1,
   for (i = 0; i < boundary; ++i)
-    vector2.push_back (FILLER1);
+    {
+      vector2.push_back (FILLER1);
+    }
 
   // we throw almost everything away.
   vector2.resize (1, 0);
@@ -130,12 +139,16 @@ int run_main (int, ACE_TCHAR *[])
   // 2, 2, 2, 2, 2, 2, 2, 2,
   // 2,
   for (i = 0; i < boundary; ++i)
-    vector2.push_back (FILLER2);
+    {
+      vector2.push_back (FILLER2);
+    }
 
   // now we check the result
   ACE_TEST_ASSERT (vector2[0] == FILLER1);
   for (i = 0; i < boundary; ++i)
-    ACE_TEST_ASSERT (vector2[i+1] == FILLER2);
+    {
+      ACE_TEST_ASSERT (vector2[i+1] == FILLER2);
+    }
 
   VECTOR v1;
   VECTOR v2;
@@ -144,28 +157,36 @@ int run_main (int, ACE_TCHAR *[])
   v1.push_back (2);
   v2.push_back (2);
   if (v1 != v2)
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("Inequality test failed!\n")));
+  }
   if (!(v1 == v2))
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("Equality test failed!\n")));
+  }
 
   v1.push_back (3);
   if (v1.size () != 3)
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("v1's size should be 3\n")));
+  }
 
   v1.swap (v2);
   if (v2.size () != 3)
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("v2's size should be 3\n")));
+  }
 
   // Assert that vector standard iterators work
   {
     VECTOR vector;
-    const size_t size = 200;
-    const size_t offset = 5;
+    size_t const size = 200;
+    size_t const offset = 5;
 
     ACE_TEST_ASSERT (vector.begin () == vector.end ());
 
     size_t i;
-    for (i = 0; i < size; i++)
+    for (i = 0; i < size; ++i)
       {
         vector.push_back (i + offset);
       }
@@ -188,5 +209,4 @@ int run_main (int, ACE_TCHAR *[])
 
   return 0;
 }
-
 

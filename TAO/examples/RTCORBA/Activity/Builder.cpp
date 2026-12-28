@@ -6,27 +6,25 @@
 #include "Thread_Task.h"
 #include "Activity.h"
 
-Builder::Builder()
-  :poa_count_ (0),
+Builder::Builder ()
+  : poa_count_ {},
    poa_list_ (0),
    task_count_ (0),
    task_list_ (0),
    job_count_ (0),
    job_list_ (0)
 {
-  ACTIVITY::instance()->builder (this);
+  ACTIVITY::instance ()->builder (this);
 }
 
-Builder::~Builder()
-{
-}
+Builder::~Builder () = default;
 
 int
 Builder::init (int argc, ACE_TCHAR *argv[])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-  const ACE_TCHAR* current_arg = 0;
+  ACE_TCHAR const *current_arg {};
 
   int task_count = 0;
   int poa_count = 0;
@@ -72,12 +70,16 @@ Builder::init (int argc, ACE_TCHAR *argv[])
               ACE_NEW_RETURN (task, Thread_Task (), -1);
 
               if (task->init_task (arg_shifter) == -1)
+              {
                 return -1;
+              }
 
               task_list_[task_count++] = task;
             }
           else
+          {
             return -1;
+          }
         }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-Job")) == 0)
         {
@@ -90,12 +92,16 @@ Builder::init (int argc, ACE_TCHAR *argv[])
               ACE_NEW_RETURN (job, Job_i (), -1);
 
               if (job->init (arg_shifter) == -1)
+              {
                 return -1;
+              }
 
               this->job_list_[job_count++] = job;
             }
           else
+          {
             return -1;
+          }
         }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-POA")) == 0)
         {
@@ -116,7 +122,9 @@ Builder::init (int argc, ACE_TCHAR *argv[])
               this->poa_list_[poa_count++] = poa_holder;
             }
           else
+          {
             return -1;
+          }
         }
       else
         {
@@ -131,9 +139,11 @@ int
 Builder::fini ()
 {
   // It's only a hack for proper cleanup of this badly designed test.
-  static bool already_cleaned = false;
+  static bool already_cleaned {};
   if (already_cleaned)
+  {
     return 0;
+  }
 
   int count;
 
@@ -172,7 +182,6 @@ Builder::job_list (JOB_LIST& job_list)
   job_list = job_list_;
   return job_count_;
 }
-
 
 ACE_STATIC_SVC_DEFINE(Builder,
                       ACE_TEXT ("Builder"),

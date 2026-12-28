@@ -9,27 +9,30 @@ class ClientInterceptor
 : public virtual PortableInterceptor::ClientRequestInterceptor,
   public virtual ::CORBA::LocalObject
 {
- public:
+public:
   ClientInterceptor ();
+  ~ClientInterceptor () override = default;
+  ClientInterceptor (ClientInterceptor const &) = delete;
+  ClientInterceptor (ClientInterceptor &&) = delete;
+  ClientInterceptor &operator= (ClientInterceptor const &) = delete;
+  ClientInterceptor &operator= (ClientInterceptor &&) = delete;
 
-  virtual ~ClientInterceptor ();
+  char *name () override;
 
-  virtual char * name ();
+  void destroy () override;
 
-  virtual void destroy ();
+  void send_poll (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void send_poll (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void send_request (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void send_request (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_other (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void receive_other (PortableInterceptor::ClientRequestInfo_ptr ri);
-
-  virtual void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
  private:
-  const char *myname_;
+  char const *myname_;
 };
 
 #endif

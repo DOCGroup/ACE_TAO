@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    ZIOP_Adapter.h
- *
+ *  @file ZIOP_Adapter.h
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
 #ifndef TAO_ZIOP_ADAPTER_H
 #define TAO_ZIOP_ADAPTER_H
 
@@ -46,7 +41,7 @@ public:
   virtual void load_policy_validators (TAO_Policy_Validator &validator) = 0;
 
   /// The virtual destructor
-  virtual ~TAO_ZIOP_Adapter ();
+  ~TAO_ZIOP_Adapter () override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

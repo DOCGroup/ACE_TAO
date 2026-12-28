@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file FTRT_ClientORB_Loader.h
- *
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 
 #ifndef FTRT_CLIENTORB_LOADER_H
 #define FTRT_CLIENTORB_LOADER_H
@@ -32,15 +27,16 @@ namespace TAO_FTRT {
   class TAO_FTRT_Export FTRT_ClientORB_Loader : public ACE_Service_Object
   {
   public:
-    /// Constructor.
+    FTRT_ClientORB_Loader (FTRT_ClientORB_Loader const &) = delete;
+    FTRT_ClientORB_Loader &operator= (FTRT_ClientORB_Loader const &) = delete;
+    FTRT_ClientORB_Loader (FTRT_ClientORB_Loader &&) = delete;
+    FTRT_ClientORB_Loader &operator= (FTRT_ClientORB_Loader &&) = delete;
     FTRT_ClientORB_Loader ();
-
-    /// Destructor.
-    virtual ~FTRT_ClientORB_Loader ();
+    ~FTRT_ClientORB_Loader () override;
 
     /// Initialize the TransactionDepth loader hooks.
-    virtual int init (int argc,
-      ACE_TCHAR* []);
+    int init (int argc,
+      ACE_TCHAR *[]) override;
   };
 }
 

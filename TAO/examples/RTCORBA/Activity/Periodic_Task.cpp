@@ -25,7 +25,7 @@ Periodic_Task::~Periodic_Task ()
 int
 Periodic_Task::init_task (ACE_Arg_Shifter& arg_shifter)
 {
-  const ACE_TCHAR *current_arg = 0;
+  ACE_TCHAR const *current_arg {};
 
   while (arg_shifter.is_anything_left ())
     {
@@ -63,7 +63,9 @@ Periodic_Task::init_task (ACE_Arg_Shifter& arg_shifter)
           ACE_NEW_RETURN (task_stats_, Task_Stats (iter_), -1);
 
           if (task_stats_->init () == -1)
+          {
             return -1;
+          }
         }
       else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Load"))))
         {
@@ -78,14 +80,14 @@ Periodic_Task::init_task (ACE_Arg_Shifter& arg_shifter)
                       arg_shifter.get_current ()));
           if (TAO_debug_level > 0)
             ACE_DEBUG ((LM_DEBUG, "name %s, priority %d, period %duS, exec_time %duS, phase %duS, iter %d, load %d\n",
-                        name_.c_str(), task_priority_, period_, exec_time_, phase_, iter_, load_));
+                        name_.c_str (), task_priority_, period_, exec_time_, phase_, iter_, load_));
           break;
         }
     }
   return 0;
 }
 
-const char*
+char const *
 Periodic_Task::job ()
 {
   return name_.c_str ();

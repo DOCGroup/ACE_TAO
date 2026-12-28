@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    DTP_POA_Strategy.h
- *
+ *  @file DTP_POA_Strategy.h
  *  @author  Marc Neeley <neeleym@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_DYNAMIC_TP_POA_STRATEGY_H
 #define TAO_DYNAMIC_TP_POA_STRATEGY_H
@@ -35,8 +30,8 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_DTP_POA_Strategy;
-typedef TAO_Intrusive_Ref_Count_Handle<TAO_DTP_POA_Strategy>
-        TAO_DTP_POA_Strategy_Handle;
+using TAO_DTP_POA_Strategy_Handle =
+  TAO_Intrusive_Ref_Count_Handle<TAO_DTP_POA_Strategy>;
 
 namespace TAO
 {
@@ -45,7 +40,6 @@ namespace TAO
     class TP_Custom_Request_Operation;
   }
 }
-
 
 /**
  * @class TAO_DTP_POA_Strategy
@@ -56,7 +50,11 @@ class TAO_Dynamic_TP_Export TAO_DTP_POA_Strategy:
   public TAO::CSD::Strategy_Base
 {
  public:
-  /// Constructors.
+  TAO_DTP_POA_Strategy () = delete;
+  TAO_DTP_POA_Strategy (TAO_DTP_POA_Strategy const &) = delete;
+  TAO_DTP_POA_Strategy &operator= (TAO_DTP_POA_Strategy const &) = delete;
+  TAO_DTP_POA_Strategy (TAO_DTP_POA_Strategy &&) = delete;
+  TAO_DTP_POA_Strategy &operator= (TAO_DTP_POA_Strategy &&) = delete;
   /// This constructor supports situations where dynamic instantiation
   /// of a thread pool for POAs is initiated from a svc.conf file.
   /// A configuration name is passed in such that the object can
@@ -69,9 +67,7 @@ class TAO_Dynamic_TP_Export TAO_DTP_POA_Strategy:
   /// the use of the apply_to() method.
   TAO_DTP_POA_Strategy(TAO_DTP_Definition * tp_config,
                               bool     serialize_servants = true);
-
-  /// Virtual Destructor.
-  virtual ~TAO_DTP_POA_Strategy();
+  ~TAO_DTP_POA_Strategy () override;
 
   /// Turn on/off serialization of servants.
   void set_servant_serialization(bool serialize_servants);
@@ -113,44 +109,44 @@ class TAO_Dynamic_TP_Export TAO_DTP_POA_Strategy:
   /// This will cause a new "request" object to be created and pushed
   /// on to a "request queue".  The worker threads are responsible for
   /// servicing the queue, and performing the actual dispatch logic.
-  virtual TAO::CSD::Strategy_Base::DispatchResult dispatch_remote_request_i
+  TAO::CSD::Strategy_Base::DispatchResult dispatch_remote_request_i
     (TAO_ServerRequest&              server_request,
-     const PortableServer::ObjectId& object_id,
+     PortableServer::ObjectId const &object_id,
      PortableServer::POA_ptr         poa,
-     const char*                     operation,
-     PortableServer::Servant         servant);
+     char const *                    operation,
+     PortableServer::Servant         servant) override;
 
   /// Handle the dispatching of a collocated request.
   ///
   /// This will cause a new "request" object to be created and pushed
   /// on to a "request queue".  The worker threads are responsible for
   /// servicing the queue, and performing the actual dispatch logic.
-  virtual TAO::CSD::Strategy_Base::DispatchResult dispatch_collocated_request_i
+  TAO::CSD::Strategy_Base::DispatchResult dispatch_collocated_request_i
     (TAO_ServerRequest&              server_request,
-     const PortableServer::ObjectId& object_id,
+     PortableServer::ObjectId const &object_id,
      PortableServer::POA_ptr         poa,
-     const char*                     operation,
-     PortableServer::Servant         servant);
+     char const *                    operation,
+     PortableServer::Servant         servant) override;
 
   /// Event - The POA has been activated.
   /// This will activate the worker thread(s).
   /// Returns true if the worker threads were activated successfully.
   /// Otherwise, returns false.
-  virtual bool poa_activated_event_i(TAO_ORB_Core& orb_core);
+  bool poa_activated_event_i(TAO_ORB_Core& orb_core) override;
 
   /// Event - The POA has been deactivated.
   /// This will shutdown the worker thread(s).
-  virtual void poa_deactivated_event_i();
+  void poa_deactivated_event_i() override;
 
   /// Event - A servant has been activated
-  virtual void servant_activated_event_i
+  void servant_activated_event_i
     (PortableServer::Servant servant,
-     const PortableServer::ObjectId& oid);
+     PortableServer::ObjectId const &oid) override;
 
   /// Event - A servant has been deactivated
-  virtual void servant_deactivated_event_i
+  void servant_deactivated_event_i
     (PortableServer::Servant servant,
-     const PortableServer::ObjectId& oid);
+     PortableServer::ObjectId const &oid) override;
 
  private:
   /**
@@ -190,7 +186,6 @@ class TAO_Dynamic_TP_Export TAO_DTP_POA_Strategy:
   /// by performing the actual servant request dispatching logic.
   TAO_DTP_Task dtp_task_;
 
-
   /// This boolean is used to determine if the configuration has
   /// been sent in from an application or, if false, needs to be
   /// looked up from a Dynamic TP Config repo. It works in conjunction with
@@ -199,7 +194,6 @@ class TAO_Dynamic_TP_Export TAO_DTP_POA_Strategy:
 
   void set_dtp_config(TAO_DTP_Definition &tp_config);
 };
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

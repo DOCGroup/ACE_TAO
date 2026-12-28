@@ -1,16 +1,9 @@
-
-//=============================================================================
 /**
- *  @file    ami_test_i.cpp
- *
- *  Implementation of the AMI Test interface.
- *
+ *  @file ami_test_i.cpp
+ *  @brief Implementation of the AMI Test interface.
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
-
-
 #include "ami_test_i.h"
 #include "tao/debug.h"
 
@@ -20,18 +13,17 @@ AMI_Test_i::AMI_Test_i (CORBA::ORB_ptr orb)
 }
 
 CORBA::Long
-AMI_Test_i::foo (CORBA::Long_out out_l,
-                 CORBA::Long in_l,
-                 const char* in_str,
-                 const A::Payload &)
+AMI_Test_i::foo (CORBA::Long_out out_l, CORBA::Long in_l, char const *in_str, A::Payload const &)
 {
   out_l = 931233;
 
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "%N:%l:(%P:%t):AMI_Test_i::foo:  %d %s\n",
-                in_l,
-                in_str));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "%N:%l:(%P:%t):AMI_Test_i::foo:  %d %s\n",
+                  in_l,
+                  in_str));
+    }
 
   return 931234;
 }

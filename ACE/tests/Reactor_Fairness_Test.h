@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Reactor_Fairness_Test.h
+ *  @file Reactor_Fairness_Test.h
  *
- *  This file includes template class definitions for the
+ *  @brief This file includes template class definitions for the
  *  Reactor_Fairness_Test.cpp program.
  *
  *  @author Steve Huston <shuston@riverace.com>
  */
-//=============================================================================
-
 
 #ifndef ACE_TESTS_REACTOR_FAIRNESS_TEST_H
 #define ACE_TESTS_REACTOR_FAIRNESS_TEST_H
@@ -33,9 +29,9 @@ public:
   Read_Handler () : chunks_in (0) {}
 
   /// The Svc_Handler callbacks.
-  virtual int handle_input (ACE_HANDLE h);
-  virtual int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask);
+  int handle_input (ACE_HANDLE h) override;
+  int handle_close (ACE_HANDLE handle,
+                    ACE_Reactor_Mask close_mask) override;
 
 private:
   unsigned int chunks_in;

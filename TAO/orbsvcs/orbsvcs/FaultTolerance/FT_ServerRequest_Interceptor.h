@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file FT_ServerRequest_Interceptor.h
- *
- * ServerRequest_Interceptor for the FTORB
- *
+ * @brief ServerRequest_Interceptor for the FTORB
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef TAO_FT_SERVER_REQUEST_INTERCEPTOR_H
 #define TAO_FT_SERVER_REQUEST_INTERCEPTOR_H
@@ -50,11 +44,12 @@ namespace TAO
     , public virtual ::CORBA::LocalObject
   {
   public:
-    /// Constructor.
+    FT_ServerRequest_Interceptor (FT_ServerRequest_Interceptor const&) = delete;
+    FT_ServerRequest_Interceptor& operator= (FT_ServerRequest_Interceptor const&) = delete;
+    FT_ServerRequest_Interceptor (FT_ServerRequest_Interceptor&&) = delete;
+    FT_ServerRequest_Interceptor& operator= (FT_ServerRequest_Interceptor&&) = delete;
     FT_ServerRequest_Interceptor ();
-
-    /// Destructor.
-    ~FT_ServerRequest_Interceptor ();
+    ~FT_ServerRequest_Interceptor () override;
 
     /**
      * @name Methods Required by the Server Request Interceptor
@@ -64,41 +59,42 @@ namespace TAO
      * virtual in the abstract base class.  They are the canonical
      * methods required for all server request interceptors.
      */
-    //@{
+    /// @{
     /// Return the name of this ServerRequestinterceptor.
-    virtual char * name ();
+    char * name () override;
 
-    virtual void destroy ();
+    void destroy () override;
 
-    virtual void receive_request_service_contexts (
-      PortableInterceptor::ServerRequestInfo_ptr ri);
+    void receive_request_service_contexts (
+      PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-    virtual void receive_request (
-        PortableInterceptor::ServerRequestInfo_ptr ri);
+    void receive_request (
+        PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-    virtual void send_reply (
-        PortableInterceptor::ServerRequestInfo_ptr ri);
+    void send_reply (
+        PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-    virtual void send_exception (
-        PortableInterceptor::ServerRequestInfo_ptr ri);
+    void send_exception (
+        PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-    virtual void send_other (
-        PortableInterceptor::ServerRequestInfo_ptr ri);
-    //@}
+    void send_other (
+        PortableInterceptor::ServerRequestInfo_ptr ri) override;
+    /// @}
+
   private:
-    void check_iogr_version (const IOP::ServiceContext &svc);
+    void check_iogr_version (IOP::ServiceContext const &svc);
 
     void update_iogr (
         PortableInterceptor::ServerRequestInfo_ptr ri);
 
   private:
-    CORBA::ULong object_group_ref_version_;
+    CORBA::ULong object_group_ref_version_ {};
 
-    CORBA::Boolean is_primary_;
+    CORBA::Boolean is_primary_ {};
 
-    CORBA::Object_var iogr_;
+    CORBA::Object_var iogr_ {};
 
-    CORBA::ORB_var orb_;
+    CORBA::ORB_var orb_ {};
   };
 }
 

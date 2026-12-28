@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     ValueBase.h
- *
+ *  @file ValueBase.h
  *  @author  Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>
  */
-//=============================================================================
 
 #ifndef TAO_VALUEBASE_H
 #define TAO_VALUEBASE_H
@@ -32,7 +27,7 @@
 #include "ace/Thread_Mutex.h"
 #include <atomic>
 #include "ace/Null_Mutex.h"
-#include "ace/Vector_T.h"
+#include <vector>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -58,10 +53,10 @@ class TAO_Valuetype_Export TAO_ChunkInfo
 {
 public:
   TAO_ChunkInfo (CORBA::Boolean do_chunking = false,
-                 CORBA::Long init_level = false);
+                 CORBA::Long init_level = 0);
 
   /// Methods to support chunking.
-  /// Note: These methods are called for both chunking and non-chunking
+  /// @note These methods are called for both chunking and non-chunking
   ///       valuetype. These methods checks the chunking_ flag. If it's
   ///       set to be false the methods return true rightaway.
 
@@ -101,29 +96,29 @@ public:
 
   /// A flag to indicate that this instance is actually involved in a chunked
   /// or truncatable valuetype.
-  CORBA::Boolean chunking_;
+  CORBA::Boolean chunking_ {};
 
   /// The level of nesting valuetypes.
-  CORBA::Long value_nesting_level_;
+  CORBA::Long value_nesting_level_ {};
   /// The starting position of the size of current chunk.
-  char* chunk_size_pos_;
+  char *chunk_size_pos_ {};
   /// The length of CDR stream from the beginning to the current
   /// chunk data starting position.  Used to calculate the chunk size
   /// across multiple chained ACE_Message_Blocks.
-  size_t length_to_chunk_octets_pos_;
+  size_t length_to_chunk_octets_pos_ {};
   /// The end position of current chunk.
-  char* chunk_octets_end_pos_;
+  char *chunk_octets_end_pos_ {};
 };
 
 namespace CORBA
 {
   class ValueFactoryBase;
-  typedef ValueFactoryBase *ValueFactory;
+  using ValueFactory = ValueFactoryBase *;
 
   class ValueBase;
 
-  typedef TAO_Value_Var_T<ValueBase> ValueBase_var;
-  typedef TAO_Value_Out_T<ValueBase> ValueBase_out;
+  using ValueBase_var = TAO_Value_Var_T<ValueBase>;
+  using ValueBase_out = TAO_Value_Out_T<ValueBase>;
 
   /**
    * @class ValueBase
@@ -137,21 +132,29 @@ namespace CORBA
   public:
     friend class TAO_ChunkInfo;
 
-    typedef ValueBase* _ptr_type;
-    typedef ValueBase_var _var_type;
-    typedef ValueBase_out _out_type;
+    using _ptr_type = ValueBase *;
+    using _var_type = ValueBase_var;
+    using _out_type = ValueBase_out;
 
-    typedef ACE_Vector < ACE_CString > Repository_Id_List;
+    using Repository_Id_List = std::vector<ACE_CString>;
+
+    ValueBase &operator= (ValueBase const &) = delete;
+    ValueBase (ValueBase &&) = delete;
+    ValueBase &operator= (ValueBase &&) = delete;
 
     virtual CORBA::ValueBase* _copy_value () TAO_local_COPY_VALUE_IS_PURE;
 
-    // Reference counting.
+    /// @name Reference counting
+    /// @{
     virtual void _add_ref () = 0;
     virtual void _remove_ref () = 0;
     virtual CORBA::ULong _refcount_value () = 0;
+    /// @}
 
-    // dynamic casting
+    /// @name Dynamic casting
+    /// @{
     static CORBA::ValueBase* _downcast (CORBA::ValueBase *);
+    /// @}
 
     /// TAO extension
 
@@ -160,12 +163,12 @@ namespace CORBA
     virtual CORBA::TypeCode_ptr _tao_type () const = 0;
 
     /// Return the repository id of this valuetype.
-    virtual const char * _tao_obv_repository_id () const = 0;
+    virtual char const * _tao_obv_repository_id () const = 0;
 
     /// Give the list of the RepositoryIds in the valuetype "truncatable"
     /// inheritance hierarchy. List the id of this valuetype as first
     /// RepositoryID and go up the "truncatable" derivation hierarchy.
-    /// Note the truncatable repo ids only list the truncatable base types
+    /// @note The truncatable repo ids only list the truncatable base types
     /// to which this type is safe to truncate, not all its parents.
     virtual void _tao_obv_truncatable_repo_ids (Repository_Id_List &) const = 0;
 
@@ -174,7 +177,7 @@ namespace CORBA
     /// Marshal a valuetype (see operator<< in tao_idl generated file
     /// how it is called)
     static CORBA::Boolean _tao_marshal (TAO_OutputCDR &strm,
-                                        const ValueBase *_this,
+                                        ValueBase const *_this,
                                         ptrdiff_t formal_type_id = 0);
 
     /// Unmarshal a valuetype, if formal type is a pointer to
@@ -190,13 +193,13 @@ namespace CORBA
     /// Both used internally and are called from T::_tao_unmarshal ()
     static CORBA::Boolean _tao_unmarshal_pre (TAO_InputCDR &strm,
                                               CORBA::ValueBase *&valuetype,
-                                              const char *const repo_id,
+                                              char const * const repo_id,
                                               CORBA::Boolean &is_null_object,
                                               CORBA::Boolean &is_indirected);
 
     static CORBA::Boolean _tao_unmarshal_header (
       TAO_InputCDR &strm,
-      const char *const fallback_repo_id,
+      char const * const fallback_repo_id,
       Repository_Id_List &ids,
       CORBA::Boolean &is_null_object,
       CORBA::Boolean &is_indirected,
@@ -209,13 +212,13 @@ namespace CORBA
     static CORBA::Boolean _tao_validate_box_type (
                                           TAO_InputCDR &strm,
                                           TAO_InputCDR &indirected_strm,
-                                          const char * const repo_id_expected,
+                                          char const * const repo_id_expected,
                                           CORBA::Boolean & null_object,
                                           CORBA::Boolean & is_indirected);
 #if defined (GEN_OSTREAM_OPS)
     /// Used by optionally generated ostream operators for valuetypes
     /// to output the state of the actual type for debugging.
-    static std::ostream& _tao_stream (std::ostream &strm, const ValueBase *value);
+    static std::ostream& _tao_stream (std::ostream &strm, ValueBase const *value);
     virtual std::ostream& _tao_stream_v (std::ostream &strm) const;
 #endif /* GEN_OSTREAM_OPS */
 
@@ -235,18 +238,18 @@ namespace CORBA
 
   protected:
     ValueBase ();
-    ValueBase (const ValueBase&);
-    virtual ~ValueBase () = default;
+    ValueBase (ValueBase const &);
+    virtual ~ValueBase ();
 
     /// This flag is set to be true when the valuetype defined
     /// in the idl has the truncatable parent.
-    CORBA::Boolean         is_truncatable_;
+    CORBA::Boolean         is_truncatable_ {};
 
     /// This flag is set to be true when marshalling uses chunking.
     /// According to spec, the truncatable valuetype should use chunking
     /// and it can be used for marshalling large valuetype. In current
     /// implementation, we just use chunking for the truncatable valuetype.
-    CORBA::Boolean chunking_;
+    CORBA::Boolean chunking_ {};
 
     /// Compare the supplied formal type identifier with our actual type.
     /// This is used during marshaling of valuetypes to detect when it is
@@ -278,11 +281,11 @@ namespace CORBA
 
     /// Write some special values such as null value or indirection value.
     static CORBA::Boolean _tao_write_special_value(TAO_OutputCDR &strm,
-                                              const CORBA::ValueBase * value);
+                                              CORBA::ValueBase const * value);
   private:
     /// Write whole value.
     static CORBA::Boolean _tao_write_value(TAO_OutputCDR &strm,
-                                      const CORBA::ValueBase * value,
+                                      CORBA::ValueBase const * value,
                                       ptrdiff_t formal_type_id);
 
     /// Write the header of the value which includes the valuetag, number of
@@ -304,8 +307,6 @@ namespace CORBA
     /// accounting for indirection.
     static CORBA::Boolean _tao_read_codebase_url (TAO_InputCDR& strm,
                                                   ACE_CString& codebase_url);
-  private:
-    ValueBase & operator= (const ValueBase &);
   }; // ValueBase
 
   /// Valuetype-related type codes.
@@ -328,12 +329,12 @@ namespace CORBA
 
   protected:
     DefaultValueRefCountBase () = default;
-    ~DefaultValueRefCountBase () override = default;
+    ~DefaultValueRefCountBase () override;
 
-  private:
-    DefaultValueRefCountBase &operator= (const DefaultValueRefCountBase &) = delete;
+  public:
+    DefaultValueRefCountBase &operator= (DefaultValueRefCountBase const &) = delete;
     DefaultValueRefCountBase &operator= (DefaultValueRefCountBase &&) = delete;
-    DefaultValueRefCountBase (const DefaultValueRefCountBase &) = delete;
+    DefaultValueRefCountBase (DefaultValueRefCountBase const &) = delete;
     DefaultValueRefCountBase (DefaultValueRefCountBase &&) = delete;
 
   private: // data
@@ -357,16 +358,17 @@ namespace CORBA
  */
 namespace TAO_OBV_GIOP_Flags
 {
-  const CORBA::Long Value_tag_base    = 0x7fffff00L;
-  const CORBA::Long Value_tag_sigbits = 0x7fffff00L;
-  const CORBA::Long Codebase_url      = 1;
-  const CORBA::Long Type_info_sigbits = 6;
-  const CORBA::Long Type_info_none    = 0;
-  const CORBA::Long Type_info_single  = 2;
-  const CORBA::Long Type_info_list    = 6;
-  const CORBA::Long Chunking_tag_sigbits = 8;
-  const CORBA::Long Indirection_tag   = -1; // 0xffffffff
-  const CORBA::Long Null_tag          = 0;
+  inline constexpr CORBA::Long Value_tag_base = 0x7fffff00L;
+  inline constexpr CORBA::Long Value_tag_sigbits = 0x7fffff00L;
+  inline constexpr CORBA::Long Codebase_url = 1;
+  inline constexpr CORBA::Long Type_info_sigbits = 6;
+  inline constexpr CORBA::Long Type_info_none = 0;
+  inline constexpr CORBA::Long Type_info_single = 2;
+  inline constexpr CORBA::Long Type_info_list = 6;
+  inline constexpr CORBA::Long Chunking_tag_sigbits = 8;
+  /// Indirection tag (0xffffffff).
+  inline constexpr CORBA::Long Indirection_tag = -1;
+  inline constexpr CORBA::Long Null_tag = 0;
 
   TAO_OBV_GIOP_FLAGS_INLINE_FUNCTION CORBA::Boolean is_null_ref          (CORBA::Long tag);
   TAO_OBV_GIOP_FLAGS_INLINE_FUNCTION CORBA::Boolean is_value_tag         (CORBA::Long tag);
@@ -382,7 +384,7 @@ namespace TAO_OBV_GIOP_Flags
 }
 
 TAO_Valuetype_Export CORBA::Boolean
-operator<< (TAO_OutputCDR&, const CORBA::ValueBase *);
+operator<< (TAO_OutputCDR&, CORBA::ValueBase const *);
 
 TAO_Valuetype_Export CORBA::Boolean
 operator>> (TAO_InputCDR&, CORBA::ValueBase *&);
@@ -414,8 +416,8 @@ namespace TAO
     static void add_ref (CORBA::ValueBase *);
     static void remove_ref (CORBA::ValueBase *);
 
-    // For INOUT value type arguments, so they can use the same set
-    // of arg classes as interfaces.
+    /// For INOUT value type arguments, so they can use the same set
+    /// of arg classes as interfaces.
     static void release (CORBA::ValueBase *);
   };
 }

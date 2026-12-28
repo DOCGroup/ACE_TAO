@@ -1,15 +1,8 @@
-
-/* -*- c++ -*- */
-//=============================================================================
 /**
- *  @file    be_extended_port.h
- *
- *  Extension of class AST_Extended_Port for C++ code generation.
- *
+ *  @file be_extended_port.h
+ *  @brief Extension of class AST_Extended_Port for C++ code generation.
  *  @author Jeff Parsons
  */
-//=============================================================================
-
 
 #ifndef BE_EXTENDED_PORT_H
 #define BE_EXTENDED_PORT_H
@@ -32,13 +25,13 @@ public:
     UTL_ScopedName *n,
     AST_PortType *porttype_ref);
 
-  virtual ~be_extended_port ();
+  ~be_extended_port () override;
 
   be_porttype *port_type () const;
 
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual int accept (be_visitor *visitor);
+  int accept (be_visitor *visitor) override;
 };
 
 #endif // BE_EXTENDED_PORT_H

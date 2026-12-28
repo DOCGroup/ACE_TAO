@@ -1,4 +1,5 @@
 #include "ace/config-lite.h"
+#include <cstring>
 #if defined (ACE_HAS_THREADS)
 
 #include "ace/OS_NS_string.h"
@@ -9,16 +10,22 @@
 class Consumer : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  enum { N_THREADS = 5 };
+  static constexpr int N_THREADS {5};
 
-  Consumer (ACE_Semaphore& psema, ACE_Semaphore& csema)
+  Consumer (ACE_Semaphore &psema, ACE_Semaphore &csema)
     : psema_(psema), csema_(csema), exit_condition_(0)
   { }
+  Consumer (Consumer const &) = delete;
+  Consumer (Consumer &&) = delete;
+  Consumer &operator= (Consumer const &) = delete;
+  Consumer &operator= (Consumer &&) = delete;
 
-  int svc ()
+  int svc () override
   {
     while (!is_closed ())
-      consume_item ();
+      {
+        consume_item ();
+      }
     return 0;
   }
 
@@ -27,7 +34,7 @@ public:
     csema_.acquire ();
     if (!is_closed ())
       {
-        ACE_Message_Block *mb = 0;
+        ACE_Message_Block *mb = nullptr;
         this->getq (mb);
         if (mb->msg_type () == ACE_Message_Block::MB_HANGUP)
           {
@@ -61,8 +68,8 @@ public:
   }
 
 private:
-  ACE_Semaphore& psema_;
-  ACE_Semaphore& csema_;
+  ACE_Semaphore &psema_;
+  ACE_Semaphore &csema_;
   int exit_condition_;
 };
 // Listing 2
@@ -70,16 +77,19 @@ private:
 class Producer : public ACE_Task_Base
 {
 public:
-  enum { MAX_PROD = 128 };
+  static constexpr int MAX_PROD {128};
 
-  Producer (ACE_Semaphore& psema, ACE_Semaphore& csema,
-            Consumer &consumer)
+  Producer (ACE_Semaphore &psema, ACE_Semaphore &csema, Consumer &consumer)
       : psema_(psema), csema_(csema), consumer_(consumer)
   { }
+  Producer (Producer const &) = delete;
+  Producer (Producer &&) = delete;
+  Producer &operator= (Producer const &) = delete;
+  Producer &operator= (Producer &&) = delete;
 
-  int svc ()
+  int svc () override
   {
-    for (int i = 0; i <= MAX_PROD; i++)
+    for (int i = 0; i <= MAX_PROD; ++i)
       produce_item (i);
     hang_up ();
     return 0;
@@ -91,12 +101,12 @@ public:
     ACE_Message_Block *mb
       = new ACE_Message_Block (sizeof (int),
                                ACE_Message_Block::MB_DATA);
-    ACE_OS::memcpy (mb->wr_ptr (), &item, sizeof item);
+    std::memcpy (mb->wr_ptr (), &item, sizeof item);
     mb->wr_ptr (sizeof (int));
     this->consumer_.putq (mb);
 
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Produced %d\n"), item));
-    csema_.release();
+    csema_.release ();
   }
 
   void hang_up ()
@@ -109,9 +119,9 @@ public:
   }
 
 private:
-  ACE_Semaphore& psema_;
-  ACE_Semaphore& csema_;
-  Consumer& consumer_;
+  ACE_Semaphore &psema_;
+  ACE_Semaphore &csema_;
+  Consumer &consumer_;
 };
 // Listing 1
 // Listing 3 code/ch14

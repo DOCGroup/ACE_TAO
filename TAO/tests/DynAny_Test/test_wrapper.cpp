@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    test_wrapper.cpp
- *
- *  This file contains the implementation of the DynAny basic test manager
- *
+ *  @file test_wrapper.cpp
+ *  @brief This file contains the implementation of the DynAny basic test manager
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #if !defined (TEST_WRAPPER_CPP)
 #define TEST_WRAPPER_CPP
@@ -15,14 +10,12 @@
 #include "test_wrapper.h"
 #include "ace/Log_Msg.h"
 
-// Constructor
 template <class T>
 Test_Wrapper<T>::Test_Wrapper (T* t)
   : test_object_ (t)
 {
 }
 
-// Destructor
 template <class T>
 Test_Wrapper<T>::~Test_Wrapper ()
 {
@@ -33,7 +26,7 @@ template <class T>
 int
 Test_Wrapper<T>::run_test ()
 {
-  const char* test_name = this->test_object_->test_name ();
+  char const *const test_name = this->test_object_->test_name ();
 
   ACE_DEBUG ((LM_DEBUG,
               "********************* %C *******************\n\n",

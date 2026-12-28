@@ -1,16 +1,11 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    Consumer_Handler.h
+ *  @file Consumer_Handler.h
  *
- *  Subclass of Corba_Handler that sets up the Consumer handler
+ *  @brief Subclass of Corba_Handler that sets up the Consumer handler
  *  for use with the ACE ACE_Reactor.
  *
  *  @author Douglas C. Schmidt (d.schmidt@vanderbilt.edu) and Pradeep Gore (pradeep@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef _CONSUMER_HANDLER_H
 #define _CONSUMER_HANDLER_H
@@ -24,18 +19,19 @@
  *
  * @brief The Consumer_Handler class.
  *
- * Starts up the ORB, registers the <Event_Comm::Consumer>
- * servant with the orb and gets a reference to a <Notifier>
+ * Starts up the ORB, registers the @c Event_Comm::Consumer
+ * servant with the orb and gets a reference to a @c Notifier
  * from the Naming Service.
  */
 class Consumer_Handler
 {
 public:
-  /// Constructor.
   Consumer_Handler ();
-
-  /// Destructor.
  virtual ~Consumer_Handler () = default;
+  Consumer_Handler (Consumer_Handler const &) = delete;
+  Consumer_Handler &operator= (Consumer_Handler const &) = delete;
+  Consumer_Handler (Consumer_Handler &&) = delete;
+  Consumer_Handler &operator= (Consumer_Handler &&) = delete;
 
   /// Initializes the ORB, gets the Notifier reference from the Naming
   /// Service, and starts the servant for the Consumer object.
@@ -63,16 +59,16 @@ private:
   int get_notifier ();
 
   /// Remember our orb.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
-  /// The <Consumer> implementation.
+  /// The @c Consumer implementation.
   Consumer_i receiver_i_;
 
-  /// Pointer to an IDL <Consumer> proxy object.
-  Event_Comm::Consumer_var receiver_;
+  /// Pointer to an IDL @c Consumer proxy object.
+  Event_Comm::Consumer_var receiver_ {};
 
-  /// Pointer to an IDL <Notifier> proxy object.
-  Event_Comm::Notifier_var notifier_;
+  /// Pointer to an IDL @c Notifier proxy object.
+  Event_Comm::Notifier_var notifier_ {};
 
   /// An instance of the name client used for resolving the factory
   /// objects.

@@ -4,6 +4,7 @@
 #include "ace/Token.h"
 #include "ace/Task.h"
 #include "ace/OS_NS_time.h"
+#include <memory>
 
 
 #if defined (ACE_HAS_THREADS)
@@ -12,7 +13,11 @@ class My_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
   My_Task (int n);
-  virtual int svc ();
+  My_Task (My_Task const &) = delete;
+  My_Task (My_Task &&) = delete;
+  My_Task &operator= (My_Task const &) = delete;
+  My_Task &operator= (My_Task &&) = delete;
+  int svc () override;
 
   static void sleep_hook (void *);
 
@@ -41,12 +46,12 @@ My_Task::sleep_hook (void *)
 int
 My_Task::svc ()
 {
-  for (size_t i = 0; i < 100; i++)
+  for (size_t i = 0; i < 100; ++i)
     {
       // Wait for up to 1 millisecond past the current time to get the token.
-      ACE_Time_Value timeout (ACE_OS::time (0), 1000);
+      ACE_Time_Value timeout (ACE_OS::time (nullptr), 1000);
 
-      if (this->token_.acquire (&My_Task::sleep_hook, 0, &timeout) == 1)
+      if (this->token_.acquire (&My_Task::sleep_hook, nullptr, std::addressof (timeout)) == 1)
         {
           this->token_.acquire ();
           this->token_.renew ();
@@ -54,7 +59,9 @@ My_Task::svc ()
           this->token_.release ();
         }
       else
+      {
         ACE_Thread::yield ();
+      }
     }
   return 0;
 }

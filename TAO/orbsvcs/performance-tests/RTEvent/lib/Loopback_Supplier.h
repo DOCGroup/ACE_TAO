@@ -1,6 +1,5 @@
 /**
  * @file Loopback_Supplier.h
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 
@@ -24,7 +23,6 @@ class TAO_RTEC_Perf_Export Loopback_Supplier
   : public virtual POA_RtecEventComm::PushSupplier
 {
 public:
-  /// Constructor
   /**
    * The experiment ID is used to configure the supplier ID on the
    * publication.
@@ -41,12 +39,12 @@ public:
 
   void push (const RtecEventComm::EventSet &events);
 
-  //@{
+  /// @{
   /** @name The RtecEventComm::PushSupplier methods
    */
-  virtual void disconnect_push_supplier ();
-  virtual PortableServer::POA_ptr _default_POA ();
-  //@}
+  void disconnect_push_supplier () override;
+  PortableServer::POA_ptr _default_POA () override;
+  /// @}
 
 private:
   /// The experiment id

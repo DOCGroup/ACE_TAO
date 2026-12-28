@@ -1,13 +1,7 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    URL_Visitor.h
- *
+ *  @file URL_Visitor.h
  *  @author Douglas C.Schmidt <d.schmidt@vanderbilt.edu> Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef _URL_VISITOR_H
 #define _URL_VISITOR_H
@@ -18,7 +12,6 @@
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
-
 
 #include "HTTP_URL.h"
 #include "Iterators.h"
@@ -38,18 +31,15 @@ class URL_Validation_Visitor;
 class URL_Processing_Strategy
 {
 public:
-  /// Constructor.
   URL_Processing_Strategy (URL &,
                            URL_Iterator &);
-
   virtual ~URL_Processing_Strategy ();
 
   /// Perform the strategy.
   virtual int execute () = 0;
 
+  /// Close down the resources.
   virtual int destroy ();
-
-  // Close down the resources.
 
 protected:
   /// A reference to the URL "context" that we're processing.
@@ -67,12 +57,11 @@ protected:
 class HTTP_Header_Processing_Strategy : public URL_Processing_Strategy
 {
 public:
-  /// Constructor.
   HTTP_Header_Processing_Strategy (URL &,
                                    URL_Iterator &);
 
   /// Perform the strategy for processing an HTTP header.
-  virtual int execute ();
+  int execute () override;
 };
 
 /**
@@ -86,7 +75,6 @@ public:
 class HTML_Body_Validation_Strategy : public URL_Processing_Strategy
 {
 public:
-  /// Constructor.
   HTML_Body_Validation_Strategy (URL &,
                                  URL_Iterator &,
                                  URL_Validation_Visitor &);
@@ -96,7 +84,7 @@ public:
    * iterates over the HTML file and recursively visits embedded links
    * to process them, as well.
    */
-  virtual int execute ();
+  int execute () override;
 
 private:
   /// This is the context of the visit.
@@ -113,12 +101,11 @@ private:
 class URL_Download_Strategy : public URL_Processing_Strategy
 {
 public:
-  /// Constructor.
   URL_Download_Strategy (URL &,
                          URL_Iterator &);
 
   /// Perform the strategy for downloading a URL to a temporary file.
-  virtual int execute ();
+  int execute () override;
 };
 
 /**
@@ -130,11 +117,11 @@ class URL_Visitation_Strategy_Factory
 {
 public:
   URL_Visitation_Strategy_Factory (URL *);
-
-  /// Destructor.
   virtual ~URL_Visitation_Strategy_Factory ();
 
-  // = Factory Methods.
+  /// @name Factory methods
+  /// @{
+
   /// Factory Method that makes the header iterator.
   virtual URL_Iterator *make_header_iterator () = 0;
 
@@ -150,6 +137,8 @@ public:
   /// Close down the resources.
   virtual int destroy () = 0;
 
+  /// @}
+
 protected:
   /// Stash the URL so we don't have to pass it around.
   URL *url_;
@@ -163,24 +152,22 @@ protected:
 class URL_Download_Visitation_Strategy_Factory : public URL_Visitation_Strategy_Factory
 {
 public:
-  /// Constructor.
   URL_Download_Visitation_Strategy_Factory (URL *);
 
-  // = Factory Methods.
-  /// Factory Method that makes an <HTTP_Header_Iterator>.
-  virtual URL_Iterator *make_header_iterator ();
+  /// Factory Method that makes an @c HTTP_Header_Iterator.
+  URL_Iterator *make_header_iterator () override;
 
-  /// Factory Method that makes an <HTML_Body_Iterator>.
-  virtual URL_Iterator *make_body_iterator ();
+  /// Factory Method that makes an @c HTML_Body_Iterator.
+  URL_Iterator *make_body_iterator () override;
 
   /// Factory Method that makes the header processing strategy.
-  virtual URL_Processing_Strategy *make_header_strategy (URL_Iterator &);
+  URL_Processing_Strategy *make_header_strategy (URL_Iterator &) override;
 
   /// Factory Method that makes the body processing strategy .
-  virtual URL_Processing_Strategy *make_body_strategy (URL_Iterator &);
+  URL_Processing_Strategy *make_body_strategy (URL_Iterator &) override;
 
   /// Close down the resources.
-  virtual int destroy ();
+  int destroy () override;
 };
 
 /**
@@ -191,25 +178,24 @@ public:
 class URL_Validation_Visitation_Strategy_Factory : public URL_Visitation_Strategy_Factory
 {
 public:
-  /// Constructor.
   URL_Validation_Visitation_Strategy_Factory (URL *,
                                               URL_Validation_Visitor &);
 
   // = Factory Methods.
-  /// Factory Method that makes an <HTTP_Header_Iterator>.
-  virtual URL_Iterator *make_header_iterator ();
+  /// Factory Method that makes an @c HTTP_Header_Iterator.
+  URL_Iterator *make_header_iterator () override;
 
-  /// Factory Method that makes an <HTML_Body_Iterator>.
-  virtual URL_Iterator *make_body_iterator ();
+  /// Factory Method that makes an @c HTML_Body_Iterator.
+  URL_Iterator *make_body_iterator () override;
 
   /// Factory Method that makes the header processing strategy.
-  virtual URL_Processing_Strategy *make_header_strategy (URL_Iterator &);
+  URL_Processing_Strategy *make_header_strategy (URL_Iterator &) override;
 
   /// Factory Method that makes the body processing strategy .
-  virtual URL_Processing_Strategy *make_body_strategy (URL_Iterator &);
+  URL_Processing_Strategy *make_body_strategy (URL_Iterator &) override;
 
   /// Close down the resources.
-  virtual int destroy ();
+  int destroy () override;
 
 private:
   /// Context of the visitor.
@@ -228,7 +214,7 @@ class URL_Visitor
 public:
   virtual ~URL_Visitor ();
 
-  /// Visit an <HTTP_URL>.
+  /// Visit an @c HTTP_URL.
   virtual int visit (HTTP_URL &http_url) = 0;
 
   // @@
@@ -238,96 +224,89 @@ public:
   virtual int destroy () = 0;
 
 protected:
-  /// Make the appropriate <URL_Visitation_Strategy_Factory>.
+  /// Make the appropriate @c URL_Visitation_Strategy_Factory.
   virtual URL_Visitation_Strategy_Factory *make_visitation_strategy_factory (URL &) = 0;
 };
 
-typedef int ATTRIBUTES;
-typedef ACE_Svc_Handler <ACE_SOCK_STREAM, ACE_NULL_SYNCH>
-        Client_Svc_Handler;
-typedef std::pair<Client_Svc_Handler *, ATTRIBUTES>
-        CACHED_HANDLER;
-typedef ACE_Refcounted_Hash_Recyclable<ACE_INET_Addr>
-        ACE_ADDR;
-typedef ACE_Hash<ACE_ADDR> H_KEY;
-typedef ACE_Equal_To<ACE_ADDR> C_KEYS;
+using ATTRIBUTES = int;
+using Client_Svc_Handler = ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>;
+using CACHED_HANDLER = std::pair<Client_Svc_Handler *, ATTRIBUTES>;
+using ACE_ADDR = ACE_Refcounted_Hash_Recyclable<ACE_INET_Addr>;
+using H_KEY = ACE_Hash<ACE_ADDR>;
+using C_KEYS = ACE_Equal_To<ACE_ADDR>;
 
-typedef ACE_Hash_Map_Manager_Ex<ACE_ADDR, CACHED_HANDLER, H_KEY, C_KEYS, ACE_Null_Mutex>
-        HASH_MAP;
-typedef ACE_Hash_Map_Iterator_Ex<ACE_ADDR, CACHED_HANDLER, H_KEY, C_KEYS, ACE_Null_Mutex>
-        HASH_MAP_ITERATOR;
-typedef ACE_Hash_Map_Reverse_Iterator_Ex<ACE_ADDR, CACHED_HANDLER, H_KEY, C_KEYS, ACE_Null_Mutex>
-        HASH_MAP_REVERSE_ITERATOR;
+using HASH_MAP = ACE_Hash_Map_Manager_Ex<ACE_ADDR, CACHED_HANDLER, H_KEY, C_KEYS, ACE_Null_Mutex>;
+using HASH_MAP_ITERATOR = ACE_Hash_Map_Iterator_Ex<ACE_ADDR, CACHED_HANDLER, H_KEY, C_KEYS, ACE_Null_Mutex>;
+using HASH_MAP_REVERSE_ITERATOR =
+  ACE_Hash_Map_Reverse_Iterator_Ex<ACE_ADDR, CACHED_HANDLER, H_KEY, C_KEYS, ACE_Null_Mutex>;
 
-typedef ACE_Recyclable_Handler_Cleanup_Strategy<ACE_ADDR, CACHED_HANDLER, HASH_MAP>
-        CLEANUP_STRATEGY;
-typedef ACE_Recyclable_Handler_Caching_Utility<ACE_ADDR, CACHED_HANDLER, HASH_MAP, HASH_MAP_ITERATOR, ATTRIBUTES>
-        CACHING_UTILITY;
+using CLEANUP_STRATEGY = ACE_Recyclable_Handler_Cleanup_Strategy<ACE_ADDR, CACHED_HANDLER, HASH_MAP>;
+using CACHING_UTILITY =
+  ACE_Recyclable_Handler_Caching_Utility<ACE_ADDR, CACHED_HANDLER, HASH_MAP, HASH_MAP_ITERATOR, ATTRIBUTES>;
 
-typedef ACE_LRU_Caching_Strategy<ATTRIBUTES, CACHING_UTILITY>
-        LRU_CACHING_STRATEGY;
+using LRU_CACHING_STRATEGY = ACE_LRU_Caching_Strategy<ATTRIBUTES, CACHING_UTILITY>;
 
-typedef LRU_CACHING_STRATEGY
-        CACHING_STRATEGY;
+using CACHING_STRATEGY = LRU_CACHING_STRATEGY;
 
-typedef ACE_Strategy_Connector<Client_Svc_Handler, ACE_SOCK_CONNECTOR>
-        STRATEGY_CONNECTOR;
+using STRATEGY_CONNECTOR = ACE_Strategy_Connector<Client_Svc_Handler, ACE_SOCK_CONNECTOR>;
 
-typedef ACE_NOOP_Creation_Strategy<Client_Svc_Handler>
-        NULL_CREATION_STRATEGY;
+using NULL_CREATION_STRATEGY = ACE_NOOP_Creation_Strategy<Client_Svc_Handler>;
 
-typedef ACE_NOOP_Concurrency_Strategy<Client_Svc_Handler>
-        NULL_ACTIVATION_STRATEGY;
+using NULL_ACTIVATION_STRATEGY = ACE_NOOP_Concurrency_Strategy<Client_Svc_Handler>;
 
-typedef ACE_Cached_Connect_Strategy_Ex<Client_Svc_Handler, ACE_SOCK_CONNECTOR, CACHING_STRATEGY, ATTRIBUTES, ACE_SYNCH_NULL_MUTEX>
-        CACHED_CONNECT_STRATEGY;
+using CACHED_CONNECT_STRATEGY =
+  ACE_Cached_Connect_Strategy_Ex<Client_Svc_Handler, ACE_SOCK_CONNECTOR, CACHING_STRATEGY, ATTRIBUTES,
+                                 ACE_SYNCH_NULL_MUTEX>;
 
 /**
  * @class URL_Validation_Visitor
  *
  * @brief Subclass that defines the URL validation visitor.
  *
- * This class checks to make sure that the <HTTP_URL> is valid.
- * If the <HTTP_URL> is an <HTML> file, it can also be used to
+ * This class checks to make sure that the @c HTTP_URL is valid.
+ * If the @c HTTP_URL is an @c HTML file, it can also be used to
  * recursively check that all embedded links in this file are
  * valid.
  */
 class URL_Validation_Visitor : public URL_Visitor
 {
 public:
-  typedef ACE_Hash_Map_Manager <ACE_URL_Addr, URL_Status, ACE_Null_Mutex>
-          URL_CACHE;
+  using URL_CACHE = ACE_Hash_Map_Manager<ACE_URL_Addr, URL_Status, ACE_Null_Mutex>;
 
   /**
-   * Visit an <HTTP_URL> to make sure that it's valid.  If the content
-   * type of the <HTTP_URL> is "text/html" and the <recursion> option
-   * is enabled then <visit> recursively checks each link embedded in
+   * Visit an @c HTTP_URL to make sure that it's valid.  If the content
+   * type of the @c HTTP_URL is "text/html" and the @a recursion option
+   * is enabled then @c visit recursively checks each link embedded in
    * the HTML page.
    */
-  virtual int visit (HTTP_URL &http_url);
+  int visit (HTTP_URL &http_url) override;
 
   // @@
   // virtual int visit (FTP_URL &http_url);
 
   /// Cleanup the resources.
   URL_Validation_Visitor ();
-  virtual int destroy ();
+  URL_Validation_Visitor (URL_Validation_Visitor const &) = delete;
+  URL_Validation_Visitor &operator= (URL_Validation_Visitor const &) = delete;
+  URL_Validation_Visitor (URL_Validation_Visitor &&) = delete;
+  URL_Validation_Visitor &operator= (URL_Validation_Visitor &&) = delete;
+  int destroy () override;
 
   /// Returns a reference to the URL cache.
   URL_CACHE &url_cache ();
 
 protected:
   /// Factory Method that makes a
-  /// <URL_Validation_Visitation_Strategy_Factory>.
-  virtual ~URL_Validation_Visitor ();
-  virtual URL_Visitation_Strategy_Factory *make_visitation_strategy_factory (URL &);
+  /// @c URL_Validation_Visitation_Strategy_Factory.
+  ~URL_Validation_Visitor () override;
+  URL_Visitation_Strategy_Factory *make_visitation_strategy_factory (URL &) override;
 
   /// Cache the status of URLs we've already validated.
   URL_CACHE url_cache_;
 
-  /// Check to see if the reply status of this <url_addr> is in the
+  /// Check to see if the reply status of this @a url_addr is in the
   /// cache.  Returns 1 if so, 0 if not.
-  int in_cache (const ACE_URL_Addr &url_addr);
+  int in_cache (ACE_URL_Addr const &url_addr);
 
   NULL_CREATION_STRATEGY creation_strategy_;
   NULL_ACTIVATION_STRATEGY activation_strategy_;
@@ -341,40 +320,39 @@ protected:
   CACHING_STRATEGY caching_strategy_;
 };
 
-
 /**
  * @class URL_Download_Visitor
  *
  * @brief Subclass for the URL validtion visitor.
  *
- * This class checks to make sure that the <HTTP_URL> is valid.
+ * This class checks to make sure that the @c HTTP_URL is valid.
  */
 class URL_Download_Visitor : public URL_Visitor
 {
 public:
   /**
-   * Visit an <HTTP_URL> to make sure that it's valid.  If the content
-   * type of the <HTTP_URL> is "text/html" and the <recursion> option
-   * is enabled then <visit> recursively checks each link embedded in
+   * Visit an @c HTTP_URL to make sure that it's valid.  If the content
+   * type of the @c HTTP_URL is "text/html" and the @a recursion option
+   * is enabled then @c visit recursively checks each link embedded in
    * the HTML page.
    */
-  virtual int visit (HTTP_URL &http_url);
+  int visit (HTTP_URL &http_url) override;
 
   // @@
   // virtual int visit (FTP_URL &http_url);
 
   /// Cleanup the resources.
-  virtual int destroy ();
+  int destroy () override;
 
 protected:
-  /// Factory Method that makes a <URL_Download_Visitation_Strategy_Factory>.
-  URL_Visitation_Strategy_Factory *make_visitation_strategy_factory (URL &);
+  /// Factory Method that makes a @c URL_Download_Visitation_Strategy_Factory.
+  URL_Visitation_Strategy_Factory *make_visitation_strategy_factory (URL &) override;
 };
 
 /**
- * @class Auto_Destroyer
+ * @class Destroy_Deleter
  *
- * @brief Simple class that ensures the <destroy> method is called on our
+ * @brief Simple class that ensures the @c destroy method is called on our
  * <URL_*> objects when they go out of scope.
  *
  * This class is similar to an auto_ptr<> and should be used to

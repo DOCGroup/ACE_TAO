@@ -1,5 +1,3 @@
-
-
 This directory contains programs for measuring performance with
 the orb per priority scenario (described below).
 
@@ -8,7 +6,7 @@ thread, in which it creates an ORB, and exports an ior of the object
 registered under the poa of that ORB.
 Client runs the specified number of threads at specified priorities (see command
 line arguments description below), all concurrently invoking
-operations on the server object, but through different IORs.  Each
+operations on the server object, but through different IORs. Each
 client thread uses an IOR exported by a server thread (i.e., ORB)
 running at the same corba priority as itself.
 

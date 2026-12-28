@@ -1,5 +1,5 @@
-// -*- C++ -*-
 #include "tao/AnyTypeCode/TypeCode.h"
+#include <cstring>
 #include "tao/AnyTypeCode/Any_Unknown_IDL_Type.h"
 #include "tao/AnyTypeCode/AnyTypeCode_methods.h"
 #include "tao/DynamicAny/DynEnum_i.h"
@@ -12,7 +12,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_DynEnum_i::TAO_DynEnum_i (CORBA::Boolean allow_truncation)
   : TAO_DynCommon (allow_truncation)
-  , value_ (0u)
 {
 }
 
@@ -28,10 +27,10 @@ TAO_DynEnum_i::init_common ()
 }
 
 void
-TAO_DynEnum_i::init (const CORBA::Any &any)
+TAO_DynEnum_i::init (CORBA::Any const& any)
 {
-  CORBA::TypeCode_var tc = any.type ();
-  CORBA::TCKind kind = TAO_DynAnyFactory::unalias (tc.in ());
+  CORBA::TypeCode_var const tc = any.type ();
+  CORBA::TCKind const kind = TAO_DynAnyFactory::unalias (tc.in ());
 
   if (kind != CORBA::tk_enum)
     {
@@ -47,8 +46,10 @@ TAO_DynEnum_i::init (const CORBA::Any &any)
       TAO::Unknown_IDL_Type * const unk =
         dynamic_cast<TAO::Unknown_IDL_Type *> (impl);
 
-      if (!unk)
+      if (unk == nullptr)
+      {
         throw CORBA::INTERNAL ();
+      }
 
       // We don't want unk's rd_ptr to move, in case we are shared by
       // another Any, so we use this to copy the state, not the buffer.
@@ -69,7 +70,7 @@ TAO_DynEnum_i::init (const CORBA::Any &any)
 void
 TAO_DynEnum_i::init (CORBA::TypeCode_ptr tc)
 {
-  CORBA::TCKind kind = TAO_DynAnyFactory::unalias (tc);
+  CORBA::TCKind const kind = TAO_DynAnyFactory::unalias (tc);
 
   if (kind != CORBA::tk_enum)
     {
@@ -82,47 +83,41 @@ TAO_DynEnum_i::init (CORBA::TypeCode_ptr tc)
 
   this->init_common ();
 }
-
-// ****************************************************************
-
 TAO_DynEnum_i *
 TAO_DynEnum_i::_narrow (CORBA::Object_ptr _tao_objref)
 {
   if (CORBA::is_nil (_tao_objref))
     {
-      return 0;
+      return nullptr;
     }
 
   return dynamic_cast<TAO_DynEnum_i *> (_tao_objref);
 }
-
-// ****************************************************************
-
 char *
 TAO_DynEnum_i::get_as_string ()
 {
-  CORBA::TypeCode_var ct = TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const ct = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
-  const char *retval = ct.in ()->member_name (this->value_);
+  char const* retval = ct.in ()->member_name (this->value_);
 
   return CORBA::string_dup (retval);
 }
 
 void
-TAO_DynEnum_i::set_as_string (const char *value_as_string)
+TAO_DynEnum_i::set_as_string (char const* value_as_string)
 {
-  CORBA::TypeCode_var ct = TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const ct = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
-  CORBA::ULong count = ct.in ()->member_count ();
+  CORBA::ULong const count = ct.in ()->member_count ();
 
-  CORBA::ULong i;
-  const char *temp = 0;
+  CORBA::ULong i {};
+  char const* temp = nullptr;
 
   for (i = 0; i < count; ++i)
     {
       temp = ct.in ()->member_name (i);
 
-      if (!ACE_OS::strcmp (value_as_string, temp))
+      if (!std::strcmp (value_as_string, temp))
         {
           break;
         }
@@ -147,7 +142,7 @@ TAO_DynEnum_i::get_as_ulong ()
 void
 TAO_DynEnum_i::set_as_ulong (CORBA::ULong value_as_ulong)
 {
-  CORBA::TypeCode_var ct = TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const ct = TAO_DynAnyFactory::strip_alias (this->type_.in ());
   CORBA::ULong const max = ct.in ()->member_count ();
 
   if (value_as_ulong < max)
@@ -159,14 +154,11 @@ TAO_DynEnum_i::set_as_ulong (CORBA::ULong value_as_ulong)
       throw DynamicAny::DynAny::InvalidValue ();
     }
 }
-
-// ****************************************************************
-
 void
-TAO_DynEnum_i::from_any (const CORBA::Any& any)
+TAO_DynEnum_i::from_any (CORBA::Any const& any)
 {
-  CORBA::TypeCode_var tc = any.type ();
-  CORBA::TCKind kind = TAO_DynAnyFactory::unalias (tc.in ());
+  CORBA::TypeCode_var const tc = any.type ();
+  CORBA::TCKind const kind = TAO_DynAnyFactory::unalias (tc.in ());
 
   if (kind == CORBA::tk_enum)
     {
@@ -178,8 +170,10 @@ TAO_DynEnum_i::from_any (const CORBA::Any& any)
           TAO::Unknown_IDL_Type * const unk =
             dynamic_cast<TAO::Unknown_IDL_Type *> (impl);
 
-          if (!unk)
+          if (unk == nullptr)
+          {
             throw CORBA::INTERNAL ();
+          }
 
           // We don't want unk's rd_ptr to move, in case we are shared by
           // another Any, so we use this to copy the state, not the buffer.
@@ -213,7 +207,7 @@ TAO_DynEnum_i::to_any ()
                     CORBA::NO_MEMORY ());
 
   TAO_InputCDR in_cdr (out_cdr);
-  TAO::Unknown_IDL_Type *unk = 0;
+  TAO::Unknown_IDL_Type *unk {};
   ACE_NEW_THROW_EX (unk,
                     TAO::Unknown_IDL_Type (this->type_.in (),
                                            in_cdr),
@@ -226,9 +220,9 @@ TAO_DynEnum_i::to_any ()
 CORBA::Boolean
 TAO_DynEnum_i::equal (DynamicAny::DynAny_ptr rhs)
 {
-  CORBA::TypeCode_var tc = rhs->type ();
+  CORBA::TypeCode_var const tc = rhs->type ();
 
-  CORBA::Boolean equivalent = tc->equivalent (this->type_.in ());
+  CORBA::Boolean const equivalent = tc->equivalent (this->type_.in ());
 
   if (!equivalent)
     {
@@ -245,8 +239,10 @@ TAO_DynEnum_i::equal (DynamicAny::DynAny_ptr rhs)
       TAO::Unknown_IDL_Type * const unk =
         dynamic_cast<TAO::Unknown_IDL_Type *> (impl);
 
-      if (!unk)
+      if (unk == nullptr)
+      {
         throw CORBA::INTERNAL ();
+      }
 
       // We don't want unk's rd_ptr to move, in case we are shared by
       // another Any, so we use this to copy the state, not the buffer.

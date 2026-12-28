@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "Test_Server_Module.h"
 #include "tao/TAO_Singleton_Manager.h"
 #include "tao/StringSeqC.h"
@@ -6,6 +5,7 @@
 #include "ace/Service_Config.h"
 #include "ace/Argv_Type_Converter.h"
 #include "ace/Get_Opt.h"
+#include <memory>
 
 
 const ACE_TCHAR *ior_file = ACE_TEXT("test.ior");
@@ -14,7 +14,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -33,17 +33,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-Test_Server_Module::~Test_Server_Module ()
-{
-}
+Test_Server_Module::~Test_Server_Module () = default;
 
 int
 Test_Server_Module::init (int argc, ACE_TCHAR *argv[])
 {
-  // -----------------------------------------------------------------
   // Pre-ORB initialization steps necessary for proper DLL ORB
   // support.
-  // -----------------------------------------------------------------
   // Make sure TAO's singleton manager is initialized, and set to not
   // register itself with the ACE_Object_Manager since it is under the
   // control of the Service Configurator.  If we register with the
@@ -51,7 +47,7 @@ Test_Server_Module::init (int argc, ACE_TCHAR *argv[])
   // (dangling) references to instances of objects created by this
   // module and destroyed by this object when it is dynamically
   // unloaded.
-  int register_with_object_manager = 0;
+  int const register_with_object_manager {};
 
   if (TAO_Singleton_Manager::instance ()->init (
         register_with_object_manager) == -1)
@@ -61,10 +57,7 @@ Test_Server_Module::init (int argc, ACE_TCHAR *argv[])
                       -1);  // No CORBA exceptions available yet, so
                             // return an error status.
 
-
-  // -----------------------------------------------------------------
   // Boilerplate CORBA/TAO server-side ORB initialization code.
-  // -----------------------------------------------------------------
   try
     {
       // Add one to the new argc since "dummy" is being added to the
@@ -91,15 +84,18 @@ Test_Server_Module::init (int argc, ACE_TCHAR *argv[])
                                     "SERVER");
 
       if (CORBA::is_nil (this->orb_.in ()))
+      {
         return -1;
+      }
 
-      CORBA::Object_var poa_object =
-        this->orb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       this->poa_ =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -110,34 +106,32 @@ Test_Server_Module::init (int argc, ACE_TCHAR *argv[])
 
       ACE_Argv_Type_Converter converter (new_argc, new_argv.get_buffer ());
       if (::parse_args (new_argc, converter.get_TCHAR_argv ()) != 0)
+      {
         return -1;
+      }
 
-      PortableServer::ObjectId_var id =
-        this->poa_->activate_object (&servant_);
+      PortableServer::ObjectId_var const id = this->poa_->activate_object (std::addressof (servant_));
 
-      CORBA::Object_var obj = this->poa_->id_to_reference (id.in ());
+      CORBA::Object_var const obj = this->poa_->id_to_reference (id.in ());
 
-      CORBA::String_var ior =
-        this->orb_->object_to_string (obj.in ());
+      CORBA::String_var const ior = this->orb_->object_to_string (obj.in ());
 
       ACE_DEBUG ((LM_DEBUG,
                   "Servant:\n<%C>\n",
                   ior.in ()));
 
       // Write IOR to a file.
-      FILE *output_file= ACE_OS::fopen (ior_file, "w");
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file <%s> for writing "
-                           "IOR: %s",
-                           ior.in ()),
-                          1);
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
+        if (!output_file)
+          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file <%s> for writing " "IOR: %s", ior.in ()), 1);
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       this->servant_.orb (this->orb_.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Test_Server_Module::init"));
       return -1;
@@ -159,19 +153,18 @@ Test_Server_Module::init (int argc, ACE_TCHAR *argv[])
 int
 Test_Server_Module::fini ()
 {
-  ACE_DEBUG ((LM_INFO,
-              "Server is being finalized.\n"));
+  ACE_DEBUG ((LM_INFO, "Server is being finalized.\n"));
 
-  // ------------------------------------------------------------
   // Pre-Test_Server_Module termination steps.
-  // ------------------------------------------------------------
   // Explicitly clean up singletons created by TAO before
   // unloading this module.
   if (TAO_Singleton_Manager::instance ()->fini () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Test_Server_Module::fini -- ORB pre-termination "
-                       "failed."),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Test_Server_Module::fini -- ORB pre-termination "
+                         "failed."),
+                        -1);
+    }
 
   return 0;
 }
@@ -201,7 +194,7 @@ Test_Server_Module::svc ()
           this->orb_->destroy ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Test_Server_Module::svc"));
       return -1;
@@ -209,7 +202,6 @@ Test_Server_Module::svc ()
 
   return 0;
 }
-
 
 ACE_STATIC_SVC_DEFINE (Test_Server_Module,
                        ACE_TEXT ("Test_Server_Module"),

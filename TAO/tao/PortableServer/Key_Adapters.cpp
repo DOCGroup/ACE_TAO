@@ -1,28 +1,21 @@
-// -*- C++ -*-
 #include "tao/PortableServer/Key_Adapters.h"
 
 #include "ace/ACE.h"
 #include "ace/OS_NS_string.h"
 #include "ace/Map_T.h"
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-TAO_Incremental_Key_Generator::TAO_Incremental_Key_Generator ()
-  : counter_ (0)
-{
-}
 
 int
 TAO_Incremental_Key_Generator::operator() (PortableServer::ObjectId &id)
 {
-  const size_t cntr_size = sizeof this->counter_;
+  size_t const cntr_size = sizeof this->counter_;
   // Resize to accommodate the counter.
   id.length (cntr_size);
 
   // Add new key data.
-  ACE_OS::memcpy (id.get_buffer (),
-                  &++this->counter_,
-                  cntr_size);
+  std::memcpy (id.get_buffer (), &++this->counter_, cntr_size);
 
   // Success.
   return 0;
@@ -31,17 +24,17 @@ TAO_Incremental_Key_Generator::operator() (PortableServer::ObjectId &id)
 ////////////////////////////////////////////////////////////////////////////////
 
 u_long
-TAO_ObjectId_Hash::operator () (const PortableServer::ObjectId &id) const
+TAO_ObjectId_Hash::operator () (PortableServer::ObjectId const &id) const
 {
-  return ACE::hash_pjw ((const char *) id.get_buffer (),
+  return ACE::hash_pjw (reinterpret_cast<char const *> (id.get_buffer ()),
                         id.length ());
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
 int
-TAO_Ignore_Original_Key_Adapter::encode (const PortableServer::ObjectId &,
-                                         const ACE_Active_Map_Manager_Key &active_key,
+TAO_Ignore_Original_Key_Adapter::encode (PortableServer::ObjectId const &,
+                                         ACE_Active_Map_Manager_Key const &active_key,
                                          PortableServer::ObjectId &modified_key)
 {
   // Size of active key.
@@ -58,7 +51,7 @@ TAO_Ignore_Original_Key_Adapter::encode (const PortableServer::ObjectId &,
 }
 
 int
-TAO_Ignore_Original_Key_Adapter::decode (const PortableServer::ObjectId &modified_key,
+TAO_Ignore_Original_Key_Adapter::decode (PortableServer::ObjectId const &modified_key,
                                          ACE_Active_Map_Manager_Key &active_key)
 {
   // Read off value of index and generation.
@@ -69,7 +62,7 @@ TAO_Ignore_Original_Key_Adapter::decode (const PortableServer::ObjectId &modifie
 }
 
 int
-TAO_Ignore_Original_Key_Adapter::decode (const PortableServer::ObjectId &modified_key,
+TAO_Ignore_Original_Key_Adapter::decode (PortableServer::ObjectId const &modified_key,
                                          PortableServer::ObjectId &original_key)
 {
   // Smartly copy all the data; <original_key does not own the data>.
@@ -77,7 +70,7 @@ TAO_Ignore_Original_Key_Adapter::decode (const PortableServer::ObjectId &modifie
                         modified_key.length (),
                         const_cast <CORBA::Octet *>
                                    (modified_key.get_buffer ()),
-                        0);
+                        false);
 
   // Success.
   return 0;
@@ -86,8 +79,8 @@ TAO_Ignore_Original_Key_Adapter::decode (const PortableServer::ObjectId &modifie
 ////////////////////////////////////////////////////////////////////////////////
 
 int
-TAO_Preserve_Original_Key_Adapter::encode (const PortableServer::ObjectId &original_key,
-                                           const ACE_Active_Map_Manager_Key &active_key,
+TAO_Preserve_Original_Key_Adapter::encode (PortableServer::ObjectId const &original_key,
+                                           ACE_Active_Map_Manager_Key const &active_key,
                                            PortableServer::ObjectId &modified_key)
 {
   // Size of active key.
@@ -101,16 +94,14 @@ TAO_Preserve_Original_Key_Adapter::encode (const PortableServer::ObjectId &origi
   active_key.encode (modified_key.get_buffer ());
 
   // Copy the original key after the active key.
-  ACE_OS::memcpy (modified_key.get_buffer () + active_key_size,
-                  original_key.get_buffer (),
-                  original_key.length ());
+  std::memcpy (modified_key.get_buffer () + active_key_size, original_key.get_buffer (), original_key.length ());
 
   // Success.
   return 0;
 }
 
 int
-TAO_Preserve_Original_Key_Adapter::decode (const PortableServer::ObjectId &modified_key,
+TAO_Preserve_Original_Key_Adapter::decode (PortableServer::ObjectId const &modified_key,
                                            ACE_Active_Map_Manager_Key &active_key)
 {
   // Read off value of index and generation.
@@ -121,7 +112,7 @@ TAO_Preserve_Original_Key_Adapter::decode (const PortableServer::ObjectId &modif
 }
 
 int
-TAO_Preserve_Original_Key_Adapter::decode (const PortableServer::ObjectId &modified_key,
+TAO_Preserve_Original_Key_Adapter::decode (PortableServer::ObjectId const &modified_key,
                                            PortableServer::ObjectId &original_key)
 {
   // Size of active key.
@@ -134,7 +125,7 @@ TAO_Preserve_Original_Key_Adapter::decode (const PortableServer::ObjectId &modif
                             (modified_key.length () - active_key_size),
                         const_cast <CORBA::Octet *>
                             (modified_key.get_buffer ()) + active_key_size,
-                        0);
+                        false);
 
   // Success.
   return 0;

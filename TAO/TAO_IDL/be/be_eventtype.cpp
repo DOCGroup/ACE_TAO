@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    be_eventtype.cpp
+ *  @file be_eventtype.cpp
  *
- *  Extension of class AST_EventType and be_valuetype that provides
+ *  @brief Extension of class AST_EventType and be_valuetype that provides
  *  additional means for C++ mapping of an eventtype.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "be_eventtype.h"
 #include "be_visitor.h"
@@ -16,13 +13,13 @@
 #include "global_extern.h"
 
 be_eventtype::be_eventtype (UTL_ScopedName *n,
-                            AST_Type **inherits,
+                            AST_Type_List const& inherits,
                             long n_inherits,
                             AST_Type *inherits_concrete,
-                            AST_Interface **inherits_flat,
-                            long n_inherits_flat,
-                            AST_Type **supports,
-                            long n_supports,
+                            AST_Interface_List const& inherits_flat,
+                            size_t n_inherits_flat,
+                            AST_Type_List const& supports,
+                            size_t n_supports,
                             AST_Type *supports_concrete,
                             bool abstract,
                             bool truncatable,
@@ -92,9 +89,7 @@ be_eventtype::be_eventtype (UTL_ScopedName *n,
 {
 }
 
-be_eventtype::~be_eventtype ()
-{
-}
+be_eventtype::~be_eventtype () = default;
 
 // The differences between valuetype and eventtype are too small
 // to warrant a separate set of visitors.

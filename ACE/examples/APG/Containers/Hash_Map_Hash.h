@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 #ifndef __HASH_MAP_HASH_H_
 #define __HASH_MAP_HASH_H_
 
@@ -11,12 +10,12 @@ public:
 
   KeyType (int i) : val_(i) {}
 
-  KeyType (const KeyType& kt) { this->val_ = kt.val_; }
+  KeyType (KeyType const& kt) { this->val_ = kt.val_; }
 
   operator int () const { return val_; }
 
 private:
-  int val_;
+  int val_ {};
 };
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -26,21 +25,20 @@ template<>
 class ACE_Hash<KeyType>
 {
 public:
-  u_long operator() (const KeyType kt) const
+  u_long operator() (KeyType const kt) const
   {
     int val = kt;
     return (u_long)val;
   }
 };
 
-
 // Specialize the equality functor.
 template<>
 class ACE_Equal_To<KeyType>
 {
 public:
-  int operator() (const KeyType& kt1,
-                  const KeyType& kt2) const
+  int operator() (KeyType const& kt1,
+                  KeyType const& kt2) const
   {
     int val1 = kt1;
     int val2 = kt2;

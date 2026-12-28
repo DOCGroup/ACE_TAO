@@ -2,9 +2,7 @@
 #define guard_string_traits_hpp
 /**
  * @file
- *
  * @brief Implement the element manipulation traits for string types.
- *
  * @author Carlos O'Ryan
  */
 
@@ -23,8 +21,8 @@ namespace details
 template<typename char_type, class derived>
 struct string_traits_decorator
 {
-  typedef char_type * value_type;
-  typedef char_type const * const_value_type;
+  using value_type = char_type *;
+  using const_value_type = char_type const *;
 
   inline static void zero_range(
       char_type ** begin, char_type ** end)
@@ -62,7 +60,7 @@ struct string_traits_decorator
 
   inline static char_type const * initialize_if_zero(char_type * & element)
   {
-    if (element == 0)
+    if (element == nullptr)
     {
       element = derived::default_initializer();
     }
@@ -73,7 +71,7 @@ struct string_traits_decorator
 template<class charT, bool dummy>
 struct string_traits
   : public string_traits_base<charT>
-  , public string_traits_decorator<charT,string_traits<charT,dummy> >
+  , public string_traits_decorator<charT,string_traits<charT,dummy>>
 {
 };
 } // namespace details

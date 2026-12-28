@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Valuetype_Adapter_Factory_Impl.h
- *
+ *  @file Valuetype_Adapter_Factory_Impl.h
  *  @author  Kees van Marle <kvmarle@remedy.nl>
  */
-//=============================================================================
-
 
 #ifndef TAO_VALUETYPE_ADAPTER_FACTORY_IMPL_H
 #define TAO_VALUETYPE_ADAPTER_FACTORY_IMPL_H
@@ -39,12 +33,21 @@ class TAO_Valuetype_Export TAO_Valuetype_Adapter_Factory_Impl
   : public TAO_Valuetype_Adapter_Factory
 {
 public:
-  virtual ~TAO_Valuetype_Adapter_Factory_Impl () = default;
+  TAO_Valuetype_Adapter_Factory_Impl () = default;
 
-  virtual TAO_Valuetype_Adapter * create ();
+  ~TAO_Valuetype_Adapter_Factory_Impl () override;
 
-  // Used to force the initialization of the ORB code.
+  TAO_Valuetype_Adapter *create () override;
+
+  /// Used to force the initialization of the ORB code.
   static int Initializer ();
+
+  TAO_Valuetype_Adapter_Factory_Impl (TAO_Valuetype_Adapter_Factory_Impl const &) = delete;
+  TAO_Valuetype_Adapter_Factory_Impl &operator= (
+    TAO_Valuetype_Adapter_Factory_Impl const &) = delete;
+  TAO_Valuetype_Adapter_Factory_Impl (TAO_Valuetype_Adapter_Factory_Impl &&) = delete;
+  TAO_Valuetype_Adapter_Factory_Impl &operator= (
+    TAO_Valuetype_Adapter_Factory_Impl &&) = delete;
 };
 
 static const int TAO_Requires_ValueType_Initializer =

@@ -49,15 +49,20 @@
 #include "ace/Profile_Timer.h"
 #include "ace/OS_main.h"
 #include "ace/OS_NS_Thread.h"
+#include <memory>
 
 #if defined (ACE_HAS_THREADS)
 
-static const int DEFAULT_ITERATIONS = 100000000;
+static constexpr int DEFAULT_ITERATIONS = 100000000;
 
 // A thread mutex that doesn't use virtual functions.
 class Thread_Mutex
 {
 public:
+  Thread_Mutex (Thread_Mutex const &) = delete;
+  Thread_Mutex &operator= (Thread_Mutex const &) = delete;
+  Thread_Mutex (Thread_Mutex &&) = delete;
+  Thread_Mutex &operator= (Thread_Mutex &&) = delete;
   Thread_Mutex ();
   ~Thread_Mutex ();
   int acquire ();
@@ -69,47 +74,47 @@ private:
 
 Thread_Mutex::Thread_Mutex ()
 {
-  ACE_OS::mutex_init (&this->mutex_);
+  ACE_OS::mutex_init (std::addressof (this->mutex_));
 }
 
 Thread_Mutex::~Thread_Mutex ()
 {
-  ACE_OS::mutex_destroy (&this->mutex_);
+  ACE_OS::mutex_destroy (std::addressof (this->mutex_));
 }
 
 inline int
 Thread_Mutex::acquire ()
 {
-  return ACE_OS::mutex_lock (&this->mutex_);
+  return ACE_OS::mutex_lock (std::addressof (this->mutex_));
 }
 
 inline int
 Thread_Mutex::release ()
 {
-  return ACE_OS::mutex_unlock (&this->mutex_);
+  return ACE_OS::mutex_unlock (std::addressof (this->mutex_));
 }
 
 // Base class for mutex, declares pure virtual functions.
 class Mutex_Base
 {
 public:
-  virtual ~Mutex_Base ();
+  virtual ~Mutex_Base () = default;
   virtual int acquire () = 0;
   virtual int release () = 0;
 };
-
-Mutex_Base::~Mutex_Base ()
-{
-}
 
 // Subclass for threaded mutex, defines virtual functions.
 class Thread_Mutex_Derived : public Mutex_Base
 {
 public:
+  Thread_Mutex_Derived (Thread_Mutex_Derived const &) = delete;
+  Thread_Mutex_Derived &operator= (Thread_Mutex_Derived const &) = delete;
+  Thread_Mutex_Derived (Thread_Mutex_Derived &&) = delete;
+  Thread_Mutex_Derived &operator= (Thread_Mutex_Derived &&) = delete;
   Thread_Mutex_Derived ();
-  virtual ~Thread_Mutex_Derived ();
-  virtual int acquire ();
-  virtual int release ();
+  ~Thread_Mutex_Derived () override;
+  int acquire () override;
+  int release () override;
 
 private:
   ACE_mutex_t mutex_;
@@ -117,35 +122,35 @@ private:
 
 Thread_Mutex_Derived::Thread_Mutex_Derived ()
 {
-  ACE_OS::mutex_init (&this->mutex_);
+  ACE_OS::mutex_init (std::addressof (this->mutex_));
 }
 
 Thread_Mutex_Derived::~Thread_Mutex_Derived ()
 {
-  ACE_OS::mutex_destroy (&this->mutex_);
+  ACE_OS::mutex_destroy (std::addressof (this->mutex_));
 }
 
 inline int
 Thread_Mutex_Derived::acquire ()
 {
-  return ACE_OS::mutex_lock (&this->mutex_);
+  return ACE_OS::mutex_lock (std::addressof (this->mutex_));
 }
 
 inline int
 Thread_Mutex_Derived::release ()
 {
-  return ACE_OS::mutex_unlock (&this->mutex_);
+  return ACE_OS::mutex_unlock (std::addressof (this->mutex_));
 }
 
 static Thread_Mutex thread_mutex;
 static Thread_Mutex_Derived thread_mutex_derived;
-static Mutex_Base *mutex_base = &thread_mutex_derived;
+static Mutex_Base *mutex_base = std::addressof (thread_mutex_derived);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_Profile_Timer timer;
-  int iterations = argc > 1 ? ACE_OS::atoi (argv[1]) : DEFAULT_ITERATIONS;
+  int const iterations = argc > 1 ? ACE_OS::atoi (argv[1]) : DEFAULT_ITERATIONS;
   int i;
 
   ACE_DEBUG ((LM_DEBUG, "iterations = %d\n", iterations));

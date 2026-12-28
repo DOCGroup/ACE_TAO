@@ -1,4 +1,5 @@
 #include "server_interceptor.h"
+#include <cstring>
 #include "tao/OctetSeqC.h"
 #include "ace/Log_Msg.h"
 #include "tao/ORB_Constants.h"
@@ -10,10 +11,6 @@ PortableInterceptor::SlotId slotId = 0;
 
 Echo_Server_Request_Interceptor::Echo_Server_Request_Interceptor ()
   : myname_ ("Echo_Server_Interceptor")
-{
-}
-
-Echo_Server_Request_Interceptor::~Echo_Server_Request_Interceptor ()
 {
 }
 
@@ -32,7 +29,7 @@ void
 Echo_Server_Request_Interceptor::receive_request_service_contexts (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::String_var operation = ri->operation ();
+  CORBA::String_var const operation = ri->operation ();
 
   ACE_DEBUG ((LM_DEBUG,
               "%C.receive_request_service_contexts from "
@@ -41,13 +38,14 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
               operation.in ()));
 
   // Ignore the shutdown operation.
-  if (ACE_OS::strcmp ("shutdown", operation.in ()) == 0)
+  if (std::strcmp ("shutdown", operation.in ()) == 0)
+  {
     return;
+  }
 
   // retrieve the context
-  IOP::ServiceId id = ::service_id;
-  IOP::ServiceContext_var sc =
-    ri->get_request_service_context (id);
+  IOP::ServiceId const id = ::service_id;
+  IOP::ServiceContext_var const sc = ri->get_request_service_context (id);
 
   const char *buf =
     reinterpret_cast<const char *> (sc->context_data.get_buffer ());
@@ -60,7 +58,7 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
     ACE_ERROR ((LM_ERROR,
                 "ERROR: Echo_Server_Request_Interceptor::receive_request_service_contexts: "
                 "Expected request service context to be: %C\n",
-                request_msg ));
+                request_msg));
   }
   else
   {
@@ -79,10 +77,8 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
           "Exception thrown in receive_request_service_contexts()\n");
         throw CORBA::INTERNAL ();
     }
-
-  }
+    }
 }
-
 
 void
 Echo_Server_Request_Interceptor::receive_request (
@@ -106,8 +102,7 @@ Echo_Server_Request_Interceptor::send_exception (
 }
 
 void
-Echo_Server_Request_Interceptor::send_other (
-             PortableInterceptor::ServerRequestInfo_ptr)
+Echo_Server_Request_Interceptor::send_other (PortableInterceptor::ServerRequestInfo_ptr)
 {
   // Do nothing
 }

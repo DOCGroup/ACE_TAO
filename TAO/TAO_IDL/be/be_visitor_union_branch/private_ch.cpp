@@ -1,22 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    private_ch.cpp
- *
- *  Visitor generating code for Union branch for the private part of the
- *  class.
- *
+ *  @file private_ch.cpp
+ *  @brief Generates private storage declarations for union branches in the client header.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "union_branch.h"
 
-// **********************************************
-//  visitor for union_branch in the client header generating the private information
-// **********************************************
-
-// Constructor.
 be_visitor_union_branch_private_ch::be_visitor_union_branch_private_ch (
     be_visitor_context *ctx
   )
@@ -24,16 +13,12 @@ be_visitor_union_branch_private_ch::be_visitor_union_branch_private_ch (
 {
 }
 
-// Destructor.
-be_visitor_union_branch_private_ch::~be_visitor_union_branch_private_ch ()
-{
-}
+be_visitor_union_branch_private_ch::~be_visitor_union_branch_private_ch () = default;
 
-// Visit the union_branch node.
 int
 be_visitor_union_branch_private_ch::visit_union_branch (be_union_branch *node)
 {
-  be_type *bt = dynamic_cast<be_type*> (node->field_type ());
+  be_type * const bt = dynamic_cast<be_type*> (node->field_type ());
 
   if (!bt)
     {
@@ -61,9 +46,9 @@ be_visitor_union_branch_private_ch::visit_union_branch (be_union_branch *node)
 int
 be_visitor_union_branch_private_ch::visit_array (be_array *node)
 {
-  be_decl *ub = this->ctx_->node ();
-  be_decl *bu = this->ctx_->scope ()->decl ();
-  be_type *bt = nullptr;
+  be_decl * const ub = this->ctx_->node ();
+  be_decl * const bu = this->ctx_->scope ()->decl ();
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -84,7 +69,7 @@ be_visitor_union_branch_private_ch::visit_array (be_array *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -110,9 +95,9 @@ be_visitor_union_branch_private_ch::visit_array (be_array *node)
 int
 be_visitor_union_branch_private_ch::visit_enum (be_enum *node)
 {
-  be_decl *ub = this->ctx_->node ();
-  be_decl *bu = this->ctx_->scope ()->decl ();
-  be_type *bt = nullptr;
+  be_decl * const ub = this->ctx_->node ();
+  be_decl * const bu = this->ctx_->scope ()->decl ();
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node
   if (this->ctx_->alias ())
@@ -133,7 +118,7 @@ be_visitor_union_branch_private_ch::visit_enum (be_enum *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -148,9 +133,9 @@ be_visitor_union_branch_private_ch::visit_enum (be_enum *node)
 int
 be_visitor_union_branch_private_ch::visit_interface (be_interface *node)
 {
-  be_decl *ub = this->ctx_->node ();
-  be_decl *bu = this->ctx_->scope ()->decl ();
-  be_type *bt = nullptr;
+  be_decl * const ub = this->ctx_->node ();
+  be_decl * const bu = this->ctx_->scope ()->decl ();
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node
   if (this->ctx_->alias ())
@@ -171,7 +156,7 @@ be_visitor_union_branch_private_ch::visit_interface (be_interface *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -186,9 +171,9 @@ be_visitor_union_branch_private_ch::visit_interface (be_interface *node)
 int
 be_visitor_union_branch_private_ch::visit_interface_fwd (be_interface_fwd *node)
 {
-  be_decl *ub = this->ctx_->node ();
-  be_decl *bu = this->ctx_->scope ()->decl ();
-  be_type *bt = nullptr;
+  be_decl * const ub = this->ctx_->node ();
+  be_decl * const bu = this->ctx_->scope ()->decl ();
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node
   if (this->ctx_->alias ())
@@ -209,7 +194,7 @@ be_visitor_union_branch_private_ch::visit_interface_fwd (be_interface_fwd *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -224,9 +209,9 @@ be_visitor_union_branch_private_ch::visit_interface_fwd (be_interface_fwd *node)
 int
 be_visitor_union_branch_private_ch::visit_valuebox (be_valuebox *node)
 {
-  be_decl *ub = this->ctx_->node ();
-  be_decl *bu = this->ctx_->scope ()->decl ();
-  be_type *bt = nullptr;
+  be_decl * const ub = this->ctx_->node ();
+  be_decl * const bu = this->ctx_->scope ()->decl ();
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node
   if (this->ctx_->alias ())
@@ -247,7 +232,7 @@ be_visitor_union_branch_private_ch::visit_valuebox (be_valuebox *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -262,9 +247,9 @@ be_visitor_union_branch_private_ch::visit_valuebox (be_valuebox *node)
 int
 be_visitor_union_branch_private_ch::visit_valuetype (be_valuetype *node)
 {
-  be_decl *ub = this->ctx_->node ();
-  be_decl *bu = this->ctx_->scope ()->decl ();
-  be_type *bt = nullptr;
+  be_decl * const ub = this->ctx_->node ();
+  be_decl * const bu = this->ctx_->scope ()->decl ();
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node
   if (this->ctx_->alias ())
@@ -285,7 +270,7 @@ be_visitor_union_branch_private_ch::visit_valuetype (be_valuetype *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -300,9 +285,9 @@ be_visitor_union_branch_private_ch::visit_valuetype (be_valuetype *node)
 int
 be_visitor_union_branch_private_ch::visit_valuetype_fwd (be_valuetype_fwd *node)
 {
-  be_decl *ub = this->ctx_->node ();
-  be_decl *bu = this->ctx_->scope ()->decl ();
-  be_type *bt = nullptr;
+  be_decl * const ub = this->ctx_->node ();
+  be_decl * const bu = this->ctx_->scope ()->decl ();
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node
   if (this->ctx_->alias ())
@@ -323,7 +308,7 @@ be_visitor_union_branch_private_ch::visit_valuetype_fwd (be_valuetype_fwd *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -337,13 +322,12 @@ be_visitor_union_branch_private_ch::visit_valuetype_fwd (be_valuetype_fwd *node)
 
 int
 be_visitor_union_branch_private_ch::visit_predefined_type (
-    be_predefined_type *node
-  )
+    be_predefined_type *node)
 {
-  be_decl *ub = this->ctx_->node ();
-  be_decl *bu = this->ctx_->scope ()->decl ();
-  be_type *bt = nullptr;
-  be_typedef *td = this->ctx_->alias ();
+  be_decl * const ub = this->ctx_->node ();
+  be_decl * const bu = this->ctx_->scope ()->decl ();
+  be_type *bt {};
+  be_typedef * const td = this->ctx_->alias ();
 
   // Check if we are visiting this node via a visit to a typedef node
   if (td != nullptr)
@@ -364,13 +348,13 @@ be_visitor_union_branch_private_ch::visit_predefined_type (
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
   *os << be_nl;
 
-  AST_PredefinedType::PredefinedType pt = node->pt ();
+  AST_PredefinedType::PredefinedType const pt = node->pt ();
 
   if (pt == AST_PredefinedType::PT_object
       || pt == AST_PredefinedType::PT_abstract)
@@ -419,9 +403,9 @@ be_visitor_union_branch_private_ch::visit_map (be_map *node)
 int
 be_visitor_union_branch_private_ch::visit_seq_map_common (be_type *node)
 {
-  be_decl *ub = this->ctx_->node ();
-  be_decl *bu = this->ctx_->scope ()->decl ();
-  be_type *bt = nullptr;
+  be_decl * const ub = this->ctx_->node ();
+  be_decl * const bu = this->ctx_->scope ()->decl ();
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node
   if (this->ctx_->alias ())
@@ -442,7 +426,7 @@ be_visitor_union_branch_private_ch::visit_seq_map_common (be_type *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -459,8 +443,8 @@ be_visitor_union_branch_private_ch::visit_seq_map_common (be_type *node)
 int
 be_visitor_union_branch_private_ch::visit_string (be_string *node)
 {
-  be_decl *ub = this->ctx_->node ();
-  be_decl *bu = this->ctx_->scope ()->decl ();
+  be_decl * const ub = this->ctx_->node ();
+  be_decl * const bu = this->ctx_->scope ()->decl ();
 
   if (!ub || !bu)
     {
@@ -471,13 +455,13 @@ be_visitor_union_branch_private_ch::visit_string (be_string *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
   *os << be_nl;
 
-  if (node->width () == (long) sizeof (char))
+  if (node->width () == sizeof (char))
     {
       *os << "char *" << ub->local_name () << "_;";
     }
@@ -492,9 +476,9 @@ be_visitor_union_branch_private_ch::visit_string (be_string *node)
 int
 be_visitor_union_branch_private_ch::visit_structure (be_structure *node)
 {
-  be_decl *ub = this->ctx_->node ();
-  be_decl *bu = this->ctx_->scope ()->decl ();
-  be_type *bt = nullptr;
+  be_decl * const ub = this->ctx_->node ();
+  be_decl * const bu = this->ctx_->scope ()->decl ();
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node
   if (this->ctx_->alias ())
@@ -515,7 +499,7 @@ be_visitor_union_branch_private_ch::visit_structure (be_structure *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -541,7 +525,7 @@ int
 be_visitor_union_branch_private_ch::visit_structure_fwd (
   be_structure_fwd *node)
 {
-  be_structure *s =
+  be_structure * const s =
     dynamic_cast<be_structure*> (node->full_definition ());
 
   return this->visit_structure (s);
@@ -553,7 +537,7 @@ be_visitor_union_branch_private_ch::visit_typedef (be_typedef *node)
   this->ctx_->alias (node);
 
   // The node to be visited in the base primitve type that gets typedefed.
-  be_type *bt = node->primitive_base_type ();
+  be_type * const bt = node->primitive_base_type ();
 
   if (!bt || (bt->accept (this) == -1))
     {
@@ -571,9 +555,9 @@ be_visitor_union_branch_private_ch::visit_typedef (be_typedef *node)
 int
 be_visitor_union_branch_private_ch::visit_union (be_union *node)
 {
-  be_decl *ub = this->ctx_->node ();
-  be_decl *bu = this->ctx_->scope ()->decl ();
-  be_type *bt = nullptr;
+  be_decl * const ub = this->ctx_->node ();
+  be_decl * const bu = this->ctx_->scope ()->decl ();
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node
   if (this->ctx_->alias ())
@@ -594,7 +578,7 @@ be_visitor_union_branch_private_ch::visit_union (be_union *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -612,7 +596,7 @@ int
 be_visitor_union_branch_private_ch::visit_union_fwd (
   be_union_fwd *node)
 {
-  be_union *u =
+  be_union * const u =
     dynamic_cast<be_union*> (node->full_definition ());
 
   return this->visit_union (u);

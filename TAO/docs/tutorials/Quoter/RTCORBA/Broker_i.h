@@ -34,31 +34,33 @@ public:
    */
   Stock_StockBroker_i (CORBA::ORB_ptr orb,
                        Stock::StockDistributor_ptr dist,
-                       const char *stock_name);
-
-  /// Destructor
-  virtual ~Stock_StockBroker_i ();
+                       char const *stock_name);
+  ~Stock_StockBroker_i () override;
+  Stock_StockBroker_i (Stock_StockBroker_i const &) = delete;
+  Stock_StockBroker_i (Stock_StockBroker_i &&) = delete;
+  Stock_StockBroker_i &operator= (Stock_StockBroker_i const &) = delete;
+  Stock_StockBroker_i &operator= (Stock_StockBroker_i &&) = delete;
 
   /**
    * Return the StockNameConsumer object created by the Constructor.
    *
    * @return Returns a StockNameConsumer object reference.
    */
-  virtual ::Stock::StockNameConsumer_ptr get_consumer_notifier ();
+  ::Stock::StockNameConsumer_ptr get_consumer_notifier () override;
 
   /**
    * Duplicate a StockQuoter object using the StockQuoter object reference "c" in the argument.
    *
    * @param c A StockQuoter object reference.
    */
-  virtual void connect_quoter_info (::Stock::StockQuoter_ptr c);
+  void connect_quoter_info (::Stock::StockQuoter_ptr c) override;
 
   /**
    * Destroy the StockQuoter object and return it.
    *
    * @return Returns the destroyed StockQuoter object reference.
    */
-  virtual ::Stock::StockQuoter_ptr disconnect_quoter_info ();
+  ::Stock::StockQuoter_ptr disconnect_quoter_info () override;
 
   /**
    * Return the StockQuoter object.
@@ -66,15 +68,15 @@ public:
    * @return Returns the StockQuoter object reference that has been
    *         created by connect_quoter_info ().
    */
-  virtual ::Stock::StockQuoter_ptr get_connection_quoter_info ();
+  ::Stock::StockQuoter_ptr get_connection_quoter_info () override;
 
   /**
    * Shutdown the object and destroy the application.
    */
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
-  // Cached ORB pointer
+  /// Cached ORB pointer
   CORBA::ORB_var orb_;
 
   /// A StockQuoter object reference that is used to get detailed
@@ -83,7 +85,7 @@ private:
 
   /// A StockNameConsumer servant that is used to get notification of
   /// updates.
-  Stock_StockNameConsumer_i *consumer_;
+  Stock_StockNameConsumer_i *consumer_ {};
 
   /// The distributor that we are registered with, useful for shutdown.
   Stock::StockDistributor_var distributor_;
@@ -106,25 +108,27 @@ public:
    * @param orb
    */
   Stock_StockBrokerHome_i (CORBA::ORB_ptr orb);
-
-  /// Destructor
-  virtual ~Stock_StockBrokerHome_i ();
+  ~Stock_StockBrokerHome_i () override;
+  Stock_StockBrokerHome_i (Stock_StockBrokerHome_i const &) = delete;
+  Stock_StockBrokerHome_i (Stock_StockBrokerHome_i &&) = delete;
+  Stock_StockBrokerHome_i &operator= (Stock_StockBrokerHome_i const &) = delete;
+  Stock_StockBrokerHome_i &operator= (Stock_StockBrokerHome_i &&) = delete;
 
   /**
    * Return the StockBroker object created by the Constructor.
    *
    * @return The StockBroker object created by the Constructor.
    */
-  virtual ::Stock::StockBroker_ptr create (Stock::StockDistributor_ptr dist,
-                                           const char *stock_name);
+  ::Stock::StockBroker_ptr create (Stock::StockDistributor_ptr dist,
+                                   char const *stock_name) override;
 
   virtual int handle_signal (int signum,
-                             siginfo_t * = 0,
-                             ucontext_t * = 0);
+                             siginfo_t * = nullptr,
+                             ucontext_t * = nullptr);
 
 private:
   /// The StockDistributor object created by its home.
-  Stock::StockBroker_var broker_;
+  Stock::StockBroker_var broker_ {};
 
   /// Cache a reference to the ORB.
   CORBA::ORB_var orb_;

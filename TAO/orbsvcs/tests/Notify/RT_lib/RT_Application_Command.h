@@ -1,7 +1,5 @@
-/* -*- C++ -*- */
 /**
  *  @file RT_Application_Command.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -25,13 +23,14 @@
 class TAO_RT_NOTIFY_TEST_Export TAO_Notify_Tests_RT_Application_Command : public TAO_Notify_Tests_Application_Command
 {
 public:
-  /// Constructor
   TAO_Notify_Tests_RT_Application_Command ();
+  ~TAO_Notify_Tests_RT_Application_Command () override;
+  TAO_Notify_Tests_RT_Application_Command (TAO_Notify_Tests_RT_Application_Command const&) = delete;
+  TAO_Notify_Tests_RT_Application_Command (TAO_Notify_Tests_RT_Application_Command&&) = delete;
+  TAO_Notify_Tests_RT_Application_Command& operator= (TAO_Notify_Tests_RT_Application_Command const&) = delete;
+  TAO_Notify_Tests_RT_Application_Command& operator= (TAO_Notify_Tests_RT_Application_Command&&) = delete;
 
-  /// Destructor
-  ~TAO_Notify_Tests_RT_Application_Command ();
-
-  virtual void handle_init ();
+  void handle_init () override;
 };
 
 #include /**/ "ace/post.h"

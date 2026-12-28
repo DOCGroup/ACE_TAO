@@ -1,21 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    rettype_return_cs.cpp
- *
- *  Visitor generating code for returning the return type variable.
- *
+ *  @file rettype_return_cs.cpp
+ *  @brief Visitor generating code for returning the return type variable.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "operation.h"
 
-// ************************************************************
 //    be_visitor_operation_rettype_return_cs
 //
 //    code to generate the return statement of the stub.
-// ************************************************************
 
 be_visitor_operation_rettype_return_cs::
 be_visitor_operation_rettype_return_cs (be_visitor_context *ctx)
@@ -24,15 +17,13 @@ be_visitor_operation_rettype_return_cs (be_visitor_context *ctx)
 }
 
 be_visitor_operation_rettype_return_cs::
-~be_visitor_operation_rettype_return_cs ()
-{
-}
+~be_visitor_operation_rettype_return_cs () = default;
 
 int
 be_visitor_operation_rettype_return_cs::visit_array (
   be_array *)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   *os << "_tao_retval._retn ()";
 
@@ -43,7 +34,7 @@ int
 be_visitor_operation_rettype_return_cs::visit_enum (
   be_enum *)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   *os << "_tao_retval";
 
@@ -54,7 +45,7 @@ int
 be_visitor_operation_rettype_return_cs::visit_interface (
   be_interface *)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   *os << "_tao_retval._retn ()";
 
@@ -65,7 +56,7 @@ int
 be_visitor_operation_rettype_return_cs::visit_interface_fwd (
   be_interface_fwd *)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   *os << "_tao_retval";
 
@@ -76,7 +67,7 @@ int
 be_visitor_operation_rettype_return_cs::visit_valuebox (
   be_valuebox *)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   *os << "_tao_retval._retn ()";
 
@@ -87,7 +78,7 @@ int
 be_visitor_operation_rettype_return_cs::visit_valuetype (
   be_valuetype *)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   *os << "_tao_retval._retn ()";
 
@@ -98,7 +89,7 @@ int
 be_visitor_operation_rettype_return_cs::visit_valuetype_fwd (
   be_valuetype_fwd *)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   *os << "_tao_retval._retn ()";
 
@@ -107,10 +98,9 @@ be_visitor_operation_rettype_return_cs::visit_valuetype_fwd (
 
 int
 be_visitor_operation_rettype_return_cs::visit_predefined_type (
-    be_predefined_type *node
-  )
+    be_predefined_type *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   switch (node->pt ())
     {
@@ -138,7 +128,7 @@ int
 be_visitor_operation_rettype_return_cs::visit_sequence (
   be_sequence *)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   *os << "_tao_retval._retn ()";
 
@@ -149,7 +139,7 @@ int
 be_visitor_operation_rettype_return_cs::visit_string (
   be_string *)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   *os << "_tao_retval._retn ()";
 
@@ -160,7 +150,7 @@ int
 be_visitor_operation_rettype_return_cs::visit_structure (
   be_structure *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   if (node->size_type () == AST_Type::VARIABLE)
     {
@@ -197,7 +187,7 @@ int
 be_visitor_operation_rettype_return_cs::visit_union (
   be_union *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   if (node->size_type () == AST_Type::VARIABLE)
     {
@@ -220,8 +210,7 @@ be_visitor_operation_rettype_return_cs::visit_component (
 
 int
 be_visitor_operation_rettype_return_cs::visit_component_fwd (
-    be_component_fwd *node
-  )
+    be_component_fwd *node)
 {
   return this->visit_interface_fwd (node);
 }
@@ -235,8 +224,7 @@ be_visitor_operation_rettype_return_cs::visit_eventtype (
 
 int
 be_visitor_operation_rettype_return_cs::visit_eventtype_fwd (
-    be_eventtype_fwd *node
-  )
+    be_eventtype_fwd *node)
 {
   return this->visit_valuetype_fwd (node);
 }
@@ -247,5 +235,4 @@ be_visitor_operation_rettype_return_cs::visit_home (
 {
   return this->visit_interface (node);
 }
-
 

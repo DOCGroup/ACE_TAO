@@ -1,4 +1,3 @@
-
 #ifndef FACTORY_H
 #define FACTORY_H
 #include /**/ "ace/pre.h"
@@ -15,14 +14,11 @@ class Factory
   : public virtual POA_Test::Factory
 {
 public:
-  /// Constructor
   Factory (CORBA::ORB_ptr orb);
 
-  // = The skeleton methods
+  Test::Simple_ptr create_simple_object () override;
 
-  virtual Test::Simple_ptr create_simple_object ();
-
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   /// Keep a reference to the ORB

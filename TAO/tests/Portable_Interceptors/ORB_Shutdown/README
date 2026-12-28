@@ -1,5 +1,3 @@
-
-
 This test verifies that the ServerRequestInterceptor::destroy() method
 is not called prematurely, e.g. during ORB::shutdown() and before
 ending interception points have been called.

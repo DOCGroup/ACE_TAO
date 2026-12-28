@@ -1,27 +1,23 @@
-
-//=============================================================================
 /**
- *  @file    union_member_ci.cpp
+ *  @file union_member_ci.cpp
  *
- *   Visitor for the Valuebox class.
+ *   @brief Visitor for the Valuebox class.
  *   This one generates code for accessor and modifier functions of
  *   for valuebox union members.
  *
  *  @author Gary Maxey
  */
-//=============================================================================
 
 #include "valuebox.h"
+#include "valuebox_type_name.h"
+
+#include <string>
+#include "valuebox_type_name.h"
 
 be_visitor_valuebox_union_member_ci::be_visitor_valuebox_union_member_ci (
     be_visitor_context *ctx
   )
-  : be_visitor_decl (ctx),
-    vb_node_ (nullptr)
-{
-}
-
-be_visitor_valuebox_union_member_ci::~be_visitor_valuebox_union_member_ci ()
+  : be_visitor_decl (ctx)
 {
 }
 
@@ -55,13 +51,11 @@ be_visitor_valuebox_union_member_ci::visit_union_member (be_union_branch *node)
   return 0;
 }
 
-// Visit operations on all possible data types that a union member can be
-
 int
 be_visitor_valuebox_union_member_ci::visit_array (be_array *node)
 {
   be_decl *field = this->ctx_->node ();
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -82,12 +76,9 @@ be_visitor_valuebox_union_member_ci::visit_array (be_array *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
-  char fname [NAMEBUFSIZE];
-  ACE_OS::memset (fname,
-                  '\0',
-                  NAMEBUFSIZE);
+  std::string fname;
 
   if (bt->node_type () != AST_Decl::NT_typedef)
     {
@@ -98,24 +89,20 @@ be_visitor_valuebox_union_member_ci::visit_array (be_array *node)
         {
           be_decl *parent =
                  dynamic_cast<be_scope*> (bt->defined_in ())->decl ();
-          ACE_OS::sprintf (fname,
-                           "%s::_%s",
-                           parent->full_name (),
-                           bt->local_name ()->get_string ());
+          fname = parent->full_name ();
+          fname += "::_";
+          fname += bt->local_name ()->get_string ();
         }
       else
         {
-          ACE_OS::sprintf (fname,
-                           "_%s",
-                           bt->full_name ());
+          fname = "_";
+          fname += bt->full_name ();
         }
     }
   else
     {
       // Typedefed node.
-      ACE_OS::sprintf (fname,
-                       "%s",
-                       bt->full_name ());
+      fname = bt->full_name ();
     }
 
   TAO_INSERT_COMMENT (os);
@@ -132,7 +119,7 @@ be_visitor_valuebox_union_member_ci::visit_array (be_array *node)
 
   *os << "/// Accessor to retrieve the member." << be_nl;
 
-  *os << "ACE_INLINE const " << fname << "_slice *" << be_nl
+  *os << "ACE_INLINE " << fname << "_slice const *" << be_nl
       << vb_node_->name () << "::" << field->local_name ()
       << " () const" << be_nl
       << "{" << be_idt_nl
@@ -147,7 +134,7 @@ int
 be_visitor_valuebox_union_member_ci::visit_enum (be_enum *node)
 {
   be_decl *field = this->ctx_->node ();
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -168,7 +155,7 @@ be_visitor_valuebox_union_member_ci::visit_enum (be_enum *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -182,7 +169,7 @@ int
 be_visitor_valuebox_union_member_ci::visit_interface (be_interface *node)
 {
   be_decl *field = this->ctx_->node ();
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -203,7 +190,7 @@ be_visitor_valuebox_union_member_ci::visit_interface (be_interface *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -217,7 +204,7 @@ int
 be_visitor_valuebox_union_member_ci::visit_interface_fwd (be_interface_fwd *node)
 {
   be_decl *field = this->ctx_->node ();
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -238,7 +225,7 @@ be_visitor_valuebox_union_member_ci::visit_interface_fwd (be_interface_fwd *node
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -266,7 +253,7 @@ int
 be_visitor_valuebox_union_member_ci::visit_predefined_type (be_predefined_type *node)
 {
   be_decl *field = this->ctx_->node ();
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -287,7 +274,7 @@ be_visitor_valuebox_union_member_ci::visit_predefined_type (be_predefined_type *
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -318,7 +305,7 @@ int
 be_visitor_valuebox_union_member_ci::visit_sequence (be_sequence *node)
 {
   be_decl *field = this->ctx_->node ();
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -339,7 +326,7 @@ be_visitor_valuebox_union_member_ci::visit_sequence (be_sequence *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -354,7 +341,7 @@ int
 be_visitor_valuebox_union_member_ci::visit_string (be_string *node)
 {
   be_decl *field = this->ctx_->node ();
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -375,7 +362,7 @@ be_visitor_valuebox_union_member_ci::visit_string (be_string *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -384,7 +371,7 @@ be_visitor_valuebox_union_member_ci::visit_string (be_string *node)
 
   *os << "// Modifier to set the member." << be_nl;
 
-  const char *string_type = "";
+  char const *string_type {""};
   if (node->node_type () == AST_Decl::NT_string)
     {
       string_type = "String";
@@ -396,7 +383,7 @@ be_visitor_valuebox_union_member_ci::visit_string (be_string *node)
 
   *os << "ACE_INLINE void" << be_nl
       << vb_node_->name () << "::" << field->local_name ()
-      << " (const ::CORBA::" << string_type << "_var & val)"
+      << " (::CORBA::" << string_type << "_var const &val)"
       << be_nl << "{" << be_idt_nl
       << "this->_pd_value->" << field->local_name ()
       << " (val);" << be_uidt_nl
@@ -411,7 +398,7 @@ int
 be_visitor_valuebox_union_member_ci::visit_structure (be_structure *node)
 {
   be_decl *field = this->ctx_->node ();
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -432,7 +419,7 @@ be_visitor_valuebox_union_member_ci::visit_structure (be_structure *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -466,7 +453,7 @@ int
 be_visitor_valuebox_union_member_ci::visit_union (be_union *node)
 {
   be_decl *field = this->ctx_->node ();
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -487,7 +474,7 @@ be_visitor_valuebox_union_member_ci::visit_union (be_union *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -502,16 +489,17 @@ void
 be_visitor_valuebox_union_member_ci::emit_member_set (
   be_decl *field,
   be_type *field_type,
-  const char *const_arg,
-  const char *arg_modifier)
+  std::string const &const_arg,
+  std::string const &arg_modifier)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   *os << "// Modifier to set the member." << be_nl;
 
   *os << "ACE_INLINE void" << be_nl
-      << vb_node_->name () << "::" << field->local_name ()
-      << " (" << const_arg << field_type->name () << arg_modifier << " val)"
+      << vb_node_->name () << "::" << field->local_name () << " (";
+  emit_valuebox_type_name (os, const_arg, field_type->name (), arg_modifier);
+  *os << " val)"
       << be_nl << "{" << be_idt_nl
       << "this->_pd_value->" << field->local_name ()
       << " (val);" << be_uidt_nl
@@ -522,16 +510,17 @@ void
 be_visitor_valuebox_union_member_ci::emit_member_get (
   be_decl *field,
   be_type *field_type,
-  const char *const_prefix,
-  const char *type_suffix,
-  const char *const_method)
+  std::string const &const_prefix,
+  std::string const &type_suffix,
+  char const *const_method)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   *os << "/// Accessor to retrieve the member." << be_nl;
 
-  *os << "ACE_INLINE " << const_prefix << field_type->name () << type_suffix
-      << be_nl
+  *os << "ACE_INLINE ";
+  emit_valuebox_type_name (os, const_prefix, field_type->name (), type_suffix);
+  *os << be_nl
       << vb_node_->name () << "::" << field->local_name ()
       << " () " << const_method << be_nl
       << "{" << be_idt_nl

@@ -1,15 +1,11 @@
-// -*- C++ -*-
-
-//=========================================================================
 /**
  * @file Svc_Conf_Lexer.h
  *
- * This class is a hand-coded replacement for the lexer generated from
+ * @brief This class is a hand-coded replacement for the lexer generated from
  * Svc_Conf.l that correctly supports Unicode.
  *
  * @author Chad Elliott <elliott_c@ociweb.com>
  */
-//=========================================================================
 
 #ifndef SVC_CONF_LEXER_H
 #define SVC_CONF_LEXER_H

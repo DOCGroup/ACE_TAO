@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    root_svh.cpp
- *
- *  Visitor generating code for Root in the CIAO servant header
- *
+ *  @file root_svh.cpp
+ *  @brief Visitor generating code for Root in the CIAO servant header
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "root.h"
 
@@ -16,9 +11,7 @@ be_visitor_root_svh::be_visitor_root_svh (be_visitor_context *ctx)
 {
 }
 
-be_visitor_root_svh::~be_visitor_root_svh ()
-{
-}
+be_visitor_root_svh::~be_visitor_root_svh () = default;
 
 int
 be_visitor_root_svh::visit_root (be_root *node)
@@ -48,7 +41,7 @@ int
 be_visitor_root_svh::init ()
 {
   /// First open the file for writing.
-  int status =
+  int const status =
     tao_cg->start_ciao_svnt_header (
       be_global->be_get_ciao_svnt_hdr_fname ());
 

@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file   pong.h
- *
+ *  @file pong.h
  *  @author Carlos O'Ryan
  */
-//=============================================================================
-
 #ifndef TAO_PONG_H
 #define TAO_PONG_H
 
@@ -17,23 +12,27 @@
 class Pong_Recv_Callback : public TAO_AV_Callback
 {
 public:
-  virtual int handle_stop ();
-  virtual int receive_frame (ACE_Message_Block *frame,
-                             TAO_AV_frame_info *frame_info = 0,
-                             const ACE_Addr &peer_address = ACE_Addr::sap_any);
-  virtual int handle_destroy ();
+  int handle_stop () override;
+  int receive_frame (ACE_Message_Block *frame,
+                     TAO_AV_frame_info *frame_info = nullptr,
+                     ACE_Addr const &peer_address = ACE_Addr::sap_any) override;
+  int handle_destroy () override;
 };
 
 class Pong_Recv : public TAO_FlowConsumer
 {
 public:
   Pong_Recv ();
+  Pong_Recv (Pong_Recv const &) = delete;
+  Pong_Recv &operator= (Pong_Recv const &) = delete;
+  Pong_Recv (Pong_Recv &&) = delete;
+  Pong_Recv &operator= (Pong_Recv &&) = delete;
 
-  virtual int get_callback (const char *flowname,
-                            TAO_AV_Callback *&callback);
+  int get_callback (char const *flowname,
+                    TAO_AV_Callback *&callback) override;
 
 private:
-  /// The callback object...
+  /// The callback object.
   Pong_Recv_Callback callback_;
 };
 
@@ -41,36 +40,45 @@ class Ping_Send_Callback : public TAO_AV_Callback
 {
 public:
   Ping_Send_Callback ();
+  Ping_Send_Callback (Ping_Send_Callback const &) = delete;
+  Ping_Send_Callback &operator= (Ping_Send_Callback const &) = delete;
+  Ping_Send_Callback (Ping_Send_Callback &&) = delete;
+  Ping_Send_Callback &operator= (Ping_Send_Callback &&) = delete;
 
-  virtual int handle_timeout (void *arg);
-  virtual int handle_end_stream ();
-  virtual void get_timeout (ACE_Time_Value *&tv,
-                            void *&arg);
+  int handle_timeout (void *arg) override;
+  int handle_end_stream ();
+  void get_timeout (ACE_Time_Value *&tv,
+                    void *&arg) override;
 
 private:
-  /// the timeout value
+  /// The timeout value.
   ACE_Time_Value timeout_;
 
-  /// Pre-allocate the message block to send...
+  /// Preallocated message block for sending.
   ACE_Message_Block frame_;
-  int count_;
+  int count_ {};
 };
 
 class Ping_Send : public TAO_FlowProducer
 {
 public:
   Ping_Send ();
-  virtual int get_callback (const char *flowname,
-                            TAO_AV_Callback *&callback);
+  Ping_Send (Ping_Send const &) = delete;
+  Ping_Send &operator= (Ping_Send const &) = delete;
+  Ping_Send (Ping_Send &&) = delete;
+  Ping_Send &operator= (Ping_Send &&) = delete;
+  int get_callback (char const *flowname,
+                    TAO_AV_Callback *&callback) override;
 
 private:
   /// The callback object...
   Ping_Send_Callback callback_;
 };
 
-typedef TAO_AV_Endpoint_Reactive_Strategy_A <TAO_StreamEndPoint_A,TAO_VDev,AV_Null_MediaCtrl> Reactive_Strategy;
+using Reactive_Strategy = TAO_AV_Endpoint_Reactive_Strategy_A
+  <TAO_StreamEndPoint_A, TAO_VDev, AV_Null_MediaCtrl>;
 
-typedef TAO_FDev<TAO_FlowProducer,Pong_Recv> Pong_Recv_FDev;
-typedef TAO_FDev<Ping_Send,TAO_FlowConsumer> Ping_Send_FDev;
+using Pong_Recv_FDev = TAO_FDev<TAO_FlowProducer, Pong_Recv>;
+using Ping_Send_FDev = TAO_FDev<Ping_Send, TAO_FlowConsumer>;
 
 #endif /* TAO_PONG_H */

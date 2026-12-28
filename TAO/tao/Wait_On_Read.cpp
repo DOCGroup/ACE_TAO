@@ -9,7 +9,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Constructor.
 TAO_Wait_On_Read::TAO_Wait_On_Read (TAO_Transport *transport)
   : TAO_Wait_Strategy (transport)
 {
@@ -73,22 +72,26 @@ TAO_Wait_On_Read::wait (ACE_Time_Value * max_wait_time,
 
   // Do the same sort of looping that is done in other wait
   // strategies.
-  int retval = 0;
+  int retval {};
   TAO_Resume_Handle rh;
-  while (1)
+  while (true)
     {
       retval = this->transport_->handle_input (rh, max_wait_time);
 
       // If we got our reply, no need to run the loop any
       // further.
       if (!rd.keep_waiting (leader_follower))
-        break;
+        {
+          break;
+        }
 
       // @@ We are not checking for timeouts here...
 
       // If we got an error just break
       if (retval == -1)
-        break;
+        {
+          break;
+        }
     }
 
   if (rd.error_detected (leader_follower) || retval == -1)
@@ -102,13 +105,17 @@ TAO_Wait_On_Read::wait (ACE_Time_Value * max_wait_time,
          this->transport_->orb_core ();
 
        if (!oc->client_factory ()->use_cleanup_options ())
-         return 0;
+         {
+           return 0;
+         }
 
        if (TAO_debug_level > 0)
-         TAOLIB_DEBUG ((LM_DEBUG,
-                     ACE_TEXT ("TAO (%P|%t) - Wait_On_Read[%d]::wait (), ")
-                     ACE_TEXT ("registering handle for cleanup\n"),
-                     this->transport_->id ()));
+         {
+           TAOLIB_DEBUG ((LM_DEBUG,
+                       ACE_TEXT ("TAO (%P|%t) - Wait_On_Read[%B]::wait (), ")
+                       ACE_TEXT ("registering handle for cleanup\n"),
+                       this->transport_->id ()));
+         }
 
        ACE_Event_Handler * const eh =
          this->transport_->event_handler_i ();
@@ -120,10 +127,12 @@ TAO_Wait_On_Read::wait (ACE_Time_Value * max_wait_time,
                                 ACE_Event_Handler::READ_MASK) == -1)
          {
            if (TAO_debug_level > 0)
-             TAOLIB_ERROR ((LM_ERROR,
-                         ACE_TEXT ("TAO (%P|%t) - Wait_On_Read[%d]::wait (), ")
-                         ACE_TEXT ("registration with reactor returned an error\n"),
-                         this->transport_->id ()));
+             {
+               TAOLIB_ERROR ((LM_ERROR,
+                           ACE_TEXT ("TAO (%P|%t) - Wait_On_Read[%B]::wait (), ")
+                           ACE_TEXT ("registration with reactor returned an error\n"),
+                           this->transport_->id ()));
+             }
         }
        else
         {
@@ -131,11 +140,13 @@ TAO_Wait_On_Read::wait (ACE_Time_Value * max_wait_time,
           this->is_registered_ = true;
         }
 
-       return 0;
-     }
+      return 0;
+    }
 
   if (rd.error_detected (leader_follower))
-    return -1;
+    {
+      return -1;
+    }
 
   return 1;
 }

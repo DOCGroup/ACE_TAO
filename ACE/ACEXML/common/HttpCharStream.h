@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    HttpCharStream.h
- *
+ *  @file HttpCharStream.h
  *  @author Krishnakumar B <kitty@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef _ACEXML_HTTPCHARSTREAM_H_
 #define _ACEXML_HTTPCHARSTREAM_H_
@@ -30,47 +25,48 @@
 class ACEXML_Export ACEXML_HttpCharStream : public ACEXML_CharStream
 {
 public:
-  /// Default constructor.
   ACEXML_HttpCharStream ();
-
-  /// Destructor
-  virtual ~ACEXML_HttpCharStream ();
+  ~ACEXML_HttpCharStream () override;
+  ACEXML_HttpCharStream (ACEXML_HttpCharStream const&) = delete;
+  ACEXML_HttpCharStream (ACEXML_HttpCharStream&&) = delete;
+  ACEXML_HttpCharStream& operator= (ACEXML_HttpCharStream const&) = delete;
+  ACEXML_HttpCharStream& operator= (ACEXML_HttpCharStream&&) = delete;
 
   /// Open an URL.
-  int open (const ACEXML_Char *url);
+  int open (ACEXML_Char const *url);
 
   /**
    *  Returns the available ACEXML_Char in the buffer.  -1
    *  if the object is not initialized properly.
    */
-  virtual int available ();
+  int available () override;
 
   /**
    *  Close this stream and release all resources used by it.
    */
-  virtual int close ();
+  int close () override;
 
   /**
    *  Read the next ACEXML_Char.  Return -1 if we are not able to
    *  return an ACEXML_Char, 0 if EOS is reached, or 1 if succeed.
    */
-  virtual int get (ACEXML_Char& ch);
+  int get (ACEXML_Char& ch) override;
 
   /**
    *  Read the next batch of ACEXML_Char strings
    */
-  virtual int read (ACEXML_Char *str, size_t len);
+  int read (ACEXML_Char *str, size_t len) override;
 
   /**
    *  Peek the next ACEXML_Char in the CharStream.  Return the
    *  character if succeess, -1 if EOS is reached.
    */
-  virtual int peek ();
+  int peek () override;
 
   /**
    *  Resets the file pointer to the beginning of the stream.
    */
-  virtual void rewind ();
+  void rewind () override;
 
   /**
    *  Determine the encoding of the file.
@@ -80,12 +76,12 @@ public:
   /**
    * Get the encoding of the file
    */
-  virtual const ACEXML_Char* getEncoding ();
+  ACEXML_Char const *getEncoding () override;
 
   /*
    * Get the systemId for the underlying CharStream
    */
-  virtual const ACEXML_Char* getSystemId ();
+  ACEXML_Char const *getSystemId () override;
 
 
 private:
@@ -123,13 +119,12 @@ private:
 
   Connector* connector_;
 
-  ACE_OFF_T size_;
+  ACE_OFF_T size_ {};
 
-  ACE_OFF_T data_offset_;
+  ACE_OFF_T data_offset_ {};
 
   ACEXML_Char* encoding_;
 };
-
 
 #include /**/ "ace/post.h"
 

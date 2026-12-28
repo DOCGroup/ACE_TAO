@@ -1,16 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     SSLIOP_Factory.h
- *
- *  SSLIOP implementation of PP Framework Protocol_Factory interface.
- *
+ *  @file SSLIOP_Factory.h
+ *  @brief SSLIOP implementation of PP Framework Protocol_Factory interface.
  *  @author Carlos O'Ryan <coryan@uci.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SSLIOP_FACTORY_H
 #define TAO_SSLIOP_FACTORY_H
@@ -29,7 +22,6 @@
 #include "tao/Protocol_Factory.h"
 
 #include "ace/Service_Config.h"
-
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -52,36 +44,39 @@ namespace TAO
       : public TAO_Protocol_Factory
     {
     public:
-      /// Constructor.
       Protocol_Factory ();
+      ~Protocol_Factory () override;
 
-      /// Destructor.
-      virtual ~Protocol_Factory ();
-
-      // = Service Configurator hooks.
+      /// @name Service Configurator hooks
+      /// @{
       /// Dynamic linking hook
-      virtual int init (int argc, ACE_TCHAR* argv[]);
+      int init (int argc, ACE_TCHAR* argv[]) override;
 
       /// Verify prefix is a match
-      virtual int match_prefix (const ACE_CString & prefix);
+      int match_prefix (const ACE_CString & prefix) override;
 
       /// Returns the prefix used by the protocol.
-      virtual const char * prefix () const;
+      char const * prefix () const override;
 
       /// Return the character used to mark where an endpoint ends and
       /// where its options begin.
-      virtual char options_delimiter () const;
+      char options_delimiter () const override;
+      /// @}
 
-      // = Check Protocol_Factory.h for a description of these methods.
-      virtual TAO_Acceptor  * make_acceptor ();
-      virtual TAO_Connector * make_connector  ();
-      virtual int requires_explicit_endpoint () const;
+      /// @name Protocol factory operations documented in Protocol_Factory.h
+      /// @{
+      TAO_Acceptor  * make_acceptor () override;
+      TAO_Connector * make_connector  () override;
+      int requires_explicit_endpoint () const override;
+      /// @}
 
     private:
       /// Parse an X509 file path, which is expected to looks like:
+      /// @code
       ///   <X509Path> ::= <Prefix> ':' <Path>
       ///   <Prefix>   ::= 'PEM' | 'ASN1'
       ///   <Path>     ::= any-string
+      /// @endcode
       /// Returns either SSL_FILETYPE_ASN1, SSL_FILETYPE_PEM or -1
       /// if the prefix can not be recognized. The *path will point
       /// to the part of the original buffer, after the initial ':',
@@ -114,13 +109,13 @@ namespace TAO
        */
       ACE_Time_Value timeout_;
 
-      bool check_host_;
+      bool check_host_ {};
     };
   }  // End SSLIOP namespace.
 }  // End TAO namespace.
 
 // Work around preprocessor tokenization.
-typedef TAO::SSLIOP::Protocol_Factory TAO_SSLIOP_Protocol_Factory;
+using TAO_SSLIOP_Protocol_Factory = TAO::SSLIOP::Protocol_Factory;
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

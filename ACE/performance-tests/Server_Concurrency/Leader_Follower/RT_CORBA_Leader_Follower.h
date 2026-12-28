@@ -1,20 +1,17 @@
-//=============================================================================
 /**
- *  @file    RT_CORBA_Leader_Follower.h
+ *  @file RT_CORBA_Leader_Follower.h
  *
- *   The leader follower test modified to suit RTCORBA tests. The
+ *   @brief The leader follower test modified to suit RTCORBA tests. The
  *   original  leader follower test has too many things that doesnt
  *   get what we are looking for (read it as just confusing enough)
  *   . Hence a new test.
  *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef PERF_TEST_RT_CORBA_LEADER_FOLLOWER_H
 #define PERF_TEST_RT_CORBA_LEADER_FOLLOWER_H
 #include /**/ "ace/pre.h"
 #include "ace/Task.h"
-
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -30,7 +27,6 @@ enum DEBUGGING_RANGE
   DEBUG
 };
 
-
 /**
  * @class Synchronisers
  *
@@ -44,9 +40,12 @@ class Leader_Follower_Task;
 class Synchronisers
 {
 public:
+  Synchronisers (Synchronisers const &) = delete;
+  Synchronisers &operator= (Synchronisers const &) = delete;
+  Synchronisers (Synchronisers &&) = delete;
+  Synchronisers &operator= (Synchronisers &&) = delete;
   friend class Leader_Follower_Task;
 
-  /// Ctor
   Synchronisers ();
 
   int  start_synchronization ();
@@ -63,7 +62,6 @@ private:
   ACE_Manual_Event event_;
 };
 
-
 /**
  * @class Leader_Follower_Task
  *
@@ -78,6 +76,10 @@ private:
 class Leader_Follower_Task : public ACE_Task_Base
 {
 public:
+  Leader_Follower_Task (Leader_Follower_Task const &) = delete;
+  Leader_Follower_Task &operator= (Leader_Follower_Task const &) = delete;
+  Leader_Follower_Task (Leader_Follower_Task &&) = delete;
+  Leader_Follower_Task &operator= (Leader_Follower_Task &&) = delete;
   /// Ctor with a mutex and a condition variable
   Leader_Follower_Task (Synchronisers &synch);
 
@@ -85,7 +87,7 @@ public:
   int processed ();
 
   /// Method that is run by a daemon thread
-  int svc ();
+  int svc () override;
 
 private:
   /// Number of messages processed by this thread

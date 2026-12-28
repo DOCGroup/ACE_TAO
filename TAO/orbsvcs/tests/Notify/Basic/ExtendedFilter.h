@@ -1,14 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   ExtendedFilter.h
- *
- * Filter test any supplier to any consumer.
- *
+ *  @file ExtendedFilter.h
+ * @brief Filter test any supplier to any consumer.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_TESTS_EXTENDED_FILTER_H
 #define NOTIFY_TESTS_EXTENDED_FILTER_H
@@ -22,17 +16,18 @@
 #pragma warning(disable:4250)
 #endif /* _MSC_VER */
 
-
 class ExtendedFilter : public Notify_Test_Client
 {
 public:
-  // Initialization and termination code
+  /// @name Initialization and termination
+  /// @{
   ExtendedFilter ();
-  virtual ~ExtendedFilter ();
+  ~ExtendedFilter () override;
+  /// @}
 
   /// initialization.
   int init (int argc,
-            ACE_TCHAR *argv []);
+            ACE_TCHAR *argv []) override;
 
   /// Run the test.
   void run_test ();
@@ -77,8 +72,6 @@ protected:
   /// The supplier admin used by suppliers.
   CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin_;
 };
-
-/***************************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

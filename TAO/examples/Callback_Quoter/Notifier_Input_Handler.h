@@ -1,14 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file    Notifier_Input_Handler.h
- *
- *  Definition of the Callback_Quoter Notifier_Input_Handler class.
- *
+ *  @file Notifier_Input_Handler.h
+ *  @brief Definition of the Callback_Quoter Notifier_Input_Handler class.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef SUPPLIER_INPUT_HANDLER_H
 #define SUPPLIER_INPUT_HANDLER_H
@@ -33,11 +27,12 @@
 class Notifier_Input_Handler : public ACE_Event_Handler
 {
 public:
-  /// Constructor.
   Notifier_Input_Handler ();
-
-  /// Destructor.
   ~Notifier_Input_Handler ();
+  Notifier_Input_Handler (Notifier_Input_Handler const &) = delete;
+  Notifier_Input_Handler &operator= (Notifier_Input_Handler const &) = delete;
+  Notifier_Input_Handler (Notifier_Input_Handler &&) = delete;
+  Notifier_Input_Handler &operator= (Notifier_Input_Handler &&) = delete;
 
   /// Initialize the Notifier who plays the role of the server here.
   int init (int argc, ACE_TCHAR *argv[]);
@@ -63,13 +58,13 @@ private:
   FILE *ior_output_file_;
 
   /// Number of command line arguments.
-  int argc_;
+  int argc_ {};
 
   /// The command line arguments.
   ACE_TCHAR **argv_;
 
   /// Naming context for the naming service.
-  CosNaming::NamingContext_var naming_context_;
+  CosNaming::NamingContext_var naming_context_ {};
 
   /// helper class for getting access to Naming Service.
   TAO_Naming_Client naming_server_;

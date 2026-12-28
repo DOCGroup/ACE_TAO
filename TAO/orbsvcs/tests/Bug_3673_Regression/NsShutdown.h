@@ -5,20 +5,24 @@
 
 #include "TestS.h"
 
-/// Implement the Test::Hello interface
+/// Implement the Test::NsShutdown interface
 class NsShutdown
   : public virtual POA_Test::NsShutdown
 {
 public:
-  /// Constructor
   NsShutdown (CORBA::ORB_ptr orb);
 
-  virtual void shutdown ();
+  NsShutdown (NsShutdown const &) = delete;
+  NsShutdown (NsShutdown &&) = delete;
+  NsShutdown &operator= (NsShutdown const &) = delete;
+  NsShutdown &operator= (NsShutdown &&) = delete;
+
+  void shutdown () override;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown
   /// the application.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #include /**/ "ace/post.h"

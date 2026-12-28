@@ -3,11 +3,13 @@
 
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/Get_Opt.h"
 #include "ace/INET_Addr.h"
 #include "ace/TLI_Acceptor.h"
 #include "Handle_Thr_Stream.h"
+#include <memory>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -21,9 +23,7 @@
 #define PR_ST_2 ACE_PEER_STREAM_2
 
 template <class SVH, PR_AC_1>
-Handle_Thr_Acceptor<SVH, PR_AC_2>::~Handle_Thr_Acceptor ()
-{
-}
+Handle_Thr_Acceptor<SVH, PR_AC_2>::~Handle_Thr_Acceptor () = default;
 
 template <class SVH, PR_AC_1>
 Handle_Thr_Acceptor<SVH, PR_AC_2>::Handle_Thr_Acceptor ()
@@ -46,7 +46,7 @@ Handle_Thr_Acceptor<SVH, PR_AC_2>::info (ACE_TCHAR **strp,
   ACE_OS::sprintf (buf, ACE_TEXT("%d/"), sa.get_port_number ());
   ACE_OS::strcat (buf, ACE_TEXT("tcp # tests threaded remote stream\n"));
 
-  if (*strp == 0 && (*strp = ACE_OS::strdup (buf)) == 0)
+  if (*strp == nullptr && (*strp = ACE_OS::strdup (buf)) == nullptr)
     {
       return -1;
     }
@@ -80,21 +80,27 @@ Handle_Thr_Acceptor<SVH, PR_AC_2>::init (int argc, ACE_TCHAR *argv[])
       }
 
   // Initialize the threading strategy.
-  if (this->thr_strategy_.open (&this->thr_mgr_,
+  if (this->thr_strategy_.open (std::addressof (this->thr_mgr_),
                                 this->thr_flags_,
                                 n_threads) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("open")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("open")), -1);
+    }
 
   // Initialize the Acceptor base class, passing in the desired
   // concurrency strategy.
   else if (this->open (local_addr,
                        ACE_Reactor::instance (),
-                       0,
-                       0,
-                       &this->thr_strategy_) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("open")), -1);
+                       nullptr,
+                       nullptr,
+                       std::addressof (this->thr_strategy_)) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("open")), -1);
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 template <class SVH, PR_AC_1> int
@@ -128,11 +134,13 @@ CLI_Stream<PR_ST_2>::open (void *)
   ACE_INET_Addr sa;
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) client handle = %d\n"),
+              ACE_TEXT ("(%t) client handle = %H\n"),
               this->peer ().get_handle ()));
 
   if (this->peer ().get_remote_addr (sa) == -1)
+  {
     return -1;
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) accepted at port %d\n"),
@@ -144,18 +152,20 @@ template <PR_ST_1> int
 CLI_Stream<PR_ST_2>::svc ()
 {
   char buf[BUFSIZ];
-  char login_name[ACE_MAX_USERID];
-  int bytes;
+  char login_name[ACE_MAX_USERID] {};
+  int bytes {};
 
   ACE_OS::puts ("----------------------------------------");
 
   while ((bytes = this->peer ().recv (buf, sizeof buf)) > 0)
-    ACE_OS::write (ACE_STDOUT, buf, bytes);
+    {
+      ACE_OS::write (ACE_STDOUT, buf, bytes);
+    }
 
   ACE_OS::puts ("----------------------------------------");
   ACE_OS::fflush (stdout);
 
-  time_t t = ACE_OS::time (0L);
+  time_t const t = ACE_OS::time (nullptr);
 #if !defined(ACE_LACKS_CUSERID)
   ACE_OS::cuserid (login_name);
 #else
@@ -165,10 +175,12 @@ CLI_Stream<PR_ST_2>::svc ()
   ACE_OS::sprintf (buf,
                    "user %s %s",
                    login_name,
-                   ACE_TEXT_ALWAYS_CHAR (ACE_OS::ctime ((const time_t *) &t)));
+                   ACE_TEXT_ALWAYS_CHAR (ACE_OS::ctime ((time_t const *) &t)));
 
-  if (this->peer ().send_n (buf, ACE_OS::strlen (buf) + 1) == -1)
+  if (this->peer ().send_n (buf, std::strlen (buf) + 1) == -1)
+  {
     return -1;
+  }
 
   ACE_DEBUG ((LM_DEBUG, "(%t) sent reply %s", buf));
   return 0;
@@ -179,8 +191,6 @@ CLI_Stream<PR_ST_2>::svc ()
 #undef PR_AC_2
 #undef PR_ST_1
 #undef PR_ST_2
-
-//----------------------------------------
 
 #if defined (ACE_HAS_TLI)
 #include "ace/TLI_Stream.h"
@@ -195,8 +205,8 @@ CLI_Stream<PR_ST_2>::svc ()
 #endif /* ACE_HAS_TLI */
 #include "ace/INET_Addr.h"
 
-typedef CLI_Stream <THR_STREAM> CLI_STREAM;
-typedef Handle_Thr_Acceptor<CLI_STREAM, THR_ACCEPTOR> HANDLE_THR_ACCEPTOR;
+using CLI_STREAM = CLI_Stream<THR_STREAM>;
+using HANDLE_THR_ACCEPTOR = Handle_Thr_Acceptor<CLI_STREAM, THR_ACCEPTOR>;
 
 // Service object.
 HANDLE_THR_ACCEPTOR remote_thr_stream;

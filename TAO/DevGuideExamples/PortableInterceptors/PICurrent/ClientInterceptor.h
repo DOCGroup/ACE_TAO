@@ -15,25 +15,28 @@ class ClientInterceptor:
   ClientInterceptor (Messenger_var theMessage,
                      PortableInterceptor::Current_ptr thePic,
                      PortableInterceptor::SlotId theSlot);
+  ~ClientInterceptor () override = default;
+  ClientInterceptor (ClientInterceptor const &) = delete;
+  ClientInterceptor (ClientInterceptor &&) = delete;
+  ClientInterceptor &operator= (ClientInterceptor const &) = delete;
+  ClientInterceptor &operator= (ClientInterceptor &&) = delete;
 
-  virtual ~ClientInterceptor ();
+  char *name () override;
 
-  virtual char * name ();
+  void destroy () override;
 
-  virtual void destroy ();
+  void send_poll (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void send_poll (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void send_request (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void send_request (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_other (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void receive_other (PortableInterceptor::ClientRequestInfo_ptr ri);
-
-  virtual void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
  private:
-  const char *myname_;
+  char const *myname_;
   Messenger_var messenger;
   PortableInterceptor::Current_ptr pic;
   PortableInterceptor::SlotId slot;

@@ -1,20 +1,17 @@
-/* -*- c++ -*- */
-
-//=============================================================================
 /**
- *  @file    be_util.h
- *
- *  Static helper methods used by multiple visitors.
- *
+ *  @file be_util.h
+ *  @brief Static helper methods used by multiple visitors.
  *  @author Gary Maxey
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef TAO_BE_UTIL_H
 #define TAO_BE_UTIL_H
 
 #include "TAO_IDL_BE_Export.h"
+
+#include <memory>
+#include <string>
 
 class TAO_OutStream;
 class be_module;
@@ -44,7 +41,7 @@ public:
 
   /// Special BE arg call factored out of DRV_args.
   static TAO_IDL_BE_Export void
-  prep_be_arg (char *s);
+  prep_be_arg (std::string const& s);
 
   /// Checks made after parsing args.
   static TAO_IDL_BE_Export void
@@ -55,21 +52,18 @@ public:
   usage ();
 
   /// Create an AST node generator.
-  static TAO_IDL_BE_Export AST_Generator *
+  static TAO_IDL_BE_Export std::unique_ptr<AST_Generator>
   generator_init ();
 
   /// Called from various places.
-  static const char *
+  static std::string const&
   get_output_path (bool for_anyop, bool for_skel, bool for_exec);
-
-  static const char *
-  get_complete_file_name (bool for_exec);
 
   /// Called from various places.
   static bool
   overwrite_ciao_exec_files ();
 
-  // Called by each node upon construction.
+  /// Called by each node upon construction.
   static void set_arg_seen_bit (be_type *);
 };
 

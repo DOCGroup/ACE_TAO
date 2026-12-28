@@ -1,8 +1,7 @@
-//=============================================================================
 /**
-*  @file   be_visitor_amh_pre_proc.h
+*  @file be_visitor_amh_pre_proc.h
 *
-*  This visitor creates for AMH implied IDL constructs for the ResponseHandler,
+*  @brief This visitor creates for AMH implied IDL constructs for the ResponseHandler,
 *  the appropriate AST
 *  (Abstract Syntax Tree) node, sets the corresponding interface or operation
 *  strategy on it and enters the node into the AST.
@@ -11,13 +10,13 @@
 *  @author Mayur Deshpande <mayur@ics.uci.edu>
 *  @author Carlos O'Ryan   <coryan@uci.edu>
 */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_AMH_PRE_PROC_H
 #define TAO_BE_VISITOR_AMH_PRE_PROC_H
 
 #include "be_visitor_scope.h"
-#include "ace/SString.h"
+
+#include <string>
 
 /**
  * @class be_visitor_amh_pre_proc
@@ -27,25 +26,25 @@
 class be_visitor_amh_pre_proc : public be_visitor_scope
 {
 private:
-  typedef enum
+  enum class Operation_Kind
   {
     NORMAL,
-    GET_OPERATION,
-    SET_OPERATION
-  } Operation_Kind;
+    GET,
+    SET
+  };
 
 public:
-  be_visitor_amh_pre_proc (be_visitor_context *ctx);
+  explicit be_visitor_amh_pre_proc (be_visitor_context *ctx);
 
-  virtual ~be_visitor_amh_pre_proc ();
+  ~be_visitor_amh_pre_proc () override;
 
-  virtual int visit_root (be_root *node);
+  int visit_root (be_root *node) override;
 
-  virtual int visit_module (be_module *node);
+  int visit_module (be_module *node) override;
 
-  virtual int visit_interface (be_interface *node);
+  int visit_interface (be_interface *node) override;
 
-  virtual int visit_operation (be_operation *node);
+  int visit_operation (be_operation *node) override;
 
 private:
   /// Create the reponse handler interface
@@ -89,18 +88,11 @@ private:
                               be_valuetype *excep_holder,
                               Operation_Kind operation_kind);
 
-  /// Concatenate 3 strings into one.
-  int generate_name (ACE_CString &destination,
-                     const char *prefix,
-                     const char *middle_name,
-                     const char *suffix);
-
   /// Generate a get operation out of the attribute.
   be_operation *generate_get_operation (be_attribute *node);
 
   /// Generate a set operation out of the attribute.
   be_operation *generate_set_operation (be_attribute *node);
 };
-
 
 #endif // TAO_BE_VISITOR_AMH_PRE_PROC_H

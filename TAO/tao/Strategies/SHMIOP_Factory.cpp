@@ -11,14 +11,12 @@
 #include "ace/Argv_Type_Converter.h"
 #include "ace/OS_NS_strings.h"
 
-static const char prefix_[] = "shmiop";
+static char const prefix_[] = "shmiop";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_SHMIOP_Protocol_Factory::TAO_SHMIOP_Protocol_Factory ()
-  : TAO_Protocol_Factory (TAO_TAG_SHMEM_PROFILE),
-    mmap_prefix_ (0),
-    min_bytes_ (10*1024)        // @@ Nanbor, remove this magic number!!
+  : TAO_Protocol_Factory (TAO_TAG_SHMEM_PROFILE)
 {
 }
 
@@ -34,7 +32,7 @@ TAO_SHMIOP_Protocol_Factory::match_prefix (const ACE_CString &prefix)
   return (ACE_OS::strcasecmp (prefix.c_str (), ::prefix_) == 0);
 }
 
-const char *
+char const *
 TAO_SHMIOP_Protocol_Factory::prefix () const
 {
   return ::prefix_;
@@ -49,11 +47,11 @@ TAO_SHMIOP_Protocol_Factory::options_delimiter () const
 TAO_Acceptor *
 TAO_SHMIOP_Protocol_Factory::make_acceptor ()
 {
-  TAO_SHMIOP_Acceptor *acceptor = 0;
+  TAO_SHMIOP_Acceptor *acceptor {};
 
   ACE_NEW_RETURN (acceptor,
                   TAO_SHMIOP_Acceptor,
-                  0);
+                  nullptr);
 
   acceptor->set_mmap_options (this->mmap_prefix_,
                               this->min_bytes_);
@@ -72,7 +70,7 @@ TAO_SHMIOP_Protocol_Factory::init (int argc,
 
   while (arg_shifter.is_anything_left ())
     {
-      const ACE_TCHAR *current_arg = 0;
+      ACE_TCHAR const *current_arg {};
 
       if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-MMAPFileSize"))))
         {
@@ -96,11 +94,11 @@ TAO_SHMIOP_Protocol_Factory::init (int argc,
 TAO_Connector *
 TAO_SHMIOP_Protocol_Factory::make_connector ()
 {
-  TAO_Connector *connector = 0;
+  TAO_Connector *connector {};
 
   ACE_NEW_RETURN (connector,
                   TAO_SHMIOP_Connector,
-                  0);
+                  nullptr);
   return connector;
 }
 
@@ -109,7 +107,6 @@ TAO_SHMIOP_Protocol_Factory::requires_explicit_endpoint () const
 {
   return 1;
 }
-
 
 ACE_STATIC_SVC_DEFINE (TAO_SHMIOP_Protocol_Factory,
                        ACE_TEXT ("SHMIOP_Factory"),

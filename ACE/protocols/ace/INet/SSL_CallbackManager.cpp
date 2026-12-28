@@ -18,19 +18,15 @@ namespace ACE
   {
     int SSL_CallbackManager::ssl_ctx_mngr_index_ = (-2);
 
-    SSL_CallbackManager::SSL_CallbackManager ()
-      {
-      }
+    SSL_CallbackManager::SSL_CallbackManager () = default;
 
-    SSL_CallbackManager::~SSL_CallbackManager ()
-      {
-      }
+    SSL_CallbackManager::~SSL_CallbackManager () = default;
 
     void SSL_CallbackManager::initialize_callbacks (ACE_SSL_Context* ssl_ctx)
       {
         if (ssl_ctx_mngr_index_ < -1)
           {
-            ssl_ctx_mngr_index_ = ::SSL_CTX_get_ex_new_index (0, 0, 0,0,0);
+            ssl_ctx_mngr_index_ = ::SSL_CTX_get_ex_new_index (0, nullptr, nullptr, nullptr, nullptr);
             if (ssl_ctx_mngr_index_ < 0)
               {
                 INET_ERROR (1, (LM_ERROR, DLINFO
@@ -40,7 +36,7 @@ namespace ACE
               }
           }
 
-        this->ssl_ctx_ = ssl_ctx == 0 ? ACE_SSL_Context::instance () : ssl_ctx;
+        this->ssl_ctx_ = ssl_ctx == nullptr ? ACE_SSL_Context::instance () : ssl_ctx;
         ::SSL_CTX_set_ex_data (this->ssl_ctx_->context (), ssl_ctx_mngr_index_, this);
         this->ssl_ctx_->default_verify_callback (extern_C_verify_certificate_callback);
         ::SSL_CTX_set_default_passwd_cb (ssl_ctx->context(), extern_C_passwd_callback);
@@ -54,7 +50,7 @@ namespace ACE
 
     int SSL_CallbackManager::verify_certificate_callback (SSL_CertificateCallbackArg& arg)
       {
-        TCertificateCallback cert_cb = this->cert_callback_;
+        TCertificateCallback const cert_cb = this->cert_callback_;
         if (cert_cb)
           {
             cert_cb->handle_certificate_failure (arg);
@@ -64,7 +60,7 @@ namespace ACE
 
     void SSL_CallbackManager::passwd_callback (ACE_CString& pwd)
       {
-        TPasswordCallback pw_cb = passwd_callback_;
+        TPasswordCallback const pw_cb = passwd_callback_;
         if (pw_cb)
           {
             pw_cb->get_privatekey_password (pwd);
@@ -94,7 +90,9 @@ namespace ACE
     int extern_C_passwd_callback (char* buf, int size, int /*rwflag*/, void* user_data)
       {
         if (user_data == 0)
+        {
           return 0;
+        }
 
         SSL_CallbackManager* cbmngr = reinterpret_cast<SSL_CallbackManager*> (user_data);
 
@@ -110,9 +108,10 @@ namespace ACE
             return size;
           }
         else
+        {
           return 0;
+        }
       }
-
   }
 }
 

@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    UTF8_Latin1_Translator.h
- *
+ *  @file UTF8_Latin1_Translator.h
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
 
 #ifndef UTF8_LATIN1_TRANSLATOR_H
 #define UTF8_LATIN1_TRANSLATOR_H
@@ -21,8 +16,6 @@
 #include "tao/Codeset/codeset_export.h"
 #include "tao/Versioned_Namespace.h"
 #include "ace/CDR_Stream.h"
-
-// ****************************************************************
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -45,34 +38,35 @@ class TAO_Codeset_Export TAO_UTF8_Latin1_Translator
   : public ACE_Char_Codeset_Translator
 {
 public:
-  /// constructor
+  TAO_UTF8_Latin1_Translator (TAO_UTF8_Latin1_Translator const &) = delete;
+  TAO_UTF8_Latin1_Translator &operator= (TAO_UTF8_Latin1_Translator const &) = delete;
+  TAO_UTF8_Latin1_Translator (TAO_UTF8_Latin1_Translator &&) = delete;
+  TAO_UTF8_Latin1_Translator &operator= (TAO_UTF8_Latin1_Translator &&) = delete;
   TAO_UTF8_Latin1_Translator () = default;
+  ~TAO_UTF8_Latin1_Translator () override = default;
 
-  /// Virtual destruction
-  virtual ~TAO_UTF8_Latin1_Translator () = default;
+  /// @see ACE_Char_Codeset_Translator
+  ACE_CDR::Boolean read_char (ACE_InputCDR &,
+                              ACE_CDR::Char &) override;
+  ACE_CDR::Boolean read_string (ACE_InputCDR &,
+                                ACE_CDR::Char *&) override;
+  ACE_CDR::Boolean read_string (ACE_InputCDR &,
+                                std::string &) override;
+  ACE_CDR::Boolean read_char_array (ACE_InputCDR &,
+                                    ACE_CDR::Char *,
+                                    ACE_CDR::ULong) override;
+  ACE_CDR::Boolean write_char (ACE_OutputCDR &,
+                               ACE_CDR::Char) override;
+  ACE_CDR::Boolean write_string (ACE_OutputCDR &,
+                                 ACE_CDR::ULong,
+                                 ACE_CDR::Char const *) override;
+  ACE_CDR::Boolean write_char_array (ACE_OutputCDR &,
+                                     ACE_CDR::Char const *,
+                                     ACE_CDR::ULong) override;
+  ACE_CDR::ULong ncs () override { return 0x00010001U; }
+  ACE_CDR::ULong tcs () override { return 0x05010001U; }
 
-  // = Documented in $ACE_ROOT/ace/CDR_Stream.h
-  virtual ACE_CDR::Boolean read_char (ACE_InputCDR &,
-                                      ACE_CDR::Char &);
-  virtual ACE_CDR::Boolean read_string (ACE_InputCDR &,
-                                        ACE_CDR::Char *&);
-  virtual ACE_CDR::Boolean read_string (ACE_InputCDR &,
-                                        std::string &);
-  virtual ACE_CDR::Boolean read_char_array (ACE_InputCDR &,
-                                            ACE_CDR::Char *,
-                                            ACE_CDR::ULong);
-  virtual ACE_CDR::Boolean write_char (ACE_OutputCDR &,
-                                       ACE_CDR::Char);
-  virtual ACE_CDR::Boolean write_string (ACE_OutputCDR &,
-                                         ACE_CDR::ULong,
-                                         const ACE_CDR::Char *);
-  virtual ACE_CDR::Boolean write_char_array (ACE_OutputCDR &,
-                                             const ACE_CDR::Char *,
-                                             ACE_CDR::ULong);
-  virtual ACE_CDR::ULong ncs () {return 0x00010001U;}
-  virtual ACE_CDR::ULong tcs () {return 0x05010001U;}
-
-private:
+ private:
   ACE_CDR::ULong read_char_i (ACE_InputCDR &, ACE_CDR::Char &);
 
   ACE_CDR::Boolean write_char_i (ACE_OutputCDR &, ACE_CDR::Char);

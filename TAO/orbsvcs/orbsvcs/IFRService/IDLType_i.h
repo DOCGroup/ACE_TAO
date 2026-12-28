@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    IDLType_i.h
- *
- *  IDLType servant class.
- *
+ *  @file IDLType_i.h
+ *  @brief IDLType servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_IDLTYPE_I_H
 #define TAO_IDLTYPE_I_H
@@ -42,11 +35,9 @@ class TAO_Repository_i;
 class TAO_IFRService_Export TAO_IDLType_i : public virtual TAO_IRObject_i
 {
 public:
-  /// Constructor.
-  TAO_IDLType_i (TAO_Repository_i *repo);
+  explicit TAO_IDLType_i (TAO_Repository_i *repo);
 
-  /// Destructor.
-  virtual ~TAO_IDLType_i ();
+  ~TAO_IDLType_i () override;
   /// Defined in concrete classes.
   virtual CORBA::TypeCode_ptr type () = 0;
   /// Defined in concrete classes.

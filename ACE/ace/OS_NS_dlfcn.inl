@@ -1,8 +1,9 @@
-// -*- C++ -*-
 #include "ace/OS_NS_macros.h"
+#include <iterator>
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/Default_Constants.h"
 #include "ace/os_include/os_fcntl.h"
@@ -30,8 +31,10 @@ ACE_OS::dlclose (ACE_SHLIB_HANDLE handle)
 
   ACE_OSCALL (::dlsym (handle, ACE_TEXT ("_fini")), void *, ptr);
 
-  if (ptr != 0)
-    (*((int (*)(void)) ptr)) (); // Call _fini hook explicitly.
+  if (ptr != nullptr)
+    {
+      (*((int (*)(void)) ptr)) (); // Call _fini hook explicitly.
+    }
 # endif /* ACE_HAS_AUTOMATIC_INIT_FINI */
   return ::dlclose (handle);
 #elif defined (ACE_WIN32)
@@ -47,12 +50,14 @@ ACE_OS::dlerror ()
 {
   ACE_OS_TRACE ("ACE_OS::dlerror");
 # if defined (ACE_HAS_SVR4_DYNAMIC_LINKING)
-  const char *err = 0;
-  ACE_OSCALL (::dlerror (), const char *, err);
-  if (err == 0)
-    return 0;
+  char const *err {};
+  ACE_OSCALL (::dlerror (), char const *, err);
+  if (err == nullptr)
+    {
+      return nullptr;
+    }
 #   if defined (ACE_USES_WCHAR)
-  const size_t BufLen = 256;
+  size_t const BufLen = 256;
   static wchar_t buf[BufLen];
   ACE_OS::strncpy (buf, ACE_TEXT_CHAR_TO_TCHAR (err), BufLen);
   return buf;
@@ -65,21 +70,15 @@ ACE_OS::dlerror ()
   //FUZZ: enable check_for_lack_ACE_OS
 # elif defined (ACE_WIN32)
   static ACE_TCHAR buf[128];
-  ACE_TEXT_FormatMessage (FORMAT_MESSAGE_FROM_SYSTEM,
-                          0,
-                          ::GetLastError (),
-                          0,
-                          buf,
-                          sizeof buf / sizeof buf[0],
-                          0);
+  ACE_TEXT_FormatMessage (FORMAT_MESSAGE_FROM_SYSTEM, nullptr,::GetLastError (), 0, buf, std::size (buf), nullptr);
   return buf;
 # else
-  ACE_NOTSUP_RETURN (0);
+  ACE_NOTSUP_RETURN (nullptr);
 # endif /* ACE_HAS_SVR4_DYNAMIC_LINKING */
 }
 
 ACE_INLINE ACE_SHLIB_HANDLE
-ACE_OS::dlopen (const ACE_TCHAR *fname,
+ACE_OS::dlopen (ACE_TCHAR const *fname,
                 int mode)
 {
   ACE_OS_TRACE ("ACE_OS::dlopen");
@@ -88,7 +87,7 @@ ACE_OS::dlopen (const ACE_TCHAR *fname,
   void *handle;
   ACE_OSCALL (::dlopen (ACE_TEXT_ALWAYS_CHAR (fname), mode), void *, handle);
 #   if !defined (ACE_HAS_AUTOMATIC_INIT_FINI)
-  if (handle != 0)
+  if (handle != nullptr)
     {
       void *ptr;
       // Some systems (e.g., SunOS4) do not automatically call _init(), so
@@ -96,11 +95,11 @@ ACE_OS::dlopen (const ACE_TCHAR *fname,
 
       ACE_OSCALL (::dlsym (handle, ACE_TEXT ("_init")), void *, ptr);
 
-      if (ptr != 0 && (*((int (*)(void)) ptr)) () == -1) // Call _init hook explicitly.
+      if (ptr != nullptr && (*((int (*)(void)) ptr)) () == -1) // Call _init hook explicitly.
         {
           // Close down the handle to prevent leaks.
           ::dlclose (handle);
-          return 0;
+          return nullptr;
         }
     }
 #   endif /* ACE_HAS_AUTOMATIC_INIT_FINI */
@@ -108,10 +107,10 @@ ACE_OS::dlopen (const ACE_TCHAR *fname,
 # elif defined (ACE_WIN32)
   ACE_UNUSED_ARG (mode);
 
-  ACE_WIN32CALL_RETURN (ACE_TEXT_LoadLibrary (fname), ACE_SHLIB_HANDLE, 0);
+  ACE_WIN32CALL_RETURN (ACE_TEXT_LoadLibrary (fname), ACE_SHLIB_HANDLE, nullptr);
 # elif defined (ACE_VXWORKS) && !defined (__RTP__)
   ACE_UNUSED_ARG (mode);
-  MODULE* handle = 0;
+  MODULE* handle {};
   // Open readonly
   ACE_HANDLE filehandle = ACE_OS::open (fname,
                                         O_RDONLY,
@@ -119,41 +118,43 @@ ACE_OS::dlopen (const ACE_TCHAR *fname,
 
   if (filehandle != ACE_INVALID_HANDLE)
     {
-      ACE_OS::last_error(0);
+      ACE_OS::last_error (0);
       ACE_OSCALL ( ::loadModule (filehandle, LOAD_GLOBAL_SYMBOLS|LOAD_COMMON_MATCH_ALL ), MODULE *, handle);
       int loaderror = ACE_OS::last_error();
       ACE_OS::close (filehandle);
 
-      if ( (loaderror != 0) && (handle != 0) )
+      if ( (loaderror != 0) && (handle != nullptr) )
         {
           // ouch something went wrong most likely unresolved externals
           if (handle)
-            ::unldByModuleId ( handle, 0 );
-          handle = 0;
+            ::unldByModuleId (handle, 0);
+          handle = nullptr;
         }
     }
   else
     {
       // couldn't open file
-      handle = 0;
+      handle = nullptr;
     }
   return handle;
 # else
   ACE_UNUSED_ARG (fname);
   ACE_UNUSED_ARG (mode);
-  ACE_NOTSUP_RETURN (0);
+  ACE_NOTSUP_RETURN (nullptr);
 # endif /* ACE_HAS_SVR4_DYNAMIC_LINKING */
 }
 
 ACE_INLINE void *
 ACE_OS::dlsym (ACE_SHLIB_HANDLE handle,
-               const ACE_TCHAR *sname)
+               ACE_TCHAR const *sname)
 {
   ACE_OS_TRACE ("ACE_OS::dlsym");
 
   // Check if the handle is valid before making any calls using it.
   if (handle == ACE_SHLIB_INVALID_HANDLE)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   // Get the correct OS type.
 #if defined (ACE_USES_WCHAR)
@@ -162,15 +163,15 @@ ACE_OS::dlsym (ACE_SHLIB_HANDLE handle,
 #elif defined (ACE_VXWORKS)
   char *symbolname = const_cast<char *> (sname);
 #else
-  const char *symbolname = sname;
+  char const *symbolname = sname;
 #endif /* ACE_USES_WCHAR */
 
 # if defined (ACE_HAS_SVR4_DYNAMIC_LINKING)
 
 #   if defined (ACE_USES_ASM_SYMBOL_IN_DLSYM)
-  int const l = ACE_OS::strlen (symbolname) + 2;
+  int const l = std::strlen (symbolname) + 2;
   char *asm_symbolname {};
-  ACE_NEW_RETURN (asm_symbolname, char[l], 0);
+  ACE_NEW_RETURN (asm_symbolname, char[l], nullptr);
   ACE_OS::strcpy (asm_symbolname, "_") ;
   ACE_OS::strcpy (asm_symbolname + 1, symbolname) ;
   void *ace_result;
@@ -189,7 +190,7 @@ ACE_OS::dlsym (ACE_SHLIB_HANDLE handle,
   ACE_UNUSED_ARG (handle);
 #if (ACE_VXWORKS < 0x690)
   SYM_TYPE symtype;
-  char *value = 0;
+  char *value {};
   STATUS status;
   ACE_OSCALL (::symFindByName(sysSymTbl, symbolname, &value, &symtype), int, status);
 
@@ -204,7 +205,7 @@ ACE_OS::dlsym (ACE_SHLIB_HANDLE handle,
 
   ACE_OSCALL (::symFind(sysSymTbl, &symbolDesc), int, status);
 
-  return status == OK ? reinterpret_cast <void*>(symbolDesc.value) : nullptr;
+  return status == OK ? reinterpret_cast<void *> (symbolDesc.value) : nullptr;
 #endif /* (ACE_VXWORKS < 0x690) */
 
 # else

@@ -86,29 +86,46 @@ UTL_LabelList::UTL_LabelList (AST_UnionLabel *s,
 {
 }
 
-// Get list item.
+UTL_LabelList::~UTL_LabelList () = default;
+
+void
+UTL_LabelList::Union_Label_Deleter::operator() (AST_UnionLabel *label) const
+{
+  if (label != nullptr)
+    {
+      label->destroy ();
+      delete label;
+    }
+}
+
 AST_UnionLabel *
 UTL_LabelList::head ()
 {
-  return this->pd_car_data;
+  return this->pd_car_data.get ();
+}
+
+AST_UnionLabel const *
+UTL_LabelList::head () const
+{
+  return this->pd_car_data.get ();
 }
 
 // Copy a label list.
 UTL_LabelList *
 UTL_LabelList::copy ()
 {
-  AST_Expression *val = this->pd_car_data->label_val ();
+  AST_Expression * const val = this->pd_car_data->label_val ();
 
-  AST_Expression *val_copy = nullptr;
+  AST_Expression *val_copy {};
   ACE_NEW_RETURN (val_copy,
                   AST_Expression (val, val->ev ()->et),
                   nullptr);
 
-  AST_UnionLabel *label_copy =
+  AST_UnionLabel * const label_copy =
     idl_global->gen ()->create_union_label (this->pd_car_data->label_kind (),
                                             val_copy);
 
-  UTL_LabelList *retval = nullptr;
+  UTL_LabelList *retval {};
   ACE_NEW_RETURN (retval,
                   UTL_LabelList (label_copy,
                                  nullptr),
@@ -116,7 +133,7 @@ UTL_LabelList::copy ()
 
   if (this->tail () != nullptr)
     {
-      retval->nconc ((UTL_LabelList *) this->tail ()->copy ());
+      retval->nconc (static_cast<UTL_LabelList *> (this->tail ()->copy ()));
     }
 
   return retval;
@@ -125,9 +142,7 @@ UTL_LabelList::copy ()
 void
 UTL_LabelList::destroy ()
 {
-  this->pd_car_data->destroy ();
-  delete this->pd_car_data;
-  this->pd_car_data = nullptr;
+  this->pd_car_data.reset ();
 
   this->UTL_List::destroy ();
 }
@@ -139,14 +154,14 @@ UTL_LabellistActiveIterator::UTL_LabellistActiveIterator (UTL_LabelList *s)
 
 // Get current item.
 AST_UnionLabel *
-UTL_LabellistActiveIterator::item ()
+UTL_LabellistActiveIterator::item () const
 {
   if (this->source == nullptr)
     {
       return nullptr;
     }
 
-  UTL_LabelList *llist = dynamic_cast<UTL_LabelList *> (this->source);
+  UTL_LabelList * const llist = dynamic_cast<UTL_LabelList *> (this->source);
 
   return (llist != nullptr ? llist->head () : nullptr);
 }

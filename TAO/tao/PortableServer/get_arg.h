@@ -1,10 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file get_arg.h
  *
- *  Thru-POA/skeleton argument selection function templates.
+ *  @brief Thru-POA/skeleton argument selection function templates.
  *  @par
  *  These function templates are used to choose between arguments
  *  supplied in thru-POA collocated invocations and arguments in
@@ -20,8 +17,6 @@
  *
  *  @author  Ossama Othman
  */
-//=============================================================================
-
 #ifndef TAO_GET_ARG_H
 #define TAO_GET_ARG_H
 
@@ -43,7 +38,7 @@ namespace TAO
                  TAO::Argument * const * skel_args)
     {
       return
-        (details != 0 && details->use_stub_args ())
+        (details != nullptr && details->use_stub_args ())
         ? static_cast<typename TAO::Arg_Traits<T>::ret_val *> (
             details->args ()[0])->arg ()
         : static_cast<typename TAO::SArg_Traits<T>::ret_val *> (
@@ -58,7 +53,7 @@ namespace TAO
                 size_t i)
     {
       return
-        (details != 0 && details->use_stub_args ())
+        (details != nullptr && details->use_stub_args ())
         ? static_cast<typename TAO::Arg_Traits<T>::in_arg_val *> (
             details->args ()[i])->arg ()
         : static_cast<typename TAO::SArg_Traits<T>::in_arg_val *> (
@@ -73,7 +68,7 @@ namespace TAO
                    size_t i)
     {
       return
-        (details != 0 && details->use_stub_args ())
+        (details != nullptr && details->use_stub_args ())
         ? static_cast<typename TAO::Arg_Traits<T>::inout_arg_val *> (
             details->args ()[i])->arg ()
         : static_cast<typename TAO::SArg_Traits<T>::inout_arg_val *> (
@@ -88,7 +83,7 @@ namespace TAO
                  size_t i)
     {
       return
-        (details != 0 && details->use_stub_args ())
+        (details != nullptr && details->use_stub_args ())
         ? static_cast<typename TAO::Arg_Traits<T>::out_arg_val *> (
             details->args ()[i])->arg ()
         : static_cast<typename TAO::SArg_Traits<T>::out_arg_val *> (

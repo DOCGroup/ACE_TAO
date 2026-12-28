@@ -1,14 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   LifeCycle.h
- *
- * Test to check it ec and admin objects are destroyed.
- *
+ *  @file LifeCycle.h
+ * @brief Test to check it ec and admin objects are destroyed.
  *  @author Chanaka Liyanaarachchi <chanaka@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_LIFECYCLETST_H
 #define NOTIFY_LIFECYCLETST_H

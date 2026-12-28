@@ -1,25 +1,18 @@
-
-//=============================================================================
 /**
- *  @file     destroy.cpp
- *
- *   Modified ORB destruction test.
- *
+ *  @file destroy.cpp
+ *   @brief Modified ORB destruction test.
  *  @author  Andrew Schnable <Andrew.Schnable@veritas.com>  Iliyan Jeliazkov <jeliazkov_i@ociweb.com>
  */
-//=============================================================================
-
 
 #include "tao/corba.h"
 #include "tao/PortableServer/PortableServer.h"
 #include "tao/AnyTypeCode/Any.h"
 #include "tao/BiDir_GIOP/BiDirGIOP.h"
 
-
 int
 test_with_bidir_poa (int argc,
                      ACE_TCHAR **argv,
-                     const char *orb_name,
+                     char const *orb_name,
                      int destroy_orb)
 {
   try
@@ -35,7 +28,6 @@ test_with_bidir_poa (int argc,
 
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
-
 
       CORBA::PolicyList policies (1);
       policies.length (1);
@@ -64,7 +56,6 @@ test_with_bidir_poa (int argc,
 
       poa_manager->activate ();
 
-
       root_poa->destroy (true, true);
 
       if (destroy_orb)
@@ -72,7 +63,7 @@ test_with_bidir_poa (int argc,
           orb->destroy ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception raised");
     }
@@ -83,9 +74,9 @@ test_with_bidir_poa (int argc,
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
 
-  for (int i=0; i<10; i++)
+  for (int i {}; i<10; i++)
   {
     result = test_with_bidir_poa (argc, argv, "poa_1", 1);
     ACE_ASSERT (result == 0);

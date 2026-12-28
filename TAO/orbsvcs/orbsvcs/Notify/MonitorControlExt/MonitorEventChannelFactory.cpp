@@ -1,4 +1,5 @@
 #include "orbsvcs/Notify/MonitorControlExt/MonitorEventChannelFactory.h"
+#include <cstring>
 #include "orbsvcs/Notify/MonitorControlExt/NotifyMonitoringExtC.h"
 #include "orbsvcs/Notify/MonitorControlExt/MonitorEventChannel.h"
 #include "orbsvcs/Notify/MonitorControl/Dynamic_Statistic.h"
@@ -11,16 +12,14 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// ******************************************************************
 // Dynamic Statistic Classes
-// ******************************************************************
 
 class EventChannels
   : public TAO_Dynamic_Statistic<TAO_MonitorEventChannelFactory>
 {
 public:
   EventChannels (TAO_MonitorEventChannelFactory* ecf,
-                 const ACE_CString& name,
+                 ACE_CString const &name,
                  Monitor_Control_Types::Information_Type type,
                  bool active)
     : TAO_Dynamic_Statistic<TAO_MonitorEventChannelFactory> (ecf,
@@ -30,7 +29,7 @@ public:
   {
   }
 
-  virtual void update ()
+  void update () override
   {
     if (this->type () == Monitor_Control_Types::MC_LIST)
       {
@@ -40,7 +39,7 @@ public:
       }
     else
       {
-        this->receive (this->interf_->get_ecs (0, this->active_));
+        this->receive (this->interf_->get_ecs (nullptr, this->active_));
       }
   }
 
@@ -48,21 +47,18 @@ private:
   bool active_;
 };
 
-// ******************************************************************
 // TAO_MonitorEventChannelFactory Methods
-// ******************************************************************
 
-TAO_MonitorEventChannelFactory::TAO_MonitorEventChannelFactory (
-  const char* name)
+TAO_MonitorEventChannelFactory::TAO_MonitorEventChannelFactory (char const *name)
   : name_ (name)
 {
-  if (name != 0)
+  if (name != nullptr)
     {
       ACE_CString dir_name (this->name_ + "/");
       ACE_CString stat_name (dir_name +
                              NotifyMonitoringExt::ActiveEventChannelCount);
 
-      EventChannels* event_channels = 0;
+      EventChannels* event_channels {};
       ACE_NEW (event_channels,
                EventChannels (this,
                               stat_name,
@@ -75,7 +71,7 @@ TAO_MonitorEventChannelFactory::TAO_MonitorEventChannelFactory (
       this->stat_names_.push_back (stat_name);
 
       stat_name = dir_name + NotifyMonitoringExt::InactiveEventChannelCount;
-      event_channels = 0;
+      event_channels = nullptr;
       ACE_NEW (event_channels,
                EventChannels (this,
                               stat_name,
@@ -88,7 +84,7 @@ TAO_MonitorEventChannelFactory::TAO_MonitorEventChannelFactory (
       this->stat_names_.push_back (stat_name);
 
       stat_name = dir_name + NotifyMonitoringExt::ActiveEventChannelNames;
-      event_channels = 0;
+      event_channels = nullptr;
       ACE_NEW (event_channels,
                EventChannels (this,
                               stat_name,
@@ -101,7 +97,7 @@ TAO_MonitorEventChannelFactory::TAO_MonitorEventChannelFactory (
       this->stat_names_.push_back (stat_name);
 
       stat_name = dir_name + NotifyMonitoringExt::InactiveEventChannelNames;
-      event_channels = 0;
+      event_channels = nullptr;
       ACE_NEW (event_channels,
                EventChannels (this,
                               stat_name,
@@ -114,7 +110,7 @@ TAO_MonitorEventChannelFactory::TAO_MonitorEventChannelFactory (
       this->stat_names_.push_back (stat_name);
 
       stat_name = dir_name + NotifyMonitoringExt::EventChannelCreationTime;
-      Monitor_Base* timestamp = 0;
+      Monitor_Base* timestamp {};
       ACE_NEW (timestamp,
                Timestamp_Monitor (stat_name.c_str ()));
 
@@ -134,7 +130,7 @@ TAO_MonitorEventChannelFactory::TAO_MonitorEventChannelFactory (
       Monitor_Base* names =
         instance->get (NotifyMonitoringExt::EventChannelFactoryNames);
 
-      if (names == 0)
+      if (names == nullptr)
         {
           stat_name = NotifyMonitoringExt::EventChannelFactoryNames;
           ACE_NEW_THROW_EX (names,
@@ -154,9 +150,9 @@ TAO_MonitorEventChannelFactory::TAO_MonitorEventChannelFactory (
 TAO_MonitorEventChannelFactory::~TAO_MonitorEventChannelFactory ()
 {
   Monitor_Point_Registry* instance = Monitor_Point_Registry::instance ();
-  size_t size = this->stat_names_.size ();
+  size_t const size = this->stat_names_.size ();
 
-  for (size_t i = 0; i < size; ++i)
+  for (size_t i {}; i < size; ++i)
     {
       instance->remove (this->stat_names_[i].c_str ());
     }
@@ -164,12 +160,12 @@ TAO_MonitorEventChannelFactory::~TAO_MonitorEventChannelFactory ()
 
 CosNotifyChannelAdmin::EventChannel_ptr
 TAO_MonitorEventChannelFactory::create_named_channel (
-   const CosNotification::QoSProperties& initial_qos,
-   const CosNotification::AdminProperties& initial_admin,
+   CosNotification::QoSProperties const &initial_qos,
+   CosNotification::AdminProperties const &initial_admin,
    CosNotifyChannelAdmin::ChannelID_out id,
-   const char* name)
+   char const *name)
 {
-  if (ACE_OS::strlen (name) == 0)
+  if (std::strlen (name) == 0)
     {
       throw NotifyMonitoringExt::NameMapError ();
     }
@@ -177,7 +173,7 @@ TAO_MonitorEventChannelFactory::create_named_channel (
   ACE_CString sname (this->name_ + "/");
   sname += name;
 
-  ACE_WRITE_GUARD_RETURN (TAO_SYNCH_RW_MUTEX, guard, this->mutex_, 0);
+  ACE_WRITE_GUARD_RETURN (TAO_SYNCH_RW_MUTEX, guard, this->mutex_, nullptr);
 
   // Make sure the name isn't already used.
   if (this->map_.find (sname) == 0)
@@ -216,8 +212,8 @@ TAO_MonitorEventChannelFactory::create_named_channel (
 
 CosNotifyChannelAdmin::EventChannel_ptr
 TAO_MonitorEventChannelFactory::create_channel (
-  const CosNotification::QoSProperties& initial_qos,
-  const CosNotification::AdminProperties& initial_admin,
+  CosNotification::QoSProperties const &initial_qos,
+  CosNotification::AdminProperties const &initial_admin,
   CosNotifyChannelAdmin::ChannelID_out id)
 {
   CosNotifyChannelAdmin::EventChannel_var ec =
@@ -234,7 +230,7 @@ TAO_MonitorEventChannelFactory::create_channel (
   TAO_MonitorEventChannel* mec =
     dynamic_cast<TAO_MonitorEventChannel*> (ec->_servant ());
 
-  if (mec == 0)
+  if (mec == nullptr)
     {
       throw CORBA::INTERNAL ();
     }
@@ -245,11 +241,13 @@ TAO_MonitorEventChannelFactory::create_channel (
   ACE_OS::sprintf(name, "%d", id);
   sname += name;
 
-  ACE_WRITE_GUARD_RETURN (TAO_SYNCH_RW_MUTEX, guard, this->mutex_, 0);
+  ACE_WRITE_GUARD_RETURN (TAO_SYNCH_RW_MUTEX, guard, this->mutex_, nullptr);
 
   // Make sure the name isn't already used.
   if (this->map_.find (sname) == 0)
+  {
     throw NotifyMonitoringExt::NameAlreadyUsed ();
+  }
 
   // Event channel creation was successful, try to bind it in our map
   if (this->map_.bind (sname, id) != 0)
@@ -269,7 +267,7 @@ TAO_MonitorEventChannelFactory::remove (TAO_Notify_EventChannel* channel)
   TAO_MonitorEventChannel* mec =
     dynamic_cast<TAO_MonitorEventChannel*> (channel);
 
-  if (mec != 0)
+  if (mec != nullptr)
     {
       ACE_WRITE_GUARD (TAO_SYNCH_RW_MUTEX, guard, this->mutex_);
       this->map_.unbind (mec->name ());
@@ -282,7 +280,7 @@ size_t
 TAO_MonitorEventChannelFactory::get_suppliers (
   CosNotifyChannelAdmin::ChannelID id)
 {
-  size_t count = 0;
+  size_t count {};
   CosNotifyChannelAdmin::EventChannel_var ec =
     this->get_event_channel (id);
 
@@ -292,7 +290,7 @@ TAO_MonitorEventChannelFactory::get_suppliers (
         ec->get_all_supplieradmins ();
       CORBA::ULong length = supadmin_ids->length ();
 
-      for (CORBA::ULong j = 0; j < length; ++j)
+      for (CORBA::ULong j {}; j < length; ++j)
         {
           CosNotifyChannelAdmin::SupplierAdmin_var admin =
             ec->get_supplieradmin (supadmin_ids[j]);
@@ -313,7 +311,7 @@ size_t
 TAO_MonitorEventChannelFactory::get_consumers (
   CosNotifyChannelAdmin::ChannelID id)
 {
-  size_t count = 0;
+  size_t count {};
   CosNotifyChannelAdmin::EventChannel_var ec =
     this->get_event_channel (id);
 
@@ -323,7 +321,7 @@ TAO_MonitorEventChannelFactory::get_consumers (
         ec->get_all_consumeradmins ();
       CORBA::ULong length = conadmin_ids->length ();
 
-      for (CORBA::ULong j = 0; j < length; ++j)
+      for (CORBA::ULong j {}; j < length; ++j)
         {
           CosNotifyChannelAdmin::ConsumerAdmin_var admin =
             ec->get_consumeradmin (conadmin_ids[j]);
@@ -345,12 +343,12 @@ TAO_MonitorEventChannelFactory::get_ecs (
   Monitor_Control_Types::NameList* names,
   bool active)
 {
-  size_t count = 0;
+  size_t count {};
   CosNotifyChannelAdmin::ChannelIDSeq_var ids = this->get_all_channels ();
 
   CORBA::ULong total = ids->length ();
 
-  for (CORBA::ULong i = 0; i < total; ++i)
+  for (CORBA::ULong i {}; i < total; ++i)
     {
       CosNotifyChannelAdmin::ChannelID id = ids[i];
       bool want_event_channel = !active;
@@ -377,9 +375,9 @@ TAO_MonitorEventChannelFactory::get_ecs (
 
       if (want_event_channel)
         {
-          count++;
+          ++count;
 
-          if (names != 0)
+          if (names != nullptr)
             {
               ACE_READ_GUARD_RETURN (TAO_SYNCH_RW_MUTEX,
                                      guard,
@@ -387,7 +385,7 @@ TAO_MonitorEventChannelFactory::get_ecs (
                                      0);
 
               Map::iterator itr (this->map_);
-              Map::value_type* entry = 0;
+              Map::value_type* entry {};
 
               while (itr.next (entry))
                 {
@@ -405,13 +403,9 @@ TAO_MonitorEventChannelFactory::get_ecs (
   return count;
 }
 
-// ******************************************************************
 // Unbinder Helper
-// ******************************************************************
 
-TAO_MonitorEventChannelFactory::Unbinder::Unbinder (
-  TAO_MonitorEventChannelFactory::Map& map,
-  const ACE_CString& name)
+TAO_MonitorEventChannelFactory::Unbinder::Unbinder (TAO_MonitorEventChannelFactory::Map& map, ACE_CString const &name)
   : map_ (map),
      name_ (name),
      released_ (false)

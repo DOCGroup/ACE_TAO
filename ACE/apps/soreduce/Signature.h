@@ -1,8 +1,6 @@
-// -*- C++ -*-
 // File: Signature.h
 
 // Author: Phil Mesnier
-
 
 #ifndef _SIGNATURE_H_
 #define _SIGNATURE_H_
@@ -20,6 +18,11 @@
 
 #include <ace/SString.h>
 
+/**
+ * @brief Encapsulates one symbol reported by nm.
+ *
+ * Shared signatures avoid duplicating symbol strings across lists.
+ */
 class Signature {
 public:
   enum Kind {
@@ -27,7 +30,11 @@ public:
     undef_
   };
 
-  Signature (const ACE_CString &);
+  Signature (ACE_CString const &);
+  Signature (Signature const &) = delete;
+  Signature (Signature &&) = delete;
+  Signature &operator= (Signature const &) = delete;
+  Signature &operator= (Signature &&) = delete;
   void used ();
   int used_count() const;
 

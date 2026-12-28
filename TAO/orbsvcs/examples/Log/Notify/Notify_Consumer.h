@@ -1,15 +1,11 @@
-/* -*- C++ -*- */
-
-// ============================================================================
 /**
- *  @file   Notify_Consumer.h
+ *  @file Notify_Consumer.h
  *
- *  An example of using the Notify_Logging_Service.
+ *  @brief An example of using the Notify_Logging_Service.
  *  The Notify_Consumer consumes log-generated events.
  *
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
-// ============================================================================
 
 #ifndef NOTIFY_CONSUMER_H
 #define NOTIFY_CONSUMER_H
@@ -24,49 +20,50 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
+/**
+ * @brief Simple consumer of log-generated events.
+ */
 class Consumer
   : public POA_CosNotifyComm::PushConsumer
 {
-  // = TITLE
-  //   Simple consumer object
-  //
-  // = DESCRIPTION
-  //   This class is a consumer of log generated events.
-  //
 public:
-  Consumer ();
-  // Constructor
+  Consumer () = default;
+  Consumer (Consumer const &) = delete;
+  Consumer (Consumer &&) = delete;
+  Consumer &operator= (Consumer const &) = delete;
+  Consumer &operator= (Consumer &&) = delete;
 
-  int run (int argc, ACE_TCHAR* argv[]);
+  int run (int argc, ACE_TCHAR *argv[]);
   // Run the test
 
 protected:
-  CosNotifyChannelAdmin::ProxyID proxy_supplier_id_;
+  /// The proxy supplier ID.
+  CosNotifyChannelAdmin::ProxyID proxy_supplier_id_ {};
   // The proxy_supplier id.
 
   // = Methods
 
   // = NotifyPublish method
-  virtual void offer_change (
+  void offer_change (
         const CosNotification::EventTypeSeq & added,
-        const CosNotification::EventTypeSeq & removed);
+        const CosNotification::EventTypeSeq & removed) override;
 
   // = StructuredPushSupplier methods
-  virtual void push (const CORBA::Any &event);
+  void push (const CORBA::Any &event) override;
 
 
-  virtual void disconnect_push_consumer ();
+  void disconnect_push_consumer () override;
 
 private:
-  CORBA::ULong event_count_;
+  /// Number of events received.
+  CORBA::ULong event_count_ {};
   // Keep track of the number of events received.
 
-  // = Data Members
+  /// The ORB used by this consumer.
   CORBA::ORB_var orb_;
-  // The ORB that we use.
 
+  /// Handle to the name service.
   CosNaming::NamingContext_var naming_context_;
-  // Handle to the name service.
 
   DsNotifyLogAdmin::NotifyLogFactory_var notify_log_factory_;
 

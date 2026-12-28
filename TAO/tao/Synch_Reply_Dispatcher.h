@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Synch_Reply_Dispatcher.h
- *
- *  Dispatch the reply appropriately.
- *
+ *  @file Synch_Reply_Dispatcher.h
+ *  @brief Dispatch the reply appropriately.
  *  @author  Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_SYNCH_REPLY_DISPATCHER_H
 #define TAO_SYNCH_REPLY_DISPATCHER_H
@@ -43,21 +37,23 @@ class TAO_Export TAO_Synch_Reply_Dispatcher
   , public TAO_LF_Invocation_Event
 {
 public:
-  /// Constructor.
+  TAO_Synch_Reply_Dispatcher () = delete;
+  TAO_Synch_Reply_Dispatcher (TAO_Synch_Reply_Dispatcher const &) = delete;
+  TAO_Synch_Reply_Dispatcher &operator= (TAO_Synch_Reply_Dispatcher const &) = delete;
+  TAO_Synch_Reply_Dispatcher (TAO_Synch_Reply_Dispatcher &&) = delete;
+  TAO_Synch_Reply_Dispatcher &operator= (TAO_Synch_Reply_Dispatcher &&) = delete;
   TAO_Synch_Reply_Dispatcher (TAO_ORB_Core *orb_core,
                               IOP::ServiceContextList &sc);
-
-  /// Destructor.
-  virtual ~TAO_Synch_Reply_Dispatcher ();
+  ~TAO_Synch_Reply_Dispatcher () override;
 
   /// Return the reply CDR.
   TAO_InputCDR &reply_cdr ();
 
-  virtual int dispatch_reply (TAO_Pluggable_Reply_Params &params);
+  int dispatch_reply (TAO_Pluggable_Reply_Params &params) override;
 
-  virtual void connection_closed ();
+  void connection_closed () override;
 
-  virtual void reply_timed_out ();
+  void reply_timed_out () override;
 
 protected:
   /// The service context list

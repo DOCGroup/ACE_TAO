@@ -1,5 +1,5 @@
-
 #include "tao/IFR_Client/IFR_BasicC.h"
+#include <cstring>
 #include "tao/IFR_Client/IFR_Client_Adapter_Impl.h"
 #include "tao/AnyTypeCode/NVList.h"
 #include "tao/ORB.h"
@@ -9,7 +9,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
    {
-      int failed = 0;
+      bool failed = false;
 
       ACE_DEBUG((LM_DEBUG, "Start of Client\n"));
       // Initialise ORB.
@@ -20,7 +20,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       //
       ACE_DEBUG((LM_DEBUG, ". Find IFR\n"));
       CORBA::Object_var ifr_obj =
-        orb->resolve_initial_references( "InterfaceRepository");
+        orb->resolve_initial_references ("InterfaceRepository");
 
       ACE_DEBUG((LM_DEBUG, ". Narrow IFR\n"));
       CORBA::Repository_var ifr = CORBA::Repository::_narrow( ifr_obj.in());
@@ -67,27 +67,27 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // ... which are: in char p1...
       //
-      parameters[0].name = CORBA::string_dup("p1") ;
+      parameters[0].name = CORBA::string_dup ("p1");
       parameters[0].type_def =
          CORBA::PrimitiveDef::_duplicate( charPrimitive.in() ) ;
       parameters[0].type = charPrimitive->type() ;
-      parameters[0].mode = CORBA::PARAM_IN ;
+      parameters[0].mode = CORBA::PARAM_IN;
 
       // ...out long p2...
       //
-      parameters[1].name = CORBA::string_dup("p2") ;
+      parameters[1].name = CORBA::string_dup ("p2");
       parameters[1].type_def =
          CORBA::PrimitiveDef::_duplicate( longPrimitive.in() ) ;
       parameters[1].type = longPrimitive->type() ;
-      parameters[1].mode = CORBA::PARAM_OUT ;
+      parameters[1].mode = CORBA::PARAM_OUT;
 
       // ...and inout short p3
       //
-      parameters[2].name = CORBA::string_dup("p3") ;
+      parameters[2].name = CORBA::string_dup ("p3");
       parameters[2].type_def =
          CORBA::PrimitiveDef::_duplicate( shortPrimitive.in() ) ;
       parameters[2].type = shortPrimitive->type() ;
-      parameters[2].mode = CORBA::PARAM_INOUT ;
+      parameters[2].mode = CORBA::PARAM_INOUT;
 
       // ...and no exceptions...
       //
@@ -129,14 +129,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if( count != numParams )
       {
          ACE_DEBUG((LM_DEBUG, "Test failed - wrong number of elements n list\n")) ;
-         failed = 1 ;
+         failed = true;
       }
 
       CORBA::NamedValue_ptr nv = opList->item( 0 ) ;
-      if(ACE_OS::strcmp( nv->name(), "p1") != 0 )
+      if(std::strcmp( nv->name(), "p1") != 0 )
       {
          ACE_DEBUG((LM_DEBUG, "Test failed: param 1 wrong name\n"));
-         failed = 1 ;
+         failed = true;
       }
 
       CORBA::Boolean const eq_char =
@@ -145,19 +145,19 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if( !eq_char  )
       {
          ACE_DEBUG((LM_DEBUG, "Test failed: param 1 wrong type\n"));
-         failed = 1 ;
+         failed = true;
       }
       if( nv->flags() != CORBA::ARG_IN )
       {
          ACE_DEBUG((LM_DEBUG, "Test failed: param 1 wrong mode\n"));
-         failed = 1 ;
+         failed = true;
       }
 
       nv = opList->item( 1 ) ;
-      if(ACE_OS::strcmp( nv->name(), "p2") != 0 )
+      if(std::strcmp( nv->name(), "p2") != 0 )
       {
          ACE_DEBUG((LM_DEBUG, "Test failed: param 2 wrong name\n"));
-         failed = 1 ;
+         failed = true;
       }
 
       CORBA::Boolean const eq_long =
@@ -166,16 +166,16 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if( !eq_long  )
       {
          ACE_DEBUG((LM_DEBUG, "Test failed: param 2 wrong type\n"));
-         failed = 1 ;
+         failed = true;
       }
       if( nv->flags() != CORBA::ARG_OUT )
       {
          ACE_DEBUG((LM_DEBUG, "Test failed: param 2 wrong mode\n"));
-         failed = 1 ;
+         failed = true;
       }
 
       nv = opList->item( 2 ) ;
-      if(ACE_OS::strcmp( nv->name(), "p3") != 0 )
+      if(std::strcmp( nv->name(), "p3") != 0 )
       {
          ACE_DEBUG((LM_DEBUG, "Test failed: param 3 wrong name\n"));
          failed = 1 ;
@@ -204,23 +204,23 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       //orb->destroy();
 
-      if( failed == 1 )
+      if (failed)
       {
-         return 1 ;
+        return 1;
       }
-      ACE_DEBUG((LM_DEBUG, ". seems OK\n"));
+      ACE_DEBUG ((LM_DEBUG, ". seems OK\n"));
    }
-   catch (const CORBA::Exception& ex)
+   catch (CORBA::Exception const &ex)
    {
       ex._tao_print_exception ("Exception - test failed:\n");
       return 1;
    }
    catch (...)
    {
-     ACE_DEBUG((LM_DEBUG, "An unknown exception occurred - test failed\n"));
+     ACE_DEBUG ((LM_DEBUG, "An unknown exception occurred - test failed\n"));
      return 1;
    }
 
 
-   return 0 ;
+  return 0;
 }

@@ -5,8 +5,8 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Constraint_Interpreter::TAO_Constraint_Interpreter (
-    const CosTradingRepos::ServiceTypeRepository::TypeStruct& ts,
-    const char* constraints
+    CosTradingRepos::ServiceTypeRepository::TypeStruct const& ts,
+    char const *constraints
   )
   : TAO_Interpreter ()
 {
@@ -24,16 +24,19 @@ TAO_Constraint_Interpreter::TAO_Constraint_Interpreter (
   else
     {
       if (this->build_tree (constraints) != 0)
+      {
         throw CosTrading::IllegalConstraint (constraints);
+      }
 
       if (type_checker.validate (this->root_) == -1)
+      {
         throw CosTrading::IllegalConstraint (constraints);
+      }
     }
 }
 
 TAO_Constraint_Interpreter::
-TAO_Constraint_Interpreter (TAO_Constraint_Validator& validator,
-                           const char* constraints)
+TAO_Constraint_Interpreter (TAO_Constraint_Validator& validator, char const *constraints)
 {
   if (TAO_Interpreter::is_empty_string (constraints))
     {
@@ -44,16 +47,18 @@ TAO_Constraint_Interpreter (TAO_Constraint_Validator& validator,
   else
     {
       if (this->build_tree (constraints) != 0)
+      {
         throw CosTrading::IllegalConstraint (constraints);
+      }
 
       if (validator.validate (this->root_) == -1)
+      {
         throw CosTrading::IllegalConstraint (constraints);
+      }
     }
 }
 
-TAO_Constraint_Interpreter::~TAO_Constraint_Interpreter ()
-{
-}
+TAO_Constraint_Interpreter::~TAO_Constraint_Interpreter () = default;
 
 CORBA::Boolean
 TAO_Constraint_Interpreter::evaluate (CosTrading::Offer* offer)
@@ -69,8 +74,8 @@ TAO_Constraint_Interpreter::evaluate (TAO_Constraint_Evaluator& evaluator)
 }
 
 TAO_Preference_Interpreter::TAO_Preference_Interpreter (
-    const CosTradingRepos::ServiceTypeRepository::TypeStruct& ts,
-    const char* preference)
+    CosTradingRepos::ServiceTypeRepository::TypeStruct const& ts,
+    char const *preference)
     : TAO_Interpreter ()
 {
   TAO_Trader_Constraint_Validator type_checker (ts);
@@ -84,16 +89,19 @@ TAO_Preference_Interpreter::TAO_Preference_Interpreter (
   else
     {
       if (this->build_tree (preference) != 0)
+      {
         throw CosTrading::Lookup::IllegalPreference (preference);
+      }
 
       if (type_checker.validate (this->root_) == -1)
+      {
         throw CosTrading::Lookup::IllegalPreference (preference);
+      }
     }
 }
 
 TAO_Preference_Interpreter::
-TAO_Preference_Interpreter (TAO_Constraint_Validator& validator,
-                           const char* preference)
+TAO_Preference_Interpreter (TAO_Constraint_Validator& validator, char const *preference)
     : TAO_Interpreter ()
 {
   if (TAO_Interpreter::is_empty_string (preference))
@@ -105,16 +113,18 @@ TAO_Preference_Interpreter (TAO_Constraint_Validator& validator,
   else
     {
       if (this->build_tree (preference) != 0)
+      {
         throw CosTrading::Lookup::IllegalPreference (preference);
+      }
 
       if (validator.validate (this->root_) == -1)
+      {
         throw CosTrading::Lookup::IllegalPreference (preference);
+      }
     }
 }
 
-TAO_Preference_Interpreter::~TAO_Preference_Interpreter ()
-{
-}
+TAO_Preference_Interpreter::~TAO_Preference_Interpreter () = default;
 
 void
 TAO_Preference_Interpreter::
@@ -131,13 +141,13 @@ order_offer (TAO_Constraint_Evaluator& evaluator,
              CosTrading::Offer* offer,
              CosTrading::OfferId offer_id)
 {
-  if (this->root_ != 0)
+  if (this->root_ != nullptr)
     {
       Preference_Info pref_info;
 
       pref_info.offer_ = offer;
       pref_info.offer_id_ = offer_id;
-      pref_info.evaluated_ = 1;
+      pref_info.evaluated_ = true;
 
       if (evaluator.evaluate_preference (this->root_, pref_info.value_) == 0)
         {
@@ -148,9 +158,13 @@ order_offer (TAO_Constraint_Evaluator& evaluator,
           if (expr_type == TAO_FIRST
               || (expr_type == TAO_WITH
                   && ! static_cast<CORBA::Boolean> (pref_info.value_)))
-            this->offers_.enqueue_tail (pref_info);
+            {
+              this->offers_.enqueue_tail (pref_info);
+            }
           else
-            this->offers_.enqueue_head (pref_info);
+            {
+              this->offers_.enqueue_head (pref_info);
+            }
 
           if (expr_type == TAO_MIN || expr_type == TAO_MAX)
             {
@@ -165,7 +179,7 @@ order_offer (TAO_Constraint_Evaluator& evaluator,
                    offer_iter.done () == 0;
                    offer_iter.advance (), i++)
                 {
-                  Preference_Info* current_offer = 0;
+                  Preference_Info* current_offer = nullptr;
                   offer_iter.next (current_offer);
 
                   // Maintain the sorted order in the first partition.
@@ -181,7 +195,9 @@ order_offer (TAO_Constraint_Evaluator& evaluator,
                       this->offers_.set (pref_info, i);
                     }
                   else
+                  {
                     break;
+                  }
                 }
             }
         }
@@ -218,10 +234,9 @@ int
 TAO_Preference_Interpreter::
 remove_offer (CosTrading::Offer*& offer)
 {
-  CosTrading::OfferId offer_id = 0;
+  CosTrading::OfferId offer_id {};
   return this->remove_offer (offer, offer_id);
 }
-
 
 size_t
 TAO_Preference_Interpreter::num_offers ()

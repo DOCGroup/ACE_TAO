@@ -1,13 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
  *  @file Job_i.h
- *
- *  This file defines the servant for the Job.idl interface
- *
+ *  @brief This file defines the servant for the Job.idl interface
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef JOB_I_H
 #define JOB_I_H
 
@@ -28,28 +23,29 @@ class DT_Creator;
 class RTSCHEDTESTLIB_Export Job_i : public POA_Job
 {
  public:
-  /// Constructor
   Job_i (DT_Creator* dt_creator);
 
-  ~Job_i ();
+  ~Job_i () override;
 
   /// Init the state of this object.
   int init (ACE_Arg_Shifter& arg_shifter);
 
-  /// = Accessors
-  const ACE_CString& name ();
-  const ACE_CString& poa ();
+  /// @name Accessors
+  /// @{
+  ACE_CString const & name ();
+  ACE_CString const & poa ();
+  /// @}
 
-  /// = inteface Job method implementation.
-  virtual void work (CORBA::ULong work,
-         CORBA::Short importance);
+  /// Implements the Job::work operation.
+  void work (CORBA::ULong work,
+         CORBA::Short importance) override;
 
   virtual void post_work (int guid,
         int importance);
 
   void dump_stats ();
 
-  virtual void shutdown ();
+  void shutdown () override;
 
   int guid ();
 

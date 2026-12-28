@@ -1,5 +1,3 @@
-
-
 ThreadPool example for RT-Notification
 ======================================
 
@@ -9,7 +7,7 @@ The supplier sends an different event to each of the consumers in a
 supplier thread continuously.
 
 One of the consumers has 1 second delay in its push method.
-let us call it the "slow" consumer and  the other consumer - the "fast" consumer.
+let us call it the "slow" consumer and the other consumer - the "fast" consumer.
 
 If no threadpools are used then the throughput of both consumers is ~1
 event per second.
@@ -36,7 +34,6 @@ Supplier:
 
 -MaxEvents count
 
-
 Consumer:
 --------
 
@@ -53,6 +50,3 @@ Simply run the run_test.pl file.
 
 The run_test.pl file has options that can be modified to run the
 example with threadpools deployed at different points.
-
-
-

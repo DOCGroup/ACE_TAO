@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/PortableServer/LifespanStrategyPersistent.h"
 #include "tao/PortableServer/Root_POA.h"
 #include "tao/PortableServer/POAManager.h"
@@ -25,7 +24,7 @@ namespace TAO
     bool
     LifespanStrategyPersistent::validate (
       CORBA::Boolean is_persistent,
-      const TAO::Portable_Server::Temporary_Creation_Time& /*creation_time*/) const
+      TAO::Portable_Server::Temporary_Creation_Time const & /* creation_time */) const
     {
       return is_persistent;
     }
@@ -45,7 +44,7 @@ namespace TAO
     void
     LifespanStrategyPersistent::create_key (
       CORBA::Octet *buffer,
-      CORBA::ULong& starting_at)
+      CORBA::ULong &starting_at)
     {
       // Copy the persistence byte.
       buffer[starting_at] = static_cast<CORBA::Octet> (this->key_type ());
@@ -124,7 +123,7 @@ namespace TAO
     void
     LifespanStrategyPersistent::check_state ()
     {
-      this->poa_->tao_poa_manager().check_state ();
+      this->poa_->tao_poa_manager ().check_state ();
     }
 
     bool
@@ -134,8 +133,8 @@ namespace TAO
     }
 
     CORBA::Object_ptr
-    LifespanStrategyPersistent::imr_key_to_object (const TAO::ObjectKey &key,
-                                                   const char *type_id) const
+    LifespanStrategyPersistent::imr_key_to_object (TAO::ObjectKey const &key,
+                                                    char const *type_id) const
     {
       if (!this->use_imr_)
         {
@@ -155,9 +154,7 @@ namespace TAO
 
       return adapter->imr_key_to_object (this->poa_, key, type_id);
     }
-
   } /* namespace Portable_Server */
 } /* namespace TAO */
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL

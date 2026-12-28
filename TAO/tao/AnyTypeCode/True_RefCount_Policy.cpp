@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/AnyTypeCode/True_RefCount_Policy.h"
 
 #ifndef  __ACE_INLINE__
@@ -7,8 +6,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO::True_RefCount_Policy::~True_RefCount_Policy ()
-{
-}
+TAO::True_RefCount_Policy::~True_RefCount_Policy () = default;
 
 TAO_END_VERSIONED_NAMESPACE_DECL

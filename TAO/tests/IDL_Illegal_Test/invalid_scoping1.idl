@@ -1,0 +1,25 @@
+/**
+ *  @file invalid_scoping1.idl
+ *
+ *  @brief This file contains examples of IDL code that has
+ *  caused problems in the past for the TAO IDL
+ *  compiler. This test is to make sure the problems
+ *  stay fixed.
+ */
+
+module A {
+  typedef long mylong;
+  module B {
+    /// This is supposed to HIDE outer scope A
+    module A {
+      typedef short myshort;
+    };
+    typedef A::myshort CORRECT;
+    /// A leading global scope is required to refer to the outer module's @c mylong.
+    typedef A::mylong  INVALID;
+    /// Recursive search is not allowable above as the module A
+    /// being referenced is NOT the same as the local module A
+    /// that is hiding the outer scoped name, they just happen
+    /// to share the same short name.
+  };
+};

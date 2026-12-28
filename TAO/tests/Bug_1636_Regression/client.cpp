@@ -5,11 +5,10 @@
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
-  {
-    CORBA::ORB_var orb =
-      CORBA::ORB_init (argc, argv);
+    {
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-    ACE_DEBUG ((LM_DEBUG,"Get reference to the DynAny Factory\n"));
+    ACE_DEBUG ((LM_DEBUG, "Get reference to the DynAny Factory\n"));
     CORBA::Object_var obj =
       orb->resolve_initial_references ("DynAnyFactory");
 
@@ -21,42 +20,38 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     s_num.nature = 5;
 
     UnionIecs::S_num num1;
-    num1.num(s_num);
+    num1.num (s_num);
     CORBA::Any MyAny1;
     MyAny1 <<= num1;
 
     ACE_DEBUG ((LM_DEBUG,
                 "calling from_any () and to_any () with non-empty union...\n"));
-    DynamicAny::DynAny_var dynany1 =
-      daf->create_dyn_any_from_type_code (UnionIecs::_tc_S_num);
+    DynamicAny::DynAny_var const dynany1 = daf->create_dyn_any_from_type_code (UnionIecs::_tc_S_num);
 
     dynany1->from_any(MyAny1);
-    CORBA::Any_var arg1 =
-      dynany1->to_any ();
+    CORBA::Any_var const arg1 = dynany1->to_any ();
 
-    ACE_DEBUG ((LM_DEBUG, "...done\n"));
+      ACE_DEBUG ((LM_DEBUG, "...done\n"));
 
     UnionIecs::S_num num2;
-    num2._default();
+    num2._default ();
     CORBA::Any MyAny2;
     MyAny2 <<= num2;
 
     ACE_DEBUG ((LM_DEBUG,
-                "calling from_any () and to_any () with empty union...\n" ));
-    DynamicAny::DynAny_var dynany2 =
-      daf-> create_dyn_any_from_type_code (UnionIecs::_tc_S_num);
+                "calling from_any () and to_any () with empty union...\n"));
+    DynamicAny::DynAny_var const dynany2 = daf-> create_dyn_any_from_type_code (UnionIecs::_tc_S_num);
 
     dynany2->from_any (MyAny2);
 
-    CORBA::Any_var arg2 =
-      dynany2->to_any();
+    CORBA::Any_var const arg2 = dynany2->to_any ();
 
-    ACE_DEBUG ((LM_DEBUG,"...done.\nTest passed.\n"));
+      ACE_DEBUG ((LM_DEBUG, "...done.\nTest passed.\n"));
 
-    // Finally destroy the ORB
-    orb->destroy ();
-  }
-  catch (const CORBA::Exception& ex)
+      // Finally destroy the ORB
+      orb->destroy ();
+    }
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception - test failed:\n");
       return 1;

@@ -9,6 +9,7 @@
 // to enable/disable barrier sync on each svc a worker has done.
 
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_main.h"
 #include "ace/Task.h"
@@ -27,31 +28,38 @@ public:
   Worker_Task (ACE_Thread_Manager *thr_mgr,
                int n_threads,
                int inp_serialize = 1);
+  Worker_Task (Worker_Task const &) = delete;
+  Worker_Task (Worker_Task &&) = delete;
+  Worker_Task &operator= (Worker_Task const &) = delete;
+  Worker_Task &operator= (Worker_Task &&) = delete;
 
+  /// Produces input for workers.
   virtual int producer ();
-  // produce input for workers
 
   virtual int input (ACE_Message_Block *mb);
   // Fill one message block via a certain input strategy.
 
+  /// Forwards one message block via the selected output strategy.
   virtual int output (ACE_Message_Block *mb);
   // Forward one message block via a certain output strategy to the
   // next task if any.
 
+  /// Performs one message block-dependent service.
   virtual int service (ACE_Message_Block *mb, int iter);
   // Perform one message block dependant service.
 
 private:
-  virtual int put (ACE_Message_Block *mb, ACE_Time_Value *tv=0);
+  int put (ACE_Message_Block *mb, ACE_Time_Value *tv=nullptr) override;
 
-  virtual int svc ();
+  /// Prints a message and waits for all other threads on each iteration.
+  int svc () override;
   // Iterate <n_iterations> time printing off a message and "waiting"
   // for all other threads to complete this iteration.
 
   //FUZZ: disable check_for_lack_ACE_OS
-  // = Not needed for this test.
-  virtual int open (void *) { return 0; }
-  virtual int close (u_long)
+  /// These lifecycle hooks are not needed for this test.
+  int open (void *) override { return 0; }
+  int close (u_long) override
   {
   //FUZZ: enable check_for_lack_ACE_OS
 
@@ -60,8 +68,8 @@ private:
     return 0;
   }
 
+  /// Number of worker threads to run.
   int nt_;
-  // Number of worker threads to run.
 
   int inp_serialize_;
 
@@ -85,9 +93,11 @@ Worker_Task<BARRIER>::Worker_Task (ACE_Thread_Manager *thr_mgr,
 
   if (nt_ > 0 && inp_serialize == 1)
     if (this->activate (THR_NEW_LWP, n_threads) == -1)
-      ACE_ERROR ((LM_ERROR,
-                  "%p\n",
-                  "activate failed"));
+      {
+        ACE_ERROR ((LM_ERROR,
+                    "%p\n",
+                    "activate failed"));
+      }
 }
 
 // Simply enqueue the Message_Block into the end of the queue.
@@ -96,18 +106,22 @@ template <class BARRIER> int
 Worker_Task<BARRIER>::put (ACE_Message_Block *mb,
                            ACE_Time_Value *tv)
 {
-  int result;
+  int result {};
 
   if (this->inp_serialize_)
-    result = this->putq (mb, tv);
+    {
+      result = this->putq (mb, tv);
+    }
   else
     {
       static int iter = 0;
       result = this->service (mb, iter++);
 
       if (this->output (mb) < 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "(%t) output not connected!\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "(%t) output not connected!\n"));
+        }
 
       mb->release ();
     }
@@ -118,7 +132,7 @@ template <class BARRIER> int
 Worker_Task<BARRIER>::service (ACE_Message_Block *mb,
                                int iter)
 {
-  size_t length = mb->length ();
+  size_t const length = mb->length ();
 
   if (length > 0)
     {
@@ -147,11 +161,11 @@ Worker_Task<BARRIER>::svc ()
   // Keep looping, reading a message out of the queue, until we get a
   // message with a length == 0, which signals us to quit.
 
-  for (int iter = 1; ;iter++)
+  for (int iter = 1; ;++iter)
     {
-      ACE_Message_Block *mb = 0;
+      ACE_Message_Block *mb {};
 
-      int result = this->getq (mb);
+      int const result = this->getq (mb);
 
       if (result == -1)
         {
@@ -162,7 +176,7 @@ Worker_Task<BARRIER>::svc ()
           break;
         }
 
-      size_t length = mb->length ();
+      size_t const length = mb->length ();
       this->service (mb,iter);
 
       if (length == 0)
@@ -194,14 +208,16 @@ Worker_Task<BARRIER>::producer ()
   for (;;)
     {
       // Allocate a new message.
-      ACE_Message_Block *mb = 0;
+      ACE_Message_Block *mb {};
 
       ACE_NEW_RETURN (mb,
                       ACE_Message_Block (BUFSIZ),
                       -1);
 
       if (this->input (mb) == -1)
+      {
         return -1;
+      }
     }
 
   ACE_NOTREACHED (return 0);
@@ -220,17 +236,21 @@ Worker_Task<BARRIER>::input (ACE_Message_Block *mb)
 
 #if !defined (manual)
   static int l = 0;
-  char str[] = "kalle";
-  ACE_OS::strcpy (mb->rd_ptr (), str);
+  char const str[] = "kalle";
+  std::strcpy (mb->rd_ptr (), str);
 
-  size_t n = ACE_OS::strlen (str);
+  size_t n = std::strlen (str);
 
   if (l == 1000)
+  {
     n = 1;
-  l++;
+  }
+  ++l;
 
   if (l == 0 || (l % 100 == 0))
+  {
     ACE_OS::sleep (5);
+  }
   if (n <= 1)
 #else
     ACE_DEBUG ((LM_DEBUG,
@@ -245,7 +265,7 @@ Worker_Task<BARRIER>::input (ACE_Message_Block *mb)
       // cout << "\nvor loop, dump of task msg queue:\n" << endl;
       // this->msg_queue ()->dump ();
 
-      for (int i = 0; i < nt_; i++)
+      for (int i = 0; i < nt_; ++i)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "(%t) eof, sending block for thread=%d\n",
@@ -257,9 +277,11 @@ Worker_Task<BARRIER>::input (ACE_Message_Block *mb)
           mb1->length (0);
 
           if (this->put (mb1) == -1)
-            ACE_ERROR ((LM_ERROR,
-                        "(%t) %p\n",
-                        "put"));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "(%t) %p\n",
+                          "put"));
+            }
 #if defined (delay_put)
           // this sleep helps to shutdown correctly -> was an error!
           ACE_OS::sleep (1);
@@ -274,9 +296,11 @@ Worker_Task<BARRIER>::input (ACE_Message_Block *mb)
       mb->wr_ptr (n);
 
       if (this->put (mb) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "(%t) %p\n",
-                    "put"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "(%t) %p\n",
+                      "put"));
+        }
     }
   return 0;
 }
@@ -284,7 +308,7 @@ Worker_Task<BARRIER>::input (ACE_Message_Block *mb)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int n_threads = argc > 1 ? ACE_OS::atoi (argv[1]) : ACE_DEFAULT_THREADS;
+  int const n_threads = argc > 1 ? ACE_OS::atoi (argv[1]) : ACE_DEFAULT_THREADS;
 
   ACE_DEBUG ((LM_DEBUG,
               "(%t) worker threads running=%d\n",

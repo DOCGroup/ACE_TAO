@@ -9,7 +9,7 @@ ACE_TString ior = ACE_TEXT ("file://test.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -28,11 +28,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     // Initialize the ORB.
-    CORBA::ORB_var orb = CORBA::ORB_init( argc, argv );
+    CORBA::ORB_var const orb = CORBA::ORB_init( argc, argv );
 
     if (parse_args(argc, argv) != 0) {
       return 1;
@@ -60,7 +60,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     // Print the Messenger's reply.
     std::cout << "Reply: " << msg.in() << std::endl;
 
-    orb->destroy();
+    orb->destroy ();
 
     return 0;
   }

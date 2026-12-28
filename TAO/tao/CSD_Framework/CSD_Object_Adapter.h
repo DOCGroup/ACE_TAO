@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file CSD_Object_Adapter.h
- *
  *  @author Yan Dai (dai_y@ociweb.com)
  */
-//=============================================================================
-
 
 #ifndef TAO_CSD_OBJECT_ADAPTER_H
 #define TAO_CSD_OBJECT_ADAPTER_H
@@ -34,17 +28,15 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_CSD_FW_Export TAO_CSD_Object_Adapter : public TAO_Object_Adapter
 {
 public:
-  /// Constructor
-  TAO_CSD_Object_Adapter (const TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters &creation_parameters,
+  TAO_CSD_Object_Adapter () = delete;
+  TAO_CSD_Object_Adapter (TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const &creation_parameters,
                           TAO_ORB_Core &orb_core);
-
-  /// Destructor
-  virtual ~TAO_CSD_Object_Adapter ();
+  ~TAO_CSD_Object_Adapter () override;
 
   /// Hand the request to the Service_Dispatching_Strategy_Proxy for
   /// dispatching.
-  virtual void do_dispatch (TAO_ServerRequest& req,
-                            TAO::Portable_Server::Servant_Upcall& upcall);
+  void do_dispatch (TAO_ServerRequest& req,
+                    TAO::Portable_Server::Servant_Upcall& upcall) override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -1,7 +1,5 @@
-// -*- C++ -*-
 /**
- *  @file   EC_Factory.h
- *
+ *  @file EC_Factory.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -47,8 +45,8 @@ class TAO_EC_Scheduling_Strategy;
 class TAO_EC_ConsumerControl;
 class TAO_EC_SupplierControl;
 
-typedef TAO_ESF_Proxy_Collection<TAO_EC_ProxyPushConsumer> TAO_EC_ProxyPushConsumer_Collection;
-typedef TAO_ESF_Proxy_Collection<TAO_EC_ProxyPushSupplier> TAO_EC_ProxyPushSupplier_Collection;
+using TAO_EC_ProxyPushConsumer_Collection = TAO_ESF_Proxy_Collection<TAO_EC_ProxyPushConsumer>;
+using TAO_EC_ProxyPushSupplier_Collection = TAO_ESF_Proxy_Collection<TAO_EC_ProxyPushSupplier>;
 
 /**
  * @class TAO_EC_Factory
@@ -66,7 +64,6 @@ typedef TAO_ESF_Proxy_Collection<TAO_EC_ProxyPushSupplier> TAO_EC_ProxyPushSuppl
 class TAO_RTEvent_Serv_Export TAO_EC_Factory : public ACE_Service_Object
 {
 public:
-  /// destructor...
   TAO_EC_Factory ();
   virtual ~TAO_EC_Factory ();
 

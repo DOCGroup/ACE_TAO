@@ -1,15 +1,8 @@
-
-//=============================================================================
 /**
- *  @file     Collocation_Tester.h
- *
- *   Server class to perform testing of TAO's collocation mechanism.
- *
+ *  @file Collocation_Tester.h
+ *   @brief Server class to perform testing of TAO's collocation mechanism.
  *  @author  Nanbor Wang
  */
-//=============================================================================
-
-
 #if !defined (TAO_COLLOCATION_TEST_H)
 #define TAO_COLLOCATION_TEST_H
 
@@ -22,7 +15,11 @@
 class Collocation_Test
 {
 public:
-  Collocation_Test ();
+  Collocation_Test () = default;
+  Collocation_Test (Collocation_Test const &) = delete;
+  Collocation_Test (Collocation_Test &&) = delete;
+  Collocation_Test &operator= (Collocation_Test const &) = delete;
+  Collocation_Test &operator= (Collocation_Test &&) = delete;
 
   void shutdown ();
 

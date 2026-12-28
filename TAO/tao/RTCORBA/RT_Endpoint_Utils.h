@@ -1,16 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   RT_Endpoint_Utils.h
- *
- *  Commonly used utility methods used by RT_Endpoint_Selectors.
- *
+ *  @file RT_Endpoint_Utils.h
+ *  @brief Commonly used utility methods used by RT_Endpoint_Selectors.
  *  @author Angelo Corsaro <corsaro@cs.wustl.edu>
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef RT_ENDPOINT_UTILS_H
 #define RT_ENDPOINT_UTILS_H
@@ -40,13 +33,10 @@ namespace TAO
 class TAO_RTCORBA_Export TAO_RT_Endpoint_Utils
 {
 public:
+  TAO_RT_Endpoint_Utils () = delete;
   static
   CORBA::Policy_ptr policy (TAO_Cached_Policy_Type type,
                             TAO::Profile_Transport_Resolver &r);
-
-private:
-  /// ctor.
-  TAO_RT_Endpoint_Utils ();
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

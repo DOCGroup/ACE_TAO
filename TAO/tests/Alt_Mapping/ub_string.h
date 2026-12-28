@@ -1,37 +1,32 @@
-
-//=============================================================================
 /**
- *  @file    ub_string.h
- *
- *   Tests unbounded string
- *
+ *  @file ub_string.h
+ *   @brief Tests unbounded string
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_UNBOUNDED_STRING_H
 #define PARAM_TEST_UNBOUNDED_STRING_H
 
 #include "alt_mappingC.h"
 
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
-//                        test unbounded strings
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+/// Tests an unbounded string.
 class Test_Unbounded_String
 {
 public:
   /// ctor
   Test_Unbounded_String ();
-
   /// dtor
   ~Test_Unbounded_String ();
+  Test_Unbounded_String (Test_Unbounded_String const &) = delete;
+  Test_Unbounded_String (Test_Unbounded_String &&) = delete;
+  Test_Unbounded_String &operator= (Test_Unbounded_String const &) = delete;
+  Test_Unbounded_String &operator= (Test_Unbounded_String &&) = delete;
 
   /// run the SII test
   int run_sii_test (Alt_Mapping_ptr objref);
 
   /// return operation name
-  const char *opname () const;
+  char const *opname () const;
 
   /// set values for parameters
   int init_parameters (Alt_Mapping_ptr objref);

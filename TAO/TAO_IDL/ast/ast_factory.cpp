@@ -77,6 +77,23 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 #include "utl_exceptlist.h"
 #include "utl_namelist.h"
 
+#include <memory>
+
+namespace
+{
+  struct UTL_NameList_Deleter
+  {
+    void operator() (UTL_NameList *list) const
+    {
+      if (list != nullptr)
+        {
+          list->destroy ();
+          delete list;
+        }
+    }
+  };
+}
+
 AST_Decl::NodeType const
 AST_Factory::NT = AST_Decl::NT_factory;
 
@@ -87,26 +104,22 @@ AST_Factory::AST_Factory (UTL_ScopedName *n)
               n),
     UTL_Scope (AST_Decl::NT_factory),
     pd_exceptions (nullptr),
-    pd_n_exceptions (0),
-    argument_count_ (-1),
-    has_native_ (0)
+    pd_n_exceptions (0)
 {
 }
 
-AST_Factory::~AST_Factory ()
-{
-}
+AST_Factory::~AST_Factory () = default;
 
 // Public operations.
 
 UTL_ExceptList *
-AST_Factory::exceptions ()
+AST_Factory::exceptions () const
 {
-  return this->pd_exceptions;
+  return this->pd_exceptions.get ();
 }
 
-int
-AST_Factory::n_exceptions ()
+size_t
+AST_Factory::n_exceptions () const
 {
   return this->pd_n_exceptions;
 }
@@ -121,7 +134,7 @@ AST_Factory::argument_count ()
 }
 
 // Return if any argument or the return type is a <native> type.
-int
+bool
 AST_Factory::has_native ()
 {
   this->compute_argument_attr ();
@@ -132,11 +145,7 @@ AST_Factory::has_native ()
 void
 AST_Factory::destroy ()
 {
-  if (nullptr != this->pd_exceptions)
-    {
-      this->pd_exceptions->destroy ();
-      this->pd_exceptions = nullptr;
-    }
+  this->pd_exceptions.reset ();
 
   this->AST_Decl::destroy ();
   this->UTL_Scope::destroy ();
@@ -152,11 +161,11 @@ AST_Factory::be_add_exceptions (UTL_ExceptList *t)
     }
   else
     {
-      this->pd_exceptions = t;
+      this->pd_exceptions.reset (t);
       this->pd_n_exceptions = (t == nullptr ? 0 : t->length ());
     }
 
-  return this->pd_exceptions;
+  return this->pd_exceptions.get ();
 }
 
 // Private operations.
@@ -170,10 +179,6 @@ AST_Factory::compute_argument_attr ()
       return 0;
     }
 
-  AST_Decl *d = nullptr;
-  AST_Type *type = nullptr;
-  AST_Argument *arg = nullptr;
-
   this->argument_count_ = 0;
 
   // If there are elements in this scope.
@@ -184,19 +189,19 @@ AST_Factory::compute_argument_attr ()
            i.next ())
         {
           // Get the next AST decl node.
-          d = i.item ();
+          AST_Decl * const d = i.item ();
 
           if (d->node_type () == AST_Decl::NT_argument)
             {
-              this->argument_count_++;
+              ++this->argument_count_;
 
-              arg = dynamic_cast<AST_Argument*> (d);
+              AST_Argument * const arg = dynamic_cast<AST_Argument*> (d);
 
-              type = dynamic_cast<AST_Type*> (arg->field_type ());
+              AST_Type * const type = dynamic_cast<AST_Type*> (arg->field_type ());
 
               if (type->node_type () == AST_Decl::NT_native)
                 {
-                  this->has_native_ = 1;
+                  this->has_native_ = true;
                 }
             }
         }
@@ -214,19 +219,17 @@ AST_Factory::fe_add_argument (AST_Argument *t)
 UTL_NameList *
 AST_Factory::fe_add_exceptions (UTL_NameList *t)
 {
-  UTL_ScopedName *nl_n = nullptr;
-  AST_Type *fe = nullptr;
-  AST_Decl *d = nullptr;
+  std::unique_ptr<UTL_NameList, UTL_NameList_Deleter> const t_owner (t);
 
-  this->pd_exceptions = nullptr;
+  this->pd_exceptions.reset ();
 
   for (UTL_NamelistActiveIterator nl_i (t);
        !nl_i.is_done ();
        nl_i.next ())
     {
-      nl_n = nl_i.item ();
+      UTL_ScopedName * const nl_n = nl_i.item ();
 
-      d = this->defined_in ()->lookup_by_name (nl_n, true);
+      AST_Decl * const d = this->defined_in ()->lookup_by_name (nl_n, true);
 
       if (d == nullptr)
         {
@@ -234,7 +237,7 @@ AST_Factory::fe_add_exceptions (UTL_NameList *t)
           return nullptr;
         }
 
-      AST_Decl::NodeType nt = d->node_type ();
+      AST_Decl::NodeType const nt = d->node_type ();
 
       if (nt != AST_Decl::NT_except
           && nt != AST_Decl::NT_param_holder)
@@ -244,41 +247,32 @@ AST_Factory::fe_add_exceptions (UTL_NameList *t)
           return nullptr;
         }
 
-      fe = dynamic_cast<AST_Type*> (d);
+      AST_Type * const fe = dynamic_cast<AST_Type*> (d);
 
-      UTL_ExceptList *el = nullptr;
+      UTL_ExceptList *el {};
       ACE_NEW_RETURN (el,
                       UTL_ExceptList (fe, nullptr),
                       nullptr);
 
       if (this->pd_exceptions == nullptr)
         {
-          this->pd_exceptions = el;
+          this->pd_exceptions.reset (el);
         }
       else
         {
           this->pd_exceptions->nconc (el);
         }
 
-      this->pd_n_exceptions++;
+      ++this->pd_n_exceptions;
     }
 
-  // This return value is never used, it's easier to
-  // destroy it here and return 0 than to destroy it
-  // each place it is passed in.
-  t->destroy ();
-  delete t;
-  t = nullptr;
-
-  return t;
+  return nullptr;
 }
 
 // Dump this AST_Factory node to the ostream o.
 void
 AST_Factory::dump (ACE_OSTREAM_TYPE &o)
 {
-  AST_Decl *d = nullptr;
-
   this->dump_i (o, "factory ");
   this->local_name ()->dump (o);
   this->dump_i (o, "(");
@@ -287,7 +281,7 @@ AST_Factory::dump (ACE_OSTREAM_TYPE &o)
   for (UTL_ScopeActiveIterator i (this, IK_decls);
        !i.is_done ();)
     {
-      d = i.item ();
+      AST_Decl * const d = i.item ();
       d->dump (o);
       i.next ();
 

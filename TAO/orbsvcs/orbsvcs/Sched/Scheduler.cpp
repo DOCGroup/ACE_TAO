@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Scheduler.cpp
- *
+ *  @file Scheduler.cpp
  *  @author David Levine
  */
-//=============================================================================
-
 
 #include "orbsvcs/Log_Macros.h"
 #include "ace/Sched_Params.h"
@@ -24,7 +20,7 @@
 
 const ACE_Scheduler::mode_t ACE_Scheduler::CURRENT_MODE = 0xFFFFFFFF;
 
-ACE_Scheduler *ACE_Scheduler::instance_ = 0;
+ACE_Scheduler *ACE_Scheduler::instance_ = nullptr;
 
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -115,12 +111,8 @@ ACE_Scheduler::ACE_Scheduler () :
 }
 
 
-ACE_Scheduler::~ACE_Scheduler ()
-{
-}
+ACE_Scheduler::~ACE_Scheduler () = default;
 
-
-// ************************************************************
 
 ACE_Scheduler::status_t
 ACE_Scheduler::get_rt_info (Object_Name name,
@@ -130,9 +122,9 @@ ACE_Scheduler::get_rt_info (Object_Name name,
 
   // This makes a copy.  We can optimize this with our own string
   // class.
-  ACE_CString lookup (name);
+  ACE_CString const lookup (name);
   // Search the map for the <name>.  If found, return the RT_Info.
-  RT_Info **info_array = 0;
+  RT_Info **info_array {};
   if (info_collection_.find (lookup, info_array) >= 0)
     {
       rtinfo = info_array[0];
@@ -152,13 +144,13 @@ ACE_Scheduler::get_rt_info (Object_Name name,
         {
           delete rtinfo;
           delete [] info_array;
-          rtinfo = 0;
+          rtinfo = nullptr;
           return FAILED; // Error!
         }
       else
         {
           // Register the array.
-          status_t result = this->register_task (info_array, 1, handle);
+          status_t const result = this->register_task (info_array, 1, handle);
           if (result == SUCCEEDED)
             {
               rtinfo->handle = handle;
@@ -183,13 +175,10 @@ int ACE_Scheduler::number_of_dependencies(RT_Info& rt_info)
   return rt_info.dependencies.length();
 }
 
-int ACE_Scheduler::add_dependency(RT_Info* rt_info,
-                              const Dependency_Info& d)
+int ACE_Scheduler::add_dependency (RT_Info *rt_info, Dependency_Info const &d)
 {
-  // ORBSVCS_DEBUG ((LM_DEBUG, "Sched (%t) adding dependency to: %s\n",
-  //              (const char*)rt_info->entry_point));
   RtecScheduler::Dependency_Set& set = rt_info->dependencies;
-  int l = set.length();
+  int const l = set.length();
   set.length(l + 1);
   set[l] = d;
   return 0;
@@ -210,7 +199,7 @@ void ACE_Scheduler::export_to_file (RT_Info& info, FILE* file)
                           ACE_TEXT("%d\n%d\n")
                           ACE_UINT64_FORMAT_SPECIFIER ACE_TEXT("\n")
                           ACE_TEXT("%u\n# begin dependencies\n%d\n"),
-                          (const char*)info.entry_point,
+                          static_cast<char const *> (info.entry_point),
                           info.handle,
                           ORBSVCS_Time::to_hrtime (info.worst_case_execution_time) / 1,
                           ORBSVCS_Time::to_hrtime (info.typical_execution_time) / 1,
@@ -221,28 +210,26 @@ void ACE_Scheduler::export_to_file (RT_Info& info, FILE* file)
                           info.threads,
                           number_of_dependencies(info));
 
-  for (int i = 0; i < number_of_dependencies(info); ++i)
+  for (int i {}; i < number_of_dependencies(info); ++i)
     {
       RT_Info tmp;
       // TODO: info.dependencies [i].rt_info >>= &tmp;
       (void) ACE_OS::fprintf (file, "%s, %d\n",
-                              (const char*)tmp.entry_point,
-                              info.dependencies[i].number_of_calls);
+                           static_cast<char const *> (tmp.entry_point),
+                           info.dependencies[i].number_of_calls);
     }
 
-  (void) ACE_OS::fprintf (file, "# end dependencies\n%d\n%d\n\n",
-                          info.priority,
-                          info.preemption_subpriority);
-
+  (void) ACE_OS::fprintf (file, "# end dependencies\n%d\n%d\n\n", info.priority, info.preemption_subpriority);
 }
 
+/// Provides the thread priority and queue type for the given priority level.
 int
-ACE_Scheduler::dispatch_configuration (const Preemption_Priority & p_priority,
+ACE_Scheduler::dispatch_configuration (Preemption_Priority const &p_priority,
                                        OS_Thread_Priority & priority,
                                        Dispatching_Type & d_type)
 {
   // look up the stored configuration info for the given priority level
-  Config_Info *config_info;
+  Config_Info *config_info {};
   if (lookup_config_info (p_priority, config_info) != SUCCEEDED)
   {
     ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -256,4 +243,3 @@ ACE_Scheduler::dispatch_configuration (const Preemption_Priority & p_priority,
 
   return 0;
 }
-  // provide the thread priority and queue type for the given priority level

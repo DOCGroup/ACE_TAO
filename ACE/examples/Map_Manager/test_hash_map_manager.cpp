@@ -9,14 +9,16 @@
 
 const int MAX_KEY_LEN = 1000;
 
-typedef ACE_Hash_Map_Manager<ACE_TString, ACE_TString, ACE_SYNCH_RW_MUTEX> MAP_MANAGER;
+using MAP_MANAGER = ACE_Hash_Map_Manager<ACE_TString, ACE_TString, ACE_SYNCH_RW_MUTEX>;
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (argc != 4)
-    ACE_ERROR_RETURN ((LM_ERROR, "usage: %s tablesize file1 file2\n",
-                       argv[0]), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "usage: %s tablesize file1 file2\n",
+                         argv[0]), -1);
+    }
   else
     {
       int total = ACE_OS::atoi (argv[1]);
@@ -31,7 +33,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       while (ACE_OS::fgets (key, sizeof key, stdin))
         // stream ops are just too slow!!
         {
-          ACE_TString string (key);
+          ACE_TString const string (key);
           hash.bind (string, string);
         }
 
@@ -39,7 +41,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       MAP_MANAGER::ITERATOR iterator (hash);
 
-      for (MAP_MANAGER::ENTRY *entry = 0;
+      for (MAP_MANAGER::ENTRY *entry {};
            iterator.next (entry) != 0;
            iterator.advance ())
         ACE_DEBUG ((LM_DEBUG, "%s %s\n",

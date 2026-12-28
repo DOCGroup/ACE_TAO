@@ -1,11 +1,6 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
 *  @file UpdateableServerInfo.h
-*
 */
-//=============================================================================
 
 #ifndef UPDATEABLE_SERVER_INFO_H
 #define UPDATEABLE_SERVER_INFO_H
@@ -14,7 +9,7 @@
 #include "ImR_LocatorC.h"
 
 class Locator_Repository;
-typedef ACE_Strong_Bound_Ptr<Locator_Repository, ACE_Null_Mutex> Repository_Ptr;
+using Repository_Ptr = ACE_Strong_Bound_Ptr<Locator_Repository, ACE_Null_Mutex>;
 
 /**
 * @class UpdateableServerInfo
@@ -25,15 +20,14 @@ typedef ACE_Strong_Bound_Ptr<Locator_Repository, ACE_Null_Mutex> Repository_Ptr;
 class UpdateableServerInfo
 {
 public:
-  /// Constructor
+  UpdateableServerInfo &operator= (UpdateableServerInfo const &) = delete;
   /// @param repo the repo to report updates to
   /// @param name the name of the server to retrieve
   /// @param pid an optional process id to further discriminate the server
   UpdateableServerInfo(const Repository_Ptr& repo,
-                       const ACE_CString& name,
+                       ACE_CString const& name,
                        int pid = 0);
 
-  /// Constructor
   /// @param repo the repo to report updates to
   /// @param si an already retrieved Server_Info_Ptr
   /// @param reset_start_count controls the reset of the start count value
@@ -41,7 +35,7 @@ public:
                        const Server_Info_Ptr& si,
                        bool reset_start_count = false);
 
-  UpdateableServerInfo(UpdateableServerInfo& other );
+  UpdateableServerInfo (UpdateableServerInfo &other);
 
   /// Destructor (updates repo if needed)
   ~UpdateableServerInfo();
@@ -69,8 +63,6 @@ public:
   bool null() const;
 
 private:
-  const UpdateableServerInfo& operator=(const UpdateableServerInfo& );
-
   /// The repo
   Repository_Ptr repo_;
 
@@ -78,7 +70,7 @@ private:
   Server_Info_Ptr si_;
 
   /// The server info has changes and needs to be updated to the repo
-  bool needs_update_;
+  bool needs_update_ {};
 };
 
 #endif /* UPDATEABLE_SERVER_INFO_H */

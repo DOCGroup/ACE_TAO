@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    FactoryDef_i.h
- *
- *  FactoryDef servant class.
- *
+ *  @file FactoryDef_i.h
+ *  @brief FactoryDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_FACTORYDEF_I_H
 #define TAO_FACTORYDEF_I_H
@@ -39,14 +31,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IFRService_Export TAO_FactoryDef_i : public virtual TAO_OperationDef_i
 {
 public:
-  /// Constructor
-  TAO_FactoryDef_i (TAO_Repository_i *repo);
+  explicit TAO_FactoryDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_FactoryDef_i ();
+  ~TAO_FactoryDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind (    );
+  CORBA::DefinitionKind def_kind (    ) override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

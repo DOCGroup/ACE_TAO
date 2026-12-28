@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Managed_Object.h
- *
+ *  @file Managed_Object.h
  *  @author David L. Levine <levine@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef ACE_MANAGED_OBJECT_H
 #define ACE_MANAGED_OBJECT_H
@@ -41,9 +36,11 @@ template <class TYPE>
 class ACE_Cleanup_Adapter : public ACE_Cleanup
 {
 public:
-  /// Default constructor.
+  ACE_Cleanup_Adapter (ACE_Cleanup_Adapter const &) = delete;
+  ACE_Cleanup_Adapter (ACE_Cleanup_Adapter &&) = delete;
+  ACE_Cleanup_Adapter &operator= (ACE_Cleanup_Adapter const &) = delete;
+  ACE_Cleanup_Adapter &operator= (ACE_Cleanup_Adapter &&) = delete;
   ACE_Cleanup_Adapter ();
-
   /// Virtual destructor, needed by some compilers for vtable placement.
   ~ACE_Cleanup_Adapter () override;
 
@@ -51,9 +48,6 @@ public:
   TYPE &object ();
 
 private:
-  ACE_Cleanup_Adapter (const ACE_Cleanup_Adapter<TYPE> &) = delete;
-  void operator= (const ACE_Cleanup_Adapter<TYPE> &) = delete;
-
   /// Contained object.
   TYPE object_;
 };
@@ -75,7 +69,7 @@ private:
  * construction/destruction.  Managed objects won't be allocated
  * until needed, but should be allocated when first needed.  And
  * they are destroyed in the reverse order of construction.
- * <get_preallocated_object> accesses a "preallocated" object,
+ * @c get_preallocated_object accesses a "preallocated" object,
  * i.e., one that is identified by a value in the
  * ACE_Object_Manager:: Preallocated_Object enum.  These objects
  * are used internally by the ACE library.
@@ -93,13 +87,18 @@ private:
  * preallocated objects and arrays are allocated off the heap in
  * the ACE_Object_Manager constructor.  To statically place the
  * preallocated objects in program global data instead of on the
- * heap, #define ACE_HAS_STATIC_PREALLOCATION prior to building
+ * heap, define @c ACE_HAS_STATIC_PREALLOCATION prior to building
  * the ACE library.
  */
 template <class TYPE>
 class ACE_Managed_Object
 {
 public:
+  ACE_Managed_Object (ACE_Managed_Object const &) = delete;
+  ACE_Managed_Object (ACE_Managed_Object &&) = delete;
+  ACE_Managed_Object &operator= (ACE_Managed_Object const &) = delete;
+  ACE_Managed_Object &operator= (ACE_Managed_Object &&) = delete;
+  ACE_Managed_Object () = delete;
   /// Get the preallocated object identified by "id".  Returns a
   /// pointer to the object.  Beware: no error indication is provided,
   /// because it can _only_ be used for accessing preallocated objects.
@@ -112,8 +111,7 @@ public:
 
     // Cast the return type of the the object pointer based
     // on the type of the function template parameter.
-    return &((ACE_Cleanup_Adapter<TYPE> *)
-             ACE_Object_Manager::preallocated_object[identifier])->object ();
+    return &(static_cast<ACE_Cleanup_Adapter<TYPE> *> (ACE_Object_Manager::preallocated_object[identifier]))->object ();
   }
   /// Get the preallocated array identified by "id".  Returns a
   /// pointer to the array.  Beware: no error indication is provided,
@@ -127,17 +125,8 @@ public:
 
     // Cast the return type of the the object pointer based
     // on the type of the function template parameter.
-    return &((ACE_Cleanup_Adapter<TYPE> *)
-             ACE_Object_Manager::preallocated_array[identifier])->object ();
+    return &(static_cast<ACE_Cleanup_Adapter<TYPE> *> (ACE_Object_Manager::preallocated_array[identifier]))->object ();
   }
-
-protected:
-  // Disallow instantiation of this class.
-  ACE_Managed_Object () = delete;
-
-private:
-  ACE_Managed_Object (const ACE_Managed_Object<TYPE> &) = delete;
-  void operator= (const ACE_Managed_Object<TYPE> &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

@@ -1,7 +1,5 @@
-// -*- IDL -*-
-
 /**
- *  @file   ParameterMode.pidl
+ *  @file ParameterMode.pidl
  */
 
 #ifndef TAO_PARAMETERMODE_IDL

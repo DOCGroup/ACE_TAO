@@ -42,6 +42,6 @@ Other client command line options:
 -o Test operations only
 -e Test exception handling only
 
-The last three options are  mutually exclusive and will override
+The last three options are mutually exclusive and will override
 any previous test selection options. The default behavior is to run
 all three tests.

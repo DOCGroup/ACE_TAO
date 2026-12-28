@@ -1,4 +1,3 @@
-//---------------------------------------------------------------------------
 #include "pch.h"
 #pragma hdrstop
 #include "ChatClientWnd.h"
@@ -9,9 +8,7 @@ TReceiverImplementation::TReceiverImplementation ()
 {
 }
 //---------------------------------------------------------------------------
-TReceiverImplementation::~TReceiverImplementation ()
-{
-}
+TReceiverImplementation::~TReceiverImplementation () = default;
 //---------------------------------------------------------------------------
 void TReceiverImplementation::message (const char* msg)
 {
@@ -26,9 +23,7 @@ void TReceiverImplementation::shutdown ()
   // Instruct the ORB to shutdown.
   orb_->shutdown (false);
 }
-//---------------------------------------------------------------------------
 void TReceiverImplementation::orb (CORBA::ORB_ptr o)
 {
   orb_ = CORBA::ORB::_duplicate (o);
 }
-//---------------------------------------------------------------------------

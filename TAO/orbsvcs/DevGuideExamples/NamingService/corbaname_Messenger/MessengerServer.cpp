@@ -9,8 +9,8 @@ const ACE_TCHAR *output_file = ACE_TEXT ("MessengerServer.ready");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -25,7 +25,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "usage:  %s "
                            "-o <outputfile>"
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -36,10 +36,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     // Initialize orb
-    CORBA::ORB_var orb = CORBA::ORB_init( argc, argv );
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
+    {
       return 1;
+    }
 
     //Get reference to Root POA
     CORBA::Object_var obj = orb->resolve_initial_references( "RootPOA" );
@@ -60,8 +62,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Bind the example Naming Context, if necessary
     CosNaming::Name name;
-    name.length( 1 );
-    name[0].id = CORBA::string_dup("example");
+    name.length (1);
+    name[0].id = CORBA::string_dup ("example");
     try {
       CORBA::Object_var dummy = root->resolve(name);
     }
@@ -70,15 +72,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     // Bind the Messenger object
-    name.length( 2 );
-    name[1].id = CORBA::string_dup("Messenger");
+    name.length (2);
+    name[1].id = CORBA::string_dup ("Messenger");
 
     // Create an object
     PortableServer::Servant_var<Messenger_i> servant = new Messenger_i;
     PortableServer::ObjectId_var oid = poa->activate_object(servant.in());
     obj = poa->id_to_reference(oid.in());
     Messenger_var messenger = Messenger::_narrow(obj.in());
-    root->rebind(name, messenger.in());
+    root->rebind (name, messenger.in ());
 
     std::cout << "Messenger object bound in Naming Service" << std::endl;
 
@@ -88,8 +90,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     iorFile.close();
 
     // Accept requests
-    orb->run();
-    orb->destroy();
+    orb->run ();
+    orb->destroy ();
   }
   catch(const CORBA::Exception& ex) {
     std::cerr << "server:Caught a CORBA::Exception: " << ex << std::endl;

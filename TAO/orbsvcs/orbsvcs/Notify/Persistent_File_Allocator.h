@@ -1,16 +1,12 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Persistent_File_Allocator.h
+ *  @file Persistent_File_Allocator.h
  *
- *  A Persistent_File_Allocator manages a free list and allocates and
+ *  @brief A Persistent_File_Allocator manages a free list and allocates and
  *  deallocates blocks from a Random_File.  There should be only one
  *  Persistent_File_Allocator for each Random_File.
  *
  *  @author Jonathan Pollack <pollack_j@ociweb.com>
  */
-//=============================================================================
 
 #ifndef PERSISTENT_FILE_ALLOCATOR_H
 #define PERSISTENT_FILE_ALLOCATOR_H
@@ -53,13 +49,12 @@ public:
 class TAO_Notify_Serv_Export Persistent_Storage_Block
 {
 public:
-  /// The constructor.  Initializes the callback to NULL.
+  /// The constructor.  Initializes the callback to nullptr.
   Persistent_Storage_Block(
-    const size_t block_number,
-    const size_t block_size);
+    size_t const block_number,
+    size_t const block_size);
   /// The copy constructor.  Makes a deep copy of the passed in PSB.
-  Persistent_Storage_Block(const Persistent_Storage_Block& psb);
-  /// The destructor.
+  Persistent_Storage_Block(Persistent_Storage_Block const& psb);
   ~Persistent_Storage_Block();
 
   /// Set our block to not have any data at all - a no-op.  This can be
@@ -124,13 +119,14 @@ private:
 class TAO_Notify_Serv_Export Persistent_File_Allocator
 {
 public:
-  /// The constructor.
   Persistent_File_Allocator();
-  /// The destructor.
   ~Persistent_File_Allocator();
+  Persistent_File_Allocator (Persistent_File_Allocator const&) = delete;
+  Persistent_File_Allocator (Persistent_File_Allocator&&) = delete;
+  Persistent_File_Allocator& operator= (Persistent_File_Allocator const&) = delete;
+  Persistent_File_Allocator& operator= (Persistent_File_Allocator&&) = delete;
 
-  bool open (const ACE_TCHAR* filename,
-    const size_t block_size = 512);
+  bool open (ACE_TCHAR const *filename, size_t const block_size = 512);
 
   /// \brief Wait for pending I/O and terminate our work thread.
   void shutdown();
@@ -172,7 +168,7 @@ public:
 
 private:
   /// Free a previously assigned block.
-  void free_block(const size_t block_number);
+  void free_block(size_t const block_number);
   /// Find and allocate a free block.
   bool allocate_block(size_t& block_number);
 

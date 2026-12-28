@@ -6,32 +6,33 @@
 class TAO_IDL_FE_Export AST_EventType : public virtual AST_ValueType
 {
 public:
+  AST_EventType () = delete;
+  AST_EventType (AST_EventType const &) = delete;
+  AST_EventType (AST_EventType &&) = delete;
+  AST_EventType &operator= (AST_EventType const &) = delete;
+  AST_EventType &operator= (AST_EventType &&) = delete;
   AST_EventType (UTL_ScopedName *n,
-                 AST_Type **inherits,
+                 AST_Type_List const& inherits,
                  long n_inherits,
                  AST_Type *inherits_concrete,
-                 AST_Interface **inherits_flat,
-                 long n_inherits_flat,
-                 AST_Type **supports,
-                 long n_supports,
+                 AST_Interface_List const& inherits_flat,
+                 size_t n_inherits_flat,
+                 AST_Type_List const& supports,
+                 size_t n_supports,
                  AST_Type *supports_concrete,
                  bool abstract,
                  bool truncatable,
                  bool custom);
+  ~AST_EventType () override;
 
-  virtual ~AST_EventType ();
+  void destroy () override;
 
-  // Cleanup function.
-  virtual void destroy ();
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &o);
-
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
   static AST_Decl::NodeType const NT;
-  typedef AST_EventTypeFwd FWD_TYPE;
+  using FWD_TYPE = AST_EventTypeFwd;
 };
 
 #endif           // _AST_VALUETYPE_AST_EVENTTYPE_HH

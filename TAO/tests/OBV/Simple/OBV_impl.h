@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #if !defined (OBV_IMPL_H)
 #define OBV_IMPL_H
 
@@ -11,9 +10,13 @@ class Event_impl : public virtual OBV_Event,
  public:
   Event_impl ();
   Event_impl (CORBA::Long value);
-  virtual ~Event_impl ();
-  virtual CORBA::ValueBase* _copy_value ();
-  virtual void do_print ();
+  ~Event_impl () override = default;
+  Event_impl (Event_impl const&) = delete;
+  Event_impl (Event_impl&&) = delete;
+  Event_impl& operator= (Event_impl const&) = delete;
+  Event_impl& operator= (Event_impl&&) = delete;
+  CORBA::ValueBase *_copy_value () override;
+  void do_print () override;
 };
 
 class Event_factory : public CORBA::ValueFactoryBase
@@ -22,10 +25,10 @@ public:
   // create (...) would go here
 
 protected:
-  virtual ~Event_factory ();
+  ~Event_factory () override = default;
 
 private:
-  TAO_OBV_CREATE_RETURN_TYPE (Event) create_for_unmarshal ();
+  TAO_OBV_CREATE_RETURN_TYPE (Event) create_for_unmarshal () override;
 };
 
 #endif /* OBV_IMPL_H */

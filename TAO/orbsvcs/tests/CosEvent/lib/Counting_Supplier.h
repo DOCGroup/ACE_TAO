@@ -1,12 +1,7 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   Counting_Supplier.h
- *
+ *  @file Counting_Supplier.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef CEC_COUNTING_SUPPLIER_H
 #define CEC_COUNTING_SUPPLIER_H
@@ -31,26 +26,30 @@
 class CEC_Test_Export CEC_Counting_Supplier : public POA_CosEventComm::PushSupplier
 {
 public:
-  /// Constructor
   CEC_Counting_Supplier ();
+  CEC_Counting_Supplier (CEC_Counting_Supplier const &) = delete;
+  CEC_Counting_Supplier (CEC_Counting_Supplier &&) = delete;
+  CEC_Counting_Supplier &operator= (CEC_Counting_Supplier const &) = delete;
+  CEC_Counting_Supplier &operator= (CEC_Counting_Supplier &&) = delete;
 
-  // = The CosEventComm::PushSupplier methods
+  /// @name CosEventComm::PushSupplier operations
+  /// @{
 
   /// Simple connect/disconnect methods..
   void connect (CosEventChannelAdmin::SupplierAdmin_ptr supplier_admin);
   void disconnect ();
 
   /// Push an event.
-  void push (const CORBA::Any& events);
+  void push (CORBA::Any const &events);
 
-  /// The skeleton methods.
-  virtual void disconnect_push_supplier ();
+  void disconnect_push_supplier () override;
+  /// @}
 
   /// Count the number of events sent
-  CORBA::ULong event_count;
+  CORBA::ULong event_count {};
 
   /// Count the number of disconnect_push_supplier calls
-  CORBA::ULong disconnect_count;
+  CORBA::ULong disconnect_count {};
 
 private:
   /// Our proxy
@@ -63,9 +62,12 @@ public:
   /// Create the task...
   CEC_Counting_Supplier_Task (CEC_Counting_Supplier *supplier,
                               int milliseconds = 0);
+  CEC_Counting_Supplier_Task (CEC_Counting_Supplier_Task const &) = delete;
+  CEC_Counting_Supplier_Task (CEC_Counting_Supplier_Task &&) = delete;
+  CEC_Counting_Supplier_Task &operator= (CEC_Counting_Supplier_Task const &) = delete;
+  CEC_Counting_Supplier_Task &operator= (CEC_Counting_Supplier_Task &&) = delete;
 
-  // = Check the ACE_Task_Base documentation.
-  int svc ();
+  int svc () override;
 
   void stop ();
   CORBA::ULong push_count ();
@@ -81,16 +83,14 @@ private:
   int stop_flag_;
 
   /// Count the number of push() calls
-  CORBA::ULong push_count_;
+  CORBA::ULong push_count_ {};
 
-  /// If not zero then pause for <milliseconds> before sending each
+  /// If nonzero, pause for @c milliseconds_ before each
   /// event.
   int milliseconds_;
 
   TAO_SYNCH_MUTEX lock_;
 };
-
-// ****************************************************************
 
 /**
  * @class CEC_Pull_Counting_Supplier
@@ -102,25 +102,29 @@ private:
 class CEC_Test_Export CEC_Pull_Counting_Supplier : public POA_CosEventComm::PullSupplier
 {
 public:
-  /// Constructor
   CEC_Pull_Counting_Supplier ();
+  CEC_Pull_Counting_Supplier (CEC_Pull_Counting_Supplier const &) = delete;
+  CEC_Pull_Counting_Supplier (CEC_Pull_Counting_Supplier &&) = delete;
+  CEC_Pull_Counting_Supplier &operator= (CEC_Pull_Counting_Supplier const &) = delete;
+  CEC_Pull_Counting_Supplier &operator= (CEC_Pull_Counting_Supplier &&) = delete;
 
-  // = The CosEventComm::PullSupplier methods
+  /// @name CosEventComm::PullSupplier operations
+  /// @{
 
   /// Simple connect/disconnect methods..
   void connect (CosEventChannelAdmin::SupplierAdmin_ptr supplier_admin);
   void disconnect ();
 
-  // The PullSupplier methods.
-  CORBA::Any* pull ();
-  CORBA::Any* try_pull (CORBA::Boolean_out has_event);
-  virtual void disconnect_pull_supplier ();
+  CORBA::Any* pull () override;
+  CORBA::Any* try_pull (CORBA::Boolean_out has_event) override;
+  void disconnect_pull_supplier () override;
+  /// @}
 
   /// Count the number of events sent
-  CORBA::ULong event_count;
+  CORBA::ULong event_count {};
 
   /// Count the number of disconnect_pull_supplier calls
-  CORBA::ULong disconnect_count;
+  CORBA::ULong disconnect_count {};
 
 private:
   /// Our proxy

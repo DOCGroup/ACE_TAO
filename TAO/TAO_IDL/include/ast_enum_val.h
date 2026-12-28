@@ -74,29 +74,33 @@ class AST_Enum;
 class TAO_IDL_FE_Export AST_EnumVal : public virtual AST_Constant
 {
 public:
+  AST_EnumVal () = delete;
   AST_EnumVal (ACE_CDR::ULong v,
                UTL_ScopedName *n);
+  AST_EnumVal (AST_EnumVal const &) = delete;
+  AST_EnumVal (AST_EnumVal &&) = delete;
+  AST_EnumVal &operator= (AST_EnumVal const &) = delete;
+  AST_EnumVal &operator= (AST_EnumVal &&) = delete;
 
-  virtual ~AST_EnumVal ();
+  ~AST_EnumVal () override;
 
   // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &);
+  void dump (ACE_OSTREAM_TYPE &) override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
   static AST_Decl::NodeType const NT;
 
-  virtual bool annotatable () const { return true; }
+  bool annotatable () const override { return true; }
 
-  /// Parent Enum of this value
-  ///{
-  AST_Enum *enum_parent ();
-  void enum_parent (AST_Enum* node);
-  ///)
+  /// @name Parent enum of this value
+  /// @{
+  AST_Enum *enum_parent () const;
+  void enum_parent (AST_Enum * const node);
+  /// @}
 
 private:
-  AST_Enum *enum_parent_;
+  AST_Enum *enum_parent_ {};
 };
 
 #endif           // _AST_ENUM_VAL_AST_ENUM_VAL_HH

@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/Valuetype/Valuetype_Adapter_Impl.h"
 #include "tao/Valuetype/Valuetype_Adapter_Factory_Impl.h"
 
@@ -7,10 +6,12 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+TAO_Valuetype_Adapter_Factory_Impl::~TAO_Valuetype_Adapter_Factory_Impl () = default;
+
 TAO_Valuetype_Adapter *
 TAO_Valuetype_Adapter_Factory_Impl::create ()
 {
-  TAO_Valuetype_Adapter_Impl *nva = 0;
+  TAO_Valuetype_Adapter_Impl *nva {};
   ACE_NEW_THROW_EX (nva,
                     TAO_Valuetype_Adapter_Impl (),
                     CORBA::NO_MEMORY ());

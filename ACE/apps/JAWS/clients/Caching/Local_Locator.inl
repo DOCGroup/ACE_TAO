@@ -1,8 +1,9 @@
-// -*- C++ -*-
+#include <memory>
+
 ACE_INLINE
 ACE_URL_Record::ACE_URL_Record ()
-  : id_ (0),
-    offer_ (0)
+  : id_ (nullptr),
+    offer_ (nullptr)
 {
 }
 
@@ -23,18 +24,16 @@ ACE_URL_Record::~ACE_URL_Record ()
 }
 
 ACE_INLINE bool
-ACE_URL_Record::operator== (const ACE_URL_Record &rhs) const
+ACE_URL_Record::operator== (ACE_URL_Record const &rhs) const
 {
-  return this == &rhs || *this->id_ == *rhs.id_;
+  return this == std::addressof (rhs) || *this->id_ == *rhs.id_;
 }
 
 ACE_INLINE bool
-ACE_URL_Record::operator!= (const ACE_URL_Record &rhs) const
+ACE_URL_Record::operator!= (ACE_URL_Record const &rhs) const
 {
   return !(*this == rhs);
 }
 
 ACE_INLINE
-ACE_URL_Local_Locator::~ACE_URL_Local_Locator ()
-{
-}
+ACE_URL_Local_Locator::~ACE_URL_Local_Locator () = default;

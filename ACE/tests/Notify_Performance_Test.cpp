@@ -1,15 +1,13 @@
-//=============================================================================
 /**
- *  @file    Notify_Performance_Test.cpp
+ *  @file Notify_Performance_Test.cpp
  *
- *  This test is used to time the notification mechanisms of the
+ *  @brief This test is used to time the notification mechanisms of the
  *  ACE_Reactors. Both the WFMO_Reactor and Select_Reactor can be
  *  tested. The notify() mechanism can also be tested with or
  *  without data.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
 
 #include <utility>
 
@@ -62,7 +60,7 @@ Handler::handle_exception (ACE_HANDLE handle)
 
 // Execute the client tests.
 
-static void *
+static ACE_THR_FUNC_RETURN
 client (void *arg)
 {
   // Number of client (user) threads
@@ -70,19 +68,27 @@ client (void *arg)
   thread_counter = opt_nthreads;
 
   // To pass or not to pass is the question
-  Handler *handler = nullptr;
+  Handler *handler {};
   if (!opt_pass_notify_data)
-    handler = nullptr;
+    {
+      handler = nullptr;
+    }
   else
-    handler = (Handler *) arg;
+  {
+    handler = static_cast<Handler *> (arg);
+  }
 
-  for (int i = 0; i < opt_nloops; i++)
-    ACE_Reactor::instance ()->notify (handler);
+  for (int i = 0; i < opt_nloops; ++i)
+    {
+      ACE_Reactor::instance ()->notify (handler);
+    }
 
   if (--thread_counter == 0)
+  {
     ACE_Reactor::instance()->end_reactor_event_loop ();
+  }
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Sets up the correct reactor (based on platform and options)
@@ -90,7 +96,7 @@ client (void *arg)
 static void
 create_reactor ()
 {
-  ACE_Reactor_Impl *impl = nullptr;
+  ACE_Reactor_Impl *impl {};
 
   if (opt_wfmo_reactor)
     {
@@ -108,7 +114,7 @@ create_reactor ()
       ACE_NEW (impl, ACE_Dev_Poll_Reactor);
 #endif /* ACE_HAS_EVENT_POLL || ACE_HAS_DEV_POLL */
     }
-  ACE_Reactor *reactor = nullptr;
+  ACE_Reactor *reactor {};
   ACE_NEW (reactor, ACE_Reactor (impl));
   ACE_Reactor::instance (reactor);
 }
@@ -116,15 +122,23 @@ create_reactor ()
 static void
 print_results (ACE_Profile_Timer::ACE_Elapsed_Time &et)
 {
-  const ACE_TCHAR *reactor_type = nullptr;
+  ACE_TCHAR const *reactor_type {};
   if (opt_wfmo_reactor)
-    reactor_type = ACE_TEXT ("WFMO_Reactor");
+    {
+      reactor_type = ACE_TEXT ("WFMO_Reactor");
+    }
   else if (opt_select_reactor)
-    reactor_type = ACE_TEXT ("Select_Reactor");
+    {
+      reactor_type = ACE_TEXT ("Select_Reactor");
+    }
   else if (opt_dev_poll_reactor)
-    reactor_type = ACE_TEXT ("Dev_Poll_Reactor");
+    {
+      reactor_type = ACE_TEXT ("Dev_Poll_Reactor");
+    }
   else
+  {
     reactor_type = ACE_TEXT ("Platform's default Reactor");
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("\nNotify_Performance Test statistics:\n\n")));
@@ -138,11 +152,15 @@ print_results (ACE_Profile_Timer::ACE_Elapsed_Time &et)
               ACE_TEXT ("\tIteration per thread: %d\n"),
               opt_nloops));
   if (opt_pass_notify_data)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("\tData was passed in the notify() call\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("\tData was passed in the notify() call\n")));
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("\tNo data was passed in the notify() call\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("\tNo data was passed in the notify() call\n")));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("\n\tTiming results notify() call:\n")));
@@ -189,7 +207,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   create_reactor ();
 
   // Manage memory automagically.
-  std::unique_ptr<ACE_Reactor> reactor (ACE_Reactor::instance ());
+  std::unique_ptr<ACE_Reactor> const reactor (ACE_Reactor::instance ());
   std::unique_ptr<ACE_Reactor_Impl> impl;
 
   // If we are using other that the default implementation, we must
@@ -207,9 +225,11 @@ run_main (int argc, ACE_TCHAR *argv[])
   if (ACE_Thread_Manager::instance ()->spawn_n
       (opt_nthreads,
        ACE_THR_FUNC (client),
-       (void *) &handler,
+       std::addressof (handler),
        THR_NEW_LWP | THR_DETACHED) == -1)
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n%a"), ACE_TEXT ("thread create failed")));
+  }
 
   // Timer business
   ACE_Profile_Timer timer;

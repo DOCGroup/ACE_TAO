@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_tar.h
- *
- *  extended tar definitions
- *
+ *  @file os_tar.h
+ *  @brief extended tar definitions
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_TAR_H
 #define ACE_OS_INCLUDE_OS_TAR_H

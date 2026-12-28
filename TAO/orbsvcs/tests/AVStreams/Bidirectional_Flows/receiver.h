@@ -1,22 +1,17 @@
-/* -*- C++ -*- */
-
-//=============================================================================
-/**
- *  @file    receiver.h
- *
- *  This application receives data from a AV sender and writes it to
- *  a file.
- *
- *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
- */
-//=============================================================================
-
-
 #include "orbsvcs/Naming/Naming_Client.h"
 #include "orbsvcs/AV/AVStreams_i.h"
 #include "orbsvcs/AV/Endpoint_Strategy.h"
 #include "orbsvcs/AV/Policy.h"
 #include "orbsvcs/AV/Protocol_Factory.h"
+
+/**
+ *  @file receiver.h
+ *
+ *  @brief This application receives data from a AV sender and writes it to
+ *  a file.
+ *
+ *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
+ */
 
 /**
  * @class Receiver_Callback
@@ -28,18 +23,19 @@
 class Receiver_Callback : public TAO_AV_Callback
 {
 public:
-  /// Constructor.
   Receiver_Callback ();
+  Receiver_Callback (Receiver_Callback const &) = delete;
+  Receiver_Callback &operator= (Receiver_Callback const &) = delete;
+  Receiver_Callback (Receiver_Callback &&) = delete;
+  Receiver_Callback &operator= (Receiver_Callback &&) = delete;
 
-  // Method that is called when there is data to be received from a
-  // sender.
+  /// Receive a frame from the sender and return the next frame.
   int receive_frame (ACE_Message_Block *frame,
                      TAO_AV_frame_info *frame_info,
-                     const ACE_Addr &peer_address);
+                     ACE_Addr const &peer_address) override;
 
-  // Called when the sender is done sending data and wants to close
-  // down the connection.
-  int handle_destroy ();
+  /// Handle stream shutdown requested by the sender.
+  int handle_destroy () override;
 
 private:
   /// Keeping a count of the incoming frames.
@@ -60,14 +56,12 @@ class Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 {
 public:
   // Create a receiver application callback.
-  int get_callback (const char *flowname,
-                    TAO_AV_Callback *&callback);
+  int get_callback (char const *flowname,
+                    TAO_AV_Callback *&callback) override;
 
-  /// Set protocol object corresponding to the transport protocol
-  /// chosen.
-  int set_protocol_object (const char *flowname,
-                           TAO_AV_Protocol_Object *object);
-
+  /// Set the protocol object selected for the transport.
+  int set_protocol_object (char const *flowname,
+                           TAO_AV_Protocol_Object *object) override;
 
 private:
   /// Receiver application callback.
@@ -85,23 +79,24 @@ private:
 class Receiver
 {
 public:
-  /// Constructor
   Receiver ();
-
-  /// Destructor.
   ~Receiver ();
+  Receiver (Receiver const &) = delete;
+  Receiver &operator= (Receiver const &) = delete;
+  Receiver (Receiver &&) = delete;
+  Receiver &operator= (Receiver &&) = delete;
 
   /// Initialize data components.
   int init (int argc,
             ACE_TCHAR *argv[]);
 
-  /// Set the protocol object corresponding to the transport protocol chosen.
+  /// Set the protocol object corresponding to the selected transport protocol.
   void protocol_object (TAO_AV_Protocol_Object *protocol_object);
 
-  /// Set the protocol object corresponding to the transport protocol chosen.
-  TAO_AV_Protocol_Object * protocol_object ();
+  /// Get the protocol object corresponding to the selected transport protocol.
+  TAO_AV_Protocol_Object *protocol_object ();
 
-  FILE * input_file ();
+  FILE *input_file ();
 
 protected:
   /// The Naming Service Client.
@@ -118,7 +113,7 @@ protected:
   int frame_rate_;
 
   /// Protocol object corresponding to the transport protocol selected.
-  TAO_AV_Protocol_Object *protocol_object_;
+  TAO_AV_Protocol_Object *protocol_object_ {};
 
   /// File handle of the file read from.
   FILE *input_file_;

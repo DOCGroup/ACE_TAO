@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  * Copyright (C) 1989 Free Software Foundation, Inc.
  * written by Douglas C. Schmidt (d.schmidt@vanderbilt.edu)
@@ -33,6 +31,8 @@
 #include "Options.h"
 #include "List_Node.h"
 
+#include <memory>
+
 /**
  * Hash table used to check for duplicate keyword entries.
  *
@@ -45,28 +45,26 @@
 class Hash_Table
 {
 public:
-  /// Constructor
-  Hash_Table (size_t s);
+  explicit Hash_Table (size_t s);
 
-  Hash_Table (const Hash_Table &) = delete;
+  Hash_Table (Hash_Table const &) = delete;
   Hash_Table (Hash_Table &&) = delete;
-  Hash_Table &operator= (const Hash_Table &) = delete;
+  Hash_Table &operator= (Hash_Table const &) = delete;
   Hash_Table &operator= (Hash_Table &&) = delete;
 
-  /// Destructor
   ~Hash_Table ();
 
   List_Node *find (List_Node *item, int ignore_length);
 
 private:
   /// Vector of pointers to linked lists of List_Node's.
-  List_Node **table_;
+  std::unique_ptr<List_Node*[]> table_;
 
   /// Size of the vector.
   size_t size_;
 
   /// Find out how well our double hashing is working!
-  int collisions_;
+  int collisions_ {};
 };
 
 #endif /* HASH_TABLE_H */

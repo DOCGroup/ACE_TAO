@@ -1,5 +1,3 @@
-
-
 C++ mapping says that "For bounded sequences, the maximum length is part of the
 type and cannot be set or modified..." and later "For a bounded sequence,
 maximum() always returns the bound of the sequence as given in its OMG IDL type

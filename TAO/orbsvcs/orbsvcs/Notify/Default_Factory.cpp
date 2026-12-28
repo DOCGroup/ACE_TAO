@@ -18,16 +18,15 @@
 #include "orbsvcs/ESF/ESF_Proxy_List.h"
 #include "orbsvcs/ESF/ESF_Copy_On_Write.h"
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template <class PROXY>
 class COW_Collection_Default_Factory
 {
 public:
-  typedef typename TAO_ESF_Proxy_List<PROXY>::Iterator PROXY_ITER;
-  typedef TAO_ESF_Copy_On_Write<PROXY, TAO_ESF_Proxy_List<PROXY>,PROXY_ITER, ACE_SYNCH> COLLECTION;
-  typedef TAO_ESF_Proxy_Collection<PROXY> BASE_COLLECTION;
+  using PROXY_ITER = typename TAO_ESF_Proxy_List<PROXY>::Iterator;
+  using COLLECTION = TAO_ESF_Copy_On_Write<PROXY, TAO_ESF_Proxy_List<PROXY>, PROXY_ITER, ACE_SYNCH>;
+  using BASE_COLLECTION = TAO_ESF_Proxy_Collection<PROXY>;
 
   void create (BASE_COLLECTION* &collection)
   {
@@ -37,13 +36,9 @@ public:
   }
 };
 
-TAO_Notify_Default_Factory::TAO_Notify_Default_Factory ()
-{
-}
+TAO_Notify_Default_Factory::TAO_Notify_Default_Factory () = default;
 
-TAO_Notify_Default_Factory::~TAO_Notify_Default_Factory ()
-{
-}
+TAO_Notify_Default_Factory::~TAO_Notify_Default_Factory () = default;
 
 void
 TAO_Notify_Default_Factory::create (TAO_Notify_ProxySupplier_Collection* &collection)
@@ -88,8 +83,7 @@ TAO_Notify_Default_Factory::create (TAO_Notify_Proxy_Collection* &collection)
 }
 
 void
-TAO_Notify_Default_Factory::create (TAO_Notify_EventChannelFactory*& factory,
-                                    const char*)
+TAO_Notify_Default_Factory::create (TAO_Notify_EventChannelFactory*& factory, char const *)
 {
   ACE_NEW_THROW_EX (factory,
                     TAO_Notify_EventChannelFactory (),
@@ -97,14 +91,12 @@ TAO_Notify_Default_Factory::create (TAO_Notify_EventChannelFactory*& factory,
 }
 
 void
-TAO_Notify_Default_Factory::create (TAO_Notify_EventChannel*& channel,
-                                    const char*)
+TAO_Notify_Default_Factory::create (TAO_Notify_EventChannel*& channel, char const *)
 {
   ACE_NEW_THROW_EX (channel,
                     TAO_Notify_EventChannel (),
                     CORBA::NO_MEMORY ());
 }
-
 
 void
 TAO_Notify_Default_Factory::create (TAO_Notify_SupplierAdmin*& admin)

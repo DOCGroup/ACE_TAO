@@ -1,23 +1,17 @@
-
-
-//=============================================================================
 /**
- *  @file    valuetype_obv_ci.cpp
+ *  @file valuetype_obv_ci.cpp
  *
- *  Visitor generating code for Valuetypes
+ *  @brief Visitor generating code for Valuetypes
  *  OBV_ class implementation
  *  (see C++ mapping OMG 20.17)
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>
  *  @author based on interface_ch.cpp from Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "valuetype.h"
 
-// ******************************************************
 // Valuetype visitor for OBV_ class implementation
-// ******************************************************
 
 be_visitor_valuetype_obv_ci::be_visitor_valuetype_obv_ci (
     be_visitor_context *ctx
@@ -26,10 +20,7 @@ be_visitor_valuetype_obv_ci::be_visitor_valuetype_obv_ci (
 {
 }
 
-be_visitor_valuetype_obv_ci::~be_visitor_valuetype_obv_ci ()
-{
-}
-
+be_visitor_valuetype_obv_ci::~be_visitor_valuetype_obv_ci () = default;
 
 // OBV_ class must be in OBV_ namespace
 int

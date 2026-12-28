@@ -1,4 +1,3 @@
-
 #include "ace/Task.h"
 #include "ace/Mutex.h"
 #include "ace/Get_Opt.h"
@@ -68,13 +67,13 @@ test_sleep (int microsec)
 {
   ACE_Time_Value tv (microsec / 1000000, microsec % 1000000);
 
-  ACE_OS::sleep ((const ACE_Time_Value &) tv);
+  ACE_OS::sleep (tv);
 }
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   const unsigned char full_success = 0x01;
   unsigned char success = 0;
 
@@ -106,7 +105,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 class ClientThread
   : public ACE_Task_Base
 {
@@ -117,22 +115,27 @@ public:
     , count_ (0)
   {
   }
+  ClientThread (ClientThread const &) = delete;
+  ClientThread (ClientThread &&) = delete;
+  ClientThread &operator= (ClientThread const &) = delete;
+  ClientThread &operator= (ClientThread &&) = delete;
 
-  virtual int
-  svc ()
+  int svc () override
   {
     try
       {
         while (true)
           {
-            CORBA::Short c = 0;
+            CORBA::Short c {};
             {
               ACE_GUARD_RETURN (ACE_Mutex, ace_mon, this->mutex_, 0);
               c = this->count_++;
             }
 
             if (c >= this->call_count_)
+            {
               break;
+            }
 
             this->hello_->say_hello (c);
 
@@ -143,7 +146,7 @@ public:
             test_sleep (CLIENT_SLEEP_TIME);
           }
       }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception ("Exception caught in ClientThread:");
         return -1;
@@ -159,7 +162,6 @@ private:
   CORBA::Short count_;
 };
 
-
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
@@ -169,9 +171,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 2;
+      }
 
-      // create UIPMC reference
       CORBA::Object_var miop_ref =
         orb->string_to_object (ior_file);
 
@@ -180,10 +183,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         Test::Hello::_unchecked_narrow (miop_ref.in ());
 
       if (CORBA::is_nil (hello.in ()))
+      {
         return 5;
+      }
 
-      TAO::DiffservCodepoint request_dscp = dscp[12];
-      TAO::DiffservCodepoint reply_dscp = dscp[13];
+      TAO::DiffservCodepoint const request_dscp = dscp[12];
+      TAO::DiffservCodepoint const reply_dscp = dscp[13];
 
       CORBA::PolicyList policy_list;
       policy_list.length (1);
@@ -221,12 +226,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // shutdown the server, after 10 invocations of shutdown() we can be
       // more or less sure that server actually received that call
-      for (int i = 0; i < 10; i++)
-        hello->shutdown ();
+      for (int i = 0; i < 10; ++i)
+        {
+          hello->shutdown ();
+        }
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught in client main ():");
       return 4;

@@ -2,6 +2,7 @@
 //
 
 #include "stdafx.h"
+#include <iterator>
 #include "server.h"
 
 #include "MainFrm.h"
@@ -41,31 +42,29 @@ CMainFrame::CMainFrame()
   // TODO: add member initialization code here
 }
 
-CMainFrame::~CMainFrame()
-{
-}
+CMainFrame::~CMainFrame() = default;
 
 int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 {
   if (CFrameWnd::OnCreate(lpCreateStruct) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (!m_wndToolBar.CreateEx(this, TBSTYLE_FLAT, WS_CHILD | WS_VISIBLE |
                                    CBRS_TOP | CBRS_GRIPPER | CBRS_TOOLTIPS |
                                    CBRS_FLYBY | CBRS_SIZE_DYNAMIC) ||
                                    !m_wndToolBar.LoadToolBar(IDR_MAINFRAME))
-  {
-    TRACE0("Failed to create toolbar\n");
-    return -1;      // fail to create
-  }
+    {
+      TRACE0("Failed to create toolbar\n");
+      return -1;      // fail to create
+    }
 
-  if (!m_wndStatusBar.Create(this) ||
-      !m_wndStatusBar.SetIndicators(indicators,
-                                    sizeof(indicators)/sizeof(UINT)))
-  {
-    TRACE0("Failed to create status bar\n");
-    return -1;      // fail to create
-  }
+  if (!m_wndStatusBar.Create(this) || !m_wndStatusBar.SetIndicators(indicators, std::size (indicators)))
+    {
+      TRACE0("Failed to create status bar\n");
+      return -1;      // fail to create
+    }
 
   // TODO: Delete these three lines if you don't want the toolbar to
   //  be dockable
@@ -79,7 +78,9 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& cs)
 {
   if( !CFrameWnd::PreCreateWindow(cs) )
-    return FALSE;
+    {
+      return FALSE;
+    }
   // TODO: Modify the Window class or styles here by modifying
   //  the CREATESTRUCT cs
 

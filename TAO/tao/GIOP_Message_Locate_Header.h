@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     GIOP_Message_Locate_Header.h
- *
- *   Some assorted GIOP structure mappings
- *
+ *  @file GIOP_Message_Locate_Header.h
+ *   @brief Some assorted GIOP structure mappings
  *  @author  Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_GIOP_MESSAGE_LOCATE_HEADER_H
 #define TAO_GIOP_MESSAGE_LOCATE_HEADER_H
@@ -32,7 +25,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_GIOP_Locate_Request_Header
 {
 public:
-  /// Constructor
+  TAO_GIOP_Locate_Request_Header () = delete;
   TAO_GIOP_Locate_Request_Header (TAO_InputCDR &msg,
                                   TAO_ORB_Core *core);
 
@@ -43,7 +36,7 @@ public:
   CORBA::ULong request_id () const;
 
   /// Get the object_key in read mode..
-  const TAO::ObjectKey &object_key () const;
+  TAO::ObjectKey const &object_key () const;
 
   /// Get the object_key in read/write mode..
   TAO::ObjectKey &object_key ();
@@ -56,7 +49,7 @@ public:
 
 private:
   /// Request id
-  CORBA::ULong request_id_;
+  CORBA::ULong request_id_ {};
 
   /// Profile info.
   TAO_Tagged_Profile profile_;

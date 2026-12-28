@@ -10,7 +10,7 @@ JAWS_Assoc_Array<KEY,DATA>::JAWS_Assoc_Array (int maxsize)
     d_array_ (0),
     maxsize_ (maxsize)
 {
-  typedef void * ptr_type;
+  using ptr_type = void *;
 
   this->k_array_ = reinterpret_cast<KEY **> (new ptr_type[this->maxsize_]);
   if (this->k_array_ == 0)
@@ -47,29 +47,29 @@ JAWS_Assoc_Array<KEY,DATA>::~JAWS_Assoc_Array ()
 }
 
 template <class KEY, class DATA> int
-JAWS_Assoc_Array<KEY,DATA>::index (const KEY &k)
+JAWS_Assoc_Array<KEY,DATA>::index (KEY const &k)
 {
   return this->find_i (k);
 }
 
 template <class KEY, class DATA> DATA *
-JAWS_Assoc_Array<KEY,DATA>::find (const KEY &k)
+JAWS_Assoc_Array<KEY,DATA>::find (KEY const &k)
 {
-  int i = this->find_i (k);
+  int const i = this->find_i (k);
 
-  return (i < this->maxsize_) ? this->d_array_[i] : 0;
+  return (i < this->maxsize_) ? this->d_array_[i] : nullptr;
 }
 
 template <class KEY, class DATA> DATA *
 JAWS_Assoc_Array<KEY,DATA>::find_by_index (int i)
 {
-  return ((0 <= i) && (i < this->maxsize_)) ? this->d_array_[i] : 0;
+  return ((0 <= i) && (i < this->maxsize_)) ? this->d_array_[i] : nullptr;
 }
 
 template <class KEY, class DATA> DATA *
-JAWS_Assoc_Array<KEY,DATA>::insert (const KEY &k, const DATA &d)
+JAWS_Assoc_Array<KEY,DATA>::insert (KEY const &k, DATA const &d)
 {
-  int i = this->find_i (k);
+  int const i = this->find_i (k);
 
   if (i == this->maxsize_)
     return 0;
@@ -96,12 +96,14 @@ JAWS_Assoc_Array<KEY,DATA>::insert (const KEY &k, const DATA &d)
 }
 
 template <class KEY, class DATA> int
-JAWS_Assoc_Array<KEY,DATA>::remove (const KEY &k)
+JAWS_Assoc_Array<KEY,DATA>::remove (KEY const &k)
 {
-  int i = this->find_i (k);
+  int const i = this->find_i (k);
 
   if (i == this->maxsize_)
-    return 0;
+    {
+      return 0;
+    }
 
   KEY *&kk = this->k_array_[i];
   DATA *&dd = this->d_array_[i];
@@ -122,7 +124,7 @@ JAWS_Assoc_Array<KEY,DATA>::remove (const KEY &k)
 template <class KEY, class DATA> void
 JAWS_Assoc_Array<KEY,DATA>::clear ()
 {
-  for (int i = 0; i < this->maxsize_; i++)
+  for (int i = 0; i < this->maxsize_; ++i)
     {
       if (this->k_array_[i] != 0)
         {
@@ -136,20 +138,24 @@ JAWS_Assoc_Array<KEY,DATA>::clear ()
 }
 
 template <class KEY, class DATA> int
-JAWS_Assoc_Array<KEY,DATA>::find_i (const KEY &k)
+JAWS_Assoc_Array<KEY,DATA>::find_i (KEY const &k)
 {
   int j = this->maxsize_;
 
-  for (int i = 0; i < this->maxsize_; i++)
+  for (int i = 0; i < this->maxsize_; ++i)
     {
       KEY *kk = this->k_array_[i];
       if (kk)
         {
           if (*kk == k)
-            return i;
+            {
+              return i;
+            }
         }
       else if (j == this->maxsize_)
-        j = i;
+        {
+          j = i;
+        }
     }
   return j;
 }
@@ -164,9 +170,7 @@ JAWS_Assoc_Array_Iterator (const JAWS_Assoc_Array<KEY, DATA> &aa)
 }
 
 template <class KEY, class DATA>
-JAWS_Assoc_Array_Iterator<KEY,DATA>::~JAWS_Assoc_Array_Iterator ()
-{
-}
+JAWS_Assoc_Array_Iterator<KEY,DATA>::~JAWS_Assoc_Array_Iterator () = default;
 
 template <class KEY, class DATA> KEY *
 JAWS_Assoc_Array_Iterator<KEY,DATA>::key ()
@@ -184,10 +188,12 @@ template <class KEY, class DATA> int
 JAWS_Assoc_Array_Iterator<KEY,DATA>::first ()
 {
   this->i_ = 0;
-  for (this->j_ = 0; this->j_ < this->aa_.maxsize_; this->j_++)
+  for (this->j_ = 0; this->j_ < this->aa_.maxsize_; ++this->j_)
     {
       if (this->aa_.k_array_[this->j_] != 0)
-        break;
+        {
+          break;
+        }
     }
   return this->next ();
 }
@@ -196,10 +202,12 @@ template <class KEY, class DATA> int
 JAWS_Assoc_Array_Iterator<KEY,DATA>::last ()
 {
   this->j_ = this->aa_.maxsize_;
-  for (this->i_ = this->aa_.maxsize_; this->i_ > 0; this->i_--)
+  for (this->i_ = this->aa_.maxsize_; this->i_ > 0; --this->i_)
     {
       if (this->aa_.k_array_[this->i_-1] != 0)
-        break;
+        {
+          break;
+        }
     }
 
   return (this->i_-- > 0);
@@ -214,7 +222,9 @@ JAWS_Assoc_Array_Iterator<KEY,DATA>::next ()
       for (this->j_++; this->j_ < this->aa_.maxsize_; this->j_++)
         {
           if (this->aa_.k_array_[this->j_] != 0)
-            break;
+            {
+              break;
+            }
         }
     }
 
@@ -226,17 +236,23 @@ JAWS_Assoc_Array_Iterator<KEY,DATA>::previous ()
 {
   if (this->i_ > 0)
     {
-      for (this->j_ = this->i_; this->i_ > 0; this->i_--)
+      for (this->j_ = this->i_; this->i_ > 0; --this->i_)
         {
           if (this->aa_.k_array_[this->i_-1] != 0)
-            break;
+            {
+              break;
+            }
         }
     }
 
   if (this->i_ == 0)
-    this->first ();
+    {
+      this->first ();
+    }
   else
-    this->i_--;
+    {
+      --this->i_;
+    }
 
   return 1;
 }

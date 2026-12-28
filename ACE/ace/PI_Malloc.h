@@ -1,13 +1,8 @@
-// -*- C++ -*-
-
-//==========================================================================
 /**
- *  @file   PI_Malloc.h
- *
+ *  @file PI_Malloc.h
  *  @author Priyanka Gontla <pgontla@ece.uci.edu>
  *  @author Based on code that existed in other ACE files.
  */
-//==========================================================================
 
 #ifndef ACE_PI_MALLOC_H
 #define ACE_PI_MALLOC_H
@@ -42,6 +37,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_PI_Control_Block
 {
 public:
+  void operator= (ACE_Control_Block const &) = delete;
   class ACE_Malloc_Header;
   class ACE_Name_Node;
 
@@ -60,9 +56,11 @@ public:
   {
   public:
     ACE_Malloc_Header ();
+    ACE_Malloc_Header (ACE_Malloc_Header &&) = delete;
+    ACE_Malloc_Header &operator= (ACE_Malloc_Header &&) = delete;
 
     /// Points to next block if on free list.
-    MALLOC_HEADER_PTR next_block_;
+    MALLOC_HEADER_PTR next_block_ {};
 
     /// Initialize a malloc header pointer.
     static void init_ptr (MALLOC_HEADER_PTR *ptr,
@@ -70,7 +68,7 @@ public:
                           void *base_addr);
 
     /// Size of this header control block.
-    size_t size_;
+    size_t size_ {};
 
 # if !defined (ACE_PI_MALLOC_PADDING_SIZE)
 #   define ACE_PI_MALLOC_PADDING_SIZE ACE_MALLOC_ROUNDUP (ACE_MALLOC_HEADER_SIZE + sizeof (MALLOC_HEADER_PTR) + sizeof (size_t), ACE_MALLOC_ALIGN) - (sizeof (MALLOC_HEADER_PTR) + sizeof (size_t))
@@ -99,20 +97,17 @@ public:
   class ACE_Export ACE_Name_Node
   {
   public:
-    /// Constructor.
-    ACE_Name_Node (const char *name,
+    ACE_Name_Node (char const *name,
                    char *name_ptr,
                    char *pointer,
                    ACE_Name_Node *head);
 
-    /// Copy constructor.
-    ACE_Name_Node (const ACE_Name_Node &);
+    ACE_Name_Node (ACE_Name_Node const &);
 
-    /// Constructor.
     ACE_Name_Node ();
-
-    /// Constructor.
     ~ACE_Name_Node ();
+    ACE_Name_Node (ACE_Name_Node &&) = delete;
+    ACE_Name_Node &operator= (ACE_Name_Node &&) = delete;
 
     /// Initialize a name node pointer.
     static void init_ptr (NAME_NODE_PTR *ptr,
@@ -120,10 +115,10 @@ public:
                           void *base_addr);
 
     /// Return a pointer to the name of this node.
-    const char *name () const;
+    char const *name () const;
 
     /// Assign a name;
-    void name (const char *);
+    void name (char const *);
 
     /// Name of the Node.
     CHAR_PTR name_;
@@ -187,9 +182,6 @@ public:
 
   /// Dump the state of the object.
   void dump () const;
-
-private:
-  void operator= (const ACE_Control_Block &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

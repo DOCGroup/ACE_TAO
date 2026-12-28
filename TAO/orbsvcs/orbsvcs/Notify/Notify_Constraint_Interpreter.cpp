@@ -6,17 +6,13 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Notify_Constraint_Interpreter::TAO_Notify_Constraint_Interpreter ()
-{
-}
+TAO_Notify_Constraint_Interpreter::TAO_Notify_Constraint_Interpreter () = default;
 
-TAO_Notify_Constraint_Interpreter::~TAO_Notify_Constraint_Interpreter ()
-{
-}
+TAO_Notify_Constraint_Interpreter::~TAO_Notify_Constraint_Interpreter () = default;
 
 void
 TAO_Notify_Constraint_Interpreter::build_tree (
-    const char *constraints)
+    char const *constraints)
 {
   if (ETCL_Interpreter::is_empty_string (constraints))
     {
@@ -37,16 +33,16 @@ TAO_Notify_Constraint_Interpreter::build_tree (
 
 void
 TAO_Notify_Constraint_Interpreter::build_tree (
-    const CosNotifyFilter::ConstraintExp& exp)
+    CosNotifyFilter::ConstraintExp const& exp)
 {
   ACE_CString exp_str;
   ACE_CString et_exp;
 
   CORBA::ULong const len = exp.event_types.length ();
 
-  bool has_et_exp = false;
+  bool has_et_exp {};
 
-  for (CORBA::ULong ii = 0; ii < len; ++ii)
+  for (CORBA::ULong ii {}; ii < len; ++ii)
   {
     TAO_Notify_EventType et;
     bool const d = et.domain_is_wildcard (exp.event_types [ii].domain_name.in ());
@@ -59,7 +55,9 @@ TAO_Notify_Constraint_Interpreter::build_tree (
     }
 
     if (has_et_exp)
+    {
       et_exp += " or ";
+    }
     et_exp += "(";
 
     has_et_exp = has_et_exp || 1;
@@ -74,7 +72,9 @@ TAO_Notify_Constraint_Interpreter::build_tree (
     if (! t)
     {
       if (!d)
+      {
         et_exp += " and ";
+      }
 
       et_exp += "$type_name=='";
       et_exp += exp.event_types [ii].type_name.in ();
@@ -95,9 +95,13 @@ TAO_Notify_Constraint_Interpreter::build_tree (
     exp_str += "))";
   }
   else if (has_et_exp)
-    exp_str = et_exp;
+    {
+      exp_str = et_exp;
+    }
   else if (valid_constraint)
-    exp_str = exp.constraint_expr.in ();
+    {
+      exp_str = exp.constraint_expr.in ();
+    }
 
   if (TAO_debug_level > 0)
     {

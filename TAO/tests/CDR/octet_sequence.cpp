@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file   octet_sequence.cpp
+ *  @file octet_sequence.cpp
  *
- * Verifies that reference counting is performed correctly for octet
+ * @brief Verifies that reference counting is performed correctly for octet
  * sequence marshaling.
  *
  *  @author Dave Meyer (dmeyer@std.saic.com)Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "ace/Log_Msg.h"
 
@@ -20,7 +16,7 @@ ACE_Message_Block * m1;
 ACE_Message_Block * m2;
 ACE_Message_Block * m3;
 
-void dump (const char * msg)
+void dump (char const * msg)
 {
   ACE_DEBUG ((LM_INFO,
               "%C\n"
@@ -39,7 +35,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   char buf[1024];
   m1=new ACE_Message_Block(1024);
   ACE_OS::memset(buf,'1',512);
-  m1->copy(buf,512);
+  m1->copy (buf, 512);
   m2=new ACE_Message_Block(1024);
   ACE_OS::memset(buf,'2',512);
   m2->copy(buf,512);

@@ -78,13 +78,11 @@ UTL_List::UTL_List (UTL_List *c)
 {
 }
 
-UTL_List::~UTL_List ()
-{
-}
+UTL_List::~UTL_List () = default;
 
 // Compute list length.
-ACE_CDR::Long
-UTL_List::list_length (ACE_CDR::Long n)
+size_t
+UTL_List::list_length (size_t n) const
 {
   if (this->pd_cdr_data == nullptr)
     {
@@ -114,7 +112,7 @@ UTL_List::nconc (UTL_List *l)
 UTL_List *
 UTL_List::copy ()
 {
-  UTL_List *retval = nullptr;
+  UTL_List *retval {};
 
   if (this->pd_cdr_data == nullptr)
     {
@@ -132,14 +130,18 @@ UTL_List::copy ()
   return retval;
 }
 
-// Get next list.
 UTL_List *
 UTL_List::tail ()
 {
   return pd_cdr_data;
 }
 
-// Set next list.
+UTL_List const *
+UTL_List::tail () const
+{
+  return pd_cdr_data;
+}
+
 void
 UTL_List::set_tail (UTL_List *l)
 {
@@ -149,8 +151,8 @@ UTL_List::set_tail (UTL_List *l)
 }
 
 // Compute list length.
-ACE_CDR::Long
-UTL_List::length ()
+size_t
+UTL_List::length () const
 {
   return list_length (1);
 }
@@ -175,7 +177,7 @@ UTL_ListActiveIterator::UTL_ListActiveIterator (UTL_List *s)
 
 // Is iterator done?
 bool
-UTL_ListActiveIterator::is_done ()
+UTL_ListActiveIterator::is_done () const
 {
   return (this->source == nullptr) ? true : false;
 }

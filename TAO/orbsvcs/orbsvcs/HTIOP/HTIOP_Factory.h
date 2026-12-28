@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   HTIOP_Factory.h
- *
+ *  @file HTIOP_Factory.h
  *  @author Fred Kuhns <fredk@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef HTIOP_FACTORY_H
 #define HTIOP_FACTORY_H
@@ -42,26 +36,34 @@ namespace TAO
     {
     public:
       Protocol_Factory ();
-      virtual ~Protocol_Factory ();
+      ~Protocol_Factory () override;
+      Protocol_Factory (Protocol_Factory const&) = delete;
+      Protocol_Factory (Protocol_Factory&&) = delete;
+      Protocol_Factory& operator= (Protocol_Factory const&) = delete;
+      Protocol_Factory& operator= (Protocol_Factory&&) = delete;
 
-      // = Service Configurator hooks.
+      /// @name Service Configurator hooks
+      /// @{
       /// Dynamic linking hook
-      virtual int init (int argc, ACE_TCHAR* argv[]);
+      int init (int argc, ACE_TCHAR* argv[]) override;
 
       /// Verify prefix is a match
-      virtual int match_prefix (const ACE_CString &prefix);
+      int match_prefix (const ACE_CString &prefix) override;
 
       /// Returns the prefix used by the protocol.
-      virtual const char *prefix () const;
+      char const *prefix () const override;
 
       /// Return the character used to mark where an endpoint ends and
       /// where its options begin.
-      virtual char options_delimiter () const;
+      char options_delimiter () const override;
+      /// @}
 
-      // = Check Protocol_Factory.h for a description of these methods.
-      virtual TAO_Acceptor  *make_acceptor ();
-      virtual TAO_Connector *make_connector  ();
-      virtual int requires_explicit_endpoint () const;
+      /// @name Protocol factory operations documented in Protocol_Factory.h
+      /// @{
+      TAO_Acceptor  *make_acceptor () override;
+      TAO_Connector *make_connector () override;
+      int requires_explicit_endpoint () const override;
+      /// @}
 
     private:
       /// Configuration reference
@@ -79,11 +81,11 @@ namespace TAO
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 
-// Note that these declarations are placed outside of the scope of the
-// namespace. The generated functions use a C style signature which does
-// not accommodate namespaces, so assuming namespace concatenation is an
-// error. The service class name should be composed of a flattened class
-// name, with the namespaces preceding the class name with '_'.
+/// @note These declarations are placed outside of the scope of the
+/// namespace. The generated functions use a C style signature which does
+/// not accommodate namespaces, so assuming namespace concatenation is an
+/// error. The service class name should be composed of a flattened class
+/// name, with the namespaces preceding the class name with '_'.
 ACE_STATIC_SVC_DECLARE_EXPORT (HTIOP, TAO_HTIOP_Protocol_Factory)
 ACE_FACTORY_DECLARE (HTIOP, TAO_HTIOP_Protocol_Factory)
 

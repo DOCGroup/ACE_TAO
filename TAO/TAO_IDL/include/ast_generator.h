@@ -66,12 +66,17 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 #define _AST_GENERATOR_AST_GENERATOR_HH
 
 #include "ast_operation.h"
+#include "ast_interface.h"
 #include "ast_argument.h"
 #include "ast_predefined_type.h"
 #include "ast_union_label.h"
 #include "ast_porttype.h"
 
 #include "fe_utils.h"
+#include "utl_strlist.h"
+
+#include <cstddef>
+#include <string>
 
 class UTL_LabelList;
 class UTL_ExprList;
@@ -103,125 +108,125 @@ class AST_Annotation_Member;
 class TAO_IDL_FE_Export AST_Generator
 {
 public:
-  AST_Generator () {}
+  AST_Generator () = default;
 
-  virtual ~AST_Generator () {}
+  virtual ~AST_Generator () = default;
 
   // Operations.
 
-  // Create a node representing a predefined type.
+  /// Create a node representing a predefined type.
   virtual AST_PredefinedType *create_predefined_type (
       AST_PredefinedType::PredefinedType t,
       UTL_ScopedName *n);
 
-  // Create a node representing a module.
+  /// Create a node representing a module.
   virtual AST_Module *create_module (UTL_Scope *s,
                                      UTL_ScopedName *n);
 
-  // Create a node representing a module which is the root of an AST.
+  /// Create a node representing a module which is the root of an AST.
   virtual AST_Root *create_root (UTL_ScopedName *n);
 
-  // Create a node representing an interface.
+  /// Create a node representing an interface.
   virtual AST_Interface *create_interface (
       UTL_ScopedName *n,
-      AST_Type **inherits,
+      AST_Type_List const& inherits,
       long n_inherits,
-      AST_Interface **inherits_flat,
-      long n_inherits_flat,
+      AST_Interface_List const& inherits_flat,
+      size_t n_inherits_flat,
       bool is_local,
       bool is_abstract);
 
-  // Create a node representing a forward declaration of an interface.
+  /// Create a node representing a forward declaration of an interface.
   virtual AST_InterfaceFwd *create_interface_fwd (
       UTL_ScopedName *n,
       bool is_local,
       bool is_abstract);
 
-  // Create a node representing a valuetype.
+  /// Create a node representing a valuetype.
   virtual AST_ValueType *create_valuetype (
       UTL_ScopedName *n,
-      AST_Type **inherits,
+      AST_Type_List const& inherits,
       long n_inherits,
       AST_Type *inherits_concrete,
-      AST_Interface **inherits_flat,
-      long n_inherits_flat,
-      AST_Type **supports_list,
-      long n_supports,
+      AST_Interface_List const& inherits_flat,
+      size_t n_inherits_flat,
+      AST_Type_List const& supports_list,
+      size_t n_supports,
       AST_Type *supports_concrete,
       bool is_abstract,
       bool is_truncatable,
       bool is_custom);
 
-  // Create a node representing a forward declaration of a valuetype.
+  /// Create a node representing a forward declaration of a valuetype.
   virtual AST_ValueTypeFwd *create_valuetype_fwd (
       UTL_ScopedName *n,
       bool is_abstract);
 
-  // Create a node representing an eventtype.
+  /// Create a node representing an eventtype.
   virtual AST_EventType *create_eventtype (
       UTL_ScopedName *n,
-      AST_Type **inherits,
+      AST_Type_List const& inherits,
       long n_inherits,
       AST_Type *inherits_concrete,
-      AST_Interface **inherits_flat,
-      long n_inherits_flat,
-      AST_Type **supports_list,
-      long n_supports,
+      AST_Interface_List const& inherits_flat,
+      size_t n_inherits_flat,
+      AST_Type_List const& supports_list,
+      size_t n_supports,
       AST_Type *supports_concrete,
       bool is_abstract,
       bool is_truncatable,
       bool is_custom);
 
-  // Create a node representing a forward declaration of an eventtype.
+  /// Create a node representing a forward declaration of an eventtype.
   virtual AST_EventTypeFwd *create_eventtype_fwd (
       UTL_ScopedName *n,
       bool is_abstract);
 
-  // Create a node representing a component.
+  /// Create a node representing a component.
   virtual AST_Component *create_component (
       UTL_ScopedName *n,
       AST_Component *base_component,
-      AST_Type **supports_list,
+      AST_Type_List const& supports_list,
       long n_supports,
-      AST_Interface **supports_flat,
-      long n_supports_flat);
+      AST_Interface_List const& supports_flat,
+      size_t n_supports_flat);
 
-  // Create a node representing a forward declaration of a component.
+  /// Create a node representing a forward declaration of a component.
   virtual AST_ComponentFwd *create_component_fwd (
       UTL_ScopedName *n);
 
-  // Create a node representing a component home.
+  /// Create a node representing a component home.
   virtual AST_Home *create_home (
       UTL_ScopedName *n,
       AST_Home *base_home,
       AST_Component *managed_component,
       AST_Type *primary_key,
-      AST_Type **support_lists,
+      AST_Type_List const& support_lists,
       long n_supports,
-      AST_Interface **supports_flat,
-      long n_supports_flat);
+      AST_Interface_List const& supports_flat,
+      size_t n_supports_flat);
 
-  // Create a node representing an exception.
+  /// Create a node representing an exception.
   virtual AST_Exception *create_exception (
       UTL_ScopedName *n,
       bool is_local,
       bool is_abstract);
 
-  // Create a node representing a structure.
+  /// Create a node representing a structure.
   virtual AST_Structure *create_structure (
       UTL_ScopedName *n,
       bool is_local,
       bool is_abstract);
 
-  // Create a node representing a forward declaration of a structure.
+  /// Create a node representing a forward declaration of a structure.
   virtual AST_StructureFwd *create_structure_fwd (UTL_ScopedName *n);
 
-  // Create a node representing an enum.
+  /// Create a node representing an enum.
   virtual AST_Enum *create_enum (UTL_ScopedName *n,
                                  bool is_local,
                                  bool is_abstract);
 
-  // Create a node representing an operation on an interface.
+  /// Create a node representing an operation on an interface.
   virtual AST_Operation *create_operation (
       AST_Type *rt,
       AST_Operation::Flags fl,
@@ -229,20 +234,20 @@ public:
       bool is_local,
       bool is_abstract);
 
-  // Create a node representing a field in a structure, exception or
-  // union.
+  /// Create a node representing a field in a structure, exception or
+  /// union.
   virtual AST_Field *create_field (AST_Type *ft,
                                    UTL_ScopedName *n,
                                    AST_Field::Visibility vis =
                                      AST_Field::vis_NA);
 
-  // Create a node representing an argument to an operation.
+  /// Create a node representing an argument to an operation.
   virtual AST_Argument *create_argument (
       AST_Argument::Direction d,
       AST_Type *ft,
       UTL_ScopedName *n);
 
-  // Create a node representing an attribute.
+  /// Create a node representing an attribute.
   virtual AST_Attribute *create_attribute (
       bool ro,
       AST_Type *ft,
@@ -250,26 +255,26 @@ public:
       bool is_local,
       bool is_abstract);
 
-  // Create a node representing a union.
+  /// Create a node representing a union.
   virtual AST_Union *create_union (AST_ConcreteType *dt,
                                    UTL_ScopedName *n,
                                    bool is_local,
                                    bool is_abstract);
 
-  // Create a node representing a forward declaration of a union.
+  /// Create a node representing a forward declaration of a union.
   virtual AST_UnionFwd *create_union_fwd (UTL_ScopedName *n);
 
-  // Create a node representing one branch in a union.
+  /// Create a node representing one branch in a union.
   virtual AST_UnionBranch *create_union_branch (
       UTL_LabelList *ll,
       AST_Type *ft,
       UTL_ScopedName *n);
 
-  // Create a node representing a label on a union branch.
+  /// Create a node representing a label on a union branch.
   virtual AST_UnionLabel *create_union_label (AST_UnionLabel::UnionLabel ul,
                                               AST_Expression *lv);
 
-  // Create a node representing a constant
+  /// Create a node representing a constant
   virtual AST_Constant *create_constant (
       AST_Expression::ExprType et,
       AST_Expression *ev,
@@ -299,9 +304,8 @@ public:
   virtual AST_Expression *create_expr (ACE_CDR::ULong v,
                                        AST_Expression::ExprType t);
 
-  virtual AST_Expression *create_expr (UTL_String *s);
-
-  virtual AST_Expression *create_expr (char *s);
+  virtual AST_Expression *create_expr (std::string s);
+  virtual AST_Expression *create_wstring_expr (std::string s);
 
   virtual AST_Expression *create_expr (ACE_CDR::Char c);
 
@@ -309,27 +313,27 @@ public:
 
   virtual AST_Expression *create_expr (ACE_CDR::Double d);
 
-  virtual AST_Expression *create_expr (const ACE_CDR::Fixed &f);
+  virtual AST_Expression *create_expr (ACE_CDR::Fixed const &f);
 
-  // Create a node representing an enumerator.
+  /// Create a node representing an enumerator.
   virtual AST_EnumVal *create_enum_val (ACE_CDR::ULong v,
                                         UTL_ScopedName *n);
 
-  // Create a node representing an array type.
+  /// Create a node representing an array type.
   virtual AST_Array *create_array (UTL_ScopedName *n,
-                                   ACE_CDR::ULong ndims,
+                                   size_t ndims,
                                    UTL_ExprList *dims,
                                    bool is_local,
                                    bool is_abstract);
 
-  // Create a node representing a sequence type.
+  /// Create a node representing a sequence type.
   virtual AST_Sequence *create_sequence (AST_Expression *v,
                                          AST_Type *bt,
                                          UTL_ScopedName *n,
                                          bool is_local,
                                          bool is_abstract);
 
-  // Create a node representing a map type.
+  /// Create a node representing a map type.
   virtual AST_Map *create_map (AST_Expression *v,
                               AST_Type *key_bt,
                               AST_Type *val_bt,
@@ -337,31 +341,31 @@ public:
                               bool is_local,
                               bool is_abstract);
 
-  // Create a node representing a string type.
+  /// Create a node representing a string type.
   virtual AST_String *create_string (AST_Expression *v);
 
-  // Create a node representing a wide string type.
+  /// Create a node representing a wide string type.
   virtual AST_String *create_wstring (AST_Expression *v);
 
   virtual AST_Fixed *create_fixed (AST_Expression *digits,
                                    AST_Expression *scale);
 
-  // Create a node representing a type renaming (typedef).
+  /// Create a node representing a type renaming (typedef).
   virtual AST_Typedef *create_typedef (AST_Type *bt,
                                        UTL_ScopedName *n,
                                        bool is_local,
                                        bool is_abstract);
 
-  // Create a node representing a native.
+  /// Create a node representing a native.
   virtual AST_Native *create_native (UTL_ScopedName *n);
 
-  // Create a node representing an OBV or home factory construct.
+  /// Create a node representing an OBV or home factory construct.
   virtual AST_Factory *create_factory (UTL_ScopedName *n);
 
-  // Create a node representing an home finder construct.
+  /// Create a node representing an home finder construct.
   virtual AST_Finder *create_finder (UTL_ScopedName *n);
 
-  // Create a node representing a valuebox.
+  /// Create a node representing a valuebox.
   virtual AST_ValueBox *create_valuebox (UTL_ScopedName *n,
                                          AST_Type *boxed_type);
 
@@ -419,7 +423,7 @@ public:
   AST_Template_Module_Ref *create_template_module_ref (
     UTL_ScopedName *n,
     AST_Template_Module *ref,
-    UTL_StrList *param_refs);
+    UTL_StrList param_refs);
 
   virtual
   AST_Param_Holder *create_param_holder (

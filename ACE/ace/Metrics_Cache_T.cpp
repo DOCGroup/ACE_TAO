@@ -2,6 +2,7 @@
 #define ACE_METRICS_CACHE_CPP
 
 #include "ace/Metrics_Cache_T.h"
+#include <cstring>
 
 #if defined (ACE_COMPILE_TIMEPROBES)
 
@@ -12,7 +13,7 @@
 #endif /* __ACE_INLINE__ */
 
 /// Const strings for timeprobe event type descriptions.
-static const char * event_description_strings [] =
+static char const * event_description_strings [] =
 {
   "start",
   "stop",
@@ -28,55 +29,55 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template <class ACE_LOCK, class ALLOCATOR>
 ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::ACE_Metrics_Timeprobe (u_int id,
-                                                                   const char *name,
+                                                                   char const *name,
                                                                    u_long size)
   :
     ACE_Timeprobe<ACE_LOCK> (size),
     id_ (id),
     name_ (0)
 {
-  if (name == 0)
+  if (name == nullptr)
     {
       name = "";
     }
 
-  char * name_tmp = 0;
+  char * name_tmp {};
   ACE_NEW_MALLOC_ARRAY (name_tmp,
-                        (char *) this->allocator ()->malloc (ACE_OS::strlen(name)+1),
+                        static_cast<char *> (this->allocator ()->malloc (std::strlen(name)+1)),
                         char,
-                        ACE_OS::strlen(name)+1);
-  ACE_OS::memcpy (name_tmp, name, ACE_OS::strlen (name)+1);
+                        std::strlen(name)+1);
+  std::memcpy (name_tmp, name, std::strlen (name)+1);
   name_ = name_tmp;
 
   this->event_descriptions (event_description_strings,
-                            sizeof(event_description_strings)/sizeof(const char *));
+                            sizeof(event_description_strings)/sizeof(char const *));
 }
 
 template <class ACE_LOCK, class ALLOCATOR>
 ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::
 ACE_Metrics_Timeprobe (ALLOCATOR *alloc,
                        u_int id,
-                       const char *name,
+                       char const *name,
                        u_long size)
   : ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR> (size),
     id_ (id),
     name_ (0)
 {
-  if (name == 0)
+  if (name == nullptr)
     {
       name = "";
     }
 
-  char * name_tmp = 0;
+  char * name_tmp {};
   ACE_NEW_MALLOC_ARRAY (name_tmp,
-                        (char *) alloc->malloc(ACE_OS::strlen(name)+1),
+                        static_cast<char *> (alloc->malloc(std::strlen(name)+1)),
                         char,
-                        ACE_OS::strlen(name)+1);
-  ACE_OS::memcpy (name_tmp, name, ACE_OS::strlen (name)+1);
+                        std::strlen(name)+1);
+  std::memcpy (name_tmp, name, std::strlen (name)+1);
   name_ = name_tmp;
 
   this->event_descriptions (event_description_strings,
-                            sizeof(event_description_strings)/sizeof(const char *));
+                            sizeof(event_description_strings)/sizeof(char const *));
 }
 
 template <class ACE_LOCK, class ALLOCATOR>
@@ -87,7 +88,6 @@ ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::~ACE_Metrics_Timeprobe ()
          this->allocator ()->free ((void*) name_);
     }
 }
-
 
 // Returns true if a timeprobe matches the passed id.
 
@@ -100,11 +100,11 @@ ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::is_event (const ACE_Metrics_Timeprob
                                                       ALLOCATOR>::
                                                       event_id id)
 {
-  return (t.event_.event_number_ ==  (u_long) id) ? 1 : 0;
+  return (t.event_.event_number_ ==  static_cast<u_long> (id)) ? 1 : 0;
 }
 
 template <class ACE_LOCK, class ALLOCATOR>
-const char *
+char const *
 ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::probe_name ()
 {
    return name_;
@@ -114,12 +114,12 @@ template <class ACE_LOCK, class ALLOCATOR>
 void
 ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::probe_name (char * name)
 {
-  char * name_tmp = 0;
+  char * name_tmp {};
   ACE_NEW_MALLOC_ARRAY (name_tmp,
-                        (char *) this->allocator ()->malloc (ACE_OS::strlen(name)+1),
+                        static_cast<char *> (this->allocator ()->malloc (std::strlen(name)+1)),
                         char,
-                        ACE_OS::strlen(name)+1);
-  ACE_OS::memcpy (name_tmp, name, ACE_OS::strlen (name)+1);
+                        std::strlen(name)+1);
+  std::memcpy (name_tmp, name, std::strlen (name)+1);
 
   if (name_)
   {
@@ -136,14 +136,12 @@ ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::probe_id ()
   return id_;
 }
 
-
 template <class ACE_LOCK, class ALLOCATOR>
 void
 ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::probe_id (u_int id)
 {
   id_ = id;
 }
-
 
 // Flush the ACE metrics timeprobe into shared memory.
 
@@ -153,13 +151,9 @@ flush_ACE_Metrics_Timeprobe ()
 {
 }
 
-
 /////////////////////////////
 // Class ACE_Metrics_Cache //
 /////////////////////////////
-
-
-// Constructor.
 
 template <class ACE_LOCK, class ALLOCATOR>
 ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::
@@ -206,7 +200,6 @@ ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::allocator ()
          ? alloc
          : ACE_Singleton<ALLOCATOR, ACE_LOCK>::instance ();
 }
-
 
 // Flush the ACE metrics cache into shared memory.
 

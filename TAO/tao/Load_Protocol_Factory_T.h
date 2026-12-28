@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file Load_Protocol_Factory_T.h
- *
- *  Function templates to load a protocol factory.
- *
+ *  @brief Function templates to load a protocol factory.
  *  @author  Johnny Willemsen
  */
-//=============================================================================
 
 #ifndef TAO_LOAD_PROTOCOL_FACTORY_T_H
 #define TAO_LOAD_PROTOCOL_FACTORY_T_H
@@ -30,9 +24,9 @@ namespace TAO
     template<typename T>
     int
     load_protocol_factory (TAO_ProtocolFactorySet &protocol_set,
-                           const char *name)
+                           char const *name)
     {
-      TAO_Protocol_Factory *protocol_factory = nullptr;
+      TAO_Protocol_Factory *protocol_factory {};
       std::unique_ptr<TAO_Protocol_Factory> safe_protocol_factory;
 
       TAO_Protocol_Item *item = nullptr;
@@ -40,7 +34,7 @@ namespace TAO
       // If a protocol factory is obtained from the Service
       // Configurator then do not transfer ownership to the
       // TAO_Protocol_Item.
-      bool transfer_ownership = false;
+      bool transfer_ownership {};
 
       protocol_factory =
         ACE_Dynamic_Service<TAO_Protocol_Factory>::instance (
@@ -49,10 +43,12 @@ namespace TAO
       if (protocol_factory == nullptr)
         {
           if (TAO_debug_level > 0)
-            TAOLIB_ERROR ((LM_WARNING,
-                        ACE_TEXT("(%P|%t) WARNING - No <%C> found in Service")
-                        ACE_TEXT(" Repository. Using default instance.\n"),
-                        name));
+            {
+              TAOLIB_ERROR ((LM_WARNING,
+                             ACE_TEXT("(%P|%t) WARNING - No <%C> found in Service")
+                             ACE_TEXT(" Repository. Using default instance.\n"),
+                             name));
+            }
 
           ACE_NEW_RETURN (protocol_factory,
                           T,
@@ -90,7 +86,9 @@ namespace TAO
           delete item;
 
           if (transfer_ownership == false)
-            delete protocol_factory;
+            {
+              delete protocol_factory;
+            }
 
           return -1;
         }

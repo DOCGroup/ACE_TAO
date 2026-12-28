@@ -1,4 +1,3 @@
-// -*- C++ -*-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
@@ -10,8 +9,6 @@ TAO_ECG_CDR_Message_Receiver::Requests::Requests ()
   , min_purge_count_ (0)
 {
 }
-
-// ****************************************************************
 
 ACE_INLINE
 TAO_ECG_CDR_Message_Receiver::TAO_ECG_CDR_Message_Receiver (CORBA::Boolean crc)

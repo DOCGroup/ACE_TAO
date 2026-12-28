@@ -1,29 +1,19 @@
-
-//=============================================================================
 /**
- *  @file    valuetype_ci.cpp
- *
- *  Visitor generating code for Valuetypes in the client inline file
- *
+ *  @file valuetype_ci.cpp
+ *  @brief Visitor generating code for Valuetypes in the client inline file
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de> based on code from Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "valuetype.h"
 
-// **************************************************
 // Valuetype visitor for client inline.
-// **************************************************
 
 be_visitor_valuetype_ci::be_visitor_valuetype_ci (be_visitor_context *ctx)
-  : be_visitor_valuetype (ctx),
-    opt_accessor_ (false)
+  : be_visitor_valuetype (ctx)
 {
 }
 
-be_visitor_valuetype_ci::~be_visitor_valuetype_ci ()
-{
-}
+be_visitor_valuetype_ci::~be_visitor_valuetype_ci () = default;
 
 int
 be_visitor_valuetype_ci::visit_valuetype (be_valuetype *node)
@@ -61,8 +51,7 @@ be_visitor_valuetype_ci::visit_valuetype (be_valuetype *node)
       *os << "{}" << be_nl_2;
     }
 
-
-  *os << "ACE_INLINE const char*" << be_nl
+  *os << "ACE_INLINE char const *" << be_nl
       << node->name () << "::_tao_obv_static_repository_id ()" << be_nl
       <<  "{" << be_idt_nl
       <<     "return \"" << node->repoID () << "\";" << be_uidt_nl

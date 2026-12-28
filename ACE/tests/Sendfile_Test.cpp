@@ -1,7 +1,7 @@
 /**
  *  @file Sendfile_Test.cpp
  *
- *  This is a test of the @c ACE_OS::sendfile() wrapper function.  It
+ *  @brief This is a test of the @c ACE_OS::sendfile() wrapper function.  It
  *  is primarily meant to test the case when ACE_HAS_SENDFILE is not
  *  defined, i.e. when sendfile() support is emulated.
  *
@@ -11,6 +11,7 @@
  */
 
 #include "test_config.h"
+#include <iterator>
 #include "ace/Lib_Find.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_wait.h"
@@ -23,18 +24,18 @@
 #include "ace/SOCK_Acceptor.h"
 #include "ace/SOCK_Stream.h"
 #include "ace/OS_NS_sys_sendfile.h"
+#include <memory>
 
 // Change to non-zero if test fails
 static int Test_Result = 0;
 
 #if !defined (ACE_LACKS_FORK) || defined (ACE_HAS_THREADS)
 
-static void *
+static ACE_THR_FUNC_RETURN
 client (void *arg)
 {
-  ACE_INET_Addr *remote_addr = reinterpret_cast<ACE_INET_Addr *> (arg);
-  ACE_INET_Addr server_addr (remote_addr->get_port_number (),
-                             ACE_LOCALHOST);
+  ACE_INET_Addr *remote_addr = static_cast<ACE_INET_Addr *> (arg);
+  ACE_INET_Addr const server_addr (remote_addr->get_port_number (), ACE_LOCALHOST);
   ACE_SOCK_Stream cli_stream;
   ACE_SOCK_Connector con;
   ACE_Time_Value timeout (ACE_DEFAULT_TIMEOUT);
@@ -46,13 +47,13 @@ client (void *arg)
   // Initiate connection with server; don't wait forever
   if (con.connect (cli_stream,
                    server_addr,
-                   &timeout) == -1)
+                   std::addressof (timeout)) == -1)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) %p\n"),
                   ACE_TEXT ("connection failed")));
       Test_Result = 1;
-      return nullptr;
+      return ACE_THR_FUNC_RETURN_NULL;
     }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -74,10 +75,12 @@ client (void *arg)
   // The server will verify that this data pattern gets there intact.
 
   for (i = 0; i < sizeof buffer; ++i)
-    buffer[i] = static_cast<u_char> (i);
+    {
+      buffer[i] = static_cast<u_char> (i);
+    }
 
-  const ACE_TCHAR file[] = ACE_TEXT ("Sendfile_Test_File");
-  static const size_t file_sz = sizeof (file) / sizeof (file[0]);
+  ACE_TCHAR const file[] = ACE_TEXT ("Sendfile_Test_File");
+  static size_t const file_sz = std::size (file);
   ACE_TCHAR test_file[MAXPATHLEN + 1];
   ACE_HANDLE in_fd = ACE_INVALID_HANDLE;
   if (ACE::get_temp_dir (test_file, MAXPATHLEN - file_sz) == -1
@@ -114,9 +117,11 @@ client (void *arg)
       goto cleanup;
     }
   else if (len != 255)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) sendfile len %b; should be 255\n"),
-                len));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) sendfile len %b; should be 255\n"),
+                  len));
+    }
 
   //*******************   TEST 2   ******************************
   //
@@ -141,7 +146,7 @@ client (void *arg)
                   len));
     }
 
-  for (i = 0; i < static_cast<size_t>(len); i++)
+  for (i = 0; i < static_cast<size_t>(len); ++i)
     if (buffer2[i] != buffer[i])
       {
         ACE_ERROR ((LM_ERROR,
@@ -153,15 +158,17 @@ client (void *arg)
 cleanup:
   cli_stream.close ();
   if (in_fd != ACE_INVALID_HANDLE)
+  {
     (void) ACE_OS::close (in_fd);
+  }
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 server (void *arg)
 {
-  ACE_SOCK_Acceptor *peer_acceptor = (ACE_SOCK_Acceptor *) arg;
+  ACE_SOCK_Acceptor *peer_acceptor = static_cast<ACE_SOCK_Acceptor *> (arg);
   ACE_SOCK_Stream sock_str;
   ACE_INET_Addr cli_addr;
   ACE_Time_Value timeout (ACE_DEFAULT_TIMEOUT);
@@ -170,13 +177,13 @@ server (void *arg)
   // Don't lock up if client doesn't connect
   if (peer_acceptor->accept (sock_str,
                              &cli_addr,
-                             &timeout) == -1)
+                             std::addressof (timeout)) == -1)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) %p\n"),
                   ACE_TEXT ("accept")));
       Test_Result = 1;
-      return nullptr;
+      return ACE_THR_FUNC_RETURN_NULL;
     }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -212,7 +219,7 @@ server (void *arg)
                   len));
     }
 
-  for (i = 0; i < static_cast<int>(len); i++)
+  for (i = 0; i < static_cast<int>(len); ++i)
     if (buffer[i] != i)
       {
         ACE_ERROR ((LM_ERROR,
@@ -246,7 +253,7 @@ server (void *arg)
 
   sock_str.close();
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 #endif /* !ACE_LACKS_FORK || ACE_HAS_THREADS */
@@ -263,9 +270,11 @@ spawn ()
   // Bind listener to any port and then find out what the port was.
   if (peer_acceptor.open (ACE_Addr::sap_any) == -1
       || peer_acceptor.get_local_addr (server_addr) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) %p\n"),
-                ACE_TEXT ("open")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("open")));
+    }
   else
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -282,27 +291,21 @@ spawn ()
                       1));
           ACE_OS::abort ();
         case 0:
-          client (&server_addr);
+          client (std::addressof (server_addr));
           ACE_OS::exit (0);
           /* NOTREACHED */
         default:
-          server (reinterpret_cast<void *> (&peer_acceptor));
+          server (&peer_acceptor);
           ACE_OS::wait ();
         }
 #elif defined (ACE_HAS_THREADS)
-      if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (server),
-           reinterpret_cast<void *> (&peer_acceptor),
-           THR_NEW_LWP | THR_DETACHED) == -1)
+      if (ACE_Thread_Manager::instance ()->spawn (server, &peer_acceptor, THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
                     ACE_TEXT ("thread create failed"),
                     1));
 
-      if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (client),
-           reinterpret_cast<void *> (&server_addr),
-           THR_NEW_LWP | THR_DETACHED) == -1)
+      if (ACE_Thread_Manager::instance ()->spawn (client, &server_addr, THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
                     ACE_TEXT ("thread create failed"),

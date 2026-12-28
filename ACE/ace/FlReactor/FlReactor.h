@@ -1,17 +1,11 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file   FlReactor.h
- *
+ *  @file FlReactor.h
  *  @author Carlos O'Ryan <coryan@cs.wustl.edu>
  *  @author Based in part in the ACE_XtReactor implementation by
  *  @author Eric C. Newton's <ecn@clark.net>
  *  @author Kirill Rybaltchenko <Kirill.Rybaltchenko@cern.ch>
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef ACE_FLREACTOR_H
 #define ACE_FLREACTOR_H
@@ -46,45 +40,45 @@ class ACE_FlReactor_Export ACE_FlReactor : public ACE_Select_Reactor
 public:
   ACE_FlReactor (size_t size = DEFAULT_SIZE,
                  bool restart = false,
-                 ACE_Sig_Handler * = 0);
-  virtual ~ACE_FlReactor ();
+                 ACE_Sig_Handler * = nullptr);
+  ~ACE_FlReactor () override;
 
   // = Timer operations.
-  virtual long schedule_timer (ACE_Event_Handler *event_handler,
-                               const void *arg,
-                               const ACE_Time_Value &delay,
-                               const ACE_Time_Value &interval);
-  virtual int reset_timer_interval (long timer_id,
-                                    const ACE_Time_Value &interval);
-  virtual int cancel_timer (ACE_Event_Handler *handler,
-                            int dont_call_handle_close = 1);
-  virtual int cancel_timer (long timer_id,
-                            const void **arg = 0,
-                            int dont_call_handle_close = 1);
+  long schedule_timer (ACE_Event_Handler *event_handler,
+                       void const *arg,
+                       ACE_Time_Value const &delay,
+                       ACE_Time_Value const &interval) override;
+  int reset_timer_interval (long timer_id,
+                            ACE_Time_Value const &interval) override;
+  int cancel_timer (ACE_Event_Handler *handler,
+                    int dont_call_handle_close = 1) override;
+  int cancel_timer (long timer_id,
+                    void const **arg = nullptr,
+                    int dont_call_handle_close = 1) override;
 
 protected:
   // = Register timers/handles with Fl.
   /// Register a single @a handler.
-  virtual int register_handler_i (ACE_HANDLE handle,
-                                  ACE_Event_Handler *handler,
-                                  ACE_Reactor_Mask mask);
+  int register_handler_i (ACE_HANDLE handle,
+                          ACE_Event_Handler *handler,
+                          ACE_Reactor_Mask mask) override;
 
-  /// Register a set of <handlers>.
-  virtual int register_handler_i (const ACE_Handle_Set &handles,
-                                  ACE_Event_Handler *handler,
-                                  ACE_Reactor_Mask mask);
+  /// Register the set of @a handles.
+  int register_handler_i (ACE_Handle_Set const &handles,
+                          ACE_Event_Handler *handler,
+                          ACE_Reactor_Mask mask) override;
 
-  /// Remove the <handler> associated with this @a handle.
-  virtual int remove_handler_i (ACE_HANDLE handle,
-                                ACE_Reactor_Mask mask);
+  /// Remove the event handler associated with this @a handle.
+  int remove_handler_i (ACE_HANDLE handle,
+                        ACE_Reactor_Mask mask) override;
 
-  /// Remove a set of <handles>.
-  virtual int remove_handler_i (const ACE_Handle_Set &handles,
-                                ACE_Reactor_Mask);
+  /// Remove the set of @a handles.
+  int remove_handler_i (ACE_Handle_Set const &handles,
+                        ACE_Reactor_Mask) override;
 
   /// Wait for events to occur.
-  virtual int wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &,
-                                        ACE_Time_Value *);
+  int wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &,
+                                ACE_Time_Value *) override;
 
 private:
   /// This method ensures there's an Fl timeout for the first timeout

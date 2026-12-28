@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file debug.h
- *
  *  @author DOC Group
  */
-//=============================================================================
 
 #ifndef TAO_DEBUG_H
 #define TAO_DEBUG_H
@@ -39,7 +34,6 @@ extern TAO_Export unsigned int TAO_orbdebug;
 extern TAO_Export ACE_Log_Category TAO_log_category;
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
 
 #if defined (ACE_NLOGGING)
 #if !defined (TAOLIB_HEX_DUMP)

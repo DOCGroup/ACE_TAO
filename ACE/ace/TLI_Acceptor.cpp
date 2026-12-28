@@ -26,7 +26,7 @@ public:
   ACE_HANDLE open (ACE_HANDLE fd, int size);
   int close ();
 
-  int enqueue (const char device[], bool restart, int rwflag);
+  int enqueue (char const device[], bool restart, int rwflag);
   int dequeue (ACE_TLI_Request *&ptr);
   int remove (int sequence_number);
 
@@ -44,11 +44,11 @@ public:
 
 private:
   ACE_HANDLE handle_;
-  int size_;
-  int current_count_;
-  ACE_TLI_Request *base_;
-  ACE_TLI_Request *tail_;
-  ACE_TLI_Request *free_list_;
+  int size_ {};
+  int current_count_ {};
+  ACE_TLI_Request *base_ {};
+  ACE_TLI_Request *tail_ {};
+  ACE_TLI_Request *free_list_ {};
 };
 
 ACE_ALLOC_HOOK_DEFINE(ACE_TLI_Request_Queue)
@@ -118,7 +118,7 @@ ACE_TLI_Request_Queue::dequeue (ACE_TLI_Request *&ptr)
   ACE_TRACE ("ACE_TLI_Request_Queue::dequeue");
   ptr = this->tail_->next_;
   this->tail_->next_ = ptr->next_;
-  this->current_count_--;
+  --this->current_count_;
   return 0;
 }
 
@@ -126,17 +126,17 @@ ACE_TLI_Request_Queue::dequeue (ACE_TLI_Request *&ptr)
 
 static ACE_HANDLE
 open_new_endpoint (ACE_HANDLE listen_handle,
-                   const char dev[],
+                   char const dev[],
                    struct t_call *callp,
                    int rwf,
-                   ACE_Addr *remote_sap = 0)
+                   ACE_Addr *remote_sap = nullptr)
 {
   ACE_TRACE ("open_new_endpoint");
   ACE_HANDLE fd = ACE_OS::t_open ((char *) dev,
                                   O_RDWR,
                                   0);
 
-   struct t_bind req, *req_p = 0;
+   struct t_bind req, *req_p {};
    if (remote_sap != 0)
      {
        req.qlen = 0;
@@ -160,8 +160,10 @@ open_new_endpoint (ACE_HANDLE listen_handle,
 #endif /* I_PUSH */
 
   if (fd == ACE_INVALID_HANDLE)
-    ACE_OS::t_snddis (listen_handle,
-                      callp);
+    {
+      ACE_OS::t_snddis (listen_handle,
+                        callp);
+    }
   return fd;
 }
 
@@ -173,7 +175,7 @@ ACE_TLI_Request_Queue::close ()
   ACE_TRACE ("ACE_TLI_Request_Queue::close");
   int res = 0;
 
-  for (int i = 0; i < this->size_; i++)
+  for (int i = 0; i < this->size_; ++i)
     {
       ACE_TLI_Request &item = this->base_[i];
 
@@ -201,7 +203,7 @@ ACE_TLI_Request_Queue::open (ACE_HANDLE f, int sz)
 
   // Initialize the ACE_Queue and the free list.
 
-  for (int i = 0; i < this->size_; i++)
+  for (int i = 0; i < this->size_; ++i)
     {
       ACE_TLI_Request *item = &this->base_[i];
       this->free (item);
@@ -211,7 +213,9 @@ ACE_TLI_Request_Queue::open (ACE_HANDLE f, int sz)
                                                  T_CALL,
                                                  T_ALL);
       if (item->callp_ == 0)
-        return ACE_INVALID_HANDLE;
+        {
+          return ACE_INVALID_HANDLE;
+        }
     }
 
   this->tail_ = this->alloc ();
@@ -233,7 +237,7 @@ ACE_TLI_Request_Queue::ACE_TLI_Request_Queue ()
 // structures when one arrives.
 
 int
-ACE_TLI_Request_Queue::enqueue (const char device[],
+ACE_TLI_Request_Queue::enqueue (char const device[],
                                       bool restart, int rwflag)
 {
   ACE_TRACE ("ACE_TLI_Request_Queue::enqueue");
@@ -259,7 +263,7 @@ ACE_TLI_Request_Queue::enqueue (const char device[],
           temp->next_ = this->tail_->next_;
           this->tail_->next_ = temp;
           this->tail_ = temp;
-          this->current_count_++;
+          ++this->current_count_;
           return 0;
         }
     }
@@ -295,19 +299,19 @@ ACE_TLI_Request_Queue::remove (int sequence_number)
     {
       prev->next_ = temp->next_;
       ACE_OS::t_close (temp->handle_);
-      this->current_count_--;
+      --this->current_count_;
       this->free (temp);
       return 0;
     }
 }
 
 ACE_HANDLE
-ACE_TLI_Acceptor::open (const ACE_Addr &remote_sap,
+ACE_TLI_Acceptor::open (ACE_Addr const &remote_sap,
                         int reuse_addr,
                         int oflag,
                         struct t_info *info,
                         int qlen,
-                        const char dev[])
+                        char const dev[])
 {
   ACE_TRACE ("ACE_TLI_Acceptor::open");
   ACE_HANDLE res = 0;
@@ -378,16 +382,18 @@ ACE_TLI_Acceptor::open (const ACE_Addr &remote_sap,
         }
     }
   if (res == ACE_INVALID_HANDLE)
-    this->close ();
+    {
+      this->close ();
+    }
   return this->get_handle ();
 }
 
-ACE_TLI_Acceptor::ACE_TLI_Acceptor (const ACE_Addr &remote_sap,
+ACE_TLI_Acceptor::ACE_TLI_Acceptor (ACE_Addr const &remote_sap,
                                     int reuse_addr,
                                     int oflag,
                                     struct t_info *info,
                                     int back,
-                                    const char dev[])
+                                    char const dev[])
 {
   ACE_TRACE ("ACE_TLI_Acceptor::ACE_TLI_Acceptor");
   if (this->open (remote_sap,
@@ -461,7 +467,7 @@ ACE_TLI_Acceptor::accept (ACE_TLI_Stream &new_tli_sap,
   ACE_TRACE ("ACE_TLI_Acceptor::accept");
   ACE_UNUSED_ARG (reset_new_handle);
 
-  ACE_TLI_Request *req = 0;
+  ACE_TLI_Request *req {};
   int res = 0;
   if (timeout != 0
       && ACE::handle_timed_accept (this->get_handle (),
@@ -490,22 +496,32 @@ ACE_TLI_Acceptor::accept (ACE_TLI_Stream &new_tli_sap,
 #endif /* ACE_WIN32 */
                                           );
         if (req->handle_ == ACE_INVALID_HANDLE)
-          res = -1;
+          {
+            res = -1;
+          }
         else
-          res = 0;
+          {
+            res = 0;
+          }
       }
     }
   else
-    res = this->queue_->dequeue (req);
+    {
+      res = this->queue_->dequeue (req);
+    }
 
   if (udata != 0)
-    ACE_OS::memcpy ((void *) &req->callp_->udata,
-                    (void *) udata,
-                    sizeof *udata);
+    {
+      ACE_OS::memcpy ((void *) &req->callp_->udata,
+                      (void *) udata,
+                      sizeof *udata);
+    }
   if (opt != 0)
-    ACE_OS::memcpy ((void *) &req->callp_->opt,
-                    (void *) opt,
-                    sizeof *opt);
+    {
+      ACE_OS::memcpy ((void *) &req->callp_->opt,
+                      (void *) opt,
+                      sizeof *opt);
+    }
 
   while (res != -1)
     {
@@ -513,11 +529,17 @@ ACE_TLI_Acceptor::accept (ACE_TLI_Stream &new_tli_sap,
                               req->handle_,
                               req->callp_);
       if (res != -1)
-        break; // Got one!
+        {
+          break; // Got one!
+        }
       else if (t_errno == TLOOK)
-        res = this->handle_async_event (restart, rwf);
+        {
+          res = this->handle_async_event (restart, rwf);
+        }
       else if (restart && t_errno == TSYSERR && errno == EINTR)
-        res = 0;
+        {
+          res = 0;
+        }
     }
 
   if (res == -1)
@@ -526,7 +548,9 @@ ACE_TLI_Acceptor::accept (ACE_TLI_Stream &new_tli_sap,
         {
           new_tli_sap.set_handle (ACE_INVALID_HANDLE);
           if (req->handle_ != ACE_INVALID_HANDLE)
-            ACE_OS::t_close (req->handle_);
+            {
+              ACE_OS::t_close (req->handle_);
+            }
         }
     }
   else
@@ -534,8 +558,10 @@ ACE_TLI_Acceptor::accept (ACE_TLI_Stream &new_tli_sap,
       new_tli_sap.set_handle (req->handle_);
 
       if (remote_addr != 0)
-        remote_addr->set_addr ((void *) req->callp_->addr.buf,
-                               req->callp_->addr.len);
+        {
+          remote_addr->set_addr (req->callp_->addr.buf,
+                                 req->callp_->addr.len);
+        }
     }
 
   req->handle_ = ACE_INVALID_HANDLE;

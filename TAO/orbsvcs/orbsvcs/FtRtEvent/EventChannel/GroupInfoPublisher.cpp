@@ -43,15 +43,14 @@ GroupInfoPublisherBase::successor() const
   return info_->successor;
 }
 
-
-const GroupInfoPublisherBase::BackupList&
+GroupInfoPublisherBase::BackupList const&
 GroupInfoPublisherBase::backups() const
 {
   return info_->backups;
 }
 
 GroupInfoPublisherBase::Info*
-GroupInfoPublisherBase::setup_info(const FTRT::ManagerInfoList & info_list,
+GroupInfoPublisherBase::setup_info(FTRT::ManagerInfoList const & info_list,
                                    int my_position,
                                    CORBA::ULong object_group_ref_version)
 {
@@ -60,7 +59,7 @@ GroupInfoPublisherBase::setup_info(const FTRT::ManagerInfoList & info_list,
   result->primary = (my_position == 0);
 
   /// create the object group
-  size_t len = info_list.length();
+  size_t const len = info_list.length();
 
   TAO_IOP::TAO_IOR_Manipulation::IORList iors;
   iors.length(len);
@@ -80,7 +79,7 @@ GroupInfoPublisherBase::setup_info(const FTRT::ManagerInfoList & info_list,
   //log_obj_endpoints(result->iogr.in());
 
   /// check if sucessor changed
-  size_t successors_length = info_list.length() - my_position -1;
+  size_t const successors_length = info_list.length() - my_position -1;
 
   if (successors_length /*!= info_->backups.length() */)  {
     // successor changed, update successor
@@ -124,7 +123,7 @@ GroupInfoPublisherBase::update_info(GroupInfoPublisherBase::Info_ptr& info)
   if (info->primary) {
     if (!info_->primary) {
       // now we become the primary, notify the subscribers
-      for (size_t i = 0; i < subscribers_.size(); ++i)
+      for (size_t i {}; i < subscribers_.size(); ++i)
         subscribers_[i]->become_primary();
     }
 
@@ -139,7 +138,7 @@ GroupInfoPublisherBase::update_info(GroupInfoPublisherBase::Info_ptr& info)
       }
     }
   }
-  info_ = std::move(info);
+  info_ = std::move (info);
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

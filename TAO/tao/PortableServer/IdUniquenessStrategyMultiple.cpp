@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/PortableServer/IdUniquenessStrategyMultiple.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -18,9 +17,9 @@ namespace TAO
     }
 
     bool
-    IdUniquenessStrategyMultiple::is_servant_activation_allowed
-      (PortableServer::Servant/*servant*/,
-       bool &/*wait_occurred_restart_call*/)
+    IdUniquenessStrategyMultiple::is_servant_activation_allowed (
+      PortableServer::Servant /* servant */,
+      bool & /* wait_occurred_restart_call */)
     {
       // With the multiple id strategy we can always activate the servant
       // another time

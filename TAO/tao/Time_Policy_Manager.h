@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Time_Policy_Manager.h
- *
+ *  @file Time_Policy_Manager.h
  *  @author Martin Corino <mcorino@remedy.nl>
  */
-//=============================================================================
 
 #ifndef TIME_POLICY_MANAGER_H
 #define TIME_POLICY_MANAGER_H
@@ -42,11 +37,10 @@ class TAO_Export TAO_Time_Policy_Manager
 {
 public:
   TAO_Time_Policy_Manager ();
-  virtual ~TAO_Time_Policy_Manager ();
+  ~TAO_Time_Policy_Manager () override;
 
-  // = Service Configurator hooks.
   /// Dynamic linking hook
-  virtual int init (int argc, ACE_TCHAR* argv[]);
+  int init (int argc, ACE_TCHAR* argv[]) override;
 
   /// Parse svc.conf arguments
   int parse_args (int argc, ACE_TCHAR* argv[]);
@@ -65,7 +59,7 @@ private:
 
   TAO_SYNCH_MUTEX lock_;
 
-  TAO_Time_Policy_Strategy * time_policy_strategy_;
+  TAO_Time_Policy_Strategy *time_policy_strategy_ {};
 
   Time_Policy_Setting time_policy_setting_;
 

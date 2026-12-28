@@ -1,4 +1,3 @@
-
 #ifndef TEST_I_H
 #define TEST_I_H
 #include /**/ "ace/pre.h"
@@ -10,7 +9,7 @@ class test_i
 {
 public:
   // = The skeleton methods
-  virtual void send_stuff (const char* string);
+  void send_stuff (const char* string) override;
 
 private:
 };

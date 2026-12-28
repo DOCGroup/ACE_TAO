@@ -65,6 +65,8 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 #ifndef _AST_UNION_LABEL_AST_UNION_LABEL_HH
 #define _AST_UNION_LABEL_AST_UNION_LABEL_HH
 
+#include <memory>
+
 #include "TAO_IDL_FE_Export.h"
 #include "ace/iosfwd.h"
 
@@ -76,6 +78,7 @@ class ast_visitor;
 class TAO_IDL_FE_Export AST_UnionLabel
 {
 public:
+  AST_UnionLabel () = delete;
   // Define kind of label.
   enum UnionLabel
     {
@@ -85,12 +88,17 @@ public:
 
   AST_UnionLabel (UnionLabel lk,
                   AST_Expression *lv);
+  AST_UnionLabel (AST_UnionLabel const &) = delete;
+  AST_UnionLabel (AST_UnionLabel &&) = delete;
+  AST_UnionLabel &operator= (AST_UnionLabel const &) = delete;
+  AST_UnionLabel &operator= (AST_UnionLabel &&) = delete;
 
   virtual ~AST_UnionLabel ();
 
-  UnionLabel label_kind ();
+  UnionLabel label_kind () const;
 
   AST_Expression *label_val ();
+  AST_Expression const *label_val () const;
 
   // AST Dumping.
   virtual void dump (ACE_OSTREAM_TYPE &o);
@@ -104,11 +112,11 @@ public:
 private:
   // Data.
 
+  /// Label kind.
   UnionLabel pd_label_kind;
-  // Label kind.
 
-  AST_Expression *pd_label_val;
-  // Label expression.
+  /// Label expression.
+  std::unique_ptr<AST_Expression> pd_label_val;
 };
 
 #endif           // _AST_UNION_LABEL_AST_UNION_LABEL_HH

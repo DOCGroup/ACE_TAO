@@ -6,10 +6,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
-  TkResource_Factory::TkResource_Factory ()
-    : reactor_impl_ (0)
-  {
-  }
+  TkResource_Factory::TkResource_Factory () = default;
 
   ACE_Reactor_Impl *
   TkResource_Factory::reactor_impl ()
@@ -22,8 +19,10 @@ namespace TAO
                       0);
 
       if (TAO_debug_level > 0)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    "TAO (%P|%t) - ACE_TkReactor created\n"));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      "TAO (%P|%t) - ACE_TkReactor created\n"));
+        }
     }
 
     return this->reactor_impl_;

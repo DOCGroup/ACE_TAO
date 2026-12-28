@@ -1,20 +1,20 @@
-// -*- C++ -*-
-// ****************************************************************
-
 #include "ace/OS_NS_string.h"
+#include <memory>
 
 ACE_INLINE
 ACE_URL_Addr::ACE_URL_Addr (const ACE_URL_Addr& address)
   :  ACE_Addr (),
-     url_ (address.url_ == 0 ? 0 : ACE_OS::strdup (address.url_))
+     url_ (address.url_ == nullptr ? nullptr : ACE_OS::strdup (address.url_))
 {
 }
 
 ACE_INLINE ACE_URL_Addr&
 ACE_URL_Addr::operator= (const ACE_URL_Addr& address)
 {
-  if (this == &address)
-    return *this;
+  if (this == std::addressof (address))
+    {
+      return *this;
+    }
 
   this->set (address);
   return *this;
@@ -38,13 +38,13 @@ ACE_URL_Addr::hash () const
   return ACE::hash_pjw (this->url_);
 }
 
-// ****************************************************************
-
 ACE_INLINE ACE_HTTP_Addr&
 ACE_HTTP_Addr::operator= (const ACE_HTTP_Addr& rhs)
 {
-  if (this == &rhs)
-    return *this;
+  if (this == std::addressof (rhs))
+    {
+      return *this;
+    }
 
   this->set (rhs);
   return *this;
@@ -80,13 +80,13 @@ ACE_HTTP_Addr::get_query () const
   return this->query_;
 }
 
-// ****************************************************************
-
 ACE_INLINE ACE_FTP_Addr&
 ACE_FTP_Addr::operator= (const ACE_FTP_Addr& rhs)
 {
-  if (this == &rhs)
-    return *this;
+  if (this == std::addressof (rhs))
+    {
+      return *this;
+    }
 
   this->set (rhs);
   return *this;
@@ -122,13 +122,13 @@ ACE_FTP_Addr::get_inet_address () const
   return ACE_INET_Addr (ACE_TEXT ("ftp"), this->hostname_);
 }
 
-// ****************************************************************
-
 ACE_INLINE ACE_Mailto_Addr&
 ACE_Mailto_Addr::operator= (const ACE_Mailto_Addr& rhs)
 {
-  if (this == &rhs)
-    return *this;
+  if (this == std::addressof (rhs))
+    {
+      return *this;
+    }
 
   this->set (rhs);
   return *this;

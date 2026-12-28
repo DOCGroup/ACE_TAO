@@ -67,14 +67,16 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 
 #include "ast_decl.h"
 #include "utl_scope.h"
+#include "utl_strlist.h"
+#include "utl_exceptlist.h"
 
-class UTL_ExceptList;
 class AST_Type;
 
 class TAO_IDL_FE_Export AST_Operation : public virtual AST_Decl,
                                         public virtual UTL_Scope
 {
 public:
+  AST_Operation () = delete;
   // Define enum with flags for operation attributes.
   enum Flags
   {
@@ -88,22 +90,26 @@ public:
                  UTL_ScopedName *n,
                  bool local,
                  bool abstract);
+  AST_Operation (AST_Operation const &) = delete;
+  AST_Operation (AST_Operation &&) = delete;
+  AST_Operation &operator= (AST_Operation const &) = delete;
+  AST_Operation &operator= (AST_Operation &&) = delete;
 
-  virtual ~AST_Operation ();
+  ~AST_Operation () override;
 
   // Data Accessors.
 
-  AST_Type *return_type ();
+  AST_Type *return_type () const;
 
-  Flags flags ();
+  Flags flags () const;
 
-  UTL_StrList *context ();
+  UTL_StrList const& context () const;
 
-  UTL_ExceptList *exceptions ();
+  UTL_ExceptList *exceptions () const;
 
   // Public operations.
 
-  bool void_return_type ();
+  bool void_return_type () const;
   /// Returns 1 if the operation has a void return type.
 
   /// Return the number of arguments
@@ -124,62 +130,58 @@ public:
    */
   int count_arguments_with_direction (int direction_mask);
 
-  virtual int has_native ();
-  // Any of the arguments or the return value is a <native> type.
-  // This is important because in that case no code should be
-  // generated for the stubs.
+  /// Check whether an argument or the return value has a native type,
+  /// for which stub code should not be generated.
+  virtual bool has_native ();
 
-  // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &o);
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Cleanup function.
-  virtual void destroy ();
+  void destroy () override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
   // Method to add exceptions
   UTL_ExceptList *be_add_exceptions (UTL_ExceptList *t);
 
   static AST_Decl::NodeType const NT;
 
-  virtual bool annotatable () const;
+  bool annotatable () const override;
 
 protected:
   // Data.
 
+  /// Return type.
   AST_Type *pd_return_type;
-  // Return type
 
+  /// Operation flags.
   Flags pd_flags;
-  // Operation flags
 
-  UTL_StrList *pd_context;
-  // Context
+  /// Context.
+  UTL_StrList pd_context;
 
-  UTL_ExceptList *pd_exceptions;
-  // Exceptions raised
+  /// Exceptions raised.
+  UTL_ExceptList_Owner pd_exceptions;
 
-  int argument_count_;
-  // Number of arguments.
+  /// Number of arguments.
+  int argument_count_ {-1};
 
-  bool has_in_arguments_;
-  // True if any arguments are IN or INOUT
+  /// Whether any arguments are IN or INOUT.
+  bool has_in_arguments_ {};
 
-  int has_native_;
-  // Is any argument of type native.
+  /// Whether an argument or the return value has a native type.
+  bool has_native_ {};
 
   // Operations.
 
+  /// Count the number of arguments.
   int compute_argument_attr ();
-  // Count the number of arguments.
 
   // Scope Management Protocol.
 
-  friend int tao_yyparse ();
-  virtual AST_Argument *fe_add_argument (AST_Argument *a);
-  virtual UTL_StrList *fe_add_context (UTL_StrList *c);
-  virtual UTL_NameList *fe_add_exceptions (UTL_NameList *e);
+  friend class tao_yy::parser;
+  AST_Argument *fe_add_argument (AST_Argument *a) override;
+  void fe_add_context (UTL_StrList context) override;
+  UTL_NameList *fe_add_exceptions (UTL_NameList *e) override;
 };
 
 #endif           // _AST_OPERATION_AST_OPERATION_HH

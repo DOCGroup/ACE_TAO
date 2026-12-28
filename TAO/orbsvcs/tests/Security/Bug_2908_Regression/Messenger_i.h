@@ -1,5 +1,3 @@
-/* -*- C++ -*-  */
-
 #ifndef MESSENGERI_H_
 #define MESSENGERI_H_
 
@@ -13,19 +11,20 @@
 class Messenger_i : public virtual POA_Messenger
 {
 public:
-  // Constructor
   Messenger_i (CORBA::ORB_var orb);
+  ~Messenger_i () override;
+  Messenger_i (Messenger_i const &) = delete;
+  Messenger_i (Messenger_i &&) = delete;
+  Messenger_i &operator= (Messenger_i const &) = delete;
+  Messenger_i &operator= (Messenger_i &&) = delete;
 
-  // Destructor
-  virtual ~Messenger_i ();
+  CORBA::Boolean send_message (char const *user_name,
+                                        char const *subject,
+                                        char *&message) override;
 
-  virtual CORBA::Boolean send_message ( const char * user_name,
-                                        const char * subject,
-                                        char *& message);
+  CORBA::Boolean call_message (char const *user_name) override;
 
-  virtual CORBA::Boolean call_message (const char * user_name);
-
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   CORBA::ORB_var orb_;

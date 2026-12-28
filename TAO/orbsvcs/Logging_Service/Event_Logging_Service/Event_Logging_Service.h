@@ -1,15 +1,11 @@
-/* -*- C++ -*- */
-
-// ============================================================================
 /**
- *  @file   Event_Logging_Service.h
+ *  @file Event_Logging_Service.h
  *
- *  Front End of the Telecom Log Service
+ *  @brief Front End of the Telecom Log Service
  *  Event_Logging_Service
  *
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
-// ============================================================================
 
 #ifndef EVENT_LOGGING_SERVICE_H
 #define EVENT_LOGGING_SERVICE_H
@@ -20,67 +16,64 @@
 #include "orbsvcs/DsEventLogAdminC.h"
 #include "orbsvcs/Log/EventLogFactory_i.h"
 
+/// Implements the Event Telecom Log Service.
 class Event_Logging_Service
   : public ACE_Task_Base
 {
-  // = TITLE
-  //   Event_Logging_Service
-  //
-  // = DESCRIPTION
-  //   Implementation of the Telecom Log Service
 
 public:
   Event_Logging_Service ();
-  // Constructor.
+  ~Event_Logging_Service () override;
+  Event_Logging_Service (Event_Logging_Service const &) = delete;
+  Event_Logging_Service (Event_Logging_Service &&) = delete;
+  Event_Logging_Service &operator= (Event_Logging_Service const &) = delete;
+  Event_Logging_Service &operator= (Event_Logging_Service &&) = delete;
 
-  virtual ~Event_Logging_Service ();
-  // Destructor.
+  /// Initializes the Telecom Log Service.
+  /// @return 0 on success, -1 on error.
+  int init (int argc, ACE_TCHAR * argv[]) override;
 
-  int init (int argc, ACE_TCHAR *argv[]);
-  // Initializes the Telecom Log Service.
-  // Returns 0 on success, -1 on error.
-
+  /// Runs the Telecom Log Service.
+  /// @return 0 on success, -1 on error.
   int run ();
-  // Run the Telecom Log Service.
-  // Returns 0 on success, -1 on error.
 
+  /// Shuts down the Telecom Log Service.
   void shutdown ();
-  // Shutdown the Telecom Log Service.
-  // Returns 0 on success, -1 on error.
 
 protected:
-  void init_ORB (int& argc, ACE_TCHAR *argv []);
-  // initialize the ORB.
+  /// Initializes the ORB.
+  void init_ORB (int & argc, ACE_TCHAR * argv []);
 
-  int parse_args (int argc, ACE_TCHAR *argv []);
-  // Parses the command line arguments.
+  /// Parses the command-line arguments.
+  int parse_args (int argc, ACE_TCHAR * argv []);
 
+  /// Resolves the naming service.
   void resolve_naming_service ();
-  // Resolve the naming service.
 
-  int svc ();
-  // Run worker threads.
+  /// Runs worker threads.
+  int svc () override;
 
   // = Data members
-  TAO_EventLogFactory_i *event_log_factory_;
+  TAO_EventLogFactory_i * event_log_factory_;
   // The Event Log Factory.
 
+  /// The ORB used by this service.
   CORBA::ORB_var orb_;
   // The ORB that we use.
 
+  /// The root POA.
   PortableServer::POA_var poa_;
   // Reference to the root poa.
 
   CosNaming::NamingContext_var naming_;
-  // A naming context.
 
   ACE_CString service_name_;
   // The name we use to bind with the NameService
 
-  const ACE_TCHAR* ior_file_name_;
+  ACE_TCHAR const * ior_file_name_;
   // The name of the file where we output the factory IOR.
 
-  const ACE_TCHAR* pid_file_name_;
+  ACE_TCHAR const * pid_file_name_;
   // The name of the file where we output the process id.
 
   bool bind_to_naming_service_;

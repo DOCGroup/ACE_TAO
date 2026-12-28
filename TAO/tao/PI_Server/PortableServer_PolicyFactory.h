@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file PortableServer_PolicyFactory.h
- *
  * @author Irfan Pyarali <irfan@oomworks.com>
  */
-//=============================================================================
 
 #ifndef TAO_PORTABLESERVER_POLICY_FACTORY_H
 #define TAO_PORTABLESERVER_POLICY_FACTORY_H
@@ -29,8 +24,13 @@ class TAO_PortableServer_PolicyFactory
     public virtual ::CORBA::LocalObject
 {
 public:
-  CORBA::Policy_ptr create_policy (CORBA::PolicyType type,
-                                   const CORBA::Any & value);
+  TAO_PortableServer_PolicyFactory (TAO_PortableServer_PolicyFactory const &) = delete;
+  TAO_PortableServer_PolicyFactory &operator= (TAO_PortableServer_PolicyFactory const &) = delete;
+  TAO_PortableServer_PolicyFactory (TAO_PortableServer_PolicyFactory &&) = delete;
+  TAO_PortableServer_PolicyFactory &operator= (TAO_PortableServer_PolicyFactory &&) = delete;
+  TAO_PortableServer_PolicyFactory () = default;
+
+  CORBA::Policy_ptr create_policy (CORBA::PolicyType type, CORBA::Any const &value) override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

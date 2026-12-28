@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   EventLogNotification.h
- *
- *  Methods to enable log-generated events.
- *
+ *  @file EventLogNotification.h
+ *  @brief Methods to enable log-generated events.
  *  @author D A Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
 
 #ifndef TAO_TLS_EVENT_LOG_NOTIFICATION_H
 #define TAO_TLS_EVENT_LOG_NOTIFICATION_H
@@ -45,14 +39,14 @@ class TAO_EventLog_Serv_Export TAO_EventLogNotification :
   public POA_CosEventComm::PushSupplier
 {
 public:
-  /// Constructor.
-  TAO_EventLogNotification (CosEventChannelAdmin::EventChannel_ptr);
+  TAO_EventLogNotification (TAO_EventLogNotification const &) = delete;
+  TAO_EventLogNotification (TAO_EventLogNotification &&) = delete;
+  TAO_EventLogNotification & operator= (TAO_EventLogNotification const &) = delete;
+  TAO_EventLogNotification & operator= (TAO_EventLogNotification &&) = delete;
+  TAO_EventLogNotification (CosEventChannelAdmin::EventChannel_ptr event_channel);
+  ~TAO_EventLogNotification () override;
 
-  /// Destructor.
-  ~TAO_EventLogNotification ();
-
-  /// The skeleton methods.
-  virtual void disconnect_push_supplier ();
+  void disconnect_push_supplier () override;
 
 protected:
   /// Used to connect this PushSupplier to the EventChannel
@@ -60,8 +54,7 @@ protected:
   void obtain_proxy_consumer ();
 
   /// Send the event on the event channel.
-  virtual void send_notification (const CORBA::Any& any);
-
+  void send_notification (CORBA::Any const & any) override;
 
 private:
   /// The ORB reference.

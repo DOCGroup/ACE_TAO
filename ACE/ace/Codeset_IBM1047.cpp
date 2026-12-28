@@ -1,17 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    Codeset_IBM1047.cpp
+ *  @file Codeset_IBM1047.cpp
  *
- *  Defines the arrays required to convert between ISO8859 (aka
+ *  @brief Defines the arrays required to convert between ISO8859 (aka
  *  Latin/1) and IBM1047 (aka EBCDIC).
  *
  *  @author Jim Rogers (jrogers@viasoft.com)
  */
-//=============================================================================
-
 
 #include "ace/Codeset_IBM1047.h"
+#include <cstring>
 
 #if defined (ACE_HAS_EBCDIC)
 
@@ -102,9 +99,9 @@ ACE_IBM1047_ISO8859::read_string (ACE_InputCDR& in,
                       0);
 
       if (this->read_char_array (in, x, len))
-        return 1;
-
-      delete [] x;
+        {
+          return 1;
+        }
     }
 
   x = 0;
@@ -125,7 +122,7 @@ ACE_IBM1047_ISO8859::read_string (ACE_InputCDR& in,
         {
           x.resize (len);
         }
-      catch (const std::bad_alloc&)
+      catch (std::bad_alloc const &)
         {
           return false;
         }
@@ -135,8 +132,6 @@ ACE_IBM1047_ISO8859::read_string (ACE_InputCDR& in,
         x.resize (len-1); // drop terminating '\0' read from stream
         return true;
       }
-
-      delete [] x;
     }
 
   x.clear ();
@@ -169,28 +164,26 @@ ACE_IBM1047_ISO8859::write_char (ACE_OutputCDR& out,
 {
   return
     this->write_1 (out,
-                   reinterpret_cast<const ACE_CDR::Octet*> (&from_IBM1047[x]));
+                   reinterpret_cast<ACE_CDR::Octet const*> (&from_IBM1047[x]));
 }
 
 ACE_CDR::Boolean
-ACE_IBM1047_ISO8859::write_string (ACE_OutputCDR& out,
-                                   ACE_CDR::ULong len,
-                                   const ACE_CDR::Char* x)
+ACE_IBM1047_ISO8859::write_string (ACE_OutputCDR& out, ACE_CDR::ULong len, ACE_CDR::Char const * x)
 {
   if (out.write_ulong (len + 1))
-    return this->write_char_array (out, x, len + 1);
+    {
+      return this->write_char_array (out, x, len + 1);
+    }
   return 0;
 }
 
 ACE_CDR::Boolean
-ACE_IBM1047_ISO8859::write_char_array (ACE_OutputCDR& out,
-                                       const ACE_CDR::Char* x,
-                                       ACE_CDR::ULong len)
+ACE_IBM1047_ISO8859::write_char_array (ACE_OutputCDR& out, ACE_CDR::Char const * x, ACE_CDR::ULong len)
 {
-  char *buf = 0;
+  char *buf {};
   if (this->adjust (out, len, 1, buf) == 0)
     {
-      ACE_OS::memcpy (buf, x, len);
+      std::memcpy (buf, x, len);
 
       for (ACE_CDR::ULong i = 0; i != len; ++i)
         buf[i] = from_IBM1047[buf[i]];
@@ -198,11 +191,9 @@ ACE_IBM1047_ISO8859::write_char_array (ACE_OutputCDR& out,
       return 1;
     }
 
-  this->good_bit(out, 0);
+  this->good_bit(out, false);
   return 0;
 }
-
-// ****************************************************************
 
 ACE_CDR::ULong
 ACE_ISO8859_IBM1047::ncs ()
@@ -243,9 +234,9 @@ ACE_ISO8859_IBM1047::read_string (ACE_InputCDR &in,
                       0);
 
       if (this->read_char_array (in, x, len))
-        return 1;
-
-      delete [] x;
+        {
+          return 1;
+        }
     }
 
   x = 0;
@@ -266,7 +257,7 @@ ACE_ISO8859_IBM1047::read_string (ACE_InputCDR& in,
         {
           x.resize (len);
         }
-      catch (const std::bad_alloc&)
+      catch (std::bad_alloc const &)
         {
           return false;
         }
@@ -276,8 +267,6 @@ ACE_ISO8859_IBM1047::read_string (ACE_InputCDR& in,
         x.resize (len-1); // drop terminating '\0' read from stream
         return true;
       }
-
-      delete [] x;
     }
 
   x.clear ();
@@ -310,30 +299,32 @@ ACE_ISO8859_IBM1047::write_char (ACE_OutputCDR &out,
 {
   return
     this->write_1 (out,
-                   reinterpret_cast<const ACE_CDR::Octet *> (&to_IBM1047[x]));
+                   reinterpret_cast<ACE_CDR::Octet const *> (&to_IBM1047[x]));
 }
 
 ACE_CDR::Boolean
-ACE_ISO8859_IBM1047::write_string (ACE_OutputCDR& out,
-                                   ACE_CDR::ULong len,
-                                   const ACE_CDR::Char* x)
+ACE_ISO8859_IBM1047::write_string (ACE_OutputCDR& out, ACE_CDR::ULong len, ACE_CDR::Char const * x)
 {
   if (out.write_ulong (len + 1))
-    return this->write_char_array (out, x, len + 1);
+    {
+      return this->write_char_array (out, x, len + 1);
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 ACE_CDR::Boolean
 ACE_ISO8859_IBM1047::write_char_array (ACE_OutputCDR &out,
-                                       const ACE_CDR::Char *x,
+                                       ACE_CDR::Char const *x,
                                        ACE_CDR::ULong len)
 {
-  char *buf = 0;
+  char *buf {};
 
   if (this->adjust (out, len, 1, buf) == 0)
     {
-      ACE_OS::memcpy (buf, x, len);
+      std::memcpy (buf, x, len);
 
       for (ACE_CDR::ULong i = 0; i != len; ++i)
         buf[i] = to_IBM1047[buf[i]];
@@ -341,7 +332,7 @@ ACE_ISO8859_IBM1047::write_char_array (ACE_OutputCDR &out,
       return 1;
     }
 
-  this->good_bit (out, 0);
+  this->good_bit (out, false);
   return 0;
 }
 

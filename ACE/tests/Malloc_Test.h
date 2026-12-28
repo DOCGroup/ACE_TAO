@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    Malloc_Test.h
- *
- *  It is only used by Malloc_Test.cpp.
- *
+ *  @file Malloc_Test.h
+ *  @brief It is only used by Malloc_Test.cpp.
  *  @author   Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef ACE_TESTS_MALLOC_TEST_H
 #define ACE_TESTS_MALLOC_TEST_H

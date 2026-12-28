@@ -19,10 +19,9 @@ TAO_Port_Desc_Seq_Utils<CORBA::ComponentIR::UsesDescriptionSeq>::get_is_multiple
     CORBA::ComponentIR::UsesDescriptionSeq &desc_seq,
     ACE_Configuration *config,
     ACE_Configuration_Section_Key &key,
-    CORBA::ULong index
-  )
+    CORBA::ULong index)
 {
-  CORBA::ULong is_multiple = 0;
+  CORBA::ULong is_multiple {};
   config->get_integer_value (key,
                              "is_multiple",
                              is_multiple);
@@ -36,8 +35,7 @@ void
 TAO_Port_Desc_Seq_Utils<CORBA::ComponentIR::EventPortDescriptionSeq>::port_base_type (
     CORBA::ComponentIR::EventPortDescriptionSeq &desc_seq,
     ACE_TString &holder,
-    CORBA::ULong index
-  )
+    CORBA::ULong index)
 {
   desc_seq[index].event = holder.fast_rep ();
 }
@@ -48,15 +46,12 @@ void
 TAO_Port_Utils<CORBA::ComponentIR::UsesDef>::set_is_multiple (
     CORBA::Boolean is_multiple,
     ACE_Configuration *config,
-    ACE_Configuration_Section_Key &key
-  )
+    ACE_Configuration_Section_Key &key)
 {
   config->set_integer_value (key,
                              "is_multiple",
                              is_multiple);
 }
-
-// ==============================================================
 
 TAO_ComponentDef_i::TAO_ComponentDef_i (TAO_Repository_i *repo)
   : TAO_IRObject_i (repo),
@@ -69,9 +64,7 @@ TAO_ComponentDef_i::TAO_ComponentDef_i (TAO_Repository_i *repo)
 {
 }
 
-TAO_ComponentDef_i::~TAO_ComponentDef_i ()
-{
-}
+TAO_ComponentDef_i::~TAO_ComponentDef_i () = default;
 
 CORBA::DefinitionKind
 TAO_ComponentDef_i::def_kind ()
@@ -131,7 +124,7 @@ TAO_ComponentDef_i::destroy_i ()
 CORBA::Contained::Description *
 TAO_ComponentDef_i::describe ()
 {
-  TAO_IFR_READ_GUARD_RETURN (0);
+  TAO_IFR_READ_GUARD_RETURN (nullptr);
 
   this->update_key ();
 
@@ -161,7 +154,7 @@ TAO_ComponentDef_i::describe_i ()
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            holder,
                                            base_key,
-                                           0);
+                                           false);
       this->repo_->config ()->get_string_value (base_key,
                                                 ACE_TEXT("id"),
                                                 holder);
@@ -170,7 +163,7 @@ TAO_ComponentDef_i::describe_i ()
   // If status wasn't 0, holder will contain the empty string.
   cd.base_component = holder.fast_rep ();
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   ACE_Configuration_Section_Key supports_key;
   status = this->repo_->config ()->open_section (this->section_key_,
                                                  "supported",
@@ -185,8 +178,8 @@ TAO_ComponentDef_i::describe_i ()
     }
 
   cd.supported_interfaces.length (count);
-  char *stringified = 0;
-  CORBA::ULong i = 0;
+  char *stringified {};
+  CORBA::ULong i {};
 
   for (i = 0; i < count; ++i)
     {
@@ -255,7 +248,7 @@ TAO_ComponentDef_i::describe_i ()
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->repo_->config ()->open_section (attrs_key,
                                             stringified,
-                                            0,
+                                            false,
                                             attr_key);
 
       TAO_ExtAttributeDef_i impl (this->repo_);
@@ -265,7 +258,7 @@ TAO_ComponentDef_i::describe_i ()
 
   cd.type = this->type_i ();
 
-  CORBA::Contained::Description *cont_desc_ptr = 0;
+  CORBA::Contained::Description *cont_desc_ptr {};
   ACE_NEW_THROW_EX (cont_desc_ptr,
                     CORBA::Contained::Description,
                     CORBA::NO_MEMORY ());
@@ -309,7 +302,7 @@ TAO_ComponentDef_i::type_i ()
 CORBA::InterfaceDefSeq *
 TAO_ComponentDef_i::supported_interfaces ()
 {
-  TAO_IFR_READ_GUARD_RETURN (0);
+  TAO_IFR_READ_GUARD_RETURN (nullptr);
 
   this->update_key ();
 
@@ -319,14 +312,14 @@ TAO_ComponentDef_i::supported_interfaces ()
 CORBA::InterfaceDefSeq *
 TAO_ComponentDef_i::supported_interfaces_i ()
 {
-  CORBA::InterfaceDefSeq *seq = 0;
+  CORBA::InterfaceDefSeq *seq {};
   ACE_NEW_RETURN (seq,
                   CORBA::InterfaceDefSeq (0),
                   0);
   CORBA::InterfaceDefSeq_var retval = seq;
   retval->length (0);
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   ACE_Configuration_Section_Key supported_key;
   int status =
     this->repo_->config ()->open_section (this->section_key_,
@@ -340,11 +333,11 @@ TAO_ComponentDef_i::supported_interfaces_i ()
                                                  "count",
                                                  count);
       retval->length (count);
-      char *stringified = 0;
+      char *stringified {};
       ACE_TString path;
       CORBA::Object_var tmp;
 
-      for (CORBA::ULong i = 0; i < count; ++i)
+      for (CORBA::ULong i {}; i < count; ++i)
         {
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->get_string_value (supported_key,
@@ -362,9 +355,7 @@ TAO_ComponentDef_i::supported_interfaces_i ()
 }
 
 void
-TAO_ComponentDef_i::supported_interfaces (
-    const CORBA::InterfaceDefSeq &supported_interfaces
-  )
+TAO_ComponentDef_i::supported_interfaces (CORBA::InterfaceDefSeq const &supported_interfaces)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -374,9 +365,7 @@ TAO_ComponentDef_i::supported_interfaces (
 }
 
 void
-TAO_ComponentDef_i::supported_interfaces_i (
-    const CORBA::InterfaceDefSeq &supported_interfaces
-  )
+TAO_ComponentDef_i::supported_interfaces_i (CORBA::InterfaceDefSeq const &supported_interfaces)
 {
   // Remove the old supported interfaces.
   this->repo_->config ()->remove_section (this->section_key_,
@@ -391,10 +380,10 @@ TAO_ComponentDef_i::supported_interfaces_i (
                                         inherited_key);
 
   CORBA::String_var name;
-  char *supported_path = 0;
+  char *supported_path {};
   ACE_Configuration_Section_Key supported_key;
 
-  for (CORBA::ULong i = 0; i < length; ++i)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       supported_path =
         TAO_IFR_Service_Utils::reference_to_path (
@@ -407,7 +396,7 @@ TAO_ComponentDef_i::supported_interfaces_i (
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                             supported_path,
                                             TAO_IFR_Service_Utils::tmp_key_,
-                                            0);
+                                            false);
       TAO_IFR_Service_Utils::name_exists (&TAO_InterfaceDef_i::name_clash,
                                           this->section_key_,
                                           this->repo_,
@@ -452,9 +441,7 @@ TAO_ComponentDef_i::base_component_i ()
 }
 
 void
-TAO_ComponentDef_i::base_component (
-    CORBA::ComponentIR::ComponentDef_ptr base_component
-  )
+TAO_ComponentDef_i::base_component (CORBA::ComponentIR::ComponentDef_ptr base_component)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -464,9 +451,7 @@ TAO_ComponentDef_i::base_component (
 }
 
 void
-TAO_ComponentDef_i::base_component_i (
-    CORBA::ComponentIR::ComponentDef_ptr base_component
-  )
+TAO_ComponentDef_i::base_component_i (CORBA::ComponentIR::ComponentDef_ptr base_component)
 {
   if (CORBA::is_nil (base_component))
     {
@@ -475,7 +460,7 @@ TAO_ComponentDef_i::base_component_i (
       return;
     }
 
-  const char *base_path =
+  char const *base_path =
     TAO_IFR_Service_Utils::reference_to_path (base_component);
 
   // Get the servant's key into the temporary key holder, because
@@ -485,7 +470,7 @@ TAO_ComponentDef_i::base_component_i (
                               this->repo_->root_key (),
                               base_path,
                               TAO_IFR_Service_Utils::tmp_key_,
-                              0
+                              false
                             );
   TAO_IFR_Service_Utils::name_exists (&TAO_ComponentDef_i::name_clash,
                                       this->section_key_,
@@ -501,11 +486,10 @@ TAO_ComponentDef_i::base_component_i (
 
 CORBA::ComponentIR::ProvidesDef_ptr
 TAO_ComponentDef_i::create_provides (
-    const char *id,
-    const char *name,
-    const char *version,
-    CORBA::InterfaceDef_ptr interface_type
-  )
+    char const *id,
+    char const *name,
+    char const *version,
+    CORBA::InterfaceDef_ptr interface_type)
 {
   TAO_IFR_WRITE_GUARD_RETURN (CORBA::ComponentIR::ProvidesDef::_nil ());
 
@@ -519,11 +503,10 @@ TAO_ComponentDef_i::create_provides (
 
 CORBA::ComponentIR::ProvidesDef_ptr
 TAO_ComponentDef_i::create_provides_i (
-    const char *id,
-    const char *name,
-    const char *version,
-    CORBA::InterfaceDef_ptr interface_type
-  )
+    char const *id,
+    char const *name,
+    char const *version,
+    CORBA::InterfaceDef_ptr interface_type)
 {
   return
     TAO_Port_Utils<
@@ -540,9 +523,9 @@ TAO_ComponentDef_i::create_provides_i (
 }
 
 CORBA::ComponentIR::UsesDef_ptr
-TAO_ComponentDef_i::create_uses (const char *id,
-                                 const char *name,
-                                 const char *version,
+TAO_ComponentDef_i::create_uses (char const *id,
+                                 char const *name,
+                                 char const *version,
                                  CORBA::InterfaceDef_ptr interface_type,
                                  CORBA::Boolean is_multiple)
 {
@@ -558,9 +541,9 @@ TAO_ComponentDef_i::create_uses (const char *id,
 }
 
 CORBA::ComponentIR::UsesDef_ptr
-TAO_ComponentDef_i::create_uses_i (const char *id,
-                                   const char *name,
-                                   const char *version,
+TAO_ComponentDef_i::create_uses_i (char const *id,
+                                   char const *name,
+                                   char const *version,
                                    CORBA::InterfaceDef_ptr interface_type,
                                    CORBA::Boolean is_multiple)
 {
@@ -579,9 +562,9 @@ TAO_ComponentDef_i::create_uses_i (const char *id,
 }
 
 CORBA::ComponentIR::EmitsDef_ptr
-TAO_ComponentDef_i::create_emits (const char *id,
-                                  const char *name,
-                                  const char *version,
+TAO_ComponentDef_i::create_emits (char const *id,
+                                  char const *name,
+                                  char const *version,
                                   CORBA::ValueDef_ptr value)
 {
   TAO_IFR_WRITE_GUARD_RETURN (CORBA::ComponentIR::EmitsDef::_nil ());
@@ -595,9 +578,9 @@ TAO_ComponentDef_i::create_emits (const char *id,
 }
 
 CORBA::ComponentIR::EmitsDef_ptr
-TAO_ComponentDef_i::create_emits_i (const char *id,
-                                    const char *name,
-                                    const char *version,
+TAO_ComponentDef_i::create_emits_i (char const *id,
+                                    char const *name,
+                                    char const *version,
                                     CORBA::ValueDef_ptr value)
 {
   return
@@ -615,9 +598,9 @@ TAO_ComponentDef_i::create_emits_i (const char *id,
 }
 
 CORBA::ComponentIR::PublishesDef_ptr
-TAO_ComponentDef_i::create_publishes (const char *id,
-                                      const char *name,
-                                      const char *version,
+TAO_ComponentDef_i::create_publishes (char const *id,
+                                      char const *name,
+                                      char const *version,
                                       CORBA::ValueDef_ptr value)
 {
   TAO_IFR_WRITE_GUARD_RETURN (CORBA::ComponentIR::PublishesDef::_nil ());
@@ -631,9 +614,9 @@ TAO_ComponentDef_i::create_publishes (const char *id,
 }
 
 CORBA::ComponentIR::PublishesDef_ptr
-TAO_ComponentDef_i::create_publishes_i (const char *id,
-                                        const char *name,
-                                        const char *version,
+TAO_ComponentDef_i::create_publishes_i (char const *id,
+                                        char const *name,
+                                        char const *version,
                                         CORBA::ValueDef_ptr value)
 {
   return
@@ -651,9 +634,9 @@ TAO_ComponentDef_i::create_publishes_i (const char *id,
 }
 
 CORBA::ComponentIR::ConsumesDef_ptr
-TAO_ComponentDef_i::create_consumes (const char *id,
-                                     const char *name,
-                                     const char *version,
+TAO_ComponentDef_i::create_consumes (char const *id,
+                                     char const *name,
+                                     char const *version,
                                      CORBA::ValueDef_ptr value)
 {
   TAO_IFR_WRITE_GUARD_RETURN (CORBA::ComponentIR::ConsumesDef::_nil ());
@@ -667,9 +650,9 @@ TAO_ComponentDef_i::create_consumes (const char *id,
 }
 
 CORBA::ComponentIR::ConsumesDef_ptr
-TAO_ComponentDef_i::create_consumes_i (const char *id,
-                                       const char *name,
-                                       const char *version,
+TAO_ComponentDef_i::create_consumes_i (char const *id,
+                                       char const *name,
+                                       char const *version,
                                        CORBA::ValueDef_ptr value)
 {
   return
@@ -687,7 +670,7 @@ TAO_ComponentDef_i::create_consumes_i (const char *id,
 }
 
 int
-TAO_ComponentDef_i::name_clash (const char *name)
+TAO_ComponentDef_i::name_clash (char const *name)
 {
   try
     {
@@ -697,7 +680,7 @@ TAO_ComponentDef_i::name_clash (const char *name)
                                           TAO_IFR_Service_Utils::repo_,
                                           CORBA::dk_Component);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       return 1;
     }

@@ -1,15 +1,8 @@
-
-/* -*- c++ -*- */
-//=============================================================================
 /**
- *  @file    be_mirror_port.h
- *
- *  Extension of class AST_Mirror_Port for C++ code generation.
- *
+ *  @file be_mirror_port.h
+ *  @brief Extension of class AST_Mirror_Port for C++ code generation.
  *  @author Jeff Parsons
  */
-//=============================================================================
-
 
 #ifndef BE_MIRROR_PORT_H
 #define BE_MIRROR_PORT_H
@@ -31,11 +24,11 @@ public:
     UTL_ScopedName *n,
     AST_PortType *porttype_ref);
 
-  virtual ~be_mirror_port ();
+  ~be_mirror_port () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual int accept (be_visitor *visitor);
+  int accept (be_visitor *visitor) override;
 };
 
 #endif // BE_MIRROR_PORT_H

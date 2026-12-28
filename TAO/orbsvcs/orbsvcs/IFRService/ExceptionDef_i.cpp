@@ -4,6 +4,7 @@
 #include "orbsvcs/IFRService/IFR_Service_Utils.h"
 #include <memory>
 #include "ace/SString.h"
+#include <deque>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -14,9 +15,7 @@ TAO_ExceptionDef_i::TAO_ExceptionDef_i (TAO_Repository_i *repo)
 {
 }
 
-TAO_ExceptionDef_i::~TAO_ExceptionDef_i ()
-{
-}
+TAO_ExceptionDef_i::~TAO_ExceptionDef_i () = default;
 
 CORBA::DefinitionKind
 TAO_ExceptionDef_i::def_kind ()
@@ -47,7 +46,7 @@ TAO_ExceptionDef_i::destroy_i ()
 CORBA::Contained::Description *
 TAO_ExceptionDef_i::describe ()
 {
-  TAO_IFR_READ_GUARD_RETURN (0);
+  TAO_IFR_READ_GUARD_RETURN (nullptr);
 
   this->update_key ();
 
@@ -57,7 +56,7 @@ TAO_ExceptionDef_i::describe ()
 CORBA::Contained::Description *
 TAO_ExceptionDef_i::describe_i ()
 {
-  CORBA::Contained::Description *desc_ptr = 0;
+  CORBA::Contained::Description *desc_ptr {};
   ACE_NEW_THROW_EX (desc_ptr,
                     CORBA::Contained::Description,
                     CORBA::NO_MEMORY ());
@@ -125,7 +124,7 @@ TAO_ExceptionDef_i::type_i ()
 CORBA::StructMemberSeq *
 TAO_ExceptionDef_i::members ()
 {
-  TAO_IFR_READ_GUARD_RETURN (0);
+  TAO_IFR_READ_GUARD_RETURN (nullptr);
 
   this->update_key ();
 
@@ -135,9 +134,9 @@ TAO_ExceptionDef_i::members ()
 CORBA::StructMemberSeq *
 TAO_ExceptionDef_i::members_i ()
 {
-  ACE_Unbounded_Queue<CORBA::DefinitionKind> kind_queue;
-  ACE_Unbounded_Queue<ACE_TString> path_queue;
-  ACE_Unbounded_Queue<ACE_TString> name_queue;
+  std::deque<CORBA::DefinitionKind> kind_queue;
+  std::deque<ACE_TString> path_queue;
+  std::deque<ACE_TString> name_queue;
 
   ACE_Configuration_Section_Key refs_key;
   this->repo_->config ()->open_section (this->section_key_,
@@ -150,13 +149,13 @@ TAO_ExceptionDef_i::members_i ()
                                              "count",
                                              count);
 
-  for (u_int i = 0; i < count; ++i)
+  for (u_int i {}; i < count; ++i)
     {
       ACE_Configuration_Section_Key member_key;
       char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->repo_->config ()->open_section (refs_key,
                                             stringified,
-                                            0,
+                                            false,
                                             member_key);
 
       ACE_TString path;
@@ -169,19 +168,19 @@ TAO_ExceptionDef_i::members_i ()
         this->repo_->config ()->expand_path (this->repo_->root_key (),
                                              path,
                                              entry_key,
-                                             0);
+                                             false);
 
       // This entry may have been removed.
       if (status == 0)
         {
-          path_queue.enqueue_tail (path);
+          path_queue.push_back (path);
 
           ACE_TString name;
           this->repo_->config ()->get_string_value (member_key,
                                                     "name",
                                                     name);
 
-          name_queue.enqueue_tail (name);
+          name_queue.push_back (name);
 
           u_int kind = 0;
           this->repo_->config ()->get_integer_value (entry_key,
@@ -191,13 +190,13 @@ TAO_ExceptionDef_i::members_i ()
           CORBA::DefinitionKind def_kind =
             static_cast<CORBA::DefinitionKind> (kind);
 
-          kind_queue.enqueue_tail (def_kind);
+          kind_queue.push_back (def_kind);
         }
     }
 
   CORBA::ULong size = static_cast<CORBA::ULong> (kind_queue.size ());
 
-  CORBA::StructMemberSeq *members = 0;
+  CORBA::StructMemberSeq *members {};
   ACE_NEW_THROW_EX (members,
                     CORBA::StructMemberSeq (size),
                     CORBA::NO_MEMORY ());
@@ -211,18 +210,21 @@ TAO_ExceptionDef_i::members_i ()
   CORBA::DefinitionKind kind = CORBA::dk_none;
   CORBA::Object_var obj;
   ACE_Configuration_Section_Key member_key;
-  TAO_IDLType_i *impl = 0;
+  TAO_IDLType_i *impl {};
 
   // Store to replace below.
   ACE_Configuration_Section_Key key_holder = this->section_key_;
 
-  for (CORBA::ULong k = 0; k < size; ++k)
+  for (CORBA::ULong k {}; k < size; ++k)
     {
-      name_queue.dequeue_head (name);
+      name = name_queue.front ();
+      name_queue.pop_front ();
       retval[k].name = name.c_str ();
 
-      kind_queue.dequeue_head (kind);
-      path_queue.dequeue_head (path);
+      kind = kind_queue.front ();
+      kind_queue.pop_front ();
+      path = path_queue.front ();
+      path_queue.pop_front ();
 
       obj =
         TAO_IFR_Service_Utils::create_objref (kind,
@@ -234,7 +236,7 @@ TAO_ExceptionDef_i::members_i ()
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            path,
                                            member_key,
-                                           0);
+                                           false);
 
       impl = TAO_IFR_Service_Utils::path_to_idltype (path,
                                                      this->repo_);
@@ -251,7 +253,7 @@ TAO_ExceptionDef_i::members_i ()
 }
 
 void
-TAO_ExceptionDef_i::members (const CORBA::StructMemberSeq &members)
+TAO_ExceptionDef_i::members (CORBA::StructMemberSeq const &members)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -261,7 +263,7 @@ TAO_ExceptionDef_i::members (const CORBA::StructMemberSeq &members)
 }
 
 void
-TAO_ExceptionDef_i::members_i (const CORBA::StructMemberSeq &members)
+TAO_ExceptionDef_i::members_i (CORBA::StructMemberSeq const &members)
 {
   // Destroy our old refs.
   TAO_Container_i::destroy_references_i ();
@@ -278,17 +280,15 @@ TAO_ExceptionDef_i::members_i (const CORBA::StructMemberSeq &members)
                                             "refs",
                                             1,
                                             refs_key);
-      char *path = 0;
-
       // Create a section for each new member. We just store the
       // member name and the path to its database entry.
-      for (CORBA::ULong i = 0; i < count; ++i)
+      for (CORBA::ULong i {}; i < count; ++i)
         {
           ACE_Configuration_Section_Key member_key;
           char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (refs_key,
                                                 stringified,
-                                                1,
+                                                true,
                                                 member_key);
 
           ACE_TString name (members[i].name);
@@ -296,7 +296,7 @@ TAO_ExceptionDef_i::members_i (const CORBA::StructMemberSeq &members)
                                                     "name",
                                                     name);
 
-          path =
+          char * const path =
             TAO_IFR_Service_Utils::reference_to_path (
                 members[i].type_def.in ()
               );

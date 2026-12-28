@@ -1,15 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    results.h
- *
- *  Printing the results
- *
+ *  @file results.h
+ *  @brief Printing the results
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
-
 #ifndef RESULTS_H
 #define RESULTS_H
 
@@ -33,16 +26,14 @@ class Results
 {
 public:
   /// ctor
-  Results ();
-
-  /// destructor
+  Results () = default;
   ~Results ();
 
   /// prints the time stats
   void print_stats ();
 
   /// print the exception
-  void print_exception (const char *call_name);
+  void print_exception (char const *call_name);
 
   /// start timing
   void start_timer ();
@@ -67,16 +58,16 @@ public:
 
 private:
   /// # of calls made to functions
-  CORBA::ULong call_count_;
+  CORBA::ULong call_count_ {};
 
   /// # of errors incurred in the lifetime of the application.
-  CORBA::ULong error_count_;
+  CORBA::ULong error_count_ {};
 
   /// for timing the test
   ACE_Profile_Timer timer_;
 
   /// holds the elapsed time for each iteration
-  ACE_Profile_Timer::ACE_Elapsed_Time *elapsed_time_;
+  ACE_Profile_Timer::ACE_Elapsed_Time *elapsed_time_ {};
 };
 
 #endif /* RESULTS_H */

@@ -1,60 +1,59 @@
-
 #include "Client_Task.h"
+#include <cstring>
 
-Client_Task::Client_Task (const ACE_TCHAR *ior,
+Client_Task::Client_Task (ACE_TCHAR const *ior,
                           CORBA::ORB_ptr corb,
                           ACE_Thread_Manager *thr_mgr)
   : ACE_Task_Base (thr_mgr)
-    , input_ (ior)
-    , corb_ (CORBA::ORB::_duplicate (corb))
-
+  , input_ (ior)
+  , corb_ (CORBA::ORB::_duplicate (corb))
 {
 }
 
 int
 Client_Task::svc ()
 {
-  int result = 0;
+  int result {};
   try
     {
       // All factories are kindly provided by
       // compiler so we just to put everything in a right order.
 
       // Create and register factory for BaseNode.
-      BaseNode_init *bn_factory = 0;
+      BaseNode_init *bn_factory {};
       ACE_NEW_RETURN (bn_factory,
                       BaseNode_init,
                       1);
 
       this->corb_->register_value_factory (bn_factory->tao_repository_id (),
-                                   bn_factory);
+                                           bn_factory);
       bn_factory->_remove_ref (); // release ownership
 
       // Create and register factory for TreeController.
-      TreeController_init *tc_factory = 0;
+      TreeController_init *tc_factory {};
       ACE_NEW_RETURN (tc_factory,
                       TreeController_init,
                       1);
 
       this->corb_->register_value_factory (tc_factory->tao_repository_id (),
-                                   tc_factory);
+                                           tc_factory);
       tc_factory->_remove_ref (); // release ownership
 
       // Create and register factory for StringNode.
-      StringNode_init *sn_factory = 0;
+      StringNode_init *sn_factory {};
       ACE_NEW_RETURN (sn_factory,
                       StringNode_init,
                       1);
 
       this->corb_->register_value_factory (sn_factory->tao_repository_id (),
-                                   sn_factory);
+                                           sn_factory);
       sn_factory->_remove_ref (); // release ownership
 
       //Well, done with factories.
 
       // Obtain reference to the object.
       CORBA::Object_var tmp =
-        this->corb_->string_to_object(this->input_);
+        this->corb_->string_to_object (this->input_);
 
       Test_var test = Test::_narrow(tmp.in ());
 
@@ -172,7 +171,7 @@ Client_Task::svc ()
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - test finished\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -182,27 +181,31 @@ Client_Task::svc ()
 }
 
 int
-Client_Task::is_equal_tree (TreeController * tree1, TreeController * tree2)
+Client_Task::is_equal_tree (TreeController *tree1, TreeController *tree2)
 {
   return is_equal_node (tree1->root (), tree2->root ());
 }
 
 
 int
-Client_Task::is_equal_node (BaseNode * node1, BaseNode * node2)
+Client_Task::is_equal_node (BaseNode *node1, BaseNode *node2)
 {
   int ret_val = 0;
   if (!(node1 || node2))
     return 1;
   if (node1 && node2)
     {
-      StringNode * sn1 = StringNode::_downcast (node1);
-      StringNode * sn2 = StringNode::_downcast (node2);
+      StringNode * const sn1 = StringNode::_downcast (node1);
+      StringNode * const sn2 = StringNode::_downcast (node2);
       if (sn1 && sn2)
-        if (!ACE_OS::strcmp (sn1->name (), sn2->name ()))
+        if (!std::strcmp (sn1->name (), sn2->name ()))
+        {
           ret_val = 1;
+        }
       if (!(sn1 || sn2))
+      {
         ret_val = 1;
+      }
       return (ret_val &&
               is_equal_node (node1->left (), node2->left ()) &&
               is_equal_node (node1->right (), node2->right ()));
@@ -214,14 +217,17 @@ Client_Task::is_equal_node (BaseNode * node1, BaseNode * node2)
 void
 Client_Task::dump_node (BaseNode *bn, int indent)
 {
-  if (bn == 0) return;
+  if (bn == nullptr)
+    {
+      return;
+    }
 
   // This is ugly I know
   int i = indent;
-  for (; i != 0; i--) ACE_DEBUG ((LM_DEBUG, "  "));
+  for (; i != 0; --i) ACE_DEBUG ((LM_DEBUG, "  "));
 
-  StringNode *sn = StringNode::_downcast (bn);
-  if (sn != 0)
+  StringNode * const sn = StringNode::_downcast (bn);
+  if (sn != nullptr)
   {
     ACE_DEBUG ((LM_DEBUG, "%x <StringNode> %s\n",
                bn,

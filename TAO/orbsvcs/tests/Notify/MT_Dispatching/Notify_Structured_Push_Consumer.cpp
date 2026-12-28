@@ -25,7 +25,7 @@ Notify_Structured_Push_Consumer::set_delay_parameters (unsigned int delay_count,
 
 void
 Notify_Structured_Push_Consumer::push_structured_event (
-  const CosNotification::StructuredEvent& /*event*/)
+  CosNotification::StructuredEvent const& /*event*/)
 {
   ACE_DEBUG((LM_DEBUG, "-"));
 

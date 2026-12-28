@@ -94,8 +94,10 @@ get_distributor_reference (CORBA::ORB_ptr orb)
       return pns->resolve (name);
     }
   else
-    // Read and destringify the Stock_Distributor object's IOR.
-    return orb->string_to_object (ior.c_str ());
+    {
+      // Read and destringify the Stock_Distributor object's IOR.
+      return orb->string_to_object (ior.c_str ());
+    }
 }
 
 int
@@ -109,7 +111,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // This call MUST come after ORB_init(), which may need to
       // extract -ORB options first.
       if (parse_args (argc, argv) != 0)
-        return 1;
+        {
+          return 1;
+        }
 
       CORBA::Object_var obj = get_distributor_reference (orb.in ());
 
@@ -118,10 +122,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         Stock::StockDistributor::_narrow(obj.in ());
 
       if (CORBA::is_nil (stock_distributor.in ()))
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           "Nil StockDistributor object reference <%s>\n",
-                           ior.c_str ()),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             "Nil StockDistributor object reference <%s>\n",
+                             ior.c_str ()),
+                            1);
+        }
 
       if (option == STOP)
         {
@@ -146,7 +152,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Cleanup the ORB.
       orb->destroy ();
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

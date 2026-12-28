@@ -35,7 +35,9 @@ Cubit_Task::svc ()
   // thr_getprio () on the current thread should never fail.
 
   if (ACE_OS::thr_getprio (thr_handle, prio) == -1)
+  {
     return -1;
+  }
 
   //   char buffer[BUFSIZ];
   //   sprintf (buffer, "server%d.log", this->task_id_);
@@ -54,14 +56,18 @@ Cubit_Task::svc ()
   int result = this->initialize_orb ();
 
   if (result == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ORB initialization failed\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "ORB initialization failed\n"),
+                        -1);
+    }
   result = this->create_servants ();
   if (result == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Create Servants failed.\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Create Servants failed.\n"),
+                        -1);
+    }
 
   try
     {
@@ -72,10 +78,12 @@ Cubit_Task::svc ()
       int r = this->orb_manager_.run ();
 
       if (r == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "run"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "run"),
+                            -1);
+        }
 
       CORBA::ORB_var orb =
         this->orb_manager_.orb ();
@@ -90,8 +98,10 @@ Cubit_Task::svc ()
   // Need to clean up and do a CORBA::release on everything we've
   // created!
 
-  for (u_int i = 0; i < num_of_objs_; i++)
-    delete this->servants_[i];
+  for (u_int i = 0; i < num_of_objs_; ++i)
+    {
+      delete this->servants_[i];
+    }
 
   return 0;
 }
@@ -116,7 +126,9 @@ Cubit_Task::initialize_orb ()
                                                  "persistent_poa",
                                                  orb_name);
       if (r == -1)
+      {
         return -1;
+      }
 
       this->orb_ = this->orb_manager_.orb ();
 
@@ -125,7 +137,9 @@ Cubit_Task::initialize_orb ()
         {
           if (GLOBALS::instance ()->parse_args (argc,
                                                 argv) == -1)
+          {
             return -1;
+          }
           ACE_NEW_RETURN (GLOBALS::instance ()->barrier_,
                           ACE_Barrier (GLOBALS::instance ()->num_of_objs + 1),
                           -1);
@@ -148,9 +162,13 @@ char*
 Cubit_Task::get_servant_ior (u_int index)
 {
   if (index >= num_of_objs_)
-    return 0;
+    {
+      return nullptr;
+    }
   else
+  {
     return ACE_OS::strdup (this->servants_iors_[index]);
+  }
 }
 
 int
@@ -192,7 +210,7 @@ Cubit_Task::create_servants ()
       // IORs.
       for (u_int i = 0;
            i < this->num_of_objs_;
-           i++)
+           ++i)
         {
           ACE_OS::sprintf (buffer,
                            "%s%02d",
@@ -205,11 +223,13 @@ Cubit_Task::create_servants ()
                           -1);
 
           if (this->servants_[i] == 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               " (%P|%t) Unable to create "
-                               "implementation object #%d\n",
-                               i),
-                              2);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 " (%P|%t) Unable to create "
+                                 "implementation object #%d\n",
+                                 i),
+                                2);
+            }
 
           // Stringify the objref we'll be implementing, and print it
           // to stdout.  Someone will take that string and give it to
@@ -222,7 +242,6 @@ Cubit_Task::create_servants ()
 
           Cubit_var cubit =
             Cubit::_narrow (object_act.in ());
-
 
           CORBA::String_var str =
             this->orb_->object_to_string (cubit.in ());

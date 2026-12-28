@@ -1,16 +1,12 @@
 package GNUAutobuildWorkspaceCreator;
 
-# ************************************************************
 # Description   : A GNU Workspace (GNUmakefile) creator that
 #                 collates build results for a single makefile
 #                 before outputting to stdout.
 # Author        : Chad Elliott, minor modifications by Will Otte
 # Create Date   : 3/22/07
-# ************************************************************
 
-# ************************************************************
 # Pragmas
-# ************************************************************
 
 use strict;
 
@@ -22,15 +18,11 @@ use WorkspaceCreator;
 use vars qw(@ISA);
 @ISA = qw(GNUACEWorkspaceCreator MakeWorkspaceBase WorkspaceCreator);
 
-# ************************************************************
 # Data Section
-# ************************************************************
 
 my($base) = 'GNUmakefile';
 
-# ************************************************************
 # Subroutine Section
-# ************************************************************
 sub extractType {
     return 'gnuace';
 }

@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #ifndef TAO_CLIENT_INTERCEPTOR_H
 #define TAO_CLIENT_INTERCEPTOR_H
 
@@ -17,6 +16,7 @@
 #pragma warning(disable:4250)
 #endif /* _MSC_VER */
 
+/// Client-side Vault interceptor.  For checking interceptor visually only.
 class Vault_Client_Request_Interceptor
   : public virtual PortableInterceptor::ClientRequestInterceptor,
     public virtual ::CORBA::LocalObject
@@ -24,29 +24,32 @@ class Vault_Client_Request_Interceptor
   // = Client-side Vault interceptor.  For checking interceptor visually only.
 public:
   Vault_Client_Request_Interceptor ();
-  // ctor.
-  virtual ~Vault_Client_Request_Interceptor ();
-  // dtor.
+  ~Vault_Client_Request_Interceptor () override = default;
+  Vault_Client_Request_Interceptor (Vault_Client_Request_Interceptor const &) = delete;
+  Vault_Client_Request_Interceptor (Vault_Client_Request_Interceptor &&) = delete;
+  Vault_Client_Request_Interceptor &operator= (Vault_Client_Request_Interceptor const &) = delete;
+  Vault_Client_Request_Interceptor &operator= (Vault_Client_Request_Interceptor &&) = delete;
 
-  virtual char * name ();
-  // Canonical name of the interceptor.
+  /// Canonical name of the interceptor.
+  char * name () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual void send_poll (PortableInterceptor::ClientRequestInfo_ptr);
+  void send_poll (PortableInterceptor::ClientRequestInfo_ptr) override;
 
-  virtual void send_request (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void send_request (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void receive_other (PortableInterceptor::ClientRequestInfo_ptr);
+  void receive_other (PortableInterceptor::ClientRequestInfo_ptr) override;
 
-  virtual void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
 private:
-  const char *myname_;
+  char const *myname_;
 };
 
+/// Client-side Vault interceptor.  For checking interceptor visually only.
 class Vault_Client_Request_Context_Interceptor
   : public virtual PortableInterceptor::ClientRequestInterceptor,
     public virtual ::CORBA::LocalObject
@@ -54,29 +57,32 @@ class Vault_Client_Request_Context_Interceptor
   // = Client-side Vault interceptor.  For checking interceptor visually only.
 public:
   Vault_Client_Request_Context_Interceptor ();
-  // ctor.
-  virtual ~Vault_Client_Request_Context_Interceptor ();
-  // dtor.
+  ~Vault_Client_Request_Context_Interceptor () override = default;
+  Vault_Client_Request_Context_Interceptor (Vault_Client_Request_Context_Interceptor const &) = delete;
+  Vault_Client_Request_Context_Interceptor (Vault_Client_Request_Context_Interceptor &&) = delete;
+  Vault_Client_Request_Context_Interceptor &operator= (Vault_Client_Request_Context_Interceptor const &) = delete;
+  Vault_Client_Request_Context_Interceptor &operator= (Vault_Client_Request_Context_Interceptor &&) = delete;
 
-  virtual char * name ();
-  // Canonical name of the interceptor.
+  /// Canonical name of the interceptor.
+  char * name () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual void send_poll (PortableInterceptor::ClientRequestInfo_ptr);
+  void send_poll (PortableInterceptor::ClientRequestInfo_ptr) override;
 
-  virtual void send_request (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void send_request (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void receive_other (PortableInterceptor::ClientRequestInfo_ptr);
+  void receive_other (PortableInterceptor::ClientRequestInfo_ptr) override;
 
-  virtual void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
 private:
-  const char *myname_;
+  char const *myname_;
 };
 
+/// Client-side Vault interceptor.  For checking interceptor visually only.
 class Vault_Client_Request_Dynamic_Interceptor
   : public virtual PortableInterceptor::ClientRequestInterceptor,
     public virtual ::CORBA::LocalObject
@@ -84,29 +90,32 @@ class Vault_Client_Request_Dynamic_Interceptor
   // = Client-side Vault interceptor.  For checking interceptor visually only.
 public:
   Vault_Client_Request_Dynamic_Interceptor ();
-  // ctor.
-  virtual ~Vault_Client_Request_Dynamic_Interceptor ();
-  // dtor.
+  ~Vault_Client_Request_Dynamic_Interceptor () override = default;
+  Vault_Client_Request_Dynamic_Interceptor (Vault_Client_Request_Dynamic_Interceptor const &) = delete;
+  Vault_Client_Request_Dynamic_Interceptor (Vault_Client_Request_Dynamic_Interceptor &&) = delete;
+  Vault_Client_Request_Dynamic_Interceptor &operator= (Vault_Client_Request_Dynamic_Interceptor const &) = delete;
+  Vault_Client_Request_Dynamic_Interceptor &operator= (Vault_Client_Request_Dynamic_Interceptor &&) = delete;
 
-  virtual char * name ();
-  // Canonical name of the interceptor.
+  /// Canonical name of the interceptor.
+  char * name () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual void send_poll (PortableInterceptor::ClientRequestInfo_ptr);
+  void send_poll (PortableInterceptor::ClientRequestInfo_ptr) override;
 
-  virtual void send_request (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void send_request (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void receive_other (PortableInterceptor::ClientRequestInfo_ptr);
+  void receive_other (PortableInterceptor::ClientRequestInfo_ptr) override;
 
-  virtual void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
 private:
-  const char *myname_;
+  char const *myname_;
 };
 
+/// Client-side Vault interceptor.  For checking interceptor visually only.
 class Vault_Client_Request_NOOP_Interceptor
   : public virtual PortableInterceptor::ClientRequestInterceptor,
     public virtual ::CORBA::LocalObject
@@ -114,27 +123,29 @@ class Vault_Client_Request_NOOP_Interceptor
   // = Client-side Vault interceptor.  For checking interceptor visually only.
 public:
   Vault_Client_Request_NOOP_Interceptor ();
-  // ctor.
-  virtual ~Vault_Client_Request_NOOP_Interceptor ();
-  // dtor.
+  ~Vault_Client_Request_NOOP_Interceptor () override = default;
+  Vault_Client_Request_NOOP_Interceptor (Vault_Client_Request_NOOP_Interceptor const &) = delete;
+  Vault_Client_Request_NOOP_Interceptor (Vault_Client_Request_NOOP_Interceptor &&) = delete;
+  Vault_Client_Request_NOOP_Interceptor &operator= (Vault_Client_Request_NOOP_Interceptor const &) = delete;
+  Vault_Client_Request_NOOP_Interceptor &operator= (Vault_Client_Request_NOOP_Interceptor &&) = delete;
 
-  virtual char * name ();
-  // Canonical name of the interceptor.
+  /// Canonical name of the interceptor.
+  char * name () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual void send_poll (PortableInterceptor::ClientRequestInfo_ptr);
+  void send_poll (PortableInterceptor::ClientRequestInfo_ptr) override;
 
-  virtual void send_request (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void send_request (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void receive_other (PortableInterceptor::ClientRequestInfo_ptr);
+  void receive_other (PortableInterceptor::ClientRequestInfo_ptr) override;
 
-  virtual void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
 private:
-  const char *myname_;
+  char const *myname_;
 };
 
 #if defined(_MSC_VER)

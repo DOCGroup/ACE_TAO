@@ -3,18 +3,13 @@
 #include "AppShutdown.h"
 #include "ace/SString.h"
 
-
 ClientTask::ClientTask(bool shutdown_after_done)
 : shutdown_after_done_(shutdown_after_done),
   failure_count_(0)
 {
 }
 
-
-ClientTask::~ClientTask()
-{
-}
-
+ClientTask::~ClientTask() = default;
 
 void
 ClientTask::add_engine(ClientEngine* engine)
@@ -24,11 +19,10 @@ ClientTask::add_engine(ClientEngine* engine)
   this->engines_.push_back(engine_handle);
 }
 
-
 int
 ClientTask::open(void*)
 {
-  size_t num_threads = this->engines_.size();
+  size_t const num_threads = this->engines_.size();
 
   if (num_threads == 0)
     {
@@ -50,7 +44,6 @@ ClientTask::open(void*)
   return 0;
 }
 
-
 int
 ClientTask::svc()
 {
@@ -64,14 +57,14 @@ ClientTask::svc()
 
   try
   {
-    bool exec_ret = engine->execute();
+    bool const exec_ret = engine->execute();
     if (exec_ret == false)
       {
         ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->lock_, 0);
         this->failure_count_ ++;
       }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
   {
     ex._tao_print_exception (
       "ClientTask::svc Caught exception from execute():");

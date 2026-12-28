@@ -75,51 +75,53 @@ class TAO_IDL_FE_Export AST_Enum
     public virtual UTL_Scope
 {
 public:
+  AST_Enum () = delete;
+  AST_Enum (AST_Enum const &) = delete;
+  AST_Enum (AST_Enum &&) = delete;
+  AST_Enum &operator= (AST_Enum const &) = delete;
+  AST_Enum &operator= (AST_Enum &&) = delete;
   AST_Enum (UTL_ScopedName *n,
             bool local,
             bool abstract);
-
-  virtual ~AST_Enum ();
+  ~AST_Enum () override;
 
   // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &);
+  void dump (ACE_OSTREAM_TYPE &) override;
 
-  // Look up an AST_EnumVal by value
-  AST_EnumVal *lookup_by_value (const AST_Expression *v);
+  /// Look up an AST_EnumVal by value
+  AST_EnumVal *lookup_by_value (AST_Expression const *v);
 
-  // Get value to be assigned to next enumerator.
+  /// Get value to be assigned to next enumerator.
   unsigned long next_enum_val ();
 
-  // Return the count of members
+  /// Return the count of members
   virtual int member_count ();
 
-  // Convert a numeric value to the enum's string name for it.
-  UTL_ScopedName *value_to_name (const unsigned long v);
+  /// Convert a numeric value to the enum's string name for it.
+  UTL_ScopedName *value_to_name (unsigned long const v);
 
-  // Cleanup function.
-  virtual void destroy ();
+  void destroy () override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
   static AST_Decl::NodeType const NT;
 
-  virtual bool annotatable () const { return true; }
+  bool annotatable () const override { return true; }
 
 private:
-  friend int tao_yyparse ();
+  friend class tao_yy::parser;
 
-  unsigned long pd_enum_counter;
-  // Value for next enumerator.
+  /// Value for the next enumerator.
+  unsigned long pd_enum_counter {};
 
-  int member_count_;
-  // Number of members.
+  /// Number of members.
+  int member_count_ {-1};
 
+  /// Count the number of members.
   int compute_member_count ();
-  // Count the number of members.
 
-  virtual AST_EnumVal *fe_add_enum_val (AST_EnumVal *v);
   // Scope Management.
+  AST_EnumVal *fe_add_enum_val (AST_EnumVal *v) override;
 };
 
 #endif           // _AST_ENUM_AST_ENUM_HH

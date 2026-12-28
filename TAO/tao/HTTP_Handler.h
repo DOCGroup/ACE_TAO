@@ -1,16 +1,10 @@
-
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    HTTP_Handler.h
+ *  @file HTTP_Handler.h
  *
- *   HTTP_Handler is a base class for HTTP_Reader and
+ *   @brief HTTP_Handler is a base class for HTTP_Reader and
  *   HTTP_Writer which are created in response to calls to
  *   read/write, as appropriate
  */
-//=============================================================================
-
 
 #ifndef TAO_HTTP_HANDLER_H
 #define TAO_HTTP_HANDLER_H
@@ -49,11 +43,11 @@ public:
   /// returns the number of bytes read/written in the last operation.
   size_t byte_count () const;
 
-  /// Activate this instance of the <HTTP_Handler>
-  virtual int open (void * = nullptr);
+  /// Activate this instance of the HTTP handler
+  int open (void * = nullptr) override;
 
   /// Close down the Blob
-  virtual int close (u_long flags = 0);
+  int close (u_long flags = 0) override;
 
   ~TAO_HTTP_Handler ();
 
@@ -61,9 +55,9 @@ protected:
   virtual int send_request ();
   virtual int receive_reply ();
 
-  ACE_Message_Block *mb_;
+  ACE_Message_Block *mb_ {};
   ACE_TCHAR *filename_;
-  size_t bytecount_;
+  size_t bytecount_ {};
   /// The handler assumes that the first 2048 bytes of a server response
   /// contains the header
   static constexpr int MAX_HEADER_SIZE = 2048;
@@ -75,17 +69,20 @@ protected:
 class TAO_HTTP_Reader : public TAO_HTTP_Handler
 {
 public:
+  TAO_HTTP_Reader () = delete;
   TAO_HTTP_Reader (ACE_Message_Block *mb,
                    ACE_TCHAR *filename,
-                   const char *request_prefix = "GET",
-                   const char *request_suffix = "HTTP/1.0\r\nAccept: HTTP/1.0\r\n\r\n");
+                   char const *request_prefix = "GET",
+                   char const *request_suffix = "HTTP/1.0\r\nAccept: HTTP/1.0\r\n\r\n");
 
 private:
-  //NOTE: these functions return -1 on error
-  int send_request ();
-  int receive_reply ();
-  const char *request_prefix_;
-  const char *request_suffix_;
+  /// @name Operations returning -1 on error
+  /// @{
+  int send_request () override;
+  int receive_reply () override;
+  /// @}
+  char const *request_prefix_;
+  char const *request_suffix_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

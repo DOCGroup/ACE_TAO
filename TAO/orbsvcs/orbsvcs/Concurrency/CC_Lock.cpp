@@ -1,19 +1,9 @@
-// ============================================================================
-//
-// = LIBRARY
-//    TAO/orbsvcs/Concurrency_Service
-//
-// = FILENAME
-//    CC_Lock.cpp
-//
-// = DESCRIPTION
-//      This class implements a lock used by the lock set from the
-//      concurrency control service.
-//
-// = AUTHORS
-//    Torben Worm <tworm@cs.wustl.edu>
-//
-// ============================================================================
+/**
+ * @file CC_Lock.cpp
+ * @brief Implements a lock used by lock sets in the concurrency control
+ * service.
+ * @author Torben Worm <tworm@cs.wustl.edu>
+ */
 
 #include "orbsvcs/Concurrency/CC_Lock.h"
 #include "orbsvcs/Log_Macros.h"
@@ -32,16 +22,14 @@ CC_Lock::CC_Lock (CosConcurrencyControl::lock_mode mode)
 {
 }
 
-CC_Lock::~CC_Lock ()
-{
-}
+CC_Lock::~CC_Lock () = default;
 
 void
 CC_Lock::lock ()
 {
   ORBSVCS_DEBUG ((LM_DEBUG,
               "CC_Lock::lock\n"));
-  lock_held_++;
+  ++lock_held_;
 }
 
 CORBA::Boolean
@@ -50,13 +38,13 @@ CC_Lock::try_lock ()
   ORBSVCS_DEBUG ((LM_DEBUG,
               "CC_Lock::try_lock. "));
 
-  lock_held_++;
+  ++lock_held_;
 
   ORBSVCS_DEBUG ((LM_DEBUG,
               "lock_held_: %i, ",
               lock_held_));
 
-  int success = 0;//semaphore_.tryacquire ();
+  int const success {}; // semaphore_.tryacquire ();
 
   ORBSVCS_DEBUG ((LM_DEBUG,
               "success: %i\n", success));
@@ -65,17 +53,19 @@ CC_Lock::try_lock ()
     {
       if (errno == EBUSY)
         {
-          lock_held_--;
+          --lock_held_;
           return 0;
         }
       else
+      {
         throw CORBA::INTERNAL ();
+      }
     }
   ORBSVCS_DEBUG ((LM_DEBUG,
               "lock_held_: %i, ",
               lock_held_));
 
-  return 1;
+  return true;
 }
 
 void
@@ -84,14 +74,18 @@ CC_Lock::unlock ()
   ORBSVCS_DEBUG ((LM_DEBUG,
               "CC_Lock::unlock\n"));
   if (lock_held_ == 0)
+  {
     throw CosConcurrencyControl::LockNotHeld ();
+  }
 
-  int success = 0; //semaphore_.release ();
+  int const success {}; //semaphore_.release ();
 
   if (success == -1)
+  {
     throw CORBA::INTERNAL ();
+  }
 
-  lock_held_--;
+  --lock_held_;
 
   ORBSVCS_DEBUG ((LM_DEBUG,
               "lock_held_: %i, ",
@@ -109,7 +103,9 @@ CC_Lock::change_mode (CosConcurrencyControl::lock_mode new_mode)
   // write lock
 
   if (lock_held_ == 0)
+  {
     throw CosConcurrencyControl::LockNotHeld ();
+  }
 
   this->mode_ = new_mode;
 }
@@ -121,7 +117,7 @@ CC_Lock::set_mode (CosConcurrencyControl::lock_mode mode)
 }
 
 CORBA::Boolean
-CC_Lock::Compatible (const CC_Lock &other)
+CC_Lock::Compatible (CC_Lock const &other)
 {
   return this->Compatible (other.mode_);
 }
@@ -147,7 +143,7 @@ CC_Lock::GetLocksHeld ()
 void
 CC_Lock::DecLocksHeld ()
 {
-  this->lock_held_--;
+  --this->lock_held_;
 }
 
 void

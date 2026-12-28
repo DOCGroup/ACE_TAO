@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// ================================================================
 /**
- *  @file   NULL_Connection_Purging_Strategy.h
- *
+ *  @file NULL_Connection_Purging_Strategy.h
  *  @author Chad Elliott (elliott_c@ociweb.com)
  */
-// ================================================================
 
 #ifndef TAO_NULL_PURGING_STRATEGY_H
 #define TAO_NULL_PURGING_STRATEGY_H
@@ -19,7 +14,6 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "tao/Connection_Purging_Strategy.h"
-
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -34,8 +28,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Strategies_Export TAO_NULL_Connection_Purging_Strategy: public TAO_Connection_Purging_Strategy
 {
 public:
-  /// The constructor
-  TAO_NULL_Connection_Purging_Strategy (int cache_maximum);
+  TAO_NULL_Connection_Purging_Strategy () = delete;
+  TAO_NULL_Connection_Purging_Strategy (TAO_NULL_Connection_Purging_Strategy const &) = delete;
+  TAO_NULL_Connection_Purging_Strategy &operator= (TAO_NULL_Connection_Purging_Strategy const &) = delete;
+  TAO_NULL_Connection_Purging_Strategy (TAO_NULL_Connection_Purging_Strategy &&) = delete;
+  TAO_NULL_Connection_Purging_Strategy &operator= (TAO_NULL_Connection_Purging_Strategy &&) = delete;
+  explicit TAO_NULL_Connection_Purging_Strategy (int cache_maximum);
 
   /// Does nothing.
   void update_item (TAO_Transport& transport) override;

@@ -1,8 +1,6 @@
 /**
 
-
-
-@page No_Server_MT_Connect_Test  README File
+@page No_Server_MT_Connect_Test README File
 
 The objective of the test is to track the behavior of the
 multi-threaded client when no server is present to connect. The client

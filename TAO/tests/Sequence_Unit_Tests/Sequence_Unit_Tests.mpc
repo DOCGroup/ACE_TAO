@@ -1,4 +1,3 @@
-// -*- MPC -*-
 project(*UB_Simple_Types) : seq_tests, taoexe {
   Source_Files {
     Unbounded_Simple_Types.cpp
@@ -142,5 +141,14 @@ project(*B_Value_Sequence): seq_tests, taoexe {
   exename = bounded_value_sequence_ut
   Source_Files {
     bounded_value_sequence_ut.cpp
+  }
+}
+project(*Sequence_Move_Maximum): seq_tests, taoexe, valuetype {
+  after += Valuetype
+  exename = sequence_move_maximum_ut
+  Source_Files {
+    mock_array.cpp
+    mock_reference.cpp
+    sequence_move_maximum_ut.cpp
   }
 }

@@ -1,4 +1,3 @@
-// -*- C++ -*-
 // File: Obj_Module.cpp
 
 // Author: Phil Mesnier
@@ -17,7 +16,7 @@
 
 //----------------------------------------------------------------------------
 
-Obj_Module::Obj_Module (const ACE_CString &name, int cap)
+Obj_Module::Obj_Module (ACE_CString const &name, int cap)
   : name_ (name),
     imports_(cap),
     exports_(cap),
@@ -66,7 +65,7 @@ Obj_Module::read_line (ACE_HANDLE src, ACE_Message_Block **buf)
 {
   int eoln = 0;
   //  ACE_Time_Value timeout (1,0);
-  if (buf == 0 || *buf == 0) {
+  if (buf == 0 || *buf == nullptr) {
     char dummy;
     while (!eoln && ACE_OS::read(src,&dummy,1) == 1) {
       eoln = (dummy == '\n');
@@ -86,13 +85,13 @@ Obj_Module::read_line (ACE_HANDLE src, ACE_Message_Block **buf)
 }
 
 void
-Obj_Module::add_source(const char *p, int imports_only)
+Obj_Module::add_source(char const *p, int imports_only)
 {
   ACE_Process nmproc;
   ACE_Process_Options nm_opts;
-  ACE_CString path (p);
+  ACE_CString const path (p);
 
-  ACE_CString::size_type pathsep = path.rfind('/');
+  ACE_CString::size_type const pathsep = path.rfind('/');
 
   ACE_CString src_name;
   ACE_CString workpath;
@@ -105,15 +104,15 @@ Obj_Module::add_source(const char *p, int imports_only)
     workpath= path.substr(0,pathsep);
   }
 
-  ACE_HANDLE pipe[2];
-  ACE_Pipe io(pipe);
+  ACE_HANDLE pipe[2] {};
+  ACE_Pipe const io(pipe);
 
   nm_opts.working_directory (workpath.c_str());
   nm_opts.set_handles (ACE_STDIN,pipe[1]);
 
   // Options for the command line shown here are for the GNU nm 2.9.5
 
-  int result = nm_opts.command_line ("nm -C %s",src_name.c_str());
+  int const result = nm_opts.command_line ("nm -C %s",src_name.c_str());
   // Prevent compiler warning about "unused variable" if ACE_ASSERT is
   // an empty macro.
   ACE_UNUSED_ARG (result);
@@ -121,7 +120,9 @@ Obj_Module::add_source(const char *p, int imports_only)
 
   nmproc.spawn (nm_opts);
   if (ACE_OS::close(pipe[1]) == -1)
+  {
     ACE_DEBUG ((LM_DEBUG, "%p\n", "close"));
+  }
   nm_opts.release_handles();
 
   int import_lines = 0;
@@ -137,20 +138,24 @@ Obj_Module::add_source(const char *p, int imports_only)
   int is_export = 1;
 
   while (eoln == 1) {
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < 10; ++i) {
       if (ACE_OS::read(pipe[0],&dummy,1) != 1) {
         eoln = 2;
         break;
       }
     }
     if (eoln == 2)
+    {
       break;
+    }
     is_import = dummy == 'U';
     is_export = !imports_only && (ACE_OS::strchr("BCDRTVW",dummy) != 0);
 
     //    if (ACE::recv(pipe[0],&dummy,1,&timeout) != 1)
     if (ACE_OS::read(pipe[0],&dummy,1) != 1)
+    {
       break;
+    }
 
     eoln = this->read_line (pipe[0], is_import ? &im_buf_cur :
                             (is_export ? &ex_buf_cur : 0));
@@ -165,7 +170,9 @@ Obj_Module::add_source(const char *p, int imports_only)
 
   this->populate_sig_list (imports_,import_lines,&im_buffer);
   if (!imports_only)
+  {
     this->populate_sig_list (exports_,export_lines,&ex_buffer);
+  }
 }
 
 void
@@ -196,7 +203,7 @@ Obj_Module::populate_sig_list (Sig_List &siglist,
         {
           buf = buf->cont ();
 
-          if (buf == 0)
+          if (buf == nullptr)
             {
               siglist.add (temp);
             }

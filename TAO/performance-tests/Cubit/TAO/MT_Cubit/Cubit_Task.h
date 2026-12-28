@@ -1,15 +1,9 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    Cubit_Task.h
- *
+ *  @file Cubit_Task.h
  *  @author Andy Gokhale
  *  @author Sumedh Mungee
  *  @author Sergio Flores-Gaitan and Nagarajan Surendran.
  */
-//=============================================================================
-
 
 #ifndef MT_CUBIT_TASK_H
 #define MT_CUBIT_TASK_H
@@ -33,15 +27,18 @@
 class Cubit_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
-  /// Constructor.
   Cubit_Task (const ACE_TCHAR *args,
               const char* orbname,
               u_int num_of_objs,
               ACE_Thread_Manager *thr_mgr,
               u_int task_id);
+  Cubit_Task (Cubit_Task const &) = delete;
+  Cubit_Task (Cubit_Task &&) = delete;
+  Cubit_Task &operator= (Cubit_Task const &) = delete;
+  Cubit_Task &operator= (Cubit_Task &&) = delete;
 
   /// Active Object entry point.
-  virtual int svc ();
+  int svc () override;
 
   /// Gets the ior of the cubit servant in this task.
   char* get_servant_ior (u_int index);
@@ -58,28 +55,28 @@ private:
   int create_servants ();
 
   /// All cubit objects will have this as prefix to its key.
-  const char *key_;
+  char const *key_;
 
   /// Name of the ORB.
-  const char *orbname_;
+  char const *orbname_ {};
 
   /// ORB arguments.
-  const ACE_TCHAR *orbargs_;
+  ACE_TCHAR const *orbargs_ {};
 
   /// Number of objects we're managing.
-  u_int num_of_objs_;
+  u_int num_of_objs_ {};
 
   /// Pointer to the ORB
   CORBA::ORB_var orb_;
 
   /// Array to hold the servants.
-  Cubit_i **servants_;
+  Cubit_i **servants_ {};
 
   /// IOR strings of the servants.
-  char **servants_iors_;
+  char **servants_iors_ {};
 
   /// ID used for naming service object name.
-  u_int task_id_;
+  u_int task_id_ {};
 
   /// The TAO ORB Manager.
   TAO_ORB_Manager orb_manager_;

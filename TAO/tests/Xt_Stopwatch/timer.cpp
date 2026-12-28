@@ -3,15 +3,11 @@
 Timer_imp::Timer_imp (XtAppContext &app,
                       CORBA::Long interval,
                       Stopwatch_display *stopwatch)
-  :stopwatch_ (stopwatch),
+  : stopwatch_ (stopwatch),
    counter_ (0),
    interval_ (interval),
    id_ (0),
    app_ (app)
-{
-}
-
-Timer_imp::~Timer_imp ()
 {
 }
 
@@ -32,7 +28,7 @@ Timer_imp::start ()
   this->id_ = XtAppAddTimeOut (this->app_,
                                this->interval_,
                                &Timer_imp::tick_callback,
-                               (XtPointer) this);
+                               static_cast<XtPointer> (this));
 }
 
 void
@@ -40,7 +36,9 @@ Timer_imp::stop ()
 {
     // Remove the current timeout function, if any
   if (this->id_)
-    XtRemoveTimeOut (this->id_);
+    {
+      XtRemoveTimeOut (this->id_);
+    }
 
     this->id_ = 0;
 }
@@ -48,7 +46,7 @@ Timer_imp::stop ()
 CORBA::Float
 Timer_imp::elapsed_time()
 {
-    return ((CORBA::Float) counter_ * interval_ / 1000.0);
+    return (static_cast<CORBA::Float> (counter_) * interval_ / 1000.0);
 }
 
 void
@@ -56,7 +54,7 @@ Timer_imp::tick_callback (XtPointer client_data,
                           XtIntervalId * )
 {
   // Get the object pointer and call the corresponding tick function
-  Timer_imp *obj = static_cast<Timer_imp *> (client_data);
+  Timer_imp * const obj = static_cast<Timer_imp *> (client_data);
   obj->tick ();
 }
 
@@ -73,7 +71,7 @@ Timer_imp::tick ()
   this->id_ = XtAppAddTimeOut (app_,
                                interval_,
                                &Timer_imp::tick_callback,
-                               (XtPointer) this);
+                               static_cast<XtPointer> (this));
 }
 
 void

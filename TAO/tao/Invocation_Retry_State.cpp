@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/Invocation_Retry_State.h"
 #include "tao/ORB_Core.h"
 #include "tao/Client_Strategy_Factory.h"
@@ -34,20 +33,28 @@ namespace
   // Retry delay
   if (command_line_params.init_retry_delay_ !=
       result.init_retry_delay_)
-    result.init_retry_delay_ = command_line_params.init_retry_delay_;
+    {
+      result.init_retry_delay_ = command_line_params.init_retry_delay_;
+    }
   else if (client_factory_params.init_retry_delay_ !=
       result.init_retry_delay_)
-    result.init_retry_delay_ = client_factory_params.init_retry_delay_;
+    {
+      result.init_retry_delay_ = client_factory_params.init_retry_delay_;
+    }
 
   // Retry on reply closed limit
   if (command_line_params.forward_on_reply_closed_limit_ !=
       result.forward_on_reply_closed_limit_)
-    result.forward_on_reply_closed_limit_ =
-      command_line_params.forward_on_reply_closed_limit_;
+    {
+      result.forward_on_reply_closed_limit_ =
+        command_line_params.forward_on_reply_closed_limit_;
+    }
   else if (client_factory_params.forward_on_reply_closed_limit_ !=
            result.forward_on_reply_closed_limit_)
-    result.forward_on_reply_closed_limit_ =
-      client_factory_params.forward_on_reply_closed_limit_;
+    {
+      result.forward_on_reply_closed_limit_ =
+        client_factory_params.forward_on_reply_closed_limit_;
+    }
 
   // Forward on exception limits
   retry_limit_calc (TAO::FOE_OBJECT_NOT_EXIST,
@@ -105,9 +112,7 @@ TAO::Invocation_Retry_State::Invocation_Retry_State (TAO_Stub &stub)
     }
 }
 
-TAO::Invocation_Retry_State::~Invocation_Retry_State ()
-{
-}
+TAO::Invocation_Retry_State::~Invocation_Retry_State () = default;
 
 bool
 TAO::Invocation_Retry_State::forward_on_exception_limit_used () const
@@ -116,15 +121,17 @@ TAO::Invocation_Retry_State::forward_on_exception_limit_used () const
 }
 
 bool
-TAO::Invocation_Retry_State::forward_on_exception_increment (const int ef)
+TAO::Invocation_Retry_State::forward_on_exception_increment (int const ef)
 {
   if (!this->forward_on_exception_limit_used_)
+  {
     return false;
+  }
 
-  int count = this->ex_count_map_[ef];
-  Invocation_Retry_Params::exception_limit_map_type::const_iterator i =
+  int const count = this->ex_count_map_[ef];
+  Invocation_Retry_Params::exception_limit_map_type::const_iterator const i =
     this->retry_params_.forward_on_exception_limit_.find (ef);
-  int limit = i->second;
+  int const limit = i->second;
   if (count < limit)
     {
       this->ex_count_map_[ef] = count + 1;
@@ -162,7 +169,9 @@ void
 TAO::Invocation_Retry_State::sleep_at_starting_profile (TAO_Stub &stub) const
 {
   if (stub.at_starting_profile ())
+  {
     this->sleep ();
+  }
 }
 
 void

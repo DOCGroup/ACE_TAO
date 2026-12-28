@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/DiffServPolicy/DiffServPolicy_ORBInitializer.h"
 #include "tao/DiffServPolicy/DiffServPolicy.h"
 #include "tao/DiffServPolicy/DiffServPolicy_Factory.h"
@@ -20,17 +19,19 @@ TAO_DiffServPolicy_ORBInitializer::pre_init (
   if (CORBA::is_nil (tao_info.in ()))
     {
       if (TAO_debug_level > 0)
-        TAOLIB_ERROR ((LM_ERROR,
-                    "(%P|%t) TAO_RT_ORBInitializer::pre_init:\n"
-                    "(%P|%t)    Unable to narrow "
-                    "\"PortableInterceptor::ORBInitInfo_ptr\" to\n"
-                    "(%P|%t)   \"TAO_ORBInitInfo *.\"\n"));
+        {
+          TAOLIB_ERROR ((LM_ERROR,
+                      "(%P|%t) TAO_RT_ORBInitializer::pre_init:\n"
+                      "(%P|%t)    Unable to narrow "
+                      "\"PortableInterceptor::ORBInitInfo_ptr\" to\n"
+                      "(%P|%t)   \"TAO_ORBInitInfo *.\"\n"));
+        }
 
       throw ::CORBA::INTERNAL ();
     }
 
   // Bind the service context handler for Diffserv
-  TAO_DiffServ_Service_Context_Handler* h = 0;
+  TAO_DiffServ_Service_Context_Handler* h = nullptr;
   ACE_NEW (h,
            TAO_DiffServ_Service_Context_Handler());
   tao_info->orb_core ()->service_context_registry ().bind (IOP::REP_NWPRIORITY, h);
@@ -49,7 +50,7 @@ TAO_DiffServPolicy_ORBInitializer::register_policy_factories (
 {
   if (CORBA::is_nil (this->policy_factory_.in ()))
     {
-      PortableInterceptor::PolicyFactory_ptr policy_factory;
+      PortableInterceptor::PolicyFactory_ptr policy_factory {};
       ACE_NEW_THROW_EX (policy_factory,
                         TAO_DiffServ_PolicyFactory,
                           CORBA::NO_MEMORY (
@@ -69,7 +70,7 @@ TAO_DiffServPolicy_ORBInitializer::register_policy_factories (
     TAO::NETWORK_PRIORITY_TYPE
   };
 
-  const CORBA::PolicyType *end =
+  CORBA::PolicyType const* end =
     type + sizeof (type) / sizeof (type[0]);
 
   for (CORBA::PolicyType const * i = type;
@@ -80,7 +81,7 @@ TAO_DiffServPolicy_ORBInitializer::register_policy_factories (
         {
           info->register_policy_factory (*i, this->policy_factory_.in ());
         }
-      catch (const ::CORBA::BAD_INV_ORDER& ex)
+      catch (::CORBA::BAD_INV_ORDER const &ex)
         {
           if (ex.minor () == (CORBA::OMGVMCID | 16))
             {

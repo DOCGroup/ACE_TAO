@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_ctype.h
- *
- *  character types
- *
+ *  @file os_ctype.h
+ *  @brief character types
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_CTYPE_H
 #define ACE_OS_INCLUDE_OS_CTYPE_H

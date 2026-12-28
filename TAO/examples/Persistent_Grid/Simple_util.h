@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Simple_util.h
- *
- *  The classe define the templates for the client and server.
- *
+ *  @file Simple_util.h
+ *  @brief The classe define the templates for the client and server.
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_UTIL_H
 #define TAO_UTIL_H
@@ -32,15 +26,16 @@ template <class Servant>
 class Server
 {
 public:
-  /// Constructor.
   Server ();
-
-  /// Destructor.
   ~Server ();
+  Server (Server const&) = delete;
+  Server (Server&&) = delete;
+  Server& operator= (Server const&) = delete;
+  Server& operator= (Server&&) = delete;
 
   /// Initialize the Server state - parsing arguments and waiting.
   /// interface_name is the name used to register the Servant.
-  int init (const char *servant_name,
+  int init (char const *servant_name,
             int argc,
             ACE_TCHAR *argv[]);
 
@@ -69,15 +64,14 @@ public:
   FILE *ior_output_file_;
 
   /// Memory pool name that stores the state
-  ACE_TCHAR* mem_pool_name_;
+  ACE_TCHAR* mem_pool_name_ {};
 
   /// Number of command line arguments.
-  int argc_;
+  int argc_ {};
 
   /// The command line arguments.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 };
-
 
 // Client Class starts here
 
@@ -94,14 +88,15 @@ template <class InterfaceObj, class Var>
 class Client
 {
 public:
-  /// Constructor.
   Client ();
-
-  /// Destructor.
   ~Client ();
+  Client (Client const&) = delete;
+  Client (Client&&) = delete;
+  Client& operator= (Client const&) = delete;
+  Client& operator= (Client&&) = delete;
 
   /// Initialize the client communication endpoint with server.
-  int init (const char *name,int argc, ACE_TCHAR *argv[]);
+  int init (char const *name, int argc, ACE_TCHAR *argv[]);
 
   /// Return the interface object pointer.
   InterfaceObj *operator-> () { return server_.in ();};
@@ -126,10 +121,10 @@ protected:
   CORBA::ORB_var orb_;
 
   /// # of arguments on the command line.
-  int argc_;
+  int argc_ {};
 
   /// arguments from command line.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   /// IOR of the obj ref of the server.
   char *ior_;

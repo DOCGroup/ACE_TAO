@@ -1,10 +1,9 @@
-
 #include "Stock_Factory_i.h"
 #include "orbsvcs/CosNamingC.h"
 #include "ace/streams.h"
 #include "ace/OS_NS_unistd.h"
 
-int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     // First initialize the ORB, that will remove some arguments...
@@ -55,8 +54,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     stock_factory_i.load_stock_objects (poa.in (),
                                         poa_manager.in (),
                                         supplier_admin.in ());
-
-    // ****************************************************************
 
     for (int j = 0; j != 1000; ++j) {
       for (int i = 1; i != argc; ++i) {

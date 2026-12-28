@@ -1,6 +1,6 @@
 #include "Analyzer.h"
 
-//============= Test main() ============
+/// Test main().
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
@@ -11,7 +11,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // DynValue_Test::BoxedLong
       ////////////////////////////////////////////
 
-      const CORBA::Long l1= -157;
+      CORBA::Long const l1 = -157;
 
       ACE_DEBUG ((LM_DEBUG,
                   "%N:%l Creating DynValue_Test::BoxedLong\n"));
@@ -32,7 +32,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Inserting into an any\n"));
-      CORBA::Any myAny;
+      CORBA::Any myAny {};
       myAny <<= myBoxedLong.in ();
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Extracting from an any\n"));
@@ -67,7 +67,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Creating dynamic any from any\n"));
-      DynamicAny::DynAny_var dany_boxed (analyzer.DynAny (myAny));
+      DynamicAny::DynAny_var const dany_boxed (analyzer.DynAny (myAny));
       analyzer.analyze (dany_boxed.in ());
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Testing dynamic any for non-null\n"));
@@ -242,7 +242,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,
         "..%N:%l Attempting to get_long from dynamic any\n"));
-      CORBA::Long myLongExtracted = dany_boxed->get_long ();
+      CORBA::Long const myLongExtracted = dany_boxed->get_long ();
       ACE_DEBUG ((LM_DEBUG,
                   "..%N:%l checking value, long is %d\n",
                   myLongExtracted ));
@@ -257,15 +257,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // DynValue_Test::NestedValue
       ////////////////////////////////////////////
 
-      const CORBA::Short s1= -17;
-      const CORBA::Short s2= -23;
+      CORBA::Short const s1 = -17;
+      CORBA::Short const s2 = -23;
 
       ACE_DEBUG ((LM_DEBUG,
                   "\n%N:%l Creating DynValue_Test::NestedValue\n"));
       DynValue_Test::NestedValue *p_myNestedValue =0;
       ACE_NEW_THROW_EX (
         p_myNestedValue,
-        NestedValue_impl(s1, s2),
+        NestedValue_impl (s1, s2),
         CORBA::NO_MEMORY ());
       DynValue_Test::NestedValue_var myNestedValue (p_myNestedValue);
       ACE_DEBUG ((LM_DEBUG,
@@ -317,7 +317,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Creating dynamic any from any\n"));
-      DynamicAny::DynAny_var dany_nested = analyzer.DynAny (myAny);
+      DynamicAny::DynAny_var const dany_nested = analyzer.DynAny (myAny);
       analyzer.analyze (dany_nested.in ());
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Testing dynamic any for non-Null\n"));
@@ -492,12 +492,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               return 1;
             }
         }
-      catch (const CORBA::MARSHAL &)
+      catch (CORBA::MARSHAL const &)
         {
           // Expected with no factory registered
         }
 
-      CORBA::ValueFactoryBase *vf= 0;
+      CORBA::ValueFactoryBase *vf {};
       ACE_NEW_THROW_EX (vf, NestedValue_Factory, CORBA::NO_MEMORY ());
       analyzer.register_factory (vf);
 
@@ -586,7 +586,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Creating dynamic any from any\n"));
-      DynamicAny::DynAny_var dany_null (analyzer.DynAny (myAny));
+      DynamicAny::DynAny_var const dany_null (analyzer.DynAny (myAny));
       analyzer.analyze (dany_null.in ());
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Testing dynamic any for non-Null\n"));
@@ -722,7 +722,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               return 1;
             }
         }
-      catch (const CORBA::MARSHAL &)
+      catch (CORBA::MARSHAL const &)
         {
           // Expected with no factory registered
         }
@@ -760,8 +760,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // DynValue_Test::Trunc
       ////////////////////////////////////////////
 
-      const CORBA::Short us1= 12345;
-      const CORBA::Short us2= 321;
+      CORBA::Short const us1 = 12345;
+      CORBA::Short const us2 = 321;
 
       DynValue_Test::NullValue *p_myNullValue2 =0;
       ACE_NEW_THROW_EX (p_myNullValue2, NullValue_impl, CORBA::NO_MEMORY ());
@@ -823,7 +823,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Creating dynamic any from any\n"));
-      DynamicAny::DynAny_var dany_trunc (analyzer.DynAny (myAny));
+      DynamicAny::DynAny_var const dany_trunc (analyzer.DynAny (myAny));
       analyzer.analyze (dany_trunc.in ());
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Testing dynamic any for non-Null\n"));
@@ -1034,7 +1034,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               return 1;
             }
         }
-      catch (const CORBA::MARSHAL &)
+      catch (CORBA::MARSHAL const &)
         {
           // Expected with no factory registered
         }
@@ -1095,7 +1095,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ///////////////////////////////////////////////////
 
       ACE_DEBUG ((LM_DEBUG, "\n%N:%l Placing DynValue_Test::Trunc into DynValue_Test::BaseValue\n"));
-      DynValue_Test::BaseValue::_ptr_type p_myBaseValue = myTrunc.in ();
+      DynValue_Test::BaseValue::_ptr_type const p_myBaseValue = myTrunc.in ();
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l checking values, "));
       p_myBaseValue->print ();
@@ -1136,7 +1136,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Creating dynamic any from any\n"));
-      DynamicAny::DynAny_var dany_base (analyzer.DynAny (myAny_trunc));
+      DynamicAny::DynAny_var const dany_base (analyzer.DynAny (myAny_trunc));
       analyzer.analyze (dany_base.in ());
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Testing dynamic any for non-Null\n"));
@@ -1154,7 +1154,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Converting from dynamic any back to any\n"));
       myAny_var = dany_base->to_any ();
-
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Attempting to extract from this any (without factory)\n"));
       myBaseExtracted= reinterpret_cast<DynValue_Test::BaseValue::_ptr_type> (9);
@@ -1200,22 +1199,22 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           analyzer.analyze (dany_base.in ());
           return 1;
         }
-      catch (const DynamicAny::MustTruncate &)
+      catch (DynamicAny::MustTruncate const &)
         {
           ACE_DEBUG ((LM_DEBUG, "..%N:%l obtained MustTruncate as expected\n"));
         }
 
       ACE_DEBUG ((LM_DEBUG, "\nAll tests passed\n"));
     }
-  catch (const CORBA::TRANSIENT &)
+  catch (CORBA::TRANSIENT const &)
     {
       ACE_DEBUG ((LM_INFO, "Transient\n"));
     }
-  catch (const CORBA::COMM_FAILURE &)
+  catch (CORBA::COMM_FAILURE const &)
     {
       ACE_DEBUG ((LM_INFO, "COMM_FAILURE\n"));
     }
-  catch (const CORBA::Exception & ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Tests failed with CORBA exception:");
       return 1;

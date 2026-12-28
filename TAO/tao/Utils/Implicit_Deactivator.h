@@ -1,17 +1,12 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file Implicit_Deactivator.h
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
-//=============================================================================
+
 #ifndef TAO_UTILS_IMPLICIT_DEACTIVATOR_H
 #define TAO_UTILS_IMPLICIT_DEACTIVATOR_H
 #include /**/ "ace/pre.h"
 #include "tao/Utils/utils_export.h"
-
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -33,22 +28,19 @@ namespace TAO
      */
     struct TAO_UTILS_Export Implicit_Deactivation_Functor
     {
-      typedef PortableServer::ServantBase * argument;
+      using argument = PortableServer::ServantBase *;
 
-      // Deactivate an implicitly activated servant
-      void operator() (PortableServer::ServantBase * servant) noexcept;
+      /// Deactivates an implicitly activated servant.
+      void operator() (PortableServer::ServantBase * servant) const noexcept;
     };
 
     /**
      * @class Implicit_Deactivator
      *
      * @brief Helper class to deactivate implicitly activated servants.
-     *
      */
-    typedef ACE_Utils::Auto_Functor<
-      PortableServer::ServantBase,
-      Implicit_Deactivation_Functor>
-    Implicit_Deactivator;
+    using Implicit_Deactivator =
+      ACE_Utils::Auto_Functor<PortableServer::ServantBase, Implicit_Deactivation_Functor>;
   } // namespace Utils
 } // namespace TAO
 

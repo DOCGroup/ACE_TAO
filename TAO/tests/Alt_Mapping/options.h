@@ -1,15 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    options.h
- *
- *  Options for the Param_Test application
- *
+ *  @file options.h
+ *  @brief Options for the Param_Test application
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
-
 #ifndef OPTIONS_H
 #define OPTIONS_H
 
@@ -39,11 +32,12 @@ public:
     DII
   };
 
-  /// constructor
   Options ();
-
-  /// destructor
-  ~Options ();
+  ~Options () = default;
+  Options (Options const &) = delete;
+  Options (Options &&) = delete;
+  Options &operator= (Options const &) = delete;
+  Options &operator= (Options &&) = delete;
 
   /// Parses the arguments passed on the command line.
   int parse_args (int argc, ACE_TCHAR **argv);
@@ -80,7 +74,7 @@ private:
   INVOKE_TYPE invoke_type_;
 
   /// Number of times to do the "test_*" operations.
-  CORBA::ULong loop_count_;
+  CORBA::ULong loop_count_ {};
 
   /// debugging output values
   CORBA::Boolean debug_;
@@ -89,6 +83,6 @@ private:
   CORBA::Boolean shutdown_;
 };
 
-typedef ACE_Singleton<Options, TAO_SYNCH_RECURSIVE_MUTEX> OPTIONS;
+using OPTIONS = ACE_Singleton<Options, TAO_SYNCH_RECURSIVE_MUTEX>;
 
 #endif /* OPTIONS_H */

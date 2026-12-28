@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_pwd.h
- *
- *  password structure
- *
+ *  @file os_pwd.h
+ *  @brief password structure
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_PWD_H
 #define ACE_OS_INCLUDE_OS_PWD_H

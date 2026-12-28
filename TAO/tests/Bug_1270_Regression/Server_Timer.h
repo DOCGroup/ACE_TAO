@@ -1,6 +1,5 @@
 /**
  * @file Server_Timer.h
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 
@@ -18,13 +17,16 @@
 class Server_Timer : public ACE_Event_Handler
 {
 public:
-  /// Constructor
   Server_Timer (Test::Echo_ptr echo, ACE_Reactor * reactor);
+  Server_Timer (Server_Timer const &) = delete;
+  Server_Timer &operator= (Server_Timer const &) = delete;
+  Server_Timer (Server_Timer &&) = delete;
+  Server_Timer &operator= (Server_Timer &&) = delete;
 
   void activate ();
 
   /// Thread entry point
-  int handle_timeout(ACE_Time_Value const & tv, void const *);
+  int handle_timeout (ACE_Time_Value const &tv, void const *) override;
 
 private:
   /// Reference to the test interface

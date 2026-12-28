@@ -1,20 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    Object_Manager_Test.cpp
- *
- *  Tests the basic functions of the ACE_Object_Manager.
- *
+ *  @file Object_Manager_Test.cpp
+ *  @brief Tests the basic functions of the ACE_Object_Manager.
  *  @author David L. Levine <levine@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Object_Manager.h"
 #include "ace/OS_Memory.h"
 #include "ace/Init_ACE.h"
-
 
 static u_int *ip;
 

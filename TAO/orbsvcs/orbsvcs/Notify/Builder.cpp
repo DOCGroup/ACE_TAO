@@ -43,13 +43,13 @@ class TAO_Notify_Proxy_Builder_T
 public:
   PROXY_PTR
   build (PARENT *parent, CosNotifyChannelAdmin::ProxyID_out proxy_id
-         , const CosNotification::QoSProperties & initial_qos)
+         , CosNotification::QoSProperties const & initial_qos)
   {
     PROXY_VAR proxy_ret;
 
     TAO_Notify_Factory* factory = TAO_Notify_PROPERTIES::instance ()->factory ();
 
-    PROXY_IMPL* proxy = 0;
+    PROXY_IMPL* proxy {};
     factory->create (proxy);
 
     PortableServer::ServantBase_var servant (proxy);
@@ -76,7 +76,7 @@ public:
   {
     TAO_Notify_Factory* factory = TAO_Notify_PROPERTIES::instance ()->factory ();
 
-    PROXY_IMPL* proxy = 0;
+    PROXY_IMPL* proxy {};
     factory->create (proxy);
 
     PortableServer::ServantBase_var servant (proxy);
@@ -93,62 +93,62 @@ public:
 };
 
 // define the ProxyConsumer Builders.
-typedef TAO_Notify_Proxy_Builder_T<TAO_Notify_ProxyPushConsumer
-                             , CosNotifyChannelAdmin::ProxyConsumer
-                             , CosNotifyChannelAdmin::ProxyConsumer_ptr
-                             , CosNotifyChannelAdmin::ProxyConsumer_var
-                             , TAO_Notify_SupplierAdmin>
-TAO_Notify_ProxyPushConsumer_Builder;
+using TAO_Notify_ProxyPushConsumer_Builder =
+  TAO_Notify_Proxy_Builder_T<TAO_Notify_ProxyPushConsumer,
+                             CosNotifyChannelAdmin::ProxyConsumer,
+                             CosNotifyChannelAdmin::ProxyConsumer_ptr,
+                             CosNotifyChannelAdmin::ProxyConsumer_var,
+                             TAO_Notify_SupplierAdmin>;
 
-typedef TAO_Notify_Proxy_Builder_T<TAO_Notify_StructuredProxyPushConsumer
-                             , CosNotifyChannelAdmin::ProxyConsumer
-                             , CosNotifyChannelAdmin::ProxyConsumer_ptr
-                             , CosNotifyChannelAdmin::ProxyConsumer_var
-                             , TAO_Notify_SupplierAdmin>
-TAO_Notify_StructuredProxyPushConsumer_Builder;
+using TAO_Notify_StructuredProxyPushConsumer_Builder =
+  TAO_Notify_Proxy_Builder_T<TAO_Notify_StructuredProxyPushConsumer,
+                             CosNotifyChannelAdmin::ProxyConsumer,
+                             CosNotifyChannelAdmin::ProxyConsumer_ptr,
+                             CosNotifyChannelAdmin::ProxyConsumer_var,
+                             TAO_Notify_SupplierAdmin>;
 
-typedef TAO_Notify_Proxy_Builder_T<TAO_Notify_SequenceProxyPushConsumer
-                             , CosNotifyChannelAdmin::ProxyConsumer
-                             , CosNotifyChannelAdmin::ProxyConsumer_ptr
-                             , CosNotifyChannelAdmin::ProxyConsumer_var
-                             , TAO_Notify_SupplierAdmin>
-TAO_Notify_SequenceProxyPushConsumer_Builder;
+using TAO_Notify_SequenceProxyPushConsumer_Builder =
+  TAO_Notify_Proxy_Builder_T<TAO_Notify_SequenceProxyPushConsumer,
+                             CosNotifyChannelAdmin::ProxyConsumer,
+                             CosNotifyChannelAdmin::ProxyConsumer_ptr,
+                             CosNotifyChannelAdmin::ProxyConsumer_var,
+                             TAO_Notify_SupplierAdmin>;
 
-typedef TAO_Notify_Proxy_Builder_T<TAO_Notify_CosEC_ProxyPushConsumer
-                             , CosEventChannelAdmin::ProxyPushConsumer
-                             , CosEventChannelAdmin::ProxyPushConsumer_ptr
-                             , CosEventChannelAdmin::ProxyPushConsumer_var
-                             , TAO_Notify_SupplierAdmin>
-TAO_Notify_CosEC_ProxyPushConsumer_Builder;
+using TAO_Notify_CosEC_ProxyPushConsumer_Builder =
+  TAO_Notify_Proxy_Builder_T<TAO_Notify_CosEC_ProxyPushConsumer,
+                             CosEventChannelAdmin::ProxyPushConsumer,
+                             CosEventChannelAdmin::ProxyPushConsumer_ptr,
+                             CosEventChannelAdmin::ProxyPushConsumer_var,
+                             TAO_Notify_SupplierAdmin>;
 
 // define the ProxySupplier Builders.
-typedef TAO_Notify_Proxy_Builder_T<TAO_Notify_ProxyPushSupplier
-                             , CosNotifyChannelAdmin::ProxySupplier
-                             , CosNotifyChannelAdmin::ProxySupplier_ptr
-                             , CosNotifyChannelAdmin::ProxySupplier_var
-                             , TAO_Notify_ConsumerAdmin>
-TAO_Notify_ProxyPushSupplier_Builder;
+using TAO_Notify_ProxyPushSupplier_Builder =
+  TAO_Notify_Proxy_Builder_T<TAO_Notify_ProxyPushSupplier,
+                             CosNotifyChannelAdmin::ProxySupplier,
+                             CosNotifyChannelAdmin::ProxySupplier_ptr,
+                             CosNotifyChannelAdmin::ProxySupplier_var,
+                             TAO_Notify_ConsumerAdmin>;
 
-typedef TAO_Notify_Proxy_Builder_T<TAO_Notify_StructuredProxyPushSupplier
-                             , CosNotifyChannelAdmin::ProxySupplier
-                             , CosNotifyChannelAdmin::ProxySupplier_ptr
-                             , CosNotifyChannelAdmin::ProxySupplier_var
-                             , TAO_Notify_ConsumerAdmin>
-TAO_Notify_StructuredProxyPushSupplier_Builder;
+using TAO_Notify_StructuredProxyPushSupplier_Builder =
+  TAO_Notify_Proxy_Builder_T<TAO_Notify_StructuredProxyPushSupplier,
+                             CosNotifyChannelAdmin::ProxySupplier,
+                             CosNotifyChannelAdmin::ProxySupplier_ptr,
+                             CosNotifyChannelAdmin::ProxySupplier_var,
+                             TAO_Notify_ConsumerAdmin>;
 
-typedef TAO_Notify_Proxy_Builder_T<TAO_Notify_SequenceProxyPushSupplier
-                             , CosNotifyChannelAdmin::ProxySupplier
-                             , CosNotifyChannelAdmin::ProxySupplier_ptr
-                             , CosNotifyChannelAdmin::ProxySupplier_var
-                             , TAO_Notify_ConsumerAdmin>
-TAO_Notify_SequenceProxyPushSupplier_Builder;
+using TAO_Notify_SequenceProxyPushSupplier_Builder =
+  TAO_Notify_Proxy_Builder_T<TAO_Notify_SequenceProxyPushSupplier,
+                             CosNotifyChannelAdmin::ProxySupplier,
+                             CosNotifyChannelAdmin::ProxySupplier_ptr,
+                             CosNotifyChannelAdmin::ProxySupplier_var,
+                             TAO_Notify_ConsumerAdmin>;
 
-typedef TAO_Notify_Proxy_Builder_T<TAO_Notify_CosEC_ProxyPushSupplier
-                             , CosEventChannelAdmin::ProxyPushSupplier
-                             , CosEventChannelAdmin::ProxyPushSupplier_ptr
-                             , CosEventChannelAdmin::ProxyPushSupplier_var
-                             , TAO_Notify_ConsumerAdmin>
-TAO_Notify_CosEC_ProxyPushSupplier_Builder;
+using TAO_Notify_CosEC_ProxyPushSupplier_Builder =
+  TAO_Notify_Proxy_Builder_T<TAO_Notify_CosEC_ProxyPushSupplier,
+                             CosEventChannelAdmin::ProxyPushSupplier,
+                             CosEventChannelAdmin::ProxyPushSupplier_ptr,
+                             CosEventChannelAdmin::ProxyPushSupplier_var,
+                             TAO_Notify_ConsumerAdmin>;
 
 TAO_Notify_Builder::TAO_Notify_Builder ()
 {
@@ -156,16 +156,14 @@ TAO_Notify_Builder::TAO_Notify_Builder ()
   TAO_Notify_AnyEvent::event_type_ = TAO_Notify_EventType::special ();
 }
 
-TAO_Notify_Builder::~TAO_Notify_Builder ()
-{
-}
+TAO_Notify_Builder::~TAO_Notify_Builder () = default;
 
 CosNotifyFilter::FilterFactory_ptr
 TAO_Notify_Builder::build_filter_factory (PortableServer::POA_ptr poa, TAO_Notify_FilterFactory*& ff)
 {
   ff = ACE_Dynamic_Service<TAO_Notify_FilterFactory>::instance ("TAO_Notify_FilterFactory");
 
-  if (ff == 0)
+  if (ff == nullptr)
     {
       ACE_NEW_THROW_EX (ff,
                         TAO_Notify_ETCL_FilterFactory (),
@@ -176,13 +174,12 @@ TAO_Notify_Builder::build_filter_factory (PortableServer::POA_ptr poa, TAO_Notif
 }
 
 CosNotifyChannelAdmin::EventChannelFactory_ptr
-TAO_Notify_Builder::build_event_channel_factory (PortableServer::POA_ptr poa,
-                                                 const char* name)
+TAO_Notify_Builder::build_event_channel_factory (PortableServer::POA_ptr poa, char const *name)
 {
   TAO_Notify_Factory* factory = TAO_Notify_PROPERTIES::instance ()->factory ();
 
   // Create ECF
-  TAO_Notify_EventChannelFactory* ecf = 0;
+  TAO_Notify_EventChannelFactory* ecf {};
   factory->create (ecf, name);
 
   ecf->init (poa);
@@ -192,14 +189,14 @@ TAO_Notify_Builder::build_event_channel_factory (PortableServer::POA_ptr poa,
 CosNotifyChannelAdmin::EventChannel_ptr
 TAO_Notify_Builder::build_event_channel (
   TAO_Notify_EventChannelFactory* ecf,
-  const CosNotification::QoSProperties & initial_qos,
-  const CosNotification::AdminProperties & initial_admin,
+  CosNotification::QoSProperties const & initial_qos,
+  CosNotification::AdminProperties const & initial_admin,
   CosNotifyChannelAdmin::ChannelID_out id,
-  const char* ec_name)
+  char const *ec_name)
 {
   TAO_Notify_Factory* factory = TAO_Notify_PROPERTIES::instance ()->factory ();
 
-  TAO_Notify_EventChannel* ec = 0;
+  TAO_Notify_EventChannel* ec {};
   factory->create (ec, ec_name);
 
   ec->init (ecf, initial_qos, initial_admin);
@@ -219,11 +216,11 @@ TAO_Notify_EventChannel *
 TAO_Notify_Builder::build_event_channel (
   TAO_Notify_EventChannelFactory* ecf,
   const CosNotifyChannelAdmin::ChannelID id,
-  const char* ec_name)
+  char const *ec_name)
 {
   TAO_Notify_Factory* factory = TAO_Notify_PROPERTIES::instance ()->factory ();
 
-  TAO_Notify_EventChannel* ec = 0;
+  TAO_Notify_EventChannel* ec {};
   factory->create (ec, ec_name);
 
   ec->init (ecf); //, initial_qos, initial_admin
@@ -246,7 +243,7 @@ TAO_Notify_Builder::build_consumer_admin (
 
   TAO_Notify_Factory* factory = TAO_Notify_PROPERTIES::instance ()->factory ();
 
-  TAO_Notify_ConsumerAdmin* ca = 0;
+  TAO_Notify_ConsumerAdmin* ca {};
   factory->create (ca);
 
   ca->init (ec);
@@ -271,7 +268,7 @@ TAO_Notify_Builder::build_consumer_admin (
   const CosNotifyChannelAdmin::ChannelID id)
 {
   TAO_Notify_Factory* factory = TAO_Notify_PROPERTIES::instance ()->factory ();
-  TAO_Notify_ConsumerAdmin * ca = 0;
+  TAO_Notify_ConsumerAdmin * ca {};
   factory->create (ca);
 
   ca->init (ec);
@@ -292,7 +289,7 @@ TAO_Notify_Builder::build_supplier_admin (TAO_Notify_EventChannel* ec,
 
   TAO_Notify_Factory* factory = TAO_Notify_PROPERTIES::instance ()->factory ();
 
-  TAO_Notify_SupplierAdmin* sa = 0;
+  TAO_Notify_SupplierAdmin* sa {};
   factory->create (sa);
 
   sa->init (ec);
@@ -317,7 +314,7 @@ TAO_Notify_Builder::build_supplier_admin (
   const CosNotifyChannelAdmin::ChannelID id)
 {
   TAO_Notify_Factory* factory = TAO_Notify_PROPERTIES::instance ()->factory ();
-  TAO_Notify_SupplierAdmin * sa = 0;
+  TAO_Notify_SupplierAdmin * sa {};
   factory->create (sa);
 
   sa->init (ec);
@@ -334,7 +331,7 @@ CosNotifyChannelAdmin::ProxyConsumer_ptr
 TAO_Notify_Builder::build_proxy(TAO_Notify_SupplierAdmin* sa
                             , CosNotifyChannelAdmin::ClientType ctype
                             , CosNotifyChannelAdmin::ProxyID_out proxy_id
-                            , const CosNotification::QoSProperties & initial_qos)
+                            , CosNotification::QoSProperties const & initial_qos)
 {
   switch (ctype)
     {
@@ -368,7 +365,7 @@ CosNotifyChannelAdmin::ProxySupplier_ptr
 TAO_Notify_Builder::build_proxy(TAO_Notify_ConsumerAdmin* ca
                             , CosNotifyChannelAdmin::ClientType ctype
                             , CosNotifyChannelAdmin::ProxyID_out proxy_id
-                            , const CosNotification::QoSProperties & initial_qos)
+                            , CosNotification::QoSProperties const & initial_qos)
 {
   switch (ctype)
     {
@@ -503,9 +500,9 @@ TAO_Notify_Builder::apply_reactive_concurrency (TAO_Notify_Object& object)
 }
 
 void
-TAO_Notify_Builder::apply_thread_pool_concurrency (TAO_Notify_Object& object, const NotifyExt::ThreadPoolParams& tp_params)
+TAO_Notify_Builder::apply_thread_pool_concurrency (TAO_Notify_Object& object, NotifyExt::ThreadPoolParams const& tp_params)
 {
-  TAO_Notify_ThreadPool_Task* worker_task = 0;
+  TAO_Notify_ThreadPool_Task* worker_task {};
 
   ACE_NEW_THROW_EX (worker_task,
                     TAO_Notify_ThreadPool_Task (),
@@ -517,7 +514,7 @@ TAO_Notify_Builder::apply_thread_pool_concurrency (TAO_Notify_Object& object, co
 }
 
 void
-TAO_Notify_Builder::apply_lane_concurrency (TAO_Notify_Object& /*object*/, const NotifyExt::ThreadPoolLanesParams& /*tpl_params*/)
+TAO_Notify_Builder::apply_lane_concurrency (TAO_Notify_Object& /*object*/, NotifyExt::ThreadPoolLanesParams const& /*tpl_params*/)
 {
   // No lane support
   throw CORBA::NO_IMPLEMENT ();

@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    marshal_cs.cpp
+ *  @file marshal_cs.cpp
  *
- *  Concrete visitor for valuetypes.
+ *  @brief Concrete visitor for valuetypes.
  *  This one provides code generation for marshalling.
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>
  */
-//=============================================================================
 
 #include "valuetype.h"
 
@@ -19,9 +16,7 @@ be_visitor_valuetype_marshal_cs::be_visitor_valuetype_marshal_cs (
 {
 }
 
-be_visitor_valuetype_marshal_cs::~be_visitor_valuetype_marshal_cs ()
-{
-}
+be_visitor_valuetype_marshal_cs::~be_visitor_valuetype_marshal_cs () = default;
 
 int
 be_visitor_valuetype_marshal_cs::marshal_state (be_valuetype *node)
@@ -176,7 +171,9 @@ be_visitor_valuetype_marshal_cs::unmarshal_state (be_valuetype *node)
       *os << "return ci.handle_chunking (strm);" << be_uidt << be_nl_2;
     }
     else
-      *os << "return true;";
+      {
+        *os << "return true;";
+      }
   return 0;
 }
 
@@ -284,11 +281,13 @@ be_visitor_valuetype_marshal_cs::class_name (be_valuetype *node,
 {
   if (node->opt_accessor ())
     {
-      be_decl *scope =
-        dynamic_cast<be_scope*> (node->defined_in ())->decl ();
+      std::string name = node->full_name ();
+      if (name.compare (0, 2, "::") == 0)
+        {
+          name.erase (0, 2);
+        }
 
-      *os << scope->name () << "::"
-          << node->local_name ();
+      *os << name;
     }
   else
     {
@@ -301,7 +300,7 @@ int
 be_visitor_valuetype_marshal_cs::gen_fields (be_valuetype *node,
                                              be_visitor_context &ctx)
 {
-  int n_processed = 0;
+  size_t n_processed {};
   TAO_OutStream *os = ctx.stream ();
   this->elem_number_ = 0;
 

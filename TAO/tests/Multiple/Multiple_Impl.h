@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    Multiple_Impl.h
+ *  @file Multiple_Impl.h
  *
- *   This file contains the servant implementation used to test the
+ *   @brief This file contains the servant implementation used to test the
  *   new collocation collocation scheme.
  *
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_MULTIPLE_IMPL_H_
 #define TAO_MULTIPLE_IMPL_H_
@@ -29,17 +27,17 @@ public:
   // Ctor-Dtor
   Bottom_Impl (CORBA::ORB_ptr orb);
   virtual ~Bottom_Impl ();
+  Bottom_Impl (Bottom_Impl const &) = delete;
+  Bottom_Impl (Bottom_Impl &&) = delete;
+  Bottom_Impl &operator= (Bottom_Impl const &) = delete;
+  Bottom_Impl &operator= (Bottom_Impl &&) = delete;
 
   // IDL Interface Methods
-  virtual char * top_quote ();
-
-  virtual char * left_quote ();
-
-  virtual char * right_quote ();
-
-  virtual char * bottom_quote ();
-
-  virtual void shutdown ();
+  char *top_quote () override;
+  char *left_quote () override;
+  char *right_quote () override;
+  char *bottom_quote () override;
+  void shutdown () override;
 private:
   CORBA::ORB_var orb_;
 };
@@ -60,14 +58,17 @@ public:
   // Ctor-Dtor
   Delegated_Bottom_Impl (Multiple::Bottom_ptr delegate, CORBA::ORB_ptr orb);
   virtual ~Delegated_Bottom_Impl ();
+  Delegated_Bottom_Impl (Delegated_Bottom_Impl const &) = delete;
+  Delegated_Bottom_Impl (Delegated_Bottom_Impl &&) = delete;
+  Delegated_Bottom_Impl &operator= (Delegated_Bottom_Impl const &) = delete;
+  Delegated_Bottom_Impl &operator= (Delegated_Bottom_Impl &&) = delete;
 
   // IDL Interface Methods.
-  virtual char * top_quote ();
-  virtual char * left_quote ();
-  virtual char * right_quote ();
-  virtual char * bottom_quote ();
-
-  virtual void shutdown ();
+  char *top_quote () override;
+  char *left_quote () override;
+  char *right_quote () override;
+  char *bottom_quote () override;
+  void shutdown () override;
 
 private:
   Multiple::Bottom_var delegate_;

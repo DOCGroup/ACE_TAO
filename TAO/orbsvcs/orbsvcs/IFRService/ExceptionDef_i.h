@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    ExceptionDef_i.h
- *
- *  ExceptionDef servant class.
- *
+ *  @file ExceptionDef_i.h
+ *  @brief ExceptionDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_EXCEPTIONDEF_I_H
 #define TAO_EXCEPTIONDEF_I_H
@@ -37,26 +29,24 @@ class TAO_IFRService_Export TAO_ExceptionDef_i : public virtual TAO_Contained_i,
                                                  public virtual TAO_Container_i
 {
 public:
-  /// Constructor
-  TAO_ExceptionDef_i (TAO_Repository_i *repo);
+  explicit TAO_ExceptionDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_ExceptionDef_i ();
+  ~TAO_ExceptionDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 
   /// Remove the repository entry.
-  virtual void destroy ();
+  void destroy () override;
 
   /// Remove the repository entry.
-  virtual void destroy_i ();
+  void destroy_i () override;
 
   /// From Contained_i's pure virtual function.
-  virtual CORBA::Contained::Description *describe ();
+  CORBA::Contained::Description *describe () override;
 
   /// From Contained_i's pure virtual function.
-  virtual CORBA::Contained::Description *describe_i ();
+  CORBA::Contained::Description *describe_i () override;
 
   virtual CORBA::TypeCode_ptr type ();
 
@@ -66,9 +56,9 @@ public:
 
   CORBA::StructMemberSeq *members_i ();
 
-  virtual void members (const CORBA::StructMemberSeq & members);
+  virtual void members (CORBA::StructMemberSeq const &members);
 
-  void members_i (const CORBA::StructMemberSeq & members);
+  void members_i (CORBA::StructMemberSeq const &members);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

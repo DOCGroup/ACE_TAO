@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    TypeCodeFactory_Adapter.h
- *
+ *  @file TypeCodeFactory_Adapter.h
  *  @author  Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_TYPECODEFACTORY_ADAPTER_H
 #define TAO_TYPECODEFACTORY_ADAPTER_H
@@ -35,10 +30,10 @@ namespace CORBA
   class UnionMemberSeq;
   class ValueMemberSeq;
 
-  typedef TAO_Pseudo_Var_T<TypeCode> TypeCode_var;
-  typedef TAO_Pseudo_Out_T<TypeCode> TypeCode_out;
+  using TypeCode_var = TAO_Pseudo_Var_T<TypeCode>;
+  using TypeCode_out = TAO_Pseudo_Out_T<TypeCode>;
 
-  typedef CORBA::Short ValueModifier;
+  using ValueModifier = CORBA::Short;
 }
 
 namespace TAO
@@ -50,7 +45,6 @@ namespace TAO
     template<typename StringType, typename TypeCodeType> struct Value_Field;
   }
 }
-
 
 /**
  * @class TAO_TypeCodeFactory_Adapter
@@ -64,37 +58,37 @@ namespace TAO
 class TAO_Export TAO_TypeCodeFactory_Adapter : public ACE_Service_Object
 {
 public:
-  virtual ~TAO_TypeCodeFactory_Adapter ();
+  ~TAO_TypeCodeFactory_Adapter () override;
 
   virtual CORBA::TypeCode_ptr create_struct_tc (
-      const char *id,
-      const char *name,
-      const CORBA::StructMemberSeq &members) = 0;
+      char const *id,
+      char const *name,
+      CORBA::StructMemberSeq const &members) = 0;
 
   virtual CORBA::TypeCode_ptr create_union_tc (
-      const char *id,
-      const char *name,
+      char const *id,
+      char const *name,
       CORBA::TypeCode_ptr discriminator_type,
-      const CORBA::UnionMemberSeq &members) = 0;
+      CORBA::UnionMemberSeq const &members) = 0;
 
   virtual CORBA::TypeCode_ptr create_enum_tc (
-      const char *id,
-      const char *name,
-      const CORBA::EnumMemberSeq &members) = 0;
+      char const *id,
+      char const *name,
+      CORBA::EnumMemberSeq const &members) = 0;
 
   virtual CORBA::TypeCode_ptr create_alias_tc (
-      const char *id,
-      const char *name,
+      char const *id,
+      char const *name,
       CORBA::TypeCode_ptr original_type) = 0;
 
   virtual CORBA::TypeCode_ptr create_exception_tc (
-      const char *id,
-      const char *name,
-      const CORBA::StructMemberSeq &members) = 0;
+      char const *id,
+      char const *name,
+      CORBA::StructMemberSeq const &members) = 0;
 
   virtual CORBA::TypeCode_ptr create_interface_tc (
-      const char *id,
-      const char *name) = 0;
+      char const *id,
+      char const *name) = 0;
 
   virtual CORBA::TypeCode_ptr create_string_tc (
       CORBA::ULong bound) = 0;
@@ -115,45 +109,45 @@ public:
       CORBA::TypeCode_ptr element_type) = 0;
 
   virtual CORBA::TypeCode_ptr create_value_tc (
-      const char *id,
-      const char *name,
+      char const *id,
+      char const *name,
       CORBA::ValueModifier type_modifier,
       CORBA::TypeCode_ptr concrete_base,
-      const CORBA::ValueMemberSeq &members) = 0;
+      CORBA::ValueMemberSeq const &members) = 0;
 
   virtual CORBA::TypeCode_ptr create_value_box_tc (
-      const char *id,
-      const char *name,
+      char const *id,
+      char const *name,
       CORBA::TypeCode_ptr boxed_type) = 0;
 
   virtual CORBA::TypeCode_ptr create_native_tc (
-      const char *id,
-      const char *name) = 0;
+      char const *id,
+      char const *name) = 0;
 
-  virtual CORBA::TypeCode_ptr create_recursive_tc (const char *id) = 0;
+  virtual CORBA::TypeCode_ptr create_recursive_tc (char const *id) = 0;
 
   virtual CORBA::TypeCode_ptr create_abstract_interface_tc (
-      const char *id,
-      const char *name) = 0;
+      char const *id,
+      char const *name) = 0;
 
   virtual CORBA::TypeCode_ptr create_local_interface_tc (
-      const char *id,
-      const char *name) = 0;
+      char const *id,
+      char const *name) = 0;
 
   virtual CORBA::TypeCode_ptr create_component_tc (
-      const char *id,
-      const char *name) = 0;
+      char const *id,
+      char const *name) = 0;
 
   virtual CORBA::TypeCode_ptr create_home_tc (
-      const char *id,
-      const char *name) = 0;
+      char const *id,
+      char const *name) = 0;
 
   virtual CORBA::TypeCode_ptr create_event_tc (
-      const char *id,
-      const char *name,
+      char const *id,
+      char const *name,
       CORBA::ValueModifier type_modifier,
       CORBA::TypeCode_ptr concrete_base,
-      const CORBA::ValueMemberSeq &members) = 0;
+      CORBA::ValueMemberSeq const &members) = 0;
 
   /**
    * @name TAO-specific TypeCode factory methods.
@@ -161,7 +155,8 @@ public:
    * Factory methods that has no corresponding TypeCodeFactory IDL,
    * i.e. they are specific to TAO.
    */
-  //@{
+  /// @{
+
   /// Create an enumeration TypeCode.
   virtual CORBA::TypeCode_ptr create_enum_tc (
     char const * id,
@@ -176,7 +171,7 @@ public:
     char const * name,
     ACE_Array_Base<
       TAO::TypeCode::Struct_Field<CORBA::String_var,
-                                  CORBA::TypeCode_var> > const & fields,
+                                  CORBA::TypeCode_var>> const & fields,
     CORBA::ULong nfields) = 0;
 
   /// Create a union TypeCode.
@@ -185,7 +180,7 @@ public:
     char const * name,
     CORBA::TypeCode_ptr discriminant_type,
     ACE_Array_Base<TAO::TypeCode::Case<CORBA::String_var,
-                                       CORBA::TypeCode_var> > const & cases,
+                                       CORBA::TypeCode_var>> const & cases,
     CORBA::ULong ncases,
     CORBA::Long default_index,
     char const * default_case_name,
@@ -200,9 +195,9 @@ public:
     CORBA::TypeCode_ptr concrete_base,
     ACE_Array_Base<
       TAO::TypeCode::Value_Field<CORBA::String_var,
-                                 CORBA::TypeCode_var> > const & fields,
+                                 CORBA::TypeCode_var>> const & fields,
     CORBA::ULong nfields) = 0;
-  //@}
+  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

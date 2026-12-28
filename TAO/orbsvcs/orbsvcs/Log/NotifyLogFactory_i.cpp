@@ -5,15 +5,14 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_NotifyLogFactory_i::TAO_NotifyLogFactory_i ()
-{
-}
+TAO_NotifyLogFactory_i::TAO_NotifyLogFactory_i () = default;
 
-TAO_NotifyLogFactory_i::TAO_NotifyLogFactory_i (CosNotifyChannelAdmin::EventChannelFactory_ptr ecf)
-: notify_factory_ (ecf)
+TAO_NotifyLogFactory_i::TAO_NotifyLogFactory_i (
+  CosNotifyChannelAdmin::EventChannelFactory_ptr event_channel_factory)
+  : notify_factory_ (event_channel_factory)
 {
   CosNotifyChannelAdmin::ChannelID id;
-  CosNotifyChannelAdmin::AdminID adminID = 0;
+  CosNotifyChannelAdmin::AdminID adminID {};
   CosNotification::QoSProperties initial_qos;
   CosNotification::AdminProperties initial_admin;
 
@@ -35,7 +34,7 @@ TAO_NotifyLogFactory_i::TAO_NotifyLogFactory_i (CosNotifyChannelAdmin::EventChan
   this->consumer_admin_->subscription_change (added, removed);
 
     ACE_NEW_THROW_EX (this->notifier_,
-                  TAO_NotifyLogNotification(this->event_channel_.in ()),
+                  TAO_NotifyLogNotification (this->event_channel_.in ()),
                    CORBA::NO_MEMORY ());
 }
 
@@ -50,12 +49,9 @@ TAO_NotifyLogFactory_i::activate (CORBA::ORB_ptr orb,
 {
   TAO_LogMgr_i::init (orb, poa);
 
+  PortableServer::ObjectId_var const oid = this->factory_poa_->activate_object (this);
 
-  PortableServer::ObjectId_var oid =
-    this->factory_poa_->activate_object (this);
-
-  CORBA::Object_var obj =
-    this->factory_poa_->id_to_reference (oid.in ());
+  CORBA::Object_var const obj = this->factory_poa_->id_to_reference (oid.in ());
 
   // narrow and store the result..
   this->log_mgr_ =
@@ -71,11 +67,10 @@ DsNotifyLogAdmin::NotifyLog_ptr
 TAO_NotifyLogFactory_i::create (
         DsLogAdmin::LogFullActionType full_action,
         CORBA::ULongLong max_size,
-        const DsLogAdmin::CapacityAlarmThresholdList & thresholds,
-        const CosNotification::QoSProperties & initial_qos,
-        const CosNotification::AdminProperties & initial_admin,
-        DsLogAdmin::LogId_out id_out
-      )
+        DsLogAdmin::CapacityAlarmThresholdList const & thresholds,
+        CosNotification::QoSProperties const & initial_qos,
+        CosNotification::AdminProperties const & initial_admin,
+        DsLogAdmin::LogId_out id_out)
 {
   ACE_UNUSED_ARG (initial_qos);
   ACE_UNUSED_ARG (initial_admin);
@@ -84,14 +79,13 @@ TAO_NotifyLogFactory_i::create (
                   max_size,
                   & thresholds,
                   id_out);
-  DsLogAdmin::LogId id = id_out;
+  DsLogAdmin::LogId const id = id_out;
 
 #if (TAO_HAS_MINIMUM_POA == 0)
-  DsLogAdmin::Log_var log =
+  DsLogAdmin::Log_var const log =
     this->create_log_reference (id);
 #else
-  DsLogAdmin::Log_var log =
-    this->create_log_object (id);
+  DsLogAdmin::Log_var const log = this->create_log_object (id);
 #endif
 
   // narrow to NotifyLog
@@ -109,10 +103,9 @@ TAO_NotifyLogFactory_i::create_with_id (
         DsLogAdmin::LogId id,
         DsLogAdmin::LogFullActionType full_action,
         CORBA::ULongLong max_size,
-        const DsLogAdmin::CapacityAlarmThresholdList & thresholds,
-        const CosNotification::QoSProperties & initial_qos,
-        const CosNotification::AdminProperties & initial_admin
-      )
+        DsLogAdmin::CapacityAlarmThresholdList const & thresholds,
+        CosNotification::QoSProperties const & initial_qos,
+        CosNotification::AdminProperties const & initial_admin)
 {
   ACE_UNUSED_ARG (initial_qos);
   ACE_UNUSED_ARG (initial_admin);
@@ -149,7 +142,7 @@ TAO_NotifyLogFactory_i::create_repositoryid ()
 PortableServer::ServantBase*
 TAO_NotifyLogFactory_i::create_log_servant (DsLogAdmin::LogId id)
 {
-  TAO_NotifyLog_i* notify_log_i;
+  TAO_NotifyLog_i * notify_log_i;
 
   ACE_NEW_THROW_EX (notify_log_i,
                     TAO_NotifyLog_i (this->orb_.in (),
@@ -248,12 +241,10 @@ TAO_NotifyLogFactory_i::obtain_notification_push_supplier (
 }
 
 CosEventChannelAdmin::ProxyPushSupplier_ptr
-TAO_NotifyLogFactory_i::obtain_push_supplier (
-      )
+TAO_NotifyLogFactory_i::obtain_push_supplier ()
 {
   return consumer_admin_->obtain_push_supplier ();
 }
-
 
 CosEventChannelAdmin::ProxyPullSupplier_ptr
 TAO_NotifyLogFactory_i::obtain_pull_supplier (
@@ -271,8 +262,8 @@ TAO_NotifyLogFactory_i::destroy ()
 
 //CosNotifyComm::NotifySubscribe
 void
-TAO_NotifyLogFactory_i::subscription_change (const CosNotification::EventTypeSeq& added,
-                          const CosNotification::EventTypeSeq& removed)
+TAO_NotifyLogFactory_i::subscription_change (CosNotification::EventTypeSeq const &added,
+                                             CosNotification::EventTypeSeq const &removed)
 {
   consumer_admin_->subscription_change (added, removed);
 }
@@ -284,14 +275,14 @@ TAO_NotifyLogFactory_i::get_qos ()
 }
 
 void
-TAO_NotifyLogFactory_i::set_qos (const CosNotification::QoSProperties& qos)
+TAO_NotifyLogFactory_i::set_qos (CosNotification::QoSProperties const &qos)
 {
   consumer_admin_->set_qos (qos);
 }
 
 void
-TAO_NotifyLogFactory_i::validate_qos (const CosNotification::QoSProperties& required_qos,
-                   CosNotification::NamedPropertyRangeSeq_out available_qos)
+TAO_NotifyLogFactory_i::validate_qos (CosNotification::QoSProperties const &required_qos,
+    CosNotification::NamedPropertyRangeSeq_out available_qos)
 {
   consumer_admin_->validate_qos (required_qos, available_qos);
 }

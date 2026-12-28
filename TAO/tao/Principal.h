@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Principal.h
- *
- *  The CORBA::Principal pseudo-object implementation.
- *
+ *  @file Principal.h
+ *  @brief The CORBA::Principal pseudo-object implementation.
  *  @author  Copyright 1994-1995 by Sun Microsystems Inc.
  *  @author  DOC group at Wash U and UCI.
  */
-//=============================================================================
 
 #ifndef TAO_PRINCIPAL_H
 #define TAO_PRINCIPAL_H
@@ -32,10 +26,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace CORBA
 {
   class Principal;
-  typedef Principal *Principal_ptr;
+  using Principal_ptr = Principal *;
 
-  typedef TAO_Pseudo_Var_T<Principal> Principal_var;
-  typedef TAO_Pseudo_Out_T<Principal> Principal_out;
+  using Principal_var = TAO_Pseudo_Var_T<Principal>;
+  using Principal_out = TAO_Pseudo_Out_T<Principal>;
 
   /**
    * @class Principal
@@ -52,6 +46,10 @@ namespace CORBA
   class TAO_Export Principal
   {
   public:
+    Principal (Principal const &) = delete;
+    Principal &operator= (Principal const &) = delete;
+    Principal (Principal &&) = delete;
+    Principal &operator= (Principal &&) = delete;
     // To applications, the identifier is an opaque ID.
 
     //  CORBA::SEQUENCE <CORBA::Octet> id;
@@ -59,22 +57,20 @@ namespace CORBA
 
     // @@ add "==", "<", ">" operators
 
-    // The pseudo object operations.
+    /// The pseudo object operations.
     static Principal * _duplicate (Principal *);
     static Principal * _nil ();
 
-    // = Stuff required for memory management.
     unsigned long _incr_refcount ();
     unsigned long _decr_refcount ();
 
     Principal ();
 
     // Useful for template programming.
-    typedef Principal_ptr _ptr_type;
-    typedef Principal_var _var_type;
+    using _ptr_type = Principal_ptr;
+    using _var_type = Principal_var;
 
   protected:
-    /// Destructor
     /**
      * Protected destructor to enforce proper memory management
      * through the reference counting mechanism.
@@ -82,13 +78,8 @@ namespace CORBA
     ~Principal ();
 
   private:
-    // = Prevent copying
-    Principal &operator = (const CORBA::Principal_ptr &);
-    Principal (const CORBA::Principal_ptr &);
-
-  private:
     /// Reference counter.
-    std::atomic<uint32_t> refcount_;
+    std::atomic<uint32_t> refcount_ {};
   };
 }  // End CORBA namespace
 

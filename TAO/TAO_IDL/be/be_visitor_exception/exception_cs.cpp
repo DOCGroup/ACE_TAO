@@ -1,31 +1,21 @@
-
-//=============================================================================
 /**
- *  @file    exception_cs.cpp
- *
- *  Visitor generating code for Exception in the stubs file
- *
+ *  @file exception_cs.cpp
+ *  @brief Visitor generating code for Exception in the stubs file
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "exception.h"
 #include "be_visitor_typecode/typecode_defn.h"
 
-// ***************************************************************************
 // For client stubs.
-// ***************************************************************************
 
 be_visitor_exception_cs::be_visitor_exception_cs (be_visitor_context *ctx)
   : be_visitor_exception (ctx)
 {
 }
 
-be_visitor_exception_cs::~be_visitor_exception_cs ()
-{
-}
+be_visitor_exception_cs::~be_visitor_exception_cs () = default;
 
-// Visit the Exception_Cs node and its scope.
 int be_visitor_exception_cs::visit_exception (be_exception *node)
 {
   if (node->cli_stub_gen () || node->imported ())
@@ -34,6 +24,8 @@ int be_visitor_exception_cs::visit_exception (be_exception *node)
     }
 
   TAO_OutStream *os = this->ctx_->stream ();
+  std::string const base_initializer = ": ::CORBA::UserException (\""
+    + node->repoID () + "\", \"" + node->local_name ()->get_string () + "\")";
 
   os->indent ();
 
@@ -66,12 +58,19 @@ int be_visitor_exception_cs::visit_exception (be_exception *node)
                             -1);
         }
 
-      *os << be_idt_nl
-          << ": ::CORBA::UserException ("
-          << be_idt << be_idt << be_idt_nl
-          << "\"" << node->repoID () << "\"," << be_nl
-          << "\"" << node->local_name () << "\")" << be_uidt
-          << be_uidt << be_uidt << be_uidt_nl;
+      *os << be_idt_nl;
+      if (base_initializer.length () + 2 <= be_global->max_line_length ())
+        {
+          *os << base_initializer << be_uidt_nl;
+        }
+      else
+        {
+          *os << ": ::CORBA::UserException ("
+              << be_idt << be_idt << be_idt_nl
+              << "\"" << node->repoID () << "\"," << be_nl
+              << "\"" << node->local_name () << "\")" << be_uidt
+              << be_uidt << be_uidt << be_uidt_nl;
+        }
       *os << "{" << be_idt;
 
       // Assign each individual member. We need yet another state.
@@ -96,23 +95,26 @@ int be_visitor_exception_cs::visit_exception (be_exception *node)
 
   TAO_INSERT_COMMENT (os);
 
-  // Default constructor.
   *os << node->name () << "::" << node->local_name ()
       << " ()" << be_idt_nl;
-  *os << ": ::CORBA::UserException (" << be_idt << be_idt << be_idt_nl
-      << "\"" << node->repoID () << "\"," << be_nl
-      << "\"" << node->local_name () << "\")" << be_uidt
-      << be_uidt << be_uidt << be_uidt_nl;
+  if (base_initializer.length () + 2 <= be_global->max_line_length ())
+    {
+      *os << base_initializer << be_uidt_nl;
+    }
+  else
+    {
+      *os << ": ::CORBA::UserException (" << be_idt << be_idt << be_idt_nl
+          << "\"" << node->repoID () << "\"," << be_nl
+          << "\"" << node->local_name () << "\")" << be_uidt
+          << be_uidt << be_uidt << be_uidt_nl;
+    }
   *os << "{" << be_nl;
   *os << "}" << be_nl_2;
 
-  // Copy constructor.
   *os << node->name () << "::" << node->local_name () << " (const ::"
       << node->name () << " &_tao_excp)" << be_idt_nl;
-  *os << ": ::CORBA::UserException (" << be_idt << be_idt << be_idt_nl
-      << "_tao_excp._rep_id ()," << be_nl
-      << "_tao_excp._name ())" << be_uidt
-      << be_uidt << be_uidt << be_uidt_nl;
+  *os << ": ::CORBA::UserException (_tao_excp._rep_id (), _tao_excp._name ())"
+      << be_uidt_nl;
   *os << "{";
 
   ctx = *this->ctx_;
@@ -137,7 +139,6 @@ int be_visitor_exception_cs::visit_exception (be_exception *node)
   *os << be_uidt_nl
       << "}" << be_nl_2;
 
-  // Assignment operator.
   *os << node->name () << "&" << be_nl;
   *os << node->name () << "::operator= (const ::"
       << node->name () << " &_tao_excp)" << be_nl
@@ -183,11 +184,11 @@ int be_visitor_exception_cs::visit_exception (be_exception *node)
   *os << "}" << be_nl_2;
 
   // Const downcast method.
-  *os << "const " << node->name () << " *" << be_nl;
+  *os << node->name () << " const *" << be_nl;
   *os << node->name () << "::_downcast (::CORBA::Exception const *_tao_excp)"
       << be_nl;
   *os << "{" << be_idt_nl;
-  *os << "return dynamic_cast<const " << node->local_name ()
+  *os << "return dynamic_cast<" << node->local_name () << " const"
       << " *> (_tao_excp);" << be_uidt_nl;
   *os << "}" << be_nl_2;
 
@@ -264,9 +265,10 @@ int be_visitor_exception_cs::visit_exception (be_exception *node)
       *os << "}" << be_nl_2;
     }
 
-  if ((ACE_OS::strcmp (node->full_name (), "CORBA::InvalidPolicies") == 0) ||
-      (ACE_OS::strcmp (node->full_name (), "CORBA::PolicyError") == 0))
+  if (node->full_name () == "CORBA::InvalidPolicies"
+      || node->full_name () == "CORBA::PolicyError")
     {
+      // ACE_ERROR_RETURN also passes its return value as an int status, so use 0 for this pointer return.
       *os << "// TAO extension - the virtual _type method." << be_nl
           << "::CORBA::TypeCode_ptr " << node->name ()
           << "::_tao_type () const" << be_nl
@@ -276,9 +278,7 @@ int be_visitor_exception_cs::visit_exception (be_exception *node)
           << "\"AnyTypeCode_Adapter\");" << be_uidt_nl
           << "if (!adapter)" << be_idt_nl
           << "{" << be_idt_nl
-          // FUZZ: disable check_for_ace_log_categories
-          << "TAOLIB_ERROR_RETURN ((LM_ERROR," << be_idt_nl
-          // FUZZ: enable check_for_ace_log_categories
+          << "ACE_ERROR_RETURN ((LM_ERROR," << be_idt_nl
           << "ACE_TEXT (\"TAO \")," << be_nl
           << "ACE_TEXT (\"Unable to find the \")" << be_nl
           << "ACE_TEXT (\"AnyTypeCode Adapter instance\")), 0);" << be_uidt << be_uidt_nl
@@ -294,8 +294,8 @@ int be_visitor_exception_cs::visit_exception (be_exception *node)
       *os << be_nl_2;
     }
 
-  if ((ACE_OS::strcmp (node->full_name (), "CORBA::InvalidPolicies") != 0) &&
-      (ACE_OS::strcmp (node->full_name (), "CORBA::PolicyError") != 0))
+  if (node->full_name () != "CORBA::InvalidPolicies"
+      && node->full_name () != "CORBA::PolicyError")
     {
       if (be_global->tc_support ())
         {

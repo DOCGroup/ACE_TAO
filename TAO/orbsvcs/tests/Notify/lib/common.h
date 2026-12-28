@@ -1,13 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   common.h
- *
- * A couple of useful functions
- *
+ *  @file common.h
+ * @brief A couple of useful functions
  *  @author Chad Elliott <elliott_c@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_COMMON_H
 #define TAO_COMMON_H
@@ -22,9 +17,8 @@
 
 #include "orbsvcs/CosNotifyChannelAdminS.h"
 
-
 TAO_NOTIFY_TEST_Export
-const char* Any_String (const CORBA::Any& any);
+char const *Any_String (CORBA::Any const & any);
 
 #include /**/ "ace/post.h"
 #endif /* TAO_COMMON_H */

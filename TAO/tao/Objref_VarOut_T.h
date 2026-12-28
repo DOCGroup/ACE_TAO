@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Objref_VarOut_T.h
- *
+ *  @file Objref_VarOut_T.h
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef TAO_OBJREF_VAROUT_T_H
 #define TAO_OBJREF_VAROUT_T_H
@@ -49,22 +44,22 @@ class TAO_Objref_Var_T : private TAO_Base_var
 public:
   TAO_Objref_Var_T ();
   TAO_Objref_Var_T (T * p) : ptr_ (p) {}
-  TAO_Objref_Var_T (const TAO_Objref_Var_T<T> &);
+  TAO_Objref_Var_T (TAO_Objref_Var_T<T> const &);
   ~TAO_Objref_Var_T ();
 
   TAO_Objref_Var_T<T> & operator= (T *);
-  TAO_Objref_Var_T<T> & operator= (const TAO_Objref_Var_T<T> &);
+  TAO_Objref_Var_T<T> & operator= (TAO_Objref_Var_T<T> const &);
   T * operator-> () const;
 
   /// Cast operators.
   operator T * const & () const;
   operator T *& ();
 
-  typedef T     _obj_type;
-  typedef T *   _in_type;
-  typedef T *&  _inout_type;
-  typedef T *&  _out_type;
-  typedef T *   _retn_type;
+  using _obj_type = T;
+  using _in_type = T *;
+  using _inout_type = T *&;
+  using _out_type = T *&;
+  using _retn_type = T *;
 
   _in_type      in () const;
   _inout_type   inout ();
@@ -96,11 +91,11 @@ class TAO_Objref_Out_T
 public:
   TAO_Objref_Out_T (T *&p);
   TAO_Objref_Out_T (TAO_Objref_Var_T<T> &p);
-  TAO_Objref_Out_T (const TAO_Objref_Out_T<T> &p);
+  TAO_Objref_Out_T (TAO_Objref_Out_T<T> const &p);
 
   TAO_Objref_Out_T &operator= (T *p);
-  TAO_Objref_Out_T &operator= (const TAO_Objref_Out_T<T> &p);
-  TAO_Objref_Out_T &operator= (const TAO_Objref_Var_T<T> &p);
+  TAO_Objref_Out_T &operator= (TAO_Objref_Out_T<T> const &p);
+  TAO_Objref_Out_T &operator= (TAO_Objref_Var_T<T> const &p);
 
   /// Cast operator.
   operator T *& ();

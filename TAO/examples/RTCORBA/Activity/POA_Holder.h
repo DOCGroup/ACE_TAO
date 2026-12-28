@@ -1,13 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
  *  @file POA_Holder.h
- *
- *  A helper to hold options for creating a POA.
- *
+ *  @brief A helper to hold options for creating a POA.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef POA_HOLDER_H
 #define POA_HOLDER_H
 
@@ -24,10 +19,16 @@
 class POA_Holder
 {
  public:
-  /// Constructor
   POA_Holder ();
+  POA_Holder (POA_Holder const &) = delete;
+  POA_Holder (POA_Holder &&) = delete;
+  POA_Holder &operator= (POA_Holder const &) = delete;
+  POA_Holder &operator= (POA_Holder &&) = delete;
 
-  /// The arg_shifter options are read in the following manner: -POA <name> -PriorityModel <CLIENT|SERVER> <priority> -Lanes <count> (-Lane <priority> ,<static_threads> <dynamic_threads>)* -Bands <count> (-Band <low> <high>)*
+  /// Read -POA name first. The remaining options may appear in any order:
+  /// -PriorityModel CLIENT or SERVER priority, -Lanes count followed by that
+  /// many -Lane priority static_threads dynamic_threads entries, and
+  /// -Bands count followed by that many -Band low high entries.
   int init (ACE_Arg_Shifter& arg_shifter);
 
   /// Activate the new POA using the parameters initialized before.
@@ -37,12 +38,14 @@ class POA_Holder
   /// Cleanup.
   PortableServer::POA_var poa_;
 
-  /// = POA create options.
+  /// @name POA creation options
+  /// @{
   ACE_CString POA_name_;
   RTCORBA::PriorityModel priority_model_;
-  RTCORBA::Priority server_priority_;
+  RTCORBA::Priority server_priority_ {};
   RTCORBA::ThreadpoolLanes lanes_;
   RTCORBA::PriorityBands bands_;
+  /// @}
 };
 
 #endif /* POA_HOLDER_H */

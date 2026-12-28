@@ -1,16 +1,12 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    ACE_Init_Test_StdAfx.h
+ *  @file ACE_Init_Test_StdAfx.h
  *
- *  stdafx.h : include file for standard system include files,
+ *  @brief stdafx.h : include file for standard system include files,
  *  or project specific include files that are used frequently, but
  *  are changed infrequently
  *
  *  @author Steve Huston <shuston@riverace.com>
  */
-//=============================================================================
 
 #ifndef AFX_STDAFX_H__64FDCA02_F7F9_11D2_89B6_00A024CC68DB__INCLUDED_
 #define AFX_STDAFX_H__64FDCA02_F7F9_11D2_89B6_00A024CC68DB__INCLUDED_

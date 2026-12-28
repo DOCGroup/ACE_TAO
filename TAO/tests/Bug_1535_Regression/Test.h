@@ -1,4 +1,3 @@
-
 #ifndef HELLO_H
 #define HELLO_H
 #include /**/ "ace/pre.h"
@@ -11,11 +10,17 @@ class Hello
 {
 public:
   Hello (PortableServer::POA_ptr poa);
+  Hello (Hello const &) = delete;
+  Hello &operator= (Hello const &) = delete;
+  Hello (Hello &&) = delete;
+  Hello &operator= (Hello &&) = delete;
 
-  // = The skeleton methods
-  virtual void print_hello_world ();
+  /// @name Skeleton methods
+  /// @{
+  void print_hello_world () override;
 
-  PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
+  /// @}
 
 private:
   PortableServer::POA_var poa_;

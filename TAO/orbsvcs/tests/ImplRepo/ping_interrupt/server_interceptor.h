@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #ifndef TAO_SERVER_INTERCEPTOR_H
 #define TAO_SERVER_INTERCEPTOR_H
 
@@ -25,25 +24,28 @@ class Ping_Death_Request_Interceptor
 public:
   // cotr.
   Ping_Death_Request_Interceptor (int *counter);
-
   // dotr.
-  ~Ping_Death_Request_Interceptor ();
+  ~Ping_Death_Request_Interceptor () override = default;
+  Ping_Death_Request_Interceptor (Ping_Death_Request_Interceptor const &) = delete;
+  Ping_Death_Request_Interceptor (Ping_Death_Request_Interceptor &&) = delete;
+  Ping_Death_Request_Interceptor &operator= (Ping_Death_Request_Interceptor const &) = delete;
+  Ping_Death_Request_Interceptor &operator= (Ping_Death_Request_Interceptor &&) = delete;
   void set_poa (PortableServer::POA_ptr poa);
 
-  // Canonical name of the interceptor.
-  virtual char * name ();
+  /// Canonical name of the interceptor.
+  char * name () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual void receive_request (PortableInterceptor::ServerRequestInfo_ptr ri);
+  void receive_request (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  virtual void receive_request_service_contexts (PortableInterceptor::ServerRequestInfo_ptr);
+  void receive_request_service_contexts (PortableInterceptor::ServerRequestInfo_ptr) override;
 
-  virtual void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri);
+  void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  virtual void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri);
+  void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  virtual void send_other (PortableInterceptor::ServerRequestInfo_ptr);
+  void send_other (PortableInterceptor::ServerRequestInfo_ptr) override;
 
 private:
   const char *myname_;

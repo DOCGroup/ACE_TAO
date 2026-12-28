@@ -1,23 +1,17 @@
-
-//=============================================================================
 /**
- *  @file    native_ch.cpp
- *
- *  Visitor generating code for Native in the client header
- *
+ *  @file native_ch.cpp
+ *  @brief Visitor generating code for Native in the client header
  *  @author Johnny Willemsen
  */
-//=============================================================================
 
 #include "native.h"
 #include "be_visitor_typecode/typecode_decl.h"
 #include "global_extern.h"
-#include <cstring>
 
-// ********************************************************************
+#include <string>
+
 // Visitor implementation for the Native type
 // This one for the client header file
-// ********************************************************************
 
 be_visitor_native_ch::be_visitor_native_ch (be_visitor_context *ctx)
   : be_visitor_scope (ctx)
@@ -33,54 +27,48 @@ be_visitor_native_ch::visit_native (be_native *node)
       return 0;
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
-  const char *node_name = node->full_name ();
+  std::string const node_name = node->full_name ();
 
-  if (ACE_OS::strcmp (node_name, "PortableServer::ServantLocator::Cookie") == 0)
+  if (node_name == "PortableServer::ServantLocator::Cookie")
     {
-      *os << "typedef void *Cookie;" << be_nl;
+      *os << "using Cookie = void *;" << be_nl;
     }
-  else if (ACE_OS::strcmp (node_name, "CORBA::VoidData") == 0)
+  else if (node_name == "CORBA::VoidData")
     {
-      *os << "typedef void *VoidData;" << be_nl;
+      *os << "using VoidData = void *;" << be_nl;
     }
   else if (idl_global->dcps_support_zero_copy_read ()
-           && 0 == ACE_OS::strcmp (node->full_name (),"DDS::SampleInfoSeq"))
+           && node_name == "DDS::SampleInfoSeq")
     {
       // DDS/DCPS zero-copy read sequence type support.
       *os << be_nl_2
-          << "typedef ::TAO::DCPS::ZeroCopyInfoSeq< "
+          << "using SampleInfoSeq = ::TAO::DCPS::ZeroCopyInfoSeq< "
           << "SampleInfo"
-          << ", DCPS_ZERO_COPY_SEQ_DEFAULT_SIZE> "
-          << "SampleInfo"
-          << "Seq;" << be_nl;
+          << ", DCPS_ZERO_COPY_SEQ_DEFAULT_SIZE>;" << be_nl;
     }
   else if (idl_global->dcps_support_zero_copy_read ())
     {
       // DDS/DCPS zero-copy read sequence type support.
 
       // strip  the "Seq" ending to get the sample's name
-      const size_t max_name_length = 2000;
-      const size_t node_name_length = std::strlen (node_name);
+      constexpr size_t max_name_length = 2000;
+      size_t const node_name_length = node_name.size ();
       if (node_name_length >= max_name_length ||
           node_name_length <= 3)
         {
           return -1;
         }
-      char sample_name[max_name_length];
-      // Copy node_name into sample_name and shorten to remove Seq suffix
-      std::strcpy (sample_name, node_name);
-      sample_name[node_name_length - 3] = '\0';
+      std::string const sample_name =
+        node_name.substr (0, node_name_length - 3);
 
       *os << be_nl_2
-          << "typedef ::TAO::DCPS::ZeroCopyDataSeq< "
+          << "using " << node->local_name () << " = ::TAO::DCPS::ZeroCopyDataSeq< "
           << sample_name
-          << ", DCPS_ZERO_COPY_SEQ_DEFAULT_SIZE> "
-          << node->local_name ()
-          << ";" << be_nl;
+          << ", DCPS_ZERO_COPY_SEQ_DEFAULT_SIZE>;" << be_nl;
     }
 
   node->cli_hdr_gen (true);

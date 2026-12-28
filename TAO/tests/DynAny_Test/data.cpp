@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    data.cpp
- *
- *  Implementation file for the class containing test constants.
- *
+ *  @file data.cpp
+ *  @brief Implementation file for the class containing test constants.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "data.h"
 #include "tao/AnyTypeCode/TypeCode.h"
@@ -69,7 +64,6 @@ Data::Data (CORBA::ORB_var orb)
       CORBA::Object_var obj =
         this->orb_->resolve_initial_references ("RootPOA");
 
-
       if (CORBA::is_nil (obj.in ()))
         {
           ACE_ERROR ((LM_ERROR,
@@ -80,11 +74,9 @@ Data::Data (CORBA::ORB_var orb)
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (obj.in ());
 
-
       // Generate values for the member variables.
      this->m_objref1 =
         root_poa->create_reference ("foo");
-
 
       this->m_objref2 =
         root_poa->create_reference ("foo");
@@ -92,7 +84,7 @@ Data::Data (CORBA::ORB_var orb)
       // Clean up after the POA
       root_poa->destroy (true, true);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception in ORB/POA init\n");
     }

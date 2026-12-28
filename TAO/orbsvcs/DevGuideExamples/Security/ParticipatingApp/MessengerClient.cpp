@@ -1,5 +1,3 @@
-/* -*- C++ -*-  */
-
 #include "orbsvcs/SecurityC.h"
 #include "MessengerC.h"
 #include "ace/Get_Opt.h"
@@ -34,12 +32,12 @@ static Resource_Factory "-ORBProtocolFactory SSLIOP_Factory"
 ---------------------------------------
 #endif
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://Messenger.ior");
+ACE_TCHAR const * ior = ACE_TEXT ("file://Messenger.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -55,28 +53,27 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "usage:  %s "
                            "-k <ior> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
   return 0;
 }
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
-    CORBA::ORB_var orb =
-      CORBA::ORB_init( argc, argv );
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
     CORBA::Object_var obj =
       orb->string_to_object( ior );
 
-    Messenger_var messenger =
-      Messenger::_narrow( obj.in() );
+    Messenger_var const messenger = Messenger::_narrow( obj.in() );
 
     CORBA::String_var message =
       CORBA::string_dup( "Terminating messenger service!" );
@@ -85,23 +82,23 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              "New Directive",
                              message.inout() );
 
-    messenger->shutdown("Chief of Security");
+    messenger->shutdown ("Chief of Security");
 
     Security::QOP qop =
       Security::SecQOPIntegrityAndConfidentiality;
 
-    CORBA::Any want_protection;
+    CORBA::Any want_protection {};
     want_protection <<= qop;
 
     CORBA::Policy_var policy =
       orb->create_policy (Security::SecQOPPolicy,
                           want_protection);
 
-    Security::EstablishTrust establish_trust;
-    establish_trust.trust_in_client = 0;
-    establish_trust.trust_in_target = 1;
+    Security::EstablishTrust establish_trust {};
+    establish_trust.trust_in_client = false;
+    establish_trust.trust_in_target = true;
 
-    CORBA::Any want_trust;
+    CORBA::Any want_trust {};
     want_trust <<= establish_trust;
 
     CORBA::Policy_var policy2 =
@@ -134,13 +131,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     messenger2->shutdown("Chief of Security");
 
-    orb->destroy();
+    orb->destroy ();
   }
-  catch(const CORBA::Exception& ex)
-  {
-    ex._tao_print_exception("Client: main block");
-    return 1;
-  }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception ("Client: main block");
+      return 1;
+    }
 
   return 0;
 }

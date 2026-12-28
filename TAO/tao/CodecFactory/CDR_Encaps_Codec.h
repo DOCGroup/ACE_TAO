@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file CDR_Encaps_Codec.h
- *
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 #ifndef TAO_CDR_ENCAPS_CODEC_H
 #define TAO_CDR_ENCAPS_CODEC_H
 
@@ -46,7 +40,7 @@ class TAO_CDR_Encaps_Codec
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
+  TAO_CDR_Encaps_Codec () = delete;
   TAO_CDR_Encaps_Codec (CORBA::Octet major,
                         CORBA::Octet minor,
                         TAO_ORB_Core * orb_core,
@@ -55,28 +49,32 @@ public:
 
   /// Encode the given data, including the TypeCode, into an octet
   /// sequence.
-  virtual CORBA::OctetSeq * encode (const CORBA::Any & data);
+  CORBA::OctetSeq * encode (CORBA::Any const& data) override;
 
   /// Extract the TypeCode and the value from the octet sequence and
   /// place them into an Any.
-  virtual CORBA::Any * decode (const CORBA::OctetSeq & data);
+  CORBA::Any * decode (CORBA::OctetSeq const& data) override;
 
   /// Encode the given data, excluding the TypeCode, into an octet
   /// sequence.
-  virtual CORBA::OctetSeq * encode_value (const CORBA::Any & data);
+  CORBA::OctetSeq * encode_value (CORBA::Any const& data) override;
 
   /// Extract the value from the octet sequence, based on the given
   /// TypeCode,  and place it into an Any.
-  virtual CORBA::Any * decode_value (const CORBA::OctetSeq & data,
-                                     CORBA::TypeCode_ptr tc);
+  CORBA::Any * decode_value (CORBA::OctetSeq const& data,
+                             CORBA::TypeCode_ptr tc) override;
+
+  TAO_CDR_Encaps_Codec (TAO_CDR_Encaps_Codec const &) = delete;
+  TAO_CDR_Encaps_Codec &operator= (TAO_CDR_Encaps_Codec const &) = delete;
+  TAO_CDR_Encaps_Codec (TAO_CDR_Encaps_Codec &&) = delete;
+  TAO_CDR_Encaps_Codec &operator= (TAO_CDR_Encaps_Codec &&) = delete;
 
 protected:
-  /// Destructor.
   /**
    * Only allow this class to be instantiated on the heap since it is
    * reference counted.
    */
-  virtual ~TAO_CDR_Encaps_Codec ();
+  ~TAO_CDR_Encaps_Codec () override;
 
   /// Verify that it is possible to encode the given data using this
   /// Codec.
@@ -85,11 +83,7 @@ protected:
    * that isn't supported for the version of GIOP associated with this
    * Codec.
    */
-  void check_type_for_encoding (const CORBA::Any & data);
-
-private:
-  TAO_CDR_Encaps_Codec (const TAO_CDR_Encaps_Codec &) = delete;
-  void operator= (const TAO_CDR_Encaps_Codec &) = delete;
+  void check_type_for_encoding (CORBA::Any const& data) const;
 
 private:
   /// The major GIOP version associated with this Codec.
@@ -98,15 +92,14 @@ private:
   /// The minor GIOP version associated with this Codec.
   CORBA::Octet const minor_;
 
-  /// The ORB Core to be used when decoding values from a CDR
-  /// encapsulation.
+  /// Borrowed ORB Core used when decoding values from a CDR encapsulation.
   TAO_ORB_Core * const orb_core_;
 
-  /// Char codeset translator
-  TAO_Codeset_Translator_Base * char_translator_;
+  /// Borrowed char codeset translator; owned by the ORB codeset manager.
+  TAO_Codeset_Translator_Base * const char_translator_;
 
-  /// WChar codeset translator
-  TAO_Codeset_Translator_Base * wchar_translator_;
+  /// Borrowed wchar codeset translator; owned by the ORB codeset manager.
+  TAO_Codeset_Translator_Base * const wchar_translator_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -1,4 +1,5 @@
 #include "websvcs/lib/URL_Addr.h"
+#include <iterator>
 #include "ace/Log_Msg.h"
 
 
@@ -44,10 +45,8 @@ int ACE_TMAIN (int, ACE_TCHAR*[])
 
 void test_http_addr ()
 {
-  static const ACE_TCHAR *addresses[] = {
-    HTTP_TEST_ARRAY
-  };
-  static int naddresses = sizeof(addresses)/sizeof(addresses[0]);
+  static ACE_TCHAR const * const addresses[] = { HTTP_TEST_ARRAY };
+  static int naddresses = std::size (addresses);
   for (int i = 0; i < naddresses; ++i)
     {
       ACE_HTTP_Addr addr;
@@ -61,7 +60,7 @@ void test_http_addr ()
         }
 
       ACE_TCHAR buffer[BUFSIZ];
-      if (addr.addr_to_string (buffer, BUFSIZ, i%2) == 0)
+      if (addr.addr_to_string (buffer, BUFSIZ, i % 2) == 0)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "HTTP[%d]\n"
@@ -84,10 +83,8 @@ void test_http_addr ()
 
 void test_ftp_addr ()
 {
-  static const ACE_TCHAR *addresses[] = {
-    FTP_TEST_ARRAY
-  };
-  static int naddresses = sizeof(addresses)/sizeof(addresses[0]);
+  static ACE_TCHAR const * const addresses[] = { FTP_TEST_ARRAY };
+  static int naddresses = std::size (addresses);
   for (int i = 0; i < naddresses; ++i)
     {
       ACE_FTP_Addr addr;
@@ -101,7 +98,7 @@ void test_ftp_addr ()
         }
 
       ACE_TCHAR buffer[BUFSIZ];
-      if (addr.addr_to_string (buffer, BUFSIZ, i%2) == 0)
+      if (addr.addr_to_string (buffer, BUFSIZ, i % 2) == 0)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "FTP[%d]\n"
@@ -124,10 +121,8 @@ void test_ftp_addr ()
 
 void test_mailto_addr ()
 {
-  static const ACE_TCHAR *addresses[] = {
-    MAILTO_TEST_ARRAY
-  };
-  static int naddresses = sizeof(addresses)/sizeof(addresses[0]);
+  static ACE_TCHAR const * const addresses[] = { MAILTO_TEST_ARRAY };
+  static int naddresses = std::size (addresses);
   for (int i = 0; i < naddresses; ++i)
     {
       ACE_Mailto_Addr addr;
@@ -141,7 +136,7 @@ void test_mailto_addr ()
         }
 
       ACE_TCHAR buffer[BUFSIZ];
-      if (addr.addr_to_string (buffer, BUFSIZ, i%2) == 0)
+      if (addr.addr_to_string (buffer, BUFSIZ, i % 2) == 0)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Mailto[%d]\n"
@@ -164,13 +159,8 @@ void test_mailto_addr ()
 
 void test_url_addr ()
 {
-  static const ACE_TCHAR *addresses[] = {
-    HTTP_TEST_ARRAY,
-    FTP_TEST_ARRAY,
-    MAILTO_TEST_ARRAY,
-    URL_TEST_ARRAY
-  };
-  static int naddresses = sizeof(addresses)/sizeof(addresses[0]);
+  static ACE_TCHAR const * const addresses[] = { HTTP_TEST_ARRAY, FTP_TEST_ARRAY, MAILTO_TEST_ARRAY, URL_TEST_ARRAY };
+  static int naddresses = std::size (addresses);
   for (int i = 0; i < naddresses; ++i)
     {
       ACE_URL_Addr* addr =
@@ -185,7 +175,7 @@ void test_url_addr ()
         }
 
       ACE_TCHAR buffer[BUFSIZ];
-      if (addr->addr_to_string (buffer, BUFSIZ, i%2) == 0)
+      if (addr->addr_to_string (buffer, BUFSIZ, i % 2) == 0)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "URL[%d]\n"

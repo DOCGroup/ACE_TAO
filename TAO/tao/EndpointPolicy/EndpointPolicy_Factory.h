@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file EndpointPolicy_Factory.h
- *
  * @author  Yan Dai <dai_y@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef TAO_ENDPOINTPOLICY_FACTORY_H
 #define TAO_ENDPOINTPOLICY_FACTORY_H
@@ -32,7 +26,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Forward declarations.
 class TAO_ORB_Core;
 
 /// Policy factory for the endpoint policies.
@@ -41,10 +34,15 @@ class TAO_EndpointPolicy_Export TAO_EndpointPolicy_Factory
     public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_EndpointPolicy_Factory () = delete;
+  TAO_EndpointPolicy_Factory (TAO_EndpointPolicy_Factory const &) = delete;
+  TAO_EndpointPolicy_Factory &operator= (TAO_EndpointPolicy_Factory const &) = delete;
+  TAO_EndpointPolicy_Factory (TAO_EndpointPolicy_Factory &&) = delete;
+  TAO_EndpointPolicy_Factory &operator= (TAO_EndpointPolicy_Factory &&) = delete;
   TAO_EndpointPolicy_Factory (TAO_ORB_Core * orb_core);
 
-  virtual CORBA::Policy_ptr create_policy (CORBA::PolicyType type,
-                                           const CORBA::Any & value);
+  CORBA::Policy_ptr create_policy (CORBA::PolicyType type, CORBA::Any const& value) override;
+
 private:
   TAO_ORB_Core * orb_core_;
 };

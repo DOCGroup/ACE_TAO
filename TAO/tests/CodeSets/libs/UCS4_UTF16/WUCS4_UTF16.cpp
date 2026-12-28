@@ -1,22 +1,14 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    WUCS4_UTF16.cpp
+ *  @file WUCS4_UTF16.cpp
  *
- *  Defines the arrays required to convert between UCS-4 a 4 byte wide char
+ *  @brief Defines the arrays required to convert between UCS-4 a 4 byte wide char
  *  codeset, and UCS-16, aka unicode, a 2-byte codeset.
  *
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
-
 
 #include "WUCS4_UTF16.h"
 #include "ace/OS_Memory.h"
-
-// ****************************************************************
-
 
 // @@ TODO: Find a better home for these definition
 // Note: unlike the UNICODE standard we define these as
@@ -26,7 +18,7 @@
 //         in the range)
 // Note the use of unsigned short for UTF-16 codepoints.  wchar_t may
 // by four bytes
-typedef ACE_CDR::UShort ACE_UTF16_T;
+using ACE_UTF16_T = ACE_CDR::UShort;
 static const size_t ACE_UTF16_CODEPOINT_SIZE = sizeof(ACE_UTF16_T);
 
 // surrogate high           1101.10HH.HHHH.HHHH
@@ -59,25 +51,20 @@ static const unsigned short ACE_UNICODE_BOM_CORRECT = 0xFEFFU;
 static const unsigned short ACE_UNICODE_BOM_SWAPPED = 0xFFFEU;
 
 /////////////////////////////////////////////////////
-// Static inline routines to simplify conversion code
-// @@ should be in anonymous namespace when ACE allows it
-//    or better yet, there should be a UTF-16 support thingie(technical term)
-//    that provides these methods.
-// Performance: depends on compiler inlining + optimization for performance
+// Static helpers for UTF-16 conversion.
 
 /// load next two bytes from buffer into a short. Byte swapping as necessary
 static
-//ACE_INLINE
 ACE_UTF16_T
-load_raw_wchar (const char * buffer, size_t & pos, int do_byte_swap)
+load_raw_wchar (char const * buffer, size_t & pos, int do_byte_swap)
 {
   // need a two byte object to load the UTF16 2 byte codepoint
-  ACE_UTF16_T utf16_char = * reinterpret_cast<ACE_UTF16_T const *> (&buffer[pos*ACE_UTF16_CODEPOINT_SIZE]);
+  ACE_UTF16_T utf16_char = *reinterpret_cast<ACE_UTF16_T const *> (&buffer[pos * ACE_UTF16_CODEPOINT_SIZE]);
 #if ! defined (ACE_DISABLE_SWAP_ON_READ)
   if (do_byte_swap)
     {
       ACE_CDR::swap_2 (
-        &buffer[pos*ACE_UTF16_CODEPOINT_SIZE],
+        &buffer[pos * ACE_UTF16_CODEPOINT_SIZE],
         reinterpret_cast<char *> (&utf16_char));
     }
 #endif
@@ -87,7 +74,6 @@ load_raw_wchar (const char * buffer, size_t & pos, int do_byte_swap)
 
 /// convert UTF-16 surrogate pair to wchar_t
 static
-//ACE_INLINE
 ACE_CDR::WChar
 convert_surrogate_pair (ACE_UTF16_T high, ACE_UTF16_T low)
 {
@@ -100,9 +86,8 @@ convert_surrogate_pair (ACE_UTF16_T high, ACE_UTF16_T low)
 /// converts surrogate pairs
 /// substitutes SUBSTITUTE_CHAR for bad encoding
 static
-//ACE_INLINE
 ACE_CDR::WChar
-load_wchar (const char * buffer, size_t & pos, size_t length, int do_byte_swap)
+load_wchar (char const * buffer, size_t & pos, size_t length, int do_byte_swap)
 {
   ACE_CDR::WChar rc = ACE_UNICODE_SUBSTITUTE_CHARACTER;
   if (pos < length)
@@ -117,23 +102,22 @@ load_wchar (const char * buffer, size_t & pos, size_t length, int do_byte_swap)
             {
               // expecting high surrogate
               if (rc < ACE_UTF16_SURROGATE_HIGH_END)
-              {
-                ACE_UTF16_T low = load_raw_wchar (buffer, pos, do_byte_swap);
-                if (low >= ACE_UTF16_SURROGATE_LOW_BEGIN
-                  && low < ACE_UTF16_SURROGATE_LOW_END)
-                  {
-                    rc = convert_surrogate_pair (
-                      static_cast<ACE_UTF16_T> (rc), low);
-                  }
-                else
-                  {
-                    rc = ACE_UNICODE_SUBSTITUTE_CHARACTER;
-                  }
-              }
+                {
+                  ACE_UTF16_T const low = load_raw_wchar (buffer, pos, do_byte_swap);
+                  if (low >= ACE_UTF16_SURROGATE_LOW_BEGIN
+                      && low < ACE_UTF16_SURROGATE_LOW_END)
+                    {
+                      rc = convert_surrogate_pair (static_cast<ACE_UTF16_T> (rc), low);
+                    }
+                  else
+                    {
+                      rc = ACE_UNICODE_SUBSTITUTE_CHARACTER;
+                    }
+                }
               else
-              {
-                rc = ACE_UNICODE_SUBSTITUTE_CHARACTER;
-              }
+                {
+                  rc = ACE_UNICODE_SUBSTITUTE_CHARACTER;
+                }
             }
           else
             {
@@ -145,7 +129,6 @@ load_wchar (const char * buffer, size_t & pos, size_t length, int do_byte_swap)
 }
 
 static
-//ACE_INLINE
 size_t encode_utf16 (ACE_UTF16_T * buffer, ACE_CDR::WChar value)
 {
   buffer[0] = static_cast<ACE_UTF16_T> (value);
@@ -157,7 +140,7 @@ size_t encode_utf16 (ACE_UTF16_T * buffer, ACE_CDR::WChar value)
   // test that has to run on machines with 4 byte wchars, this cast
   // avoids compile time issues of comparing a value that starts out
   // as a short with a constant that is too big for a short.
-  unsigned long ul_value = static_cast<unsigned long>(value);
+  unsigned long const ul_value = static_cast<unsigned long> (value);
   if (value >= ACE_UTF16_SURROGATE_HIGH_BEGIN)
     {
       if (value < ACE_UTF16_SURROGATE_LOW_END)
@@ -172,7 +155,7 @@ size_t encode_utf16 (ACE_UTF16_T * buffer, ACE_CDR::WChar value)
             }
           else
             {
-              ACE_CDR::WChar offset = static_cast<ACE_CDR::WChar> (value - ACE_UTF16_SURROGATE_OFFSET);
+              ACE_CDR::WChar const offset = static_cast<ACE_CDR::WChar> (value - ACE_UTF16_SURROGATE_OFFSET);
               buffer[0] = (offset >> ACE_UTF16_SURROGATE_HIGH_SHIFT)
                 + ACE_UTF16_SURROGATE_HIGH_BEGIN;
               buffer[1] = (offset & ACE_UTF16_SURROGATE_LOW_MASK)
@@ -188,14 +171,14 @@ size_t encode_utf16 (ACE_UTF16_T * buffer, ACE_CDR::WChar value)
 /// to UTF-16 surrogate pairs
 static
 size_t count_potential_surrogates (
-    const ACE_CDR::WChar *buffer,
+    ACE_CDR::WChar const *buffer,
     ACE_CDR::ULong len)
 {
-  size_t count = 0;
+  size_t count {};
   for (size_t i = 0; i < len; ++i)
     {
       // see comments above in encode_utf16().
-      unsigned long ul_value = static_cast<unsigned long>(buffer[i]);
+      unsigned long const ul_value = static_cast<unsigned long> (buffer[i]);
       if (ul_value >= ACE_UTF16_RAW_END &&
           ul_value < ACE_UTF16_END)
         {
@@ -205,17 +188,12 @@ size_t count_potential_surrogates (
   return count;
 }
 
-
 /////////////////////////////
 // WUCS4_UTF16 implementation
 
-WUCS4_UTF16::WUCS4_UTF16 ()
-{
-}
+WUCS4_UTF16::WUCS4_UTF16 () = default;
 
-WUCS4_UTF16::~WUCS4_UTF16 ()
-{
-}
+WUCS4_UTF16::~WUCS4_UTF16 () = default;
 
 // = Documented in $ACE_ROOT/ace/CDR_Stream.h
 ACE_CDR::Boolean
@@ -224,18 +202,18 @@ WUCS4_UTF16::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
   if (static_cast<ACE_CDR::Short> (this->major_version(cdr)) == 1
       && static_cast<ACE_CDR::Short> (this->minor_version(cdr)) > 1)
     {
-      ACE_CDR::Octet len;
+      ACE_CDR::Octet len {};
       if (! this->read_1 (cdr, &len))
         {
-          return 0;
+          return false;
         }
 
-      int old_bo = cdr.byte_order();
+      int const old_bo = cdr.byte_order();
 
-      ACE_UTF16_T sx = 0;
-      if (! this->read_2 (cdr,&sx))
+      ACE_UTF16_T sx {};
+      if (!this->read_2 (cdr, &sx))
         {
-          return 0;
+          return false;
         }
 
       // Check for byte order mark, if found, consume and honor it.
@@ -257,11 +235,11 @@ WUCS4_UTF16::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
           if (sx >= ACE_UTF16_SURROGATE_HIGH_END)
             {
               cdr.reset_byte_order (old_bo);
-              return 0;
+              return false;
             }
 
-            ACE_UTF16_T low;
-            if (! this->read_2 (cdr, &low))
+            ACE_UTF16_T low {};
+            if (!this->read_2 (cdr, &low))
               {
                 cdr.reset_byte_order (old_bo);
                 return 0;
@@ -279,27 +257,29 @@ WUCS4_UTF16::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
           x = static_cast<ACE_CDR::WChar> (sx);
         }
 
-        cdr.reset_byte_order (old_bo);
+      cdr.reset_byte_order (old_bo);
     }
   else
     {
-      ACE_UTF16_T sx = 0;
+      ACE_UTF16_T sx {};
       if (!this->read_2 (cdr, &sx))
         {
-          return 0;
+          return false;
         }
       x = static_cast<ACE_CDR::WChar> (sx);
     }
-  return 1;
+  return true;
 }
 
 ACE_CDR::Boolean
 WUCS4_UTF16::read_wstring (ACE_InputCDR &cdr,
                            ACE_CDR::WChar *&x)
 {
-  ACE_CDR::ULong len;
+  ACE_CDR::ULong len {};
   if (!this->read_4 (cdr, &len))
-    return 0;
+  {
+    return false;
+  }
 
   // A check for the length being too great is done later in the
   // call to read_char_array but we want to have it done before
@@ -347,7 +327,6 @@ WUCS4_UTF16::read_wstring (ACE_InputCDR &cdr,
   x = 0;
   return 0;
 }
-
 ACE_CDR::Boolean
 WUCS4_UTF16::read_wchar_array_i (ACE_InputCDR & cdr,
                                  ACE_CDR::WChar *x,
@@ -355,16 +334,18 @@ WUCS4_UTF16::read_wchar_array_i (ACE_InputCDR & cdr,
                                  int adjust_len)
 {
   if (length == 0)
-    return 1;
-  char* buf;
-  size_t align = ACE_CDR::SHORT_ALIGN;
+  {
+    return true;
+  }
+  char *buf {};
+  constexpr size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf) == 0)
     {
       int byte_swap = cdr.do_byte_swap();
-      size_t pos = 0;
+      size_t pos {};
 
       // check for byte order mark.  If found, honor it then discard it
-      ACE_UTF16_T bom = load_raw_wchar (buf, pos, byte_swap);
+      ACE_UTF16_T const bom = load_raw_wchar (buf, pos, byte_swap);
       if (bom == ACE_UNICODE_BOM_CORRECT || bom == ACE_UNICODE_BOM_SWAPPED)
         {
           if (bom == ACE_UNICODE_BOM_SWAPPED)
@@ -373,19 +354,20 @@ WUCS4_UTF16::read_wchar_array_i (ACE_InputCDR & cdr,
             }
           buf += ACE_UTF16_CODEPOINT_SIZE;
           if (adjust_len)
+          {
             length -= 1;
+          }
         }
-      size_t bpos = 0;
+      size_t bpos {};
       for (size_t xpos = 0; xpos < length; ++xpos)
         {
           x[xpos] = load_wchar (buf, bpos, length, byte_swap);
         }
 
-      return 1;
+      return true;
     }
-  return 0;
+  return false;
 }
-
 
 ACE_CDR::Boolean
 WUCS4_UTF16::read_wchar_array (ACE_InputCDR & cdr,
@@ -393,32 +375,40 @@ WUCS4_UTF16::read_wchar_array (ACE_InputCDR & cdr,
                                ACE_CDR::ULong length)
 {
   if (length == 0)
-    return 1;
+  {
+    return true;
+  }
 
   if (static_cast<ACE_CDR::Short> (this->major_version(cdr)) == 1
       && static_cast<ACE_CDR::Short> (this->minor_version(cdr)) > 1)
     {
-      for (size_t i = 0; i < length; i++)
-        if (!this->read_wchar(cdr,x[i]))
-          return 0;
-      return 1;
+      for (size_t i = 0; i < length; ++i)
+        if (!this->read_wchar (cdr, x[i]))
+        {
+          return false;
+        }
+      return true;
     }
   else
-    return this->read_wchar_array_i(cdr,x,length);
+  {
+    return this->read_wchar_array_i (cdr, x, length);
+  }
 }
 
 ACE_CDR::Boolean
 WUCS4_UTF16::write_wchar (ACE_OutputCDR &cdr,
                           ACE_CDR::WChar x)
 {
-  int encode_len = 1;
+  bool encode_len = true;
   if (static_cast<ACE_CDR::Short> (this->minor_version(cdr)) == 0)
     { // wchar is not allowed with GIOP 1.0
       errno = EINVAL;
-      return 0;
+      return false;
     }
   else if (static_cast<ACE_CDR::Short> (this->minor_version(cdr)) == 1)
-    encode_len = 0;
+    {
+      encode_len = false;
+    }
 
   return write_wchar_i(cdr,x,1,encode_len);
 }
@@ -427,19 +417,21 @@ ACE_CDR::Boolean
 WUCS4_UTF16::write_wchar_i (ACE_OutputCDR &cdr,
                             ACE_CDR::WChar x,
                             int use_BOM,
-                            int encode_len)
+                            bool encode_len)
 {
   // If the desired char cannot be translated into a single unicode char,
   // we must raise a marshal exception.
   //
   // see the comment in encode_utf16() regarding the cast.
-  unsigned long ul_x = static_cast<unsigned long>(x);
+  unsigned long const ul_x = static_cast<unsigned long> (x);
   if (ul_x >= ACE_UTF16_RAW_END &&
       ul_x < ACE_UTF16_END)
-    return 0;
+  {
+    return false;
+  }
 
-  int len = 0;
-  ACE_CDR::UShort buffer[2];
+  int len {};
+  ACE_CDR::UShort buffer[2] {};
   if (use_BOM)
     {
       len = 2;
@@ -450,31 +442,39 @@ WUCS4_UTF16::write_wchar_i (ACE_OutputCDR &cdr,
     {
       len = 1;
       if (cdr.byte_order())
-        ACE_CDR::swap_2 (reinterpret_cast<const char *> (&x),
-                         reinterpret_cast<char *> (buffer));
+        {
+          ACE_CDR::swap_2 (reinterpret_cast<char const *> (&x),
+                           reinterpret_cast<char *> (buffer));
+        }
       else
+      {
         buffer[0] = static_cast<ACE_CDR::Short> (x);
+      }
     }
 
   if (encode_len)
     {
-      unsigned char tcsize = static_cast<unsigned char> (len * ACE_UTF16_CODEPOINT_SIZE);
+      unsigned char const tcsize = static_cast<unsigned char> (len * ACE_UTF16_CODEPOINT_SIZE);
       if (this->write_1 (cdr, &tcsize))
-        return this->write_array(cdr, &buffer, tcsize, 1, 1);
+        {
+          return this->write_array (cdr, &buffer, tcsize, 1, 1);
+        }
       else
-        return 0;
+      {
+        return false;
+      }
     }
   if (this->write_2 (cdr, buffer) == 0)
     return 0;
   if (len == 2)
-    return this->write_2 (cdr,buffer+1);
-  return 1;
+  {
+    return this->write_2 (cdr, buffer + 1);
+  }
+  return true;
 }
 
 ACE_CDR::Boolean
-WUCS4_UTF16::write_wstring (ACE_OutputCDR & cdr,
-                ACE_CDR::ULong len,
-                const ACE_CDR::WChar *x)
+WUCS4_UTF16::write_wstring (ACE_OutputCDR & cdr, ACE_CDR::ULong len, ACE_CDR::WChar const *x)
 {
   if (static_cast<ACE_CDR::Short> (this->major_version(cdr)) == 1
       && static_cast<ACE_CDR::Short> (this->minor_version(cdr)) > 1)
@@ -483,10 +483,10 @@ WUCS4_UTF16::write_wstring (ACE_OutputCDR & cdr,
       // determine transmission length
       len++; // make room for BOM
       ACE_UTF16_T bom = ACE_UNICODE_BOM_CORRECT;
-      ACE_CDR::ULong length = len + count_potential_surrogates (x, len);
-      ACE_CDR::ULong l = length * ACE_UTF16_CODEPOINT_SIZE;
+      ACE_CDR::ULong const length = len + count_potential_surrogates (x, len);
+      ACE_CDR::ULong const l = length * ACE_UTF16_CODEPOINT_SIZE;
 
-      if (this->write_4 (cdr, &l) && x != 0)
+      if (this->write_4 (cdr, &l) && x != nullptr)
         {
           this->write_2 (cdr, &bom);
           return this->write_measured_wchar_array (cdr, x, len, length);
@@ -494,29 +494,27 @@ WUCS4_UTF16::write_wstring (ACE_OutputCDR & cdr,
     }
   else
     {
-      ACE_CDR::ULong l = len + 1;
+      ACE_CDR::ULong const l = len + 1;
 
       if (this->write_4 (cdr, &l))
         {
-          if (x != 0)
+          if (x != nullptr)
             {
               return this->write_wchar_array (cdr, x, len + 1);
             }
           else
             {
-              ACE_UTF16_T s = 0;
+              ACE_UTF16_T s {};
               return this->write_2 (cdr, &s);
             }
         }
     }
 
-  return 0;
+  return false;
 }
 
 ACE_CDR::Boolean
-WUCS4_UTF16::write_wchar_array (ACE_OutputCDR & cdr,
-                const ACE_CDR::WChar *x,
-                ACE_CDR::ULong length)
+WUCS4_UTF16::write_wchar_array (ACE_OutputCDR & cdr, ACE_CDR::WChar const *x, ACE_CDR::ULong length)
 {
 #if 0
   // I do not believe this is correct, because this could yield an array
@@ -528,16 +526,18 @@ WUCS4_UTF16::write_wchar_array (ACE_OutputCDR & cdr,
     length + count_potential_surrogates (x, length));
 #endif
 
-  int encode_len = 1;
+  bool encode_len = true;
   if (static_cast<ACE_CDR::Short> (this->minor_version(cdr)) == 0)
     { // wchar is not allowed with GIOP 1.0
       errno = EINVAL;
-      return 0;
+      return false;
     }
   else if (static_cast<ACE_CDR::Short> (this->minor_version(cdr)) == 1)
-    encode_len = 0;
+    {
+      encode_len = false;
+    }
 
-  for (size_t i = 0; i < length; i++)
+  for (size_t i = 0; i < length; ++i)
     if (this->write_wchar_i (cdr,x[i],0,encode_len) == 0)
       return 0;
   return 1;
@@ -545,47 +545,49 @@ WUCS4_UTF16::write_wchar_array (ACE_OutputCDR & cdr,
 
 ACE_CDR::Boolean
 WUCS4_UTF16::write_measured_wchar_array (ACE_OutputCDR & cdr,
-                                         const ACE_CDR::WChar *x,
+                                         ACE_CDR::WChar const *x,
                                          ACE_CDR::ULong length,
                                          ACE_CDR::ULong transmission_length)
 {
   if (length == 0)
-    return 1;
-  char* buf;
-  size_t align = ACE_CDR::SHORT_ALIGN;
+  {
+    return true;
+  }
+  char *buf {};
+  constexpr size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * transmission_length, align, buf)
       != 0)
     {
-      return 0;
+      return false;
     }
 
   ACE_UTF16_T *sb = reinterpret_cast<ACE_UTF16_T *> (buf);
-  size_t sbpos = 0;
+  size_t sbpos {};
 
-  for (size_t i = 0; i < length; i++)
+  for (size_t i = 0; i < length; ++i)
     {
       sbpos += encode_utf16 (& sb[sbpos], x[i]);
     }
 #if defined (ACE_ENABLE_SWAP_ON_WRITE)
-  // @note this will rarely be enabled.
+  // This will rarely be enabled.
   if (cdr.do_byte_swap())
     {
       // note can't use swap_2_array because in-place swaps are not safe :-<
       // and we don't want to allocate a new array
-      for (size_t i = 0; i < sbpos; i++)
+      for (size_t i = 0; i < sbpos; ++i)
         {
-          char * pchar = reinterpret_cast<char *> (&sb[i]);
+          char * const pchar = reinterpret_cast<char *> (&sb[i]);
           // ACE_CDR::swap_2 (pchar, pchar);
           // can't use swap_2 because inplace swaps are not safe
           // and work-arounds like copying to another buffer lose
           // any performance improvement from
           // that fancy asm code, so we might as well just:
-          char temp = pchar[0];
+          char const temp = pchar[0];
           pchar[0] = pchar[1];
           pchar[1] = temp;
           //@@TODO write swap_2(char * inplace_buffer);
         }
     }
 #endif /* ACE_ENABLE_SWAP_ON_WRITE */
-  return 1;
+  return true;
 }

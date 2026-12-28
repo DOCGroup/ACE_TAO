@@ -3,7 +3,6 @@
 #include "tao/debug.h"
 #include "ConnectDisconnect.h"
 
-
 #define CD_IMPLEMENT_ENTITY(X)\
 \
 CD_##X::CD_##X (ConnectDisconnect* cd, int id) \
@@ -35,8 +34,6 @@ CD_IMPLEMENT_ENTITY(PushSupplier)
 CD_IMPLEMENT_ENTITY(StructuredPushSupplier)
 CD_IMPLEMENT_ENTITY(SequencePushSupplier)
 
-//*****************************************************************************************************
-
 ConnectDisconnect::ConnectDisconnect ()
   :any_consumer_ (0),
    structured_consumer_ (0),
@@ -64,12 +61,14 @@ ConnectDisconnect::~ConnectDisconnect ()
 void
 ConnectDisconnect::on_entity_destroyed ()
 {
-  this->result_count_++;
+  ++this->result_count_;
 
   if (TAO_debug_level)
-    ACE_DEBUG ((LM_DEBUG,
-                "result_count = %d\n",
-                this->result_count_.value ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "result_count = %d\n",
+                  this->result_count_.value ()));
+    }
 }
 
 int
@@ -134,7 +133,7 @@ ConnectDisconnect::parse_args(int argc, ACE_TCHAR *argv[])
   ACE_Arg_Shifter arg_shifter (argc,
                               argv);
 
-    const ACE_TCHAR *current_arg = 0;
+    const ACE_TCHAR *current_arg {};
 
     while (arg_shifter.is_anything_left ())
     {
@@ -191,9 +190,9 @@ ConnectDisconnect::create_EC ()
 void
 ConnectDisconnect::run_test ()
 {
-  for (int iterations = 0; iterations < count_; ++iterations)
+  for (int iterations {}; iterations < count_; ++iterations)
     {
-      int i = 0;
+      int i {};
 
       for (i = 0; i < this->consumers_; ++i)
         {
@@ -295,8 +294,6 @@ ConnectDisconnect::check_results ()
   return 0;
 }
 
-/***************************************************************************/
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
@@ -315,19 +312,19 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       client.end_test ();
     }
-  catch (const CORBA::Exception& se)
+  catch (CORBA::Exception const &se)
     {
       se._tao_print_exception ("Error: ");
       return 1;
     }
 
-  int status = 0;
+  int status {};
 
   try
     {
       status = client.check_results ();
     }
-  catch (const CORBA::Exception& se)
+  catch (CORBA::Exception const &se)
     {
       se._tao_print_exception ("Error: ");
       status = 1;

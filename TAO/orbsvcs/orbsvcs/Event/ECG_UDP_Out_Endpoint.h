@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
  *  @file ECG_UDP_Out_Endpoint.h
- *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *  @author Marina Spivak (marina@atdesk.com)
  */
@@ -44,17 +41,13 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTEvent_Serv_Export TAO_ECG_UDP_Out_Endpoint
 {
 public:
-  /// Constructor
   TAO_ECG_UDP_Out_Endpoint ();
 
-  /// Constructor
   ~TAO_ECG_UDP_Out_Endpoint ();
 
-  /// Copy Constructor
-  TAO_ECG_UDP_Out_Endpoint (const TAO_ECG_UDP_Out_Endpoint& rhs);
+  TAO_ECG_UDP_Out_Endpoint (TAO_ECG_UDP_Out_Endpoint const &rhs);
 
-  /// Assignment operator
-  TAO_ECG_UDP_Out_Endpoint& operator= (const TAO_ECG_UDP_Out_Endpoint& rhs);
+  TAO_ECG_UDP_Out_Endpoint& operator= (TAO_ECG_UDP_Out_Endpoint const &rhs);
 
   /// Obtain the datagram associated with this endpoint. Clients of
   /// this class must open, and register (if necessary) this datagram.
@@ -65,7 +58,7 @@ public:
 
   /// The endpoint can detect if a data-gram was sent by itself, this
   /// is useful to ignore or remove messages sent by the same process.
-  CORBA::Boolean is_loopback (const ACE_INET_Addr& from);
+  CORBA::Boolean is_loopback (ACE_INET_Addr const &from);
 
 private:
   /// The request id....
@@ -93,7 +86,8 @@ private:
  * in the Event Channel gateways, the endpoints are reference counted
  * to manage their lifetime automatically.
  */
-typedef ACE_Refcounted_Auto_Ptr<TAO_ECG_UDP_Out_Endpoint,ACE_Null_Mutex> TAO_ECG_Refcounted_Endpoint;
+using TAO_ECG_Refcounted_Endpoint =
+  ACE_Refcounted_Auto_Ptr<TAO_ECG_UDP_Out_Endpoint, ACE_Null_Mutex>;
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

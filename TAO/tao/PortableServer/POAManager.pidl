@@ -1,6 +1,5 @@
 /**
  * @file POAManager.pidl
- *
  * @brief PIDL source for the PortableServer module.
  */
 
@@ -13,7 +12,6 @@ module PortableServer
 {
 # pragma version PortableServer 2.3
 
-  // POAManager interface
   local interface POAManager
   {
     exception AdapterInactive {};

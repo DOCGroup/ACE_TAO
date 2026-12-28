@@ -9,19 +9,17 @@ class ServerApp
 {
   public:
     ServerApp();
-    ~ServerApp();
+    ~ServerApp () = default;
 
-    int run(int argc, ACE_TCHAR* argv[]);
+  int run (int argc, ACE_TCHAR *argv[]);
 
 
   private:
-    int parse_args(int argc, ACE_TCHAR* argv[]);
+    int parse_args (int argc, ACE_TCHAR *argv[]);
     void usage_statement();
 
     Foo_ptr
-    create_foo(
-      PortableServer::POA_ptr poa,
-      const char* servant_name);
+    create_foo(PortableServer::POA_ptr poa, char const *servant_name);
 
     Callback_ptr
     create_callback(

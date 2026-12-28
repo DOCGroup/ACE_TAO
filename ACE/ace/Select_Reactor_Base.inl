@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "ace/Reactor.h"
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -11,6 +10,16 @@ ACE_Select_Reactor_Handler_Repository::size () const
 #else
   return this->event_handlers_.size ();
 #endif  /* ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
+}
+
+ACE_INLINE int
+ACE_Select_Reactor_Handle_Set::select_width () const
+{
+  int const rd_width = this->rd_mask_.select_width ();
+  int const wr_width = this->wr_mask_.select_width ();
+  int const ex_width = this->ex_mask_.select_width ();
+  int const width = rd_width > wr_width ? rd_width : wr_width;
+  return width > ex_width ? width : ex_width;
 }
 
 ACE_INLINE ACE_Select_Reactor_Handler_Repository::max_handlep1_type
@@ -42,7 +51,7 @@ ACE_Select_Reactor_Handler_Repository::find (ACE_HANDLE handle)
 {
   ACE_TRACE ("ACE_Select_Reactor_Handler_Repository::find");
 
-  ACE_Event_Handler * eh = 0;
+  ACE_Event_Handler * eh {};
 
   if (this->handle_in_range (handle))
     {
@@ -67,8 +76,6 @@ ACE_Select_Reactor_Handler_Repository::find (ACE_HANDLE handle)
   return eh;
 }
 
-// ------------------------------------------------------------------
-
 ACE_INLINE bool
 ACE_Select_Reactor_Handler_Repository_Iterator::done () const
 {
@@ -80,12 +87,10 @@ ACE_Select_Reactor_Handler_Repository_Iterator::done () const
 #endif /* ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
 }
 
-// ------------------------------------------------------------------
-
 ACE_INLINE
 ACE_Event_Tuple::ACE_Event_Tuple ()
   : handle_ (ACE_INVALID_HANDLE),
-    event_handler_ (0)
+    event_handler_ (nullptr)
 {
 }
 
@@ -98,13 +103,13 @@ ACE_Event_Tuple::ACE_Event_Tuple (ACE_Event_Handler* eh,
 }
 
 ACE_INLINE bool
-ACE_Event_Tuple::operator== (const ACE_Event_Tuple &rhs) const
+ACE_Event_Tuple::operator== (ACE_Event_Tuple const &rhs) const
 {
   return this->handle_ == rhs.handle_;
 }
 
 ACE_INLINE bool
-ACE_Event_Tuple::operator!= (const ACE_Event_Tuple &rhs) const
+ACE_Event_Tuple::operator!= (ACE_Event_Tuple const &rhs) const
 {
   return !(*this == rhs);
 }

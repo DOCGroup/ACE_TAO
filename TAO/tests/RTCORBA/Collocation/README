@@ -1,5 +1,3 @@
-
-
 Description:
 
 This is a test for collocation when using thread pools and lanes.
@@ -26,15 +24,15 @@ There are multiple servants in this test:
   serviced by a thread pool with lanes.  One of the servant is at
   default priority and the other is at default + 1 priority.
 
-All servants are put into a global array.  The main thread starts off
+All servants are put into a global array. The main thread starts off
 the testing at default priority by calling start() on each servant in
-the array.  The implementation of start() calls method() on each
-servant in the array.  Since the upcalls will be handled by a thread
+the array. The implementation of start() calls method() on each
+servant in the array. Since the upcalls will be handled by a thread
 pool corresponding to each servant, all pools and lanes ends up
 calling into one another.
 
 The main thread then changes its priority to default + 1 and calls
-start() on each servant in the array.  This makes sure to exercise the
+start() on each servant in the array. This makes sure to exercise the
 second lane in the thread pool with lanes and the CLIENT_PROPAGATED
 priority.
 

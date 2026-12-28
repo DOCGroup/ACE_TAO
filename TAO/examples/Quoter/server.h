@@ -1,16 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    server.h
+ *  @file server.h
  *
- *  Implements the Quoter_Server class which handles the initialization of
+ *  @brief Implements the Quoter_Server class which handles the initialization of
  *  the quoter implementations.
  *
  *  @author Darrell Brunsch (brunsch@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef QUOTER_SERVER_H
 #define QUOTER_SERVER_H
@@ -31,9 +26,9 @@
 /**
  * @class Quoter_Server
  *
- * Defines a Quoter Server class that implements the functionality
+ * @brief Defines a Quoter Server class that implements the functionality
  * of a server process as an object.
- * =DESCRIPTION
+ *
  * The interface is quite simple. A server program has to call
  * init to initialize the quoter_server's state and then call run
  * to run the orb.
@@ -41,11 +36,12 @@
 class Quoter_Server
 {
 public:
-  /// Default constructor
   Quoter_Server ();
-
-  /// Destructor
   ~Quoter_Server ();
+  Quoter_Server (Quoter_Server const &) = delete;
+  Quoter_Server &operator= (Quoter_Server const &) = delete;
+  Quoter_Server (Quoter_Server &&) = delete;
+  Quoter_Server &operator= (Quoter_Server &&) = delete;
 
   /// Initialize the Quoter_Server state - parsing arguments and ...
   int init (int argc, ACE_TCHAR *argv[]);
@@ -65,7 +61,7 @@ private:
   int num_of_objs_;
 
   /// Naming Service context
-  CosNaming::NamingContext_var namingContext_var_;
+  CosNaming::NamingContext_var namingContext_var_ {};
 
   /// Instantiate the Quoter Factory
   Quoter_Factory_i  *quoter_Factory_i_ptr_;
@@ -74,7 +70,7 @@ private:
   TAO_ORB_Manager orb_manager_;
 
   /// Number of commandline arguments.
-  int argc_;
+  int argc_ {};
 
   /// commandline arguments.
   ACE_TCHAR **argv_;

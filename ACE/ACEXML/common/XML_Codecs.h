@@ -1,11 +1,8 @@
-// -*- C++ -*-
-
 /**
- *  @file   XML_Codecs.h
- *
+ *  @file XML_Codecs.h
  *  @author Krishnakumar B <kitty@cs.wustl.edu>
  *
- *  XML_Codecs is a generic wrapper for various encoding and decoding
+ *  @brief XML_Codecs is a generic wrapper for various encoding and decoding
  *  mechanisms used in ACEXML. Currently it includes support for handling
  *  Base64 content transfer-encoding of ACEXML_Chars.
  */
@@ -35,32 +32,29 @@
 class ACEXML_Export ACEXML_Base64 : public ACE_Base64
 {
 public:
-  //@{
+  /// @{
   /**
    * Encodes a stream of octets to Base64 data
    *
    * @param input Binary data in ACEXML_Char stream.
    * @param output_len Length of the encoded Base64 ACEXML_Char stream.
-   * @return Encoded Base64 data in ACEXML_Char stream or NULL if input data
+   * @return Encoded Base64 data in ACEXML_Char stream or nullptr if input data
    *         cannot be encoded.
    */
 
-  static ACEXML_Char* encode (const ACEXML_Char* input,
-                              size_t* output_len);
+  static ACEXML_Char* encode (ACEXML_Char const * input, size_t* output_len);
   /**
    * Decodes a stream of Base64 to octets data
    *
    * @param input Encoded Base64 data in ACEXML_Char stream.
    * @param output_len Length of the binary ACEXML_Char stream.
-   * @return Binary data in ACEXML_Char stream or NULL if input data cannot
-   *         be encoded.
+   * @return Binary data in ACEXML_Char stream or nullptr if input data cannot
+   *         be decoded.
    */
-  static ACEXML_Char* decode (const ACEXML_Char* input,
-                              size_t* output_len);
+  static ACEXML_Char* decode (ACEXML_Char const * input, size_t* output_len);
 
-  //@}
+  /// @}
 };
-
 
 #include /**/ "ace/post.h"
 

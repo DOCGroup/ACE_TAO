@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Policy_Manager.h
- *
- * An implementation for the CORBA::PolicyManager interface.
- *
+ *  @file Policy_Manager.h
+ * @brief An implementation for the CORBA::PolicyManager interface.
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_POLICY_MANAGER_H
 #define TAO_POLICY_MANAGER_H
@@ -36,7 +29,10 @@ class TAO_Policy_Manager
   , public ::CORBA::LocalObject
 {
 public:
-  /// constructor
+  TAO_Policy_Manager (TAO_Policy_Manager const &) = delete;
+  TAO_Policy_Manager &operator= (TAO_Policy_Manager const &) = delete;
+  TAO_Policy_Manager (TAO_Policy_Manager &&) = delete;
+  TAO_Policy_Manager &operator= (TAO_Policy_Manager &&) = delete;
   TAO_Policy_Manager ();
 
   /// Obtain a single policy.
@@ -47,17 +43,10 @@ public:
 
   // = The CORBA::PolicyManager operations
 
-  virtual CORBA::PolicyList * get_policy_overrides (
-        const CORBA::PolicyTypeSeq & ts);
+  CORBA::PolicyList *get_policy_overrides (
+        CORBA::PolicyTypeSeq const &ts) override;
 
-  virtual void set_policy_overrides (const CORBA::PolicyList & policies,
-                                     CORBA::SetOverrideType set_add);
-
-private:
-  TAO_Policy_Manager (TAO_Policy_Manager const &) = delete;
-  TAO_Policy_Manager & operator= (TAO_Policy_Manager const &) = delete;
-  TAO_Policy_Manager (TAO_Policy_Manager &&) = delete;
-  TAO_Policy_Manager & operator= (TAO_Policy_Manager &&) = delete;
+  void set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOverrideType set_add) override;
 
 private:
   /// Protect access

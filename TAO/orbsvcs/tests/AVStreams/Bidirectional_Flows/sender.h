@@ -1,21 +1,26 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    sender.h
+ *  @file sender.h
  *
- *  This application reads data from a file and sends it to s
+ *  @brief This application reads data from a file and sends it to s
  *  receiver.
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "orbsvcs/Naming/Naming_Client.h"
 #include "orbsvcs/AV/AVStreams_i.h"
 #include "orbsvcs/AV/Endpoint_Strategy.h"
 #include "orbsvcs/AV/Protocol_Factory.h"
+
+/**
+ *  @file sender.h
+ *
+ *  @brief This application reads data from a file and sends it to a
+ *  receiver.
+ *
+ *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
+ */
 
 /**
  * @class Sender_Callback
@@ -27,14 +32,16 @@
 class Sender_Callback : public TAO_AV_Callback
 {
 public:
-  /// Constructor.
   Sender_Callback ();
+  Sender_Callback (Sender_Callback const &) = delete;
+  Sender_Callback &operator= (Sender_Callback const &) = delete;
+  Sender_Callback (Sender_Callback &&) = delete;
+  Sender_Callback &operator= (Sender_Callback &&) = delete;
 
-  // Method that is called when there is data to be received from a
-  // sender.
+  /// Receive a frame sent back by the receiver.
   int receive_frame (ACE_Message_Block *frame,
                      TAO_AV_frame_info *frame_info,
-                     const ACE_Addr &peer_address);
+                     ACE_Addr const &peer_address) override;
 
   // Called when the sender is done sending data and wants to close
   // down the connection.
@@ -55,24 +62,22 @@ class Sender_StreamEndPoint : public TAO_Client_StreamEndPoint
 public:
   /// Create the application callback and return its handle to
   /// AVStreams for further application callbacks.
-  int get_callback (const char *flowname,
-                    TAO_AV_Callback *&callback);
+  int get_callback (char const *flowname,
+                    TAO_AV_Callback *&callback) override;
 
-  /// Set protocol object corresponding to the transport protocol
-  /// chosen.
-  int set_protocol_object (const char *flowname,
-                           TAO_AV_Protocol_Object *object);
+  /// Set the protocol object selected for the transport.
+  int set_protocol_object (char const *flowname,
+                           TAO_AV_Protocol_Object *object) override;
 
 protected:
   /// Application callback.
   Sender_Callback callback_;
 };
 
-typedef TAO_AV_Endpoint_Reactive_Strategy_A
+using SENDER_ENDPOINT_STRATEGY = TAO_AV_Endpoint_Reactive_Strategy_A
           <Sender_StreamEndPoint,
            TAO_VDev,
-           AV_Null_MediaCtrl>
-        SENDER_ENDPOINT_STRATEGY;
+           AV_Null_MediaCtrl>;
 
 /**
  * @class Sender
@@ -85,14 +90,17 @@ typedef TAO_AV_Endpoint_Reactive_Strategy_A
 class Sender
 {
 public:
-  /// Constructor
   Sender ();
+  Sender (Sender const &) = delete;
+  Sender &operator= (Sender const &) = delete;
+  Sender (Sender &&) = delete;
+  Sender &operator= (Sender &&) = delete;
 
-  /// Method to initialize the various data components.
+  /// Initialize sender state and establish the bidirectional stream.
   int init (int argc,
             ACE_TCHAR *argv[]);
 
-  /// Method to pace and send data from a file.
+  /// Pace and send data from the input file.
   int pace_data ();
 
   /// Set the protocol object corresponding to the transport protocol chosen.
@@ -100,10 +108,11 @@ public:
 
   int eof ();
 
+  /// Destroy the AVStreams flow and shut down the ORB.
   void shutdown ();
 
 private:
-  /// Method to parse the command line arguments.
+  /// Parse command-line arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
   /// Method that binds the sender to the receiver.
@@ -119,10 +128,10 @@ private:
   TAO_MMDevice *sender_mmdevice_;
 
   /// Stream controller
-  TAO_StreamCtrl *streamctrl_;
+  TAO_StreamCtrl *streamctrl_ {};
 
   /// Number of frames sent.
-  int frame_count_;
+  int frame_count_ {};
 
   /// File from which data is read.
   ACE_CString filename_;
@@ -143,7 +152,7 @@ private:
   ACE_Message_Block mb_;
 
   /// Protocol object corresponding to the transport protocol selected.
-  TAO_AV_Protocol_Object *protocol_object_;
+  TAO_AV_Protocol_Object *protocol_object_ {};
 
   int eof_;
 };

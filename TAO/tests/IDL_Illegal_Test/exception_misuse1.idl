@@ -3,7 +3,7 @@
  *
  * https://github.com/DOCGroup/ACE_TAO/issues/2015
  *
- * tao_idl shall reject use of exception for argument of method
+ * @brief tao_idl shall reject use of exception for argument of method
  *
  */
 interface exception_misuse1 {

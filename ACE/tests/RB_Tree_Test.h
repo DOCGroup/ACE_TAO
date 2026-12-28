@@ -1,18 +1,13 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    RB_Tree_Test.h
+ *  @file RB_Tree_Test.h
  *
- *  Header file for a test to verify and illustrate the use of the
+ *  @brief Header file for a test to verify and illustrate the use of the
  *  ACE_RB_Tree ACE_RB_Tree_Iterator, and
  *  ACE_RB_Tree_Reverse_Iterator classes.
  *  iterator over each.
  *
  *  @author Chris Gill <cdgill@cs.wustl.edu>
  */
-//=============================================================================
-
 
 /**
  * @class ACE_RB_Tree_Test
@@ -27,22 +22,17 @@ class ACE_RB_Tree_Test
   //   RB_Tree, simply instantiate the test class template with the
   //   same type parameters, and invoke the run_test method.
 public:
-  // = Traits
+  /// @name Red-black tree types
+  /// @{
+  using TREE = ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>;
+  using ITERATOR = ACE_RB_Tree_Iterator<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>;
+  using REVERSE_ITERATOR = ACE_RB_Tree_Reverse_Iterator<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>;
+  /// @}
 
-  typedef ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>
-          TREE;
-  typedef ACE_RB_Tree_Iterator<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>
-          ITERATOR;
-  typedef ACE_RB_Tree_Reverse_Iterator<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>
-          REVERSE_ITERATOR;
-
-  /// Constructor.
   ACE_RB_Tree_Test (int entry_count,
                     EXT_ID key_array [],
                     INT_ID item_array [],
                     int order_index []);
-
-  /// Destructor.
   ~ACE_RB_Tree_Test ();
 
   /// Run the individual interface and iteration tests in order.

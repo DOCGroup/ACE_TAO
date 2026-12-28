@@ -1,6 +1,5 @@
 /**
  * @file EC_Channel_Destroyer.cpp
- *
  * @author Marina Spivak <marina@atdesk.com>
  */
 

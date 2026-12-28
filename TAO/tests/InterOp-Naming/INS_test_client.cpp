@@ -1,4 +1,3 @@
-
 #include "INSC.h"
 
 #include "tao/ObjectIdListC.h"
@@ -9,12 +8,12 @@
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int i = 0;
+  int i {};
 
   try
     {
       // Retrieve a reference to the ORB.
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (argc < 2)
         {
@@ -27,25 +26,24 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       for (i = 1; i < argc; ++i)
         {
-          if (ACE_OS::strcmp (argv[i], ACE_TEXT("-l")) == 0)
+          if (ACE_OS::strcmp (argv [i], ACE_TEXT ("-l")) == 0)
             {
               // List initial services
-              CORBA::ORB::ObjectIdList_var list =
-                orb->list_initial_services ();
+              CORBA::ORB::ObjectIdList_var const list = orb->list_initial_services ();
 
-              size_t length = list->length ();
+              size_t const length = list->length ();
 
               if (length > 0)
                 {
                   ACE_DEBUG ((LM_INFO,
                               "Listing initial references...\n"));
 
-                  for (CORBA::ULong n = 0; n < length; ++n)
+                  for (CORBA::ULong n {}; n < length; ++n)
                     {
                       ACE_DEBUG ((LM_DEBUG,
                                   "  Reference %u: %C\n",
                                   n,
-                                  static_cast<char const*>(list[n])));
+                                  static_cast<char const *> (list [n])));
                     }
                 }
               else
@@ -64,19 +62,21 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               objref = orb->resolve_initial_references (ACE_TEXT_ALWAYS_CHAR(argv[i]));
 
               if (CORBA::is_nil (objref.in ()))
-                ACE_ERROR_RETURN ((LM_ERROR,
-                                   " (%P|%t) Unable to resolve the "
-                                   "given name.\n"),
-                                  -1);
+                {
+                  ACE_ERROR_RETURN ((LM_ERROR,
+                                     " (%P|%t) Unable to resolve the "
+                                     "given name.\n"),
+                                    -1);
+                }
 
-              INS_var server = INS::_narrow (objref.in ());
+              INS_var const server = INS::_narrow (objref.in ());
 
               CORBA::String_var iorstr =
                 orb->object_to_string (server.in ());
               ACE_DEBUG ((LM_DEBUG,
                           "Resolved IOR for %s : %C\n",
-                          argv[i],
-                          iorstr.in()));
+                          argv [i],
+                          iorstr.in ()));
 
               CORBA::String_var test_ins_result =
                 server->test_ins ();
@@ -87,15 +87,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
     }
-  catch (const CORBA::ORB::InvalidName& )
+  catch (CORBA::ORB::InvalidName const &)
     {
       ACE_DEBUG ((LM_DEBUG, "Cannot resolve <%s>\n", argv[i]));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception:");
     }
-
 
   return 0;
 }

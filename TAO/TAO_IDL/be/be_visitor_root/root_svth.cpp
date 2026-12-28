@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    root_svth.cpp
- *
- *  Visitor generating code for Root in the CIAO template servant header
- *
+ *  @file root_svth.cpp
+ *  @brief Visitor generating code for Root in the CIAO template servant header
  *  @author Marcel Smit
  */
-//=============================================================================
 
 #include "root.h"
 
@@ -16,9 +11,7 @@ be_visitor_root_svth::be_visitor_root_svth (be_visitor_context *ctx)
 {
 }
 
-be_visitor_root_svth::~be_visitor_root_svth ()
-{
-}
+be_visitor_root_svth::~be_visitor_root_svth () = default;
 
 int
 be_visitor_root_svth::visit_root (be_root *node)

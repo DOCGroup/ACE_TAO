@@ -1,5 +1,6 @@
 // author    : Boris Kolpackov <boris@dre.vanderbilt.edu>
 #include "Gate.h"
+#include <cstring>
 #include "ace/Truncate.h"
 
 using namespace CORBA;
@@ -17,7 +18,6 @@ Gate::~Gate ()
 
   thread_mgr_.wait ();
 }
-
 
 Gate::
 Gate (ACE_INET_Addr const& group, EventChannel_ptr ch)
@@ -58,40 +58,32 @@ init (ConsumerAdmin_ptr consumer_admin,
 
   // Obtain proxy consumer.
   //
-  ProxyConsumer_var pc (
-    supplier_admin->obtain_notification_push_consumer (
-      STRUCTURED_EVENT, consumer_id_));
+  ProxyConsumer_var const pc (supplier_admin->obtain_notification_push_consumer (STRUCTURED_EVENT, consumer_id_));
 
   consumer_ = StructuredProxyPushConsumer::_narrow (pc.in ());
 
   consumer_->connect_structured_push_supplier (
     StructuredPushSupplier::_nil ());
 
-
   // Register as consumer.
-  //
   StructuredPushConsumer_var ref (_this ()); // Activate on default POA.
 
-  ProxySupplier_var ps (
-    consumer_admin->obtain_notification_push_supplier (
-      STRUCTURED_EVENT, supplier_id_));
+  ProxySupplier_var const ps (consumer_admin->obtain_notification_push_supplier (STRUCTURED_EVENT, supplier_id_));
 
   supplier_ = StructuredProxyPushSupplier::_narrow (ps.in ());
 
   supplier_->connect_structured_push_consumer (ref.in ());
 
-
   // Create tracker thread.
-  //
   thread_mgr_.spawn (tracker_thunk, this);
 }
 
 ACE_THR_FUNC_RETURN Gate::
 tracker_thunk (void* arg)
 {
-  Gate* a = reinterpret_cast<Gate*> (arg);
+  Gate* const a = reinterpret_cast<Gate*> (arg);
   a->tracker ();
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 void Gate::
@@ -104,7 +96,7 @@ tracker ()
 
   while (true)
   {
-    ssize_t n;
+    ssize_t n {};
 
     while (true)
     {
@@ -116,23 +108,29 @@ tracker ()
         ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mutex_);
 
         if (stop_)
+        {
           return;
+        }
       }
 
       if (n == -1)
       {
         if (errno != ETIME)
+        {
           ACE_OS::abort ();
+        }
       }
       else
+      {
         break;
+      }
     }
 
-    CORBA::ULong seqn = ACE_Utils::truncate_cast<CORBA::ULong> (n);
+    CORBA::ULong const seqn = ACE_Utils::truncate_cast<CORBA::ULong> (n);
     OctetSeq seq (seqn);
     seq.length (seqn);
 
-    char* buffer = reinterpret_cast<char*> (seq.get_buffer ());
+    char *const buffer = reinterpret_cast<char*> (seq.get_buffer ());
 
     if (socket_.recv (buffer, n) != n)
     {
@@ -143,7 +141,7 @@ tracker ()
 
     TAO_InputCDR cdr (buffer, n);
 
-    StructuredEvent e;
+    StructuredEvent e {};
 
     cdr >> e;
 
@@ -153,8 +151,10 @@ tracker ()
 
     for (; i < e.header.variable_header.length (); ++i)
     {
-      if (ACE_OS::strcmp (e.header.variable_header[i].name.in (), id_.in ()) == 0)
+      if (std::strcmp (e.header.variable_header[i].name.in (), id_.in ()) == 0)
+      {
         break;
+      }
     }
 
     if (i == e.header.variable_header.length ())
@@ -164,18 +164,7 @@ tracker ()
       e.header.variable_header[i].name = string_dup (id_.in ());
     }
 
-    //ACE_DEBUG ((LM_DEBUG,
-    //            "adding %s as header #%d\n",
-    //            e.header.variable_header[i].name.in (), i));
-
     e.header.variable_header[i].value <<= ULong (1);
-
-    /*
-    cerr << "IN: "
-         << e.header.fixed_header.event_type.domain_name << "::"
-         << e.header.fixed_header.event_type.type_name << " "
-         << e.header.fixed_header.event_name << endl;
-    */
 
     consumer_->push_structured_event (e);
   }
@@ -186,16 +175,14 @@ push_structured_event (StructuredEvent const& e)
 {
   for (ULong i (0); i < e.header.variable_header.length (); ++i)
   {
-    if (ACE_OS::strcmp (e.header.variable_header[i].name.in (), id_.in ()) == 0)
+    if (std::strcmp (e.header.variable_header[i].name.in (), id_.in ()) == 0)
     {
-      ULong ttl;
+      ULong ttl {};
 
       e.header.variable_header[i].value >>= ttl;
 
       if (ttl <= 1)
       {
-        //ACE_DEBUG ((LM_DEBUG,
-        //            "DROPPED\n"));
         return;
       }
 
@@ -214,21 +201,21 @@ push_structured_event (StructuredEvent const& e)
 
   cdr << e;
 
-  CORBA::ULong size (ACE_Utils::truncate_cast<CORBA::ULong> (cdr.total_length ()));
+  CORBA::ULong const size (ACE_Utils::truncate_cast<CORBA::ULong> (cdr.total_length ()));
 
   OctetSeq seq (size);
   seq.length (size);
 
-  char* buffer = reinterpret_cast<char*> (seq.get_buffer ());
+  char *const buffer = reinterpret_cast<char*> (seq.get_buffer ());
 
   {
-    char* buf = buffer;
+    char *buf = buffer;
 
     for (ACE_Message_Block const* mb = cdr.begin ();
-         mb != 0;
+         mb != nullptr;
          mb = mb->cont ())
     {
-      ACE_OS::memcpy (buf, mb->rd_ptr (), mb->length ());
+      std::memcpy (buf, mb->rd_ptr (), mb->length ());
       buf += mb->length ();
     }
   }
@@ -236,15 +223,12 @@ push_structured_event (StructuredEvent const& e)
   socket_.send (buffer, size);
 }
 
-
-void
-Gate::disconnect_structured_push_consumer ()
+void Gate::disconnect_structured_push_consumer ()
 {
   // We don't care.
 }
 
-void
-Gate::offer_change (EventTypeSeq const&, EventTypeSeq const&)
+void Gate::offer_change (EventTypeSeq const&, EventTypeSeq const&)
 {
   // We don't care.
 }

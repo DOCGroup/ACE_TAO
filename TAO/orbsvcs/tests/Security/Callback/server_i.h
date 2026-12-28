@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file server_i.h
- *
- * Header for the SSLIOP Callback test server implementation.
- *
+ * @brief Header for the SSLIOP Callback test server implementation.
  * @author Robert Martin <martin_r@ociweb.com>
  */
-//=============================================================================
 
 #ifndef SERVER_I_H
 #define SERVER_I_H
@@ -19,24 +13,27 @@
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-
 class server_i
   : public virtual POA_server
 {
 public:
   server_i (CORBA::ORB_ptr orb);
-  virtual ~server_i ();
+  ~server_i () override = default;
+  server_i (server_i const &) = delete;
+  server_i (server_i &&) = delete;
+  server_i &operator= (server_i const &) = delete;
+  server_i &operator= (server_i &&) = delete;
 
-  virtual void set_client (client_ptr c);
+  void set_client (client_ptr c) override;
 
-  virtual void test_request (const char *msg);
+  void test_request (char const *msg) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   CORBA::ORB_var orb_;
 
-  client_var client_;
+  client_var client_ {};
 };
 
 #endif  /* SERVER_I_H */

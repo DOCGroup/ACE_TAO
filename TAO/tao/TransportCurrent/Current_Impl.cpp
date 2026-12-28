@@ -1,8 +1,5 @@
-/* -*- C++ -*- */
-
 /**
  * @file Current_Impl.cpp
- *
  * @author Iliyan Jeliazkov <iliyan@ociweb.com>
  */
 
@@ -13,6 +10,7 @@
 #include "tao/Transport_Selection_Guard.h"
 #include "tao/TransportCurrent/Current_Loader.h"
 #include "tao/TransportCurrent/Current_Impl.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -20,51 +18,48 @@ namespace TAO
 {
   namespace Transport
   {
-    /// ctor
-    Current_Impl::Current_Impl (TAO_ORB_Core* core, size_t tss_slot_id)
+    Current_Impl::Current_Impl (TAO_ORB_Core *core, size_t tss_slot_id)
       : core_ (core)
       , tss_slot_id_ (tss_slot_id)
     {
     }
 
-    /// dtor
-    Current_Impl::~Current_Impl ()
-    {
-    }
+    Current_Impl::~Current_Impl () = default;
 
     /// Obtains the current transport. Throws a NoContext exception
     /// if, there was no "current" transport selected on the current
     /// thread.
-    const TAO_Transport*
+    TAO_Transport const *
     Current_Impl::transport () const
     {
-      Transport_Selection_Guard* topguard =
-        Transport_Selection_Guard::current (this->core_, this->tss_slot_id_);
+      Transport_Selection_Guard * const topguard = Transport_Selection_Guard::current (this->core_, this->tss_slot_id_);
 
-      if (topguard == 0)
-        throw NoContext();
+      if (topguard == nullptr)
+      {
+        throw NoContext ();
+      }
 
       return topguard->get ();
     }
 
-    static const TAO::Transport::Stats dummy_transport_stats;
+    static TAO::Transport::Stats const dummy_transport_stats;
 
     /// Obtains the current transport's stats
-    const TAO::Transport::Stats*
+    TAO::Transport::Stats const *
     Current_Impl::transport_stats () const
     {
       static const TAO::Transport::Stats dummy;
 
-      const TAO_Transport* t = this->transport ();
+      TAO_Transport const * const t = this->transport ();
 
-      return (t==0 || t->stats () == 0) ? &dummy_transport_stats : t->stats ();
+      return (t == nullptr || t->stats () == nullptr) ? std::addressof (dummy_transport_stats) : t->stats ();
     }
 
     CORBA::Long Current_Impl::id ()
     {
-      const TAO_Transport* t = this->transport ();
+      TAO_Transport const * const t = this->transport ();
 
-      return (t==0) ? 0 : static_cast<CORBA::Long> (t->id ());
+      return (t == nullptr) ? 0 : static_cast<CORBA::Long> (t->id ());
     }
 
     CounterT Current_Impl::bytes_sent ()
@@ -89,13 +84,11 @@ namespace TAO
 
     TimeBase::TimeT Current_Impl::open_since ()
     {
-      TimeBase::TimeT msecs = 0;
+      TimeBase::TimeT msecs {};
       transport_stats ()->opened_since ().msec (msecs);
       return msecs;
     }
-
   }
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

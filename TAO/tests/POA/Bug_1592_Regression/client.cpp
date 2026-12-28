@@ -1,7 +1,7 @@
 #include "ace/Get_Opt.h"
 #include "testC.h"
 
-const ACE_TCHAR * ior = 0;
+const ACE_TCHAR * ior {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -20,7 +20,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Usage:  %s "
                            "-k IOR\n",
-                           argv[0]),
+                           argv [0]),
                           -1);
       }
 
@@ -28,7 +28,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int status = 0;
 
@@ -39,7 +39,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                             "Client ORB");
 
       if (::parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       // Start out with the first IOR.  Interaction with the second
       // IOR occurs during the various interceptions executed during
@@ -62,7 +64,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;

@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- * @file    ServerRequestInterceptor.h
- *
+ * @file ServerRequestInterceptor.h
  * @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SERVER_REQUEST_INTERCEPTOR_H
 #define TAO_SERVER_REQUEST_INTERCEPTOR_H
@@ -46,7 +40,6 @@ class ServerRequestInterceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   ServerRequestInterceptor ();
 
   /**
@@ -56,36 +49,35 @@ public:
    * These are the canonical methods required for all
    * ServerRequestInterceptors.
    */
-  //@{
-  virtual char * name ();
+  /// @{
+  char *name () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual void receive_request_service_contexts (
-      PortableInterceptor::ServerRequestInfo_ptr ri);
+  void receive_request_service_contexts (
+      PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  virtual void receive_request (
-      PortableInterceptor::ServerRequestInfo_ptr ri);
+  void receive_request (
+      PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  virtual void send_reply (
-      PortableInterceptor::ServerRequestInfo_ptr ri);
+  void send_reply (
+      PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  virtual void send_exception (
-      PortableInterceptor::ServerRequestInfo_ptr ri);
+  void send_exception (
+      PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  virtual void send_other (
-      PortableInterceptor::ServerRequestInfo_ptr ri);
-  //@}
+  void send_other (
+      PortableInterceptor::ServerRequestInfo_ptr ri) override;
+  /// @}
 
   CORBA::Long request_count ();
 
 protected:
-  /// Destructor.
   /**
    * Protected destructor to enforce correct memory management via
    * reference counting.
    */
-  ~ServerRequestInterceptor ();
+  ~ServerRequestInterceptor () override = default;
 
 private:
   /// The number of requests that have arrived on the server.
@@ -95,6 +87,5 @@ private:
 #if defined(_MSC_VER)
 #pragma warning(pop)
 #endif /* _MSC_VER */
-
 
 #endif  /* TAO_SERVER_REQUEST_INTERCEPTOR_H */

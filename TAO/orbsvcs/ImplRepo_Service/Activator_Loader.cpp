@@ -3,9 +3,7 @@
 #include "Activator_ORB_Runner.h"
 #include "ace/Dynamic_Service.h"
 
-ImR_Activator_Loader::~ImR_Activator_Loader ()
-{
-}
+ImR_Activator_Loader::~ImR_Activator_Loader () = default;
 
 // For now, we will assume that it's sufficient to start
 // the service in its own thread. Later, if necessary, we
@@ -20,19 +18,23 @@ ImR_Activator_Loader::init (int argc, ACE_TCHAR *argv[])
     {
       int err = this->opts_.init (argc, argv);
       if (err != 0)
+      {
         return -1;
+      }
 
       // Creates it's own internal orb, which we must run later
       err = this->service_.init (this->opts_);
       if (err != 0)
+      {
         return -1;
+      }
 
       // Create a thread in which to run the service
-      ACE_ASSERT (this->runner_.get () == 0);
-      this->runner_= std::make_unique<ImR_Activator_ORB_Runner> (*this);
+      ACE_ASSERT (this->runner_.get () == nullptr);
+      this->runner_ = std::make_unique<ImR_Activator_ORB_Runner> (*this);
       this->runner_->activate ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       return -1;
     }
@@ -42,7 +44,7 @@ ImR_Activator_Loader::init (int argc, ACE_TCHAR *argv[])
 int
 ImR_Activator_Loader::fini ()
 {
-  ACE_ASSERT (this->runner_.get() != 0);
+  ACE_ASSERT (this->runner_.get () != nullptr);
   try
     {
       int ret = this->service_.fini ();
@@ -51,7 +53,7 @@ ImR_Activator_Loader::fini ()
       this->runner_.reset (nullptr);
       return ret;
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       return -1;
     }

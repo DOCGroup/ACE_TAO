@@ -1,5 +1,3 @@
-// -*- C++ -*-
-//
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
@@ -26,7 +24,6 @@ TAO_Transport_Descriptor_Interface::endpoint ()
 {
   return this->endpoint_;
 }
-
 
 ACE_INLINE void
 TAO_Transport_Descriptor_Interface::set_bidir_flag (CORBA::Boolean flag)

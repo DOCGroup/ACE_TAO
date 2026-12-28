@@ -8,9 +8,9 @@
 #include "TP_Logging_Server.h"
 
 int TP_Logging_Handler::handle_input (ACE_HANDLE) {
-  ACE_Message_Block *mblk = 0;
+  ACE_Message_Block *mblk = nullptr;
   if (logging_handler_.recv_log_record (mblk) != -1) {
-    ACE_Message_Block *log_blk = 0;
+    ACE_Message_Block *log_blk {};
     ACE_NEW_RETURN
       (log_blk, ACE_Message_Block
                   (reinterpret_cast<char *> (this)), -1);
@@ -23,7 +23,6 @@ int TP_Logging_Handler::handle_input (ACE_HANDLE) {
   } else return -1;
 }
 
-
 int
 TP_Logging_Handler::handle_close (ACE_HANDLE handle,
                                   ACE_Reactor_Mask) {
@@ -31,20 +30,28 @@ TP_Logging_Handler::handle_close (ACE_HANDLE handle,
   if (handle != ACE_INVALID_HANDLE) {
     ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, lock_, -1);
     if (queued_count_ == 0)
-      close_now = 1;
+      {
+        close_now = 1;
+      }
     else
+    {
       deferred_close_ = 1;
+    }
   } else {
     ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, lock_, -1);
-    queued_count_--;
-    if (queued_count_ == 0) close_now = deferred_close_;
+    --queued_count_;
+    if (queued_count_ == 0)
+    {
+      close_now = deferred_close_;
+    }
   }
 
   if (close_now)
+  {
     return Logging_Event_Handler::handle_close ();
+  }
   return 0;
 }
-
 
 int TP_Logging_Task::svc () {
   for (ACE_Message_Block *log_blk; getq (log_blk) != -1; ) {

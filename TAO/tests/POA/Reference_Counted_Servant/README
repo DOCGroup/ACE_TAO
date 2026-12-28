@@ -1,5 +1,3 @@
-
-
 This application demostrates reference counted servants.
 
 The server program is available here. Use the Generic_Servant/client

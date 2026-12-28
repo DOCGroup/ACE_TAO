@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
  *  @file Codeset_Service_Context_Handler.h
- *
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-// ===================================================================
 
 #ifndef TAO_CODESET_SERVICE_CONTEXT_HANDLER_H
 #define TAO_CODESET_SERVICE_CONTEXT_HANDLER_H
@@ -27,11 +22,17 @@ class TAO_Codeset_Service_Context_Handler :
   public TAO_Service_Context_Handler
 {
 public:
+  TAO_Codeset_Service_Context_Handler (TAO_Codeset_Service_Context_Handler const &) = delete;
+  TAO_Codeset_Service_Context_Handler &operator= (TAO_Codeset_Service_Context_Handler const &) = delete;
+  TAO_Codeset_Service_Context_Handler (TAO_Codeset_Service_Context_Handler &&) = delete;
+  TAO_Codeset_Service_Context_Handler &operator= (TAO_Codeset_Service_Context_Handler &&) = delete;
+  TAO_Codeset_Service_Context_Handler () = default;
+
   int process_service_context (TAO_Transport& transport,
-                               const IOP::ServiceContext& context,
+                               IOP::ServiceContext const& context,
                                TAO_ServerRequest *request) override;
   int generate_service_context (
-    TAO_Stub* stub,
+    TAO_Stub *stub,
     TAO_Transport &transport,
     TAO_Operation_Details &opdetails,
     TAO_Target_Specification &spec,

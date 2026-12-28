@@ -20,7 +20,6 @@
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
 
-
 // Name for application's naming context
 static ACE_Registry::Name application_context_name;
 
@@ -36,7 +35,7 @@ int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
   int result;
-  u_long current_counter = 0;
+  u_long current_counter {};
 
   // initialize name
   setup_names ();
@@ -52,13 +51,19 @@ ACE_TMAIN (int, ACE_TCHAR *[])
       result = ::update_counter (HKEY_LOCAL_MACHINE,
                                  current_counter);
       if (result == 0)
-        cout << "Machine counter: " << current_counter << endl;
+        {
+          cout << "Machine counter: " << current_counter << endl;
+        }
     }
 
   if (result != 0)
-    ACE_DEBUG ((LM_DEBUG, "test failed\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG, "test failed\n"));
+    }
   else
-    ACE_DEBUG ((LM_DEBUG, "test succeeded\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG, "test succeeded\n"));
+    }
 
   return 0;
 }
@@ -75,7 +80,9 @@ update_counter (HKEY predefined,
   result = ACE_Predefined_Naming_Contexts::connect (parent_context,
                                                     predefined);
   if (result != 0)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Predefined_Naming_Contexts::connect failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Predefined_Naming_Contexts::connect failed"), -1);
+    }
 
   // Find application context name
   result = parent_context.resolve_context (application_context_name,
@@ -87,12 +94,14 @@ update_counter (HKEY predefined,
                                               application_context);
 
   if (result != 0)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Registry::Naming_Contexts::bind/resolve_context failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Registry::Naming_Contexts::bind/resolve_context failed"), -1);
+    }
 
   // Counter
-  u_long counter = 0;
+  u_long counter {};
   // Represent counter as an ACE_Registry::Object
-  ACE_Registry::Object object ((void *) &counter,
+  ACE_Registry::Object object (static_cast<void *> (&counter),
                                sizeof counter,
                                REG_DWORD);
   // Find counter
@@ -110,20 +119,23 @@ update_counter (HKEY predefined,
     // Counter was found
     {
       // increment counter
-      counter++;
+      ++counter;
       // Update
       result = application_context.rebind (counter_name,
                                            object);
     }
 
   if (result != 0)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Registry::Naming_Contexts::bind/resolve failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Registry::Naming_Contexts::bind/resolve failed"), -1);
+    }
   else
-    current_counter = counter;
+    {
+      current_counter = counter;
+    }
 
   return 0;
 }
-
 
 static void
 setup_names ()

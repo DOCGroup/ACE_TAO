@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    TAO_Time_Service_Clerk.h
- *
- *  This class implements the CosTime::TimeService IDL interface.
- *
+ *  @file TAO_Time_Service_Clerk.h
+ *  @brief This class implements the CosTime::TimeService IDL interface.
  *  @author Vishal Kachroo  <vishal@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_TIME_SERVICE_CLERK_H
 #define TAO_TIME_SERVICE_CLERK_H
@@ -37,23 +31,24 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Time_Serv_Export TAO_Time_Service_Clerk : public POA_CosTime::TimeService
 {
 public:
+  TAO_Time_Service_Clerk (TAO_Time_Service_Clerk const &) = delete;
+  TAO_Time_Service_Clerk (TAO_Time_Service_Clerk &&) = delete;
+  TAO_Time_Service_Clerk &operator= (TAO_Time_Service_Clerk const &) = delete;
+  TAO_Time_Service_Clerk &operator= (TAO_Time_Service_Clerk &&) = delete;
   /// Helper class to help in the updation of time.
   friend class Timer_Helper;
 
   /// Unbounded set of IORs.
-  typedef ACE_Array_Base<CosTime::TimeService_var> IORS;
+  using IORS = ACE_Array_Base<CosTime::TimeService_var>;
 
-  /// Constructor.
   TAO_Time_Service_Clerk (int timer_value,
                           int timer_value_usecs,
-                          const IORS& server);
-
-  /// Destructor.
-  ~TAO_Time_Service_Clerk ();
+                          IORS const & server);
+  ~TAO_Time_Service_Clerk () override;
 
   /// This operation returns the global time and an estimate of
   /// inaccuracy in a UTO.
-  virtual CosTime::UTO_ptr universal_time ();
+  CosTime::UTO_ptr universal_time () override;
 
   /**
    * This operation returns the global time in a UTO only if the time
@@ -61,22 +56,22 @@ public:
    * operation is not implemented and throws a CORBA::NO_IMPLEMENT
    * exception, if called.
    */
-  virtual CosTime::UTO_ptr secure_universal_time ();
+  CosTime::UTO_ptr secure_universal_time () override;
 
   /// This creates a new UTO based on the given parameters.
-  virtual CosTime::UTO_ptr new_universal_time (TimeBase::TimeT time,
-                                               TimeBase::InaccuracyT inaccuracy,
-                                               TimeBase::TdfT tdf);
+  CosTime::UTO_ptr new_universal_time (TimeBase::TimeT time,
+                                       TimeBase::InaccuracyT inaccuracy,
+                                       TimeBase::TdfT tdf) override;
 
   /// This creates a new UTO given a time in the UtcT form.
-  virtual CosTime::UTO_ptr uto_from_utc (const TimeBase::UtcT &utc);
+  CosTime::UTO_ptr uto_from_utc (TimeBase::UtcT const & utc) override;
 
   /// This creates a new TIO with the given parameters.
-  virtual CosTime::TIO_ptr new_interval (TimeBase::TimeT lower,
-                                         TimeBase::TimeT upper);
+  CosTime::TIO_ptr new_interval (TimeBase::TimeT lower,
+                                 TimeBase::TimeT upper) override;
 
   /// Return the globally synchronized time.
-  virtual CORBA::ULongLong get_time ();
+  CORBA::ULongLong get_time ();
 
   /// Returns the time displacement factor.
   CORBA::Short time_displacement_factor ();
@@ -91,20 +86,20 @@ public:
   void inaccuracy (TimeBase::InaccuracyT inaccuracy);
 
   /// Clerk's notion of time.
-  CORBA::ULongLong time_;
+  CORBA::ULongLong time_ {};
 
 private:
   /// Time displacement factor in minutes.
-  CORBA::Short time_displacement_factor_;
+  CORBA::Short time_displacement_factor_ {};
 
   /// Inaccuracy in the time.
-  TimeBase::InaccuracyT inaccuracy_;
+  TimeBase::InaccuracyT inaccuracy_ {};
 
   /// Set of server Time Server IORs.
   IORS server_;
 
   /// Time when last global synchronization was done.
-  CORBA::ULongLong update_timestamp_;
+  CORBA::ULongLong update_timestamp_ {};
 
   /**
    * This is a friend class that inherits from the Event Handler

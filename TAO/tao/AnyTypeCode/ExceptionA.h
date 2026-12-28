@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    ExceptionA.h
- *
- *   This file defines way in which CORBA exceptions are reported.
- *
+ *  @file ExceptionA.h
+ *   @brief This file defines way in which CORBA exceptions are reported.
  *  @author DOC Group at Vanderbilt U., Wash U, and UCI
  */
-//=============================================================================
 
 #ifndef TAO_EXCEPTIONA_H
 #define TAO_EXCEPTIONA_H
@@ -31,9 +25,9 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace CORBA
 {
   class Any;
-  typedef Any *Any_ptr;
+  using Any_ptr = Any *;
 
-TAO_AnyTypeCode_Export void operator<<= (CORBA::Any &, const CORBA::Exception &);
+TAO_AnyTypeCode_Export void operator<<= (CORBA::Any &, CORBA::Exception const &);
 TAO_AnyTypeCode_Export void operator<<= (CORBA::Any &, CORBA::Exception *);
 }
 

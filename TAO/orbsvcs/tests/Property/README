@@ -15,7 +15,6 @@ OR
 Run the each of NamingService, Server and Client separately within the
 same host.
 
-
 Naming Service:
 --------------
 
@@ -31,7 +30,6 @@ Client:
 % client        [-ORBnameserviceport <portnum>]
 
 <portnum> is same everywhere.
-
 
 Expected Result:
 ----------------

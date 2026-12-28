@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 #include "ACEXML/common/LocatorImpl.h"
 
 #if !defined (__ACEXML_INLINE__)
@@ -14,19 +12,17 @@ ACEXML_LocatorImpl::ACEXML_LocatorImpl ()
 {
 }
 
-ACEXML_LocatorImpl::ACEXML_LocatorImpl (const ACEXML_Char* systemId,
-                                        const ACEXML_Char* publicId)
-  : publicId_ (publicId ? ACE::strnew (publicId) : 0),
+ACEXML_LocatorImpl::ACEXML_LocatorImpl (ACEXML_Char const *systemId, ACEXML_Char const *publicId)
+  : publicId_ (publicId ? ACE::strnew (publicId) : nullptr),
     systemId_ (systemId ? ACE::strnew (systemId) : 0),
     lineNumber_ (1),
     columnNumber_ (0)
 {
 }
 
-
-ACEXML_LocatorImpl::ACEXML_LocatorImpl (const ACEXML_Locator& locator)
-  : publicId_ (locator.getPublicId() ? ACE::strnew(locator.getPublicId ()): 0),
-    systemId_ (locator.getSystemId() ? ACE::strnew(locator.getSystemId ()): 0),
+ACEXML_LocatorImpl::ACEXML_LocatorImpl (ACEXML_Locator const& locator)
+  : publicId_ (locator.getPublicId () ? ACE::strnew (locator.getPublicId ()) : nullptr),
+    systemId_ (locator.getSystemId () ? ACE::strnew (locator.getSystemId ()) : nullptr),
     lineNumber_ (locator.getLineNumber ()),
     columnNumber_ (locator.getColumnNumber ())
 {

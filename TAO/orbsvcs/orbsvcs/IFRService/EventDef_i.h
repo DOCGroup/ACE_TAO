@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    EventDef_i.h
- *
- *  EventDef servant class.
- *
+ *  @file EventDef_i.h
+ *  @brief EventDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_EVENTDEF_I_H
 #define TAO_EVENTDEF_I_H
@@ -40,29 +32,27 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IFRService_Export TAO_EventDef_i : public virtual TAO_ExtValueDef_i
 {
 public:
-  /// Constructor
-    TAO_EventDef_i (TAO_Repository_i *repo);
+    explicit TAO_EventDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_EventDef_i ();
+  ~TAO_EventDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 
   /// Remove the repository entry.
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual void destroy_i ();
-
-  /// From Contained_i's pure virtual function.
-  virtual CORBA::Contained::Description *describe ();
+  void destroy_i () override;
 
   /// From Contained_i's pure virtual function.
-  virtual CORBA::Contained::Description *describe_i ();
+  CORBA::Contained::Description *describe () override;
 
-  virtual CORBA::Boolean is_a (const char *event_id);
+  /// From Contained_i's pure virtual function.
+  CORBA::Contained::Description *describe_i () override;
 
-  CORBA::Boolean is_a_i (const char *event_id);
+  CORBA::Boolean is_a (char const *event_id) override;
+
+  CORBA::Boolean is_a_i (char const *event_id);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

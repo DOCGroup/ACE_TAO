@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     Iterator_Factory_i.h
- *
- *   Header file for the Web_Server::Iterator_Factory implementation.
- *
+ *  @file Iterator_Factory_i.h
+ *   @brief Header file for the Web_Server::Iterator_Factory implementation.
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef ITERATOR_FACTORY_I_H
 #define ITERATOR_FACTORY_I_H
@@ -39,14 +32,14 @@ class Iterator_Factory_i : virtual public POA_Web_Server::Iterator_Factory
 {
 public:
   /**
-   * This factory method returns a <Content_Iterator> that can be used
-   * to read the <contents> associated with <pathname> one ``chunk''
-   * at a time.  The <metadata> reports information about the
-   * <contents>.
+   * This factory method returns a @c Content_Iterator that can be used
+   * to read the @a contents associated with @a pathname one ``chunk''
+   * at a time.  The @a metadata reports information about the
+   * @a contents.
    */
-  virtual void get_iterator (const char *pathname,
-                             Web_Server::Content_Iterator_out contents,
-                             Web_Server::Metadata_Type_out metadata);
+  void get_iterator (char const *pathname,
+                     Web_Server::Content_Iterator_out contents,
+                     Web_Server::Metadata_Type_out metadata) override;
 
   /// Set the file modification date in the metadata structure.
   int modification_date (ACE_stat *file_status,

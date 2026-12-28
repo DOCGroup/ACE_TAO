@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 #include "orbsvcs/IFRService/ComponentContainer_i.h"
 #include "orbsvcs/IFRService/Repository_i.h"
 #include "orbsvcs/IFRService/InterfaceDef_i.h"
@@ -7,9 +6,11 @@
 #include "orbsvcs/IFRService/IFR_Service_Utils.h"
 #include "ace/SString.h"
 
+#include <cstring>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-const char *TAO_ComponentContainer_i::tmp_name_holder_ = 0;
+char const *TAO_ComponentContainer_i::tmp_name_holder_ {};
 
 TAO_ComponentContainer_i::TAO_ComponentContainer_i (TAO_Repository_i *repo)
   : TAO_IRObject_i (repo),
@@ -17,18 +18,15 @@ TAO_ComponentContainer_i::TAO_ComponentContainer_i (TAO_Repository_i *repo)
 {
 }
 
-TAO_ComponentContainer_i::~TAO_ComponentContainer_i ()
-{
-}
+TAO_ComponentContainer_i::~TAO_ComponentContainer_i () = default;
 
 CORBA::ComponentIR::ComponentDef_ptr
 TAO_ComponentContainer_i::create_component (
-    const char *id,
-    const char *name,
-    const char *version,
+    char const *id,
+    char const *name,
+    char const *version,
     CORBA::ComponentIR::ComponentDef_ptr base_component,
-    const CORBA::InterfaceDefSeq &supports_interfaces
-  )
+    CORBA::InterfaceDefSeq const &supports_interfaces)
 {
   TAO_IFR_WRITE_GUARD_RETURN (CORBA::ComponentIR::ComponentDef::_nil ());
 
@@ -43,12 +41,11 @@ TAO_ComponentContainer_i::create_component (
 
 CORBA::ComponentIR::ComponentDef_ptr
 TAO_ComponentContainer_i::create_component_i (
-    const char *id,
-    const char *name,
-    const char *version,
+    char const *id,
+    char const *name,
+    char const *version,
     CORBA::ComponentIR::ComponentDef_ptr base_component,
-    const CORBA::InterfaceDefSeq &supports_interfaces
-  )
+    CORBA::InterfaceDefSeq const &supports_interfaces)
 {
   TAO_ComponentContainer_i::tmp_name_holder_ = name;
   ACE_Configuration_Section_Key new_key;
@@ -68,7 +65,7 @@ TAO_ComponentContainer_i::create_component_i (
 
   if (! CORBA::is_nil (base_component))
     {
-      const char *base_path =
+      char const *base_path =
         TAO_IFR_Service_Utils::reference_to_path (base_component);
 
       // Get the servant's key into the temporary key holder, because
@@ -78,7 +75,7 @@ TAO_ComponentContainer_i::create_component_i (
                                   this->repo_->root_key (),
                                   base_path,
                                   TAO_IFR_Service_Utils::tmp_key_,
-                                  0
+                                  false
                                 );
       TAO_IFR_Service_Utils::name_exists (&TAO_ComponentDef_i::name_clash,
                                           new_key,
@@ -110,13 +107,10 @@ TAO_ComponentContainer_i::create_component_i (
                                                  "count",
                                                  count);
 
-      const char *supported_path = 0;
-      char *stringified = 0;
-
       for (i = 0; i < count; ++i)
         {
-          stringified = TAO_IFR_Service_Utils::int_to_string (i);
-          supported_path =
+          char * const stringified = TAO_IFR_Service_Utils::int_to_string (i);
+          char const * const supported_path =
             TAO_IFR_Service_Utils::reference_to_path (
                 supports_interfaces[i]
               );
@@ -137,14 +131,13 @@ TAO_ComponentContainer_i::create_component_i (
 
 CORBA::ComponentIR::HomeDef_ptr
 TAO_ComponentContainer_i::create_home (
-    const char *id,
-    const char *name,
-    const char *version,
+    char const *id,
+    char const *name,
+    char const *version,
     CORBA::ComponentIR::HomeDef_ptr base_home,
     CORBA::ComponentIR::ComponentDef_ptr managed_component,
-    const CORBA::InterfaceDefSeq &supports_interfaces,
-    CORBA::ValueDef_ptr primary_key
-  )
+    CORBA::InterfaceDefSeq const &supports_interfaces,
+    CORBA::ValueDef_ptr primary_key)
 {
   TAO_IFR_WRITE_GUARD_RETURN (CORBA::ComponentIR::HomeDef::_nil ());
 
@@ -161,14 +154,13 @@ TAO_ComponentContainer_i::create_home (
 
 CORBA::ComponentIR::HomeDef_ptr
 TAO_ComponentContainer_i::create_home_i (
-    const char *id,
-    const char *name,
-    const char *version,
+    char const *id,
+    char const *name,
+    char const *version,
     CORBA::ComponentIR::HomeDef_ptr base_home,
     CORBA::ComponentIR::ComponentDef_ptr managed_component,
-    const CORBA::InterfaceDefSeq &supports_interfaces,
-    CORBA::ValueDef_ptr primary_key
-  )
+    CORBA::InterfaceDefSeq const &supports_interfaces,
+    CORBA::ValueDef_ptr primary_key)
 {
   TAO_ComponentContainer_i::tmp_name_holder_ = name;
   ACE_Configuration_Section_Key new_key;
@@ -186,7 +178,7 @@ TAO_ComponentContainer_i::create_home_i (
         "defns"
       );
 
-  char *base_path = 0;
+  char *base_path {};
 
   if (! CORBA::is_nil (base_home))
     {
@@ -219,12 +211,11 @@ TAO_ComponentContainer_i::create_home_i (
                                                  "count",
                                                  length);
 
-      char *supported_path = 0;
-      char *stringified = 0;
+      char *stringified {};
 
       for (i = 0; i < length; ++i)
         {
-          supported_path =
+          char * const supported_path =
             TAO_IFR_Service_Utils::reference_to_path (
                 supports_interfaces[i]
               );
@@ -255,17 +246,16 @@ TAO_ComponentContainer_i::create_home_i (
 
 CORBA::ComponentIR::EventDef_ptr
 TAO_ComponentContainer_i::create_event (
-    const char *id,
-    const char *name,
-    const char *version,
+    char const *id,
+    char const *name,
+    char const *version,
     CORBA::Boolean is_custom,
     CORBA::Boolean is_abstract,
     CORBA::ValueDef_ptr base_value,
     CORBA::Boolean is_truncatable,
-    const CORBA::ValueDefSeq &abstract_base_values,
-    const CORBA::InterfaceDefSeq &supported_interfaces,
-    const CORBA::ExtInitializerSeq &initializers
-  )
+    CORBA::ValueDefSeq const &abstract_base_values,
+    CORBA::InterfaceDefSeq const &supported_interfaces,
+    CORBA::ExtInitializerSeq const &initializers)
 {
   TAO_IFR_WRITE_GUARD_RETURN (CORBA::ComponentIR::EventDef::_nil ());
 
@@ -285,17 +275,16 @@ TAO_ComponentContainer_i::create_event (
 
 CORBA::ComponentIR::EventDef_ptr
 TAO_ComponentContainer_i::create_event_i (
-    const char *id,
-    const char *name,
-    const char *version,
+    char const *id,
+    char const *name,
+    char const *version,
     CORBA::Boolean is_custom,
     CORBA::Boolean is_abstract,
     CORBA::ValueDef_ptr base_value,
     CORBA::Boolean is_truncatable,
-    const CORBA::ValueDefSeq &abstract_base_values,
-    const CORBA::InterfaceDefSeq &supported_interfaces,
-    const CORBA::ExtInitializerSeq &initializers
-  )
+    CORBA::ValueDefSeq const &abstract_base_values,
+    CORBA::InterfaceDefSeq const &supported_interfaces,
+    CORBA::ExtInitializerSeq const &initializers)
 {
   TAO_ComponentContainer_i::tmp_name_holder_ = name;
   ACE_Configuration_Section_Key new_key;
@@ -327,7 +316,7 @@ TAO_ComponentContainer_i::create_event_i (
 
   if (!CORBA::is_nil (base_value))
     {
-      const char *base_path =
+      char const *base_path =
         TAO_IFR_Service_Utils::reference_to_path (base_value);
 
       // Get the servant's key into the temporary key holder, because
@@ -337,7 +326,7 @@ TAO_ComponentContainer_i::create_event_i (
                                   this->repo_->root_key (),
                                   base_path,
                                   TAO_IFR_Service_Utils::tmp_key_,
-                                  0
+                                  false
                                 );
       TAO_IFR_Service_Utils::name_exists (&TAO_ValueDef_i::name_clash,
                                           new_key,
@@ -360,11 +349,9 @@ TAO_ComponentContainer_i::create_event_i (
                                             1,
                                             bases_key);
 
-      char *base_path = 0;
-
       for (i = 0; i < length; ++i)
         {
-          base_path =
+          char * const base_path =
             TAO_IFR_Service_Utils::reference_to_path (
                 abstract_base_values[i]
               );
@@ -388,7 +375,7 @@ TAO_ComponentContainer_i::create_event_i (
       this->repo_->config ()->set_integer_value (supported_key,
                                                  "count",
                                                  length);
-      char *supported_path = 0;
+      char *supported_path {};
 
       for (i = 0; i < length; ++i)
         {
@@ -414,8 +401,7 @@ TAO_ComponentContainer_i::create_event_i (
                                             initializers_key);
 
       CORBA::ULong count = 0;
-      char *path = 0;
-      char *stringified = 0;
+      char *stringified {};
       ACE_Configuration_Section_Key initializer_key;
       ACE_Configuration_Section_Key outer_key;
       ACE_Configuration_Section_Key inner_key;
@@ -426,7 +412,7 @@ TAO_ComponentContainer_i::create_event_i (
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (initializers_key,
                                                 stringified,
-                                                1,
+                                                true,
                                                 initializer_key);
           this->repo_->config ()->set_string_value (
                                       initializer_key,
@@ -447,12 +433,12 @@ TAO_ComponentContainer_i::create_event_i (
                                                          "count",
                                                          count);
 
-              for (CORBA::ULong j = 0; j < count; ++j)
+              for (CORBA::ULong j {}; j < count; ++j)
                 {
                   stringified = TAO_IFR_Service_Utils::int_to_string (j);
                   this->repo_->config ()->open_section (outer_key,
                                                         stringified,
-                                                        1,
+                                                        true,
                                                         inner_key);
 
                   this->repo_->config ()->set_string_value (
@@ -461,7 +447,7 @@ TAO_ComponentContainer_i::create_event_i (
                       initializers[i].members[j].name.in ()
                     );
 
-                  path =
+                  char * const path =
                     TAO_IFR_Service_Utils::reference_to_path (
                               initializers[i].members[j].type_def.in ()
                             );
@@ -485,7 +471,7 @@ TAO_ComponentContainer_i::create_event_i (
                                                          "count",
                                                          count);
 
-              for (CORBA::ULong k = 0; k < count; ++k)
+              for (CORBA::ULong k {}; k < count; ++k)
                 {
                   this->repo_->config ()->get_string_value (
                       this->repo_->repo_ids_key (),
@@ -512,10 +498,10 @@ TAO_ComponentContainer_i::create_event_i (
 }
 
 int
-TAO_ComponentContainer_i::same_as_tmp_name (const char *name)
+TAO_ComponentContainer_i::same_as_tmp_name (char const *name)
 {
   return
-    ACE_OS::strcmp (TAO_ComponentContainer_i::tmp_name_holder_, name) == 0;
+    std::strcmp (TAO_ComponentContainer_i::tmp_name_holder_, name) == 0;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

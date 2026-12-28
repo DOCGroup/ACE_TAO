@@ -15,8 +15,8 @@ ACE_Local_Memory_Pool::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-ACE_Local_Memory_Pool::ACE_Local_Memory_Pool (const ACE_TCHAR *,
-                                              const OPTIONS *)
+ACE_Local_Memory_Pool::ACE_Local_Memory_Pool (ACE_TCHAR const *,
+                                              OPTIONS const *)
 {
   ACE_TRACE ("ACE_Local_Memory_Pool::ACE_Local_Memory_Pool");
 }
@@ -49,11 +49,11 @@ ACE_Local_Memory_Pool::acquire (size_t nbytes,
   ACE_TRACE ("ACE_Local_Memory_Pool::acquire");
   rounded_bytes = this->round_up (nbytes);
 
-  char *temp = nullptr;
+  char *temp {};
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_RETURN (temp,
                         static_cast<char*>(ACE_Allocator::instance()->malloc(sizeof(char) * rounded_bytes)),
-                        0);
+                        nullptr);
 #else
   ACE_NEW_RETURN (temp,
                   char[rounded_bytes],
@@ -63,9 +63,11 @@ ACE_Local_Memory_Pool::acquire (size_t nbytes,
   std::unique_ptr<char[]> cp (temp);
 
   if (this->allocated_chunks_.insert (cp.get ()) != 0)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) insertion into set failed\n")),
-                      0);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                            ACE_TEXT ("(%P|%t) insertion into set failed\n")),
+                           0);
+    }
 
   return cp.release ();
 }

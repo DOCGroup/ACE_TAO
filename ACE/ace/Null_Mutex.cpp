@@ -1,8 +1,5 @@
 /**
  * @file Null_Mutex.cpp
- *
- *
- *
  * @author Justin Wilson <wilsonj@ociweb.com>
  */
 

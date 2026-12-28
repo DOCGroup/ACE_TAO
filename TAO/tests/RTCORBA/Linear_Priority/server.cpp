@@ -1,10 +1,12 @@
 #include "ace/Get_Opt.h"
+#include <cstring>
 #include "ace/Task.h"
 #include "tao/ORB_Core.h"
 #include "testS.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "../check_supported_priorities.cpp"
 #include "../common_args.cpp"
+#include <memory>
 
 class test_i :
   public POA_test
@@ -12,14 +14,18 @@ class test_i :
 public:
   test_i (CORBA::ORB_ptr orb,
           PortableServer::POA_ptr poa);
+  test_i (test_i const &) = delete;
+  test_i (test_i &&) = delete;
+  test_i &operator= (test_i const &) = delete;
+  test_i &operator= (test_i &&) = delete;
 
-  void method ();
+  void method () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  void shutdown ();
+  void shutdown () override;
   //FUZZ: enable check_for_lack_ACE_OS
 
-  PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
 private:
   CORBA::ORB_var orb_;
@@ -55,25 +61,25 @@ test_i::_default_POA ()
   return PortableServer::POA::_duplicate (this->poa_.in ());
 }
 
-static CORBA::ULong stacksize = 0;
+static CORBA::ULong stacksize {};
 static CORBA::ULong static_threads = 2;
-static CORBA::ULong dynamic_threads = 0;
-static CORBA::Boolean allow_request_buffering = 0;
-static CORBA::ULong max_buffered_requests = 0;
-static CORBA::ULong max_request_buffer_size = 0;
-static CORBA::Boolean allow_borrowing = 0;
+static CORBA::ULong dynamic_threads {};
+static CORBA::Boolean allow_request_buffering {};
+static CORBA::ULong max_buffered_requests {};
+static CORBA::ULong max_request_buffer_size {};
+static CORBA::Boolean allow_borrowing {};
 
-static const ACE_TCHAR *ior = ACE_TEXT("ior");
+static ACE_TCHAR const *ior = ACE_TEXT("ior");
 static int debug = 1;
 
-static const ACE_TCHAR *bands_file = ACE_TEXT ("bands");
-static const ACE_TCHAR *lanes_file = ACE_TEXT ("lanes");
+static ACE_TCHAR const *bands_file = ACE_TEXT ("bands");
+static ACE_TCHAR const *lanes_file = ACE_TEXT ("lanes");
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:b:d:l:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -113,25 +119,23 @@ parse_args (int argc, ACE_TCHAR **argv)
 static void
 write_iors_to_file (CORBA::Object_ptr object,
                     CORBA::ORB_ptr orb,
-                    const ACE_TCHAR *filename)
+                    ACE_TCHAR const *filename)
 {
-  FILE *file =
-    ACE_OS::fopen (filename, "w");
-  ACE_ASSERT (file != 0);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
+  if (!ior_file)
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")));
+      throw CORBA::INTERNAL ();
+    }
 
-  CORBA::String_var ior =
-    orb->object_to_string (object);
+  CORBA::String_var const ior = orb->object_to_string (object);
 
   u_int result = 0;
   result =
-    ACE_OS::fprintf (file,
-                     "%s",
-                     ior.in ());
+    ACE_OS::fprintf (ior_file.get (), "%s", ior.in ());
 
-  ACE_ASSERT (result == ACE_OS::strlen (ior.in ()));
+  ACE_ASSERT (result == std::strlen (ior.in ()));
   ACE_UNUSED_ARG (result);
-
-  ACE_OS::fclose (file);
 }
 
 class Task : public ACE_Task_Base
@@ -139,15 +143,19 @@ class Task : public ACE_Task_Base
 public:
   Task (ACE_Thread_Manager &thread_manager,
         CORBA::ORB_ptr orb);
+  Task (Task const &) = delete;
+  Task (Task &&) = delete;
+  Task &operator= (Task const &) = delete;
+  Task &operator= (Task &&) = delete;
 
-  int svc ();
+  int svc () override;
 
   CORBA::ORB_var orb_;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
@@ -160,17 +168,14 @@ Task::svc ()
       CORBA::Object_var object =
         this->orb_->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       object =
         this->orb_->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       CORBA::PolicyList policies;
 
@@ -181,7 +186,9 @@ Task::svc ()
                             policies,
                             debug);
       if (result != 0)
+      {
         return result;
+      }
 
       result =
         get_priority_lanes ("server",
@@ -197,14 +204,16 @@ Task::svc ()
                             policies,
                             debug);
       if (result != 0)
+      {
         return result;
+      }
 
-      CORBA::Policy_var priority_model_policy =
+      CORBA::Policy_var const priority_model_policy =
         rt_orb->create_priority_model_policy (RTCORBA::CLIENT_PROPAGATED,
                                               0);
 
       // Implicit_activation policy.
-      CORBA::Policy_var implicit_activation_policy =
+      CORBA::Policy_var const implicit_activation_policy =
         root_poa->create_implicit_activation_policy (PortableServer::IMPLICIT_ACTIVATION);
 
       policies.length (policies.length () + 1);
@@ -215,12 +224,12 @@ Task::svc ()
       policies[policies.length () - 1] =
         implicit_activation_policy;
 
-      PortableServer::POA_var poa =
+      PortableServer::POA_var const poa =
         root_poa->create_POA ("child",
                               poa_manager.in (),
                               policies);
 
-      test_i *servant = 0;
+      test_i *servant {};
       ACE_NEW_THROW_EX (servant,
                         test_i (this->orb_.in (),
                                 poa.in ()),
@@ -228,13 +237,11 @@ Task::svc ()
 
       PortableServer::ServantBase_var safe_servant (servant);
 
-      PortableServer::ObjectId_var id =
-        poa->activate_object (servant);
+      PortableServer::ObjectId_var const id = poa->activate_object (servant);
 
-      CORBA::Object_var object_act = poa->id_to_reference (id.in ());
+      CORBA::Object_var const object_act = poa->id_to_reference (id.in ());
 
-      test_var test =
-        test::_narrow (object_act.in ());
+      test_var const test = test::_narrow (object_act.in ());
 
       write_iors_to_file (test.in (),
                           this->orb_.in (),
@@ -246,7 +253,7 @@ Task::svc ()
 
       this->orb_->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;
@@ -260,8 +267,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       int result =
         parse_args (argc, argv);
@@ -271,7 +277,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Make sure we can support multiple priorities that are required
       // for this test.
       if (!check_supported_priorities (orb.in ()))
+      {
         return 2;
+      }
 
       // Thread Manager for managing task.
       ACE_Thread_Manager thread_manager;
@@ -281,10 +289,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                  orb.in ());
 
       // Task activation flags.
-      long flags =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
       result =
@@ -310,7 +315,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

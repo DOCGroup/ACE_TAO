@@ -3,22 +3,16 @@
 #include "tao/debug.h"
 #include "MultiTypes.h"
 
-
-//*****************************************************************************************************
-
 MultiTypes_PushConsumer::MultiTypes_PushConsumer (MultiTypes* client)
   :client_ (client)
 {
 }
 
 void
-MultiTypes_PushConsumer::push (const CORBA::Any & /*data*/
-                               )
+MultiTypes_PushConsumer::push (CORBA::Any const & /*data*/)
 {
   client_->on_received_event (this);
 }
-
-/***************************************************************************/
 
 MultiTypes_StructuredPushConsumer::MultiTypes_StructuredPushConsumer (MultiTypes* client)
   :client_ (client)
@@ -26,13 +20,10 @@ MultiTypes_StructuredPushConsumer::MultiTypes_StructuredPushConsumer (MultiTypes
 }
 
 void
-MultiTypes_StructuredPushConsumer::push_structured_event (const CosNotification::StructuredEvent & /*notification*/
-                                      )
+MultiTypes_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const & /*notification*/)
 {
   client_->on_received_event (this);
 }
-
-/***************************************************************************/
 
 MultiTypes_SequencePushConsumer::MultiTypes_SequencePushConsumer (MultiTypes* client)
   :client_ (client)
@@ -42,13 +33,10 @@ MultiTypes_SequencePushConsumer::MultiTypes_SequencePushConsumer (MultiTypes* cl
 // TODO: if the batch contains more than one event this counts only one received event
 // Since this should *never* happen, I'm not fixing it now.
 void
-MultiTypes_SequencePushConsumer::push_structured_events (const CosNotification::EventBatch & /*notifications*/
-                                                         )
+MultiTypes_SequencePushConsumer::push_structured_events (CosNotification::EventBatch const & /*notifications*/)
 {
   client_->on_received_event (this);
 }
-
-/***************************************************************************/
 
 MultiTypes::MultiTypes ()
   :any_consumer_ (0),
@@ -64,9 +52,7 @@ MultiTypes::MultiTypes ()
 {
 }
 
-MultiTypes::~MultiTypes ()
-{
-}
+MultiTypes::~MultiTypes () = default;
 
 void
 MultiTypes::on_received_event (MultiTypes_PushConsumer* consumer)
@@ -74,14 +60,17 @@ MultiTypes::on_received_event (MultiTypes_PushConsumer* consumer)
   ++any_event_count_;
 
   if (TAO_debug_level)
+  {
     ACE_DEBUG ((LM_DEBUG, "PushConsumer received event #%d\n", any_event_count_.value ()));
-
+  }
 
   if (disconnect_on_last_event_ == 1)
   {
     consumer->disconnect ();
     if (TAO_debug_level)
+    {
       ACE_DEBUG ((LM_DEBUG, "PushConsumer has been disconnected.\n"));
+    }
     consumer = 0;
   }
 }
@@ -92,14 +81,17 @@ MultiTypes::on_received_event (MultiTypes_StructuredPushConsumer* consumer)
   ++struct_event_count_;
 
   if (TAO_debug_level)
+  {
     ACE_DEBUG ((LM_DEBUG, "StructuredPushConsumer received event #%d\n", struct_event_count_.value ()));
-
+  }
 
   if (disconnect_on_last_event_ == 1)
   {
     consumer->disconnect ();
     if (TAO_debug_level)
+    {
       ACE_DEBUG ((LM_DEBUG, "StructuredPushConsumer has been disconnected.\n"));
+    }
     consumer = 0;
   }
 }
@@ -110,15 +102,18 @@ MultiTypes::on_received_event (MultiTypes_SequencePushConsumer* consumer)
   ++seq_event_count_;
 
   if (TAO_debug_level)
+  {
     ACE_DEBUG ((LM_DEBUG, "SequencePushConsumer received event #%d\n", seq_event_count_.value ()));
-
+  }
 
   if (disconnect_on_last_event_ == 1)
   {
     consumer->disconnect ();
 
     if (TAO_debug_level)
+    {
       ACE_DEBUG ((LM_DEBUG, "SequencePushConsumer has been disconnected.\n"));
+    }
     consumer = 0;
   }
 }
@@ -165,7 +160,6 @@ MultiTypes::init (int argc,
   any_consumer_->init (root_poa_.in ());
 
   any_consumer_->connect (this->consumer_admin_.in ());
-
 
   sequence_consumer_->init (root_poa_.in ());
 
@@ -216,14 +210,16 @@ MultiTypes::run_test ()
   any <<= (CORBA::Long)0;
 
   if (TAO_debug_level)
+  {
     ACE_DEBUG ((LM_DEBUG, "Sending Any Event..\n"));
+  }
   any_supplier_->send_event (any);
 
   if (TAO_debug_level)
+  {
     ACE_DEBUG ((LM_DEBUG, "Waiting for consumers to receive the 1 event..\n"));
+  }
   this->wait_for_all_consumers (1);
-
-  /*****************************************************************************/
 
   // Reset Count
   any_event_count_ = 0;
@@ -237,14 +233,16 @@ MultiTypes::run_test ()
   event.header.fixed_header.event_name = CORBA::string_dup("myevent");
 
   if (TAO_debug_level)
+  {
     ACE_DEBUG ((LM_DEBUG, "Sending Structured Event..\n"));
+  }
   structured_supplier_->send_event (event);
 
   if (TAO_debug_level)
+  {
     ACE_DEBUG ((LM_DEBUG, "Waiting for consumers to receive the 1 event..\n"));
+  }
   this->wait_for_all_consumers (1);
-
-  /*****************************************************************************/
 
   // Reset Count
   any_event_count_ = 0;
@@ -264,14 +262,17 @@ MultiTypes::run_test ()
   events[1] = event;
 
   if (TAO_debug_level)
+  {
     ACE_DEBUG ((LM_DEBUG, "Sending Sequence Event..\n"));
+  }
   sequence_supplier_->send_events (events);
 
   if (TAO_debug_level)
+  {
     ACE_DEBUG ((LM_DEBUG, "Waiting for consumers to receive the 2 events..\n"));
+  }
   this->wait_for_all_consumers (2);
 
-  /*****************************************************************************/
   // Reset Count
   any_event_count_ = 0;
   struct_event_count_ = 0;
@@ -281,11 +282,15 @@ MultiTypes::run_test ()
   disconnect_on_last_event_ = 1;
 
   if (TAO_debug_level)
+  {
     ACE_DEBUG ((LM_DEBUG, "Sending LAST Any Event, Consumers will attempt disconnect..\n"));
+  }
   any_supplier_->send_event (any);
 
   if (TAO_debug_level)
+  {
     ACE_DEBUG ((LM_DEBUG, "Waiting for consumers to receive the 1 event..\n"));
+  }
   this->wait_for_all_consumers (1);
 
   ACE_DEBUG ((LM_DEBUG, "MultiTypes test has run successfully!\n"));
@@ -323,8 +328,6 @@ MultiTypes::check_results ()
   return 0;
 }
 
-/***************************************************************************/
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
@@ -344,19 +347,19 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       client.end_test ();
     }
-  catch (const CORBA::Exception& se)
+  catch (CORBA::Exception const &se)
     {
       se._tao_print_exception ("Error: ");
       return 1;
     }
 
-  int status = 0;
+  int status {};
 
   try
     {
       status = client.check_results ();
     }
-  catch (const CORBA::Exception& se)
+  catch (CORBA::Exception const &se)
     {
       se._tao_print_exception ("Error: ");
       status = 1;

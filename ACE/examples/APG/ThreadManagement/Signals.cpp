@@ -7,12 +7,13 @@
 #include "ace/Log_Msg.h"
 #include "ace/Signal.h"
 #include "ace/Sig_Handler.h"
+#include <memory>
 
 // Listing 1 code/ch13
 class SignalableTask : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  virtual int handle_signal (int signum, siginfo_t *  = 0, ucontext_t * = 0)
+  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override
   {
     if (signum == SIGUSR1)
       {
@@ -24,24 +25,28 @@ public:
     return 0;
   }
 
-  virtual int svc ()
+  int svc () override
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Starting thread\n")));
 
-    while (1)
+    while (true)
       {
-        ACE_Message_Block* mb = 0;
+        ACE_Message_Block *mb {};
         ACE_Time_Value tv (0, 1000);
-        tv += ACE_OS::time (0);
-        int result = this->getq (mb, &tv);
+        tv += ACE_OS::time (nullptr);
+        int const result = this->getq (mb, std::addressof (tv));
         if (result == -1 && errno == EWOULDBLOCK)
-          continue;
+          {
+            continue;
+          }
         else
-          process_message (mb);
+          {
+            process_message (mb);
+          }
       }
 
-      ACE_NOTREACHED (return 0);
-    }
+    ACE_NOTREACHED (return 0);
+  }
 
   void handle_alert ();
   void process_message (ACE_Message_Block *mb);
@@ -65,7 +70,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   handler.activate (THR_NEW_LWP | THR_JOINABLE , 5);
 
   ACE_Sig_Handler sh;
-  sh.register_handler (SIGUSR1, &handler);
+  sh.register_handler (SIGUSR1, std::addressof (handler));
 
   ACE_OS::sleep (1);
 

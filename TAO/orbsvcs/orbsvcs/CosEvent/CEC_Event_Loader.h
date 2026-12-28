@@ -1,10 +1,6 @@
-// -*- C++ -*-
-
 /**
  * @file CEC_Event_Loader.h
- *
- * Define a class to dynamically load the COS Event Service.
- *
+ * @brief Define a class to dynamically load the COS Event Service.
  * @author Priyanka Gontla <pgontla@ece.uci.edu>
  */
 
@@ -37,28 +33,29 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Event_Serv_Export TAO_CEC_Event_Loader : public TAO_Object_Loader
 {
 public:
-  /// Constructor
+  TAO_CEC_Event_Loader (const TAO_CEC_Event_Loader &) = delete;
+  TAO_CEC_Event_Loader &operator= (const TAO_CEC_Event_Loader &) = delete;
+  TAO_CEC_Event_Loader (TAO_CEC_Event_Loader &&) = delete;
+  TAO_CEC_Event_Loader &operator= (TAO_CEC_Event_Loader &&) = delete;
   TAO_CEC_Event_Loader ();
+  ~TAO_CEC_Event_Loader () override = default;
 
-  /// Destructor
-  ~TAO_CEC_Event_Loader () = default;
-
-  //@{
+  /// @{
   /**
    * @name Derived from ACE_Service_Object
    */
-  virtual int init (int argc, ACE_TCHAR *argv[]);
-  virtual int fini ();
-  //@}
+  int init (int argc, ACE_TCHAR *argv[]) override;
+  int fini () override;
+  /// @}
 
-  //@{
+  /// @{
   /**
    * @name Derived from TAO_Object_Loader
    */
-  virtual CORBA::Object_ptr create_object (CORBA::ORB_ptr orb,
-                                           int argc,
-                                           ACE_TCHAR *argv[]);
-  //@}
+  CORBA::Object_ptr create_object (CORBA::ORB_ptr orb,
+                                   int argc,
+                                   ACE_TCHAR *argv[]) override;
+  /// @}
 
 protected:
   /// Keep a pointer to the underlying ORB.
@@ -71,7 +68,7 @@ protected:
   TAO_CEC_EventChannel_Attributes *attributes_;
 
   /// Factory used to configure the Event Service strategies.
-  TAO_CEC_Factory *factory_;
+  TAO_CEC_Factory *factory_ {};
 
   /// The Event Service implementation class.
   TAO_CEC_EventChannel *ec_impl_;
@@ -92,12 +89,6 @@ protected:
 
   /// The name used when binding to the NamingService.
   CosNaming::Name channel_name_;
-
-private:
-  TAO_CEC_Event_Loader (const TAO_CEC_Event_Loader &) = delete;
-  TAO_CEC_Event_Loader &operator= (const TAO_CEC_Event_Loader &) = delete;
-  TAO_CEC_Event_Loader (TAO_CEC_Event_Loader &&) = delete;
-  TAO_CEC_Event_Loader &operator= (TAO_CEC_Event_Loader &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

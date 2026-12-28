@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file LB_LeastLoaded.h
- *
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef LB_LEAST_LOADED_H
 #define LB_LEAST_LOADED_H
@@ -34,13 +28,13 @@ namespace TAO_LB
    *
    * Defaults defined by the Load Balancing specification.
    */
-  //@{
-  const CORBA::Float LL_DEFAULT_CRITICAL_THRESHOLD = 0;
-  const CORBA::Float LL_DEFAULT_REJECT_THRESHOLD = 0;
-  const CORBA::Float LL_DEFAULT_TOLERANCE = 1;
-  const CORBA::Float LL_DEFAULT_DAMPENING = 0;
-  const CORBA::Float LL_DEFAULT_PER_BALANCE_LOAD = 0;
-  //@}
+  /// @{
+  inline constexpr CORBA::Float LL_DEFAULT_CRITICAL_THRESHOLD = 0;
+  inline constexpr CORBA::Float LL_DEFAULT_REJECT_THRESHOLD = 0;
+  inline constexpr CORBA::Float LL_DEFAULT_TOLERANCE = 1;
+  inline constexpr CORBA::Float LL_DEFAULT_DAMPENING = 0;
+  inline constexpr CORBA::Float LL_DEFAULT_PER_BALANCE_LOAD = 0;
+  /// @}
 
   /**
    * @name TAO-specific LeastLoaded strategy parameters.
@@ -48,7 +42,7 @@ namespace TAO_LB
    * Parameters internal to TAO's LeastLoaded strategy
    * implementation.
    */
-  //@{
+  /// @{
   /// Percentage difference between two load values that determines
   /// whether the loads are considered equivalent.
   /**
@@ -59,8 +53,9 @@ namespace TAO_LB
    * residing at the location corresponding to one of the two loads
    * will be selected at random.
    */
-  const CORBA::Float LL_DEFAULT_LOAD_PERCENT_DIFF_CUTOFF = 0.01f;  // 1%
-  //@}
+  /// Default load difference cutoff is 1%.
+  inline constexpr CORBA::Float LL_DEFAULT_LOAD_PERCENT_DIFF_CUTOFF = 0.01f;
+  /// @}
 }
 
 /**
@@ -75,7 +70,6 @@ class TAO_LB_LeastLoaded
   : public virtual POA_CosLoadBalancing::Strategy
 {
 public:
-  /// Constructor.
   TAO_LB_LeastLoaded (PortableServer::POA_ptr poa);
 
   /**
@@ -83,42 +77,46 @@ public:
    *
    * Methods required by the CosLoadBalancing::Strategy interface.
    */
-  //@{
-  virtual char * name ();
+  /// @{
+  char * name () override;
 
-  virtual CosLoadBalancing::Properties * get_properties ();
+  CosLoadBalancing::Properties * get_properties () override;
 
-  virtual void push_loads (
-      const PortableGroup::Location & the_location,
-      const CosLoadBalancing::LoadList & loads);
+  void push_loads (
+      PortableGroup::Location const & the_location,
+      CosLoadBalancing::LoadList const & loads) override;
 
-  virtual CosLoadBalancing::LoadList * get_loads (
+  CosLoadBalancing::LoadList * get_loads (
       CosLoadBalancing::LoadManager_ptr load_manager,
-      const PortableGroup::Location & the_location);
+      PortableGroup::Location const & the_location) override;
 
-  virtual CORBA::Object_ptr next_member (
+  CORBA::Object_ptr next_member (
       PortableGroup::ObjectGroup_ptr object_group,
-      CosLoadBalancing::LoadManager_ptr load_manager);
+      CosLoadBalancing::LoadManager_ptr load_manager) override;
 
-  virtual void analyze_loads (
+  void analyze_loads (
       PortableGroup::ObjectGroup_ptr object_group,
-      CosLoadBalancing::LoadManager_ptr load_manager);
-  //@}
+      CosLoadBalancing::LoadManager_ptr load_manager) override;
+  /// @}
 
   /// Returns the default POA for this servant.
-  virtual PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
   /// Initialize the LeastLoaded instance with the given properties.
-  void init (const PortableGroup::Properties & props);
+  void init (PortableGroup::Properties const & props);
+
+  TAO_LB_LeastLoaded (TAO_LB_LeastLoaded const &) = delete;
+  TAO_LB_LeastLoaded (TAO_LB_LeastLoaded &&) = delete;
+  TAO_LB_LeastLoaded & operator= (TAO_LB_LeastLoaded const &) = delete;
+  TAO_LB_LeastLoaded & operator= (TAO_LB_LeastLoaded &&) = delete;
 
 protected:
-  /// Destructor.
-  ~TAO_LB_LeastLoaded ();
+  ~TAO_LB_LeastLoaded () override;
 
   /// Retrieve the least loaded location from the given list of
   /// locations.
   CORBA::Boolean get_location (CosLoadBalancing::LoadManager_ptr load_manager,
-                               const PortableGroup::Locations & locations,
+                               PortableGroup::Locations const & locations,
                                PortableGroup::Location & location);
 
   /// Return the effective load.
@@ -128,13 +126,13 @@ protected:
   /// Push the new load into this Strategy's load processor, and
   /// return the corresponding effective load.
   void push_loads (
-      const PortableGroup::Location & the_location,
-      const CosLoadBalancing::LoadList & loads,
+      PortableGroup::Location const & the_location,
+      CosLoadBalancing::LoadList const & loads,
       CosLoadBalancing::Load & effective_load);
 
   /// Utility method to extract a CORBA::Float value from the given
   /// property.
-  void extract_float_property (const PortableGroup::Property & property,
+  void extract_float_property (PortableGroup::Property const & property,
                                CORBA::Float & value);
 
 private:
@@ -142,11 +140,11 @@ private:
   PortableServer::POA_var poa_;
 
   /// Table that maps location to load list.
-  TAO_LB_LoadMap * load_map_;
+  TAO_LB_LoadMap * load_map_ {};
 
   /// Lock used to ensure atomic access to state retained by this
   /// class.
-  TAO_SYNCH_MUTEX * lock_;
+  TAO_SYNCH_MUTEX * lock_ {};
 
   /// Cached set of properties used when initializing this strategy.
   CosLoadBalancing::Properties properties_;
@@ -156,7 +154,7 @@ private:
    *
    * Cached LeastLoaded load balancing strategy property values.
    */
-  //@{
+  /// @{
   /// The critical load threshold.
   /**
    * Load rebalancing/shedding will occur if loads at a given location
@@ -187,11 +185,10 @@ private:
   ///
   CORBA::Float per_balance_load_;
 
-  //@}
+  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
 
 #if defined (__ACE_INLINE__)
 #include "orbsvcs/LoadBalancing/LB_LeastLoaded.inl"

@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 // The interface between one or more consumers and an Event Server
 // ACE_Stream.
 
@@ -20,32 +19,47 @@
 
 class Consumer_Handler; // Forward declaration....
 
-typedef ACE_HANDLE CONSUMER_KEY;
+using CONSUMER_KEY = ACE_HANDLE;
 
-typedef Peer_Router<Consumer_Handler, CONSUMER_KEY> CONSUMER_ROUTER;
+using CONSUMER_ROUTER = Peer_Router<Consumer_Handler, CONSUMER_KEY>;
 
 class Consumer_Handler
   : public Peer_Handler<CONSUMER_ROUTER, CONSUMER_KEY>
 {
 public:
-  Consumer_Handler (ACE_Thread_Manager *tm = 0);
-  virtual int open (void *);
+  Consumer_Handler (ACE_Thread_Manager *tm = nullptr);
+  Consumer_Handler (Consumer_Handler const &) = delete;
+  Consumer_Handler (Consumer_Handler &&) = delete;
+  Consumer_Handler &operator= (Consumer_Handler const &) = delete;
+  Consumer_Handler &operator= (Consumer_Handler &&) = delete;
+  int open (void *) override;
 };
 
+/// The interface between one or more consumers and an Event Server ACE_Stream.
 class Consumer_Router : public CONSUMER_ROUTER
 {
 public:
   Consumer_Router (ACE_Thread_Manager *thr_manager);
+  Consumer_Router (Consumer_Router const &) = delete;
+  Consumer_Router (Consumer_Router &&) = delete;
+  Consumer_Router &operator= (Consumer_Router const &) = delete;
+  Consumer_Router &operator= (Consumer_Router &&) = delete;
 
 protected:
-  // ACE_Task hooks..
-  virtual int open (void *a = 0);
-  virtual int close (u_long flags = 0);
-  virtual int put (ACE_Message_Block *msg, ACE_Time_Value * = 0);
-  virtual int svc ();
+  /// @name ACE_Task hooks
+  /// @{
+  int open (void *a = nullptr) override;
+  int close (u_long flags = 0) override;
+  int put (ACE_Message_Block *msg, ACE_Time_Value * = nullptr) override;
+  int svc () override;
 
-  // Dynamic linking hooks.
-  virtual int info (ACE_TCHAR **info_string, size_t length) const;
+  /// @}
+
+  /// @name Dynamic linking hooks
+  /// @{
+
+  int info (ACE_TCHAR **info_string, size_t length) const override;
+  /// @}
 };
 #endif /* ACE_HAS_THREADS */
 #endif /* _CONSUMER_ROUTER_H */

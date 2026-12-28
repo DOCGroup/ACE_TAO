@@ -1,5 +1,5 @@
-// -*- C++ -*-
 #include "Client_ORBInitializer.h"
+#include <cstring>
 
 #if TAO_HAS_INTERCEPTORS == 1
 
@@ -18,23 +18,23 @@ void
 Client_ORBInitializer::post_init (
     PortableInterceptor::ORBInitInfo_ptr info)
 {
-  CORBA::String_var orb_id = info->orb_id ();
+  CORBA::String_var const orb_id = info->orb_id ();
 
-  CORBA::StringSeq_var args = info->arguments ();
+  CORBA::StringSeq_var const args = info->arguments ();
 
   CORBA::String_var first_forward_str;
   CORBA::String_var second_forward_str;
 
   // Extract the last forward reference from the argument list.
-  CORBA::ULong args_len = args->length ();
-  for (CORBA::ULong i = 0; i < args_len; ++i)
+  CORBA::ULong const args_len = args->length ();
+  for (CORBA::ULong i {}; i < args_len; ++i)
     {
-      if (ACE_OS::strcmp ("-f", args[i]) == 0
+      if (std::strcmp ("-f", args[i]) == 0
           && i < (args_len - 1))
         {
           first_forward_str = args[i + 1];
         }
-      if (ACE_OS::strcmp ("-s", args[i]) == 0
+      if (std::strcmp ("-s", args[i]) == 0
           && i < (args_len - 1))
         {
           second_forward_str = args[i + 1];

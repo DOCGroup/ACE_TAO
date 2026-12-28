@@ -1,14 +1,12 @@
-//=============================================================================
 /**
-*  @file   be_visitor_traits.cpp
+*  @file be_visitor_traits.cpp
 *
-*  This visitor generates template specializations for traits of various
+*  @brief This visitor generates template specializations for traits of various
 *  kinds for IDL declarations. These specialized template classes are then
 *  used in other template classes in the ORB.
 *
 *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
 */
-//=============================================================================
 
 #include "be_visitor_traits.h"
 #include "be_visitor_context.h"
@@ -39,14 +37,14 @@
 
 #include "ace/Log_Msg.h"
 
+#include <string>
+
 be_visitor_traits::be_visitor_traits (be_visitor_context *ctx)
   : be_visitor_scope (ctx)
 {
 }
 
-be_visitor_traits::~be_visitor_traits ()
-{
-}
+be_visitor_traits::~be_visitor_traits () = default;
 
 int
 be_visitor_traits::visit_root (be_root *node)
@@ -118,12 +116,12 @@ be_visitor_traits::visit_interface (be_interface *node)
     {
       os->gen_ifdef_macro (node->flat_name (), "traits", false);
 
-      const char *fname = node->full_name ();
+      std::string const fname = node->full_name ();
 
       *os << be_nl_2
           << "template<>" << be_nl
-          << "struct " << be_global->stub_export_macro () << " Objref_Traits<"
-          << " ::" << fname << ">" << be_nl
+          << "struct " << be_global->stub_export_macro () << " Objref_Traits<::"
+          << fname << ">" << be_nl
           << "{" << be_idt_nl
           << "static ::" << fname << "_ptr duplicate ("
           << "::" << fname << "_ptr p);" << be_nl
@@ -209,7 +207,7 @@ be_visitor_traits::visit_valuetype (be_valuetype *node)
       os->gen_endif ();
     }
 
-  int status = this->visit_scope (node);
+  int const status = this->visit_scope (node);
 
   if (status != 0)
     {
@@ -235,7 +233,7 @@ be_visitor_traits::visit_valuetype_fwd (be_valuetype_fwd *node)
 
   // The logic in visit_valuetype() should handle what gets generated
   // and what doesn't.
-  int status = this->visit_valuetype (fd);
+  int const status = this->visit_valuetype (fd);
 
   if (status != 0)
     {
@@ -334,7 +332,7 @@ int
 be_visitor_traits::visit_union_branch (be_union_branch *node)
 {
   be_type *ft = dynamic_cast<be_type*> (node->field_type ());
-  AST_Decl::NodeType nt = ft->node_type ();
+  AST_Decl::NodeType const nt = ft->node_type ();
 
   // All we are trying to catch in here are anonymous array members.
   if (nt != AST_Decl::NT_array)
@@ -403,7 +401,7 @@ be_visitor_traits::visit_array (be_array *node)
       return 0;
     }
 
-  ACE_CString name_holder;
+  std::string name_holder;
 
   if (node->is_nested ())
     {
@@ -425,8 +423,6 @@ be_visitor_traits::visit_array (be_array *node)
       name_holder = node->full_name ();
     }
 
-  const char *name = name_holder.fast_rep ();
-
   TAO_OutStream *os = this->ctx_->stream ();
 
   //FUZZ: disable check_for_lack_ACE_OS
@@ -434,27 +430,27 @@ be_visitor_traits::visit_array (be_array *node)
       << "template<>" << be_nl
       << "struct " << be_global->stub_export_macro () << " Array_Traits<"
       << be_idt << be_idt_nl
-      << name << "_forany" << be_uidt_nl
+      << name_holder << "_forany" << be_uidt_nl
       << ">" << be_uidt_nl
       << "{" << be_idt_nl
       << "static void free (" << be_idt << be_idt_nl
-      << name << "_slice * _tao_slice);"
+      << name_holder << "_slice * _tao_slice);"
       << be_uidt
       << be_uidt_nl
-      << "static " << name << "_slice * dup ("
+      << "static " << name_holder << "_slice * dup ("
       << be_idt << be_idt_nl
-      << "const " << name << "_slice * _tao_slice);"
+      << "const " << name_holder << "_slice * _tao_slice);"
       << be_uidt
       << be_uidt_nl
       << "static void copy (" << be_idt << be_idt_nl
-      << name << "_slice * _tao_to," << be_nl
-      << "const " << name << "_slice * _tao_from);"
+      << name_holder << "_slice * _tao_to," << be_nl
+      << "const " << name_holder << "_slice * _tao_from);"
       << be_uidt
       << be_uidt_nl
-      << "static " << name << "_slice * alloc ();"
+      << "static " << name_holder << "_slice * alloc ();"
       << be_nl
       << "static void zero (" << be_idt << be_idt_nl
-      << name << "_slice * _tao_slice);"
+      << name_holder << "_slice * _tao_slice);"
       << be_uidt
       << be_uidt
       << be_uidt_nl

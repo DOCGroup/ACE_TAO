@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 #include "ServerRequest_Interceptor.h"
 #include "orbsvcs/FT_CORBA_ORBC.h"
 #include "tao/IOPC.h"
@@ -12,14 +10,12 @@
 #include "Hello.h"
 
 TAO249_ServerRequest_Interceptor::TAO249_ServerRequest_Interceptor ()
-: orb_ (0),
-  client_id_ (0)
+  : orb_ (nullptr)
+  , client_id_ (0)
 {
 }
 
-TAO249_ServerRequest_Interceptor::~TAO249_ServerRequest_Interceptor ()
-{
-}
+TAO249_ServerRequest_Interceptor::~TAO249_ServerRequest_Interceptor () = default;
 
 
 char *
@@ -43,29 +39,28 @@ void
 TAO249_ServerRequest_Interceptor::receive_request (
   PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
   try
   {
-    IOP::ServiceContext_var sc =
-      ri->get_request_service_context (IOP::FT_REQUEST);
+    IOP::ServiceContext_var const sc = ri->get_request_service_context (IOP::FT_REQUEST);
 
-    TAO_InputCDR cdr (reinterpret_cast <const char*>
-                     (sc->context_data.get_buffer ()),
-                     sc->context_data.length ());
+      TAO_InputCDR cdr (reinterpret_cast<char const *> (sc->context_data.get_buffer ()), sc->context_data.length ());
 
-    CORBA::Boolean byte_order;
+    CORBA::Boolean byte_order {};
 
-    if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+      if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
       {
         throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28, CORBA::COMPLETED_NO);
       }
 
-    cdr.reset_byte_order (static_cast <int> (byte_order));
+      cdr.reset_byte_order (static_cast<int> (byte_order));
 
-    FT::FTRequestServiceContext ftrsc;
+      FT::FTRequestServiceContext ftrsc;
 
     if ((cdr >> ftrsc) == 0)
+    {
       throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28, CORBA::COMPLETED_NO);
+    }
 
     ACE_DEBUG ((LM_DEBUG, "TAO249_ServerRequest_Interceptor::receive_request (%P|%t) called for method: %s ... client retention id is: %d\n", op.in (), ftrsc.retention_id ));
 
@@ -93,7 +88,6 @@ catch (const CORBA::Exception& ex)
       "Exception in TAO249_ServerRequest_Interceptor::receive_request\n");
     throw;
   }
-
 }
 
 void

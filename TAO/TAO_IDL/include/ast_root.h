@@ -67,25 +67,21 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 
 #include "ast_module.h"
 
-// Representation of root of AST.
-
+/// Represents the root of the AST.
 class TAO_IDL_FE_Export AST_Root : public virtual AST_Module
 {
 public:
-  AST_Root (UTL_ScopedName *n);
+  AST_Root () = delete;
+  explicit AST_Root (UTL_ScopedName *n);
+  ~AST_Root () override;
 
-  virtual ~AST_Root ();
+  unsigned long nmembers () const override;
 
-  virtual unsigned long nmembers ();
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &o);
+  int ast_accept (ast_visitor *visitor) override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
-
-  // Cleanup.
-  virtual void destroy ();
+  void destroy () override;
 
   // Final cleanup.
   void fini ();
@@ -94,13 +90,13 @@ public:
 
 private:
   friend class FE_Declarator;
-  friend int tao_yyparse ();
+  friend class tao_yy::parser;
 
   // Add protocol.
 
-  virtual AST_Sequence *fe_add_sequence (AST_Sequence *s);
-  virtual AST_String *fe_add_string (AST_String *s);
-  virtual AST_Array *fe_add_array (AST_Array *a);
+  AST_Sequence *fe_add_sequence (AST_Sequence *s) override;
+  AST_String *fe_add_string (AST_String *s) override;
+  AST_Array *fe_add_array (AST_Array *a) override;
 };
 
 #endif           // _AST_ROOT_AST_ROOT_HH

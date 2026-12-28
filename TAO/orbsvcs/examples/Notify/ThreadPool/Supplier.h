@@ -1,7 +1,5 @@
-/* -*- C++ -*- */
 /**
  *  @file Supplier.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -15,7 +13,7 @@
 #include "orbsvcs/CosNotifyCommC.h"
 #include "ace/Condition_Thread_Mutex.h"
 
-#define TEST_MAX_CONSUMERS 10
+inline constexpr size_t test_max_consumers = 10;
 
 /**
  * @class TAO_Notify_ThreadPool_Supplier
@@ -26,8 +24,11 @@ class TAO_Notify_ThreadPool_Supplier
   : public POA_CosNotifyComm::StructuredPushSupplier
 {
 public:
-  /// Constructor.
   TAO_Notify_ThreadPool_Supplier (TAO_Notify_ORB_Objects& orb_objects);
+  TAO_Notify_ThreadPool_Supplier (TAO_Notify_ThreadPool_Supplier const&) = delete;
+  TAO_Notify_ThreadPool_Supplier (TAO_Notify_ThreadPool_Supplier&&) = delete;
+  TAO_Notify_ThreadPool_Supplier& operator= (TAO_Notify_ThreadPool_Supplier const&) = delete;
+  TAO_Notify_ThreadPool_Supplier& operator= (TAO_Notify_ThreadPool_Supplier&&) = delete;
 
   /// Init
   void init (CosNotifyChannelAdmin::SupplierAdmin_var& admin, int expected_consumer_count, int max_events,
@@ -50,18 +51,17 @@ protected:
   void deactivate ();
 
   /// Send one event.
-  virtual void send_event (const CosNotification::StructuredEvent& event);
+  virtual void send_event (CosNotification::StructuredEvent const& event);
 
-  /// Destructor
-  virtual ~TAO_Notify_ThreadPool_Supplier ();
+  ~TAO_Notify_ThreadPool_Supplier () override = default;
 
   // = NotifySubscribe
-  virtual void subscription_change (
-        const CosNotification::EventTypeSeq & added,
-        const CosNotification::EventTypeSeq & removed);
+  void subscription_change (
+        CosNotification::EventTypeSeq const & added,
+        CosNotification::EventTypeSeq const& removed) override;
 
   // = StructuredPushSupplier method
-  virtual void disconnect_structured_push_supplier ();
+  void disconnect_structured_push_supplier () override;
   /// = Data members
 
   /// ORB Objects.
@@ -71,7 +71,7 @@ protected:
   CosNotifyChannelAdmin::StructuredProxyPushConsumer_var proxy_consumer_;
 
   /// This supplier's id.
-  CosNotifyChannelAdmin::ProxyID proxy_consumer_id_;
+  CosNotifyChannelAdmin::ProxyID proxy_consumer_id_ {};
 
   /// Number of Consumers expected to connect.
   int expected_consumer_count_;
@@ -79,7 +79,7 @@ protected:
   // The ORB that we use.
   CORBA::ORB_var orb_;
 
-  // The Supplier Admin
+  /// The Supplier Admin.
   CosNotifyChannelAdmin::SupplierAdmin_var admin_;
 
   /// Lock to serialize internal state.
@@ -89,16 +89,16 @@ protected:
   TAO_SYNCH_CONDITION consumers_connected_;
 
   /// Number of consumers connected.
-  int consumer_count_;
+  int consumer_count_ {};
 
   /// Number of events to send.
   int max_events_;
 
   /// Number of Threads at the ProxyConsumer.
-  int proxy_consumer_thread_count_;
+  int proxy_consumer_thread_count_ {};
 
   /// Array of events to send.
-  CosNotification::StructuredEvent event_[TEST_MAX_CONSUMERS];
+  CosNotification::StructuredEvent event_[test_max_consumers];
 };
 
 #include /**/ "ace/post.h"

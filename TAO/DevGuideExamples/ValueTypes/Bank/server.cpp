@@ -9,13 +9,13 @@
 #include <fstream>
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("server.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("server.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -42,9 +42,9 @@ class Person_i
   , public virtual CORBA::DefaultValueRefCountBase
 {
 public:
-  ::CORBA::ValueBase *_copy_value ()
+  ::CORBA::ValueBase *_copy_value () override
   {
-    ::CORBA::ValueBase *ret_val = 0;
+    ::CORBA::ValueBase *ret_val {};
     ACE_NEW_THROW_EX (
       ret_val,
       Person_i (),
@@ -53,7 +53,7 @@ public:
     return ret_val;
   }
 
-  void debit(CORBA::Long amt)
+  void debit(CORBA::Long amt) override
   {
     CORBA::Long tmp = balance();
     tmp -= amt;
@@ -64,14 +64,14 @@ public:
 class PersonFactory
   : public virtual Person_init
 {
-  Person* create(const char* name)
+  Person *create (char const *name) override
   {
-    Person_i* p = new Person_i;
-    p->name(name);
+    Person_i * const p = new Person_i;
+    p->name (name);
     return p;
   }
 
-  CORBA::ValueBase * create_for_unmarshal()
+  CORBA::ValueBase *create_for_unmarshal () override
   {
     // It doesn't matter what values we construct it with
     // because they will be overwritten with the demarshaled values.
@@ -85,7 +85,7 @@ class Transaction_i
 public:
   CORBA::Long update(Person* p)
   {
-    ACE_DEBUG((LM_DEBUG,
+    ACE_DEBUG ((LM_DEBUG,
       "Server: Subtracting $1.50 from person:%s starting balance:$%.2f\n",
       p->name(),
       p->balance() / 100.0));
@@ -94,49 +94,52 @@ public:
   }
 };
 
-void write_ior(const char* ior) {
+void write_ior(char const* ior) {
   std::ofstream out(ACE_TEXT_ALWAYS_CHAR(ior_output_file));
   out << ior;
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR* argv[]) {
+int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
+{
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
-        return 1;
-
       {
-        CORBA::ValueFactoryBase_var factory = new PersonFactory;
-        CORBA::String_var id = _tc_Person->id();
-        orb->register_value_factory(id.in(), factory.in());
+        return 1;
       }
 
-      CORBA::Object_var obj = orb->resolve_initial_references("RootPOA");
-      PortableServer::POA_var poa = PortableServer::POA::_narrow(obj.in());
+      {
+        CORBA::ValueFactoryBase_var const factory = new PersonFactory;
+        CORBA::String_var id = _tc_Person->id();
+        orb->register_value_factory (id.in (), factory.in ());
+      }
 
-      PortableServer::POAManager_var poaman = poa->the_POAManager();
+      CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
-      PortableServer::Servant_var<Transaction_i> svt = new Transaction_i;
+      PortableServer::POAManager_var const poaman = poa->the_POAManager ();
+
+      PortableServer::Servant_var<Transaction_i> const svt = new Transaction_i;
 
       {
-        PortableServer::ObjectId_var id = poa->activate_object(svt.in());
-        obj = poa->id_to_reference(id.in());
-        CORBA::String_var ior = orb->object_to_string(obj.in());
+        PortableServer::ObjectId_var const id = poa->activate_object (svt.in ());
+        obj = poa->id_to_reference (id.in ());
+        CORBA::String_var const ior = orb->object_to_string (obj.in ());
         write_ior(ior.in());
       }
 
       std::cout << "Server: Running..." << std::endl;
 
-      poaman->activate();
+      poaman->activate ();
 
-      orb->run();
+      orb->run ();
 
-      poa->destroy(true, true);
-      orb->destroy();
+      poa->destroy (true, true);
+      orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

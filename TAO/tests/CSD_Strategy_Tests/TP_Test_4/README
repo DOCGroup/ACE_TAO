@@ -1,4 +1,3 @@
-
 ===========================================================================
 Directory: $TAO_ROOT/tests/CSD_Strategy_Tests/TP_Test_4
 
@@ -49,7 +48,6 @@ Command-Line Arguments:
                 foo_02.ior
                 foo_03.ior
 
-
     -s <num_servants>
 
         The <num_servants> must be an integer value greater than 0.
@@ -57,7 +55,6 @@ Command-Line Arguments:
         If not specified, the <num_servants> defaults to 1.  This is used
         to inform the server application of the number of distinct servant
         objects that it should create.
-
 
     -n <num_csd_threads>
 
@@ -69,7 +66,6 @@ Command-Line Arguments:
         The worker threads are responsible for servicing the strategy's
         request queue.  This can also be called the "size of the thread
         pool".
-
 
     -t <num_orb_threads>
 
@@ -84,7 +80,6 @@ Command-Line Arguments:
         application, and each of these threads will run the ORB event loop.
         The end result is that there will be <num_orb_threads> distinct
         threads (including the mainline thread) running the ORB event loop.
-
 
     -r <num_remote_clients>
 
@@ -109,7 +104,6 @@ Command-Line Arguments:
         the run_test.pl script.  It provides a way for a test scenario to
         automate the graceful shutdown of the server by telling the server
         how many clients to expect (remote + collocated).
-
 
     -c <num_collocated_clients>
 
@@ -140,18 +134,15 @@ Command-Line Arguments:
         as carry out a set of "custom" requests on the collocated servant.
         Custom operations not defined in IDL.
 
-
     -k <collocated_client_kind>
 
         This is reserved for future use.  It currently doesn't get used
         for anything.
 
-
     -?
 
         This is used to request the "Usage Statement" for the Server
         Application (ie, "server_main -?" prints the usage statement).
-
 
 ===========================================================================
 Executable: client_main
@@ -169,7 +160,6 @@ Command-Line:
             -k <collocated_client_kind>
             -?
 
-
 Command-Line Arguments:
 
     -i <ior>
@@ -185,7 +175,6 @@ Command-Line Arguments:
         is the object reference upon which the client logic will invoke
         operations.  The object reference will be associated with a
         distinct servant object within the server application.
-
 
     -n <client_id>
 
@@ -209,23 +198,20 @@ Command-Line Arguments:
         with (<num_remote_clients> + 1), and incrementing by 1 for each
         additional collocated client_id.
 
-
     -k <collocated_client_kind>
 
         This is reserved for future use.  It currently doesn't get used
         for anything.
-
 
     -?
 
         This is used to request the "Usage Statement" for the Client
         Application (ie, "client_main -?" prints the usage statement).
 
-
 ===========================================================================
 Executable: run_test.pl (PERL script).
 
-Description: Script used to run a specific test scenario.  This includes
+Description: Script used to run a specific test scenario. This includes
              the launching of a server application process and client
              applications processes as called for by the specific scenario.
 
@@ -241,7 +227,6 @@ Command-Line:
 
       If a <scenario> is not specified on the run_test.pl command-line,
       then a default scenario is used.
-
 
 Scenarios:
 
@@ -332,6 +317,5 @@ Scenarios:
         a list of the supported <scenario> values.
 
     -----------------------------------------------------------------------
-
 
 ===========================================================================

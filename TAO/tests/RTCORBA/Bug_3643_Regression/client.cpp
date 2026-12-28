@@ -5,16 +5,20 @@
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_time.h"
+#include <memory>
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://ior_1");
-int iterations = 1000;
-int shutdown_server = 0;
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://ior_1")};
+  int iterations {1000};
+  int shutdown_server {};
+};
 bool decreased = false;
 
-const char *
+char const *
 sched_policy_name (int sched_policy)
 {
-  const char *name = 0;
+  char const *name {};
 
   switch (sched_policy)
     {
@@ -33,7 +37,7 @@ sched_policy_name (int sched_policy)
 }
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, "xk:i:");
   int c;
@@ -42,15 +46,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'x':
-        shutdown_server = 1;
+        options.shutdown_server = 1;
         break;
 
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case 'i':
-        iterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case '?':
@@ -73,17 +77,23 @@ class Task : public ACE_Task_Base
 {
 public:
   Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb);
+        CORBA::ORB_ptr orb, Client_Options const &options);
+  Task (Task const &) = delete;
+  Task (Task &&) = delete;
+  Task &operator= (Task const &) = delete;
+  Task &operator= (Task &&) = delete;
 
-  int svc ();
+  int svc () override;
 
   CORBA::ORB_var orb_;
+private:
+  Client_Options const options_;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
-            CORBA::ORB_ptr orb)
-  : ACE_Task_Base (&thread_manager),
-    orb_ (CORBA::ORB::_duplicate (orb))
+            CORBA::ORB_ptr orb, Client_Options const &options)
+  : ACE_Task_Base (std::addressof (thread_manager)),
+    orb_ (CORBA::ORB::_duplicate (orb)), options_ (options)
 {
 }
 
@@ -92,14 +102,11 @@ Task::svc ()
 {
   try
     {
-      CORBA::Object_var object =
-        this->orb_->string_to_object (ior);
+      CORBA::Object_var object = this->orb_->string_to_object (this->options_.ior);
 
-      test_var test =
-        test::_narrow (object.in ());
+      test_var const test = test::_narrow (object.in ());
 
-      pid_t pid =
-        ACE_OS::getpid ();
+      pid_t const pid = ACE_OS::getpid ();
 
       CORBA::Long tc = 0;
 
@@ -107,12 +114,12 @@ Task::svc ()
       millis.tv_sec  = 0L;
       millis.tv_nsec = 50 * 1000000L; // 1e6 nanos per milli
 
-      ACE_hrtime_t start = ACE_OS::gethrtime();
+      ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
-      for (int i = 0; i != iterations; ++i)
+      for (int i = 0; i != this->options_.iterations; ++i)
         {
           // ~20 req/sec means to sleep 50 millis between each
-          ACE_OS::nanosleep(&millis); // ignore signals
+          ACE_OS::nanosleep (&millis); // ignore signals
 
           CORBA::Long mtc = 0;
           CORBA::Long r =
@@ -138,8 +145,8 @@ Task::svc ()
               tc = mtc;
             }
         }
-      ACE_hrtime_t duration = ACE_OS::gethrtime() - start;
-      double tp = ((double) iterations) / (duration / 1000000);
+      ACE_hrtime_t const duration = ACE_OS::gethrtime () - start;
+      double tp = static_cast<double> (this->options_.iterations) / (duration / 1000000);
       tp *= 1000.0;
       ACE_DEBUG ((LM_DEBUG, "Throughput: %d\n", tp));
 
@@ -160,12 +167,12 @@ Task::svc ()
           ACE_ERROR ((LM_ERROR, "Dynamic thread count should be 0, not %d\n", end));
         }
 
-      if (shutdown_server)
+      if (this->options_.shutdown_server)
         {
           test->shutdown ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -175,30 +182,29 @@ Task::svc ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       int result =
-        parse_args (argc, argv);
+        parse_args (argc, argv, options);
       if (result != 0)
+      {
         return result;
+      }
 
       // Thread Manager for managing task.
       ACE_Thread_Manager thread_manager;
 
       // Create task.
       Task task (thread_manager,
-                 orb.in ());
+                 orb.in (), options);
 
       // Task activation flags.
-      long flags =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
       result = task.activate (flags);
@@ -229,7 +235,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_ERROR_RETURN ((LM_ERROR, "ERROR: Number of threads didn't decrease\n"), -1);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

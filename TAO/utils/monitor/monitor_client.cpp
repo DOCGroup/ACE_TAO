@@ -5,18 +5,18 @@
 #include "tao/Strategies/advanced_resource.h"
 #include "tao/Monitor/Monitor.h"
 
-const ACE_TCHAR *monitor_ior = ACE_TEXT ("file://monitor.ior");
+ACE_TCHAR const *monitor_ior = ACE_TEXT ("file://monitor.ior");
 ::Monitor::NameList* monitor_point = 0;
 bool mp_clear = false;
 int n_iterations = 1;
 ACE_Time_Value sleep_time = ACE_Time_Value (1);
-const ACE_TCHAR * filter = ACE_TEXT ("");
+ACE_TCHAR const * filter = ACE_TEXT ("");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:p:ci:s:f:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -38,7 +38,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
           monitor_point->length (monitor_point->length () + 1);
           (*monitor_point)[monitor_point->length () - 1] =
-            CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ()));
+            CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
           break;
         }
       case 'c':
@@ -69,13 +69,12 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
         {
@@ -83,8 +82,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       /// Get the MC object reference that the client has exposed.
-      CORBA::Object_var obj =
-        orb->string_to_object (monitor_ior);
+      CORBA::Object_var const obj = orb->string_to_object (monitor_ior);
 
       if (CORBA::is_nil (obj.in ()))
         {
@@ -93,7 +91,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              -1);
         }
 
-      Monitor::MC_var monitor = Monitor::MC::_narrow (obj.in ());
+      Monitor::MC_var const monitor = Monitor::MC::_narrow (obj.in ());
 
       if (CORBA::is_nil (monitor.in ()))
         {
@@ -105,9 +103,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (monitor_point != 0)
         {
           /// Access the monitor's value a few times and watch it grow.
-          for (int i = 0; i < n_iterations; ++i)
+          for (int i {}; i < n_iterations; ++i)
             {
-              Monitor::DataList_var data;
+              Monitor::DataList_var data {};
 
               if (mp_clear)
                 {
@@ -118,14 +116,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   data = monitor->get_statistics (*monitor_point);
                 }
 
-              for (CORBA::ULong index = 0; index < data->length (); ++index)
+              for (CORBA::ULong index {}; index < data->length (); ++index)
                 {
                   ACE_DEBUG ((LM_DEBUG, "MP <%C>:\n", data[index].itemname.in ()));
                   Monitor::Data dlist = data[index];
 
                   if (dlist.data_union._d() == Monitor::DATA_TEXT)
                   {
-                    for (CORBA::ULong valueindex = 0;
+                    for (CORBA::ULong valueindex {};
                          valueindex < dlist.data_union.num().dlist.length ();
                          ++valueindex)
                     {
@@ -142,7 +140,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           Monitor::NameList_var list = monitor->get_statistic_names (ACE_TEXT_ALWAYS_CHAR (filter));
 
-          for (CORBA::ULong index = 0; index < list->length (); ++index)
+          for (CORBA::ULong index {}; index < list->length (); ++index)
             {
               ACE_DEBUG ((LM_DEBUG, "MP: <%C>\n", list[index].in ()));
             }
@@ -150,7 +148,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Monitor_client: Exception caught:");
       return 1;

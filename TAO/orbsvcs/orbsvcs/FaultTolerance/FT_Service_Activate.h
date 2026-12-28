@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  * @file FT_Service_Activate.h
- *
- * A concrete implementation of a service callback
- *
+ * @brief A concrete implementation of a service callback
  * @author Bala Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_FT_ACTIVATE_H
 #define TAO_FT_ACTIVATE_H

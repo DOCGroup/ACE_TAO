@@ -26,23 +26,24 @@ template <typename CALLBACK_TYPE>
 class Stock_Database : public ACE_Task_Base
 {
 public:
-  /// Default constructor
   /// Initializes the stock database with MSFT, IBM, and INTEL.
   /// @param the rate at which to perform updates
   Stock_Database (u_int rate = 1);
 
-  /// Constructor.
   /// @param file The name of a file to read initial stocks and values from.
   Stock_Database (const char *file, u_int rate = 1);
 
-  typedef std::map <std::string, unsigned int> Init_Map;
+  using Init_Map = std::map<std::string, unsigned int>;
 
-  /// Constructor
   /// @param stockmap  A map containing stocks and initial values.  An initial value
   /// of 0 will be assigned a random start value.
-  Stock_Database (const Init_Map &stockmap, u_int rate = 0);
+  Stock_Database (Init_Map const &stockmap, u_int rate = 0);
+  Stock_Database (Stock_Database const &) = delete;
+  Stock_Database (Stock_Database &&) = delete;
+  Stock_Database &operator= (Stock_Database const &) = delete;
+  Stock_Database &operator= (Stock_Database &&) = delete;
 
-  typedef std::string Cookie;
+  using Cookie = std::string;
 
   /**
    * Register a callback object with the database. The callback object must have
@@ -66,14 +67,14 @@ public:
       : name_(""), high_ (0), low_ (0), last_ (0)
     {};
 
-    StockInfo (const std::string name)
+    StockInfo (std::string const name)
       : name_ (name), high_ (0), low_(0), last_(0)
     {};
 
     std::string name_;
-    int high_;
-    int low_;
-    int last_;
+    int high_ {};
+    int low_ {};
+    int last_ {};
   };
 
   /**
@@ -88,7 +89,7 @@ public:
    * This function is used to calculate the new high, low and last values
    * for each stock in the stock database randomly.
    */
-  virtual int svc ();
+  int svc () override;
 
   /// Change the rate at which database updates are made
   void update_rate (u_int rate);
@@ -99,24 +100,24 @@ public:
   /// Stop the active object
   void stop ();
 
-  typedef std::map <std::string, StockInfo> Stock_Map;
+  using Stock_Map = std::map<std::string, StockInfo>;
 
   /// This method is not intended to be called by clients of this class,
   /// it is public only by necessity.
   virtual int handle_signal (int signum,
-                             siginfo_t * = 0,
-                             ucontext_t * = 0);
+                             siginfo_t * = nullptr,
+                             ucontext_t * = nullptr);
 
-  typedef std::map <Cookie, CALLBACK_TYPE *> Callback_Map;
+  using Callback_Map = std::map<Cookie, CALLBACK_TYPE *>;
 
 private:
   /// The filname initialized from, if any.
-  const std::string filename_;
+  std::string const filename_;
 
   /// Keep track of the stock names and information about them.
   Stock_Map stock_map_;
 
-  /// Lock to protect concurrent access to the <stock_map_>.
+  /// Lock to protect concurrent access to the @c stock_map_.
   ACE_RW_Thread_Mutex lock_;
 
   /// Rate at which updates are made.
@@ -124,7 +125,7 @@ private:
 
   Callback_Map callbacks_;
 
-  bool active_;
+  bool active_ {};
 };
 
 #include "Stock_Database.tpp"

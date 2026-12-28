@@ -1,10 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Server_Main.h
+ *  @file Server_Main.h
  *
- *  Declares a generic object that acts as "main" for a CORBA server.
+ *  @brief Declares a generic object that acts as "main" for a CORBA server.
  *  @author Dale Wilson <wilson_d@ociweb.com>
  *
  *  This object supports creation of a relatively simple CORBA server.
@@ -20,6 +17,7 @@
  *  and specify the status to be returned from the process.
  *
  *  The application should create a C/C++ main that looks something like:
+ *  @code
  *    #include <tao/Utils/Server_Main.h>
  *    #include "Xyzzy_i.h"
  *    int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -27,22 +25,22 @@
  *      Server_Main<Xyzzy_i> servant ("Xyzzy");
  *      return servant.run(argc, argv);
  *    }
+ *  @endcode
  *
  *  The servant implementation (Xyzzy_i in this case) must implement
  *  the following methods:
- *      Xyzzy_i (); // null constructor
- *      ~Xyzzy_i (); // destructor
+ *      Xyzzy_i ();
+ *      ~Xyzzy_i ();
  *      int parse_args (int argc, ACE_TCHAR * argv[]);
  *      int init (CORBA::ORB_ptr orb );
  *      int idle(int &result);
  *      int fini ();
- *      const char * identity () const;
+ *      char const *identity () const;
  *
  *      parse_args, self_register, self_unregister return 0 if ok, nonzero for error.
  *      idle returns 0 to continue execution; nonzero to exit -- returning "result" from the process
  *      identity provides a string to identify this servant in log messages.
  */
-//=============================================================================
 
 #ifndef TAO_UTILS_SERVANTMAIN_H
 #define TAO_UTILS_SERVANTMAIN_H
@@ -56,6 +54,7 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "tao/orbconf.h"
+#include <string>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -67,17 +66,18 @@ namespace TAO
     class Server_Main
     {
     public:
-      Server_Main(const char * name);
-      Server_Main (const Server_Main &) = delete;
+      Server_Main () = delete;
+      explicit Server_Main (char const *name);
+      Server_Main (Server_Main const &) = delete;
       Server_Main (Server_Main &&) = delete;
-      Server_Main &operator= (const Server_Main &) = delete;
+      Server_Main &operator= (Server_Main const &) = delete;
       Server_Main &operator= (Server_Main &&) = delete;
-      ~Server_Main();
+      ~Server_Main () = default;
 
-      int run (int argc, ACE_TCHAR *argv[]);
+      int run (int argc, ACE_TCHAR *argv[]) const;
 
     private:
-      const char * name_;
+      std::string name_;
     };
   } // namespace UTILS
 } // namespace TAO

@@ -1,5 +1,6 @@
 
 #include "Hello_Impl.h"
+#include <cstring>
 
 ACE_Atomic_Op< TAO_SYNCH_MUTEX, u_long > Number_of_Problems = 0uL;
 
@@ -74,7 +75,7 @@ UIPMC_Object_Impl::process (Test::Octets const &payload)
       return;
     }
 
-  if (ACE_OS::strchr (Test::ClientIDs, c) == 0)
+  if (std::strchr (Test::ClientIDs, c) == nullptr)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("ERROR: client id '%c' doesn't match any known value\n"),
@@ -112,7 +113,7 @@ Hello_Impl::shutdown ()
     {
       this->orb_->shutdown (false);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ++Number_of_Problems;
       ex._tao_print_exception ("Exception caught in shutdown():");

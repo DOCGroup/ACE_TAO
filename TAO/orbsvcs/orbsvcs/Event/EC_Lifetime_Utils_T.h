@@ -1,12 +1,9 @@
-// -*- C++ -*-
-
 /**
- *  @file   EC_Lifetime_Utils_T.h
- *
+ *  @file EC_Lifetime_Utils_T.h
  *  @author Jody Hagins (jody@atdesk.com)
  *  @author Marina Spivak (marina@atdesk.com)
  *
- *  This file is a temporary place for general CORBA application
+ *  @brief This file is a temporary place for general CORBA application
  *  utility classes.  These classes will be moved out from the EC
  *  library and into TAO or will be replaced by other TAO classes with
  *  similar functionality.
@@ -35,9 +32,6 @@ void activate (T & obj_ref,
                PortableServer::ServantBase * servant,
                TAO_EC_Object_Deactivator & object_deactivator);
 
-
-//***************************************************************************
-
 /**
  * @class TAO_EC_Auto_Command<COMMAND>
  *
@@ -53,25 +47,24 @@ template <class T>
 class TAO_EC_Auto_Command
 {
 public:
+  TAO_EC_Auto_Command (TAO_EC_Auto_Command&&) = delete;
+  TAO_EC_Auto_Command& operator= (TAO_EC_Auto_Command&&) = delete;
   TAO_EC_Auto_Command ();
-  TAO_EC_Auto_Command (const T & command);
+  TAO_EC_Auto_Command (T const & command);
   ~TAO_EC_Auto_Command ();
-  void set_command (const T & command);
+  void set_command (T const & command);
   void set_command (TAO_EC_Auto_Command<T> & auto_command);
   void execute ();
   void allow_command ();
   void disallow_command ();
 
 private:
-  TAO_EC_Auto_Command (const TAO_EC_Auto_Command &);
-  TAO_EC_Auto_Command & operator=  (const TAO_EC_Auto_Command &);
+  TAO_EC_Auto_Command (TAO_EC_Auto_Command const &);
+  TAO_EC_Auto_Command & operator=  (TAO_EC_Auto_Command const &);
 
   T command_;
   bool allow_command_;
 };
-
-
-//***************************************************************************
 
 template <class T>
 class TAO_EC_Shutdown_Command

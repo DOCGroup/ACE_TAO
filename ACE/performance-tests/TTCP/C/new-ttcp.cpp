@@ -210,7 +210,7 @@ sigpipe ()
 {
 }
 
-char *title = 0;
+char *title {};
 int new_line = 0;
 
 int
@@ -221,7 +221,9 @@ main (int argc, char *argv[])
   int c;
 
   if (argc < 2)
-    goto usage;
+    {
+      goto usage;
+    }
 
   while ((c = getopt (argc, argv, "drstU:uvBDTb:f:l:n:p:A:O:L:xh:")) != -1)
     {
@@ -309,7 +311,9 @@ main (int argc, char *argv[])
   if (trans)
     {
       if (address.set (port, host) == -1)
-        perror ("address.set"), exit (1);
+        {
+          perror ("address.set"), exit (1);
+        }
     }
 
   /* else, receiver create address to listen on */
@@ -321,9 +325,11 @@ main (int argc, char *argv[])
   total_msg_len = sizeof (long) + data_buf_len;
 
   // allocate the buffer
-  message_buf = (Data_Control_Message *) malloc (total_msg_len);
-  if (message_buf == 0)
-    err ("malloc");
+  message_buf = static_cast<Data_Control_Message *> (malloc (total_msg_len));
+  if (message_buf == nullptr)
+    {
+      err ("malloc");
+    }
 
   //  if (bufalign != 0)
   //    message_buf += (bufalign - ((int) message_buf % bufalign) + bufoffset) % bufalign;
@@ -344,7 +350,9 @@ main (int argc, char *argv[])
                "ttcp-t: data_buf_len=%d, nbuf=%d, align=%d/%d, port=%d",
                data_buf_len, nbuf, bufalign, bufoffset, port);
       if (sockbufsize)
-        fprintf (stdout, ", sockbufsize=%d", sockbufsize);
+        {
+          fprintf (stdout, ", sockbufsize=%d", sockbufsize);
+        }
       fprintf (stdout, "  %s  -> %s\n",
                domain == PF_INET ? (udp ? "udp" : "tcp") : "unix",
         host == 0 ? domainname : host);
@@ -355,7 +363,9 @@ main (int argc, char *argv[])
               "ttcp-r: data_buf_len=%d, nbuf=%d, align=%d/%d, port=%d",
               data_buf_len, nbuf, bufalign, bufoffset, port);
       if (sockbufsize)
-        fprintf (stdout, ", sockbufsize=%d", sockbufsize);
+        {
+          fprintf (stdout, ", sockbufsize=%d", sockbufsize);
+        }
       fprintf (stdout, "  %s\n", domain == PF_INET ? (udp ? "udp" : "tcp") : "unix");
     }
 
@@ -373,7 +383,9 @@ main (int argc, char *argv[])
       if (trans)
         {
           if (connector_factory.connect (connection_stream, address) == -1)
-            perror ("connection failed"), exit (1);
+            {
+              perror ("connection failed"), exit (1);
+            }
           fprintf (stdout,
                   "ttcp-t: data_buf_len=%d, nbuf=%d, align=%d/%d, port=%d",
                   data_buf_len, nbuf, bufalign, bufoffset, port);
@@ -385,7 +397,7 @@ main (int argc, char *argv[])
 
               if (p && connection_stream.set_option (p->p_proto,
                                                     TCP_NODELAY,
-                                                    (char *)& one,
+                                                    &one,
                                                     sizeof (one)))
                 err ("setsockopt: nodelay");
               mes ("nodelay");
@@ -394,7 +406,7 @@ main (int argc, char *argv[])
             {
               if (connection_stream.set_option (SOL_SOCKET,
                                                 SO_SNDBUF,
-                                                (char *) &sockbufsize,
+                                                &sockbufsize,
                                                 sizeof sockbufsize) == -1)
                 err ("acceptor_factory.set_option");
               mes ("sndbuf");
@@ -405,20 +417,24 @@ main (int argc, char *argv[])
       else
         {
           if (acceptor_factory.open (address, 1) == -1)
-            perror ("acceptor open"), exit (1);
+            {
+              perror ("acceptor open"), exit (1);
+            }
 
           ACE_INET_Addr remote_address;
 
           if (acceptor_factory.accept (connection_stream,
-                                      (ACE_Addr *) &remote_address) == -1)
-            perror ("acceptor accept"), exit (1);
+                                      &remote_address) == -1)
+            {
+              perror ("acceptor accept"), exit (1);
+            }
 
           // set the window size
           if (sockbufsize)
             {
               if (connection_stream.set_option (SOL_SOCKET,
                                                 SO_RCVBUF,
-                                                (char *) &sockbufsize,
+                                                &sockbufsize,
                                                 sizeof sockbufsize) == -1)
                 err ("acceptor_factory.set_option");
               mes ("rcvbuf");
@@ -447,7 +463,7 @@ main (int argc, char *argv[])
       ACE_DEBUG ((LM_DEBUG, "Sending session control message"
                   " nbuf %d, size %d\n", session_control_buf.nbuf_,
                   session_control_buf.size_));
-      if (send_n ((char *) &session_control_buf,
+      if (send_n (&session_control_buf,
                   sizeof (Session_Control_Message))
           != sizeof (Session_Control_Message))
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -465,10 +481,10 @@ main (int argc, char *argv[])
                                "%p only sent %d of %d bytes on call %d\n",
                                "ttcp", send_result, total_msg_len, numCalls + 1),
                               -1);
-          numCalls++;
+          ++numCalls;
           nbytes += data_buf_len;
 
-          if (recv_n ((char *) &ack, sizeof ack) != sizeof ack)
+          if (recv_n (&ack, sizeof ack) != sizeof ack)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "%p recv of ack failed\n",
                                "ttcp"),
@@ -482,7 +498,7 @@ main (int argc, char *argv[])
     {
       prep_timer ();
 
-      if (recv_n ((char *) &session_control_buf,
+      if (recv_n (&session_control_buf,
                   sizeof (Session_Control_Message))
           != sizeof (Session_Control_Message))
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -509,12 +525,14 @@ main (int argc, char *argv[])
 
           cnt = recv_n (& (message_buf->data_), message_buf->size_);
           if (cnt != message_buf->size_)
-            ACE_ERROR_RETURN ((LM_ERROR, "recv data failed\n"), -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "recv data failed\n"), -1);
+            }
 
-          numCalls++;
+          ++numCalls;
           nbytes += cnt;
 
-          if (send_n ((char *) &cnt, sizeof cnt) != sizeof cnt)
+          if (send_n (&cnt, sizeof cnt) != sizeof cnt)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "%p send ack failed\n",
                                "ttcp"),
@@ -523,7 +541,9 @@ main (int argc, char *argv[])
     }
 
   if (errno)
-    err ("IO");
+    {
+      err ("IO");
+    }
 
   //
   // stop the timer
@@ -538,12 +558,16 @@ main (int argc, char *argv[])
       (void) Nwrite (connection_stream, message_buf, 4); /* rcvr end */
     }
   if (cput <= 0.0)
-    cput = 0.001;
+    {
+      cput = 0.001;
+    }
   if (realt <= 0.0)
-    realt = 0.001;
+    {
+      realt = 0.001;
+    }
 
 #if defined (LM_RESULTS)
-  if (trans && (title != 0))
+  if (trans && (title != nullptr))
     {
       double tmp;
       FILE *fd;
@@ -551,7 +575,9 @@ main (int argc, char *argv[])
       ACE_OS::sprintf (filename, "%s.results", title);
       fd = fopen(filename, "a+");
       if (new_line)
-        fprintf(fd, "\n  -l %ldk \t", data_buf_len/1024);
+        {
+          fprintf(fd, "\n  -l %ldk \t", data_buf_len/1024);
+        }
       tmp = ((double) nbytes) / realt;
       fprintf(fd, "%.2f ", tmp * 8.0 / 1024.0 / 1024.0);
       fclose(fd);
@@ -597,9 +623,11 @@ send_n (const void *buf, int len)
   int n;
 
   for (bytes_written = 0; bytes_written < len; bytes_written += n)
-    if ((n = write (connection_descriptor, (const char *) buf + bytes_written,
+    if ((n = write (connection_descriptor, static_cast<char const *> (buf) + bytes_written,
          len - bytes_written)) == -1)
-      return -1;
+      {
+        return -1;
+      }
 
   return bytes_written;
 }
@@ -611,11 +639,15 @@ recv_n (void *buf, int len)
   int n;
 
   for (bytes_read = 0; bytes_read < len; bytes_read += n)
-    if ((n = read (connection_descriptor, (char *) buf + bytes_read,
+    if ((n = read (connection_descriptor, static_cast<char *> (buf) + bytes_read,
          len - bytes_read)) == -1)
-      return -1;
+      {
+        return -1;
+      }
     else if (n == 0)
-      break;
+      {
+        break;
+      }
 
   return bytes_read;
 }
@@ -643,7 +675,7 @@ pattern (register char *cp, register int cnt)
   while (cnt-- > 0)
   {
     while (!isprint ((c & 0x7F)))
-      c++;
+      ++c;
     *cp++ = (c++ & 0x7F);
   }
 }
@@ -708,7 +740,6 @@ prep_timer ()
   itime0.it_value.tv_sec = LONG_MAX / 22; /* greatest possible value , itimer() count backwards */
   itime0.it_value.tv_usec = 0;
 
-
   getrusage (RUSAGE_SELF, &ru0);
 
   /* Init REAL Timer */
@@ -717,7 +748,6 @@ prep_timer ()
       perror ("Setting 'itimer' REAL failed");
       return;
     }
-
 }
 
 /*
@@ -753,7 +783,9 @@ read_timer (char *str, int len)
   tvsub (&td, &tend, &tstart);
   cput = td.tv_sec + ((double) td.tv_usec) / 1000000;
   if (cput < 0.00001)
-    cput = 0.00001;
+    {
+      cput = 0.00001;
+    }
   return (cput);
 }
 
@@ -779,10 +811,12 @@ prusage (register struct rusage *r0, struct rusage *r1,
 #else
   cp = "%Uuser %Ssys %Ereal %P %Xi+%Dd %Mmaxrss %F+%Rpf %Ccsw";
 #endif
-  for (; *cp; cp++)
+  for (; *cp; ++cp)
     {
       if (*cp != '%')
-        *outp++ = *cp;
+        {
+          *outp++ = *cp;
+        }
       else if (cp[1])
         switch (*++cp)
           {
@@ -874,7 +908,9 @@ tvadd (struct timeval *tsum, struct timeval *t0, struct timeval *t1)
   tsum->tv_sec = t0->tv_sec + t1->tv_sec;
   tsum->tv_usec = t0->tv_usec + t1->tv_usec;
   if (tsum->tv_usec > 1000000)
-    tsum->tv_sec++, tsum->tv_usec -= 1000000;
+    {
+      tsum->tv_sec++, tsum->tv_usec -= 1000000;
+    }
 }
 
 static void
@@ -883,7 +919,9 @@ tvsub (struct timeval *tdiff, struct timeval *t1, struct timeval *t0)
   tdiff->tv_sec = t1->tv_sec - t0->tv_sec;
   tdiff->tv_usec = t1->tv_usec - t0->tv_usec;
   if (tdiff->tv_usec < 0)
-    tdiff->tv_sec--, tdiff->tv_usec += 1000000;
+    {
+      tdiff->tv_sec--, tdiff->tv_usec += 1000000;
+    }
 }
 
 static void
@@ -917,7 +955,7 @@ psecs (long l, register char *cp)
 int
 Nread (ACE_SOCK_Stream &s, void *buf, int count)
 {
-  numCalls++;
+  ++numCalls;
   return (s.recv (buf, count));
 }
 
@@ -927,7 +965,7 @@ Nread (ACE_SOCK_Stream &s, void *buf, int count)
 int
 Nwrite (ACE_SOCK_Stream &s, void *buf, int count)
 {
-  numCalls++;
+  ++numCalls;
   return s.send (buf, count);
 }
 
@@ -959,14 +997,16 @@ mread (int fd, register char *bufp, unsigned n)
   do
     {
       nread = read (fd, bufp, n - count);
-      numCalls++;
+      ++numCalls;
       if (nread < 0)
       {
         perror ("ttcp_mread");
         return (-1);
       }
       if (nread == 0)
-        return ((int) count);
+        {
+          return ((int) count);
+        }
       count += (unsigned) nread;
       bufp += nread;
     }

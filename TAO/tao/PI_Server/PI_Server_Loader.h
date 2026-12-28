@@ -1,10 +1,6 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    PI_Server_Loader.h
+ *  @file PI_Server_Loader.h
  */
-//=============================================================================
 
 #ifndef TAO_PI_SERVER_LOADER_H
 #define TAO_PI_SERVER_LOADER_H
@@ -26,18 +22,19 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_PI_Server_Export TAO_PI_Server_Loader : public ACE_Service_Object
 {
 public:
-  /// Constructor.
-  TAO_PI_Server_Loader ();
-
-  /// Destructor.
-  virtual ~TAO_PI_Server_Loader ();
+  TAO_PI_Server_Loader (TAO_PI_Server_Loader const &) = delete;
+  TAO_PI_Server_Loader &operator= (TAO_PI_Server_Loader const &) = delete;
+  TAO_PI_Server_Loader (TAO_PI_Server_Loader &&) = delete;
+  TAO_PI_Server_Loader &operator= (TAO_PI_Server_Loader &&) = delete;
+  TAO_PI_Server_Loader () = default;
+  ~TAO_PI_Server_Loader () override = default;
 
   /// Initialize the PI_Server loader hooks.
-  virtual int init (int argc, ACE_TCHAR* []);
+  int init (int argc, ACE_TCHAR* []) override;
 
 private:
   /// Set to true after init is called.
-  bool initialized_;
+  bool initialized_ {};
 };
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_PI_Server, TAO_PI_Server_Loader)

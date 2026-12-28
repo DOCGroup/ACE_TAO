@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    be_argument.h
+ *  @file be_argument.h
  *
- *  Extension of class AST_Argument that provides additional means for C++
+ *  @brief Extension of class AST_Argument that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef BE_ARGUMENT_H
 #define BE_ARGUMENT_H
@@ -29,10 +26,10 @@ public:
                UTL_ScopedName *n);
 
   // Visiting.
-  virtual int accept (be_visitor *visitor);
+  int accept (be_visitor *visitor) override;
 
   // Cleanup.
-  virtual void destroy ();
+  void destroy () override;
 };
 
 #endif

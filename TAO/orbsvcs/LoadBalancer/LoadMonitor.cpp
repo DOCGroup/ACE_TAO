@@ -12,18 +12,18 @@
 #include "ace/OS_main.h"
 #include "ace/OS_NS_strings.h"
 
-static const ACE_TCHAR * location_id = 0;
-static const ACE_TCHAR * location_kind = 0;
-static const ACE_TCHAR * mtype = ACE_TEXT("CPU");
-static const ACE_TCHAR * mstyle = ACE_TEXT("PUSH");
-static const ACE_TCHAR * custom_monitor_ior = 0;
+static ACE_TCHAR const * location_id = nullptr;
+static ACE_TCHAR const * location_kind = nullptr;
+static ACE_TCHAR const * mtype = ACE_TEXT("CPU");
+static ACE_TCHAR const * mstyle = ACE_TEXT("PUSH");
+static ACE_TCHAR const * custom_monitor_ior = nullptr;
 
 // For the sake of consistency, make default push monitoring interval
 // the same as the pull monitoring interval.
 static long push_interval = TAO_LB_PULL_HANDLER_INTERVAL;
 
 void
-usage (const ACE_TCHAR * cmd)
+usage (ACE_TCHAR const * cmd)
 {
   ORBSVCS_DEBUG ((LM_INFO,
               ACE_TEXT ("Usage:\n")
@@ -46,8 +46,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("l:k:t:s:i:m:h"));
 
-  int c = 0;
-  const ACE_TCHAR * s = 0;
+  int c {};
+  ACE_TCHAR const * s = nullptr;
 
   while ((c = get_opts ()) != -1)
     {
@@ -117,26 +117,24 @@ TAO_LB_run_load_monitor (void * orb_arg)
     {
       orb->run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("TAO Load Monitor");
 
       return reinterpret_cast<void *> (-1);
     }
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 #endif  /* linux && ACE_HAS_THREADS */
-
 
 CosLoadBalancing::LoadMonitor_ptr
 get_load_monitor (CORBA::ORB_ptr orb,
                   PortableServer::POA_ptr root_poa)
 {
-  if (::custom_monitor_ior != 0)
+  if (::custom_monitor_ior != nullptr)
     {
-      CORBA::Object_var obj =
-        orb->string_to_object (::custom_monitor_ior);
+      CORBA::Object_var const obj = orb->string_to_object (::custom_monitor_ior);
 
       return CosLoadBalancing::LoadMonitor::_narrow (obj.in ());
     }
@@ -144,21 +142,20 @@ get_load_monitor (CORBA::ORB_ptr orb,
     {
       // The POA is only needed for the built-in load monitors since
       // they must be activated.
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
       if (ACE_OS::strcasecmp (::mtype, ACE_TEXT("CPU")) == 0)
         {
-          TAO_LB_CPU_Load_Average_Monitor * monitor = 0;
+          TAO_LB_CPU_Load_Average_Monitor * monitor {};
           ACE_NEW_THROW_EX (monitor,
                             TAO_LB_CPU_Load_Average_Monitor (::location_id,
                                                              ::location_kind),
                             CORBA::NO_MEMORY ());
 
           // Transfer ownership to the POA.
-          PortableServer::ServantBase_var s = monitor;
+          PortableServer::ServantBase_var const s = monitor;
 
           return monitor->_this ();
         }
@@ -194,18 +191,17 @@ register_load_monitor (CosLoadBalancing::LoadManager_ptr manager,
 {
   if (ACE_OS::strcasecmp (::mstyle, ACE_TEXT("PULL")) == 0)
     {
-      PortableGroup::Location_var location =
-        monitor->the_location ();
+      PortableGroup::Location_var const location = monitor->the_location ();
 
       manager->register_load_monitor (location.in (),
                                       monitor);
     }
   else if (ACE_OS::strcasecmp (::mstyle, ACE_TEXT("PUSH")) == 0)
     {
-      ACE_Time_Value interval (::push_interval, 0);
-      ACE_Time_Value restart (::push_interval, 0);
+      ACE_Time_Value const interval (::push_interval, 0);
+      ACE_Time_Value const restart (::push_interval, 0);
       timer_id = reactor->schedule_timer (handler,
-                                          0,
+                                          nullptr,
                                           interval,
                                           restart);
 
@@ -230,13 +226,13 @@ register_load_monitor (CosLoadBalancing::LoadManager_ptr manager,
 }
 
 int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 {
   try
     {
       // The usual server side boilerplate code.
 
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Check the non-ORB arguments.
       ::parse_args (argc,
@@ -245,22 +241,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var obj =
         orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
-      CosLoadBalancing::LoadMonitor_var load_monitor =
-        ::get_load_monitor (orb.in (),
-                            root_poa.in ());
+      CosLoadBalancing::LoadMonitor_var const load_monitor = ::get_load_monitor (orb.in (), root_poa.in ());
 
-      PortableGroup::Location_var location =
-        load_monitor->the_location ();
+      PortableGroup::Location_var const location = load_monitor->the_location ();
 
       // The "LoadManager" reference should have already been
       // registered with the ORB by its ORBInitializer.
       obj = orb->resolve_initial_references ("LoadManager");
 
-      CosLoadBalancing::LoadManager_var load_manager =
-        CosLoadBalancing::LoadManager::_narrow (obj.in ());
+      CosLoadBalancing::LoadManager_var const load_manager = CosLoadBalancing::LoadManager::_narrow (obj.in ());
 
       // This "push" handler will only be used if the load monitor
       // style is "PUSH".
@@ -268,7 +259,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                         location.in (),
                                         load_manager.in ());
 
-      ACE_Reactor * reactor = orb->orb_core ()->reactor ();
+      ACE_Reactor * const reactor = orb->orb_core ()->reactor ();
 
       long timer_id = -1;
 
@@ -319,9 +310,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CosLoadBalancing::LoadManager_ptr tmp;
 
       if (timer_id == -1)
-        tmp = load_manager.in ();   // PULL monitoring
+        {
+          tmp = load_manager.in ();   // PULL monitoring
+        }
       else
-        tmp = CosLoadBalancing::LoadManager::_nil ();  // PUSH
+        {
+          tmp = CosLoadBalancing::LoadManager::_nil ();  // PUSH
+        }
                                                        // monitoring
       TAO_LB_Monitor_Signal_Handler signal_handler (
          orb.in (),
@@ -330,7 +325,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
          location.in ());
 
       if (signal_handler.activate () != 0)
-        return -1;
+        {
+          return -1;
+        }
 
       // @@ There is a subtle race condition here.  If the signal
       //    handler thread shuts down the ORB before it is run, the
@@ -354,7 +351,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("TAO Load Monitor");
 

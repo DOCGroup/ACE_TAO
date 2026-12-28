@@ -1,5 +1,5 @@
-// -*- C++ -*-
 #include "Echo_Collocated_ORBInitializer.h"
+#include <cstring>
 #include "interceptors.h"
 #include "tao/PI/ORBInitInfo.h"
 #include "tao/ORB_Core.h"
@@ -45,7 +45,7 @@ Echo_Collocated_ORBInitializer::post_init (
       throw CORBA::INTERNAL ();
     }
 
-  if (!ACE_OS::strcmp (orb_id.in (), "client_orb"))
+  if (!std::strcmp (orb_id.in (), "client_orb"))
     {
       PortableInterceptor::ClientRequestInterceptor_ptr interceptor =
         PortableInterceptor::ClientRequestInterceptor::_nil ();
@@ -58,7 +58,7 @@ Echo_Collocated_ORBInitializer::post_init (
       PortableInterceptor::ClientRequestInterceptor_var
         client_interceptor = interceptor;
 
-      CORBA::Any client_proc_mode_as_any;
+      CORBA::Any client_proc_mode_as_any {};
       client_proc_mode_as_any <<= this->client_processing_mode_;
 
       CORBA::PolicyList policy_list (1);
@@ -75,7 +75,7 @@ Echo_Collocated_ORBInitializer::post_init (
       policy_list[0]->destroy ();
       policy_list[0] = CORBA::Policy::_nil ();
     }
-  else if (!ACE_OS::strcmp (orb_id.in (), "server_orb"))
+  else if (!std::strcmp (orb_id.in (), "server_orb"))
     {
       PortableInterceptor::ServerRequestInterceptor_ptr interceptor =
         PortableInterceptor::ServerRequestInterceptor::_nil ();
@@ -88,7 +88,7 @@ Echo_Collocated_ORBInitializer::post_init (
       PortableInterceptor::ServerRequestInterceptor_var
         server_interceptor = interceptor;
 
-      CORBA::Any server_proc_mode_as_any;
+      CORBA::Any server_proc_mode_as_any {};
       server_proc_mode_as_any <<= this->server_processing_mode_;
 
       CORBA::PolicyList policy_list (1);

@@ -23,21 +23,21 @@ DynAnyAnalyzer::DynAnyAnalyzer (int argc, ACE_TCHAR *argv[])
 }
 
 DynamicAny::DynAny_ptr
-DynAnyAnalyzer::DynAny_NoTrunc (const CORBA::Any &any)
+DynAnyAnalyzer::DynAny_NoTrunc (CORBA::Any const &any)
 {
   return this->dany_fact_
              ->create_dyn_any_without_truncation (any);
 }
 
 DynamicAny::DynAny_ptr
-DynAnyAnalyzer::DynAny (const CORBA::Any &any)
+DynAnyAnalyzer::DynAny (CORBA::Any const &any)
 {
   return this->dany_fact_
              ->create_dyn_any (any);
 }
 
 DynamicAny::DynAny_ptr
-DynAnyAnalyzer::DynAny (const CORBA::TypeCode_ptr &tc)
+DynAnyAnalyzer::DynAny (CORBA::TypeCode_ptr const &tc)
 {
   return this->dany_fact_
              ->create_dyn_any_from_type_code (tc);
@@ -53,9 +53,7 @@ DynAnyAnalyzer::register_factory (
     {
       tab("Registering factory for ValueType ");
       ACE_DEBUG ((LM_DEBUG, "%C\n", new_fact->id ()));
-      CORBA::ValueFactoryBase_var old_fact (
-        orb_->register_value_factory (
-          new_fact->id (), factory.in () ));
+      CORBA::ValueFactoryBase_var const old_fact (orb_->register_value_factory (new_fact->id (), factory.in () ));
     }
 }
 
@@ -82,7 +80,7 @@ DynAnyAnalyzer::get_base_types (
     base (base_types[0]->concrete_base_type());
   while (0 != base.in() &&
          CORBA::tk_value ==
-         (base = TAO_DynAnyFactory::strip_alias (base.in()))
+         (base = TAO_DynAnyFactory::strip_alias (base.in ()))
          ->kind ())
     {
       if (total_member_count)
@@ -92,13 +90,13 @@ DynAnyAnalyzer::get_base_types (
 
       base_types.size (numberOfBases + 1);
       base_types[numberOfBases++] = CORBA::TypeCode::_duplicate (base.in ());
-      base = base->concrete_base_type();
+      base = base->concrete_base_type ();
     }
 }
 
 CORBA::TypeCode_ptr
 DynAnyAnalyzer::get_correct_base_type (
-  const BaseTypesList_t &base_types,
+  BaseTypesList_t const &base_types,
   CORBA::ULong &index)
 {
   // We work backwards through the list of derived types,
@@ -115,7 +113,7 @@ DynAnyAnalyzer::get_correct_base_type (
       ACE_DEBUG ((LM_DEBUG,
         ACE_TEXT ("TAO_DynValue_i::get_correct_base_type () ")
         ACE_TEXT ("BaseTypesList_t is not initialised\n")));
-      return 0;
+      return nullptr;
     }
 
   while (base_types[--currentBase]->member_count () <= index)
@@ -126,7 +124,7 @@ DynAnyAnalyzer::get_correct_base_type (
           ACE_DEBUG ((LM_DEBUG,
             ACE_TEXT ("TAO_DynValue_i::get_correct_base_type () ")
             ACE_TEXT ("BaseTypesList_t is not large enough\n")));
-          return 0;
+          return nullptr;
         }
     }
 
@@ -147,10 +145,9 @@ DynAnyAnalyzer::analyze (
   DynamicAny::DynAny_ptr da,
   CORBA::Boolean newline)
 {
-  CORBA::TypeCode_var tc (da->type ());
+  CORBA::TypeCode_var const tc (da->type ());
   CORBA::TCKind kind (tc->kind ());
-  CORBA::TypeCode_var
-    dup (CORBA::TypeCode::_duplicate (tc.in ()));
+  CORBA::TypeCode_var dup (CORBA::TypeCode::_duplicate (tc.in ()));
 
   // strip aliases
   while (CORBA::tk_alias == kind)
@@ -240,7 +237,7 @@ DynAnyAnalyzer::analyze (
                         base_types[i]->id ()  ));
             ++level_;
           }
-         level_ -= base_types.size();
+        level_ -= base_types.size ();
 
         if (!(dvt->is_null ()))
           {
@@ -253,11 +250,11 @@ DynAnyAnalyzer::analyze (
                 DynamicAny::FieldName_var
                   fn (dvt->current_member_name ());
                 CORBA::ULong sub_member_number = member_number;
-                const CORBA::TypeCode_ptr
+                CORBA::TypeCode_ptr const
                   base = get_correct_base_type (
                            base_types,
                            sub_member_number);
-                const char *const visability =
+                char const *const visability =
                   ((CORBA::PRIVATE_MEMBER ==
                     base->member_visibility (sub_member_number)) ?
                     "Private" : "Public ");
@@ -339,7 +336,7 @@ DynAnyAnalyzer::analyze (
         else
           {
             ACE_DEBUG ((LM_DEBUG, "\n"));
-            DynamicAny::DynAny_var disc (value->member ());
+            DynamicAny::DynAny_var const disc (value->member ());
             if (!CORBA::is_nil (disc.in ()))
               {
                 ++level_;
@@ -362,7 +359,7 @@ DynAnyAnalyzer::analyze (
         tab ("Enum: ");
         ACE_DEBUG ((LM_DEBUG, "%C \"%C\"",
                     tc->name (), tc->id () ));
-        CORBA::String_var s (value->get_as_string ());
+        CORBA::String_var const s (value->get_as_string ());
         ACE_DEBUG ((LM_DEBUG, " value %C\n", s.in()));
       }
       break; // end tk_enum
@@ -371,7 +368,10 @@ DynAnyAnalyzer::analyze (
       {
         if (TAO_DynCommon::is_basic_type_seq (tc.in ()))
           {
-            if (newline) ACE_DEBUG ((LM_DEBUG, "\n"));
+            if (newline)
+            {
+              ACE_DEBUG ((LM_DEBUG, "\n"));
+            }
             this->analyze_basic_seq (dup.in (), da);
           }
         else
@@ -379,7 +379,7 @@ DynAnyAnalyzer::analyze (
             DynamicAny::DynSequence_var
               ds (DynamicAny::DynSequence::_narrow (da));
 
-            int i = 0;
+            int i {};
             if (newline)
               {
                 ACE_DEBUG ((LM_DEBUG, "\n"));
@@ -435,7 +435,7 @@ DynAnyAnalyzer::analyze (
     case CORBA::tk_any:
       {
         tab ("Any\n");
-        CORBA::Any_var any (da->get_any ());
+        CORBA::Any_var const any (da->get_any ());
         DynamicAny::DynAny_var
           dynany (DynAny (any.in ()));
         if (!CORBA::is_nil (dynany.in ()))
@@ -461,7 +461,7 @@ DynAnyAnalyzer::analyze (
 
     case CORBA::tk_string:
       {
-        CORBA::String_var b (da->get_string ());
+        CORBA::String_var const b (da->get_string ());
         if (!newline)
           {
             tab("");
@@ -473,8 +473,7 @@ DynAnyAnalyzer::analyze (
 
     case CORBA::tk_TypeCode:
       {
-        const CORBA::TCKind
-          kind =da->get_typecode ()->kind ();
+        CORBA::TCKind const kind = da->get_typecode ()->kind ();
         if (!newline)
           {
             tab("");
@@ -486,8 +485,7 @@ DynAnyAnalyzer::analyze (
 
     default:
       {
-        const CORBA::TCKind
-          kind = tc->kind ();
+        CORBA::TCKind const kind = tc->kind ();
         if (newline)
           {
             ACE_DEBUG ((LM_DEBUG, "\n"));
@@ -505,7 +503,7 @@ DynAnyAnalyzer::analyze (
   ++level_; CORBA::ULong len = seq->length ();\
   tab ("length = "); ACE_DEBUG ((LM_DEBUG, "%u\n", len));\
   for (CORBA::ULong i = 0; i < len; ++i) {\
-    CORBA::CT b = seq[i];\
+    CORBA::CT const b = seq[i];\
     tab (""); ACE_DEBUG ((LM_DEBUG, "[%3d] ", i));\
     ACE_DEBUG ((LM_DEBUG, str, b)); }\
   --level_;\
@@ -516,8 +514,8 @@ DynAnyAnalyzer::analyze_basic_seq (
   CORBA::TypeCode_ptr tc,
   DynamicAny::DynAny_ptr da)
 {
-  CORBA::TypeCode_var ct (tc->content_type ());
-  CORBA::TCKind tk = ct->kind ();
+  CORBA::TypeCode_var const ct (tc->content_type ());
+  CORBA::TCKind const tk = ct->kind ();
 
   tab ("BASIC Type Sequence - ");
   switch (tk)

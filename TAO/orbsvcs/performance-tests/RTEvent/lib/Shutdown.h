@@ -1,6 +1,5 @@
 /**
  * @file Shutdown.h
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 #ifndef TAO_PERF_RTEC_SHUTDOWN_H

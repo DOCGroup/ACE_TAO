@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    CSD_FW_Server_Request_Wrapper.h
- *
+ *  @file CSD_FW_Server_Request_Wrapper.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_CSD_FW_SERVER_REQUEST_WRAPPER_H
 #define TAO_CSD_FW_SERVER_REQUEST_WRAPPER_H
@@ -49,7 +44,7 @@ namespace TAO
      * FW_Server_Request_Wrapper class' implementation, and all CSD
      * Strategies will work again.  It's a maintenance issue.
      *
-     * @note: The CSD namespace is inside of TAO namespace in current
+     * @note The CSD namespace is inside of TAO namespace in current
      *        implementation. This can be changed but, at least for now, it's
      *        already been delivered to some customs, we leave it as-is. If it
      *        needs to change, we will make this change.
@@ -57,10 +52,12 @@ namespace TAO
     class TAO_CSD_FW_Export FW_Server_Request_Wrapper
     {
     public:
-      /// Constructor.
-      FW_Server_Request_Wrapper(TAO_ServerRequest& server_request);
-
-      /// Destructor.
+      FW_Server_Request_Wrapper () = delete;
+      FW_Server_Request_Wrapper (FW_Server_Request_Wrapper const &) = delete;
+      FW_Server_Request_Wrapper &operator= (FW_Server_Request_Wrapper const &) = delete;
+      FW_Server_Request_Wrapper (FW_Server_Request_Wrapper &&) = delete;
+      FW_Server_Request_Wrapper &operator= (FW_Server_Request_Wrapper &&) = delete;
+      explicit FW_Server_Request_Wrapper(TAO_ServerRequest& server_request);
       ~FW_Server_Request_Wrapper();
 
       /// Perform the clone operation.
@@ -104,10 +101,10 @@ namespace TAO
 
       /// A flag that indicates that the TAO_ServerRequest object
       /// is already cloned.
-      bool is_clone_;
+      bool is_clone_ {};
 
       /// Pointer to the underlying TAO_ServerRequest object.
-      TAO_ServerRequest* request_;
+      TAO_ServerRequest* request_ {};
     };
   }
 }

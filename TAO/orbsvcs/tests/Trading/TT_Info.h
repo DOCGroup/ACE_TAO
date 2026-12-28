@@ -12,8 +12,7 @@
 class TAO_TTest_Export TT_Info
 {
 public:
-  static void dump_properties (const CosTrading::PropertySeq& prop_seq,
-                               CORBA::Boolean print_dynamic = 1);
+  static void dump_properties (CosTrading::PropertySeq const & prop_seq, CORBA::Boolean print_dynamic = true);
   // Dump the contents of this property sequence.
 
   enum INTERFACES
@@ -25,72 +24,70 @@ public:
     PS_PRINTER
   };
 
-  // = Test servants.
+  ///@name Test servants
+  ///@{
 
   class Remote_Output :
     public POA_TAO_Trader_Test::Remote_Output
   {
   public:
-    Remote_Output () {}
+    Remote_Output () = default;
 
-    virtual void confirm ()
+    /// Confirm that the importer received a valid reference to the exported object.
+    void confirm () override
       {}
-    // Method to test that the importer received a valid reference to
-    // the exported object.
   };
 
   class TAO_TTest_Export Printer :
     public POA_TAO_Trader_Test::Printer
   {
   public:
-    Printer () {}
+    Printer () = default;
 
-    virtual void confirm ()
+    /// Confirm that the importer received a valid reference to the exported object.
+    void confirm () override
       {}
-    // Method to test that the importer received a valid reference to
-    // the exported object.
   };
 
   class TAO_TTest_Export Plotter :
     public POA_TAO_Trader_Test::Plotter
   {
   public:
-    Plotter () {}
+    Plotter () = default;
 
-    virtual void confirm ()
+    /// Confirm that the importer received a valid reference to the exported object.
+    void confirm () override
       {}
-    // Method to test that the importer received a valid reference to
-    // the exported object.
   };
 
   class TAO_TTest_Export File_System :
     public POA_TAO_Trader_Test::File_System
   {
   public:
-    File_System () {}
+    File_System () = default;
 
-    virtual void confirm ()
+    /// Confirm that the importer received a valid reference to the exported object.
+    void confirm () override
       {}
-    // Method to test that the importer received a valid reference to
-    // the exported object.
   };
 
   class TAO_TTest_Export PostScript_Printer :
     public POA_TAO_Trader_Test::PostScript_Printer
   {
   public:
-    PostScript_Printer () {}
+    PostScript_Printer () = default;
 
-    virtual void confirm ()
+    /// Confirm that the importer received a valid reference to the exported object.
+    void confirm () override
       {}
-    // Method to test that the importer received a valid reference to
-    // the exported object.
   };
+  ///@}
 
 #define NUM_TYPES 5
-  static const char* INTERFACE_NAMES[];
+  static char const *INTERFACE_NAMES[];
 
-  // = Remote IO property descriptions
+  ///@name Remote I/O property descriptions
+  ///@{
 
   enum REMOTE_IO_PROPERTIES
   {
@@ -102,10 +99,12 @@ public:
     MISCELLANEOUS
   };
 
-  static const char* REMOTE_IO_NAME;
-  static const char* REMOTE_IO_PROPERTY_NAMES[];
+  static char const *REMOTE_IO_NAME;
+  static char const *REMOTE_IO_PROPERTY_NAMES[];
+  ///@}
 
-  // = Plotter property descriptions
+  ///@name Plotter property descriptions
+  ///@{
 
   enum PLOTTER_PROPERTIES
   {
@@ -117,10 +116,12 @@ public:
     PLOTTER_FILE_SIZES_PENDING
   };
 
-  static const char* PLOTTER_NAME;
-  static const char* PLOTTER_PROPERTY_NAMES[];
+  static char const *PLOTTER_NAME;
+  static char const *PLOTTER_PROPERTY_NAMES[];
+  ///@}
 
-  // = Printer property descriptions
+  ///@name Printer property descriptions
+  ///@{
 
   enum PRINTER_PROPERTIES
   {
@@ -133,10 +134,12 @@ public:
     PRINTER_FILE_SIZES_PENDING
   };
 
-  static const char* PRINTER_NAME;
-  static const char* PRINTER_PROPERTY_NAMES[];
+  static char const *PRINTER_NAME;
+  static char const *PRINTER_PROPERTY_NAMES[];
+  ///@}
 
-  // = File System Property Descriptions
+  ///@name File system property descriptions
+  ///@{
 
   enum FILESYSTEM_PROPERTIES
   {
@@ -145,35 +148,41 @@ public:
     PERMISSION_LEVEL
   };
 
-  static const char* FILESYSTEM_NAME;
-  static const char* FILESYSTEM_PROPERTY_NAMES[];
+  static char const *FILESYSTEM_NAME;
+  static char const *FILESYSTEM_PROPERTY_NAMES[];
+  ///@}
 
-  // = PostScript Printer property descriptions.
+  ///@name PostScript printer property descriptions
+  ///@{
 
   enum PS_PRINTER_PROPERTIES
   {
     VERSION
   };
 
-  static const char* PS_PRINTER_NAME;
-  static const char* PS_PRINTER_PROPERTY_NAMES[];
+  static char const *PS_PRINTER_NAME;
+  static char const *PS_PRINTER_PROPERTY_NAMES[];
+  ///@}
 
-  // = Offer Info
+  ///@name Offer information
+  ///@{
 
 #define NUM_OFFERS 15
-  static const char* LOCATIONS[];
-  static const char* USERS[];
-  static const char* MODEL_NUMBERS[];
+  static char const *LOCATIONS[];
+  static char const *USERS[];
+  static char const *MODEL_NUMBERS[];
+  ///@}
 
-  // = Query info
+  ///@name Query information
+  ///@{
 
   static const int NUM_QUERIES;
-  static const char* QUERIES[][4];
+  static char const *QUERIES[][4];
+  ///@}
 };
 
+/// Parses command-line arguments for the Trading Service tests.
 class TAO_TTest_Export TT_Parse_Args
-  // = TITLE
-  // Utility to parse the command-line arguments to the trading service tests.
 {
   public:
   TT_Parse_Args (int& argc, ACE_TCHAR** argv);
@@ -187,6 +196,7 @@ class TAO_TTest_Export TT_Parse_Args
   int quiet () const;
   // True if the tests should supress all but the most essential output.
 
+  /// Explicit IOR supplied by the user, or null if none was supplied.
   char* ior () const;
   // Not null if the test user supplied an explicit ior.
 

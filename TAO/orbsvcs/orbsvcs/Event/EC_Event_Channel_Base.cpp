@@ -15,7 +15,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_EC_Event_Channel_Base::
-TAO_EC_Event_Channel_Base (const TAO_EC_Event_Channel_Attributes& attr,
+TAO_EC_Event_Channel_Base (TAO_EC_Event_Channel_Attributes const& attr,
                            TAO_EC_Factory* factory,
                            int own_factory)
   : supplier_poa_ (PortableServer::POA::_duplicate (attr.supplier_poa)),
@@ -112,7 +112,9 @@ TAO_EC_Event_Channel_Base::activate ()
     // return right away...
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mutex_);
     if (this->status_ != EC_S_IDLE)
+    {
       return;
+    }
     this->status_ = EC_S_ACTIVATING;
   }
   this->dispatching_->activate ();
@@ -136,7 +138,9 @@ TAO_EC_Event_Channel_Base::shutdown ()
     // need to return right away...
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mutex_);
     if (this->status_ != EC_S_ACTIVE)
+    {
       return;
+    }
     this->status_ = EC_S_DESTROYING;
   }
   this->dispatching_->shutdown ();
@@ -165,13 +169,11 @@ TAO_EC_Event_Channel_Base::deactivate_supplier_admin ()
 {
   try
     {
-      PortableServer::POA_var supplier_poa =
-        this->supplier_admin_->_default_POA ();
-      PortableServer::ObjectId_var supplier_id =
-        supplier_poa->servant_to_id (this->supplier_admin_);
+      PortableServer::POA_var const supplier_poa = this->supplier_admin_->_default_POA ();
+      PortableServer::ObjectId_var const supplier_id = supplier_poa->servant_to_id (this->supplier_admin_);
       supplier_poa->deactivate_object (supplier_id.in ());
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
             // The deactivation can throw...
     }
@@ -182,13 +184,11 @@ TAO_EC_Event_Channel_Base::deactivate_consumer_admin ()
 {
   try
     {
-      PortableServer::POA_var consumer_poa =
-        this->consumer_admin_->_default_POA ();
-      PortableServer::ObjectId_var consumer_id =
-        consumer_poa->servant_to_id (this->consumer_admin_);
+      PortableServer::POA_var const consumer_poa = this->consumer_admin_->_default_POA ();
+      PortableServer::ObjectId_var const consumer_id = consumer_poa->servant_to_id (this->consumer_admin_);
       consumer_poa->deactivate_object (consumer_id.in ());
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
             // The deactivation can throw...
     }

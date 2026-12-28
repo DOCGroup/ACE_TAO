@@ -3,10 +3,10 @@
 #include "ace/Get_Opt.h"
 #include "tao/Strategies/advanced_resource.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-int message_size  = 2048;
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
+int message_size = 2048;
 int message_count = 10 * 1024;
-int test_runs   = 6;
+int test_runs = 6;
 int do_shutdown = 0;
 
 int
@@ -63,7 +63,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb->string_to_object(ior);
@@ -79,8 +81,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      ACE_High_Res_Timer::global_scale_factor_type gsf =
-        ACE_High_Res_Timer::global_scale_factor ();
+      ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
 
       Test::Message message;
 
@@ -95,7 +96,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           Test::Receiver_var receiver =
             receiver_factory->create_receiver ();
 
-          ACE_hrtime_t start = ACE_OS::gethrtime ();
+          ACE_hrtime_t const start = ACE_OS::gethrtime ();
           for (int i = 0; i != message_count; ++i)
             {
               message.message_id = i;
@@ -103,10 +104,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             }
 
           receiver->done ();
-          ACE_hrtime_t elapsed_time = ACE_OS::gethrtime () - start;
+          ACE_hrtime_t const elapsed_time = ACE_OS::gethrtime () - start;
 
           // convert to microseconds
-          ACE_UINT32 usecs = ACE_UINT32(elapsed_time / gsf);
+          ACE_UINT32 const usecs = ACE_UINT32 (elapsed_time / gsf);
 
           double bytes =
             (1000000.0 * message_count * message_size) / usecs;
@@ -131,7 +132,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

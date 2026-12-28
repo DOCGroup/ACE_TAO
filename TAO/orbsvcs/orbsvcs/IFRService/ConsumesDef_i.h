@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    ConsumesDef_i.h
- *
- *  ConsumesDef servant class.
- *
+ *  @file ConsumesDef_i.h
+ *  @brief ConsumesDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_CONSUMESDEF_I_H
 #define TAO_CONSUMESDEF_I_H
@@ -37,14 +29,12 @@ class TAO_IFRService_Export TAO_ConsumesDef_i
   : public virtual TAO_EventPortDef_i
 {
 public:
-  /// Constructor
-    TAO_ConsumesDef_i (TAO_Repository_i *repo);
+    explicit TAO_ConsumesDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_ConsumesDef_i ();
+  ~TAO_ConsumesDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

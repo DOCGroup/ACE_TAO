@@ -1,12 +1,7 @@
-/* -*- C++ -*- */
-
-// =================================================================
 /**
  * @file Current_Loader.cpp
- *
  * @author Iliyan Jeliazkov <iliyan@ociweb.com>
  */
-// =================================================================
 
 #include "ace/Service_Config.h"
 
@@ -25,16 +20,13 @@ namespace TAO
 {
   namespace Transport
   {
-    /// Destructor
-    Current_Loader::~Current_Loader ()
-    {
-    }
+    Current_Loader::~Current_Loader () = default;
 
     /// Initializes object when dynamic linking occurs.
     int
     Current_Loader::init (int, ACE_TCHAR *[])
     {
-      PortableInterceptor::ORBInitializer_ptr tmp = 0;
+      PortableInterceptor::ORBInitializer_ptr tmp {};
       ACE_NEW_THROW_EX (tmp,
                         Current_ORBInitializer<Current_Impl>
                           (ACE_TEXT ("TAO::Transport::Current")),
@@ -49,13 +41,10 @@ namespace TAO
 
       return 0;
     }
-
   } /* namespace Transport */
-
 } /* namespace TAO */
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
 
 #if defined (TAO_AS_STATIC_LIBS)
 
@@ -72,12 +61,10 @@ namespace TAO
       ACE_STATIC_SVC_REGISTER (TAO_Transport_Current_Loader);
       return 0;
     }
-
   }
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
 
 #endif /* defined (TAO_AS_STATIC_LIBS) */
 

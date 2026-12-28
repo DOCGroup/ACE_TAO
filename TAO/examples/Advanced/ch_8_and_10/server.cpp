@@ -1,14 +1,10 @@
-
-//=============================================================================
 /**
- *  @file    server.cpp
- *
+ *  @file server.cpp
  *  @author Source code used in TAO has been modified and adapted from the codeprovided in the book
  *  @author "Advanced CORBA Programming with C++" by MichiHenning and Steve Vinoski. Copyright 1999. Addison-Wesley
  *  @author Reading
  *  @author MA.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include    "server.h"
@@ -25,16 +21,20 @@
 #if 0    //This inserter may or may not be needed for your ORB.
 
 static ostream &
-operator<< (ostream & os, const CORBA::Exception & e)
+operator<< (ostream & os, CORBA::Exception const & e)
 {
     CORBA::Any tmp;
     tmp <<= e;
     CORBA::TypeCode_var tc = tmp.type ();
-    const char * p = tc->name ();
+    char const *p = tc->name ();
     if (*p != '\0')
-        os << p;
+    {
+      os << p;
+    }
     else
-        os << tc->id ();
+    {
+      os << tc->id ();
+    }
     return os;
 }
 
@@ -50,7 +50,7 @@ CCS::ModelType
 Thermometer_impl::
 get_model ()
 {
-    char buf[32];
+    char buf[32] {};
     assert (ICP_get (m_anum, "model", buf, sizeof (buf)) == 0);
     return CORBA::string_dup (buf);
 }
@@ -61,7 +61,7 @@ CCS::TempType
 Thermometer_impl::
 get_temp ()
 {
-    short temp;
+    short temp {};
     assert (
         ICP_get (m_anum, "temperature", &temp, sizeof (temp)
     ) == 0);
@@ -74,7 +74,7 @@ CCS::LocType
 Thermometer_impl::
 get_loc ()
 {
-    char buf[32];
+    char buf[32] {};
     assert (ICP_get (m_anum, "location", buf, sizeof (buf)) == 0);
     return CORBA::string_dup (buf);
 }
@@ -82,28 +82,20 @@ get_loc ()
 // Helper function to set the location of a device.
 
 void
-Thermometer_impl::
-set_loc (const char * loc)
+Thermometer_impl::set_loc (char const *loc)
 {
     long result = 0;
     result = ICP_set (m_anum, "location", loc);
     assert (result == 0);
 }
 
-// Constructor.
-
 Thermometer_impl::
-Thermometer_impl (
-    CCS::AssetType      anum,
-    const char *        location
-) : m_anum (anum)
+Thermometer_impl (CCS::AssetType anum, char const *location) : m_anum (anum)
 {
     assert (ICP_online (anum) == 0);  // Mark device as on-line
     set_loc (location);
     m_ctrl->add_impl (anum, this);   // Add self to controller's map
 }
-
-// Destructor.
 
 Thermometer_impl::
 ~Thermometer_impl ()
@@ -152,19 +144,17 @@ Thermometer_impl::location ()
 // IDL location attribute modifier.
 
 void
-Thermometer_impl::location (const char * loc)
+Thermometer_impl::location (char const *loc)
 {
     set_loc (loc);
 }
-
-//----------------------------------------------------------------
 
 // Helper function to get a thermostat's nominal temperature.
 
 CCS::TempType
 Thermostat_impl::get_nominal_temp ()
 {
-    short temp;
+    short temp {};
     assert (
         ICP_get (m_anum, "nominal_temp", &temp, sizeof (temp)
     ) == 0);
@@ -177,7 +167,7 @@ CCS::TempType
 Thermostat_impl::
 set_nominal_temp (CCS::TempType new_temp)
 {
-    short old_temp;
+    short old_temp {};
 
     // We need to return the previous nominal temperature,
     // so we first read the current nominal temperature before
@@ -210,13 +200,11 @@ set_nominal_temp (CCS::TempType new_temp)
     return old_temp;
 }
 
-// Constructor.
-
 Thermostat_impl::
 Thermostat_impl (
-    CCS::AssetType      anum,
-    const char *        location,
-    CCS::TempType       nominal_temp
+    CCS::AssetType anum,
+    char const *location,
+    CCS::TempType nominal_temp
 ) : Thermometer_impl (anum, location)
 {
     // Base Thermometer_impl constructor does most of the
@@ -240,8 +228,6 @@ set_nominal (CCS::TempType new_temp)
 {
     return set_nominal_temp (new_temp);
 }
-
-//----------------------------------------------------------------
 
 // Helper function for thermometers and thermostats to
 // add themselves to the m_assets map.
@@ -277,7 +263,7 @@ Controller_impl::list ()
 
     // Loop over the m_assets map and create a
     // reference for each device.
-    CORBA::ULong count = 0;
+    CORBA::ULong count {};
     AssetMap::iterator i;
     for (i = m_assets.begin (); i != m_assets.end (); i++)
         listv[count++] = i->second->_this ();
@@ -288,20 +274,19 @@ Controller_impl::list ()
 
 void
 Controller_impl::
-change (
-    const CCS::Controller::ThermostatSeq &  tlist,
-    CORBA::Short                            delta
-)
+change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
 {
-    CCS::Controller::EChange ec;    // Just in case we need it
+    CCS::Controller::EChange ec {}; // Just in case we need it
 
     // We cannot add a delta value to a thermostat's temperature
     // directly, so for each thermostat, we read the nominal
     // temperature, add the delta value to it, and write
     // it back again.
-    for (CORBA::ULong i = 0; i < tlist.length (); i++) {
+    for (CORBA::ULong i {}; i < tlist.length (); i++) {
         if (CORBA::is_nil (tlist[i]))
+          {
             continue;                       // Skip nil references
+          }
 
         // Read nominal temp and update it.
         CCS::TempType tnom = tlist[i]->get_nominal ();
@@ -309,11 +294,11 @@ change (
         try {
             tlist[i]->set_nominal (tnom);
         }
-        catch (const CCS::Thermostat::BadTemp & bt) {
+        catch (CCS::Thermostat::BadTemp const& bt) {
             // If the update failed because the temperature
             // is out of range, we add the thermostat's info
             // to the errors sequence.
-            CORBA::ULong len = ec.errors.length ();
+            CORBA::ULong const len = ec.errors.length ();
             ec.errors.length (len + 1);
             ec.errors[len].tmstat_ref = tlist[i];
             ec.errors[len].info = bt.details;
@@ -323,7 +308,9 @@ change (
     // If we encountered errors in the above loop,
     // we will have added elements to the errors sequence.
     if (ec.errors.length () != 0)
-        throw ec;
+        {
+            throw ec;
+        }
 }
 
 // IDL find operation
@@ -333,8 +320,8 @@ Controller_impl::
 find (CCS::Controller::SearchSeq & slist)
 {
     // Loop over input list and look up each device.
-    CORBA::ULong listlen = slist.length ();
-    for (CORBA::ULong i = 0; i < listlen; i++) {
+    CORBA::ULong const listlen = slist.length ();
+    for (CORBA::ULong i {}; i < listlen; i++) {
         AssetMap::iterator where;   // Iterator for asset map
         int num_found = 0;          // Num matched per iteration
 
@@ -343,15 +330,17 @@ find (CCS::Controller::SearchSeq & slist)
 
         // Work out whether we are searching by asset,
         // model, or location.
-        CCS::Controller::SearchCriterion sc = slist[i].key._d ();
+        CCS::Controller::SearchCriterion const sc = slist[i].key._d ();
         if (sc == CCS::Controller::ASSET) {
             // Search for matching asset number.
             where = m_assets.find (slist[i].key.asset_num ());
             if (where != m_assets.end ())
-                slist[i].device = where->second->_this ();
+                {
+                    slist[i].device = where->second->_this ();
+                }
         } else {
             // Search for model or location string.
-            const char * search_str;
+            char const * search_str;
             if (sc == CCS::Controller::LOCATION)
                 search_str = slist[i].key.loc ();
             else
@@ -372,12 +361,12 @@ find (CCS::Controller::SearchSeq & slist)
                 } else {
                     // Each further match appends a new
                     // element to the search sequence.
-                    CORBA::ULong len = slist.length ();
+                    CORBA::ULong const len = slist.length ();
                     slist.length (len + 1);
                     slist[len].key = slist[i].key;
                     slist[len].device = where->second->_this ();
                 }
-                num_found++;
+                ++num_found;
 
                 // Find next matching device with this key.
                 where = std::find_if (
@@ -389,8 +378,6 @@ find (CCS::Controller::SearchSeq & slist)
     }
     std::cerr << "end" << std::endl;
 }
-
-//----------------------------------------------------------------
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
@@ -434,14 +421,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         // Accept requests
         orb->run ();
     }
-    catch (const CORBA::Exception & e) {
+    catch (CORBA::Exception const& e) {
         std::cerr << "Uncaught CORBA exception: "
                   << e
                   << std::endl;
         return 1;
     }
     catch (...) {
-        assert (0);  // Unexpected exception, dump core
+        assert (false);  // Unexpected exception, dump core
     }
     return 0;
 }

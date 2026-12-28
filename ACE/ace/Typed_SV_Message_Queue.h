@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Typed_SV_Message_Queue.h
- *
+ *  @file Typed_SV_Message_Queue.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_TYPED_MESSAGE_QUEUE_H
 #define ACE_TYPED_MESSAGE_QUEUE_H
@@ -50,7 +45,7 @@ public:
   ~ACE_Typed_SV_Message_Queue ();
 
   /// Send method.
-  int send (const ACE_Typed_SV_Message<T> &mb, int mflags = 0);
+  int send (ACE_Typed_SV_Message<T> const &mb, int mflags = 0);
 
   /// Recv method.
   int recv (ACE_Typed_SV_Message<T> &mb, int mflags = 0);
@@ -59,7 +54,7 @@ public:
   int get_id () const;
 
   /// Control the underlying message queue.
-  int control (int option, void *arg = 0);
+  int control (int option, void *arg = nullptr);
 
   /// Dump the state of an object.
   void dump () const;

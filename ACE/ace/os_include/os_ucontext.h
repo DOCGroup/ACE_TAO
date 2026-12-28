@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_ucontext.h
- *
- *  user context
- *
+ *  @file os_ucontext.h
+ *  @brief user context
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_UCONTEXT_H
 #define ACE_OS_INCLUDE_OS_UCONTEXT_H

@@ -4,35 +4,37 @@
 #include "ace/Dynamic_Service.h"
 
 void
-show_tp_config (const ACE_CString &name, const TAO_DTP_Definition &entry)
+show_tp_config (const ACE_CString &name, TAO_DTP_Definition const &entry)
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Config set for %C:\n"), name.c_str()));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("  Initial threads: %d:\n"), entry.init_threads_));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("  Min threads: %d:\n"), entry.min_threads_));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("  Max threads: %d:\n"), entry.max_threads_));
   if (entry.min_threads_ > -1)
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("  Idle Timeout: %d (sec)\n"), entry.timeout_.sec()));
+  }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("  Stack Size: %d:\n"), entry.stack_size_));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("  Request queue max depth: %d\n"), entry.queue_depth_));
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_Service_Config::open (argc, argv);
 
-  ACE_Service_Gestalt *current = ACE_Service_Config::current();
-  TAO_DTP_Config_Registry* registry =
+  ACE_Service_Gestalt * const current = ACE_Service_Config::current ();
+  TAO_DTP_Config_Registry * const registry =
     ACE_Dynamic_Service<TAO_DTP_Config_Registry>::instance
     (current, "DTP_Config_Registry", true);
 
-  if (registry == 0)
+  if (registry == nullptr)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Unable to load configuration\n")));
       return -1;
     }
 
-  TAO_DTP_Definition entry;
+  TAO_DTP_Definition entry {};
 
   const ACE_TCHAR *name_list [] =
     { ACE_TEXT ("ORB"),
@@ -51,7 +53,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   for (int i = 0; name_list[i] != 0; i++)
     {
-      bool found = registry->find (ACE_TEXT_ALWAYS_CHAR (name_list[i]), entry);
+      bool const found = registry->find (ACE_TEXT_ALWAYS_CHAR (name_list[i]), entry);
       if (!found && (i != 1))
         {
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Cannot find TP Config definition for %C\n"), name_list[i]));

@@ -1,4 +1,3 @@
-// -*- C++ -*-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template<typename S,
@@ -31,11 +30,8 @@ ACE_INLINE
 TAO::In_Special_Basic_Clonable_Argument_T<S,to_S,from_S,Insert_Policy>::In_Special_Basic_Clonable_Argument_T (
      S const & x
   )
-  : In_Special_Basic_Argument_T<S,to_S,from_S,Insert_Policy> (x),
-    is_clone_ (false)
+  : In_Special_Basic_Argument_T<S,to_S,from_S,Insert_Policy> (x)
 {}
-
-// ===========================================================================
 
 template<typename S,
          typename to_S,
@@ -58,8 +54,6 @@ TAO::Inout_Special_Basic_Argument_T<S,to_S,from_S,Insert_Policy>::arg ()
   return this->x_;
 }
 
-// ===========================================================================
-
 template<typename S,
          typename to_S,
          typename from_S,
@@ -81,17 +75,13 @@ TAO::Out_Special_Basic_Argument_T<S,to_S,from_S,Insert_Policy>::arg ()
   return this->x_;
 }
 
-// ===========================================================================
-
 template<typename S,
          typename to_S,
          typename from_S,
          template <typename> class Insert_Policy>
 ACE_INLINE
 TAO::Ret_Special_Basic_Argument_T<S,to_S,from_S,Insert_Policy>::
-Ret_Special_Basic_Argument_T ()
-{
-}
+Ret_Special_Basic_Argument_T () = default;
 
 template<typename S,
          typename to_S,

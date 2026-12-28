@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 #if !defined(PTIMER_DISPATCHER_H)
 #define PTIMER_DISPATCHER_H
 
@@ -15,23 +14,22 @@ public:
 
   long schedule (PCB *cb,
                  void *arg,
-                 const ACE_Time_Value &abs_time,
-                 const ACE_Time_Value &interval);
+                 ACE_Time_Value const &abs_time,
+                 ACE_Time_Value const &interval);
 
   int cancel (PCB *cb,
               int dont_call_handle_close = 1);
 
   int reset_interval (long timer_id,
-                      const ACE_Time_Value &interval);
+                      ACE_Time_Value const &interval);
 
   void set (PTimerQueue *timer_queue);
 
 private:
-  PTimerQueue *timer_queue_;
+  PTimerQueue *timer_queue_ {};
   ACE_Event timer_;
 };
 
-typedef ACE_Singleton<PTimer_Dispatcher, ACE_Null_Mutex> PTimer;
+using PTimer = ACE_Singleton<PTimer_Dispatcher, ACE_Null_Mutex>;
 
 #endif /*TIMER_DISPATCHER_H*/
-

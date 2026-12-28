@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/SString.h"
 #include "orbsvcs/FT_CORBA_ORBC.h"
@@ -10,20 +11,20 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 bool
-CachedRequestTable::is_new_request(const ACE_CString& client_id, CORBA::Long retention_id)
+CachedRequestTable::is_new_request (ACE_CString const &client_id, CORBA::Long retention_id)
 {
-  TableImpl::ENTRY* entry = 0;
+  TableImpl::ENTRY *entry {};
   return table_.find(client_id, entry) !=0 || entry->int_id_.retention_id != retention_id;
 }
 
 int
-CachedRequestTable::update(const ACE_CString& client_id,
+CachedRequestTable::update (ACE_CString const &client_id,
                            CORBA::Long retention_id,
-                           const CORBA::Any& result)
+                           CORBA::Any const &result)
 {
   CachedRequestInfo info;
   info.retention_id = retention_id;
-  TableImpl::ENTRY* entry=0;
+  TableImpl::ENTRY *entry {};
   if (table_.bind(client_id, info, entry))
   {
     entry->int_id_.result = result;
@@ -34,22 +35,21 @@ CachedRequestTable::update(const ACE_CString& client_id,
 
 
 CORBA::Any
-CachedRequestTable::get_result(const ACE_CString& client_id)
+CachedRequestTable::get_result (ACE_CString const &client_id)
 {
-  TableImpl::ENTRY* entry = 0;
+  TableImpl::ENTRY *entry {};
   if (table_.find(client_id, entry)) {
     return entry->int_id_.result;
   }
   return CORBA::Any();
 }
 
-
 void
-CachedRequestTable::get_state(FtRtecEventChannelAdmin::CachedOptionResults& state)
+CachedRequestTable::get_state (FtRtecEventChannelAdmin::CachedOptionResults &state)
 {
   state.length(table_.current_size());
   TableImpl::iterator last = table_.end();
-  int i = 0;
+  int i {};
 
   for (TableImpl::iterator first = table_.begin();
     first != last;
@@ -60,13 +60,12 @@ CachedRequestTable::get_state(FtRtecEventChannelAdmin::CachedOptionResults& stat
     state[i].cached_result = entry.int_id_;
     ++i;
   }
-
 }
 
 void
-CachedRequestTable::set_state(const FtRtecEventChannelAdmin::CachedOptionResults& state)
+CachedRequestTable::set_state (FtRtecEventChannelAdmin::CachedOptionResults const &state)
 {
-  for (size_t i = 0; i < state.length(); ++i)
+  for (size_t i {}; i < state.length(); ++i)
   {
     table_.bind(state[i].client_id.in(), state[i].cached_result);
   }
@@ -80,8 +79,8 @@ retrieve_ft_request_context(
 {
   service_context = ri->get_request_service_context(IOP::FT_REQUEST);
 
-  const char * buf =
-    reinterpret_cast<const char *> (service_context->context_data.get_buffer ());
+  char const *buf =
+    reinterpret_cast<char const *> (service_context->context_data.get_buffer ());
 
   Safe_InputCDR cdr (buf,
     service_context->context_data.length ());
@@ -89,13 +88,17 @@ retrieve_ft_request_context(
   CORBA::Boolean byte_order;
 
   if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   cdr.reset_byte_order (static_cast<int> (byte_order));
 
 
   if ((cdr >> ft_request_service_context) == 0)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 }
 
 FTRT::TransactionDepth
@@ -106,27 +109,31 @@ get_transaction_depth_context(
   try{
     service_context = ri->get_request_service_context(FTRT::FT_TRANSACTION_DEPTH);
   }
-  catch (const CORBA::BAD_PARAM&)
+  catch (CORBA::BAD_PARAM const &)
   {
     ORBSVCS_DEBUG((LM_DEBUG, "Received request without transaction depth context\n"));
     return -1;
   }
 
-  const char * buf =
-    reinterpret_cast<const char *> (service_context->context_data.get_buffer ());
+  char const *buf =
+    reinterpret_cast<char const *> (service_context->context_data.get_buffer ());
   Safe_InputCDR cdr (buf,
     service_context->context_data.length ());
 
   CORBA::Boolean byte_order;
 
   if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   cdr.reset_byte_order (static_cast<int> (byte_order));
 
   FTRT::TransactionDepth result;
   if ((cdr >> result) == 0)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   return result;
 }
@@ -139,36 +146,35 @@ get_sequence_number_context(
   IOP::ServiceContext_var service_context;
   service_context = ri->get_request_service_context(FTRT::FT_SEQUENCE_NUMBER);
 
-  const char * buf =
-    reinterpret_cast<const char *> (service_context->context_data.get_buffer ());
+  char const *buf =
+    reinterpret_cast<char const *> (service_context->context_data.get_buffer ());
   Safe_InputCDR cdr (buf,
     service_context->context_data.length ());
 
   CORBA::Boolean byte_order;
 
   if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   cdr.reset_byte_order (static_cast<int> (byte_order));
 
   if ((cdr >> result) == 0)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   return result;
 }
 
-
 namespace {
-FtEventServiceInterceptor* interceptor;
+FtEventServiceInterceptor *interceptor {};
 }
 
 FtEventServiceInterceptor::FtEventServiceInterceptor ()
 {
   interceptor = this;
-}
-
-FtEventServiceInterceptor::~FtEventServiceInterceptor ()
-{
 }
 
 FtEventServiceInterceptor*
@@ -194,12 +200,11 @@ FtEventServiceInterceptor::receive_request_service_contexts (
 {
 }
 
-
 void
 FtEventServiceInterceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr ri)
 {
   CORBA::String_var operation = ri->operation ();
-  if (ACE_OS::strcmp(operation.in(), "push") == 0) {
+  if (std::strcmp (operation.in (), "push") == 0) {
     TAO_FTRTEC::Log(3, ACE_TEXT ("Received push command\n"));
     return;
   }
@@ -230,7 +235,7 @@ FtEventServiceInterceptor::receive_request (PortableInterceptor::ServerRequestIn
 
       Request_Context_Repository().set_transaction_depth(ri, transaction_depth);
     }
-    catch (const CORBA::BAD_PARAM&){
+    catch (CORBA::BAD_PARAM const&){
     }
 
     FTRT::SequenceNumber sequence_no =
@@ -238,7 +243,7 @@ FtEventServiceInterceptor::receive_request (PortableInterceptor::ServerRequestIn
 
     Request_Context_Repository().set_sequence_number(ri, sequence_no);
   }
-  catch (const CORBA::BAD_PARAM&){
+  catch (CORBA::BAD_PARAM const&){
   }
 }
 
@@ -253,7 +258,7 @@ FtEventServiceInterceptor::send_reply (PortableInterceptor::ServerRequestInfo_pt
       service_context,
       ft_request_service_context);
   }
-  catch (const CORBA::BAD_PARAM&){
+  catch (CORBA::BAD_PARAM const&){
     return;
   }
 
@@ -273,7 +278,6 @@ FtEventServiceInterceptor::send_other (PortableInterceptor::ServerRequestInfo_pt
 {
 }
 
-
 void
 FtEventServiceInterceptor::get_state(FtRtecEventChannelAdmin::CachedOptionResults& state)
 {
@@ -281,7 +285,7 @@ FtEventServiceInterceptor::get_state(FtRtecEventChannelAdmin::CachedOptionResult
 }
 
 void
-FtEventServiceInterceptor::set_state(const FtRtecEventChannelAdmin::CachedOptionResults& state)
+FtEventServiceInterceptor::set_state(FtRtecEventChannelAdmin::CachedOptionResults const& state)
 {
   request_table_.set_state(state);
 }

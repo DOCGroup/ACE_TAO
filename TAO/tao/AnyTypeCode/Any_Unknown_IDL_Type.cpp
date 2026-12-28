@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/AnyTypeCode/Any_Unknown_IDL_Type.h"
 #include "tao/AnyTypeCode/Marshal.h"
 #include "tao/AnyTypeCode/TypeCode.h"
@@ -9,22 +8,26 @@
 #include "tao/debug.h"
 
 #include "ace/Dynamic_Service.h"
+#include <cstring>
+#include <memory>
 #include "ace/OS_NS_string.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+TAO::Unknown_IDL_Type::~Unknown_IDL_Type () = default;
+
 TAO::Unknown_IDL_Type::LOCK const
 TAO::Unknown_IDL_Type::lock_i ()
 {
-  static LOCK base_lock_ (new ACE_Lock_Adapter<TAO_SYNCH_MUTEX>());
+  static LOCK const base_lock_ (new ACE_Lock_Adapter<TAO_SYNCH_MUTEX>());
   return base_lock_;
 }
 
 TAO::Unknown_IDL_Type::Unknown_IDL_Type (CORBA::TypeCode_ptr tc,
                                          TAO_InputCDR &cdr)
-  : TAO::Any_Impl (0, tc, true)
+  : TAO::Any_Impl (nullptr, tc, true)
   , lock_ (lock_i ())
-  , cdr_ (static_cast<ACE_Message_Block*>(0), lock_.get ())
+  , cdr_ (nullptr, lock_.get ())
 {
   try
     {
@@ -43,13 +46,9 @@ TAO::Unknown_IDL_Type::Unknown_IDL_Type (CORBA::TypeCode_ptr tc,
 }
 
 TAO::Unknown_IDL_Type::Unknown_IDL_Type (CORBA::TypeCode_ptr tc)
-  : TAO::Any_Impl (0, tc, true)
+  : TAO::Any_Impl (nullptr, tc, true)
   , lock_ (lock_i ())
-  , cdr_ (static_cast<ACE_Message_Block*>(0), lock_.get ())
-{
-}
-
-TAO::Unknown_IDL_Type::~Unknown_IDL_Type ()
+  , cdr_ (nullptr, lock_.get ())
 {
 }
 
@@ -64,8 +63,8 @@ TAO::Unknown_IDL_Type::marshal_value (TAO_OutputCDR & cdr)
 
       TAO::traverse_status const status =
         TAO_Marshal_Object::perform_append (this->type_,
-                                            &for_reading,
-                                            &cdr);
+                                            std::addressof (for_reading),
+                                            std::addressof (cdr));
 
       if (status != TAO::TRAVERSE_CONTINUE)
         {
@@ -80,7 +79,7 @@ TAO::Unknown_IDL_Type::marshal_value (TAO_OutputCDR & cdr)
   return true;
 }
 
-const void *
+void const *
 TAO::Unknown_IDL_Type::value () const
 {
   return this->cdr_.start ();
@@ -116,7 +115,7 @@ TAO::Unknown_IDL_Type::_tao_decode (TAO_InputCDR & cdr)
 
   // Skip over the next argument.
   TAO::traverse_status const status =
-    TAO_Marshal_Object::perform_skip (this->type_, &cdr);
+    TAO_Marshal_Object::perform_skip (this->type_, std::addressof (cdr));
 
   if (status != TAO::TRAVERSE_CONTINUE)
     {
@@ -135,7 +134,7 @@ TAO::Unknown_IDL_Type::_tao_decode (TAO_InputCDR & cdr)
 
   ACE_Message_Block new_mb (size + 2 * ACE_CDR::MAX_ALIGNMENT);
 
-  ACE_CDR::mb_align (&new_mb);
+  ACE_CDR::mb_align (std::addressof (new_mb));
   ptrdiff_t offset = ptrdiff_t (begin) % ACE_CDR::MAX_ALIGNMENT;
 
   if (offset < 0)
@@ -146,9 +145,9 @@ TAO::Unknown_IDL_Type::_tao_decode (TAO_InputCDR & cdr)
   new_mb.rd_ptr (offset);
   new_mb.wr_ptr (offset + size);
 
-  ACE_OS::memcpy (new_mb.rd_ptr (), begin, size);
+  std::memcpy (new_mb.rd_ptr (), begin, size);
 
-  this->cdr_.reset (&new_mb, cdr.byte_order ());
+  this->cdr_.reset (std::addressof (new_mb), cdr.byte_order ());
   this->cdr_.char_translator (cdr.char_translator ());
   this->cdr_.wchar_translator (cdr.wchar_translator ());
 
@@ -158,8 +157,8 @@ TAO::Unknown_IDL_Type::_tao_decode (TAO_InputCDR & cdr)
 
   // Take over the GIOP version, the input cdr can have a different
   // version then our current GIOP version.
-  ACE_CDR::Octet major_version;
-  ACE_CDR::Octet minor_version;
+  ACE_CDR::Octet major_version {};
+  ACE_CDR::Octet minor_version {};
   cdr.get_version (major_version, minor_version);
   this->cdr_.set_version (major_version, minor_version);
 }
@@ -202,7 +201,7 @@ TAO::Unknown_IDL_Type::to_value (CORBA::ValueBase* & val) const
         }
 
       TAO_ORB_Core *orb_core = this->cdr_.orb_core ();
-      if (orb_core == 0)
+      if (orb_core == nullptr)
         {
           orb_core = TAO_ORB_Core_instance ();
 
@@ -243,7 +242,7 @@ TAO::Unknown_IDL_Type::to_abstract_base (CORBA::AbstractBase_ptr & obj) const
         }
 
       TAO_ORB_Core *orb_core = this->cdr_.orb_core ();
-      if (orb_core == 0)
+      if (orb_core == nullptr)
         {
           orb_core = TAO_ORB_Core_instance ();
 
@@ -261,7 +260,7 @@ TAO::Unknown_IDL_Type::to_abstract_base (CORBA::AbstractBase_ptr & obj) const
 
       TAO_Valuetype_Adapter * const adapter =
         orb_core->valuetype_adapter ();
-      CORBA::Boolean ret = adapter->stream_to_abstract_base (for_reading, obj);
+      CORBA::Boolean const ret = adapter->stream_to_abstract_base (for_reading, obj);
 
       return ret;
     }

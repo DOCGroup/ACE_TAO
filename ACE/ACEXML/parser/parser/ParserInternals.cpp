@@ -1,7 +1,6 @@
 #include "ACEXML/parser/parser/ParserInternals.h"
 
-
-const ACEXML_Char* ACEXML_ParserInt::predef_ent_[] = {
+ACEXML_Char const *ACEXML_ParserInt::predef_ent_[] = {
   ACE_TEXT ("amp"),
   ACE_TEXT ("lt"),
   ACE_TEXT ("gt"),
@@ -9,7 +8,7 @@ const ACEXML_Char* ACEXML_ParserInt::predef_ent_[] = {
   ACE_TEXT ("quot")
 };
 
-const ACEXML_Char* ACEXML_ParserInt::predef_val_[] = {
+ACEXML_Char const *ACEXML_ParserInt::predef_val_[] = {
   ACE_TEXT ("&"),
   ACE_TEXT ("<"),
   ACE_TEXT (">"),
@@ -20,7 +19,7 @@ const ACEXML_Char* ACEXML_ParserInt::predef_val_[] = {
 // Optimize away the most common cases. Any compiler worth it's salt should
 // give generate a single memory access.
 
-const ACEXML_Char ACEXML_ParserInt::base_char_table_[] = {
+ACEXML_Char const ACEXML_ParserInt::base_char_table_[] = {
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, /* 0x0000 - 0x000F */
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, /* 0x0010 - 0x001F */
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, /* 0x0020 - 0x002F */
@@ -41,11 +40,13 @@ const ACEXML_Char ACEXML_ParserInt::base_char_table_[] = {
 
 #if defined (ACE_USES_WCHAR)
 
-int
-ACEXML_ParserInt::isBasechar_i (const ACEXML_Char c)
+bool
+ACEXML_ParserInt::isBasechar_i (ACEXML_Char const c)
 {
   if (c < 0x0100)
-    return ACEXML_ParserInt::base_char_table_[c];
+    {
+      return ACEXML_ParserInt::base_char_table_[c];
+    }
   else if (c < 0x0905)
     return ((c >= 0x0100 && c <= 0x0131) ||
             (c >= 0x0134 && c <= 0x013E) ||
@@ -241,34 +242,36 @@ ACEXML_ParserInt::isBasechar_i (const ACEXML_Char c)
             (c >= 0xAC00 && c <= 0xD7A3));
 };
 
-int
-ACEXML_ParserInt::isIdeographic_i (const ACEXML_Char c)
+bool
+ACEXML_ParserInt::isIdeographic_i (ACEXML_Char const c)
 {
   return ((c >= 0x4E00 && c <= 0x9FA5) ||
-          (c == 3007) ||
+          (c == 0x3007) ||
           (c >= 0x3021 && c <= 0x3029));
 }
 
-int
-ACEXML_ParserInt::isCombiningchar_i (const ACEXML_Char c)
+bool
+ACEXML_ParserInt::isCombiningchar_i (ACEXML_Char const c)
 {
   if (c < 0x0901)
-    return ((c >= 0x0300 && c <= 0x0345) ||
-            (c >= 0x0360 && c <= 0x0361) ||
-            (c >= 0x0483 && c <= 0x0486) ||
-            (c >= 0x0591 && c <= 0x05A1) ||
-            (c >= 0x05A3 && c <= 0x05B9) ||
-            (c >= 0x05BB && c <= 0x05BD) ||
-            (c == 0x05BF) ||
-            (c >= 0x05C1 && c <= 0x05C2) ||
-            (c == 0x05C4) ||
-            (c >= 0x064B && c <= 0x0652) ||
-            (c == 0x0670) ||
-            (c >= 0x06D6 && c <= 0x06DC) ||
-            (c >= 0x06DD && c <= 0x06DF) ||
-            (c >= 0x06E0 && c <= 0x06E4) ||
-            (c >= 0x06E7 && c <= 0x06E8) ||
-            (c >= 0x06EA && c <= 0x06ED));
+    {
+      return ((c >= 0x0300 && c <= 0x0345) ||
+              (c >= 0x0360 && c <= 0x0361) ||
+              (c >= 0x0483 && c <= 0x0486) ||
+              (c >= 0x0591 && c <= 0x05A1) ||
+              (c >= 0x05A3 && c <= 0x05B9) ||
+              (c >= 0x05BB && c <= 0x05BD) ||
+              (c == 0x05BF) ||
+              (c >= 0x05C1 && c <= 0x05C2) ||
+              (c == 0x05C4) ||
+              (c >= 0x064B && c <= 0x0652) ||
+              (c == 0x0670) ||
+              (c >= 0x06D6 && c <= 0x06DC) ||
+              (c >= 0x06DD && c <= 0x06DF) ||
+              (c >= 0x06E0 && c <= 0x06E4) ||
+              (c >= 0x06E7 && c <= 0x06E8) ||
+              (c >= 0x06EA && c <= 0x06ED));
+    }
   else
     return ((c >= 0x0901 && c <= 0x0903) ||
             (c == 0x093C) ||
@@ -351,30 +354,34 @@ ACEXML_ParserInt::isCombiningchar_i (const ACEXML_Char c)
             (c == 0x309A));
 }
 
-int
-ACEXML_ParserInt::isDigit_i (const ACEXML_Char c)
+bool
+ACEXML_ParserInt::isDigit_i (ACEXML_Char const c)
 {
   if (c < 0x0040)
-    return (c >= 0x0030 && c <= 0x0039);
+    {
+      return (c >= 0x0030 && c <= 0x0039);
+    }
   else
-    return ((c >= 0x0660 && c <= 0x0669) ||
-            (c >= 0x06F0 && c <= 0x06F9) ||
-            (c >= 0x0966 && c <= 0x096F) ||
-            (c >= 0x09E6 && c <= 0x09EF) ||
-            (c >= 0x0A66 && c <= 0x0A6F) ||
-            (c >= 0x0AE6 && c <= 0x0AEF) ||
-            (c >= 0x0B66 && c <= 0x0B6F) ||
-            (c >= 0x0BE7 && c <= 0x0BEF) ||
-            (c >= 0x0C66 && c <= 0x0C6F) ||
-            (c >= 0x0CE6 && c <= 0x0CEF) ||
-            (c >= 0x0D66 && c <= 0x0D6F) ||
-            (c >= 0x0E50 && c <= 0x0E59) ||
-            (c >= 0x0ED0 && c <= 0x0ED9) ||
-            (c >= 0x0F20 && c <= 0x0F29));
+    {
+      return ((c >= 0x0660 && c <= 0x0669) ||
+              (c >= 0x06F0 && c <= 0x06F9) ||
+              (c >= 0x0966 && c <= 0x096F) ||
+              (c >= 0x09E6 && c <= 0x09EF) ||
+              (c >= 0x0A66 && c <= 0x0A6F) ||
+              (c >= 0x0AE6 && c <= 0x0AEF) ||
+              (c >= 0x0B66 && c <= 0x0B6F) ||
+              (c >= 0x0BE7 && c <= 0x0BEF) ||
+              (c >= 0x0C66 && c <= 0x0C6F) ||
+              (c >= 0x0CE6 && c <= 0x0CEF) ||
+              (c >= 0x0D66 && c <= 0x0D6F) ||
+              (c >= 0x0E50 && c <= 0x0E59) ||
+              (c >= 0x0ED0 && c <= 0x0ED9) ||
+              (c >= 0x0F20 && c <= 0x0F29));
+    }
 }
 
-int
-ACEXML_ParserInt::isExtender_i (const ACEXML_Char c)
+bool
+ACEXML_ParserInt::isExtender_i (ACEXML_Char const c)
 {
   // The compiler should generate a jump table and index into it directly.
   switch (c)
@@ -383,9 +390,9 @@ ACEXML_ParserInt::isExtender_i (const ACEXML_Char c)
       case 0x0E46: case 0x0EC6: case 0x3005: case 0x3031: case 0x3032:
       case 0x3033: case 0x3034: case 0x3035: case 0x309D: case 0x309E:
       case 0x30FC: case 0x30FD: case 0x30FE:
-        return 1;
+        return true;
       default:
-        return 0;
+        return false;
     }
 }
 

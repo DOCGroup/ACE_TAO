@@ -1,4 +1,5 @@
 #include "tao/RTCORBA/RT_ORBInitializer.h"
+#include <iterator>
 
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
 
@@ -32,8 +33,8 @@
 #include "ace/Svc_Conf.h"
 #include "ace/Sched_Params.h"
 
-static const char rt_poa_factory_name[] = "TAO_RT_Object_Adapter_Factory";
-static const ACE_TCHAR rt_poa_factory_directive[] =
+constexpr char rt_poa_factory_name[] = "TAO_RT_Object_Adapter_Factory";
+constexpr ACE_TCHAR rt_poa_factory_directive[] =
   ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE(
     "TAO_RT_Object_Adapter_Factory",
     "TAO_RTPortableServer",
@@ -69,22 +70,24 @@ TAO_RT_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
 
   // Narrow to a TAO_ORBInitInfo object to get access to the
   // orb_core() TAO extension.
-  TAO_ORBInitInfo_var tao_info = TAO_ORBInitInfo::_narrow (info);
+  TAO_ORBInitInfo_var const tao_info = TAO_ORBInitInfo::_narrow (info);
 
   if (CORBA::is_nil (tao_info.in ()))
     {
       if (TAO_debug_level > 0)
-        TAOLIB_ERROR ((LM_ERROR,
+        {
+          TAOLIB_ERROR ((LM_ERROR,
                     "(%P|%t) TAO_RT_ORBInitializer::pre_init:\n"
                     "(%P|%t)    Unable to narrow "
                     "\"PortableInterceptor::ORBInitInfo_ptr\" to\n"
                     "(%P|%t)   \"TAO_ORBInitInfo *.\"\n"));
+        }
 
       throw ::CORBA::INTERNAL ();
     }
 
   // Bind the service context handler for RTCORBA
-  TAO_RT_Service_Context_Handler* h = 0;
+  TAO_RT_Service_Context_Handler* h {};
   ACE_NEW (h,
            TAO_RT_Service_Context_Handler());
   tao_info->orb_core ()->service_context_registry ().bind (IOP::RTCorbaPriority, h);
@@ -110,7 +113,7 @@ TAO_RT_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
   tao_info->orb_core ()->orb_params ()->poa_factory_directive (rt_poa_factory_directive);
 
   // Create the initial priority mapping instance.
-  TAO_Priority_Mapping *pm = 0;
+  TAO_Priority_Mapping *pm {};
   switch (this->priority_mapping_type_)
     {
     case TAO_PRIORITY_MAPPING_CONTINUOUS:
@@ -129,7 +132,7 @@ TAO_RT_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
     }
 
   // Set the Priority_Mapping_Manager
-  TAO_Priority_Mapping_Manager *manager = 0;
+  TAO_Priority_Mapping_Manager *manager {};
 
   ACE_NEW_THROW_EX (manager,
                     TAO_Priority_Mapping_Manager (pm),
@@ -139,12 +142,12 @@ TAO_RT_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
                         ENOMEM),
                       CORBA::COMPLETED_NO));
 
-  TAO_Priority_Mapping_Manager_var safe_manager = manager;
+  TAO_Priority_Mapping_Manager_var const safe_manager = manager;
 
   info->register_initial_reference ("PriorityMappingManager", manager);
 
   // Create the initial priority mapping instance.
-  TAO_Network_Priority_Mapping *npm = 0;
+  TAO_Network_Priority_Mapping *npm {};
   switch (this->network_priority_mapping_type_)
     {
     default:
@@ -155,7 +158,7 @@ TAO_RT_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
     }
 
   // Set the Priority_Mapping_Manager
-  TAO_Network_Priority_Mapping_Manager * network_manager = 0;
+  TAO_Network_Priority_Mapping_Manager * network_manager {};
 
   // @@ There is a potential memory leak here.  If the new() below
   //    throws an exception, the memory for the network priority
@@ -170,8 +173,7 @@ TAO_RT_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
                         ENOMEM),
                       CORBA::COMPLETED_NO));
 
-  TAO_Network_Priority_Mapping_Manager_var safe_network_manager =
-    network_manager;
+  TAO_Network_Priority_Mapping_Manager_var const safe_network_manager = network_manager;
 
   info->register_initial_reference ("NetworkPriorityMappingManager",
                                     network_manager);
@@ -187,7 +189,7 @@ TAO_RT_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
                         TAO::VMCID,
                         ENOMEM),
                       CORBA::COMPLETED_NO));
-  CORBA::Object_var safe_rt_orb = rt_orb;
+  CORBA::Object_var const safe_rt_orb = rt_orb;
 
   info->register_initial_reference (TAO_OBJID_RTORB, rt_orb);
 
@@ -200,7 +202,7 @@ TAO_RT_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
                         TAO::VMCID,
                         ENOMEM),
                       CORBA::COMPLETED_NO));
-  CORBA::Object_var safe_rt_current = current;
+  CORBA::Object_var const safe_rt_current = current;
 
   info->register_initial_reference (TAO_OBJID_RTCURRENT, current);
 
@@ -238,7 +240,7 @@ TAO_RT_ORBInitializer::register_policy_factories (
   // Bind the same policy factory to all RTCORBA related policy
   // types since a single policy factory is used to create each of
   // the different types of RTCORBA policies.
-  static CORBA::PolicyType const type[] = {
+  static constexpr CORBA::PolicyType type[] = {
     RTCORBA::PRIORITY_MODEL_POLICY_TYPE,
     RTCORBA::THREADPOOL_POLICY_TYPE,
     RTCORBA::SERVER_PROTOCOL_POLICY_TYPE,
@@ -247,8 +249,7 @@ TAO_RT_ORBInitializer::register_policy_factories (
     RTCORBA::PRIORITY_BANDED_CONNECTION_POLICY_TYPE
   };
 
-  const CORBA::PolicyType *end =
-    type + sizeof (type) / sizeof (type[0]);
+  CORBA::PolicyType const *end = type + std::size (type);
 
   for (CORBA::PolicyType const * i = type;
        i != end;
@@ -258,7 +259,7 @@ TAO_RT_ORBInitializer::register_policy_factories (
         {
           info->register_policy_factory (*i, this->policy_factory_.in ());
         }
-      catch (const ::CORBA::BAD_INV_ORDER& ex)
+      catch (::CORBA::BAD_INV_ORDER const &ex)
         {
           if (ex.minor () == (CORBA::OMGVMCID | 16))
             {

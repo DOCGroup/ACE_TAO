@@ -1,27 +1,17 @@
-// ============================================================================
-//
-// = LIBRARY
-//    tests
-//
-// = FILENAME
-//    Bug_3943_Regression_Test.cpp
-//
-// = DESCRIPTION
-//    When a large buffer is sent to ACE_OS::sendv, using winsock2,
-//    ENOBUFS occurs, which indicates that the buffer was too large
-//    for WSASend to accept. On other platforms ENOBUFS indicates a
-//    situation similar to EWOULDBLOCK, only that the buffer on the
-//    send side is completely full. ACE_OS::sendv for winsock2 now
-//    tries to divide the buffer and try to send, until data is sent
-//    or a different error is received. This test allocates a large
-//    iovec array buffer and verifies that a partial send occurs.
-//
-// = AUTHOR
-//    Brian Johnson <johnsonb@ociweb.com>,
-//
-// ============================================================================
+/// @file Bug_3943_Regression_Test.cpp
+/// @brief When a large buffer is sent to ACE_OS::sendv, using winsock2,
+/// ENOBUFS occurs, which indicates that the buffer was too large
+/// for WSASend to accept. On other platforms ENOBUFS indicates a
+/// situation similar to EWOULDBLOCK, only that the buffer on the
+/// send side is completely full. ACE_OS::sendv for winsock2 now
+/// tries to divide the buffer and try to send, until data is sent
+/// or a different error is received. This test allocates a large
+/// iovec array buffer and verifies that a partial send occurs.
+///
+/// @author Brian Johnson <johnsonb@ociweb.com>
 
 #include "test_config.h"
+#include <cstring>
 #include "ace/SOCK_Connector.h"
 #include "ace/LOCK_SOCK_Acceptor.h"
 #include "ace/Acceptor.h"
@@ -31,6 +21,7 @@
 #include "ace/OS_NS_sys_wait.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/os_include/os_netdb.h"
+#include <memory>
 
 // The following works around bugs with some operating systems, which
 // don't allow multiple threads/process to call accept() on the same
@@ -42,15 +33,15 @@
 #if defined (ACE_LACKS_FORK)
 #  if defined (ACE_HAS_THREADS)
 #    include "ace/Thread_Mutex.h"
-     typedef ACE_Thread_Mutex ACCEPTOR_LOCKING;
+     using ACCEPTOR_LOCKING = ACE_Thread_Mutex;
 #  else
 #    include "ace/Null_Mutex.h"
-     typedef ACE_Null_Mutex ACCEPTOR_LOCKING;
+     using ACCEPTOR_LOCKING = ACE_Null_Mutex;
 #  endif /* ACE_HAS_THREADS */
 #else
 #  if defined (ACE_HAS_THREAD_SAFE_ACCEPT)
 #    include "ace/Null_Mutex.h"
-     typedef ACE_Null_Mutex ACCEPTOR_LOCKING;
+     using ACCEPTOR_LOCKING = ACE_Null_Mutex;
 #  else
 #    include "ace/Process_Mutex.h"
      using ACCEPTOR_LOCKING = ACE_Process_Mutex;
@@ -79,13 +70,15 @@ namespace {
     if ((current == '9') ||
         (current == RESTART_CHAR) ||
         (current == FINISHED_CHAR))
+    {
       return '0';
+    }
 
     return current + 1;
   }
 
 #if defined (ACE_LACKS_IOVEC)
-  typedef u_long buffer_len;
+  using buffer_len = u_long;
 #else
   using buffer_len = size_t;
 #endif /* ACE_LACKS_IOVEC */
@@ -188,7 +181,7 @@ namespace {
   {
     IovecGuard(const int count, const int slot, const buffer_len max);
     ~IovecGuard();
-    char* getBufferAtOffset(const ssize_t offset);
+    char* getBufferAtOffset(ssize_t const offset);
 
     const int iovcnt_;
     buffer_len totalBytes_;
@@ -223,19 +216,18 @@ namespace {
     bool wait_for_completion(Direction direction);
 
     ssize_t send (IovecGuard& iovec_array,
-                  const ACE_TCHAR * const send_desc,
+                  ACE_TCHAR const * const send_desc,
                   bool use_sendv,
                   bool test_message = false);
 
-    ssize_t send (char send_char, const ACE_TCHAR * const send_desc);
+    ssize_t send (char send_char, ACE_TCHAR const * const send_desc);
 
-    const ACE_Time_Value DEFAULT_TIME_VALUE;
+    ACE_Time_Value const DEFAULT_TIME_VALUE;
   };
 } // namespace ""
 
 using ACCEPTOR = ACE_Oneshot_Acceptor<Svc_Handler, ACE_LOCK_SOCK_Acceptor<ACCEPTOR_LOCKING>>;
 using CONNECTOR = ACE_Connector<Svc_Handler, ACE_SOCK_Connector>;
-
 
 IovecGuard::IovecGuard(const int count, const int slot, const buffer_len max)
   : iovcnt_(count),
@@ -275,7 +267,7 @@ IovecGuard::~IovecGuard()
 }
 
 char*
-IovecGuard::getBufferAtOffset(const ssize_t offset)
+IovecGuard::getBufferAtOffset(ssize_t const offset)
 {
   char * totalBuffer = static_cast<char *>(iov_[0].iov_base);
   return totalBuffer + offset;
@@ -290,15 +282,17 @@ int
 Svc_Handler::open (void *)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) opening Svc_Handler %@ with handle %d\n"),
+              ACE_TEXT ("(%P|%t) opening Svc_Handler %@ with handle %H\n"),
               this,
               this->peer ().get_handle ()));
   // Enable non-blocking I/O.
   if (this->peer ().enable (ACE_NONBLOCK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) %p\n"),
-                       ACE_TEXT ("enable")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) %p\n"),
+                         ACE_TEXT ("enable")),
+                        -1);
+    }
   return 0;
 }
 
@@ -308,20 +302,28 @@ Svc_Handler::send_data ()
   bool successful = true;
   bool win32_test = false;
   const int testType = processENOBUFS();
-  const ACE_TCHAR *send_desc = ACE_TEXT ("");
+  ACE_TCHAR const *send_desc = ACE_TEXT ("");
   ssize_t result = 0;
   if (testType == 0)
     {
       buffer_len tryThreshold = 0x7fff;
       ssize_t thresholdActualSend = -1;
-      const ssize_t MAX =
+#if defined (ACE_WIN32)
+      ssize_t const MAX =
         static_cast<ssize_t>(
           (static_cast<unsigned long long>(1) <<
             (static_cast<unsigned long long>(sizeof(ssize_t) * 8) -
              static_cast<unsigned long long>(1))) - 1);
+#else
+      // Only Winsock has the ENOBUFS limit this probe searches for.
+      // Elsewhere sendv() keeps sending more than half of each buffer,
+      // so an unbounded probe grows to tens of gigabytes. Stop at 8 MB,
+      // which is well past any socket buffer.
+      const ssize_t MAX = 0x7fffff;
+#endif /* ACE_WIN32 */
       const unsigned int startShift = 4;
       unsigned int shift = startShift;
-      unsigned int trailingMask = 0xffff;
+      unsigned int const trailingMask = 0xffff;
       while (static_cast<ssize_t>(tryThreshold) < MAX)
         {
           IovecGuard all(1, 0, tryThreshold);
@@ -329,7 +331,9 @@ Svc_Handler::send_data ()
             this->send(all, ACE_TEXT ("identifying threshold"), true, true);
           if (thresholdActualSend <= static_cast<ssize_t>(tryThreshold)/2 + 1)
             if (shift <= 1)
-              break;
+              {
+                break;
+              }
             else
               {
                 // try and identify the threshold more closely
@@ -352,22 +356,26 @@ Svc_Handler::send_data ()
       if (thresholdActualSend != static_cast<ssize_t>(tryThreshold)/2 + 1)
         {
           if (static_cast<ssize_t>(tryThreshold) == MAX)
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) was not able to identify a point ")
-                        ACE_TEXT ("where ACE_OS::sendv does not send a ")
-                        ACE_TEXT ("complete buffer so the Bug #3943 ENOBUFS ")
-                        ACE_TEXT ("condition does not occur on this ")
-                        ACE_TEXT ("platform.\n")));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%P|%t) was not able to identify a point ")
+                          ACE_TEXT ("where ACE_OS::sendv does not send a ")
+                          ACE_TEXT ("complete buffer so the Bug #3943 ENOBUFS ")
+                          ACE_TEXT ("condition does not occur on this ")
+                          ACE_TEXT ("platform.\n")));
+            }
           else
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) was not able to identify a point ")
-                        ACE_TEXT ("where ACE_OS::sendv sent a partial buffer ")
-                        ACE_TEXT ("that was consistent with Bug #3943 ")
-                        ACE_TEXT ("ENOBUFS condition logic, so this test ")
-                        ACE_TEXT ("probably running into other socket ")
-                        ACE_TEXT ("limitations and needs to be redesigned. ")
-                        ACE_TEXT ("Stuck sending %d.\n"),
-                        thresholdActualSend));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%P|%t) was not able to identify a point ")
+                          ACE_TEXT ("where ACE_OS::sendv sent a partial buffer ")
+                          ACE_TEXT ("that was consistent with Bug #3943 ")
+                          ACE_TEXT ("ENOBUFS condition logic, so this test ")
+                          ACE_TEXT ("probably running into other socket ")
+                          ACE_TEXT ("limitations and needs to be redesigned. ")
+                          ACE_TEXT ("Stuck sending %d.\n"),
+                          thresholdActualSend));
+            }
           close ();
           return;
         }
@@ -375,10 +383,12 @@ Svc_Handler::send_data ()
 
       buffer_len overThreshold = tryThreshold;
       if (ACE::debug())
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%P|%t) identified a buffer with %d bytes ")
-                    ACE_TEXT ("hits the ENOBUFS condition.\n"),
-                    overThreshold));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%P|%t) identified a buffer with %d bytes ")
+                      ACE_TEXT ("hits the ENOBUFS condition.\n"),
+                      overThreshold));
+        }
 
 #if !defined (ACE_WIN32) || (defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0))
 
@@ -388,7 +398,14 @@ Svc_Handler::send_data ()
         IovecGuard all(2, IovecGuard::ALL_SLOTS, underThreshold);
         send_desc = ACE_TEXT ("2 iovecs combined to be too large");
         result = this->send(all, send_desc, true);
-        if (win32_test && static_cast<u_long>(result) != underThreshold)
+        if (!(result > 0))
+          {
+            ACE_ERROR ((LM_ERROR,
+                        ACE_TEXT ("(%P|%t) %s: expected > 0, got %d\n"),
+                        send_desc, result));
+            successful = false;
+          }
+        else if (win32_test && static_cast<u_long>(result) != underThreshold)
           {
             successful = false;
             ACE_ERROR ((LM_ERROR,
@@ -450,7 +467,6 @@ Svc_Handler::send_data ()
                         send_desc, result));
             successful = false;
           }
-
       }
 
       {
@@ -562,16 +578,18 @@ Svc_Handler::send_data ()
 #endif /* !ACE_LACKS_SEND */
     }
   else // testType < 0
-    // the determination of testType failed, ERROR is already reported
-    successful = false;
+    {
+      // the determination of testType failed, ERROR is already reported
+      successful = false;
+    }
 
   // need to indicate that the message is restarting
   // this may fail if the server reads the char and closes before
   // it is done, so let the server report the error if there was one
   send_desc = ACE_TEXT ("indicating no more messages");
-  this->send(FINISHED_CHAR, send_desc);
+  this->send (FINISHED_CHAR, send_desc);
 
-  this->wait_for_completion(READX);
+  this->wait_for_completion (READX);
   if (close () == -1)
     {
       ACE_ERROR ((LM_ERROR,
@@ -584,17 +602,19 @@ Svc_Handler::send_data ()
 
 ssize_t
 Svc_Handler::send (IovecGuard& iovec_array,
-                   const ACE_TCHAR * const send_desc,
-                   const bool use_sendv,
-                   const bool test_message)
+                   ACE_TCHAR const * const send_desc,
+                   bool const use_sendv,
+                   bool const test_message)
 {
   ++expected_num_messages;
-  const ACE_TCHAR* const send_func_name =
+  ACE_TCHAR const * const send_func_name =
     (use_sendv) ? ACE_TEXT ("ACE_OS::sendv") : ACE_TEXT ("ACE_OS::send");
   if (ACE::debug())
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P|%t) send, using %s for %s (%d bytes)\n"),
-                send_func_name, send_desc, iovec_array.totalBytes_));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%P|%t) send, using %s for %s (%d bytes)\n"),
+                  send_func_name, send_desc, iovec_array.totalBytes_));
+    }
 
   if (!use_sendv && (iovec_array.iovcnt_ != 1))
     {
@@ -608,7 +628,9 @@ Svc_Handler::send (IovecGuard& iovec_array,
   if (expected_num_messages > 1)
     // need to indicate that the message is restarting
     if (this->send(RESTART_CHAR, send_desc) < 1)
-      return -1;
+      {
+        return -1;
+      }
 
   ssize_t actual_send_status;
 
@@ -639,13 +661,17 @@ Svc_Handler::send (IovecGuard& iovec_array,
   if (actual_send_status == -1)
     {
       if (errno == ENOBUFS)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) %p, failed regression test for %s\n"),
-                    send_func_name, send_desc));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) %p, failed regression test for %s\n"),
+                      send_func_name, send_desc));
+        }
       else
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) %p, %s send returned errno=%d\n"),
-                    send_func_name, send_desc, errno));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) %p, %s send returned errno=%d\n"),
+                      send_func_name, send_desc, errno));
+        }
       return -1;
     }
   buffer_len sent_bytes = static_cast<buffer_len>(actual_send_status);
@@ -669,7 +695,9 @@ Svc_Handler::send (IovecGuard& iovec_array,
           return -1;
         }
       else
-        return sent_bytes;
+        {
+          return sent_bytes;
+        }
 #else
       ACE_UNUSED_ARG (test_message);
       return sent_bytes;
@@ -703,7 +731,7 @@ Svc_Handler::send (IovecGuard& iovec_array,
   ssize_t send_status;
   while (send_remainder > 0)
     {
-      const ssize_t sendSize =
+      ssize_t const sendSize =
         (send_remainder < 10000) ? send_remainder : 10000;
       ACE_OS::sleep(0);
       send_status = this->peer ().send (offset, sendSize, &DEFAULT_TIME_VALUE);
@@ -717,7 +745,9 @@ Svc_Handler::send (IovecGuard& iovec_array,
       if (send_status == -1)
         {
           if (errno == EWOULDBLOCK)
+          {
             continue;
+          }
 
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%P|%t) %p, %s remainder send returned ")
@@ -733,7 +763,7 @@ Svc_Handler::send (IovecGuard& iovec_array,
 }
 
 ssize_t
-Svc_Handler::send (char send_char, const ACE_TCHAR * const send_desc)
+Svc_Handler::send (char send_char, ACE_TCHAR const * const send_desc)
 {
   ssize_t send_status;
   while ((send_status =
@@ -742,7 +772,9 @@ Svc_Handler::send (char send_char, const ACE_TCHAR * const send_desc)
       if (send_status == -1)
         {
           if (errno == EWOULDBLOCK)
+          {
             continue;
+          }
 
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%P|%t) %p, %s sending character ")
@@ -799,24 +831,26 @@ Svc_Handler::recv_data ()
                 total_bytes += r_bytes)
             {
               bool finished = false;
-              const char* const actualBufferEnd = buffer + r_bytes;
+              char const * const actualBufferEnd = buffer + r_bytes;
               *(buffer + r_bytes) = 0;
-              const char* partOfBufferEnd = actualBufferEnd;
-              const char* partOfBufferStart = buffer;
+              char const * partOfBufferEnd = actualBufferEnd;
+              char const * partOfBufferStart = buffer;
               if (*(actualBufferEnd - 1) == FINISHED_CHAR)
                 {
                   finished = true;
                   ++messages;
                   if (ACE::debug())
-                    ACE_DEBUG ((LM_DEBUG,
-                                ACE_TEXT ("(%P|%t) identified %d messages ")
-                                ACE_TEXT ("and it is finished.\n"),
-                                messages));
+                    {
+                      ACE_DEBUG ((LM_DEBUG,
+                                  ACE_TEXT ("(%P|%t) identified %d messages ")
+                                  ACE_TEXT ("and it is finished.\n"),
+                                  messages));
+                    }
                 }
               // loop through in case there is more than one message represented
               while (partOfBufferStart < partOfBufferEnd)
                 {
-                  const char* restartLoc =
+                  char const * restartLoc =
                     ACE_OS::strchr(partOfBufferStart, RESTART_CHAR);
                   if (restartLoc && (restartLoc < partOfBufferEnd))
                     {
@@ -824,20 +858,25 @@ Svc_Handler::recv_data ()
                       total_bytes_since_last_message = 0;
                       partOfBufferEnd = restartLoc;
                       if (ACE::debug())
-                        ACE_DEBUG ((LM_DEBUG,
-                                    ACE_TEXT ("(%P|%t) identified %d ")
-                                    ACE_TEXT ("messages.\n"),
-                                    messages));
+                        {
+                          ACE_DEBUG ((LM_DEBUG,
+                                      ACE_TEXT ("(%P|%t) identified %d ")
+                                      ACE_TEXT ("messages.\n"),
+                                      messages));
+                        }
                     }
                   else if (finished)
-                    --partOfBufferEnd;
+                    {
+                      --partOfBufferEnd;
+                    }
                   else
-                    total_bytes_since_last_message +=
-                      partOfBufferEnd - partOfBufferStart;
+                    {
+                      total_bytes_since_last_message +=
+                        partOfBufferEnd - partOfBufferStart;
+                    }
 
-                  if (ACE_OS::memcmp(partOfBufferStart,
-                                     &(expectedBuffer[expChar - START_CHAR]),
-                                     partOfBufferEnd - partOfBufferStart) != 0)
+                  if (std::memcmp (partOfBufferStart, &(expectedBuffer[expChar - START_CHAR]),
+                                  partOfBufferEnd - partOfBufferStart) != 0)
                     {
                       badData = true;
                     }
@@ -853,22 +892,30 @@ Svc_Handler::recv_data ()
               if (finished)
                 {
                   if (close (1) == -1)
-                    ACE_ERROR ((LM_ERROR,
-                                ACE_TEXT ("(%P|%t) %p\n"),
-                                ACE_TEXT ("close")));
+                    {
+                      ACE_ERROR ((LM_ERROR,
+                                  ACE_TEXT ("(%P|%t) %p\n"),
+                                  ACE_TEXT ("close")));
+                    }
                   else if (badData)
-                    ACE_ERROR ((LM_ERROR,
-                                ACE_TEXT ("(%P|%t) received final char, ")
-                                ACE_TEXT ("but did not receive all data\n")));
+                    {
+                      ACE_ERROR ((LM_ERROR,
+                                  ACE_TEXT ("(%P|%t) received final char, ")
+                                  ACE_TEXT ("but did not receive all data\n")));
+                    }
                   else if (messages != expected_num_messages)
-                    ACE_ERROR ((LM_ERROR,
-                                ACE_TEXT ("(%P|%t) received final char, ")
-                                ACE_TEXT ("but expected %d messages ")
-                                ACE_TEXT ("and got %d\n"),
-                                expected_num_messages,
-                                messages));
+                    {
+                      ACE_ERROR ((LM_ERROR,
+                                  ACE_TEXT ("(%P|%t) received final char, ")
+                                  ACE_TEXT ("but expected %d messages ")
+                                  ACE_TEXT ("and got %d\n"),
+                                  expected_num_messages,
+                                  messages));
+                    }
                   else
-                    server_complete = true;
+                    {
+                      server_complete = true;
+                    }
 
                   return;
                 }
@@ -908,11 +955,7 @@ Svc_Handler::wait_for_completion(Direction direction)
 
   // Since we're in non-blocking mode we need to use <select> to
   // avoid busy waiting.
-#if defined (ACE_WIN64)
-  int select_width = 0;
-#else
-  int select_width = int (new_stream.get_handle ()) + 1;
-#endif /* ACE_WIN64 */
+  int const select_width = handle_set.select_width ();
 
   int result =
    (direction == READX) ?
@@ -926,16 +969,18 @@ Svc_Handler::close (u_long side)
 {
   // Only run this protocol if we're the write-side (i.e., "1").
   if (side == 1 && this->peer ().close () == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) %p\n"),
-                ACE_TEXT ("close_writer")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("close_writer")));
+    }
   // Trigger the shutdown.
   return this->handle_close ();
 }
 
 #if defined (ACE_HAS_THREADS)
 
-static void *
+static ACE_THR_FUNC_RETURN
 client (void *arg)
 {
   ACE_INET_Addr *remote_addr = reinterpret_cast<ACE_INET_Addr *> (arg);
@@ -943,41 +988,43 @@ client (void *arg)
                              ACE_DEFAULT_SERVER_HOST);
   CONNECTOR connector;
 
-  Svc_Handler *svc_handler = nullptr;
+  Svc_Handler *svc_handler {};
   // Run the blocking test.
   ACE_NEW_RETURN (svc_handler,
                   Svc_Handler,
-                  nullptr);
+                  ACE_THR_FUNC_RETURN_NULL);
 
   // Perform a blocking connect to the server.
   if (connector.connect (svc_handler,
                          server_addr) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) %p\n"),
-                ACE_TEXT ("connection failed")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("connection failed")));
+    }
   else
     {
       // Send the data to the server.
       svc_handler->send_data ();
     }
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Performs the iterative server activities.
 
-static void *
+static ACE_THR_FUNC_RETURN
 server (void *arg)
 {
-  ACCEPTOR *acceptor = (ACCEPTOR *) arg;
+  ACCEPTOR *acceptor = static_cast<ACCEPTOR *> (arg);
   ACE_INET_Addr cli_addr;
   ACE_TCHAR peer_host[MAXHOSTNAMELEN];
-  const ACE_Time_Value tv (ACE_DEFAULT_TIMEOUT);
+  ACE_Time_Value const tv (ACE_DEFAULT_TIMEOUT);
   ACE_Synch_Options options (ACE_Synch_Options::USE_TIMEOUT, tv);
 
-  Svc_Handler *svc_handler = nullptr;
+  Svc_Handler *svc_handler {};
   ACE_NEW_RETURN (svc_handler,
                   Svc_Handler,
-                  nullptr);
+                  ACE_THR_FUNC_RETURN_NULL);
 
   // Keep looping until we timeout on <accept> or fail.
 
@@ -985,9 +1032,7 @@ server (void *arg)
     {
       // Create a new <Svc_Handler> to consume the data.
 
-      int result = acceptor->accept (svc_handler,
-                                     &cli_addr,
-                                     options);
+      int const result = acceptor->accept (svc_handler, &cli_addr, options);
 
       // Timing out is the only way for threads to stop accepting
       // since we don't have signals.
@@ -1000,13 +1045,15 @@ server (void *arg)
             {
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("accept timed out\n")));
-              return nullptr;
+              return ACE_THR_FUNC_RETURN_NULL;
             }
           else
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("(%P|%t) %p\n"),
-                               ACE_TEXT ("accept failed, shutting down")),
-                              0);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("(%P|%t) %p\n"),
+                                 ACE_TEXT ("accept failed, shutting down")),
+                                0);
+            }
         }
       // Use this rather than get_host_name() to properly adjust to the
       // charset width in use.
@@ -1020,7 +1067,7 @@ server (void *arg)
       break;
     }
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Spawn threads and run the client and server.
@@ -1034,41 +1081,49 @@ spawn_threads (ACCEPTOR *acceptor,
   if (ACE_Thread_Manager::instance ()->spawn_n
       (
        1,
-       (ACE_THR_FUNC) server,
-       (void *) acceptor,
+       server,
+       acceptor,
        THR_NEW_LWP
        , ACE_DEFAULT_THREAD_PRIORITY
        , -1
        , nullptr
        ) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) %p\n%a"),
-                ACE_TEXT ("server thread create failed"),
-                1));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n%a"),
+                  ACE_TEXT ("server thread create failed"),
+                  1));
+    }
 
   if (ACE_Thread_Manager::instance ()->spawn
-      ((ACE_THR_FUNC) client,
-       (void *) server_addr,
+      (client,
+       server_addr,
        THR_NEW_LWP,
        nullptr
        ) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) %p\n%a"),
-                ACE_TEXT ("client thread create failed"),
-                1));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n%a"),
+                  ACE_TEXT ("client thread create failed"),
+                  1));
+    }
 
   // Wait for the threads to exit.
   // But, wait for a limited time because sometimes the test hangs on Irix.
   ACE_Time_Value const max_wait (400 /* seconds */);
   ACE_Time_Value const wait_time (ACE_OS::gettimeofday () + max_wait);
-  if (ACE_Thread_Manager::instance ()->wait (&wait_time) == -1)
+  if (ACE_Thread_Manager::instance ()->wait (std::addressof (wait_time)) == -1)
     {
       if (errno == ETIME)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("maximum wait time of %d msec exceeded\n"),
-                               max_wait.msec ()));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("maximum wait time of %d msec exceeded\n"),
+                                 max_wait.msec ()));
+        }
       else
-        ACE_OS::perror (ACE_TEXT ("ACE_Thread_Manager::wait"));
+        {
+          ACE_OS::perror (ACE_TEXT ("ACE_Thread_Manager::wait"));
+        }
 
       status = -1;
     }
@@ -1092,7 +1147,7 @@ run_main (int , ACE_TCHAR *[])
   ACE_INET_Addr server_addr;
 
   // Bind acceptor to any port and then find out what the port was.
-  if (acceptor.open (ACE_sap_any_cast (const ACE_INET_Addr &)) == -1
+  if (acceptor.open (ACE_sap_any_cast (ACE_INET_Addr const &)) == -1
       || acceptor.acceptor ().get_local_addr (server_addr) == -1)
     {
       ACE_ERROR ((LM_ERROR,
@@ -1106,15 +1161,19 @@ run_main (int , ACE_TCHAR *[])
                   ACE_TEXT ("(%P|%t) starting server at port %d\n"),
                   server_addr.get_port_number ()));
 
-      if (spawn_threads (&acceptor, &server_addr) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%P|%t) %p\n"),
-                           ACE_TEXT ("spawn_threads")),
-                          1);
+      if (spawn_threads (std::addressof (acceptor), std::addressof (server_addr)) == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("(%P|%t) %p\n"),
+                             ACE_TEXT ("spawn_threads")),
+                            1);
+        }
     }
 
   if (!client_complete || !server_complete)
+  {
     status = 1;
+  }
 
 #  ifdef CLEANUP_PROCESS_MUTEX
   ACE_Process_Mutex::unlink (acceptor.acceptor ().lock ().name ());

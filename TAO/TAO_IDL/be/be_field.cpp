@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    be_field.cpp
+ *  @file be_field.cpp
  *
- *  Extension of class AST_Field that provides additional means for C++
+ *  @brief Extension of class AST_Field that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_field.h"
 #include "be_visitor.h"
@@ -28,11 +25,10 @@ be_field::be_field (AST_Type *ft,
                n,
                vis),
     be_decl (AST_Decl::NT_field,
-             n),
-    port_name_prefixed_ (false)
+             n)
 {
   // This covers valuetype fields as well, which is what we want.
-  AST_Decl::NodeType nt =
+  AST_Decl::NodeType const nt =
     ft->unaliased_type ()->node_type ();
 
   if (nt == AST_Decl::NT_string || nt == AST_Decl::NT_wstring)
@@ -51,7 +47,7 @@ be_field::field_type () const
 
 void
 be_field::gen_member_ostream_operator (TAO_OutStream *os,
-                                       const char *instance_name,
+                                       std::string const& instance_name,
                                        bool use_underscore,
                                        bool accessor)
 {

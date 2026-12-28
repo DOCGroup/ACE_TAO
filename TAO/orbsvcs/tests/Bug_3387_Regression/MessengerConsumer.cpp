@@ -4,6 +4,7 @@
 
 #include "StructuredEventConsumer_i.h"
 #include <iostream>
+#include <memory>
 
 #include "tao/ORB_Core.h"
 #include "ace/Get_Opt.h"
@@ -16,9 +17,10 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, "p:");
-  int c;
+  int c {};
 
-  while ((c = get_opts ()) != -1)    switch (c)
+  while ((c = get_opts ()) != -1)
+    switch (c)
       {
       case 'p':
         pass = ACE_OS::atoi(get_opts.opt_arg ());
@@ -36,58 +38,52 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
       orb = CORBA::ORB_init(argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
-      CORBA::Object_var naming_obj =
-        orb->resolve_initial_references ("NameService");
+      CORBA::Object_var const naming_obj = orb->resolve_initial_references ("NameService");
 
-      CosNaming::NamingContext_var naming_context =
-        CosNaming::NamingContext::_narrow(naming_obj.in());
+      CosNaming::NamingContext_var const naming_context = CosNaming::NamingContext::_narrow (naming_obj.in ());
 
       CosNaming::Name name;
       name.length (1);
-      name[0].id = CORBA::string_dup("MyEventChannel");
+      name[0].id = CORBA::string_dup ("MyEventChannel");
       CORBA::Object_var ecObj = naming_context->resolve(name);
 
       CosNotifyChannelAdmin::EventChannel_var ec =
         CosNotifyChannelAdmin::EventChannel::_narrow(ecObj.in());
 
       CosNotifyChannelAdmin::AdminID adminid;
-      CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
-        CosNotifyChannelAdmin::OR_OP;
+      CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop = CosNotifyChannelAdmin::OR_OP;
 
-      CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin =
-        ec->new_for_consumers(ifgop,
-                              adminid);
+      CosNotifyChannelAdmin::ConsumerAdmin_var const consumer_admin = ec->new_for_consumers(ifgop, adminid);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references("RootPOA");
 
-      PortableServer::POA_var poa =
-        PortableServer::POA::_narrow (poa_object.in());
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_object.in ());
 
       StructuredEventConsumer_i  servant (orb);
 
-      PortableServer::ObjectId_var objectId = poa->activate_object (&servant);
+      PortableServer::ObjectId_var objectId = poa->activate_object (std::addressof (servant));
 
       CORBA::Object_var consumer_obj = poa->id_to_reference (objectId.in ());
 
-      CosNotifyComm::StructuredPushConsumer_var consumer =
+      CosNotifyComm::StructuredPushConsumer_var const consumer =
         CosNotifyComm::StructuredPushConsumer::_narrow (consumer_obj.in ());
 
       CosNotifyChannelAdmin::ProxyID consumeradmin_proxy_id;
 
-      CosNotifyChannelAdmin::ProxySupplier_var proxy_supplier =
-        consumer_admin->obtain_notification_push_supplier(
+      CosNotifyChannelAdmin::ProxySupplier_var const proxy_supplier =
+        consumer_admin->obtain_notification_push_supplier (
                                   CosNotifyChannelAdmin::STRUCTURED_EVENT,
                                   consumeradmin_proxy_id);
 
@@ -116,12 +112,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var poa_manager = poa->the_POAManager();
 
-      poa_manager->activate();
+      poa_manager->activate ();
 
-      ACE_Time_Value run_time(12);
-      orb->run(&run_time);
+      ACE_Time_Value run_time (12);
+      orb->run(std::addressof (run_time));
 
-      if ( servant.nummsgs() > 0 )
+      if (servant.nummsgs () > 0)
       {
         std::cout << "Success pass " << pass << ": events received " << std::endl;
       }
@@ -129,11 +125,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       {
         std::cout << "ERROR pass " << pass << ": no events received " << std::endl;
       }
-
-  }
-  catch(const CORBA::Exception& ex)
+    }
+  catch (CORBA::Exception const &ex)
     {
-          std::cerr << "Caught exception: " << ex << std::endl;
+      std::cerr << "Caught exception: " << ex << std::endl;
       return 1;
     }
 
@@ -142,7 +137,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
 
 // VxWorks shutdown hook
-int consumerStop()
+int consumerStop ()
 {
 printf("in consumerStop\n");
    try
@@ -150,11 +145,11 @@ printf("in consumerStop\n");
       supplier_proxy->disconnect_structured_push_supplier();
    }
 
-   catch(const CORBA::Exception& ex)
+   catch (CORBA::Exception const &ex)
    {
       std::cerr << "Caught exception: " << ex << std::endl;
       return 1;
-   }
+    }
 
    orb->shutdown(0);
    return 0;

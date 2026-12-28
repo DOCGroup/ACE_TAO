@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   IIOP_SSL_Transport.h
- *
+ *  @file IIOP_SSL_Transport.h
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_IIOP_SSL_TRANSPORT_H
 #define TAO_IIOP_SSL_TRANSPORT_H
@@ -55,20 +49,17 @@ namespace TAO
   class IIOP_SSL_Transport : public TAO_IIOP_Transport
   {
   public:
-    /// Constructor.
     IIOP_SSL_Transport (IIOP_SSL_Connection_Handler *handler,
                         TAO_ORB_Core *orb_core);
-
-    /// Default destructor.
-    ~IIOP_SSL_Transport ();
+    ~IIOP_SSL_Transport () override;
 
     /** @name Overridden Template Methods
      *
      * Please check the documentation in "tao/Transport.h" for more
      * details.
      */
-    virtual int handle_input (TAO_Resume_Handle &rh,
-                              ACE_Time_Value *max_wait_time = 0);
+    int handle_input (TAO_Resume_Handle &rh,
+                      ACE_Time_Value *max_wait_time = nullptr) override;
 
   protected:
     /// Reference to the TAO::SSLIOP::Current object.

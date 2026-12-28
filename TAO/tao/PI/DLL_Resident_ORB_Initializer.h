@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file DLL_Resident_ORB_Initializer.h
- *
  *  @author Dale Wilson <wilsond@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef PI_DLL_RESIDENT_ORB_INITIALIZER_H
 #define PI_DLL_RESIDENT_ORB_INITIALIZER_H
@@ -45,21 +39,19 @@ namespace PortableInterceptor
   : public virtual PortableInterceptor::ORBInitializer
   {
     public:
-      DLL_Resident_ORB_Initializer (
-        PortableInterceptor::ORBInitializer_ptr initializer,
-        const ACE_TCHAR * dll_name);
-      virtual ~DLL_Resident_ORB_Initializer ();
+      DLL_Resident_ORB_Initializer (PortableInterceptor::ORBInitializer_ptr initializer, ACE_TCHAR const *dll_name);
+      ~DLL_Resident_ORB_Initializer () override;
 
-      virtual void pre_init (::PortableInterceptor::ORBInitInfo_ptr info);
+      void pre_init (::PortableInterceptor::ORBInitInfo_ptr info) override;
 
-    virtual void post_init (::PortableInterceptor::ORBInitInfo_ptr info);
+    void post_init (::PortableInterceptor::ORBInitInfo_ptr info) override;
 
   private:
     PortableInterceptor::ORBInitializer_var initializer_;
 #if 1 // to re-inject the CSD vs SSLIOP bug, make this a zero
     ACE_DLL dll_;
 #else // CSD vs SSLIOP
-    const ACE_TCHAR * dll_;
+    ACE_TCHAR const *dll_;
 #endif // CSD vs SSLIOP
 };
 }
@@ -72,6 +64,4 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 #include /**/ "ace/post.h"
 
 #endif /* PI_DLL_RESIDENT_ORB_INITIALIZER_H */
-
-
 

@@ -44,21 +44,21 @@ ACE_TkReactor::~ACE_TkReactor ()
     }
 }
 
-// This is just the <wait_for_multiple_events> from ace/Reactor.cpp
-// but we use the Tk functions to wait for an event, not <select>
+/// This is just the @c wait_for_multiple_events() from ace/Reactor.cpp,
+/// but we use the Tk functions to wait for an event, not @c select().
 
 int
 ACE_TkReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_set,
                                          ACE_Time_Value *max_wait_time)
 {
   ACE_TRACE ("ACE_TkReactor::wait_for_multiple_events");
-  int nfound;
+  int nfound {};
 
   do
     {
       max_wait_time = this->timer_queue_->calculate_timeout (max_wait_time);
 
-      size_t width = this->handler_rep_.max_handlep1 ();
+      int width = this->wait_set_.select_width ();
       handle_set.rd_mask_ = this->wait_set_.rd_mask_;
       handle_set.wr_mask_ = this->wait_set_.wr_mask_;
       handle_set.ex_mask_ = this->wait_set_.ex_mask_;
@@ -70,9 +70,9 @@ ACE_TkReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
   if (nfound > 0)
     {
 #if !defined (ACE_WIN32)
-      handle_set.rd_mask_.sync (this->handler_rep_.max_handlep1 ());
-      handle_set.wr_mask_.sync (this->handler_rep_.max_handlep1 ());
-      handle_set.ex_mask_.sync (this->handler_rep_.max_handlep1 ());
+      handle_set.rd_mask_.sync (this->wait_set_.select_width ());
+      handle_set.wr_mask_.sync (this->wait_set_.select_width ());
+      handle_set.ex_mask_.sync (this->wait_set_.select_width ());
 #endif /* ACE_WIN32 */
     }
   return nfound; // Timed out or input available
@@ -81,8 +81,8 @@ ACE_TkReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
 void
 ACE_TkReactor::TimerCallbackProc (ClientData cd)
 {
-  ACE_TkReactor *self = (ACE_TkReactor *) cd;
-  self->timeout_ = 0;
+  ACE_TkReactor *const self = static_cast<ACE_TkReactor *> (cd);
+  self->timeout_ = nullptr;
 
   // Deal with any timer events
   ACE_Select_Reactor_Handle_Set handle_set;
@@ -95,19 +95,16 @@ ACE_TkReactor::TimerCallbackProc (ClientData cd)
  *       ignore it, why?  In fact the following comment probably
  *       relates to that:
  *       This could be made shorter if we know which *kind* of event
- *       we were about to get.  Here we use <select> to find out which
+ *       we were about to get.  Here we use @c select() to find out which
  *       one might be available.
  */
 void
 ACE_TkReactor::InputCallbackProc (ClientData cd,
                                   int /* mask */)
 {
-  ACE_TkReactor_Input_Callback *callback = (ACE_TkReactor_Input_Callback *) cd;
-  ACE_TkReactor *self = callback->reactor_;
-  ACE_HANDLE handle = callback->handle_;
-
-  // my copy isn't const.
-  ACE_Time_Value zero = ACE_Time_Value::zero;
+  ACE_TkReactor_Input_Callback *const callback = static_cast<ACE_TkReactor_Input_Callback *> (cd);
+  ACE_TkReactor *const self = callback->reactor_;
+  ACE_HANDLE const handle = callback->handle_;
 
   ACE_Select_Reactor_Handle_Set wait_set;
 
@@ -121,10 +118,10 @@ ACE_TkReactor::InputCallbackProc (ClientData cd,
   if (self->wait_set_.ex_mask_.is_set (handle))
     wait_set.ex_mask_.set_bit (handle);
 
-  int result = ACE_OS::select (handle + 1,
-                               wait_set.rd_mask_,
-                               wait_set.wr_mask_,
-                               wait_set.ex_mask_, &zero);
+  int const result = ACE_OS::select (wait_set.select_width (),
+                                     wait_set.rd_mask_,
+                                     wait_set.wr_mask_,
+                                     wait_set.ex_mask_, &ACE_Time_Value::zero);
 
   ACE_Select_Reactor_Handle_Set dispatch_set;
 
@@ -154,8 +151,10 @@ ACE_TkReactor::TkWaitForMultipleEvents (int width,
                       temp_set.rd_mask_,
                       temp_set.wr_mask_,
                       temp_set.ex_mask_,
-                      (ACE_Time_Value *) &ACE_Time_Value::zero) == -1)
-    return -1; // Bad file arguments...
+                      &ACE_Time_Value::zero) == -1)
+    {
+      return -1; // Bad file arguments...
+    }
 
   // Instead of waiting using <select>, just use the Tk mechanism to
   // wait for a single event.
@@ -164,7 +163,7 @@ ACE_TkReactor::TkWaitForMultipleEvents (int width,
   ::Tcl_DoOneEvent (0);
 
   // Reset the width, in case it changed during the upcalls.
-  width = this->handler_rep_.max_handlep1 ();
+  width = this->wait_set_.select_width ();
 
   // Now actually read the result needed by the <Select_Reactor> using
   // <select>.
@@ -172,7 +171,7 @@ ACE_TkReactor::TkWaitForMultipleEvents (int width,
                          wait_set.rd_mask_,
                          wait_set.wr_mask_,
                          wait_set.ex_mask_,
-                         (ACE_Time_Value *) &ACE_Time_Value::zero);
+                         &ACE_Time_Value::zero);
 }
 
 int
@@ -182,39 +181,58 @@ ACE_TkReactor::register_handler_i (ACE_HANDLE handle,
 {
   ACE_TRACE ("ACE_TkReactor::register_handler_i");
 
-  int result = ACE_Select_Reactor::register_handler_i (handle,
-                                                       handler, mask);
+  int const result = ACE_Select_Reactor::register_handler_i (handle, handler, mask);
   if (result == -1)
-    return -1;
+    {
+      return -1;
+    }
 
-  int condition = 0;
+  int condition {};
 
 #if !defined ACE_WIN32
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK))
-    ACE_SET_BITS (condition, TK_READABLE);
+    {
+      ACE_SET_BITS (condition, TK_READABLE);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK))
-    ACE_SET_BITS (condition, TK_WRITABLE);
+    {
+      ACE_SET_BITS (condition, TK_WRITABLE);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK))
-    ACE_SET_BITS (condition, TK_EXCEPTION);
+    {
+      ACE_SET_BITS (condition, TK_EXCEPTION);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::ACCEPT_MASK))
-    ACE_SET_BITS (condition, TK_READABLE);
-  if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK)){
+    {
+      ACE_SET_BITS (condition, TK_READABLE);
+    }
+  if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK))
+    {
       ACE_SET_BITS (condition, TK_READABLE); // connected, you may write
       ACE_SET_BITS (condition, TK_WRITABLE);  // connected, you have data/err
-  }
+    }
 #else
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK))
-    ACE_SET_BITS (condition, TK_READABLE);
+    {
+      ACE_SET_BITS (condition, TK_READABLE);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK))
-    ACE_SET_BITS (condition, TK_WRITABLE);
+    {
+      ACE_SET_BITS (condition, TK_WRITABLE);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK))
-    ACE_NOTSUP_RETURN(-1);
+    {
+      ACE_NOTSUP_RETURN (-1);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::ACCEPT_MASK))
-    ACE_SET_BITS (condition, TK_READABLE);
-  if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK)){
+    {
+      ACE_SET_BITS (condition, TK_READABLE);
+    }
+  if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK))
+    {
       ACE_SET_BITS (condition, TK_READABLE); // connected, you may write
       ACE_SET_BITS (condition, TK_WRITABLE);  // connected, you have data/err
-  }
+    }
 #endif /* !ACE_WIN32 */
 
   if (condition != 0)
@@ -227,13 +245,13 @@ ACE_TkReactor::register_handler_i (ACE_HANDLE handle,
             {
               ::Tk_DeleteFileHandler (TkID->handle_);
 
-              ACE_TkReactor_Input_Callback *callback;
+              ACE_TkReactor_Input_Callback *callback {};
               ACE_NEW_RETURN (callback,
                               ACE_TkReactor_Input_Callback,
                               -1);
               callback->reactor_ = this;
               callback->handle_ = handle;
-              ::Tk_CreateFileHandler ((int) handle,
+              ::Tk_CreateFileHandler (static_cast<int> (handle),
                                       condition,
                                       InputCallbackProc,
                                       (ClientData) callback);
@@ -248,14 +266,14 @@ ACE_TkReactor::register_handler_i (ACE_HANDLE handle,
                       -1);
       TkID->next_ = this->ids_;
       TkID->handle_ = handle;
-      ACE_TkReactor_Input_Callback *callback;
+      ACE_TkReactor_Input_Callback *callback {};
       ACE_NEW_RETURN (callback,
                       ACE_TkReactor_Input_Callback,
                       -1);
       callback->reactor_ = this;
       callback->handle_ = handle;
 
-      ::Tk_CreateFileHandler ((int) handle,
+      ::Tk_CreateFileHandler (static_cast<int> (handle),
                               condition,
                               InputCallbackProc,
                               (ClientData) callback);
@@ -265,7 +283,7 @@ ACE_TkReactor::register_handler_i (ACE_HANDLE handle,
 }
 
 int
-ACE_TkReactor::register_handler_i (const ACE_Handle_Set &handles,
+ACE_TkReactor::register_handler_i (ACE_Handle_Set const &handles,
                                    ACE_Event_Handler *handler,
                                    ACE_Reactor_Mask mask)
 {
@@ -330,21 +348,23 @@ ACE_TkReactor::remove_TkFileHandler (ACE_HANDLE handle)
 }
 
 int
-ACE_TkReactor::remove_handler_i (const ACE_Handle_Set &handles,
+ACE_TkReactor::remove_handler_i (ACE_Handle_Set const &handles,
                                  ACE_Reactor_Mask mask)
 {
   return ACE_Select_Reactor::remove_handler_i (handles,
                                                mask);
 }
 
-// The following functions ensure that there is an Tk timeout for the
-// first timeout in the Reactor's Timer_Queue.
+/// These functions ensure that there is a Tk timeout for the first
+/// timeout in the reactor's Timer_Queue.
 
 void
 ACE_TkReactor::reset_timeout ()
 {
   if (this->timeout_)
-    ::Tk_DeleteTimerHandler (this->timeout_);
+    {
+      ::Tk_DeleteTimerHandler (this->timeout_);
+    }
   timeout_ = 0;
 
   ACE_Time_Value *max_wait_time =
@@ -359,17 +379,17 @@ ACE_TkReactor::reset_timeout ()
 int
 ACE_TkReactor::reset_timer_interval
   (long timer_id,
-   const ACE_Time_Value &interval)
+   ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_TkReactor::reset_timer_interval");
   ACE_MT (ACE_GUARD_RETURN (ACE_Select_Reactor_Token, ace_mon, this->token_, -1));
 
-  int result = ACE_Select_Reactor::timer_queue_->reset_interval
-    (timer_id,
-     interval);
+  int const result = ACE_Select_Reactor::timer_queue_->reset_interval (timer_id, interval);
 
   if (result == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       this->reset_timeout ();
@@ -379,19 +399,18 @@ ACE_TkReactor::reset_timer_interval
 
 long
 ACE_TkReactor::schedule_timer (ACE_Event_Handler *event_handler,
-                               const void *arg,
-                const ACE_Time_Value &delay,
-                               const ACE_Time_Value &interval)
+                               void const *arg,
+                               ACE_Time_Value const &delay,
+                               ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_TkReactor::schedule_timer");
   ACE_MT (ACE_GUARD_RETURN (ACE_Select_Reactor_Token, ace_mon, this->token_, -1));
 
-  long result = ACE_Select_Reactor::schedule_timer (event_handler,
-                                                    arg,
-                                                    delay,
-                                                    interval);
+  long const result = ACE_Select_Reactor::schedule_timer (event_handler, arg, delay, interval);
   if (result == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       this->reset_timeout ();
@@ -407,7 +426,9 @@ ACE_TkReactor::cancel_timer (ACE_Event_Handler *handler,
 
   if (ACE_Select_Reactor::cancel_timer (handler,
                                         dont_call_handle_close) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       this->reset_timeout ();
@@ -417,7 +438,7 @@ ACE_TkReactor::cancel_timer (ACE_Event_Handler *handler,
 
 int
 ACE_TkReactor::cancel_timer (long timer_id,
-                             const void **arg,
+                             void const **arg,
                              int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_TkReactor::cancel_timer");
@@ -425,7 +446,9 @@ ACE_TkReactor::cancel_timer (long timer_id,
   if (ACE_Select_Reactor::cancel_timer (timer_id,
                                         arg,
                                         dont_call_handle_close) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       this->reset_timeout ();

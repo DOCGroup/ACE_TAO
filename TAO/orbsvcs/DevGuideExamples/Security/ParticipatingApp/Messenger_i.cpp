@@ -1,32 +1,23 @@
-/* -*- C++ -*-  */
-
 #include "Messenger_i.h"
 #include "ace/OS_NS_string.h"
 #include <iostream>
 
-Messenger_i::Messenger_i (
-   CORBA::ORB_ptr orb,
-   SSLIOP::Current_ptr ssliop_current
-)
-: orb_(CORBA::ORB::_duplicate(orb)),
-  ssliop_current_(SSLIOP::Current::_duplicate(ssliop_current))
+Messenger_i::Messenger_i (CORBA::ORB_ptr orb, SSLIOP::Current_ptr ssliop_current)
+: orb_ (CORBA::ORB::_duplicate (orb)),
+  ssliop_current_ (SSLIOP::Current::_duplicate (ssliop_current))
   {
   }
 
-Messenger_i::~Messenger_i ()
+CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *subject, char *&message)
   {
-  }
-
-CORBA::Boolean Messenger_i::send_message (
-    const char * user_name,
-    const char * subject,
-    char *& message
-  )
-  {
-    if (ssliop_current_->no_context())
-      std::cout << "Message from:        " << user_name << std::endl;
+    if (ssliop_current_->no_context ())
+      {
+        std::cout << "Message from:        " << user_name << std::endl;
+      }
     else
-      std::cout << "SECURE message from: " << user_name << std::endl;
+      {
+        std::cout << "SECURE message from: " << user_name << std::endl;
+      }
 
     std::cout << "Subject:             " << subject << std::endl;
     std::cout << "Message:             " << message << std::endl;
@@ -35,9 +26,7 @@ CORBA::Boolean Messenger_i::send_message (
   }
 
 
-void Messenger_i::shutdown (
-      const char * user_name
-    )
+void Messenger_i::shutdown (char const *user_name)
 {
   if ( ! (ssliop_current_->no_context()) )
   {

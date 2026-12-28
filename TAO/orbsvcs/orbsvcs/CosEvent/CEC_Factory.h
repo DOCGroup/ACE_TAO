@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   CEC_Factory.h
- *
+ *  @file CEC_Factory.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_FACTORY_H
 #define TAO_CEC_FACTORY_H
@@ -56,13 +50,13 @@ class TAO_CEC_TypedConsumerAdmin;
 class TAO_CEC_TypedSupplierAdmin;
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
-typedef TAO_ESF_Proxy_Collection<TAO_CEC_ProxyPushConsumer> TAO_CEC_ProxyPushConsumer_Collection;
+using TAO_CEC_ProxyPushConsumer_Collection = TAO_ESF_Proxy_Collection<TAO_CEC_ProxyPushConsumer>;
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
-typedef TAO_ESF_Proxy_Collection<TAO_CEC_TypedProxyPushConsumer> TAO_CEC_TypedProxyPushConsumer_Collection;
+using TAO_CEC_TypedProxyPushConsumer_Collection = TAO_ESF_Proxy_Collection<TAO_CEC_TypedProxyPushConsumer>;
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
-typedef TAO_ESF_Proxy_Collection<TAO_CEC_ProxyPullConsumer> TAO_CEC_ProxyPullConsumer_Collection;
-typedef TAO_ESF_Proxy_Collection<TAO_CEC_ProxyPushSupplier> TAO_CEC_ProxyPushSupplier_Collection;
-typedef TAO_ESF_Proxy_Collection<TAO_CEC_ProxyPullSupplier> TAO_CEC_ProxyPullSupplier_Collection;
+using TAO_CEC_ProxyPullConsumer_Collection = TAO_ESF_Proxy_Collection<TAO_CEC_ProxyPullConsumer>;
+using TAO_CEC_ProxyPushSupplier_Collection = TAO_ESF_Proxy_Collection<TAO_CEC_ProxyPushSupplier>;
+using TAO_CEC_ProxyPullSupplier_Collection = TAO_ESF_Proxy_Collection<TAO_CEC_ProxyPullSupplier>;
 
 /**
  * @class TAO_CEC_Factory
@@ -73,7 +67,7 @@ typedef TAO_ESF_Proxy_Collection<TAO_CEC_ProxyPullSupplier> TAO_CEC_ProxyPullSup
  * initialization time through several strategies and
  * components. This class defines the interface of an Abstract
  * Factory that creates all such components.
- * = MEMORY MANAGEMENT
+ * @par Memory Management
  * The objects it creates are owned by this class, the client must
  * invoke the corresponding destroy() method to release them.
  * Some implementations may require a different instance for the
@@ -83,7 +77,7 @@ class TAO_Event_Serv_Export TAO_CEC_Factory : public ACE_Service_Object
 {
 public:
   /// destructor...
-  virtual ~TAO_CEC_Factory ();
+  ~TAO_CEC_Factory () override;
 
   /// Create and destroy the dispatching module.
   virtual TAO_CEC_Dispatching*
@@ -224,7 +218,7 @@ public:
       destroy_supplier_control (TAO_CEC_SupplierControl*) = 0;
 
   virtual CORBA::Policy_ptr
-  create_roundtrip_timeout_policy (const ACE_Time_Value &timeout) = 0;
+  create_roundtrip_timeout_policy (ACE_Time_Value const &timeout) = 0;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

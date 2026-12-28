@@ -1,15 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   NotifyLogConsumer.h
+ *  @file NotifyLogConsumer.h
  *
- *  The NotifyLogConsumer connects to the NotifyLog and logs the events
+ *  @brief The NotifyLogConsumer connects to the NotifyLog and logs the events
  *  that are pushed to the NotifyLog.
  *
  *  @author David A. Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
 
 #ifndef TAO_TLS_NOTIFYLOGCONSUMER_H
 #define TAO_TLS_NOTIFYLOGCONSUMER_H
@@ -51,8 +47,11 @@ class TAO_Notify_LogConsumer :
   public virtual POA_CosNotifyComm::PushConsumer
 {
 public:
-  /// Constructor.
-  TAO_Notify_LogConsumer (TAO_NotifyLog_i *log);
+  TAO_Notify_LogConsumer (TAO_Notify_LogConsumer const &) = delete;
+  TAO_Notify_LogConsumer (TAO_Notify_LogConsumer &&) = delete;
+  TAO_Notify_LogConsumer & operator= (TAO_Notify_LogConsumer const &) = delete;
+  TAO_Notify_LogConsumer & operator= (TAO_Notify_LogConsumer &&) = delete;
+  TAO_Notify_LogConsumer (TAO_NotifyLog_i * log);
 
   /// Connect to NotifyLog.
   void connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
@@ -61,19 +60,21 @@ public:
   virtual void disconnect ();
 
 protected:
-  /// Destructor.
-  virtual ~TAO_Notify_LogConsumer ();
+  ~TAO_Notify_LogConsumer () override;
 
-  // = NotifyPublish method
-  virtual void offer_change (
-      const CosNotification::EventTypeSeq & added,
-      const CosNotification::EventTypeSeq & removed
-    );
+  /// @name NotifyPublish method
+  /// @{
+  void offer_change (
+    CosNotification::EventTypeSeq const & added,
+    CosNotification::EventTypeSeq const & removed) override;
+  /// @}
 
-  // = PushSupplier methods
-  virtual void push (const CORBA::Any & event);
+  /// @name PushSupplier methods
+  /// @{
+  void push (CORBA::Any const & event) override;
 
-  virtual void disconnect_push_consumer ();
+  void disconnect_push_consumer () override;
+  /// @}
 
   /// ProxyPushSupplier used to connect to NotifyLog.
   CosNotifyChannelAdmin::ProxyPushSupplier_var proxy_supplier_;
@@ -83,7 +84,7 @@ protected:
 
   /// The NotifyLog that this consumer connects to
   /// and whose events are to be logged.
-  TAO_NotifyLog_i *log_;
+  TAO_NotifyLog_i * log_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

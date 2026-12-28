@@ -1,7 +1,6 @@
 #include "orbsvcs/Event/EC_Reactive_Dispatching.h"
 #include "orbsvcs/Event/EC_ProxySupplier.h"
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_EC_Reactive_Dispatching::TAO_EC_Reactive_Dispatching ()
@@ -22,7 +21,7 @@ TAO_EC_Reactive_Dispatching::shutdown ()
 void
 TAO_EC_Reactive_Dispatching::push (TAO_EC_ProxyPushSupplier* proxy,
                                    RtecEventComm::PushConsumer_ptr consumer,
-                                   const RtecEventComm::EventSet& event,
+                                   RtecEventComm::EventSet const & event,
                                    TAO_EC_QOS_Info&)
 {
   proxy->reactive_push_to_consumer (consumer, event);

@@ -1,7 +1,7 @@
 #include "testC.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 int min_timeout = 0;
 int max_timeout = 20;
 
@@ -9,7 +9,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:l:h:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -42,17 +42,16 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (ior);
 
-      Simple_Server_var server =
-        Simple_Server::_narrow (object.in ());
+      Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -62,29 +61,33 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      CORBA::Boolean non_existent = server->_non_existent ();
+      CORBA::Boolean const non_existent = server->_non_existent ();
 
       if (non_existent)
-          result = 3;
+      {
+        result = 3;
+      }
       else
-          result = 2;
+      {
+        result = 2;
+      }
 
       ACE_DEBUG ((LM_DEBUG,
                   "client (%P) _non_existent() returned %d\n",
-                  static_cast<int>(non_existent) ));
+                  static_cast<int> (non_existent)));
 
       orb->destroy ();
     }
-  catch (const CORBA::OBJECT_NOT_EXIST& ex)
-  {
+  catch (CORBA::OBJECT_NOT_EXIST const &ex)
+    {
       ex._tao_print_exception ("ERROR: Exception caught:");
       result = 4;
-  }
-  catch (const CORBA::TRANSIENT&)
-  {
+    }
+  catch (CORBA::TRANSIENT const &)
+    {
       result = 5;
-  }
-  catch (const CORBA::Exception& ex)
+    }
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("ERROR: Exception caught:");
       result = 6;

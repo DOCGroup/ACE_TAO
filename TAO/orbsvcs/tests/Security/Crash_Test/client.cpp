@@ -7,13 +7,13 @@
 const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 const char *cert_file = "cacert.pem";
 
-CORBA::Boolean call_shutdown = 0;
+CORBA::Boolean call_shutdown {};
 int wait_time = 10;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("sk:w:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("sk:w:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -42,7 +42,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -54,13 +54,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);
 
-      Simple_Server_var server =
-        Simple_Server::_narrow (object.in ());
+      Simple_Server_var server = Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -70,7 +71,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      for (CORBA::ULong i = 0; i < 2; i++)
+      for (CORBA::ULong i {}; i < 2; i++)
         {
           try
             {
@@ -84,11 +85,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                 }
               while (i == 0);
             }
-          catch (const CORBA::COMM_FAILURE&)
+          catch (CORBA::COMM_FAILURE const &)
             {
               // If this happens second time then we are done.
               if (i != 0)
+              {
                 throw;
+              }
 
               // Waiting for server to come back
               ACE_DEBUG ((LM_DEBUG,
@@ -98,11 +101,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                           wait_time));
               ACE_OS::sleep (wait_time);
             }
-          catch (const CORBA::TRANSIENT&)
+          catch (CORBA::TRANSIENT const &)
             {
               // If this happens second time then we are done.
               if (i != 0)
+              {
                 throw;
+              }
 
               // Waiting for server to come back
               ACE_DEBUG ((LM_DEBUG,
@@ -126,11 +131,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             {
               server->shutdown ();
             }
-          catch (const CORBA::COMM_FAILURE&)
+          catch (CORBA::COMM_FAILURE const &)
             {
               // Ignored
             }
-          catch (const CORBA::TRANSIENT&)
+          catch (CORBA::TRANSIENT const &)
             {
               // Ignored
             }
@@ -141,7 +146,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "CLIENT (%P): Done.\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("CLIENT (%P): Caught exception:");
       return 1;

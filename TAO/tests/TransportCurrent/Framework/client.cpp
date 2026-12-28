@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 
@@ -19,7 +18,7 @@ test_transport_current (CORBA::ORB_ptr);
 
 using namespace TAO;
 
-const char* CLIENT_ORB_ID = "client orb";
+char const* CLIENT_ORB_ID = "client orb";
 const ACE_TCHAR* ior = ACE_TEXT("file://server.ior");
 
 int nthreads = 1;
@@ -31,7 +30,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("yt:n:k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -62,14 +61,17 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 /// A helper class to encapsulate a task
 
 class Worker : public ACE_Task_Base
 {
 public:
   Worker (Test::Transport::CurrentTest_ptr server, int niterations, int use_dii_too);
-  virtual int svc ();
+  Worker (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker &operator= (Worker &&) = delete;
+  int svc () override;
 
 private:
   // The server.
@@ -82,9 +84,6 @@ private:
   int use_dii_too_;
 };
 
-
-/// Ctor
-
 Worker::Worker (Test::Transport::CurrentTest_ptr server,
                 int niterations,
                 int use_dii_too)
@@ -93,7 +92,6 @@ Worker::Worker (Test::Transport::CurrentTest_ptr server,
   , use_dii_too_ (use_dii_too)
 {
 }
-
 
 /// Test referencing the TC data *inside* the context of a client-side
 /// interceptor
@@ -130,17 +128,18 @@ Worker::svc ()
           this->server_->invoked_by_client ();
 
           if (TAO_debug_level > 0 && i % 100 == 0)
-            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Client (%P|%t) Iteration = %d\n"),
-                        i));
+            {
+              ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Client (%P|%t) Iteration = %d\n"),
+                          i));
+            }
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client: exception raised");
     }
   return 0;
 }
-
 
 /// The main driver
 int
@@ -150,14 +149,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      Test::Client_Request_Interceptor* cri = 0;
+      Test::Client_Request_Interceptor *cri {};
       ACE_NEW_RETURN (cri,
                       Test::Client_Request_Interceptor (CLIENT_ORB_ID,
                                                         test_transport_current),
                       -1);
       PortableInterceptor::ClientRequestInterceptor_var cri_safe (cri);
 
-      PortableInterceptor::ORBInitializer_ptr temp_initializer = 0;
+      PortableInterceptor::ORBInitializer_ptr temp_initializer {};
       ACE_NEW_RETURN (temp_initializer,
                       Test::Client_ORBInitializer (cri),
                       -1);
@@ -165,10 +164,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc,
-                         argv,
-                         CLIENT_ORB_ID);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, CLIENT_ORB_ID);
 
       if (parse_args (argc, argv) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -188,7 +184,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              ACE_TEXT (" Expected exception was not thrown\n")),
                             -1);
         }
-      catch (const Transport::NoContext& )
+      catch (Transport::NoContext const &)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("Client (%P|%t) Expected exception occurred when trying ")
@@ -197,16 +193,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Resolve the target object
-      CORBA::Object_var obj = orb->string_to_object (ior);
+      CORBA::Object_var const obj = orb->string_to_object (ior);
 
-      Test::Transport::CurrentTest_var server =
-        Test::Transport::CurrentTest::_narrow (obj.in ());
+      Test::Transport::CurrentTest_var const server = Test::Transport::CurrentTest::_narrow (obj.in ());
 
       if (CORBA::is_nil (server.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Client (%P|%t) The server object reference <%s> is nil.\n"),
-                           ior),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Client (%P|%t) The server object reference <%s> is nil.\n"),
+                             ior),
+                            -1);
+        }
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Client (%P|%t) Spawning %d threads\n"), nthreads));
 
@@ -232,7 +229,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Client (%P|%t) Collected any threads\n")));
 
-      CORBA::Long result = 0;
+      CORBA::Long result {};
 
       // Verify enough interception points have been triggered
       if (cri->interceptions () != 2 *             // request & response
@@ -253,8 +250,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           result = server->self_test ();
 
           if (result != 0)
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("Client (%P|%t) Server self-test reported failure\n")));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("Client (%P|%t) Server self-test reported failure\n")));
+            }
         }
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Client (%P|%t) Invoking oneway server->shutdown()\n")));
@@ -270,7 +269,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   ((result == 0) ? ACE_TEXT ("successfuly") : ACE_TEXT ("with failure"))));
       return result;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         ACE_TEXT (

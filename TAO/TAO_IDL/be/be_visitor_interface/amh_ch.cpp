@@ -1,13 +1,11 @@
-//=============================================================================
 /**
-*  @file   amh_ch.cpp
+*  @file amh_ch.cpp
 *
-*  Specialized interface visitor for AMH-RH generates code that is
+*  @brief Specialized interface visitor for AMH-RH generates code that is
 *  specific to AMH interfaces.
 *
 *  @author Mayur Deshpande <mayur@ics.uci.edu>
 */
-//=============================================================================
 
 #include "interface.h"
 
@@ -17,9 +15,7 @@ be_visitor_amh_interface_ch::be_visitor_amh_interface_ch (
 {
 }
 
-be_visitor_amh_interface_ch::~be_visitor_amh_interface_ch ()
-{
-}
+be_visitor_amh_interface_ch::~be_visitor_amh_interface_ch () = default;
 
 int
 be_visitor_amh_interface_ch::visit_interface (be_interface *node)
@@ -46,7 +42,7 @@ be_visitor_amh_interface_ch::visit_interface (be_interface *node)
     {
       *os << be_idt;
 
-      for (int i = 0; i < node->n_inherits (); i++)
+      for (int i = 0; i < node->n_inherits (); ++i)
         {
           *os << "public virtual "
               << node->inherits ()[i]->name ();
@@ -73,11 +69,11 @@ be_visitor_amh_interface_ch::visit_interface (be_interface *node)
       << "public:" << be_idt_nl
 
       // Generate the _ptr_type and _var_type typedefs.
-      << "typedef " << node->local_name () << "_ptr _ptr_type;"
+      << "using _ptr_type = " << node->local_name () << "_ptr;"
       << be_nl
-      << "typedef " << node->local_name () << "_var _var_type;"
+      << "using _var_type = " << node->local_name () << "_var;"
       << be_nl
-      << "typedef " << node->local_name () << "_out _out_type;"
+      << "using _out_type = " << node->local_name () << "_out;"
       << be_nl;
 
   // Generate code for the interface definition by traversing thru the

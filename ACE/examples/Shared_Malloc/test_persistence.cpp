@@ -1,10 +1,10 @@
 // Test the persistence capabilities of <ACE_Malloc> when configured
 // for mmap-based shared memory management.
 
-// This examples uses scanf to read user inputs from stdin into fixed
-// sized buffers.  This may cause buffers to overrun.
+// Read and update employee records stored in an ACE_Malloc persistent pool.
 
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/Malloc_T.h"
 #include "ace/MMAP_Memory_Pool.h"
 #include "ace/Lib_Find.h"
@@ -14,12 +14,12 @@
 
 #include "ace/Null_Mutex.h"
 
-typedef ACE_Malloc <ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex> TEST_MALLOC;
-typedef ACE_Malloc_LIFO_Iterator <ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex> MALLOC_LIFO_ITERATOR;
-typedef ACE_Malloc_FIFO_Iterator <ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex> MALLOC_FIFO_ITERATOR;
+using TEST_MALLOC = ACE_Malloc <ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex>;
+using MALLOC_LIFO_ITERATOR = ACE_Malloc_LIFO_Iterator <ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex>;
+using MALLOC_FIFO_ITERATOR = ACE_Malloc_FIFO_Iterator <ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex>;
 
 // Shared memory manager.
-static TEST_MALLOC *shmem_allocator = 0;
+static TEST_MALLOC *shmem_allocator = nullptr;
 
 // Backing store name.
 static ACE_TCHAR backing_store[MAXPATHLEN + 1] = ACE_TEXT ("");
@@ -27,25 +27,30 @@ static ACE_TCHAR backing_store[MAXPATHLEN + 1] = ACE_TEXT ("");
 class Employee
 {
 public:
-  Employee () : name_ (0), id_ (0) {}
+  Employee () : name_ (nullptr), id_ (0) {}
 
-  Employee (const char *name, u_long id) : id_ (id)
+  Employee (char const *name, u_long id) : id_ (id)
   {
-    size_t len = ACE_OS::strlen (name) + 1;
+    size_t const len = std::strlen (name) + 1;
     this->name_ = reinterpret_cast<char *> (shmem_allocator->malloc (len));
     ACE_OS::strcpy (this->name_, name);
   }
-
   ~Employee () { shmem_allocator->free (this->name_); }
+  Employee (Employee const &) = delete;
+  Employee (Employee &&) = delete;
+  Employee &operator= (Employee const &) = delete;
+  Employee &operator= (Employee &&) = delete;
 
-  const char *name () const { return this->name_; }
+  char const *name () const { return this->name_; }
 
-  void name (const char *name)
+  void name (char const *name)
   {
     if (this->name_)
+    {
       shmem_allocator->free (this->name_);
+    }
 
-    size_t len = ACE_OS::strlen (name) + 1;
+    size_t const len = std::strlen (name) + 1;
     this->name_ = reinterpret_cast<char *> (shmem_allocator->malloc (len));
     ACE_OS::strcpy (this->name_, name);
   }
@@ -59,11 +64,11 @@ public:
     return shmem_allocator->malloc (sizeof (Employee));
   }
 
-  void *operator new (size_t, const std::nothrow_t&)
+  void *operator new (size_t, std::nothrow_t const &)
   {
     return shmem_allocator->malloc (sizeof (Employee));
   }
-  void operator delete (void *p, const std::nothrow_t&) noexcept
+  void operator delete (void *p, std::nothrow_t const &) noexcept
   {
     shmem_allocator->free (p);
   }
@@ -74,10 +79,12 @@ public:
   }
 
 private:
-  char *name_;
+  // This raw pointer targets text allocated inside the persistent ACE_Malloc
+  // pool; std::string would store a process-local heap pointer in the record.
+  char *name_ {};
   // Employee name.
 
-  u_long id_;
+  u_long id_ {};
   // Employee ID.
 };
 
@@ -85,15 +92,18 @@ class GUI_Handler
 {
 public:
   GUI_Handler () { menu (); }
-
   ~GUI_Handler ()
   {
     TEST_MALLOC::MEMORY_POOL &pool =
       shmem_allocator->memory_pool ();
     pool.sync ();
   }
+  GUI_Handler (GUI_Handler const &) = delete;
+  GUI_Handler (GUI_Handler &&) = delete;
+  GUI_Handler &operator= (GUI_Handler const &) = delete;
+  GUI_Handler &operator= (GUI_Handler &&) = delete;
 
-  int service()
+  int service ()
   {
     char option[BUFSIZ];
     char buf1[BUFSIZ];
@@ -106,26 +116,32 @@ public:
         return 0;
       }
 
-    int result = 0;
+    int result {};
     switch (option[0])
       {
       case 'I' :
       case 'i' :
         if (::scanf ("%s %s", buf1, buf2) <= 0)
+        {
           break;
+        }
         result = insert_employee (buf1,
                                   ACE_OS::atoi (buf2));
         break;
       case 'F' :
       case 'f' :
         if (::scanf ("%s", buf1) <= 0)
+        {
           break;
+        }
         result = find_employee (buf1);
         break;
       case 'D' :
       case 'd' :
         if (::scanf ("%s", buf1) <= 0)
+        {
           break;
+        }
         result = delete_employee (buf1);
         break;
       case 'L' :
@@ -140,16 +156,20 @@ public:
         cout << "unrecognized command" << endl;
       }
     if (result == 0)
+    {
       cout << "Last operation was successful!!" << endl;
+    }
     else
+    {
       cout << "Last operation failed!! " << endl;
+    }
 
     menu ();
 
     return 0;
   }
 
-  void menu()
+  void menu ()
   {
     cout << endl;
     cout << "\t**************************                                  " << endl;
@@ -178,11 +198,13 @@ GUI_Handler::insert_employee (const char *name,
                               u_long id)
 {
   if (find_employee (name) == 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Employee already exists\n"),
                       -1);
+  }
 
-  Employee *new_employee = 0;
+  Employee *new_employee {};
 
   ACE_NEW_RETURN (new_employee,
                   Employee (name, id),
@@ -190,16 +212,18 @@ GUI_Handler::insert_employee (const char *name,
 
   if (shmem_allocator->bind (name,
                              new_employee) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        "bind failed\n"),
                       -1);
+  }
   return 0;
 }
 
 int
 GUI_Handler::find_employee (const char *name)
 {
-  void *temp = 0;
+  void *temp {};
 
   if (shmem_allocator->find (name,
                              temp) == 0)
@@ -229,11 +253,11 @@ GUI_Handler::list_employees ()
                 "LIFO order:\n"));
     MALLOC_LIFO_ITERATOR iterator (*shmem_allocator);
 
-    for (void *temp = 0;
+    for (void *temp = nullptr;
          iterator.next (temp) != 0;
          iterator.advance ())
       {
-        Employee *employee = reinterpret_cast<Employee *> (temp);
+        Employee * const employee = reinterpret_cast<Employee *> (temp);
         ACE_DEBUG ((LM_DEBUG,
                     "Employee name: %s\nEmployee id:   %d\n",
                     employee->name (),
@@ -246,11 +270,11 @@ GUI_Handler::list_employees ()
                 "FIFO order:\n"));
     MALLOC_FIFO_ITERATOR iterator (*shmem_allocator);
 
-    for (void *temp = 0;
+    for (void *temp = nullptr;
          iterator.next (temp) != 0;
          iterator.advance ())
       {
-        Employee *employee = reinterpret_cast<Employee *> (temp);
+        Employee * const employee = reinterpret_cast<Employee *> (temp);
         ACE_DEBUG ((LM_DEBUG,
                     "Employee name: %s\nEmployee id:   %d\n",
                     employee->name (),
@@ -263,7 +287,7 @@ GUI_Handler::list_employees ()
 int
 GUI_Handler::delete_employee (const char *name)
 {
-  void *temp = 0;
+  void *temp {};
 
   if (shmem_allocator->unbind (name,
                                temp) == 0)
@@ -292,7 +316,9 @@ void
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   if (argc > 1)
+  {
     ACE_OS::strcpy (backing_store, argv[1]);
+  }
 }
 
 int
@@ -326,7 +352,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   TEST_MALLOC (backing_store),
                   -1);
 
-  GUI_Handler handler;
+  GUI_Handler handler {};
 
   for (;;)
     if (handler.service () == -1)
@@ -338,4 +364,3 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   return 0;
 }
-

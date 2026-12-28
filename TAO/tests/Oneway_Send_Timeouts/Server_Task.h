@@ -11,12 +11,16 @@
 class Server_Task : public ACE_Task_Base
 {
 public:
-  Server_Task (const std::string& args)
+  Server_Task (std::string const& args)
     : args_ (args)
   {}
-  ~Server_Task () { this->force_shutdown (); }
+  ~Server_Task () override { this->force_shutdown (); }
+  Server_Task (Server_Task const &) = delete;
+  Server_Task &operator= (Server_Task const &) = delete;
+  Server_Task (Server_Task &&) = delete;
+  Server_Task &operator= (Server_Task &&) = delete;
 
-  virtual int svc ()
+  int svc () override
   {
     bool initializer = false;
     {

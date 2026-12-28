@@ -1,5 +1,3 @@
-
-
 This application demostrates explicit activation of Servant objects.
 
 The server program is available here. Use the Generic_Servant/client

@@ -12,7 +12,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_strings.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://messenger.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://messenger.ior");
 static NS_FilterType consumerFilter = None;
 static NS_FilterType supplierFilter = None;
 static int numEvents = 90; // Must be multiple of 9
@@ -23,13 +23,13 @@ static const char* GRAMMAR = "TCL";
 class Consumer_Client : public Notify_Test_Client
 {
 public:
-  virtual int parse_args (int argc, ACE_TCHAR *argv[]);
+  int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
 int
 Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:f:s:e:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:f:s:e:"));
   int x;
 
   while ((x = get_opts ()) != -1)
@@ -68,7 +68,7 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
         -1);
   }
 
-  return 0; // successful parse
+  return 0;
 }
 
 static void
@@ -108,7 +108,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ? CosNotifyChannelAdmin::OR_OP : CosNotifyChannelAdmin::AND_OP),
       adminid);
 
-    ACE_ASSERT(! CORBA::is_nil (consumer_admin.in ()));
+    ACE_ASSERT (!CORBA::is_nil (consumer_admin.in ()));
 
     if (consumerFilter != None)
     {
@@ -141,21 +141,21 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::Object_var object =
       orb->string_to_object (ior);
 
-    sig_var sig = sig::_narrow (object.in ());
+    sig_var const sig = sig::_narrow (object.in ());
 
-    ACE_ASSERT(! CORBA::is_nil (sig.in ()));
+    ACE_ASSERT (!CORBA::is_nil (sig.in ()));
 
     create_consumer (consumer_admin.in (), ec.in (), &client);
 
-    ACE_DEBUG((LM_DEBUG, "\nConsumer waiting for events...\n"));
+    ACE_DEBUG ((LM_DEBUG, "\nConsumer waiting for events...\n"));
 
     sig->go ();
 
-    client.ORB_run();
+    client.ORB_run ();
 
-    ACE_DEBUG((LM_DEBUG, "\nConsumer done.\n"));
+    ACE_DEBUG ((LM_DEBUG, "\nConsumer done.\n"));
 
-    sig->done();
+    sig->done ();
 
     return 0;
   }

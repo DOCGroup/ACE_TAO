@@ -1,16 +1,10 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   BasicLogFactory_i.h
- *
- *  Implementation of the DsLogAdmin::BasicLogFactory interface.
- *
+ *  @file BasicLogFactory_i.h
+ *  @brief Implementation of the DsLogAdmin::BasicLogFactory interface.
  *  @author Matthew Braun <mjb2@cs.wustl.edu>
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  *  @author David A. Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
 
 #ifndef TAO_TLS_BASICLOGFACTORY_I_H
 #define TAO_TLS_BASICLOGFACTORY_I_H
@@ -46,13 +40,15 @@ class TAO_Log_Serv_Export TAO_BasicLogFactory_i :
   public TAO_LogMgr_i
 {
 public:
-  //= Initialization and termination code.
-
-  /// Constructor.
+  TAO_BasicLogFactory_i (TAO_BasicLogFactory_i const &) = delete;
+  TAO_BasicLogFactory_i (TAO_BasicLogFactory_i &&) = delete;
+  TAO_BasicLogFactory_i &operator= (TAO_BasicLogFactory_i const &) = delete;
+  TAO_BasicLogFactory_i &operator= (TAO_BasicLogFactory_i &&) = delete;
+  /// @name Initialization and termination
+  /// @{
   TAO_BasicLogFactory_i ();
-
-  /// Destructor.
-  ~TAO_BasicLogFactory_i ();
+  ~TAO_BasicLogFactory_i () override;
+  /// @}
 
   /// Activate this servant with the ORB and POA passed in.
   DsLogAdmin::BasicLogFactory_ptr
@@ -61,24 +57,22 @@ public:
 
   /// Allows clients to create new BasicLog objects.
   /// Raises DsLogAdmin::InvalidThreshold.
-  DsLogAdmin::BasicLog_ptr
-    create (DsLogAdmin::LogFullActionType full_action,
-            CORBA::ULongLong max_size,
-            DsLogAdmin::LogId_out id);
+  DsLogAdmin::BasicLog_ptr create (DsLogAdmin::LogFullActionType full_action,
+                                   CORBA::ULongLong max_size,
+                                   DsLogAdmin::LogId_out id) override;
 
   /// Same as create (), but allows clients to specify the id.
-  DsLogAdmin::BasicLog_ptr
-    create_with_id (DsLogAdmin::LogId id,
-                    DsLogAdmin::LogFullActionType full_action,
-                    CORBA::ULongLong max_size);
+  DsLogAdmin::BasicLog_ptr create_with_id (DsLogAdmin::LogId id,
+                                           DsLogAdmin::LogFullActionType full_action,
+                                           CORBA::ULongLong max_size) override;
 
 protected:
-  virtual CORBA::RepositoryId create_repositoryid ();
+  CORBA::RepositoryId create_repositoryid () override;
 
-  virtual PortableServer::ServantBase*
-    create_log_servant (DsLogAdmin::LogId id);
+  PortableServer::ServantBase *create_log_servant (DsLogAdmin::LogId id) override;
 
-  /// Our object ref. after <active>ation.
+protected:
+  /// Our object reference after activation.
   DsLogAdmin::LogMgr_var        log_mgr_;
 };
 

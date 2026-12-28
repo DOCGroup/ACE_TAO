@@ -28,7 +28,7 @@ ACE_Semaphore::dump () const
 
 ACE_Semaphore::ACE_Semaphore (unsigned int count,
                               int type,
-                              const ACE_TCHAR *name,
+                              ACE_TCHAR const *name,
                               void *arg,
                               int max)
   : removed_ (false)
@@ -38,7 +38,9 @@ ACE_Semaphore::ACE_Semaphore (unsigned int count,
 // if the user does not provide a name, we generate a unique name here
   ACE_TCHAR iname[ACE_UNIQUE_NAME_LEN];
   if (name == 0)
-    ACE::unique_name (this, iname, ACE_UNIQUE_NAME_LEN);
+    {
+      ACE::unique_name (this, iname, ACE_UNIQUE_NAME_LEN);
+    }
   if (ACE_OS::sema_init (&this->semaphore_, count, type,
                          name ? name : iname,
                          arg, max) != 0)

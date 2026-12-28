@@ -1,5 +1,3 @@
-
-
 This utility provides a command line interface for the tao_ft_naming service.
 tao_ft_naming service supports the NameService and NamingManager interfaces.
 
@@ -86,7 +84,6 @@ tao_nsgroup group_list
   Round Robin Load Balancing Groups:
     ieee
 
-
 tao_nsgroup member_add -group <group> -location <location> -ior <ior>
 
   Adds an member object to the specified object group. After being added, the
@@ -120,7 +117,6 @@ tao_nsgroup member_list -group <group>
   $ACE_ROOT/bin/tao_nsgroup member_list -group ieee \
     -ORBInitRef NameService=file://ns.ior -ORBInitRef NamingManager=file://nm.ior
   127.0.0.1
-
 
 tao_nsgroup member_show -group <group> -location <location>
 

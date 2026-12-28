@@ -1,10 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    PortableInterceptor.h
+ *  @file PortableInterceptor.h
  *
- *   A series of TAO_INTERCEPTOR* macros are defined in this file.
+ *   @brief A series of TAO_INTERCEPTOR* macros are defined in this file.
  *   These macros allows us to disable/enable support of interceptors
  *   easily.
  *
@@ -12,8 +9,6 @@
  *  @author  Kirthika Parameswaran  <kirthika@cs.wustl.edu>
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_PORTABLE_INTERCEPTOR_H
 #define TAO_PORTABLE_INTERCEPTOR_H

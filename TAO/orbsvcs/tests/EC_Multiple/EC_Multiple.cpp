@@ -1,4 +1,6 @@
 #include "EC_Multiple.h"
+#include <iterator>
+#include <cstring>
 
 #include "Scheduler_Runtime1.h"
 #include "Scheduler_Runtime2.h"
@@ -46,15 +48,15 @@ Test_ECG::Test_ECG ()
     lps_event_b_ (0),
     lpc_event_a_ (0),
     lpc_event_b_ (0),
-    schedule_file_ (0),
-    pid_file_name_ (0),
+    schedule_file_ {},
+    pid_file_name_ {},
     ready_ (0),
     ready_cnd_ (ready_mtx_)
 {
 }
 
 void
-print_priority_info (const char *const name)
+print_priority_info (char const* const name)
 {
 #if defined (ACE_HAS_PTHREADS)
 #if defined (ACE_HAS_PTHREADS)
@@ -120,9 +122,11 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
         orb->resolve_initial_references("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -133,7 +137,9 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
       poa_manager->activate ();
 
       if (this->parse_args (argc, argv))
+      {
         return 1;
+      }
 
       ACE_DEBUG ((LM_DEBUG,
                   "Execution parameters:\n"
@@ -195,14 +201,13 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
 
       print_priority_info ("Test_ECG::run (Main)");
 
-      if (this->pid_file_name_ != 0)
+      if (this->pid_file_name_ != nullptr)
         {
-          FILE* pid = ACE_OS::fopen (this->pid_file_name_, "w");
-          if (pid != 0)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
+            ACE_OS::fopen (this->pid_file_name_, "w"), &ACE_OS::fclose);
+          if (pid_file)
             {
-              ACE_OS::fprintf (pid, "%ld\n",
-                               static_cast<long> (ACE_OS::getpid ()));
-              ACE_OS::fclose (pid);
+              ACE_OS::fprintf (pid_file.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
             }
         }
 
@@ -215,12 +220,16 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
                                                   ACE_SCOPE_PROCESS)) != 0)
         {
           if (ACE_OS::last_error () == EPERM)
-            ACE_DEBUG ((LM_DEBUG,
-                        "%s: user is not superuser, "
-                        "so remain in time-sharing class\n", argv[0]));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "%s: user is not superuser, "
+                          "so remain in time-sharing class\n", argv[0]));
+            }
           else
-            ACE_ERROR ((LM_ERROR,
-                        "%s: ACE_OS::sched_params failed\n", argv[0]));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "%s: ACE_OS::sched_params failed\n", argv[0]));
+            }
         }
 
       if (ACE_OS::thr_setprio (min_priority) == -1)
@@ -234,9 +243,11 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
         orb->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil (naming_obj.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to get the Naming Service.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to get the Naming Service.\n"),
+                            1);
+        }
 
       CosNaming::NamingContext_var naming_context =
         CosNaming::NamingContext::_narrow (naming_obj.in ());
@@ -258,19 +269,19 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
             std::unique_ptr<POA_RtecScheduler::Scheduler> auto_scheduler_impl (new ACE_Config_Scheduler);
             scheduler_impl = std::move(auto_scheduler_impl);
           }
-          if (scheduler_impl.get () == 0)
+          if (scheduler_impl.get () == nullptr)
             return -1;
           scheduler = scheduler_impl->_this ();
           break;
 
         case Test_ECG::ss_runtime:
-          if (ACE_OS::strcmp (this->lcl_name_.c_str (), "ECM1") == 0)
+          if (std::strcmp (this->lcl_name_.c_str (), "ECM1") == 0)
             {
               // This setups Scheduler_Factory to use the runtime version
               ACE_Scheduler_Factory::use_runtime (
-                sizeof (runtime_configs_1)/sizeof (runtime_configs_1[0]),
+                std::size (runtime_configs_1),
                 runtime_configs_1,
-                sizeof (runtime_infos_1)/sizeof (runtime_infos_1[0]),
+                std::size (runtime_infos_1),
                 runtime_infos_1);
 
               std::unique_ptr<POA_RtecScheduler::Scheduler> auto_scheduler_impl
@@ -280,17 +291,17 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
                                             runtime_infos_1));
               scheduler_impl = std::move(auto_scheduler_impl);
 
-              if (scheduler_impl.get () == 0)
+              if (scheduler_impl.get () == nullptr)
                 return -1;
               scheduler = scheduler_impl->_this ();
             }
-          else if (ACE_OS::strcmp (this->lcl_name_.c_str (), "ECM2") == 0)
+          else if (std::strcmp (this->lcl_name_.c_str (), "ECM2") == 0)
             {
               // This setups Scheduler_Factory to use the runtime version
               ACE_Scheduler_Factory::use_runtime (
-                sizeof (runtime_configs_2)/sizeof (runtime_configs_2[0]),
+                std::size (runtime_configs_2),
                 runtime_configs_2,
-                sizeof (runtime_infos_2)/sizeof (runtime_infos_2[0]),
+                std::size (runtime_infos_2),
                 runtime_infos_2);
 
               std::unique_ptr<POA_RtecScheduler::Scheduler> auto_scheduler_impl
@@ -300,17 +311,17 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
                                             runtime_infos_2));
               scheduler_impl = std::move(auto_scheduler_impl);
 
-              if (scheduler_impl.get () == 0)
+              if (scheduler_impl.get () == nullptr)
                 return -1;
               scheduler = scheduler_impl->_this ();
             }
-          else if (ACE_OS::strcmp (this->lcl_name_.c_str (), "ECM3") == 0)
+          else if (std::strcmp (this->lcl_name_.c_str (), "ECM3") == 0)
             {
               // This setups Scheduler_Factory to use the runtime version
               ACE_Scheduler_Factory::use_runtime (
-                sizeof (runtime_configs_3)/sizeof (runtime_configs_3[0]),
+                std::size (runtime_configs_3),
                 runtime_configs_3,
-                sizeof (runtime_infos_3)/sizeof (runtime_infos_3[0]),
+                std::size (runtime_infos_3),
                 runtime_infos_3);
 
               std::unique_ptr<POA_RtecScheduler::Scheduler> auto_scheduler_impl
@@ -320,7 +331,7 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
                                             runtime_infos_3));
               scheduler_impl = std::move(auto_scheduler_impl);
 
-              if (scheduler_impl.get () == 0)
+              if (scheduler_impl.get () == nullptr)
                 return -1;
               scheduler = scheduler_impl->_this ();
             }
@@ -333,7 +344,7 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
               std::unique_ptr<POA_RtecScheduler::Scheduler> auto_scheduler_impl (new ACE_Config_Scheduler);
               scheduler_impl = std::move(auto_scheduler_impl);
 
-              if (scheduler_impl.get () == 0)
+              if (scheduler_impl.get () == nullptr)
                 return -1;
               scheduler = scheduler_impl->_this ();
             }
@@ -371,7 +382,9 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
 
             if (ACE_Scheduler_Factory::use_config (naming_context.in (),
                                                    buf) == -1)
+            {
               return -1;
+            }
           }
           break;
         }
@@ -406,7 +419,7 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
 
       if (this->rmt_name_.length () != 0)
         {
-          orb->run (&tv);
+          orb->run (std::addressof (tv));
         }
 
       ACE_DEBUG ((LM_DEBUG, "starting....\n"));
@@ -433,7 +446,7 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
       if (this->rmt_name_.length () != 0)
         {
           tv.set (5, 0);
-          orb->run (&tv);
+          orb->run (std::addressof (tv));
 
           RtecEventChannelAdmin::EventChannel_var remote_ec =
             this->get_ec (naming_context.in (),
@@ -462,7 +475,7 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
           ACE_DEBUG ((LM_DEBUG, "connected proxy\n"));
 
           tv.set (5, 0);
-          orb->run (&tv);
+          orb->run (std::addressof (tv));
 
           RtecEventChannelAdmin::Observer_ptr observer =
             this->ecg_._this ();
@@ -514,7 +527,7 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
 
       this->dump_results ();
 
-      if (this->schedule_file_ != 0)
+      if (this->schedule_file_ != nullptr)
         {
           RtecScheduler::RT_Info_Set_var infos;
           RtecScheduler::Dependency_Set_var deps;
@@ -549,13 +562,13 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
 
       ACE_DEBUG ((LM_DEBUG, "shutdown grace period\n"));
       tv.set (5, 0);
-      orb->run (&tv);
+      orb->run (std::addressof (tv));
     }
-  catch (const CORBA::SystemException& sys_ex)
+  catch (CORBA::SystemException const& sys_ex)
     {
       sys_ex._tao_print_exception ("SYS_EX");
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("NON SYS EX");
     }
@@ -564,7 +577,7 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
 
 RtecEventChannelAdmin::EventChannel_ptr
 Test_ECG::get_ec (CosNaming::NamingContext_ptr naming_context,
-                  const char* process_name)
+                  char const* process_name)
 {
   const int bufsize = 512;
   char buf[bufsize];
@@ -578,7 +591,9 @@ Test_ECG::get_ec (CosNaming::NamingContext_ptr naming_context,
   CORBA::Object_var ec_ptr =
     naming_context->resolve (channel_name);
   if (CORBA::is_nil (ec_ptr.in ()))
+  {
     return RtecEventChannelAdmin::EventChannel::_nil ();
+  }
 
   return RtecEventChannelAdmin::EventChannel::_narrow (ec_ptr.in ());
 }
@@ -601,7 +616,9 @@ Test_ECG::connect_suppliers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
       // Limit the number of messages sent by each supplier
       int mc = this->hp_message_count_ / this->hp_suppliers_;
       if (mc == 0)
+      {
         mc = 1;
+      }
 
       char buf[BUFSIZ];
       ACE_OS::sprintf (buf, "hp_supplier_%02d@%s", i, this->lcl_name_.c_str ());
@@ -622,7 +639,9 @@ Test_ECG::connect_suppliers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
       // Limit the number of messages sent by each supplier
       int mc = this->lp_message_count_ / this->lp_suppliers_;
       if (mc == 0)
+      {
         mc = 1;
+      }
 
       char buf[BUFSIZ];
       ACE_OS::sprintf (buf, "lp_supplier_%02d@%s",
@@ -660,7 +679,9 @@ Test_ECG::activate_suppliers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
           // Limit the number of messages sent by each supplier
           int mc = this->hp_message_count_ / this->hp_suppliers_;
           if (mc == 0)
+          {
             mc = 1;
+          }
 
           char buf[BUFSIZ];
           ACE_OS::sprintf (buf, "hp_supplier_%02d@%s", i, this->lcl_name_.c_str ());
@@ -675,7 +696,9 @@ Test_ECG::activate_suppliers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
           // Limit the number of messages sent by each supplier
           int mc = this->lp_message_count_ / this->lp_suppliers_;
           if (mc == 0)
+          {
             mc = 1;
+          }
 
           char buf[BUFSIZ];
           ACE_OS::sprintf (buf, "lp_supplier_%02d@%s",
@@ -686,7 +709,7 @@ Test_ECG::activate_suppliers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
                                          local_ec);
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       throw;
     }
@@ -768,7 +791,7 @@ Test_ECG::connect_ecg (RtecEventChannelAdmin::EventChannel_ptr local_ec,
 void
 Test_ECG::push_supplier (void * /* cookie */,
                          RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer,
-                         const RtecEventComm::EventSet &events)
+                         RtecEventComm::EventSet const& events)
 {
   this->wait_until_ready ();
   // ACE_DEBUG ((LM_DEBUG, "(%P|%t) events sent by supplier\n"));
@@ -792,9 +815,7 @@ Test_ECG::push_supplier (void * /* cookie */,
 }
 
 void
-Test_ECG::push_consumer (void *consumer_cookie,
-                         ACE_hrtime_t arrival,
-                         const RtecEventComm::EventSet &events)
+Test_ECG::push_consumer (void *consumer_cookie, ACE_hrtime_t arrival, RtecEventComm::EventSet const& events)
 {
   int ID =
     (reinterpret_cast<Test_Consumer**> (consumer_cookie)
@@ -808,10 +829,10 @@ Test_ECG::push_consumer (void *consumer_cookie,
       return;
     }
 
-  // ACE_DEBUG ((LM_DEBUG, "%d event(s)\n", events.length ()));
+  // ACE_DEBUG ((LM_DEBUG, "%u event(s)\n", events.length ()));
 
 #if 0
-  const int bufsize = 128;
+  constexpr int bufsize {128};
   char buf[bufsize];
   ACE_OS::sprintf (buf, "Consumer %d receives event in thread: ", ID);
   print_priority_info (buf);
@@ -819,7 +840,7 @@ Test_ECG::push_consumer (void *consumer_cookie,
 
   for (u_int i = 0; i < events.length (); ++i)
     {
-      const RtecEventComm::Event& e = events[i];
+      RtecEventComm::Event const& e = events[i];
 
       if (e.header.type == ACE_ES_EVENT_SHUTDOWN)
         {
@@ -866,13 +887,13 @@ Test_ECG::push_consumer (void *consumer_cookie,
 
           CORBA::ULong tmp = ACE_U64_TO_U32 (s - now);
           this->stats_[ID].laxity_[count] = 1 + tmp/1000.0F/interval;
-          count++;
+          ++count;
         }
       else
         {
           int& count = this->stats_[ID].rmt_count_;
           this->stats_[ID].rmt_latency_[count] = nsec;
-          count++;
+          ++count;
         }
     }
 }
@@ -882,16 +903,20 @@ Test_ECG::wait_until_ready ()
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ready_mon, this->ready_mtx_);
   while (!this->ready_)
-    this->ready_cnd_.wait ();
+        {
+      this->ready_cnd_.wait ();
+        }
 }
 
 void
 Test_ECG::shutdown_supplier (void* /* supplier_cookie */,
                              RtecEventComm::PushConsumer_ptr consumer)
 {
-  this->running_suppliers_--;
+  --this->running_suppliers_;
   if (this->running_suppliers_ != 0)
+  {
     return;
+  }
 
   // We propagate a shutdown event through the system...
   //FUZZ: disable check_for_lack_ACE_OS
@@ -913,11 +938,11 @@ void
 Test_ECG::shutdown_consumer (int id)
 {
   ACE_DEBUG ((LM_DEBUG, "Shutdown consumer %d\n", id));
-  this->running_consumers_--;
+  --this->running_consumers_;
 
   if (this->running_consumers_ == 0)
     {
-      if (TAO_ORB_Core_instance ()->orb () == 0)
+      if (TAO_ORB_Core_instance ()->orb () == nullptr)
         {
           ACE_ERROR ((LM_ERROR,
                       "(%P|%t) Test_ECG::shutdown_consumer, "
@@ -967,7 +992,7 @@ Test_ECG::dump_results ()
 }
 
 void
-Test_ECG::dump_results (const ACE_TCHAR* name, Stats& stats)
+Test_ECG::dump_results (ACE_TCHAR const* name, Stats& stats)
 {
   // @@ We are reporting the information without specifics about
   double usec = ACE_U64_TO_U32 (stats.total_time_) / 1000.0;
@@ -997,7 +1022,9 @@ Test_ECG::local_source (RtecEventComm::EventSourceID id) const
   for (int i = 0; i < this->hp_suppliers_ + this->lp_suppliers_; ++i)
     {
       if (this->suppliers_[i]->supplier_id () == id)
+      {
         return 1;
+      }
     }
   return 0;
 }
@@ -1049,60 +1076,60 @@ Test_ECG::parse_args (int argc, ACE_TCHAR *argv [])
 
         case 'i':
           {
-            char* aux = 0;
+            char* aux {};
             char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ()), ",", &aux);
             this->consumer_disconnects_ = ACE_OS::atoi (arg);
-            arg = ACE_OS::strtok_r (0, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->supplier_disconnects_ = ACE_OS::atoi (arg);
           }
           break;
 
         case 'h':
           {
-            char* aux = 0;
-                char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ()), ",", &aux);
+            char* aux {};
+            char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ()), ",", &aux);
 
             this->hp_suppliers_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->hp_consumers_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->hp_workload_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->hp_interval_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->hp_message_count_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->hps_event_a_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->hps_event_b_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->hpc_event_a_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->hpc_event_b_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
           }
           break;
 
         case 'w':
           {
-            char* aux = 0;
-                char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ()), ",", &aux);
+            char* aux {};
+            char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ()), ",", &aux);
 
             this->lp_suppliers_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->lp_consumers_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->lp_workload_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->lp_interval_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->lp_message_count_ = ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->lps_event_a_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->lps_event_b_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->lpc_event_a_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
+            arg = ACE_OS::strtok_r (nullptr, ",", &aux);
             this->lpc_event_b_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
           }
           break;
@@ -1183,11 +1210,11 @@ Test_Supplier::Test_Supplier (Test_ECG *test,
 }
 
 void
-Test_Supplier::open (const char* name,
+Test_Supplier::open (char const* name,
                      int event_a,
                      int event_b,
                      int message_count,
-                     const RtecScheduler::Period_t& rate,
+                     RtecScheduler::Period_t const& rate,
                      RtecEventChannelAdmin::EventChannel_ptr ec)
 {
   this->event_a_ = event_a;
@@ -1248,7 +1275,9 @@ void
 Test_Supplier::close ()
 {
   if (CORBA::is_nil (this->consumer_proxy_.in ()))
+  {
     return;
+  }
 
   RtecEventChannelAdmin::ProxyPushConsumer_var proxy =
     this->consumer_proxy_._retn ();
@@ -1256,8 +1285,8 @@ Test_Supplier::close ()
 }
 
 void
-Test_Supplier::activate (const char* name,
-                         const RtecScheduler::Period_t& rate,
+Test_Supplier::activate (char const* name,
+                         RtecScheduler::Period_t const& rate,
                          RtecEventChannelAdmin::EventChannel_ptr ec)
 {
   RtecScheduler::Scheduler_ptr server =
@@ -1300,7 +1329,6 @@ Test_Supplier::activate (const char* name,
                             timeout,
                             rt_info);
 
-  // = Connect as a consumer.
   RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
     ec->for_consumers ();
 
@@ -1316,10 +1344,10 @@ Test_Supplier::activate (const char* name,
 }
 
 void
-Test_Supplier::push (const RtecEventComm::EventSet& events)
+Test_Supplier::push (RtecEventComm::EventSet const& events)
 {
 #if 0
-   const int bufsize = 128;
+   constexpr int bufsize {128};
    char buf[bufsize];
    ACE_OS::sprintf (buf, "Supplier %d receives event in thread: ",
                     this->supplier_id_);
@@ -1337,9 +1365,11 @@ Test_Supplier::push (const RtecEventComm::EventSet& events)
 
   for (u_int i = 0; i < events.length (); ++i)
     {
-      const RtecEventComm::Event& e = events[i];
+      RtecEventComm::Event const& e = events[i];
       if (e.header.type != ACE_ES_EVENT_INTERVAL_TIMEOUT)
+      {
         continue;
+      }
 
       // ACE_DEBUG ((LM_DEBUG, "Test_Supplier - timeout (%t)\n"));
 
@@ -1350,7 +1380,7 @@ Test_Supplier::push (const RtecEventComm::EventSet& events)
       ACE_hrtime_t t = ACE_OS::gethrtime ();
       ORBSVCS_Time::hrtime_to_TimeT (s.header.creation_time, t);
 
-      this->message_count_--;
+      --this->message_count_;
 
       if (this->message_count_ < 0)
         {
@@ -1376,7 +1406,9 @@ void
 Test_Supplier::disconnect_push_supplier ()
 {
   if (CORBA::is_nil (this->supplier_proxy_.in ()))
+  {
     return;
+  }
 
   this->supplier_proxy_->disconnect_push_supplier ();
 }
@@ -1399,7 +1431,7 @@ Test_Consumer::Test_Consumer (Test_ECG *test,
 }
 
 void
-Test_Consumer::open (const char* name,
+Test_Consumer::open (char const* name,
                      int event_a, int event_b,
                      RtecEventChannelAdmin::EventChannel_ptr ec)
 {
@@ -1430,7 +1462,6 @@ Test_Consumer::open (const char* name,
   qos.insert_type (event_a, rt_info);
   qos.insert_type (event_b, rt_info);
 
-  // = Connect as a consumer.
   RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
     ec->for_consumers ();
 
@@ -1447,7 +1478,9 @@ void
 Test_Consumer::close ()
 {
   if (CORBA::is_nil (this->supplier_proxy_.in ()))
+  {
     return;
+  }
 
   RtecEventChannelAdmin::ProxyPushSupplier_var proxy =
     this->supplier_proxy_._retn ();
@@ -1455,7 +1488,7 @@ Test_Consumer::close ()
 }
 
 void
-Test_Consumer::push (const RtecEventComm::EventSet& events)
+Test_Consumer::push (RtecEventComm::EventSet const& events)
 {
   ACE_hrtime_t arrival = ACE_OS::gethrtime ();
   this->test_->push_consumer (this->cookie_, arrival, events);
@@ -1467,7 +1500,7 @@ Test_Consumer::disconnect_push_consumer ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Test_ECG *test;
 

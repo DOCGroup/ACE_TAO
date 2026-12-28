@@ -20,13 +20,9 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_EC_Basic_Factory::TAO_EC_Basic_Factory ()
-{
-}
+TAO_EC_Basic_Factory::TAO_EC_Basic_Factory () = default;
 
-TAO_EC_Basic_Factory::~TAO_EC_Basic_Factory ()
-{
-}
+TAO_EC_Basic_Factory::~TAO_EC_Basic_Factory () = default;
 
 TAO_EC_Dispatching*
 TAO_EC_Basic_Factory::create_dispatching (TAO_EC_Event_Channel_Base *)
@@ -115,10 +111,9 @@ TAO_EC_Basic_Factory::destroy_proxy_push_consumer (TAO_EC_ProxyPushConsumer *x)
 TAO_EC_Timeout_Generator*
 TAO_EC_Basic_Factory::create_timeout_generator (TAO_EC_Event_Channel_Base *)
 {
-  int argc = 0;
-  ACE_TCHAR **argv = nullptr;
-  CORBA::ORB_var orb =
-    CORBA::ORB_init (argc, argv);
+  int argc {};
+  ACE_TCHAR **argv {};
+  CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
   ACE_Reactor *reactor = orb->orb_core ()->reactor ();
   return new TAO_EC_Reactive_Timeout_Generator (reactor);
 }
@@ -132,7 +127,7 @@ TAO_EC_Basic_Factory::destroy_timeout_generator (TAO_EC_Timeout_Generator *x)
 TAO_EC_ObserverStrategy*
 TAO_EC_Basic_Factory::create_observer_strategy (TAO_EC_Event_Channel_Base *ec)
 {
-  ACE_Lock* lock;
+  ACE_Lock* lock {};
   ACE_NEW_RETURN (lock, ACE_Lock_Adapter<TAO_SYNCH_MUTEX>, nullptr);
   return new TAO_EC_Basic_ObserverStrategy (ec, lock);
 }
@@ -174,8 +169,9 @@ TAO_EC_ProxyPushSupplier_Collection*
 TAO_EC_Basic_Factory::create_proxy_push_supplier_collection (TAO_EC_Event_Channel_Base *)
 {
 #if defined (__SUNPRO_CC)
-  // This typedef is a workaround for a SunCC 4.2 bug
-  typedef TAO_ESF_Proxy_List<TAO_EC_ProxyPushSupplier>::Iterator TAO_EC_Supplier_List_Iterator;
+  // This alias works around a SunCC 4.2 bug.
+  using TAO_EC_Supplier_List_Iterator =
+    TAO_ESF_Proxy_List<TAO_EC_ProxyPushSupplier>::Iterator;
 #endif
   return new TAO_ESF_Delayed_Changes<TAO_EC_ProxyPushSupplier,
       TAO_ESF_Proxy_List<TAO_EC_ProxyPushSupplier>,
@@ -216,14 +212,13 @@ TAO_EC_Basic_Factory::destroy_supplier_lock (ACE_Lock* x)
 TAO_EC_ConsumerControl*
 TAO_EC_Basic_Factory::create_consumer_control (TAO_EC_Event_Channel_Base* ec)
 {
-  int argc = 0;
-  ACE_TCHAR **argv = nullptr;
-  CORBA::ORB_var orb =
-    CORBA::ORB_init (argc, argv);
+  int argc {};
+  ACE_TCHAR **argv {};
+  CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
   // Hard-coded rate to 10 times a second
-  ACE_Time_Value rate (0, 100000);
+  ACE_Time_Value const rate (0, 100000);
   // Hard-coded polling-timeout to 10 msec
-  ACE_Time_Value timeout (0, TAO_EC_DEFAULT_CONSUMER_CONTROL_TIMEOUT);
+  ACE_Time_Value const timeout (0, TAO_EC_DEFAULT_CONSUMER_CONTROL_TIMEOUT);
   return new TAO_EC_Reactive_ConsumerControl (rate, timeout, ec, orb.in ());
 }
 
@@ -236,14 +231,13 @@ TAO_EC_Basic_Factory::destroy_consumer_control (TAO_EC_ConsumerControl* x)
 TAO_EC_SupplierControl*
 TAO_EC_Basic_Factory::create_supplier_control (TAO_EC_Event_Channel_Base* ec)
 {
-  int argc = 0;
-  ACE_TCHAR **argv = nullptr;
-  CORBA::ORB_var orb =
-    CORBA::ORB_init (argc, argv);
+  int argc {};
+  ACE_TCHAR **argv {};
+  CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
   // Hard-coded rate to 10 times a second
-  ACE_Time_Value rate (0, 100000);
+  ACE_Time_Value const rate (0, 100000);
   // Hard-coded polling-timeout to 10 msec
-  ACE_Time_Value timeout (0, TAO_EC_DEFAULT_SUPPLIER_CONTROL_TIMEOUT);
+  ACE_Time_Value const timeout (0, TAO_EC_DEFAULT_SUPPLIER_CONTROL_TIMEOUT);
   return new TAO_EC_Reactive_SupplierControl (rate, timeout, ec, orb.in ());
 }
 

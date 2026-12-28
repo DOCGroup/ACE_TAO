@@ -1,9 +1,7 @@
 /**
- *  @file   ast_visitor_tmpl_module_inst.cpp
- *
+ *  @file ast_visitor_tmpl_module_inst.cpp
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "ast_visitor_tmpl_module_inst.h"
 #include "ast_visitor_reifying.h"
@@ -50,21 +48,35 @@
 
 #include "nr_extern.h"
 
+#include <memory>
+
+namespace
+{
+  struct UTL_NameList_Deleter
+  {
+    void operator() (UTL_NameList *list) const
+    {
+      if (list != nullptr)
+        {
+          list->destroy ();
+          delete list;
+        }
+    }
+  };
+
+  using UTL_NameList_Owner = std::unique_ptr<UTL_NameList, UTL_NameList_Deleter>;
+}
+
 ast_visitor_tmpl_module_inst::ast_visitor_tmpl_module_inst (
       ast_visitor_context *ctx,
       bool ref_only)
   : ast_visitor (),
-    tmi_ (nullptr),
     ctx_ (ctx),
-    for_eventtype_ (false),
-    for_finder_ (false),
     ref_only_ (ref_only)
 {
 }
 
-ast_visitor_tmpl_module_inst::~ast_visitor_tmpl_module_inst ()
-{
-}
+ast_visitor_tmpl_module_inst::~ast_visitor_tmpl_module_inst () = default;
 
 int ast_visitor_tmpl_module_inst::visit_decl (AST_Decl *)
 {
@@ -136,7 +148,7 @@ ast_visitor_tmpl_module_inst::visit_valuetype_fwd (AST_ValueTypeFwd *)
 int
 ast_visitor_tmpl_module_inst::visit_component (AST_Component *node)
 {
-  UTL_ScopedName *base_name = nullptr;
+  UTL_ScopedName *base_name {};
   AST_Decl *parent =
     this->reify_type (node->base_component ());
 
@@ -145,23 +157,21 @@ ast_visitor_tmpl_module_inst::visit_component (AST_Component *node)
       base_name = parent->name ();
     }
 
-  UTL_NameList *supports_names =
-    this->create_name_list (node->supports (),
-                            node->n_supports ());
+  UTL_NameList_Owner supports_names (this->create_name_list (node->supports ()));
 
-  Identifier *node_id = nullptr;
+  Identifier *node_id {};
   ACE_NEW_RETURN (node_id,
                   Identifier (node->local_name ()->get_string ()),
                   -1);
 
-  UTL_ScopedName *local_name = nullptr;
+  UTL_ScopedName *local_name {};
   ACE_NEW_RETURN (local_name,
                   UTL_ScopedName (node_id, nullptr),
                   -1);
 
-  FE_ComponentHeader header (local_name,
+  FE_ComponentHeader const header (local_name,
                              base_name,
-                             supports_names,
+                             supports_names.get (),
                              false);
 
   AST_Component *added_comp =
@@ -172,12 +182,7 @@ ast_visitor_tmpl_module_inst::visit_component (AST_Component *node)
                                           header.supports_flat (),
                                           header.n_supports_flat ());
 
-  if (supports_names != nullptr)
-    {
-      supports_names->destroy ();
-      delete supports_names;
-      supports_names = nullptr;
-    }
+  supports_names.reset ();
 
   idl_global->scopes ().top ()->add_to_scope (added_comp);
 
@@ -404,7 +409,7 @@ ast_visitor_tmpl_module_inst::visit_connector (AST_Connector *node)
 int
 ast_visitor_tmpl_module_inst::visit_home (AST_Home *node)
 {
-  UTL_ScopedName *base_name = nullptr;
+  UTL_ScopedName *base_name {};
   AST_Decl *parent =
     this->reify_type (node->base_home ());
 
@@ -413,11 +418,9 @@ ast_visitor_tmpl_module_inst::visit_home (AST_Home *node)
       base_name = parent->name ();
     }
 
-  UTL_NameList *supports_names =
-    this->create_name_list (node->supports (),
-                            node->n_supports ());
+  UTL_NameList_Owner supports_names (this->create_name_list (node->supports ()));
 
-  UTL_ScopedName *managed_comp_name = nullptr;
+  UTL_ScopedName *managed_comp_name {};
 
   AST_Component *managed_comp = dynamic_cast<AST_Component*> (this->reify_type (node->managed_component ()));
 
@@ -426,7 +429,7 @@ ast_visitor_tmpl_module_inst::visit_home (AST_Home *node)
       managed_comp_name = managed_comp->name ();
     }
 
-  UTL_ScopedName *p_key_name = nullptr;
+  UTL_ScopedName *p_key_name {};
 
   AST_ValueType *p_key = dynamic_cast<AST_ValueType*> (this->reify_type (node->primary_key ()));
 
@@ -435,19 +438,19 @@ ast_visitor_tmpl_module_inst::visit_home (AST_Home *node)
       p_key_name = p_key->name ();
     }
 
-  Identifier *node_id = nullptr;
+  Identifier *node_id {};
   ACE_NEW_RETURN (node_id,
                   Identifier (node->local_name ()->get_string ()),
                   -1);
 
-  UTL_ScopedName *local_name = nullptr;
+  UTL_ScopedName *local_name {};
   ACE_NEW_RETURN (local_name,
                   UTL_ScopedName (node_id, nullptr),
                   -1);
 
-  FE_HomeHeader header (local_name,
+  FE_HomeHeader const header (local_name,
                         base_name,
-                        supports_names,
+                        supports_names.get (),
                         managed_comp_name,
                         p_key_name);
 
@@ -461,12 +464,7 @@ ast_visitor_tmpl_module_inst::visit_home (AST_Home *node)
                                      header.supports_flat (),
                                      header.n_supports_flat ());
 
-  if (supports_names != nullptr)
-    {
-      supports_names->destroy ();
-      delete supports_names;
-      supports_names = nullptr;
-    }
+  supports_names.reset ();
 
   idl_global->scopes ().top ()->add_to_scope (added_home);
 
@@ -681,7 +679,7 @@ ast_visitor_tmpl_module_inst::visit_module (AST_Module *node)
   idl_global->scopes ().push (added_module);
 
   AST_Template_Module_Ref *ref = node->from_ref ();
-  UTL_StrList const *old_refs = idl_global->alias_params ();
+  std::optional<UTL_StrList> old_refs = idl_global->alias_params ();
 
   if (ref != nullptr)
     {
@@ -701,7 +699,7 @@ ast_visitor_tmpl_module_inst::visit_module (AST_Module *node)
   // Restore scope stack.
   idl_global->scopes ().pop ();
 
-  idl_global->alias_params (const_cast<UTL_StrList *> (old_refs));
+  idl_global->alias_params (std::move (old_refs));
 
   return 0;
 }
@@ -783,29 +781,25 @@ ast_visitor_tmpl_module_inst::visit_eventtype (AST_EventType *node)
 int
 ast_visitor_tmpl_module_inst::visit_valuetype (AST_ValueType *node)
 {
-  UTL_NameList *parent_names =
-    this->create_name_list (node->inherits (),
-                            node->n_inherits ());
+  UTL_NameList_Owner parent_names (this->create_name_list (node->inherits ()));
 
-  UTL_NameList *supports_names =
-    this->create_name_list (node->supports (),
-                            node->n_supports ());
+  UTL_NameList_Owner supports_names (this->create_name_list (node->supports ()));
 
-  Identifier *node_id = nullptr;
+  Identifier *node_id {};
   ACE_NEW_RETURN (node_id,
                   Identifier (node->local_name ()->get_string ()),
                   -1);
 
-  UTL_ScopedName *local_name = nullptr;
+  UTL_ScopedName *local_name {};
   ACE_NEW_RETURN (local_name,
                   UTL_ScopedName (node_id, nullptr),
                   -1);
 
-  AST_ValueType *added_vtype = nullptr;
+  AST_ValueType *added_vtype {};
 
-  FE_OBVHeader header (local_name,
-                       parent_names,
-                       supports_names,
+  FE_OBVHeader const header (local_name,
+                       parent_names.get (),
+                       supports_names.get (),
                        (parent_names != nullptr
                           ? parent_names->truncatable ()
                           : false),
@@ -844,19 +838,8 @@ ast_visitor_tmpl_module_inst::visit_valuetype (AST_ValueType *node)
                                               false);
     }
 
-  if (parent_names != nullptr)
-    {
-      parent_names->destroy ();
-      delete parent_names;
-      parent_names = nullptr;
-    }
-
-  if (supports_names != nullptr)
-    {
-      supports_names->destroy ();
-      delete supports_names;
-      supports_names = nullptr;
-    }
+  parent_names.reset ();
+  supports_names.reset ();
 
   idl_global->scopes ().top ()->add_to_scope (added_vtype);
 
@@ -884,22 +867,20 @@ ast_visitor_tmpl_module_inst::visit_valuetype (AST_ValueType *node)
 int
 ast_visitor_tmpl_module_inst::visit_interface (AST_Interface *node)
 {
-  UTL_NameList *parent_names =
-    this->create_name_list (node->inherits (),
-                            node->n_inherits ());
+  UTL_NameList_Owner parent_names (this->create_name_list (node->inherits ()));
 
-  Identifier *node_id = nullptr;
+  Identifier *node_id {};
   ACE_NEW_RETURN (node_id,
                   Identifier (node->local_name ()->get_string ()),
                   -1);
 
-  UTL_ScopedName *local_name = nullptr;
+  UTL_ScopedName *local_name {};
   ACE_NEW_RETURN (local_name,
                   UTL_ScopedName (node_id, nullptr),
                   -1);
 
-  FE_InterfaceHeader header (local_name,
-                             parent_names,
+  FE_InterfaceHeader const header (local_name,
+                             parent_names.get (),
                              node->is_local (),
                              node->is_abstract (),
                              true);
@@ -913,12 +894,7 @@ ast_visitor_tmpl_module_inst::visit_interface (AST_Interface *node)
                                           header.is_local (),
                                           header.is_abstract ());
 
-  if (parent_names != nullptr)
-    {
-      parent_names->destroy ();
-      delete parent_names;
-      parent_names = nullptr;
-    }
+  parent_names.reset ();
 
   idl_global->scopes ().top ()->add_to_scope (added_iface);
 
@@ -1068,8 +1044,8 @@ ast_visitor_tmpl_module_inst::visit_constant (AST_Constant *node)
   AST_Param_Holder *ph =
     node->constant_value ()->param_holder ();
 
-  AST_Expression *v = nullptr;
-  AST_Expression::ExprType et = node->et ();
+  AST_Expression *v {};
+  AST_Expression::ExprType const et = node->et ();
 
   if (ph != nullptr)
     {
@@ -1171,7 +1147,7 @@ ast_visitor_tmpl_module_inst::visit_factory (AST_Factory *node)
   Identifier id (node->local_name ()->get_string ());
   UTL_ScopedName sn (&id, nullptr);
 
-  AST_Factory *added_factory = nullptr;
+  AST_Factory *added_factory {};
 
   if (this->for_finder_)
     {
@@ -1253,7 +1229,7 @@ ast_visitor_tmpl_module_inst::reify_type (AST_Decl *d)
                   ACE_TEXT ("ast_visitor_tmpl_module_inst::")
                   ACE_TEXT ("reify_type() - reifying ")
                   ACE_TEXT ("visitor failed on %C\n"),
-                  d->full_name ()));
+                  d->full_name ().c_str ()));
 
       return nullptr;
     }
@@ -1270,7 +1246,7 @@ ast_visitor_tmpl_module_inst::reify_exception_list (
       return nullptr;
     }
 
-  UTL_ExceptList *retval = nullptr;
+  UTL_ExceptList *retval {};
 
   for (UTL_ExceptlistActiveIterator i (orig);
        !i.is_done ();
@@ -1279,7 +1255,7 @@ ast_visitor_tmpl_module_inst::reify_exception_list (
       AST_Type *ex =
         dynamic_cast<AST_Type*> (this->reify_type (i.item ()));
 
-      UTL_ExceptList *ex_list = nullptr;
+      UTL_ExceptList *ex_list {};
       ACE_NEW_RETURN (ex_list,
                       UTL_ExceptList (ex, nullptr),
                       nullptr);
@@ -1298,27 +1274,26 @@ ast_visitor_tmpl_module_inst::reify_exception_list (
 }
 
 UTL_NameList *
-ast_visitor_tmpl_module_inst::create_name_list (AST_Type **list,
-                                               long length)
+ast_visitor_tmpl_module_inst::create_name_list (AST_Type_List const& list)
 {
-  UTL_NameList *retval = nullptr;
+  UTL_NameList_Owner retval;
 
-  for (long i = 0; i < length; ++i)
+  for (AST_Type *type : list)
     {
       AST_Type *item =
-        dynamic_cast<AST_Type*> (this->reify_type (list[i]));
+        dynamic_cast<AST_Type*> (this->reify_type (type));
 
       // We copy each name added so we can call destroy() on the
       // list, which disposes of the contents as well as the
       // nested tail pointers.
-      UTL_NameList *name_item = nullptr;
+      UTL_NameList *name_item {};
       ACE_NEW_RETURN (name_item,
                       UTL_NameList (item->name ()->copy (), nullptr),
                       nullptr);
 
       if (retval == nullptr)
         {
-          retval = name_item;
+          retval.reset (name_item);
         }
       else
         {
@@ -1326,6 +1301,6 @@ ast_visitor_tmpl_module_inst::create_name_list (AST_Type **list,
         }
     }
 
-  return retval;
+  return retval.release ();
 }
 

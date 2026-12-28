@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    root_svs.cpp
- *
- *  Visitor generating code for Root in the CIAO servant source
- *
+ *  @file root_svs.cpp
+ *  @brief Visitor generating code for Root in the CIAO servant source
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "root.h"
 
@@ -16,9 +11,7 @@ be_visitor_root_svs::be_visitor_root_svs (be_visitor_context *ctx)
 {
 }
 
-be_visitor_root_svs::~be_visitor_root_svs ()
-{
-}
+be_visitor_root_svs::~be_visitor_root_svs () = default;
 
 int
 be_visitor_root_svs::visit_root (be_root *node)

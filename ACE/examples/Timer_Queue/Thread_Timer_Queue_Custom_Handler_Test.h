@@ -1,17 +1,13 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    Thread_Timer_Queue_Custom_Handler_Test.h
+ *  @file Thread_Timer_Queue_Custom_Handler_Test.h
  *
- *  This code exercises the <ACE_Thread_Timer_Queue_Adapter> using
- *  an <ACE_Timer_Heap_T>. It also demonstrates using a custom handler for
+ *  @brief This code exercises the @c ACE_Thread_Timer_Queue_Adapter using
+ *  an @c ACE_Timer_Heap_T. It also demonstrates using a custom handler for
  *  timer events.
  *
- *  @author Carlos O'Ryan <coryan@cs.wustl.edu> and Sergio Flores-Gaitan <sergio@cs.wustl.edu> and Alon Diamant <diamant.alon@gmail.com>
+ *  @author Carlos O'Ryan <coryan@cs.wustl.edu>, Sergio Flores-Gaitan
+ *          <sergio@cs.wustl.edu>, and Alon Diamant <diamant.alon@gmail.com>
  */
-//=============================================================================
-
 
 #ifndef _THREAD_TIMER_QUEUE_TEST_H_
 #define _THREAD_TIMER_QUEUE_TEST_H_
@@ -30,18 +26,11 @@
 #include "Driver.h"
 #include "Custom_Handler.h"
 
-// These typedefs ensure that we use the minimal amount of locking
+// These aliases ensure that we use the minimal amount of locking
 // necessary.
-typedef ACE_Timer_Heap_T<Custom_Handler*,
-                         Custom_Handler_Upcall,
-                         ACE_Null_Mutex>
-        Timer_Heap;
-typedef ACE_Timer_Heap_Iterator_T<Custom_Handler*,
-                                  Custom_Handler_Upcall,
-                                  ACE_Null_Mutex>
-        Timer_Heap_Iterator;
-typedef ACE_Thread_Timer_Queue_Adapter<Timer_Heap, Custom_Handler*>
-        Thread_Timer_Queue;
+using Timer_Heap = ACE_Timer_Heap_T<Custom_Handler *, Custom_Handler_Upcall, ACE_Null_Mutex>;
+using Timer_Heap_Iterator = ACE_Timer_Heap_Iterator_T<Custom_Handler *, Custom_Handler_Upcall, ACE_Null_Mutex>;
+using Thread_Timer_Queue = ACE_Thread_Timer_Queue_Adapter<Timer_Heap, Custom_Handler *>;
 
 // Forward declaration.
 class Thread_Timer_Queue_Custom_Handler_Test;
@@ -58,20 +47,25 @@ class Thread_Timer_Queue_Custom_Handler_Test;
 class Custom_Handler_Input_Task : public ACE_Task_Base
 {
 public:
-  typedef int (Custom_Handler_Input_Task::*ACTION) (void *);
+  using ACTION = int (Custom_Handler_Input_Task::*) (void *);
 
   Custom_Handler_Input_Task (Thread_Timer_Queue *queue,
               Thread_Timer_Queue_Custom_Handler_Test &timer_queue_driver);
+  Custom_Handler_Input_Task (Custom_Handler_Input_Task const &) = delete;
+  Custom_Handler_Input_Task (Custom_Handler_Input_Task &&) = delete;
+  Custom_Handler_Input_Task &operator= (Custom_Handler_Input_Task const &) = delete;
+  Custom_Handler_Input_Task &operator= (Custom_Handler_Input_Task &&) = delete;
 
   /// This method runs the event loop in the new thread.
-  virtual int svc ();
+  int svc () override;
 
-  // = Some helper methods.
+  /// @name Helper methods
+  /// @{
 
-  /// Add a new timer to expire in <seconds> more.
+  /// Add a new timer to expire in @a seconds more.
   int add_timer (void *);
 
-  /// Cancel timer <id>.
+  /// Cancel timer @a id.
   int cancel_timer (void *);
 
   /// List the current scheduled timers.
@@ -82,13 +76,14 @@ public:
 
   /// Dump the state of the timer queue.
   void dump ();
+  /// @}
 
 private:
   /// The timer queue implementation.
-  Thread_Timer_Queue *queue_;
+  Thread_Timer_Queue *queue_ {};
 
   /// How many micro seconds are in a second.
-  const int usecs_;
+  int const usecs_;
 
   /// The thread timer queue test driver.
   Thread_Timer_Queue_Custom_Handler_Test &driver_;
@@ -98,22 +93,23 @@ private:
  * @class Thread_Timer_Queue_Custom_Handler_Test
  *
  * @brief Implements an example application that exercises
- * <Thread_Timer_Queue> timer queue.
+ * @c Thread_Timer_Queue timer queue.
  *
  * This class implements a simple test driver for the
- * <Thread_Timer_Queue>.  The <display_menu> hook method is
+ * @c Thread_Timer_Queue.  The @c display_menu hook method is
  * called from the base class to print a menu specific to the
  * thread implementation of the timer queue.
  */
-class ACE_Svc_Export Thread_Timer_Queue_Custom_Handler_Test : public Timer_Queue_Test_Driver <Thread_Timer_Queue, Custom_Handler_Input_Task, Custom_Handler_Input_Task::ACTION>
+class ACE_Svc_Export Thread_Timer_Queue_Custom_Handler_Test
+  : public Timer_Queue_Test_Driver<Thread_Timer_Queue, Custom_Handler_Input_Task, Custom_Handler_Input_Task::ACTION>
 {
 public:
   Thread_Timer_Queue_Custom_Handler_Test ();
-  ~Thread_Timer_Queue_Custom_Handler_Test ();
+  ~Thread_Timer_Queue_Custom_Handler_Test () override;
 
-  virtual int display_menu ();
-  virtual int init ();
-  virtual int run_test ();
+  int display_menu () override;
+  int init () override;
+  int run_test () override;
 
 private:
   /// Subclassed from ACE_Task.

@@ -10,7 +10,7 @@
 class args {};
 
 int
-ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 {
   try
   {
@@ -25,18 +25,17 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     Message msg;
     msg.sn = 0;
 
-    for (unsigned short i = 0; i < payload_size; i++)
+    for (unsigned short i {}; i < payload_size; i++)
     {
       msg.payload[i] = i;
     }
 
-    for (; msg.sn < message_count; msg.sn++)
+    for (; msg.sn < message_count; ++msg.sn)
     {
       socket.send (&msg, sizeof (msg));
     }
 
-    // Keep running in case retransmissions are needed.
-    //
+  // Keep running in case retransmissions are needed.
     ACE_OS::sleep (ACE_Time_Value (50, 0));
 
     return 0;

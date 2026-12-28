@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file Servant_var.h
- *
  * @author Jody Hagins <jody@atdesk.com>
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
-//=============================================================================
-
 #ifndef TAO_PORTABLESERVER_SERVANT_VAR_H
 #define TAO_PORTABLESERVER_SERVANT_VAR_H
 #include /**/ "ace/pre.h"
@@ -39,10 +33,10 @@ namespace PortableServer
   class Servant_var
   {
   public:
-    typedef T servant_type;
+    using servant_type = T;
 
     /// Constructor.  Assumes ownership of @c p.
-    Servant_var (T * p = 0);
+    Servant_var (T * p = nullptr);
 
     /// Copy constructor.  Adds reference to @c rhs.
     Servant_var (Servant_var<T> const & rhs);
@@ -99,8 +93,7 @@ namespace PortableServer
      */
     static T * _duplicate (T *);
 
-    /// Swap the contents of a Servant_var<T> with another
-    /// Servant_var<T>
+    /// Swap the contents of two @c Servant_var instances.
     /**
      * Non-throwing swap operation.
      * Often used to implement strong exception safety.

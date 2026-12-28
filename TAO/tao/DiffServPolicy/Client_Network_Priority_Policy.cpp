@@ -4,20 +4,9 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Client_Network_Priority_Policy::TAO_Client_Network_Priority_Policy ()
-  : ::CORBA::Object ()
-  , ::CORBA::Policy ()
-  , TAO::NetworkPriorityPolicy ()
-  , ::CORBA::LocalObject ()
-  , request_diffserv_codepoint_ (0)
-  , reply_diffserv_codepoint_ (0)
-  , network_priority_model_ (TAO::NO_NETWORK_PRIORITY)
-{
-}
-
 TAO_Client_Network_Priority_Policy::TAO_Client_Network_Priority_Policy (
-  const TAO::DiffservCodepoint request_diffserv_codepoint,
-  const TAO::DiffservCodepoint reply_diffserv_codepoint,
+  TAO::DiffservCodepoint request_diffserv_codepoint,
+  TAO::DiffservCodepoint reply_diffserv_codepoint,
   TAO::NetworkPriorityModel network_priority_model)
   : ::CORBA::Object ()
   , ::CORBA::Policy ()
@@ -29,8 +18,7 @@ TAO_Client_Network_Priority_Policy::TAO_Client_Network_Priority_Policy (
 {
 }
 
-TAO_Client_Network_Priority_Policy::TAO_Client_Network_Priority_Policy (
-   const TAO_Client_Network_Priority_Policy &rhs)
+TAO_Client_Network_Priority_Policy::TAO_Client_Network_Priority_Policy (TAO_Client_Network_Priority_Policy const &rhs)
   : ::CORBA::Object ()
   , ::CORBA::Policy ()
   , TAO::NetworkPriorityPolicy ()
@@ -42,7 +30,7 @@ TAO_Client_Network_Priority_Policy::TAO_Client_Network_Priority_Policy (
 }
 
 CORBA::Policy_ptr
-TAO_Client_Network_Priority_Policy::create (const CORBA::Any &)
+TAO_Client_Network_Priority_Policy::create (CORBA::Any const &)
 {
   CORBA::Policy_ptr policy = CORBA::Policy::_nil ();
 
@@ -66,10 +54,10 @@ TAO_Client_Network_Priority_Policy::policy_type ()
 TAO_Client_Network_Priority_Policy *
 TAO_Client_Network_Priority_Policy::clone () const
 {
-  TAO_Client_Network_Priority_Policy *copy = 0;
+  TAO_Client_Network_Priority_Policy *copy {};
   ACE_NEW_RETURN (copy,
                   TAO_Client_Network_Priority_Policy (*this),
-                  0);
+                  nullptr);
   return copy;
 }
 
@@ -80,8 +68,7 @@ TAO_Client_Network_Priority_Policy::request_diffserv_codepoint ()
 }
 
 void
-TAO_Client_Network_Priority_Policy::request_diffserv_codepoint (
-   TAO::DiffservCodepoint req_dscp)
+TAO_Client_Network_Priority_Policy::request_diffserv_codepoint (TAO::DiffservCodepoint req_dscp)
 {
   this->request_diffserv_codepoint_ = req_dscp;
 }
@@ -93,8 +80,7 @@ TAO_Client_Network_Priority_Policy::reply_diffserv_codepoint ()
 }
 
 void
-TAO_Client_Network_Priority_Policy::reply_diffserv_codepoint (
-   TAO::DiffservCodepoint reply_dscp)
+TAO_Client_Network_Priority_Policy::reply_diffserv_codepoint (TAO::DiffservCodepoint reply_dscp)
 {
   this->reply_diffserv_codepoint_ = reply_dscp;
 }
@@ -115,7 +101,7 @@ TAO_Client_Network_Priority_Policy::network_priority_model (
 CORBA::Policy_ptr
 TAO_Client_Network_Priority_Policy::copy ()
 {
-  TAO_Client_Network_Priority_Policy* servant = 0;
+  TAO_Client_Network_Priority_Policy *servant {};
   ACE_NEW_THROW_EX (servant,
                     TAO_Client_Network_Priority_Policy (*this),
                     CORBA::NO_MEMORY ());

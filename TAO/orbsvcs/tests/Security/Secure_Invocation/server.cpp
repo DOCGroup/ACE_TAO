@@ -1,17 +1,17 @@
-// -*- C++ -*-
 #include "ace/Get_Opt.h"
+#include <memory>
 #include "ace/OS_NS_stdio.h"
 #include "Foo_i.h"
 #include "ace/SString.h"
 
-const ACE_TCHAR *ior_output_file = 0;
+ACE_TCHAR const *ior_output_file {};
 const char *cert_file = "cacert.pem";
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -33,7 +33,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -44,10 +44,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (obj.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P|%t) ERROR: Unable to initialize the "
-                           "POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%P|%t) ERROR: Unable to initialize the "
+                             "POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (obj.in ());
@@ -56,7 +58,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         root_poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       obj =
         orb->resolve_initial_references ("SecurityLevel3:SecurityCurrent");
@@ -65,10 +69,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         SecurityLevel3::SecurityCurrent::_narrow (obj.in ());
 
       if (CORBA::is_nil (security_current.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P|%t) ERROR: SecurityCurrent reference "
-                           "is nil.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%P|%t) ERROR: SecurityCurrent reference "
+                             "is nil.\n"),
+                            1);
+        }
 
       Foo_i *server_impl = 0;
 
@@ -89,7 +95,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Foo::Bar_var server2 =
         server_impl2._this ();
 
-      const CORBA::Boolean equivalent =
+      CORBA::Boolean const equivalent =
         server->_is_equivalent (server2.in ());
 
       if (equivalent)
@@ -107,14 +113,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // If the ior_output_file exists, output the ior to it
       if (ior_output_file != 0)
         {
-          FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-          if (output_file == 0)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+            ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+          if (!output_file)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Cannot open output file for writing IOR: %s",
                                ior_output_file),
                               1);
-          ACE_OS::fprintf (output_file, "%s", ior.in ());
-          ACE_OS::fclose (output_file);
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 
       poa_manager->activate ();
@@ -129,7 +135,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

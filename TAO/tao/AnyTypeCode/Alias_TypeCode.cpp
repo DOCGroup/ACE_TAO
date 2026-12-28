@@ -90,7 +90,7 @@ TAO::TypeCode::Alias<StringType,
   // base attributes (id and name).  Perform an equality comparison of
   // the content.
 
-  CORBA::TypeCode_var rhs_content_type = tc->content_type ();
+  CORBA::TypeCode_var const rhs_content_type = tc->content_type ();
 
   return
     Traits<StringType>::get_typecode (this->content_type_)->equal (
@@ -123,12 +123,12 @@ TAO::TypeCode::Alias<StringType,
     ACE_Dynamic_Service<TAO_TypeCodeFactory_Adapter>::instance (
         TAO_ORB_Core::typecodefactory_adapter_name ());
 
-  if (adapter == 0)
+  if (adapter == nullptr)
     {
       throw ::CORBA::INITIALIZE ();
     }
 
-  CORBA::TypeCode_var compact_content_type =
+  CORBA::TypeCode_var const compact_content_type =
     Traits<StringType>::get_typecode (
       this->content_type_)->get_compact_typecode ();
 

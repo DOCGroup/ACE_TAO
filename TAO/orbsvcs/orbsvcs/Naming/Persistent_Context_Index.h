@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Persistent_Context_Index.h
- *
+ *  @file Persistent_Context_Index.h
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_PERSISTENT_CONTEXT_INDEX_H
 #define TAO_PERSISTENT_CONTEXT_INDEX_H
@@ -47,21 +42,20 @@ class TAO_Persistent_Naming_Context_Factory;
 class TAO_Naming_Serv_Export TAO_Persistent_Context_Index
 {
 public:
-  // = Some typedefs for convenience.
+  /// @name Some aliases for convenience
+  /// @{
 
   /// Hash map in which we will store info about each Persistent Naming Context.
-  typedef ACE_Hash_Map_With_Allocator<TAO_Persistent_Index_ExtId,
-    TAO_Persistent_Index_IntId> CONTEXT_INDEX;
+  using CONTEXT_INDEX = ACE_Hash_Map_With_Allocator<TAO_Persistent_Index_ExtId,
+                                                     TAO_Persistent_Index_IntId>;
 
   /// Hash map used by Persistent Naming Context to keep its state.
-  typedef ACE_Hash_Map_With_Allocator<TAO_Persistent_ExtId,
-    TAO_Persistent_IntId> CONTEXT;
+  using CONTEXT = ACE_Hash_Map_With_Allocator<TAO_Persistent_ExtId,
+                                              TAO_Persistent_IntId>;
 
   /// Allocator we will be using to make the Naming Service persistent.
-  typedef ACE_Allocator_Adapter <ACE_Malloc <ACE_MMAP_MEMORY_POOL, TAO_SYNCH_MUTEX>
-  > ALLOCATOR;
+  using ALLOCATOR = ACE_Allocator_Adapter<ACE_Malloc<ACE_MMAP_MEMORY_POOL, TAO_SYNCH_MUTEX>>;
 
-  /// Constructor.
   TAO_Persistent_Context_Index (
     CORBA::ORB_ptr orb,
     PortableServer::POA_ptr poa,
@@ -69,17 +63,17 @@ public:
 
   /**
    * Create ACE_Allocator, open/create memory-mapped file with the
-   * specified file name/base address.  Find or allocate <index_>.
+   * specified file name/base address.  Find or allocate @c index_.
    * Return 0 on success or -1 on failure.
    */
-  int open (const ACE_TCHAR *file_name,
+  int open (ACE_TCHAR const *file_name,
             void * base_address = TAO_NAMING_BASE_ADDR);
 
   /**
-   * If <index_> contains no entries (i.e., was just created), create
+   * If @c index_ contains no entries (i.e., was just created), create
    * a root Persistent Naming Context servant with table of size
-   * <context_size>, and make an entry for it
-   * in the <index_>.  If <index_> contains entries, create a
+   * @c context_size, and make an entry for it
+   * in the @c index_.  If @c index_ contains entries, create a
    * Persistent Naming Context servant for each entry.  Return 0 on
    * success and -1 on failure.
    */
@@ -92,7 +86,7 @@ public:
    */
   TAO_Persistent_Naming_Context *create_naming_context_impl (
     PortableServer::POA_ptr poa,
-    const char *poa_id);
+    char const *poa_id);
 
   /**
    * Destructor.  The memory mapped file that was opened/created is
@@ -100,21 +94,29 @@ public:
    * Service until the next run.
    */
   ~TAO_Persistent_Context_Index ();
+  TAO_Persistent_Context_Index (TAO_Persistent_Context_Index const &) = delete;
+  TAO_Persistent_Context_Index (TAO_Persistent_Context_Index &&) = delete;
+  TAO_Persistent_Context_Index &operator= (TAO_Persistent_Context_Index const &) = delete;
+  TAO_Persistent_Context_Index &operator= (TAO_Persistent_Context_Index &&) = delete;
 
-  // = Methods for adding/removing entries.
+  /// @}
+  /// @name Methods for adding/removing entries
+  /// @{
 
   /**
-   * Create an entry for a Persistent Naming Context in <index_>,
-   * i.e., a context with @a poa_id, @A counter and @A hash_map has just
+   * Create an entry for a Persistent Naming Context in @c index_,
+   * i.e., a context with @a poa_id, @a counter and @a hash_map has just
    * been created, and is registering with us.
    */
-  int bind (const char *poa_id, ACE_UINT32 *&counter, CONTEXT *hash_map);
+  int bind (char const *poa_id, ACE_UINT32 *&counter, CONTEXT *hash_map);
 
   /// Remove an entry for the Persistent Naming Context with @a poa_id
-  /// from <index_> (i.e., this context has just been destroyed).
-  int unbind (const char *poa_id);
+  /// from @c index_ (i.e., this context has just been destroyed).
+  int unbind (char const *poa_id);
 
-  // = Accessors.
+  /// @}
+  /// @name Accessors
+  /// @{
 
   /// Return allocator.
   ACE_Allocator *allocator ();
@@ -126,20 +128,21 @@ public:
   /// deallocated by the user).
   CosNaming::NamingContext_ptr root_context ();
 
+  /// @}
 private:
-  /// Helper for the <init> method.  Iterates over <index_>, and
+  /// Helper for the @c init method.  Iterates over @c index_, and
   /// creates a servant for each entry.
   int recreate_all ();
 
-  /// Helper for the <open> method.
+  /// Helper for the @c open method.
   int create_index ();
 
-  /// Helper for <create_index> method: places hash table into an
+  /// Helper for @c create_index method: places hash table into an
   /// allocated space.
   int create_index_helper (void *buffer);
 
   /// Lock to prevent multiple threads from modifying entries in the
-  /// <index_> simultanneously.
+  /// @c index_ simultanneously.
   TAO_SYNCH_MUTEX lock_;
 
   /**
@@ -151,13 +154,14 @@ private:
 
   /// Hash map where we keep entries for all Persistent Naming
   /// Contexts.
-  CONTEXT_INDEX *index_;
+  /// Placement-constructed in mapped allocator memory; not separately deleted.
+  CONTEXT_INDEX *index_ {};
 
-  /// Name of the memory-mapped file used by <allocator_>.
-  const ACE_TCHAR *index_file_;
+  /// Name of the memory-mapped file used by @c allocator_.
+  ACE_TCHAR const *index_file_ {};
 
   /// Base address for the memory-mapped file.
-  void *base_address_;
+  void *base_address_ {};
 
   /// ORB. We use it for several object_to_string conversions, and
   /// keep it around for Persistent Naming Contexts' use.

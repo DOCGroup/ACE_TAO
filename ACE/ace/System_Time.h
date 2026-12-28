@@ -1,14 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    System_Time.h
- *
+ *  @file System_Time.h
  *  @author Prashant Jain
  *  @author Tim H. Harrison
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
 
 #ifndef ACE_SYSTEM_TIME_H
 #define ACE_SYSTEM_TIME_H
@@ -53,11 +48,12 @@ public:
    */
   enum Sync_Mode { Jump, Adjust };
 
-  /// Default constructor.
-  ACE_System_Time (const ACE_TCHAR *poolname = 0);
-
-  /// Default destructor.
+  ACE_System_Time (ACE_TCHAR const *poolname = nullptr);
   ~ACE_System_Time ();
+  ACE_System_Time (ACE_System_Time const &) = delete;
+  ACE_System_Time (ACE_System_Time &&) = delete;
+  ACE_System_Time &operator= (ACE_System_Time const &) = delete;
+  ACE_System_Time &operator= (ACE_System_Time &&) = delete;
 
   /// Get the local system time, i.e., the value returned by
   /// ACE_OS::time().
@@ -88,7 +84,7 @@ private:
   ACE_TCHAR poolname_[MAXPATHLEN + 1];
 
   /// Pointer to delta time kept in shared memory.
-  long * delta_time_;
+  long *delta_time_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

@@ -1,4 +1,5 @@
 #include "Manager.h"
+#include <memory>
 #include "Client_i.h"
 #include "testC.h"
 #include "ace/Get_Opt.h"
@@ -32,8 +33,8 @@ TAO_IOP::TAO_IOR_Manipulation_var iorm = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("a:k:b:l:c:sm"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("a:k:b:l:c:sm"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -67,19 +68,17 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "-b <iorfile2> -l <key2> "
                            "-c <output ior file>"
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
   return 0;
 }
 
-
 int
-ACE_TMAIN (int argc,
-      ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Manager manager;
+  Manager manager {};
 
   try
     {
@@ -88,9 +87,10 @@ ACE_TMAIN (int argc,
 
       // the command line arguments
       if (parse_args (argc, argv) == -1)
+      {
         return -1;
+      }
 
-      // Merge the different IORS
       manager.make_merged_iors ();
 
       if (merged_test)
@@ -108,7 +108,7 @@ ACE_TMAIN (int argc,
       Client_i client_imp (manager.orb ());
       return client_imp.init ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught");
       return -1;
@@ -131,16 +131,13 @@ Manager::init (int argc,
   this->orb_ = CORBA::ORB_init (argc, argv);
 
   // Obtain the RootPOA.
-  CORBA::Object_var obj_var =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const obj_var = this->orb_->resolve_initial_references ("RootPOA");
 
   // Get the POA_var object from Object_var.
-  PortableServer::POA_var root_poa_var =
-    PortableServer::POA::_narrow (obj_var.in ());
+  PortableServer::POA_var const root_poa_var = PortableServer::POA::_narrow (obj_var.in ());
 
   // Get the POAManager of the RootPOA.
-  PortableServer::POAManager_var poa_manager_var =
-    root_poa_var->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager_var = root_poa_var->the_POAManager ();
 
   poa_manager_var->activate ();
 }
@@ -161,15 +158,13 @@ Manager::make_merged_iors ()
       // Get an object reference for the ORBs IORManipultion object!
       CORBA::Object_var IORM =
         this->orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION,
-                                              0);
+                                                nullptr);
 
       iorm =
         TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in());
 
-
-      // Create the list
       TAO_IOP::TAO_IOR_Manipulation::IORList iors (2);
-      iors.length(2);
+      iors.length (2);
       iors [0] = CORBA::Object::_duplicate (object_primary.in ());
       iors [1] = CORBA::Object::_duplicate (object_secondary.in ());
 
@@ -197,7 +192,7 @@ Manager::set_properties ()
   ft_tag_component.component_version.minor = (CORBA::Octet) 0;
 
   // Domain id
-  const char *id = "iogr_testing";
+  char const *id = "iogr_testing";
   ft_tag_component.group_domain_id = id;
 
   // Object group id
@@ -248,19 +243,18 @@ int
 Manager::write_to_file ()
 {
   //
-  CORBA::String_var iorref =
-    this->orb_->object_to_string (this->merged_set_.in ());
+  CORBA::String_var const iorref = this->orb_->object_to_string (this->merged_set_.in ());
 
   if (ior_output_file != 0)
     {
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+        ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+      if (!output_file)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file for writing IOR: %s",
                            ior_output_file),
                           1);
-      ACE_OS::fprintf (output_file, "%s", iorref.in ());
-      ACE_OS::fclose (output_file);
+      ACE_OS::fprintf (output_file.get (), "%s", iorref.in ());
     }
 
   return 0;
@@ -277,7 +271,7 @@ Client_i::Client_i (CORBA::ORB_ptr orb)
 {
 }
 
-int run_remote_test (Simple_Server_ptr server, const ACE_TCHAR* execute_key)
+int run_remote_test (Simple_Server_ptr server, ACE_TCHAR const* execute_key)
 {
   char expected[1024], received[1024];
   if (execute_key)
@@ -297,8 +291,7 @@ int run_remote_test (Simple_Server_ptr server, const ACE_TCHAR* execute_key)
   try
     {
       // Make a remote call
-      CORBA::String_var s =
-          server->remote_call ();
+      CORBA::String_var const s = server->remote_call ();
 
       if (!s.in())
         {
@@ -309,17 +302,17 @@ int run_remote_test (Simple_Server_ptr server, const ACE_TCHAR* execute_key)
           ACE_OS::strcpy (received, s.in());
         }
     }
-  catch (const CORBA::TRANSIENT&)
+  catch (CORBA::TRANSIENT const &)
     {
       ACE_OS::strcpy (received, "CORBA::TRANSIENT");
     }
-  catch (const CORBA::COMM_FAILURE&)
+  catch (CORBA::COMM_FAILURE const &)
     {
       ACE_OS::strcpy (received, "CORBA::COMM_FAILURE");
     }
 
   ACE_DEBUG ((LM_DEBUG,
-               ACE_TEXT("CLIENT> REMOTE   expected: '%C'"),
+               ACE_TEXT ("CLIENT> REMOTE   expected: '%C'"),
                expected));
 
   if (ACE_OS::strcmp (expected, received))
@@ -329,14 +322,14 @@ int run_remote_test (Simple_Server_ptr server, const ACE_TCHAR* execute_key)
               ACE_TEXT ("CLIENT>          received: '%C'\n"),
               received));
       return -1;
-  }
+    }
 
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT("... OK\n")));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("... OK\n")));
   return 0;
 }
 
 int run_abort_test (Simple_Server_ptr server,
-            const ACE_TCHAR* request_key, const ACE_TCHAR* execute_key)
+            ACE_TCHAR const *request_key, ACE_TCHAR const *execute_key)
 {
   char expected[1024], received[1024];
   if (execute_key)
@@ -356,7 +349,7 @@ int run_abort_test (Simple_Server_ptr server,
 
   try
     {
-      CORBA::String_var s = server->abort (ACE_TEXT_ALWAYS_CHAR (request_key));
+      CORBA::String_var const s = server->abort (ACE_TEXT_ALWAYS_CHAR (request_key));
 
       if (!s.in())
         {
@@ -367,17 +360,17 @@ int run_abort_test (Simple_Server_ptr server,
           ACE_OS::strcpy (received, s.in());
         }
     }
-  catch (const CORBA::TRANSIENT&)
+  catch (CORBA::TRANSIENT const &)
     {
       ACE_OS::strcpy (received, "CORBA::TRANSIENT");
     }
-  catch (const CORBA::COMM_FAILURE&)
+  catch (CORBA::COMM_FAILURE const &)
     {
       ACE_OS::strcpy (received, "CORBA::COMM_FAILURE");
     }
 
   ACE_DEBUG ((LM_DEBUG,
-          ACE_TEXT("CLIENT> ABORT    expected: '%C'"),
+          ACE_TEXT ("CLIENT> ABORT    expected: '%C'"),
                expected));
   if (ACE_OS::strcmp (expected, received))
     {
@@ -388,12 +381,11 @@ int run_abort_test (Simple_Server_ptr server,
       return -1;
     }
 
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT("... OK\n")));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("... OK\n")));
   return 0;
 }
 
-int run_shutdown_test (Simple_Server_ptr server,
-            const ACE_TCHAR* request_key, const ACE_TCHAR* execute_key)
+int run_shutdown_test (Simple_Server_ptr server, ACE_TCHAR const *request_key, ACE_TCHAR const *execute_key)
 {
   char expected[1024], received[1024];
   if (execute_key)
@@ -409,7 +401,7 @@ int run_shutdown_test (Simple_Server_ptr server,
 
   try
     {
-      CORBA::String_var s = server->shutdown (ACE_TEXT_ALWAYS_CHAR (request_key));
+      CORBA::String_var const s = server->shutdown (ACE_TEXT_ALWAYS_CHAR (request_key));
 
       if (!s.in())
         {
@@ -420,13 +412,13 @@ int run_shutdown_test (Simple_Server_ptr server,
           ACE_OS::strcpy (received, s.in());
         }
     }
-  catch (const CORBA::TRANSIENT&)
+  catch (CORBA::TRANSIENT const &)
     {
       ACE_OS::strcpy (received, "CORBA::TRANSIENT");
     }
 
   ACE_DEBUG ((LM_DEBUG,
-          ACE_TEXT("CLIENT> SHUTDOWN expected: '%C'"),
+          ACE_TEXT ("CLIENT> SHUTDOWN expected: '%C'"),
                expected));
   if (ACE_OS::strcmp (expected, received))
     {
@@ -437,7 +429,7 @@ int run_shutdown_test (Simple_Server_ptr server,
       return -1;
     }
 
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT("... OK\n")));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("... OK\n")));
   return 0;
 }
 
@@ -461,13 +453,13 @@ int run_full_abort_test (Simple_Server_ptr server)
       return rv;
     }
 
-  rv = run_abort_test (server, first_key, 0);
+  rv = run_abort_test (server, first_key, nullptr);
   if (rv)
     {
       return rv;
     }
 
-  rv = run_remote_test (server, 0);
+  rv = run_remote_test (server, nullptr);
   if (rv)
     {
       return rv;
@@ -502,7 +494,7 @@ int run_full_shutdown_test (Simple_Server_ptr server)
       return rv;
     }
 
-  rv = run_remote_test (server, 0);
+  rv = run_remote_test (server, nullptr);
   if (rv)
     {
       return rv;
@@ -537,12 +529,10 @@ Client_i::init ()
   ACE_TCHAR **argv = 0;
   this->orb_ = CORBA::ORB_init (argc, argv);
 
-  CORBA::Object_var object =
-    this->orb_->string_to_object (data);
+  CORBA::Object_var const object = this->orb_->string_to_object (data);
 
   // Combined IOR stuff
-  Simple_Server_var server =
-    Simple_Server::_narrow (object.in ());
+  Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
   if (CORBA::is_nil (server.in ()))
     {
@@ -560,7 +550,7 @@ Client_i::init ()
         }
       else
         {
-          rv = run_abort_test (server.in(), first_key, 0);
+          rv = run_abort_test (server.in(), first_key, nullptr);
         }
 
       if (!rv)

@@ -1,8 +1,6 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/Monitor_Control_Action.h"
-
 #include "ace/Monitor_Control/Monitor_Control.h"
-
 #include "examples/Monitor/MC_Test_Utilities.h"
 
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
@@ -14,7 +12,7 @@ using namespace ACE_VERSIONED_NAMESPACE_NAME::ACE::Monitor_Control;
 
 class Trigger8k : public Control_Action
 {
-  virtual void execute (const char* /* command */)
+  void execute (char const * /* command */) override
   {
     ACE_DEBUG ((LM_DEBUG, "Total bytes received is above 8k\n"));
   }
@@ -22,7 +20,7 @@ class Trigger8k : public Control_Action
 
 class Trigger16k : public Control_Action
 {
-  virtual void execute (const char* /* command */)
+  void execute (char const * /* command */) override
   {
     ACE_DEBUG ((LM_DEBUG, "Total bytes received is above 16k\n"));
   }
@@ -34,21 +32,20 @@ class Trigger16k : public Control_Action
 class Monitor_Checker : public ACE_Task_Base
 {
 public:
-  int svc ()
+  int svc () override
   {
     /// Get an instance of the MC service singleton.
-    MC_ADMINMANAGER* mgr =
-      ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+    MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
     /// Call on the administrator class to look up the desired monitors.
     Monitor_Base *bytes_monitor =
       mgr->admin ().monitor_point ("OS/Network/BytesReceived");
 
-    if (bytes_monitor != 0)
+    if (bytes_monitor != nullptr)
       {
         /// Query the monitor for its data every 2 seconds, and call the
         /// appropriate display function.
-        for (int i = 0; i < 10; ++i)
+        for (int i {}; i < 10; ++i)
           {
             ACE_OS::sleep (2);
 
@@ -67,23 +64,22 @@ public:
 #endif /* ACE_HAS_MONITOR_FRAMEWORK==1 */
 
 int
-ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
+ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */[])
 {
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
-
   /// Set the timer for # of threads check at 2 sec.
   Monitor_Base *bytes_monitor =
-    create_os_monitor<BYTES_RECEIVED_MONITOR> (0, ACE_Time_Value (2));
+    create_os_monitor<BYTES_RECEIVED_MONITOR> (nullptr, ACE_Time_Value (2));
 
   /// Add two constraints, each with its own triggered action.
 
   Trigger8k *trigger8k = new Trigger8k;
-  long id8 = bytes_monitor->add_constraint ("value > 8192", trigger8k);
+  long const id8 = bytes_monitor->add_constraint ("value > 8192", trigger8k);
 
   ACE_DEBUG ((LM_DEBUG, "trigger8k id = %d\n", id8));
 
   Trigger16k *trigger16k = new Trigger16k;
-  long id16 = bytes_monitor->add_constraint ("value > 16384", trigger16k);
+  long const id16 = bytes_monitor->add_constraint ("value > 16384", trigger16k);
 
   ACE_DEBUG ((LM_DEBUG, "trigger16k id = %d\n", id16));
 
@@ -102,7 +98,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
   /// Run the monitor checker in a separate thread. This class will
   /// fetch the monitor's value directly, and its output will be
   /// separate from the output from triggered actions.
-  Monitor_Checker monitor_checker;
+  Monitor_Checker monitor_checker {};
   monitor_checker.activate ();
 
   ACE_OS::sleep (20);

@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   ECG_Reactive_ConsumerEC_Control.h
- *
+ *  @file ECG_Reactive_ConsumerEC_Control.h
  *  @author Johnny Willemsen (jwillemsen@remedy.nl)
  */
 
@@ -40,12 +37,11 @@ class TAO_RTEvent_Serv_Export TAO_ECG_Reactive_ConsumerEC_Control_Adapter
   : public ACE_Event_Handler
 {
 public:
-  /// Constructor
   TAO_ECG_Reactive_ConsumerEC_Control_Adapter (TAO_ECG_Reactive_ConsumerEC_Control *adaptee);
 
-  // = Documented in ACE_Event_Handler.
-  virtual int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg = 0);
+  // Documented in ACE_Event_Handler.
+  int handle_timeout (ACE_Time_Value const &tv,
+                      void const *arg = nullptr) override;
 
 private:
   /// The adapted object
@@ -66,24 +62,21 @@ class TAO_RTEvent_Serv_Export TAO_ECG_Reactive_ConsumerEC_Control
 public:
   /// Constructor.  It does not assume ownership of the @a event_channel
   /// parameter.
-  TAO_ECG_Reactive_ConsumerEC_Control (const ACE_Time_Value &rate,
-                                       const ACE_Time_Value &timeout,
+  TAO_ECG_Reactive_ConsumerEC_Control (ACE_Time_Value const &rate,
+                                       ACE_Time_Value const &timeout,
                                        TAO_EC_Gateway_IIOP* gateway,
                                        CORBA::ORB_ptr orb);
-
-  /// Destructor.
-  virtual ~TAO_ECG_Reactive_ConsumerEC_Control ();
+  virtual ~TAO_ECG_Reactive_ConsumerEC_Control () override;
 
   /// Receive the timeout from the adapter
-  void handle_timeout (const ACE_Time_Value &tv,
-                       const void* arg);
+  void handle_timeout (ACE_Time_Value const &tv, void const *arg);
 
   // = Documented in TAO_EC_ConsumerControl
-  virtual int activate ();
-  virtual int shutdown ();
-  virtual void event_channel_not_exist (TAO_EC_Gateway_IIOP *gateway);
-  virtual void system_exception (TAO_EC_Gateway_IIOP *gateway,
-                                 CORBA::SystemException &);
+  virtual int activate () override;
+  virtual int shutdown () override;
+  virtual void event_channel_not_exist (TAO_EC_Gateway_IIOP *gateway) override;
+  void system_exception (TAO_EC_Gateway_IIOP *gateway,
+                         CORBA::SystemException &) override;
 
 private:
   /// Check if the consumers still exists.  It is a helper method for

@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_utmpx.h
- *
- *  user accounting database definitions
- *
+ *  @file os_utmpx.h
+ *  @brief user accounting database definitions
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_UTMPX_H
 #define ACE_OS_INCLUDE_OS_UTMPX_H

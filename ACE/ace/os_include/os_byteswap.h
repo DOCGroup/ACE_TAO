@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_byteswap.h
- *
- *  Byteswap methods
- *
+ *  @file os_byteswap.h
+ *  @brief Byteswap methods
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_BYTESWAP_H
 #define ACE_OS_INCLUDE_OS_BYTESWAP_H

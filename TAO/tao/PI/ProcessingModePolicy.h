@@ -1,11 +1,7 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   ProcessingModePolicy.h
- *
+ *  @file ProcessingModePolicy.h
  *  @author Tim Bradley (bradley_t@ociweb.com)
  */
-//=============================================================================
 
 #ifndef TAO_PROCESSING_MODE_POLICY_H
 #define TAO_PROCESSING_MODE_POLICY_H
@@ -41,16 +37,15 @@ class TAO_PI_Export TAO_ProcessingModePolicy
     public ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   TAO_ProcessingModePolicy (PortableInterceptor::ProcessingMode mode);
 
-  virtual PortableInterceptor::ProcessingMode processing_mode ();
+  PortableInterceptor::ProcessingMode processing_mode () override;
 
-  virtual CORBA::PolicyType policy_type ();
+  CORBA::PolicyType policy_type () override;
 
-  virtual CORBA::Policy_ptr copy ();
+  CORBA::Policy_ptr copy () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
 private:
   /// The attribute

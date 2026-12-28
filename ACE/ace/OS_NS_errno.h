@@ -1,14 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   OS_NS_errno.h
- *
+ *  @file OS_NS_errno.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...
  */
-//=============================================================================
 
 #ifndef ACE_OS_NS_ERRNO_H
 # define ACE_OS_NS_ERRNO_H
@@ -47,7 +42,6 @@ namespace ACE_OS {
 #ifdef ACE_MQX
   int mqx_error_to_errno(int mqx_error);
 #endif
-
 } /* namespace ACE_OS */
 
 #if !defined (ACE_ERRNO_TYPE)

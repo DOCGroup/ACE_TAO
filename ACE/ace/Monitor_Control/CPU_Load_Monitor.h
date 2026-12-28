@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file CPU_Load_Monitor.h
- *
  * @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef CPU_LOAD_MONITOR_H
 #define CPU_LOAD_MONITOR_H
@@ -45,17 +40,17 @@ namespace ACE
 #endif
     {
     public:
-      CPU_Load_Monitor (const char* name);
+      CPU_Load_Monitor (char const* name);
 
       /// Implementation of the pure virtual method.
-      virtual void update ();
+      void update () override;
 
       /// Stores the default name, used if none is supplied by the user.
-      static const char* default_name ();
+      static char const* default_name ();
 
     private:
       /// Overridden reset, calls platform-specific reset.
-      virtual void clear_i ();
+      void clear_i () override;
 
       /// Common code to the constructor and to clear_i().
       void init ();
@@ -70,15 +65,14 @@ namespace ACE
 
       /// Linux implementation
 #if defined (ACE_LINUX)
-      unsigned long user_;
-      unsigned long wait_;
-      unsigned long kernel_;
-      unsigned long idle_;
-      unsigned long prev_idle_;
-      double prev_total_;
+      unsigned long user_ {};
+      unsigned long wait_ {};
+      unsigned long kernel_ {};
+      unsigned long idle_ {};
+      unsigned long prev_idle_ {};
+      double prev_total_ {};
 #endif
 #if defined (ACE_LINUX)
-      FILE *file_ptr_;
       char buf_[1024];
 #endif
     };

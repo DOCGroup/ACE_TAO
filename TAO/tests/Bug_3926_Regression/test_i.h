@@ -1,15 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file test_i.h
  *
- * Implementation header for the "test" IDL interface for the
+ * @brief Implementation header for the "test" IDL interface for the
  * PortableInterceptor::ForwardRequest test.
  *
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef TEST_I_H
 #define TEST_I_H
@@ -26,25 +22,27 @@
 class test_i : public virtual POA_hello::GoodDay
 {
 public:
-  /// Constructor.
   test_i (CORBA::Short num,
           CORBA::ORB_ptr orb);
+  test_i (test_i const &) = delete;
+  test_i (test_i &&) = delete;
+  test_i &operator= (test_i const &) = delete;
+  test_i &operator= (test_i &&) = delete;
 
-  /// Destructor.
-  ~test_i ();
+  ~test_i () override = default;
 
   /// Return the number assigned to this object.
-  virtual CORBA::Short number ();
+  CORBA::Short number () override;
 
   /// Shutdown the ORB.
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   /// The number assigned to this object.
-  CORBA::Short number_;
+  CORBA::Short number_ {};
 
   /// Pseudo-reference to the ORB.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #endif  /* TEST_I_H */

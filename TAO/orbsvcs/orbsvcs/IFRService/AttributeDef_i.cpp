@@ -4,6 +4,7 @@
 #include "orbsvcs/IFRService/ExceptionDef_i.h"
 #include "orbsvcs/IFRService/IFR_Service_Utils.h"
 #include "ace/SString.h"
+#include <deque>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -13,9 +14,7 @@ TAO_AttributeDef_i::TAO_AttributeDef_i (TAO_Repository_i *repo)
 {
 }
 
-TAO_AttributeDef_i::~TAO_AttributeDef_i ()
-{
-}
+TAO_AttributeDef_i::~TAO_AttributeDef_i () = default;
 
 CORBA::DefinitionKind
 TAO_AttributeDef_i::def_kind ()
@@ -26,7 +25,7 @@ TAO_AttributeDef_i::def_kind ()
 CORBA::Contained::Description *
 TAO_AttributeDef_i::describe ()
 {
-  TAO_IFR_READ_GUARD_RETURN (0);
+  TAO_IFR_READ_GUARD_RETURN (nullptr);
 
   this->update_key ();
 
@@ -36,7 +35,7 @@ TAO_AttributeDef_i::describe ()
 CORBA::Contained::Description *
 TAO_AttributeDef_i::describe_i ()
 {
-  CORBA::Contained::Description *desc_ptr = 0;
+  CORBA::Contained::Description *desc_ptr {};
   ACE_NEW_THROW_EX (desc_ptr,
                     CORBA::Contained::Description,
                     CORBA::NO_MEMORY ());
@@ -45,7 +44,7 @@ TAO_AttributeDef_i::describe_i ()
 
   retval->kind = CORBA::dk_Attribute;
 
-  CORBA::AttributeDescription *ad = 0;
+  CORBA::AttributeDescription *ad {};
   ACE_NEW_RETURN (ad,
                   CORBA::AttributeDescription,
                   0);
@@ -193,7 +192,7 @@ TAO_AttributeDef_i::make_description (
 CORBA::ExceptionDefSeq *
 TAO_AttributeDef_i::get_exceptions ()
 {
-  ACE_Unbounded_Queue<ACE_TString> path_queue;
+  std::deque<ACE_TString> path_queue;
   int index = 0;
   ACE_Configuration::VALUETYPE type;
   ACE_TString field_name;
@@ -202,7 +201,7 @@ TAO_AttributeDef_i::get_exceptions ()
   int status =
     this->repo_->config ()->open_section (this->section_key_,
                                           ACE_TEXT("get_excepts"),
-                                          0,
+                                          false,
                                           get_excepts_key);
 
   // This section may not have been created.
@@ -226,18 +225,18 @@ TAO_AttributeDef_i::get_exceptions ()
             this->repo_->config ()->expand_path (this->repo_->root_key (),
                                                  get_except_path,
                                                  dummy,
-                                                 0);
+                                                 false);
 
           if (status == 0)
             {
-              path_queue.enqueue_tail (get_except_path);
+              path_queue.push_back (get_except_path);
             }
         }
     }
 
   CORBA::ULong size = static_cast<CORBA::ULong> (path_queue.size ());
 
-  CORBA::ExceptionDefSeq *get_ed_seq = 0;
+  CORBA::ExceptionDefSeq *get_ed_seq {};
   ACE_NEW_THROW_EX (get_ed_seq,
                     CORBA::ExceptionDefSeq (size),
                     CORBA::NO_MEMORY ());
@@ -245,10 +244,11 @@ TAO_AttributeDef_i::get_exceptions ()
   get_ed_seq->length (size);
   CORBA::ExceptionDefSeq_var retval = get_ed_seq;
 
-  for (CORBA::ULong i = 0; i < size; ++i)
+  for (CORBA::ULong i {}; i < size; ++i)
     {
       ACE_TString path;
-      path_queue.dequeue_head (path);
+      path = path_queue.front ();
+      path_queue.pop_front ();
 
       CORBA::Object_var obj =
         TAO_IFR_Service_Utils::create_objref (CORBA::dk_Exception,
@@ -264,7 +264,7 @@ TAO_AttributeDef_i::get_exceptions ()
 CORBA::ExceptionDefSeq *
 TAO_AttributeDef_i::put_exceptions ()
 {
-  ACE_Unbounded_Queue<ACE_TString> path_queue;
+  std::deque<ACE_TString> path_queue;
   int index = 0;
   ACE_Configuration::VALUETYPE type;
   ACE_TString field_name;
@@ -273,7 +273,7 @@ TAO_AttributeDef_i::put_exceptions ()
   int status =
     this->repo_->config ()->open_section (this->section_key_,
                                           ACE_TEXT("put_excepts"),
-                                          0,
+                                          false,
                                           put_excepts_key);
 
   // This section may not have been created.
@@ -297,18 +297,18 @@ TAO_AttributeDef_i::put_exceptions ()
             this->repo_->config ()->expand_path (this->repo_->root_key (),
                                                  put_except_path,
                                                  dummy,
-                                                 0);
+                                                 false);
 
           if (status == 0)
             {
-              path_queue.enqueue_tail (put_except_path);
+              path_queue.push_back (put_except_path);
             }
         }
     }
 
   CORBA::ULong size = static_cast<CORBA::ULong> (path_queue.size ());
 
-  CORBA::ExceptionDefSeq *put_ed_seq = 0;
+  CORBA::ExceptionDefSeq *put_ed_seq {};
   ACE_NEW_THROW_EX (put_ed_seq,
                     CORBA::ExceptionDefSeq (size),
                     CORBA::NO_MEMORY ());
@@ -316,10 +316,11 @@ TAO_AttributeDef_i::put_exceptions ()
   put_ed_seq->length (size);
   CORBA::ExceptionDefSeq_var retval = put_ed_seq;
 
-  for (CORBA::ULong i = 0; i < size; ++i)
+  for (CORBA::ULong i {}; i < size; ++i)
     {
       ACE_TString path;
-      path_queue.dequeue_head (path);
+      path = path_queue.front ();
+      path_queue.pop_front ();
 
       CORBA::Object_var obj =
         TAO_IFR_Service_Utils::create_objref (CORBA::dk_Exception,

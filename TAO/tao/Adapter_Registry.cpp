@@ -121,7 +121,7 @@ TAO_Adapter_Registry::dispatch (TAO::ObjectKey &key,
 
 CORBA::Object_ptr
 TAO_Adapter_Registry::create_collocated_object (TAO_Stub *stub,
-                                                const TAO_MProfile &mprofile)
+                                                TAO_MProfile const &mprofile)
 {
   for (size_t i = 0; i != this->adapters_count_; ++i)
     {
@@ -167,7 +167,7 @@ TAO_Adapter_Registry::initialize_collocated_object (TAO_Stub *stub)
 }
 
 TAO_Adapter *
-TAO_Adapter_Registry::find_adapter (const char *name) const
+TAO_Adapter_Registry::find_adapter (char const *name) const
 {
   for (TAO_Adapter **i = this->adapters_;
        i != this->adapters_ + this->adapters_count_;

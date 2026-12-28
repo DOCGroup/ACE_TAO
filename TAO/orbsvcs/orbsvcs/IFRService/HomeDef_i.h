@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    HomeDef_i.h
- *
- *  HomeDef servant class.
- *
+ *  @file HomeDef_i.h
+ *  @brief HomeDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_HOMEDEF_I_H
 #define TAO_HOMEDEF_I_H
@@ -29,44 +21,36 @@
 #pragma warning(disable:4250)
 #endif /* _MSC_VER */
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+/// Represents a home definition containing factory and finder declarations.
 class TAO_IFRService_Export TAO_HomeDef_i
   : public virtual TAO_ExtInterfaceDef_i
 {
-  // = TITLE
-  //    HomTAO_HomeDef_ieDef_i
-  //
-  // = DESCRIPTION
-  //    Represents a home definition, containing factory and finder.
-  //
 public:
-  /// Constructor
-  TAO_HomeDef_i (TAO_Repository_i *repo);
+  explicit TAO_HomeDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_HomeDef_i ();
+  ~TAO_HomeDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 
   /// Remove the repository entry.
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual void destroy_i ();
-
-  /// From Contained_i's pure virtual function.
-  virtual CORBA::Contained::Description *describe ();
+  void destroy_i () override;
 
   /// From Contained_i's pure virtual function.
-  virtual CORBA::Contained::Description *describe_i ();
+  CORBA::Contained::Description *describe () override;
+
+  /// From Contained_i's pure virtual function.
+  CORBA::Contained::Description *describe_i () override;
 
   /// From IDLType_i's pure virtual function.
-  virtual CORBA::TypeCode_ptr type ();
+  CORBA::TypeCode_ptr type () override;
 
   /// From IDLType_i's pure virtual function.
-  virtual CORBA::TypeCode_ptr type_i ();
+  CORBA::TypeCode_ptr type_i () override;
 
   virtual CORBA::ComponentIR::HomeDef_ptr base_home ();
 
@@ -81,10 +65,10 @@ public:
   CORBA::InterfaceDefSeq *supported_interfaces_i ();
 
   virtual void supported_interfaces (
-      const CORBA::InterfaceDefSeq &supported_interfaces);
+      CORBA::InterfaceDefSeq const &supported_interfaces);
 
   void supported_interfaces_i (
-      const CORBA::InterfaceDefSeq &supported_interfaces);
+      CORBA::InterfaceDefSeq const &supported_interfaces);
 
   virtual CORBA::ComponentIR::ComponentDef_ptr managed_component ();
 
@@ -105,75 +89,75 @@ public:
   void primary_key_i (CORBA::ValueDef_ptr primary_key);
 
   virtual CORBA::ComponentIR::FactoryDef_ptr create_factory (
-      const char *id,
-      const char *name,
-      const char *version,
-      const CORBA::ParDescriptionSeq &params,
-      const CORBA::ExceptionDefSeq &exceptions);
+      char const *id,
+      char const *name,
+      char const *version,
+      CORBA::ParDescriptionSeq const &params,
+      CORBA::ExceptionDefSeq const &exceptions);
 
   CORBA::ComponentIR::FactoryDef_ptr create_factory_i (
-      const char *id,
-      const char *name,
-      const char *version,
-      const CORBA::ParDescriptionSeq &params,
-      const CORBA::ExceptionDefSeq &exceptions);
+      char const *id,
+      char const *name,
+      char const *version,
+      CORBA::ParDescriptionSeq const &params,
+      CORBA::ExceptionDefSeq const &exceptions);
 
   virtual CORBA::ComponentIR::FinderDef_ptr create_finder (
-      const char *id,
-      const char *name,
-      const char *version,
-      const CORBA::ParDescriptionSeq &params,
-      const CORBA::ExceptionDefSeq &exceptions);
+      char const *id,
+      char const *name,
+      char const *version,
+      CORBA::ParDescriptionSeq const &params,
+      CORBA::ExceptionDefSeq const &exceptions);
 
   CORBA::ComponentIR::FinderDef_ptr create_finder_i (
-      const char *id,
-      const char *name,
-      const char *version,
-      const CORBA::ParDescriptionSeq &params,
-      const CORBA::ExceptionDefSeq &exceptions);
+      char const *id,
+      char const *name,
+      char const *version,
+      CORBA::ParDescriptionSeq const &params,
+      CORBA::ExceptionDefSeq const &exceptions);
 
 private:
-  // Common code for create_factory_i and create_finder_i.
+  /// Shared implementation for create_factory_i and create_finder_i.
   CORBA::Object_ptr create_common (
       CORBA::DefinitionKind created_kind,
-      const char *id,
-      const char *name,
-      const char *version,
-      const char *sub_section,
-      const CORBA::ParDescriptionSeq &params,
-      const CORBA::ExceptionDefSeq &exceptions);
+      char const *id,
+      char const *name,
+      char const *version,
+      char const *sub_section,
+      CORBA::ParDescriptionSeq const &params,
+      CORBA::ExceptionDefSeq const &exceptions);
 
   void fill_op_desc_seq (ACE_Configuration_Section_Key &key,
                          CORBA::OpDescriptionSeq &ods,
-                         const char *sub_section);
+                         char const *sub_section);
 
   void fill_op_desc (ACE_Configuration_Section_Key &key,
                      CORBA::OperationDescription &od,
-                     const char *sub_section);
+                     char const *sub_section);
 
   void fill_param_desc_seq (ACE_Configuration_Section_Key &key,
                             CORBA::ParDescriptionSeq &pds,
-                            const char *sub_section);
+                            char const *sub_section);
 
   void fill_param_desc (ACE_Configuration_Section_Key &key,
                         CORBA::ParameterDescription &pd,
-                        const char *sub_section);
+                        char const *sub_section);
 
   void fill_exc_desc_seq (ACE_Configuration_Section_Key &key,
                           CORBA::ExcDescriptionSeq &eds,
-                          const char *sub_section);
+                          char const *sub_section);
 
   void fill_exc_desc (ACE_Configuration_Section_Key &key,
                       CORBA::ExceptionDescription &ed,
-                      const char *sub_section);
+                      char const *sub_section);
 
   void fill_attr_desc_seq (ACE_Configuration_Section_Key &key,
                            CORBA::ExtAttrDescriptionSeq &eads,
-                           const char *sub_section);
+                           char const *sub_section);
 
   void fill_attr_desc (ACE_Configuration_Section_Key &key,
                        CORBA::ExtAttributeDescription &ead,
-                       const char *sub_section);
+                       char const *sub_section);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

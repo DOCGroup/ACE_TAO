@@ -10,48 +10,54 @@
 #include "ace/Service_Config.h"
 #include "ace/Truncate.h"
 
-
 #if defined (ACE_HAS_THREADS)
 
 // Global thread manager.
 static ACE_Thread_Manager thr_mgr;
 
 // Make the queue be capable of being *very* large.
-static const long max_queue = LONG_MAX;
+static constexpr long max_queue = LONG_MAX;
 
 // The consumer dequeues a message from the ACE_Message_Queue, writes
 // the message to the stderr stream, and deletes the message.  The
 // producer sends a 0-sized message to inform the consumer to stop
 // reading and exit.
 
-static void *
-consumer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
+static ACE_THR_FUNC_RETURN
+consumer (void *arg)
 {
+  ACE_Message_Queue<ACE_MT_SYNCH> * const msg_queue = static_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (arg);
   // Keep looping, reading a message out of the queue, until we
   // timeout or get a message with a length == 0, which signals us to
   // quit.
 
   for (;;)
     {
-      ACE_Message_Block *mb = 0;
+      ACE_Message_Block *mb {};
 
       if (msg_queue->dequeue_head (mb) == -1)
+      {
         break;
+      }
 
-      int length = ACE_Utils::truncate_cast<int> (mb->length ());
+      int const length = ACE_Utils::truncate_cast<int> (mb->length ());
 
       if (length > 0)
-        ACE_OS::puts (mb->rd_ptr ());
+        {
+          ACE_OS::puts (mb->rd_ptr ());
+        }
 
       // Free up the buffer memory and the Message_Block.
       ACE_Allocator::instance ()->free (mb->rd_ptr ());
       mb->release ();
 
       if (length == 0)
+      {
         break;
+      }
     }
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // The producer reads data from the stdin stream, creates a message,
@@ -60,9 +66,10 @@ consumer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
 // there is no more data to read.  The consumer uses this as a flag to
 // know when to exit.
 
-static void *
-producer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
+static ACE_THR_FUNC_RETURN
+producer (void *arg)
 {
+  ACE_Message_Queue<ACE_MT_SYNCH> * const msg_queue = static_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (arg);
   ACE_Read_Buffer rb (ACE_STDIN);
 
   // Keep reading stdin, until we reach EOF.
@@ -72,17 +79,19 @@ producer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
       // Allocate a new buffer.
       char *buffer = rb.read ('\n');
 
-      ACE_Message_Block *mb = 0;
+      ACE_Message_Block *mb {};
 
-      if (buffer == 0)
+      if (buffer == nullptr)
         {
           // Send a 0-sized shutdown message to the other thread and
           // exit.
 
-          ACE_NEW_RETURN (mb, ACE_Message_Block ((size_t) 0), 0);
+          ACE_NEW_RETURN (mb, ACE_Message_Block ((size_t) 0), ACE_THR_FUNC_RETURN_NULL);
 
           if (msg_queue->enqueue_tail (mb) == -1)
+          {
             ACE_ERROR ((LM_ERROR, "(%t) %p\n", "put_next"));
+          }
           break;
         }
 
@@ -92,11 +101,8 @@ producer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
           // Allocate a new message, but have it "borrow" its memory
           // from the buffer.
           ACE_NEW_RETURN (mb,
-                          ACE_Message_Block (rb.size (),
-                          ACE_Message_Block::MB_DATA,
-                          0,
-                          buffer),
-                          0);
+                          ACE_Message_Block (rb.size (), ACE_Message_Block::MB_DATA, nullptr, buffer),
+                          ACE_THR_FUNC_RETURN_NULL);
           mb->msg_priority (ACE_Utils::truncate_cast<unsigned long> (rb.size ()));
           mb->wr_ptr (rb.size ());
 
@@ -106,7 +112,9 @@ producer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
 
           // Enqueue in priority order.
           if (msg_queue->enqueue_prio (mb) == -1)
+          {
             ACE_ERROR ((LM_ERROR, "(%t) %p\n", "put_next"));
+          }
         }
     }
 
@@ -114,7 +122,7 @@ producer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
   // the size of the lines!).
   consumer (msg_queue);
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Spawn off one thread that copies stdin to stdout in order of the
@@ -126,9 +134,10 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   // Message queue.
   ACE_Message_Queue<ACE_MT_SYNCH> msg_queue (max_queue);
 
-  if (thr_mgr.spawn (ACE_THR_FUNC (producer), (void *) &msg_queue,
-                         THR_NEW_LWP | THR_DETACHED) == -1)
+  if (thr_mgr.spawn (producer, &msg_queue, THR_NEW_LWP | THR_DETACHED) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn"), 1);
+  }
 
   // Wait for producer and consumer threads to exit.
   thr_mgr.wait ();

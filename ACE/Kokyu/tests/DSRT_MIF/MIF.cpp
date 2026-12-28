@@ -6,20 +6,21 @@
 #include "ace/Barrier.h"
 #include "ace/Lock_Adapter_T.h"
 #include "ace/Countdown_Time.h"
+#include <memory>
 
 #include "Kokyu_dsrt.h"
 
-ACE_Atomic_Op<ACE_SYNCH_MUTEX, long> guid=0;
+ACE_Atomic_Op<ACE_SYNCH_MUTEX, long> guid {};
 
 struct mif_scheduler_traits
 {
-  typedef int Guid_t;
+  using Guid_t = int;
 
   struct QoSDescriptor_t
   {
-    typedef long Importance_t;
+    using Importance_t = long;
 
-    long importance_;
+    long importance_ {};
   };
 
   /*
@@ -30,7 +31,7 @@ struct mif_scheduler_traits
   }
   */
 
-  typedef Kokyu::MIF_Comparator<QoSDescriptor_t> QoSComparator_t;
+  using QoSComparator_t = Kokyu::MIF_Comparator<QoSDescriptor_t>;
 
   struct Guid_Hash
   {
@@ -41,7 +42,6 @@ struct mif_scheduler_traits
   };
 };
 
-
 class MyTask : public ACE_Task_Base
 {
 public:
@@ -49,14 +49,18 @@ public:
           Kokyu::DSRT_Dispatcher<mif_scheduler_traits>* dispatcher,
           mif_scheduler_traits::QoSDescriptor_t& qos,
           int exec_duration)
-    :barrier_ (bar),
-     dispatcher_ (dispatcher),
-     qos_ (qos),
-     guid_ (++guid),
-     exec_duration_ (exec_duration)
+    : barrier_ (bar),
+      dispatcher_ (dispatcher),
+      qos_ (qos),
+      guid_ (++guid),
+      exec_duration_ (exec_duration)
   {}
+  MyTask (MyTask const &) = delete;
+  MyTask (MyTask &&) = delete;
+  MyTask &operator= (MyTask const &) = delete;
+  MyTask &operator= (MyTask &&) = delete;
 
-  int svc ();
+  int svc () override;
 
  private:
   ACE_Barrier& barrier_;
@@ -72,21 +76,21 @@ int MyTask::svc ()
   ACE_Thread::self (thr_handle);
 
   ACE_DEBUG ((LM_DEBUG, "(%t|%T): task activated\n"));
-  ACE_ASSERT (dispatcher_ != 0);
+  ACE_ASSERT (dispatcher_ != nullptr);
 
   (void) dispatcher_->schedule (guid_, qos_);
 
   barrier_.wait ();
 
-  long prime_number = 9619899;
+  long const prime_number = 9619899;
 
   ACE_High_Res_Timer timer;
-  ACE_Time_Value elapsed_time;
+  ACE_Time_Value elapsed_time {};
   ACE_Time_Value seconds_tracker(0,0);
 
-  ACE_Time_Value one_second (1,0);
+  ACE_Time_Value const one_second (1,0);
   ACE_Time_Value compute_count_down_time (exec_duration_, 0);
-  ACE_Countdown_Time compute_count_down (&compute_count_down_time);
+  ACE_Countdown_Time compute_count_down (std::addressof (compute_count_down_time));
 
   timer.start ();
   while (compute_count_down_time > ACE_Time_Value::zero)
@@ -101,7 +105,7 @@ int MyTask::svc ()
       seconds_tracker += elapsed_time;
       if (seconds_tracker >= one_second)
       {
-        seconds_tracker.set (0,0);
+        seconds_tracker.set (0, 0);
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("(%t) Currently running guid=%d")
                     ACE_TEXT (", qos_.importance=%d\n"),
@@ -115,7 +119,7 @@ int MyTask::svc ()
   return 0;
 }
 
-int ACE_TMAIN (int,ACE_TCHAR**)
+int ACE_TMAIN (int, ACE_TCHAR **)
 {
   Kokyu::DSRT_ConfigInfo config_info;
 
@@ -134,7 +138,7 @@ int ACE_TMAIN (int,ACE_TCHAR**)
 
   ACE_DEBUG ((LM_DEBUG, "after create_dispatcher\n" ));
 
-  ACE_ASSERT (disp.get () != 0);
+  ACE_ASSERT (disp.get () != nullptr);
 
   mif_scheduler_traits::QoSDescriptor_t qos1, qos2, qos3;
 
@@ -152,24 +156,30 @@ int ACE_TMAIN (int,ACE_TCHAR**)
     {
       flags = THR_BOUND;
       if (mytask1.activate (flags) == -1)
-        ACE_ERROR ((LM_ERROR,
-                        "EC (%P|%t) cannot activate task\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "EC (%P|%t) cannot activate task\n"));
+        }
     }
 
   if (mytask2.activate (flags) == -1)
     {
       flags = THR_BOUND;
       if (mytask2.activate (flags) == -1)
-        ACE_ERROR ((LM_ERROR,
-                        "EC (%P|%t) cannot activate task\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "EC (%P|%t) cannot activate task\n"));
+        }
     }
 
   if (mytask3.activate (flags) == -1)
     {
       flags = THR_BOUND;
       if (mytask3.activate (flags) == -1)
-        ACE_ERROR ((LM_ERROR,
-                        "EC (%P|%t) cannot activate task\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "EC (%P|%t) cannot activate task\n"));
+        }
     }
 
   disp->shutdown ();
@@ -178,4 +188,3 @@ int ACE_TMAIN (int,ACE_TCHAR**)
 
   return 0;
 }
-

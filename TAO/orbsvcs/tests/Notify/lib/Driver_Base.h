@@ -1,7 +1,5 @@
-/* -*- C++ -*- */
 /**
  *  @file Driver_Base.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

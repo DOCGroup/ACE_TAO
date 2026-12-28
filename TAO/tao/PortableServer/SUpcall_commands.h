@@ -1,9 +1,5 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    SUpcall_commands.h
- *
+ *  @file SUpcall_commands.h
  *  @author  Marcel Smit <msmit@remedy.nl>
  *
  * @brief Upcall command exection classes for static skeleton methods
@@ -16,8 +12,6 @@
  * - _repository_id_skel
  * - _interface_skel
  */
-//=============================================================================
-
 #ifndef TAO_SUPCALL_COMMANDS_H
 #define TAO_SUPCALL_COMMANDS_H
 
@@ -52,7 +46,7 @@ public:
     , args_ (args)
   {}
 
-  virtual void execute ();
+  void execute () override;
 
 private:
   TAO_ServantBase * const servant_;
@@ -77,13 +71,12 @@ public:
   {
   }
 
-  virtual void execute ();
+  void execute () override;
 
 private:
   TAO_ServantBase * const servant_;
   TAO::Argument * const * const args_;
 };
-
 
 /**
  * @class _non_existent_thru_poa_Upcall_Command
@@ -105,7 +98,7 @@ public:
   {
   }
 
-  virtual void execute ();
+  void execute () override;
 private:
   TAO_ServantBase * const servant_;
   TAO_Operation_Details const * const operation_details_;
@@ -129,13 +122,12 @@ public:
   {
   }
 
-  virtual void execute ();
+  void execute () override;
 
 private:
   TAO_ServantBase * const servant_;
   TAO::Argument * const * const args_;
 };
-
 
 # if !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
 /**
@@ -157,7 +149,7 @@ public:
   {
   }
 
-  virtual void execute ();
+  void execute () override;
 
 private:
   TAO_ServantBase * const servant_;
@@ -182,7 +174,7 @@ public:
   {
   }
 
-  virtual void execute ();
+  void execute () override;
 
 private:
   TAO_ServantBase * const servant_;
@@ -209,7 +201,7 @@ public:
   {
   }
 
-  virtual void execute ();
+  void execute () override;
 
 private:
   TAO_ServantBase * const servant_;
@@ -234,7 +226,7 @@ public:
   {
   }
 
-  virtual void execute ();
+  void execute () override;
 
 private:
   TAO_ServantBase * const servant_;

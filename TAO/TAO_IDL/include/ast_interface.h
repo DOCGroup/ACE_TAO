@@ -65,57 +65,63 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 #ifndef _AST_INTERFACE_AST_INTERFACE_HH
 #define _AST_INTERFACE_AST_INTERFACE_HH
 
-// NOTE: add (AST_EnumValue *) is defined here because enums can
-// be defined manifest locally; the constants defined in these
-// enums are inserted in the enclosing scope.
-
 #include "ast_type.h"
 #include "utl_scope.h"
 
+#include <cstddef>
+#include <deque>
+#include <vector>
+
+class AST_Interface;
+using AST_Type_List = std::vector<AST_Type *>;
+using AST_Interface_List = std::vector<AST_Interface *>;
+
+/// @note Constants of locally defined enums are inserted into this scope.
 class TAO_IDL_FE_Export AST_Interface : public virtual AST_Type,
                                         public virtual UTL_Scope
 {
 public:
+  AST_Interface () = delete;
+  AST_Interface (AST_Interface const &) = delete;
+  AST_Interface (AST_Interface &&) = delete;
+  AST_Interface &operator= (AST_Interface const &) = delete;
+  AST_Interface &operator= (AST_Interface &&) = delete;
   AST_Interface (UTL_ScopedName *n,
-                 AST_Type **ih,
+                 AST_Type_List const& ih,
                  long nih,
-                 AST_Interface **ih_flat,
-                 long nih_flat,
+                 AST_Interface_List const& ih_flat,
+                 size_t nih_flat,
                  bool local,
                  bool abstract);
+  ~AST_Interface () override;
 
-  virtual ~AST_Interface ();
-
-  // This serves for interfaces, value types, components, and eventtypes.
+  /// Handle forward redefinition for interfaces, valuetypes, components
+  /// and eventtypes.
   static void fwd_redefinition_helper (AST_Interface *&i,
                                        UTL_Scope *s);
 
-  // Overridden for valuetypes, components, and eventtypes.
+  /// Redefine the interface; overridden for valuetypes, components and
+  /// eventtypes.
   virtual void redefine (AST_Interface *from);
 
-  AST_Type **inherits () const;
+  AST_Type_List const& inherits () const;
 
   long n_inherits () const;
 
-  AST_Interface **inherits_flat () const;
+  AST_Interface_List const& inherits_flat () const;
 
-  long n_inherits_flat () const;
+  size_t n_inherits_flat () const;
 
-  ACE_Unbounded_Queue<AST_Type *> &get_insert_queue ();
-  ACE_Unbounded_Queue<AST_Type *> &get_del_queue ();
+  std::deque<AST_Type *> &get_insert_queue ();
+  std::deque<AST_Type *> &get_del_queue ();
 
   AST_Operation *be_add_operation (AST_Operation *);
 
-  void be_replace_operation (AST_Decl *old_op,
-                             AST_Decl *new_op);
+  /// Whether this interface is defined. A forward-declared interface
+  /// that has not yet been defined returns false; other cases return true.
+  bool is_defined () override;
 
-  // Is this interface defined? This predicate returns FALSE when an
-  // interface was forward declared but not defined yet, and TRUE in
-  // all other cases.
-  bool is_defined ();
-
-  // Check if we have redefined any of our parents' operations or attributes,
-  // and check if there is such a clash among the parents
+  /// Check for redefined operations or attributes and clashes among parents.
   bool redef_clash ();
 
   // Accessors for the member.
@@ -126,9 +132,9 @@ public:
   AST_InterfaceFwd *fwd_decl () const;
   void fwd_decl (AST_InterfaceFwd *node);
 
-  // Look through inherited interfaces.
-  virtual AST_Decl *look_in_inherited (UTL_ScopedName *e,
-                                       bool full_def_only);
+  /// Look through inherited interfaces.
+  AST_Decl *look_in_inherited (UTL_ScopedName *e,
+                               bool full_def_only) override;
 
   AST_Decl *look_in_inherited_local (Identifier *e,
                                      bool full_def_only = false);
@@ -140,14 +146,14 @@ public:
   /// and make a list of the abstract parents, if any.
   void analyze_parentage ();
 
-  // Recursively called on valuetype to check for legal use as
-  // a primary key. Overridden for valuetype, struct, sequence,
-  // union, array, typedef, and interface.
-  virtual bool legal_for_primary_key () const;
+  /// Recursively checks whether the type is legal as a primary key.
+  /// Overridden for valuetypes, structs, sequences, unions, arrays,
+  /// typedefs and interfaces.
+  bool legal_for_primary_key () const override;
 
-  virtual AST_Decl *special_lookup (UTL_ScopedName *e,
+  AST_Decl *special_lookup (UTL_ScopedName *e,
                                     bool full_def_only,
-                                    AST_Decl *&final_parent_decl);
+                                    AST_Decl *&final_parent_decl) override;
 
   /// Accessors for the members.
   AST_Interface *ami_handler () const;
@@ -155,34 +161,31 @@ public:
   AST_Interface *ami4ccm_uses () const;
   void ami4ccm_uses (AST_Interface *implied);
 
-  // Cleanup function.
-  virtual void destroy ();
+  void destroy () override;
 
-  // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &o);
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
   static AST_Decl::NodeType const NT;
-  typedef AST_InterfaceFwd FWD_TYPE;
+  using FWD_TYPE = AST_InterfaceFwd;
 
-  virtual bool annotatable () const;
+  bool annotatable () const override;
 
 protected:
   // Data.
 
-  // Immediate ancestors.
-  AST_Type **pd_inherits;
+  /// @name Immediate ancestors
+  /// @{
+  AST_Type_List pd_inherits;
   long pd_n_inherits;
+  /// @}
 
-  // All ancestors.
-  AST_Interface **pd_inherits_flat;
-  long pd_n_inherits_flat;
+  /// All ancestors.
+  AST_Interface_List pd_inherits_flat;
 
-  // Queue data structure needed for breadth-first traversal of
-  // inheritance tree.
-  ACE_Unbounded_Queue<AST_Type *> insert_queue;
+  /// Queue used for breadth-first traversal of the inheritance tree.
+  std::deque<AST_Type *> insert_queue;
 
   // For a special case of a deeply nested inheritance graph and one specific
   // way of inheritance in which a node that was already visited,
@@ -192,70 +195,65 @@ protected:
   // higher up in the tree than the second parent. In addition, if the second
   // parent turns out to be a child of the first .
 
-  // Queue of dequeued nodes to be searched for the above case.
-  ACE_Unbounded_Queue<AST_Type *> del_queue;
+  /// Queue of dequeued nodes searched for the multiple-inheritance case.
+  std::deque<AST_Type *> del_queue;
 
-  // Are we the equivalent interface of a home?
-  bool home_equiv_;
+  /// Whether this is the equivalent interface of a home.
+  bool home_equiv_ {};
 
-  // The forward declaration we may have been created from.
-  AST_InterfaceFwd *fwd_decl_;
+  /// The forward declaration this interface may have been created from.
+  AST_InterfaceFwd *fwd_decl_ {};
 
-  // Must keep these base interface placeholders in a separate
-  // container, so they can be destroyed. Iterating over
-  // pd_inherits won't work because the real interfaces will
-  // probably already be destroyed and the pointers will be
-  // garbage.
-  ACE_Unbounded_Queue<AST_Type *> param_holders_;
+  /// Base interface placeholders are kept separately for destruction;
+  /// real interfaces in pd_inherits may already have been destroyed.
+  std::vector<AST_Type *> param_holders_;
 
   /// Do we have both abstract and concrete parents?
-  int has_mixed_parentage_;
+  int has_mixed_parentage_ {-1};
 
   /// Store here for quick retrieval without an AST lookup.
-  AST_Interface *ami_handler_;
-  AST_Interface *ami4ccm_uses_;
+  AST_Interface *ami_handler_ {};
+  AST_Interface *ami4ccm_uses_ {};
 
 public:
   // Scope Management Protocol.
 
-  virtual AST_Constant *fe_add_constant (AST_Constant *c);
+  AST_Constant *fe_add_constant (AST_Constant *c) override;
 
-  virtual AST_Exception *fe_add_exception (AST_Exception *e);
+  AST_Exception *fe_add_exception (AST_Exception *e) override;
 
-  virtual AST_Attribute *fe_add_attribute (AST_Attribute *a);
+  AST_Attribute *fe_add_attribute (AST_Attribute *a) override;
 
-  virtual AST_Operation *fe_add_operation (AST_Operation *o);
+  AST_Operation *fe_add_operation (AST_Operation *o) override;
 
-  virtual AST_Union *fe_add_union (AST_Union *u);
+  AST_Union *fe_add_union (AST_Union *u) override;
 
-  virtual AST_Structure *fe_add_structure (AST_Structure *s);
+  AST_Structure *fe_add_structure (AST_Structure *s) override;
 
-  virtual AST_UnionFwd *fe_add_union_fwd (AST_UnionFwd *u);
+  AST_UnionFwd *fe_add_union_fwd (AST_UnionFwd *u) override;
 
-  virtual AST_StructureFwd *fe_add_structure_fwd (AST_StructureFwd *s);
+  AST_StructureFwd *fe_add_structure_fwd (AST_StructureFwd *s) override;
 
-  virtual AST_Enum *fe_add_enum (AST_Enum *e);
+  AST_Enum *fe_add_enum (AST_Enum *e) override;
 
-  virtual AST_EnumVal *fe_add_enum_val (AST_EnumVal *v);
+  AST_EnumVal *fe_add_enum_val (AST_EnumVal *v) override;
 
-  virtual AST_Typedef *fe_add_typedef (AST_Typedef *t);
+  AST_Typedef *fe_add_typedef (AST_Typedef *t) override;
 
-  virtual AST_Native *fe_add_native (AST_Native *n);
+  AST_Native *fe_add_native (AST_Native *n) override;
 
 protected:
   // Lookup based on the local name, override of UTL_Scope definition.
   // This version checks for redefinitions of attributes or operations.
   AST_Decl *lookup_for_add (AST_Decl *d);
 
+  /// Populate the insert queue with parents and, for valuetypes, supported
+  /// interfaces from this type and its parents.
   void redef_clash_populate_r (AST_Type *t);
-  // Populate the insert queue with our parents, and, if we are a
-  // valuetype, with our supported interface and our parents'
-  // supported interfaces.
 
+  /// Insert without duplicates by searching both traversal queues.
   int insert_non_dup (AST_Type *t,
                       bool abstract_paths_only = false);
-  // Do non-duplicating insert of bi, by searching both the
-  // insert queue and the delete queue.
 };
 
 #endif           // _AST_INTERFACE_AST_INTERFACE_HH

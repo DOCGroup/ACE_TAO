@@ -3,24 +3,25 @@
 
 #include "ast_interface_fwd.h"
 
-// Representation of a forward valuetype declaration.
-
+/// Represents a forward valuetype declaration.
 class TAO_IDL_FE_Export AST_ValueTypeFwd : public virtual AST_InterfaceFwd
 {
 public:
+  AST_ValueTypeFwd () = delete;
+  AST_ValueTypeFwd (AST_ValueTypeFwd const &) = delete;
+  AST_ValueTypeFwd (AST_ValueTypeFwd &&) = delete;
+  AST_ValueTypeFwd &operator= (AST_ValueTypeFwd const &) = delete;
+  AST_ValueTypeFwd &operator= (AST_ValueTypeFwd &&) = delete;
   AST_ValueTypeFwd (AST_Interface *dummy,
                     UTL_ScopedName *n);
+  ~AST_ValueTypeFwd () override;
 
-  virtual ~AST_ValueTypeFwd ();
-
-  // Cleanup function.
-  virtual void destroy ();
+  void destroy () override;
 
   // AST Dumping.
-  virtual void dump (ACE_OSTREAM_TYPE &);
+  void dump (ACE_OSTREAM_TYPE &) override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
   static AST_Decl::NodeType const NT;
 };

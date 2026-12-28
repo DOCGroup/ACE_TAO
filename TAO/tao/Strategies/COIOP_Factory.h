@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   COIOP_Factory.h
- *
+ *  @file COIOP_Factory.h
  *  @author  Johnny Willemsen <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
 
 #ifndef TAO_COIOP_FACTORY_H
 #define TAO_COIOP_FACTORY_H
@@ -35,38 +29,37 @@ class TAO_Strategies_Export TAO_COIOP_Protocol_Factory
   : public TAO_Protocol_Factory
 {
 public:
-  /// Constructor.
+  TAO_COIOP_Protocol_Factory (TAO_COIOP_Protocol_Factory const &) = delete;
+  TAO_COIOP_Protocol_Factory &operator= (TAO_COIOP_Protocol_Factory const &) = delete;
+  TAO_COIOP_Protocol_Factory (TAO_COIOP_Protocol_Factory &&) = delete;
+  TAO_COIOP_Protocol_Factory &operator= (TAO_COIOP_Protocol_Factory &&) = delete;
   TAO_COIOP_Protocol_Factory ();
+  ~TAO_COIOP_Protocol_Factory () override = default;
 
-  /// Destructor.
-  virtual ~TAO_COIOP_Protocol_Factory () = default;
-
-  // = Service Configurator hooks.
   /// Dynamic linking hook
-  virtual int init (int argc, ACE_TCHAR* argv[]);
+  int init (int argc, ACE_TCHAR* argv[]) override;
 
   /// Verify prefix is a match
-  virtual int match_prefix (const ACE_CString &prefix);
+  int match_prefix (ACE_CString const &prefix) override;
 
   /// Returns the prefix used by the protocol.
-  virtual const char *prefix () const;
+  char const *prefix () const override;
 
   /// Return the character used to mark where an endpoint ends and
   /// where its options begin.
-  virtual char options_delimiter () const;
+  char options_delimiter () const override;
 
   /**
    * @name Protocol factory methods
    *
    * Check Protocol_Factory.h for a description of these methods.
    */
-  //@{
-  virtual TAO_Acceptor  *make_acceptor ();
-  virtual TAO_Connector *make_connector  ();
-  virtual int requires_explicit_endpoint () const;
-  //@}
+  /// @{
+  TAO_Acceptor  *make_acceptor () override;
+  TAO_Connector *make_connector () override;
+  int requires_explicit_endpoint () const override;
+  /// @}
 };
-
 
 ACE_STATIC_SVC_DECLARE (TAO_COIOP_Protocol_Factory)
 ACE_FACTORY_DECLARE (TAO_Strategies, TAO_COIOP_Protocol_Factory)

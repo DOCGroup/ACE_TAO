@@ -1,7 +1,5 @@
-// -*- C++ -*-
 /**
- *  @file   EC_Gateway_Sched.h
- *
+ *  @file EC_Gateway_Sched.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -17,8 +15,6 @@
 #include "orbsvcs/Event/EC_Gateway_IIOP.h"
 #include "orbsvcs/RtecSchedulerC.h"
 #include "orbsvcs/Event/sched_event_export.h"
-
-// ****************************************************************
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -44,8 +40,8 @@ public:
              RtecEventChannelAdmin::EventChannel_ptr consumer_ec,
              RtecScheduler::Scheduler_ptr supplier_sched,
              RtecScheduler::Scheduler_ptr consumer_sched,
-             const char* consumer_name,
-             const char* supplier_name);
+             char const *consumer_name,
+             char const *supplier_name);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

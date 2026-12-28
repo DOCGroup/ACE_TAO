@@ -1,30 +1,30 @@
-
-//=============================================================================
 /**
- *  @file     Nested_Non_Servant_Upcalls.cpp
+ *  @file Nested_Non_Servant_Upcalls.cpp
  *
- *   This program tests that nested non-servant upcalls are handled
+ *   @brief This program tests that nested non-servant upcalls are handled
  *   correctly.
  *
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "testS.h"
 #include "ace/Task.h"
 #include "ace/Auto_Event.h"
 #include "tao/PortableServer/ServantActivatorC.h"
+#include <memory>
 
 class test_i :
   public virtual POA_test
 {
 public:
   test_i (PortableServer::POA_ptr poa);
+  ~test_i () override;
+  test_i (test_i const &) = delete;
+  test_i (test_i &&) = delete;
+  test_i &operator= (test_i const &) = delete;
+  test_i &operator= (test_i &&) = delete;
 
-  ~test_i ();
-
-  void method ();
+  void method () override;
 
   PortableServer::POA_var poa_;
 };
@@ -54,18 +54,21 @@ class Object_Activator : public ACE_Task_Base
 public:
   Object_Activator (ACE_Thread_Manager &thread_manager,
                     PortableServer::POA_ptr poa);
+  Object_Activator (Object_Activator const &) = delete;
+  Object_Activator (Object_Activator &&) = delete;
+  Object_Activator &operator= (Object_Activator const &) = delete;
+  Object_Activator &operator= (Object_Activator &&) = delete;
 
-  int svc ();
+  int svc () override;
 
   ACE_Auto_Event object_activated_;
 
   PortableServer::POA_var poa_;
 };
 
-
 Object_Activator::Object_Activator (ACE_Thread_Manager &thread_manager,
                                     PortableServer::POA_ptr poa)
-  : ACE_Task_Base (&thread_manager),
+  : ACE_Task_Base (std::addressof (thread_manager)),
     poa_ (PortableServer::POA::_duplicate (poa))
 {
 }
@@ -87,7 +90,7 @@ Object_Activator::svc ()
 
       this->poa_->deactivate_object (id.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Exception caught in activator thread");
@@ -97,22 +100,26 @@ Object_Activator::svc ()
   return 0;
 }
 
-Object_Activator *global_object_activator = 0;
+Object_Activator *global_object_activator {};
 
 class Servant_Activator :
   public PortableServer::ServantActivator
 {
 public:
   Servant_Activator (PortableServer::POA_ptr poa);
+  Servant_Activator (Servant_Activator const &) = delete;
+  Servant_Activator (Servant_Activator &&) = delete;
+  Servant_Activator &operator= (Servant_Activator const &) = delete;
+  Servant_Activator &operator= (Servant_Activator &&) = delete;
 
-  PortableServer::Servant incarnate (const PortableServer::ObjectId &oid,
-                                     PortableServer::POA_ptr poa);
+  PortableServer::Servant incarnate (PortableServer::ObjectId const &oid,
+                                     PortableServer::POA_ptr poa) override;
 
-  void etherealize (const PortableServer::ObjectId &oid,
+  void etherealize (PortableServer::ObjectId const &oid,
                     PortableServer::POA_ptr adapter,
                     PortableServer::Servant servant,
                     CORBA::Boolean cleanup_in_progress,
-                    CORBA::Boolean remaining_activations);
+                    CORBA::Boolean remaining_activations) override;
 
   PortableServer::POA_var poa_;
 
@@ -125,7 +132,7 @@ Servant_Activator::Servant_Activator (PortableServer::POA_ptr poa)
 }
 
 PortableServer::Servant
-Servant_Activator::incarnate (const PortableServer::ObjectId &,
+Servant_Activator::incarnate (PortableServer::ObjectId const &,
                               PortableServer::POA_ptr)
 {
   test_i *servant =
@@ -145,7 +152,7 @@ Servant_Activator::incarnate (const PortableServer::ObjectId &,
   ACE_Time_Value timeout (5);
 
   result =
-    global_object_activator->object_activated_.wait (&timeout, 0);
+    global_object_activator->object_activated_.wait (std::addressof (timeout), 0);
 
   if (result == 0)
     {
@@ -174,7 +181,7 @@ Servant_Activator::incarnate (const PortableServer::ObjectId &,
 }
 
 void
-Servant_Activator::etherealize (const PortableServer::ObjectId &,
+Servant_Activator::etherealize (PortableServer::ObjectId const &,
                                 PortableServer::POA_ptr,
                                 PortableServer::Servant servant,
                                 CORBA::Boolean,
@@ -245,7 +252,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

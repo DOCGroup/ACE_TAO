@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   SSLIOP_Invocation_Interceptor.h
- *
+ *  @file SSLIOP_Invocation_Interceptor.h
  *  @author Ossama Othman <ossama@uci.edu>
  */
-// ===================================================================
 
 #ifndef TAO_SSLIOP_INVOCATION_INTERCEPTOR_H
 #define TAO_SSLIOP_INVOCATION_INTERCEPTOR_H
@@ -33,7 +28,6 @@
 #pragma warning(push)
 #pragma warning(disable:4250)
 #endif /* _MSC_VER */
-
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -77,46 +71,39 @@ namespace TAO
        * Methods required by the
        * PortableInterceptor::ServerRequestInterceptor interface.
        */
-      //@{
-      virtual char * name ();
+      /// @{
+      char * name () override;
 
-      virtual void destroy ();
+      void destroy () override;
 
-      virtual void receive_request_service_contexts (
-          PortableInterceptor::ServerRequestInfo_ptr ri);
+      void receive_request_service_contexts (
+          PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-      virtual void receive_request (
-          PortableInterceptor::ServerRequestInfo_ptr ri);
+      void receive_request (
+          PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-      virtual void send_reply (
-          PortableInterceptor::ServerRequestInfo_ptr ri);
+      void send_reply (
+          PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-      virtual void send_exception (
-          PortableInterceptor::ServerRequestInfo_ptr ri);
+      void send_exception (
+          PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-      virtual void send_other (
-          PortableInterceptor::ServerRequestInfo_ptr ri);
-      //@}
+      void send_other (
+          PortableInterceptor::ServerRequestInfo_ptr ri) override;
+      /// @}
 
     protected:
-      /// Destructor
       /**
        * Protected destructor to force deallocation by the reference
        * counting mechanism.
        */
-      ~Server_Invocation_Interceptor ();
+      ~Server_Invocation_Interceptor () override;
 
-    private:
-      /**
-       * @name Copying and Assignment
-       *
-       * Protected to prevent copying through the copy constructor and the
-       * assignment operator.
-       */
-      //@{
-      Server_Invocation_Interceptor (const Server_Invocation_Interceptor &);
-      void operator= (const Server_Invocation_Interceptor &);
-      //@}
+    public:
+      Server_Invocation_Interceptor (Server_Invocation_Interceptor const &) = delete;
+      Server_Invocation_Interceptor (Server_Invocation_Interceptor &&) = delete;
+      Server_Invocation_Interceptor &operator= (Server_Invocation_Interceptor const &) = delete;
+      Server_Invocation_Interceptor &operator= (Server_Invocation_Interceptor &&) = delete;
 
     private:
       /// Reference to the current SSLIOP execution context.

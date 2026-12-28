@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    MT_NonBlocking_Connect_Test.cpp
+ *  @file MT_NonBlocking_Connect_Test.cpp
  *
- *  This test makes non-blocking connects from multiple threads. Things are
+ *  @brief This test makes non-blocking connects from multiple threads. Things are
  *  complicated by the fact that after the connection is attempted reactor's
  *  handle_events() is called and this leads to possible connection
  *  completion in the other thread. This is similar to what TAO does for
@@ -13,8 +11,6 @@
  *
  *  @author Vladimir Zykov <vladimir.zykov@prismtech.com>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Reactor.h"
@@ -29,6 +25,7 @@
 #include "ace/Connector.h"
 #include "ace/SOCK_Connector.h"
 #include "ace/Thread_Mutex.h"
+#include <memory>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -40,7 +37,7 @@ static int number_of_threads = 10;
 static int debug = 0;
 static int result = 0;
 
-static const ACE_TCHAR* hosts[] = {
+static ACE_TCHAR const * hosts[] = {
   ACE_TEXT ("www.russiantvguide.com:80"),
   ACE_TEXT ("news.bbc.co.uk:80"),
   ACE_TEXT ("www.cnn.com:80"),
@@ -88,7 +85,7 @@ int
 Svc_Handler::close (u_long)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "%t close connection on handle %d.\n",
+              "%t close connection on handle %H.\n",
               this->get_handle ()));
   return 0;
 }
@@ -110,7 +107,7 @@ Concurrency_Strategy<SVC_HANDLER>::
   if (++count % 4 == 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "%t connection on handle %d has artificially failed.\n",
+                  "%t connection on handle %H has artificially failed.\n",
                   svc_handler->get_handle ()));
       return -1;
     }
@@ -132,14 +129,14 @@ public:
   Connect_Thread (ACE_Thread_Manager &thread_manager,
                   ACE_Reactor &reactor,
                   ACE_Thread_Mutex &reactor_lock)
-    : ACE_Task_Base (&thread_manager)
+    : ACE_Task_Base (std::addressof (thread_manager))
     , reactor_ (reactor)
     , reactor_lock_ (reactor_lock)
     , threads_ (number_of_threads)
   {
     // Open the connector.
-    this->base_connector_.open (&this->reactor_,
-                                &this->cns_, &this->cts_, &this->cys_);
+    this->base_connector_.open (std::addressof (this->reactor_),
+                                std::addressof (this->cns_), std::addressof (this->cts_), std::addressof (this->cys_));
   }
 
   int svc () override;
@@ -184,7 +181,7 @@ Connect_Thread::svc ()
                   hosts[i]));
 
       // Create a new handler. It's what begin_connection() in TAO does.
-      Svc_Handler *svc_handler = nullptr;
+      Svc_Handler *svc_handler {};
       result = this->base_connector_.connect (svc_handler,
                                               remote_addr,
                                               synch_options,
@@ -219,7 +216,7 @@ Connect_Thread::svc ()
                                            ACE_Event_Handler::READ_MASK);
 
           ACE_DEBUG ((LM_DEBUG,
-                      "%t connection for %s completed on handle %d.\n",
+                      "%t connection for %s completed on handle %H.\n",
                       hosts[i],
                       svc_handler->get_handle ()));
           // We are connected successfully. Close the connection.
@@ -331,7 +328,9 @@ run_main (int argc, ACE_TCHAR *argv[])
   // Validate options.
   result = parse_args (argc, argv);
   if (result != 0)
+  {
     return result;
+  }
 
   if (test_select_reactor)
     {

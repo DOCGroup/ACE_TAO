@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
  *  @file Reactive_Task.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -33,35 +30,32 @@ class TAO_Notify_Serv_Export TAO_Notify_Reactive_Task
   : public TAO_Notify_Worker_Task
 {
 public:
-  /// Constructor
   TAO_Notify_Reactive_Task ();
 
-  /// Destructor
   virtual ~TAO_Notify_Reactive_Task ();
 
   /// Init the reactive task.
   void init ();
 
   /// Shutdown task
-  virtual void shutdown ();
+  void shutdown () override;
 
   /// Exec the request.
-  virtual void execute (TAO_Notify_Method_Request& method_request);
+  void execute (TAO_Notify_Method_Request& method_request) override;
 
   /// The object used by clients to register timers. This method returns a Reactor based Timer.
-  virtual TAO_Notify_Timer* timer ();
+  TAO_Notify_Timer* timer () override;
 
   /// Returns NULL.
   virtual TAO_Notify_Buffering_Strategy* buffering_strategy ();
 
 private:
   /// The timer.
-  TAO_Notify_Timer_Reactor::Ptr timer_;
+  TAO_Notify_Timer_Reactor::Ptr timer_ {};
 
   /// Release
-  virtual void release ();
+  void release () override;
 };
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

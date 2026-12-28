@@ -1,12 +1,7 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    HTBP_Notifier.cpp
- *
+ *  @file HTBP_Notifier.cpp
  *  @author Phil Mesnier, Priyanka Gontla
  */
-//=============================================================================
 #include "HTBP_Notifier.h"
 #include "HTBP_Channel.h"
 #include "HTBP_Session.h"
@@ -46,22 +41,30 @@ ACE::HTBP::Notifier::handle_input(ACE_HANDLE )
         {
           ACE_Event_Handler *h = this->channel_->session_->handler();
           if (h && this->reactor())
-            this->reactor()->notify(h,
-                                    ACE_Event_Handler::READ_MASK);
+            {
+              this->reactor()->notify(h,
+                                      ACE_Event_Handler::READ_MASK);
+            }
           else
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) ACE::HTBP::Notifier::handle_input ")
-                        ACE_TEXT ("Notifier cannot notify, session has no ")
-                        ACE_TEXT ("handler (%x), or reactor (%x)\n"),
-                        h,this->reactor()));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%P|%t) ACE::HTBP::Notifier::handle_input ")
+                          ACE_TEXT ("Notifier cannot notify, session has no ")
+                          ACE_TEXT ("handler (%@), or reactor (%@)\n"),
+                          static_cast<void *> (h), static_cast<void *> (this->reactor ())));
+            }
         }
       else
+      {
         this->channel_->flush_buffer();
+      }
     }
   else
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) ACE::HTBP::Notifier::handle_input ")
-                ACE_TEXT ("Notifier has no session to notify!\n")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) ACE::HTBP::Notifier::handle_input ")
+                  ACE_TEXT ("Notifier has no session to notify!\n")));
+    }
   return 0;
 }
 
@@ -75,9 +78,11 @@ void
 ACE::HTBP::Notifier::unregister ()
 {
   if (this->reactor())
-    this->reactor()->remove_handler(this,
-                                    ACE_Event_Handler::READ_MASK |
-                                    ACE_Event_Handler::DONT_CALL);
+    {
+      this->reactor()->remove_handler(this,
+                                      ACE_Event_Handler::READ_MASK |
+                                      ACE_Event_Handler::DONT_CALL);
+    }
 }
 
 ACE_HANDLE

@@ -1,13 +1,10 @@
 /**
  * @file Client_Group.inl
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 
 ACE_INLINE
-Client_Group::Client_Group ()
-{
-}
+Client_Group::Client_Group () = default;
 
 ACE_INLINE Supplier *
 Client_Group::supplier () const

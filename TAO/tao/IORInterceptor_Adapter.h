@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    IORInterceptor_Adapter.h
- *
+ *  @file IORInterceptor_Adapter.h
  *  @author  Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_IORINTERCEPTOR_ADAPTER_H
 #define TAO_IORINTERCEPTOR_ADAPTER_H
@@ -33,16 +27,16 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace PortableInterceptor
 {
   class IORInterceptor;
-  typedef IORInterceptor *IORInterceptor_ptr;
+  using IORInterceptor_ptr = IORInterceptor *;
   class IORInfo;
-  typedef IORInfo *IORInfo_ptr;
+  using IORInfo_ptr = IORInfo *;
   class ObjectReferenceTemplate;
 }
 
 namespace TAO
 {
-  typedef ACE_Array_Base< ::PortableInterceptor::ObjectReferenceTemplate*>
-    ObjectReferenceTemplate_Array;
+  using ObjectReferenceTemplate_Array =
+    ACE_Array_Base< ::PortableInterceptor::ObjectReferenceTemplate*>;
 }
 
 class TAO_Root_POA;
@@ -66,7 +60,7 @@ public:
 
   virtual void add_interceptor (
       PortableInterceptor::IORInterceptor_ptr interceptor,
-      const CORBA::PolicyList& policies) = 0;
+      CORBA::PolicyList const & policies) = 0;
 
   virtual void destroy_interceptors () = 0;
 
@@ -85,12 +79,10 @@ public:
   virtual void components_established (PortableInterceptor::IORInfo_ptr info) = 0;
 
   virtual void adapter_state_changed (
-      const TAO::ObjectReferenceTemplate_Array &array_obj_ref_template,
+      TAO::ObjectReferenceTemplate_Array const &array_obj_ref_template,
       PortableInterceptor::AdapterState state) = 0;
 
-  virtual void adapter_manager_state_changed (
-      const char * id,
-      PortableInterceptor::AdapterState state) = 0;
+  virtual void adapter_manager_state_changed (char const *id, PortableInterceptor::AdapterState state) = 0;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

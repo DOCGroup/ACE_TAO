@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   EC_Gateway_IIOP.h
- *
+ *  @file EC_Gateway_IIOP.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *  @author Johnny Willemsen  (jwillemsen@remedy.nl)
  *
@@ -64,7 +61,7 @@ class TAO_RTEvent_Serv_Export TAO_EC_Gateway_IIOP : public TAO_EC_Gateway
 {
 public:
   TAO_EC_Gateway_IIOP ();
-  virtual ~TAO_EC_Gateway_IIOP ();
+  virtual ~TAO_EC_Gateway_IIOP () override;
 
   /**
    * To do its job this class requires to know the local and remote ECs it will
@@ -82,17 +79,17 @@ public:
 
   /// This is the consumer side behavior, it pushes the events to the
   /// local event channel.
-  void push (const RtecEventComm::EventSet &events);
+  void push (RtecEventComm::EventSet const &events);
 
   /// Disconnect and shutdown the gateway
   int shutdown ();
 
   // The following methods are documented in the base class.
-  virtual void close ();
-  virtual void update_consumer (const RtecEventChannelAdmin::ConsumerQOS& sub);
-  virtual void update_supplier (const RtecEventChannelAdmin::SupplierQOS& pub);
+  virtual void close () override;
+  virtual void update_consumer (RtecEventChannelAdmin::ConsumerQOS const& sub) override;
+  virtual void update_supplier (RtecEventChannelAdmin::SupplierQOS const& pub) override;
 
-  // Let the gateway reconnect itself to the consumer ec given exisiting QoS
+  /// Reconnect the gateway to the consumer event channel using the existing QoS.
   void reconnect_consumer_ec();
 
   /// Check whether the consumer event channel is non existent or not
@@ -132,17 +129,16 @@ private:
   /// Remove all consumer proxies without calling disconnect on them
   void cleanup_consumer_proxies_i ();
 
-  void update_consumer_i (const RtecEventChannelAdmin::ConsumerQOS& sub);
+  void update_consumer_i (RtecEventChannelAdmin::ConsumerQOS const &sub);
 
   /// Create all connections to consumer ec and to supplier ec.
-  void open_i (const RtecEventChannelAdmin::ConsumerQOS& sub);
+  void open_i (RtecEventChannelAdmin::ConsumerQOS const &sub);
 
   /// Helper method to see if consumer ec is connected
   CORBA::Boolean is_consumer_ec_connected_i () const;
 
   /// Push the @a event to the @a consumer.
-  void push_to_consumer (RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer,
-                         const RtecEventComm::EventSet& event);
+  void push_to_consumer (RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer, RtecEventComm::EventSet const &event);
 
   void cleanup_consumer_ec_i ();
 
@@ -205,8 +201,12 @@ protected:
   bool supplier_is_active_;
 
   // We use a different Consumer_Proxy
-  typedef ACE_Map_Manager<RtecEventComm::EventSourceID,RtecEventChannelAdmin::ProxyPushConsumer_ptr,ACE_Null_Mutex> Consumer_Map;
-  typedef ACE_Map_Iterator<RtecEventComm::EventSourceID,RtecEventChannelAdmin::ProxyPushConsumer_ptr,ACE_Null_Mutex> Consumer_Map_Iterator;
+  using Consumer_Map =
+    ACE_Map_Manager<RtecEventComm::EventSourceID,
+                    RtecEventChannelAdmin::ProxyPushConsumer_ptr, ACE_Null_Mutex>;
+  using Consumer_Map_Iterator =
+    ACE_Map_Iterator<RtecEventComm::EventSourceID,
+                     RtecEventChannelAdmin::ProxyPushConsumer_ptr, ACE_Null_Mutex>;
 
   /// We talk to the EC (as a supplier) using either an per-supplier
   /// proxy or a generic proxy for the type only subscriptions. We push the

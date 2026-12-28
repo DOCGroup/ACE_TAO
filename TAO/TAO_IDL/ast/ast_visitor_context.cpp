@@ -1,32 +1,19 @@
-
-//=============================================================================
 /**
- *  @file    ast_visitor_context.cpp
- *
- *   Maintains the context information for visitors
- *
+ *  @file ast_visitor_context.cpp
+ *   @brief Maintains the context information for visitors
  *  @author Jeff Parsons & Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "ast_visitor_context.h"
 
-ast_visitor_context::ast_visitor_context ()
-  : template_params_ (nullptr),
-    template_args_ (nullptr)
-{
-}
+ast_visitor_context::ast_visitor_context () = default;
 
-ast_visitor_context::ast_visitor_context (const ast_visitor_context &ctx)
-  : template_params_ (ctx.template_params_),
-    template_args_ (ctx.template_args_)
-{
-}
+ast_visitor_context::ast_visitor_context (ast_visitor_context const &) = default;
 
-ast_visitor_context::~ast_visitor_context ()
-{
-}
+ast_visitor_context &
+ast_visitor_context::operator= (ast_visitor_context const &) = default;
+
+ast_visitor_context::~ast_visitor_context () = default;
 
 FE_Utils::T_PARAMLIST_INFO *
 ast_visitor_context::template_params () const

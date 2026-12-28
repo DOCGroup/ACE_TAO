@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file     Servant_Activator.cpp
+ *  @file Servant_Activator.cpp
  *
- *   Implementation of ServantActivator, which is used by a POA with
+ *   @brief Implementation of ServantActivator, which is used by a POA with
  *   a RETAIN policy.
  *
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "Servant_Activator.h"
 #include "test_i.h"
@@ -21,7 +17,7 @@ ServantActivator::ServantActivator (CORBA::ORB_ptr orb)
 }
 
 PortableServer::Servant
-ServantActivator::incarnate (const PortableServer::ObjectId &oid,
+ServantActivator::incarnate (PortableServer::ObjectId const &oid,
                              PortableServer::POA_ptr poa)
 {
   // Convert ObjectId to String.
@@ -31,7 +27,7 @@ ServantActivator::incarnate (const PortableServer::ObjectId &oid,
   // If ObjectId string has a test substring, create and return a
   // test_i.
 
-  if (ACE_OS::strstr (s.in (), "test") != 0)
+  if (ACE_OS::strstr (s.in (), "test") != nullptr)
     return new test_i (this->orb_.in (), poa);
   else
     {
@@ -41,14 +37,16 @@ ServantActivator::incarnate (const PortableServer::ObjectId &oid,
 
 
 void
-ServantActivator::etherealize (const PortableServer::ObjectId &,
-                               PortableServer::POA_ptr ,
+ServantActivator::etherealize (PortableServer::ObjectId const &,
+                               PortableServer::POA_ptr,
                                PortableServer::Servant servant,
-                               CORBA::Boolean ,
+                               CORBA::Boolean,
                                CORBA::Boolean remaining_activations)
 {
   // If there are no remaining activations i.e ObjectIds associated
   // with test_i delete it.
   if (!remaining_activations)
-    delete servant;
+    {
+      delete servant;
+    }
 }

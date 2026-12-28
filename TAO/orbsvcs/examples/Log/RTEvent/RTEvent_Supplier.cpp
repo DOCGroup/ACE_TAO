@@ -19,20 +19,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return supplier.run (argc, argv);
 }
 
-// ****************************************************************
-
-Supplier::Supplier ()
-{
-}
-
 int
-Supplier::run (int argc, ACE_TCHAR* argv[])
+Supplier::run (int argc, ACE_TCHAR *argv[])
 {
   try
     {
       // ORB initialization boiler plate...
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
 
 /*
@@ -48,12 +41,9 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       // the run() method.
      // this->orb_ = orb.in ();
 
-      CORBA::Object_var object =
-        orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var poa =
-        PortableServer::POA::_narrow (object.in ());
-      PortableServer::POAManager_var poa_manager =
-        poa->the_POAManager ();
+      CORBA::Object_var const object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
 
       // Obtain the event channel, we could use a naming service, a
@@ -66,77 +56,65 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
         RtecEventChannelAdmin::EventChannel::_narrow (object.in ());
 */
 
-      CORBA::Object_var naming_obj =
-        orb->resolve_initial_references (NAMING_SERVICE_NAME);
+      CORBA::Object_var const naming_obj = orb->resolve_initial_references (NAMING_SERVICE_NAME);
 
       // Need to check return value for errors.
       if (CORBA::is_nil (naming_obj.in ()))
+      {
         throw CORBA::UNKNOWN ();
+      }
 
       this->naming_context_ =
         CosNaming::NamingContext::_narrow (naming_obj.in ());
-
-
       CosNaming::Name name (1);
       name.length (1);
       name[0].id = CORBA::string_dup (EVENT_TLS_LOG_FACTORY_NAME);
 
-      CORBA::Object_var obj =
-        this->naming_context_->resolve (name);
+      CORBA::Object_var const obj = this->naming_context_->resolve (name);
 
       this->event_log_factory_ =
         RTEventLogAdmin::EventLogFactory::_narrow (obj.in ());
 
       ACE_ASSERT (!CORBA::is_nil (this->event_log_factory_.in ()));
 
-
-
-
-      // create a log..
+      // Create a log.
 
       ACE_DEBUG ((LM_DEBUG,
                   "\nCalling EventLogFactory::create...\n"));
 
-      DsLogAdmin::LogFullActionType logfullaction = DsLogAdmin::halt;
-      DsLogAdmin::CapacityAlarmThresholdList threshold = 0;
-      CORBA::ULongLong max_size = 0; // 0 means "infinite"
+      DsLogAdmin::LogFullActionType const logfullaction = DsLogAdmin::halt;
+      DsLogAdmin::CapacityAlarmThresholdList threshold {};
+      CORBA::ULongLong const max_size {}; // 0 means "infinite"
 
-      DsLogAdmin::LogId logid = 0;
+      DsLogAdmin::LogId logid {};
 
-      RTEventLogAdmin::EventLog_var event_log =
+      RTEventLogAdmin::EventLog_var const event_log =
       // DsLogAdmin::Log_var event_log =
         this->event_log_factory_->create (logfullaction,
                                           max_size,
                                           threshold,
                                           logid);
-
-
       ACE_DEBUG ((LM_DEBUG,
                   "Create returned logid = %d\n",logid));
 
       // The canonical protocol to connect to the EC
-      RtecEventChannelAdmin::SupplierAdmin_var supplier_admin =
-        event_log->for_suppliers ();
+      RtecEventChannelAdmin::SupplierAdmin_var const supplier_admin = event_log->for_suppliers ();
 
       this->consumer_ =
         supplier_admin->obtain_push_consumer ();
 
-      RtecEventComm::PushSupplier_var supplier =
-        this->_this ();
-
+      RtecEventComm::PushSupplier_var const supplier = this->_this ();
 
       // Simple publication, but usually the helper classes in
       // $TAO_ROOT/orbsvcs/Event_Utils.h are a better way to do this.
-      RtecEventChannelAdmin::SupplierQOS qos;
+      RtecEventChannelAdmin::SupplierQOS qos {};
       qos.publications.length (1);
-      RtecEventComm::EventHeader& h0 =
+      RtecEventComm::EventHeader &h0 =
         qos.publications[0].event.header;
       h0.type   = ACE_ES_EVENT_UNDEFINED; // first free event type
       h0.source = 1;                      // first free event source
 
       this->consumer_->connect_push_supplier (supplier.in (), qos);
-
-
       // Create some fake log events.
       // Push the events...
       ACE_Time_Value sleep_time (0, 10000); // 10 milliseconds
@@ -147,7 +125,7 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       event[0].header.source = 1;
       event[0].header.ttl    = 1;
 
-      for (int i = 0; i != LOG_EVENT_COUNT; ++i)
+      for (int i {}; i != LOG_EVENT_COUNT; ++i)
         {
           this->consumer_->push (event);
           ACE_OS::sleep (sleep_time);
@@ -170,10 +148,10 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Querying the Log: %s\n", QUERY_1));
       DsLogAdmin::Iterator_var iter_out;
-      DsLogAdmin::RecordList_var rec_list =
+      DsLogAdmin::RecordList_var const rec_list =
         event_log->query (QUERY_LANG, QUERY_1, iter_out);
 
-      CORBA::ULong j = 0;
+      CORBA::ULong j {};
       for (; j < rec_list->length();++j)
       ACE_DEBUG ((LM_DEBUG,
                   "id = %Q, time= %Q\n",
@@ -196,22 +174,20 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Size of data in Log = %d\n", retval));
 
-     // Disconnect from the EC
+      // Disconnect from the EC.
      this->consumer_->disconnect_push_consumer ();
 
-     // Destroy the EC....
-     //event_channel->destroy ();
+      // Destroy the event log.
      event_log->destroy ();
 
      // Deactivate this object...
-     PortableServer::ObjectId_var id =
-       poa->servant_to_id (this);
+     PortableServer::ObjectId_var const id = poa->servant_to_id (this);
      poa->deactivate_object (id.in ());
 
      // Destroy the POA
      poa->destroy (1, 0);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Supplier::run");
       return 1;

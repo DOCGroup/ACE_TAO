@@ -1,4 +1,5 @@
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 #include "ace/Monitor_Control/Monitor_Control.h"
 
@@ -12,21 +13,20 @@
 class Monitor_Checker : public ACE_Task_Base
 {
 public:
-  int svc ()
+  int svc () override
   {
     /// Get an instance of the MC service singleton.
-    MC_ADMINMANAGER* mgr =
-      ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+    MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
     /// Call on the administrator class to look up the desired monitors.
     ACE::Monitor_Control::Monitor_Base *cpu_monitor =
       mgr->admin ().monitor_point ("OS/Processor/CPULoad");
 
-    if (cpu_monitor != 0)
+    if (cpu_monitor != nullptr)
       {
         /// Query each monitor for its data every 2 seconds, and call the
         /// appropriate display function.
-        for (int i = 0; i < 10; ++i)
+        for (int i {}; i < 10; ++i)
           {
             ACE_OS::sleep (2);
 
@@ -37,7 +37,6 @@ public:
 
         cpu_monitor->remove_ref ();
       }
-
     return 0;
   }
 };
@@ -48,31 +47,29 @@ int
 ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
 {
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
-
   /// The Admin class will own the reactor and destroy it. We are
   /// passing a vanilla reactor to show how it works, but in real
   /// life it could be some specialized reactor.
   ACE_Reactor new_reactor;
-  MC_ADMINMANAGER* mgr =
-    ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
-  mgr->admin ().reactor (&new_reactor);
+  MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+  mgr->admin ().reactor (std::addressof (new_reactor));
 
   /// Set the timer for CPU load check at 2 sec.
   Monitor_Base *cpu_monitor =
-    create_os_monitor<CPU_LOAD_MONITOR> (0, ACE_Time_Value (2));
+    create_os_monitor<CPU_LOAD_MONITOR> (nullptr, ACE_Time_Value (2));
 
   /// Runs the reactor's event loop in a separate thread so the timer(s)
   /// can run concurrently with the application.
   START_PERIODIC_MONITORS;
 
   /// Run the monitor checker in a separate thread.
-  Monitor_Checker monitor_checker;
+  Monitor_Checker monitor_checker {};
   monitor_checker.activate ();
 
   /// Make sure the monitor checker is spawned before doing anything.
   ACE_OS::sleep (1);
 
-  for (int i = 0; i < 10; ++i)
+  for (int i {}; i < 10; ++i)
     {
       /// Alternate between letting the CPU sleep and keeping it
       /// busy.
@@ -82,7 +79,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
         }
       else
         {
-          for (unsigned long j = 0; j < 5050505; j++)
+          for (unsigned long j {}; j < 5050505; j++)
             {
               (void) ACE::gcd (2419233733UL, 567715713UL);
             }

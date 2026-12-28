@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file FT_ClientService_Activate.h
- *
- * A concrete implementation of a service callback
- *
+ * @brief A concrete implementation of a service callback
  * @author Bala Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_FT_CLIENTACTIVATE_H
 #define TAO_FT_CLIENTACTIVATE_H
@@ -40,18 +34,19 @@ class TAO_Service_Callbacks;
 class TAO_FT_ClientORB_Export TAO_FT_ClientService_Activate : public TAO_Services_Activate
 {
 public:
-  /// Constructor
   TAO_FT_ClientService_Activate ();
-
-  /// The destructor
-  virtual ~TAO_FT_ClientService_Activate ();
+  ~TAO_FT_ClientService_Activate () override;
+  TAO_FT_ClientService_Activate (TAO_FT_ClientService_Activate const&) = delete;
+  TAO_FT_ClientService_Activate& operator= (TAO_FT_ClientService_Activate const&) = delete;
+  TAO_FT_ClientService_Activate (TAO_FT_ClientService_Activate&&) = delete;
+  TAO_FT_ClientService_Activate& operator= (TAO_FT_ClientService_Activate&&) = delete;
 
   /**
    * Create and activate the service callbacks into the orb.
    * This method cannot throw any exception, but it can return a nil
    * object to indicate an error condition.
    */
-  virtual TAO_Service_Callbacks *activate_services (TAO_ORB_Core *orb);
+  TAO_Service_Callbacks *activate_services (TAO_ORB_Core *orb) override;
 
   /// Used to force the initialization.
   static int Initializer ();

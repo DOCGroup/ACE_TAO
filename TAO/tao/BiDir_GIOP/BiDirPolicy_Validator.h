@@ -1,16 +1,12 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    BiDirPolicy_Validator.h
+ *  @file BiDirPolicy_Validator.h
  *
- *  This file contains the declaration for the BiDir policy validator
+ *  @brief This file contains the declaration for the BiDir policy validator
  *  interface.
  *
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  *  @author  Frank Hunleth  <fhuntleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_BIDIR_POLICY_VALIDATOR_H_
 #define TAO_BIDIR_POLICY_VALIDATOR_H_
@@ -36,13 +32,19 @@ class TAO_ORB_Core;
 class TAO_BIDIRGIOP_Export TAO_BiDirPolicy_Validator : public TAO_Policy_Validator
 {
 public:
-  TAO_BiDirPolicy_Validator (TAO_ORB_Core &orb_core);
+  explicit TAO_BiDirPolicy_Validator (TAO_ORB_Core &orb_core);
+  TAO_BiDirPolicy_Validator () = delete;
 
   void validate_impl (TAO_Policy_Set &policies) override;
 
   void merge_policies_impl (TAO_Policy_Set &policies) override;
 
   CORBA::Boolean legal_policy_impl (CORBA::PolicyType type) override;
+
+  TAO_BiDirPolicy_Validator (TAO_BiDirPolicy_Validator const &) = delete;
+  TAO_BiDirPolicy_Validator &operator= (TAO_BiDirPolicy_Validator const &) = delete;
+  TAO_BiDirPolicy_Validator (TAO_BiDirPolicy_Validator &&) = delete;
+  TAO_BiDirPolicy_Validator &operator= (TAO_BiDirPolicy_Validator &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

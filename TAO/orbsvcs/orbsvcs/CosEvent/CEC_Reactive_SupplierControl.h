@@ -1,16 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   CEC_Reactive_SupplierControl.h
- *
+ *  @file CEC_Reactive_SupplierControl.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
- * More details can be found in:
+ * @brief More details can be found in:
  *
  * http://doc.ece.uci.edu/~coryan/EC/
  */
-//=============================================================================
 
 #ifndef TAO_CEC_REACTIVE_SUPPLIERCONTROL_H
 #define TAO_CEC_REACTIVE_SUPPLIERCONTROL_H
@@ -51,12 +46,16 @@ class TAO_Event_Serv_Export TAO_CEC_SupplierControl_Adapter
   : public ACE_Event_Handler
 {
 public:
-  /// Constructor
   TAO_CEC_SupplierControl_Adapter (TAO_CEC_Reactive_SupplierControl *adaptee);
 
-  // = Documented in ACE_Event_Handler.
-  virtual int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg = 0);
+  TAO_CEC_SupplierControl_Adapter (TAO_CEC_SupplierControl_Adapter const &) = delete;
+  TAO_CEC_SupplierControl_Adapter (TAO_CEC_SupplierControl_Adapter &&) = delete;
+  TAO_CEC_SupplierControl_Adapter &operator= (TAO_CEC_SupplierControl_Adapter const &) = delete;
+  TAO_CEC_SupplierControl_Adapter &operator= (TAO_CEC_SupplierControl_Adapter &&) = delete;
+
+  /// Documented in ACE_Event_Handler.
+  int handle_timeout (ACE_Time_Value const &tv,
+                      void const *arg = nullptr) override;
 
 private:
   /// The adapted object
@@ -70,9 +69,6 @@ private:
  *
  * Defines the interface for the supplier control strategy.
  * This strategy handles misbehaving or failing suppliers.
- * = MEMORY MANAGEMENT
- * = LOCKING
- * = TODO
  */
 class TAO_Event_Serv_Export TAO_CEC_Reactive_SupplierControl
   : public TAO_CEC_SupplierControl
@@ -80,8 +76,8 @@ class TAO_Event_Serv_Export TAO_CEC_Reactive_SupplierControl
 public:
   /// Constructor.  It does not assume ownership of the @a event_channel
   /// parameter.
-  TAO_CEC_Reactive_SupplierControl (const ACE_Time_Value &rate,
-                                    const ACE_Time_Value &timeout,
+  TAO_CEC_Reactive_SupplierControl (ACE_Time_Value const &rate,
+                                    ACE_Time_Value const &timeout,
                                     unsigned int retries,
                                     TAO_CEC_EventChannel *event_channel,
                                     CORBA::ORB_ptr orb);
@@ -89,39 +85,42 @@ public:
   /// Constructor for the typed ec.
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
   TAO_CEC_Reactive_SupplierControl (
-      const ACE_Time_Value &rate,
-      const ACE_Time_Value &timeout,
+      ACE_Time_Value const &rate,
+      ACE_Time_Value const &timeout,
       unsigned int retries,
       TAO_CEC_TypedEventChannel *typed_event_channel,
       CORBA::ORB_ptr orb);
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
-  /// destructor...
-  virtual ~TAO_CEC_Reactive_SupplierControl () = default;
+  ~TAO_CEC_Reactive_SupplierControl () override = default;
+
+  TAO_CEC_Reactive_SupplierControl (TAO_CEC_Reactive_SupplierControl const &) = delete;
+  TAO_CEC_Reactive_SupplierControl (TAO_CEC_Reactive_SupplierControl &&) = delete;
+  TAO_CEC_Reactive_SupplierControl &operator= (TAO_CEC_Reactive_SupplierControl const &) = delete;
+  TAO_CEC_Reactive_SupplierControl &operator= (TAO_CEC_Reactive_SupplierControl &&) = delete;
 
   /// Receive the timeout from the adapter
-  void handle_timeout (const ACE_Time_Value &tv,
-                       const void* arg);
+  void handle_timeout (ACE_Time_Value const &tv, void const *arg);
 
-  // = Documented in TAO_CEC_SupplierControl
-  virtual int activate ();
-  virtual int shutdown ();
-  virtual void supplier_not_exist (TAO_CEC_ProxyPushConsumer *proxy);
+  /// Documented in TAO_CEC_SupplierControl
+  int activate () override;
+  int shutdown () override;
+  void supplier_not_exist (TAO_CEC_ProxyPushConsumer *proxy) override;
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
-  virtual void supplier_not_exist (TAO_CEC_TypedProxyPushConsumer *proxy);
+  void supplier_not_exist (TAO_CEC_TypedProxyPushConsumer *proxy) override;
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
-  virtual void supplier_not_exist (TAO_CEC_ProxyPullConsumer *proxy);
-  virtual void system_exception (TAO_CEC_ProxyPullConsumer *proxy,
-                                 CORBA::SystemException &);
+  void supplier_not_exist (TAO_CEC_ProxyPullConsumer *proxy) override;
+  void system_exception (TAO_CEC_ProxyPullConsumer *proxy,
+                         CORBA::SystemException &) override;
 
   /// Do we need to disconnect this supplier?  The parameter type for
   /// proxy is PortableServer::ServantBase* due to the fact that this
   /// method will be used for TAO_CEC_ProxyPushSupplier's and
   /// TAO_CEC_ProxyPullSupplier's.
-  virtual bool need_to_disconnect (PortableServer::ServantBase* proxy);
+  bool need_to_disconnect (PortableServer::ServantBase *proxy) override;
 
   /// Allow others to inform us when a send or receive was successful.
-  virtual void successful_transmission (PortableServer::ServantBase* proxy);
+  void successful_transmission (PortableServer::ServantBase *proxy) override;
 
 private:
   /// Check if the suppliers still exists.  It is a helper method for
@@ -167,20 +166,21 @@ private:
 #endif /* TAO_HAS_CORBA_MESSAGING */
 };
 
-// ****************************************************************
-
 class TAO_CEC_Ping_Push_Supplier : public TAO_ESF_Worker<TAO_CEC_ProxyPushConsumer>
 {
 public:
   TAO_CEC_Ping_Push_Supplier (TAO_CEC_SupplierControl *control);
 
-  virtual void work (TAO_CEC_ProxyPushConsumer *consumer);
+  TAO_CEC_Ping_Push_Supplier (TAO_CEC_Ping_Push_Supplier const &) = delete;
+  TAO_CEC_Ping_Push_Supplier (TAO_CEC_Ping_Push_Supplier &&) = delete;
+  TAO_CEC_Ping_Push_Supplier &operator= (TAO_CEC_Ping_Push_Supplier const &) = delete;
+  TAO_CEC_Ping_Push_Supplier &operator= (TAO_CEC_Ping_Push_Supplier &&) = delete;
+
+  void work (TAO_CEC_ProxyPushConsumer *consumer) override;
 
 private:
   TAO_CEC_SupplierControl *control_;
 };
-
-// ****************************************************************
 
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
 class TAO_CEC_Ping_Typed_Push_Supplier : public TAO_ESF_Worker<TAO_CEC_TypedProxyPushConsumer>
@@ -188,21 +188,30 @@ class TAO_CEC_Ping_Typed_Push_Supplier : public TAO_ESF_Worker<TAO_CEC_TypedProx
 public:
   TAO_CEC_Ping_Typed_Push_Supplier (TAO_CEC_SupplierControl *control);
 
-  virtual void work (TAO_CEC_TypedProxyPushConsumer *consumer);
+  TAO_CEC_Ping_Typed_Push_Supplier (TAO_CEC_Ping_Typed_Push_Supplier const &) = delete;
+  TAO_CEC_Ping_Typed_Push_Supplier (TAO_CEC_Ping_Typed_Push_Supplier &&) = delete;
+  TAO_CEC_Ping_Typed_Push_Supplier &operator= (
+      TAO_CEC_Ping_Typed_Push_Supplier const &) = delete;
+  TAO_CEC_Ping_Typed_Push_Supplier &operator= (TAO_CEC_Ping_Typed_Push_Supplier &&) = delete;
+
+  void work (TAO_CEC_TypedProxyPushConsumer *consumer) override;
 
 private:
   TAO_CEC_SupplierControl *control_;
 };
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
-// ****************************************************************
-
 class TAO_CEC_Ping_Pull_Supplier : public TAO_ESF_Worker<TAO_CEC_ProxyPullConsumer>
 {
 public:
   TAO_CEC_Ping_Pull_Supplier (TAO_CEC_SupplierControl *control);
 
-  virtual void work (TAO_CEC_ProxyPullConsumer *consumer);
+  TAO_CEC_Ping_Pull_Supplier (TAO_CEC_Ping_Pull_Supplier const &) = delete;
+  TAO_CEC_Ping_Pull_Supplier (TAO_CEC_Ping_Pull_Supplier &&) = delete;
+  TAO_CEC_Ping_Pull_Supplier &operator= (TAO_CEC_Ping_Pull_Supplier const &) = delete;
+  TAO_CEC_Ping_Pull_Supplier &operator= (TAO_CEC_Ping_Pull_Supplier &&) = delete;
+
+  void work (TAO_CEC_ProxyPullConsumer *consumer) override;
 
 private:
   TAO_CEC_SupplierControl *control_;

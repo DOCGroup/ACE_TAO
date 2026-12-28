@@ -1,8 +1,5 @@
-// ******************************************************************
-// Include Section
-// ******************************************************************
-
 #include "ace/Get_Opt.h"
+#include <memory>
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_stdio.h"
 
@@ -11,28 +8,26 @@
 
 #include "Notify_Test_Client.h"
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
-static const ACE_TCHAR *ior = ACE_TEXT ("file://test_monitor.ior");
-static const ACE_TCHAR *ready_output_file = ACE_TEXT ("ready.txt");
+static ACE_TCHAR const *ior = ACE_TEXT ("file://test_monitor.ior");
+static ACE_TCHAR const *ready_output_file = ACE_TEXT ("ready.txt");
 static unsigned int expected = 2000;
 static unsigned int delay_period = 5;
-static unsigned int delay_count = 0;
+static unsigned int delay_count {};
 static Notify_Structured_Push_Consumer* consumer_1 = 0;
 
 class Consumer_Client : public Notify_Test_Client
 {
 public:
-  virtual int parse_args (int argc, ACE_TCHAR *argv[]);
+  int parse_args (int argc, ACE_TCHAR* argv[]) override;
 };
 
 
 int
 Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:e:p:d:o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:e:p:d:o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -41,23 +36,18 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
         case 'k':
           ior = get_opts.optarg;
           break;
-
         case 'e':
           expected = ACE_OS::atoi (get_opts.optarg);
           break;
-
         case 'p':
           delay_period = ACE_OS::atoi (get_opts.optarg);
           break;
-
         case 'd':
           delay_count = ACE_OS::atoi (get_opts.optarg);
           break;
-
         case 'o':
           ready_output_file = get_opts.optarg;
           break;
-
         default:
           ACE_ERROR_RETURN ((LM_ERROR,
             "usage:  %s "
@@ -67,13 +57,12 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
             "-p <how many seconds to delay> "
             "-o <readyfile> -e <# of events> "
             "\n",
-            argv [0]),
+            argv[0]),
             -1);
       }
   // Indicates successful parsing of the command line
   return 0;
 }
-
 
 static CosNotifyChannelAdmin::ConsumerAdmin_ptr
 create_consumeradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
@@ -84,7 +73,6 @@ create_consumeradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 
   return CosNotifyChannelAdmin::ConsumerAdmin::_duplicate (admin.in ());
 }
-
 
 static void
 create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
@@ -101,13 +89,9 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
   consumer_1->_connect (admin);
 }
 
-// ******************************************************************
-// Main Section
-// ******************************************************************
-
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int status = 0;
+  int status {};
 
   try
     {
@@ -121,8 +105,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      CosNotifyChannelAdmin::EventChannel_var ec =
-        client.create_event_channel ("MyEventChannel", 0);
+      CosNotifyChannelAdmin::EventChannel_var const ec = client.create_event_channel ("MyEventChannel", 0);
 
 #ifdef TEST_QOS_MAX_QUEUE_LENGTH
       ACE_OS::printf ("%s: setting max queue length to 1000\n", argv[0]);
@@ -133,9 +116,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ec->set_admin(properties);
 #endif //TEST_QOS_MAX_QUEUE_LENGTH
 
-      CORBA::ORB_ptr orb = client.orb ();
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::ORB_ptr const orb = client.orb ();
+      CORBA::Object_var const object = orb->string_to_object (ior);
 
       MonitorTestInterface_var sig =
         MonitorTestInterface::_narrow (object.in ());
@@ -147,8 +129,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      CosNotifyChannelAdmin::ConsumerAdmin_var admin =
-        create_consumeradmin (ec.in ());
+      CosNotifyChannelAdmin::ConsumerAdmin_var const admin = create_consumeradmin (ec.in ());
 
       if (CORBA::is_nil (admin.in ()))
         {
@@ -163,17 +144,17 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "\nConsumer waiting for events...\n"));
 
-      FILE* ready_file = ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ready_output_file), "w");
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ready_file (
+          ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ready_output_file), "w"), &ACE_OS::fclose);
 
-      if (ready_file == 0)
-        {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open ready file for writing\n"),
-                            1);
-        }
+        if (!ready_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open ready file for writing\n"), 1);
+          }
 
-      ACE_OS::fprintf (ready_file, "ready\n");
-      ACE_OS::fclose (ready_file);
+        ACE_OS::fprintf (ready_file.get (), "ready\n");
+      }
 
       client.ORB_run ();
 #ifdef PAUSE_ON_EXIT
@@ -188,7 +169,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       sig->finished (MonitorTestInterface::Consumer);
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("Consumer Error: ");
       status = 1;

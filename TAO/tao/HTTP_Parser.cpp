@@ -14,12 +14,12 @@
 #include "ace/OS_NS_string.h"
 #include "ace/CORBA_macros.h"
 
-static const ACE_TCHAR file_prefix[] = ACE_TEXT ("http:");
+static ACE_TCHAR const file_prefix[] = ACE_TEXT ("http:");
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 bool
-TAO_HTTP_Parser::match_prefix (const char *nior_string) const
+TAO_HTTP_Parser::match_prefix (char const *nior_string) const
 {
   ACE_TString ior_string = ACE_TEXT_CHAR_TO_TCHAR (nior_string);
   return (ACE_OS::strncmp (ior_string.c_str (),
@@ -28,18 +28,17 @@ TAO_HTTP_Parser::match_prefix (const char *nior_string) const
 }
 
 CORBA::Object_ptr
-TAO_HTTP_Parser::parse_string (const char *nior,
+TAO_HTTP_Parser::parse_string (char const *nior,
                                CORBA::ORB_ptr orb)
 {
   // Skip the prefix, we know it is there because this method in only
   // called if <match_prefix> returns 1.
   ACE_TString ior = ACE_TEXT_CHAR_TO_TCHAR (nior);
-  const ACE_TCHAR *http_url =
-    ior.c_str () + sizeof (::file_prefix) + 1;
+  ACE_TCHAR const * const http_url = ior.c_str () + sizeof (::file_prefix) + 1;
 
   ACE_TCHAR *hostname = nullptr;
   ACE_TCHAR *filename = nullptr;
-  const ACE_TCHAR *ptr = nullptr;
+  ACE_TCHAR const *ptr {};
   u_short port = 80;
 
   if (http_url[0] == '/')
@@ -50,9 +49,13 @@ TAO_HTTP_Parser::parse_string (const char *nior,
     {
       ptr = ACE_OS::strstr (http_url, ACE_TEXT (":"));
       if (ptr)
-        port = static_cast<u_short> (ACE_OS::atoi (ptr + 1));
+        {
+          port = static_cast<u_short> (ACE_OS::atoi (ptr + 1));
+        }
       else
-        ptr = ACE_OS::strstr (http_url, ACE_TEXT ("/"));
+        {
+          ptr = ACE_OS::strstr (http_url, ACE_TEXT ("/"));
+        }
 
     if(!ptr)
       return nullptr;
@@ -75,7 +78,7 @@ TAO_HTTP_Parser::parse_string (const char *nior,
     }
   }
 
-  ACE_Message_Block* mb = nullptr;
+  ACE_Message_Block *mb {};
   ACE_NEW_THROW_EX (mb,
                     ACE_Message_Block (),
                     CORBA::INTERNAL ());
@@ -107,7 +110,7 @@ TAO_HTTP_Parser::parse_string (const char *nior,
   {
       client.close ();
       return nullptr;
-  }
+    }
 
   // We get multiple message blocks back, concatenate them to
   // one large string
@@ -129,6 +132,5 @@ ACE_STATIC_SVC_DEFINE (TAO_HTTP_Parser,
 ACE_FACTORY_DEFINE (TAO, TAO_HTTP_Parser)
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
 
 #endif /* TAO_HAS_HTTP_PARSER == 1 */

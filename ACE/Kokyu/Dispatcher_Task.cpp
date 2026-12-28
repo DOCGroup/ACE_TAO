@@ -15,8 +15,7 @@ namespace
 
 namespace Kokyu
 {
-typedef ACE_Cached_Allocator<Dispatch_Queue_Item, ACE_SYNCH_MUTEX>
-Dispatch_Queue_Item_Allocator;
+using Dispatch_Queue_Item_Allocator = ACE_Cached_Allocator<Dispatch_Queue_Item, ACE_SYNCH_MUTEX>;
 
 int
 Dispatcher_Task::initialize ()
@@ -53,10 +52,10 @@ Dispatcher_Task::initialize ()
       this->msg_queue(this->the_queue_);
     }
 
-  if (this->allocator_ == 0)
+  if (this->allocator_ == nullptr)
     {
       ACE_NEW_RETURN (this->allocator_,
-                      Dispatch_Queue_Item_Allocator(ALLOC_POOL_CHUNKS),
+                      Dispatch_Queue_Item_Allocator (ALLOC_POOL_CHUNKS),
                       -1);
       own_allocator_ = 1;
     }
@@ -92,7 +91,7 @@ Dispatcher_Task::svc ()
 
   while (!done)
     {
-      ACE_Message_Block *mb = 0;
+      ACE_Message_Block *mb {};
 
       if (this->getq (mb) == -1)
         {
@@ -109,41 +108,45 @@ Dispatcher_Task::svc ()
 
       //ACE_DEBUG ((LM_DEBUG, "(%t) : next command got from queue\n"));
 
-      Dispatch_Queue_Item *qitem =
-        dynamic_cast<Dispatch_Queue_Item*> (mb);
+      Dispatch_Queue_Item * const qitem = dynamic_cast<Dispatch_Queue_Item*> (mb);
 
-      if (qitem == 0)
+      if (qitem == nullptr)
         {
           ACE_Message_Block::release (mb);
           continue;
         }
 
-      Dispatch_Command* command = qitem->command ();
+      Dispatch_Command * const command = qitem->command ();
 
       ACE_ASSERT(command != 0);
-      int result = command->execute ();
+      int const result = command->execute ();
 
       if (command->can_be_deleted ())
+      {
         command->destroy ();
+      }
 
       ACE_Message_Block::release (mb);
 
       if (result == -1)
+      {
         done = 1;
+      }
     }
   return 0;
 }
 
 int
-Dispatcher_Task::enqueue (const Dispatch_Command* cmd,
-                          const QoSDescriptor& qos_info)
+Dispatcher_Task::enqueue (Dispatch_Command const *cmd, QoSDescriptor const &qos_info)
 {
-  void* buf = this->allocator_->malloc (sizeof (Dispatch_Queue_Item));
+  void * const buf = this->allocator_->malloc (sizeof (Dispatch_Queue_Item));
 
-  if (buf == 0)
+  if (buf == nullptr)
+  {
     return -1;
+  }
 
-  ACE_Message_Block *mb =
+  ACE_Message_Block * const mb =
     new (buf) Dispatch_Queue_Item (cmd,
                                    qos_info,
                                    &(this->data_block_),
@@ -179,12 +182,11 @@ int Dispatcher_Task::get_native_prio ()
   return prio;
 }
 
-void Dispatch_Queue_Item::init_i (const QoSDescriptor& qos_info)
+void Dispatch_Queue_Item::init_i (QoSDescriptor const &qos_info)
 {
   this->msg_priority (qos_info.preemption_priority_);
   this->msg_execution_time (qos_info.execution_time_);
   this->msg_deadline_time (qos_info.deadline_);
 }
-
 }
 

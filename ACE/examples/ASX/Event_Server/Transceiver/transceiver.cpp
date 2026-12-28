@@ -74,16 +74,16 @@ Event_Transceiver::handle_signal (int, siginfo_t *, ucontext_t *)
   return 0;
 }
 
-Event_Transceiver::Event_Transceiver ()
-{
-}
+Event_Transceiver::Event_Transceiver () = default;
 
 Event_Transceiver::Event_Transceiver (int argc, ACE_TCHAR *argv[])
 {
   if (this->parse_args (argc, argv) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("parse_args")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("parse_args")));
+    }
   else
     {
       ACE_Sig_Set sig_set;
@@ -95,9 +95,11 @@ Event_Transceiver::Event_Transceiver (int argc, ACE_TCHAR *argv[])
       if (ACE_Reactor::instance ()->register_handler
           (sig_set,
            this) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("%p\n"),
-                    ACE_TEXT ("register_handler")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("%p\n"),
+                      ACE_TEXT ("register_handler")));
+        }
 
       // We need to register <this> here before we're connected since
       // otherwise <get_handle> will return the connection socket
@@ -105,9 +107,11 @@ Event_Transceiver::Event_Transceiver (int argc, ACE_TCHAR *argv[])
       else if (ACE_Event_Handler::register_stdin_handler (this,
                                                           ACE_Reactor::instance (),
                                                           ACE_Thread_Manager::instance ()) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("%p\n"),
-                    ACE_TEXT ("register_stdin_handler")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("%p\n"),
+                      ACE_TEXT ("register_stdin_handler")));
+        }
 
       // Address of the server.
       ACE_INET_Addr server_addr (this->port_number_,
@@ -126,9 +130,9 @@ Event_Transceiver::Event_Transceiver (int argc, ACE_TCHAR *argv[])
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("%p\n"),
                       this->host_name_));
-          ACE_Reactor::instance()->remove_handler (sig_set);
-          ACE_Event_Handler::remove_stdin_handler (ACE_Reactor::instance(),
-                                                   ACE_Thread_Manager::instance());
+          ACE_Reactor::instance ()->remove_handler (sig_set);
+          ACE_Event_Handler::remove_stdin_handler (ACE_Reactor::instance (),
+                                                   ACE_Thread_Manager::instance ());
         }
     }
 }
@@ -141,10 +145,12 @@ Event_Transceiver::open (void *)
   if (ACE_Reactor::instance ()->register_handler
       (this,
        ACE_Event_Handler::READ_MASK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("register_handler")),
-                       -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("register_handler")),
+                        -1);
+    }
   return 0;
 }
 
@@ -153,9 +159,13 @@ Event_Transceiver::handle_input (ACE_HANDLE handle)
 {
   // Determine whether we play the role of a consumer or a supplier.
   if (handle == ACE_STDIN)
-    return this->transmitter ();
+    {
+      return this->transmitter ();
+    }
   else
-    return this->receiver ();
+    {
+      return this->receiver ();
+    }
 }
 
 int
@@ -166,11 +176,13 @@ Event_Transceiver::transmitter ()
               this->role_));
 
   char buf[BUFSIZ];
-  ssize_t n = ACE_OS::read (ACE_STDIN, buf, sizeof buf);
-  int result = 0;
+  ssize_t const n = ACE_OS::read (ACE_STDIN, buf, sizeof buf);
+  int result {};
 
   if (n <= 0 || this->peer ().send_n (buf, n) != n)
+  {
     result = -1;
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) leaving %s transmitter\n"),
@@ -187,12 +199,14 @@ Event_Transceiver::receiver ()
 
   char buf[BUFSIZ];
 
-  ssize_t n = this->peer ().recv (buf, sizeof buf);
-  int result = 0;
+  ssize_t const n = this->peer ().recv (buf, sizeof buf);
+  int result {};
 
   if (n <= 0
       || ACE_OS::write (ACE_STDOUT, buf, n) != n)
+  {
     result = -1;
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) leaving %s receiver\n"),
@@ -205,21 +219,24 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (ACE_Service_Config::open (argv[0]) == -1
       && errno != ENOENT)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("open")),
-                       -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("open")),
+                        -1);
+    }
 
   // Create and initialize the transceiver.
   Event_Transceiver transceiver (argc, argv);
 
   // Demonstrate how we can check if a constructor failed...
   if (ACE_LOG_MSG->op_status () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("Event_Transceiver constructor failed")),
-                       -1);
-
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("Event_Transceiver constructor failed")),
+                        -1);
+    }
 
   // Run event loop until either the event server shuts down or we get
   // a SIGINT.

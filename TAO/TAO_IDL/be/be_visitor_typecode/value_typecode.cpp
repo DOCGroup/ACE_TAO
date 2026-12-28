@@ -1,22 +1,14 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file  value_typecode.cpp
- *
- *  Structure TypeCode generation visitor.
- *
+ *  @file value_typecode.cpp
+ *  @brief Structure TypeCode generation visitor.
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #include "typecode.h"
 
 TAO::be_visitor_value_typecode::be_visitor_value_typecode (
   be_visitor_context * ctx)
   : be_visitor_typecode_defn (ctx)
-  , is_recursive_ (false)
-  , is_nested_ (false)
 {
 }
 
@@ -32,8 +24,8 @@ TAO::be_visitor_value_typecode::visit_valuetype (be_valuetype * node)
   be_visitor_typecode_defn::QNode const * const qnode =
     this->queue_lookup (this->tc_queue_, node);
 
-  ACE_Unbounded_Queue<AST_Type *> recursion_queue;
-  bool in_recursion = node->in_recursion (recursion_queue);
+  std::vector<AST_Type *> recursion_queue;
+  bool const in_recursion = node->in_recursion (recursion_queue);
   if (qnode && in_recursion)
     {
       // we're repeated and we're recursive so just leave
@@ -75,8 +67,8 @@ TAO::be_visitor_value_typecode::visit_valuetype (be_valuetype * node)
     node->data_members_count (AST_Field::vis_PUBLIC)
     + node->data_members_count (AST_Field::vis_PRIVATE);
 
-  ACE_CString const fields_name (ACE_CString ("_tao_fields_")
-                                 + node->flat_name ());
+  std::string fields_name ("_tao_fields_");
+  fields_name += node->flat_name ();
 
   // Generate array containing value field characteristics.
   os << "static TAO::TypeCode::Value_Field<char const *, "
@@ -84,11 +76,11 @@ TAO::be_visitor_value_typecode::visit_valuetype (be_valuetype * node)
 
   if (count == 0)
     {
-      os << "* const " << fields_name.c_str () << " = 0;" << be_nl;
+      os << "* const " << fields_name << " {};" << be_nl;
     }
   else
     {
-      os << fields_name.c_str () << "[] =" << be_idt_nl
+      os << fields_name << "[] =" << be_idt_nl
          << "{" << be_idt_nl;
 
       if (this->visit_members (node) != 0)
@@ -102,9 +94,9 @@ TAO::be_visitor_value_typecode::visit_valuetype (be_valuetype * node)
 
   // Generate the TypeCode instantiation.
 
-  static char const StringType[]      = "char const *";
-  static char const TypeCodeType[]    = "::CORBA::TypeCode_ptr const *";
-  static char const MemberArrayType[] =
+  static constexpr char StringType[]      = "char const *";
+  static constexpr char TypeCodeType[]    = "::CORBA::TypeCode_ptr const *";
+  static constexpr char MemberArrayType[] =
     "TAO::TypeCode::Value_Field<char const *, "
     "::CORBA::TypeCode_ptr const *> const *";
 
@@ -157,12 +149,12 @@ TAO::be_visitor_value_typecode::visit_valuetype (be_valuetype * node)
 
       ACE_ASSERT (base_type);
 
-      os << "&" << base_type->tc_name () << "," << be_nl;
+      os << "std::addressof (" << base_type->tc_name () << ")," << be_nl;
     }
   else
     {
       // No concrete base.
-      os << "&::CORBA::_tc_null," << be_nl;
+      os << "std::addressof (::CORBA::_tc_null)," << be_nl;
     }
 
   // Fields
@@ -219,7 +211,7 @@ TAO::be_visitor_value_typecode::gen_member_typecodes (be_valuetype * node)
       be_visitor_typecode_defn::QNode const * const qnode =
         this->queue_lookup (this->tc_queue_, node);
 
-      ACE_Unbounded_Queue<AST_Type *> recursion_queue;
+      std::vector<AST_Type *> recursion_queue;
       recursion_queue.enqueue_tail (node);
       if (qnode
         && member_type->in_recursion (recursion_queue))
@@ -241,7 +233,7 @@ TAO::be_visitor_value_typecode::visit_members (be_valuetype * node)
     node->data_members_count (AST_Field::vis_PUBLIC)
     + node->data_members_count (AST_Field::vis_PRIVATE);
 
-  size_t i = 0;
+  size_t i {};
 
   for (UTL_ScopeActiveIterator si (node, UTL_Scope::IK_decls);
        !si.is_done ();
@@ -279,7 +271,7 @@ TAO::be_visitor_value_typecode::visit_members (be_valuetype * node)
 
       os << "{ "
          << "\"" << member_decl->original_local_name () << "\", "
-         << "&"  << member_type->tc_name () << ", ";
+         << "std::addressof (" << member_type->tc_name () << "), ";
 
       switch (vis)
         {

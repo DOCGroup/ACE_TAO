@@ -1,12 +1,7 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   Counting_Consumer.h
- *
+ *  @file Counting_Consumer.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef CEC_COUNTING_CONSUMER_H
 #define CEC_COUNTING_CONSUMER_H
@@ -31,8 +26,11 @@
 class CEC_Test_Export CEC_Counting_Consumer : public POA_CosEventComm::PushConsumer
 {
 public:
-  /// Constructor
   CEC_Counting_Consumer (const char* name);
+  CEC_Counting_Consumer (CEC_Counting_Consumer const &) = delete;
+  CEC_Counting_Consumer (CEC_Counting_Consumer &&) = delete;
+  CEC_Counting_Consumer &operator= (CEC_Counting_Consumer const &) = delete;
+  CEC_Counting_Consumer &operator= (CEC_Counting_Consumer &&) = delete;
 
   /// Simple connect/disconnect methods..
   void connect (CosEventChannelAdmin::ConsumerAdmin_ptr consumer_admin);
@@ -42,27 +40,26 @@ public:
   /// expected count.
   void dump_results (int expected_count, int tolerance);
 
-  // = The CosEventComm::PushConsumer methods
+  /// @name CosEventComm::PushConsumer operations
+  /// @{
 
-  /// The skeleton methods.
-  virtual void push (const CORBA::Any& events);
-  virtual void disconnect_push_consumer ();
+  void push (CORBA::Any const &events) override;
+  void disconnect_push_consumer () override;
+  /// @}
 
   /// Keep track of the number of events received.
-  CORBA::ULong event_count;
+  CORBA::ULong event_count {};
 
   /// Keep track of the number of disconnect calls received.
-  CORBA::ULong disconnect_count;
+  CORBA::ULong disconnect_count {};
 
 protected:
   /// The proxy
   CosEventChannelAdmin::ProxyPushSupplier_var supplier_proxy_;
 
   /// The name
-  const char* name_;
+  char const *name_;
 };
-
-// ****************************************************************
 
 /**
  * @class CEC_Pull_Counting_Consumer
@@ -74,8 +71,11 @@ protected:
 class CEC_Test_Export CEC_Pull_Counting_Consumer : public POA_CosEventComm::PullConsumer
 {
 public:
-  /// Constructor
   CEC_Pull_Counting_Consumer (const char* name);
+  CEC_Pull_Counting_Consumer (CEC_Pull_Counting_Consumer const &) = delete;
+  CEC_Pull_Counting_Consumer (CEC_Pull_Counting_Consumer &&) = delete;
+  CEC_Pull_Counting_Consumer &operator= (CEC_Pull_Counting_Consumer const &) = delete;
+  CEC_Pull_Counting_Consumer &operator= (CEC_Pull_Counting_Consumer &&) = delete;
 
   /// Simple connect/disconnect methods..
   void connect (CosEventChannelAdmin::ConsumerAdmin_ptr consumer_admin);
@@ -88,25 +88,24 @@ public:
   CORBA::Any *pull ();
   CORBA::Any *try_pull (CORBA::Boolean_out has_event);
 
-  // = The CosEventComm::PullConsumer methods
-  /// The skeleton methods.
-  virtual void disconnect_pull_consumer ();
+  /// @name CosEventComm::PullConsumer operations
+  /// @{
+  void disconnect_pull_consumer () override;
+  /// @}
 
   /// Keep track of the number of events received.
-  CORBA::ULong event_count;
+  CORBA::ULong event_count {};
 
   /// Keep track of the number of disconnect calls received.
-  CORBA::ULong disconnect_count;
+  CORBA::ULong disconnect_count {};
 
 protected:
   /// The proxy
   CosEventChannelAdmin::ProxyPullSupplier_var supplier_proxy_;
 
   /// The name
-  const char* name_;
+  char const *name_;
 };
-
-// ****************************************************************
 
 class CEC_Test_Export CEC_Counting_Consumer_Task : public ACE_Task_Base
 {
@@ -114,9 +113,12 @@ public:
   /// Create the task...
   CEC_Counting_Consumer_Task (CEC_Pull_Counting_Consumer *consumer,
                               int milliseconds = 0);
+  CEC_Counting_Consumer_Task (CEC_Counting_Consumer_Task const &) = delete;
+  CEC_Counting_Consumer_Task (CEC_Counting_Consumer_Task &&) = delete;
+  CEC_Counting_Consumer_Task &operator= (CEC_Counting_Consumer_Task const &) = delete;
+  CEC_Counting_Consumer_Task &operator= (CEC_Counting_Consumer_Task &&) = delete;
 
-  // = Check the ACE_Task_Base documentation.
-  int svc ();
+  int svc () override;
 
   void stop ();
   CORBA::ULong pull_count ();
@@ -132,9 +134,9 @@ private:
   int stop_flag_;
 
   /// Count the number of pull() calls
-  CORBA::ULong pull_count_;
+  CORBA::ULong pull_count_ {};
 
-  /// If not zero then pause for <milliseconds> before sending each
+  /// If nonzero, pause for @c milliseconds_ before each
   /// event.
   int milliseconds_;
 

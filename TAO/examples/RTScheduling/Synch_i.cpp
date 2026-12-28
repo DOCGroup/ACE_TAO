@@ -1,4 +1,5 @@
 #include "Synch_i.h"
+#include <memory>
 
 Synch_i::Synch_i ()
 {
@@ -23,5 +24,5 @@ Synch_i::synched ()
 ACE_Time_Value*
 Synch_i::base_time ()
 {
-  return &this->base_time_;
+  return std::addressof (this->base_time_);
 }

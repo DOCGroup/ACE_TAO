@@ -1,21 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    public_ci.cpp
- *
- *  Visitor generating code for Union Branch in the client inline file.
- *
+ *  @file public_ci.cpp
+ *  @brief Generates inline definitions of the union branch accessors.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "union_branch.h"
 
-// *****************************************************
-//  Visitor for union_branch in the client inline file.
-// *****************************************************
+#include <string>
 
-// constructor
 be_visitor_union_branch_public_ci::be_visitor_union_branch_public_ci (
     be_visitor_context *ctx
   )
@@ -23,10 +15,7 @@ be_visitor_union_branch_public_ci::be_visitor_union_branch_public_ci (
 {
 }
 
-// destructor
-be_visitor_union_branch_public_ci::~be_visitor_union_branch_public_ci ()
-{
-}
+be_visitor_union_branch_public_ci::~be_visitor_union_branch_public_ci () = default;
 
 int
 be_visitor_union_branch_public_ci::emit_getter_validation (
@@ -43,7 +32,7 @@ be_visitor_union_branch_public_ci::emit_getter_validation (
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
   *os << "if (_tao_member_index (this->disc_) != "
       << static_cast<ACE_CDR::ULong> (index) << "UL)"
       << be_idt_nl
@@ -53,11 +42,10 @@ be_visitor_union_branch_public_ci::emit_getter_validation (
   return 0;
 }
 
-// visit the union_branch node
 int
 be_visitor_union_branch_public_ci::visit_union_branch (be_union_branch *node)
 {
-  be_type *bt = dynamic_cast<be_type*> (node->field_type ());
+  be_type * const bt = dynamic_cast<be_type*> (node->field_type ());
 
   if (!bt)
     {
@@ -82,16 +70,14 @@ be_visitor_union_branch_public_ci::visit_union_branch (be_union_branch *node)
   return 0;
 }
 
-// Visit operations on all possible data types that a union_branch can be.
-
 int
 be_visitor_union_branch_public_ci::visit_array (be_array *node)
 {
-  be_union_branch *ub =
+  be_union_branch * const ub =
     dynamic_cast<be_union_branch*> (this->ctx_->node ());
-  be_union *bu =
+  be_union * const bu =
     dynamic_cast<be_union*> (this->ctx_->scope ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -112,7 +98,7 @@ be_visitor_union_branch_public_ci::visit_array (be_array *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   // If bt is not a typedef and is defined inside the union.
   if (bt->node_type () != AST_Decl::NT_typedef
@@ -140,10 +126,7 @@ be_visitor_union_branch_public_ci::visit_array (be_array *node)
 
   // For anonymous arrays, the type name has a _ prepended. We compute the
   // full_name with or without the underscore and use it later on.
-  char fname [NAMEBUFSIZE];
-  ACE_OS::memset (fname,
-                  '\0',
-                  NAMEBUFSIZE);
+  std::string fname;
 
   // If bt is not a typedef and is defined inside the union
   if (bt->node_type () != AST_Decl::NT_typedef
@@ -155,26 +138,22 @@ be_visitor_union_branch_public_ci::visit_array (be_array *node)
 
       if (bt->is_nested ())
         {
-          be_decl *parent =
+          be_decl * const parent =
             dynamic_cast<be_scope*> (bt->defined_in ())->decl ();
-          ACE_OS::sprintf (fname,
-                           "%s::_%s",
-                           parent->full_name (),
-                           bt->local_name ()->get_string ());
+          fname = parent->full_name ();
+          fname += "::_";
+          fname += bt->local_name ()->get_string ();
         }
       else
         {
-          ACE_OS::sprintf (fname,
-                           "_%s",
-                           bt->full_name ());
+          fname = "_";
+          fname += bt->full_name ();
         }
     }
   else
     {
       // Typedefed node.
-      ACE_OS::sprintf (fname,
-                       "%s",
-                       bt->full_name ());
+      fname = bt->full_name ();
     }
 
   // Set method.
@@ -213,7 +192,9 @@ be_visitor_union_branch_public_ci::visit_array (be_array *node)
       << bu->name () << "::" << ub->local_name () << " () const" << be_nl
       << "{" << be_idt_nl;
   if (this->emit_getter_validation (ub) == -1)
-    return -1;
+    {
+      return -1;
+    }
   *os << "return this->u_." << ub->local_name () << "_;" << be_uidt_nl
       << "}";
 
@@ -223,11 +204,11 @@ be_visitor_union_branch_public_ci::visit_array (be_array *node)
 int
 be_visitor_union_branch_public_ci::visit_enum (be_enum *node)
 {
-  be_union_branch *ub =
+  be_union_branch * const ub =
     dynamic_cast<be_union_branch*> (this->ctx_->node ());
-  be_union *bu =
+  be_union * const bu =
     dynamic_cast<be_union*> (this->ctx_->scope ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // heck if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -248,7 +229,7 @@ be_visitor_union_branch_public_ci::visit_enum (be_enum *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   // Set method.
   TAO_INSERT_COMMENT (os);
@@ -285,7 +266,9 @@ be_visitor_union_branch_public_ci::visit_enum (be_enum *node)
       << bu->name () << "::" << ub->local_name () << " () const" << be_nl
       << "{" << be_idt_nl;
   if (this->emit_getter_validation (ub) == -1)
-    return -1;
+    {
+      return -1;
+    }
   *os << "return this->u_." << ub->local_name () << "_;" << be_uidt_nl
       << "}";
 
@@ -295,11 +278,11 @@ be_visitor_union_branch_public_ci::visit_enum (be_enum *node)
 int
 be_visitor_union_branch_public_ci::visit_interface (be_interface *node)
 {
-  be_union_branch *ub =
+  be_union_branch * const ub =
     dynamic_cast<be_union_branch*> (this->ctx_->node ());
-  be_union *bu =
+  be_union * const bu =
     dynamic_cast<be_union*> (this->ctx_->scope ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -320,7 +303,7 @@ be_visitor_union_branch_public_ci::visit_interface (be_interface *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   // Set method.
   TAO_INSERT_COMMENT (os);
@@ -345,12 +328,12 @@ be_visitor_union_branch_public_ci::visit_interface (be_interface *node)
       ub->gen_default_label_value (os, bu);
     }
 
-  bool bt_is_defined = node->is_defined ();
+  bool const bt_is_defined = node->is_defined ();
 
   *os << ";" << be_nl
-      << "typedef "
+      << "using OBJECT_FIELD = "
       << bt->nested_type_name (bu, "_var")
-      << " OBJECT_FIELD;" << be_nl
+      << ";" << be_nl
       << "ACE_NEW (" << be_idt << be_idt_nl
       << "this->u_." << ub->local_name () << "_," << be_nl;
 
@@ -376,7 +359,9 @@ be_visitor_union_branch_public_ci::visit_interface (be_interface *node)
       << bu->name () << "::" << ub->local_name () << " () const" << be_nl
       << "{" << be_idt_nl;
   if (this->emit_getter_validation (ub) == -1)
-    return -1;
+    {
+      return -1;
+    }
   *os << "return this->u_." << ub->local_name () << "_->in ();" << be_uidt_nl
       << "}";
 
@@ -386,11 +371,11 @@ be_visitor_union_branch_public_ci::visit_interface (be_interface *node)
 int
 be_visitor_union_branch_public_ci::visit_interface_fwd (be_interface_fwd *node)
 {
-  be_union_branch *ub =
+  be_union_branch * const ub =
     dynamic_cast<be_union_branch*> (this->ctx_->node ());
-  be_union *bu =
+  be_union * const bu =
     dynamic_cast<be_union*> (this->ctx_->scope ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -411,7 +396,7 @@ be_visitor_union_branch_public_ci::visit_interface_fwd (be_interface_fwd *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   // Set method.
   TAO_INSERT_COMMENT (os);
@@ -436,12 +421,12 @@ be_visitor_union_branch_public_ci::visit_interface_fwd (be_interface_fwd *node)
       ub->gen_default_label_value (os, bu);
     }
 
-  bool bt_is_defined = node->full_definition ()->is_defined ();
+  bool const bt_is_defined = node->full_definition ()->is_defined ();
 
   *os << ";" << be_nl
-      << "typedef "
+      << "using OBJECT_FIELD = "
       << bt->nested_type_name (bu, "_var")
-      << " OBJECT_FIELD;" << be_nl
+      << ";" << be_nl
       << "ACE_NEW (" << be_idt << be_idt_nl
       << "this->u_." << ub->local_name () << "_," << be_nl;
 
@@ -467,7 +452,9 @@ be_visitor_union_branch_public_ci::visit_interface_fwd (be_interface_fwd *node)
       << bu->name () << "::" << ub->local_name () << " () const" << be_nl
       << "{" << be_idt_nl;
   if (this->emit_getter_validation (ub) == -1)
-    return -1;
+    {
+      return -1;
+    }
   *os << "return this->u_." << ub->local_name () << "_->in ();" << be_uidt_nl
       << "}";
 
@@ -495,11 +482,11 @@ be_visitor_union_branch_public_ci::visit_valuetype_fwd (be_valuetype_fwd *node)
 int
 be_visitor_union_branch_public_ci::emit_valuetype_common  (be_type *node)
 {
-  be_union_branch *ub =
+  be_union_branch * const ub =
     dynamic_cast<be_union_branch*> (this->ctx_->node ());
-  be_union *bu =
+  be_union * const bu =
     dynamic_cast<be_union*> (this->ctx_->scope ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -520,7 +507,7 @@ be_visitor_union_branch_public_ci::emit_valuetype_common  (be_type *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   // Set method.
   TAO_INSERT_COMMENT (os);
@@ -547,9 +534,9 @@ be_visitor_union_branch_public_ci::emit_valuetype_common  (be_type *node)
 
   *os << ";" << be_nl
       << "::CORBA::add_ref (val);" << be_nl
-      << "typedef "
+      << "using OBJECT_FIELD = "
       << bt->nested_type_name (bu, "_var")
-      << " OBJECT_FIELD;" << be_nl
+      << ";" << be_nl
       << "ACE_NEW (" << be_idt << be_idt_nl
       << "this->u_." << ub->local_name () << "_," << be_nl
       << "OBJECT_FIELD (val)" << be_uidt_nl
@@ -563,7 +550,9 @@ be_visitor_union_branch_public_ci::emit_valuetype_common  (be_type *node)
       << bu->name () << "::" << ub->local_name () << " () const" << be_nl
       << "{" << be_idt_nl;
   if (this->emit_getter_validation (ub) == -1)
-    return -1;
+    {
+      return -1;
+    }
   *os << "return this->u_." << ub->local_name () << "_->in ();" << be_uidt_nl
       << "}";
 
@@ -572,14 +561,13 @@ be_visitor_union_branch_public_ci::emit_valuetype_common  (be_type *node)
 
 int
 be_visitor_union_branch_public_ci::visit_predefined_type (
-    be_predefined_type *node
-  )
+    be_predefined_type *node)
 {
-  be_union_branch *ub =
+  be_union_branch * const ub =
     dynamic_cast<be_union_branch*> (this->ctx_->node ());
-  be_union *bu =
+  be_union * const bu =
     dynamic_cast<be_union*> (this->ctx_->scope ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -600,7 +588,7 @@ be_visitor_union_branch_public_ci::visit_predefined_type (
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   // Set method.
   TAO_INSERT_COMMENT (os);
@@ -610,14 +598,13 @@ be_visitor_union_branch_public_ci::visit_predefined_type (
       << "void" << be_nl
       << bu->name () << "::" << ub->local_name () << " (";
 
-
-  AST_PredefinedType::PredefinedType pt = node->pt ();
+  AST_PredefinedType::PredefinedType const pt = node->pt ();
 
   if (pt == AST_PredefinedType::PT_pseudo
       || pt == AST_PredefinedType::PT_object
       || pt == AST_PredefinedType::PT_abstract)
     {
-      *os << "const ::" << bt->name () << "_ptr";
+      *os << "::" << bt->name () << "_ptr const";
     }
   else if (pt == AST_PredefinedType::PT_value)
     {
@@ -625,7 +612,7 @@ be_visitor_union_branch_public_ci::visit_predefined_type (
     }
   else if (pt == AST_PredefinedType::PT_any)
     {
-      *os << "const ::" << bt->name () << " &";
+      *os << "::" << bt->name () << " const &";
     }
   else
     {
@@ -653,7 +640,7 @@ be_visitor_union_branch_public_ci::visit_predefined_type (
   switch (pt)
     {
       case AST_PredefinedType::PT_object:
-        *os << "typedef ::CORBA::Object_var OBJECT_FIELD;" << be_nl
+        *os << "using OBJECT_FIELD = ::CORBA::Object_var;" << be_nl
             << "ACE_NEW (" << be_idt << be_idt_nl
             << "this->u_." << ub->local_name () << "_," << be_nl
             << "OBJECT_FIELD (::CORBA::Object::_duplicate (val))"
@@ -662,7 +649,7 @@ be_visitor_union_branch_public_ci::visit_predefined_type (
 
         break;
       case AST_PredefinedType::PT_abstract:
-        *os << "typedef ::CORBA::AbstractBase_var OBJECT_FIELD;" << be_nl
+        *os << "using OBJECT_FIELD = ::CORBA::AbstractBase_var;" << be_nl
             << "ACE_NEW (" << be_idt << be_idt_nl
             << "this->u_." << ub->local_name () << "_," << be_nl
             << "OBJECT_FIELD (::CORBA::AbstractBase::_duplicate (val))"
@@ -713,7 +700,9 @@ be_visitor_union_branch_public_ci::visit_predefined_type (
             << " () const" << be_nl
             << "{" << be_idt_nl;
         if (this->emit_getter_validation (ub) == -1)
-          return -1;
+          {
+            return -1;
+          }
         *os << "return this->u_." << ub->local_name ()
             << "_->in ();" << be_uidt_nl;
         *os << "}";
@@ -728,7 +717,9 @@ be_visitor_union_branch_public_ci::visit_predefined_type (
             << " () const" << be_nl
             << "{" << be_idt_nl;
         if (this->emit_getter_validation (ub) == -1)
-          return -1;
+          {
+            return -1;
+          }
         *os << "return this->u_." << ub->local_name ()
             << "_;" << be_uidt_nl;
         *os << "}";
@@ -743,7 +734,9 @@ be_visitor_union_branch_public_ci::visit_predefined_type (
             << " () const" << be_nl
             << "{" << be_idt_nl;
         if (this->emit_getter_validation (ub) == -1)
-          return -1;
+          {
+            return -1;
+          }
         *os << "return this->u_." << ub->local_name ()
             << "_;" << be_uidt_nl;
         *os << "}";
@@ -753,12 +746,14 @@ be_visitor_union_branch_public_ci::visit_predefined_type (
         // Get method with read-only access.
         *os << "/// Retrieve the member." << be_nl
             << "ACE_INLINE" << be_nl
-            << "const ::" << bt->name () << " &" << be_nl
+            << "::" << bt->name () << " const &" << be_nl
             << bu->name () << "::" << ub->local_name ()
             << " () const" << be_nl
             << "{" << be_idt_nl;
         if (this->emit_getter_validation (ub) == -1)
-          return -1;
+          {
+            return -1;
+          }
         *os << "return *this->u_." << ub->local_name () << "_;" << be_uidt_nl
             << "}" << be_nl_2;
 
@@ -770,7 +765,9 @@ be_visitor_union_branch_public_ci::visit_predefined_type (
             << " ()" << be_nl
             << "{" << be_idt_nl;
         if (this->emit_getter_validation (ub) == -1)
-          return -1;
+          {
+            return -1;
+          }
         *os << "return *this->u_." << ub->local_name () << "_;" << be_uidt_nl
             << "}";
         break;
@@ -785,7 +782,9 @@ be_visitor_union_branch_public_ci::visit_predefined_type (
             << " () const" << be_nl
             << "{" << be_idt_nl;
         if (this->emit_getter_validation (ub) == -1)
-          return -1;
+          {
+            return -1;
+          }
         *os << "return this->u_." << ub->local_name () << "_;" << be_uidt_nl
             << "}";
 
@@ -810,11 +809,11 @@ be_visitor_union_branch_public_ci::visit_map (be_map *node)
 int
 be_visitor_union_branch_public_ci::visit_seq_map_common (be_type *node)
 {
-  be_union_branch *ub =
+  be_union_branch * const ub =
     dynamic_cast<be_union_branch*> (this->ctx_->node ());
-  be_union *bu =
+  be_union * const bu =
     dynamic_cast<be_union*> (this->ctx_->scope ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -835,7 +834,7 @@ be_visitor_union_branch_public_ci::visit_seq_map_common (be_type *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   TAO_INSERT_COMMENT (os);
 
@@ -844,7 +843,7 @@ be_visitor_union_branch_public_ci::visit_seq_map_common (be_type *node)
       << "ACE_INLINE" << be_nl
       << "void" << be_nl
       << bu->name () << "::" << ub->local_name ()
-      << " (const " << bt->name () << " &val)" << be_nl
+      << " (" << bt->name () << " const &val)" << be_nl
       << "{" << be_idt_nl
       << "// Set the discriminant value." << be_nl
       << "this->_reset ();" << be_nl
@@ -870,11 +869,13 @@ be_visitor_union_branch_public_ci::visit_seq_map_common (be_type *node)
   // Readonly get method.
   *os << "/// Readonly get method." << be_nl
       << "ACE_INLINE" << be_nl
-      << "const " << bt->name () << " &" << be_nl
+      << bt->name () << " const &" << be_nl
       << bu->name () << "::" << ub->local_name () << " () const" << be_nl
       << "{" << be_idt_nl;
   if (this->emit_getter_validation (ub) == -1)
-    return -1;
+    {
+      return -1;
+    }
   *os << "return *this->u_." << ub->local_name () << "_;" << be_uidt_nl
       << "}" << be_nl_2;
 
@@ -885,7 +886,9 @@ be_visitor_union_branch_public_ci::visit_seq_map_common (be_type *node)
       << bu->name () << "::" << ub->local_name () << " ()" << be_nl
       << "{" << be_idt_nl;
   if (this->emit_getter_validation (ub) == -1)
-    return -1;
+    {
+      return -1;
+    }
   *os << "return *this->u_." << ub->local_name () << "_;" << be_uidt_nl
       << "}";
 
@@ -895,9 +898,9 @@ be_visitor_union_branch_public_ci::visit_seq_map_common (be_type *node)
 int
 be_visitor_union_branch_public_ci::visit_string (be_string *node)
 {
-  be_union_branch *ub =
+  be_union_branch * const ub =
     dynamic_cast<be_union_branch*> (this->ctx_->node ());
-  be_union *bu =
+  be_union * const bu =
     dynamic_cast<be_union*> (this->ctx_->scope ());
 
   if (ub == nullptr || bu == nullptr)
@@ -909,7 +912,7 @@ be_visitor_union_branch_public_ci::visit_string (be_string *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   // Three methods to set the string value.
 
@@ -920,7 +923,7 @@ be_visitor_union_branch_public_ci::visit_string (be_string *node)
       << "ACE_INLINE" << be_nl
       << "void" << be_nl;
 
-  if (node->width () == (long) sizeof (char))
+  if (node->width () == sizeof (char))
     {
       *os << bu->name () << "::" << ub->local_name () << " (char *val)";
     }
@@ -956,13 +959,13 @@ be_visitor_union_branch_public_ci::visit_string (be_string *node)
       << "void" << be_nl
       << bu->name () << "::" << ub->local_name ();
 
-  if (node->width () == (long) sizeof (char))
+  if (node->width () == sizeof (char))
     {
-      *os << " (const char *val)" << be_nl << "{" << be_idt_nl;
+      *os << " (char const *val)" << be_nl << "{" << be_idt_nl;
     }
   else
     {
-      *os << " (const ::CORBA::WChar *val)" << be_nl << "{" << be_idt_nl;
+      *os << " (::CORBA::WChar const *val)" << be_nl << "{" << be_idt_nl;
     }
 
   *os << "// Set the discriminant value." << be_nl
@@ -983,7 +986,7 @@ be_visitor_union_branch_public_ci::visit_string (be_string *node)
       << "// Set the value." << be_nl
       << "this->u_." << ub->local_name () << "_ = ";
 
-  if (node->width () == (long) sizeof (char))
+  if (node->width () == sizeof (char))
     {
       *os << "::CORBA::string_dup (val);" << be_uidt_nl
           << "}" << be_nl_2;
@@ -1000,13 +1003,13 @@ be_visitor_union_branch_public_ci::visit_string (be_string *node)
       << "void" << be_nl
       << bu->name () << "::" << ub->local_name ();
 
-  if (node->width () == (long) sizeof (char))
+  if (node->width () == sizeof (char))
     {
-      *os << " (const ::CORBA::String_var &val)" << be_nl;
+      *os << " (::CORBA::String_var const &val)" << be_nl;
     }
   else
     {
-      *os << " (const ::CORBA::WString_var &val)" << be_nl;
+      *os << " (::CORBA::WString_var const &val)" << be_nl;
     }
 
   *os << "{" << be_idt_nl
@@ -1027,7 +1030,7 @@ be_visitor_union_branch_public_ci::visit_string (be_string *node)
   *os << ";" << be_nl
       << "// Set the value." << be_nl;
 
-  if (node->width () == (long) sizeof (char))
+  if (node->width () == sizeof (char))
     {
       *os << "::CORBA::String_var " << ub->local_name ();
     }
@@ -1044,20 +1047,22 @@ be_visitor_union_branch_public_ci::visit_string (be_string *node)
   *os << "ACE_INLINE" << be_nl;
 
   // Get method.
-  if (node->width () == (long) sizeof (char))
+  if (node->width () == sizeof (char))
     {
-      *os << "const char *" << be_nl;
+      *os << "char const *" << be_nl;
     }
   else
     {
-      *os << "const ::CORBA::WChar *" << be_nl;
+      *os << "::CORBA::WChar const *" << be_nl;
     }
 
   *os << bu->name () << "::" << ub->local_name ()
       << " () const // get method" << be_nl
       << "{" << be_idt_nl;
   if (this->emit_getter_validation (ub) == -1)
-    return -1;
+    {
+      return -1;
+    }
   *os << "return this->u_." << ub->local_name () << "_;" << be_uidt_nl
       << "}";
 
@@ -1067,11 +1072,11 @@ be_visitor_union_branch_public_ci::visit_string (be_string *node)
 int
 be_visitor_union_branch_public_ci::visit_structure (be_structure *node)
 {
-  be_union_branch *ub =
+  be_union_branch * const ub =
     dynamic_cast<be_union_branch*> (this->ctx_->node ());
-  be_union *bu =
+  be_union * const bu =
     dynamic_cast<be_union*> (this->ctx_->scope ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -1092,7 +1097,7 @@ be_visitor_union_branch_public_ci::visit_structure (be_structure *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   // If bt is not a typedef and is defined inside the union
   if (bt->node_type () != AST_Decl::NT_typedef
@@ -1125,7 +1130,7 @@ be_visitor_union_branch_public_ci::visit_structure (be_structure *node)
       << "ACE_INLINE" << be_nl
       << "void" << be_nl
       << bu->name () << "::" << ub->local_name ()
-      << " (const " << bt->name () << " &val)" << be_nl
+      << " (" << bt->name () << " const &val)" << be_nl
       << "{" << be_idt_nl
       << "// Set the discriminant value." << be_nl
       << "this->_reset ();" << be_nl
@@ -1162,12 +1167,14 @@ be_visitor_union_branch_public_ci::visit_structure (be_structure *node)
   // Readonly get method.
   *os << "// Readonly get method." << be_nl
       << "ACE_INLINE" << be_nl
-      << "const " << bt->name () << " &" << be_nl
+      << bt->name () << " const &" << be_nl
       << bu->name () << "::" << ub->local_name () << " () const" << be_nl
       << "{" << be_idt_nl;
 
   if (this->emit_getter_validation (ub) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (bt->size_type () == be_type::VARIABLE
       || node->has_constructor ())
@@ -1189,7 +1196,9 @@ be_visitor_union_branch_public_ci::visit_structure (be_structure *node)
       << "{" << be_idt_nl;
 
   if (this->emit_getter_validation (ub) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (bt->size_type () == be_type::VARIABLE
       || node->has_constructor ())
@@ -1209,7 +1218,7 @@ be_visitor_union_branch_public_ci::visit_structure (be_structure *node)
 int
 be_visitor_union_branch_public_ci::visit_structure_fwd (be_structure_fwd *node)
 {
-  be_structure *s =
+  be_structure * const s =
     dynamic_cast<be_structure*> (node->full_definition ());
 
   return this->visit_structure (s);
@@ -1222,7 +1231,7 @@ be_visitor_union_branch_public_ci::visit_typedef (be_typedef *node)
   this->ctx_->alias (node);
 
   // The node to be visited in the base primitve type that gets typedefed.
-  be_type *bt = node->primitive_base_type ();
+  be_type * const bt = node->primitive_base_type ();
 
   if (!bt || (bt->accept (this) == -1))
     {
@@ -1240,11 +1249,11 @@ be_visitor_union_branch_public_ci::visit_typedef (be_typedef *node)
 int
 be_visitor_union_branch_public_ci::visit_union (be_union *node)
 {
-  be_union_branch *ub =
+  be_union_branch * const ub =
     dynamic_cast<be_union_branch*> (this->ctx_->node ());
-  be_union *bu =
+  be_union * const bu =
     dynamic_cast<be_union*> (this->ctx_->scope ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Check if we are visiting this node via a visit to a typedef node.
   if (this->ctx_->alias ())
@@ -1265,7 +1274,7 @@ be_visitor_union_branch_public_ci::visit_union (be_union *node)
                         -1);
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   // If bt is not a typedef and is defined inside the union
   if (bt->node_type () != AST_Decl::NT_typedef
@@ -1298,7 +1307,7 @@ be_visitor_union_branch_public_ci::visit_union (be_union *node)
       << "ACE_INLINE" << be_nl
       << "void" << be_nl
       << bu->name () << "::" << ub->local_name ()
-      << " (const " << bt->name () << " &val)" << be_nl
+      << " (" << bt->name () << " const &val)" << be_nl
       << "{" << be_idt_nl
       << "// Set the discriminant value." << be_nl
       << "this->_reset ();" << be_nl
@@ -1324,11 +1333,13 @@ be_visitor_union_branch_public_ci::visit_union (be_union *node)
   // Readonly get method.
   *os << "// Readonly get method." << be_nl
       << "ACE_INLINE" << be_nl
-      << "const " << bt->name () << " &" << be_nl
+      << bt->name () << " const &" << be_nl
       << bu->name () << "::" << ub->local_name () << " () const" << be_nl
       << "{" << be_idt_nl;
   if (this->emit_getter_validation (ub) == -1)
-    return -1;
+    {
+      return -1;
+    }
   *os << "return *this->u_." << ub->local_name () << "_;" << be_uidt_nl
       << "}" << be_nl_2;
 
@@ -1339,7 +1350,9 @@ be_visitor_union_branch_public_ci::visit_union (be_union *node)
       << bu->name () << "::" << ub->local_name () << " ()" << be_nl
       << "{" << be_idt_nl;
   if (this->emit_getter_validation (ub) == -1)
-    return -1;
+    {
+      return -1;
+    }
   *os << "return *this->u_." << ub->local_name () << "_;" << be_uidt_nl
       << "}";
 
@@ -1349,7 +1362,7 @@ be_visitor_union_branch_public_ci::visit_union (be_union *node)
 int
 be_visitor_union_branch_public_ci::visit_union_fwd (be_union_fwd *node)
 {
-  be_union *u =
+  be_union * const u =
     dynamic_cast<be_union*> (node->full_definition ());
 
   return this->visit_union (u);

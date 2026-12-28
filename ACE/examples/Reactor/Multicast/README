@@ -1,7 +1,5 @@
-
-
 The following test illustrates the SOCK Mcast multicast wrappers in
-conjunction with the Reactor.  This test was written by Tim Harrison
+conjunction with the Reactor. This test was written by Tim Harrison
 (harrison@cs.wustl.edu).
 
 To run the server type:

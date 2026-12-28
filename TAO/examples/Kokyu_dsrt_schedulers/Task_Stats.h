@@ -1,13 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
  *  @file Task_Stats.h
- *
- *  Utility Stats class that maintains the readings.
- *
+ *  @brief Utility Stats class that maintains the readings.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef TASK_STATS_H
 #define TASK_STATS_H
 
@@ -39,11 +34,12 @@ typedef ACE_Singleton<Base_Time, TAO_SYNCH_MUTEX> BASE_TIME;
 class Kokyu_DSRT_Schedulers_Export Task_Stats
 {
  public:
-  /// Constructor
   Task_Stats ();
-
-  /// Destructor
   ~Task_Stats ();
+  Task_Stats (Task_Stats const &) = delete;
+  Task_Stats &operator= (Task_Stats const &) = delete;
+  Task_Stats (Task_Stats &&) = delete;
+  Task_Stats &operator= (Task_Stats &&) = delete;
 
   /// Init
   int init (size_t max_samples);
@@ -57,7 +53,7 @@ class Kokyu_DSRT_Schedulers_Export Task_Stats
   /// Record a sample
   int sample (ACE_UINT32 thr_run_time, int thr_count);
 
-  void dump_samples (const ACE_TCHAR *file_name, const ACE_TCHAR *msg);
+  void dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg);
  protected:
   void dump_latency_stats (ACE_TCHAR *out_msg, ACE_UINT32 sf);
 

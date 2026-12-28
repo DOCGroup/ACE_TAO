@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    bpr_thread.cpp
+ *  @file bpr_thread.cpp
  *
- *  Exercises drivers for a bounded packet relay, based on threaded timer queues.
+ *  @brief Exercises drivers for a bounded packet relay, based on threaded timer queues.
  *
  *  @author Chris Gill <cdgill@cs.wustl.edu>
  *  @author Douglas C. Schmidt   <d.schmidt@vanderbilt.edu>
@@ -11,16 +9,13 @@
  * Based on the Timer Queue Test example written by Carlos O'Ryan <coryan@cs.wustl.edu>
  * and Douglas C. Schmidt <d.schmidt@vanderbilt.edu> and Sergio Flores-Gaitan <sergio@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "Thread_Bounded_Packet_Relay.h"
 #include <memory>
 
-typedef Bounded_Packet_Relay_Driver<Thread_Timer_Queue>
-  THREAD_BOUNDED_PACKET_RELAY_DRIVER;
+using THREAD_BOUNDED_PACKET_RELAY_DRIVER = Bounded_Packet_Relay_Driver<Thread_Timer_Queue>;
 
-typedef ACE_Command_Callback<Bounded_Packet_Relay,Bounded_Packet_Relay::ACTION>
-  INPUT_CALLBACK;
+using INPUT_CALLBACK = ACE_Command_Callback<Bounded_Packet_Relay, Bounded_Packet_Relay::ACTION>;
 
 // A snippet from Andrew Marvell (Oliver Cromwell's poet laureate)
 static const char input_text [] =
@@ -36,7 +31,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_NEW_RETURN (input_task_mgr,
                   ACE_Thread_Manager,
                   -1);
-  std::unique_ptr <ACE_Thread_Manager> mgr (input_task_mgr);
+  std::unique_ptr <ACE_Thread_Manager> const mgr (input_task_mgr);
 
   // Construct a new input device wrapper.  Auto ptr ensures memory is
   // freed when we exit this scope.
@@ -50,15 +45,15 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   // Construct a new output device wrapper.  Auto ptr ensures memory
   // is freed when we exit this scope.
-  Text_Output_Device_Wrapper *output_device = 0;
+  Text_Output_Device_Wrapper *output_device = nullptr;
   ACE_NEW_RETURN (output_device,
                   Text_Output_Device_Wrapper,
                   -1);
-  std::unique_ptr <Text_Output_Device_Wrapper> output (output_device);
+  std::unique_ptr <Text_Output_Device_Wrapper> const output (output_device);
 
   // Construct a new bounded packet relay.  Auto ptr ensures memory is
   // freed when we exit this scope.
-  Bounded_Packet_Relay *packet_relay = 0;
+  Bounded_Packet_Relay *packet_relay = nullptr;
   ACE_NEW_RETURN (packet_relay,
                   Bounded_Packet_Relay (input_task_mgr,
                                         input_device,
@@ -69,12 +64,12 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   // Construct a receive input callback command for the relay, and register
   // it with the input device.  Auto ptr ensures memory is freed when we exit
   // this scope.
-  INPUT_CALLBACK *input_callback = 0;
+  INPUT_CALLBACK *input_callback = nullptr;
   ACE_NEW_RETURN (input_callback,
                   INPUT_CALLBACK (*packet_relay,
                                   &Bounded_Packet_Relay::receive_input),
                   -1);
-  std::unique_ptr <INPUT_CALLBACK> callback (input_callback);
+  std::unique_ptr <INPUT_CALLBACK> const callback (input_callback);
   if (input_device->set_send_input_msg_cmd (input_callback) < 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -84,7 +79,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   // Construct a new bounded packet relay driver.  Auto ptr ensures
   // memory is freed when we exit this scope.
-  THREAD_BOUNDED_PACKET_RELAY_DRIVER *tbprd = 0;
+  THREAD_BOUNDED_PACKET_RELAY_DRIVER *tbprd = nullptr;
 
   ACE_NEW_RETURN (tbprd,
                   Thread_Bounded_Packet_Relay_Driver (packet_relay),

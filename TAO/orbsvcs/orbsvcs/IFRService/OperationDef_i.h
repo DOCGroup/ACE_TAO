@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    OperationDef_i.h
- *
- *  OperationDef servant class.
- *
+ *  @file OperationDef_i.h
+ *  @brief OperationDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_OPERATIONDEF_I_H
 #define TAO_OPERATIONDEF_I_H
@@ -40,20 +32,18 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IFRService_Export TAO_OperationDef_i : public virtual TAO_Contained_i
 {
 public:
-  /// Constructor
-  TAO_OperationDef_i (TAO_Repository_i *repo);
+  explicit TAO_OperationDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_OperationDef_i ();
+  ~TAO_OperationDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 
   /// From Contained_i's pure virtual function.
-  virtual CORBA::Contained::Description *describe ();
+  CORBA::Contained::Description *describe () override;
 
   /// From Contained_i's pure virtual function.
-  virtual CORBA::Contained::Description *describe_i ();
+  CORBA::Contained::Description *describe_i () override;
 
   virtual CORBA::TypeCode_ptr result ();
 
@@ -71,9 +61,9 @@ public:
 
   CORBA::ParDescriptionSeq *params_i ();
 
-  virtual void params (const CORBA::ParDescriptionSeq &params);
+  virtual void params (CORBA::ParDescriptionSeq const &params);
 
-  void params_i (const CORBA::ParDescriptionSeq &params);
+  void params_i (CORBA::ParDescriptionSeq const &params);
 
   virtual CORBA::OperationMode mode ();
 
@@ -87,17 +77,17 @@ public:
 
   CORBA::ContextIdSeq *contexts_i ();
 
-  virtual void contexts (const CORBA::ContextIdSeq &contexts);
+  virtual void contexts (CORBA::ContextIdSeq const &contexts);
 
-  void contexts_i (const CORBA::ContextIdSeq &contexts);
+  void contexts_i (CORBA::ContextIdSeq const &contexts);
 
   virtual CORBA::ExceptionDefSeq *exceptions ();
 
   CORBA::ExceptionDefSeq *exceptions_i ();
 
-  virtual void exceptions (const CORBA::ExceptionDefSeq &exceptions);
+  virtual void exceptions (CORBA::ExceptionDefSeq const &exceptions);
 
-  void exceptions_i (const CORBA::ExceptionDefSeq &exceptions);
+  void exceptions_i (CORBA::ExceptionDefSeq const &exceptions);
 
   // Common code for containers to call in
   // making descriptions.

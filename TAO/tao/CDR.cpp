@@ -1,4 +1,5 @@
 #include "tao/CDR.h"
+#include <cstring>
 #include "tao/Timeprobe.h"
 #include "tao/ORB_Core.h"
 #include "tao/SystemException.h"
@@ -12,7 +13,7 @@
 
 #if defined (ACE_ENABLE_TIMEPROBES)
 
-static const char *TAO_CDR_Timeprobe_Description[] =
+static char const *TAO_CDR_Timeprobe_Description[] =
 {
   "OutputCDR::ctor[1] - enter",
   "OutputCDR::ctor[1] - leave",
@@ -76,9 +77,9 @@ TAO_OutputCDR::TAO_OutputCDR (size_t size,
 #if defined (TAO_ZERO_TAO_OUTPUTCDR_ALLOCATED_BUFFERS)
   // Zero out the buffer if we allocated the buffer.
   if (size == 0)
-    (void) ACE_OS::memset (this->current()->wr_ptr(),
-                           0,
-                           this->current()->space());
+    {
+      (void) std::memset (this->current()->wr_ptr(), 0, this->current()->space());
+    }
 #endif /* TAO_ZERO_TAO_OUTPUTCDR_ALLOCATED_BUFFERS */
 }
 
@@ -221,14 +222,13 @@ TAO_OutputCDR::fragment_stream (ACE_CDR::ULong pending_alignment,
   return true;  // Success.
 }
 
-
 int
 TAO_OutputCDR::offset (char* pos)
 {
-  int offset = 0;
-  const ACE_Message_Block * cur_mb = this->begin ();
+  int offset {};
+  ACE_Message_Block const * cur_mb = this->begin ();
   char* wr_ptr = this->current ()->wr_ptr ();
-  bool found = false;
+  bool found {};
 
   while (cur_mb != this->end ())
   {
@@ -243,7 +243,9 @@ TAO_OutputCDR::offset (char* pos)
     }
 
     if (wr_ptr == cur_mb->wr_ptr ())
+    {
       break;
+    }
 
     cur_mb = cur_mb->cont();
   }
@@ -256,10 +258,7 @@ TAO_OutputCDR::offset (char* pos)
   return offset;
 }
 
-
-// ****************************************************************
-
-TAO_InputCDR::TAO_InputCDR (const TAO_OutputCDR& rhs,
+TAO_InputCDR::TAO_InputCDR (TAO_OutputCDR const& rhs,
                             ACE_Allocator* buffer_allocator,
                             ACE_Allocator* data_block_allocator,
                             ACE_Allocator* message_block_allocator,
@@ -309,6 +308,5 @@ TAO_InputCDR::clr_mb_flags( ACE_Message_Block::Message_Flags less_flags )
 {
   return start_.clr_self_flags( less_flags );
 }
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL

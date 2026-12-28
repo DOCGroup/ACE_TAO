@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    APC.cpp
+ *  @file APC.cpp
  *
- *  Tests the WFMO_Reactor's ability to handle regular APC
+ *  @brief Tests the WFMO_Reactor's ability to handle regular APC
  *  notifications.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "ace/OS_main.h"
 
@@ -17,19 +14,20 @@
 #include "ace/Reactor.h"
 #include "ace/Auto_Event.h"
 #include "ace/Log_Msg.h"
+#include <memory>
 
 class Event_Handler : public ACE_Event_Handler
 {
 public:
-  int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0);
+  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr);
 
-  int handle_timeout (const ACE_Time_Value &tv, const void *arg = 0);
+  int handle_timeout (ACE_Time_Value const &tv, void const *arg = nullptr);
 
   ACE_Auto_Event handle_;
-  int iterations_;
+  int iterations_ {};
 };
 
-static Event_Handler *global_event_handler;
+static Event_Handler *global_event_handler {};
 
 static void WINAPI
 apc_callback (DWORD)
@@ -48,7 +46,9 @@ queue_apc ()
                                  ::GetCurrentThread (),  // handle to the thread
                                  0);                     // argument for the APC function
   if (result == FALSE)
-    ACE_OS::exit (-1);
+    {
+      ACE_OS::exit (-1);
+    }
 }
 
 int
@@ -67,8 +67,8 @@ Event_Handler::handle_signal (int, siginfo_t *, ucontext_t *)
 }
 
 int
-Event_Handler::handle_timeout (const ACE_Time_Value &,
-                               const void *)
+Event_Handler::handle_timeout (ACE_Time_Value const &,
+                               void const *)
 {
   ACE_DEBUG ((LM_DEBUG,
               "(%t) timeout occurred @ %T\n"));
@@ -81,14 +81,14 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 {
   Event_Handler event_handler;
   event_handler.iterations_ = 5;
-  global_event_handler = &event_handler;
+  global_event_handler = std::addressof (event_handler);
 
-  int result = ACE_Reactor::instance ()->register_handler (&event_handler,
+  int result = ACE_Reactor::instance ()->register_handler (std::addressof (event_handler),
                                                            event_handler.handle_.handle ());
   ACE_TEST_ASSERT (result == 0);
 
   ACE_Time_Value timeout (2);
-  result = ACE_Reactor::instance ()->schedule_timer (&event_handler,
+  result = ACE_Reactor::instance ()->schedule_timer (std::addressof (event_handler),
                                                      0,
                                                      timeout,
                                                      timeout);
@@ -96,7 +96,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   ACE_Reactor::run_alertable_event_loop ();
 
-  ACE_Reactor::instance ()->cancel_timer(&event_handler);
+  ACE_Reactor::instance ()->cancel_timer (std::addressof (event_handler));
 
   return 0;
 }

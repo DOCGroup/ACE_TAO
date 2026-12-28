@@ -2,15 +2,15 @@
 #include "ace/Get_Opt.h"
 #include "tao/Messaging/Messaging.h"
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
-const ACE_TCHAR *loop_forever_ior = ACE_TEXT ("file://forward_forever.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
+ACE_TCHAR const *loop_forever_ior = ACE_TEXT ("file://forward_forever.ior");
 bool shutdown_only = false;
 
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR * argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:l:s"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:l:s"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -34,20 +34,21 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 {
   try
     {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - ORB_init()\n"));
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp;
       Test::Hello_var hello;
@@ -66,7 +67,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - create timeout policy\n"));
           // Three second relative roundtrip timeout.
-          TimeBase::TimeT timeout_period = 30000000u;
+          TimeBase::TimeT const timeout_period = 30000000u;
 
           CORBA::Any timeout_as_any;
           timeout_as_any <<= timeout_period;
@@ -102,13 +103,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                 }
 
               ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - loop_forever call\n"));
-              CORBA::String_var the_string = hello->get_string ();
+              CORBA::String_var const the_string = hello->get_string ();
 
               ACE_ERROR_RETURN ((LM_ERROR,
                                   "ERROR - We have managed to invoke a server method. \n"),
                                 1);
             }
-          catch (const CORBA::TIMEOUT &)
+          catch (CORBA::TIMEOUT const &)
             {
               // Hooray - all OK
               ACE_DEBUG ((LM_DEBUG, "Test OK - RELATIVE_RT_TIMEOUT ends location forward loop.\n"));
@@ -133,7 +134,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - End\n"));
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("ERROR: Exception caught:");
       return 1;

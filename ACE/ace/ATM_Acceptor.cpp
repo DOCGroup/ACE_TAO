@@ -1,4 +1,5 @@
 #include "ace/ATM_Acceptor.h"
+#include <cstring>
 
 #if defined (ACE_HAS_ATM)
 
@@ -41,9 +42,9 @@ ACE_ATM_Acceptor::get_local_addr (ACE_ATM_Addr &local_addr)
 
   if (::WSAIoctl ((int) ((ACE_SOCK_Acceptor *)this) -> get_handle (),
                 SIO_GET_ATM_ADDRESS,
- (LPVOID) &deviceID,
+ static_cast<LPVOID> (&deviceID),
                 sizeof (DWORD),
- (LPVOID)&addr,
+ static_cast<LPVOID> (&addr),
                 sizeof (ATM_ADDRESS),
                 &ret,
                 0,
@@ -53,10 +54,8 @@ ACE_ATM_Acceptor::get_local_addr (ACE_ATM_Addr &local_addr)
     return -1;
   }
 
-  laddr = (struct sockaddr_atm *)local_addr.get_addr ();
-  ACE_OS::memcpy ((void *)& (laddr -> satm_number),
- (void *)&addr,
-                 ATM_ADDR_SIZE - 1);
+  laddr = static_cast<struct sockaddr_atm *> (local_addr.get_addr ());
+  std::memcpy (&(laddr -> satm_number), &addr, ATM_ADDR_SIZE - 1);
 
   return 0;
 #elif defined (ACE_HAS_FORE_ATM_XTI)
@@ -64,11 +63,11 @@ ACE_ATM_Acceptor::get_local_addr (ACE_ATM_Addr &local_addr)
 
   return 0;
 #elif defined (ACE_HAS_LINUX_ATM)
-  ATM_Addr *myaddr = (ATM_Addr *)local_addr.get_addr ();
+  ATM_Addr *myaddr = static_cast<ATM_Addr *> (local_addr.get_addr ());
   int addrlen = sizeof (myaddr->sockaddratmsvc);
 
   if (ACE_OS::getsockname (acceptor_.get_handle (),
- (struct sockaddr *) & (myaddr->sockaddratmsvc),
+ reinterpret_cast<struct sockaddr *> (& (myaddr->sockaddratmsvc)),
                           &addrlen) < 0) {
     ACELIB_DEBUG ((LM_DEBUG,
                ACE_TEXT ("ATM_Acceptor (get_local_addr): ioctl: %d\n"),
@@ -85,7 +84,7 @@ ACE_ATM_Acceptor::get_local_addr (ACE_ATM_Addr &local_addr)
 }
 
 ACE_HANDLE
-ACE_ATM_Acceptor::open (const ACE_Addr &remote_sap,
+ACE_ATM_Acceptor::open (ACE_Addr const &remote_sap,
                         int backlog,
                         ACE_ATM_Params params)
 {
@@ -123,7 +122,7 @@ ACE_ATM_Acceptor::open (const ACE_Addr &remote_sap,
  ((ACE_SOCK_Acceptor *)this) -> set_handle (ret);
 
   /* Set up the address information to become a server */
-  ACE_OS::memset ((void *) &local_atm_addr, 0, sizeof local_atm_addr);
+  ACE_OS::memset (&local_atm_addr, 0, sizeof local_atm_addr);
   local_atm_addr.satm_family = AF_ATM;
   local_atm_addr.satm_number.AddressType = SAP_FIELD_ANY_AESA_REST;
   local_atm_addr.satm_number.Addr[ ATM_ADDR_SIZE - 1 ]
@@ -154,7 +153,7 @@ ACE_ATM_Acceptor::open (const ACE_Addr &remote_sap,
   //use remote_sap as local_sap
 
   ACE_ATM_Addr local_sap;
-  ATM_Addr *local_sap_addr = (ATM_Addr*)local_sap.get_addr ();
+  ATM_Addr *local_sap_addr = static_cast<ATM_Addr *> (local_sap.get_addr ());
   ACE_ATM_QoS def_qos;
   ATM_QoS qos = def_qos.get_qos ();
 
@@ -252,7 +251,7 @@ ACE_ATM_Acceptor::accept (ACE_ATM_Stream &new_sap,
   ACE_HANDLE n_handle;
   ACE_HANDLE s_handle = ((ACE_SOCK_Acceptor *) this) -> get_handle ();
   struct sockaddr_atm *cli_addr
-    = (struct sockaddr_atm *)remote_addr -> get_addr ();
+    = static_cast<struct sockaddr_atm *> (remote_addr -> get_addr ());
   int caddr_len = sizeof (struct sockaddr_atm);
 
   do {
@@ -261,8 +260,8 @@ ACE_ATM_Acceptor::accept (ACE_ATM_Stream &new_sap,
                               &caddr_len);
   } while (n_handle == ACE_INVALID_HANDLE && errno == EINTR);
 
- ((ACE_ATM_Addr *)remote_addr) -> set (cli_addr,
- ((ACE_ATM_Addr *)remote_addr) -> get_selector ());
+ (static_cast<ACE_ATM_Addr *> (remote_addr)) -> set (cli_addr,
+ (static_cast<ACE_ATM_Addr *> (remote_addr)) -> get_selector ());
  ((ACE_IPC_SAP *)&new_sap) -> set_handle (n_handle);
 
   return 0;
@@ -299,6 +298,5 @@ ACE_ATM_Acceptor::accept (ACE_ATM_Stream &new_sap,
 
 // Close versioned namespace, if enabled by the user.
 ACE_END_VERSIONED_NAMESPACE_DECL
-
 
 #endif /* ACE_HAS_ATM */

@@ -1,27 +1,18 @@
-
-//=============================================================================
 /**
- *  @file    any.h
- *
- *   Tests Anys
- *
+ *  @file any.h
+ *   @brief Tests Anys
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_ANY_H
 #define PARAM_TEST_ANY_H
 
 #include "param_testC.h"
 
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
-//                        test Anys
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+/// test Anys
 class Test_Any
 {
 public:
-  /// ctor
   Test_Any ();
 
   /// dtor
@@ -45,7 +36,7 @@ public:
   int run_sii_test (Param_Test_ptr objref);
 
   /// return operation name
-  const char *opname () const;
+  char const *opname () const;
 
   /// set values for parameters
   int init_parameters (Param_Test_ptr objref);

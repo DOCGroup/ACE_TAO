@@ -1,14 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    ORT_Adapter_Factory.h
- *
+ *  @file ORT_Adapter_Factory.h
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
-
 #ifndef TAO_ORT_ADAPTER_FACTORY_H
 #define TAO_ORT_ADAPTER_FACTORY_H
 
@@ -46,7 +39,6 @@ namespace TAO
     : public ACE_Service_Object
   {
   public:
-    /// Destructor.
     /**
      * @note Even though this class only defines an interface, a
      *       destructor is necessary to avoid dynamic_cast<> failures
@@ -54,7 +46,7 @@ namespace TAO
      *       line option.  Apparently the compiler generated
      *       destructor is inlined.
      */
-    virtual ~ORT_Adapter_Factory ();
+    ~ORT_Adapter_Factory () override;
 
     /// Create a new adapter, in case not possible to allocate, returns 0
     virtual TAO::ORT_Adapter * create () = 0;

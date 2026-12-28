@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    root_exh.cpp
+ *  @file root_exh.cpp
  *
- *  Visitor generating code for Root in the CIAO
+ *  @brief Visitor generating code for Root in the CIAO
  *  exec impl header
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "root.h"
 
@@ -17,9 +14,7 @@ be_visitor_root_exh::be_visitor_root_exh (be_visitor_context *ctx)
 {
 }
 
-be_visitor_root_exh::~be_visitor_root_exh ()
-{
-}
+be_visitor_root_exh::~be_visitor_root_exh () = default;
 
 int
 be_visitor_root_exh::visit_root (be_root *node)
@@ -49,7 +44,7 @@ int
 be_visitor_root_exh::init ()
 {
   // First open the client-side header file for writing.
-  int status =
+  int const status =
     tao_cg->start_ciao_exec_header (
       be_global->be_get_ciao_exec_hdr_fname ());
 

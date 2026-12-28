@@ -1,15 +1,10 @@
-/* -*-C++-*- */
 #ifndef TIMETICKS_
 #define TIMETICKS_
-//=============================================================================
 /**
- *  @file     timetick.h
- *
- * Class definition for SMI Timeticks class.
- *
+ *  @file timetick.h
+ * @brief Class definition for SMI Timeticks class.
  *  @author Michael R. MacFaden <mrm@cisco.com>
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -29,7 +24,7 @@
 
 #include "asnmp/integer.h"
 
-#define TICKOUTBUF 30 // max formatted time string
+inline constexpr int TICKOUTBUF = 30; // max formatted time string
 
 //------------[ TimeTicks Class ]-----------------------------------
 // The timeticks class allows all the functionality of unsigned
@@ -40,32 +35,30 @@
  * @class TimeTicks
  *
  * @brief Define RFC1155 TimeTicks Data object
+ * Behaves like an unsigned integer while retaining a distinct SMI type and
+ * can be used in Vb objects.
  */
 class ASNMP_Export TimeTicks : public SnmpUInt32
 {
 public:
-  TimeTicks( const unsigned long i = 0);
-
-  /// copy constructor
-  TimeTicks( const TimeTicks &t);
-
-  /// destructor
-  ~TimeTicks();
+  TimeTicks (unsigned long const i = 0);
+  TimeTicks (TimeTicks const &t);
+  ~TimeTicks() override;
 
   /// syntax type
-  SmiUINT32 get_syntax();
+  SmiUINT32 get_syntax() override;
 
   /// get a printable ASCII value
-  const char *to_string();
+  char const *to_string () override;
 
   /// create a new instance of this Value
-  SnmpSyntax *clone() const;
+  SnmpSyntax *clone() const override;
 
   /// copy an instance of this Value
-  SnmpSyntax& operator=(SnmpSyntax &val);
+  SnmpSyntax& operator=(SnmpSyntax &val) override;
 
   /// overloaded assignment
-  TimeTicks& operator=( const TimeTicks &uli);
+  TimeTicks &operator= (TimeTicks const &uli);
 
   /// overloaded assignment
   TimeTicks& operator=( const unsigned long int i);
@@ -75,6 +68,6 @@ public:
 
 protected:
   /// for storing printed form
-  char output_buffer[TICKOUTBUF];
+  char output_buffer[TICKOUTBUF] {};
 };
 #endif // TIMETICKS_

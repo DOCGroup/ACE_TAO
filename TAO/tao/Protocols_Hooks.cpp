@@ -14,11 +14,7 @@ TAO_IIOP_Protocol_Properties::TAO_IIOP_Protocol_Properties ()
 {
 }
 
-TAO_UIOP_Protocol_Properties::TAO_UIOP_Protocol_Properties ()
-  : send_buffer_size_ (0),
-    recv_buffer_size_ (0)
-{
-}
+TAO_UIOP_Protocol_Properties::TAO_UIOP_Protocol_Properties () = default;
 
 TAO_SHMIOP_Protocol_Properties::TAO_SHMIOP_Protocol_Properties ()
   : send_buffer_size_ (0),
@@ -52,8 +48,6 @@ TAO_SCIOP_Protocol_Properties::TAO_SCIOP_Protocol_Properties ()
 {
 }
 
-TAO_Protocols_Hooks::~TAO_Protocols_Hooks ()
-{
-}
+TAO_Protocols_Hooks::~TAO_Protocols_Hooks () = default;
 
 TAO_END_VERSIONED_NAMESPACE_DECL

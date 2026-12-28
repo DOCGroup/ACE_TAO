@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Object_T.h
- *
- *   Templatized utilities common to all IDL interfaces.
- *
+ *  @file Object_T.h
+ *   @brief Templatized utilities common to all IDL interfaces.
  *  @author  Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_CORBA_OBJECT_T_H
 #define TAO_CORBA_OBJECT_T_H
@@ -29,7 +23,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace CORBA
 {
   class Object;
-  typedef Object *Object_ptr;
+  using Object_ptr = Object *;
 }
 
 namespace TAO
@@ -38,16 +32,16 @@ namespace TAO
   class Narrow_Utils
   {
   public:
-    typedef T *T_ptr;
+    using T_ptr = T *;
 
     static T_ptr narrow (CORBA::Object_ptr,
-                         const char *repo_id);
+                         char const *repo_id);
 
     /// Version used the operators.
     static T_ptr unchecked_narrow (CORBA::Object_ptr);
 
   private:
-    // Code for lazily evaluated IORs.
+    /// Code for lazily evaluated IORs.
     static T_ptr lazy_evaluation (CORBA::Object_ptr);
   };
 }

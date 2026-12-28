@@ -1,21 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    ub_string.cpp
- *
- *  tests unbounded strings
- *
+ *  @file ub_string.cpp
+ *  @brief tests unbounded strings
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include "ub_string.h"
 
-// ************************************************************************
 //               Test_Unbounded_String
-// ************************************************************************
 
 Test_Unbounded_String::Test_Unbounded_String ()
   : opname_ (CORBA::string_dup ("test_unbounded_string"))
@@ -28,7 +20,7 @@ Test_Unbounded_String::~Test_Unbounded_String ()
   this->opname_ = 0;
 }
 
-const char *
+char const *
 Test_Unbounded_String::opname () const
 {
   return this->opname_;
@@ -66,7 +58,7 @@ Test_Unbounded_String::run_sii_test (Alt_Mapping_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Test_Unbounded_String::run_sii_test\n");
     }
@@ -77,10 +69,10 @@ Test_Unbounded_String::run_sii_test (Alt_Mapping_ptr objref)
 CORBA::Boolean
 Test_Unbounded_String::check_validity ()
 {
-  CORBA::ULong len = this->in_.length ();
+  CORBA::ULong const len = this->in_.length ();
 
-  std::string first_half = this->inout_.substr (0, len);
-  std::string second_half = this->inout_.substr (len, len);
+  std::string const first_half = this->inout_.substr (0, len);
+  std::string const second_half = this->inout_.substr (len, len);
 
   return (this->in_ == this->out_
           && this->in_ == this->ret_

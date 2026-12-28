@@ -13,16 +13,14 @@ TAO_Notify_Reactive_Task::TAO_Notify_Reactive_Task ()
 {
 }
 
-TAO_Notify_Reactive_Task::~TAO_Notify_Reactive_Task ()
-{
-}
+TAO_Notify_Reactive_Task::~TAO_Notify_Reactive_Task () = default;
 
 void
 TAO_Notify_Reactive_Task::init ()
 {
-  ACE_ASSERT (this->timer_.get() == 0);
+  ACE_ASSERT (this->timer_.get() == nullptr);
 
-  TAO_Notify_Timer_Reactor* timer = 0;
+  TAO_Notify_Timer_Reactor* timer {};
   ACE_NEW_THROW_EX (timer,
                     TAO_Notify_Timer_Reactor (),
                     CORBA::NO_MEMORY ());

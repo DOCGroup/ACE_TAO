@@ -1,10 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Framework_Component.h
+ *  @file Framework_Component.h
  *
- * A prototype mechanism that allows framework components, singletons
+ * @brief A prototype mechanism that allows framework components, singletons
  * such as ACE_Reactor, ACE_Proactor, etc, to be registered with a
  * central repository managed by the ACE_Object_Manager or
  * ACE_Service_Config that will handle destruction.
@@ -29,7 +26,6 @@
  *
  *  @author Don Hinton <dhinton@ieee.org>.
  */
-//=============================================================================
 
 #ifndef ACE_FRAMEWORK_COMPONENT_H
 #define ACE_FRAMEWORK_COMPONENT_H
@@ -58,34 +54,33 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Framework_Component
 {
 public:
+  ACE_Framework_Component () = delete;
   friend class ACE_Framework_Repository;
 
-  /// Constructor.
   ACE_Framework_Component (void *_this,
-                           const ACE_TCHAR *dll_name = 0,
-                           const ACE_TCHAR *name = 0);
+                           ACE_TCHAR const *dll_name = nullptr,
+                           ACE_TCHAR const *name = nullptr);
 
-  ACE_Framework_Component (const ACE_Framework_Component &) = delete;
+  ACE_Framework_Component (ACE_Framework_Component const &) = delete;
   ACE_Framework_Component (ACE_Framework_Component &&) = delete;
-  ACE_Framework_Component &operator= (const ACE_Framework_Component &) = delete;
+  ACE_Framework_Component &operator= (ACE_Framework_Component const &) = delete;
   ACE_Framework_Component &operator= (ACE_Framework_Component &&) = delete;
 
   /// Close the contained singleton.
   virtual void close_singleton () = 0;
 
 protected:
-  /// Destructor.
   virtual ~ACE_Framework_Component ();
 
 private:
   /// Pointer to the actual component.
-  const void *this_;
+  void const *this_;
 
   /// Library associated with this component
-  const ACE_TCHAR *dll_name_;
+  ACE_TCHAR const *dll_name_;
 
   /// Component name
-  const ACE_TCHAR *name_;
+  ACE_TCHAR const *name_;
 };
 
 /**
@@ -105,9 +100,9 @@ public:
 
   static constexpr int DEFAULT_SIZE = ACE_DEFAULT_FRAMEWORK_REPOSITORY_SIZE;
 
-  ACE_Framework_Repository (const ACE_Framework_Repository &) = delete;
+  ACE_Framework_Repository (ACE_Framework_Repository const &) = delete;
   ACE_Framework_Repository (ACE_Framework_Repository &&) = delete;
-  ACE_Framework_Repository &operator= (const ACE_Framework_Repository &) = delete;
+  ACE_Framework_Repository &operator= (ACE_Framework_Repository const &) = delete;
   ACE_Framework_Repository &operator= (ACE_Framework_Repository &&) = delete;
 
   /// Close down the repository and free up dynamically allocated
@@ -128,7 +123,10 @@ public:
   /// Delete the dynamically allocated Singleton.
   static void close_singleton ();
 
-  // = Search structure operations (all acquire locks as necessary).
+  /** @name Search structure operations
+   * These operations acquire the repository lock when necessary.
+   */
+  /// @{
 
   /// Insert a new component.  Returns -1 when the repository is full
   /// and 0 on success.
@@ -136,16 +134,17 @@ public:
 
   /// Remove a component.  Returns -1 on error or if component not found
   /// and 0 on success.
-  int remove_component (const ACE_TCHAR *name);
+  int remove_component (ACE_TCHAR const *name);
 
   /// Remove all components associated with a particular dll.
-  int remove_dll_components (const ACE_TCHAR *dll_name);
+  int remove_dll_components (ACE_TCHAR const *dll_name);
 
   /// Return the current size of the repository.
   int current_size () const;
 
   /// Return the total size of the repository.
   int total_size () const;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -159,10 +158,9 @@ protected:
 
 private:
   /// Actually removes the dll components, must be called with locks held.
-  int remove_dll_components_i (const ACE_TCHAR *dll_name);
+  int remove_dll_components_i (ACE_TCHAR const *dll_name);
 
-  /// Compact component_vector_ after components have been removed__maintains
-  /// order.
+  /// Compact component_vector_ after components have been removed while maintaining order.
   void compact ();
 
 private:
@@ -170,7 +168,7 @@ private:
   ACE_Framework_Component **component_vector_ {};
 
   /// Current number of components.
-  int current_size_;
+  int current_size_ {};
 
   /// Maximum number of components.
   int total_size_;

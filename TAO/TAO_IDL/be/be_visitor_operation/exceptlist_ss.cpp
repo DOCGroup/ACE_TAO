@@ -1,20 +1,15 @@
-
-//=============================================================================
 /**
- *  @file    exceptlist_ss.cpp
+ *  @file exceptlist_ss.cpp
  *
- *  Visitor generating code for the list of exceptions that an operation
+ *  @brief Visitor generating code for the list of exceptions that an operation
  *  raises (skeleton/server side).
  *
  *  @author Ossama Othman
  */
-//=============================================================================
 
 #include "operation.h"
 
-// ****************************************************************************
 // visitor to generate the exception list for operations (skeleton/server_side)
-// ****************************************************************************
 
 be_visitor_operation_exceptlist_ss::be_visitor_operation_exceptlist_ss (
     be_visitor_context *ctx
@@ -23,9 +18,7 @@ be_visitor_operation_exceptlist_ss::be_visitor_operation_exceptlist_ss (
 {
 }
 
-be_visitor_operation_exceptlist_ss::~be_visitor_operation_exceptlist_ss ()
-{
-}
+be_visitor_operation_exceptlist_ss::~be_visitor_operation_exceptlist_ss () = default;
 
 int
 be_visitor_operation_exceptlist_ss::visit_operation (be_operation * node)
@@ -38,7 +31,7 @@ be_visitor_operation_exceptlist_ss::visit_operation (be_operation * node)
     {
       *os << "\n#if TAO_HAS_INTERCEPTORS == 1" << be_nl;
 
-      *os << "static ::CORBA::TypeCode_ptr const exceptions[] = " << be_idt_nl;
+      *os << "static ::CORBA::TypeCode_ptr const exceptions[] =" << be_idt_nl;
       *os << "{" << be_idt_nl;
 
       // Initialize an iterator to iterate thru the exception list.
@@ -59,9 +52,9 @@ be_visitor_operation_exceptlist_ss::visit_operation (be_operation * node)
             }
         }
 
-      *os << be_uidt_nl << "};" << be_uidt_nl;
-
-      *os << "\n#endif /* TAO_HAS_INTERCEPTORS */" << be_nl_2;
+      *os << be_uidt_nl << "};"
+          << be_uidt << "\n#endif /* TAO_HAS_INTERCEPTORS */"
+          << be_nl_2;
     }
 
   return 0;

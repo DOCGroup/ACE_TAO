@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    Notifier_Input_Handler.cpp
- *
- *  Implementation of the callback quoter Notifier_Input_Handler class.
- *
+ *  @file Notifier_Input_Handler.cpp
+ *  @brief Implementation of the callback quoter Notifier_Input_Handler class.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "Notifier_Input_Handler.h"
 #include "tao/debug.h"
@@ -14,8 +10,8 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_ctype.h"
+#include <memory>
 
-// Constructor.
 Notifier_Input_Handler::Notifier_Input_Handler ()
   : ior_output_file_ (0),
     argc_ (0),
@@ -24,16 +20,17 @@ Notifier_Input_Handler::Notifier_Input_Handler ()
 {
 }
 
-// Destructor.
 Notifier_Input_Handler::~Notifier_Input_Handler ()
 {
    // Make sure to cleanup the STDIN handler.
   if (ACE_Event_Handler::remove_stdin_handler
       (this->notifier_i_.orb_->orb_core ()->reactor (),
        this->notifier_i_.orb_->orb_core ()->thr_mgr ()) == -1)
-     ACE_ERROR ((LM_ERROR,
-               "%p\n",
-               "remove_stdin_handler"));
+    {
+       ACE_ERROR ((LM_ERROR,
+                 "%p\n",
+                 "remove_stdin_handler"));
+    }
 }
 
 // The naming service is initialized and the naming context as well as
@@ -44,7 +41,9 @@ Notifier_Input_Handler::init_naming_service ()
   CORBA::ORB_var orb = this->orb_manager_.orb ();
 
   if (this->naming_server_.init (orb.in ()) == -1)
+  {
     return -1;
+  }
 
   // create the name for the naming service
   CosNaming::Name notifier_obj_name (1);
@@ -61,7 +60,7 @@ Notifier_Input_Handler::init_naming_service ()
       naming_server_->rebind (notifier_obj_name,
                               notifier_obj.in());
     }
-  catch (const CosNaming::NamingContext::AlreadyBound&)
+  catch (CosNaming::NamingContext::AlreadyBound const &)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Unable to bind %s\n",
@@ -89,10 +88,12 @@ Notifier_Input_Handler::parse_args ()
       case 'f':  // output the IOR toi a file.
         this->ior_output_file_ = ACE_OS::fopen (get_opts.opt_arg (), "w");
         if (this->ior_output_file_ == 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to open %s for writing: %p\n",
-                             get_opts.opt_arg ()),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to open %s for writing: %p\n",
+                               get_opts.opt_arg ()),
+                              -1);
+          }
         break;
 
       case 's': // don't use the naming service
@@ -128,15 +129,19 @@ Notifier_Input_Handler::init (int argc,
   if (this->orb_manager_.init_child_poa (this->argc_,
                                          this->argv_,
                                          "child_poa") == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "init_child_poa"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "init_child_poa"),
+                        -1);
+    }
 
   int retval = this->parse_args ();
 
   if (retval != 0)
+  {
     return retval;
+  }
 
   // Register our <Input_Handler> to handle STDIN events, which will
   // trigger the <handle_input> method to process these events.
@@ -147,10 +152,12 @@ Notifier_Input_Handler::init (int argc,
       (this,
        orb->orb_core ()->reactor (),
        orb->orb_core ()->thr_mgr ()) == -1)
-       ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "register_stdin_handler"),
-                      -1);
+    {
+         ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "register_stdin_handler"),
+                        -1);
+    }
 
   // Stash our ORB pointer for later reference.
   this->notifier_i_.orb (orb.in ());
@@ -158,7 +165,7 @@ Notifier_Input_Handler::init (int argc,
   // Activate the servant in the POA.
   CORBA::String_var str  =
     this->orb_manager_.activate_under_child_poa ("Notifier",
-                                                 &this->notifier_i_);
+                                                 std::addressof (this->notifier_i_));
 
   ACE_DEBUG ((LM_DEBUG,
               "The IOR is: <%s>\n",
@@ -207,7 +214,9 @@ Notifier_Input_Handler::handle_input (ACE_HANDLE)
       // and remove the devil from the picture i.e '\n' ! ;)
       ssize_t const strlen = ACE_OS::read (ACE_STDIN, buf, sizeof buf);
       if (buf[strlen -1] == '\n')
-        buf[strlen -1] = '\0';
+        {
+          buf[strlen -1] = '\0';
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   "%C",
@@ -220,7 +229,7 @@ Notifier_Input_Handler::handle_input (ACE_HANDLE)
           this->notifier_i_.shutdown ();
         }
     }
-   catch (const CORBA::Exception& ex)
+   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Input_Handler::init");
       return -1;

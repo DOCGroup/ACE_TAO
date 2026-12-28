@@ -1,13 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   LB_Factory_Server.h
- *
+ *  @file LB_Factory_Server.h
  *  @author Jaiganesh Balasubramanian <jai@doc.ece.uci.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 
 #include "orbsvcs/CosLoadBalancingC.h"
@@ -28,8 +23,11 @@
 class LB_Factory_Server
 {
 public:
-  /// Constructor
   LB_Factory_Server (int argc, ACE_TCHAR ** argv);
+  LB_Factory_Server (LB_Factory_Server const &) = delete;
+  LB_Factory_Server &operator= (LB_Factory_Server const &) = delete;
+  LB_Factory_Server (LB_Factory_Server &&) = delete;
+  LB_Factory_Server &operator= (LB_Factory_Server &&) = delete;
 
   /// destroys LoadManager, ORB and POA.
   int destroy ();
@@ -47,9 +45,9 @@ public:
 
 private:
   /// Create the Object Group using the Load Manager Reference.
-  int create_object_group (const char *loc_1, const char *loc_2, const char *loc_3);
+  int create_object_group (char const *loc_1, char const *loc_2, char const *loc_3);
 
-  int write_ior_to_file (const char * ior, const char * ior_file);
+  int write_ior_to_file (char const * ior, char const * ior_file);
 
 private:
   /// Load Manager
@@ -60,7 +58,7 @@ private:
 
   CORBA::ORB_var orb_;
   int argc_;
-  ACE_TCHAR ** argv_;
+  ACE_TCHAR **argv_;
   PortableServer::POA_var root_poa_;
   int server_id_;
   ACE_TString factory_ior_file_;

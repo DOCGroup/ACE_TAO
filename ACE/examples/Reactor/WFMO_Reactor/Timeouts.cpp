@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    Timeouts.cpp
+ *  @file Timeouts.cpp
  *
- *  This example application shows how to write Reactor event
+ *  @brief This example application shows how to write Reactor event
  *  loops that handle events for some fixed amount of time.
  *
  *  Run this example (without arguments) to see the timers
@@ -12,12 +11,11 @@
  *
  *  @author Tim Harrison Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "ace/Reactor.h"
 #include "ace/Service_Config.h"
 #include "ace/OS_main.h"
+#include <memory>
 
 
 /**
@@ -28,23 +26,26 @@
 class Timeout_Handler : public ACE_Event_Handler
 {
 public:
-  Timeout_Handler ()
-    : count_ (0) {}
+  Timeout_Handler () = default;
+  Timeout_Handler (Timeout_Handler const &) = delete;
+  Timeout_Handler (Timeout_Handler &&) = delete;
+  Timeout_Handler &operator= (Timeout_Handler const &) = delete;
+  Timeout_Handler &operator= (Timeout_Handler &&) = delete;
 
-    /// Print out when timeouts occur.
-  virtual int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg)
+  /// Print out when timeouts occur.
+  int handle_timeout (ACE_Time_Value const &tv,
+                              void const *arg) override
     {
-      ACE_UNUSED_ARG(tv);
+      ACE_UNUSED_ARG (tv);
       ACE_DEBUG ((LM_DEBUG,
                   "%d timeout occurred for %s.\n",
                   ++count_,
-                  (char *) arg));
+                  static_cast<char const *> (arg)));
       return 0;
     }
 
 private:
-  int count_;
+  int count_ {};
 };
 
 int
@@ -54,23 +55,25 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   // Register a 3 second timer.
   ACE_Time_Value bar_tv (3);
-  ACE_Reactor::instance ()->schedule_timer (&handler,
+  ACE_Reactor::instance ()->schedule_timer (std::addressof (handler),
                                             (void *) "Bar",
                                             bar_tv,
                                             bar_tv);
 
   // Register a 2 second timer.
   ACE_Time_Value foo_tv (2);
-  ACE_Reactor::instance ()->schedule_timer (&handler,
+  ACE_Reactor::instance ()->schedule_timer (std::addressof (handler),
                                             (void *) "Foo",
                                             foo_tv,
                                             foo_tv);
   // Handle events for 12 seconds.
   ACE_Time_Value run_time (12);
-  if (ACE_Reactor::run_event_loop(run_time) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p.\n", "main"), -1);
+  if (ACE_Reactor::run_event_loop (run_time) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p.\n", "main"), -1);
+    }
 
-  ACE_Reactor::instance ()->cancel_timer(&handler);
+  ACE_Reactor::instance ()->cancel_timer (std::addressof (handler));
 
   return 0;
 }

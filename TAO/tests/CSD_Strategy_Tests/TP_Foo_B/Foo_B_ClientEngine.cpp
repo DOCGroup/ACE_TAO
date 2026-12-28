@@ -1,11 +1,12 @@
 #include "Foo_B_ClientEngine.h"
+#include <cstring>
 #include "Callback_i.h"
 #include "Foo_B_Statistics.h"
 #include "TestAppExceptionC.h"
 #include "AppHelper.h"
 #include "ace/Log_Msg.h"
 
-const char* ONEWAY_ARG_TEST_STR = "TEST";
+char const *ONEWAY_ARG_TEST_STR = "TEST";
 
 Foo_B_ClientEngine::Foo_B_ClientEngine(Foo_B_ptr obj,
                                        Callback_ptr callback,
@@ -35,14 +36,14 @@ Foo_B_ClientEngine::execute()
 
   this->obj_->op2(this->client_id_);
 
-  CORBA::Long value = this->obj_->op3(this->client_id_);
+  CORBA::Long const value = this->obj_->op3(this->client_id_);
 
   if (value != static_cast<CORBA::Long>(this->client_id_))
     {
       check_validity = false;
     }
 
-  for (CORBA::ULong j = 1; j <= 5; j++)
+  for (CORBA::ULong j = 1; j <= 5; ++j)
     {
       this->obj_->op4(495 + (this->client_id_ * 5) + j);
     }
@@ -53,7 +54,7 @@ Foo_B_ClientEngine::execute()
   {
     this->obj_->op5();
   }
-  catch (const FooException& )
+  catch (FooException const & )
   {
     // Expected
     caught_exception = true;
@@ -77,7 +78,7 @@ Foo_B_ClientEngine::execute()
   // Two-Way calls with "inout" and fixed size "in" arguments.
   CORBA::String_var message = CORBA::string_dup(test_str);
 
-  CORBA::Boolean result = this->obj_->op6( t, message.inout());
+  CORBA::Boolean const result = this->obj_->op6( t, message.inout());
 
   ACE_UNUSED_ARG(result);
 
@@ -110,7 +111,7 @@ Foo_B_ClientEngine::execute()
 
   Var_Array var_array;
 
-  for (CORBA::ULong k = 0; k < 3; k++)
+  for (CORBA::ULong k = 0; k < 3; ++k)
     {
       ACE_OS::sprintf (buffer, "%d %s %d",
                        this->client_id_, ONEWAY_ARG_TEST_STR, k);
@@ -121,13 +122,13 @@ Foo_B_ClientEngine::execute()
 
   Bounded_Var_Size_var bd_var_size_string = new Bounded_Var_Size();
 
-  bd_var_size_string->replace (ACE_OS::strlen (test_str) + 1,
+  bd_var_size_string->replace (std::strlen (test_str) + 1,
                                test_str);
   this->obj_->test_bounded_var_size_arg (bd_var_size_string.in ());
 
   Unbounded_Var_Size_var ub_var_size_string = new Unbounded_Var_Size(100);
   ub_var_size_string->replace (ub_var_size_string->maximum (),
-                               ACE_OS::strlen (test_str) + 1,
+                               std::strlen (test_str) + 1,
                                test_str);
   this->obj_->test_unbounded_var_size_arg (ub_var_size_string.in ());
 
@@ -146,7 +147,6 @@ Foo_B_ClientEngine::execute()
 
   return check_validity;
 }
-
 
 void
 Foo_B_ClientEngine::expected_results(Foo_B_Statistics& stats)
@@ -169,7 +169,6 @@ Foo_B_ClientEngine::expected_results(Foo_B_Statistics& stats)
   stats.expected(16, 1, Foo_B_Statistics::FOO_B_STAT_NONE);
   stats.expected_callbacks (1);
 }
-
 
 unsigned
 Foo_B_ClientEngine::expected_callbacks ()

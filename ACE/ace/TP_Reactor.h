@@ -1,10 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    TP_Reactor.h
+ *  @file TP_Reactor.h
  *
- *  The ACE_TP_Reactor (aka, Thread Pool Reactor) uses the
+ *  @brief The ACE_TP_Reactor (aka, Thread Pool Reactor) uses the
  *  Leader/Followers pattern to demultiplex events among a pool of
  *  threads.  When using a thread pool reactor, an application
  *  pre-spawns a fixed number of threads.  When these threads
@@ -21,8 +18,6 @@
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ACE_TP_REACTOR_H
 #define ACE_TP_REACTOR_H
@@ -47,6 +42,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_EH_Dispatch_Info
 {
 public:
+  ACE_EH_Dispatch_Info (ACE_EH_Dispatch_Info const &) = delete;
+  ACE_EH_Dispatch_Info &operator= (ACE_EH_Dispatch_Info const &) = delete;
+  ACE_EH_Dispatch_Info (ACE_EH_Dispatch_Info &&) = delete;
+  ACE_EH_Dispatch_Info &operator= (ACE_EH_Dispatch_Info &&) = delete;
   ACE_EH_Dispatch_Info ();
 
   void set (ACE_HANDLE handle,
@@ -65,13 +64,7 @@ public:
 
 private:
   bool dispatch_;
-
-  ACE_EH_Dispatch_Info (const ACE_EH_Dispatch_Info &) = delete;
-  ACE_EH_Dispatch_Info &operator= (const ACE_EH_Dispatch_Info &) = delete;
-  ACE_EH_Dispatch_Info (ACE_EH_Dispatch_Info &&) = delete;
-  ACE_EH_Dispatch_Info &operator= (ACE_EH_Dispatch_Info &&) = delete;
 };
-
 
 /**
  * @class ACE_TP_Token_Guard
@@ -87,9 +80,13 @@ private:
 class ACE_TP_Token_Guard
 {
 public:
+  ACE_TP_Token_Guard () = delete;
+  ACE_TP_Token_Guard (ACE_TP_Token_Guard const &) = delete;
+  ACE_TP_Token_Guard &operator= (ACE_TP_Token_Guard const &) = delete;
+  ACE_TP_Token_Guard (ACE_TP_Token_Guard &&) = delete;
+  ACE_TP_Token_Guard &operator= (ACE_TP_Token_Guard &&) = delete;
   /// Constructor that will grab the token for us
   ACE_TP_Token_Guard (ACE_Select_Reactor_Token &token);
-
   /// Destructor. This will release the token if it hasnt been
   /// released till this point
   ~ACE_TP_Token_Guard ();
@@ -112,13 +109,6 @@ public:
    * acquire_read ()
    */
   int acquire_token (ACE_Time_Value *max_wait_time = nullptr);
-
-private:
-  ACE_TP_Token_Guard () = delete;
-  ACE_TP_Token_Guard (const ACE_TP_Token_Guard &) = delete;
-  ACE_TP_Token_Guard &operator= (const ACE_TP_Token_Guard &) = delete;
-  ACE_TP_Token_Guard (ACE_TP_Token_Guard &&) = delete;
-  ACE_TP_Token_Guard &operator= (ACE_TP_Token_Guard &&) = delete;
 
 private:
   /// The Select Reactor token.
@@ -170,9 +160,11 @@ private:
 class ACE_Export ACE_TP_Reactor : public ACE_Select_Reactor
 {
 public:
+  ACE_TP_Reactor (const ACE_TP_Reactor &) = delete;
+  ACE_TP_Reactor &operator = (const ACE_TP_Reactor &) = delete;
   /// Initialize ACE_TP_Reactor with the default size.
-  ACE_TP_Reactor (ACE_Sig_Handler * = 0,
-                  ACE_Timer_Queue * = 0,
+  ACE_TP_Reactor (ACE_Sig_Handler * = nullptr,
+                  ACE_Timer_Queue * = nullptr,
                   bool mask_signals = true,
                   int s_queue = ACE_Select_Reactor_Token::FIFO);
 
@@ -186,10 +178,12 @@ public:
    */
   ACE_TP_Reactor (size_t max_number_of_handles,
                   bool restart = false,
-                  ACE_Sig_Handler *sh = 0,
-                  ACE_Timer_Queue *tq = 0,
+                  ACE_Sig_Handler *sh = nullptr,
+                  ACE_Timer_Queue *tq = nullptr,
                   bool mask_signals = true,
                   int s_queue = ACE_Select_Reactor_Token::FIFO);
+  ACE_TP_Reactor (ACE_TP_Reactor &&) = delete;
+  ACE_TP_Reactor &operator= (ACE_TP_Reactor &&) = delete;
 
   /**
    * This event loop driver that blocks for @a max_wait_time before
@@ -208,7 +202,7 @@ public:
    * @a max_wait_time elapsed without dispatching any handlers, or -1
    * if an error occurs (check @c errno for more information).
    */
-  int handle_events (ACE_Time_Value *max_wait_time = 0) override;
+  int handle_events (ACE_Time_Value *max_wait_time = nullptr) override;
 
   int handle_events (ACE_Time_Value &max_wait_time) override;
 
@@ -224,7 +218,7 @@ public:
   /// The ACE_TP_Reactor implementation does not have a single owner thread.
   /// Attempts to set the owner explicitly are ignored. The reported owner
   /// thread is the current Leader in the pattern.
-  int owner (ACE_thread_t n_id, ACE_thread_t *o_id = 0) override;
+  int owner (ACE_thread_t n_id, ACE_thread_t *o_id = nullptr) override;
 
   /// Return the thread ID of the current Leader.
   int owner (ACE_thread_t *t_id) override;
@@ -233,7 +227,8 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
-  // = Internal methods that do the actual work.
+  /// @name Internal methods
+  /// @{
 
   /// Template method from the base class.
   void clear_dispatch_mask (ACE_HANDLE handle,
@@ -278,6 +273,9 @@ protected:
                               ACE_Handle_Set &,
                               ACE_Event_Handler *eh,
                               ACE_EH_PTMF callback) override;
+
+  /// @}
+
 private:
   /// Get the handle of the notify pipe from the ready set if there is
   /// an event in the notify pipe.
@@ -286,18 +284,14 @@ private:
   /// Get socket event dispatch information.
   int get_socket_event_info (ACE_EH_Dispatch_Info &info);
 
-  /// Notify the appropriate <callback> in the context of the <eh>
-  /// associated with <handle> that a particular event has occurred.
+  /// Notify the appropriate @c callback in the context of the @c eh
+  /// associated with @c handle that a particular event has occurred.
   int dispatch_socket_event (ACE_EH_Dispatch_Info &dispatch_info);
 
   /// Clear the @a handle from the read_set
   void clear_handle_read_set (ACE_HANDLE handle);
 
   int post_process_socket_event (ACE_EH_Dispatch_Info &dispatch_info,int status);
-
-private:
-  ACE_TP_Reactor (const ACE_TP_Reactor &) = delete;
-  ACE_TP_Reactor &operator = (const ACE_TP_Reactor &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

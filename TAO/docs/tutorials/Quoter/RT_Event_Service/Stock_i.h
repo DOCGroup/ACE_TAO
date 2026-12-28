@@ -1,4 +1,3 @@
-
 #ifndef TAO_TUTORIAL_QUOTER_RT_EVENT_SERVICE_STOCK_I_H
 #define TAO_TUTORIAL_QUOTER_RT_EVENT_SERVICE_STOCK_I_H
 
@@ -13,21 +12,25 @@ public:
   Quoter_Stock_i (const char *symbol,
                   const char *full_name,
                   CORBA::Double price);
-  ~Quoter_Stock_i ();
+  ~Quoter_Stock_i () override;
+  Quoter_Stock_i (Quoter_Stock_i const &) = delete;
+  Quoter_Stock_i (Quoter_Stock_i &&) = delete;
+  Quoter_Stock_i &operator= (Quoter_Stock_i const &) = delete;
+  Quoter_Stock_i &operator= (Quoter_Stock_i &&) = delete;
 
-  char *symbol ();
-  char *full_name ();
-  CORBA::Double price ();
-  void set_price (CORBA::Double new_price);
+  char *symbol () override;
+  char *full_name () override;
+  CORBA::Double price () override;
+  void set_price (CORBA::Double new_price) override;
 
   void disconnect_push_supplier ();
 
   void connect (RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin);
 
 private:
-  Quoter::Event data_;
+  Quoter::Event data_ {};
 
-  RtecEventChannelAdmin::ProxyPushConsumer_var consumer_proxy_;
+  RtecEventChannelAdmin::ProxyPushConsumer_var consumer_proxy_ {};
 
   POA_RtecEventComm::PushSupplier_tie<Quoter_Stock_i> &supplier_personality_;
 };

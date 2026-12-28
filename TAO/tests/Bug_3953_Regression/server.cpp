@@ -1,10 +1,12 @@
 #include "server_i.h"
+#include <cstring>
 
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 #include "tao/Messaging/Messaging.h"
+#include <memory>
 
-static int quiet = 0;
+static int quiet {};
 // The test is quiet...
 
 static const ACE_TCHAR *ior_file = ACE_TEXT ("test.ior");
@@ -17,10 +19,14 @@ class Server_Task : public ACE_Task_Base
 {
 public:
   Server_Task (CORBA::ORB_ptr orb);
-  int svc ();
+  Server_Task (Server_Task const &) = delete;
+  Server_Task (Server_Task &&) = delete;
+  Server_Task &operator= (Server_Task const &) = delete;
+  Server_Task &operator= (Server_Task &&) = delete;
+  int svc () override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 Server_Task::Server_Task (CORBA::ORB_ptr orb)
@@ -33,13 +39,11 @@ Server_Task::svc ()
 {
   try
     {
-      CORBA::Object_var object =
-        this->orb_->resolve_initial_references ("PolicyCurrent");
+      CORBA::Object_var const object = this->orb_->resolve_initial_references ("PolicyCurrent");
 
-      CORBA::PolicyCurrent_var policy_current =
-        CORBA::PolicyCurrent::_narrow (object.in ());
+      CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
-      TimeBase::TimeT timeout_period = 100 * 100000;
+      TimeBase::TimeT const timeout_period = 100 * 100000;
 
       CORBA::Any timeout_as_any;
       timeout_as_any <<= timeout_period;
@@ -57,7 +61,7 @@ Server_Task::svc ()
 
       this->orb_->run ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }
@@ -65,29 +69,24 @@ Server_Task::svc ()
 }
 
 static int
-write_ior_to_file (const char *ior)
+write_ior_to_file (char const *ior)
 {
-  FILE *output_file = ACE_OS::fopen (ior_file, "w");
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+      ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
 
-  if (output_file == 0)
-    ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IOR: %s\n",
-                       ior_file),
-                      -1);
+    if (!output_file)
+      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IOR: %s\n", ior_file), -1);
 
-  int result = 0;
+    int result = 0;
 
-  result = ACE_OS::fprintf (output_file,
-                            "%s",
-                            ior);
-  if (result < 0 ||
-      static_cast<size_t> (result) != ACE_OS::strlen (ior))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ACE_OS::fprintf failed while writing %C to %s\n",
-                       ior,
-                       ior_file),
-                      -1);
-
-  ACE_OS::fclose (output_file);
+    result = ACE_OS::fprintf (output_file.get (),
+                              "%s",
+                              ior);
+    if (result < 0 ||
+        static_cast<size_t> (result) != std::strlen (ior))
+      ACE_ERROR_RETURN ((LM_ERROR, "ACE_OS::fprintf failed while writing %C to %s\n", ior, ior_file), -1);
+  }
 
   return 0;
 }
@@ -96,7 +95,7 @@ static int
 parse_args (int argc,
             ACE_TCHAR **argv)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("q:f:t:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("q:f:t:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -132,41 +131,41 @@ parse_args (int argc,
 int
 ACE_TMAIN (int argc, ACE_TCHAR **argv)
 {
-  int result = 0;
-
+  int result {};
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       result = parse_args (argc, argv);
       if (result != 0)
+      {
         return result;
+      }
 
-      CORBA::Object_var object = orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
       server_i server_servant (quiet,
                                orb.in ());
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (&server_servant);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (server_servant));
 
-      CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      server_var server_object = server::_narrow (object_act.in ());
+      server_var const server_object = server::_narrow (object_act.in ());
 
-      CORBA::String_var ior = orb->object_to_string (server_object.in ());
+      CORBA::String_var const ior = orb->object_to_string (server_object.in ());
 
       result = write_ior_to_file (ior.in ());
       if (result != 0)
+      {
         return result;
+      }
 
       Server_Task server_tasks (orb.in ());
 
@@ -174,21 +173,27 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
                                       number_of_threads);
 
       if (result != 0)
+      {
         return result;
+      }
 
       result = ACE_Thread_Manager::instance ()->wait ();
 
       if (result != 0)
+      {
         return result;
+      }
 
       root_poa->destroy (true, true);
 
       if (!server_servant.exception ())
+      {
         ++result;
+      }
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server::main");
       return -1;

@@ -5,7 +5,7 @@
 #endif /* __ACE_INLINE__ */
 
 void
-Simple_Server_i::send_line (const char *)
+Simple_Server_i::send_line (char const *)
 {
   /*
   static unsigned long count = 0;

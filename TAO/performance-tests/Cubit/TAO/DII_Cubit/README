@@ -1,5 +1,3 @@
-
-
 This is the cubit example that does everything using DII requests.
 It uses the server in IDL_Cubit. Getting a reference
 to the Cubit object, making the Cubit operation calls,

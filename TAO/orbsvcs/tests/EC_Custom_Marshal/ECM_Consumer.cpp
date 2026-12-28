@@ -12,6 +12,7 @@
 
 #include "ace/Get_Opt.h"
 #include <memory>
+#include <algorithm>
 #include "ace/Sched_Params.h"
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_unistd.h"
@@ -23,19 +24,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return driver.run (argc, argv);
 }
 
-// ****************************************************************
-
 Driver::Driver ()
   : n_consumers_ (1),
     event_count_ (100),
     event_a_ (ACE_ES_EVENT_UNDEFINED),
     event_b_ (ACE_ES_EVENT_UNDEFINED + 1),
-    pid_file_name_ (0),
+    pid_file_name_ {},
     recv_count_ (0)
 {
 }
-
-// ****************************************************************
 
 int
 Driver::run (int argc, ACE_TCHAR* argv[])
@@ -49,9 +46,11 @@ Driver::run (int argc, ACE_TCHAR* argv[])
         orb->resolve_initial_references("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -60,7 +59,9 @@ Driver::run (int argc, ACE_TCHAR* argv[])
         root_poa->the_POAManager ();
 
       if (this->parse_args (argc, argv))
+      {
         return 1;
+      }
 
       ACE_DEBUG ((LM_DEBUG,
                   "Execution parameters:\n"
@@ -77,19 +78,17 @@ Driver::run (int argc, ACE_TCHAR* argv[])
 
                   this->pid_file_name_?this->pid_file_name_:ACE_TEXT("nil")));
 
-      if (this->pid_file_name_ != 0)
+      if (this->pid_file_name_ != nullptr)
         {
-          FILE* pid = ACE_OS::fopen (this->pid_file_name_, "w");
-          if (pid != 0)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
+            ACE_OS::fopen (this->pid_file_name_, "w"), &ACE_OS::fclose);
+          if (pid_file)
             {
-              ACE_OS::fprintf (pid, "%ld\n",
-                               static_cast<long> (ACE_OS::getpid ()));
-              ACE_OS::fclose (pid);
+              ACE_OS::fprintf (pid_file.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
             }
         }
 
-      int min_priority =
-        ACE_Sched_Params::priority_min (ACE_SCHED_FIFO);
+      int const min_priority = ACE_Sched_Params::priority_min (ACE_SCHED_FIFO);
       // Enable FIFO scheduling
 
       if (ACE_OS::sched_params (ACE_Sched_Params (ACE_SCHED_FIFO,
@@ -97,12 +96,16 @@ Driver::run (int argc, ACE_TCHAR* argv[])
                                                   ACE_SCOPE_PROCESS)) != 0)
         {
           if (ACE_OS::last_error () == EPERM)
-            ACE_DEBUG ((LM_DEBUG,
-                        "%s: user is not superuser, "
-                        "so remain in time-sharing class\n", argv[0]));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "%s: user is not superuser, "
+                          "so remain in time-sharing class\n", argv[0]));
+            }
           else
-            ACE_ERROR ((LM_ERROR,
-                        "%s: ACE_OS::sched_params failed\n", argv[0]));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "%s: ACE_OS::sched_params failed\n", argv[0]));
+            }
         }
 
       if (ACE_OS::thr_setprio (min_priority) == -1)
@@ -115,9 +118,11 @@ Driver::run (int argc, ACE_TCHAR* argv[])
         orb->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil (naming_obj.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to get the Naming Service.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to get the Naming Service.\n"),
+                            1);
+        }
 
       CosNaming::NamingContext_var naming_context =
         CosNaming::NamingContext::_narrow (naming_obj.in ());
@@ -131,9 +136,13 @@ Driver::run (int argc, ACE_TCHAR* argv[])
 
       RtecEventChannelAdmin::EventChannel_var channel;
       if (CORBA::is_nil (ec_obj.in ()))
-        channel = RtecEventChannelAdmin::EventChannel::_nil ();
+        {
+          channel = RtecEventChannelAdmin::EventChannel::_nil ();
+        }
       else
+      {
         channel = RtecEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
+      }
 
       poa_manager->activate ();
 
@@ -150,11 +159,11 @@ Driver::run (int argc, ACE_TCHAR* argv[])
 
       channel->destroy ();
     }
-  catch (const CORBA::SystemException& sys_ex)
+  catch (CORBA::SystemException const & sys_ex)
     {
       sys_ex._tao_print_exception ("SYS_EX in Consumer");
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("NON SYS EX in Consumer");
     }
@@ -164,7 +173,7 @@ Driver::run (int argc, ACE_TCHAR* argv[])
 void
 Driver::push_consumer (void* /* consumer_cookie */,
                        ACE_hrtime_t /* arrival */,
-                       const RtecEventComm::EventSet& events)
+                       RtecEventComm::EventSet const& events)
 {
   // int ID =
   //   (reinterpret_cast<Test_Consumer**> (consumer_cookie)
@@ -182,7 +191,7 @@ Driver::push_consumer (void* /* consumer_cookie */,
 
   this->recv_count_ += events.length ();
 
-  int x = this->event_count_ / 10;
+  int const x = (std::max) (1, this->event_count_ / 10);
   if (this->recv_count_ % x == 0)
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -195,14 +204,14 @@ Driver::push_consumer (void* /* consumer_cookie */,
       TAO_ORB_Core_instance ()->orb ()->shutdown ();
     }
 
-  // ACE_DEBUG ((LM_DEBUG, "%d event(s)\n", events.length ()));
+  // ACE_DEBUG ((LM_DEBUG, "%u event(s)\n", events.length ()));
 
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
-  for (u_int i = 0; i < events.length (); ++i)
+  for (u_int i {}; i < events.length (); ++i)
     {
-      const RtecEventComm::Event& e = events[i];
+      RtecEventComm::Event const & e = events[i];
 
-      if (e.data.payload.mb () == 0)
+      if (e.data.payload.mb () == nullptr)
         {
           ACE_DEBUG ((LM_DEBUG, "No data in event[%d]\n", i));
           continue;
@@ -216,7 +225,7 @@ Driver::push_consumer (void* /* consumer_cookie */,
       // already!)?
 
       // Note that there is no copying
-      int byte_order = e.data.payload[0];
+      int const byte_order = e.data.payload[0];
 
       ACE_Message_Block* mb =
         ACE_Message_Block::duplicate (e.data.payload.mb ());
@@ -224,18 +233,20 @@ Driver::push_consumer (void* /* consumer_cookie */,
 
       TAO_InputCDR cdr (mb, byte_order);
 
-      ECM_IDLData::Info info;
+      ECM_IDLData::Info info {};
       cdr >> info;
 
       ECM_Data other;
       cdr >> other;
 
       if (!cdr.good_bit ())
+      {
         ACE_ERROR ((LM_ERROR, "Problem demarshalling C++ data\n"));
+      }
 
       ACE_Message_Block::release (mb);
 
-      CORBA::ULong n = info.trajectory.length ();
+      CORBA::ULong const n = info.trajectory.length ();
       // ACE_DEBUG ((LM_DEBUG, "Payload contains <%d> elements\n", n));
       // ACE_DEBUG ((LM_DEBUG, "Inventory <%s> contains <%d> elements\n",
       // other.description.in (),
@@ -259,7 +270,7 @@ Driver::push_consumer (void* /* consumer_cookie */,
 void
 Driver::connect_consumers (RtecEventChannelAdmin::EventChannel_ptr channel)
 {
-  for (int i = 0; i < this->n_consumers_; ++i)
+  for (int i {}; i < this->n_consumers_; ++i)
     {
       char buf[BUFSIZ];
       ACE_OS::sprintf (buf, "consumer_%02d", i);
@@ -276,7 +287,7 @@ Driver::connect_consumers (RtecEventChannelAdmin::EventChannel_ptr channel)
 void
 Driver::disconnect_consumers ()
 {
-  for (int i = 0; i < this->n_consumers_; ++i)
+  for (int i {}; i < this->n_consumers_; ++i)
     {
       this->consumers_[i]->disconnect ();
     }
@@ -350,8 +361,6 @@ Driver::parse_args (int argc, ACE_TCHAR *argv [])
   return 0;
 }
 
-// ****************************************************************
-
 Test_Consumer::Test_Consumer (Driver *driver, void *cookie)
   : driver_ (driver),
     cookie_ (cookie)
@@ -369,7 +378,6 @@ Test_Consumer::connect (int event_a,
   qos.insert_type (event_a, 0);
   qos.insert_type (event_b, 0);
 
-  // = Connect as a consumer.
   RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
     ec->for_consumers ();
 
@@ -386,7 +394,9 @@ void
 Test_Consumer::disconnect ()
 {
   if (CORBA::is_nil (this->supplier_proxy_.in ()))
+  {
     return;
+  }
 
   RtecEventChannelAdmin::ProxyPushSupplier_var proxy =
     this->supplier_proxy_._retn ();
@@ -395,7 +405,7 @@ Test_Consumer::disconnect ()
 }
 
 void
-Test_Consumer::push (const RtecEventComm::EventSet& events)
+Test_Consumer::push (RtecEventComm::EventSet const& events)
 {
   ACE_hrtime_t arrival = ACE_OS::gethrtime ();
   this->driver_->push_consumer (this->cookie_, arrival, events);

@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     ORB_Table.h
- *
+ *  @file ORB_Table.h
  *  @author Ossama Othman
  *  @author Carlos O'Ryan
  */
-//=============================================================================
-
 
 #ifndef TAO_ORB_TABLE_H
 #define TAO_ORB_TABLE_H
@@ -26,7 +20,6 @@
 
 #include "ace/Array_Map.h"
 #include "ace/Thread_Mutex.h"
-
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -61,29 +54,32 @@ namespace TAO
   class TAO_Export ORB_Table
   {
   public:
-    /// Constructor
+    ORB_Table (ORB_Table const &) = delete;
+    ORB_Table &operator= (ORB_Table const &) = delete;
+    ORB_Table (ORB_Table &&) = delete;
+    ORB_Table &operator= (ORB_Table &&) = delete;
     /**
      * @note See the note in the class description for an explanation
      *       of why this constructor is not protected.
      */
     ORB_Table ();
 
-    typedef ACE_Array_Map<CORBA::String_var,
-                          ORB_Core_Ref_Counter,
-                          TAO::String_Var_Equal_To> Table;
-    typedef Table::key_type   key_type;
-    typedef Table::data_type  data_type;
-    typedef Table::value_type value_type;
-    typedef Table::size_type  size_type;
-    typedef Table::iterator   iterator;
+    using Table = ACE_Array_Map<CORBA::String_var,
+                                ORB_Core_Ref_Counter,
+                                TAO::String_Var_Equal_To>;
+    using key_type = Table::key_type;
+    using data_type = Table::data_type;
+    using value_type = Table::value_type;
+    using size_type = Table::size_type;
+    using iterator = Table::iterator;
 
     /**
      * @name The canonical ACE_Map methods.
      */
-    //@{
+    /// @{
     iterator begin ();
     iterator end ();
-    int bind (const char *orb_id, ::TAO_ORB_Core *orb_core);
+    int bind (char const *orb_id, ::TAO_ORB_Core *orb_core);
 
     /// Return @c TAO_ORB_Core corresponding to ORB with given @a
     /// orb_id.
@@ -91,10 +87,10 @@ namespace TAO
      * @note The caller must decrease the reference count on the
      *       returned ORB_Core, i.e. the callers "owns" it.
      */
-    ::TAO_ORB_Core* find (const char *orb_id);
+    ::TAO_ORB_Core *find (char const *orb_id);
 
-    int unbind (const char *orb_id);
-    //@}
+    int unbind (char const *orb_id);
+    /// @}
 
     /// Obtain the first ORB for the @c ORB_Core_instance()
     /// implementation.
@@ -118,10 +114,6 @@ namespace TAO
     TAO_SYNCH_MUTEX & lock ();
 
   private:
-    // Prevent copying
-    ORB_Table (const ORB_Table &);
-    void operator= (const ORB_Table &);
-
     /// Return @c TAO_ORB_Core corresponding to ORB with given @a
     /// orb_id.  (underlying unlocked implementation).
     ::TAO_ORB_Core * find_i (char const * orb_id);
@@ -132,16 +124,14 @@ namespace TAO
 
     /// Variable to check if the first ORB decides not to be the
     /// default.
-    bool first_orb_not_default_;
+    bool first_orb_not_default_ {};
 
     /// The underlying table.
     Table table_;
 
     /// The first ORB created by the user
-    ::TAO_ORB_Core * first_orb_;
+    ::TAO_ORB_Core * first_orb_ {};
   };
-
-  // -----------------------------------------------
 
   /**
    * @class ORB_Table_Ref_Counter
@@ -153,26 +143,19 @@ namespace TAO
   class ORB_Core_Ref_Counter
   {
   public:
-    /// Constructor.
     ORB_Core_Ref_Counter ();
 
-    /// Constructor.
     ORB_Core_Ref_Counter (::TAO_ORB_Core * core);
-
-    /// Destructor.
     ~ORB_Core_Ref_Counter ();
-
-    /// Copy constructor.
     ORB_Core_Ref_Counter (ORB_Core_Ref_Counter const & rhs);
 
-    /// Assignment operator.
     void operator= (ORB_Core_Ref_Counter const & rhs);
 
     /// ORB_Core pointer accessor.
     ::TAO_ORB_Core * core () const { return this->core_; }
 
   private:
-    ::TAO_ORB_Core * core_;
+    ::TAO_ORB_Core *core_ {};
   };
 }
 

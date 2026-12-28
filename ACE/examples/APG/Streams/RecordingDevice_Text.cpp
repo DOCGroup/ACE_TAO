@@ -16,10 +16,12 @@ TextListenerAcceptor::TextListenerAcceptor ()
 int TextListenerAcceptor::open (ACE_INET_Addr &addr)
 {
   if (this->acceptor_.open (addr, 1) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("acceptor open")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("acceptor open")),
+                        -1);
+    }
   return 0;
 }
 
@@ -50,10 +52,12 @@ int TextListenerAcceptor::init (int argc, ACE_TCHAR *argv[])
   ACE_INET_Addr addr (argv[1]);
 
   if (this->open (addr) < 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("TextListener - open")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("TextListener - open")),
+                        -1);
+    }
   return 0;
 }
 
@@ -75,7 +79,7 @@ int TextListenerAcceptor::answer_call ()
 
 CallerId *TextListenerAcceptor::retrieve_callerId ()
 {
-  return 0;
+  return nullptr;
 }
 
 int TextListenerAcceptor::play_message (ACE_FILE_Addr &addr)
@@ -87,9 +91,8 @@ int TextListenerAcceptor::play_message (ACE_FILE_Addr &addr)
 MessageType *TextListenerAcceptor::record_message (ACE_FILE_Addr &addr)
 {
   ACE_UNUSED_ARG(addr);
-  return 0;
+  return nullptr;
 }
-
 
 // Listing 01 code/ch18
 TextListener::TextListener (TextListenerAcceptor *acceptor)
@@ -98,11 +101,11 @@ TextListener::TextListener (TextListenerAcceptor *acceptor)
   ACE_TRACE ("TextListener ctor");
 
   ACE_NEW (this->command_stream_, CommandStream (&(this->peer_)));
-  this->command_stream_->open (0);
+  this->command_stream_->open (nullptr);
 }
 // Listing 01
 
-const ACE_TCHAR *TextListener::get_name () const
+ACE_TCHAR const *TextListener::get_name () const
 {
   return ACE_TEXT ("TextListener");
 }
@@ -160,14 +163,20 @@ int TextListener::play_message (ACE_FILE_Addr &addr)
   ACE_FILE_Addr temp (ACE_TEXT ("/tmp/outgoing_message.text"));
   ACE_FILE_IO *file;
   if (type->is_audio ())
-    file = Util::audio_to_text (addr, temp);
+    {
+      file = Util::audio_to_text (addr, temp);
+    }
   else if (type->is_video ())
-    file = Util::video_to_text (addr, temp);
+    {
+      file = Util::video_to_text (addr, temp);
+    }
   else
-    ACE_ERROR_RETURN
-      ((LM_ERROR, ACE_TEXT ("Invalid message type %d\n"),
-        type->get_codec ()), -1);
-  int rval = this->play_message (temp);
+    {
+      ACE_ERROR_RETURN
+        ((LM_ERROR, ACE_TEXT ("Invalid message type %d\n"),
+          type->get_codec ()), -1);
+    }
+  int const rval = this->play_message (temp);
   file->remove ();
   return rval;
 }
@@ -181,7 +190,9 @@ MessageType *TextListener::record_message (ACE_FILE_Addr &addr)
   c->extra_data_ = &addr;
   c = this->command_stream_->execute (c);
   if (c->numeric_result_ == -1)
-    return 0;
+  {
+    return nullptr;
+  }
 
   return new MessageType (MessageType::RAWTEXT, addr);
 }

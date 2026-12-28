@@ -1,4 +1,5 @@
 #include "testS.h"
+#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "tao/RTCORBA/RTCORBA.h"
@@ -12,11 +13,15 @@ class Test_i : public POA_Test
 {
 public:
   Test_i (CORBA::ORB_ptr orb);
+  Test_i (Test_i const &) = delete;
+  Test_i (Test_i &&) = delete;
+  Test_i &operator= (Test_i const &) = delete;
+  Test_i &operator= (Test_i &&) = delete;
 
-  void test_method ();
+  void test_method () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  void shutdown ();
+  void shutdown () override;
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
@@ -43,10 +48,13 @@ Test_i::shutdown ()
 
 static const ACE_TCHAR *simple_servant_ior_file = ACE_TEXT("simple_servant.ior");
 static const ACE_TCHAR *diffserv_servant_ior_file = ACE_TEXT("diffserv_servant.ior");
-static RTCORBA::Priority corba_priority = RTCORBA::minPriority;
+struct Server_Options
+{
+  RTCORBA::Priority corba_priority {RTCORBA::minPriority};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("p:"));
   int c;
@@ -55,7 +63,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'p':
-        corba_priority = ACE_OS::atoi (get_opts.opt_arg ());
+        options.corba_priority = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       default:
@@ -64,7 +72,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "\t-p <corba priority> [defaults to %d]\n"
                            "\n",
                            argv [0],
-                           corba_priority),
+                           options.corba_priority),
                           -1);
       }
 
@@ -75,48 +83,49 @@ void
 create_object (PortableServer::POA_ptr poa,
                CORBA::ORB_ptr orb,
                PortableServer::Servant servant,
-               const ACE_TCHAR *filename)
+               ACE_TCHAR const *filename)
 {
   // Register with poa.
-  PortableServer::ObjectId_var id =
-    poa->activate_object (servant);
+  PortableServer::ObjectId_var const id = poa->activate_object (servant);
 
-  CORBA::Object_var object =
-    poa->id_to_reference (id.in ());
+  CORBA::Object_var const object = poa->id_to_reference (id.in ());
 
-  CORBA::String_var ior =
-    orb->object_to_string (object.in ());
+  CORBA::String_var const ior = orb->object_to_string (object.in ());
 
-  FILE *output_file= ACE_OS::fopen (filename, "w");
-  ACE_OS::fprintf (output_file, "%s", ior.in ());
-  ACE_OS::fclose (output_file);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
+  if (!output_file)
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")));
+      throw CORBA::INTERNAL ();
+    }
+  ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
 }
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   try
     {
       CORBA::Object_var object;
 
       // ORB.
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
+      {
         return -1;
+      }
 
       // RootPOA.
       object =
         orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
       // POAManager.
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       // Servant.
       Test_i servant (orb.in ());
@@ -130,7 +139,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       object =
         orb->resolve_initial_references ("NetworkPriorityMappingManager");
 
-      RTCORBA::NetworkPriorityMappingManager_var mapping_manager =
+      RTCORBA::NetworkPriorityMappingManager_var const mapping_manager =
         RTCORBA::NetworkPriorityMappingManager::_narrow (object.in ());
 
       Custom_Network_Priority_Mapping *cnpm = 0;
@@ -138,7 +147,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                        Custom_Network_Priority_Mapping,
                        -1);
 
-      cnpm->corba_priority (corba_priority);
+      cnpm->corba_priority (options.corba_priority);
 
       mapping_manager->mapping (cnpm);
 
@@ -146,17 +155,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       object =
         orb->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       // Set transport protocol properties
-      RTCORBA::TCPProtocolProperties_var tcp_properties =
+      RTCORBA::TCPProtocolProperties_var const tcp_properties =
         rt_orb->create_tcp_protocol_properties (ACE_DEFAULT_MAX_SOCKET_BUFSIZ,
                                                 ACE_DEFAULT_MAX_SOCKET_BUFSIZ,
-                                                1,
-                                                0,
-                                                1,
-                                                1);
+                                                true,
+                                                false,
+                                                true,
+                                                true);
 
       RTCORBA::ProtocolList protocols;
       protocols.length (1);
@@ -192,7 +200,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Server ORB event loop finished\n\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Unexpected exception caught:");
       return -1;

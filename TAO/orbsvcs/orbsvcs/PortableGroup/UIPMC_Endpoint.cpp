@@ -24,11 +24,11 @@ TAO_UIPMC_Endpoint::TAO_UIPMC_Endpoint ()
     object_addr_ (),
     preferred_path_ (),
     next_ (0),
-    preferred_if_()
+    preferred_if_ ()
 {
 }
 
-TAO_UIPMC_Endpoint::TAO_UIPMC_Endpoint (const ACE_INET_Addr &addr)
+TAO_UIPMC_Endpoint::TAO_UIPMC_Endpoint (ACE_INET_Addr const &addr)
   : TAO_Endpoint (IOP::TAG_UIPMC),
     host_ (),
     port_ (0),
@@ -46,7 +46,7 @@ TAO_UIPMC_Endpoint::~TAO_UIPMC_Endpoint ()
 }
 
 void
-TAO_UIPMC_Endpoint::object_addr (const ACE_INET_Addr &addr)
+TAO_UIPMC_Endpoint::object_addr (ACE_INET_Addr const &addr)
 {
   this->port_ = addr.get_port_number();
   char tmp[INET6_ADDRSTRLEN];
@@ -55,7 +55,7 @@ TAO_UIPMC_Endpoint::object_addr (const ACE_INET_Addr &addr)
   this->object_addr_.set (addr);
 }
 
-const char *
+char const *
 TAO_UIPMC_Endpoint::host () const
 {
   return this->host_.in ();
@@ -68,18 +68,22 @@ TAO_UIPMC_Endpoint::addr_to_string (char *buffer, size_t length)
   this->object_addr_.get_host_addr (tmp, sizeof tmp);
 
   size_t actual_len =
-    ACE_OS::strlen (tmp) // chars in host name
+    std::strlen (tmp) // chars in host name
     + sizeof (':')       // delimiter
     + 5u                 // max port
     + sizeof ('\0');
 
 #if defined (ACE_HAS_IPV6)
   if (this->object_addr_.get_type () == AF_INET6)
-    actual_len += 2; // '[' + ']'
+    {
+      actual_len += 2; // '[' + ']'
+    }
 #endif /* ACE_HAS_IPV6 */
 
   if (length < actual_len)
+  {
     return -1;
+  }
 
 #if defined (ACE_HAS_IPV6)
   if (this->object_addr_.get_type () == AF_INET6)
@@ -104,7 +108,7 @@ TAO_UIPMC_Endpoint::next ()
 TAO_Endpoint *
 TAO_UIPMC_Endpoint::duplicate ()
 {
-  TAO_UIPMC_Endpoint *endpoint = nullptr;
+  TAO_UIPMC_Endpoint *endpoint {};
 
   ACE_NEW_RETURN (endpoint,
                   TAO_UIPMC_Endpoint (this->object_addr_),
@@ -114,13 +118,15 @@ TAO_UIPMC_Endpoint::duplicate ()
 }
 
 CORBA::Boolean
-TAO_UIPMC_Endpoint::is_equivalent (const TAO_Endpoint *other_endpoint)
+TAO_UIPMC_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
 {
-  const TAO_UIPMC_Endpoint *endpoint =
-    dynamic_cast<const TAO_UIPMC_Endpoint *> (other_endpoint);
+  TAO_UIPMC_Endpoint const *endpoint =
+    dynamic_cast<TAO_UIPMC_Endpoint const *> (other_endpoint);
 
   if (endpoint == nullptr)
+  {
     return false;
+  }
 
   return
     (this->port_ == endpoint->port_
@@ -131,7 +137,9 @@ CORBA::ULong
 TAO_UIPMC_Endpoint::hash ()
 {
   if (this->hash_val_ != 0)
+  {
     return this->hash_val_;
+  }
 
   {
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
@@ -140,7 +148,9 @@ TAO_UIPMC_Endpoint::hash ()
                       this->hash_val_);
     // .. DCL
     if (this->hash_val_ != 0)
+    {
       return this->hash_val_;
+    }
 
     this->hash_val_ = this->object_addr_.hash ();
   }
@@ -158,16 +168,16 @@ TAO_UIPMC_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
 
   TAO_UIPMC_Endpoint *latest = this;
   CORBA::ULong count = static_cast<CORBA::ULong> (preferred.size());
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   while (i < count)
     {
 #if defined (ACE_HAS_IPV6)
-      if (ACE_OS::strstr (preferred[i].c_str(), "if=") != 0
+      if (std::strstr (preferred[i].c_str(), "if=") != nullptr
             && this->object_addr_.get_type () == AF_INET6)
         {
           latest->preferred_if_ = CORBA::string_dup (preferred[i].c_str() + 3);
-          latest->preferred_path_.host = static_cast<const char *> (0);
+          latest->preferred_path_.host = static_cast<char const *> (nullptr);
           if (TAO_debug_level > 3)
             ORBSVCS_DEBUG ((LM_DEBUG,
                       "TAO (%P|%t) - TAO_UIPMC_Endpoint::preferred_interfaces, setting network interface name <%C>"
@@ -180,10 +190,12 @@ TAO_UIPMC_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
           latest->preferred_path_.host = CORBA::string_dup (preferred[i].c_str());
 
           if (TAO_debug_level > 3)
-            ORBSVCS_DEBUG ((LM_DEBUG,
+            {
+              ORBSVCS_DEBUG ((LM_DEBUG,
                       "TAO (%P|%t) - TAO_UIPMC_Endpoint::preferred_interfaces, adding path [%C]"
                       " as preferred local address for [%C] \n",
                       latest->preferred_path_.host.in(), this->host_.in ()));
+            }
         }
 
       ++i;
@@ -212,7 +224,7 @@ TAO_UIPMC_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
           return count;
         }
 
-      latest->next_->preferred_path_.host = static_cast<const char *> (0);
+      latest->next_->preferred_path_.host = static_cast<char const *> (nullptr);
       ++count;
     }
 
@@ -222,11 +234,11 @@ TAO_UIPMC_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
 bool
 TAO_UIPMC_Endpoint::is_preferred_network () const
 {
-  return (this->preferred_path_.host.in () != 0 &&
+  return (this->preferred_path_.host.in () != nullptr &&
           this->preferred_path_.host.in ()[0] != 0);
 }
 
-const char *
+char const *
 TAO_UIPMC_Endpoint::preferred_network () const
 {
   return this->preferred_path_.host.in ();

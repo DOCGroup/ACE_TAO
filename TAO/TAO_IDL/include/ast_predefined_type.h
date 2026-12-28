@@ -72,6 +72,11 @@ class ast_visitor;
 class TAO_IDL_FE_Export AST_PredefinedType : public virtual AST_ConcreteType
 {
 public:
+  AST_PredefinedType () = delete;
+  AST_PredefinedType (AST_PredefinedType const &) = delete;
+  AST_PredefinedType (AST_PredefinedType &&) = delete;
+  AST_PredefinedType &operator= (AST_PredefinedType const &) = delete;
+  AST_PredefinedType &operator= (AST_PredefinedType &&) = delete;
   // Enum for all the different predefined types.
   enum PredefinedType
     {
@@ -100,32 +105,28 @@ public:
 
   AST_PredefinedType (PredefinedType t,
                       UTL_ScopedName *n);
-
-  virtual ~AST_PredefinedType ();
+  ~AST_PredefinedType () override;
 
   // Data Accessors.
-  PredefinedType pt ();
+  PredefinedType pt () const;
 
-  // AST Dumping
-  virtual void dump (ACE_OSTREAM_TYPE &o);
+  void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
-  virtual int ast_accept (ast_visitor *visitor);
+  int ast_accept (ast_visitor *visitor) override;
 
-  // Cleanup.
-  virtual void destroy ();
+  void destroy () override;
 
   static AST_Decl::NodeType const NT;
 
 protected:
-  virtual int compute_size_type ();
-  // Compute the size type if it is unknown.
+  /// Compute the size type if it is unknown.
+  int compute_size_type () override;
 
 private:
   // Data.
 
-  const PredefinedType pd_pt;
-  // The specific predefined type.
+  /// The specific predefined type.
+  PredefinedType const pd_pt;
 };
 
 #endif           // _AST_PREDEFINED_TYPE_AST_PREDEFINED_TYPE_HH

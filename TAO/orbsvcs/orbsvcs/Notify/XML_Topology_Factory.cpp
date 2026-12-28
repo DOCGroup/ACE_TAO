@@ -6,14 +6,13 @@
 
 #include "tao/debug.h"
 #include "ace/OS_NS_strings.h"
-//#include "ace/Service_Object.h"
 
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_Notify
 {
-  const char TOPOLOGY_ID_NAME[] = "TopologyID";
+  char const TOPOLOGY_ID_NAME[] = "TopologyID";
 
   XML_Topology_Factory::XML_Topology_Factory()
     : save_base_path_ (ACE_TEXT("./Notification_Service_Topology"))
@@ -24,22 +23,20 @@ namespace TAO_Notify
   }
 
   // virtual
-  XML_Topology_Factory::~XML_Topology_Factory ()
-  {
-  }
+  XML_Topology_Factory::~XML_Topology_Factory () = default;
 
   // virtual
   Topology_Saver*
   XML_Topology_Factory::create_saver ()
   {
-    XML_Saver *saver = 0;
+    XML_Saver *saver {};
 
-    ACE_NEW_RETURN (saver, XML_Saver (this->timestamp_), 0);
+    ACE_NEW_RETURN (saver, XML_Saver (this->timestamp_), nullptr);
 
     if (! saver->open ( this->save_base_path_.c_str (), this->backup_count_))
     {
       delete saver;
-      saver = 0;
+      saver = nullptr;
     }
     return static_cast<Topology_Saver *> (saver);
   }
@@ -48,13 +45,13 @@ namespace TAO_Notify
   Topology_Loader*
   XML_Topology_Factory::create_loader()
   {
-    XML_Loader *loader = 0;
+    XML_Loader *loader {};
     ACE_NEW_NORETURN(loader, XML_Loader);
 
     if (! loader->open(this->load_base_path_))
     {
       delete loader;
-      loader = 0;
+      loader = nullptr;
     }
     return static_cast<Topology_Loader *> (loader);
   }
@@ -63,9 +60,9 @@ namespace TAO_Notify
   int
   XML_Topology_Factory::init (int argc, ACE_TCHAR *argv[])
   {
-    int result = 0;
-    bool verbose = false;
-    for (int narg = 0; narg < argc; ++narg)
+    int result {};
+    bool verbose {};
+    for (int narg {}; narg < argc; ++narg)
     {
       ACE_TCHAR * av = argv[narg];
       if (ACE_OS::strcasecmp (av, ACE_TEXT("-v")) == 0)

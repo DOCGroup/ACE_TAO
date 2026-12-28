@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_times.h
- *
- *  file access and modification times structure
- *
+ *  @file os_times.h
+ *  @brief file access and modification times structure
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_SYS_OS_TIMES_H
 #define ACE_OS_INCLUDE_SYS_OS_TIMES_H

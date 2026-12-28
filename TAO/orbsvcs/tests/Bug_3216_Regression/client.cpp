@@ -6,13 +6,13 @@
 #include "Hello.h"
 
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -35,22 +35,21 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  CORBA::Boolean result = 0;
+  CORBA::Boolean result {};
   try
     {
       int one = 1;
       char CLIENT[] = "client"; // Copy const into non-const storage.
-      char *argv1[] = { CLIENT, 0 };
+      char *argv1[] = { CLIENT, nullptr };
 
-      CORBA::ORB_var orb1 =
-      CORBA::ORB_init (one, argv1, "orb1");
+      CORBA::ORB_var const orb1 = CORBA::ORB_init (one, argv1, "orb1");
 
       int three = 3;
       char OPTION[] = "-ORBFTSendFullGroupTC"; // Copy const into non-const storage.
       char VALUE[]  = "1"; // Copy const into non-const storage.
-      char *argv2[] = { CLIENT, OPTION, VALUE, 0 };
+      char *argv2[] = { CLIENT, OPTION, VALUE, nullptr };
       CORBA::ORB_var orb2;
 
       try
@@ -58,20 +57,22 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           orb2 =
             CORBA::ORB_init (three, argv2, "orb2");
         }
-      catch (const CORBA::BAD_PARAM&)
+      catch (CORBA::BAD_PARAM const &)
         {
           ACE_DEBUG ((LM_ERROR, "Error - REGRESSION - ORB doesn't even accept the config option\n"));
           return 1;
         }
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb1->string_to_object (ior);
 
       Test::Hello_var hello =
-        Test::Hello::_narrow(tmp.in ());
+        Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
@@ -88,15 +89,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       catch (Test::MyException&)
         {
           ACE_DEBUG ((LM_ERROR, "Error - REGRESSION - normal format service context not transmitted\n"));
-          result = 1;
+          result = true;
         }
-
 
       tmp =
         orb2->string_to_object (ior);
 
       hello =
-        Test::Hello::_narrow(tmp.in ());
+        Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
@@ -110,19 +110,18 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           hello->check_extended_context ();
         }
-      catch (const Test::MyException&)
+      catch (Test::MyException const &)
         {
           ACE_DEBUG ((LM_ERROR, "Error - REGRESSION - extended format service context not transmitted\n"));
-          result = 1;
+          result = true;
         }
-
 
       hello->shutdown ();
 
       orb1->destroy ();
       orb2->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
                            "Test failed (Not regression) because unexpected exception caught:");

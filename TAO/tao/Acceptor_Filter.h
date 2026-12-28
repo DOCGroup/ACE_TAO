@@ -1,13 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Acceptor_Filter.h
- *
+ *  @file Acceptor_Filter.h
  *  @author Marina Spivak (marina@cs.wustl.edu)
  *  @author Carlos O'Ryan (coryan@uci.edu)
  */
-//=============================================================================
 
 #ifndef TAO_ACCEPTOR_FILTER_H
 #define TAO_ACCEPTOR_FILTER_H
@@ -48,10 +43,9 @@ public:
 
   /**
    * Populate @a mprofile with profiles. Profiles are created for
-   * selected acceptors (endpoints) from the array delimited by
-   * @a acceptors_begin and @a acceptors_end.
+   * selected acceptors (endpoints) in @a acceptors.
    */
-  virtual int fill_profile (const TAO::ObjectKey &object_key,
+  virtual int fill_profile (TAO::ObjectKey const &object_key,
                             TAO_MProfile &mprofile,
                             TAO_Acceptor **acceptors_begin,
                             TAO_Acceptor **acceptors_end,

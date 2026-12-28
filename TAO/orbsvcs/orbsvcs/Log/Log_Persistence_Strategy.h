@@ -1,14 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Log_Persistence_Strategy.h
- *
+ *  @file Log_Persistence_Strategy.h
  *  @author Matthew Braun <mjb2@cs.wustl.edu>
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  *  @author David A. Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
 
 #ifndef TAO_TLS_PERSISTENCE_STRATEGY_H
 #define TAO_TLS_PERSISTENCE_STRATEGY_H
@@ -32,7 +27,7 @@ class TAO_LogMgr_i;
 namespace CORBA
 {
   class ORB;
-  typedef ORB* ORB_ptr;
+  using ORB_ptr = ORB *;
 }
 
 /**
@@ -44,11 +39,15 @@ class TAO_Log_Serv_Export TAO_Log_Persistence_Strategy
   : public ACE_Service_Object
 {
 public:
-  /// @brief Log Store Factory
-  virtual TAO_LogStore*
-    create_log_store (TAO_LogMgr_i* logmgr_i) = 0;
+  TAO_Log_Persistence_Strategy (TAO_Log_Persistence_Strategy const &) = delete;
+  TAO_Log_Persistence_Strategy (TAO_Log_Persistence_Strategy &&) = delete;
+  TAO_Log_Persistence_Strategy &operator= (TAO_Log_Persistence_Strategy const &) = delete;
+  TAO_Log_Persistence_Strategy &operator= (TAO_Log_Persistence_Strategy &&) = delete;
+  TAO_Log_Persistence_Strategy () = default;
 
-private:
+  /// @brief Log Store Factory
+  virtual TAO_LogStore *
+    create_log_store (TAO_LogMgr_i * logmgr_i) = 0;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

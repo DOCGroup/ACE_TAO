@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    TypeCodeFactory_Loader.h
- *
+ *  @file TypeCodeFactory_Loader.h
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_TYPECODEFACTORY_LOADER_H
 #define TAO_TYPECODEFACTORY_LOADER_H
@@ -32,14 +27,13 @@ class TAO_TypeCodeFactory_Export TAO_TypeCodeFactory_Loader
   : public TAO_Object_Loader
 {
 public:
-  /// Constructor.
   TAO_TypeCodeFactory_Loader ();
 
   /// Overload the base class method to create a new instance
   /// of a TypeCodeFactory object.
-  virtual CORBA::Object_ptr create_object (CORBA::ORB_ptr orb,
-                                           int argc,
-                                           ACE_TCHAR *argv []);
+  CORBA::Object_ptr create_object (CORBA::ORB_ptr orb,
+                                   int argc,
+                                   ACE_TCHAR *argv []) override;
 
   /// Used to force the initialization of the ORB code.
   static int Initializer ();

@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file Server_ORBInitializer.h
- *
  * @author Iliyan jeliazkov <iliyan@ociweb.com>
  */
-//=============================================================================
 
 #ifndef SERVER_ORBINITIALIZER_T_H
 #define SERVER_ORBINITIALIZER_T_H
@@ -30,11 +25,15 @@ namespace Test
   {
   public:
     Server_ORBInitializer (PortableInterceptor::ServerRequestInterceptor_ptr interceptor);
-    virtual ~Server_ORBInitializer ();
+    ~Server_ORBInitializer () override;
+    Server_ORBInitializer (Server_ORBInitializer const &) = delete;
+    Server_ORBInitializer (Server_ORBInitializer &&) = delete;
+    Server_ORBInitializer &operator= (Server_ORBInitializer const &) = delete;
+    Server_ORBInitializer &operator= (Server_ORBInitializer &&) = delete;
 
-    virtual void pre_init(PortableInterceptor::ORBInitInfo*);
+    void pre_init (PortableInterceptor::ORBInitInfo *) override;
 
-    virtual void post_init(PortableInterceptor::ORBInitInfo*);
+    void post_init (PortableInterceptor::ORBInitInfo *) override;
 
   private:
     PortableInterceptor::ServerRequestInterceptor_var interceptor_;

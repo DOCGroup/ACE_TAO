@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   SSLIOP_TargetCredentials.h
- *
+ *  @file SSLIOP_TargetCredentials.h
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_SSLIOP_TARGET_CREDENTIALS_H
 #define TAO_SSLIOP_TARGET_CREDENTIALS_H
@@ -49,9 +44,9 @@ namespace TAO
        * Methods required by the SecurityLevel3::Credentials
        * interface.
        */
-      //@{
-      virtual SecurityLevel3::CredentialsType creds_type ();
-      //@}
+      /// @{
+      SecurityLevel3::CredentialsType creds_type () override;
+      /// @}
 
       /**
        * @name SecurityLevel3::TargetCredentials Methods
@@ -59,37 +54,37 @@ namespace TAO
        * Methods required by the SecurityLevel3::TargetCredentials
        * interface.
        */
-      //@{
-      virtual char * context_id ();
+      /// @{
+      char * context_id () override;
 
-      virtual SecurityLevel3::Principal * client_principal ();
+      SecurityLevel3::Principal * client_principal () override;
 
-      virtual SecurityLevel3::StatementList * client_supporting_statements ();
+      SecurityLevel3::StatementList * client_supporting_statements () override;
 
-      virtual SecurityLevel3::ResourceNameList * client_restricted_resources ();
+      SecurityLevel3::ResourceNameList * client_restricted_resources () override;
 
-      virtual SecurityLevel3::Principal * target_principal ();
+      SecurityLevel3::Principal * target_principal () override;
 
-      virtual SecurityLevel3::StatementList * target_supporting_statements ();
+      SecurityLevel3::StatementList * target_supporting_statements () override;
 
-      virtual SecurityLevel3::ResourceNameList * target_restricted_resources ();
+      SecurityLevel3::ResourceNameList * target_restricted_resources () override;
 
-      virtual SecurityLevel3::OwnCredentials_ptr parent_credentials ();
+      SecurityLevel3::OwnCredentials_ptr parent_credentials () override;
 
-      virtual CORBA::Boolean client_authentication ();
+      CORBA::Boolean client_authentication () override;
 
-      virtual CORBA::Boolean target_authentication ();
+      CORBA::Boolean target_authentication () override;
 
-      virtual CORBA::Boolean confidentiality ();
+      CORBA::Boolean confidentiality () override;
 
-      virtual CORBA::Boolean integrity ();
+      CORBA::Boolean integrity () override;
 
-      virtual CORBA::Boolean target_embodied ();
+      CORBA::Boolean target_embodied () override;
 
-      virtual CORBA::Boolean target_endorsed ();
+      CORBA::Boolean target_endorsed () override;
 
-      virtual void release ();
-      //@}
+      void release () override;
+      /// @}
     };
   }
 }

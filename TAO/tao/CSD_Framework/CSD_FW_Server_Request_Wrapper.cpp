@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/CSD_Framework/CSD_FW_Server_Request_Wrapper.h"
 #include "tao/debug.h"
 #include "tao/ORB_Constants.h"
@@ -18,7 +17,7 @@ TAO::CSD::FW_Server_Request_Wrapper::~FW_Server_Request_Wrapper()
   if (this->is_clone_)
     {
       //  The TAO_Tagged_Profile type_id_ may have been duplicated.
-      if (this->request_->profile_.type_id_ != 0)
+      if (this->request_->profile_.type_id_ != nullptr)
         CORBA::string_free (
                  const_cast<char*> (this->request_->profile_.type_id_));
 
@@ -31,13 +30,13 @@ TAO::CSD::FW_Server_Request_Wrapper::~FW_Server_Request_Wrapper()
 
       //  Get the start message block that reference to the data allocated
       //  on the heap.
-      if (this->request_->outgoing_ != 0)
+      if (this->request_->outgoing_ != nullptr)
         {
           char* buffer = this->request_->outgoing_->begin ()->base ();
           delete [] buffer;
           delete this->request_->outgoing_;
         }
-      if (this->request_->operation_details_ != 0)
+      if (this->request_->operation_details_ != nullptr)
         {
           char* opname =
             const_cast<char*> (this->request_->operation_details_->opname_);
@@ -57,7 +56,7 @@ TAO::CSD::FW_Server_Request_Wrapper::~FW_Server_Request_Wrapper()
           delete this->request_->operation_details_;
         }
 
-      if (this->request_->transport_ != 0)
+      if (this->request_->transport_ != nullptr)
         this->request_->transport_->remove_reference ();
 
       delete this->request_;
@@ -76,7 +75,7 @@ TAO::CSD::FW_Server_Request_Wrapper::dispatch (
       servant->_dispatch(*this->request_, servant_upcall);
     }
   // Only CORBA exceptions are caught here.
-  catch (const ::CORBA::Exception& ex)
+  catch (::CORBA::Exception const &ex)
     {
       if (this->request_->collocated())
         {
@@ -114,9 +113,9 @@ TAO::CSD::FW_Server_Request_Wrapper::dispatch (
       // we have native exceptions but no support for them in the ORB
       // we should still be able to catch it.  If we don't have native
       // exceptions it couldn't have been raised in the first place!
-      CORBA::UNKNOWN exception (CORBA::SystemException::_tao_minor_code
-                                 (TAO_UNHANDLED_SERVER_CXX_EXCEPTION, 0),
-                                  CORBA::COMPLETED_MAYBE);
+      CORBA::UNKNOWN const exception (CORBA::SystemException::_tao_minor_code
+                                        (TAO_UNHANDLED_SERVER_CXX_EXCEPTION, 0),
+                                       CORBA::COMPLETED_MAYBE);
 
       if (this->request_->collocated())
         {
@@ -146,18 +145,16 @@ TAO::CSD::FW_Server_Request_Wrapper::dispatch (
             "FW_Server_Request_Wrapper::dispatch ()");
         }
      }
-
 }
-
 
 TAO_ServerRequest*
 TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_ServerRequest*& request)
 {
   // TBD-CSD: Ultimately add an argument for an allocator.
-  TAO_ServerRequest* clone_obj = 0;
+  TAO_ServerRequest *clone_obj = nullptr;
   ACE_NEW_RETURN (clone_obj,
                   TAO_ServerRequest (),
-                  0);
+                  nullptr);
 
   // TYPE: TAO_GIOP_Message_Base*
   // ACTION: Assuming that a shallow-copy is ok here.
@@ -167,7 +164,7 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_ServerRequest*& request)
   // ACTION: Method performs deep-copy of string contents.
   clone_obj->operation (CORBA::string_dup (request->operation ()),
                         request->operation_length (),
-                        1);
+                        true);
 
   // TYPE: CORBA::Object_var
   // ACTION: Assignment performs reference-counted copy of object ref.
@@ -179,14 +176,14 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_ServerRequest*& request)
 
   // TYPE: TAO_InputCDR*
   // ACTION: This *must* be "cloned".
-  if (request->incoming_ != 0)
+  if (request->incoming_ != nullptr)
     {
       clone_obj->incoming_ = this->clone (request->incoming_);
     }
 
   // TYPE: TAO_OutputCDR*
   // ACTION: This *must* be "cloned".
-  if (request->outgoing_ != 0)
+  if (request->outgoing_ != nullptr)
     {
       clone_obj->outgoing_ = this->create_new_output_cdr ();
     }
@@ -194,8 +191,10 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_ServerRequest*& request)
   // TYPE: TAO_Transport*
   // ACTION: Assuming that a shallow-copy is ok here.
   clone_obj->transport_ = request->transport_;
-  if (clone_obj->transport_ != 0)
+  if (clone_obj->transport_ != nullptr)
+  {
     clone_obj->transport_->add_reference ();
+  }
 
   // TYPE: CORBA::Boolean
   // ACTION: Primitive data type assignment.
@@ -247,14 +246,14 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_ServerRequest*& request)
 
   // TYPE: TAO_Operation_Details const * const
   // ACTION: Need to clone this.
-  if (request->operation_details_ != 0)
+  if (request->operation_details_ != nullptr)
     {
-      ACE_ASSERT (request->incoming_ == 0);
+      ACE_ASSERT (request->incoming_ == nullptr);
       if (this->clone (request->operation_details_,
                        clone_obj->operation_details_,
                        clone_obj->incoming_) == false)
         {
-          return 0;
+          return nullptr;
         }
     }
 
@@ -281,7 +280,7 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_ServerRequest*& request)
   //clone_obj->result_seq_ = request->result_seq_;
   #endif  /* TAO_HAS_INTERCEPTORS == 1 */
 
-  if (clone_obj->transport_ != 0)
+  if (clone_obj->transport_ != nullptr)
     {
       clone_obj->transport_->assign_translators(clone_obj->incoming_,
                                                 clone_obj->outgoing_);
@@ -289,17 +288,15 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_ServerRequest*& request)
   return clone_obj;
 }
 
-
 TAO_InputCDR*
 TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_InputCDR*& from)
 {
-  TAO_InputCDR* clone_ptr = 0;
+  TAO_InputCDR *clone_ptr {};
   ACE_NEW_RETURN (clone_ptr,
-                  TAO_InputCDR(*from),
-                  0);
+                  TAO_InputCDR (*from),
+                  nullptr);
   return clone_ptr;
 }
-
 
 bool
 TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
@@ -309,7 +306,7 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
   TAO_Operation_Details *& from_non_const
     = const_cast <TAO_Operation_Details *&>(from);
 
-  char* cloned_op_name = 0;
+  char *cloned_op_name = nullptr;
   ACE_NEW_RETURN (cloned_op_name,
                   char[from_non_const->opname_len_ + 1],
                   false);
@@ -319,12 +316,12 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
   // See if we can clone arguments.  If we can, the user compiled the
   // idl with the clonable arguments option, great.  If not, then
   // use the marshaling technique to copy the arguments
-  TAO::Argument** cloned_args = 0;
-  CORBA::ULong num_cloned_args = 0;
+  TAO::Argument **cloned_args = nullptr;
+  CORBA::ULong num_cloned_args {};
   if (from->num_args_ > 0)
     {
       TAO::Argument* retval = from->args_[0]->clone();
-      if (retval != 0)
+      if (retval != nullptr)
         {
           ACE_NEW_RETURN (cloned_args,
                           TAO::Argument*[from->num_args_],
@@ -343,9 +340,9 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
                           TAO_InputCDR (mb_size),
                           false);
 
-          // To avoid duplicating and copying the data block, allow the
-          // TAO_OutputCDR to share the data block of TAO_InputCDR's message block.
-          ACE_Message_Block* mb = const_cast<ACE_Message_Block*> (cdr->start ());
+      // To avoid duplicating and copying the data block, allow the
+      // TAO_OutputCDR to share the data block of TAO_InputCDR's message block.
+          ACE_Message_Block * const mb = const_cast<ACE_Message_Block *> (cdr->start ());
           TAO_OutputCDR outcdr (mb);
 
           if (! from_non_const->marshal_args (outcdr))
@@ -356,24 +353,24 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
               return false;
             }
 
-          // The TAO_OutputCDR made a new message block around the data block
-          // held by the message block owned by the TAO_InputCDR.  We need to
-          // make sure that the results of marshaling are propagated back to the
-          // message block in the TAO_InputCDR.
-          const ACE_Message_Block* begin = outcdr.begin ();
+      // The TAO_OutputCDR made a new message block around the data block
+      // held by the message block owned by the TAO_InputCDR.  We need to
+      // make sure that the results of marshaling are propagated back to the
+      // message block in the TAO_InputCDR.
+          ACE_Message_Block const * const begin = outcdr.begin ();
           if (begin == outcdr.current ())
             {
-              // A chain was not made, so we can just adjust the read and write
-              // pointers
-              mb->rd_ptr (begin->rd_ptr ());
-              mb->wr_ptr (begin->wr_ptr ());
-            }
-          else
-            {
-              // A costly, but necessary, copying of data blocks.  This shouldn't
-              // happen that often assuming that the size of the message block
-              // allocated during the allocation of TAO_InputCDR is "big enough"
-              // for most operation parameters.
+          // A chain was not made, so we can just adjust the read and write
+          // pointers
+          mb->rd_ptr (begin->rd_ptr ());
+          mb->wr_ptr (begin->wr_ptr ());
+        }
+      else
+        {
+          // A costly, but necessary, copying of data blocks.  This shouldn't
+          // happen that often assuming that the size of the message block
+          // allocated during the allocation of TAO_InputCDR is "big enough"
+          // for most operation parameters.
               cdr->reset (begin, outcdr.byte_order ());
             }
         }
@@ -382,7 +379,7 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
   // CSD-TBD: Eventually need to use allocators.
 
   // CSD-TBD: Assert that this->ex_data_ and this->ex_count_ are both == 0
-  TAO_Operation_Details* to_non_const = 0;
+  TAO_Operation_Details *to_non_const {};
   ACE_NEW_RETURN (to_non_const,
                   TAO_Operation_Details(cloned_op_name,
                                         from_non_const->opname_len_,
@@ -429,7 +426,6 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
   return true;
 }
 
-
 void
 TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Tagged_Profile& from,
                                             TAO_Tagged_Profile& to)
@@ -440,10 +436,9 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Tagged_Profile& from,
   to.object_key_           = from.object_key_;
   to.profile_              = from.profile_;
   to.profile_index_        = from.profile_index_;
-  to.type_id_              = from.type_id_ == 0 ? 0 :
+  to.type_id_              = from.type_id_ == nullptr ? nullptr :
                                CORBA::string_dup (from.type_id_);
 }
-
 
 void
 TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Service_Context& from,
@@ -455,13 +450,13 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Service_Context& from,
 TAO_OutputCDR*
 TAO::CSD::FW_Server_Request_Wrapper::create_new_output_cdr ()
 {
-  TAO_OutputCDR* cdr = 0;
+  TAO_OutputCDR *cdr {};
 
   // A buffer that we will use to initialise the CDR stream
-  char* repbuf = 0;
+  char *repbuf {};
   ACE_NEW_RETURN (repbuf,
                  char[ACE_CDR::DEFAULT_BUFSIZE],
-                 0);
+                 nullptr);
 
   TAO_GIOP_Message_Version giop_version;
   this->request_->outgoing_->get_version (giop_version);
@@ -486,7 +481,7 @@ TAO::CSD::FW_Server_Request_Wrapper::create_new_output_cdr ()
                                  this->request_->orb_core_->orb_params ()->cdr_memcpy_tradeoff (),
                                  giop_version.major,
                                  giop_version.minor),
-                  0);
+                  nullptr);
 
   return cdr;
 }

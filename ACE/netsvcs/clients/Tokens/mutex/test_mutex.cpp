@@ -1,13 +1,10 @@
-
-//=============================================================================
 /**
- *  @file    test_mutex.cpp
- *
+ *  @file test_mutex.cpp
  *  @author Tim Harrison
  */
-//=============================================================================
 
 #include "ace/Get_Opt.h"
+#include "ace/OS_main.h"
 #include "ace/Local_Tokens.h"
 #include "ace/Remote_Tokens.h"
 #include "ace/Thread.h"
@@ -16,13 +13,13 @@
 #if defined (ACE_HAS_THREADS) && defined (ACE_HAS_THREADS_LIBRARY)
 
 static ACE_Token_Proxy *mutex;
-static int remote_mutexes = 0;
+static int remote_mutexes {};
 static const char *server_host = ACE_DEFAULT_SERVER_HOST;
 static int server_port = ACE_DEFAULT_SERVER_PORT;
 static int iterations = 100;
 static int spawn_count = 2;
 
-static void *
+static ACE_THR_FUNC_RETURN
 run_test (void *)
 {
   int count = iterations;
@@ -31,27 +28,25 @@ run_test (void *)
     {
       if (mutex->acquire () == -1)
         {
-          ACE_ERROR ((LM_ERROR, "(%t) %p acquire failed\n","test_mutex"));
-          return (void *) -1;
+          ACE_ERROR ((LM_ERROR, "(%t) %p acquire failed\n", "test_mutex"));
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
 
 //      mutex->acquire ();
       if (mutex->renew () == -1)
         {
-          ACE_ERROR ((LM_ERROR, "(%t) %p renew failed\n","test_mutex"));
-          return (void *) -1;
+          ACE_ERROR ((LM_ERROR, "(%t) %p renew failed\n", "test_mutex"));
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
 
       if (mutex->release () == -1)
         {
-          ACE_ERROR ((LM_ERROR, "(%t) %p release failed\n","test_mutex"));
-          return (void *) -1;
+          ACE_ERROR ((LM_ERROR, "(%t) %p release failed\n", "test_mutex"));
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
-
-//      mutex->release ();
     }
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static int
@@ -76,11 +71,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
           server_port = ACE_OS::atoi (get_opt.opt_arg ());
           remote_mutexes = 1;
           break;
-        case 'n':  // specify the port on which the server is running
+        case 'n':
           iterations = ACE_OS::atoi (get_opt.opt_arg ());
           break;
         case 'u':
-          default:
+        default:
           ACE_ERROR_RETURN ((LM_ERROR,
                              "%n:\n"
                              "[-h <remote host>]\n"
@@ -102,7 +97,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_Thread_Manager thread_mgr;
 
   if (parse_args (argc, argv) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (remote_mutexes)
     {
@@ -114,10 +111,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       mutex = new ACE_Local_Mutex ("Local TOKEN", 0, 1);
     }
 
-  if (thread_mgr.spawn_n (spawn_count,
-                          ACE_THR_FUNC (run_test),
-                          0,
-                          THR_BOUND) == -1)
+  if (thread_mgr.spawn_n (spawn_count, run_test, 0, THR_BOUND) == -1)
     ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn"), -1);
 
   thread_mgr.wait ();

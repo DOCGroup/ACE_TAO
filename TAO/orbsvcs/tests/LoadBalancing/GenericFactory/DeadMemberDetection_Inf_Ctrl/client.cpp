@@ -4,17 +4,17 @@
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_unistd.h"
 
-const ACE_TCHAR* group_ior = ACE_TEXT ("file:://group.ior");
-const ACE_TCHAR* direct_obj2_ior = ACE_TEXT ("file://direct_obj2.ior");
+ACE_TCHAR const* group_ior = ACE_TEXT ("file:://group.ior");
+ACE_TCHAR const* direct_obj2_ior = ACE_TEXT ("file://direct_obj2.ior");
 
 bool ping_timedout2 = false;
-const ACE_TCHAR *strategy = ACE_TEXT("roundrobin");
+ACE_TCHAR const *strategy = ACE_TEXT("roundrobin");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:j:ls:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -37,7 +37,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "usage:  %s "
                            "-k <ior> -j <direct ior> -l -s <strategy>"
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -49,9 +49,9 @@ int dead_member_rr_test (CORBA::ORB_ptr orb,
                          const ACE_TCHAR* group_ior,
                          Test::Simple_ptr direct_simple)
 {
-  int status = 0;
+  int status {};
 
-  for (int iter = 0; iter < 4; iter++)
+  for (int iter {}; iter < 4; iter++)
   {
     try {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t)%T - Client request %d \n", iter));
@@ -86,7 +86,9 @@ int dead_member_rr_test (CORBA::ORB_ptr orb,
         simple->exit ();
       }
       else
+      {
         direct_simple->exit ();
+      }
 
       if (iter == 3)
       {
@@ -122,9 +124,9 @@ int hang_member_rr_test (CORBA::ORB_ptr orb,
                          const ACE_TCHAR* group_ior,
                          Test::Simple_ptr /*direct_simple*/)
 {
-  int status = 0;
+  int status {};
 
-  for (int iter = 0; iter < 4; iter++)
+  for (int iter {}; iter < 4; iter++)
   {
     try {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t)%T - Client request %d \n", iter));
@@ -212,11 +214,11 @@ int dead_member_rand_test (CORBA::ORB_ptr orb,
                            const ACE_TCHAR* group_ior,
                            Test::Simple_ptr /*direct_simple*/)
 {
-  int status = 0;
+  int status {};
 
   ACE_Vector <ACE_CString> locations;
 
-  for (int iter = 0; iter < 4; iter ++)
+  for (int iter {}; iter < 4; iter ++)
   {
     try {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t)%T - Client request %d \n", iter));
@@ -252,7 +254,9 @@ int dead_member_rand_test (CORBA::ORB_ptr orb,
       }
 
       if (status == 0)
+      {
         locations.push_back (the_string.in ());
+      }
 
       if (iter == 3)
       {
@@ -289,11 +293,11 @@ int hang_member_rand_test (CORBA::ORB_ptr orb,
                            const ACE_TCHAR* group_ior,
                            Test::Simple_ptr /*direct_simple*/)
 {
-  int status = 0;
+  int status {};
 
   ACE_Vector <ACE_CString> locations;
 
-  for (int iter = 0; iter < 4; iter++)
+  for (int iter {}; iter < 4; iter++)
   {
     try {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t)%T - Client request %d \n", iter));
@@ -327,9 +331,11 @@ int hang_member_rand_test (CORBA::ORB_ptr orb,
       }
 
       if (status == 0)
+      {
         locations.push_back (the_string.in ());
+      }
 
-     if (iter == 3)
+      if (iter == 3)
       {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t)Request %d should not complete\n"), iter));
         status = 1;
@@ -380,11 +386,10 @@ int hang_member_rand_test (CORBA::ORB_ptr orb,
   return status;
 }
 
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  int status = 0;
+  int status {};
 
   try
     {
@@ -392,7 +397,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb->string_to_object (direct_obj2_ior);
@@ -413,22 +420,26 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         if (ping_timedout2)
           status = hang_member_rr_test (orb.in (),group_ior, direct_simple.in ());
         else
-          status = dead_member_rr_test (orb.in (),group_ior, direct_simple.in ());
+          {
+            status = dead_member_rr_test (orb.in (),group_ior, direct_simple.in ());
+          }
       }
       else if (ACE_OS::strcasecmp (strategy, ACE_TEXT("random")) == 0)
         if (ping_timedout2)
           status = hang_member_rand_test (orb.in (), group_ior, direct_simple.in ());
         else
-          status = dead_member_rand_test (orb.in (),group_ior, direct_simple.in ());
+          {
+            status = dead_member_rand_test (orb.in (),group_ior, direct_simple.in ());
+          }
       else
-      {
-        ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t)Invalid strategy \n")));
-        status = 1;
-      }
+        {
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t)Invalid strategy \n")));
+          status = 1;
+        }
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception caught in client.cpp:");
       return 1;

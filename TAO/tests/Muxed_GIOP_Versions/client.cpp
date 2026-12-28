@@ -3,8 +3,8 @@
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-const ACE_TCHAR *corbaloc_arg = ACE_TEXT("corbaloc:iiop:1.0@localhost:12000/ObjectName");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *corbaloc_arg = ACE_TEXT("corbaloc:iiop:1.0@localhost:12000/ObjectName");
 int nthreads = 5;
 int niterations = 5;
 int server_shutdown = 0;
@@ -12,8 +12,8 @@ int server_shutdown = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("l:k:n:i:x"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("l:k:n:i:x"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -48,19 +48,17 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
+/// Runs the client work on a separate thread using `ACE_Task_Base`.
 class Client : public ACE_Task_Base
 {
-  // = TITLE
-  //   Run the client thread
-  //
-  // = DESCRIPTION
-  //   Use the ACE_Task_Base class to run the client threads.
-  //
 public:
   Client (Simple_Server_ptr server, int niterations);
-  // ctor
+  Client (Client const &) = delete;
+  Client (Client &&) = delete;
+  Client &operator= (Client const &) = delete;
+  Client &operator= (Client &&) = delete;
 
-  virtual int svc ();
+  int svc () override;
   // The thread entry point.
 
 private:
@@ -76,21 +74,20 @@ private:
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (ior);
 
-      Simple_Server_var server =
-        Simple_Server::_narrow (object.in ());
+      Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -116,15 +113,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       "starting string_to_object %s\n",
                       corbaloc_arg));
 
-          for (int c = 0; c < (niterations * 2); c++)
+          for (int c {}; c < (niterations * 2); c++)
             {
               try
                 {
-                  CORBA::Object_var probably_not_exist =
-                    orb->string_to_object(corbaloc_arg);
+                  CORBA::Object_var const probably_not_exist = orb->string_to_object(corbaloc_arg);
 
 
-                  if (CORBA::is_nil(probably_not_exist.in()))
+                  if (CORBA::is_nil (probably_not_exist.in ()))
                     {
                       ACE_DEBUG ((LM_DEBUG, "not found\n", corbaloc_arg));
                     }
@@ -144,9 +140,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                         }
                     }
                 }
-              catch (const CORBA::Exception&)
+              catch (CORBA::Exception const &)
                 {
-                  // ACE_DEBUG ((LM_DEBUG, "caught exception\n", corbaloc_arg));
+                  // The test intentionally tries to resolve a nonexistent object.
                 }
             }
         }
@@ -165,7 +161,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -174,11 +170,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
-
 Client::Client (Simple_Server_ptr server,
                 int niterations)
-  :  server_ (Simple_Server::_duplicate (server)),
+  : server_ (Simple_Server::_duplicate (server)),
      niterations_ (niterations)
 {
 }
@@ -189,13 +183,15 @@ Client::validate_connection ()
   // Ping the object 100 times, ignoring all exceptions.
   // It would be better to use validate_connection() but the test must
   // run on minimum CORBA builds too!
-  for (int j = 0; j != 100; ++j)
+  for (int j {}; j != 100; ++j)
     {
       try
         {
           this->server_->test_method (j);
         }
-      catch (const CORBA::Exception&){}
+      catch (CORBA::Exception const &)
+        {
+        }
     }
 }
 
@@ -206,16 +202,18 @@ Client::svc ()
     {
       this->validate_connection ();
 
-      for (int i = 0; i < this->niterations_; ++i)
+      for (int i {}; i < this->niterations_; ++i)
         {
           this->server_->test_method (i);
 
           if (TAO_debug_level > 0 && i % 100 == 0)
-            ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration = %d\n",
-                        i));
+            {
+              ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration = %d\n",
+                          i));
+            }
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("MT_Client: exception raised");
     }

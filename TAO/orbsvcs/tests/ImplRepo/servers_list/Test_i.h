@@ -1,5 +1,3 @@
-/* -*- C++ -*-  */
-
 #ifndef TEST_I_H_
 #define TEST_I_H_
 
@@ -14,15 +12,12 @@ class Terminator;
 class  Test_i : public virtual POA_Test
 {
 public:
-  //Constructor
   Test_i (short server_num, Terminator &terminator);
+  ~Test_i () override;
 
-  //Destructor
-  virtual ~Test_i ();
+  CORBA::Short get_server_num (CORBA::Short delay_secs) override;
 
-  virtual CORBA::Short get_server_num (CORBA::Short delay_secs);
-
-  virtual void abort (CORBA::Short delay_secs);
+  void abort (CORBA::Short delay_secs) override;
 
 private:
   CORBA::Short server_num_;

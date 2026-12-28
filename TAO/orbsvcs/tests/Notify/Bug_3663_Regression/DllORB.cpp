@@ -20,14 +20,14 @@ DllORB::~DllORB ()
 }
 
 int
-DllORB::init (int argc, ACE_TCHAR *argv[])
+DllORB::init (int argc, ACE_TCHAR* argv[])
 {
   int threadCnt = 1;
 
   try
     {
       ACE_Arg_Shifter as (argc, argv);
-      const ACE_TCHAR *currentArg = 0;
+      ACE_TCHAR const *currentArg = 0;
       while (as.is_anything_left ())
         {
           if ((currentArg = as.get_the_parameter (ACE_TEXT ("-NumThreads"))))
@@ -38,7 +38,9 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
               as.consume_arg ();
             }
         else
+        {
           as.ignore_arg ();
+        }
         }
 
       if (failPrePostInit_ < 3)
@@ -56,16 +58,15 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
           // (dangling) references to instances of objects created by this
           // module and destroyed by this object when it is dynamically
           // unloaded.
-          int register_with_object_manager = 0;
+          int const register_with_object_manager = 0;
           TAO_Singleton_Manager * p_tsm = TAO_Singleton_Manager::instance ();
-          int result = p_tsm->init (register_with_object_manager);
+          int const result = p_tsm->init (register_with_object_manager);
 
           if (result == -1)
             {
               if (failPrePostInit_ == 0)
                 {
-                  ACE_DEBUG ((LM_ERROR,
-                              ACE_TEXT ("Pre-ORB initialization failed.\n")));
+                  ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Pre-ORB initialization failed.\n")));
                   return -1;
                 }
               else if (failPrePostInit_ < 2)
@@ -80,10 +81,9 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
                 }
             }
           else
-            {
-              ACE_DEBUG ((LM_INFO,
-                          ACE_TEXT ("Pre-ORB initialization done.\n")));
-            }
+          {
+            ACE_DEBUG ((LM_INFO, ACE_TEXT ("Pre-ORB initialization done.\n")));
+          }
         }
 
       // Initialize the ORB
@@ -132,7 +132,6 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 int
 DllORB::fini ()
 {
@@ -146,7 +145,7 @@ DllORB::fini ()
 
       mv_orb_->shutdown (true);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("DllORB::fini: ");
       return -1;
@@ -168,7 +167,7 @@ DllORB::fini ()
       mv_orb_->destroy ();
       mv_orb_ = CORBA::ORB::_nil ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -183,13 +182,12 @@ DllORB::fini ()
       // Explicitly clean up singletons created by TAO before
       // unloading this module.
       TAO_Singleton_Manager * p_tsm = TAO_Singleton_Manager::instance ();
-      int result = p_tsm->fini ();
+      int const result = p_tsm->fini ();
       if (result == -1)
         {
           if (failPrePostInit_ == 0)
             {
-              ACE_DEBUG ((LM_ERROR,
-                          ACE_TEXT ("Post-ORB finalization failed.\n")));
+              ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Post-ORB finalization failed.\n")));
               return -1;
             }
           else if (failPrePostInit_ < 2)
@@ -204,27 +202,25 @@ DllORB::fini ()
             }
         }
       else
-        {
-          ACE_DEBUG ((LM_INFO,
-                      ACE_TEXT ("Post-ORB finalization done.\n")));
-        }
+      {
+        ACE_DEBUG ((LM_INFO, ACE_TEXT ("Post-ORB finalization done.\n")));
+      }
     }
 
   return 0;
 }
 
-
 int DllORB::svc ()
 {
   mp_barrier_->wait ();
 
-  int result = 0;
+  int result {};
 
   try
     {
       mv_orb_->run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("DllORB::svc: ");
       result = 1;
@@ -237,6 +233,5 @@ int DllORB::svc ()
 
   return result;
 }
-
 
 ACE_FACTORY_DEFINE (bug3663, DllORB)

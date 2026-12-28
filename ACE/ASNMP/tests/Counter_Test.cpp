@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Counter_Test.cpp
+ *  @file Counter_Test.cpp
  *
- *  Test all the member functions of the Counter class. An Object
+ *  @brief Test all the member functions of the Counter class. An Object
  *  representing an ASN.1 Counter SMI COUNTER SYNTAX.
  *
  *  @author Michael R. MacFaden <mrm@cisco.com>
  */
-//=============================================================================
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 Copyright 1997 Cisco Systems, Inc.
@@ -68,7 +65,6 @@ static void  TestCounter()
    unsigned short us = 10;
    short si = static_cast<short> (65535);
 
-   // constructors
    Counter32 c1;
    ACE_ASSERT(c1 == def);
    Counter32 c2(l);
@@ -84,23 +80,23 @@ static void  TestCounter()
    Counter32 c7(ui);
    ACE_ASSERT(c7 == ui);
    Counter32 *c8 = new Counter32(c5);
-   ACE_ASSERT(c8 != 0);
+   ACE_ASSERT(c8 != nullptr);
    delete c8;
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) c1(\"\") [%u]\n",
-    (unsigned long)c1));
+    static_cast<unsigned long> (c1)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) c2(\"%u\") [%u]\n",
-    l, (unsigned long)c2));
+    l, static_cast<unsigned long> (c2)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) c3(\"%u\") [%u]\n",
-    nl, (unsigned long)c3));
+    nl, static_cast<unsigned long> (c3)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) c4(\"%u\") [%u]\n",
-    ul, (unsigned long)c4));
+    ul, static_cast<unsigned long> (c4)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) c5(\"%u\") [%u]\n",
-    i, (unsigned long)c5));
+    i, static_cast<unsigned long> (c5)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) c6(\"%u\") [%u]\n",
-    ni, (unsigned long)c6));
+    ni, static_cast<unsigned long> (c6)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) c7(\"%u\") [%u]\n",
-    ui, (unsigned long)c7));
+    ui, static_cast<unsigned long> (c7)));
 
   // assignent
   c1 = c2;  // obj
@@ -115,7 +111,6 @@ static void  TestCounter()
   ACE_ASSERT(c1 == static_cast<unsigned long> (si));
 #endif /*ACE_WIN32*/
 }
-
 
 int
 ACE_TMAIN (int, ACE_TCHAR *[])

@@ -1,10 +1,6 @@
-
-
 Real-Time Event Service
 
-
 File: DevGuideExamples/EventServices/RTEC_Federated/README
-
 
 This directory contains an example that shows how to create and
 federate real-time event channels.
@@ -25,7 +21,7 @@ Now start some consumers:
   ./EchoEventConsumer -ORBInitRef NameService=file://ns.ior -ecname name1
   ./EchoEventConsumer -ORBInitRef NameService=file://ns.ior -ecname name2
 
-It may be easiest to start these in separate windows.  You should
+It may be easiest to start these in separate windows. You should
 see events from both suppliers on both event channels.
 
 -------------------------------------------------------------------------
@@ -73,14 +69,10 @@ EchoEventConsumer_i.{h,cpp}
 
   Call which implements the RtecEventComm::PushConsumer interface.
 
-
 Exeuction via Perl Script
 -------------------------
 
 A Perl script has been created to automate the steps shown
-above.  This script can be run via the following command:
+above. This script can be run via the following command:
 
 ./run_test.pl
-
-
-

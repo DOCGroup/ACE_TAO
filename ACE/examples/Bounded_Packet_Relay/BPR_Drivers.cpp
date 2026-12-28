@@ -1,36 +1,28 @@
-
-//=============================================================================
 /**
- *  @file    BPR_Drivers.cpp
+ *  @file BPR_Drivers.cpp
  *
- *  This code builds an abstraction to factor out common code for
+ *  @brief This code builds an abstraction to factor out common code for
  *  the different implementations of the Timer_Queue.
  *
- *  @author Chris Gill           <cdgill@cs.wustl.edu>  and Douglas C. Schmidt   <d.schmidt@vanderbilt.edu> Based on the Timer Queue Test example written by Carlos O'Ryan        <coryan@cs.wustl.edu>  and Douglas C. Schmidt   <d.schmidt@vanderbilt.edu> and Sergio Flores-Gaitan <sergio@cs.wustl.edu>
+ *  @author Chris Gill <cdgill@cs.wustl.edu> and Douglas C. Schmidt
+ *          <d.schmidt@vanderbilt.edu>. Based on Timer Queue Test by Carlos O'Ryan
+ *          <coryan@cs.wustl.edu>, Douglas C. Schmidt <d.schmidt@vanderbilt.edu>,
+ *          and Sergio Flores-Gaitan <sergio@cs.wustl.edu>.
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_sys_time.h"
 #include "BPR_Drivers.h"
 
-
-// Constructor.
-
 Input_Device_Wrapper_Base::Input_Device_Wrapper_Base (ACE_Thread_Manager *input_task_mgr)
   : ACE_Task_Base (input_task_mgr),
-    send_input_msg_cmd_ (0),
+    send_input_msg_cmd_ (nullptr),
     input_period_ (ACE_ONE_SECOND_IN_USECS),
     is_active_ (0),
     send_count_ (0)
 {
 }
 
-// Destructor.
-
-Input_Device_Wrapper_Base::~Input_Device_Wrapper_Base ()
-{
-}
+Input_Device_Wrapper_Base::~Input_Device_Wrapper_Base () = default;
 
 // Sets send input message command in the input device driver object.
 
@@ -96,7 +88,7 @@ Input_Device_Wrapper_Base::svc ()
     {
       // Create an input message to send.
       message = create_input_message ();
-      if (message == 0)
+      if (message == nullptr)
         {
           if (is_active_)
             {
@@ -110,7 +102,7 @@ Input_Device_Wrapper_Base::svc ()
         }
 
       // Make sure there is a send command object.
-      if (send_input_msg_cmd_ == 0)
+      if (send_input_msg_cmd_ == nullptr)
         {
           delete message;
           if (is_active_)
@@ -143,7 +135,9 @@ Input_Device_Wrapper_Base::svc ()
       // run the reactor event loop unti we get a timeout or something
       // happens in a registered upcall.
       if (current_count_ > 0)
+      {
         --current_count_;
+      }
 
       timeout = ACE_Time_Value (0, input_period_);
       reactor_.run_event_loop (timeout);
@@ -162,23 +156,23 @@ int
 Input_Device_Wrapper_Base::send_input_message (ACE_Message_Block *amb)
 {
   if (send_input_msg_cmd_)
-    return send_input_msg_cmd_->execute ((void *) amb);
+    {
+      return send_input_msg_cmd_->execute (amb);
+    }
   else
     {
       if (is_active_)
-        ACE_ERROR ((LM_ERROR, "%t %p\n",
-                    "Input_Device_Wrapper_Base::send_input_message: "
-                    "command object not instantiated"));
+        {
+          ACE_ERROR ((LM_ERROR, "%t %p\n",
+                      "Input_Device_Wrapper_Base::send_input_message: "
+                      "command object not instantiated"));
+        }
 
       return -1;
     }
 }
 
-Output_Device_Wrapper_Base::~Output_Device_Wrapper_Base ()
-{
-}
-
-// Constructor.
+Output_Device_Wrapper_Base::~Output_Device_Wrapper_Base () = default;
 
 Bounded_Packet_Relay::Bounded_Packet_Relay (ACE_Thread_Manager *input_task_mgr,
                                             Input_Device_Wrapper_Base *input_wrapper,
@@ -197,11 +191,11 @@ Bounded_Packet_Relay::Bounded_Packet_Relay (ACE_Thread_Manager *input_task_mgr,
     transmission_start_ (ACE_Time_Value::zero),
     transmission_end_ (ACE_Time_Value::zero)
 {
-  if (input_task_mgr_ == 0)
+  if (input_task_mgr_ == nullptr)
+  {
     input_task_mgr_ = ACE_Thread_Manager::instance ();
+  }
 }
-
-// Destructor.
 
 Bounded_Packet_Relay::~Bounded_Packet_Relay ()
 {
@@ -209,11 +203,10 @@ Bounded_Packet_Relay::~Bounded_Packet_Relay ()
   queue_.activate ();
   while (! queue_.is_empty ())
     {
-      ACE_Message_Block *msg;
+      ACE_Message_Block *msg {};
       queue_.dequeue_head (msg);
       delete msg;
     }
-
 }
 
 // Requests output be sent to output device.
@@ -222,7 +215,7 @@ int
 Bounded_Packet_Relay::send_input ()
 {
   // Don't block, return immediately if queue is empty.
-  ACE_Message_Block *item;
+  ACE_Message_Block *item {};
 
   // Using a separate (non-const) time value
   // is necessary on some platforms
@@ -230,16 +223,20 @@ Bounded_Packet_Relay::send_input ()
 
   if (queue_.dequeue_head (item,
                            &immediate) < 0)
+  {
     return 1;
+  }
 
   // If a message block was dequeued, send it to the output device.
 
-  if (output_wrapper_->write_output_message ((void *) item) < 0)
+  if (output_wrapper_->write_output_message (item) < 0)
     {
       if (is_active_)
-        ACE_ERROR ((LM_ERROR,
-                    "%t %p\n",
-                    "failed to write to output device object"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "%t %p\n",
+                      "failed to write to output device object"));
+        }
 
       return -1;
     }
@@ -262,7 +259,9 @@ Bounded_Packet_Relay::start_transmission (u_long packet_count,
 
   // If a transmission is already in progress, just return.
   if (is_active_)
+  {
     return 1;
+  }
 
   // Set transmission in progress flag true.
   is_active_ = 1;
@@ -277,13 +276,13 @@ Bounded_Packet_Relay::start_transmission (u_long packet_count,
   queue_.activate ();
   while (! queue_.is_empty ())
     {
-      ACE_Message_Block *msg;
+      ACE_Message_Block *msg {};
       queue_.dequeue_head (msg);
       delete msg;
     }
 
   // Initialize the output device.
-  if (output_wrapper_->modify_device_settings ((void *) &logging_level) < 0)
+  if (output_wrapper_->modify_device_settings (&logging_level) < 0)
     {
       status_ = ERROR_DETECTED;
       transmission_end_ = ACE_OS::gettimeofday ();
@@ -293,7 +292,7 @@ Bounded_Packet_Relay::start_transmission (u_long packet_count,
                         -1);
     }
   // Initialize the input device.
-  if (input_wrapper_->modify_device_settings ((void *) &logging_level) < 0)
+  if (input_wrapper_->modify_device_settings (&logging_level) < 0)
     {
       status_ = ERROR_DETECTED;
       transmission_end_ = ACE_OS::gettimeofday ();
@@ -349,7 +348,9 @@ Bounded_Packet_Relay::end_transmission (Transmission_Status status)
 
   // If a transmission is not already in progress, just return.
   if (! is_active_)
+  {
     return 1;
+  }
 
   // Set transmission in progress flag false.
   is_active_ = 0;
@@ -374,7 +375,7 @@ Bounded_Packet_Relay::end_transmission (Transmission_Status status)
   queue_.activate ();
   while (! queue_.is_empty ())
     {
-      ACE_Message_Block *msg;
+      ACE_Message_Block *msg {};
       queue_.dequeue_head (msg);
       delete msg;
     }
@@ -400,7 +401,9 @@ Bounded_Packet_Relay::report_statistics ()
 
   // If a transmission is already in progress, just return.
   if (is_active_)
+  {
     return 1;
+  }
 
   // Calculate duration of trasmission.
   ACE_Time_Value duration (transmission_end_);
@@ -433,9 +436,11 @@ Bounded_Packet_Relay::receive_input (void * arg)
   if (! arg)
     {
       if (is_active_)
-        ACE_ERROR ((LM_ERROR, "%t %p\n",
-                    "Bounded_Packet_Relay::receive_input: "
-                    "null argument"));
+        {
+          ACE_ERROR ((LM_ERROR, "%t %p\n",
+                      "Bounded_Packet_Relay::receive_input: "
+                      "null argument"));
+        }
 
       return -1;
     }
@@ -443,8 +448,10 @@ Bounded_Packet_Relay::receive_input (void * arg)
   if (queue_.enqueue_tail (message) < 0)
     {
       if (is_active_)
-        ACE_ERROR ((LM_ERROR, "%t %p\n",
-                    "Bounded_Packet_Relay::receive_input failed"));
+        {
+          ACE_ERROR ((LM_ERROR, "%t %p\n",
+                      "Bounded_Packet_Relay::receive_input failed"));
+        }
 
       return -1;
     }
@@ -459,7 +466,6 @@ Bounded_Packet_Relay::queue_hwm ()
 {
   return queue_lwm_;
 }
-
 
 // Set high water mark for relay queue.
 
@@ -485,13 +491,12 @@ Bounded_Packet_Relay::queue_lwm (ACE_UINT32 lwm)
   queue_lwm_ = lwm;
 }
 
-
 // Returns string corresponding to current status.
 
-const char *
+char const *
 Bounded_Packet_Relay::status_msg ()
 {
-  const char *status_msg;
+  char const *status_msg {};
   switch (status_)
     {
       case UN_INITIALIZED:

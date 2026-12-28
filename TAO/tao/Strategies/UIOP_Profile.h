@@ -1,16 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     UIOP_Profile.h
- *
- *   Unix Domain Socket (UIOP) profile specific processing
- *
+ *  @file UIOP_Profile.h
+ *   @brief Unix Domain Socket (UIOP) profile specific processing
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  *  @author Fred Kuhns <fredk@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_UIOP_PROFILE_H
 #define TAO_UIOP_PROFILE_H
@@ -45,39 +38,41 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Strategies_Export TAO_UIOP_Profile : public TAO_Profile
 {
 public:
+  TAO_UIOP_Profile () = delete;
+  TAO_UIOP_Profile (TAO_UIOP_Profile const &) = delete;
+  TAO_UIOP_Profile &operator= (TAO_UIOP_Profile const &) = delete;
+  TAO_UIOP_Profile (TAO_UIOP_Profile &&) = delete;
+  TAO_UIOP_Profile &operator= (TAO_UIOP_Profile &&) = delete;
   /// The object key delimiter that UIOP uses or expects.
-  static const char object_key_delimiter_;
-  virtual char object_key_delimiter () const;
+  static constexpr char object_key_delimiter_ {'|'};
+  char object_key_delimiter () const override;
 
   /// Return the char string prefix.
-  static const char *prefix ();
+  static char const *prefix ();
 
   /// Profile constructor, same as above except the object_key has
   /// already been marshaled.  (actually, no marshalling for this protocol)
-  TAO_UIOP_Profile (const ACE_UNIX_Addr &addr,
-                    const TAO::ObjectKey &object_key,
-                    const TAO_GIOP_Message_Version &version,
+  TAO_UIOP_Profile (ACE_UNIX_Addr const &addr,
+                    TAO::ObjectKey const &object_key,
+                    TAO_GIOP_Message_Version const &version,
                     TAO_ORB_Core *orb_core);
 
-  /// Profile constructor
-  TAO_UIOP_Profile (const char *rendezvous_point,
-                    const TAO::ObjectKey &object_key,
-                    const ACE_UNIX_Addr &addr,
-                    const TAO_GIOP_Message_Version &version,
+  TAO_UIOP_Profile (char const *rendezvous_point,
+                    TAO::ObjectKey const &object_key,
+                    ACE_UNIX_Addr const &addr,
+                    TAO_GIOP_Message_Version const &version,
                     TAO_ORB_Core *orb_core);
 
-  /// Profile constructor, default.
-  TAO_UIOP_Profile (TAO_ORB_Core *orb_core);
-
-  /// Destructor is to be called only through <_decr_refcnt>.
+  explicit TAO_UIOP_Profile (TAO_ORB_Core *orb_core);
+  /// Destructor is to be called only through @c _decr_refcnt.
   ~TAO_UIOP_Profile ();
 
   /// Template methods. Please see Profile.h for documentation.
-  virtual char *to_string () const;
-  virtual int encode_endpoints ();
-  virtual TAO_Endpoint *endpoint ();
-  virtual CORBA::ULong endpoint_count () const;
-  virtual CORBA::ULong hash (CORBA::ULong max);
+  char *to_string () const override;
+  int encode_endpoints () override;
+  TAO_Endpoint *endpoint () override;
+  CORBA::ULong endpoint_count () const override;
+  CORBA::ULong hash (CORBA::ULong max) override;
   /**
    * Add @a endp to this profile's list of endpoints (it is inserted
    * next to the head of the list).  This profiles takes ownership of
@@ -88,11 +83,11 @@ public:
 protected:
   /// Protected template methods. Please see documentation in
   /// Profile.h for details.
-  virtual int decode_profile (TAO_InputCDR& cdr);
-  virtual void parse_string_i (const char *string);
-  virtual void create_profile_body (TAO_OutputCDR &cdr) const;
-  virtual int decode_endpoints ();
-  virtual CORBA::Boolean do_is_equivalent (const TAO_Profile *other_profile);
+  int decode_profile (TAO_InputCDR &cdr) override;
+  void parse_string_i (char const *string) override;
+  void create_profile_body (TAO_OutputCDR &cdr) const override;
+  int decode_endpoints () override;
+  CORBA::Boolean do_is_equivalent (TAO_Profile const *other_profile) override;
 
 private:
   /**
@@ -107,13 +102,13 @@ private:
    * feature.
    * Addressing info of the default endpoint, i.e., head of the list,
    * is transmitted using standard UIOP ProfileBody components.  See
-   * <encode_endpoints> method documentation above for how the rest of
+   * @c encode_endpoints method documentation above for how the rest of
    * the endpoint list is transmitted.
    */
   TAO_UIOP_Endpoint endpoint_;
 
-  /// Number of endpoints in the list headed by <endpoint_>.
-  CORBA::ULong count_;
+  /// Number of endpoints in the list headed by @c endpoint_.
+  CORBA::ULong count_ {1};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

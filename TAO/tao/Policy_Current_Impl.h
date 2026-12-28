@@ -1,15 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Policy_Current_Impl.h
- *
- * An implementation for the CORBA::PolicyManager interface.
- *
+ *  @file Policy_Current_Impl.h
+ * @brief An implementation for the CORBA::PolicyManager interface.
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_POLICY_CURRENT_IMPL_H
 #define TAO_POLICY_CURRENT_IMPL_H
@@ -43,12 +36,8 @@ public:
   /// Obtain a single cached policy.
   CORBA::Policy_ptr get_cached_policy (TAO_Cached_Policy_Type type);
 
-  // = The CORBA::PolicyManager operations
-
-  CORBA::PolicyList * get_policy_overrides (const CORBA::PolicyTypeSeq & ts);
-  void set_policy_overrides (const CORBA::PolicyList & policies,
-                             CORBA::SetOverrideType set_add);
-
+  CORBA::PolicyList *get_policy_overrides (CORBA::PolicyTypeSeq const &ts);
+  void set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOverrideType set_add);
 private:
   /// The implementation.
   TAO_Policy_Set manager_impl_;

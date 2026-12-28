@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    TAO_Internal.h
- *
- *  Structures and methods completely internal to TAO.
- *
+ *  @file TAO_Internal.h
+ *  @brief Structures and methods completely internal to TAO.
  *  @author Chris Cleeland
  */
-//=============================================================================
 
 #ifndef TAO_INTERNAL_H
 #define TAO_INTERNAL_H

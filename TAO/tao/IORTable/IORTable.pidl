@@ -1,8 +1,6 @@
 /**
  * @file IORTable.pidl
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
- *
  * @brief Pre-compiled IDL source for the IORTable module.
  */
 
@@ -62,7 +60,6 @@ module IORTable
     string locate (in string object_key)
       raises (NotFound);
   };
-
 };
 
 #endif /* TAO_IORTABLE_IORTABLE_PIDL */

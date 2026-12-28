@@ -1,16 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    Marshal.cpp
+ *  @file Marshal.cpp
  *
- *  Implements the Marshal_Object class and the factory
+ *  @brief Implements the Marshal_Object class and the factory
  *  The original encoder and decoder code now appears in files encode.cpp and
  *  decode.cpp
  *
  *  @author Aniruddha S. Gokhale
  *  @author Copyright 1994-1995 by Sun Microsystems Inc.
  */
-//=============================================================================
 
 #include "tao/AnyTypeCode/Marshal.h"
 #include "tao/AnyTypeCode/TypeCode.h"
@@ -21,9 +18,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Marshal_Object::~TAO_Marshal_Object ()
-{
-}
+TAO_Marshal_Object::~TAO_Marshal_Object () = default;
 
 TAO::traverse_status
 TAO_Marshal_Object::perform_skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
@@ -137,7 +132,7 @@ TAO_Marshal_Object::perform_append (CORBA::TypeCode_ptr tc,
                                     TAO_InputCDR *src,
                                     TAO_OutputCDR *dest)
 {
-  CORBA::ULong kind = tc->kind ();
+  CORBA::ULong const kind = tc->kind ();
 
   switch (kind)
     {

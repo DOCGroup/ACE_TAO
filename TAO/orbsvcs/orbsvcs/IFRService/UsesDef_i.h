@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    UsesDef_i.h
- *
- *  UsesDef servant class.
- *
+ *  @file UsesDef_i.h
+ *  @brief UsesDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_USESDEF_I_H
 #define TAO_USESDEF_I_H
@@ -39,20 +31,18 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IFRService_Export TAO_UsesDef_i : public virtual TAO_Contained_i
 {
 public:
-  /// Constructor
-    TAO_UsesDef_i (TAO_Repository_i *repo);
+    explicit TAO_UsesDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_UsesDef_i ();
+  ~TAO_UsesDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 
   /// From Contained_i's pure virtual function.
-  virtual CORBA::Contained::Description *describe ();
+  CORBA::Contained::Description *describe () override;
 
   /// From Contained_i's pure virtual function.
-  virtual CORBA::Contained::Description *describe_i ();
+  CORBA::Contained::Description *describe_i () override;
 
   virtual CORBA::InterfaceDef_ptr interface_type ();
 

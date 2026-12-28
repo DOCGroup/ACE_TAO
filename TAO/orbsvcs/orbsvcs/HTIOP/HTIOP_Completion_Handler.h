@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   HTIOP_Completion_Handler.h
- *
+ *  @file HTIOP_Completion_Handler.h
  *  @author Priyanka Gontla <gontla_p@ociweb.com>
  */
-// ===================================================================
 
 #ifndef HTIOP_COMPLETION_HANDLER_H
 #define HTIOP_COMPLETION_HANDLER_H
@@ -28,7 +23,6 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_ORB_Core;
-// ****************************************************************
 
 namespace TAO
 {
@@ -44,34 +38,35 @@ namespace TAO
      * are known so the stream may be handed off to either an existing
      * session, or to a newly created one.
      */
-    typedef TAO_Creation_Strategy<Connection_Handler> CREATION_STRATEGY2;
-    typedef TAO_Concurrency_Strategy<Connection_Handler> CONCURRENCY_STRATEGY2;
+    using CREATION_STRATEGY2 = TAO_Creation_Strategy<Connection_Handler>;
+    using CONCURRENCY_STRATEGY2 = TAO_Concurrency_Strategy<Connection_Handler>;
 
-    typedef ACE_Svc_Handler<ACE_SOCK_STREAM,ACE_NULL_SYNCH> COMPLETION_BASE;
+    using COMPLETION_BASE = ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>;
 
     class HTIOP_Export Completion_Handler : public COMPLETION_BASE
     {
     public:
-      Completion_Handler (ACE_Thread_Manager* t = 0);
-      /// Constructor.
+      Completion_Handler (ACE_Thread_Manager* t = nullptr);
       Completion_Handler (TAO_ORB_Core *orb_core,
                           CORBA::Boolean = false);
+      ~Completion_Handler () override;
+      Completion_Handler (Completion_Handler const&) = delete;
+      Completion_Handler (Completion_Handler&&) = delete;
+      Completion_Handler& operator= (Completion_Handler const&) = delete;
+      Completion_Handler& operator= (Completion_Handler&&) = delete;
 
-      /// Destructor.
-      ~Completion_Handler ();
-
-      /// Called by the <Strategy_Acceptor> when the handler is completely
+      /// Called by @c Strategy_Acceptor when the handler is completely
       /// connected. Argument is unused.
-      virtual int open (void *);
+      int open (void *) override;
 
-      //@{
+      /// @{
       /** @name Event Handler overloads
        */
-      virtual int handle_input (ACE_HANDLE);
+      int handle_input (ACE_HANDLE) override;
 
-      virtual int resume_handler ();
-      virtual int handle_close (ACE_HANDLE, ACE_Reactor_Mask);
-      //@}
+      int resume_handler () override;
+      int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
+      /// @}
 
     private:
       TAO_ORB_Core *orb_core_;

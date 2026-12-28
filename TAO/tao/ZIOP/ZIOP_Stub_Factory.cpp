@@ -11,16 +11,12 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_ZIOP_Stub_Factory::~TAO_ZIOP_Stub_Factory ()
-{
-}
+TAO_ZIOP_Stub_Factory::~TAO_ZIOP_Stub_Factory () = default;
 
 TAO_Stub *
-TAO_ZIOP_Stub_Factory::create_stub (const char *repository_id,
-                                  const TAO_MProfile &profiles,
-                                  TAO_ORB_Core *orb_core)
+TAO_ZIOP_Stub_Factory::create_stub (char const *repository_id, TAO_MProfile const &profiles, TAO_ORB_Core *orb_core)
 {
-  TAO_Stub *retval = 0;
+  TAO_Stub *retval {};
 
   ACE_NEW_THROW_EX (retval,
                     TAO_ZIOP_Stub (repository_id, profiles, orb_core),
@@ -29,9 +25,6 @@ TAO_ZIOP_Stub_Factory::create_stub (const char *repository_id,
 
   return retval;
 }
-
-
-// ****************************************************************
 
 ACE_STATIC_SVC_DEFINE (TAO_ZIOP_Stub_Factory,
                        ACE_TEXT ("ZIOP_Stub_Factory"),

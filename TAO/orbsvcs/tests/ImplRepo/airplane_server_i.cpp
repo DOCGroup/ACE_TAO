@@ -33,27 +33,31 @@ int
 Airplane_Server_i::parse_args ()
 {
   ACE_Get_Opt get_opts (this->argc_, this->argv_, ACE_TEXT("do:s:p:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'd':  // debug flag.
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'o':  // output the IOR to a file.
         this->ior_output_file_ = ACE_OS::fopen (get_opts.opt_arg (), "w");
         if (this->ior_output_file_ == 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to open %s for writing: %p\n",
-                             get_opts.opt_arg ()), -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to open %s for writing: %p\n",
+                               get_opts.opt_arg ()), -1);
+          }
         break;
       case 'p':  // output the pid to a file.
         this->pid_output_file_ = ACE_OS::fopen (get_opts.opt_arg (), "w");
         if (this->pid_output_file_ == 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to open %s for writing: %p\n",
-                             get_opts.opt_arg ()), -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to open %s for writing: %p\n",
+                               get_opts.opt_arg ()), -1);
+          }
         break;
       case 's':  // extension to the server name.
         this->server_name_ = ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ());
@@ -88,10 +92,12 @@ Airplane_Server_i::init (int argc, ACE_TCHAR** argv)
       this->argv_ = argv;
 
       // Now check the arguments for our options
-      int retval = this->parse_args ();
+      int const retval = this->parse_args ();
 
       if (retval != 0)
+      {
         return retval;
+      }
 
       // Get the POA from the ORB.
       CORBA::Object_var obj =
@@ -119,7 +125,7 @@ Airplane_Server_i::init (int argc, ACE_TCHAR** argv)
       // Since the Implementation Repository keys off of the POA name, we need
       // to use the server_name_ as the POA's name.
       this->airplane_poa_ =
-        this->root_poa_->create_POA (this->server_name_.c_str(),
+        this->root_poa_->create_POA (this->server_name_.c_str (),
                                      this->poa_manager_.in (),
                                      policies);
 
@@ -139,27 +145,28 @@ Airplane_Server_i::init (int argc, ACE_TCHAR** argv)
                                                     this->server_impl_);
 
       obj = this->airplane_poa_->id_to_reference (server_id.in ());
-      CORBA::String_var ior =
-        this->orb_->object_to_string (obj.in ());
+      CORBA::String_var const ior = this->orb_->object_to_string (obj.in ());
       if (TAO_debug_level > 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "The ImRified IOR is: <%C>\n", ior.in ()));
+      }
 
-      TAO_Root_POA* tmp_poa = dynamic_cast<TAO_Root_POA*>(airplane_poa_.in());
+      TAO_Root_POA * const tmp_poa = dynamic_cast<TAO_Root_POA *> (airplane_poa_.in ());
       obj = tmp_poa->id_to_reference_i (server_id.in (), false);
-      CORBA::String_var plain_ior =
-        this->orb_->object_to_string (obj.in ());
+      CORBA::String_var const plain_ior = this->orb_->object_to_string (obj.in ());
       if (TAO_debug_level > 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "The plain IOR is: <%C>\n", plain_ior.in ()));
+      }
 
       // Note : The IORTable will only be used for those clients who try to
       // invoke indirectly using a simple object_key reference
       // like "corbaloc::localhost:8888/airplane_server".
       obj = this->orb_->resolve_initial_references ("IORTable");
 
-      IORTable::Table_var adapter =
-        IORTable::Table::_narrow (obj.in ());
+      IORTable::Table_var const adapter = IORTable::Table::_narrow (obj.in ());
       ACE_ASSERT(! CORBA::is_nil (adapter.in ()));
-      adapter->bind (this->server_name_.c_str(), plain_ior.in ());
+      adapter->bind (this->server_name_.c_str (), plain_ior.in ());
 
       this->poa_manager_->activate ();
 
@@ -171,12 +178,12 @@ Airplane_Server_i::init (int argc, ACE_TCHAR** argv)
 
       if (this->pid_output_file_)
         {
-          int pid = static_cast<int> (ACE_OS::getpid ());
+          int const pid = static_cast<int> (ACE_OS::getpid ());
           ACE_OS::fprintf (this->pid_output_file_, "%d\n", pid);
           ACE_OS::fclose (this->pid_output_file_);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Airplane_Server_i::init");
       throw;
@@ -190,7 +197,7 @@ Airplane_Server_i::run ()
 {
   try
     {
-      ACE_Time_Value tv(60);
+      ACE_Time_Value tv (60);
       ACE_Time_Value tvStart = ACE_OS::gettimeofday();
 
       this->orb_->run (tv);
@@ -198,17 +205,18 @@ Airplane_Server_i::run ()
       ACE_Time_Value tvEnd = ACE_OS::gettimeofday();
 
       this->root_poa_->destroy(1, 1);
-      this->orb_->destroy();
+      this->orb_->destroy ();
 
       if (tvEnd - tvStart > tv - ACE_Time_Value(5))
+      {
         return 1;
+      }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Airplane_Server_i::run");
       throw;
     }
-
 
   return 0;
 }

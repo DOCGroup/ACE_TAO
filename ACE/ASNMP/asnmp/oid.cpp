@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file     oid.cpp
+ *  @file oid.cpp
  *
- * This module contains the implementation of the oid class. This
+ * @brief This module contains the implementation of the oid class. This
  * includes all protected and public member functions. The oid class
  * may be compiled stand alone without the use of any other library.
  *
  *  @author Peter E MellquistMichael R MacFaden  mrm@cisco.com - rework & ACE port
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -30,7 +27,9 @@
 //---------[ external C libraries used ]--------------------------------
 
 #include "asnmp/oid.h"                  // include def for oid class
+#include <memory>
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_Memory.h"
 #include "ace/OS_NS_ctype.h"
@@ -40,32 +39,31 @@ enum Defs {SNMPBUFFSIZE=300,
 
 #define NO_MEM_STR "ERROR: Oid::to_string: memory allocation failure"
 
-//=============[Oid::get_syntax()]====================================
 SmiUINT32 Oid::get_syntax()
 {
   return sNMP_SYNTAX_OID;
 }
 
-
-//=============[Oid::Oid( const char *dotted_string ]=====================
-// constructor using a dotted string
-//
-// do a string to oid using the string passed in
-Oid::Oid( const char * dotted_oid_string, size_t size)
+/// Construct an OID from its dotted string representation.
+Oid::Oid( char const * dotted_oid_string, size_t size)
 {
   // can't init enum SmiValue so just memset it clean
   set_null();
 
   size_t z;
-  if ((z = ACE_OS::strlen(dotted_oid_string)) == 0) {
+  if ((z = std::strlen(dotted_oid_string)) == 0) {
     set_invalid();
     return;
   }
 
   if (size == (unsigned int)-1)
+  {
     size = z;
+  }
   if (size > z)
+  {
     size = z;
+  }
 
   char *ptr = (char *)dotted_oid_string;;
   if (size < z) {
@@ -73,22 +71,20 @@ Oid::Oid( const char * dotted_oid_string, size_t size)
     ACE_NEW(ptr, char [size]);
 
     // sz should be in StrToOid?
-    ACE_OS::memcpy( (void *)ptr, dotted_oid_string, size);
+    std::memcpy( ptr, dotted_oid_string, size);
   }
 
-  size_t byte_counter;
+  size_t byte_counter {};
   if (StrToOid( (char *) ptr, &smival.value.oid, byte_counter) < 0)
+  {
     set_invalid();
+  }
   if (ptr != dotted_oid_string)
     delete [] ptr;
 }
 
-
-//=============[Oid::Oid( const Oid &oid) ]================================
-// constructor using another oid object
-//
-// do an oid copy using the oid object passed in
-Oid::Oid ( const Oid &oid)
+/// Copy an OID.
+Oid::Oid (Oid const &oid)
   : SnmpSyntax (oid)
 {
   set_null();
@@ -105,11 +101,8 @@ Oid::Oid ( const Oid &oid)
 }
 
 
-//=============[Oid::Oid( const unsigned long *raw_oid, int oid_len) ]====
-// constructor using raw numeric form
-//
-// copy the integer values into the private member
-Oid::Oid(const unsigned long *raw_oid, size_t oid_len)
+// Construct an OID from raw integer values.
+Oid::Oid(unsigned long const *raw_oid, size_t oid_len)
 {
   set_null();
 
@@ -124,15 +117,12 @@ Oid::Oid(const unsigned long *raw_oid, size_t oid_len)
   }
 }
 
-//=============[Oid::~Oid]==============================================
-// destructor
-//
-// free up the descriptor space
+/// Release the descriptor storage.
 Oid::~Oid()
 {
   // free up the octet deep memory
   if ( smival.value.oid.ptr ) {
-    set_invalid();
+    set_invalid ();
   }
 
   // free up the output string
@@ -147,7 +137,7 @@ Oid::~Oid()
 // free the existing oid
 // create the new oid from the string
 // return this object
-void Oid::set_data( const char *dotted_oid_string)
+void Oid::set_data( char const *dotted_oid_string)
 {
   // delete the old value
   if ( smival.value.oid.ptr ) {
@@ -160,18 +150,15 @@ void Oid::set_data( const char *dotted_oid_string)
     set_invalid();
 }
 
-
-//=============[Oid:: operator = const Oid &oid ]==========================
-// assignment to another oid object overloaded
-//
-// free the existing oid
-// create a new one from the object passed in
+/// Assign from another OID.
 // TODO: measure perf vs memory of no realloc in case where len >= oid.len
-Oid& Oid::operator=( const Oid &oid)
+Oid& Oid::operator=( Oid const &oid)
 {
   // protect against assignment from self
-  if ( this == &oid)
-      return *this;
+  if (this == std::addressof (oid))
+  {
+    return *this;
+  }
 
   set_invalid();
 
@@ -184,46 +171,38 @@ Oid& Oid::operator=( const Oid &oid)
   return *this;
 }
 
-// assign this object the oid, set to invalid if copy fails
+/// Initialize this OID from another raw OID value.
 void Oid::init_value(const SmiLPOID srcOid, size_t len)
 {
   // allocate some memory for the oid
   ACE_NEW(smival.value.oid.ptr, SmiUINT32[ len]);
   size_t byte_counter;
-  OidCopy( srcOid, (SmiLPOID) &smival.value.oid, byte_counter);
+  OidCopy( srcOid, (SmiLPOID) std::addressof (smival.value.oid), byte_counter);
 }
 
-void Oid::init_value(const unsigned long *raw_oid, size_t oid_len)
+void Oid::init_value(unsigned long const *raw_oid, size_t oid_len)
 {
   if (smival.value.oid.ptr)
     delete [] smival.value.oid.ptr;
 
   ACE_NEW(smival.value.oid.ptr, SmiUINT32[ oid_len]);
-  ACE_OS::memcpy((SmiLPBYTE) smival.value.oid.ptr,
-                 (SmiLPBYTE) raw_oid,
-                 (size_t) (oid_len * sizeof(SmiUINT32)));
+  std::memcpy(smival.value.oid.ptr, raw_oid, (size_t) (oid_len * sizeof(SmiUINT32)));
   smival.value.oid.len = oid_len;
 }
 
-//==============[Oid:: operator += const char *a ]=========================
-// append operator, appends a string
-//
-// allocate some space for a max oid string
-// extract current string into space
-// concat new string
-// free up existing oid
-// make a new oid from string
-// delete allocated space
-Oid& Oid::operator+=( const char *a)
+// Append a dotted string to this OID.
+Oid& Oid::operator+=( char const *a)
 {
   unsigned long n;
 
   if (!a)
+  {
     return *this;
+  }
 
   if ( *a=='.')
     a++;
-  size_t sz = ACE_OS::strlen(a);
+  size_t sz = std::strlen(a);
 
   if (valid()) {
     n = (smival.value.oid.len *SNMPCHARSIZE) + smival.value.oid.len + 1 + sz;
@@ -236,7 +215,7 @@ Oid& Oid::operator+=( const char *a)
         return *this;
       }
 
-   if (ACE_OS::strlen(ptr))
+   if (std::strlen(ptr))
      ACE_OS::strcat(ptr,".");
    ACE_OS::strcat(ptr,a);
    if ( smival.value.oid.len !=0) {
@@ -258,9 +237,8 @@ Oid& Oid::operator+=( const char *a)
   return *this;
 }
 
-//=============[ bool operator == oid,oid ]=================================
-// equivlence operator overloaded
-bool operator==( const Oid &lhs, const Oid &rhs)
+/// Compare two OIDs for equality.
+bool operator== (Oid const &lhs, Oid const &rhs)
 {
   // ensure same len, then use left_comparison
   if (rhs.length() != lhs.length())
@@ -271,16 +249,14 @@ bool operator==( const Oid &lhs, const Oid &rhs)
     return false;
 }
 
-//==============[ bool operator!=( Oid &x,Oid &y) ]=======================
-//not equivlence operator overloaded
-bool operator!=( const Oid &lhs,const Oid &rhs)
+/// Compare two OIDs for inequality.
+bool operator!= (Oid const &lhs, Oid const &rhs)
 {
   return (!(lhs == rhs));
 }
 
-//==============[ bool operator<( Oid &x,Oid &y) ]========================
-// less than < overloaded
-bool operator<( const Oid &lhs,const Oid &rhs)
+/// Compare two OIDs for ordering.
+bool operator< (Oid const &lhs, Oid const &rhs)
 {
   int result;
 
@@ -302,7 +278,7 @@ bool operator<( const Oid &lhs,const Oid &rhs)
 
 //==============[ bool operator<=( Oid &x,Oid &y) ]=======================
 // less than <= overloaded
-bool operator<=( const Oid &x,const Oid &y)
+bool operator<=( Oid const &x,Oid const &y)
 {
   if ( (x < y) || (x == y) )
     return true;
@@ -312,7 +288,7 @@ bool operator<=( const Oid &x,const Oid &y)
 
 //==============[ bool operator>( Oid &x,Oid &y) ]========================
 // greater than > overloaded
-bool operator>( const Oid &x,const Oid &y)
+bool operator>( Oid const &x,Oid const &y)
 {
   // just invert existing <=
   if (!(x<=y))
@@ -323,7 +299,7 @@ bool operator>( const Oid &x,const Oid &y)
 
 //==============[ bool operator>=( Oid &x,Oid &y) ]=======================
 // greater than >= overloaded
-bool operator>=( const Oid &x,const Oid &y)
+bool operator>=( Oid const &x,Oid const &y)
 {
   // just invert existing <
   if (!(x<y))
@@ -332,16 +308,14 @@ bool operator>=( const Oid &x,const Oid &y)
     return false;
 }
 
-//===============[Oid::oidval ]=============================================
-// return the WinSnmp oid part
+/// Return the WinSNMP OID representation.
 SmiLPOID Oid::oidval()
 {
-  return (SmiLPOID) &smival.value.oid;
+  return std::addressof (smival.value.oid);
 }
 
-//===============[Oid::set_data ]==---=====================================
-// copy data from raw form...
-void Oid::set_data( const unsigned long *raw_oid, const size_t oid_len)
+/// Set this OID from raw integer values.
+void Oid::set_data( unsigned long const *raw_oid, size_t const oid_len)
 {
   if (smival.value.oid.len < oid_len) {
     if ( smival.value.oid.ptr) {
@@ -351,19 +325,15 @@ void Oid::set_data( const unsigned long *raw_oid, const size_t oid_len)
   init_value(raw_oid, oid_len);
 }
 
-
-//===============[Oid::len ]================================================
-// return the len of the oid
+/// Return the number of sub-identifiers.
 size_t Oid::length() const
 {
   return smival.value.oid.len;
 }
 
-//===============[Oid::trim( unsigned int) ]============================
-// trim off the n leftmost values of an oid
-// Note!, does not adjust actual space for
-// speed
-void Oid::trim( const size_t n)
+/// Trim the requested number of leftmost sub-identifiers.
+/// The allocated storage is retained for speed.
+void Oid::trim( size_t const n)
 {
   // verify that n is legal
   if ((n<=smival.value.oid.len)&&(n>0)) {
@@ -375,20 +345,18 @@ void Oid::trim( const size_t n)
   }
 }
 
-//===============[Oid::set_invalid() ]====================
-// make this object invalid by resetting all values
+/// Invalidate this OID and release its storage.
 void Oid::set_invalid() {
   delete [] smival.value.oid.ptr;
-  smival.value.oid.ptr = 0;
+  smival.value.oid.ptr = nullptr;
   smival.value.oid.len = 0;
   delete [] iv_str;
   iv_str = 0;
 }
 
-//===============[Oid::set_null() ]====================
 void Oid::set_null() {
   smival.syntax = sNMP_SYNTAX_OID;
-  smival.value.oid.ptr = 0;
+  smival.value.oid.ptr = nullptr;
   smival.value.oid.len = 0;
   iv_str = 0;
 }
@@ -420,7 +388,7 @@ Oid& Oid::operator+=( const unsigned long i)
        return *this;
     }
 
-    if (ACE_OS::strlen(ptr))
+    if (std::strlen (ptr))
        ACE_OS::strcat(ptr,".");
 
     if (ACE_OS::sprintf( buffer,"%lu",i) != -1) {
@@ -450,19 +418,19 @@ Oid& Oid::operator+=( const unsigned long i)
 // free up existing oid
 // make a new oid from string
 // delete allocated space
-Oid& Oid::operator+=( const Oid &o)
+Oid& Oid::operator+= (Oid const &o)
 {
   SmiLPUINT32 new_oid;
 
   if (o.smival.value.oid.len == 0)
-    return *this;
+    {
+      return *this;
+    }
 
   ACE_NEW_RETURN(new_oid,
         SmiUINT32[ smival.value.oid.len + o.smival.value.oid.len], *this);
   if (smival.value.oid.ptr) {
-    ACE_OS::memcpy((SmiLPBYTE) new_oid,
-                   (SmiLPBYTE) smival.value.oid.ptr,
-                   (size_t) (smival.value.oid.len*sizeof(SmiUINT32)));
+    std::memcpy (new_oid, smival.value.oid.ptr, (size_t) (smival.value.oid.len*sizeof(SmiUINT32)));
 
     delete [] smival.value.oid.ptr;
   }
@@ -470,21 +438,22 @@ Oid& Oid::operator+=( const Oid &o)
   // out with the old, in with the new...
   smival.value.oid.ptr = new_oid;
 
-  ACE_OS::memcpy((SmiLPBYTE) &new_oid[smival.value.oid.len],
-                 (SmiLPBYTE) o.smival.value.oid.ptr,
-                 (size_t) (o.smival.value.oid.len*sizeof(SmiUINT32)));
+  std::memcpy(&new_oid[smival.value.oid.len],
+             o.smival.value.oid.ptr,
+             (size_t) (o.smival.value.oid.len*sizeof(SmiUINT32)));
 
   smival.value.oid.len += o.smival.value.oid.len;
   return *this;
 }
 
-// return string portion of the oid
-//
-const char * Oid::to_string()
+/// Return this OID's dotted string representation.
+char const * Oid::to_string()
 {
   unsigned long n;
   if (!valid())
-    return ""; // be consistent with other classes
+    {
+      return ""; // be consistent with other classes
+    }
 
   // the worst case char len of an oid can be..
   // oid.len*3 + dots in between if each oid is XXXX
@@ -501,10 +470,12 @@ const char * Oid::to_string()
   ACE_NEW_RETURN(iv_str, char[ n], "");
 
   // convert to an output string
-  size_t how_many;
+  size_t how_many {};
   if ( valid() && iv_str != 0)
     if (OidToStr(&smival.value.oid,n,iv_str, how_many) < 0)
-      return "ERROR: Oid::OidToStr failed";
+      {
+        return "ERROR: Oid::OidToStr failed";
+      }
   return iv_str;
 }
 
@@ -512,7 +483,9 @@ const char * Oid::to_string()
 int Oid::suboid(Oid& new_oid, size_t start, size_t how_many)
 {
   if (how_many == 0)
-     return 0;
+    {
+      return 0;
+    }
   else
   if (how_many == (size_t)-1)
      how_many = length();
@@ -536,10 +509,8 @@ int Oid::suboid(Oid& new_oid, size_t start, size_t how_many)
   return 0;
 }
 
-
-//=============[Oid::StrToOid( char *string, SmiLPOID dst) ]==============
-// convert a string to an oid
-int Oid::StrToOid( const char *string, SmiLPOID dstOid, size_t& how_many)
+/// Convert a dotted string to an OID value.
+int Oid::StrToOid( char const *string, SmiLPOID dstOid, size_t& how_many)
 {
   size_t index = 0;
   size_t number = 0;
@@ -549,11 +520,11 @@ int Oid::StrToOid( const char *string, SmiLPOID dstOid, size_t& how_many)
   unsigned long nz;
 
   if (string && *string) {
-     nz = ACE_OS::strlen( string);
+     nz = std::strlen (string);
     }
   else {
      dstOid->len = 0;
-     dstOid->ptr = 0;
+     dstOid->ptr = nullptr;
      return -1;
   }
 
@@ -563,11 +534,15 @@ int Oid::StrToOid( const char *string, SmiLPOID dstOid, size_t& how_many)
     number = 0;
     // skip over the dot
     if (*string=='.')
-        string++;
+    {
+        ++string;
+    }
 
             // grab a digit token and convert it to a long int
     while (ACE_OS::ace_isdigit(*string))
-      number=number*10 + *(string++)-'0';
+      {
+        number=number*10 + *(string++)-'0';
+      }
 
                 // check for invalid chars
     if (*string!=0 && *string!='.') {
@@ -581,14 +556,12 @@ int Oid::StrToOid( const char *string, SmiLPOID dstOid, size_t& how_many)
     index++;  // bump the counter
   }
 
-
   // get some space for the real oid
   ACE_NEW_RETURN(dstOid->ptr, SmiUINT32[ index], -1);
   // TODO: make tmp autoptr type delete [] temp to prevent leak
 
   // copy in the temp data
-  ACE_OS::memcpy((SmiLPBYTE) dstOid->ptr, (SmiLPBYTE) temp,
-         (size_t) (index*sizeof(SmiUINT32)));
+  std::memcpy(dstOid->ptr, temp, (size_t) (index*sizeof(SmiUINT32)));
 
   // set the len of the oid
   dstOid->len = index;
@@ -600,19 +573,17 @@ int Oid::StrToOid( const char *string, SmiLPOID dstOid, size_t& how_many)
   return 0;
 }
 
-
-//===============[Oid::OidCopy( source, destination) ]====================
-// Copy an oid, return bytes copied
+/// Copy an OID value and report the number of copied sub-identifiers.
 int Oid::OidCopy( SmiLPOID srcOid, SmiLPOID dstOid, size_t& how_many_bytes)
 {
   // check source len ! zero
   if (srcOid->len == 0)
+  {
     return -1;
+  }
 
   // copy source to destination
-  ACE_OS::memcpy((SmiLPBYTE) dstOid->ptr,
-                 (SmiLPBYTE) srcOid->ptr,
-                 (size_t) (srcOid->len * sizeof(SmiUINT32)));
+  std::memcpy(dstOid->ptr, srcOid->ptr, (size_t) (srcOid->len * sizeof(SmiUINT32)));
 
   //set the new len
   dstOid->len = srcOid->len;
@@ -621,14 +592,9 @@ int Oid::OidCopy( SmiLPOID srcOid, SmiLPOID dstOid, size_t& how_many_bytes)
   return 0;
 }
 
-
-//===============[Oid::left_comparison( n, Oid) ]=================================
-// compare the n leftmost values of two oids ( left-to_right )
-//
-// self == Oid then return 0, they are equal
-// self < Oid then return -1, <
-// self > Oid then return 1,  >
-int Oid::left_comparison( const unsigned long n, const Oid &o) const
+/// Compare the requested number of leftmost sub-identifiers.
+/// Returns 0 when equal, -1 when this OID is less, and 1 when greater.
+int Oid::left_comparison( const unsigned long n, Oid const &o) const
 {
   unsigned long z;
   unsigned long len = n;
@@ -664,58 +630,61 @@ int Oid::left_comparison( const unsigned long n, const Oid &o) const
   // if we truncated the len then these may not be equal
   if (reduced_len) {
     if (this->smival.value.oid.len < o.smival.value.oid.len)
-      return -1;
+      {
+        return -1;
+      }
     if (this->smival.value.oid.len > o.smival.value.oid.len)
-      return 1;
+      {
+        return 1;
+      }
   }
   return 0;                                 // equal
-
 }
 
-
-//===============[Oid::left_comparison( n, Oid) ]=================================
-// compare the n rightmost bytes (right-to-left)
-// returns 0, equal
-// returns -1, <
-// returns 1 , >
-int Oid::right_comparison( const unsigned long n, const Oid &o) const
+/// Intended to compare the requested number of rightmost sub-identifiers.
+/// @todo Fix the comparison loop. Currently returns -1 if either OID is
+/// shorter than n, and 0 otherwise.
+int Oid::right_comparison( const unsigned long n, Oid const &o) const
 {
    // oid to compare must have at least the same number
    // of sub-ids to comparison else the argument Oid is
    // less than THIS
    if ( o.length() < n)
-      return -1;
+   {
+     return -1;
+   }
 
    // also can't compare argument oid for sub-ids which
    // THIS does not have
    if ( this->length() < n)
-      return -1;
+   {
+     return -1;
+   }
 
    int start = (int) this->length();
    int end = (int) start - (int) n;
    for ( int z=start;z< end;z--)
    {
        if ( o.smival.value.oid.ptr[z] < this->smival.value.oid.ptr[z])
-          return -1;
+       {
+         return -1;
+       }
        if ( o.smival.value.oid.ptr[z] > this->smival.value.oid.ptr[z])
-          return 1;
+       {
+         return 1;
+       }
    }
 
    return 0;   // they are equal
-
 }
 
-
-//================[ Oid::valid() ]========================================
-// is the Oid object valid
-// returns validity
+/// Return whether this OID has valid storage.
 int Oid::valid() const
 {
    return ( smival.value.oid.ptr ? 1 : 0 );
 }
 
-//================[Oid::OidToStr ]=========================================
-// convert an oid to a string
+/// Convert an OID value to its dotted string representation.
 int Oid::OidToStr( SmiLPOID srcOid, unsigned long size,
                   char *string, size_t& how_many_bytes)
 {
@@ -728,16 +697,20 @@ int Oid::OidToStr( SmiLPOID srcOid, unsigned long size,
 
   // verify there is something to copy
   if (srcOid->len == 0)
-    return -1;
+    {
+      return -1;
+    }
 
   // loop through and build up a string
   for (index=0; index < srcOid->len; index++) {
     // convert data element to a string
     if (ACE_OS::sprintf( szNumber,"%lu", srcOid->ptr[index]) == -1)
-      return -1;
+      {
+        return -1;
+      }
 
     // verify len is not over
-    if (totLen + ACE_OS::strlen(szNumber) + 1 >= size)
+    if (totLen + std::strlen (szNumber) + 1 >= size)
       return -2;
 
     // if not at end, pad with a dot
@@ -748,20 +721,20 @@ int Oid::OidToStr( SmiLPOID srcOid, unsigned long size,
     ACE_OS::strcpy(string + totLen, szNumber);
 
     // adjust the total len
-    totLen += ACE_OS::strlen(szNumber);
+    totLen += std::strlen (szNumber);
   }
 
   how_many_bytes = totLen + 1;
   return 0;
 }
 
-
-//================[ general Value = operator ]========================
 SnmpSyntax& Oid::operator=( SnmpSyntax &val)
 {
   // protect against assignment from self
-  if ( this == &val )
+  if (this == std::addressof (val))
+  {
     return *this;
+  }
 
   // blow away old value
   smival.value.oid.len = 0;
@@ -781,13 +754,11 @@ SnmpSyntax& Oid::operator=( SnmpSyntax &val)
   return *this;
 }
 
-//================[ [] operator ]=====================================
 unsigned long& Oid::operator[](size_t position)
 {
   return smival.value.oid.ptr[position];
 }
 
-//================[ clone ]===========================================
 SnmpSyntax *Oid::clone() const
 {
   return (SnmpSyntax *) new Oid(*this);

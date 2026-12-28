@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/TransportCurrent/TC_IIOPC.h"
 #include "tao/TransportCurrent/TCC.h"
 
@@ -13,9 +12,7 @@ Current_Test_Impl::Current_Test_Impl (CORBA::ORB_ptr orb,
 {
 }
 
-Current_Test_Impl::~Current_Test_Impl ()
-{
-}
+Current_Test_Impl::~Current_Test_Impl () = default;
 
 ::CORBA::Long
 Current_Test_Impl::self_test ()
@@ -57,7 +54,6 @@ Current_Test_Impl::test_transport_current ()
   }
 }
 
-
 void
 Current_Test_Impl::invoked_by_client ()
 {
@@ -89,9 +85,7 @@ Current_Test_Impl::invoked_by_client ()
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) server - skipping collocated calls\n")));
         }
-
     }
-
 }
 
 void

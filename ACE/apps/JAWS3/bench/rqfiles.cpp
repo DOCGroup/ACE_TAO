@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include <memory>
 #include "ace/Svc_Handler.h"
 #include "ace/Reactor.h"
 #include "ace/Select_Reactor.h"
@@ -17,32 +18,32 @@ class HTTP_Sink_Svc_Handler
 {
 public:
   //FUZZ: disable check_for_lack_ACE_OS
-  int open (void *)
+  int open (void *) override
   {
   //FUZZ: enable check_for_lack_ACE_OS
-    ACE_Reactor::instance ()
-    ->register_handler (this, ACE_Event_Handler::WRITE_MASK);
+    ACE_Reactor::instance ()->register_handler (this, ACE_Event_Handler::WRITE_MASK);
     return 0;
   }
 
-  int handle_input (ACE_HANDLE handle)
+  int handle_input (ACE_HANDLE handle) override
   {
     char buf[8 * 1024];
-    int result = this->peer ().recv (buf, sizeof (buf));
+    int const result = this->peer ().recv (buf, sizeof (buf));
     if (result <= 0)
       {
-        ACE_Reactor::instance ()
-        ->cancel_wakeup (handle, ACE_Event_Handler::READ_MASK);
+        ACE_Reactor::instance ()->cancel_wakeup (handle, ACE_Event_Handler::READ_MASK);
 
         if (--number_of_outstanding_requests == 0)
-          ACE_Reactor::instance ()->end_event_loop ();
+          {
+            ACE_Reactor::instance ()->end_event_loop ();
+          }
 
         return -1;
       }
     return 0;
   }
 
-  int handle_output (ACE_HANDLE handle)
+  int handle_output (ACE_HANDLE handle) override
   {
     int random_number;
     random_number  = (int) ((ACE_OS::rand () / (1.0 + RAND_MAX)) * number_of_urls);
@@ -53,24 +54,27 @@ public:
     ACE_Reactor::instance ()
     ->cancel_wakeup (handle, ACE_Event_Handler::WRITE_MASK);
     if (result < 0)
-      return -1;
-    ACE_Reactor::instance ()
-    ->schedule_wakeup (handle, ACE_Event_Handler::READ_MASK);
+      {
+        return -1;
+      }
+    ACE_Reactor::instance ()->schedule_wakeup (handle, ACE_Event_Handler::READ_MASK);
     return 0;
   }
 };
 
-typedef ACE_Connector <HTTP_Sink_Svc_Handler, ACE_SOCK_CONNECTOR>
-        HTTP_Sink_Connector;
-
+using HTTP_Sink_Connector = ACE_Connector<HTTP_Sink_Svc_Handler, ACE_SOCK_CONNECTOR>;
 
 class HTTP_Make_Request_Event_Handler
   : public ACE_Event_Handler
 {
 public:
-  HTTP_Make_Request_Event_Handler (const ACE_Time_Value &request_rate,
+  HTTP_Make_Request_Event_Handler (HTTP_Make_Request_Event_Handler const &) = delete;
+  HTTP_Make_Request_Event_Handler (HTTP_Make_Request_Event_Handler &&) = delete;
+  HTTP_Make_Request_Event_Handler &operator= (HTTP_Make_Request_Event_Handler const &) = delete;
+  HTTP_Make_Request_Event_Handler &operator= (HTTP_Make_Request_Event_Handler &&) = delete;
+  HTTP_Make_Request_Event_Handler (ACE_Time_Value const &request_rate,
                                    int number_of_requests = -1,
-                                   const char *website = 0)
+                                   char const *website = nullptr)
     : number_of_requests_ (number_of_requests)
     , addr_ (website ? website : "localhost:5432")
   {
@@ -79,28 +83,34 @@ public:
       = ACE_Reactor::instance ()->schedule_timer (this, 0, 0, request_rate);
   }
 
-  int handle_timeout (const ACE_Time_Value &, const void *)
+  int handle_timeout (ACE_Time_Value const &, void const *) override
   {
     if (this->number_of_requests_ > 0)
-      this->number_of_requests_--;
+      {
+        --this->number_of_requests_;
+      }
 
-    int tries = 0;
-    int result = 0;
+    int tries {};
+    int result {};
 
     do
       {
-        HTTP_Sink_Svc_Handler *handler = 0;
+        HTTP_Sink_Svc_Handler *handler {};
         result = this->connector_.connect (handler, this->addr_,
                                            ACE_Synch_Options::asynch);
-        tries++;
+        ++tries;
       }
     while (result < 0 && tries < 100);
 
     if (ACE_Reactor::instance ()->event_loop_done ())
-      this->number_of_requests_ = 0;
+      {
+        this->number_of_requests_ = 0;
+      }
 
     if (this->number_of_requests_ == 0 || result < 0)
-      ACE_Reactor::instance ()->cancel_timer (this->timer_id_);
+      {
+        ACE_Reactor::instance ()->cancel_timer (this->timer_id_);
+      }
 
     if (result < 0)
       {
@@ -111,7 +121,7 @@ public:
     return 0;
   }
 
-  int handle_close (ACE_HANDLE, ACE_Reactor_Mask)
+  int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override
   {
     delete this;
     return 0;
@@ -131,7 +141,7 @@ class Signal_Handler
   : public ACE_Event_Handler
 {
 public:
-  int handle_signal (int signo, siginfo_t *, ucontext_t *)
+  int handle_signal (int signo, siginfo_t *, ucontext_t *) override
   {
     switch (signo)
       {
@@ -147,10 +157,8 @@ public:
   }
 };
 
-typedef ACE_Select_Reactor_Token_T<ACE_Noop_Token>
-        ACE_Select_Reactor_Noop_Token;
-typedef ACE_Select_Reactor_T<ACE_Select_Reactor_Noop_Token>
-        ACE_Select_NULL_LOCK_Reactor;
+using ACE_Select_Reactor_Noop_Token = ACE_Select_Reactor_Token_T<ACE_Noop_Token>;
+using ACE_Select_NULL_LOCK_Reactor = ACE_Select_Reactor_T<ACE_Select_Reactor_Noop_Token>;
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -172,9 +180,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // n -- number of requests to generate
   // w -- website in form of hostname:port (e.g., www.yahoo.com:80)
 
-  char *filelist_name = 0;
+  char *filelist_name {};
   double request_rate = 1.0;
-  char *website = 0;
+  char *website {};
   int number_of_requests = 0;
 
   int c;
@@ -206,8 +214,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   double rq_interval_sec;
   double rq_interval_usec;
-  rq_interval_usec = 1000000 * ::modf (1/request_rate, &rq_interval_sec);
-  ACE_Time_Value tv ((long) rq_interval_sec, (long) rq_interval_usec);
+  rq_interval_usec = 1000000 * ::modf (1/request_rate, std::addressof (rq_interval_sec));
+  ACE_Time_Value tv (static_cast<long> (rq_interval_sec), static_cast<long> (rq_interval_usec));
 
   // Scan file for number of lines.
 
@@ -239,8 +247,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   HTTP_Make_Request_Event_Handler *eh;
   eh = new HTTP_Make_Request_Event_Handler (tv, number_of_requests, website);
 
-  while (! ACE_Reactor::instance ()->event_loop_done ())
-    ACE_Reactor::instance ()->handle_events ();
+  while (!ACE_Reactor::instance ()->event_loop_done ())
+    {
+      ACE_Reactor::instance ()->handle_events ();
+    }
 
   // Cleanup
 

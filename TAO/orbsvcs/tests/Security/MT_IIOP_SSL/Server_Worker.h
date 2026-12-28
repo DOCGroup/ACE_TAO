@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Server_Worker.h
- *
+ *  @file Server_Worker.h
  *  @author Anand Krishnan
  */
-//=============================================================================
 
 #ifndef MT_SSLIOP_SERVER_WORKER_H
 #define MT_SSLIOP_SERVER_WORKER_H
@@ -31,12 +26,14 @@
 class Server_Worker : public ACE_Task_Base
 {
 public:
-  /// Constructor
   Server_Worker (CORBA::ORB_ptr orb);
+  Server_Worker (Server_Worker const &) = delete;
+  Server_Worker (Server_Worker &&) = delete;
+  Server_Worker &operator= (Server_Worker const &) = delete;
+  Server_Worker &operator= (Server_Worker &&) = delete;
 
   /// The thread entry point.
-  virtual int svc ();
-
+  int svc () override;
 
 private:
   /// The ORB

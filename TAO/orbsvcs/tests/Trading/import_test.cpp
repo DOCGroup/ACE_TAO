@@ -37,9 +37,11 @@ int failure = 0;
         orb->string_to_object (ior);
 
       if (CORBA::is_nil (trading_obj.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT("ERROR, Unable to bootstrap to the Trading Service!\n")),
-                           1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT("ERROR, Unable to bootstrap to the Trading Service!\n")),
+                            1);
+        }
 
       // Narrow the lookup interface.
       ACE_DEBUG ((LM_DEBUG, "*** Narrowing the lookup interface.\n"));
@@ -57,7 +59,7 @@ int failure = 0;
           offer_importer.perform_directed_queries ();
         }
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const & e)
     {
       e._tao_print_exception ("Trader import test ERROR!");
       failure = 1;

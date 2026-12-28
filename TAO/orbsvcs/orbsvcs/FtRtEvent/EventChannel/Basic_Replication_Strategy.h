@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Basic_Replication_Strategy.h
- *
+ *  @file Basic_Replication_Strategy.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 #ifndef BASIC_REPLICATION_STRATEGY_H
 #define BASIC_REPLICATION_STRATEGY_H
 #include "orbsvcs/FtRtEvent/EventChannel/Replication_Strategy.h"
@@ -27,26 +22,29 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class Basic_Replication_Strategy : public Replication_Strategy
 {
 public:
+  Basic_Replication_Strategy (Basic_Replication_Strategy const &) = delete;
+  Basic_Replication_Strategy (Basic_Replication_Strategy &&) = delete;
+  Basic_Replication_Strategy & operator= (Basic_Replication_Strategy const &) = delete;
+  Basic_Replication_Strategy & operator= (Basic_Replication_Strategy &&) = delete;
   /**
    * @param mt Specifies whether multithreaded ORB is used.
    */
   Basic_Replication_Strategy(bool mt);
-  ~Basic_Replication_Strategy();
+  ~Basic_Replication_Strategy () override;
 
-  virtual void check_validity();
+  void check_validity() override;
 
-  virtual void replicate_request(const FTRT::State& state,
+  void replicate_request (FTRT::State const & state,
     RollbackOperation rollback,
-    const FtRtecEventChannelAdmin::ObjectId& oid);
-  virtual void add_member(const FTRT::ManagerInfo & info,
-                          CORBA::ULong object_group_ref_version);
+    FtRtecEventChannelAdmin::ObjectId const& oid) override;
+  void add_member (FTRT::ManagerInfo const & info, CORBA::ULong object_group_ref_version) override;
 
-  virtual int  acquire_read ();
-  virtual int  acquire_write ();
-  virtual int  release ();
+  int acquire_read () override;
+  int acquire_write () override;
+  int release () override;
 
 private:
-  FTRT::SequenceNumber sequence_num_;
+  FTRT::SequenceNumber sequence_num_ {};
   ACE_SYNCH_RECURSIVE_MUTEX* mutex_;
 };
 

@@ -1,5 +1,3 @@
-
-
 This is the readme file for the tests of the concurrency service.
 
 The test program has been changed to use a configuration file instead of

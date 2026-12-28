@@ -1,15 +1,8 @@
-
-/* -*- c++ -*- */
-//=============================================================================
 /**
- *  @file    be_porttype.h
- *
- *  Extension of class AST_PortType for C++ code generation.
- *
+ *  @file be_porttype.h
+ *  @brief Extension of class AST_PortType for C++ code generation.
  *  @author Jeff Parsons
  */
-//=============================================================================
-
 
 #ifndef BE_PORTTYPE_H
 #define BE_PORTTYPE_H
@@ -29,13 +22,13 @@ class be_porttype : public virtual AST_PortType,
                     public virtual be_type
 {
 public:
-  be_porttype (UTL_ScopedName *n);
+  explicit be_porttype (UTL_ScopedName *n);
 
-  virtual ~be_porttype ();
+  ~be_porttype () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual int accept (be_visitor *visitor);
+  int accept (be_visitor *visitor) override;
 };
 
 #endif // BE_PORTTYPE_H

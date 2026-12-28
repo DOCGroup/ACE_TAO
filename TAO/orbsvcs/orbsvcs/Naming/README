@@ -1,21 +1,17 @@
-
-
 CONTENT
 =======
 This directory contains files implementing CosNaming idl interfaces
-(from CORBA COSS), as well as a few utilities.  Server code, service
+(from CORBA COSS), as well as a few utilities. Server code, service
 executable, and documentation for using the service are located in
 $TAO_ROOT/orbsvcs/Naming_Service.
-
 
 UTILITIES
 =========
 Naming_{Client,Server}.{h,cpp} contain utility classes that can simplify
-programs which play a role of Naming Service server or client.  See
+programs which play a role of Naming Service server or client. See
 $TAO_ROOT/orbsvcs/Naming_Service/Naming_Service.{h,cpp} and
 $TAO_ROOT/orbsvcs/tests/Simple_Naming/client.{h,cpp} for examples of
 using these classes.
-
 
 IMPLEMENTATION
 ==============
@@ -59,7 +55,6 @@ The Bridge implementation class structure makes it easy to:
 2) Dynamically load an appropriate NamingContext implementation at
    run-time, based on the config file entry, by making TAO_Naming_Context_Impl
    inherit from ACE_Service_Object...
-
 
 TO-DO
 =====

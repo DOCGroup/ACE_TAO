@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    interface_ex_idl.cpp
+ *  @file interface_ex_idl.cpp
  *
- *  Visitor generating code for Interfaces in the
+ *  @brief Visitor generating code for Interfaces in the
  *  CIAO executor IDL file.
  *
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
 
 #include "interface.h"
 
@@ -18,9 +15,7 @@ be_visitor_interface_ex_idl::be_visitor_interface_ex_idl (
 {
 }
 
-be_visitor_interface_ex_idl::~be_visitor_interface_ex_idl ()
-{
-}
+be_visitor_interface_ex_idl::~be_visitor_interface_ex_idl () = default;
 
 int
 be_visitor_interface_ex_idl::visit_interface (be_interface *node)
@@ -40,5 +35,4 @@ be_visitor_interface_ex_idl::visit_interface (be_interface *node)
 
   return 0;
 }
-
 

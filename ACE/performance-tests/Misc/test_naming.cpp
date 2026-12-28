@@ -1,17 +1,15 @@
-
-//=============================================================================
 /**
- *  @file    test_naming.cpp
+ *  @file test_naming.cpp
  *
- *    This is an example to do performance testing of the Naming Service
+ *    @brief This is an example to do performance testing of the Naming Service
  *    using both the normal Memory Pool as well as the light Memory Pool.
  *
  *  @author Prashant Jain
  */
-//=============================================================================
-
 
 #include "ace/OS_main.h"
+#include <cstring>
+#include <memory>
 #include "ace/ACE.h"
 #include "ace/SString.h"
 #include "ace/Naming_Context.h"
@@ -32,10 +30,12 @@ bind (ACE_Naming_Context *ns_context, int result)
 //FUZZ: enable check_for_lack_ACE_OS
 
   // do the binds
-  for (int i = 1; i <= ACE_NS_MAX_ENTRIES; i++)
+  for (int i = 1; i <= ACE_NS_MAX_ENTRIES; ++i)
     {
       if (i % 50 == 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "."));
+      }
       ACE_OS::sprintf (name, "%s%d", "name", i);
       ACE_NS_WString w_name (name);
 
@@ -54,7 +54,7 @@ void
 rebind (ACE_Naming_Context *ns_context, int result)
 {
   // do the rebinds
-  for (int i = 1; i <= ACE_NS_MAX_ENTRIES; i++)
+  for (int i = 1; i <= ACE_NS_MAX_ENTRIES; ++i)
     {
       ACE_OS::sprintf (name, "%s%d", "name", i);
       ACE_NS_WString w_name (name);
@@ -71,7 +71,7 @@ void
 unbind (ACE_Naming_Context *ns_context, int result)
 {
   // do the unbinds
-  for (int i = 1; i <= ACE_NS_MAX_ENTRIES; i++)
+  for (int i = 1; i <= ACE_NS_MAX_ENTRIES; ++i)
     {
       ACE_OS::sprintf (name, "%s%d", "name", i);
       ACE_NS_WString w_name (name);
@@ -88,7 +88,7 @@ find (ACE_Naming_Context *ns_context, int sign, int result)
   char temp_type[BUFSIZ];
 
   // do the finds
-  for (int i = 1; i <= ACE_NS_MAX_ENTRIES; i++)
+  for (int i = 1; i <= ACE_NS_MAX_ENTRIES; ++i)
     {
       ACE_OS::sprintf (name, "%s%d", "name", i);
       ACE_NS_WString w_name (name);
@@ -109,7 +109,7 @@ find (ACE_Naming_Context *ns_context, int sign, int result)
 
       ACE_NS_WString val (temp_val);
 
-      int resolve_result = ns_context->resolve (w_name, w_value, type_out);
+      int const resolve_result = ns_context->resolve (w_name, w_value, type_out);
       if (resolve_result != result) {
         ACE_ERROR ((LM_ERROR, "resolved failed!"));
       }
@@ -124,7 +124,7 @@ find (ACE_Naming_Context *ns_context, int sign, int result)
           ACE_ASSERT (w_value == val);
           if (type_out)
             {
-              ACE_ASSERT (ACE_OS::strcmp (type_out, temp_type) == 0);
+              ACE_ASSERT (std::strcmp (type_out, temp_type) == 0);
               delete[] type_out;
             }
         }
@@ -136,7 +136,7 @@ void do_testing (int argc, ACE_TCHAR *argv[], int light)
   ACE_Profile_Timer timer;
 
   ACE_Naming_Context ns_context;
-  ACE_Name_Options *name_options = ns_context.name_options ();
+  ACE_Name_Options *const name_options = ns_context.name_options ();
   name_options->parse_args (argc, argv);
 
   if (light == 0)  // Use SYNC
@@ -147,8 +147,7 @@ void do_testing (int argc, ACE_TCHAR *argv[], int light)
     }
   else  // Use NO-SYNC
     {
-      const ACE_TCHAR *p = ACE::basename (name_options->process_name (),
-                                          ACE_DIRECTORY_SEPARATOR_CHAR);
+      ACE_TCHAR const *const p = ACE::basename (name_options->process_name (), ACE_DIRECTORY_SEPARATOR_CHAR);
       ACE_TCHAR s[5 /* strlen ("light") */ + MAXNAMELEN + 1];
       ACE_OS::sprintf (s, ACE_TEXT("light%s"), p);
       name_options->database (s);
@@ -161,11 +160,11 @@ void do_testing (int argc, ACE_TCHAR *argv[], int light)
   timer.start ();
 
   //FUZZ: disable check_for_lack_ACE_OS
-  bind (&ns_context, 0);
+  bind (std::addressof (ns_context), 0);
   //FUZZ: enable check_for_lack_ACE_OS
 
   ACE_DEBUG ((LM_DEBUG, "Unbinding\n"));
-  unbind (&ns_context, 0);
+  unbind (std::addressof (ns_context), 0);
   timer.stop ();
 
   ACE_Profile_Timer::ACE_Elapsed_Time et;
@@ -174,7 +173,6 @@ void do_testing (int argc, ACE_TCHAR *argv[], int light)
   ACE_DEBUG ((LM_DEBUG, "real time = %f secs, user time = %f secs, system time = %f secs\n",
               et.real_time, et.user_time, et.system_time));
 }
-
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])

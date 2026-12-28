@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/PI_Server/ServerInterceptorAdapter.h"
 
 #if TAO_HAS_INTERCEPTORS == 1
@@ -12,12 +11,9 @@
 #include "tao/PI/PICurrent_Impl.h"
 #include "tao/PortableServer/Upcall_Command.h"
 #include "tao/PortableInterceptor.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-TAO::ServerRequestInterceptor_Adapter_Impl::ServerRequestInterceptor_Adapter_Impl ()
-{
-}
 
 #if TAO_HAS_EXTENDED_FT_INTERCEPTORS == 1
 void
@@ -35,9 +31,9 @@ TAO::ServerRequestInterceptor_Adapter_Impl::tao_ft_interception_point (
 
   try
     {
-      oc = 0;
+      oc = nullptr;
 
-      bool is_remote_request = !server_request.collocated ();
+      bool const is_remote_request = !server_request.collocated ();
       TAO::ServerRequestInfo request_info (server_request,
                                           args,
                                           nargs,
@@ -45,18 +41,18 @@ TAO::ServerRequestInterceptor_Adapter_Impl::tao_ft_interception_point (
                                           exceptions,
                                           nexceptions);
 
-      for (size_t i = 0 ; i < this->interceptor_list_.size(); ++i)
+      for (size_t i {}; i < this->interceptor_list_.size(); ++i)
         {
-          ServerRequestInterceptor_List::RegisteredInterceptor& registered =
+          ServerRequestInterceptor_List::RegisteredInterceptor const &registered =
             this->interceptor_list_.registered_interceptor (i);
 
           if (registered.details_.should_be_processed (is_remote_request))
             {
               registered.interceptor_->
-                tao_ft_interception_point (&request_info, oc);
+                tao_ft_interception_point (std::addressof (request_info), oc);
             }
 
-          if (oc != 0)
+          if (oc != nullptr)
             {
               (void) this->send_other (server_request,
                                        args,
@@ -73,7 +69,7 @@ TAO::ServerRequestInterceptor_Adapter_Impl::tao_ft_interception_point (
           ++server_request.interceptor_count ();
         }
     }
-  catch (const ::PortableInterceptor::ForwardRequest& exc)
+  catch (::PortableInterceptor::ForwardRequest const &exc)
     {
       server_request.forward_location (exc.forward.in ());
       server_request.pi_reply_status (PortableInterceptor::LOCATION_FORWARD);
@@ -121,7 +117,7 @@ TAO::ServerRequestInterceptor_Adapter_Impl::receive_request_service_contexts (
       TAO::PICurrent_Guard const pi_guard (server_request,
                                            false /* Copy RSC to TSC */);
 
-      bool is_remote_request = !server_request.collocated ();
+      bool const is_remote_request = !server_request.collocated ();
       TAO::ServerRequestInfo request_info (server_request,
                                            args,
                                            nargs,
@@ -129,19 +125,19 @@ TAO::ServerRequestInterceptor_Adapter_Impl::receive_request_service_contexts (
                                            exceptions,
                                            nexceptions);
 
-      for (size_t i = 0 ; i < server_request.interceptor_count (); ++i)
+      for (size_t i {}; i < server_request.interceptor_count (); ++i)
         {
-          ServerRequestInterceptor_List::RegisteredInterceptor& registered =
+          ServerRequestInterceptor_List::RegisteredInterceptor const &registered =
             this->interceptor_list_.registered_interceptor (i);
 
           if (registered.details_.should_be_processed (is_remote_request))
             {
               registered.interceptor_->
-                receive_request_service_contexts (&request_info);
+                receive_request_service_contexts (std::addressof (request_info));
             }
         }
     }
-  catch (const ::PortableInterceptor::ForwardRequest& exc)
+  catch (::PortableInterceptor::ForwardRequest const &exc)
     {
       server_request.forward_location (exc.forward.in ());
       server_request.pi_reply_status (PortableInterceptor::LOCATION_FORWARD);
@@ -157,7 +153,7 @@ TAO::ServerRequestInterceptor_Adapter_Impl::receive_request_service_contexts (
 
 #elif TAO_HAS_EXTENDED_FT_INTERCEPTORS == 0
 
-/// NOTE: Yes, we have two versions of this. This is easier than
+/// @note Yes, we have two versions of this. This is easier than
 /// messing around things in the same function, which is harder to
 /// read and could make the code buggier.
 void
@@ -181,7 +177,7 @@ TAO::ServerRequestInterceptor_Adapter_Impl::receive_request_service_contexts (
       TAO::PICurrent_Guard const pi_guard (server_request,
                                            false /* Copy RSC to TSC */);
 
-      bool is_remote_request = !server_request.collocated ();
+      bool const is_remote_request = !server_request.collocated ();
 
       TAO::ServerRequestInfo request_info (server_request,
                                            args,
@@ -190,15 +186,15 @@ TAO::ServerRequestInterceptor_Adapter_Impl::receive_request_service_contexts (
                                            exceptions,
                                            nexceptions);
 
-      for (size_t i = 0 ; i < this->interceptor_list_.size(); ++i)
+      for (size_t i {}; i < this->interceptor_list_.size(); ++i)
         {
-          ServerRequestInterceptor_List::RegisteredInterceptor& registered =
+          ServerRequestInterceptor_List::RegisteredInterceptor const &registered =
             this->interceptor_list_.registered_interceptor (i);
 
           if (registered.details_.should_be_processed (is_remote_request))
             {
               registered.interceptor_->
-                receive_request_service_contexts (&request_info);
+                receive_request_service_contexts (std::addressof (request_info));
             }
 
           // The starting interception point completed successfully.
@@ -206,7 +202,7 @@ TAO::ServerRequestInterceptor_Adapter_Impl::receive_request_service_contexts (
           ++server_request.interceptor_count ();
         }
     }
-  catch (const ::PortableInterceptor::ForwardRequest& exc)
+  catch (::PortableInterceptor::ForwardRequest const &exc)
     {
       server_request.forward_location (exc.forward.in ());
       server_request.pi_reply_status (PortableInterceptor::LOCATION_FORWARD);
@@ -259,14 +255,14 @@ TAO::ServerRequestInterceptor_Adapter_Impl::receive_request (
     {
       bool const is_remote_request = !server_request.collocated ();
 
-      for (size_t i = 0; i < server_request.interceptor_count (); ++i)
+      for (size_t i {}; i < server_request.interceptor_count (); ++i)
         {
-          ServerRequestInterceptor_List::RegisteredInterceptor& registered =
+          ServerRequestInterceptor_List::RegisteredInterceptor const &registered =
             this->interceptor_list_.registered_interceptor (i);
 
           if (registered.details_.should_be_processed (is_remote_request))
             {
-              registered.interceptor_->receive_request (&request_info);
+              registered.interceptor_->receive_request (std::addressof (request_info));
             }
 
           // Note that no interceptors are pushed on to or popped off
@@ -274,7 +270,7 @@ TAO::ServerRequestInterceptor_Adapter_Impl::receive_request (
           // an intermediate interception point.
         }
     }
-  catch (const ::PortableInterceptor::ForwardRequest& exc)
+  catch (::PortableInterceptor::ForwardRequest const &exc)
     {
       server_request.forward_location (exc.forward.in ());
       server_request.pi_reply_status (PortableInterceptor::LOCATION_FORWARD);
@@ -286,7 +282,6 @@ TAO::ServerRequestInterceptor_Adapter_Impl::receive_request (
                         exceptions,
                         nexceptions);
     }
-
 }
 
 void
@@ -316,7 +311,7 @@ TAO::ServerRequestInterceptor_Adapter_Impl::send_reply (
 
   // Unwind the stack.
   size_t const len = server_request.interceptor_count ();
-  for (size_t i = 0; i < len; ++i)
+  for (size_t i {}; i < len; ++i)
     {
       // Pop the interceptor off of the flow stack before it is
       // invoked.  This is necessary to prevent an interceptor already
@@ -324,13 +319,13 @@ TAO::ServerRequestInterceptor_Adapter_Impl::send_reply (
       // invoked in another "ending" interception point.
       --server_request.interceptor_count ();
 
-      ServerRequestInterceptor_List::RegisteredInterceptor& registered =
+      ServerRequestInterceptor_List::RegisteredInterceptor const &registered =
         this->interceptor_list_.registered_interceptor (
           server_request.interceptor_count ());
 
       if (registered.details_.should_be_processed (is_remote_request))
         {
-          registered.interceptor_->send_reply (&request_info);
+          registered.interceptor_->send_reply (std::addressof (request_info));
         }
     }
 
@@ -367,7 +362,7 @@ TAO::ServerRequestInterceptor_Adapter_Impl::send_exception (
     {
       // Unwind the flow stack.
       size_t const len = server_request.interceptor_count ();
-      for (size_t i = 0; i < len; ++i)
+      for (size_t i {}; i < len; ++i)
         {
           // Pop the interceptor off of the flow stack before it is
           // invoked.  This is necessary to prevent an interceptor
@@ -375,17 +370,17 @@ TAO::ServerRequestInterceptor_Adapter_Impl::send_exception (
           // being invoked in another "ending" interception point.
           --server_request.interceptor_count ();
 
-          ServerRequestInterceptor_List::RegisteredInterceptor& registered =
+          ServerRequestInterceptor_List::RegisteredInterceptor const &registered =
             this->interceptor_list_.registered_interceptor (
               server_request.interceptor_count ());
 
           if (registered.details_.should_be_processed (is_remote_request))
             {
-              registered.interceptor_->send_exception (&request_info);
+              registered.interceptor_->send_exception (std::addressof (request_info));
             }
         }
     }
-  catch (const ::PortableInterceptor::ForwardRequest& exc)
+  catch (::PortableInterceptor::ForwardRequest const &exc)
     {
       server_request.forward_location (exc.forward.in ());
       server_request.pi_reply_status (PortableInterceptor::LOCATION_FORWARD);
@@ -397,7 +392,7 @@ TAO::ServerRequestInterceptor_Adapter_Impl::send_exception (
                         exceptions,
                         nexceptions);
     }
-  catch ( ::CORBA::Exception& ex)
+  catch (::CORBA::Exception &ex)
     {
       // The send_exception() interception point in the remaining
       // interceptors must be called so call this method (not the
@@ -409,7 +404,7 @@ TAO::ServerRequestInterceptor_Adapter_Impl::send_exception (
       // drops to zero, i.e., once each interceptor has been invoked.
       // This prevents infinite recursion from occuring.
 
-      server_request.caught_exception (&ex);
+      server_request.caught_exception (std::addressof (ex));
 
       this->send_exception (server_request,
                             args,
@@ -418,7 +413,7 @@ TAO::ServerRequestInterceptor_Adapter_Impl::send_exception (
                             exceptions,
                             nexceptions);
 
-      PortableInterceptor::ReplyStatus status =
+      PortableInterceptor::ReplyStatus const status =
         server_request.pi_reply_status ();
 
       // Only re-throw the exception if it hasn't been transformed by
@@ -426,7 +421,9 @@ TAO::ServerRequestInterceptor_Adapter_Impl::send_exception (
       // LOCATION_FORWARD).
       if (status == PortableInterceptor::SYSTEM_EXCEPTION
           || status == PortableInterceptor::USER_EXCEPTION)
+      {
         throw;
+      }
     }
 }
 
@@ -458,7 +455,7 @@ TAO::ServerRequestInterceptor_Adapter_Impl::send_other (
     {
       // Unwind the flow stack.
       size_t const len = server_request.interceptor_count ();
-      for (size_t i = 0; i < len; ++i)
+      for (size_t i {}; i < len; ++i)
         {
           // Pop the interceptor off of the flow stack before it is
           // invoked.  This is necessary to prevent an interceptor
@@ -466,17 +463,17 @@ TAO::ServerRequestInterceptor_Adapter_Impl::send_other (
           // being invoked in another "ending" interception point.
           --server_request.interceptor_count ();
 
-          ServerRequestInterceptor_List::RegisteredInterceptor& registered =
+          ServerRequestInterceptor_List::RegisteredInterceptor const &registered =
             this->interceptor_list_.registered_interceptor (
               server_request.interceptor_count ());
 
           if (registered.details_.should_be_processed (is_remote_request))
             {
-              registered.interceptor_->send_other (&request_info);
+              registered.interceptor_->send_other (std::addressof (request_info));
             }
         }
     }
-  catch (const ::PortableInterceptor::ForwardRequest& exc)
+  catch (::PortableInterceptor::ForwardRequest const &exc)
     {
       server_request.forward_location (exc.forward.in ());
       server_request.pi_reply_status (PortableInterceptor::LOCATION_FORWARD);
@@ -500,7 +497,7 @@ TAO::ServerRequestInterceptor_Adapter_Impl::add_interceptor (
 void
 TAO::ServerRequestInterceptor_Adapter_Impl::add_interceptor (
   PortableInterceptor::ServerRequestInterceptor_ptr interceptor,
-  const CORBA::PolicyList& policies)
+  CORBA::PolicyList const &policies)
 {
   this->interceptor_list_.add_interceptor (interceptor, policies);
 }
@@ -514,7 +511,7 @@ TAO::ServerRequestInterceptor_Adapter_Impl::destroy_interceptors ()
 TAO::PICurrent_Impl *
 TAO::ServerRequestInterceptor_Adapter_Impl::allocate_pi_current ()
 {
-  TAO::PICurrent_Impl *pi = 0;
+  TAO::PICurrent_Impl *pi {};
   ACE_NEW_RETURN (pi,
                   TAO::PICurrent_Impl,
                   pi);
@@ -522,8 +519,7 @@ TAO::ServerRequestInterceptor_Adapter_Impl::allocate_pi_current ()
 }
 
 void
-TAO::ServerRequestInterceptor_Adapter_Impl::deallocate_pi_current (
-        TAO::PICurrent_Impl *picurrent)
+TAO::ServerRequestInterceptor_Adapter_Impl::deallocate_pi_current (TAO::PICurrent_Impl *picurrent)
 {
   delete picurrent;
 }
@@ -534,7 +530,7 @@ TAO::ServerRequestInterceptor_Adapter_Impl::execute_command (
   TAO::Upcall_Command & command)
 {
   TAO::PICurrent_Guard const pi_guard (server_request,
-                                       true  /* Copy TSC to RSC */);
+                                       true /* Copy TSC to RSC */);
 
   // The actual upcall.
   command.execute ();

@@ -1,14 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   OS_NS_sys_uio.h
- *
+ *  @file OS_NS_sys_uio.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...
  */
-//=============================================================================
 
 #ifndef ACE_OS_NS_SYS_UIO_H
 # define ACE_OS_NS_SYS_UIO_H
@@ -58,7 +53,6 @@ namespace ACE_OS
                             const iovec *iov,
                             int iovcnt);
 #endif /* ACE_LACKS_WRITEV */
-
 } /* namespace ACE_OS */
 
 ACE_END_VERSIONED_NAMESPACE_DECL

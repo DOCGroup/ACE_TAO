@@ -1,7 +1,5 @@
-// -*- C++ -*-
 /**
  *  @file EC_RTCORBA_Dispatching.h
- *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -34,25 +32,22 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTCORBAEvent_Export TAO_EC_RTCORBA_Dispatching : public TAO_EC_Dispatching
 {
 public:
-  /// Constructor
-  TAO_EC_RTCORBA_Dispatching (const RTCORBA::ThreadpoolLanes &lanes,
+  TAO_EC_RTCORBA_Dispatching (RTCORBA::ThreadpoolLanes const &lanes,
                               RTCORBA::PriorityMapping *mapping,
                               RTCORBA::Current_ptr current);
-
-  /// Destructor
-  ~TAO_EC_RTCORBA_Dispatching ();
+  ~TAO_EC_RTCORBA_Dispatching () override;
 
   // = The EC_Dispatching methods.
-  virtual void activate ();
-  virtual void shutdown ();
-  virtual void push (TAO_EC_ProxyPushSupplier* proxy,
+  void activate () override;
+  void shutdown () override;
+  void push (TAO_EC_ProxyPushSupplier* proxy,
                      RtecEventComm::PushConsumer_ptr consumer,
-                     const RtecEventComm::EventSet& event,
-                     TAO_EC_QOS_Info& qos_info);
-  virtual void push_nocopy (TAO_EC_ProxyPushSupplier* proxy,
+                     RtecEventComm::EventSet const & event,
+                     TAO_EC_QOS_Info& qos_info) override;
+  void push_nocopy (TAO_EC_ProxyPushSupplier* proxy,
                             RtecEventComm::PushConsumer_ptr consumer,
                             RtecEventComm::EventSet& event,
-                            TAO_EC_QOS_Info& qos_info);
+                            TAO_EC_QOS_Info& qos_info) override;
 
 private:
   /// The thread pools...

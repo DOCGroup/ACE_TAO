@@ -1,35 +1,25 @@
-
-//=============================================================================
 /**
- *  @file    sequence_base.cpp
- *
- *  Visitor generating code for the base type of the Sequence
- *
+ *  @file sequence_base.cpp
+ *  @brief Visitor generating code for the base type of the Sequence
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "sequence.h"
 
-// ****************************************************************
 // We have to generate the parameters for the template that implements
 // each sequence type.
-// ****************************************************************
 
 be_visitor_sequence_base::be_visitor_sequence_base (be_visitor_context *ctx)
   : be_visitor_decl (ctx)
 {
 }
 
-be_visitor_sequence_base::~be_visitor_sequence_base ()
-{
-}
-
+be_visitor_sequence_base::~be_visitor_sequence_base () = default;
 
 int
 be_visitor_sequence_base::visit_predefined_type (be_predefined_type *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   *os << "::" << node->name ();
 
@@ -40,8 +30,8 @@ be_visitor_sequence_base::visit_predefined_type (be_predefined_type *node)
 int
 be_visitor_sequence_base::visit_node (be_type *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
-  be_type *bt = nullptr;
+  TAO_OutStream * const os = this->ctx_->stream ();
+  be_type *bt {};
 
   if (this->ctx_->alias ())
     {
@@ -184,17 +174,13 @@ be_visitor_sequence_base_template_args (be_visitor_context *ctx,
 {
 }
 
-
-be_visitor_sequence_base_template_args::
-~be_visitor_sequence_base_template_args ()
-{
-}
+be_visitor_sequence_base_template_args::~be_visitor_sequence_base_template_args () = default;
 
 int
 be_visitor_sequence_base_template_args::visit_interface (be_interface *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
-  be_type *bt = nullptr;
+  TAO_OutStream * const os = this->ctx_->stream ();
+  be_type *bt {};
 
   if (this->ctx_->alias ())
     {
@@ -221,11 +207,10 @@ be_visitor_sequence_base_template_args::visit_interface (be_interface *node)
 
 int
 be_visitor_sequence_base_template_args::visit_interface_fwd (
-    be_interface_fwd *node
-  )
+    be_interface_fwd *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
-  be_type *bt = nullptr;
+  TAO_OutStream * const os = this->ctx_->stream ();
+  be_type *bt {};
 
   if (this->ctx_->alias ())
     {
@@ -258,18 +243,16 @@ be_visitor_sequence_base_template_args::visit_valuetype (be_valuetype *node)
 
 int
 be_visitor_sequence_base_template_args::visit_valuetype_fwd (
-    be_valuetype_fwd *node
-  )
+    be_valuetype_fwd *node)
 {
   return this->visit_interface_fwd (node);
 }
 
 int
 be_visitor_sequence_base_template_args::visit_predefined_type (
-    be_predefined_type *node
-  )
+    be_predefined_type *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
   *os << "::" << node->name ();
 
   if (beseq_->managed_type () == be_sequence::MNG_PSEUDO

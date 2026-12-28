@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   CEC_Reactive_Pulling_Strategy.h
- *
+ *  @file CEC_Reactive_Pulling_Strategy.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_REACTIVE_PULLING_STRATEGY_H
 #define TAO_CEC_REACTIVE_PULLING_STRATEGY_H
@@ -26,7 +20,6 @@
 #include "tao/PolicyC.h"
 
 #include "ace/Event_Handler.h"
-
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -48,19 +41,21 @@ class TAO_CEC_Reactive_Pulling_Strategy;
 class TAO_Event_Serv_Export TAO_CEC_Pulling_Strategy_Adapter : public ACE_Event_Handler
 {
 public:
-  /// Constructor
   TAO_CEC_Pulling_Strategy_Adapter (TAO_CEC_Reactive_Pulling_Strategy *adaptee);
 
-  // = Documented in ACE_Event_Handler.
-  virtual int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg = 0);
+  TAO_CEC_Pulling_Strategy_Adapter (TAO_CEC_Pulling_Strategy_Adapter const &) = delete;
+  TAO_CEC_Pulling_Strategy_Adapter (TAO_CEC_Pulling_Strategy_Adapter &&) = delete;
+  TAO_CEC_Pulling_Strategy_Adapter &operator= (TAO_CEC_Pulling_Strategy_Adapter const &) = delete;
+  TAO_CEC_Pulling_Strategy_Adapter &operator= (TAO_CEC_Pulling_Strategy_Adapter &&) = delete;
+
+  /// Documented in ACE_Event_Handler.
+  int handle_timeout (ACE_Time_Value const &tv,
+                      void const *arg = nullptr) override;
 
 private:
   /// The adapted object
   TAO_CEC_Reactive_Pulling_Strategy *adaptee_;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_CEC_Reactive_Pulling_Strategy
@@ -75,19 +70,26 @@ class TAO_Event_Serv_Export TAO_CEC_Reactive_Pulling_Strategy : public TAO_CEC_P
 public:
   /// The scheduler is used to find the range of priorities and similar
   /// info.
-  TAO_CEC_Reactive_Pulling_Strategy (const ACE_Time_Value &rate,
-                                     const ACE_Time_Value &relative_timeout,
+  TAO_CEC_Reactive_Pulling_Strategy (ACE_Time_Value const &rate,
+                                     ACE_Time_Value const &relative_timeout,
                                      TAO_CEC_EventChannel *event_channel,
                                      CORBA::ORB_ptr orb);
 
+  TAO_CEC_Reactive_Pulling_Strategy (TAO_CEC_Reactive_Pulling_Strategy const &) = delete;
+  TAO_CEC_Reactive_Pulling_Strategy (TAO_CEC_Reactive_Pulling_Strategy &&) = delete;
+  TAO_CEC_Reactive_Pulling_Strategy &operator= (
+      TAO_CEC_Reactive_Pulling_Strategy const &) = delete;
+  TAO_CEC_Reactive_Pulling_Strategy &operator= (TAO_CEC_Reactive_Pulling_Strategy &&) = delete;
+
   /// Receive the timeout from the adapter
-  void handle_timeout (const ACE_Time_Value &tv,
-                       const void* arg);
+  void handle_timeout (ACE_Time_Value const &tv, void const *arg);
 
-  // = The CEC_Pulling_Strategy methods.
-  virtual void activate ();
-  virtual void shutdown ();
+  /// @name The CEC_Pulling_Strategy methods
+  /// @{
+  void activate () override;
+  void shutdown () override;
 
+  /// @}
 private:
   /// The Adapter for the reactor events
   TAO_CEC_Pulling_Strategy_Adapter adapter_;
@@ -119,15 +121,18 @@ private:
 #endif /* TAO_HAS_CORBA_MESSAGING */
 };
 
-// ****************************************************************
-
 class TAO_CEC_Pull_Event : public TAO_ESF_Worker<TAO_CEC_ProxyPullConsumer>
 {
 public:
   TAO_CEC_Pull_Event (TAO_CEC_ConsumerAdmin *consumer_admin,
                       TAO_CEC_SupplierControl *);
 
-  virtual void work (TAO_CEC_ProxyPullConsumer *consumer);
+  TAO_CEC_Pull_Event (TAO_CEC_Pull_Event const &) = delete;
+  TAO_CEC_Pull_Event (TAO_CEC_Pull_Event &&) = delete;
+  TAO_CEC_Pull_Event &operator= (TAO_CEC_Pull_Event const &) = delete;
+  TAO_CEC_Pull_Event &operator= (TAO_CEC_Pull_Event &&) = delete;
+
+  void work (TAO_CEC_ProxyPullConsumer *consumer) override;
 
 private:
   /// Used to propagate the events.

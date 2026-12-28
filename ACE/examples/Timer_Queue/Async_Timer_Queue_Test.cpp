@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Async_Timer_Queue_Test.cpp
+ *  @file Async_Timer_Queue_Test.cpp
  *
- *    This test exercises the <ACE_Asynch_Timer_Queue_Adapter>
- *    using an <ACE_Timer_Heap>.
+ *    @brief This test exercises the @c ACE_Asynch_Timer_Queue_Adapter
+ *    using an @c ACE_Timer_Heap.
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu> and Sergio Flores-Gaitan <sergio@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_sys_time.h"
 #include "ace/Signal.h"
@@ -21,8 +17,8 @@
 
 // Hook method that is called to handle the expiration of a timer.
 int
-Async_Timer_Handler::handle_timeout (const ACE_Time_Value &tv,
-                                     const void *arg)
+Async_Timer_Handler::handle_timeout (ACE_Time_Value const &tv,
+                                     void const *arg)
 {
   // Print some information here (note that this is not strictly
   // signal-safe since the ACE logging mechanism uses functions that
@@ -33,19 +29,19 @@ Async_Timer_Handler::handle_timeout (const ACE_Time_Value &tv,
               tv.usec (),
               arg));
 
-  // Commit suicide!
+  // Timer callbacks own and delete their one-shot handler.
   delete this;
   return 0;
 }
 
 // Initialize the Singleton pointer.
-Async_Timer_Queue *Async_Timer_Queue::instance_ = 0;
+Async_Timer_Queue *Async_Timer_Queue::instance_ = nullptr;
 
 // Implement the Singleton logic.
 Async_Timer_Queue *
 Async_Timer_Queue::instance ()
 {
-  if (Async_Timer_Queue::instance_ == 0)
+  if (Async_Timer_Queue::instance_ == nullptr)
     {
       // Initialize with all signals enabled.
       ACE_Sig_Set ss (1);
@@ -61,7 +57,8 @@ Async_Timer_Queue::instance ()
 
 // Sets the signal set to mask, for the timer queue.
 
-Async_Timer_Queue::Async_Timer_Queue (ACE_Sig_Set *ss) :
+Async_Timer_Queue::Async_Timer_Queue (ACE_Sig_Set *ss)
+  :
   tq_ (ss)
 {
 }
@@ -77,9 +74,11 @@ Async_Timer_Queue::dump ()
   // signals cannot occur while it is running.
 
   for (ACE_Timer_Heap_Iterator iter (this->tq_.timer_queue ());
-       iter.item () != 0;
+       iter.item () != nullptr;
        iter.next ())
-    iter.item ()->dump ();
+    {
+      iter.item ()->dump ();
+    }
 
   ACE_DEBUG ((LM_DEBUG, "end dumping timer queue\n"));
 }
@@ -97,9 +96,9 @@ Async_Timer_Queue::schedule (u_int microsecs)
   ACE_NEW (eh, Async_Timer_Handler);
 
   // Schedule the timer to run in the future.
-  long tid = this->tq_.schedule(eh,
-                                0, // Note that our "magic cookie" ACT is always NULL.
-                                ACE_OS::gettimeofday () + tv);
+  long const tid = this->tq_.schedule(eh,
+                                      0, // Note that our "magic cookie" ACT is always NULL.
+                                      ACE_OS::gettimeofday () + tv);
 
   if (tid == -1)
     ACE_ERROR ((LM_ERROR, "%p\n", "schedule_timer"));
@@ -112,14 +111,14 @@ Async_Timer_Queue::cancel (long timer_id)
 {
   ACE_DEBUG ((LM_DEBUG, "canceling %d\n", timer_id));
 
-  const void *act = 0;
+  void const *act {};
 
   if (this->tq_.cancel (timer_id, &act) == -1)
     ACE_ERROR ((LM_ERROR, "%p\n", "cancel_timer"));
 
   // In this case, the act will be 0, but it could be a real pointer
   // in other cases.
-  delete (ACE_Event_Handler *) act;
+  delete static_cast<ACE_Event_Handler *> (const_cast<void *> (act));
 }
 
 // Schedule timer hook method.  This method is called from the driver.
@@ -217,11 +216,7 @@ register_signal_handlers ()
   ACE_UNUSED_ARG (sigint);
 }
 
-// constructor
-
-Async_Timer_Queue_Test_Driver::Async_Timer_Queue_Test_Driver ()
-{
-}
+Async_Timer_Queue_Test_Driver::Async_Timer_Queue_Test_Driver () = default;
 
 // displays the menu of options.
 
@@ -229,7 +224,7 @@ int
 Async_Timer_Queue_Test_Driver::display_menu ()
 {
   // The menu of options provided to the user.
-  static char menu[] =
+  static char const menu[] =
     "****\n"
     "1) schedule timer <usecs>\n"
     "2) cancel timer <timer_id>\n"
@@ -245,7 +240,7 @@ Async_Timer_Queue_Test_Driver::display_menu ()
 int
 Async_Timer_Queue_Test_Driver::init ()
 {
-  typedef Command<Async_Timer_Queue, Async_Timer_Queue::ACTION> CMD;
+  using CMD = Command<Async_Timer_Queue, Async_Timer_Queue::ACTION>;
 
   // Initialize <Command> objects with their corresponding <Input_Task> methods.
   ACE_NEW_RETURN (schedule_cmd_,

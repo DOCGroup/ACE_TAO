@@ -11,28 +11,32 @@
 
 #include "ace/Recursive_Thread_Mutex.h"
 
-static const int NUM_INVOCATIONS = 10;
-static const int MAX_TASKS = 20;
+static constexpr int NUM_INVOCATIONS = 10;
+static constexpr int MAX_TASKS = 20;
 
 class Test_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
   Test_Task ();
-  ~Test_Task ();
+  ~Test_Task () override;
+  Test_Task (Test_Task const &) = delete;
+  Test_Task (Test_Task &&) = delete;
+  Test_Task &operator= (Test_Task const &) = delete;
+  Test_Task &operator= (Test_Task &&) = delete;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual int open (void *args = 0);
-  virtual int close (u_long flags = 0);
+  int open (void *args = nullptr) override;
+  int close (u_long flags = 0) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
-  virtual int svc ();
+  int svc () override;
 
-  virtual int handle_input (ACE_HANDLE handle);
-  virtual int handle_close (ACE_HANDLE fd,
-                            ACE_Reactor_Mask close_mask);
+  int handle_input (ACE_HANDLE handle) override;
+  int handle_close (ACE_HANDLE fd,
+                            ACE_Reactor_Mask close_mask) override;
 
 private:
-  int handled_;
+  int handled_ {};
 
   static int task_count_;
 };
@@ -66,7 +70,7 @@ Test_Task::~Test_Task ()
 int
 Test_Task::open (void *args)
 {
-  this->reactor ((ACE_Reactor *) args);
+  this->reactor (static_cast<ACE_Reactor *> (args));
   return this->activate (THR_NEW_LWP);
 }
 
@@ -85,14 +89,16 @@ Test_Task::close (u_long)
 int
 Test_Task::svc ()
 {
-  for (int i = 0; i < NUM_INVOCATIONS; i++)
+  for (int i = 0; i < NUM_INVOCATIONS; ++i)
     {
       ACE_OS::thr_yield ();
 
       // ACE_DEBUG ((LM_DEBUG, "(%t) calling notify %d\n", i));
 
       if (this->reactor ()->notify (this, ACE_Event_Handler::READ_MASK) == -1)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "(%t) %p\n", "notify"), -1);
+      }
 
       // ACE_DEBUG ((LM_DEBUG, "(%t) leaving notify %d\n", i));
     }
@@ -113,11 +119,11 @@ Test_Task::handle_input (ACE_HANDLE)
 {
   ACE_DEBUG ((LM_DEBUG, "(%t) handle_input\n"));
 
-  this->handled_++;
+  ++this->handled_;
 
   if (this->handled_ == NUM_INVOCATIONS)
     {
-      done_count--;
+      --done_count;
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) handle_input, handled_ = %d, done_count = %d\n",
                   this->handled_, done_count.value ()));
@@ -130,7 +136,7 @@ Test_Task::handle_input (ACE_HANDLE)
 static void *
 worker (void *args)
 {
-  ACE_Reactor *reactor = (ACE_Reactor *) args;
+  ACE_Reactor * const reactor = static_cast<ACE_Reactor *> (args);
 
   reactor->owner (ACE_Thread::self ());
 
@@ -153,30 +159,34 @@ worker (void *args)
       // ACE_DEBUG ((LM_DEBUG, "(%t) done with handle_events\n"));
     }
 
-  ACE_NOTREACHED(return 0);
+  ACE_NOTREACHED(return nullptr);
 }
 
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACE_Reactor *react1 = ACE_Reactor::instance ();
+  ACE_Reactor * const react1 = ACE_Reactor::instance ();
   ACE_Reactor *react2 = new ACE_Reactor ();
-  Test_Task tt1[MAX_TASKS];
-  Test_Task tt2[MAX_TASKS];
+  Test_Task tt1[MAX_TASKS] {};
+  Test_Task tt2[MAX_TASKS] {};
 
-  for (int i = 0; i < MAX_TASKS; i++)
+  for (int i = 0; i < MAX_TASKS; ++i)
     {
       tt1[i].open (react1);
       tt2[i].open (react2);
     }
 
   if (ACE_Thread_Manager::instance ()->spawn
-      (ACE_THR_FUNC (worker), (void *) react1, THR_NEW_LWP) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn"), -1);
+      (ACE_THR_FUNC (worker), static_cast<void *> (react1), THR_NEW_LWP) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn"), -1);
+    }
 
   else if (ACE_Thread_Manager::instance ()->spawn
-      (ACE_THR_FUNC (worker), (void *) react2, THR_NEW_LWP) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn"), -1);
+      (ACE_THR_FUNC (worker), static_cast<void *> (react2), THR_NEW_LWP) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn"), -1);
+    }
 
   ACE_Thread_Manager::instance ()->wait ();
   ACE_DEBUG ((LM_DEBUG, "(%t) done\n"));

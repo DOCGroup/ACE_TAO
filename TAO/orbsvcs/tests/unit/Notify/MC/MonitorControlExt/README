@@ -1,5 +1,3 @@
-
-
 What this test tests?
 - Create a named EC
 - Try creating a duplicate EC and check for expected NameAlreadyUsed

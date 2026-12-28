@@ -15,19 +15,17 @@ namespace TAO
   namespace Transport
   {
     template <typename Impl>
-    Current_ORBInitializer<Impl>::Current_ORBInitializer(const ACE_TCHAR* id)
+    Current_ORBInitializer<Impl>::Current_ORBInitializer (ACE_TCHAR const *id)
       : Current_ORBInitializer_Base (id)
     {
     }
 
-
     template <typename Impl>
     TAO::Transport::Current_ptr
-    Current_ORBInitializer<Impl>::make_current_instance (TAO_ORB_Core* core,
-                                                         size_t tss_slot_id)
+    Current_ORBInitializer<Impl>::make_current_instance (TAO_ORB_Core *core, size_t tss_slot_id)
       {
         // Create the Current
-        Current_ptr tmp = 0;
+        Current_ptr tmp {};
         ACE_NEW_THROW_EX (tmp,
                           Impl (core, tss_slot_id),
                           CORBA::NO_MEMORY
@@ -37,9 +35,7 @@ namespace TAO
 
         return tmp;
       }
-
   }
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

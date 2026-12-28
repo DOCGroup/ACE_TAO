@@ -1,15 +1,8 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    Client_i.h
- *
- *  Definition of the Chat Client class, Client_i.
- *
+ *  @file Client_i.h
+ *  @brief Definition of the Chat Client class, Client_i.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef CLIENT_I_H
 #define CLIENT_I_H
@@ -39,8 +32,11 @@
 class Client_i : public ACE_Event_Handler
 {
 public:
-  /// Constructor.
   Client_i ();
+  Client_i (Client_i const &) = delete;
+  Client_i &operator= (Client_i const &) = delete;
+  Client_i (Client_i &&) = delete;
+  Client_i &operator= (Client_i &&) = delete;
 
   /// Initialize the client communication with the server.
   int init (int argc, ACE_TCHAR *argv[]);
@@ -49,7 +45,7 @@ public:
   int run ();
 
   /// Handle the user input.
-  virtual int handle_input (ACE_HANDLE);
+  int handle_input (ACE_HANDLE) override;
 
 private:
   /// Parse the command line arguments.
@@ -57,13 +53,13 @@ private:
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
   /// Function to read the server ior from a file.
-  int read_ior (const ACE_TCHAR *filename);
+  int read_ior (ACE_TCHAR const *filename);
 
   /// IOR of the obj ref of the server.
   ACE_CString ior_;
 
   /// The filename that stores the ior of the server
-  const ACE_TCHAR* ior_file_name_;
+  ACE_TCHAR const* ior_file_name_;
 
   /// Nickname of the user chatting.
   ACE_CString nickname_;
@@ -75,7 +71,7 @@ private:
   Broadcaster_var server_;
 
   /// The receiver object.
-  typedef TAO_Intrusive_Ref_Count_Handle<Receiver_i> Receiver_i_var;
+  using Receiver_i_var = TAO_Intrusive_Ref_Count_Handle<Receiver_i>;
   Receiver_i_var receiver_i_;
 
   /// Pointer to the receiver object registered with the ORB.

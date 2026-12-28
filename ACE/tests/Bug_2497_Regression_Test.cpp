@@ -1,7 +1,7 @@
 /**
  * @file Bug_2497_Regression_Test.cpp
  *
- * Reproduces the problems reported in bug 2497
+ * @brief Reproduces the problems reported in bug 2497
  *   https://github.com/DOCGroup/bugzilla/issues/2497
  *
  * @author sergant128@mail.ru
@@ -24,14 +24,15 @@ public:
   {
     ++_destructorCalled;
     if (_destructorCalled > 1)
-      ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Test_Task::~Test_Task() should be called once!!!\n")));
+      {
+        ACE_ERROR ((LM_ERROR,
+                    ACE_TEXT ("Test_Task::~Test_Task() should be called once!!!\n")));
+      }
   }
 
 private:
   int _destructorCalled;
 };
-
 
 class Test_Module : public ACE_Module<ACE_SYNCH>
 {
@@ -48,7 +49,6 @@ public:
 private:
   Test_Task _writerTask, _readerTask;
 };
-
 
 int
 run_main (int, ACE_TCHAR *[])

@@ -1,15 +1,8 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    PublishesDef_i.h
- *
- *  PublishesDef servant class.
- *
+ *  @file PublishesDef_i.h
+ *  @brief PublishesDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_PUBLISHESDEF_I_H
 #define TAO_PUBLISHESDEF_I_H
@@ -36,14 +29,12 @@ class TAO_IFRService_Export TAO_PublishesDef_i
   : public virtual TAO_EventPortDef_i
 {
 public:
-  /// Constructor
-    TAO_PublishesDef_i (TAO_Repository_i *repo);
+    explicit TAO_PublishesDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_PublishesDef_i ();
+  ~TAO_PublishesDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

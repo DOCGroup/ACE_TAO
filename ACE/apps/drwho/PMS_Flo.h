@@ -1,13 +1,7 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file    PMS_Flo.h
- *
+ *  @file PMS_Flo.h
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
-
 
 #ifndef _PMS_FLO_H
 #define _PMS_FLO_H
@@ -22,11 +16,11 @@
 class PMS_Flo : public PM_Server
 {
 public:
-  PMS_Flo ();
+  PMS_Flo () = default;
 
 protected:
-  virtual int encode (char *packet, int &total_bytes);
-  virtual int decode (char *packet, int &total_bytes);
+  int encode (char *packet, int &total_bytes) override;
+  int decode (char *packet, int &total_bytes) override;
 };
 
 #endif /* _PMS_FLO_H */

@@ -2,9 +2,7 @@
 #define guard_vector_cdr
 /**
  * @file
- *
  * @brief CDR (de)marshaling for std::vector
- *
  * @author Jeff Parsons
  */
 
@@ -18,7 +16,7 @@ namespace TAO
   bool
   marshal_value_vector (
     TAO_OutputCDR &strm,
-    const std::vector<T> &source)
+    std::vector<T> const &source)
   {
     ::CORBA::ULong const length = source.size ();
 
@@ -47,7 +45,7 @@ namespace TAO
     TAO_InputCDR &strm,
     std::vector<T> &target)
   {
-    ::CORBA::ULong new_length = 0;
+    ::CORBA::ULong new_length {};
 
     if (! (strm >> new_length))
       {
@@ -73,7 +71,7 @@ namespace TAO
         tmp[i] = tmp_elem;
       }
 
-    tmp.swap(target);
+    tmp.swap (target);
     return true;
   }
 
@@ -81,7 +79,7 @@ namespace TAO
   bool
   marshal_objref_vector (
     TAO_OutputCDR &strm,
-    const std::vector<typename T::_ptr_type> &source)
+    std::vector<typename T::_ptr_type> const &source)
   {
     ::CORBA::ULong const length = source.size ();
 
@@ -110,7 +108,7 @@ namespace TAO
     TAO_InputCDR &strm,
     std::vector<typename T::_ptr_type> &target)
   {
-    ::CORBA::ULong new_length = 0;
+    ::CORBA::ULong new_length {};
 
     if (! (strm >> new_length))
       {
@@ -144,11 +142,11 @@ namespace TAO
   bool
   marshal_array_vector (
     TAO_OutputCDR &strm,
-    const std::vector<typename T_forany::_slice_type *> &source)
+    std::vector<typename T_forany::_slice_type *> const &source)
   {
-    typedef TAO_FixedArray_Var_T <typename T_forany::_array_type,
-                                  typename T_forany::_slice_type,
-                                  typename T_forany::_tag_type> var_type;
+    using var_type = TAO_FixedArray_Var_T<typename T_forany::_array_type,
+                                          typename T_forany::_slice_type,
+                                          typename T_forany::_tag_type>;
     ::CORBA::ULong const length = source.size ();
 
     if (! (strm << length))
@@ -180,8 +178,8 @@ namespace TAO
     TAO_InputCDR &strm,
     const std::vector<typename T_forany::_slice_type *> &source)
   {
-    typedef TAO::Array_Traits<T_forany> array_traits;
-    ::CORBA::ULong new_length = 0;
+    using array_traits = TAO::Array_Traits<T_forany>;
+    ::CORBA::ULong new_length {};
 
     if (! (strm >> new_length))
       {

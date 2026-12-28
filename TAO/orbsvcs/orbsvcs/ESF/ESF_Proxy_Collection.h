@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   ESF_Proxy_Collection.h
- *
+ *  @file ESF_Proxy_Collection.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  *  http://doc.ece.uci.edu/~coryan/EC/index.html
@@ -71,7 +68,7 @@ template<class Target> class TAO_ESF_Worker;
  * + _incr_refcnt() - increment the reference count.
  * + _decr_refcnt() - decrement the reference count.
  *
- * = VARIANTS
+ * @par Variants
  *
  * We identify several sources of variation:
  *
@@ -124,7 +121,6 @@ template<class PROXY>
 class TAO_ESF_Proxy_Collection
 {
 public:
-  /// destructor
   virtual ~TAO_ESF_Proxy_Collection ();
 
   /**

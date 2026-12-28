@@ -1,7 +1,6 @@
-// -*- C++ -*-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Clean up the array (e.g., delete dynamically allocated memory).
+/// Clean up the array (e.g., delete dynamically allocated memory).
 template <class T> ACE_INLINE
 ACE_Array_Base<T>::~ACE_Array_Base ()
 {
@@ -91,13 +90,11 @@ ACE_Array_Base<T>::operator[] (typename ACE_Array_Base<T>::size_type index)
   return this->array_[index];
 }
 
-template <class T> ACE_INLINE const T &
+template <class T> ACE_INLINE T const &
 ACE_Array_Base<T>::operator[] (typename ACE_Array_Base<T>::size_type index) const
 {
   return this->array_[index];
 }
-
-// ****************************************************************
 
 template <class T> ACE_INLINE void
 ACE_Array_Iterator<T>::dump () const

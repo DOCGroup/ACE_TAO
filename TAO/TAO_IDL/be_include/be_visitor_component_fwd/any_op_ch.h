@@ -1,15 +1,11 @@
-/* -*- c++ -*- */
-//=============================================================================
 /**
- *  @file    any_op_ch.h
+ *  @file any_op_ch.h
  *
- *  Concrete visitor for the forward declared Component node.
+ *  @brief Concrete visitor for the forward declared Component node.
  *  This one provides code generation for the Any operators.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
-
 
 #ifndef _BE_COMPONENT_FWD_ANY_OP_CH_H_
 #define _BE_COMPONENT_FWD_ANY_OP_CH_H_
@@ -17,22 +13,22 @@
 /**
  * @class be_visitor_component_fwd_any_op_ch
  *
- * @brief be_visitor_component_fwd_any_op_ch
- *
- * This is a concrete visitor for forward declared components that
+ * @brief This is a concrete visitor for forward declared components that
  * generates the Any operator declaration.
  */
 class be_visitor_component_fwd_any_op_ch : public be_visitor_decl
 {
 public:
-  /// constructor
-  be_visitor_component_fwd_any_op_ch (be_visitor_context *ctx);
+  explicit be_visitor_component_fwd_any_op_ch (be_visitor_context *ctx);
 
-  /// destructor
-  ~be_visitor_component_fwd_any_op_ch ();
+  ~be_visitor_component_fwd_any_op_ch () override;
+  be_visitor_component_fwd_any_op_ch (be_visitor_component_fwd_any_op_ch const &) = delete;
+  be_visitor_component_fwd_any_op_ch (be_visitor_component_fwd_any_op_ch &&) = delete;
+  be_visitor_component_fwd_any_op_ch &operator= (be_visitor_component_fwd_any_op_ch const &) = delete;
+  be_visitor_component_fwd_any_op_ch &operator= (be_visitor_component_fwd_any_op_ch &&) = delete;
 
   /// visit component_fwd
-  virtual int visit_component_fwd (be_component_fwd *node);
+  int visit_component_fwd (be_component_fwd *node) override;
 };
 
 #endif /* _BE_COMPONENT_FWD_ANY_OP_CH_H_ */

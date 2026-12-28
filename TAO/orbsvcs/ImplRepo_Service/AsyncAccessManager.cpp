@@ -1,5 +1,6 @@
-// -*- C++ -*-
 #include "AsyncAccessManager.h"
+#include <cstdlib>
+#include <cstring>
 #include "ImR_Locator_i.h"
 #include "Locator_Repository.h"
 #include "UpdateableServerInfo.h"
@@ -15,7 +16,7 @@ AsyncAccessManager::AsyncAccessManager (UpdateableServerInfo &info,
   :info_(info),
    manual_start_ (false),
    retries_ (info->start_limit_),
-   remove_on_death_rh_ (0),
+   remove_on_death_rh_ (nullptr),
    locator_ (locator),
    poa_ (locator.root_poa ()),
    rh_list_ (),
@@ -54,7 +55,7 @@ bool
 AsyncAccessManager::is_terminating () const
 {
   return this->status_ == ImplementationRepository::AAM_ACTIVE_TERMINATE ||
-    remove_on_death_rh_ != 0;
+    remove_on_death_rh_ != nullptr;
 }
 
 bool
@@ -71,13 +72,13 @@ AsyncAccessManager::is_running () const
 }
 
 bool
-AsyncAccessManager::has_server (const char *s) const
+AsyncAccessManager::has_server (char const *s) const
 {
-  return ACE_OS::strcmp (this->info_->ping_id (), s) == 0;
+  return std::strcmp (this->info_->ping_id (), s) == 0;
 }
 
 void
-AsyncAccessManager::report (const char* operation) const
+AsyncAccessManager::report (char const *operation) const
 {
   const Server_Info* si = info_.operator->();
   ORBSVCS_DEBUG ((LM_DEBUG,
@@ -142,7 +143,7 @@ AsyncAccessManager::add_interest (ImR_ResponseHandler *rh, bool manual)
     {
       // This is not a leak. The listener registers with
       // the pinger and will delete itself when done.
-      AccessLiveListener *l = 0;
+      AccessLiveListener *l {};
       ACE_NEW (l, AccessLiveListener (this->info_->ping_id(),
                                      this,
                                      this->locator_.pinger()));
@@ -172,9 +173,9 @@ bool
 AsyncAccessManager::force_remove_rh (ImR_ResponseHandler *rh)
 {
   bool busy = true;
-  if (this->remove_on_death_rh_ == 0 || rh == 0)
+  if (this->remove_on_death_rh_ == nullptr || rh == nullptr)
     {
-      if (rh == 0)
+      if (rh == nullptr)
         {
           delete this->remove_on_death_rh_;
         }
@@ -234,11 +235,11 @@ AsyncAccessManager::final_state (bool active)
                           ACE_TEXT ("removing this from map, server <%C> remove_on_death_rh_ <%@>\n"),
                           this, info_->ping_id (), this->remove_on_death_rh_));
         }
-      if (this->remove_on_death_rh_ != 0)
+      if (this->remove_on_death_rh_ != nullptr)
         {
           this->locator_.remove_server_i (this->info_.edit());
           this->remove_on_death_rh_->send_ior("");
-          this->remove_on_death_rh_ = 0;
+          this->remove_on_death_rh_ = nullptr;
         }
       AsyncAccessManager_ptr aam (this);
       this->locator_.remove_aam (aam);
@@ -302,7 +303,7 @@ AsyncAccessManager::notify_waiter (ImR_ResponseHandler *rh)
               }
             }
         }
-      catch (const CORBA::Exception &ex)
+      catch (CORBA::Exception const &ex)
         {
           rh->send_exception (ex._tao_duplicate());
         }
@@ -317,7 +318,7 @@ AsyncAccessManager::notify_waiters ()
       this->report ("notify_waiters");
     }
 
-  for (size_t i = 0; i < this->rh_list_.size(); i++)
+  for (size_t i {}; i < this->rh_list_.size(); i++)
     {
       // Sending the IOR through to the response handler could trigger
       // an exception which we should catch here and log. This way when
@@ -326,12 +327,12 @@ AsyncAccessManager::notify_waiters ()
       try
       {
         ImR_ResponseHandler *rh = this->rh_list_[i];
-        if (rh != 0)
+        if (rh != nullptr)
           {
             this->notify_waiter (rh);
           }
       }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
       {
         if (ImR_Locator_i::debug () > 1)
           {
@@ -353,7 +354,7 @@ AsyncAccessManager::is_final (ImplementationRepository::AAM_Status s)
           s == ImplementationRepository::AAM_RETRIES_EXCEEDED);
 }
 
-const char *
+char const *
 AsyncAccessManager::status_name (ImplementationRepository::AAM_Status s)
 {
   switch (s)
@@ -491,7 +492,7 @@ AsyncAccessManager::server_is_shutting_down ()
 }
 
 void
-AsyncAccessManager::server_is_running (const char *partial_ior,
+AsyncAccessManager::server_is_running (char const *partial_ior,
                                        ImplementationRepository::ServerObject_ptr ref)
 {
   if (ImR_Locator_i::debug () > 4)
@@ -519,7 +520,7 @@ AsyncAccessManager::server_is_running (const char *partial_ior,
       this->final_state ();
     }
 
-  AccessLiveListener *l = 0;
+  AccessLiveListener *l {};
   if (this->info_->is_mode (ImplementationRepository::PER_CLIENT))
     {
       ACE_NEW (l, AccessLiveListener (this->info_->ping_id(),
@@ -632,7 +633,7 @@ AsyncAccessManager::ping_replied (LiveStatus server)
       {
         if (this->status_ == ImplementationRepository::AAM_WAIT_FOR_PING)
           {
-            AccessLiveListener *l = 0;
+            AccessLiveListener *l {};
             ACE_NEW (l, AccessLiveListener (this->info_->ping_id(),
                                             this,
                                             this->locator_.pinger()));
@@ -825,9 +826,6 @@ AsyncAccessManager::_remove_ref ()
     }
 }
 
-//---------------------------------------------------------------------------
-//---------------------------------------------------------------------------
-
 ActivatorReceiver::ActivatorReceiver (AsyncAccessManager *aam,
                                       PortableServer::POA_ptr poa)
   :aam_ (aam->_add_ref ()),
@@ -835,9 +833,7 @@ ActivatorReceiver::ActivatorReceiver (AsyncAccessManager *aam,
 {
 }
 
-ActivatorReceiver::~ActivatorReceiver ()
-{
-}
+ActivatorReceiver::~ActivatorReceiver () = default;
 
 void
 ActivatorReceiver::start_server ()
@@ -875,9 +871,9 @@ ActivatorReceiver::start_server_excep (Messaging::ExceptionHolder *holder)
                           ACE_TEXT ("(%P|%t) ActivatorReceiver(%@)::start_server_excep, reason <%C>\n"),
                           this, ca.reason.in ()));
         }
-      if (ACE_OS::strstr (ca.reason.in(),"pid:") == ca.reason.in())
+      if (std::strstr (ca.reason.in (), "pid:") == ca.reason.in ())
         {
-          int const pid = ACE_OS::atoi (ca.reason.in()+4);
+          int const pid = std::atoi (ca.reason.in () + 4);
           this->aam_->activator_replied_start_running (true, pid);
         }
       else
@@ -885,7 +881,7 @@ ActivatorReceiver::start_server_excep (Messaging::ExceptionHolder *holder)
           this->aam_->activator_replied_start_running (false, 0);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       if (ImR_Locator_i::debug () > 1)
         {
@@ -917,11 +913,7 @@ ActivatorReceiver::kill_server_excep (Messaging::ExceptionHolder * )
 {
 }
 
-
-//---------------------------------------------------------------------------
-//---------------------------------------------------------------------------
-
-AccessLiveListener::AccessLiveListener (const char *server,
+AccessLiveListener::AccessLiveListener (char const *server,
                                         AsyncAccessManager *aam,
                                         LiveCheck &pinger)
   :LiveListener (server),
@@ -933,7 +925,7 @@ AccessLiveListener::AccessLiveListener (const char *server,
 {
 }
 
-AccessLiveListener::AccessLiveListener (const char *server,
+AccessLiveListener::AccessLiveListener (char const *server,
                                         AsyncAccessManager *aam,
                                         LiveCheck &pinger,
                                         ImplementationRepository::ServerObject_ptr ref)
@@ -962,7 +954,7 @@ AccessLiveListener::start ()
     this->pinger_.add_listener (this);
   if (!started)
     {
-      this->aam_ = 0;
+      this->aam_ = nullptr;
     }
   return started;
 }
@@ -981,7 +973,7 @@ AccessLiveListener::status_changed (LiveStatus status)
         {
           this->aam_->ping_replied (status);
         }
-      this->aam_ = 0;
+      this->aam_ = nullptr;
     }
   return true;
 }

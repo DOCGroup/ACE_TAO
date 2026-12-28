@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    vardecl_ss.cpp
+ *  @file vardecl_ss.cpp
  *
- *  Visitor that generates the variable declaration in the skeleton
+ *  @brief Visitor that generates the variable declaration in the skeleton
  *  corresponding to the Argument node
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "argument.h"
 
@@ -23,9 +20,7 @@ be_visitor_args_vardecl_ss::be_visitor_args_vardecl_ss (
 {
 }
 
-be_visitor_args_vardecl_ss::~be_visitor_args_vardecl_ss ()
-{
-}
+be_visitor_args_vardecl_ss::~be_visitor_args_vardecl_ss () = default;
 
 int be_visitor_args_vardecl_ss::visit_argument (
   be_argument *node)
@@ -66,7 +61,7 @@ int be_visitor_args_vardecl_ss::visit_array (
   TAO_OutStream *os = this->ctx_->stream ();
   be_argument *arg =
     dynamic_cast<be_argument*> (this->ctx_->node ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   if (this->ctx_->alias ())
     {
@@ -114,7 +109,7 @@ int be_visitor_args_vardecl_ss::visit_enum (be_enum *node)
   TAO_OutStream *os = this->ctx_->stream ();
   be_argument *arg =
     dynamic_cast<be_argument*> (this->ctx_->node ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   if (this->ctx_->alias ())
     {
@@ -151,7 +146,6 @@ int be_visitor_args_vardecl_ss::visit_interface_fwd (
   return this->emit_common (node);
 }
 
-
 int be_visitor_args_vardecl_ss::visit_valuebox (
   be_valuebox *node)
 {
@@ -176,7 +170,7 @@ int be_visitor_args_vardecl_ss::visit_predefined_type (
   TAO_OutStream *os = this->ctx_->stream ();
   be_argument *arg =
     dynamic_cast<be_argument*> (this->ctx_->node ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   if (this->ctx_->alias ())
     {
@@ -187,7 +181,7 @@ int be_visitor_args_vardecl_ss::visit_predefined_type (
       bt = node;
     }
 
-  AST_PredefinedType::PredefinedType pt = node->pt ();
+  AST_PredefinedType::PredefinedType const pt = node->pt ();
 
   *os << "::" << bt->name ();
 
@@ -220,9 +214,7 @@ int be_visitor_args_vardecl_ss::visit_predefined_type (
         case AST_Argument::dir_IN:
           break;
 
-        // @@@ (JP) This is a hack for VC7, which gets an internal
-        // compiler error if these not initialized.
-        // (02-12-09)
+        // Initialize generated inout and out scalar arguments.
         case AST_Argument::dir_INOUT:
         case AST_Argument::dir_OUT:
           switch (pt)
@@ -260,7 +252,9 @@ int be_visitor_args_vardecl_ss::visit_fixed (be_fixed *)
   be_argument * const arg = dynamic_cast<be_argument*> (this->ctx_->node ());
 
   if (arg == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   *this->ctx_->stream () << "::ACE_CDR::Fixed " << arg->local_name () << ";";
   return 0;
@@ -272,7 +266,7 @@ int be_visitor_args_vardecl_ss::visit_sequence (
   TAO_OutStream *os = this->ctx_->stream ();
   be_argument *arg =
     dynamic_cast<be_argument*> (this->ctx_->node ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   if (this->ctx_->alias ())
     {
@@ -312,7 +306,7 @@ int be_visitor_args_vardecl_ss::visit_string (
     {
     case AST_Argument::dir_IN:
     case AST_Argument::dir_INOUT:
-      if (node->width () == (long) sizeof (char))
+      if (node->width () == sizeof (char))
         {
           *os << "::CORBA::String_var "
               << arg->local_name () << ";";
@@ -325,7 +319,7 @@ int be_visitor_args_vardecl_ss::visit_string (
 
       break;
     case AST_Argument::dir_OUT:
-      if (node->width () == (long )sizeof (char))
+      if (node->width () == sizeof (char))
         {
           *os << "::CORBA::String_var "
               << arg->local_name () << ";";
@@ -375,36 +369,31 @@ int be_visitor_args_vardecl_ss::visit_typedef (
 
 int
 be_visitor_args_vardecl_ss::visit_component (
-    be_component *node
-  )
+    be_component *node)
 {
   return this->visit_interface (node);
 }
 
 int
 be_visitor_args_vardecl_ss::visit_component_fwd (
-    be_component_fwd *node
-  )
+    be_component_fwd *node)
 {
   return this->visit_interface_fwd (node);
 }
 
 int
 be_visitor_args_vardecl_ss::visit_eventtype (
-    be_eventtype *node
-  )
+    be_eventtype *node)
 {
   return this->visit_valuetype (node);
 }
 
 int
 be_visitor_args_vardecl_ss::visit_eventtype_fwd (
-    be_eventtype_fwd *node
-  )
+    be_eventtype_fwd *node)
 {
   return this->visit_valuetype_fwd (node);
 }
-
 
 int
 be_visitor_args_vardecl_ss::emit_common (
@@ -413,7 +402,7 @@ be_visitor_args_vardecl_ss::emit_common (
   TAO_OutStream *os = this->ctx_->stream ();
   be_argument *arg =
     dynamic_cast<be_argument*> (this->ctx_->node ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   if (this->ctx_->alias ())
     {
@@ -442,14 +431,13 @@ be_visitor_args_vardecl_ss::emit_common (
   return 0;
 }
 
-
 int
 be_visitor_args_vardecl_ss::emit_common2 (be_type *node)
 {
   TAO_OutStream *os = this->ctx_->stream ();
   be_argument *arg =
     dynamic_cast<be_argument*> (this->ctx_->node ());
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   if (this->ctx_->alias ())
     {

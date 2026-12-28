@@ -12,20 +12,24 @@ class Foo_i;
 class FooServantList
 {
   public:
-    FooServantList(const ACE_TCHAR* prefix,
+    FooServantList(ACE_TCHAR const *prefix,
                    unsigned num_servants,
                    unsigned num_clients,
                    int      collocated_test,
                    int      servant_to_deactivate,
                    CORBA::ORB_ptr orb);
     ~FooServantList();
+    FooServantList (FooServantList const &) = delete;
+    FooServantList (FooServantList &&) = delete;
+    FooServantList &operator= (FooServantList const &) = delete;
+    FooServantList &operator= (FooServantList &&) = delete;
 
     void create_and_activate(CORBA::ORB_ptr orb,
                              PortableServer::POA_ptr poa);
 
     void client_done();
 
-    ClientTask* collocated_client () const;
+    ClientTask *collocated_client () const;
 
     void deactivate_servant ();
 

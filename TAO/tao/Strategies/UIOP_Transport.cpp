@@ -15,15 +15,13 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+TAO_UIOP_Transport::~TAO_UIOP_Transport () = default;
+
 TAO_UIOP_Transport::TAO_UIOP_Transport (TAO_UIOP_Connection_Handler *handler,
                                         TAO_ORB_Core *orb_core)
   : TAO_Transport (TAO_TAG_UIOP_PROFILE,
                    orb_core)
   , connection_handler_ (handler)
-{
-}
-
-TAO_UIOP_Transport::~TAO_UIOP_Transport ()
 {
 }
 
@@ -42,13 +40,15 @@ TAO_UIOP_Transport::connection_handler_i ()
 ssize_t
 TAO_UIOP_Transport::send (iovec *iov, int iovcnt,
                           size_t &bytes_transferred,
-                          const ACE_Time_Value *max_wait_time)
+                          ACE_Time_Value const *max_wait_time)
 {
   ssize_t const retval =
     this->connection_handler_->peer ().sendv (iov, iovcnt, max_wait_time);
 
   if (retval > 0)
+  {
     bytes_transferred = retval;
+  }
 
   return retval;
 }
@@ -56,9 +56,9 @@ TAO_UIOP_Transport::send (iovec *iov, int iovcnt,
 ssize_t
 TAO_UIOP_Transport::recv (char *buf,
                           size_t len,
-                          const ACE_Time_Value *max_wait_time)
+                          ACE_Time_Value const *max_wait_time)
 {
-  const ssize_t n = this->connection_handler_->peer ().recv (buf,
+  ssize_t const n = this->connection_handler_->peer ().recv (buf,
                                                              len,
                                                              max_wait_time);
 
@@ -78,7 +78,9 @@ TAO_UIOP_Transport::recv (char *buf,
   if (n == -1)
     {
       if (errno == EWOULDBLOCK)
+      {
         return 0;
+      }
 
       return -1;
     }
@@ -103,7 +105,7 @@ TAO_UIOP_Transport::send_request (TAO_Stub *stub,
       return -1;
     }
 
-  if (this->send_message (stream, stub, 0, message_semantics, max_wait_time) == -1)
+  if (this->send_message (stream, stub, nullptr, message_semantics, max_wait_time) == -1)
     {
       return -1;
     }
@@ -131,7 +133,7 @@ TAO_UIOP_Transport::send_message (TAO_OutputCDR &stream,
   // versions seem to need it though.  Leaving it costs little.
 
   // This guarantees to send all data (bytes) or return an error.
-  const ssize_t n = this->send_message_shared (stub,
+  ssize_t const n = this->send_message_shared (stub,
                                                message_semantics,
                                                stream.begin (),
                                                max_wait_time);
@@ -139,10 +141,12 @@ TAO_UIOP_Transport::send_message (TAO_OutputCDR &stream,
   if (n == -1)
     {
       if (TAO_debug_level)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("TAO (%P|%t) closing transport %d after fault %p\n"),
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("TAO (%P|%t) closing transport %B after fault %p\n"),
                     this->id (),
                     ACE_TEXT ("send_message ()\n")));
+        }
 
       return -1;
     }

@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    Supplier_i.cpp
- *
- *  Implementation of the Supplier class.
- *
+ *  @file Supplier_i.cpp
+ *  @brief Implementation of the Supplier class.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "Supplier_i.h"
 #include "tao/debug.h"
@@ -18,7 +14,6 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_fcntl.h"
 
-// Constructor.
 Supplier::Supplier ()
   : ior_ (0),
     use_naming_service_ (1),
@@ -49,18 +44,22 @@ Supplier::read_ior (ACE_TCHAR *filename)
   ACE_HANDLE f_handle = ACE_OS::open (filename, 0);
 
   if (f_handle == ACE_INVALID_HANDLE)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to open %s for reading\n",
-                        filename),
-                        -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to open %s for reading\n",
+                          filename),
+                          -1);
+    }
 
   ACE_Read_Buffer ior_buffer (f_handle);
   char *data = ior_buffer.read ();
 
-  if (data == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to read ior\n"),
-                      -1);
+  if (data == nullptr)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to read ior\n"),
+                        -1);
+    }
 
   this->ior_ = ACE_OS::strdup (ACE_TEXT_CHAR_TO_TCHAR(data));
   ior_buffer.alloc ()->free (data);
@@ -93,10 +92,12 @@ Supplier::parse_args ()
       case 'i':  // Stock market information is got from a file.
         result = this->read_file (get_opts.opt_arg ());
         if (result < 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to read stock information from %s : %p\n",
-                             get_opts.opt_arg ()),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to read stock information from %s : %p\n",
+                               get_opts.opt_arg ()),
+                              -1);
+          }
         break;
 
       case 'k':  // Ior provide on command line
@@ -106,10 +107,12 @@ Supplier::parse_args ()
       case 'f': // Read the IOR from the file.
         result = this->read_ior (get_opts.opt_arg ());
         if (result < 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to read ior from %s : %p\n",
-                             get_opts.opt_arg ()),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to read ior from %s : %p\n",
+                               get_opts.opt_arg ()),
+                              -1);
+          }
         break;
 
       case 's': // Don't use the naming service
@@ -138,7 +141,7 @@ Supplier::parse_args ()
 
 // Give the stock status information to the Notifier.
 int
-Supplier::send_market_status (const char *stock_name, long value)
+Supplier::send_market_status (char const *stock_name, long value)
 {
   try
     {
@@ -146,13 +149,13 @@ Supplier::send_market_status (const char *stock_name, long value)
       this->notifier_->market_status (stock_name,
                                       value);
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const &sysex)
     {
       sysex._tao_print_exception (
         "System Exception : Supplier::send_market_status");
       return -1;
     }
-  catch (const CORBA::UserException& userex)
+  catch (CORBA::UserException const &userex)
     {
       userex._tao_print_exception (
         "User Exception : Supplier::send_market_status");
@@ -179,10 +182,12 @@ Supplier::run ()
                                               period,
                                               period);
   if (timer_id == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "schedule_timer"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "schedule_timer"),
+                        -1);
+    }
 
   // The reactor starts executing in a loop.
   return this->reactor_used ()->run_reactor_event_loop ();
@@ -195,10 +200,12 @@ Supplier::via_naming_service ()
     {
       // Initialization of the naming service.
       if (naming_services_client_.init (orb_.in ()) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize "
-                           "the TAO_Naming_Client.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize "
+                             "the TAO_Naming_Client.\n"),
+                            -1);
+        }
       CosNaming::Name notifier_ref_name (1);
       notifier_ref_name.length (1);
       notifier_ref_name[0].id = CORBA::string_dup ("Notifier");
@@ -211,13 +218,13 @@ Supplier::via_naming_service ()
       this->notifier_ =
         Notifier::_narrow (notifier_obj.in ());
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const &sysex)
     {
       sysex._tao_print_exception (
         "System Exception : Supplier::via_naming_service\n");
       return -1;
     }
-  catch (const CORBA::UserException& userex)
+  catch (CORBA::UserException const &userex)
     {
       userex._tao_print_exception (
         "User Exception : Supplier::via_naming_service\n");
@@ -241,7 +248,9 @@ Supplier::init (int argc, ACE_TCHAR **argv)
 
       // Parse command line and verify parameters.
       if (this->parse_args () == -1)
+      {
         return -1;
+      }
 
       // Create the Timer_Handler.
       ACE_NEW_RETURN (supplier_timer_handler_,
@@ -251,31 +260,37 @@ Supplier::init (int argc, ACE_TCHAR **argv)
                       -1);
 
       if (this->use_naming_service_)
+      {
         return via_naming_service ();
+      }
 
       if (this->ior_ == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%s: no ior specified\n",
-                           this->argv_[0]),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%s: no ior specified\n",
+                             this->argv_[0]),
+                            -1);
+        }
       CORBA::Object_var notifier_object =
         this->orb_->string_to_object (this->ior_);
 
       if (CORBA::is_nil (notifier_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "invalid ior <%s>\n",
-                           this->ior_),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "invalid ior <%s>\n",
+                             this->ior_),
+                            -1);
+        }
       // The downcasting from CORBA::Object_var to Notifier_var is
       // done using the <_narrow> method.
       this->notifier_ = Notifier::_narrow (notifier_object.in ());
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const &sysex)
     {
       sysex._tao_print_exception ("System Exception : Supplier::init");
       return -1;
     }
-  catch (const CORBA::UserException& userex)
+  catch (CORBA::UserException const &userex)
     {
       userex._tao_print_exception ("User Exception : Supplier::init");
       return -1;
@@ -284,7 +299,7 @@ Supplier::init (int argc, ACE_TCHAR **argv)
   return 0;
 }
 
-ACE_Reactor*
+ACE_Reactor *
 Supplier::reactor_used () const
 {
   return ACE_Reactor::instance ();

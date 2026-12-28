@@ -16,11 +16,12 @@
 
 #include "tao/debug.h"
 #include "tao/CDR.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Notify_Method_Request_Lookup::TAO_Notify_Method_Request_Lookup (
-      const TAO_Notify_Event * event,
+      TAO_Notify_Event const * event,
       TAO_Notify_ProxyConsumer * proxy)
   : TAO_Notify_Method_Request_Event (event)
   , proxy_consumer_ (proxy)
@@ -28,22 +29,20 @@ TAO_Notify_Method_Request_Lookup::TAO_Notify_Method_Request_Lookup (
 }
 
 TAO_Notify_Method_Request_Lookup::TAO_Notify_Method_Request_Lookup (
-      const TAO_Notify::Delivery_Request_Ptr& delivery,
+      TAO_Notify::Delivery_Request_Ptr const& delivery,
       TAO_Notify_ProxyConsumer * proxy)
   : TAO_Notify_Method_Request_Event (delivery)
   , proxy_consumer_ (proxy)
 {
 }
 
-TAO_Notify_Method_Request_Lookup::~TAO_Notify_Method_Request_Lookup ()
-{
-}
+TAO_Notify_Method_Request_Lookup::~TAO_Notify_Method_Request_Lookup () = default;
 
 void
 TAO_Notify_Method_Request_Lookup::work (
   TAO_Notify_ProxySupplier* proxy_supplier)
 {
-  if (delivery_request_.get () == 0)
+  if (delivery_request_.get () == nullptr)
   {
     TAO_Notify_Method_Request_Dispatch_No_Copy request (*this, proxy_supplier, true);
     proxy_supplier->deliver (request);
@@ -57,7 +56,9 @@ TAO_Notify_Method_Request_Lookup::work (
 int TAO_Notify_Method_Request_Lookup::execute_i ()
 {
   if (this->proxy_consumer_->has_shutdown ())
-    return 0; // If we were shutdown while waiting in the queue, return with no action.
+    {
+      return 0; // If we were shutdown while waiting in the queue, return with no action.
+    }
 
   TAO_Notify_SupplierAdmin& parent = this->proxy_consumer_->supplier_admin ();
 
@@ -66,26 +67,30 @@ int TAO_Notify_Method_Request_Lookup::execute_i ()
                                                              parent.filter_operator ());
 
   if (TAO_debug_level > 1)
-    ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT("Notify (%P|%t) Proxyconsumer %x filter ")
-                          ACE_TEXT("eval result = %d\n"),
-                          &this->proxy_consumer_ , val));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT("Notify (%P|%t) Proxyconsumer %x filter ")
+                            ACE_TEXT("eval result = %d\n"),
+                            std::addressof (this->proxy_consumer_), val));
+    }
 
   // Filter failed - do nothing.
   if (!val)
+  {
     return 0;
+  }
 
   // The map of subscriptions.
   TAO_Notify_Consumer_Map& map = this->proxy_consumer_->event_manager ().consumer_map ();
 
   TAO_Notify_Consumer_Map::ENTRY* entry = map.find (this->event_->type ());
 
-  TAO_Notify_ProxySupplier_Collection* consumers = 0;
+  TAO_Notify_ProxySupplier_Collection* consumers {};
 
-  if (entry != 0)
+  if (entry != nullptr)
   {
     consumers = entry->collection ();
 
-    if (consumers != 0)
+    if (consumers != nullptr)
       {
         consumers->for_each (this);
       }
@@ -96,7 +101,7 @@ int TAO_Notify_Method_Request_Lookup::execute_i ()
   // Get the default consumers
   consumers = map.broadcast_collection ();
 
-  if (consumers != 0)
+  if (consumers != nullptr)
     {
       consumers->for_each (this);
     }
@@ -112,14 +117,14 @@ TAO_Notify_Method_Request_Lookup::unmarshal (
   TAO_InputCDR & cdr)
 {
   bool ok = true;
-  TAO_Notify_Method_Request_Lookup_Queueable * result = 0;
+  TAO_Notify_Method_Request_Lookup_Queueable * result {};
   CORBA::ULong count;
   if (cdr.read_ulong (count))
   {
     TAO_Notify::IdVec id_path (count);
-    for (size_t nid = 0; ok && nid < count; ++nid)
+    for (size_t nid {}; ok && nid < count; ++nid)
     {
-      TAO_Notify_Object::ID id = 0;
+      TAO_Notify_Object::ID id {};
       if ( cdr.read_long (id))
       {
         id_path.push_back (id);
@@ -135,7 +140,7 @@ TAO_Notify_Method_Request_Lookup::unmarshal (
       TAO_Notify_ProxyConsumer * proxy_consumer = ecf.find_proxy_consumer (
         id_path,
         0);
-      if (proxy_consumer != 0)
+      if (proxy_consumer != nullptr)
       {
         ACE_NEW_NORETURN (result,
           TAO_Notify_Method_Request_Lookup_Queueable (delivery_request, proxy_consumer));
@@ -157,11 +162,8 @@ TAO_Notify_Method_Request_Lookup::unmarshal (
   return result;
 }
 
-
-/****************************************************************/
-
 TAO_Notify_Method_Request_Lookup_Queueable::TAO_Notify_Method_Request_Lookup_Queueable (
-      const TAO_Notify_Event::Ptr& event,
+      TAO_Notify_Event::Ptr const& event,
       TAO_Notify_ProxyConsumer* proxy_consumer)
   : TAO_Notify_Method_Request_Lookup (event.get (), proxy_consumer)
   , TAO_Notify_Method_Request_Queueable (event.get ())
@@ -181,9 +183,7 @@ TAO_Notify_Method_Request_Lookup_Queueable::TAO_Notify_Method_Request_Lookup_Que
 }
 
 
-TAO_Notify_Method_Request_Lookup_Queueable::~TAO_Notify_Method_Request_Lookup_Queueable ()
-{
-}
+TAO_Notify_Method_Request_Lookup_Queueable::~TAO_Notify_Method_Request_Lookup_Queueable () = default;
 
 int
 TAO_Notify_Method_Request_Lookup_Queueable::execute ()
@@ -191,18 +191,14 @@ TAO_Notify_Method_Request_Lookup_Queueable::execute ()
   return this->execute_i ();
 }
 
-/******************************************************************************************************/
-
 TAO_Notify_Method_Request_Lookup_No_Copy::TAO_Notify_Method_Request_Lookup_No_Copy (
-        const TAO_Notify_Event* event,
+        TAO_Notify_Event const* event,
         TAO_Notify_ProxyConsumer* proxy_consumer)
   : TAO_Notify_Method_Request_Lookup (event, proxy_consumer)
 {
 }
 
-TAO_Notify_Method_Request_Lookup_No_Copy::~TAO_Notify_Method_Request_Lookup_No_Copy ()
-{
-}
+TAO_Notify_Method_Request_Lookup_No_Copy::~TAO_Notify_Method_Request_Lookup_No_Copy () = default;
 
 int
 TAO_Notify_Method_Request_Lookup_No_Copy::execute ()

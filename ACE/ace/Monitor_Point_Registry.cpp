@@ -49,7 +49,7 @@ namespace ACE
     }
 
     bool
-    Monitor_Point_Registry::remove (const char* name)
+    Monitor_Point_Registry::remove (char const * name)
     {
       if (name == nullptr)
         {
@@ -64,7 +64,7 @@ namespace ACE
       {
         ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, false);
 
-        ACE_CString name_str (name, nullptr, false);
+        ACE_CString const name_str (name, nullptr, false);
         status = this->map_.unbind (name_str, mp);
       }
 
@@ -107,7 +107,7 @@ namespace ACE
     }
 
     Monitor_Base*
-    Monitor_Point_Registry::get (const ACE_CString& name) const
+    Monitor_Point_Registry::get (ACE_CString const& name) const
     {
       Map::data_type mp = nullptr;
 
@@ -146,7 +146,7 @@ namespace ACE
            i != this->map_.end ();
            i.advance ())
         {
-          Map::ENTRY* entry = nullptr;
+          Map::ENTRY* entry {};
           i.next (entry);
           entry->int_id_->remove_ref ();
         }

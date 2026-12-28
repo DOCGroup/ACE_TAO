@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Default_Thread_Lane_Resources_Manager.h
- *
+ *  @file Default_Thread_Lane_Resources_Manager.h
  *  @author  Irfan Pyarali
  */
-// ===================================================================
 
 #ifndef TAO_DEFAULT_THREAD_LANE_RESOURCES_MANAGER_H
 #define TAO_DEFAULT_THREAD_LANE_RESOURCES_MANAGER_H
@@ -35,39 +30,34 @@ class TAO_Export TAO_Default_Thread_Lane_Resources_Manager
   : public TAO_Thread_Lane_Resources_Manager
 {
 public:
-  /// Constructor.
+  TAO_Default_Thread_Lane_Resources_Manager () = delete;
+  TAO_Default_Thread_Lane_Resources_Manager (TAO_Default_Thread_Lane_Resources_Manager const &) = delete;
+  TAO_Default_Thread_Lane_Resources_Manager &operator= (TAO_Default_Thread_Lane_Resources_Manager const &) = delete;
   TAO_Default_Thread_Lane_Resources_Manager (TAO_ORB_Core &orb_core);
-
-  /// Destructor.
-  ~TAO_Default_Thread_Lane_Resources_Manager ();
+  ~TAO_Default_Thread_Lane_Resources_Manager () override;
 
   /// Finalize resources.
-  void finalize ();
+  void finalize () override;
 
   /// Open default resources.
-  int open_default_resources ();
+  int open_default_resources () override;
 
   /// Shutdown reactor.
-  void shutdown_reactor ();
+  void shutdown_reactor () override;
 
   /// Cleanup transports.
-  virtual void close_all_transports ();
+  void close_all_transports () override;
 
   /// Does @a mprofile belong to us?
-  int is_collocated (const TAO_MProfile &mprofile);
+  int is_collocated (TAO_MProfile const &mprofile) override;
 
   /// @name Accessors
-  // @{
-  TAO_Thread_Lane_Resources &lane_resources ();
+  /// @{
+  TAO_Thread_Lane_Resources &lane_resources () override;
 
-  TAO_Thread_Lane_Resources &default_lane_resources ();
+  TAO_Thread_Lane_Resources &default_lane_resources () override;
 
-  // @}
-
-private:
-  TAO_Default_Thread_Lane_Resources_Manager (TAO_Default_Thread_Lane_Resources_Manager const &);
-  void operator= (TAO_Default_Thread_Lane_Resources_Manager const &);
-
+  /// @}
 protected:
   /// Default lane resources.
   TAO_Thread_Lane_Resources * const lane_resources_;
@@ -85,11 +75,11 @@ class TAO_Export TAO_Default_Thread_Lane_Resources_Manager_Factory
   : public TAO_Thread_Lane_Resources_Manager_Factory
 {
 public:
-  /// Destructor.
-  virtual ~TAO_Default_Thread_Lane_Resources_Manager_Factory ();
+  ~TAO_Default_Thread_Lane_Resources_Manager_Factory () override;
 
   /// Factory method.
-  TAO_Thread_Lane_Resources_Manager *create_thread_lane_resources_manager (TAO_ORB_Core &core);
+  TAO_Thread_Lane_Resources_Manager *create_thread_lane_resources_manager (
+    TAO_ORB_Core &core) override;
 };
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO, TAO_Default_Thread_Lane_Resources_Manager_Factory)

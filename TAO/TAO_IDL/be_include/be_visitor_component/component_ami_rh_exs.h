@@ -1,15 +1,12 @@
-/* -*- c++ -*- */
-//=============================================================================
 /**
- *  @file    component_ami_rh_exs.h
+ *  @file component_ami_rh_exs.h
  *
- *  Concrete visitor for the AMI4CCM component receptacle.
+ *  @brief Concrete visitor for the AMI4CCM component receptacle.
  *  This provides for code generation of the AMI4CCM reply
  *  handler implementation source.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef _BE_COMPONENT_AMI_RH_EXS_H_
 #define _BE_COMPONENT_AMI_RH_EXS_H_
@@ -25,19 +22,23 @@ class be_visitor_component_ami_rh_exs
   : public be_visitor_component_ami_rh_ex_base
 {
 public:
-  be_visitor_component_ami_rh_exs (be_visitor_context *ctx);
-  ~be_visitor_component_ami_rh_exs ();
+  explicit be_visitor_component_ami_rh_exs (be_visitor_context *ctx);
+  ~be_visitor_component_ami_rh_exs () override;
+  be_visitor_component_ami_rh_exs (be_visitor_component_ami_rh_exs const &) = delete;
+  be_visitor_component_ami_rh_exs (be_visitor_component_ami_rh_exs &&) = delete;
+  be_visitor_component_ami_rh_exs &operator= (be_visitor_component_ami_rh_exs const &) = delete;
+  be_visitor_component_ami_rh_exs &operator= (be_visitor_component_ami_rh_exs &&) = delete;
 
-  virtual int visit_uses (be_uses *node);
-  virtual int visit_operation (be_operation *node);
-  virtual int visit_attribute (be_attribute *node);
-  virtual int visit_argument (be_argument *node);
+  int visit_uses (be_uses *node) override;
+  int visit_operation (be_operation *node) override;
+  int visit_attribute (be_attribute *node) override;
+  int visit_argument (be_argument *node) override;
 
 private:
-  virtual void gen_op_body ();
+  void gen_op_body () override;
 
 private:
-  const char *your_code_here_;
+  char const *your_code_here_ {"/* Your code here. */"};
 };
 
 #endif /* _BE_COMPONENT_AMI_RH_EXS_H_ */

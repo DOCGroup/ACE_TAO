@@ -19,8 +19,13 @@
 
 #if defined (ACE_HAS_THREADS)
 
-typedef ACE_Stream<ACE_MT_SYNCH> MT_Stream;
-typedef ACE_Module<ACE_MT_SYNCH> MT_Module;
+using MT_Stream = ACE_Stream<ACE_MT_SYNCH>;
+using MT_Module = ACE_Module<ACE_MT_SYNCH>;
+
+static void end_event_loop_handler (int, siginfo_t *, ucontext_t *)
+{
+  ACE_Reactor::end_event_loop ();
+}
 
 // Handle SIGINT and terminate the entire application.
 
@@ -28,21 +33,29 @@ class Quit_Handler : public ACE_Sig_Adapter
 {
 public:
   Quit_Handler ();
-  virtual int handle_input (ACE_HANDLE fd);
+  Quit_Handler (Quit_Handler const &) = delete;
+  Quit_Handler (Quit_Handler &&) = delete;
+  Quit_Handler &operator= (Quit_Handler const &) = delete;
+  Quit_Handler &operator= (Quit_Handler &&) = delete;
+  int handle_input (ACE_HANDLE fd) override;
 };
 
 Quit_Handler::Quit_Handler ()
-  : ACE_Sig_Adapter (ACE_Sig_Handler_Ex (ACE_Reactor::end_event_loop))
+  : ACE_Sig_Adapter (end_event_loop_handler)
 {
   // Register to trap input from the user.
   if (ACE_Event_Handler::register_stdin_handler (this,
                                                  ACE_Reactor::instance (),
                                                  ACE_Thread_Manager::instance ()) == -1)
-    ACE_ERROR ((LM_ERROR, "%p\n", "register_stdin_handler"));
+    {
+      ACE_ERROR ((LM_ERROR, "%p\n", "register_stdin_handler"));
+    }
   // Register to trap the SIGINT signal.
   else if (ACE_Reactor::instance ()->register_handler
            (SIGINT, this) == -1)
-    ACE_ERROR ((LM_ERROR, "%p\n", "register_handler"));
+    {
+      ACE_ERROR ((LM_ERROR, "%p\n", "register_handler"));
+    }
 }
 
 int
@@ -52,35 +65,41 @@ Quit_Handler::handle_input (ACE_HANDLE)
   ACE_DEBUG ((LM_INFO, " (%t) closing down the test\n"));
   options.print_results ();
 
-  ACE_Reactor::end_event_loop();
+  ACE_Reactor::end_event_loop ();
   return 0;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 consumer (void *)
 {
   ACE_UPIPE_Stream c_stream;
-  ACE_UPIPE_Addr c_addr (ACE_TEXT ("/tmp/conupipe"));
+  ACE_UPIPE_Addr const c_addr (ACE_TEXT ("/tmp/conupipe"));
 
   int verb = options.verbose ();
   int msiz = ACE_Utils::truncate_cast<int> (options.message_size ());
   time_t secs, par1, par2;
-  time_t currsec;
+  time_t currsec {};
 
   if (verb)
+  {
     cout << "consumer starting connect" << endl;
+  }
 
   ACE_UPIPE_Connector con;
 
   if (con.connect (c_stream, c_addr) == -1)
-    ACE_DEBUG ((LM_INFO, " (%t) connect failed\n"));
+    {
+      ACE_DEBUG ((LM_INFO, " (%t) connect failed\n"));
+    }
   else
+  {
     cout << "consumer :we're connected" << endl;
+  }
 
   ACE_Message_Block *mb_p;
 
-  int done = 0;
-  int cnt = 0;
+  int done {};
+  int cnt {};
   ACE_OS::time (&currsec);
 
   par1 = currsec;
@@ -89,7 +108,7 @@ consumer (void *)
     {
       if (mb_p->length () > 1)
         {
-          cnt++;
+          ++cnt;
           if (verb)
             {
               cout << " consumer received message !!!!!! "
@@ -101,20 +120,22 @@ consumer (void *)
           if (verb)
             {
               cout << "consumer got last mb"
-                  << (char) * (mb_p->rd_ptr ()) << endl;
+                  << static_cast<char> (* (mb_p->rd_ptr ())) << endl;
             }
           c_stream.close ();
           done = 1;
         }
     }
 
-    ACE_OS::time (&currsec);
-    par2 = currsec;
+  ACE_OS::time (&currsec);
+  par2 = currsec;
 
-    secs = par2 - par1;
+  secs = par2 - par1;
 
-    if (secs <= 0)
-      secs=1;
+  if (secs <= 0)
+  {
+    secs = 1;
+  }
 
     ACE_DEBUG ((LM_INFO,
                 ACE_TEXT ("consumer got %d messages of size %d ")
@@ -123,14 +144,14 @@ consumer (void *)
 
     ACE_OS::sleep (2);
     cout << "consumer terminating " << endl;
-    return 0;
+    return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 supplier (void *dummy)
 {
   ACE_UPIPE_Stream s_stream;
-  ACE_UPIPE_Addr serv_addr (ACE_TEXT ("/tmp/supupipe"));
+  ACE_UPIPE_Addr const serv_addr (ACE_TEXT ("/tmp/supupipe"));
   ACE_UPIPE_Connector con;
 
   int iter = ACE_Utils::truncate_cast<int> (options.iterations ());
@@ -139,7 +160,9 @@ supplier (void *dummy)
   cout << "supplier starting connect" << endl;
 
   if (con.connect (s_stream, serv_addr) == -1)
+  {
     ACE_DEBUG ((LM_INFO, " (%t) connect failed\n"));
+  }
 
   cout << "supplier : we're connected" << endl;
   int      n;
@@ -149,16 +172,18 @@ supplier (void *dummy)
   while (n < iter)
     {
       mb_p = new ACE_Message_Block (msiz);
-      ACE_OS::strcpy (mb_p->rd_ptr (), (char *) dummy);
+      ACE_OS::strcpy (mb_p->rd_ptr (), static_cast<char const *> (dummy));
       mb_p->length (msiz);
       if (verb)
+      {
         cout << "supplier sending 1 message_block" << endl;
+      }
       if (s_stream.send (mb_p) == -1)
         {
           cout << "supplier send failed" << endl;
-          return (void *) -1;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
-      n++;
+      ++n;
     }
 
   mb_p = new ACE_Message_Block (10);
@@ -170,23 +195,25 @@ supplier (void *dummy)
   if (s_stream.send (mb_p) == -1)
     {
       cout << "supplier send last mb failed" << endl;
-      return (void *) -1;
+      return ACE_THR_FUNC_RETURN_ERROR;
     }
   mb_p = new ACE_Message_Block (10);
   mb_p->length (0);
 
   if (verb)
+  {
     cout << "supplier sending very last message_block" << endl;
+  }
 
   if (s_stream.send (mb_p) == -1)
     {
       cout << "supplier send very last mb failed" << endl;
-      return (void *) -1;
+      return ACE_THR_FUNC_RETURN_ERROR;
     }
 
   ACE_OS::sleep (2);
   cout << "supplier terminating" << endl;
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int
@@ -211,46 +238,59 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                  new Event_Analyzer,
                                  new Event_Analyzer);
   MT_Module *cr = new MT_Module (ACE_TEXT ("Consumer_Router"),
-                                 0, // 0 triggers the creation of a ACE_Thru_Task...
+                                 nullptr, // 0 triggers the creation of a ACE_Thru_Task...
                                  new Consumer_Router (ACE_Thread_Manager::instance ()));
 
   // Push the modules onto the event_server stream.
 
   if (event_server.push (sr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("push (Supplier_Router)")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("push (Supplier_Router)")), -1);
+    }
 
   if (event_server.push (ea) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("push (Event_Analyzer)")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("push (Event_Analyzer)")), -1);
+    }
 
   if (event_server.push (cr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("push (Consumer_Router)")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("push (Consumer_Router)")), -1);
+    }
 
   // Set the high and low water marks appropriately.
 
   int wm = ACE_Utils::truncate_cast<int> (options.low_water_mark ());
 
   if (event_server.control (ACE_IO_Cntl_Msg::SET_LWM, &wm) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("push (setting low watermark)")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("push (setting low watermark)")), -1);
+    }
 
   wm = ACE_Utils::truncate_cast<int> (options.high_water_mark ());
 
   if (event_server.control (ACE_IO_Cntl_Msg::SET_HWM, &wm) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("push (setting high watermark)")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("push (setting high watermark)")), -1);
+    }
 
   // spawn the two threads.
+  static char greeting[] = "hello";
 
-  if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (consumer), (void *) 0,
-                                             THR_NEW_LWP | THR_DETACHED) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("spawn")), 1);
+  if (ACE_Thread_Manager::instance ()->spawn (consumer, nullptr, THR_NEW_LWP | THR_DETACHED) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("spawn")), 1);
+    }
 
-  else if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (supplier), (void *) "hello",
-                                                  THR_NEW_LWP | THR_DETACHED) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("spawn")), 1);
+  else if (ACE_Thread_Manager::instance ()->spawn (supplier, greeting, THR_NEW_LWP | THR_DETACHED) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("spawn")), 1);
+    }
 
   // Perform the main event loop waiting for the user to type ^C or to
   // enter a line on the ACE_STDIN.

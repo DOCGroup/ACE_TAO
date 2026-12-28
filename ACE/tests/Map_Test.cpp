@@ -1,20 +1,18 @@
-
-//=============================================================================
 /**
- *  @file    Map_Test.cpp
+ *  @file Map_Test.cpp
  *
- *   This is a simple test of the <ACE_Map> and illustrates how to
+ *   @brief This is a simple test of the @c ACE_Map and illustrates how to
  *   use the forward and reverse iterators.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
+#include <cstring>
 #include "Map_Test.h"
 #include "ace/Map_T.h"
 #include "ace/Profile_Timer.h"
+#include <memory>
 
 
 #undef THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL
@@ -53,9 +51,7 @@ functionality_test (TEST_MAP &map,
        ++i)
     {
       original_keys[i].size (sizeof i / sizeof (KEY::TYPE));
-      ACE_OS::memcpy (&original_keys[i][0],
-                      &i,
-                      sizeof i);
+      std::memcpy (std::addressof (original_keys[i][0]), &i, sizeof i);
     }
 
   // Make a copy of the keys so that we can compare with the original
@@ -77,13 +73,13 @@ functionality_test (TEST_MAP &map,
   // Forward iteration...
   {
     counter = 0;
-    TEST_MAP::iterator end = map.end ();
+    TEST_MAP::iterator const end = map.end ();
 
     for (TEST_MAP::iterator iter = map.begin ();
          iter != end;
          ++iter, ++counter)
       {
-        TEST_MAP::value_type entry = *iter;
+        TEST_MAP::value_type const entry = *iter;
 
         // Recover original key.
         KEY original_key;
@@ -95,9 +91,7 @@ functionality_test (TEST_MAP &map,
 
         // Obtain value from key.
         VALUE original_value;
-        ACE_OS::memcpy (&original_value,
-                        &original_key[0],
-                        sizeof original_value);
+        std::memcpy (&original_value, std::addressof (original_key[0]), sizeof original_value);
 
         // Debugging info.
         ACE_DEBUG ((LM_DEBUG,
@@ -115,14 +109,14 @@ functionality_test (TEST_MAP &map,
   // Reverse iteration...
   {
     counter = iterations;
-    TEST_MAP::reverse_iterator end = map.rend ();
+    TEST_MAP::reverse_iterator const end = map.rend ();
 
     for (TEST_MAP::reverse_iterator iter = map.rbegin ();
          iter != end;
          ++iter)
       {
         --counter;
-        TEST_MAP::value_type entry = *iter;
+        TEST_MAP::value_type const entry = *iter;
 
         // Recover original key.
         KEY original_key;
@@ -134,9 +128,7 @@ functionality_test (TEST_MAP &map,
 
         // Obtain value from key.
         VALUE original_value;
-        ACE_OS::memcpy (&original_value,
-                        &original_key[0],
-                        sizeof original_value);
+        std::memcpy (&original_value, std::addressof (original_key[0]), sizeof original_value);
 
         // Debugging info.
         ACE_DEBUG ((LM_DEBUG,
@@ -223,7 +215,7 @@ performance_test (void (*ptf) (TEST_MAP &, size_t, KEY *),
                   size_t iterations,
                   KEY *keys,
                   size_t table_size,
-                  const ACE_TCHAR *test_name)
+                  ACE_TCHAR const *test_name)
 {
   ACE_Profile_Timer timer;
   timer.start ();
@@ -264,13 +256,19 @@ run_main (int argc, ACE_TCHAR *argv[])
   size_t functionality_tests = 1;
 
   if (argc > 1)
+  {
     functionality_tests = ACE_OS::atoi (argv[1]);
+  }
 
   if (argc > 2)
+  {
     table_size = ACE_OS::atoi (argv[2]);
+  }
 
   if (argc > 3)
+  {
     iterations = ACE_OS::atoi (argv[3]);
+  }
 
   MAP_MANAGER_ADAPTER map1 (table_size);
   HASH_MAP_MANAGER_ADAPTER map2 (table_size);

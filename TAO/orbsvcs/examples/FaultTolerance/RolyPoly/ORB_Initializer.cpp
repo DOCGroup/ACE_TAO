@@ -22,14 +22,14 @@ ORB_Initializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
 
   // Register replica controller as server request interceptor.
   //
-  TAO_ORBInitInfo* tao_info = dynamic_cast<TAO_ORBInitInfo*> (info);
+  TAO_ORBInitInfo * const tao_info = dynamic_cast<TAO_ORBInitInfo*> (info);
 
-  CORBA::ORB_var orb (tao_info->orb_core ()->orb ());
+  CORBA::ORB_var const orb (tao_info->orb_core ()->orb ());
 
   PortableInterceptor::ServerRequestInterceptor_var interceptor;
 
   {
-    PortableInterceptor::ServerRequestInterceptor *tmp_interceptor = 0;
+    PortableInterceptor::ServerRequestInterceptor *tmp_interceptor {};
 
     ACE_NEW_THROW_EX (tmp_interceptor,
                       ReplicaController (orb.in ()),
@@ -38,7 +38,6 @@ ORB_Initializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
                           TAO::VMCID,
                           ENOMEM),
                       CORBA::COMPLETED_NO));
-
 
     interceptor = tmp_interceptor;
   }

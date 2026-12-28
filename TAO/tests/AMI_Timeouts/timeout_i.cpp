@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    timeout_i.cpp
- *
- *  Implements the timeout CORBA Object and its reply handler.
- *
+ *  @file timeout_i.cpp
+ *  @brief Implements the timeout CORBA Object and its reply handler.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
 
 #include "timeout_i.h"
 #include "ace/OS_NS_unistd.h"
@@ -29,7 +25,7 @@ Timeout_i::sendTimeToWait (CORBA::Long msec)
       //            "Timeout_i::sendTimeToWait: sleeping\n\n"));
 
       ACE_Time_Value tv (0, msec * 1000);
-            ACE_OS::sleep (tv);
+      ACE_OS::sleep (tv);
     }
 }
 
@@ -70,7 +66,7 @@ TimeoutHandler_i::sendTimeToWait_excep (::Messaging::ExceptionHolder *excep_hold
     {
       excep_holder->raise_exception ();
     }
-  catch (const CORBA::TIMEOUT& )
+  catch (CORBA::TIMEOUT const &)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "timeout"));

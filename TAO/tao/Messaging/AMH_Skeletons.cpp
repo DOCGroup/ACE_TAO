@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/Messaging/AMH_Skeletons.h"
 
 #include "tao/AnyTypeCode/TypeCode.h"
@@ -24,13 +23,13 @@
 void
 _is_a_amh_Upcall_Command::execute ()
 {
-  TAO::SArg_Traits< ::ACE_InputCDR::to_boolean>::ret_arg_type retval =
-    TAO::Portable_Server::get_ret_arg< ::ACE_InputCDR::to_boolean> (
+  TAO::SArg_Traits<::ACE_InputCDR::to_boolean>::ret_arg_type retval =
+    TAO::Portable_Server::get_ret_arg<::ACE_InputCDR::to_boolean> (
       this->operation_details_,
       this->args_);
 
-  TAO::SArg_Traits< char *>::in_arg_type arg_1 =
-    TAO::Portable_Server::get_in_arg< char *> (
+  TAO::SArg_Traits<char *>::in_arg_type arg_1 =
+    TAO::Portable_Server::get_in_arg<char *> (
       this->operation_details_,
       this->args_,
       1);
@@ -46,12 +45,12 @@ TAO_AMH_Skeletons::_is_a_amh_skel (TAO_ServerRequest & server_request,
                                   TAO_ServantBase *servant)
 {
 #if TAO_HAS_INTERCEPTORS == 1
-  static ::CORBA::TypeCode_ptr const * const exceptions = 0;
-  static ::CORBA::ULong const nexceptions = 0;
+  static ::CORBA::TypeCode_ptr const * const exceptions {};
+  static ::CORBA::ULong const nexceptions {};
 #endif /* TAO_HAS_INTERCEPTORS */
 
-  TAO::SArg_Traits< ::ACE_InputCDR::to_boolean>::ret_val retval;
-  TAO::SArg_Traits< char *>::in_arg_val _tao_repository_id;
+  TAO::SArg_Traits<::ACE_InputCDR::to_boolean>::ret_val retval;
+  TAO::SArg_Traits<char *>::in_arg_val _tao_repository_id;
 
   TAO::Argument * const args[] =
     {
@@ -80,13 +79,12 @@ TAO_AMH_Skeletons::_is_a_amh_skel (TAO_ServerRequest & server_request,
   server_request.tao_send_reply ();
 }
 
-
 #if (TAO_HAS_MINIMUM_CORBA == 0)
 void
 _non_existent_amh_Upcall_Command::execute ()
 {
-  TAO::SArg_Traits< ::ACE_InputCDR::to_boolean>::ret_arg_type retval =
-    TAO::Portable_Server::get_ret_arg< ::ACE_InputCDR::to_boolean> (
+  TAO::SArg_Traits<::ACE_InputCDR::to_boolean>::ret_arg_type retval =
+    TAO::Portable_Server::get_ret_arg<::ACE_InputCDR::to_boolean> (
       this->operation_details_,
       this->args_);
 
@@ -99,11 +97,11 @@ void TAO_AMH_Skeletons::_non_existent_amh_skel (TAO_ServerRequest & server_reque
                                                 TAO_ServantBase *servant)
 {
 #if TAO_HAS_INTERCEPTORS == 1
-  static ::CORBA::TypeCode_ptr const * const exceptions = 0;
-  static ::CORBA::ULong const nexceptions = 0;
+  static ::CORBA::TypeCode_ptr const * const exceptions {};
+  static ::CORBA::ULong const nexceptions {};
 #endif /* TAO_HAS_INTERCEPTORS */
 
-  TAO::SArg_Traits< ::ACE_InputCDR::to_boolean>::ret_val retval;
+  TAO::SArg_Traits<::ACE_InputCDR::to_boolean>::ret_val retval;
 
   TAO::Argument * const args[] =
     {
@@ -130,7 +128,6 @@ void TAO_AMH_Skeletons::_non_existent_amh_skel (TAO_ServerRequest & server_reque
                          );
   server_request.tao_send_reply ();
 }
-
 
 # if !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
 void
@@ -165,8 +162,8 @@ TAO_AMH_Skeletons::_interface_amh_skel (TAO_ServerRequest & server_request,
 void
 _get_component_amh_Upcall_Command::execute ()
 {
-  TAO::SArg_Traits< ::CORBA::Object>::ret_arg_type retval =
-    TAO::Portable_Server::get_ret_arg< ::CORBA::Object> (
+  TAO::SArg_Traits<::CORBA::Object>::ret_arg_type retval =
+    TAO::Portable_Server::get_ret_arg<::CORBA::Object> (
       this->operation_details_,
       this->args_);
 
@@ -180,11 +177,11 @@ TAO_AMH_Skeletons::_component_amh_skel (TAO_ServerRequest & server_request,
                                         TAO_ServantBase *servant)
 {
 #if TAO_HAS_INTERCEPTORS == 1
-  static ::CORBA::TypeCode_ptr const * const exceptions = 0;
-  static ::CORBA::ULong const nexceptions = 0;
+  static ::CORBA::TypeCode_ptr const * const exceptions {};
+  static ::CORBA::ULong const nexceptions {};
 #endif /* TAO_HAS_INTERCEPTORS */
 
-  TAO::SArg_Traits< ::CORBA::Object>::ret_val retval;
+  TAO::SArg_Traits<::CORBA::Object>::ret_val retval;
 
   TAO::Argument * const args[] =
     {
@@ -212,12 +209,11 @@ TAO_AMH_Skeletons::_component_amh_skel (TAO_ServerRequest & server_request,
 }
 # endif /* !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO) */
 
-
 void
 _repository_id_amh_Upcall_Command::execute ()
 {
-  TAO::SArg_Traits< char *>::ret_arg_type retval =
-    TAO::Portable_Server::get_ret_arg< char *> (
+  TAO::SArg_Traits<char *>::ret_arg_type retval =
+    TAO::Portable_Server::get_ret_arg<char *> (
       this->operation_details_,
       this->args_);
 
@@ -231,11 +227,11 @@ TAO_AMH_Skeletons::_repository_id_amh_skel (TAO_ServerRequest & server_request,
                                             TAO_ServantBase *servant)
 {
 #if TAO_HAS_INTERCEPTORS == 1
-  static ::CORBA::TypeCode_ptr const * const exceptions = 0;
-  static ::CORBA::ULong const nexceptions = 0;
+  static ::CORBA::TypeCode_ptr const * const exceptions {};
+  static ::CORBA::ULong const nexceptions {};
 #endif /* TAO_HAS_INTERCEPTORS */
 
-  TAO::SArg_Traits< char *>::ret_val retval;
+  TAO::SArg_Traits<char *>::ret_val retval;
 
   TAO::Argument * const args[] =
     {
@@ -263,5 +259,4 @@ TAO_AMH_Skeletons::_repository_id_amh_skel (TAO_ServerRequest & server_request,
   server_request.tao_send_reply ();
 }
 #endif /* TAO_HAS_MINIMUM_CORBA */
-
 

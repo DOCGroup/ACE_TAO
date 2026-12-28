@@ -1,13 +1,8 @@
-// -*- C++ -*-
-//=============================================================================
 /**
- *  @file   Iterator.h
- *
+ *  @file Iterator.h
  *  @brief  This file declares ImR's iterator.
- *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef IMR_ITERATOR_H
 #define IMR_ITERATOR_H
@@ -21,7 +16,6 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-
 class ImR_AsyncIterator
   : public POA_ImplementationRepository::AMH_ServerInformationIterator
 {
@@ -29,12 +23,12 @@ public:
   ImR_AsyncIterator (CORBA::ULong start,
                       AsyncListManager *lister);
 
-  virtual void next_n
+  void next_n
   (ImplementationRepository::AMH_ServerInformationIteratorResponseHandler_ptr _tao_rh,
-   CORBA::ULong how_many);
+   CORBA::ULong how_many) override;
 
-  virtual void destroy
-  (ImplementationRepository::AMH_ServerInformationIteratorResponseHandler_ptr _tao_rh);
+  void destroy
+  (ImplementationRepository::AMH_ServerInformationIteratorResponseHandler_ptr _tao_rh) override;
 
 private:
   CORBA::ULong count_;

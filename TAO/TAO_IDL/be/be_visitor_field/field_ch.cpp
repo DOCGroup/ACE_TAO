@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    field_ch.cpp
- *
- *  Visitor generating code for Field node in the client header
- *
+ *  @file field_ch.cpp
+ *  @brief Visitor generating code for Field node in the client header
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "field.h"
 #include "be_visitor_enum/enum_ch.h"
@@ -15,18 +10,12 @@
 #include "be_visitor_map/map_ch.h"
 #include "nr_extern.h"
 
-// **********************************************
-//  Visitor for field in the client header file.
-// **********************************************
-
 be_visitor_field_ch::be_visitor_field_ch (be_visitor_context *ctx)
   : be_visitor_decl (ctx)
 {
 }
 
-be_visitor_field_ch::~be_visitor_field_ch ()
-{
-}
+be_visitor_field_ch::~be_visitor_field_ch () = default;
 
 int
 be_visitor_field_ch::visit_field (be_field *node)
@@ -64,13 +53,11 @@ be_visitor_field_ch::visit_field (be_field *node)
   return 0;
 }
 
-// Visit operations on all possible data types  that a field can be.
-
 int
 be_visitor_field_ch::visit_array (be_array *node)
 {
   TAO_OutStream *os = this->ctx_->stream ();
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   if (this->ctx_->alias ())
     {
@@ -136,7 +123,7 @@ int
 be_visitor_field_ch::visit_enum (be_enum *node)
 {
   TAO_OutStream *os = this->ctx_->stream ();
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   if (this->ctx_->alias ())
     {
@@ -216,12 +203,11 @@ be_visitor_field_ch::visit_valuetype_fwd (be_valuetype_fwd *node)
   return this->emit_common (node);
 }
 
-
 int
 be_visitor_field_ch::emit_common (be_type *node)
 {
   TAO_OutStream *os = this->ctx_->stream ();
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   if (this->ctx_->alias ())
     {
@@ -252,7 +238,7 @@ int
 be_visitor_field_ch::visit_predefined_type (be_predefined_type *node)
 {
   TAO_OutStream *os = this->ctx_->stream ();
-  be_type *bt = nullptr;
+  be_type *bt {};
   be_typedef *td = this->ctx_->alias ();
 
   if (td != nullptr)
@@ -305,7 +291,7 @@ int
 be_visitor_field_ch::visit_sequence (be_sequence *node)
 {
   TAO_OutStream *os = this->ctx_->stream ();
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   if (this->ctx_->alias ())
     {
@@ -347,7 +333,7 @@ be_visitor_field_ch::visit_sequence (be_sequence *node)
       // If we are being reused by valutype, this would get generated
       // in the private section of the OBV_xx class, so we must
       // generate the typedef for that case elsewhere.
-      AST_Decl::NodeType snt =
+      AST_Decl::NodeType const snt =
         this->ctx_->scope ()->decl ()->node_type ();
 
       if (snt != AST_Decl::NT_valuetype && snt != AST_Decl::NT_eventtype)
@@ -357,9 +343,9 @@ be_visitor_field_ch::visit_sequence (be_sequence *node)
 
           TAO_INSERT_COMMENT (os);
 
-          *os << "typedef " << bt->nested_type_name (bs)
-              << " _" << this->ctx_->node ()->local_name ()
-              << "_seq;" << be_nl;
+          *os << "using _" << this->ctx_->node ()->local_name ()
+              << "_seq = " << bt->nested_type_name (bs)
+              << ";" << be_nl;
         }
     }
 
@@ -387,7 +373,7 @@ int
 be_visitor_field_ch::visit_map (be_map *node)
 {
   TAO_OutStream *os = this->ctx_->stream ();
-  be_type *bt = nullptr;
+  be_type *bt {};
   if (this->ctx_->alias ())
     {
       bt = this->ctx_->alias ();
@@ -427,7 +413,7 @@ be_visitor_field_ch::visit_map (be_map *node)
         // If we are being reused by valutype, this would get generated
         // in the private section of the OBV_xx class, so we must
         // generate the typedef for that case elsewhere.
-        AST_Decl::NodeType snt =
+        AST_Decl::NodeType const snt =
           this->ctx_->scope ()->decl ()->node_type ();
 
         if (snt != AST_Decl::NT_valuetype && snt != AST_Decl::NT_eventtype)
@@ -437,9 +423,9 @@ be_visitor_field_ch::visit_map (be_map *node)
 
             TAO_INSERT_COMMENT (os);
 
-            *os << "typedef " << bt->nested_type_name (bs)
-                << " _" << this->ctx_->node ()->local_name ()
-                << "_map;" << be_nl;
+            *os << "using _" << this->ctx_->node ()->local_name ()
+                << "_map = " << bt->nested_type_name (bs)
+                << ";" << be_nl;
           }
     }
 
@@ -467,7 +453,7 @@ be_visitor_field_ch::visit_string (be_string *node)
 {
   TAO_OutStream *os = this->ctx_->stream ();
 
-  if (node->width () == (long) sizeof (char))
+  if (node->width () == sizeof (char))
     {
       *os << "::TAO::String_Manager";
     }
@@ -483,7 +469,7 @@ int
 be_visitor_field_ch::visit_structure (be_structure *node)
 {
   TAO_OutStream *os = this->ctx_->stream ();
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   if (this->ctx_->alias ())
     {
@@ -564,7 +550,7 @@ int
 be_visitor_field_ch::visit_union (be_union *node)
 {
   TAO_OutStream *os = this->ctx_->stream ();
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   if (this->ctx_->alias ())
     {
@@ -623,32 +609,28 @@ be_visitor_field_ch::visit_union_fwd (be_union_fwd *node)
 
 int
 be_visitor_field_ch::visit_component (
-    be_component *node
-  )
+    be_component *node)
 {
   return this->visit_interface (node);
 }
 
 int
 be_visitor_field_ch::visit_component_fwd (
-    be_component_fwd *node
-  )
+    be_component_fwd *node)
 {
   return this->visit_interface_fwd (node);
 }
 
 int
 be_visitor_field_ch::visit_eventtype (
-    be_eventtype *node
-  )
+    be_eventtype *node)
 {
   return this->visit_valuetype (node);
 }
 
 int
 be_visitor_field_ch::visit_eventtype_fwd (
-    be_eventtype_fwd *node
-  )
+    be_eventtype_fwd *node)
 {
   return this->visit_valuetype_fwd (node);
 }

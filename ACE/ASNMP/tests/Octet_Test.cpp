@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Octet_Test.cpp
+ *  @file Octet_Test.cpp
  *
- *  Test all the member functions of the OCTET class. An Object
+ *  @brief Test all the member functions of the OCTET class. An Object
  *  representing an ASN.1 Integer64 SMI OCTET STRING SYNTAX.
  *
  *  @author Michael R. MacFaden <mrm@cisco.com>
  */
-//=============================================================================
-
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 Copyright 1997 Cisco Systems, Inc.
@@ -35,6 +31,7 @@ DAMAGES.
 
 #include "ace/OS_main.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "asnmp/octet.h"
 #include "test_config.h"
 
@@ -76,14 +73,14 @@ DAMAGES.
 
 static void TestOctet()
 {
-  const char *str = "A test of octet strings...!@@#$%^&*()_+|~{}:,./<>?";
+  char const * const str = "A test of octet strings...!@@#$%^&*()_+|~{}:,./<>?";
   OctetStr o1;
   ACE_ASSERT(o1.valid() == 1);
   ACE_ASSERT(o1.length() == 0);
   ACE_ASSERT(o1.data() != (unsigned char *)0);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Octet:o1(\"\") [%s]\n",
     o1.to_string()));
-  o1.set_data((SmiBYTE *)str);
+  o1.set_data(reinterpret_cast<SmiBYTE const *> (str));
   ACE_ASSERT(!ACE_OS::strcmp(str, (char *)o1.data()));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Octet:o1(\"str\") [%s]\n",
     o1.to_string()));
@@ -109,7 +106,7 @@ static void TestOctet()
   OctetStr o5;
   o5 = str;
   ACE_ASSERT(o5.valid() == 1);
-  ACE_ASSERT(o5.length() == ACE_OS::strlen(str));
+  ACE_ASSERT(o5.length() == std::strlen(str));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Octet:o5(\"str\") [%s]\n",
     o5.to_string()));
 
@@ -124,7 +121,7 @@ static void TestOctet()
   o6 = "";
   o6 += str;
   o6 += '#';
-  ACE_ASSERT(o6[0] == (SmiBYTE) 'A');
+  ACE_ASSERT(o6[0] == static_cast<SmiBYTE> ('A'));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Octet:o6(\"str\") [%s]\n",
     o6.to_string()));
 

@@ -12,6 +12,7 @@
 #include "tao/Transport.h"
 #include "tao/Transport_Descriptor_Interface.h"
 #include "ace/Strategies_T.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -22,9 +23,7 @@ TAO::IIOP_SSL_Connector::IIOP_SSL_Connector ()
 {
 }
 
-TAO::IIOP_SSL_Connector::~IIOP_SSL_Connector ()
-{
-}
+TAO::IIOP_SSL_Connector::~IIOP_SSL_Connector () = default;
 
 int
 TAO::IIOP_SSL_Connector::open (TAO_ORB_Core *orb_core)
@@ -33,10 +32,12 @@ TAO::IIOP_SSL_Connector::open (TAO_ORB_Core *orb_core)
 
   // Create our connect strategy
   if (this->create_connect_strategy () == -1)
+  {
     return -1;
+  }
 
   // Our connect creation strategy
-  CONNECT_CREATION_STRATEGY *connect_creation_strategy = 0;
+  CONNECT_CREATION_STRATEGY *connect_creation_strategy {};
 
   ACE_NEW_RETURN (connect_creation_strategy,
                   CONNECT_CREATION_STRATEGY (orb_core->thr_mgr (),
@@ -44,7 +45,7 @@ TAO::IIOP_SSL_Connector::open (TAO_ORB_Core *orb_core)
                   -1);
 
   // Our activation strategy
-  CONNECT_CONCURRENCY_STRATEGY *concurrency_strategy = 0;
+  CONNECT_CONCURRENCY_STRATEGY *concurrency_strategy {};
 
   ACE_NEW_RETURN (concurrency_strategy,
                   CONNECT_CONCURRENCY_STRATEGY (orb_core),
@@ -53,7 +54,7 @@ TAO::IIOP_SSL_Connector::open (TAO_ORB_Core *orb_core)
 
   return this->base_connector_.open (this->orb_core ()->reactor (),
                                      connect_creation_strategy,
-                                     &this->connect_strategy_,
+                                     std::addressof (this->connect_strategy_),
                                      concurrency_strategy);
 }
 
@@ -69,15 +70,19 @@ int
 TAO::IIOP_SSL_Connector::set_validate_endpoint (TAO_Endpoint *endpoint)
 {
   if (endpoint->tag () != IOP::TAG_INTERNET_IOP)
+  {
     return -1;
+  }
 
   TAO_IIOP_Endpoint *iiop_endpoint =
     dynamic_cast<TAO_IIOP_Endpoint *> (endpoint);
 
-  if (iiop_endpoint == 0)
+  if (iiop_endpoint == nullptr)
+  {
     return -1;
+  }
 
-  const ACE_INET_Addr &remote_address = iiop_endpoint->object_addr ();
+  ACE_INET_Addr const &remote_address = iiop_endpoint->object_addr ();
 
   // Verify that the remote ACE_INET_Addr was initialized properly.
   // Failure can occur if hostname lookup failed when initializing the
@@ -111,16 +116,20 @@ TAO::IIOP_SSL_Connector::make_connection (
   TAO_IIOP_Endpoint *iiop_endpoint =
     dynamic_cast<TAO_IIOP_Endpoint *> (desc.endpoint ());
 
-  if (iiop_endpoint == 0)
-    return 0;
+  if (iiop_endpoint == nullptr)
+  {
+    return nullptr;
+  }
 
-  const ACE_INET_Addr &remote_address =
+  ACE_INET_Addr const &remote_address =
     iiop_endpoint->object_addr ();
 
   if (TAO_debug_level > 4)
-    ORBSVCS_DEBUG ((LM_DEBUG,
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("(%P|%t) IIOP_SSL_Connector::connect ")
                 ACE_TEXT ("making a new connection\n")));
+    }
 
   // Get the right synch options
   ACE_Synch_Options synch_options;
@@ -136,8 +145,7 @@ TAO::IIOP_SSL_Connector::make_connection (
       max_wait_time = &tmp_zero;
     }
 
-
-  IIOP_SSL_Connection_Handler *svc_handler = 0;
+  IIOP_SSL_Connection_Handler *svc_handler {};
 
   // Connect.
   int result =
@@ -163,20 +171,22 @@ TAO::IIOP_SSL_Connector::make_connection (
                                                      max_wait_time))
             {
               if (TAO_debug_level > 2)
-                ORBSVCS_ERROR ((LM_ERROR, "TAO (%P|%t) - IIOP_SSL_Connector::"
+                {
+                  ORBSVCS_ERROR ((LM_ERROR, "TAO (%P|%t) - IIOP_SSL_Connector::"
                                       "make_connection, "
                                       "wait for completion failed\n"));
+                }
             }
         }
       else
         {
           // Transport is not usable
-          transport = 0;
+          transport = nullptr;
         }
     }
 
-  // In case of errors transport is zero
-  if (transport == 0)
+  // In case of errors transport is null
+  if (transport == nullptr)
     {
       // Give users a clue to the problem.
       if (TAO_debug_level)
@@ -188,7 +198,7 @@ TAO::IIOP_SSL_Connector::make_connection (
                       "errno"));
         }
 
-      return 0;
+      return nullptr;
     }
 
   if (svc_handler->keep_waiting (this->orb_core ()->leader_follower ()))
@@ -199,11 +209,13 @@ TAO::IIOP_SSL_Connector::make_connection (
   // At this point, the connection has be successfully connected.
   // #REFCOUNT# is one.
   if (TAO_debug_level > 2)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "TAO (%P|%t) - IIOP_SSL_Connector::make_connection, "
-                "new connection to <%s:%d> on Transport[%d]\n",
-                iiop_endpoint->host (), iiop_endpoint->port (),
-                svc_handler->peer ().get_handle ()));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "TAO (%P|%t) - IIOP_SSL_Connector::make_connection, "
+                  "new connection to <%s:%d> on Transport[%H]\n",
+                  iiop_endpoint->host (), iiop_endpoint->port (),
+                  svc_handler->peer ().get_handle ()));
+    }
 
   // Add the handler to Cache
   int retval =
@@ -224,7 +236,7 @@ TAO::IIOP_SSL_Connector::make_connection (
                       "could not add the new connection to cache\n"));
         }
 
-      return 0;
+      return nullptr;
     }
 
   if (transport->is_connected () &&
@@ -240,13 +252,15 @@ TAO::IIOP_SSL_Connector::make_connection (
       (void) transport->close_connection ();
 
       if (TAO_debug_level > 0)
-        ORBSVCS_ERROR ((LM_ERROR,
-                    "TAO (%P|%t) - IIOP_SSL_Connector [%d]::make_connection, "
+        {
+          ORBSVCS_ERROR ((LM_ERROR,
+                    "TAO (%P|%t) - IIOP_SSL_Connector [%B]::make_connection, "
                     "could not register the transport "
                     "in the reactor.\n",
                     transport->id ()));
+        }
 
-      return 0;
+      return nullptr;
     }
 
   svc_handler_auto_ptr.release ();

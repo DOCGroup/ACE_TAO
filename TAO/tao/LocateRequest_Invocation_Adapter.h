@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    LocateRequest_Invocation_Adapter.h
- *
+ *  @file LocateRequest_Invocation_Adapter.h
  *  @author Balachandran Natarajan <bala@dre.vanderbilt.edu>
  */
-//=============================================================================
 #ifndef TAO_LOCATEREQUEST_INVOCATION_ADAPTER_H
 #define TAO_LOCATEREQUEST_INVOCATION_ADAPTER_H
 
@@ -29,8 +24,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace CORBA
 {
   class Object;
-  typedef Object *Object_ptr;
-  typedef TAO_Pseudo_Var_T<Object> Object_var;
+  using Object_ptr = Object *;
+  using Object_var = TAO_Pseudo_Var_T<Object>;
 }
 
 class TAO_Stub;
@@ -56,6 +51,11 @@ namespace TAO
   class LocateRequest_Invocation_Adapter
   {
   public:
+    LocateRequest_Invocation_Adapter () = delete;
+    LocateRequest_Invocation_Adapter (LocateRequest_Invocation_Adapter const &) = delete;
+    LocateRequest_Invocation_Adapter &operator= (LocateRequest_Invocation_Adapter const &) = delete;
+    LocateRequest_Invocation_Adapter (LocateRequest_Invocation_Adapter &&) = delete;
+    LocateRequest_Invocation_Adapter &operator= (LocateRequest_Invocation_Adapter &&) = delete;
     LocateRequest_Invocation_Adapter (CORBA::Object_ptr target);
 
     /// Start the invocation on the target

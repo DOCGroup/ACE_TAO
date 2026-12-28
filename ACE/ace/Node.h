@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file Node.h
- *
  *  @author Doug Schmidt
  */
-//=============================================================================
-
 
 #ifndef ACE_NODE_H
 #define ACE_NODE_H
@@ -40,6 +34,7 @@ template<class T, class C = void>
 class ACE_Node
 {
 public:
+  ACE_Node &operator= (ACE_Node const &) = delete;
   friend class ACE_Unbounded_Queue<T>;
   friend class ACE_Unbounded_Queue_Iterator<T>;
   friend class ACE_Unbounded_Queue_Const_Iterator<T>;
@@ -50,15 +45,15 @@ public:
   friend class ACE_Unbounded_Stack_Iterator<T>;
 
   ~ACE_Node () = default;
+  ACE_Node (ACE_Node &&) = delete;
+  ACE_Node &operator= (ACE_Node &&) = delete;
 
   ACE_ALLOC_HOOK_DECLARE;
 
 private:
-  ACE_Node (const T &i, ACE_Node<T, C> *n);
+  ACE_Node (T const &i, ACE_Node<T, C> *n);
   ACE_Node (ACE_Node<T, C> *n = nullptr, int = 0);
   ACE_Node (const ACE_Node<T, C> &n);
-private:
-  void operator= (const ACE_Node<T, C> &) = delete;
 
 private:
   /// Pointer to next element in the list of ACE_Nodes.

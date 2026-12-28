@@ -23,7 +23,7 @@ namespace TAO
   DII_Invocation_Adapter::DII_Invocation_Adapter (CORBA::Object *target,
                                                   Argument **args,
                                                   int arg_number,
-                                                  const char *operation,
+                                                  char const* operation,
                                                   size_t op_len,
                                                   CORBA::ExceptionList *excp,
                                                   CORBA::Request *r,
@@ -39,7 +39,6 @@ namespace TAO
                           mode)
       , exception_list_ (excp)
       , request_ (r)
-      , ex_data_ (0)
   {
   }
 
@@ -49,7 +48,7 @@ namespace TAO
   }
 
   void
-  DII_Invocation_Adapter::invoke (const TAO::Exception_Data * /*ex_data*/,
+  DII_Invocation_Adapter::invoke (TAO::Exception_Data const* /*ex_data*/,
                                   unsigned long ex_count)
   {
     // Convert DII exception list to a form the invocation can use
@@ -58,9 +57,9 @@ namespace TAO
     ACE_NEW_THROW_EX (this->ex_data_,
                       TAO::Exception_Data[ex_count],
                       CORBA::NO_MEMORY ());
-    for (unsigned long l=0; l<ex_count ;++l)
+    for (unsigned long l {}; l<ex_count ;++l)
     {
-      CORBA::TypeCode_var xtc = this->exception_list_->item (l);
+      CORBA::TypeCode_var const xtc = this->exception_list_->item (l);
       this->ex_data_[l].id = xtc->id ();
       this->ex_data_[l].alloc = nullptr;
 #if TAO_HAS_INTERCEPTORS == 1
@@ -110,7 +109,7 @@ namespace TAO
 
     TAO_Transport* const transport = r.transport ();
 
-    if (!transport)
+    if (transport == nullptr)
       {
         // Way back, we failed to find a profile we could connect to.
         // We've come this far only so we reach the interception points
@@ -127,7 +126,7 @@ namespace TAO
     // forward requested byte order
     synch._tao_byte_order (this->_tao_byte_order ());
 
-    Invocation_Status status = synch.remote_twoway (max_wait_time);
+    Invocation_Status const status = synch.remote_twoway (max_wait_time);
 
     if (status == TAO_INVOKE_RESTART &&
         (synch.reply_status () == GIOP::LOCATION_FORWARD ||
@@ -145,12 +144,11 @@ namespace TAO
     return status;
   }
 
-  //================================================================
   DII_Deferred_Invocation_Adapter::DII_Deferred_Invocation_Adapter (
       CORBA::Object *target,
       Argument **args,
       int arg_number,
-      const char *operation,
+      char const* operation,
       size_t op_len,
       int collocation_opportunity,
       TAO_ORB_Core *oc,
@@ -165,14 +163,14 @@ namespace TAO
                           TAO_TWOWAY_INVOCATION,
                           mode)
       , request_ (req)
-      , rd_ (0)
+      , rd_ (nullptr)
       , orb_core_ (oc)
   {
   }
 
   void
   DII_Deferred_Invocation_Adapter::invoke (
-      const TAO::Exception_Data *ex,
+      TAO::Exception_Data const* ex,
       unsigned long ex_count)
   {
     // New reply dispatcher on the heap, because we will go out of
@@ -181,7 +179,7 @@ namespace TAO
     // to prevent memory leaks. The invoke may encounter errors
     // before being able to handover the dispatcher to the invocation
     // using and managing it.
-    TAO_DII_Deferred_Reply_Dispatcher *new_rd = 0;
+    TAO_DII_Deferred_Reply_Dispatcher *new_rd {};
     ACE_NEW_THROW_EX (new_rd,
         TAO_DII_Deferred_Reply_Dispatcher (this->request_,
                                            this->orb_core_),
@@ -233,7 +231,7 @@ namespace TAO
 
     TAO_Transport* const transport = r.transport ();
 
-    if (!transport)
+    if (transport == nullptr)
       {
         // Way back, we failed to find a profile we could connect to.
         // We've come this far only so we reach the interception points
@@ -271,7 +269,7 @@ namespace TAO
       CORBA::Object *target,
       Argument **args,
       int arg_count,
-      const char *operation,
+      char const* operation,
       int op_len,
       TAO::Invocation_Mode mode)
     : Invocation_Adapter (target,
@@ -302,7 +300,5 @@ namespace TAO
                                                     effective_target,
                                                     strat);
   }
-
-
 } // End namespace TAO
 TAO_END_VERSIONED_NAMESPACE_DECL

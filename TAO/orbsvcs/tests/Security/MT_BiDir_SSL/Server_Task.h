@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #ifndef MT_BIDIR_SERVER_TASK_H
 #define MT_BIDIR_SERVER_TASK_H
 
@@ -22,7 +21,6 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class Server_Task : public ACE_Task_Base
 {
 public:
-  /// Constructor
   Server_Task (Sender_i *s,
                ACE_Manual_Event &event,
                int no_iterations,
@@ -30,7 +28,7 @@ public:
                ACE_Thread_Manager *thr_mgr);
 
   /// Thread entry point
-  int svc ();
+  int svc () override;
 
 private:
   /// The sender object

@@ -4,14 +4,14 @@
 
 const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 int niterations = 5;
-int do_shutdown = 0;
+int do_shutdown {};
 int nthreads = 5;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:n:i:x"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -48,7 +48,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -57,7 +57,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // Get Object Reference using IOR file
       CORBA::Object_var object =
@@ -79,7 +81,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       if (client.activate (THR_NEW_LWP | THR_JOINABLE, nthreads) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
-                         " (%P|%t) Cannot Activate Client Threads\n"),
+                           " (%P|%t) Cannot Activate Client Threads\n"),
                           1);
 
       client.thr_mgr ()->wait ();
@@ -97,12 +99,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       orb->destroy ();
     }
 
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
     }
-
-
   return 0;
 }

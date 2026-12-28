@@ -1,4 +1,3 @@
-// -*- C++ -*-
 // Ossama Othman <ossama@uci.edu>
 
 #include "ace/FILE_Connector.h"
@@ -9,27 +8,29 @@
 #include "ace/OS_NS_string.h"
 
 // Retrieve the data from the server
-int retrieve_data (const char *content_type,
+int retrieve_data (char const *content_type,
                    Web_Server::Content_Iterator_ptr contents);
 
 // Map content type to viewer.
-int external_viewer (const char *content_type,
+int external_viewer (char const *content_type,
                      char *viewer,
                      size_t length);
 
 // Spawn an external viewer
-int spawn_viewer (const char *content_type,
-                  const char *filename);
+int spawn_viewer (char const *content_type,
+                  char const *filename);
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
       if (argc < 2)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Usage: client filename\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Usage: client filename\n")),
+                            -1);
+        }
 
       // Initialize the ORB.
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv, "Mighty ORB");
@@ -75,7 +76,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Get a Content_Iterator
       Web_Server::Content_Iterator_var contents;
       Web_Server::Metadata_Type_var metadata;
-      factory->get_iterator (ACE_TEXT_ALWAYS_CHAR(argv[1]),
+      factory->get_iterator (ACE_TEXT_ALWAYS_CHAR (argv[1]),
                              contents,
                              metadata);
 
@@ -88,20 +89,19 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   metadata->modification_date.in (),
                   metadata->content_type.in ()));
 
-      int result = ::retrieve_data (metadata->content_type.in (),
-                                    contents.in ());
+      int const result = ::retrieve_data (metadata->content_type.in (), contents.in ());
 
       if (result != 0)
+      {
         return -1;
+      }
 
       // Done with the Content_Iterator, so destroy it.
       contents->destroy ();
 
       orb->shutdown (false);
-
-      // orb->destroy ();
     }
-  catch (const Web_Server::Error_Result& exc)
+  catch (Web_Server::Error_Result const& exc)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Caught Web Server exception ")
@@ -109,7 +109,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                          exc.status),
                         -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Caught unexpected exception:"));
 
@@ -122,21 +122,20 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
-int retrieve_data (const char *content_type,
+int retrieve_data (char const *content_type,
                    Web_Server::Content_Iterator_ptr iterator)
 {
   Web_Server::Content_Iterator_var contents =
     Web_Server::Content_Iterator::_duplicate (iterator);
 
   // Create a temporary file where the retrieved data will be stored.
-  ACE_FILE_Addr file_addr (ACE_sap_any_cast (const ACE_FILE_Addr &));
+  ACE_FILE_Addr file_addr (ACE_sap_any_cast (ACE_FILE_Addr const &));
   ACE_FILE_IO file_io;
   ACE_FILE_Connector connector;
 
   if (connector.connect (file_io,
                          file_addr,
-                         0,
+                         nullptr,
                          ACE_Addr::sap_any,
                          0,
                          O_CREAT | O_TRUNC | O_WRONLY,
@@ -149,7 +148,7 @@ int retrieve_data (const char *content_type,
 
   // Retrieve and store chunks of data.
   Web_Server::Chunk_Type_var chunk;
-  CORBA::ULong offset = 0;
+  CORBA::ULong offset {};
   int rc;
 
   for (;;)
@@ -157,7 +156,9 @@ int retrieve_data (const char *content_type,
       rc = contents->next_chunk (offset, chunk);
 
       if (!rc)
+      {
         break;
+      }
 
       // Write the received data to a file.
       if (file_io.send (chunk->get_buffer (),
@@ -172,7 +173,9 @@ int retrieve_data (const char *content_type,
                             -1);
         }
       else
+      {
         offset += chunk->length ();
+      }
     }
 
   // Done writing to the file.
@@ -180,18 +183,22 @@ int retrieve_data (const char *content_type,
 
   // Now spawn a view to display the retrieved data.
   if (::spawn_viewer (content_type,
-                      ACE_TEXT_ALWAYS_CHAR(file_addr.get_path_name ())) != 0)
+                      ACE_TEXT_ALWAYS_CHAR (file_addr.get_path_name ())) != 0)
+  {
     return -1;
+  }
 
   return 0;
 }
 
-int external_viewer (const char *content_type,
+int external_viewer (char const *content_type,
                      char *viewer,
                      size_t length)
 {
-  if (content_type == 0)
+  if (content_type == nullptr)
+  {
     return -1;
+  }
 
   if (ACE_OS::strcasecmp (content_type, "text/html") == 0)
     {
@@ -244,27 +251,31 @@ int external_viewer (const char *content_type,
         ACE_OS::strcpy (viewer, xv);
     }
   else
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Unsupported MIME type: <%s>\n"),
-                       content_type),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Unsupported MIME type: <%s>\n"),
+                         content_type),
+                        -1);
+    }
 
   return 0;
 }
 
 int
-spawn_viewer (const char *content_type,
-              const char *filename)
+spawn_viewer (char const *content_type,
+              char const *filename)
 {
   char viewer[BUFSIZ];
 
   if (::external_viewer (content_type,
                          viewer,
                          sizeof (viewer)) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Problem determining which external ")
-                       ACE_TEXT ("viewer to use.\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Problem determining which external ")
+                         ACE_TEXT ("viewer to use.\n")),
+                        -1);
+    }
 
   // Set up the command line that will be used when spawning the
   // external viewer.
@@ -273,7 +284,7 @@ spawn_viewer (const char *content_type,
                      viewer,
                      filename);
 
-  pid_t result = ACE_Process_Manager::instance ()->spawn (opts);
+  pid_t const result = ACE_Process_Manager::instance ()->spawn (opts);
 
   switch (result)
     {

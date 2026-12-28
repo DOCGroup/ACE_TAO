@@ -1,5 +1,3 @@
-
-
                         CORBA COS Event Service
                         -----------------------
 
@@ -58,7 +56,6 @@ Event Channel based on event types and source ids.
         -p ["sourceID EventTypeID"]
         specifies a pair of sourceid and event type for the Supplier QOS.
 
-
 Running the native COS Event Channel
 ------------------------------------
 
@@ -79,8 +76,6 @@ $TAO_ROOT/docs/cec_options.html
 	-r		Use rebind() to store the object
 			reference in the naming service
 	-x		do not use the naming service
-
-
 
    Note:
    ====

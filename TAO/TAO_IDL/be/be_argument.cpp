@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    be_argument.cpp
+ *  @file be_argument.cpp
  *
- *  Extension of class AST_Argument that provides additional means for C++
+ *  @brief Extension of class AST_Argument that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_argument.h"
 #include "be_type.h"
@@ -52,7 +49,6 @@ be_argument::be_argument (AST_Argument::Direction d,
       idl_global->need_skeleton_includes_ = true;
     }
 }
-
 
 int
 be_argument::accept (be_visitor *visitor)

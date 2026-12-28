@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Bug_3539_Regression_Test.cpp
+ *  @file Bug_3539_Regression_Test.cpp
  *
- *  This test is similar to TSS_Test but it's a bit simpler and it uses
+ *  @brief This test is similar to TSS_Test but it's a bit simpler and it uses
  *  ACE_TSS in a main() thread. It uses TSS_Test_Errno.h.
  *
  *  @author Vladimir Zykov <vz@prismtech.com>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "TSS_Test_Errno.h"
@@ -83,18 +79,20 @@ run_main (int, ACE_TCHAR *[])
   const u_int threads = ACE_MAX_THREADS;
 
   {
-    ObjectWithTSS *o = nullptr;
+    ObjectWithTSS *o {};
     ACE_NEW_RETURN (o, ObjectWithTSS, 1);
-    std::unique_ptr<ObjectWithTSS> owner (o);
+    std::unique_ptr<ObjectWithTSS> const owner (o);
 
     if (ACE_Thread_Manager::instance ()->spawn_n
         (threads,
          ACE_THR_FUNC (worker),
          o,
          THR_BOUND) == -1)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"), ACE_TEXT ("spawn_n")),
-                        1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("%p\n"), ACE_TEXT ("spawn_n")),
+                          1);
+      }
 
     check_tss (o);
 

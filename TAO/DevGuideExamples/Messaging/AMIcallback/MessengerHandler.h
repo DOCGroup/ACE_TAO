@@ -6,21 +6,16 @@
 class  MessengerHandler : public virtual POA_AMI_MessengerHandler
 {
 public:
-  //Constructor
   MessengerHandler (CORBA::ORB_ptr orb);
+  ~MessengerHandler () override;
+  MessengerHandler (MessengerHandler const &) = delete;
+  MessengerHandler (MessengerHandler &&) = delete;
+  MessengerHandler &operator= (MessengerHandler const &) = delete;
+  MessengerHandler &operator= (MessengerHandler &&) = delete;
 
-  //Destructor
-  virtual ~MessengerHandler ();
+  void send_message (CORBA::Boolean ami_return_val, char const *message, CORBA::Long time) override;
 
-virtual void send_message (
-    CORBA::Boolean ami_return_val,
-    const char * message,
-    CORBA::Long time
-  );
-
-virtual void send_message_excep (
-    Messaging::ExceptionHolder * excep_holder
-  );
+  void send_message_excep (Messaging::ExceptionHolder *excep_holder) override;
 
 
   int message_was_sent()
@@ -29,7 +24,7 @@ virtual void send_message_excep (
   }
 
 private:
-  CORBA::Long time_;
+  CORBA::Long time_ {};
   CORBA::ORB_var orb_;
 };
 

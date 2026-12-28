@@ -1,6 +1,5 @@
 #include "Notify_StructuredPushSupplier.h"
 #include "goS.h"
-
 #include "Notify_Test_Client.h"
 
 #include "orbsvcs/CosNotifyChannelAdminS.h"
@@ -17,7 +16,7 @@
 static TAO_Notify_Tests_StructuredPushSupplier* supplier_1 = 0;
 static CORBA::Short order_policy = CosNotification::FifoOrder;
 static int num_events = 30;
-static const ACE_TCHAR *ior_output_file = ACE_TEXT ("supplier.ior");
+static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");
 
 class sig_i : public POA_sig
 {
@@ -27,18 +26,22 @@ public:
     , started_(false)
   {
   }
+  sig_i (sig_i const&) = delete;
+  sig_i (sig_i&&) = delete;
+  sig_i& operator= (sig_i const&) = delete;
+  sig_i& operator= (sig_i&&) = delete;
 
-  void go ()
+  void go () override
   {
     started_ = true;
   }
 
-  void done ()
+  void done () override
   {
     started_ = false;
   }
 
-  void wait_for_startup()
+  void wait_for_startup ()
   {
     while (! started_) {
       ACE_Time_Value tv(0, 100 * 1000); // 100ms
@@ -46,7 +49,7 @@ public:
     }
   }
 
-  void wait_for_completion()
+  void wait_for_completion ()
   {
     while (started_) {
       ACE_Time_Value tv(0, 100 * 1000); // 100ms
@@ -56,20 +59,20 @@ public:
 
 private:
   CORBA::ORB_ptr orb_;
-  bool started_;
+  bool started_ {};
 };
 
 class Supplier_Client : public Notify_Test_Client
 {
 public:
-  virtual int parse_args (int argc, ACE_TCHAR *argv[]);
+  int parse_args (int argc, ACE_TCHAR* argv[]) override;
 };
 
 
 int
-Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
+Supplier_Client::parse_args (int argc, ACE_TCHAR* argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:e:d:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:e:d:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -121,7 +124,7 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
         "-o <iorfile> -e <# of events> "
         "-d <fifo|priority|deadline>"
         "\n",
-        argv [0]),
+        argv[0]),
         -1);
   }
 
@@ -129,44 +132,35 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 static CosNotifyChannelAdmin::SupplierAdmin_ptr
 create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 {
-  CosNotifyChannelAdmin::AdminID adminid = 0;
+  CosNotifyChannelAdmin::AdminID adminid {};
   CosNotifyChannelAdmin::SupplierAdmin_var admin =
-    ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP,
-    adminid);
-
-
+    ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP, adminid);
   return CosNotifyChannelAdmin::SupplierAdmin::_duplicate (admin.in ());
 }
-
 
 static void
 SendEvent (int id)
 {
-  CosNotification::StructuredEvent event;
-
+  CosNotification::StructuredEvent event {};
   event.header.fixed_header.event_type.domain_name = CORBA::string_dup ("a");
   event.header.fixed_header.event_type.type_name = CORBA::string_dup ("b");
   event.header.fixed_header.event_name = CORBA::string_dup ("test");
-
   event.header.variable_header.length (3);
   event.header.variable_header[0].name = CORBA::string_dup ("id");
-  event.header.variable_header[0].value <<= (CORBA::Long) id;
-  event.header.variable_header[1].name =
-    CORBA::string_dup (CosNotification::Priority);
-  event.header.variable_header[1].value <<= (CORBA::Short) id;
-  event.header.variable_header[2].name =
-    CORBA::string_dup (CosNotification::Timeout);
-  event.header.variable_header[2].value <<= (TimeBase::TimeT) (num_events - id);
+  event.header.variable_header[0].value <<= static_cast<CORBA::Long> (id);
+  event.header.variable_header[1].name = CORBA::string_dup (CosNotification::Priority);
+  event.header.variable_header[1].value <<= static_cast<CORBA::Short> (id);
+  event.header.variable_header[2].name = CORBA::string_dup (CosNotification::Timeout);
+  event.header.variable_header[2].value <<= static_cast<TimeBase::TimeT> (num_events - id);
 
   try
   {
     supplier_1->send_event (event);
   }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
   {
     e._tao_print_exception ("Error: ");
   }
@@ -186,18 +180,17 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
   supplier_1->connect (admin);
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
   std::unique_ptr<sig_i> sig_impl;
   try
   {
     Supplier_Client client;
-    int status = client.init (argc, argv);
+    int const status = client.init (argc, argv);
     ACE_UNUSED_ARG(status);
     ACE_ASSERT(status == 0);
 
-    CosNotifyChannelAdmin::EventChannel_var ec =
-      client.create_event_channel ("MyEventChannel", 0);
+    CosNotifyChannelAdmin::EventChannel_var const ec = client.create_event_channel ("MyEventChannel", 0);
 
     CosNotification::QoSProperties qos (1);
     qos.length (1);
@@ -215,29 +208,29 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     if (ior_output_file != 0)
     {
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+        ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+      if (!output_file)
         ACE_ERROR_RETURN ((LM_ERROR,
         "Cannot open output file %s for "
         "writing IOR: %C",
         ior_output_file,
         ior.in ()),
         1);
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
     }
 
     CosNotifyChannelAdmin::SupplierAdmin_var admin =
       create_supplieradmin (ec.in ());
-    ACE_ASSERT(!CORBA::is_nil (admin.in ()));
+    ACE_ASSERT (!CORBA::is_nil (admin.in ()));
     create_suppliers (admin.in (), client.root_poa ());
 
     sig_impl->wait_for_startup();
 
     ACE_DEBUG((LM_DEBUG, "1 supplier sending %d events...\n", num_events));
-    for (int i = 0; i < num_events; ++i)
+    for (int i {}; i < num_events; ++i)
     {
-      ACE_DEBUG((LM_DEBUG, "+"));
+      ACE_DEBUG ((LM_DEBUG, "+"));
       SendEvent (i);
     }
     ACE_DEBUG((LM_DEBUG, "\nSupplier sent %d events.\n", num_events));
@@ -248,7 +241,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     supplier_1->disconnect();
 
-    ec->destroy();
+    ec->destroy ();
 
     return 0;
   }

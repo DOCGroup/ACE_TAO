@@ -16,27 +16,21 @@
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
 
-MFC_Log::MFC_Log ()
-{
-}
+MFC_Log::MFC_Log () = default;
 
 void
 MFC_Log::log (ACE_Log_Record& log_record)
 {
   unsigned long priority = log_record.type();
-  ACE_TCHAR Message[512];
+  ACE_TCHAR Message[512] {};
 
   ACE_OS::sprintf (Message,
                    ACE_TEXT ("%d.%03ld %s"),
                    log_record.time_stamp().sec(),
                    log_record.time_stamp().usec()/ 1000,
-                   log_record.msg_data());
+                   log_record.msg_data ());
 
 #if defined (ACE_WIN32)
-  ACE_TEXT_OutputDebugString(Message);
+  ACE_TEXT_OutputDebugString (Message);
 #endif /* ACE_WIN32 */
-}
-
-MFC_Log::~MFC_Log ()
-{
 }

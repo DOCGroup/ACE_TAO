@@ -1,4 +1,3 @@
-/* -*- c++ -*- */
 #ifndef JAWS_HTTP_STATES_H
 #define JAWS_HTTP_STATES_H
 
@@ -14,7 +13,7 @@ public:                                                          \
                                                                  \
   int service (JAWS_Event_Completer *, JAWS_HTTP_Data *);        \
                                                                  \
-  JAWS_Protocol_State * transition ( const JAWS_Event_Result &   \
+  JAWS_Protocol_State * transition ( JAWS_Event_Result const &   \
                                    , JAWS_HTTP_Data *            \
                                    , void *                      \
                                    );                            \
@@ -27,13 +26,13 @@ public:                                                          \
                                                                  \
 private:                                                         \
                                                                  \
-  int service (JAWS_Event_Completer *ec, void *d)                \
+  int service (JAWS_Event_Completer *ec, void *d) override                \
   {                                                              \
     JAWS_HTTP_Data *hd = static_cast<JAWS_HTTP_Data *> (d);  \
     return this->service (ec, hd);                               \
   }                                                              \
                                                                  \
-  JAWS_Protocol_State * transition ( const JAWS_Event_Result &r  \
+  JAWS_Protocol_State * transition ( JAWS_Event_Result const &r  \
                                    , void d*                     \
                                    , void a*                     \
                                    )                             \

@@ -12,7 +12,7 @@ const ACE_TCHAR *shutdown_ior_output_file = ACE_TEXT("");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:s:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:s:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -39,16 +39,17 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
-    CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
+    {
       return 1;
+    }
 
     CORBA::Object_var poa_object =  orb->resolve_initial_references ("RootPOA");
     PortableServer::POA_var rootPOA =  PortableServer::POA::_narrow (poa_object.in ());
@@ -106,7 +107,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         // Put the object reference as an IOR string
         ofstream out(ACE_TEXT_ALWAYS_CHAR (shutdown_ior_output_file));
         CORBA::String_var ior = orb->object_to_string (myhello.in ());
-        out  << ior.in();
+        out << ior.in ();
         // save the reference into a file
         out.close();
     }
@@ -126,7 +127,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         // Put the object reference as an IOR string
         ofstream out(ACE_TEXT_ALWAYS_CHAR (ior_output_file));
         CORBA::String_var ior = orb->object_to_string (myhello.in ());
-        out  << ior.in();
+        out << ior.in ();
         // save the reference into a file
         out.close();
     }

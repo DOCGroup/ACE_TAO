@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   Connection_Timeout_Policy_i.h
- *
+ *  @file Connection_Timeout_Policy_i.h
  *  @author Balachandran Natarajan (bala@cs.wustl.edu)
  */
-//=============================================================================
 
 #ifndef TAO_CONNECTION_TIMEOUT_POLICY_I_H
 #define TAO_CONNECTION_TIMEOUT_POLICY_I_H
@@ -27,12 +22,11 @@
 #pragma warning(disable:4250)
 #endif /* _MSC_VER */
 
-
 #if (TAO_HAS_CONNECTION_TIMEOUT_POLICY == 1)
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-/*
+/**
  * @class TAO_ConnectionTimeoutPolicy
  *
  * @brief TAO::ConnectionTimeoutPolicy implementation
@@ -45,11 +39,12 @@ class TAO_ConnectionTimeoutPolicy
     public ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
-  TAO_ConnectionTimeoutPolicy (const TimeBase::TimeT& relative_expiry);
-
-  /// Copy constructor.
-  TAO_ConnectionTimeoutPolicy (const TAO_ConnectionTimeoutPolicy &rhs);
+  TAO_ConnectionTimeoutPolicy () = delete;
+  explicit TAO_ConnectionTimeoutPolicy (TimeBase::TimeT const &relative_expiry);
+  TAO_ConnectionTimeoutPolicy (TAO_ConnectionTimeoutPolicy const &rhs);
+  TAO_ConnectionTimeoutPolicy &operator= (TAO_ConnectionTimeoutPolicy const &) = delete;
+  TAO_ConnectionTimeoutPolicy (TAO_ConnectionTimeoutPolicy &&) = delete;
+  TAO_ConnectionTimeoutPolicy &operator= (TAO_ConnectionTimeoutPolicy &&) = delete;
 
   /// Implement the timeout hook, this is set in the ORB_Core at
   /// initialization time.
@@ -60,25 +55,24 @@ public:
 
   /// Helper method for the implementation of
   /// CORBA::ORB::create_policy.
-  static CORBA::Policy_ptr create (const CORBA::Any& val);
+  static CORBA::Policy_ptr create (CORBA::Any const &val);
 
-  /// Returns a copy of <this>.
+  /// Returns a copy of this object.
   virtual TAO_ConnectionTimeoutPolicy *clone () const;
 
-  // = The TAO::ConnectionTinoutPolicy methods
-  virtual TimeBase::TimeT relative_expiry ();
+  TimeBase::TimeT relative_expiry () override;
 
-  virtual CORBA::PolicyType policy_type ();
+  CORBA::PolicyType policy_type () override;
 
-  virtual CORBA::Policy_ptr copy ();
+  CORBA::Policy_ptr copy () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
   /// Change the CORBA representation to the ACE representation.
   void set_time_value (ACE_Time_Value &time_value);
 
   /// Return the cached policy type for this policy.
-  virtual TAO_Cached_Policy_Type _tao_cached_type () const;
+  TAO_Cached_Policy_Type _tao_cached_type () const override;
 
 private:
   /// The attribute

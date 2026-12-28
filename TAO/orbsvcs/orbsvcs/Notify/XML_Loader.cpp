@@ -1,4 +1,6 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstdlib>
+#include <cstring>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Notify/XML_Loader.h"
 #include "orbsvcs/Notify/Topology_Object.h"
@@ -21,7 +23,7 @@ using namespace TAO_Notify;
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_Notify {
-  extern const char TOPOLOGY_ID_NAME[];
+  extern char const TOPOLOGY_ID_NAME[];
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL
@@ -29,15 +31,14 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 namespace {
   CORBA::Long makeNVPList (NVPList& nvp, ACEXML_Attributes* attrs)
   {
-    CORBA::Long id = 0;
-    for (size_t i = 0; i < attrs->getLength (); ++i)
+    CORBA::Long id {};
+    for (size_t i {}; i < attrs->getLength (); ++i)
     {
       ACE_CString name = ACE_TEXT_ALWAYS_CHAR(attrs->getQName (i));
       ACE_CString value = ACE_TEXT_ALWAYS_CHAR(attrs->getValue (i));
-      if (ACE_OS::strcmp (name.c_str (),
-                          TAO_VERSIONED_NAMESPACE_NAME::TAO_Notify::TOPOLOGY_ID_NAME) == 0)
+      if (std::strcmp (name.c_str (), TAO_VERSIONED_NAMESPACE_NAME::TAO_Notify::TOPOLOGY_ID_NAME) == 0)
       {
-        id = ACE_OS::atoi (value.c_str ());
+        id = std::atoi (value.c_str ());
       }
       nvp.push_back (NVP (name.c_str (), value.c_str ()));
     }
@@ -49,19 +50,14 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_Notify
 {
-  XML_Loader::XML_Loader ()
-    : live_ (false)
-  {
-  }
+  XML_Loader::XML_Loader () = default;
 
-  XML_Loader::~XML_Loader ()
-  {
-  }
+  XML_Loader::~XML_Loader () = default;
 
   bool
-  XML_Loader::open (const ACE_TString & base_name)
+  XML_Loader::open (ACE_TString const &base_name)
   {
-    bool result = false;
+    bool result {};
 
     // if *.xml exists, use it
     // if it does not exist then
@@ -96,7 +92,7 @@ namespace TAO_Notify
         {
           parser.parse (&input);
         }
-        catch (const ACEXML_Exception& ex)
+        catch (ACEXML_Exception const &ex)
         {
           // The only way to find out what it is, it to let it print itself, so...
           ORBSVCS_ERROR ((LM_ERROR, "Unable to load \"%s\".\n Will try backup file.\n", this->file_name_.c_str ()));
@@ -124,7 +120,7 @@ namespace TAO_Notify
   void
   XML_Loader::load (Topology_Object *root)
   {
-    ACE_ASSERT (root != 0);
+    ACE_ASSERT (root != nullptr);
     this->live_ = true;
 
     std::unique_ptr<ACEXML_FileCharStream> fstm (new ACEXML_FileCharStream);
@@ -147,10 +143,10 @@ namespace TAO_Notify
         object_stack_.push (root);
         parser.parse (&input);
         ACE_ASSERT (object_stack_.size () == 1);
-        Topology_Object* cur = 0;
+        Topology_Object* cur = nullptr;
         object_stack_.pop (cur);
       }
-      catch (const ACEXML_Exception& ex)
+      catch (ACEXML_Exception const &ex)
       {
         // The only way to find out what it is, it to let it print itself, so...
         ORBSVCS_ERROR ((LM_ERROR, "Unable to load \"%s\".\n", this->file_name_.c_str ()));
@@ -166,17 +162,17 @@ namespace TAO_Notify
   }
 
   void
-  XML_Loader::startElement (const ACEXML_Char*,
-    const ACEXML_Char*,
-    const ACEXML_Char* name,
+  XML_Loader::startElement (ACEXML_Char const *,
+    ACEXML_Char const *,
+    ACEXML_Char const *name,
     ACEXML_Attributes* xml_attrs)
   {
-    ACE_ASSERT (name != 0);
-    ACE_ASSERT (xml_attrs != 0);
+    ACE_ASSERT (name != nullptr);
+    ACE_ASSERT (xml_attrs != nullptr);
     if (this->live_)
     {
       ACE_ASSERT (object_stack_.size () > 0);
-      Topology_Object* cur = 0;
+      Topology_Object* cur = nullptr;
       if (object_stack_.top (cur) == 0)
       {
         try
@@ -184,14 +180,17 @@ namespace TAO_Notify
           NVPList attrs;
           CORBA::Long id = makeNVPList (attrs, xml_attrs);
 
-          if (DEBUG_LEVEL > 5) ORBSVCS_DEBUG ((LM_INFO,
-            ACE_TEXT("(%P|%t) XML_Loader: Element %s\n"),
-            name
-            ));
+          if (DEBUG_LEVEL > 5)
+            {
+              ORBSVCS_DEBUG ((LM_INFO,
+                ACE_TEXT("(%P|%t) XML_Loader: Element %s\n"),
+                name
+                ));
+            }
 
           ACE_CString cname (ACE_TEXT_ALWAYS_CHAR(name));
           Topology_Object* next = cur->load_child (cname, id, attrs);
-          ACE_ASSERT(next != 0);
+          ACE_ASSERT(next != nullptr);
           object_stack_.push (next);
         }
         catch (const CORBA::Exception& ex)
@@ -203,9 +202,7 @@ namespace TAO_Notify
   }
 
   void
-  XML_Loader::endElement (const ACEXML_Char*,
-    const ACEXML_Char*,
-    const ACEXML_Char* name)
+  XML_Loader::endElement (ACEXML_Char const *, ACEXML_Char const *, ACEXML_Char const *name)
   {
     ACE_UNUSED_ARG (name);
     if (this->live_)
@@ -217,11 +214,10 @@ namespace TAO_Notify
                       ACE_TEXT("(%P|%t) XML_Loader: End Element %s\n"),
                       name));
         }
-      Topology_Object* cur = 0;
+      Topology_Object* cur = nullptr;
       object_stack_.pop (cur);
     }
   }
-
 } /* namespace TAO_Notify */
 
 TAO_END_VERSIONED_NAMESPACE_DECL

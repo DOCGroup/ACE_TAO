@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "Service_Config_DLL.h"
 #include "ace/Service_Config.h"
 #include "ace/OS_NS_stdio.h"
@@ -7,18 +6,20 @@
 static ACE_THR_FUNC_RETURN
 invoke_service_config (void *arg)
 {
-  const ACE_TCHAR *directive = reinterpret_cast<const ACE_TCHAR *> (arg);
+  ACE_TCHAR const * const directive = reinterpret_cast<ACE_TCHAR const *> (arg);
 
 
   // Process a Service Configurator directive in the current thread.
   if (ACE_Service_Config::process_directive (directive) != 0)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) Service_Config_DLL::svc() - ")
-                ACE_TEXT ("process_directive() failed for:\n")
-                ACE_TEXT ("\"%s\"\n"),
-                directive));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) Service_Config_DLL::svc() - ")
+                  ACE_TEXT ("process_directive() failed for:\n")
+                  ACE_TEXT ("\"%s\"\n"),
+                  directive));
+    }
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 Service_Config_DLL::Service_Config_DLL ()
@@ -57,11 +58,13 @@ Service_Config_DLL::init (int argc, ACE_TCHAR *argv[])
                        argv[1]);
 
       if (ACE_Service_Config::process_directive (this->directive_[0]) != 0)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) Service_Config_DLL::init() - ")
-                    ACE_TEXT ("process_directive() failed for:\n")
-                    ACE_TEXT ("\"%s\"\n"),
-                    this->directive_[0]));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) Service_Config_DLL::init() - ")
+                      ACE_TEXT ("process_directive() failed for:\n")
+                      ACE_TEXT ("\"%s\"\n"),
+                      this->directive_[0]));
+        }
 
 #if defined (ACE_HAS_THREADS)
 
@@ -71,7 +74,6 @@ Service_Config_DLL::init (int argc, ACE_TCHAR *argv[])
       return this->activate ();
 
 #endif  /* ACE_HAS_THREADS */
-
     }
   else if (argc == 1)
     {
@@ -113,8 +115,6 @@ Service_Config_DLL::svc ()
 // The same class (Service_Config_DLL) is used to implement each of the
 // Service Objects whose service descriptors are defined below.
 
-// -----------------------------------------------------------------
-
 ACE_STATIC_SVC_DEFINE (Test_Object_1,
                        ACE_TEXT ("Test_Object_1"),
                        ACE_SVC_OBJ_T,
@@ -122,8 +122,6 @@ ACE_STATIC_SVC_DEFINE (Test_Object_1,
                        ACE_Service_Type::DELETE_THIS
                        | ACE_Service_Type::DELETE_OBJ,
                        0)
-
-// -----------------------------------------------------------------
 
 ACE_STATIC_SVC_DEFINE (Test_Object_2,
                        ACE_TEXT ("Test_Object_2"),
@@ -133,8 +131,6 @@ ACE_STATIC_SVC_DEFINE (Test_Object_2,
                        | ACE_Service_Type::DELETE_OBJ,
                        0)
 
-// -----------------------------------------------------------------
-
 ACE_STATIC_SVC_DEFINE (Test_Object_3,
                        ACE_TEXT ("Test_Object_3"),
                        ACE_SVC_OBJ_T,
@@ -142,8 +138,6 @@ ACE_STATIC_SVC_DEFINE (Test_Object_3,
                        ACE_Service_Type::DELETE_THIS
                        | ACE_Service_Type::DELETE_OBJ,
                        0)
-
-// -----------------------------------------------------------------
 
 ACE_STATIC_SVC_DEFINE (Test_Object_4,
                        ACE_TEXT ("Test_Object_4"),
@@ -153,8 +147,6 @@ ACE_STATIC_SVC_DEFINE (Test_Object_4,
                        | ACE_Service_Type::DELETE_OBJ,
                        0)
 
-// -----------------------------------------------------------------
-
 ACE_STATIC_SVC_DEFINE (Test_Object_5,
                        ACE_TEXT ("Test_Object_5"),
                        ACE_SVC_OBJ_T,
@@ -162,8 +154,6 @@ ACE_STATIC_SVC_DEFINE (Test_Object_5,
                        ACE_Service_Type::DELETE_THIS
                        | ACE_Service_Type::DELETE_OBJ,
                        0)
-
-// -----------------------------------------------------------------
 
 ACE_STATIC_SVC_DEFINE (Test_Object_6,
                        ACE_TEXT ("Test_Object_6"),
@@ -173,8 +163,6 @@ ACE_STATIC_SVC_DEFINE (Test_Object_6,
                        | ACE_Service_Type::DELETE_OBJ,
                        0)
 
-// -----------------------------------------------------------------
-
 ACE_STATIC_SVC_DEFINE (Final_Object,
                        ACE_TEXT ("Final_Object"),
                        ACE_SVC_OBJ_T,
@@ -183,9 +171,6 @@ ACE_STATIC_SVC_DEFINE (Final_Object,
                        | ACE_Service_Type::DELETE_OBJ,
                        0)
 
-// -----------------------------------------------------------------
-
 // Same factory is used for all service descriptors defined above.
 ACE_FACTORY_DEFINE (Service_Config_DLL, Service_Config_DLL)
-
 

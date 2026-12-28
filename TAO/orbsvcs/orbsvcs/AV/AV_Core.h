@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   AV_Core.h
- *
+ *  @file AV_Core.h
  *  @author Nagarajan Surendran <naga@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_AV_CORE_H
 #define TAO_AV_CORE_H
@@ -38,15 +33,16 @@ class TAO_AV_Transport_Factory;
 class TAO_AV_Flow_Protocol_Item;
 class TAO_AV_Flow_Protocol_Factory;
 
-typedef ACE_Unbounded_Set <TAO_FlowSpec_Entry*> TAO_AV_FlowSpecSet;
-typedef ACE_Unbounded_Set_Iterator <TAO_FlowSpec_Entry*> TAO_AV_FlowSpecSetItor;
+using TAO_AV_FlowSpecSet = ACE_Unbounded_Set<TAO_FlowSpec_Entry *>;
+using TAO_AV_FlowSpecSetItor = ACE_Unbounded_Set_Iterator<TAO_FlowSpec_Entry*>;
 
-typedef ACE_Unbounded_Set<TAO_AV_Transport_Item*> TAO_AV_TransportFactorySet;
-typedef ACE_Unbounded_Set_Iterator<TAO_AV_Transport_Item*> TAO_AV_TransportFactorySetItor;
+using TAO_AV_TransportFactorySet = ACE_Unbounded_Set<TAO_AV_Transport_Item *>;
+using TAO_AV_TransportFactorySetItor = ACE_Unbounded_Set_Iterator<TAO_AV_Transport_Item*>;
 
-// typedefs for containers containing the list of loaded Flow_Protocol factories.
-typedef ACE_Unbounded_Set<TAO_AV_Flow_Protocol_Item*> TAO_AV_Flow_ProtocolFactorySet;
-typedef ACE_Unbounded_Set_Iterator<TAO_AV_Flow_Protocol_Item*> TAO_AV_Flow_ProtocolFactorySetItor;
+/// Container for the loaded flow protocol factories.
+using TAO_AV_Flow_ProtocolFactorySet = ACE_Unbounded_Set<TAO_AV_Flow_Protocol_Item *>;
+using TAO_AV_Flow_ProtocolFactorySetItor =
+  ACE_Unbounded_Set_Iterator<TAO_AV_Flow_Protocol_Item*>;
 
 /**
  * @class TAO_AV_Core
@@ -86,11 +82,13 @@ public:
     TAO_AV_BOTH = 3
   };
 
-  /// Default constructor.
   TAO_AV_Core ();
 
-  /// Destructor.
   ~TAO_AV_Core ();
+  TAO_AV_Core (TAO_AV_Core const &) = delete;
+  TAO_AV_Core &operator= (TAO_AV_Core const &) = delete;
+  TAO_AV_Core (TAO_AV_Core &&) = delete;
+  TAO_AV_Core &operator= (TAO_AV_Core &&) = delete;
 
   int init (CORBA::ORB_ptr orb,
             PortableServer::POA_ptr poa);
@@ -110,20 +108,17 @@ public:
   int load_default_transport_factories ();
   int load_default_flow_protocol_factories ();
 
-  /// = Get the acceptor registry
-  TAO_AV_Acceptor *get_acceptor (const char *flowname);
-  TAO_AV_Connector *get_connector (const char *flowname);
-  int remove_acceptor (const char *flowname);
-  int remove_connector (const char *flowname);
+  TAO_AV_Acceptor *get_acceptor (char const *flowname);
+  TAO_AV_Connector *get_connector (char const *flowname);
+  int remove_acceptor (char const *flowname);
+  int remove_connector (char const *flowname);
   TAO_AV_Connector_Registry *connector_registry ();
   TAO_FlowSpec_Entry *get_flow_spec_entry (TAO_AV_FlowSpecSet &flow_spec_set,
-                                           const char *flowname);
+                                           char const *flowname);
   TAO_AV_Acceptor_Registry  *acceptor_registry  ();
 
-  // = Get the protocol factories
-  /// = Set/get the <ACE_Reactor>.
-  TAO_AV_Flow_Protocol_Factory *get_flow_protocol_factory(const char *flow_protocol);
-  TAO_AV_Transport_Factory *get_transport_factory(const char *transport_protocol);
+  TAO_AV_Flow_Protocol_Factory *get_flow_protocol_factory(char const *flow_protocol);
+  TAO_AV_Transport_Factory *get_transport_factory(char const *transport_protocol);
   TAO_AV_Flow_ProtocolFactorySet *flow_protocol_factories ();
   TAO_AV_TransportFactorySet *transport_factories ();
   void reactor (ACE_Reactor *r);
@@ -134,8 +129,8 @@ public:
   void poa (PortableServer::POA_ptr poa_);
 
   static int deactivate_servant (PortableServer::Servant servant);
-  static char *get_flowname (const char *flow_spec_entry_str);
-  static ACE_CString get_control_flowname(const char *flowname);
+  static char *get_flowname (char const *flow_spec_entry_str);
+  static ACE_CString get_control_flowname(char const *flowname);
 
 protected:
   /// The connector registry which all active connecters must register
@@ -152,7 +147,7 @@ protected:
   /// Pointer to the list of flow protocol loaded into this AV_Core instance.
   TAO_AV_Flow_ProtocolFactorySet flow_protocol_factories_;
 
-  ACE_Reactor *reactor_;
+  ACE_Reactor *reactor_ {};
   CORBA::ORB_var orb_;
   PortableServer::POA_var poa_;
   CORBA::Boolean stop_run_;
@@ -164,7 +159,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_AV_SINGLETON_DECLARE (ACE_Singleton, TAO_AV_Core, ACE_Null_Mutex)
 
-typedef ACE_Singleton<TAO_AV_Core, ACE_Null_Mutex> TAO_AV_CORE;
+using TAO_AV_CORE = ACE_Singleton<TAO_AV_Core, ACE_Null_Mutex>;
 
 ACE_END_VERSIONED_NAMESPACE_DECL
 

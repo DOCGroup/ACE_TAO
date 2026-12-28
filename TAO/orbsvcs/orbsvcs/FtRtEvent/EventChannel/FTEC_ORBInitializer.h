@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   FTEC_ORBInitializer.h
- *
+ *  @file FTEC_ORBInitializer.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 #ifndef FTEC_ORBINITIALIZER__H_
 #define FTEC_ORBINITIALIZER__H_
 #include /**/ "ace/pre.h"
@@ -25,9 +20,15 @@ class FTEC_ORBInitializer
   , public virtual ::CORBA::LocalObject
 {
 public:
-  virtual void pre_init (PortableInterceptor::ORBInitInfo_ptr info);
+  FTEC_ORBInitializer (FTEC_ORBInitializer const &) = delete;
+  FTEC_ORBInitializer &operator= (FTEC_ORBInitializer const &) = delete;
+  FTEC_ORBInitializer (FTEC_ORBInitializer &&) = delete;
+  FTEC_ORBInitializer &operator= (FTEC_ORBInitializer &&) = delete;
+  FTEC_ORBInitializer () = default;
 
-  virtual void post_init (PortableInterceptor::ORBInitInfo_ptr info);
+  void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
+
+  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

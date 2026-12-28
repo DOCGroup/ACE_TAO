@@ -1,13 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   TkResource_Factory.h
- *
+ *  @file TkResource_Factory.h
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  *  @author Marek Brudka <mbrudka@aster.pl>
  */
-//=============================================================================
 #ifndef TAO_TKRESOURCE_FACTORY_H
 #define TAO_TKRESOURCE_FACTORY_H
 #include /**/ "ace/pre.h"
@@ -37,15 +32,19 @@ namespace TAO
   class TAO_TkResource_Export TkResource_Factory : public GUIResource_Factory
   {
   public:
+    TkResource_Factory (TkResource_Factory const &) = delete;
+    TkResource_Factory &operator= (TkResource_Factory const &) = delete;
+    TkResource_Factory (TkResource_Factory &&) = delete;
+    TkResource_Factory &operator= (TkResource_Factory &&) = delete;
     TkResource_Factory ();
 
   protected:
     /// Create or obtain current reactor implementation
-    virtual ACE_Reactor_Impl *reactor_impl ();
+    ACE_Reactor_Impl *reactor_impl () override;
 
   private:
     /// Reactor created by this factory.
-    ACE_TkReactor *reactor_impl_;
+    ACE_TkReactor *reactor_impl_ {};
   };
 }
 

@@ -1,14 +1,7 @@
-/* -*- C++ -*- */
-
-
-//=============================================================================
 /**
- *  @file    Reactor_Singleton.h
- *
+ *  @file Reactor_Singleton.h
  *  @author Doug Schmidt
  */
-//=============================================================================
-
 
 #ifndef _REACTOR_SINGLETON_H
 #define _REACTOR_SINGLETON_H
@@ -23,6 +16,6 @@
 #include "ace/Reactor.h"
 
 // Our global Reactor Singleton.
-typedef ACE_Singleton<ACE_Reactor, ACE_Null_Mutex> REACTOR;
+using REACTOR = ACE_Singleton<ACE_Reactor, ACE_Null_Mutex>;
 
 #endif /* _REACTOR_SINGLETON_H */

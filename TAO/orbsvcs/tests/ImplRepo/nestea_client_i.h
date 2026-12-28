@@ -1,16 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    nestea_client_i.h
+ *  @file nestea_client_i.h
  *
- *  This class implements a simple CORBA client which controls a Nestea
+ *  @brief This class implements a simple CORBA client which controls a Nestea
  *  can database
  *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #if !defined (NESTEA_CLIENT_I_H)
 #define NESTEA_CLIENT_I_H
@@ -28,9 +23,12 @@
 class Nestea_Client_i
 {
 public:
-  // = Constructor and destructor.
   Nestea_Client_i ();
   ~Nestea_Client_i ();
+  Nestea_Client_i (Nestea_Client_i const &) = delete;
+  Nestea_Client_i &operator= (Nestea_Client_i const &) = delete;
+  Nestea_Client_i (Nestea_Client_i &&) = delete;
+  Nestea_Client_i &operator= (Nestea_Client_i &&) = delete;
 
   /// Execute client example code.
   int run ();
@@ -43,10 +41,10 @@ private:
   int parse_args ();
 
   /// # of arguments on the command line.
-  int argc_;
+  int argc_ {};
 
   /// arguments from command line.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   /// Key of the obj ref of the server.
   ACE_TCHAR *server_key_;
@@ -55,9 +53,9 @@ private:
   Nestea_Bookshelf_ptr server_;
 
   /// Remember our orb.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
-  bool shutdown_server_;
+  bool shutdown_server_ {};
 };
 
 #endif /* NESTEA_CLIENT_I_H */

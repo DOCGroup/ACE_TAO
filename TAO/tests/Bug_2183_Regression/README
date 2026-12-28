@@ -1,5 +1,3 @@
-
-
 This test is that old chestnut the Hello World example with a slight twist.
 
 The RW policy is set then hang_client.pl sends an incomplete message and then the standard hello client is used

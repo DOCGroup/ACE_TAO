@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    TSS_Data.h
- *
+ *  @file TSS_Data.h
  *  @author Prashant Jain and Doug Schmidt
  */
-//=============================================================================
-
 
 #include "ace/Singleton.h"
 
@@ -28,10 +23,9 @@ public:
   void data (void *v) { this->data_ = v; }
 
 private:
-  // = data_ will be thread-specific data so it doesn't need a lock.
-  void *data_;
+  /// Thread-specific data that does not need a lock.
+  void *data_ {};
 };
 
-typedef ACE_TSS_Singleton<TSS_Data, ACE_SYNCH_MUTEX> TSS_DATA;
-
+using TSS_DATA = ACE_TSS_Singleton<TSS_Data, ACE_SYNCH_MUTEX>;
 

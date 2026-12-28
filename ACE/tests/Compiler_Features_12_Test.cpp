@@ -1,7 +1,7 @@
 /**
  * @file
  *
- * This program checks if the compiler / platform supports template
+ * @brief This program checks if the compiler / platform supports template
  * template parameters.  The motivation for this test was a discussion
  * on the development mailing list, and the documentation was captured
  * in:
@@ -41,7 +41,7 @@ run_main (int, ACE_TCHAR *[])
 
   // As usual, the exit status from the test is 0 on success, 1 on
   // failure
-  int status = 0;
+  int const status = 0;
 
   Array<int, Pair> pairs;
   pairs.array[0].x1 = 0;

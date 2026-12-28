@@ -6,7 +6,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-typedef ACE_Reverse_Lock<ACE_Lock> TAO_EC_Unlock;
+using TAO_EC_Unlock = ACE_Reverse_Lock<ACE_Lock>;
 
 TAO_EC_Default_ProxyPushConsumer::
     TAO_EC_Default_ProxyPushConsumer (TAO_EC_Event_Channel_Base* ec)
@@ -17,7 +17,7 @@ TAO_EC_Default_ProxyPushConsumer::
 void
 TAO_EC_Default_ProxyPushConsumer::connect_push_supplier (
       RtecEventComm::PushSupplier_ptr push_supplier,
-      const RtecEventChannelAdmin::SupplierQOS& qos)
+      RtecEventChannelAdmin::SupplierQOS const& qos)
 {
   {
     ACE_GUARD_THROW_EX (
@@ -28,7 +28,9 @@ TAO_EC_Default_ProxyPushConsumer::connect_push_supplier (
     if (this->is_connected_i ())
       {
         if (this->event_channel_->supplier_reconnect () == 0)
+        {
           throw RtecEventChannelAdmin::AlreadyConnected ();
+        }
 
         // Re-connections are allowed, go ahead and disconnect the
         // consumer...
@@ -51,7 +53,9 @@ TAO_EC_Default_ProxyPushConsumer::connect_push_supplier (
         // this is probably an application error, handle it as
         // gracefully as possible
         if (this->is_connected_i ())
-          return; // @@ Should we throw
+          {
+            return; // @@ Should we throw
+          }
       }
 
     this->supplier_ =
@@ -74,14 +78,16 @@ TAO_EC_Default_ProxyPushConsumer::connect_push_supplier (
 }
 
 void
-TAO_EC_Default_ProxyPushConsumer::push (const RtecEventComm::EventSet& event)
+TAO_EC_Default_ProxyPushConsumer::push (RtecEventComm::EventSet const & event)
 {
   TAO_EC_ProxyPushConsumer_Guard ace_mon (this->lock_,
                                           this->ec_refcount_,
                                           this->event_channel_,
                                           this);
   if (!ace_mon.locked ())
+  {
     return;
+  }
 
   ace_mon.filter->push (event, this);
 }
@@ -103,7 +109,9 @@ TAO_EC_Default_ProxyPushConsumer::disconnect_push_consumer ()
     this->connected_ = false;
 
     if (connected)
+    {
       this->cleanup_i ();
+    }
   }
 
   // Notify the event channel...
@@ -120,7 +128,7 @@ TAO_EC_Default_ProxyPushConsumer::disconnect_push_consumer ()
         {
           supplier->disconnect_push_supplier ();
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // Ignore exceptions, we must isolate other clients from
           // failures on this one.

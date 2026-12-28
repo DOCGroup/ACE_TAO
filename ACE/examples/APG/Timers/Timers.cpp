@@ -10,7 +10,7 @@
 
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACE_Timer_Queue *timer_queue;
+  ACE_Timer_Queue *timer_queue {};
 
 #if defined(HEAP)
 
@@ -31,7 +31,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   CB cb[10];
   long args[10];
-  for (long i = 0; i < 10 ; i++)
+  for (long i = 0; i < 10 ; ++i)
     {
       ACE_Time_Value const timeout (i);
       long timerID =

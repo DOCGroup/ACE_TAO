@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Adapter_Registry.h
- *
+ *  @file Adapter_Registry.h
  *  @author Carlos O'Ryan (coryan@uci.edu)
  */
-//=============================================================================
 
 #ifndef TAO_ADAPTER_REGISTRY_H
 #define TAO_ADAPTER_REGISTRY_H
@@ -30,8 +25,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace CORBA
 {
-  typedef TAO_Pseudo_Var_T<Object> Object_var;
-  typedef TAO_Pseudo_Out_T<Object> Object_out;
+  using Object_var = TAO_Pseudo_Var_T<Object>;
+  using Object_out = TAO_Pseudo_Out_T<Object>;
 }
 
 namespace TAO
@@ -48,9 +43,12 @@ class TAO_Adapter;
 class TAO_Export TAO_Adapter_Registry
 {
 public:
+  TAO_Adapter_Registry () = delete;
+  TAO_Adapter_Registry (TAO_Adapter_Registry const &) = delete;
+  TAO_Adapter_Registry &operator= (TAO_Adapter_Registry const &) = delete;
+  TAO_Adapter_Registry (TAO_Adapter_Registry &&) = delete;
+  TAO_Adapter_Registry &operator= (TAO_Adapter_Registry &&) = delete;
   explicit TAO_Adapter_Registry (TAO_ORB_Core *);
-
-  /// Close the
   ~TAO_Adapter_Registry ();
 
   /**
@@ -81,19 +79,16 @@ public:
                  CORBA::Object_out forward_to);
 
   /// Create a collocated object using the given profile and stub.
-  CORBA::Object_ptr create_collocated_object (TAO_Stub *, const TAO_MProfile &);
+  CORBA::Object_ptr create_collocated_object (TAO_Stub *, TAO_MProfile const &);
 
   /// Initialize a collocated object using the given stub and object
   /// pointer for lazily evaluated object references.
   CORBA::Long initialize_collocated_object (TAO_Stub *);
 
   /// Fetch the adapter named @a name
-  TAO_Adapter *find_adapter (const char *name) const;
+  TAO_Adapter *find_adapter (char const *name) const;
 
 private:
-  TAO_Adapter_Registry (const TAO_Adapter_Registry &) = delete;
-  TAO_Adapter_Registry &operator= (const TAO_Adapter_Registry &) = delete;
-
   /**
    * @name A simple array of adapters.
    */

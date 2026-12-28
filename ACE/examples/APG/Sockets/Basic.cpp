@@ -7,7 +7,7 @@
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
   // Listing 1 code/ch06
-  ACE_INET_Addr srvr (50000, ACE_LOCALHOST);
+  ACE_INET_Addr const srvr (50000, ACE_LOCALHOST);
   // Listing 1
 
   // Listing 2 code/ch06
@@ -15,9 +15,11 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_SOCK_Stream peer;
 
   if (-1 == connector.connect (peer, srvr))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("connect")), 1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("connect")), 1);
+    }
   // Listing 2
 
   ssize_t bc;

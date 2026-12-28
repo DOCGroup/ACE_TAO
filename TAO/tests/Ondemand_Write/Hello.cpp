@@ -6,11 +6,7 @@ Hello::Hello (CORBA::ORB_ptr orb)
 }
 
 char *
-Hello::get_string (
-        ::CORBA::Long ,
-        const char * inputa,
-        ::CORBA::Long ,
-        const char * )
+Hello::get_string (::CORBA::Long , char const *inputa, ::CORBA::Long , char const * )
 {
   return CORBA::string_dup (inputa);
 }

@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    StructDef_i.h
- *
- *  StructDef servant class.
- *
+ *  @file StructDef_i.h
+ *  @brief StructDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_STRUCTDEF_I_H
 #define TAO_STRUCTDEF_I_H
@@ -30,43 +22,36 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+/// Represents an OMG IDL structure definition.
 class TAO_IFRService_Export TAO_StructDef_i : public virtual TAO_TypedefDef_i,
                                               public virtual TAO_Container_i
 {
-  // = TITLE
-  //    TAO_StructDef_i
-  //
-  // = DESCRIPTION
-  //    Represents an OMG IDL structure definition.
-  //
 public:
-  /// Constructor
-  TAO_StructDef_i (TAO_Repository_i *repo);
+  explicit TAO_StructDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_StructDef_i ();
+  ~TAO_StructDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 
   /// Remove the repository entry and its contents.
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual void destroy_i ();
-
-  /// From IDLType_i's pure virtual function.
-  virtual CORBA::TypeCode_ptr type ();
+  void destroy_i () override;
 
   /// From IDLType_i's pure virtual function.
-  virtual CORBA::TypeCode_ptr type_i ();
+  CORBA::TypeCode_ptr type () override;
+
+  /// From IDLType_i's pure virtual function.
+  CORBA::TypeCode_ptr type_i () override;
 
   virtual CORBA::StructMemberSeq *members ();
 
   CORBA::StructMemberSeq *members_i ();
 
-  virtual void members (const CORBA::StructMemberSeq &members);
+  virtual void members (CORBA::StructMemberSeq const &members);
 
-  void members_i (const CORBA::StructMemberSeq &members);
+  void members_i (CORBA::StructMemberSeq const &members);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

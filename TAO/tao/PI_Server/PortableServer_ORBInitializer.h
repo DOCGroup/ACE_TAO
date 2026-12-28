@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file PortableServer_ORBInitializer.h
- *
  *  @author Irfan Pyarali <irfan@oomworks.com>
  */
-//=============================================================================
 
 #ifndef TAO_PORTABLESERVER_ORB_INITIALIZER_H
 #define TAO_PORTABLESERVER_ORB_INITIALIZER_H
@@ -29,17 +24,23 @@ class TAO_PortableServer_ORBInitializer
     public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_PortableServer_ORBInitializer (TAO_PortableServer_ORBInitializer const &) = delete;
+  TAO_PortableServer_ORBInitializer &operator= (TAO_PortableServer_ORBInitializer const &) = delete;
+  TAO_PortableServer_ORBInitializer (TAO_PortableServer_ORBInitializer &&) = delete;
+  TAO_PortableServer_ORBInitializer &operator= (TAO_PortableServer_ORBInitializer &&) = delete;
+  TAO_PortableServer_ORBInitializer () = default;
+
   /**
    * @name PortableInterceptor::ORBInitializer methods
    *
    * The following methods are required by the
    * PortableInterceptor::ORBInitializer interface.
    */
-  //@{
-  void pre_init (PortableInterceptor::ORBInitInfo_ptr info);
+  /// @{
+  void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
-  void post_init (PortableInterceptor::ORBInitInfo_ptr info);
-  //@}
+  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
+  /// @}
 
 private:
   /// Register PortableServer policy factories.

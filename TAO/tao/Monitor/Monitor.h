@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   Monitor.h
- *
+ *  @file Monitor.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-// ===================================================================
 
 #ifndef TAO_MONITOR_H
 #define TAO_MONITOR_H
@@ -33,23 +28,26 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Monitor_Export TAO_Monitor_Init : public TAO_Object_Loader
 {
 public:
+  TAO_Monitor_Init (TAO_Monitor_Init const &) = delete;
+  TAO_Monitor_Init &operator= (TAO_Monitor_Init const &) = delete;
+  TAO_Monitor_Init (TAO_Monitor_Init &&) = delete;
+  TAO_Monitor_Init &operator= (TAO_Monitor_Init &&) = delete;
   TAO_Monitor_Init ();
 
-  virtual CORBA::Object_ptr create_object (CORBA::ORB_ptr orb,
-                                           int argc,
-                                           ACE_TCHAR *argv []);
+  CORBA::Object_ptr create_object (CORBA::ORB_ptr orb,
+                                   int argc,
+                                   ACE_TCHAR *argv []) override;
 
   /// Used to force the initialization of the ORB code.
   static int Initializer ();
 };
 
 //#if defined (TAO_AS_STATIC_LIBS)
-// only do this for static builds, it causes a circular
-// dependency for dynamic builds.
+/// only do this for static builds, it causes a circular
+/// dependency for dynamic builds.
 static int
 TAO_Requires_Monitor_Initializer = TAO_Monitor_Init::Initializer ();
 //#endif /* TAO_AS_STATIC_LIBS */
-
 
 ACE_STATIC_SVC_DECLARE (TAO_Monitor_Init)
 ACE_FACTORY_DECLARE (TAO_Monitor, TAO_Monitor_Init)

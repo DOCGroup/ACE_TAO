@@ -8,7 +8,6 @@
 #include "ace/OS_NS_strings.h"
 #include "ace/os_include/os_fcntl.h"
 
-
 // Static initialization.
 Options *Options::instance_ = 0;
 
@@ -38,8 +37,10 @@ Options::print_usage ()
 Options *
 Options::instance ()
 {
-  if (Options::instance_ == 0)
-    ACE_NEW_RETURN (Options::instance_, Options, 0);
+  if (Options::instance_ == nullptr)
+  {
+    ACE_NEW_RETURN (Options::instance_, Options, nullptr);
+  }
 
   return Options::instance_;
 }
@@ -122,13 +123,13 @@ Options::threading_strategy () const
   return this->threading_strategy_;
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 Options::connection_config_file () const
 {
   return this->connection_config_file_;
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 Options::consumer_config_file () const
 {
   return this->consumer_config_file_;
@@ -184,8 +185,8 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
             // Become an Acceptor.
 
             for (ACE_TCHAR *flag = ACE_OS::strtok (get_opt.opt_arg (), ACE_TEXT("|"));
-                 flag != 0;
-                 flag = ACE_OS::strtok (0, ACE_TEXT("|")))
+                 flag != nullptr;
+                 flag = ACE_OS::strtok (nullptr, ACE_TEXT("|")))
               if (ACE_OS::strncasecmp (flag, ACE_TEXT("C"), 1) == 0)
                 {
                   ACE_SET_BITS (this->options_,
@@ -219,8 +220,8 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
             // Become a Connector.
 
             for (ACE_TCHAR *flag = ACE_OS::strtok (get_opt.opt_arg (), ACE_TEXT("|"));
-                 flag != 0;
-                 flag = ACE_OS::strtok (0, ACE_TEXT("|")))
+                 flag != nullptr;
+                 flag = ACE_OS::strtok (nullptr, ACE_TEXT("|")))
               if (ACE_OS::strncasecmp (flag, ACE_TEXT("C"), 1) == 0)
                 {
                   ACE_SET_BITS (this->options_,
@@ -255,14 +256,18 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
         case 't': // Use a different threading strategy.
           {
             for (ACE_TCHAR *flag = ACE_OS::strtok (get_opt.opt_arg (), ACE_TEXT("|"));
-                 flag != 0;
-                 flag = ACE_OS::strtok (0, ACE_TEXT("|")))
+                 flag != nullptr;
+                 flag = ACE_OS::strtok (nullptr, ACE_TEXT("|")))
               if (ACE_OS::strcmp (flag, ACE_TEXT("OUTPUT_MT")) == 0)
-                ACE_SET_BITS (this->threading_strategy_,
-                              Options::OUTPUT_MT);
+                {
+                  ACE_SET_BITS (this->threading_strategy_,
+                                Options::OUTPUT_MT);
+                }
               else if (ACE_OS::strcmp (flag, ACE_TEXT("INPUT_MT")) == 0)
-                ACE_SET_BITS (this->threading_strategy_,
-                              Options::INPUT_MT);
+                {
+                  ACE_SET_BITS (this->threading_strategy_,
+                                Options::INPUT_MT);
+                }
             break;
           }
         case 'v': // Verbose mode.

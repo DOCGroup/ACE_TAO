@@ -1,9 +1,7 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file    Fault_Detector_i.h
+ *  @file Fault_Detector_i.h
  *
- *  This file is part of Fault Tolerant CORBA.
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  This file declares the Fault_Detector_i class.
  *  The class implements the FaultDetectors as defined
  *  in the specification.
@@ -13,8 +11,6 @@
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef FAULT_DETECTOR_I_H_
 #define FAULT_DETECTOR_I_H_
@@ -25,7 +21,6 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include <ace/Manual_Event.h>
-
 
 #include "orbsvcs/FT_NotifierC.h"
 #include "orbsvcs/FT_ReplicaC.h"
@@ -49,6 +44,11 @@ namespace TAO
     ///////////////////
     // Public interface
   public:
+    Fault_Detector_i () = delete;
+    Fault_Detector_i (Fault_Detector_i const &) = delete;
+    Fault_Detector_i (Fault_Detector_i &&) = delete;
+    Fault_Detector_i & operator= (Fault_Detector_i const &) = delete;
+    Fault_Detector_i & operator= (Fault_Detector_i &&) = delete;
     /**
      * Construct FaultDetector.
      * @param factory to be notified when this detector goes away.
@@ -66,7 +66,7 @@ namespace TAO
       FT::FaultNotifier_ptr & notifier,
       FT::PullMonitorable_ptr & monitorable,
       FT::FTDomainId domain_id,
-      const PortableGroup::Location & object_location,
+      PortableGroup::Location const & object_location,
       PortableGroup::TypeId object_type,
       PortableGroup::ObjectGroupId group_id);
     /**
@@ -113,13 +113,6 @@ namespace TAO
      * The startup function for the fault detector thread.
      */
     static ACE_THR_FUNC_RETURN thr_func (void * arg);
-
-    ////////////////////
-    // Forbidden methods
-  private:
-    Fault_Detector_i ();
-    Fault_Detector_i (Fault_Detector_i & rhs);
-    Fault_Detector_i & operator = (const Fault_Detector_i & rhs);
 
     ///////////////
     // Static data
@@ -168,7 +161,7 @@ namespace TAO
     ACE_Manual_Event sleep_;
 
     /**
-     * A boolean flag.  If true, this fault detector should leave.
+     * An atomic flag.  If true, this fault detector should leave.
      */
     int quit_requested_;
   };

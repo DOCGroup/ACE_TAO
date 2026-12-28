@@ -1,21 +1,19 @@
-
-//=============================================================================
 /**
- *  @file    test_callback.cpp
+ *  @file test_callback.cpp
  *
- *   This program tests the <ACE_Log_Msg> class wrt writing to user
+ *   @brief This program tests the @c ACE_Log_Msg class wrt writing to user
  *   defined callback objects.  In particular, it tests to make sure
  *   that nested callbacks don't deadlock.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_main.h"
+#include <cstdio>
 #include "ace/Log_Msg.h"
 #include "ace/Log_Msg_Callback.h"
 #include "ace/Log_Record.h"
+#include <memory>
 #include "ace/OS_NS_stdio.h"
 
 
@@ -27,12 +25,16 @@
 class Logger : public ACE_Log_Msg_Callback
 {
 public:
+  Logger (Logger const &) = delete;
+  Logger (Logger &&) = delete;
+  Logger &operator= (Logger const &) = delete;
+  Logger &operator= (Logger &&) = delete;
   // Constructor sets whether we're testing "recursive" callback
   // logging!
   Logger (int be_recursive = 1);
 
   /// Logging callback hook.
-  virtual void log (ACE_Log_Record &log_record);
+  void log (ACE_Log_Record &log_record) override;
 
   void verbose (int be_verbose);
 
@@ -58,46 +60,54 @@ Logger::Logger (int be_recursive)
 void
 Logger::log (ACE_Log_Record &log_record)
 {
-  int use_log_msg = 0;
+  bool use_log_msg = false;
 
   if (this->recursive_)
     {
       this->recursive_ = 0;
-      use_log_msg = 1;
+      use_log_msg = true;
     }
 
   if (!this->verbose_logging_)
     {
       if (use_log_msg)
-        ACE_DEBUG ((LM_DEBUG,
-                    "Logger::log->%s",
-                    log_record.msg_data ()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Logger::log->%s",
+                      log_record.msg_data ()));
+        }
       else
-        ACE_OS::printf ("Recursive Logger callback = %s",
-                        ACE_TEXT_ALWAYS_CHAR (log_record.msg_data ()));
+        {
+          std::printf ("Recursive Logger callback = %s", ACE_TEXT_ALWAYS_CHAR (log_record.msg_data ()));
+        }
     }
   else
     {
-      ACE_TCHAR verbose_msg[ACE_Log_Record::MAXVERBOSELOGMSGLEN];
-      int result = log_record.format_msg (ACE_LOG_MSG->local_host (),
-                                          ACE_LOG_MSG->flags (),
-                                          verbose_msg,
-                                          ACE_Log_Record::MAXVERBOSELOGMSGLEN);
+      ACE_TCHAR verbose_msg[ACE_Log_Record::MAXVERBOSELOGMSGLEN] {};
+      int const result = log_record.format_msg (ACE_LOG_MSG->local_host (),
+                                                ACE_LOG_MSG->flags (),
+                                                verbose_msg,
+                                                ACE_Log_Record::MAXVERBOSELOGMSGLEN);
       if (result == 0)
         {
           if (use_log_msg)
-            ACE_DEBUG ((LM_DEBUG,
-                        "Logger::log->%s",
-                        verbose_msg));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "Logger::log->%s",
+                          verbose_msg));
+            }
           else
-            ACE_OS::printf ("Recursive Logger callback = %s",
-                            ACE_TEXT_ALWAYS_CHAR (verbose_msg));
+            {
+              std::printf ("Recursive Logger callback = %s", ACE_TEXT_ALWAYS_CHAR (verbose_msg));
+            }
         }
     }
 
   // Cleanup on the way out.
   if (use_log_msg)
+  {
     this->recursive_ = 1;
+  }
 }
 
 int
@@ -122,10 +132,10 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   // Create a callback object and make it "verbose".
   Logger logger;
-  logger.verbose (1);
+  logger.verbose (true);
 
   // Set the callback object.
-  ACE_LOG_MSG->msg_callback (&logger);
+  ACE_LOG_MSG->msg_callback (std::addressof (logger));
 
   // This message should show up via the Logger callback.
   ACE_DEBUG ((LM_DEBUG,
@@ -145,7 +155,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_DEBUG ((LM_DEBUG,
               "(%t) sixth message\n"));
 
-  logger.verbose (0);
+  logger.verbose (false);
 
   // This message should show up via the Logger callback (not
   // verbosely).

@@ -1,7 +1,5 @@
-/* -*- C++ -*- */
 /**
- *  @file  DSRT_Dispatch_Item_T.h
- *
+ *  @file DSRT_Dispatch_Item_T.h
  *  @author Venkita Subramonian (venkita@cs.wustl.edu)
  */
 
@@ -27,24 +25,22 @@ namespace Kokyu
   template <class DSRT_Scheduler_Traits>
   class DSRT_Dispatch_Item
   {
-    typedef typename
-    DSRT_Scheduler_Traits::Guid_t Guid_t;
+    using Guid_t = typename DSRT_Scheduler_Traits::Guid_t;
 
-    typedef typename
-    DSRT_Scheduler_Traits::QoSDescriptor_t DSRT_QoSDescriptor;
+    using DSRT_QoSDescriptor = typename DSRT_Scheduler_Traits::QoSDescriptor_t;
 
   protected:
-    ACE_hthread_t thr_handle_;
+    ACE_hthread_t thr_handle_ {};
     Guid_t guid_;
     DSRT_QoSDescriptor qos_;
     ACE_Time_Value insertion_time_;
 
   public:
-    DSRT_Dispatch_Item (Guid_t guid, const DSRT_QoSDescriptor&);
+    DSRT_Dispatch_Item (Guid_t guid, DSRT_QoSDescriptor const &);
 
-    DSRT_Dispatch_Item (const DSRT_Dispatch_Item &) = delete;
+    DSRT_Dispatch_Item (DSRT_Dispatch_Item const &) = delete;
     DSRT_Dispatch_Item (DSRT_Dispatch_Item &&) = delete;
-    DSRT_Dispatch_Item &operator= (const DSRT_Dispatch_Item &) = delete;
+    DSRT_Dispatch_Item &operator= (DSRT_Dispatch_Item const &) = delete;
     DSRT_Dispatch_Item &operator= (DSRT_Dispatch_Item &&) = delete;
 
     /// Get the guid.
@@ -63,7 +59,7 @@ namespace Kokyu
     ACE_Time_Value insertion_time ();
 
     /// Set the insertion time.
-    void insertion_time (const ACE_Time_Value&);
+    void insertion_time (ACE_Time_Value const &);
   };
 
   /**
@@ -73,18 +69,14 @@ namespace Kokyu
    * DSRT_Dispatch_Item </code> objects.
    */
   template <class DSRT_Scheduler_Traits>
-  class DSRT_Dispatch_Item_var :
-    public ACE_Strong_Bound_Ptr<
-                              DSRT_Dispatch_Item<DSRT_Scheduler_Traits>,
-                              ACE_SYNCH_MUTEX>
+  class DSRT_Dispatch_Item_var
+    : public ACE_Strong_Bound_Ptr<DSRT_Dispatch_Item<DSRT_Scheduler_Traits>, ACE_SYNCH_MUTEX>
   {
   public:
-    explicit
-    DSRT_Dispatch_Item_var (DSRT_Dispatch_Item<DSRT_Scheduler_Traits>
-                            *p = 0);
+    explicit DSRT_Dispatch_Item_var (DSRT_Dispatch_Item<DSRT_Scheduler_Traits> *p = nullptr);
 
     DSRT_Dispatch_Item_var (
-         const DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits> &r);
+         DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits> const &r);
   };
 }
 

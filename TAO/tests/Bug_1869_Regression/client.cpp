@@ -2,35 +2,39 @@
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Get_Opt.h"
-
-const ACE_TCHAR *hostname = ACE_TEXT ("localhost");
-const ACE_TCHAR *port = ACE_TEXT ("12345");
+  ACE_TCHAR const *hostname = ACE_TEXT ("localhost");
+  ACE_TCHAR const *port = ACE_TEXT ("12345");
 
 class AdderCallback
   : public POA_AMI_test::AMI_adderHandler,
     public ACE_Task_Base {
   public:
-    AdderCallback(CORBA::ORB_ptr orb)
-      : orb(CORBA::ORB::_duplicate(orb)) {
-      activate();
+    AdderCallback (CORBA::ORB_ptr orb)
+      : orb (CORBA::ORB::_duplicate (orb))
+      {
+        this->activate ();
     }
+    AdderCallback (AdderCallback const &) = delete;
+    AdderCallback &operator= (AdderCallback const &) = delete;
+    AdderCallback (AdderCallback &&) = delete;
+    AdderCallback &operator= (AdderCallback &&) = delete;
 
-    virtual void add (
+    void add (
         CORBA::Long ami_return_val
-      )
+      ) override
       {
         ACE_DEBUG ((LM_DEBUG, "Return value: %d\n", ami_return_val));
       }
 
-    virtual void add_excep (
+    void add_excep (
         ::Messaging::ExceptionHolder *
-      )
+      ) override
       {
         ACE_DEBUG ((LM_DEBUG, "Caught exception in _excep\n"));
       }
 
-    virtual int svc() {
-      orb->run();
+    int svc () override {
+      this->orb->run ();
 
       return 0;
     }
@@ -75,7 +79,9 @@ ACE_TCHAR address_servant[1000];
     CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
     // Get reference to Root POA
     CORBA::Object_var obj
       = orb->resolve_initial_references ("RootPOA");
@@ -88,7 +94,7 @@ ACE_TCHAR address_servant[1000];
 
     mgr->activate();
 
-    ACE_OS::sprintf(address_servant, ACE_TEXT("corbaloc:iiop:%s:%s/Adder"), hostname, port);
+    ACE_OS::sprintf (address_servant, ACE_TEXT ("corbaloc:iiop:%s:%s/Adder"), hostname, port);
 
     // Resolve Adder Reference
     obj = orb->string_to_object(ACE_TEXT_ALWAYS_CHAR(address_servant));
@@ -101,14 +107,14 @@ ACE_TCHAR address_servant[1000];
       {
         adder->sendc_add(cb_servant._this(), 3, 2);
       }
-      catch(...)
+      catch (...)
       {
         ACE_ERROR ((LM_ERROR, "ERROR: Caught exception after sendc_add\n"));
       }
       ACE_OS::sleep (1);
     }
   }
-  catch(...)
+  catch (...)
   {
     ACE_ERROR ((LM_ERROR, "ERROR: Caught exception in main\n"));
     return 1;
@@ -116,5 +122,3 @@ ACE_TCHAR address_servant[1000];
 
   return 0;
 }
-
-

@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   GIOP_Message_Generator_Parser_Impl.h
- *
+ *  @file GIOP_Message_Generator_Parser_Impl.h
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-// ===================================================================
 
 #ifndef TAO_GIOP_MESSAGE_GENERATOR_PARSER_IMPL_H
 #define TAO_GIOP_MESSAGE_GENERATOR_PARSER_IMPL_H
@@ -53,7 +48,6 @@ public:
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
 
 #if defined (__ACE_INLINE__)
 # include "tao/GIOP_Message_Generator_Parser_Impl.inl"

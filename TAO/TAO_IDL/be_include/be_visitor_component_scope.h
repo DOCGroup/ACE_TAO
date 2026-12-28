@@ -1,17 +1,16 @@
-/* -*- c++ -*- */
-//=============================================================================
 /**
- *  @file    be_visitor_component_scope.h
+ *  @file be_visitor_component_scope.h
  *
- *  Base class for visitors that need to visit the scope of a
+ *  @brief Base class for visitors that need to visit the scope of a
  *  component and its ancestors, if any.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef _BE_COMPONENT_COMPONENT_SCOPE_H_
 #define _BE_COMPONENT_COMPONENT_SCOPE_H_
+
+#include <string>
 
 #include "ace/SString.h"
 
@@ -20,21 +19,19 @@
 /**
  * @class be_visitor_component_scope
  *
- * @brief be_visitor_component_scope
- *
- * This is an abstract visitor providing a scope visitation
+ * @brief This is an abstract visitor providing a scope visitation
  * method that traverses the base component recursively.
  */
 class be_visitor_component_scope : public be_visitor_scope
 {
 protected:
-  be_visitor_component_scope (be_visitor_context *ctx);
+  explicit be_visitor_component_scope (be_visitor_context *ctx);
 
-  virtual ~be_visitor_component_scope ();
+  ~be_visitor_component_scope () override;
 
 public:
-  virtual int visit_extended_port (be_extended_port *node);
-  virtual int visit_mirror_port (be_mirror_port *node);
+  int visit_extended_port (be_extended_port *node) override;
+  int visit_mirror_port (be_mirror_port *node) override;
 
   /// Automatically iterates over ancestor scopes, if any.
   int visit_component_scope (be_component *node);
@@ -52,16 +49,14 @@ public:
   void node (be_component *c);
 
 protected:
-  void gen_svnt_entrypoint_decl ();
-  void gen_svnt_entrypoint_defn ();
   void gen_exec_entrypoint_decl ();
   void gen_exec_entrypoint_defn ();
 
 protected:
-  be_component *node_;
+  be_component *node_ {};
   TAO_OutStream &os_;
-  ACE_CString export_macro_;
-  bool in_ext_port_;
+  std::string export_macro_;
+  bool in_ext_port_ {};
 };
 
 #endif /* _BE_COMPONENT_COMPONENT_SCOPE_H_ */

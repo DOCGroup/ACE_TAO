@@ -1,14 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   AdminProperties.h
- *
- * Test for EC Admin QoS properties.
- *
+ *  @file AdminProperties.h
+ * @brief Test for EC Admin QoS properties.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ADMINPROPERTIES
 #define ADMINPROPERTIES
@@ -19,7 +13,6 @@
 #include "Notify_StructuredPushSupplier.h"
 
 class AdminProperties;
-/***************************************************************************/
 
 class AdminProperties_StructuredPushConsumer : public TAO_Notify_Tests_StructuredPushConsumer
 {
@@ -28,14 +21,13 @@ public:
   AdminProperties_StructuredPushConsumer (AdminProperties* client);
 
   // = StructuredPushSupplier methods
-  virtual void push_structured_event (const CosNotification::StructuredEvent & notification);
+  void push_structured_event (CosNotification::StructuredEvent const &notification) override;
 
 protected:
   AdminProperties* client_;
 
   ACE_Atomic_Op <TAO_SYNCH_MUTEX, CORBA::Long> events_received_;
 };
-
 
 /**
  * @class AdminProperties_Task
@@ -47,16 +39,15 @@ protected:
 class AdminProperties_Task : public ACE_Task_Base
 {
 public:
-  /// Constructor.
   AdminProperties_Task ();
 
   /// Init this object.
   void init (TAO_Notify_Tests_StructuredPushSupplier *supplier, AdminProperties* client);
 
-  virtual int init (int argc, ACE_TCHAR *argv []);
+  int init (int argc, ACE_TCHAR *argv []) override;
 
   /// The thread entry point.
-  virtual int svc ();
+  int svc () override;
 
 private:
   /// Supplier
@@ -65,8 +56,6 @@ private:
   /// Client Object.
   AdminProperties* client_;
 };
-
-/***************************************************************************/
 
 /**
  * @class AdminProperties
@@ -86,9 +75,9 @@ class AdminProperties : public Notify_Test_Client
 
 public:
   AdminProperties ();
-  ~AdminProperties ();
+  ~AdminProperties () override;
 
-  int parse_args (int argc, ACE_TCHAR *argv[]) ;
+  int parse_args (int argc, ACE_TCHAR *argv[]) override;
 
   // Initialization.
 
@@ -106,7 +95,8 @@ private:
   /// Test MaxQueueLength properties
   void test_max_queue_length (bool reject);
 
-  // Data Members
+  /// @name Data members
+  /// @{
   /// The one channel that we create using the factory.
   CosNotifyChannelAdmin::EventChannel_var ec_;
 
@@ -137,8 +127,9 @@ private:
   /// Count of consumers successfully connect to the EC.
   int consumers_connected_count_;
 
-  // Number of supplier pushes that resulted in an IMP_LIMIT exception
+  /// Number of supplier pushes that resulted in an IMP_LIMIT exception.
   int rejections_;
+  /// @}
 };
 
 #endif /* ADMINPROPERTIES */

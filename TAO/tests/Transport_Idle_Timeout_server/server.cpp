@@ -1,11 +1,15 @@
 #include "Transport_Idle_TimeoutS.h"
+#include <memory>
 
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
 #include <cstdio>
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("server.ior");
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("server.ior")};
+};
 
 class Test_i : public virtual POA_Transport_Idle_Timeout_Test::Test
 {
@@ -14,6 +18,10 @@ public:
     : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }
+  Test_i (Test_i const &) = delete;
+  Test_i (Test_i &&) = delete;
+  Test_i & operator= (Test_i const &) = delete;
+  Test_i & operator= (Test_i &&) = delete;
 
   void ping () override
   {
@@ -31,7 +39,7 @@ private:
 };
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
@@ -41,13 +49,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
         {
         case 'o':
-          ior_output_file = get_opts.opt_arg ();
+          options.ior_output_file = get_opts.opt_arg ();
           break;
         case '?':
         default:
           ACE_ERROR_RETURN ((LM_ERROR,
                              "usage: %s [-o <iorfile>]\n",
-                             argv[0]),
+                             argv [0]),
                             -1);
         }
     }
@@ -58,47 +66,45 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
-        return 1;
+      if (parse_args (argc, argv, options) != 0)
+        {
+          return 1;
+        }
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR, "nil RootPOA\n"), 1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "nil RootPOA\n"), 1);
+        }
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      Test_i *servant = 0;
+      Test_i *servant {};
       ACE_NEW_RETURN (servant, Test_i (orb.in ()), 1);
       PortableServer::ServantBase_var owner_transfer (servant);
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (servant);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (servant);
 
-      CORBA::Object_var object =
-        root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      CORBA::String_var ior =
-        orb->object_to_string (object.in ());
+      CORBA::String_var const ior = orb->object_to_string (object.in ());
 
-      FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file <%s>\n",
-                           ior_output_file),
-                          1);
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+        if (!output_file)
+          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file <%s>\n", options.ior_output_file), 1);
 
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       poa_manager->activate ();
       orb->run ();
@@ -106,7 +112,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       root_poa->destroy (true, true);
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

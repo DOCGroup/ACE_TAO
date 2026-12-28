@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   FTEC_Become_Primary_Listener.h
- *
+ *  @file FTEC_Become_Primary_Listener.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_FTEC_BECOME_PRIMARY_LISTENER_H
 #define TAO_FTEC_BECOME_PRIMARY_LISTENER_H
@@ -21,7 +16,7 @@ class TAO_FTRTEC_Export TAO_FTEC_Become_Primary_Listener
 {
 public:
   virtual ~TAO_FTEC_Become_Primary_Listener();
-  virtual void become_primary()=0;
+  virtual void become_primary () = 0;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

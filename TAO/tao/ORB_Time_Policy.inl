@@ -1,4 +1,3 @@
-// -*- C++ -*-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
@@ -9,7 +8,6 @@ namespace TAO
   {
     return (*active_policy_) ();
   }
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

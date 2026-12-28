@@ -1,18 +1,13 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Concurrency_Utils.h
+ *  @file Concurrency_Utils.h
  *
- *    This class implements a Concurrency Server wrapper class which
+ *    @brief This class implements a Concurrency Server wrapper class which
  *    holds a number of lock sets.  The server must run in the
  *    thread per request concurrency model in order to let the
  *    clients block on the semaphores.
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef _CONCURRENCY_SERVER_H
 #define _CONCURRENCY_SERVER_H
@@ -22,7 +17,6 @@
 #include "orbsvcs/CosConcurrencyControlC.h"
 #include "orbsvcs/Concurrency/CC_LockSetFactory.h"
 #include "orbsvcs/Concurrency/concurrency_serv_export.h"
-
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -38,15 +32,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Concurrency_Serv_Export TAO_Concurrency_Server
 {
 public:
-  ///Default constructor.
   TAO_Concurrency_Server ();
 
   /// Takes the POA under which to register the Concurrency Service
   /// implementation object.
   TAO_Concurrency_Server (CORBA::ORB_ptr orb,
                           PortableServer::POA_ptr poa);
-
-  /// Destructor.
   ~TAO_Concurrency_Server ();
 
   /// Initialize the concurrency server under the given ORB and POA.
@@ -64,7 +55,7 @@ private:
   CC_LockSetFactory lock_set_factory_;
 
   /// The POA which the lock set factory servant was registered.
-  PortableServer::POA_var poa_;
+  PortableServer::POA_var poa_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

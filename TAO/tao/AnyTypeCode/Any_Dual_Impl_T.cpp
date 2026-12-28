@@ -30,7 +30,7 @@ TAO::Any_Dual_Impl_T<T>::Any_Dual_Impl_T (_tao_destructor destructor,
 }
 
 template<typename T> void
-TAO::Any_Dual_Impl_T<T>::value (const T & val)
+TAO::Any_Dual_Impl_T<T>::value (T const & val)
 {
   ACE_NEW (this->value_,
            T (val));
@@ -39,7 +39,7 @@ TAO::Any_Dual_Impl_T<T>::value (const T & val)
 template<typename T>
 TAO::Any_Dual_Impl_T<T>::Any_Dual_Impl_T (_tao_destructor destructor,
                                           CORBA::TypeCode_ptr tc,
-                                          const T & val)
+                                          T const & val)
   : Any_Impl (destructor,
               tc)
 {
@@ -48,13 +48,8 @@ TAO::Any_Dual_Impl_T<T>::Any_Dual_Impl_T (_tao_destructor destructor,
 
 template<typename T>
 TAO::Any_Dual_Impl_T<T>::Any_Dual_Impl_T (CORBA::TypeCode_ptr tc)
-  : Any_Impl (0,
+  : Any_Impl (nullptr,
               tc)
-{
-}
-
-template<typename T>
-TAO::Any_Dual_Impl_T<T>::~Any_Dual_Impl_T ()
 {
 }
 
@@ -65,7 +60,7 @@ TAO::Any_Dual_Impl_T<T>::insert (CORBA::Any & any,
                                  CORBA::TypeCode_ptr tc,
                                  T * const value)
 {
-  Any_Dual_Impl_T<T> *new_impl = 0;
+  Any_Dual_Impl_T<T> *new_impl {};
   ACE_NEW (new_impl,
            Any_Dual_Impl_T (destructor,
                             tc,
@@ -78,9 +73,9 @@ void
 TAO::Any_Dual_Impl_T<T>::insert_copy (CORBA::Any & any,
                                       _tao_destructor destructor,
                                       CORBA::TypeCode_ptr tc,
-                                      const T & value)
+                                      T const & value)
 {
-  Any_Dual_Impl_T<T> *new_impl = 0;
+  Any_Dual_Impl_T<T> *new_impl {};
   ACE_NEW (new_impl,
            Any_Dual_Impl_T (destructor,
                             tc,
@@ -90,12 +85,12 @@ TAO::Any_Dual_Impl_T<T>::insert_copy (CORBA::Any & any,
 
 template<typename T>
 CORBA::Boolean
-TAO::Any_Dual_Impl_T<T>::extract (const CORBA::Any & any,
+TAO::Any_Dual_Impl_T<T>::extract (CORBA::Any const & any,
                                   _tao_destructor destructor,
                                   CORBA::TypeCode_ptr tc,
-                                  const T *& _tao_elem)
+                                  T const *& _tao_elem)
 {
-  _tao_elem = 0;
+  _tao_elem = nullptr;
 
   try
     {
@@ -114,7 +109,7 @@ TAO::Any_Dual_Impl_T<T>::extract (const CORBA::Any & any,
           TAO::Any_Dual_Impl_T<T> * const narrow_impl =
             dynamic_cast <TAO::Any_Dual_Impl_T<T> *> (impl);
 
-          if (narrow_impl == 0)
+          if (narrow_impl == nullptr)
             {
               TAO_OutputCDR ocdr;
               impl->marshal_value (ocdr);
@@ -131,7 +126,9 @@ TAO::Any_Dual_Impl_T<T>::extract (const CORBA::Any & any,
         dynamic_cast<TAO::Unknown_IDL_Type *> (impl);
 
       if (!unk)
-        return false;
+        {
+          return false;
+        }
 
       // We don't want the rd_ptr of unk to move, in case it is
       // shared by another Any. This copies the state, not the buffer.
@@ -139,7 +136,7 @@ TAO::Any_Dual_Impl_T<T>::extract (const CORBA::Any & any,
 
       return replace (for_reading, any, destructor, any_tc, _tao_elem);
     }
-  catch (const ::CORBA::Exception&)
+  catch (::CORBA::Exception const &)
     {
     }
 
@@ -149,24 +146,24 @@ TAO::Any_Dual_Impl_T<T>::extract (const CORBA::Any & any,
 template<typename T>
 CORBA::Boolean
 TAO::Any_Dual_Impl_T<T>::replace (TAO_InputCDR &cdr,
-                                  const CORBA::Any &any,
+                                  CORBA::Any const &any,
                                   _tao_destructor destructor,
                                   CORBA::TypeCode_ptr any_tc,
-                                  const T *&_tao_elem)
+                                  T const *&_tao_elem)
 {
-  T *empty_value = 0;
+  T *empty_value {};
   ACE_NEW_RETURN (empty_value,
                   T,
                   false);
   std::unique_ptr<T> empty_value_safety (empty_value);
-  TAO::Any_Dual_Impl_T<T> *replacement = 0;
+  TAO::Any_Dual_Impl_T<T> *replacement {};
   ACE_NEW_RETURN (replacement,
                   TAO::Any_Dual_Impl_T<T> (destructor,
                                            any_tc,
                                            empty_value),
                   false);
 
-  std::unique_ptr<TAO::Any_Dual_Impl_T<T> > replacement_safety (replacement);
+  std::unique_ptr<TAO::Any_Dual_Impl_T<T>> replacement_safety (replacement);
 
   CORBA::Boolean const good_decode = replacement->demarshal_value (cdr);
 
@@ -192,7 +189,7 @@ TAO::Any_Dual_Impl_T<T>::marshal_value (TAO_OutputCDR &cdr)
 }
 
 template<typename T>
-const void *
+void const *
 TAO::Any_Dual_Impl_T<T>::value () const
 {
   return this->value_;
@@ -202,14 +199,14 @@ template<typename T>
 void
 TAO::Any_Dual_Impl_T<T>::free_value ()
 {
-  if (this->value_destructor_ != 0)
+  if (this->value_destructor_ != nullptr)
     {
       (*this->value_destructor_) (this->value_);
-      this->value_destructor_ = 0;
+      this->value_destructor_ = nullptr;
     }
 
   ::CORBA::release (this->type_);
-  this->value_ = 0;
+  this->value_ = nullptr;
 }
 
 template<typename T>

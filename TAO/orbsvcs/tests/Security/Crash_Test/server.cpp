@@ -1,16 +1,17 @@
 #include "ace/Get_Opt.h"
+#include <memory>
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/SString.h"
 #include "test_i.h"
 
-const ACE_TCHAR *ior_output_file = 0;
+const ACE_TCHAR *ior_output_file {};
 const char *cert_file = "cacert.pem";
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -33,7 +34,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -44,22 +45,23 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "SERVER (%P): Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "SERVER (%P): Unable to initialize the POA.\n"),
+                            1);
+        }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       Simple_Server_i server_impl (orb.in ());
 
@@ -83,7 +85,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       persistent_poa->activate_object_with_id (oid.in (),
                                                &server_impl);
 
-
       CORBA::Object_var server =
         persistent_poa->create_reference_with_id (oid.in (),
                                                   "IDL:Simple_Server:1.0");
@@ -94,15 +95,17 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // If the ior_output_file exists, output the ior to it
       if (ior_output_file != 0)
         {
-          FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-          if (output_file == 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "SERVER (%P): Cannot open output file "
-                               "for writing IOR: %s",
-                               ior_output_file),
-                              1);
-          ACE_OS::fprintf (output_file, "%s", ior.in ());
-          ACE_OS::fclose (output_file);
+          {
+            std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+              ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+            if (!output_file)
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "SERVER (%P): Cannot open output file "
+                                 "for writing IOR: %s",
+                                 ior_output_file),
+                                1);
+            ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+          }
 
           ACE_DEBUG ((LM_DEBUG,
                       "SERVER (%P): Activated as file://%s\n",
@@ -114,7 +117,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       "SERVER (%P): Activated as <%s>\n",
                       ior.in ()));
         }
-
 
       poa_manager->activate ();
 
@@ -130,7 +132,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("SERVER (%P): Caught exception:");
       return 1;

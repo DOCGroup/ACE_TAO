@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     ValueFactory.h
- *
+ *  @file ValueFactory.h
  *  @author  Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>
  */
-//=============================================================================
 
 #ifndef TAO_VALUEFACTORY_H
 #define TAO_VALUEFACTORY_H
@@ -33,7 +28,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace CORBA
 {
   class AbstractBase;
-  typedef AbstractBase *AbstractBase_ptr;
+  using AbstractBase_ptr = AbstractBase *;
 
   class ValueBase;
 
@@ -42,15 +37,14 @@ namespace CORBA
   extern TAO_Valuetype_Export void add_ref (ValueFactoryBase *);
   extern TAO_Valuetype_Export void remove_ref (ValueFactoryBase *);
 
-  typedef TAO_Value_Var_T<ValueFactoryBase>
-    ValueFactoryBase_var;
+  using ValueFactoryBase_var = TAO_Value_Var_T<ValueFactoryBase>;
 
-  typedef ValueFactoryBase_var ValueFactory_var;
+  using ValueFactory_var = ValueFactoryBase_var;
 
   class TAO_Valuetype_Export ValueFactoryBase
   {
   public:
-    ValueFactoryBase ();
+    ValueFactoryBase () = default;
     virtual ~ValueFactoryBase ();
 
     // non-virtual is non-standard
@@ -66,9 +60,14 @@ namespace CORBA
     /// that support an abstract interface.
     virtual CORBA::AbstractBase_ptr create_for_unmarshal_abstract ();
 
+    ValueFactoryBase (ValueFactoryBase const &) = delete;
+    ValueFactoryBase &operator= (ValueFactoryBase const &) = delete;
+    ValueFactoryBase (ValueFactoryBase &&) = delete;
+    ValueFactoryBase &operator= (ValueFactoryBase &&) = delete;
+
   private:
     /// Reference counter.
-    std::atomic<uint32_t> refcount_;
+    std::atomic<uint32_t> refcount_ {1};
   };
 }  // End CORBA namespace
 
@@ -83,8 +82,8 @@ namespace TAO
     static void add_ref (CORBA::ValueFactoryBase *);
     static void remove_ref (CORBA::ValueFactoryBase *);
 
-    // For INOUT value type arguments, so they can use the same set
-    // of arg classes as interfaces.
+    /// For INOUT value type arguments, so they can use the same set
+    /// of arg classes as interfaces.
     static void release (CORBA::ValueFactoryBase *);
   };
 }
@@ -106,22 +105,20 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 
 // (The obtaining of the repository id is currently not yet like the OMG way. %!)
 //
-// Macro for on the fly registration of a factory (with type Factory).
-// The repository id is taken from the static repository id of the
-// valuetype via tao_repository_id () of the specialized factory.
-// It forgets the pre-registered factory (if any) and the reference
-// to the newly created one. (A new reference could be obtained with
-// orb->lookup_value_factory (char * repo_id) .)
+/// Macro for on the fly registration of a factory (with type Factory).
+/// The repository id is taken from the static repository id of the
+/// valuetype via tao_repository_id () of the specialized factory.
+/// It forgets the pre-registered factory (if any) and the reference
+/// to the newly created one. (A new reference could be obtained with
+/// orb->lookup_value_factory (char * repo_id) .)
 
 #define TAO_OBV_REGISTER_FACTORY(FACTORY, VALUETYPE) \
-  { CORBA::ValueFactory factory = new FACTORY; \
-    CORBA::ValueFactory prev_factory = \
-    TAO_ORB_Core_instance ()->orb ()->register_value_factory (\
+  { CORBA::ValueFactory_var factory (new FACTORY); \
+    CORBA::ValueFactory prev_factory {}; \
+    prev_factory = TAO_ORB_Core_instance ()->orb ()->register_value_factory ( \
       VALUETYPE::_tao_obv_static_repository_id (),\
-                                   factory); \
-    if (prev_factory) prev_factory->_remove_ref (); \
-    factory->_remove_ref (); }
-
+                                   factory.in ()); \
+    if (prev_factory != nullptr) prev_factory->_remove_ref (); }
 
 #include /**/ "ace/post.h"
 

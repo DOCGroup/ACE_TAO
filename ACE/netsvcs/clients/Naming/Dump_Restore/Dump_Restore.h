@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "ace/Event_Handler.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -17,12 +16,17 @@ public:
       UNBIND,
       REBIND
     };
+  /// Initializes name options and the naming context.
   Dump_Restore (int argc, ACE_TCHAR *argv[]);
   // Initialize name options and naming context
-
   ~Dump_Restore ();
+  Dump_Restore (Dump_Restore const &) = delete;
+  Dump_Restore (Dump_Restore &&) = delete;
+  Dump_Restore &operator= (Dump_Restore const &) = delete;
+  Dump_Restore &operator= (Dump_Restore &&) = delete;
 
-  virtual int handle_input (ACE_HANDLE handle);
+  /// Handles user-entered commands.
+  int handle_input (ACE_HANDLE handle) override;
   // Handle user entered commands
 
   void dump ();
@@ -31,22 +35,21 @@ private:
   ACE_TCHAR hostname_[MAXHOSTNAMELEN + 1];
   // Cache the hostname and port number for remote case
 
+  /// Displays the user menu.
   void display_menu ();
-  // Display user menu.
 
+  /// Selects the PROC_LOCAL naming context.
   int set_proc_local ();
-  // Set options to use PROC_LOCAL naming context.
 
+  /// Selects the NODE_LOCAL naming context.
   int set_node_local ();
-  // Set options to use NODE_LOCAL naming context.
 
-  int set_host (const ACE_TCHAR *hostname,
+  /// Selects the NET_LOCAL naming context for a host and port.
+  int set_host (ACE_TCHAR const *hostname,
                 int port);
-  // Set options to use NET_LOCAL naming context specifying host name
-  // and port number.
 
+  /// Exits the application gracefully.
   int quit ();
-  // Gracefully exit.
 
   int populate (Dump_Restore::Operation_Type op);
 
@@ -65,7 +68,7 @@ private:
   char filename_[MAXPATHLEN + 1];
   char dump_filename_[MAXPATHLEN + 1];
 
-  u_short port_;
+  u_short port_ {};
   // port server is listening on
 
   ACE_Naming_Context *ns_context_;
@@ -77,6 +80,6 @@ private:
   FILE *infile_;
   // input file
 
-  ACE_Name_Options *name_options_;
+  ACE_Name_Options *name_options_ {};
   // Name Options associated with the Naming Context
 };

@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file LB_Random.h
- *
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef LB_RANDOM_H
 #define LB_RANDOM_H
@@ -19,7 +13,6 @@
 # if !defined (ACE_LACKS_PRAGMA_ONCE)
 #   pragma once
 # endif /* ACE_LACKS_PRAGMA_ONCE */
-
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -35,7 +28,6 @@ class TAO_LB_Random
   : public virtual POA_CosLoadBalancing::Strategy
 {
 public:
-  /// Constructor.
   /**
    * Seeds the OS' random number generator.
    */
@@ -46,38 +38,37 @@ public:
    *
    * Methods required by the CosLoadBalancing::Strategy interface.
    */
-  //@{
-  virtual char * name ();
+  /// @{
+  char * name () override;
 
-  virtual CosLoadBalancing::Properties * get_properties ();
+  CosLoadBalancing::Properties * get_properties () override;
 
-  virtual void push_loads (
-      const PortableGroup::Location & the_location,
-      const CosLoadBalancing::LoadList & loads);
+  void push_loads (
+      PortableGroup::Location const & the_location,
+      CosLoadBalancing::LoadList const & loads) override;
 
-  virtual CosLoadBalancing::LoadList * get_loads (
+  CosLoadBalancing::LoadList * get_loads (
       CosLoadBalancing::LoadManager_ptr load_manager,
-      const PortableGroup::Location & the_location);
+      PortableGroup::Location const & the_location) override;
 
-  virtual CORBA::Object_ptr next_member (
+  CORBA::Object_ptr next_member (
       PortableGroup::ObjectGroup_ptr object_group,
-      CosLoadBalancing::LoadManager_ptr load_manager);
+      CosLoadBalancing::LoadManager_ptr load_manager) override;
 
-  virtual void analyze_loads (
+  void analyze_loads (
       PortableGroup::ObjectGroup_ptr object_group,
-      CosLoadBalancing::LoadManager_ptr load_manager);
-  //@}
+      CosLoadBalancing::LoadManager_ptr load_manager) override;
+  /// @}
 
   /// Returns the default POA for this servant.
-  virtual PortableServer::POA_ptr _default_POA (
-    );
+  PortableServer::POA_ptr _default_POA () override;
 
   /// TAO-specific underlying implementation of this Random load
   /// balancing strategy's next_member() method.
   static CORBA::Object_ptr _tao_next_member (
       PortableGroup::ObjectGroup_ptr object_group,
       CosLoadBalancing::LoadManager_ptr load_manager,
-      const PortableGroup::Locations & locations);
+      PortableGroup::Locations const & locations);
 
   /// Initialize the random load balancing strategy.
   /**
@@ -86,13 +77,17 @@ public:
    */
   static void init ();
 
+  TAO_LB_Random (TAO_LB_Random const &) = delete;
+  TAO_LB_Random (TAO_LB_Random &&) = delete;
+  TAO_LB_Random & operator= (TAO_LB_Random const &) = delete;
+  TAO_LB_Random & operator= (TAO_LB_Random &&) = delete;
+
 private:
   /// This servant's default POA.
   PortableServer::POA_var poa_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
 
 #include /**/ "ace/post.h"
 

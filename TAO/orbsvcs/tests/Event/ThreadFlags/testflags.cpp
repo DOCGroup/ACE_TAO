@@ -22,9 +22,9 @@
  */
 struct ExpectedValues
 {
-  long flags;
-  long scope;
-  long sched;
+  long flags {};
+  long scope {};
+  long sched {};
 
   ExpectedValues(long f = 0, long sco = 0, long sch = 0)
     : flags(f)
@@ -42,7 +42,11 @@ struct ThreadFlagsTest
     BOTH = 0x3
   };
 
-  ThreadFlagsTest (const char* sym, How assign, ExpectedValues ev, ExpectedValues which_check);
+  ThreadFlagsTest (char const* sym, How assign, ExpectedValues ev, ExpectedValues which_check);
+  ThreadFlagsTest (ThreadFlagsTest const &) = delete;
+  ThreadFlagsTest &operator= (ThreadFlagsTest const &) = delete;
+  ThreadFlagsTest (ThreadFlagsTest &&) = delete;
+  ThreadFlagsTest &operator= (ThreadFlagsTest &&) = delete;
 
   // Execute the test and pass back an ExpectedValues struct where the
   // values are zero if the values were not as expected or non-zero if
@@ -50,7 +54,7 @@ struct ThreadFlagsTest
   // the bitmask of the "How" version of the test that failed.
   int runtest(ExpectedValues& results);
 
-  const char* sym_;
+  char const *sym_;
   How assign_;
   ExpectedValues expected_values_;
   ExpectedValues which_results_to_check_;
@@ -105,7 +109,7 @@ static const ExpectedValues DEFAULTS(0, 0, 0);
 void
 print_results (int how, ExpectedValues expected, ExpectedValues actuals)
 {
-  const char* op =
+  char const* const op =
     (how == ThreadFlagsTest::INIT) ? "INIT" :
     (how == ThreadFlagsTest::ASSIGN) ? "ASSIGN" :
     (how == ThreadFlagsTest::BOTH) ? "BOTH" :
@@ -118,11 +122,11 @@ print_results (int how, ExpectedValues expected, ExpectedValues actuals)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ThreadFlagsTest static_tests[] = {
     // Test 1
-    ThreadFlagsTest(0, ThreadFlagsTest::BOTH, DEFAULTS, CHECK_ALL),
+    ThreadFlagsTest(nullptr, ThreadFlagsTest::BOTH, DEFAULTS, CHECK_ALL),
     // Test 2
     ThreadFlagsTest("THR_CANCEL_DISABLE", ThreadFlagsTest::BOTH, ExpectedValues(THR_CANCEL_DISABLE), CHECK_ALL),
     ThreadFlagsTest("THR_CANCEL_ENABLE", ThreadFlagsTest::BOTH, ExpectedValues(THR_CANCEL_ENABLE), CHECK_ALL),
@@ -149,14 +153,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     ThreadFlagsTest("THR_BOUND|THR_JOINABLE", ThreadFlagsTest::BOTH, ExpectedValues(THR_BOUND|THR_JOINABLE), CHECK_ALL),
     ThreadFlagsTest("THR_SCHED_FIFO|THR_DAEMON|THR_SCOPE_PROCESS", ThreadFlagsTest::BOTH, ExpectedValues(THR_SCHED_FIFO|THR_DAEMON|THR_SCOPE_PROCESS, THR_SCOPE_PROCESS, THR_SCHED_FIFO), CHECK_ALL),
     ThreadFlagsTest("THR_SCHED_DEFAULT|THR_SCOPE_SYSTEM|THR_NEW_LWP", ThreadFlagsTest::BOTH, ExpectedValues(THR_SCHED_DEFAULT|THR_SCOPE_SYSTEM|THR_NEW_LWP, THR_SCOPE_SYSTEM, THR_SCHED_DEFAULT), CHECK_ALL),
-    ThreadFlagsTest("THR_NEW_LWP|THR_SCOPE_SYSTEM|THR_JOINABLE|THR_SCHED_FIFO",
+    ThreadFlagsTest ("THR_NEW_LWP|THR_SCOPE_SYSTEM|THR_JOINABLE|THR_SCHED_FIFO",
                     ThreadFlagsTest::BOTH,
                     ExpectedValues(THR_NEW_LWP|THR_SCHED_FIFO|THR_SCOPE_SYSTEM|THR_JOINABLE, THR_SCOPE_SYSTEM, THR_SCHED_FIFO),
                     CHECK_ALL)
   };
 
-  int returnval = 0;
-  const size_t numtests = sizeof(static_tests)/sizeof(static_tests[0]);
+  int returnval {};
+  size_t const numtests = sizeof(static_tests)/sizeof(static_tests[0]);
   if (argc > 1)
     {
       ACE_TCHAR* which_test = 0;
@@ -218,7 +222,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
               ACE_DEBUG ((LM_DEBUG, "ok.\n"));
             }
         }
-
     }
 
   return returnval;

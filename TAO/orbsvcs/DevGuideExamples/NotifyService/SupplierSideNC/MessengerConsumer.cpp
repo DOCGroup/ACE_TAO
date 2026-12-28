@@ -3,7 +3,6 @@
 #include "orbsvcs/CosNotifyChannelAdminC.h"
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/CosNamingC.h"
-
 #include "StructuredEventConsumer_i.h"
 #include <iostream>
 
@@ -14,10 +13,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-    CORBA::Object_var naming_obj =
-      orb->resolve_initial_references ("NameService");
+    CORBA::Object_var const naming_obj = orb->resolve_initial_references ("NameService");
 
     if (CORBA::is_nil(naming_obj.in())) {
       std::cerr << "Unable to find naming service" << std::endl;
@@ -25,11 +23,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     CosNaming::NamingContext_var naming_context =
-      CosNaming::NamingContext::_narrow(naming_obj.in());
+      CosNaming::NamingContext::_narrow (naming_obj.in ());
 
     CosNaming::Name name(1);
     name.length (1);
-    name[0].id = CORBA::string_dup("MyEventChannel");
+    name[0].id = CORBA::string_dup ("MyEventChannel");
     CORBA::Object_var ecObj = naming_context->resolve(name);
 
     CosNotifyChannelAdmin::EventChannel_var ec =
@@ -79,7 +77,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     added.length (1);
     removed.length (0);
 
-    added[0].domain_name =  CORBA::string_dup ("*");
+    added[0].domain_name = CORBA::string_dup ("*");
     added[0].type_name = CORBA::string_dup ("*");
 
     consumer_admin->subscription_change (added, removed);
@@ -107,7 +105,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNotifyChannelAdmin::ProxyID consumeradmin_proxy_id;
 
     CosNotifyChannelAdmin::ProxySupplier_var proxy_supplier =
-      consumer_admin->obtain_notification_push_supplier(
+      consumer_admin->obtain_notification_push_supplier (
       CosNotifyChannelAdmin::STRUCTURED_EVENT,
       consumeradmin_proxy_id);
 
@@ -122,13 +120,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-    supplier_proxy->connect_structured_push_consumer(consumer.in());
+    supplier_proxy->connect_structured_push_consumer (consumer.in ());
 
     PortableServer::POAManager_var poa_manager = poa->the_POAManager();
 
-    poa_manager->activate();
+    poa_manager->activate ();
 
-    orb->run();
+    orb->run ();
     orb->destroy ();
    }
    catch(const CORBA::Exception& ex) {

@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file RTScheduler.h
- *
- *   Takes care of the RT Scheduler loading on static build.
- *
+ *   @brief Takes care of the RT Scheduler loading on static build.
  *  @author  Yamuna Krishnamurthy <yamuna@oomworks.com>
  */
-//=============================================================================
 
 #ifndef TAO_RTSCHEDULER_H_
 #define TAO_RTSCHEDULER_H_
@@ -27,7 +21,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTScheduler_Export TAO_RTScheduler_Initializer
 {
 public:
-  // Constructor.
   TAO_RTScheduler_Initializer ();
 };
 

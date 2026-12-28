@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   PI_Server.h
- *
+ *  @file PI_Server.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-// ===================================================================
 
 #ifndef TAO_PI_SERVER_H
 #define TAO_PI_SERVER_H
@@ -29,6 +24,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_PI_Server_Export TAO_PI_Server_Init
 {
 public:
+  TAO_PI_Server_Init () = delete;
   /// Used to force the initialization of the ORB code.
   static int Initializer ();
 };

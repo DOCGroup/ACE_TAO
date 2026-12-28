@@ -1,24 +1,21 @@
-
-//=============================================================================
 /**
- *  @file    collection.cpp
+ *  @file collection.cpp
  *
- *   Shows how applications can use the ACE_Token_Collection
+ *   @brief Shows how applications can use the ACE_Token_Collection
  *   utility.  This example creates three collections and spawns a
  *   thread to operate on each.  The threads use the collective
  *   acquire, renew, and release features of ACE_Token_Collection.
  *
  *  @author Tim Harrison
  */
-//=============================================================================
-
-
 #include "ace/Get_Opt.h"
+#include "ace/OS_main.h"
 #include "ace/Local_Tokens.h"
 #include "ace/Token_Collection.h"
 #include "ace/Remote_Tokens.h"
 #include "ace/Thread_Manager.h"
 #include "ace/Service_Config.h"
+#include <atomic>
 
 
 #if defined (ACE_HAS_THREADS) && defined (ACE_HAS_THREADS_LIBRARY)
@@ -27,14 +24,16 @@ static const char *server_host = ACE_DEFAULT_SERVER_HOST;
 static int server_port = ACE_DEFAULT_SERVER_PORT;
 // unused:  static int threads = 2;
 static int iterations = 50;
-static int debug = 0;
-static int remote = 0;
+static int debug {};
+static int remote {};
 // unused:  static int tokens = 5;
 
-static void *
+static std::atomic<bool> worker_failed {};
+
+static ACE_THR_FUNC_RETURN
 run_thread (void *vp)
 {
-  ACE_Token_Proxy *collection = (ACE_Token_Proxy *) vp;
+  ACE_Token_Proxy * const collection = static_cast<ACE_Token_Proxy *> (vp);
 
   int count = iterations;
   while (count--)
@@ -46,8 +45,9 @@ run_thread (void *vp)
               ACE_DEBUG ((LM_DEBUG, "deadlock detected in acquire"));
               continue;
             }
-          ACE_ERROR ((LM_ERROR, "(%t) %p acquire failed\n","run_thread"));
-          return (void *) -1;
+          ACE_ERROR ((LM_ERROR, "(%t) %p acquire failed\n", "run_thread"));
+          worker_failed = true;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) %s acquired.\n", collection->name ()));
@@ -59,24 +59,26 @@ run_thread (void *vp)
               ACE_DEBUG ((LM_DEBUG, "deadlock detected"));
               goto deadlock;
             }
-          ACE_ERROR ((LM_ERROR, "(%t) %p renew failed\n","run_thread"));
-          return (void *) -1;
+          ACE_ERROR ((LM_ERROR, "(%t) %p renew failed\n", "run_thread"));
+          worker_failed = true;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) %s renewed.\n", collection->name ()));
 
-      deadlock:
-        if (collection->release () == -1)
-          {
-            ACE_ERROR ((LM_ERROR, "(%t) %p release failed\n","run_thread"));
-            return (void *) -1;
-          }
+    deadlock:
+      if (collection->release () == -1)
+        {
+          ACE_ERROR ((LM_ERROR, "(%t) %p release failed\n", "run_thread"));
+          worker_failed = true;
+          return ACE_THR_FUNC_RETURN_ERROR;
+        }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) %s released.\n", collection->name ()));
     }
 
   ACE_DEBUG ((LM_DEBUG, "(%t) thread exiting.\n"));
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static int
@@ -122,10 +124,12 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc, argv) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_Token_Proxy *A;  // Mutex *A*.
   ACE_Token_Proxy *B;  // Mutex *B*.
@@ -170,32 +174,37 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   // Spawn off three threads.
   ACE_Thread_Manager *mgr = ACE_Thread_Manager::instance ();
 
-  if (mgr->spawn (ACE_THR_FUNC (run_thread),
-                  (void *) &collectionAR, THR_BOUND | THR_SUSPENDED) == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn 1 failed"), -1);
+  if (mgr->spawn (run_thread, &collectionAR, THR_BOUND | THR_SUSPENDED) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn 1 failed"), -1);
+    }
 
-  if (mgr->spawn (ACE_THR_FUNC (run_thread),
-                  (void *) &collectionAW, THR_BOUND | THR_SUSPENDED) == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn 2 failed"), -1);
+  if (mgr->spawn (run_thread, &collectionAW, THR_BOUND | THR_SUSPENDED) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn 2 failed"), -1);
+    }
 
-  if (mgr->spawn (ACE_THR_FUNC (run_thread),
-                  (void *) &collectionBR, THR_BOUND | THR_SUSPENDED) == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn 3 failed"), -1);
+  if (mgr->spawn (run_thread, &collectionBR, THR_BOUND | THR_SUSPENDED) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn 3 failed"), -1);
+    }
 
 #if ! defined (ACE_HAS_PTHREADS)
   if (mgr->resume_all () == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "resume failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "resume failed"), -1);
+    }
 #endif
 
   // Wait for all threads to exit.
   mgr->wait ();
 
-  return 0;
+  return worker_failed.load () ? 1 : 0;
 }
 
 #else
 int
-ACE_TMAIN(int, ACE_TCHAR *[])
+ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACE_ERROR_RETURN ((LM_ERROR,
                      "threads not supported on this platform\n"), -1);

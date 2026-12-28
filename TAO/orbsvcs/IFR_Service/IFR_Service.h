@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    IFR_Service.h
- *
+ *  @file IFR_Service.h
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef IFR_SERVICE_H
 #define IFR_SERVICE_H
@@ -28,15 +23,18 @@
 class IFR_Service
 {
 public:
-  /// Default constructor.
   IFR_Service ();
 
-  /// Destructor
+  IFR_Service (IFR_Service const &) = delete;
+  IFR_Service (IFR_Service &&) = delete;
+  IFR_Service &operator= (IFR_Service const &) = delete;
+  IFR_Service &operator= (IFR_Service &&) = delete;
+
   ~IFR_Service ();
 
   /// Initialize the IFR service.
   int init (int argc,
-            ACE_TCHAR *argv[]);
+            ACE_TCHAR * argv[]);
 
   /// Shut down the IFR Service.
   int fini ();

@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 #include "Client_ORBInitializer.h"
 #include "tao/ORBInitializer_Registry.h"
 
@@ -15,13 +13,13 @@ Client_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr)
 {
   ++pre_init_called;
 
-  if (second_ != 0)
+  if (second_ != nullptr)
     {
       PortableInterceptor::register_orb_initializer (second_);
 
       // Registered the initializer, clear the pointer so that we only do it
       // once
-      second_ = 0;
+      second_ = nullptr;
     }
 }
 

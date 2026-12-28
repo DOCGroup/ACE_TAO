@@ -1,8 +1,5 @@
-// -*- C++ -*-
-
 /**
- *  @file   ESF_Worker.h
- *
+ *  @file ESF_Worker.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  *  http://doc.ece.uci.edu/~coryan/EC/index.html
@@ -45,7 +42,7 @@ public:
 
   /// Used by the collection to inform the worker
   /// the number of proxies in the collection.
-  virtual void set_size(size_t size);
+  virtual void set_size (size_t size);
 
   /// Callback interface.
   virtual void work (Object *object) = 0;

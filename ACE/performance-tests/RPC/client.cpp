@@ -7,9 +7,9 @@
 
 int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
-  char* host = 0;
+  char* host {};
   int nsamples = 10000;
-  int c;
+  int c {};
 
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT("h:i:"));
@@ -17,7 +17,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
   while ((c = getopt ()) != -1)
     {
   //FUZZ: enable check_for_lack_ACE_OS
-      switch ((char) c)
+      switch (c)
         {
         case 'h':
           host = getopt.opt_arg ();
@@ -29,7 +29,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         }
     }
 
-  if (host == 0)
+  if (host == nullptr)
     {
       ACE_DEBUG ((LM_DEBUG, "Usage: client -h host -i iterations\n"));
       return 1;
@@ -46,15 +46,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
   ACE_Throughput_Stats throughput;
 
-  ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
   for (int i = 0; i != nsamples; ++i)
     {
-      ACE_hrtime_t start = ACE_OS::gethrtime ();
+      ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
-      int p = 0;
+      int p {};
       (void) ping_1 (&p, cl);
 
-      ACE_hrtime_t end = ACE_OS::gethrtime ();
+      ACE_hrtime_t const end = ACE_OS::gethrtime ();
 
       throughput.sample (end - test_start,
                          end - start);

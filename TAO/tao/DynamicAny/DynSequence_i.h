@@ -1,13 +1,7 @@
-// -*- C++ -*-
-//=============================================================================
 /**
- *  @file    DynSequence_i.h
- *
+ *  @file DynSequence_i.h
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
-
 #ifndef TAO_DYNSEQUENCE_I_H
 #define TAO_DYNSEQUENCE_I_H
 #include /**/ "ace/pre.h"
@@ -40,58 +34,65 @@ class TAO_DynamicAny_Export TAO_DynSequence_i
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
-  TAO_DynSequence_i (CORBA::Boolean allow_truncation=true);
-
-  /// Destructor.
-  ~TAO_DynSequence_i () = default;
+  // = Use copy() or assign() instead of these
+  TAO_DynSequence_i (TAO_DynSequence_i const &src) = delete;
+  TAO_DynSequence_i &operator= (TAO_DynSequence_i const &src) = delete;
+  TAO_DynSequence_i (TAO_DynSequence_i &&) = delete;
+  TAO_DynSequence_i &operator= (TAO_DynSequence_i &&) = delete;
+  explicit TAO_DynSequence_i (CORBA::Boolean allow_truncation = true);
+  ~TAO_DynSequence_i () override = default;
 
   /// Initialize using just a TypeCode.
   void init (CORBA::TypeCode_ptr tc);
 
   /// Initialize using an Any.
-  void init (const CORBA::Any& any);
+  void init (CORBA::Any const& any);
 
-  // = LocalObject methods.
+  /// @name LocalObject methods
+  /// @{
+
   static TAO_DynSequence_i *_narrow (CORBA::Object_ptr obj);
 
-  // = Functions specific to DynSequence.
+  /// @}
 
-  virtual CORBA::ULong get_length ();
+  /// @name Functions specific to DynSequence
+  /// @{
 
-  virtual void set_length (CORBA::ULong len);
+  CORBA::ULong get_length () override;
 
-  virtual DynamicAny::AnySeq * get_elements ();
+  void set_length (CORBA::ULong len) override;
 
-  virtual void set_elements (const DynamicAny::AnySeq & value);
+  DynamicAny::AnySeq * get_elements () override;
 
-  virtual DynamicAny::DynAnySeq * get_elements_as_dyn_any ();
+  void set_elements (DynamicAny::AnySeq const& value) override;
 
-  virtual void set_elements_as_dyn_any (const DynamicAny::DynAnySeq & value);
+  DynamicAny::DynAnySeq * get_elements_as_dyn_any () override;
 
+  void set_elements_as_dyn_any (DynamicAny::DynAnySeq const& value) override;
 
-  // = DynAny common functions not implemented in class TAO_DynCommon.
+  /// @}
 
-  virtual void from_any (const CORBA::Any & value);
+  /// @name DynAny common functions not implemented in TAO_DynCommon
+  /// @{
 
-  virtual CORBA::Any * to_any ();
+  void from_any (CORBA::Any const& value) override;
 
-  virtual CORBA::Boolean equal (DynamicAny::DynAny_ptr dyn_any);
+  CORBA::Any * to_any () override;
 
-  virtual void destroy ();
+  CORBA::Boolean equal (DynamicAny::DynAny_ptr dyn_any) override;
 
-  virtual DynamicAny::DynAny_ptr current_component ();
+  void destroy () override;
+
+  DynamicAny::DynAny_ptr current_component () override;
+
+  /// @}
 
 private:
-  // Utility, turns the type of elements contained in the sequence.
+  /// Utility, turns the type of elements contained in the sequence.
   CORBA::TypeCode_ptr get_element_type ();
 
-  // Called by both versions of init().
+  /// Called by both versions of init().
   void init_common ();
-
-  // = Use copy() or assign() instead of these
-  TAO_DynSequence_i (const TAO_DynSequence_i &src) = delete;
-  TAO_DynSequence_i &operator= (const TAO_DynSequence_i &src) = delete;;
 
 private:
   /// Each component is also a DynAny.

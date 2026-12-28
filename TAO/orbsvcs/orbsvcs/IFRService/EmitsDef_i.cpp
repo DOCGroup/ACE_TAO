@@ -10,15 +10,12 @@ TAO_EmitsDef_i::TAO_EmitsDef_i (TAO_Repository_i *repo)
 {
 }
 
-TAO_EmitsDef_i::~TAO_EmitsDef_i ()
-{
-}
+TAO_EmitsDef_i::~TAO_EmitsDef_i () = default;
 
 CORBA::DefinitionKind
 TAO_EmitsDef_i::def_kind ()
 {
   return CORBA::dk_Emits;
 }
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL

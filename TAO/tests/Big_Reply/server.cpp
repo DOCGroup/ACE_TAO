@@ -1,54 +1,62 @@
 #include "ace/Get_Opt.h"
+#include <memory>
 #include "Big_Reply_i.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/Task.h"
 
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+  int thread_count {1};
+};
 
 // We can change this value if wanted..
-const CORBA::ULong data_size = 4000000;
+CORBA::ULong constexpr data_size = 4000000;
 
 class OrbTask : public ACE_Task_Base
 {
 public:
-  OrbTask(const CORBA::ORB_ptr orb)
-      : orb_(CORBA::ORB::_duplicate(orb))
+  OrbTask (CORBA::ORB_ptr orb)
+    : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }
+  OrbTask (OrbTask const &) = delete;
+  OrbTask &operator= (OrbTask const &) = delete;
+  OrbTask (OrbTask &&) = delete;
+  OrbTask &operator= (OrbTask &&) = delete;
 
-  virtual int svc()
+  int svc () override
   {
-      try
-        {
-          this->orb_->run ();
-        }
-      catch (const CORBA::Exception&)
-        {
-        }
-      return 0;
+    try
+      {
+        this->orb_->run ();
+      }
+    catch (CORBA::Exception const &)
+      {
+      }
+    return 0;
   }
 
 private:
   CORBA::ORB_var orb_;
 };
 
-static int n_threads = 1;
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:s:t:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
       case 't':
-        n_threads = ACE_OS::atoi(get_opts.opt_arg());
+        options.thread_count = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case '?':
       default:
@@ -65,8 +73,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   ACE_DEBUG ((LM_DEBUG, "Starting server\n"));
 
   try
@@ -74,33 +83,33 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
+      {
         return 1;
+      }
 
-      Big_Reply_i *big_reply_gen = 0;
-
+      Big_Reply_i *big_reply_gen {};
       ACE_NEW_RETURN (big_reply_gen,
                       Big_Reply_i (orb.in (),
                                    data_size),
                       1);
 
 
-      PortableServer::ServantBase_var big_reply_owner_transfer(big_reply_gen);
+      PortableServer::ServantBase_var big_reply_owner_transfer (big_reply_gen);
 
       PortableServer::ObjectId_var id =
         root_poa->activate_object (big_reply_gen);
@@ -114,31 +123,30 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->object_to_string (big_reply.in ());
 
       // If the ior_output_file exists, output the ior to it
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s\n",
-                           ior_output_file),
-                              1);
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+        if (!output_file)
+          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s\n", options.ior_output_file), 1);
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       poa_manager->activate ();
 
-      OrbTask task(orb.in());
+      OrbTask task (orb.in ());
 
       if (task.activate (THR_NEW_LWP | THR_JOINABLE,
-                           n_threads) != 0)
+                           options.thread_count) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot activate threads\n"),
                           1);
-      task.wait();
+      task.wait ();
 
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
 
       root_poa->destroy (true, true);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

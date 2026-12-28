@@ -1,16 +1,10 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    IIOP_Connector.h
- *
- *  IIOP specific connector processing
- *
+ *  @file IIOP_Connector.h
+ *  @brief IIOP specific connector processing
  *  @author Fred Kuhns <fredk@cs.wustl.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_IIOP_CONNECTOR_H
 #define TAO_IIOP_CONNECTOR_H
@@ -36,8 +30,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_IIOP_Endpoint;
 
-// ****************************************************************
-
 /**
  * @class TAO_IIOP_Connector
  *
@@ -50,64 +42,59 @@ class TAO_IIOP_Endpoint;
 class TAO_Export TAO_IIOP_Connector : public TAO_Connector
 {
 public:
-  /// Constructor.
+  TAO_IIOP_Connector (TAO_IIOP_Connector const &) = delete;
+  TAO_IIOP_Connector &operator= (TAO_IIOP_Connector const &) = delete;
+  TAO_IIOP_Connector (TAO_IIOP_Connector &&) = delete;
+  TAO_IIOP_Connector &operator= (TAO_IIOP_Connector &&) = delete;
   TAO_IIOP_Connector ();
+  ~TAO_IIOP_Connector () override;
 
-  /// Destructor.
-  ~TAO_IIOP_Connector ();
+  int open (TAO_ORB_Core *orb_core) override;
+  int close () override;
+  TAO_Profile *create_profile (TAO_InputCDR & cdr) override;
 
-  // = The TAO_Connector methods, please check the documentation on
-  // Transport_Connector.h
-  int open (TAO_ORB_Core *orb_core);
-  int close ();
-  TAO_Profile *create_profile (TAO_InputCDR& cdr);
+  int check_prefix (char const *endpoint) override;
 
-  virtual int check_prefix (const char *endpoint);
-
-  virtual char object_key_delimiter () const;
+  char object_key_delimiter () const override;
 
 public:
-  typedef TAO_Connect_Concurrency_Strategy<TAO_IIOP_Connection_Handler>
-          TAO_IIOP_CONNECT_CONCURRENCY_STRATEGY;
+  using TAO_IIOP_CONNECT_CONCURRENCY_STRATEGY =
+    TAO_Connect_Concurrency_Strategy<TAO_IIOP_Connection_Handler>;
 
-  typedef TAO_Connect_Creation_Strategy<TAO_IIOP_Connection_Handler>
-          TAO_IIOP_CONNECT_CREATION_STRATEGY;
+  using TAO_IIOP_CONNECT_CREATION_STRATEGY =
+    TAO_Connect_Creation_Strategy<TAO_IIOP_Connection_Handler>;
 
-  typedef ACE_Connect_Strategy<TAO_IIOP_Connection_Handler,
-                               ACE_SOCK_CONNECTOR>
-          TAO_IIOP_CONNECT_STRATEGY;
+  using TAO_IIOP_CONNECT_STRATEGY = ACE_Connect_Strategy<TAO_IIOP_Connection_Handler,
+                                                          ACE_SOCK_CONNECTOR>;
 
-  typedef ACE_Strategy_Connector<TAO_IIOP_Connection_Handler,
-                                 ACE_SOCK_CONNECTOR>
-          TAO_IIOP_BASE_CONNECTOR;
+  using TAO_IIOP_BASE_CONNECTOR = ACE_Strategy_Connector<TAO_IIOP_Connection_Handler,
+                                                          ACE_SOCK_CONNECTOR>;
 
 protected:
   /// A flag indicating the actual connector supports parallel
   /// connection attempts. The base implementation always returns
   /// 0. Override to return non-zero if parallel connection attempts
   /// may be tried.
-  virtual int supports_parallel_connects () const;
+  int supports_parallel_connects () const override;
 
-  // = The TAO_Connector methods, please check the documentation on
-  // Transport_Connector.h
-  int set_validate_endpoint (TAO_Endpoint *ep);
+  int set_validate_endpoint (TAO_Endpoint *ep) override;
 
-  virtual TAO_Transport *make_connection (
+  TAO_Transport *make_connection (
       TAO::Profile_Transport_Resolver *r,
       TAO_Transport_Descriptor_Interface &desc,
-      ACE_Time_Value *timeout = nullptr);
+      ACE_Time_Value *timeout = nullptr) override;
 
-  virtual TAO_Transport *make_parallel_connection (
+  TAO_Transport *make_parallel_connection (
       TAO::Profile_Transport_Resolver *r,
                                   TAO_Transport_Descriptor_Interface &desc,
-                                  ACE_Time_Value *timeout = nullptr);
+                                  ACE_Time_Value *timeout = nullptr) override;
 
   /// More TAO_Connector methods, please check the documentation on
   /// Transport_Connector.h
-  virtual TAO_Profile *make_profile ();
+  TAO_Profile *make_profile () override;
 
   /// Cancel the passed cvs handler from the connector
-  virtual int cancel_svc_handler (TAO_Connection_Handler * svc_handler);
+  int cancel_svc_handler (TAO_Connection_Handler * svc_handler) override;
 
 private:
   /// This is the first half of making a connection. Both make_connection
@@ -129,7 +116,6 @@ private:
                                       TAO::Profile_Transport_Resolver *r,
                                       TAO_LF_Multi_Event *mev,
                                       ACE_Time_Value *timeout = nullptr);
-
 
   /// Return the remote endpoint, a helper function
   TAO_IIOP_Endpoint *remote_endpoint (TAO_Endpoint *ep);

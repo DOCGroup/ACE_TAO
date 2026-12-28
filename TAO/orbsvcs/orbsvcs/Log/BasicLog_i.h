@@ -1,17 +1,10 @@
-/* -*- C++ -*- */
-
-//=============================================================================
 /**
- *  @file   BasicLog_i.h
- *
- *  Implementation of the DsLogAdmin::BasicLog interface.
- *
+ *  @file BasicLog_i.h
+ *  @brief Implementation of the DsLogAdmin::BasicLog interface.
  *  @author Matthew Braun <mjb2@cs.wustl.edu>
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
- *  @David A. Hanvey <d.hanvey@qub.ac.uk>
+ *  @author David A. Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
-
 
 #ifndef TAO_TLS_BASICLOG_I_H
 #define TAO_TLS_BASICLOG_I_H
@@ -50,7 +43,10 @@ class TAO_Log_Serv_Export TAO_BasicLog_i :
   public POA_DsLogAdmin::BasicLog
 {
 public:
-  /// Constructor.
+  TAO_BasicLog_i (TAO_BasicLog_i const &) = delete;
+  TAO_BasicLog_i (TAO_BasicLog_i &&) = delete;
+  TAO_BasicLog_i &operator= (TAO_BasicLog_i const &) = delete;
+  TAO_BasicLog_i &operator= (TAO_BasicLog_i &&) = delete;
   TAO_BasicLog_i (CORBA::ORB_ptr orb,
                   PortableServer::POA_ptr poa,
                   TAO_LogMgr_i &logmgr_i,
@@ -58,21 +54,20 @@ public:
                   DsLogAdmin::LogId id);
 
   /// Duplicate the log.
-  virtual DsLogAdmin::Log_ptr copy (DsLogAdmin::LogId &id);
+  DsLogAdmin::Log_ptr copy (DsLogAdmin::LogId_out id) override;
 
   /// Duplicate the log specifying an id.
-  virtual DsLogAdmin::Log_ptr copy_with_id (DsLogAdmin::LogId id);
+  DsLogAdmin::Log_ptr copy_with_id (DsLogAdmin::LogId id) override;
 
   /// Destroy the log object and all contained records.
-  void destroy ();
+  void destroy () override;
 
 protected:
-  /// Destructor.
   /**
    * Protected destructor to enforce proper memory management through
    * reference counting.
    */
-  ~TAO_BasicLog_i ();
+  ~TAO_BasicLog_i () override;
 
 private:
   /// POA.

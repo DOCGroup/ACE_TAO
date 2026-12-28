@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Caching_Strategies_T.h
- *
+ *  @file Caching_Strategies_T.h
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef ACE_CACHING_STRATEGIES_H
 #define ACE_CACHING_STRATEGIES_H
@@ -42,7 +37,6 @@ template <class ATTRIBUTES, class CACHING_UTILITY>
 class ACE_Caching_Strategy
 {
 public:
-  /// Destructor.
   virtual ~ACE_Caching_Strategy ();
 
   /// Accessor method for the timer attributes.
@@ -54,12 +48,13 @@ public:
   /// Set the percentage of entries to purge.
   virtual void purge_percent (double percentage) = 0;
 
-  // = Strategy related Operations
+  /// @name Strategy-related operations
+  /// @{
 
   /// This method acts as a notification about the CONTAINERs bind
   /// method call.
   virtual int notify_bind (int result,
-                           const ATTRIBUTES &attr) = 0;
+                           ATTRIBUTES const &attr) = 0;
 
   /// This method acts as a notification about the CONTAINERs find
   /// method call
@@ -69,7 +64,7 @@ public:
   /// This method acts as a notification about the CONTAINERs unbind
   /// method call
   virtual int notify_unbind (int result,
-                             const ATTRIBUTES &attr) = 0;
+                             ATTRIBUTES const &attr) = 0;
 
   /// This method acts as a notification about the CONTAINERs trybind
   /// method call
@@ -79,7 +74,8 @@ public:
   /// This method acts as a notification about the CONTAINERs rebind
   /// method call
   virtual int notify_rebind (int result,
-                             const ATTRIBUTES &attr) = 0;
+                             ATTRIBUTES const &attr) = 0;
+  /// @}
 
   /// Purge the cache.
   virtual CACHING_UTILITY &caching_utility () = 0;
@@ -108,64 +104,63 @@ class ACE_Caching_Strategy_Adapter
   : public ACE_Caching_Strategy<ATTRIBUTES, CACHING_UTILITY>
 {
 public:
-  /// Constructor.
-  ACE_Caching_Strategy_Adapter (IMPLEMENTATION *implementation = 0,
+  ACE_Caching_Strategy_Adapter (IMPLEMENTATION *implementation = nullptr,
                                 bool delete_implementation = false);
-
-  /// Destructor.
-  ~ACE_Caching_Strategy_Adapter ();
+  ~ACE_Caching_Strategy_Adapter () override;
 
   /// Accessor method for the timer attributes.
-  ATTRIBUTES attributes ();
+  ATTRIBUTES attributes () override;
 
   /// Get the percentage of entries to purge.
-  double purge_percent ();
+  double purge_percent () override;
 
   /// Set the percentage of entries to purge.
-  void purge_percent (double percentage);
+  void purge_percent (double percentage) override;
 
-  // = Strategy related Operations
+  /// @name Strategy-related operations
+  /// @{
 
   /// This method acts as a notification about the CONTAINERs bind
   /// method call.
   int notify_bind (int result,
-                   const ATTRIBUTES &attr);
+                   ATTRIBUTES const &attr) override;
 
   /// This method acts as a notification about the CONTAINERs find
   /// method call
   int notify_find (int result,
-                   ATTRIBUTES &attr);
+                   ATTRIBUTES &attr) override;
 
   /// This method acts as a notification about the CONTAINERs unbind
   /// method call
   int notify_unbind (int result,
-                     const ATTRIBUTES &attr);
+                     ATTRIBUTES const &attr) override;
 
   /// This method acts as a notification about the CONTAINERs trybind
   /// method call
   int notify_trybind (int result,
-                      ATTRIBUTES &attr);
+                      ATTRIBUTES &attr) override;
 
   /// This method acts as a notification about the CONTAINERs rebind
   /// method call
   int notify_rebind (int result,
-                     const ATTRIBUTES &attr);
+                     ATTRIBUTES const &attr) override;
+  /// @}
 
   /// Accessor to the implementation.
   IMPLEMENTATION &implementation ();
 
   /// Purge the cache.
-  CACHING_UTILITY &caching_utility ();
+  CACHING_UTILITY &caching_utility () override;
 
   /// Dumps the state of the object.
-  void dump () const;
+  void dump () const override;
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
 private:
   /// Implementation class.
-  IMPLEMENTATION *implementation_;
+  IMPLEMENTATION *implementation_ {};
 
   /// Do we need to delete the implementation?
   bool delete_implementation_;
@@ -197,21 +192,26 @@ template <class ATTRIBUTES, class CACHING_UTILITY>
 class ACE_LRU_Caching_Strategy
 {
 public:
-  // Traits.
+  /// @name Traits
+  /// @{
   using CACHING_ATTRIBUTES = ATTRIBUTES;
+  /// @}
 
-  // = Initialisation and termination.
+  /// @name Initialization and termination
+  /// @{
 
   /**
-   * The <container> is the map in which the entries reside.  The
+   * The @c container is the map in which the entries reside.  The
    * timer attribute is initialed to zero in this constructor.  And
-   * the <purge_percent> field denotes the percentage of the entries
+   * the @c purge_percent field denotes the percentage of the entries
    * in the cache which can be purged automagically and by default is
    * set to 10%.
    */
   ACE_LRU_Caching_Strategy ();
+  /// @}
 
-  // = Operations of the strategy.
+  /// @name Strategy operations
+  /// @{
 
   /// Accessor method for the timer attributes.
   ATTRIBUTES attributes ();
@@ -221,13 +221,15 @@ public:
 
   /// Set the percentage of entries to purge.
   void purge_percent (double percentage);
+  /// @}
 
-  // =  Strategy related Operations
+  /// @name Strategy-related operations
+  /// @{
 
   /// This method acts as a notification about the CONTAINERs bind
   /// method call.
   int notify_bind (int result,
-                   const ATTRIBUTES &attr);
+                   ATTRIBUTES const &attr);
 
   /// This method acts as a notification about the CONTAINERs find
   /// method call
@@ -237,8 +239,7 @@ public:
   /// This method acts as a notification about the CONTAINERs unbind
   /// method call
   int notify_unbind (int result,
-                     const ATTRIBUTES &attr);
-
+                     ATTRIBUTES const &attr);
 
   /// This method acts as a notification about the CONTAINERs trybind
   /// method call
@@ -248,7 +249,8 @@ public:
   /// This method acts as a notification about the CONTAINERs rebind
   /// method call
   int notify_rebind (int result,
-                     const ATTRIBUTES &attr);
+                     ATTRIBUTES const &attr);
+  /// @}
 
   /// Purge the cache.
   CACHING_UTILITY &caching_utility ();
@@ -298,21 +300,26 @@ template <class ATTRIBUTES, class CACHING_UTILITY>
 class ACE_LFU_Caching_Strategy
 {
 public:
-  // Traits.
+  /// @name Traits
+  /// @{
   using CACHING_ATTRIBUTES = ATTRIBUTES;
+  /// @}
 
-  // = Initialisation and termination methods.
+  /// @name Initialization and termination methods
+  /// @{
 
   /**
-   * The <container> is the map in which the entries reside.  The
+   * The @c container is the map in which the entries reside.  The
    * timer attribute is initialed to zero in this constructor.  And
-   * the <purge_percent> field denotes the percentage of the entries
+   * the @c purge_percent field denotes the percentage of the entries
    * in the cache which can be purged automagically and by default is
    * set to 10%.
    */
   ACE_LFU_Caching_Strategy ();
+  /// @}
 
-  // = Strategy methods.
+  /// @name Strategy methods
+  /// @{
 
   /// Access the attributes.
   ATTRIBUTES attributes ();
@@ -322,13 +329,15 @@ public:
 
   /// Set the percentage of entries to purge.
   void purge_percent (double percentage);
+  /// @}
 
-  // =  Strategy related Operations
+  /// @name Strategy-related operations
+  /// @{
 
   /// This method acts as a notification about the CONTAINERs bind
   /// method call.
   int notify_bind (int result,
-                   const ATTRIBUTES &attr);
+                   ATTRIBUTES const &attr);
 
   /// Lookup notification.
   int notify_find (int result,
@@ -337,7 +346,7 @@ public:
   /// This method acts as a notification about the CONTAINERs unbind
   /// method call
   int notify_unbind (int result,
-                     const ATTRIBUTES &attr);
+                     ATTRIBUTES const &attr);
 
   /// This method acts as a notification about the CONTAINERs trybind
   /// method call
@@ -347,7 +356,8 @@ public:
   /// This method acts as a notification about the CONTAINERs rebind
   /// method call
   int notify_rebind (int result,
-                     const ATTRIBUTES &attr);
+                     ATTRIBUTES const &attr);
+  /// @}
 
   /// Purge the cache.
   CACHING_UTILITY &caching_utility ();
@@ -393,18 +403,21 @@ class ACE_FIFO_Caching_Strategy
 public:
   using CACHING_ATTRIBUTES = ATTRIBUTES;
 
-  // = Initialisation and termination.
+  /// @name Initialization and termination
+  /// @{
 
   /**
-   * The <container> is the map in which the entries reside.  The
+   * The @c container is the map in which the entries reside.  The
    * timer attribute is initialed to zero in this constructor.  And
-   * the <purge_percent> field denotes the percentage of the entries
+   * the @c purge_percent field denotes the percentage of the entries
    * in the cache which can be purged automagically and by default is
    * set to 10%.
    */
   ACE_FIFO_Caching_Strategy ();
+  /// @}
 
-  // = Strategy methods.
+  /// @name Strategy methods
+  /// @{
 
   /// Accessor method.
   ATTRIBUTES attributes ();
@@ -414,12 +427,14 @@ public:
 
   /// Set the percentage of entries to purge.
   void purge_percent (double percentage);
+  /// @}
 
-  // =  Strategy related Operations
+  /// @name Strategy-related operations
+  /// @{
 
   /// Notification for an item getting bound into the cache.
   int notify_bind (int result,
-                   const ATTRIBUTES &attr);
+                   ATTRIBUTES const &attr);
 
   /// This method acts as a notification about the CONTAINERs find
   /// method call
@@ -429,7 +444,7 @@ public:
   /// This method acts as a notification about the CONTAINERs unbind
   /// method call
   int notify_unbind (int result,
-                     const ATTRIBUTES &attr);
+                     ATTRIBUTES const &attr);
 
   /// This method acts as a notification about the CONTAINERs trybind
   /// method call
@@ -438,7 +453,8 @@ public:
 
   /// Notification for an item getting bound again into the cache.
   int notify_rebind (int result,
-                     const ATTRIBUTES &attr);
+                     ATTRIBUTES const &attr);
+  /// @}
 
   /// Purge the cache.
   CACHING_UTILITY &caching_utility ();
@@ -478,10 +494,14 @@ template<class ATTRIBUTES, class CACHING_UTILITY>
 class ACE_Null_Caching_Strategy
 {
 public:
-  // = Traits.
+  /// @name Traits
+  /// @{
   using CACHING_ATTRIBUTES = ATTRIBUTES;
+  /// @}
 
-  // = Strategy methods. All are NO_OP methods!!!
+  /// @name Strategy methods
+  /// These methods are all no-ops.
+  /// @{
 
   /// Accessor method.
   ATTRIBUTES attributes ();
@@ -491,12 +511,14 @@ public:
 
   /// Set the percentage of entries to purge.
   void purge_percent (double percentage);
+  /// @}
 
-  // =  Strategy related Operations
+  /// @name Strategy-related operations
+  /// @{
 
   /// Notification for an item getting bound into the cache.
   int notify_bind (int result,
-                   const ATTRIBUTES &attr);
+                   ATTRIBUTES const &attr);
 
   /// This method acts as a notification about the CONTAINERs find
   /// method call
@@ -506,7 +528,7 @@ public:
   /// This method acts as a notification about the CONTAINERs unbind
   /// method call
   int notify_unbind (int result,
-                     const ATTRIBUTES &attr);
+                     ATTRIBUTES const &attr);
 
   /// This method acts as a notification about the CONTAINERs trybind
   /// method call
@@ -515,7 +537,8 @@ public:
 
   /// Notification for an item getting bound again into the cache.
   int notify_rebind (int result,
-                     const ATTRIBUTES &attr);
+                     ATTRIBUTES const &attr);
+  /// @}
 
   /// Purge the cache.
   CACHING_UTILITY &caching_utility ();

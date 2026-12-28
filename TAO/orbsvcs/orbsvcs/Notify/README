@@ -1,5 +1,3 @@
-
-
 README for the Notification Service
 -----------------------------------
 
@@ -27,13 +25,11 @@ calling its push method) all other consumers will be blocked, waiting for
 their push methods to be invoked. To decouple the consumers from one
 another we can deploy dispatching threads using this option.
 
-
 -SourceThreads
-Deploys a thread pool after event receipt from the supplier.  All subsequent
+Deploys a thread pool after event receipt from the supplier. All subsequent
 notification channel processing can happen on this thread and the original
-publishing push() can be ended.  Separates server side processing of the
+publishing push() can be ended. Separates server side processing of the
 event from the supplier's publication.
-
 
 Usage:
 -----

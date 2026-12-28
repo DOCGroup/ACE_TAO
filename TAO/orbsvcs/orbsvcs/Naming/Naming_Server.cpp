@@ -65,7 +65,7 @@ TAO_Naming_Server::TAO_Naming_Server (CORBA::ORB_ptr orb,
                                       size_t context_size,
                                       ACE_Time_Value *timeout,
                                       bool resolve_for_existing_naming_service,
-                                      const ACE_TCHAR *persistence_location,
+                                      ACE_TCHAR const *persistence_location,
                                       void *base_addr,
                                       int enable_multicast,
                                       int use_storable_context,
@@ -102,9 +102,11 @@ TAO_Naming_Server::TAO_Naming_Server (CORBA::ORB_ptr orb,
                   use_storable_context,
                   round_trip_timeout,
                   use_round_trip_timeout) == -1)
-    ORBSVCS_ERROR ((LM_ERROR,
-                "(%P|%t) %p\n",
-                "TAO_Naming_Server::init"));
+    {
+      ORBSVCS_ERROR ((LM_ERROR,
+                  "(%P|%t) %p\n",
+                  "TAO_Naming_Server::init"));
+    }
 }
 
 int
@@ -113,7 +115,7 @@ TAO_Naming_Server::init (CORBA::ORB_ptr orb,
                          size_t context_size,
                          ACE_Time_Value *timeout,
                          bool resolve_for_existing_naming_service,
-                         const ACE_TCHAR *persistence_location,
+                         ACE_TCHAR const *persistence_location,
                          void *base_addr,
                          int enable_multicast,
                          int use_storable_context,
@@ -124,7 +126,7 @@ TAO_Naming_Server::init (CORBA::ORB_ptr orb,
     {
       this->orb_ = CORBA::ORB::_duplicate (orb);
     }
-  for (size_t i = 0; i < bundle_size_; i++ )
+  for (size_t i {}; i < bundle_size_; i++ )
     {
       this->iors_[i].ref_ = CORBA::Object::_nil();
     }
@@ -143,22 +145,26 @@ TAO_Naming_Server::init (CORBA::ORB_ptr orb,
               // Success in finding a Naming Service.
               //
               if (TAO_debug_level > 0)
-                ORBSVCS_DEBUG ((LM_DEBUG,
-                                "\nNameService found!\n"));
+                {
+                  ORBSVCS_DEBUG ((LM_DEBUG,
+                                  "\nNameService found!\n"));
+                }
 
               this->assign (size_t(ROOT), false, naming_obj);
               return 0;
             }
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("TAO_Naming_Server::init");
         }
     }
 
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "\nWe'll become a NameService\n"));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                      "\nWe'll become a NameService\n"));
+    }
 
   // Become a Naming Service.
   return this->init_new_naming (orb,
@@ -217,7 +223,9 @@ TAO_Naming_Server::parse_args (int argc,
       case 's':
         size = ACE_OS::atoi (get_opts.opt_arg ());
         if (size >= 0)
+        {
           this->context_size_ = size;
+        }
         break;
       case 'm':
         this->multicast_ = ACE_OS::atoi(get_opts.opt_arg ());
@@ -232,9 +240,11 @@ TAO_Naming_Server::parse_args (int argc,
 #endif /* ACE_SIZEOF_VOID_P */
                            &address);
         if (result == 0 || result == EOF)
-          ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                             "Unable to process <-b> option"),
-                            -1);
+          {
+            ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                                   "Unable to process <-b> option"),
+                                  -1);
+          }
         this->base_address_ = (void *) address;
         break;
       case 'f':
@@ -263,7 +273,7 @@ TAO_Naming_Server::parse_args (int argc,
         ACE_FALLTHROUGH;
       default:
 #if !defined (ACE_NLOGGING)
-        const ACE_TCHAR *reqNonMinCorba=
+        ACE_TCHAR const *reqNonMinCorba=
 #if !defined (CORBA_E_MICRO)
           ACE_TEXT ("-f <persistence_file_name> ")
 #endif /* CORBA_E_MICRO */
@@ -291,10 +301,12 @@ TAO_Naming_Server::parse_args (int argc,
       }
 
   if (f_opt_used + u_opt_used + r_opt_used > 1)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Only one persistence option can be passed")
-                       ACE_TEXT ("\n")),
-                      -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Only one persistence option can be passed")
+                             ACE_TEXT ("\n")),
+                            -1);
+    }
 
   return 0;
 }
@@ -328,7 +340,9 @@ TAO_Naming_Server::init_with_orb (int argc,
       result = this->parse_args (argc, argv);
 
       if (result < 0)
+      {
         return result;
+      }
 
       // Get the POA object.
       this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
@@ -385,7 +399,7 @@ TAO_Naming_Server::init_with_orb (int argc,
       // destroyed and there will be hell to pay in memory leaks!
 
       // Creation of the new POAs over, so destroy the Policy_ptr's.
-      for (CORBA::ULong i = 0;
+      for (CORBA::ULong i {};
            i < policies.length ();
            ++i)
         {
@@ -401,7 +415,7 @@ TAO_Naming_Server::init_with_orb (int argc,
                            this->ns_poa_.in (),
                            this->context_size_,
                            0,
-                           0,
+                           false,
                            0,
                            0,
                            this->multicast_,
@@ -413,7 +427,7 @@ TAO_Naming_Server::init_with_orb (int argc,
                            this->ns_poa_.in (),
                            this->context_size_,
                            0,
-                           0,
+                           false,
                            this->persistence_dir_,
                            this->base_address_,
                            this->multicast_,
@@ -423,9 +437,11 @@ TAO_Naming_Server::init_with_orb (int argc,
 #endif /* CORBA_E_MICRO */
 
       if (result == -1)
+      {
         return result;
+      }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "TAO_Naming_Server::init_with_orb");
@@ -438,15 +454,13 @@ TAO_Naming_Server::init_with_orb (int argc,
       return -1;
     }
 
-  if (this->pid_file_name_ != 0)
+  if (this->pid_file_name_ != nullptr)
     {
-      FILE *pidf = ACE_OS::fopen (this->pid_file_name_, ACE_TEXT("w"));
-      if (pidf != 0)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
+        ACE_OS::fopen (this->pid_file_name_, ACE_TEXT("w")), &ACE_OS::fclose);
+      if (pid_file)
         {
-          ACE_OS::fprintf (pidf,
-                           "%ld\n",
-                           static_cast<long> (ACE_OS::getpid ()));
-          ACE_OS::fclose (pidf);
+          ACE_OS::fprintf (pid_file.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
         }
     }
 
@@ -456,7 +470,7 @@ TAO_Naming_Server::init_with_orb (int argc,
 int
 TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
                                     PortableServer::POA_ptr poa,
-                                    const ACE_TCHAR *persistence_location,
+                                    ACE_TCHAR const *persistence_location,
                                     void *base_addr,
                                     size_t context_size,
                                     int enable_multicast,
@@ -481,7 +495,7 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
           // In lieu of a fully implemented service configurator version
           // of this Reader and Writer, let's just take something off the
           // command line for now.
-          TAO::Storable_Factory* pf = 0;
+          TAO::Storable_Factory* pf {};
           ACE_CString directory (ACE_TEXT_ALWAYS_CHAR (persistence_location));
           ACE_NEW_RETURN (pf, TAO::Storable_FlatFileFactory (directory), -1);
           std::unique_ptr<TAO::Storable_Factory> persFactory(pf);
@@ -491,7 +505,10 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
           TAO_Storable_Naming_Context_Factory* cf =
             this->storable_naming_context_factory (context_size);
           // Make sure we got a factory
-          if (cf == 0) return -1;
+          if (cf == nullptr)
+          {
+            return -1;
+          }
           std::unique_ptr<TAO_Storable_Naming_Context_Factory> contextFactory (cf);
 
           // This instance will either get deleted after recreate all or,
@@ -499,7 +516,7 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
           // activator.
 
           // Was a location specified?
-          if (persistence_location == 0)
+          if (persistence_location == nullptr)
             {
               // No, assign the default location "NameService"
               persistence_location = ACE_TEXT ("NameService");
@@ -536,7 +553,7 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
                                                   persFactory.get (),
                                                   use_redundancy_));
           }
-          catch (const CORBA::Exception& ex)
+          catch (CORBA::Exception const &ex)
           {
             // The activator already took over the factories so we need to release the auto_ptr
             if (this->use_servant_activator_)
@@ -565,9 +582,8 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
               // factory, so we should release it
               persFactory.release ();
             }
-
       }
-      else if (persistence_location != 0)
+      else if (persistence_location != nullptr)
         //
         // Initialize Persistent Naming Service.
         //
@@ -577,7 +593,10 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
           TAO_Persistent_Naming_Context_Factory *naming_context_factory =
             this->persistent_naming_context_factory ();
           // Make sure we got a factory.
-          if (naming_context_factory == 0) return -1;
+          if (naming_context_factory == nullptr)
+          {
+            return -1;
+          }
 
           // Allocate and initialize Persistent Context Index.
           ACE_NEW_RETURN (this->context_index_,
@@ -589,8 +608,10 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
               || this->context_index_->init (context_size) == -1)
             {
               if (TAO_debug_level >0)
-                ORBSVCS_DEBUG ((LM_DEBUG,
-                            "TAO_Naming_Server: context_index initialization failed\n"));
+                {
+                  ORBSVCS_DEBUG ((LM_DEBUG,
+                                  "TAO_Naming_Server: context_index initialization failed\n"));
+                }
               return -1;
             }
 
@@ -656,17 +677,21 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
           if (port == 0)
             {
               // Check environment var. for multicast port.
-              const char *port_number =
+              char const *port_number =
                 ACE_OS::getenv ("NameServicePort");
 
-              if (port_number != 0)
+              if (port_number != nullptr)
+              {
                 port = static_cast<u_short> (ACE_OS::atoi (port_number));
+              }
             }
 
           // Port wasn't specified on the command-line or in environment -
           // use the default.
           if (port == 0)
+          {
             port = TAO_DEFAULT_NAME_SERVER_REQUEST_PORT;
+          }
 
           // Instantiate a handler which will handle client requests for
           // the root Naming Context ior, received on the multicast port.
@@ -679,7 +704,9 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
               if (this->ior_multicast_->init (this->iors_[ROOT].ior_.c_str (),
                                               mde.c_str (),
                                               TAO_SERVICEID_NAMESERVICE) == -1)
+              {
                 return -1;
+              }
             }
           else
             {
@@ -691,7 +718,9 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
                                               ACE_DEFAULT_MULTICAST_ADDR,
 #endif /* ACE_HAS_IPV6 */
                                               TAO_SERVICEID_NAMESERVICE) == -1)
-                return -1;
+                {
+                  return -1;
+                }
             }
 
           // Register event handler for the ior multicast.
@@ -699,14 +728,18 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
                                          ACE_Event_Handler::READ_MASK) == -1)
             {
               if (TAO_debug_level > 0)
-                ORBSVCS_DEBUG ((LM_DEBUG,
-                            ACE_TEXT ("TAO_Naming_Server: cannot register Event handler\n")));
+                {
+                  ORBSVCS_DEBUG ((LM_DEBUG,
+                                  ACE_TEXT ("TAO_Naming_Server: cannot register Event handler\n")));
+                }
               return -1;
             }
 
           if (TAO_debug_level > 0)
-            ORBSVCS_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("TAO_Naming_Server: The multicast server setup is done.\n")));
+            {
+              ORBSVCS_DEBUG ((LM_DEBUG,
+                              ACE_TEXT ("TAO_Naming_Server: The multicast server setup is done.\n")));
+            }
         }
 #else
   ACE_UNUSED_ARG (enable_multicast);
@@ -740,7 +773,7 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
   ACE_UNUSED_ARG (round_trip_timeout);
 #endif /* TAO_HAS_CORBA_MESSAGING */
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "TAO_Naming_Server::init_new_naming");
@@ -771,10 +804,10 @@ TAO_Naming_Server::fini ()
       orb_->orb_core()->reactor ()->remove_handler (this->ior_multicast_,
          ACE_Event_Handler::READ_MASK | ACE_Event_Handler::DONT_CALL);
       delete this->ior_multicast_;
-      this->ior_multicast_ = 0;
+      this->ior_multicast_ = nullptr;
     }
 
-  for (size_t i = 0; i < bundle_size_; i++ )
+  for (size_t i {}; i < bundle_size_; i++ )
     {
       this->iors_[i].ref_ = CORBA::Object::_nil();
     }
@@ -784,9 +817,11 @@ TAO_Naming_Server::fini ()
   try
     {
       if (!CORBA::is_nil (this->ns_poa_.in ()))
-        this->ns_poa_->destroy (1, 1);
+      {
+        this->ns_poa_->destroy (true, true);
+      }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       // Ignore
     }
@@ -802,9 +837,8 @@ TAO_Naming_Server::fini ()
         {
           ior_table->unbind ("NameService");
         }
-
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       // Ignore
     }
@@ -815,9 +849,8 @@ TAO_Naming_Server::fini ()
       CORBA::Object_var svc =
         this->orb_->unregister_initial_reference ("NameService");
 #endif /* CORBA_E_MICRO */
-
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       // Ignore
     }
@@ -853,7 +886,6 @@ TAO_Naming_Server::operator-> () const
   return ret;
 }
 
-
 TAO_Naming_Server::~TAO_Naming_Server ()
 {
   delete [] this->iors_;
@@ -869,7 +901,6 @@ TAO_Naming_Server::~TAO_Naming_Server ()
 #endif /* TAO_HAS_MINIMUM_POA */
 }
 
-
 TAO_Naming_Server::IOR_Bundle *
 TAO_Naming_Server::bundle_at(size_t ndx)
   {
@@ -882,12 +913,12 @@ TAO_Naming_Server::bundle_at(size_t ndx)
         ACE_TEXT("index %d out of range\n"),
         ndx));
       }
-    return 0;
+    return nullptr;
     }
-  return &iors_[ndx];
+  return std::addressof (iors_[ndx]);
   }
 
-const TAO_Naming_Server::IOR_Bundle *
+TAO_Naming_Server::IOR_Bundle const *
 TAO_Naming_Server::bundle_at(size_t ndx) const
   {
   if (ndx >= this->bundle_size_)
@@ -899,21 +930,24 @@ TAO_Naming_Server::bundle_at(size_t ndx) const
         ACE_TEXT("index %d out of range\n"),
         ndx));
       }
-    return 0;
+    return nullptr;
     }
-  return &iors_[ndx];
+  return std::addressof (iors_[ndx]);
   }
-
 
 int
 TAO_Naming_Server::write(size_t ndx) const
 {
-  const IOR_Bundle *b = bundle_at(ndx);
-  if (b == 0)
+  IOR_Bundle const *b = bundle_at(ndx);
+  if (b == nullptr)
+  {
     return -1;
+  }
 
   if (b->filename_.length() == 0)
+  {
     return 0;
+  }
 
   if (b->ior_.length() == 0)
     {
@@ -926,21 +960,23 @@ TAO_Naming_Server::write(size_t ndx) const
       return -1;
     }
 
-  FILE *iorf = ACE_OS::fopen (b->filename_.c_str(), ACE_TEXT("w"));
-  if (iorf == 0)
-    {
-      if (TAO_debug_level > 0)
-        {
-          ORBSVCS_ERROR ((LM_ERROR,
-                          ACE_TEXT("Unable to open %C for writing:(%u) %p\n"),
-                          b->filename_.c_str(),
-                          ACE_ERRNO_GET,
-                          ACE_TEXT("IOR_Bundle::write")));
-        }
-      return -1;
-    }
-  ACE_OS::fprintf (iorf, "%s\n", b->ior_.c_str());
-  ACE_OS::fclose (iorf);
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
+      ACE_OS::fopen (b->filename_.c_str(), ACE_TEXT("w")), &ACE_OS::fclose);
+    if (!ior_file)
+      {
+        if (TAO_debug_level > 0)
+          {
+            ORBSVCS_ERROR ((LM_ERROR,
+                            ACE_TEXT("Unable to open %C for writing:(%u) %p\n"),
+                            b->filename_.c_str(),
+                            ACE_ERRNO_GET,
+                            ACE_TEXT("IOR_Bundle::write")));
+          }
+        return -1;
+      }
+    ACE_OS::fprintf (ior_file.get (), "%s\n", b->ior_.c_str());
+  }
 
   return 0;
 }
@@ -949,13 +985,14 @@ void
 TAO_Naming_Server::assign (size_t ndx, bool take, CORBA::Object_ptr obj)
 {
   IOR_Bundle *b = this->bundle_at(ndx);
-  if (b == 0)
+  if (b == nullptr)
+  {
     return;
+  }
 
   b->ref_ = take ? obj : CORBA::Object::_duplicate (obj);
   CORBA::String_var ior = this->orb_->object_to_string (b->ref_.in());
   b->ior_ = ior.in();
 }
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL

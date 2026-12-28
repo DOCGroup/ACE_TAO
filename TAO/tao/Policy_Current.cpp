@@ -3,6 +3,7 @@
 #if (TAO_HAS_CORBA_MESSAGING == 1)
 
 #include "tao/TSS_Resources.h"
+#include <memory>
 
 #if !defined (__ACE_INLINE__)
 # include "tao/Policy_Current.inl"
@@ -16,7 +17,7 @@ TAO_Policy_Current::implementation (TAO_Policy_Current_Impl &current)
   TAO_TSS_Resources * const tss = TAO_TSS_Resources::instance ();
 
   TAO_Policy_Current_Impl *old = tss->policy_current_;
-  tss->policy_current_ = &current;
+  tss->policy_current_ = std::addressof (current);
   return *old;
 }
 
@@ -35,8 +36,7 @@ TAO_Policy_Current::get_policy (CORBA::PolicyType policy)
 }
 
 CORBA::PolicyList *
-TAO_Policy_Current::get_policy_overrides (const CORBA::PolicyTypeSeq & ts)
-
+TAO_Policy_Current::get_policy_overrides (CORBA::PolicyTypeSeq const &ts)
 {
   TAO_Policy_Current_Impl &impl = this->implementation ();
 
@@ -44,8 +44,7 @@ TAO_Policy_Current::get_policy_overrides (const CORBA::PolicyTypeSeq & ts)
 }
 
 void
-TAO_Policy_Current::set_policy_overrides (const CORBA::PolicyList & policies,
-                                          CORBA::SetOverrideType set_add)
+TAO_Policy_Current::set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOverrideType set_add)
 {
   TAO_Policy_Current_Impl &impl = this->implementation ();
 

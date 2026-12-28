@@ -1,6 +1,5 @@
 #include "Hello.h"
 
-
 Hello::Hello (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
 {
@@ -15,5 +14,5 @@ Hello::get_string ()
 void
 Hello::shutdown ()
 {
-  this->orb_->shutdown (0);
+  this->orb_->shutdown (false);
 }

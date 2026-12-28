@@ -1,13 +1,8 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
  *  @file GIOP_Message_Base.h
- *
  *  @author Initially Copyrighted by Sun Microsystems Inc., 1994-1995,
  *  @author modified by Balachandran Natarajan <bala@cs.wustl.edu>
  */
-// ===================================================================
 
 #ifndef TAO_GIOP_MESSAGE_BASE_H
 #define TAO_GIOP_MESSAGE_BASE_H
@@ -48,12 +43,14 @@ class TAO_ServerRequest;
 class TAO_Export TAO_GIOP_Message_Base
 {
 public:
-  /// Constructor
+  TAO_GIOP_Message_Base () = delete;
+  TAO_GIOP_Message_Base (TAO_GIOP_Message_Base const &) = delete;
+  TAO_GIOP_Message_Base &operator= (TAO_GIOP_Message_Base const &) = delete;
+  TAO_GIOP_Message_Base (TAO_GIOP_Message_Base &&) = delete;
+  TAO_GIOP_Message_Base &operator= (TAO_GIOP_Message_Base &&) = delete;
   TAO_GIOP_Message_Base (TAO_ORB_Core *orb_core,
                          TAO_Transport * transport,
                          size_t input_cdr_size = ACE_CDR::DEFAULT_BUFSIZE);
-
-  /// Destructor
   ~TAO_GIOP_Message_Base ();
 
   /// Initialize the underlying state object based on the @a major and
@@ -118,14 +115,13 @@ public:
   int generate_exception_reply (
       TAO_OutputCDR &cdr,
       TAO_Pluggable_Reply_Params_Base &params,
-      const CORBA::Exception &x);
+      CORBA::Exception const &x);
 
   /// Header length
   size_t header_length () const;
 
   /// The header length of a fragment
-  size_t fragment_header_length (
-    const TAO_GIOP_Message_Version& giop_version) const;
+  size_t fragment_header_length (TAO_GIOP_Message_Version const & giop_version) const;
 
   TAO_OutputCDR &out_stream ();
 
@@ -146,7 +142,7 @@ public:
   /// concurrently by multiple threads nor concurrently to
   /// consolidate_fragmented_message @return -1 on failure, 0 on
   /// success, 1 no fragment on stack relating to CancelRequest.
-  int discard_fragmented_message (const TAO_Queued_Data *cancel_request);
+  int discard_fragmented_message (TAO_Queued_Data const *cancel_request);
 
   /// Outgoing GIOP message fragmentation strategy.
   TAO_GIOP_Fragmentation_Strategy * fragmentation_strategy ();
@@ -157,6 +153,10 @@ public:
 
   /// Report whether fragmented input is pending for the idle scanner.
   bool has_pending_fragments () const;
+
+  /// Close a connection, first sending GIOP::CloseConnection.
+  void send_close_connection (TAO_GIOP_Message_Version const &version,
+                              TAO_Transport *transport);
 
 private:
 #if defined (TAO_HAS_ZIOP) && TAO_HAS_ZIOP ==1
@@ -181,21 +181,19 @@ private:
 
   /// Get the parser
   TAO_GIOP_Message_Generator_Parser *get_parser (
-    const TAO_GIOP_Message_Version &version) const;
+    TAO_GIOP_Message_Version const &version) const;
 
   /// Print out consolidate messages
   int dump_consolidated_msg (TAO_OutputCDR &stream);
 
   /// Print out a debug messages..
-  void dump_msg (const char *label, const u_char *ptr,
+  void dump_msg (char const *label, u_char const *ptr,
                  size_t len);
 
   /// Writes the GIOP header in to @a msg
   /// @note If the GIOP header happens to change in the future, we can
   /// push this method in to the generator_parser classes.
-  int write_protocol_header (GIOP::MsgType t,
-                             const TAO_GIOP_Message_Version& version,
-                             TAO_OutputCDR &msg);
+  int write_protocol_header (GIOP::MsgType t, TAO_GIOP_Message_Version const & version, TAO_OutputCDR &msg);
 
   /// Make a GIOP_LOCATEREPLY and hand that over to the transport so
   /// that it can be sent over the connection.
@@ -209,10 +207,6 @@ private:
 
   /// Send error messages
   int send_error (TAO_Transport *transport);
-
-  /// Close a connection, first sending GIOP::CloseConnection.
-  void send_close_connection (const TAO_GIOP_Message_Version &version,
-                              TAO_Transport *transport);
 
   /// We must send a LocateReply through @a transport, this request
   /// resulted in some kind of exception.
@@ -233,11 +227,11 @@ private:
 
   /// Parse GIOP request-id of TAO_Queued_Data @a qd
   /// @return 0 on success, otherwise -1
-  int parse_request_id (const TAO_Queued_Data *qd, CORBA::ULong &request_id) const;
+  int parse_request_id (TAO_Queued_Data const *qd, CORBA::ULong &request_id) const;
 
   /// Parse GIOP request-id of TAO_InputCDR @a cdr.
   /// @return 0 on success, otherwise -1
-  int parse_request_id (const TAO_InputCDR &cdr, CORBA::ULong &request_id) const;
+  int parse_request_id (TAO_InputCDR const &cdr, CORBA::ULong &request_id) const;
 
   /// Set GIOP message flags in message that has been marshaled into
   /// the output CDR stream @a msg.
@@ -265,13 +259,15 @@ protected:
    * These attributes are only used when fragmenting outgoing GIOP
    * requests and replies.
    */
-  //@{
+  /// @{
+
   /// Strategy that sends data currently marshaled into this
   /// TAO_OutputCDR stream if necessary.
   TAO_GIOP_Fragmentation_Strategy* fragmentation_strategy_;
 
   /// Buffer where the request is placed.
   TAO_OutputCDR out_stream_;
+  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

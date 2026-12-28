@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Any_Impl_T.h
- *
+ *  @file Any_Impl_T.h
  *  @authors  Carlos O'Ryan and Jeff Parsons
  */
-//=============================================================================
 
 #ifndef TAO_ANY_IMPL_T_H
 #define TAO_ANY_IMPL_T_H
@@ -37,32 +34,37 @@ namespace TAO
   class Any_Impl_T : public Any_Impl
   {
   public:
+    Any_Impl_T () = delete;
     Any_Impl_T (_tao_destructor destructor,
                 CORBA::TypeCode_ptr,
                 T * const);
-    virtual ~Any_Impl_T ();
+    ~Any_Impl_T () override = default;
+    Any_Impl_T (Any_Impl_T const &) = delete;
+    Any_Impl_T (Any_Impl_T &&) = delete;
+    Any_Impl_T &operator= (Any_Impl_T const &) = delete;
+    Any_Impl_T &operator= (Any_Impl_T &&) = delete;
 
     static void insert (CORBA::Any &,
                         _tao_destructor destructor,
                         CORBA::TypeCode_ptr,
                         T * const);
-    static CORBA::Boolean extract (const CORBA::Any &,
+    static CORBA::Boolean extract (CORBA::Any const &,
                                    _tao_destructor,
                                    CORBA::TypeCode_ptr,
                                    T *&);
 
-    virtual CORBA::Boolean to_object (CORBA::Object_ptr &) const;
-    virtual CORBA::Boolean to_value (CORBA::ValueBase *&) const;
-    virtual CORBA::Boolean to_abstract_base (CORBA::AbstractBase_ptr &) const;
+    CORBA::Boolean to_object (CORBA::Object_ptr &) const override;
+    CORBA::Boolean to_value (CORBA::ValueBase *&) const override;
+    CORBA::Boolean to_abstract_base (CORBA::AbstractBase_ptr &) const override;
 
-    virtual CORBA::Boolean marshal_value (TAO_OutputCDR &);
+    CORBA::Boolean marshal_value (TAO_OutputCDR &) override;
     CORBA::Boolean demarshal_value (TAO_InputCDR &);
-    virtual void _tao_decode (TAO_InputCDR & );
-    virtual const void *value () const;
-    virtual void free_value ();
+    void _tao_decode (TAO_InputCDR &) override;
+    void const *value () const;
+    void free_value () override;
 
   private:
-    T * value_;
+    T *value_ {};
   };
 }
 

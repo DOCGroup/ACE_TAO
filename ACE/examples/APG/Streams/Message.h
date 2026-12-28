@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 #ifndef MESSAGE_H
 #define MESSAGE_H
 
@@ -7,7 +6,7 @@ class RecordingDevice;
 class Message
 {
 public:
-  Message () : device_(0), type_(0), id_(0)
+  Message () : device_ (nullptr), type_ (nullptr), id_ (nullptr)
   { }
 
   ~Message () = default;

@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "Test_Client_Module.h"
 #include "tao/TAO_Singleton_Manager.h"
 #include "tao/StringSeqC.h"
@@ -12,7 +11,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -35,10 +34,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 Test_Client_Module::init (int argc, ACE_TCHAR *argv[])
 {
-  // -----------------------------------------------------------------
   // Pre-ORB initialization steps necessary for proper DLL ORB
   // support.
-  // -----------------------------------------------------------------
   // Make sure TAO's singleton manager is initialized, and set to not
   // register itself with the ACE_Object_Manager since it is under the
   // control of the Service Configurator.  If we register with the
@@ -46,7 +43,7 @@ Test_Client_Module::init (int argc, ACE_TCHAR *argv[])
   // (dangling) references to instances of objects created by this
   // module and destroyed by this object when it is dynamically
   // unloaded.
-  int register_with_object_manager = 0;
+  int const register_with_object_manager {};
 
   if (TAO_Singleton_Manager::instance ()->init (
         register_with_object_manager) == -1)
@@ -56,9 +53,7 @@ Test_Client_Module::init (int argc, ACE_TCHAR *argv[])
                       -1);  // No exceptions available yet, so return
                             // an error status.
 
-  // -----------------------------------------------------------------
   // Boilerplate CORBA/TAO client-side ORB initialization code.
-  // -----------------------------------------------------------------
   try
     {
       // Prepend a "dummy" program name argument to the Service
@@ -85,15 +80,18 @@ Test_Client_Module::init (int argc, ACE_TCHAR *argv[])
                                     "CLIENT");
 
       if (CORBA::is_nil (this->orb_.in ()))
+      {
         return -1;
+      }
 
       ACE_Argv_Type_Converter converter (new_argc, new_argv.get_buffer ());
 
       if (::parse_args (new_argc, converter.get_TCHAR_argv ()) != 0)
+      {
         return 1;
+      }
 
-      CORBA::Object_var obj =
-        this->orb_->string_to_object (ior);
+      CORBA::Object_var const obj = this->orb_->string_to_object (ior);
 
       this->test_ =
         Test::_narrow (obj.in ());
@@ -106,7 +104,7 @@ Test_Client_Module::init (int argc, ACE_TCHAR *argv[])
                             1);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Test_Client_Module::init"));
 
@@ -129,19 +127,18 @@ Test_Client_Module::init (int argc, ACE_TCHAR *argv[])
 int
 Test_Client_Module::fini ()
 {
-  ACE_DEBUG ((LM_INFO,
-              "Client is being finalized.\n"));
+  ACE_DEBUG ((LM_INFO, "Client is being finalized.\n"));
 
-  // ------------------------------------------------------------
   // Pre-Test_Client_Module termination steps.
-  // ------------------------------------------------------------
   // Explicitly clean up singletons and other objects created by TAO
   // before unloading this module.
   if (TAO_Singleton_Manager::instance ()->fini () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Test_Client_Module::fini -- ORB pre-termination "
-                       "failed."),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Test_Client_Module::fini -- ORB pre-termination "
+                         "failed."),
+                        -1);
+    }
 
   return 0;
 }
@@ -180,7 +177,7 @@ Test_Client_Module::svc ()
       // the ORB.
       (void) this->test_.out ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Test_Client_Module::svc"));
       return -1;
@@ -188,7 +185,6 @@ Test_Client_Module::svc ()
 
   return 0;
 }
-
 
 ACE_STATIC_SVC_DEFINE (Test_Client_Module,
                        ACE_TEXT ("Client_Module"),

@@ -1,14 +1,15 @@
 #include "ace/Get_Opt.h"
+#include <memory>
 #include "tao/IORTable/IORTable.h"
 #include "Messenger_i.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("server.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("server.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -30,50 +31,53 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      //init the orb
-      CORBA::ORB_var orb=CORBA::ORB_init(argc, argv);
+      // Initialize the ORB.
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      //get the root poa
-      CORBA::Object_var poa_object = orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var poa = PortableServer::POA::_narrow (poa_object.in ());
+      // Get the root POA.
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager = poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       poa_manager->activate ();
 
       // Get a reference to the IOR Table
-      CORBA::Object_var tobj = orb->resolve_initial_references("IORTable");
-      IORTable::Table_var table = IORTable::Table::_narrow(tobj.in());
+      CORBA::Object_var const tobj = orb->resolve_initial_references ("IORTable");
+      IORTable::Table_var const table = IORTable::Table::_narrow (tobj.in ());
 
-      //get an object id for the name
-      PortableServer::ObjectId_var oid =
-      PortableServer::string_to_ObjectId ("Messenger");
+      // Get an object id for the name.
+      PortableServer::ObjectId_var const oid = PortableServer::string_to_ObjectId ("Messenger");
 
       //activate the object for the given id
       Messenger_i messenger (orb.in ());
-      poa->activate_object_with_id(oid.in (), &messenger);
-      CORBA::Object_var messenger_obj = poa->id_to_reference (oid.in ());
+      poa->activate_object_with_id (oid.in (), std::addressof (messenger));
+      CORBA::Object_var const messenger_obj = poa->id_to_reference (oid.in ());
 
       //bind the ior string to the name
-      CORBA::String_var messenger_ior_string = orb->object_to_string(messenger_obj.in());
-      table->bind("Messenger", messenger_ior_string.in());
+      CORBA::String_var const messenger_ior_string = orb->object_to_string (messenger_obj.in ());
+      table->bind ("Messenger", messenger_ior_string.in ());
 
       // Output the IOR to the <ior_output_file>
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s\n",
-                           ior_output_file),
-                          1);
-      ACE_OS::fprintf (output_file, "%s", messenger_ior_string.in ());
-      ACE_OS::fclose (output_file);
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        if (!output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s\n", ior_output_file), 1);
+          }
+        ACE_OS::fprintf (output_file.get (), "%s", messenger_ior_string.in ());
+      }
 
       orb->run ();
 
@@ -83,7 +87,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

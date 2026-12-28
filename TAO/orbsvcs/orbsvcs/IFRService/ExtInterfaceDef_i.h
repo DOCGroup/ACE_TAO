@@ -1,16 +1,8 @@
-// -*- C++ -*-
-
-
-//=============================================================================
 /**
- *  @file    ExtInterfaceDef_i.h
- *
- *  ExtInterfaceDef_i servant class.
- *
+ *  @file ExtInterfaceDef_i.h
+ *  @brief ExtInterfaceDef_i servant class.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_EXTINTERFACEDEF_I_H
 #define TAO_EXTINTERFACEDEF_I_H
@@ -29,25 +21,17 @@
 #pragma warning(disable:4250)
 #endif /* _MSC_VER */
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+/// Adds IDL3 attribute exception support to interface definitions.
 class TAO_IFRService_Export TAO_ExtInterfaceDef_i
   : public virtual TAO_InterfaceDef_i,
     public virtual TAO_InterfaceAttrExtension_i
 {
-  // = TITLE
-  //    TAO_ExtInterfaceDef_i
-  //
-  // = DESCRIPTION
-  //    Mixes in TAO_InterfaceAttrExtension_i to get attribute exceptions.
-  //
 public:
-  /// Constructor
-  TAO_ExtInterfaceDef_i (TAO_Repository_i *repo);
+  explicit TAO_ExtInterfaceDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_ExtInterfaceDef_i ();
+  ~TAO_ExtInterfaceDef_i () override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

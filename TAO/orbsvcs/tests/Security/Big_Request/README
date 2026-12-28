@@ -5,12 +5,12 @@ made by the DOC Group prior to inclusion in the TAO distribution.
 ---
 
 This test excercises the ability of the SSLIOP pluggable protocol to
-send very large requests and replies.  It is intended to make the ORB
+send very large requests and replies. It is intended to make the ORB
 send the message and reply in multiple parts (e.g. chains in a message
 block that fill several elements of an "iovec" vector to be sent
-through a scatter write/send interface).  In particular, it is
+through a scatter write/send interface). In particular, it is
 difficult to completely reproduce the semantics of the writev() system
-call with SSL_write().  As such, if the semantics are not emulated
+call with SSL_write(). As such, if the semantics are not emulated
 properly, large requests and replies will fail.
 
 All that is really done is to send a 3MB octet sequence as an "in"

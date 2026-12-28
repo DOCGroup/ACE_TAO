@@ -2,6 +2,7 @@
 
 #include "Event_Channel.h"
 #include "Connection_Handler_Acceptor.h"
+#include <memory>
 
 int
 Connection_Handler_Acceptor::make_svc_handler (Connection_Handler *&ch)
@@ -16,20 +17,24 @@ int
 Connection_Handler_Acceptor::accept_svc_handler (Connection_Handler *ch)
 {
   if (this->inherited::accept_svc_handler (ch) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       ch->connection_id (Options::instance ()->connection_id ());
       ACE_INET_Addr remote_addr;
 
       if (ch->peer ().get_remote_addr (remote_addr) == -1)
+      {
         return -1;
+      }
 
       // Set the remote address of our connected Peer.
       ch->remote_addr (remote_addr);
 
       // Set the Event_Channel pointer.
-      ch->event_channel (&this->event_channel_);
+      ch->event_channel (std::addressof (this->event_channel_));
 
       // Increment the connection ID by one.
       Options::instance ()->connection_id ()++;

@@ -13,19 +13,16 @@
 #include "orbsvcs/Event/EC_Prefix_Filter_Builder.inl"
 #endif /* __ACE_INLINE__ */
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_EC_Prefix_Filter_Builder::~TAO_EC_Prefix_Filter_Builder ()
-{
-}
+TAO_EC_Prefix_Filter_Builder::~TAO_EC_Prefix_Filter_Builder () = default;
 
 TAO_EC_Filter*
 TAO_EC_Prefix_Filter_Builder::build (
     TAO_EC_ProxyPushSupplier *supplier,
     RtecEventChannelAdmin::ConsumerQOS& qos) const
 {
-  CORBA::ULong pos = 0;
+  CORBA::ULong pos {};
   return this->recursive_build (supplier, qos, pos);
 }
 
@@ -35,19 +32,21 @@ TAO_EC_Prefix_Filter_Builder:: recursive_build (
     RtecEventChannelAdmin::ConsumerQOS& qos,
     CORBA::ULong& pos) const
 {
-  CORBA::ULong l = qos.dependencies.length ();
+  CORBA::ULong const l = qos.dependencies.length ();
   if (pos == l)
+  {
     return nullptr;
+  }
 
-  const RtecEventComm::Event& e = qos.dependencies[pos].event;
+  RtecEventComm::Event const &e = qos.dependencies[pos].event;
   if (e.header.type == ACE_ES_CONJUNCTION_DESIGNATOR)
     {
       pos++; // Consume the designator
-      CORBA::ULong n = e.header.source;
+      CORBA::ULong const n = e.header.source;
 
-      TAO_EC_Filter** children;
+      TAO_EC_Filter** children {};
       ACE_NEW_RETURN (children, TAO_EC_Filter*[n], nullptr);
-      CORBA::ULong i = 0;
+      CORBA::ULong i {};
       for (; i != n; ++i)
         {
           children[i] = this->recursive_build (supplier, qos, pos);
@@ -57,11 +56,11 @@ TAO_EC_Prefix_Filter_Builder:: recursive_build (
   else if (e.header.type == ACE_ES_DISJUNCTION_DESIGNATOR)
     {
       pos++; // Consume the designator
-      CORBA::ULong n = e.header.source;
+      CORBA::ULong const n = e.header.source;
 
-      TAO_EC_Filter** children;
+      TAO_EC_Filter** children {};
       ACE_NEW_RETURN (children, TAO_EC_Filter*[n], nullptr);
-      CORBA::ULong i = 0;
+      CORBA::ULong i {};
       for (; i != n; ++i)
         {
           children[i] = this->recursive_build (supplier, qos, pos);
@@ -72,11 +71,11 @@ TAO_EC_Prefix_Filter_Builder:: recursive_build (
   else if (e.header.type == ACE_ES_LOGICAL_AND_DESIGNATOR)
     {
       pos++; // Consume the designator
-      CORBA::ULong n = e.header.source;
+      CORBA::ULong const n = e.header.source;
 
-      TAO_EC_Filter** children;
+      TAO_EC_Filter** children {};
       ACE_NEW_RETURN (children, TAO_EC_Filter*[n], nullptr);
-      CORBA::ULong i = 0;
+      CORBA::ULong i {};
       for (; i != n; ++i)
         {
           children[i] = this->recursive_build (supplier, qos, pos);
@@ -97,10 +96,12 @@ TAO_EC_Prefix_Filter_Builder:: recursive_build (
       pos++; // COnsumer the designator
 
       if (pos == qos.dependencies.length ())
+      {
         return nullptr;
-      CORBA::ULong source_mask = qos.dependencies[pos].event.header.source;
-      CORBA::ULong type_mask = qos.dependencies[pos].event.header.type;
-      pos++;
+      }
+      CORBA::ULong const source_mask = qos.dependencies[pos].event.header.source;
+      CORBA::ULong const type_mask = qos.dependencies[pos].event.header.type;
+      ++pos;
 
       TAO_EC_Filter *child =
         this->recursive_build (supplier, qos, pos);
@@ -113,16 +114,20 @@ TAO_EC_Prefix_Filter_Builder:: recursive_build (
       pos++; // Consume the designator
 
       if (pos == qos.dependencies.length ())
+      {
         return nullptr;
-      CORBA::ULong source_mask = qos.dependencies[pos].event.header.source;
-      CORBA::ULong type_mask = qos.dependencies[pos].event.header.type;
-      pos++;
+      }
+      CORBA::ULong const source_mask = qos.dependencies[pos].event.header.source;
+      CORBA::ULong const type_mask = qos.dependencies[pos].event.header.type;
+      ++pos;
 
       if (pos == qos.dependencies.length ())
+      {
         return nullptr;
-      CORBA::ULong source_value = qos.dependencies[pos].event.header.source;
-      CORBA::ULong type_value = qos.dependencies[pos].event.header.type;
-      pos++;
+      }
+      CORBA::ULong const source_value = qos.dependencies[pos].event.header.source;
+      CORBA::ULong const type_value = qos.dependencies[pos].event.header.type;
+      ++pos;
 
       return new TAO_EC_Masked_Type_Filter (source_mask,
                                             type_mask,

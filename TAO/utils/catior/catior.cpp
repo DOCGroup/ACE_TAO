@@ -1,20 +1,11 @@
-// ============================================================================
-//
-// = LIBRARY
-//    TAO/Utils/catior
-//
-// = FILENAME
-//    catior.cpp
-//
-// = DESCRIPTION
-//    Reads stringified IORs and outputs the encoded information.
-//
-// = AUTHORS
-//      Jeff Hopper <jrhopper@cts.com>
-//      SCIOP and Tagged component modifications by:
-//      Jason Cohen, Lockheed Martin ATL <jcohen@atl.lmco.com>
-//
-// ============================================================================
+/**
+ * @file catior.cpp
+ * @brief Reads stringified IORs and outputs the encoded information.
+ * @author Jeff Hopper <jrhopper@cts.com>
+ *
+ * SCIOP and tagged component modifications by Jason Cohen,
+ * Lockheed Martin ATL <jcohen@atl.lmco.com>.
+ */
 
 #include "Catior_i.h"
 #include "ace/Get_Opt.h"
@@ -30,16 +21,16 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
     {
       Catior_i catior_impl;
       orb_var =  CORBA::ORB_init (argcw, argvw);
-      CORBA::Boolean b = false;
+      CORBA::Boolean b {};
       CORBA::Boolean have_argument = false;
-      int opt;
+      int opt {};
 
       ACE_Get_Opt get_opt (argcw, argvw, ACE_TEXT ("f:n:x"));
 
       while ((opt = get_opt ()) != EOF)
         {
           // some arguments have been supplied
-          have_argument = 1;
+          have_argument = true;
           switch (opt)
             {
             case 'n':
@@ -78,7 +69,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                           if (CORBA::is_nil (server_object.in ()))
                           {
                             ACE_ERROR_RETURN ((LM_ERROR,
-                                  "name is not resolved to a valid object\n"),
+                                               "name is not resolved to a valid object\n"),
                                               -1);
                           }
                       }
@@ -158,17 +149,21 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                   }
 
                 if (b == 1)
+                {
                   ACE_DEBUG ((LM_DEBUG,
                               "catior returned true\n"));
+                }
                 else
+                {
                   ACE_DEBUG ((LM_DEBUG,
                               "catior returned false\n"));
+                }
                 break;
               }
             case 'f':
               {
-                int have_some_input = 0;
-                int decode_pass_count = 0;
+                int have_some_input {};
+                int decode_pass_count {};
 
                 //  Read the file into a CORBA::String_var.
                 ACE_DEBUG ((LM_DEBUG,
@@ -200,10 +195,12 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
 
                     while (!ifstr.eof ())
                       {
-                        char ch = 0;
+                        char ch {};
                         ifstr.get (ch);
                         if (ifstr.eof () || ch == '\n' || ch == '\r')
+                        {
                           break;
+                        }
                         aString += ch;
                         ++have_some_input;
                       }
@@ -238,7 +235,9 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                       {
                         ch = ACE_OS::fgetc (ifstr);
                         if (ch == EOF || ch == '\n' || ch == '\r')
-                          break;
+                          {
+                            break;
+                          }
                         aString += ch;
                         ++have_some_input;
                       }
@@ -278,11 +277,15 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                     ACE_DEBUG ((LM_DEBUG, "%s", str.c_str()));
                   }
                 if (b == 1)
+                {
                   ACE_DEBUG ((LM_DEBUG,
                               "catior returned true\n"));
+                }
                 else
+                {
                   ACE_DEBUG ((LM_DEBUG,
                               "catior returned false\n"));
+                }
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
                 ifstr.close ();
 #else
@@ -292,8 +295,8 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
               break;
             case 'x':
               {
-                int have_some_input = 0;
-                int decode_pass_count = 0;
+                int have_some_input {};
+                int decode_pass_count {};
 
                 //  Read the input into a CORBA::String_var.
                 ACE_DEBUG ((LM_DEBUG,
@@ -320,10 +323,12 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
 
                     while (!cin.eof ())
                       {
-                        char ch = 0;
+                        char ch {};
                         cin.get (ch);
                         if (cin.eof () || ch == '\n' || ch == '\r')
+                        {
                           break;
+                        }
                         aString += ch;
                         ++have_some_input;
                       }
@@ -357,7 +362,9 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                       {
                         ch = ACE_OS::fgetc (ifstr);
                         if (ch == EOF || ch == '\n' || ch == '\r')
-                          break;
+                          {
+                            break;
+                          }
                         aString += ch;
                         ++have_some_input;
                       }
@@ -393,11 +400,15 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                     ACE_DEBUG ((LM_DEBUG, "%s", str.c_str()));
                   }
                 if (b == 1)
+                {
                   ACE_DEBUG ((LM_DEBUG,
                               "catior returned true\n"));
+                }
                 else
+                {
                   ACE_DEBUG ((LM_DEBUG,
                               "catior returned false\n"));
+                }
               }
               break;
             case '?':
@@ -418,6 +429,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
 
         // check that some relevant arguments have been supplied
         if (have_argument == 0)
+        {
               ACE_ERROR_RETURN ((LM_ERROR,
                                 "Usage: %s "
                                 "-f filename "
@@ -428,6 +440,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                                 "\n",
                                 argvw[0]),
                                 1);
+        }
     }
   catch (const CORBA::Exception& ex)
     {

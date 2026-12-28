@@ -1,9 +1,7 @@
-// -*- C++ -*-
-//=============================================================================
 /**
- *  @file    FT_Notifier_i.h
+ *  @file FT_Notifier_i.h
  *
- *  This file is part of Fault Tolerant CORBA.
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  This file declares the Fault_Notifier_i class.
  *  A FaultNotifer is a subset of a notification channel.  It allows interested
  *  parties to subscribe to fault notifications.  The most likely interested party
@@ -11,7 +9,6 @@
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_FT_NOTIFIER_I_H_
 #define TAO_FT_NOTIFIER_I_H_
@@ -39,16 +36,15 @@ namespace TAO
     //////////////////////
     // non-CORBA interface
   public:
+    FT_FaultNotifier_i (FT_FaultNotifier_i const &) = delete;
+    FT_FaultNotifier_i (FT_FaultNotifier_i &&) = delete;
+    FT_FaultNotifier_i & operator= (FT_FaultNotifier_i const &) = delete;
+    FT_FaultNotifier_i & operator= (FT_FaultNotifier_i &&) = delete;
     /**
      * Default constructor.
      */
     FT_FaultNotifier_i ();
-
-    /**
-     * Virtual destructor.
-     */
-    virtual ~FT_FaultNotifier_i ();
-
+    ~FT_FaultNotifier_i () override;
 
     /**
      * Parse command line arguments.
@@ -60,7 +56,7 @@ namespace TAO
 
     /**
      * Initialize this object.
-     * @param orbManager our ORB -- we keep var to it.
+     * @param orb The ORB.
      * @return zero for success; nonzero is process return code for failure.
      */
     int init (CORBA::ORB_ptr orb);
@@ -75,59 +71,55 @@ namespace TAO
      * Identify this fault notifier.
      * @return a string to identify this object for logging/console message purposes.
      */
-    const char * identity () const;
+    char const * identity () const;
 
     /**
      * idle time activity.
      * @param result [out] status code to return from process
      * @returns 0 to continue; nonzero to quit
      */
-    int idle(int &result);
+    int idle (int & result);
 
     //////////////////
     // CORBA interface
     // See IDL for documentation
 
-    virtual void push_structured_fault (
-        const CosNotification::StructuredEvent & event);
+    void push_structured_fault (
+        CosNotification::StructuredEvent const & event) override;
 
-    virtual void push_sequence_fault (
-      const CosNotification::EventBatch & events);
+    void push_sequence_fault (
+      CosNotification::EventBatch const & events) override;
 
-    virtual ::CosNotifyFilter::Filter_ptr create_subscription_filter (
-      const char * constraint_grammar);
+    ::CosNotifyFilter::Filter_ptr create_subscription_filter (
+      char const * constraint_grammar) override;
 
-    virtual FT::FaultNotifier::ConsumerId connect_structured_fault_consumer (
+    FT::FaultNotifier::ConsumerId connect_structured_fault_consumer (
       CosNotifyComm::StructuredPushConsumer_ptr push_consumer,
-      CosNotifyFilter::Filter_ptr filter);
+      CosNotifyFilter::Filter_ptr filter) override;
 
-    virtual FT::FaultNotifier::ConsumerId connect_sequence_fault_consumer (
+    FT::FaultNotifier::ConsumerId connect_sequence_fault_consumer (
       CosNotifyComm::SequencePushConsumer_ptr push_consumer,
-      CosNotifyFilter::Filter_ptr filter);
+      CosNotifyFilter::Filter_ptr filter) override;
 
-    virtual void disconnect_consumer (
-      FT::FaultNotifier::ConsumerId connection);
+    void disconnect_consumer (
+      FT::FaultNotifier::ConsumerId connection) override;
 
     //////////////////////////////////////////
     // CORBA interface PullMonitorable methods
-    virtual CORBA::Boolean is_alive ();
+    CORBA::Boolean is_alive () override;
 
     /////////////////////////////////////////
     // Override CORBA servant virtual methods
-    virtual PortableServer::POA_ptr _default_POA ();
+    PortableServer::POA_ptr _default_POA () override;
 
-    virtual void _remove_ref ();
+    void _remove_ref () override;
 
-    /////////////////////////
-    // Implementation methods
   private:
     /**
      * Write this notifier's IOR to a file
      */
     int write_ior ();
 
-    ///////////////
-    // Data Members
   private:
     /**
      * The orb
@@ -144,7 +136,6 @@ namespace TAO
      */
     PortableServer::ObjectId_var object_id_;
 
-
     /**
      * IOR of this object as assigned by orb.
      */
@@ -153,12 +144,12 @@ namespace TAO
     /**
      * A file to which the notifier's IOR should be written.
      */
-    const ACE_TCHAR * ior_output_file_;
+    ACE_TCHAR const * ior_output_file_;
 
     /**
      * A name to be used to register the notifier with the name service.
      */
-    const char * ns_name_;
+    char const * ns_name_ {};
 
     CosNaming::NamingContext_var naming_context_;
 
@@ -189,21 +180,22 @@ namespace TAO
     //
     struct ProxyInfo
     {
-      ::CosNotifyChannelAdmin::ProxyID proxyId_;
+      ::CosNotifyChannelAdmin::ProxyID proxyId_ {};
       ::CosNotifyChannelAdmin::ProxySupplier_var proxyVar_;
 
       ProxyInfo ();
-      ProxyInfo (const ProxyInfo & rhs);
+      ProxyInfo (ProxyInfo const & rhs);
+      ProxyInfo & operator= (ProxyInfo const &) = default;
     };
 
-    typedef ACE_Vector <ProxyInfo> ProxyInfoVec;
+    using ProxyInfoVec = ACE_Vector<ProxyInfo>;
 
     ProxyInfoVec proxy_infos_;
 
-    size_t consumer_connects_;
-    size_t consumer_disconnects_;
+    size_t consumer_connects_ {};
+    size_t consumer_disconnects_ {};
 
-    ::CosNotifyChannelAdmin::ChannelID channel_id_;
+    ::CosNotifyChannelAdmin::ChannelID channel_id_ {};
     ::CosNotifyChannelAdmin::EventChannel_var notify_channel_;
     ::CosNotifyFilter::FilterFactory_var filter_factory_;
     ::CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin_;

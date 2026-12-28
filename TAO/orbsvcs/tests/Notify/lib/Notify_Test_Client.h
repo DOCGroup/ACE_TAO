@@ -1,14 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   Notify_Test_Client.h
- *
- * Prototype Test Driver for all the Notify tests.
- *
+ *  @file Notify_Test_Client.h
+ * @brief Prototype Test Driver for all the Notify tests.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_TEST_CLIENT_H
 #define NOTIFY_TEST_CLIENT_H
@@ -67,9 +61,7 @@ public:
   CosNotifyChannelAdmin::EventChannelFactory_ptr notify_factory ();
 
   /// Create an Event Channel.  Ownership is passed to the caller.
-  CosNotifyChannelAdmin::EventChannel_ptr create_event_channel (
-                                              const char* name,
-                                              bool resolve);
+  CosNotifyChannelAdmin::EventChannel_ptr create_event_channel (char const *name, bool resolve);
 
 protected:
   /// Initializes the ORB.
@@ -82,7 +74,8 @@ protected:
   /// Try to resolve the Notify factory from the Naming service.
   void resolve_Notify_factory ();
 
-  // = Data Members
+  /// @name Data members
+  /// @{
   /// Reference to the root poa.
   PortableServer::POA_var root_poa_;
 
@@ -103,6 +96,7 @@ protected:
 
   /// Initial admin props specified to the factory when creating the EC.
   CosNotification::AdminProperties initial_admin_;
+  /// @}
 
 private:
   ACE_Atomic_Op< TAO_SYNCH_MUTEX, int > num_clients_;

@@ -7,15 +7,15 @@ TAO::SSLIOP::OwnCredentials::OwnCredentials (X509 *cert, EVP_PKEY *evp)
 {
 }
 
-TAO::SSLIOP::OwnCredentials::~OwnCredentials ()
-{
-}
+TAO::SSLIOP::OwnCredentials::~OwnCredentials () = default;
 
 TAO::SSLIOP::OwnCredentials_ptr
 TAO::SSLIOP::OwnCredentials::_duplicate (TAO::SSLIOP::OwnCredentials_ptr obj)
 {
   if (!CORBA::is_nil (obj))
+  {
     obj->_add_ref ();
+  }
 
   return obj;
 }
@@ -30,7 +30,7 @@ TAO::SSLIOP::OwnCredentials::_narrow (CORBA::Object_ptr obj)
 TAO::SSLIOP::OwnCredentials_ptr
 TAO::SSLIOP::OwnCredentials::_nil ()
 {
-  return (OwnCredentials *) 0;
+  return nullptr;
 }
 
 SecurityLevel3::CredentialsType

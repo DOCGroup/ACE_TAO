@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    CC_client.h
+ *  @file CC_client.h
  *
- *    This class implements a client used to test the CosConcurrency
+ *    @brief This class implements a client used to test the CosConcurrency
  *    service.
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 
@@ -35,7 +31,6 @@ CC_CommandList *cmdlist;
 extern FILE *ace_cc_yyin;
 // end of parser stuff
 
-
 /**
  * @class CC_Client
  *
@@ -48,11 +43,12 @@ extern FILE *ace_cc_yyin;
 class CC_Client
 {
 public:
-  /// Default constructor.
   CC_Client ();
-
-  /// Destructor.
   ~CC_Client ();
+  CC_Client (CC_Client const &) = delete;
+  CC_Client (CC_Client &&) = delete;
+  CC_Client &operator= (CC_Client const &) = delete;
+  CC_Client &operator= (CC_Client &&) = delete;
 
   /// Run the test.
   int run ();
@@ -105,10 +101,10 @@ private:
   // service is not used (for simple testing)
 
   /// The number of arguments passed on the command line.
-  int argc_;
+  int argc_ {};
 
   /// The arguments from the command line.
-  ACE_TCHAR **argv_;
+  ACE_TCHAR **argv_ {};
 
   /// Flag to tell the client whether to use the naming service or not
   /// to find the concurrency control factory.
@@ -121,14 +117,14 @@ private:
   int run_extended_tests_;
 
   /// Parameters to the extended tests. The parameters are of the
-  /// following format: <test>:<parm1>:<parm2>...
-  ACE_TCHAR *extended_tests_params_;
+  /// following format: &lt;test&gt;:&lt;parm1&gt;:&lt;parm2&gt;...
+  ACE_TCHAR *extended_tests_params_ {};
 
   /// Flag to tell whethter to use a script file to run the tests.
   int use_script_file_;
 
   /// The script file to run
-  ACE_TCHAR *script_file_;
+  ACE_TCHAR *script_file_ {};
 
   /// Prints out the options to the program.
   void print_usage ();

@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #ifndef MANAGERI_H_
 #define MANAGERI_H_
 
@@ -13,20 +12,22 @@ class  Manager_i
 {
 public:
   Manager_i (long retryCount);
+  ~Manager_i () override = default;
+  Manager_i (Manager_i const &) = delete;
+  Manager_i (Manager_i &&) = delete;
+  Manager_i &operator= (Manager_i const &) = delete;
+  Manager_i &operator= (Manager_i &&) = delete;
 
-  virtual ~Manager_i ();
+  CORBA::Long registerServer () override;
 
-  virtual CORBA::Long registerServer ();
+  void startRetry (CORBA::Long count) override;
 
-  virtual void startRetry (CORBA::Long count);
-
-  virtual CORBA::Long endRetry ();
+  CORBA::Long endRetry () override;
 
 private:
-  long server_instance_;
+  long server_instance_ {};
   long retry_count_;
-  long retry_attempt_;
+  long retry_attempt_ {};
 };
-
 
 #endif /* MANAGERI_H_  */

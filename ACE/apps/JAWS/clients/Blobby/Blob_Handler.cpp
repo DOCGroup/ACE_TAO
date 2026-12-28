@@ -1,12 +1,12 @@
 #include "Blob_Handler.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_strings.h"
+#include <memory>
 
 // Empty constructor for compliance with new Connector behavior.
-ACE_Blob_Handler::ACE_Blob_Handler ()
-{
-}
+ACE_Blob_Handler::ACE_Blob_Handler () = default;
 
 // Always use this constructor
 ACE_Blob_Handler::ACE_Blob_Handler (ACE_Message_Block * mb,
@@ -35,14 +35,17 @@ int
 ACE_Blob_Handler::open (void *)
 {
   if (this->send_request () != 0)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Blob_Handler::open():send_request failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Blob_Handler::open():send_request failed"), -1);
+    }
 
   if (this->receive_reply () != 0)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Blob_Handler::open():receive_reply failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Blob_Handler::open():receive_reply failed"), -1);
+    }
   return 0;
 }
 
-// No-op
 int
 ACE_Blob_Handler::close (u_long flags)
 {
@@ -50,15 +53,12 @@ ACE_Blob_Handler::close (u_long flags)
   return 0;
 }
 
-
-// Always overridden by the derived classes
 int
 ACE_Blob_Handler::send_request ()
 {
   return -1;
 }
 
-// Always overridden by the derived classes
 int
 ACE_Blob_Handler::receive_reply ()
 {
@@ -73,14 +73,12 @@ ACE_Blob_Handler::byte_count ()
   return bytecount_;
 }
 
-// Reader **************************************************
-
 ACE_Blob_Reader::ACE_Blob_Reader (ACE_Message_Block * mb,
                                   size_t length,
                                   size_t offset,
                                   ACE_TCHAR *filename,
-                                  const char *request_prefix,
-                                  const char *request_suffix) :
+                                  char const *request_prefix,
+                                  char const *request_suffix) :
   ACE_Blob_Handler (mb, length, offset, filename),
   request_prefix_ (request_prefix),
   request_suffix_ (request_suffix)
@@ -94,21 +92,24 @@ ACE_Blob_Reader::send_request ()
   char mesg [MAX_HEADER_SIZE];
 
   // Check to see if the request is too big
-  if (MAX_HEADER_SIZE < (ACE_OS::strlen (request_prefix_)
+  if (MAX_HEADER_SIZE < (std::strlen (request_prefix_)
                          + ACE_OS::strlen (filename_)
-                         + ACE_OS::strlen (request_suffix_) + 4))
-    ACE_ERROR_RETURN((LM_ERROR,"Request too large!"), -1);
+                         + std::strlen (request_suffix_) + 4))
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Request too large!"), -1);
+    }
 
   // Create a message to send to the server requesting retrieval of the file
-  int len = ACE_OS::sprintf (mesg, "%s %s %s",
-                             request_prefix_,
-                             ACE_TEXT_ALWAYS_CHAR (filename_),
-                             request_suffix_);
+  int const len = ACE_OS::sprintf (mesg, "%s %s %s",
+                                   request_prefix_,
+                                   ACE_TEXT_ALWAYS_CHAR (filename_),
+                                   request_suffix_);
 
   // Send the message to server
   if (peer ().send_n (mesg, len) != len)
-    ACE_ERROR_RETURN((LM_ERROR,"Error sending request"), -1);
-
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Error sending request"), -1);
+    }
 
   return 0;
 }
@@ -119,7 +120,7 @@ ACE_Blob_Reader::receive_reply ()
 {
   ssize_t len;
   char buf [MAX_HEADER_SIZE + 1];
-  char *buf_ptr;
+  char *buf_ptr {};
   size_t bytes_read = 0;
   size_t bytes_left = this->length_;
   size_t offset_left = this->offset_;
@@ -138,7 +139,9 @@ ACE_Blob_Reader::receive_reply ()
       else if ((buf_ptr = ACE_OS::strstr (buf, "\n\n")) != 0)
         buf_ptr += 2;
       else
-        buf_ptr = buf;
+        {
+          buf_ptr = buf;
+        }
 
       // Determine number of data bytes read. This is equal to the
       // total bytes read minus number of header bytes.
@@ -147,7 +150,6 @@ ACE_Blob_Reader::receive_reply ()
   else
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Blob_Reader::receiveReply():Error while reading header"), -1);
 
-  // ***************************************************************
   // At this point, we have stripped off the header and are ready to
   // process data. buf_ptr points to the data
 
@@ -165,7 +167,7 @@ ACE_Blob_Reader::receive_reply ()
       // Determine how many data bytes are actually there. This is
       // basically the total number of data bytes we read minus any
       // offset we have.
-      size_t data_bytes = bytes_read - offset_left;
+      size_t const data_bytes = bytes_read - offset_left;
 
       // Check for the case where the bytes read are enough to fulfill
       // our request (for length bytes). If this is the case, then we
@@ -176,16 +178,20 @@ ACE_Blob_Reader::receive_reply ()
           // The first block contains enough data to satisfy the
           // length. So copy the data into the message buffer.
           if (mb_->copy (buf_ptr, bytes_left) == -1)
-            ACE_ERROR_RETURN ((LM_ERROR, "%p\n",
-                               "ACE Blob_Reader::receiveReply():Error copying data into Message_Block"), -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "%p\n",
+                                 "ACE Blob_Reader::receiveReply():Error copying data into Message_Block"), -1);
+            }
           bytecount_ = length_;
           return 0;
         }
 
       // Copy over all the data bytes into our message buffer.
       if (mb_->copy (buf_ptr, data_bytes) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR, "%p\n",
-                           "ACE_Blob_Reader::receiveReply():Error copying data into Message_Block" ), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "%p\n",
+                             "ACE_Blob_Reader::receiveReply():Error copying data into Message_Block"), -1);
+        }
 
       // Adjust bytes left
       bytes_left -= data_bytes;
@@ -212,13 +218,14 @@ ACE_Blob_Reader::receive_reply ()
       else
         len = sizeof buf;
       if (peer().recv_n (buf, len) != len)
-        ACE_ERROR_RETURN ((LM_ERROR, "%p\n",
-                           "ACE_Blob_Reader::receiveReply():Read error" ),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "%p\n",
+                             "ACE_Blob_Reader::receiveReply():Read error"),
+                            -1);
+        }
       offset_left -= len;
     }
 
-  // *****************************************************************
   // At this point we are all set to receive the actual data which the
   // user wants. We have made adjustments for offset and are ready to
   // receive the actual data. Receive the data directly into the
@@ -227,9 +234,11 @@ ACE_Blob_Reader::receive_reply ()
   len = peer().recv_n (mb_->wr_ptr (), bytes_left);
 
   if (len < 0 || static_cast<size_t> (len) != bytes_left)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n",
-                       "ACE_Blob_Reader::receiveReply():Read error" ),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n",
+                         "ACE_Blob_Reader::receiveReply():Read error"),
+                        -1);
+    }
 
   // Adjust the message buffer write pointer by number of bytes we
   // received.
@@ -241,14 +250,12 @@ ACE_Blob_Reader::receive_reply ()
   return 0;
 }
 
-// Writer **************************************************
-
 ACE_Blob_Writer::ACE_Blob_Writer (ACE_Message_Block * mb,
                                   size_t length,
                                   size_t offset,
                                   ACE_TCHAR *filename,
-                                  const char *request_prefix,
-                                  const char *request_suffix) :
+                                  char const *request_prefix,
+                                  char const *request_suffix) :
   ACE_Blob_Handler (mb, length, offset, filename),
   request_prefix_ (request_prefix),
   request_suffix_ (request_suffix)
@@ -260,16 +267,18 @@ ACE_Blob_Writer::send_request ()
 {
   // Check for sanity -- check if we have any data to send.
   if (offset_+ length_ > mb_->length ())
-    ACE_ERROR_RETURN((LM_ERROR, "%p\n",
-                      "ACE_Blob_Writer::sendRequest():Invalid offset/length"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n",
+                         "ACE_Blob_Writer::sendRequest():Invalid offset/length"), -1);
+    }
 
   // Determine the length of the header message we will be sending to
   // the server. Note that we add 32 for safety -- this corresponds to
   // the number of bytes needed for the length field.
   size_t mesglen =
-    ACE_OS::strlen (request_prefix_)
+    std::strlen (request_prefix_)
     + ACE_OS::strlen (filename_)
-    + ACE_OS::strlen (request_suffix_)
+    + std::strlen (request_suffix_)
     + 32; // safety
 
   // Allocate a buffer to hold the header
@@ -285,7 +294,9 @@ ACE_Blob_Writer::send_request ()
 
   // First send the header
   if (peer ().send_n (mesg, mesglen) == -1)
-    ACE_ERROR_RETURN((LM_ERROR, "%p\n", "Error sending request"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "Error sending request"), -1);
+    }
 
   // "Consume" the offset by moving the read pointer of the message
   // buffer
@@ -293,7 +304,9 @@ ACE_Blob_Writer::send_request ()
 
   // Now send the data
   if (peer ().send_n (mb_->rd_ptr (), length_) != (int)length_)
-    ACE_ERROR_RETURN((LM_ERROR, "%p\n", "Error sending file"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "Error sending file"), -1);
+    }
 
   // Adjust the read pointer of the mesage buffer
   mb_->rd_ptr (length_);
@@ -308,34 +321,41 @@ ACE_Blob_Writer::receive_reply ()
   char buf[MAX_HEADER_SIZE];
 
   // Receive the reply from the server
-  size_t num_recvd = 0;
-  ssize_t len = peer ().recv_n (buf, sizeof buf - 1, 0, &num_recvd); // reserve one byte to store the \0
-  if (len ==-1)
-    ACE_ERROR_RETURN((LM_ERROR, "%p\n", "Error reading header"), -1);
+  size_t num_recvd {};
+  ssize_t const len = peer ().recv_n (buf, sizeof buf - 1, nullptr,
+                                     std::addressof (num_recvd)); // reserve one byte to store the \0
+  if (len == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "Error reading header"), -1);
+    }
 
   buf [num_recvd] = 0;
 
   // Parse the header
-  char *lasts = 0;
+  char *lasts {};
 
   // First check if this was a valid header -- HTTP/1.0
-  char *token = ACE_OS::strtok_r (buf, " \t", &lasts);
+  char * const token = ACE_OS::strtok_r (buf, " \t", std::addressof (lasts));
 
-  if ( (token == 0) || (ACE_OS::strcasecmp (token, "HTTP/1.0") != 0))
-    ACE_ERROR_RETURN((LM_ERROR, "%p\n", "Did not receive a HTTP/1.0 response"), -1);
+  if ((token == nullptr) || (ACE_OS::strcasecmp (token, "HTTP/1.0") != 0))
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "Did not receive a HTTP/1.0 response"), -1);
+    }
 
   // Get the return code.
-  int return_code = ACE_OS::atoi (ACE_OS::strtok_r (0, " \t", &lasts));
+  int const return_code = ACE_OS::atoi (ACE_OS::strtok_r (nullptr, " \t", std::addressof (lasts)));
 
   // Check if the transaction succeeded. The only success codes are in
   // the range of 200-299 (HTTP specification).
   if (return_code >= 200 && return_code < 300)
-    return 0;
+    {
+      return 0;
+    }
   else
     {
       // Something went wrong!
       // Get the description from the header message of what went wrong.
-      char *description = ACE_OS::strtok_r (0, "\n\r", &lasts);
+      char * const description = ACE_OS::strtok_r (nullptr, "\n\r", std::addressof (lasts));
       ACE_ERROR_RETURN((LM_ERROR, "%p\n", description), -1);
     }
   ACE_NOTREACHED(return 0);

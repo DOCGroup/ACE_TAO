@@ -1,15 +1,11 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   Events.h
+ *  @file Events.h
  *
- * Test to check if events are received by all 3 types of consumers.
+ * @brief Test to check if events are received by all 3 types of consumers.
  * This is intended to be a simple test without any filters with default subscription (all events).
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_TESTS_EventS_H
 #define NOTIFY_TESTS_EventS_H
@@ -28,47 +24,40 @@ class Events;
 class Event_StructuredPushConsumer : public TAO_Notify_Tests_StructuredPushConsumer
 {
 public:
-  /// Constructor.
   Event_StructuredPushConsumer (Events *test_client);
 
   // = StructuredPushSupplier methods.
-  virtual void push_structured_event (
-      const CosNotification::StructuredEvent & notification);
+  void push_structured_event (CosNotification::StructuredEvent const &notification) override;
 
 protected:
   Events * test_client_;
 };
 
-/***************************************************************************/
-
 class Event_StructuredPushSupplier : public TAO_Notify_Tests_StructuredPushSupplier
 {
 public:
-  /// Constructor.
   Event_StructuredPushSupplier (Events * test_client);
-
-  /// Destructor.
-  virtual ~Event_StructuredPushSupplier ();
+  ~Event_StructuredPushSupplier () override;
 
 protected:
   Events* test_client_;
 };
 
-/***************************************************************************/
-
 class Events : public Notify_Test_Client
 {
 public:
-  // Initialization and termination code.
+  /// @name Initialization and termination
+  /// @{
   Events ();
-  virtual ~Events ();
+  ~Events () override;
+  /// @}
 
   int parse_args (int argc,
-                  ACE_TCHAR *argv[]) ;
+                  ACE_TCHAR *argv[]) override;
 
   /// Initialization.
   int init (int argc,
-            ACE_TCHAR *argv []);
+            ACE_TCHAR *argv []) override;
 
   /// Called when an event is received.
   void on_event_received ();
@@ -105,17 +94,15 @@ protected:
   CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin_;
 
   /// Consumer
-  TAO_Notify_Tests_StructuredPushConsumer* consumer_;
+  TAO_Notify_Tests_StructuredPushConsumer* consumer_ {};
 
   /// Supplier
-  TAO_Notify_Tests_StructuredPushSupplier* supplier_;
+  TAO_Notify_Tests_StructuredPushSupplier* supplier_ {};
 
 private:
   friend class Event_StructuredPushSupplier;
   friend class Event_StructuredPushConsumer;
 };
-
-/***************************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

@@ -1,16 +1,12 @@
-//-*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Fault_Tolerance_Service.h
+ *  @file Fault_Tolerance_Service.h
  *
- *  A collection of the ORB and ORB core related properties that are
+ *  @brief A collection of the ORB and ORB core related properties that are
  *  specific to FT service. The TAO_ORB_Core holds an instance of this
  *  class.
  *
  *  @author Bala Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef TAO_FAULT_TOLERANCE_SERVICE_H
 #define TAO_FAULT_TOLERANCE_SERVICE_H
 
@@ -39,10 +35,9 @@ class TAO_ORB_Core;
 class TAO_Export TAO_Fault_Tolerance_Service
 {
 public:
-  /// Ctor
+  TAO_Fault_Tolerance_Service (TAO_Fault_Tolerance_Service &&) = delete;
+  TAO_Fault_Tolerance_Service &operator= (TAO_Fault_Tolerance_Service &&) = delete;
   TAO_Fault_Tolerance_Service () = default;
-
-  /// Dtor
   ~TAO_Fault_Tolerance_Service ();
 
   /// Initialize the internal data structures
@@ -52,8 +47,8 @@ public:
   TAO_Service_Callbacks *service_callback ();
 
 private:
-  void operator= (const TAO_Fault_Tolerance_Service &);
-  TAO_Fault_Tolerance_Service (const TAO_Fault_Tolerance_Service &);
+  void operator= (TAO_Fault_Tolerance_Service const &);
+  TAO_Fault_Tolerance_Service (TAO_Fault_Tolerance_Service const &);
 
 private:
   /// hook to callback on to the service

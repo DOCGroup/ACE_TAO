@@ -1,11 +1,7 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file    Widget_Part.h
- *
+ *  @file Widget_Part.h
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
-//=============================================================================
 
 #ifndef WIDGET_PART_H
 #define WIDGET_PART_H
@@ -18,7 +14,6 @@
 class Widget_Part
 {
 public:
-  /// Destructor.
   virtual ~Widget_Part ();
 
   /// Ask the part to print information about itself.

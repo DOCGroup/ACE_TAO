@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_aio.h
- *
- *  asynchronous input and output (REALTIME)
- *
+ *  @file os_aio.h
+ *  @brief asynchronous input and output (REALTIME)
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_AIO_H
 #define ACE_OS_INCLUDE_OS_AIO_H

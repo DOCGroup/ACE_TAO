@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Bound_Ptr_Test.h
- *
- *  Define class needed for generating templates.
- *
- *  @author @author Christopher Kohlhoff <chris@kohlhoff.com>
+ *  @file Bound_Ptr_Test.h
+ *  @brief Define class needed for generating templates.
+ *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
-//=============================================================================
-
 
 #ifndef ACE_TESTS_BOUND_PTR_TEST_H
 #define ACE_TESTS_BOUND_PTR_TEST_H
@@ -20,18 +14,18 @@
 
 struct Printer
 {
-  Printer (const char *message);
+  Printer (char const *message);
   ~Printer () ;
 
   void print ();
 
-  const char *message_;
+  char const *message_;
   static size_t instance_count_;
 };
 
 #if defined (ACE_HAS_THREADS)
 
-typedef ACE_Strong_Bound_Ptr<Printer, ACE_Thread_Mutex> Printer_var;
+using Printer_var = ACE_Strong_Bound_Ptr<Printer, ACE_Thread_Mutex>;
 
 /**
  * @class Scheduler
@@ -47,26 +41,26 @@ class Scheduler : public ACE_Task<ACE_SYNCH>
   friend class Method_Request_print;
   friend class Method_Request_end;
 public:
-  /// Constructor.
   Scheduler ();
 
   /// Initializer.
-  virtual int open (void *args = 0);
+  int open (void *args = nullptr) override;
 
   /// Terminator.
-  virtual int close (u_long flags = 0);
+  int close (u_long flags = 0) override;
 
-  /// Destructor.
   virtual ~Scheduler ();
 
-  // = These methods are part of the Active Object Proxy interface.
+  /// @name Active Object proxy methods
+  /// @{
   void print (Printer_var &printer);
   void end ();
+  /// @}
 
 protected:
-  /// Runs the Scheduler's event loop, which dequeues <Method_Requests>
+  /// Runs the Scheduler's event loop, which dequeues method requests
   /// and dispatches them.
-  virtual int svc ();
+  int svc () override;
 
 private:
   // = These are the <Scheduler> implementation details.

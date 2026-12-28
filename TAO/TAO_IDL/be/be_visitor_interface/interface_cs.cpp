@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    interface_cs.cpp
- *
- *  Visitor generating code for Interfaces in the client stubs file.
- *
+ *  @file interface_cs.cpp
+ *  @brief Visitor generating code for Interfaces in the client stubs file.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "interface.h"
 
@@ -15,9 +11,7 @@ be_visitor_interface_cs::be_visitor_interface_cs (be_visitor_context *ctx)
 {
 }
 
-be_visitor_interface_cs::~be_visitor_interface_cs ()
-{
-}
+be_visitor_interface_cs::~be_visitor_interface_cs () = default;
 
 int
 be_visitor_interface_cs::visit_interface (be_interface *node)
@@ -27,7 +21,7 @@ be_visitor_interface_cs::visit_interface (be_interface *node)
       return 0;
     }
 
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   // Set the right type.
   if (this->ctx_->alias ())
@@ -88,11 +82,10 @@ be_visitor_interface_cs::visit_interface (be_interface *node)
       *os << be_nl_2
           << "::CORBA::Boolean" << be_nl
           << "TAO::Objref_Traits<" << node->name () << ">::marshal ("
-          << "const " << node->name () << "_ptr p,"
-          << "TAO_OutputCDR & cdr)" << be_nl
+          << node->name () << "_ptr const p, "
+          << "TAO_OutputCDR &cdr)" << be_nl
           << "{" << be_idt_nl
           << "return ";
-
 
       if (node->is_abstract () || c != nullptr)
         {
@@ -110,7 +103,7 @@ be_visitor_interface_cs::visit_interface (be_interface *node)
     }
 
   // If we are generating CORBA Policy we need to add some more methods
-  if (ACE_OS::strcmp (node->full_name (), "CORBA::Policy") == 0)
+  if (node->full_name () == "CORBA::Policy")
     {
       *os << be_nl
           << "CORBA::Boolean" << be_nl
@@ -198,7 +191,7 @@ be_visitor_interface_cs::visit_interface (be_interface *node)
       *os << "}" << be_nl;
     }
 
-  bool gen_any_destructor =
+  bool const gen_any_destructor =
     be_global->any_support ()
     && (!node->is_local ()
         || be_global->gen_local_iface_anyops ());
@@ -280,12 +273,12 @@ be_visitor_interface_cs::visit_interface (be_interface *node)
     }
 
   *os << "::CORBA::Boolean" << be_nl
-      << node->full_name () << "::_is_a (const char *value)" << be_nl;
+      << node->full_name () << "::_is_a (char const *value)" << be_nl;
 
   *os << "{" << be_idt_nl
-      << "if (" << be_idt << be_idt_nl;
+      << "if (" << be_idt;
 
-  int status = node->gen_is_a_ancestors (os);
+  int const status = node->gen_is_a_ancestors (os);
 
   if (status == -1)
     {
@@ -296,7 +289,7 @@ be_visitor_interface_cs::visit_interface (be_interface *node)
                         -1);
     }
 
-  *os << ")" << be_uidt_nl
+  *os << be_idt << ")" << be_uidt_nl
       << "{" << be_idt_nl
       << "return true; // success using local knowledge" << be_uidt_nl
       << "}" << be_uidt_nl
@@ -315,7 +308,7 @@ be_visitor_interface_cs::visit_interface (be_interface *node)
   *os << "}" << be_uidt << be_uidt_nl
       << "}" << be_nl_2;
 
-  *os << "const char* " << node->full_name ()
+  *os << "char const *" << node->full_name ()
       << "::_interface_repository_id () const"
       << be_nl
       << "{" << be_idt_nl
@@ -325,7 +318,7 @@ be_visitor_interface_cs::visit_interface (be_interface *node)
 
   if (be_global->gen_static_desc_operations ())
     {
-      *os << be_nl_2 << "const char* " << node->full_name ()
+      *os << be_nl_2 << "char const *" << node->full_name ()
           << "::_desc_repository_id ()"
           << be_nl
           << "{" << be_idt_nl
@@ -333,7 +326,7 @@ be_visitor_interface_cs::visit_interface (be_interface *node)
           << "\";" << be_uidt_nl
           << "}";
 
-      *os << be_nl_2 << "const char* " << node->full_name ()
+      *os << be_nl_2 << "char const *" << node->full_name ()
           << "::_desc_interface_name ()"
           << be_nl
           << "{" << be_idt_nl
@@ -396,7 +389,7 @@ be_visitor_interface_cs::visit_interface (be_interface *node)
 }
 
 bool
-be_visitor_interface_cs::gen_xxx_narrow (const char *pre,
+be_visitor_interface_cs::gen_xxx_narrow (std::string const& pre,
                                          be_interface *node)
 {
   TAO_OutStream *os = this->ctx_->stream ();
@@ -420,11 +413,11 @@ be_visitor_interface_cs::gen_xxx_narrow (const char *pre,
   if (node->is_local ())
     {
       *os << "return " << node->local_name ()
-          << "::_duplicate (" << be_idt << be_idt_nl
+          << "::_duplicate (" << be_idt_nl
           << "dynamic_cast<" << node->local_name ()
           << "_ptr> (_tao_objref));"
           << be_uidt
-          << be_uidt << be_uidt_nl
+          << be_uidt_nl
           << "}" << be_nl_2;
 
       return true;
@@ -432,23 +425,33 @@ be_visitor_interface_cs::gen_xxx_narrow (const char *pre,
   else if (be_global->gen_smart_proxies () &&
            !node->is_abstract ())
     {
-      *os << node->full_name () << " *proxy = 0;"
-      << be_nl_2
-          << "proxy = TAO::Narrow_Utils<"
-          << node->local_name () << ">::" << pre << " (";
+      std::string const narrow_call = node->full_name () + " *proxy = TAO::Narrow_Utils<"
+        + node->local_name () + ">::" + pre + " (_tao_objref, \""
+        + node->repoID () + "\");";
 
-      *os << be_idt << be_idt_nl;
-
-      *os << "_tao_objref";
-      if (ACE_OS::strcmp (pre, "narrow") == 0)
+      if (pre == "narrow")
         {
-          *os << "," << be_nl
-              << "\"" << node->repoID () << "\"";
+          if (narrow_call.length () + 2 <= be_global->max_line_length ())
+            {
+              *os << narrow_call;
+            }
+          else
+            {
+              *os << node->full_name () << " *proxy = TAO::Narrow_Utils<"
+                  << node->local_name () << ">::" << pre << " ("
+                  << be_idt_nl
+                  << "_tao_objref," << be_nl
+                  << "\"" << node->repoID () << "\");"
+                  << be_uidt;
+            }
+        }
+      else
+        {
+          *os << node->full_name () << " *proxy = TAO::Narrow_Utils<"
+              << node->local_name () << ">::" << pre << " (_tao_objref);";
         }
 
-      *os << ");";
-
-      *os << be_uidt << be_uidt << be_nl
+      *os << be_nl
           << "return TAO_" << node->flat_name ()
           << "_PROXY_FACTORY_ADAPTER::instance ()->create_proxy (proxy);"
           << be_uidt << be_uidt_nl
@@ -471,7 +474,7 @@ be_visitor_interface_cs::gen_xxx_narrow (const char *pre,
 
       *os << "_tao_objref";
 
-      if (ACE_OS::strcmp (pre, "narrow") == 0)
+      if (pre == "narrow")
         {
           *os << ", "
               << "\"" << node->repoID () << "\"";
@@ -501,8 +504,8 @@ be_visitor_interface_cs::visit_connector (be_connector *node)
 int
 be_visitor_interface_cs::visit_extended_port (be_extended_port *node)
 {
-  this->ctx_->port_prefix () = node->local_name ()->get_string ();
-  this->ctx_->port_prefix () += '_';
+  this->ctx_->port_prefix (node->local_name ()->get_string ());
+  this->ctx_->append_port_prefix ("_");
 
   /// If the port visit traverses any attributes defined in the
   /// original porttype, this is a way for visitors down the
@@ -511,7 +514,7 @@ be_visitor_interface_cs::visit_extended_port (be_extended_port *node)
     dynamic_cast<be_interface*> (node->defined_in ()));
 
   /// Will ignore everything but porttype attributes.
-  int status = this->visit_scope (node->port_type ());
+  int const status = this->visit_scope (node->port_type ());
 
   if (status == -1)
     {
@@ -523,15 +526,15 @@ be_visitor_interface_cs::visit_extended_port (be_extended_port *node)
     }
 
   /// Reset port prefix string.
-  this->ctx_->port_prefix () = "";
+  this->ctx_->port_prefix ({});
   return 0;
 }
 
 int
 be_visitor_interface_cs::visit_mirror_port (be_mirror_port *node)
 {
-  this->ctx_->port_prefix () = node->local_name ()->get_string ();
-  this->ctx_->port_prefix () += '_';
+  this->ctx_->port_prefix (node->local_name ()->get_string ());
+  this->ctx_->append_port_prefix ("_");
 
   /// If the port visit traverses any attributes defined in the
   /// original porttype, this is a way for visitors down the
@@ -540,7 +543,7 @@ be_visitor_interface_cs::visit_mirror_port (be_mirror_port *node)
     dynamic_cast<be_interface*> (node->defined_in ()));
 
   /// Will ignore everything but porttype attributes.
-  int status = this->visit_scope (node->port_type ());
+  int const status = this->visit_scope (node->port_type ());
 
   if (status == -1)
     {
@@ -552,7 +555,7 @@ be_visitor_interface_cs::visit_mirror_port (be_mirror_port *node)
     }
 
   /// Reset port prefix string.
-  this->ctx_->port_prefix () = "";
+  this->ctx_->port_prefix ({});
   return 0;
 }
 
@@ -568,7 +571,7 @@ be_visitor_interface_cs::gen_abstract_ops_helper (be_interface *node,
       return 0;
     }
 
-  AST_Decl *d = nullptr;
+  AST_Decl *d {};
   be_visitor_context ctx;
   ctx.stream (os);
 
@@ -589,19 +592,19 @@ be_visitor_interface_cs::gen_abstract_ops_helper (be_interface *node,
 
       if (d->node_type () == AST_Decl::NT_op)
         {
-          UTL_ScopedName *item_new_name  = nullptr;
+          UTL_ScopedName *item_new_name  {};
           ACE_NEW_RETURN (item_new_name,
                           UTL_ScopedName (d->local_name ()->copy (),
                                           nullptr),
                           -1);
 
           UTL_ScopedName *new_op_name =
-            (UTL_ScopedName *)node->name ()->copy ();
+            static_cast<UTL_ScopedName *> (node->name ()->copy ());
           new_op_name->nconc (item_new_name);
 
           be_operation *op = dynamic_cast<be_operation*> (d);
           UTL_ScopedName *old_op_name =
-            (UTL_ScopedName *) op->name ()->copy ();
+            static_cast<UTL_ScopedName *> (op->name ()->copy ());
           op->set_name (new_op_name);
           op->set_defined_in (node);
           op->is_abstract (node->is_abstract ());

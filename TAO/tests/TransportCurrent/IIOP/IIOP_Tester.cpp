@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/TransportCurrent/IIOP_Transport_Current.h"
 #include "tao/SystemException.h"
 
@@ -25,15 +24,19 @@ test_transport_current (CORBA::ORB_ptr orb)
     orb->resolve_initial_references ("TAO::Transport::IIOP::Current");
 
   if (TAO_debug_level >= 1)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("Tester (%P|%t) Resolved initial reference for IIOP::Current\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("Tester (%P|%t) Resolved initial reference for IIOP::Current\n")));
+    }
 
   Transport::IIOP::Current_var tc =
     Transport::IIOP::Current::_narrow (tcobject.in ());
 
   if (TAO_debug_level >= 1)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("Tester (%P|%t) Narowed the IIOP Transport Current\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("Tester (%P|%t) Narowed the IIOP Transport Current\n")));
+    }
 
   if (CORBA::is_nil (tc.in ()))
     {
@@ -59,14 +62,14 @@ test_transport_current (CORBA::ORB_ptr orb)
   ::TAO::CounterT rr = tc->messages_received ();
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Tester (%P|%t) Transport [%q] [%C:%d -> %C:%d] ")
-              ACE_TEXT ("Sent/Received [bytes=%q/%q, messages=%q/%q]\n"),
-              (ACE_UINT64)id,
+              ACE_TEXT ("Tester (%P|%t) Transport [%d] [%C:%d -> %C:%d] ")
+              ACE_TEXT ("Sent/Received [bytes=%Q/%Q, messages=%Q/%Q]\n"),
+              id,
               rhost.in (), tc->remote_port (),
               lhost.in (), tc->local_port (),
-              (ACE_UINT64)bs,
-              (ACE_UINT64)br,
-              (ACE_UINT64)rs,
-              (ACE_UINT64)rr));
+              bs,
+              br,
+              rs,
+              rr));
   return 0;
 }

@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    structure.h
- *
- *  Visitors for generation of code for Structure
- *
+ *  @file structure.h
+ *  @brief Visitors for generation of code for Structure
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "ace/Log_Msg.h"
 

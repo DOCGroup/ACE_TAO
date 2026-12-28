@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Foo_C_Custom_Proxy.h
- *
+ *  @file Foo_C_Custom_Proxy.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
 
 #ifndef FOO_C_CUSTOM_PROXY_H
 #define FOO_C_CUSTOM_PROXY_H
@@ -21,6 +18,10 @@ public:
                      Foo_C_ptr objref,
                        TAO::CSD::TP_Strategy* strategy);
   ~Foo_C_Custom_Proxy();
+  Foo_C_Custom_Proxy (Foo_C_Custom_Proxy const &) = delete;
+  Foo_C_Custom_Proxy (Foo_C_Custom_Proxy &&) = delete;
+  Foo_C_Custom_Proxy & operator= (Foo_C_Custom_Proxy const &) = delete;
+  Foo_C_Custom_Proxy & operator= (Foo_C_Custom_Proxy &&) = delete;
 
   bool validate_connection ();
 

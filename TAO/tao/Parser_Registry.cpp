@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/Parser_Registry.h"
 #include "tao/IOR_Parser.h"
 #include "tao/ORB_Core.h"
@@ -11,11 +10,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Parser_Registry::TAO_Parser_Registry ()
-  : parsers_ (nullptr),
-    size_ (0)
-{
-}
+TAO_Parser_Registry::TAO_Parser_Registry () = default;
 
 TAO_Parser_Registry::~TAO_Parser_Registry ()
 {
@@ -25,8 +20,8 @@ TAO_Parser_Registry::~TAO_Parser_Registry ()
 int
 TAO_Parser_Registry::open (TAO_ORB_Core *orb_core)
 {
-  char **names = nullptr;
-  int number_of_names = 0;
+  char **names {};
+  int number_of_names {};
 
   if (orb_core->resource_factory () == nullptr)
     {
@@ -45,7 +40,7 @@ TAO_Parser_Registry::open (TAO_ORB_Core *orb_core)
                   TAO_IOR_Parser*[this->size_],
                   -1);
 
-  for (size_t i = 0, index = 0; i != this->size_; ++i)
+  for (size_t i {}, index {}; i != this->size_; ++i)
     {
       this->parsers_[index] =
         ACE_Dynamic_Service<TAO_IOR_Parser>::instance (orb_core->configuration (),
@@ -57,7 +52,7 @@ TAO_Parser_Registry::open (TAO_ORB_Core *orb_core)
           if (TAO_debug_level >= 1)
             {
               TAOLIB_DEBUG ((LM_DEBUG, "TAO (%P|%t) Failed to find Service Object"
-                          " for %C.\n", names[i]));
+                            " for %C.\n", names[i]));
             }
         }
       else
@@ -71,7 +66,7 @@ TAO_Parser_Registry::open (TAO_ORB_Core *orb_core)
 }
 
 TAO_IOR_Parser *
-TAO_Parser_Registry::match_parser (const char *ior_string)
+TAO_Parser_Registry::match_parser (char const *ior_string)
 {
   for (Parser_Iterator i = this->begin (); i != this->end (); ++i)
     {

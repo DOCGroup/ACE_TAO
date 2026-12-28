@@ -20,14 +20,12 @@ namespace TAO
   {
   }
 
-  ObjectReferenceTemplate::~ObjectReferenceTemplate ()
-  {
-  }
+  ObjectReferenceTemplate::~ObjectReferenceTemplate () = default;
 
   ::CORBA::ValueBase *
   ObjectReferenceTemplate::_copy_value ()
   {
-    ::CORBA::ValueBase *ret_val= 0;
+    ::CORBA::ValueBase *ret_val {};
     ACE_NEW_THROW_EX (
       ret_val,
       ObjectReferenceTemplate (
@@ -56,7 +54,7 @@ namespace TAO
   PortableInterceptor::AdapterName *
   ObjectReferenceTemplate::adapter_name ()
   {
-    PortableInterceptor::AdapterName *adapter_name = 0;
+    PortableInterceptor::AdapterName *adapter_name {};
 
     ACE_NEW_THROW_EX (adapter_name,
                       PortableInterceptor::AdapterName (
@@ -71,18 +69,20 @@ namespace TAO
   }
 
   CORBA::Object_ptr
-  ObjectReferenceTemplate::make_object (
-      const char *,
-      const PortableInterceptor::ObjectId &)
+  ObjectReferenceTemplate::make_object (char const *, PortableInterceptor::ObjectId const &)
   {
     if (CORBA::is_nil (this->poa_.in ()))
-      throw ::CORBA::BAD_INV_ORDER ();
+      {
+        throw ::CORBA::BAD_INV_ORDER ();
+      }
 
-    TAO_Root_POA* const tao_poa =
-      dynamic_cast<TAO_Root_POA*> (this->poa_.in());
+    TAO_Root_POA * const tao_poa =
+      dynamic_cast<TAO_Root_POA *> (this->poa_.in ());
 
-    if (!tao_poa)
-      throw ::CORBA::INTERNAL ();
+    if (tao_poa == nullptr)
+      {
+        throw ::CORBA::INTERNAL ();
+      }
 
     return tao_poa->invoke_key_to_object ();
   }

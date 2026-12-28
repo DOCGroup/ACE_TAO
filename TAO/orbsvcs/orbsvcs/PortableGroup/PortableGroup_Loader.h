@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     PortableGroup_Loader.h
- *
- *  Loads and initializes the PortableGroup extensions to TAO.
- *
+ *  @file PortableGroup_Loader.h
+ *  @brief Loads and initializes the PortableGroup extensions to TAO.
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_PORTABLEGROUP_LOADER_H
 #define TAO_PORTABLEGROUP_LOADER_H
@@ -26,13 +20,12 @@
 #include "ace/Service_Config.h"
 #include "ace/Service_Object.h"
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
- * @class TAO_PortableGroup_Adapter
+ * @class TAO_PortableGroup_Loader
  *
- * @brief TAO_PortableGroup_Adapter.
+ * @brief PortableGroup library loader.
  *
  * This class acts as a facade for the PortableGroup library to the
  * ORB.
@@ -41,11 +34,10 @@ class TAO_PortableGroup_Export TAO_PortableGroup_Loader
   : public ACE_Service_Object
 {
 public:
-  /// Constructor.
   TAO_PortableGroup_Loader ();
 
   /// Initialize the PortableGroup loader hooks.
-  virtual int init (int argc, ACE_TCHAR *[]);
+  int init (int argc, ACE_TCHAR *[]) override;
 
   /// Used to force the initialization of the ORB code.
   static int Initializer ();

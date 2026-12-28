@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    RTScheduler_Loader.h
- *
- *   Header file for Loading RTScheduler.
- *
+ *  @file RTScheduler_Loader.h
+ *   @brief Header file for Loading RTScheduler.
  *  @author  Yamuna Krishnamurthy <yamuna@oomworks.com>
  */
-//=============================================================================
 
 #ifndef TAO_RTSCHEDULER_LOADER_H
 #define TAO_RTSCHEDULER_LOADER_H
@@ -30,18 +24,19 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTScheduler_Export TAO_RTScheduler_Loader : public ACE_Service_Object
 {
 public:
-  /// Constructor.
+  TAO_RTScheduler_Loader (TAO_RTScheduler_Loader const &) = delete;
+  TAO_RTScheduler_Loader &operator= (TAO_RTScheduler_Loader const &) = delete;
+  TAO_RTScheduler_Loader (TAO_RTScheduler_Loader &&) = delete;
+  TAO_RTScheduler_Loader &operator= (TAO_RTScheduler_Loader &&) = delete;
   TAO_RTScheduler_Loader ();
-
-  /// Destructor.
-  virtual ~TAO_RTScheduler_Loader ();
+  ~TAO_RTScheduler_Loader () override;
 
   /// Initialize the RTScheduler loader hooks.
   int init (int argc, ACE_TCHAR* []) override;
 
 private:
   /// Set to true after init is called.
-  bool initialized_;
+  bool initialized_ {};
 };
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_RTScheduler, TAO_RTScheduler_Loader)

@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    test_ostream.cpp
+ *  @file test_ostream.cpp
  *
- *   This program tests the Log_Msg abstraction wrt writing to
+ *   @brief This program tests the Log_Msg abstraction wrt writing to
  *   stderr and to a file.
  *
  *  @author Irfan Pyarali <irfan@cse.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_main.h"
 
@@ -17,6 +13,7 @@
 #include "ace/streams.h"
 
 #include "ace/Log_Msg.h"
+#include <memory>
 
 
 int
@@ -41,15 +38,17 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
   // Create a persistent store.
-  const char *filename = "output";
+  char const *const filename = "output";
   ofstream outfile (filename, ios::out | ios::trunc);
 
   // Check for errors.
   if (outfile.bad ())
+  {
     return 1;
+  }
 
   // Set the ostream.
-  ACE_LOG_MSG->msg_ostream (&outfile);
+  ACE_LOG_MSG->msg_ostream (std::addressof (outfile));
 
   // This message should show up in the ostream.
   ACE_DEBUG ((LM_DEBUG,
@@ -67,15 +66,19 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ifstream infile (filename, ios::in);
 
   if (infile.bad ())
+  {
     return 1;
+  }
 
   // This loop should print out the contents of file "output", which should
   // have the strings "fourth\n" and "fifth\n" in them.
 
-  char line[BUFSIZ];
+  char line[BUFSIZ] {};
 
   while (infile.getline (line, BUFSIZ, '\n'))
+  {
     std::cout << line << std::endl;
+  }
 
 #endif /* ACE_LACKS_IOSTREAM_TOTALLY */
   return 0;

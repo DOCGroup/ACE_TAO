@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/PI_Server/PI_Server_Loader.h"
 #include "tao/PI_Server/PortableServer_ORBInitializer.h"
 
@@ -8,15 +7,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_PI_Server_Loader::TAO_PI_Server_Loader ()
-  : initialized_ (false)
-{
-}
-
-TAO_PI_Server_Loader::~TAO_PI_Server_Loader ()
-{
-}
-
 int
 TAO_PI_Server_Loader::init (int, ACE_TCHAR* [])
 {
@@ -24,14 +14,16 @@ TAO_PI_Server_Loader::init (int, ACE_TCHAR* [])
 
   // Only allow initialization once.
   if (this->initialized_)
+  {
     return 0;
+  }
 
   this->initialized_ = true;
 
   // Register the ORB initializer.
   try
     {
-      /// Register the Messaging ORBInitializer.
+      /// Register the PortableServer ORBInitializer.
       PortableInterceptor::ORBInitializer_ptr temp_orb_initializer =
         PortableInterceptor::ORBInitializer::_nil ();
 
@@ -43,12 +35,12 @@ TAO_PI_Server_Loader::init (int, ACE_TCHAR* [])
                             ENOMEM),
                           CORBA::COMPLETED_NO));
 
-      PortableInterceptor::ORBInitializer_var orb_initializer =
+      PortableInterceptor::ORBInitializer_var const orb_initializer =
         temp_orb_initializer;
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
     }
-  catch (const ::CORBA::Exception& ex)
+  catch (::CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;
@@ -56,9 +48,6 @@ TAO_PI_Server_Loader::init (int, ACE_TCHAR* [])
 
   return 0;
 }
-
-
-/////////////////////////////////////////////////////////////////////
 
 ACE_FACTORY_DEFINE (TAO_PI_Server, TAO_PI_Server_Loader)
 ACE_STATIC_SVC_DEFINE (TAO_PI_Server_Loader,

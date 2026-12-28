@@ -17,15 +17,12 @@ TAO_ExtValueDef_i::TAO_ExtValueDef_i (TAO_Repository_i *repo)
 {
 }
 
-TAO_ExtValueDef_i::~TAO_ExtValueDef_i ()
-{
-}
+TAO_ExtValueDef_i::~TAO_ExtValueDef_i () = default;
 
 CORBA::ExtInitializerSeq *
-TAO_ExtValueDef_i::ext_initializers (
-  )
+TAO_ExtValueDef_i::ext_initializers ()
 {
-  TAO_IFR_READ_GUARD_RETURN (0);
+  TAO_IFR_READ_GUARD_RETURN (nullptr);
 
   this->update_key ();
 
@@ -33,10 +30,9 @@ TAO_ExtValueDef_i::ext_initializers (
 }
 
 CORBA::ExtInitializerSeq *
-TAO_ExtValueDef_i::ext_initializers_i (
-  )
+TAO_ExtValueDef_i::ext_initializers_i ()
 {
-  CORBA::ExtInitializerSeq *iseq = 0;
+  CORBA::ExtInitializerSeq *iseq {};
   ACE_NEW_RETURN (iseq,
                   CORBA::ExtInitializerSeq,
                   0);
@@ -60,17 +56,16 @@ TAO_ExtValueDef_i::ext_initializers_i (
                                              "count",
                                              count);
   iseq->length (count);
-  char *stringified = 0;
   ACE_Configuration_Section_Key initializer_key, params_key, arg_key;
   ACE_TString holder;
   CORBA::ULong arg_count = 0;
 
-  for (CORBA::ULong i = 0; i < count; ++i)
+  for (CORBA::ULong i {}; i < count; ++i)
     {
-      stringified = TAO_IFR_Service_Utils::int_to_string (i);
+      char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->repo_->config ()->open_section (initializers_key,
                                             stringified,
-                                            0,
+                                            false,
                                             initializer_key);
       this->repo_->config ()->get_string_value (initializer_key,
                                                 "name",
@@ -94,12 +89,12 @@ TAO_ExtValueDef_i::ext_initializers_i (
       retval[i].members.length (arg_count);
       CORBA::Object_var obj;
 
-      for (CORBA::ULong j = 0; j < arg_count; ++j)
+      for (CORBA::ULong j {}; j < arg_count; ++j)
         {
           stringified = TAO_IFR_Service_Utils::int_to_string (j);
           this->repo_->config ()->open_section (params_key,
                                                 stringified,
-                                                0,
+                                                false,
                                                 arg_key);
           this->repo_->config ()->get_string_value (arg_key,
                                                     "arg_name",
@@ -131,9 +126,7 @@ TAO_ExtValueDef_i::ext_initializers_i (
 }
 
 void
-TAO_ExtValueDef_i::ext_initializers (
-    const CORBA::ExtInitializerSeq &ext_initializers
-  )
+TAO_ExtValueDef_i::ext_initializers (CORBA::ExtInitializerSeq const &ext_initializers)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -143,9 +136,7 @@ TAO_ExtValueDef_i::ext_initializers (
 }
 
 void
-TAO_ExtValueDef_i::ext_initializers_i (
-    const CORBA::ExtInitializerSeq &ext_initializers
-  )
+TAO_ExtValueDef_i::ext_initializers_i (CORBA::ExtInitializerSeq const &ext_initializers)
 {
   ACE_Configuration *config = this->repo_->config ();
   config->remove_section (this->section_key_,
@@ -164,19 +155,19 @@ TAO_ExtValueDef_i::ext_initializers_i (
   if (length > 0)
     {
       ACE_Configuration_Section_Key initializers_key, initializer_key;
-      char *stringified = 0;
+      char *stringified {};
 
       this->repo_->config ()->open_section (this->section_key_,
                                             "initializers",
                                             0,
                                             initializers_key);
 
-      for (CORBA::ULong i = 0; i < length; ++i)
+      for (CORBA::ULong i {}; i < length; ++i)
         {
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (initializers_key,
                                                 stringified,
-                                                0,
+                                                false,
                                                 initializer_key);
 
           this->exceptions (initializer_key,
@@ -187,10 +178,9 @@ TAO_ExtValueDef_i::ext_initializers_i (
 }
 
 CORBA::ExtValueDef::ExtFullValueDescription *
-TAO_ExtValueDef_i::describe_ext_value (
-  )
+TAO_ExtValueDef_i::describe_ext_value ()
 {
-  TAO_IFR_READ_GUARD_RETURN (0);
+  TAO_IFR_READ_GUARD_RETURN (nullptr);
 
   this->update_key ();
 
@@ -198,10 +188,9 @@ TAO_ExtValueDef_i::describe_ext_value (
 }
 
 CORBA::ExtValueDef::ExtFullValueDescription *
-TAO_ExtValueDef_i::describe_ext_value_i (
-  )
+TAO_ExtValueDef_i::describe_ext_value_i ()
 {
-  CORBA::ExtValueDef::ExtFullValueDescription *fv_desc = 0;
+  CORBA::ExtValueDef::ExtFullValueDescription *fv_desc {};
   ACE_NEW_RETURN (fv_desc,
                   CORBA::ExtValueDef::ExtFullValueDescription,
                   0);
@@ -248,10 +237,10 @@ TAO_ExtValueDef_i::describe_ext_value_i (
                                           ops_key);
   CORBA::ULong count = 0;
   CORBA::ULong param_count = 0;
-  char *stringified = 0;
+  char *stringified {};
   CORBA::ULong i = 0;
   CORBA::ULong j = 0;
-  TAO_IDLType_i *idl_type = 0;
+  TAO_IDLType_i *idl_type {};
   CORBA::Object_var obj;
   ACE_Configuration_Section_Key params_key, excepts_key, except_def_key;
 
@@ -268,7 +257,7 @@ TAO_ExtValueDef_i::describe_ext_value_i (
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (ops_key,
                                                 stringified,
-                                                0,
+                                                false,
                                                 op_key);
           this->repo_->config ()->get_string_value (op_key,
                                                     "name",
@@ -336,7 +325,7 @@ TAO_ExtValueDef_i::describe_ext_value_i (
                   stringified = TAO_IFR_Service_Utils::int_to_string (j);
                   this->repo_->config ()->open_section (params_key,
                                                         stringified,
-                                                        0,
+                                                        false,
                                                         param_key);
                   this->repo_->config ()->get_string_value (param_key,
                                                             "name",
@@ -398,7 +387,7 @@ TAO_ExtValueDef_i::describe_ext_value_i (
                                               this->repo_->root_key (),
                                               holder,
                                               except_def_key,
-                                              0
+                                              false
                                             );
                   this->repo_->config ()->get_string_value (except_def_key,
                                                             "name",
@@ -453,7 +442,7 @@ TAO_ExtValueDef_i::describe_ext_value_i (
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (attrs_key,
                                                 stringified,
-                                                0,
+                                                false,
                                                 attr_key);
           this->repo_->config ()->get_string_value (attr_key,
                                                     "name",
@@ -487,7 +476,7 @@ TAO_ExtValueDef_i::describe_ext_value_i (
           this->repo_->config ()->expand_path (this->repo_->root_key (),
                                                holder,
                                                attr_def_key,
-                                               0);
+                                               false);
           this->repo_->config ()->get_string_value (attr_def_key,
                                                     "container_id",
                                                     holder);
@@ -497,7 +486,6 @@ TAO_ExtValueDef_i::describe_ext_value_i (
           this->fill_exceptions (fv_desc->attributes[i].get_exceptions,
                                  attr_key,
                                  "get_excepts");
-
 
           this->fill_exceptions (fv_desc->attributes[i].put_exceptions,
                                  attr_key,
@@ -528,7 +516,7 @@ TAO_ExtValueDef_i::describe_ext_value_i (
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (members_key,
                                                 stringified,
-                                                0,
+                                                false,
                                                 member_key);
           this->repo_->config ()->get_string_value (member_key,
                                                     "name",
@@ -600,7 +588,7 @@ TAO_ExtValueDef_i::describe_ext_value_i (
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (initializers_key,
                                                 stringified,
-                                                0,
+                                                false,
                                                 initializer_key);
           this->repo_->config ()->get_string_value (initializer_key,
                                                     "name",
@@ -627,7 +615,7 @@ TAO_ExtValueDef_i::describe_ext_value_i (
                   stringified = TAO_IFR_Service_Utils::int_to_string (j);
                   this->repo_->config ()->open_section (params_key,
                                                         stringified,
-                                                        0,
+                                                        false,
                                                         arg_key);
                   this->repo_->config ()->get_string_value (arg_key,
                                                             "arg_name",
@@ -689,7 +677,7 @@ TAO_ExtValueDef_i::describe_ext_value_i (
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            holder,
                                            base_key,
-                                           0);
+                                           false);
       this->repo_->config ()->get_string_value (base_key,
                                                 "id",
                                                 holder);
@@ -704,14 +692,13 @@ TAO_ExtValueDef_i::describe_ext_value_i (
 
 CORBA::ExtAttributeDef_ptr
 TAO_ExtValueDef_i::create_ext_attribute (
-    const char *id,
-    const char *name,
-    const char *version,
+    char const *id,
+    char const *name,
+    char const *version,
     CORBA::IDLType_ptr type,
     CORBA::AttributeMode mode,
-    const CORBA::ExceptionDefSeq &get_exceptions,
-    const CORBA::ExceptionDefSeq &set_exceptions
-  )
+    CORBA::ExceptionDefSeq const &get_exceptions,
+    CORBA::ExceptionDefSeq const &set_exceptions)
 {
   TAO_IFR_WRITE_GUARD_RETURN (CORBA::ExtAttributeDef::_nil ());
 
@@ -728,14 +715,13 @@ TAO_ExtValueDef_i::create_ext_attribute (
 
 CORBA::ExtAttributeDef_ptr
 TAO_ExtValueDef_i::create_ext_attribute_i (
-    const char *id,
-    const char *name,
-    const char *version,
+    char const *id,
+    char const *name,
+    char const *version,
     CORBA::IDLType_ptr type,
     CORBA::AttributeMode mode,
-    const CORBA::ExceptionDefSeq &get_exceptions,
-    const CORBA::ExceptionDefSeq &set_exceptions
-  )
+    CORBA::ExceptionDefSeq const &get_exceptions,
+    CORBA::ExceptionDefSeq const &set_exceptions)
 {
   TAO_Container_i::tmp_name_holder_ = name;
   ACE_Configuration_Section_Key new_key;
@@ -788,7 +774,7 @@ TAO_ExtValueDef_i::create_ext_attribute_i (
 void
 TAO_ExtValueDef_i::fill_exceptions (CORBA::ExcDescriptionSeq &exceptions,
                                     ACE_Configuration_Section_Key &key,
-                                    const char *sub_section)
+                                    char const *sub_section)
 {
   ACE_Configuration_Section_Key excepts_key;
   int status =
@@ -808,11 +794,11 @@ TAO_ExtValueDef_i::fill_exceptions (CORBA::ExcDescriptionSeq &exceptions,
                                              "count",
                                              count);
   exceptions.length (count);
-  char *stringified = 0;
+  char *stringified {};
   ACE_TString holder;
   ACE_Configuration_Section_Key except_key;
 
-  for (CORBA::ULong i = 0; i < count; ++i)
+  for (CORBA::ULong i {}; i < count; ++i)
     {
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->repo_->config ()->get_string_value (excepts_key,
@@ -821,7 +807,7 @@ TAO_ExtValueDef_i::fill_exceptions (CORBA::ExcDescriptionSeq &exceptions,
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            holder,
                                            except_key,
-                                           0);
+                                           false);
       this->repo_->config ()->get_string_value (except_key,
                                                 "name",
                                                 holder);
@@ -848,8 +834,8 @@ TAO_ExtValueDef_i::fill_exceptions (CORBA::ExcDescriptionSeq &exceptions,
 
 void
 TAO_ExtValueDef_i::exceptions (ACE_Configuration_Section_Key &key,
-                               const char *sub_section,
-                               const CORBA::ExcDescriptionSeq &exceptions)
+                               char const *sub_section,
+                               CORBA::ExcDescriptionSeq const &exceptions)
 {
   CORBA::ULong length = exceptions.length ();
 
@@ -866,10 +852,10 @@ TAO_ExtValueDef_i::exceptions (ACE_Configuration_Section_Key &key,
   this->repo_->config ()->set_integer_value (new_key,
                                              "count",
                                              length);
-  char *stringified = 0;
+  char *stringified {};
   ACE_TString path;
 
-  for (CORBA::ULong i = 0; i < length; ++i)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (),
                                                 exceptions[i].id.in (),
@@ -883,8 +869,8 @@ TAO_ExtValueDef_i::exceptions (ACE_Configuration_Section_Key &key,
 
 void
 TAO_ExtValueDef_i::exceptions (ACE_Configuration_Section_Key &key,
-                               const char *sub_section,
-                               const CORBA::ExceptionDefSeq &exceptions)
+                               char const *sub_section,
+                               CORBA::ExceptionDefSeq const &exceptions)
 {
   CORBA::ULong length = exceptions.length ();
 
@@ -902,12 +888,10 @@ TAO_ExtValueDef_i::exceptions (ACE_Configuration_Section_Key &key,
   this->repo_->config ()->set_integer_value (excepts_key,
                                              "count",
                                              length);
-  char *stringified = 0;
-  char *type_path = 0;
-
-  for (CORBA::ULong i = 0; i < length; ++i)
+  char *stringified {};
+  for (CORBA::ULong i {}; i < length; ++i)
     {
-      type_path =
+      char * const type_path =
         TAO_IFR_Service_Utils::reference_to_path (exceptions[i]);
 
       stringified = TAO_IFR_Service_Utils::int_to_string (i);

@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    any_op_ch.cpp
- *
- *  Visitor generating code for the Any operators for Exceptions
- *
+ *  @file any_op_ch.cpp
+ *  @brief Visitor generating code for the Any operators for Exceptions
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "exception.h"
 
@@ -17,9 +12,7 @@ be_visitor_exception_any_op_ch::be_visitor_exception_any_op_ch (
 {
 }
 
-be_visitor_exception_any_op_ch::~be_visitor_exception_any_op_ch ()
-{
-}
+be_visitor_exception_any_op_ch::~be_visitor_exception_any_op_ch () = default;
 
 int
 be_visitor_exception_any_op_ch::visit_exception (be_exception *node)
@@ -30,21 +23,20 @@ be_visitor_exception_any_op_ch::visit_exception (be_exception *node)
       return 0;
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
-  const char *macro = this->ctx_->export_macro ();
+  TAO_OutStream * const os = this->ctx_->stream ();
+  std::string const macro = this->ctx_->export_macro ();
 
   TAO_INSERT_COMMENT (os);
-
 
   *os << be_global->anyops_versioning_begin () << be_nl;
 
   *os << be_nl_2
-      << macro << " void operator<<= (::CORBA::Any &, const " << node->name ()
-      << " &); // copying version" << be_nl;
+      << macro << " void operator<<= (::CORBA::Any &, " << node->name ()
+      << " const &); // copying version" << be_nl;
   *os << macro << " void operator<<= (::CORBA::Any &, " << node->name ()
       << "*); // noncopying version" << be_nl;
-  *os << macro << " ::CORBA::Boolean operator>>= (const ::CORBA::Any &, const "
-      << node->name () << " *&);";
+  *os << macro << " ::CORBA::Boolean operator>>= (::CORBA::Any const &, "
+      << node->name () << " const *&);";
 
   *os << be_global->anyops_versioning_end () << be_nl;
 
@@ -65,7 +57,7 @@ int
 be_visitor_exception_any_op_ch::visit_field (be_field *node)
 {
   // First generate the type information.
-  be_type *bt = dynamic_cast<be_type*> (node->field_type ());
+  be_type * const bt = dynamic_cast<be_type*> (node->field_type ());
 
   if (!bt)
     {

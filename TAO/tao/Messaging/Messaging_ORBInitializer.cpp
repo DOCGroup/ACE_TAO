@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/Messaging/Messaging_ORBInitializer.h"
 #include "tao/Messaging/Messaging_Policy_i.h"
 #include "tao/Messaging/Connection_Timeout_Policy_i.h"
@@ -18,16 +17,18 @@ TAO_Messaging_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr inf
 #if ((TAO_HAS_RELATIVE_ROUNDTRIP_TIMEOUT_POLICY == 1) || \
      (TAO_HAS_BUFFERING_CONSTRAINT_POLICY == 1) || \
      (TAO_HAS_SYNC_SCOPE_POLICY == 1))
-  TAO_ORBInitInfo_var tao_info = TAO_ORBInitInfo::_narrow (info);
+  TAO_ORBInitInfo_var const tao_info = TAO_ORBInitInfo::_narrow (info);
 
   if (CORBA::is_nil (tao_info.in ()))
     {
       if (TAO_debug_level > 0)
-        TAOLIB_ERROR ((LM_ERROR,
-                    "(%P|%t) TAO_Messaging_ORBInitializer::pre_init:\n"
-                    "(%P|%t)    Unable to narrow "
-                    "\"PortableInterceptor::ORBInitInfo_ptr\" to\n"
-                    "(%P|%t)   \"TAO_ORBInitInfo *.\"\n"));
+        {
+          TAOLIB_ERROR ((LM_ERROR,
+                        "(%P|%t) TAO_Messaging_ORBInitializer::pre_init:\n"
+                        "(%P|%t)    Unable to narrow "
+                        "\"PortableInterceptor::ORBInitInfo_ptr\" to\n"
+                        "(%P|%t)   \"TAO_ORBInitInfo *.\"\n"));
+        }
 
       throw ::CORBA::INTERNAL ();
     }
@@ -36,7 +37,7 @@ TAO_Messaging_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr inf
 #endif
 
 #if (TAO_HAS_BUFFERING_CONSTRAINT_POLICY == 1)
-  TAO::Transport_Queueing_Strategy* queuing_strategy = 0;
+  TAO::Transport_Queueing_Strategy* queuing_strategy {};
   ACE_NEW (queuing_strategy,
            TAO::Eager_Transport_Queueing_Strategy);
   tao_info->orb_core ()->set_eager_transport_queueing_strategy (queuing_strategy);
@@ -57,7 +58,6 @@ TAO_Messaging_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr inf
 #if (TAO_HAS_CONNECTION_TIMEOUT_POLICY == 1)
   TAO_ORB_Core::connection_timeout_hook (TAO_ConnectionTimeoutPolicy::hook);
 #endif  /* TAO_HAS_CONNECTION_TIMEOUT_POLICY == 1 */
-
 }
 
 void
@@ -75,27 +75,29 @@ TAO_Messaging_ORBInitializer::register_value_factory (
 {
   // Narrow to a TAO_ORBInitInfo object to get access to the
   // orb_core() TAO extension.
-  TAO_ORBInitInfo_var tao_info =
+  TAO_ORBInitInfo_var const tao_info =
     TAO_ORBInitInfo::_narrow (info);
 
   if (CORBA::is_nil (tao_info.in ()))
     {
       if (TAO_debug_level > 0)
-        TAOLIB_ERROR ((LM_ERROR,
-                    "(%P|%t) TAO_Messaging_ORBInitializer::register_value_factory:\n"
-                    "(%P|%t)    Unable to narrow "
-                    "\"PortableInterceptor::ORBInitInfo_ptr\" to\n"
-                    "(%P|%t)   \"TAO_ORBInitInfo *.\"\n"));
+        {
+          TAOLIB_ERROR ((LM_ERROR,
+                        "(%P|%t) TAO_Messaging_ORBInitializer::register_value_factory:\n"
+                        "(%P|%t)    Unable to narrow "
+                        "\"PortableInterceptor::ORBInitInfo_ptr\" to\n"
+                        "(%P|%t)   \"TAO_ORBInitInfo *.\"\n"));
+        }
 
       throw ::CORBA::INTERNAL ();
     }
 
-  TAO::ExceptionHolderFactory *base_factory = 0;
+  TAO::ExceptionHolderFactory *base_factory {};
   ACE_NEW (base_factory,
            TAO::ExceptionHolderFactory);
-  CORBA::ValueFactory_var factory = base_factory;
+  CORBA::ValueFactory_var const factory = base_factory;
 
-  CORBA::ValueFactory_var old_factory =
+  CORBA::ValueFactory_var const old_factory =
     tao_info->orb_core()->orb ()->register_value_factory (
         Messaging::ExceptionHolder::_tao_obv_static_repository_id (),
         base_factory);
@@ -115,15 +117,14 @@ TAO_Messaging_ORBInitializer::register_policy_factories (
                           ENOMEM),
                         CORBA::COMPLETED_NO));
 
-
-  PortableInterceptor::PolicyFactory_var policy_factory =
+  PortableInterceptor::PolicyFactory_var const policy_factory =
     policy_factory_ptr;
 
   // Bind the same policy factory to all Messaging related policy
   // types since a single policy factory is used to create each of
   // the different types of Messaging policies.
 
-  CORBA::PolicyType type[] = {
+  CORBA::PolicyType const type[] = {
 #if (TAO_HAS_RELATIVE_REQUEST_TIMEOUT_POLICY == 1)
     Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE,
 #endif  /* TAO_HAS_RELATIVE_REQUEST_TIMEOUT_POLICY == 1 */
@@ -167,14 +168,14 @@ TAO_Messaging_ORBInitializer::register_policy_factories (
 #endif  /* TAO_HAS_CONNECTION_TIMEOUT_POLICY == 1 */
   };
 
-  const CORBA::PolicyType *end = type + sizeof (type) / sizeof (type[0]);
-  for (CORBA::PolicyType *i = type; i != end; ++i)
+  CORBA::PolicyType const * const end = type + sizeof (type) / sizeof (type[0]);
+  for (CORBA::PolicyType const *i = type; i != end; ++i)
     {
       try
         {
           info->register_policy_factory (*i, policy_factory.in ());
         }
-      catch (const ::CORBA::BAD_INV_ORDER& ex)
+      catch (::CORBA::BAD_INV_ORDER const &ex)
         {
           if (ex.minor () == (CORBA::OMGVMCID | 16))
             {

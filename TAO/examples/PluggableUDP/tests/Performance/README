@@ -1,5 +1,3 @@
-
-
 Performance tests for the performance of the DIOP
 implementation using oneways in a roundtrip manor.
 This means that the client sends a request to the server,

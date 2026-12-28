@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    CSD_TP_Custom_Asynch_Request.h
- *
+ *  @file CSD_TP_Custom_Asynch_Request.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
-
 #ifndef TAO_CSD_TP_CUSTOM_ASYNCH_REQUEST_H
 #define TAO_CSD_TP_CUSTOM_ASYNCH_REQUEST_H
 
@@ -28,8 +22,8 @@ namespace TAO
   namespace CSD
   {
     class TP_Custom_Asynch_Request;
-    typedef TAO_Intrusive_Ref_Count_Handle<TP_Custom_Asynch_Request>
-                                             TP_Custom_Asynch_Request_Handle;
+    using TP_Custom_Asynch_Request_Handle =
+      TAO_Intrusive_Ref_Count_Handle<TP_Custom_Asynch_Request>;
 
     /**
      * @class TP_Custom_Asynch_Request
@@ -44,19 +38,21 @@ namespace TAO
                                              : public TP_Custom_Request
     {
     public:
-      /// Constructor.
+      TP_Custom_Asynch_Request () = delete;
       TP_Custom_Asynch_Request(TP_Custom_Request_Operation* op,
                                TP_Servant_State*            servant_state);
-
-      /// Virtual Destructor.
-      virtual ~TP_Custom_Asynch_Request();
+      ~TP_Custom_Asynch_Request() override;
+      TP_Custom_Asynch_Request (TP_Custom_Asynch_Request const &) = delete;
+      TP_Custom_Asynch_Request &operator= (TP_Custom_Asynch_Request const &) = delete;
+      TP_Custom_Asynch_Request (TP_Custom_Asynch_Request &&) = delete;
+      TP_Custom_Asynch_Request &operator= (TP_Custom_Asynch_Request &&) = delete;
 
     protected:
       /// Dispatch the request to the servant.
-      virtual void dispatch_i();
+      void dispatch_i() override;
 
       /// Cancel the request.
-      virtual void cancel_i();
+      void cancel_i() override;
     };
   }
 }

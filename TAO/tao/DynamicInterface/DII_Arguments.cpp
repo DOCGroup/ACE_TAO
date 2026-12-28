@@ -18,7 +18,7 @@ namespace TAO
   {
     try
       {
-        if (this->x_ !=0 && this->x_->value ()->impl ())
+        if (this->x_ != nullptr && this->x_->value ()->impl () != nullptr)
           {
             this->x_->value ()->impl ()->_tao_decode (cdr);
           }
@@ -38,8 +38,6 @@ namespace TAO
   {
     (*any) <<= *this->x_->value ();
   }
-
-  // ========================================================================
 
   CORBA::Boolean
   NVList_Argument::marshal (TAO_OutputCDR &cdr)
@@ -86,10 +84,12 @@ namespace TAO
     CORBA::ULong const len = this->x_->count ();
     lst->length (len);
 
-    for (CORBA::ULong i = 0; i < len; ++i)
+    for (CORBA::ULong i {}; i < len; ++i)
       {
-        if (!this->x_->item (i)->value ())
+        if (this->x_->item (i)->value () == nullptr)
+        {
           return;
+        }
 
         (*lst)[i].argument.replace (this->x_->item (i)->value ()->impl ());
 

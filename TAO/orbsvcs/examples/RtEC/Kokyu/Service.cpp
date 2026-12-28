@@ -11,7 +11,6 @@
 #include "Consumer.h"
 #include "Supplier.h"
 
-
 #include "ace/Get_Opt.h"
 #include "ace/Sched_Params.h"
 #include <memory>
@@ -26,27 +25,26 @@ namespace
   ACE_CString sched_type ="rms";
 }
 
-inline RtecScheduler::Period_t time_val_to_period (const ACE_Time_Value &tv)
+inline RtecScheduler::Period_t time_val_to_period (ACE_Time_Value const &tv)
 {
   //100s of nanoseconds
-  return static_cast<RtecScheduler::Period_t> (tv.sec () * 1000000 + tv.usec ())*10;
+  return static_cast<RtecScheduler::Period_t> (tv.sec () * 1000000 + tv.usec ()) * 10;
 }
 
 int parse_args (int argc, ACE_TCHAR *argv[]);
 
-typedef TAO_Reconfig_Scheduler<TAO_RMS_FAIR_Reconfig_Sched_Strategy, TAO_SYNCH_MUTEX> RECONFIG_RMS_SCHED_TYPE;
+using RECONFIG_RMS_SCHED_TYPE = TAO_Reconfig_Scheduler<TAO_RMS_FAIR_Reconfig_Sched_Strategy, TAO_SYNCH_MUTEX>;
 
-typedef TAO_Reconfig_Scheduler<TAO_MUF_FAIR_Reconfig_Sched_Strategy, TAO_SYNCH_MUTEX> RECONFIG_MUF_SCHED_TYPE;
+using RECONFIG_MUF_SCHED_TYPE = TAO_Reconfig_Scheduler<TAO_MUF_FAIR_Reconfig_Sched_Strategy, TAO_SYNCH_MUTEX>;
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_UNUSED_ARG (config_run);
 
   //TAO_EC_Default_Factory::init_svcs ();
 
   TAO_EC_Kokyu_Factory::init_svcs ();
-
 
   try
     {
@@ -69,19 +67,17 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         poa->the_POAManager ();
       poa_manager->activate ();
 
-      // ****************************************************************
-
       // Create an scheduling service
-      POA_RtecScheduler::Scheduler* sched_impl = 0;
+      POA_RtecScheduler::Scheduler *sched_impl {};
 
-      if (ACE_OS::strcasecmp(sched_type.c_str(), "rms") == 0)
+      if (ACE_OS::strcasecmp (sched_type.c_str (), "rms") == 0)
         {
           ACE_DEBUG ((LM_DEBUG, "Creating RMS scheduler\n"));
           ACE_NEW_RETURN (sched_impl,
                           RECONFIG_RMS_SCHED_TYPE,
                           1);
         }
-      else if (ACE_OS::strcasecmp(sched_type.c_str(), "muf") == 0)
+      else if (ACE_OS::strcasecmp (sched_type.c_str (), "muf") == 0)
         {
           ACE_DEBUG ((LM_DEBUG, "Creating MUF scheduler\n"));
           ACE_NEW_RETURN (sched_impl,
@@ -92,7 +88,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       RtecScheduler::Scheduler_var scheduler =
         sched_impl->_this ();
 
-      // ****************************************************************
       TAO_EC_Event_Channel_Attributes attributes (poa.in (),
                                                   poa.in ());
       attributes.scheduler = scheduler.in (); // no need to dup
@@ -100,7 +95,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       TAO_EC_Event_Channel ec_impl (attributes);
       RtecEventChannelAdmin::EventChannel_var event_channel =
         ec_impl._this ();
-      // ****************************************************************
 
       // Create a consumer, intialize its RT_Info structures, and
       // connnect to the event channel....
@@ -118,7 +112,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       //criticality is crucial since it propagates from
       //consumer to supplier.
       ACE_Time_Value tv (0,0);
-      TimeBase::TimeT tmp;
+      TimeBase::TimeT tmp {};
       ORBSVCS_Time::Time_Value_to_TimeT (tmp, tv);
       scheduler->set (consumer1_rt_info,
                       RtecScheduler::VERY_LOW_CRITICALITY,
@@ -190,8 +184,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "consumers connected\n"));
 
-      // ****************************************************************
-
       RtecScheduler::handle_t supplier1_rt_info =
         scheduler->create ("supplier1");
 
@@ -237,8 +229,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       consumer_proxy2->connect_push_supplier (supplier2.in (),
                                              supplier_qos2.get_SupplierQOS ());
       ACE_DEBUG ((LM_DEBUG, "suppliers connected\n"));
-
-      // ****************************************************************
 
       //Timer Registration part
 
@@ -309,7 +299,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "timeout consumers connected\n"));
 
-      // ****************************************************************
       //Registering dependency between timeout consumers and our suppliers
       //with the scheduler
 
@@ -322,8 +311,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                  supplier2_rt_info,
                                  1,
                                  RtecBase::TWO_WAY_CALL);
-
-      // ****************************************************************
 
       // At this point the consumer and supplier are connected to the
       // EC, they have provided their QoS info to the Scheduling
@@ -356,12 +343,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // generated file, but in the future we may just use the
       // "logical" priorities and define the mapping to OS
       // priorities at run-time.
-      int min_os_priority =
-        ACE_Sched_Params::priority_min (ACE_SCHED_FIFO,
-                                        ACE_SCOPE_THREAD);
-      int max_os_priority =
-        ACE_Sched_Params::priority_max (ACE_SCHED_FIFO,
-                                        ACE_SCOPE_THREAD);
+      int const min_os_priority = ACE_Sched_Params::priority_min (ACE_SCHED_FIFO, ACE_SCOPE_THREAD);
+      int const max_os_priority = ACE_Sched_Params::priority_max (ACE_SCHED_FIFO, ACE_SCOPE_THREAD);
       scheduler->compute_scheduling (min_os_priority,
                                      max_os_priority,
                                      infos.out (),
@@ -376,13 +359,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                             anomalies.in (),
                                             ACE_TEXT("schedule.out"));
 
-      // ****************************************************************
       ACE_DEBUG ((LM_DEBUG, "Pushing events\n"));
 
-      ACE_hthread_t thr_handle;
+      ACE_hthread_t thr_handle {};
       ACE_Thread::self (thr_handle);
 
-      int prio = ACE_Sched_Params::priority_max (ACE_SCHED_FIFO);
+      int const prio = ACE_Sched_Params::priority_max (ACE_SCHED_FIFO);
       ACE_OS::thr_setprio (thr_handle, prio);
 
 //     // Generate a few events....
@@ -419,22 +401,17 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->run ();
 
-      // ****************************************************************
-
       // We should do a lot of cleanup (disconnect from the EC,
       // deactivate all the objects with the POA, etc.) but this is
       // just a simple demo so we are going to be lazy.
-
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Service");
       return 1;
     }
   return 0;
 }
-
-// ****************************************************************
 
 int parse_args (int argc, ACE_TCHAR *argv[])
 {
@@ -445,7 +422,7 @@ int parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 's':
-        sched_type = ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ());
+        sched_type = ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ());
         break;
 
       case '?':

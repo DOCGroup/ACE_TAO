@@ -13,7 +13,10 @@ class Manager
 {
 public:
   Manager ();
-  // Ctor
+  Manager (Manager const &) = delete;
+  Manager (Manager &&) = delete;
+  Manager &operator= (Manager const &) = delete;
+  Manager &operator= (Manager &&) = delete;
 
   void init (int& argc,
              ACE_TCHAR *argv[]);
@@ -34,7 +37,7 @@ public:
 
 private:
   /// Write the merged IOGRs to a file
-  int write_to_file (CORBA::Object_ptr ior, const ACE_TCHAR* ior_output_file);
+  int write_to_file (CORBA::Object_ptr ior, ACE_TCHAR const *ior_output_file);
 
   /// Sets the properties for the profiles
   int set_properties (TAO_IOP::TAO_IOR_Manipulation_ptr iorm,
@@ -42,11 +45,11 @@ private:
                       CORBA::Object_ptr primary, CORBA::ULong version);
 
   /// Our ORB
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// The merged IOR set
-  CORBA::Object_var merged_set_10_;
-  CORBA::Object_var merged_set_11_;
+  CORBA::Object_var merged_set_10_ {};
+  CORBA::Object_var merged_set_11_ {};
 };
 
 #endif /* BUG_2248_REGRESSION_CLIENT_H */

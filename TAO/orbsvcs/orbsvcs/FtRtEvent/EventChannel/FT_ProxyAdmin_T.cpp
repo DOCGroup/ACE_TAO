@@ -1,6 +1,7 @@
 #include "orbsvcs/FtRtEvent/EventChannel/IOGR_Maker.h"
 #include "orbsvcs/FtRtEvent/EventChannel/Replication_Service.h"
 #include "tao/PortableServer/POAC.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -16,7 +17,7 @@ template <class EC_PROXY_ADMIN, class Proxy,
           class ProxyInterface, class State>
 void
 FT_ProxyAdmin<EC_PROXY_ADMIN, Proxy, ProxyInterface,State>::obtain_proxy (
-  const FtRtecEventChannelAdmin::Operation& op)
+  FtRtecEventChannelAdmin::Operation const& op)
 {
   Request_Context_Repository().set_object_id(op.object_id);
 
@@ -44,7 +45,9 @@ FT_ProxyAdmin<EC_PROXY_ADMIN, Proxy, ProxyInterface, State>::obtain_proxy ()
 
   CORBA::Object_var obj;
   if (any >>= CORBA::Any::to_object(obj))
-    return ProxyInterface::_narrow(obj.in());
+    {
+      return ProxyInterface::_narrow(obj.in());
+    }
 
   FtRtecEventChannelAdmin::ObjectId oid;
   Request_Context_Repository().generate_object_id(oid);
@@ -59,7 +62,7 @@ FT_ProxyAdmin<EC_PROXY_ADMIN, Proxy, ProxyInterface, State>::obtain_proxy ()
 
   try{
     FTRTEC::Replication_Service* svc = FTRTEC::Replication_Service::instance();
-    ACE_READ_GUARD_RETURN (FTRTEC::Replication_Service, locker, *svc, 0);
+    ACE_READ_GUARD_RETURN (FTRTEC::Replication_Service, locker, *svc, nullptr);
     obj = IOGR_Maker::instance()->forge_iogr(result.in());
 
     result = ProxyInterface::_narrow(obj.in());
@@ -75,7 +78,6 @@ FT_ProxyAdmin<EC_PROXY_ADMIN, Proxy, ProxyInterface, State>::obtain_proxy ()
   return result._retn();
 }
 
-
 template <class EC_PROXY_ADMIN, class Proxy,
           class ProxyInterface, class State>
 void FT_ProxyAdmin<EC_PROXY_ADMIN, Proxy, ProxyInterface, State>::get_state(
@@ -88,11 +90,11 @@ void FT_ProxyAdmin<EC_PROXY_ADMIN, Proxy, ProxyInterface, State>::get_state(
 template <class EC_PROXY_ADMIN, class Proxy,
           class ProxyInterface, class State>
 void FT_ProxyAdmin<EC_PROXY_ADMIN, Proxy, ProxyInterface, State>::set_state(
-  const State& state)
+  State const& state)
 {
-  for (size_t i =0; i < state.proxies.length(); ++i)
+  for (size_t i {}; i < state.proxies.length(); ++i)
   {
-    const typename Proxy::State& proxy_state
+    typename Proxy::State const& proxy_state
       = state.proxies[i];
 
     Request_Context_Repository().set_object_id(proxy_state.object_id);
@@ -100,11 +102,11 @@ void FT_ProxyAdmin<EC_PROXY_ADMIN, Proxy, ProxyInterface, State>::set_state(
     ProxyInterface_var
       proxy_ior = admin_->obtain();
 
-    typedef typename Proxy::Skeleton Skeleton;
-    const void *temp = &proxy_state.object_id;
-    const PortableServer::ObjectId *oid =
-      reinterpret_cast<const PortableServer::ObjectId *> (temp);
-    const PortableServer::Servant servant =
+    using Skeleton = typename Proxy::Skeleton;
+    void const* temp = std::addressof (proxy_state.object_id);
+    PortableServer::ObjectId const* oid =
+      reinterpret_cast<PortableServer::ObjectId const*> (temp);
+    PortableServer::Servant const servant =
       poa_->id_to_servant (*oid);
 
     Skeleton skeleton = dynamic_cast<Skeleton> (servant);

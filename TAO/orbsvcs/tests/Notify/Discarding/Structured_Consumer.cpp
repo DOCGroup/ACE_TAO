@@ -9,7 +9,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_strings.h"
 
-static const ACE_TCHAR *ior = ACE_TEXT ("file://supplier.ior");
+static ACE_TCHAR const *ior = ACE_TEXT ("file://supplier.ior");
 static CORBA::Short discard_policy = CosNotification::FifoOrder;
 CORBA::Long max_events_per_consumer = 4;
 static Notify_Structured_Push_Consumer* consumer_1;
@@ -17,15 +17,15 @@ static Notify_Structured_Push_Consumer* consumer_1;
 class Consumer_Client : public Notify_Test_Client
 {
 public:
-  virtual int parse_args (int argc, ACE_TCHAR *argv[]);
+  int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
 
 int
 Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:e:d:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:e:d:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -36,7 +36,7 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 
       case 'd':
       {
-        const ACE_TCHAR *discard = get_opts.optarg;
+        ACE_TCHAR const* discard = get_opts.optarg;
         if (ACE_OS::strcasecmp (discard, ACE_TEXT ("fifo")) == 0)
           {
             discard_policy = CosNotification::FifoOrder;
@@ -75,22 +75,20 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
                            "-k <ior> "
                            "-d <fifo|priority|lifo|deadline> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
   return 0;
 }
 
-
 static CosNotifyChannelAdmin::ConsumerAdmin_ptr
 create_consumeradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 {
-  CosNotifyChannelAdmin::AdminID adminid = 0;
+  CosNotifyChannelAdmin::AdminID adminid {};
   CosNotifyChannelAdmin::ConsumerAdmin_var admin =
     ec->new_for_consumers (CosNotifyChannelAdmin::OR_OP,
                            adminid);
-
 
   return CosNotifyChannelAdmin::ConsumerAdmin::_duplicate (admin.in ());
 }
@@ -115,13 +113,11 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
   consumer_1->_connect (admin);
 }
 
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int status = 0;
+  int status {};
   try
     {
       Consumer_Client client;
@@ -131,7 +127,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (status == 0)
         {
           CosNotifyChannelAdmin::EventChannel_var ec =
-            client.create_event_channel ("MyEventChannel", 1);
+            client.create_event_channel ("MyEventChannel", true);
 
           CORBA::ORB_ptr orb = client.orb ();
           CORBA::Object_var object =
@@ -156,18 +152,18 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               // Tell the supplier to go
               sig->go ();
 
-              ACE_DEBUG((LM_DEBUG, "Consumer waiting for events...\n"));
+              ACE_DEBUG ((LM_DEBUG, "Consumer waiting for events...\n"));
 
-              client.ORB_run();
+              client.ORB_run ();
 
-              ACE_DEBUG((LM_DEBUG, "Consumer done.\n"));
+              ACE_DEBUG ((LM_DEBUG, "Consumer done.\n"));
               consumer_1->disconnect();
 
               sig->done ();
             }
         }
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("Error: ");
       status = 1;

@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "ace/Get_Opt.h"
 #include "tao/corba.h"
 // Ensure that the PI library is linked in when building statically
@@ -10,8 +9,8 @@ CORBA::ORB_var orb = CORBA::ORB::_nil ();
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT(""));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT (""));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -21,7 +20,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ACE_ERROR_RETURN ((LM_ERROR,
                            "usage:  %s "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -31,53 +30,51 @@ parse_args (int argc, ACE_TCHAR *argv[])
 // Returns false if calling is_equivalent in both directions on the two supplied
 // IORs does not produce expected result.
 CORBA::Boolean
-check_is_equivalent (const char* ior1, const char * ior2, CORBA::Boolean expected_result)
+check_is_equivalent (char const *ior1, char const *ior2, CORBA::Boolean expected_result)
 {
-  CORBA::Boolean result = 1;
+  CORBA::Boolean result = true;
   try
     {
-      CORBA::Object_var object1 =
-        orb->string_to_object(ior1);
-
-      CORBA::Object_var object2 =
-        orb->string_to_object (ior2);
-
-      const char* expected_result_string = (expected_result ? "true" : "false");
+      CORBA::Object_var const object1 = orb->string_to_object (ior1);
+      CORBA::Object_var const object2 = orb->string_to_object (ior2);
+      char const * const expected_result_string = expected_result ? "true" : "false";
 
       if ((object1->_is_equivalent (object2.in ())) != expected_result)
         {
           ACE_DEBUG ((LM_ERROR, "Error: Result of <%s>->_is_equivalent (<%s>) is not %s when it should be...\n",
                                 ior1, ior2, expected_result_string));
-          result = 0;
+          result = false;
         }
 
       if ((object2->_is_equivalent (object1.in ())) != expected_result)
         {
           ACE_DEBUG ((LM_ERROR, "Error: Result of <%s>->_is_equivalent (<%s>) is not %s when it should be...\n",
                                 ior2, ior1, expected_result_string));
-          result = 0;
+          result = false;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_DEBUG ((LM_ERROR, "Vastly unexpected exception comparing %s and %s:\n", ior1, ior2));
       ex._tao_print_exception ("Exception:");
-      result = 0;
+      result = false;
     }
   return result;
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  CORBA::Boolean result = 0;
+  CORBA::Boolean result = false;
   try
     {
       orb =
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // ep1 is equivalent to no other IORs - it is not an IOGR, and ep2 is a different endpoint.
       // The next nine should all be false.
@@ -293,7 +290,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

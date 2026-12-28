@@ -1,4 +1,5 @@
 #include "Manager.h"
+#include <memory>
 #include "Client_i.h"
 #include "testC.h"
 #include "ace/Get_Opt.h"
@@ -25,7 +26,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("a:b:c:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -61,12 +62,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      // Initilaize the ORB, POA etc.
+      // Initialize the ORB, POA etc.
       manager.init (argc, argv);
 
       // the command line arguments
       if (parse_args (argc, argv) == -1)
+      {
         return -1;
+      }
 
       // Merge the different IORS
       manager.make_merged_iors ();
@@ -83,7 +86,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Client_i client_imp (manager.orb ());
       client_imp.init ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught");
       return -1;
@@ -119,14 +122,14 @@ Manager::make_merged_iors ()
   this->object_primary_ =
     this->orb_->string_to_object (first_ior);
 
-  //Second server
+  // Second server
   this->object_secondary_ =
     this->orb_->string_to_object (second_ior);
 
   // Get an object reference for the ORBs IORManipultion object!
   CORBA::Object_var IORM =
     this->orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION,
-                                            0);
+                                            nullptr);
 
   iorm =
     TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in());
@@ -134,7 +137,7 @@ Manager::make_merged_iors ()
 
   // Create the list
   TAO_IOP::TAO_IOR_Manipulation::IORList iors (2);
-  iors.length(2);
+  iors.length (2);
   iors [0] = CORBA::Object::_duplicate (this->object_primary_.in ());
   iors [1] = CORBA::Object::_duplicate (this->object_secondary_.in ());
 
@@ -148,25 +151,23 @@ Manager::make_merged_iors ()
 int
 Manager::set_properties ()
 {
-  FT::TagFTGroupTaggedComponent ft_tag_component;
+  FT::TagFTGroupTaggedComponent ft_tag_component {};
 
   // Property values
 
   // Major and Minor revision numbers
-  ft_tag_component.component_version.major = (CORBA::Octet) 1;
-  ft_tag_component.component_version.minor = (CORBA::Octet) 0;
+  ft_tag_component.component_version.major = static_cast<CORBA::Octet> (1);
+  ft_tag_component.component_version.minor = static_cast<CORBA::Octet> (0);
 
   // Domain id
-  const char *id = "iogr_testing";
+  char const* id = "iogr_testing";
   ft_tag_component.group_domain_id = id;
 
   // Object group id
-  ft_tag_component.object_group_id =
-    (CORBA::ULongLong) 10;
+  ft_tag_component.object_group_id = static_cast<CORBA::ULongLong> (10);
 
   // Version
-  ft_tag_component.object_group_ref_version =
-    (CORBA::ULong) 5;
+  ft_tag_component.object_group_ref_version = static_cast<CORBA::ULong> (5);
 
   // Construct the IOGR Property class
   TAO_FT_IOGR_Property iogr_prop (ft_tag_component);
@@ -213,14 +214,14 @@ Manager::write_to_file ()
 
   if (ior_output_file != 0)
     {
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+        ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+      if (!output_file)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file for writing IOR: %s",
                            ior_output_file),
                           1);
-      ACE_OS::fprintf (output_file, "%s", iorref.in ());
-      ACE_OS::fclose (output_file);
+      ACE_OS::fprintf (output_file.get (), "%s", iorref.in ());
     }
 
   return 0;
@@ -233,7 +234,7 @@ Manager::orb ()
 }
 
 Client_i::Client_i (CORBA::ORB_ptr orb)
-  :orb_ (CORBA::ORB::_duplicate (orb))
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
@@ -289,13 +290,13 @@ Client_i::init ()
 void run_test (Simple_Server_ptr server)
 {
   // We do this twice as we know that there are only two servers.
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < 2;
        i++)
     {
       try
         {
-          for (CORBA::ULong j = 0;
+          for (CORBA::ULong j {};
                j < 10;
                j++)
             {
@@ -310,7 +311,7 @@ void run_test (Simple_Server_ptr server)
           server->shutdown ();
           ACE_OS::sleep (2);
         }
-      catch (const CORBA::TRANSIENT& t)
+      catch (CORBA::TRANSIENT const& t)
         {
           if (t.completed () != CORBA::COMPLETED_NO)
             {
@@ -325,13 +326,13 @@ void run_test (Simple_Server_ptr server)
               ACE_OS::sleep (1);
             }
         }
-      catch (const CORBA::COMM_FAILURE& f)
+      catch (CORBA::COMM_FAILURE const& f)
         {
           f._tao_print_exception ("A (sort of) expected COMM_FAILURE");
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("Automagically re-issuing request on COMM_FAILURE\n")));
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("Unexpected exception");
           throw;

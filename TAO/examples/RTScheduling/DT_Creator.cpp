@@ -18,9 +18,9 @@ DT_Creator::dt_task_init (ACE_Arg_Shifter& arg_shifter)
   int load = 0;
   int iter = 0;
   int importance = 0;
-  char *job_name = 0;
+  char *job_name {};
   int dist = 0;
-  const ACE_TCHAR* current_arg = 0;
+  ACE_TCHAR const *current_arg {};
 
   if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-Importance")) == 0)
     {
@@ -79,7 +79,7 @@ DT_Creator::init (int argc, ACE_TCHAR *argv [])
 
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-  const ACE_TCHAR* current_arg = 0;
+  ACE_TCHAR const *current_arg {};
 
   dt_count_ = 0;
   poa_count_ = 0;
@@ -187,9 +187,8 @@ DT_Creator::register_synch_obj ()
       // We reach here if there was no exception raised in
       // <bind_new_context>.  We then create a receiver context.
       //
-
     }
-  catch (const CosNaming::NamingContext::AlreadyBound& )
+  catch (CosNaming::NamingContext::AlreadyBound const & )
     {
       //
       // The synch context already exists, probably created by the
@@ -230,7 +229,6 @@ DT_Creator::register_synch_obj ()
        synch.in ());
 }
 
-
 int
 DT_Creator::activate_root_poa ()
 {
@@ -252,8 +250,10 @@ void
 DT_Creator::activate_poa_list ()
 {
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-    "DT_Creator::activate_poa_list\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+      "DT_Creator::activate_poa_list\n"));
+    }
 
   if (poa_count_ > 0)
     {
@@ -278,8 +278,10 @@ void
 DT_Creator::activate_job_list ()
 {
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-    "DT_Creator::activate_job_list\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+      "DT_Creator::activate_job_list\n"));
+    }
 
   Job_i* job;
 
@@ -296,7 +298,9 @@ DT_Creator::activate_job_list ()
       job = job_list_[i];
 
       if (TAO_debug_level > 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "Activating job:%C\n", job->name ().c_str ()));
+      }
 
       // find your poa
       PortableServer::POA_var host_poa =
@@ -315,7 +319,7 @@ DT_Creator::activate_job_list ()
       CORBA::String_var ior =
         orb_->object_to_string (server.in ());
 
-      const ACE_CString &job_name = job->name ();
+      ACE_CString const &job_name = job->name ();
 
       CosNaming::Name_var name =
         this->naming_->to_name (job_name.c_str ());
@@ -332,9 +336,11 @@ void
 DT_Creator::activate_schedule ()
 {
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-    "Activating schedule, task count = %d\n",
-    dt_count_));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+      "Activating schedule, task count = %d\n",
+      dt_count_));
+    }
 
   Thread_Task* task;
 
@@ -365,8 +371,10 @@ DT_Creator::activate_schedule ()
     RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
 
         if (CORBA::is_nil (priority_policy.in ()))
-    ACE_DEBUG ((LM_DEBUG,
-          "ERROR: Priority Model Policy not exposed!\n"));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                  "ERROR: Priority Model Policy not exposed!\n"));
+          }
         else
     {
                   /*
@@ -400,9 +408,11 @@ DT_Creator::resolve_naming_service ()
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       " (%P|%t) Unable to resolve the Naming Service.\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         " (%P|%t) Unable to resolve the Naming Service.\n"),
+                        -1);
+    }
 
   this->naming_ =
     CosNaming::NamingContextExt::_narrow (naming_obj.in ());
@@ -428,7 +438,7 @@ DT_Creator::create_distributable_threads (RTScheduling::Current_ptr current)
         {
           this->orb_->perform_work ();
         }
-      catch (const CORBA::Exception &)
+      catch (CORBA::Exception const &)
         {
           return;
         }
@@ -436,7 +446,7 @@ DT_Creator::create_distributable_threads (RTScheduling::Current_ptr current)
 
   CORBA::Policy_var sched_param;
   sched_param = this->sched_param (100);
-  const char * name = 0;
+  char const * name = 0;
   current->begin_scheduling_segment (name,
               sched_param.in (),
               sched_param.in ());
@@ -494,7 +504,9 @@ DT_Creator::dt_ended ()
     ACE_GUARD (ACE_Lock, ace_mon, *state_lock_);
     --active_dt_count_;
     if (TAO_debug_level > 0)
+    {
       ACE_DEBUG ((LM_DEBUG, "Active dt count = %d\n",active_dt_count_));
+    }
     char buf [BUFSIZ];
     ACE_OS::sprintf (buf,"Active dt count = %d\n",active_dt_count_);
     log [log_index++] = ACE_OS::strdup (buf);
@@ -509,7 +521,9 @@ DT_Creator::job_ended ()
     ACE_GUARD (ACE_Lock, ace_mon, *state_lock_);
     --active_job_count_;
     if (TAO_debug_level > 0)
+    {
       ACE_DEBUG ((LM_DEBUG, "Active job count = %d\n",active_job_count_));
+    }
     char buf [BUFSIZ];
     ACE_OS::sprintf (buf,"Active job count = %d\n",active_job_count_);
     log [log_index++] = ACE_OS::strdup (buf);
@@ -522,10 +536,12 @@ void
 DT_Creator::check_ifexit ()
 {
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-    "Checking exit status Job# = %d DT# = %d\n",
-    active_job_count_,
-    active_dt_count_));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+      "Checking exit status Job# = %d DT# = %d\n",
+      active_job_count_,
+      active_dt_count_));
+    }
 
   static int shutdown = 0;
 
@@ -542,12 +558,12 @@ DT_Creator::check_ifexit ()
       /*
       for (int i = 0; i < dt_count_; i++)
         {
-    dt_list_[i]->dump_stats ();
+          task->dump_stats ();
         }
 
-      for (int i = 0; i < job_count_; i ++)
+      for (PortableServer::ServantBase_var const & servant : this->job_list_)
         {
-    job_list_[i]->dump_stats ();
+          dynamic_cast<Job_i *> (servant.in ())->dump_stats ();
         }
       */
       TASK_STATS::instance ()->dump_samples (file_name_.c_str (),
@@ -559,7 +575,7 @@ DT_Creator::check_ifexit ()
 
       if (log_file != 0)
         {
-    // first dump what the caller has to say.
+          // First dump what the caller has to say.
     ACE_OS::fprintf (log_file, "Log File\n");
 
     for (int i = 0; i < log_index; i++)
@@ -567,7 +583,7 @@ DT_Creator::check_ifexit ()
         ACE_OS::fprintf (log_file, "%s\n", log [i]);
       }
 
-    ACE_OS::fclose (log_file);
+          ACE_OS::fclose (log_file);
         }
       ACE_DEBUG ((LM_DEBUG,
       "Log File Ready\n"));
@@ -622,7 +638,6 @@ DT_Creator::~DT_Creator ()
   delete shutdown_lock_;
 }
 
-
 void
 DT_Creator::log_msg (char* msg)
 {
@@ -652,7 +667,6 @@ DT_Creator::base_time (ACE_Time_Value* base_time)
 {
   this->base_time_ = base_time;
 }
-
 
 Synch_i*
 DT_Creator::synch ()

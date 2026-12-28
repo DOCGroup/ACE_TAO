@@ -1,15 +1,9 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    os_syslog.h
- *
- *  definitions for system error logging
- *
+ *  @file os_syslog.h
+ *  @brief definitions for system error logging
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_SYSLOG_H
 #define ACE_OS_INCLUDE_OS_SYSLOG_H

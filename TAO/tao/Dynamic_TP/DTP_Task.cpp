@@ -1,4 +1,5 @@
 #include "tao/Dynamic_TP/DTP_Task.h"
+#include <memory>
 
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
 
@@ -12,27 +13,14 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+TAO_DTP_Task::~TAO_DTP_Task () = default;
+
 TAO_DTP_Task::TAO_DTP_Task ()
   : aw_lock_ (),
     queue_lock_ (),
     work_lock_ (),
     work_available_ (this->work_lock_),
-    active_workers_ (this->aw_lock_),
-    active_count_ (0),
-    accepting_requests_ (false),
-    shutdown_ (false),
-    check_queue_ (false),
-    opened_ (false),
-    num_queue_requests_ ((size_t)0),
-    init_pool_threads_ ((size_t)0),
-    min_pool_threads_ ((size_t)0),
-    max_pool_threads_ ((size_t)0),
-    max_request_queue_depth_ ((size_t)0),
-    thread_stack_size_ ((size_t)0)
-{
-}
-
-TAO_DTP_Task::~TAO_DTP_Task()
+    active_workers_ (this->aw_lock_)
 {
 }
 
@@ -126,7 +114,7 @@ TAO_DTP_Task::get_thread_idle_time ()
 }
 
 int
-TAO_DTP_Task::open (void* /* args */)
+TAO_DTP_Task::open (void * /* args */)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->aw_lock_, -1);
   // We can assume that we are in the proper state to handle this open()
@@ -136,7 +124,7 @@ TAO_DTP_Task::open (void* /* args */)
       return 0;
     }
 
-  int num = static_cast<int> (this->init_pool_threads_);
+  int const num = static_cast<int> (this->init_pool_threads_);
 
   if (TAO_debug_level > 4)
     {
@@ -202,9 +190,9 @@ TAO_DTP_Task::open (void* /* args */)
                           1,
                           ACE_DEFAULT_THREAD_PRIORITY,
                           -1,
-                          0,
-                          0,
-                          0,
+                          nullptr,
+                          nullptr,
+                          nullptr,
                           stack_sz_arr) != 0)
         {
           TAOLIB_ERROR_RETURN ((LM_ERROR,
@@ -352,16 +340,18 @@ TAO_DTP_Task::svc ()
 
               {
                 ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->work_lock_, false);
-                int wait_state = 0;
+                int wait_state {};
                 while (!(this->shutdown_ || this->check_queue_) && wait_state != -1)
                   {
                     wait_state = this->thread_idle_time_.sec () == 0
                       ? this->work_available_.wait ()
-                      : this->work_available_.wait (&tmp_sec);
+                      : this->work_available_.wait (std::addressof (tmp_sec));
                   }
                 // Check for timeout
                 if (this->shutdown_)
+                {
                   return 0;
+                }
                 if (wait_state == -1)
                   {
                     if (errno != ETIME || this->remove_active (false))
@@ -397,11 +387,11 @@ TAO_DTP_Task::svc ()
                               1,
                               ACE_DEFAULT_THREAD_PRIORITY,
                               -1,
-                              0,
-                              0,
-                              0,
-                              this->thread_stack_size_ == 0 ? 0 :
-                              &this->thread_stack_size_) != 0)
+                              nullptr,
+                              nullptr,
+                              nullptr,
+                              this->thread_stack_size_ == 0 ? nullptr :
+                              std::addressof (this->thread_stack_size_)) != 0)
             {
               TAOLIB_ERROR ((LM_ERROR,
                              ACE_TEXT ("(%P|%t) DTP_Task::svc() failed to ")
@@ -429,7 +419,6 @@ TAO_DTP_Task::svc ()
   return 0;
 }
 
-
 int
 TAO_DTP_Task::close (u_long flag)
 {
@@ -455,7 +444,7 @@ TAO_DTP_Task::close (u_long flag)
     this->work_available_.broadcast();
   }
 
-  size_t in_task = (this->thr_mgr ()->task () == this) ? 1 : 0;
+  size_t const in_task = (this->thr_mgr ()->task () == this) ? 1 : 0;
   if (TAO_debug_level > 4)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
@@ -477,7 +466,6 @@ TAO_DTP_Task::close (u_long flag)
   }
   return 0;
 }
-
 
 void
 TAO_DTP_Task::set_init_pool_threads (size_t thr_count)
@@ -518,7 +506,7 @@ TAO_DTP_Task::set_max_request_queue_depth (size_t queue_depth)
 void
 TAO_DTP_Task::cancel_servant (PortableServer::Servant servant)
 {
-  if (servant == 0)
+  if (servant == nullptr)
     {
       if (TAO_debug_level > 0)
         {

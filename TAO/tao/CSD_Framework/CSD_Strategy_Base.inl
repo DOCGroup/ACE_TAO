@@ -1,13 +1,7 @@
-// -*- C++ -*-
 #include "tao/debug.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-ACE_INLINE
-TAO::CSD::Strategy_Base::Strategy_Base()
-  : poa_activated_(false)
-{
-}
 
 ACE_INLINE
 void
@@ -63,21 +57,22 @@ TAO::CSD::Strategy_Base::dispatch_request
       case DISPATCH_DEFERRED:
         // Perform the "default" dispatching strategy logic for this request
         // right now, using the current thread.
-        upcall.servant()->_dispatch(server_request, &upcall);
+        upcall.servant()->_dispatch(server_request, std::addressof (upcall));
         break;
 
       default:
         if (TAO_debug_level > 0)
-          TAOLIB_ERROR((LM_ERROR,
-                     ACE_TEXT("(%P|%t) Unknown result (%d) from call to ")
-                     ACE_TEXT("dispatch_remote_request_i().\n"), result));
+          {
+            TAOLIB_ERROR((LM_ERROR,
+                          ACE_TEXT("(%P|%t) Unknown result (%d) from call to ")
+                          ACE_TEXT("dispatch_remote_request_i().\n"), result));
+          }
         // Since we do not know what to do here, just do the minimum, which
         // treats this case just like the DISPATCH_HANDLED case, for better
         // or worse.  Hitting this default case means a coding error.
         break;
     }
 }
-
 
 ACE_INLINE
 bool
@@ -104,7 +99,7 @@ TAO::CSD::Strategy_Base::poa_deactivated_event()
       // Reset the poa to nil to decrement the reference count.
       // This will break the circular dependency of the deletion
       // of the CSD POA.
-      this->poa_ = 0;
+      this->poa_ = nullptr;
     }
 }
 
@@ -112,7 +107,7 @@ ACE_INLINE
 void
 TAO::CSD::Strategy_Base::servant_activated_event
                                 (PortableServer::Servant servant,
-                                 const PortableServer::ObjectId& oid)
+                                 PortableServer::ObjectId const &oid)
 {
   this->servant_activated_event_i(servant, oid);
 }
@@ -121,7 +116,7 @@ ACE_INLINE
 void
 TAO::CSD::Strategy_Base::servant_deactivated_event
                                 (PortableServer::Servant servant,
-                                 const PortableServer::ObjectId& oid)
+                                 PortableServer::ObjectId const &oid)
 {
   this->servant_deactivated_event_i(servant, oid);
 }

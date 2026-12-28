@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    be_null_return_emitter.cpp
+ *  @file be_null_return_emitter.cpp
  *
- *  Emits 'return x;' for all CORBA types and ACE-supported
+ *  @brief Emits 'return x;' for all CORBA types and ACE-supported
  *  platforms.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
-
 
 #include "be_null_return_emitter.h"
 #include "be_visitor_null_return_value.h"
@@ -26,9 +22,7 @@ be_null_return_emitter::be_null_return_emitter (
 {
 }
 
-be_null_return_emitter::~be_null_return_emitter ()
-{
-}
+be_null_return_emitter::~be_null_return_emitter () = default;
 
 int
 be_null_return_emitter::emit (be_type *node)
@@ -43,7 +37,7 @@ be_null_return_emitter::emit (be_type *node)
                          ACE_TEXT ("be_null_return_emitter::")
                          ACE_TEXT ("emit(be_decl *) - accept() ")
                          ACE_TEXT ("failed for %C\n"),
-                         node->full_name ()),
+                         node->full_name ().c_str ()),
                         -1);
     }
 

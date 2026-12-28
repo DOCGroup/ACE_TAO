@@ -17,9 +17,11 @@ class Client
 public:
   Client (CORBA::ORB_ptr orb,
           Fl_Window* parent);
-  // ctor
-
   ~Client ();
+  Client (Client const &) = delete;
+  Client (Client &&) = delete;
+  Client &operator= (Client const &) = delete;
+  Client &operator= (Client &&) = delete;
 
   void show ();
   // Call show on all the window objects
@@ -43,11 +45,11 @@ private:
   Fl_Roller* y_roller_;
   // The rollers
 
-  Simple_Server_var server_;
+  Simple_Server_var server_ {};
   // The server.
 };
 
-int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   TAO::FlResource_Loader fl_loader;
 
@@ -70,7 +72,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
       Fl::run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -113,16 +115,16 @@ Client::show ()
 }
 
 void
-Client::x_cb (Fl_Widget*, void* cookie)
+Client::x_cb (Fl_Widget *, void *cookie)
 {
-  Client *self = static_cast<Client*> (cookie);
+  Client * const self = static_cast<Client *> (cookie);
   self->x_changed ();
 }
 
 void
-Client::y_cb (Fl_Widget*, void* cookie)
+Client::y_cb (Fl_Widget *, void *cookie)
 {
-  Client *self = static_cast<Client*> (cookie);
+  Client * const self = static_cast<Client *> (cookie);
   self->y_changed ();
 }
 
@@ -134,7 +136,7 @@ Client::x_changed ()
       CORBA::Long x = CORBA::Long (this->x_roller_->value ());
       this->server_->set_x_angle (x);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client::x_changed");
     }
@@ -148,7 +150,7 @@ Client::y_changed ()
       CORBA::Long y = CORBA::Long (this->y_roller_->value ());
       this->server_->set_y_angle (y);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client::x_changed");
     }
@@ -157,10 +159,10 @@ Client::y_changed ()
 void
 Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
+  ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)

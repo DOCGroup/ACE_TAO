@@ -1,5 +1,3 @@
-
-
 This test is the old fave TAO/tests/Hello with some minor(ish) differences.
 
 1/ A ::request_callback method has been added that takes a Hello ref and which prompts a callback to the ::get_string method on that ref.
@@ -56,5 +54,3 @@ This successful output looks like:
 (1901|3077687968) - Call back succeeded !!!
 (1911|3077687968) - Test (client) Succeeded !!!
 INFO: server being killed.
-
-

@@ -58,9 +58,12 @@ namespace ACE_RMCast
 
     for (;; ++sn)
     {
-      Queue::ENTRY* e = 0;
+      Queue::ENTRY* e {};
 
-      if (q.find (sn, e) == -1 || e->int_id_.lost ()) break;
+      if (q.find (sn, e) == -1 || e->int_id_.lost ())
+      {
+        break;
+      }
 
       Message_ptr m (e->int_id_.msg ());
       q.unbind (sn);
@@ -82,7 +85,9 @@ namespace ACE_RMCast
         Lock l (mutex_);
 
         if (stop_)
+        {
           break;
+        }
 
         if (hold_.current_size () != 0)
         {
@@ -92,7 +97,10 @@ namespace ACE_RMCast
           {
             Queue& q = (*i).int_id_;
 
-            if (q.current_size () == 0) continue;
+            if (q.current_size () == 0)
+            {
+              continue;
+            }
 
             track_queue ((*i).ext_id_, q, msgs);
           }
@@ -104,10 +112,9 @@ namespace ACE_RMCast
 
           // Send NRTM.
           //
-          unsigned short max_payload_size (
-            params_.max_packet_size () - max_service_size);
+          unsigned short const max_payload_size (params_.max_packet_size () - max_service_size);
 
-          u32 max_elem (NRTM::max_count (max_payload_size));
+          u32 const max_elem (NRTM::max_count (max_payload_size));
 
           Profile_ptr nrtm (create_nrtm (max_elem));
 
@@ -145,17 +152,23 @@ namespace ACE_RMCast
 
         while (!stop_)
         {
-          if (cond_.wait (&time) == -1)
+          if (cond_.wait (std::addressof (time)) == -1)
           {
             if (errno != ETIME)
-              ACE_OS::abort ();
+              {
+                ACE_OS::abort ();
+              }
             else
-              break;
+              {
+                break;
+              }
           }
         }
 
         if (stop_)
-          break;
+          {
+            break;
+          }
       }
     }
   }
@@ -163,10 +176,9 @@ namespace ACE_RMCast
   void Acknowledge::
   track_queue (Address const& addr, Queue& q, Messages& msgs)
   {
-    unsigned short max_payload_size (
-      params_.max_packet_size () - max_service_size);
+    unsigned short const max_payload_size (params_.max_packet_size () - max_service_size);
 
-    u32 max_elem (NAK::max_count (max_payload_size));
+    u32 const max_elem (NAK::max_count (max_payload_size));
     u32 count (0);
 
     Queue::iterator i (q.begin ()), e (q.end ());
@@ -181,7 +193,7 @@ namespace ACE_RMCast
       //
       for (; i != e && nak->count () < max_elem; ++i)
       {
-        u64 sn ((*i).ext_id_);
+        u64 const sn ((*i).ext_id_);
         Descr& d = (*i).int_id_;
 
         if (d.lost ())
@@ -244,13 +256,13 @@ namespace ACE_RMCast
     {
       for (Map::iterator i (hold_.begin ()), e (hold_.end ()); i != e; ++i)
       {
-        u64 sn (nrtm->find ((*i).ext_id_));
+        u64 const sn (nrtm->find ((*i).ext_id_));
 
         if (sn != 0)
         {
           Queue& q = (*i).int_id_;
 
-          u64 old (q.max_sn ());
+          u64 const old (q.max_sn ());
 
           if (old < sn)
           {
@@ -264,12 +276,11 @@ namespace ACE_RMCast
 
     if (m->find (Data::id) || m->find (NoData::id))
     {
-      Address from (
-        static_cast<From const*> (m->find (From::id))->address ());
+      Address const from (static_cast<From const*> (m->find (From::id))->address ());
 
-      u64 sn (static_cast<SN const*> (m->find (SN::id))->num ());
+      u64 const sn (static_cast<SN const*> (m->find (SN::id))->num ());
 
-      Map::ENTRY* e = 0;
+      Map::ENTRY* e {};
 
       if (hold_.find (from, e) == -1)
       {
@@ -319,13 +330,12 @@ namespace ACE_RMCast
   {
     if (Data const* data = static_cast<Data const*> (m->find (Data::id)))
     {
-      size_t max_payload_size (
-        params_.max_packet_size () - max_service_size);
+      size_t const max_payload_size (params_.max_packet_size () - max_service_size);
 
       if (max_payload_size > data->size ())
       {
-        u32 max_size (max_payload_size - data->size ());
-        u32 max_elem (NRTM::max_count (max_size));
+        u32 const max_size (max_payload_size - data->size ());
+        u32 const max_elem (NRTM::max_count (max_size));
 
         if (max_elem > 0)
         {
@@ -334,7 +344,9 @@ namespace ACE_RMCast
           Profile_ptr nrtm (create_nrtm (max_elem));
 
           if (nrtm.get ())
+          {
             m->add (nrtm);
+          }
         }
       }
 
@@ -356,7 +368,7 @@ namespace ACE_RMCast
     {
       for (Map::iterator i (hold_.begin ()), e (hold_.end ()); i != e; ++i)
       {
-        Address addr ((*i).ext_id_);
+        Address const addr ((*i).ext_id_);
         Queue& q = (*i).int_id_;
 
         //@@ Should look for the highest known number.
@@ -364,20 +376,26 @@ namespace ACE_RMCast
         nrtm->insert (addr, q.sn ());
 
         if (--max_elem == 0)
-          break;
+          {
+            break;
+          }
       }
     }
 
     if (nrtm->empty ())
-      return Profile_ptr (0);
+      {
+        return Profile_ptr (nullptr);
+      }
     else
-      return Profile_ptr (nrtm.release ());
+      {
+        return Profile_ptr (nrtm.release ());
+      }
   }
 
   ACE_THR_FUNC_RETURN Acknowledge::
   track_thunk (void* obj)
   {
     reinterpret_cast<Acknowledge*> (obj)->track ();
-    return 0;
+    return ACE_THR_FUNC_RETURN_NULL;
   }
 }

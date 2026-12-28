@@ -1,18 +1,15 @@
-
-//=============================================================================
 /**
- *  @file    CC_client.cpp
+ *  @file CC_client.cpp
  *
- *    This is the test class for the concurrency service. The class
+ *    @brief This is the test class for the concurrency service. The class
  *    implements a client to the concurrency service.
  *    This file contains the main function for the test.
  *
  *  @author   Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "CC_client.h"
+#include <cstring>
 
 #include "tao/debug.h"
 
@@ -24,7 +21,6 @@
 #include "ace/OS_NS_fcntl.h"
 
 
-// Constructor.
 CC_Client::CC_Client ()
   : naming_service_ (0),
     cc_factory_ior_file_ (0),
@@ -46,7 +42,9 @@ CC_Client::~CC_Client ()
     ACE_OS::fclose (this->cc_factory_ior_file_);
 
   if (this->f_handle_ != ACE_INVALID_HANDLE)
+  {
     ACE_OS::close (this->f_handle_);
+  }
 
   if (this->cc_factory_key_ != 0)
     ACE_OS::free (this->cc_factory_key_);
@@ -64,17 +62,21 @@ CC_Client::read_ior (ACE_TCHAR *filename)
   this->f_handle_ = ACE_OS::open (filename,0);
 
   if (this->f_handle_ == ACE_INVALID_HANDLE)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to open %s for writing: %p\n",
-                       filename),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to open %s for writing: %p\n",
+                         filename),
+                        -1);
+    }
   ACE_Read_Buffer ior_buffer (this->f_handle_);
   this->cc_factory_key_ = ior_buffer.read ();
 
-  if (this->cc_factory_key_ == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to allocate memory to read ior: %p\n"),
-                      -1);
+  if (this->cc_factory_key_ == nullptr)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to allocate memory to read ior: %p\n"),
+                        -1);
+    }
    return 0;
 }
 
@@ -104,7 +106,7 @@ CC_Client::parse_args ()
         this->script_file_ = ACE_OS::strdup (get_opts.opt_arg ());
         break;
       case 'd':  // debug flag
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'e':  // debug flag
         run_extended_tests_ = 1;
@@ -113,10 +115,12 @@ CC_Client::parse_args ()
       case 'f': // read the IOR from the file.
         result = this->read_ior (get_opts.opt_arg ());
         if (result < 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to read ior from %s : %p\n",
-                             get_opts.opt_arg ()),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to read ior from %s : %p\n",
+                               get_opts.opt_arg ()),
+                              -1);
+          }
             break;
       case 'k': // read the cubit IOR from the command-line.
         this->cc_factory_key_ =
@@ -143,7 +147,7 @@ CC_Client::parse_args ()
 int
 CC_Client::run ()
 {
-  int tests_run = 0;
+  bool tests_run {};
   // Tells whether any tests have been run
 
   int success = CC_SUCCESS;
@@ -153,16 +157,20 @@ CC_Client::run ()
     {
       success = run_basic_tests ();
       if(success==CC_FAIL)
+      {
         ACE_DEBUG((LM_DEBUG, "Basic tests did not succeed\n"));
-      tests_run = 1;
+      }
+      tests_run = true;
     }
 
   if (this->run_extended_tests_ && success == CC_SUCCESS)
     {
       success = run_extended_tests (this->extended_tests_params_);
       if(success==CC_FAIL)
+      {
         ACE_DEBUG((LM_DEBUG, "Extended tests did not succeed\n"));
-      tests_run = 1;
+      }
+      tests_run = true;
     }
 
   if(this->use_script_file_ && success == CC_SUCCESS)
@@ -175,10 +183,12 @@ CC_Client::run ()
         {
           f = ACE_OS::fopen(this->script_file_, "r");
           if(f==0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to open %s\n",
-                               this->script_file_),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Unable to open %s\n",
+                                 this->script_file_),
+                                -1);
+            }
           ace_cc_yyin = f;
         }
       ace_cc_yyparse();
@@ -190,7 +200,7 @@ CC_Client::run ()
   if (this->shutdown_)
     // @@TAO is this needed??
 
-  if (tests_run == 0)
+  if (!tests_run)
     {
       print_usage ();
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -226,9 +236,13 @@ CC_Client::run_basic_tests ()
       t4.run () == CC_SUCCESS &&
       t5.run () == CC_SUCCESS &&
       t6.run () == CC_SUCCESS )
-    return CC_SUCCESS;
+    {
+      return CC_SUCCESS;
+    }
   else
+  {
     return CC_FAIL;
+  }
 }
 
 int
@@ -244,27 +258,33 @@ CC_Client::check_extended_test_params(ACE_TCHAR *params)
       switch(state)
         {
         case TAO_START:
-          if(ACE_OS::ace_isdigit(*cp))
-            state = TAO_NUMBER;
+          if (ACE_OS::ace_isdigit (*cp))
+            {
+              state = TAO_NUMBER;
+            }
           else
-            state = TAO_ERROR;
+            {
+              state = TAO_ERROR;
+            }
           break;
 
         case TAO_NUMBER:
-          if((*cp)==';')
+          if ((*cp) == ';')
             {
               state = TAO_ARG;
-              no_of_params++;
+              ++no_of_params;
             }
           else
-            if(!ACE_OS::ace_isdigit(*cp))
-              state = TAO_ERROR;
+            if (!ACE_OS::ace_isdigit (*cp))
+              {
+                state = TAO_ERROR;
+              }
           break;
 
         case TAO_ARG:
-          if((*cp)==';')
+          if ((*cp) == ';')
             {
-              no_of_params++;
+              ++no_of_params;
             }
           break;
 
@@ -276,12 +296,16 @@ CC_Client::check_extended_test_params(ACE_TCHAR *params)
           ACE_ERROR_RETURN((LM_ERROR,
                             "CC_Client::check_extended_test_params\n"), -1);
         }
-      cp++;
+      ++cp;
     }
   if (state==TAO_ERROR) // there was only one character given and it was wrong
-    return -1;
+    {
+      return -1;
+    }
   else
+  {
     return no_of_params;
+  }
 }
 
 int
@@ -303,8 +327,8 @@ CC_Client::run_extended_tests (ACE_TCHAR *params)
 
   ACE_DEBUG((LM_DEBUG, "Number of arguments: %i\n", no_of_args));
 
-  char *cmd  = ACE_OS::strtok (ACE_TEXT_ALWAYS_CHAR(params), ";");
-  char *arg1 = ACE_OS::strtok (0, ";");
+  char *const cmd = ACE_OS::strtok (ACE_TEXT_ALWAYS_CHAR(params), ";");
+  char *const arg1 = ACE_OS::strtok (nullptr, ";");
   //  char *arg2 = ACE_OS::strtok (0, ";");
 
   // A possible scenario using test 1,2, and 3 Create and lock the
@@ -315,19 +339,19 @@ CC_Client::run_extended_tests (ACE_TCHAR *params)
   // Unlocks the lock set. Now test 2 will continue.
   // ./CC_client -e '3:Name'
 
-  if (ACE_OS::strcmp (cmd, "1") == 0)
+  if (std::strcmp (cmd, "1") == 0)
     {
       Test_Setup_LockSet t1 (naming_service_, arg1);
       success = t1.run ();
     }
 
-  if (ACE_OS::strcmp (cmd, "2") == 0)
+  if (std::strcmp (cmd, "2") == 0)
     {
       Test_Use_Already_Created_LockSet t2 (naming_service_, arg1);
       success = t2.run ();
     }
 
-  if (ACE_OS::strcmp (cmd, "3") == 0)
+  if (std::strcmp (cmd, "3") == 0)
     {
       Test_Unlock_Already_Created_LockSet t3 (naming_service_, arg1);
       success = t3.run ();
@@ -363,7 +387,7 @@ CC_Client::init_naming_service ()
 
       this->naming_service_->Init (this->orb_);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const &)
     {
       return -1;
     }
@@ -386,22 +410,27 @@ CC_Client::init (int argc, ACE_TCHAR **argv)
 
       // Parse command line and verify parameters.
       if (this->parse_args () == -1)
+      {
         return -1;
+      }
 
       if (this->use_naming_service_)
         {
           naming_result = this->init_naming_service ();
           if (naming_result < 0)
+          {
             return naming_result;
+          }
         }
       else
         {
-          if (this->cc_factory_key_ == 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%s: no lock set factory key specified\n",
-                               this->argv_[0]),
-                              -1);
-
+          if (this->cc_factory_key_ == nullptr)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%s: no lock set factory key specified\n",
+                                 this->argv_[0]),
+                                -1);
+            }
 
           CORBA::Object_var factory_object =
             this->orb_->string_to_object (this->cc_factory_key_);
@@ -423,7 +452,7 @@ CC_Client::init (int argc, ACE_TCHAR **argv)
       ACE_DEBUG ((LM_DEBUG,
                   "Factory received OK\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("CC_Client::init");
       return -1;

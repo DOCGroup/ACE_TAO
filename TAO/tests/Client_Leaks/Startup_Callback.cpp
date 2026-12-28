@@ -1,9 +1,5 @@
 #include "Startup_Callback.h"
 
-Startup_Callback::Startup_Callback ()
-{
-}
-
 int
 Startup_Callback::process_has_started (Test::Process_out the_process)
 {

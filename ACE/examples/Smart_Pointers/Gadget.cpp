@@ -1,14 +1,8 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file    Gadget.cpp
- *
+ *  @file Gadget.cpp
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
-//=============================================================================
 
 #include "Gadget.h"
 
-Gadget::~Gadget ()
-{
-}
+Gadget::~Gadget () = default;

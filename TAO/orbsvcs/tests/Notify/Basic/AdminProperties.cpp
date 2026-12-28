@@ -4,8 +4,6 @@
 #include "ace/OS_NS_unistd.h"
 #include "tao/debug.h"
 
-/***************************************************************************/
-
 AdminProperties_Task::AdminProperties_Task ()
   : supplier_ (0)
   , client_ (0)
@@ -66,7 +64,7 @@ AdminProperties_Task::svc ()
  ACE_DEBUG ((LM_DEBUG, "\n1 supplier sending %d events...\n", event_count));
 
 
- for (int i = 0 ; i < event_count; ++i)
+ for (int i {} ; i < event_count; ++i)
    {
      event.filterable_data[0].value <<= (CORBA::Long)i;
 
@@ -77,14 +75,16 @@ AdminProperties_Task::svc ()
           ACE_DEBUG((LM_DEBUG, "+"));
           this->supplier_->send_event (event);
         }
-      catch (const CORBA::IMP_LIMIT&)
+      catch (CORBA::IMP_LIMIT const &)
         {
           if (TAO_debug_level > 0)
+          {
             ACE_DEBUG ((LM_DEBUG, "\nEvent %d was not send due to Impl Limit reached\n", i));
+          }
 
           ++ this->client_->rejections_;
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception (
             "Error: Exception sending event\n");
@@ -94,7 +94,6 @@ AdminProperties_Task::svc ()
 
 return 0;
 }
-/***************************************************************************/
 
 AdminProperties_StructuredPushConsumer::AdminProperties_StructuredPushConsumer (AdminProperties* client)
   : client_ (client)
@@ -104,27 +103,29 @@ AdminProperties_StructuredPushConsumer::AdminProperties_StructuredPushConsumer (
 }
 
 void
-AdminProperties_StructuredPushConsumer::push_structured_event (const CosNotification::StructuredEvent & /*notification*/
+AdminProperties_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const & /*notification*/
                                                                )
 {
   ++events_received_;
 
   if (events_received_ >= client_->max_queue_length_)
+  {
     client_->consumer_done(this);
+  }
 
   ACE_DEBUG((LM_DEBUG, "-"));
 
   if (TAO_debug_level)
+  {
     ACE_DEBUG ((LM_DEBUG, "\nConsumer %x received event %d\n", this, events_received_.value ()));
+  }
 }
-
-/***************************************************************************/
 
 AdminProperties::AdminProperties ()
   : max_queue_length_ (10),
     max_consumers_ (3),
     max_suppliers_ (3),
-    reject_new_events_ (0),
+    reject_new_events_ (false),
     consumers_ (4),
     suppliers_ (4),
     event_count_ (30),
@@ -134,16 +135,14 @@ AdminProperties::AdminProperties ()
 {
 }
 
-AdminProperties::~AdminProperties ()
-{
-}
+AdminProperties::~AdminProperties () = default;
 
 int
 AdminProperties::parse_args(int argc, ACE_TCHAR *argv[])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-  const ACE_TCHAR *current_arg = 0;
+  const ACE_TCHAR *current_arg {};
 
   while (arg_shifter.is_anything_left ())
     {
@@ -168,7 +167,7 @@ AdminProperties::parse_args(int argc, ACE_TCHAR *argv[])
         }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-reject_new_events")) == 0)
         {
-          this->reject_new_events_ = 1;
+          this->reject_new_events_ = true;
           arg_shifter.consume_arg ();
         }
       else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-consumers"))))
@@ -220,7 +219,6 @@ AdminProperties::create_channel(bool reject)
     CORBA::string_dup (CosNotification::MaxQueueLength);
   this->initial_admin_[0].value <<= this->max_queue_length_;
 
-
   this->initial_admin_[1].name =
     CORBA::string_dup (CosNotification::MaxSuppliers);
   this->initial_admin_[1].value <<= this->max_suppliers_;
@@ -228,7 +226,6 @@ AdminProperties::create_channel(bool reject)
   this->initial_admin_[2].name =
     CORBA::string_dup (CosNotification::MaxConsumers);
   this->initial_admin_[2].value <<= this->max_consumers_;
-
 
   this->initial_admin_[3].name =
     CORBA::string_dup (CosNotification::RejectNewEvents);
@@ -239,7 +236,6 @@ AdminProperties::create_channel(bool reject)
                                                id);
 
   ACE_ASSERT (!CORBA::is_nil (ec_.in ()));
-
 
   CosNotifyChannelAdmin::AdminID adminid;
 
@@ -282,7 +278,7 @@ AdminProperties::test_max_queue_length (bool reject)
   consumer->connect (this->consumer_admin_.in ());
 
   // Create the supplier
-  TAO_Notify_Tests_StructuredPushSupplier *supplier = 0;
+  TAO_Notify_Tests_StructuredPushSupplier *supplier {};
   ACE_NEW (supplier, TAO_Notify_Tests_StructuredPushSupplier ());
   supplier->init (root_poa_.in ());
   supplier->connect (this->supplier_admin_.in ());
@@ -351,12 +347,16 @@ AdminProperties::test_max_clients ()
 
   // check the results and print the assessment.
   if (this->consumers_connected_count_ > this->max_consumers_)
-    ACE_DEBUG ((LM_ERROR, "\nConnected consumers %d, exceed MaxConsumers %d\n",
-                this->consumers_connected_count_ > this->max_consumers_));
+    {
+      ACE_DEBUG ((LM_ERROR, "\nConnected consumers %d, exceed MaxConsumers %d\n",
+                  this->consumers_connected_count_ > this->max_consumers_));
+    }
 
   if (this->suppliers_connected_count_ > this->max_suppliers_)
-    ACE_DEBUG ((LM_ERROR, "\nConnected suppliers %d, exceed MaxSuppliers %d\n",
-                this->suppliers_connected_count_ > this->max_suppliers_));
+    {
+      ACE_DEBUG ((LM_ERROR, "\nConnected suppliers %d, exceed MaxSuppliers %d\n",
+                  this->suppliers_connected_count_ > this->max_suppliers_));
+    }
 }
 
 void
@@ -381,15 +381,17 @@ AdminProperties::create_suppliers ()
 
           supplier->connect (this->supplier_admin_.in ());
 
-          this->suppliers_connected_count_++;
+          ++this->suppliers_connected_count_;
         }
     }
-  catch (const CORBA::IMP_LIMIT&)
+  catch (CORBA::IMP_LIMIT const &)
     {
       if (TAO_debug_level)
+      {
         ACE_DEBUG ((LM_DEBUG, "\nImpl Limit excpetion when connecting supplier\n"));
+      }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("\nError: Exception in connecting supplier\n");
     }
@@ -416,22 +418,22 @@ AdminProperties::create_consumers ()
 
           consumer->connect (this->consumer_admin_.in ());
 
-          this->consumers_connected_count_++;
+          ++this->consumers_connected_count_;
         }
     }
-  catch (const CORBA::IMP_LIMIT&)
+  catch (CORBA::IMP_LIMIT const &)
     {
       if (TAO_debug_level)
+      {
         ACE_DEBUG ((LM_DEBUG, "\nImpl Limit exception when connecting consumer\n"));
+      }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
         ex._tao_print_exception (
           "\nError: Exception in connecting consumer\n");
     }
 }
-
-/***************************************************************************/
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
@@ -444,7 +446,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       test.run_test ();
     }
-  catch (const CORBA::Exception& se)
+  catch (CORBA::Exception const &se)
     {
       se._tao_print_exception ("Error: ");
       return 1;

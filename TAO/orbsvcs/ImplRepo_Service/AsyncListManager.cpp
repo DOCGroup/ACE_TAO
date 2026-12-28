@@ -1,15 +1,12 @@
-// -*- C++ -*-
 #include "AsyncListManager.h"
 #include "Iterator.h"
 #include "Locator_Repository.h"
 #include "ImR_Locator_i.h"
 
 #include "orbsvcs/Log_Macros.h"
+#include <memory>
 
-//---------------------------------------------------------------------------
-//---------------------------------------------------------------------------
-
-AsyncListManager::AsyncListManager (const Locator_Repository *repo,
+AsyncListManager::AsyncListManager (Locator_Repository const *repo,
                                     PortableServer::POA_ptr poa,
                                     LiveCheck *pinger)
   :repo_ (repo),
@@ -46,20 +43,20 @@ AsyncListManager::init_list ()
 {
   CORBA::ULong const len =
     static_cast<CORBA::ULong> (this->repo_->servers ().current_size ());
-  Locator_Repository::SIMap::ENTRY* entry = 0;
+  Locator_Repository::SIMap::ENTRY* entry {};
   Locator_Repository::SIMap::CONST_ITERATOR it (this->repo_->servers ());
   this->server_list_.length (len);
   this->waiters_ = 0;
-  for (CORBA::ULong i = 0; i < len; i++)
+  for (CORBA::ULong i {}; i < len; i++)
     {
       it.next (entry);
       it.advance ();
 
       Server_Info_Ptr info = entry->int_id_;
       info->setImRInfo (&this->server_list_[i]);
-      if (this->pinger_ != 0)
+      if (this->pinger_ != nullptr)
         {
-          ListLiveListener *l = 0;
+          ListLiveListener *l {};
           ACE_NEW (l, ListLiveListener (info->ping_id (),
                                         info->pid,
                                         i,
@@ -102,7 +99,7 @@ AsyncListManager::make_iterator (ImplementationRepository::ServerInformationIter
   si = ImplementationRepository::ServerInformationIterator::_nil ();
   try
     {
-      ImR_AsyncIterator* imr_iter = 0;
+      ImR_AsyncIterator* imr_iter {};
       ACE_NEW_THROW_EX (imr_iter,
                         ImR_AsyncIterator (start, this),
                         CORBA::NO_MEMORY ());
@@ -116,7 +113,7 @@ AsyncListManager::make_iterator (ImplementationRepository::ServerInformationIter
         ServerInformationIterator::_unchecked_narrow (obj.in ());
       return true;
     }
-  catch (const CORBA::SystemException& ex)
+  catch (CORBA::SystemException const& ex)
     {
       ex._tao_print_exception ("AsyncListManager:final state constructing iterator\n");
       ImplementationRepository::AMH_AdministrationExceptionHolder h (ex._tao_duplicate());
@@ -124,12 +121,12 @@ AsyncListManager::make_iterator (ImplementationRepository::ServerInformationIter
         {
           this->primary_->list_excep (&h);
         }
-      catch (const CORBA::Exception& ex2)
+      catch (CORBA::Exception const& ex2)
         {
           ex2._tao_print_exception ("AsyncListManager:final calling list_excep\n");
         }
     }
-  catch (const CORBA::UserException& ex)
+  catch (CORBA::UserException const& ex)
     {
       ex._tao_print_exception ("AsyncListManager:final state constructing iterator\n");
       ImplementationRepository::AMH_AdministrationExceptionHolder h (new CORBA::INTERNAL);
@@ -137,7 +134,7 @@ AsyncListManager::make_iterator (ImplementationRepository::ServerInformationIter
         {
           this->primary_->list_excep (&h);
         }
-      catch (const CORBA::Exception& ex2)
+      catch (CORBA::Exception const& ex2)
         {
           ex2._tao_print_exception ("AsyncListManager:final calling list_excep\n");
         }
@@ -153,10 +150,10 @@ AsyncListManager::final_state ()
       ORBSVCS_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) AsyncListManager(%@)::final_state, ")
                       ACE_TEXT ("waiters count = %d, has pinger? %d\n"),
-                      this, this->waiters_, (this->pinger_ != 0)));
+                      this, this->waiters_, (this->pinger_ != nullptr)));
     }
 
-  if (this->pinger_ != 0 && this->waiters_ > 0)
+  if (this->pinger_ != nullptr && this->waiters_ > 0)
     {
       return;
     }
@@ -168,17 +165,17 @@ AsyncListManager::final_state ()
   if (this->first_ > 0 || this->how_many_ < len)
     {
       alt_list.length (this->how_many_);
-      for (CORBA::ULong i = 0; i < this->how_many_; i++)
+      for (CORBA::ULong i {}; i < this->how_many_; i++)
         {
           alt_list[i] = this->server_list_[i + this->first_];
         }
-      sil = &alt_list;
+      sil = std::addressof (alt_list);
     }
 
   if (!CORBA::is_nil (this->primary_.in ()))
     {
       ImplementationRepository::ServerInformationIterator_var server_iterator;
-      if (sil !=  &this->server_list_)
+      if (sil != std::addressof (this->server_list_))
         {
           excepted = !this->make_iterator (server_iterator.out(), this->how_many_);
         }
@@ -194,7 +191,7 @@ AsyncListManager::final_state ()
             {
               this->primary_->list (*sil, server_iterator.in ());
             }
-          catch (const CORBA::Exception &ex)
+          catch (CORBA::Exception const &ex)
             {
               ex._tao_print_exception ("AsyncListManager:final state sending list\n");
               ImplementationRepository::AMH_AdministrationExceptionHolder h (ex._tao_duplicate());
@@ -211,7 +208,7 @@ AsyncListManager::final_state ()
         {
           this->secondary_->next_n (done, *sil);
         }
-      catch (const CORBA::Exception &ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("AsyncListManager:final state sending secondary list\n");
           ImplementationRepository::AMH_ServerInformationIteratorExceptionHolder h (ex._tao_duplicate());
@@ -330,10 +327,7 @@ AsyncListManager::_remove_ref ()
     }
 }
 
-//---------------------------------------------------------------------------
-//---------------------------------------------------------------------------
-
-ListLiveListener::ListLiveListener (const char *server,
+ListLiveListener::ListLiveListener (char const *server,
                                     int pid,
                                     CORBA::ULong index,
                                     AsyncListManager *owner,
@@ -348,9 +342,7 @@ ListLiveListener::ListLiveListener (const char *server,
 {
 }
 
-ListLiveListener::~ListLiveListener ()
-{
-}
+ListLiveListener::~ListLiveListener () = default;
 
 bool
 ListLiveListener::start ()

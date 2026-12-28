@@ -1,26 +1,17 @@
-
-//=============================================================================
 /**
- *  @file    typedef_ch.cpp
- *
- *  Visitor generating code for Typedef in the client header
- *
+ *  @file typedef_ch.cpp
+ *  @brief Visitor generating code for Typedef in the client header
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "typedef.h"
 
-// ******************************************************
+#include <string>
+
 // Typedef visitor for client header
-// ******************************************************
 
 be_visitor_typedef_ch::be_visitor_typedef_ch (be_visitor_context *ctx)
   : be_visitor_typedef (ctx)
-{
-}
-
-be_visitor_typedef_ch::~be_visitor_typedef_ch ()
 {
 }
 
@@ -48,7 +39,7 @@ be_visitor_typedef_ch::visit_typedef (be_typedef *node)
   // the type maybe. In the latter, we just need typedefs for the type and all
   // associated _var, _out, and other types.
 
-  be_type *bt = nullptr;
+  be_type *bt {};
 
   if (this->ctx_->tdef ())
     {
@@ -139,10 +130,10 @@ be_visitor_typedef_ch::visit_typedef (be_typedef *node)
 int
 be_visitor_typedef_ch::visit_array (be_array *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
-  be_typedef *tdef = this->ctx_->tdef ();
-  be_decl *scope = this->ctx_->scope ()->decl ();
-  be_type *bt = nullptr;
+  TAO_OutStream * const os = this->ctx_->stream ();
+  be_typedef * const tdef = this->ctx_->tdef ();
+  be_decl * const scope = this->ctx_->scope ()->decl ();
+  be_type *bt {};
 
   // Is the base type an alias to an array node or an actual array node.
   if (this->ctx_->alias ())
@@ -161,7 +152,7 @@ be_visitor_typedef_ch::visit_array (be_array *node)
   // check for cli_hdr_gen() to the IF statement keeps it in. Subsequent
   // layers of typedef, if any, assign the context alias to bt, so we go
   // straight to the ELSE branch.
-  if (bt->node_type () == AST_Decl::NT_array && bt->cli_hdr_gen () == 0)
+  if (bt->node_type () == AST_Decl::NT_array && !bt->cli_hdr_gen ())
     {
       // Let the base class visitor handle this case.
       if (this->be_visitor_typedef::visit_array (node) == -1)
@@ -181,33 +172,33 @@ be_visitor_typedef_ch::visit_array (be_array *node)
       // required typedefs.
 
       // Typedef the type and the _slice type.
-      *os << "typedef " << bt->nested_type_name (scope)
-          << " " << tdef->nested_type_name (scope) << ";" << be_nl;
-      *os << "typedef " << bt->nested_type_name (scope, "_slice")
-          << " " << tdef->nested_type_name (scope, "_slice") << ";" << be_nl;
+      *os << "using " << tdef->nested_type_name (scope) << " = "
+          << bt->nested_type_name (scope) << ";" << be_nl;
+      *os << "using " << tdef->nested_type_name (scope, "_slice") << " = "
+          << bt->nested_type_name (scope, "_slice") << ";" << be_nl;
       // Typedef the _var, _out, _tag  types.
-      *os << "typedef " << bt->nested_type_name (scope, "_var")
-          << " " << tdef->nested_type_name (scope, "_var") << ";" << be_nl;
-      *os << "typedef " << bt->nested_type_name (scope, "_out")
-          << " " << tdef->nested_type_name (scope, "_out") << ";" << be_nl;
-      *os << "typedef " << bt->nested_type_name (scope, "_tag")
-          << " " << tdef->nested_type_name (scope, "_tag") << ";" << be_nl;
-      *os << "typedef " << bt->nested_type_name (scope, "_forany")
-          << " " << tdef->nested_type_name (scope, "_forany") << ";" << be_nl;
+      *os << "using " << tdef->nested_type_name (scope, "_var") << " = "
+          << bt->nested_type_name (scope, "_var") << ";" << be_nl;
+      *os << "using " << tdef->nested_type_name (scope, "_out") << " = "
+          << bt->nested_type_name (scope, "_out") << ";" << be_nl;
+      *os << "using " << tdef->nested_type_name (scope, "_tag") << " = "
+          << bt->nested_type_name (scope, "_tag") << ";" << be_nl;
+      *os << "using " << tdef->nested_type_name (scope, "_forany") << " = "
+          << bt->nested_type_name (scope, "_forany") << ";" << be_nl;
 
       // The _alloc, _dup, copy, and free methods
 
-      // Since the function nested_type_name() contains a static buffer,
+      // Since the function nested_type_name() contains an internal buffer,
       // we can have only one call to it from any instantiation per stream
       // output statement.
 
-      AST_Module *tdef_scope = dynamic_cast<AST_Module *> (tdef->defined_in ());
+      AST_Module * const tdef_scope = dynamic_cast<AST_Module *> (tdef->defined_in ());
 
       // If the typedef is not declared globally or in a module, the
       // associated array memory management function must be static.
-      char const *const static_decl = tdef_scope ? "" : "static ";
+      std::string const static_decl = tdef_scope ? "" : "static ";
 
-      char const *td_name = tdef->nested_type_name (tdef_scope);
+      std::string td_name (tdef->nested_type_name (tdef_scope));
 
       // If the array and the typedef are both declared inside
       // an interface or valuetype, for example, nested_type_name()
@@ -231,14 +222,14 @@ be_visitor_typedef_ch::visit_array (be_array *node)
           << "ACE_INLINE " << static_decl << be_nl
           << td_name << "_slice *" << be_nl
           << td_name << "_dup (" << be_idt << be_idt_nl
-          << "const " << td_name << "_slice *_tao_slice);" << be_uidt
+          << td_name << "_slice const *_tao_slice);" << be_uidt
           << be_uidt_nl;
       // _copy
       *os << be_nl
           << "ACE_INLINE " << static_decl << be_nl
           << "void " << td_name << "_copy (" << be_idt << be_idt_nl
           << td_name << "_slice *_tao_to," << be_nl
-          << "const " << td_name << "_slice *_tao_from);" << be_uidt
+          << td_name << "_slice const *_tao_from);" << be_uidt
           << be_uidt_nl;
       // _free
       *os << be_nl
@@ -253,10 +244,10 @@ be_visitor_typedef_ch::visit_array (be_array *node)
 int
 be_visitor_typedef_ch::visit_enum (be_enum *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
-  be_typedef *tdef = this->ctx_->tdef ();
-  be_decl *scope = this->ctx_->scope ()->decl ();
-  be_type *bt = nullptr;
+  TAO_OutStream * const os = this->ctx_->stream ();
+  be_typedef * const tdef = this->ctx_->tdef ();
+  be_decl * const scope = this->ctx_->scope ()->decl ();
+  be_type *bt {};
 
   // Typedef of a typedef?
   if (this->ctx_->alias ())
@@ -284,11 +275,11 @@ be_visitor_typedef_ch::visit_enum (be_enum *node)
   TAO_INSERT_COMMENT (os);
 
   // typedef the type and the _slice type.
-  *os << "typedef " << bt->nested_type_name (scope)
-      << " " << tdef->nested_type_name (scope) << ";" << be_nl;
+  *os << "using " << tdef->nested_type_name (scope) << " = "
+      << bt->nested_type_name (scope) << ";" << be_nl;
   // Typedef the _out
-  *os << "typedef " << bt->nested_type_name (scope, "_out")
-      << " " << tdef->nested_type_name (scope, "_out") << ";";
+  *os << "using " << tdef->nested_type_name (scope, "_out") << " = "
+      << bt->nested_type_name (scope, "_out") << ";";
 
   return 0;
 }
@@ -296,10 +287,10 @@ be_visitor_typedef_ch::visit_enum (be_enum *node)
 int
 be_visitor_typedef_ch::visit_interface (be_interface *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
-  be_typedef *tdef = this->ctx_->tdef ();
-  be_decl *scope = this->ctx_->scope ()->decl ();
-  be_type *bt = nullptr;
+  TAO_OutStream * const os = this->ctx_->stream ();
+  be_typedef * const tdef = this->ctx_->tdef ();
+  be_decl * const scope = this->ctx_->scope ()->decl ();
+  be_type *bt {};
 
   // Typedef of a typedef?
   if (this->ctx_->alias ())
@@ -314,20 +305,20 @@ be_visitor_typedef_ch::visit_interface (be_interface *node)
   TAO_INSERT_COMMENT (os);
 
   // Typedef the object.
-  *os << "typedef " << bt->nested_type_name (scope) << " "
-      << tdef->nested_type_name (scope) << ";" << be_nl;
+  *os << "using " << tdef->nested_type_name (scope) << " = "
+      << bt->nested_type_name (scope) << ";" << be_nl;
 
   // Typedef the _ptr.
-  *os << "typedef " << bt->nested_type_name (scope, "_ptr")
-      << " " << tdef->nested_type_name (scope, "_ptr") << ";" << be_nl;
+  *os << "using " << tdef->nested_type_name (scope, "_ptr") << " = "
+      << bt->nested_type_name (scope, "_ptr") << ";" << be_nl;
 
   // Typedef the _var.
-  *os << "typedef " << bt->nested_type_name (scope, "_var")
-      << " " << tdef->nested_type_name (scope, "_var") << ";" << be_nl;
+  *os << "using " << tdef->nested_type_name (scope, "_var") << " = "
+      << bt->nested_type_name (scope, "_var") << ";" << be_nl;
 
   // typedef the _out
-  *os << "typedef " << bt->nested_type_name (scope, "_out")
-      << " " << tdef->nested_type_name (scope, "_out") << ";" << be_nl;
+  *os << "using " << tdef->nested_type_name (scope, "_out") << " = "
+      << bt->nested_type_name (scope, "_out") << ";" << be_nl;
 
   return 0;
 }
@@ -344,10 +335,10 @@ be_visitor_typedef_ch::visit_interface_fwd (be_interface_fwd *)
 int
 be_visitor_typedef_ch::visit_predefined_type (be_predefined_type *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
-  be_typedef *tdef = this->ctx_->tdef ();
-  be_decl *scope = this->ctx_->scope ()->decl ();
-  be_type *bt = nullptr;
+  TAO_OutStream * const os = this->ctx_->stream ();
+  be_typedef * const tdef = this->ctx_->tdef ();
+  be_decl * const scope = this->ctx_->scope ()->decl ();
+  be_type *bt {};
 
   // Typedef of a typedef?
   if (this->ctx_->alias ())
@@ -361,26 +352,26 @@ be_visitor_typedef_ch::visit_predefined_type (be_predefined_type *node)
 
   TAO_INSERT_COMMENT (os);
 
-  // Typedef the type.
-  *os << "typedef " << bt->nested_type_name (scope)
-      << " " << tdef->nested_type_name (scope) << ";" << be_nl;
+  // Alias the type.
+  *os << "using " << tdef->nested_type_name (scope) << " = "
+      << bt->nested_type_name (scope) << ";" << be_nl;
 
-  AST_PredefinedType::PredefinedType pt = node->pt ();
+  const AST_PredefinedType::PredefinedType pt = node->pt ();
 
   if (pt == AST_PredefinedType::PT_pseudo
       || pt == AST_PredefinedType::PT_any
       || pt == AST_PredefinedType::PT_object)
     {
       // Typedef the _ptr and _var.
-      *os << "typedef " << bt->nested_type_name (scope, "_ptr")
-          << " " << tdef->nested_type_name (scope, "_ptr") << ";" << be_nl;
-      *os << "typedef " << bt->nested_type_name (scope, "_var")
-          << " " << tdef->nested_type_name (scope, "_var") << ";" << be_nl;
+      *os << "using " << tdef->nested_type_name (scope, "_ptr") << " = "
+          << bt->nested_type_name (scope, "_ptr") << ";" << be_nl;
+      *os << "using " << tdef->nested_type_name (scope, "_var") << " = "
+          << bt->nested_type_name (scope, "_var") << ";" << be_nl;
     }
 
   // Typedef the _out.
-  *os << "typedef " << bt->nested_type_name (scope, "_out")
-      << " " << tdef->nested_type_name (scope, "_out") << ";";
+  *os << "using " << tdef->nested_type_name (scope, "_out") << " = "
+      << bt->nested_type_name (scope, "_out") << ";";
 
   return 0;
 }
@@ -388,31 +379,29 @@ be_visitor_typedef_ch::visit_predefined_type (be_predefined_type *node)
 int
 be_visitor_typedef_ch::visit_string (be_string *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
-  be_typedef *tdef = this->ctx_->tdef ();
-  be_decl *scope = this->ctx_->scope ()->decl ();
+  TAO_OutStream * const os = this->ctx_->stream ();
+  be_typedef * const tdef = this->ctx_->tdef ();
+  be_decl * const scope = this->ctx_->scope ()->decl ();
 
   TAO_INSERT_COMMENT (os);
 
-  if (node->width () == (long) sizeof (char))
+  if (node->width () == sizeof (char))
     {
-      *os << "typedef char *"
-          << " " << tdef->nested_type_name (scope) << ";" << be_nl;
+      *os << "using " << tdef->nested_type_name (scope) << " = char *;" << be_nl;
       // Typedef the _var and _out types.
-      *os << "typedef ::CORBA::String_var"
-          << " " << tdef->nested_type_name (scope, "_var") << ";" << be_nl;
-      *os << "typedef ::CORBA::String_out"
-          << " " << tdef->nested_type_name (scope, "_out") << ";";
+      *os << "using " << tdef->nested_type_name (scope, "_var")
+          << " = ::CORBA::String_var;" << be_nl;
+      *os << "using " << tdef->nested_type_name (scope, "_out")
+          << " = ::CORBA::String_out;";
     }
   else
     {
-      *os << "typedef ::CORBA::WChar *"
-          << " " << tdef->nested_type_name (scope) << ";" << be_nl;
+      *os << "using " << tdef->nested_type_name (scope) << " = ::CORBA::WChar *;" << be_nl;
       // Typedef the _var and _out types.
-      *os << "typedef ::CORBA::WString_var"
-          << " " << tdef->nested_type_name (scope, "_var") << ";" << be_nl;
-      *os << "typedef ::CORBA::WString_out"
-          << " " << tdef->nested_type_name (scope, "_out") << ";";
+      *os << "using " << tdef->nested_type_name (scope, "_var")
+          << " = ::CORBA::WString_var;" << be_nl;
+      *os << "using " << tdef->nested_type_name (scope, "_out")
+          << " = ::CORBA::WString_out;";
     }
 
   return 0;
@@ -421,13 +410,12 @@ be_visitor_typedef_ch::visit_string (be_string *node)
 int
 be_visitor_typedef_ch::visit_fixed (be_fixed *)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
-  be_typedef *tdef = this->ctx_->tdef ();
-  be_decl *scope = this->ctx_->scope ()->decl ();
+  TAO_OutStream * const os = this->ctx_->stream ();
+  be_typedef * const tdef = this->ctx_->tdef ();
+  be_decl * const scope = this->ctx_->scope ()->decl ();
 
   TAO_INSERT_COMMENT (os);
-  *os << "typedef ::ACE_CDR::Fixed "
-      << tdef->nested_type_name (scope) << ";";
+  *os << "using " << tdef->nested_type_name (scope) << " = ::ACE_CDR::Fixed;";
 
   return 0;
 }
@@ -435,10 +423,10 @@ be_visitor_typedef_ch::visit_fixed (be_fixed *)
 int
 be_visitor_typedef_ch::visit_sequence (be_sequence *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
-  be_typedef *tdef = this->ctx_->tdef ();
-  be_decl *scope = this->ctx_->scope ()->decl ();
-  be_type *bt = nullptr;
+  TAO_OutStream * const os = this->ctx_->stream ();
+  be_typedef * const tdef = this->ctx_->tdef ();
+  be_decl * const scope = this->ctx_->scope ()->decl ();
+  be_type *bt {};
 
   // Typedef of a typedef?
   if (this->ctx_->alias ())
@@ -467,13 +455,13 @@ be_visitor_typedef_ch::visit_sequence (be_sequence *node)
       TAO_INSERT_COMMENT (os);
 
       // Typedef the type.
-      *os << "typedef " << bt->nested_type_name (scope)
-          << " " << tdef->nested_type_name (scope) << ";" << be_nl;
+      *os << "using " << tdef->nested_type_name (scope) << " = "
+          << bt->nested_type_name (scope) << ";" << be_nl;
       // Typedef the _var and _out types.
-      *os << "typedef " << bt->nested_type_name (scope, "_var")
-          << " " << tdef->nested_type_name (scope, "_var") << ";" << be_nl;
-      *os << "typedef " << bt->nested_type_name (scope, "_out")
-          << " " << tdef->nested_type_name (scope, "_out") << ";";
+      *os << "using " << tdef->nested_type_name (scope, "_var") << " = "
+          << bt->nested_type_name (scope, "_var") << ";" << be_nl;
+      *os << "using " << tdef->nested_type_name (scope, "_out") << " = "
+          << bt->nested_type_name (scope, "_out") << ";";
     }
 
   return 0;
@@ -482,10 +470,10 @@ be_visitor_typedef_ch::visit_sequence (be_sequence *node)
 int
 be_visitor_typedef_ch::visit_map (be_map *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
-  be_typedef *tdef = this->ctx_->tdef ();
-  be_decl *scope = this->ctx_->scope ()->decl ();
-  be_type *bt = nullptr;
+  TAO_OutStream * const os = this->ctx_->stream ();
+  be_typedef * const tdef = this->ctx_->tdef ();
+  be_decl * const scope = this->ctx_->scope ()->decl ();
+  be_type *bt {};
 
   // Typedef of a typedef?
   if (this->ctx_->alias ())
@@ -514,13 +502,13 @@ be_visitor_typedef_ch::visit_map (be_map *node)
       TAO_INSERT_COMMENT (os);
 
       // Typedef the type.
-      *os << "typedef " << bt->nested_type_name (scope)
-          << " " << tdef->nested_type_name (scope) << ";" << be_nl;
+      *os << "using " << tdef->nested_type_name (scope) << " = "
+          << bt->nested_type_name (scope) << ";" << be_nl;
       // Typedef the _var and _out types.
-      *os << "typedef " << bt->nested_type_name (scope, "_var")
-          << " " << tdef->nested_type_name (scope, "_var") << ";" << be_nl;
-      *os << "typedef " << bt->nested_type_name (scope, "_out")
-          << " " << tdef->nested_type_name (scope, "_out") << ";";
+      *os << "using " << tdef->nested_type_name (scope, "_var") << " = "
+          << bt->nested_type_name (scope, "_var") << ";" << be_nl;
+      *os << "using " << tdef->nested_type_name (scope, "_out") << " = "
+          << bt->nested_type_name (scope, "_out") << ";";
     }
 
   return 0;
@@ -529,10 +517,10 @@ be_visitor_typedef_ch::visit_map (be_map *node)
 int
 be_visitor_typedef_ch::visit_structure (be_structure *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
-  be_typedef *tdef = this->ctx_->tdef ();
-  be_decl *scope = this->ctx_->scope ()->decl ();
-  be_type *bt = nullptr;
+  TAO_OutStream * const os = this->ctx_->stream ();
+  be_typedef * const tdef = this->ctx_->tdef ();
+  be_decl * const scope = this->ctx_->scope ()->decl ();
+  be_type *bt {};
 
   // Typedef of a typedef?
   if (this->ctx_->alias ())
@@ -560,13 +548,13 @@ be_visitor_typedef_ch::visit_structure (be_structure *node)
   TAO_INSERT_COMMENT (os);
 
   // Typedef the type.
-  *os << "typedef " << bt->nested_type_name (scope)
-      << " " << tdef->nested_type_name (scope) << ";" << be_nl;
+  *os << "using " << tdef->nested_type_name (scope) << " = "
+      << bt->nested_type_name (scope) << ";" << be_nl;
   // typedef the _var and _out types.
-  *os << "typedef " << bt->nested_type_name (scope, "_var")
-      << " " << tdef->nested_type_name (scope, "_var") << ";" << be_nl;
-  *os << "typedef " << bt->nested_type_name (scope, "_out")
-      << " " << tdef->nested_type_name (scope, "_out") << ";";
+  *os << "using " << tdef->nested_type_name (scope, "_var") << " = "
+      << bt->nested_type_name (scope, "_var") << ";" << be_nl;
+  *os << "using " << tdef->nested_type_name (scope, "_out") << " = "
+      << bt->nested_type_name (scope, "_out") << ";";
 
   return 0;
 }
@@ -574,10 +562,10 @@ be_visitor_typedef_ch::visit_structure (be_structure *node)
 int
 be_visitor_typedef_ch::visit_union (be_union *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
-  be_typedef *tdef = this->ctx_->tdef ();
-  be_decl *scope = this->ctx_->scope ()->decl ();
-  be_type *bt = nullptr;
+  TAO_OutStream * const os = this->ctx_->stream ();
+  be_typedef * const tdef = this->ctx_->tdef ();
+  be_decl * const scope = this->ctx_->scope ()->decl ();
+  be_type *bt {};
 
   // Typedef of a typedef?
   if (this->ctx_->alias ())
@@ -605,13 +593,13 @@ be_visitor_typedef_ch::visit_union (be_union *node)
   TAO_INSERT_COMMENT (os);
 
   // Typedef the type.
-  *os << "typedef " << bt->nested_type_name (scope)
-      << " " << tdef->nested_type_name (scope) << ";" << be_nl;
+  *os << "using " << tdef->nested_type_name (scope) << " = "
+      << bt->nested_type_name (scope) << ";" << be_nl;
   // Typedef the _var and _out types.
-  *os << "typedef " << bt->nested_type_name (scope, "_var")
-      << " " << tdef->nested_type_name (scope, "_var") << ";" << be_nl;
-  *os << "typedef " << bt->nested_type_name (scope, "_out")
-      << " " << tdef->nested_type_name (scope, "_out") << ";";
+  *os << "using " << tdef->nested_type_name (scope, "_var") << " = "
+      << bt->nested_type_name (scope, "_var") << ";" << be_nl;
+  *os << "using " << tdef->nested_type_name (scope, "_out") << " = "
+      << bt->nested_type_name (scope, "_out") << ";";
 
   return 0;
 }
@@ -619,10 +607,10 @@ be_visitor_typedef_ch::visit_union (be_union *node)
 int
 be_visitor_typedef_ch::visit_valuebox (be_valuebox *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
-  be_typedef *tdef = this->ctx_->tdef ();
-  be_decl *scope = this->ctx_->scope ()->decl ();
-  be_type *bt = nullptr;
+  TAO_OutStream * const os = this->ctx_->stream ();
+  be_typedef * const tdef = this->ctx_->tdef ();
+  be_decl * const scope = this->ctx_->scope ()->decl ();
+  be_type *bt {};
 
   // Typedef of a typedef?
   if (this->ctx_->alias ())
@@ -637,16 +625,16 @@ be_visitor_typedef_ch::visit_valuebox (be_valuebox *node)
   TAO_INSERT_COMMENT (os);
 
   // Typedef the object.
-  *os << "typedef " << bt->nested_type_name (scope) << " "
-      << tdef->nested_type_name (scope) << ";" << be_nl;
+  *os << "using " << tdef->nested_type_name (scope) << " = "
+      << bt->nested_type_name (scope) << ";" << be_nl;
 
   // Typedef the _var.
-  *os << "typedef " << bt->nested_type_name (scope, "_var")
-      << " " << tdef->nested_type_name (scope, "_var") << ";" << be_nl;
+  *os << "using " << tdef->nested_type_name (scope, "_var") << " = "
+      << bt->nested_type_name (scope, "_var") << ";" << be_nl;
 
   // typedef the _out
-  *os << "typedef " << bt->nested_type_name (scope, "_out")
-      << " " << tdef->nested_type_name (scope, "_out") << ";" << be_nl;
+  *os << "using " << tdef->nested_type_name (scope, "_out") << " = "
+      << bt->nested_type_name (scope, "_out") << ";" << be_nl;
 
   return 0;
 }
@@ -654,10 +642,10 @@ be_visitor_typedef_ch::visit_valuebox (be_valuebox *node)
 int
 be_visitor_typedef_ch::visit_valuetype (be_valuetype *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
-  be_typedef *tdef = this->ctx_->tdef ();
-  be_decl *scope = this->ctx_->scope ()->decl ();
-  be_type *bt = nullptr;
+  TAO_OutStream * const os = this->ctx_->stream ();
+  be_typedef * const tdef = this->ctx_->tdef ();
+  be_decl * const scope = this->ctx_->scope ()->decl ();
+  be_type *bt {};
 
   // Typedef of a typedef?
   if (this->ctx_->alias ())
@@ -672,16 +660,16 @@ be_visitor_typedef_ch::visit_valuetype (be_valuetype *node)
   TAO_INSERT_COMMENT (os);
 
   // Typedef the object.
-  *os << "typedef " << bt->nested_type_name (scope) << " "
-      << tdef->nested_type_name (scope) << ";" << be_nl;
+  *os << "using " << tdef->nested_type_name (scope) << " = "
+      << bt->nested_type_name (scope) << ";" << be_nl;
 
   // Typedef the _var.
-  *os << "typedef " << bt->nested_type_name (scope, "_var")
-      << " " << tdef->nested_type_name (scope, "_var") << ";" << be_nl;
+  *os << "using " << tdef->nested_type_name (scope, "_var") << " = "
+      << bt->nested_type_name (scope, "_var") << ";" << be_nl;
 
   // typedef the _out
-  *os << "typedef " << bt->nested_type_name (scope, "_out")
-      << " " << tdef->nested_type_name (scope, "_out") << ";" << be_nl;
+  *os << "using " << tdef->nested_type_name (scope, "_out") << " = "
+      << bt->nested_type_name (scope, "_out") << ";" << be_nl;
 
   return 0;
 }

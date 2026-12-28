@@ -4,12 +4,12 @@
 int
 Notifier_Handler::close ()
 {
-  if (this->notifier_ != 0)
+  if (this->notifier_ != nullptr)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "closing down Notifier_Handler\n"));
       CORBA::release (this->notifier_);
-      this->notifier_ = 0;
+      this->notifier_ = nullptr;
     }
 
   // shutdown the ORB.
@@ -35,7 +35,7 @@ Notifier_Handler::run ()
   return 0;
 }
 
-ACE_Reactor*
+ACE_Reactor *
 Notifier_Handler::reactor()
 {
   // @@ Please see if there's a way to get to the Reactor without
@@ -59,7 +59,6 @@ Notifier_Handler::notifier (Event_Comm::Notifier *notifier)
     }
 }
 
-// Init function.
 int
 Notifier_Handler::init (int argc,
                         ACE_TCHAR *argv[],
@@ -86,10 +85,12 @@ Notifier_Handler::init (int argc,
 
       // Initialization of the naming service.
       if (this->naming_client_.init (orb_.in ()) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P|%t) Unable to initialize "
-                           "the TAO_Naming_Client.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%P|%t) Unable to initialize "
+                             "the TAO_Naming_Client.\n"),
+                            -1);
+        }
 
       CosNaming::Name notifier_ref_name (1);
       notifier_ref_name.length (1);
@@ -99,13 +100,12 @@ Notifier_Handler::init (int argc,
       CORBA::Object_var notifier_obj =
        this->naming_client_->resolve (notifier_ref_name);
 
-
       // The CORBA::Object_var object is downcast to Notifier_var
       // using the <_narrow> method.
       this->notifier_ =
          Event_Comm::Notifier::_narrow (notifier_obj.in ());
   }
- catch (const CORBA::Exception& ex)
+ catch (CORBA::Exception const &ex)
    {
      ex._tao_print_exception ("Notifier_Handler::init\n");
      return -1;

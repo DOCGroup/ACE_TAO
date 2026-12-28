@@ -1,4 +1,3 @@
-
 #include "Stock_Factory_i.h"
 #include "orbsvcs/CosNamingC.h"
 #include "ace/streams.h"
@@ -56,8 +55,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                                         poa_manager.in (),
                                         supplier_admin.in ());
 
-    // ****************************************************************
-
     for (int j = 0; j != 1000; ++j) {
       for (int i = 1; i != argc; ++i) {
         try {
@@ -68,7 +65,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           CORBA::String_var full_name = stock->full_name ();
 
           // Get the price
-          CORBA::Double price = stock->price ();
+          CORBA::Double const price = stock->price ();
 
           Quoter::Modify_Stock_var modify_stock =
             Quoter::Modify_Stock::_narrow (stock.in ());
@@ -80,7 +77,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         }
         catch (Quoter::Invalid_Stock_Symbol &) {
           cerr << "Invalid stock symbol <"
-                    << argv[i] << ">" << endl;
+               << argv[i] << ">" << endl;
         }
         ACE_Time_Value tv (0, 500000);
         ACE_OS::sleep (tv);
@@ -93,7 +90,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     poa->destroy (true, true);
     orb->destroy ();
   }
-  catch (const CORBA::Exception &) {
+  catch (CORBA::Exception const &) {
     cerr << "CORBA exception raised!" << endl;
   }
   return 0;

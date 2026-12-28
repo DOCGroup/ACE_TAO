@@ -8,9 +8,9 @@
 class ACE_Svc_Export SYSVSema_Test : public Benchmark_Performance
 {
 public:
-  virtual int init (int, ACE_TCHAR *[]);
-  virtual int fini ();
-  virtual int svc ();
+  int init (int, ACE_TCHAR *[]) override;
+  int fini () override;
+  int svc () override;
 
 private:
   static ACE_SV_Semaphore_Simple *sema;
@@ -23,7 +23,7 @@ int
 SYSVSema_Test::init (int, ACE_TCHAR *[])
 {
 #if defined (ACE_HAS_SYSV_IPC)
-  ACE_NEW_RETURN (SYSVSema_Test::sema, ACE_SV_Semaphore_Simple ((key_t) 1234), -1);
+  ACE_NEW_RETURN (SYSVSema_Test::sema, ACE_SV_Semaphore_Simple (static_cast<key_t> (1234)), -1);
   return 0;
 #else
   ACE_ERROR_RETURN ((LM_ERROR, "SysV Semaphore not supported on this platform.\n"), -1);
@@ -40,14 +40,14 @@ SYSVSema_Test::fini ()
 int
 SYSVSema_Test::svc ()
 {
-  int ni      = this->thr_id ();
+  int const ni = this->thr_id ();
   synch_count = 2;
 
   while (!this->done ())
     {
       SYSVSema_Test::sema->acquire ();
-      performance_test_options.thr_work_count[ni]++;
-      buffer++;
+      ++performance_test_options.thr_work_count[ni];
+      ++buffer;
       SYSVSema_Test::sema->release ();
     }
 

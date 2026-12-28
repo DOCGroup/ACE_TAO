@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file ObjectKey_Table.h
- *
  *  @author Balachandran Natarajan <bala@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_OBJECTKEY_TABLE_H
 #define TAO_OBJECTKEY_TABLE_H
@@ -47,8 +42,8 @@ namespace TAO
   class TAO_Export Less_Than_ObjectKey
   {
   public:
-    bool operator () (const TAO::ObjectKey &lhs,
-                      const TAO::ObjectKey &rhs) const;
+    bool operator () (TAO::ObjectKey const &lhs,
+                      TAO::ObjectKey const &rhs) const;
   };
 
   /**
@@ -85,9 +80,11 @@ namespace TAO
   class TAO_Export ObjectKey_Table
   {
   public:
-    /// Default Constructor and destructor..
+    ObjectKey_Table (ObjectKey_Table const &) = delete;
+    ObjectKey_Table &operator= (ObjectKey_Table const &) = delete;
+    ObjectKey_Table (ObjectKey_Table &&) = delete;
+    ObjectKey_Table &operator= (ObjectKey_Table &&) = delete;
     ObjectKey_Table ();
-
     ~ObjectKey_Table ();
 
     /// Iterates and unbinds the contents of the table.
@@ -102,27 +99,24 @@ namespace TAO
      * new it is bounded to the table. Returns a 0 on success and a -1
      * on failure.
      */
-    int bind (const ObjectKey &key, Refcounted_ObjectKey *&key_new);
+    int bind (ObjectKey const &key, Refcounted_ObjectKey *&key_new);
 
     /// Unbind an ObjectKey from the table.
     int unbind (TAO::Refcounted_ObjectKey *&key);
 
   protected:
     /// Implementation for bind ().
-    int bind_i (const ObjectKey &key, Refcounted_ObjectKey *&key_new);
+    int bind_i (ObjectKey const &key, Refcounted_ObjectKey *&key_new);
 
     /// Implementation for unbind ().
     int unbind_i (Refcounted_ObjectKey *&key);
 
   private:
-    ObjectKey_Table (const ObjectKey_Table &) = delete;
-    ObjectKey_Table &operator= (const ObjectKey_Table &) = delete;
-
     /// Some useful typedefs.
-    typedef ACE_RB_Tree<TAO::ObjectKey,
-                        TAO::Refcounted_ObjectKey *,
-                        TAO::Less_Than_ObjectKey,
-                        ACE_Null_Mutex> TABLE;
+    using TABLE = ACE_RB_Tree<TAO::ObjectKey,
+                              TAO::Refcounted_ObjectKey *,
+                              TAO::Less_Than_ObjectKey,
+                              ACE_Null_Mutex>;
 
     /// Lock for the table.
     TAO_SYNCH_MUTEX lock_;

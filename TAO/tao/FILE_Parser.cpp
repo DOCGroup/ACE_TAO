@@ -1,4 +1,5 @@
 #include "tao/FILE_Parser.h"
+#include <cstring>
 
 #if (TAO_HAS_FILE_PARSER == 1)
 
@@ -16,33 +17,35 @@ static const char file_prefix[] = "file:";
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 bool
-TAO_FILE_Parser::match_prefix (const char *ior_string) const
+TAO_FILE_Parser::match_prefix (char const *ior_string) const
 {
-  return (ACE_OS::strncmp (ior_string,
-                           ::file_prefix,
-                           sizeof (::file_prefix) - 1) == 0);
+  return (std::strncmp (ior_string, ::file_prefix, sizeof (::file_prefix) - 1) == 0);
 }
 
 CORBA::Object_ptr
-TAO_FILE_Parser::parse_string (const char *ior, CORBA::ORB_ptr orb)
+TAO_FILE_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
 {
   // Skip the prefix, we know it is there because this method in only
   // called if <match_prefix> returns 1.
-  const char *filename =
+  char const *filename =
     ior + sizeof (::file_prefix)+1;
 
   FILE* file = ACE_OS::fopen (ACE_TEXT_CHAR_TO_TCHAR (filename),
                               ACE_TEXT("r"));
 
   if (file == nullptr)
+  {
     return CORBA::Object::_nil ();
+  }
 
   ACE_Read_Buffer reader (file, true);
 
   char* string = reader.read ();
 
   if (string == nullptr)
+  {
     return CORBA::Object::_nil ();
+  }
 
   CORBA::Object_ptr object = CORBA::Object::_nil ();
   try
@@ -59,7 +62,6 @@ TAO_FILE_Parser::parse_string (const char *ior, CORBA::ORB_ptr orb)
 
   return object;
 }
-
 
 ACE_STATIC_SVC_DEFINE (TAO_FILE_Parser,
                        ACE_TEXT ("FILE_Parser"),

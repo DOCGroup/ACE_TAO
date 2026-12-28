@@ -1,13 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    LOCK_SOCK_Acceptor.h
- *
+ *  @file LOCK_SOCK_Acceptor.h
  *  @author James Hu and Irfan Pyarali
  */
-//=============================================================================
-
 
 #ifndef ACE_LOCK_SOCK_ACCEPTOR_H
 #define ACE_LOCK_SOCK_ACCEPTOR_H
@@ -24,7 +18,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 /**
  * @class ACE_LOCK_SOCK_Acceptor
  *
- * @brief Specialize ACE_SOCK_Acceptor to lock around <accept>;
+ * @brief Specialize ACE_SOCK_Acceptor to lock around @c accept;
  *
  * This class is necessary since some OS platforms do not allow
  * multiple threads/processes to simultaneously call @c accept
@@ -36,10 +30,10 @@ template <class ACE_LOCK>
 class ACE_LOCK_SOCK_Acceptor : public ACE_SOCK_Acceptor
 {
 public:
-  /// Accept the connection under the control of the <ACE_LOCK>.
+  /// Accept the connection under the control of the @c ACE_LOCK.
   int accept (ACE_SOCK_Stream &new_stream,
-              ACE_Addr *remote_addr = 0,
-              ACE_Time_Value *timeout = 0,
+              ACE_Addr *remote_addr = nullptr,
+              ACE_Time_Value *timeout = nullptr,
               bool restart = true,
               bool reset_new_handle = false) const;
 

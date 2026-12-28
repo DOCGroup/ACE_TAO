@@ -1,4 +1,3 @@
-
 #ifndef CLIENT_LEAKS_CLIENT_TASK_H
 #define CLIENT_LEAKS_CLIENT_TASK_H
 #include /**/ "ace/pre.h"
@@ -14,15 +13,18 @@
 class Client_Task : public ACE_Task_Base
 {
 public:
-  /// Constructor
   Client_Task (Test::Process_Factory_ptr process_Factory,
                int iterations);
+  Client_Task (Client_Task const &) = delete;
+  Client_Task (Client_Task &&) = delete;
+  Client_Task &operator= (Client_Task const &) = delete;
+  Client_Task &operator= (Client_Task &&) = delete;
 
   /// Return the total number of successful calls
   int successful_calls () const;
 
   /// Thread entry point
-  int svc ();
+  int svc () override;
 
 private:
   /// Run one iteration of the test
@@ -39,7 +41,7 @@ private:
   int iterations_;
 
   /// At least some calls must be successful
-  int successful_calls_;
+  int successful_calls_ {};
 
   /// Implement the Monitor Object Pattern.
   TAO_SYNCH_MUTEX mutex_;

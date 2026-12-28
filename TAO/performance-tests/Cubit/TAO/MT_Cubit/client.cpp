@@ -44,7 +44,9 @@ switchHook (WIND_TCB *pOldTcb,    // pointer to old task's WIND_TCB.
   // We create the client threads with names starting with "@".
   char* name = ::taskName (::taskIdSelf ());
   if (name[0] == '@')
-    ++ctx;
+    {
+      ++ctx;
+    }
 
   if (ct < SWITCHES)
     {
@@ -59,8 +61,6 @@ switchHook (WIND_TCB *pOldTcb,    // pointer to old task's WIND_TCB.
   return 0;
 }
 #endif /* ACE_HAS_VXTHREADS */
-
-// Constructor.
 
 Client_i::Client_i ()
   : high_priority_client_ (0),
@@ -78,17 +78,17 @@ Client_i::Client_i ()
 {
 }
 
-// Destructor.
-
 Client_i::~Client_i ()
 {
   delete this->high_priority_client_;
-  if (this->low_priority_client_ != 0)
+  if (this->low_priority_client_ != nullptr)
     // Delete the low priority task array.
     for (u_int i = this->num_low_priority_;
          i > 0;
          i--)
+    {
       delete this->low_priority_client_[i - 1];
+    }
   delete [] this->low_priority_client_;
   delete this->util_thread_;
   delete this->ts_;
@@ -103,7 +103,9 @@ Client_i::init (int argc, ACE_TCHAR *argv[])
   int result;
   result = GLOBALS::instance ()->sched_fifo_init ();
   if (result == -1)
+  {
     return result;
+  }
   VX_VME_INIT;
   FORCE_ARGV (this->argc_,this->argv_);
   // Make sure we've got plenty of socket handles.  This call will use
@@ -120,11 +122,15 @@ Client_i::init (int argc, ACE_TCHAR *argv[])
        ++i)
     {
       if (ACE_OS::strcmp (this->argv_[i],ACE_TEXT("-r")) == 0)
-        this->ts_->thread_per_rate_ = 1;
+        {
+          this->ts_->thread_per_rate_ = 1;
+        }
       else if (ACE_OS::strcmp (this->argv_[i],ACE_TEXT("-t")) == 0
                && (i - 1 < this->argc_))
-        this->ts_->thread_count_ =
-          ACE_OS::atoi (this->argv_[i+1]);
+        {
+          this->ts_->thread_count_ =
+            ACE_OS::atoi (this->argv_[i+1]);
+        }
     }
   return 0;
 }
@@ -143,7 +149,9 @@ Client_i::run ()
         }
     }
   else
+  {
     this->do_thread_per_rate_test ();
+  }
 }
 
 #if defined (ACE_HAS_VXTHREADS)
@@ -204,7 +212,7 @@ Client_i::get_context_switches ()
 void
 Client_i::output_latency ()
 {
-  FILE *latency_file_handle = 0;
+  FILE *latency_file_handle {};
   char latency_file[BUFSIZ];
   char buffer[BUFSIZ];
 
@@ -235,7 +243,7 @@ Client_i::output_latency ()
         this->ts_->global_jitter_array_ [j]->begin ();
 
       u_int i = 0;
-      ACE_timer_t *latency = 0;
+      ACE_timer_t *latency {};
 
       for (iterator.first ();
            (i < (j == 0
@@ -264,15 +272,19 @@ Client_i::init_low_priority ()
 {
   ACE_Sched_Priority prev_priority = this->high_priority_;
   if (this->ts_->use_multiple_priority_ == 1)
-    this->low_priority_ =
-      this->priority_.get_low_priority (this->num_low_priority_,
-                                        prev_priority,
-                                        1);
+    {
+      this->low_priority_ =
+        this->priority_.get_low_priority (this->num_low_priority_,
+                                          prev_priority,
+                                          1);
+    }
   else
-    this->low_priority_ =
-      this->priority_.get_low_priority (this->num_low_priority_,
-                                        prev_priority,
-                                        0);
+    {
+      this->low_priority_ =
+        this->priority_.get_low_priority (this->num_low_priority_,
+                                          prev_priority,
+                                          0);
+    }
   this->num_priorities_ =
     this->priority_.number_of_priorities ();
   this->grain_ = this->priority_.grain ();
@@ -291,7 +303,9 @@ Client_i::calc_util_time ()
   for (u_int i = 0;
        i < NUM_UTIL_COMPUTATIONS;
        ++i)
-    this->util_thread_->computation ();
+    {
+      this->util_thread_->computation ();
+    }
 
   timer.stop ();
   this->util_task_duration_ = timer.get_elapsed () / NUM_UTIL_COMPUTATIONS;
@@ -336,11 +350,13 @@ Client_i::activate_high_client ()
       0,
       0,
       &t_name) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p; priority is %d\n",
-                       "activate failed",
-                       this->high_priority_),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p; priority is %d\n",
+                         "activate failed",
+                         this->high_priority_),
+                        -1);
+    }
   return 0;
 }
 
@@ -408,10 +424,12 @@ Client_i::activate_low_client ()
           0,                   // size_t stack_size[] = 0,
           0,
           &t_name) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "%p; priority is %d\n",
-                    "activate failed",
-                    this->low_priority_));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "%p; priority is %d\n",
+                      "activate failed",
+                      this->low_priority_));
+        }
 
       if (this->ts_->use_multiple_priority_ == 1)
         {
@@ -462,7 +480,9 @@ Client_i::activate_util_thread ()
         this->low_priority_);
     }
   else
+  {
     this->util_thread_->close ();
+  }
   return 0;
 }
 
@@ -594,16 +614,20 @@ Client_i::start_servant ()
        1,
        0,
        this->high_priority_) == -1)
-     ACE_ERROR ((LM_ERROR,
-                 "(%P|%t) %p\n",
-                 "\thigh_priority_task->activate failed"));
+     {
+       ACE_ERROR ((LM_ERROR,
+                   "(%P|%t) %p\n",
+                   "\thigh_priority_task->activate failed"));
+     }
 
    ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ready_mon, GLOBALS::instance ()->ready_mtx_,-1));
 
    // Wait on the condition variable till the high priority cubit_task
    // has finished argument processing.
    while (!GLOBALS::instance ()->ready_)
-     GLOBALS::instance ()->ready_cnd_.wait ();
+     {
+       GLOBALS::instance ()->ready_cnd_.wait ();
+     }
    // wait on the barrier till the servant writes its ior.
    GLOBALS::instance ()->barrier_->wait ();
 
@@ -627,7 +651,7 @@ Client_i::do_priority_inversion_test ()
               "(%P|%t) <<<<<<< starting test on %D\n"));
   GLOBALS::instance ()->num_of_objs = 1;
 
-  for (int j = 0; j < this->argc_; j++)
+  for (int j = 0; j < this->argc_; ++j)
     if (ACE_OS::strcmp (this->argv_[j], ACE_TEXT("-u")) == 0)
       {
         this->start_servant ();
@@ -636,24 +660,32 @@ Client_i::do_priority_inversion_test ()
   // Create and activate the high priority client.
   int result = this->activate_high_client ();
   if (result < 0)
+  {
     return result;
+  }
 
   ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ready_mon, this->ts_->ready_mtx_,-1));
 
   // Wait on the condition variable until the high priority thread
   // wakes us up.
   while (!this->ts_->ready_)
-    this->ts_->ready_cnd_.wait ();
+    {
+      this->ts_->ready_cnd_.wait ();
+    }
 
   result = this->activate_low_client ();
 
   if (result < 0)
+  {
     return result;
+  }
 
   // Activate the utilization thread if necessary.
   result = this->activate_util_thread ();
   if (result < 0)
+  {
     return result;
+  }
 
   // Wait for all the client threads to be initialized before going
   // any further.
@@ -729,8 +761,10 @@ Client_i::do_thread_per_rate_test ()
        1,
        1,
        priority) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "(%P|%t) errno = %p: activate failed\n"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%P|%t) errno = %p: activate failed\n"));
+    }
   // The high priority thread is parsing the arguments, so wait on the
   // condition variable until it wakes us up.
 
@@ -742,7 +776,9 @@ Client_i::do_thread_per_rate_test ()
   // Wait on the condition variable until the high priority thread
   // wakes us up.
   while (!this->ts_->ready_)
-    this->ts_->ready_cnd_.wait ();
+    {
+      this->ts_->ready_cnd_.wait ();
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "(%t) Argument parsing waiting done\n"));
@@ -759,8 +795,10 @@ Client_i::do_thread_per_rate_test ()
        1,
        1,
        priority) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "(%P|%t) errno = %p: activate failed\n"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%P|%t) errno = %p: activate failed\n"));
+    }
 
   priority = ACE_Sched_Params::previous_priority (ACE_SCHED_FIFO,
                                                   priority,
@@ -774,8 +812,10 @@ Client_i::do_thread_per_rate_test ()
        1,
        1,
        priority) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "(%P|%t) errno = %p: activate failed\n"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%P|%t) errno = %p: activate failed\n"));
+    }
 
   priority = ACE_Sched_Params::previous_priority (ACE_SCHED_FIFO,
                                                   priority,
@@ -789,8 +829,10 @@ Client_i::do_thread_per_rate_test ()
        1,
        1,
        priority) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "(%P|%t) errno = %p: activate failed\n"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%P|%t) errno = %p: activate failed\n"));
+    }
 
   // Wait for all the threads to exit.
   this->client_thread_manager_.wait ();
@@ -828,7 +870,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   int result = client.init (argc,argv);
 
   if (result < 0)
+  {
     return result;
+  }
 
   // Run the tests.
   client.run ();

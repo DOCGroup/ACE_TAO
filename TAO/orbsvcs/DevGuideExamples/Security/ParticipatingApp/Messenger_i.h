@@ -1,5 +1,3 @@
-/* -*- C++ -*-  */
-
 #ifndef MESSENGERI_H_
 #define MESSENGERI_H_
 
@@ -13,29 +11,24 @@
 
 #include "MessengerS.h"
 
-class  Messenger_i : public virtual POA_Messenger
+class Messenger_i : public virtual POA_Messenger
 {
 public:
-  Messenger_i (
-      CORBA::ORB_ptr orb,
-      SSLIOP::Current_ptr ssliop_current
-    );
+  Messenger_i (CORBA::ORB_ptr orb, SSLIOP::Current_ptr ssliop_current);
+  ~Messenger_i () override = default;
 
-  virtual ~Messenger_i ();
+  Messenger_i (Messenger_i const &) = delete;
+  Messenger_i (Messenger_i &&) = delete;
+  Messenger_i &operator= (Messenger_i const &) = delete;
+  Messenger_i &operator= (Messenger_i &&) = delete;
 
-   virtual CORBA::Boolean send_message (
-     const char * user_name,
-     const char * subject,
-     char *& message
-    );
+  CORBA::Boolean send_message (char const *user_name, char const *subject, char *&message) override;
 
-  virtual void shutdown (
-        const char * user_name
-    );
+  void shutdown (char const * user_name) override;
 
 protected:
   CORBA::ORB_var orb_;
   SSLIOP::Current_var ssliop_current_;
 };
 
-#endif /* MESSENGERI_H_  */
+#endif /* MESSENGERI_H_ */

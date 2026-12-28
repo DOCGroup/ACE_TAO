@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/PortableGroup/PG_FactoryRegistry.h"
 
@@ -39,15 +38,14 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       ));                             \
   return /* value goes here */
 
-TAO::PG_FactoryRegistry::PG_FactoryRegistry (const char * name)
-  : identity_(name)
-  , orb_ (0)
-  , poa_ (0)
-  , object_id_ (0)
-  , this_obj_ (0)
-  , ior_output_file_(0)
+TAO::PG_FactoryRegistry::PG_FactoryRegistry (char const *name)
+  : identity_ (name)
+  , orb_ (nullptr)
+  , poa_ (nullptr)
+  , object_id_ (nullptr)
+  , this_obj_ (nullptr)
   , ns_name_("")
-  , naming_context_(0)
+  , naming_context_ (nullptr)
   , this_name_(1)
   , quit_on_idle_(0)
   , quit_state_(LIVE)
@@ -55,17 +53,15 @@ TAO::PG_FactoryRegistry::PG_FactoryRegistry (const char * name)
 {
 }
 
-TAO::PG_FactoryRegistry::~PG_FactoryRegistry ()
-{
-}
+TAO::PG_FactoryRegistry::~PG_FactoryRegistry () = default;
 
 //////////////////////////////////////////////////////
 // PG_FactoryRegistry public, non-CORBA methods
 
-int TAO::PG_FactoryRegistry::parse_args (int argc, ACE_TCHAR * argv[])
+int TAO::PG_FactoryRegistry::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:n:q"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
   {
@@ -105,7 +101,7 @@ int TAO::PG_FactoryRegistry::parse_args (int argc, ACE_TCHAR * argv[])
   return 0;
 }
 
-const char * TAO::PG_FactoryRegistry::identity () const
+char const *TAO::PG_FactoryRegistry::identity () const
 {
   return this->identity_.c_str();
 }
@@ -115,10 +111,10 @@ void TAO::PG_FactoryRegistry::_remove_ref ()
   this->quit_state_ = GONE;
 }
 
-int TAO::PG_FactoryRegistry::idle (int & result)
+int TAO::PG_FactoryRegistry::idle (int &result)
 {
   result = 0;
-  int quit = 0;
+  int quit {};
   if (this->quit_state_ == GONE)
   {
     if (linger_ < 2)
@@ -133,13 +129,12 @@ int TAO::PG_FactoryRegistry::idle (int & result)
   return quit;
 }
 
-
 int TAO::PG_FactoryRegistry::fini ()
 {
-  if (this->ior_output_file_ != 0)
+  if (this->ior_output_file_ != nullptr)
   {
     ACE_OS::unlink (this->ior_output_file_);
-    this->ior_output_file_ = 0;
+    this->ior_output_file_ = nullptr;
   }
   if (this->ns_name_.length () != 0)
   {
@@ -148,7 +143,6 @@ int TAO::PG_FactoryRegistry::fini ()
   }
   return 0;
 }
-
 
 void TAO::PG_FactoryRegistry::init (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa)
 {
@@ -172,7 +166,7 @@ void TAO::PG_FactoryRegistry::init (CORBA::ORB_ptr orb, PortableServer::POA_ptr 
 
 int TAO::PG_FactoryRegistry::init (CORBA::ORB_ptr orb)
 {
-  int result = 0;
+  int result {};
 
   this->orb_ = CORBA::ORB::_duplicate (orb);
 
@@ -181,14 +175,15 @@ int TAO::PG_FactoryRegistry::init (CORBA::ORB_ptr orb)
     this->orb_->resolve_initial_references (TAO_OBJID_ROOTPOA);
 
   if (CORBA::is_nil (poa_object.in ()))
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
-                      -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
+                            -1);
+    }
 
   // Get the POA object.
   this->poa_ =
     PortableServer::POA::_narrow (poa_object.in ());
-
 
   if (CORBA::is_nil (this->poa_.in()))
   {
@@ -209,11 +204,10 @@ int TAO::PG_FactoryRegistry::init (CORBA::ORB_ptr orb)
   this->this_obj_ =
     this->poa_->id_to_reference (object_id_.in ());
 
-
   // and create a ior string
   this->ior_ = this->orb_->object_to_string (this->this_obj_.in ());
 
-  if (this->ior_output_file_ != 0)
+  if (this->ior_output_file_ != nullptr)
   {
     this->identity_ = "file:";
     this->identity_ += ACE_TEXT_ALWAYS_CHAR(this->ior_output_file_);
@@ -247,13 +241,11 @@ int TAO::PG_FactoryRegistry::init (CORBA::ORB_ptr orb)
   return result;
 }
 
-
 ::PortableGroup::FactoryRegistry_ptr TAO::PG_FactoryRegistry::reference()
 {
   // narrow and duplicate
   return ::PortableGroup::FactoryRegistry::_narrow(this->this_obj_.in ());
 }
-
 
 //////////////////////////////////////////
 // PG_FactoryRegistry CORBA methods
@@ -270,18 +262,18 @@ int TAO::PG_FactoryRegistry::init (CORBA::ORB_ptr orb)
 */
 
 TAO::PG_FactoryRegistry::RoleInfo::RoleInfo(size_t estimated_number_entries)
-  : infos_(static_cast<CORBA::ULong> (estimated_number_entries))
+  : infos_ (static_cast<CORBA::ULong> (estimated_number_entries))
 {
 }
 
 void TAO::PG_FactoryRegistry::register_factory (
-    const char * role,
-    const char * type_id,
-    const PortableGroup::FactoryInfo & factory_info)
+    char const *role,
+    char const *type_id,
+    PortableGroup::FactoryInfo const &factory_info)
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::register_factory);
 
-  RoleInfo * role_info = 0;
+  RoleInfo * role_info {};
   std::unique_ptr<RoleInfo> safe_entry;
   if (this->registry_.find(role, role_info) != 0)
     {
@@ -308,7 +300,7 @@ void TAO::PG_FactoryRegistry::register_factory (
     }
 
   PortableGroup::FactoryInfos & infos = role_info->infos_;
-  CORBA::ULong length = infos.length();
+  CORBA::ULong const length = infos.length();
   for (CORBA::ULong nInfo = 0u; nInfo < length; ++nInfo)
     {
       PortableGroup::FactoryInfo & info = infos[nInfo];
@@ -317,7 +309,7 @@ void TAO::PG_FactoryRegistry::register_factory (
           ORBSVCS_ERROR(( LM_ERROR,
                       "%s: Attempt to register duplicate location %s for role: %s\n" ,
                       this->identity_.c_str(),
-                      static_cast<const char *> (info.the_location[0].id),
+                      static_cast<char const *> (info.the_location[0].id),
           role));
       throw PortableGroup::MemberAlreadyPresent();
     }
@@ -326,7 +318,7 @@ void TAO::PG_FactoryRegistry::register_factory (
   infos.length(length + 1);
   infos[length] = factory_info;
 
-  if (safe_entry.get() != 0)
+  if (safe_entry.get() != nullptr)
   {
     this->registry_.bind(role, safe_entry.release());
   }
@@ -336,24 +328,22 @@ void TAO::PG_FactoryRegistry::register_factory (
       this->identity_.c_str(),
       static_cast<int> (length + 1),
       role,
-      static_cast<const char *> (factory_info.the_location[0].id)
+      static_cast<char const *> (factory_info.the_location[0].id)
     ));
 
   METHOD_RETURN(TAO::PG_FactoryRegistry::register_factory);
 }
 
-void TAO::PG_FactoryRegistry::unregister_factory (
-    const char * role,
-    const PortableGroup::Location & location)
+void TAO::PG_FactoryRegistry::unregister_factory (char const *role, PortableGroup::Location const &location)
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::unregister_factory);
 
-  RoleInfo * role_info = 0;
+  RoleInfo * role_info {};
   if (this->registry_.find(role, role_info) == 0)
   {
     PortableGroup::FactoryInfos & infos = role_info->infos_;
-    int found = 0;
-    CORBA::ULong length = infos.length();
+    int found {};
+    CORBA::ULong const length = infos.length();
     for (CORBA::ULong nInfo = 0u; !found && nInfo < length; ++nInfo)
     {
       PortableGroup::FactoryInfo & info = infos[nInfo];
@@ -365,7 +355,7 @@ void TAO::PG_FactoryRegistry::unregister_factory (
           "%s: Unregistering  factory %s@%s\n",
             this->identity_.c_str(),
             role,
-            static_cast<const char *> (location[0].id)
+            static_cast<char const *> (location[0].id)
           ));
         if (length > 1)
         {
@@ -430,13 +420,11 @@ void TAO::PG_FactoryRegistry::unregister_factory (
   METHOD_RETURN(TAO::PG_FactoryRegistry::unregister_factory);
 }
 
-void TAO::PG_FactoryRegistry::unregister_factory_by_role (
-    const char * role
-  )
+void TAO::PG_FactoryRegistry::unregister_factory_by_role (char const *role)
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::unregister_factory_by_role);
 
-  RoleInfo * role_info = 0;
+  RoleInfo * role_info {};
   if (this->registry_.unbind(role, role_info) == 0)
   {
     ORBSVCS_DEBUG(( LM_DEBUG,
@@ -475,8 +463,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_role (
   METHOD_RETURN(TAO::PG_FactoryRegistry::unregister_factory_by_role);
 }
 
-void TAO::PG_FactoryRegistry::unregister_factory_by_location (
-    const PortableGroup::Location & location)
+void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Location const &location)
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::unregister_factory_by_location);
 
@@ -496,8 +483,8 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (
     PortableGroup::FactoryInfos & infos = role_info->infos_;
     // ORBSVCS_ERROR((LM_INFO,  "unregister_factory_by_location: Checking role %s\n", role.c_str()  ));
 
-    int found = 0;
-    CORBA::ULong length = infos.length();
+    int found {};
+    CORBA::ULong const length = infos.length();
     for (CORBA::ULong nInfo = 0u; !found && nInfo < length; ++nInfo)
     {
       PortableGroup::FactoryInfo & info = infos[nInfo];
@@ -508,7 +495,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (
           this->identity_.c_str(),
           static_cast<int> (nInfo),
           role.c_str(),
-          static_cast<const char *> (location[0].id)
+          static_cast<char const *> (location[0].id)
           ));
         found = 1;
         if (length > 1)
@@ -547,14 +534,14 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (
 
   // now remove any roles that became empty
 
-  for (size_t nRole = 0; nRole < emptyRoles.size(); ++nRole)
+  for (size_t nRole {}; nRole < emptyRoles.size(); ++nRole)
   {
     ORBSVCS_ERROR((LM_INFO,
       "%s: Remove role %s\n",
       this->identity_.c_str(),
       emptyRoles[nRole].c_str()
       ));
-    RoleInfo * role_info;
+    RoleInfo *role_info {};
     if (this->registry_.unbind(emptyRoles[nRole], role_info) == 0)
     {
       delete role_info;
@@ -586,18 +573,17 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (
 }
 
 ::PortableGroup::FactoryInfos * TAO::PG_FactoryRegistry::list_factories_by_role (
-    const char * role,
+    char const *role,
     CORBA::String_out type_id)
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::list_factories_by_role);
 
   // allocate stucture to be returned.
-  PortableGroup::FactoryInfos_var result = 0;
+  PortableGroup::FactoryInfos_var result = nullptr;
   ACE_NEW_THROW_EX (result, ::PortableGroup::FactoryInfos(),
     CORBA::NO_MEMORY (TAO::VMCID, CORBA::COMPLETED_NO));
 
-
-  RoleInfo * role_info = 0;
+  RoleInfo * role_info {};
   if (this->registry_.find(role, role_info) == 0)
   {
     type_id =  CORBA::string_dup(role_info->type_id_.c_str());
@@ -616,8 +602,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (
 }
 
 ::PortableGroup::FactoryInfos * TAO::PG_FactoryRegistry::list_factories_by_location (
-    const PortableGroup::Location & location
-  )
+    PortableGroup::Location const &location)
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::list_factories_by_location);
   ::PortableGroup::FactoryInfos_var result;
@@ -627,8 +612,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (
       static_cast<CORBA::ULong> (this->registry_.current_size())),
     CORBA::NO_MEMORY (TAO::VMCID, CORBA::COMPLETED_NO));
 
-
-  size_t result_length = 0;
+  size_t result_length {};
 
   // iterate through the registery
   for (RegistryType_Iterator it = this->registry_.begin();
@@ -640,8 +624,8 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (
 
     PortableGroup::FactoryInfos & found_infos = role_info->infos_;
     // iterate through the entry for this type
-    int found = 0;
-    CORBA::ULong length = found_infos.length();
+    int found {};
+    CORBA::ULong const length = found_infos.length();
     for (CORBA::ULong nInfo = 0u; !found && nInfo < length; ++nInfo)
     {
       PortableGroup::FactoryInfo & info = found_infos[nInfo];
@@ -661,10 +645,10 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (
 //////////////////////////////
 // Implementation methods
 
-int TAO::PG_FactoryRegistry::write_ior_file(const ACE_TCHAR * outputFile, const char * ior)
+int TAO::PG_FactoryRegistry::write_ior_file (ACE_TCHAR const *outputFile, char const *ior)
 {
   int result = -1;
-  FILE* out = ACE_OS::fopen (outputFile, "w");
+  FILE * const out = ACE_OS::fopen (outputFile, "w");
   if (out)
   {
     ACE_OS::fprintf (out, "%s", ior);

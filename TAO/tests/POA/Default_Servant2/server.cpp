@@ -1,16 +1,11 @@
-
-//=============================================================================
 /**
- *  @file      server.cpp
- *
- *    A server program for the File IDL module
- *
+ *  @file server.cpp
+ *    @brief A server program for the File IDL module
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "File_i.h"
+#include <memory>
 #include "tao/debug.h"
 #include "ace/streams.h"
 #include "ace/Get_Opt.h"
@@ -57,9 +52,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Initialize the ORB
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      int result = parse_args (argc, argv);
+      int const result = parse_args (argc, argv);
       if (result != 0)
+      {
         return result;
+      }
 
       // Obtain the RootPOA.
       CORBA::Object_var obj =
@@ -93,7 +90,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[4] =
         root_poa->create_id_uniqueness_policy (PortableServer::MULTIPLE_ID);
 
-      ACE_CString name = "firstPOA";
+      ACE_CString const name = "firstPOA";
       PortableServer::POA_var first_poa = root_poa->create_POA (name.c_str (),
                                                                 poa_manager.in (),
                                                                 policies);
@@ -102,7 +99,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
            i < policies.length ();
            ++i)
         {
-          CORBA::Policy_ptr policy = policies[i];
+          CORBA::Policy_ptr const policy = policies[i];
           policy->destroy ();
         }
 
@@ -125,14 +122,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "%C\n",
                   file_system_ior.in ()));
 
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file %s for writing IOR",
-                           ior_output_file),
-                          -1);
-      ACE_OS::fprintf (output_file, "%s", file_system_ior.in ());
-      ACE_OS::fclose (output_file);
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        if (!output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file %s for writing IOR", ior_output_file), -1);
+          }
+        ACE_OS::fprintf (output_file.get (), "%s", file_system_ior.in ());
+      }
 
       // set the state of the poa_manager to active i.e ready to process requests
       poa_manager->activate ();
@@ -142,7 +140,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("EXCEPTION CAUGHT");
       return -1;

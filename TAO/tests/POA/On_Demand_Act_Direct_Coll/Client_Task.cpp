@@ -1,29 +1,29 @@
 #include "Client_Task.h"
+#include <cstring>
 #include "testC.h"
 
-Client_Task::Client_Task (const ACE_TCHAR *ior,
+Client_Task::Client_Task (ACE_TCHAR const *ior,
                           CORBA::ORB_ptr corb,
                           ACE_Thread_Manager *thr_mgr,
                           CORBA::Boolean except)
   : ACE_Task_Base (thr_mgr)
-    , input_ (ior)
-    , corb_ (CORBA::ORB::_duplicate (corb))
-    , except_ (except)
+  , input_ (ior)
+  , corb_ (CORBA::ORB::_duplicate (corb))
+  , except_ (except)
 {
 }
 
 int
 Client_Task::svc ()
 {
-  int status = 0;
+  int status {};
   try
     {
       // Get an object reference from the argument string.
-      CORBA::Object_var tmp =
-        this->corb_->string_to_object (input_);
+      CORBA::Object_var const tmp = this->corb_->string_to_object (input_);
 
       // Try to narrow the object reference to a test reference.
-      test_var test = test::_narrow (tmp.in ());
+      test_var const test = test::_narrow (tmp.in ());
       if (CORBA::is_nil (test.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
@@ -32,16 +32,13 @@ Client_Task::svc ()
                                1);
          }
 
-      CORBA::String_var ior =
-        this->corb_->object_to_string (test.in ());
+      CORBA::String_var const ior = this->corb_->object_to_string (test.in ());
 
-      ACE_DEBUG ((LM_DEBUG,
-                   "\nConnecting to: %C\n\n",
-                   ior.in ()));
+      ACE_DEBUG ((LM_DEBUG, "\nConnecting to: %C\n\n", ior.in ()));
       try
         {
-           CORBA::String_var the_string = test->get_string ();
-          if (ACE_OS::strcmp (the_string.in (), "Hello there!") != 0)
+          CORBA::String_var const the_string = test->get_string ();
+          if (std::strcmp (the_string.in (), "Hello there!") != 0)
              {
                ACE_ERROR ((LM_ERROR, "(%P|%t) - Error, incorrect string returned <%C>\n",
                the_string.in ()));
@@ -72,7 +69,7 @@ Client_Task::svc ()
            return 1;
          }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       status = 1;

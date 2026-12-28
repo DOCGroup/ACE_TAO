@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    ArrayDef_i.h
- *
- *  ArrayDef servant class.
- *
+ *  @file ArrayDef_i.h
+ *  @brief ArrayDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_ARRAYDEF_I_H
 #define TAO_ARRAYDEF_I_H
@@ -37,23 +31,21 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IFRService_Export TAO_ArrayDef_i : public virtual TAO_IDLType_i
 {
 public:
-  /// Constructor
-  TAO_ArrayDef_i (TAO_Repository_i *repo);
+  explicit TAO_ArrayDef_i (TAO_Repository_i *repo);
 
-  /// Destructor
-  virtual ~TAO_ArrayDef_i ();
+  ~TAO_ArrayDef_i () override;
 
   /// Return our definition kind.
-  virtual CORBA::DefinitionKind def_kind ();
+  CORBA::DefinitionKind def_kind () override;
 
   /// Remove the repository entry.
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual void destroy_i ();
+  void destroy_i () override;
 
-  virtual CORBA::TypeCode_ptr type ();
+  CORBA::TypeCode_ptr type () override;
 
-  virtual CORBA::TypeCode_ptr type_i ();
+  CORBA::TypeCode_ptr type_i () override;
 
   virtual CORBA::ULong length ();
 

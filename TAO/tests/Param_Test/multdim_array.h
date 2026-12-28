@@ -1,27 +1,18 @@
-
-//=============================================================================
 /**
- *  @file    multdim_array.h
- *
- *   Tests multi dimensional array
- *
+ *  @file multdim_array.h
+ *   @brief Tests multi dimensional array
  *  @author Bala
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_MULTDIM_ARRAY_H
 #define PARAM_TEST_MULTDIM_ARRAY_H
 
 #include "param_testC.h"
 
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
-//                        test fixed size multidimensional arrays
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+/// test fixed size multidimensional arrays
 class Test_Multdim_Array
 {
 public:
-  /// ctor
   Test_Multdim_Array ();
 
   /// dtor
@@ -31,7 +22,7 @@ public:
   int run_sii_test (Param_Test_ptr objref);
 
   /// return operation name
-  const char *opname () const;
+  char const *opname () const;
 
   /// set values for parameters
   int init_parameters (Param_Test_ptr objref);

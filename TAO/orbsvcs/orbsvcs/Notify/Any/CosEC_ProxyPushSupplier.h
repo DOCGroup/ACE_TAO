@@ -1,7 +1,5 @@
-/* -*- C++ -*- */
 /**
  *  @file CosEC_ProxyPushSupplier.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -41,27 +39,29 @@ class TAO_Notify_Serv_Export TAO_Notify_CosEC_ProxyPushSupplier
   : public virtual TAO_Notify_ProxySupplier_T <POA_CosEventChannelAdmin::ProxyPushSupplier>
 {
   friend class TAO_Notify_Builder;
+
 public:
-  /// Constructor
   TAO_Notify_CosEC_ProxyPushSupplier ();
+  ~TAO_Notify_CosEC_ProxyPushSupplier () override;
+  TAO_Notify_CosEC_ProxyPushSupplier (TAO_Notify_CosEC_ProxyPushSupplier const &) = delete;
+  TAO_Notify_CosEC_ProxyPushSupplier (TAO_Notify_CosEC_ProxyPushSupplier &&) = delete;
+  TAO_Notify_CosEC_ProxyPushSupplier &operator= (TAO_Notify_CosEC_ProxyPushSupplier const &) = delete;
+  TAO_Notify_CosEC_ProxyPushSupplier &operator= (TAO_Notify_CosEC_ProxyPushSupplier &&) = delete;
 
-  /// Destructor
-  virtual ~TAO_Notify_CosEC_ProxyPushSupplier ();
-
-  virtual const char * get_proxy_type_name () const;
+  char const * get_proxy_type_name () const override;
 
   // = Interface methods
-  virtual void connect_push_consumer (
-    CosEventComm::PushConsumer_ptr push_consumer);
+  void connect_push_consumer (
+    CosEventComm::PushConsumer_ptr push_consumer) override;
 
-  virtual void disconnect_push_supplier ();
+  void disconnect_push_supplier () override;
 
-  virtual void validate ();
-  virtual void configure(TAO_Notify_ConsumerAdmin & admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);
+  void validate () override;
+  virtual void configure (TAO_Notify_ConsumerAdmin &admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);
 
 private:
   /// Release
-  virtual void release ();
+  void release () override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

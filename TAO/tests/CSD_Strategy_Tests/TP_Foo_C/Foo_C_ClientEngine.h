@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Foo_C_ClientEngine.h
- *
+ *  @file Foo_C_ClientEngine.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
 
 #ifndef FOO_C_CLIENT_ENGINE_H
 #define FOO_C_CLIENT_ENGINE_H
@@ -17,11 +14,14 @@
 class CSD_TP_Foo_C_Export Foo_C_ClientEngine : public ClientEngine
 {
 public:
-  Foo_C_ClientEngine(Foo_C_ptr obj,
-                      unsigned  client_id);
-  virtual ~Foo_C_ClientEngine();
+  Foo_C_ClientEngine(Foo_C_ptr obj, unsigned  client_id);
+  ~Foo_C_ClientEngine() override;
+  Foo_C_ClientEngine (Foo_C_ClientEngine const &) = delete;
+  Foo_C_ClientEngine (Foo_C_ClientEngine &&) = delete;
+  Foo_C_ClientEngine & operator= (Foo_C_ClientEngine const &) = delete;
+  Foo_C_ClientEngine & operator= (Foo_C_ClientEngine &&) = delete;
 
-  virtual bool execute();
+  bool execute() override;
 
   static void expected_results(Foo_C_Statistics& stats);
 

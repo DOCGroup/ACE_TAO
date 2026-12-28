@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   ProxySupplierStateWorker.h
- *
+ *  @file ProxySupplierStateWorker.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 
 #ifndef PROXYSUPPLIERSTATEWORKER_H
 #define PROXYSUPPLIERSTATEWORKER_H
@@ -26,12 +21,17 @@ class ProxySupplierStateWorker
 {
 public:
   ProxySupplierStateWorker(FtRtecEventChannelAdmin::ProxySupplierStates& states);
-  ~ProxySupplierStateWorker();
+  ~ProxySupplierStateWorker() override = default;
 
-  virtual void set_size(size_t size);
-  virtual void work(TAO_EC_ProxyPushSupplier* object);
+  ProxySupplierStateWorker(ProxySupplierStateWorker const&) = delete;
+  ProxySupplierStateWorker(ProxySupplierStateWorker&&) = delete;
+  ProxySupplierStateWorker& operator=(ProxySupplierStateWorker const&) = delete;
+  ProxySupplierStateWorker& operator=(ProxySupplierStateWorker&&) = delete;
+
+  void set_size(size_t size) override;
+  void work(TAO_EC_ProxyPushSupplier* object) override;
 private:
-  int index_;
+  int index_ {};
   FtRtecEventChannelAdmin::ProxySupplierStates& supplierStates_;
 };
 

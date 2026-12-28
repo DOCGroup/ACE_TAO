@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-// =================================================================
 /**
  * @file Codeset.cpp
- *
  * @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-// =================================================================
 
 #include "tao/Codeset/Codeset.h"
 #include "tao/Codeset/Codeset_Manager_Factory.h"
@@ -20,7 +15,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 int
 TAO_Codeset_Initializer::init ()
 {
-  int result = 0;
+  int result {};
 
   result += ACE_Service_Config::process_directive (ace_svc_desc_TAO_UTF8_Latin1_Factory);
 
@@ -28,7 +23,7 @@ TAO_Codeset_Initializer::init ()
 
   TAO_Codeset_Manager_Factory *cmf = ACE_Dynamic_Service<TAO_Codeset_Manager_Factory>::instance("TAO_Codeset");
 
-  if (cmf != 0)
+  if (cmf != nullptr)
     {
       return result;
     }

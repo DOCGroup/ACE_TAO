@@ -1,7 +1,6 @@
-// -*- C++ -*-
-
 #include "ACEXML/common/Transcode.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/Truncate.h"
 
 int
@@ -11,13 +10,17 @@ ACEXML_Transcoder::utf162utf8 (ACEXML_UTF16 src,
 {
   // Check for valid argument first...
 
-  if (dst == 0)
+  if (dst == nullptr)
+  {
     return ACEXML_INVALID_ARGS;
+  }
 
   if (src < 0x80)
     {
       if (len < 1)
+      {
         return ACEXML_DESTINATION_TOO_SHORT;
+      }
 
       *dst = static_cast<ACEXML_UTF8> (src);
       return 1;
@@ -25,7 +28,9 @@ ACEXML_Transcoder::utf162utf8 (ACEXML_UTF16 src,
   else if (src < 0x800)
     {
       if (len < 2)
+      {
         return ACEXML_DESTINATION_TOO_SHORT;
+      }
 
       *dst = 0xc0 | (static_cast<ACEXML_UTF8> (src) / 0x40);
       *(dst+1) = 0x80 | (static_cast<ACEXML_UTF8> (src) % 0x40);
@@ -34,11 +39,15 @@ ACEXML_Transcoder::utf162utf8 (ACEXML_UTF16 src,
   else
     {
       if (len < 3)
+      {
         return ACEXML_DESTINATION_TOO_SHORT;
+      }
 
       // Surrogates (0xD800 - 0xDFFF) are not valid unicode values
       if (src >= 0xD800 && src < 0xE000)
+      {
         return ACEXML_IS_SURROGATE;
+      }
 
       *dst = static_cast<ACEXML_UTF8> (0xe0 | (src / 0x1000));
       *(dst+1) = static_cast<ACEXML_UTF8> (0x80 | (src % 0x1000 / 0x40));
@@ -54,18 +63,20 @@ ACEXML_Transcoder::ucs42utf8 (ACEXML_UCS4 src,
 {
   if (src < 0x10000)
     {
-      int retv = ACEXML_Transcoder::utf162utf8
-                 (static_cast<ACEXML_UTF16> (src),
-                  dst, len);
+      int const retv = ACEXML_Transcoder::utf162utf8 (static_cast<ACEXML_UTF16> (src), dst, len);
       return (retv == ACEXML_IS_SURROGATE ? ACEXML_NON_UNICODE : retv);
     }
   else if (src >= 0x100000 && src < 0x110000)
     {
       if (len < 4)
+      {
         return ACEXML_DESTINATION_TOO_SHORT;
+      }
 
-      if (dst == 0)
+      if (dst == nullptr)
+      {
         return ACEXML_INVALID_ARGS;
+      }
 
       *dst = static_cast<ACEXML_UTF8> (0xf0 | (src / 0x40000));
       *(dst+1) = static_cast<ACEXML_UTF8> (0x80 | (src % 0x40000 / 0x1000));
@@ -76,22 +87,27 @@ ACEXML_Transcoder::ucs42utf8 (ACEXML_UCS4 src,
   return ACEXML_NON_UNICODE;
 }
 
-
 int
 ACEXML_Transcoder::ucs42utf16 (ACEXML_UCS4 src,
                                ACEXML_UTF16 *dst,
                                size_t len)
 {
-  if (dst == 0)
+  if (dst == nullptr)
+  {
     return ACEXML_INVALID_ARGS;
+  }
 
   if (src < 0x10000)
     {
       if (len < 1)
+      {
         return ACEXML_DESTINATION_TOO_SHORT;
+      }
 
       if (src >= 0xD800 && src < 0xE000)
-        return ACEXML_NON_UNICODE;     // Surrogates are not valid unicode value
+        {
+          return ACEXML_NON_UNICODE;     // Surrogates are not valid unicode value
+        }
 
       *dst = static_cast<ACEXML_UTF16> (src);
       return 1;
@@ -100,7 +116,9 @@ ACEXML_Transcoder::ucs42utf16 (ACEXML_UCS4 src,
     // Scalar values are encoded into surrogates
     {
       if (len < 2)
+      {
         return ACEXML_DESTINATION_TOO_SHORT;
+      }
 
       *dst = 0xD800 | (static_cast<ACEXML_UTF16> (src) / 0x400);
       *(dst+1) = 0xDC00 | (static_cast<ACEXML_UTF16> (src) % 0x400);
@@ -119,12 +137,14 @@ ACEXML_Transcoder::surrogate2utf8 (ACEXML_UTF16 high,
   if (len < 3)
     return ACEXML_DESTINATION_TOO_SHORT;
 
-  if (dst == 0 ||
+  if (dst == nullptr ||
       (high >= 0xD800 && high < 0xDC00) ||
       (low >= 0xDC00 && low < 0xE000))
+  {
     return ACEXML_INVALID_ARGS;
+  }
 
-  ACEXML_UCS4 src = (high - 0xD800) * 0x400 + (low - 0xDC00) + 0x10000;
+  ACEXML_UCS4 const src = (high - 0xD800) * 0x400 + (low - 0xDC00) + 0x10000;
   *dst = static_cast<ACEXML_UTF8> (0xD800 | (src / 0x400));
   *(dst+1) = static_cast<ACEXML_UTF8> (0xDC00 | (src % 0x400));
   return 2;
@@ -137,18 +157,20 @@ ACEXML_Transcoder::surrogate2ucs4 (ACEXML_UTF16 high,
 {
   if ((high >= 0xD800 && high < 0xDC00) ||
       (low >= 0xDC00 && low < 0xE000))
+  {
     return ACEXML_INVALID_ARGS;
+  }
 
   dst = (high - 0xD800) * 0x400 + (low - 0xDC00) + 0x10000;
   return ACEXML_SUCCESS;
 }
 
 int
-ACEXML_Transcoder::utf82ucs4 (const ACEXML_UTF8 *the_src,
+ACEXML_Transcoder::utf82ucs4 (ACEXML_UTF8 const *the_src,
                               size_t len,
                               ACEXML_UCS4 &dst)
 {
-  if (the_src == 0)
+  if (the_src == nullptr)
     {
       return ACEXML_INVALID_ARGS;
     }
@@ -217,11 +239,11 @@ ACEXML_Transcoder::utf82ucs4 (const ACEXML_UTF8 *the_src,
 }
 
 int
-ACEXML_Transcoder::utf162ucs4 (const ACEXML_UTF16 *src,
+ACEXML_Transcoder::utf162ucs4 (ACEXML_UTF16 const *src,
                                size_t len,
                                ACEXML_UCS4 &dst)
 {
-  if (src == 0)
+  if (src == nullptr)
     {
       return ACEXML_INVALID_ARGS;
     }
@@ -252,16 +274,16 @@ ACEXML_Transcoder::utf162ucs4 (const ACEXML_UTF16 *src,
 }
 
 int
-ACEXML_Transcoder::utf8s2utf16s (const ACEXML_UTF8 *src,
+ACEXML_Transcoder::utf8s2utf16s (ACEXML_UTF8 const *src,
                                  ACEXML_UTF16 *dst,
                                  size_t len)
 {
-  if (src == 0 || dst == 0)
+  if (src == nullptr || dst == nullptr)
     {
       return ACEXML_INVALID_ARGS;
     }
 
-  size_t src_len = ACE_OS::strlen (src) + 1;
+  size_t src_len = std::strlen (src) + 1;
 
   size_t total_len = 0;
   int forward;
@@ -272,7 +294,9 @@ ACEXML_Transcoder::utf8s2utf16s (const ACEXML_UTF8 *src,
       if ((forward = ACEXML_Transcoder::utf82ucs4 (src,
                                                    src_len,
                                                    temp)) <= 0)
+      {
         return forward;
+      }
 
       src += forward;
       src_len -= forward;
@@ -280,7 +304,9 @@ ACEXML_Transcoder::utf8s2utf16s (const ACEXML_UTF8 *src,
       if ((forward = ACEXML_Transcoder::ucs42utf16 (temp,
                                                     dst,
                                                     len)) <= 0)
+      {
         return forward;
+      }
 
       total_len += forward;
       dst += forward;
@@ -291,15 +317,17 @@ ACEXML_Transcoder::utf8s2utf16s (const ACEXML_UTF8 *src,
 }
 
 int
-ACEXML_Transcoder::utf16s2utf8s (const ACEXML_UTF16 *src,
+ACEXML_Transcoder::utf16s2utf8s (ACEXML_UTF16 const *src,
                                  ACEXML_UTF8 *dst,
                                  size_t len)
 {
-  if (src == 0 || dst == 0)
+  if (src == nullptr || dst == nullptr)
+  {
     return ACEXML_INVALID_ARGS;
+  }
 
   size_t src_len = 1;
-  for (const ACEXML_UTF16 *p = src; *p++ != 0; ++src_len)
+  for (ACEXML_UTF16 const *p = src; *p++ != 0; ++src_len)
     ;
 
   size_t total_len = 0;
@@ -311,7 +339,9 @@ ACEXML_Transcoder::utf16s2utf8s (const ACEXML_UTF16 *src,
       if ((forward = ACEXML_Transcoder::utf162ucs4 (src,
                                                     src_len,
                                                     temp)) <= 0)
+      {
         return forward;
+      }
 
       src += forward;
       src_len -= forward;
@@ -319,7 +349,9 @@ ACEXML_Transcoder::utf16s2utf8s (const ACEXML_UTF16 *src,
       if ((forward = ACEXML_Transcoder::ucs42utf8 (temp,
                                                    dst,
                                                    len)) <= 0)
+      {
         return forward;
+      }
 
       total_len += forward;
       dst += forward;

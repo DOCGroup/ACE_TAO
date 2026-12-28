@@ -2,6 +2,7 @@
 // Implements a PushConsumer.
 
 #include "EchoEventConsumer_i.h"
+#include <cstdio>
 #include "tao/PortableServer/PS_CurrentC.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
@@ -9,21 +10,20 @@
 #include <sstream>
 
 // Constructor duplicates the ORB reference.
-EchoEventConsumer_i::EchoEventConsumer_i(CORBA::ORB_ptr orb, int event_limit)
-  : orb_(CORBA::ORB::_duplicate(orb))
-  , event_limit_(event_limit)
+EchoEventConsumer_i::EchoEventConsumer_i (CORBA::ORB_ptr orb, int event_limit)
+  : orb_ (CORBA::ORB::_duplicate (orb)),
+    event_limit_ (event_limit)
 {
 }
 
 // Implement the push() operation.
-void EchoEventConsumer_i::push(const RtecEventComm::EventSet& events)
+void EchoEventConsumer_i::push (RtecEventComm::EventSet const &events)
 {
   // Loop through the events, looking for shutdown events.
-  for (u_int i = 0; i < events.length (); ++i)
+  for (u_int i {}; i < events.length (); ++i)
     {
-      //ACE_OS::printf(".");
       // Extract event data from the any.
-      const char* eventData {};
+      char const* eventData {};
       std::ostringstream out;
 
 #ifndef ACE_LACKS_GETPID
@@ -42,10 +42,10 @@ void EchoEventConsumer_i::push(const RtecEventComm::EventSet& events)
       if (events[i].data.payload.length() > 0)
         {
           out << "  text: " <<
-            (const char *)events[i].data.payload.get_buffer();
+            reinterpret_cast<char const *> (events[i].data.payload.get_buffer());
         }
 #endif  /* !TAO_LACKS_EVENT_CHANNEL_ANY */
-      ACE_OS::printf("%s\n", out.str().c_str()); // printf is synchronized
+      std::printf ("%s\n", out.str ().c_str ()); // printf is synchronized
     }
   if (--event_limit_ <= 0)
     {
@@ -54,12 +54,12 @@ void EchoEventConsumer_i::push(const RtecEventComm::EventSet& events)
 }
 
 // Implement the disconnect_push_consumer() operation.
-void EchoEventConsumer_i::disconnect_push_consumer()
+void EchoEventConsumer_i::disconnect_push_consumer ()
 {
   // Deactivate this object.
   CORBA::Object_var obj = orb_->resolve_initial_references("POACurrent");
-  PortableServer::Current_var current = PortableServer::Current::_narrow(obj.in());
-  PortableServer::POA_var poa = current->get_POA();
+  PortableServer::Current_var current = PortableServer::Current::_narrow (obj.in ());
+  PortableServer::POA_var poa = current->get_POA ();
   PortableServer::ObjectId_var objectId = current->get_object_id();
   poa->deactivate_object(objectId.in());
 }

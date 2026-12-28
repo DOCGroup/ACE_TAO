@@ -1,4 +1,3 @@
-
 #ifndef CLIENT_LEAKS_PROCESS_FACTORY_H
 #define CLIENT_LEAKS_PROCESS_FACTORY_H
 #include /**/ "ace/pre.h"
@@ -10,18 +9,21 @@ class Process_Factory
   : public virtual POA_Test::Process_Factory
 {
 public:
-  /// Constructor
   Process_Factory (CORBA::ORB_ptr orb);
+  Process_Factory (Process_Factory const &) = delete;
+  Process_Factory (Process_Factory &&) = delete;
+  Process_Factory &operator= (Process_Factory const &) = delete;
+  Process_Factory &operator= (Process_Factory &&) = delete;
 
   /// Return 1 if the shutdown message has been received already
   int shutdown_received ();
 
   // = The skeleton methods
-  virtual Test::Process_ptr create_new_process ();
+  Test::Process_ptr create_new_process () override;
 
-  virtual void noop ();
+  void noop () override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

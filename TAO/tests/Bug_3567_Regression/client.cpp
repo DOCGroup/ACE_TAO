@@ -1,33 +1,29 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
- *
- *  A client which uses the AMI callback model.
+ *  @file client.cpp
+ *  @brief A client which uses the AMI callback model.
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
 #include "ami_test_i.h"
+#include <memory>
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 int nthreads = 5;
 int niterations = 10;
-int debug = 0;
-ACE_Atomic_Op <TAO_SYNCH_MUTEX, long> number_of_replies = 0;
+int debug {};
+ACE_Atomic_Op <TAO_SYNCH_MUTEX, long> number_of_replies {};
 
 CORBA::Long in_number = 931232;
-const char * in_str = "Let's talk AMI.";
-int parameter_corruption = 0;
+char const *in_str = "Let's talk AMI.";
+int parameter_corruption {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("dk:n:i:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("dk:n:i:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -69,16 +65,17 @@ class Worker : public ACE_Task_Base
 {
 public:
   Worker (CORBA::ORB_ptr orb);
-  // ctor
-
-  virtual int svc ();
+  Worker (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker &operator= (Worker &&) = delete;
+  int svc () override;
   // The thread entry point.
 
 private:
   CORBA::ORB_var orb_;
   // The orb
 };
-
 
 /**
  * @class Client
@@ -92,11 +89,15 @@ class Client : public ACE_Task_Base
 public:
   /// ctor
   Client (A::AMI_Test_ptr server, int niterations, A::AMI_AMI_TestHandler_ptr hnd);
+  Client (Client const &) = delete;
+  Client (Client &&) = delete;
+  Client &operator= (Client const &) = delete;
+  Client &operator= (Client &&) = delete;
   /// dtor
-  ~Client ();
+  ~Client () override = default;
 
   /// The thread entry point.
-  virtual int svc ();
+  int svc () override;
 
   // private:
   /// Var for the AMI_Test object.
@@ -115,6 +116,10 @@ public:
   Handler ()
   {
   }
+  Handler (Handler const &) = delete;
+  Handler (Handler &&) = delete;
+  Handler &operator= (Handler const &) = delete;
+  Handler &operator= (Handler &&) = delete;
 
   void set_ami_test (A::AMI_Test_ptr ami_test)
   {
@@ -122,11 +127,11 @@ public:
   }
 
   void foo (CORBA::Long result,
-            CORBA::Long out_l)
+            CORBA::Long out_l) override
     {
       if (result == 0)
         {
-          ACE_ERROR((LM_ERROR, "ERROR: Callback method detected parameter corruption.\n"));
+          ACE_ERROR ((LM_ERROR, "ERROR: Callback method detected parameter corruption.\n"));
           parameter_corruption = 1;
         }
 
@@ -138,12 +143,12 @@ public:
                       out_l));
         }
       ACE_OS::sleep (1);
-      ami_test_var_->sendc_set_yadda (0, 5);
+      ami_test_var_->sendc_set_yadda (nullptr, 5);
 
       --number_of_replies;
     }
 
-   void foo_excep (::Messaging::ExceptionHolder * excep_holder)
+   void foo_excep (::Messaging::ExceptionHolder *excep_holder) override
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Callback method <foo_excep> called:\n"));
@@ -151,47 +156,45 @@ public:
         {
           excep_holder->raise_exception ();
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Caught exception:");
         }
     }
 
-  void get_yadda (CORBA::Long result)
+  void get_yadda (CORBA::Long result) override
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Callback method <get_yadda> called: result <%d>\n",
                   result));
     }
 
-  void get_yadda_excep (::Messaging::ExceptionHolder *)
+  void get_yadda_excep (::Messaging::ExceptionHolder *) override
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Callback method <get_yadda_excep> called:\n"));
     }
 
-  void set_yadda ()
+  void set_yadda () override
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Callback method <set_yadda> called:\n"));
     }
 
-  void set_yadda_excep (::Messaging::ExceptionHolder *)
+  void set_yadda_excep (::Messaging::ExceptionHolder *) override
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Callback method <set_yadda_excep> called:\n"));
     }
-  ~Handler ()
-  {
-  }
+  ~Handler () override = default;
 
-  void inout_arg_test (const char *)
+  void inout_arg_test (char const *) override
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Callback method <set_yadda_excep> called:\n"));
   }
 
-  void inout_arg_test_excep (::Messaging::ExceptionHolder *)
+  void inout_arg_test_excep (::Messaging::ExceptionHolder *) override
   {
   }
 
@@ -199,20 +202,20 @@ public:
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       A::AMI_Test_var server;
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (ior);
       server =  A::AMI_Test::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
@@ -225,40 +228,39 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Activate POA to handle the call back.
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
       // Let the client perform the test in a separate thread
       Handler handler;
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (&handler);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (handler));
 
-      CORBA::Object_var hnd_object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const hnd_object = root_poa->id_to_reference (id.in ());
 
-      A::AMI_AMI_TestHandler_var the_handler_var =
-        A::AMI_AMI_TestHandler::_narrow (hnd_object.in ());
+      A::AMI_AMI_TestHandler_var const the_handler_var = A::AMI_AMI_TestHandler::_narrow (hnd_object.in ());
 
       handler.set_ami_test (server.in ());
 
       Client client (server.in (), niterations, the_handler_var.in ());
       if (client.activate (THR_NEW_LWP | THR_JOINABLE,
                            nthreads) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot activate client threads\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot activate client threads\n"),
+                            1);
+        }
 
       // Main thread collects replies. It needs to collect
       // <nthreads*niterations> replies.
@@ -276,9 +278,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Worker worker (orb.in ());
       if (worker.activate (THR_NEW_LWP | THR_JOINABLE,
                            nthreads) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot activate client threads\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot activate client threads\n"),
+                            1);
+        }
 
       worker.thr_mgr ()->wait ();
 
@@ -300,7 +304,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -309,18 +313,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return parameter_corruption;
 }
 
-// ****************************************************************
-
 Client::Client (A::AMI_Test_ptr server,
                 int niterations,
                 A::AMI_AMI_TestHandler_ptr hnd)
-                :  ami_test_var_ (A::AMI_Test::_duplicate (server))
-                ,  niterations_ (niterations)
-                ,  the_handler_var_ (A::AMI_AMI_TestHandler::_duplicate (hnd))
-{
-}
-
-Client::~Client ()
+  : ami_test_var_ (A::AMI_Test::_duplicate (server))
+  , niterations_ (niterations)
+  , the_handler_var_ (A::AMI_AMI_TestHandler::_duplicate (hnd))
 {
 }
 
@@ -340,7 +338,7 @@ Client::svc ()
                       niterations));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("MT_Client: exception raised");
     }
@@ -348,7 +346,7 @@ Client::svc ()
 }
 
 Worker::Worker (CORBA::ORB_ptr orb)
-  :  orb_ (CORBA::ORB::_duplicate (orb))
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
@@ -357,12 +355,12 @@ Worker::svc ()
 {
   while (number_of_replies > 0)
     {
-      CORBA::Boolean pending = this->orb_->work_pending();
+      CORBA::Boolean const pending = this->orb_->work_pending ();
 
       if (pending)
         {
           ACE_Time_Value tm (1, 0);
-          this->orb_->perform_work(tm);
+          this->orb_->perform_work (tm);
         }
     }
 

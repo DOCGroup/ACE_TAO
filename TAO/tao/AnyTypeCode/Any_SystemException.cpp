@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "tao/AnyTypeCode/Any_SystemException.h"
 #include "tao/AnyTypeCode/Any.h"
 #include "tao/AnyTypeCode/Any_Unknown_IDL_Type.h"
@@ -25,7 +24,7 @@ TAO::Any_SystemException::Any_SystemException (_tao_destructor destructor,
 
 TAO::Any_SystemException::Any_SystemException (_tao_destructor destructor,
                                                CORBA::TypeCode_ptr tc,
-                                               const CORBA::SystemException & val)
+                                               CORBA::SystemException const & val)
   : Any_Impl (destructor,
               tc)
 {
@@ -34,13 +33,8 @@ TAO::Any_SystemException::Any_SystemException (_tao_destructor destructor,
 }
 
 TAO::Any_SystemException::Any_SystemException (CORBA::TypeCode_ptr tc)
-  : Any_Impl (0,
-              tc),
-    value_ (0)
-{
-}
-
-TAO::Any_SystemException::~Any_SystemException ()
+  : Any_Impl (nullptr,
+              tc)
 {
 }
 
@@ -50,7 +44,7 @@ TAO::Any_SystemException::insert (CORBA::Any & any,
                                   CORBA::TypeCode_ptr tc,
                                   CORBA::SystemException * const value)
 {
-  Any_SystemException *new_impl = 0;
+  Any_SystemException *new_impl {};
   ACE_NEW (new_impl,
            Any_SystemException (destructor,
                                 tc,
@@ -62,9 +56,9 @@ void
 TAO::Any_SystemException::insert_copy (CORBA::Any & any,
                                        _tao_destructor destructor,
                                        CORBA::TypeCode_ptr tc,
-                                       const CORBA::SystemException & value)
+                                       CORBA::SystemException const & value)
 {
-  Any_SystemException *new_impl = 0;
+  Any_SystemException *new_impl {};
   ACE_NEW (new_impl,
            Any_SystemException (destructor,
                                 tc,
@@ -73,13 +67,13 @@ TAO::Any_SystemException::insert_copy (CORBA::Any & any,
 }
 
 CORBA::Boolean
-TAO::Any_SystemException::extract (const CORBA::Any & any,
+TAO::Any_SystemException::extract (CORBA::Any const & any,
                                    _tao_destructor destructor,
                                    CORBA::TypeCode_ptr tc,
-                                   const CORBA::SystemException *& _tao_elem,
+                                   CORBA::SystemException const *& _tao_elem,
                                    TAO::excp_factory f)
 {
-  _tao_elem = 0;
+  _tao_elem = nullptr;
 
   try
     {
@@ -98,7 +92,7 @@ TAO::Any_SystemException::extract (const CORBA::Any & any,
           TAO::Any_SystemException *narrow_impl =
             dynamic_cast <TAO::Any_SystemException *> (impl);
 
-          if (narrow_impl == 0)
+          if (narrow_impl == nullptr)
             {
               return false;
             }
@@ -109,21 +103,23 @@ TAO::Any_SystemException::extract (const CORBA::Any & any,
 
       CORBA::SystemException *empty_value =  (*f) ();
 
-      TAO::Any_SystemException *replacement = 0;
+      TAO::Any_SystemException *replacement {};
       ACE_NEW_RETURN (replacement,
                       TAO::Any_SystemException (destructor,
                                                 any_tc,
                                                 empty_value),
                       false);
 
-      std::unique_ptr<TAO::Any_SystemException > replacement_safety (replacement);
+      std::unique_ptr<TAO::Any_SystemException> replacement_safety (replacement);
 
       // We know this will work since the unencoded case is covered above.
       TAO::Unknown_IDL_Type * const unk =
         dynamic_cast<TAO::Unknown_IDL_Type *> (impl);
 
       if (!unk)
+      {
         return false;
+      }
 
       // We don't want the rd_ptr of unk to move, in case it is
       // shared by another Any. This copies the state, not the buffer.
@@ -140,7 +136,7 @@ TAO::Any_SystemException::extract (const CORBA::Any & any,
           return true;
         }
     }
-  catch (const ::CORBA::Exception&)
+  catch (::CORBA::Exception const &)
     {
     }
 
@@ -150,17 +146,17 @@ TAO::Any_SystemException::extract (const CORBA::Any & any,
 void
 TAO::Any_SystemException::free_value ()
 {
-  if (this->value_destructor_ != 0)
+  if (this->value_destructor_ != nullptr)
     {
       (*this->value_destructor_) (this->value_);
-      this->value_destructor_ = 0;
+      this->value_destructor_ = nullptr;
     }
 
   ::CORBA::release (this->type_);
-  this->value_ = 0;
+  this->value_ = nullptr;
 }
 
-const void *
+void const *
 TAO::Any_SystemException::value () const
 {
   return this->value_;
@@ -174,7 +170,7 @@ TAO::Any_SystemException::marshal_value (TAO_OutputCDR &cdr)
       this->value_->_tao_encode (cdr);
       return true;
     }
-  catch (const ::CORBA::Exception&)
+  catch (::CORBA::Exception const &)
     {
     }
   return false;
@@ -188,7 +184,7 @@ TAO::Any_SystemException::demarshal_value (TAO_InputCDR &cdr)
       this->value_->_tao_decode (cdr);
       return true;
     }
-  catch (const ::CORBA::Exception&)
+  catch (::CORBA::Exception const &)
     {
     }
   return false;

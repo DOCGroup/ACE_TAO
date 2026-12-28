@@ -1,5 +1,5 @@
-/* -*- C++ -*-  */
 #include "Subscribe.h"
+#include <cstring>
 
 #define NOTIFY_FACTORY_NAME "NotifyEventChannelFactory"
 #define NAMING_SERVICE_NAME "NameService"
@@ -47,10 +47,12 @@ Subscribe::run ()
   this->send_events ();
 
   if (g_result_count != EVENT_COUNT) // if we still need to wait for events, run the orb.
-    { // if we still need to wait for events, run the orb.
+    {
       while (!this->done_)
         if (this->orb_->work_pending ())
+        {
           this->orb_->perform_work ();
+        }
     }
 }
 
@@ -66,7 +68,7 @@ Subscribe::init_ORB (int argc, ACE_TCHAR *argv [])
   this->orb_ = CORBA::ORB_init (argc, argv);
 
   CORBA::Object_ptr poa_object  =
-    this->orb_->resolve_initial_references("RootPOA");
+    this->orb_->resolve_initial_references ("RootPOA");
 
   if (CORBA::is_nil (poa_object))
     {
@@ -77,8 +79,7 @@ Subscribe::init_ORB (int argc, ACE_TCHAR *argv [])
   this->root_poa_ =
     PortableServer::POA::_narrow (poa_object);
 
-  PortableServer::POAManager_var poa_manager =
-    root_poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = root_poa_->the_POAManager ();
 
   poa_manager->activate ();
 }
@@ -86,12 +87,13 @@ Subscribe::init_ORB (int argc, ACE_TCHAR *argv [])
 void
 Subscribe::resolve_naming_service ()
 {
-  CORBA::Object_var naming_obj =
-    this->orb_->resolve_initial_references (NAMING_SERVICE_NAME);
+  CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references (NAMING_SERVICE_NAME);
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))
+  {
     throw CORBA::UNKNOWN ();
+  }
 
   this->naming_context_ =
     CosNaming::NamingContext::_narrow (naming_obj.in ());
@@ -104,8 +106,7 @@ Subscribe::resolve_Notify_factory ()
   name.length (1);
   name[0].id = CORBA::string_dup (NOTIFY_FACTORY_NAME);
 
-  CORBA::Object_var obj =
-    this->naming_context_->resolve (name);
+  CORBA::Object_var const obj = this->naming_context_->resolve (name);
 
   this->notify_factory_ =
     CosNotifyChannelAdmin::EventChannelFactory::_narrow (obj.in ());
@@ -114,7 +115,7 @@ Subscribe::resolve_Notify_factory ()
 void
 Subscribe::create_EC ()
 {
-  CosNotifyChannelAdmin::ChannelID id;
+  CosNotifyChannelAdmin::ChannelID id {};
 
   ec_ = notify_factory_->create_channel (initial_qos_,
                                          initial_admin_,
@@ -126,7 +127,7 @@ Subscribe::create_EC ()
 void
 Subscribe::create_supplieradmin ()
 {
-  CosNotifyChannelAdmin::AdminID adminid;
+  CosNotifyChannelAdmin::AdminID adminid {};
 
   supplier_admin_ =
     ec_->new_for_suppliers (this->ifgop_, adminid);
@@ -135,9 +136,9 @@ Subscribe::create_supplieradmin ()
 }
 
 void
-Subscribe:: create_consumeradmin ()
+Subscribe::create_consumeradmin ()
 {
-  CosNotifyChannelAdmin::AdminID adminid;
+  CosNotifyChannelAdmin::AdminID adminid {};
 
   consumer_admin_ =
     ec_->new_for_consumers (this->ifgop_, adminid);
@@ -212,37 +213,37 @@ Subscribe::send_events ()
 
   // Create the events - one of each type
   // Event 1
-  CosNotification::StructuredEvent event1;
+  CosNotification::StructuredEvent event1 {};
   event1.header.fixed_header.event_type.domain_name =
     CORBA::string_dup(DOMAIN_A);
   event1.header.fixed_header.event_type.type_name =
     CORBA::string_dup(TYPE_A);
-  event1.header.fixed_header.event_name = CORBA::string_dup("");
+  event1.header.fixed_header.event_name = CORBA::string_dup ("");
   event1.header.variable_header.length (0); // put nothing here
   event1.filterable_data.length (0);
-  event1.remainder_of_body <<= (CORBA::Long)10;
+  event1.remainder_of_body <<= static_cast<CORBA::Long> (10);
 
   // Event 2
-  CosNotification::StructuredEvent event2;
+  CosNotification::StructuredEvent event2 {};
   event2.header.fixed_header.event_type.domain_name =
     CORBA::string_dup(DOMAIN_B);
   event2.header.fixed_header.event_type.type_name =
     CORBA::string_dup(TYPE_B);
-  event2.header.fixed_header.event_name = CORBA::string_dup("");
+  event2.header.fixed_header.event_name = CORBA::string_dup ("");
   event2.header.variable_header.length (0); // put nothing here
   event2.filterable_data.length (0);
-  event2.remainder_of_body <<= (CORBA::Long)10;
+  event2.remainder_of_body <<= static_cast<CORBA::Long> (10);
 
   // event 3
-  CosNotification::StructuredEvent event3;
+  CosNotification::StructuredEvent event3 {};
   event3.header.fixed_header.event_type.domain_name =
     CORBA::string_dup(DOMAIN_C);
   event3.header.fixed_header.event_type.type_name =
     CORBA::string_dup(TYPE_C);
-  event3.header.fixed_header.event_name = CORBA::string_dup("");
+  event3.header.fixed_header.event_name = CORBA::string_dup ("");
   event3.header.variable_header.length (0); // put nothing here
   event3.filterable_data.length (0);
-  event3.remainder_of_body <<= (CORBA::Long)10;
+  event3.remainder_of_body <<= static_cast<CORBA::Long> (10);
 
  // let supplier 1 send all these events
   for (int i = 0; i < 1; ++i)
@@ -253,26 +254,19 @@ Subscribe::send_events ()
     }
 }
 
-/*****************************************************************/
 Subscribe_StructuredPushConsumer::Subscribe_StructuredPushConsumer (Subscribe* subscribe)
   : expected_subscription_ (2),
     subscribe_ (subscribe)
 {
 }
 
-Subscribe_StructuredPushConsumer::~Subscribe_StructuredPushConsumer ()
-{
-}
-
 void
-Subscribe_StructuredPushConsumer::connect
-   (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
+Subscribe_StructuredPushConsumer::connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
 {
   // Activate the consumer with the default_POA_
-  CosNotifyComm::StructuredPushConsumer_var objref =
-    this->_this ();
+  CosNotifyComm::StructuredPushConsumer_var const objref = this->_this ();
 
-  CosNotifyChannelAdmin::ProxySupplier_var proxysupplier =
+  CosNotifyChannelAdmin::ProxySupplier_var const proxysupplier =
     consumer_admin->obtain_notification_push_supplier (CosNotifyChannelAdmin::STRUCTURED_EVENT, proxy_supplier_id_);
 
   ACE_ASSERT (!CORBA::is_nil (proxysupplier.in ()));
@@ -295,47 +289,46 @@ Subscribe_StructuredPushConsumer::disconnect ()
 }
 
 void
-Subscribe_StructuredPushConsumer::offer_change
-   (const CosNotification::EventTypeSeq & /*added*/,
-    const CosNotification::EventTypeSeq & /*removed*/)
+Subscribe_StructuredPushConsumer::offer_change (CosNotification::EventTypeSeq const & /*added*/,
+  CosNotification::EventTypeSeq const & /*removed*/)
 {
-  // No-Op.
 }
 
 void
-Subscribe_StructuredPushConsumer::push_structured_event
-   (const CosNotification::StructuredEvent & notification)
+Subscribe_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const &notification)
 {
-  const char* domain_name =
-    notification.header.fixed_header.event_type.domain_name;
+  char const * const domain_name = notification.header.fixed_header.event_type.domain_name;
 
-  const char* type_name =
-    notification.header.fixed_header.event_type.type_name;
+  char const * const type_name = notification.header.fixed_header.event_type.type_name;
 
-  bool found = false;
+  bool found {};
 
-  for (CORBA::ULong i = 0; i < expected_subscription_.length (); i++)
+  for (CORBA::ULong i {}; i < expected_subscription_.length (); i++)
   {
-    if ( ACE_OS::strcmp (expected_subscription_[i].domain_name, domain_name) == 0)
+    if ( std::strcmp (expected_subscription_[i].domain_name, domain_name) == 0)
+    {
       found = true;
+    }
   }
 
   if (found)
-    ACE_DEBUG ((LM_DEBUG, "Structured Subscribe Consumer %d received subscribed event, domain = %s, type =  %s\n",
-                this->proxy_supplier_id_, domain_name, type_name));
+    {
+      ACE_DEBUG ((LM_DEBUG, "Structured Subscribe Consumer %d received subscribed event, domain = %s, type =  %s\n",
+                  this->proxy_supplier_id_, domain_name, type_name));
+    }
   else
-    ACE_ERROR ((LM_ERROR, "Error: Structured Subscribe Consumer %d received not subscribed event , domain = %s, type =  %s\n",
-                this->proxy_supplier_id_, domain_name, type_name));
+    {
+      ACE_ERROR ((LM_ERROR, "Error: Structured Subscribe Consumer %d received not subscribed event , domain = %s, type =  %s\n",
+                  this->proxy_supplier_id_, domain_name, type_name));
+    }
 
   if (++g_result_count == EVENT_COUNT)
     subscribe_->done ();
 }
 
 void
-Subscribe_StructuredPushConsumer::disconnect_structured_push_consumer
-   ()
+Subscribe_StructuredPushConsumer::disconnect_structured_push_consumer ()
 {
-  // No-Op.
 }
 
 CosNotifyChannelAdmin::StructuredProxyPushSupplier_ptr
@@ -344,24 +337,12 @@ Subscribe_StructuredPushConsumer::get_proxy_supplier ()
   return proxy_supplier_.in ();
 }
 
-/*****************************************************************/
-
-Subscribe_StructuredPushSupplier::Subscribe_StructuredPushSupplier ()
-{
-}
-
-Subscribe_StructuredPushSupplier::~Subscribe_StructuredPushSupplier ()
-{
-}
-
 void
-Subscribe_StructuredPushSupplier::connect
-   (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin)
+Subscribe_StructuredPushSupplier::connect (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin)
 {
-  CosNotifyComm::StructuredPushSupplier_var objref =
-    this->_this ();
+  CosNotifyComm::StructuredPushSupplier_var const objref = this->_this ();
 
-  CosNotifyChannelAdmin::ProxyConsumer_var proxyconsumer =
+  CosNotifyChannelAdmin::ProxyConsumer_var const proxyconsumer =
     supplier_admin->obtain_notification_push_consumer (CosNotifyChannelAdmin::STRUCTURED_EVENT, proxy_consumer_id_);
 
   ACE_ASSERT (!CORBA::is_nil (proxyconsumer.in ()));
@@ -385,15 +366,13 @@ Subscribe_StructuredPushSupplier::disconnect ()
 
 void
 Subscribe_StructuredPushSupplier::subscription_change
-   (const CosNotification::EventTypeSeq & /*added*/,
-    const CosNotification::EventTypeSeq & /*removed */)
+   (CosNotification::EventTypeSeq const & /*added*/,
+    CosNotification::EventTypeSeq const & /*removed */)
 {
-  //No-Op.
 }
 
 void
-Subscribe_StructuredPushSupplier::send_event
-   (const CosNotification::StructuredEvent& event)
+Subscribe_StructuredPushSupplier::send_event (CosNotification::StructuredEvent const &event)
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 
@@ -401,9 +380,7 @@ Subscribe_StructuredPushSupplier::send_event
 }
 
 void
-Subscribe_StructuredPushSupplier::disconnect_structured_push_supplier
-   ()
+Subscribe_StructuredPushSupplier::disconnect_structured_push_supplier ()
 {
-  // No-Op.
 }
 

@@ -2,6 +2,7 @@
 #include "orbsvcs/AV/AVStreams_i.h"
 #include "ace/High_Res_Timer.h"
 #include "ace/OS_NS_strings.h"
+#include <cstring>
 
 //TimeStamp Protocol Object
 
@@ -136,36 +137,33 @@ TimeStamp_Protocol_Object::send_frame (ACE_Message_Block *frame,
               "Time Stamp %u usecs\n",
               val_1));
 
-  ACE_OS::memcpy (timestamp->wr_ptr (), &now, sizeof (now));
+  std::memcpy (timestamp->wr_ptr (), &now, sizeof (now));
   timestamp->wr_ptr (sizeof (now));
 
   frame->cont (timestamp);
 
-  ssize_t result = this->transport_->send (frame);
+  ssize_t const result = this->transport_->send (frame);
   if (result < 0)
     return result;
   return 0;
 }
 
 int
-TimeStamp_Protocol_Object::send_frame (iovec const* iov,
-                                       int iovcnt,
-                                       TAO_AV_frame_info *)
+TimeStamp_Protocol_Object::send_frame (iovec const *iov, int iovcnt, TAO_AV_frame_info *)
 {
-  return this->transport_->send (iov,iovcnt);
+  return this->transport_->send (iov, iovcnt);
 }
 
 int
-TimeStamp_Protocol_Object::send_frame (const char* buf,
+TimeStamp_Protocol_Object::send_frame (char const* buf,
                                        size_t len)
 {
-  int result = this->transport_->send (buf, len, 0);
+  int const result = this->transport_->send (buf, len, 0);
   if (result < 0)
     return result;
   return 0;
 }
 
-/// end the stream.
 int
 TimeStamp_Protocol_Object::destroy ()
 {
@@ -173,14 +171,9 @@ TimeStamp_Protocol_Object::destroy ()
   return 0;
 }
 
+TimeStamp_Protocol_Factory::TimeStamp_Protocol_Factory () = default;
 
-TimeStamp_Protocol_Factory::TimeStamp_Protocol_Factory ()
-{
-}
-
-TimeStamp_Protocol_Factory::~TimeStamp_Protocol_Factory ()
-{
-}
+TimeStamp_Protocol_Factory::~TimeStamp_Protocol_Factory () = default;
 
 int
 TimeStamp_Protocol_Factory::init (int, ACE_TCHAR **)
@@ -191,7 +184,7 @@ TimeStamp_Protocol_Factory::init (int, ACE_TCHAR **)
 }
 
 int
-TimeStamp_Protocol_Factory::match_protocol (const char *flow_string)
+TimeStamp_Protocol_Factory::match_protocol (char const *flow_string)
 {
   ACE_DEBUG ((LM_DEBUG,
               "TimeStamp_Protocol_Factory::match_protocol\n"));
@@ -200,18 +193,18 @@ TimeStamp_Protocol_Factory::match_protocol (const char *flow_string)
   return 0;
 }
 
-TAO_AV_Protocol_Object*
+TAO_AV_Protocol_Object *
 TimeStamp_Protocol_Factory::make_protocol_object (TAO_FlowSpec_Entry *entry,
                                                   TAO_Base_StreamEndPoint *endpoint,
                                                   TAO_AV_Flow_Handler *handler,
                                                   TAO_AV_Transport *transport)
 {
-  TAO_AV_Callback *callback = 0;
+  TAO_AV_Callback *callback {};
   endpoint->get_callback (entry->flowname (),
                           callback);
 
 
-  TimeStamp_Protocol_Object *object = 0;
+  TimeStamp_Protocol_Object *object {};
   ACE_NEW_RETURN (object,
                   TimeStamp_Protocol_Object (callback,
                                              transport),
@@ -231,8 +224,3 @@ ACE_STATIC_SVC_DEFINE (TimeStamp_Protocol_Factory,
                        ACE_Service_Type::DELETE_THIS |
                        ACE_Service_Type::DELETE_OBJ,
                        0)
-
-
-
-
-

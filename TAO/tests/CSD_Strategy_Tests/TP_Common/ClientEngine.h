@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    ClientEngine.h
- *
+ *  @file ClientEngine.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
 
 #ifndef CLIENT_ENGINE_H
 #define CLIENT_ENGINE_H
@@ -17,13 +14,17 @@
 #include "ace/CORBA_macros.h"
 
 class ClientEngine;
-typedef TAO_Intrusive_Ref_Count_Handle<ClientEngine> ClientEngine_Handle;
+using ClientEngine_Handle = TAO_Intrusive_Ref_Count_Handle<ClientEngine>;
 
 class CSD_TP_Test_Export ClientEngine : public TAO_Intrusive_Ref_Count_Base<TAO_SYNCH_MUTEX>
 {
 public:
   ClientEngine();
-  virtual ~ClientEngine();
+  ~ClientEngine () override;
+  ClientEngine (ClientEngine const &) = delete;
+  ClientEngine (ClientEngine &&) = delete;
+  ClientEngine & operator= (ClientEngine const &) = delete;
+  ClientEngine & operator= (ClientEngine &&) = delete;
 
   virtual bool execute() = 0;
 };

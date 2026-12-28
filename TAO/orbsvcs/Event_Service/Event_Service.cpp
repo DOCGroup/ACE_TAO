@@ -1,8 +1,8 @@
 #include "orbsvcs/Log_Macros.h"
+#include <memory>
 #include "Event_Service.h"
 
 #include "ace/Get_Opt.h"
-#include <memory>
 #include "ace/Argv_Type_Converter.h"
 #include "ace/OS_main.h"
 #include "ace/OS_NS_unistd.h"
@@ -20,10 +20,11 @@
 #include "tao/BiDir_GIOP/BiDirGIOP.h"
 #include "ace/OS_NS_strings.h"
 
-int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+int
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  bool use_thread_per_consumer = false;
-  for(int i = 0; i < argc; i++)
+  bool use_thread_per_consumer {};
+  for (int i {}; i < argc; ++i)
     {
       if (ACE_OS::strcmp (argv[i], ACE_TEXT ("-a")) == 0)
         {
@@ -32,35 +33,30 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         }
     }
   if (use_thread_per_consumer)
-    TAO_EC_TPC_Factory::init_svcs ();
+    {
+      TAO_EC_TPC_Factory::init_svcs ();
+    }
   else
+  {
     TAO_EC_Default_Factory::init_svcs ();
+  }
 
   Event_Service event_service;
   return event_service.run (argc, argv);
 }
 
-// ****************************************************************
-
-Event_Service::Event_Service ()
-  : sched_impl_ (0),
-    ec_impl_ (0),
-    scheduler_type_ (ES_SCHED_NONE),
-    use_bidir_giop_ (false),
-    bind_to_naming_service_ (true)
-{
-}
+Event_Service::Event_Service () = default;
 
 Event_Service::~Event_Service ()
 {
   delete this->ec_impl_;
-  this->ec_impl_ = 0;
+  this->ec_impl_ = nullptr;
   delete this->sched_impl_;
-  this->sched_impl_ = 0;
+  this->sched_impl_ = nullptr;
 }
 
 int
-Event_Service::run (int argc, ACE_TCHAR* argv[])
+Event_Service::run (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -73,42 +69,45 @@ Event_Service::run (int argc, ACE_TCHAR* argv[])
         CORBA::ORB_init (argc, argv);
 
       if (this->parse_args (argc, argv) == -1)
+      {
         return 1;
+      }
 
-      CORBA::Object_var root_poa_object =
-        this->orb_->resolve_initial_references("RootPOA");
+      CORBA::Object_var const root_poa_object = this->orb_->resolve_initial_references ("RootPOA");
       if (CORBA::is_nil (root_poa_object.in ()))
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the root POA.\n"),
-                          1);
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the root POA.\n"),
+                            1);
+        }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (root_poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (root_poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
       // When we have a service name or a non local scheduler we must use the
       // naming service.
 
-      bool use_name_service = bind_to_naming_service_ ||
-                              this->scheduler_type_ != ES_SCHED_NONE;
+      bool const use_name_service = this->bind_to_naming_service_ ||
+                                    this->scheduler_type_ != ES_SCHED_NONE;
 
-      CORBA::Object_var naming_obj;
-      RtecScheduler::Scheduler_var scheduler;
-      CosNaming::NamingContext_var naming_context;
+      CORBA::Object_var naming_obj {};
+      RtecScheduler::Scheduler_var scheduler {};
+      CosNaming::NamingContext_var naming_context {};
 
       if (use_name_service)
         {
-          naming_obj=
+          naming_obj =
             this->orb_->resolve_initial_references ("NameService");
 
           if (CORBA::is_nil (naming_obj.in ()))
-            ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                                " (%P|%t) Unable to initialize the Naming Service.\n"),
-                              1);
+            {
+              ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                                  " (%P|%t) Unable to initialize the Naming Service.\n"),
+                                1);
+            }
 
           naming_context =
             CosNaming::NamingContext::_narrow (naming_obj.in ());
@@ -140,15 +139,16 @@ Event_Service::run (int argc, ACE_TCHAR* argv[])
       else if (this->scheduler_type_ == ES_SCHED_GLOBAL)
         {
           // Get reference to a scheduler from naming service
-          CORBA::Object_var tmp =
-            naming_context->resolve (schedule_name);
+          CORBA::Object_var const tmp = naming_context->resolve (schedule_name);
 
           scheduler = RtecScheduler::Scheduler::_narrow (tmp.in ());
 
           if (CORBA::is_nil (scheduler.in ()))
-            ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                                " (%P|%t) Unable to resolve the Scheduling Service.\n"),
-                              1);
+            {
+              ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                                  " (%P|%t) Unable to resolve the Scheduling Service.\n"),
+                                1);
+            }
         }
 
       TAO_EC_Event_Channel_Attributes attr (root_poa.in (),
@@ -159,7 +159,7 @@ Event_Service::run (int argc, ACE_TCHAR* argv[])
           attr.scheduler = scheduler.in ();
         }
 
-      TAO_EC_Event_Channel* ec_impl = 0;
+      TAO_EC_Event_Channel *ec_impl {};
       ACE_NEW_RETURN (ec_impl,
                       TAO_EC_Event_Channel (attr),
                       1);
@@ -167,13 +167,13 @@ Event_Service::run (int argc, ACE_TCHAR* argv[])
 
       ec_impl->activate ();
 
-      RtecEventChannelAdmin::EventChannel_var ec;
+      RtecEventChannelAdmin::EventChannel_var ec {};
 
       // If the object_id_ is empty and we don't use BiDIR GIOP, activate the
       // servant under the default POA, else create a new child POA with
       // the needed policies
-      int persistent = ACE_OS::strcmp(this->object_id_.c_str(), "");
-      if ((persistent == 0) && (this->use_bidir_giop_ == false))
+      bool const persistent = ACE_OS::strcmp (this->object_id_.c_str (), "") != 0;
+      if (!persistent && !this->use_bidir_giop_)
         {
           // Notice that we activate *this* object with the POA, but we
           // forward all the requests to the underlying EC
@@ -182,12 +182,12 @@ Event_Service::run (int argc, ACE_TCHAR* argv[])
         }
       else
         {
-          CORBA::ULong index = 0;
+          CORBA::ULong index {};
 
           // Create child POA
           CORBA::PolicyList policies (3);
 
-          if (persistent != 0)
+          if (persistent)
             {
               policies.length (index++);
               policies[index] =
@@ -198,9 +198,9 @@ Event_Service::run (int argc, ACE_TCHAR* argv[])
                 root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
             }
 
-          if (this->use_bidir_giop_ == true)
+          if (this->use_bidir_giop_)
             {
-              CORBA::Any pol;
+              CORBA::Any pol {};
               pol <<= BiDirPolicy::BOTH;
               policies.length (index++);
               policies[index] =
@@ -209,13 +209,13 @@ Event_Service::run (int argc, ACE_TCHAR* argv[])
             }
 
           ACE_CString child_poa_name = "childPOA";
-          PortableServer::POA_var child_poa =
+          PortableServer::POA_var const child_poa =
             root_poa->create_POA (child_poa_name.c_str (),
                                   poa_manager.in (),
                                   policies);
 
           // Creation of persistentPOA is over. Destroy the Policy objects.
-          for (CORBA::ULong i = 0;
+          for (CORBA::ULong i {};
                i < policies.length ();
                ++i)
             {
@@ -223,50 +223,44 @@ Event_Service::run (int argc, ACE_TCHAR* argv[])
             }
 
           if (CORBA::is_nil (child_poa.in ()))
-            ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                               " (%P|%t) Unable to initialize the child POA.\n"),
-                              1);
+            {
+              ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                                 " (%P|%t) Unable to initialize the child POA.\n"),
+                                1);
+            }
 
-          PortableServer::ObjectId_var ec_object_id =
-            PortableServer::string_to_ObjectId(object_id_.c_str());
+          PortableServer::ObjectId_var const ec_object_id =
+            PortableServer::string_to_ObjectId (this->object_id_.c_str ());
 
-          child_poa->activate_object_with_id(ec_object_id.in(), this);
+          child_poa->activate_object_with_id (ec_object_id.in (), this);
 
-          CORBA::Object_var ec_obj =
-            child_poa->id_to_reference(ec_object_id.in());
+          CORBA::Object_var const ec_obj = child_poa->id_to_reference (ec_object_id.in ());
 
           ec =
-            RtecEventChannelAdmin::EventChannel::_narrow(ec_obj.in());
+            RtecEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
         }
 
-      CORBA::String_var str =
-         this->orb_->object_to_string (ec.in ());
+      CORBA::String_var const str = this->orb_->object_to_string (ec.in ());
 
-      if (ACE_OS::strcmp(this->ior_file_name_.c_str(), ACE_TEXT("")) != 0)
+      if (ACE_OS::strcmp (this->ior_file_name_.c_str (), ACE_TEXT("")) != 0)
         {
-          FILE *output_file=
-            ACE_OS::fopen (this->ior_file_name_.c_str(),
-                           ACE_TEXT("w"));
-          if (output_file == 0)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+            ACE_OS::fopen (this->ior_file_name_.c_str (), ACE_TEXT("w")), &ACE_OS::fclose);
+          if (!output_file)
             ORBSVCS_ERROR_RETURN ((LM_ERROR,
                                "Cannot open output file for writing IOR: %s",
                                this->ior_file_name_.c_str()),
                               1);
-          ACE_OS::fprintf (output_file, "%s", str.in ());
-          ACE_OS::fclose (output_file);
+          ACE_OS::fprintf (output_file.get (), "%s", str.in ());
         }
 
-      if (ACE_OS::strcmp(this->pid_file_name_.c_str(), ACE_TEXT("")) != 0)
+      if (ACE_OS::strcmp (this->pid_file_name_.c_str (), ACE_TEXT("")) != 0)
         {
-          FILE *pidf =
-            ACE_OS::fopen (this->pid_file_name_.c_str(),
-                           ACE_TEXT("w"));
-          if (pidf != 0)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
+            ACE_OS::fopen (this->pid_file_name_.c_str (), ACE_TEXT("w")), &ACE_OS::fclose);
+          if (pid_file)
             {
-              ACE_OS::fprintf (pidf,
-                               "%ld\n",
-                               static_cast<long> (ACE_OS::getpid ()));
-              ACE_OS::fclose (pidf);
+              ACE_OS::fprintf (pid_file.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
             }
         }
 
@@ -278,7 +272,7 @@ Event_Service::run (int argc, ACE_TCHAR* argv[])
         {
           CosNaming::Name channel_name (1);
           channel_name.length (1);
-          channel_name[0].id = CORBA::string_dup (this->service_name_.c_str());
+          channel_name[0].id = CORBA::string_dup (this->service_name_.c_str ());
           naming_context->rebind (channel_name, ec.in ());
         }
 
@@ -292,7 +286,7 @@ Event_Service::run (int argc, ACE_TCHAR* argv[])
         {
           CosNaming::Name channel_name (1);
           channel_name.length (1);
-          channel_name[0].id = CORBA::string_dup (this->service_name_.c_str());
+          channel_name[0].id = CORBA::string_dup (this->service_name_.c_str ());
           naming_context->unbind (channel_name);
         }
 
@@ -301,25 +295,23 @@ Event_Service::run (int argc, ACE_TCHAR* argv[])
         {
           naming_context->unbind (schedule_name);
         }
-
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("EC");
     }
-
 
   return 0;
 }
 
 int
-Event_Service::parse_args (int argc, ACE_TCHAR* argv [])
+Event_Service::parse_args (int argc, ACE_TCHAR *argv [])
 {
   // default values...
   this->service_name_ = "EventService";
 
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("an:o:p:s:q:bx"));
-  int opt;
+  int opt {};
 
   while ((opt = get_opt ()) != EOF)
     {
@@ -329,7 +321,7 @@ Event_Service::parse_args (int argc, ACE_TCHAR* argv [])
           // This is processed in main()
           break;
         case 'n':
-          this->service_name_ = ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ());
+          this->service_name_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
           break;
 
         case 'o':
@@ -341,7 +333,7 @@ Event_Service::parse_args (int argc, ACE_TCHAR* argv [])
           break;
 
         case 'q':
-          this->object_id_ = ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ());
+          this->object_id_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
           break;
 
         case 'b':
@@ -357,15 +349,15 @@ Event_Service::parse_args (int argc, ACE_TCHAR* argv [])
           // argument, but this is consistent with the EC_Multiple
           // test and also allows for a runtime scheduling service.
 
-          if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT("global")) == 0)
+          if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT ("global")) == 0)
             {
               this->scheduler_type_ = ES_SCHED_GLOBAL;
             }
-          else if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT("local")) == 0)
+          else if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT ("local")) == 0)
             {
               this->scheduler_type_ = ES_SCHED_LOCAL;
             }
-          else if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT("none")) == 0)
+          else if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT ("none")) == 0)
             {
               this->scheduler_type_ = ES_SCHED_NONE;
             }
@@ -399,7 +391,6 @@ Event_Service::parse_args (int argc, ACE_TCHAR* argv [])
 
   return 0;
 }
-
 
 RtecEventChannelAdmin::ConsumerAdmin_ptr
 Event_Service::for_consumers ()

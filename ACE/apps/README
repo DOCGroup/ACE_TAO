@@ -1,5 +1,3 @@
-
-
 The subdirectories in this directory provide a number of complete
 applications that utilize the ACE features.
 
@@ -27,4 +25,3 @@ applications that utilize the ACE features.
 
         . JAWS3 is a framework that provides a state-machine interface
           to developing a server, but it does not implement HTTP.
-

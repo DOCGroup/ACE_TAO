@@ -1,13 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   XtResource_Factory.h
- *
+ *  @file XtResource_Factory.h
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  *  @author Marek Brudka <mbrudka@aster.pl>
  */
-//=============================================================================
 #ifndef TAO_XTRESOURCE_FACTORY_H
 #define TAO_XTRESOURCE_FACTORY_H
 #include /**/ "ace/pre.h"
@@ -38,14 +33,19 @@ namespace TAO
   class TAO_XtResource_Export XtResource_Factory : public GUIResource_Factory
   {
   public:
+    XtResource_Factory () = delete;
+    XtResource_Factory (XtResource_Factory const &) = delete;
+    XtResource_Factory &operator= (XtResource_Factory const &) = delete;
+    XtResource_Factory (XtResource_Factory &&) = delete;
+    XtResource_Factory &operator= (XtResource_Factory &&) = delete;
     XtResource_Factory (XtAppContext context);
 
     /// Create or obtain current reactor implementation
-    virtual ACE_Reactor_Impl *reactor_impl ();
+    ACE_Reactor_Impl *reactor_impl () override;
 
   private:
     /// Reactor created by this factory.
-    ACE_XtReactor *reactor_impl_;
+    ACE_XtReactor *reactor_impl_ {};
 
     /// Xt context for XtReactor
     XtAppContext  context_;

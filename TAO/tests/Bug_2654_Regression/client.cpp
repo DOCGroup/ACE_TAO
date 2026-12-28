@@ -18,14 +18,20 @@
 
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 
 class Callback_i : public POA_Test::CallBack
 {
 public:
-  void method2()
+  Callback_i () = default;
+  Callback_i (Callback_i const &) = delete;
+  Callback_i &operator= (Callback_i const &) = delete;
+  Callback_i (Callback_i &&) = delete;
+  Callback_i &operator= (Callback_i &&) = delete;
+
+  void method2 () override
   {
-    ACE_DEBUG ((LM_DEBUG,"(%t) Callback_i::method2 called\n"));
+    ACE_DEBUG ((LM_DEBUG, "(%t) Callback_i::method2 called\n"));
   }
 };
 
@@ -39,64 +45,70 @@ public:
 
 private:
   ACE_Mutex lock_;
-  int orb_threads_;
-  int busy_threads_;
-  CORBA::Short message_counter_;
+  int orb_threads_ {};
+  int busy_threads_ {};
+  CORBA::Short message_counter_ {};
 
   int run_test ();
 public:
-  Worker( int ot);
-  ~Worker();
+  explicit Worker (int ot);
+  ~Worker () override;
+  Worker (Worker const &) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker &&) = delete;
 
-  int svc ();
+  int svc () override;
 };
 
-Worker::Worker(int ot)
-  :orb_threads_ (ot),
-   busy_threads_ (0),
-   message_counter_ (0)
+Worker::Worker (int ot)
+  : orb_threads_ (ot)
+  , busy_threads_ (0)
+  , message_counter_ (0)
 {
 }
 
-Worker::~Worker()
+Worker::~Worker ()
 {
-  this->orb_->destroy();
+  this->orb_->destroy ();
 }
 
 int
-Worker::svc()
+Worker::svc ()
 {
   {
     ACE_GUARD_RETURN (ACE_Mutex, ace_mon, this->lock_, 0);
     if (this->orb_threads_ > 0)
       {
         --this->orb_threads_;
-        hello_->set_callback(this->callback_.in());
+        hello_->set_callback (this->callback_.in ());
         ace_mon.release();
-        this->orb_->run();
+        this->orb_->run ();
         return 0;
       }
     else
+    {
       ++this->busy_threads_;
+    }
   }
-  bool excep = false;
+  bool excep {};
   ACE_DEBUG ((LM_DEBUG, "(%t) starting loop\n"));
-  for (int i = 0; i < 40; i++)
+  for (int i = 0; i < 40; ++i)
     {
       try
         {
-          CORBA::Short n = 0;
+          CORBA::Short n {};
           {
             ACE_GUARD_RETURN (ACE_Mutex, ace_mon, this->lock_, 0);
             n = ++this->message_counter_;
           }
           this->asynch_hello_->method (n);
 
-          ACE_Time_Value udelay(0,400);
-          struct timespec ts = udelay;
+          ACE_Time_Value const udelay (0, 400);
+          struct timespec const ts = udelay;
           ACE_OS::nanosleep (&ts);
         }
-      catch (const CORBA::Exception &ex)
+      catch (CORBA::Exception const &ex)
         {
           excep = true;
           ACE_ERROR ((LM_ERROR,
@@ -106,20 +118,24 @@ Worker::svc()
         }
     }
   if (!excep)
+  {
     ACE_DEBUG ((LM_DEBUG, "(%t) Did all iterations\n"));
+  }
 
   {
     ACE_GUARD_RETURN (ACE_Mutex, ace_mon, this->lock_, 0);
     --this->busy_threads_;
     if (this->busy_threads_)
+    {
       return 0;
+    }
   }
 
   try
     {
-      this->orb_->shutdown();
+      this->orb_->shutdown ();
     }
-  catch (const CORBA::Exception &)
+  catch (CORBA::Exception const &)
     {
     }
 
@@ -133,15 +149,15 @@ init_callback (Worker &w)
     w.orb_->resolve_initial_references ("RootPOA");
 
   if (CORBA::is_nil (obj.in ()))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       " (%P|%t) Unable to initialize the POA.\n"),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         " (%P|%t) Unable to initialize the POA.\n"),
+                        1);
+    }
 
-  PortableServer::POA_var root_poa =
-    PortableServer::POA::_narrow (obj.in ());
+  PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
-  PortableServer::POAManager_var poa_manager =
-    root_poa->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
   // Policies for the childPOA to be created.
   CORBA::PolicyList policies (1);
@@ -156,18 +172,15 @@ init_callback (Worker &w)
   // Create POA as child of RootPOA with the above policies.  This POA
   // will receive request in the same connection in which it sent
   // the request
-  PortableServer::POA_var child_poa =
-    root_poa->create_POA ("childPOA",
-                          poa_manager.in (),
-                          policies);
+  PortableServer::POA_var const child_poa = root_poa->create_POA ("childPOA", poa_manager.in (), policies);
 
 
   Callback_i *servant = new Callback_i;
   PortableServer::ServantBase_var owner = servant;
 
-  PortableServer::ObjectId_var id = child_poa->activate_object (servant);
-  obj = child_poa->id_to_reference (id.in());
-  w.callback_ = Test::CallBack::_narrow(obj.in());
+  PortableServer::ObjectId_var const id = child_poa->activate_object (servant);
+  obj = child_poa->id_to_reference (id.in ());
+  w.callback_ = Test::CallBack::_narrow (obj.in ());
 
   // Creation of childPOA is over. Destroy the Policy objects.
   for (CORBA::ULong i = 0;
@@ -181,7 +194,6 @@ init_callback (Worker &w)
 
   return 0;
 }
-
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -210,10 +222,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  static const int orb_threads = 5;
-  static const int total_threads = 15;
+  static int const orb_threads = 5;
+  static int const total_threads = 15;
 
   // It must be ensured that there are more total threads that there are
   // that are dedicated to running the ORB.
@@ -226,18 +238,20 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv, "test");
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
-      ACE_DEBUG ((LM_DEBUG,"using ior = %s\n",ior));
+      ACE_DEBUG ((LM_DEBUG, "using ior = %s\n", ior));
 
-      CORBA::Object_var tmp = worker.orb_->string_to_object(ior);
+      CORBA::Object_var tmp = worker.orb_->string_to_object (ior);
 
       if (CORBA::is_nil (tmp.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR, "Invalid IOR.\n")
                             ,1);
         }
-      worker.hello_ = Test::Hello::_narrow(tmp.in ());
+      worker.hello_ = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (worker.hello_.in ()))
         {
@@ -269,7 +283,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         policies[0]->destroy ();
       }
 
-      worker.asynch_hello_ = Test::Hello::_narrow(tmp.in ());
+      worker.asynch_hello_ = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (worker.asynch_hello_.in ())) {
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -278,9 +292,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                           1);
       }
 
-      init_callback(worker);
+      init_callback (worker);
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR ((LM_ERROR, "Exception caught: %s\"%s\"\n"
                   , ex._name(), ex._rep_id ()));
@@ -288,7 +302,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
 
   worker.activate (THR_NEW_LWP | THR_JOINABLE, total_threads);
-  worker.wait();
+  worker.wait ();
 
   return 0;
 }

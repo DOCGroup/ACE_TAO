@@ -14,40 +14,34 @@
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_signal.h"
 #include "ace/OS_NS_unistd.h"
-
-// *********************************************************************
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
  * @class ACE_POSIX_Wakeup_Completion
  *
- * This result object is used by the <end_event_loop> of the
+ * This result object is used by the @c end_event_loop of the
  * ACE_Proactor interface to wake up all the threads blocking
  * for completions.
  */
 class ACE_POSIX_Wakeup_Completion : public ACE_POSIX_Asynch_Result
 {
 public:
-  /// Constructor.
-  ACE_POSIX_Wakeup_Completion (const ACE_Handler::Proxy_Ptr &handler_proxy,
-                               const void *act = nullptr,
+  ACE_POSIX_Wakeup_Completion (ACE_Handler::Proxy_Ptr const &handler_proxy,
+                               void const *act = nullptr,
                                ACE_HANDLE event = ACE_INVALID_HANDLE,
                                int priority = 0,
                                int signal_number = ACE_SIGRTMIN);
-
-  /// Destructor.
   ~ACE_POSIX_Wakeup_Completion () override;
 
-
-  /// This method calls the <handler>'s <handle_wakeup> method.
+  /// This method calls the @c handler's @c handle_wakeup method.
   void complete (size_t bytes_transferred = 0,
                          int success = 1,
-                         const void *completion_key = nullptr,
+                         void const *completion_key = nullptr,
                          u_long error = 0) override;
 };
 
-// *********************************************************************
 ACE_POSIX_Proactor::ACE_POSIX_Proactor ()
   :  os_id_ (ACE_OS_UNDEFINED)
 {
@@ -73,7 +67,7 @@ ACE_POSIX_Proactor::close ()
 
 int
 ACE_POSIX_Proactor::register_handle (ACE_HANDLE handle,
-                                     const void *completion_key)
+                                     void const *completion_key)
 {
   ACE_UNUSED_ARG (handle);
   ACE_UNUSED_ARG (completion_key);
@@ -115,7 +109,7 @@ ACE_POSIX_Proactor::get_handle () const
 ACE_Asynch_Read_Stream_Impl *
 ACE_POSIX_Proactor::create_asynch_read_stream ()
 {
-  ACE_Asynch_Read_Stream_Impl *implementation = nullptr;
+  ACE_Asynch_Read_Stream_Impl *implementation {};
   ACE_NEW_RETURN (implementation,
                   ACE_POSIX_Asynch_Read_Stream (this),
                   nullptr);
@@ -124,11 +118,11 @@ ACE_POSIX_Proactor::create_asynch_read_stream ()
 
 ACE_Asynch_Read_Stream_Result_Impl *
 ACE_POSIX_Proactor::create_asynch_read_stream_result
-  (const ACE_Handler::Proxy_Ptr &handler_proxy,
+  (ACE_Handler::Proxy_Ptr const &handler_proxy,
    ACE_HANDLE handle,
    ACE_Message_Block &message_block,
    size_t bytes_to_read,
-   const void* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -147,11 +141,10 @@ ACE_POSIX_Proactor::create_asynch_read_stream_result
   return implementation;
 }
 
-
 ACE_Asynch_Write_Stream_Impl *
 ACE_POSIX_Proactor::create_asynch_write_stream ()
 {
-  ACE_Asynch_Write_Stream_Impl *implementation = nullptr;
+  ACE_Asynch_Write_Stream_Impl *implementation {};
   ACE_NEW_RETURN (implementation,
                   ACE_POSIX_Asynch_Write_Stream (this),
                   nullptr);
@@ -160,11 +153,11 @@ ACE_POSIX_Proactor::create_asynch_write_stream ()
 
 ACE_Asynch_Write_Stream_Result_Impl *
 ACE_POSIX_Proactor::create_asynch_write_stream_result
-  (const ACE_Handler::Proxy_Ptr &handler_proxy,
+  (ACE_Handler::Proxy_Ptr const &handler_proxy,
    ACE_HANDLE handle,
    ACE_Message_Block &message_block,
    size_t bytes_to_write,
-   const void* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -183,11 +176,10 @@ ACE_POSIX_Proactor::create_asynch_write_stream_result
   return implementation;
 }
 
-
 ACE_Asynch_Read_File_Impl *
 ACE_POSIX_Proactor::create_asynch_read_file ()
 {
-  ACE_Asynch_Read_File_Impl *implementation = nullptr;
+  ACE_Asynch_Read_File_Impl *implementation {};
   ACE_NEW_RETURN (implementation,
                   ACE_POSIX_Asynch_Read_File (this),
                   nullptr);
@@ -196,11 +188,11 @@ ACE_POSIX_Proactor::create_asynch_read_file ()
 
 ACE_Asynch_Read_File_Result_Impl *
 ACE_POSIX_Proactor::create_asynch_read_file_result
-  (const ACE_Handler::Proxy_Ptr &handler_proxy,
+  (ACE_Handler::Proxy_Ptr const &handler_proxy,
    ACE_HANDLE handle,
    ACE_Message_Block &message_block,
    size_t bytes_to_read,
-   const void* act,
+   void const * act,
    u_long offset,
    u_long offset_high,
    ACE_HANDLE event,
@@ -223,11 +215,10 @@ ACE_POSIX_Proactor::create_asynch_read_file_result
   return implementation;
 }
 
-
 ACE_Asynch_Write_File_Impl *
 ACE_POSIX_Proactor::create_asynch_write_file ()
 {
-  ACE_Asynch_Write_File_Impl *implementation = nullptr;
+  ACE_Asynch_Write_File_Impl *implementation {};
   ACE_NEW_RETURN (implementation,
                   ACE_POSIX_Asynch_Write_File (this),
                   nullptr);
@@ -236,11 +227,11 @@ ACE_POSIX_Proactor::create_asynch_write_file ()
 
 ACE_Asynch_Write_File_Result_Impl *
 ACE_POSIX_Proactor::create_asynch_write_file_result
-  (const ACE_Handler::Proxy_Ptr &handler_proxy,
+  (ACE_Handler::Proxy_Ptr const &handler_proxy,
    ACE_HANDLE handle,
    ACE_Message_Block &message_block,
    size_t bytes_to_write,
-   const void* act,
+   void const * act,
    u_long offset,
    u_long offset_high,
    ACE_HANDLE event,
@@ -263,11 +254,10 @@ ACE_POSIX_Proactor::create_asynch_write_file_result
   return implementation;
 }
 
-
 ACE_Asynch_Read_Dgram_Impl *
 ACE_POSIX_Proactor::create_asynch_read_dgram ()
 {
-    ACE_Asynch_Read_Dgram_Impl *implementation = nullptr;
+    ACE_Asynch_Read_Dgram_Impl *implementation {};
     ACE_NEW_RETURN (implementation,
                     ACE_POSIX_Asynch_Read_Dgram (this),
                     nullptr);
@@ -276,18 +266,18 @@ ACE_POSIX_Proactor::create_asynch_read_dgram ()
 
 ACE_Asynch_Read_Dgram_Result_Impl *
 ACE_POSIX_Proactor::create_asynch_read_dgram_result
-  (const ACE_Handler::Proxy_Ptr &handler_proxy,
+  (ACE_Handler::Proxy_Ptr const &handler_proxy,
    ACE_HANDLE handle,
    ACE_Message_Block *message_block,
    size_t bytes_to_read,
    int flags,
    int protocol_family,
-   const void* act,
+   void const * act,
    ACE_HANDLE event ,
    int priority ,
    int signal_number)
 {
-  ACE_Asynch_Read_Dgram_Result_Impl *implementation=nullptr;
+  ACE_Asynch_Read_Dgram_Result_Impl *implementation {};
   ACE_NEW_RETURN (implementation,
                   ACE_POSIX_Asynch_Read_Dgram_Result(handler_proxy,
                                                      handle,
@@ -304,11 +294,10 @@ ACE_POSIX_Proactor::create_asynch_read_dgram_result
   return implementation;
 }
 
-
 ACE_Asynch_Write_Dgram_Impl *
 ACE_POSIX_Proactor::create_asynch_write_dgram ()
 {
-        ACE_Asynch_Write_Dgram_Impl *implementation = nullptr;
+        ACE_Asynch_Write_Dgram_Impl *implementation {};
         ACE_NEW_RETURN (implementation,
                         ACE_POSIX_Asynch_Write_Dgram (this),
                         nullptr);
@@ -318,17 +307,17 @@ ACE_POSIX_Proactor::create_asynch_write_dgram ()
 
 ACE_Asynch_Write_Dgram_Result_Impl *
 ACE_POSIX_Proactor::create_asynch_write_dgram_result
-  (const ACE_Handler::Proxy_Ptr &handler_proxy,
+  (ACE_Handler::Proxy_Ptr const &handler_proxy,
    ACE_HANDLE handle,
    ACE_Message_Block *message_block,
    size_t bytes_to_write,
    int flags,
-   const void* act,
+   void const * act,
    ACE_HANDLE event,
    int priority ,
    int signal_number)
 {
-  ACE_Asynch_Write_Dgram_Result_Impl *implementation=nullptr;
+  ACE_Asynch_Write_Dgram_Result_Impl *implementation {};
   ACE_NEW_RETURN (implementation,
                   ACE_POSIX_Asynch_Write_Dgram_Result(handler_proxy,
                                                       handle,
@@ -344,11 +333,10 @@ ACE_POSIX_Proactor::create_asynch_write_dgram_result
   return implementation;
 }
 
-
 ACE_Asynch_Accept_Impl *
 ACE_POSIX_Proactor::create_asynch_accept ()
 {
-  ACE_Asynch_Accept_Impl *implementation = nullptr;
+  ACE_Asynch_Accept_Impl *implementation {};
   ACE_NEW_RETURN (implementation,
                   ACE_POSIX_Asynch_Accept (this),
                   nullptr);
@@ -358,12 +346,12 @@ ACE_POSIX_Proactor::create_asynch_accept ()
 
 ACE_Asynch_Accept_Result_Impl *
 ACE_POSIX_Proactor::create_asynch_accept_result
-  (const ACE_Handler::Proxy_Ptr &handler_proxy,
+  (ACE_Handler::Proxy_Ptr const &handler_proxy,
    ACE_HANDLE listen_handle,
    ACE_HANDLE accept_handle,
    ACE_Message_Block &message_block,
    size_t bytes_to_read,
-   const void* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -383,11 +371,10 @@ ACE_POSIX_Proactor::create_asynch_accept_result
   return implementation;
 }
 
-
 ACE_Asynch_Connect_Impl *
 ACE_POSIX_Proactor::create_asynch_connect ()
 {
-  ACE_Asynch_Connect_Impl *implementation = nullptr;
+  ACE_Asynch_Connect_Impl *implementation {};
   ACE_NEW_RETURN (implementation,
                   ACE_POSIX_Asynch_Connect (this),
                   nullptr);
@@ -397,9 +384,9 @@ ACE_POSIX_Proactor::create_asynch_connect ()
 
 ACE_Asynch_Connect_Result_Impl *
 ACE_POSIX_Proactor::create_asynch_connect_result
-  (const ACE_Handler::Proxy_Ptr &handler_proxy,
+  (ACE_Handler::Proxy_Ptr const &handler_proxy,
    ACE_HANDLE connect_handle,
-   const void* act,
+   void const * act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -416,11 +403,10 @@ ACE_POSIX_Proactor::create_asynch_connect_result
   return implementation;
 }
 
-
 ACE_Asynch_Transmit_File_Impl *
 ACE_POSIX_Proactor::create_asynch_transmit_file ()
 {
-  ACE_Asynch_Transmit_File_Impl *implementation = nullptr;
+  ACE_Asynch_Transmit_File_Impl *implementation {};
   ACE_NEW_RETURN (implementation,
                   ACE_POSIX_Asynch_Transmit_File (this),
                   nullptr);
@@ -429,7 +415,7 @@ ACE_POSIX_Proactor::create_asynch_transmit_file ()
 
 ACE_Asynch_Transmit_File_Result_Impl *
 ACE_POSIX_Proactor::create_asynch_transmit_file_result
-  (const ACE_Handler::Proxy_Ptr &handler_proxy,
+  (ACE_Handler::Proxy_Ptr const &handler_proxy,
    ACE_HANDLE socket,
    ACE_HANDLE file,
    ACE_Asynch_Transmit_File::Header_And_Trailer *header_and_trailer,
@@ -438,7 +424,7 @@ ACE_POSIX_Proactor::create_asynch_transmit_file_result
    u_long offset_high,
    size_t bytes_per_send,
    u_long flags,
-   const void *act,
+   void const *act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -464,9 +450,9 @@ ACE_POSIX_Proactor::create_asynch_transmit_file_result
 
 ACE_Asynch_Result_Impl *
 ACE_POSIX_Proactor::create_asynch_timer
-  (const ACE_Handler::Proxy_Ptr &handler_proxy,
-   const void *act,
-   const ACE_Time_Value &tv,
+  (ACE_Handler::Proxy_Ptr const &handler_proxy,
+   void const *act,
+   ACE_Time_Value const &tv,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -486,7 +472,7 @@ ACE_POSIX_Proactor::create_asynch_timer
 void
 ACE_POSIX_Proactor::application_specific_code (ACE_POSIX_Asynch_Result *asynch_result,
                                                size_t bytes_transferred,
-                                               const void */* completion_key*/,
+                                               void const */* completion_key*/,
                                                u_long error)
 {
   ACE_SEH_TRY
@@ -507,16 +493,18 @@ ACE_POSIX_Proactor::application_specific_code (ACE_POSIX_Asynch_Result *asynch_r
 int
 ACE_POSIX_Proactor::post_wakeup_completions (int how_many)
 {
-  ACE_POSIX_Wakeup_Completion *wakeup_completion = nullptr;
+  ACE_POSIX_Wakeup_Completion *wakeup_completion {};
 
-  for (int ci = 0; ci < how_many; ci++)
+  for (int ci = 0; ci < how_many; ++ci)
     {
       ACE_NEW_RETURN
         (wakeup_completion,
          ACE_POSIX_Wakeup_Completion (this->wakeup_handler_.proxy ()),
          -1);
       if (this->post_completion (wakeup_completion) == -1)
-        return -1;
+        {
+          return -1;
+        }
     }
 
   return 0;
@@ -528,50 +516,48 @@ ACE_POSIX_Proactor::get_impl_type ()
   return PROACTOR_POSIX;
 }
 
-
 /**
  * @class ACE_AIOCB_Notify_Pipe_Manager
  *
  * @brief This class manages the notify pipe of the AIOCB Proactor.
  *
  * This class acts as the Handler for the
- * <Asynch_Read> operations issued on the notify pipe. This
- * class is very useful in implementing <Asynch_Accept> operation
- * class for the <AIOCB_Proactor>. This is also useful for
- * implementing <post_completion> for <AIOCB_Proactor>.
+ * @c Asynch_Read operations issued on the notify pipe. This
+ * class is very useful in implementing @c Asynch_Accept operation
+ * class for the @c AIOCB_Proactor. This is also useful for
+ * implementing @c post_completion for @c AIOCB_Proactor.
 
- * <AIOCB_Proactor> class issues a <Asynch_Read> on
+ * @c AIOCB_Proactor class issues a @c Asynch_Read on
  * the pipe, using this class as the
  * Handler. <POSIX_Asynch_Result *>'s are sent through the
  * notify pipe. When <POSIX_Asynch_Result *>'s show up on the
- * notify pipe, the <POSIX_AIOCB_Proactor> dispatches the
- * completion of the <Asynch_Read_Stream> and calls the
- * <handle_read_stream> of this class. This class calls
- * <complete> on the <POSIX_Asynch_Result *> and thus calls the
+ * notify pipe, the @c POSIX_AIOCB_Proactor dispatches the
+ * completion of the @c Asynch_Read_Stream and calls the
+ * @c handle_read_stream of this class. This class calls
+ * @c complete on the <POSIX_Asynch_Result *> and thus calls the
  * application handler.
  * Handling the MessageBlock:
  * We give this message block to read the result pointer through
  * the notify pipe. We expect that to read 4 bytes from the
- * notify pipe, for each <accept> call. Before giving this
- * message block to another <accept>, we update <wr_ptr> and put
+ * notify pipe, for each @c accept call. Before giving this
+ * message block to another @c accept, we update @c wr_ptr and put
  * it in its initial position.
  */
 class ACE_AIOCB_Notify_Pipe_Manager : public ACE_Handler
 {
 public:
+  ACE_AIOCB_Notify_Pipe_Manager () = delete;
   /// Constructor. You need the posix proactor because you need to call
-  /// <application_specific_code>
+  /// @c application_specific_code
   ACE_AIOCB_Notify_Pipe_Manager (ACE_POSIX_AIOCB_Proactor *posix_aiocb_proactor);
-
-  /// Destructor.
   ~ACE_AIOCB_Notify_Pipe_Manager () override;
 
   /// Send the result pointer through the notification pipe.
   int notify ();
 
-  /// This is the call back method when <Asynch_Read> from the pipe is
+  /// This is the call back method when @c Asynch_Read from the pipe is
   /// complete.
-  void handle_read_stream (const ACE_Asynch_Read_Stream::Result &result) override;
+  void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result) override;
 
 private:
   /// The implementation proactor class.
@@ -586,9 +572,6 @@ private:
 
   /// To do asynch_read on the pipe.
   ACE_POSIX_Asynch_Read_Stream read_stream_;
-
-  /// Default constructor. Shouldnt be called.
-  ACE_AIOCB_Notify_Pipe_Manager ();
 };
 
 ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager (ACE_POSIX_AIOCB_Proactor *posix_aiocb_proactor)
@@ -598,10 +581,12 @@ ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager (ACE_POSIX_AIOCB_Pr
 {
   // Open the pipe.
   if (this->pipe_.open () == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT("%N:%l:%p\n"),
-                ACE_TEXT("ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager:")
-                ACE_TEXT("Open of pipe failed")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                     ACE_TEXT("%N:%l:%p\n"),
+                     ACE_TEXT("ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager:")
+                     ACE_TEXT("Open of pipe failed")));
+    }
 
   // Set write side in NONBLOCK mode
   ACE::set_flags (this->pipe_.write_handle (), ACE_NONBLOCK);
@@ -618,10 +603,12 @@ ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager (ACE_POSIX_AIOCB_Pr
                                nullptr, // Completion Key
                                nullptr) // Proactor
       == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT("%N:%l:%p\n"),
-                ACE_TEXT("ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager:")
-                ACE_TEXT("Open on Read Stream failed")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT("%N:%l:%p\n"),
+                  ACE_TEXT("ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager:")
+                  ACE_TEXT("Open on Read Stream failed")));
+    }
 
   // Issue an asynch_read on the read_stream of the notify pipe.
   if (this->read_stream_.read (this->message_block_,
@@ -629,10 +616,12 @@ ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager (ACE_POSIX_AIOCB_Pr
                                nullptr, // ACT
                                0) // Priority
       == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT("%N:%l:%p\n"),
-                ACE_TEXT("ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager:")
-                ACE_TEXT("Read from pipe failed")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT("%N:%l:%p\n"),
+                  ACE_TEXT("ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager:")
+                  ACE_TEXT("Read from pipe failed")));
+    }
 }
 
 ACE_AIOCB_Notify_Pipe_Manager::~ACE_AIOCB_Notify_Pipe_Manager ()
@@ -652,31 +641,32 @@ ACE_AIOCB_Notify_Pipe_Manager::~ACE_AIOCB_Notify_Pipe_Manager ()
 
   ACE_HANDLE h = this->pipe_.write_handle ();
   if (h != ACE_INVALID_HANDLE)
-     ACE_OS::closesocket (h);
+    {
+      ACE_OS::closesocket (h);
+    }
 
   h = this->pipe_.read_handle ();
   if ( h != ACE_INVALID_HANDLE)
-     ACE_OS::closesocket (h);
+    {
+      ACE_OS::closesocket (h);
+    }
 }
-
 
 int
 ACE_AIOCB_Notify_Pipe_Manager::notify ()
 {
   // Send the result pointer through the pipe.
   char char_send = 0;
-  ssize_t ret_val = ACE::send (this->pipe_.write_handle (),
-                               &char_send,
-                               sizeof (char_send));
+  ssize_t const ret_val = ACE::send (this->pipe_.write_handle (), &char_send, sizeof (char_send));
 
   if (ret_val < 0)
     {
       if (errno != EWOULDBLOCK)
 #if 0
-        ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P %t):%p\n"),
-                    ACE_TEXT ("ACE_AIOCB_Notify_Pipe_Manager::notify")
-                    ACE_TEXT ("Error:Writing on to notify pipe failed")));
+          ACELIB_ERROR ((LM_ERROR,
+                         ACE_TEXT ("(%P %t):%p\n"),
+                         ACE_TEXT ("ACE_AIOCB_Notify_Pipe_Manager::notify")
+                         ACE_TEXT ("Error:Writing on to notify pipe failed")));
 #endif /* 0 */
       return -1;
     }
@@ -686,14 +676,16 @@ ACE_AIOCB_Notify_Pipe_Manager::notify ()
 
 void
 ACE_AIOCB_Notify_Pipe_Manager::handle_read_stream
-  (const ACE_Asynch_Read_Stream::Result & /*result*/)
+  (ACE_Asynch_Read_Stream::Result const & /*result*/)
 {
   // 1. Start new read to avoid pipe overflow
 
   // Set the message block properly. Put the <wr_ptr> back in the
   // initial position.
   if (this->message_block_.length () > 0)
+    {
       this->message_block_.wr_ptr (this->message_block_.rd_ptr ());
+    }
 
   // One accept has completed. Issue a read to handle any
   // <post_completion>s in the future.
@@ -755,7 +747,6 @@ ACE_POSIX_AIOCB_Proactor::ACE_POSIX_AIOCB_Proactor (size_t max_aio_operations,
   // provide correct calls for virtual functions !!!
 }
 
-// Destructor.
 ACE_POSIX_AIOCB_Proactor::~ACE_POSIX_AIOCB_Proactor ()
 {
   this->close();
@@ -766,7 +757,6 @@ ACE_POSIX_AIOCB_Proactor::get_impl_type ()
 {
   return PROACTOR_AIOCB;
 }
-
 
 int
 ACE_POSIX_AIOCB_Proactor::close ()
@@ -789,7 +779,9 @@ void ACE_POSIX_AIOCB_Proactor::set_notify_handle (ACE_HANDLE h)
 int ACE_POSIX_AIOCB_Proactor::create_result_aiocb_list ()
 {
   if (aiocb_list_ != nullptr)
-    return 0;
+    {
+      return 0;
+    }
 
   ACE_NEW_RETURN (aiocb_list_, aiocb *[aiocb_list_max_size_], -1);
 
@@ -798,7 +790,7 @@ int ACE_POSIX_AIOCB_Proactor::create_result_aiocb_list ()
                   -1);
 
   // Initialize the array.
-  for (size_t ai = 0; ai < this->aiocb_list_max_size_; ai++)
+  for (size_t ai = 0; ai < this->aiocb_list_max_size_; ++ai)
     {
       aiocb_list_[ai] = nullptr;
       result_list_[ai] = nullptr;
@@ -816,13 +808,13 @@ int ACE_POSIX_AIOCB_Proactor::delete_result_aiocb_list ()
 
   // Try to cancel all uncompleted operations; POSIX systems may have
   // hidden system threads that still can work with our aiocbs!
-  for (ai = 0; ai < aiocb_list_max_size_; ai++)
+  for (ai = 0; ai < aiocb_list_max_size_; ++ai)
     if (this->aiocb_list_[ai] != nullptr)  // active operation
       this->cancel_aiocb (result_list_[ai]);
 
   int num_pending = 0;
 
-  for (ai = 0; ai < aiocb_list_max_size_; ai++)
+  for (ai = 0; ai < aiocb_list_max_size_; ++ai)
     {
       if (this->aiocb_list_[ai] == nullptr ) //  not active operation
         continue;
@@ -830,14 +822,12 @@ int ACE_POSIX_AIOCB_Proactor::delete_result_aiocb_list ()
       // Get the error and return status of the aio_ operation.
       int error_status  = 0;
       size_t transfer_count = 0;
-      int flg_completed = this->get_result_status (result_list_[ai],
-                                                   error_status,
-                                                   transfer_count);
+      int const flg_completed = this->get_result_status (result_list_[ai], error_status, transfer_count);
 
       //don't delete uncompleted AIOCB's
       if (flg_completed == 0)  // not completed !!!
         {
-          num_pending++;
+          ++num_pending;
 #if 0
           char * errtxt = ACE_OS::strerror (error_status);
           if (errtxt == 0)
@@ -845,7 +835,6 @@ int ACE_POSIX_AIOCB_Proactor::delete_result_aiocb_list ()
 
           char * op = (aiocb_list_[ai]->aio_lio_opcode == LIO_WRITE )?
             "WRITE":"READ" ;
-
 
           ACELIB_ERROR ((LM_ERROR,
                       ACE_TEXT("slot=%d op=%s status=%d xfercnt=%d %s\n"),
@@ -893,7 +882,7 @@ void ACE_POSIX_AIOCB_Proactor::check_max_aio_num ()
   // Officially, the Android OS does not support AIO so if ACE_HAS_AIO_CALLS is defined
   // then a 3rd party library must be in use and this check is invalid.
 
-  long max_os_aio_num = ACE_OS::sysconf (_SC_AIO_MAX);
+  long const max_os_aio_num = ACE_OS::sysconf (_SC_AIO_MAX);
 
   // Define max limit AIO's for concrete OS
   // -1 means that there is no limit, but it is not true
@@ -901,7 +890,9 @@ void ACE_POSIX_AIOCB_Proactor::check_max_aio_num ()
 
   if (max_os_aio_num > 0 &&
       aiocb_list_max_size_ > (unsigned long) max_os_aio_num)
-     aiocb_list_max_size_ = max_os_aio_num;
+  {
+    aiocb_list_max_size_ = max_os_aio_num;
+  }
 #endif
 
 #if defined (__FreeBSD__)
@@ -916,7 +907,9 @@ void ACE_POSIX_AIOCB_Proactor::check_max_aio_num ()
 
   if (aiocb_list_max_size_ <= 0
      || aiocb_list_max_size_ > ACE_AIO_MAX_SIZE)
-     aiocb_list_max_size_ = ACE_AIO_MAX_SIZE;
+  {
+    aiocb_list_max_size_ = ACE_AIO_MAX_SIZE;
+  }
 
   // check for max number files to open
 
@@ -932,7 +925,9 @@ void ACE_POSIX_AIOCB_Proactor::check_max_aio_num ()
 
   if (max_num_files > 0
       && aiocb_list_max_size_ > (unsigned long) max_num_files)
+  {
     aiocb_list_max_size_ = (unsigned long) max_num_files;
+  }
 
   ACELIB_DEBUG ((LM_DEBUG,
              "(%P | %t) ACE_POSIX_AIOCB_Proactor::Max Number of AIOs=%d\n",
@@ -946,8 +941,10 @@ ACE_POSIX_AIOCB_Proactor::create_notify_manager ()
   // on the notify pipe for doing the Asynch_Accept/Connect.
 
   if (aiocb_notify_pipe_manager_ == nullptr)
-    ACE_NEW (aiocb_notify_pipe_manager_,
-             ACE_AIOCB_Notify_Pipe_Manager (this));
+    {
+      ACE_NEW (aiocb_notify_pipe_manager_,
+               ACE_AIOCB_Notify_Pipe_Manager (this));
+    }
 }
 
 void
@@ -963,7 +960,7 @@ int
 ACE_POSIX_AIOCB_Proactor::handle_events (ACE_Time_Value &wait_time)
 {
   // Decrement <wait_time> with the amount of time spent in the method
-  ACE_Countdown_Time countdown (&wait_time);
+  ACE_Countdown_Time const countdown (std::addressof (wait_time));
   return this->handle_events_i (wait_time.msec ());
 }
 
@@ -986,7 +983,7 @@ ACE_POSIX_AIOCB_Proactor::post_completion (ACE_POSIX_Asynch_Result *result)
 {
   ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->mutex_, -1));
 
-  int ret_val = this->putq_result (result);
+  int const ret_val = this->putq_result (result);
 
   return ret_val;
 }
@@ -998,15 +995,19 @@ ACE_POSIX_AIOCB_Proactor::putq_result (ACE_POSIX_Asynch_Result *result)
   // we can't use GUARD as Proactor uses non-recursive mutex
 
   if (!result)
-    return -1;
+    {
+      return -1;
+    }
 
-  int sig_num = result->signal_number ();
-  int ret_val = this->result_queue_.enqueue_tail (result);
+  int const sig_num = result->signal_number ();
+  int const ret_val = this->result_queue_.enqueue_tail (result);
 
   if (ret_val == -1)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       "%N:%l:ACE_POSIX_AIOCB_Proactor::putq_result failed\n"),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                            "%N:%l:ACE_POSIX_AIOCB_Proactor::putq_result failed\n"),
+                           -1);
+    }
 
   this->notify_completion (sig_num);
 
@@ -1017,11 +1018,12 @@ ACE_POSIX_Asynch_Result * ACE_POSIX_AIOCB_Proactor::getq_result ()
 {
   ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->mutex_, nullptr));
 
-
-  ACE_POSIX_Asynch_Result* result = nullptr;
+  ACE_POSIX_Asynch_Result* result {};
 
   if (this->result_queue_.dequeue_head (result) != 0)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
 //  don't waste time if queue is empty - it is normal
 //  or check queue size before dequeue_head
@@ -1036,12 +1038,12 @@ ACE_POSIX_Asynch_Result * ACE_POSIX_AIOCB_Proactor::getq_result ()
 int ACE_POSIX_AIOCB_Proactor::clear_result_queue ()
 {
   int ret_val = 0;
-  ACE_POSIX_Asynch_Result* result = nullptr;
+  ACE_POSIX_Asynch_Result* result {};
 
   while ((result = this->getq_result ()) != nullptr)
     {
       delete result;
-      ret_val++;
+      ++ret_val;
     }
 
   return ret_val;
@@ -1050,7 +1052,7 @@ int ACE_POSIX_AIOCB_Proactor::clear_result_queue ()
 int ACE_POSIX_AIOCB_Proactor::process_result_queue ()
 {
   int ret_val = 0;
-  ACE_POSIX_Asynch_Result* result = nullptr;
+  ACE_POSIX_Asynch_Result* result {};
 
   while ((result = this->getq_result ()) != nullptr)
     {
@@ -1060,7 +1062,7 @@ int ACE_POSIX_AIOCB_Proactor::process_result_queue ()
              nullptr,  // No completion key.
              result->error());   //0, No error.
 
-      ret_val++;
+      ++ret_val;
     }
 
   return ret_val;
@@ -1085,7 +1087,7 @@ ACE_POSIX_AIOCB_Proactor::handle_events_i (u_long milli_seconds)
       timeout.tv_nsec = (milli_seconds - (timeout.tv_sec * 1000)) * 1000000;
       result_suspend = aio_suspend (aiocb_list_,
                                     aiocb_list_max_size_,
-                                    &timeout);
+                                    std::addressof (timeout));
     }
 
   // Check for errors
@@ -1106,7 +1108,7 @@ ACE_POSIX_AIOCB_Proactor::handle_events_i (u_long milli_seconds)
       int error_status = 0;
       size_t transfer_count = 0;
 
-      for (;; retval++)
+      for (;; ++retval)
         {
           ACE_POSIX_Asynch_Result *asynch_result =
             find_completed_aio (error_status,
@@ -1115,7 +1117,9 @@ ACE_POSIX_AIOCB_Proactor::handle_events_i (u_long milli_seconds)
                                 count);
 
           if (asynch_result == nullptr)
-            break;
+            {
+              break;
+            }
 
           // Call the application code.
           this->application_specific_code (asynch_result,
@@ -1144,11 +1148,15 @@ ACE_POSIX_AIOCB_Proactor::get_result_status (ACE_POSIX_Asynch_Result *asynch_res
   aiocb *aio_ptr (asynch_result);
   error_status  = aio_error (aio_ptr);
   if (error_status == EINPROGRESS)
-    return 0;  // not completed
+    {
+      return 0;  // not completed
+    }
 
-  ssize_t op_return = aio_return (aio_ptr);
+  ssize_t const op_return = aio_return (aio_ptr);
   if (op_return > 0)
-    transfer_count = static_cast<size_t> (op_return);
+    {
+      transfer_count = static_cast<size_t> (op_return);
+    }
   // else transfer_count is already 0, error_status reports the error.
   return 1; // completed
 }
@@ -1164,7 +1172,7 @@ ACE_POSIX_AIOCB_Proactor::find_completed_aio (int &error_status,
 
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->mutex_, nullptr));
 
-  ACE_POSIX_Asynch_Result *asynch_result = nullptr;
+  ACE_POSIX_Asynch_Result *asynch_result {};
 
   if (num_started_aio_ == 0)  // save time
     return nullptr;
@@ -1189,7 +1197,7 @@ ACE_POSIX_AIOCB_Proactor::find_completed_aio (int &error_status,
 
   aiocb_list_[index] = nullptr;
   result_list_[index] = nullptr;
-  aiocb_list_cur_size_--;
+  --aiocb_list_cur_size_;
 
   num_started_aio_--;  // decrement count active aios
   index++;             // for next iteration
@@ -1201,7 +1209,6 @@ ACE_POSIX_AIOCB_Proactor::find_completed_aio (int &error_status,
 
   return asynch_result;
 }
-
 
 int
 ACE_POSIX_AIOCB_Proactor::start_aio (ACE_POSIX_Asynch_Result *result,
@@ -1243,15 +1250,17 @@ ACE_POSIX_AIOCB_Proactor::start_aio (ACE_POSIX_Asynch_Result *result,
 
   // Find a free slot and store.
 
-  ssize_t slot = allocate_aio_slot (result);
+  ssize_t const slot = allocate_aio_slot (result);
 
   if (slot < 0)
-    return -1;
+    {
+      return -1;
+    }
 
-  size_t index = static_cast<size_t> (slot);
+  size_t const index = static_cast<size_t> (slot);
 
   result_list_[index] = result;   //Store result ptr anyway
-  aiocb_list_cur_size_++;
+  ++aiocb_list_cur_size_;
 
   ret_val = start_aio_i (result);
   switch (ret_val)
@@ -1269,7 +1278,7 @@ ACE_POSIX_AIOCB_Proactor::start_aio (ACE_POSIX_Asynch_Result *result,
     }
 
   result_list_[index] = nullptr;
-  aiocb_list_cur_size_--;
+  --aiocb_list_cur_size_;
   return -1;
 }
 
@@ -1295,17 +1304,21 @@ ACE_POSIX_AIOCB_Proactor::allocate_aio_slot (ACE_POSIX_Asynch_Result *result)
     }
   else  //try to find free slot as usual, but starting from 1
     {
-      for (i= 1; i < this->aiocb_list_max_size_; i++)
+      for (i= 1; i < this->aiocb_list_max_size_; ++i)
         if (result_list_[i] == nullptr)
-          break;
+          {
+            break;
+          }
     }
 
   if (i >= this->aiocb_list_max_size_)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-              "%N:%l:(%P | %t)::\n"
-              "ACE_POSIX_AIOCB_Proactor::allocate_aio_slot:"
-              "internal Proactor error 1\n"),
-              -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                           "%N:%l:(%P | %t)::\n"
+                           "ACE_POSIX_AIOCB_Proactor::allocate_aio_slot:"
+                           "internal Proactor error 1\n"),
+                           -1);
+    }
 
   //setup OS notification methods for this aio
   result->aio_sigevent.sigev_notify = SIGEV_NONE;
@@ -1324,7 +1337,7 @@ ACE_POSIX_AIOCB_Proactor::start_aio_i (ACE_POSIX_Asynch_Result *result)
   ACE_TRACE ("ACE_POSIX_AIOCB_Proactor::start_aio_i");
 
   int ret_val;
-  const ACE_TCHAR *ptype = nullptr;
+  ACE_TCHAR const *ptype {};
 
   // Start IO
   // The following aio_ptr anathema is required to work around a bug in
@@ -1355,15 +1368,16 @@ ACE_POSIX_AIOCB_Proactor::start_aio_i (ACE_POSIX_Asynch_Result *result)
       if (errno == EAGAIN || errno == ENOMEM)  //Ok, it will be deferred AIO
         ret_val = 1;
       else
-        ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("%N:%l:(%P | %t)::start_aio_i: aio_%s %p\n"),
-                    ptype,
-                    ACE_TEXT ("queueing failed")));
+        {
+          ACELIB_ERROR ((LM_ERROR,
+                         ACE_TEXT ("%N:%l:(%P | %t)::start_aio_i: aio_%s %p\n"),
+                         ptype,
+                         ACE_TEXT ("queueing failed")));
+        }
     }
 
   return ret_val;
 }
-
 
 int
 ACE_POSIX_AIOCB_Proactor::start_deferred_aio ()
@@ -1379,25 +1393,29 @@ ACE_POSIX_AIOCB_Proactor::start_deferred_aio ()
   // if such exists
 
   if (num_deferred_aiocb_ == 0)
-    return 0;  //  nothing to do
+    {
+      return 0;  //  nothing to do
+    }
 
   size_t i = 0;
 
-  for (i= 0; i < this->aiocb_list_max_size_; i++)
+  for (i= 0; i < this->aiocb_list_max_size_; ++i)
     if (result_list_[i] !=nullptr       // check for
        && aiocb_list_[i]  ==nullptr)     // deferred AIO
       break;
 
   if (i >= this->aiocb_list_max_size_)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                 "%N:%l:(%P | %t)::\n"
-                 "start_deferred_aio:"
-                 "internal Proactor error 3\n"),
-                 -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                           "%N:%l:(%P | %t)::\n"
+                           "start_deferred_aio:"
+                           "internal Proactor error 3\n"),
+                           -1);
+    }
 
   ACE_POSIX_Asynch_Result *result = result_list_[i];
 
-  int ret_val = start_aio_i (result);
+  int const ret_val = start_aio_i (result);
 
   switch (ret_val)
     {
@@ -1453,7 +1471,7 @@ ACE_POSIX_AIOCB_Proactor::cancel_aio (ACE_HANDLE handle)
 
     size_t ai = 0;
 
-    for (ai = 0; ai < this->aiocb_list_max_size_; ai++)
+    for (ai = 0; ai < this->aiocb_list_max_size_; ++ai)
       {
         if (this->result_list_[ai] == nullptr)    // Skip empty slot
           continue;
@@ -1467,12 +1485,12 @@ ACE_POSIX_AIOCB_Proactor::cancel_aio (ACE_HANDLE handle)
 
         if (this->aiocb_list_[ai] == nullptr)  // Canceling a deferred operation
           {
-            num_cancelled++;
-            this->num_deferred_aiocb_--;
+            ++num_cancelled;
+            --this->num_deferred_aiocb_;
 
             this->aiocb_list_[ai] = nullptr;
             this->result_list_[ai] = nullptr;
-            this->aiocb_list_cur_size_--;
+            --this->aiocb_list_cur_size_;
 
             asynch_result->set_error (ECANCELED);
             asynch_result->set_bytes_transferred (0);
@@ -1481,20 +1499,23 @@ ACE_POSIX_AIOCB_Proactor::cancel_aio (ACE_HANDLE handle)
           }
         else      // Cancel started aio
           {
-            int rc_cancel = this->cancel_aiocb (asynch_result);
+            int const rc_cancel = this->cancel_aiocb (asynch_result);
 
             if (rc_cancel == 0)    //notification in the future
               num_cancelled++;     //it is OS responsiblity
           }
       }
-
   } // release mutex_
 
   if (num_total == 0)
-    return 1;  // ALLDONE
+    {
+      return 1;  // ALLDONE
+    }
 
   if (num_cancelled == num_total)
-    return 0;  // CANCELLED
+    {
+      return 0;  // CANCELLED
+    }
 
   return 2; // NOT CANCELLED
 }
@@ -1504,19 +1525,20 @@ ACE_POSIX_AIOCB_Proactor::cancel_aiocb (ACE_POSIX_Asynch_Result * result)
 {
   // This method is called from cancel_aio
   // to cancel a previously submitted AIO request
-  int rc = ::aio_cancel (0, result);
+  int const rc = ::aio_cancel (0, result);
 
   // Check the return value and return 0/1/2 appropriately.
   if (rc == AIO_CANCELED)
-    return 0;
+    {
+      return 0;
+    }
   else if (rc == AIO_ALLDONE)
-    return 1;
+    {
+      return 1;
+    }
   else // (rc == AIO_NOTCANCELED)
     return 2;
 }
-
-
-// *********************************************************************
 
 #if defined(ACE_HAS_POSIX_REALTIME_SIGNALS)
 
@@ -1524,17 +1546,19 @@ ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor (size_t max_aio_operations)
   :  ACE_POSIX_AIOCB_Proactor (max_aio_operations,
                                ACE_POSIX_Proactor::PROACTOR_SIG)
 {
-  // = Set up the mask we'll use to block waiting for SIGRTMIN. Use that
-  // to add it to the signal mask for this thread, and also set the process
-  // signal action to pass signal information when we want it.
+  // Set up the mask used to block while waiting for SIGRTMIN. Add it
+  // to this thread's signal mask and set the process signal action to
+  // pass signal information when requested.
 
   // Clear the signal set.
   ACE_OS::sigemptyset (&this->RT_completion_signals_);
 
   // Add the signal number to the signal set.
   if (ACE_OS::sigaddset (&this->RT_completion_signals_, ACE_SIGRTMIN) == -1)
-    ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("ACE_POSIX_SIG_Proactor: %p\n"),
-                ACE_TEXT ("sigaddset")));
+    {
+      ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("ACE_POSIX_SIG_Proactor: %p\n"),
+                     ACE_TEXT ("sigaddset")));
+    }
   this->block_signals ();
   // Set up the signal action for SIGRTMIN.
   this->setup_signal_handler (ACE_SIGRTMIN);
@@ -1552,30 +1576,32 @@ ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor (const sigset_t signal_set,
   :  ACE_POSIX_AIOCB_Proactor (max_aio_operations,
                                ACE_POSIX_Proactor::PROACTOR_SIG)
 {
-  // = Keep <Signal_set> with the Proactor, mask all the signals and
-  //   setup signal actions for the signals in the <signal_set>.
-
-  // = Keep <signal_set> with the Proactor.
+  // Keep the signal set with the Proactor, mask its signals, and set
+  // up the process signal actions.
 
   // Empty the signal set first.
   if (sigemptyset (&this->RT_completion_signals_) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT("Error:(%P | %t):%p\n"),
-                ACE_TEXT("sigemptyset failed")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                     ACE_TEXT("Error:(%P | %t):%p\n"),
+                     ACE_TEXT("sigemptyset failed")));
+    }
 
   // For each signal number present in the <signal_set>, add it to
   // the signal set we use, and also set up its process signal action
   // to allow signal info to be passed into sigwait/sigtimedwait.
   int member = 0;
-  for (int si = ACE_SIGRTMIN; si <= ACE_SIGRTMAX; si++)
+  for (int si = ACE_SIGRTMIN; si <= ACE_SIGRTMAX; ++si)
     {
       member = sigismember (&signal_set,
                             si);
       if (member == -1)
-        ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT("%N:%l:(%P | %t)::%p\n"),
-                    ACE_TEXT("ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor:")
-                    ACE_TEXT("sigismember failed")));
+        {
+          ACELIB_ERROR ((LM_ERROR,
+                         ACE_TEXT("%N:%l:(%P | %t)::%p\n"),
+                         ACE_TEXT("ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor:")
+                         ACE_TEXT("sigismember failed")));
+        }
       else if (member == 1)
         {
           sigaddset (&this->RT_completion_signals_, si);
@@ -1611,8 +1637,8 @@ int
 ACE_POSIX_SIG_Proactor::handle_events (ACE_Time_Value &wait_time)
 {
   // Decrement <wait_time> with the amount of time spent in the method
-  ACE_Countdown_Time countdown (&wait_time);
-  return this->handle_events_i (&wait_time);
+  ACE_Countdown_Time const countdown (std::addressof (wait_time));
+  return this->handle_events_i (std::addressof (wait_time));
 }
 
 int
@@ -1627,10 +1653,12 @@ ACE_POSIX_SIG_Proactor::notify_completion (int sig_num)
   // Get this process id.
   pid_t const pid = ACE_OS::getpid ();
   if (pid == (pid_t) -1)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("Error:%N:%l(%P | %t):%p"),
-                       ACE_TEXT("<getpid> failed")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT("Error:%N:%l(%P | %t):%p"),
+                           ACE_TEXT("<getpid> failed")),
+                           -1);
+    }
 
   // Set the signal information.
   sigval value;
@@ -1642,21 +1670,25 @@ ACE_POSIX_SIG_Proactor::notify_completion (int sig_num)
 
   // Queue the signal.
   if (sigqueue (pid, sig_num, value) == 0)
-    return 0;
+    {
+      return 0;
+    }
 
   if (errno != EAGAIN)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("Error:%N:%l:(%P | %t):%p\n"),
-                       ACE_TEXT("<sigqueue> failed")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                            ACE_TEXT("Error:%N:%l:(%P | %t):%p\n"),
+                            ACE_TEXT("<sigqueue> failed")),
+                            -1);
+    }
   return -1;
 }
 
 ACE_Asynch_Result_Impl *
 ACE_POSIX_SIG_Proactor::create_asynch_timer
-  (const ACE_Handler::Proxy_Ptr &handler_proxy,
-   const void *act,
-   const ACE_Time_Value &tv,
+  (ACE_Handler::Proxy_Ptr const &handler_proxy,
+   void const *act,
+   ACE_Time_Value const &tv,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -1669,24 +1701,28 @@ ACE_POSIX_SIG_Proactor::create_asynch_timer
       int si;
       for (si = ACE_SIGRTMAX;
            (is_member == 0) && (si >= ACE_SIGRTMIN);
-           si--)
+           --si)
         {
           is_member = sigismember (&this->RT_completion_signals_,
                                    si);
           if (is_member == -1)
-            ACELIB_ERROR_RETURN ((LM_ERROR,
-                               "%N:%l:(%P | %t)::%s\n",
-                               "ACE_POSIX_SIG_Proactor::create_asynch_timer:"
-                               "sigismember failed"),
-                              0);
+            {
+              ACELIB_ERROR_RETURN ((LM_ERROR,
+                                    "%N:%l:(%P | %t)::%s\n",
+                                    "ACE_POSIX_SIG_Proactor::create_asynch_timer:"
+                                    "sigismember failed"),
+                                   0);
+            }
         }
 
       if (is_member == 0)
-        ACELIB_ERROR_RETURN ((LM_ERROR,
-                           "Error:%N:%l:(%P | %t)::%s\n",
-                           "ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor:"
-                           "Signal mask set empty"),
-                          0);
+        {
+          ACELIB_ERROR_RETURN ((LM_ERROR,
+                                "Error:%N:%l:(%P | %t)::%s\n",
+                                "ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor:"
+                                "Signal mask set empty"),
+                               0);
+        }
       else
         // + 1 to nullify loop increment.
         signal_number = si + 1;
@@ -1747,7 +1783,6 @@ ACE_POSIX_SIG_Proactor::setup_signal_handler (int signal_number) const
   return 0;
 }
 
-
 int
 ACE_POSIX_SIG_Proactor::block_signals () const
 {
@@ -1760,16 +1795,20 @@ ACE_POSIX_SIG_Proactor::allocate_aio_slot (ACE_POSIX_Asynch_Result *result)
   size_t i = 0;
 
   //try to find free slot as usual, starting from 0
-  for (i = 0; i < this->aiocb_list_max_size_; i++)
+  for (i = 0; i < this->aiocb_list_max_size_; ++i)
     if (result_list_[i] == nullptr)
-      break;
+      {
+        break;
+      }
 
   if (i >= this->aiocb_list_max_size_)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-              "%N:%l:(%P | %t)::\n"
-              "ACE_POSIX_SIG_Proactor::allocate_aio_slot "
-              "internal Proactor error 1\n"),
-              -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                           "%N:%l:(%P | %t)::\n"
+                           "ACE_POSIX_SIG_Proactor::allocate_aio_slot "
+                           "internal Proactor error 1\n"),
+                           -1);
+    }
 
   // setup OS notification methods for this aio
   // store index!!, not pointer in signal info
@@ -1785,7 +1824,7 @@ ACE_POSIX_SIG_Proactor::allocate_aio_slot (ACE_POSIX_Asynch_Result *result)
 }
 
 int
-ACE_POSIX_SIG_Proactor::handle_events_i (const ACE_Time_Value *timeout)
+ACE_POSIX_SIG_Proactor::handle_events_i (ACE_Time_Value const *timeout)
 {
   int result_sigwait = 0;
   siginfo_t sig_info;
@@ -1804,7 +1843,9 @@ ACE_POSIX_SIG_Proactor::handle_events_i (const ACE_Time_Value *timeout)
                                                  &sig_info,
                                                  timeout);
           if (result_sigwait == -1 && errno == EAGAIN)
-            return 0;
+            {
+              return 0;
+            }
         }
     }
   while (result_sigwait == -1 && errno == EINTR);
@@ -1852,7 +1893,7 @@ ACE_POSIX_SIG_Proactor::handle_events_i (const ACE_Time_Value *timeout)
   int ret_que = 0;
 
   if (flg_aio)
-    for (;; ret_aio++)
+    for (;; ++ret_aio)
       {
         ACE_POSIX_Asynch_Result *asynch_result =
           find_completed_aio (error_status,
@@ -1861,9 +1902,11 @@ ACE_POSIX_SIG_Proactor::handle_events_i (const ACE_Time_Value *timeout)
                               count);
 
         if (asynch_result == nullptr)
-          break;
+          {
+            break;
+          }
 
-        // Call the application code.
+          // Call the application code.
         this->application_specific_code (asynch_result,
                                          transfer_count,
                                          nullptr,             // No completion key.
@@ -1886,12 +1929,10 @@ ACE_POSIX_SIG_Proactor::handle_events_i (const ACE_Time_Value *timeout)
 
 #endif /* ACE_HAS_POSIX_REALTIME_SIGNALS */
 
-// *********************************************************************
-
 ACE_POSIX_Asynch_Timer::ACE_POSIX_Asynch_Timer
-  (const ACE_Handler::Proxy_Ptr &handler_proxy,
-   const void *act,
-   const ACE_Time_Value &tv,
+  (ACE_Handler::Proxy_Ptr const &handler_proxy,
+   void const *act,
+   ACE_Time_Value const &tv,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -1904,20 +1945,19 @@ ACE_POSIX_Asynch_Timer::ACE_POSIX_Asynch_Timer
 void
 ACE_POSIX_Asynch_Timer::complete (size_t       /* bytes_transferred */,
                                   int          /* success */,
-                                  const void * /* completion_key */,
+                                  void const * /* completion_key */,
                                   u_long       /* error */)
 {
   ACE_Handler *handler = this->handler_proxy_.get ()->handler ();
   if (handler != nullptr)
-    handler->handle_time_out (this->time_, this->act ());
+    {
+      handler->handle_time_out (this->time_, this->act ());
+    }
 }
 
-
-// *********************************************************************
-
 ACE_POSIX_Wakeup_Completion::ACE_POSIX_Wakeup_Completion
-  (const ACE_Handler::Proxy_Ptr &handler_proxy,
-   const void *act,
+  (ACE_Handler::Proxy_Ptr const &handler_proxy,
+   void const *act,
    ACE_HANDLE event,
    int priority,
    int signal_number)
@@ -1932,19 +1972,19 @@ ACE_POSIX_Wakeup_Completion::ACE_POSIX_Wakeup_Completion
 {
 }
 
-ACE_POSIX_Wakeup_Completion::~ACE_POSIX_Wakeup_Completion ()
-{
-}
+ACE_POSIX_Wakeup_Completion::~ACE_POSIX_Wakeup_Completion () = default;
 
 void
 ACE_POSIX_Wakeup_Completion::complete (size_t       /* bytes_transferred */,
                                        int          /* success */,
-                                       const void * /* completion_key */,
+                                       void const * /* completion_key */,
                                        u_long       /*  error */)
 {
   ACE_Handler *handler = this->handler_proxy_.get ()->handler ();
   if (handler != nullptr)
-    handler->handle_wakeup ();
+    {
+      handler->handle_wakeup ();
+    }
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

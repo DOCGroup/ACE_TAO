@@ -1,7 +1,5 @@
 /**
 
-
-
 @page ClientPortSpan Test README File
 
   Based on the Hello test client & server. Server pauses before returning to

@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file   SCTP_Fault_Detector.h
- *
+ *  @file SCTP_Fault_Detector.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 
 #ifndef SCTP_FAULT_DETECTOR_H
 #define SCTP_FAULT_DETECTOR_H
@@ -31,7 +26,6 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-
 extern "C" {
 #include <netinet/sctp.h>
 };
@@ -45,25 +39,29 @@ extern "C" {
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-typedef ACE_Acceptor<ConnectionAcceptHandler<ACE_SOCK_SEQPACK_ASSOCIATION>, ACE_SOCK_SEQPACK_ACCEPTOR>
-                      SCTP_ConnectionAcceptHandler;
-typedef ConnectionDetectHandler<ACE_SOCK_SEQPACK_ASSOCIATION> SCTP_ConnectionDetectHandler;
+using SCTP_ConnectionAcceptHandler =
+  ACE_Acceptor<ConnectionAcceptHandler<ACE_SOCK_SEQPACK_ASSOCIATION>, ACE_SOCK_SEQPACK_ACCEPTOR>;
+using SCTP_ConnectionDetectHandler = ConnectionDetectHandler<ACE_SOCK_SEQPACK_ASSOCIATION>;
 
 class SCTP_Connector : public ACE_SOCK_SEQPACK_Connector
 {
 public:
   SCTP_Connector();
+  SCTP_Connector(SCTP_Connector const&) = delete;
+  SCTP_Connector(SCTP_Connector&&) = delete;
+  SCTP_Connector& operator=(SCTP_Connector const&) = delete;
+  SCTP_Connector& operator=(SCTP_Connector&&) = delete;
   int connect (ACE_SOCK_SEQPACK_Association &new_association,
-               const ACE_Addr &remote_sap,
-               const ACE_Time_Value *timeout = 0,
-               const ACE_Addr &local_sap = ACE_Addr::sap_any,
+               ACE_Addr const &remote_sap,
+               ACE_Time_Value const *timeout = nullptr,
+               ACE_Addr const &local_sap = ACE_Addr::sap_any,
                int reuse_addr = 0,
                int flags = 0,
                int perms = 0,
                int protocol = 132);
   void set_heart_beat(int hb);
 private:
-  int heart_beat_;
+  int heart_beat_ {};
 };
 
 class SCTP_Fault_Detector : public Fault_Detector_T<
@@ -72,9 +70,9 @@ class SCTP_Fault_Detector : public Fault_Detector_T<
           SCTP_ConnectionDetectHandler >
 {
 public:
-    virtual ~SCTP_Fault_Detector();
+    ~SCTP_Fault_Detector() override = default;
 private:
-    virtual int parse_conf(int argc, ACE_TCHAR** argv);
+    int parse_conf(int argc, ACE_TCHAR** argv) override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    cdr_op_cs.cpp
+ *  @file cdr_op_cs.cpp
  *
- *  Concrete visitor for valueboxes.
+ *  @brief Concrete visitor for valueboxes.
  *  This one provides code generation for the CDR operators.
  *
  *  @author Gary Maxey
  */
-//=============================================================================
 
 #include "valuebox.h"
 
@@ -16,10 +13,6 @@ be_visitor_valuebox_cdr_op_cs::be_visitor_valuebox_cdr_op_cs (
     be_visitor_context *ctx
   )
   : be_visitor_valuebox (ctx)
-{
-}
-
-be_visitor_valuebox_cdr_op_cs::~be_visitor_valuebox_cdr_op_cs ()
 {
 }
 
@@ -34,7 +27,7 @@ be_visitor_valuebox_cdr_op_cs::visit_valuebox (be_valuebox *node)
       return 0;
     }
 
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
   node->cli_stub_cdr_op_gen (true);
 
   TAO_INSERT_COMMENT (os);
@@ -47,8 +40,7 @@ be_visitor_valuebox_cdr_op_cs::visit_valuebox (be_valuebox *node)
   *os << "::CORBA::Boolean" << be_nl
       << "operator<< (" << be_idt << be_idt_nl
       << "TAO_OutputCDR &strm," << be_nl
-      << "const " << node->full_name ()
-      << " *_tao_valuebox)" << be_uidt
+      << node->full_name () << " const *_tao_valuebox)" << be_uidt
       << be_uidt_nl
       << "{" << be_idt_nl;
   *os << "return" << be_idt_nl

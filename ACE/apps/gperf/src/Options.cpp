@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  * Copyright (C) 1989 Free Software Foundation, Inc.
  * written by Douglas C. Schmidt (d.schmidt@vanderbilt.edu)
@@ -25,47 +23,66 @@
 #include "ace/Get_Opt.h"
 #include "Iterator.h"
 #include "ace/ACE.h"
+#include "ace/ace_wchar.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/Truncate.h"
 
-/// These need to appear before the global class instantiation, since
-/// they are static members with a default constructor that initializes
-/// an ACE_Allocator needed in the Options class constructor.
-ACE_CString Options::function_name_;
-ACE_CString Options::fill_default_;
-ACE_CString Options::key_name_;
-ACE_CString Options::class_name_;
-ACE_CString Options::hash_name_;
-ACE_CString Options::delimiters_;
+namespace
+{
+  void
+  print_option (ACE_TCHAR const *option)
+  {
+    if (option == nullptr)
+      {
+        option = ACE_TEXT ("");
+      }
+
+#if defined (ACE_USES_WCHAR)
+    ACE_Wide_To_Ascii narrow_option (option);
+    char const *narrow = narrow_option.char_rep ();
+    ACE_OS::printf ("%s ", narrow == nullptr ? "" : narrow);
+#else
+    ACE_OS::printf ("%s ", option);
+#endif
+  }
+}
+
+/// Define option strings before the global Options object that initializes them.
+std::string Options::function_name_;
+std::string Options::fill_default_;
+std::string Options::key_name_;
+std::string Options::class_name_;
+std::string Options::hash_name_;
+std::string Options::delimiters_;
 
 /// Global option coordinator for the entire program.
 Options option;
 
 /// Current program version.
-extern const char *version_string;
+extern char const *version_string;
 
 /// Size to jump on a collision.
-static const int DEFAULT_JUMP_VALUE = 5;
+static constexpr int DEFAULT_JUMP_VALUE = 5;
 
 /// Default name for generated lookup function.
-static const char *const DEFAULT_NAME = "in_word_set";
+static constexpr char const *DEFAULT_NAME = "in_word_set";
 
 /// Default filler for keyword table.
-static const char *const DEFAULT_FILL = "";
+static constexpr char const *DEFAULT_FILL = "";
 
 /// Default name for the key component.
-static const char *const DEFAULT_KEY = "name";
+static constexpr char const *DEFAULT_KEY = "name";
 
 /// Default name for the generated class.
-static const char *const DEFAULT_CLASS_NAME = "Perfect_Hash";
+static constexpr char const *DEFAULT_CLASS_NAME = "Perfect_Hash";
 
 /// Default name for generated hash function.
-static const char *const DEFAULT_HASH_NAME = "hash";
+static constexpr char const *DEFAULT_HASH_NAME = "hash";
 
 /// Default delimiters that separate keywords from their attributes.
-static const char *const DEFAULT_DELIMITERS = ",\n";
+static constexpr char const *DEFAULT_DELIMITERS = ",\n";
 
 int Options::option_word_;
 int Options::total_switches_;
@@ -77,15 +94,15 @@ int Options::initial_asso_value_;
 int Options::argc_;
 ACE_TCHAR **Options::argv_;
 int Options::iterations_;
-char Options::key_positions_[MAX_KEY_POS];
+std::array<char, MAX_KEY_POS> Options::key_positions_;
 
 /// Prints program usage to standard error stream.
 void
 Options::usage ()
 {
   ACE_ERROR ((LM_ERROR,
-              "Usage: %n [-abBcCdDef[num]gGhH<hashname>i<init>IjJ"
-              "k<keys>K<keyname>lL<language>mMnN<function name>o"
+              "Usage: %n [-bBcCdDe<delimiters>Ef[num]F<fill>gGhH<hashname>"
+              "i<init>IjJk<keys>K<keyname>lmMnN<function name>o"
               "Oprs<size>S<switches>tTvVZ<class name>].\n"
               "(type %n -h for help)\n"));
 }
@@ -96,9 +113,17 @@ Options::print_options ()
 {
   ACE_OS::printf ("/* Command-line: ");
 
-  ACE_OS::printf ("%s ", ACE_TEXT_ALWAYS_CHAR (ACE::basename (argv_[0])));
-  for (int i = 1; i < argc_; i++)
-    ACE_OS::printf ("%s ", ACE_TEXT_ALWAYS_CHAR (argv_[i]));
+  if (argv_ != nullptr && argc_ > 0 && argv_[0] != nullptr)
+    {
+      print_option (ACE::basename (argv_[0]));
+    }
+  else
+    {
+      print_option (nullptr);
+    }
+
+  for (int i = 1; argv_ != nullptr && i < argc_; ++i)
+    print_option (argv_[i]);
 
   ACE_OS::printf ("*/\n");
 }
@@ -112,14 +137,14 @@ Options::key_sort (char *base, int len)
 {
   int j = 0;
   int i = 0;
-  for (i = 0, j = len - 1; i < j; i++)
+  for (i = 0, j = len - 1; i < j; ++i)
     {
       int curr = 0;
       int tmp = 0;
 
       for (curr = i + 1, tmp = base[curr];
            curr > 0 && tmp >= base[curr - 1];
-           curr--)
+           --curr)
         if ((base[curr] = base[curr - 1]) == tmp)
           // Oh no, a duplicate!!!
           return 0;
@@ -140,7 +165,7 @@ Options::Options ()
   total_keysig_size_ = 2;
   delimiters_ = DEFAULT_DELIMITERS;
   jump_ = DEFAULT_JUMP_VALUE;
-  option_word_ = DEFAULTCHARS | C;
+  option_word_ = DEFAULTCHARS;
   function_name_ = DEFAULT_NAME;
   fill_default_ = DEFAULT_FILL;
   key_name_ = DEFAULT_KEY;
@@ -155,13 +180,12 @@ Options::~Options ()
 {
   if (ACE_BIT_ENABLED (option_word_, DEBUGGING))
     {
-      char *ptr = nullptr;
+      char *ptr {};
 
       ACE_OS::fprintf (stderr,
                        "\ndumping Options:"
                        "\nDEBUGGING is...: %s"
                        "\nORDER is.......: %s"
-                       "\nANSI is........: %s"
                        "\nTYPE is........: %s"
                        "\nINLINE is......: %s"
                        "\nRANDOM is......: %s"
@@ -176,8 +200,6 @@ Options::~Options ()
                        "\nNOTYPE is......: %s"
                        "\nGLOBAL is......: %s"
                        "\nCONSTANT is....: %s"
-                       "\nCPLUSPLUS is...: %s"
-                       "\nC is...........: %s"
                        "\nENUM is........: %s"
                        "\nSTRCASECMP is..: %s"
                        "\nOPTIMIZE is....: %s"
@@ -196,7 +218,6 @@ Options::~Options ()
                        "\n",
                        ACE_BIT_ENABLED (option_word_, DEBUGGING) ? "enabled" : "disabled",
                        ACE_BIT_ENABLED (option_word_, ORDER) ? "enabled" : "disabled",
-                       ACE_BIT_ENABLED (option_word_, ANSI) ? "enabled" : "disabled",
                        ACE_BIT_ENABLED (option_word_, TYPE) ? "enabled" : "disabled",
                        ACE_BIT_ENABLED (option_word_, INLINE) ? "enabled" : "disabled",
                        ACE_BIT_ENABLED (option_word_, RANDOM) ? "enabled" : "disabled",
@@ -211,8 +232,6 @@ Options::~Options ()
                        ACE_BIT_ENABLED (option_word_, NOTYPE) ? "enabled" : "disabled",
                        ACE_BIT_ENABLED (option_word_, GLOBAL) ? "enabled" : "disabled",
                        ACE_BIT_ENABLED (option_word_, CONSTANT) ? "enabled" : "disabled",
-                       ACE_BIT_ENABLED (option_word_, CPLUSPLUS) ? "enabled" : "disabled",
-                       ACE_BIT_ENABLED (option_word_, C) ? "enabled" : "disabled",
                        ACE_BIT_ENABLED (option_word_, ENUM) ? "enabled" : "disabled",
                        ACE_BIT_ENABLED (option_word_, STRCASECMP) ? "enabled" : "disabled",
                        ACE_BIT_ENABLED (option_word_, OPTIMIZE) ? "enabled" : "disabled",
@@ -236,11 +255,15 @@ Options::~Options ()
                        "maximum keysig size = %d\nkey positions are:\n",
                        total_keysig_size_);
 
-      for (ptr = key_positions_; *ptr != EOS; ptr++)
+      for (ptr = key_positions_.data (); *ptr != EOS; ++ptr)
         if (*ptr == WORD_END)
-          ACE_OS::fprintf (stderr, "$\n");
+          {
+            ACE_OS::fprintf (stderr, "$\n");
+          }
         else
-          ACE_OS::fprintf (stderr, "%d\n", *ptr);
+          {
+            ACE_OS::fprintf (stderr, "%d\n", *ptr);
+          }
 
       ACE_OS::fprintf (stderr, "finished dumping Options\n");
     }
@@ -252,9 +275,11 @@ int
 Options::parse_args (int argc, ACE_TCHAR *argv[])
 {
   if (ACE_LOG_MSG->open (argv[0]) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
-  ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("abBcCdDe:Ef:F:gGhH:i:IJj:k:K:lL:mMnN:oOprs:S:tTvVZ:"));
+  ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("bBcCdDe:Ef:F:gGhH:i:IJj:k:K:lmMnN:oOprs:S:tTvVZ:QR"));
 
   argc_ = argc;
   argv_ = argv;
@@ -264,12 +289,6 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
     {
       switch (option_char)
         {
-          // Generated coded uses the ANSI prototype format.
-        case 'a':
-          {
-            ACE_SET_BITS (option_word_, ANSI);
-            break;
-          }
           // Generate code for Linear Search.
         case 'b':
           {
@@ -349,7 +368,6 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
           {
             Options::usage ();
             ACE_OS::fprintf (stderr,
-                             "-a\tGenerate ANSI standard C output code, i.e., function prototypes.\n"
                              "-b\tGenerate code for Linear Search.\n"
                              "-B\tGenerate code for Binary Search.\n"
                              "-c\tGenerate comparison code using strncmp rather than strcmp.\n"
@@ -382,6 +400,8 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                              "-j\tAffects the ``jump value,'' i.e., how far to advance the associated\n"
                              "\tcharacter value upon collisions.  Must be an odd number, default is %d.\n"
                              "-J\tSkips '#include \"ace/OS_NS_string.h\"' part in the output.\n"
+                             "-Q\tSkips '#include <cstring>' in C++ output.\n"
+                             "-R\tSkips C++17 standard headers in the output.\n"
                              "-k\tAllows selection of the key positions used in the hash function.\n"
                              "\tThe allowable choices range between 1-%d, inclusive.  The positions\n"
                              "\tare separated by commas, ranges may be used, and key positions may\n"
@@ -392,11 +412,9 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                              "\tstructure.\n"
                              "-l\tCompare key lengths before trying a string comparison.  This helps\n"
                              "\tcut down on the number of string comparisons made during the lookup.\n"
-                             "-L\tGenerates code in the language specified by the option's argument.\n"
-                             "\tLanguages handled are currently C++ and C.  The default is C.\n"
                              "-m\tAvoids the warning about identical hash values. This is valid\n"
                              "\tonly if the -D option is enabled.\n"
-                             "-M\tSkips class definition in the output. This is valid only in C++ mode.\n"
+                             "-M\tSkip the class definition in the generated output.\n"
                              "-n\tDo not include the length of the keyword when computing the hash\n"
                              "\tfunction.\n"
                              "-N\tAllow user to specify name of generated lookup function.  Default\n"
@@ -419,13 +437,13 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                              "\tvalue about 3 times smaller than the number of input keys. A\n"
                              "\tlarger table should decrease the time required for an unsuccessful\n"
                              "\tsearch, at the expense of extra table space.  Default value is 1.\n"
-                             "-S\tCauses the generated C code to use a switch statement scheme, rather\n"
+                             "-S\tCauses the generated code to use a switch statement scheme, rather\n"
                              "\tthan an array lookup table.  This can lead to a reduction in both\n"
                              "\ttime and space requirements for some keyfiles.  The argument to\n"
                              "\tthis option determines how many switch statements are generated.\n"
                              "\tA value of 1 generates 1 switch containing all the elements, a value\n"
                              "\tof 2 generates 2 tables with 1/2 the elements in each table, etc.\n"
-                             "\tThis is useful since many C compilers cannot correctly generate code\n"
+                             "\tThis is useful since some compilers cannot correctly generate code\n"
                              "\tfor large switch statements.\n"
                              "-t\tAllows the user to include a structured type declaration for\n"
                              "\tgenerated code. Any text before %%%% is consider part of the type\n"
@@ -487,10 +505,22 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
             ACE_SET_BITS (option_word_, SKIPSTRINGH);
             break;
           }
+        // Skip including the C++ standard string header.
+        case 'Q':
+          {
+            ACE_SET_BITS (option_word_, SKIPSTDCSTRING);
+            break;
+          }
+        // Skip including the C++17 standard headers.
+        case 'R':
+          {
+            ACE_SET_BITS (option_word_, SKIPCPP17HEADERS);
+            break;
+          }
         // Sets key positions used for hash function.
         case 'k':
           {
-            const int BAD_VALUE = -1;
+            int const BAD_VALUE = -1;
             int value;
             Iterator expand (ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ()),
                              1,
@@ -501,40 +531,57 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
 
             // Use all the characters for hashing!!!!
             if (*get_opt.opt_arg () == '*')
-              option_word_ = (option_word_ & ~DEFAULTCHARS) | ALLCHARS;
+              {
+                option_word_ = (option_word_ & ~DEFAULTCHARS) | ALLCHARS;
+              }
             else
               {
                 char *l_key_pos;
 
-                for (l_key_pos = key_positions_;
+                for (l_key_pos = key_positions_.data ();
                      (value = expand ()) != EOS;
-                     l_key_pos++)
+                     ++l_key_pos)
                   if (value == BAD_VALUE)
-                    ACE_ERROR_RETURN ((LM_ERROR,
-                                       "Illegal key value or range, use 1,2,3-%d,'$' or '*'.\n%r",
-                                       MAX_KEY_POS - 1,
-                                       usage),
-                                      -1);
+                    {
+                      ACE_ERROR_RETURN ((LM_ERROR,
+                                         "Illegal key value or range, use 1,2,3-%d,'$' or '*'.\n%r",
+                                         MAX_KEY_POS - 1,
+                                         usage),
+                                        -1);
+                    }
+                  else if (l_key_pos == key_positions_.data () + MAX_KEY_POS - 1)
+                    {
+                      ACE_ERROR_RETURN ((LM_ERROR,
+                                         "Maximum of %d key positions may be specified.\n",
+                                         MAX_KEY_POS - 1),
+                                        -1);
+                    }
                   else
-                    *l_key_pos = static_cast<char> (value);
+                    {
+                      *l_key_pos = static_cast<char> (value);
+                    }
 
                 *l_key_pos = EOS;
 
-                total_keysig_size_ = ACE_Utils::truncate_cast<u_int> (l_key_pos - key_positions_);
+                total_keysig_size_ = ACE_Utils::truncate_cast<u_int> (l_key_pos - key_positions_.data ());
                 if (total_keysig_size_ == 0)
                   ACE_ERROR_RETURN ((LM_ERROR,
                                      "No keys selected.\n%r",
                                      &Options::usage),
                                     -1);
-                else if (key_sort (key_positions_, total_keysig_size_) == 0)
-                  ACE_ERROR_RETURN ((LM_ERROR,
-                                     "Duplicate keys selected\n%r",
-                                     &Options::usage),
-                                    -1);
+                else if (key_sort (key_positions_.data (), total_keysig_size_) == 0)
+                  {
+                    ACE_ERROR_RETURN ((LM_ERROR,
+                                       "Duplicate keys selected\n%r",
+                                       &Options::usage),
+                                      -1);
+                  }
                 if (total_keysig_size_ != 2
                     || (key_positions_[0] != 1
                         || key_positions_[1] != WORD_END))
-                  ACE_CLR_BITS (option_word_, DEFAULTCHARS);
+                  {
+                    ACE_CLR_BITS (option_word_, DEFAULTCHARS);
+                  }
               }
             break;
           }
@@ -550,30 +597,13 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
             ACE_SET_BITS (option_word_, LENTABLE);
             break;
           }
-        // Deal with different generated languages.
-        case 'L':
-          {
-            option_word_ &= ~C;
-            if (!ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT("C++")))
-              ACE_SET_BITS (option_word_, (CPLUSPLUS | ANSI));
-            else if (!ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT("C")))
-              ACE_SET_BITS (option_word_, C);
-            else
-              {
-                ACE_ERROR ((LM_ERROR,
-                            "unsupported language option %s, defaulting to C\n",
-                            get_opt.opt_arg ()));
-                ACE_SET_BITS (option_word_, C);
-              }
-            break;
-          }
         // Don't print the warnings.
         case 'm':
           {
             ACE_SET_BITS (option_word_, MUTE);
             break;
           }
-        // Skip the class definition while in C++ mode.
+        // Skip the class definition in the generated C++ code.
         case 'M':
           {
             ACE_SET_BITS (option_word_, SKIPCLASS);
@@ -684,7 +714,6 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
           usage ();
           return -1;
         }
-
     }
 
   if (argv[get_opt.opt_ind ()] &&
@@ -778,38 +807,38 @@ Options::jump ()
 }
 
 /// Returns the generated function name.
-const char *
+std::string const&
 Options::function_name ()
 {
-  return function_name_.c_str ();
+  return function_name_;
 }
 
 /// Returns the fill default
-const char *
+std::string const&
 Options::fill_default ()
 {
-  return fill_default_.c_str ();
+  return fill_default_;
 }
 
 /// Returns the keyword key name.
-const char *
+std::string const&
 Options::key_name ()
 {
-  return key_name_.c_str ();
+  return key_name_;
 }
 
 /// Returns the hash function name.
-const char *
+std::string const&
 Options::hash_name ()
 {
-  return hash_name_.c_str ();
+  return hash_name_;
 }
 
 /// Returns the generated class name.
-const char *
+std::string const&
 Options::class_name ()
 {
-  return class_name_.c_str ();
+  return class_name_;
 }
 
 /// Returns the initial associated character value.
@@ -827,10 +856,10 @@ Options::iterations ()
 }
 
 /// Returns the string used to delimit keywords from other attributes.
-const char *
+std::string const&
 Options::delimiter ()
 {
-  return delimiters_.c_str ();
+  return delimiters_;
 }
 
 /// Gets the total number of switch statements to generate.
@@ -839,4 +868,3 @@ Options::total_switches ()
 {
   return total_switches_;
 }
-

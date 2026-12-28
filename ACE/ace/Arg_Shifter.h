@@ -1,12 +1,7 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file     Arg_Shifter.h
- *
+ *  @file Arg_Shifter.h
  *  @author Seth Widoff
  */
-//=============================================================================
 
 #ifndef ACE_ARG_SHIFTER_H
 #define ACE_ARG_SHIFTER_H
@@ -53,6 +48,10 @@ template <typename CHAR_TYPE>
 class ACE_Arg_Shifter_T
 {
 public:
+  ACE_Arg_Shifter_T (ACE_Arg_Shifter_T const &) = delete;
+  ACE_Arg_Shifter_T (ACE_Arg_Shifter_T &&) = delete;
+  ACE_Arg_Shifter_T &operator= (ACE_Arg_Shifter_T const &) = delete;
+  ACE_Arg_Shifter_T &operator= (ACE_Arg_Shifter_T &&) = delete;
   /**
    * Initialize the ACE_Arg_Shifter to the vector over which to
    * iterate. Optionally, also provide the temporary array for
@@ -76,19 +75,17 @@ public:
    */
   ACE_Arg_Shifter_T (int &argc,
                      CHAR_TYPE const **argv,
-                     CHAR_TYPE const **temp = 0);
+                     CHAR_TYPE const **temp = nullptr);
 
   /// Same behavior as the preceding constructor, but without the
   /// "const" qualifier.
   ACE_Arg_Shifter_T (int &argc,
                      CHAR_TYPE **argv,
-                     CHAR_TYPE **temp = 0);
-
-  /// Destructor.
+                     CHAR_TYPE **temp = nullptr);
   ~ACE_Arg_Shifter_T ();
 
   /// Get the current head of the vector.
-  const CHAR_TYPE *get_current () const;
+  CHAR_TYPE const *get_current () const;
 
   /**
    * If the @a flag matches the current_arg of arg shifter
@@ -174,24 +171,18 @@ public:
   /// Returns the number of args left to see in the vector.
   int is_anything_left () const;
 
-  /// Returns 1 if there's a next item in the vector and it begins with
+  /// Returns true if there's a next item in the vector and it begins with
   /// '-'.
-  int is_option_next () const;
+  bool is_option_next () const;
 
-  /// Returns 1 if there's a next item in the vector and it doesn't
+  /// Returns true if there's a next item in the vector and it doesn't
   /// begin with '-'.
-  int is_parameter_next () const;
+  bool is_parameter_next () const;
 
   /// Returns the number of irrelevant args seen.
   int num_ignored_args () const;
 
 private:
-  /// Copy Constructor should not be used.
-  ACE_Arg_Shifter_T (ACE_Arg_Shifter_T const &) = delete;
-
-  /// Assignment '=' operator should not be used.
-  ACE_Arg_Shifter_T operator= (ACE_Arg_Shifter_T const &) = delete;
-
   /// Refactor the constructor logic.
   void init ();
 
@@ -207,19 +198,19 @@ private:
   /// The array in which the arguments are reordered.
   CHAR_TYPE **argv_;
 
-  /// The element in <temp_> we're currently examining.
-  int current_index_;
+  /// The element in @c temp_ we're currently examining.
+  int current_index_ {};
 
-  /// The index of <argv_> in which we'll stick the next unknown
+  /// The index of @c argv_ in which we'll stick the next unknown
   /// argument.
   int back_;
 
-  /// The index of <argv_> in which we'll stick the next known
+  /// The index of @c argv_ in which we'll stick the next known
   /// argument.
   /** This is not really the "front" at all.  It's the point after
    * which the unknown arguments end and at which the known arguments begin.
    */
-  int front_;
+  int front_ {};
 };
 
 using ACE_Arg_Shifter = ACE_Arg_Shifter_T<ACE_TCHAR>;

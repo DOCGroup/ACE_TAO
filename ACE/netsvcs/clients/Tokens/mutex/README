@@ -1,5 +1,3 @@
-
-
 test_mutex
 
 test_mutex tests ACE_Local_Mutex and ACE_Remote_Mutex with both local
@@ -9,7 +7,7 @@ threads access the same proxy (and, of course, the same logical
 token.)
 
 test_mutex can take the number of threads to run from the
-command-line.  Thus, to run the test with one thread and local
+command-line. Thus, to run the test with one thread and local
 mutexes, type:
 
 % ./test_mutex
@@ -21,4 +19,3 @@ To run the test with 10 threads and local mutexes, type:
 To run the test with 10 threads and remote mutexes, type:
 
 % ./test_mutex -t 10 -r
-

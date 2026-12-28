@@ -1,14 +1,9 @@
-// -*- C++ -*-
-
-// ===================================================================
 /**
- *  @file   UIOP_Connection_Handler.h
- *
+ *  @file UIOP_Connection_Handler.h
  *  @author Originally by Ossama Othman <ossama@ece.uci.edu> as
  *   UIOP_Connect.h
  *  @author modified by Balachandran Natarajan <bala@cs.wustl.edu>
  */
-// ===================================================================
 #ifndef TAO_UIOP_CONNECTION_HANDLER_H
 #define TAO_UIOP_CONNECTION_HANDLER_H
 
@@ -30,8 +25,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// ****************************************************************
-
 /**
  * @class TAO_UIOP_Connection_Handler
  *
@@ -40,53 +33,55 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
  * The Connection handler which is common for the Acceptor and
  * the Connector
  */
-class TAO_Strategies_Export TAO_UIOP_Connection_Handler : public TAO_UIOP_SVC_HANDLER,
-                                                          public TAO_Connection_Handler
+class TAO_Strategies_Export TAO_UIOP_Connection_Handler
+  : public TAO_UIOP_SVC_HANDLER
+  , public TAO_Connection_Handler
 {
 public:
-  TAO_UIOP_Connection_Handler (ACE_Thread_Manager* t = 0);
+  TAO_UIOP_Connection_Handler (TAO_UIOP_Connection_Handler const &) = delete;
+  TAO_UIOP_Connection_Handler &operator= (TAO_UIOP_Connection_Handler const &) = delete;
+  TAO_UIOP_Connection_Handler (TAO_UIOP_Connection_Handler &&) = delete;
+  TAO_UIOP_Connection_Handler &operator= (TAO_UIOP_Connection_Handler &&) = delete;
+  explicit TAO_UIOP_Connection_Handler (ACE_Thread_Manager *t = nullptr);
 
-  /// Constructor.
-  TAO_UIOP_Connection_Handler (TAO_ORB_Core *orb_core);
-
-  /// Destructor.
+  explicit TAO_UIOP_Connection_Handler (TAO_ORB_Core *orb_core);
   ~TAO_UIOP_Connection_Handler ();
 
-  //@{
+  /// @{
   /**
    * Connection_Handler overloads
    */
-  virtual int open_handler (void *);
-  //@}
+  int open_handler (void *) override;
+  /// @}
 
   /// Close called by the Acceptor or Connector when connection
   /// establishment fails.
-  int close (u_long = 0);
+  int close (u_long = 0) override;
 
-  //@{
+  /// @{
   /** @name Event Handler overloads
    */
-  virtual int open (void *);
-  virtual int resume_handler ();
-  virtual int close_connection ();
-  virtual int handle_input (ACE_HANDLE);
-  virtual int handle_output (ACE_HANDLE);
-  virtual int handle_close (ACE_HANDLE, ACE_Reactor_Mask);
-  virtual int handle_timeout (const ACE_Time_Value &current_time,
-                              const void *act = 0);
-  //@}
+  int open (void *) override;
+  int resume_handler () override;
+  int close_connection () override;
+  int handle_input (ACE_HANDLE) override;
+  int handle_output (ACE_HANDLE) override;
+  int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
+  int handle_timeout (ACE_Time_Value const &current_time,
+                      void const *act = nullptr) override;
+  /// @}
 
   /// Add ourselves to Cache.
   int add_transport_to_cache ();
 
 protected:
-  //@{
+  /// @{
   /**
    * @name TAO_Connection Handler overloads
    */
-  virtual int release_os_resources ();
-  virtual int handle_write_ready (const ACE_Time_Value *timeout);
-  //@}
+  int release_os_resources () override;
+  int handle_write_ready (ACE_Time_Value const *timeout) override;
+  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

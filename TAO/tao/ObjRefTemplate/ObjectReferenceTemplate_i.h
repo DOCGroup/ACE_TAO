@@ -1,15 +1,11 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  * @file ObjectReferenceTemplate_i.h
  *
- * This is the implementation of the
+ * @brief This is the implementation of the
  * PortableInterceptor::ObjectReferenceTemplate ValueType.
  *
  * @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
 
 #ifndef TAO_OBJECT_REFERENCE_TEMPLATE_I_H
 #define TAO_OBJECT_REFERENCE_TEMPLATE_I_H
@@ -35,8 +31,8 @@ namespace PortableServer
 {
   class POA;
 
-  typedef POA *POA_ptr;
-  typedef TAO_Objref_Var_T<POA> POA_var;
+  using POA_ptr = POA *;
+  using POA_var = TAO_Objref_Var_T<POA>;
 }
 
 namespace TAO
@@ -53,12 +49,16 @@ namespace TAO
       public virtual CORBA::DefaultValueRefCountBase
   {
   public:
-    /// Constructor
+    ObjectReferenceTemplate () = delete;
+    ObjectReferenceTemplate (ObjectReferenceTemplate const &) = delete;
+    ObjectReferenceTemplate &operator= (ObjectReferenceTemplate const &) = delete;
+    ObjectReferenceTemplate (ObjectReferenceTemplate &&) = delete;
+    ObjectReferenceTemplate &operator= (ObjectReferenceTemplate &&) = delete;
     ObjectReferenceTemplate (const char *server_id,
                              const char *orb_id,
                              PortableInterceptor::AdapterName *adapter_name,
                              PortableServer::POA_ptr poa);
-    ::CORBA::ValueBase *_copy_value ();
+    ::CORBA::ValueBase *_copy_value () override;
 
     /**
      * @name PortableInterceptor::ObjectReferenceTemplate Methods
@@ -66,13 +66,13 @@ namespace TAO
      * Methods required by the
      * PortableInterceptor::ObjectReferenceTemplate ValueType.
      */
-    //@{
-    virtual char * server_id ();
+    /// @{
+    char * server_id () override;
 
-    virtual char * orb_id ();
+    char * orb_id () override;
 
-    virtual PortableInterceptor::AdapterName * adapter_name ();
-    //@}
+    PortableInterceptor::AdapterName * adapter_name () override;
+    /// @}
 
     /**
      * @name PortableInterceptor::ObjectReferenceFactory Methods
@@ -80,19 +80,16 @@ namespace TAO
      * Methods required by the
      * PortableInterceptor::ObjectReferenceFactory ValueType.
      */
-    //@{
-    virtual CORBA::Object_ptr make_object (
-      const char * repository_id,
-      const PortableInterceptor::ObjectId & id);
-    //@}
+    /// @{
+    CORBA::Object_ptr make_object (char const *repository_id, PortableInterceptor::ObjectId const &id) override;
+    /// @}
 
   protected:
-    /// Destructor
     /**
      * Protected destructor to enforce proper memory management via
      * reference counting.
      */
-    ~ObjectReferenceTemplate ();
+    ~ObjectReferenceTemplate () override;
 
   private:
     const char *server_id_;

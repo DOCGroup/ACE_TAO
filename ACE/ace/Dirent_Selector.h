@@ -1,14 +1,8 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
- *  @file    Dirent_Selector.h
- *
- *  Define a portable C++ interface to the <ACE_OS::scandir> method.
- *
+ *  @file Dirent_Selector.h
+ *  @brief Define a portable C++ interface to the @c ACE_OS::scandir method.
  *  @author Rich Newman <RNewman@directv.com>
  */
-//=============================================================================
 
 #ifndef ACE_DIRENT_SELECTOR_H
 #define ACE_DIRENT_SELECTOR_H
@@ -34,26 +28,24 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Dirent_Selector
 {
 public:
-  /// Constructor
   ACE_Dirent_Selector () = default;
 
-  /// Destructor.
   virtual ~ACE_Dirent_Selector ();
 
   /// Return the length of the list of matching directory entries.
   int length () const;
 
   /// Return the entry at @a index.
-  ACE_DIRENT *operator[] (const int index) const;
+  ACE_DIRENT *operator[] (int const index) const;
 
   /// Free up resources.
   int close ();
 
   /// Open the directory @a dir and populate the current list of names with
   /// directory entries that match the @a selector and @a comparator.
-  int open (const ACE_TCHAR *dir,
-            ACE_SCANDIR_SELECTOR selector = 0,
-            ACE_SCANDIR_COMPARATOR comparator = 0);
+  int open (ACE_TCHAR const *dir,
+            ACE_SCANDIR_SELECTOR selector = nullptr,
+            ACE_SCANDIR_COMPARATOR comparator = nullptr);
 
 protected:
   /// Ptr to the namelist array.

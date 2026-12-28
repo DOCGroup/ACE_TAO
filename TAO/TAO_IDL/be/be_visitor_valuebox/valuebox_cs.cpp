@@ -1,22 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    valuebox_cs.cpp
- *
- *  Visitor generating code for valueboxes in the client stub file
- *
+ *  @file valuebox_cs.cpp
+ *  @brief Visitor generating code for valueboxes in the client stub file
  *  @author Gary Maxey
  */
-//=============================================================================
 
 #include "valuebox.h"
 
 be_visitor_valuebox_cs::be_visitor_valuebox_cs (be_visitor_context *ctx)
   : be_visitor_valuebox (ctx)
-{
-}
-
-be_visitor_valuebox_cs::~be_visitor_valuebox_cs ()
 {
 }
 
@@ -90,7 +81,7 @@ be_visitor_valuebox_cs::visit_valuebox (be_valuebox *node)
   *os << "::CORBA::ValueBase *" << be_nl
       << node->name () << "::_copy_value ()" << be_nl
       << "{" << be_idt_nl
-      << "::CORBA::ValueBase *result = 0;" << be_nl
+      << "::CORBA::ValueBase *result {};" << be_nl
       << "ACE_NEW_RETURN (" << be_idt_nl
       << "result," << be_nl
       << node->local_name () << " (*this)," << be_nl
@@ -99,7 +90,7 @@ be_visitor_valuebox_cs::visit_valuebox (be_valuebox *node)
       << "}" << be_nl_2;
 
   // The _tao_obv_repository_id method.
-  *os << "const char *" << be_nl
+  *os << "char const *" << be_nl
       << node->name () << "::_tao_obv_repository_id () const"
       << be_nl << "{" << be_idt_nl
       << "return this->_tao_obv_static_repository_id ();" << be_uidt_nl
@@ -123,7 +114,6 @@ be_visitor_valuebox_cs::visit_valuebox (be_valuebox *node)
       << "{" << be_idt_nl
       << "return true;" << be_uidt_nl
       << "}" << be_nl_2;
-
 
   if (be_global->any_support ())
     {
@@ -156,7 +146,7 @@ be_visitor_valuebox_cs::visit_valuebox (be_valuebox *node)
   // Make sure we are generating to *C.cpp regardless of the above.
   os = tao_cg->client_stubs ();
 
-  AST_Type * at = node->boxed_type()->unaliased_type();
+  AST_Type * const at = node->boxed_type()->unaliased_type();
   be_type *bt = dynamic_cast<be_type*> (at);
 
   if (!bt)
@@ -168,8 +158,8 @@ be_visitor_valuebox_cs::visit_valuebox (be_valuebox *node)
                         -1);
     }
 
-  bool is_array = false;
-  const char * unmarshal_arg;
+  bool is_array {};
+  char const *unmarshal_arg {};
   be_predefined_type *bpt = dynamic_cast<be_predefined_type*> (bt);
 
   if (bpt != nullptr)
@@ -233,8 +223,8 @@ be_visitor_valuebox_cs::visit_valuebox (be_valuebox *node)
       << node->local_name () << " *&vb_object" << be_uidt_nl
       << ")" << be_uidt_nl
       << "{" << be_idt_nl
-      << "::CORBA::Boolean is_null_object = false;" << be_nl
-      << "::CORBA::Boolean is_indirected = false;" << be_nl
+      << "::CORBA::Boolean is_null_object {};" << be_nl
+      << "::CORBA::Boolean is_indirected {};" << be_nl
       << "TAO_InputCDR indrected_strm ((size_t) 0);" << be_nl
       << "if (::CORBA::ValueBase::_tao_validate_box_type (" << be_idt
       << be_idt << be_idt_nl
@@ -247,7 +237,7 @@ be_visitor_valuebox_cs::visit_valuebox (be_valuebox *node)
       << "{" << be_idt_nl
       << "return false;" << be_uidt_nl
       << "}" << be_uidt_nl << be_nl
-      << "vb_object = 0;" << be_nl
+      << "vb_object = nullptr;" << be_nl
       << "if (is_null_object)"  << be_idt_nl
       << "{" << be_idt_nl
       << "return true;" << be_uidt_nl
@@ -276,7 +266,7 @@ be_visitor_valuebox_cs::visit_valuebox (be_valuebox *node)
   if (str != nullptr &&
       str->max_size ()->ev ()->u.ulval != 0)
     {
-      if (str->width () == (long) sizeof (char))
+      if (str->width () == sizeof (char))
         {
           *os << "::ACE_InputCDR::to_string "
               << "(vb_object->_pd_value, "
@@ -373,7 +363,6 @@ be_visitor_valuebox_cs::visit_enum (be_enum *)
   return 0;
 }
 
-
 int
 be_visitor_valuebox_cs::visit_interface (be_interface *)
 {
@@ -383,7 +372,7 @@ be_visitor_valuebox_cs::visit_interface (be_interface *)
 int
 be_visitor_valuebox_cs::visit_predefined_type (be_predefined_type * node)
 {
-  char const * marshal_arg;
+  std::string marshal_arg;
 
   switch (node->pt ())
     {
@@ -432,10 +421,10 @@ be_visitor_valuebox_cs::visit_predefined_type (be_predefined_type * node)
 int
 be_visitor_valuebox_cs::visit_sequence (be_sequence *node)
 {
-  TAO_OutStream *os = this->ctx_->stream ();
+  TAO_OutStream * const os = this->ctx_->stream ();
 
   // Retrieve the node being visited by this be_visitor_valuebox_cs.
-  be_decl * vb_node = this->ctx_->node ();
+  be_decl * const vb_node = this->ctx_->node ();
 
   if (node->anonymous ())
     { // Our sequence is anonymous so we must generate a declaration
@@ -499,7 +488,6 @@ be_visitor_valuebox_cs::visit_sequence (be_sequence *node)
 
   *os << be_nl << "::CORBA::ULong length," << be_nl;
 
-
   if (bt->accept (&bt_visitor) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -559,8 +547,6 @@ be_visitor_valuebox_cs::visit_sequence (be_sequence *node)
       << "}" << be_nl_2;
 
   // Accessor: const
-  *os << "const ";
-
   if (bt->accept (&bt_visitor) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -570,7 +556,7 @@ be_visitor_valuebox_cs::visit_sequence (be_sequence *node)
                         -1);
     }
 
-  *os << " &" << be_nl;
+  *os << " const &" << be_nl;
   *os << vb_node->name ()
       << "::operator[] (::CORBA::ULong index) const" << be_nl
       << "{" << be_idt_nl;
@@ -638,7 +624,7 @@ be_visitor_valuebox_cs::visit_string (be_string *str)
 
   if (str->max_size ()->ev ()->u.ulval != 0)
     {
-      if (str->width () == (long) sizeof (char))
+      if (str->width () == sizeof (char))
         {
           os << "::ACE_OutputCDR::from_string "
              << "(this->_pd_value, "
@@ -727,20 +713,19 @@ be_visitor_valuebox_cs::visit_union (be_union *)
 }
 
 void
-be_visitor_valuebox_cs::emit_destructor ()
+be_visitor_valuebox_cs::emit_destructor () const
 {
   TAO_OutStream & os = *this->ctx_->stream ();
 
   // Retrieve the node being visited by this be_visitor_valuebox_cs.
   be_decl * const vb_node = this->ctx_->node ();
 
-  // Protected destructor
   os << vb_node->name () << "::~" << vb_node->local_name () << " ()"
      << be_nl << "{" << be_nl << "}" << be_nl_2;
 }
 
 int
-be_visitor_valuebox_cs::emit_for_predef_enum (char const * marshal_arg)
+be_visitor_valuebox_cs::emit_for_predef_enum (std::string const& marshal_arg) const
 {
   TAO_OutStream & os = *this->ctx_->stream ();
 

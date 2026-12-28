@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    be_native.cpp
- *
- *  The native IDL type
- *
+ *  @file be_native.cpp
+ *  @brief The native IDL type
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_native.h"
 #include "be_visitor.h"
@@ -44,12 +39,6 @@ be_native::be_native (UTL_ScopedName *n)
 
 int
 be_native::gen_typecode ()
-{
-  return 0;
-}
-
-long
-be_native::tc_size ()
 {
   return 0;
 }

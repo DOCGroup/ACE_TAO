@@ -1,8 +1,6 @@
-// -*- C++ -*-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
-/// Constructor.
 TAO_DTP_POA_Strategy::TAO_DTP_POA_Strategy (ACE_CString tp_config_name,
                                             bool ss)
   : serialize_servants_ (ss),
@@ -27,6 +25,5 @@ TAO_DTP_POA_Strategy::set_servant_serialization (bool serialize_servants)
   // Simple Mutator.
   this->serialize_servants_ = serialize_servants;
 }
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL

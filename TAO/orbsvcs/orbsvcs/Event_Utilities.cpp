@@ -2,6 +2,7 @@
 #include "orbsvcs/Log_Macros.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 #if !defined (__ACE_INLINE__)
 #include "orbsvcs/Event_Utilities.inl"
@@ -15,7 +16,7 @@ ACE_ConsumerQOS_Factory::
   : designator_set_ (0),
     event_initializer_ (initializer)
 {
-  qos_.is_gateway = 0;
+  qos_.is_gateway = false;
 
   // Allocate the space requested by the application....
   qos_.dependencies.length (qos_max_len);
@@ -25,17 +26,17 @@ ACE_ConsumerQOS_Factory::
   qos_.dependencies.length (0);
 }
 
-ACE_ConsumerQOS_Factory::~ACE_ConsumerQOS_Factory ()
-{
-}
+ACE_ConsumerQOS_Factory::~ACE_ConsumerQOS_Factory () = default;
 
 int
 ACE_ConsumerQOS_Factory::start_conjunction_group (int nchildren)
 {
-  int l = qos_.dependencies.length ();
+  int const l = qos_.dependencies.length ();
   qos_.dependencies.length (l + 1);
-  if (this->event_initializer_ != 0)
+  if (this->event_initializer_ != nullptr)
+  {
     (*this->event_initializer_) (qos_.dependencies[l].event);
+  }
   qos_.dependencies[l].event.header.type = ACE_ES_CONJUNCTION_DESIGNATOR;
   qos_.dependencies[l].event.header.source = nchildren;
   qos_.dependencies[l].rt_info = 0;
@@ -46,10 +47,12 @@ ACE_ConsumerQOS_Factory::start_conjunction_group (int nchildren)
 int
 ACE_ConsumerQOS_Factory::start_disjunction_group (int nchildren)
 {
-  int l = qos_.dependencies.length ();
+  int const l = qos_.dependencies.length ();
   qos_.dependencies.length (l + 1);
-  if (this->event_initializer_ != 0)
+  if (this->event_initializer_ != nullptr)
+  {
     (*this->event_initializer_) (qos_.dependencies[l].event);
+  }
   qos_.dependencies[l].event.header.type = ACE_ES_DISJUNCTION_DESIGNATOR;
   qos_.dependencies[l].event.header.source = nchildren;
   qos_.dependencies[l].rt_info = 0;
@@ -60,10 +63,12 @@ ACE_ConsumerQOS_Factory::start_disjunction_group (int nchildren)
 int
 ACE_ConsumerQOS_Factory::start_logical_and_group (int nchildren)
 {
-  int l = qos_.dependencies.length ();
+  int const l = qos_.dependencies.length ();
   qos_.dependencies.length (l + 1);
-  if (this->event_initializer_ != 0)
+  if (this->event_initializer_ != nullptr)
+  {
     (*this->event_initializer_) (qos_.dependencies[l].event);
+  }
   qos_.dependencies[l].event.header.type = ACE_ES_LOGICAL_AND_DESIGNATOR;
   qos_.dependencies[l].event.header.source = nchildren;
   qos_.dependencies[l].rt_info = 0;
@@ -74,10 +79,12 @@ ACE_ConsumerQOS_Factory::start_logical_and_group (int nchildren)
 int
 ACE_ConsumerQOS_Factory::start_negation ()
 {
-  int l = qos_.dependencies.length ();
+  int const l = qos_.dependencies.length ();
   qos_.dependencies.length (l + 1);
-  if (this->event_initializer_ != 0)
+  if (this->event_initializer_ != nullptr)
+  {
     (*this->event_initializer_) (qos_.dependencies[l].event);
+  }
   qos_.dependencies[l].event.header.type = ACE_ES_NEGATION_DESIGNATOR;
   qos_.dependencies[l].rt_info = 0;
   this->designator_set_ = 1;
@@ -88,9 +95,9 @@ int
 ACE_ConsumerQOS_Factory::start_bitmask (CORBA::ULong source_mask,
                                         CORBA::ULong type_mask)
 {
-  int l = qos_.dependencies.length ();
+  int const l = qos_.dependencies.length ();
   qos_.dependencies.length (l + 2);
-  if (this->event_initializer_ != 0)
+  if (this->event_initializer_ != nullptr)
     {
       (*this->event_initializer_) (qos_.dependencies[l].event);
       (*this->event_initializer_) (qos_.dependencies[l + 1].event);
@@ -107,31 +114,33 @@ ACE_ConsumerQOS_Factory::start_bitmask (CORBA::ULong source_mask,
 }
 
 int
-ACE_ConsumerQOS_Factory::insert (const RtecEventChannelAdmin::Dependency &subscribe)
+ACE_ConsumerQOS_Factory::insert (RtecEventChannelAdmin::Dependency const &subscribe)
 {
   // Make sure that a designator is first.
   if (designator_set_ == 0)
     {
-      int l = qos_.dependencies.length ();
+      int const l = qos_.dependencies.length ();
       qos_.dependencies.length (l + 1);
-      if (this->event_initializer_ != 0)
+      if (this->event_initializer_ != nullptr)
+      {
         (*this->event_initializer_) (qos_.dependencies[l].event);
+      }
       qos_.dependencies[l].rt_info = 0;
       qos_.dependencies[l].event.header.type = ACE_ES_GLOBAL_DESIGNATOR;
 
       this->designator_set_ = 1;
     }
 
-  int l = qos_.dependencies.length ();
+  int const l = qos_.dependencies.length ();
   qos_.dependencies.length (l + 1);
   qos_.dependencies[l] = subscribe;
   return 0;
 }
 
-void event_debug (const char* p,
-                  const RtecEventComm::Event& event)
+void event_debug (char const* p,
+                  RtecEventComm::Event const& event)
 {
-  size_t l = ACE_OS::strlen (p);
+  size_t const l = std::strlen (p);
   ORBSVCS_DEBUG ((LM_DEBUG,
               "%*.*s - event.source: %d (0x%x)\n"
               "%*.*s   event.type: %d (0x%x)\n",
@@ -140,14 +149,14 @@ void event_debug (const char* p,
 }
 
 void
-ACE_ConsumerQOS_Factory::debug (const RtecEventChannelAdmin::ConsumerQOS& qos)
+ACE_ConsumerQOS_Factory::debug (RtecEventChannelAdmin::ConsumerQOS const& qos)
 {
   ORBSVCS_DEBUG ((LM_DEBUG, "ConsumerQOS {\n"));
   ORBSVCS_DEBUG ((LM_DEBUG, "  is_gateway: %d\n", qos.is_gateway));
 
-  for (u_int i = 0; i < qos.dependencies.length (); ++i)
+  for (u_int i {}; i < qos.dependencies.length (); ++i)
     {
-      char buf[128];
+      char buf[128] {};
       ACE_OS::sprintf (buf, " dep[%d]", i);
       event_debug (buf, qos.dependencies[i].event);
       ORBSVCS_DEBUG ((LM_DEBUG, "%s  rt_info: %d\n",
@@ -156,13 +165,12 @@ ACE_ConsumerQOS_Factory::debug (const RtecEventChannelAdmin::ConsumerQOS& qos)
   ORBSVCS_DEBUG ((LM_DEBUG, "}\n"));
 }
 
-// ************************************************************
 ACE_SupplierQOS_Factory::
     ACE_SupplierQOS_Factory (TAO_EC_Event_Initializer initializer,
                              CORBA::ULong qos_max_len)
   : event_initializer_ (initializer)
 {
-  qos_.is_gateway = 0;
+  qos_.is_gateway = false;
 
   // Allocate the space requested by the application....
   qos_.publications.length (qos_max_len);
@@ -178,7 +186,7 @@ ACE_SupplierQOS_Factory::insert (RtecEventComm::EventSourceID sid,
                                  RtecBase::handle_t rt_info,
                                  u_int ncalls)
 {
-  CORBA::ULong l = this->qos_.publications.length ();
+  CORBA::ULong const l = this->qos_.publications.length ();
 
   // @@ TODO We may want to consider more efficient growing
   // strategies here, for example, duplicating the size of the
@@ -188,8 +196,10 @@ ACE_SupplierQOS_Factory::insert (RtecEventComm::EventSourceID sid,
   // set
   this->qos_.publications.length (l + 1);
 
-  if (this->event_initializer_ != 0)
+  if (this->event_initializer_ != nullptr)
+  {
     (*this->event_initializer_) (qos_.publications[l].event);
+  }
   this->qos_.publications[l].event.header.source = sid;
   this->qos_.publications[l].event.header.type = type;
   // TODO: IDL union this->qos_.publications[l].event.data_.lval (0);
@@ -198,14 +208,14 @@ ACE_SupplierQOS_Factory::insert (RtecEventComm::EventSourceID sid,
   return 0;
 }
 
-void ACE_SupplierQOS_Factory::debug (const RtecEventChannelAdmin::SupplierQOS& qos)
+void ACE_SupplierQOS_Factory::debug (RtecEventChannelAdmin::SupplierQOS const& qos)
 {
   ORBSVCS_DEBUG ((LM_DEBUG, "SupplierQOS {\n"));
   ORBSVCS_DEBUG ((LM_DEBUG, "  is_gateway: %d\n", qos.is_gateway));
 
-  for (u_int i = 0; i < qos.publications.length (); ++i)
+  for (u_int i {}; i < qos.publications.length (); ++i)
     {
-      char buf[128] = { 0 };
+      char buf[128] {};
       ACE_OS::sprintf (buf, " publications[%d]", i);
       event_debug (buf, qos.publications[i].event);
       ORBSVCS_DEBUG ((LM_DEBUG,

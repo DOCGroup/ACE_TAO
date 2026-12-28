@@ -16,21 +16,21 @@ UTL_Scope::fe_add_full_intf_decl (DECL *t)
 {
   if (t->redef_clash ())
     {
-      return 0;
+      return nullptr;
     }
 
-  AST_Decl *predef = 0;
+  AST_Decl *predef {};
 
   // Already defined?
-  if ((predef = this->lookup_for_add (t)) != 0)
+  if ((predef = this->lookup_for_add (t)) != nullptr)
     {
       // Treat fwd declared interfaces specially
       if (predef->node_type () == DECL::NT)
         {
           DECL *fwd = dynamic_cast<DECL *> (predef);
-          if (fwd == 0)
+          if (fwd == nullptr)
             {
-              return 0;
+              return nullptr;
             }
 
           // Forward declared and not defined yet.
@@ -43,7 +43,7 @@ UTL_Scope::fe_add_full_intf_decl (DECL *t)
                                               t,
                                               ScopeAsDecl (this));
 
-                  return 0;
+                  return nullptr;
                 }
             }
           // OK, not illegal redef of forward declaration. Now check whether.
@@ -55,9 +55,8 @@ UTL_Scope::fe_add_full_intf_decl (DECL *t)
                                           ScopeAsDecl (this),
                                           predef);
 
-              return 0;
+              return nullptr;
             }
-
         }
       else if (!FE_Utils::can_be_redefined (predef, t))
         {
@@ -66,7 +65,7 @@ UTL_Scope::fe_add_full_intf_decl (DECL *t)
                                       ScopeAsDecl (this),
                                       predef);
 
-          return 0;
+          return nullptr;
         }
       else if (referenced (predef, t->local_name ()) && !t->is_defined ())
         {
@@ -75,13 +74,13 @@ UTL_Scope::fe_add_full_intf_decl (DECL *t)
                                       ScopeAsDecl (this),
                                       predef);
 
-          return 0;
+          return nullptr;
         }
       else if (t->has_ancestor (predef))
         {
           idl_global->err ()->redefinition_in_scope (t, predef);
 
-          return 0;
+          return nullptr;
         }
     }
 
@@ -110,10 +109,10 @@ template<typename FULL_DECL>
 typename FULL_DECL::FWD_TYPE *
 UTL_Scope::fe_add_fwd_intf_decl (typename FULL_DECL::FWD_TYPE *t)
 {
-  AST_Decl *d = 0;
+  AST_Decl *d {};
 
   // Already defined and cannot be redefined? Or already used?
-  if ((d = this->lookup_for_add (t)) != 0)
+  if ((d = this->lookup_for_add (t)) != nullptr)
     {
       AST_Decl::NodeType nt = d->node_type ();
 
@@ -126,9 +125,9 @@ UTL_Scope::fe_add_fwd_intf_decl (typename FULL_DECL::FWD_TYPE *t)
       if (nt == FULL_DECL::NT)
         {
           FULL_DECL *itf = dynamic_cast<FULL_DECL *> (d);
-          if (itf == 0)
+          if (itf == nullptr)
             {
-              return 0;
+              return nullptr;
             }
 
           // If the lookup found the full_definition member of another
@@ -148,7 +147,7 @@ UTL_Scope::fe_add_fwd_intf_decl (typename FULL_DECL::FWD_TYPE *t)
                                       t,
                                       ScopeAsDecl (this),
                                       d);
-          return 0;
+          return nullptr;
         }
 
       // No need to call referenced() for forward declared interafces,
@@ -157,7 +156,7 @@ UTL_Scope::fe_add_fwd_intf_decl (typename FULL_DECL::FWD_TYPE *t)
       if (t->has_ancestor (d))
         {
           idl_global->err ()->redefinition_in_scope  (t, d);
-          return 0;
+          return nullptr;
         }
     }
 

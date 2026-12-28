@@ -1,12 +1,7 @@
-/* -*- C++ -*- */
-//=============================================================================
 /**
- *  @file   Supplier.h
- *
+ *  @file Supplier.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef SUPPLIER_H
 #define SUPPLIER_H
@@ -34,20 +29,22 @@
 class Supplier : public POA_RtecEventComm::PushSupplier
 {
 public:
-  /// Constructor
   Supplier (RtecEventComm::EventSourceID id,
-            const RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer_proxy);
+            RtecEventChannelAdmin::ProxyPushConsumer_ptr const consumer_proxy);
+  Supplier (Supplier const &) = delete;
+  Supplier (Supplier &&) = delete;
+  Supplier &operator= (Supplier const &) = delete;
+  Supplier &operator= (Supplier &&) = delete;
 
   // = The RtecEventComm::PushSupplier methods
 
-  /// The skeleton methods.
-  virtual void disconnect_push_supplier ();
+  void disconnect_push_supplier () override;
 
   void timeout_occurred ();
 
 private:
   RtecEventComm::EventSourceID id_;
-  const RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer_proxy_;
+  RtecEventChannelAdmin::ProxyPushConsumer_ptr const consumer_proxy_;
 };
 
 /**
@@ -62,14 +59,16 @@ private:
 class Timeout_Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
-  /// Constructor
   Timeout_Consumer (Supplier * supplier_impl);
+  Timeout_Consumer (Timeout_Consumer const &) = delete;
+  Timeout_Consumer (Timeout_Consumer &&) = delete;
+  Timeout_Consumer &operator= (Timeout_Consumer const &) = delete;
+  Timeout_Consumer &operator= (Timeout_Consumer &&) = delete;
 
   // = The RtecEventComm::PushConsumer methods
 
-  /// The skeleton methods.
-  virtual void push (const RtecEventComm::EventSet& events);
-  virtual void disconnect_push_consumer ();
+  void push (RtecEventComm::EventSet const &events) override;
+  void disconnect_push_consumer () override;
 
 private:
   Supplier *supplier_impl_;
