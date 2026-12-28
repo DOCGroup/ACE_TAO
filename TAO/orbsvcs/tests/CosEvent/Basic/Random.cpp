@@ -128,7 +128,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
                           RND_Consumer (this),
                           1);
 
-          CORBA::Object_var obj =
+          CORBA::Object_var const obj =
             this->consumers_[i]->_this ();
         }
 
@@ -206,12 +206,12 @@ RND_Driver::timer (CORBA::Any const & e)
     case 0:
     case 1:
       {
-        CORBA::Long recursion;
+        CORBA::Long recursion {};
         e >>= recursion;
         // ACE_DEBUG ((LM_DEBUG, "Pushing an event\n"));
         if (recursion < this->max_recursion_)
           {
-            CORBA::Any new_event;
+            CORBA::Any new_event {};
             ++recursion;
             new_event <<= recursion;
             this->supplier_.push (new_event);

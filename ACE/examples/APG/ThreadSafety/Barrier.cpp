@@ -10,7 +10,7 @@
 class HA_CommandHandler : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  enum { N_THREADS = 5 };
+  static constexpr int N_THREADS {5};
 
   HA_CommandHandler (ACE_Barrier &startup_barrier, ACE_Barrier &shutdown_barrier)
     : startup_barrier_ (startup_barrier),

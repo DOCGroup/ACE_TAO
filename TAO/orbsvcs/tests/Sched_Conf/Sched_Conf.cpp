@@ -53,7 +53,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   }
 
   // create initial data for supplier and consumer operations
-  const int operation_count = 16;
+  constexpr int operation_count {16};
   ACE_Scheduler_Factory::POD_RT_Info config_infos[operation_count] = {
                   // 20 Hz high criticality supplier
                   { "high_20_S",            // entry point

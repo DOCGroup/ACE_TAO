@@ -24,7 +24,7 @@ public:
 
   int open (void *arg);
 
-  static void *svc (void *arg);
+  static ACE_THR_FUNC_RETURN svc (void *arg);
 
   static ACE_Atomic_Op<ACE_Token, int> wait_count_;
   static ACE_Atomic_Op<ACE_Token, int> max_count_;

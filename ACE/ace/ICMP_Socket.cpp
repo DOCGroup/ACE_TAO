@@ -56,7 +56,7 @@ ACE_ICMP_Socket::recv (void * buf,
                                            n,
                                            flags,
                                            static_cast<sockaddr *> (addr.get_addr ()),
-                                           (int*) &addr_len);
+                                           &addr_len);
   addr.set_size (addr_len);
 
   return status;

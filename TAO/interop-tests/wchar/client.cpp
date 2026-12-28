@@ -133,8 +133,8 @@ run_one_test (interop::WChar_Passer_ptr server,
       }
     case ANY_WCHAR_FROM_SERVER:
       {
-        CORBA::WChar wc;
-        CORBA::Any_var test = server->any_from_server (data_set,
+        CORBA::WChar wc {};
+        CORBA::Any_var const test = server->any_from_server (data_set,
                                                        interop::is_wchar);
         if (test >>= CORBA::Any::to_wchar(wc))
           {
@@ -151,7 +151,7 @@ run_one_test (interop::WChar_Passer_ptr server,
     case ANY_WSTRING_FROM_SERVER:
       {
         CORBA::WChar const *ws {};
-        CORBA::Any_var test = server->any_from_server (data_set,
+        CORBA::Any_var const test = server->any_from_server (data_set,
                                                        interop::is_wstring);
         if (test >>= ws)
           {
@@ -173,7 +173,7 @@ run_one_test (interop::WChar_Passer_ptr server,
       }
     case WSTRUCTSEQ_FROM_SERVER:
       {
-        interop::wstructseq_var wsList =
+        interop::wstructseq_var const wsList =
           server->wstructseq_from_server (data_set);
         int result = 1;
 
@@ -237,7 +237,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:t:vx"));
-  int c;
+  int c {};
   while ((c = get_opts ()) != -1)
     switch (c)
       {

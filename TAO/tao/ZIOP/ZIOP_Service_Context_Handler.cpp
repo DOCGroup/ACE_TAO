@@ -29,7 +29,7 @@ TAO_ZIOP_Service_Context_Handler::process_service_context (
   // Create an input CDR from the context buffer
   TAO_InputCDR cdr (reinterpret_cast<char const *> (ctx.context_data.get_buffer ()),
                     ctx.context_data.length ());
-  CORBA::Boolean byte_order;
+  CORBA::Boolean byte_order {};
   if (!(cdr >> TAO_InputCDR::to_boolean (byte_order)))
     {
       return 0;

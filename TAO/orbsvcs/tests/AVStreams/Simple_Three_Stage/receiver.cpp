@@ -132,7 +132,7 @@ parse_args (int argc,
                     argv,
                     "f:");
 
-  int c;
+  int c {};
   while ((c = opts ()) != -1)
     {
       switch (c)

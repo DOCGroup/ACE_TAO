@@ -177,7 +177,7 @@ int transaction::result (Pdu &pdu, char *comm_str, ACE_INET_Addr *from)
  // return comm str and from address of incoming pdu if requested
  int const rc = tmp.get_pdu(pdu, ver);
  if (comm_str)
-   ACE_OS::strcpy(comm_str, (char *)tmp.get_community());
+   ACE_OS::strcpy(comm_str, reinterpret_cast<char const *> (tmp.get_community ()));
  if (from)
   *from = receive_addr_;
  return rc;

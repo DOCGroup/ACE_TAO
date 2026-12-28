@@ -28,7 +28,7 @@ TestClient::TestClient (CORBA::ORB_ptr orb, int argc, ACE_TCHAR *argv[])
 int TestClient::parseCommands (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("s:t:i:r:x:e:z:k:"));
-  int c;
+  int c {};
   while ((c = get_opts ()) != -1)
   {
     switch (c)

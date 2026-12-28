@@ -253,7 +253,7 @@ ACE_RAPI_Session::open (ACE_INET_Addr dest_addr,
                                         protocol_id,
                                         0,
                                         rsvp_callback,
-                                        (void *) this,
+                                        this,
                                         &rsvp_error)) == NULL_SID)
     ACELIB_ERROR_RETURN ((LM_ERROR,
                        "rapi_session () call fails. Error\n"),

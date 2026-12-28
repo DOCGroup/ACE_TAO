@@ -12,7 +12,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:u:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -58,7 +58,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var ior;
       if (uipmc_url)
         {
-          PortableGroup::GOA_var root_poa =
+          PortableGroup::GOA_var const root_poa =
             PortableGroup::GOA::_narrow (poa_object.in ());
 
           if (CORBA::is_nil (root_poa.in ()))
@@ -68,7 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                 1);
             }
 
-          PortableServer::POAManager_var poa_manager =
+          PortableServer::POAManager_var const poa_manager =
             root_poa->the_POAManager ();
 
           // create UIPMC reference
