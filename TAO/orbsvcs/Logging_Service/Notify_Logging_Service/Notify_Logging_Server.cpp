@@ -35,7 +35,7 @@ Logging_Svc_Shutdown::operator() (int which_signal)
                 which_signal));
   }
 
-  (void) this->svc_.shutdown ();
+  this->svc_.shutdown ();
 }
 
 // Driver function for the Notify_Logging_Service.

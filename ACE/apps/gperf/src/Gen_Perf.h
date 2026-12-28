@@ -59,10 +59,10 @@ private:
   static void sort_set (char *union_set, int len);
 
   /// Maximum possible hash value.
-  int max_hash_value;
+  int max_hash_value {};
 
   /// Records fewest # of collisions for asso value.
-  int fewest_collisions;
+  int fewest_collisions {};
 
   /// Number of keywords processed without a collision.
   int num_done;

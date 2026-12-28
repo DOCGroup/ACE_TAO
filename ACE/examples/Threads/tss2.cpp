@@ -59,7 +59,7 @@ Test_Task::~Test_Task ()
   Test_Task::wait_count_--;
 }
 
-void *
+ACE_THR_FUNC_RETURN
 Test_Task::svc (void *arg)
 {
   // When the thread exits this thread-specific object will be deleted
@@ -92,13 +92,13 @@ Test_Task::svc (void *arg)
 
   delete (Test_Task *) arg;
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int
 Test_Task::open (void *arg)
 {
-  if (ACE_Thread::spawn ((ACE_THR_FUNC) Test_Task::svc, arg) == -1)
+  if (ACE_Thread::spawn (Test_Task::svc, arg) == -1)
   {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Thread::spawn"), 0);
   }

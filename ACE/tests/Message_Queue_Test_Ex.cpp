@@ -381,13 +381,11 @@ MQ_Ex_N_Tester::test_enqueue_head ()
 static ACE_THR_FUNC_RETURN
 receiver (void *arg)
 {
-  Queue_Wrapper *queue_wrapper = reinterpret_cast<Queue_Wrapper *> (arg);
+  Queue_Wrapper *queue_wrapper = static_cast<Queue_Wrapper *> (arg);
   int i;
 
   User_Class **receive_block_p {};
-  ACE_NEW_RETURN (receive_block_p,
-                  User_Class *[max_messages],
-                  ACE_THR_FUNC_RETURN (-1));
+  ACE_NEW_RETURN (receive_block_p, User_Class *[max_messages], ACE_THR_FUNC_RETURN_ERROR);
 
   for (i = 0; i < max_messages; ++i)
     if (queue_wrapper->q_->dequeue_head (receive_block_p[i]) == -1)
@@ -407,7 +405,7 @@ receiver (void *arg)
 static ACE_THR_FUNC_RETURN
 sender (void *arg)
 {
-  Queue_Wrapper *queue_wrapper = reinterpret_cast<Queue_Wrapper *> (arg);
+  Queue_Wrapper *queue_wrapper = static_cast<Queue_Wrapper *> (arg);
   int i;
 
   timer->start ();
@@ -455,9 +453,7 @@ performance_test ()
                   SYNCH_QUEUE,
                   -1);
 
-  if (ACE_Thread_Manager::instance ()->spawn ((ACE_THR_FUNC) sender,
-                                              &queue_wrapper,
-                                              THR_BOUND) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (sender, &queue_wrapper, THR_BOUND) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
@@ -465,9 +461,7 @@ performance_test ()
                         -1);
     }
 
-  if (ACE_Thread_Manager::instance ()->spawn ((ACE_THR_FUNC) receiver,
-                                              &queue_wrapper,
-                                              THR_BOUND) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (receiver, &queue_wrapper, THR_BOUND) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
@@ -507,9 +501,7 @@ MQ_Ex_N_Tester::performance_test ()
   tester_wrapper.head_send_block_ = messages.head_send_block_;
   tester_wrapper.tester_ = this;
 
-  if (ACE_Thread_Manager::instance ()->spawn ((ACE_THR_FUNC) &MQ_Ex_N_Tester::sender,
-                                              &tester_wrapper,
-                                              THR_BOUND) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (&MQ_Ex_N_Tester::sender, &tester_wrapper, THR_BOUND) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
@@ -517,9 +509,7 @@ MQ_Ex_N_Tester::performance_test ()
                         -1);
     }
 
-  if (ACE_Thread_Manager::instance ()->spawn ((ACE_THR_FUNC) &MQ_Ex_N_Tester::receiver,
-                                              this,
-                                              THR_BOUND) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (&MQ_Ex_N_Tester::receiver, this, THR_BOUND) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
@@ -539,12 +529,10 @@ MQ_Ex_N_Tester::performance_test ()
 ACE_THR_FUNC_RETURN
 MQ_Ex_N_Tester::receiver (void *args)
 {
-  MQ_Ex_N_Tester *tester = reinterpret_cast<MQ_Ex_N_Tester *> (args);
+  MQ_Ex_N_Tester *tester = static_cast<MQ_Ex_N_Tester *> (args);
 
   User_Class **receive_block_p {};
-  ACE_NEW_RETURN (receive_block_p,
-                  User_Class *[max_messages],
-                  (ACE_THR_FUNC_RETURN) -1);
+  ACE_NEW_RETURN (receive_block_p, User_Class *[max_messages], ACE_THR_FUNC_RETURN_ERROR);
 
   int i;
   tester_barrier.wait ();
@@ -555,7 +543,7 @@ MQ_Ex_N_Tester::receiver (void *args)
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("%p\n"),
                       ACE_TEXT ("dequeue_head")));
-          return (ACE_THR_FUNC_RETURN) -1;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
     }
   timer->stop ();
@@ -568,14 +556,13 @@ MQ_Ex_N_Tester::receiver (void *args)
 ACE_THR_FUNC_RETURN
 MQ_Ex_N_Tester::sender (void *args)
 {
-  MQ_Ex_N_Tester_Wrapper *tester_wrapper =
-    reinterpret_cast<MQ_Ex_N_Tester_Wrapper *> (args);
+  MQ_Ex_N_Tester_Wrapper *tester_wrapper = static_cast<MQ_Ex_N_Tester_Wrapper *> (args);
   MQ_Ex_N_Tester *tester = tester_wrapper->tester_;
 
   Send_Messages messages (max_messages, chain_limit);
   if (-1 == messages.create_messages (test_message))
     {
-      return (ACE_THR_FUNC_RETURN) -1;
+      return ACE_THR_FUNC_RETURN_ERROR;
     }
   int const limit = max_messages / chain_limit;
   tester_barrier.wait ();
@@ -590,7 +577,7 @@ MQ_Ex_N_Tester::sender (void *args)
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("%p\n"),
                       ACE_TEXT ("enqueue_tail_n")));
-          return (ACE_THR_FUNC_RETURN) -1;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
     }
   return ACE_THR_FUNC_RETURN_NULL;

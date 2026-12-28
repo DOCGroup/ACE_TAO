@@ -130,7 +130,7 @@ TAO_SCIOP_Connection_Handler::open (void*)
 #if !defined (ACE_LACKS_TCP_NODELAY)
   if (this->peer ().set_option (IPPROTO_SCTP,
                                 SCTP_NODELAY,
-                                (void *) std::addressof (protocol_properties.no_delay_),
+                                std::addressof (protocol_properties.no_delay_),
                                 sizeof (protocol_properties.no_delay_)) == -1)
     {
       return -1;
@@ -158,7 +158,7 @@ TAO_SCIOP_Connection_Handler::open (void*)
           result = this->peer ().set_option (
             IPPROTO_IPV6,
             IPV6_UNICAST_HOPS,
-            (void *) std::addressof (hop_limit),
+            std::addressof (hop_limit),
             sizeof (hop_limit));
         }
       else
@@ -174,7 +174,7 @@ TAO_SCIOP_Connection_Handler::open (void*)
           result = this->peer ().set_option (
             IPPROTO_IP,
             IP_TTL,
-            (void *) std::addressof (hop_limit),
+            std::addressof (hop_limit),
             sizeof (hop_limit));
         }
 
@@ -427,7 +427,7 @@ TAO_SCIOP_Connection_Handler::set_tos (int tos)
     {
       int const result = this->peer ().set_option (IPPROTO_IP,
                                                    IP_TOS,
-                                                   (int *) &tos ,
+                                                   &tos,
                                                    static_cast<int> (sizeof (tos)));
 
       if (TAO_debug_level)

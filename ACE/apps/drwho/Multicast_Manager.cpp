@@ -125,7 +125,7 @@ Multicast_Manager::get_host_entry (char const *host)
         }
       else
         {
-          hp = ACE_OS::gethostbyaddr ((char *) std::addressof (ia),
+          hp = ACE_OS::gethostbyaddr (reinterpret_cast<char const *> (std::addressof (ia)),
                                       sizeof ia,
                                       AF_INET);
         }

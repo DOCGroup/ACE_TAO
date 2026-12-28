@@ -11,7 +11,7 @@ class Device;
 class HA_Device_Repository
 {
 public:
-  enum { N_DEVICES = 100 };
+  static constexpr int N_DEVICES {100};
 
   HA_Device_Repository ()
   {
@@ -62,7 +62,7 @@ HA_Device_Repository::internal_do (Device *device)
 class HA_CommandHandler : public ACE_Task_Base
 {
 public:
-  enum { N_THREADS = 5 };
+  static constexpr int N_THREADS {5};
 
   HA_CommandHandler (HA_Device_Repository &rep) : rep_(rep)
   { }

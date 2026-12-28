@@ -141,7 +141,7 @@ Server_Events::handle_timeout (ACE_Time_Value const &,
   ACE_DEBUG ((LM_DEBUG, "\t%d timeout%s occurred for %s.\n",
               this->count_,
               this->count_ == 1 ? "" : "s",
-              (char *) arg));
+              static_cast<char const *> (arg)));
 
   // Don't let the timeouts continue if there's no activity since
   // otherwise we use up a lot of CPU time unnecessarily.
@@ -152,7 +152,7 @@ Server_Events::handle_timeout (ACE_Time_Value const &,
 
       ACE_DEBUG ((LM_DEBUG,
                   "\tcancelled timeout for %s to avoid busy waiting.\n",
-                  (char *) arg));
+                  static_cast<char const *> (arg)));
     }
 
   ++this->count_;
@@ -198,7 +198,7 @@ Server_Events::handle_input (ACE_HANDLE)
         {
           // Restart the timer since we've received events again.
           if (reactor()->schedule_timer (this,
-                                         (void *) this->hostname_,
+                                         this->hostname_,
                                          ACE_Time_Value::zero,
                                          ACE_Time_Value (DURATION)) == -1)
           {

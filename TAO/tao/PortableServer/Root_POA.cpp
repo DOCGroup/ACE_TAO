@@ -1687,7 +1687,7 @@ TAO::ObjectKey *
 TAO_Root_POA::create_object_key (PortableServer::ObjectId const &id)
 {
   // Calculate the space required for the key.
-  CORBA::ULong buffer_size =
+  CORBA::ULong const buffer_size =
     this->id_.length () +
     id.length ();
 

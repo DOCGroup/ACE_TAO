@@ -53,7 +53,7 @@ double calc_cpu_loading ()
   delta_idle = idle - prev_idle;
   double total;
   double time_passed;
-  total = (double) (user + nice + sys + idle);
+  total = static_cast<double> (user + nice + sys + idle);
   time_passed = total - prev_total;
 
   percent_cpu_load = 100.0 - (delta_idle / time_passed * 100.0);
