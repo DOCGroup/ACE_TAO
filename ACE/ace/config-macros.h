@@ -536,9 +536,12 @@ typedef DWORD ACE_THR_FUNC_RETURN;
 typedef int ACE_THR_FUNC_RETURN;
 #define ACE_THR_FUNC_RETURN_NULL 0
 #else
-typedef void* ACE_THR_FUNC_RETURN;
+typedef void *ACE_THR_FUNC_RETURN;
 #define ACE_THR_FUNC_RETURN_NULL nullptr
 #endif /* ACE_VXWORKS */
+// Preserve the native thread error status for both integer and pointer returns.
+#define ACE_THR_FUNC_RETURN_ERROR ((ACE_THR_FUNC_RETURN) -1)
+
 typedef ACE_THR_FUNC_RETURN (*ACE_THR_FUNC)(void *);
 
 #ifdef __cplusplus

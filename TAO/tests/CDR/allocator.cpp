@@ -66,25 +66,25 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      int tss {};
+      bool tss {};
       int iterations = 500;
       int repeat = 100;
       int max_fragments = 2048;
       int max_fragment_size = 1024;
       int max_arguments = 16;
       int max_argument_size = 1024;
-      int quiet {};
+      bool quiet {};
       unsigned int seed = static_cast<unsigned int> (ACE_OS::time(0));
 
       ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("tn:f:m:s:a:b:r:q"));
-      int opt;
+      int opt {};
 
       while ((opt = get_opt ()) != EOF)
         {
           switch (opt)
             {
             case 't':
-              tss = 1;
+              tss = true;
               break;
             case 'n':
               iterations = ACE_OS::atoi (get_opt.opt_arg ());
@@ -108,7 +108,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               max_argument_size = ACE_OS::atoi (get_opt.opt_arg ());
               break;
             case 'q':
-              quiet = 1;
+              quiet = true;
               break;
             case '?':
             default:

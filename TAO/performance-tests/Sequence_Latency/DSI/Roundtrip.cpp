@@ -31,7 +31,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
 
       request->arguments (list);
 
-      CORBA::NamedValue_ptr nv = list->item (0);
+      CORBA::NamedValue_ptr const nv = list->item (0);
 
       char const *arg {};
       *(nv->value ()) >>= arg;
@@ -68,7 +68,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
 
       // Set up the return value
 
-      CORBA::NamedValue_ptr nv = list->item (1);
+      CORBA::NamedValue_ptr const nv = list->item (1);
 
       request->set_result (*(nv->value ()));
 
@@ -93,7 +93,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
 
       // Set up the return value
 
-      CORBA::NamedValue_ptr nv = list->item (1);
+      CORBA::NamedValue_ptr const nv = list->item (1);
 
       request->set_result (*(nv->value ()));
 
@@ -118,7 +118,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
 
       // Set up the return value
 
-      CORBA::NamedValue_ptr nv = list->item (1);
+      CORBA::NamedValue_ptr const nv = list->item (1);
 
       request->set_result (*(nv->value ()));
 
@@ -143,7 +143,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
 
       // Set up the return value
 
-      CORBA::NamedValue_ptr nv = list->item (1);
+      CORBA::NamedValue_ptr const nv = list->item (1);
 
       request->set_result (*(nv->value ()));
 
@@ -168,7 +168,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
 
       // Set up the return value
 
-      CORBA::NamedValue_ptr nv = list->item (1);
+      CORBA::NamedValue_ptr const nv = list->item (1);
 
       request->set_result (*(nv->value ()));
 

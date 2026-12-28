@@ -91,7 +91,7 @@ ACE_Convert (ACE_TCHAR const *s, ACE_TCHAR *&v)
 template <> inline void
 ACE_Convert (ACE_TCHAR const *s, ACE_TCHAR const *&v)
 {
-  v = (const ACE_TCHAR *) s;
+  v = s;
 }
 
 template <> inline void

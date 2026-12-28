@@ -34,7 +34,7 @@ static constexpr size_t big_size = (BUFSIZ * 4);
 static ACE_THR_FUNC_RETURN
 client (void *arg)
 {
-  ACE_TCHAR *fifo_path = reinterpret_cast <ACE_TCHAR *> (arg);
+  ACE_TCHAR *fifo_path = static_cast<ACE_TCHAR *> (arg);
   ACE_FIFO_Send_Msg fifo;
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) client opening %s\n"), fifo_path));
   if (fifo.open (fifo_path) == -1)
@@ -96,10 +96,10 @@ client (void *arg)
   return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 server (void *arg)
 {
-  ACE_FIFO_Recv_Msg *fifo = reinterpret_cast <ACE_FIFO_Recv_Msg *> (arg);
+  ACE_FIFO_Recv_Msg *fifo = static_cast<ACE_FIFO_Recv_Msg *> (arg);
 
   // Wait for the client to get going and open the FIFO.
   errno = 0;
@@ -189,7 +189,7 @@ server (void *arg)
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) All receives ok\n")));
   }
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static int
@@ -246,19 +246,13 @@ test_fifo_msg ()
       ACE_OS::wait ();
     }
 #elif defined (ACE_HAS_THREADS)
-  if (ACE_Thread_Manager::instance ()->spawn
-        (ACE_THR_FUNC (server),
-         &read_side,
-         THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (server, &read_side, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("server spawn")));
       ++status;
     }
 
-  if (ACE_Thread_Manager::instance ()->spawn
-        (ACE_THR_FUNC (client),
-         fifo_path,
-         THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (client, fifo_path, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("client spawn")));
       ++status;

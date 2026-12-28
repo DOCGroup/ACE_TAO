@@ -427,7 +427,7 @@ ACE_Token_Handler::recv_request ()
   // Read the first 4 bytes to get the length of the message
   // This implementation assumes that the first 4 bytes are
   // the length of the message.
-  n = this->peer ().recv ((void *) std::addressof (this->token_request_),
+  n = this->peer ().recv (std::addressof (this->token_request_),
                           sizeof (ACE_UINT32));
 
   switch (n)

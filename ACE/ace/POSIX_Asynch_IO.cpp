@@ -1940,7 +1940,7 @@ ACE_POSIX_Asynch_Transmit_Handler::handle_write_stream (ACE_Asynch_Write_Stream:
   // Not a partial write. A full write.
 
   // Check ACT to see what was sent.
-  ACT const act = * (ACT *) result.act ();
+  ACT const act = * static_cast<ACT const *> (result.act ());
 
   switch (act)
     {
@@ -2006,7 +2006,7 @@ ACE_POSIX_Asynch_Transmit_Handler::handle_read_file (ACE_Asynch_Read_File::Resul
   // Write data to network.
   if (this->ws_.write (result.message_block (),
                        result.bytes_transferred (),
-                       (void *)std::addressof (this->data_act_),
+                       std::addressof (this->data_act_),
                        this->result_->priority (),
                        this->result_->signal_number ()) == -1)
     {
@@ -2025,7 +2025,7 @@ ACE_POSIX_Asynch_Transmit_Handler::initiate_read_file ()
       // File is sent. Send the trailer.
       if (this->ws_.write (*this->result_->header_and_trailer ()->trailer (),
                            this->result_->header_and_trailer ()->trailer_bytes (),
-                           (void *)std::addressof (this->trailer_act_),
+                           std::addressof (this->trailer_act_),
                            this->result_->priority (),
                            this->result_->signal_number ()) == -1)
         {

@@ -163,7 +163,7 @@ Sender::parse_args (int argc,
   // Parse command line arguments
   ACE_Get_Opt opts (argc, argv, ACE_TEXT("s:f:r:d"));
 
-  int c;
+  int c {};
   while ((c= opts ()) != -1)
     {
       switch (c)

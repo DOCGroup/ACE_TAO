@@ -321,23 +321,17 @@ spawn (int proto)
               ACE_OS::exit (0);
               /* NOTREACHED */
             default:
-              server ((void *) std::addressof (server_dgram));
+              server (std::addressof (server_dgram));
               ACE_OS::wait ();
             }
 #elif defined (ACE_HAS_THREADS)
-          if (ACE_Thread_Manager::instance ()->spawn
-              (ACE_THR_FUNC (server),
-               (void *) &server_dgram,
-               THR_NEW_LWP | THR_DETACHED) == -1)
+          if (ACE_Thread_Manager::instance ()->spawn (server, &server_dgram, THR_NEW_LWP | THR_DETACHED) == -1)
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("(%P|%t) %p\n"),
                                ACE_TEXT ("thread create failed")),
                                1);
 
-          if (ACE_Thread_Manager::instance ()->spawn
-              (ACE_THR_FUNC (client),
-               (void *) &server_addr,
-               THR_NEW_LWP | THR_DETACHED) == -1)
+          if (ACE_Thread_Manager::instance ()->spawn (client, &server_addr, THR_NEW_LWP | THR_DETACHED) == -1)
             ACE_ERROR_RETURN ((LM_ERROR,
                         ACE_TEXT ("(%P|%t) %p\n"),
                         ACE_TEXT ("thread create failed")),

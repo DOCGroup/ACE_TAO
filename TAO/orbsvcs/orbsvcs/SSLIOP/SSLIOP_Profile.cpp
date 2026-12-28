@@ -88,7 +88,7 @@ TAO_SSLIOP_Profile::decode (TAO_InputCDR & cdr)
 
   // Attempt to decode SSLIOP::SSL tagged component.  It may not be
   // there if we are dealing with pure IIOP profile.
-  int ssl_component_found {};
+  bool ssl_component_found {};
   IOP::TaggedComponent component;
   component.tag = ::SSLIOP::TAG_SSL_SEC_TRANS;
 
@@ -105,7 +105,7 @@ TAO_SSLIOP_Profile::decode (TAO_InputCDR & cdr)
 
       if (cdr_component >> this->ssl_endpoint_.ssl_component_)
       {
-        ssl_component_found = 1;
+        ssl_component_found = true;
       }
       else
       {

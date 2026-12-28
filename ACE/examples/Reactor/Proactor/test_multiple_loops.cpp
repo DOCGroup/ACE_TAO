@@ -35,13 +35,13 @@ public:
       // Print out when timeouts occur.
       ACE_DEBUG ((LM_DEBUG, "(%t) %d timeout occurred for %s @ %d.\n",
                   ++count_,
-                  (char *) arg,
+                  static_cast<char const *> (arg),
                   tv.sec ()));
 
       // Since there is only one thread that can do the timeouts in
       // Reactor, lets keep the handle_timeout short for that
       // thread.
-      if (std::strcmp ((char *) arg, "Proactor") == 0)
+      if (std::strcmp (static_cast<char const *> (arg), "Proactor") == 0)
       // Sleep for a while
       ACE_OS::sleep (1);
     }
@@ -95,16 +95,18 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   // Register a 2 second timer.
   ACE_Time_Value foo_tv (2);
+  char proactor_name[] = "Proactor";
   if (proactor.schedule_timer (handler,
-                               (void *) "Proactor",
+                               proactor_name,
                                ACE_Time_Value::zero,
                                foo_tv) == -1)
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "schedule_timer"), -1);
 
   // Register a 3 second timer.
   ACE_Time_Value bar_tv (3);
+  char reactor_name[] = "Reactor";
   if (ACE_Reactor::instance ()->schedule_timer (std::addressof (handler),
-                                                (void *) "Reactor",
+                                                reactor_name,
                                                 ACE_Time_Value::zero,
                                                 bar_tv) == -1)
     {

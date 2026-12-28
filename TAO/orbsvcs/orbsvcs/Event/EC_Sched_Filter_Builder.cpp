@@ -58,7 +58,7 @@ TAO_EC_Sched_Filter_Builder::recursive_build (
         scheduler->create (name.c_str ());
 
       pos++; // Consume the designator
-      CORBA::ULong n = this->count_children (qos, pos);
+      CORBA::ULong const n = this->count_children (qos, pos);
 
       TAO_EC_Filter** children {};
       ACE_NEW_RETURN (children, TAO_EC_Filter*[n], nullptr);
@@ -97,7 +97,7 @@ TAO_EC_Sched_Filter_Builder::recursive_build (
         scheduler->create (name.c_str ());
 
       pos++; // Consume the designator
-      CORBA::ULong n = this->count_children (qos, pos);
+      CORBA::ULong const n = this->count_children (qos, pos);
 
       TAO_EC_Filter** children {};
       ACE_NEW_RETURN (children, TAO_EC_Filter*[n], nullptr);
@@ -210,7 +210,7 @@ TAO_EC_Sched_Filter_Builder:: recursive_name (
   if (e.header.type == ACE_ES_CONJUNCTION_DESIGNATOR)
     {
       pos++; // Consume the designator
-      CORBA::ULong n = this->count_children (qos, pos);
+      CORBA::ULong const n = this->count_children (qos, pos);
 
       for (CORBA::ULong i {}; i != n; ++i)
         {

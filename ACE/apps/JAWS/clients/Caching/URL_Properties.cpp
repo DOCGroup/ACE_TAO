@@ -51,7 +51,7 @@ ACE_URL_Property::decode (void *buf)
   this->name ((ACE_UINT16 *) cbuf);
 
   cbuf += len;
-  len += ACE_WString_Helper::decode ((void *) cbuf);
+  len += ACE_WString_Helper::decode (cbuf);
   this->value ((ACE_UINT16 *) cbuf);
   return len;
 }

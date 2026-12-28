@@ -127,7 +127,7 @@ test_poas (CORBA::ORB_ptr orb,
     PortableServer::ServantBase_var servant_from_reference =
       root_poa->reference_to_servant (obj.in ());
 
-    PortableServer::ServantBase_var servant_from_id =
+    PortableServer::ServantBase_var const servant_from_id =
       root_poa->id_to_servant (id.in ());
 
     if (servant_from_reference.in () != servant_from_id.in ()
@@ -213,7 +213,7 @@ test_poas (CORBA::ORB_ptr orb,
     PortableServer::ServantBase_var servant_from_reference =
       first_poa->reference_to_servant (obj.in ());
 
-    PortableServer::ServantBase_var servant_from_id =
+    PortableServer::ServantBase_var const servant_from_id =
       first_poa->id_to_servant (id.in ());
 
     if (servant_from_reference .in () != servant_from_id.in ()
@@ -283,7 +283,7 @@ test_poas (CORBA::ORB_ptr orb,
     PortableServer::ServantBase_var servant_from_reference =
       second_poa->reference_to_servant (obj.in ());
 
-    PortableServer::ServantBase_var servant_from_id =
+    PortableServer::ServantBase_var const servant_from_id =
       second_poa->id_to_servant (id.in ());
 
     if (servant_from_reference.in () != servant_from_id.in ()
@@ -376,7 +376,7 @@ test_poas (CORBA::ORB_ptr orb,
     PortableServer::ServantBase_var servant_from_reference =
       third_poa->reference_to_servant (obj.in ());
 
-    PortableServer::ServantBase_var servant_from_id =
+    PortableServer::ServantBase_var const servant_from_id =
       third_poa->id_to_servant (id.in ());
 
     if (servant_from_reference.in () != servant_from_id.in ()

@@ -21,7 +21,7 @@ TAO_DTP_POA_Strategy::~TAO_DTP_POA_Strategy () = default;
 TAO_DTP_POA_Strategy::CustomRequestOutcome
 TAO_DTP_POA_Strategy::custom_synch_request (TAO::CSD::TP_Custom_Request_Operation* op)
 {
-  TAO::CSD::TP_Servant_State::HandleType servant_state =
+  TAO::CSD::TP_Servant_State::HandleType const servant_state =
     this->get_servant_state (op->servant ());
 
   TAO::CSD::TP_Custom_Synch_Request *req_ptr {};
@@ -45,7 +45,7 @@ TAO_DTP_POA_Strategy::CustomRequestOutcome
 TAO_DTP_POA_Strategy::custom_asynch_request (
   TAO::CSD::TP_Custom_Request_Operation* op)
 {
-  TAO::CSD::TP_Servant_State::HandleType servant_state =
+  TAO::CSD::TP_Servant_State::HandleType const servant_state =
     this->get_servant_state (op->servant ());
 
   TAO::CSD::TP_Custom_Asynch_Request *req_ptr {};
@@ -122,7 +122,7 @@ TAO_DTP_POA_Strategy::dispatch_remote_request_i
                               char const *                    operation,
                               PortableServer::Servant         servant)
 {
-  TAO::CSD::TP_Servant_State::HandleType servant_state =
+  TAO::CSD::TP_Servant_State::HandleType const servant_state =
                         this->get_servant_state (servant);
 
   // Handle the one ways that are SYNC_WITH_SERVER and not collocated.
@@ -171,7 +171,7 @@ TAO_DTP_POA_Strategy::dispatch_collocated_request_i
                               char const *                    operation,
                               PortableServer::Servant         servant)
 {
-  TAO::CSD::TP_Servant_State::HandleType servant_state =
+  TAO::CSD::TP_Servant_State::HandleType const servant_state =
                         this->get_servant_state (servant);
 
   bool const is_sync_with_server = server_request.sync_with_server ();

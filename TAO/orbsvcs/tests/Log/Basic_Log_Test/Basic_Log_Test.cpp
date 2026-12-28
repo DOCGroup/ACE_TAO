@@ -165,7 +165,7 @@ BasicLog_Test::test_LogAction ()
 
       basicLog_->set_log_full_action (DsLogAdmin::halt);
 
-      DsLogAdmin::LogFullActionType logFullAction =
+      DsLogAdmin::LogFullActionType const logFullAction =
         basicLog_->get_log_full_action ();
 
       if (logFullAction != DsLogAdmin::halt)
@@ -484,7 +484,7 @@ int
 BasicLog_Test::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("di"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
