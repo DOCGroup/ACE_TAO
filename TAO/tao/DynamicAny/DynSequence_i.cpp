@@ -43,7 +43,7 @@ TAO_DynSequence_i::init (const CORBA::Any& any)
 
   // Get the CDR stream of the Any, if there isn't one, make one.
   TAO::Any_Impl *impl = any.impl ();
-  CORBA::ULong length;
+  CORBA::ULong length {};
   TAO_OutputCDR out;
   TAO_InputCDR cdr (static_cast<ACE_Message_Block *> (0));
 
@@ -66,7 +66,8 @@ TAO_DynSequence_i::init (const CORBA::Any& any)
 
   // If the any is a sequence, first 4 bytes of cdr hold the
   // length.
-  cdr.read_ulong (length);
+  if (!cdr.read_ulong (length) || length > cdr.length ())
+    throw CORBA::MARSHAL ();
 
   // Resize the array.
   this->da_members_.size (length);
@@ -494,11 +495,12 @@ TAO_DynSequence_i::from_any (const CORBA::Any & any)
         }
 
 
-      CORBA::ULong arg_length;
+      CORBA::ULong arg_length {};
 
       // If the any is a sequence, first 4 bytes of cdr hold the
       // length.
-      cdr.read_ulong (arg_length);
+      if (!cdr.read_ulong (arg_length) || arg_length > cdr.length ())
+        throw CORBA::MARSHAL ();
 
       // If the array grows, we must do it now.
       if (arg_length > this->component_count_)
