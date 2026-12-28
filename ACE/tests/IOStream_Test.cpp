@@ -279,8 +279,7 @@ server (void *arg = 0)
   ACE_SOCK_IOStream client_handler;
 
   ACE_INET_Addr server_addr;
-  ACE_SOCK_Acceptor *acceptor =
-    reinterpret_cast<ACE_SOCK_Acceptor *> (arg);
+  ACE_SOCK_Acceptor *acceptor = static_cast<ACE_SOCK_Acceptor *> (arg);
 
   if (acceptor->get_local_addr (server_addr) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -289,9 +288,7 @@ server (void *arg = 0)
                       0);
 
 #if defined (ACE_HAS_THREADS)
-  if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (client),
-                                              &server_addr,
-                                              THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (client, &server_addr, THR_NEW_LWP | THR_DETACHED) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT (" (%t) %p\n"),
                        ACE_TEXT ("spawing client thread")),
@@ -404,9 +401,7 @@ spawn ()
                         -1);
     }
 #if defined (ACE_HAS_THREADS)
-  else if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (server),
-                                                  &acceptor,
-                                                  THR_NEW_LWP | THR_DETACHED) == -1)
+  else if (ACE_Thread_Manager::instance ()->spawn (server, &acceptor, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
