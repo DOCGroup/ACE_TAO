@@ -309,7 +309,7 @@ ACE_OS::fork_exec (ACE_TCHAR *argv[])
     {
       PROCESS_INFORMATION process_info;
       ACE_TEXT_STARTUPINFO startup_info;
-      ACE_OS::memset ((void *) &startup_info,
+      ACE_OS::memset (&startup_info,
                       0,
                       sizeof startup_info);
       startup_info.cb = sizeof startup_info;
@@ -992,7 +992,7 @@ ACE_OS::write_n (ACE_HANDLE handle,
        bytes_transferred += n)
     {
       n = ACE_OS::write (handle,
-                         (char *) buf + bytes_transferred,
+                         static_cast<char const *> (buf) + bytes_transferred,
                          len - bytes_transferred);
 
       if (n == -1 || n == 0)

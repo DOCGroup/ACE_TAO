@@ -50,7 +50,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Read till character 'q'.
   for (char readback = 'x'; readback != 'q'; )
     {
-      ssize_t const bytes_read = read_dev.recv ((void *) &readback, 1);
+      ssize_t const bytes_read = read_dev.recv (&readback, 1);
 
       if (bytes_read == 1)
       {

@@ -27,7 +27,7 @@ private:
   CORBA::ORB_var orb_;
   char* test_name_;
   CORBA::ULong error_count_ {};
-  bool debug_;
+  bool debug_ {};
 };
 
 #endif /* TEST_DYNSEQUENCE_H */

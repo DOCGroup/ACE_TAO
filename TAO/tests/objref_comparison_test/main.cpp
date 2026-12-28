@@ -109,7 +109,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                           // it's not a 'foo' since we
                                           // created it above
 
-      int const iterations = 10;
+      constexpr int iterations {10};
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) client: next %d iterations should match\n",
                   iterations));
       for (int i {}; i < iterations; ++i)

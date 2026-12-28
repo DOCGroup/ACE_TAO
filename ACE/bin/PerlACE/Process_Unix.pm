@@ -878,7 +878,7 @@ sub check_return_value ($)
     }
     elsif ($rc == $CC_MASK) {
         print STDERR "ERROR: <", $self->{EXECUTABLE},
-                     "> failed: $!\n";
+                     "> exited with status ", ($rc >> 8), "\n";
         return ($rc >> 8);
     }
     elsif (($rc & 0xff) == 0) {

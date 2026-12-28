@@ -327,9 +327,9 @@ ACE::ldfind (ACE_TCHAR const * filename,
                 }
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
-              ACE_Allocator::instance()->free ((void *) ld_path);
+              ACE_Allocator::instance()->free (ld_path);
 #else
-              ACE_OS::free ((void *) ld_path);
+              ACE_OS::free (ld_path);
 #endif /* ACE_HAS_ALLOC_HOOKS */
 #if defined (ACE_LD_DECORATOR_STR) && !defined (ACE_DISABLE_DEBUG_DLL_CHECK)
               if (result == 0 || tag == 0)
@@ -367,7 +367,7 @@ ACE::ldname (ACE_TCHAR const *entry_point)
   ACE_TRACE ("ACE::ldname");
 
 #if defined(ACE_NEEDS_DL_UNDERSCORE)
-  size_t size =
+  size_t const size =
     1 // leading '_'
     + ACE_OS::strlen (entry_point)
     + 1;
@@ -382,7 +382,7 @@ ACE::ldname (ACE_TCHAR const *entry_point)
 
   return new_name;
 #else /* ACE_NEEDS_DL_UNDERSCORE */
-  size_t size =
+  size_t const size =
     ACE_OS::strlen (entry_point)
     + 1;
 
@@ -538,7 +538,7 @@ ACE::strsplit_r (char *str,
       else
         {
           result = next_start;
-          next_start = (char *) nullptr;
+          next_start = nullptr;
         }
     }
 

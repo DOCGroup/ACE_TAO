@@ -24,7 +24,7 @@ AMH_Servant::parse_args (int &argc, ACE_TCHAR **argv)
   // *** To get correct behaviour, SET POSIXLY_CORECT=1 on Linux
   // systems!!! ***
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("s:"));
-  int c;
+  int c {};
 
   int count_argv {};
   while ((c = get_opts ()) != -1)

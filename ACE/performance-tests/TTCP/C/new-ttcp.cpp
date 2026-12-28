@@ -397,7 +397,7 @@ main (int argc, char *argv[])
 
               if (p && connection_stream.set_option (p->p_proto,
                                                     TCP_NODELAY,
-                                                    (char *)& one,
+                                                    &one,
                                                     sizeof (one)))
                 err ("setsockopt: nodelay");
               mes ("nodelay");
@@ -406,7 +406,7 @@ main (int argc, char *argv[])
             {
               if (connection_stream.set_option (SOL_SOCKET,
                                                 SO_SNDBUF,
-                                                (char *) &sockbufsize,
+                                                &sockbufsize,
                                                 sizeof sockbufsize) == -1)
                 err ("acceptor_factory.set_option");
               mes ("sndbuf");
@@ -424,7 +424,7 @@ main (int argc, char *argv[])
           ACE_INET_Addr remote_address;
 
           if (acceptor_factory.accept (connection_stream,
-                                      (ACE_Addr *) &remote_address) == -1)
+                                      &remote_address) == -1)
             {
               perror ("acceptor accept"), exit (1);
             }
@@ -434,7 +434,7 @@ main (int argc, char *argv[])
             {
               if (connection_stream.set_option (SOL_SOCKET,
                                                 SO_RCVBUF,
-                                                (char *) &sockbufsize,
+                                                &sockbufsize,
                                                 sizeof sockbufsize) == -1)
                 err ("acceptor_factory.set_option");
               mes ("rcvbuf");
@@ -463,7 +463,7 @@ main (int argc, char *argv[])
       ACE_DEBUG ((LM_DEBUG, "Sending session control message"
                   " nbuf %d, size %d\n", session_control_buf.nbuf_,
                   session_control_buf.size_));
-      if (send_n ((char *) &session_control_buf,
+      if (send_n (&session_control_buf,
                   sizeof (Session_Control_Message))
           != sizeof (Session_Control_Message))
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -484,7 +484,7 @@ main (int argc, char *argv[])
           ++numCalls;
           nbytes += data_buf_len;
 
-          if (recv_n ((char *) &ack, sizeof ack) != sizeof ack)
+          if (recv_n (&ack, sizeof ack) != sizeof ack)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "%p recv of ack failed\n",
                                "ttcp"),
@@ -498,7 +498,7 @@ main (int argc, char *argv[])
     {
       prep_timer ();
 
-      if (recv_n ((char *) &session_control_buf,
+      if (recv_n (&session_control_buf,
                   sizeof (Session_Control_Message))
           != sizeof (Session_Control_Message))
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -532,7 +532,7 @@ main (int argc, char *argv[])
           ++numCalls;
           nbytes += cnt;
 
-          if (send_n ((char *) &cnt, sizeof cnt) != sizeof cnt)
+          if (send_n (&cnt, sizeof cnt) != sizeof cnt)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "%p send ack failed\n",
                                "ttcp"),

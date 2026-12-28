@@ -2458,7 +2458,7 @@ ACE_Log_Formatter::ACE_Log_Formatter (ACE_Log_Priority prio, char const *fmt)
 
 int ACE_Log_Formatter::copy_trunc (char const *str, int limit)
 {
-  const int n = std::min (static_cast<int> (this->bspace_), limit);
+  const int n = (std::min) (static_cast<int> (this->bspace_), limit);
   std::memcpy (this->bp_, str, n);
   ACE_UPDATE_COUNT (this->bspace_, n);
   this->bp_ += n;
@@ -2567,9 +2567,9 @@ bool ACE_Log_Formatter::process_conversion ()
       this->copy_trunc ("\n", 1);
       ACE_FALLTHROUGH;
     case 'I':
-      len = std::min (static_cast<int> (this->bspace_),
-                      this->logger_->trace_depth_ *
-                      (this->last_star_ ? this->last_star_ :
+      len = (std::min) (static_cast<int> (this->bspace_),
+                        this->logger_->trace_depth_ *
+                        (this->last_star_ ? this->last_star_ :
 #ifdef ACE_HAS_TRACE
                          ACE_Trace::get_nesting_indent ()));
 #else

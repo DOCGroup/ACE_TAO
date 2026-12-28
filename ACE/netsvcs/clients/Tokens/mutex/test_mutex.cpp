@@ -4,6 +4,7 @@
  */
 
 #include "ace/Get_Opt.h"
+#include "ace/OS_main.h"
 #include "ace/Local_Tokens.h"
 #include "ace/Remote_Tokens.h"
 #include "ace/Thread.h"
@@ -18,7 +19,7 @@ static int server_port = ACE_DEFAULT_SERVER_PORT;
 static int iterations = 100;
 static int spawn_count = 2;
 
-static void *
+static ACE_THR_FUNC_RETURN
 run_test (void *)
 {
   int count = iterations;
@@ -28,24 +29,24 @@ run_test (void *)
       if (mutex->acquire () == -1)
         {
           ACE_ERROR ((LM_ERROR, "(%t) %p acquire failed\n", "test_mutex"));
-          return reinterpret_cast<void *> (-1);
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
 
 //      mutex->acquire ();
       if (mutex->renew () == -1)
         {
           ACE_ERROR ((LM_ERROR, "(%t) %p renew failed\n", "test_mutex"));
-          return reinterpret_cast<void *> (-1);
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
 
       if (mutex->release () == -1)
         {
           ACE_ERROR ((LM_ERROR, "(%t) %p release failed\n", "test_mutex"));
-          return reinterpret_cast<void *> (-1);
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
     }
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static int
@@ -110,10 +111,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       mutex = new ACE_Local_Mutex ("Local TOKEN", 0, 1);
     }
 
-  if (thread_mgr.spawn_n (spawn_count,
-                          ACE_THR_FUNC (run_test),
-                          0,
-                          THR_BOUND) == -1)
+  if (thread_mgr.spawn_n (spawn_count, run_test, 0, THR_BOUND) == -1)
     ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn"), -1);
 
   thread_mgr.wait ();

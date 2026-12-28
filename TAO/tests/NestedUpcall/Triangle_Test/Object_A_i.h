@@ -32,7 +32,7 @@ public:
 
   void shutdown () override;
 
-  bool finish_two_way_call_;
+  bool finish_two_way_call_ {};
 };
 
 #endif /* OBJECT_B_IMPL_H */

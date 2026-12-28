@@ -61,7 +61,7 @@ TAO::PG_FactoryRegistry::~PG_FactoryRegistry () = default;
 int TAO::PG_FactoryRegistry::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:n:q"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
   {

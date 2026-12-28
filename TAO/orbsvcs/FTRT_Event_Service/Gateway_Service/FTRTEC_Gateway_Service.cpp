@@ -21,7 +21,7 @@ int parse_args (int argc, ACE_TCHAR *argv[])
   try
   {
     ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("i:n:o:"));
-    int opt;
+    int opt {};
     CosNaming::Name name (1);
     name.length (1);
     name[0].id = CORBA::string_dup ("FT_EventService");
