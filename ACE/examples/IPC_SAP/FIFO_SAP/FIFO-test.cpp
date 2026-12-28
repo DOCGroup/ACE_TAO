@@ -126,7 +126,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // wait for child to ACE_OS::exit.
-      if (ACE_OS::waitpid (child_pid, (ACE_exitcode *) nullptr, 0) == -1)
+      if (ACE_OS::waitpid (child_pid, nullptr, 0) == -1)
       {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("%n: %p\n%a"),

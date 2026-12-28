@@ -54,7 +54,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int exit_delay = 0;
   const ACE_TCHAR *sema_name = ACE_TEXT ("Process_Semaphore_Test");
 
-  int opt;
+  int opt {};
 
   //FUZZ: disable check_for_lack_ACE_OS
   while ((opt = getopt ()) != -1)

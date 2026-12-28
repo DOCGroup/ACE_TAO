@@ -151,7 +151,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       }
 
 #if defined (ACE_HAS_THREADS)
-    thr_mgr->spawn (ACE_THR_FUNC (worker));
+    thr_mgr->spawn (worker);
 #else
     // Need to figure out how to implement this test.
     ACE_ERROR ((LM_INFO,

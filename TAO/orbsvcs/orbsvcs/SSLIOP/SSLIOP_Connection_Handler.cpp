@@ -125,7 +125,7 @@ TAO::SSLIOP::Connection_Handler::open (void *)
 #if !defined (ACE_LACKS_TCP_NODELAY)
   if (this->peer ().set_option (ACE_IPPROTO_TCP,
                                 TCP_NODELAY,
-                                (void *) std::addressof (protocol_properties.no_delay_),
+                                std::addressof (protocol_properties.no_delay_),
                                 sizeof (protocol_properties.no_delay_)) == -1)
   {
     return -1;
@@ -138,7 +138,7 @@ TAO::SSLIOP::Connection_Handler::open (void *)
       if (this->peer ().
           set_option (SOL_SOCKET,
                       SO_KEEPALIVE,
-                      (void *) std::addressof (protocol_properties.keep_alive_),
+                      std::addressof (protocol_properties.keep_alive_),
                       sizeof (protocol_properties.keep_alive_)) == -1
           && errno != ENOTSUP)
         {

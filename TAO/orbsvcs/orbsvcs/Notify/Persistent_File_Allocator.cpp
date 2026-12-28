@@ -329,7 +329,7 @@ Persistent_File_Allocator::thr_func(void * arg)
 {
   Persistent_File_Allocator* pfa = static_cast<Persistent_File_Allocator*> (arg);
   pfa->run();
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 ACE_OFF_T

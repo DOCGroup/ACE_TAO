@@ -253,7 +253,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *[])
 #else
   ACE_Select_Reactor reactor_impl (argc > 1
                                    ? &multi_handlers
-                                   : (ACE_Sig_Handler *) nullptr);
+                                   : nullptr);
 #endif /* ACE_WIN32 */
   ACE_Reactor reactor (std::addressof (reactor_impl));
 

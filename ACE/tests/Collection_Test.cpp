@@ -71,8 +71,8 @@ run_main (int, ACE_TCHAR *[])
   {
     UNBOUNDED_SET unbounded_set;
 
-    unbounded_set.insert (UglyThing ((void*)std::addressof (unbounded_set), NO_DFUNC));
-    unbounded_set.insert (UglyThing ((void*)std::addressof (dummyfunc), NO_DFUNC));
+    unbounded_set.insert (UglyThing (std::addressof (unbounded_set), NO_DFUNC));
+    unbounded_set.insert (UglyThing (std::addressof (dummyfunc), NO_DFUNC));
 
     {
       for (UNBOUNDED_SET::iterator iterator = unbounded_set.begin ();
@@ -85,7 +85,7 @@ run_main (int, ACE_TCHAR *[])
     }
 
     unbounded_set.insert (UglyThing (nullptr, NO_DFUNC));
-    unbounded_set.remove (UglyThing ((void*)std::addressof (dummyfunc), NO_DFUNC));
+    unbounded_set.remove (UglyThing (std::addressof (dummyfunc), NO_DFUNC));
 
     {
       UNBOUNDED_SET_ITERATOR iterator (unbounded_set);

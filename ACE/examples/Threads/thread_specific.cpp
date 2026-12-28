@@ -55,7 +55,7 @@ worker (void *c)
                   int,
                   ACE_THR_FUNC_RETURN_NULL);
 
-  if (ACE_Thread::setspecific (key, (void *) ip) == -1)
+  if (ACE_Thread::setspecific (key, ip) == -1)
     {
       ACE_ERROR ((LM_ERROR,
                   "(%t) %p\n",

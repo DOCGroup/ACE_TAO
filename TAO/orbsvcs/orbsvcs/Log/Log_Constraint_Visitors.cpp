@@ -150,7 +150,7 @@ TAO_Log_Constraint_Visitor::visit_union_pos (
             case ETCL_UNSIGNED:
               {
                 CORBA::Any disc_any;
-                CORBA::TypeCode_var disc_tc =
+                CORBA::TypeCode_var const disc_tc =
                   tc->discriminator_type ();
                 CORBA::TCKind const disc_kind = TAO_DynAnyFactory::unalias (disc_tc.in ());
 

@@ -143,9 +143,8 @@ public:
   int post_run_test () override;
   int valid_test_object (Benchmark_Base *) override;
 
-  static void *hold_lock (void * arg);
-  // This method runs in a separate thread, and is used to hold the lock while
-  // we test the performance of try lock.
+  /// Holds the lock from another thread during the try-lock test.
+  static ACE_THR_FUNC_RETURN hold_lock (void *arg);
 
 private:
   Baseline_Test_Base *current_test_ {};

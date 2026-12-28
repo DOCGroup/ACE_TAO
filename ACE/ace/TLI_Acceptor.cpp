@@ -559,7 +559,7 @@ ACE_TLI_Acceptor::accept (ACE_TLI_Stream &new_tli_sap,
 
       if (remote_addr != 0)
         {
-          remote_addr->set_addr ((void *) req->callp_->addr.buf,
+          remote_addr->set_addr (req->callp_->addr.buf,
                                  req->callp_->addr.len);
         }
     }

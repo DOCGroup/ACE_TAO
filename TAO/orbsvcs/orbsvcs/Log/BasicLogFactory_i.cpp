@@ -39,7 +39,7 @@ TAO_BasicLogFactory_i::create (DsLogAdmin::LogFullActionType full_action,
   DsLogAdmin::LogId const id = id_out;
 
 #if (TAO_HAS_MINIMUM_POA == 0)
-  DsLogAdmin::Log_var log =
+  DsLogAdmin::Log_var const log =
     this->create_log_reference (id);
 #else
   DsLogAdmin::Log_var const log = this->create_log_object (id);

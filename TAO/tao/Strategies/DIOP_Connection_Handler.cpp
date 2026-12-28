@@ -155,7 +155,7 @@ TAO_DIOP_Connection_Handler::open (void*)
           result = this->peer ().set_option (
             IPPROTO_IPV6,
             IPV6_UNICAST_HOPS,
-            (void *) std::addressof (hop_limit),
+            std::addressof (hop_limit),
             sizeof (hop_limit));
         }
       else
@@ -171,7 +171,7 @@ TAO_DIOP_Connection_Handler::open (void*)
           result = this->peer ().set_option (
             IPPROTO_IP,
             IP_TTL,
-            (void *) std::addressof (hop_limit),
+            std::addressof (hop_limit),
             sizeof (hop_limit));
         }
 
