@@ -140,7 +140,7 @@ int TAO::FT_FaultNotifier_i::write_ior ()
 int TAO::FT_FaultNotifier_i::parse_args (int argc, ACE_TCHAR * argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:rq"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
   {

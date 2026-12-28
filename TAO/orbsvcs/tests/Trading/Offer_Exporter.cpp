@@ -355,7 +355,7 @@ void
 TAO_Offer_Exporter::create_offers ()
 {
   ACE_DEBUG ((LM_DEBUG, "*** TAO_Offer_Exporter::Creating offers.\n"));
-  const int QUEUE_SIZE = 4;
+  constexpr int QUEUE_SIZE {4};
 
   int counter = 0, i = 0;
   char name[BUFSIZ];

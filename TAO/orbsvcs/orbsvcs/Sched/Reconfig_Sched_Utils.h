@@ -321,15 +321,15 @@ private:
   long rev_finished_;
 
   /// Flag identifying threads in the call graph.
-  bool is_thread_delineator_;
+  bool is_thread_delineator_ {};
 
   /// Flag indicating whether or not there are unresolved remote
   /// dependencies in the entry's dependency call chain.
-  bool has_unresolved_remote_dependencies_;
+  bool has_unresolved_remote_dependencies_ {};
 
   /// Flag indicating whether or not there are unresolved local
   /// dependencies in the entry's dependency call chain.
-  bool has_unresolved_local_dependencies_;
+  bool has_unresolved_local_dependencies_ {};
 
   /// Effective execution time for corresponding RT_Info and its
   /// disjunctively executed dependants.

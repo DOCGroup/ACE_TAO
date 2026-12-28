@@ -220,7 +220,7 @@ handler (int)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Sig_Action sa ((ACE_SignalHandler) handler, SIGINT);
+  ACE_Sig_Action sa (handler, SIGINT);
   ACE_OS::signal (SIGCLD, SIG_IGN);
   ACE_UNUSED_ARG (sa);
 

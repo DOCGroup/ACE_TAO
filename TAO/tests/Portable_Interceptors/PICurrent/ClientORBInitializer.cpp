@@ -19,7 +19,7 @@ ClientORBInitializer::post_init (
 {
   CORBA::Object_var const obj = info->resolve_initial_references ("PICurrent");
 
-  PortableInterceptor::Current_var pi_current =
+  PortableInterceptor::Current_var const pi_current =
     PortableInterceptor::Current::_narrow (obj.in ());
 
   if (CORBA::is_nil (pi_current.in ()))

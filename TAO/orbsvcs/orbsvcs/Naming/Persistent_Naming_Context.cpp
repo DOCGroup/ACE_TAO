@@ -193,7 +193,7 @@ TAO_Persistent_Bindings_Map::shared_bind (char const *id,
             {
               // Entry already existed so bind failed. Free our
               // dynamically allocated  memory.
-              this->allocator_->free ((void *) ptr);
+              this->allocator_->free (ptr);
               return result;
             }
         }
@@ -233,7 +233,7 @@ TAO_Persistent_Bindings_Map::shared_bind (char const *id,
       // if necessary.
       if (result < 0)
         {
-          this->allocator_->free ((void *) ptr);
+          this->allocator_->free (ptr);
         }
 
       else

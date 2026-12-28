@@ -230,7 +230,7 @@ Receiver::parse_args (int argc,
                     argv,
                     "f:s:r:");
 
-  int c;
+  int c {};
   while ((c = opts ()) != -1)
     {
       switch (c)

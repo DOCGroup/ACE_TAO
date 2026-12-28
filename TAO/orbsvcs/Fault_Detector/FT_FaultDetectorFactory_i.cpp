@@ -122,7 +122,7 @@ int TAO::FT_FaultDetectorFactory_i::write_ior ()
 int TAO::FT_FaultDetectorFactory_i::parse_args (int argc, ACE_TCHAR * argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("d:l:o:qr"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
   {
@@ -480,7 +480,7 @@ CORBA::Object_ptr TAO::FT_FaultDetectorFactory_i::create_object (
   ::TAO::PG_Property_Set decoder (the_criteria);
 
   // boolean, becomes true if a required parameter is missing
-  int missingParameter {};
+  bool missingParameter {};
   char const * missingParameterName {};
 
   FT::FaultNotifier_ptr notifier {};
@@ -496,7 +496,7 @@ CORBA::Object_ptr TAO::FT_FaultDetectorFactory_i::create_object (
         "FaultDetectorFactory::create_object: Missing parameter %s\n",
         ::FT::FT_NOTIFIER
         ));
-      missingParameter = 1;
+      missingParameter = true;
       missingParameterName = ::FT::FT_NOTIFIER;
     }
   }
@@ -508,7 +508,7 @@ CORBA::Object_ptr TAO::FT_FaultDetectorFactory_i::create_object (
       "FaultDetectorFactory::create_object: Missing parameter %s\n",
       ::FT::FT_MONITORABLE
       ));
-    missingParameter = 1;
+    missingParameter = true;
     missingParameterName = ::FT::FT_MONITORABLE;
   }
 
