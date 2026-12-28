@@ -3,7 +3,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 int nthreads = 5;
 int niterations = 5;
 
@@ -45,7 +45,7 @@ class Client : public ACE_Task_Base
   /// Runs the client work on a separate thread using `ACE_Task_Base`.
 public:
   Client (int niterations,
-          const char* ior);
+          char const* ior);
   Client (Client const &) = delete;
   Client (Client &&) = delete;
   Client &operator= (Client const &) = delete;
@@ -59,7 +59,7 @@ private:
   int niterations_;
   // The number of iterations on each client thread.
 
-  const char* ior_;
+  char const* ior_;
   // The IOR that we should use.
 };
 
@@ -110,7 +110,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 }
 
 Client::Client (int niterations,
-                const char* ior)
+                char const* ior)
   : niterations_ (niterations),
     ior_ (ior)
 {

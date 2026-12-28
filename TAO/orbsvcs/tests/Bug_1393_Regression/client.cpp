@@ -30,7 +30,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::InterfaceDef_var the_interface =
             CORBA::InterfaceDef::_narrow (interfaces[first_one]);
 
-      CORBA::String_var name = the_interface->name();
+      CORBA::String_var const name = the_interface->name ();
 
       if (std::strcmp (name.in(), "int"))
       {

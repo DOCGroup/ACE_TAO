@@ -156,8 +156,8 @@ Test_Bounded_Struct_Sequence::print_values ()
 }
 
 CORBA::Boolean
-Test_Bounded_Struct_Sequence::compare (const Param_Test::Bounded_StructSeq &s1,
-                                       const Param_Test::Bounded_StructSeq &s2)
+Test_Bounded_Struct_Sequence::compare (Param_Test::Bounded_StructSeq const &s1,
+                                       Param_Test::Bounded_StructSeq const &s2)
 {
   if (s1.maximum () != s2.maximum ())
   {
@@ -170,8 +170,8 @@ Test_Bounded_Struct_Sequence::compare (const Param_Test::Bounded_StructSeq &s1,
 
   for (CORBA::ULong i {}; i < s1.length (); ++i)
     {
-      const Param_Test::Fixed_Struct& vs1 = s1[i];
-      const Param_Test::Fixed_Struct& vs2 = s2[i];
+      Param_Test::Fixed_Struct const& vs1 = s1[i];
+      Param_Test::Fixed_Struct const& vs2 = s2[i];
 
       if (vs1.l != vs2.l
           || vs1.c != vs2.c
@@ -189,7 +189,7 @@ Test_Bounded_Struct_Sequence::compare (const Param_Test::Bounded_StructSeq &s1,
 }
 
 void
-Test_Bounded_Struct_Sequence::print_sequence (const Param_Test::Bounded_StructSeq &s)
+Test_Bounded_Struct_Sequence::print_sequence (Param_Test::Bounded_StructSeq const &s)
 {
   ACE_DEBUG ((LM_DEBUG,
               "maximum = %d\n"
@@ -199,7 +199,7 @@ Test_Bounded_Struct_Sequence::print_sequence (const Param_Test::Bounded_StructSe
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));
   for (CORBA::ULong i {}; i < s.length (); ++i)
     {
-      const Param_Test::Fixed_Struct& vs = s[i];
+      Param_Test::Fixed_Struct const& vs = s[i];
 
       ACE_DEBUG ((LM_DEBUG,
                   "Element #%d\n"

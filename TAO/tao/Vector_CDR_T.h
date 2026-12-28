@@ -176,7 +176,7 @@ namespace TAO
   bool
   demarshal_array_vector (
     TAO_InputCDR &strm,
-    const std::vector<typename T_forany::_slice_type *> &source)
+    std::vector<typename T_forany::_slice_type *> const &source)
   {
     using array_traits = TAO::Array_Traits<T_forany>;
     ::CORBA::ULong new_length {};

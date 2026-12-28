@@ -26,7 +26,7 @@ class HTTP_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>
 {
 public:
   HTTP_Handler () = default;
-  HTTP_Handler (const char * path);
+  HTTP_Handler (char const * path);
 
   /// Open hook.
   int open (void *) override;
@@ -35,7 +35,7 @@ public:
   int svc () override;
 
   /// Accessor to the file being fetched.
-  const char *filename () const;
+  char const *filename () const;
 
 private:
   char request_[BUFSIZ];
@@ -57,11 +57,11 @@ class HTTP_Connector
 {
 public:
   /// User entry point into the HTTP connector.
-  int connect (const char * url);
+  int connect (char const * url);
 
 private:
   /// Helper function.
-  int parseurl (const char *url,
+  int parseurl (char const *url,
                 char *host,
                 u_short *port,
                 char *path);

@@ -157,7 +157,7 @@ Param_Test_i::test_bounded_wstring (CORBA::WChar const *ws1,
 
 // test for fixed structures. Just copy the in parameter into all the others
 Param_Test::Fixed_Struct
-Param_Test_i::test_fixed_struct (const Param_Test::Fixed_Struct &s1,
+Param_Test_i::test_fixed_struct (Param_Test::Fixed_Struct const &s1,
                                  Param_Test::Fixed_Struct &s2,
                                  Param_Test::Fixed_Struct_out s3)
 {
@@ -201,7 +201,7 @@ Param_Test_i::test_short_sequence (CORBA::ShortSeq const & s1,
 }
 
 Param_Test::Bounded_Short_Seq *
-Param_Test_i::test_bounded_short_sequence (const Param_Test::Bounded_Short_Seq & s1,
+Param_Test_i::test_bounded_short_sequence (Param_Test::Bounded_Short_Seq const & s1,
                                            Param_Test::Bounded_Short_Seq & s2,
                                            Param_Test::Bounded_Short_Seq_out s3)
 {
@@ -217,7 +217,7 @@ Param_Test_i::test_bounded_short_sequence (const Param_Test::Bounded_Short_Seq &
 }
 
 Param_Test::Bounded_Long_Seq *
-Param_Test_i::test_bounded_long_sequence (const Param_Test::Bounded_Long_Seq & s1,
+Param_Test_i::test_bounded_long_sequence (Param_Test::Bounded_Long_Seq const & s1,
                                           Param_Test::Bounded_Long_Seq & s2,
                                           Param_Test::Bounded_Long_Seq_out s3)
 {
@@ -269,7 +269,7 @@ Param_Test_i::test_strseq (CORBA::StringSeq const &s1,
 }
 
 Param_Test::Bounded_StrSeq *
-Param_Test_i::test_bounded_strseq (const Param_Test::Bounded_StrSeq & s1,
+Param_Test_i::test_bounded_strseq (Param_Test::Bounded_StrSeq const & s1,
                                    Param_Test::Bounded_StrSeq & s2,
                                    Param_Test::Bounded_StrSeq_out s3)
 {
@@ -307,7 +307,7 @@ Param_Test_i::test_wstrseq (CORBA::WStringSeq const &ws1,
 }
 
 Param_Test::Bounded_WStrSeq *
-Param_Test_i::test_bounded_wstrseq (const Param_Test::Bounded_WStrSeq & ws1,
+Param_Test_i::test_bounded_wstrseq (Param_Test::Bounded_WStrSeq const & ws1,
                                     Param_Test::Bounded_WStrSeq & ws2,
                                     Param_Test::Bounded_WStrSeq_out ws3)
 {
@@ -327,7 +327,7 @@ Param_Test_i::test_bounded_wstrseq (const Param_Test::Bounded_WStrSeq & ws1,
 
 // test for struct sequences
 Param_Test::StructSeq *
-Param_Test_i::test_struct_sequence (const Param_Test::StructSeq &s1,
+Param_Test_i::test_struct_sequence (Param_Test::StructSeq const &s1,
                                     Param_Test::StructSeq &s2,
                                     Param_Test::StructSeq_out s3)
 {
@@ -348,7 +348,7 @@ Param_Test_i::test_struct_sequence (const Param_Test::StructSeq &s1,
 
 // test for bounded struct sequences
 Param_Test::Bounded_StructSeq *
-Param_Test_i::test_bounded_struct_sequence (const Param_Test::Bounded_StructSeq & s1,
+Param_Test_i::test_bounded_struct_sequence (Param_Test::Bounded_StructSeq const & s1,
                                             Param_Test::Bounded_StructSeq & s2,
                                             Param_Test::Bounded_StructSeq_out s3)
 {
@@ -364,7 +364,7 @@ Param_Test_i::test_bounded_struct_sequence (const Param_Test::Bounded_StructSeq 
 }
 
 Param_Test::PathSpec *
-Param_Test_i::test_unbounded_struct_sequence (const Param_Test::PathSpec & s1,
+Param_Test_i::test_unbounded_struct_sequence (Param_Test::PathSpec const & s1,
                                               Param_Test::PathSpec & s2,
                                               Param_Test::PathSpec_out s3)
 {
@@ -393,7 +393,7 @@ Param_Test_i::test_unbounded_struct_sequence (const Param_Test::PathSpec & s1,
 
 // test for array sequences
 Param_Test::ArraySeq *
-Param_Test_i::test_array_sequence (const Param_Test::ArraySeq &s1,
+Param_Test_i::test_array_sequence (Param_Test::ArraySeq const &s1,
                                    Param_Test::ArraySeq &s2,
                                    Param_Test::ArraySeq_out s3)
 {
@@ -414,7 +414,7 @@ Param_Test_i::test_array_sequence (const Param_Test::ArraySeq &s1,
 
 // test for bounded array sequences
 Param_Test::Bounded_ArraySeq *
-Param_Test_i::test_bounded_array_sequence (const Param_Test::Bounded_ArraySeq & s1,
+Param_Test_i::test_bounded_array_sequence (Param_Test::Bounded_ArraySeq const & s1,
                                            Param_Test::Bounded_ArraySeq & s2,
                                            Param_Test::Bounded_ArraySeq_out s3)
 {
@@ -430,7 +430,7 @@ Param_Test_i::test_bounded_array_sequence (const Param_Test::Bounded_ArraySeq & 
 }
 
 Param_Test::Coffee_Mix *
-Param_Test_i::test_coffe_mix (const Param_Test::Coffee_Mix & s1,
+Param_Test_i::test_coffe_mix (Param_Test::Coffee_Mix const & s1,
                               Param_Test::Coffee_Mix & s2,
                               Param_Test::Coffee_Mix_out s3)
 {
@@ -470,7 +470,7 @@ Param_Test_i::test_coffe_mix (const Param_Test::Coffee_Mix & s1,
 }
 
 Param_Test::Bounded_Coffee_Mix *
-Param_Test_i::test_bounded_coffe_mix (const Param_Test::Bounded_Coffee_Mix & s1,
+Param_Test_i::test_bounded_coffe_mix (Param_Test::Bounded_Coffee_Mix const & s1,
                                       Param_Test::Bounded_Coffee_Mix & s2,
                                       Param_Test::Bounded_Coffee_Mix_out s3)
 {
@@ -530,7 +530,7 @@ Param_Test_i::test_anyseq (CORBA::AnySeq const &s1,
 
 // test for variable structs
 Param_Test::Var_Struct *
-Param_Test_i::test_var_struct (const Param_Test::Var_Struct &s1,
+Param_Test_i::test_var_struct (Param_Test::Var_Struct const &s1,
                                Param_Test::Var_Struct &s2,
                                Param_Test::Var_Struct_out s3)
 {
@@ -550,7 +550,7 @@ Param_Test_i::test_var_struct (const Param_Test::Var_Struct &s1,
 
 // test for nested structs
 Param_Test::Nested_Struct *
-Param_Test_i::test_nested_struct (const Param_Test::Nested_Struct &s1,
+Param_Test_i::test_nested_struct (Param_Test::Nested_Struct const &s1,
                                   Param_Test::Nested_Struct &s2,
                                   Param_Test::Nested_Struct_out s3)
 {
@@ -570,7 +570,7 @@ Param_Test_i::test_nested_struct (const Param_Test::Nested_Struct &s1,
 
 // test for recursive structs
 Param_Test::Recursive_Struct *
-Param_Test_i::test_recursive_struct (const Param_Test::Recursive_Struct &s1,
+Param_Test_i::test_recursive_struct (Param_Test::Recursive_Struct const &s1,
                                      Param_Test::Recursive_Struct &s2,
                                      Param_Test::Recursive_Struct_out s3)
 {
@@ -589,7 +589,7 @@ Param_Test_i::test_recursive_struct (const Param_Test::Recursive_Struct &s1,
 }
 
 Param_Test::Objref_Struct *
-Param_Test_i::test_objref_struct (const Param_Test::Objref_Struct &s1,
+Param_Test_i::test_objref_struct (Param_Test::Objref_Struct const &s1,
                                   Param_Test::Objref_Struct &s2,
                                   Param_Test::Objref_Struct_out s3)
 {
@@ -683,10 +683,10 @@ Param_Test_i::test_any (CORBA::Any const &a1,
   Coffee_ptr coffee;
   Param_Test::Fixed_Array_forany array;
   CORBA::ShortSeq const *ub_short_sequence;
-  const Param_Test::Bounded_Short_Seq *bd_short_sequence;
-  const Param_Test::Fixed_Struct *fixed_structure;
-  const Param_Test::Big_Union *big_union;
-  const Param_Test::Small_Union *small_union;
+  Param_Test::Bounded_Short_Seq const *bd_short_sequence;
+  Param_Test::Fixed_Struct const *fixed_structure;
+  Param_Test::Big_Union const *big_union;
+  Param_Test::Small_Union const *small_union;
 
   a2 = a1;
   a3 = new CORBA::Any (a1);
@@ -804,7 +804,7 @@ Param_Test_i::test_any (CORBA::Any const &a1,
     }
   else if (a1 >>= big_union)
     {
-      const Param_Test::Big_Union *bu_in, *bu_inout, *bu_out, *bu_ret;
+      Param_Test::Big_Union const *bu_in, *bu_inout, *bu_out, *bu_ret;
       a1 >>= bu_in;
 
       // Insert copies....
@@ -832,7 +832,7 @@ Param_Test_i::test_any (CORBA::Any const &a1,
     }
   else if (a1 >>= small_union)
     {
-      const Param_Test::Small_Union *bu_in, *bu_inout, *bu_out, *bu_ret;
+      Param_Test::Small_Union const *bu_in, *bu_inout, *bu_out, *bu_ret;
       a1 >>= bu_in;
 
       // Insert copies....
@@ -868,7 +868,7 @@ Param_Test_i::test_any (CORBA::Any const &a1,
 
 // test for fixed arrays
 Param_Test::Fixed_Array_slice *
-Param_Test_i::test_fixed_array (const Param_Test::Fixed_Array a1,
+Param_Test_i::test_fixed_array (Param_Test::Fixed_Array const a1,
                                 Param_Test::Fixed_Array a2,
                                 Param_Test::Fixed_Array_out a3)
 {
@@ -882,7 +882,7 @@ Param_Test_i::test_fixed_array (const Param_Test::Fixed_Array a1,
 
 // test for var arrays
 Param_Test::Var_Array_slice *
-Param_Test_i::test_var_array (const Param_Test::Var_Array a1,
+Param_Test_i::test_var_array (Param_Test::Var_Array const a1,
                               Param_Test::Var_Array a2,
                               Param_Test::Var_Array_out a3)
 {
@@ -930,7 +930,7 @@ Param_Test_i::test_exception (CORBA::ULong s1,
 }
 
 Param_Test::Big_Union*
-Param_Test_i::test_big_union (const Param_Test::Big_Union& u1,
+Param_Test_i::test_big_union (Param_Test::Big_Union const& u1,
                               Param_Test::Big_Union& u2,
                               Param_Test::Big_Union_out u3)
 {
@@ -941,7 +941,7 @@ Param_Test_i::test_big_union (const Param_Test::Big_Union& u1,
 }
 
 Param_Test::Small_Union
-Param_Test_i::test_small_union (const Param_Test::Small_Union& u1,
+Param_Test_i::test_small_union (Param_Test::Small_Union const& u1,
                                 Param_Test::Small_Union& u2,
                                 Param_Test::Small_Union_out u3)
 {
@@ -951,7 +951,7 @@ Param_Test_i::test_small_union (const Param_Test::Small_Union& u1,
 }
 
 Param_Test::Recursive_Union*
-Param_Test_i::test_recursive_union (const Param_Test::Recursive_Union& ru1,
+Param_Test_i::test_recursive_union (Param_Test::Recursive_Union const& ru1,
                                     Param_Test::Recursive_Union& ru2,
                                     Param_Test::Recursive_Union_out ru3)
 {
@@ -973,7 +973,7 @@ Param_Test_i::test_complex_any (CORBA::Any const &a1,
 }
 
 Param_Test::Multdim_Array_slice *
-Param_Test_i::test_multdim_array (const Param_Test::Multdim_Array a1,
+Param_Test_i::test_multdim_array (Param_Test::Multdim_Array const a1,
                                   Param_Test::Multdim_Array a2,
                                   Param_Test::Multdim_Array_out a3)
 {

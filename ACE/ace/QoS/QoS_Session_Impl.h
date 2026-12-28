@@ -31,6 +31,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_QoS_Export ACE_RAPI_Session : public ACE_QoS_Session
 {
 public:
+  ACE_RAPI_Session &operator= (ACE_RAPI_Session const &) = delete;
+  ACE_RAPI_Session &operator= (ACE_RAPI_Session &&) = delete;
   ~ACE_RAPI_Session () override;
 
   /// Error handling for RSVP callback
@@ -72,13 +74,13 @@ public:
   ACE_End_Point_Type flags () const override;
 
   /// Set methods for the flags_.
-  void flags (const ACE_End_Point_Type flags) override;
+  void flags (ACE_End_Point_Type const flags) override;
 
   /// Get the RAPI session id.
   int session_id () const override;
 
   /// Set the RAPI session id.
-  void session_id (const int session_id) override;
+  void session_id (int const session_id) override;
 
   /// Get the RAPI file descriptor for RSVP events.
   ACE_HANDLE rsvp_events_handle () override;
@@ -99,7 +101,7 @@ public:
   u_short source_port () const override;
 
   /// Set the source port for this session.
-  void source_port (const u_short &source_port) override;
+  void source_port (u_short const &source_port) override;
 
   //Set the source host
   ACE_INET_Addr *source_addr () const override;
@@ -151,6 +153,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_QoS_Export ACE_GQoS_Session : public ACE_QoS_Session
 {
 public:
+  ACE_GQoS_Session &operator= (ACE_GQoS_Session const &) = delete;
+  ACE_GQoS_Session &operator= (ACE_GQoS_Session &&) = delete;
   ~ACE_GQoS_Session () override;
 
   /// This is a session ID generator. It does a lot more than expected
@@ -188,7 +192,7 @@ public:
 
   /// Get/Set methods for the flags_.
   ACE_End_Point_Type flags () const override;
-  void flags (const ACE_End_Point_Type flags) override;
+  void flags (ACE_End_Point_Type const flags) override;
 
   /// Get the destination address for this GQoS session.
   ACE_INET_Addr dest_addr () const override;
@@ -200,7 +204,7 @@ public:
   u_short source_port () const override;
 
   /// Set the source port for this session.
-  void source_port (const u_short &source_port) override;
+  void source_port (u_short const &source_port) override;
 
   //Set the source host
   ACE_INET_Addr *source_addr () const override;
@@ -212,7 +216,7 @@ public:
   int session_id () const override;
 
   /// Set the GQoS session id.
-  void session_id (const int session_id) override;
+  void session_id (int const session_id) override;
 
   /// Get the file descriptor of the underlying socket.
   ACE_HANDLE rsvp_events_handle () override;

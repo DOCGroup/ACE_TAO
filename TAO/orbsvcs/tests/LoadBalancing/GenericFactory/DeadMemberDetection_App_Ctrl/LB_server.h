@@ -47,7 +47,7 @@ public:
   int get_object_group ();
 
   /// register the servants with the object group.
-  int register_servant (Basic *servant, const char *loc);
+  int register_servant (Basic *servant, char const *loc);
 
   /// for servants to register to the initialised ORB.
   CORBA::ORB_ptr orb ();

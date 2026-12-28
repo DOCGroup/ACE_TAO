@@ -194,7 +194,7 @@ namespace TAO_Notify
           ACE_ASSERT(next != nullptr);
           object_stack_.push (next);
         }
-        catch (const CORBA::Exception& ex)
+        catch (CORBA::Exception const& ex)
         {
           throw ACEXML_SAXException (ACE_TEXT_CHAR_TO_TCHAR(ex._info ().c_str ()));
         }

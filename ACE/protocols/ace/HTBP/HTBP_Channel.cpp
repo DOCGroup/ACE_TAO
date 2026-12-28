@@ -503,7 +503,7 @@ ACE::HTBP::Channel::recvv (iovec *io_vec, ACE_Time_Value const* timeout)
 }
 
 ssize_t
-ACE::HTBP::Channel::send (const void *buf, size_t n, int flags, ACE_Time_Value const* timeout)
+ACE::HTBP::Channel::send (void const *buf, size_t n, int flags, ACE_Time_Value const* timeout)
 {
   ssize_t result {};
   if (this->filter_->send_data_header(n,this) == -1)
@@ -523,7 +523,7 @@ ACE::HTBP::Channel::send (const void *buf, size_t n, int flags, ACE_Time_Value c
 }
 
 ssize_t
-ACE::HTBP::Channel::send (const void *buf, size_t n, ACE_Time_Value const* timeout)
+ACE::HTBP::Channel::send (void const *buf, size_t n, ACE_Time_Value const* timeout)
 {
   ssize_t result = 0;
   if (this->filter_ == nullptr)
@@ -549,7 +549,7 @@ ACE::HTBP::Channel::send (const void *buf, size_t n, ACE_Time_Value const* timeo
 }
 
 ssize_t
-ACE::HTBP::Channel::sendv (const iovec iov[], int iovcnt, ACE_Time_Value const* timeout)
+ACE::HTBP::Channel::sendv (iovec const iov[], int iovcnt, ACE_Time_Value const* timeout)
 {
   if (this->ace_stream_.get_handle() == ACE_INVALID_HANDLE)
   {

@@ -618,7 +618,7 @@ ACE_OS::fopen (char const *filename, char const *mode)
 #if defined (ACE_HAS_WCHAR)
 // Win32 PC implementation of fopen () is in OS_NS_stdio.cpp.
 ACE_INLINE FILE *
-ACE_OS::fopen (char const *filename, const wchar_t *mode)
+ACE_OS::fopen (char const *filename, wchar_t const *mode)
 {
   ACE_OS_TRACE ("ACE_OS::fopen");
   ACE_Wide_To_Ascii n_mode (mode);
@@ -627,7 +627,7 @@ ACE_OS::fopen (char const *filename, const wchar_t *mode)
 
 // Win32 PC implementation of fopen () is in OS_NS_stdio.cpp.
 ACE_INLINE FILE *
-ACE_OS::fopen (const wchar_t *filename, const wchar_t *mode)
+ACE_OS::fopen (wchar_t const *filename, wchar_t const *mode)
 {
   ACE_OS_TRACE ("ACE_OS::fopen");
   // Non-Windows doesn't use wchar_t file systems.
@@ -638,7 +638,7 @@ ACE_OS::fopen (const wchar_t *filename, const wchar_t *mode)
 
 // Win32 PC implementation of fopen () is in OS_NS_stdio.cpp.
 ACE_INLINE FILE *
-ACE_OS::fopen (const wchar_t *filename, char const *mode)
+ACE_OS::fopen (wchar_t const *filename, char const *mode)
 {
   ACE_OS_TRACE ("ACE_OS::fopen");
   // Non-Windows doesn't use wchar_t file systems.
@@ -700,7 +700,7 @@ ACE_OS::fputs (char const *s, FILE *stream)
 
 #if defined (ACE_HAS_WCHAR) && !defined(ACE_LACKS_FPUTWS)
 ACE_INLINE int
-ACE_OS::fputs (const wchar_t *s, FILE *stream)
+ACE_OS::fputs (wchar_t const *s, FILE *stream)
 {
   ACE_OS_TRACE ("ACE_OS::fputs");
   return std::fputws (s, stream);
@@ -794,7 +794,7 @@ ACE_OS::perror (char const *s)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE void
-ACE_OS::perror (const wchar_t *s)
+ACE_OS::perror (wchar_t const *s)
 {
   ACE_OS_TRACE ("ACE_OS::perror");
 #if defined (ACE_LACKS_PERROR)
@@ -822,7 +822,7 @@ ACE_OS::puts (char const *s)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE int
-ACE_OS::puts (const wchar_t *s)
+ACE_OS::puts (wchar_t const *s)
 {
   ACE_OS_TRACE ("ACE_OS::puts");
 #if defined (ACE_WIN32)
@@ -869,8 +869,8 @@ ACE_OS::rename (char const *old_name,
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE int
-ACE_OS::rename (const wchar_t *old_name,
-                const wchar_t *new_name,
+ACE_OS::rename (wchar_t const *old_name,
+                wchar_t const *new_name,
                 int flags)
 {
 # if defined (ACE_LACKS_RENAME)
@@ -937,7 +937,7 @@ ACE_OS::vasprintf (char **bufp, char const* format, va_list argptr)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE int
-ACE_OS::vasprintf (wchar_t **bufp, const wchar_t* format, va_list argptr)
+ACE_OS::vasprintf (wchar_t **bufp, wchar_t const* format, va_list argptr)
 {
 #if defined (ACE_HAS_VASWPRINTF)
   return ::vaswprintf (bufp, format, argptr);
@@ -966,7 +966,7 @@ ACE_OS::vprintf (char const *format, va_list argptr)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE int
-ACE_OS::vprintf (const wchar_t *format, va_list argptr)
+ACE_OS::vprintf (wchar_t const *format, va_list argptr)
 {
 #if defined (ACE_HAS_VWPRINTF)
   return ::vwprintf (format, argptr);
@@ -993,7 +993,7 @@ ACE_OS::vfprintf (FILE *fp, char const *format, va_list argptr)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE int
-ACE_OS::vfprintf (FILE *fp, const wchar_t *format, va_list argptr)
+ACE_OS::vfprintf (FILE *fp, wchar_t const *format, va_list argptr)
 {
 #if defined (ACE_HAS_VFWPRINTF)
   return ::vfwprintf (fp, format, argptr);
@@ -1008,7 +1008,7 @@ ACE_OS::vfprintf (FILE *fp, const wchar_t *format, va_list argptr)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE int
-ACE_OS::vsprintf (wchar_t *buffer, const wchar_t *format, va_list argptr)
+ACE_OS::vsprintf (wchar_t *buffer, wchar_t const *format, va_list argptr)
 {
 # if (defined _XOPEN_SOURCE && (_XOPEN_SOURCE - 0) >= 500) || \
       defined (ACE_HAS_VSWPRINTF) || \
@@ -1085,7 +1085,7 @@ ACE_OS::vsnprintf (char *buffer, size_t maxlen, char const *format, va_list ap)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE int
-ACE_OS::vsnprintf (wchar_t *buffer, size_t maxlen, const wchar_t *format, va_list ap)
+ACE_OS::vsnprintf (wchar_t *buffer, size_t maxlen, wchar_t const *format, va_list ap)
 {
 # if (defined _XOPEN_SOURCE && (_XOPEN_SOURCE - 0) >= 500) || \
       defined (ACE_HAS_VSWPRINTF) || \

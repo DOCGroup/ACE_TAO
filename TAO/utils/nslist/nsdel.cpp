@@ -242,7 +242,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_TCHAR *cp;
       while (0 != (cp = ACE_OS::strtok (name, ctxsep)))
         {
-          const int index= the_name.length();
+          int const index= the_name.length();
           the_name.length (index+1);
           ACE_TCHAR *kind = const_cast<ACE_TCHAR*> (ACE_OS::strchr (cp, kindsep));
           if (kind)
@@ -314,7 +314,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               ACE_DEBUG ((LM_DEBUG,"Can't Destroy object, it is not a naming context!\n"));
             }
         }
-      catch (const CORBA::OBJECT_NOT_EXIST&)
+      catch (CORBA::OBJECT_NOT_EXIST const&)
         {
           if (!quiet)
           {
@@ -322,7 +322,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
           failure = true;
         }
-      catch (const CORBA::TRANSIENT&)
+      catch (CORBA::TRANSIENT const&)
         {
           if (!quiet)
           {
@@ -330,7 +330,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
           failure = true;
         }
-      catch (const CORBA::TIMEOUT&)
+      catch (CORBA::TIMEOUT const&)
         {
           if (!quiet)
           {
@@ -350,10 +350,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
       }
     }
-  catch (const CosNaming::NamingContext::NotFound& nf)
+  catch (CosNaming::NamingContext::NotFound const& nf)
     {
       unsigned int index;
-      const unsigned int limit= the_name.length()-nf.rest_of_name.length();
+      unsigned int const limit= the_name.length()-nf.rest_of_name.length();
       ACE_DEBUG ((LM_DEBUG, "\nError:\n"));
       for (index= 0u; index < limit; ++index)
         {
@@ -369,7 +369,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           the_name[index].id.in()));
             }
         }
-      const char *why= "Unknown reason";
+      char const *why= "Unknown reason";
       switch (nf.why)
         {
         case CosNaming::NamingContext::missing_node:
@@ -399,7 +399,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       ++err;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ACE_DEBUG ((LM_DEBUG, "\nError:\n"));
       ex._tao_print_exception ("Exception in nsdel");
@@ -410,7 +410,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ACE_DEBUG ((LM_DEBUG, "\nError:\n"));
       ex._tao_print_exception ("Exception in while shutting down");

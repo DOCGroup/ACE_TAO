@@ -83,8 +83,8 @@ class ACE_Export ACE_Registry_ImpExp : public ACE_Config_ImpExp_Base
 {
 public:
   ACE_Registry_ImpExp () = delete;
-  ACE_Registry_ImpExp (const ACE_Registry_ImpExp&) = delete;
-  ACE_Registry_ImpExp& operator= (const ACE_Registry_ImpExp&) = delete;
+  ACE_Registry_ImpExp (ACE_Registry_ImpExp const&) = delete;
+  ACE_Registry_ImpExp& operator= (ACE_Registry_ImpExp const&) = delete;
   /// Construction
   ACE_Registry_ImpExp (ACE_Configuration&);
   ~ACE_Registry_ImpExp () override = default;
@@ -146,8 +146,8 @@ class ACE_Export ACE_Ini_ImpExp  : public ACE_Config_ImpExp_Base
 {
 public:
   ACE_Ini_ImpExp () = delete;
-  ACE_Ini_ImpExp (const ACE_Ini_ImpExp&) = delete;
-  ACE_Ini_ImpExp& operator= (const ACE_Ini_ImpExp&) = delete;
+  ACE_Ini_ImpExp (ACE_Ini_ImpExp const&) = delete;
+  ACE_Ini_ImpExp& operator= (ACE_Ini_ImpExp const&) = delete;
   /**
    * Construction
    */

@@ -20,7 +20,7 @@ public:
 
   int svc () override;
 
-  const ACE_Array<ACE_CString>& results ();
+  ACE_Array<ACE_CString> const& results ();
 
 private:
   void shutdown ();
@@ -104,7 +104,7 @@ int Get_Task::svc ()
   return 0;
 }
 
-const ACE_Array<ACE_CString>& Get_Task::results ()
+ACE_Array<ACE_CString> const& Get_Task::results ()
 {
   return results_;
 }
@@ -119,7 +119,7 @@ public:
   int failures ();
 
 private:
-  const char* get_url ();
+  char const* get_url ();
 
   void wait_for_all ();
 
@@ -133,7 +133,7 @@ private:
   ACE_SYNCH_CONDITION signal_;
 };
 
-const char* urls_[] = {
+char const* urls_[] = {
   "http://www.theaceorb.nl",
   "http://www.remedy.nl",
   "http://www.google.com"
@@ -153,14 +153,14 @@ Get_MultiTask::Get_MultiTask (ACE_Thread_Manager *thr_mgr)
   }
 }
 
-const char* Get_MultiTask::get_url ()
+char const* Get_MultiTask::get_url ()
 {
   ACE_GUARD_RETURN (ACE_SYNCH_MUTEX,
                     guard_,
                     lock_,
                     nullptr);
 
-  const char* url = urls_[n_thread_starts_];
+  char const* url = urls_[n_thread_starts_];
   ++n_thread_starts_;
   return url;
 }
@@ -202,7 +202,7 @@ int Get_MultiTask::svc ()
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%P|%t) multitask started\n")));
 
   ACE::HTTP::URL http_url;
-  const char* url = get_url ();
+  char const* url = get_url ();
 
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%P|%t) parsing URL %C\n"), url));
 
@@ -280,7 +280,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
     }
   else
     {
-      const ACE_Array<ACE_CString>& results = get_task.results ();
+      ACE_Array<ACE_CString> const& results = get_task.results ();
       for (int i=1;
            i < n_threads;
            ++i)

@@ -5,9 +5,9 @@ namespace
 {
   class always
   {
-    const InvokeMe_ptr server_;
+    InvokeMe_ptr const server_;
   public:
-    always(const InvokeMe_ptr x):server_(x) {}
+    always(InvokeMe_ptr const x):server_(x) {}
     ~always ()
     {
       ACE_DEBUG ((LM_DEBUG, "\n"));

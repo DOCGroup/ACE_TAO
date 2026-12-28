@@ -203,7 +203,7 @@ NContextExt_Client_i::run ()
                               url_string);
         }
     }
-  catch (const CORBA::NO_MEMORY& ex)
+  catch (CORBA::NO_MEMORY const& ex)
     {
       ex._tao_print_exception ("A system exception oc client side");
       return -1;

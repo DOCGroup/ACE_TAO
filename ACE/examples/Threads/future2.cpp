@@ -46,7 +46,7 @@ class Scheduler : public ACE_Task_Base
   friend class Method_Request_name;
   friend class Method_Request_end;
 public:
-  Scheduler (const char *, Scheduler * = nullptr);
+  Scheduler (char const *, Scheduler * = nullptr);
   ~Scheduler () override;
   Scheduler (Scheduler const &) = delete;
   Scheduler (Scheduler &&) = delete;
@@ -188,7 +188,7 @@ private:
   Scheduler *scheduler_;
 };
 
-Scheduler::Scheduler (const char *newname, Scheduler *new_Scheduler)
+Scheduler::Scheduler (char const *newname, Scheduler *new_Scheduler)
 {
   ACE_NEW (this->name_, char[ACE_OS::strlen (newname) + 1]);
   ACE_OS::strcpy ((char *) this->name_, newname);

@@ -130,7 +130,7 @@ typename ACE_Array_Map<Key, Value, EqualTo, Alloc>::size_type
 ACE_Array_Map<Key, Value, EqualTo, Alloc>::erase (
   typename ACE_Array_Map<Key, Value, EqualTo, Alloc>::key_type const & k)
 {
-  iterator pos = this->find (k);
+  iterator const pos = this->find (k);
 
   size_type const old_size = this->size_;
 

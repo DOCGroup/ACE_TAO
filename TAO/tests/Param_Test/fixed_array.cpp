@@ -123,8 +123,8 @@ Test_Fixed_Array::check_validity (CORBA::Request_ptr /*req*/)
 }
 
 CORBA::Boolean
-Test_Fixed_Array::compare (const Param_Test::Fixed_Array_slice *a1,
-                           const Param_Test::Fixed_Array_slice *a2)
+Test_Fixed_Array::compare (Param_Test::Fixed_Array_slice const *a1,
+                           Param_Test::Fixed_Array_slice const *a2)
 {
   for (CORBA::ULong i {}; i < Param_Test::DIM1; ++i)
     {
@@ -150,7 +150,7 @@ Test_Fixed_Array::print_values ()
 }
 
 void
-Test_Fixed_Array::print (const Param_Test::Fixed_Array_slice *a)
+Test_Fixed_Array::print (Param_Test::Fixed_Array_slice const *a)
 {
   for (CORBA::ULong i {}; i < Param_Test::DIM1; ++i)
     {

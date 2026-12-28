@@ -9,7 +9,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
   {
     long retryCount = 0;
-    const ACE_TCHAR *ior_arg = ACE_TEXT("manager.ior");
+    ACE_TCHAR const *ior_arg = ACE_TEXT("manager.ior");
     CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
     ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("r:o:"));

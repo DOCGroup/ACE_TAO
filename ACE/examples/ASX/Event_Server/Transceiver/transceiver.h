@@ -54,7 +54,7 @@ private:
   ACE_TCHAR const *host_name_;
 
   // Are we playing the Consumer or Supplier role?
-  const ACE_TCHAR *role_;
+  ACE_TCHAR const *role_;
 };
 
 #endif /* ACE_TRANSCEIVER_H */

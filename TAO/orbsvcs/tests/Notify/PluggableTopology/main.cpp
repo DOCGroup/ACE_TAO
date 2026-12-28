@@ -12,7 +12,7 @@ namespace CNCA = CosNotifyChannelAdmin;
 namespace CN = CosNotification;
 namespace CNC = CosNotifyComm;
 
-const char* NOTIFY_IOR = "corbaloc::localhost:9050/NotifyEventChannelFactory";
+char const* NOTIFY_IOR = "corbaloc::localhost:9050/NotifyEventChannelFactory";
 
 ORB_var orb;
 CNCA::EventChannelFactory_var ecf;
@@ -89,7 +89,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     init_admin_props (admin);
 
     CNCA::ChannelID ecid {};
-    CNCA::EventChannel_var ec = ecf->create_channel(qos, admin, ecid);
+    CNCA::EventChannel_var const ec = ecf->create_channel (qos, admin, ecid);
 
     ACE_OS::printf ("Created channel id=\"%ld\"\n", static_cast<long> (ecid));
 

@@ -21,6 +21,8 @@ static constexpr int MAX_ITERATIONS = 100;
 class WFMO_Test : public ACE_Task <ACE_NULL_SYNCH>
 {
 public:
+  WFMO_Test &operator= (WFMO_Test const &) = delete;
+  WFMO_Test &operator= (WFMO_Test &&) = delete;
   //FUZZ: disable check_for_lack_ACE_OS
   int open (void *) override;
   //FUZZ: enable check_for_lack_ACE_OS

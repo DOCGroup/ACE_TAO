@@ -20,7 +20,7 @@
 
 #if !defined (ACE_LACKS_MMAP)
 
-static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
+static char const ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
 static constexpr int LINE_LENGTH = 10;
 static constexpr int NUM_LINES = 15;
 

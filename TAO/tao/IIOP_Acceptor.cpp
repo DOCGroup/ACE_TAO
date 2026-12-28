@@ -712,7 +712,7 @@ TAO_IIOP_Acceptor::parse_address (char const *address,
                                   int *def_type)
 {
   {
-    ACE_INET_Addr tmp;
+    ACE_INET_Addr const tmp;
     addr.set (tmp);
     specified_hostname.clear();
   }

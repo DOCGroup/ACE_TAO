@@ -5,9 +5,9 @@
 #include "tao/Invocation_Utils.h"
 #include "ace/OS_NS_unistd.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 int nthreads = 1;
-static const ACE_TCHAR corbaloc_prefix[] = ACE_TEXT("corbaloc:");
+static ACE_TCHAR const corbaloc_prefix[] = ACE_TEXT("corbaloc:");
 int expect_ex_kind = TAO::FOE_NON;
 int num_requests = 1;
 

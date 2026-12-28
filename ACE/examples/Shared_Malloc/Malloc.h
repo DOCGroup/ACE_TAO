@@ -15,6 +15,8 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class Malloc
 {
 public:
+  Malloc &operator= (Malloc const &) = delete;
+  Malloc &operator= (Malloc &&) = delete;
   /// Returns the static instance.
   static ACE_Allocator *instance ();
 

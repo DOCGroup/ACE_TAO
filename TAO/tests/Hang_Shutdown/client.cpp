@@ -6,7 +6,7 @@
 
 namespace Test
 {
-  const ACE_TCHAR *ior = ACE_TEXT("file://server.ior");
+  ACE_TCHAR const *ior = ACE_TEXT("file://server.ior");
 
   ACE_Profile_Timer profile_timer;
   bool blocked {};

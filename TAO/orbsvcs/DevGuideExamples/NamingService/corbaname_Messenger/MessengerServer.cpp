@@ -4,7 +4,7 @@
 #include <fstream>
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *output_file = ACE_TEXT ("MessengerServer.ready");
+ACE_TCHAR const *output_file = ACE_TEXT ("MessengerServer.ready");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -67,7 +67,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     try {
       CORBA::Object_var dummy = root->resolve(name);
     }
-    catch(const CosNaming::NamingContext::NotFound&) {
+    catch(CosNaming::NamingContext::NotFound const&) {
       CosNaming::NamingContext_var dummy = root->bind_new_context( name );
     }
 
@@ -76,7 +76,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     name[1].id = CORBA::string_dup ("Messenger");
 
     // Create an object
-    PortableServer::Servant_var<Messenger_i> servant = new Messenger_i;
+    PortableServer::Servant_var<Messenger_i> const servant = new Messenger_i;
     PortableServer::ObjectId_var oid = poa->activate_object(servant.in());
     obj = poa->id_to_reference(oid.in());
     Messenger_var messenger = Messenger::_narrow(obj.in());
@@ -93,7 +93,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     orb->run ();
     orb->destroy ();
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << "server:Caught a CORBA::Exception: " << ex << std::endl;
     return 1;
   }

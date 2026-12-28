@@ -22,7 +22,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_ctype.h"
 
-static const char usage [] =
+static char const usage [] =
 "[[-?]\n"
 "                 [-O[RBport] ORB port number]\n"
 "                 [-m <count> of messages to send [100]\n"

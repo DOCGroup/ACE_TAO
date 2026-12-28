@@ -25,6 +25,8 @@ class ECMcastTests_Export EC_Wrapper:
   public TAO_EC_Deactivated_Object
 {
 public:
+  EC_Wrapper& operator= (EC_Wrapper const&) = delete;
+  EC_Wrapper& operator= (EC_Wrapper&&) = delete;
   /// Create a new EC_Wrapper object.
   /// (Constructor access is restricted to insure that all
   /// EC_Wrapper objects are heap-allocated.)

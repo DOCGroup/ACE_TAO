@@ -33,10 +33,10 @@ private:
 };
 
 int nthreads = 0;
-const int MAX_THREADS = 128;
+int const MAX_THREADS = 128;
 Server servers[MAX_THREADS];
 int priorities[MAX_THREADS];
-const ACE_TCHAR *ior_output_file_base = ACE_TEXT("test.ior");
+ACE_TCHAR const *ior_output_file_base = ACE_TEXT("test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -138,7 +138,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       pm = mapping_manager->mapping ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Caught exception in Orb per priority server:");
@@ -255,7 +255,7 @@ Server::svc ()
 
       orb->run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       char message[100];
       ACE_OS::sprintf (message,

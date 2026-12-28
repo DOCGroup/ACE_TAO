@@ -86,6 +86,9 @@ parse_args (int argc, ACE_TCHAR **argv)
 class Client
 {
 public:
+  Client (Client const &) = default;
+  Client &operator= (Client const &) = delete;
+  Client &operator= (Client &&) = delete;
   Client (test_ptr test,
           CORBA::ORB_ptr orb,
           RTCORBA::Current_ptr current,

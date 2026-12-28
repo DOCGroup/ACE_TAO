@@ -785,7 +785,7 @@ ACE_Service_Gestalt::process_directive_i (ACE_Static_Svc_Descriptor const &ssd,
   // constructor in ACE_Service_Type. Note that, in cases where we are
   // called from a static initializer which is part of a DLL, there is
   // not enough information about the actuall DLL in this context.
-  ACE_DLL tmp_dll;
+  ACE_DLL const tmp_dll;
 
   ACE_NEW_RETURN (service_type,
                   ACE_Service_Type (ssd.name_,

@@ -17,7 +17,7 @@
 
 // Data Section
 
-static const unsigned int supplier_max = 32;
+static unsigned int const supplier_max = 32;
 static TAO_Notify_Tests_StructuredPushSupplier* suppliers[supplier_max] = {0};
 static unsigned int supplier_count = 1;
 static int event_count = 1;

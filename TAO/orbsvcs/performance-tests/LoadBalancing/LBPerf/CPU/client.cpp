@@ -118,9 +118,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_Sample_History history (niterations);
 
-      const float usecs = 1.0 / rate * 1e6;
+      float const usecs = 1.0 / rate * 1e6;
 
-      ACE_Time_Value tv (0, static_cast<const long> (usecs));
+      ACE_Time_Value tv (0, static_cast<long const> (usecs));
 
       // const timespec ts = tv;
 

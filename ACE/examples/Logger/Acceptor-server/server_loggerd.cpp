@@ -194,7 +194,7 @@ Logging_Handler::open (void *)
                           -1);
       else if (REACTOR::instance ()->schedule_timer
                (this,
-                (const void *) this,
+                (void const *) this,
                 ACE_Time_Value (2),
                 ACE_Time_Value (2)) == -1)
         ACE_ERROR_RETURN ((LM_ERROR,

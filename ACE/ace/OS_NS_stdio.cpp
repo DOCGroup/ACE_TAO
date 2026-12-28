@@ -199,14 +199,14 @@ ACE_OS::fopen (char const *filename,
 }
 
 FILE *
-ACE_OS::fopen (const wchar_t *filename,
+ACE_OS::fopen (wchar_t const *filename,
                ACE_ANTI_TCHAR const *mode)
 {
   return ACE_OS::fopen (filename, ACE_TEXT_ANTI_TO_TCHAR (mode));
 }
 
 FILE *
-ACE_OS::fopen (const wchar_t *filename,
+ACE_OS::fopen (wchar_t const *filename,
                ACE_TCHAR const *mode)
 {
   ACE_OS_TRACE ("ACE_OS::fopen");
@@ -272,7 +272,7 @@ ACE_OS::tempnam (char const *dir, char const *pfx)
 
 #if defined (ACE_HAS_WCHAR)
 wchar_t *
-ACE_OS::tempnam (const wchar_t *dir, const wchar_t *pfx)
+ACE_OS::tempnam (wchar_t const *dir, wchar_t const *pfx)
 {
   ACE_OS_TRACE ("ACE_OS::tempnam");
 #if defined (ACE_LACKS_TEMPNAM)
@@ -332,7 +332,7 @@ ACE_OS::fprintf (FILE *fp, char const *format, ...)
 
 #if defined (ACE_HAS_WCHAR)
 int
-ACE_OS::fprintf (FILE *fp, const wchar_t *format, ...)
+ACE_OS::fprintf (FILE *fp, wchar_t const *format, ...)
 {
   // ACE_OS_TRACE ("ACE_OS::fprintf");
 #if defined (ACE_LACKS_VA_FUNCTIONS)
@@ -368,7 +368,7 @@ ACE_OS::asprintf (char **bufp, char const *format, ...)
 
 #if defined (ACE_HAS_WCHAR)
 int
-ACE_OS::asprintf (wchar_t **bufp, const wchar_t *format, ...)
+ACE_OS::asprintf (wchar_t **bufp, wchar_t const *format, ...)
 {
   // ACE_OS_TRACE ("ACE_OS::asprintf");
 #if defined (ACE_LACKS_VA_FUNCTIONS)
@@ -405,7 +405,7 @@ ACE_OS::printf (char const *format, ...)
 
 #if defined (ACE_HAS_WCHAR)
 int
-ACE_OS::printf (const wchar_t *format, ...)
+ACE_OS::printf (wchar_t const *format, ...)
 {
   // ACE_OS_TRACE ("ACE_OS::printf");
 #if defined (ACE_LACKS_VA_FUNCTIONS)
@@ -456,7 +456,7 @@ ACE_OS::vsprintf (char *buffer, char const *format, va_list argptr)
 
 #if defined (ACE_HAS_WCHAR)
 int
-ACE_OS::snprintf (wchar_t *buf, size_t maxlen, const wchar_t *format, ...)
+ACE_OS::snprintf (wchar_t *buf, size_t maxlen, wchar_t const *format, ...)
 {
   // ACE_OS_TRACE ("ACE_OS::snprintf");
 #if defined (ACE_LACKS_VA_FUNCTIONS)
@@ -493,7 +493,7 @@ ACE_OS::sprintf (char *buf, char const *format, ...)
 
 #if defined (ACE_HAS_WCHAR)
 int
-ACE_OS::sprintf (wchar_t *buf, const wchar_t *format, ...)
+ACE_OS::sprintf (wchar_t *buf, wchar_t const *format, ...)
 {
   // ACE_OS_TRACE ("ACE_OS::sprintf");
 #if defined (ACE_LACKS_VA_FUNCTIONS)
@@ -545,7 +545,7 @@ ACE_OS::vasprintf_emulation(char **bufp, char const *format, va_list argptr)
 #if !defined (ACE_HAS_VASWPRINTF) && !defined (ACE_LACKS_VA_COPY)
 #if defined (ACE_HAS_WCHAR)
 int
-ACE_OS::vaswprintf_emulation(wchar_t **bufp, const wchar_t *format, va_list argptr)
+ACE_OS::vaswprintf_emulation(wchar_t **bufp, wchar_t const *format, va_list argptr)
 {
   va_list ap;
   va_copy (ap, argptr);
@@ -823,7 +823,7 @@ namespace { // helpers for vsnprintf_emulation
 
     void pad (char const *s, size_t n, Snprintf_Flags flags, int width)
     {
-      const int used = static_cast<int> (n);
+      int const used = static_cast<int> (n);
       if (!flags.has (SNPRINTF_LEFT) && width > used)
         {
           this->fill (' ', width - used);
@@ -894,7 +894,7 @@ namespace { // helpers for vsnprintf_emulation
                                      '0' + v % base : a + v % base - 10);
         }
 
-      const int digits = static_cast<int> (buf + sizeof buf - it - sep_chars);
+      int const digits = static_cast<int> (buf + sizeof buf - it - sep_chars);
 
       if (base == 8 && flags.has (SNPRINTF_ALT) && precision <= digits)
         {
@@ -927,7 +927,7 @@ namespace { // helpers for vsnprintf_emulation
               padding = precision - digits;
             }
 
-          const int prefix = has_sign ? 1 : (has_0x ? 2 : 0);
+          int const prefix = has_sign ? 1 : (has_0x ? 2 : 0);
           if (flags.has (SNPRINTF_ZERO) && width > digits + sep_chars + prefix)
             {
               padding = width - digits - prefix - sep_chars;
@@ -1008,7 +1008,7 @@ namespace { // helpers for vsnprintf_emulation
 
       if (flags.has (SNPRINTF_FLEXPONENT))
         {
-          const int p = precision > 0 ? precision : (precision < 0 ? 6 : 1);
+          int const p = precision > 0 ? precision : (precision < 0 ? 6 : 1);
           precision = p - 1;
           if (exp < p && exp >= -4)
             {
@@ -1089,7 +1089,7 @@ namespace { // helpers for vsnprintf_emulation
           for (int i {}; i < precision && it < buf + sizeof buf; ++i)
             {
               frac_part *= 10;
-              const int digit = static_cast<int> (frac_part);
+              int const digit = static_cast<int> (frac_part);
               *it++ = '0' + digit;
               frac_part -= digit;
             }
@@ -1118,7 +1118,7 @@ namespace { // helpers for vsnprintf_emulation
           Snprintf_Flags exp_flags;
           exp_flags.add (SNPRINTF_SIGN);
           exp_flags.value (exp);
-          const int exp_prec = flags.has (SNPRINTF_HEXPONENT) ? 1 : 2;
+          int const exp_prec = flags.has (SNPRINTF_HEXPONENT) ? 1 : 2;
           sb.conv_int (exp, exp_flags, -1, exp_prec);
           it = sb.buf_;
         }
@@ -1167,7 +1167,7 @@ namespace { // helpers for vsnprintf_emulation
       this->pad (str, n, flags, width);
     }
 
-    void conv_str (const wchar_t *str, Snprintf_Flags flags,
+    void conv_str (wchar_t const *str, Snprintf_Flags flags,
                    int width, int precision)
     {
 #ifdef ACE_LACKS_WCSRTOMBS
@@ -1200,7 +1200,7 @@ namespace { // helpers for vsnprintf_emulation
   int snprintf_read_int (char const *&fmt)
   {
     char *end {};
-    const unsigned long i = std::strtoul (fmt, &end, 10);
+    unsigned long const i = std::strtoul (fmt, &end, 10);
     fmt = end;
     if (i > INT_MAX)
       {
@@ -1213,7 +1213,7 @@ namespace { // helpers for vsnprintf_emulation
   int snprintf_positional (char const *&fmt)
   {
     char const *f = fmt;
-    const int i = snprintf_read_int (f);
+    int const i = snprintf_read_int (f);
     if (i > 0 && *f == '$')
       {
         fmt = f + 1;
@@ -1265,13 +1265,13 @@ namespace { // helpers for vsnprintf_emulation
 
     static void conv_storage_needed (char const *fmt, int &storage_needed)
     {
-      while (const char *f = ACE_OS::strpbrk (fmt, "*%"))
+      while (char const *f = ACE_OS::strpbrk (fmt, "*%"))
         {
           if (!*f || *f == '%')
             {
               break;
             }
-          const int p = snprintf_positional (++f);
+          int const p = snprintf_positional (++f);
           if (p > storage_needed)
             {
               storage_needed = p;
@@ -1292,7 +1292,7 @@ namespace { // helpers for vsnprintf_emulation
           }
         else
           {
-            const int p = snprintf_positional (++f);
+            int const p = snprintf_positional (++f);
             if (p > storage_needed)
               {
                 storage_needed = p;
@@ -1568,8 +1568,8 @@ namespace { // helpers for vsnprintf_emulation
     bool scanned_ {};
 
   private:
-    Snprintf_Positional_Args (const Snprintf_Positional_Args&);
-    Snprintf_Positional_Args& operator= (const Snprintf_Positional_Args&);
+    Snprintf_Positional_Args (Snprintf_Positional_Args const&);
+    Snprintf_Positional_Args& operator= (Snprintf_Positional_Args const&);
   };
 }
 
@@ -1585,7 +1585,7 @@ ACE_OS::vsnprintf_emulation (char *buf, size_t max, char const *fmt, va_list ap)
   Snprintf_Buffer sb (buf, max);
   Snprintf_Positional_Args pos_arg;
 
-  while (const char *const pct = ACE_OS::strchr (fmt, '%'))
+  while (char const *const pct = ACE_OS::strchr (fmt, '%'))
     {
       // Output up to next % in format string
       bool const escaped = pct[1] == '%';
@@ -1598,7 +1598,7 @@ ACE_OS::vsnprintf_emulation (char *buf, size_t max, char const *fmt, va_list ap)
         }
 
       // Check if positional args are used (%1$d)
-      const int posn = snprintf_positional (fmt);
+      int const posn = snprintf_positional (fmt);
       if (posn && !pos_arg.scanned_)
         {
           pos_arg.scan (posn, fmt, ap); // POSIX extension
@@ -1613,7 +1613,7 @@ ACE_OS::vsnprintf_emulation (char *buf, size_t max, char const *fmt, va_list ap)
       if (*fmt == '*')
         {
           ++fmt;
-          const int width_p = snprintf_positional (fmt);
+          int const width_p = snprintf_positional (fmt);
           width = width_p ? pos_arg[width_p].i : va_arg (ap, int);
           flags.width (width);
         }
@@ -1631,7 +1631,7 @@ ACE_OS::vsnprintf_emulation (char *buf, size_t max, char const *fmt, va_list ap)
       if (fmt[0] == '.' && fmt[1] == '*')
         {
           fmt += 2;
-          const int prec_p = snprintf_positional (fmt);
+          int const prec_p = snprintf_positional (fmt);
           precision = prec_p ? pos_arg[prec_p].i : va_arg (ap, int);
           if (precision < 0)
             {
@@ -1796,7 +1796,7 @@ ACE_OS::vsnprintf_emulation (char *buf, size_t max, char const *fmt, va_list ap)
         case 's':
           if (flags.has (SNPRINTF_LONG))
             {
-              sb.conv_str (GET_ARG (p, const wchar_t *), flags, width, precision);
+              sb.conv_str (GET_ARG (p, wchar_t const *), flags, width, precision);
             }
           else
             {

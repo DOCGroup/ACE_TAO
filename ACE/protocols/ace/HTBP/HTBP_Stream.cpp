@@ -104,7 +104,7 @@ ACE::HTBP::Stream::recv (void *,
 }
 
 ssize_t
-ACE::HTBP::Stream::send (const void *buf, size_t n, int flags, ACE_Time_Value const* timeout) const
+ACE::HTBP::Stream::send (void const *buf, size_t n, int flags, ACE_Time_Value const* timeout) const
 {
   if (this->session_->outbound() == nullptr)
     {
@@ -120,7 +120,7 @@ ACE::HTBP::Stream::send (const void *buf, size_t n, int flags, ACE_Time_Value co
 }
 
 ssize_t
-ACE::HTBP::Stream::send (const void *buf, size_t n, ACE_Time_Value const* timeout) const
+ACE::HTBP::Stream::send (void const *buf, size_t n, ACE_Time_Value const* timeout) const
 {
   if (this->session_->outbound() == nullptr)
     {
@@ -133,7 +133,7 @@ ACE::HTBP::Stream::send (const void *buf, size_t n, ACE_Time_Value const* timeou
 }
 
 ssize_t
-ACE::HTBP::Stream::sendv (const iovec iov[], int iovcnt, ACE_Time_Value const* timeout) const
+ACE::HTBP::Stream::sendv (iovec const iov[], int iovcnt, ACE_Time_Value const* timeout) const
 {
   if (this->session_->outbound() == nullptr)
     {
@@ -155,7 +155,7 @@ ACE::HTBP::Stream::sendv (const iovec iov[], int iovcnt, ACE_Time_Value const* t
 }
 
 ssize_t
-ACE::HTBP::Stream::send (const void *,
+ACE::HTBP::Stream::send (void const *,
                  size_t ,
                  ACE_OVERLAPPED *) const
 {
@@ -197,7 +197,7 @@ ACE::HTBP::Stream::recvv_n (iovec [], int , ACE_Time_Value const*, size_t *) con
 
   /// Try to send exactly @a len bytes from @a buf to the connection socket.
 ssize_t
-ACE::HTBP::Stream::send_n (const void *, size_t , int , ACE_Time_Value const*, size_t *) const
+ACE::HTBP::Stream::send_n (void const *, size_t , int , ACE_Time_Value const*, size_t *) const
 {
   errno = ENOTSUP;
   ACE_ERROR_RETURN ((LM_ERROR,
@@ -207,7 +207,7 @@ ACE::HTBP::Stream::send_n (const void *, size_t , int , ACE_Time_Value const*, s
 
   /// Try to send exactly @a len bytes from @a buf to the connected socket.
 ssize_t
-ACE::HTBP::Stream::send_n (const void *, size_t , ACE_Time_Value const*, size_t *) const
+ACE::HTBP::Stream::send_n (void const *, size_t , ACE_Time_Value const*, size_t *) const
 {
   errno = ENOTSUP;
   ACE_ERROR_RETURN ((LM_ERROR,
@@ -219,7 +219,7 @@ ACE::HTBP::Stream::send_n (const void *, size_t , ACE_Time_Value const*, size_t 
   /// @c cont pointers.  This call uses the underlying OS gather-write
   /// operation to reduce the domain-crossing penalty.
 ssize_t
-ACE::HTBP::Stream::send_n (const ACE_Message_Block *, ACE_Time_Value const*, size_t *) const
+ACE::HTBP::Stream::send_n (ACE_Message_Block const *, ACE_Time_Value const*, size_t *) const
 {
   errno = ENOTSUP;
   ACE_ERROR_RETURN ((LM_ERROR,
@@ -229,7 +229,7 @@ ACE::HTBP::Stream::send_n (const ACE_Message_Block *, ACE_Time_Value const*, siz
 
   /// Send an @c iovec of size @a iovcnt to the connected socket.
 ssize_t
-ACE::HTBP::Stream::sendv_n (const iovec [], int, ACE_Time_Value const*, size_t *) const
+ACE::HTBP::Stream::sendv_n (iovec const [], int, ACE_Time_Value const*, size_t *) const
 {
   errno = ENOTSUP;
   ACE_ERROR_RETURN ((LM_ERROR,

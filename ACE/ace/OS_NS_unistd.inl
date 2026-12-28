@@ -51,7 +51,7 @@ ACE_OS::access (char const *path, int amode)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE int
-ACE_OS::access (const wchar_t *path, int amode)
+ACE_OS::access (wchar_t const *path, int amode)
 {
 #if defined (ACE_WIN32)
   return ::_waccess (path, amode);
@@ -119,7 +119,7 @@ ACE_OS::chdir (char const *path)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE int
-ACE_OS::chdir (const wchar_t *path)
+ACE_OS::chdir (wchar_t const *path)
 {
 #if defined (ACE_WIN32)
   return ::_wchdir (path);
@@ -144,7 +144,7 @@ ACE_OS::rmdir (char const *path)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE int
-ACE_OS::rmdir (const wchar_t *path)
+ACE_OS::rmdir (wchar_t const *path)
 {
 #if defined (ACE_WIN32)
   return ::_wrmdir (path);
@@ -1174,7 +1174,7 @@ ACE_OS::unlink (char const *path)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE int
-ACE_OS::unlink (const wchar_t *path)
+ACE_OS::unlink (wchar_t const *path)
 {
   ACE_OS_TRACE ("ACE_OS::unlink");
 # if defined (ACE_WIN32)
@@ -1205,7 +1205,7 @@ ACE_OS::write (ACE_HANDLE handle, void const *buf, size_t nbyte)
       ACE_FAIL_RETURN (-1);
     }
 #elif defined (ACE_MQX)
-  return MQX_Filesystem::inst ().write (handle, reinterpret_cast<const unsigned char *> (buf), nbyte);
+  return MQX_Filesystem::inst ().write (handle, reinterpret_cast<unsigned char const *> (buf), nbyte);
 #elif defined (ACE_LACKS_WRITE)
   ACE_UNUSED_ARG (handle);
   ACE_UNUSED_ARG (buf);

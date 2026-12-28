@@ -10,6 +10,8 @@
 class Name_Binding
 {
 public:
+  Name_Binding &operator= (Name_Binding const &) = delete;
+  Name_Binding &operator= (Name_Binding &&) = delete;
   Name_Binding (ACE_Name_Binding *entry)
   {
     this->name_ = entry->name_.char_rep ();

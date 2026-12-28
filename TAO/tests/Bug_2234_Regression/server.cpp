@@ -492,6 +492,8 @@ public:
 class AnInterceptor : public PortableInterceptor::ServerRequestInterceptor
 {
 public:
+  AnInterceptor & operator= (AnInterceptor const &) = delete;
+  AnInterceptor & operator= (AnInterceptor &&) = delete;
   char *name () override
   {
     return const_cast<char *>("");

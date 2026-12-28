@@ -45,7 +45,7 @@ class Scheduler : public ACE_Task_Base
 {
   friend class Method_RequestWork;
 public:
-  Scheduler (const char *, Scheduler * = nullptr);
+  Scheduler (char const *, Scheduler * = nullptr);
   ~Scheduler () override;
   Scheduler (Scheduler const &) = delete;
   Scheduler (Scheduler &&) = delete;
@@ -60,11 +60,11 @@ public:
   int svc () override;
 
   ACE_Future<u_long> work (u_long param, int count = 1);
-  ACE_Future<const char*> name ();
+  ACE_Future<char const*> name ();
   void end ();
 
   u_long work_i (u_long, int);
-  const char *name_i ();
+  char const *name_i ();
 
 private:
   char *name_;
@@ -127,7 +127,7 @@ Method_Request_work::call ()
 class Method_Request_name : public ACE_Method_Request
 {
 public:
-  Method_Request_name (Scheduler *, ACE_Future<const char*> &);
+  Method_Request_name (Scheduler *, ACE_Future<char const*> &);
   ~Method_Request_name () override;
   Method_Request_name (Method_Request_name const &) = delete;
   Method_Request_name (Method_Request_name &&) = delete;
@@ -137,11 +137,11 @@ public:
 
 private:
   Scheduler *scheduler_ {};
-  ACE_Future<const char *> future_result_;
+  ACE_Future<char const *> future_result_;
 };
 
 Method_Request_name::Method_Request_name (Scheduler *new_scheduler,
-                                        ACE_Future<const char *> &new_result)
+                                        ACE_Future<char const *> &new_result)
   : scheduler_ (new_scheduler),
     future_result_ (new_result)
 {
@@ -182,7 +182,7 @@ private:
   Scheduler *scheduler_;
 };
 
-Scheduler::Scheduler (const char *newname,
+Scheduler::Scheduler (char const *newname,
                       Scheduler *new_scheduler)
 {
   ACE_NEW (this->name_, char[ACE_OS::strlen (newname) + 1]);
@@ -254,7 +254,7 @@ Scheduler::work_i (u_long param,
   return ACE::is_prime (param, 2, param / 2);
 }
 
-const char *
+char const *
 Scheduler::name_i ()
 {
   char *the_name;
@@ -265,7 +265,7 @@ Scheduler::name_i ()
   return the_name;
 }
 
-ACE_Future<const char *>
+ACE_Future<char const *>
 Scheduler::name ()
 {
   if (this->scheduler_)
@@ -273,7 +273,7 @@ Scheduler::name ()
     return this->scheduler_->name ();
   else
     {
-      ACE_Future<const char*> new_future;
+      ACE_Future<char const*> new_future;
 
       // @@ What happens if new fails here?
       this->activation_queue_.enqueue
@@ -328,7 +328,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
     {
       {
         ACE_Future<u_long> fresulta, fresultb, fresultc, fresultd, fresulte;
-        ACE_Future<const char *> fname;
+        ACE_Future<char const *> fname;
 
         ACE_DEBUG ((LM_DEBUG, "(%t) going to do a non-blocking call\n"));
 
@@ -374,7 +374,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
         ACE_DEBUG ((LM_DEBUG, "(%t) result d %u\n", (u_int) resultc));
         ACE_DEBUG ((LM_DEBUG, "(%t) result e %u\n", (u_int) resultd));
 
-        const char *name = nullptr;
+        char const *name = nullptr;
 
         fname.get (name);
 

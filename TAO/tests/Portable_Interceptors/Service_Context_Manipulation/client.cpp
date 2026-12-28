@@ -47,7 +47,7 @@ run_test (Test_Interceptors::Visual_ptr server)
     {
       server->user ();
     }
-  catch (const Test_Interceptors::Silly&)
+  catch (Test_Interceptors::Silly const&)
     {
       ACE_DEBUG ((LM_DEBUG, "Caught Silly\n"));
     }

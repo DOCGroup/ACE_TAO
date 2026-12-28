@@ -146,7 +146,7 @@ OctetStr::~OctetStr()
 
 
 //=============[ assignment to a string operator overloaded ]=========
-OctetStr& OctetStr::operator=( const char  *string)
+OctetStr& OctetStr::operator=( char const  *string)
 {
    // get the string size
    size_t nz;
@@ -363,7 +363,7 @@ OctetStr &OctetStr::operator+= (OctetStr const &octetstr)
 }
 
 //================[ appends an int ]==================================
-OctetStr& OctetStr::operator+=( const char c)
+OctetStr& OctetStr::operator+=( char const c)
 {
     SmiBYTE  *tmp;
     // get the memory needed plus one extra byte
@@ -381,7 +381,7 @@ OctetStr& OctetStr::operator+=( const char c)
 
 
 //================[ compare n elements of an Octet ]==================
-int OctetStr::left_comparison( const long n, OctetStr const &o) const
+int OctetStr::left_comparison( long const n, OctetStr const &o) const
 {
    long z, w;
 

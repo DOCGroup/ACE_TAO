@@ -348,7 +348,7 @@ ACE_OS::getaddrinfo_emulation (char const *name, addrinfo **result)
   hostent entry;
   ACE_HOSTENT_DATA buffer;
   int herr {};
-  const hostent *host = ACE_OS::gethostbyname_r (name, &entry, buffer, &herr);
+  hostent const *host = ACE_OS::gethostbyname_r (name, &entry, buffer, &herr);
 
   if (host == nullptr)
     {
@@ -435,7 +435,7 @@ ACE_OS::freeaddrinfo_emulation (addrinfo *result)
 
 #ifdef ACE_LACKS_GETNAMEINFO
 int
-ACE_OS::getnameinfo_emulation (const sockaddr *saddr, ACE_SOCKET_LEN saddr_len,
+ACE_OS::getnameinfo_emulation (sockaddr const *saddr, ACE_SOCKET_LEN saddr_len,
                                char *host, ACE_SOCKET_LEN host_len)
 {
   if (saddr_len != sizeof (sockaddr_in) || saddr->sa_family != AF_INET)

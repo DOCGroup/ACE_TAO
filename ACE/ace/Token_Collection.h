@@ -53,6 +53,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Token_Collection : public ACE_Token_Proxy
 {
 public:
+  ACE_Token_Collection &operator= (ACE_Token_Collection const &) = delete;
+  ACE_Token_Collection &operator= (ACE_Token_Collection &&) = delete;
   /**
    * @a debug print out verbose debugging messages. @a name will give a
    * name to the collection.  Collections don't really need names, but

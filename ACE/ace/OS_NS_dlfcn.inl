@@ -120,7 +120,7 @@ ACE_OS::dlopen (ACE_TCHAR const *fname,
     {
       ACE_OS::last_error (0);
       ACE_OSCALL ( ::loadModule (filehandle, LOAD_GLOBAL_SYMBOLS|LOAD_COMMON_MATCH_ALL ), MODULE *, handle);
-      int loaderror = ACE_OS::last_error();
+      int const loaderror = ACE_OS::last_error ();
       ACE_OS::close (filehandle);
 
       if ( (loaderror != 0) && (handle != nullptr) )

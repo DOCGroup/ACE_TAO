@@ -83,6 +83,9 @@ protected:
     }
     return 0;
   }
+public:
+  Reactive_Logging_Server_Ex &operator= (Reactive_Logging_Server_Ex const &) = delete;
+  Reactive_Logging_Server_Ex &operator= (Reactive_Logging_Server_Ex &&) = delete;
 };
 
 #endif /* _REACTIVE_LOGGING_SERVER_EX_H */

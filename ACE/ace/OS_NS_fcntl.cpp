@@ -168,7 +168,7 @@ ACE_OS::open (char const *filename,
 
 #if defined (ACE_HAS_WCHAR)
 ACE_HANDLE
-ACE_OS::open (const wchar_t *filename,
+ACE_OS::open (wchar_t const *filename,
               int mode,
               mode_t perms,
               LPSECURITY_ATTRIBUTES sa)

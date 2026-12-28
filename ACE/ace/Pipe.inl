@@ -25,7 +25,7 @@ ACE_Pipe::write_handle () const
 }
 
 ACE_INLINE ssize_t
-ACE_Pipe::sendv_n (const iovec iov[], int n) const
+ACE_Pipe::sendv_n (iovec const iov[], int n) const
 {
   ACE_TRACE ("ACE_Pipe::sendv_n");
 #if defined (ACE_WIN32)
@@ -80,7 +80,7 @@ ACE_Pipe::recvv_n (iovec iov[], int n) const
 /// Send an @c iovec of size @c n to the file.
 
 ACE_INLINE ssize_t
-ACE_Pipe::sendv (const iovec iov[], int n) const
+ACE_Pipe::sendv (iovec const iov[], int n) const
 {
   ACE_TRACE ("ACE_Pipe::sendv");
 #if defined (ACE_WIN32)
@@ -141,7 +141,7 @@ ACE_Pipe::recv (void *buf, size_t n) const
 }
 
 ACE_INLINE ssize_t
-ACE_Pipe::send (const iovec iov[], int n) const
+ACE_Pipe::send (iovec const iov[], int n) const
 {
   ACE_TRACE ("ACE_Pipe::send");
 #if defined (ACE_WIN32)

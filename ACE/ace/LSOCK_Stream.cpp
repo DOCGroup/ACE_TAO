@@ -65,7 +65,7 @@ ACE_LSOCK_Stream::dump () const
 // handle.
 
 ssize_t
-ACE_LSOCK_Stream::send_msg (const iovec iov[],
+ACE_LSOCK_Stream::send_msg (iovec const iov[],
                             size_t n,
                             ACE_HANDLE handle)
 {

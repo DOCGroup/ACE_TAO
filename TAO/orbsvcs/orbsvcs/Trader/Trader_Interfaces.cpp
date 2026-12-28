@@ -31,7 +31,7 @@ TAO_Lookup<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::~TAO_Lookup ()
        ! riter.done ();
        riter.advance ())
     {
-      const CosTrading::Admin::OctetSeq** old_seq = nullptr;
+      CosTrading::Admin::OctetSeq const** old_seq = nullptr;
       riter.next (old_seq);
       delete *old_seq;
     }
@@ -764,7 +764,7 @@ seen_request_id (TAO_Policies& policies,
        ! riter.done ();
        riter.advance ())
     {
-      const CosTrading::Admin::OctetSeq** old_seq = nullptr;
+      CosTrading::Admin::OctetSeq const** old_seq = nullptr;
       riter.next (old_seq);
 
       if (**old_seq == *seq)
@@ -778,7 +778,7 @@ seen_request_id (TAO_Policies& policies,
     {
       if (this->request_ids_.size () == IDS_SAVED)
         {
-          const CosTrading::Admin::OctetSeq* octet_seq = nullptr;
+          CosTrading::Admin::OctetSeq const* octet_seq = nullptr;
           this->request_ids_.dequeue_head (octet_seq);
           delete octet_seq;
         }

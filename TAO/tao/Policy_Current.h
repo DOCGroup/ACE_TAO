@@ -29,6 +29,8 @@ class TAO_Policy_Current
   , public ::CORBA::LocalObject
 {
 public:
+  TAO_Policy_Current &operator= (TAO_Policy_Current const &) = delete;
+  TAO_Policy_Current &operator= (TAO_Policy_Current &&) = delete;
   TAO_Policy_Current ();
 
   /// Obtain a single policy.

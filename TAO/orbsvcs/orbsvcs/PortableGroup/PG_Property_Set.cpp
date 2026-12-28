@@ -67,12 +67,12 @@ TAO::PG_Property_Set::decode (PortableGroup::Properties const & property_set)
 #if 0
     ACE_CString name = static_cast<char const *> (nc.id);
 
-    const PortableGroup::Value * value_copy;
+    PortableGroup::Value const * value_copy;
     ACE_NEW_THROW_EX (value_copy,
                       PortableGroup::Value (property.val),
                       CORBA::NO_MEMORY ());
 
-    const PortableGroup::Value * replaced_value {};
+    PortableGroup::Value const * replaced_value {};
     if (0 == this->values_.rebind (name, value_copy, replaced_value))
     {
       if (0 != replaced_value)
@@ -233,13 +233,13 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 int TAO_PG::test_encode_decode ()
 {
   int result = 1;
-  static const long testLong = 123456L;
+  static long const testLong = 123456L;
   static char const *testLongKey = "MyLong";
 
   static char const *testString = "Now is the time for all good people.";
   static char const *testStringKey = "plover";
 
-  static const double testDouble = 3.1415;
+  static double const testDouble = 3.1415;
   static char const *testDoubleKey = "pi";
 
   PortableGroup::Properties_var property_set = new PortableGroup::Properties;

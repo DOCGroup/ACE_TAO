@@ -492,8 +492,8 @@ Annotation_Test::print_idl_with_line_numbers ()
     "\x1b[0m"
 #endif
     "";
-  const long last_error_line = idl_global->err ()->last_error_lineno;
-  const long marked_line = last_error_line != -1 ?
+  long const last_error_line = idl_global->err ()->last_error_lineno;
+  long const marked_line = last_error_line != -1 ?
     last_error_line : idl_global->err ()->last_warning_lineno;
   size_t const char_count = idl_.length ();
 

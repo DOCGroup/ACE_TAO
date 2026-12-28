@@ -168,7 +168,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       std::cerr << "CosEventChannelAdmin::AlreadyConnected" << std::endl;
       throw;
     }
-    catch (const CORBA::SystemException& se)
+    catch (CORBA::SystemException const& se)
     {
       std::cerr << "System exception occurred during connect: " <<
         se << std::endl;
@@ -192,7 +192,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       std::cout << "Test passed - did not receive test events as expected." << std::endl;
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("Consumer: ");
     return 1;

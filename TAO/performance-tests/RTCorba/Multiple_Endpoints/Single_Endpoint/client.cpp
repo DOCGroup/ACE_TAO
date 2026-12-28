@@ -29,7 +29,7 @@ public:
   void accumulate_into (ACE_Throughput_Stats &throughput) const;
 
   /// Outputs the accumulated statistics.
-  void dump_stats (const ACE_TCHAR* msg, ACE_High_Res_Timer::global_scale_factor_type gsf);
+  void dump_stats (ACE_TCHAR const* msg, ACE_High_Res_Timer::global_scale_factor_type gsf);
 
   // = The ACE_Task_Base methods....
   int svc () override;
@@ -54,11 +54,11 @@ private:
   ACE_Barrier *after_connection_;
 };
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 int nthreads = 0;
 int niterations = 1000;
 int period = -1;
-const int MAX_THREADS = 128;
+int const MAX_THREADS = 128;
 Client client[MAX_THREADS];
 int priorities[MAX_THREADS];
 
@@ -217,7 +217,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       server->shutdown ("");
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Caught exception: in Single_Endpoint client::main");
@@ -301,7 +301,7 @@ Client::svc ()
                                     now - latency_base);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       char message[100];
       ACE_OS::sprintf (message,
@@ -321,7 +321,7 @@ Client::accumulate_into (ACE_Throughput_Stats &throughput) const
 
 void
 Client::dump_stats (
-  const ACE_TCHAR* msg,
+  ACE_TCHAR const* msg,
   ACE_High_Res_Timer::global_scale_factor_type gsf)
 {
   this->throughput_.dump_results (msg, gsf);

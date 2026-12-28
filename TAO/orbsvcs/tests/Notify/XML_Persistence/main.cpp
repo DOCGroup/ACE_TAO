@@ -28,6 +28,9 @@ class TestSupplier : public POA_CosNotifyComm::StructuredPushSupplier
   void subscription_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
   {
   }
+public:
+  TestSupplier& operator= (TestSupplier const&) = delete;
+  TestSupplier& operator= (TestSupplier&&) = delete;
 };
 
 class TestConsumer : public POA_CosNotifyComm::StructuredPushConsumer
@@ -43,6 +46,9 @@ class TestConsumer : public POA_CosNotifyComm::StructuredPushConsumer
   void push_structured_event (CosNotification::StructuredEvent const&) override
   {
   }
+public:
+  TestConsumer& operator= (TestConsumer const&) = delete;
+  TestConsumer& operator= (TestConsumer&&) = delete;
 };
 
 int ACE_TMAIN (int ac, ACE_TCHAR *av[])
@@ -316,7 +322,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
     orb = CORBA::ORB::_nil ();
     retval = 0;
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("Error: Unexpected exception caught in main. ");
     retval = -1;

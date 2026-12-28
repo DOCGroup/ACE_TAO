@@ -125,7 +125,7 @@ TAO_PropertySetFactory::create_constrained_propertyset (
       // Throw the exception.
       throw CosPropertyService::ConstraintNotSupported();
     }
-  catch (const CORBA::SystemException& )
+  catch (CORBA::SystemException const& )
     {
       // Release memory.
       delete new_set;
@@ -161,7 +161,7 @@ TAO_PropertySetFactory::create_initial_propertyset (
       // All done.
       propset_ptr = new_set->_this ();
     }
-  catch (const CosPropertyService::MultipleExceptions& )
+  catch (CosPropertyService::MultipleExceptions const& )
     {
       // Release memory.
       delete new_set;
@@ -169,7 +169,7 @@ TAO_PropertySetFactory::create_initial_propertyset (
       // Throw the exception.
       throw;
     }
-  catch (const CORBA::SystemException& )
+  catch (CORBA::SystemException const& )
     {
       // Release the memory.
       delete new_set;
@@ -247,7 +247,7 @@ TAO_PropertySetDefFactory::create_constrained_propertysetdef (
       // Throw the exception.
       throw CosPropertyService::ConstraintNotSupported();
     }
-  catch (const CORBA::SystemException& )
+  catch (CORBA::SystemException const& )
     {
       // Release memory.
       delete new_set;
@@ -283,7 +283,7 @@ TAO_PropertySetDefFactory::create_initial_propertysetdef (
       // All done.
       propsetdef_ptr = new_set->_this ();
     }
-  catch (const CosPropertyService::MultipleExceptions& )
+  catch (CosPropertyService::MultipleExceptions const& )
     {
       // Release memory.
       delete new_set;
@@ -291,7 +291,7 @@ TAO_PropertySetDefFactory::create_initial_propertysetdef (
       // Throw the exception.
       throw;
     }
-  catch (const CORBA::SystemException& )
+  catch (CORBA::SystemException const& )
     {
       // Release the memory.
       delete new_set;
@@ -519,7 +519,7 @@ TAO_PropertySet::is_property_allowed (char const *property_name)
   for (CORBA::ULong ni {};
        ni < this->allowed_property_names_.length ();
        ++ni)
-    if (std::strcmp ((const char *) this->allowed_property_names_[ni], property_name) == 0)
+    if (std::strcmp ((char const *) this->allowed_property_names_[ni], property_name) == 0)
       return true;
 
   // Name not found in the sequence.

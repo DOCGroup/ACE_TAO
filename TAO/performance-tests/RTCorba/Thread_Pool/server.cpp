@@ -69,15 +69,15 @@ test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-static const ACE_TCHAR *ior_output_file = ACE_TEXT("ior");
+static ACE_TCHAR const *ior_output_file = ACE_TEXT("ior");
 static CORBA::ULong static_threads = 1;
 static CORBA::ULong dynamic_threads = 0;
 static CORBA::ULong number_of_lanes = 0;
 static RTCORBA::Priority default_thread_priority = 0;
 static RTCORBA::Priority pool_priority = ACE_INT16_MIN;
 
-static const ACE_TCHAR *bands_file = ACE_TEXT("empty-file");
-static const ACE_TCHAR *lanes_file = ACE_TEXT("empty-file");
+static ACE_TCHAR const *bands_file = ACE_TEXT("empty-file");
+static ACE_TCHAR const *lanes_file = ACE_TEXT("empty-file");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -162,7 +162,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-write_ior_to_file (const ACE_TCHAR *ior_file,
+write_ior_to_file (ACE_TCHAR const *ior_file,
                    CORBA::ORB_ptr orb,
                    CORBA::Object_ptr object)
 {
@@ -371,7 +371,7 @@ Task::svc ()
 
       this->orb_->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -424,7 +424,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;

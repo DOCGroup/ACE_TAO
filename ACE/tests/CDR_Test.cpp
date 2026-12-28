@@ -39,7 +39,7 @@ struct CDR_Test_Types
   ACE_CDR::Long repl;
   ACE_CDR::ULong repul;
   ACE_CDR::Boolean repb;
-  const ACE_CDR::Char repc;
+  ACE_CDR::Char const repc;
   ACE_CDR::LongLong repll;
   ACE_CDR::ULongLong repull;
   ACE_CDR::Octet repo;

@@ -94,7 +94,7 @@ int runDynamic(CORBA::ORB_ptr orb)
 
         // Now create DynUnion
 
-        CORBA::Object_var obj = orb->resolve_initial_references("DynAnyFactory");
+        CORBA::Object_var const obj = orb->resolve_initial_references ("DynAnyFactory");
 
         DynamicAny::DynAnyFactory_var dfact =
                     DynamicAny::DynAnyFactory::_narrow (obj.in ());
@@ -112,7 +112,7 @@ int runDynamic(CORBA::ORB_ptr orb)
         DynamicAny::DynUnion_var dunion =
           DynamicAny::DynUnion::_narrow (dany.in ());
 
-        DynamicAny::DynAny_var disc = dunion->get_discriminator();
+        DynamicAny::DynAny_var const disc = dunion->get_discriminator ();
 
         DynamicAny::DynEnum_var const denum = DynamicAny::DynEnum::_narrow (disc.in ());
 

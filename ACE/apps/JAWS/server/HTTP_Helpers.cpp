@@ -142,9 +142,9 @@ HTTP_Helper::HTTP_date (char *s)
   // Return the date-string formatted per HTTP standards.  Time must
   // be in UTC, so using the 'strftime' call (which obeys the locale)
   // isn't correct.
-  static const char* months[] = {"Jan","Feb","Mar","Apr","May","Jun",
+  static char const* months[] = {"Jan","Feb","Mar","Apr","May","Jun",
                                  "Jul","Aug","Sep","Oct","Nov","Dec"};
-  static const char* days[] = {"Sun","Mon","Tue","Wed","Thu","Fri","Sat"};
+  static char const* days[] = {"Sun","Mon","Tue","Wed","Thu","Fri","Sat"};
 
   time_t tloc;
   struct tm tms;
@@ -312,7 +312,7 @@ HTTP_Helper::HTTP_encode_base64 (char *data)
   error = 0;
   char *indata = data;
   char *outdata = buf;
-  const unsigned char ASCII_MAX = ~0;
+  unsigned char const ASCII_MAX = ~0;
 
   while ((c = *indata++) != '\0')
     {

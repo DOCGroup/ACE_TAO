@@ -99,7 +99,7 @@ Custom_Network_Priority_Mapping::to_network (RTCORBA::Priority, RTCORBA::Network
                   this->corba_priority_));
     }
 
-  const int total_slots = sizeof (dscp) / sizeof (int);
+  int const total_slots = sizeof (dscp) / sizeof (int);
 
   int array_slot =
     static_cast<int> (((this->corba_priority_ - RTCORBA::minPriority) / double (RTCORBA::maxPriority - RTCORBA::minPriority)) * total_slots);

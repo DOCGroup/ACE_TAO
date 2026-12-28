@@ -103,7 +103,7 @@ call_seq_method (::Test::A_ptr server,
 {
   try
     {
-      ::Test::seq_bd_str_var res =
+      ::Test::seq_bd_str_var const res =
         server->seq_method (where,
                             arg1,
                             arg2,
@@ -139,7 +139,7 @@ call_seq_method_s (::Test::A_ptr server,
 {
   try
     {
-      ::Test::seq_bds_str_var res =
+      ::Test::seq_bds_str_var const res =
         server->seq_method_s (where,
                               arg1,
                               arg2,
@@ -175,7 +175,7 @@ call_arr_method (::Test::A_ptr server,
 {
   try
     {
-      ::Test::arr_bd_str_var res =
+      ::Test::arr_bd_str_var const res =
         server->arr_method (where,
                             arg1,
                             arg2,
@@ -211,7 +211,7 @@ call_arr_method_s (::Test::A_ptr server,
 {
   try
     {
-      ::Test::arr_bds_str_var res =
+      ::Test::arr_bds_str_var const res =
         server->arr_method_s (where,
                               arg1,
                               arg2,
@@ -247,7 +247,7 @@ call_sct_method (::Test::A_ptr server,
 {
   try
     {
-      ::Test::sct_var res =
+      ::Test::sct_var const res =
         server->sct_method (where,
                             arg1,
                             arg2,
@@ -283,7 +283,7 @@ call_unn_method (::Test::A_ptr server,
 {
   try
     {
-      ::Test::unn_var res =
+      ::Test::unn_var const res =
         server->unn_method (where,
                             arg1,
                             arg2,
@@ -319,7 +319,7 @@ call_vbx_method (::Test::A_ptr server,
 {
   try
     {
-      ::Test::val_bd_str_var res =
+      ::Test::val_bd_str_var const res =
         server->vbx_method (where,
                             arg1,
                             arg2,
@@ -355,7 +355,7 @@ call_vbx_method_s (::Test::A_ptr server,
 {
   try
     {
-      ::Test::val_bds_str_var res =
+      ::Test::val_bds_str_var const res =
         server->vbx_method_s (where,
                               arg1,
                               arg2,
@@ -391,7 +391,7 @@ call_vtp_method (::Test::A_ptr server,
 {
   try
     {
-      ::Test::vtp_var res =
+      ::Test::vtp_var const res =
         server->vtp_method (where,
                             arg1,
                             arg2,

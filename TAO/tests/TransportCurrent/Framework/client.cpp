@@ -19,7 +19,7 @@ test_transport_current (CORBA::ORB_ptr);
 using namespace TAO;
 
 char const* CLIENT_ORB_ID = "client orb";
-const ACE_TCHAR* ior = ACE_TEXT("file://server.ior");
+ACE_TCHAR const* ior = ACE_TEXT("file://server.ior");
 
 int nthreads = 1;
 int niterations = 1;

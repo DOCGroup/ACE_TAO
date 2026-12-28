@@ -43,8 +43,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_PortableGroup_Export TAO_UIPMC_Profile : public TAO_Profile
 {
 public:
+  TAO_UIPMC_Profile &operator= (TAO_UIPMC_Profile const &) = delete;
+  TAO_UIPMC_Profile &operator= (TAO_UIPMC_Profile &&) = delete;
   /// The object key delimiter that UIPMC uses or expects.
-  static const char object_key_delimiter_;
+  static char const object_key_delimiter_;
   char object_key_delimiter () const override;
 
   /// Return the char string prefix.

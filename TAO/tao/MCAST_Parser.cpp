@@ -21,7 +21,7 @@
 #include "tao/MCAST_Parser.inl"
 #endif /* __ACE_INLINE__ */
 
-static const char mcast_prefix[] = "mcast:";
+static char const mcast_prefix[] = "mcast:";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -417,7 +417,7 @@ TAO_MCAST_Parser::assign_to_variables (char const * mcast_name)
 #if defined (ACE_HAS_IPV6)
       const char default_addr[] = ACE_DEFAULT_MULTICASTV6_ADDR;
 #else /* ACE_HAS_IPV6 */
-      const char default_addr[] = ACE_DEFAULT_MULTICAST_ADDR;
+      char const default_addr[] = ACE_DEFAULT_MULTICAST_ADDR;
 #endif  /* !ACE_HAS_IPV6 */
       this->mcast_address_ = default_addr;
     }

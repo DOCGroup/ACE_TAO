@@ -747,7 +747,7 @@ Client::svc ()
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Task_Client::svc()");
     }
@@ -803,7 +803,7 @@ Client::cube_octet ()
                             -1);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("call to cube_octet()\n");
       return -1;
@@ -836,7 +836,7 @@ Client::cube_short ()
                             -1);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("call to cube_short\n");
       return -1;
@@ -869,7 +869,7 @@ Client::cube_long ()
                       ret_long));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("call to cube_long()\n");
       return -1;
@@ -908,7 +908,7 @@ Client::cube_struct ()
                       "**cube_struct error!\n"));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("call to cube_struct()\n");
       return -1;
@@ -959,7 +959,7 @@ Client::make_request ()
           this->cubit_->noop ();
           STOP_QUANTIFY;
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("oneway call noop()\n");
           return -1;

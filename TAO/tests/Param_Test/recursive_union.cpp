@@ -248,8 +248,8 @@ Test_Recursive_Union::deep_init_nested (Param_Test::nested_rec_union &nu,
 
 // Private helper function for check_validity (so we can recurse).
 CORBA::Boolean
-Test_Recursive_Union::deep_check (const Param_Test::Recursive_Union &in_union,
-                                  const Param_Test::Recursive_Union &test_union)
+Test_Recursive_Union::deep_check (Param_Test::Recursive_Union const &in_union,
+                                  Param_Test::Recursive_Union const &test_union)
 {
   // Do the discriminators match?
   if (in_union._d () != test_union._d ())
@@ -306,8 +306,8 @@ Test_Recursive_Union::deep_check (const Param_Test::Recursive_Union &in_union,
 }
 
 CORBA::Boolean
-Test_Recursive_Union::deep_check_nested (const Param_Test::nested_rec_union &in,
-                                         const Param_Test::nested_rec_union &test)
+Test_Recursive_Union::deep_check_nested (Param_Test::nested_rec_union const &in,
+                                         Param_Test::nested_rec_union const &test)
 {
   if (in._d () != test._d ())
     {

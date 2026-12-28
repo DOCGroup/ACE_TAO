@@ -12,7 +12,7 @@
 #include "ace/SString.h"
 #include "ace/OS_NS_stdio.h"
 
-static const ACE_TCHAR *ior_output_file = ACE_TEXT ("ior");
+static ACE_TCHAR const *ior_output_file = ACE_TEXT ("ior");
 
 static int
 parse_args (int argc, ACE_TCHAR *argv[])

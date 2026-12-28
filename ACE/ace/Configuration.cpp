@@ -1208,7 +1208,7 @@ ACE_Configuration_Section_IntId::free (ACE_Allocator *alloc)
   alloc->free ((void *) (section_hash_map_));
 }
 
-ACE_Configuration_Section_Key_Heap::ACE_Configuration_Section_Key_Heap (const ACE_TCHAR* path)
+ACE_Configuration_Section_Key_Heap::ACE_Configuration_Section_Key_Heap (ACE_TCHAR const* path)
   : path_ (nullptr),
     value_iter_ (nullptr),
     section_iter_ (nullptr)

@@ -1064,7 +1064,7 @@ ACE_Thread_Manager::join_thr (ACE_Thread_Descriptor *td, int)
       return -1;
     }
 
-  const ACE_thread_t waiting_id = td->thr_id_;
+  ACE_thread_t const waiting_id = td->thr_id_;
 
   while (true)
     {

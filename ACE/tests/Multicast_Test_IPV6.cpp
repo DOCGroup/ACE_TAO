@@ -65,11 +65,11 @@ static constexpr int MCT_GROUPS = 5;
 static constexpr int MCT_MIN_GROUPS = 2;
 
 #if defined (ACE_HAS_IPV6)
-static const char MCT_START_GROUP[] = "ff01::1";
+static char const MCT_START_GROUP[] = "ff01::1";
 #else
 // an IPv4 address that will ensure an error message is not printed when
 // IPv6 is not enabled
-static const char MCT_START_GROUP[] = "239.255.0.1";
+static char const MCT_START_GROUP[] = "239.255.0.1";
 #endif /* ACE_HAS_IPV6 */
 static constexpr int MCT_START_PORT = 16000;
 
@@ -123,7 +123,7 @@ public:
   int debug () const { return this->debug_;}
   void dump () const;
   int groups () const { return this->groups_;}
-  const ACE_INET_Addr group_start () const { return this->group_start_;}
+  ACE_INET_Addr const group_start () const { return this->group_start_;}
   u_long role () const { return this->role_;}
   int iterations () const { return this->iterations_;}
   int ttl () const { return this->ttl_;}

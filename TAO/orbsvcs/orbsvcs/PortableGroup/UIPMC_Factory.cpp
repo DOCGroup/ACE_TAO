@@ -22,7 +22,7 @@ TAO_UIPMC_Protocol_Factory::TAO_UIPMC_Protocol_Factory ()
 }
 
 int
-TAO_UIPMC_Protocol_Factory::match_prefix (const ACE_CString &prefix)
+TAO_UIPMC_Protocol_Factory::match_prefix (ACE_CString const &prefix)
 {
   // Check for the proper prefix for this protocol.
   return (ACE_OS::strcasecmp (prefix.c_str (), ::the_prefix) == 0);
@@ -60,7 +60,7 @@ TAO_UIPMC_Protocol_Factory::init (int argc, ACE_TCHAR *argv [])
 
   while (arg_shifter.is_anything_left ())
     {
-      const ACE_TCHAR *current_arg = nullptr;
+      ACE_TCHAR const *current_arg = nullptr;
 
       // This option lets you override the default
       if (0 != (current_arg = arg_shifter.get_the_parameter
@@ -91,7 +91,7 @@ TAO_UIPMC_Protocol_Factory::init (int argc, ACE_TCHAR *argv [])
             }
           else
             {
-              const char *const always_char = ACE_TEXT_ALWAYS_CHAR (current_arg);
+              char const *const always_char = ACE_TEXT_ALWAYS_CHAR (current_arg);
               if (TAO_ORB_Parameters::check_preferred_interfaces_string (always_char))
                 {
                   // Append any valid string to those already specified

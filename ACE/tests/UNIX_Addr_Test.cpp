@@ -32,7 +32,7 @@ int run_main (int, ACE_TCHAR *[])
 
   // Set longer path by ACE_UNIX_Addr::set
   int origin = addr.get_size ();
-  const char* path = "/tmp/ace.test";
+  char const* path = "/tmp/ace.test";
   addr.set (path);
   ACE_TEST_ASSERT (addr.get_size () > origin);
   ACE_TEST_ASSERT (addr.addr_to_string (buf, std::size (buf)) == 0);

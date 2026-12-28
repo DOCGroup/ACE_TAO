@@ -58,12 +58,12 @@ private:
 class Repeat_Timer_Handler : public ACE_Handler
 {
 public:
-  static const int REPEAT_INTERVAL = 2;
+  static int const REPEAT_INTERVAL = 2;
 
   // Constructor arg tells how many seconds we intend to do the repeat with.
   // The internals will use this to tell how long to wait in order to cause
   // a timer expiration to be missed and queued up.
-  Repeat_Timer_Handler (const int repeat_time = REPEAT_INTERVAL)
+  Repeat_Timer_Handler (int const repeat_time = REPEAT_INTERVAL)
     : repeat_secs_ (repeat_time), expirations_ (0) {};
 
   ~Repeat_Timer_Handler () override;

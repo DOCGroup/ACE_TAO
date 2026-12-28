@@ -102,8 +102,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG, "Seed value is %d\n", options.seed));
         }
 
-      const int nelements = 64; // @@ TODO
-      const int maxsize = 1024;
+      int const nelements = 64; // @@ TODO
+      int const maxsize = 1024;
       Test::OctetSeq elements[nelements];
 
       for (int i {}; i != options.niterations; ++i)

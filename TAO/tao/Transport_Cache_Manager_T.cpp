@@ -718,10 +718,10 @@ namespace TAO
 #if !defined (ACE_LACKS_QSORT)
   template <typename TT, typename TRDT, typename PSTRAT>
   int
-  Transport_Cache_Manager_T<TT, TRDT, PSTRAT>::cpscmp(const void* a, const void* b)
+  Transport_Cache_Manager_T<TT, TRDT, PSTRAT>::cpscmp(void const* a, void const* b)
   {
-    const HASH_MAP_ENTRY** left  = (const HASH_MAP_ENTRY**) const_cast<void *> (a);
-    const HASH_MAP_ENTRY** right = (const HASH_MAP_ENTRY**) const_cast<void *> (b);
+    HASH_MAP_ENTRY const** left  = (HASH_MAP_ENTRY const**) const_cast<void *> (a);
+    HASH_MAP_ENTRY const** right = (HASH_MAP_ENTRY const**) const_cast<void *> (b);
 
     if ((*left)->int_id_.transport ()->purging_order () <
         (*right)->int_id_.transport ()->purging_order ())

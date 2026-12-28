@@ -145,7 +145,7 @@ int StubFaultAnalyzer::init (CORBA::ORB_ptr orb)
     size_t replicaCount = this->replicaIORs.size();
     for(size_t nRep = 0; result == 0 && nRep < replicaCount; ++nRep)
     {
-      const char * iorName = this->replicaIORs[nRep];
+      char const * iorName = this->replicaIORs[nRep];
       CORBA::Object_var rep_obj = this->orb_->string_to_object(iorName);
       FT::PullMonitorable_var replica = FT::PullMonitorable::_narrow(rep_obj.in ());
       if (CORBA::is_nil(replica.in ()))

@@ -67,7 +67,7 @@ FT_EventService::run (int argc, ACE_TCHAR *argv [])
       " (%P|%t) Unable to initialize the Naming Service.\n"),
       1);
 
-    CosNaming::NamingContext_var naming_context =
+    CosNaming::NamingContext_var const naming_context =
       CosNaming::NamingContext::_narrow (naming_obj.in ());
 
     this->setup_scheduler (naming_context.in ());
@@ -86,7 +86,7 @@ FT_EventService::run (int argc, ACE_TCHAR *argv [])
 
     orb_->run ();
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("A CORBA Exception occurred.");
     return -1;
@@ -252,7 +252,7 @@ FT_EventService::report_factory (CORBA::ORB_ptr orb, FtRtecEventChannelAdmin::Ev
       }
 
       ORBSVCS_DEBUG ((LM_DEBUG, "Factory connected\n"));
-      CORBA::String_var my_ior_string = orb->object_to_string(ec);
+      CORBA::String_var const my_ior_string = orb->object_to_string (ec);
 
       size_t const len = std::strlen (my_ior_string.in ());
 

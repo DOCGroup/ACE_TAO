@@ -25,7 +25,7 @@ public:
   Inner_i &operator= (Inner_i &&) = delete;
 
   // will either return a string after a brief delay, or crash
-  char * answer (const char *question) override;
+  char * answer (char const *question) override;
 
 private:
   int divisor_;

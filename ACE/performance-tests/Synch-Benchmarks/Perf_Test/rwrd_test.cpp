@@ -8,6 +8,8 @@
 class ACE_Svc_Export RWRD_Test : public Benchmark_Performance
 {
 public:
+  RWRD_Test &operator= (RWRD_Test const &) = delete;
+  RWRD_Test &operator= (RWRD_Test &&) = delete;
   int svc () override;
 
 private:

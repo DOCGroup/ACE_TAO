@@ -194,7 +194,7 @@ TAO_Offer_Importer::perform_queries_with_policies (TAO_Policy_Creator const & po
                 {
                   char const *policy_name = (*limits_applied.ptr ())[j];
                   ACE_DEBUG ((LM_DEBUG, "%C\n",
-                              static_cast<const char*> (policy_name)));
+                              static_cast<char const*> (policy_name)));
                 }
             }
         }

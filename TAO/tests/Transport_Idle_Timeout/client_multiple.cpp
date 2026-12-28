@@ -17,7 +17,7 @@
 void
 sleep_with_reactor (CORBA::ORB_ptr orb, int seconds)
 {
-  const auto deadline = std::chrono::steady_clock::now ()
+  std::chrono::steady_clock::time_point const deadline = std::chrono::steady_clock::now ()
     + std::chrono::seconds (seconds);
   while (std::chrono::steady_clock::now () < deadline)
     {

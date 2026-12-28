@@ -8,6 +8,8 @@
 class Checkpointable
 {
 public:
+  Checkpointable &operator= (Checkpointable const &) = delete;
+  Checkpointable &operator= (Checkpointable &&) = delete;
   virtual
   ~Checkpointable ();
 

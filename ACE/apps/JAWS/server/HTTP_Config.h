@@ -65,10 +65,10 @@ public:
 private:
   // = Accesors that can set the data
 
-  const char *document_root (const char *dr_string);
-  const char *cgi_path (const char *cp_string);
-  const char *user_dir (const char *ud_string);
-  const char *dir_index (const char *di_string);
+  char const *document_root (char const *dr_string);
+  char const *cgi_path (char const *cp_string);
+  char const *user_dir (char const *ud_string);
+  char const *dir_index (char const *di_string);
 
   int proxy_flag (int pf);
 

@@ -133,7 +133,7 @@ public:
   TAO_Support_Attributes& operator= (TAO_Support_Attributes const&) = delete;
   TAO_Support_Attributes (TAO_Support_Attributes&&) = delete;
   TAO_Support_Attributes& operator= (TAO_Support_Attributes&&) = delete;
-  TAO_Support_Attributes (const TAO_Support_Attributes_i& attrs);
+  TAO_Support_Attributes (TAO_Support_Attributes_i const& attrs);
 
   // = CosTrading::SupportAttributes methods.
 
@@ -157,7 +157,7 @@ public:
   TAO_Import_Attributes& operator= (TAO_Import_Attributes const&) = delete;
   TAO_Import_Attributes (TAO_Import_Attributes&&) = delete;
   TAO_Import_Attributes& operator= (TAO_Import_Attributes&&) = delete;
-  TAO_Import_Attributes (const TAO_Import_Attributes_i& attrs);
+  TAO_Import_Attributes (TAO_Import_Attributes_i const& attrs);
 
   // = CosTrading::ImportAttributes methods.
 
@@ -201,13 +201,13 @@ public:
   TAO_Link_Attributes& operator= (TAO_Link_Attributes const&) = delete;
   TAO_Link_Attributes (TAO_Link_Attributes&&) = delete;
   TAO_Link_Attributes& operator= (TAO_Link_Attributes&&) = delete;
-  TAO_Link_Attributes (const TAO_Link_Attributes_i& attrs);
+  TAO_Link_Attributes (TAO_Link_Attributes_i const& attrs);
 
   // = CosTrading::LinkAttributes methods
   CosTrading::FollowOption max_link_follow_policy () override;
 
 private:
-  const TAO_Link_Attributes_i& attrs_;
+  TAO_Link_Attributes_i const& attrs_;
 };
 
   // TAO_Sequence_Extracter

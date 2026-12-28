@@ -3,8 +3,8 @@
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 
-const ACE_TCHAR *ior_output_file {};
-const ACE_TCHAR *corbaloc_arg = ACE_TEXT("corbaloc:iiop:1.0@localhost:12000/ObjectName");
+ACE_TCHAR const *ior_output_file {};
+ACE_TCHAR const *corbaloc_arg = ACE_TEXT("corbaloc:iiop:1.0@localhost:12000/ObjectName");
 int niterations = 5;
 
 int nthreads = 4;

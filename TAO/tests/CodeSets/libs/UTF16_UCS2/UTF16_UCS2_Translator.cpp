@@ -24,7 +24,7 @@
 #include "ace/Log_Msg.h"
 
 using ACE_UTF16_T = ACE_CDR::UShort;
-static const size_t ACE_UTF16_CODEPOINT_SIZE = sizeof (ACE_UTF16_T);
+static size_t const ACE_UTF16_CODEPOINT_SIZE = sizeof (ACE_UTF16_T);
 
 /////////////////////////////
 // UTF16_UCS2_Translator implementation
@@ -151,7 +151,7 @@ UTF16_UCS2_Translator::read_wchar_array_i (ACE_InputCDR & cdr,
 {
   bool must_swap {};
   char *buf {};
-  static const size_t align = ACE_CDR::SHORT_ALIGN;
+  static size_t const align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf) == 0)
     {
       ACE_UTF16_T *sb = reinterpret_cast <ACE_UTF16_T *> (buf);
@@ -325,7 +325,7 @@ UTF16_UCS2_Translator::write_wchar_array_i (ACE_OutputCDR & cdr,
     return true;
   }
   char *buf {};
-  static const size_t align = ACE_CDR::SHORT_ALIGN;
+  static size_t const align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf)
       != 0)
     {
@@ -351,7 +351,7 @@ UTF16_UCS2_Translator::write_swapped_wchar_array_i (ACE_OutputCDR & cdr,
     return true;
   }
   char *buf {};
-  static const size_t align = ACE_CDR::SHORT_ALIGN;
+  static size_t const align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf)
       != 0)
     {

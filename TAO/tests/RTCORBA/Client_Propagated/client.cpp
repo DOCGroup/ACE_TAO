@@ -42,6 +42,8 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 class Task : public ACE_Task_Base
 {
 public:
+  Task &operator= (Task const &) = delete;
+  Task &operator= (Task &&) = delete;
   Task (ACE_Thread_Manager &thread_manager,
         CORBA::ORB_ptr orb, Client_Options const &options);
 

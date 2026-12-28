@@ -14,13 +14,13 @@
 // PriorityOrder, then we want to have exactly BATCH_SIZE events
 // with the highest priority so that we know we received the right ones.
 // We also need to be sure to send a multiple of the batch size.
-static const CORBA::Long BATCH_SIZE = 4;
+static CORBA::Long const BATCH_SIZE = 4;
 
-static const TimeBase::TimeT PACING = 20 * 1000 * 10000;
+static TimeBase::TimeT const PACING = 20 * 1000 * 10000;
 
 // This needs to be big enough to ensure that the supplier has sent
 // all the events.
-static const int FIRST_SLEEP_SECS = 1;
+static int const FIRST_SLEEP_SECS = 1;
 
 Notify_Sequence_Push_Consumer::Notify_Sequence_Push_Consumer (
                                             char const* name,

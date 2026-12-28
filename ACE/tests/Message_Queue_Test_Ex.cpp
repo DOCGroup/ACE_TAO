@@ -34,7 +34,7 @@ ACE_TCHAR const usage[] =
 using QUEUE = ACE_Message_Queue_Ex<User_Class, ACE_NULL_SYNCH>;
 
 static constexpr int MAX_MESSAGES = 10000;
-static const char test_message[] = "ACE_Message_Queue_Ex Test Message";
+static char const test_message[] = "ACE_Message_Queue_Ex Test Message";
 
 static int max_messages = MAX_MESSAGES;
 static int chain_limit = 4;
@@ -101,7 +101,7 @@ struct Send_Messages
   {
   }
 
-  int create_messages (const char test_message[])
+  int create_messages (char const test_message[])
   {
     int const limit = this->number_of_messages_ / this->chain_limit_;
     ACE_NEW_RETURN (this->send_block_,
@@ -133,7 +133,7 @@ struct Send_Messages
   ~Send_Messages ()
   {
     int j, i = 0;
-    int limit = this->number_of_messages_ / this->chain_limit_;
+    int const limit = this->number_of_messages_ / this->chain_limit_;
     for (; i < limit; ++i)
       {
         User_Class *&temp1 = this->send_block_[i];
@@ -182,7 +182,7 @@ struct Receive_Messages
 static int
 single_thread_performance_test ()
 {
-  const char test_message[] =
+  char const test_message[] =
     "ACE_Message_Queue_Ex Test Message";
   ACE_TCHAR const *message =
     ACE_TEXT ("ACE_Message_Queue_Ex<ACE_NULL_SYNCH>, single thread");

@@ -188,8 +188,8 @@ Test_ObjRef_Sequence::print_values ()
 }
 
 CORBA::Boolean
-Test_ObjRef_Sequence::compare (const Param_Test::Coffee_Mix &s1,
-                               const Param_Test::Coffee_Mix &s2)
+Test_ObjRef_Sequence::compare (Param_Test::Coffee_Mix const &s1,
+                               Param_Test::Coffee_Mix const &s2)
 {
   try
     {
@@ -241,7 +241,7 @@ Test_ObjRef_Sequence::compare (const Param_Test::Coffee_Mix &s1,
 }
 
 void
-Test_ObjRef_Sequence::print_sequence (const Param_Test::Coffee_Mix &s)
+Test_ObjRef_Sequence::print_sequence (Param_Test::Coffee_Mix const &s)
 {
   ACE_DEBUG ((LM_DEBUG,
               "maximum = %d\n"

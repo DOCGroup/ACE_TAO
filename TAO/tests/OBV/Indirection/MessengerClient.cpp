@@ -4,7 +4,7 @@
 
 const char* server_ior = "file://server.ior";
 using namespace demo::value::idl;
-const char* IOR = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+char const* IOR = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
 
 int ACE_TMAIN (int ac, ACE_TCHAR* av[]) {
   try {
@@ -70,7 +70,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[]) {
     }
 #endif
 
-    const CORBA::ULong sz = 50;
+    CORBA::ULong const sz = 50;
     ::demo::value::idl::ConfigValues configs (sz);
     configs.length (sz);
     for (CORBA::ULong i {}; i < sz; ++i)
@@ -86,7 +86,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[]) {
     }
 
     orb->destroy ();
-  } catch(const CORBA::Exception& e) {
+  } catch(CORBA::Exception const& e) {
     std::cerr << e << std::endl;
     return 1;
   }

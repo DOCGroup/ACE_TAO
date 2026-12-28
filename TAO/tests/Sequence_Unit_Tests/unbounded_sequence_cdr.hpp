@@ -24,7 +24,7 @@ namespace TAO
       }
       sequence tmp (new_length);
       tmp.length (new_length);
-      typename sequence::value_type * buffer = tmp.get_buffer();
+      typename sequence::value_type * const buffer = tmp.get_buffer ();
       for(CORBA::ULong i = 0; i < new_length; ++i) {
         if (!(strm >> buffer[i])) {
           return false;

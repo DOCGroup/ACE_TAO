@@ -34,7 +34,7 @@ public:
 
     while (iter.next (x))
       {
-        d = (const ACE_TCHAR *) *x;
+        d = (ACE_TCHAR const *) *x;
         if (ACE_OS::strcmp (d, s) == 0)
         {
           break;

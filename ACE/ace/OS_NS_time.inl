@@ -8,7 +8,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE char *
-ACE_OS::asctime (const struct tm *t)
+ACE_OS::asctime (struct tm const *t)
 {
   ACE_OS_TRACE ("ACE_OS::asctime");
 #if defined (ACE_LACKS_ASCTIME)
@@ -33,7 +33,7 @@ ACE_OS::clock_gettime (clockid_t clockid, struct timespec *ts)
 }
 
 ACE_INLINE int
-ACE_OS::clock_settime (clockid_t clockid, const struct timespec *ts)
+ACE_OS::clock_settime (clockid_t clockid, struct timespec const *ts)
 {
 #if defined (ACE_HAS_CLOCK_SETTIME)
 #  if defined (ACE_HAS_NONCONST_CLOCK_SETTIME)
@@ -49,7 +49,7 @@ ACE_OS::clock_settime (clockid_t clockid, const struct timespec *ts)
 }
 
 ACE_INLINE ACE_TCHAR *
-ACE_OS::ctime (const time_t *t)
+ACE_OS::ctime (time_t const *t)
 {
   ACE_OS_TRACE ("ACE_OS::ctime");
 #if defined (ACE_LACKS_CTIME)
@@ -84,41 +84,41 @@ ACE_OS::ctime (const time_t *t)
 
 #if defined (ACE_USES_ULONG_FOR_STAT_TIME)
 ACE_INLINE ACE_TCHAR *
-ACE_OS::ctime (const unsigned long *t)
+ACE_OS::ctime (unsigned long const *t)
 {
-  return ACE_OS::ctime (reinterpret_cast<const time_t *>(t));
+  return ACE_OS::ctime (reinterpret_cast<time_t const *>(t));
 }
 
 ACE_INLINE ACE_TCHAR *
-ACE_OS::ctime_r (const unsigned long *clock, ACE_TCHAR *buf, size_t buflen)
+ACE_OS::ctime_r (unsigned long const *clock, ACE_TCHAR *buf, size_t buflen)
 {
-  return ACE_OS::ctime_r (reinterpret_cast<const time_t *>(clock), buf, buflen);
+  return ACE_OS::ctime_r (reinterpret_cast<time_t const *>(clock), buf, buflen);
 }
 
 ACE_INLINE struct tm *
-ACE_OS::gmtime (const unsigned long *clock)
+ACE_OS::gmtime (unsigned long const *clock)
 {
-  return ACE_OS::gmtime (reinterpret_cast<const time_t *>(clock));
+  return ACE_OS::gmtime (reinterpret_cast<time_t const *>(clock));
 }
 
 ACE_INLINE struct tm *
-ACE_OS::gmtime_r (const unsigned long *clock,
+ACE_OS::gmtime_r (unsigned long const *clock,
                   struct tm *res)
 {
-  return ACE_OS::gmtime_r (reinterpret_cast<const time_t *>(clock), res);
+  return ACE_OS::gmtime_r (reinterpret_cast<time_t const *>(clock), res);
 }
 
 ACE_INLINE struct tm *
-ACE_OS::localtime (const unsigned long *clock)
+ACE_OS::localtime (unsigned long const *clock)
 {
-  return ACE_OS::localtime (reinterpret_cast<const time_t *>(clock));
+  return ACE_OS::localtime (reinterpret_cast<time_t const *>(clock));
 }
 
 ACE_INLINE struct tm *
-ACE_OS::localtime_r (const unsigned long *clock,
+ACE_OS::localtime_r (unsigned long const *clock,
                      struct tm *res)
 {
-  return ACE_OS::localtime_r (reinterpret_cast<const time_t *>(clock), res);
+  return ACE_OS::localtime_r (reinterpret_cast<time_t const *>(clock), res);
 }
 
 #endif
@@ -215,7 +215,7 @@ ACE_OS::gethrtime (ACE_HRTimer_Op const op)
 }
 
 ACE_INLINE struct tm *
-ACE_OS::gmtime (const time_t *t)
+ACE_OS::gmtime (time_t const *t)
 {
   ACE_OS_TRACE ("ACE_OS::gmtime");
 #if defined (ACE_LACKS_GMTIME)
@@ -227,7 +227,7 @@ ACE_OS::gmtime (const time_t *t)
 }
 
 ACE_INLINE struct tm *
-ACE_OS::gmtime_r (const time_t *t, struct tm *res)
+ACE_OS::gmtime_r (time_t const *t, struct tm *res)
 {
   ACE_OS_TRACE ("ACE_OS::gmtime_r");
 #if defined (ACE_HAS_REENTRANT_FUNCTIONS)
@@ -250,7 +250,7 @@ ACE_OS::gmtime_r (const time_t *t, struct tm *res)
 }
 
 ACE_INLINE struct tm *
-ACE_OS::localtime (const time_t *t)
+ACE_OS::localtime (time_t const *t)
 {
   ACE_OS_TRACE ("ACE_OS::localtime");
 #if defined (ACE_LACKS_LOCALTIME)
@@ -262,7 +262,7 @@ ACE_OS::localtime (const time_t *t)
 }
 
 ACE_INLINE int
-ACE_OS::nanosleep (const struct timespec *requested,
+ACE_OS::nanosleep (struct timespec const *requested,
                    struct timespec *remaining)
 {
   ACE_OS_TRACE ("ACE_OS::nanosleep");
@@ -283,7 +283,7 @@ ACE_OS::nanosleep (const struct timespec *requested,
 
 ACE_INLINE size_t
 ACE_OS::strftime (char *s, size_t maxsize, char const *format,
-                  const struct tm *timeptr)
+                  struct tm const *timeptr)
 {
 #if defined (ACE_LACKS_STRFTIME)
   ACE_UNUSED_ARG (s);

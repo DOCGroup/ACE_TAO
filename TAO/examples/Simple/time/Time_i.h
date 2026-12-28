@@ -21,6 +21,7 @@
 class Time_i: public POA_Time
 {
 public:
+  Time_i &operator= (Time_i const &) = delete;
   Time_i () = default;
   ~Time_i () override = default;
   Time_i (Time_i const &) = delete;
@@ -40,7 +41,6 @@ private:
   /// ORB pointer.
   CORBA::ORB_var orb_ {};
 
-  void operator= (const Time_i &);
 };
 
 #endif /* TIME_I_H */

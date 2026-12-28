@@ -15,7 +15,8 @@ cache_size (CORBA::ORB_ptr orb)
 static void
 run_for (CORBA::ORB_ptr orb, int seconds)
 {
-  const auto deadline = std::chrono::steady_clock::now () + std::chrono::seconds (seconds);
+  std::chrono::steady_clock::time_point const deadline =
+    std::chrono::steady_clock::now () + std::chrono::seconds (seconds);
   while (std::chrono::steady_clock::now () < deadline)
     {
       ACE_Time_Value slice (0, 50000);
@@ -40,7 +41,8 @@ expect_cache (CORBA::ORB_ptr orb, size_t expected)
 static bool
 wait_for_idle_close (CORBA::ORB_ptr orb, int seconds)
 {
-  const auto deadline = std::chrono::steady_clock::now () + std::chrono::seconds (seconds);
+  std::chrono::steady_clock::time_point const deadline =
+    std::chrono::steady_clock::now () + std::chrono::seconds (seconds);
   while (cache_size (orb) != 0 && std::chrono::steady_clock::now () < deadline)
     {
       ACE_Time_Value slice (0, 50000);

@@ -193,7 +193,7 @@ TAO_SHMIOP_Profile::parse_string_i (char const *string)
 
   this->endpoint_.host_ = tmp._retn ();
 
-  ACE_INET_Addr host_addr;
+  ACE_INET_Addr const host_addr;
 
   if (std::strcmp (this->endpoint_.host_.in (), "") == 0)
     {

@@ -90,7 +90,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           ACE_DEBUG ((LM_INFO, "(%P|%t) - sent deferred\n"));
         }
-        catch (const CORBA::Exception&)
+        catch (CORBA::Exception const&)
         {
           ++exceptions;
         }

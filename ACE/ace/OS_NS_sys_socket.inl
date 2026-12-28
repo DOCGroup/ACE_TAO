@@ -631,7 +631,7 @@ ACE_OS::send (ACE_HANDLE handle, char const *buf, size_t len, int flags)
 
 ACE_INLINE ssize_t
 ACE_OS::sendmsg (ACE_HANDLE handle,
-                 const struct msghdr *msg,
+                 struct msghdr const *msg,
                  int flags)
 {
   ACE_OS_TRACE ("ACE_OS::sendmsg");
@@ -680,7 +680,7 @@ ACE_OS::sendto (ACE_HANDLE handle,
                 char const *buf,
                 size_t len,
                 int flags,
-                const struct sockaddr *addr,
+                struct sockaddr const *addr,
                 int addrlen)
 {
   ACE_OS_TRACE ("ACE_OS::sendto");
@@ -729,11 +729,11 @@ ACE_OS::sendto (ACE_HANDLE handle,
 
 ACE_INLINE ssize_t
 ACE_OS::sendto (ACE_HANDLE handle,
-                const iovec *buffers,
+                iovec const *buffers,
                 int buffer_count,
                 size_t &number_of_bytes_sent,
                 int flags,
-                const struct sockaddr *addr,
+                struct sockaddr const *addr,
                 int addrlen,
                 ACE_OVERLAPPED *overlapped,
                 ACE_OVERLAPPED_COMPLETION_FUNC func)
@@ -783,7 +783,7 @@ ACE_OS::sendto (ACE_HANDLE handle,
 
 ACE_INLINE ssize_t
 ACE_OS::sendv (ACE_HANDLE handle,
-               const iovec *buffers,
+               iovec const *buffers,
                int n)
 {
 #if defined (ACE_HAS_WINSOCK2)

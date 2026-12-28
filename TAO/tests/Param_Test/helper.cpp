@@ -82,7 +82,7 @@ Generator::gen_wstring (int max_length)
   return buf;
 }
 
-const Param_Test::Fixed_Struct
+Param_Test::Fixed_Struct const
 Generator::gen_fixed_struct ()
 {
   this->fixed_struct_.l = ACE_OS::rand ();
@@ -95,7 +95,7 @@ Generator::gen_fixed_struct ()
   return this->fixed_struct_;
 }
 
-const Param_Test::Step
+Param_Test::Step const
 Generator::gen_step ()
 {
   this->step_.name.id = this->gen_string ();

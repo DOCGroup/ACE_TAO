@@ -161,7 +161,7 @@ Server_Request_Interceptor::send_exception (
         {
           CORBA::Any_var exception;
           CORBA::TypeCode_var tc;
-          const char *id = 0;
+          char const *id = 0;
 
           switch (scenario)
             {

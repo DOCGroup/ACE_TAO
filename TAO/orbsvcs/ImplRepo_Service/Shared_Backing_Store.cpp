@@ -36,7 +36,7 @@ namespace {
     }
 
     Lockable_File (ACE_TString const &file,
-                   const int flags,
+                   int const flags,
                    bool unlink_in_destructor = false)
       : file_lock_ (),
         file_(nullptr),
@@ -71,7 +71,7 @@ namespace {
     }
 
     FILE* get_file (ACE_TString const& file,
-                    const int flags,
+                    int const flags,
                     bool unlink_in_destructor = false)
     {
       init_fl (file, flags, unlink_in_destructor);
@@ -80,7 +80,7 @@ namespace {
 
   private:
     void init_fl (ACE_TString const& file,
-                  const int flags,
+                  int const flags,
                   bool unlink_in_destructor = false)
     {
       release ();
@@ -176,8 +176,8 @@ namespace {
   }; // class Lockable_File
 
   void
-  create_uid (const Options::ImrType repo_type,
-              const unsigned int repo_id,
+  create_uid (Options::ImrType const repo_type,
+              unsigned int const repo_id,
               Shared_Backing_Store::UniqueId &id)
   {
     id.repo_id = repo_id;
@@ -210,7 +210,7 @@ namespace {
   }
 } // End anonymous namespace
 
-Shared_Backing_Store::Shared_Backing_Store(const Options& opts,
+Shared_Backing_Store::Shared_Backing_Store(Options const& opts,
                                            CORBA::ORB_ptr orb,
                                            ImR_Locator_i *loc_impl)
 : XML_Backing_Store (opts, orb, true),
@@ -254,7 +254,7 @@ Shared_Backing_Store::shutdown ()
 void
 Shared_Backing_Store::bind_unique_id (ACE_CString const& key,
                                       UniqueIdMap& unique_ids,
-                                      const UniqueId& uid)
+                                      UniqueId const& uid)
 {
   unique_ids.bind (key, uid);
 }
@@ -266,7 +266,7 @@ Shared_Backing_Store::find_unique_id (ACE_CString const& key,
 {
   if (unique_ids.find (key, uid) != 0)
     {
-      const unsigned int repo_id = this->repo_id_++;
+      unsigned int const repo_id = this->repo_id_++;
       ::create_uid (this->imr_type_, repo_id, uid);
       this->bind_unique_id (key, unique_ids, uid);
     }
@@ -316,7 +316,7 @@ Shared_Backing_Store::update_unique_id (ACE_CString const &key,
 
 void
 Shared_Backing_Store::verify_unique_id (ACE_CString const& key,
-                                        const XML_Backing_Store::NameValues& extra_params,
+                                        XML_Backing_Store::NameValues const& extra_params,
                                         UniqueIdMap& unique_ids)
   {
     size_t const size = extra_params.size();
@@ -396,12 +396,12 @@ Shared_Backing_Store::persistent_remove (ACE_CString const& name,
 }
 
 int
-Shared_Backing_Store::persistent_update (const Server_Info_Ptr& info, bool add)
+Shared_Backing_Store::persistent_update (Server_Info_Ptr const& info, bool add)
 {
   Lockable_File listing_lf;
   if (add)
     {
-      const int err = this->persist_listings (listing_lf);
+      int const err = this->persist_listings (listing_lf);
       if (err != 0)
         {
           return err;
@@ -469,12 +469,12 @@ Shared_Backing_Store::persistent_update (const Server_Info_Ptr& info, bool add)
 }
 
 int
-Shared_Backing_Store::persistent_update(const Activator_Info_Ptr& info, bool add)
+Shared_Backing_Store::persistent_update(Activator_Info_Ptr const& info, bool add)
 {
   Lockable_File listing_lf;
   if (add)
     {
-      const int err = this->persist_listings (listing_lf);
+      int const err = this->persist_listings (listing_lf);
       if (err != 0)
         {
           return err;
@@ -613,7 +613,7 @@ Shared_Backing_Store::init_repo(PortableServer::POA_ptr)
       !this->replicator_.peer_available ())
     {
       Lockable_File listing_lf;
-      const XMLHandler_Ptr listings = get_listings(listing_lf, false);
+      XMLHandler_Ptr const listings = get_listings(listing_lf, false);
       if (listings.null())
         {
           if (this->opts_.debug() > 9)
@@ -661,7 +661,7 @@ int
 Shared_Backing_Store::persistent_load (bool only_changes)
 {
   Lockable_File listing_lf;
-  const XMLHandler_Ptr listings = this->get_listings (listing_lf, only_changes);
+  XMLHandler_Ptr const listings = this->get_listings (listing_lf, only_changes);
   if (listings.null())
     {
       // failed to retrieve listings
@@ -794,7 +794,7 @@ Shared_Backing_Store::write_listing (FILE* list)
   Locator_Repository::SIMap::CONST_ITERATOR siit (this->servers ());
   for (; siit.next (sientry); siit.advance() )
     {
-      const Server_Info_Ptr& info = sientry->int_id_;
+      Server_Info_Ptr const& info = sientry->int_id_;
 
       this->find_unique_id (sientry->ext_id_, this->server_uids_, uid);
       ACE_TString listing_name = ACEXML_escape_string (ACE_TEXT_CHAR_TO_TCHAR (info->key_name_.c_str ()));
@@ -917,7 +917,7 @@ Shared_Backing_Store::locator_service_ior (char const *peer_ior) const
 void
 Shared_Backing_Store::load_server (Server_Info *info,
                                    bool server_started,
-                                   const NameValues& extra_params)
+                                   NameValues const& extra_params)
 {
   if (this->opts_.debug() > 4)
     {
@@ -976,7 +976,7 @@ void
 Shared_Backing_Store::load_activator (ACE_CString const& activator_name,
                                       long token,
                                       ACE_CString const& ior,
-                                      const NameValues& extra_params)
+                                      NameValues const& extra_params)
 {
   // use this to make sure an unique id entry is created
   this->verify_unique_id (activator_name,
@@ -993,7 +993,7 @@ Shared_Backing_Store::notify_remote_access (char const *id, ImplementationReposi
 
 void
 Shared_Backing_Store::updates_available
-(const ImplementationRepository::UpdateInfoSeq& info, bool seq_gap)
+(ImplementationRepository::UpdateInfoSeq const& info, bool seq_gap)
 {
   //  ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->sync_lock_);
   CORBA::Long len = this->updates_.length ();
@@ -1145,15 +1145,15 @@ Shared_Backing_Store::gen_ior (char*& ft_imr_ior)
     {
       combined_ior = locator_service_ior(ft_imr_ior);
     }
-  catch (const TAO_IOP::Invalid_IOR& )
+  catch (TAO_IOP::Invalid_IOR const& )
     {
       reason = "invalid ior";
     }
-  catch (const TAO_IOP::EmptyProfileList& )
+  catch (TAO_IOP::EmptyProfileList const& )
     {
       reason = "no profiles";
     }
-  catch (const TAO_IOP::Duplicate& )
+  catch (TAO_IOP::Duplicate const& )
     {
       reason = "duplicate profile";
     }
@@ -1202,8 +1202,8 @@ Shared_Backing_Store::LocatorListings_XMLHandler::LocatorListings_XMLHandler(
 
 Shared_Backing_Store::LocatorListings_XMLHandler::LocatorListings_XMLHandler(
   ACE_TString const& dir,
-  const Locator_Repository::SIMap& servers,
-  const Locator_Repository::AIMap& activators)
+  Locator_Repository::SIMap const& servers,
+  Locator_Repository::AIMap const& activators)
 : dir_(dir),
   only_changes_(true)
 {
@@ -1224,9 +1224,9 @@ Shared_Backing_Store::LocatorListings_XMLHandler::LocatorListings_XMLHandler(
 
 void
 Shared_Backing_Store::LocatorListings_XMLHandler::startElement (
-  const ACEXML_Char* ,
-  const ACEXML_Char* ,
-  const ACEXML_Char* qName,
+  ACEXML_Char const* ,
+  ACEXML_Char const* ,
+  ACEXML_Char const* qName,
   ACEXML_Attributes* attrs)
 {
   bool const server =
@@ -1266,9 +1266,9 @@ Shared_Backing_Store::LocatorListings_XMLHandler::startElement (
 
 void
 Shared_Backing_Store::LocatorListings_XMLHandler::endElement (
-  const ACEXML_Char* ,
-  const ACEXML_Char* ,
-  const ACEXML_Char* )
+  ACEXML_Char const* ,
+  ACEXML_Char const* ,
+  ACEXML_Char const* )
 {
 }
 

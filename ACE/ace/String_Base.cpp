@@ -546,7 +546,7 @@ int ACE_String_Base_Iterator <ACE_CHAR_T>::advance ()
 template <class ACE_CHAR_T>
 const ACE_String_Base_Iterator <ACE_CHAR_T> &
 ACE_String_Base_Iterator <ACE_CHAR_T>::
-operator = (const ACE_String_Base_Iterator <ACE_CHAR_T> & rhs)
+operator = (ACE_String_Base_Iterator <ACE_CHAR_T> const & rhs)
 {
   ACE_TRACE ("ACE_String_Base_Iterator<ACE_CHAR_T>::operator =");
 
@@ -596,7 +596,7 @@ int ACE_String_Base_Const_Iterator <ACE_CHAR_T>::advance ()
 template <class ACE_CHAR_T>
 const ACE_String_Base_Const_Iterator <ACE_CHAR_T> &
 ACE_String_Base_Const_Iterator <ACE_CHAR_T>::
-operator = (const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & rhs)
+operator = (ACE_String_Base_Const_Iterator <ACE_CHAR_T> const & rhs)
 {
   ACE_TRACE ("ACE_String_Base_Const_Iterator<ACE_CHAR_T>::operator =");
 
@@ -655,7 +655,7 @@ operator+ (ACE_String_Base<ACE_CHAR_T> const &s, ACE_CHAR_T const *t)
 
 template <class ACE_CHAR_T> ACE_String_Base<ACE_CHAR_T>
 operator + (ACE_String_Base<ACE_CHAR_T> const &t,
-            const ACE_CHAR_T c)
+            ACE_CHAR_T const c)
 {
   ACE_String_Base<ACE_CHAR_T> temp (t.length () + 1);
   temp += t;
@@ -664,7 +664,7 @@ operator + (ACE_String_Base<ACE_CHAR_T> const &t,
 }
 
 template <class ACE_CHAR_T> ACE_String_Base<ACE_CHAR_T>
-operator + (const ACE_CHAR_T c,
+operator + (ACE_CHAR_T const c,
             ACE_String_Base<ACE_CHAR_T> const &t)
 {
   ACE_String_Base<ACE_CHAR_T> temp (t.length () + 1);
@@ -695,7 +695,7 @@ ACE_String_Base<ACE_CHAR_T>::operator+= (ACE_String_Base<ACE_CHAR_T> const &s)
 
 template <class ACE_CHAR_T>
 ACE_String_Base<ACE_CHAR_T> &
-ACE_String_Base<ACE_CHAR_T>::operator+= (const ACE_CHAR_T c)
+ACE_String_Base<ACE_CHAR_T>::operator+= (ACE_CHAR_T const c)
 {
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::operator+=(const ACE_CHAR_T)");
   size_type const slen = 1;

@@ -18,6 +18,8 @@ template <class TYPE>
 class Hash_Token
 {
 public:
+  Hash_Token &operator= (Hash_Token const &) = delete;
+  Hash_Token &operator= (Hash_Token &&) = delete;
   // This constructor is required by ACE_Locked_Free_List::alloc.
   Hash_Token () :
     act_ (nullptr),

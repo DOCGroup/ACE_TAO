@@ -224,7 +224,7 @@ run_main (int, ACE_TCHAR *[])
     char const single_character = 'z';
     ACE_CString const single_character_string (single_character);
 
-    ACE_CString empty_string;
+    ACE_CString const empty_string;
     ACE_CString const zero_size_string (s1.c_str (), 0, nullptr, true);
 
     if (ACE_CString::npos == 0)
@@ -551,7 +551,7 @@ run_main (int, ACE_TCHAR *[])
     ACE_WCHAR_T const single_character = 'z';
     ACE_NS_WString const single_character_string (single_character);
 
-    ACE_NS_WString empty_string;
+    ACE_NS_WString const empty_string;
     ACE_NS_WString const zero_size_string (s1.c_str (), 0, nullptr);
 
     // Not equal comparisons. Error if they are equal

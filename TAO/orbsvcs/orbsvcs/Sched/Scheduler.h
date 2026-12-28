@@ -33,7 +33,7 @@
 class TAO_RTSched_Export ACE_Scheduler
 {
 public:
-  ACE_Scheduler (const ACE_Scheduler &) = delete;
+  ACE_Scheduler (ACE_Scheduler const &) = delete;
   ACE_Scheduler (ACE_Scheduler &&) = delete;
   ACE_Scheduler &operator= (ACE_Scheduler const &) = delete;
   ACE_Scheduler &operator= (ACE_Scheduler &&) = delete;
@@ -55,7 +55,7 @@ public:
   /// Objects are named by unique strings.
   using Object_Name = char const *;
 
-  static const mode_t CURRENT_MODE;
+  static mode_t const CURRENT_MODE;
 
   enum status_t {
     // The following are used both by the runtime Scheduler and during
@@ -92,7 +92,7 @@ public:
 
   // = Utility function for outputting the textual representation of a
   //   status_t value to a FILE.
-  static void output (FILE *, const status_t);
+  static void output (FILE *, status_t const);
 
   /// Initialize the scheduler.
   /**
@@ -115,8 +115,8 @@ public:
    * uses the priorities that were linked in to the executable, after
    * converting them to platform-specific values.
    */
-  virtual void init (const int minimum_priority,
-                     const int maximum_priority,
+  virtual void init (int const minimum_priority,
+                     int const maximum_priority,
                      char const *runtime_filename = nullptr,
                      char const *rt_info_filename = nullptr,
                      char const *timeline_filename = nullptr) = 0;
@@ -134,7 +134,7 @@ public:
    * be 0.
    */
   virtual status_t register_task (RT_Info *[],
-                                  const u_int number_of_modes,
+                                  u_int const number_of_modes,
                                   handle_t &handle) = 0;
 
   /**
@@ -182,11 +182,11 @@ public:
    * are part of the scheduling service implementation interface, but may be
    * ignored by some implementations and used by others.
    */
-  virtual int priority (const handle_t handle,
+  virtual int priority (handle_t const handle,
                         OS_Thread_Priority &priority,
                         Sub_Priority &subpriority,
                         Preemption_Priority &preemption_prio,
-                        const mode_t = CURRENT_MODE) const = 0;
+                        mode_t const = CURRENT_MODE) const = 0;
 
   /// Access the platform-independent priority value of the lowest-priority
   /// thread.
@@ -207,7 +207,7 @@ public:
   mode_t mode () const { return mode_; }
 
   /// Set the current mode.
-  void mode (const mode_t mode) { mode_ = mode; }
+  void mode (mode_t const mode) { mode_ = mode; }
 
   /// Access the current scheduler status.
   status_t status () const { return status_; }
@@ -220,7 +220,7 @@ public:
   /// Set the scheduler output (debugging) level.
   /// the only supported levels are 0 (quiet), 1 (verbose) and 2
   /// (debug)
-  void output_level (const u_int level) { output_level_ = level; }
+  void output_level (u_int const level) { output_level_ = level; }
 
   static int add_dependency (RT_Info *rt_info, Dependency_Info const &d);
 
@@ -239,20 +239,20 @@ protected:
   ACE_Scheduler ();
 
   // = Set the minimum priority value.
-  void minimum_priority_queue (const u_int minimum_priority_queue_number)
+  void minimum_priority_queue (u_int const minimum_priority_queue_number)
     { minimum_priority_queue_ = minimum_priority_queue_number; }
 
   /// Set the number of modes.
-  void modes (const u_int modes) { modes_ = modes; }
+  void modes (u_int const modes) { modes_ = modes; }
 
   /// Set the number of tasks.
-  void tasks (const u_int tasks) { tasks_ = tasks; }
+  void tasks (u_int const tasks) { tasks_ = tasks; }
 
   /// Set the number of threads.
-  void threads (const u_int threads) { threads_ = threads; }
+  void threads (u_int const threads) { threads_ = threads; }
 
   /// Set the current scheduler status.
-  void status (const status_t new_status) { status_ = new_status; }
+  void status (status_t const new_status) { status_ = new_status; }
 
 private:
   using EXT = ACE_CString;

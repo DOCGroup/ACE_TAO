@@ -46,6 +46,7 @@ namespace CORBA
 class TAO_Export TAO_Policy_Validator
 {
 public:
+  TAO_Policy_Validator &operator= (TAO_Policy_Validator const &) = delete;
   TAO_Policy_Validator () = delete;
   TAO_Policy_Validator (TAO_Policy_Validator &&) = delete;
   TAO_Policy_Validator &operator= (TAO_Policy_Validator &&) = delete;
@@ -96,7 +97,6 @@ protected:
   TAO_ORB_Core &orb_core_;
 
 private:
-  void operator= (TAO_Policy_Validator const &);
   TAO_Policy_Validator (TAO_Policy_Validator const &);
 
 private:

@@ -22,7 +22,7 @@ using SEND_HANDLER_CMD = ACE_Command_Callback<Send_Handler, Send_Handler::ACTION
 
 Text_Input_Device_Wrapper::Text_Input_Device_Wrapper (ACE_Thread_Manager *input_task_mgr,
                                                       size_t read_length,
-                                                      const char* text,
+                                                      char const* text,
                                                       int logging)
   : Input_Device_Wrapper_Base (input_task_mgr),
     read_length_ (read_length),

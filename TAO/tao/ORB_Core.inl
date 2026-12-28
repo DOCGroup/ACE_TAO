@@ -354,7 +354,7 @@ TAO_ORB_Core::orbid () const
 }
 
 ACE_INLINE void
-TAO_ORB_Core::implrepo_service (const CORBA::Object_ptr ir)
+TAO_ORB_Core::implrepo_service (CORBA::Object_ptr const ir)
 {
   this->implrepo_service_ = ir;
 }
@@ -642,7 +642,7 @@ TAO_ORB_Core::serverrequestinterceptor_adapter ()
 /// both parameters must provide group attributes.
 ACE_INLINE  CORBA::Boolean
 TAO_ORB_Core::is_permanent_forward_condition
-(const CORBA::Object_ptr obj,
+(CORBA::Object_ptr const obj,
  TAO_Service_Context const &service_context)
 {
   TAO_Service_Callbacks const *service_callback =

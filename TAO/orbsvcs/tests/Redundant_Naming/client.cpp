@@ -222,7 +222,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       next_context = deep_context;
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (ACE_TEXT ("Unable to create deep context"));
     return -1;
@@ -243,7 +243,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       wide_context = root_context_1->bind_new_context (wide);
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (ACE_TEXT ("Unable to create wide context"));
     return -1;
@@ -299,7 +299,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     result_object->destroy();
     root_context_1->unbind (deep);
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (ACE_TEXT ("Unable to delete objects"));
     return -1;

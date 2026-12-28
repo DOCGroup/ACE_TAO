@@ -45,7 +45,7 @@ using REVERSE_ITERATOR = ACE_Message_Queue_Reverse_Iterator<ACE_NULL_SYNCH>;
 static constexpr int MESSAGE_FACTOR = 100000;
 static constexpr int MAX_MESSAGES = 10000;
 static constexpr int MAX_MESSAGE_SIZE = 32;
-static const char test_message[] = "ACE_Message_Queue Test Message";
+static char const test_message[] = "ACE_Message_Queue Test Message";
 
 static int max_messages = MAX_MESSAGES;
 
@@ -314,7 +314,7 @@ counting_test ()
 static int
 iterator_test ()
 {
-  const int ITERATIONS = 5;
+  int const ITERATIONS = 5;
   ACE_TCHAR buffer[ITERATIONS][BUFSIZ];
   // Use queue size from of 32 Kb (more if using wide-char), instead of the
   // default of 16 Kb (defined by ACE_Message_Queue_Base::DEFAULT_HWM),
@@ -512,7 +512,7 @@ chained_block_test ()
 static int
 single_thread_performance_test (int queue_type = 0)
 {
-  const char test_message[] =
+  char const test_message[] =
     "ACE_Message_Queue Test Message";
   ACE_TCHAR const *message =
     ACE_TEXT ("ACE_Message_Queue<ACE_NULL_SYNCH>, single thread");
@@ -851,9 +851,9 @@ timeout_test ()
 static int
 prio_test ()
 {
-  const char S1[] = "first";
-  const char S2[] = "second";
-  const int PRIORITY = 50;
+  char const S1[] = "first";
+  char const S2[] = "second";
+  int const PRIORITY = 50;
   QUEUE mq;
   int status;
 

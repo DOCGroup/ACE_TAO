@@ -60,6 +60,8 @@ private:
 class Sender_StreamEndPoint : public TAO_Client_StreamEndPoint
 {
 public:
+  Sender_StreamEndPoint &operator= (Sender_StreamEndPoint const &) = delete;
+  Sender_StreamEndPoint &operator= (Sender_StreamEndPoint &&) = delete;
   /// Create the application callback and return its handle to
   /// AVStreams for further application callbacks.
   int get_callback (char const *flowname,

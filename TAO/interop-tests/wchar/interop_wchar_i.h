@@ -50,7 +50,7 @@ public:
 
   CORBA::WChar *wstring_from_server (CORBA::Short key) override;
 
-  virtual CORBA::Boolean warray_to_server (const interop::warray test,
+  virtual CORBA::Boolean warray_to_server (interop::warray const test,
                                            CORBA::Short key);
 
   interop::warray_slice *warray_from_server (CORBA::Short key) override;

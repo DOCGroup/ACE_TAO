@@ -69,6 +69,8 @@ namespace ACE_RMCast
   struct Profile
   {
   public:
+    Profile (Profile const &) = default;
+    Profile& operator= (Profile&&) = delete;
     Profile& operator= (Profile const&) = delete;
     class Header
     {
@@ -235,6 +237,7 @@ namespace ACE_RMCast
     using Profiles = ACE_Hash_Map_Manager<u16, Profile_ptr, ACE_Null_Mutex>;
 
   public:
+    Message& operator= (Message const&) = delete;
     Message ()
         : profiles_ (4)
     {
@@ -261,10 +264,6 @@ namespace ACE_RMCast
         profiles_.bind ((*i).ext_id_, (*i).int_id_);
       }
     }
-
-  private:
-    Message&
-    operator= (Message const&);
 
   public:
     bool

@@ -12,7 +12,7 @@
 static constexpr char NOTIFY_FACTORY_NAME[] = "NotifyEventChannelFactory";
 static constexpr char NAMING_SERVICE_NAME[] = "NameService";
 
-static const size_t minus_one = static_cast<size_t>(-1);
+static size_t const minus_one = static_cast<size_t>(-1);
 
 ///////////////////////////
 // StructuredPushConsumer_i

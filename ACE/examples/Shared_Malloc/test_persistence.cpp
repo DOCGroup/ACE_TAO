@@ -186,15 +186,15 @@ public:
   }
 
 private:
-  int insert_employee (const char *name,
+  int insert_employee (char const *name,
                        u_long id);
-  int find_employee (const char *name);
+  int find_employee (char const *name);
   int list_employees ();
-  int delete_employee (const char *name);
+  int delete_employee (char const *name);
 };
 
 int
-GUI_Handler::insert_employee (const char *name,
+GUI_Handler::insert_employee (char const *name,
                               u_long id)
 {
   if (find_employee (name) == 0)
@@ -221,7 +221,7 @@ GUI_Handler::insert_employee (const char *name,
 }
 
 int
-GUI_Handler::find_employee (const char *name)
+GUI_Handler::find_employee (char const *name)
 {
   void *temp {};
 
@@ -285,7 +285,7 @@ GUI_Handler::list_employees ()
 }
 
 int
-GUI_Handler::delete_employee (const char *name)
+GUI_Handler::delete_employee (char const *name)
 {
   void *temp {};
 

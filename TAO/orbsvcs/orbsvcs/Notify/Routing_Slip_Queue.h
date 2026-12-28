@@ -43,6 +43,7 @@ namespace TAO_Notify
     using Guard = ACE_Guard<TAO_SYNCH_MUTEX>;
 // FUZZ: enable check_for_ACE_Guard
   public:
+    Routing_Slip_Queue &operator= (Routing_Slip_Queue const &) = delete;
     /**
      * \brief Construct setting "allowed".
      * \param allowed the number of Routing_Slips that can be handled
@@ -71,8 +72,7 @@ namespace TAO_Notify
     bool dispatch_one (Guard & guard);
 
   private:
-    Routing_Slip_Queue (const Routing_Slip_Queue & rhs);
-    Routing_Slip_Queue & operator = (const Routing_Slip_Queue & rhs);
+    Routing_Slip_Queue (Routing_Slip_Queue const & rhs);
   private:
     // configuration setting
     size_t allowed_;

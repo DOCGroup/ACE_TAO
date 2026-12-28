@@ -26,6 +26,8 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class HTTP_Request
 {
 public:
+  HTTP_Request &operator= (HTTP_Request const &) = delete;
+  HTTP_Request &operator= (HTTP_Request &&) = delete;
   /// Default construction.
   HTTP_Request ();
 

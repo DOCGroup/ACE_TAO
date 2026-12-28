@@ -10,14 +10,14 @@
 #include "ace/OS_NS_stdio.h"
 
 // The file to save the persistent state to.
-const ACE_TCHAR NESTEA_DATA_FILENAME[] = ACE_TEXT("nestea.dat");
+ACE_TCHAR const NESTEA_DATA_FILENAME[] = ACE_TEXT("nestea.dat");
 
 // The server name of the Nestea Server
 constexpr char SERVER_NAME[] = "nestea_server";
 
-const int SELF_DESTRUCT_SECS = 8; // Must coordinate with run_test.pl
+int const SELF_DESTRUCT_SECS = 8; // Must coordinate with run_test.pl
 
-Nestea_Server_i::Nestea_Server_i (const char * /*filename*/)
+Nestea_Server_i::Nestea_Server_i (char const * /*filename*/)
   : argc_ (0),
     argv_ (0),
     orb_ (),

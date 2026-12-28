@@ -15,7 +15,7 @@ run_main (int, ACE_TCHAR *[])
 
   int error {};
 
-  ACE_Date_Time dt;
+  ACE_Date_Time const dt;
 
   long const month   = dt.month ();
   long const day     = dt.day ();

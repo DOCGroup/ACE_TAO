@@ -8,7 +8,7 @@
 
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("obj.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT("obj.ior");
 
 CORBA::Float reject_threshold {};
 CORBA::Float critical_threshold {};

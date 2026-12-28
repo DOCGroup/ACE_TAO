@@ -188,7 +188,7 @@ ACE_SOCK_SEQPACK_Association::get_local_addrs (ACE_INET_Addr *addrs, size_t &siz
 
   /* Copy each sockaddr_in to the address structure of an ACE_Addr from
      the passed-in array */
-  const int addrlen (static_cast<int> (sizeof (sockaddr_in)));
+  int const addrlen (static_cast<int> (sizeof (sockaddr_in)));
   for (int i {}; i < name_size; ++i)
     {
       addrs[i].set_addr (&(addr_structs[i]), addrlen);
@@ -329,7 +329,7 @@ ACE_SOCK_SEQPACK_Association::get_remote_addrs (ACE_INET_Addr *addrs, size_t &si
 
   /* Copy each sockaddr_in to the address structure of an ACE_Addr from
      the passed-in array */
-  const int addrlen (static_cast<int> (sizeof (sockaddr_in)));
+  int const addrlen (static_cast<int> (sizeof (sockaddr_in)));
   for (int i {}; i < name_size; ++i)
     {
       addrs[i].set_addr (&(addr_structs[i]), addrlen);

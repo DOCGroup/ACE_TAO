@@ -12,23 +12,23 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // default arguments to pass to use for the ORB
-const char TAO_SFP_Base::TAO_SFP_ORB_ARGUMENTS[] = "-ORBObjRefStyle URL";
+char const TAO_SFP_Base::TAO_SFP_ORB_ARGUMENTS[] = "-ORBObjRefStyle URL";
 
 // SFP magic numbers
-const char TAO_SFP_Base::TAO_SFP_MAGIC_NUMBER[] = "=SFP";
-const char TAO_SFP_Base::TAO_SFP_FRAGMENT_MAGIC_NUMBER[] = "FRAG";
-const char TAO_SFP_Base::TAO_SFP_START_MAGIC_NUMBER[] = "=STA";
-const char TAO_SFP_Base::TAO_SFP_CREDIT_MAGIC_NUMBER[] = "=CRE";
-const char TAO_SFP_Base::TAO_SFP_STARTREPLY_MAGIC_NUMBER[] = "=STR";
+char const TAO_SFP_Base::TAO_SFP_MAGIC_NUMBER[] = "=SFP";
+char const TAO_SFP_Base::TAO_SFP_FRAGMENT_MAGIC_NUMBER[] = "FRAG";
+char const TAO_SFP_Base::TAO_SFP_START_MAGIC_NUMBER[] = "=STA";
+char const TAO_SFP_Base::TAO_SFP_CREDIT_MAGIC_NUMBER[] = "=CRE";
+char const TAO_SFP_Base::TAO_SFP_STARTREPLY_MAGIC_NUMBER[] = "=STR";
 
 // SFP version 1.0
-const unsigned char TAO_SFP_Base::TAO_SFP_MAJOR_VERSION = 1;
-const unsigned char TAO_SFP_Base::TAO_SFP_MINOR_VERSION = 0;
+unsigned char const TAO_SFP_Base::TAO_SFP_MAJOR_VERSION = 1;
+unsigned char const TAO_SFP_Base::TAO_SFP_MINOR_VERSION = 0;
 
 // lengths of various SFP headers
-const unsigned char TAO_SFP_Base::TAO_SFP_FRAME_HEADER_LEN = 12;
-const unsigned char TAO_SFP_Base::TAO_SFP_MESSAGE_SIZE_OFFSET = 8;
-const unsigned char TAO_SFP_Base::TAO_SFP_FRAGMENT_SIZE_OFFSET = 16;
+unsigned char const TAO_SFP_Base::TAO_SFP_FRAME_HEADER_LEN = 12;
+unsigned char const TAO_SFP_Base::TAO_SFP_MESSAGE_SIZE_OFFSET = 8;
+unsigned char const TAO_SFP_Base::TAO_SFP_FRAGMENT_SIZE_OFFSET = 16;
 
 u_int TAO_SFP_Base::frame_header_len;
 u_int TAO_SFP_Base::start_reply_len;

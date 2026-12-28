@@ -26,7 +26,7 @@
 
 #if !defined (ACE_LACKS_MKFIFO)
 
-static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
+static char const ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
 
 // This length is used for the "big buffer" send/receive.
 static constexpr size_t big_size = (BUFSIZ * 4);

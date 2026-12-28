@@ -28,6 +28,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Policy_Current_Impl
 {
 public:
+  TAO_Policy_Current_Impl &operator= (TAO_Policy_Current_Impl const &) = delete;
+  TAO_Policy_Current_Impl &operator= (TAO_Policy_Current_Impl &&) = delete;
   TAO_Policy_Current_Impl ();
 
   /// Obtain a single policy.

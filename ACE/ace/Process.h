@@ -144,7 +144,7 @@ public:
 
 #if defined (ACE_HAS_WCHAR)
   /// wchar_t version of working_directory
-  void working_directory (const wchar_t *wd);
+  void working_directory (wchar_t const *wd);
 #endif /* ACE_HAS_WCHAR */
 
 #ifndef ACE_LACKS_VA_FUNCTIONS
@@ -513,7 +513,7 @@ protected:
 class ACE_Export ACE_Process
 {
 public:
-  ACE_Process (const ACE_Process &) = delete;
+  ACE_Process (ACE_Process const &) = delete;
   ACE_Process &operator= (ACE_Process const &) = delete;
   ACE_Process (ACE_Process &&) = delete;
   ACE_Process &operator= (ACE_Process &&) = delete;

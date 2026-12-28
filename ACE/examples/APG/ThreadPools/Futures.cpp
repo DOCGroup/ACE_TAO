@@ -19,6 +19,8 @@
 class CompletionCallBack : public ACE_Future_Observer<ACE_CString *>
 {
 public:
+  CompletionCallBack &operator= (CompletionCallBack const &) = delete;
+  CompletionCallBack &operator= (CompletionCallBack &&) = delete;
   void update (ACE_Future<ACE_CString *> const &future) override
   {
     ACE_CString *result {};
@@ -34,6 +36,8 @@ public:
 class LongWork : public ACE_Method_Request
 {
 public:
+  LongWork &operator= (LongWork const &) = delete;
+  LongWork &operator= (LongWork &&) = delete;
   int call () override
   {
     ACE_TRACE ("LongWork::call");
@@ -69,6 +73,8 @@ private:
 class Exit : public ACE_Method_Request
 {
 public:
+  Exit &operator= (Exit const &) = delete;
+  Exit &operator= (Exit &&) = delete;
   int call () override
   {
     ACE_TRACE ("Exit::call");
@@ -81,6 +87,8 @@ class Worker;
 class IManager
 {
 public:
+  IManager &operator= (IManager const &) = delete;
+  IManager &operator= (IManager &&) = delete;
   virtual ~IManager () = default;
 
   virtual int return_to_work (Worker *worker) = 0;

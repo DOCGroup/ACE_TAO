@@ -157,7 +157,7 @@ Logging_Handler::open ()
                            ACE_TEXT ("(%P|%t) can't register with reactor\n")),
                           -1);
       else if (REACTOR::instance ()->schedule_timer
-               (this, (const void *) this,
+               (this, (void const *) this,
                 ACE_Time_Value (2),
                 ACE_Time_Value (2)) == -1)
         ACE_ERROR_RETURN ((LM_ERROR,

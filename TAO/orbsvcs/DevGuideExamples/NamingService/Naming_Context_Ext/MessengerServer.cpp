@@ -81,7 +81,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     try {
       obj = root->resolve(name);
     }
-    catch(const CosNaming::NamingContext::NotFound&) {
+    catch(CosNaming::NamingContext::NotFound const&) {
       CosNaming::NamingContext_var dummy = root->bind_new_context(name);
     }
 
@@ -90,7 +90,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     name[1].kind = CORBA::string_dup ("kind2");
 
     // Create an object
-    PortableServer::Servant_var<Messenger_i> servant = new Messenger_i;
+    PortableServer::Servant_var<Messenger_i> const servant = new Messenger_i;
     PortableServer::ObjectId_var oid = poa->activate_object(servant.in());
     CORBA::Object_var messenger_obj = poa->id_to_reference(oid.in());
     root->rebind(name, messenger_obj.in());
@@ -100,7 +100,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     try {
       obj = root->resolve(simp_name.in());
     }
-    catch(const CosNaming::NamingContext::NotFound&) {
+    catch(CosNaming::NamingContext::NotFound const&) {
       CosNaming::NamingContext_var dummy =
         root->bind_new_context(simp_name.in());
     }
@@ -126,7 +126,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     try {
       obj = root->resolve_str(str_name.in());
     }
-    catch(const CosNaming::NamingContext::NotFound&) {
+    catch(CosNaming::NamingContext::NotFound const&) {
       std::cerr<<"Couldn't resolve the string name:  " << str_name << std::endl;
       return 1;
     }
@@ -170,7 +170,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     orb->run ();
     orb->destroy ();
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << "Caught a CORBA::Exception: " << ex << std::endl;
     return 1;
   }

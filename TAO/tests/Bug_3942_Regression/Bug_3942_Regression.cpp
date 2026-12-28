@@ -53,7 +53,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   XImpl *x_servant = new XImpl;
   PortableServer::ServantBase_var const sbv (x_servant);
   X_var x = x_servant->_this ();
-  X* ximpl = x;
+  X *const ximpl = x;
 #endif
 
   ASSERT_REFCOUNT (1, "baseline");

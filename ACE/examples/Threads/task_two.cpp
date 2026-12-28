@@ -29,6 +29,8 @@ static constexpr int default_iterations = 1000;
 class Task_Test : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Task_Test &operator= (Task_Test const &) = delete;
+  Task_Test &operator= (Task_Test &&) = delete;
   //FUZZ: disable check_for_lack_ACE_OS
   int open (void *args = nullptr) override;
   int close (u_long flags = 0) override;

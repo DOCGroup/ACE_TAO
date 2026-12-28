@@ -200,7 +200,7 @@ RTCP_BYE_Packet::ssrc_list(ACE_UINT32 **ssrc_list, unsigned char &length)
 char const *
 RTCP_BYE_Packet::reason ()
 {
-  ACE_CString reason = (const char *)this->reason_;
+  ACE_CString reason = (char const *)this->reason_;
 
   return reason.c_str();
 }

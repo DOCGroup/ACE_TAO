@@ -27,12 +27,12 @@ class Thread;
 class GIOP_Buffer
 {
 public:
-  static const char *size_leadin;
+  static char const *size_leadin;
   static size_t leadin_len;
   static size_t const giop_header_len;
   static void init_leadin (int version);
 
-  GIOP_Buffer (const char *text,
+  GIOP_Buffer (char const *text,
                size_t offset,
                Thread *thread,
                Invocation *owner = nullptr);
@@ -42,8 +42,8 @@ public:
   void owner (Invocation *);
   Invocation *owner ();
 
-  void init_buf (const char *text, size_t offset);
-  int add_octets(const char *text, size_t offset);
+  void init_buf (char const *text, size_t offset);
+  int add_octets(char const *text, size_t offset);
   char type () const;
   char expected_type () const;
   bool sending () const;
@@ -55,10 +55,10 @@ public:
   size_t log_posn () const;
   Thread *thread ();
 
-  const ACE_Time_Value & time () const;
-  void time (const ACE_Time_Value &);
+  ACE_Time_Value const & time () const;
+  void time (ACE_Time_Value const &);
 
-  const ACE_CString &preamble() const;
+  ACE_CString const &preamble() const;
   size_t expected_req_id() const;
   size_t actual_req_id();
 
@@ -67,8 +67,8 @@ public:
   size_t cur_size() const;
   size_t msg_size ();
 
-  const char * target_oid (size_t &len);
-  const char * operation ();
+  char const * target_oid (size_t &len);
+  char const * operation ();
   ACE_InputCDR &payload ();
 
   bool has_octets () const;

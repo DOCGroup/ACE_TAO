@@ -32,6 +32,7 @@ namespace ACE
         class ACE_INET_Export BasicAuthentication
           {
             public:
+              BasicAuthentication &operator= (BasicAuthentication const &) = delete;
               BasicAuthentication();
 
               /// Constructor. Sets user id and password.

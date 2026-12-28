@@ -23,7 +23,7 @@
 #include "ace/Time_Value.h"
 #include <memory>
 
-static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
+static char const ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
 
 // Normally the test will have BACKLOG < NUM_CLIENTS to force some
 // of the connections to fail.

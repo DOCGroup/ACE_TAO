@@ -113,7 +113,7 @@ DllORB::init (int argc, ACE_TCHAR* argv[])
 
       mv_poaManager_->activate ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("DllORB::init: ");
     return -1;

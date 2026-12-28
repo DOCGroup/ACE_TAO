@@ -25,7 +25,7 @@ RedGreen_Test::parse_args (int argc,
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-    const ACE_TCHAR *current_arg = 0;
+    ACE_TCHAR const *current_arg = 0;
 
     while (arg_shifter.is_anything_left ())
     {
@@ -129,7 +129,7 @@ RedGreen_Test::run ()
     this->destroy_ec ();
     this->orb_->shutdown (false);
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("Supplier:");
     throw;

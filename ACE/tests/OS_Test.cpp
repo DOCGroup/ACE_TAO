@@ -564,7 +564,7 @@ snprintf_test (SNPrintF_t fn)
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing snprintf\n")));
 
   int error_count {};
-  const int BUFFER_SIZE = 4;
+  int const BUFFER_SIZE = 4;
   char buf[2*BUFFER_SIZE];
   int retval;
 
@@ -1489,7 +1489,7 @@ int snprintf_emulation (char *buf, size_t maxlen, char const *format, ...)
 {
   va_list ap;
   va_start (ap, format);
-  const int ret = ACE_OS::vsnprintf_emulation (buf, maxlen, format, ap);
+  int const ret = ACE_OS::vsnprintf_emulation (buf, maxlen, format, ap);
   va_end (ap);
   return ret;
 }

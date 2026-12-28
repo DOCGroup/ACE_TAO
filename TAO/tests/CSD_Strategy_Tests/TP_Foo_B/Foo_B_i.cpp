@@ -99,7 +99,7 @@ Foo_B_i::test_bounded_string_arg(char const *message)
 }
 
 void
-Foo_B_i::test_fixed_array_arg(const Fixed_Array message)
+Foo_B_i::test_fixed_array_arg(Fixed_Array const message)
 {
   this->op_count_[9] ++;
 
@@ -154,7 +154,7 @@ Foo_B_i::test_fixed_size_arg(TimeOfDay const & t)
 }
 
 void
-Foo_B_i::test_var_array_arg(const Var_Array messages)
+Foo_B_i::test_var_array_arg(Var_Array const messages)
 {
   this->op_count_[13] ++;
   //ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_B_i::test_var_array_arg ")

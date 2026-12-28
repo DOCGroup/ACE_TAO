@@ -25,7 +25,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE_TCHAR const ACE_Registry::STRING_SEPARATOR[] = ACE_TEXT ("\\");
 
 bool
-ACE_Registry::Name_Component::operator== (const Name_Component &rhs) const
+ACE_Registry::Name_Component::operator== (Name_Component const &rhs) const
 {
   return
     rhs.id_ == this->id_ &&
@@ -33,7 +33,7 @@ ACE_Registry::Name_Component::operator== (const Name_Component &rhs) const
 }
 
 bool
-ACE_Registry::Name_Component::operator!= (const Name_Component &rhs) const
+ACE_Registry::Name_Component::operator!= (Name_Component const &rhs) const
 {
   return !this->operator== (rhs);
 }
@@ -47,7 +47,7 @@ ACE_Registry::Binding::Binding ()
 
 // Binding constructor
 // (Name version)
-ACE_Registry::Binding::Binding (const Name &name,
+ACE_Registry::Binding::Binding (Name const &name,
                                 Binding_Type type)
   : name_ (ACE_Registry::make_string (name)),
     type_ (type)
@@ -64,7 +64,7 @@ ACE_Registry::Binding::Binding (ACE_TString const &name,
 }
 
 bool
-ACE_Registry::Binding::operator== (const Binding &rhs) const
+ACE_Registry::Binding::operator== (Binding const &rhs) const
 {
   return
     rhs.name_ == this->name_ &&
@@ -72,7 +72,7 @@ ACE_Registry::Binding::operator== (const Binding &rhs) const
 }
 
 bool
-ACE_Registry::Binding::operator!= (const Binding &rhs) const
+ACE_Registry::Binding::operator!= (Binding const &rhs) const
 {
   return !this->operator== (rhs);
 }
@@ -171,7 +171,7 @@ ACE_Registry::Naming_Context::Naming_Context (HKEY const &key)
 {
 }
 
-ACE_Registry::Naming_Context::Naming_Context (const Naming_Context &rhs)
+ACE_Registry::Naming_Context::Naming_Context (Naming_Context const &rhs)
   : key_ (rhs.key_),
     parent_key_ (rhs.parent_key_),
     name_ (rhs.name_)
@@ -181,8 +181,8 @@ ACE_Registry::Naming_Context::Naming_Context (const Naming_Context &rhs)
   // But since this is private (and not used), I don't care much
 }
 
-const ACE_Registry::Naming_Context &
-ACE_Registry::Naming_Context::operator= (const Naming_Context &rhs)
+ACE_Registry::Naming_Context const &
+ACE_Registry::Naming_Context::operator= (Naming_Context const &rhs)
 {
         ACE_UNUSED_ARG(rhs);
 
@@ -198,8 +198,8 @@ ACE_Registry::Naming_Context::~Naming_Context ()
 // Insert <object> with <name> into <this> context
 // (Name version)
 int
-ACE_Registry::Naming_Context::bind_new (const Name &name,
-                                        const Object &object)
+ACE_Registry::Naming_Context::bind_new (Name const &name,
+                                        Object const &object)
 {
   return this->bind_new (ACE_Registry::make_string (name), object);
 }
@@ -208,7 +208,7 @@ ACE_Registry::Naming_Context::bind_new (const Name &name,
 // (String version)
 int
 ACE_Registry::Naming_Context::bind_new (ACE_TString const &name,
-                                        const Object &object)
+                                        Object const &object)
 {
   // temporary object
   Object temp;
@@ -225,8 +225,8 @@ ACE_Registry::Naming_Context::bind_new (ACE_TString const &name,
 // Insert or update <object> with <name> into <this> context
 // (Name version)
 int
-ACE_Registry::Naming_Context::bind (const Name &name,
-                                    const Object &object)
+ACE_Registry::Naming_Context::bind (Name const &name,
+                                    Object const &object)
 {
   return this->bind (ACE_Registry::make_string (name), object);
 }
@@ -235,7 +235,7 @@ ACE_Registry::Naming_Context::bind (const Name &name,
 // (String version)
 int
 ACE_Registry::Naming_Context::bind (ACE_TString const &name,
-                                    const Object &object)
+                                    Object const &object)
 {
   long result = ACE_TEXT_RegSetValueEx (this->key_,
                                         name.c_str (),
@@ -249,8 +249,8 @@ ACE_Registry::Naming_Context::bind (ACE_TString const &name,
 // Update <object> with <name> in <this> context
 // (Name version)
 int
-ACE_Registry::Naming_Context::rebind (const Name &name,
-                                      const Object &new_object)
+ACE_Registry::Naming_Context::rebind (Name const &name,
+                                      Object const &new_object)
 {
   return this->rebind (ACE_Registry::make_string (name), new_object);
 }
@@ -259,7 +259,7 @@ ACE_Registry::Naming_Context::rebind (const Name &name,
 // (String version)
 int
 ACE_Registry::Naming_Context::rebind (ACE_TString const &name,
-                                      const Object &new_object)
+                                      Object const &new_object)
 {
   Object old_object;
   // find the old one first
@@ -273,7 +273,7 @@ ACE_Registry::Naming_Context::rebind (ACE_TString const &name,
 // Find <object> with <name> in <this> context
 // (Name version)
 int
-ACE_Registry::Naming_Context::resolve (const Name &name,
+ACE_Registry::Naming_Context::resolve (Name const &name,
                                        Object &object)
 {
   return this->resolve (ACE_Registry::make_string (name), object);
@@ -310,7 +310,7 @@ ACE_Registry::Naming_Context::resolve (ACE_TString const &name,
 // Remove object with <name> in <this> context
 // (Name version)
 int
-ACE_Registry::Naming_Context::unbind (const Name &name)
+ACE_Registry::Naming_Context::unbind (Name const &name)
 {
   return this->unbind (ACE_Registry::make_string (name));
 }
@@ -338,7 +338,7 @@ ACE_Registry::Naming_Context::new_context (Naming_Context &naming_context)
 // Insert <naming_context> with <name> relative to <this> context
 // (Name version)
 int
-ACE_Registry::Naming_Context::bind_new_context (const Name &name,
+ACE_Registry::Naming_Context::bind_new_context (Name const &name,
                                                 Naming_Context &naming_context,
                                                 u_long persistence,
                                                 u_long security_access,
@@ -401,7 +401,7 @@ ACE_Registry::Naming_Context::bind_new_context (ACE_TString const &name,
 // Insert or update <naming_context> with <name> relative to <this> context
 // (Name version)
 int
-ACE_Registry::Naming_Context::bind_context (const Name &name,
+ACE_Registry::Naming_Context::bind_context (Name const &name,
                                             /* const */ Naming_Context &naming_context,
                                             u_long persistence,
                                             u_long security_access,
@@ -448,7 +448,7 @@ ACE_Registry::Naming_Context::bind_context (ACE_TString const &name,
 // Rename <naming_context> to <name>
 // (Name version)
 int
-ACE_Registry::Naming_Context::rebind_context (const Name &name,
+ACE_Registry::Naming_Context::rebind_context (Name const &name,
                                               /* const */ Naming_Context &new_naming_context)
 {
   return this->rebind_context (ACE_Registry::make_string (name),
@@ -483,7 +483,7 @@ ACE_Registry::Naming_Context::rebind_context (ACE_TString const &name,
 // Remove naming_context with <name> from <this> context
 // (Name version)
 int
-ACE_Registry::Naming_Context::unbind_context (const Name &name)
+ACE_Registry::Naming_Context::unbind_context (Name const &name)
 {
   return this->unbind_context (ACE_Registry::make_string (name));
 }
@@ -502,7 +502,7 @@ ACE_Registry::Naming_Context::unbind_context (ACE_TString const &name)
 // Find <naming_context> with <name> in <this> context
 // (Name version)
 int
-ACE_Registry::Naming_Context::resolve_context (const Name &name,
+ACE_Registry::Naming_Context::resolve_context (Name const &name,
                                                Naming_Context &naming_context,
                                                u_long security_access)
 {
@@ -563,7 +563,7 @@ ACE_Registry::Naming_Context::close ()
 
 // Convert a <name> to a <string>
 ACE_TString
-ACE_Registry::make_string (const Name &const_name)
+ACE_Registry::make_string (Name const &const_name)
 {
   ACE_TString string;
   Name &name = const_cast<Name &> (const_name);
@@ -576,7 +576,7 @@ ACE_Registry::make_string (const Name &const_name)
       if (iterator != name.begin ())
         // If this is not the first component, we will add separators
         string += STRING_SEPARATOR;
-      const Name_Component &component = *iterator;
+      Name_Component const &component = *iterator;
       // Add to string
       string += component.id_;
     }
@@ -653,7 +653,7 @@ ACE_Registry::Naming_Context::parent ()
 // Set name
 // (Name version)
 void
-ACE_Registry::Naming_Context::name (const Name &name)
+ACE_Registry::Naming_Context::name (Name const &name)
 {
   this->name_ = ACE_Registry::make_string (name);
 }
@@ -691,7 +691,7 @@ ACE_Registry::Naming_Context::name (ACE_TString &name)
 }
 
 // Empty list
-static const ACE_Registry::Binding_List ace_binding_empty_list;
+static ACE_Registry::Binding_List const ace_binding_empty_list;
 
 // listing function: iterator creator
 // This is useful when there are many objects and contexts
@@ -852,7 +852,7 @@ ACE_Registry::Binding_Iterator::Object_Iteration::next_n (u_long how_many,
                                                           Binding_List &list)
 {
   // Make a copy
-  u_long requested = how_many;
+  u_long const requested = how_many;
 
   // While there are more entries to be added to the list
   while (how_many > 0)
@@ -925,7 +925,7 @@ ACE_Registry::Binding_Iterator::Context_Iteration::next_n (u_long how_many,
                                                            Binding_List &list)
 {
   // Make a copy
-  u_long requested = how_many;
+  u_long const requested = how_many;
 
   // While there are more entries to be added to the list
   while (how_many > 0)

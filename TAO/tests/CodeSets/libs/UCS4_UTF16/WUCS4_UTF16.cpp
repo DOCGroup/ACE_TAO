@@ -19,7 +19,7 @@
 // Note the use of unsigned short for UTF-16 codepoints.  wchar_t may
 // by four bytes
 using ACE_UTF16_T = ACE_CDR::UShort;
-static const size_t ACE_UTF16_CODEPOINT_SIZE = sizeof(ACE_UTF16_T);
+static size_t const ACE_UTF16_CODEPOINT_SIZE = sizeof(ACE_UTF16_T);
 
 // surrogate high           1101.10HH.HHHH.HHHH
 // surrogate low            1101.11LL.LLLL.LLLL
@@ -27,28 +27,28 @@ static const size_t ACE_UTF16_CODEPOINT_SIZE = sizeof(ACE_UTF16_T);
 // add offset               0000.0000.0000.0000.0001.0000.0000.0000
 
 // range of surrogate values for high-order bits
-static const unsigned short ACE_UTF16_SURROGATE_HIGH_BEGIN = 0xD800U;
-static const unsigned short ACE_UTF16_SURROGATE_HIGH_END = 0xDC00U;
+static unsigned short const ACE_UTF16_SURROGATE_HIGH_BEGIN = 0xD800U;
+static unsigned short const ACE_UTF16_SURROGATE_HIGH_END = 0xDC00U;
 
-static const unsigned short ACE_UTF16_SURROGATE_LOW_BEGIN = 0xDC00U;
-static const unsigned short ACE_UTF16_SURROGATE_LOW_END = 0xE000U;
+static unsigned short const ACE_UTF16_SURROGATE_LOW_BEGIN = 0xDC00U;
+static unsigned short const ACE_UTF16_SURROGATE_LOW_END = 0xE000U;
 
 // offset to UTF16 values encoded with surrogates start at 2^16
-static const unsigned long ACE_UTF16_SURROGATE_OFFSET = 0x000010000UL;
+static unsigned long const ACE_UTF16_SURROGATE_OFFSET = 0x000010000UL;
 
 // shift high order bits from surrogate into correct postion
-static const int ACE_UTF16_SURROGATE_HIGH_SHIFT = 10;
-static const unsigned short ACE_UTF16_SURROGATE_LOW_MASK = 0x3FF;
+static int const ACE_UTF16_SURROGATE_HIGH_SHIFT = 10;
+static unsigned short const ACE_UTF16_SURROGATE_LOW_MASK = 0x3FF;
 
 // largest value that can be represented in UTF16 without using surrogates + 1
-static const unsigned long ACE_UTF16_RAW_END = 0x00010000LU;
+static unsigned long const ACE_UTF16_RAW_END = 0x00010000LU;
 
 // largest value that can be represented in UTF16 + 1
-static const unsigned long ACE_UTF16_END = 0x00110000LU;
+static unsigned long const ACE_UTF16_END = 0x00110000LU;
 
-static const unsigned short ACE_UNICODE_SUBSTITUTE_CHARACTER = 0xFFFDU;
-static const unsigned short ACE_UNICODE_BOM_CORRECT = 0xFEFFU;
-static const unsigned short ACE_UNICODE_BOM_SWAPPED = 0xFFFEU;
+static unsigned short const ACE_UNICODE_SUBSTITUTE_CHARACTER = 0xFFFDU;
+static unsigned short const ACE_UNICODE_BOM_CORRECT = 0xFEFFU;
+static unsigned short const ACE_UNICODE_BOM_SWAPPED = 0xFFFEU;
 
 /////////////////////////////////////////////////////
 // Static helpers for UTF-16 conversion.

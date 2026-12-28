@@ -738,8 +738,8 @@ TAO_AV_Core::get_transport_factory(char const *transport_protocol)
 int
 TAO_AV_Core::load_default_transport_factories ()
 {
-  const char *udp_factory_str = "UDP_Factory";
-  const char *tcp_factory_str = "TCP_Factory";
+  char const *udp_factory_str = "UDP_Factory";
+  char const *tcp_factory_str = "TCP_Factory";
 
   TAO_AV_Transport_Factory *udp_factory = nullptr;
   TAO_AV_Transport_Item *udp_item = nullptr;
@@ -908,11 +908,11 @@ TAO_AV_Core::init_transport_factories ()
 int
 TAO_AV_Core::load_default_flow_protocol_factories ()
 {
-  const char *udp_flow = "UDP_Flow_Factory";
-  const char *tcp_flow = "TCP_Flow_Factory";
-  const char *rtp_flow = "RTP_Flow_Factory";
-  const char *rtcp_flow = "RTCP_Flow_Factory";
-  const char *sfp_flow = "SFP_Flow_Factory";
+  char const *udp_flow = "UDP_Flow_Factory";
+  char const *tcp_flow = "TCP_Flow_Factory";
+  char const *rtp_flow = "RTP_Flow_Factory";
+  char const *rtcp_flow = "RTCP_Flow_Factory";
+  char const *sfp_flow = "SFP_Flow_Factory";
 
   TAO_AV_Flow_Protocol_Factory *udp_flow_factory = nullptr;
   TAO_AV_Flow_Protocol_Item *udp_item = nullptr;

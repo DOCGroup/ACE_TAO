@@ -14,7 +14,7 @@
 #include "ace/Sample_History.h"
 #include "ace/OS_NS_errno.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 int niterations = 1000;
 int burst = 10;
 int do_shutdown = 1;
@@ -92,7 +92,7 @@ test_octet_seq (Test::Roundtrip_ptr roundtrip)
   Test::octet_load ol (sz);
   ol.length (sz);
 
-  ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
   CORBA::Request_var *request;
   ACE_NEW_RETURN (request, CORBA::Request_var[burst], 1);
@@ -122,7 +122,7 @@ test_octet_seq (Test::Roundtrip_ptr roundtrip)
           CORBA::ULongLong retval;
           if ((request[j]->return_value () >>= retval) == 1)
             {
-              ACE_hrtime_t now = ACE_OS::gethrtime ();
+              ACE_hrtime_t const now = ACE_OS::gethrtime ();
               history.sample (ACE_HRTIME_TO_U64(now) - retval);
             }
         }
@@ -587,7 +587,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           roundtrip->shutdown ();
         }
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

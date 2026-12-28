@@ -27,7 +27,7 @@
 #include "ace/OS_NS_ctype.h"
 
 //FUZZ: disable check_for_lack_ACE_OS
-static const char usage [] =
+static char const usage [] =
 "[[-?]\n"
 "                 -f <name of input data file>\n"
 "                 [-O[RBport] ORB port number]\n"

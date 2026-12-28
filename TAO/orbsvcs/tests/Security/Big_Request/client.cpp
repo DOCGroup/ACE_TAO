@@ -5,8 +5,8 @@
 #include "ace/Get_Opt.h"
 #include "ace/SString.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-const char *cert_file = "cacert.pem";
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
+char const *cert_file = "cacert.pem";
 long number_iterations = 1;
 long data_size = 3461724;
 bool shutdown_server = false;

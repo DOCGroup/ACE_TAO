@@ -27,7 +27,7 @@ struct Host_Candidate
   ACE_TCHAR host_name[MAXHOSTNAMELEN];
 };
 
-const int MAX_CANDIDATES = 50;
+int const MAX_CANDIDATES = 50;
 Host_Candidate candidate[MAX_CANDIDATES];
 
 #ifndef MISSING_HOSTENT_FUNCTIONS

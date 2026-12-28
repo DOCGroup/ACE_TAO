@@ -13,6 +13,8 @@
 
 class HA_Device_Repository {
 public:
+  HA_Device_Repository &operator= (HA_Device_Repository const &) = delete;
+  HA_Device_Repository &operator= (HA_Device_Repository &&) = delete;
   int update_device (int device_id);
 
 private:

@@ -258,7 +258,7 @@ namespace ACE
                                   ACE_Time_Value const *timeout = nullptr);
 
   extern ACE_Export ssize_t sendmsg (ACE_HANDLE handle,
-                                     const struct msghdr *msg,
+                                     struct msghdr const *msg,
                                      int flags,
                                      ACE_Time_Value const *timeout = nullptr);
 
@@ -266,7 +266,7 @@ namespace ACE
                                     char const *buf,
                                     int len,
                                     int flags,
-                                    const struct sockaddr *addr,
+                                    struct sockaddr const *addr,
                                     int addrlen,
                                     ACE_Time_Value const *timeout = nullptr);
 
@@ -309,13 +309,13 @@ namespace ACE
 #endif /* ACE_LACKS_VA_FUNCTIONS */
 
   extern ACE_Export ssize_t sendv (ACE_HANDLE handle,
-                                   const iovec *iov,
+                                   iovec const *iov,
                                    int iovcnt,
                                    ACE_Time_Value const *timeout = nullptr);
 
   ACE_NAMESPACE_INLINE_FUNCTION
   ssize_t sendv_n (ACE_HANDLE handle,
-                   const iovec *iov,
+                   iovec const *iov,
                    int iovcnt,
                    ACE_Time_Value const *timeout = nullptr,
                    size_t *bytes_transferred = nullptr);
@@ -357,7 +357,7 @@ namespace ACE
                                      size_t *bytes_transferred = nullptr);
 
   extern ACE_Export ssize_t writev_n (ACE_HANDLE handle,
-                                      const iovec *iov,
+                                      iovec const *iov,
                                       int iovcnt,
                                       size_t *bytes_transferred = nullptr);
   /// @}
@@ -434,17 +434,17 @@ namespace ACE
   ACE_NAMESPACE_INLINE_FUNCTION bool isdotdir (char const *s);
 
 #if defined (ACE_HAS_WCHAR)
-  extern ACE_Export const wchar_t *strend (const wchar_t *s);
+  extern ACE_Export const wchar_t *strend (wchar_t const *s);
 
-  extern ACE_Export wchar_t *strnew (const wchar_t *s);
+  extern ACE_Export wchar_t *strnew (wchar_t const *s);
 
   ACE_NAMESPACE_INLINE_FUNCTION void strdelete (wchar_t *s);
 
-  extern ACE_Export wchar_t *strndup (const wchar_t *str, size_t n);
+  extern ACE_Export wchar_t *strndup (wchar_t const *str, size_t n);
 
-  extern ACE_Export wchar_t *strnnew (const wchar_t *str, size_t n);
+  extern ACE_Export wchar_t *strnnew (wchar_t const *str, size_t n);
 
-  ACE_NAMESPACE_INLINE_FUNCTION bool isdotdir (const wchar_t *s);
+  ACE_NAMESPACE_INLINE_FUNCTION bool isdotdir (wchar_t const *s);
 
 #endif /* ACE_HAS_WCHAR */
   /// @}
@@ -578,10 +578,10 @@ namespace ACE
 
 #if defined (ACE_HAS_WCHAR)
   /// Computes the hash value of {str} using the "Hash PJW" routine.
-  extern ACE_Export u_long hash_pjw (const wchar_t *str);
+  extern ACE_Export u_long hash_pjw (wchar_t const *str);
 
   /// Computes the hash value of {str} using the "Hash PJW" routine.
-  extern ACE_Export u_long hash_pjw (const wchar_t *str, size_t len);
+  extern ACE_Export u_long hash_pjw (wchar_t const *str, size_t len);
 #endif /* ACE_HAS_WCHAR */
 
   /// Computes CRC-CCITT for the string.
@@ -592,7 +592,7 @@ namespace ACE
            ACE_UINT16 crc = 0);
 
   /// Computes CRC-CCITT for the @ len iovec buffers.
-  extern ACE_Export ACE_UINT16 crc_ccitt(const iovec *iov, int len,
+  extern ACE_Export ACE_UINT16 crc_ccitt(iovec const *iov, int len,
            ACE_UINT16 crc = 0);
 
   /// Computes the ISO 8802-3 standard 32 bits CRC for the string.
@@ -604,7 +604,7 @@ namespace ACE
 
   /// Computes the ISO 8802-3 standard 32 bits CRC for the
   /// @ len iovec buffers.
-  extern ACE_Export ACE_UINT32 crc32 (const iovec *iov, int len,
+  extern ACE_Export ACE_UINT32 crc32 (iovec const *iov, int len,
               ACE_UINT32 crc = 0);
 
   /// Euclid's greatest common divisor algorithm.
@@ -888,12 +888,12 @@ namespace ACE
                                       size_t *bytes_transferred);
 
   extern ACE_Export ssize_t sendv_n_i (ACE_HANDLE handle,
-                                       const iovec *iov,
+                                       iovec const *iov,
                                        int iovcnt,
                                        size_t *bytes_transferred);
 
   extern ACE_Export ssize_t sendv_n_i (ACE_HANDLE handle,
-                                       const iovec *iov,
+                                       iovec const *iov,
                                        int iovcnt,
                                        ACE_Time_Value const *timeout,
                                        size_t *bytes_transferred);

@@ -590,7 +590,7 @@ CORBA::Object_ptr FT_ReplicaFactory_i::create_object (
 
   // boolean, becomes true if a required parameter is missing
   int missingParameter {};
-  const char * missingParameterName {};
+  char const * missingParameterName {};
 
   CORBA::Long initialValue {};
   if (! ::TAO::find (decoder, criterion_initial_value, initialValue) )

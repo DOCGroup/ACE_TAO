@@ -4,7 +4,7 @@
 #include <iostream>
 
 constexpr IOP::ServiceId service_id = 0xdeed;
-const CORBA::Long allowed_gid[4] = { 9006, 9007, 9008 };
+CORBA::Long const allowed_gid[4] = { 9006, 9007, 9008 };
 char const* restricted_interfaces[1] = {"IDL:Messenger:1.0"};
 
 ServerInterceptor::ServerInterceptor (IOP::CodecFactory_var cf)

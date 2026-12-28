@@ -161,7 +161,7 @@ Client::format ()
   return "UNS:ftp";
 }
 
-const char *
+char const *
 Client::address ()
 
 {

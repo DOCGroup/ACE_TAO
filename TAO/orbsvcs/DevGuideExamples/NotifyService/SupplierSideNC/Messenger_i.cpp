@@ -37,7 +37,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
     //  Create an instance of TAO's notification event channel
     //
 
-    CosNotifyChannelAdmin::EventChannelFactory_var notify_factory =
+    CosNotifyChannelAdmin::EventChannelFactory_var const notify_factory =
       TAO_Notify_EventChannelFactory_i::create (poa.in ());
 
     if (CORBA::is_nil (notify_factory.in ())) {
@@ -49,7 +49,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
     CosNotification::QoSProperties initial_qos {};
     CosNotification::AdminProperties initial_admin {};
 
-    CosNotifyChannelAdmin::EventChannel_var ec =
+    CosNotifyChannelAdmin::EventChannel_var const ec =
       notify_factory->create_channel (initial_qos,
       initial_admin,
       id);
@@ -79,7 +79,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
     CosNotifyChannelAdmin::ProxyID supplieradmin_proxy_id {};
 
-    CosNotifyChannelAdmin::ProxyConsumer_var proxy_consumer =
+    CosNotifyChannelAdmin::ProxyConsumer_var const proxy_consumer =
       supplier_admin->obtain_notification_push_consumer (
       CosNotifyChannelAdmin::STRUCTURED_EVENT,
       supplieradmin_proxy_id);
@@ -89,7 +89,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
     PortableServer::ObjectId_var oid = poa->activate_object(servant);
     CORBA::Object_var supplier_obj = poa->id_to_reference(oid.in());
-    CosNotifyComm::StructuredPushSupplier_var supplier =
+    CosNotifyComm::StructuredPushSupplier_var const supplier =
       CosNotifyComm::StructuredPushSupplier::_narrow (supplier_obj.in ());
 
     consumer_proxy_ =

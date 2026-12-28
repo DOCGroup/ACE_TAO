@@ -91,6 +91,8 @@ class ACE_QtReactor_Export ACE_QtReactor
     Q_OBJECT
 
 public:
+    ACE_QtReactor &operator = (ACE_QtReactor const &) = delete;
+    ACE_QtReactor &operator = (ACE_QtReactor &&) = delete;
     /**
      * Construct a reactor for the Qt application @a qapp, which runs the
      * event loop. Other arguments are forwarded to @c ACE_Select_Reactor.
@@ -201,8 +203,7 @@ private:
 #endif
 
     /// Deny access since member-wise won't work...
-    ACE_QtReactor (const ACE_QtReactor &);
-    ACE_QtReactor &operator= (const ACE_QtReactor &);
+    ACE_QtReactor (ACE_QtReactor const &);
 
 private slots:
     /// @name Qt signal callbacks

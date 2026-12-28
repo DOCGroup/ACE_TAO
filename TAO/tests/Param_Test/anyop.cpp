@@ -203,7 +203,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
 
           {
-            const char i[] = "123";
+            char const i[] = "123";
             any <<= i;
 
             char const *o {};

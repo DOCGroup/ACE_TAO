@@ -61,7 +61,7 @@ ACE_Thread_ID::to_string (char *thr_string, size_t thr_string_len) const
   // bigger hammer.
   ACE_OS::snprintf (thr_string, thr_string_len, "%lu",
 #    ifdef ACE_THREAD_T_IS_A_STRUCT
-                    *reinterpret_cast<const unsigned long *> (&
+                    *reinterpret_cast<unsigned long const *> (&
 #    else
                     (unsigned long) (
 #    endif // ACE_THREAD_T_IS_A_STRUCT
@@ -440,7 +440,7 @@ ACE_TSS_Keys::ACE_TSS_Keys ()
 }
 
 void
-ACE_TSS_Keys::find (const u_int key, u_int &word, u_int &bit)
+ACE_TSS_Keys::find (u_int const key, u_int &word, u_int &bit)
 {
   word = key / ACE_BITS_PER_WORD;
   bit = key % ACE_BITS_PER_WORD;
@@ -1065,7 +1065,7 @@ ACE_hthread_t ACE_OS::NULL_hthread;
 #endif /* ! ACE_HAS_TSS_EMULATION */
 
 void
-ACE_OS::cleanup_tss (const u_int main_thread)
+ACE_OS::cleanup_tss (u_int const main_thread)
 {
 #if defined (ACE_HAS_TSS_EMULATION) || defined (ACE_WIN32)
   { // scope the cleanup instance
@@ -2221,7 +2221,7 @@ ACE_OS::mutex_lock (ACE_mutex_t *m,
 
   // "timeout" should be an absolute time.
 
-  timespec_t ts = timeout;  // Calls ACE_Time_Value::operator timespec_t().
+  timespec_t const ts = timeout;  // Calls ACE_Time_Value::operator timespec_t().
 
   // Note that the mutex should not be a recursive one, i.e., it
   // should only be a standard mutex or an error checking mutex.
@@ -2647,7 +2647,7 @@ namespace {
 
     if (init_condition)
       {
-        const int result = attributes ?
+        int const result = attributes ?
           ACE_OS::cond_init (&evtdata->condition_, *attributes, name, arg) :
           ACE_OS::cond_init (&evtdata->condition_, static_cast<short> (type), name, arg);
 

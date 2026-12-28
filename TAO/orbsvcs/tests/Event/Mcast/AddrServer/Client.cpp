@@ -4,7 +4,7 @@
 #include "ace/OS_NS_strings.h"
 
 
-const ACE_TCHAR *ior = ACE_TEXT("file://as.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://as.ior");
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])

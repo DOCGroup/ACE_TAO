@@ -4,7 +4,7 @@
 #include "orbsvcs/SecurityC.h"
 
 ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
-const char *cert_file = "cacert.pem";
+char const *cert_file = "cacert.pem";
 
 void
 null_cipher_test (CORBA::ORB_ptr orb,

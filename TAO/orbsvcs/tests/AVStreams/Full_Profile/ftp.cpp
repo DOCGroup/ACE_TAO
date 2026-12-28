@@ -86,7 +86,7 @@ FTP_Client_Producer::FTP_Client_Producer ()
 }
 
 int
-FTP_Client_Producer::set_protocol_object (const char *,
+FTP_Client_Producer::set_protocol_object (char const *,
                                           TAO_AV_Protocol_Object *object)
 {
   this->callback_->set_protocol_object (object);
@@ -167,7 +167,7 @@ Client::file ()
   return this->fp_;
 }
 
-const char*
+char const*
 Client::flowname ()
 {
   return this->flowname_.c_str();
@@ -190,7 +190,7 @@ Client::format ()
   return "UNS:ftp";
 }
 
-const char *
+char const *
 Client::address ()
 
 {
@@ -357,7 +357,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_ERROR_RETURN ((LM_ERROR, "client::run failed\n"), 1);
       }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
 
   {
     ex._tao_print_exception ("Client Failed\n");

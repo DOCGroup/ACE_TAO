@@ -28,7 +28,7 @@ ACE_Time_Value const MAX_CLIENT_TIMEOUT (30);  // 30 secs
 
 // The number of clients we'll run. When the ClientsLeft gets back to 0 (it's
 // decremented when a ClientSvcHandler is deleted) the event loop can stop.
-const long NrClients = 10;
+long const NrClients = 10;
 static ACE_Atomic_Op<ACE_Thread_Mutex, long> ClientsLeft (10);
 
 class ClientSvcHandler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>

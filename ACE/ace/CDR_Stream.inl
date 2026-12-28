@@ -845,7 +845,7 @@ ACE_InputCDR::read_fixed (ACE_CDR::Fixed &x)
         {
           return false;
         }
-      const unsigned low = a[i] & 0xf;
+      unsigned const low = a[i] & 0xf;
       if (low == ACE_CDR::Fixed::POSITIVE ||
           low == ACE_CDR::Fixed::NEGATIVE)
         {
@@ -1215,7 +1215,7 @@ ACE_InputCDR::skip_fixed ()
         {
           return false;
         }
-      const unsigned low = x & 0xf;
+      unsigned const low = x & 0xf;
       if (low == 0xc || low == 0xd)
         {
           return true;

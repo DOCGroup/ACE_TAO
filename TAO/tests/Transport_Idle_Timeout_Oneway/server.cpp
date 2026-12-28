@@ -85,7 +85,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Do not start the idle observation window until the oneway has run.
       // Also fail if no request arrives; an initially empty cache is not a pass.
-      const auto deadline = std::chrono::steady_clock::now () + std::chrono::seconds (30);
+      std::chrono::steady_clock::time_point const deadline =
+        std::chrono::steady_clock::now () + std::chrono::seconds (30);
       while (!impl->request_received () && std::chrono::steady_clock::now () < deadline)
         {
           ACE_Time_Value slice (0, 50000);

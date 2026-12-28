@@ -168,8 +168,8 @@ Test_Array_Sequence::print_values ()
 }
 
 CORBA::Boolean
-Test_Array_Sequence::compare (const Param_Test::ArraySeq &s1,
-                              const Param_Test::ArraySeq &s2)
+Test_Array_Sequence::compare (Param_Test::ArraySeq const &s1,
+                              Param_Test::ArraySeq const &s2)
 {
   if (s1.maximum () != s2.maximum ())
     {
@@ -183,8 +183,8 @@ Test_Array_Sequence::compare (const Param_Test::ArraySeq &s1,
 
   for (CORBA::ULong i {}; i < s1.length (); ++i)
     {
-      const Param_Test::Fixed_Array& vs1 = s1[i];
-      const Param_Test::Fixed_Array& vs2 = s2[i];
+      Param_Test::Fixed_Array const& vs1 = s1[i];
+      Param_Test::Fixed_Array const& vs2 = s2[i];
 
       for (CORBA::ULong j {}; j < Param_Test::DIM1; ++j)
         {
@@ -199,7 +199,7 @@ Test_Array_Sequence::compare (const Param_Test::ArraySeq &s1,
 }
 
 void
-Test_Array_Sequence::print_sequence (const Param_Test::ArraySeq &s)
+Test_Array_Sequence::print_sequence (Param_Test::ArraySeq const &s)
 {
   ACE_DEBUG ((LM_DEBUG,
               "maximum = %d\n"
@@ -214,7 +214,7 @@ Test_Array_Sequence::print_sequence (const Param_Test::ArraySeq &s)
                   "Element #%d --\n",
                   i));
 
-      const Param_Test::Fixed_Array& vs = s[i];
+      Param_Test::Fixed_Array const& vs = s[i];
 
       for (CORBA::ULong j {}; j < Param_Test::DIM1; ++j)
         {

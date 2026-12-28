@@ -15,7 +15,7 @@
 #endif /* __ACE_INLINE__ */
 
 RTPOA_Setup::RTPOA_Setup (CORBA::ORB_ptr orb,
-                          const RTCORBA_Setup &rtcorba_setup)
+                          RTCORBA_Setup const &rtcorba_setup)
 {
   RTPortableServer::POA_var root_poa =
     RIR_Narrow<RTPortableServer::POA>::resolve (orb,
@@ -26,7 +26,7 @@ RTPOA_Setup::RTPOA_Setup (CORBA::ORB_ptr orb,
                                          "RTORB");
 
   CORBA::ULong const stacksize = 1024 * 1024; // 1 Mb
-  const RTCORBA::ThreadpoolLanes &lanes = rtcorba_setup.lanes ();
+  RTCORBA::ThreadpoolLanes const &lanes = rtcorba_setup.lanes ();
   CORBA::Boolean const allow_borrowing = false;
   CORBA::Boolean const allow_request_buffering = false;
   CORBA::ULong const max_buffered_requests {}; // dummy value

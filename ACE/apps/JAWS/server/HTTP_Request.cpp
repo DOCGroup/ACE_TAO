@@ -229,7 +229,7 @@ HTTP_Request::cgi () const
 char const **
 HTTP_Request::cgi_env () const
 {
-  return (const char **)this->cgi_env_;
+  return (char const **)this->cgi_env_;
 }
 
 char const *
@@ -271,7 +271,7 @@ HTTP_Request::headers () const
 char const *
 HTTP_Request::header_strings (int index) const
 {
-  const char *hs = 0;
+  char const *hs = 0;
 
   if (0 <= index && index < NUM_HEADER_STRINGS)
   {

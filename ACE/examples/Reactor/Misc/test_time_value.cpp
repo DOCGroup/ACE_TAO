@@ -24,7 +24,7 @@ operator<< (ostream &stream, ACE_Time_Value const &tv)
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACE_Time_Value tv1;
+  ACE_Time_Value const tv1;
   ACE_Time_Value const tv2 (2);
   ACE_Time_Value const tv3 (100);
   ACE_Time_Value const tv4 (1, 1000000);

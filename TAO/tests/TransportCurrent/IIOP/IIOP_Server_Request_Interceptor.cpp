@@ -76,7 +76,7 @@ namespace Test {
   void
   IIOP_Server_Request_Interceptor::pop_request_info (size_t requestID)
   {
-    static EndPoint dummy;
+    static EndPoint const dummy;
     CORBA::String_var name (this->name ());
 
     if (TAO_debug_level > 1)
@@ -174,8 +174,8 @@ namespace Test {
         IOP::ServiceContext_var sc =
           ri->get_request_service_context (id);
 
-        const char *buf =
-          reinterpret_cast <const char *> (sc->context_data.get_buffer ());
+        char const *buf =
+          reinterpret_cast <char const *> (sc->context_data.get_buffer ());
 
         long const requestID = ACE_OS::atoi (buf);
 
@@ -201,8 +201,8 @@ namespace Test {
     IOP::ServiceContext_var sc =
       ri->get_request_service_context (id);
 
-    const char *buf =
-      reinterpret_cast <const char *> (sc->context_data.get_buffer ());
+    char const *buf =
+      reinterpret_cast <char const *> (sc->context_data.get_buffer ());
 
     this->pop_request_info (ACE_OS::atoi (buf));
   }

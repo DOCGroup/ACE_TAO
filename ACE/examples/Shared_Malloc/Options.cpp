@@ -16,13 +16,13 @@ Options::instance ()
   return Options::instance_;
 }
 
-const char *
+char const *
 Options::program_name ()
 {
   return this->program_name_;
 }
 
-const char *
+char const *
 Options::slave_name ()
 {
   return this->slave_name_;

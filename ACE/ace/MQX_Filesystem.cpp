@@ -201,7 +201,7 @@ MQX_Filesystem::read (int fd, unsigned char *buffer, size_t size)
 }
 
 size_t
-MQX_Filesystem::write (int fd, const unsigned char *buffer, size_t size)
+MQX_Filesystem::write (int fd, unsigned char const *buffer, size_t size)
 {
   File *file = get_file (fd);
   if (file == 0)
@@ -591,7 +591,7 @@ size_t __read (int handle, unsigned char *buffer, size_t size)
   return MQX_Filesystem::inst ().read (handle, buffer, size);
 }
 
-size_t __write (int handle, const unsigned char *buffer, size_t size)
+size_t __write (int handle, unsigned char const *buffer, size_t size)
 {
   return MQX_Filesystem::inst ().write (handle, buffer, size);
 }

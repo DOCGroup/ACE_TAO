@@ -5,48 +5,48 @@
 // FUZZ: disable check_for_inline
 
 inline void
-Options::supplier_port (const ACE_TCHAR *port)
+Options::supplier_port (ACE_TCHAR const *port)
 {
   this->supplier_port_ = port;
 }
 
-inline const ACE_TCHAR *
+inline ACE_TCHAR const *
 Options::supplier_port ()
 {
   return this->supplier_port_;
 }
 
 inline void
-Options::supplier_file (const ACE_TCHAR *file)
+Options::supplier_file (ACE_TCHAR const *file)
 {
   this->supplier_file_ = file;
 }
 
-inline const ACE_TCHAR *
+inline ACE_TCHAR const *
 Options::supplier_file ()
 {
   return this->supplier_file_;
 }
 
 inline void
-Options::consumer_file (const ACE_TCHAR *file)
+Options::consumer_file (ACE_TCHAR const *file)
 {
   this->consumer_file_ = file;
 }
 
-inline const ACE_TCHAR *
+inline ACE_TCHAR const *
 Options::consumer_file ()
 {
   return this->consumer_file_;
 }
 
 inline void
-Options::consumer_port (const ACE_TCHAR *port)
+Options::consumer_port (ACE_TCHAR const *port)
 {
   this->consumer_port_ = port;
 }
 
-inline const ACE_TCHAR *
+inline ACE_TCHAR const *
 Options::consumer_port ()
 {
   return this->consumer_port_;

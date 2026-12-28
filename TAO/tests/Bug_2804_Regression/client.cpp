@@ -88,7 +88,7 @@ recursive_union_test (CORBA::ORB_ptr /* orb */,
   CORBA::Any the_any;
 
   // new variant
-  Test::NonRecursiveUnionWithStringStruct3 val3 {};
+  Test::NonRecursiveUnionWithStringStruct3 const val3 {};
   the_any <<= val3;
 
   ::perform_invocation<Test::NonRecursiveUnionWithStringStruct3> (hello,
@@ -105,6 +105,9 @@ recursive_union_test (CORBA::ORB_ptr /* orb */,
 template <typename T>
 struct Caller : public std::function<void(T)>
 {
+  Caller (Caller const &) = default;
+  Caller &operator= (Caller const &) = delete;
+  Caller &operator= (Caller &&) = delete;
   Caller (CORBA::ORB_ptr o, Test::Hello_ptr h)
     : orb (CORBA::ORB::_duplicate (o))
     , hello (Test::Hello::_duplicate (h))

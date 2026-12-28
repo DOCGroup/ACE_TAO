@@ -10,8 +10,8 @@
 #include "ace/OS_NS_stdio.h"
 
 bool verbose = false;
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("middle.ior");
-const ACE_TCHAR *ior = ACE_TEXT ("file://backend.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("middle.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://backend.ior");
 Messaging::SyncScope scope = Messaging::SYNC_NONE;
 long timeout = 2;
 

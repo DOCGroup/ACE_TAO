@@ -103,7 +103,7 @@ TAO249_ServerRequest_Interceptor2::receive_request (
       }
 
       // A value below this UTC offset indicates that POSIX time was used.
-    TimeBase::TimeT the_seventies = ACE_UINT64_LITERAL (0x1B21DD213814000);
+    TimeBase::TimeT const the_seventies = ACE_UINT64_LITERAL (0x1B21DD213814000);
 
       // @warning This test is fragile and will need updating in 2358 A.D.
     if (last_exp_time <= the_seventies)
@@ -158,7 +158,7 @@ TAO249_ServerRequest_Interceptor2::receive_request (
     // Goodbye cruel world !!
     ACE_OS::abort ();
   }
-catch (const CORBA::Exception& ex)
+catch (CORBA::Exception const& ex)
   {
     ACE_DEBUG ((LM_ERROR, "Unexpected (non regression problem) error - test failed\n"));
     ex._tao_print_exception (

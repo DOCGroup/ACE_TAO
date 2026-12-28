@@ -353,7 +353,7 @@ ACE::hash_pjw (char const *str)
 
 #if defined (ACE_HAS_WCHAR)
 u_long
-ACE::hash_pjw (const wchar_t *str, size_t len)
+ACE::hash_pjw (wchar_t const *str, size_t len)
 {
   u_long hash {};
 
@@ -361,7 +361,7 @@ ACE::hash_pjw (const wchar_t *str, size_t len)
     {
       // @@ UNICODE: Does this function do the correct thing with wchar's?
 
-      const wchar_t temp = str[i];
+      wchar_t const temp = str[i];
       hash = (hash << 4) + (temp * 13);
 
       u_long const g = hash & 0xf0000000;
@@ -377,7 +377,7 @@ ACE::hash_pjw (const wchar_t *str, size_t len)
 }
 
 u_long
-ACE::hash_pjw (const wchar_t *str)
+ACE::hash_pjw (wchar_t const *str)
 {
   return ACE::hash_pjw (str, ACE_OS::strlen (str));
 }
@@ -1363,7 +1363,7 @@ ACE::send (ACE_HANDLE handle,
 
 ssize_t
 ACE::sendmsg (ACE_HANDLE handle,
-              const struct msghdr *msg,
+              struct msghdr const *msg,
               int flags,
               ACE_Time_Value const *timeout)
 {
@@ -1393,7 +1393,7 @@ ACE::sendto (ACE_HANDLE handle,
              char const *buf,
              int len,
              int flags,
-             const struct sockaddr *addr,
+             struct sockaddr const *addr,
              int addrlen,
              ACE_Time_Value const *timeout)
 {
@@ -1835,7 +1835,7 @@ ACE::send (ACE_HANDLE handle, size_t n, ...)
 
 ssize_t
 ACE::sendv (ACE_HANDLE handle,
-            const iovec *iov,
+            iovec const *iov,
             int iovcnt,
             ACE_Time_Value const *timeout)
 {
@@ -1861,7 +1861,7 @@ ACE::sendv (ACE_HANDLE handle,
 
 ssize_t
 ACE::sendv_n_i (ACE_HANDLE handle,
-                const iovec *i,
+                iovec const *i,
                 int iovcnt,
                 size_t *bt)
 {
@@ -1927,7 +1927,7 @@ ACE::sendv_n_i (ACE_HANDLE handle,
 
 ssize_t
 ACE::sendv_n_i (ACE_HANDLE handle,
-                const iovec *i,
+                iovec const *i,
                 int iovcnt,
                 ACE_Time_Value const *timeout,
                 size_t *bt)
@@ -2254,7 +2254,7 @@ ACE::readv_n (ACE_HANDLE handle,
 
 ssize_t
 ACE::writev_n (ACE_HANDLE handle,
-               const iovec *i,
+               iovec const *i,
                int iovcnt,
                size_t *bt)
 {
@@ -3381,9 +3381,9 @@ ACE::strndup (char const *str, size_t n)
 
 #if defined (ACE_HAS_WCHAR)
 wchar_t *
-ACE::strndup (const wchar_t *str, size_t n)
+ACE::strndup (wchar_t const *str, size_t n)
 {
-  const wchar_t *t = str;
+  wchar_t const *t = str;
   size_t len;
 
   // Figure out how long this string is (remember, it might not be
@@ -3445,9 +3445,9 @@ ACE::strnnew (char const *str, size_t n)
 
 #if defined (ACE_HAS_WCHAR)
 wchar_t *
-ACE::strnnew (const wchar_t *str, size_t n)
+ACE::strnnew (wchar_t const *str, size_t n)
 {
-  const wchar_t *t = str;
+  wchar_t const *t = str;
   size_t len;
 
   // Figure out how long this string is (remember, it might not be
@@ -3481,7 +3481,7 @@ ACE::strend (char const *s)
 
 #if defined ACE_HAS_WCHAR
 const wchar_t *
-ACE::strend (const wchar_t *s)
+ACE::strend (wchar_t const *s)
 {
   while (*s++ != ACE_TEXT_WIDE ('\0'))
     {
@@ -3515,7 +3515,7 @@ ACE::strnew (char const *s)
 
 #if defined (ACE_HAS_WCHAR)
 wchar_t *
-ACE::strnew (const wchar_t *s)
+ACE::strnew (wchar_t const *s)
 {
   if (s == nullptr)
     {

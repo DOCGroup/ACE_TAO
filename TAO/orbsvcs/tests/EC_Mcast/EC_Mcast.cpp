@@ -876,7 +876,7 @@ ECM_Local_Federation::open (int event_count,
 {
   this->event_count_ = event_count;
 
-  const int bufsize = 512;
+  int const bufsize = 512;
   char buf[bufsize];
   ACE_OS::strcpy (buf, this->federation_->name ());
   ACE_OS::strcat (buf, "/supplier");
@@ -1000,7 +1000,7 @@ ECM_Local_Federation::open_receiver (RtecEventChannelAdmin::EventChannel_ptr ec,
                          ignore_from,
                          addr_server.in ());
 
-  const int bufsize = 512;
+  int const bufsize = 512;
   char buf[bufsize];
   ACE_OS::strcpy (buf, this->name ());
   ACE_OS::strcat (buf, "/receiver");

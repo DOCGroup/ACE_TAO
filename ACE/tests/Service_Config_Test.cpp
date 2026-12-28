@@ -24,7 +24,7 @@
 #include "ace/ARGV.h"
 #include <memory>
 
-static const u_int VARIETIES = 3;
+static u_int const VARIETIES = 3;
 
 static u_int error = 0;
 

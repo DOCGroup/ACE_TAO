@@ -4,10 +4,10 @@
 #include "TestC.h"
 #include "ace/OS_NS_stdio.h"
 
-extern const ACE_TCHAR *group_file;
-extern const ACE_TCHAR *group_ior;
-extern const ACE_TCHAR *direct_obj_file;
-extern const ACE_TCHAR *direct_obj_ior;
+extern ACE_TCHAR const *group_file;
+extern ACE_TCHAR const *group_ior;
+extern ACE_TCHAR const *direct_obj_file;
+extern ACE_TCHAR const *direct_obj_ior;
 
 extern int server_id;
 
@@ -171,7 +171,7 @@ LB_server::get_object_group ()
 }
 
 int
-LB_server::register_servant (Basic *servant, const char *loc)
+LB_server::register_servant (Basic *servant, char const *loc)
 {
   try
     {

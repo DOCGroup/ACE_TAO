@@ -14,6 +14,8 @@
 class HA_Status : public ACE_Service_Object
 {
 public:
+  HA_Status &operator= (HA_Status const &) = delete;
+  HA_Status &operator= (HA_Status &&) = delete;
   int init (int argc, ACE_TCHAR *argv[]) override;
 
 private:

@@ -162,7 +162,7 @@ JAWS_Assoc_Array<KEY,DATA>::find_i (KEY const &k)
 
 template <class KEY, class DATA>
 JAWS_Assoc_Array_Iterator<KEY,DATA>::
-JAWS_Assoc_Array_Iterator (const JAWS_Assoc_Array<KEY, DATA> &aa)
+JAWS_Assoc_Array_Iterator (JAWS_Assoc_Array<KEY, DATA> const &aa)
   : aa_ (aa),
     i_ (0),
     j_ (0)
@@ -265,7 +265,7 @@ JAWS_Assoc_Array_Iterator<KEY,DATA>::is_done ()
 
 template <class KEY, class DATA>
 JAWS_Assoc_Array_Iterator<KEY,DATA>::
-JAWS_Assoc_Array_Iterator (const JAWS_Assoc_Array_Iterator<KEY, DATA> &aai)
+JAWS_Assoc_Array_Iterator (JAWS_Assoc_Array_Iterator<KEY, DATA> const &aai)
   : aa_ (aai.aa_),
     i_ (aai.i_),
     j_ (aai.j_)
@@ -274,7 +274,7 @@ JAWS_Assoc_Array_Iterator (const JAWS_Assoc_Array_Iterator<KEY, DATA> &aai)
 
 template <class KEY, class DATA> void
 JAWS_Assoc_Array_Iterator<KEY,DATA>::
-operator= (const JAWS_Assoc_Array_Iterator<KEY, DATA> &)
+operator= (JAWS_Assoc_Array_Iterator<KEY, DATA> const &)
 {
 }
 

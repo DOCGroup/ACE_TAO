@@ -76,7 +76,7 @@ run_main (int, ACE_TCHAR *[])
 #if defined (ACE_HAS_THREADS)
   Errno::allocate_lock ();
 
-  const u_int threads = ACE_MAX_THREADS;
+  u_int const threads = ACE_MAX_THREADS;
 
   {
     ObjectWithTSS *o {};

@@ -19,7 +19,7 @@
 #if defined (ACE_HAS_THREADS)
 
 const int MAX_TASKS = 4;
-const int MAX_ITERATIONS = 10;
+int const MAX_ITERATIONS = 10;
 
 ACE_Atomic_Op<ACE_Token, int> Test_Task::count_ (0);
 ACE_Atomic_Op<ACE_Token, int> Test_Task::wait_count_ (0);

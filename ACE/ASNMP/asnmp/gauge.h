@@ -39,7 +39,7 @@ class ASNMP_Export Gauge32: public SnmpUInt32
 {
 public:
   /// constructor with a value
-  explicit Gauge32( const unsigned long i = 0);
+  explicit Gauge32( unsigned long const i = 0);
   Gauge32 (Gauge32 const &g);
 
   /// destructor for a Gauge32 (ensure that Value::~Value() is overridden)
@@ -55,7 +55,7 @@ public:
   Gauge32 &operator= (Gauge32 const &uli);
 
   /// overloaded assignment
-  Gauge32& operator=( const unsigned long i);
+  Gauge32& operator=( unsigned long const i);
 
   /// otherwise, behave like an unsigned int
   operator unsigned long();

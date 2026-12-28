@@ -10,6 +10,8 @@ class Servant_Locator
   , public virtual ::CORBA::LocalObject
 {
 public:
+  Servant_Locator &operator= (Servant_Locator const &) = delete;
+  Servant_Locator &operator= (Servant_Locator &&) = delete;
   PortableServer::Servant preinvoke (PortableServer::ObjectId const &oid,
                                      PortableServer::POA_ptr adapter,
                                      char const *operation,

@@ -33,11 +33,11 @@ public:
 
 #if 0 /* not currently used */
   static void setup_conjunction (RtecScheduler::RT_Info &info,
-                                 const char *entry_point);
+                                 char const *entry_point);
   // Sets up a conjunction.
 
   static void setup_disjunction (RtecScheduler::RT_Info &info,
-                                 const char *entry_point);
+                                 char const *entry_point);
   // Sets up a disjunction.
 
 #endif /* not currently used */
@@ -100,7 +100,7 @@ DynSched_Test::register_rt_info (ACE_DynScheduler &scheduler,
 
 void
 DynSched_Test::setup_conjunction (RtecScheduler::RT_Info &info,
-                                  const char *entry_point)
+                                  char const *entry_point)
 {
   // copy the passed entry point string into the RT_Info
   info.entry_point = CORBA::string_dup (entry_point);
@@ -127,7 +127,7 @@ DynSched_Test::setup_conjunction (RtecScheduler::RT_Info &info,
 
 void
 DynSched_Test::setup_disjunction (RtecScheduler::RT_Info &info,
-                                  const char *entry_point)
+                                  char const *entry_point)
 {
   // copy the passed entry point string into the RT_Info
   info.entry_point = CORBA::string_dup (entry_point);

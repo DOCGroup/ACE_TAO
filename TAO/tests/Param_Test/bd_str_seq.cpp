@@ -42,7 +42,7 @@ Test_Bounded_String_Sequence::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  const Param_Test::Bounded_StrSeq *tmp;
+  Param_Test::Bounded_StrSeq const *tmp;
   req->return_value () >>= tmp;
   this->ret_ = new Param_Test::Bounded_StrSeq (*tmp);
 

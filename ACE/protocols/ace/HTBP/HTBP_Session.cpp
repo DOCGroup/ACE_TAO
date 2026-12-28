@@ -117,13 +117,13 @@ ACE::HTBP::Session::Session (ACE::HTBP::Session_Id_t const& id, ACE_INET_Addr *p
   ACE_NEW (outbound_, ACE::HTBP::Channel (this));
 }
 
-ACE::HTBP::Session::Session (const ACE::HTBP::Session &other)
+ACE::HTBP::Session::Session (ACE::HTBP::Session const &other)
 {
   this->operator=(other);
 }
 
 ACE::HTBP::Session&
-ACE::HTBP::Session::operator= (const ACE::HTBP::Session &)
+ACE::HTBP::Session::operator= (ACE::HTBP::Session const &)
 {
   // @TODO: figure out why the assignment operator is here if it is
   // unimplemented? Previously there was an ACE_ASSERT(this == 0)
