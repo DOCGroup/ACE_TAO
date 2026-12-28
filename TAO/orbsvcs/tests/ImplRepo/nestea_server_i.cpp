@@ -39,7 +39,7 @@ int
 Nestea_Server_i::parse_args ()
 {
   ACE_Get_Opt get_opts (this->argc_, this->argv_, ACE_TEXT("do:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)

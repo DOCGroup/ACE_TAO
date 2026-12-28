@@ -366,12 +366,12 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   ACE_Thread_Manager::instance ()->spawn_n (n_threads,
                                             ACE_THR_FUNC (recursion_worker),
-                                            (void *) &rm);
+                                            &rm);
   ACE_Thread_Manager::instance ()->wait ();
 
   ACE_Thread_Manager::instance ()->spawn_n (n_threads,
                                             ACE_THR_FUNC (timed_worker),
-                                            (void *) &rm);
+                                            &rm);
   ACE_Thread_Manager::instance ()->wait ();
 #else
   ACE_UNUSED_ARG (argc);

@@ -75,7 +75,7 @@ Test_DynEnum::run_test ()
 
         de1->set_as_string ("TE_FIRST");
 
-        CORBA::ULong ul_out1 =
+        CORBA::ULong const ul_out1 =
           de1->get_as_ulong ();
 
         analyzer.analyze(de1.in());

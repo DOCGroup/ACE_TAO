@@ -1,5 +1,6 @@
 #include "Foo_A_Statistics.h"
 #include "Foo_A_ClientEngine.h"
+#include "ace/Log_Msg.h"
 
 Foo_A_Statistics::Foo_A_Statistics(unsigned num_clients)
 : num_clients_ (num_clients)
@@ -43,6 +44,9 @@ Foo_A_Statistics::actual_vs_expected()
     {
       if (this->expected_[i] != this->actual_[i])
         {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) Foo_A op%u call count: expected %u, actual %u (%u clients)\n"),
+                      i + 1, this->expected_[i], this->actual_[i], this->num_clients_));
           return false;
         }
 
@@ -59,6 +63,9 @@ Foo_A_Statistics::actual_vs_expected()
         = this->num_clients_ * stats.expected_[i];
       if (actual_size != expected_size)
         {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) Foo_A op%u input count: expected %u, actual %u\n"),
+                      i + 1, expected_size, actual_size));
           return false;
         }
       sort (this->actual_in_values_[i]);
@@ -67,6 +74,11 @@ Foo_A_Statistics::actual_vs_expected()
         {
           if (this->actual_in_values_[i][j] != this->actual_in_values_[i][j + 1] - 1)
             {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%P|%t) Foo_A op%u sorted inputs at indexes %u and %u are ")
+                          ACE_INT32_FORMAT_SPECIFIER ACE_TEXT (" and ") ACE_INT32_FORMAT_SPECIFIER
+                          ACE_TEXT ("; expected consecutive values\n"),
+                          i + 1, j, j + 1, this->actual_in_values_[i][j], this->actual_in_values_[i][j + 1]));
               return false;
             }
         }

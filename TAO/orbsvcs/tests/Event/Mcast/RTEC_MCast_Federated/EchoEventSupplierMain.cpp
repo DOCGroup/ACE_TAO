@@ -267,7 +267,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_DEBUG ((LM_DEBUG,
     "Starting main loop\n"));
 
-    const int EVENT_DELAY_MS = 1000;
+    constexpr int EVENT_DELAY_MS {1000};
 
     while (true) {
       consumer->push (event);

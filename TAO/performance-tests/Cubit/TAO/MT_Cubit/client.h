@@ -152,7 +152,7 @@ private:
   ACE_Time_Value delta_;
 
   /// number of command line arguments.
-  int argc_;
+  int argc_ {};
 
   /// command line argument array.
   ACE_TCHAR **argv_ {};

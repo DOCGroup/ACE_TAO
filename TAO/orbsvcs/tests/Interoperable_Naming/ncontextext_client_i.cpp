@@ -64,7 +64,7 @@ NContextExt_Client_i::get_name ()
   // Use time to produce the seed.
   ACE_OS::srand (static_cast<u_int> (ACE_OS::time (nullptr)));
 
-  const int len = 10;
+  constexpr int len {10};
   char *name_component = CORBA::string_alloc (len);
   char *name_componentPtr = name_component;
 

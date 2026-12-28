@@ -159,7 +159,7 @@ namespace
 
     for (size_t i {}; i < len; ++i)
       {
-        TAO::TypeCodeFactory::TC_Info & info = infos[i];
+        TAO::TypeCodeFactory::TC_Info const & info = infos[i];
 
         if (std::strcmp (info.id, id) == 0)
           {
@@ -633,7 +633,7 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
         {
         case CORBA::tk_enum:
           {
-            CORBA::ULong label;
+            CORBA::ULong label {};
             if (!(cdr >> label))
               {
                 return false;
@@ -649,7 +649,7 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
           break;
         case CORBA::tk_ulong:
           {
-            CORBA::ULong label;
+            CORBA::ULong label {};
             if (!(cdr >> label))
               {
                 return false;
@@ -666,7 +666,7 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
           break;
         case CORBA::tk_long:
           {
-            CORBA::Long label;
+            CORBA::Long label {};
             if (!(cdr >> label))
               {
                 return false;
@@ -683,7 +683,7 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
           break;
         case CORBA::tk_ushort:
           {
-            CORBA::UShort label;
+            CORBA::UShort label {};
             if (!(cdr >> label))
               {
                 return false;
@@ -700,7 +700,7 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
           break;
         case CORBA::tk_short:
           {
-            CORBA::Short label;
+            CORBA::Short label {};
             if (!(cdr >> label))
               {
                 return false;
@@ -717,7 +717,7 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
           break;
         case CORBA::tk_char:
           {
-            CORBA::Char label;
+            CORBA::Char label {};
             if (!(cdr >> CORBA::Any::to_char (label)))
               {
                 return false;
@@ -734,7 +734,7 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
           break;
         case CORBA::tk_boolean:
           {
-            CORBA::Boolean label;
+            CORBA::Boolean label {};
              if (!(cdr >> CORBA::Any::to_boolean (label)))
                {
                  return false;
@@ -751,7 +751,7 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
           break;
         case CORBA::tk_longlong:
           {
-            CORBA::LongLong label;
+            CORBA::LongLong label {};
             if (!(cdr >> label))
               {
                 return false;
@@ -768,7 +768,7 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
           break;
         case CORBA::tk_ulonglong:
           {
-            CORBA::ULongLong label;
+            CORBA::ULongLong label {};
             if (!(cdr >> label))
               {
                 return false;
@@ -838,7 +838,7 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
 
       for (size_t i {}; i < len; ++i)
         {
-          TAO::TypeCodeFactory::TC_Info & info = recursive_tc[i];
+          TAO::TypeCodeFactory::TC_Info const & info = recursive_tc[i];
 
           TAO::TypeCode::Indirected_Type * const rtc =
             dynamic_cast<TAO::TypeCode::Indirected_Type *> (info.type);
@@ -1245,7 +1245,7 @@ TAO::TypeCodeFactory::tc_value_factory (CORBA::TCKind kind,
 
       for (size_t i {}; i < len; ++i)
         {
-          TAO::TypeCodeFactory::TC_Info & info = recursive_tc[i];
+          TAO::TypeCodeFactory::TC_Info const & info = recursive_tc[i];
 
           TAO::TypeCode::Indirected_Type * const rtc =
             dynamic_cast<TAO::TypeCode::Indirected_Type *> (info.type);
@@ -1365,7 +1365,7 @@ namespace
   {
     // ULong since we need to detect indirected TypeCodes, too.
 
-    CORBA::ULong kind;
+    CORBA::ULong kind {};
     if (!(cdr >> kind)
         || (kind >= static_cast<CORBA::ULong> (CORBA::TAO_TC_KIND_COUNT)
             && kind != TYPECODE_INDIRECTION))
@@ -1435,7 +1435,7 @@ namespace
     TAO::TypeCodeFactory::TC_Info_List & indirect_infos,
     TAO::TypeCodeFactory::TC_Info_List & direct_infos)
   {
-    CORBA::Long offset;
+    CORBA::Long offset {};
 
     if (!(cdr >> offset) || offset >= -4)
       {
@@ -1456,7 +1456,7 @@ namespace
         return false;
       }
 
-    CORBA::TCKind kind;
+    CORBA::TCKind kind {};
     if (!(indir_stream >> kind)
 
         // Indirected TypeCode must point to top-level TypeCode.
@@ -1615,7 +1615,7 @@ operator>> (TAO_InputCDR & cdr, CORBA::TypeCode_ptr & tc)
           typecode_type * const tc_struct = dynamic_cast<typecode_type *>(tc_direct);
           for (size_t j {}; j < len; ++j)
             {
-              TAO::TypeCodeFactory::TC_Info & info = recursive_tc[j];
+              TAO::TypeCodeFactory::TC_Info const & info = recursive_tc[j];
 
               TAO::TypeCode::Indirected_Type * const rtc =
                   dynamic_cast<TAO::TypeCode::Indirected_Type *> (info.type);
@@ -1642,7 +1642,7 @@ operator>> (TAO_InputCDR & cdr, CORBA::TypeCode_ptr & tc)
           typecode_type * const tc_union = dynamic_cast<typecode_type *>(tc_direct);
           for (size_t j {}; j < len; ++j)
             {
-              TAO::TypeCodeFactory::TC_Info & info = recursive_tc[j];
+              TAO::TypeCodeFactory::TC_Info const & info = recursive_tc[j];
 
               TAO::TypeCode::Indirected_Type * const rtc =
                 dynamic_cast<TAO::TypeCode::Indirected_Type *> (info.type);
@@ -1671,7 +1671,7 @@ operator>> (TAO_InputCDR & cdr, CORBA::TypeCode_ptr & tc)
           typecode_type * const tc_value = dynamic_cast<typecode_type *>(tc_direct);
           for (size_t j {}; j < len; ++j)
             {
-              TAO::TypeCodeFactory::TC_Info & info = recursive_tc[j];
+              TAO::TypeCodeFactory::TC_Info const & info = recursive_tc[j];
 
               TAO::TypeCode::Indirected_Type * const rtc =
                 dynamic_cast<TAO::TypeCode::Indirected_Type *> (info.type);

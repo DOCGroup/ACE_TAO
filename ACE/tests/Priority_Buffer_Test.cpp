@@ -28,11 +28,10 @@ static const long max_queue = LONG_MAX;
 // producer sends a 0-sized message to inform the consumer to stop
 // reading and exit.
 
-static void *
+static ACE_THR_FUNC_RETURN
 consumer (void *args)
 {
-  ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue =
-    reinterpret_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (args);
+  ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue = static_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (args);
 
   u_long cur_priority = 27;
   ACE_UNUSED_ARG (cur_priority);
@@ -78,7 +77,7 @@ consumer (void *args)
     }
 
   ACE_TEST_ASSERT (local_count == message_count);
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // The producer reads data from the stdin stream, creates a message,
@@ -90,8 +89,7 @@ consumer (void *args)
 static ACE_THR_FUNC_RETURN
 producer (void *args)
 {
-  ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue =
-    reinterpret_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (args);
+  ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue = static_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (args);
 
   ACE_Message_Block *mb {};
 
@@ -112,10 +110,10 @@ producer (void *args)
 
       // Enqueue in priority order.
       if (msg_queue->enqueue_prio (mb) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%t) %p\n"),
-                           ACE_TEXT ("put_next")),
-                          0);
+        {
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t) %p\n"), ACE_TEXT ("put_next")));
+          return ACE_THR_FUNC_RETURN_NULL;
+        }
     }
 
   // Now send a 0-sized shutdown message to the other thread
@@ -153,10 +151,7 @@ run_main (int, ACE_TCHAR *[])
   // Message queue.
   ACE_Message_Queue<ACE_MT_SYNCH> msg_queue (max_queue);
 
-  if (ACE_Thread_Manager::instance ()->spawn
-      (ACE_THR_FUNC (producer),
-       (void *) &msg_queue,
-       THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (producer, &msg_queue, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),

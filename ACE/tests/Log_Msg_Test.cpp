@@ -331,7 +331,7 @@ test_log_msg_features (ACE_TCHAR const *program)
 
   // Print out the binary bytes of the array in hex form.
   ACE_LOG_MSG->log_hexdump (LM_DEBUG,
-                            (char *) array,
+                            reinterpret_cast<char const *> (array),
                             sizeof array);
 
   // Disable the LM_DEBUG and LM_INFO messages.

@@ -725,7 +725,7 @@ operator+ (TAO_Literal_Constraint const& left,
       }
     case TAO_SIGNED:
       {
-        CORBA::LongLong result = static_cast<CORBA::LongLong> (left) +
+        CORBA::LongLong const result = static_cast<CORBA::LongLong> (left) +
                                  static_cast<CORBA::LongLong> (right);
         return TAO_Literal_Constraint (result);
       }
@@ -754,7 +754,7 @@ operator- (TAO_Literal_Constraint const& left,
       }
     case TAO_SIGNED:
       {
-        CORBA::LongLong result = static_cast<CORBA::LongLong> (left) -
+        CORBA::LongLong const result = static_cast<CORBA::LongLong> (left) -
                                  static_cast<CORBA::LongLong> (right);
         return TAO_Literal_Constraint (result);
       }
@@ -783,7 +783,7 @@ operator* (TAO_Literal_Constraint const& left,
       }
     case TAO_SIGNED:
       {
-        CORBA::LongLong result = static_cast<CORBA::LongLong> (left) *
+        CORBA::LongLong const result = static_cast<CORBA::LongLong> (left) *
                                  static_cast<CORBA::LongLong> (right);
         return TAO_Literal_Constraint (result);
       }
@@ -820,7 +820,7 @@ operator/ (TAO_Literal_Constraint const& left,
           return TAO_Literal_Constraint (static_cast<CORBA::LongLong> (0));
         }
 
-        CORBA::LongLong result = static_cast<CORBA::LongLong> (left) /
+        CORBA::LongLong const result = static_cast<CORBA::LongLong> (left) /
                                  static_cast<CORBA::LongLong> (right);
         return TAO_Literal_Constraint (result);
       }

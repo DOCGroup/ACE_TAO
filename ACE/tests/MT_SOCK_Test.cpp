@@ -153,8 +153,7 @@ client (void *arg)
 ACE_THR_FUNC_RETURN
 server (void *arg)
 {
-  ACE_SOCK_Acceptor *peer_acceptor =
-    static_cast<ACE_SOCK_Acceptor *> (arg);
+  ACE_SOCK_Acceptor *peer_acceptor = static_cast<ACE_SOCK_Acceptor *> (arg);
 
   if (peer_acceptor->enable (ACE_NONBLOCK) == -1)
     {
@@ -372,7 +371,7 @@ spawn (int num_clients)
             }
         }
 
-      server ((void *) std::addressof (peer_acceptor));
+      server (std::addressof (peer_acceptor));
 
       peer_acceptor.close();
 
@@ -387,10 +386,7 @@ spawn (int num_clients)
 
       ACE_DEBUG((LM_DEBUG, "Spawning server...\n"));
 
-      if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (server),
-           (void *) &peer_acceptor,
-           THR_BOUND | THR_DETACHED) == -1)
+      if (ACE_Thread_Manager::instance ()->spawn (server, &peer_acceptor, THR_BOUND | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
                     ACE_TEXT ("spawn: failed"),
@@ -398,11 +394,7 @@ spawn (int num_clients)
 
       ACE_DEBUG((LM_DEBUG, "Spawning %d clients...\n", num_clients));
 
-      if (ACE_Thread_Manager::instance ()->spawn_n
-          (num_clients,
-           ACE_THR_FUNC (client),
-           (void *) &server_addr,
-           THR_BOUND | THR_DETACHED) == -1)
+      if (ACE_Thread_Manager::instance ()->spawn_n (num_clients, client, &server_addr, THR_BOUND | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
                     ACE_TEXT ("spawn: failed 2"),

@@ -24,7 +24,7 @@ TAO_Hash_LogStore::list_logs ()
   DsLogAdmin::LogList* list;
 
   // Figure out the length of the list.
-  CORBA::ULong len = static_cast<CORBA::ULong> (hash_map_.current_size ());
+  CORBA::ULong const len = static_cast<CORBA::ULong> (hash_map_.current_size ());
 
   // Allocate the list of <len> length.
   ACE_NEW_THROW_EX (list,
@@ -60,7 +60,7 @@ TAO_Hash_LogStore::list_logs_by_id ()
   DsLogAdmin::LogIdList* list;
 
   // Figure out the length of the list.
-  CORBA::ULong len = static_cast<CORBA::ULong> (hash_map_.current_size ());
+  CORBA::ULong const len = static_cast<CORBA::ULong> (hash_map_.current_size ());
 
   // Allocate the list of <len> length.
   ACE_NEW_THROW_EX (list,
