@@ -2908,7 +2908,7 @@ TAO_ORB_Core::resolve_rir (char const *name)
   // Get the table of initial references specified through
   // -ORBInitRef.
   ACE_CString ior;
-  ACE_CString const object_id ((const char *) name);
+  ACE_CString const object_id (name);
 
   // Get the list of initial reference prefixes specified through
   // -ORBDefaultInitRef.

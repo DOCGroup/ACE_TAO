@@ -9,7 +9,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
   char* host {};
   int nsamples = 10000;
-  int c;
+  int c {};
 
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT("h:i:"));
@@ -17,7 +17,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
   while ((c = getopt ()) != -1)
     {
   //FUZZ: enable check_for_lack_ACE_OS
-      switch ((char) c)
+      switch (c)
         {
         case 'h':
           host = getopt.opt_arg ();

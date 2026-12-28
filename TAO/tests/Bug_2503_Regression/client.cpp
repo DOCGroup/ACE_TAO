@@ -40,7 +40,7 @@ void
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:i:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
   {

@@ -5,6 +5,10 @@
 #include "ace/Thread_Manager.h"
 #include "ace/Handle_Set.h"
 #include "ace/CDR_Stream.h"
+#include "ace/OS_NS_sys_socket.h"
+#include <memory>
+#include <new>
+#include <utility>
 
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
@@ -33,20 +37,47 @@ extern "C" {
 
 #ifdef ACE_HAS_SCTP
 
-// structure to bundle arguments for thread functions
-struct ArgStruct {
-  ACE_SOCK_SEQPACK_Association * stream;
+struct Stream_Deleter
+{
+  void operator() (ACE_SOCK_SEQPACK_Association *stream) const
+  {
+    stream->close ();
+    delete stream;
+  }
+};
+
+using Stream_Ptr = std::unique_ptr<ACE_SOCK_SEQPACK_Association, Stream_Deleter>;
+
+// Own the connection until setup fails or the worker finishes.
+struct ArgStruct
+{
+  Stream_Ptr stream;
   ACE_CDR::ULong numIters {};
 };
+
+static bool
+receive_complete (ACE_SOCK_SEQPACK_Association &stream, void *buffer, size_t length)
+{
+  size_t bytes_received {};
+  if (stream.recv_n (buffer, length, nullptr, &bytes_received) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("recv_n")), false);
+    }
+  if (bytes_received != length)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Incomplete request: received %B of %B bytes\n"),
+                         bytes_received, length), false);
+    }
+  return true;
+}
 
 // thread function that serves the client for the UnMarshalled Octet
 // test
 static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
   // unbundle the arguments
-  ArgStruct * args = reinterpret_cast<ArgStruct *> (arg);
-  ACE_SOCK_SEQPACK_Association * const dataModeStream = args->stream;
+  std::unique_ptr<ArgStruct> const args (static_cast<ArgStruct *> (arg));
+  ACE_SOCK_SEQPACK_Association * const dataModeStream = args->stream.get ();
   ACE_CDR::ULong numIterations = args->numIters;
-  delete args;
 
   // serve the client for numIterations synchronous invocations
   do {
@@ -55,28 +86,27 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
     size_t bt;
     ACE_CDR::ULong msgBufSize {};
     // read the size of the buffer to follow
-    if ((dataModeStream->recv_n(&msgBufSize, ACE_CDR::LONG_SIZE, 0, &bt)) == -1)
-      ACE_ERROR_RETURN((LM_ERROR,
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("recv_n")),
-                       0);
+    if (!receive_complete (*dataModeStream, &msgBufSize, ACE_CDR::LONG_SIZE))
+      {
+        return ACE_THR_FUNC_RETURN_NULL;
+      }
     msgBufSize = ACE_NTOHL(msgBufSize);
 
-    // allocate the buffer for the message payload
-    ACE_CDR::Octet * msgBuf = 0;
-    ACE_NEW_RETURN(msgBuf,
-                   ACE_CDR::Octet[msgBufSize],
-                   0);
+    {
+      // allocate the buffer for the message payload
+      std::unique_ptr<ACE_CDR::Octet[]> msgBuf (new (std::nothrow) ACE_CDR::Octet[msgBufSize]);
+      if (!msgBuf)
+        {
+          errno = ENOMEM;
+          return ACE_THR_FUNC_RETURN_NULL;
+        }
 
-    // read the buffer
-    if ((dataModeStream->recv_n(msgBuf, msgBufSize, 0, &bt)) == -1)
-      ACE_ERROR_RETURN((LM_ERROR,
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("recv_n")),
-                       0);
-
-    // clean up the allocated buffer
-    delete[] msgBuf;
+      // read the buffer
+      if (!receive_complete (*dataModeStream, msgBuf.get (), msgBufSize))
+        {
+          return ACE_THR_FUNC_RETURN_NULL;
+        }
+    }
 
     // SEND A REPLY TO THE CLIENT
 
@@ -89,11 +119,7 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
                        0);
   } while (--numIterations);
 
-  // close and destroy the stream
-  dataModeStream->close();
-  delete dataModeStream;
-
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // sets up the dataModeSocket Stream, reads the test header infomation
@@ -103,8 +129,14 @@ static void run_server (ACE_HANDLE handle)
   ACE_INET_Addr cli_addr;
   // create a new stream and initialized with the handle returned by
   // accept
-  ACE_SOCK_SEQPACK_Association * dataModeStream = new ACE_SOCK_SEQPACK_Association;
-  dataModeStream->set_handle (handle);
+  Stream_Ptr dataModeStream (new (std::nothrow) ACE_SOCK_SEQPACK_Association (handle));
+  if (!dataModeStream)
+    {
+      ACE_OS::closesocket (handle);
+      errno = ENOMEM;
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("allocate stream")));
+      return;
+    }
 
   // Make sure we're not in non-blocking mode.
   if (dataModeStream->disable (ACE_NONBLOCK) == -1){
@@ -149,20 +181,16 @@ static void run_server (ACE_HANDLE handle)
   // hdr bufSize is hardcoded to 8 bytes
   // (4 for a CDR-encoded boolean and 4 for a CDR-encoded ULong)
   ACE_CDR::ULong const hdrBufSize = 8;
-  // allocate a raw buffer large enough to receive the header and be
-  // properly aligned for the CDR decoding.
-  ACE_CDR::Char * hdrBuf= new ACE_CDR::Char[hdrBufSize+ACE_CDR::MAX_ALIGNMENT];
+  // Leave room to align the header for CDR decoding.
+  ACE_CDR::Char hdrBuf[hdrBufSize + ACE_CDR::MAX_ALIGNMENT];
   // align the raw buffer before reading data into it.
   char * hdrBuf_a = ACE_ptr_align_binary(hdrBuf, ACE_CDR::MAX_ALIGNMENT);
 
-  size_t bt;
-  // read the header
-  if ((dataModeStream->recv_n(hdrBuf_a, hdrBufSize, 0, &bt)) == -1){
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("recv_n")));
-    return;
-  }
+  // Read the complete header before attempting CDR decoding.
+  if (!receive_complete (*dataModeStream, hdrBuf_a, hdrBufSize))
+    {
+      return;
+    }
 
   // pass the CDR encoded data into an ACE_InputCDR class. hdrCDR does
   // NOT copy this data. Nor does it delete. It assumes the buffer
@@ -170,45 +198,45 @@ static void run_server (ACE_HANDLE handle)
   ACE_InputCDR hdrCDR(hdrBuf_a, hdrBufSize);
 
   ACE_CDR::Boolean byteOrder {};
-  ACE_CDR::ULong numIterations;
+  ACE_CDR::ULong numIterations {};
 
   // extract the data
   hdrCDR >> ACE_InputCDR::to_boolean (byteOrder);
   hdrCDR.reset_byte_order(byteOrder);
   hdrCDR >> numIterations;
 
-  // make sure the stream is good after the extractions
-  if (!hdrCDR.good_bit()){
-    ACE_ERROR((LM_ERROR,
-               ACE_TEXT ("%p\n"),
-               ACE_TEXT ("hdrCDR")));
-
-    return;
-  }
+  if (!hdrCDR.good_bit () || numIterations == 0)
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Invalid benchmark header\n")));
+      return;
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) Test for %u iterations\n"),
               numIterations));
 
-  // deallocate the header buffer
-  delete[] hdrBuf;
-
-  // bundle up the arguments
-  ArgStruct * args = new ArgStruct;
-  args->stream = dataModeStream;
+  // The argument object retains ownership if spawning the worker fails.
+  std::unique_ptr<ArgStruct> args (new (std::nothrow) ArgStruct);
+  if (!args)
+    {
+      errno = ENOMEM;
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("allocate worker arguments")));
+      return;
+    }
+  args->stream = std::move (dataModeStream);
   args->numIters = numIterations;
 
 #if defined (ACE_HAS_THREADS)
   // Spawn a new thread and run the new connection in that thread of
   // control using the <server> function as the entry point.
-  if (ACE_Thread_Manager::instance ()->spawn (unmarshalledOctetServer,
-                                              reinterpret_cast<void *> (args),
-                                              THR_DETACHED) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) %p\n"),
-                ACE_TEXT ("spawn")));
+  if (ACE_Thread_Manager::instance ()->spawn (unmarshalledOctetServer, args.get (), THR_DETACHED) == -1)
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("spawn")));
+      return;
+    }
+  args.release ();
 #else
-  (*unmarshalledOctetServer) (reinterpret_cast<void *> (args));
+  unmarshalledOctetServer (args.release ());
 #endif /* ACE_HAS_THREADS */
 }
 

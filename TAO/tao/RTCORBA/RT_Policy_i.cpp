@@ -1120,7 +1120,7 @@ TAO_Protocol_Properties_Factory::create_transport_protocol_property (IOP::Profil
       int const recv_buffer_size = orb_core ? orb_core->orb_params ()->sock_rcvbuf_size () : 0;
       int const no_delay = orb_core ? orb_core->orb_params ()->nodelay () : 0;
       CORBA::Boolean const keep_alive = orb_core ? orb_core->orb_params ()->sock_keepalive () : true;
-      CORBA::Boolean dont_route = orb_core ? orb_core->orb_params ()->sock_dontroute () : false;
+      CORBA::Boolean const dont_route = orb_core ? orb_core->orb_params ()->sock_dontroute () : false;
       CORBA::Boolean enable_network_priority {};
 
       ACE_NEW_RETURN (property,

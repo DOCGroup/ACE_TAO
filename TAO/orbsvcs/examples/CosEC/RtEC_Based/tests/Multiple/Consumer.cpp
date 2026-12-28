@@ -11,7 +11,7 @@ int
 Consumer::parse_args (int argc, ACE_TCHAR *argv [])
 {
  ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("n:c:"));
-  int opt;
+  int opt {};
 
   while ((opt = get_opt ()) != EOF)
     {

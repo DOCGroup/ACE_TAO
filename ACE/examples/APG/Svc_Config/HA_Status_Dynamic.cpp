@@ -21,7 +21,7 @@ HA_Status::init (int argc, ACE_TCHAR *argv[])
   {
     return -1;
   }
-  int option;
+  int option {};
   ACE_TCHAR config_file[MAXPATHLEN];
   ACE_OS::strcpy (config_file, ACE_TEXT ("HAStatus.conf"));
   while ((option = cmd_opts ()) != EOF)

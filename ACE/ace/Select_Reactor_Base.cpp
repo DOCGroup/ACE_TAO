@@ -761,7 +761,7 @@ ACE_Select_Reactor_Notify::notify (ACE_Event_Handler *event_handler,
 #endif /* ACE_HAS_REACTOR_NOTIFICATION_QUEUE */
 
   ssize_t const n = ACE::send (this->notification_pipe_.write_handle (),
-                               (char *) &buffer,
+                               &buffer,
                                sizeof buffer,
                                timeout);
   if (n == -1)
@@ -939,7 +939,7 @@ ACE_Select_Reactor_Notify::read_notify_pipe (ACE_HANDLE handle,
   // 0: nothing read at all
   // 1: complete buffer read
 
-  ssize_t const n = ACE::recv (handle, (char *) &buffer, sizeof buffer);
+  ssize_t const n = ACE::recv (handle, &buffer, sizeof buffer);
 
   if (n > 0)
     {

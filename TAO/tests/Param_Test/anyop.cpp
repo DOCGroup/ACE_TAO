@@ -109,10 +109,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
 
           {
-            CORBA::Short i = 123;
+            CORBA::Short const i = 123;
             any <<= i;
 
-            CORBA::Short o;
+            CORBA::Short o {};
 
             if (!(any >>= o)
                 || i != o)
@@ -124,10 +124,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
 
           {
-            CORBA::Long i = 123;
+            CORBA::Long const i = 123;
             any <<= i;
 
-            CORBA::Long o;
+            CORBA::Long o {};
 
             if (!(any >>= o)
                 || i != o)
@@ -139,10 +139,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
 
           {
-            CORBA::ULongLong i = 123;
+            CORBA::ULongLong const i = 123;
             any <<= i;
 
-            CORBA::ULongLong o;
+            CORBA::ULongLong o {};
 
             if (!(any >>= o)
                 || i != o)
@@ -154,10 +154,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
 
           {
-            CORBA::Double i = 123;
+            CORBA::Double const i = 123;
             any <<= i;
 
-            CORBA::Double o;
+            CORBA::Double o {};
 
             if (!(any >>= o) || !ACE::is_equal (i, o))
               {
@@ -177,7 +177,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             any <<= *i;
 
             CORBA::Any const *o {};
-            CORBA::Short oo;
+            CORBA::Short oo {};
 
             if (!(any >>= o)
                 || !(*o >>= oo)

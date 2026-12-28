@@ -1447,9 +1447,9 @@ ACE_OS::sema_destroy (ACE_sema_t *s)
           ACE_OS::sema_unlink (s->name_);
         }
 #if defined (ACE_HAS_ALLOC_HOOKS)
-      ACE_Allocator::instance()->free ((void *) s->name_);
+      ACE_Allocator::instance()->free (s->name_);
 #else
-      ACE_OS::free ((void *) s->name_);
+      ACE_OS::free (s->name_);
 #endif /* ACE_HAS_ALLOC_HOOKS */
       return ::sem_close (s->sema_);
     }
@@ -1476,9 +1476,9 @@ ACE_OS::sema_destroy (ACE_sema_t *s)
     {
       r0 = ACE_OS::unlink (s->name_);
 #if defined (ACE_HAS_ALLOC_HOOKS)
-      ACE_Allocator::instance()->free ((void *) s->name_);
+      ACE_Allocator::instance()->free (s->name_);
 #else
-      ACE_OS::free ((void *) s->name_);
+      ACE_OS::free (s->name_);
 #endif /* ACE_HAS_ALLOC_HOOKS */
       s->name_ = 0;
     }
@@ -2812,10 +2812,10 @@ ACE_OS::thr_join (ACE_hthread_t thr_handle,
     }
 #   endif /* _WIN32_WINNT */
 
-  ACE_THR_FUNC_RETURN local_status = 0;
+  ACE_THR_FUNC_RETURN local_status {ACE_THR_FUNC_RETURN_NULL};
 
-  // Make sure that status is non-NULL.
-  if (status == 0)
+  // Supply storage when the caller ignores the exit status.
+  if (status == nullptr)
     {
       status = &local_status;
     }

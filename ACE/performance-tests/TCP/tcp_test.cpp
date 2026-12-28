@@ -348,7 +348,7 @@ Server::Server (ACE_INET_Addr const &addr)
     {
       if (this->endpoint_.set_option (SOL_SOCKET,
                                       SO_SNDBUF,
-                                      (void *) std::addressof (so_bufsz),
+                                      std::addressof (so_bufsz),
                                       sizeof (so_bufsz)) == -1
           && errno != ENOTSUP)
         {
@@ -362,7 +362,7 @@ Server::Server (ACE_INET_Addr const &addr)
     {
       if (this->endpoint_.set_option (SOL_SOCKET,
                                       SO_RCVBUF,
-                                      (void *) std::addressof (so_bufsz),
+                                      std::addressof (so_bufsz),
                                       sizeof (so_bufsz)) == -1
                && errno != ENOTSUP)
         {
