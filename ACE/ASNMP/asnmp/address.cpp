@@ -466,7 +466,7 @@ int IpAddress::parse_dotted_ipstring( char const *inaddr)
 
     value = ( unsigned int) ACE_OS::strtod(ip_token,0);
     if (( value > 0)&& ( value <=255))
-      address_buffer[token_count] = (unsigned char) value;
+      address_buffer[token_count] = static_cast<unsigned char> (value);
     else
       if (ACE_OS::strcmp(ip_token,"0")==0)
         address_buffer[token_count]= (unsigned char) 0;
@@ -1380,13 +1380,13 @@ int IpxAddress::parse_address( char const *inaddr)
   str1= ( unsigned char *) temp;
 
   // check len of the network portion
-  if ( std::strlen((char *) str1) != 8)
+  if ( std::strlen(reinterpret_cast<char const *> (str1)) != 8)
   {
     return 0;
   }
 
   // check len of mac portion
-  if ( std::strlen( (char *) str2) != 12)
+  if ( std::strlen( reinterpret_cast<char const *> (str2)) != 12)
   {
     return 0;
   }
@@ -2406,7 +2406,7 @@ GenAddress::operator char const *() const
     return static_cast<char const *> (*address);      // pass thru
   else
   {
-    return (char *)output_buffer;
+    return output_buffer;
   }
 }
 
@@ -2417,7 +2417,7 @@ char const * GenAddress::to_string()
     return address->to_string();        // pass thru
   else
   {
-    return (char *)output_buffer;
+    return output_buffer;
   }
 }
 

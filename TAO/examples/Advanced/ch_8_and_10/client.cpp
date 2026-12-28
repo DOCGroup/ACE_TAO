@@ -192,10 +192,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         std::cout << std::endl;
 
         // Change the location of first device in the list
-        CCS::AssetType const anum = list[(CORBA::ULong) 0]->asset_num();
+        CCS::AssetType const anum = list[0]->asset_num ();
         std::cout << "Changing location of device "
                   << anum << "." << std::endl;
-        list[(CORBA::ULong) 0]->location("Earth");
+        list[0]->location ("Earth");
         // Check that the location was updated
         std::cout << "New details for device "
                   << anum << " are:" << std::endl;

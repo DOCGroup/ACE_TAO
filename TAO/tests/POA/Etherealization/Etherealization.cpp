@@ -140,7 +140,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         // Create a reference with user created ID in child POA which
         // uses the Servant_Activator.
-        PortableServer::ObjectId_var id =
+        PortableServer::ObjectId_var const id =
           PortableServer::string_to_ObjectId ("without reference counting");
 
         object =
@@ -157,7 +157,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         // Create a reference with user created ID in child POA which
         // uses the Servant_Activator.
-        PortableServer::ObjectId_var id =
+        PortableServer::ObjectId_var const id =
           PortableServer::string_to_ObjectId ("with reference counting");
 
         object =
@@ -174,7 +174,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         // Create a reference with user created ID in child POA which
         // uses the Servant_Activator.
-        PortableServer::ObjectId_var id =
+        PortableServer::ObjectId_var const id =
           PortableServer::string_to_ObjectId ("no call made");
 
         object =

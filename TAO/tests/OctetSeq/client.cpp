@@ -18,7 +18,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("vk:i:s:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -108,7 +108,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       for (int i = 0; i != options.niterations; ++i)
         {
-          CORBA::ULong r = ACE_OS::rand_r (&options.seed);
+          CORBA::ULong const r = ACE_OS::rand_r (&options.seed);
           Test::Index const idx = (r % nelements);
 
           if (i % 100 == 0)

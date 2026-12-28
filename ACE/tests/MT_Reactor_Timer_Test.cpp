@@ -94,7 +94,7 @@ Time_Handler::svc ()
   // This one may get the callback before we return, so serialize.
   this->lock_.acquire ();
   this->timer_id_[0] = r->schedule_timer(this,
-                                         (const void *) nullptr,
+                                         nullptr,
                                          ACE_Time_Value (0, -5));
   this->lock_.release ();
   ACE_OS::sleep(3);

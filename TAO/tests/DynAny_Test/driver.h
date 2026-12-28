@@ -48,7 +48,7 @@ private:
 
   TEST_TYPE test_type_;
 
-  bool debug_;
+  bool debug_ {};
 };
 
 #endif /* DRIVER_H */

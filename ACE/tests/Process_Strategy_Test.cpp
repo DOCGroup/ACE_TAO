@@ -218,7 +218,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
 
   // Store the initial value of the count in the file.
   if (ACE_OS::write (this->file_lock_.get_handle (),
-                     (const void *) &count,
+                     &count,
                      sizeof count) != static_cast<ssize_t> (sizeof count))
     {
       ACE_ERROR ((LM_ERROR,
@@ -297,7 +297,7 @@ Counting_Service::read ()
 
   int count;
   if (ACE_OS::pread (OPTIONS::instance ()->file_lock ().get_handle (),
-                     (void *) &count,
+                     &count,
                      sizeof count,
                      0) != static_cast<ssize_t> (sizeof count))
     {
@@ -337,7 +337,7 @@ Counting_Service::inc ()
 
   int count;
   if (ACE_OS::pread (OPTIONS::instance ()->file_lock ().get_handle (),
-                     (void *) &count,
+                     &count,
                      sizeof count,
                      0) != static_cast<ssize_t> (sizeof count))
     {
@@ -354,7 +354,7 @@ Counting_Service::inc ()
   ++count;
 
   if (ACE_OS::pwrite (OPTIONS::instance ()->file_lock ().get_handle (),
-                      (const void *) &count,
+                      &count,
                       sizeof count,
                       0) != static_cast<ssize_t> (sizeof count))
     {
@@ -492,11 +492,10 @@ Counting_Service::open (void *)
 
 // Execute the client tests.
 
-void *
+ACE_THR_FUNC_RETURN
 client (void *arg)
 {
-  ACE_INET_Addr *remote_addr =
-    reinterpret_cast<ACE_INET_Addr *> (arg);
+  ACE_INET_Addr *remote_addr = static_cast<ACE_INET_Addr *> (arg);
   ACE_INET_Addr server_addr (remote_addr->get_port_number (),
                              ACE_DEFAULT_SERVER_HOST);
   ACE_SOCK_Stream stream;
@@ -629,7 +628,7 @@ client (void *arg)
   // Remove the filename.
   ACE_OS::unlink (OPTIONS::instance ()->filename ());
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Performs the server activities.
@@ -718,18 +717,12 @@ run_main (int argc, ACE_TCHAR *argv[])
           /* NOTREACHED */
         }
 #elif defined (ACE_HAS_THREADS)
-      if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (server),
-           (void *) 0,
-           THR_NEW_LWP | THR_DETACHED) == -1)
+      if (ACE_Thread_Manager::instance ()->spawn (server, nullptr, THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
                     ACE_TEXT ("thread create failed")));
 
-      if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (client),
-           (void *) &server_addr,
-           THR_NEW_LWP | THR_DETACHED) == -1)
+      if (ACE_Thread_Manager::instance ()->spawn (client, &server_addr, THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
                     ACE_TEXT ("thread create failed")));

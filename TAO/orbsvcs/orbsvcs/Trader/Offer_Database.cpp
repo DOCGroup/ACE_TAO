@@ -282,7 +282,7 @@ parse_offer_id (const CosTrading::OfferId offer_id,
                 CORBA::ULong& id)
 {
   // Get service type: it is everything from 17th character to the end.
-  service_type = (char *) offer_id + 16;
+  service_type = offer_id + 16;
 
   // Get id: temporarily put the end of string character where the service
   // type starts, convert to number, replace the character back.

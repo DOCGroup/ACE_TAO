@@ -289,7 +289,7 @@ run_main (int, ACE_TCHAR *[])
                   ACE_TEXT ("time_t is at least 64bit, this platform will not have problems after 2038\n")));
     }
 
-  ret += timeval_test_func ((ACE_Time_Value *) &ACE_Time_Value::zero);
+  ret += timeval_test_func (&ACE_Time_Value::zero);
 
   // Test whether some times in the past and the future are correctly converted to year/month, no need to check
   // day/time as that could be challenging due to timezones.

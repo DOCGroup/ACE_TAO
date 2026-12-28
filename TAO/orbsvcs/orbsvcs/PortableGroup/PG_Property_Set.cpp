@@ -291,8 +291,8 @@ int TAO_PG::test_encode_decode ()
       ORBSVCS_ERROR ( (LM_ERROR,
         "%n\n%T: %s = \"%s\" expecting \"%s\"\n",
           testStringKey,
-          (int)stringResult,
-          (int)testString
+          stringResult,
+          testString
         ));
       result = 0;
     }

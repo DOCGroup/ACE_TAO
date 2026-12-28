@@ -146,7 +146,7 @@ Task::svc ()
             }
         }
       ACE_hrtime_t const duration = ACE_OS::gethrtime () - start;
-      double tp = ((double) this->options_.iterations) / (duration / 1000000);
+      double tp = static_cast<double> (this->options_.iterations) / (duration / 1000000);
       tp *= 1000.0;
       ACE_DEBUG ((LM_DEBUG, "Throughput: %d\n", tp));
 

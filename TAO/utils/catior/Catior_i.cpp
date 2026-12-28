@@ -186,7 +186,7 @@ Catior_i::catior (char const * str)
   ACE_CDR::mb_align (std::addressof (mb));
 
   char * const buffer = mb.rd_ptr ();
-  char const * tmp = (char *) str;
+  char const *tmp = str;
   size_t len {};
 
   CORBA::Boolean continue_decoding;
