@@ -379,7 +379,7 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::activate_svc_handler
       result = -1;
     }
 
-  if (result == 0 && svc_handler->open ((void *) this) == -1)
+  if (result == 0 && svc_handler->open (this) == -1)
     {
       result = -1;
     }
@@ -866,8 +866,8 @@ template <typename SVC_HANDLER, typename PEER_ACCEPTOR>
 ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::~ACE_Strategy_Acceptor ()
 {
   ACE_TRACE ("ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::~ACE_Strategy_Acceptor");
-  ACE_OS::free ((void *) this->service_name_);
-  ACE_OS::free ((void *) this->service_description_);
+  ACE_OS::free (this->service_name_);
+  ACE_OS::free (this->service_description_);
   this->handle_close ();
 }
 

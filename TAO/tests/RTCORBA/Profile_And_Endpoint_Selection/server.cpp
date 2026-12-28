@@ -102,7 +102,7 @@ static int
 parse_args (int argc, ACE_TCHAR **argv)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("b:d:l:o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -183,7 +183,7 @@ vanilla_poa (CORBA::ORB_ptr orb,
   policies[policies.length () - 1] =
     implicit_activation_policy;
 
-  PortableServer::POA_var poa =
+  PortableServer::POA_var const poa =
     root_poa->create_POA ("child",
                           poa_manager,
                           policies);
@@ -263,7 +263,7 @@ rt_poa (CORBA::ORB_ptr orb,
   policies[policies.length () - 1] =
     implicit_activation_policy;
 
-  PortableServer::POA_var poa =
+  PortableServer::POA_var const poa =
     root_poa->create_POA ("rt_poa",
                           poa_manager,
                           policies);

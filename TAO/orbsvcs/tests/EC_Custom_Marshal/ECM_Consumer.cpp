@@ -12,6 +12,7 @@
 
 #include "ace/Get_Opt.h"
 #include <memory>
+#include <algorithm>
 #include "ace/Sched_Params.h"
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_unistd.h"
@@ -190,7 +191,7 @@ Driver::push_consumer (void* /* consumer_cookie */,
 
   this->recv_count_ += events.length ();
 
-  int const x = this->event_count_ / 10;
+  int const x = (std::max) (1, this->event_count_ / 10);
   if (this->recv_count_ % x == 0)
     {
       ACE_DEBUG ((LM_DEBUG,

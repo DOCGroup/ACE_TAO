@@ -40,6 +40,10 @@ public:
 #endif  // ACE_USES_WCHAR
 
   ~ACE_Argv_Type_Converter ();
+  ACE_Argv_Type_Converter (ACE_Argv_Type_Converter const &) = delete;
+  ACE_Argv_Type_Converter (ACE_Argv_Type_Converter &&) = delete;
+  ACE_Argv_Type_Converter &operator= (ACE_Argv_Type_Converter const &) = delete;
+  ACE_Argv_Type_Converter &operator= (ACE_Argv_Type_Converter &&) = delete;
 
   /// Returns the pointer of converted command line.
   ACE_TCHAR** get_TCHAR_argv ();
@@ -51,12 +55,6 @@ public:
   int& get_argc ();
 
 private:
-  /// Copy Constructor should not be used.
-  ACE_Argv_Type_Converter (const ACE_Argv_Type_Converter&);
-
-  /// Assignment '=' operator should not be used.
-  ACE_Argv_Type_Converter operator= (const ACE_Argv_Type_Converter&);
-
 #if defined (ACE_USES_WCHAR)
 
   /// Perform common initialization for two Ctor's.

@@ -62,14 +62,14 @@ test_transport_current (CORBA::ORB_ptr orb)
   ::TAO::CounterT rr = tc->messages_received ();
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Tester (%P|%t) Transport [%q] [%C:%d -> %C:%d] ")
-              ACE_TEXT ("Sent/Received [bytes=%q/%q, messages=%q/%q]\n"),
-              (ACE_UINT64)id,
+              ACE_TEXT ("Tester (%P|%t) Transport [%d] [%C:%d -> %C:%d] ")
+              ACE_TEXT ("Sent/Received [bytes=%Q/%Q, messages=%Q/%Q]\n"),
+              id,
               rhost.in (), tc->remote_port (),
               lhost.in (), tc->local_port (),
-              (ACE_UINT64)bs,
-              (ACE_UINT64)br,
-              (ACE_UINT64)rs,
-              (ACE_UINT64)rr));
+              bs,
+              br,
+              rs,
+              rr));
   return 0;
 }
