@@ -32,12 +32,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int sax {};                  // Use SAXPrint handler or not.
   int str {};
 #ifdef USE_ZZIP
-  int zip {};
+  bool zip {};
 #endif
   ACEXML_Char* url {};
 
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("sf:lu:z"));
-  int c;
+  int c {};
 
   while ((c = get_opt ()) != EOF)
     {
@@ -63,7 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                         ACE_TEXT ("information.\n")));
             return -1;
 #else
-            zip = 1;
+            zip = true;
             break;
 #endif /* USE_ZZIP */
           default:

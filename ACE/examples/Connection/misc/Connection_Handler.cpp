@@ -77,7 +77,7 @@ Connection_Handler::svc ()
     }
   // Schedule a timer.
   else if (this->reactor ()->schedule_timer (this,
-                                             (const void *) this,
+                                             this,
                                              ACE_Time_Value (2),
                                              ACE_Time_Value (2)) == -1)
     {

@@ -79,7 +79,7 @@ consumer (void *)
 
   // Spawn the supplier thread.
   if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (supplier),
-                                              (void *) nullptr,
+                                              nullptr,
                                               THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -142,7 +142,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Spawn the thread.
   if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (consumer),
-                                              (void *) nullptr,
+                                              nullptr,
                                               THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

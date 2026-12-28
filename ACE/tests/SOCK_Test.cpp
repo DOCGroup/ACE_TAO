@@ -235,23 +235,17 @@ spawn ()
           ACE_OS::exit (0);
           /* NOTREACHED */
         default:
-          server ((void *) std::addressof (peer_acceptor));
+          server (std::addressof (peer_acceptor));
           ACE_OS::wait ();
         }
 #elif defined (ACE_HAS_THREADS)
-      if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (server),
-           (void *) &peer_acceptor,
-           THR_NEW_LWP | THR_DETACHED) == -1)
+      if (ACE_Thread_Manager::instance ()->spawn (server, &peer_acceptor, THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
                     ACE_TEXT ("thread create failed"),
                     1));
 
-      if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (client),
-           (void *) &server_addr,
-           THR_NEW_LWP | THR_DETACHED) == -1)
+      if (ACE_Thread_Manager::instance ()->spawn (client, &server_addr, THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
                     ACE_TEXT ("thread create failed"),

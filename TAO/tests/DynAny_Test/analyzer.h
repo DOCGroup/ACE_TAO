@@ -40,7 +40,7 @@ private:
   CORBA::ORB_var orb_;
   DynamicAny::DynAnyFactory_var dynany_factory_;
   int level_ {};
-  bool debug_;
+  bool debug_ {};
 };
 
 #endif // ANALYZER_H

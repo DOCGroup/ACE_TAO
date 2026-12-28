@@ -93,7 +93,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_Thread_Manager::instance ()->spawn_n (n_threads,
                                             ACE_THR_FUNC (worker),
-                                            (void *) &rm);
+                                            &rm);
 
   ACE_Thread_Manager::instance ()->wait ();
   return 0;

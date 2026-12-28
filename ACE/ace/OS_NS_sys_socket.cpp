@@ -21,7 +21,7 @@ ACE_OS::accept (ACE_HANDLE handle,
 # if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
   ACE_SOCKCALL_RETURN (::WSAAccept (reinterpret_cast<ACE_SOCKET> (handle),
                                     addr,
-                                    (ACE_SOCKET_LEN *) addrlen,
+                                    addrlen,
                                     reinterpret_cast<LPCONDITIONPROC> (qos_params.qos_condition_callback ()),
                                     qos_params.callback_data ()),
                        ACE_HANDLE,

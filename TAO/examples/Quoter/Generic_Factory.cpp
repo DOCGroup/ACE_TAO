@@ -229,7 +229,7 @@ u_int
 Quoter_Generic_Factory_Server::parse_args ()
 {
   ACE_Get_Opt get_opt (this->argc_, this->argv_, ACE_TEXT("l?d:"));
-  int opt;
+  int opt {};
   int exit_code {};
 
   while ((opt = get_opt ()) != EOF)

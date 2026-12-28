@@ -1,6 +1,9 @@
 USER VISIBLE CHANGES BETWEEN ACE-8.0.8 and ACE-8.0.9
 ====================================================
 
+. ACE_THR_FUNC_RETURN_ERROR provides the native thread error return value
+  corresponding to -1 for both integer and pointer thread return types.
+
 . The configuration macros ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R and
   ACE_HAS_SIZET_PTR_ASCTIME_R_AND_CTIME_R have been split into separate
   ACE_HAS_2_PARAM_ASCTIME_R, ACE_HAS_2_PARAM_CTIME_R,

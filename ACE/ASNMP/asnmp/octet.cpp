@@ -101,7 +101,7 @@ void OctetStr::set_data (SmiBYTE const *string, long size)
 
   // assume non-zero terminated string
   if (size == -1) // calc if no length given - assume c style string
-    size = std::strlen( (char *)string);
+    size = std::strlen( reinterpret_cast<char const *> (string));
 
   // free up already used space
   if (smival.value.string.ptr)

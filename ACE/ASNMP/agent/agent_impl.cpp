@@ -137,7 +137,7 @@ int agent_impl::process_requests ()
   ACE_TRACE ("agent_impl::process_requests");
   ACE_Reactor reactor;
 
-  ACE_Sig_Action const sa ((ACE_SignalHandler) sig_handler, SIGINT);
+  ACE_Sig_Action const sa (sig_handler, SIGINT);
   ACE_UNUSED_ARG (sa);
 
   // Read data from other side.

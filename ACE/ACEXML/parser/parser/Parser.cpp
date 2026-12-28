@@ -477,7 +477,7 @@ ACEXML_Parser::parse_ignoresect ()
 {
   ACEXML_Char nextch = this->skip_whitespace();
   int count {};
-  int done {};
+  bool done {};
   do {
     switch (nextch)
       {
@@ -504,7 +504,7 @@ ACEXML_Parser::parse_ignoresect ()
                       --count;
                       break;
                     }
-                  done = 1;
+                  done = true;
                 }
             }
           break;

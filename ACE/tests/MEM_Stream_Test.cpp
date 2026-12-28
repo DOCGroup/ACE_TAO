@@ -412,17 +412,22 @@ test_concurrent (ACE_TCHAR const *prog,
     ACE_DEBUG ((LM_DEBUG, "Reactor::run_event_loop finished\n"));
   }
 
-#if defined (_TEST_USES_THREADS)
+#if defined (_TEST_USES_PROCESSES)
+  if (ACE_Process_Manager::instance ()->wait () == -1)
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("wait for client processes")));
+      status = 1;
+    }
+#endif /* _TEST_USES_PROCESSES */
+
+#if defined (ACE_HAS_THREADS)
+  // Server workers must finish their logging cleanup even when clients use processes.
   if (ACE_Thread_Manager::instance ()->wait () == -1)
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("wait ()")));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("wait for worker threads")));
+      status = 1;
     }
-#else
-  if (ACE_Process_Manager::instance ()->wait () == -1)
-  {
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("wait ()")));
-  }
-#endif /* _TEST_USES_THREADS */
+#endif /* ACE_HAS_THREADS */
 
   if (acceptor.close () == -1)
     {
@@ -444,13 +449,14 @@ run_main (int argc, ACE_TCHAR *argv[])
       // This is the "master" process.
 
       ACE_START_TEST (ACE_TEXT ("MEM_Stream_Test"));
+      int status {};
 #ifndef ACE_LACKS_ACCEPT
       create_reactor ();
       ACE_MEM_Addr server_addr (port);
 
       reset_handler (NUMBER_OF_REACTIVE_CONNECTIONS);
 
-      test_reactive (argc > 0 ? argv[0] : ACE_TEXT ("MEM_Stream_Test"), server_addr);
+      status |= test_reactive (argc > 0 ? argv[0] : ACE_TEXT ("MEM_Stream_Test"), server_addr);
 
       ACE_Reactor::instance ()->reset_reactor_event_loop ();
 
@@ -460,11 +466,11 @@ run_main (int argc, ACE_TCHAR *argv[])
 #endif /* !ACE_WIN32 && _ACE_USE_SV_SEM */
       reset_handler (NUMBER_OF_MT_CONNECTIONS);
 
-      test_concurrent (argc > 0 ? argv[0] : ACE_TEXT ("MEM_Stream_Test"), server_addr);
+      status |= test_concurrent (argc > 0 ? argv[0] : ACE_TEXT ("MEM_Stream_Test"), server_addr);
 
 #endif // ACE_LACKS_ACCEPT
       ACE_END_TEST;
-      return 0;
+      return status;
     }
   else
     {

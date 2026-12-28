@@ -112,7 +112,7 @@ static ACE_THR_FUNC_RETURN event_loop (void *arg) {
 
   reactor->owner (ACE_OS::thr_self ());
   reactor->run_reactor_event_loop ();
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 using Server_Logging_Daemon = Reactor_Logging_Server<Logging_Acceptor_WFMO>;
@@ -130,8 +130,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   Server_Logging_Daemon (argc, argv, std::addressof (reactor)),
                   1);
   Quit_Handler quit_handler (std::addressof (reactor));
-  ACE_Thread_Manager::instance ()->spawn_n
-    (N_THREADS, event_loop, std::addressof (reactor));
+  ACE_Thread_Manager::instance ()->spawn_n (N_THREADS, event_loop, std::addressof (reactor));
   return ACE_Thread_Manager::instance ()->wait ();
 }
 

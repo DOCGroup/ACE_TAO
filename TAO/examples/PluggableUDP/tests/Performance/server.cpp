@@ -60,7 +60,7 @@ static ACE_THR_FUNC_RETURN svc (void *arg)
     {
       ex._tao_print_exception ("Caught exception: orb->run");
     }
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int
@@ -154,9 +154,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       if (orb_threads > 1)
-        ACE_Thread_Manager::instance ()->spawn_n (orb_threads-1,
-                                                  svc,
-                                                  orb.in ());
+        ACE_Thread_Manager::instance ()->spawn_n (orb_threads-1, svc, orb.in ());
 
       orb->run ();
 

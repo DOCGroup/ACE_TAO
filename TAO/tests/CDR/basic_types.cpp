@@ -366,7 +366,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("dn:l:"));
-      int opt;
+      int opt {};
 
       while ((opt = get_opt ()) != EOF)
               {
