@@ -347,9 +347,9 @@ max_throughput (test_ptr test,
                 RTCORBA::PriorityMapping &priority_mapping,
                 CORBA::ULong &max_rate)
 {
-  CORBA::ULong calls_made = 0;
-  CORBA::Short CORBA_priority = 0;
-  CORBA::Short native_priority = 0;
+  CORBA::ULong calls_made {};
+  CORBA::Short CORBA_priority {};
+  CORBA::Short native_priority {};
 
   try
     {
@@ -976,7 +976,7 @@ Task::svc ()
       synchronizers.number_of_workers_ =
         rates.size () + continuous_workers;
 
-      CORBA::ULong max_rate = 0;
+      CORBA::ULong max_rate {};
       result =
         max_throughput (test.in (),
                         current.in (),
@@ -992,7 +992,7 @@ Task::svc ()
 
       ACE_Thread_Manager paced_workers_manager;
 
-      CORBA::ULong i = 0;
+      CORBA::ULong i {};
       Paced_Worker **paced_workers =
         new Paced_Worker *[rates.size ()];
 
@@ -1000,7 +1000,7 @@ Task::svc ()
            i < rates.size ();
            ++i)
         {
-          CORBA::Short priority = 0;
+          CORBA::Short priority {};
 
           if (invocation_priorities.size () == 0)
             {
@@ -1052,7 +1052,7 @@ Task::svc ()
                             -1);
         }
 
-      int force_active = 0;
+      int force_active {};
 
       if (priority_setting == AT_THREAD_CREATION)
         {

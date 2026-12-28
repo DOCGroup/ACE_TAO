@@ -142,7 +142,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
       this->use_mmap_ = 1;
     }
 
-  for (int c;
+  for (int c {};
        (c = get_opt ()) != -1;
        )
     {

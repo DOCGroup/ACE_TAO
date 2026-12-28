@@ -43,7 +43,7 @@ Logging_Handler::handle_timeout (ACE_Time_Value const &,
 int
 Logging_Handler::handle_input (ACE_HANDLE)
 {
-  ACE_Log_Record log_record;
+  ACE_Log_Record log_record {};
 
   // We need to use the old two-read trick here since TCP sockets
   // don't support framing natively.  Allocate a message block for the
@@ -60,8 +60,8 @@ Logging_Handler::handle_input (ACE_HANDLE)
   // Align the Message Block for a CDR stream
   ACE_CDR::mb_align (header.get ());
 
-  ACE_CDR::Boolean byte_order;
-  ACE_CDR::ULong length;
+  ACE_CDR::Boolean byte_order {};
+  ACE_CDR::ULong length {};
 
   ssize_t const count = ACE::recv_n (this->peer ().get_handle (), header->wr_ptr (), 8);
   switch (count)

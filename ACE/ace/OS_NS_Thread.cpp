@@ -178,7 +178,7 @@ ACE_TSS_Emulation::tss_base (void* ts_storage[], u_int *ts_created)
           // faster :-)
           void **tss_base_p = ts_storage;
 
-          for (u_int i = 0;
+          for (u_int i {};
                i < ACE_TSS_THREAD_KEYS_MAX;
                ++i)
             *tss_base_p++ = 0;
@@ -231,7 +231,7 @@ ACE_TSS_Emulation::next_key (ACE_thread_key_t &key)
 
   if (total_keys_ < ACE_TSS_THREAD_KEYS_MAX)
     {
-       u_int counter = 0;
+       u_int counter {};
        // Loop through all possible keys and check whether a key is free
        for ( ;counter < ACE_TSS_THREAD_KEYS_MAX; ++counter)
          {
@@ -298,7 +298,7 @@ ACE_TSS_Emulation::tss_open (void *ts_storage[ACE_TSS_THREAD_KEYS_MAX])
         // directly by the shell (without spawning a new task) after
         // another program has been run.
 
-  u_int ts_created = 0;
+  u_int ts_created {};
   tss_base (ts_storage, &ts_created);
   if (ts_created)
     {
@@ -309,7 +309,7 @@ ACE_TSS_Emulation::tss_open (void *ts_storage[ACE_TSS_THREAD_KEYS_MAX])
       // Zero the entire TSS array.  Do it manually instead of using
       // memset, for optimum speed.  Though, memset may be faster :-)
       void **tss_base_p = tss_base ();
-      for (u_int i = 0; i < ACE_TSS_THREAD_KEYS_MAX; ++i, ++tss_base_p)
+      for (u_int i {}; i < ACE_TSS_THREAD_KEYS_MAX; ++i, ++tss_base_p)
         {
           *tss_base_p = nullptr;
         }
@@ -433,7 +433,7 @@ ACE_TSS_Info::dump ()
 
 ACE_TSS_Keys::ACE_TSS_Keys ()
 {
-  for (u_int i = 0; i < ACE_WORDS; ++i)
+  for (u_int i {}; i < ACE_WORDS; ++i)
     {
       key_bit_words_[i] = 0;
     }
@@ -748,7 +748,7 @@ ACE_TSS_Cleanup::thread_exit ()
   void * tss_obj[ACE_DEFAULT_THREAD_KEYS];
   ACE_thread_key_t keys[ACE_DEFAULT_THREAD_KEYS];
   // count of items to be destroyed
-  unsigned int d_count = 0;
+  unsigned int d_count {};
 
   // scope the guard
   {
@@ -803,7 +803,7 @@ ACE_TSS_Cleanup::thread_exit ()
         ++d_count;
       }
   } // end of guard scope
-  for (unsigned int d_index = 0; d_index < d_count; ++d_index)
+  for (unsigned int d_index {}; d_index < d_count; ++d_index)
     {
       (*destructor[d_index])(tss_obj[d_index]);
 #if defined (ACE_HAS_TSS_EMULATION)
@@ -897,7 +897,7 @@ ACE_TSS_Cleanup::thread_detach_key (ACE_thread_key_t key)
 {
   // variables to hold the destructor and the object to be destructed
   // the actual call is deferred until the guard is released
-  ACE_TSS_Info::Destructor destructor = 0;
+  ACE_TSS_Info::Destructor destructor {};
   void * tss_obj {};
 
   // scope the guard
@@ -981,7 +981,7 @@ ACE_TSS_Cleanup::dump ()
   // Iterate through all the thread-specific items and dump them all.
 
   ACE_TSS_TABLE_ITERATOR key_info = table_;
-  for (unsigned int i = 0;
+  for (unsigned int i {};
        i < ACE_DEFAULT_THREAD_KEYS;
        ++key_info, ++i)
     key_info->dump ();
@@ -1140,7 +1140,7 @@ ACE_OS::cond_broadcast (ACE_cond_t *cv)
       return -1;
     }
 
-  int result = 0;
+  int result {};
   if (have_waiters)
     {
       // Wake up all the waiters.
@@ -1177,7 +1177,7 @@ ACE_OS::cond_destroy (ACE_cond_t *cv)
 #   elif defined (ACE_VXWORKS) || defined (ACE_MQX) || defined (ACE_INTEGRITY)
   ACE_OS::sema_destroy (&cv->waiters_done_);
 #   endif /* ACE_VXWORKS */
-  int result = 0;
+  int result {};
   if (ACE_OS::thread_mutex_destroy (&cv->waiters_lock_) != 0)
     {
       result = -1;
@@ -1223,7 +1223,7 @@ ACE_OS::cond_init (ACE_cond_t *cv, short type, char const *name, void *arg)
   cv->waiters_ = 0;
   cv->was_broadcast_ = 0;
 
-  int result = 0;
+  int result {};
   if (ACE_OS::sema_init (&cv->sema_, 0, type, name, arg) == -1)
     {
       result = -1;
@@ -1257,7 +1257,7 @@ ACE_OS::cond_init (ACE_cond_t *cv, short type, wchar_t const *name, void *arg)
   cv->waiters_ = 0;
   cv->was_broadcast_ = 0;
 
-  int result = 0;
+  int result {};
   if (ACE_OS::sema_init (&cv->sema_, 0, type, name, arg) == -1)
     {
       result = -1;
@@ -1337,7 +1337,7 @@ ACE_OS::cond_wait (ACE_cond_t *cv,
       return -1;
     }
 
-  int result = 0;
+  int result {};
 
 #   if defined (ACE_HAS_SIGNAL_OBJECT_AND_WAIT)
   if (external_mutex->type_ == USYNC_PROCESS)
@@ -1464,9 +1464,9 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
       return -1;
     }
 
-  int result = 0;
+  int result {};
   ACE_Errno_Guard error (errno, 0);
-  int msec_timeout = 0;
+  int msec_timeout {};
 
   if (timeout != 0 && *timeout != ACE_Time_Value::zero)
     {
@@ -1661,8 +1661,8 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
     }
 
 #   if defined (ACE_HAS_WTHREADS_CONDITION_VARIABLE)
-  int msec_timeout = 0;
-  int result = 0;
+  int msec_timeout {};
+  int result {};
 
   ACE_Time_Value relative_time = timeout->to_relative_time ();
   // Watchout for situations where a context switch has caused the
@@ -1690,9 +1690,9 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
       return -1;
     }
 
-  int result = 0;
-  int error = 0;
-  int msec_timeout = 0;
+  int result {};
+  int error {};
+  int msec_timeout {};
 
   if (timeout != 0 && *timeout != ACE_Time_Value::zero)
     {
@@ -1801,8 +1801,8 @@ ACE_OS::cond_wait (ACE_cond_t *cv,
       return -1;
     }
 
-  int result = 0;
-  int error = 0;
+  int result {};
+  int error {};
 
   // We keep the lock held just long enough to increment the count of
   // waiters by one.  Note that we can't keep it held across the call
@@ -1908,8 +1908,8 @@ ACE_OS::mutex_init (ACE_mutex_t *m,
     {
       attributes = std::addressof (l_attributes);
     }
-  int result = 0;
-  int attr_init = 0;  // have we initialized the local attributes.
+  int result {};
+  int attr_init {};  // have we initialized the local attributes.
 
   // Only do these initializations if the <attributes> parameter
   // wasn't originally set.
@@ -2766,7 +2766,7 @@ ACE_OS::event_init (ACE_event_t *event,
             }
         }
 
-      int result = 0;
+      int result {};
 # if !ACE_EVENT_USE_COND_PSHARED
       char sem_name[128] {};
       format_name (sem_name, name, "._ACE_EVTSEM_");
@@ -2818,7 +2818,7 @@ ACE_OS::event_pulse (ACE_event_t *event)
 #if defined (ACE_WIN32)
   ACE_WIN32CALL_RETURN (ACE_ADAPT_RETVAL (::PulseEvent (*event), ace_result_), int, -1);
 #elif defined (ACE_HAS_THREADS)
-  int error = 0;
+  int error {};
   int result = event->lock ();
   if (result != 0)
     {
@@ -2835,7 +2835,7 @@ ACE_OS::event_pulse (ACE_event_t *event)
             {
               event->eventdata_->signal_count_ =
                 event->eventdata_->waiting_threads_;
-              for (unsigned long i = 0;
+              for (unsigned long i {};
                    i < event->eventdata_->signal_count_; ++i)
                 if (ACE_OS::sema_post (&event->semaphore_) != 0)
                   {
@@ -2920,7 +2920,7 @@ ACE_OS::event_signal (ACE_event_t *event)
 #if defined (ACE_WIN32)
   ACE_WIN32CALL_RETURN (ACE_ADAPT_RETVAL (::SetEvent (*event), ace_result_), int, -1);
 #elif defined (ACE_HAS_THREADS)
-  int error = 0;
+  int error {};
   int result = event->lock ();
 
   if (result != 0)
@@ -3004,7 +3004,7 @@ ACE_OS::event_timedwait (ACE_event_t *event,
       // WaitForSingleObjects() expects).
       // <timeout> parameter is given in absolute or relative value
       // depending on parameter <use_absolute_time>.
-      int msec_timeout = 0;
+      int msec_timeout {};
       if (!timeout)
         {
           msec_timeout = INFINITE;
@@ -3043,7 +3043,7 @@ ACE_OS::event_timedwait (ACE_event_t *event,
       return -1;
     }
 #elif defined (ACE_HAS_THREADS)
-  int error = 0;
+  int error {};
   int result = event->lock ();
 
   if (result != 0)
@@ -3519,7 +3519,7 @@ public:
   void *acquire (unsigned &slot)
   {
     LockGuard guard (lock_);
-    for (unsigned i = 0; i < NUM_DYNAMIC_THREADS; ++i)
+    for (unsigned i {}; i < NUM_DYNAMIC_THREADS; ++i)
       {
         StackInfo &si = stack_pool_info_[i];
         if (!si.occupied)
@@ -3548,7 +3548,7 @@ public:
   bool release (ACE_hthread_t id)
   {
     LockGuard guard (lock_);
-    for (unsigned i = 0; i < NUM_DYNAMIC_THREADS; ++i)
+    for (unsigned i {}; i < NUM_DYNAMIC_THREADS; ++i)
       {
         StackInfo &si = stack_pool_info_[i];
         if (si.id == id)
@@ -4515,7 +4515,7 @@ ACE_OS::thr_join (ACE_hthread_t thr_handle,
       ACE_NOTSUP_RETURN (-1);
     }
 
-  int retval = 0;
+  int retval {};
   ACE_hthread_t current;
   ACE_OS::thr_self (current);
 
@@ -4525,7 +4525,7 @@ ACE_OS::thr_join (ACE_hthread_t thr_handle,
     }
   else
     {
-      Semaphore join_sema = 0;
+      Semaphore join_sema {};
       std::map<ACE_hthread_t, ACE_sema_t>::iterator it = integrity_join_semas.end();
       {
         LockGuard guard (integrity_task_args_lock);
@@ -4626,7 +4626,7 @@ ACE_OS::thr_get_affinity (ACE_hthread_t thr_id,
   return 0;
 #elif defined (ACE_HAS_TASKCPUAFFINITYSET)
   ACE_UNUSED_ARG (cpu_set_size);
-  int result = 0;
+  int result {};
   if (ACE_ADAPT_RETVAL (::taskCpuAffinitySet (thr_id, *cpu_mask), result) == -1)
     {
       return -1;
@@ -4676,7 +4676,7 @@ ACE_OS::thr_set_affinity (ACE_hthread_t thr_id,
   return 0;
 #elif defined (ACE_HAS_TASKCPUAFFINITYSET)
   ACE_UNUSED_ARG (cpu_set_size);
-  int result = 0;
+  int result {};
   if (ACE_ADAPT_RETVAL (::taskCpuAffinitySet (thr_id, *cpu_mask), result) == -1)
     {
       return -1;
@@ -5111,7 +5111,7 @@ add_to_argv (ACE_VX_USR_ARG_T& argc, char** argv, int max_args, char* string)
   if (length > 0)
     {
       // We use <= to make sure that we get the last argument
-      for (size_t i = 0; i <= length; ++i)
+      for (size_t i {}; i <= length; ++i)
         {
           // Is it a double quote that hasn't been escaped?
           if (string[i] == '\"' && (i == 0 || string[i - 1] != '\\'))
@@ -5189,7 +5189,7 @@ spae (FUNCPTR entry, ...)
   // the unused ones.
   va_start (pvar, entry);
 
-  int i = 0;
+  int i {};
   for (char* str = va_arg (pvar, char*);
        str != 0 && i < WINDSH_ARGS; str = va_arg (pvar, char*), ++i)
     {
@@ -5243,7 +5243,7 @@ spaef (FUNCPTR entry, ...)
   // the unused ones.
   va_start (pvar, entry);
 
-  int i = 0;
+  int i {};
   for (char* str = va_arg (pvar, char*);
        str != 0 && i < WINDSH_ARGS; str = va_arg (pvar, char*), ++i)
     {

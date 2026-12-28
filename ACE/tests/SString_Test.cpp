@@ -59,7 +59,7 @@ int testIterator()
   ACE_CString s1 ("Hello, World");
 
   // Use the advance () method to count number of characters.
-  size_t count = 0;
+  size_t count {};
   for (ACE_CString::ITERATOR iter (s1); !iter.done (); iter.advance ())
     {
       ++ count;
@@ -118,7 +118,7 @@ int testConstIterator()
   ACE_CString const s1 ("Hello, World");
 
   // Use the advance () method to count number of characters.
-  size_t count = 0;
+  size_t count {};
   for (ACE_CString::CONST_ITERATOR iter (s1); !iter.done (); iter.advance ())
     {
       ++count;

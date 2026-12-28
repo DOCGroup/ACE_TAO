@@ -13,15 +13,15 @@
 #include "orbsvcs/FtRtEvent/ClientORB/FTRT_ClientORB_Loader.h"
 #include <memory>
 
-CORBA::ORB_var orb;
-std::unique_ptr<TAO_FTRTEC::FTEC_Gateway> gateway;
+CORBA::ORB_var orb {};
+std::unique_ptr<TAO_FTRTEC::FTEC_Gateway> gateway {};
 
 RtecEventChannelAdmin::EventChannel_ptr
 get_event_channel(int argc, ACE_TCHAR** argv)
 {
     FtRtecEventChannelAdmin::EventChannel_var channel;
     ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("hi:n"));
-    int opt;
+    int opt {};
     int use_gateway = 1;
 
   while ((opt = get_opt ()) != EOF)

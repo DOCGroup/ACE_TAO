@@ -59,8 +59,8 @@ SO_Group::add_executable (char const *path)
   while (true)
   {
     ACE_OS::memset (line,0,max_line_length);
-    int len = 0;
-    int nread = 0;
+    int len {};
+    int nread {};
     int bogus = 0;
 
     // Skip initial whitespace.
@@ -168,7 +168,7 @@ SO_Group::add_executable (char const *path)
 void
 SO_Group::analize ()
 {
-  for (int passcount = 0; undefs_.modified (); ++passcount)
+  for (int passcount {}; undefs_.modified (); ++passcount)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "pass %d, undef count = %d\n",

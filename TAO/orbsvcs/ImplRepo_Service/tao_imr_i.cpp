@@ -474,7 +474,7 @@ TAO_IMR_Op_Kill::print_usage ()
 int
 TAO_IMR_Op_Kill::parse (int argc, ACE_TCHAR **argv)
 {
-  int server_flag = 0;
+  int server_flag {};
 
   if (argc > 1 && argv[1][0] != '-')
   {
@@ -526,7 +526,7 @@ TAO_IMR_Op_Link::print_usage ()
 int
 TAO_IMR_Op_Link::parse (int argc, ACE_TCHAR **argv)
 {
-  int server_flag = 0;
+  int server_flag {};
 
   if (argc > 1 && argv[1][0] != '-')
   {
@@ -601,7 +601,7 @@ TAO_IMR_Op_List::print_usage ()
 int
 TAO_IMR_Op_List::parse (int argc, ACE_TCHAR **argv)
 {
-  int server_flag = 0;
+  int server_flag {};
 
   if (argc > 1 && argv[1][0] != '-')
   {

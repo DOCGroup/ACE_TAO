@@ -15,7 +15,7 @@ namespace TAO
   {
     template <typename stream, typename sequence>
     bool extract_unbounded_sequence(stream & strm, sequence & target) {
-      ::CORBA::ULong new_length;
+      ::CORBA::ULong new_length {};
       if (!(strm >> new_length)) {
         return false;
       }

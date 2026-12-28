@@ -639,7 +639,7 @@ namespace TAO {
     if (length > source.maximum () || !(strm << length)) {
       return false;
     }
-    for(CORBA::ULong i = 0; i < length; ++i) {
+    for(CORBA::ULong i {}; i < length; ++i) {
       if (!(strm << source[i])) {
         return false;
       }
@@ -653,7 +653,7 @@ namespace TAO {
     if (length > source.maximum () || !(strm << length)) {
       return false;
     }
-    for(CORBA::ULong i = 0; i < length; ++i) {
+    for(CORBA::ULong i {}; i < length; ++i) {
       if (!(strm << source[i])) {
         return false;
       }
@@ -688,7 +688,7 @@ namespace TAO {
     if (length > source.maximum () || !(strm << length)) {
       return false;
     }
-    for(CORBA::ULong i = 0; i < length; ++i) {
+    for(CORBA::ULong i {}; i < length; ++i) {
       if (!TAO::Objref_Traits<object_type>::marshal (source[i], strm)) {
         return false;
       }

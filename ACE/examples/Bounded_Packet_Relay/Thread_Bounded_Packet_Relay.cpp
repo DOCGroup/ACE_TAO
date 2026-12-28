@@ -448,7 +448,7 @@ int
 User_Input_Task::clear_all_timers ()
 {
   // loop through the timers in the queue, cancelling each one
-  for (ACE_Timer_Node_T <ACE_Event_Handler *> *node;
+  for (ACE_Timer_Node_T <ACE_Event_Handler *> *node {};
        (node = queue_->timer_queue ()->get_first ()) != nullptr;
        )
     {
@@ -474,7 +474,7 @@ BPR_Handler_Base::clear_all_timers (void *)
 {
   // Loop through the timers in the queue, cancelling each one.
 
-  for (ACE_Timer_Node_T <ACE_Event_Handler *> *node;
+  for (ACE_Timer_Node_T <ACE_Event_Handler *> *node {};
        (node = queue_.timer_queue ()->get_first ()) != nullptr;
        )
     {

@@ -60,7 +60,7 @@ inline long ace_timezone ()
   // non-null struct undefined).
   long result = 0;
   struct timeval time;
-  struct timezone zone;
+  struct timezone zone {};
   ACE_UNUSED_ARG (result);
   ACE_OSCALL (::gettimeofday (&time, &zone), int, result);
   return zone.tz_minuteswest * 60;

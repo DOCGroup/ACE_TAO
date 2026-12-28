@@ -275,7 +275,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
             i->length (len);
 
-            for (CORBA::ULong k = 0; k < len; ++k)
+            for (CORBA::ULong k {}; k < len; ++k)
               {
                 (*i)[k] = k;
               }

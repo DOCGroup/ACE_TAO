@@ -31,7 +31,7 @@ MQX_Filesystem::MQX_Filesystem ()
   current_fs_name_[0] = '\0';
 
   // Initialize files_
-  for (unsigned i = 0; i < FOPEN_MAX; ++i)
+  for (unsigned i {}; i < FOPEN_MAX; ++i)
     {
       files_[i].fd = -1;
       files_[i].mqx_file = 0;
@@ -452,7 +452,7 @@ MQX_Filesystem::rename (char const *oldpath, char const *newpath)
 MQX_Filesystem::File *
 MQX_Filesystem::get_file (int fd)
 {
-  for (int i = 0; i < FOPEN_MAX; ++i)
+  for (int i {}; i < FOPEN_MAX; ++i)
     {
       if (files_[i].fd == fd) return &files_[i];
     }
@@ -561,7 +561,7 @@ MQX_Filesystem::fstat (int fd, ACE_stat *statbuf)
       return 0;
     }
 
-  int attributes = 0;
+  int attributes {};
   int mqx_error = _io_ioctl (file->mqx_file, IO_IOCTL_GET_FILE_ATTR, (uint32_t *) &attributes);
   if (mqx_error != MQX_OK)
     {

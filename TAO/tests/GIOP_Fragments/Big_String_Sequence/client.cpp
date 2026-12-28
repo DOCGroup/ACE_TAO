@@ -71,7 +71,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_DEBUG ((LM_DEBUG,
                 "First element has length %u\n",
                 length));
-    for (size_t n = 0; n < length; ++n)
+    for (size_t n {}; n < length; ++n)
     {
        if (value[n] != 'A')
        {

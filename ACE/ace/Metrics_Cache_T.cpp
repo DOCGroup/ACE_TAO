@@ -2,6 +2,7 @@
 #define ACE_METRICS_CACHE_CPP
 
 #include "ace/Metrics_Cache_T.h"
+#include <iterator>
 #include <cstring>
 
 #if defined (ACE_COMPILE_TIMEPROBES)
@@ -49,8 +50,7 @@ ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::ACE_Metrics_Timeprobe (u_int id,
   std::memcpy (name_tmp, name, std::strlen (name)+1);
   name_ = name_tmp;
 
-  this->event_descriptions (event_description_strings,
-                            sizeof(event_description_strings)/sizeof(char const *));
+  this->event_descriptions (event_description_strings, std::size (event_description_strings));
 }
 
 template <class ACE_LOCK, class ALLOCATOR>
@@ -76,8 +76,7 @@ ACE_Metrics_Timeprobe (ALLOCATOR *alloc,
   std::memcpy (name_tmp, name, std::strlen (name)+1);
   name_ = name_tmp;
 
-  this->event_descriptions (event_description_strings,
-                            sizeof(event_description_strings)/sizeof(char const *));
+  this->event_descriptions (event_description_strings, std::size (event_description_strings));
 }
 
 template <class ACE_LOCK, class ALLOCATOR>

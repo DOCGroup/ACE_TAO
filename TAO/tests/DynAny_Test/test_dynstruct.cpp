@@ -114,7 +114,7 @@ Test_DynStruct::run_test ()
 
       if (good)
         {
-          for (CORBA::ULong i = 0; i < data.m_shortseq1.length (); ++i)
+          for (CORBA::ULong i {}; i < data.m_shortseq1.length (); ++i)
             {
               if (data.m_shortseq2[i] != data.m_shortseq1[i])
                 {

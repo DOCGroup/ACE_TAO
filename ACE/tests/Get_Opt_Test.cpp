@@ -130,7 +130,7 @@ parse_args (int test_number,
               get_opt.optstring (),  skip_argv));
 
   // Now, let's parse it...
-  int c = 0;
+  int c {};
   while ((c = get_opt ()) != EOF)
     {
       switch (c)
@@ -216,7 +216,7 @@ parse_args (int test_number,
     }
 
   // Print out the rest of the arguments left in the command line (if any).
-  int index = 0;
+  int index {};
   for (index = get_opt.opt_ind (); index < args.argc (); ++index)
     {
       ACE_DEBUG ((LM_INFO, "   Found non-option argument \"%s\"\n",
@@ -241,7 +241,7 @@ parse_args (int test_number,
 static int
 run_test (int& test_number, int ordering)
 {
-  int retval = 0;
+  int retval {};
 
   ACE_DEBUG ((LM_INFO,
               " ##########   Running Tests with ordering = %C   ##########\n",
@@ -307,7 +307,7 @@ run_test (int& test_number, int ordering)
 
   // Now, let's test some error conditions (we turn off report_errors since they are
   // intentional, we don't want to break the test script)
-  int const report_errors = 0;
+  int const report_errors {};
 
   // Bad short option.
   retval += parse_args (test_number++, ordering, ACE_TEXT ("-X"), 1, report_errors);
@@ -340,8 +340,8 @@ run_main (int, ACE_TCHAR *argv[])
 {
   ACE_START_TEST (ACE_TEXT ("Get_Opt_Test"));
   ACE_UNUSED_ARG (argv);
-  int retval = 0;
-  int test_number = 0;
+  int retval {};
+  int test_number {};
 
   // Run the tests for each type of ordering.
   retval = run_test (test_number, ACE_Get_Opt::PERMUTE_ARGS);

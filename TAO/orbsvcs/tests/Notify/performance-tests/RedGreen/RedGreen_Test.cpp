@@ -270,7 +270,7 @@ RedGreen_Test::send_events ()
   //event_type : "DOMAIN_GREEN", "DOMAIN_GREEN".
   CosNotification::EventTypeSeq added_1 (1);
   added_1.length (1);
-  CosNotification::EventTypeSeq removed_1 (0);
+  CosNotification::EventTypeSeq removed_1 {};
   removed_1.length (0);
 
   added_1[0].domain_name = CORBA::string_dup (DOMAIN_GREEN);
@@ -281,7 +281,7 @@ RedGreen_Test::send_events ()
   // Setup the Consumer 2 to receive event_type : "DOMAIN_RED", "TYPE_RED"
   CosNotification::EventTypeSeq added_2 (1);
   added_2.length (1);
-  CosNotification::EventTypeSeq removed_2 (0);
+  CosNotification::EventTypeSeq removed_2 {};
   removed_2.length (0);
 
   added_2[0].domain_name = CORBA::string_dup (DOMAIN_RED);

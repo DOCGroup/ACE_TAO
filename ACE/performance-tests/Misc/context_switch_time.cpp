@@ -52,7 +52,7 @@ static const char usage [] = "[-? |\n"
 #endif /* ACE_DEBUG_CST */
 
 static u_int const LOW_PRIORITY = ACE_THR_PRI_FIFO_DEF;
-static u_int HIGH_PRIORITY;
+static u_int HIGH_PRIORITY {};
 
 // Global test configuration parameters.
 static ACE_UINT32 counter = 1;
@@ -83,7 +83,7 @@ public:
 
   ACE_hthread_t thread_id () const { return thread_id_; }
 private:
-  ACE_hthread_t thread_id_;
+  ACE_hthread_t thread_id_ {};
   ACE_Semaphore initialized_;  // Blocks until thread_id_ is assigned.
   ACE_Semaphore blocked_semaphore_;
 
@@ -417,7 +417,7 @@ Ping_Suspend_Resume_Test::svc ()
   high_.ready ();
 
 #if ACE_DEBUG_CST > 0
-  int priority, high_priority;
+  int priority {}, high_priority {};
   ACE_OS::thr_getprio (thread_id, priority);
   ACE_OS::thr_getprio (high_.thread_id (), high_priority);
   ACE_DEBUG ((LM_DEBUG, "Ping_Suspend_Resume_Test::svc (), priority is %d, "
@@ -730,10 +730,10 @@ public:
   ACE_hthread_t thread_id () const { return thread_id_; }
   ACE_UINT32 iterations () const { return iterations_; }
 private:
-  ACE_hthread_t thread_id_;
+  ACE_hthread_t thread_id_ {};
   ACE_Semaphore initialized_;  // Block until thread_id_ is assigned.
   int terminate_;
-  ACE_UINT32 iterations_;
+  ACE_UINT32 iterations_ {};
 
   /// Semaphore used to resume the task.
   ACE_Thread_Semaphore &sem_;
@@ -745,7 +745,7 @@ private:
   ACE_High_Res_Timer &timer_;
 
   /// Running total context switch time, nsec.
-  ACE_hrtime_t total_time_;
+  ACE_hrtime_t total_time_ {};
 
   // Force proper construction of independent instances.
   High_Priority_Synchronized_Task (High_Priority_Synchronized_Task const &);
@@ -965,7 +965,7 @@ Synchronized_Suspend_Resume_Test::svc ()
   high_.ready ();
 
 #if ACE_DEBUG_CST > 0
-  int priority, high_priority;
+  int priority {}, high_priority {};
   ACE_OS::thr_getprio (thread_id, priority);
   ACE_OS::thr_getprio (high_.thread_id (), high_priority);
   ACE_DEBUG ((LM_DEBUG,
@@ -1052,7 +1052,7 @@ u_int
 get_options (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("c:n?"));
-  int opt;
+  int opt {};
   while ((opt = get_opt ()) != EOF) {
     switch (opt) {
     case 'c':
@@ -1157,7 +1157,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
   // the test threads.  That might help avoid problems when waiting on
   // those threads, below.  It also seems to help the times
   // significantly on LynxOS.
-  ACE_hthread_t self;
+  ACE_hthread_t self {};
   ACE_OS::thr_self (self);
   ACE_OS::thr_setprio (ACE_Sched_Params::next_priority (ACE_SCHED_FIFO,
                                                         HIGH_PRIORITY));

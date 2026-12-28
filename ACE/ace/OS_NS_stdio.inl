@@ -410,7 +410,7 @@ ACE_OS::cuserid (char *user, size_t maxlen)
       return nullptr;
     }
 
-  size_t max_length = 0;
+  size_t max_length {};
   char *userid {};
 
   if (user == nullptr)
@@ -572,7 +572,7 @@ ACE_OS::fgets (char *buf, int size, FILE *fp)
 #if defined (ACE_LACKS_FGETS)
   char *iter = buf;
   int c = EOF;
-  for (int i = 0; i < size - 1 && c != '\n'; ++i)
+  for (int i {}; i < size - 1 && c != '\n'; ++i)
     {
       c = std::fgetc (fp);
       if (c != EOF)

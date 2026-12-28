@@ -383,7 +383,7 @@ JAWS_Asynch_Handler::handle_read_stream (const ACE_Asynch_Read_Stream::Result
       // This callback is for io->receive_file()
       JAWS_TRACE ("JAWS_Asynch_Handler::handle_read_stream (recv_file)");
 
-      int code = 0;
+      int code {};
       if (result.success () && result.bytes_transferred () != 0)
         {
           if (result.message_block ().length ()

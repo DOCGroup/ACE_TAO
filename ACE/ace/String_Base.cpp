@@ -355,7 +355,7 @@ ACE_String_Base<ACE_CHAR_T>::operator= (ACE_String_Base<ACE_CHAR_T> const &s)
 template <class ACE_CHAR_T> void
 ACE_String_Base<ACE_CHAR_T>::set (ACE_CHAR_T const *s, bool release)
 {
-  size_t length = 0;
+  size_t length {};
   if (s != nullptr)
     {
       length = ACE_OS::strlen (s);
@@ -622,7 +622,7 @@ operator+ (ACE_String_Base<ACE_CHAR_T> const &s, ACE_String_Base<ACE_CHAR_T> con
 template <class ACE_CHAR_T> ACE_String_Base<ACE_CHAR_T>
 operator+ (ACE_CHAR_T const *s, ACE_String_Base<ACE_CHAR_T> const &t)
 {
-  size_t slen = 0;
+  size_t slen {};
   if (s != nullptr)
     {
       slen = ACE_OS::strlen (s);
@@ -639,7 +639,7 @@ operator+ (ACE_CHAR_T const *s, ACE_String_Base<ACE_CHAR_T> const &t)
 template <class ACE_CHAR_T> ACE_String_Base<ACE_CHAR_T>
 operator+ (ACE_String_Base<ACE_CHAR_T> const &s, ACE_CHAR_T const *t)
 {
-  size_t tlen = 0;
+  size_t tlen {};
   if (t != nullptr)
     {
       tlen = ACE_OS::strlen (t);
@@ -677,7 +677,7 @@ template <class ACE_CHAR_T>
 ACE_String_Base<ACE_CHAR_T> &
 ACE_String_Base<ACE_CHAR_T>::operator+= (ACE_CHAR_T const * s)
 {
-  size_t slen = 0;
+  size_t slen {};
   if (s != nullptr)
     {
       slen = ACE_OS::strlen (s);

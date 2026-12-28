@@ -452,7 +452,7 @@ operator<< (ACE_SizeCDR &ss, ACE_OutputCDR::from_octet x)
 ACE_INLINE ACE_CDR::Boolean
 operator<< (ACE_SizeCDR &ss, ACE_OutputCDR::from_string x)
 {
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
 
   if (x.val_ != nullptr)
     {
@@ -466,7 +466,7 @@ operator<< (ACE_SizeCDR &ss, ACE_OutputCDR::from_string x)
 ACE_INLINE ACE_CDR::Boolean
 operator<< (ACE_SizeCDR &ss, ACE_OutputCDR::from_wstring x)
 {
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
 
   if (x.val_ != nullptr)
     {

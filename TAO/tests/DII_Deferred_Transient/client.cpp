@@ -76,8 +76,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Multiple deferred twoway DII (with discarded replies)\n"));
 
       int iterations = 10;
-      int exceptions = 0;
-      for (int i=0; i<iterations ;++i)
+      int exceptions {};
+      for (int i {}; i<iterations ;++i)
       {
         try
         {

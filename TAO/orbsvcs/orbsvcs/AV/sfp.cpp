@@ -238,7 +238,7 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
   // skip over the frame header.
   message_block->rd_ptr (frame_header_len);
   message_block->wr_ptr (n);
-  CORBA::ULong ssrc = 0;
+  CORBA::ULong ssrc {};
   TAO_SFP_Fragment_Table_Entry *fragment_entry {};
   if (frame_header.flags & 0x2)
     {
@@ -516,7 +516,7 @@ TAO_SFP_Base::check_all_fragments (TAO_SFP_Fragment_Table_Entry *fragment_entry)
       // all the fragments have been received
       // we can now chain the ACE_Message_Blocks in the fragment_set_ and then return them
       // back.
-      ACE_Message_Block *frame = nullptr, *head = nullptr;
+      ACE_Message_Block *frame {}, *head {};
       FRAGMENT_SET_ITERATOR frag_iterator (fragment_entry->fragment_set_);
       TAO_SFP_Fragment_Node *node;
       for (;frag_iterator.next (node) != 0;frag_iterator.advance ())
@@ -996,7 +996,7 @@ TAO_SFP_Object::send_frame (ACE_Message_Block *frame,
    if (this->current_credit_ != 0)
     {
       // if we have enough credit then we send.
-      size_t total_length = 0;
+      size_t total_length {};
       for (ACE_Message_Block* temp = frame; temp != nullptr; temp = temp->cont ())
       {
         total_length += temp->length ();
@@ -1182,9 +1182,9 @@ TAO_SFP_Object::get_fragment (ACE_Message_Block *&mb,
                               size_t &last_mb_orig_len,
                               size_t &last_mb_current_len)
 {
-  ACE_Message_Block *fragment_mb = nullptr, *temp_mb = nullptr;
+  ACE_Message_Block *fragment_mb {}, *temp_mb {};
   size_t prev_len,last_len = 0;
-  size_t current_len = 0;
+  size_t current_len {};
   size_t message_len = initial_len;
   while (mb != nullptr)
     {

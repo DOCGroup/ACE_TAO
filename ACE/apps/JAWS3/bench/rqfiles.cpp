@@ -185,7 +185,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   char *website {};
   int number_of_requests = 0;
 
-  int c;
+  int c {};
   while ((c = options ()) != -1)
     {
       switch (c)
@@ -212,7 +212,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (filelist_name == 0)
     ACE_OS::abort ();
 
-  double rq_interval_sec;
+  double rq_interval_sec {};
   double rq_interval_usec;
   rq_interval_usec = 1000000 * ::modf (1/request_rate, std::addressof (rq_interval_sec));
   ACE_Time_Value tv (static_cast<long> (rq_interval_sec), static_cast<long> (rq_interval_usec));

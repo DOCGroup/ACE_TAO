@@ -73,7 +73,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[]) {
     const CORBA::ULong sz = 50;
     ::demo::value::idl::ConfigValues configs (sz);
     configs.length (sz);
-    for (CORBA::ULong i = 0; i < sz; ++i)
+    for (CORBA::ULong i {}; i < sz; ++i)
     {
       configs[i] = new ConfigValueImpl ("IOR", IOR);
     }

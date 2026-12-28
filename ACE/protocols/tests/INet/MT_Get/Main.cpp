@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include <iterator>
 #include "ace/Task.h"
 #include "ace/Containers_T.h"
 #include "ace/Reactor.h"
@@ -139,8 +140,7 @@ const char* urls_[] = {
 };
 
 Get_MultiTask::Get_MultiTask (ACE_Thread_Manager *thr_mgr)
-  : ACE_Task<ACE_MT_SYNCH> (thr_mgr),
-    n_threads_ (sizeof (urls_)/sizeof (const char*)),
+  : ACE_Task<ACE_MT_SYNCH> (thr_mgr), n_threads_ (std::size (urls_)),
     n_thread_starts_ (0),
     n_open_urls_ (0),
     n_fails_ (n_threads_),

@@ -101,7 +101,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   result = ACE_OS::sema_init (&wfmo_test.sema_handles_[1], thread_count + 5);
   ACE_ASSERT (result != -1);
 
-  for (int i = 0; i < MAX_ITERATIONS; ++i)
+  for (int i {}; i < MAX_ITERATIONS; ++i)
     {
       wfmo_test.semaphore_count_ = 0;
 

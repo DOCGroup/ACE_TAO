@@ -76,7 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TX_Object_var txObject =
         TX_Object::_narrow (obj.in ());
 
-      DataSeq data_input;
+      DataSeq data_input {};
 
       CORBA::ULong const len = data_size;
 
@@ -96,7 +96,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           txObject->send (data_input);
 
-          DataSeq_var data_output;
+          DataSeq_var data_output {};
 
           txObject->recv (data_output.out ());
 

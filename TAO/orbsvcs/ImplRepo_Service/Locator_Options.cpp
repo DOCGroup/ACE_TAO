@@ -401,7 +401,7 @@ int
 Options::save_registry_options ()
 {
 #if defined (ACE_WIN32)
-  HKEY key = 0;
+  HKEY key {};
   // Create or open the parameters key
   LONG err = ACE_TEXT_RegCreateKeyEx (SERVICE_REG_ROOT,
                              SERVICE_REG_PATH,
@@ -496,7 +496,7 @@ int
 Options::load_registry_options ()
 {
 #if defined (ACE_WIN32)
-  HKEY key = 0;
+  HKEY key {};
   // Create or open the parameters key
   LONG err = ACE_TEXT_RegOpenKeyEx (SERVICE_REG_ROOT,
                              SERVICE_REG_PATH,
@@ -539,7 +539,7 @@ Options::load_registry_options ()
       ACE_ASSERT (type == REG_DWORD);
     }
 
-  DWORD tmp = 0;
+  DWORD tmp {};
   sz = sizeof(tmp);
   err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("PingExternal"), 0, &type,
     reinterpret_cast<LPBYTE> (&tmp), &sz);

@@ -76,7 +76,7 @@ int test (ACE_TCHAR const * type, int iterations)
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Measuring %d iterations for %s\n"), iterations, type));
 
-  int retval = 0;
+  int retval {};
   ACE_Atomic_Op <ACE_SYNCH_MUTEX, TYPE> foo (5);
 
   ACE_TEST_ASSERT (foo == 5);
@@ -254,7 +254,7 @@ int test (ACE_TCHAR const * type, int iterations)
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Measuring %d iterations for %s\n"), iterations, type));
 
   ACE_UINT64 usec;
-  int retval = 0;
+  int retval {};
   ACE_Atomic_Op <ACE_SYNCH_MUTEX, TYPE> foo (true);
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Starting <%s> assignment %D\n"), type));
@@ -312,7 +312,7 @@ run_main (int, ACE_TCHAR *[])
   const int ITERATIONS = 100000;
 #endif /* ACE_HAS_BUILTIN_ATOMIC_OP */
 
-  int retval = 0;
+  int retval {};
 
   retval += test <int, int> (ACE_TEXT("int"), ITERATIONS);
   retval += test <long, int> (ACE_TEXT("long"), ITERATIONS);

@@ -166,7 +166,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
 #ifndef ACE_LACKS_ACCEPT
 
-  u_short max_listened_port = 0;
+  u_short max_listened_port {};
 
 #if defined (__Lynx__)
   // LynxOS can handle only 80 test iterations.

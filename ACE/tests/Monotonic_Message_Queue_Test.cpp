@@ -345,7 +345,7 @@ run_main (int , ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Monotonic_Message_Queue_Test"));
 
-  int status = 0;
+  int status {};
 
 #  if defined (ACE_HAS_THREADS)
   if (!timeout_test ())

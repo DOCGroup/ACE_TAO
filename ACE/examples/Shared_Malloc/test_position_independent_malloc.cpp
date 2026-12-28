@@ -117,7 +117,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("a:T"));
 
-  for (int c;
+  for (int c {};
        (c = get_opt ()) != -1;
        )
     {

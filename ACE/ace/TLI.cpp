@@ -83,7 +83,7 @@ int
 ACE_TLI::close ()
 {
   ACE_TRACE ("ACE_TLI::close");
-  int result = 0; // Geisler: result must be int
+  int result {}; // Geisler: result must be int
 
   if (this->get_handle () != ACE_INVALID_HANDLE)
     {

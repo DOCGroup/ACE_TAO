@@ -104,7 +104,7 @@ Client::parse_args (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:a:p:sd"));
 
   this->use_sfp_ = 0;
-  int c;
+  int c {};
   while ((c = opts ()) != -1)
     {
       switch (c)

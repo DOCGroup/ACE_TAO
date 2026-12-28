@@ -75,7 +75,7 @@ TAO249_ServerRequest_Interceptor2::receive_request (
     }
 
     FILE* last_exp_time_file = ACE_OS::fopen ("last_expiration_time", "r+");
-    TimeBase::TimeT last_exp_time = 0;
+    TimeBase::TimeT last_exp_time {};
 
     if (!last_exp_time_file)
       {
@@ -129,7 +129,7 @@ TAO249_ServerRequest_Interceptor2::receive_request (
         FILE* no_more_retries = ACE_OS::fopen ("no_more_retries", "r+");
         if (no_more_retries)
           {
-            TimeBase::TimeT last_expired_attempt = 0;
+            TimeBase::TimeT last_expired_attempt {};
             ACE_OS::fread (&last_expired_attempt, 1, sizeof (TimeBase::TimeT), no_more_retries);
             ACE_OS::fclose (no_more_retries);
 

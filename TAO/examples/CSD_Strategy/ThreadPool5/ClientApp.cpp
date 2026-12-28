@@ -69,7 +69,7 @@ ClientApp::run (int argc, ACE_TCHAR* argv[])
     = root_poa->the_POAManager();
 
   // Create the child POA.
-  CORBA::PolicyList policies(0);
+  CORBA::PolicyList policies {};
   policies.length(0);
 
   PortableServer::POA_var child_poa

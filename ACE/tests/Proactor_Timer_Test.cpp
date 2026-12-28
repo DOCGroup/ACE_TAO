@@ -179,8 +179,8 @@ test_registering_all_handlers ()
   Time_Handler rt[ACE_MAX_TIMERS];
   long t_id[ACE_MAX_TIMERS];
   size_t which[ACE_MAX_TIMERS];
-  long secs = 0;
-  size_t i = 0;
+  long secs {};
+  size_t i {};
   for ( ; i < ACE_MAX_TIMERS; i++, secs++)
     {
       which[i] = i;
@@ -212,8 +212,8 @@ test_registering_one_handler ()
 
   done = 0;
   counter = 0;
-  long secs = 0;
-  size_t i = 0;
+  long secs {};
+  size_t i {};
   for ( ; i < ACE_MAX_TIMERS; i++, secs++)
     {
       which[i] = i;
@@ -245,8 +245,8 @@ test_canceling_odd_timers ()
   done = 0;
   counter = 1;
   odd = 1;
-  size_t i = 0;
-  long secs = 0;
+  size_t i {};
+  long secs {};
   for ( ; i < ACE_MAX_TIMERS; i++, secs++)
     {
       which[i] = i;
@@ -322,7 +322,7 @@ run_main (int argc, ACE_TCHAR *[])
       //
       using Timer_Queue = ACE_Timer_Heap_T<ACE_Handler *, ACE_Proactor_Handle_Timeout_Upcall, ACE_MT_SYNCH::RECURSIVE_MUTEX, ACE_FPointer_Time_Policy>;
 
-      std::unique_ptr<Timer_Queue> tq(new Timer_Queue);
+      std::unique_ptr<Timer_Queue> tq = std::make_unique<Timer_Queue> ();
       // ... notice how the policy is in the derived timer queue type.
       // The abstract timer queue does not have a time policy ...
       tq->set_time_policy(&ACE_High_Res_Timer::gettimeofday_hr);

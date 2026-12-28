@@ -50,7 +50,7 @@ public:
 
     data->length (size);
 
-    for (CORBA::ULong i = 0; i < data->length (); ++i)
+    for (CORBA::ULong i {}; i < data->length (); ++i)
       {
         data[i] = (rand() % 26) + 'A';
       }

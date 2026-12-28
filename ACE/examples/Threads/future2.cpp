@@ -281,7 +281,7 @@ Scheduler::name ()
         {
           // This scheduler is inactive... so we execute the user
           // request right away...
-          std::unique_ptr<ACE_Method_Request> mo (new Method_Request_name (this, new_future));
+          std::unique_ptr<ACE_Method_Request> mo = std::make_unique<Method_Request_name> (this, new_future);
 
           mo->call ();
           // Smart pointer destructor automatically deletes mo.
@@ -382,7 +382,7 @@ test_active_object (int n_iterations)
   // loop 1:
   // do the same test but with the schedulers
   // activated
-  for (int i = 0; i < 2; ++i)
+  for (int i {}; i < 2; ++i)
     {
       if (i == 1)
         {

@@ -306,7 +306,7 @@ public:
   {
     LockGuard guard (lock_);
     unsigned first_slot = ACE_MAX_NUM_THREADS;
-    for (unsigned i = 0; i < ACE_MAX_NUM_THREADS; ++i)
+    for (unsigned i {}; i < ACE_MAX_NUM_THREADS; ++i)
       {
         TaskInfo &ti = integrity_ts_storage_[i];
         if (!ti.valid)
@@ -346,7 +346,7 @@ public:
   bool erase (ACE_hthread_t id)
   {
     LockGuard guard (lock_);
-    for (unsigned i = 0; i < ACE_MAX_NUM_THREADS; ++i)
+    for (unsigned i {}; i < ACE_MAX_NUM_THREADS; ++i)
       {
         TaskInfo &ti = integrity_ts_storage_[i];
         if (ti.id == id)

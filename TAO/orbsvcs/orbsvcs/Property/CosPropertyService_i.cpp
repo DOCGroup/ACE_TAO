@@ -760,7 +760,7 @@ TAO_PropertySet::get_properties (CosPropertyService::PropertyNames const &proper
 
   // Get values for all the names.
 
-  CORBA::Any_var any_ptr = nullptr;
+  CORBA::Any_var any_ptr {};
   CORBA::Boolean ret_val = true;
 
   for (CORBA::ULong i {}; i < n; i++)

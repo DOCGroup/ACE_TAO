@@ -476,7 +476,7 @@ private:
   u_long frame_size_; /* 100 nanosec */
 
     /// minimum frame size for guaranteed schedulable tasks
-  u_long critical_set_frame_size_; /* 100 nanosec */
+  u_long critical_set_frame_size_ {}; /* 100 nanosec */
 
   /// total utilization for all tasks
   double utilization_ {};

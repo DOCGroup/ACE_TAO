@@ -111,7 +111,7 @@ Notify_Sequence_Push_Consumer::push_structured_events (
   // Validate the batch is ordered
   for (CORBA::Long i = 1; i < BATCH_SIZE; ++i)
   {
-    CORBA::Long id = 0;
+    CORBA::Long id {};
     events[i].header.variable_header[0].value >>= id;
     if (id != id1 + i)
     {

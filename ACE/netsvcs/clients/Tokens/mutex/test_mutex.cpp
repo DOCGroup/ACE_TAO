@@ -56,7 +56,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("t:uh:p:n:"), 1);
 
-  for (int c; (c = get_opt ()) != -1; )
+  for (int c {}; (c = get_opt ()) != -1; )
     {
       switch (c)
         {

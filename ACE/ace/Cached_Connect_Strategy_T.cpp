@@ -107,7 +107,7 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
       //
 
       // Indicates successful find.
-      int find_result = 0;
+      int find_result {};
 
       int result = this->caching_strategy ().notify_find (find_result,
                                                           possible_entry->int_id_.second);
@@ -532,7 +532,7 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
       //
 
       // Indicates successful find.
-      int find_result = 0;
+      int find_result {};
 
       int result = this->caching_strategy ().notify_find (find_result,
                                                           entry->int_id_.second);

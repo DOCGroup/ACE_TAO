@@ -124,7 +124,7 @@ JAWS_Assoc_Array<KEY,DATA>::remove (KEY const &k)
 template <class KEY, class DATA> void
 JAWS_Assoc_Array<KEY,DATA>::clear ()
 {
-  for (int i = 0; i < this->maxsize_; ++i)
+  for (int i {}; i < this->maxsize_; ++i)
     {
       if (this->k_array_[i] != 0)
         {
@@ -142,7 +142,7 @@ JAWS_Assoc_Array<KEY,DATA>::find_i (KEY const &k)
 {
   int j = this->maxsize_;
 
-  for (int i = 0; i < this->maxsize_; ++i)
+  for (int i {}; i < this->maxsize_; ++i)
     {
       KEY *kk = this->k_array_[i];
       if (kk)

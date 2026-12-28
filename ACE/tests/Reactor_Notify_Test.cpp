@@ -389,7 +389,7 @@ run_test (int disable_notify_pipe,
     // buffers will fill up!
     ACE_OS::sleep (tv);
 
-  int shutdown = 0;
+  int shutdown {};
 
   // Run the event loop that handles the <handle_output> and
   // <handle_exception> notifications.
@@ -546,7 +546,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Reactor_Notify_Test"));
 
-  int test_result = 0;       // Innocent until proven guilty
+  int test_result {};       // Innocent until proven guilty
 
   if (0 == run_notify_purge_test ())
     {

@@ -115,7 +115,7 @@ CORBA::Boolean Messenger_i::send_message (
    try
      {
        // Event Definition
-       CosNotification::StructuredEvent event;
+       CosNotification::StructuredEvent event {};
 
        event.header.fixed_header.event_type.domain_name =
          CORBA::string_dup("OCI_TAO");

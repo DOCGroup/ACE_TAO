@@ -175,7 +175,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         client.create_event_channel (ec_name, 0);
 
       static const int max = 20;
-      int count = 0;
+      int count {};
       while(ACE_OS::access(ACE_TEXT_ALWAYS_CHAR(notify2ior), R_OK) == -1 && count < max)
         {
           ACE_OS::sleep (1);

@@ -94,7 +94,7 @@ find_another_host (ACE_TCHAR other_host[])
       // Optimize for sequential access of DNS or hosts file.
       sethostent (1);
 
-      int candidate_count = 0;
+      int candidate_count {};
 
       // Accumulate candidates first.  There is some interaction on
       // Linux systems between <gethostent> and <gethostbyname_r>
@@ -310,7 +310,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("SOCK_Connector_Test"));
 
-  int status = 0;
+  int status {};
 
   if (fail_no_listener_nonblocking () == -1)
   {

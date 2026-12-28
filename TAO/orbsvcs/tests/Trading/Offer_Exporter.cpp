@@ -360,7 +360,7 @@ TAO_Offer_Exporter::create_offers ()
   int counter = 0, i = 0;
   char name[BUFSIZ];
   char description[BUFSIZ];
-  CORBA::Any extra_info;
+  CORBA::Any extra_info {};
   TAO_Trader_Test::StringSeq string_seq (QUEUE_SIZE);
   TAO_Trader_Test::ULongSeq ulong_seq (QUEUE_SIZE);
 

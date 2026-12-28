@@ -129,7 +129,7 @@ namespace ACE_TMCast
       try
       {
         sock_.join (addr_);
-        std::unique_ptr<LinkListener> ll (new LinkListener (sock_, in_link_data_));
+        std::unique_ptr<LinkListener> ll = std::make_unique<LinkListener> (sock_, in_link_data_);
 
         {
           AutoLock lock (mutex_);

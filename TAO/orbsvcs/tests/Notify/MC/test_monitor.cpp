@@ -53,10 +53,10 @@ private:
 void
 MonitorTestInterface_i::running (MonitorTestInterface::Which proc)
 {
-  ACE_CString str;
-  Monitor::Data_var data;
-  Monitor::NameList list;
-  Monitor::Numeric num;
+  ACE_CString str {};
+  Monitor::Data_var data {};
+  Monitor::NameList list {};
+  Monitor::Numeric num {};
 
   switch (proc)
     {

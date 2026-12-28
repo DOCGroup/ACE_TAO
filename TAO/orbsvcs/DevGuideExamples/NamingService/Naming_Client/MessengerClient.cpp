@@ -19,7 +19,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     }
 
     // Resolve the Messenger object
-    CosNaming::Name name;
+    CosNaming::Name name {};
     name.length (2);
     name[0].id = CORBA::string_dup ("example");
     name[1].id = CORBA::string_dup ("Messenger");

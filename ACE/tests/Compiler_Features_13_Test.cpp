@@ -48,7 +48,7 @@ run_main (int, ACE_TCHAR *[])
 
   // As usual, the exit status from the test is 0 on success, 1 on
   // failure
-  int status = 0;
+  int status {};
 
   {
     // Make sure const cast works.  Compilation is interesting, the

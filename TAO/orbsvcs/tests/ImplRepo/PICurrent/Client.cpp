@@ -40,7 +40,7 @@ public:
     CORBA::String_var message = CORBA::string_dup( "Hello!");
     char user [100];
     ACE_OS::snprintf(user, 100, "client %d", offset / 100);
-    int try_count = 0;
+    int try_count {};
     for (; try_count < number_of_tries; ++try_count)
       {
         CORBA::Any in;
@@ -106,7 +106,7 @@ public:
         ACE_GUARD (TAO_SYNCH_MUTEX, g, this->lock_);
         if (CORBA::is_nil (this->pic_.in()))
           {
-            int argc = 0;
+            int argc {};
             ACE_TCHAR **argv {};
             CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
             CORBA::Object_var obj = orb->resolve_initial_references ("PICurrent");

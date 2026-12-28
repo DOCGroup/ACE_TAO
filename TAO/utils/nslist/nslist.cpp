@@ -761,7 +761,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (name)
         {
           // Assemble the name from the user string given
-          CosNaming::Name the_name (0);
+          CosNaming::Name the_name {};
           ACE_TCHAR *cp;
           while (0 != (cp = ACE_OS::strtok (name, ctxsep)))
             {

@@ -164,21 +164,21 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
       adminprops[i++].value <<= CORBA::Any::from_boolean(1);
       adminprops.length (i);
 
-      CosNotifyChannelAdmin::ChannelID ecid;
+      CosNotifyChannelAdmin::ChannelID ecid {};
       ::CosNotifyChannelAdmin::EventChannel_var ec =
         ecf->create_channel (qosprops, adminprops, ecid);
 
-      CosNotifyChannelAdmin::AdminID consumer_admin_id;
+      CosNotifyChannelAdmin::AdminID consumer_admin_id {};
       CosNotifyChannelAdmin::ConsumerAdmin_var ca =
         ec->new_for_consumers(CosNotifyChannelAdmin::OR_OP,
           consumer_admin_id);
 
-      CosNotifyChannelAdmin::AdminID supplier_admin_id;
+      CosNotifyChannelAdmin::AdminID supplier_admin_id {};
       CosNotifyChannelAdmin::SupplierAdmin_var sa =
         ec->new_for_suppliers(CosNotifyChannelAdmin::OR_OP,
           supplier_admin_id);
 
-      CosNotifyChannelAdmin::ProxyID proxy_id;
+      CosNotifyChannelAdmin::ProxyID proxy_id {};
       CosNotifyChannelAdmin::ProxySupplier_var ps =
         ca->obtain_notification_push_supplier(
           CosNotifyChannelAdmin::STRUCTURED_EVENT,

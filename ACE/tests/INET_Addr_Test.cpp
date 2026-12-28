@@ -9,6 +9,7 @@
  */
 
 #include "test_config.h"
+#include <iterator>
 #include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/INET_Addr.h"
@@ -127,7 +128,7 @@ static bool test_multiple ()
   do
     {
       ++count;      // If lookup succeeded, there's at least one
-      ntp.addr_to_string (addr_string, sizeof (addr_string));
+      ntp.addr_to_string (addr_string, std::size (addr_string));
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("IPv4 %B: %s\n"), count, addr_string));
     }
   while (ntp.next ());
@@ -144,7 +145,7 @@ static bool test_multiple ()
   do
     {
       ++count;      // If lookup succeeded, there's at least one
-      ntp6.addr_to_string (addr_string, sizeof (addr_string));
+      ntp6.addr_to_string (addr_string, std::size (addr_string));
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("IPv6 %B: %s\n"), count, addr_string));
     }
   while (ntp6.next ());

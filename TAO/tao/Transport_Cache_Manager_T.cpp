@@ -745,7 +745,7 @@ namespace TAO
     {
       ACE_MT (ACE_GUARD_RETURN (ACE_Lock, ace_mon, *this->cache_lock_, 0));
 
-      DESCRIPTOR_SET sorted_set = nullptr;
+      DESCRIPTOR_SET sorted_set {};
       int const sorted_size = this->fill_set_i (sorted_set);
 
       // Only call close_entries () if sorted_set != 0.  It takes

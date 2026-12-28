@@ -63,7 +63,7 @@ ACE_File_Lock::remove (bool unlink_file)
 {
 // ACE_TRACE ("ACE_File_Lock::remove");
 
-  int result = 0;
+  int result {};
 
   if (!this->removed_)
     {

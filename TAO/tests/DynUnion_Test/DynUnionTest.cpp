@@ -68,8 +68,8 @@ int runDynamic(CORBA::ORB_ptr orb)
 
         // Create typecode for EventData. EventKind tc is used.
 
-        CORBA::Any label;
-        CORBA::UnionMemberSeq useq;
+        CORBA::Any label {};
+        CORBA::UnionMemberSeq useq {};
 
         useq.length (2);
 

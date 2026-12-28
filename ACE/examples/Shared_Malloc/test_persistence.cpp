@@ -253,7 +253,7 @@ GUI_Handler::list_employees ()
                 "LIFO order:\n"));
     MALLOC_LIFO_ITERATOR iterator (*shmem_allocator);
 
-    for (void *temp = nullptr;
+    for (void *temp {};
          iterator.next (temp) != 0;
          iterator.advance ())
       {
@@ -270,7 +270,7 @@ GUI_Handler::list_employees ()
                 "FIFO order:\n"));
     MALLOC_FIFO_ITERATOR iterator (*shmem_allocator);
 
-    for (void *temp = nullptr;
+    for (void *temp {};
          iterator.next (temp) != 0;
          iterator.advance ())
       {

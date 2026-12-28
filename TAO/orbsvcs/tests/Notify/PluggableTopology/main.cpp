@@ -20,7 +20,7 @@ CNCA::EventChannelFactory_var ecf;
 namespace {
   void init_qos_props(CN::QoSProperties& qos, bool topology_persist) {
     qos.length (13);
-    ULong i = 0;
+    ULong i {};
     qos[i].name = "EventReliability";
     qos[i++].value <<= CN::BestEffort;
     if (topology_persist) {
@@ -46,7 +46,7 @@ namespace {
   }
   void init_admin_props(CN::AdminProperties& admin) {
     admin.length (13);
-    ULong i = 0;
+    ULong i {};
     admin[i].name = "MaxQueueLength";
     admin[i++].value <<= static_cast<Long> (200);
     admin[i].name = "MaxConsumers";
@@ -88,7 +88,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     init_qos_props (qos, true);
     init_admin_props (admin);
 
-    CNCA::ChannelID ecid;
+    CNCA::ChannelID ecid {};
     CNCA::EventChannel_var ec = ecf->create_channel(qos, admin, ecid);
 
     ACE_OS::printf ("Created channel id=\"%ld\"\n", static_cast<long> (ecid));

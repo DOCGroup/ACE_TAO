@@ -15,7 +15,7 @@ int showNSonly = 0;
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  CosNaming::Name the_name (0);
+  CosNaming::Name the_name {};
   CORBA::ORB_var orb;
   const ACE_TCHAR *ior {};
 

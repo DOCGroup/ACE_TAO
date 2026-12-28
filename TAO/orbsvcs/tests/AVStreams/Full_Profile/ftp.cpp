@@ -111,7 +111,7 @@ Client::parse_args (int argc,
   ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:l:a:p:s"));
 
   this->use_sfp_ = 0;
-  int c;
+  int c {};
   int p_addr = 0;
   int l_addr = 0;
   while ((c = opts ()) != -1)

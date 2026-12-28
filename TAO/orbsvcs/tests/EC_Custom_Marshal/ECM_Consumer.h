@@ -88,14 +88,14 @@ private:
   Test_Consumer* consumers_[Driver::MAX_CONSUMERS];
   // The consumer array.
 
-  int n_consumers_;
+  int n_consumers_ {};
   // The number of consumers.
 
-  int event_count_;
+  int event_count_ {};
   // How many messages we will send in the suppliers
 
-  int event_a_;
-  int event_b_;
+  int event_a_ {};
+  int event_b_ {};
   // We send two types of events, with different contents.
 
   const ACE_TCHAR* pid_file_name_ {};

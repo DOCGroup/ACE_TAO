@@ -22,10 +22,10 @@
 // For extra challenge, we use the anonymous namespace
 namespace
 {
-  int constructors = 0;
-  int destructors = 0;
-  int allocs = 0;
-  int deallocs = 0;
+  int constructors {};
+  int destructors {};
+  int allocs {};
+  int deallocs {};
   bool had_failure = false;
 
   void check_constructor_count(int expected,
@@ -182,7 +182,7 @@ run_main (int, ACE_TCHAR *[])
     {
       // ... start the test fresh ...
       reset_counts();
-      std::unique_ptr<Aggregate> b(new Aggregate);
+      std::unique_ptr<Aggregate> b = std::make_unique<Aggregate> ();
       never_reached(__FILE__, __LINE__);
     }
   catch(...)

@@ -135,7 +135,7 @@ public:
         }
 
         try{
-          CORBA::ULongLong dummy = 0;
+          CORBA::ULongLong dummy {};
           (void) this->roundtrip_->test_method (dummy,
                                                 this->workload_);
         } catch (CORBA::Exception const&) {

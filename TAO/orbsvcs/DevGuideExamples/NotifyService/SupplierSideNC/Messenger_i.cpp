@@ -45,9 +45,9 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
       return;
     }
 
-    CosNotifyChannelAdmin::ChannelID id;
-    CosNotification::QoSProperties initial_qos;
-    CosNotification::AdminProperties initial_admin;
+    CosNotifyChannelAdmin::ChannelID id {};
+    CosNotification::QoSProperties initial_qos {};
+    CosNotification::AdminProperties initial_admin {};
 
     CosNotifyChannelAdmin::EventChannel_var ec =
       notify_factory->create_channel (initial_qos,
@@ -66,7 +66,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
     naming_context->rebind (name, ec.in ());
 
-    CosNotifyChannelAdmin::AdminID adminid;
+    CosNotifyChannelAdmin::AdminID adminid {};
     CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
       CosNotifyChannelAdmin::AND_OP;
 
@@ -77,7 +77,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
       std::cerr << "Unable to find supplier admin" << std::endl;
     }
 
-    CosNotifyChannelAdmin::ProxyID supplieradmin_proxy_id;
+    CosNotifyChannelAdmin::ProxyID supplieradmin_proxy_id {};
 
     CosNotifyChannelAdmin::ProxyConsumer_var proxy_consumer =
       supplier_admin->obtain_notification_push_consumer (

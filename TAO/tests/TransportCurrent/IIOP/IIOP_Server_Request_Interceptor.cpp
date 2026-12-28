@@ -25,7 +25,7 @@ namespace Test {
   {
     CORBA::String_var name (this->name ());
 
-    int tmpargc = 0;
+    int tmpargc {};
     ACE_TCHAR **tmpargv {};
     CORBA::ORB_var orb = CORBA::ORB_init (tmpargc,
                                           tmpargv,
@@ -134,7 +134,7 @@ namespace Test {
   {
     CORBA::String_var name (this->name ());
     bool has_remaining_endpoints = false;
-    for (size_t count = 0;
+    for (size_t count {};
          count < (sizeof (this->endPoints_) / sizeof (*this->endPoints_));
          count ++)
       {

@@ -277,7 +277,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Reactor_Disp_Order_Test"));
 
-  int result = 0;
+  int result {};
   ACE_Select_Reactor select_reactor_impl;
   ACE_Reactor select_reactor (std::addressof (select_reactor_impl));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing ACE_Select_Reactor\n")));

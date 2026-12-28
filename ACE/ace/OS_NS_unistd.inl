@@ -542,7 +542,7 @@ ACE_OS::hostname (char name[], size_t maxnamelen)
                                             ace_result_), int, -1);
   }
 #elif defined (ACE_MQX)
-  const int enet_device = 0;
+  const int enet_device {};
   IPCFG_IP_ADDRESS_DATA ip_data;
   if (ipcfg_get_ip (enet_device, &ip_data))
   {
@@ -613,7 +613,7 @@ ACE_OS::isatty (ACE_HANDLE handle)
   return 0;
 #else
   int const fd = ::_open_osfhandle (intptr_t (handle), 0);
-  int status = 0;
+  int status {};
   if (fd != -1)
     {
       status = ::_isatty (fd);
@@ -1022,7 +1022,7 @@ ACE_OS::swab (void const *src,
 
   char const *from = static_cast<char const*> (src);
   char *to = static_cast<char *> (dest);
-  ssize_t ptr = 0;
+  ssize_t ptr {};
   for (ptr = 1; ptr < length; ptr += 2)
     {
       char p = from[ptr];

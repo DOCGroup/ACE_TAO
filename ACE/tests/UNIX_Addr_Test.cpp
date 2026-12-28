@@ -4,6 +4,7 @@
  * @author Like Ma <likemartinma@gmail.com>
  */
 #include "test_config.h"
+#include <iterator>
 #include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/UNIX_Addr.h"
@@ -26,7 +27,7 @@ int run_main (int, ACE_TCHAR *[])
   ACE_TEST_ASSERT (*empty.get_path_name () == '\0');
 
   ACE_TCHAR buf[MAXPATHLEN];
-  ACE_TEST_ASSERT (addr.addr_to_string (buf, sizeof (buf)) == 0);
+  ACE_TEST_ASSERT (addr.addr_to_string (buf, std::size (buf)) == 0);
   ACE_TEST_ASSERT (*buf == '\0');
 
   // Set longer path by ACE_UNIX_Addr::set
@@ -34,7 +35,7 @@ int run_main (int, ACE_TCHAR *[])
   const char* path = "/tmp/ace.test";
   addr.set (path);
   ACE_TEST_ASSERT (addr.get_size () > origin);
-  ACE_TEST_ASSERT (addr.addr_to_string (buf, sizeof (buf)) == 0);
+  ACE_TEST_ASSERT (addr.addr_to_string (buf, std::size (buf)) == 0);
   ACE_TEST_ASSERT (strcmp (path, ACE_TEXT_ALWAYS_CHAR(buf)) == 0);
   ACE_TEST_ASSERT (strcmp (path, addr.get_path_name ()) == 0);
 
@@ -43,7 +44,7 @@ int run_main (int, ACE_TCHAR *[])
   path = "/tmp/unix_addr_test";
   addr.string_to_addr (path);
   ACE_TEST_ASSERT (addr.get_size () > origin);
-  ACE_TEST_ASSERT (addr.addr_to_string (buf, sizeof (buf)) == 0);
+  ACE_TEST_ASSERT (addr.addr_to_string (buf, std::size (buf)) == 0);
   ACE_TEST_ASSERT (strcmp (path, ACE_TEXT_ALWAYS_CHAR(buf)) == 0);
   ACE_TEST_ASSERT (strcmp (path, addr.get_path_name ()) == 0);
 
@@ -52,14 +53,14 @@ int run_main (int, ACE_TCHAR *[])
   path = "/tmp/test";
   addr.string_to_addr (path);
   ACE_TEST_ASSERT (addr.get_size () < origin);
-  ACE_TEST_ASSERT (addr.addr_to_string (buf, sizeof (buf)) == 0);
+  ACE_TEST_ASSERT (addr.addr_to_string (buf, std::size (buf)) == 0);
   ACE_TEST_ASSERT (strcmp (path, ACE_TEXT_ALWAYS_CHAR(buf)) == 0);
   ACE_TEST_ASSERT (strcmp (path, addr.get_path_name ()) == 0);
 
   // Bounds checking
   path = "/tmp/bounds.test";
   addr.set (path);
-  ACE_TEST_ASSERT (addr.addr_to_string (nullptr, sizeof (buf)) == -1);
+  ACE_TEST_ASSERT (addr.addr_to_string (nullptr, std::size (buf)) == -1);
   ACE_TEST_ASSERT (addr.addr_to_string (buf, 0) == -1);
 
   ACE_UNIX_Addr a1 ("/tmp/testA");
@@ -137,7 +138,7 @@ int run_main (int, ACE_TCHAR *[])
   // Set abstract path by set.
   path = "@/tmp/ace.test";
   addr.set (path);
-  ACE_TEST_ASSERT (addr.addr_to_string (buf, sizeof (buf)) == 0);
+  ACE_TEST_ASSERT (addr.addr_to_string (buf, std::size (buf)) == 0);
   ACE_TEST_ASSERT (strcmp (path, ACE_TEXT_ALWAYS_CHAR(buf)) == 0);
   ACE_TEST_ASSERT (*addr.get_path_name () == '\0');
   ACE_TEST_ASSERT (strcmp (path + 1, addr.get_path_name () + 1) == 0);
@@ -145,7 +146,7 @@ int run_main (int, ACE_TCHAR *[])
   // Set abstract path by string_to_addr.
   path = "@/tmp/unix_addr_test";
   addr.string_to_addr (path);
-  ACE_TEST_ASSERT (addr.addr_to_string (buf, sizeof (buf)) == 0);
+  ACE_TEST_ASSERT (addr.addr_to_string (buf, std::size (buf)) == 0);
   ACE_TEST_ASSERT (strcmp (path, ACE_TEXT_ALWAYS_CHAR(buf)) == 0);
   ACE_TEST_ASSERT (*addr.get_path_name () == '\0');
   ACE_TEST_ASSERT (strcmp (path + 1, addr.get_path_name () + 1) == 0);
@@ -155,7 +156,7 @@ int run_main (int, ACE_TCHAR *[])
   ACE_OS::memset(max_path + 1, 'a', sizeof(max_path) - 2);
   max_path[sizeof(max_path) - 1] = '\0';
   addr.set(max_path);
-  ACE_TEST_ASSERT(addr.addr_to_string(buf, sizeof(buf)) == 0);
+  ACE_TEST_ASSERT(addr.addr_to_string(buf, std::size (buf)) == 0);
   ACE_TEST_ASSERT(strcmp(max_path, ACE_TEXT_ALWAYS_CHAR(buf)) == 0);
 
   // Test comparison of abstract paths

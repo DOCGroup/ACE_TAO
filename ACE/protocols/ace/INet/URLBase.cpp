@@ -310,7 +310,7 @@ namespace ACE
 
         if (ch == ':')
           {
-            u_short port = 0;
+            u_short port {};
             is >> port; // should stop at '/' or '?' or '#' or eof
             ch = is.get ();
             if (ch == '/' || ch == '?' || ch == '#' || ch == eof)

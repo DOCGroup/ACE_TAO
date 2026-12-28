@@ -300,7 +300,7 @@ DualEC_Supplier::run_nav_thread (void *arg)
 
       CORBA::Any any;
 
-      long total_sent = 0;
+      long total_sent {};
 
       do
       {
@@ -380,7 +380,7 @@ DualEC_Supplier::run_weap_thread (void *arg)
 
       CORBA::Any any;
 
-      long total_sent = 0;
+      long total_sent {};
 
       do
       {

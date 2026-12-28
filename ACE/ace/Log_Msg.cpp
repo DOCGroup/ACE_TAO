@@ -704,7 +704,7 @@ ACE_Log_Msg::~ACE_Log_Msg ()
 {
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
 
-  int instance_count = 0;
+  int instance_count {};
 
   // Only hold the guard while updating the instance_count_.
   // If ACE_Log_Msg_Manager::close () is called, the lock will
@@ -826,7 +826,7 @@ ACE_Log_Msg::open (ACE_TCHAR const *prog_name,
                             -1);
     }
 
-  int status = 0;
+  int status {};
 
   // Be sure that there is a message_queue_, with multiple threads.
   ACE_MT (ACE_Log_Msg_Manager::init_backend (&flags));
@@ -1114,7 +1114,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
   bool const can_check = ACE_OS::snprintf (test, 1, ACE_TEXT ("x")) != -1;
 
   bool abort_prog = false;
-  int exit_value = 0;
+  int exit_value {};
 
   // Retrieve the flags in a local variable on the stack, it is
   // accessed by multiple threads and within this operation we
@@ -1199,10 +1199,10 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
           ACE_TCHAR format[128]; // Converted format string
           ACE_OS::memset (format, '\0', 128); // Set this string to known values.
           ACE_TCHAR *fp {};         // Current format pointer
-          int       wp = 0;      // Width/precision extracted from args
+          int       wp {};      // Width/precision extracted from args
           bool      done = false;
           bool      skip_nul_locate = false;
-          int       this_len = 0;    // How many chars s[n]printf wrote
+          int       this_len {};    // How many chars s[n]printf wrote
 
 #ifdef ACE_LOG_MSG_USE_STRERROR_R
           char strerror_buf[128]; // always narrow chars
@@ -1213,7 +1213,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
           *fp++ = *format_str++;   // Copy in the %
           --fspace;
 
-          int tmp_indent = 0;
+          int tmp_indent {};
           // Work through the format string to copy in the format
           // from the caller. While it's going across, extract ints
           // for '*' width/precision values from the argument list.
@@ -2072,7 +2072,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                             break;
                           }
 
-                        for (size_t i = 0; i < len; ++i)
+                        for (size_t i {}; i < len; ++i)
                           {
                             wchar_t_str[i] = wchar_str[i];
                           }
@@ -2356,7 +2356,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
 
   *bp = '\0'; // Terminate bp, but don't auto-increment this!
 
-  ssize_t result = 0;
+  ssize_t result {};
 
   // Check that memory was not corrupted, if it corrupted we can't log anything
   // anymore because all our members could be corrupted.
@@ -2542,7 +2542,7 @@ bool ACE_Log_Formatter::process_conversion ()
     }
 
   // when copying to fmt_out_, convert L (used by ACE) to l (used by std)
-  for (size_t i = 0; i < n; ++i)
+  for (size_t i {}; i < n; ++i)
     if (this->format_[i] == 'L')
       {
         this->fp_[i] = 'l';
@@ -3083,7 +3083,7 @@ ssize_t
 ACE_Log_Msg::log (ACE_Log_Record &log_record,
                   int suppress_stderr)
 {
-  ssize_t result = 0;
+  ssize_t result {};
 
   // Retrieve the flags in a local variable on the stack, it is
   // accessed by multiple threads and within this operation we
@@ -3189,7 +3189,7 @@ ACE_Log_Msg::log_hexdump (ACE_Log_Priority log_priority,
       return 0;
     }
 
-  size_t text_sz = 0;
+  size_t text_sz {};
   if (text)
     {
       text_sz = ACE_OS::strlen (text);

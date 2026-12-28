@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include <iterator>
 #include "ace/Synch.h"
 #include "testC.h"
 
@@ -1310,7 +1311,7 @@ int test_exceptions (::Test::A_ptr server)
   };
 
   for (unsigned int i {};
-       i < sizeof (all) / sizeof (::Test::string_field);
+       i < std::size (all);
        ++i)
     {
       try

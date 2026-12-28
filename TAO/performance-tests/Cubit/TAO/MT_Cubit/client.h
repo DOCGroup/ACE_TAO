@@ -116,22 +116,22 @@ private:
   ACE_Thread_Manager util_thread_manager_;
 
   /// Time for one computation of utilization thread.
-  ACE_timer_t util_task_duration_;
+  ACE_timer_t util_task_duration_ {};
 
   /// Pointer to task state.
   Task_State *ts_;
 
   /// Priority used for the high priority client.
-  ACE_Sched_Priority high_priority_;
+  ACE_Sched_Priority high_priority_ {};
 
   /// Priority used by the low priority clients.
-  ACE_Sched_Priority low_priority_;
+  ACE_Sched_Priority low_priority_ {};
 
   /// Number of low priority clients
-  u_int num_low_priority_;
+  u_int num_low_priority_ {};
 
   /// Number of priorities used.
-  u_int num_priorities_;
+  u_int num_priorities_ {};
 
   /**
    * Granularity of the assignment of the priorities.  Some OSs have
@@ -139,17 +139,17 @@ private:
    * with this mechanism we assign priorities to groups of threads
    * when there are more threads than priorities.
    */
-  u_int grain_;
+  u_int grain_ {};
 
   /// counter of the number of priorities used within a grain.
-  u_int counter_;
+  u_int counter_ {};
 
   // Set a task_name string starting with "@", so we are able to
   // accurately count the number of context switches.
   char* task_name_;
 
   /// elapsed time for the latency tests.
-  ACE_Time_Value delta_;
+  ACE_Time_Value delta_ {};
 
   /// number of command line arguments.
   int argc_ {};
@@ -166,7 +166,7 @@ private:
 
   /// Stores the total number of context switches incurred by the
   /// program while making CORBA requests
-  u_int context_switch_;
+  u_int context_switch_ {};
 
   /// Thread manager for the servant used for utilization.
   ACE_Thread_Manager server_thread_manager_;

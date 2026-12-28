@@ -14,7 +14,7 @@ CORBA::Float reject_threshold {};
 CORBA::Float critical_threshold {};
 CORBA::Float dampening {};
 ACE_TCHAR const *strategy = ACE_TEXT("LeastLoaded");
-int number;
+int number {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

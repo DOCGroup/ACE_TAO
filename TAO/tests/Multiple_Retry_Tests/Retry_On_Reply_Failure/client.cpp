@@ -107,7 +107,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                           1);
 
       int const timeout = 30;
-      int now = 0;
+      int now {};
       while (now < timeout &&
              ((expect_ex_kind == 0 && !worker.invocation_completed ()) ||
               (expect_ex_kind != 0 && expect_ex_kind != worker.received_ex_kind ()))

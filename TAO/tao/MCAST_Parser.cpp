@@ -1,4 +1,5 @@
 #include "tao/MCAST_Parser.h"
+#include <iterator>
 #include <cstdlib>
 
 #if (TAO_HAS_MCAST_PARSER == 1)
@@ -134,7 +135,7 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
       if (TAO_debug_level > 0)
         {
           ACE_TCHAR addr[64] {};
-          my_addr.addr_to_string (addr, sizeof(addr));
+          my_addr.addr_to_string (addr, std::size (addr));
           TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT("TAO (%P|%t) - MCAST_Parser: acceptor local address %s.\n"),
                       addr));

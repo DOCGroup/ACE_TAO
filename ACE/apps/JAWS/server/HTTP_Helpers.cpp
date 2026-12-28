@@ -65,7 +65,7 @@ HTTP_Helper::HTTP_mktime (char const *httpdate)
   // Should also support other versions (such as from NNTP and SMTP)
   // for robustness, but it should be clear how to extend this.
 
-  struct tm tms;
+  struct tm tms {};
   char month[4] {};
   char weekday[10] {};
 
@@ -237,10 +237,10 @@ HTTP_Helper::HTTP_decode_base64 (char *data)
   char *indata = data;
   char *outdata = data;
 
-  int bits = 0;
+  int bits {};
   int c;
-  int char_count = 0;
-  int errors = 0;
+  int char_count {};
+  int errors {};
 
   while ((c = *indata++) != '\0')
     {
@@ -307,8 +307,8 @@ HTTP_Helper::HTTP_encode_base64 (char *data)
   char buf[BUFSIZ];
   int c;
   int error;
-  int char_count = 0;
-  int bits = 0;
+  int char_count {};
+  int bits {};
   error = 0;
   char *indata = data;
   char *outdata = buf;

@@ -388,10 +388,10 @@ public:
     const Naming_Context &operator= (const Naming_Context &rhs);
 
     /// Key for self
-    HKEY key_;
+    HKEY key_ {};
 
     /// Key for parent
-    HKEY parent_key_;
+    HKEY parent_key_ {};
 
     /// Name of self
     ACE_TString name_;
@@ -433,7 +433,7 @@ public:
     void naming_context (Naming_Context& naming_context);
 
     /// Reference to context
-    Naming_Context *naming_context_;
+    Naming_Context *naming_context_ {};
 
   public:
     // This should really be private

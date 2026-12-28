@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include <iterator>
 #include "ace/Naming_Context.h"
 #include "ace/Remote_Name_Space.h"
 #include "ace/Local_Name_Space_T.h"
@@ -63,8 +64,7 @@ int
 ACE_Naming_Context::open (Context_Scope_Type scope_in, int lite)
 {
   ACE_TRACE ("ACE_Naming_Context::open");
-  ACE_OS::hostname (this->hostname_,
-                    (sizeof this->hostname_ / sizeof (ACE_TCHAR)));
+  ACE_OS::hostname (this->hostname_, (std::size (this->hostname_)));
 
   this->netnameserver_host_ =
     this->name_options_->nameserver_host ();

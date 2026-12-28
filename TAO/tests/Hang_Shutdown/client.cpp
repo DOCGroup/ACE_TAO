@@ -107,7 +107,7 @@ namespace Test
     }
 
   private:
-    Hang_var h_;
+    Hang_var h_ {};
   };
 
   class Shutdown_Task : public ACE_Task_Base
@@ -141,7 +141,7 @@ namespace Test
           profile_timer.stop ();
 
           // Get the elampsed time
-          ACE_Profile_Timer::ACE_Elapsed_Time el;
+          ACE_Profile_Timer::ACE_Elapsed_Time el {};
           profile_timer.elapsed_time (el);
 
           // The elapsed time is in secs
@@ -168,7 +168,7 @@ namespace Test
       return 0;
     }
   private:
-    CORBA::ORB_var o_;
+    CORBA::ORB_var o_ {};
   };
 
   static int

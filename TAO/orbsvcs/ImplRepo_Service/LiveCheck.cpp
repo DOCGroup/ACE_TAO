@@ -1,4 +1,5 @@
 #include "LiveCheck.h"
+#include <iterator>
 #include "ImR_Locator_i.h"
 
 #include "orbsvcs/Log_Macros.h"
@@ -53,7 +54,7 @@ LiveListener::_remove_ref ()
 }
 
 const int LiveEntry::reping_msec_[] = {10, 100, 500, 1000, 1000, 2000, 2000, 5000, 5000};
-int LiveEntry::reping_limit_ = sizeof (LiveEntry::reping_msec_) / sizeof (int);
+int LiveEntry::reping_limit_ = std::size (LiveEntry::reping_msec_);
 
 char const *
 LiveEntry::status_name (LiveStatus s)
@@ -85,7 +86,7 @@ LiveEntry::status_name (LiveStatus s)
 void
 LiveEntry::set_reping_limit (int max)
 {
-  int array_max =  sizeof (LiveEntry::reping_msec_) / sizeof (int);
+  int array_max =  std::size (LiveEntry::reping_msec_);
   LiveEntry::reping_limit_ = max < array_max && max >= 0 ? max : array_max;
 }
 

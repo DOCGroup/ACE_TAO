@@ -28,7 +28,7 @@ int
 NContextExt_Client_i::parse_args ()
 {
   ACE_Get_Opt get_opts (argc_, argv_, ACE_TEXT("dvs"));
-  int c;
+  int c {};
 
   this->view_ = 1;
 

@@ -42,7 +42,7 @@ Echo_Client_Request_Interceptor::send_request (
 {
   if (CORBA::is_nil (this->orb_.in ()))
     {
-      int argc = 0;
+      int argc {};
       ACE_TCHAR **argv {};
       this->orb_ = CORBA::ORB_init (argc, argv,
                                     this->orb_id_.in ());
@@ -101,7 +101,7 @@ Echo_Client_Request_Interceptor::receive_reply (
 {
   if (CORBA::is_nil (this->orb_.in ()))
     {
-      int argc = 0;
+      int argc {};
       ACE_TCHAR **argv {};
       this->orb_ = CORBA::ORB_init (argc, argv,
                                     this->orb_id_.in ());
@@ -174,7 +174,7 @@ Echo_Client_Request_Interceptor::receive_exception (
 {
   if (CORBA::is_nil (this->orb_.in ()))
     {
-      int argc = 0;
+      int argc {};
       ACE_TCHAR **argv {};
       this->orb_ = CORBA::ORB_init (argc, argv,
                                     this->orb_id_.in ());

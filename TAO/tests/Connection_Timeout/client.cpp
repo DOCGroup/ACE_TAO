@@ -126,7 +126,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policy_current->set_policy_overrides (policy_list,
                                             CORBA::ADD_OVERRIDE);
 
-      for (CORBA::ULong l = 0;
+      for (CORBA::ULong l {};
            l != policy_list.length ();
            ++l)
         {

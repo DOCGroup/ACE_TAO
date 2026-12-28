@@ -419,7 +419,7 @@ ECM_Driver::parse_config_file ()
 
       CORBA::UShort const mcast_port = static_cast<CORBA::UShort> (port);
 
-      int ns, nc;
+      int ns {}, nc {};
       if (this->skip_blanks (cfg, "reading supplier count"))
       {
         return -1;

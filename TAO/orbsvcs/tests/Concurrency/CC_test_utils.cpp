@@ -46,7 +46,7 @@ CC_TestUtils::create_lock_set ()
 {
   // Create the lock set and return an obj ref corresponding to the
   // key.
-  CosConcurrencyControl::LockSet_ptr lock_set(0);
+  CosConcurrencyControl::LockSet_ptr lock_set {};
   try
     {
       lock_set =

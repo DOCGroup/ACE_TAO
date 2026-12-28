@@ -158,8 +158,8 @@ DynSched_Test::run_schedule (ACE_Scheduler_Strategy &strategy,
                              char const *output_filename,
                              char const *heading)
 {
-  RtecScheduler::RT_Info low_1, low_5, low_10, low_20;
-  RtecScheduler::RT_Info high_1, high_5, high_10, high_20;
+  RtecScheduler::RT_Info low_1 {}, low_5 {}, low_10 {}, low_20 {};
+  RtecScheduler::RT_Info high_1 {}, high_5 {}, high_10 {}, high_20 {};
 
   ACE_Strategy_Scheduler scheduler (strategy);
 

@@ -26,10 +26,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     DynAnyFactory_var daf =
       DynAnyFactory::_narrow(obj.in());
 
-    MyStruct my_struct;
-    MyStructAlias my_struct_alias;
-    MyUnion my_union;
-    MyUnionAlias my_union_alias;
+    MyStruct my_struct {};
+    MyStructAlias my_struct_alias {};
+    MyUnion my_union {};
+    MyUnionAlias my_union_alias {};
 
     CORBA::Any any_struct;
     CORBA::Any any_struct_alias;

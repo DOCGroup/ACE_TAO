@@ -138,7 +138,7 @@ TestThread (void *arg)
 
   try
     {
-      for (size_t i (0); i < N_ITERATIONS; ++i)
+      for (size_t i {}; i < N_ITERATIONS; ++i)
         {
           CORBA::Object_var const obj = NameService->resolve ();
           C_var const b = C::_narrow (obj.in ());

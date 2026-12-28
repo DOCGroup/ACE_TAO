@@ -438,7 +438,7 @@ ACE_OS::realpath (char const *file_name,
 
 #if !defined (ACE_LACKS_SYMLINKS)
   char expand_buf[PATH_MAX]; // Extra buffer needed to expand symbolic links
-  int nlinks = 0;
+  int nlinks {};
 #endif
 
   while (*file_name)
@@ -1136,9 +1136,9 @@ ACE_OS::mkstemp_emulation (ACE_TCHAR * s)
 
   // @@ These nested loops may be ineffecient.  Improvements are
   //    welcome.
-  for (unsigned int i = 0; i < NUM_RETRIES; ++i)
+  for (unsigned int i {}; i < NUM_RETRIES; ++i)
     {
-      for (unsigned int n = 0; n < NUM_CHARS; ++n)
+      for (unsigned int n {}; n < NUM_CHARS; ++n)
         {
           ACE_TCHAR r;
 

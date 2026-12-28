@@ -121,7 +121,7 @@ Counting_Test_Producer::svc ()
               seq,
               delay_ms));
 
-  ACE_Message_Block *first = nullptr, *prev = nullptr, *b = nullptr;
+  ACE_Message_Block *first {}, *prev {}, *b {};
   ACE_Time_Value const delay (0, delay_ms);
   ACE_Time_Value const timeout (10);
   while (produced < count)
@@ -356,7 +356,7 @@ iterator_test ()
   {
     ITERATOR iterator (queue);
 
-    for (ACE_Message_Block *entry = nullptr;
+    for (ACE_Message_Block *entry {};
          iterator.next (entry) != 0;
          iterator.advance ())
       {
@@ -371,7 +371,7 @@ iterator_test ()
   {
     REVERSE_ITERATOR iterator (queue);
 
-    for (ACE_Message_Block *entry = nullptr;
+    for (ACE_Message_Block *entry {};
          iterator.next (entry) != 0;
          iterator.advance ())
       {
@@ -386,7 +386,7 @@ iterator_test ()
   {
     QUEUE::ITERATOR iterator (queue);
 
-    for (ACE_Message_Block *entry = nullptr;
+    for (ACE_Message_Block *entry {};
          iterator.next (entry) != 0;
          iterator.advance ())
       {
@@ -401,7 +401,7 @@ iterator_test ()
   {
     QUEUE::REVERSE_ITERATOR iterator (queue);
 
-    for (ACE_Message_Block *entry = nullptr;
+    for (ACE_Message_Block *entry {};
          iterator.next (entry) != 0;
          iterator.advance ())
       {

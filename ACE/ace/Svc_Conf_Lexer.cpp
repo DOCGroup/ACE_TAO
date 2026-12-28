@@ -73,15 +73,15 @@ struct ace_yy_buffer_state
 
   // Input related
   char input_[ACE_YY_CONVERSION_SPACE];
-  size_t index_;
-  size_t size_;
-  size_t start_;
+  size_t index_ {};
+  size_t size_ {};
+  size_t start_ {};
   bool need_more_;
-  bool eof_;
+  bool eof_ {};
 
   // Parsing related
   int state_;
-  char string_start_;
+  char string_start_ {};
 
 #if defined (ACE_USES_WCHAR)
   // Code set conversion related
@@ -146,7 +146,7 @@ ACE_Svc_Conf_Lexer::yylex (ACE_YYSTYPE* ace_yylval,
     if (param->buffer->need_more_)
       {
 #if defined (ACE_USES_WCHAR)
-        size_t skip_bytes = 0;
+        size_t skip_bytes {};
 #endif /* ACE_USES_WCHAR */
         param->buffer->need_more_ = false;
         size_t amount =
@@ -166,7 +166,7 @@ ACE_Svc_Conf_Lexer::yylex (ACE_YYSTYPE* ace_yylval,
 #if defined (ACE_USES_WCHAR)
             if (look_for_bom)
               {
-                size_t read_more = 0;
+                size_t read_more {};
 
                 look_for_bom = false;
                 hint = locate_bom (param->buffer->input_, amount, read_more);
@@ -205,7 +205,7 @@ size_t
 ACE_Svc_Conf_Lexer::input (ACE_Svc_Conf_Param* param,
                            char* buf, size_t max_size)
 {
-  size_t result = 0;
+  size_t result {};
 
   switch (param->type)
     {
@@ -329,7 +329,7 @@ ACE_Svc_Conf_Lexer::scan (ACE_YYSTYPE* ace_yylval,
                 size_t amount = (current - buffer->index_) - 1;
 #if defined (ACE_USES_WCHAR)
                 ACE_TCHAR target[ACE_YY_CONVERSION_SPACE] = ACE_TEXT ("");
-                size_t length = 0;
+                size_t length {};
                 if (!convert_from_utf8 (buffer->converter_,
                                         source,
                                         amount,
@@ -478,7 +478,7 @@ ACE_Svc_Conf_Lexer::scan (ACE_YYSTYPE* ace_yylval,
                     size_t amount = size - 1;
 #if defined (ACE_USES_WCHAR)
                     ACE_TCHAR target[ACE_YY_CONVERSION_SPACE] = ACE_TEXT ("");
-                    size_t length = 0;
+                    size_t length {};
                     if (!convert_from_utf8 (buffer->converter_,
                                             str,
                                             amount,
@@ -638,7 +638,7 @@ ACE_Svc_Conf_Lexer::locate_bom (char* source,
     { 3, "\xef\xbb\xbf",     ACE_Encoding_Converter_Factory::ACE_UTF_8    },
   };
 
-  for (size_t i = 0; i < std::size (boms); ++i)
+  for (size_t i {}; i < std::size (boms); ++i)
     {
       if (source_size >= boms[i].length_)
         {

@@ -460,7 +460,7 @@ ACE_Hash_Map_Manager_Ex<EXT_ID,
                                    ACE_LOCK>::iterator & pos) const
 {
   ENTRY * entry {};
-  size_t index = 0;
+  size_t index {};
 
   ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> *nc_this =
     const_cast <ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> *>
