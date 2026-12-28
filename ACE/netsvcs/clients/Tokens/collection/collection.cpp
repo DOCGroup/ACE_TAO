@@ -9,11 +9,13 @@
  *  @author Tim Harrison
  */
 #include "ace/Get_Opt.h"
+#include "ace/OS_main.h"
 #include "ace/Local_Tokens.h"
 #include "ace/Token_Collection.h"
 #include "ace/Remote_Tokens.h"
 #include "ace/Thread_Manager.h"
 #include "ace/Service_Config.h"
+#include <atomic>
 
 #include <memory>
 
@@ -34,6 +36,8 @@ struct Thread_Options
   int iterations {};
 };
 
+static std::atomic<bool> worker_failed {};
+
 static ACE_THR_FUNC_RETURN
 run_thread (void *vp)
 {
@@ -50,6 +54,7 @@ run_thread (void *vp)
               continue;
             }
           ACE_ERROR ((LM_ERROR, "(%t) %p acquire failed\n", "run_thread"));
+          worker_failed = true;
           return ACE_THR_FUNC_RETURN_ERROR;
         }
 
@@ -76,12 +81,14 @@ run_thread (void *vp)
       if (collection->release () == -1)
         {
           ACE_ERROR ((LM_ERROR, "(%t) %p release failed\n", "run_thread"));
+          worker_failed = true;
           return ACE_THR_FUNC_RETURN_ERROR;
         }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) %s released.\n", collection->name ()));
       if (renew_error)
         {
+          worker_failed = true;
           return ACE_THR_FUNC_RETURN_ERROR;
         }
     }
@@ -217,7 +224,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Wait for all threads to exit.
   mgr->wait ();
 
-  return 0;
+  return worker_failed.load () ? 1 : 0;
 }
 
 #else

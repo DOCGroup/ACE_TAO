@@ -316,14 +316,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   // spawn the two threads.
-  char supplier_message[] = "hello";
+  static char greeting[] = "hello";
 
   if (ACE_Thread_Manager::instance ()->spawn (consumer, nullptr, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("spawn")), 1);
     }
 
-  else if (ACE_Thread_Manager::instance ()->spawn (supplier, supplier_message, THR_NEW_LWP | THR_DETACHED) == -1)
+  else if (ACE_Thread_Manager::instance ()->spawn (supplier, greeting, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("spawn")), 1);
     }

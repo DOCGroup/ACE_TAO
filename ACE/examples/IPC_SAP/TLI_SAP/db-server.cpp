@@ -14,6 +14,7 @@ ACE_THR_FUNC_RETURN
 lookup_name (void *arg)
 {
   ACE_HANDLE const handle = static_cast<ACE_HANDLE> (reinterpret_cast<std::intptr_t> (arg));
+
   enum
   {
     MAXLINE = 255,
@@ -115,8 +116,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       if (thr_mgr.spawn (lookup_name,
-                         reinterpret_cast<void *> (
-                           static_cast<std::intptr_t> (new_stream.get_handle ())),
+                         reinterpret_cast<void *> (static_cast<std::intptr_t> (new_stream.get_handle ())),
                          THR_DETACHED) == -1)
         {
           ACE_DEBUG ((LM_ERROR,

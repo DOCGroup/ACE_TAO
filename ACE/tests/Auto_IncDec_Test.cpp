@@ -68,11 +68,7 @@ run_main (int, ACE_TCHAR *[])
   current_threads_in_first_section = 0;
   current_threads_in_second_section = 0;
 
-  if (ACE_Thread_Manager::instance ()->spawn_n
-      (n_threads,
-       worker,
-       nullptr,
-       THR_NEW_LWP) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn_n (n_threads, worker, nullptr, THR_NEW_LWP) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),

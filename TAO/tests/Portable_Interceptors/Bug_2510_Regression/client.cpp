@@ -50,7 +50,7 @@ static ACE_THR_FUNC_RETURN run_test (void *data)
       ex._tao_print_exception ("Exception thrown in run_test()\n");
     }
 
-  return {};
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int

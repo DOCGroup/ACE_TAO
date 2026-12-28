@@ -98,7 +98,8 @@ Event_Handler::context ()
 static ACE_THR_FUNC_RETURN
 worker (void *data)
 {
-  Event_Handler *event_handler = static_cast<Event_Handler *> (data);
+  Event_Handler * const event_handler = static_cast<Event_Handler *> (data);
+
   ACE_DEBUG ((LM_DEBUG, "(%t) Thread creation\n"));
   ACE_DEBUG ((LM_DEBUG, "(%t) Thread creating temporary registry entry\n"));
 

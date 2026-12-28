@@ -262,11 +262,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("spawning workers - initial timeout till %#T\n"), initial_timeout));
 
-  if (ACE_Thread_Manager::instance ()->spawn_n
-      (static_cast<size_t> (n_workers),
-       worker,
-       nullptr,
-       THR_NEW_LWP) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn_n (n_workers, worker, nullptr, THR_NEW_LWP) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),

@@ -338,19 +338,13 @@ spawn (int proto)
               ACE_OS::wait ();
             }
 #elif defined (ACE_HAS_THREADS)
-          if (ACE_Thread_Manager::instance ()->spawn
-              (server,
-               &server_dgram,
-               THR_NEW_LWP | THR_DETACHED) == -1)
+          if (ACE_Thread_Manager::instance ()->spawn (server, &server_dgram, THR_NEW_LWP | THR_DETACHED) == -1)
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("(%P|%t) %p\n"),
                                ACE_TEXT ("thread create failed")),
                                1);
 
-          if (ACE_Thread_Manager::instance ()->spawn
-              (client,
-               &server_addr,
-               THR_NEW_LWP | THR_DETACHED) == -1)
+          if (ACE_Thread_Manager::instance ()->spawn (client, &server_addr, THR_NEW_LWP | THR_DETACHED) == -1)
             ACE_ERROR_RETURN ((LM_ERROR,
                         ACE_TEXT ("(%P|%t) %p\n"),
                         ACE_TEXT ("thread create failed")),

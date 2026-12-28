@@ -169,8 +169,7 @@ Baseline_Test::pre_run_test (Benchmark_Base *bb)
                                  this->current_test_->yield_method ());
   if (baseline_options.test_try_lock ())
     {
-      ACE_Thread_Manager::instance ()->spawn
-        (&Baseline_Test::hold_lock, this);
+      ACE_Thread_Manager::instance ()->spawn (Baseline_Test::hold_lock, this);
 
       this->get_lock_.wait ();
       // Wait until the lock is held by the spawning thread.

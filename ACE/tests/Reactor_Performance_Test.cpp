@@ -384,10 +384,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_INET_Addr connection_addr (server_addr.get_port_number (),
                                  ACE_DEFAULT_SERVER_HOST);
 
-  if (ACE_Thread_Manager::instance ()->spawn
-      (client,
-       &connection_addr,
-       THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (client, &connection_addr, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%t) %p\n"),

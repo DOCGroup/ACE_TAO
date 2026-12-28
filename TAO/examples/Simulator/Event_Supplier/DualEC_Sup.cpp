@@ -287,15 +287,14 @@ DualEC_Supplier::run_orb (void *)
 ACE_THR_FUNC_RETURN
 DualEC_Supplier::run_nav_thread (void *arg)
 {
-  DualEC_Supplier * sup =
-    static_cast<DualEC_Supplier *> (arg);
+  DualEC_Supplier * sup = static_cast<DualEC_Supplier *> (arg);
 
   try
     {
       if (sup->navigation_data_.empty ())
         {
           ACE_ERROR_RETURN ((LM_ERROR, "DualEC_Supplier::run_event_thread: there is no navigation data\n"),
-                            ACE_THR_FUNC_RETURN_NULL);
+                            0);
         }
 
       CORBA::Any any;
@@ -365,15 +364,14 @@ DualEC_Supplier::run_nav_thread (void *arg)
 ACE_THR_FUNC_RETURN
 DualEC_Supplier::run_weap_thread (void *arg)
 {
-  DualEC_Supplier * sup =
-    static_cast<DualEC_Supplier *> (arg);
+  DualEC_Supplier * sup = static_cast<DualEC_Supplier *> (arg);
 
   try
     {
       if (sup->weapons_data_.empty ())
         {
           ACE_ERROR_RETURN ((LM_ERROR, "DualEC_Supplier::run_event_thread: there is no navigation data\n"),
-                            ACE_THR_FUNC_RETURN_NULL);
+                            0);
         }
 
       CORBA::Any any;
@@ -670,12 +668,10 @@ DualEC_Supplier::start_generating_events ()
 
       // Spawn thread to run over the navigation data and generate events.
       ACE_Thread_Manager event_thread_manager;
-      event_thread_manager.spawn (DualEC_Supplier::run_nav_thread,
-                                  this);
+      event_thread_manager.spawn (DualEC_Supplier::run_nav_thread, this);
 
       // Spawn thread to run over the weapons data and generate events.
-      event_thread_manager.spawn (DualEC_Supplier::run_weap_thread,
-                                  this);
+      event_thread_manager.spawn (DualEC_Supplier::run_weap_thread, this);
 
       // Wait for the threads that are generating events.
       event_thread_manager.wait ();

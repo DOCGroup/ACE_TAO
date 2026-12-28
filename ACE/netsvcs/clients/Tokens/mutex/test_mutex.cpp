@@ -4,6 +4,7 @@
  */
 
 #include "ace/Get_Opt.h"
+#include "ace/OS_main.h"
 #include "ace/Local_Tokens.h"
 #include "ace/Remote_Tokens.h"
 #include "ace/Thread.h"
@@ -22,7 +23,7 @@ struct Test_Options
   int spawn_count {2};
 };
 
-static void *
+static ACE_THR_FUNC_RETURN
 run_test (void *arg)
 {
   Test_Options const *options = static_cast<Test_Options const *> (arg);
@@ -33,19 +34,19 @@ run_test (void *arg)
       if (options->mutex->acquire () == -1)
         {
           ACE_ERROR ((LM_ERROR, "(%t) %p acquire failed\n", "test_mutex"));
-          return reinterpret_cast<void *> (-1);
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
 
       if (options->mutex->renew () == -1)
         {
           ACE_ERROR ((LM_ERROR, "(%t) %p renew failed\n", "test_mutex"));
-          return reinterpret_cast<void *> (-1);
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
 
       if (options->mutex->release () == -1)
         {
           ACE_ERROR ((LM_ERROR, "(%t) %p release failed\n", "test_mutex"));
-          return reinterpret_cast<void *> (-1);
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
     }
 
@@ -114,10 +115,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       options.mutex = std::make_unique<ACE_Local_Mutex> ("Local TOKEN", 0, 1);
     }
 
-  if (thread_mgr.spawn_n (options.spawn_count,
-                          ACE_THR_FUNC (run_test),
-                          &options,
-                          THR_BOUND) == -1)
+  if (thread_mgr.spawn_n (options.spawn_count, run_test, &options, THR_BOUND) == -1)
     ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn"), -1);
 
   thread_mgr.wait ();

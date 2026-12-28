@@ -159,25 +159,19 @@ run_test (ACE_Token_Proxy *A,
   // Spawn off three threads.
   ACE_Thread_Manager *mgr = ACE_Thread_Manager::instance ();
 
-  if (mgr->spawn (run_thread,
-                  &tp1,
-                  THR_BOUND) == -1)
+  if (mgr->spawn (run_thread, &tp1, THR_BOUND) == -1)
     ACE_ERROR_RETURN ((LM_DEBUG,
                        ACE_TEXT ("%p\n"),
                        ACE_TEXT ("spawn 1 failed")),
                       -1);
 
-  if (mgr->spawn (run_thread,
-                  &tp2,
-                  THR_BOUND) == -1)
+  if (mgr->spawn (run_thread, &tp2, THR_BOUND) == -1)
     ACE_ERROR_RETURN ((LM_DEBUG,
                        ACE_TEXT ("%p\n"),
                        ACE_TEXT ("spawn 2 failed")),
                       -1);
 
-  if (mgr->spawn (run_thread,
-                  &tp3,
-                  THR_BOUND) == -1)
+  if (mgr->spawn (run_thread, &tp3, THR_BOUND) == -1)
     ACE_ERROR_RETURN ((LM_DEBUG,
                        ACE_TEXT ("%p\n"),
                        ACE_TEXT ("spawn 3 failed")), -1);

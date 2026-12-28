@@ -97,11 +97,7 @@ run_main (int, ACE_TCHAR *[])
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("starting iteration %B\n"),
                   iteration_count));
 
-      if (ACE_Thread_Manager::instance ()->spawn_n
-          (n_threads,
-           wait_tester,
-           &args,
-           THR_NEW_LWP | THR_JOINABLE) == -1)
+      if (ACE_Thread_Manager::instance ()->spawn_n (n_threads, wait_tester, &args, THR_NEW_LWP | THR_JOINABLE) == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                              ACE_TEXT ("spawn_n")), 1);
@@ -115,11 +111,8 @@ run_main (int, ACE_TCHAR *[])
   ACE_Barrier shut_barrier (n_threads);
   Tester_Args shut_args (shut_barrier, 1);
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Starting shutdown test threads\n")));
-  if (ACE_Thread_Manager::instance ()->spawn_n
-      (n_threads - 1,
-       shut_tester,
-       &shut_args,
-       THR_NEW_LWP | THR_JOINABLE) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn_n (n_threads - 1, shut_tester, &shut_args,
+                                              THR_NEW_LWP | THR_JOINABLE) == -1)
   {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("spawn_n")), 1);
   }

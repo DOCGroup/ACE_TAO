@@ -45,7 +45,16 @@ ServerApp::run_i(int argc, ACE_TCHAR* argv[])
   ACE_Thread_Manager::instance ()->wait ();
 
   this->cleanup();
-  return this->check_validity () ? 0 : -1;
+  bool const valid = this->check_validity ();
+  if (!valid)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) TP_Test_2 validation failed: servants=%u, ORB threads=%u, ")
+                  ACE_TEXT ("CSD threads=%u, remote clients=%u, collocated clients=%u\n"),
+                  this->num_servants_, this->num_orb_threads_, this->num_csd_threads_,
+                  this->num_remote_clients_, this->num_collocated_clients_));
+    }
+  return valid ? 0 : -1;
 }
 
 int
@@ -305,6 +314,9 @@ ServerApp::check_validity ()
   if (this->num_collocated_clients_ > 0
     && this->collocated_client_task_.failure_count () > 0)
     {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) TP_Test_2 collocated client failures: %u\n"),
+                  this->collocated_client_task_.failure_count ()));
       return false;
     }
 

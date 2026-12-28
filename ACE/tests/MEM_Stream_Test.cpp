@@ -393,17 +393,22 @@ test_concurrent (ACE_TCHAR const *prog,
     ACE_DEBUG ((LM_DEBUG, "Reactor::run_event_loop finished\n"));
   }
 
-#if defined (_TEST_USES_THREADS)
+#if defined (_TEST_USES_PROCESSES)
+  if (ACE_Process_Manager::instance ()->wait () == -1)
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("wait for client processes")));
+      status = 1;
+    }
+#endif /* _TEST_USES_PROCESSES */
+
+#if defined (ACE_HAS_THREADS)
+  // Server workers must finish their logging cleanup even when clients use processes.
   if (ACE_Thread_Manager::instance ()->wait () == -1)
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("wait ()")));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("wait for worker threads")));
+      status = 1;
     }
-#else
-  if (ACE_Process_Manager::instance ()->wait () == -1)
-  {
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("wait ()")));
-  }
-#endif /* _TEST_USES_THREADS */
+#endif /* ACE_HAS_THREADS */
 
   if (acceptor.close () == -1)
     {
