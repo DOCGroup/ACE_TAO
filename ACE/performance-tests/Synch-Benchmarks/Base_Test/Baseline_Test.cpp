@@ -179,9 +179,7 @@ Baseline_Test::pre_run_test (Benchmark_Base *bb)
                                  this->current_test_->yield_method ());
   if (baseline_options.test_try_lock ())
     {
-      ACE_Thread_Manager::instance ()->spawn
-        (ACE_THR_FUNC (Baseline_Test::hold_lock),
-         (void *) this);
+      ACE_Thread_Manager::instance ()->spawn (Baseline_Test::hold_lock, this);
 
       this->get_lock_.wait ();
       // Wait until the lock is held by the spawning thread.
@@ -225,7 +223,7 @@ Baseline_Test::valid_test_object (Benchmark_Base *bb)
   return (bb->benchmark_type () == Benchmark_Base::BASELINE);
 }
 
-void *
+ACE_THR_FUNC_RETURN
 Baseline_Test::hold_lock (void *arg)
 {
   Baseline_Test * const this_test = static_cast<Baseline_Test *> (arg);
@@ -233,7 +231,7 @@ Baseline_Test::hold_lock (void *arg)
   this_test->get_lock_.wait ();
 
   this_test->let_go_lock_.wait ();
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 ACE_SVC_FACTORY_DEFINE (Baseline_Test)

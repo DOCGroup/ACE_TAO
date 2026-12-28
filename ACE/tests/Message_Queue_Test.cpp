@@ -634,7 +634,7 @@ single_thread_performance_test (int queue_type = 0)
   return 0;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 receiver (void *arg)
 {
   Queue_Wrapper *queue_wrapper =
@@ -644,7 +644,7 @@ receiver (void *arg)
   ACE_Message_Block **receive_block_p {};
   ACE_NEW_RETURN (receive_block_p,
                   ACE_Message_Block *[max_messages],
-                  (void *) -1);
+                  ACE_THR_FUNC_RETURN_NULL);
 
 #if defined (ACE_VXWORKS)
   // Set up blocks to receive the messages.  Allocate these off the
@@ -653,7 +653,7 @@ receiver (void *arg)
   ACE_Message_Block *receive_block;
   ACE_NEW_RETURN (receive_block,
                   ACE_Message_Block[max_messages],
-                  (void *) -1);
+                  ACE_THR_FUNC_RETURN_NULL);
 
   for (i = 0; i < max_messages; ++i)
     {
@@ -680,10 +680,10 @@ receiver (void *arg)
   delete [] receive_block;
 #endif /* ACE_VXWORKS */
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 sender (void *arg)
 {
   Queue_Wrapper *queue_wrapper =
@@ -702,7 +702,7 @@ sender (void *arg)
                            ACE_TEXT ("enqueue")),
                           0);
       }
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static

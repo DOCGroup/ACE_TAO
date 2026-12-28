@@ -122,10 +122,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   if (valid)
   {
-    ACE_Thread_Manager::instance ()->spawn_n (n_threads,
-      ACE_THR_FUNC (runner),
-      static_cast<void*>(&duration),
-      THR_NEW_LWP | THR_DETACHED);
+    ACE_Thread_Manager::instance ()->spawn_n (n_threads, runner, &duration, THR_NEW_LWP | THR_DETACHED);
 
     ACE_Thread_Manager::instance ()->wait ();
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) All threads finished, cleanup and exit\n")));
