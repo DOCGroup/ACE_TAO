@@ -51,7 +51,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSCAT)
 wchar_t *
 ACE_OS::wcscat_emulation (wchar_t *destination,
-                          const wchar_t *source)
+                          wchar_t const *source)
 {
   wchar_t *save = destination;
 
@@ -63,7 +63,7 @@ ACE_OS::wcscat_emulation (wchar_t *destination,
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSCHR)
 wchar_t *
-ACE_OS::wcschr_emulation (const wchar_t *string, wchar_t c)
+ACE_OS::wcschr_emulation (wchar_t const *string, wchar_t c)
 {
   for (;*string ; ++string)
     if (*string == c)
@@ -92,7 +92,7 @@ ACE_OS::wcscmp_emulation (ACE_WCHAR_T const *string1,
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSCPY)
 wchar_t *
 ACE_OS::wcscpy_emulation (wchar_t *destination,
-                          const wchar_t *source)
+                          wchar_t const *source)
 {
   wchar_t *save = destination;
 
@@ -103,10 +103,10 @@ ACE_OS::wcscpy_emulation (wchar_t *destination,
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSCSPN)
 size_t
-ACE_OS::wcscspn_emulation (const wchar_t *s, const wchar_t *reject)
+ACE_OS::wcscspn_emulation (wchar_t const *s, wchar_t const *reject)
 {
-  const wchar_t *scan {};
-  const wchar_t *rej_scan {};
+  wchar_t const *scan {};
+  wchar_t const *rej_scan {};
   int count {};
 
   for (scan = s; *scan; scan++)
@@ -125,10 +125,10 @@ ACE_OS::wcscspn_emulation (const wchar_t *s, const wchar_t *reject)
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSICMP)
 int
-ACE_OS::wcsicmp_emulation (const wchar_t *s, const wchar_t *t)
+ACE_OS::wcsicmp_emulation (wchar_t const *s, wchar_t const *t)
 {
-  const wchar_t *scan1 = s;
-  const wchar_t *scan2 = t;
+  wchar_t const *scan1 = s;
+  wchar_t const *scan2 = t;
 
   while (*scan1 != 0
          && ACE_OS::ace_towlower (*scan1)
@@ -261,12 +261,12 @@ ACE_OS::wcsncpy_emulation (ACE_WCHAR_T *destination,
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSNICMP)
 int
-ACE_OS::wcsnicmp_emulation (const wchar_t *s,
-                            const wchar_t *t,
+ACE_OS::wcsnicmp_emulation (wchar_t const *s,
+                            wchar_t const *t,
                             size_t len)
 {
-  const wchar_t *scan1 = s;
-  const wchar_t *scan2 = t;
+  wchar_t const *scan1 = s;
+  wchar_t const *scan2 = t;
   size_t count = 0;
 
   while (count++ < len
@@ -308,10 +308,10 @@ ACE_OS::wcsnicmp_emulation (const wchar_t *s,
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSPBRK)
 wchar_t *
-ACE_OS::wcspbrk_emulation (const wchar_t *string,
-                           const wchar_t *charset)
+ACE_OS::wcspbrk_emulation (wchar_t const *string,
+                           wchar_t const *charset)
 {
-  const wchar_t *scanp {};
+  wchar_t const *scanp {};
   int c, sc;
 
   while ((c = *string++) != 0)
@@ -329,9 +329,9 @@ ACE_OS::wcspbrk_emulation (const wchar_t *string,
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSRCHR)
 const wchar_t *
-ACE_OS::wcsrchr_emulation (const wchar_t *s, wint_t c)
+ACE_OS::wcsrchr_emulation (wchar_t const *s, wint_t c)
 {
-  const wchar_t *p = s + ACE_OS::strlen (s);
+  wchar_t const *p = s + ACE_OS::strlen (s);
 
   while (*p != static_cast<wchar_t> (c))
     if (p == s)
@@ -367,11 +367,11 @@ ACE_OS::wcsrchr_emulation (wchar_t *s, wint_t c)
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSSPN)
 size_t
-ACE_OS::wcsspn_emulation (const wchar_t *string,
-                          const wchar_t *charset)
+ACE_OS::wcsspn_emulation (wchar_t const *string,
+                          wchar_t const *charset)
 {
-  const wchar_t *p = string;
-  const wchar_t *spanp {};
+  wchar_t const *p = string;
+  wchar_t const *spanp {};
   wchar_t c, sc;
 
   // Skip any characters in charset, excluding the terminating \0.
@@ -388,8 +388,8 @@ cont:
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSSTR)
 wchar_t *
-ACE_OS::wcsstr_emulation (const wchar_t *string,
-                          const wchar_t *charset)
+ACE_OS::wcsstr_emulation (wchar_t const *string,
+                          wchar_t const *charset)
 {
   wchar_t c, sc;
   size_t len;

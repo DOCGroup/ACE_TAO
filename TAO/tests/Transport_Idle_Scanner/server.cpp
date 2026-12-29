@@ -20,9 +20,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           options.ready_file = get_opts.opt_arg ();
         }
-      CORBA::Object_var object = orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var poa = PortableServer::POA::_narrow (object.in ());
-      PortableServer::POAManager_var manager = poa->the_POAManager ();
+      CORBA::Object_var const object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
+      PortableServer::POAManager_var const manager = poa->the_POAManager ();
       manager->activate ();
       {
         std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ready_file_stream (

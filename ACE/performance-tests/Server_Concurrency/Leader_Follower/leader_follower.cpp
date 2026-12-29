@@ -35,6 +35,8 @@ using TASK = ACE_Task<ACE_SYNCH>;
 class Leader_Follower_Task : public TASK
 {
 public:
+  Leader_Follower_Task &operator= (Leader_Follower_Task const &) = delete;
+  Leader_Follower_Task &operator= (Leader_Follower_Task &&) = delete;
   Leader_Follower_Task (ACE_SYNCH_MUTEX &mutex,
                         ACE_SYNCH_CONDITION &condition);
   int svc () override;

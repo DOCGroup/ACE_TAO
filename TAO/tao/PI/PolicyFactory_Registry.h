@@ -34,6 +34,8 @@ class TAO_PolicyFactory_Registry
   : public TAO::PolicyFactory_Registry_Adapter
 {
 public:
+  TAO_PolicyFactory_Registry &operator= (TAO_PolicyFactory_Registry const &) = delete;
+  TAO_PolicyFactory_Registry &operator= (TAO_PolicyFactory_Registry &&) = delete;
   /**
    * The type of table that maps policy type to policy factory.
    *

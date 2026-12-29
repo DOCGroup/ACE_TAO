@@ -7,6 +7,8 @@
 class ACE_Svc_Export Adaptive_Lock_Performance_Test_Base : public Benchmark_Performance
 {
 public:
+  Adaptive_Lock_Performance_Test_Base &operator= (Adaptive_Lock_Performance_Test_Base const &) = delete;
+  Adaptive_Lock_Performance_Test_Base &operator= (Adaptive_Lock_Performance_Test_Base &&) = delete;
   int init (int, ACE_TCHAR *[]) override = 0;
   int fini () override;
   int svc () override;

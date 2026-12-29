@@ -232,8 +232,8 @@ class ACE_TSS_Guard
 public:
   ACE_TSS_Guard (ACE_TSS_Guard &&) = delete;
   ACE_TSS_Guard &operator= (ACE_TSS_Guard &&) = delete;
-  void operator= (const ACE_TSS_Guard<ACE_LOCK> &) = delete;
-  ACE_TSS_Guard (const ACE_TSS_Guard<ACE_LOCK> &) = delete;
+  void operator= (ACE_TSS_Guard<ACE_LOCK> const &) = delete;
+  ACE_TSS_Guard (ACE_TSS_Guard<ACE_LOCK> const &) = delete;
   /// Implicitly and automatically acquire the thread-specific lock.
   ACE_TSS_Guard (ACE_LOCK &lock, bool block = true);
   /// Implicitly release the thread-specific lock.

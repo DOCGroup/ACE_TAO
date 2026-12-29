@@ -501,7 +501,7 @@ TAO_ZIOP_Loader::complete_compression (Compression::Compressor_ptr compressor,
                                        CORBA::ULong original_data_length,
                                        Compression::CompressorId compressor_id)
 {
-   static const CORBA::ULong
+   static CORBA::ULong const
       Compression_Overhead = sizeof (compressor_id)
                            + sizeof (original_data_length)
                            + sizeof (CORBA::ULong); // Compressed data Sequence length

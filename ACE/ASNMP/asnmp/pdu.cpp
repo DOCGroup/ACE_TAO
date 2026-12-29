@@ -38,7 +38,7 @@ output_(0)
 }
 
 //=====================[ constructor with vbs_ and count ]==============
-Pdu::Pdu( Vb* pvbs, const int pvb_count): vb_count_(0), error_index_(0),
+Pdu::Pdu( Vb* pvbs, int const pvb_count): vb_count_(0), error_index_(0),
 validity_(0), request_id_(0), pdu_type_(0), notify_timestamp_(0),
 output_(0)
 {
@@ -154,7 +154,7 @@ Pdu &Pdu::operator+= (Vb &vb)
 char const *Pdu::to_string ()
 {
   // determine how big a buffer and allocate it
-  const int HEADER_STR = 100;
+  int const HEADER_STR = 100;
   unsigned size = HEADER_STR; // header takes up this much room
   int z;
 
@@ -301,16 +301,16 @@ int Pdu::get_error_status () const
 
 char const *Pdu::agent_error_reason ()
 {
-    int pdu_err = get_error_status();
+    int const pdu_err = get_error_status ();
     if (pdu_err == 0) // any real error?
         return "not in error state";
 
-    int n_vbs = get_vb_count();
+    int const n_vbs = get_vb_count ();
     Vb bad;
     get_vb(bad, get_error_index() -1); // not zero based??
-    char const *pmsg =   Snmp::error_string(get_error_status());
-    char const *id =   bad.to_string_oid();
-    char const *val =  bad.to_string_value();
+    char const * const pmsg = Snmp::error_string (get_error_status ());
+    char const * const id = bad.to_string_oid ();
+    char const * const val = bad.to_string_value ();
     const int HDR_SZ = 100;
 
     if (!output_) {
@@ -329,7 +329,7 @@ char const *Pdu::agent_error_reason ()
 }
 
 // friend
-void set_error_status( Pdu *pdu, const int status)
+void set_error_status( Pdu *pdu, int const status)
 {
    if (pdu)
    {
@@ -344,7 +344,7 @@ int Pdu::get_error_index () const
 }
 
 // friend
-void set_error_index( Pdu *pdu, const int index)
+void set_error_index( Pdu *pdu, int const index)
 {
    if (pdu)
    {
@@ -377,7 +377,7 @@ unsigned long Pdu::get_request_id () const
 }
 
 // friend function
-void set_request_id( Pdu *pdu, const unsigned long rid)
+void set_request_id( Pdu *pdu, unsigned long const rid)
 {
    if (pdu)
    {
@@ -403,7 +403,7 @@ void Pdu::set_type (unsigned short type)
 }
 
 // trim off the last vb
-int Pdu::trim(const int p)
+int Pdu::trim(int const p)
 {
    int lp = p;
 
@@ -424,7 +424,7 @@ int Pdu::trim(const int p)
 }
 
 // delete a Vb anywhere within the Pdu
-int Pdu::delete_vb( const int p)
+int Pdu::delete_vb( int const p)
 {
    // position has to be in range
    if (( p < 0) || ( p > (vb_count_ - 1)))
@@ -463,7 +463,7 @@ void Pdu::get_notify_timestamp (TimeTicks &timestamp) const
 }
 
 // set the notify id
-void Pdu::set_notify_id( const Oid id)
+void Pdu::set_notify_id( Oid const id)
 {
     notify_id_ = id;
 }

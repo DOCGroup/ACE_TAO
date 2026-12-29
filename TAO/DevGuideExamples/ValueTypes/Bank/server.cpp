@@ -42,6 +42,8 @@ class Person_i
   , public virtual CORBA::DefaultValueRefCountBase
 {
 public:
+  Person_i &operator= (Person_i const &) = delete;
+  Person_i &operator= (Person_i &&) = delete;
   ::CORBA::ValueBase *_copy_value () override
   {
     ::CORBA::ValueBase *ret_val {};
@@ -77,12 +79,17 @@ class PersonFactory
     // because they will be overwritten with the demarshaled values.
     return new Person_i;
   }
+public:
+  PersonFactory &operator= (PersonFactory const &) = delete;
+  PersonFactory &operator= (PersonFactory &&) = delete;
 };
 
 class Transaction_i
   : public virtual POA_Transaction
 {
 public:
+  Transaction_i &operator= (Transaction_i const &) = delete;
+  Transaction_i &operator= (Transaction_i &&) = delete;
   CORBA::Long update(Person* p)
   {
     ACE_DEBUG ((LM_DEBUG,

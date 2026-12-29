@@ -79,7 +79,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
     return 0;
   }
-  catch(const CORBA::Exception& exc)
+  catch(CORBA::Exception const& exc)
   {
     std::cerr << "Caught unknown CORBA::Exception exception" << std::endl << exc << std::endl;
   }

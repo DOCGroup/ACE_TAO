@@ -72,10 +72,10 @@ private:
 
   /// List of the keys we're trying to map into a perfect hash
   /// function.
-  Key_List key_list;
+  Key_List key_list {};
 
   /// Table that keeps track of key collisions.
-  Bool_Array char_search;
+  Bool_Array char_search {};
 };
 
 #endif /* GEN_PERF_H */

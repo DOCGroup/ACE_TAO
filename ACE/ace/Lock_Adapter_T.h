@@ -30,6 +30,8 @@ template <class ACE_LOCKING_MECHANISM>
 class ACE_Lock_Adapter : public ACE_Lock
 {
 public:
+  ACE_Lock_Adapter &operator= (ACE_Lock_Adapter const &) = delete;
+  ACE_Lock_Adapter &operator= (ACE_Lock_Adapter &&) = delete;
   using ACE_LOCK = ACE_LOCKING_MECHANISM;
 
   /// @name Initialization and finalization

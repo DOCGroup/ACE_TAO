@@ -147,7 +147,7 @@ tracker ()
 
     // Add TTL header to prevent infinite message looping.
     //
-    ULong i (0);
+    ULong i {};
 
     for (; i < e.header.variable_header.length (); ++i)
     {
@@ -173,7 +173,7 @@ tracker ()
 void Gate::
 push_structured_event (StructuredEvent const& e)
 {
-  for (ULong i (0); i < e.header.variable_header.length (); ++i)
+  for (ULong i {}; i < e.header.variable_header.length (); ++i)
   {
     if (std::strcmp (e.header.variable_header[i].name.in (), id_.in ()) == 0)
     {

@@ -23,11 +23,11 @@
 
 #include <cstring>
 
-static const char prefix[] = "corbaloc:";
+static char const prefix[] = "corbaloc:";
 static constexpr size_t prefix_len = sizeof prefix - 1;
-static const char rir_token[] = "rir:";
+static char const rir_token[] = "rir:";
 static constexpr size_t rir_token_len = sizeof rir_token - 1;
-static const char iiop_token[] = "iiop:";
+static char const iiop_token[] = "iiop:";
 static constexpr char iiop_token_len = sizeof iiop_token - 1;
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -321,7 +321,7 @@ TAO_CORBALOC_Parser::make_canonical (char const *ior,
 
   if (raw_host.length() == 0)
     {
-      ACE_INET_Addr host_addr;
+      ACE_INET_Addr const host_addr;
 
       char tmp_host [MAXHOSTNAMELEN + 1];
 

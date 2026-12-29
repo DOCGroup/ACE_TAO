@@ -49,6 +49,7 @@ public:
 class ACE_XtReactor_Export ACE_XtReactor : public ACE_Select_Reactor
 {
 public:
+  ACE_XtReactor &operator = (ACE_XtReactor const &) = delete;
   ACE_XtReactor (XtAppContext context = nullptr,
                  size_t size = DEFAULT_SIZE,
                  bool restart = false,
@@ -130,8 +131,7 @@ private:
   static void InputCallbackProc (XtPointer closure, int *source, XtInputId *id);
 
   /// Deny access since member-wise won't work...
-  ACE_XtReactor (const ACE_XtReactor &);
-  ACE_XtReactor &operator = (const ACE_XtReactor &);
+  ACE_XtReactor (ACE_XtReactor const &);
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

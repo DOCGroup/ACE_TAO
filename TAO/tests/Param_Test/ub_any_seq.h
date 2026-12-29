@@ -45,7 +45,7 @@ public:
 protected:
   /// compare
   CORBA::Boolean compare (CORBA::AnySeq const &s1,
-                          const Param_Test::StructSeq &s2);
+                          Param_Test::StructSeq const &s2);
 
   /// print individual sequence
   void print_sequence (CORBA::AnySeq const &s);

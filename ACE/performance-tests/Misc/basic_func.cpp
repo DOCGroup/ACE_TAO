@@ -1,6 +1,6 @@
 #include "basic_func.h"
 
-int A, BB, C, D, E, F;
+int A {}, BB {}, C {}, D {}, E {}, F {};
 
 void
 func ()

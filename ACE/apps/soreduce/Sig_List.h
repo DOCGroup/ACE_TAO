@@ -24,7 +24,7 @@ public:
   Sig_List &operator= (Sig_List &&) = delete;
   void add (ACE_CString const &s);
   void add (Sig_List const &other);
-  void remove (const Signature &s);
+  void remove (Signature const &s);
   void remove_current ();
 
   int index_of (Signature const *s);

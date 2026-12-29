@@ -115,6 +115,9 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME
 class ACE_Timer_Hash_Iterator_T : public ACE_Timer_Queue_Iterator_T <TYPE>
 {
 public:
+  ACE_Timer_Hash_Iterator_T &operator= (ACE_Timer_Hash_Iterator_T const &) = delete;
+  ACE_Timer_Hash_Iterator_T (ACE_Timer_Hash_Iterator_T const &) = default;
+  ACE_Timer_Hash_Iterator_T &operator= (ACE_Timer_Hash_Iterator_T &&) = delete;
   using Hash = ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>;
   ACE_Timer_Hash_Iterator_T (Hash &);
   ~ACE_Timer_Hash_Iterator_T () override;
@@ -158,8 +161,8 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME
 class ACE_Timer_Hash_T : public ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>
 {
 public:
-  ACE_Timer_Hash_T (const ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET> &) = delete;
-  void operator= (const ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET> &) = delete;
+  ACE_Timer_Hash_T (ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET> const &) = delete;
+  void operator= (ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET> const &) = delete;
   /// Type of iterator
   using HASH_ITERATOR = ACE_Timer_Hash_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>;
 

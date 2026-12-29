@@ -296,8 +296,8 @@ static void yy_init_buffer ( YY_BUFFER_STATE b, FILE *file  );
 #define YY_FLUSH_BUFFER yy_flush_buffer( YY_CURRENT_BUFFER )
 
 YY_BUFFER_STATE yy_scan_buffer ( char *base, yy_size_t size  );
-YY_BUFFER_STATE yy_scan_string ( const char *yy_str  );
-YY_BUFFER_STATE yy_scan_bytes ( const char *bytes, int len  );
+YY_BUFFER_STATE yy_scan_string ( char const *yy_str  );
+YY_BUFFER_STATE yy_scan_bytes ( char const *bytes, int len  );
 
 void *yyalloc ( yy_size_t  );
 void *yyrealloc ( void *, yy_size_t  );
@@ -343,7 +343,7 @@ extern char *yytext;
 static yy_state_type yy_get_previous_state ( );
 static yy_state_type yy_try_NUL_trans ( yy_state_type current_state  );
 static int yy_get_next_buffer ( );
-static void yynoreturn yy_fatal_error ( const char* msg  );
+static void yynoreturn yy_fatal_error ( char const* msg  );
 
 /* Done after the current pattern has been matched and before the
  * corresponding action - sets up yytext.
@@ -363,7 +363,7 @@ struct yy_trans_info
   flex_int32_t yy_verify;
   flex_int32_t yy_nxt;
   };
-static const flex_int16_t yy_accept[81] =
+static flex_int16_t const yy_accept[81] =
     {   0,
         0,    0,   33,   31,   30,   31,   31,   22,   23,   14,
        12,   13,   31,   15,   26,   16,   31,   18,   29,   29,
@@ -375,7 +375,7 @@ static const flex_int16_t yy_accept[81] =
        29,   29,   29,    5,   25,    6,    3,   29,    4,    0
     } ;
 
-static const YY_CHAR yy_ec[256] =
+static YY_CHAR const yy_ec[256] =
     {   0,
         1,    1,    1,    1,    1,    1,    1,    1,    2,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
@@ -407,7 +407,7 @@ static const YY_CHAR yy_ec[256] =
         1,    1,    1,    1,    1
     } ;
 
-static const YY_CHAR yy_meta[42] =
+static YY_CHAR const yy_meta[42] =
     {   0,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    2,    1,    1,    1,    2,    2,    2,    2,    2,
@@ -416,7 +416,7 @@ static const YY_CHAR yy_meta[42] =
         1
     } ;
 
-static const flex_int16_t yy_base[83] =
+static flex_int16_t const yy_base[83] =
     {   0,
         0,    0,  108,  109,  109,   93,   38,  109,  109,  109,
        33,   34,   94,  109,   37,   91,   90,   89,    0,   86,
@@ -429,7 +429,7 @@ static const flex_int16_t yy_base[83] =
        76,   57
     } ;
 
-static const flex_int16_t yy_def[83] =
+static flex_int16_t const yy_def[83] =
     {   0,
        80,    1,   80,   80,   80,   80,   81,   80,   80,   80,
        80,   80,   80,   80,   80,   80,   80,   80,   82,   82,
@@ -442,7 +442,7 @@ static const flex_int16_t yy_def[83] =
        80,   80
     } ;
 
-static const flex_int16_t yy_nxt[151] =
+static flex_int16_t const yy_nxt[151] =
     {   0,
         4,    5,    6,    7,    8,    9,   10,   11,   12,   13,
        14,   15,   16,   17,   18,   19,   19,   19,   20,   19,
@@ -462,7 +462,7 @@ static const flex_int16_t yy_nxt[151] =
        80,   80,   80,   80,   80,   80,   80,   80,   80,   80
     } ;
 
-static const flex_int16_t yy_chk[151] =
+static flex_int16_t const yy_chk[151] =
     {   0,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
@@ -509,9 +509,9 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-static TAO_Literal_Constraint* extract_string(const char*);
-static CORBA::LongLong trader_strtoll(const char* str, unsigned int base);
-static CORBA::ULongLong trader_strtoull(const char* str, unsigned int base);
+static TAO_Literal_Constraint* extract_string(char const*);
+static CORBA::LongLong trader_strtoll(char const* str, unsigned int base);
+static CORBA::ULongLong trader_strtoull(char const* str, unsigned int base);
 
 #define TAO_YY_LEX_DEBUG
 
@@ -582,11 +582,11 @@ extern int yywrap ();
 #endif
 
 #ifndef yytext_ptr
-static void yy_flex_strncpy ( char *, const char *, int );
+static void yy_flex_strncpy ( char *, char const *, int );
 #endif
 
 #ifdef YY_NEED_STRLEN
-static int yy_flex_strlen ( const char * );
+static int yy_flex_strlen ( char const * );
 #endif
 
 #ifndef YY_NO_INPUT
@@ -1744,7 +1744,7 @@ YY_BUFFER_STATE yy_scan_buffer  (char * base, yy_size_t  size )
  * @note If you want to scan bytes that may contain NUL values, then use
  *       yy_scan_bytes() instead.
  */
-YY_BUFFER_STATE yy_scan_string (const char * yystr )
+YY_BUFFER_STATE yy_scan_string (char const * yystr )
 {
   return yy_scan_bytes( yystr, (int) strlen(yystr) );
 }
@@ -1756,7 +1756,7 @@ YY_BUFFER_STATE yy_scan_string (const char * yystr )
  *
  * @return the newly allocated buffer state object.
  */
-YY_BUFFER_STATE yy_scan_bytes  (const char * yybytes, int  _yybytes_len )
+YY_BUFFER_STATE yy_scan_bytes  (char const * yybytes, int  _yybytes_len )
 {
   YY_BUFFER_STATE b;
   char *buf;
@@ -1794,7 +1794,7 @@ YY_BUFFER_STATE yy_scan_bytes  (const char * yybytes, int  _yybytes_len )
 #define YY_EXIT_FAILURE 2
 #endif
 
-static void yynoreturn yy_fatal_error (const char* msg )
+static void yynoreturn yy_fatal_error (char const* msg )
 {
       fprintf( stderr, "%s\n", msg );
   exit( YY_EXIT_FAILURE );
@@ -1949,7 +1949,7 @@ int yylex_destroy  ()
  */
 
 #ifndef yytext_ptr
-static void yy_flex_strncpy (char* s1, const char * s2, int n )
+static void yy_flex_strncpy (char* s1, char const * s2, int n )
 {
   int i;
   for ( i = 0; i < n; ++i )
@@ -1958,7 +1958,7 @@ static void yy_flex_strncpy (char* s1, const char * s2, int n )
 #endif
 
 #ifdef YY_NEED_STRLEN
-static int yy_flex_strlen (const char * s )
+static int yy_flex_strlen (char const * s )
 {
   int n;
   for ( n = 0; s[n]; ++n )
@@ -1993,7 +1993,7 @@ void yyfree (void * ptr )
 #define YYTABLES_NAME "yytables"
 
 TAO_Literal_Constraint*
-extract_string(const char* total)
+extract_string(char const* total)
 {
   int prev_slash = 0,
     ctr = 0;
@@ -2024,10 +2024,10 @@ extract_string(const char* total)
 }
 
 CORBA::ULongLong
-trader_strtoull(const char* s, unsigned int base)
+trader_strtoull(char const* s, unsigned int base)
 {
-  CORBA::ULongLong result = 0;
-  CORBA::ULongLong previous = 0;
+  CORBA::ULongLong result {};
+  CORBA::ULongLong previous {};
 
   // Check for a valid base
   if (!(base == 0 || base == 8 || base == 10 || base == 16))
@@ -2096,7 +2096,7 @@ trader_strtoull(const char* s, unsigned int base)
 }
 
 CORBA::LongLong
-trader_strtoll(const char* s, unsigned int base)
+trader_strtoll(char const* s, unsigned int base)
 {
   // Check for the negative sign
   bool negative {};

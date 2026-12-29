@@ -80,6 +80,7 @@ private:
 class Grid_Factory_i : public POA_Grid_Factory
 {
 public:
+  Grid_Factory_i &operator= (Grid_Factory_i const &) = delete;
   Grid_Factory_i () = default;
   ~Grid_Factory_i () override = default;
   Grid_Factory_i (Grid_Factory_i const &) = delete;
@@ -104,7 +105,6 @@ private:
   /// ORB pointer.
   CORBA::ORB_var orb_ {};
 
-  void operator= (const Grid_Factory_i &);
 };
 
 #endif /* GRID_I_H */

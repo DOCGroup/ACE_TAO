@@ -52,7 +52,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int delete_sema = 0;
   int iteration = 0;
   int exit_delay = 0;
-  const ACE_TCHAR *sema_name = ACE_TEXT ("Process_Semaphore_Test");
+  ACE_TCHAR const *sema_name = ACE_TEXT ("Process_Semaphore_Test");
 
   int opt {};
 

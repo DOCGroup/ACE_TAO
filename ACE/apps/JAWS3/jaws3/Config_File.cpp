@@ -34,7 +34,7 @@ public:
 
     while (iter.next (x))
       {
-        d = (const ACE_TCHAR *) *x;
+        d = (ACE_TCHAR const *) *x;
         if (ACE_OS::strcmp (d, s) == 0)
         {
           break;
@@ -120,7 +120,7 @@ JAWS_Config_File_Impl::parse_file ()
 
   ACE_Message_Block buffer (8192);
   ACE_Message_Block line (4096);
-  ssize_t count = 0;
+  ssize_t count {};
   ACE_TCHAR const *sym_name;
   ACE_TCHAR const *sym_value;
   int last_line_was_read = 0;

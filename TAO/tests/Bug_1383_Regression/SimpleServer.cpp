@@ -6,8 +6,8 @@ void advertise (CORBA::ORB_ptr orb, CORBA::Object_ptr obj)
 {
   // advertise our object in the IORTable so that it can be
   // accessed by a client using the "cobaloc" syntax
-  CORBA::String_var str = orb->object_to_string(obj);
-  CORBA::Object_var tmp = orb->resolve_initial_references("IORTable");
+  CORBA::String_var const str = orb->object_to_string (obj);
+  CORBA::Object_var const tmp = orb->resolve_initial_references ("IORTable");
   IORTable::Table_var iorTable = IORTable::Table::_narrow(tmp.in ());
   if (CORBA::is_nil(iorTable.in ()))
     {

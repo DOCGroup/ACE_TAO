@@ -88,8 +88,7 @@ ACEXML_SAXNotSupportedException::ACEXML_SAXNotSupportedException (ACEXML_SAXNotS
 }
 
 ACEXML_SAXNotSupportedException&
-ACEXML_SAXNotSupportedException::operator= (const
-                                            ACEXML_SAXNotSupportedException &ex)
+ACEXML_SAXNotSupportedException::operator= (ACEXML_SAXNotSupportedException const &ex)
 {
   this->ACEXML_SAXException::operator= (ex);
   return *this;

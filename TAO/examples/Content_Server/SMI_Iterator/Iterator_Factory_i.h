@@ -31,6 +31,8 @@ class Content_Iterator_i;
 class Iterator_Factory_i : virtual public POA_Web_Server::Iterator_Factory
 {
 public:
+  Iterator_Factory_i& operator= (Iterator_Factory_i const&) = delete;
+  Iterator_Factory_i& operator= (Iterator_Factory_i&&) = delete;
   /**
    * This factory method returns a @c Content_Iterator that can be used
    * to read the @a contents associated with @a pathname one ``chunk''
@@ -46,7 +48,7 @@ public:
                          Web_Server::Metadata_Type_out metadata);
 
   /// Set the type of file content in the metadata structure.
-  int content_type (const char *filename,
+  int content_type (char const *filename,
                     Web_Server::Metadata_Type_out metadata);
 };
 

@@ -37,13 +37,13 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
   CosNotifyChannelAdmin::ProxyID supplieradmin_proxy_id;
 
-  CosNotifyChannelAdmin::ProxyConsumer_var proxy_consumer =
+  CosNotifyChannelAdmin::ProxyConsumer_var const proxy_consumer =
     supplier_admin->obtain_notification_push_consumer (
     CosNotifyChannelAdmin::SEQUENCE_EVENT,
     supplieradmin_proxy_id);
 
-  CORBA::Object_var poa_obj = orb_->resolve_initial_references ("RootPOA");
-  PortableServer::POA_var poa = PortableServer::POA::_narrow (poa_obj.in());
+  CORBA::Object_var const poa_obj = orb_->resolve_initial_references ("RootPOA");
+  PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_obj.in ());
   PortableServer::POAManager_var mgr = poa->the_POAManager();
   mgr->activate ();
 

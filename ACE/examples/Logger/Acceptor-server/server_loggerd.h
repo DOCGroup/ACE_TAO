@@ -11,6 +11,8 @@
 class Options
 {
 public:
+  Options &operator= (Options const &) = delete;
+  Options &operator= (Options &&) = delete;
   void parse_args (int argc, ACE_TCHAR *argv[]);
   u_short port ();
 

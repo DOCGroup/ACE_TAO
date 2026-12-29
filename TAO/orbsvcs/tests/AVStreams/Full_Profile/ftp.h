@@ -25,7 +25,7 @@ public:
   FTP_Client_Producer &operator= (FTP_Client_Producer &&) = delete;
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
-  int set_protocol_object (const char *flowname,
+  int set_protocol_object (char const *flowname,
                            TAO_AV_Protocol_Object *object) override;
 protected:
   FTP_Client_Callback *callback_;
@@ -77,7 +77,7 @@ private:
 
   int argc_;
   ACE_TCHAR **argv_;
-  const char *filename_;
+  char const *filename_;
   ACE_CString address_;
   ACE_CString peer_addr_;
 

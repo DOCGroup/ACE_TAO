@@ -216,7 +216,7 @@ test_named_mutex_exception (RTCORBA::RTORB_ptr rt_orb)
 
 #if defined (ACE_HAS_THREADS)
 const size_t MAX_ITERATIONS=10;
-const size_t MAX_THREADS=4;
+size_t const MAX_THREADS=4;
 
 struct Mutex_Test_Data
 {
@@ -300,7 +300,7 @@ test_mutex_threads (RTCORBA::RTORB_ptr rt_orb)
 
   Mutex_Test_Data test_data {};
 
-  const u_int n_threads = MAX_THREADS;
+  u_int const n_threads = MAX_THREADS;
   int shared_var {};
   int error_flag {};
 

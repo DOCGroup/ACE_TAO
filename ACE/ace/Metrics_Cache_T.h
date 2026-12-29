@@ -39,6 +39,8 @@ class ACE_Metrics_Timeprobe :
   public ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>
   {
 public:
+  ACE_Metrics_Timeprobe &operator= (ACE_Metrics_Timeprobe const &) = delete;
+  ACE_Metrics_Timeprobe &operator= (ACE_Metrics_Timeprobe &&) = delete;
   using ACE_METRICS_TIMEPROBE_TYPE = ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>;
 
   using ACE_METRICS_TIMEPROBE_DATA_TYPE = ACE_timeprobe_t;
@@ -92,8 +94,7 @@ protected:
 
 private:
   // Declare but do not define.
-  ACE_Metrics_Timeprobe (const ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR> &);
-  void operator =(const ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR> &);
+  ACE_Metrics_Timeprobe (ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR> const &);
 };
 
 /**
@@ -108,6 +109,7 @@ template <class ACE_LOCK, class ALLOCATOR>
 class ACE_Metrics_Cache
 {
 public:
+  ACE_Metrics_Cache &operator= (ACE_Metrics_Cache const &) = delete;
   using ACE_METRICS_CACHE_TYPE = ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>;
 
   ACE_Metrics_Cache (u_long table_size
@@ -204,8 +206,7 @@ private:
   ALLOCATOR* allocator_;
 
   // Declare but do not define.
-  ACE_Metrics_Cache (const ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR> &);
-  void operator = (const ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR> &);
+  ACE_Metrics_Cache (ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR> const &);
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

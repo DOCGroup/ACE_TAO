@@ -51,7 +51,7 @@ Stock_Database<CALLBACK_TYPE>::Stock_Database (u_int rate)
 }
 
 template <typename CALLBACK_TYPE>
-Stock_Database<CALLBACK_TYPE>::Stock_Database (const char *file, u_int rate)
+Stock_Database<CALLBACK_TYPE>::Stock_Database (char const *file, u_int rate)
   : filename_ (file),
     rate_ (rate),
     active_ (false)
@@ -73,7 +73,7 @@ Stock_Database<CALLBACK_TYPE>::Stock_Database (Init_Map const &stockmap,
 // get_stock_info
 template <typename CALLBACK_TYPE>
 typename Stock_Database<CALLBACK_TYPE>::StockInfo
-Stock_Database<CALLBACK_TYPE>::get_stock_info(const char *name)
+Stock_Database<CALLBACK_TYPE>::get_stock_info(char const *name)
 {
   ACE_READ_GUARD_RETURN (ACE_RW_Thread_Mutex,
                          guard,

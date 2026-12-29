@@ -14,6 +14,8 @@
 class HA_Status : public ACE_Service_Object
 {
 public:
+  HA_Status &operator= (HA_Status const &) = delete;
+  HA_Status &operator= (HA_Status &&) = delete;
   int init (int argc, ACE_TCHAR *argv[]) override;
 
 private:
@@ -55,7 +57,7 @@ HA_Status::init (int argc, ACE_TCHAR *argv[])
   // Listing 1
 
   // Listing 2 code/ch04
-  ACE_Configuration_Heap config;
+  ACE_Configuration_Heap config {};
   if (config.open () == -1)
     {
       ACE_ERROR_RETURN
@@ -66,7 +68,7 @@ HA_Status::init (int argc, ACE_TCHAR *argv[])
     ACE_ERROR_RETURN
       ((LM_ERROR, ACE_TEXT ("%p\n"), config_file), -1);
 
-  ACE_Configuration_Section_Key status_section;
+  ACE_Configuration_Section_Key status_section {};
   if (config.open_section (config.root_section (),
                            ACE_TEXT ("HAStatus"),
                            false,
@@ -77,7 +79,7 @@ HA_Status::init (int argc, ACE_TCHAR *argv[])
                         -1);
     }
 
-  u_int status_port;
+  u_int status_port {};
   if (config.get_integer_value (status_section,
                                 ACE_TEXT ("ListenPort"),
                                 status_port) == -1)

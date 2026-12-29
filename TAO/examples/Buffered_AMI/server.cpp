@@ -3,7 +3,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "test_i.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT("ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

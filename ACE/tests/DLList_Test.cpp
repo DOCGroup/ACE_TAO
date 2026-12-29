@@ -32,7 +32,7 @@ static void
 run_iterate (STRLIST &list)
 {
   ACE_STRING *entry;
-  size_t i = 0;
+  size_t i {};
 
   for (STRLIST_ITERATOR iter (list);
        (entry = iter.next ()) != nullptr;
@@ -48,7 +48,7 @@ static void
 run_reverse_iterate (STRLIST &list)
 {
   ACE_STRING *entry;
-  size_t i = 0;
+  size_t i {};
 
   for (STRLIST_REVERSE_ITERATOR iter (list);
        iter.next (entry) != 0;

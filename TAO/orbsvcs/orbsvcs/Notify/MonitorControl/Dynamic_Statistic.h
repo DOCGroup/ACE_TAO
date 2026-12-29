@@ -17,6 +17,8 @@ template <typename TYPE>
 class TAO_Dynamic_Statistic : public Monitor_Base
 {
 public:
+  TAO_Dynamic_Statistic& operator= (TAO_Dynamic_Statistic const&) = delete;
+  TAO_Dynamic_Statistic& operator= (TAO_Dynamic_Statistic&&) = delete;
   /// Construct the dynamic statistic.  It is assumed that
   /// the life of the TYPE object passed in is directly linked
   /// with the life of this object.

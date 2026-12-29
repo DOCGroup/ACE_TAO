@@ -12,7 +12,7 @@ class FooServantList;
 class Foo_i : public virtual POA_Foo
 {
   public:
-    Foo_i(const char* servant_name);
+    Foo_i(char const* servant_name);
     ~Foo_i() override = default;
     Foo_i (Foo_i const &) = delete;
     Foo_i (Foo_i &&) = delete;
@@ -30,12 +30,12 @@ class Foo_i : public virtual POA_Foo
     void op5 () override;
 
     CORBA::Boolean op6 (
-        const char * user_name,
+        char const * user_name,
         char *& message
       ) override;
 
     void test_unbounded_string_arg (
-        const char * message
+        char const * message
       ) override;
 
     void test_bounded_string_arg (

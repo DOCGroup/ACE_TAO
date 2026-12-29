@@ -27,7 +27,7 @@
 
 #if defined (TEST_HAS_STREAM_PIPES)
 
-static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
+static char const ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
 
 // pipe name to use
 static ACE_TCHAR const *PIPE_NAME = ACE_TEXT ("ace_pipe_name");

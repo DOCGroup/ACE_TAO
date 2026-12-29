@@ -181,7 +181,7 @@ namespace TAO
     TAO_InputCDR icdr (cdr);
 
     CORBA::String_var rep_id;
-    CORBA::ULong min, cs = 0;
+    CORBA::ULong min {}, cs {};
 
     if (!(icdr.read_string (rep_id.out ()) &&
           icdr.read_ulong (min) &&

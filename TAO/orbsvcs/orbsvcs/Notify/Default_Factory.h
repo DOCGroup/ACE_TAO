@@ -25,6 +25,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Notify_Serv_Export TAO_Notify_Default_Factory : public TAO_Notify_Factory
 {
 public:
+  TAO_Notify_Default_Factory &operator= (TAO_Notify_Default_Factory const &) = delete;
+  TAO_Notify_Default_Factory &operator= (TAO_Notify_Default_Factory &&) = delete;
   TAO_Notify_Default_Factory ();
   ~TAO_Notify_Default_Factory () override;
 

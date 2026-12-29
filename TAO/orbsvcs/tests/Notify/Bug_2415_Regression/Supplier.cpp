@@ -17,7 +17,7 @@
 #include <memory>
 
 // Data Section
-const int PER_BATCH = 1;
+int const PER_BATCH = 1;
 static TAO_Notify_Tests_StructuredPushSupplier* supplier = 0;
 static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");
 static ACE_TCHAR const *domain = ACE_TEXT ("domain1");
@@ -70,6 +70,8 @@ private:
 class Supplier_Client : public Notify_Test_Client
 {
 public:
+  Supplier_Client& operator= (Supplier_Client const&) = delete;
+  Supplier_Client& operator= (Supplier_Client&&) = delete;
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 

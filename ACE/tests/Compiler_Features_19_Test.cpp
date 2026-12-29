@@ -11,7 +11,7 @@
 
 namespace IDL
 {
-  template<typename _CharT, const uint32_t _Bound,
+  template<typename _CharT, uint32_t const _Bound,
            typename _Traits = std::char_traits<_CharT>,
            typename _Alloc = std::allocator<_CharT>>
     class bounded_basic_string : public std::basic_string<_CharT, _Traits, _Alloc>
@@ -19,12 +19,12 @@ namespace IDL
       using _String = std::basic_string<_CharT, _Traits, _Alloc>;
 
     public:
-      static const uint32_t                               bound_ = _Bound;
+      static uint32_t const                               bound_ = _Bound;
 
       bounded_basic_string() { }
 
-      bounded_basic_string(const _CharT* __s,
-                           const _Alloc& __a = _Alloc ())
+      bounded_basic_string(_CharT const* __s,
+                           _Alloc const& __a = _Alloc ())
        : _String(__s, __a) { }
 
       ~bounded_basic_string() noexcept
@@ -36,7 +36,7 @@ namespace IDL
       }
     };
 
-  template <const uint32_t _Bound>
+  template <uint32_t const _Bound>
     using bounded_string = bounded_basic_string<char, _Bound>;
 };
 

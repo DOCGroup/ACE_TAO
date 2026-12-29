@@ -94,7 +94,7 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-static const ACE_TCHAR *simple_servant_ior_file = ACE_TEXT("simple_servant.ior");
+static ACE_TCHAR const *simple_servant_ior_file = ACE_TEXT("simple_servant.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

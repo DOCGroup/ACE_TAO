@@ -29,7 +29,7 @@
 #include "ace/OS_NS_unistd.h"
 #include <utility>
 
-static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
+static char const ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
 
 // The number of children to run, it can be changed using the -c
 // option.
@@ -89,7 +89,7 @@ Read_Handler::open (void *)
 
   // A number larger than the actual number of priorities, so some
   // clients are misbehaved, hence pusnished.
-  const int max_priority = 15;
+  int const max_priority = 15;
 
   this->priority (ACE_Event_Handler::LO_PRIORITY + started_ % max_priority);
   ++started_;

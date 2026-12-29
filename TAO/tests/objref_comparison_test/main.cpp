@@ -23,11 +23,13 @@
 class Foo_Impl : public virtual POA_foo
 {
 public:
+  Foo_Impl &operator= (Foo_Impl const &) = delete;
+  Foo_Impl &operator= (Foo_Impl &&) = delete;
   CORBA::Boolean match_references () override;
 
   CORBA::String_var ior_from_main_ {};
-  ACE_Equal_To<const char*> equal_func;
-  ACE_Hash<const char*> hash_func;
+  ACE_Equal_To<char const*> equal_func;
+  ACE_Hash<char const*> hash_func;
 };
 
 CORBA::Boolean

@@ -16,9 +16,9 @@ class Messenger_Locator_i : public PortableServer::ServantLocator,
   Messenger_Locator_i &operator= (Messenger_Locator_i &&) = delete;
 
   // Preinvoke function
-  PortableServer::Servant preinvoke (const PortableServer::ObjectId &oid,
+  PortableServer::Servant preinvoke (PortableServer::ObjectId const &oid,
                                      PortableServer::POA_ptr poa,
-                                     const char * operation,
+                                     char const * operation,
                                      void *&cookie) override;
 
   // Postinvoke function

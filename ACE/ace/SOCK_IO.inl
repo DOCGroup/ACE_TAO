@@ -92,7 +92,7 @@ ACE_SOCK_IO::send (void const *buf,
 }
 
 ACE_INLINE ssize_t
-ACE_SOCK_IO::sendv (const iovec iov[],
+ACE_SOCK_IO::sendv (iovec const iov[],
                     int n,
                     ACE_Time_Value const *timeout) const
 {

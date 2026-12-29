@@ -9,7 +9,7 @@
 #include "Fill_ACE_QoS.h"
 #include <memory>
 
-Receiver_QoS_Event_Handler::Receiver_QoS_Event_Handler (const ACE_SOCK_Dgram_Mcast_QoS
+Receiver_QoS_Event_Handler::Receiver_QoS_Event_Handler (ACE_SOCK_Dgram_Mcast_QoS const
                                                         &dgram_mcast_qos,
                                                         ACE_QoS_Session *qos_session)
   : dgram_mcast_qos_ (dgram_mcast_qos),

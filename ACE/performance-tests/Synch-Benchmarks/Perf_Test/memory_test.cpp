@@ -9,6 +9,8 @@
 class ACE_Svc_Export Memory_Test : public Benchmark_Performance
 {
 public:
+  Memory_Test &operator= (Memory_Test const &) = delete;
+  Memory_Test &operator= (Memory_Test &&) = delete;
   int svc () override;
 };
 

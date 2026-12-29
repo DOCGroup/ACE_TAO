@@ -89,7 +89,7 @@ ACE_LSOCK_Acceptor::accept (ACE_LSOCK_Stream &new_stream,
 {
   ACE_TRACE ("ACE_LSOCK_Acceptor::accept");
 
-  int in_blocking_mode = 0;
+  int in_blocking_mode {};
   if (this->shared_accept_start (timeout,
                                  restart,
                                  in_blocking_mode) == -1)
@@ -99,7 +99,7 @@ ACE_LSOCK_Acceptor::accept (ACE_LSOCK_Stream &new_stream,
   else
     {
       sockaddr *addr {};
-      int len = 0;
+      int len {};
 
       if (remote_addr != nullptr)
         {

@@ -676,8 +676,8 @@ protected:
 
 private:
   // = Disallow these operations for now (use <clone> instead).
-  ACE_Message_Block &operator= (const ACE_Message_Block &);
-  ACE_Message_Block (const ACE_Message_Block &);
+  ACE_Message_Block &operator= (ACE_Message_Block const &);
+  ACE_Message_Block (ACE_Message_Block const &);
 };
 
 /**
@@ -712,6 +712,7 @@ using ACE_Message_Block_Unique_Ptr =
 class ACE_Export ACE_Data_Block
 {
 public:
+  ACE_Data_Block &operator= (ACE_Data_Block const &) = delete;
   /// Default "do-nothing" constructor.
   ACE_Data_Block ();
 
@@ -898,8 +899,7 @@ protected:
   ACE_Allocator *data_block_allocator_;
 
 private:
-  ACE_Data_Block &operator= (const ACE_Data_Block &);
-  ACE_Data_Block (const ACE_Data_Block &);
+  ACE_Data_Block (ACE_Data_Block const &);
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

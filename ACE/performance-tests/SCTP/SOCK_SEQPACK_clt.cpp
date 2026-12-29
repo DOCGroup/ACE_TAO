@@ -326,7 +326,7 @@ ACE_SCTP::HIST runTest(ACE_SOCK_SEQPACK_Association & stream)
   // create the forward message buffer
 
   ACE_CDR::Octet *o_arr;
-  ACE_CDR::ULong seqLen = msgLen/ACE_CDR::OCTET_SIZE;
+  ACE_CDR::ULong const seqLen = msgLen/ACE_CDR::OCTET_SIZE;
   ACE_NEW_RETURN(o_arr,
                  ACE_CDR::Octet[seqLen],
                  0);

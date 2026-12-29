@@ -409,7 +409,7 @@ JAWS_IO_Reactive_Transmit::handle_output_source (ACE_HANDLE handle)
       }
     }
 
-  int result = 0;
+  int result {};
 
   if (mb->length () > 0)
   {

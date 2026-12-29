@@ -88,7 +88,7 @@ Iterator_Factory_i::modification_date (ACE_stat * file_status,
 }
 
 int
-Iterator_Factory_i::content_type (const char *filename,
+Iterator_Factory_i::content_type (char const *filename,
                                   Web_Server::Metadata_Type_out metadata)
 {
   if (filename == 0)

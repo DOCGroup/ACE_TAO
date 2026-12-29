@@ -20,11 +20,16 @@ class ClientHandler :
       public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>
 {
     // ... Same as previous examples.
+public:
+  ClientHandler &operator= (ClientHandler const &) = delete;
+  ClientHandler &operator= (ClientHandler &&) = delete;
 };
 
 class HASTATUS_Export HA_Status : public ACE_Service_Object
 {
   public:
+  HA_Status &operator= (HA_Status const &) = delete;
+  HA_Status &operator= (HA_Status &&) = delete;
     int init (int argc, ACE_TCHAR *argv[]) override;
 
     int fini () override;

@@ -92,12 +92,12 @@ namespace ACE
       {
       }
 
-    ConnectionCacheValue::ConnectionCacheValue (const ConnectionCacheValue& cacheval)
+    ConnectionCacheValue::ConnectionCacheValue (ConnectionCacheValue const& cacheval)
       {
         *this = cacheval;
       }
 
-    ConnectionCacheValue& ConnectionCacheValue::operator =(const ConnectionCacheValue& cacheval)
+    ConnectionCacheValue& ConnectionCacheValue::operator =(ConnectionCacheValue const& cacheval)
       {
         if (this != &cacheval)
           {

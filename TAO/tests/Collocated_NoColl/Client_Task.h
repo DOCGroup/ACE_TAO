@@ -24,7 +24,7 @@ public:
   int svc () override;
 
 private:
-  const ACE_TCHAR *input_;
+  ACE_TCHAR const *input_;
 
   CORBA::ORB_var corb_;
 };

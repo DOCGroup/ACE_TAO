@@ -18,7 +18,7 @@
 #include "ace/Condition_T.h"
 #include "ace/Thread_Mutex.h"
 // Administrivia methods...
-Handler::Handler(const ACE_Time_Value &expiration_time)
+Handler::Handler(ACE_Time_Value const &expiration_time)
   :  expires_ (expiration_time),
      id_ (0)
 {

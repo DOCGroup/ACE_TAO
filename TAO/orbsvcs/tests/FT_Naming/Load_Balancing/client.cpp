@@ -120,7 +120,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               // Try removing a member
               basic->remove_member ();
             }
-            catch (const CORBA::Exception& ex)
+            catch (CORBA::Exception const& ex)
               {
                 ex._tao_print_exception (
                   ACE_TEXT ("Error invoking get_string on Basic object.\n"));

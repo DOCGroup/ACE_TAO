@@ -72,7 +72,7 @@ bool TestBroadcaster::disconnect ()
       mv_sequenceProxyPushConsumer = CosNotifyChannelAdmin::SequenceProxyPushConsumer_var();
     }
   } /* end of try */
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("TestBroadcaster::disconnect: ");
     return false;

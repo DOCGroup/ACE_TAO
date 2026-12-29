@@ -16,7 +16,7 @@ ACE_OS::fgetwc (FILE* fp)
 ACE_INLINE u_int
 ACE_OS::wslen (const WChar *s)
 {
-  u_int len = 0;
+  u_int len {};
 
   while (*s++ != 0)
     ++len;

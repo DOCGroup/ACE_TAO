@@ -175,7 +175,7 @@ ACEXML_Transcoder::utf82ucs4 (ACEXML_UTF8 const *the_src,
       return ACEXML_INVALID_ARGS;
     }
 
-  const unsigned char *src = reinterpret_cast<const unsigned char *> (the_src);
+  unsigned char const *src = reinterpret_cast<unsigned char const *> (the_src);
 
   size_t forward = 1;
 

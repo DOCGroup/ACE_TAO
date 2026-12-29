@@ -19,7 +19,7 @@
 #include <memory>
 
 // Data Section
-const int PER_BATCH = 4;
+int const PER_BATCH = 4;
 static TAO_Notify_Tests_SequencePushSupplier* supplier_1 = 0;
 static int num_batches = 10;
 static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");
@@ -72,6 +72,8 @@ private:
 class Supplier_Client : public Notify_Test_Client
 {
 public:
+  Supplier_Client& operator= (Supplier_Client const&) = delete;
+  Supplier_Client& operator= (Supplier_Client&&) = delete;
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 

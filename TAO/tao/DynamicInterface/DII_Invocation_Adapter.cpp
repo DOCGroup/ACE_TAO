@@ -79,7 +79,7 @@ namespace TAO
     CORBA::Object_var &effective_target,
     Collocation_Strategy strat)
   {
-    TAO_DII_Arguments_Converter_Impl* dii_arguments_converter
+    TAO_DII_Arguments_Converter_Impl* const dii_arguments_converter
       = ACE_Dynamic_Service<TAO_DII_Arguments_Converter_Impl>::instance (
         "DII_Arguments_Converter");
     details.cac (dii_arguments_converter);
@@ -187,7 +187,7 @@ namespace TAO
     CORBA::Object_var &effective_target,
     Collocation_Strategy strat)
   {
-    TAO_DII_Arguments_Converter_Impl* dii_arguments_converter
+    TAO_DII_Arguments_Converter_Impl* const dii_arguments_converter
       = ACE_Dynamic_Service<TAO_DII_Arguments_Converter_Impl>::instance (
         "DII_Arguments_Converter");
     details.cac (dii_arguments_converter);

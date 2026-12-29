@@ -9,7 +9,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Initialize orb
     CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-    const ACE_TCHAR* url = ACE_TEXT("corbaloc:rir:/NameService"); // default URL to InitRef
+    ACE_TCHAR const* url = ACE_TEXT("corbaloc:rir:/NameService"); // default URL to InitRef
     if ( argc < 2 ) {
       std::cout << "Defaulting URL to " << url << std::endl;
       std::cout << "Usage: " << argv[0]
@@ -34,7 +34,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     while (CORBA::is_nil(obj.in())) {
       try {
         obj = root->resolve_str("example/Messenger");
-      } catch (const CosNaming::NamingContext::NotFound&) {
+      } catch (CosNaming::NamingContext::NotFound const&) {
         // Sleep for a second and try again
         ACE_OS::sleep(1);
       }
@@ -52,7 +52,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     std::cout << "Message was sent" << std::endl;
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << "client:Caught a CORBA::Exception: " << ex << std::endl;
     return 1;
   }

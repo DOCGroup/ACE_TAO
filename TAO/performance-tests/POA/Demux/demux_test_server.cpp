@@ -46,7 +46,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
       this->orb_ =
         CORBA::ORB_init (argc, argv);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("ORB_init");
       throw;
@@ -71,7 +71,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
       this->root_poa_ =
         PortableServer::POA::_narrow (temp.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("PortableServer::POA::_narrow");
       throw;
@@ -83,7 +83,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
       this->poa_mgr_ =
         this->root_poa_->the_POAManager ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("RootPOA->the_POAManager");
       throw;
@@ -150,7 +150,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
             this->root_poa_->create_lifespan_policy (PortableServer::PERSISTENT);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("creating policy");
       throw;
@@ -195,7 +195,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
                                                       this->poa_mgr_.in (),
                                                       policies);
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("create_POA");
           throw;
@@ -220,7 +220,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
                   //id = this->child_poa_[i]->activate_object (&this->demux_test_[j],
                   id = this->child_poa_[i]->activate_object (demux_test_i_ptr);
                 }
-              catch (const CORBA::Exception& ex)
+              catch (CORBA::Exception const& ex)
                 {
                   ex._tao_print_exception ("poa->activate_obj");
                   throw;
@@ -237,7 +237,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
 
                   ACE_OS::fprintf (this->ior_fp_, "%s\n", ior.in ());
                 }
-              catch (const CORBA::Exception& ex)
+              catch (CORBA::Exception const& ex)
                 {
                   ex._tao_print_exception ("object_to_string");
                   throw;
@@ -280,7 +280,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
 
                   ACE_OS::fprintf (this->ior_fp_, "%s\n", ior.in ());
                 }
-              catch (const CORBA::Exception& ex)
+              catch (CORBA::Exception const& ex)
                 {
                   ex._tao_print_exception ("object_to_string");
                   throw;
@@ -301,7 +301,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
     {
       this->poa_mgr_->activate ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("poa_mgr->activate");
       throw;
@@ -413,7 +413,7 @@ Demux_Test_Server::run ()
     {
       this->orb_->run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("run failed");
       ACE_ERROR_RETURN ((LM_ERROR,

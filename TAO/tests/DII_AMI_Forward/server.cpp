@@ -75,13 +75,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Forward_Test_i *final_impl = new Forward_Test_i(orb.in ());
       PortableServer::ServantBase_var servant = final_impl;
-      Forward::Test_var target = final_impl->_this ();
+      Forward::Test_var const target = final_impl->_this ();
 
       server_interceptor->forward_reference (target.in ());
 
       Forward_Test_i *server_impl = new Forward_Test_i (orb.in());
       servant = server_impl;
-      Forward::Test_var server = server_impl->_this ();
+      Forward::Test_var const server = server_impl->_this ();
 
       CORBA::String_var iorstr =
         orb->object_to_string (server.in ());

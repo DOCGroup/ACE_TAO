@@ -5,10 +5,10 @@
 #include "tao/ORB_Constants.h"
 #include "ace/OS_NS_string.h"
 
-const IOP::ServiceId service_id = 0xdeadbeef;
-const char *request_msg = "REQUEST message";
-const char *reply_msg = "REPLY message";
-const char *forward_msg = "FORWARD message";
+IOP::ServiceId const service_id = 0xdeadbeef;
+char const *request_msg = "REQUEST message";
+char const *reply_msg = "REPLY message";
+char const *forward_msg = "FORWARD message";
 int send_request_count = 0;
 int exception_count = 0;
 
@@ -72,8 +72,8 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
   IOP::ServiceId const id = ::service_id;
   IOP::ServiceContext_var const sc = ri->get_request_service_context (id);
 
-  const char *buf =
-    reinterpret_cast<const char *> (sc->context_data.get_buffer ());
+  char const *buf =
+    reinterpret_cast<char const *> (sc->context_data.get_buffer ());
   ACE_DEBUG ((LM_DEBUG,
               "  Received service context: %C\n",
               buf));
@@ -130,7 +130,7 @@ Echo_Server_Request_Interceptor::send_reply (
   // Check that the reply service context is set as expected.
   IOP::ServiceContext_var const sc = ri->get_reply_service_context (::service_id);
 
-  const char *buf = reinterpret_cast<const char *> (sc->context_data.get_buffer ());
+  char const *buf = reinterpret_cast<char const *> (sc->context_data.get_buffer ());
   ACE_DEBUG ((LM_DEBUG,
               "  Reply service context: %C\n",
               buf));
@@ -146,7 +146,7 @@ Echo_Server_Request_Interceptor::send_reply (
   // Check that the request service context hasn't been changed.
   IOP::ServiceContext_var const sc2 = ri->get_request_service_context (::service_id);
 
-  const char *buf2 = reinterpret_cast<const char *> (sc2->context_data.get_buffer ());
+  char const *buf2 = reinterpret_cast<char const *> (sc2->context_data.get_buffer ());
 
   if (ACE_OS::strcmp (buf2, forward_msg) != 0)
     {
@@ -173,7 +173,7 @@ Echo_Server_Request_Interceptor::send_exception (
   // Check that the reply service context is set as expected.
   IOP::ServiceContext_var const sc = ri->get_reply_service_context (::service_id);
 
-  const char *buf = reinterpret_cast<const char *> (sc->context_data.get_buffer ());
+  char const *buf = reinterpret_cast<char const *> (sc->context_data.get_buffer ());
   ACE_DEBUG ((LM_DEBUG,
               "  Reply service context: %C\n",
               buf));
@@ -189,7 +189,7 @@ Echo_Server_Request_Interceptor::send_exception (
   // Check that the request service context hasn't been changed.
   IOP::ServiceContext_var const sc2 = ri->get_request_service_context (::service_id);
 
-  const char *buf2 = reinterpret_cast<const char *> (sc2->context_data.get_buffer ());
+  char const *buf2 = reinterpret_cast<char const *> (sc2->context_data.get_buffer ());
 
   if (ACE_OS::strcmp (buf2, forward_msg) != 0)
     {
@@ -215,7 +215,7 @@ Echo_Server_Request_Interceptor::send_other (PortableInterceptor::ServerRequestI
   // Check that the request service context hasn't been changed.
   IOP::ServiceContext_var const sc = ri->get_request_service_context (::service_id);
 
-  const char *buf = reinterpret_cast<const char *> (sc->context_data.get_buffer ());
+  char const *buf = reinterpret_cast<char const *> (sc->context_data.get_buffer ());
 
   if (ACE_OS::strcmp (buf, request_msg) != 0)
     {

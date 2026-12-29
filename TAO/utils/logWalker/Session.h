@@ -13,7 +13,7 @@ class Endpoint;
 
 using Processes = ACE_RB_Tree<long, HostProcess *, ACE_Less_Than<long>, ACE_Null_Mutex>;
 using Procs_By_Name = ACE_RB_Tree<ACE_CString, HostProcess *, ACE_Less_Than<ACE_CString>, ACE_Null_Mutex>;
-using AltAddresses = ACE_Hash_Map_Manager<const ACE_CString, ACE_CString, ACE_Null_Mutex>;
+using AltAddresses = ACE_Hash_Map_Manager<ACE_CString const, ACE_CString, ACE_Null_Mutex>;
 
 class Session
 {
@@ -24,18 +24,18 @@ public:
 
   void add_process (HostProcess *proc);
   HostProcess *find_process (long pid);
-  HostProcess *find_host (const Endpoint &endpoint, bool server);
+  HostProcess *find_host (Endpoint const &endpoint, bool server);
   void reconcile ();
 
   static bool set_tao_version (ACE_TCHAR *str);
   static long tao_version ();
-  static void alternate_address (const char *string);
-  static bool is_equivalent (const ACE_CString &primary,
-                             const ACE_CString &alternate);
-  void default_service (const char *string);
+  static void alternate_address (char const *string);
+  static bool is_equivalent (ACE_CString const &primary,
+                             ACE_CString const &alternate);
+  void default_service (char const *string);
 
-  void make_dir (const char * ,bool );
-  void outfile (const char * );
+  void make_dir (char const * ,bool );
+  void outfile (char const * );
 
   bool has_dir ();
   bool has_outfile ();
@@ -43,11 +43,11 @@ public:
   void dump ();
   ostream * stream_for (ostream *old,
                         HostProcess *hp = nullptr,
-                        const char *sub = nullptr,
-                        const char *detail = nullptr);
+                        char const *sub = nullptr,
+                        char const *detail = nullptr);
 
 private:
-  HostProcess *find_host_i (const Endpoint &endpoint, bool server);
+  HostProcess *find_host_i (Endpoint const &endpoint, bool server);
 
   Processes processes_;
   Procs_By_Name procs_by_name_;

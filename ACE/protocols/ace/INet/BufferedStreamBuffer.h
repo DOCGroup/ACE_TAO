@@ -42,6 +42,7 @@ namespace ACE
           : public std::basic_streambuf<ACE_CHAR_T, TR>
           {
             public:
+              BasicBufferedStreamBuffer& operator= (BasicBufferedStreamBuffer const&) = delete;
               using base_type = std::basic_streambuf<ACE_CHAR_T, TR>;
               using ios_type = std::basic_ios<ACE_CHAR_T, TR>;
               using char_type = ACE_CHAR_T;
@@ -84,8 +85,7 @@ namespace ACE
               typename std::basic_ios<ACE_CHAR_T, TR>::openmode mode_;
               interceptor_type* interceptor_;
 
-              BasicBufferedStreamBuffer(const BasicBufferedStreamBuffer&);
-              BasicBufferedStreamBuffer& operator = (const BasicBufferedStreamBuffer&);
+              BasicBufferedStreamBuffer(BasicBufferedStreamBuffer const&);
           };
 
         /// char specialization

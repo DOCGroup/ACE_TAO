@@ -49,7 +49,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 
 int dead_member_rr_test (CORBA::ORB_ptr orb,
-                         const ACE_TCHAR *group_ior,
+                         ACE_TCHAR const *group_ior,
                          Test::Basic_ptr direct_basic)
 {
   int status {};
@@ -124,7 +124,7 @@ int dead_member_rr_test (CORBA::ORB_ptr orb,
 
 
 int hang_member_rr_test (CORBA::ORB_ptr orb,
-                         const ACE_TCHAR *group_ior,
+                         ACE_TCHAR const *group_ior,
                          Test::Basic_ptr /*direct_basic*/)
 {
   int status {};
@@ -213,7 +213,7 @@ int hang_member_rr_test (CORBA::ORB_ptr orb,
 
 
 int dead_member_rand_test (CORBA::ORB_ptr orb,
-                           const ACE_TCHAR *group_ior,
+                           ACE_TCHAR const *group_ior,
                            Test::Basic_ptr /*direct_basic*/)
 {
   int status {};
@@ -292,7 +292,7 @@ int dead_member_rand_test (CORBA::ORB_ptr orb,
 
 
 int hang_member_rand_test (CORBA::ORB_ptr orb,
-                           const ACE_TCHAR *group_ior,
+                           ACE_TCHAR const *group_ior,
                            Test::Basic_ptr /*direct_basic*/)
 {
   int status {};

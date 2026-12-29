@@ -5,7 +5,7 @@ Basic::Basic (CORBA::Object_ptr object_group,
               CosLoadBalancing::LoadManager_ptr lm,
               CORBA::ORB_ptr orb,
               CORBA::Short num,
-              const char *loc)
+              char const *loc)
   : orb_ (CORBA::ORB::_duplicate (orb)),
     number_ (num)
 {

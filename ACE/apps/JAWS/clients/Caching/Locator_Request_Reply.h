@@ -30,9 +30,9 @@ public:
    * offers with @c how_many offers in it.  This interface allocates
    * @c offer so users must deallocate it after use.
    */
-  int url_query (const int how,
+  int url_query (int const how,
                  ACE_URL_Property_Seq const &pseq,
-                 const int how_many);
+                 int const how_many);
 
   /// Export an offer to the locator.
   int export_offer (ACE_URL_Offer const &offer);
@@ -68,9 +68,9 @@ public:
   size_t decode (void *buffer);
 
   /// A bunch of methods to access internal data.
-  const int how () const;
-  const int how_many () const;
-  const u_int opcode () const;
+  int const how () const;
+  int const how_many () const;
+  u_int const opcode () const;
   ACE_URL_Property_Seq const *seq () const;
   ACE_URL_Property_Seq const *del () const;
   ACE_URL_Property_Seq const *modify () const;
@@ -164,11 +164,11 @@ public:
   size_t decode (void *buffer);
 
   /// Accessors for reply fields.
-  const size_t num_offers () const;
+  size_t const num_offers () const;
   ACE_URL_Offer const *offer () const;
   ACE_URL_Offer_Seq const *offers () const;
-  const u_int opcode () const;
-  const u_int status () const;
+  u_int const opcode () const;
+  u_int const status () const;
   char const *buffer () const;
 
   /// Print out this object.

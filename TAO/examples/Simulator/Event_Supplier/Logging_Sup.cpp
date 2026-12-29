@@ -25,7 +25,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_ctype.h"
 
-static const char usage [] =
+static char const usage [] =
 "[[-?]\n"
 "                 [-O[RBport] ORB port number]\n"
 "                 [-m <count> of messages to send [100]\n"
@@ -59,7 +59,7 @@ Logging_Supplier::init ()
 void
 Logging_Supplier::start_generating_events ()
 {
-  unsigned long total_sent = 0;
+  unsigned long total_sent {};
 
   // Load the scheduling data for the simulation.
   ACE_Unbounded_Queue<Schedule_Viewer_Data *> schedule_data;
@@ -176,7 +176,7 @@ Logging_Supplier::load_schedule_data
     }
   else
   {
-    u_long last_completion = 0;
+    u_long last_completion {};
 
     // Just create 10 dummy scheduling records and use them.
     for (int i = 0; i < 10; ++i)
@@ -237,13 +237,13 @@ void
 Logging_Supplier::insert_event_data (CORBA::Any &data,
                                   ACE_Unbounded_Queue_Iterator<Schedule_Viewer_Data *> &schedule_iter)
 {
-  static u_long last_completion = 0;
+  static u_long last_completion {};
 
   // constants for periods (in units of one hundred nanoseconds)
-  const TimeBase::TimeT ONE_HZ_PERIOD = 10000000;
-  const TimeBase::TimeT FIVE_HZ_PERIOD = ONE_HZ_PERIOD / 5 ;
-  const TimeBase::TimeT TEN_HZ_PERIOD = ONE_HZ_PERIOD / 10;
-  const TimeBase::TimeT TWENTY_HZ_PERIOD = ONE_HZ_PERIOD / 20;
+  TimeBase::TimeT const ONE_HZ_PERIOD = 10000000;
+  TimeBase::TimeT const FIVE_HZ_PERIOD = ONE_HZ_PERIOD / 5 ;
+  TimeBase::TimeT const TEN_HZ_PERIOD = ONE_HZ_PERIOD / 10;
+  TimeBase::TimeT const TWENTY_HZ_PERIOD = ONE_HZ_PERIOD / 20;
 
   try
   {

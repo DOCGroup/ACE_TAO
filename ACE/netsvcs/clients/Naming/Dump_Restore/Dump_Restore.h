@@ -54,16 +54,16 @@ private:
   int populate (Dump_Restore::Operation_Type op);
 
   int doit (Dump_Restore::Operation_Type op,
-            const char *name,
-            const char *value,
-            const char *type = "");
-  int bind (const char *key,
-            const char *value,
-            const char *type = "");
-  int unbind (const char *key);
-  int rebind (const char *key,
-              const char *value,
-              const char *type = "");
+            char const *name,
+            char const *value,
+            char const *type = "");
+  int bind (char const *key,
+            char const *value,
+            char const *type = "");
+  int unbind (char const *key);
+  int rebind (char const *key,
+              char const *value,
+              char const *type = "");
 
   char filename_[MAXPATHLEN + 1];
   char dump_filename_[MAXPATHLEN + 1];

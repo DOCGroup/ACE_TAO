@@ -662,8 +662,8 @@ void
 ACE_INET_Addr::set_addr (void const *addr, int /* len */, int map)
 {
   ACE_TRACE ("ACE_INET_Addr::set_addr");
-  const struct sockaddr_in *getfamily =
-    static_cast<const struct sockaddr_in *> (addr);
+  struct sockaddr_in const *getfamily =
+    static_cast<struct sockaddr_in const *> (addr);
 
   if (getfamily->sin_family == AF_INET)
     {
@@ -683,8 +683,8 @@ ACE_INET_Addr::set_addr (void const *addr, int /* len */, int map)
 #if defined (ACE_HAS_IPV6)
   else if (getfamily->sin_family == AF_INET6)
     {
-      const struct sockaddr_in6 *in6 =
-        static_cast<const struct sockaddr_in6*> (addr);
+      struct sockaddr_in6 const *in6 =
+        static_cast<struct sockaddr_in6 const*> (addr);
       this->set_port_number (in6->sin6_port, 0);
       this->set_address (reinterpret_cast<char const *> (&in6->sin6_addr),
                          sizeof (in6->sin6_addr),

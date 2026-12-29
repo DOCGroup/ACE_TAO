@@ -33,7 +33,7 @@ Quoter_Stock_Factory_Locator_i::preinvoke (PortableServer::ObjectId const &oid,
     else {
       throw CORBA::OBJECT_NOT_EXIST ();
     }
-  } catch (const CORBA::BAD_PARAM &) {
+  } catch (CORBA::BAD_PARAM const &) {
     throw CORBA::OBJECT_NOT_EXIST ();
   }
 }

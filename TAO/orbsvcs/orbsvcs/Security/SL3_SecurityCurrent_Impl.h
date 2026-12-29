@@ -39,6 +39,8 @@ namespace TAO
     class TAO_Security_Export SecurityCurrent_Impl
     {
     public:
+      SecurityCurrent_Impl &operator= (SecurityCurrent_Impl const &) = delete;
+      SecurityCurrent_Impl &operator= (SecurityCurrent_Impl &&) = delete;
       virtual ~SecurityCurrent_Impl ();
 
       /**

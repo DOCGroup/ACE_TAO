@@ -40,6 +40,8 @@ public:
 class Sender_Callback : public TAO_AV_Callback
 {
 public:
+  Sender_Callback &operator= (Sender_Callback const &) = delete;
+  Sender_Callback &operator= (Sender_Callback &&) = delete;
   /**
    * Called when the sender has finished reading the file and wants
    * to close down the connection. Also called when the distributer
@@ -64,6 +66,8 @@ private:
 class Sender_StreamEndPoint : public TAO_Client_StreamEndPoint
 {
 public:
+  Sender_StreamEndPoint &operator= (Sender_StreamEndPoint const &) = delete;
+  Sender_StreamEndPoint &operator= (Sender_StreamEndPoint &&) = delete;
   //// Create the application callback and return its handle to
   //// AVStreams for further application callbacks.
   int get_callback (char const *flowname,
