@@ -43,7 +43,7 @@ public:
   CORBA::ULong tag () const;
 
   /// Verify prefix is a match
-  virtual int match_prefix (const ACE_CString &prefix) = 0;
+  virtual int match_prefix (ACE_CString const &prefix) = 0;
 
   /// Returns the prefix used by the protocol.
   virtual char const *prefix () const = 0;

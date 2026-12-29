@@ -43,13 +43,13 @@ namespace ACE_OS
   /// Emulated wcscat - Appends a string.
   extern ACE_Export
   wchar_t *wcscat_emulation (wchar_t *destination,
-                                    const wchar_t *source);
+                                    wchar_t const *source);
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSCAT */
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSCHR)
   /// Emulated wcschr - Finds a character in a string.
   extern ACE_Export
-  wchar_t *wcschr_emulation (const wchar_t *string, wchar_t c);
+  wchar_t *wcschr_emulation (wchar_t const *string, wchar_t c);
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSCHR */
 
 #if !defined (ACE_HAS_WCHAR) || defined (ACE_LACKS_WCSCMP)
@@ -62,21 +62,21 @@ namespace ACE_OS
   /// Emulated wcscpy - Copies a string.
   extern ACE_Export
   wchar_t *wcscpy_emulation (wchar_t *destination,
-                             const wchar_t *source);
+                             wchar_t const *source);
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSCPY */
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSCSPN)
   /// Emulated wcscspn.
   extern ACE_Export
-  size_t wcscspn_emulation (const wchar_t *string,
-                            const wchar_t *reject);
+  size_t wcscspn_emulation (wchar_t const *string,
+                            wchar_t const *reject);
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSCSPN */
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSICMP)
   /// Emulated wcsicmp - Performs a case insensitive comparison of strings.
   extern ACE_Export
-  int wcsicmp_emulation (const wchar_t *string1,
-                         const wchar_t *string2);
+  int wcsicmp_emulation (wchar_t const *string1,
+                         wchar_t const *string2);
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSICMP */
 
 #if !defined (ACE_HAS_WCHAR) || defined (ACE_LACKS_WCSLEN)
@@ -113,16 +113,16 @@ namespace ACE_OS
   /// Emulated wcsnicmp - Performs a case insensitive comparison of two
   /// arrays
   extern ACE_Export
-  int wcsnicmp_emulation (const wchar_t *string1,
-                          const wchar_t *string2,
+  int wcsnicmp_emulation (wchar_t const *string1,
+                          wchar_t const *string2,
                           size_t len);
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSNICMP */
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSPBRK)
   /// Emulated wcspbrk - Searches for characters in a string.
   extern ACE_Export
-  wchar_t *wcspbrk_emulation (const wchar_t *string,
-                              const wchar_t *charset);
+  wchar_t *wcspbrk_emulation (wchar_t const *string,
+                              wchar_t const *charset);
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSPBRK */
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSRCHR)
@@ -134,38 +134,38 @@ namespace ACE_OS
   /// Emulated wcsrchr (const wchar_t version) - Finds the last occurrence of a
   /// character in a string.
   extern ACE_Export
-  const wchar_t *wcsrchr_emulation (const wchar_t *string, wint_t c);
+  const wchar_t *wcsrchr_emulation (wchar_t const *string, wint_t c);
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSRCHR */
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSSPN)
   /// Emulated wcsspn.
   extern ACE_Export
-  size_t wcsspn_emulation (const wchar_t *string,
-                           const wchar_t *charset);
+  size_t wcsspn_emulation (wchar_t const *string,
+                           wchar_t const *charset);
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSSPN */
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSSTR)
   /// Find the first occurrence of @a charset in @a string.
   extern ACE_Export
-  wchar_t *wcsstr_emulation (const wchar_t *string,
-                             const wchar_t *charset);
+  wchar_t *wcsstr_emulation (wchar_t const *string,
+                             wchar_t const *charset);
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSSTR */
 
   /// These are named wrong; they should be wcslen, etc. (dhinton).
   ACE_NAMESPACE_INLINE_FUNCTION
-  u_int wslen (const WChar *);
+  u_int wslen (WChar const *);
 
   ACE_NAMESPACE_INLINE_FUNCTION
   WChar *wscpy (WChar *,
-                const WChar *);
+                WChar const *);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  int wscmp (const WChar *,
-             const WChar *);
+  int wscmp (WChar const *,
+             WChar const *);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  int wsncmp (const WChar *,
-              const WChar *,
+  int wsncmp (WChar const *,
+              WChar const *,
               size_t len);
 
 #if defined (ACE_HAS_WCHAR)

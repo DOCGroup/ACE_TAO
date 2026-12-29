@@ -76,6 +76,8 @@ private:
 class Supplier_Client : public Notify_Test_Client
 {
 public:
+  Supplier_Client& operator= (Supplier_Client const&) = delete;
+  Supplier_Client& operator= (Supplier_Client&&) = delete;
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
@@ -239,7 +241,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ec->destroy ();
     }
   }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
   {
     e._tao_print_exception ("Error: ");
     status = 1;

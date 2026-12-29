@@ -25,6 +25,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RT_Notify_Export TAO_Notify_RT_Builder : public TAO_Notify_Builder
 {
 public:
+  TAO_Notify_RT_Builder &operator= (TAO_Notify_RT_Builder const &) = delete;
+  TAO_Notify_RT_Builder &operator= (TAO_Notify_RT_Builder &&) = delete;
   TAO_Notify_RT_Builder ();
   ~TAO_Notify_RT_Builder () override;
 

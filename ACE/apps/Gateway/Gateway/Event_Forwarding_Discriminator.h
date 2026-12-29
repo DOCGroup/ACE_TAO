@@ -25,6 +25,8 @@
 class Event_Forwarding_Discriminator
 {
 public:
+  Event_Forwarding_Discriminator &operator= (Event_Forwarding_Discriminator const &) = delete;
+  Event_Forwarding_Discriminator &operator= (Event_Forwarding_Discriminator &&) = delete;
   /// Associate Event with the Consumer_Dispatch_Set.
   int bind (Event_Key event, Consumer_Dispatch_Set *cds);
 

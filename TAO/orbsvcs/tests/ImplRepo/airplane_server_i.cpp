@@ -12,7 +12,7 @@
 #include "ace/OS_NS_unistd.h"
 
 // The server name of the Aiprlane Server
-const char SERVER_NAME[] = "airplane_server";
+char const SERVER_NAME[] = "airplane_server";
 
 Airplane_Server_i::Airplane_Server_i ()
   : argc_ (0),

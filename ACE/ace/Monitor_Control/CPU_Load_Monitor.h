@@ -61,7 +61,7 @@ namespace ACE
 #endif
 
     private:
-      static const char* default_name_;
+      static char const* default_name_;
 
       /// Linux implementation
 #if defined (ACE_LINUX)

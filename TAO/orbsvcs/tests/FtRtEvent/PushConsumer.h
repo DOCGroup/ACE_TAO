@@ -18,12 +18,12 @@ public:
   PushConsumer_impl &operator= (PushConsumer_impl &&) = delete;
 
     void push (
-        const RtecEventComm::EventSet & data) override;
+        RtecEventComm::EventSet const & data) override;
 
     void disconnect_push_consumer () override;
 private:
   CORBA::ORB_var orb_ {};
-  PushConsumer_impl(const PushConsumer_impl&);
-  bool operator==(const PushConsumer_impl&);
+  PushConsumer_impl(PushConsumer_impl const&);
+  bool operator==(PushConsumer_impl const&);
 };
 #endif

@@ -144,7 +144,7 @@ public:
 
 #if defined (ACE_HAS_WCHAR)
   /// wchar_t version of working_directory
-  void working_directory (const wchar_t *wd);
+  void working_directory (wchar_t const *wd);
 #endif /* ACE_HAS_WCHAR */
 
 #ifndef ACE_LACKS_VA_FUNCTIONS
@@ -391,7 +391,7 @@ protected:
   /// Ensures once only call to inherit environment.
   int environment_inherited_;
 
-  ACE_TEXT_STARTUPINFO startup_info_;
+  ACE_TEXT_STARTUPINFO startup_info_ {};
 
   /// Pointer to security_buf1_.
   LPSECURITY_ATTRIBUTES process_attributes_ {};
@@ -513,7 +513,7 @@ protected:
 class ACE_Export ACE_Process
 {
 public:
-  ACE_Process (const ACE_Process &) = delete;
+  ACE_Process (ACE_Process const &) = delete;
   ACE_Process &operator= (ACE_Process const &) = delete;
   ACE_Process (ACE_Process &&) = delete;
   ACE_Process &operator= (ACE_Process &&) = delete;
@@ -649,7 +649,7 @@ protected:
   void exit_code (ACE_exitcode code);
 
 #if defined (ACE_WIN32)
-  PROCESS_INFORMATION process_info_;
+  PROCESS_INFORMATION process_info_ {};
 #else /* ACE_WIN32 */
   /// Process id of the child.
   pid_t child_id_;

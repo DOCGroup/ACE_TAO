@@ -138,6 +138,8 @@ class ACE_Export ACE_Proactor
   friend class ACE_Proactor_Timer_Handler;
 
 public:
+  ACE_Proactor &operator= (ACE_Proactor const &) = delete;
+  ACE_Proactor &operator= (ACE_Proactor &&) = delete;
   /**
    * Constructor. If @a implementation is 0, the correct implementation
    * object will be created. @a delete_implementation flag determines
@@ -594,8 +596,7 @@ protected:
 
 private:
   /// Deny access since member-wise won't work...
-  ACE_Proactor (const ACE_Proactor &);
-  ACE_Proactor &operator= (const ACE_Proactor &);
+  ACE_Proactor (ACE_Proactor const &);
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL
@@ -616,6 +617,8 @@ class ACE_Time_Value;
 class ACE_Export ACE_Proactor
 {
 public:
+  ACE_Proactor &operator= (ACE_Proactor const &) = delete;
+  ACE_Proactor &operator= (ACE_Proactor &&) = delete;
   class Timer_Queue {};
   ACE_Proactor (size_t /* number_of_threads */ = 0,
                 Timer_Queue * /* tq */ = 0) {}

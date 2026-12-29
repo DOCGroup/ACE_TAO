@@ -184,7 +184,7 @@ void ACE_Config_Scheduler::add_dependency (RtecScheduler::handle_t handle,
     {
     case BaseSchedImplType::SUCCEEDED:
       {
-        RtecScheduler::Dependency_Info dep;
+        RtecScheduler::Dependency_Info dep {};
         dep.rt_info = dependency;
         dep.number_of_calls = number_of_calls;
         dep.dependency_type = dependency_type;

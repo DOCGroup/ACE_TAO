@@ -23,7 +23,7 @@ public:
   /// Decode the input IOR string into a human readable format stored in
   /// the supplied output string reference.  A return value of true
   /// indicates that there were no problems decoding the IOR.
-  CORBA::Boolean decode (const ACE_CString& input, ACE_CString& output);
+  CORBA::Boolean decode (ACE_CString const& input, ACE_CString& output);
 
 private:
   /// These methods used to be functions in catior.cpp
@@ -44,7 +44,7 @@ private:
 
   CORBA::Boolean cat_tag_policies (TAO_InputCDR& stream);
 
-  CORBA::Boolean cat_security_association (const CORBA::UShort& a);
+  CORBA::Boolean cat_security_association (CORBA::UShort const& a);
 
   CORBA::Boolean cat_tag_ssl_sec_trans (TAO_InputCDR& cdr);
 

@@ -16,7 +16,7 @@ public:
   Test_Idl_SharedIntf_i (Test_Idl_SharedIntf_i&&) = delete;
   Test_Idl_SharedIntf_i& operator= (Test_Idl_SharedIntf_i const&) = delete;
   Test_Idl_SharedIntf_i& operator= (Test_Idl_SharedIntf_i&&) = delete;
-  void set_upper (const char * ior);
+  void set_upper (char const * ior);
 
   void do_upcall () override;
   void ping () override;

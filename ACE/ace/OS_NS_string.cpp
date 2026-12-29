@@ -39,7 +39,7 @@ ACE_OS::strdup_emulation (char const *s)
 #if (defined (ACE_LACKS_WCSDUP) && !defined (ACE_WCSDUP_EQUIVALENT)) \
   || defined (ACE_HAS_WCSDUP_EMULATION)
 wchar_t *
-ACE_OS::strdup_emulation (const wchar_t *s)
+ACE_OS::strdup_emulation (wchar_t const *s)
 {
   wchar_t *buffer = static_cast<wchar_t *> (
     ACE_OS::malloc ((ACE_OS::strlen (s) + 1) * sizeof (wchar_t)));
@@ -67,10 +67,10 @@ ACE_OS::strecpy (char *s, char const *t)
 
 #if defined (ACE_HAS_WCHAR)
 wchar_t *
-ACE_OS::strecpy (wchar_t *s, const wchar_t *t)
+ACE_OS::strecpy (wchar_t *s, wchar_t const *t)
 {
   wchar_t *dscan = s;
-  const wchar_t *sscan = t;
+  wchar_t const *sscan = t;
 
   while ((*dscan++ = *sscan++) != ACE_TEXT_WIDE ('\0'))
     continue;
@@ -204,7 +204,7 @@ ACE_OS::strerror_r (int errnum, char *buf, size_t buflen)
 char const *
 ACE_OS::strnchr (char const *s, int c, size_t len)
 {
-  for (size_t i = 0; i < len; ++i)
+  for (size_t i {}; i < len; ++i)
     if (s[i] == c)
       {
         return s + i;
@@ -216,7 +216,7 @@ ACE_OS::strnchr (char const *s, int c, size_t len)
 ACE_WCHAR_T const *
 ACE_OS::strnchr (ACE_WCHAR_T const *s, ACE_WCHAR_T c, size_t len)
 {
-  for (size_t i = 0; i < len; ++i)
+  for (size_t i {}; i < len; ++i)
     {
       if (s[i] == c)
         {
@@ -242,7 +242,7 @@ ACE_OS::strnstr (char const *s1, char const *s2, size_t len2)
   // Go upto <len>
   size_t const len = len1 - len2;
 
-  for (size_t i = 0; i <= len; ++i)
+  for (size_t i {}; i <= len; ++i)
     {
       if (std::memcmp (s1 + i, s2, len2) == 0)
         {
@@ -269,7 +269,7 @@ ACE_OS::strnstr (ACE_WCHAR_T const *s1, ACE_WCHAR_T const *s2, size_t len2)
   // Go upto <len>
   size_t const len = len1 - len2;
 
-  for (size_t i = 0; i <= len; ++i)
+  for (size_t i {}; i <= len; ++i)
     {
       if (ACE_OS::memcmp (s1 + i, s2, len2 * sizeof (ACE_WCHAR_T)) == 0)
         {

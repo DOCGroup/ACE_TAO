@@ -20,6 +20,8 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class AddrServer : public POA_RtecUDPAdmin::AddrServer
 {
 public:
+  AddrServer& operator= (AddrServer const&) = delete;
+  AddrServer& operator= (AddrServer&&) = delete;
   AddrServer (ACE_INET_Addr const &addr);
 
   // = The RtecUDPAdmin::AddrServer methods

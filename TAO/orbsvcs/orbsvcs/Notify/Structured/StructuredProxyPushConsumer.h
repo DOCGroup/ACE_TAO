@@ -37,6 +37,8 @@ class TAO_Notify_Serv_Export TAO_Notify_StructuredProxyPushConsumer
   friend class TAO_Notify_Builder;
 
 public:
+  TAO_Notify_StructuredProxyPushConsumer &operator= (TAO_Notify_StructuredProxyPushConsumer const &) = delete;
+  TAO_Notify_StructuredProxyPushConsumer &operator= (TAO_Notify_StructuredProxyPushConsumer &&) = delete;
   TAO_Notify_StructuredProxyPushConsumer ();
   ~TAO_Notify_StructuredProxyPushConsumer () override;
 
@@ -55,7 +57,7 @@ protected:
 
   void disconnect_structured_push_consumer () override;
 
-  const char * get_proxy_type_name () const override;
+  char const * get_proxy_type_name () const override;
 
 
 private:

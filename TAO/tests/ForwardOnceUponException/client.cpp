@@ -16,7 +16,7 @@ struct Client_Options
   int expected_exceptions {1};
 };
 int nthreads = 1;
-static const ACE_TCHAR corbaloc_prefix[] = ACE_TEXT("corbaloc:");
+static ACE_TCHAR const corbaloc_prefix[] = ACE_TEXT("corbaloc:");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)

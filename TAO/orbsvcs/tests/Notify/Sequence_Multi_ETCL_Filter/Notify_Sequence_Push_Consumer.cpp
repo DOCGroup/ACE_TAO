@@ -6,7 +6,7 @@
 #include "tao/debug.h"
 
 Notify_Sequence_Push_Consumer::Notify_Sequence_Push_Consumer (
-  const char* name,
+  char const* name,
   unsigned int low,
   unsigned int high,
   Notify_Test_Client& client)

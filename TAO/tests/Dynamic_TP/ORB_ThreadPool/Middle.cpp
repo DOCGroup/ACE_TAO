@@ -72,7 +72,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       obj = orb->string_to_object (options.upstream_ior);
-      Test::Sleeper_var sleeper = Test::Sleeper::_narrow (obj.in ());
+      Test::Sleeper_var const sleeper = Test::Sleeper::_narrow (obj.in ());
 
       if (CORBA::is_nil (sleeper.in ()))
         {
@@ -89,7 +89,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       obj = root_poa->id_to_reference (id.in ());
 
       Test::Middle_var middle = Test::Middle::_narrow (obj.in ());
-      CORBA::String_var ior = orb->object_to_string (middle.in ());
+      CORBA::String_var const ior = orb->object_to_string (middle.in ());
 
       ACE_DEBUG ((LM_DEBUG,"Middle calling poa_manager::activate()\n"));
       poa_manager->activate ();

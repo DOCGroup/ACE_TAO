@@ -23,6 +23,8 @@ static ACE_TCHAR const *constraintString = ACE_TEXT ("Number == 10");
 class Consumer_Client : public Notify_Test_Client
 {
 public:
+  Consumer_Client& operator= (Consumer_Client const&) = delete;
+  Consumer_Client& operator= (Consumer_Client&&) = delete;
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 

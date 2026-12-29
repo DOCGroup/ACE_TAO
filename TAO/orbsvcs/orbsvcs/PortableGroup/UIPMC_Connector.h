@@ -31,6 +31,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_PortableGroup_Export TAO_UIPMC_Connector : public TAO_Connector
 {
 public:
+  TAO_UIPMC_Connector & operator= (TAO_UIPMC_Connector const &) = delete;
+  TAO_UIPMC_Connector & operator= (TAO_UIPMC_Connector &&) = delete;
   TAO_UIPMC_Connector ();
 
   ~TAO_UIPMC_Connector () override = default;

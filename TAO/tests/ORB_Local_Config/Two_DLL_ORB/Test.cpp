@@ -11,7 +11,7 @@ ACE_TCHAR const *
 config_file_name ()
 {
   // ASCII (UTF-8) encoded Service Configurator file.
-  static const ACE_TCHAR svc_conf[] =
+  static ACE_TCHAR const svc_conf[] =
 #ifdef TEST_WITH_SSLIOP
     ACE_TEXT ("primary-ssl")
 #else

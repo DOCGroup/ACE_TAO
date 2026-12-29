@@ -252,7 +252,7 @@ Cubit_i::cube_long_sequence (const Cubit::long_seq &input,
       output[i] = x * x * x;
     }
 #else
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
   CORBA::Long x = input[0];
   output[i] = x * x * x;
 #endif /* ACE_HAS_MEMORY_PROFILER */
@@ -292,7 +292,7 @@ Cubit_i::cube_octet_sequence (const Cubit::octet_seq &input,
   // that will take too long and will affect the performance. Further,
   // we want to show that octet sequences have constant marshalling
   // time, but making a copy of each element will hide that.
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
   CORBA::Octet x = input[0];
   output[i] = x * x * x;
 #endif /* ACE_INITIALIZE_MEMORY_BEFORE_USE */
@@ -322,7 +322,7 @@ Cubit_i::cube_many_sequence (const Cubit::many_seq & input,
       out.l = in.l * in.l * in.l;
     }
 #else
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
   const Cubit::Many &in = input[i];
   Cubit::Many &out = output[i];
 

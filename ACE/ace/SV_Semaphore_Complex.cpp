@@ -22,7 +22,7 @@ ACE_SV_Semaphore_Complex::dump () const
 }
 
 // initial value of process
-const int ACE_SV_Semaphore_Complex::BIGCOUNT_ = 10000;
+int const ACE_SV_Semaphore_Complex::BIGCOUNT_ = 10000;
 
 // Define the ACE_SV_Semaphore operation arrays for the semop() calls.
 sembuf ACE_SV_Semaphore_Complex::op_lock_[2] =

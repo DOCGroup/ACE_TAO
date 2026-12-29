@@ -78,7 +78,7 @@ Client_Task::svc ()
         ACE_NEW_RETURN (sn.inout (),
                         OBV_StringNode,
                         1);
-        sn->name ((const char*)("RootNode"));
+        sn->name ((char const*)("RootNode"));
         tc->root (sn);
 
         // Create the left leaf.
@@ -87,7 +87,7 @@ Client_Task::svc ()
           ACE_NEW_RETURN (dummy.inout (),
                           OBV_StringNode,
                           1);
-          dummy->name ((const char*)("LeftNode"));
+          dummy->name ((char const*)("LeftNode"));
           sn->left (dummy);
         }
 
@@ -97,7 +97,7 @@ Client_Task::svc ()
           ACE_NEW_RETURN (dummy.inout (),
                           OBV_StringNode,
                           1);
-          dummy->name ((const char*)("RightNode"));
+          dummy->name ((char const*)("RightNode"));
           sn->right (dummy);
 
           // dummy->right (sn); // ;-)
@@ -117,7 +117,7 @@ Client_Task::svc ()
         ACE_NEW_RETURN (sn.inout (),
                         OBV_StringNode,
                         1);
-        sn->name ((const char*)("RootNode"));
+        sn->name ((char const*)("RootNode"));
         tc_copy->root (sn);
 
         // Create the left leaf.
@@ -126,7 +126,7 @@ Client_Task::svc ()
           ACE_NEW_RETURN (dummy.inout (),
                           OBV_StringNode,
                           1);
-          dummy->name ((const char*)("LeftNode"));
+          dummy->name ((char const*)("LeftNode"));
           sn->left (dummy);
         }
 
@@ -136,7 +136,7 @@ Client_Task::svc ()
           ACE_NEW_RETURN (dummy.inout (),
                           OBV_StringNode,
                           1);
-          dummy->name ((const char*)("RightNode"));
+          dummy->name ((char const*)("RightNode"));
           sn->right (dummy);
 
           // dummy->right (sn); // ;-)

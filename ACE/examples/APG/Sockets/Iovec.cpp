@@ -4,9 +4,9 @@
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_unistd.h"
 
-const char *UPTIME = "uptime";
-const char *HUMIDITY = "humidity";
-const char *TEMPERATURE = "temperature";
+char const *UPTIME = "uptime";
+char const *HUMIDITY = "humidity";
+char const *TEMPERATURE = "temperature";
 
 void addCommand (iovec [], char const *)
 {}

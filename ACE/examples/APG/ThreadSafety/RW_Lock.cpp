@@ -21,6 +21,8 @@ using DeviceListIterator = ACE_DLList_Iterator<Device>;
 class HA_DiscoveryAgent
 {
 public:
+  HA_DiscoveryAgent &operator= (HA_DiscoveryAgent const &) = delete;
+  HA_DiscoveryAgent &operator= (HA_DiscoveryAgent &&) = delete;
   void add_device (Device *device)
   {
     ACE_WRITE_GUARD (ACE_RW_Thread_Mutex, mon, rwmutex_);

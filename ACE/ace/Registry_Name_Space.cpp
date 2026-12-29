@@ -174,7 +174,7 @@ ACE_Registry_Name_Space:: list_names (ACE_WSTRING_SET &set,
 
   ACE_BINDING_ITERATOR iterator (binding_set);
 
-  for (ACE_Name_Binding *entry = nullptr;
+  for (ACE_Name_Binding *entry {};
        iterator.next (entry) !=0;
        iterator.advance())
     {
@@ -197,7 +197,7 @@ ACE_Registry_Name_Space::list_values (ACE_WSTRING_SET &set,
 
   ACE_BINDING_ITERATOR iterator (binding_set);
 
-  for (ACE_Name_Binding *entry = nullptr;
+  for (ACE_Name_Binding *entry {};
        iterator.next (entry) !=0;
        iterator.advance())
     {

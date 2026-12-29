@@ -11,7 +11,7 @@ ACE_TCHAR const *ior_output_file = ACE_TEXT("test.ior");
 
 int nthreads = 3;
 int enable_dynamic_scheduling = 0;
-const CORBA::Short max_importance = 100;
+CORBA::Short const max_importance = 100;
 int enable_yield = 1;
 
 int

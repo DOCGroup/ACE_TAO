@@ -141,7 +141,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       stm = sstm;
     }
 
-  ACEXML_Char* name = (filename == nullptr) ? url : filename;
+  ACEXML_Char * const name = (filename == nullptr) ? url : filename;
   if (sax == 0)
     ACE_NEW_RETURN (handler,
                     ACEXML_Print_Handler (name),

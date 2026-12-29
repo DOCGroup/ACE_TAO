@@ -144,7 +144,7 @@ TAO_ExceptionDef_i::members_i ()
                                         0,
                                         refs_key);
 
-  u_int count = 0;
+  u_int count {};
   this->repo_->config ()->get_integer_value (refs_key,
                                              "count",
                                              count);
@@ -182,7 +182,7 @@ TAO_ExceptionDef_i::members_i ()
 
           name_queue.push_back (name);
 
-          u_int kind = 0;
+          u_int kind {};
           this->repo_->config ()->get_integer_value (entry_key,
                                                      "def_kind",
                                                      kind);

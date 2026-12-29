@@ -568,7 +568,7 @@ ACE_Sig_Handlers::dispatch (int signum, siginfo_t *siginfo, ucontext_t *ucontext
 
   ACE_SIG_HANDLERS_ITERATOR handler_iterator (*handler_set);
 
-  for (ACE_Event_Handler **eh = nullptr;
+  for (ACE_Event_Handler **eh {};
        handler_iterator.next (eh) != 0;
        )
     if ((*eh)->handle_signal (signum, siginfo, ucontext) == -1)

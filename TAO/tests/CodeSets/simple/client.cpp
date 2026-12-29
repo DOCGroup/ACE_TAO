@@ -48,7 +48,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 }
 
 wchar_t *
-make_wstring (const char *str)
+make_wstring (char const *str)
 {
   // Short circuit null pointer case
   if (str == 0)

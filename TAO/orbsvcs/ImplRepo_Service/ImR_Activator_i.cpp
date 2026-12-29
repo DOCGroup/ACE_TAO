@@ -188,7 +188,7 @@ ImR_Activator_i::register_with_imr (ImplementationRepository::Activator_ptr acti
 }
 
 int
-ImR_Activator_i::init_with_orb (CORBA::ORB_ptr orb, const Activator_Options& opts)
+ImR_Activator_i::init_with_orb (CORBA::ORB_ptr orb, Activator_Options const& opts)
 {
   ACE_ASSERT(! CORBA::is_nil (orb));
   orb_ = CORBA::ORB::_duplicate (orb);
@@ -519,7 +519,7 @@ void
 ImR_Activator_i::start_server(char const *name,
                               char const *cmdline,
                               char const *dir,
-                              const ImplementationRepository::EnvironmentList & env)
+                              ImplementationRepository::EnvironmentList const & env)
 {
   bool unique = false;
   if (std::strlen (name) > unique_prefix_len &&

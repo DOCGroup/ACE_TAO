@@ -262,6 +262,8 @@ protected:
 class Output_Device_Wrapper_Base
 {
 public:
+  Output_Device_Wrapper_Base &operator= (Output_Device_Wrapper_Base const &) = delete;
+  Output_Device_Wrapper_Base &operator= (Output_Device_Wrapper_Base &&) = delete;
   virtual ~Output_Device_Wrapper_Base ();
 
   /// Writes contents of the passed message block out to the underlying

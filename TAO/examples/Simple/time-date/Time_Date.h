@@ -19,6 +19,8 @@ class Alt_Resource_Factory_Export My_Resource_Factory
   : public TAO_Default_Resource_Factory
 {
 public:
+  My_Resource_Factory &operator= (My_Resource_Factory const &) = delete;
+  My_Resource_Factory &operator= (My_Resource_Factory &&) = delete;
   /// Return the @c ACE_Reactor that will be utilized by the ORB.
   ACE_Reactor *get_reactor () override;
 };
@@ -34,6 +36,8 @@ ACE_FACTORY_DECLARE (Alt_Resource_Factory, My_Resource_Factory)
 class ACE_Svc_Export DLL_ORB : public ACE_Task_Base
 {
 public:
+  DLL_ORB &operator= (DLL_ORB const &) = delete;
+  DLL_ORB &operator= (DLL_ORB &&) = delete;
   /// Initialize the @c TAO_ORB_Manager.
   int init (int argc, ACE_TCHAR *argv[]) override;
 

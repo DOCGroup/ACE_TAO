@@ -1,13 +1,13 @@
 #include "ACEXML/common/NamespaceSupport.h"
 #include "ace/OS_NS_string.h"
 
-static const ACEXML_Char ACEXML_XMLNS_PREFIX_name[] = ACE_TEXT ("xmlns");
+static ACEXML_Char const ACEXML_XMLNS_PREFIX_name[] = ACE_TEXT ("xmlns");
 
 ACEXML_Char const *ACEXML_NamespaceSupport::XMLNS_PREFIX = ACEXML_XMLNS_PREFIX_name;
 
-static const ACEXML_Char ACEXML_DEFAULT_NS_PREFIX[] = {0};
+static ACEXML_Char const ACEXML_DEFAULT_NS_PREFIX[] = {0};
 
-static const ACEXML_Char ACEXML_TABOO_NS_PREFIX[] = ACE_TEXT ("xml");
+static ACEXML_Char const ACEXML_TABOO_NS_PREFIX[] = ACE_TEXT ("xml");
 
 static ACEXML_Char const ACEXML_XMLNS_URI_name[] = ACE_TEXT ("http://www.w3.org/XML/1998/namespace");
 ACEXML_Char const *ACEXML_NamespaceSupport::XMLNS = ACEXML_XMLNS_URI_name;

@@ -11,10 +11,10 @@ char const *location1 = "MyLocation 1";
 char const *location2 = "MyLocation 2";
 char const *location3 = "MyLocation 3";
 
-const ACE_TCHAR* group_file = ACE_TEXT ("group.ior");
-const ACE_TCHAR* factory1_ior = ACE_TEXT ("file://factory1.ior");
-const ACE_TCHAR* factory2_ior = ACE_TEXT ("file://factory2.ior");
-const ACE_TCHAR* factory3_ior = ACE_TEXT ("file://factory3.ior");
+ACE_TCHAR const* group_file = ACE_TEXT ("group.ior");
+ACE_TCHAR const* factory1_ior = ACE_TEXT ("file://factory1.ior");
+ACE_TCHAR const* factory2_ior = ACE_TEXT ("file://factory2.ior");
+ACE_TCHAR const* factory3_ior = ACE_TEXT ("file://factory3.ior");
 
 LB_server::LB_server (int argc, ACE_TCHAR ** argv)
   : argc_ (argc), argv_ (argv)
@@ -173,7 +173,7 @@ LB_server::init ()
 }
 
 int
-LB_server::create_object_group (const char *loc_1, const char *loc_2, const char *loc_3)
+LB_server::create_object_group (char const *loc_1, char const *loc_2, char const *loc_3)
 {
   try
     {

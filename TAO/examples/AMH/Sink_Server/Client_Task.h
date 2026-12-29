@@ -54,7 +54,7 @@ private:
 
   int &argc_;
   ACE_TCHAR **argv_;
-  const ACE_TCHAR *ior_;
+  ACE_TCHAR const *ior_;
   int iterations_ {};
 };
 

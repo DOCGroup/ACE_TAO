@@ -5,9 +5,9 @@
 #include "ace/SString.h"
 #include "ace/Manual_Event.h"
 
-const ACE_TCHAR *output = ACE_TEXT("test.ior");
-const ACE_TCHAR *input = ACE_TEXT("file://test.ior");
-const ACE_TCHAR *mode = ACE_TEXT("SYNC_NONE");
+ACE_TCHAR const *output = ACE_TEXT("test.ior");
+ACE_TCHAR const *input = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *mode = ACE_TEXT("SYNC_NONE");
 
 Client_Task::ClientSyncModeEnum syncMode = Client_Task::MODE_NONE;
 

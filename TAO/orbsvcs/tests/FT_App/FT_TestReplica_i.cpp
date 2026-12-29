@@ -376,7 +376,7 @@ void FT_TestReplica_i::shutdown ()
 // FT_TestReplica_i public non-CORBA interface
 int FT_TestReplica_i::idle (int & result)
 {
-  int quit = 0;
+  int quit {};
   if (this->death_pending_ == FT_TEST::TestReplica::WHILE_IDLE)
   {
     ACE_ERROR ((LM_ERROR,

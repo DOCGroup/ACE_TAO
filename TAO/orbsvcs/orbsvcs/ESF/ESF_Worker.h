@@ -38,6 +38,8 @@ template<class Object>
 class TAO_ESF_Worker
 {
 public:
+  TAO_ESF_Worker &operator= (TAO_ESF_Worker const &) = delete;
+  TAO_ESF_Worker &operator= (TAO_ESF_Worker &&) = delete;
   virtual ~TAO_ESF_Worker ();
 
   /// Used by the collection to inform the worker

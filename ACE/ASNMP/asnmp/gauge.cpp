@@ -25,7 +25,7 @@
 #include <memory>
 
 // constructor with a value
-Gauge32::Gauge32( const unsigned long i):SnmpUInt32(i)
+Gauge32::Gauge32( unsigned long const i):SnmpUInt32(i)
 {
   smival.syntax = sNMP_SYNTAX_GAUGE32;
 }
@@ -54,7 +54,7 @@ Gauge32 &Gauge32::operator= (Gauge32 const &uli)
 }
 
 // overloaded assignment
-Gauge32& Gauge32::operator=( const unsigned long int i)
+Gauge32& Gauge32::operator=( unsigned long int const i)
 {
   smival.value.uNumber = i;
   return *this;

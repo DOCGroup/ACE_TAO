@@ -25,8 +25,8 @@ class Savable
 
   ~Savable ();
 
-  void string_set (int index, const ACE_CString &s);
-  const ACE_CString & string_get (int index);
+  void string_set (int index, ACE_CString const &s);
+  ACE_CString const & string_get (int index);
 
   void int_set (int index, int i);
   int int_get (int index);
@@ -50,7 +50,7 @@ class Savable
   int i_[2];
   unsigned int ui_[2];
 
-  static const int bytes_size_max;
+  static int const bytes_size_max;
   int bytes_size_[2];
   char * bytes_[2];
 

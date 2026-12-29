@@ -173,7 +173,7 @@ PP_Test_Client::send_oneway ()
       this->objref_->send_oneway ();
       this->call_count_++;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("from send_oneway");
 
@@ -192,7 +192,7 @@ PP_Test_Client::send_void ()
       this->objref_->send_void ();
       this->call_count_++;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("from send_void");
 
@@ -262,7 +262,7 @@ PP_Test_Client::shutdown_server (int do_shutdown)
                       "server, please ACE_OS::exit"));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("from shutdown_server");
 
@@ -300,7 +300,7 @@ PP_Test_Client::run_oneway ()
                       "server, please ACE_OS::exit"));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("from objref_->shutdown");
 
@@ -338,7 +338,7 @@ PP_Test_Client::run_void ()
                       "server, please ACE_OS::exit"));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("from objref_->shutdown");
 
@@ -421,7 +421,7 @@ PP_Test_Client::init (int argc, ACE_TCHAR **argv)
                             -1);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Pluggable_Test::init");
       return -1;

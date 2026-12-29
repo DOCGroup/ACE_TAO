@@ -14,7 +14,7 @@
 #include "ace/SString.h"
 #include "ace/OS_NS_string.h"
 
-static const char corbaname_prefix[] = "corbaname:";
+static char const corbaname_prefix[] = "corbaname:";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

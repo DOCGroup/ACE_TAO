@@ -33,14 +33,14 @@ Invocation::~Invocation ()
 }
 
 bool
-Invocation::init (const char * text, size_t offset, Thread *thread)
+Invocation::init (char const * text, size_t offset, Thread *thread)
 {
   if (GIOP_Buffer::size_leadin == nullptr)
   {
     GIOP_Buffer::init_leadin (Session::tao_version());
   }
-  const char *size_str = std::strstr (text, GIOP_Buffer::size_leadin);
-  const char *id = size_str == nullptr ? nullptr : std::strchr (size_str, '[');
+  char const *size_str = std::strstr (text, GIOP_Buffer::size_leadin);
+  char const *id = size_str == nullptr ? nullptr : std::strchr (size_str, '[');
   if (size_str == nullptr || id == nullptr)
     {
       ACE_ERROR ((LM_ERROR,
@@ -61,7 +61,7 @@ Invocation::init (const char * text, size_t offset, Thread *thread)
 }
 
 void
-Invocation::add_notify_incident (const ACE_CString &text, size_t /* offset */)
+Invocation::add_notify_incident (ACE_CString const &text, size_t /* offset */)
 {
   this->notify_incidents_.enqueue_tail (text);
 }
@@ -73,7 +73,7 @@ Invocation::is_oneway() const
 }
 
 void
-Invocation::set_target (const char *oid, size_t oid_len)
+Invocation::set_target (char const *oid, size_t oid_len)
 {
   PeerObject *tgt = this->peer_->object_for (oid, oid_len);
   if (tgt == nullptr)
@@ -259,7 +259,7 @@ Invocation::new_line (ostream &strm, size_t indent, int offset, bool add_nl, boo
 }
 
 void
-Invocation::dump_rel_time (ostream &strm, const ACE_Time_Value &tv, const ACE_Time_Value& start)
+Invocation::dump_rel_time (ostream &strm, ACE_Time_Value const &tv, ACE_Time_Value const& start)
 {
   ACE_Time_Value reltime = tv - start;
   int hours = (int)(reltime.sec()) / 3600;
@@ -275,7 +275,7 @@ Invocation::dump_rel_time (ostream &strm, const ACE_Time_Value &tv, const ACE_Ti
 }
 
 void
-Invocation::dump_start_line (ostream &strm, size_t indent, const ACE_Time_Value& start)
+Invocation::dump_start_line (ostream &strm, size_t indent, ACE_Time_Value const& start)
 {
   if (this->req_octets_ == nullptr)
   {
@@ -284,15 +284,15 @@ Invocation::dump_start_line (ostream &strm, size_t indent, const ACE_Time_Value&
   this->req_level_ = indent;
   strm << setw(7) << this->req_octets_->log_posn() << " " << setw(0);
 
-  const ACE_Time_Value &tv = this->req_octets_->time();
+  ACE_Time_Value const &tv = this->req_octets_->time();
   if (tv != ACE_Time_Value::zero)
     {
       dump_rel_time (strm, tv, start);
     }
 
-  const char *opname = "";
-  const char *dir_1 = "sent to ";
-  const char *dir_2 = " in ";
+  char const *opname = "";
+  char const *dir_1 = "sent to ";
+  char const *dir_2 = " in ";
 
   if (this->req_octets_ != nullptr)
     {
@@ -336,7 +336,7 @@ Invocation::dump_start_line (ostream &strm, size_t indent, const ACE_Time_Value&
 }
 
 void
-Invocation::dump_finish_line (ostream &strm, size_t indent, const ACE_Time_Value& start)
+Invocation::dump_finish_line (ostream &strm, size_t indent, ACE_Time_Value const& start)
 {
   bool is_popped = this->repl_level_ > 0 && indent == this->req_level_;
 
@@ -353,14 +353,14 @@ Invocation::dump_finish_line (ostream &strm, size_t indent, const ACE_Time_Value
   this->finish_reported_ = true;
   strm << setw(7) << this->repl_octets_->log_posn() << " " << setw(0);
 
-  const char *opname = "";
-  const ACE_Time_Value &tv = this->repl_octets_->time();
+  char const *opname = "";
+  ACE_Time_Value const &tv = this->repl_octets_->time();
   if (tv != ACE_Time_Value::zero)
     {
       dump_rel_time (strm, tv, start);
     }
 
-  const char *dir = "reply from ";
+  char const *dir = "reply from ";
 
   if (this->req_octets_ != nullptr)
     {
@@ -401,9 +401,9 @@ Invocation::dump_detail (ostream &strm,
                          Dump_Mode mode,
                          bool show_handle)
 {
-  const char *opname = "";
-  const char *dir_1 = "sent to ";
-  const char *dir_2 = " in ";
+  char const *opname = "";
+  char const *dir_1 = "sent to ";
+  char const *dir_2 = " in ";
 
   if (this->req_octets_ != nullptr)
     {
@@ -534,7 +534,7 @@ Invocation::dump_detail (ostream &strm,
 }
 
 void
-Invocation::dump_special_details (ostream &strm, size_t indent, const char *opname)
+Invocation::dump_special_details (ostream &strm, size_t indent, char const *opname)
 {
   size_t rstat {};
   if (this->repl_octets_ != nullptr && this->repl_octets_->has_octets())

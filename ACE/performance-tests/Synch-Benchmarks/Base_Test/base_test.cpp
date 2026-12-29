@@ -9,6 +9,8 @@
 class ACE_Svc_Export Baseline_Base_Test : public Baseline_Test_Base
 {
 public:
+  Baseline_Base_Test &operator= (Baseline_Base_Test const &) = delete;
+  Baseline_Base_Test &operator= (Baseline_Base_Test &&) = delete;
   int acquire () override;
   int release () override;
   // These two method are used to test try_acquire performance.

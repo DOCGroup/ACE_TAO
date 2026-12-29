@@ -7,8 +7,8 @@
 
 int use_synch = 0;
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("middle.ior");
-const ACE_TCHAR *ior_input_file = ACE_TEXT ("file://inner.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("middle.ior");
+ACE_TCHAR const *ior_input_file = ACE_TEXT ("file://inner.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -98,7 +98,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     return 0;
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << "CORBA exception: " << ex << std::endl;
   }
 

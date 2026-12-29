@@ -7,7 +7,7 @@
 // login names for two friends.
 
 int
-Binary_Search::name_compare (const void *s1, const void *s2)
+Binary_Search::name_compare (void const *s1, void const *s2)
 {
   return ACE_OS::strcmp ((*(Protocol_Record **) s1)->key_name1_,
                          (*(Protocol_Record **) s2)->key_name1_);

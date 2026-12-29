@@ -172,7 +172,7 @@ ACE_Thread_Descriptor::terminate ()
      // We must remove Thread_Descriptor from Thread_Manager list
      if (this->tm_ != nullptr)
       {
-         int close_handle = 0;
+         int close_handle {};
 
 #if !defined (ACE_HAS_VXTHREADS)
          // Threads created with THR_DAEMON shouldn't exist here, but
@@ -770,7 +770,7 @@ ACE_Thread_Manager::spawn_n (size_t n,
       grp_id = this->grp_id_++; // Increment the group id.
     }
 
-  for (size_t i = 0; i < n; ++i)
+  for (size_t i {}; i < n; ++i)
     {
       // @@ What should happen if this fails?! e.g., should we try to
       // cancel the other threads that we've already spawned or what?
@@ -817,7 +817,7 @@ ACE_Thread_Manager::spawn_n (ACE_thread_t thread_ids[],
       grp_id = this->grp_id_++; // Increment the group id.
     }
 
-  for (size_t i = 0; i < n; ++i)
+  for (size_t i {}; i < n; ++i)
     {
       // @@ What should happen if this fails?! e.g., should we try to
       // cancel the other threads that we've already spawned or what?
@@ -1064,7 +1064,7 @@ ACE_Thread_Manager::join_thr (ACE_Thread_Descriptor *td, int)
       return -1;
     }
 
-  const ACE_thread_t waiting_id = td->thr_id_;
+  ACE_thread_t const waiting_id = td->thr_id_;
 
   while (true)
     {
@@ -1407,7 +1407,7 @@ ACE_Thread_Manager::apply_grp (int grp_id,
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_monx, this->lock_, -1));
   ACE_ASSERT (this->thr_to_be_removed_.is_empty ());
 
-  int result = 0;
+  int result {};
 
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();
@@ -1487,7 +1487,7 @@ ACE_Thread_Manager::apply_all (ACE_THR_MEMBER_FUNC func, int arg)
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
   ACE_ASSERT (this->thr_to_be_removed_.is_empty ());
 
-  int result = 0;
+  int result {};
 
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();
@@ -1908,7 +1908,7 @@ ACE_Thread_Manager::apply_task (ACE_Task_Base *task,
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
   ACE_ASSERT (this->thr_to_be_removed_.is_empty ());
 
-  int result = 0;
+  int result {};
 
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();
@@ -1927,7 +1927,7 @@ ACE_Thread_Manager::apply_task (ACE_Task_Base *task,
       // Save/restore errno.
       ACE_Errno_Guard error (errno);
 
-      for (ACE_Thread_Descriptor *td = nullptr;
+      for (ACE_Thread_Descriptor *td {};
            this->thr_to_be_removed_.dequeue_head (td) != -1;
            )
         {
@@ -2095,7 +2095,7 @@ ACE_Thread_Manager::find_task (ACE_Task_Base *task, size_t slot)
 {
   ACE_TRACE ("ACE_Thread_Manager::find_task");
 
-  size_t i = 0;
+  size_t i {};
 
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();
@@ -2125,8 +2125,8 @@ ACE_Thread_Manager::num_tasks_in_group (int grp_id)
   ACE_TRACE ("ACE_Thread_Manager::num_tasks_in_group");
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
-  int tasks_count = 0;
-  size_t i = 0;
+  int tasks_count {};
+  size_t i {};
 
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();
@@ -2152,7 +2152,7 @@ ACE_Thread_Manager::num_threads_in_task (ACE_Task_Base *task)
   ACE_TRACE ("ACE_Thread_Manager::num_threads_in_task");
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
-  int threads_count = 0;
+  int threads_count {};
 
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();
@@ -2176,7 +2176,7 @@ ACE_Thread_Manager::task_all_list (ACE_Task_Base *task_list[],
   ACE_TRACE ("ACE_Thread_Manager::task_all_list");
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
-  size_t task_list_count = 0;
+  size_t task_list_count {};
 
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();
@@ -2193,7 +2193,7 @@ ACE_Thread_Manager::task_all_list (ACE_Task_Base *task_list[],
         {
           // This thread has a task pointer; see if it's already in the
           // list. Don't add duplicates.
-          size_t i = 0;
+          size_t i {};
 
           for (; i < task_list_count; ++i)
             {
@@ -2222,7 +2222,7 @@ ACE_Thread_Manager::thread_all_list (ACE_thread_t thread_list[],
   ACE_TRACE ("ACE_Thread_Manager::thread_all_list");
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
-  size_t thread_count = 0;
+  size_t thread_count {};
 
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();
@@ -2289,8 +2289,8 @@ ACE_Thread_Manager::task_list (int grp_id,
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   ACE_Task_Base **task_list_iterator = task_list;
-  size_t task_list_count = 0;
-  size_t i = 0;
+  size_t task_list_count {};
+  size_t i {};
 
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();
@@ -2324,7 +2324,7 @@ ACE_Thread_Manager::thread_list (ACE_Task_Base *task,
   ACE_TRACE ("ACE_Thread_Manager::thread_list");
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
-  size_t thread_count = 0;
+  size_t thread_count {};
 
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();
@@ -2355,7 +2355,7 @@ ACE_Thread_Manager::hthread_list (ACE_Task_Base *task,
   ACE_TRACE ("ACE_Thread_Manager::hthread_list");
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
-  size_t hthread_count = 0;
+  size_t hthread_count {};
 
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();
@@ -2384,7 +2384,7 @@ ACE_Thread_Manager::thread_grp_list (int grp_id,
   ACE_TRACE ("ACE_Thread_Manager::thread_grp_list");
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
-  size_t thread_count = 0;
+  size_t thread_count {};
 
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();
@@ -2415,7 +2415,7 @@ ACE_Thread_Manager::hthread_grp_list (int grp_id,
   ACE_TRACE ("ACE_Thread_Manager::hthread_grp_list");
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
-  size_t hthread_count = 0;
+  size_t hthread_count {};
 
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();

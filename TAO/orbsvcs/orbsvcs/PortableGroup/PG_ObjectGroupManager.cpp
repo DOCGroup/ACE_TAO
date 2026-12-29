@@ -193,7 +193,7 @@ TAO_PG_ObjectGroupManager::add_member_i (
   // No object group member of the object group with the given
   // ObjectGroupId resides at the location.  Add the object group
   // entry to array of object groups residing at the location.
-  const size_t groups_len = groups->size ();
+  size_t const groups_len = groups->size ();
   groups->size (groups_len + 1);
   (*groups)[groups_len] = group_entry;
 
@@ -859,7 +859,7 @@ TAO_PG_ObjectGroupManager::remove_entry_from_groups (int to_be_removed,
                 ACE_TEXT ("Found group at position %i, size = %i\n"),
                 to_be_removed, groups->size ()));
   // remove the element from the array and resize the array.
-  const size_t groups_len = groups->size ();
+  size_t const groups_len = groups->size ();
   size_t j;
   for (size_t i = to_be_removed; i < groups_len - 1; ++i)
     {

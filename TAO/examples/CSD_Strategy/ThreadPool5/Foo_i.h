@@ -10,7 +10,7 @@ class FooServantList;
 class Foo_i : public virtual POA_Foo
 {
   public:
-    Foo_i(const char* servant_name, FooServantList* mgr);
+    Foo_i(char const* servant_name, FooServantList* mgr);
     ~Foo_i () override = default;
     Foo_i (Foo_i const &) = delete;
     Foo_i (Foo_i &&) = delete;

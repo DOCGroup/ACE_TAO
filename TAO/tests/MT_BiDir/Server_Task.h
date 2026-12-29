@@ -21,6 +21,8 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class Server_Task : public ACE_Task_Base
 {
 public:
+  Server_Task & operator= (Server_Task const &) = delete;
+  Server_Task & operator= (Server_Task &&) = delete;
   Server_Task (Sender_i *s,
                ACE_Manual_Event &event,
                int no_iterations,

@@ -28,7 +28,7 @@ void TAO::FT_FaultEventDescriptor::dump ()
 {
   // Get the location as a string.
   ACE_CString loc_as_string;
-  for (CORBA::ULong li = 0; li < this->location->length(); ++li)
+  for (CORBA::ULong li {}; li < this->location->length(); ++li)
   {
     if (li > 0)
     {

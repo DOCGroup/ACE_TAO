@@ -62,7 +62,7 @@ public:
 
 private:
   /// disallow copy construction
-  transaction(const transaction&);
+  transaction(transaction const&);
 
   /// Wire PDU.
   wpdu wp_;

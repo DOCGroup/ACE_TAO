@@ -17,8 +17,8 @@
 
 using namespace std;
 
-const char* Controller_oid = "Controller";
-const unsigned int           DeviceLocator_impl::MAX_EQ_SIZE = 100;
+char const* Controller_oid = "Controller";
+unsigned int const           DeviceLocator_impl::MAX_EQ_SIZE = 100;
 //----------------------------------------------------------------
 
 // Generic ostream inserter for exceptions. Inserts the exception
@@ -502,7 +502,7 @@ Controller_impl::
 find (CCS::Controller::SearchSeq& slist)
 {
     // Loop over input list and lookup each device.
-    CORBA::ULong listlen = slist.length ();
+    CORBA::ULong const listlen = slist.length ();
     for (CORBA::ULong i {}; i < listlen; i++) {
         AssetSet::iterator where;   // Iterator for asset set
         int num_found = 0;          // Num matched per iteration
@@ -512,7 +512,7 @@ find (CCS::Controller::SearchSeq& slist)
 
         // Work out whether we are searching by asset,
         // model, or location.
-        CCS::Controller::SearchCriterion sc = slist[i].key._d ();
+        CCS::Controller::SearchCriterion const sc = slist[i].key._d ();
         if (sc == CCS::Controller::ASSET) {
             // Search for matching asset number.
             bool make {};

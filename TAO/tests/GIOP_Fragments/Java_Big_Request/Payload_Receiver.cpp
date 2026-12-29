@@ -12,7 +12,7 @@ Payload_Receiver::more_data (Test::Payload const &payload)
   ++this->count_;
 
   CORBA::ULong length = payload.length ();
-  for (CORBA::ULong i = 0; i < length; ++i)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       if (payload[i] != 'A')
         {

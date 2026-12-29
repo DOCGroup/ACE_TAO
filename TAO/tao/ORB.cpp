@@ -42,7 +42,7 @@
 #include <cstring>
 #include <memory>
 
-static const char ior_prefix[] = "IOR:";
+static char const ior_prefix[] = "IOR:";
 
 // ****************************************************************
 
@@ -232,7 +232,7 @@ CORBA::ORB::work_pending ()
   // This method should not be called if the ORB has been shutdown.
   this->check_shutdown ();
 
-  const int result = this->orb_core_->reactor ()->work_pending ();
+  int const result = this->orb_core_->reactor ()->work_pending ();
   if (result == 0)
     {
       return false;
@@ -953,7 +953,7 @@ CORBA::ORB::resolve_initial_references (char const *name,
 
   // Look for an environment variable called "<name>IOR".
   //
-  static const char ior_string[] = "IOR";
+  static char const ior_string[] = "IOR";
 
   CORBA::String_var ior_env_var_name =
     CORBA::string_alloc (

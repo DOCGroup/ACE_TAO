@@ -36,15 +36,15 @@ Current_Test_Impl::test_transport_current ()
 
   if (TAO_debug_level >= 1)
     {
-      ::CORBA::Long id = tc->id ();
+      ::CORBA::Long const id = tc->id ();
 
-      ::TAO::CounterT bs = tc->bytes_sent ();
+      ::TAO::CounterT const bs = tc->bytes_sent ();
 
-      ::TAO::CounterT br = tc->bytes_received ();
+      ::TAO::CounterT const br = tc->bytes_received ();
 
-      ::TAO::CounterT rs = tc->messages_sent ();
+      ::TAO::CounterT const rs = tc->messages_sent ();
 
-      ::TAO::CounterT rr = tc->messages_received ();
+      ::TAO::CounterT const rr = tc->messages_received ();
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Current_Test_Impl (%P|%t) Transport [%d] - Sent/Received [bytes=%Q/%Q, messages=%Q/%Q]\n"),

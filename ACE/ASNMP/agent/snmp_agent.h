@@ -34,7 +34,7 @@ public:
   int run ();
 
 private:
-  snmp_agent(const snmp_agent&);
+  snmp_agent(snmp_agent const&);
   agent_impl *agent_;
 };
 

@@ -27,7 +27,7 @@ TAO_Connector_Registry::~TAO_Connector_Registry ()
 TAO_Connector *
 TAO_Connector_Registry::get_connector (CORBA::ULong tag) const
 {
-  const TAO_ConnectorSetIterator end = this->end ();
+  TAO_ConnectorSetIterator const end = this->end ();
 
   for (TAO_ConnectorSetIterator connector = this->begin ();
        connector != end;
@@ -88,7 +88,7 @@ TAO_Connector_Registry::open (TAO_ORB_Core *orb_core)
 int
 TAO_Connector_Registry::close_all ()
 {
-  const TAO_ConnectorSetIterator end = this->end ();
+  TAO_ConnectorSetIterator const end = this->end ();
 
   for (TAO_ConnectorSetIterator i = this->begin ();
        i != end;
@@ -119,8 +119,8 @@ TAO_Connector_Registry::make_mprofile (char const *ior,
         EINVAL),
       CORBA::COMPLETED_NO);
 
-  const TAO_ConnectorSetIterator first_connector = this->begin ();
-  const TAO_ConnectorSetIterator last_connector = this->end ();
+  TAO_ConnectorSetIterator const first_connector = this->begin ();
+  TAO_ConnectorSetIterator const last_connector = this->end ();
 
   for (TAO_ConnectorSetIterator connector = first_connector;
        connector != last_connector;
@@ -261,8 +261,8 @@ TAO_Connector_Registry::object_key_delimiter (char const *ior)
       return 0; // Failure: Null IOR string pointer
     }
 
-  const TAO_ConnectorSetIterator first_connector = this->begin ();
-  const TAO_ConnectorSetIterator last_connector =  this->end ();
+  TAO_ConnectorSetIterator const first_connector = this->begin ();
+  TAO_ConnectorSetIterator const last_connector =  this->end ();
 
   for (TAO_ConnectorSetIterator connector = first_connector;
        connector != last_connector;

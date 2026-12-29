@@ -135,7 +135,7 @@ MPC_TAO_Dep_Lib::write_projectinfo()
 {
   // Try our best to generate the dynamicflags
   ACE_CString dflags;
-  for(size_t i = 0; i < this->libname_.length (); ++i) {
+  for(size_t i {}; i < this->libname_.length (); ++i) {
     dflags += static_cast<char>(ACE_OS::ace_toupper (this->libname_[i]));
   }
   dflags += "_BUILD_DLL";

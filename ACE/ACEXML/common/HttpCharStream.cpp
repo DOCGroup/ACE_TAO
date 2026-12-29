@@ -11,15 +11,15 @@
 #include <memory>
 
 /* Header FSM states. */
-static const int HDST_LINE1_PROTOCOL = 0;
-static const int HDST_LINE1_WHITESPACE = 1;
-static const int HDST_LINE1_STATUS = 2;
-static const int HDST_BOL = 10;
-static const int HDST_TEXT = 11;
-static const int HDST_LF = 12;
-static const int HDST_CR = 13;
-static const int HDST_CRLF = 14;
-static const int HDST_CRLFCR = 15;
+static int const HDST_LINE1_PROTOCOL = 0;
+static int const HDST_LINE1_WHITESPACE = 1;
+static int const HDST_LINE1_STATUS = 2;
+static int const HDST_BOL = 10;
+static int const HDST_TEXT = 11;
+static int const HDST_LF = 12;
+static int const HDST_CR = 13;
+static int const HDST_CRLF = 14;
+static int const HDST_CRLFCR = 15;
 
 ACEXML_HttpCharStream::ACEXML_HttpCharStream ()
   : url_(0),

@@ -14,10 +14,10 @@
 
 struct Quote
 {
-  static const char *top;
-  static const char *left;
-  static const char *right;
-  static const char *bottom;
+  static char const *top;
+  static char const *left;
+  static char const *right;
+  static char const *bottom;
 };
 
 class Collocation_Tester

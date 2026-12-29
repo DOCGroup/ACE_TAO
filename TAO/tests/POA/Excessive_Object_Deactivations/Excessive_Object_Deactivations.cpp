@@ -13,6 +13,8 @@
 class test_i : public POA_test
 {
 public:
+  test_i &operator= (test_i const &) = delete;
+  test_i &operator= (test_i &&) = delete;
   void deactivate_self () override;
 
   PortableServer::POA_ptr _default_POA () override;
@@ -150,7 +152,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Get the POAManager of the RootPOA.
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      CORBA::PolicyList empty_policies;
+      CORBA::PolicyList const empty_policies;
       PortableServer::POA_var const child_poa = root_poa->create_POA ("child", poa_manager.in (), empty_policies);
 
       poa_manager->activate ();

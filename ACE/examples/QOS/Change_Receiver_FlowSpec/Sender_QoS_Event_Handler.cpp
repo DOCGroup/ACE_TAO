@@ -9,7 +9,7 @@
 
 #include "Fill_ACE_QoS.h"
 
-Sender_QoS_Event_Handler::Sender_QoS_Event_Handler (const ACE_SOCK_Dgram_Mcast_QoS
+Sender_QoS_Event_Handler::Sender_QoS_Event_Handler (ACE_SOCK_Dgram_Mcast_QoS const
                                                     &dgram_mcast_qos,
                                                     ACE_QoS_Session *qos_session)
   : dgram_mcast_qos_ (dgram_mcast_qos),
@@ -101,7 +101,7 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
 //      ACE_DEBUG ((LM_DEBUG,
 //                  "Getting QOS using ACE_OS::ioctl () succeeds.\n"));
 
-  const char* msg = "Hello sent on a QoS enabled session !!\n";
+  char const* msg = "Hello sent on a QoS enabled session !!\n";
   iovec iov[1];
   iov[0].iov_base = const_cast<char *>(msg);
   iov[0].iov_len = std::strlen(msg);

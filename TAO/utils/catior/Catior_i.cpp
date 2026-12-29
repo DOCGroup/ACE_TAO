@@ -36,11 +36,11 @@ Catior_i::Catior_i()
 
 
 CORBA::Boolean
-Catior_i::decode (const ACE_CString& aString, ACE_CString& output)
+Catior_i::decode (ACE_CString const& aString, ACE_CString& output)
 {
-  const ACE_CString iorPrefix = "IOR:";
-  const ACE_CString iiopPrefix = "iiop:";
-  const ACE_CString poopPrefix = ":IR:";
+  ACE_CString const iorPrefix = "IOR:";
+  ACE_CString const iiopPrefix = "iiop:";
+  ACE_CString const poopPrefix = ":IR:";
 
   char * str = 0;
   CORBA::Boolean b {};
@@ -122,7 +122,7 @@ Catior_i::catiiop (char* string)
       string += 2;
     }
 
-  static const size_t bufsize = 512;
+  static size_t const bufsize = 512;
   char buf[bufsize];
   ACE_OS::snprintf (buf, bufsize, "IIOP Version:\t%d.%d\n",
                     iiop_version_major, iiop_version_minor);
@@ -267,7 +267,7 @@ Catior_i::catior (char const * str)
 
   CORBA::ULong profile_counter {};
 
-  static const size_t bufsize = 512;
+  static size_t const bufsize = 512;
   char buf[bufsize];
   ACE_OS::snprintf (buf, bufsize,
                     "Number of Profiles in IOR:\t%d\n", profiles);
@@ -497,7 +497,7 @@ Catior_i::cat_tag_orb_type (TAO_InputCDR& stream)
     return false;
   }
 
-  static const size_t bufsize = 512;
+  static size_t const bufsize = 512;
   char buf[bufsize];
 
   indent();
@@ -596,7 +596,7 @@ Catior_i::cat_ibm_partner_version (TAO_InputCDR& stream)
     return false;
   }
 
-  static const size_t bufsize = 512;
+  static size_t const bufsize = 512;
   char buf[bufsize];
   ACE_OS::snprintf (buf, bufsize, "\tPartner Version: 0x%x\n", version);
   buffer_ += buf;
@@ -622,10 +622,10 @@ Catior_i::cat_tao_tag_endpoints (TAO_InputCDR& stream)
     return true;
   }
 
-  static const size_t bufsize = 512;
+  static size_t const bufsize = 512;
   char buf[bufsize];
   for (unsigned int iter {}; iter < epseq.length() ; iter++) {
-    const char *host = epseq[iter].host;
+    char const *host = epseq[iter].host;
     CORBA::UShort port = epseq[iter].port;
     indent ();
     ACE_OS::snprintf (buf, bufsize,
@@ -669,7 +669,7 @@ Catior_i::cat_tag_alternate_endpoints (TAO_InputCDR& stream)
     }
   else
     {
-      static const size_t bufsize = 512;
+      static size_t const bufsize = 512;
       char buf[bufsize];
       indent ();
       ACE_OS::snprintf (buf, bufsize,
@@ -698,7 +698,7 @@ Catior_i::cat_tag_policies (TAO_InputCDR& stream)
     return true;
   }
 
-  static const size_t bufsize = 512;
+  static size_t const bufsize = 512;
   char buf[bufsize];
   indent ();
   ACE_OS::snprintf (buf, bufsize,
@@ -708,10 +708,10 @@ Catior_i::cat_tag_policies (TAO_InputCDR& stream)
 
   for (unsigned int iter {}; iter < policies.length() ; iter++) {
     // Create new stream for pvalue contents
-    const CORBA::Octet *pmbuf = policies[iter].pvalue.get_buffer ();
+    CORBA::Octet const *pmbuf = policies[iter].pvalue.get_buffer ();
 
     TAO_InputCDR stream3 (
-      reinterpret_cast <const char*>  (pmbuf),
+      reinterpret_cast <char const*>  (pmbuf),
       policies[iter].pvalue.length ());
 
     CORBA::Boolean byte_order;
@@ -933,19 +933,19 @@ Catior_i::cat_tag_policies (TAO_InputCDR& stream)
 }
 
 CORBA::Boolean
-Catior_i::cat_security_association (const CORBA::UShort& a) {
+Catior_i::cat_security_association (CORBA::UShort const& a) {
   // Copied from Security.idl
   using AssociationOptions = CORBA::UShort;
-  const AssociationOptions NoProtection = 1;
-  const AssociationOptions Integrity = 2;
-  const AssociationOptions Confidentiality = 4;
-  const AssociationOptions DetectReplay = 8;
-  const AssociationOptions DetectMisordering = 16;
-  const AssociationOptions EstablishTrustInTarget = 32;
-  const AssociationOptions EstablishTrustInClient = 64;
-  const AssociationOptions NoDelegation = 128;
-  const AssociationOptions SimpleDelegation = 256;
-  const AssociationOptions CompositeDelegation = 512;
+  AssociationOptions const NoProtection = 1;
+  AssociationOptions const Integrity = 2;
+  AssociationOptions const Confidentiality = 4;
+  AssociationOptions const DetectReplay = 8;
+  AssociationOptions const DetectMisordering = 16;
+  AssociationOptions const EstablishTrustInTarget = 32;
+  AssociationOptions const EstablishTrustInClient = 64;
+  AssociationOptions const NoDelegation = 128;
+  AssociationOptions const SimpleDelegation = 256;
+  AssociationOptions const CompositeDelegation = 512;
 
 #define CHECK_PRINT(X) \
   if (a & X) { indent (); buffer_ += "" #X "\n"; }
@@ -1014,7 +1014,7 @@ Catior_i::cat_tag_ssl_sec_trans (TAO_InputCDR& cdr)
     return false;
   }
 
-  static const size_t bufsize = 512;
+  static size_t const bufsize = 512;
   char buf[bufsize];
 
   indent ();
@@ -1046,7 +1046,7 @@ Catior_i::cat_octet_seq (char const *object_name,
     return true;
   }
 
-  static const size_t bufsize = 512;
+  static size_t const bufsize = 512;
   char buf[bufsize];
 
   indent ();
@@ -1145,7 +1145,7 @@ Catior_i::displayHex (TAO_InputCDR &str)
       return;
     }
 
-  static const size_t bufsize = 512;
+  static size_t const bufsize = 512;
   char buf[bufsize];
   ACE_OS::snprintf (buf, bufsize, " Hex - %x\tDescription - ", theSetId);
   buffer_ += buf;
@@ -1175,7 +1175,7 @@ Catior_i::cat_codeset_info (TAO_InputCDR& cdr)
   TAO_InputCDR stream (cdr, length);
   cdr.skip_bytes(length);
 
-  static const size_t bufsize = 512;
+  static size_t const bufsize = 512;
   char buf[bufsize];
 
   ACE_OS::snprintf (buf, bufsize, "\tComponent length: %u\n", length);
@@ -1267,7 +1267,7 @@ Catior_i::cat_tagged_components (TAO_InputCDR& stream)
     return false;
   }
 
-  static const size_t bufsize = 512;
+  static size_t const bufsize = 512;
   char buf[bufsize];
 
   for (CORBA::ULong i {};
@@ -1391,7 +1391,7 @@ Catior_i::cat_profile_helper (TAO_InputCDR& stream,
     return false;
   }
 
-  static const size_t bufsize = 512;
+  static size_t const bufsize = 512;
   char buf[bufsize];
 
   // Read and verify major, minor versions, ignoring IIOP
@@ -1489,7 +1489,7 @@ Catior_i::cat_coiop_profile (TAO_InputCDR& stream)
     return false;
   }
 
-  static const size_t bufsize = 512;
+  static size_t const bufsize = 512;
   char buf[bufsize];
 
   // Read and verify major, minor versions, ignoring IIOP
@@ -1589,7 +1589,7 @@ Catior_i::cat_uiop_profile (TAO_InputCDR& stream)
     return false;
   }
 
-  static const size_t bufsize = 512;
+  static size_t const bufsize = 512;
   char buf[bufsize];
 
   // Read and verify major, minor versions, ignoring UIOP
@@ -1649,7 +1649,7 @@ Catior_i::cat_uiop_profile (TAO_InputCDR& stream)
 CORBA::Boolean
 Catior_i::cat_multiple_components (TAO_InputCDR& stream)
 {
-  static const size_t bufsize = 512;
+  static size_t const bufsize = 512;
   char buf[bufsize];
 
   ACE_OS::snprintf (buf, bufsize,
@@ -1678,7 +1678,7 @@ Catior_i::cat_sciop_profile (TAO_InputCDR& stream)
     return false;
   }
 
-  static const size_t bufsize = 512;
+  static size_t const bufsize = 512;
   char buf[bufsize];
 
   // Read and verify major, minor versions, ignoring IIOP
@@ -1792,7 +1792,7 @@ Catior_i::cat_nsk_profile_helper (TAO_InputCDR& stream,
     return false;
   }
 
-  static const size_t bufsize = 512;
+  static size_t const bufsize = 512;
   char buf[bufsize];
 
   // Read and verify major, minor versions, ignoring NSK

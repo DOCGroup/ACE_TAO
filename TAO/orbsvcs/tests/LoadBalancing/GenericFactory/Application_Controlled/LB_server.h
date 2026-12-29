@@ -47,7 +47,7 @@ public:
   int create_object_group ();
 
   /// register the servants with the object group.
-  int register_servant (Basic *servant, const char *loc);
+  int register_servant (Basic *servant, char const *loc);
 
   /// for servants to register to the initialised ORB.
   CORBA::ORB_ptr orb ();
@@ -75,7 +75,7 @@ private:
   static int called_once_;
 
   /// write the IOR to a file so that it can be read later.
-  int write_ior_to_file (const char *);
+  int write_ior_to_file (char const *);
 
   CORBA::ORB_var orb_;
   int argc_;

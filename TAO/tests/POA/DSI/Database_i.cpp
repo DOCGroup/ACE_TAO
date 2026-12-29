@@ -275,9 +275,9 @@ DatabaseImpl::Agent::_default_POA ()
 char *
 DatabaseImpl::entry_type_to_repository_id (char const *entry_type)
 {
-  static const char *prefix = "IDL:Database/";
+  static char const *prefix = "IDL:Database/";
   static int prefix_length = ACE_OS::strlen (prefix);
-  static const char *suffix = ":1.0";
+  static char const *suffix = ":1.0";
   static int suffix_length = ACE_OS::strlen (prefix);
 
   int len =

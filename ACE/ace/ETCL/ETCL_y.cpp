@@ -63,7 +63,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 extern int yylex ();
 extern void yyflush_current_buffer ();
 
-static void yyerror (const char *)
+static void yyerror (char const *)
 {
   // @@ TODO
   // Ignore error messages
@@ -88,7 +88,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 #define YYTRANSLATE(x) ((unsigned)(x) <= 299 ? yytranslate[x] : 65)
 
-static const char yytranslate[] = {     0,
+static char const yytranslate[] = {     0,
      2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
      2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
      2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
@@ -122,7 +122,7 @@ static const char yytranslate[] = {     0,
 };
 
 #if YYDEBUG != 0
-static const short yyprhs[] = {     0,
+static short const yyprhs[] = {     0,
      0,     2,     4,     7,    10,    13,    15,    17,    21,    23,
     27,    29,    33,    37,    41,    45,    49,    53,    55,    59,
     64,    66,    70,    72,    76,    80,    82,    86,    90,    92,
@@ -132,7 +132,7 @@ static const short yyprhs[] = {     0,
    169,   171,   176,   181,   184,   189,   190,   192,   195,   198
 };
 
-static const short yyrhs[] = {    48,
+static short const yyrhs[] = {    48,
      0,    47,     0,    37,    48,     0,    36,    48,     0,    35,
     48,     0,    38,     0,    39,     0,    48,    12,    49,     0,
     49,     0,    49,    11,    50,     0,    50,     0,    51,     7,
@@ -158,7 +158,7 @@ static const short yyrhs[] = {    48,
 #endif
 
 #if YYDEBUG != 0
-static const short yyrline[] = { 0,
+static short const yyrline[] = { 0,
     92,    93,    96,    98,   100,   102,   104,   108,   110,   113,
    115,   118,   120,   122,   124,   126,   128,   130,   133,   135,
    137,   140,   142,   145,   147,   149,   152,   154,   156,   159,
@@ -172,7 +172,7 @@ static const short yyrline[] = { 0,
 
 #if YYDEBUG != 0 || defined (YYERROR_VERBOSE)
 
-static const char * const yytname[] = {   "$","error","$undefined.","ETCL_GT",
+static char const * const yytname[] = {   "$","error","$undefined.","ETCL_GT",
 "ETCL_GE","ETCL_LT","ETCL_LE","ETCL_EQ","ETCL_NE","ETCL_EXIST",
 "ETCL_DEFAULT","ETCL_AND","ETCL_OR","ETCL_NOT","ETCL_IN",
 "ETCL_TWIDDLE","ETCL_BOOLEAN","ETCL_PLUS","ETCL_MINUS","ETCL_MULT",
@@ -188,7 +188,7 @@ static const char * const yytname[] = {   "$","error","$undefined.","ETCL_GT",
 };
 #endif
 
-static const short yyr1[] = {     0,
+static short const yyr1[] = {     0,
     46,    46,    47,    47,    47,    47,    47,    48,    48,    49,
     49,    50,    50,    50,    50,    50,    50,    50,    51,    51,
     51,    52,    52,    53,    53,    53,    54,    54,    54,    55,
@@ -198,7 +198,7 @@ static const short yyr1[] = {     0,
     59,    60,    61,    62,    63,    64,    64,    64,    64,    64
 };
 
-static const short yyr2[] = {     0,
+static short const yyr2[] = {     0,
      1,     1,     2,     2,     2,     1,     1,     3,     1,     3,
      1,     3,     3,     3,     3,     3,     3,     1,     3,     4,
      1,     3,     1,     3,     3,     1,     3,     3,     1,     2,
@@ -208,7 +208,7 @@ static const short yyr2[] = {     0,
      1,     4,     4,     2,     4,     0,     1,     2,     2,     1
 };
 
-static const short yydefact[] = {     0,
+static short const yydefact[] = {     0,
      0,     0,     0,    40,     0,     0,    33,    36,    39,     0,
     45,     0,     0,     0,     6,     7,    46,     2,     1,     9,
     11,    18,    21,    23,    26,    29,    31,    41,    46,    46,
@@ -223,12 +223,12 @@ static const short yydefact[] = {     0,
     65,     0,     0,     0
 };
 
-static const short yydefgoto[] = {   112,
+static short const yydefgoto[] = {   112,
     18,    19,    20,    21,    22,    23,    24,    25,    26,    27,
     44,    67,    77,    68,    69,    78,    79,   103
 };
 
-static const short yypact[] = {    41,
+static short const yypact[] = {    41,
    -13,   -39,    94,-32768,    38,    46,-32768,-32768,-32768,    73,
 -32768,    73,    73,    73,-32768,-32768,    -9,-32768,    -6,     7,
 -32768,   121,    -5,    19,    55,-32768,-32768,-32768,    -9,    -9,
@@ -243,7 +243,7 @@ static const short yypact[] = {    41,
 -32768,    98,   100,-32768
 };
 
-static const short yypgoto[] = {-32768,
+static short const yypgoto[] = {-32768,
 -32768,    95,    54,    58,    86,-32768,    59,    30,    33,   111,
    -26,   -65,    53,   -17,   -15,-32768,-32768,-32768
 };
@@ -252,7 +252,7 @@ static const short yypgoto[] = {-32768,
 #define  YYLAST   140
 
 
-static const short yytable[] = {    45,
+static short const yytable[] = {    45,
     30,    46,    61,    62,    98,    47,   104,    40,    55,    41,
     42,    45,    45,    46,    46,    28,    40,    48,    41,    42,
     70,    88,    43,    40,    71,    41,    29,    72,    89,   106,
@@ -269,7 +269,7 @@ static const short yytable[] = {    45,
      0,     0,     0,    17,    82,    83,    84,    85,    86,    87
 };
 
-static const short yycheck[] = {    17,
+static short const yycheck[] = {    17,
     40,    17,    29,    30,    70,    12,    72,    26,    14,    28,
     29,    29,    30,    29,    30,    29,    26,    11,    28,    29,
     22,    40,    41,    26,    26,    28,    40,    29,    55,    95,

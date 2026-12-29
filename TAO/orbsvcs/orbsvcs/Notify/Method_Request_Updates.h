@@ -21,7 +21,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 using TAO_Notify_Method_Request_Updates_Base =
-  TAO_Notify_Method_Request_Updates_T<const TAO_Notify_EventTypeSeq,
+  TAO_Notify_Method_Request_Updates_T<TAO_Notify_EventTypeSeq const,
                                       TAO_Notify_Proxy::Ptr,
                                       TAO_Notify_EventTypeSeq const&,
                                       TAO_Notify_Proxy *>;

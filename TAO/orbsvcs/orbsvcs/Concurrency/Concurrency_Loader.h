@@ -24,8 +24,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Concurrency_Serv_Export TAO_Concurrency_Loader : public TAO_Object_Loader
 {
 public:
-  TAO_Concurrency_Loader (const TAO_Concurrency_Loader &) = delete;
-  TAO_Concurrency_Loader &operator = (const TAO_Concurrency_Loader &) = delete;
+  TAO_Concurrency_Loader (TAO_Concurrency_Loader const &) = delete;
+  TAO_Concurrency_Loader &operator = (TAO_Concurrency_Loader const &) = delete;
   TAO_Concurrency_Loader (TAO_Concurrency_Loader &&) = delete;
   TAO_Concurrency_Loader &operator= (TAO_Concurrency_Loader &&) = delete;
   TAO_Concurrency_Loader ();

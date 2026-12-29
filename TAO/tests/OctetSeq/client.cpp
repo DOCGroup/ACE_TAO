@@ -102,11 +102,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG, "Seed value is %d\n", options.seed));
         }
 
-      const int nelements = 64; // @@ TODO
-      const int maxsize = 1024;
+      int const nelements = 64; // @@ TODO
+      int const maxsize = 1024;
       Test::OctetSeq elements[nelements];
 
-      for (int i = 0; i != options.niterations; ++i)
+      for (int i {}; i != options.niterations; ++i)
         {
           CORBA::ULong const r = ACE_OS::rand_r (&options.seed);
           Test::Index const idx = (r % nelements);
@@ -119,7 +119,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   CORBA::ULong const l = r % maxsize;
                   elements[j].length (l);
                   CORBA::Double token {};
-                  for (CORBA::ULong k = 0; k != l; ++k)
+                  for (CORBA::ULong k {}; k != l; ++k)
                     {
                       r = ACE_OS::rand_r (&options.seed);
                       elements[j][k] = (r % 128);

@@ -65,7 +65,7 @@ TAO_Service_Context_Registry::bind (IOP::ServiceId id, TAO_Service_Context_Handl
   value_type const value =
     std::make_pair (key_type (id), data_type (handler));
 
-  std::pair<iterator, bool> result = this->registry_.insert (value);
+  std::pair<iterator, bool> const result = this->registry_.insert (value);
 
   return (result.second ? 0 : 1);
 }

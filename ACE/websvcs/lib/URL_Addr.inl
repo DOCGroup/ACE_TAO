@@ -2,14 +2,14 @@
 #include <memory>
 
 ACE_INLINE
-ACE_URL_Addr::ACE_URL_Addr (const ACE_URL_Addr& address)
+ACE_URL_Addr::ACE_URL_Addr (ACE_URL_Addr const& address)
   :  ACE_Addr (),
      url_ (address.url_ == nullptr ? nullptr : ACE_OS::strdup (address.url_))
 {
 }
 
 ACE_INLINE ACE_URL_Addr&
-ACE_URL_Addr::operator= (const ACE_URL_Addr& address)
+ACE_URL_Addr::operator= (ACE_URL_Addr const& address)
 {
   if (this == std::addressof (address))
     {
@@ -39,7 +39,7 @@ ACE_URL_Addr::hash () const
 }
 
 ACE_INLINE ACE_HTTP_Addr&
-ACE_HTTP_Addr::operator= (const ACE_HTTP_Addr& rhs)
+ACE_HTTP_Addr::operator= (ACE_HTTP_Addr const& rhs)
 {
   if (this == std::addressof (rhs))
     {
@@ -81,7 +81,7 @@ ACE_HTTP_Addr::get_query () const
 }
 
 ACE_INLINE ACE_FTP_Addr&
-ACE_FTP_Addr::operator= (const ACE_FTP_Addr& rhs)
+ACE_FTP_Addr::operator= (ACE_FTP_Addr const& rhs)
 {
   if (this == std::addressof (rhs))
     {
@@ -123,7 +123,7 @@ ACE_FTP_Addr::get_inet_address () const
 }
 
 ACE_INLINE ACE_Mailto_Addr&
-ACE_Mailto_Addr::operator= (const ACE_Mailto_Addr& rhs)
+ACE_Mailto_Addr::operator= (ACE_Mailto_Addr const& rhs)
 {
   if (this == std::addressof (rhs))
     {

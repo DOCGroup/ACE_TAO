@@ -23,12 +23,12 @@
 
 // Some constants used below.
 constexpr CORBA::ULong DEFAULT_LOOP_COUNT = 250;
-const char *DEFAULT_FACTORY_IOR = "ior00";
+char const *DEFAULT_FACTORY_IOR = "ior00";
 constexpr int SMALL_OCTET_SEQ_LENGTH = 16;
 constexpr int LARGE_OCTET_SEQ_LENGTH = 4096;
 constexpr int SMALL_LONG_SEQ_LENGTH = 4;
 constexpr int LARGE_LONG_SEQ_LENGTH = 1024;
-const int NUMBER_OF_TESTS = 10;
+int const NUMBER_OF_TESTS = 10;
 
 /**
  * @class DII_Cubit_Client
@@ -163,7 +163,7 @@ DII_Cubit_Client::DII_Cubit_Client ()
 
 // An array of messages to pass to print_stats, so we can step through
 // this along with op_array_.
-const char *DII_Cubit_Client::stats_messages_[] =
+char const *DII_Cubit_Client::stats_messages_[] =
 {
   "DII cube_short",
   "DII cube_octet",

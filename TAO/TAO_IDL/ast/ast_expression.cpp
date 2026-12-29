@@ -557,7 +557,7 @@ AST_Expression::AST_Expression (std::string sv, ExprType t)
     }
 }
 
-AST_Expression::AST_Expression (const ACE_CDR::Fixed &f)
+AST_Expression::AST_Expression (ACE_CDR::Fixed const &f)
   : pd_ec (EC_none),
     pd_ev (nullptr),
     pd_v1 (nullptr),
@@ -2678,7 +2678,7 @@ AST_Expression::param_holder () const
 // Dump this binary AST_Expression node to the ostream o.
 static void
 dump_binary_expr (ACE_OSTREAM_TYPE &o,
-                  const char *s,
+                  char const *s,
                   AST_Expression *n1,
                   AST_Expression *n2)
 {
@@ -2698,7 +2698,7 @@ dump_binary_expr (ACE_OSTREAM_TYPE &o,
 // Dump this unary AST_Expression node to the ostream o.
 static void
 dump_unary_expr (ACE_OSTREAM_TYPE &o,
-                 const char *s,
+                 char const *s,
                  AST_Expression *e)
 {
   o << s;

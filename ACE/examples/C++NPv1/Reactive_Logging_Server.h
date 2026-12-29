@@ -73,6 +73,9 @@ protected:
     }
     return 0;
   }
+public:
+  Reactive_Logging_Server &operator= (Reactive_Logging_Server const &) = delete;
+  Reactive_Logging_Server &operator= (Reactive_Logging_Server &&) = delete;
 };
 
 #endif /* _REACTIVE_LOGGING_SERVER_H */

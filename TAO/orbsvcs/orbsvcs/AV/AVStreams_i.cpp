@@ -287,7 +287,7 @@ TAO_Negotiator::negotiate (AVStreams::Negotiator_ptr /* remote_negotiator */,
 
 // MMDevice_Map_Hash_Key
 
-const int MMDevice_Map_Hash_Key::hash_maximum_ = 10000;
+int const MMDevice_Map_Hash_Key::hash_maximum_ = 10000;
 
 MMDevice_Map_Hash_Key::MMDevice_Map_Hash_Key ()
 {
@@ -356,7 +356,7 @@ operator < (MMDevice_Map_Hash_Key const &left,
 u_long
 MMDevice_Map_Hash_Key::hash ()  const
 {
-  u_long result = 0;
+  u_long result {};
   try
     {
       result = this->mmdevice_->_hash (this->hash_maximum_);
@@ -380,7 +380,7 @@ TAO_StreamCtrl::TAO_StreamCtrl ()
       this->streamctrl_ = this->_this ();
       char buf [BUFSIZ];
       int result = ACE_OS::hostname (buf, BUFSIZ);
-      unsigned long ipaddr = 0;
+      unsigned long ipaddr {};
       if (result == 0)
       {
         ipaddr = ACE_OS::inet_addr (buf);
@@ -788,7 +788,7 @@ TAO_StreamCtrl::bind_devs (AVStreams::MMDevice_ptr a_party,
                                               the_flows);
             }
 
-          int connect_leaf_success = 0;
+          int connect_leaf_success {};
           try
             {
               // @@: define null interfaces for Atm so that they can be implemented once
@@ -898,7 +898,7 @@ TAO_StreamCtrl::bind (AVStreams::StreamEndPoint_A_ptr sep_a,
   this->sep_a_ = AVStreams::StreamEndPoint_A::_duplicate(sep_a);
   this->sep_b_ = AVStreams::StreamEndPoint_B::_duplicate(sep_b);
 
-  int result = 0;
+  int result {};
   try
     {
       if (CORBA::is_nil (sep_a_.in ()) || CORBA::is_nil (sep_b_.in ()))
@@ -965,7 +965,7 @@ TAO_StreamCtrl::bind (AVStreams::StreamEndPoint_A_ptr sep_a,
           if (result == -1)
             if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG, "TAO_StreamCtrl::bind failed for %s\n", flowname));
         }
-      FlowEndPoint_Map *map_a = nullptr, *map_b = nullptr;
+      FlowEndPoint_Map *map_a {}, *map_b {};
       if (flow_spec.length () == 0)
         {
           map_a = a_fep_map;
@@ -1254,8 +1254,8 @@ TAO_StreamCtrl::modify_QoS (AVStreams::streamQoS &new_qos,
           in_flowspec.length (0);
           out_flowspec.length (0);
 
-          int in_index = 0;
-          int out_index = 0;
+          int in_index {};
+          int out_index {};
 
           AVStreams::flowSpec flowspec;
           if (the_spec.length () == 0)
@@ -2079,7 +2079,7 @@ TAO_StreamEndPoint::request_connection (AVStreams::StreamEndPoint_ptr /*initiato
       ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) TAO_StreamEndPoint::request_connection called\n"));
     }
 
-  int result = 0;
+  int result {};
   try
     {
       AVStreams::streamQoS network_qos;
@@ -2508,7 +2508,7 @@ TAO_StreamEndPoint_A::multiconnect (AVStreams::streamQoS &stream_qos,
   }
   try
     {
-      int result = 0;
+      int result {};
       TAO_AV_QoS qos (stream_qos);
       for (u_int i {};i< flow_spec.length ();i++)
         {
@@ -2726,7 +2726,7 @@ TAO_StreamEndPoint_B::multiconnect (AVStreams::streamQoS &stream_qos,
   }
   try
     {
-      int result = 0;
+      int result {};
       TAO_AV_QoS qos (stream_qos);
       for (u_int i {};i< flow_spec.length ();i++)
         {
@@ -4134,7 +4134,7 @@ TAO_FlowEndPoint::set_protocol_restriction (AVStreams::protocolSpec const &proto
 {
   try
     {
-      u_int i = 0;
+      u_int i {};
       if (TAO_debug_level > 0)
         {
           ORBSVCS_DEBUG ((LM_DEBUG, "%N:%l\n"));
@@ -4301,7 +4301,7 @@ TAO_FlowEndPoint::go_to_listen_i (TAO_FlowSpec_Entry::Role role,
   my_protocol_spec = *temp_protocols;
   int protocol_match = 0;
   CORBA::String_var listen_protocol;
-  u_int i =0;
+  u_int i {};
   for (i=0;i<my_protocol_spec.length ();++i)
     {
       CORBA::String_var my_protocol_string;

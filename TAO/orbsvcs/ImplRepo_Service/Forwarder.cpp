@@ -98,7 +98,7 @@ ImR_DSI_Forwarder::invoke (CORBA::ServerRequest_ptr )
 }
 
 char *
-ImR_DSI_Forwarder::_primary_interface (const PortableServer::ObjectId&,
+ImR_DSI_Forwarder::_primary_interface (PortableServer::ObjectId const&,
                                        PortableServer::POA_ptr)
 {
   return CORBA::string_dup ("IDL:Object:1.0");

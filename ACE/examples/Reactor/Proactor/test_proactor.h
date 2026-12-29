@@ -26,7 +26,7 @@ public:
 protected:
   // These methods are called by the framework
 
-  void handle_read_stream (const ACE_Asynch_Read_Stream::Result &result) override;
+  void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result) override;
   // This is called when asynchronous <read> operation from the socket
   // complete.
 

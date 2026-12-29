@@ -100,7 +100,7 @@ int TestTask::svc ()
 
     // Create an object
     Hello servant(orb_.in ());
-    PortableServer::ObjectId_var oid = poa->activate_object(std::addressof (servant));
+    PortableServer::ObjectId_var const oid = poa->activate_object (std::addressof (servant));
     obj = poa->id_to_reference (oid.in ());
     root->rebind (name, obj.in ());
 

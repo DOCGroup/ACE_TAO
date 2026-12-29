@@ -17,6 +17,8 @@ ACE_Time_Value ping_end (0,0);
 class SharedIntfCB : public POA_Test_Idl::AMI_SharedIntfHandler
 {
 public:
+  SharedIntfCB& operator= (SharedIntfCB const&) = delete;
+  SharedIntfCB& operator= (SharedIntfCB&&) = delete;
   void ping () override
   {
     ACE_DEBUG ((LM_DEBUG, "ping returned\n"));

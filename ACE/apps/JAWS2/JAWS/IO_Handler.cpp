@@ -371,7 +371,7 @@ JAWS_Asynch_Handler::dispatch_handler ()
 }
 
 void
-JAWS_Asynch_Handler::handle_read_stream (const ACE_Asynch_Read_Stream::Result
+JAWS_Asynch_Handler::handle_read_stream (ACE_Asynch_Read_Stream::Result const
                                          &result)
 {
   JAWS_TRACE ("JAWS_Asynch_Handler::handle_read_stream");
@@ -383,7 +383,7 @@ JAWS_Asynch_Handler::handle_read_stream (const ACE_Asynch_Read_Stream::Result
       // This callback is for io->receive_file()
       JAWS_TRACE ("JAWS_Asynch_Handler::handle_read_stream (recv_file)");
 
-      int code = 0;
+      int code {};
       if (result.success () && result.bytes_transferred () != 0)
         {
           if (result.message_block ().length ()
@@ -443,7 +443,7 @@ JAWS_Asynch_Handler::handle_read_stream (const ACE_Asynch_Read_Stream::Result
 }
 
 void
-JAWS_Asynch_Handler::handle_write_stream (const ACE_Asynch_Write_Stream::Result
+JAWS_Asynch_Handler::handle_write_stream (ACE_Asynch_Write_Stream::Result const
                                           &result)
 {
   this->dispatch_handler ();
@@ -461,8 +461,7 @@ JAWS_Asynch_Handler::handle_write_stream (const ACE_Asynch_Write_Stream::Result
 }
 
 void
-JAWS_Asynch_Handler::handle_transmit_file (const
-                                           ACE_Asynch_Transmit_File::Result
+JAWS_Asynch_Handler::handle_transmit_file (ACE_Asynch_Transmit_File::Result const
                                            &result)
 {
   this->dispatch_handler ();

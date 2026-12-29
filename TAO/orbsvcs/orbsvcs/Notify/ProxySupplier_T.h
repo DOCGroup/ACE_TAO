@@ -27,6 +27,8 @@ template <class SERVANT_TYPE>
 class TAO_Notify_ProxySupplier_T : public virtual TAO_Notify_Proxy_T <SERVANT_TYPE>, public virtual TAO_Notify_ProxySupplier
 {
 public:
+  TAO_Notify_ProxySupplier_T &operator= (TAO_Notify_ProxySupplier_T const &) = delete;
+  TAO_Notify_ProxySupplier_T &operator= (TAO_Notify_ProxySupplier_T &&) = delete;
   TAO_Notify_ProxySupplier_T ();
   virtual ~TAO_Notify_ProxySupplier_T ();
 

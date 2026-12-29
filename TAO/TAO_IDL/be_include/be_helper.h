@@ -61,12 +61,12 @@ struct TAO_UNINDENT
   bool const do_now_;
 };
 
-extern const TAO_NL be_nl;
-extern const TAO_NL_2 be_nl_2;
-extern const TAO_INDENT be_idt;
-extern const TAO_INDENT be_idt_nl;
-extern const TAO_UNINDENT be_uidt;
-extern const TAO_UNINDENT be_uidt_nl;
+extern TAO_NL const be_nl;
+extern TAO_NL_2 const be_nl_2;
+extern TAO_INDENT const be_idt;
+extern TAO_INDENT const be_idt_nl;
+extern TAO_UNINDENT const be_uidt;
+extern TAO_UNINDENT const be_uidt_nl;
 
 // A structure to inform TAO_OutStream's << operator to
 // conditionally output a newline and some form of "ACE_CHECK".
@@ -194,12 +194,12 @@ public:
   TAO_OutStream &operator<< (char const *str);
   TAO_OutStream &operator<< (char ch);
   TAO_OutStream &operator<< (std::string const &str);
-  TAO_OutStream &operator<< (const ACE_CDR::UShort num);
-  TAO_OutStream &operator<< (const ACE_CDR::Short num);
-  TAO_OutStream &operator<< (const ACE_CDR::ULong num);
-  TAO_OutStream &operator<< (const ACE_CDR::Long num);
-  TAO_OutStream &operator<< (const ACE_CDR::ULongLong num);
-  TAO_OutStream &operator<< (const ACE_CDR::LongLong num);
+  TAO_OutStream &operator<< (ACE_CDR::UShort const num);
+  TAO_OutStream &operator<< (ACE_CDR::Short const num);
+  TAO_OutStream &operator<< (ACE_CDR::ULong const num);
+  TAO_OutStream &operator<< (ACE_CDR::Long const num);
+  TAO_OutStream &operator<< (ACE_CDR::ULongLong const num);
+  TAO_OutStream &operator<< (ACE_CDR::LongLong const num);
 
   /// @}
 

@@ -1,5 +1,6 @@
 // Pagefile_Memory_Pool.cpp
 #include "ace/Pagefile_Memory_Pool.h"
+#include <iterator>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/Pagefile_Memory_Pool.inl"
@@ -71,9 +72,7 @@ ACE_Pagefile_Memory_Pool::ACE_Pagefile_Memory_Pool (ACE_TCHAR const *backing_sto
     // the user didn't supply one...
     backing_store_name = ACE_DEFAULT_PAGEFILE_POOL_NAME;
 
-  ACE_OS::strsncpy (this->backing_store_name_,
-                    backing_store_name,
-                    (sizeof this->backing_store_name_ / sizeof (ACE_TCHAR)));
+  ACE_OS::strsncpy (this->backing_store_name_, backing_store_name, (std::size (this->backing_store_name_)));
 
   if (update_backing_store_name
       && ACE_OS::strlen (this->backing_store_name_) < sizeof this->backing_store_name_)
@@ -97,7 +96,7 @@ ACE_Pagefile_Memory_Pool::acquire (size_t nbytes,
       > this->local_cb_.sh_.mapped_size_
       || this->shared_cb_->sh_.free_size_ < rounded_bytes)
     {
-      size_t append = 0;
+      size_t append {};
       if (rounded_bytes > this->shared_cb_->sh_.free_size_)
         {
           append = rounded_bytes - this->shared_cb_->sh_.free_size_;
@@ -181,7 +180,7 @@ ACE_Pagefile_Memory_Pool::remap (void *addr)
     }
 
   // We can solve the problem by committing additional chunks.
-  int first_time = 0;
+  int first_time {};
   return this->map (first_time);
 }
 

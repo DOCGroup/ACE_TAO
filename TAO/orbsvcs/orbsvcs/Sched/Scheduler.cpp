@@ -18,7 +18,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 
-const ACE_Scheduler::mode_t ACE_Scheduler::CURRENT_MODE = 0xFFFFFFFF;
+ACE_Scheduler::mode_t const ACE_Scheduler::CURRENT_MODE = 0xFFFFFFFF;
 
 ACE_Scheduler *ACE_Scheduler::instance_ = nullptr;
 
@@ -30,7 +30,7 @@ ACE_Scheduler *ACE_Scheduler::instance_ = nullptr;
 ///////////////////////////////////////////////////////////////////////////////
 
 void
-ACE_Scheduler::output (FILE *file, const status_t status)
+ACE_Scheduler::output (FILE *file, status_t const status)
 {
   switch (status)
   {

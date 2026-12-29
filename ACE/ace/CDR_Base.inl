@@ -54,7 +54,7 @@ ACE_CDR::swap_2 (char const *orig, char* target)
     bswap_16 (*reinterpret_cast<uint16_t const *> (orig));
 #elif defined(ACE_HAS_INTEL_ASSEMBLY)
   unsigned short a =
-    *reinterpret_cast<const unsigned short*> (orig);
+    *reinterpret_cast<unsigned short const*> (orig);
   asm( "rolw $8, %0" : "=r" (a) : "0" (a) );
   *reinterpret_cast<unsigned short*> (target) = a;
 #elif defined (ACE_HAS_PENTIUM) \
@@ -130,7 +130,7 @@ ACE_CDR::swap_8 (char const *orig, char* target)
 #elif (defined (__amd64__) || defined (__x86_64__)) && defined(__GNUG__) \
     && !defined(ACE_LACKS_INLINE_ASSEMBLY)
   unsigned long x =
-    * reinterpret_cast<const unsigned long*> (orig);
+    * reinterpret_cast<unsigned long const*> (orig);
   asm ("bswapq %1" : "=r" (x) : "0" (x));
   *reinterpret_cast<unsigned long*> (target) = x;
 #elif defined(ACE_HAS_PENTIUM) && defined(__GNUG__) \
@@ -154,7 +154,7 @@ ACE_CDR::swap_8 (char const *orig, char* target)
   __asm mov [edx], ebx;
 #elif ACE_SIZEOF_LONG == 8
   // 64 bit architecture.
-  unsigned long x = * reinterpret_cast<const unsigned long*> (orig);
+  unsigned long x = * reinterpret_cast<unsigned long const*> (orig);
   unsigned long x84 = (x & 0x000000ff000000ffUL) << 24;
   unsigned long x73 = (x & 0x0000ff000000ff00UL) << 8;
   unsigned long x62 = (x & 0x00ff000000ff0000UL) >> 8;
@@ -254,7 +254,7 @@ ACE_CDR::Fixed::sign () const
 ACE_INLINE ACE_CDR::Octet
 ACE_CDR::Fixed::digit (int n) const
 {
-  const Octet x = this->value_[15 - (n + 1) / 2];
+  Octet const x = this->value_[15 - (n + 1) / 2];
   return (n % 2) ? x & 0xf : (x >> 4);
 }
 
@@ -283,28 +283,28 @@ ACE_CDR::Fixed::Proxy::operator= (Octet val)
 ACE_INLINE ACE_CDR::Fixed::Proxy &
 ACE_CDR::Fixed::Proxy::operator+= (int rhs)
 {
-  const Octet val = static_cast<Octet> (*this + rhs);
+  Octet const val = static_cast<Octet> (*this + rhs);
   return *this = val;
 }
 
 ACE_INLINE ACE_CDR::Fixed::Proxy &
 ACE_CDR::Fixed::Proxy::operator-= (int rhs)
 {
-  const Octet val = static_cast<Octet> (*this - rhs);
+  Octet const val = static_cast<Octet> (*this - rhs);
   return *this = val;
 }
 
 ACE_INLINE ACE_CDR::Fixed::Proxy &
 ACE_CDR::Fixed::Proxy::operator++ ()
 {
-  const Octet val = static_cast<Octet> (*this) + 1;
+  Octet const val = static_cast<Octet> (*this) + 1;
   return *this = val;
 }
 
 ACE_INLINE ACE_CDR::Fixed::Proxy &
 ACE_CDR::Fixed::Proxy::operator-- ()
 {
-  const Octet val = static_cast<Octet>(*this) - 1;
+  Octet const val = static_cast<Octet>(*this) - 1;
   return *this = val;
 }
 
@@ -369,7 +369,7 @@ ACE_CDR::Fixed::Iterator::operator++ ()
 ACE_INLINE ACE_CDR::Fixed::Iterator
 ACE_CDR::Fixed::Iterator::operator++ (int)
 {
-  const Iterator cpy (*this);
+  Iterator const cpy (*this);
   ++this->digit_;
   return cpy;
 }
@@ -384,7 +384,7 @@ ACE_CDR::Fixed::Iterator::operator-- ()
 ACE_INLINE ACE_CDR::Fixed::Iterator
 ACE_CDR::Fixed::Iterator::operator-- (int)
 {
-  const Iterator cpy (*this);
+  Iterator const cpy (*this);
   --this->digit_;
   return cpy;
 }
@@ -408,7 +408,7 @@ ACE_CDR::Fixed::ConstIterator::ConstIterator (Fixed const *outer, int digit)
 ACE_INLINE ACE_CDR::Octet
 ACE_CDR::Fixed::ConstIterator::operator* ()
 {
-  const Octet storage = this->storage (this->outer_);
+  Octet const storage = this->storage (this->outer_);
   return this->high_nibble () ? storage >> 4 : (storage & 0xf);
 }
 
@@ -429,7 +429,7 @@ ACE_CDR::Fixed::ConstIterator::operator++ ()
 ACE_INLINE ACE_CDR::Fixed::ConstIterator
 ACE_CDR::Fixed::ConstIterator::operator++ (int)
 {
-  const ConstIterator cpy (*this);
+  ConstIterator const cpy (*this);
   ++this->digit_;
   return cpy;
 }
@@ -444,7 +444,7 @@ ACE_CDR::Fixed::ConstIterator::operator-- ()
 ACE_INLINE ACE_CDR::Fixed::ConstIterator
 ACE_CDR::Fixed::ConstIterator::operator-- (int)
 {
-  const ConstIterator cpy (*this);
+  ConstIterator const cpy (*this);
   --this->digit_;
   return cpy;
 }
@@ -500,7 +500,7 @@ ACE_CDR::Fixed::cend () const
 ACE_INLINE ACE_CDR::Fixed
 ACE_CDR::Fixed::operator++ (int)
 {
-  const Fixed cpy (*this);
+  Fixed const cpy (*this);
   ++*this;
   return cpy;
 }
@@ -508,7 +508,7 @@ ACE_CDR::Fixed::operator++ (int)
 ACE_INLINE ACE_CDR::Fixed
 ACE_CDR::Fixed::operator-- (int)
 {
-  const Fixed cpy (*this);
+  Fixed const cpy (*this);
   --*this;
   return cpy;
 }

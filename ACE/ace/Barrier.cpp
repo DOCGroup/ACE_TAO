@@ -88,7 +88,7 @@ ACE_Barrier::wait ()
       return -1;
     }
 
-  int retval = 0;
+  int retval {};
 
   if (sbp->running_threads_ == 1)
     {

@@ -40,7 +40,7 @@ public:
   /// down the connection.
   int handle_destroy () override;
 
-  void flowname (const char*);
+  void flowname (char const*);
 
 private:
   /// Keeping a count of the incoming frames.
@@ -65,6 +65,8 @@ private:
 class Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 {
 public:
+  Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint const &) = delete;
+  Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint &&) = delete;
   // Create a receiver application callback.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;

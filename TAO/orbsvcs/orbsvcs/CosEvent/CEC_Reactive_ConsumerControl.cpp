@@ -193,7 +193,7 @@ TAO_CEC_Reactive_ConsumerControl::handle_timeout (
     {
       // Query the state of the Current object *before* we initiate
       // the iteration...
-      CORBA::PolicyTypeSeq types;
+      CORBA::PolicyTypeSeq const types;
       CORBA::PolicyList_var policies =
         this->policy_current_->get_policy_overrides (types);
 

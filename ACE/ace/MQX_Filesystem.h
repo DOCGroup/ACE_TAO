@@ -82,7 +82,7 @@ public:
   int open (char const *path, int mode);
   int close (int fd);
   size_t read (int fd, unsigned char *buffer, size_t size);
-  size_t write (int fd, const unsigned char *buffer, size_t size);
+  size_t write (int fd, unsigned char const *buffer, size_t size);
   long lseek (int fd, long offset, int whence);
   ///@}
 

@@ -28,6 +28,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Notify_MC_Ext_Export TAO_MC_Notify_Service: public TAO_CosNotify_Service
 {
 public:
+  TAO_MC_Notify_Service& operator= (TAO_MC_Notify_Service const&) = delete;
+  TAO_MC_Notify_Service& operator= (TAO_MC_Notify_Service&&) = delete;
   ~TAO_MC_Notify_Service () override;
 
 protected:

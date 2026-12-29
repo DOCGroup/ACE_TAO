@@ -144,7 +144,7 @@ TAO_UIPMC_Connection_Handler::open (void*)
 
   if (protocol_properties.hop_limit_ >= 0)
     {
-      int result = 0;
+      int result {};
 #if defined (ACE_HAS_IPV6)
       if (this->local_addr_.get_type () == AF_INET6)
         {
@@ -193,7 +193,7 @@ TAO_UIPMC_Connection_Handler::open (void*)
         }
     }
 
-  int result = 0;
+  int result {};
 #if defined (ACE_HAS_IPV6)
   if (this->local_addr_.get_type () == AF_INET6)
     {
@@ -437,7 +437,7 @@ TAO_UIPMC_Connection_Handler::set_tos (int tos)
   // then dscp is only applicable to client socket.
   if (tos != this->dscp_codepoint_)
     {
-      int result = 0;
+      int result {};
 #if defined (ACE_HAS_IPV6)
       ACE_INET_Addr local_addr;
       if (this->peer ().get_local_addr (local_addr) == -1)

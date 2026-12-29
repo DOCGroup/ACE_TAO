@@ -1,4 +1,5 @@
 #include "tao/MCAST_Parser.h"
+#include <iterator>
 #include <cstdlib>
 
 #if (TAO_HAS_MCAST_PARSER == 1)
@@ -20,7 +21,7 @@
 #include "tao/MCAST_Parser.inl"
 #endif /* __ACE_INLINE__ */
 
-static const char mcast_prefix[] = "mcast:";
+static char const mcast_prefix[] = "mcast:";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -134,7 +135,7 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
       if (TAO_debug_level > 0)
         {
           ACE_TCHAR addr[64] {};
-          my_addr.addr_to_string (addr, sizeof(addr));
+          my_addr.addr_to_string (addr, std::size (addr));
           TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT("TAO (%P|%t) - MCAST_Parser: acceptor local address %s.\n"),
                       addr));
@@ -416,7 +417,7 @@ TAO_MCAST_Parser::assign_to_variables (char const * mcast_name)
 #if defined (ACE_HAS_IPV6)
       const char default_addr[] = ACE_DEFAULT_MULTICASTV6_ADDR;
 #else /* ACE_HAS_IPV6 */
-      const char default_addr[] = ACE_DEFAULT_MULTICAST_ADDR;
+      char const default_addr[] = ACE_DEFAULT_MULTICAST_ADDR;
 #endif  /* !ACE_HAS_IPV6 */
       this->mcast_address_ = default_addr;
     }

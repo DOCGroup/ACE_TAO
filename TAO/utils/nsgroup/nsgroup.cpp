@@ -9,11 +9,11 @@
 bool
 show_help (int argc, ACE_TCHAR *argv[])
 {
-  static const ACE_TCHAR options[] = ACE_TEXT("h");
+  static ACE_TCHAR const options[] = ACE_TEXT("h");
   static constexpr int skip_args = 1;
-  static const int report_errors {};
+  static int const report_errors {};
   static constexpr int ordering = ACE_Get_Opt::RETURN_IN_ORDER;
-  static const int long_only {};
+  static int const long_only {};
   // Not enough arguments indicates help is required
   if (argc < 2)
     {
@@ -133,7 +133,7 @@ NSGROUP::NSGROUP (int argc, ACE_TCHAR **argv)
 int
 NSGROUP::start_orb ()
 {
-  const int RC_SUCCESS {};
+  int const RC_SUCCESS {};
   constexpr int RC_ERROR = -1;
 
   try
@@ -195,7 +195,7 @@ NSGROUP::start_orb ()
     //
     //////////////////////////////////////////////////////////////////////////
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (ACE_TEXT ("\nException raised initialising ORB\n"));
     return RC_ERROR;
@@ -287,11 +287,11 @@ NSGROUP::parse_command_line ()
   }
   #endif
 
-  static const ACE_TCHAR options[] = ACE_TEXT("g:p:t:l:i:n:h");
+  static ACE_TCHAR const options[] = ACE_TEXT("g:p:t:l:i:n:h");
   static constexpr int skip_args = 1;
-  static const int report_errors {};
+  static int const report_errors {};
   static constexpr int ordering = ACE_Get_Opt::PERMUTE_ARGS;
-  static const int long_only     = 1;
+  static int const long_only     = 1;
 
   ACE_Get_Opt get_opts (
     this->argc_,
@@ -447,7 +447,7 @@ NSGROUP::parse_command_line ()
 int
 NSGROUP::show_usage ()
 {
-  const int RC_SUCCESS {};
+  int const RC_SUCCESS {};
 
   ACE_DEBUG ((LM_INFO,
     ACE_TEXT ("Usage:\n")
@@ -471,7 +471,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   constexpr int RC_ERROR = -1;
-  const int RC_SUCCESS {};
+  int const RC_SUCCESS {};
   int rc = RC_ERROR;
 
   try
