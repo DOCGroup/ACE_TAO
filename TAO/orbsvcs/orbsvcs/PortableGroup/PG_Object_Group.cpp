@@ -907,10 +907,15 @@ TAO::PG_Object_Group::set_name (char const * group_name)
   group_name_ = CORBA::string_dup (group_name);
 }
 
-char const *
+std::optional<std::string>
 TAO::PG_Object_Group::get_name ()
 {
-  return group_name_;
+  if (this->group_name_ == nullptr)
+    {
+      return std::nullopt;
+    }
+
+  return std::string (this->group_name_);
 }
 
 void
