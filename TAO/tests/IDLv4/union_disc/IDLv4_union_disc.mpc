@@ -1,6 +1,10 @@
 project: taoexe {
+  exename = union_disc
   idlflags += --idl-version 4
   IDL_Files {
     test.idl
+  }
+  Source_Files {
+    main.cpp
   }
 }
