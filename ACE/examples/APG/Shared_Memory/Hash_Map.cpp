@@ -121,7 +121,7 @@ int addRecords(HASH_MAP *map, ALLOCATOR *shmem_allocator)
   char buf[32];
   int const mapLength = static_cast<int> (map->current_size ());
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Map has %B entries; adding 20 more\n"),
+              ACE_TEXT ("Map has %d entries; adding 20 more\n"),
               mapLength));
 
   for (int i = mapLength ; i < mapLength + 20; ++i)
@@ -165,7 +165,7 @@ int handle_child ()
   HASH_MAP *map = smap (shmem_allocator);
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) Map has %B entries\n"),
+              ACE_TEXT ("(%P|%t) Map has %d entries\n"),
               map->current_size ()));
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("In child, map is located at %@\n"),
@@ -205,7 +205,7 @@ int handle_parent (ACE_TCHAR *cmdLine)
   {
     ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, coordMutex, -1);
     ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P|%t) Map has %B entries\n"),
+                ACE_TEXT ("(%P|%t) Map has %d entries\n"),
                 map->current_size ()));
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("In parent, map is located at %@\n"),

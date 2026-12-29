@@ -115,10 +115,14 @@ print_results (int how, ExpectedValues expected, ExpectedValues actuals)
     (how == ThreadFlagsTest::BOTH) ? "BOTH" :
     "unk?";
 
-  ACE_DEBUG ((LM_DEBUG, "  %C: expected {%Ld,%Ld,%Ld} got {%Ld,%Ld,%Ld}",
+  ACE_DEBUG ((LM_DEBUG, "  %C: expected {%Lx,%Lx,%Lx} got {%Lx,%Lx,%Lx}",
               op,
-              expected.flags, expected.scope, expected.sched,
-              actuals.flags, actuals.scope, actuals.sched));
+              static_cast<unsigned long> (expected.flags),
+              static_cast<unsigned long> (expected.scope),
+              static_cast<unsigned long> (expected.sched),
+              static_cast<unsigned long> (actuals.flags),
+              static_cast<unsigned long> (actuals.scope),
+              static_cast<unsigned long> (actuals.sched)));
 }
 
 int

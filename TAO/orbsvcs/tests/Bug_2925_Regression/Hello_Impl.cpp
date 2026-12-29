@@ -68,7 +68,7 @@ MessageLog::report_statistics ()
       if (this->rcvd_[i] == 0)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("\nLOST message <<< %B >>>"),
+                      ACE_TEXT ("\nLOST message <<< %d >>>"),
                       i));
         }
     }

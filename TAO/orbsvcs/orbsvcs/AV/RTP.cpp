@@ -793,7 +793,7 @@ TAO_AV_RTP_Flow_Factory::match_protocol (char const *flow_string)
 {
   if (ACE_OS::strncasecmp (flow_string,"RTP",3) == 0)
     {
-      return true;
+      return 1;
     }
   return 0;
 }

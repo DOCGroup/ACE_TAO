@@ -21,7 +21,7 @@ Performance_Test_Options::count () const
       if (performance_test_options.thr_work_count[i] != 0)
         {
           //          if (performance_test_options.verbose ())
-            ACE_DEBUG ((LM_DEBUG, "count[%B] = %B\n", i, performance_test_options.thr_work_count[i]));
+            ACE_DEBUG ((LM_DEBUG, "count[%d] = %d\n", i, performance_test_options.thr_work_count[i]));
           total += performance_test_options.thr_work_count[i];
         }
     }

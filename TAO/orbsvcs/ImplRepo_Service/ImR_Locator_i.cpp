@@ -806,11 +806,11 @@ ImR_Locator_i::add_or_update_server
                       ));
 
       for (CORBA::ULong i {}; i < options.environment.length (); ++i)
-    {
+        {
           ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("Environment variable <%C>=<%C>\n"),
                           options.environment[i].name.in (),
                           options.environment[i].value.in ()));
-    }
+        }
     }
 
   _tao_rh->add_or_update_server ();

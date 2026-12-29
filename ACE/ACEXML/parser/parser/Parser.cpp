@@ -873,7 +873,7 @@ ACEXML_Parser::parse_content (ACEXML_Char const *startname,
   size_t cdata_length {};
 
   // Parse element contents.
-  while (1)
+  while (true)
     {
       ACEXML_Char ch = this->get ();
       switch (ch)

@@ -38,12 +38,14 @@ Life_Cycle_Service_i::create_object (CosLifeCycle::Key const & factory_key,
       Criteria_Evaluator criteria_Evaluator(the_criteria);
 
       if (this->debug_level_ >= 2)
-      {
-        ORBSVCS_DEBUG ((LM_DEBUG, "Life_Cycle_Service_i:create_object: new evaluator.\n"));
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG, "Life_Cycle_Service_i:create_object: new evaluator.\n"));
+        }
 
       if (this->debug_level_ >= 2)
-        ORBSVCS_DEBUG ((LM_DEBUG, "Life_Cycle_Service_i:create_object: getFilter will be called.\n"));
-      }
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG, "Life_Cycle_Service_i:create_object: getFilter will be called.\n"));
+        }
 
       char * filter = criteria_Evaluator.getFilter ();
 

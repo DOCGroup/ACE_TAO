@@ -9,7 +9,7 @@ static volatile bool bShutdown = false;
 static void shutdown_func (int)
 {
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%P|%t) Shutdown requested\n")));
-  bShutdown = 1;
+  bShutdown = true;
 }
 #endif
 

@@ -138,7 +138,7 @@ private:
 
 private:
   /// Several flags to control the kind of object created.
-  bool dispatching_;
+  int dispatching_;
   int pulling_strategy_;
   int consumer_collection_;
   int supplier_collection_;
@@ -160,8 +160,8 @@ private:
   std::string orbid_;
 
   /// The consumer and supplier control policies.
-  bool consumer_control_;
-  bool supplier_control_;
+  int consumer_control_;
+  int supplier_control_;
 
   /// The consumer and supplier control periods in usecs
   int consumer_control_period_;

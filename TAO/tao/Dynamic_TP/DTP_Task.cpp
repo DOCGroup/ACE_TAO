@@ -332,7 +332,7 @@ TAO_DTP_Task::svc ()
                   TAOLIB_DEBUG ((LM_DEBUG,
                               ACE_TEXT ("TAO (%P|%t) - DTP_Task::svc() ")
                               ACE_TEXT ("Decrementing busy_threads_. ")
-                              ACE_TEXT ("Busy thread count:%B\n"),
+                              ACE_TEXT ("Busy thread count:%Lu\n"),
                               this->busy_threads_.load()));
                 }
 
@@ -374,7 +374,7 @@ TAO_DTP_Task::svc ()
                   TAOLIB_DEBUG ((LM_DEBUG,
                               ACE_TEXT ("TAO (%P|%t) - DTP_Task::svc() ")
                               ACE_TEXT ("Incrementing busy_threads_. ")
-                              ACE_TEXT ("Busy thread count:%B\n"),
+                              ACE_TEXT ("Busy thread count:%Lu\n"),
                               this->busy_threads_.load ()));
                 }
             }
