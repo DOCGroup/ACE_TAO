@@ -23,28 +23,30 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'k':
-        options.ior = get_opts.opt_arg ();
-        break;
-      case 'n' :
-        options.number_of_oneways = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
-      case 'c' :
-        options.number_of_client_tasks = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior>"
-                           "-n <number of oneways>"
-                           "-c <number of client tasks>"
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+    {
+      switch (c)
+        {
+        case 'k':
+          options.ior = get_opts.opt_arg ();
+          break;
+        case 'n' :
+          options.number_of_oneways = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
+        case 'c' :
+          options.number_of_client_tasks = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-k <ior>"
+                             "-n <number of oneways>"
+                             "-c <number of client tasks>"
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -150,7 +152,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_DEBUG ((LM_DEBUG, "(%P|%t) Found not connected transport with a queue\n"));
           }
 
-      if (server_task.activate (THR_NEW_LWP | THR_JOINABLE, 2,1) == -1)
+      if (server_task.activate (THR_NEW_LWP | THR_JOINABLE, 2, true) == -1)
         {
           ACE_ERROR ((LM_ERROR, "Error activating server task\n"));
         }

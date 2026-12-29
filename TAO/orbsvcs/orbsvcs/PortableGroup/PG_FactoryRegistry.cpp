@@ -79,7 +79,7 @@ int TAO::PG_FactoryRegistry::parse_args (int argc, ACE_TCHAR *argv[])
       }
       case 'q':
       {
-        this->quit_on_idle_ = 1;
+        this->quit_on_idle_ = true;
         break;
       }
 
@@ -123,10 +123,10 @@ int TAO::PG_FactoryRegistry::idle (int &result)
     }
     else
     {
-      quit = 1;
+      quit = true;
     }
   }
-  return quit;
+  return quit ? 1 : 0;
 }
 
 int TAO::PG_FactoryRegistry::fini ()
@@ -261,7 +261,7 @@ int TAO::PG_FactoryRegistry::init (CORBA::ORB_ptr orb)
   typedef sequence<FactoryInfo> FactoryInfos;
 */
 
-TAO::PG_FactoryRegistry::RoleInfo::RoleInfo(size_t estimated_number_entries)
+TAO::PG_FactoryRegistry::RoleInfo::RoleInfo (size_t const estimated_number_entries)
   : infos_ (static_cast<CORBA::ULong> (estimated_number_entries))
 {
 }
@@ -303,7 +303,7 @@ void TAO::PG_FactoryRegistry::register_factory (
   CORBA::ULong const length = infos.length();
   for (CORBA::ULong nInfo = 0u; nInfo < length; ++nInfo)
     {
-      PortableGroup::FactoryInfo & info = infos[nInfo];
+      PortableGroup::FactoryInfo const &info = infos[nInfo];
       if (info.the_location == factory_info.the_location)
         {
           ORBSVCS_ERROR(( LM_ERROR,
@@ -342,14 +342,14 @@ void TAO::PG_FactoryRegistry::unregister_factory (char const *role, PortableGrou
   if (this->registry_.find(role, role_info) == 0)
   {
     PortableGroup::FactoryInfos & infos = role_info->infos_;
-    int found {};
+    bool found {};
     CORBA::ULong const length = infos.length();
     for (CORBA::ULong nInfo = 0u; !found && nInfo < length; ++nInfo)
     {
-      PortableGroup::FactoryInfo & info = infos[nInfo];
+      PortableGroup::FactoryInfo const &info = infos[nInfo];
       if (info.the_location == location)
       {
-        found = 1;
+        found = true;
 
         ORBSVCS_ERROR(( LM_INFO,
           "%s: Unregistering  factory %s@%s\n",
@@ -476,18 +476,18 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Loc
        it != this->registry_.end();
        ++it)
   {
-    RegistryType_Entry & entry = *it;
-    ACE_CString & role = entry.ext_id_;
+    RegistryType_Entry const &entry = *it;
+    ACE_CString const &role = entry.ext_id_;
     RoleInfo * role_info =  entry.int_id_;
 
     PortableGroup::FactoryInfos & infos = role_info->infos_;
     // ORBSVCS_ERROR((LM_INFO,  "unregister_factory_by_location: Checking role %s\n", role.c_str()  ));
 
-    int found {};
+    bool found {};
     CORBA::ULong const length = infos.length();
     for (CORBA::ULong nInfo = 0u; !found && nInfo < length; ++nInfo)
     {
-      PortableGroup::FactoryInfo & info = infos[nInfo];
+      PortableGroup::FactoryInfo const &info = infos[nInfo];
       if (info.the_location == location)
       {
         ORBSVCS_ERROR((LM_INFO,
@@ -497,7 +497,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Loc
           role.c_str(),
           static_cast<char const *> (location[0].id)
           ));
-        found = 1;
+        found = true;
         if (length > 1)
         {
           while (nInfo + 1 < length)
@@ -619,19 +619,19 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Loc
        it != this->registry_.end();
        ++it)
   {
-    RegistryType_Entry & entry = *it;
+    RegistryType_Entry const &entry = *it;
     RoleInfo * role_info = entry.int_id_;
 
-    PortableGroup::FactoryInfos & found_infos = role_info->infos_;
+    PortableGroup::FactoryInfos const &found_infos = role_info->infos_;
     // iterate through the entry for this type
-    int found {};
+    bool found {};
     CORBA::ULong const length = found_infos.length();
     for (CORBA::ULong nInfo = 0u; !found && nInfo < length; ++nInfo)
     {
-      PortableGroup::FactoryInfo & info = found_infos[nInfo];
+      PortableGroup::FactoryInfo const &info = found_infos[nInfo];
       if (info.the_location == location)
       {
-        found = 1;
+        found = true;
         result_length += 1;
         result->length (static_cast<CORBA::ULong> (result_length));
         (*result)[static_cast<CORBA::ULong> (result_length-1u)] = info;

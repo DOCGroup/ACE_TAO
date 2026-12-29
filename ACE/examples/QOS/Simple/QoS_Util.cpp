@@ -57,8 +57,8 @@ QoS_Util::parse_args ()
           else
             {
               ACE_DEBUG ((LM_DEBUG,
-                          "Unknown protocol specified\n"
-                          "UDP assumed\n"));
+                              "Unknown protocol specified\n"
+                              "UDP assumed\n"));
             }
         break;
       case 'P': // sender source port.
@@ -67,17 +67,17 @@ QoS_Util::parse_args ()
       case 'h':  // display help for different options.
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s"
-                           " [-m host:port] QoS multicast session address"
-                           " Overrides the receiver address specified in the -n option"
-                           " [-n host:port] Use for a unicast sender. "
-                           " Follow by receiver addr"
-                           " [-p tcp|udp] specify protocol to be used"
-                           " [-P port] source sender port"
-                           " [-h] <help>"
-                           "\n",
-                           argv_ [0]),
-                          -1);
+                             "usage:  %s"
+                             " [-m host:port] QoS multicast session address"
+                             " Overrides the receiver address specified in the -n option"
+                             " [-n host:port] Use for a unicast sender. "
+                             " Follow by receiver addr"
+                             " [-p tcp|udp] specify protocol to be used"
+                             " [-P port] source sender port"
+                             " [-h] <help>"
+                             "\n",
+                             argv_ [0]),
+                            -1);
       }
 
   // If multicast address is specified then ignore the unicast sender
@@ -116,7 +116,7 @@ QoS_Util::protocol () const
   return this->protocol_;
 }
 
-int
+bool
 QoS_Util::multicast_flag () const
 {
   return this->multicast_flag_;

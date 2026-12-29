@@ -50,8 +50,10 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   initial += ACE_OS::gettimeofday ();
   timer.schedule (&cb, &arg, initial, repeat);
 
-  while (1)      // Don't let the main thread exit.
-    ACE_OS::sleep (2);
+  while (true)   // Don't let the main thread exit.
+    {
+      ACE_OS::sleep (2);
+    }
   ACE_NOTREACHED (return 0);     // Not reached.
 }
 // Listing 2

@@ -22,7 +22,7 @@ public:
 
   void orb(CORBA::ORB_ptr orb);
 
-  int open(void*) override;
+  int open(void* = nullptr) override;
   int svc() override;
   int close(u_long) override;
 

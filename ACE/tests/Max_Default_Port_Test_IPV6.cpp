@@ -168,11 +168,12 @@ run_main (int argc, ACE_TCHAR *argv[])
 #if defined (ACE_HAS_THREADS)
 
       if (ACE_Thread_Manager::instance ()->spawn_n (1, client, &addr, THR_NEW_LWP | THR_DETACHED) == -1)
-
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%P|%t) %p\n"),
-                           ACE_TEXT ("thread create failed")),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("(%P|%t) %p\n"),
+                             ACE_TEXT ("thread create failed")),
+                            1);
+        }
 
       ACE_Thread_Manager::instance ()->wait ();
 

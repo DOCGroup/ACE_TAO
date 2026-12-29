@@ -48,7 +48,7 @@ class Logger : public ACE_Log_Msg_Callback
 public:
   /// Constructor sets whether we're testing "recursive" callback
   /// logging!
-  Logger (bool be_recursive = true);
+  explicit Logger (bool be_recursive = true);
 
   /// Logging callback
   void log (ACE_Log_Record &log_record) override;
@@ -93,6 +93,7 @@ Logger::log (ACE_Log_Record &log_record)
                       log_record.msg_data ()));
         }
       else
+        {
 #ifdef ACE_LACKS_IOSTREAM_TOTALLY
         ACE_OS::fprintf (ace_file_stream::instance ()->output_file (),
                          "Recursive Logger callback = %s\n",
@@ -103,14 +104,15 @@ Logger::log (ACE_Log_Record &log_record)
           << log_record.msg_data ()
           << endl;
 #endif /* ACE_LACKS_IOSTREAM_TOTALLY */
+        }
     }
   else
     {
       ACE_TCHAR verbose_msg[ACE_Log_Record::MAXVERBOSELOGMSGLEN];
       int const result = log_record.format_msg (ACE_LOG_MSG->local_host (),
-                                                ACE_LOG_MSG->flags (),
-                                                verbose_msg,
-                                                ACE_Log_Record::MAXVERBOSELOGMSGLEN);
+                                          ACE_LOG_MSG->flags (),
+                                          verbose_msg,
+                                          ACE_Log_Record::MAXVERBOSELOGMSGLEN);
       if (result == 0)
         {
           if (use_log_msg)
@@ -120,6 +122,7 @@ Logger::log (ACE_Log_Record &log_record)
                           verbose_msg));
             }
           else
+            {
 #ifdef ACE_LACKS_IOSTREAM_TOTALLY
             ACE_OS::fprintf (ace_file_stream::instance ()->output_file (),
                              "Recursive Logger callback = %s\n",
@@ -130,6 +133,7 @@ Logger::log (ACE_Log_Record &log_record)
               << log_record.msg_data ()
               << endl;
 #endif /* ACE_LACKS_IOSTREAM_TOTALLY */
+            }
         }
     }
 
@@ -552,9 +556,9 @@ test_ostream ()
   if (size != info.size_)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Read %d bytes, rather than expected %d bytes\n"),
+                         ACE_TEXT ("Read %b bytes, rather than expected %q bytes\n"),
                          size,
-                         info.size_),
+                         static_cast<ACE_INT64> (info.size_)),
                         -1);
     }
   // Make sure to NUL-terminate this turkey!
@@ -594,7 +598,7 @@ test_ostream ()
 class Log_Spec_Verify : public ACE_Log_Msg_Callback
 {
 public:
-  Log_Spec_Verify (bool be_recursive = true) : fail_ (0), tests_ (0), recursive_ (be_recursive) {};
+  explicit Log_Spec_Verify (bool be_recursive = true) : fail_ (0), tests_ (0), recursive_ (be_recursive) {};
 
   void expected_handles (ACE_TCHAR const *handle,
                          ACE_TCHAR const *invalid_handle)
@@ -668,7 +672,7 @@ Log_Spec_Verify::log (ACE_Log_Record &log_record)
           // Check if we have a string, exact length could vary
           if (b != log_record.msg_data () && ACE_OS::strlen (b) < 15)
             {
-              ACE_ERROR ((LM_ERROR, ACE_TEXT ("ERROR: Test %s failed; expected %d\n"),
+              ACE_ERROR ((LM_ERROR, ACE_TEXT ("ERROR: Test %s failed; expected %B\n"),
                           log_record.msg_data (), ACE_OS::strlen (b)));
               ++this->fail_;
             }

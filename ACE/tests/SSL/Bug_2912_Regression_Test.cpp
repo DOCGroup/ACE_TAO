@@ -73,10 +73,12 @@ disable_signal (int sigmin, int sigmax)
 # else
   if (ACE_OS::thr_sigsetmask (SIG_BLOCK, &signal_set, nullptr) != 0)
 # endif /* ACE_LACKS_PTHREAD_THR_SIGSETMASK */
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Error: (%P|%t): %p\n"),
-                       ACE_TEXT ("SIG_BLOCK failed")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Error: (%P|%t): %p\n"),
+                         ACE_TEXT ("SIG_BLOCK failed")),
+                        -1);
+    }
 #else
   ACE_UNUSED_ARG (sigmin);
   ACE_UNUSED_ARG (sigmax);
@@ -341,7 +343,7 @@ Server_Service_Handler::handle_read_stream(
       if (!result.success ())
       {
         ACE_DEBUG ((LM_DEBUG,
-          ACE_TEXT ("Server_Service_Handler::handle_read_stream: error: %d\n"),
+          ACE_TEXT ("Server_Service_Handler::handle_read_stream: error: %Lu\n"),
           result.error ()));
       }
       else
@@ -402,7 +404,7 @@ Server_Service_Handler::handle_write_stream (
     result.message_block ().release ();
 
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT (
-      "Server_Service_Handler::handle_write_stream: error: %d\n"),
+      "Server_Service_Handler::handle_write_stream: error: %Lu\n"),
       result.error ()));
 
     this->cancel_and_close ();
@@ -545,13 +547,13 @@ public:
 
   int cancel () override;
 
-  virtual int validate_connection (ACE_Asynch_Accept::Result const& result,
-    ACE_INET_Addr const &remote, ACE_INET_Addr const& local);
+  virtual int validate_connection (const ACE_Asynch_Accept::Result &result,
+    ACE_INET_Addr const &remote, const ACE_INET_Addr& local);
 
   Server_Service_Handler *make_handler () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual int accept (size_t bytes_to_read = 0, void const *act = nullptr);
+  virtual int accept (size_t bytes_to_read = 0, const void *act = nullptr);
   //FUZZ: enable check_for_lack_ACE_OS
 
   void handle_accept (ACE_Asynch_Accept::Result const &result) override;
@@ -584,7 +586,7 @@ Acceptor::cancel ()
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_, -1);
 
   this->cancel_flag_ = 1;
-  this->reissue_accept (0);
+  this->reissue_accept (false);
 
   ACE_HANDLE h = this->get_handle ();
   if (h != ACE_INVALID_HANDLE)
@@ -790,7 +792,7 @@ Client_Service_Handler::handle_read_stream (
       if (!result.success ())
       {
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT (
-          "Client_Service_Handler::handle_read_stream: error: %d\n"),
+          "Client_Service_Handler::handle_read_stream: error: %Lu\n"),
           result.error ()));
       }
       else
@@ -862,7 +864,7 @@ Client_Service_Handler::handle_write_stream (
     result.message_block ().release ();
 
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT (
-      "Client_Service_Handler::handle_write_stream: error: %d\n"),
+      "Client_Service_Handler::handle_write_stream: error: %Lu\n"),
       result.error ()));
 
     this->cancel_and_close ();
@@ -1025,7 +1027,7 @@ public:
   virtual int connect (
     ACE_INET_Addr const &remote_sap,
     ACE_INET_Addr const &local_sap =
-      (ACE_INET_Addr const &)ACE_Addr::sap_any,
+      (const ACE_INET_Addr &)ACE_Addr::sap_any,
     int reuse_addr = 1,
     void const *act = nullptr);
   //FUZZ: enable check_for_lack_ACE_OS
@@ -1084,7 +1086,8 @@ Connector::validate_connection (ACE_Asynch_Connect::Result const& result,
   if (!result.success ())
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT (
-      "Connector::validate_connection failed: %d\n"), result.error ()));
+      "Connector::validate_connection failed: %Lu\n"),
+      result.error ()));
     return -1;
   }
   else

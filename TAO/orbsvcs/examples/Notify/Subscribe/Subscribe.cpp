@@ -73,7 +73,7 @@ Subscribe::init_ORB (int argc, ACE_TCHAR *argv [])
   if (CORBA::is_nil (poa_object))
     {
       ACE_ERROR ((LM_ERROR,
-                  " (%P|%t) Unable to initialize the POA.\n"));
+                  ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")));
       return;
     }
   this->root_poa_ =
@@ -289,7 +289,8 @@ Subscribe_StructuredPushConsumer::disconnect ()
 }
 
 void
-Subscribe_StructuredPushConsumer::offer_change (CosNotification::EventTypeSeq const & /*added*/,
+Subscribe_StructuredPushConsumer::offer_change (
+  CosNotification::EventTypeSeq const & /*added*/,
   CosNotification::EventTypeSeq const & /*removed*/)
 {
 }
@@ -336,6 +337,7 @@ Subscribe_StructuredPushConsumer::get_proxy_supplier ()
 {
   return proxy_supplier_.in ();
 }
+
 
 void
 Subscribe_StructuredPushSupplier::connect (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin)

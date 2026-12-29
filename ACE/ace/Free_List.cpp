@@ -40,12 +40,14 @@ template <class T, class ACE_LOCK>
 ACE_Locked_Free_List<T, ACE_LOCK>::~ACE_Locked_Free_List ()
 {
   if (this->mode_ != ACE_PURE_FREE_LIST)
-    while (this->free_list_ != nullptr)
-      {
-        T *temp = this->free_list_;
-        this->free_list_ = this->free_list_->get_next ();
-        delete temp;
-      }
+    {
+      while (this->free_list_ != nullptr)
+        {
+          T *temp = this->free_list_;
+          this->free_list_ = this->free_list_->get_next ();
+          delete temp;
+        }
+    }
 }
 
 // Inserts an element onto the free list (if we are allowed to manage

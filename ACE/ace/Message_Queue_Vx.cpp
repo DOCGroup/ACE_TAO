@@ -277,8 +277,10 @@ ACE_Message_Queue_Vx::enqueue_i (ACE_Message_Block *new_item)
     }
 
   if (this->head_ == nullptr)
-    // Should always take this branch.
-    return this->enqueue_head_i (new_item);
+    {
+      // Should always take this branch.
+      return this->enqueue_head_i (new_item);
+    }
   else
     {
       ACE_NOTSUP_RETURN (-1);

@@ -91,8 +91,8 @@ Bank_Client_i::test_for_same_name ()
 void
 Bank_Client_i::test_for_different_name ()
 {
-  char const *name1 = "Name1";
-  char const *name2 = "Name2";
+  constexpr char name1[] = "Name1";
+  constexpr char name2[] = "Name2";
 
   constexpr CORBA::Float initial_bal = 0.0;
 
@@ -123,7 +123,7 @@ Bank_Client_i::test_for_overdraft ()
     {
       acct_id->withdraw (bal + 20);
     }
-  catch (Bank::Account::Overdraft &)
+  catch (Bank::Account::Overdraft const &)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Overdraft caught.\n")));

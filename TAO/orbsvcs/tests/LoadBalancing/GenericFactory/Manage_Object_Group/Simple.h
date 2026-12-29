@@ -33,7 +33,7 @@ public:
 
   void remove_member () override;
 
-  CORBA::Short number ();
+  CORBA::Short number () const;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown
@@ -51,7 +51,7 @@ private:
   CORBA::Object_var object_group_;
 
   /// ID of the servant
-  CORBA::Short number_;
+  CORBA::Short const number_;
 };
 
 #if defined(_MSC_VER)

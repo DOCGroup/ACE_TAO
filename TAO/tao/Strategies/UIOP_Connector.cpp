@@ -215,7 +215,7 @@ TAO_UIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *r,
       if (TAO_debug_level > 3)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      "TAO (%P|%t) - UIOP_Connector::make_connection, "
+                      ACE_TEXT ("TAO (%P|%t) - UIOP_Connector::make_connection, ")
                       "connection to <%C> failed (%p)\n",
                       uiop_endpoint->rendezvous_point (),
                       ACE_TEXT("errno")));
@@ -341,9 +341,9 @@ TAO_UIOP_Connector::check_prefix (char const *endpoint)
 {
   // Check for a valid string
   if (!endpoint || !*endpoint)
-    {
-      return -1;  // Failure
-    }
+  {
+    return -1;  // Failure
+  }
 
   static char const *protocol[] = { "uiop", "uioploc" };
 
@@ -406,8 +406,10 @@ TAO_UIOP_Connector::cancel_svc_handler (
     dynamic_cast<TAO_UIOP_Connection_Handler*> (svc_handler);
 
   if (handler)
-    // Cancel from the connector
-    return this->base_connector_.cancel (handler);
+    {
+      // Cancel from the connector
+      return this->base_connector_.cancel (handler);
+    }
 
   return -1;
 }

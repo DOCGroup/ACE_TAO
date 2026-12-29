@@ -24,26 +24,26 @@
 
 #if defined (ACE_WIN32)
 #define EXEC_NAME ACE_TEXT ("MORE.COM")
-ACE_TCHAR const *DATE_PATH = ACE_TEXT ("date.exe");
-ACE_TCHAR const *LS_PATH = ACE_TEXT ("ls.exe");
-ACE_TCHAR const *SLEEP_PATH = ACE_TEXT ("sleep.exe");
+constexpr ACE_TCHAR const *DATE_PATH = ACE_TEXT ("date.exe");
+constexpr ACE_TCHAR const *LS_PATH = ACE_TEXT ("ls.exe");
+constexpr ACE_TCHAR const *SLEEP_PATH = ACE_TEXT ("sleep.exe");
 #else
 #define EXEC_NAME ACE_TEXT ("less")
-ACE_TCHAR const *DATE_PATH = ACE_TEXT ("date");
-ACE_TCHAR const *LS_PATH = ACE_TEXT ("ls");
-ACE_TCHAR const *SLEEP_PATH = ACE_TEXT ("sleep");
+constexpr ACE_TCHAR const *DATE_PATH = ACE_TEXT ("date");
+constexpr ACE_TCHAR const *LS_PATH = ACE_TEXT ("ls");
+constexpr ACE_TCHAR const *SLEEP_PATH = ACE_TEXT ("sleep");
 #endif /* ACE_WIN32 */
 
 static ACE_TCHAR const *executable = EXEC_NAME;
-static ACE_TCHAR *print_file {};
-static ACE_TCHAR *environment_string {};
-static int get_env {};
-static int run_date {};
-static int run_ls {};
-static int run_all {};
-static int run_setenv {};
-static int run_tokenizer {};
-static int run_wait {};
+static ACE_TCHAR const *print_file {};
+static ACE_TCHAR const *environment_string {};
+static bool get_env {};
+static bool run_date {};
+static bool run_ls {};
+static bool run_all {};
+static bool run_setenv {};
+static bool run_tokenizer {};
+static bool run_wait {};
 
 // Parse the command-line arguments and set options.
 static int
@@ -57,19 +57,19 @@ parse_args (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 't':
-        run_tokenizer = 1;
+        run_tokenizer = true;
         break;
       case 's':
-        run_setenv = 1;
+        run_setenv = true;
         break;
       case 'a':
-        run_all = 1;
+        run_all = true;
         break;
       case 'd':
-        run_date = 1;
+        run_date = true;
         break;
       case 'l':
-        run_ls = 1;
+        run_ls = true;
         break;
       case 'x':
         executable = get_opt.opt_arg ();
@@ -81,10 +81,10 @@ parse_args (int argc, ACE_TCHAR **argv)
         environment_string = get_opt.opt_arg ();
         break;
       case 'g':
-        get_env = 1;
+        get_env = true;
         break;
       case 'w':
-        run_wait = 1;
+        run_wait = true;
         break;
       case 'u':
       default:
@@ -543,8 +543,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (get_env)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("checking ACE_PROCESS_TEST\n")));
-      char *value = ACE_OS::getenv ("ACE_PROCESS_TEST");
-      char *value2 = ACE_OS::getenv ("ACE_PROCESS_TEST2");
+      char const *value = ACE_OS::getenv ("ACE_PROCESS_TEST");
+      char const *value2 = ACE_OS::getenv ("ACE_PROCESS_TEST2");
       ACE_DEBUG ((LM_DEBUG,
                   "ACE_PROCESS_TEST = %C.\n"
                   "ACE_PROCESS_TEST2 = %C.\n",

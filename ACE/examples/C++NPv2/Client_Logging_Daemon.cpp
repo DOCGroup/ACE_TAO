@@ -213,19 +213,20 @@ ACE_THR_FUNC_RETURN CLD_Handler::forward () {
 
 int CLD_Handler::send (ACE_Message_Block *chunk[], size_t &count) {
   iovec iov[ACE_IOV_MAX];
-  size_t iov_size;
+  size_t iov_size = 0;
   int result = 0;
 
   for (iov_size = 0; iov_size < count; ++iov_size) {
     iov[iov_size].iov_base = chunk[iov_size]->rd_ptr ();
-    iov[iov_size].iov_len =
-      ACE_Utils::truncate_cast<u_long> (chunk[iov_size]->length ());
+    iov[iov_size].iov_len = ACE_Utils::truncate_cast<u_long> (chunk[iov_size]->length ());
   }
   while (peer ().sendv_n (iov, ACE_Utils::truncate_cast<int> (iov_size)) == -1)
+  {
     if (connector_->reconnect () == -1) {
       result = -1;
       break;
     }
+  }
 
   while (iov_size > 0) {
     chunk[--iov_size]->release (); chunk[iov_size] = 0;
@@ -369,6 +370,7 @@ int Client_Logging_Daemon::init (int argc, ACE_TCHAR *argv[]) {
                        ACE_Get_Opt::ARG_REQUIRED);
 
   for (int c; (c = get_opt ()) != -1;)
+  {
     switch (c) {
     case 'p': // Client logging daemon acceptor port number.
       cld_port = static_cast<u_short> (ACE_OS::atoi (get_opt.opt_arg ()));
@@ -381,6 +383,7 @@ int Client_Logging_Daemon::init (int argc, ACE_TCHAR *argv[]) {
         (sld_host, get_opt.opt_arg (), MAXHOSTNAMELEN);
       break;
     }
+  }
 
   ACE_INET_Addr cld_addr (cld_port);
   ACE_INET_Addr sld_addr (sld_port, sld_host);

@@ -62,12 +62,7 @@ ImR_Locator_i::ImR_Locator_i ()
   , lock_ ()
   , shutdown_handler_ (this)
 {
-  // Visual C++ 6.0 is not smart enough to do a direct assignment
-  // while allocating the INS_Locator.  So, we have to do it in
-  // two steps.
-  INS_Locator* locator;
-  ACE_NEW (locator, INS_Locator (*this));
-  ins_locator_ = locator;
+  ACE_NEW (this->ins_locator_, INS_Locator (*this));
 }
 
 ImR_Locator_i::~ImR_Locator_i () = default;
@@ -811,11 +806,11 @@ ImR_Locator_i::add_or_update_server
                       ));
 
       for (CORBA::ULong i {}; i < options.environment.length (); ++i)
-      {
-        ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("Environment variable <%C>=<%C>\n"),
-                        options.environment[i].name.in (),
-                        options.environment[i].value.in ()));
-      }
+    {
+          ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("Environment variable <%C>=<%C>\n"),
+                          options.environment[i].name.in (),
+                          options.environment[i].value.in ()));
+    }
     }
 
   _tao_rh->add_or_update_server ();

@@ -28,21 +28,21 @@ namespace
         if (correct == actual)
           {
             ACE_DEBUG ((LM_DEBUG,
-                        ". %s retrieved CORRECT long (%d) from the TSC.\n",
-                        ID, actual));
+                          ". %s retrieved CORRECT long (%d) from the TSC.\n",
+                          ID, actual));
           }
         else
           {
             ACE_DEBUG ((LM_DEBUG,
-                        ". %s retrieved **INCORRECT** long (%d should be %d) from TSC.\n",
-                        ID, actual, correct));
+                          ". %s retrieved **INCORRECT** long (%d should be %d) from TSC.\n",
+                          ID, actual, correct));
             Result = 1;
           }
       else
         {
            ACE_DEBUG ((LM_DEBUG,
-                       ". %s can't retrieved long from the TSC.\n",
-                       ID));
+                        ". %s can't retrieved long from the TSC.\n",
+                        ID));
             Result = 1;
         }
     }
@@ -222,9 +222,8 @@ namespace
 
         // Disable collocation identification -- TAO-specific!!!
         // The fix needs to work even if collocation is not optomized for.
-        TAO_ORBInitInfo_var
-          tao_info= TAO_ORBInitInfo::_narrow (info);
-        tao_info->orb_core ()->optimize_collocation_objects (0);
+        TAO_ORBInitInfo_var const tao_info = TAO_ORBInitInfo::_narrow (info);
+        tao_info->orb_core ()->optimize_collocation_objects (false);
       }
     };
 
@@ -303,14 +302,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         RootPOA= PortableServer::POA::_narrow (obj.in ());
       if (CORBA::is_nil (RootPOA.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Unable to obtain RootPOA reference.\n"),
-                          -1);
+                             "Unable to obtain RootPOA reference.\n"),
+                            -1);
       PortableServer::POAManager_var
         POAManager= RootPOA->the_POAManager ();
       if (CORBA::is_nil (POAManager.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Unable to obtain POAManager reference.\n"),
-                          -1);
+                             "Unable to obtain POAManager reference.\n"),
+                            -1);
       POAManager->activate ();
 
       // OK now start our collocated client/server and activate it on the default POA
@@ -333,8 +332,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         } serverGuard_ (obj.in ());
       if (CORBA::is_nil (server.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Unable to obtain reference to testInterface object.\n"),
-                          -1);
+                             "Unable to obtain reference to testInterface object.\n"),
+                            -1);
 
       ACE_DEBUG ((LM_DEBUG, "Start of actual regression test...\n"));
       // Insert some data into the allocated PICurrent slot BEFORE we start.
@@ -352,7 +351,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       isCorrect (data2.in (), 1, ACE_TEXT ("CLIENT"));
       ACE_DEBUG ((LM_DEBUG, "End of actual regression test...\n"));
 
-      RootPOA->destroy (1, 1);
+      RootPOA->destroy (true, true);
       orb->destroy ();
     }
   catch (const ::CORBA::Exception &ex)
@@ -367,7 +366,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              "Test %s\n",
+              ACE_TEXT ("Test %s\n"),
               (Result ?
                ACE_TEXT ("***FAILURE***") :
                ACE_TEXT ("Success"))));

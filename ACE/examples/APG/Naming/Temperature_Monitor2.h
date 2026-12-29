@@ -8,7 +8,7 @@
 class Temperature_Monitor2
 {
 public:
-  Temperature_Monitor2 (Temperature_Monitor_Options & opt,
+  Temperature_Monitor2 (Temperature_Monitor_Options const &opt,
                         Naming_Context &naming_context,
                         Naming_Context &shared_context)
         : opt_ (opt),
@@ -26,11 +26,11 @@ protected:
   void record_temperature (float temp);
   void record_history (float temp);
   void record_failure ();
-  void reset_device (Name_Binding_Ptr & resetCount);
+  void reset_device (Name_Binding_Ptr const &resetCount);
 
 private:
   Thermometer *thermometer_;
-  Temperature_Monitor_Options &opt_;
+  Temperature_Monitor_Options const &opt_;
   Naming_Context &naming_context_;
   Naming_Context &shared_context_;
 };

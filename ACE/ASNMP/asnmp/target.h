@@ -134,7 +134,7 @@ protected:
   SnmpTarget();
 
   /// used by derived class instances
-  int validity_;
+  bool validity_ {};
 
   /// instance value xmit timeout in milli secs
   unsigned long timeout_;
@@ -178,10 +178,10 @@ public:
     * assumes default as public, public
     * can be constructed with IP address object
     */
-  UdpTarget( UdpAddress const& udp);
+  UdpTarget(UdpAddress const &udp);
 
   /// can be constructed with Udp address object TODO: merge addresses
-  UdpTarget( ACE_INET_Addr& ace_inet_addr);
+  UdpTarget(ACE_INET_Addr &ace_inet_addr);
   ~UdpTarget () override;
 
   /// @name Set methods.

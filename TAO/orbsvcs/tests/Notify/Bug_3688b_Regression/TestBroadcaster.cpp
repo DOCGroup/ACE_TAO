@@ -46,8 +46,7 @@ bool TestBroadcaster::connect(
       CosNotifyChannelAdmin::SequenceProxyPushConsumer::_narrow(
         v_proxyConsumer.in());
 
-    mv_sequenceProxyPushConsumer->connect_sequence_push_supplier(
-      CosNotifyComm::SequencePushSupplier::_nil ());
+    mv_sequenceProxyPushConsumer->connect_sequence_push_supplier(CosNotifyComm::SequencePushSupplier::_nil ());
   }
   catch (CORBA::Exception const& ex)
     {
@@ -73,10 +72,10 @@ bool TestBroadcaster::disconnect ()
     }
   } /* end of try */
   catch (CORBA::Exception const& ex)
-  {
-    ex._tao_print_exception ("TestBroadcaster::disconnect: ");
-    return false;
-  }
+    {
+      ex._tao_print_exception ("TestBroadcaster::disconnect: ");
+      return false;
+    }
   catch (...)
     {
       return false;

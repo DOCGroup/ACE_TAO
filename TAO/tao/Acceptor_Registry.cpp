@@ -175,7 +175,7 @@ TAO_Acceptor_Registry::open (TAO_ORB_Core *orb_core,
            factory != end;
            ++factory)
         {
-          if ((*factory)->factory ()->match_prefix (prefix))
+          if ((*factory)->factory ()->match_prefix (prefix.c_str ()))
             {
               if ((*factory)->factory ()->tag () == IOP::TAG_INTERNET_IOP)
                 {
@@ -264,7 +264,7 @@ TAO_Acceptor_Registry::open (TAO_ORB_Core *orb_core,
            factory != end;
            ++factory)
         {
-          if ((*factory)->factory ()->match_prefix (prefix))
+          if ((*factory)->factory ()->match_prefix (prefix.c_str ()))
             {
               // increment slot past the "://" (i.e. add 3)
               ACE_CString addrs = iop.substring (slot + 3);

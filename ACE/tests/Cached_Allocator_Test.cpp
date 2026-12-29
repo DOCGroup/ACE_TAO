@@ -126,8 +126,8 @@ run_main (int argc, ACE_TCHAR *argv[])
   char *ptr4 {};
   ACE_UINT32 loops {};
 
-  char const *str1 = "12345678";
-  char const *str3 = "ABCDEFGH";
+  constexpr char str1[] = "12345678";
+  constexpr char str3[] = "ABCDEFGH";
 
   if (argc < 2)
     {

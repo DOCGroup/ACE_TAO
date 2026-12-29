@@ -174,8 +174,8 @@ unsigned long nbytes;         /* bytes on net */
 unsigned long numCalls = 0;   /* # of I/O system calls */
 double cput, realt;           /* user, real time (seconds) */
 
-void err (char *s);
-void mes (char *s);
+void err (char const *s);
+void mes (char const *s);
 void pattern (register char *cp, register int cnt);
 char *outfmt (double b);
 void prep_timer ();
@@ -210,7 +210,7 @@ void sigpipe(int foo)
    printf("Caught signal %d\n", foo);
 }
 
-char *title {};
+char const *title {};
 int new_line = 0;
 
 int
@@ -385,7 +385,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           // turn off weird ack things
           if (nodelay)
             {
-              struct protoent *p = getprotobyname ("tcp");
+              struct protoent const * const p = getprotobyname ("tcp");
 
               if (p && connection_stream.set_option (p->p_proto,
                                                     TCP_NODELAY,
@@ -474,7 +474,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                                   total_msg_len);
           if (send_result != total_msg_len)
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "%p only sent %d of %d bytes on call %d\n",
+                               "%p only sent %d of %Ld bytes on call %Lu\n",
                                "ttcp", send_result, total_msg_len, numCalls + 1),
                               -1);
           ++numCalls;
@@ -486,7 +486,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             }
 
           if (ack != data_buf_len)
-            ACE_DEBUG ((LM_DEBUG, "received ack for only %d bytes\n", ack));
+            ACE_DEBUG ((LM_DEBUG, "received ack for only %Ld bytes\n",
+                        ack));
         }
       printf("Client finished.\n");
     }
@@ -614,7 +615,7 @@ usage:
 }
 
 void
-err (char *s)
+err (char const *s)
 {
   fprintf (stderr, "ttcp%s: ", trans ? "-t" : "-r");
   perror (s);
@@ -623,7 +624,7 @@ err (char *s)
 }
 
 void
-mes (char *s)
+mes (char const *s)
 {
   fprintf (stderr, "ttcp%s: %s\n", trans ? "-t" : "-r", s);
 }

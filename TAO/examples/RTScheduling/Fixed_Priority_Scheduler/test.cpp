@@ -99,7 +99,7 @@ DT_Test::check_supported_priorities ()
       else
         {
           ACE_DEBUG ((LM_DEBUG, "max_priority = %d, min_priority = %d\n",
-                         max_priority_, min_priority_));
+                      max_priority_, min_priority_));
         }
     }
 }

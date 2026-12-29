@@ -147,13 +147,15 @@ client (void *arg)
     }
 
   for (i = 0; i < static_cast<size_t>(len); ++i)
-    if (buffer2[i] != buffer[i])
+    {
+      if (buffer2[i] != buffer[i])
       {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) Test 2, rcvd byte %B is %d, not %d\n"),
                     i, buffer2[i], buffer[i]));
         Test_Result = 1;
       }
+    }
 
 cleanup:
   cli_stream.close ();
@@ -220,15 +222,17 @@ server (void *arg)
     }
 
   for (i = 0; i < static_cast<int>(len); ++i)
-    if (buffer[i] != i)
+    {
+      if (buffer[i] != i)
       {
         ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) Test 1, rcvd byte %d is %d, not %d\n"),
+                    ACE_TEXT ("(%P|%t) Test 1, rcvd byte %B is %d, not %B\n"),
                     i,
                     buffer[i],
                     i));
         Test_Result = 1;
       }
+    }
 
   //*******************   TEST 2   ******************************
   //

@@ -29,7 +29,7 @@ namespace ACE_RMCast
         stop_ (false)
 
   {
-    ACE_OS::srand (static_cast<unsigned int> (ACE_OS::time (0)));
+    ACE_OS::srand (static_cast<unsigned int> (ACE_OS::time (nullptr)));
 
 
     rsock_.set_option (IP_MULTICAST_LOOP, 0);
@@ -158,13 +158,13 @@ namespace ACE_RMCast
     if (os.length () > size_t (params_.max_packet_size ()))
     {
       ACE_ERROR ((LM_ERROR,
-                  "packet length (%d) exceeds max_poacket_size (%d)\n",
+                  "packet length (%B) exceeds max_poacket_size (%d)\n",
                   os.length (), params_.max_packet_size ()));
 
       for (Message::ProfileIterator i (m->begin ()); !i.done (); i.advance ())
       {
         ACE_ERROR ((LM_ERROR,
-                    "profile id: %d; size: %d\n",
+                    "profile id: %d; size: %B\n",
                     (*i).ext_id_, (*i).int_id_->size ()));
       }
 

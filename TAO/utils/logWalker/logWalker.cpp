@@ -42,7 +42,7 @@ parse_filename (Session &session, char * buffer)
 }
 
 void
-parse_manifest (Session &session, ACE_TCHAR *filename)
+parse_manifest (Session &session, ACE_TCHAR const *filename)
 {
   // get list of logs, aliases, and other config from file
   ifstream strm (ACE_TEXT_ALWAYS_CHAR (filename));

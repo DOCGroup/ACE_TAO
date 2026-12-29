@@ -1,9 +1,6 @@
 #include "Client_ORBInitializer.h"
 #include "interceptors.h"
 
-Client_ORBInitializer::Client_ORBInitializer ()
-= default;
-
 void
 Client_ORBInitializer::pre_init (
     PortableInterceptor::ORBInitInfo_ptr)
@@ -15,8 +12,7 @@ void
 Client_ORBInitializer::post_init (
     PortableInterceptor::ORBInitInfo_ptr info)
 {
-  CORBA::String_var orb_id =
-    info->orb_id ();
+  CORBA::String_var const orb_id = info->orb_id ();
 
   PortableInterceptor::ClientRequestInterceptor_ptr interceptor =
     PortableInterceptor::ClientRequestInterceptor::_nil ();

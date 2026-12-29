@@ -8,6 +8,7 @@
 #define STORABLE_FLATFILESTREAM_H
 
 #include /**/ "ace/pre.h"
+#include <string>
 #include "ace/config-lite.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -33,7 +34,7 @@ namespace TAO
     Storable_FlatFileStream &operator= (Storable_FlatFileStream const &) = delete;
     Storable_FlatFileStream (Storable_FlatFileStream &&) = delete;
     Storable_FlatFileStream &operator= (Storable_FlatFileStream &&) = delete;
-    Storable_FlatFileStream(ACE_CString const & file, char const * mode,
+    Storable_FlatFileStream (std::string const &file, char const *mode,
                             bool use_backup = Storable_Base::use_backup_default,
                             bool retry_on_ebadf = Storable_Base::retry_on_ebadf_default);
     ~Storable_FlatFileStream() override;
@@ -69,8 +70,8 @@ namespace TAO
     /// Returns 0 on success, otherwise EOF
     int sync () override;
 
-    Storable_Base& operator << (ACE_CString const&) override;
-    Storable_Base& operator >> (ACE_CString&) override;
+    Storable_Base& operator << (std::string const &) override;
+    Storable_Base& operator >> (std::string &) override;
     Storable_Base& operator << (ACE_UINT32) override;
     Storable_Base& operator >> (ACE_UINT32 &) override;
     Storable_Base& operator << (ACE_UINT64) override;
@@ -104,12 +105,12 @@ namespace TAO
     /// is not good due to a write error.
     void throw_on_write_error (Storable_State state);
 
-    ACE_CString backup_file_name ();
+    std::string backup_file_name ();
 
     ACE_OS::ace_flock_t filelock_;
     FILE *fl_ {};
-    ACE_CString file_;
-    ACE_CString mode_;
+    std::string file_;
+    std::string mode_;
   };
 
   class TAO_Export Storable_FlatFileFactory : public Storable_Factory
@@ -117,23 +118,21 @@ namespace TAO
   public:
     /// @param directory Directory to contain file passed in
     /// create_stream (). The directory is assumed to already exist.
-    Storable_FlatFileFactory(ACE_CString const & directory,
+    Storable_FlatFileFactory(std::string const &directory,
                              bool use_backup = Storable_Base::use_backup_default);
-    Storable_FlatFileFactory(ACE_CString const & directory,
-                             bool use_backup,
-                             bool retry_on_ebadf);
+    Storable_FlatFileFactory (std::string const &directory, bool use_backup, bool retry_on_ebadf);
 
-    ACE_CString const & get_directory () const;
+    std::string const & get_directory () const;
 
     ~Storable_FlatFileFactory ();
 
   // Factory Methods
 
     /// Create the stream that can operate on a disk file
-    virtual Storable_Base *create_stream (ACE_CString const & file, char const *mode, bool = false);
+    virtual Storable_Base *create_stream (std::string const &file, char const *mode, bool = false);
   private:
-    static bool is_nfs (ACE_CString const &dir);
-    ACE_CString directory_;
+    static bool is_nfs (std::string const &dir);
+    std::string directory_;
     bool use_backup_;
     bool retry_on_ebadf_;
   };

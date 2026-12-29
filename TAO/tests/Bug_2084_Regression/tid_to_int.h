@@ -14,7 +14,7 @@ namespace
   {
     ACE_thread_t_to_integer_i &operator= (ACE_thread_t_to_integer_i const &) = delete;
     ACE_thread_t_to_integer_i &operator= (ACE_thread_t_to_integer_i &&) = delete;
-    thread_id_type operator() (ace_thread_id_type tid)
+    thread_id_type operator() (ace_thread_id_type tid) const
     {
       // We assume sizeof(thread_id_type) >= sizeof(ace_thread_id_type).
       return static_cast<thread_id_type> (tid);
@@ -26,7 +26,7 @@ namespace
   {
     ACE_thread_t_to_integer_i &operator= (ACE_thread_t_to_integer_i const &) = delete;
     ACE_thread_t_to_integer_i &operator= (ACE_thread_t_to_integer_i &&) = delete;
-    thread_id_type operator() (ace_thread_id_type* tid)
+    thread_id_type operator() (ace_thread_id_type *tid) const
     {
       // ACE_thread_t is a pointer.  Cast to an intermediate integer
       // type large enough to hold a pointer.

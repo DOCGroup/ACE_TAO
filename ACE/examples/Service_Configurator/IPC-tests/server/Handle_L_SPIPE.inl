@@ -57,14 +57,16 @@ Handle_L_SPIPE::init (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt    get_opt (argc, argv, ACE_TEXT ("r:"), 0);
 
   for (int c; (c = get_opt ()) != -1; )
-     switch (c)
-       {
-       case 'r':
-         rendezvous = get_opt.opt_arg ();
-         break;
-       default:
-         break;
-       }
+    {
+      switch (c)
+        {
+        case 'r':
+          rendezvous = get_opt.opt_arg ();
+          break;
+        default:
+          break;
+        }
+    }
 
   ACE_OS::unlink (rendezvous);
   susp.set (rendezvous);

@@ -238,8 +238,7 @@ namespace TAO
     /**
      * @@TODO DOC
      */
-    virtual int has_member_at (PortableGroup::Location const & location );
-
+    virtual bool has_member_at (PortableGroup::Location const & location);
 
     /**
      * Tell the object group that it should distribute updates to the object
@@ -299,7 +298,7 @@ namespace TAO
     /// boolean true if empty group
     int empty_;
 
-    ACE_CString role_;
+    std::string role_;
 
 
     PortableGroup::TypeId_var type_id_;

@@ -41,14 +41,13 @@ PushSupplier_impl::~PushSupplier_impl ()
 int PushSupplier_impl::init (RtecEventChannelAdmin::EventChannel_ptr channel)
 {
   ACE_DEBUG ((LM_DEBUG, "for_suppliers\n"));
-  RtecEventChannelAdmin::SupplierAdmin_var supplier_admin =
-    channel->for_suppliers();
+  RtecEventChannelAdmin::SupplierAdmin_var const supplier_admin = channel->for_suppliers ();
 
   ACE_DEBUG ((LM_DEBUG, "obtain_push_consumer\n"));
   consumer_ = supplier_admin->obtain_push_consumer ();
 
   ACE_DEBUG ((LM_DEBUG, "got push_consumer with %d profiles\n",
-                        consumer_->_stubobj ()->base_profiles ().profile_count ()));
+              consumer_->_stubobj ()->base_profiles ().profile_count ()));
 
     RtecEventChannelAdmin::SupplierQOS qos;
     qos.publications.length (1);
@@ -59,7 +58,7 @@ int PushSupplier_impl::init (RtecEventChannelAdmin::EventChannel_ptr channel)
 
   RtecEventComm::PushSupplier_var const supplier = _this ();
 
-    ACE_DEBUG ((LM_DEBUG, "connect_push_supplier\n"));
+  ACE_DEBUG ((LM_DEBUG, "connect_push_supplier\n"));
   consumer_->connect_push_supplier (supplier.in (), qos);
   ACE_DEBUG ((LM_DEBUG, "push_consumer connected\n"));
 

@@ -132,7 +132,7 @@ int DllOrb::fini ()
   try
     {
 #if !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO) && !defined (TAO_HAS_MINIMUM_POA)
-      mv_poaManager->deactivate(1, 1);
+      mv_poaManager->deactivate(true, true);
 #endif
       mv_poaManager = PortableServer::POAManager::_nil();
 
@@ -189,8 +189,8 @@ int DllOrb::fini ()
       if (result == -1 && m_failPrePostInit == 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("(%P|%t) fini failed to destroy TAO_Singleton_Manager\n")),
-                            -1);
+                         ACE_TEXT ("(%P|%t) fini failed to destroy TAO_Singleton_Manager\n")),
+                        -1);
         }
     } /* end of if */
 
@@ -218,11 +218,11 @@ int DllOrb::svc ()
                             -1);
         }
     }
-  catch(CORBA::Exception& ex)
-  {
-    ex._tao_print_exception (ACE_TEXT ("(%P|%t) svc - orb->run() failed:"));
-    return -1;
-  }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception (ACE_TEXT ("(%P|%t) svc - orb->run() failed:"));
+      return -1;
+    }
   catch (...)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

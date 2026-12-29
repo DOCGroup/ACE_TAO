@@ -54,7 +54,7 @@ check64 (ACE_TCHAR const * message, ACE_UINT64 i, ACE_UINT64 j)
   }
   else
   {
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("assertion failed \"%s\": %u != %u\n"), message, i, j));
+    ACE_ERROR ((LM_ERROR, ACE_TEXT ("assertion failed \"%s\": %Q != %Q\n"), message, i, j));
     return 1;
   }
 }
@@ -175,7 +175,7 @@ run_main (int, ACE_TCHAR *[])
   errors +=
     check64 (ACE_TEXT ("ACE_SWAP_LONG_LONG(0x0123456789abcdef) is %Q%s"), ACE_SWAP_LONG_LONG (test_val_3), 0xefcdab8967452301);
 
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("OS page size: %u\n"),
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("OS page size: %Ld\n"),
               ACE_OS::getpagesize ()));
 
 #if defined (_SC_PAGESIZE)

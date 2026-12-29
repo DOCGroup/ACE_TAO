@@ -46,9 +46,9 @@ int
 loadNotify(ACE_Service_Config & service_config)
 {
   try
-  {
-    DllOrb* const p_orb = ACE_Dynamic_Service<DllOrb>::instance ("testDllOrb");
-    CORBA::ORB_var const v_orb = p_orb->orb ();
+    {
+      DllOrb* const p_orb = ACE_Dynamic_Service<DllOrb>::instance ("testDllOrb");
+      CORBA::ORB_var const v_orb = p_orb->orb ();
 
     CORBA::Object_var const v_poa = v_orb->resolve_initial_references ("RootPOA");
     PortableServer::POA_var v_rootPOA = PortableServer::POA::_narrow(v_poa.in ());
@@ -65,7 +65,7 @@ loadNotify(ACE_Service_Config & service_config)
     TAO_CosNotify_Service * p_notifyService =
       ACE_Dynamic_Service<TAO_CosNotify_Service>::instance ("testNotifyService");
 
-    p_notifyService->init_service(v_orb.in());
+    p_notifyService->init_service(v_orb.in ());
 
     CosNotifyChannelAdmin::EventChannelFactory_var v_notifyFactory =
       p_notifyService->create(v_rootPOA.in());
@@ -98,10 +98,10 @@ loadNotify(ACE_Service_Config & service_config)
     return -1;
   }
   catch (...)
-  {
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("Unexpected C++ Exception\n")));
-    return -1;
-  }
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Unexpected C++ Exception\n")));
+      return -1;
+    }
 
   return 0;
 }
@@ -160,7 +160,7 @@ ACE_TMAIN (int, ACE_TCHAR **argv)
     }
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("serviceConfig.open done\n")));
 
-  for(int i {}; i < 5; ++i)
+  for (int i {}; i < 5; ++i)
     {
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("loadOrb ...\n")));
       result = loadOrb(serviceConfig);

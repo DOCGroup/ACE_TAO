@@ -212,7 +212,7 @@ ACE_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUT
   key_to_remove = nullptr;
   value_to_remove = nullptr;
   // Found the minimum entry to be purged?
-  int found {};
+  bool found {};
 
   // The iterator moves thru the container searching for the entry
   // with the lowest ATTRIBUTES.
@@ -231,7 +231,7 @@ ACE_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUT
               min = (*iter).int_id_.second;
               key_to_remove = std::addressof ((*iter).ext_id_);
               value_to_remove = std::addressof ((*iter).int_id_);
-              found = 1;
+              found = true;
             }
           else
             {
@@ -347,7 +347,7 @@ ACE_Refcounted_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATO
   key_to_remove = nullptr;
   value_to_remove = nullptr;
   // Found the minimum entry to be purged?
-  int found {};
+  bool found {};
 
   // The iterator moves thru the container searching for the entry
   // with the lowest ATTRIBUTES.
@@ -366,7 +366,7 @@ ACE_Refcounted_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATO
               min = (*iter).int_id_.second ();
               key_to_remove = std::addressof ((*iter).ext_id_);
               value_to_remove = std::addressof ((*iter).int_id_);
-              found = 1;
+              found = true;
             }
           else
             {
@@ -416,7 +416,7 @@ ACE_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUTES>::clear_
     }
 
   // Get the number of entries in the container.
-  size_t current_map_size = container.current_size ();
+  size_t const current_map_size = container.current_size ();
 
   // Also whether the number of entries in the cache is just one!
   // Oops! then there is no way out but exiting. So return an error.

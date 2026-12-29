@@ -484,11 +484,11 @@ private:
   /// Total utilization of the critical set.
   double critical_set_utilization_ {};
 
-    /**
-     * The platform-independent priority value of the Event Channel's
-     * minimum priority dispatch queue.  The value of the maximum priority
-     * dispatch queue is always 0.
-     */
+  /**
+   * The platform-independent priority value of the Event Channel's
+   * minimum priority dispatch queue.  The value of the maximum priority
+   * dispatch queue is always 0.
+   */
   Preemption_Priority minimum_priority_queue_ {};
 
     /**

@@ -72,9 +72,9 @@ Client_Test::handle_input (ACE_HANDLE)
 
   if (::scanf ("%s", option) <= 0)
     ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p Try again!\n",
-                       "Client_Test::handle_input"),
-                      0);
+                         "%p Try again!\n",
+                         "Client_Test::handle_input"),
+                        0);
 
   int result = -1;
 
@@ -351,7 +351,7 @@ Client_Test::rebind (char const *key,
                      char const *value,
                      char const *type)
 {
-  int const result = NAMING_CONTEXT ()->rebind (key, value, type );
+  int const result = NAMING_CONTEXT ()->rebind (key, value, type);
   return result == 1 ? 0 : result;
 }
 

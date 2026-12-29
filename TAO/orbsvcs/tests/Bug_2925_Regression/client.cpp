@@ -65,7 +65,7 @@ ACE_TCHAR const *ior_file = 0;
 void
 test_sleep (int microsec)
 {
-  ACE_Time_Value tv (microsec / 1000000, microsec % 1000000);
+  ACE_Time_Value const tv (microsec / 1000000, microsec % 1000000);
 
   ACE_OS::sleep (tv);
 }
@@ -112,7 +112,7 @@ public:
   ClientThread (Test::Hello_ptr hello, CORBA::Short calls)
     : hello_ (Test::Hello::_duplicate (hello))
     , call_count_ (calls)
-    , count_ (0)
+    , count_ {}
   {
   }
   ClientThread (ClientThread const &) = delete;
@@ -140,7 +140,7 @@ public:
             this->hello_->say_hello (c);
 
             ACE_DEBUG ((LM_DEBUG,
-                        "%02d>>; ",
+                        ACE_TEXT ("%02d>>; "),
                         c));
 
             test_sleep (CLIENT_SLEEP_TIME);
@@ -158,7 +158,7 @@ public:
 private:
   ACE_Mutex mutex_;
   Test::Hello_var hello_;
-  CORBA::Short call_count_;
+  CORBA::Short const call_count_;
   CORBA::Short count_;
 };
 
@@ -179,8 +179,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->string_to_object (ior_file);
 
       // create Hello reference
-      Test::Hello_var hello =
-        Test::Hello::_unchecked_narrow (miop_ref.in ());
+      Test::Hello_var hello = Test::Hello::_unchecked_narrow (miop_ref.in ());
 
       if (CORBA::is_nil (hello.in ()))
       {
@@ -199,19 +198,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO::NetworkPriorityPolicy_var nw_priority =
         TAO::NetworkPriorityPolicy::_narrow (client_network_policy.in ());
 
-      nw_priority->request_diffserv_codepoint (
-           request_dscp);
+      nw_priority->request_diffserv_codepoint (request_dscp);
 
-      nw_priority->reply_diffserv_codepoint (
-           reply_dscp);
+      nw_priority->reply_diffserv_codepoint (reply_dscp);
 
-      nw_priority->network_priority_model (
-        TAO::CLIENT_PROPAGATED_NETWORK_PRIORITY);
+      nw_priority->network_priority_model (TAO::CLIENT_PROPAGATED_NETWORK_PRIORITY);
 
       policy_list[0] = TAO::NetworkPriorityPolicy::_duplicate (nw_priority.in ());
 
-      CORBA::Object_var over_ridden_object = hello->_set_policy_overrides (
-         policy_list, CORBA::SET_OVERRIDE);
+      CORBA::Object_var over_ridden_object = hello->_set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
 
       policy_list[0]->destroy ();
 
@@ -240,6 +235,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              "\n (%P|%t) client finished successfully..\n"));
+              ACE_TEXT ("\n (%P|%t) client finished successfully..\n")));
   return 0;
 }

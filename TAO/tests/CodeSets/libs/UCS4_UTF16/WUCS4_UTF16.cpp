@@ -56,7 +56,7 @@ static unsigned short const ACE_UNICODE_BOM_SWAPPED = 0xFFFEU;
 /// load next two bytes from buffer into a short. Byte swapping as necessary
 static
 ACE_UTF16_T
-load_raw_wchar (char const * buffer, size_t & pos, int do_byte_swap)
+load_raw_wchar (char const *buffer, size_t &pos, bool do_byte_swap)
 {
   // need a two byte object to load the UTF16 2 byte codepoint
   ACE_UTF16_T utf16_char = *reinterpret_cast<ACE_UTF16_T const *> (&buffer[pos * ACE_UTF16_CODEPOINT_SIZE]);
@@ -87,7 +87,7 @@ convert_surrogate_pair (ACE_UTF16_T high, ACE_UTF16_T low)
 /// substitutes SUBSTITUTE_CHAR for bad encoding
 static
 ACE_CDR::WChar
-load_wchar (char const * buffer, size_t & pos, size_t length, int do_byte_swap)
+load_wchar (char const *buffer, size_t &pos, size_t length, bool do_byte_swap)
 {
   ACE_CDR::WChar rc = ACE_UNICODE_SUBSTITUTE_CHARACTER;
   if (pos < length)
@@ -238,19 +238,19 @@ WUCS4_UTF16::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
               return false;
             }
 
-            ACE_UTF16_T low {};
-            if (!this->read_2 (cdr, &low))
-              {
-                cdr.reset_byte_order (old_bo);
-                return 0;
-              }
-            if (low < ACE_UTF16_SURROGATE_LOW_BEGIN
+          ACE_UTF16_T low {};
+          if (!this->read_2 (cdr, &low))
+            {
+              cdr.reset_byte_order (old_bo);
+              return false;
+            }
+          if (low < ACE_UTF16_SURROGATE_LOW_BEGIN
               || low >= ACE_UTF16_SURROGATE_LOW_END)
-              {
-                cdr.reset_byte_order (old_bo);
-                return 0;
-              }
-            x = convert_surrogate_pair (sx, low);
+            {
+              cdr.reset_byte_order (old_bo);
+              return false;
+            }
+          x = convert_surrogate_pair (sx, low);
         }
       else
         {
@@ -328,10 +328,7 @@ WUCS4_UTF16::read_wstring (ACE_InputCDR &cdr,
   return 0;
 }
 ACE_CDR::Boolean
-WUCS4_UTF16::read_wchar_array_i (ACE_InputCDR & cdr,
-                                 ACE_CDR::WChar *x,
-                                 ACE_CDR::ULong &length,
-                                 int adjust_len)
+WUCS4_UTF16::read_wchar_array_i (ACE_InputCDR & cdr, ACE_CDR::WChar *x, ACE_CDR::ULong &length, bool adjust_len)
 {
   if (length == 0)
   {
@@ -341,7 +338,7 @@ WUCS4_UTF16::read_wchar_array_i (ACE_InputCDR & cdr,
   constexpr size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf) == 0)
     {
-      int byte_swap = cdr.do_byte_swap();
+      bool byte_swap = cdr.do_byte_swap();
       size_t pos {};
 
       // check for byte order mark.  If found, honor it then discard it
@@ -410,14 +407,11 @@ WUCS4_UTF16::write_wchar (ACE_OutputCDR &cdr,
       encode_len = false;
     }
 
-  return write_wchar_i(cdr,x,1,encode_len);
+  return this->write_wchar_i (cdr, x, true, encode_len);
 }
 
 ACE_CDR::Boolean
-WUCS4_UTF16::write_wchar_i (ACE_OutputCDR &cdr,
-                            ACE_CDR::WChar x,
-                            int use_BOM,
-                            bool encode_len)
+WUCS4_UTF16::write_wchar_i (ACE_OutputCDR &cdr, ACE_CDR::WChar x, bool use_BOM, bool encode_len)
 {
   // If the desired char cannot be translated into a single unicode char,
   // we must raise a marshal exception.

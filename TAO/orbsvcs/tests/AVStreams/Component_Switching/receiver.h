@@ -20,7 +20,7 @@
 class Signal_Handler : public ACE_Event_Handler
 {
 public:
-  Signal_Handler ();
+  Signal_Handler () = default;
   Signal_Handler (Signal_Handler const &) = delete;
   Signal_Handler &operator= (Signal_Handler const &) = delete;
   Signal_Handler (Signal_Handler &&) = delete;
@@ -116,7 +116,7 @@ public:
                   ACE_TCHAR **argv);
 
   //// Name of the output file.
-  ACE_CString output_file_name ();
+  ACE_CString output_file_name () const;
 
   ACE_CString sender_name ();
   ACE_CString receiver_name ();

@@ -122,7 +122,7 @@ Method_Request_print::Method_Request_print (Printer_var &printer)
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Method_Request_print created\n")));
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) Printer reference count: %d\n"),
+              ACE_TEXT ("(%t) Printer reference count: %Ld\n"),
               printer_.count ()));
 }
 
@@ -131,7 +131,7 @@ Method_Request_print::~Method_Request_print ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Method_Request_print will be deleted.\n")));
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) Printer reference count: %d\n"),
+              ACE_TEXT ("(%t) Printer reference count: %Ld\n"),
               printer_.count ()));
 }
 
@@ -528,9 +528,11 @@ run_main (int, ACE_TCHAR *[])
     Printer_var r (printer1);
 
     for (int i = 0; i < n_loops; ++i)
-      // Spawn off the methods, which run in a separate thread as
-      // active object invocations.
-      scheduler->print (r);
+      {
+        // Spawn off the methods, which run in a separate thread as
+        // active object invocations.
+        scheduler->print (r);
+      }
   }
 
   // Close things down.

@@ -40,9 +40,7 @@ class ACE_FlReactor_Export ACE_FlReactor : public ACE_Select_Reactor
 public:
   ACE_FlReactor &operator = (ACE_FlReactor const &) = delete;
   ACE_FlReactor &operator = (ACE_FlReactor &&) = delete;
-  ACE_FlReactor (size_t size = DEFAULT_SIZE,
-                 bool restart = false,
-                 ACE_Sig_Handler * = nullptr);
+  ACE_FlReactor (size_t size = DEFAULT_SIZE, bool restart = false, ACE_Sig_Handler * = nullptr);
   ~ACE_FlReactor () override;
 
   // = Timer operations.
@@ -61,9 +59,7 @@ public:
 protected:
   // = Register timers/handles with Fl.
   /// Register a single @a handler.
-  int register_handler_i (ACE_HANDLE handle,
-                          ACE_Event_Handler *handler,
-                          ACE_Reactor_Mask mask) override;
+  int register_handler_i (ACE_HANDLE handle, ACE_Event_Handler *handler, ACE_Reactor_Mask mask) override;
 
   /// Register the set of @a handles.
   int register_handler_i (ACE_Handle_Set const &handles,

@@ -46,7 +46,9 @@ ACE_SOCK_SEQPACK_Connector::shared_open (ACE_SOCK_SEQPACK_Association &new_assoc
                                protocol_family,
                                protocol,
                                reuse_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       return 0;
@@ -77,7 +79,9 @@ ACE_SOCK_SEQPACK_Connector::shared_open (ACE_SOCK_SEQPACK_Association &new_assoc
                                g,
                                flags,
                                reuse_addr) == -1)
+    {
       return -1;
+    }
   else
     {
       return 0;
@@ -278,8 +282,10 @@ ACE_SOCK_SEQPACK_Connector::shared_connect_finish (ACE_SOCK_SEQPACK_Association 
   // EISCONN is treated specially since this routine may be used to
   // check if we are already connected.
   if (result != -1 || error == EISCONN)
-    // Start out with non-blocking disabled on the <new_association>.
-    new_association.disable (ACE_NONBLOCK);
+    {
+      // Start out with non-blocking disabled on the <new_association>.
+      new_association.disable (ACE_NONBLOCK);
+    }
   else if (!(error == EWOULDBLOCK || error == ETIMEDOUT))
     {
       new_association.close ();

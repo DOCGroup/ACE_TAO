@@ -30,8 +30,8 @@ public:
   int dequeue (ACE_TLI_Request *&ptr);
   int remove (int sequence_number);
 
-  int is_empty () const;
-  int is_full () const;
+  bool is_empty () const;
+  bool is_full () const;
 
   ACE_TLI_Request *alloc ();
   void    free (ACE_TLI_Request *node);
@@ -61,14 +61,14 @@ ACE_TLI_Request_Queue::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-int
+bool
 ACE_TLI_Request_Queue::is_empty () const
 {
   ACE_TRACE ("ACE_TLI_Request_Queue::is_empty");
   return this->current_count_ == 0;
 }
 
-int
+bool
 ACE_TLI_Request_Queue::is_full () const
 {
   ACE_TRACE ("ACE_TLI_Request_Queue::is_full");
@@ -293,8 +293,10 @@ ACE_TLI_Request_Queue::remove (int sequence_number)
     prev = temp;
 
   if (temp == this->tail_)
-    // Sequence # was not found, since we're back at the dummy node!
-    return -1;
+    {
+      // Sequence # was not found, since we're back at the dummy node!
+      return -1;
+    }
   else
     {
       prev->next_ = temp->next_;
@@ -360,9 +362,11 @@ ACE_TLI_Acceptor::open (ACE_Addr const &remote_sap,
       req.addr.maxlen = remote_sap.get_size ();
 
       if (remote_sap == ACE_Addr::sap_any)
-        // Note that if addr.len == 0 then ACE_TLI selects the port
-        // number.
-        req.addr.len = 0;
+        {
+          // Note that if addr.len == 0 then ACE_TLI selects the port
+          // number.
+          req.addr.len = 0;
+        }
       else
         {
           req.addr.buf = (char *) remote_sap.get_addr ();

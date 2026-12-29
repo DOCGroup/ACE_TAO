@@ -229,15 +229,11 @@ public:
   ~TAO_SFP_Object () override;
 
   int handle_input () override = 0;
-  virtual int send_frame (ACE_Message_Block *frame,
-                          TAO_AV_frame_info *frame_info = nullptr) override;
+  virtual int send_frame (ACE_Message_Block *frame, TAO_AV_frame_info *frame_info = nullptr) override;
 
-  virtual int send_frame (iovec const *iov,
-                          int iovcnt,
-                          TAO_AV_frame_info *frame_info = nullptr) override;
+  virtual int send_frame (iovec const *iov, int iovcnt, TAO_AV_frame_info *frame_info = nullptr) override;
 
-  int send_frame (char const *buf,
-                  size_t len) override;
+  int send_frame (char const *buf, size_t len) override;
 
   int destroy () override;
   int set_policies (TAO_AV_PolicyList const &policies) override;

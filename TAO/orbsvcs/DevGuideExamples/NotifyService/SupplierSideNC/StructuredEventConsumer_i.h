@@ -20,7 +20,7 @@ public:
   void disconnect_structured_push_consumer () override;
 
 private:
-    CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #endif

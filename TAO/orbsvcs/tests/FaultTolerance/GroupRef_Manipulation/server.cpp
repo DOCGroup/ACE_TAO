@@ -45,8 +45,7 @@ add_ft_prop (CORBA::ORB_ptr o,
 {
   // Get an object reference for the ORBs IORManipultion object!
   CORBA::Object_var IORM =
-    o->resolve_initial_references (TAO_OBJID_IORMANIPULATION,
-                                   nullptr);
+    o->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
 
   TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in());
 
@@ -78,9 +77,7 @@ add_ft_prop (CORBA::ORB_ptr o,
 
   if (retval != 0)
     {
-      retval = iorm->set_primary (&iogr_prop,
-                                  obj1,
-                                  obj1);
+      retval = iorm->set_primary (&iogr_prop, obj1, obj1);
     }
 
 
@@ -94,9 +91,7 @@ add_ft_prop (CORBA::ORB_ptr o,
 
   if (retval != 0)
     {
-      retval = iorm->set_primary (&iogr_prop,
-                                  obj2,
-                                  obj2);
+      retval = iorm->set_primary (&iogr_prop, obj2, obj2);
     }
 }
 
@@ -106,7 +101,7 @@ void test_colocal (ForwardRequestTest::test_ptr server)
   for (int i = 1; i <= 25; ++i)
     {
       ACE_DEBUG ((LM_INFO,
-                  "CLIENT: Issuing colocal request %d.\n",
+                  "CLIENT: Issuing colocal request %u.\n",
                   i));
       CORBA::ULong const retval = server->number ();
       if (retval != 1 && retval != 317)
@@ -165,7 +160,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (::parse_args (argc, argv) != 0)
         return -1;
 
-      CORBA::PolicyList policies;  // Empty policy list.
+      CORBA::PolicyList const policies;  // Empty policy list.
 
       // Servant 1
       test_i servant1 (1, orb.in ());
@@ -182,13 +177,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var const obj2 = first_poa->servant_to_reference (&servant2);
 
       add_ft_prop (orb.in (),
-                          obj1.in (),
-                          obj2.in ());
+                   obj1.in (),
+                   obj2.in ());
 
       CORBA::String_var const ior = orb->object_to_string (obj1.in ());
 
       ACE_DEBUG ((LM_DEBUG,
-                  "ForwardRequestTest::test servant 1: <%s>\n",
+                  "ForwardRequestTest::test servant 1: <%C>\n",
                   ior.in ()));
 
       poa_manager->activate ();

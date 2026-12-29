@@ -16,22 +16,24 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'o':
-        options.ior_file = get_opts.opt_arg ();
-        break;
-      case 'n':
-        options.number = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Usage:  %s "
-                           "-o <IOR> "
-                           "-n <server number>\n",
-                           argv[0]),
-                          -1);
-      }
+    {
+      switch (c)
+        {
+        case 'o':
+          options.ior_file = get_opts.opt_arg ();
+          break;
+        case 'n':
+          options.number = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Usage:  %s "
+                             "-o <IOR> "
+                             "-n <server number>\n",
+                             argv[0]),
+                            -1);
+        }
+    }
 
   return 0;
 }

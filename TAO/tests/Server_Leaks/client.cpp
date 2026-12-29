@@ -21,7 +21,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
         break;
 
       case 'x':
-        options.do_shutdown = 1;
+        options.do_shutdown = true;
         break;
 
       case '?':
@@ -58,7 +58,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (ping_service.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil process reference <%s>\n",
+                             ACE_TEXT ("Nil process reference <%s>\n"),
                              options.ior),
                             1);
         }

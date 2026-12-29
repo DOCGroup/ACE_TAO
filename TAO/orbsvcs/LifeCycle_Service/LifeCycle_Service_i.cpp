@@ -17,9 +17,6 @@ Life_Cycle_Service_i::Life_Cycle_Service_i (int debug_level)
 {
 }
 
-Life_Cycle_Service_i::~Life_Cycle_Service_i () = default;
-
-
 CORBA::Boolean
 Life_Cycle_Service_i::supports (CosLifeCycle::Key const &)
 {
@@ -41,10 +38,12 @@ Life_Cycle_Service_i::create_object (CosLifeCycle::Key const & factory_key,
       Criteria_Evaluator criteria_Evaluator(the_criteria);
 
       if (this->debug_level_ >= 2)
+      {
         ORBSVCS_DEBUG ((LM_DEBUG, "Life_Cycle_Service_i:create_object: new evaluator.\n"));
 
       if (this->debug_level_ >= 2)
         ORBSVCS_DEBUG ((LM_DEBUG, "Life_Cycle_Service_i:create_object: getFilter will be called.\n"));
+      }
 
       char * filter = criteria_Evaluator.getFilter ();
 
@@ -151,7 +150,7 @@ Life_Cycle_Service_i::register_factory (char const * name,
 
   // Just forward the call to the factory trader
   // Exceptions are not handled here, they are returned
-  factory_trader_ptr_->_cxx_export (name, location, description, object);
+  this->factory_trader_ptr_->_cxx_export (name, location, description, object);
 
   if (this->debug_level_ >= 1)
     {

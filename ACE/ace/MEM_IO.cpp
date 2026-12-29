@@ -376,9 +376,7 @@ ACE_MEM_IO::init (ACE_TCHAR const *name,
       return -1;
     }
 
-  return this->deliver_strategy_->init (this->get_handle (),
-                                        name,
-                                        options);
+  return this->deliver_strategy_->init (this->get_handle (), name, options);
 }
 
 int

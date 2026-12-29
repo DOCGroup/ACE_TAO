@@ -190,7 +190,7 @@ NContextExt_Client_i::run ()
 
       // Since we are just testing the functionality of the to_url
       // function, use a random object name.
-      CORBA::String_var const obj_name = get_name ();
+      CORBA::String_var const obj_name = this->get_name ();
 
       CORBA::String_var const url_string = this->naming_context_->to_url (address.in (), obj_name.in());
 
@@ -246,7 +246,7 @@ NContextExt_Client_i::init (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (naming_context_object.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot resolve Naming Service\n"),
+                             ACE_TEXT ("Cannot resolve Naming Service\n")),
                             1);
         }
 
@@ -257,7 +257,7 @@ NContextExt_Client_i::init (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (this->naming_context_.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot narrow Naming Service\n"),
+                             ACE_TEXT ("Cannot narrow Naming Service\n")),
                             1);
         }
     }
@@ -286,7 +286,8 @@ NContextExt_Client_i::print_values (CosNaming::Name name,
              name[1].id.in (),
              name[1].kind.in ()));
 
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The string form of the input name is: \n%C\n\n"),
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("The string form of the input name is: \n%C\n\n"),
               str_name.in ()));
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The unstringified version of the name components are:,")

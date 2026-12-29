@@ -23,7 +23,8 @@ class My_Test_Object :
   public virtual POA_Test_Object
 {
 public:
-  My_Test_Object (CORBA::Short id = 0);
+  explicit My_Test_Object (CORBA::Short id = 0);
+
   ~My_Test_Object () override = default;
 
   /// Sets id.
@@ -144,13 +145,13 @@ CosNaming_Client::parse_args ()
         break;
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Argument %c \n usage:  %s"
-                           " [-d]"
-                           " [-s or -e or -t or -i or -y or -p or -c<ior> or -m<size>]"
-                           "\n",
-                           c,
-                           this->argv_ [0]),
-                          -1);
+                             "Argument %c \n usage:  %s"
+                             " [-d]"
+                             " [-s or -e or -t or -i or -y or -p or -c<ior> or -m<size>]"
+                             "\n",
+                             c,
+                             this->argv_ [0]),
+                            -1);
       }
 
   if (this->test_ == 0)
@@ -168,7 +169,7 @@ int
 CosNaming_Client::run ()
 {
   this->activate();
-  int const rv = test_->execute (naming_client_);
+  int const rv = this->test_->execute (this->naming_client_);
   {
     CORBA::ORB_var orb = this->orbmgr_.orb();
     orb->shutdown();
@@ -368,8 +369,7 @@ MT_Test::execute (TAO_Naming_Client &root_context)
       CosNaming::NamingContext_var context =
         root_context.get_context ();
 
-      name_service_ior_ =
-        orb_->object_to_string (context.in ());
+      this->name_service_ior_ = this->orb_->object_to_string (context.in ());
     }
   catch (CORBA::Exception const &ex)
     {
@@ -412,8 +412,7 @@ Simple_Test::execute (TAO_Naming_Client &root_context)
       CosNaming::Name test_name;
       test_name.length (1);
       test_name[0].id = CORBA::string_dup ("Foo");
-      root_context->bind (test_name,
-                          test_obj_ref.in ());
+      root_context->bind (test_name, test_obj_ref.in ());
       ACE_DEBUG ((LM_DEBUG,
                   "Bound name OK\n"));
 
@@ -543,8 +542,7 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
 
       impl2->_remove_ref ();
 
-      root_context->rebind (test_name,
-                            obj2.in ());
+      root_context->rebind (test_name, obj2.in ());
       result_obj_ref = root_context->resolve (test_name);
       result_object = Test_Object::_narrow (result_obj_ref.in ());
 
@@ -598,10 +596,8 @@ Exceptions_Test::execute (TAO_Naming_Client &root_context)
       object_name[0].id = CORBA::string_dup ("foo");
       root_context->bind (object_name,
                           obj.in ());
-      level1_context->bind (object_name,
-                            obj.in ());
-      level2_context->bind (object_name,
-                            obj.in ());
+      level1_context->bind (object_name, obj.in ());
+      level2_context->bind (object_name, obj.in ());
 
       // Run exceptions tests.
       invalid_name_test (root_context);
@@ -656,8 +652,7 @@ Exceptions_Test::already_bound_test (TAO_Naming_Client &root_context)
       Test_Object_var obj = impl->_this ();
       impl->_remove_ref ();
 
-      root_context->bind (test_name,
-                          obj.in ());
+      root_context->bind (test_name, obj.in ());
       ACE_DEBUG ((LM_DEBUG, "Already bound (case 1) test failed\n"));
     }
   catch (CosNaming::NamingContext::AlreadyBound const &)
@@ -685,8 +680,7 @@ Exceptions_Test::already_bound_test2 (TAO_Naming_Client &root_context)
       Test_Object_var obj = impl->_this ();
       impl->_remove_ref ();
 
-      root_context->bind (test_name,
-                          obj.in ());
+      root_context->bind (test_name, obj.in ());
       ACE_DEBUG ((LM_DEBUG, "Already bound (case 2) test failed\n"));
     }
   catch (CosNaming::NamingContext::AlreadyBound const &)
@@ -861,7 +855,7 @@ Iterator_Test::execute (TAO_Naming_Client &root_context)
                             -1);
         }
       ACE_DEBUG ((LM_DEBUG,
-                  "First binding: %s\n",
+                  "First binding: %C\n",
                   bindings_list[0u].binding_name[0u].id.in ()));
 
       // Invoke operations on the iterator.
@@ -874,7 +868,7 @@ Iterator_Test::execute (TAO_Naming_Client &root_context)
                             -1);
         }
       ACE_DEBUG ((LM_DEBUG,
-                  "Second binding: %s\n",
+                  "Second binding: %C\n",
                   binding->binding_name[0].id.in ()));
 
       iter->next_n (2, bindings_list.out ());
@@ -887,8 +881,8 @@ Iterator_Test::execute (TAO_Naming_Client &root_context)
                             -1);
         }
       ACE_DEBUG ((LM_DEBUG,
-                  "Third binding: %s\n"
-                  "Fourth binding: %s\n",
+                  "Third binding: %C\n"
+                  "Fourth binding: %C\n",
                   bindings_list[0u].binding_name[0].id.in (),
                   bindings_list[1u].binding_name[0].id.in ()));
 
@@ -1052,8 +1046,7 @@ Persistent_Test_End::execute (TAO_Naming_Client &root_context)
       CORBA::Object_var obj =
         orb_->string_to_object (ior_);
 
-      CosNaming::NamingContext_var level1_context =
-        CosNaming::NamingContext::_narrow (obj.in ());
+      CosNaming::NamingContext_var level1_context = CosNaming::NamingContext::_narrow (obj.in ());
 
       if (CORBA::is_nil (level1_context.in ()))
         {

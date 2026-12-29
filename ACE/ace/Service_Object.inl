@@ -12,7 +12,7 @@ ACE_INLINE ACE_Service_Object_Ptr::~ACE_Service_Object_Ptr ()
 }
 
 ACE_INLINE ACE_Service_Object *
-ACE_Service_Object_Ptr::operator-> ()
+ACE_Service_Object_Ptr::operator-> () const
 {
   return this->service_object_;
 }

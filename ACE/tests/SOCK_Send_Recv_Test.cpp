@@ -155,8 +155,8 @@ client (void *arg)
   else if (len != 255)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) test 1 recvd %d; should be 255\n"),
-                  static_cast<int> (len)));
+                  ACE_TEXT ("(%P|%t) test 1 recvd %b; should be 255\n"),
+                  len));
     }
 
   //*******************   TEST 2   ******************************
@@ -177,7 +177,7 @@ client (void *arg)
   if (len != 255)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) %m; len is %d, but should be 255!\n"),
+                  ACE_TEXT ("(%P|%t) %m; len is %b, but should be 255!\n"),
                   len));
     }
 
@@ -185,8 +185,8 @@ client (void *arg)
     if (buffer2[i] != buffer[i])
       {
         ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) Test 2, rcvd byte %d is %d, not %d\n"),
-                    i, buffer2[i], buffer[i]));
+                      ACE_TEXT ("(%P|%t) Test 2, rcvd byte %B is %d, not %d\n"),
+                      i, buffer2[i], buffer[i]));
         Test_Result = 1;
       }
 
@@ -212,7 +212,7 @@ client (void *arg)
       if (sent != (ssize_t) sizeof (buff) && errno != 0)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) Test 3, pass %d, sent %d, %p\n"),
+                      ACE_TEXT ("(%P|%t) Test 3, pass %B, sent %b, %p\n"),
                       i, sent, ACE_TEXT ("error")));
           Test_Result = 1;   // Fail
         }
@@ -291,20 +291,21 @@ server (void *arg)
   if (len != 255)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) Test 1 recvd %d; should be 255\n"),
-                  static_cast<int> (len)));
+                  ACE_TEXT ("(%P|%t) Test 1 recvd %b; should be 255\n"),
+                  len));
       Test_Result = 1;
     }
   for (i = 0; i < 255; ++i)
-    if (buffer[i] != i)
-      {
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) Test 1, rcvd byte %d is %d, not %d\n"),
-                    i,
-                    buffer[i],
-                    i));
-        Test_Result = 1;
-      }
+    {
+      if (buffer[i] != i)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) Test 1, rcvd byte %d is %d, not %d\n"),
+                      i, buffer[i],
+                      i));
+          Test_Result = 1;
+        }
+    }
 
   //*******************   TEST 2   ******************************
   //
@@ -323,8 +324,8 @@ server (void *arg)
   if (len != 255)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) Test 2 sent %d; should be 255\n"),
-                  static_cast<int> (len)));
+                  ACE_TEXT ("(%P|%t) Test 2 sent %b; should be 255\n"),
+                  len));
       Test_Result = 1;
     }
 
@@ -349,7 +350,7 @@ server (void *arg)
       total_recv += got;
     }
 
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Test 3 received %d bytes\n"),
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Test 3 received %B bytes\n"),
                 total_recv));
 
   if (total_recv == Test3_Total_Size)
@@ -357,7 +358,7 @@ server (void *arg)
       if (got != 0 || errno != 0)
         {
           ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) Test 3 final recv status %d, expected 0\n"),
+                ACE_TEXT ("(%P|%t) Test 3 final recv status %b, expected 0\n"),
                 got));
           ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"),
                       ACE_TEXT ("expected errno == 0, instead")));
@@ -366,7 +367,7 @@ server (void *arg)
     }
   else
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) Test 3 expected %d %p\n"),
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) Test 3 expected %B %p\n"),
                   Test3_Total_Size, ACE_TEXT ("bytes")));
       Test_Result = 1;
     }

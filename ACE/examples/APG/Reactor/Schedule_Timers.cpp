@@ -13,13 +13,14 @@ class MyTimerHandler : public ACE_Event_Handler
 public:
   MyTimerHandler &operator= (MyTimerHandler const &) = delete;
   MyTimerHandler &operator= (MyTimerHandler &&) = delete;
+
   int handle_timeout (ACE_Time_Value const &current_time,
                       void const * = nullptr) override
   {
     time_t const epoch = (static_cast<timespec_t> (current_time)).tv_sec;
 
     ACE_DEBUG ((LM_INFO,
-                ACE_TEXT ("handle_timeout: %s\n"),
+                ACE_TEXT ("handle_timeout: %C\n"),
                 ACE_OS::ctime (&epoch)));
 
     return 0;
@@ -34,6 +35,7 @@ class SigintHandler : public ACE_Event_Handler
 public:
   SigintHandler &operator= (SigintHandler const &) = delete;
   SigintHandler &operator= (SigintHandler &&) = delete;
+
   int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override
   {
     if (signum == SIGINT)

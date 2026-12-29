@@ -19,16 +19,16 @@
 #include <memory>
 
 // Use the WFMO_Reactor
-static int opt_wfmo_reactor {};
+static bool opt_wfmo_reactor {};
 
 // Use the Select_Reactor
-static int opt_select_reactor {};
+static bool opt_select_reactor {};
 
 // Make pipe readable in main()
-static int write_to_pipe_in_main {};
+static bool write_to_pipe_in_main {};
 
 // Cancel reads
-static int cancel_reads {};
+static bool cancel_reads {};
 
 // Write some data to the pipe.  This will cause handle_input to get
 // called.
@@ -68,7 +68,7 @@ public:
                     ACE_Reactor_Mask close_mask) override
   {
     ACE_DEBUG ((LM_DEBUG,
-                "Handler::handle_close called with mask = %d\n",
+                "Handler::handle_close called with mask = %Lu\n",
                 close_mask));
     return 0;
   }
@@ -134,7 +134,7 @@ public:
   {
     ACE_UNUSED_ARG (handle);
     ACE_DEBUG ((LM_DEBUG,
-                "Different_Handler::handle_close called with mask = %d\n",
+                "Different_Handler::handle_close called with mask = %Lu\n",
                 close_mask));
     return 0;
   }
@@ -251,21 +251,23 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   for (int c; (c = getopt ()) != -1; )
   //FUZZ: enable check_for_lack_ACE_OS
-    switch (c)
+    {
+      switch (c)
       {
       case 's':
-        opt_select_reactor = 1;
+        opt_select_reactor = true;
         break;
       case 'w':
-        opt_wfmo_reactor = 1;
+        opt_wfmo_reactor = true;
         break;
       case 'm':
-        write_to_pipe_in_main = 1;
+        write_to_pipe_in_main = true;
         break;
       case 'c':
-        cancel_reads = 1;
+        cancel_reads = true;
         break;
       }
+    }
 
   // Create pipes
   ACE_Pipe pipe1, pipe2;

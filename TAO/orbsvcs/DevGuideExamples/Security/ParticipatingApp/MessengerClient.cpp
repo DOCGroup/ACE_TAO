@@ -62,8 +62,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  try {
-    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+  try
+    {
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
@@ -71,7 +72,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
     CORBA::Object_var obj =
-      orb->string_to_object( ior );
+      orb->string_to_object(ior);
 
     Messenger_var const messenger = Messenger::_narrow( obj.in() );
 
@@ -84,15 +85,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     messenger->shutdown ("Chief of Security");
 
-    Security::QOP qop =
+    Security::QOP const qop =
       Security::SecQOPIntegrityAndConfidentiality;
 
     CORBA::Any want_protection {};
     want_protection <<= qop;
 
-    CORBA::Policy_var policy =
-      orb->create_policy (Security::SecQOPPolicy,
-                          want_protection);
+    CORBA::Policy_var const policy =
+      orb->create_policy (Security::SecQOPPolicy, want_protection);
 
     Security::EstablishTrust establish_trust {};
     establish_trust.trust_in_client = false;
@@ -101,9 +101,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::Any want_trust {};
     want_trust <<= establish_trust;
 
-    CORBA::Policy_var policy2 =
-      orb->create_policy (Security::SecEstablishTrustPolicy,
-                          want_trust);
+    CORBA::Policy_var const policy2 =
+      orb->create_policy (Security::SecEstablishTrustPolicy, want_trust);
 
 
     CORBA::PolicyList policy_list (2);
@@ -116,11 +115,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 
     CORBA::Object_var object =
-      obj->_set_policy_overrides (policy_list,
-                                  CORBA::SET_OVERRIDE);
+      obj->_set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
 
     Messenger_var messenger2 =
-      Messenger::_narrow( object.in() );
+      Messenger::_narrow(object.in ());
 
     message =
       CORBA::string_dup( "Terminating messenger service!" );

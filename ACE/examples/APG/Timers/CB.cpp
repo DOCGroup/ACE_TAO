@@ -37,7 +37,7 @@ int CB::handle_timeout (ACE_Time_Value const &,
 
   if (count_++ == 10)
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Canceling %d\n"),
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Canceling %Ld\n"),
                   timerID_));
       ACE_ASSERT ((Timer::instance ()->cancel (this)) != 0);
     }
@@ -54,7 +54,7 @@ CB::setID (long timerID)
 }
 
 long
-CB::getID ()
+CB::getID () const
 {
   ACE_TRACE ("CB::getID");
   return timerID_;

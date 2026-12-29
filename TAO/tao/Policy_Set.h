@@ -47,7 +47,7 @@ public:
 
   /// Copy the state from @a source, it uses the copy() operator to
   /// obtain independent copies of all the policies.
-  void copy_from (TAO_Policy_Set* source);
+  void copy_from (TAO_Policy_Set const *source);
 
   /**
    * Modify the list of policies to include @a policies.

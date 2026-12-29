@@ -38,14 +38,14 @@ ACE_ALLOC_HOOK_DEFINE(ACE_Thread_Manager)
 
 #if ! defined (ACE_THREAD_MANAGER_LACKS_STATICS)
 // Process-wide Thread Manager.
-ACE_Thread_Manager *ACE_Thread_Manager::thr_mgr_ = nullptr;
+ACE_Thread_Manager *ACE_Thread_Manager::thr_mgr_ {};
 
 // Controls whether the Thread_Manager is deleted when we shut down
 // (we can only delete it safely if we created it!)
 bool ACE_Thread_Manager::delete_thr_mgr_ = false;
 #endif /* ! defined (ACE_THREAD_MANAGER_LACKS_STATICS) */
 
-ACE_TSS_TYPE (ACE_Thread_Exit) *ACE_Thread_Manager::thr_exit_ = nullptr;
+ACE_TSS_TYPE (ACE_Thread_Exit) *ACE_Thread_Manager::thr_exit_ {};
 
 int
 ACE_Thread_Manager::set_thr_exit (ACE_TSS_TYPE (ACE_Thread_Exit) *ptr)
@@ -73,7 +73,7 @@ ACE_Thread_Manager::dump ()
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ngrp_id_ = %d"), this->grp_id_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ncurrent_count_ = %d"), this->thr_list_.size ()));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ncurrent_count_ = %B"), this->thr_list_.size ()));
 
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();
@@ -260,11 +260,13 @@ ACE_Thread_Descriptor::dump () const
   ACE_TRACE ("ACE_Thread_Descriptor::dump");
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
 
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nthr_id_ = %d"), this->thr_id_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nthr_handle_ = %d"), this->thr_handle_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nthr_id_ = %@"),
+                 reinterpret_cast<void *> (this->thr_id_)));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nthr_handle_ = %@"),
+                 reinterpret_cast<void *> (this->thr_handle_)));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ngrp_id_ = %d"), this->grp_id_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nthr_state_ = %d"), this->thr_state_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nflags_ = %x\n"), this->flags_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nflags_ = %Ld\n"), this->flags_));
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
@@ -1152,10 +1154,12 @@ ACE_Thread_Manager::cancel_thr (ACE_Thread_Descriptor *td, int async_cancel)
   ACE_SET_BITS (td->thr_state_, ACE_THR_CANCELLED);
 
   if (async_cancel != 0)
-    // Note that this call only does something relevant if the OS
-    // platform supports asynchronous thread cancellation.  Otherwise,
-    // it's a no-op.
-    return ACE_Thread::cancel (td->thr_id_);
+    {
+      // Note that this call only does something relevant if the OS
+      // platform supports asynchronous thread cancellation.  Otherwise,
+      // it's a no-op.
+      return ACE_Thread::cancel (td->thr_id_);
+    }
 
   return 0;
 }
@@ -1860,9 +1864,11 @@ ACE_Thread_Manager::wait (ACE_Time_Value const *timeout,
             }
       }
     else
+      {
         // Program is shutting down, no chance to wait on threads.
         // Therefore, we'll just remove threads from the list.
         this->remove_thr_all ();
+      }
 
 #if !defined (ACE_HAS_VXTHREADS)
   ACE_Thread_Descriptor_Base* item {};
@@ -1884,8 +1890,10 @@ ACE_Thread_Manager::wait (ACE_Time_Value const *timeout,
 #ifndef ACE_LACKS_PTHREAD_JOIN
         if (ACE_BIT_DISABLED (item->flags_, THR_DETACHED | THR_DAEMON)
             || ACE_BIT_ENABLED (item->flags_, THR_JOINABLE))
-          // Detached handles shouldn't reached here.
-          (void) ACE_Thread::join (item->thr_handle_);
+          {
+            // Detached handles shouldn't reached here.
+            (void) ACE_Thread::join (item->thr_handle_);
+          }
 #endif
         delete item;
       }
@@ -1913,11 +1921,13 @@ ACE_Thread_Manager::apply_task (ACE_Task_Base *task,
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();
        iter.advance ())
-    if (iter.next ()->task_ == task
-        && (this->*func) (iter.next (), arg) == -1)
-      {
-        result = -1;
-      }
+    {
+      if (iter.next ()->task_ == task
+          && (this->*func) (iter.next (), arg) == -1)
+        {
+          result = -1;
+        }
+    }
 
   // Must remove threads after we have traversed the thr_list_ to
   // prevent clobber thr_list_'s integrity.

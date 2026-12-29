@@ -72,11 +72,7 @@ test_cache_map_manager (size_t table_size,
              iter != end;
              ++iter)
           {
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        i,
-                        (*iter).first (),
-                        (*iter).second ()));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%u|%u|%u)"), i, (*iter).first (), (*iter).second ()));
             ++i;
           }
 
@@ -94,11 +90,7 @@ test_cache_map_manager (size_t table_size,
              iter != rend;
              ++iter)
           {
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        k,
-                        (*iter).first (),
-                        (*iter).second ()));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%b|%u|%u)"), k, (*iter).first (), (*iter).second ()));
             --k;
           }
 
@@ -116,11 +108,7 @@ test_cache_map_manager (size_t table_size,
              iter != end;
              ++iter)
           {
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        i,
-                        (*iter).first (),
-                        (*iter).second ()));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%u|%u|%u)"), i, (*iter).first (), (*iter).second ()));
             ++i;
           }
 
@@ -138,11 +126,7 @@ test_cache_map_manager (size_t table_size,
              iter != rend;
              ++iter)
           {
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        k,
-                        (*iter).first (),
-                        (*iter).second ()));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%b|%u|%u)"), k, (*iter).first (), (*iter).second ()));
             --k;
           }
 
@@ -197,11 +181,7 @@ test_hash_cache_map_manager (size_t table_size,
              iter != end;
              ++iter)
           {
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        i,
-                        (*iter).first (),
-                        (*iter).second ()));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%u|%u|%u)"), i, (*iter).first (), (*iter).second ()));
             ++i;
           }
 
@@ -219,11 +199,7 @@ test_hash_cache_map_manager (size_t table_size,
              iter != rend;
              ++iter)
           {
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        k,
-                        (*iter).first (),
-                        (*iter).second ()));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%b|%u|%u)"), k, (*iter).first (), (*iter).second ()));
             --k;
           }
 
@@ -241,11 +217,7 @@ test_hash_cache_map_manager (size_t table_size,
              iter != end;
              ++iter)
           {
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        i,
-                        (*iter).first (),
-                        (*iter).second ()));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%u|%u|%u)"), i, (*iter).first (), (*iter).second ()));
             ++i;
           }
 
@@ -263,11 +235,7 @@ test_hash_cache_map_manager (size_t table_size,
              iter != rend;
              ++iter)
           {
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        k,
-                        (*iter).first (),
-                        (*iter).second ()));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%b|%u|%u)"), k, (*iter).first (), (*iter).second ()));
             --k;
           }
 
@@ -294,9 +262,7 @@ test_hash_cache_map_manager (size_t table_size,
 }
 
 static int
-test_active_map_manager (size_t table_size,
-                         size_t iterations,
-                         int test_iterators)
+test_active_map_manager (size_t table_size, size_t iterations, int test_iterators)
 {
   ACTIVE_MAP_MANAGER map (table_size);
   TYPE i;
@@ -327,9 +293,9 @@ test_active_map_manager (size_t table_size,
              iter != end;
              ++iter)
           {
-            ACTIVE_MAP_MANAGER::ENTRY &entry = *iter;
+            ACTIVE_MAP_MANAGER::ENTRY const &entry = *iter;
             ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d-%d|%d)"),
+                        ACE_TEXT ("(%u|%u-%u|%u)"),
                         i,
                         entry.ext_id_.slot_index (),
                         entry.ext_id_.slot_generation (),
@@ -351,10 +317,10 @@ test_active_map_manager (size_t table_size,
              iter != rend;
              ++iter)
           {
-            ACTIVE_MAP_MANAGER::ENTRY &entry = *iter;
+            ACTIVE_MAP_MANAGER::ENTRY const &entry = *iter;
             ACE_UNUSED_ARG (entry);
             ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d-%d|%d)"),
+                        ACE_TEXT ("(%b|%u-%u|%u)"),
                         k,
                         entry.ext_id_.slot_index (),
                         entry.ext_id_.slot_generation (),
@@ -388,9 +354,7 @@ test_active_map_manager (size_t table_size,
 }
 
 static int
-test_hash_map_manager (size_t table_size,
-                       size_t iterations,
-                       int test_iterators)
+test_hash_map_manager (size_t table_size, size_t iterations, int test_iterators)
 {
   HASH_MAP_MANAGER map (table_size);
   TYPE i;
@@ -413,11 +377,7 @@ test_hash_map_manager (size_t table_size,
              ++iter)
           {
             HASH_ENTRY &entry = *iter;
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        i,
-                        entry.ext_id_,
-                        entry.int_id_));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%u|%u|%u)"), i, entry.ext_id_, entry.int_id_));
             ++i;
           }
 
@@ -434,11 +394,7 @@ test_hash_map_manager (size_t table_size,
              iterator.next (entry) != 0;
              iterator.advance ())
           {
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        i,
-                        entry->ext_id_,
-                        entry->int_id_));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%u|%u|%u)"), i, entry->ext_id_, entry->int_id_));
             ++i;
           }
 
@@ -456,11 +412,7 @@ test_hash_map_manager (size_t table_size,
              ++iter)
           {
             HASH_ENTRY &entry = *iter;
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        k,
-                        entry.ext_id_,
-                        entry.int_id_));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%b|%u|%u)"), k, entry.ext_id_, entry.int_id_));
             --k;
           }
 
@@ -477,11 +429,7 @@ test_hash_map_manager (size_t table_size,
              iterator.next (entry) != 0;
              iterator.advance ())
           {
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        k,
-                        entry->ext_id_,
-                        entry->int_id_));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%b|%u|%u)"), k, entry->ext_id_, entry->int_id_));
             --k;
           }
 
@@ -499,11 +447,7 @@ test_hash_map_manager (size_t table_size,
              ++iter)
           {
             HASH_MAP_MANAGER::ENTRY &entry = *iter;
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        i,
-                        entry.ext_id_,
-                        entry.int_id_));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%u|%u|%u)"), i, entry.ext_id_, entry.int_id_));
             ++i;
           }
 
@@ -520,11 +464,7 @@ test_hash_map_manager (size_t table_size,
              iterator.next (entry) != 0;
              iterator.advance ())
           {
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        i,
-                        entry->ext_id_,
-                        entry->int_id_));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%u|%u|%u)"), i, entry->ext_id_, entry->int_id_));
             ++i;
           }
 
@@ -542,11 +482,7 @@ test_hash_map_manager (size_t table_size,
              ++iter)
           {
             HASH_MAP_MANAGER::ENTRY &entry = *iter;
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        k,
-                        entry.ext_id_,
-                        entry.int_id_));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%b|%u|%u)"), k, entry.ext_id_, entry.int_id_));
             --k;
           }
 
@@ -563,11 +499,7 @@ test_hash_map_manager (size_t table_size,
              iterator.next (entry) != 0;
              iterator.advance ())
           {
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        k,
-                        entry->ext_id_,
-                        entry->int_id_));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%b|%u|%u)"), k, entry->ext_id_, entry->int_id_));
             --k;
           }
 
@@ -620,11 +552,7 @@ test_map_manager (size_t table_size,
              ++iter)
           {
             MAP_ENTRY &entry = *iter;
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        i,
-                        entry.ext_id_,
-                        entry.int_id_));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%u|%u|%u)"), i, entry.ext_id_, entry.int_id_));
             ++i;
           }
 
@@ -641,11 +569,7 @@ test_map_manager (size_t table_size,
              iterator.next (entry) != 0;
              iterator.advance ())
           {
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        i,
-                        entry->ext_id_,
-                        entry->int_id_));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%u|%u|%u)"), i, entry->ext_id_, entry->int_id_));
             ++i;
           }
 
@@ -663,11 +587,7 @@ test_map_manager (size_t table_size,
              ++iter)
           {
             MAP_ENTRY &entry = *iter;
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        k,
-                        entry.ext_id_,
-                        entry.int_id_));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%b|%u|%u)"), k, entry.ext_id_, entry.int_id_));
             --k;
           }
 
@@ -684,11 +604,7 @@ test_map_manager (size_t table_size,
              iterator.next (entry) != 0;
              iterator.advance ())
           {
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        k,
-                        entry->ext_id_,
-                        entry->int_id_));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%b|%u|%u)"), k, entry->ext_id_, entry->int_id_));
             --k;
           }
 
@@ -706,11 +622,7 @@ test_map_manager (size_t table_size,
              ++iter)
           {
             MAP_MANAGER::ENTRY &entry = *iter;
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        i,
-                        entry.ext_id_,
-                        entry.int_id_));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%u|%u|%u)"), i, entry.ext_id_, entry.int_id_));
             ++i;
           }
 
@@ -727,11 +639,7 @@ test_map_manager (size_t table_size,
              iterator.next (entry) != 0;
              iterator.advance ())
           {
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        i,
-                        entry->ext_id_,
-                        entry->int_id_));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%u|%u|%u)"), i, entry->ext_id_, entry->int_id_));
             ++i;
           }
 
@@ -749,11 +657,7 @@ test_map_manager (size_t table_size,
              ++iter)
           {
             MAP_ENTRY &entry = *iter;
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        k,
-                        entry.ext_id_,
-                        entry.int_id_));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%b|%u|%u)"), k, entry.ext_id_, entry.int_id_));
             --k;
           }
 
@@ -770,11 +674,7 @@ test_map_manager (size_t table_size,
              iterator.next (entry) != 0;
              iterator.advance ())
           {
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%d|%d|%d)"),
-                        k,
-                        entry->ext_id_,
-                        entry->int_id_));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%b|%u|%u)"), k, entry->ext_id_, entry->int_id_));
             --k;
           }
 
@@ -864,7 +764,7 @@ run_test (int (*ptf) (size_t, size_t, int),
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("time to test a map of size %d for %d iterations using %s (%s)\n"),
+              ACE_TEXT ("time to test a map of size %B for %B iterations using %s (%s)\n"),
               table_size,
               iterations,
               test_name,

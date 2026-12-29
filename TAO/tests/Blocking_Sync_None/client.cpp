@@ -60,7 +60,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (blocking_sync_none.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "ERROR: Nil reference in Blocking_Sync_None reference <%s>\n",
+                             ACE_TEXT ("ERROR: Nil reference in Blocking_Sync_None reference <%s>\n"),
                              options.ior),
                             1);
         }

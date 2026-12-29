@@ -15,24 +15,26 @@ Logger_Server::parse_args ()
   int c;
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'd':  // debug flag.
-        ++TAO_debug_level;
-        break;
-      case 'n':  // Set factory name to cmnd line arg
-        service_name_ = get_opts.opt_arg ();
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s"
-                           " [-d]"
-                           " [-n service-name]"
-                           "\n",
-                           argv_ [0]),
-                          -1);
-      }
+    {
+      switch (c)
+        {
+        case 'd':  // debug flag.
+          ++TAO_debug_level;
+          break;
+        case 'n':  // Set factory name to cmnd line arg
+          service_name_ = get_opts.opt_arg ();
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s"
+                             " [-d]"
+                             " [-n service-name]"
+                             "\n",
+                             argv_ [0]),
+                            -1);
+        }
+    }
 
   // Indicates successful parsing of command line.
   return 0;
@@ -52,8 +54,8 @@ Logger_Server::init (int argc,
                                          "child_poa") == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p\n",
-                         "init_child_poa"),
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("init_child_poa")),
                         -1);
     }
 
@@ -63,8 +65,8 @@ Logger_Server::init (int argc,
   if (this->parse_args () != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p\n",
-                         "parse_args"),
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("parse_args")),
                         -1);
     }
 
@@ -74,16 +76,16 @@ Logger_Server::init (int argc,
                                                  std::addressof (this->factory_impl_));
     if (TAO_debug_level > 0)
     ACE_DEBUG ((LM_DEBUG,
-                "The IOR is: <%s>\n",
-                str.in ()));
+                  "The IOR is: <%C>\n",
+                  str.in ()));
 
     // Initialize the naming service
     int const ret = this->init_naming_service ();
     if (ret != 0)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p\n",
-                         "init_naming_service"),
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("init_naming_service")),
                         -1);
       }
   else

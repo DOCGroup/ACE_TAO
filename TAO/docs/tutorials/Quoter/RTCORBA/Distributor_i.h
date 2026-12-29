@@ -136,8 +136,8 @@ class  StockQuoter_i
   : public virtual POA_Stock::StockQuoter
 {
 public:
-  StockQuoter_i ();
-  ~StockQuoter_i () override;
+  StockQuoter_i () = default;
+  ~StockQuoter_i () override = default;
   StockQuoter_i (StockQuoter_i const &) = delete;
   StockQuoter_i (StockQuoter_i &&) = delete;
   StockQuoter_i &operator= (StockQuoter_i const &) = delete;
@@ -182,9 +182,7 @@ public:
    */
   ::Stock::StockDistributor_ptr create () override;
 
-  virtual int handle_signal (int signum,
-                             siginfo_t * = nullptr,
-                             ucontext_t * = nullptr);
+  virtual int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr);
 private:
   void create_distributor ();
 

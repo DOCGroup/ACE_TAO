@@ -122,9 +122,7 @@ public:
   ::Stock::StockBroker_ptr create (Stock::StockDistributor_ptr dist,
                                    char const *stock_name) override;
 
-  virtual int handle_signal (int signum,
-                             siginfo_t * = nullptr,
-                             ucontext_t * = nullptr);
+  virtual int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr);
 
 private:
   /// The StockDistributor object created by its home.

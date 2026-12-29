@@ -145,8 +145,7 @@ SendEvents (int id)
 
   for (int z = 0; z < PER_BATCH; ++z)
   {
-    event.header.variable_header[0].value <<=
-      static_cast<CORBA::Short> (id > num_batches / 2 ? -id : id);
+    event.header.variable_header[0].value <<= static_cast<CORBA::Short> (id > num_batches / 2 ? -id : id);
 
     event.filterable_data[0].value <<= static_cast<CORBA::Long> (z);
     event.filterable_data[1].value <<= types[2 - (id % 3)];
@@ -201,8 +200,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       sig_impl.reset( new sig_i(orb));
       sig_var sig = sig_impl->_this ();
 
-      CORBA::String_var ior =
-        orb->object_to_string (sig.in ());
+      CORBA::String_var ior = orb->object_to_string (sig.in ());
 
       // If the ior_output_file exists, output the ior to it
       if (ior_output_file != 0)
@@ -219,8 +217,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
-      CosNotifyChannelAdmin::SupplierAdmin_var admin =
-        create_supplieradmin (ec.in ());
+      CosNotifyChannelAdmin::SupplierAdmin_var admin = create_supplieradmin (ec.in ());
       if (!CORBA::is_nil (admin.in ()))
       {
         create_suppliers (admin.in (), client.root_poa ());

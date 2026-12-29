@@ -6,9 +6,9 @@
 #include "ace/OS_NS_string.h"
 
 IOP::ServiceId const service_id = 0xdeadbeef;
-char const *request_msg = "REQUEST message";
-char const *reply_msg = "REPLY message";
-char const *forward_msg = "FORWARD message";
+constexpr char request_msg[] { "REQUEST message" };
+constexpr char reply_msg[] { "REPLY message" };
+constexpr char forward_msg[] { "FORWARD message" };
 int send_request_count = 0;
 int exception_count = 0;
 

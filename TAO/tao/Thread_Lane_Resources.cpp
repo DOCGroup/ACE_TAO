@@ -55,18 +55,18 @@ TAO_Thread_Lane_Resources::transport_cache ()
   return *this->transport_cache_;
 }
 
-int
+bool
 TAO_Thread_Lane_Resources::has_acceptor_registry_been_created () const
 {
   return this->acceptor_registry_ != nullptr;
 }
 
-int
+bool
 TAO_Thread_Lane_Resources::is_collocated (TAO_MProfile const & mprofile)
 {
   if (!this->has_acceptor_registry_been_created ())
     {
-      return 0;
+      return false;
     }
 
   return this->acceptor_registry ().is_collocated (mprofile);
@@ -340,10 +340,7 @@ TAO_Thread_Lane_Resources::open_acceptor_registry (TAO_EndpointSet const &endpoi
   TAO_Acceptor_Registry &ar = this->acceptor_registry ();
 
   // Open it.
-  return ar.open (std::addressof (this->orb_core_),
-                  this->leader_follower ().reactor (),
-                  endpoint_set,
-                  ignore_address);
+  return ar.open (std::addressof (this->orb_core_), this->leader_follower ().reactor (), endpoint_set, ignore_address);
 }
 
 TAO_Resource_Factory *

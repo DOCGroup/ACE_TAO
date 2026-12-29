@@ -35,12 +35,7 @@ ACEXML_AttributesImpl::addAttribute (ACEXML_Char const *uri,
   }
   size_t const length = this->attrs_.size ();
   this->attrs_.size (length + 1);
-  this->setAttribute (length,
-                      uri,
-                      localName,
-                      qName,
-                      type,
-                      value);
+  this->setAttribute (length, uri, localName, qName, type, value);
   return static_cast<int> (length);
 }
 

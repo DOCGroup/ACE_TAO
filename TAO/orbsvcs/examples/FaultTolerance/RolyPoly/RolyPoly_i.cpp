@@ -52,7 +52,7 @@ RolyPoly_i::number (char *&str)
 void
 RolyPoly_i::shutdown ()
 {
-  ACE_DEBUG ((LM_DEBUG, "Server is shutting down.\n"));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Server is shutting down.\n")));
 
   this->orb_->shutdown (false);
 }

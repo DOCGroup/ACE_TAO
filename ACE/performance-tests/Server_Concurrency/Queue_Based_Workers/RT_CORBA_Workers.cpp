@@ -173,7 +173,7 @@ Worker_Task::svc ()
           if (debug)
             {
               ACE_DEBUG ((LM_DEBUG,
-                          "(%P|%t) saw flag after [%d] messages\n",
+                          "(%P|%t) saw flag after [%B] messages\n",
                           this->messages_processed_));
             }
 
@@ -188,7 +188,7 @@ Worker_Task::svc ()
       if (debug)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "(%P|%t) dequeued my %d message\n",
+                      "(%P|%t) dequeued my %B message\n",
                       this->messages_processed_));
         }
 
@@ -227,8 +227,8 @@ Worker_Task::svc ()
         {
           if (debug)
             ACE_DEBUG ((LM_DEBUG,
-                        "(%P|%t) Got stop message after [%d] messages\n",
-                        this->messages_processed_));
+                          "(%P|%t) Got stop message after [%B] messages\n",
+                          this->messages_processed_));
 
           break;
         }
@@ -239,7 +239,7 @@ Worker_Task::svc ()
 }
 
 int
-Worker_Task::processed ()
+Worker_Task::processed () const
 {
   return this->messages_processed_;
 }
@@ -268,7 +268,7 @@ Input_Task::svc ()
                       ACE_Message_Block (data_block),
                       -1);
 
-      int const result = this->putq (message_block);
+      int result = this->putq (message_block);
 
       if (result == -1)
         {
@@ -281,7 +281,7 @@ Input_Task::svc ()
       if (debug)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "(%t) Input thread ->  Sent [%d] messages\n",
+                      "(%t) Input thread ->  Sent [%B] messages\n",
                       i));
         }
     }
@@ -306,7 +306,7 @@ Input_Task::svc ()
       // Set the stop flag in the message block and not in the datablock
       message_block->set_self_flags (Synchronisers::MB_STOP_FLAG);
 
-      int const result = this->putq (message_block);
+      int result = this->putq (message_block);
 
       if (result == -1)
         {
@@ -340,7 +340,7 @@ Output_Task::svc ()
     {
       // Get the message block from queue
       ACE_Message_Block *mb {};
-      int const result = this->getq (mb);
+      int result = this->getq (mb);
 
       // delete the message block
       mb->release ();
@@ -348,7 +348,7 @@ Output_Task::svc ()
       if (debug)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "(%t) Output thread ->  received [%d] message\n",
+                      "(%t) Output thread ->  received [%B] message\n",
                       i));
                       }
 
@@ -525,7 +525,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Wait for all threads to terminate.
   result = ACE_Thread_Manager::instance ()->wait ();
 
-
   ACE_hrtime_t elapsed_time {};
 
   test_timer.elapsed_time (elapsed_time);
@@ -545,7 +544,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   for (i = 0; i < number_of_workers; ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Message process for thread [%d] is [%d]\n",
+                  "Message process for thread [%B] is [%d]\n",
                   i, workers[i]->processed ()));
       delete workers[i];
     }

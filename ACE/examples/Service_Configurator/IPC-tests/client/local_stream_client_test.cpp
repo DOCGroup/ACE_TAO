@@ -10,7 +10,7 @@
 
 #if defined (ACE_HAS_MSG) && !defined (ACE_LACKS_UNIX_DOMAIN_SOCKETS)
 // Name of the program.
-static ACE_TCHAR *program_name {};
+static ACE_TCHAR const * program_name {};
 
 // Name of rendezvous point.
 static ACE_TCHAR const *rendezvous = ACE_TEXT ("/tmp/foo_stream");
@@ -34,7 +34,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("f:r:"));
 
   for (int c; (c = get_opt ()) != -1; )
-    switch (c)
+    {
+      switch (c)
       {
       case 'f':
         file_name = get_opt.opt_arg ();
@@ -46,6 +47,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         print_usage_and_die ();
         break;
       }
+    }
 }
 
 int

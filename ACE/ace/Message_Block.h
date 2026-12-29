@@ -132,8 +132,8 @@ public:
    * data_block
    */
   ACE_Message_Block (ACE_Data_Block *data_block,
-                     Message_Flags flags = 0,
-                     ACE_Allocator *message_block_allocator = nullptr);
+                              Message_Flags flags = 0,
+                              ACE_Allocator *message_block_allocator = nullptr);
 
   /**
    * Create an ACE_Message_Block that refers to @a data without
@@ -143,8 +143,8 @@ public:
    * the @c length will be 0 until the write pointer is changed.
    */
   ACE_Message_Block (char const *data,
-                     size_t size = 0,
-                     unsigned long priority = ACE_DEFAULT_MESSAGE_BLOCK_PRIORITY);
+                              size_t size = 0,
+                              unsigned long priority = ACE_DEFAULT_MESSAGE_BLOCK_PRIORITY);
 
   /**
    * Create an initialized message of type @a type containing @a size
@@ -168,16 +168,16 @@ public:
    * released to the same allocator.
    */
   ACE_Message_Block (size_t size,
-                     ACE_Message_Type type = MB_DATA,
-                     ACE_Message_Block *cont = nullptr,
-                     char const *data = nullptr,
-                     ACE_Allocator *allocator_strategy = nullptr,
-                     ACE_Lock *locking_strategy = nullptr,
-                     unsigned long priority = ACE_DEFAULT_MESSAGE_BLOCK_PRIORITY,
-                     ACE_Time_Value const &execution_time = ACE_Time_Value::zero,
-                     ACE_Time_Value const &deadline_time = ACE_Time_Value::max_time,
-                     ACE_Allocator *data_block_allocator = nullptr,
-                     ACE_Allocator *message_block_allocator = nullptr);
+                              ACE_Message_Type type = MB_DATA,
+                              ACE_Message_Block *cont = nullptr,
+                              char const *data = nullptr,
+                              ACE_Allocator *allocator_strategy = nullptr,
+                              ACE_Lock *locking_strategy = nullptr,
+                              unsigned long priority = ACE_DEFAULT_MESSAGE_BLOCK_PRIORITY,
+                              ACE_Time_Value const &execution_time = ACE_Time_Value::zero,
+                              ACE_Time_Value const &deadline_time = ACE_Time_Value::max_time,
+                              ACE_Allocator *data_block_allocator = nullptr,
+                              ACE_Allocator *message_block_allocator = nullptr);
 
   /**
    * A copy constructor. This constructor is a bit different. If the

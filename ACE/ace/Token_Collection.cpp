@@ -33,8 +33,10 @@ ACE_Token_Collection::insert (ACE_Token_Proxy &new_token)
 
   // Check if the new_proxy is already in the list.
   if (collection_.find (name) == 1)
-    // One already exists, so fail.
-    return -1;
+    {
+      // One already exists, so fail.
+      return -1;
+    }
 
   // Clone the new token.
   ACE_Token_Proxy *temp = new_token.clone ();
@@ -64,7 +66,7 @@ ACE_Token_Collection::is_member (ACE_TCHAR const *token_name)
   return collection_.find (name, temp) == -1 ? nullptr : temp;
 }
 
-int
+bool
 ACE_Token_Collection::is_member (ACE_Token_Proxy const &token)
 {
   ACE_TRACE ("ACE_Token_Collection::is_member");

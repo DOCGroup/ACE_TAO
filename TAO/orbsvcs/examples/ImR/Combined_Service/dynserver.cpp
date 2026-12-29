@@ -11,7 +11,7 @@ using namespace PortableServer;
 
 Long DynServer::get ()
 {
-  ACE_DEBUG((LM_DEBUG, "dynserver: get() %d\n", ++n_));
+  ACE_DEBUG((LM_DEBUG, ACE_TEXT ("dynserver: get() %d\n"), ++n_));
   return n_;
 }
 
@@ -41,11 +41,14 @@ public:
   DynServer_ORB_Runner &operator= (DynServer_ORB_Runner const &) = delete;
   DynServer_ORB_Runner (DynServer_ORB_Runner &&) = delete;
   DynServer_ORB_Runner &operator= (DynServer_ORB_Runner &&) = delete;
-  void end() {
-    if (! is_nil(orb_.in())) {
-      orb_->shutdown(1);
-      this->wait ();
-    }
+
+  void end ()
+  {
+    if (!is_nil (orb_.in ()))
+      {
+        orb_->shutdown (true);
+        this->wait ();
+      }
   }
 
   int svc () override
@@ -71,12 +74,12 @@ DynServer_Loader::init (int argc, ACE_TCHAR* argv[])
     IORTable::Table_var ior_table = IORTable::Table::_narrow (obj.in ());
     ACE_ASSERT (!is_nil (ior_table.in ()));
 
-    ACE_DEBUG((LM_DEBUG, "dynserver: creating poas. (Registers with ImR)\n"));
+    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("dynserver: creating poas. (Registers with ImR)\n")));
 
     POA_var poa1 = createPersistPOA("DynObject1", root_poa_.in(), poaman.in());
     POA_var poa2 = createPersistPOA("DynObject2", root_poa_.in(), poaman.in());
 
-    ACE_DEBUG((LM_DEBUG, "dynserver: activating objects.\n"));
+    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("dynserver: activating objects.\n")));
 
     DynServer *svt1 = new DynServer;
     ServantBase_var scoped_svt1 (svt1);
@@ -103,7 +106,7 @@ DynServer_Loader::init (int argc, ACE_TCHAR* argv[])
     runner_.reset(new DynServer_ORB_Runner(orb_.in()));
     runner_->activate ();
 
-    ACE_DEBUG((LM_DEBUG, "dynserver: running.\n"));
+    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("dynserver: running.\n")));
   } catch (Exception& e) {
     e._tao_print_exception ("DynServer::init()");
   }
@@ -115,18 +118,18 @@ DynServer_Loader::fini ()
 {
   ACE_ASSERT(runner_.get() != nullptr);
   try {
-    ACE_DEBUG((LM_DEBUG, "dynserver: shutting down.\n"));
+    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("dynserver: shutting down.\n")));
 
     runner_->end ();
     runner_.reset(0);
 
-    root_poa_->destroy(1, 1);
+    root_poa_->destroy (true, true);
     orb_->destroy ();
 
-    ACE_DEBUG((LM_DEBUG, "dynserver: shut down successfully.\n"));
+    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("dynserver: shut down successfully.\n")));
 
     return 0;
-  } catch (Exception& e) {
+  } catch (Exception const &e) {
     e._tao_print_exception ("DynServer::fini()");
   }
   return -1;

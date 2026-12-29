@@ -42,11 +42,9 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-ACE_TCHAR const* primary_replica_ior_filename =
-  ACE_TEXT ("ns_replica_primary.ior");
+constexpr ACE_TCHAR const *primary_replica_ior_filename = ACE_TEXT ("ns_replica_primary.ior");
 
-ACE_TCHAR const* backup_replica_ior_filename =
-  ACE_TEXT ("ns_replica_backup.ior");
+constexpr ACE_TCHAR const *backup_replica_ior_filename = ACE_TEXT ("ns_replica_backup.ior");
 
 TAO_FTNS_Notifier::TAO_FTNS_Notifier (TAO_FT_Naming_Server &owner, bool iors)
   : owner_ (owner),
@@ -199,19 +197,18 @@ TAO_FT_Naming_Server::init_with_orb (int argc,
 
       TAO::Storable_Factory * object_group_storable_factory;
 #if defined (ACE_USES_WCHAR)
-      ACE_CString alt_group_dir =
+      std::string alt_group_dir =
         ACE_TEXT_ALWAYS_CHAR (this->object_group_dir_.c_str());
       ACE_NEW_RETURN (object_group_storable_factory,
                       TAO::Storable_FlatFileFactory (alt_group_dir),
                       -1);
 #else
       ACE_NEW_RETURN (object_group_storable_factory,
-                      TAO::Storable_FlatFileFactory (this->object_group_dir_),
+                      TAO::Storable_FlatFileFactory (this->object_group_dir_.c_str ()),
                       -1);
 #endif /* ACE_USES_WCHAR */
 
-      naming_manager_.set_object_group_storable_factory (
-        object_group_storable_factory);
+      naming_manager_.set_object_group_storable_factory (object_group_storable_factory);
     }
 
   // Provide the naming manager reference for use in
@@ -400,8 +397,8 @@ TAO_FT_Naming_Server::init_replication_pairing ()
       if (TAO_debug_level > 3)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("(%P|%t) - FT_Naming_Server:Is ")
-                          ACE_TEXT ("Standalone\n")));
+                        ACE_TEXT ("(%P|%t) - FT_Naming_Server:Is ")
+                        ACE_TEXT ("Standalone\n")));
         }
     }
 
@@ -448,10 +445,10 @@ TAO_FT_Naming_Server::parse_args (int argc,
 #endif /* CORBA_E_MICRO */
 
   // Make sure only one naming context persistence option is specified
-  int f_opt_used = 0;
-  int u_opt_used = 0;
-  int r_opt_used = 0;
-  int v_opt_used = 0;
+  bool f_opt_used = false;
+  bool u_opt_used = false;
+  bool r_opt_used = false;
+  bool v_opt_used = false;
 
   // TODO: remove unsupported options with FT Naming Server
   while ((c = get_opts ()) != -1)
@@ -508,24 +505,24 @@ TAO_FT_Naming_Server::parse_args (int argc,
         break;
       case 'f':
         this->persistence_dir_ = get_opts.opt_arg ();
-        f_opt_used = 1;
+        f_opt_used = true;
         break;
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT)
       case 'r':
         this->use_redundancy_ = true;
         this->use_storable_context_ = true;
         this->persistence_dir_ = get_opts.opt_arg ();
-        r_opt_used = 1;
+        r_opt_used = true;
         break;
       case 'u':
         this->use_storable_context_ = true;
         this->persistence_dir_ = get_opts.opt_arg ();
-        u_opt_used = 1;
+        u_opt_used = true;
         break;
       case 'v':
-        this->use_object_group_persistence_ = 1;
+        this->use_object_group_persistence_ = true;
         this->object_group_dir_ = get_opts.opt_arg ();
-        v_opt_used = 1;
+        v_opt_used = true;
         break;
 
 #endif /* TAO_HAS_MINIMUM_POA == 0 */
@@ -878,19 +875,19 @@ TAO_FT_Naming_Server::ft_naming_manager () const
 }
 
 ACE_CString const &
-TAO_FT_Naming_Server::ft_endpoint ()
+TAO_FT_Naming_Server::ft_endpoint () const
 {
   return this->ft_endpoint_;
 }
 
 ACE_Time_Value const &
-TAO_FT_Naming_Server::ft_update_delay ()
+TAO_FT_Naming_Server::ft_update_delay () const
 {
   return this->ft_update_delay_;
 }
 
 void
-TAO_FT_Naming_Server::update_ior (FT_Naming::EntityKind kind, CORBA::Object_ptr ft_obj)
+TAO_FT_Naming_Server::update_ior (FT_Naming::EntityKind kind, CORBA::Object_ptr const ft_obj)
 {
   size_t combo = kind == FT_Naming::obj_grp ? FT_GROUP : FT_ROOT;
 
@@ -899,7 +896,7 @@ TAO_FT_Naming_Server::update_ior (FT_Naming::EntityKind kind, CORBA::Object_ptr 
 }
 
 void
-TAO_FT_Naming_Server::combine_iors (FT_Naming::EntityKind kind, CORBA::Object_ptr peer)
+TAO_FT_Naming_Server::combine_iors (FT_Naming::EntityKind kind, CORBA::Object_ptr const peer)
 {
   size_t local = ROOT;
   size_t combo = FT_ROOT;

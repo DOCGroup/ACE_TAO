@@ -44,7 +44,7 @@ void
 Send_Task::stop ()
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mutex_);
-  this->stop_ = 1;
+  this->stop_ = true;
 }
 
 int

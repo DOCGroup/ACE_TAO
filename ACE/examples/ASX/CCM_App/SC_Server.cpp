@@ -20,8 +20,7 @@ public:
   Event_Handler &operator= (Event_Handler const &) = delete;
   Event_Handler &operator= (Event_Handler &&) = delete;
   int handle_input (ACE_HANDLE handle) override;
-  int handle_close (ACE_HANDLE,
-                            ACE_Reactor_Mask) override;
+  int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
 };
 
 int
@@ -81,11 +80,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                     argv,
                     ACE_DEFAULT_LOGGER_KEY,
                     // Don't ignore static services!
-                    0) == -1 && errno != ENOENT)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n%a"),
-                ACE_TEXT ("open"),
-                1));
+                    false) == -1 && errno != ENOENT)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n%a"),
+                  ACE_TEXT ("open"),
+                  1));
+    }
   else if (ACE_Reactor::instance ()->register_handler
     (SIGINT, std::addressof (shutdown_handler)) == -1)
     {

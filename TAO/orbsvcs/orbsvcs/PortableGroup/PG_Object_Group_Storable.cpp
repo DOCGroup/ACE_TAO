@@ -1,4 +1,5 @@
 #include "orbsvcs/PortableGroup/PG_Object_Group_Storable.h"
+#include <string>
 #include "orbsvcs/Log_Macros.h"
 
 #include "tao/Storable_File_Guard.h"
@@ -40,7 +41,7 @@ namespace TAO
   class Object_Group_File_Guard : public TAO::Storable_File_Guard
   {
   public:
-    Object_Group_File_Guard (TAO::PG_Object_Group_Storable &object_group, Method_Type method_type);
+    Object_Group_File_Guard (TAO::PG_Object_Group_Storable &object_group, Method_Type const method_type);
 
     ~Object_Group_File_Guard () override;
 
@@ -70,7 +71,7 @@ namespace TAO
 
 TAO::Object_Group_File_Guard::Object_Group_File_Guard (
   TAO::PG_Object_Group_Storable &object_group,
-  Method_Type method_type)
+  Method_Type const method_type)
   : TAO::Storable_File_Guard(true)
   , object_group_(object_group)
 {
@@ -409,8 +410,7 @@ TAO::PG_Object_Group_Storable::minimum_populate ()
   this->write (fg.peer ());
 }
 
-int
-TAO::PG_Object_Group_Storable::has_member_at (PortableGroup::Location const &location)
+bool TAO::PG_Object_Group_Storable::has_member_at (PortableGroup::Location const &location)
 {
   Object_Group_File_Guard fg (*this, SFG::ACCESSOR);
   return PG_Object_Group::has_member_at (location);
@@ -456,7 +456,7 @@ TAO::PG_Object_Group_Storable::read (TAO::Storable_Base & stream)
 {
   stream.rewind ();
 
-  ACE_CString group_name;
+  std::string group_name;
   stream >> group_name;
 
   PG_Object_Group::set_name (group_name.c_str ());
@@ -469,7 +469,7 @@ TAO::PG_Object_Group_Storable::read (TAO::Storable_Base & stream)
   read_cdr (stream, this->primary_location_);
 
   ///// reference_ /////
-  ACE_CString reference_ior;
+  std::string reference_ior;
   stream >> reference_ior;
   this->reference_ = this->orb_->string_to_object (reference_ior.c_str ());
 
@@ -494,11 +494,11 @@ TAO::PG_Object_Group_Storable::read (TAO::Storable_Base & stream)
 
   if (num_members == 0)
     {
-      this->empty_ = 1;
+      this->empty_ = true;
     }
   else
     {
-      this->empty_ = 0;
+      this->empty_ = false;
     }
 
   this->clear_members_map ();
@@ -510,7 +510,7 @@ TAO::PG_Object_Group_Storable::read (TAO::Storable_Base & stream)
       read_cdr (stream, the_location);
 
       ///// member /////
-      ACE_CString member_ior;
+      std::string member_ior;
       stream >> member_ior;
       CORBA::Object_var member =
         this->orb_->string_to_object (member_ior.c_str ());
@@ -530,7 +530,7 @@ TAO::PG_Object_Group_Storable::read (TAO::Storable_Base & stream)
       read_cdr (stream, location);
 
       ///// factory /////
-      ACE_CString factory_ior;
+      std::string factory_ior;
       stream >> factory_ior;
       CORBA::Object_var obj =
         this->orb_->string_to_object (factory_ior.c_str ());
@@ -566,7 +566,7 @@ TAO::PG_Object_Group_Storable::write (TAO::Storable_Base & stream)
 {
   stream.rewind ();
 
-  ACE_CString group_name = PG_Object_Group::get_name ();
+  std::string group_name = PG_Object_Group::get_name ();
   stream << group_name;
   stream << this->distribute_;
   stream << this->role_;

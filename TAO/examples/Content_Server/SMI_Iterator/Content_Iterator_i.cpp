@@ -20,8 +20,7 @@ Content_Iterator_i::~Content_Iterator_i ()
 }
 
 CORBA::Boolean
-Content_Iterator_i::next_chunk (CORBA::ULongLong offset,
-                                Web_Server::Chunk_Type_out chunk)
+Content_Iterator_i::next_chunk (CORBA::ULongLong const offset, Web_Server::Chunk_Type_out chunk)
 {
   // Initialize/allocate the Chunk_Type sequence
   Web_Server::Chunk_Type *tmp = 0;
@@ -32,7 +31,9 @@ Content_Iterator_i::next_chunk (CORBA::ULongLong offset,
   chunk = tmp;
 
   if (offset >= this->file_size_)
-    return 0;  // Applications shouldn't throw system exceptions.
+  {
+    return false;  // Applications shouldn't throw system exceptions.
+  }
 
   ACE_OFF_T const real_offset = ACE_OS::lseek (this->file_io_.get_handle (), static_cast<ACE_OFF_T> (offset), SEEK_SET);
 
@@ -88,7 +89,7 @@ Content_Iterator_i::next_chunk (CORBA::ULongLong offset,
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Sending chunk %d at offset <%u> of size <%u>\n"),
+              ACE_TEXT ("Sending chunk %d at offset <%Q> of size <%b>\n"),
               this->chunk_index_,
               offset,
               bytes_read));

@@ -467,7 +467,7 @@ template <class T> void
 ACE_Double_Linked_List_Iterator_Base<T>::dump_i () const
 {
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("current_ = %x"), this->current_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("current_ = %@"), this->current_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 }
 
@@ -1001,7 +1001,7 @@ ACE_Fixed_Set<T, ACE_SIZE>::insert (T const &item)
   if (first_free > -1)
     {
       this->search_structure_[first_free].item_ = item;
-      this->search_structure_[first_free].is_free_ = 0;
+      this->search_structure_[first_free].is_free_ = false;
       ++this->cur_size_;
       return 0;
     }
@@ -1345,13 +1345,13 @@ ACE_Bounded_Set<T>::insert (T const &item)
   if (first_free > -1)   // If we found a free spot let's reuse it.
     {
       this->search_structure_[first_free].item_ = item;
-      this->search_structure_[first_free].is_free_ = 0;
+      this->search_structure_[first_free].is_free_ = false;
       return 0;
     }
   else if (i < this->max_size_) // Insert at the end of the active portion.
     {
       this->search_structure_[i].item_ = item;
-      this->search_structure_[i].is_free_ = 0;
+      this->search_structure_[i].is_free_ = false;
       ++this->cur_size_;
       return 0;
     }
@@ -1946,10 +1946,12 @@ ACE_Array<T>::operator== (ACE_Array<T> const &s) const
 
   size_t const len = s.size ();
   for (size_t slot {}; slot < len; ++slot)
-    if ((*this)[slot] != s[slot])
-      {
-        return false;
-      }
+    {
+      if ((*this)[slot] != s[slot])
+        {
+          return false;
+        }
+    }
 
   return true;
 }

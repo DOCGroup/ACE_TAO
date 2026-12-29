@@ -99,11 +99,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                              "usage:  %s"
-                              " -t <test duration>"
-                              "\n",
-                              argv [0]),
-            -1);
+                           "usage:  %s"
+                           " -t <test duration>\n",
+                           argv [0]),
+                          -1);
       }
   // Indicates successful parsing of the command line
   return 0;
@@ -116,9 +115,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   {
     PortableInterceptor::ORBInitializer_ptr temp_initializer {};
 
-    ACE_NEW_RETURN (temp_initializer,
-                    Client_ORBInitializer(),
-                    -1);
+    ACE_NEW_RETURN (temp_initializer, Client_ORBInitializer (), -1);
     PortableInterceptor::ORBInitializer_var const initializer = temp_initializer;
 
     PortableInterceptor::register_orb_initializer (initializer.in ());
@@ -154,9 +151,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ClientTask task;
     if (task.activate (THR_NEW_LWP | THR_JOINABLE, 1) != 0)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                          "Cannot activate client threads\n"),
-                        1);
+      ACE_ERROR_RETURN ((LM_ERROR, "Cannot activate client threads\n"), 1);
     }
 
     task.wait ();
@@ -172,9 +167,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     orb = CORBA::ORB::_nil ();
 
     if (!reconnected) {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                          "Client was not able to reconnect to server 1.\n"),
-                        1);
+      ACE_ERROR_RETURN ((LM_ERROR, "Client was not able to reconnect to server 1.\n"), 1);
       return 1;
     }
   }

@@ -13,7 +13,7 @@
 #endif /* TAO_EXPLICIT_NEGOTIATE_CODESETS */
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT ("IOR");
-int verbose {};
+bool verbose {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -22,24 +22,26 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'o':
-        ior_output_file = get_opts.opt_arg ();
-        break;
-      case 'v':
-        verbose = 1;
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-o <iorfile> "
-                           "-v "
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+    {
+      switch (c)
+        {
+        case 'o':
+          ior_output_file = get_opts.opt_arg ();
+          break;
+        case 'v':
+          verbose = true;
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-o <iorfile> "
+                             "-v "
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -74,20 +76,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
         if (parse_args(argc, argv))
           {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("failed to parse args")),
-                              1);
+            ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("failed to parse args")), 1);
           }
 
         //Get reference to Root POA
         CORBA::Object_var obj =
-        orb->resolve_initial_references( "RootPOA");
+        orb->resolve_initial_references("RootPOA");
 
-        PortableServer::POA_var poa =
-          PortableServer::POA::_narrow( obj.in());
+        PortableServer::POA_var const poa =
+          PortableServer::POA::_narrow(obj.in ());
 
-        PortableServer::POAManager_var mgr =
-          poa->the_POAManager( );
+        PortableServer::POAManager_var const mgr =
+          poa->the_POAManager();
 
         // Activate POA Manager
         mgr->activate ();
@@ -99,8 +99,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         // reference, stringify it, and write it to a file.
         obj = poa->servant_to_reference(std::addressof (servant));
 
-        CORBA::String_var str =
-          orb->object_to_string( obj.in());
+        CORBA::String_var const str =
+          orb->object_to_string(obj.in ());
 
         {
           std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (

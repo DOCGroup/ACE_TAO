@@ -133,33 +133,35 @@ int
 Time_Date_Servant::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("dn:o:"));
-  int c = 0;
+  int c;
 
   this->orb_ = "ORB";
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'd':  // debug flag.
-        ++TAO_debug_level;
-        break;
-      case 'o':  // output the IOR to a file.
-        this->ior_output_file_ = get_opts.opt_arg ();
-        break;
+  {
+      switch (c)
+        {
+        case 'd':  // debug flag.
+          ++TAO_debug_level;
+          break;
+        case 'o':  // output the IOR to a file.
+          this->ior_output_file_ = get_opts.opt_arg ();
+          break;
           // Find the ORB in the Service Repository.
-      case 'n':
-        this->orb_ = ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ());
-        break;
-      case '?':  // display help for use of the server.
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("usage:  %s")
-                           ACE_TEXT (" [-d]")
-                           ACE_TEXT (" [-o] <ior_output_file>")
-                           ACE_TEXT ("\n"),
-                           argv [0]),
-                          -1);
-      }
+        case 'n':
+          this->orb_ = ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ());
+          break;
+        case '?':  // display help for use of the server.
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("usage:  %s")
+                             ACE_TEXT (" [-d]")
+                             ACE_TEXT (" [-o] <ior_output_file>")
+                             ACE_TEXT ("\n"),
+                             argv [0]),
+                            -1);
+        }
+  }
 
   // Indicates successful parsing of command line.
   return 0;

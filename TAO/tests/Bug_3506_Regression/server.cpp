@@ -45,7 +45,7 @@ public:
 
   void shutdown () override
   {
-    m_ORB_p->shutdown (0);
+    m_ORB_p->shutdown (false);
   }
 
   void foo (::IF_EXE_M_R::Test_Struct const &ts) override
@@ -107,7 +107,7 @@ Main_C::Create (int argc, ACE_TCHAR * argv[])
       PortableServer::ObjectId_var const id = poa->activate_object (servant);
       CORBA::Object_var const object = poa->id_to_reference (id.in ());
 
-      IF_EXE_M_R::IF_ExeCtrlData_var hello = IF_EXE_M_R::IF_ExeCtrlData::_narrow (object.in ());
+      IF_EXE_M_R::IF_ExeCtrlData_var const hello = IF_EXE_M_R::IF_ExeCtrlData::_narrow (object.in ());
 
       CORBA::String_var ior = m_ORB_p->object_to_string (hello.in ());
 
@@ -117,7 +117,10 @@ Main_C::Create (int argc, ACE_TCHAR * argv[])
           ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
         if (!output_file)
           {
-            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s\n", ior_output_file), 1);
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open output file for writing IOR: %s\n",
+                               ior_output_file),
+                              1);
           }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }

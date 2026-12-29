@@ -79,9 +79,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       rootPOA->create_thread_policy (PortableServer::ORB_CTRL_MODEL);
 
     PortableServer::POA_var demoPOA
-      = rootPOA->create_POA ("HelloWorldServer",
-                              poa_manager.in (),
-                              policies);
+      = rootPOA->create_POA ("HelloWorldServer", poa_manager.in (), policies);
 
     for (CORBA::ULong i = 0;
         i < policies.length ();
@@ -97,7 +95,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         Demo_HelloWorld_i * hello = new Demo_HelloWorld_i(orb.in());
 
         // Get the Object ID.
-        PortableServer::ObjectId_var oid =  PortableServer::string_to_ObjectId ("shutdown");
+        PortableServer::ObjectId_var const oid =  PortableServer::string_to_ObjectId ("shutdown");
         demoPOA->activate_object_with_id (oid.in (),  hello);
 
 
@@ -139,7 +137,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     orb->run ();
 
     // Destroy the POA, waiting until the destruction terminates
-    rootPOA->destroy (1, 1);
+    rootPOA->destroy (true, true);
     orb->destroy ();
   }
   catch (CORBA::Exception const &e)

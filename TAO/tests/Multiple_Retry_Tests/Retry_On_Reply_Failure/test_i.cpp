@@ -44,7 +44,7 @@ Simple_Server_i::test_is_a (char const * /* type */)
     throw ::CORBA::INV_OBJREF (CORBA::OMGVMCID | 1, CORBA::COMPLETED_NO);
   }
 
-  return 0;
+  return false;
 }
 
 void

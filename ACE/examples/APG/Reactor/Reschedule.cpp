@@ -12,12 +12,11 @@ class MyTimerHandler : public ACE_Event_Handler
 public:
   MyTimerHandler &operator= (MyTimerHandler const &) = delete;
   MyTimerHandler &operator= (MyTimerHandler &&) = delete;
+
   int handle_timeout (ACE_Time_Value const &current_time, void const * = nullptr) override
   {
     time_t const epoch = (static_cast<timespec_t> (current_time)).tv_sec;
-    ACE_DEBUG ((LM_INFO,
-                ACE_TEXT ("handle_timeout: %s"),
-                ACE_OS::ctime (&epoch)));
+    ACE_DEBUG ((LM_INFO, ACE_TEXT ("handle_timeout: %C"), ACE_OS::ctime (&epoch)));
     return 0;
   }
 };
@@ -51,7 +50,7 @@ public:
   }
 
 private:
-  long timerId_;
+  long const timerId_;
   int currentInterval_;
 };
 // Listing 1

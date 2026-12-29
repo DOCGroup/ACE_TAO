@@ -23,8 +23,8 @@ Thread_Pool::Thread_Pool (CORBA::ORB_ptr orb,
                       n_threads) == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  "%p\n",
-                  "activate failed\n"));
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("activate failed\n")));
     }
 }
 
@@ -48,8 +48,8 @@ Thread_Pool::shutdown ()
       if (this->put (mb1) == -1)
         {
           ACE_ERROR ((LM_ERROR,
-                      "(%t) %p\n",
-                      "put"));
+                      ACE_TEXT ("(%t) %p\n"),
+                      ACE_TEXT ("put")));
         }
 
       // this sleep helps to shutdown correctly -> was an error!

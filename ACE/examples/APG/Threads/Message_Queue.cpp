@@ -10,7 +10,7 @@
 int
 HA_CommandHandler::svc ()
 {
-  while(1)
+  while (true)
     {
       ACE_Message_Block *mb = 0;
       if (this->getq (mb) == -1)
@@ -116,7 +116,7 @@ Message_Receiver::handle_input (ACE_HANDLE)
 }
 // Listing 2
 
-static void report_usage (int argc, ACE_TCHAR *argv[])
+static void report_usage (int const argc, ACE_TCHAR *argv[])
 {
   if (argc < 2)
     {

@@ -19,7 +19,7 @@ ACE_TCHAR const * const scpc_unloadOrb = ACE_REMOVE_SERVICE_DIRECTIVE ("testDllO
 
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACE_DEBUG ((LM_DEBUG,"\nbefore first load process directive\n"));
+  ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("\nbefore first load process directive\n")));
   if (0 > ACE_Service_Config::process_directive (scpc_loadOrb))
   {
     return -1;
@@ -27,7 +27,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   ACE_OS::sleep (2);
 
-  ACE_DEBUG ((LM_DEBUG,"\nbefore first unload process directive\n"));
+  ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("\nbefore first unload process directive\n")));
   if (0 > ACE_Service_Config::process_directive (scpc_unloadOrb))
   {
     return -1;

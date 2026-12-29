@@ -48,9 +48,9 @@ namespace TAO
       /// state/info to the service handler upon creation.  Currently used
       /// by HTIOP to pass protocol configuration properties.
       Connect_Creation_Strategy (ACE_Thread_Manager * = nullptr,
-                                 TAO_ORB_Core* orb_core = nullptr,
-                                 void *arg = nullptr,
-                                 CORBA::Boolean flag = false);
+                                          TAO_ORB_Core* orb_core = nullptr,
+                                          void *arg = nullptr,
+                                          CORBA::Boolean flag = false);
       Connect_Creation_Strategy (Connect_Creation_Strategy const&) = delete;
       Connect_Creation_Strategy (Connect_Creation_Strategy&&) = delete;
       Connect_Creation_Strategy& operator= (Connect_Creation_Strategy const&) = delete;

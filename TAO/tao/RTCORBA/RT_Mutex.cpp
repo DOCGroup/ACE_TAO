@@ -34,8 +34,10 @@ TAO_RT_Mutex::try_lock (TimeBase::TimeT wait_time)
   int result {};
 
   if (wait_time == 0)
-    // No wait.
-    result = this->mu_.tryacquire ();
+    {
+      // No wait.
+      result = this->mu_.tryacquire ();
+    }
   else
     {
       // Wait for the specified amount of time before giving up.

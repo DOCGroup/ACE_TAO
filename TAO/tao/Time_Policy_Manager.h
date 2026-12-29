@@ -7,6 +7,7 @@
 #define TIME_POLICY_MANAGER_H
 
 #include /**/ "ace/pre.h"
+#include <string>
 
 #include "tao/TAO_Export.h"
 
@@ -65,7 +66,7 @@ private:
 
   Time_Policy_Setting time_policy_setting_;
 
-  ACE_CString time_policy_name_;
+  std::string time_policy_name_;
 };
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO, TAO_Time_Policy_Manager)

@@ -39,8 +39,9 @@ class ACE_Pair_Caching_Utility
 public:
   using CLEANUP_STRATEGY = ACLE<KEY, VALUE, CONTAINER>;
 
-  ACE_Pair_Caching_Utility (ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = nullptr,
-                            bool delete_cleanup_strategy = false);
+  ACE_Pair_Caching_Utility (
+    ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = nullptr,
+    bool delete_cleanup_strategy = false);
   ~ACE_Pair_Caching_Utility ();
 
   ACE_Pair_Caching_Utility (ACE_Pair_Caching_Utility const&) = delete;
@@ -89,8 +90,9 @@ public:
   using CLEANUP_STRATEGY = ARHCLE<KEY, VALUE, CONTAINER>;
   using CLEANUP_STRATEGY_BASE = ACLE<KEY, VALUE, CONTAINER>;
 
-  ACE_Recyclable_Handler_Caching_Utility (ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = nullptr,
-                                          bool delete_cleanup_strategy = false);
+  ACE_Recyclable_Handler_Caching_Utility (
+    ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = nullptr,
+    bool delete_cleanup_strategy = false);
   ~ACE_Recyclable_Handler_Caching_Utility ();
 
   ACE_Recyclable_Handler_Caching_Utility (ACE_Recyclable_Handler_Caching_Utility const&) = delete;
@@ -141,8 +143,9 @@ public:
   using CLEANUP_STRATEGY = ARRHCLE<KEY, VALUE, CONTAINER>;
   using CLEANUP_STRATEGY_BASE = ACLE<KEY, VALUE, CONTAINER>;
 
-  ACE_Refcounted_Recyclable_Handler_Caching_Utility (ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = nullptr,
-                                                     bool delete_cleanup_strategy = false);
+  ACE_Refcounted_Recyclable_Handler_Caching_Utility (
+    ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = nullptr,
+    bool delete_cleanup_strategy = false);
   ~ACE_Refcounted_Recyclable_Handler_Caching_Utility ();
 
   ACE_Refcounted_Recyclable_Handler_Caching_Utility (ACE_Refcounted_Recyclable_Handler_Caching_Utility const&) = delete;

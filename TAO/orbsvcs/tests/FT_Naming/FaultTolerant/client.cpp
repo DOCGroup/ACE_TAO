@@ -210,7 +210,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           if (i<2)
           {
             ACE_ERROR((LM_ERROR,
-                       ACE_TEXT ("Invalid depth, must be 2 or more\n")));
+                         ACE_TEXT ("Invalid depth, must be 2 or more\n")));
             ACE_OS::exit(RC_ERROR);
           }
           c_depth = i;
@@ -270,16 +270,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
         default:
           ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("Argument %c \n usage:  %s")
-                             ACE_TEXT (" [-b <breadth of context tree>]")
-                             ACE_TEXT (" [-d <depth of context tree>]")
-                             ACE_TEXT (" [-o <breadth of object tree>]")
-                             ACE_TEXT (" -p <ior of first name server>")
-                             ACE_TEXT (" -q <ior of second name server>")
-                             ACE_TEXT (" -r <ior of first naming server>")
-                             ACE_TEXT (" -s <ior of second naming server>")
-                             ACE_TEXT ("\n")),
-                             RC_ERROR);
+                               ACE_TEXT ("Argument %c \n usage:  %s")
+                               ACE_TEXT (" [-b <breadth of context tree>]")
+                               ACE_TEXT (" [-d <depth of context tree>]")
+                               ACE_TEXT (" [-o <breadth of object tree>]")
+                               ACE_TEXT (" -p <ior of first name server>")
+                               ACE_TEXT (" -q <ior of second name server>")
+                               ACE_TEXT (" -r <ior of first naming server>")
+                               ACE_TEXT (" -s <ior of second naming server>")
+                               ACE_TEXT ("\n")),
+                               RC_ERROR);
         }
 
     switch(test_type) {
@@ -1552,7 +1552,7 @@ do_persistence_objectgroup_test (
             if (locations->length () != num_locations)
               {
                 ACE_ERROR ((LM_ERROR,
-                            ACE_TEXT ("ERROR: Expected %d members but got %d ")
+                            ACE_TEXT ("ERROR: Expected %u members but got %u ")
                             ACE_TEXT ("instead\n"),
                             num_locations, locations->length ()));
               }

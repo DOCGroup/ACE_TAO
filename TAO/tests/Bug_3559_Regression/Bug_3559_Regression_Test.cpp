@@ -60,7 +60,7 @@ check_logging ()
 }
 
 int
-check_flags (u_long flags, int verbose)
+check_flags (u_long const flags, int const verbose)
 {
   int result {};
   switch (verbose)
@@ -175,8 +175,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             u_long const log_flags = ACE_LOG_MSG->flags ();
 
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("log flags %d verbose: %d\n"),
-                      log_flags, verbose));
+                        ACE_TEXT ("log flags %Lu verbose: %d\n"),
+                        log_flags, verbose));
 
             result += check_flags (log_flags, verbose);
 

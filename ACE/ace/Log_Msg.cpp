@@ -140,8 +140,8 @@ private:
 #endif /* ! ACE_MT_SAFE */
 };
 
-ACE_Log_Msg_Backend *ACE_Log_Msg_Manager::log_backend_ = nullptr;
-ACE_Log_Msg_Backend *ACE_Log_Msg_Manager::custom_backend_ = nullptr;
+ACE_Log_Msg_Backend *ACE_Log_Msg_Manager::log_backend_ {};
+ACE_Log_Msg_Backend *ACE_Log_Msg_Manager::custom_backend_ {};
 
 #ifndef ACE_DEFAULT_LOG_BACKEND_FLAGS
 #  ifdef ACE_ANDROID
@@ -191,16 +191,16 @@ int ACE_Log_Msg_Manager::init_backend (u_long const *flags)
         }
       else
 #endif
-        ACE_NEW_RETURN (ACE_Log_Msg_Manager::log_backend_,
-                        ACE_Log_Msg_IPC,
-                        -1);
+        {
+          ACE_NEW_RETURN (ACE_Log_Msg_Manager::log_backend_, ACE_Log_Msg_IPC, -1);
+        }
     }
 
   return 0;
 }
 
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
-ACE_Recursive_Thread_Mutex *ACE_Log_Msg_Manager::lock_ = nullptr;
+ACE_Recursive_Thread_Mutex *ACE_Log_Msg_Manager::lock_ {};
 
 ACE_Recursive_Thread_Mutex *
 ACE_Log_Msg_Manager::get_lock ()
@@ -304,10 +304,12 @@ ACE_Log_Msg::instance ()
             [ACE_OS_Object_Manager::ACE_LOG_MSG_INSTANCE_LOCK]);
 
       if (ACE_OS_Object_Manager::starting_up())
-        //This function is called before ACE_OS_Object_Manager is
-        //initialized.  So the lock might not be valid.  Assume it's
-        //single threaded and so don't need the lock.
-        ;
+        {
+          //This function is called before ACE_OS_Object_Manager is
+          //initialized.  So the lock might not be valid.  Assume it's
+          //single threaded and so don't need the lock.
+          ;
+        }
       else
       {
         ACE_OS::thread_mutex_lock (lock);
@@ -322,10 +324,12 @@ ACE_Log_Msg::instance ()
                                       &ACE_TSS_CLEANUP_NAME) != 0)
             {
               if (ACE_OS_Object_Manager::starting_up())
-                //This function is called before ACE_OS_Object_Manager is
-                //initialized.  So the lock might not be valid.  Assume it's
-                //single threaded and so don't need the lock.
-                ;
+                {
+                  //This function is called before ACE_OS_Object_Manager is
+                  //initialized.  So the lock might not be valid.  Assume it's
+                  //single threaded and so don't need the lock.
+                  ;
+                }
               else
               {
                 ACE_OS::thread_mutex_unlock (lock);
@@ -337,10 +341,12 @@ ACE_Log_Msg::instance ()
         }
 
       if (ACE_OS_Object_Manager::starting_up())
-        //This function is called before ACE_OS_Object_Manager is
-        //initialized.  So the lock might not be valid.  Assume it's
-        //single threaded and so don't need the lock.
-        ;
+        {
+          //This function is called before ACE_OS_Object_Manager is
+          //initialized.  So the lock might not be valid.  Assume it's
+          //single threaded and so don't need the lock.
+          ;
+        }
       else
       {
         ACE_OS::thread_mutex_unlock (lock);
@@ -375,9 +381,9 @@ ACE_Log_Msg::instance ()
       if (ACE_Thread::setspecific (*(log_msg_tss_key()),
                                     reinterpret_cast<void *> (tss_log_msg))
           != 0)
-        {
-          return nullptr; // Major problems, this should *never* happen!
-        }
+      {
+        return nullptr; // Major problems, this should *never* happen!
+      }
     }
 
   return tss_log_msg;
@@ -445,10 +451,10 @@ ACE_Log_Msg::program_name ()
 }
 
 /// Name of the local host.
-ACE_TCHAR const *ACE_Log_Msg::local_host_ = nullptr;
+ACE_TCHAR const *ACE_Log_Msg::local_host_ {};
 
 /// Records the program name.
-ACE_TCHAR const *ACE_Log_Msg::program_name_ = nullptr;
+ACE_TCHAR const *ACE_Log_Msg::program_name_ {};
 
 /// Default is to use stderr.
 u_long ACE_Log_Msg::flags_ = ACE_DEFAULT_LOG_FLAGS;
@@ -2349,8 +2355,12 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
             }
 
           if (!skip_nul_locate)
-            while (*bp != '\0') // Locate end of bp.
-              ++bp;
+            {
+              while (*bp != '\0') // Locate end of bp.
+                {
+                  ++bp;
+                }
+            }
         }
     }
 
@@ -2511,8 +2521,7 @@ void ACE_Log_Formatter::prepare_format ()
   while (char const *const pct = ACE_OS::strchr (this->format_, '%'))
     {
       bool const escaped = pct[1] == '%';
-      this->format_ += 1 + this->copy_trunc (this->format_,
-                                             pct - this->format_ + escaped);
+      this->format_ += 1 + this->copy_trunc (this->format_, pct - this->format_ + escaped);
       if (!this->bspace_)
         {
           return;
@@ -2672,10 +2681,8 @@ bool ACE_Log_Formatter::process_conversion ()
         return false;
       {
         char day_and_time[27];
-        char const *const time =
-          ACE::timestamp (day_and_time, sizeof day_and_time, true);
-        len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_,
-                                this->in_prog_ == 'T' ? time : day_and_time);
+        char const *const time = ACE::timestamp (day_and_time, sizeof day_and_time, true);
+        len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_, this->in_prog_ == 'T' ? time : day_and_time);
         ACE_UPDATE_COUNT (this->bspace_, len);
         this->bp_ += len;
       }
@@ -3121,9 +3128,9 @@ ACE_Log_Msg::log (ACE_Log_Record &log_record,
       if (ACE_BIT_ENABLED (flags,
                            ACE_Log_Msg::STDERR)
           && !suppress_stderr) // This is taken care of by our caller.
-        log_record.print (ACE_Log_Msg::local_host_,
-                          flags,
-                          stderr);
+        {
+          log_record.print (ACE_Log_Msg::local_host_, flags, stderr);
+        }
 #else
       ACE_UNUSED_ARG (suppress_stderr);
 #endif
@@ -3155,14 +3162,16 @@ ACE_Log_Msg::log (ACE_Log_Record &log_record,
       if (ACE_BIT_ENABLED (flags,
                            ACE_Log_Msg::OSTREAM)
           && this->msg_ostream () != nullptr)
-        log_record.print (ACE_Log_Msg::local_host_,
-                          flags,
+        {
+          log_record.print (ACE_Log_Msg::local_host_,
+                            flags,
 #if defined (ACE_LACKS_IOSTREAM_TOTALLY)
                             static_cast<FILE *> (this->msg_ostream ())
 #else  /* ! ACE_LACKS_IOSTREAM_TOTALLY */
                             *this->msg_ostream ()
 #endif /* ! ACE_LACKS_IOSTREAM_TOTALLY */
-                          );
+                            );
+        }
 
       if (tracing)
         {
@@ -3195,8 +3204,7 @@ ACE_Log_Msg::log_hexdump (ACE_Log_Priority log_priority,
       text_sz = ACE_OS::strlen (text);
     }
 
-  size_t const total_buffer_size =
-    ACE_Log_Record::MAXLOGMSGLEN - ACE_Log_Record::VERBOSE_LEN + text_sz;
+  size_t const total_buffer_size = ACE_Log_Record::MAXLOGMSGLEN - ACE_Log_Record::VERBOSE_LEN + text_sz;
 
   ACE_Array<ACE_TCHAR> msg_buf(total_buffer_size);
   if (msg_buf.size() == 0)
@@ -3210,10 +3218,7 @@ ACE_Log_Msg::log_hexdump (ACE_Log_Priority log_priority,
 
   if (text)
     {
-      wr_ptr += ACE_OS::snprintf (wr_ptr,
-                                  end_ptr - wr_ptr,
-                                  ACE_TEXT ("%") ACE_TEXT_PRIs ACE_TEXT (" - "),
-                                  text);
+      wr_ptr += ACE_OS::snprintf (wr_ptr, end_ptr - wr_ptr, ACE_TEXT ("%") ACE_TEXT_PRIs ACE_TEXT (" - "), text);
     }
 
   wr_ptr += ACE_OS::snprintf (wr_ptr,
@@ -3308,14 +3313,14 @@ ACE_Log_Msg::dump () const
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nlocal_host_ = %s\n"),
               this->local_host_ ? this->local_host_
                                 : ACE_TEXT ("<unknown>")));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nflags_ = 0x%x\n"), this->flags_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nflags_ = 0x%Lu\n"), this->flags_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ntrace_depth_ = %d\n"),
               this->trace_depth_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ntrace_active_ = %d\n"),
               this->trace_active_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ntracing_enabled_ = %d\n"),
               this->tracing_enabled_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\npriority_mask_ = 0x%x\n"),
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\npriority_mask_ = 0x%Lu\n"),
               this->priority_mask_));
   if (this->thr_desc_ != 0 && this->thr_desc_->state () != 0)
     {
@@ -3517,9 +3522,11 @@ ACE_Log_Msg::inherit_hook (ACE_OS_Thread_Descriptor *thr_desc,
   // descriptor in.
 
   if (thr_desc != nullptr)
-    // This downcast is safe.  We do it to avoid having to #include
-    // ace/Thread_Manager.h.
-    new_log->thr_desc (static_cast<ACE_Thread_Descriptor *> (thr_desc));
+    {
+      // This downcast is safe.  We do it to avoid having to #include
+      // ace/Thread_Manager.h.
+      new_log->thr_desc (static_cast<ACE_Thread_Descriptor *> (thr_desc));
+    }
   // Block the thread from proceeding until
   // thread manager has thread descriptor ready.
 #endif /* ! ACE_THREADS_DONT_INHERIT_LOG_MSG  &&  ! ACE_HAS_MINIMAL_ACE_OS */

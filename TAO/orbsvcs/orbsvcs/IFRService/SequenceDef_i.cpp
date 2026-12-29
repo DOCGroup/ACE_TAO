@@ -189,9 +189,7 @@ TAO_SequenceDef_i::destroy_element_type ()
                                             "element_path",
                                             element_path);
 
-  CORBA::DefinitionKind def_kind =
-    TAO_IFR_Service_Utils::path_to_def_kind (element_path,
-                                             this->repo_);
+  CORBA::DefinitionKind def_kind = TAO_IFR_Service_Utils::path_to_def_kind (element_path, this->repo_);
 
   switch (def_kind)
   {

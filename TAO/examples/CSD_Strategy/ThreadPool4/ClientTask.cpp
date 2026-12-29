@@ -45,8 +45,8 @@ ClientTask::svc ()
       CORBA::Long const value = this->foo_->op3 ();
 
       ACE_DEBUG ((LM_DEBUG,
-                 "(%P|%t) ===> Value retrieved from op3() == %d\n",
-                 value));
+                      "(%P|%t) ===> Value retrieved from op3() == %d\n",
+                      value));
 
       for (CORBA::Long j = 1; j <= 5; ++j)
         {
@@ -62,30 +62,29 @@ ClientTask::svc ()
       catch (FooException const& )
       {
         ACE_DEBUG ((LM_DEBUG,
-                   "(%P|%t) ===> Caught FooException - as expected.\n"));
+                          "(%P|%t) ===> Caught FooException - as expected.\n"));
       }
 
           // Two-way calls with inout parameters.
       CORBA::String_var message = CORBA::string_dup ("Hello! ");
       CORBA::Boolean result
-        = this->foo_->op6( "TAO User", message.inout());
+        = this->foo_->op6("TAO User", message.inout ());
 
       if (result)
         {
           ACE_DEBUG ((LM_DEBUG,
-                     "(%P|%t) ===> Message from op6() == %s\n",
-                     message.in ()));
+                          "(%P|%t) ===> Message from op6() == %C\n",
+                          message.in ()));
         }
       else
         {
-          ACE_DEBUG((LM_DEBUG,
-                     "(%P|%t) ===> op6() returned false.\n"));
+          ACE_DEBUG((LM_DEBUG, "(%P|%t) ===> op6() returned false.\n"));
         }
 
           // Callback test.
           this->foo_->callback_object (this->callback_.in ());
 
-      this->foo_->test_callback ();
+          this->foo_->test_callback ();
 
           // One-way calls with various arguments.
       CORBA::String_var const ub_string = CORBA::string_dup ("UNBOUNDED STRING");
@@ -94,14 +93,14 @@ ClientTask::svc ()
       CORBA::String_var const bd_string = CORBA::string_dup ("BOUNDED STRING");
       this->foo_->test_bounded_string_arg (bd_string.in ());
 
-      Fixed_Array fixed_array {};
+          Fixed_Array fixed_array {};
 
       for (CORBA::ULong m = 0; m < 20; m ++)
         {
           fixed_array[m] = i + m;
         }
 
-      this->foo_->test_fixed_array_arg (fixed_array);
+          this->foo_->test_fixed_array_arg (fixed_array);
 
       Var_Array var_array {};
       var_array[0] = CORBA::string_dup ("STRING 1");
@@ -129,20 +128,18 @@ ClientTask::svc ()
       t.second = 10;
       this->foo_->test_fixed_size_arg (t);
 
-      this->foo_->test_fixed_size_arg_two_way (t);
+          this->foo_->test_fixed_size_arg_two_way (t);
 
-      CORBA::Boolean special_value = 1;
-      this->foo_->test_special_basic_arg (special_value);
+          CORBA::Boolean const special_value = true;
+          this->foo_->test_special_basic_arg (special_value);
 
       this->foo_->test_objref_arg (this->callback_.in ());
     }
 
-    ACE_DEBUG((LM_DEBUG,
-              "(%P|%t) ClientTask::svc - Invoke foo->done()\n"));
+    ACE_DEBUG((LM_DEBUG, "(%P|%t) ClientTask::svc - Invoke foo->done()\n"));
 
     this->foo_->done ();
-    ACE_DEBUG((LM_DEBUG,
-              "(%P|%t) ClientTask::svc - Back from foo->done()\n"));
+    ACE_DEBUG((LM_DEBUG, "(%P|%t) ClientTask::svc - Back from foo->done()\n"));
   }
   catch (CORBA::Exception const& ex)
   {

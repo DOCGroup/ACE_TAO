@@ -67,7 +67,7 @@ Test_Unbounded_String::run_sii_test (Alt_Mapping_ptr objref)
 }
 
 CORBA::Boolean
-Test_Unbounded_String::check_validity ()
+Test_Unbounded_String::check_validity () const
 {
   CORBA::ULong const len = this->in_.length ();
 
@@ -82,7 +82,7 @@ Test_Unbounded_String::check_validity ()
 }
 
 CORBA::Boolean
-Test_Unbounded_String::check_validity (CORBA::Request_ptr )
+Test_Unbounded_String::check_validity (CORBA::Request_ptr ) const
 {
   // No need to retrieve anything because, for all the args and
   // the return, we provided the memory and we own it.
@@ -90,14 +90,14 @@ Test_Unbounded_String::check_validity (CORBA::Request_ptr )
 }
 
 void
-Test_Unbounded_String::print_values ()
+Test_Unbounded_String::print_values () const
 {
   ACE_DEBUG ((LM_DEBUG,
               "\n=*=*=*=*=*=*\n"
-              "in with len (%d) = %s\n"
-              "inout with len (%d) = %s\n"
-              "out with len (%d) = %s\n"
-              "ret with len (%d) = %s\n"
+              "in with len (%B) = %s\n"
+              "inout with len (%B) = %s\n"
+              "out with len (%B) = %s\n"
+              "ret with len (%B) = %s\n"
               "\n=*=*=*=*=*=*\n",
               this->in_.length (),
               this->in_.c_str (),

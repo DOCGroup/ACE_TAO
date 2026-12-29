@@ -21,7 +21,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
+                           ACE_TEXT ("usage:  %s ")
                            "-k <ior>"
                            "\n",
                            argv [0]),
@@ -88,7 +88,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (service.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil service reference <%s>\n",
+                             ACE_TEXT ("Nil service reference <%s>\n"),
                              ior),
                             1);
         }

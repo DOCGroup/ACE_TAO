@@ -121,10 +121,12 @@ disable_signal (int sigmin, int sigmax)
 # else
   if (ACE_OS::thr_sigsetmask (SIG_BLOCK, &signal_set, nullptr) != 0)
 # endif /* ACE_LACKS_PTHREAD_THR_SIGSETMASK */
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Error: (%P|%t): %p\n"),
-                       ACE_TEXT ("SIG_BLOCK failed")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Error: (%P|%t): %p\n"),
+                         ACE_TEXT ("SIG_BLOCK failed")),
+                        -1);
+    }
 #else
   ACE_UNUSED_ARG (sigmin);
   ACE_UNUSED_ARG (sigmax);
@@ -302,8 +304,8 @@ Sender::Sender (ACE_HANDLE handle,
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Reference count in Sender::Sender() is %d\n"),
-                  this->reference_count_.load ()));
+                  ACE_TEXT ("(%t) Reference count in Sender::Sender() is %q\n"),
+                  static_cast<ACE_INT64> (this->reference_count_.load ())));
     }
 }
 
@@ -312,8 +314,8 @@ Sender::~Sender ()
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Reference count in ~Sender::Sender() is %d\n"),
-                  this->reference_count_.load ()));
+                  ACE_TEXT ("(%t) Reference count in ~Sender::Sender() is %q\n"),
+                  static_cast<ACE_INT64> (this->reference_count_.load ())));
     }
 
   // Close the socket that we are responsible for.
@@ -326,8 +328,8 @@ Sender::handle_input (ACE_HANDLE)
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Reference count in Sender::handle_input() is %d\n"),
-                  this->reference_count_.load ()));
+                  ACE_TEXT ("(%t) Reference count in Sender::handle_input() is %q\n"),
+                  static_cast<ACE_INT64> (this->reference_count_.load ())));
     }
 
   //
@@ -427,8 +429,8 @@ Receiver::Receiver (ACE_Thread_Manager &thread_manager,
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Reference count in Receiver::Receiver() is %d\n"),
-                  this->reference_count_.load ()));
+                  ACE_TEXT ("(%t) Reference count in Receiver::Receiver() is %q\n"),
+                  static_cast<ACE_INT64> (this->reference_count_.load ())));
     }
 }
 
@@ -437,8 +439,8 @@ Receiver::~Receiver ()
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Reference count in ~Receiver::Receiver() is %d\n"),
-                  this->reference_count_.load ()));
+                  ACE_TEXT ("(%t) Reference count in ~Receiver::Receiver() is %q\n"),
+                  static_cast<ACE_INT64> (this->reference_count_.load ())));
     }
 
   // Close the socket that we are responsible for.
@@ -489,7 +491,7 @@ Receiver::handle_input (ACE_HANDLE handle)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT("(%t) Receiver::handle input, ")
-                  ACE_TEXT("h = %H, result = %d %p\n"),
+                  ACE_TEXT("h = %H, result = %b %p\n"),
                   handle_, result, ACE_TEXT("ACE::recv_n")));
     }
 
@@ -1080,8 +1082,10 @@ Close_Socket_Thread::svc ()
       // receiver is threaded, either socket can be closed.
       if (this->make_invocations_ &&
           this->run_receiver_thread_)
-        // Randomize which socket to close.
-        close_client = ACE_OS::rand_r (&seed) % 2;
+        {
+          // Randomize which socket to close.
+          close_client = ACE_OS::rand_r (&seed) % 2;
+        }
 
       // If the invocation thread is making invocations, only close
       // the client socket.

@@ -19,7 +19,7 @@ class test_i :
   public virtual POA_test
 {
 public:
-  test_i (PortableServer::POA_ptr poa);
+  explicit test_i (PortableServer::POA_ptr poa);
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i &operator= (test_i const &) = delete;
@@ -45,6 +45,7 @@ class Task : public ACE_Task_Base
 public:
   Task &operator= (Task const &) = delete;
   Task &operator= (Task &&) = delete;
+
   void object (test_ptr test);
 
   int svc () override;
@@ -78,7 +79,7 @@ class Servant_Locator :
   public PortableServer::ServantLocator
 {
 public:
-  Servant_Locator (PortableServer::POA_ptr poa);
+  explicit Servant_Locator (PortableServer::POA_ptr poa);
   Servant_Locator (Servant_Locator const &) = delete;
   Servant_Locator (Servant_Locator &&) = delete;
   Servant_Locator &operator= (Servant_Locator const &) = delete;
@@ -262,10 +263,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[current_length++] =
         root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
-      PortableServer::POA_var child_poa =
-        root_poa->create_POA ("child",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var child_poa = root_poa->create_POA ("child", poa_manager.in (), policies);
 
       if (!set_nil_servant_manager (child_poa.in ()))
       {

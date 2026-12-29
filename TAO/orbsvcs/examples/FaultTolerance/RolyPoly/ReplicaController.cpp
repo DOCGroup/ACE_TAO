@@ -95,7 +95,7 @@ ReplicaController (CORBA::ORB_ptr orb)
 
   ACE_INET_Addr address (10000, "239.255.0.1");
 
-  ACE_DEBUG ((LM_DEBUG, "Becoming a member with id %s\n",
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Becoming a member with id %C\n"),
               uuid.to_string ()->c_str ()));
 
   group_.reset (new ACE_TMCast::Group (address, uuid.to_string ()->c_str ()));
@@ -137,12 +137,12 @@ listener ()
 
       if (!cdr.good_bit ())
       {
-        ACE_DEBUG ((LM_DEBUG, "CDR failed\n"));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("CDR failed\n")));
           //@@ what to do?
         }
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Received log for %s with rid %i\n",
+                  ACE_TEXT ("Received log for %C with rid %i\n"),
                   client_id.in (),
                   retention_id));
 
@@ -169,11 +169,11 @@ listener ()
   catch (ACE_TMCast::Group::Failed const&)
   {
     ACE_DEBUG ((LM_DEBUG,
-                "Group failure. Perhaps, I am alone in the group.\n"));
+                ACE_TEXT ("Group failure. Perhaps, I am alone in the group.\n")));
   }
   catch (ACE_TMCast::Group::InsufficienSpace const&)
   {
-    ACE_DEBUG ((LM_DEBUG, "Group::InsufficienSpace\n"));
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Group::InsufficienSpace\n")));
   }
 
   orb_->shutdown (false);
@@ -211,7 +211,7 @@ ReplicaController::tao_ft_interception_point (
     extract_context (ri));
 
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) Received request from %C with rid %i\n",
+              ACE_TEXT ("(%P|%t) Received request from %C with rid %i\n"),
               ftr->client_id.in (),
               ftr->retention_id));
 
@@ -222,7 +222,7 @@ ReplicaController::tao_ft_interception_point (
   if (log_.contains (rid))
   {
     ACE_DEBUG ((LM_DEBUG,
-                "(%P|%t) Replaying reply for %C with rid %i\n",
+                ACE_TEXT ("(%P|%t) Replaying reply for %C with rid %i\n"),
                 ftr->client_id.in (),
                 ftr->retention_id));
 
@@ -244,7 +244,7 @@ ReplicaController::send_reply (
     extract_context (ri));
 
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) Sending reply for %s with rid %i\n",
+              ACE_TEXT ("(%P|%t) Sending reply for %C with rid %i\n"),
               ftr->client_id.in (),
               ftr->retention_id));
 
@@ -261,7 +261,7 @@ ReplicaController::send_reply (
 
   CORBA::ULong const len = pl->length ();
 
-  for (CORBA::ULong index {}; index != len ; ++index)
+  for (CORBA::ULong index {}; index != len; ++index)
   {
     //@@ No chance for PARAM_OUT
     if ((*pl)[index].mode == CORBA::PARAM_INOUT)
@@ -305,7 +305,7 @@ ReplicaController::send_reply (
 
     if (tc->kind () == CORBA::tk_null)
     {
-      ACE_DEBUG ((LM_DEBUG, "Slot update is void\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Slot update is void\n")));
 
       PortableServer::POA_var const poa = resolve_poa (an.in ());
 
@@ -366,19 +366,20 @@ ReplicaController::send_reply (
         try
         {
           group_->send (buf, size);
-          ACE_DEBUG ((LM_DEBUG, "Sent log record of length %i\n", size));
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("Sent log record of length %B\n"), size));
           break;
         }
         catch (ACE_TMCast::Group::Aborted const&)
         {
-          ACE_DEBUG ((LM_DEBUG, "Retrying to send log record.\n"));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Retrying to send log record.\n")));
         }
       }
     }
     catch (ACE_TMCast::Group::Failed const&)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Group failure. Perhaps, I am alone in the group.\n"));
+                  ACE_TEXT ("Group failure. Perhaps, I am alone in the group.\n")));
     }
   }
 

@@ -26,7 +26,7 @@ class Echo_Server_ORBInitializer :
   public virtual ::CORBA::LocalObject
 {
 public:
-  Echo_Server_ORBInitializer (int& result);
+  explicit Echo_Server_ORBInitializer (int& result);
 
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 

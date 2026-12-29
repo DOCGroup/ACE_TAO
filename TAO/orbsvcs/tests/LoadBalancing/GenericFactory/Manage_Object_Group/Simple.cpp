@@ -15,7 +15,7 @@ Simple::Simple (CORBA::Object_ptr object_group,
 }
 
 CORBA::Short
-Simple::number ()
+Simple::number () const
 {
   return this->number_;
 }

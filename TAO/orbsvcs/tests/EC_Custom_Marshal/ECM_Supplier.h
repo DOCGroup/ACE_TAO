@@ -76,10 +76,8 @@ public:
   ECMS_Driver& operator= (ECMS_Driver const&) = delete;
   ECMS_Driver& operator= (ECMS_Driver&&) = delete;
 
-  enum {
-    MAX_SUPPLIERS = 16
-    // Maximum number of suppliers.
-  };
+  // Maximum number of suppliers.
+  static constexpr int MAX_SUPPLIERS = 16;
 
   /// Parse options and run the supplier test.
   int run (int argc, ACE_TCHAR* argv[]);

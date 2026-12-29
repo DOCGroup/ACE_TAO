@@ -99,14 +99,13 @@ public:
   ACE_Compressor &operator= (ACE_Compressor &&) = delete;
 
 protected:
-  ACE_Compressor(ACE_CompressorId compressor_id,
-                 ACE_UINT32 compression_level = 0); // Must be inherited.
+  ACE_Compressor(ACE_CompressorId compressor_id, ACE_UINT32 compression_level = 0); // Must be inherited.
 
   virtual void update_stats (ACE_UINT64 uncompressed_bytes, ACE_UINT64 compressed_bytes);
 
 private:
-  ACE_CompressorId    compressor_id_;
-  ACE_UINT32          compression_level_;
+  ACE_CompressorId const compressor_id_;
+  ACE_UINT32 const compression_level_;
 
   // Ensure we can lock with immutability (i.e. const)
   mutable ACE_SYNCH_MUTEX mutex_;

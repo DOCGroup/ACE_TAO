@@ -169,9 +169,11 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_START_TEST (ACE_TEXT ("Priority_Task_Test"));
 
   if (argc <= 1)
-    // Disable LM_DEBUG messages.
-    ACE_Log_Msg::instance ()->priority_mask
-      (ACE_Log_Msg::instance ()->priority_mask () &~ LM_DEBUG);
+    {
+      // Disable LM_DEBUG messages.
+      ACE_Log_Msg::instance ()->priority_mask
+        (ACE_Log_Msg::instance ()->priority_mask () &~ LM_DEBUG);
+    }
   else if (argc == 2)
     {
       if (ACE_OS::strcmp (argv[1],
@@ -209,9 +211,9 @@ run_main (int argc, ACE_TCHAR *argv[])
     {
       int p = priority.priority ();
       if (tasks[i].open ((void *) &p) == -1)
-        {
-          break; // Out of enclosing loop.
-        }
+      {
+        break; // Out of enclosing loop.
+      }
 
       // If there are more priorities get the next one...
       if (priority.more ())
@@ -228,11 +230,13 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_Thread_Manager::instance ()->wait ();
 
   for (i = 0; i < ACE_MAX_ITERATIONS; ++i)
-    if (!tasks[i].succeeded ())
-      {
-        ++status;
-        break;
-      }
+    {
+      if (!tasks[i].succeeded ())
+        {
+          ++status;
+          break;
+        }
+    }
 
 #else
   ACE_ERROR ((LM_DEBUG,

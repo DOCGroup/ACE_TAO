@@ -128,7 +128,7 @@ FactoryClient::create_channel (char const *channel_id,
                             CosEventChannelFactory::ChannelFactory_ptr factory)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "Trying to create channel %s\n", channel_id));
+              ACE_TEXT ("Trying to create channel %C\n"), channel_id));
 
   CosEventChannelAdmin::EventChannel_var ec =
     CosEventChannelAdmin::EventChannel::_nil ();
@@ -141,7 +141,7 @@ FactoryClient::create_channel (char const *channel_id,
       ACE_ASSERT (!CORBA::is_nil (ec.in ()));
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Created Cos Event Channel \"%s \"\n",
+                  ACE_TEXT ("Created Cos Event Channel \"%C \"\n"),
                   channel_id));
     }
  catch (CORBA::UserException const &ue)
@@ -162,7 +162,7 @@ void
 FactoryClient::destroy_channel (char const *channel_id)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "Destroying Cos Event Channel \"%s \"\n",
+              ACE_TEXT ("Destroying Cos Event Channel \"%C \"\n"),
               channel_id));
 
   this->factory_->destroy (channel_id,
@@ -180,11 +180,10 @@ FactoryClient::find_channel (char const *channel_id)
 
       CosEventChannelAdmin::EventChannel_var const channel = this->factory_->find (channel_id);
 
-
-      CORBA::String_var const str = orb_->object_to_string (channel.in ());
+      CORBA::String_var const str = this->orb_->object_to_string (channel.in ());
 
       ACE_DEBUG ((LM_DEBUG,
-              "Find returned - %s\n",
+                  ACE_TEXT ("Find returned - %C\n"),
                   str.in ()));
 
       this->find_channel_id (channel.in ());
@@ -202,7 +201,7 @@ FactoryClient::find_channel (char const *channel_id)
 void
 FactoryClient::find_channel_id (CosEventChannelAdmin::EventChannel_ptr channel)
 {
-  CORBA::String_var const str = orb_->object_to_string (channel);
+  CORBA::String_var const str = this->orb_->object_to_string (channel);
 
   ACE_DEBUG ((LM_DEBUG,
               "trying to find the Channel %s\n",
@@ -228,8 +227,7 @@ FactoryClient::run_test ()
   CosEventChannelAdmin::EventChannel_var cosec [3];
 
   // create the first cosec
-  cosec[0] = this->create_channel (channel_id[0],
-                                   this->factory_.in ());
+  cosec[0] = this->create_channel (channel_id[0], this->factory_.in ());
 
  // create the second cosec
   cosec[1] = this->create_channel (channel_id[1],
@@ -279,20 +277,19 @@ FactoryClient::run_test ()
 
   // end of testing.
   ACE_DEBUG ((LM_DEBUG,
-              "Factory testing complete\n"));
+              ACE_TEXT ("Factory testing complete\n")));
 }
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_DEBUG ((LM_DEBUG,
-              "The FactoryClient will test the Cos Event Channel Factory\n"));
+              ACE_TEXT ("The FactoryClient will test the Cos Event Channel Factory\n")));
   try
     {
       FactoryClient ft;
 
-      ft.init_ORB (argc,
-                   argv);
+      ft.init_ORB (argc, argv);
 
       try
         {
@@ -304,7 +301,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ex._tao_print_exception ("Failed to resolve the naming service");
           ACE_DEBUG ((LM_DEBUG,
-                      "Creating a local Factory\n"));
+                      ACE_TEXT ("Creating a local Factory\n")));
           // TBD:
           ft.create_factory ();
         }

@@ -51,9 +51,9 @@ class ACE_XtReactor_Export ACE_XtReactor : public ACE_Select_Reactor
 public:
   ACE_XtReactor &operator = (ACE_XtReactor const &) = delete;
   ACE_XtReactor (XtAppContext context = nullptr,
-                 size_t size = DEFAULT_SIZE,
-                 bool restart = false,
-                 ACE_Sig_Handler * = nullptr);
+                          size_t size = DEFAULT_SIZE,
+                          bool restart = false,
+                          ACE_Sig_Handler * = nullptr);
   ~ACE_XtReactor () override;
   ACE_XtReactor (ACE_XtReactor &&) = delete;
   ACE_XtReactor &operator = (ACE_XtReactor &&) = delete;
@@ -112,9 +112,7 @@ protected:
                                 ACE_Time_Value *) override;
 
   ///Wait for Xt events to occur.
-  virtual int XtWaitForMultipleEvents (int,
-                                       ACE_Select_Reactor_Handle_Set &,
-                                       ACE_Time_Value *);
+  virtual int XtWaitForMultipleEvents (int, ACE_Select_Reactor_Handle_Set &, ACE_Time_Value *);
 
   XtAppContext context_ {};
   /// Head of the manually managed linked list.

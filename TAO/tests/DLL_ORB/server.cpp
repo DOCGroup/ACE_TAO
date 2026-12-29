@@ -24,8 +24,8 @@ ACE_TMAIN (int, ACE_TCHAR *[])
                                        "Test_Server_Module", "_make_Test_Server_Module", "")) != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p\n",
-                         "ERROR: Server unable to process the "
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("ERROR: Server unable to process the ")
                          "Service Configurator directive"),
                         -1);
     }

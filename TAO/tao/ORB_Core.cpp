@@ -1,4 +1,5 @@
 #include "tao/ORB_Core.h"
+#include <string>
 #include <iterator>
 #include "tao/ORB_Core_TSS_Resources.h"
 #include "tao/ORB_Table.h"
@@ -273,8 +274,7 @@ TAO_ORB_Core::TAO_ORB_Core (char const *orbid,
 {
 #if (TAO_HAS_BUFFERING_CONSTRAINT_POLICY == 1)
 
-  ACE_NEW (this->flush_transport_queueing_strategy_,
-           TAO::Flush_Transport_Queueing_Strategy);
+  ACE_NEW (this->flush_transport_queueing_strategy_, TAO::Flush_Transport_Queueing_Strategy);
 
 #endif /* TAO_HAS_BUFFERING_CONSTRAINT_POLICY == 1 */
 
@@ -454,8 +454,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
         {
           // Use dotted decimal addresses
           // @@ this should be renamed.  See above comment. fredk
-          dotted_decimal_addresses =
-            ACE_OS::atoi (current_arg);
+          dotted_decimal_addresses = ACE_OS::atoi (current_arg);
 
           arg_shifter.consume_arg ();
         }
@@ -504,8 +503,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
                 (ACE_TEXT("-ORBKeepalive"))))
         {
           // Use SO_KEEPALIVE or not.
-          so_keepalive =
-            ACE_OS::atoi (current_arg);
+          so_keepalive = ACE_OS::atoi (current_arg);
 
           arg_shifter.consume_arg ();
         }
@@ -522,8 +520,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
                 (ACE_TEXT("-ORBIPHopLimit"))))
         {
           // Number of IP hops.
-          ip_hoplimit =
-            ACE_OS::atoi (current_arg);
+          ip_hoplimit = ACE_OS::atoi (current_arg);
 
           arg_shifter.consume_arg ();
         }
@@ -531,8 +528,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
                 (ACE_TEXT("-ORBIPMulticastLoop"))))
         {
           // Use IP_MULTICAST_LOOP or not.
-          ip_multicastloop =
-            ACE_OS::atoi (current_arg);
+          ip_multicastloop = ACE_OS::atoi (current_arg);
 
           arg_shifter.consume_arg ();
         }
@@ -795,8 +791,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
       else if (nullptr != (current_arg = arg_shifter.get_the_parameter
                 (ACE_TEXT("-ORBStdProfileComponents"))))
         {
-          std_profile_components =
-            ACE_OS::atoi (current_arg);
+          std_profile_components = ACE_OS::atoi (current_arg);
           arg_shifter.consume_arg ();
         }
       else if (nullptr != (current_arg = arg_shifter.get_the_parameter
@@ -852,8 +847,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
                                 ENOMEM),
                               CORBA::COMPLETED_NO));
 
-          output_stream->open (ACE_TEXT_ALWAYS_CHAR (file_name),
-                               ios::out | ios::app);
+          output_stream->open (ACE_TEXT_ALWAYS_CHAR (file_name), ios::out | ios::app);
 
           if (!output_stream->bad ())
             {
@@ -944,7 +938,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
           // The this->server_id_ is to uniquely identify a server to
           // an IMR.
           // Fill in later.
-          this->server_id_.set(ACE_TEXT_ALWAYS_CHAR(current_arg));
+          this->server_id_ = ACE_TEXT_ALWAYS_CHAR (current_arg);
 
           arg_shifter.consume_arg ();
         }
@@ -984,8 +978,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
           //
           // All endpoint strings should be of the above form(s).
 
-          this->set_endpoint_helper (TAO_DEFAULT_LANE,
-                                     ACE_TEXT_ALWAYS_CHAR (current_arg));
+          this->set_endpoint_helper (TAO_DEFAULT_LANE, ACE_TEXT_ALWAYS_CHAR (current_arg));
 
           arg_shifter.consume_arg ();
         }
@@ -997,8 +990,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
           // now, I (Priyanka) am leaving so that both options can be
           // used.
 
-          this->set_endpoint_helper (TAO_DEFAULT_LANE,
-                                     ACE_TEXT_ALWAYS_CHAR (current_arg));
+          this->set_endpoint_helper (TAO_DEFAULT_LANE, ACE_TEXT_ALWAYS_CHAR (current_arg));
 
           arg_shifter.consume_arg ();
         }
@@ -1138,24 +1130,21 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
                      (ACE_TEXT("-ORBForwardOnCommFailureLimit"))))
         {
           int const limit = ACE_OS::atoi (current_arg);
-          this->orb_params_.forward_on_exception_limit (
-                              TAO::FOE_COMM_FAILURE, limit);
+          this->orb_params_.forward_on_exception_limit (TAO::FOE_COMM_FAILURE, limit);
           arg_shifter.consume_arg ();
         }
       else if (nullptr != (current_arg = arg_shifter.get_the_parameter
                      (ACE_TEXT("-ORBForwardOnObjectNotExistLimit"))))
         {
           int const limit = ACE_OS::atoi (current_arg);
-          this->orb_params_.forward_on_exception_limit (
-                              TAO::FOE_OBJECT_NOT_EXIST, limit);
+          this->orb_params_.forward_on_exception_limit (TAO::FOE_OBJECT_NOT_EXIST, limit);
           arg_shifter.consume_arg ();
         }
       else if (nullptr != (current_arg = arg_shifter.get_the_parameter
                 (ACE_TEXT("-ORBForwardOnInvObjrefLimit"))))
         {
           int const limit = ACE_OS::atoi (current_arg);
-          this->orb_params_.forward_on_exception_limit (
-                              TAO::FOE_INV_OBJREF, limit);
+          this->orb_params_.forward_on_exception_limit (TAO::FOE_INV_OBJREF, limit);
           arg_shifter.consume_arg ();
         }
       else if (nullptr != (current_arg = arg_shifter.get_the_parameter
@@ -1266,8 +1255,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
         }
     }
 
-  char const *env_endpoint =
-    ACE_OS::getenv ("TAO_ORBENDPOINT");
+  char const *env_endpoint = ACE_OS::getenv ("TAO_ORBENDPOINT");
 
   if (env_endpoint != nullptr)
     {
@@ -1364,13 +1352,11 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
   ssf->open (this);
 
   // Obtain the timeout value for the thread-per-connection model
-  this->thread_per_connection_use_timeout_ =
-    ssf->thread_per_connection_timeout (this->thread_per_connection_timeout_);
+  this->thread_per_connection_use_timeout_ = ssf->thread_per_connection_timeout (this->thread_per_connection_timeout_);
 
   if (thread_per_connection_use_timeout_ == -1)
     {
-      if (ACE_OS::strcasecmp (TAO_DEFAULT_THREAD_PER_CONNECTION_TIMEOUT,
-                              "INFINITE") == 0)
+      if (ACE_OS::strcasecmp (TAO_DEFAULT_THREAD_PER_CONNECTION_TIMEOUT, "INFINITE") == 0)
         {
           this->thread_per_connection_use_timeout_ = 0;
         }
@@ -1460,12 +1446,14 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
       this->codeset_manager_->open (*this);
     }
   else
-    if (TAO_debug_level > 0)
-      {
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("TAO (%P|%t) - ORB_Core: ")
-                    ACE_TEXT ("Codeset Manager not available\n")));
-      }
+    {
+      if (TAO_debug_level > 0)
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                         ACE_TEXT ("TAO (%P|%t) - ORB_Core: ")
+                         ACE_TEXT ("Codeset Manager not available\n")));
+        }
+    }
 
   // Set up the pluggable protocol infrastructure.  First get a
   // pointer to the protocol factories set, then obtain pointers to
@@ -1516,7 +1504,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
 
   // Look in the service repository for an instance of the
   // Network Priority Protocol Hooks.
-  ACE_CString const &network_priority_protocols_hooks_name =
+  std::string const &network_priority_protocols_hooks_name =
      TAO_ORB_Core_Static_Resources::instance ()->
        network_priority_protocols_hooks_name_;
 
@@ -1612,8 +1600,7 @@ TAO_ORB_Core::fini ()
 void
 TAO_ORB_Core::set_resource_factory (char const *resource_factory_name)
 {
-  TAO_ORB_Core_Static_Resources::instance ()->resource_factory_name_ =
-    resource_factory_name;
+  TAO_ORB_Core_Static_Resources::instance ()->resource_factory_name_ = resource_factory_name;
 }
 
 void
@@ -1702,8 +1689,7 @@ TAO_ORB_Core::resource_factory ()
     }
 
   // Look in the service repository for an instance.
-  ACE_CString &resource_factory_name =
-    TAO_ORB_Core_Static_Resources::instance ()->resource_factory_name_;
+  std::string const &resource_factory_name = TAO_ORB_Core_Static_Resources::instance ()->resource_factory_name_;
 
   this->resource_factory_ =
     ACE_Dynamic_Service<TAO_Resource_Factory>::instance
@@ -1852,8 +1838,7 @@ TAO_ORB_Core::stub_factory ()
     }
 
   // If not, look in the service repository for an instance.
-  char const *stub_factory_name =
-    this->orb_params ()->stub_factory_name ();
+  char const *stub_factory_name = this->orb_params ()->stub_factory_name ();
 
   this->stub_factory_ =
     ACE_Dynamic_Service<TAO_Stub_Factory>::instance
@@ -2257,7 +2242,7 @@ TAO_ORB_Core::is_collocation_enabled (TAO_ORB_Core *orb_core,
   return true;
 }
 
-int
+bool
 TAO_ORB_Core::is_collocated (TAO_MProfile const& mprofile)
 {
   // @@ Lots of issues arise when dealing with collocation.  What about
@@ -2925,8 +2910,10 @@ TAO_ORB_Core::resolve_rir (char const *name)
 
       // Check if the protocol is corbaloc: or mcast:.
       // If it is, set the object_key_delimiter.
-      if ((std::strncmp (default_init_ref.in (), corbaloc_prefix, sizeof corbaloc_prefix -1) == 0) ||
-          (std::strncmp (default_init_ref.in (), mcast_prefix, sizeof mcast_prefix -1) == 0))
+      if ((std::strncmp (default_init_ref.in (),
+                         corbaloc_prefix, sizeof corbaloc_prefix -1) == 0) ||
+          (std::strncmp (default_init_ref.in (),
+                         mcast_prefix, sizeof mcast_prefix -1) == 0))
         {
           object_key_delimiter = '/';
         }
@@ -3067,10 +3054,8 @@ TAO_ORB_Core::create_input_cdr_data_block (size_t size)
   ACE_Allocator *dblock_allocator {};
   ACE_Allocator *buffer_allocator {};
 
-  dblock_allocator =
-    this->input_cdr_dblock_allocator ();
-  buffer_allocator =
-    this->input_cdr_buffer_allocator ();
+  dblock_allocator = this->input_cdr_dblock_allocator ();
+  buffer_allocator = this->input_cdr_buffer_allocator ();
 
   ACE_Lock* lock_strategy {};
   if (this->resource_factory ()->use_locked_data_blocks ())
@@ -3078,10 +3063,7 @@ TAO_ORB_Core::create_input_cdr_data_block (size_t size)
       lock_strategy = std::addressof (this->data_block_lock_);
     }
 
-  return this->create_data_block_i (size,
-                                    buffer_allocator,
-                                    dblock_allocator,
-                                    lock_strategy);
+  return this->create_data_block_i (size, buffer_allocator, dblock_allocator, lock_strategy);
 }
 
 ACE_Data_Block *
@@ -3144,8 +3126,7 @@ TAO_ORB_Core::implrepo_service ()
     {
       try
         {
-          CORBA::Object_var temp =
-            this->orb_->resolve_initial_references ("ImplRepoService");
+          CORBA::Object_var temp = this->orb_->resolve_initial_references ("ImplRepoService");
 
           ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, CORBA::Object::_nil ());
 

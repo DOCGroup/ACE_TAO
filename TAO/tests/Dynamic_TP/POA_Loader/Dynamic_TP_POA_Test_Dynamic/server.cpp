@@ -56,7 +56,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (root_poa.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Panic: nil RootPOA\n"),
+                             ACE_TEXT (" (%P|%t) Panic: nil RootPOA\n")),
                             1);
         }
 
@@ -92,25 +92,25 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
         if (!output_file)
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file %s for writing IOR: %C",
+                             ACE_TEXT ("Cannot open output file %s for writing IOR: %C"),
                              options.ior_output_file,
                              ior.in ()),
                                 1);
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
-      ACE_DEBUG ((LM_DEBUG,"Server calling poa_manager::activate()\n"));
+      ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Server calling poa_manager::activate()\n")));
       poa_manager->activate ();
 
 
-      ACE_DEBUG ((LM_DEBUG,"Server calling hello->sleep_sec()\n"));
+      ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Server calling hello->sleep_sec()\n")));
       // Set the sleep time for the Hello object
       hello->sleep_sec (options.sleep_sec);
 
-      ACE_DEBUG ((LM_DEBUG,"Server calling orb::run()\n"));
+      ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Server calling orb::run()\n")));
       orb->run ();
 
-      ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) server - event loop finished\n")));
       // Wait for all CSD task threads exit.
       ACE_Thread_Manager::instance ()->wait ();
 

@@ -258,7 +258,7 @@ Task::svc ()
                                          priorities[i]),
                           -1);
 
-          long flags =
+          long const flags =
             THR_NEW_LWP |
             THR_JOINABLE |
             this->orb_->orb_core ()->orb_params ()->thread_creation_flags ();
@@ -337,8 +337,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                 2);
             }
           else
-            // Unexpected error.
-            ACE_ASSERT (0);
+            {
+              // Unexpected error.
+              ACE_ASSERT (0);
+            }
         }
 
       // Wait for task to exit.

@@ -32,13 +32,13 @@ public:
 
 private:
   /// The widget that contains this part.
-  Widget *owner_ {};
+  Widget * const owner_ {};
 
   /// The name of this part.
   char *name_;
 
   /// The size of this part.
-  int size_ {};
+  int const size_ {};
 };
 
 #endif /* WIDGET_PART_IMPL_H */

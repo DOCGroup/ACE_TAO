@@ -235,9 +235,7 @@ Sender::pace_data ()
                                  this->input_file_);
 
           if (n < 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Sender::pace_data fread failed\n"),
-                              -1);
+            ACE_ERROR_RETURN ((LM_ERROR, "Sender::pace_data fread failed\n"), -1);
 
           if (n == 0)
             {
@@ -295,9 +293,9 @@ Sender::pace_data ()
 
           if (result < 0)
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "send failed:%p",
-                               "Sender::pace_data send\n"),
-                              -1);
+                                 "send failed:%p",
+                                 "Sender::pace_data send\n"),
+                                -1);
 
           ACE_DEBUG ((LM_DEBUG,
                       "Sender::pace_data frame %d was sent successfully\n",
@@ -312,7 +310,7 @@ Sender::pace_data ()
       this->streamctrl_->destroy (stop_spec);
 
       // Shut the orb down.
-      TAO_AV_CORE::instance ()->orb ()->shutdown (0);
+      TAO_AV_CORE::instance ()->orb ()->shutdown (false);
     }
   catch (CORBA::Exception const &ex)
     {
@@ -345,13 +343,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       mgr->activate ();
 
       // Initialize the AV Stream components.
-      TAO_AV_CORE::instance ()->init (orb.in (),
-                                      root_poa.in ());
+      TAO_AV_CORE::instance ()->init (orb.in (), root_poa.in ());
 
       // Initialize the Sender.
       int result = 0;
-      result = SENDER::instance ()->init (argc,
-                                          argv);
+      result = SENDER::instance ()->init (argc, argv);
 
       if (result < 0)
         ACE_ERROR_RETURN ((LM_ERROR,

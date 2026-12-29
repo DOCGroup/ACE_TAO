@@ -55,10 +55,10 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       // create a log..
 
       ACE_DEBUG ((LM_DEBUG,
-                  "\nCalling NotifyLogFactory::create...\n"));
+                  ACE_TEXT ("\nCalling NotifyLogFactory::create...\n")));
 
       DsLogAdmin::LogFullActionType logfullaction = DsLogAdmin::halt;
-      DsLogAdmin::CapacityAlarmThresholdList threshold {};
+      DsLogAdmin::CapacityAlarmThresholdList const threshold {};
       CORBA::ULongLong max_size = 0; // 0 means "infinite"
 
       DsLogAdmin::LogId logid = 0;
@@ -74,8 +74,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
                                           logid);
 
 
-      ACE_DEBUG ((LM_DEBUG,
-                  "Create returned logid = %d\n",logid));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Create returned logid = %u\n"), logid));
 
       // Create some fake log events.
       DsLogAdmin::Anys any_seq (LOG_EVENT_COUNT);
@@ -94,7 +93,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
         notify_log_->new_for_suppliers (CosNotifyChannelAdmin::OR_OP, adminID);
       ACE_ASSERT (!CORBA::is_nil (supplier_admin_.in ()));
 
-      CosNotifyFilter::FilterFactory_var const ffact = notify_log_->default_filter_factory ();
+      CosNotifyFilter::FilterFactory_var const ffact = this->notify_log_->default_filter_factory ();
 
       // setup a filter at the consumer admin
       CosNotifyFilter::Filter_var const sa_filter = ffact->create_filter (TCL_GRAMMAR);
@@ -109,14 +108,14 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
 
       sa_filter->add_constraints (constraint_list);
 
-      supplier_admin_->add_filter (sa_filter.in ());
+      this->supplier_admin_->add_filter (sa_filter.in ());
 
       // startup the first supplier
       ACE_NEW_THROW_EX (supplier_1,
                         Filter_StructuredPushSupplier (),
                         CORBA::NO_MEMORY ());
 
-      supplier_1->connect (supplier_admin_.in ());
+      supplier_1->connect (this->supplier_admin_.in ());
 
       // operations:
       CosNotification::StructuredEvent event {};
@@ -165,14 +164,14 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
         }
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Calling NotifyLog get_n_records...\n"));
+                  ACE_TEXT ("Calling NotifyLog get_n_records...\n")));
 
       CORBA::ULongLong retval = notify_log_->get_n_records ();
 
       ACE_DEBUG ((LM_DEBUG, "Number of records in Log = %d\n", retval));
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Calling NotifyLog::get_current_size...\n"));
+                  ACE_TEXT ("Calling NotifyLog::get_current_size...\n")));
        retval = notify_log_->get_current_size ();
 
       ACE_DEBUG ((LM_DEBUG, "Size of data in Log = %d\n", retval));
@@ -184,16 +183,16 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       CORBA::ULong j {};
       for (; j < rec_list->length();++j)
       ACE_DEBUG ((LM_DEBUG,
-                   "id = %Q, time= %Q\n",
+                   ACE_TEXT ("id = %Q, time= %Q\n"),
                    rec_list[j].id, rec_list[j].time));
 
      ACE_DEBUG ((LM_DEBUG,
-                 "Deleting records...\n"));
+                 ACE_TEXT ("Deleting records...\n")));
 
      retval = notify_log_->delete_records (QUERY_LANG, QUERY_2);
 
      ACE_DEBUG ((LM_DEBUG,
-                 "Calling NotifyLog::get_n_records...\n"));
+                 ACE_TEXT ("Calling NotifyLog::get_n_records...\n")));
      retval = notify_log_->get_n_records ();
 
      ACE_DEBUG ((LM_DEBUG, "Number of records in Log after delete = %d\n",
@@ -231,7 +230,7 @@ Filter_StructuredPushSupplier::connect (CosNotifyChannelAdmin::SupplierAdmin_ptr
 
   ACE_ASSERT (!CORBA::is_nil (proxy_consumer_.in ()));
 
-  proxy_consumer_->connect_structured_push_supplier (objref.in ());
+  this->proxy_consumer_->connect_structured_push_supplier (objref.in ());
 }
 
 void
@@ -255,7 +254,7 @@ Filter_StructuredPushSupplier::send_event (CosNotification::StructuredEvent cons
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 
-  proxy_consumer_->push_structured_event (event);
+  this->proxy_consumer_->push_structured_event (event);
 }
 
 void

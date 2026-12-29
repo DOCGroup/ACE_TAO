@@ -46,13 +46,13 @@ public:
   char const * param_test_ior () const;
 
   /// what test to run
-  TEST_TYPE test_type ();
+  TEST_TYPE test_type () const;
 
   /// whether to use SII or DII
-  INVOKE_TYPE invoke_type ();
+  INVOKE_TYPE invoke_type () const;
 
   /// number of times to run the test
-  CORBA::ULong loop_count ();
+  CORBA::ULong loop_count () const;
 
   /// whether debug option is on or not
   CORBA::Boolean debug () const;
@@ -62,7 +62,7 @@ public:
 
 private:
   /// Function to read the servant IOR from a file.
-  int read_ior (ACE_TCHAR *filename);
+  int read_ior (ACE_TCHAR const* filename);
 
   /// IOR for the servant
   CORBA::String_var ior_;

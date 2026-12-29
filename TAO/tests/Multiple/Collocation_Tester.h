@@ -23,7 +23,7 @@ struct Quote
 class Collocation_Tester
 {
 public:
-  Collocation_Tester (CORBA::Object_ptr object);
+  Collocation_Tester (CORBA::Object_ptr const object);
   ~Collocation_Tester ();
   Collocation_Tester (Collocation_Tester const &) = delete;
   Collocation_Tester (Collocation_Tester &&) = delete;
@@ -32,27 +32,26 @@ public:
 
   // -- Command --
   /// Runs the test.
-  void run ();
-
+  void run () const;
 
 private:
   // -- Helper Methods --
 
   /// Tests the method accessible thru the
   /// Top interface.
-  int  test_top ();
+  int test_top () const;
 
   /// Tests the method accessible thru the
   /// Right interface.
-  int test_right ();
+  int test_right () const;
 
   /// Tests the method accessible thru the
   /// Left interface.
-  int test_left ();
+  int test_left () const;
 
   /// Tests the method accessible thru the
   /// Bottom interface.
-  int test_bottom ();
+  int test_bottom () const;
 
   /**
    * This method tests wether the answer obtained
@@ -61,11 +60,9 @@ private:
    * is no match (actually 1 is returned if there is
    * no match.
    */
-  int match_answer (char const *actual_answer,
-                     char const *right_answer,
-                     char const *method_name);
+  int match_answer (char const *actual_answer, char const *right_answer, char const *method_name) const;
 
-  void shutdown ();
+  void shutdown () const;
 private:
-  CORBA::Object_var object_;
+  CORBA::Object_var object_ {};
 };

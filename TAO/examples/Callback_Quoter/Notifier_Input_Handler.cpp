@@ -90,9 +90,9 @@ Notifier_Input_Handler::parse_args ()
         if (this->ior_output_file_ == 0)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to open %s for writing: %p\n",
-                               get_opts.opt_arg ()),
-                              -1);
+                                 "Unable to open %s for writing: %p\n",
+                                 get_opts.opt_arg ()),
+                                -1);
           }
         break;
 
@@ -168,7 +168,7 @@ Notifier_Input_Handler::init (int argc,
                                                  std::addressof (this->notifier_i_));
 
   ACE_DEBUG ((LM_DEBUG,
-              "The IOR is: <%s>\n",
+              "The IOR is: <%C>\n",
               str.in ()));
 
   if (this->ior_output_file_)

@@ -60,7 +60,7 @@ public:
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
    */
-  int group_list ();
+  int group_list () const;
 
   /**
    *  The naming service shall provide a command line utility to modify the load
@@ -132,7 +132,7 @@ public:
    *
    *  @return true if the specified object group name is found
    */
-  bool group_exist (ACE_TCHAR const* group_name);
+  bool group_exist (ACE_TCHAR const *group_name) const;
 
   /**
    *  @return 0 on success, -1 on failure.
@@ -157,16 +157,12 @@ private:
    *  @param value The resulting load balancing strategy.
    *  @return true on success, false on failure.
    */
-  bool determine_policy_string (
-    ACE_TCHAR const *policy,
-    FT_Naming::LoadBalancingStrategyValue& value);
+  bool determine_policy_string (ACE_TCHAR const *policy, FT_Naming::LoadBalancingStrategyValue& value);
 
   /**
    *  @return 0 on success, -1 on failure.
    */
-  int display_load_policy_group (
-    FT_Naming::LoadBalancingStrategyValue strategy,
-    ACE_TCHAR const *display_label);
+  int display_load_policy_group (FT_Naming::LoadBalancingStrategyValue strategy, ACE_TCHAR const *display_label) const;
 
 private:
   FT_Naming::NamingManager_var naming_manager_;

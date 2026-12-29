@@ -17,7 +17,7 @@
 class TestShutdown : public ACE_Event_Handler
 {
 public:
-  TestShutdown (CORBA::ORB_ptr orb)
+  explicit TestShutdown (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb))
   {
 #if !defined(ACE_LACKS_UNIX_SIGNALS)
@@ -63,6 +63,7 @@ class SimpleNamingService_i : public virtual POA_SimpleNamingService
 public:
   SimpleNamingService_i &operator= (SimpleNamingService_i const &) = delete;
   SimpleNamingService_i &operator= (SimpleNamingService_i &&) = delete;
+
   //FUZZ: disable check_for_lack_ACE_OS
   void bind (CORBA::Object_ptr obj) override
   {
@@ -134,7 +135,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
           ACE_OS::fopen (iorFileName, "w"), &ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s\n", iorFileName), 1);
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s\n"), iorFileName), 1);
         ACE_OS::fprintf (output_file.get (), "%s", str.in ());
       }
 
@@ -142,7 +143,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::Exception const &ex)
     {
-      ACE_DEBUG ((LM_ERROR, "Corba Exception: %s\n", ex._info ().c_str ()));
+      ACE_DEBUG ((LM_ERROR, "Corba Exception: %C\n", ex._info ().c_str ()));
       return 1;
     }
 

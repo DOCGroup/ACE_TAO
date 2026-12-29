@@ -267,7 +267,7 @@ public:
   void get_frame_info (TAO_AV_frame_info *frame_info);
 
   /// Returns 1 if packet is valid and 0 if not.
-  int is_valid ();
+  bool is_valid ();
 
   /// Returns the RTP version of the packet.
   unsigned int ver ();
@@ -374,7 +374,7 @@ protected:
   /// Pre-allocated memory to receive the data...
   ACE_Message_Block frame_;
 
-  int connection_gone_;
+  bool connection_gone_ {};
 };
 
 /**
