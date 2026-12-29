@@ -33,17 +33,17 @@ private:                                                         \
   }                                                              \
                                                                  \
   JAWS_Protocol_State * transition ( JAWS_Event_Result const &r  \
-                                   , void d*                     \
-                                   , void a*                     \
+                                   , void *d                     \
+                                   , void *a                     \
                                    )                             \
   {                                                              \
     JAWS_HTTP_Data *hd = static_cast<JAWS_HTTP_Data *> (d);  \
     return this->transition (r, hd, a);                          \
   }                                                              \
                                                                  \
-public:
-  JAWS_HTTP_STATE_NAME &operator= (JAWS_HTTP_STATE_NAME const &) = delete;
-  JAWS_HTTP_STATE_NAME &operator= (JAWS_HTTP_STATE_NAME &&) = delete;
+public:                                                          \
+  JAWS_HTTP_STATE_NAME &operator= (JAWS_HTTP_STATE_NAME const &) = delete; \
+  JAWS_HTTP_STATE_NAME &operator= (JAWS_HTTP_STATE_NAME &&) = delete; \
 }
 
 JAWS_HTTP_STATE_MACRO (JAWS_HTTP_Read_Request);

@@ -91,6 +91,7 @@ class ACE_QtReactor_Export ACE_QtReactor
     Q_OBJECT
 
 public:
+    ACE_QtReactor (ACE_QtReactor const &) = delete;
     ACE_QtReactor &operator = (ACE_QtReactor const &) = delete;
     ACE_QtReactor &operator = (ACE_QtReactor &&) = delete;
     /**
@@ -201,9 +202,6 @@ private:
     /// Must be called from a Qt slot method.
     ACE_HANDLE handle_from_sender () const;
 #endif
-
-    /// Deny access since member-wise won't work...
-    ACE_QtReactor (ACE_QtReactor const &);
 
 private slots:
     /// @name Qt signal callbacks
