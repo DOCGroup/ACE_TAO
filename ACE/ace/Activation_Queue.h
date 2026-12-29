@@ -44,8 +44,8 @@ class ACE_Method_Request;
 class ACE_Export ACE_Activation_Queue
 {
 public:
-  void operator= (const ACE_Activation_Queue &) = delete;
-  ACE_Activation_Queue (const ACE_Activation_Queue &) = delete;
+  void operator= (ACE_Activation_Queue const &) = delete;
+  ACE_Activation_Queue (ACE_Activation_Queue const &) = delete;
   void operator= (ACE_Activation_Queue &&) = delete;
   ACE_Activation_Queue (ACE_Activation_Queue &&) = delete;
   /**

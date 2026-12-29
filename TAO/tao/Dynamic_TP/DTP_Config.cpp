@@ -28,21 +28,21 @@ TAO_DTP_Config_Registry::init (int, ACE_TCHAR* [])
 }
 
 bool
-TAO_DTP_Config_Registry::find (const ACE_CString& name,
+TAO_DTP_Config_Registry::find (ACE_CString const& name,
                                TAO_DTP_Definition &entry)
 {
   return registry_.find (name, entry) == 0;
 }
 
 int
-TAO_DTP_Config_Registry::bind (const ACE_CString& name,
+TAO_DTP_Config_Registry::bind (ACE_CString const& name,
                                TAO_DTP_Definition &entry)
 {
   return registry_.bind (name, entry);
 }
 
 int
-TAO_DTP_Config_Registry::rebind (const ACE_CString& name,
+TAO_DTP_Config_Registry::rebind (ACE_CString const& name,
                                  TAO_DTP_Definition &entry)
 {
   return registry_.rebind (name, entry);

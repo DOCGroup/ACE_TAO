@@ -12,7 +12,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -45,7 +45,7 @@ perform_invocation (Test::Hello_ptr hello,
 {
   // Execute more than once to help verify that mutable repeated
   // TypeCode state is managed correctly.
-  for (unsigned int n = 0; n < 2; ++n)
+  for (unsigned int n {}; n < 2; ++n)
     {
       CORBA::Any_var my_any =
         hello->get_any (the_any);
@@ -105,6 +105,9 @@ repeated_struct_test (CORBA::ORB_ptr /* orb */,
 template <typename T>
 struct Caller : public std::function<void(T)>
 {
+  Caller (Caller const &) = default;
+  Caller &operator= (Caller const &) = delete;
+  Caller &operator= (Caller &&) = delete;
   Caller (CORBA::ORB_ptr o, Test::Hello_ptr h)
     : orb (CORBA::ORB::_duplicate (o))
     , hello (Test::Hello::_duplicate (h))

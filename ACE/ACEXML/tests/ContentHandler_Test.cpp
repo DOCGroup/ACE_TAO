@@ -13,6 +13,8 @@
 class Basic_Content_Tester : public ACEXML_DefaultHandler
 {
 public:
+  Basic_Content_Tester &operator= (Basic_Content_Tester const &) = delete;
+  Basic_Content_Tester &operator= (Basic_Content_Tester &&) = delete;
   /**
    * Receive notification of character data.
    */

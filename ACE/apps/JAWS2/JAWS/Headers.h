@@ -41,8 +41,8 @@ public:
   void header_type (int type);
 
 private:
-  const char * header_name_;
-  const char * header_value_;
+  char const * header_name_;
+  char const * header_value_;
   int header_type_;
 };
 

@@ -12,8 +12,8 @@
 
 using ACE_TOKEN_INVARIANTS = ACE_Token_Invariant_Manager;
 
-static const char *rwname = "reader/writer";
-static const char *mutexname = "mutex";
+static char const *rwname = "reader/writer";
+static char const *mutexname = "mutex";
 
 static ACE_THR_FUNC_RETURN
 run_reader_writer (void *)

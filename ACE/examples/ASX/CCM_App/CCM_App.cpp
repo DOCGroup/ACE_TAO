@@ -13,6 +13,8 @@ using MT_Module = ACE_Module<ACE_SYNCH>;
 class ACE_Svc_Export Test_Task : public MT_Task
 {
 public:
+  Test_Task &operator= (Test_Task const &) = delete;
+  Test_Task &operator= (Test_Task &&) = delete;
   //FUZZ: disable check_for_lack_ACE_OS
   int open (void *) override;
   int close (u_long) override;

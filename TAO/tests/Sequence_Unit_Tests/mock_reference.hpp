@@ -46,6 +46,9 @@ using mock_reference_out = TAO_Objref_Out_T<mock_reference>;
 class mock_reference
 {
 public:
+  mock_reference &operator= (mock_reference const &) = delete;
+  mock_reference (mock_reference const &) = default;
+  mock_reference &operator= (mock_reference &&) = delete;
   mock_reference () = delete;
   virtual ~mock_reference();
 
@@ -98,7 +101,7 @@ namespace TAO
     static mock_reference_ptr duplicate (mock_reference_ptr);
     static void release (mock_reference_ptr);
     static mock_reference_ptr nil ();
-    static CORBA::Boolean marshal (const mock_reference_ptr p, TAO_OutputCDR & cdr);
+    static CORBA::Boolean marshal (mock_reference_ptr const p, TAO_OutputCDR & cdr);
   };
 }
 

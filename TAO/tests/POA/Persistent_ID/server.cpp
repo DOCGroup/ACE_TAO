@@ -136,7 +136,7 @@ test_i::destroy_POA ()
   this->child_poa_->destroy (true, false);
 }
 
-const ACE_TCHAR *ior_file = ACE_TEXT ("ior");
+ACE_TCHAR const *ior_file = ACE_TEXT ("ior");
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)

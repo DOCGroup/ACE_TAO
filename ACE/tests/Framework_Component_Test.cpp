@@ -90,7 +90,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT("Framework_Component_Test"));
 
-  int retval = 0;
+  int retval {};
 
   // Use defaults, i.e., per process, eager unloading.
   retval += run_test (ACE_DLL_UNLOAD_POLICY_DEFAULT);

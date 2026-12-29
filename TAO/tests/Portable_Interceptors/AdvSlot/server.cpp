@@ -92,6 +92,8 @@ class ReplicaController : public virtual ServerRequestInterceptor,
                           public virtual ::CORBA::LocalObject
 {
 public:
+  ReplicaController & operator = (ReplicaController const &) = delete;
+  ReplicaController & operator = (ReplicaController &&) = delete;
   char*
   name () override
   {
@@ -147,6 +149,8 @@ class ORB_Initializer : public virtual ORBInitializer,
                         public virtual ::CORBA::LocalObject
 {
 public:
+  ORB_Initializer & operator = (ORB_Initializer const &) = delete;
+  ORB_Initializer & operator = (ORB_Initializer &&) = delete;
   void
   pre_init (ORBInitInfo_ptr) override
   {

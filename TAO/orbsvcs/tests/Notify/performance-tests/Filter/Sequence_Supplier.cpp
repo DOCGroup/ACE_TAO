@@ -19,8 +19,8 @@
 
 static TAO_Notify_Tests_SequencePushSupplier* supplier_1 = 0;
 static int max_events = 100;  // 100 sets of 10
-static const CORBA::ULong amount = 10;
-static const ACE_TCHAR *ior_output_file = ACE_TEXT ("supplier.ior");
+static CORBA::ULong const amount = 10;
+static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");
 
 // Subroutine Section
 class sig_i : public POA_sig
@@ -70,6 +70,8 @@ private:
 class Supplier_Client : public Notify_Test_Client
 {
 public:
+  Supplier_Client& operator= (Supplier_Client const&) = delete;
+  Supplier_Client& operator= (Supplier_Client&&) = delete;
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 

@@ -78,7 +78,7 @@ class ACE_Svc_Export ACE_URL_Local_Locator
    * offers with @a how_many offers in it.  This interface allocates
    * @a offer so users must deallocate it after use.
    */
-  virtual int url_query (const ACE_URL_Locator::ACE_Selection_Criteria how,
+  virtual int url_query (ACE_URL_Locator::ACE_Selection_Criteria const how,
                          ACE_URL_Property_Seq const *pseq,
                          size_t const how_many,
                          size_t &num_query,

@@ -18,12 +18,12 @@ public:
   Country_i &operator= (Country_i const &) = delete;
   Country_i &operator= (Country_i &&) = delete;
 
-  void update_population (const char * country,
+  void update_population (char const * country,
                           CORBA::Long population) override;
 
   CORBA::Object_ptr get_typed_consumer () override;
 
-  void push (const CORBA::Any & data) override;
+  void push (CORBA::Any const & data) override;
 
   void disconnect_push_consumer () override;
 

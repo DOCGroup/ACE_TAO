@@ -19,6 +19,8 @@
 class TSS_Data
 {
 public:
+  TSS_Data &operator= (TSS_Data const &) = delete;
+  TSS_Data &operator= (TSS_Data &&) = delete;
   void *data () { return this->data_; }
   void data (void *v) { this->data_ = v; }
 

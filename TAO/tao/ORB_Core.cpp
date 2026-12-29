@@ -1516,7 +1516,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
 
   // Look in the service repository for an instance of the
   // Network Priority Protocol Hooks.
-  const ACE_CString &network_priority_protocols_hooks_name =
+  ACE_CString const &network_priority_protocols_hooks_name =
      TAO_ORB_Core_Static_Resources::instance ()->
        network_priority_protocols_hooks_name_;
 
@@ -2907,7 +2907,7 @@ TAO_ORB_Core::resolve_rir (char const *name)
 {
   // Get the table of initial references specified through
   // -ORBInitRef.
-  ACE_CString ior;
+  ACE_CString const ior;
   ACE_CString const object_id (name);
 
   // Get the list of initial reference prefixes specified through

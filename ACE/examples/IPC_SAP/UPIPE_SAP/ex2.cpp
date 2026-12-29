@@ -26,7 +26,7 @@ supplier (void *)
 
   ACE_UPIPE_Addr c_addr (ACE_TEXT("pattern"));
 
-  std::unique_ptr<char[]> mybuf (new char[size]);
+  std::unique_ptr<char[]> mybuf = std::make_unique<char[]> (size);
 
   for (int i = 0; i < size; ++i)
     {
@@ -136,7 +136,7 @@ consumer (void *)
 
   int received_messages = 0;
 
-  for (ACE_Message_Block *mb = nullptr;
+  for (ACE_Message_Block *mb {};
        c_stream.recv (mb) != -1 && mb->size () != 0;
        mb->release ())
     ++received_messages;

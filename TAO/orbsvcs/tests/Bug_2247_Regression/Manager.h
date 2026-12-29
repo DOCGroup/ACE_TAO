@@ -45,7 +45,7 @@ private:
   CORBA::ORB_var orb_ {};
   // Our ORB
 
-  CORBA::Object_var merged_set_;
+  CORBA::Object_var merged_set_ {};
   // The merged IOR set
 };
 

@@ -68,7 +68,7 @@ Test_Long_Sequence::init_parameters (Param_Test_ptr)
   this->in_->length (len);
   this->inout_->length (len);
   // now set each individual element
-  for (CORBA::ULong i=0; i < this->in_->length (); ++i)
+  for (CORBA::ULong i {}; i < this->in_->length (); ++i)
     {
       this->in_[i] = i;
       this->inout_[i] = i+1;
@@ -115,7 +115,7 @@ Test_Long_Sequence::check_validity ()
     {
       flag = true; // assume all are equal
       // lengths are same. Now compare the contents
-      for (CORBA::ULong i=0; i < this->in_->length () && flag; ++i)
+      for (CORBA::ULong i {}; i < this->in_->length () && flag; ++i)
         {
           if (this->in_[i] != this->inout_[i] ||
               this->in_[i] != this->out_[i] ||

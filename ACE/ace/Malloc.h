@@ -325,7 +325,7 @@ public:
     /// Dump the state of the object.
     void dump () const;
   private:
-    ACE_Name_Node (const ACE_Name_Node &);
+    ACE_Name_Node (ACE_Name_Node const &);
   };
 
   /// Print out a bunch of size info for debugging.

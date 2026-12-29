@@ -91,8 +91,8 @@ private:
   char buf_[SYMBUFSIZ];
   size_t buflen_ {};
 
-  static const char UNSUPPORTED[];
-  static const char UNABLE_TO_GET_TRACE[];
+  static char const UNSUPPORTED[];
+  static char const UNABLE_TO_GET_TRACE[];
 
   void generate_trace (ssize_t starting_frame_offset, size_t num_frames);
 };

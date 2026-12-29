@@ -1,4 +1,5 @@
 #include "orbsvcs/Event/EC_Thread_Flags.h"
+#include <iterator>
 #include <cstdlib>
 
 #include "ace/OS_NS_Thread.h"
@@ -56,7 +57,7 @@ TAO_EC_Thread_Flags::parse_symbols (char const *syms)
       return;
     }
 
-  static size_t num_flags = sizeof(supported_flags_)/sizeof(Supported_Flag);
+  static size_t num_flags = std::size (supported_flags_);
   char* s = ACE_OS::strdup (syms); // need a mutable string
   if (s == nullptr)
     return;

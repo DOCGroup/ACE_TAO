@@ -37,7 +37,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request,
       // list still has ownership of the item
       CORBA::NamedValue_ptr nv = list->item (0);
 
-      const char *arg {};
+      char const *arg {};
       *(nv->value ()) >>= arg;
 
       CORBA::Boolean type_matches {};

@@ -431,7 +431,7 @@ private:
   ACE_TCHAR* config_filename_;
   // The name of the file where we read the configuration.
 
-  const ACE_TCHAR* pid_filename_;
+  ACE_TCHAR const* pid_filename_;
   // The name of a file where the process stores its pid
 
   int local_federations_count_;

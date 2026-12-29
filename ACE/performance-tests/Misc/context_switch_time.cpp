@@ -28,7 +28,7 @@
  *  @author David L. Levine
  */
 
-static const char usage [] = "[-? |\n"
+static char const usage [] = "[-? |\n"
                              "       [-c <repeat counter, 0 means forever>]\n"
                              "       [-n to spawn a new LWP with each thread\n"
                              "[<iterations>]]";
@@ -52,7 +52,7 @@ static const char usage [] = "[-? |\n"
 #endif /* ACE_DEBUG_CST */
 
 static u_int const LOW_PRIORITY = ACE_THR_PRI_FIFO_DEF;
-static u_int HIGH_PRIORITY;
+static u_int HIGH_PRIORITY {};
 
 // Global test configuration parameters.
 static ACE_UINT32 counter = 1;
@@ -68,6 +68,7 @@ static ACE_UINT32 new_lwp {};
 class Low_Priority_Null_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Low_Priority_Null_Task& operator= (Low_Priority_Null_Task const&) = delete;
   Low_Priority_Null_Task (Low_Priority_Null_Task&&) = delete;
   Low_Priority_Null_Task& operator= (Low_Priority_Null_Task&&) = delete;
   Low_Priority_Null_Task ();
@@ -83,13 +84,12 @@ public:
 
   ACE_hthread_t thread_id () const { return thread_id_; }
 private:
-  ACE_hthread_t thread_id_;
+  ACE_hthread_t thread_id_ {};
   ACE_Semaphore initialized_;  // Blocks until thread_id_ is assigned.
   ACE_Semaphore blocked_semaphore_;
 
   // Force proper construction of independent instances.
   Low_Priority_Null_Task (Low_Priority_Null_Task const &);
-  Low_Priority_Null_Task &operator= (Low_Priority_Null_Task const &);
 };
 
 inline
@@ -153,6 +153,7 @@ Low_Priority_Null_Task::done ()
 class Suspend_Resume_Test : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Suspend_Resume_Test& operator= (Suspend_Resume_Test const&) = delete;
   Suspend_Resume_Test () = delete;
   Suspend_Resume_Test (Suspend_Resume_Test&&) = delete;
   Suspend_Resume_Test& operator= (Suspend_Resume_Test&&) = delete;
@@ -173,7 +174,6 @@ private:
 
   // Force proper construction of independent instances.
   Suspend_Resume_Test (Suspend_Resume_Test const &);
-  Suspend_Resume_Test &operator= (Suspend_Resume_Test const &);
 };
 
 Suspend_Resume_Test::Suspend_Resume_Test (ACE_UINT32 const iterations) :
@@ -254,6 +254,7 @@ Suspend_Resume_Test::svc ()
 class High_Priority_Simple_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  High_Priority_Simple_Task& operator= (High_Priority_Simple_Task const&) = delete;
   High_Priority_Simple_Task (High_Priority_Simple_Task&&) = delete;
   High_Priority_Simple_Task& operator= (High_Priority_Simple_Task&&) = delete;
   High_Priority_Simple_Task ();
@@ -277,7 +278,6 @@ private:
 
   // Force proper construction of independent instances.
   High_Priority_Simple_Task (High_Priority_Simple_Task const &);
-  High_Priority_Simple_Task &operator= (High_Priority_Simple_Task const &);
 };
 
 inline
@@ -360,6 +360,7 @@ High_Priority_Simple_Task::done ()
 class Ping_Suspend_Resume_Test : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Ping_Suspend_Resume_Test& operator= (Ping_Suspend_Resume_Test const&) = delete;
   Ping_Suspend_Resume_Test () = delete;
   Ping_Suspend_Resume_Test (Ping_Suspend_Resume_Test&&) = delete;
   Ping_Suspend_Resume_Test& operator= (Ping_Suspend_Resume_Test&&) = delete;
@@ -380,7 +381,6 @@ private:
 
   // Force proper construction of independent instances.
   Ping_Suspend_Resume_Test (Ping_Suspend_Resume_Test const &);
-  Ping_Suspend_Resume_Test &operator= (Ping_Suspend_Resume_Test const &);
 };
 
 Ping_Suspend_Resume_Test::Ping_Suspend_Resume_Test (
@@ -417,7 +417,7 @@ Ping_Suspend_Resume_Test::svc ()
   high_.ready ();
 
 #if ACE_DEBUG_CST > 0
-  int priority, high_priority;
+  int priority {}, high_priority {};
   ACE_OS::thr_getprio (thread_id, priority);
   ACE_OS::thr_getprio (high_.thread_id (), high_priority);
   ACE_DEBUG ((LM_DEBUG, "Ping_Suspend_Resume_Test::svc (), priority is %d, "
@@ -488,6 +488,7 @@ Ping_Suspend_Resume_Test::svc ()
 class Yield_Test : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Yield_Test& operator= (Yield_Test const&) = delete;
   Yield_Test () = delete;
   Yield_Test (Yield_Test&&) = delete;
   Yield_Test& operator= (Yield_Test&&) = delete;
@@ -511,7 +512,6 @@ private:
 
   // Force proper construction of independent instances.
   Yield_Test (Yield_Test const &);
-  Yield_Test &operator= (Yield_Test const &);
 };
 
 Yield_Test::Yield_Test (ACE_UINT32 const iterations) :
@@ -630,6 +630,7 @@ Yield_Test::svc ()
 class Mutex_Acquire_Release_Test
 {
 public:
+  Mutex_Acquire_Release_Test& operator= (Mutex_Acquire_Release_Test const&) = delete;
   Mutex_Acquire_Release_Test () = delete;
   Mutex_Acquire_Release_Test (Mutex_Acquire_Release_Test&&) = delete;
   Mutex_Acquire_Release_Test& operator= (Mutex_Acquire_Release_Test&&) = delete;
@@ -654,7 +655,6 @@ private:
 
   // Force proper construction of independent instances.
   Mutex_Acquire_Release_Test (Mutex_Acquire_Release_Test const &);
-  Mutex_Acquire_Release_Test &operator= (Mutex_Acquire_Release_Test const &);
 };
 
 Mutex_Acquire_Release_Test::Mutex_Acquire_Release_Test (
@@ -709,6 +709,7 @@ Mutex_Acquire_Release_Test::svc ()
 class High_Priority_Synchronized_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  High_Priority_Synchronized_Task& operator= (High_Priority_Synchronized_Task const&) = delete;
   High_Priority_Synchronized_Task () = delete;
   High_Priority_Synchronized_Task (High_Priority_Synchronized_Task&&) = delete;
   High_Priority_Synchronized_Task& operator= (High_Priority_Synchronized_Task&&) = delete;
@@ -730,10 +731,10 @@ public:
   ACE_hthread_t thread_id () const { return thread_id_; }
   ACE_UINT32 iterations () const { return iterations_; }
 private:
-  ACE_hthread_t thread_id_;
+  ACE_hthread_t thread_id_ {};
   ACE_Semaphore initialized_;  // Block until thread_id_ is assigned.
   int terminate_;
-  ACE_UINT32 iterations_;
+  ACE_UINT32 iterations_ {};
 
   /// Semaphore used to resume the task.
   ACE_Thread_Semaphore &sem_;
@@ -745,12 +746,10 @@ private:
   ACE_High_Res_Timer &timer_;
 
   /// Running total context switch time, nsec.
-  ACE_hrtime_t total_time_;
+  ACE_hrtime_t total_time_ {};
 
   // Force proper construction of independent instances.
   High_Priority_Synchronized_Task (High_Priority_Synchronized_Task const &);
-  High_Priority_Synchronized_Task &
-    operator= (High_Priority_Synchronized_Task const &);
 };
 
 High_Priority_Synchronized_Task::High_Priority_Synchronized_Task (
@@ -880,6 +879,7 @@ High_Priority_Synchronized_Task:: average_context_switch_time () const
 class Synchronized_Suspend_Resume_Test : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Synchronized_Suspend_Resume_Test& operator= (Synchronized_Suspend_Resume_Test const&) = delete;
   Synchronized_Suspend_Resume_Test () = delete;
   Synchronized_Suspend_Resume_Test (Synchronized_Suspend_Resume_Test&&) = delete;
   Synchronized_Suspend_Resume_Test& operator= (Synchronized_Suspend_Resume_Test&&) = delete;
@@ -912,8 +912,6 @@ private:
 
   // Force proper construction of independent instances.
   Synchronized_Suspend_Resume_Test (Synchronized_Suspend_Resume_Test const &);
-  Synchronized_Suspend_Resume_Test &
-    operator= (Synchronized_Suspend_Resume_Test const &);
 };
 
 Synchronized_Suspend_Resume_Test::Synchronized_Suspend_Resume_Test (
@@ -965,7 +963,7 @@ Synchronized_Suspend_Resume_Test::svc ()
   high_.ready ();
 
 #if ACE_DEBUG_CST > 0
-  int priority, high_priority;
+  int priority {}, high_priority {};
   ACE_OS::thr_getprio (thread_id, priority);
   ACE_OS::thr_getprio (high_.thread_id (), high_priority);
   ACE_DEBUG ((LM_DEBUG,
@@ -1052,7 +1050,7 @@ u_int
 get_options (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("c:n?"));
-  int opt;
+  int opt {};
   while ((opt = get_opt ()) != EOF) {
     switch (opt) {
     case 'c':
@@ -1157,7 +1155,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
   // the test threads.  That might help avoid problems when waiting on
   // those threads, below.  It also seems to help the times
   // significantly on LynxOS.
-  ACE_hthread_t self;
+  ACE_hthread_t self {};
   ACE_OS::thr_self (self);
   ACE_OS::thr_setprio (ACE_Sched_Params::next_priority (ACE_SCHED_FIFO,
                                                         HIGH_PRIORITY));

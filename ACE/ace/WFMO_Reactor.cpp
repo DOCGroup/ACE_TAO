@@ -1,4 +1,5 @@
 #include "ace/WFMO_Reactor.h"
+#include <iterator>
 
 #if defined (ACE_WIN32)
 
@@ -56,7 +57,7 @@ ACE_WFMO_Reactor_Handler_Repository::open (size_t size)
   this->handles_to_be_suspended_ = 0;
   this->handles_to_be_resumed_ = 0;
 
-  for (size_t i = 0; i < size; ++i)
+  for (size_t i {}; i < size; ++i)
     this->current_handles_[i] = ACE_INVALID_HANDLE;
 
   return 0;
@@ -500,7 +501,7 @@ int
 ACE_WFMO_Reactor_Handler_Repository::suspend_handler_i (ACE_HANDLE handle,
                                                         bool &changes_required)
 {
-  size_t i = 0;
+  size_t i {};
 
   // Go through all the handles looking for <handle>.  Even if we find
   // it, we continue through the rest of the list since <handle> could
@@ -564,7 +565,7 @@ int
 ACE_WFMO_Reactor_Handler_Repository::resume_handler_i (ACE_HANDLE handle,
                                                        bool &changes_required)
 {
-  size_t i = 0;
+  size_t i {};
 
   // Go through all the handles looking for <handle>.  Even if we find
   // it, we continue through the rest of the list since <handle> could
@@ -726,7 +727,7 @@ ACE_WFMO_Reactor_Handler_Repository::make_changes_in_current_infos ()
   // have been schedule for deletion
   if (this->handles_to_be_deleted_ > 0 || this->handles_to_be_suspended_ > 0)
     {
-      size_t i = 0;
+      size_t i {};
       while (i < this->max_handlep1_)
         {
           // This stuff is necessary here, since we should not make
@@ -843,7 +844,7 @@ ACE_WFMO_Reactor_Handler_Repository::make_changes_in_suspension_infos ()
   // Go through the <suspended_handle> array
   if (this->handles_to_be_deleted_ > 0 || this->handles_to_be_resumed_ > 0)
     {
-      size_t i = 0;
+      size_t i {};
       while (i < this->suspended_handles_)
         {
           // This stuff is necessary here, since we should not make
@@ -955,7 +956,7 @@ int
 ACE_WFMO_Reactor_Handler_Repository::make_changes_in_to_be_added_infos ()
 {
   // Go through the <to_be_added_*> arrays
-  for (size_t i = 0; i < this->handles_to_be_added_; ++i)
+  for (size_t i {}; i < this->handles_to_be_added_; ++i)
     {
       // This stuff is necessary here, since we should not make
       // the upcall until all the internal data structures have
@@ -1055,7 +1056,7 @@ void
 ACE_WFMO_Reactor_Handler_Repository::dump () const
 {
 #if defined (ACE_HAS_DUMP)
-  size_t i = 0;
+  size_t i {};
 
   ACE_TRACE ("ACE_WFMO_Reactor_Handler_Repository::dump");
 
@@ -1473,7 +1474,7 @@ ACE_WFMO_Reactor::register_handler_i (ACE_HANDLE event_handle,
       return -1;
     }
 
-  long new_network_events = 0;
+  long new_network_events {};
   bool delete_event = false;
   std::unique_ptr <ACE_Auto_Event> event;
 
@@ -1492,8 +1493,7 @@ ACE_WFMO_Reactor::register_handler_i (ACE_HANDLE event_handle,
   // need to create one
   if (event_handle == ACE_INVALID_HANDLE)
     {
-      std::unique_ptr<ACE_Auto_Event> tmp (new ACE_Auto_Event);
-      event = std::move(tmp);
+      event = std::make_unique<ACE_Auto_Event> ();
       event_handle = event->handle ();
       delete_event = true;
     }
@@ -1551,7 +1551,7 @@ ACE_WFMO_Reactor::mask_ops_i (ACE_HANDLE io_handle,
       return -1;
     }
 
-  long new_network_events = 0;
+  long new_network_events {};
   bool delete_event = false;
   ACE_HANDLE event_handle = ACE_INVALID_HANDLE;
 
@@ -1652,7 +1652,7 @@ ACE_WFMO_Reactor_Handler_Repository::modify_network_events_i (ACE_HANDLE io_hand
 ACE_Event_Handler *
 ACE_WFMO_Reactor_Handler_Repository::find_handler (ACE_HANDLE handle)
 {
-  long existing_masks_ignored = 0;
+  long existing_masks_ignored {};
   return this->handler (handle, existing_masks_ignored);
 }
 
@@ -1661,7 +1661,7 @@ ACE_WFMO_Reactor_Handler_Repository::handler (ACE_HANDLE handle,
                                               long &existing_masks)
 {
   int found = 0;
-  size_t i = 0;
+  size_t i {};
   ACE_Event_Handler *event_handler {};
   existing_masks = 0;
 
@@ -1722,7 +1722,7 @@ ACE_WFMO_Reactor_Handler_Repository::handler (ACE_HANDLE handle,
                                               ACE_Reactor_Mask user_masks,
                                               ACE_Event_Handler **user_event_handler)
 {
-  long existing_masks = 0;
+  long existing_masks {};
   bool found = false;
 
   ACE_Event_Handler_var safe_event_handler = this->handler (handle, existing_masks);
@@ -1889,10 +1889,10 @@ ACE_WFMO_Reactor::ok_to_wait (ACE_Time_Value *max_wait_time,
   // We need to wait for both the <lock_> and <ok_to_wait_> event.
   // Use WaitForMultipleObjects() to wait for both atomically.
   int timeout = max_wait_time == 0 ? INFINITE : max_wait_time->msec ();
-  DWORD result = 0;
+  DWORD result {};
   while (true)
     {
-      result = ::WaitForMultipleObjectsEx (sizeof this->atomic_wait_array_ / sizeof (ACE_HANDLE),
+      result = ::WaitForMultipleObjectsEx (std::size (this->atomic_wait_array_),
                                            this->atomic_wait_array_,
                                            TRUE,
                                            timeout,
@@ -2012,7 +2012,7 @@ ACE_WFMO_Reactor::dispatch_handles (DWORD wait_status)
 {
   // dispatch_slot is the absolute slot.  Only += is used to
   // increment it.
-  DWORD dispatch_slot = 0;
+  DWORD dispatch_slot {};
 
   // Cache this value, this is the absolute value.
   DWORD const max_handlep1 = this->handler_rep_.max_handlep1 ();
@@ -2565,7 +2565,7 @@ ACE_WFMO_Reactor_Notify::handle_signal (int signum, siginfo_t *siginfo, ucontext
                 event_handler->reference_counting_policy ().value () ==
                 ACE_Event_Handler::Reference_Counting_Policy::ENABLED;
 
-              int result = 0;
+              int result {};
 
               switch (buffer->mask_)
                 {
@@ -2718,7 +2718,7 @@ ACE_WFMO_Reactor_Notify::purge_pending_notifications (ACE_Event_Handler *eh,
   ACE_Message_Queue<ACE_NULL_SYNCH> local_queue;
 
   size_t queue_size  = this->message_queue_.message_count ();
-  int number_purged = 0;
+  int number_purged {};
 
   size_t index;
 

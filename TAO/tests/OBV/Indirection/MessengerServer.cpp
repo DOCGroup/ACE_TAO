@@ -8,7 +8,7 @@
 const char* server_ior_file = "server.ior";
 
 
-void write_ior(const char* ior) {
+void write_ior(char const* ior) {
   std::ofstream out(server_ior_file);
   out << ior;
 }

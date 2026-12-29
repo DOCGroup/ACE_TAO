@@ -21,6 +21,7 @@ class Controller_impl;
 
 class Thermometer_impl : public virtual POA_CCS::Thermometer {
 public:
+    Thermometer_impl& operator= (Thermometer_impl const&) = delete;
     // CORBA attributes
     CCS::ModelType model () override;
     CCS::AssetType asset_num () override;
@@ -47,14 +48,14 @@ private:
     void set_loc (char const *new_loc);
 
     // Copy and assignment not supported
-    Thermometer_impl(const Thermometer_impl &);
-    void operator=(const Thermometer_impl &);
+    Thermometer_impl(Thermometer_impl const &);
 };
 
 class Thermostat_impl :
     public virtual POA_CCS::Thermostat,
     public virtual Thermometer_impl {
 public:
+    Thermostat_impl& operator= (Thermostat_impl const&) = delete;
     Thermostat_impl (Thermostat_impl&&) = delete;
     Thermostat_impl& operator= (Thermostat_impl&&) = delete;
     // CORBA operations
@@ -74,11 +75,11 @@ private:
 
     // Copy and assignment not supported
     Thermostat_impl(Thermostat_impl const &);
-    void operator=(Thermostat_impl const &);
 };
 
 class Controller_impl : public virtual POA_CCS::Controller {
 public:
+    Controller_impl& operator= (Controller_impl const&) = delete;
     // CORBA operations
     CCS::Controller::ThermometerSeq* list () override;
     void find (CCS::Controller::SearchSeq& slist) override;
@@ -101,8 +102,7 @@ private:
     AssetMap m_assets;
 
     // Copy and assignment not supported
-    Controller_impl(const Controller_impl &);
-    void operator=(const Controller_impl &);
+    Controller_impl(Controller_impl const &);
 
     // Function object for the find_if algorithm to search for
     // devices by location and model string.

@@ -68,7 +68,7 @@ int
 ACE_FIFO::close ()
 {
   ACE_TRACE ("ACE_FIFO::close");
-  int result = 0;
+  int result {};
 
   if (this->get_handle () != ACE_INVALID_HANDLE)
     {

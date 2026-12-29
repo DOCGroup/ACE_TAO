@@ -79,7 +79,7 @@ TAO_Marshal_Primitive::append (CORBA::TypeCode_ptr tc,
         CORBA::UShort const length = (tc->fixed_digits () + 2) / 2;
         for (CORBA::UShort i {}; i < length && continue_append; ++i)
           {
-            ACE_CDR::Octet octet;
+            ACE_CDR::Octet octet {};
             continue_append = src->read_octet (octet)
               && dest->write_octet (octet);
           }

@@ -17,7 +17,7 @@
 bool
 testit (ACE_Reactor_Impl *ri)
 {
-  int ret = 0;
+  int ret {};
   ACE_Reactor r (ri);
   ACE_Time_Value one (1);
   r.end_reactor_event_loop ();
@@ -43,7 +43,7 @@ int
 run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Bug_3974_Regression_Test"));
-  int result = 0;
+  int result {};
 
   ACE_Select_Reactor r1;
   if (!testit (std::addressof (r1)))

@@ -8,8 +8,8 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 
-const char* BasicLog_Test::basic_log_factory_name_= "BasicLogFactory";
-const char* BasicLog_Test::naming_service_name_ = "NameService";
+char const* BasicLog_Test::basic_log_factory_name_= "BasicLogFactory";
+char const* BasicLog_Test::naming_service_name_ = "NameService";
 
 BasicLog_Test::BasicLog_Test()
   : argc_ (0), argv_(0), logServiceIor_ (0)
@@ -249,7 +249,7 @@ int BasicLog_Test::display_records ()
   DsLogAdmin::RecordList_var rec_list =
     basicLog_->query ("EXTENDED_TCL", "id > 0", iter_out);
 
-  CORBA::ULong j = 0;
+  CORBA::ULong j {};
   for (; j < rec_list->length();++j)  //dhanvey added info
    ACE_DEBUG ((LM_DEBUG,
                "id = %Q, time= %Q\n",

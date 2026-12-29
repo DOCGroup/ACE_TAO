@@ -263,7 +263,7 @@ ACE::ldfind (ACE_TCHAR const * filename,
                 ACE::strsplit_r (ld_path,
                                  ACE_LD_SEARCH_PATH_SEPARATOR_STR,
                                  nextholder);
-              int result = 0;
+              int result {};
 
               for (;;)
                 {
@@ -495,7 +495,7 @@ ACE::strrepl (char *s, char search, char replace)
 {
   ACE_TRACE ("ACE::strrepl");
 
-  size_t replaced = 0;
+  size_t replaced {};
 
   for (size_t i = 0; s[i] != '\0'; i++)
     if (s[i] == search)
@@ -548,7 +548,7 @@ ACE::strsplit_r (char *str,
 #if defined (ACE_HAS_WCHAR)
 wchar_t *
 ACE::strsplit_r (wchar_t *str,
-                 const wchar_t *token,
+                 wchar_t const *token,
                  wchar_t *&next_start)
 {
   wchar_t *result {};
@@ -586,7 +586,7 @@ ACE::strrepl (wchar_t *s, wchar_t search, wchar_t replace)
 {
   ACE_TRACE ("ACE::strrepl");
 
-  size_t replaced = 0;
+  size_t replaced {};
 
   for (size_t i = 0; s[i] != '\0'; i++)
     if (s[i] == search)

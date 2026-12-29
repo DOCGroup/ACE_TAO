@@ -38,7 +38,7 @@ Simple_Server_i::handle_timeout (ACE_Time_Value const &,
                   ACE_TEXT ("About to make a remote call in the Upcall\n")));
     }
 
-  for (int times = 0;
+  for (int times {};
         times < this->no_iterations_;
         ++times)
     {

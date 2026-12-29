@@ -4,7 +4,7 @@
 #include "ace/OS_NS_strings.h"
 
 
-const ACE_TCHAR *ior = ACE_TEXT("file://as.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://as.ior");
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -48,15 +48,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      RtecEventComm::EventHeader header;
+      RtecEventComm::EventHeader header {};
       header.type = 0;
       ACE_INET_Addr addr;
 
 
-      ACE_INET_Addr inet_addr;
+      ACE_INET_Addr inet_addr {};
       try
         {
-          RtecUDPAdmin::UDP_Address_var udp_addr;
+          RtecUDPAdmin::UDP_Address_var udp_addr {};
 
           as->get_address (header, udp_addr.out ());
           switch (udp_addr->_d ())
@@ -83,7 +83,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           // server only supports IPv4
            // Grab the right mcast group for this event...
-          RtecUDPAdmin::UDP_Addr udp_addr;
+          RtecUDPAdmin::UDP_Addr udp_addr {};
           as->get_addr (header, udp_addr);
           inet_addr.set (udp_addr.port, udp_addr.ipaddr);
         }
@@ -95,7 +95,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       header.type = 1;
       try
         {
-          RtecUDPAdmin::UDP_Address_var udp_addr;
+          RtecUDPAdmin::UDP_Address_var udp_addr {};
 
           as->get_address (header, udp_addr.out ());
           switch (udp_addr->_d ())
@@ -122,7 +122,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           // server only supports IPv4
            // Grab the right mcast group for this event...
-          RtecUDPAdmin::UDP_Addr udp_addr;
+          RtecUDPAdmin::UDP_Addr udp_addr {};
           as->get_addr (header, udp_addr);
           inet_addr.set (udp_addr.port, udp_addr.ipaddr);
         }

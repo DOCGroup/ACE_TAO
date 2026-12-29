@@ -3,7 +3,7 @@
 
 #include "ace/Log_Msg.h"
 
-const char *ior =
+char const *ior =
   "corbaloc:iiop:192.3.47/10007/RandomObject";
 
 int

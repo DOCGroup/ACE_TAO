@@ -16,7 +16,7 @@
 
 static
 u_int
-check (const time_t interval, const time_t measured)
+check (time_t const interval, time_t const measured)
 {
   time_t const threshold = 25 /* percent */;
 

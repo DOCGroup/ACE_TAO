@@ -12,7 +12,7 @@
 #include "ace/Read_Buffer.h"
 
 // Name of file contains ior.
-static const ACE_TCHAR *IOR = ACE_TEXT ("file://ior");
+static ACE_TCHAR const *IOR = ACE_TEXT ("file://ior");
 
 // Default iterations.
 static CORBA::ULong iterations = 20;
@@ -39,6 +39,8 @@ static int received_all_replies = 0;
 class Reply_Handler : public POA_AMI_testHandler
 {
 public:
+  Reply_Handler& operator= (Reply_Handler const&) = delete;
+  Reply_Handler& operator= (Reply_Handler&&) = delete;
   void method (CORBA::ULong reply_number) override
     {
       ACE_DEBUG ((LM_DEBUG,

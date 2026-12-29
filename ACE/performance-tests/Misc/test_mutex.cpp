@@ -98,6 +98,8 @@ Thread_Mutex::release ()
 class Mutex_Base
 {
 public:
+  Mutex_Base &operator= (Mutex_Base const &) = delete;
+  Mutex_Base &operator= (Mutex_Base &&) = delete;
   virtual ~Mutex_Base () = default;
   virtual int acquire () = 0;
   virtual int release () = 0;

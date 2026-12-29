@@ -112,7 +112,7 @@ namespace TAO
 {
   namespace SSLIOP
   {
-    static const long ACCEPT_TIMEOUT = 10;  // Default accept timeout
+    static long const ACCEPT_TIMEOUT = 10;  // Default accept timeout
                                             // in seconds.
   }
 }
@@ -250,7 +250,7 @@ TAO::SSLIOP::Protocol_Factory::Protocol_Factory ()
 TAO::SSLIOP::Protocol_Factory::~Protocol_Factory () = default;
 
 int
-TAO::SSLIOP::Protocol_Factory::match_prefix (const ACE_CString &prefix)
+TAO::SSLIOP::Protocol_Factory::match_prefix (ACE_CString const &prefix)
 {
   // Check for the proper prefix for this protocol.
   return (ACE_OS::strcasecmp (prefix.c_str (), ::the_prefix[0]) == 0)

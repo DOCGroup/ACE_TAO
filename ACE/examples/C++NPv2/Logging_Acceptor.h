@@ -34,7 +34,7 @@ public:
   Logging_Acceptor &operator= (Logging_Acceptor &&) = delete;
 
   // Initialization method.
-  virtual int open (const ACE_INET_Addr &local_addr);
+  virtual int open (ACE_INET_Addr const &local_addr);
 
   /// Called by a reactor when there's a new connection to accept.
   int handle_input (ACE_HANDLE = ACE_INVALID_HANDLE) override;

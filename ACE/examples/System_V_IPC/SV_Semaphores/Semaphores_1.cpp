@@ -11,7 +11,7 @@
 // ACE_DEFAULT_SEM_KEY).
 static ACE_Malloc<ACE_SHARED_MEMORY_POOL, ACE_SV_Semaphore_Simple> alloc;
 
-const int SEM_KEY = ACE_DEFAULT_SEM_KEY + 1;
+int const SEM_KEY = ACE_DEFAULT_SEM_KEY + 1;
 
 static int
 parent (char *shm)

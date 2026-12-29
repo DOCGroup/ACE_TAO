@@ -38,6 +38,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_FlReactor_Export ACE_FlReactor : public ACE_Select_Reactor
 {
 public:
+  ACE_FlReactor &operator = (ACE_FlReactor const &) = delete;
+  ACE_FlReactor &operator = (ACE_FlReactor &&) = delete;
   ACE_FlReactor (size_t size = DEFAULT_SIZE,
                  bool restart = false,
                  ACE_Sig_Handler * = nullptr);
@@ -90,8 +92,7 @@ private:
   static void fl_timeout_proc (void*);
 
   /// Deny access since member-wise won't work...
-  ACE_FlReactor (const ACE_FlReactor &);
-  ACE_FlReactor &operator = (const ACE_FlReactor &);
+  ACE_FlReactor (ACE_FlReactor const &);
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

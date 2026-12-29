@@ -56,7 +56,7 @@ ACE_OS_Thread_Adapter::invoke ()
   if (cancel_flags != 0)
     {
       // If both flags are set, ignore this.
-      int old = 0;
+      int old {};
       int val = cancel_flags & (THR_CANCEL_ENABLE | THR_CANCEL_DISABLE);
       if (val == THR_CANCEL_ENABLE || val == THR_CANCEL_DISABLE)
       {

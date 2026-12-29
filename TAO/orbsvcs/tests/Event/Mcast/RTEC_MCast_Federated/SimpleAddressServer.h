@@ -13,7 +13,7 @@ public:
   SimpleAddressServer (SimpleAddressServer &&) = delete;
   SimpleAddressServer &operator= (SimpleAddressServer const &) = delete;
   SimpleAddressServer &operator= (SimpleAddressServer &&) = delete;
-  void get_addr (const RtecEventComm::EventHeader& header,
+  void get_addr (RtecEventComm::EventHeader const& header,
                  RtecUDPAdmin::UDP_Addr &address) override;
 
   void get_address (RtecEventComm::EventHeader const &header, RtecUDPAdmin::UDP_Address_out addr6) override;

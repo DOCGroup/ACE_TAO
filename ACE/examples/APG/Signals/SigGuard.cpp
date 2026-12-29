@@ -8,6 +8,8 @@
 class MySignalHandler : public ACE_Event_Handler
   {
   public:
+  MySignalHandler &operator= (MySignalHandler const &) = delete;
+  MySignalHandler &operator= (MySignalHandler &&) = delete;
     int handle_signal (int signo, siginfo_t * = nullptr, ucontext_t * = nullptr) override
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Signal %d\n"), signo));

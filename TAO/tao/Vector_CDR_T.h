@@ -61,7 +61,7 @@ namespace TAO
     tmp.reserve (new_length);
     T tmp_elem;
 
-    for ( ::CORBA::ULong i = 0; i < new_length; ++i)
+    for ( ::CORBA::ULong i {}; i < new_length; ++i)
       {
         if (! (strm >> tmp_elem))
           {
@@ -124,7 +124,7 @@ namespace TAO
     tmp.reserve (new_length);
     typename T::_ptr_type tmp_elem = T::_nil ();
 
-    for ( ::CORBA::ULong i = 0; i < new_length; ++i)
+    for ( ::CORBA::ULong i {}; i < new_length; ++i)
       {
         if (! (strm >> tmp_elem))
           {
@@ -176,7 +176,7 @@ namespace TAO
   bool
   demarshal_array_vector (
     TAO_InputCDR &strm,
-    const std::vector<typename T_forany::_slice_type *> &source)
+    std::vector<typename T_forany::_slice_type *> const &source)
   {
     using array_traits = TAO::Array_Traits<T_forany>;
     ::CORBA::ULong new_length {};
@@ -194,7 +194,7 @@ namespace TAO
     std::vector<typename T_forany::_slice_type *> tmp_vec;
     tmp_vec.reserve (new_length);
 
-    for ( ::CORBA::ULong i = 0; i < new_length; ++i)
+    for ( ::CORBA::ULong i {}; i < new_length; ++i)
       {
         T_forany tmp_array (array_traits::alloc ());
         bool const _tao_marshal_flag = (strm >> tmp_array);

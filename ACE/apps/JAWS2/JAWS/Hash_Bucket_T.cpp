@@ -133,7 +133,7 @@ JAWS_Hash_Bucket_DLCStack<EXT_ID, INT_ID>::reset ()
 template <class EXT_ID, class INT_ID> int
 JAWS_Hash_Bucket_DLCStack<EXT_ID, INT_ID>::remove (JAWS_HASH_BUCKET_ITEM *item)
 {
-  int result = 0;
+  int result {};
 
   if (item != nullptr)
     {
@@ -189,7 +189,7 @@ JAWS_Hash_Bucket_DLCStack_Iterator (JAWS_HASH_BUCKET_DLCSTACK const &dlcstack)
 template <class EXT_ID, class INT_ID> int
 JAWS_Hash_Bucket_DLCStack_Iterator<EXT_ID, INT_ID>::first ()
 {
-  int result = 0;
+  int result {};
 
   if (! this->dlcstack_.is_empty ())
     {
@@ -386,7 +386,7 @@ template <class EXT_ID, class INT_ID, class EQ_FUNC> int
 JAWS_Hash_Bucket_Manager<EXT_ID,INT_ID,EQ_FUNC>::bind (EXT_ID const &ext_id,
                                                       INT_ID const &int_id)
 {
-  int result = 0;
+  int result {};
 
   if (this->find (ext_id) == 0)
     {
@@ -407,7 +407,7 @@ template <class EXT_ID, class INT_ID, class EQ_FUNC> int
 JAWS_Hash_Bucket_Manager<EXT_ID,INT_ID,EQ_FUNC>::trybind (EXT_ID const &ext_id,
                                                          INT_ID &int_id)
 {
-  int result = 0;
+  int result {};
 
   if (this->find (ext_id, int_id) == 0)
     {
@@ -430,7 +430,7 @@ JAWS_Hash_Bucket_Manager<EXT_ID,INT_ID,EQ_FUNC>::rebind (EXT_ID const &ext_id,
                                                         EXT_ID &old_ext_id,
                                                         INT_ID &old_int_id)
 {
-  int result = 0;
+  int result {};
   JAWS_HASH_BUCKET_ITEM *item = this->find_i (ext_id);
 
   if (item)

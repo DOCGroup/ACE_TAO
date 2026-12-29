@@ -18,7 +18,7 @@ public:
   Messenger_i &operator= (Messenger_i const &) = delete;
   Messenger_i &operator= (Messenger_i &&) = delete;
 
-  void send_message (const CORBA::OctetSeq & user_name) override;
+  void send_message (CORBA::OctetSeq const & user_name) override;
 
   void shutdown () override;
 private:

@@ -5,7 +5,7 @@
 // 1. Define a "task" class for implenting the thread pool threads.
 #include "ace/Task.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("test.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

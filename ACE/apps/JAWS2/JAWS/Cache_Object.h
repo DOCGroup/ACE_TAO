@@ -15,6 +15,8 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class JAWS_Cache_Object
 {
 public:
+  JAWS_Cache_Object &operator= (JAWS_Cache_Object const &) = delete;
+  JAWS_Cache_Object &operator= (JAWS_Cache_Object &&) = delete;
   JAWS_Cache_Object (void const *, size_t);
   virtual ~JAWS_Cache_Object ();
 

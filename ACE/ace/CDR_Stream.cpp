@@ -620,7 +620,7 @@ ACE_OutputCDR::write_wchar_array_i (ACE_CDR::WChar const *x,
       if (ACE_OutputCDR::wchar_maxbytes_ == 2)
         {
           ACE_CDR::UShort *sb = reinterpret_cast<ACE_CDR::UShort *> (buf);
-          for (size_t i = 0; i < length; ++i)
+          for (size_t i {}; i < length; ++i)
 #if !defined (ACE_ENABLE_SWAP_ON_WRITE)
               sb[i] = static_cast<ACE_CDR::UShort> (x[i]);
 #else
@@ -637,7 +637,7 @@ ACE_OutputCDR::write_wchar_array_i (ACE_CDR::WChar const *x,
         }
       else
         {
-          for (size_t i = 0; i < length; ++i)
+          for (size_t i {}; i < length; ++i)
             {
               buf[i] = static_cast<char> (x[i]);
             }
@@ -1328,7 +1328,7 @@ ACE_InputCDR::ACE_InputCDR (ACE_InputCDR const & rhs, size_t size)
       this->start_.rd_ptr (newpos);
       this->start_.wr_ptr (newpos + size);
 
-      ACE_CDR::Octet byte_order = 0;
+      ACE_CDR::Octet byte_order {};
       (void) this->read_octet (byte_order);
       this->do_byte_swap_ = (byte_order != ACE_CDR_BYTE_ORDER);
     }
@@ -1601,7 +1601,7 @@ ACE_InputCDR::read_string (ACE_CDR::Char *&x)
       return this->good_bit_;
     }
 
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
 
   if (!this->read_ulong (len))
     {
@@ -1685,7 +1685,7 @@ ACE_InputCDR::read_wstring (ACE_CDR::WChar*& x)
       return (this->good_bit_ = false);
     }
 
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
 
   if (!this->read_ulong (len))
     {
@@ -1790,7 +1790,7 @@ ACE_InputCDR::read_string (std::string& x)
       return this->good_bit_;
     }
 
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
 
   if (!this->read_ulong (len))
     {
@@ -1844,7 +1844,7 @@ ACE_InputCDR::read_wstring (std::wstring& x)
       return (this->good_bit_ = false);
     }
 
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
 
   if (!this->read_ulong (len))
     {
@@ -1981,7 +1981,7 @@ ACE_InputCDR::read_wchar_array_i (ACE_CDR::WChar* x,
       if (ACE_OutputCDR::wchar_maxbytes_ == 2)
         {
           ACE_CDR::UShort *sb = reinterpret_cast<ACE_CDR::UShort *> (buf);
-          for (size_t i = 0; i < length; ++i)
+          for (size_t i {}; i < length; ++i)
 #if defined (ACE_DISABLE_SWAP_ON_READ)
             x[i] = static_cast<ACE_CDR::WChar> (sb[i]);
 #else
@@ -1999,7 +1999,7 @@ ACE_InputCDR::read_wchar_array_i (ACE_CDR::WChar* x,
         }
       else
         {
-          for (size_t i = 0; i < length; ++i)
+          for (size_t i {}; i < length; ++i)
             {
               x[i] = static_cast<ACE_CDR::Octet> (buf[i]);
             }
@@ -2026,7 +2026,7 @@ ACE_InputCDR::read_boolean_array (ACE_CDR::Boolean *x,
   // memory it is possible (though very unlikely) that a boolean has
   // a non-zero value (different from 1).
   // We resort to a simple loop.
-  for (ACE_CDR::ULong i = 0; i != length && this->good_bit_; ++i)
+  for (ACE_CDR::ULong i {}; i != length && this->good_bit_; ++i)
     {
       // Stop when reading a boolean failed
       if (!this->read_boolean (x[i]))
@@ -2156,14 +2156,14 @@ ACE_InputCDR::read_16 (ACE_CDR::LongDouble *x)
 ACE_CDR::Boolean
 ACE_InputCDR::skip_string ()
 {
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
   if (this->read_ulong (len))
     {
       if (static_cast<ACE_CDR::ULong> (~0u) == len)
         {
           // Indirection, next Long in stream is signed offset to actual
           // string location (backwards in same stream from here).
-          ACE_CDR::Long offset = 0;
+          ACE_CDR::Long offset {};
           if (this->read_long (offset))
             {
               return true;
@@ -2182,7 +2182,7 @@ ACE_InputCDR::skip_string ()
 ACE_CDR::Boolean
 ACE_InputCDR::skip_wstring ()
 {
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
   ACE_CDR::Boolean continue_skipping = read_ulong (len);
 
   if (continue_skipping && len != 0)

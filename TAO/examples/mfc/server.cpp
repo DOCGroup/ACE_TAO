@@ -95,7 +95,7 @@ CServerApp::~CServerApp()
     {
       CORBA::ORB_var the_shutdown_orb;
 
-      int argc = 0;
+      int argc {};
       ACE_TCHAR **argv {};
       ACE_TCHAR const *orb_name = ACE_TEXT("");
 

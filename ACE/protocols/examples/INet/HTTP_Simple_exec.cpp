@@ -50,7 +50,7 @@ parse_args (int argc, ACE_TCHAR *argv [])
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("H:p:o:h"), 0, 0, ACE_Get_Opt::RETURN_IN_ORDER);
 #endif
 
-  int c;
+  int c {};
   ACE_CString s;
   while ((c = get_opt ()) != EOF)
     {

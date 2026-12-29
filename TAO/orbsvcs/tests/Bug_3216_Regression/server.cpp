@@ -153,7 +153,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       iorm =
         TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in());
 
-      CORBA::Object_var server = orb->string_to_object (ior.in ());
+      CORBA::Object_var const server = orb->string_to_object (ior.in ());
 
       CORBA::Object_var iogr = make_iogr ("Domain_1", 1, 1, server.in ());
 

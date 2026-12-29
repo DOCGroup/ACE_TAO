@@ -32,6 +32,8 @@ namespace Kokyu
   class Kokyu_Export Dispatcher_Impl
   {
   public:
+    Dispatcher_Impl &operator= (Dispatcher_Impl const &) = delete;
+    Dispatcher_Impl &operator= (Dispatcher_Impl &&) = delete;
     /// Configure the dispatcher.
     int init (Dispatcher_Attributes const &);
 

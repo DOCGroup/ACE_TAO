@@ -306,7 +306,7 @@ public:
   {
     LockGuard guard (lock_);
     unsigned first_slot = ACE_MAX_NUM_THREADS;
-    for (unsigned i = 0; i < ACE_MAX_NUM_THREADS; ++i)
+    for (unsigned i {}; i < ACE_MAX_NUM_THREADS; ++i)
       {
         TaskInfo &ti = integrity_ts_storage_[i];
         if (!ti.valid)
@@ -346,7 +346,7 @@ public:
   bool erase (ACE_hthread_t id)
   {
     LockGuard guard (lock_);
-    for (unsigned i = 0; i < ACE_MAX_NUM_THREADS; ++i)
+    for (unsigned i {}; i < ACE_MAX_NUM_THREADS; ++i)
       {
         TaskInfo &ti = integrity_ts_storage_[i];
         if (ti.id == id)
@@ -1043,7 +1043,7 @@ public:
 
 private:
   /// For a given key, find the word and bit number that represent it.
-  static void find (const u_int key, u_int &word, u_int &bit);
+  static void find (u_int const key, u_int &word, u_int &bit);
 
 #   if ACE_SIZEOF_LONG == 8
   static constexpr int ACE_BITS_PER_WORD = 64;
@@ -1113,7 +1113,7 @@ namespace ACE_OS {
    * For private use of ACE_Object_Manager and ACE_Thread_Adapter only.
    */
   extern ACE_Export
-  void cleanup_tss (const u_int main_thread);
+  void cleanup_tss (u_int const main_thread);
 
   /// @name A set of wrappers for condition variables.
   /// @{
@@ -2067,8 +2067,8 @@ protected:
 class ACE_OS_Recursive_Thread_Mutex_Guard
 {
 public:
-  ACE_OS_Recursive_Thread_Mutex_Guard &operator= (const ACE_OS_Recursive_Thread_Mutex_Guard &) = delete;
-  ACE_OS_Recursive_Thread_Mutex_Guard (const ACE_OS_Recursive_Thread_Mutex_Guard &) = delete;
+  ACE_OS_Recursive_Thread_Mutex_Guard &operator= (ACE_OS_Recursive_Thread_Mutex_Guard const &) = delete;
+  ACE_OS_Recursive_Thread_Mutex_Guard (ACE_OS_Recursive_Thread_Mutex_Guard const &) = delete;
   /// Implicitly and automatically acquire the lock.
   ACE_OS_Recursive_Thread_Mutex_Guard (ACE_recursive_thread_mutex_t &m);
   /// Implicitly release the lock.

@@ -58,12 +58,12 @@ private:
 class Repeat_Timer_Handler : public ACE_Handler
 {
 public:
-  static const int REPEAT_INTERVAL = 2;
+  static int const REPEAT_INTERVAL = 2;
 
   // Constructor arg tells how many seconds we intend to do the repeat with.
   // The internals will use this to tell how long to wait in order to cause
   // a timer expiration to be missed and queued up.
-  Repeat_Timer_Handler (const int repeat_time = REPEAT_INTERVAL)
+  Repeat_Timer_Handler (int const repeat_time = REPEAT_INTERVAL)
     : repeat_secs_ (repeat_time), expirations_ (0) {};
 
   ~Repeat_Timer_Handler () override;
@@ -179,8 +179,8 @@ test_registering_all_handlers ()
   Time_Handler rt[ACE_MAX_TIMERS];
   long t_id[ACE_MAX_TIMERS];
   size_t which[ACE_MAX_TIMERS];
-  long secs = 0;
-  size_t i = 0;
+  long secs {};
+  size_t i {};
   for ( ; i < ACE_MAX_TIMERS; i++, secs++)
     {
       which[i] = i;
@@ -212,8 +212,8 @@ test_registering_one_handler ()
 
   done = 0;
   counter = 0;
-  long secs = 0;
-  size_t i = 0;
+  long secs {};
+  size_t i {};
   for ( ; i < ACE_MAX_TIMERS; i++, secs++)
     {
       which[i] = i;
@@ -245,8 +245,8 @@ test_canceling_odd_timers ()
   done = 0;
   counter = 1;
   odd = 1;
-  size_t i = 0;
-  long secs = 0;
+  size_t i {};
+  long secs {};
   for ( ; i < ACE_MAX_TIMERS; i++, secs++)
     {
       which[i] = i;
@@ -322,7 +322,7 @@ run_main (int argc, ACE_TCHAR *[])
       //
       using Timer_Queue = ACE_Timer_Heap_T<ACE_Handler *, ACE_Proactor_Handle_Timeout_Upcall, ACE_MT_SYNCH::RECURSIVE_MUTEX, ACE_FPointer_Time_Policy>;
 
-      std::unique_ptr<Timer_Queue> tq(new Timer_Queue);
+      std::unique_ptr<Timer_Queue> tq = std::make_unique<Timer_Queue> ();
       // ... notice how the policy is in the derived timer queue type.
       // The abstract timer queue does not have a time policy ...
       tq->set_time_policy(&ACE_High_Res_Timer::gettimeofday_hr);

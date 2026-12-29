@@ -16,6 +16,9 @@ class Trigger8k : public Control_Action
   {
     ACE_DEBUG ((LM_DEBUG, "Total bytes received is above 8k\n"));
   }
+public:
+  Trigger8k &operator= (Trigger8k const &) = delete;
+  Trigger8k &operator= (Trigger8k &&) = delete;
 };
 
 class Trigger16k : public Control_Action
@@ -24,6 +27,9 @@ class Trigger16k : public Control_Action
   {
     ACE_DEBUG ((LM_DEBUG, "Total bytes received is above 16k\n"));
   }
+public:
+  Trigger16k &operator= (Trigger16k const &) = delete;
+  Trigger16k &operator= (Trigger16k &&) = delete;
 };
 
 /// Subclass of ACE_Task_Base, meaning that the override of
@@ -32,6 +38,8 @@ class Trigger16k : public Control_Action
 class Monitor_Checker : public ACE_Task_Base
 {
 public:
+  Monitor_Checker &operator= (Monitor_Checker const &) = delete;
+  Monitor_Checker &operator= (Monitor_Checker &&) = delete;
   int svc () override
   {
     /// Get an instance of the MC service singleton.

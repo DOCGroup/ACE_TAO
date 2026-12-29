@@ -10,7 +10,7 @@ struct Client_Options
   ACE_TCHAR const *host {ACE_TEXT ("localhost")};
   int port {10008};
 };
-const int iter = 55;
+int const iter = 55;
 int purged_handles {};
 
 int

@@ -29,7 +29,7 @@ public:
   void accumulate_into (ACE_Throughput_Stats &throughput) const;
 
   /// Outputs the accumulated statistics.
-  void dump_stats (const ACE_TCHAR* msg,
+  void dump_stats (ACE_TCHAR const* msg,
                    ACE_High_Res_Timer::global_scale_factor_type gsf);
   // Accumulate the throughput statistics into <throughput>
 
@@ -56,11 +56,11 @@ private:
   ACE_Barrier *after_connection_ {};
 };
 
-const ACE_TCHAR *ior_base = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior_base = ACE_TEXT("file://test.ior");
 int nthreads = 0;
 int niterations = 1000;
 int period = -1;
-const int MAX_THREADS = 128;
+int const MAX_THREADS = 128;
 Client client[MAX_THREADS];
 int priorities[MAX_THREADS];
 
@@ -174,7 +174,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                          &before_connection,
                          &after_connection);
 
-          CORBA::Short native_priority = 0;
+          CORBA::Short native_priority {};
           pm->to_native (priorities[i], native_priority);
 
           if (client[i].activate (flags,
@@ -202,7 +202,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       throughput.dump_results (ACE_TEXT("Aggregated"), gsf);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Orb per priority client: exception raised");
       return 1;
@@ -239,7 +239,7 @@ Client::svc ()
               priorities[this->id_],
               native_priority));
 
-  int i = 0;
+  int i {};
   try
     {
       char ior[100];
@@ -305,7 +305,7 @@ Client::svc ()
       server->shutdown (orb_name);
       */
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       char message[100];
       ACE_OS::sprintf (message,
@@ -325,7 +325,7 @@ Client::accumulate_into (ACE_Throughput_Stats &throughput) const
 
 void
 Client::dump_stats (
-  const ACE_TCHAR* msg,
+  ACE_TCHAR const* msg,
   ACE_High_Res_Timer::global_scale_factor_type gsf)
 {
   this->throughput_.dump_results (msg, gsf);

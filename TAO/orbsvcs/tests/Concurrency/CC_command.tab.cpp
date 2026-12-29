@@ -31,7 +31,7 @@
 #include "orbsvcs/CosConcurrencyControlC.h"
 #include "ace/OS_NS_stdio.h"
 
-void ace_cc_yyerror (const char* s);
+void ace_cc_yyerror (char const* s);
 int ace_cc_yylex();
 
 extern int line_no;
@@ -60,7 +60,7 @@ typedef union {
 
 #define ACE_CC_YYTRANSLATE(x) ((unsigned)(x) <= 277 ? ace_cc_yytranslate[x] : 31)
 
-static const char ace_cc_yytranslate[] = {     0,
+static char const ace_cc_yytranslate[] = {     0,
      2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
      2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
      2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
@@ -92,13 +92,13 @@ static const char ace_cc_yytranslate[] = {     0,
 };
 
 #if ACE_CC_YYDEBUG != 0
-static const short ace_cc_yyprhs[] = {     0,
+static short const ace_cc_yyprhs[] = {     0,
      0,     1,     3,     6,     8,    12,    16,    19,    24,    28,
     33,    37,    42,    46,    52,    57,    61,    64,    68,    72,
     76,    80,    84,    86,    88,    90,    92,    94,    96,    98
 };
 
-static const short ace_cc_yyrhs[] = {    -1,
+static short const ace_cc_yyrhs[] = {    -1,
     25,     0,    25,    26,     0,    26,     0,     3,    27,    15,
      0,     4,    28,    15,     0,     4,    15,     0,     5,    28,
     30,    15,     0,     5,    30,    15,     0,     6,    28,    30,
@@ -114,7 +114,7 @@ static const short ace_cc_yyrhs[] = {    -1,
 #endif
 
 #if ACE_CC_YYDEBUG != 0
-static const short ace_cc_yyrline[] = { 0,
+static short const ace_cc_yyrline[] = { 0,
     51,    52,    60,    61,    64,    66,    68,    70,    72,    74,
     76,    78,    80,    82,    84,    86,    88,    90,    92,    94,
     96,    99,   103,   105,   107,   109,   110,   111,   112,   113
@@ -124,7 +124,7 @@ static const short ace_cc_yyrline[] = { 0,
 
 #if ACE_CC_YYDEBUG != 0 || defined (ACE_CC_YYERROR_VERBOSE)
 
-static const char * const ace_cc_yytname[] = {   "$","error","$undefined.","T_START_CMD",
+static char const * const ace_cc_yytname[] = {   "$","error","$undefined.","T_START_CMD",
 "T_CREATE_CMD","T_LOCK_CMD","T_UNLOCK_CMD","T_TRYLOCK_CMD","T_CHANGEMODE_CMD",
 "T_SLEEP_CMD","T_WAIT_CMD","T_REPEAT_CMD","T_EXCEP_CMD","T_PRINT_CMD","T_LOOKUP_CMD",
 "T_TERM","T_READ","T_IREAD","T_UPGRADE","T_WRITE","T_IWRITE","T_IDENT","Q_STRING",
@@ -133,19 +133,19 @@ static const char * const ace_cc_yytname[] = {   "$","error","$undefined.","T_ST
 };
 #endif
 
-static const short ace_cc_yyr1[] = {     0,
+static short const ace_cc_yyr1[] = {     0,
     24,    24,    25,    25,    26,    26,    26,    26,    26,    26,
     26,    26,    26,    26,    26,    26,    26,    26,    26,    26,
     26,    26,    27,    28,    29,    30,    30,    30,    30,    30
 };
 
-static const short ace_cc_yyr2[] = {     0,
+static short const ace_cc_yyr2[] = {     0,
      0,     1,     2,     1,     3,     3,     2,     4,     3,     4,
      3,     4,     3,     5,     4,     3,     2,     3,     3,     3,
      3,     3,     1,     1,     1,     1,     1,     1,     1,     1
 };
 
-static const short ace_cc_yydefact[] = {     1,
+static short const ace_cc_yydefact[] = {     1,
      0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
      0,     0,     2,     4,    23,     0,     7,    24,     0,    26,
     27,    28,    29,    30,     0,     0,     0,     0,     0,     0,
@@ -155,11 +155,11 @@ static const short ace_cc_yydefact[] = {     1,
      0,    15,    14,     0,     0,     0
 };
 
-static const short ace_cc_yydefgoto[] = {    64,
+static short const ace_cc_yydefgoto[] = {    64,
     13,    14,    16,    19,    38,    26
 };
 
-static const short ace_cc_yypact[] = {     0,
+static short const ace_cc_yypact[] = {     0,
     -1,    14,    20,    20,    20,    20,     7,     4,     8,     1,
     10,    13,     0,-32768,-32768,    18,-32768,-32768,    27,-32768,
 -32768,-32768,-32768,-32768,    31,    28,    31,    29,    31,    30,
@@ -169,7 +169,7 @@ static const short ace_cc_yypact[] = {     0,
     47,-32768,-32768,    63,    64,-32768
 };
 
-static const short ace_cc_yypgoto[] = {-32768,
+static short const ace_cc_yypgoto[] = {-32768,
 -32768,    52,-32768,    12,-32768,    -4
 };
 
@@ -177,7 +177,7 @@ static const short ace_cc_yypgoto[] = {-32768,
 #define ACE_CC_YYLAST   65
 
 
-static const short ace_cc_yytable[] = {    28,
+static short const ace_cc_yytable[] = {    28,
     30,    32,     1,     2,     3,     4,     5,     6,     7,     8,
      9,    10,    11,    12,    25,    27,    29,    31,    34,    15,
     44,    37,    46,    40,    48,    35,    50,    51,    17,    33,
@@ -187,7 +187,7 @@ static const short ace_cc_yytable[] = {    28,
     62,    63,    65,    66,    41
 };
 
-static const short ace_cc_yycheck[] = {     4,
+static short const ace_cc_yycheck[] = {     4,
      5,     6,     3,     4,     5,     6,     7,     8,     9,    10,
     11,    12,    13,    14,     3,     4,     5,     6,    15,    21,
     25,    21,    27,    12,    29,    22,    31,    32,    15,    23,
@@ -1078,7 +1078,7 @@ ace_cc_yyerrhandle:
 
 
 void
-ace_cc_yyerror (const char *s)
+ace_cc_yyerror (char const *s)
 {
   ACE_OS::printf ("%d: %s at %s in:\n%s\n",
                   line_no,

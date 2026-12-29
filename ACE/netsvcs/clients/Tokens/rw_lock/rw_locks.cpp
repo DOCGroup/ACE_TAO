@@ -21,7 +21,7 @@ using ACE_TOKEN_INVARIANTS = ACE_Token_Invariant_Manager;
 static ACE_Token_Proxy *global_rlock;
 static ACE_Token_Proxy *global_wlock;
 
-static const char *server_host = ACE_DEFAULT_SERVER_HOST;
+static char const *server_host = ACE_DEFAULT_SERVER_HOST;
 static int server_port = ACE_DEFAULT_SERVER_PORT;
 static int ignore_deadlock {};
 static int threads = 2;

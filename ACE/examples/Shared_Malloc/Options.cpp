@@ -16,13 +16,13 @@ Options::instance ()
   return Options::instance_;
 }
 
-const char *
+char const *
 Options::program_name ()
 {
   return this->program_name_;
 }
 
-const char *
+char const *
 Options::slave_name ()
 {
   return this->slave_name_;
@@ -142,7 +142,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
       this->use_mmap_ = 1;
     }
 
-  for (int c;
+  for (int c {};
        (c = get_opt ()) != -1;
        )
     {

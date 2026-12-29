@@ -148,7 +148,7 @@ ServerApp::collocated_setup()
 
   unsigned client_id = this->num_remote_clients_;
 
-  for (unsigned i = 0; i < this->num_collocated_clients_; ++i)
+  for (unsigned i {}; i < this->num_collocated_clients_; ++i)
     {
       client_id ++;
       // Dole out the servant object references in a round-robin fashion.
@@ -206,7 +206,7 @@ ServerApp::parse_args(int argc, ACE_TCHAR* argv[])
 
   while ((c = get_opts()) != -1)
     {
-      int result = 0;
+      int result {};
       switch (c)
       {
         case 'p':
@@ -359,7 +359,7 @@ ServerApp::check_validity ()
 
   Foo_B_ClientEngine::expected_results (stats);
 
-  for (unsigned i = 0; i < this->num_servants_; ++i)
+  for (unsigned i {}; i < this->num_servants_; ++i)
     {
       this->foo_servants_.servant(i)->gather_stats (stats);
     }

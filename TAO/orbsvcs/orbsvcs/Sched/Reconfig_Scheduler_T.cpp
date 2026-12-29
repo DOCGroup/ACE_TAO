@@ -29,7 +29,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 // This is awkward, but it makes MSVC++ happy.
 extern "C"
 {
-using COMP_FUNC = int (*) (const void *, const void *);
+using COMP_FUNC = int (*) (void const *, void const *);
 }
 
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK>

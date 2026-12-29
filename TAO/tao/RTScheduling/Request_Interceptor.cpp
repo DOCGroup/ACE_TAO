@@ -246,7 +246,7 @@ Client_Interceptor::destroy ()
 {
 }
 
-const IOP::ServiceId
+IOP::ServiceId const
 Server_Interceptor::SchedulingInfo = 30;
 
 Server_Interceptor::Server_Interceptor (TAO_RTScheduler_Current_ptr current)
@@ -299,8 +299,8 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
 
   RTScheduling::Current::IdType_var guid_var;
   CORBA::String_var name;
-  CORBA::Policy_var sched_param = nullptr;
-  CORBA::Policy_var implicit_sched_param = nullptr;
+  CORBA::Policy_var sched_param {};
+  CORBA::Policy_var implicit_sched_param {};
 
   TAO_RTScheduler_Current_i *new_current {};
   ACE_NEW_THROW_EX (new_current,

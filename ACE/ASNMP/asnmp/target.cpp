@@ -51,46 +51,46 @@ int SnmpTarget::valid () const
 SnmpTarget::~SnmpTarget() = default;
 
 // set the timeout
-void SnmpTarget::set_timeout( const u_long t)
+void SnmpTarget::set_timeout( u_long const t)
 {
   timeout_ = t;
 }
 
 /// Set the class-wide default timeout.
-void SnmpTarget::set_default_timeout( const u_long t)
+void SnmpTarget::set_default_timeout( u_long const t)
 {
   default_timeout_ = t;
 }
 
 /// Set the retry value.
-void SnmpTarget::set_retry( const int r)
+void SnmpTarget::set_retry( int const r)
 {
   retries_ = r;
 }
 
 /// Set the class-wide default retry count.
-void SnmpTarget::set_default_retry( const int r)
+void SnmpTarget::set_default_retry( int const r)
 {
   default_retries_ = r;
 }
 
-void SnmpTarget:: set_max_pdu_size(const u_long max_pdu_sz)
+void SnmpTarget:: set_max_pdu_size(u_long const max_pdu_sz)
 {
   max_pdu_size_ = max_pdu_sz;
 }
 
 
-void SnmpTarget::set_default_max_pdu_size(const u_long max_pdu_sz)
+void SnmpTarget::set_default_max_pdu_size(u_long const max_pdu_sz)
 {
   default_max_pdu_size_ = max_pdu_sz;
 }
 
-void SnmpTarget::set_version( const snmp_version v)
+void SnmpTarget::set_version( snmp_version const v)
 {
   version_ = v;
 }
 
-void SnmpTarget::set_default_version( const snmp_version v)
+void SnmpTarget::set_default_version( snmp_version const v)
 {
   default_version_ = v;
 }

@@ -21,7 +21,7 @@
 class Logger_i : public virtual POA_Logger
 {
 public:
-  Logger_i (const char* name);
+  Logger_i (char const* name);
   ~Logger_i () override;
   Logger_i (Logger_i const&) = delete;
   Logger_i (Logger_i&&) = delete;
@@ -29,7 +29,7 @@ public:
   Logger_i& operator= (Logger_i&&) = delete;
 
   /// Writes the <log_rec> to the standard output.
-  void log (const Logger::Log_Record &log_rec) override;
+  void log (Logger::Log_Record const &log_rec) override;
 
   /// Writes the @a log_rec to the standard output with the given
   /// verbosity level

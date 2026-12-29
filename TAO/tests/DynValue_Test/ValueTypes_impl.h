@@ -8,6 +8,8 @@
 class factory_id : public virtual CORBA::ValueFactoryBase
 {
 public:
+  factory_id &operator= (factory_id const &) = delete;
+  factory_id &operator= (factory_id &&) = delete;
   virtual char const * id () const = 0;
 };
 
@@ -32,6 +34,8 @@ public:
 class BaseValue_Factory : public factory_id
 {
 public:
+  BaseValue_Factory &operator= (BaseValue_Factory const &) = delete;
+  BaseValue_Factory &operator= (BaseValue_Factory &&) = delete;
   char const * id () const override;
   CORBA::ValueBase * create_for_unmarshal () override;
 };
@@ -56,6 +60,8 @@ public:
 class NestedValue_Factory : public factory_id
 {
 public:
+  NestedValue_Factory &operator= (NestedValue_Factory const &) = delete;
+  NestedValue_Factory &operator= (NestedValue_Factory &&) = delete;
   char const * id () const override;
   CORBA::ValueBase * create_for_unmarshal () override;
 };
@@ -78,6 +84,8 @@ public:
 class NullValue_Factory : public factory_id
 {
 public:
+  NullValue_Factory &operator= (NullValue_Factory const &) = delete;
+  NullValue_Factory &operator= (NullValue_Factory &&) = delete;
   char const * id () const override;
   CORBA::ValueBase * create_for_unmarshal () override;
 };
@@ -118,6 +126,8 @@ public:
 class Trunc_Factory : public factory_id
 {
 public:
+  Trunc_Factory &operator= (Trunc_Factory const &) = delete;
+  Trunc_Factory &operator= (Trunc_Factory &&) = delete;
   char const * id () const override;
   CORBA::ValueBase * create_for_unmarshal () override;
 };
