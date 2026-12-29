@@ -32,6 +32,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Service_Type_Impl
 {
 public:
+  ACE_Service_Type_Impl &operator= (ACE_Service_Type_Impl const &) = delete;
+  ACE_Service_Type_Impl &operator= (ACE_Service_Type_Impl &&) = delete;
   ACE_Service_Type_Impl (void *object,
                          ACE_TCHAR const *s_name,
                          u_int flags = 0,
@@ -69,7 +71,7 @@ public:
 
 protected:
   /// Name of the service.
-  const ACE_TCHAR *name_;
+  ACE_TCHAR const *name_;
 
   /// Pointer to object that implements the service.  This actually
   /// points to an ACE_Service_Object, ACE_Module, or ACE_Stream.

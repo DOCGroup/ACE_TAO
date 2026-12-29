@@ -38,7 +38,7 @@ public:
   /// Close down the connection when the sender finishes.
   int handle_destroy () override;
 
-  void dump_samples (const char* file);
+  void dump_samples (char const* file);
 
 private:
   /// Keeping a count of the incoming frames.
@@ -57,6 +57,8 @@ private:
 class Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 {
 public:
+  Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint const &) = delete;
+  Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint &&) = delete;
   // Create a receiver application callback.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;

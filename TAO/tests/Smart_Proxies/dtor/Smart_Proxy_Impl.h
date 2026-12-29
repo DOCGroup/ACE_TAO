@@ -16,5 +16,7 @@ public:
 class Test_Smart_Factory : public TAO_Test_Default_Proxy_Factory
 {
 public:
+  Test_Smart_Factory &operator= (Test_Smart_Factory const &) = delete;
+  Test_Smart_Factory &operator= (Test_Smart_Factory &&) = delete;
   Test_ptr create_proxy (Test_ptr proxy) override;
 };

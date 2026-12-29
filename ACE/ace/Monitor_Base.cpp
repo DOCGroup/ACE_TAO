@@ -169,7 +169,7 @@ namespace ACE
       {
         ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, nullptr);
 
-        CONSTRAINT_ITERATOR i = this->constraints_.find (constraint_id);
+        CONSTRAINT_ITERATOR const i = this->constraints_.find (constraint_id);
 
         if (i != this->constraints_.end ())
           {

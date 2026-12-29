@@ -60,7 +60,7 @@ static int const dscp[] =
   IPDSFIELD_DSCP_EF
 };
 
-const ACE_TCHAR *ior_file = 0;
+ACE_TCHAR const *ior_file = 0;
 
 void
 test_sleep (int microsec)
@@ -74,7 +74,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
-  const unsigned char full_success = 0x01;
+  unsigned char const full_success = 0x01;
   unsigned char success = 0;
 
   do

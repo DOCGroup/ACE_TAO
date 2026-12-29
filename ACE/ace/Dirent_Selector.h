@@ -28,6 +28,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Dirent_Selector
 {
 public:
+  ACE_Dirent_Selector &operator= (ACE_Dirent_Selector const &) = delete;
+  ACE_Dirent_Selector &operator= (ACE_Dirent_Selector &&) = delete;
   ACE_Dirent_Selector () = default;
 
   virtual ~ACE_Dirent_Selector ();

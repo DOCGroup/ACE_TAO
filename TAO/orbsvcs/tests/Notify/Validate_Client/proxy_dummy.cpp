@@ -4,10 +4,10 @@
 #include "tao/PortableServer/POAC.h"
 #include "tao/PortableServer/POAManagerC.h"
 
-const ACE_TCHAR *output_filename = ACE_TEXT ("persistence.notify.xml");
+ACE_TCHAR const *output_filename = ACE_TEXT ("persistence.notify.xml");
 
 // must be char
-const char *format =
+char const *format =
   "<?xml version=\"1.0\"?>\n"
   "<notification_service version=\"1.0\" timestamp=\"197568243541\">\n"
   "  <channel_factory>\n"
@@ -169,7 +169,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                            ACE_TEXT ("Cannot open output file for writing IOR: %C\n"),
                            output_file),
                            1);
-      const char * dummy_consumer_proxy = ior.in();
+      char const* const dummy_consumer_proxy = ior.in ();
 
       ACE_OS::fprintf (output_file, format,
                        dummy_consumer_proxy, dummy_consumer_proxy,

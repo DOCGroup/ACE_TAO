@@ -24,7 +24,7 @@ BS_Client::BS_Client ()
       ACE_NEW (this->sorted_record_,
                Protocol_Record *[this->count_]);
 
-      for (int i = 0; i < this->count_; ++i)
+      for (int i {}; i < this->count_; ++i)
         {
           Protocol_Record * const prp = std::addressof (this->protocol_record_[i]);
 
@@ -51,14 +51,14 @@ BS_Client::insert (char const *key_name, int)
 {
 #if 0
   Protocol_Record *pr = (Protocol_Record *)
-    ACE_OS::bsearch ((const void *) key_name,
-                     (const void *) this->sorted_record_,
+    ACE_OS::bsearch ((void const *) key_name,
+                     (void const *) this->sorted_record_,
                      this->count_,
                      sizeof ...,
-                     int (*compar)(const void *, const void *) ACE_OS::strcmp);
+                     int (*compar)(void const *, void const *) ACE_OS::strcmp);
   return pr;
 #else
-  int lo = 0;
+  int lo {};
   int hi = this->count_ - 1;
   Protocol_Record **sorted_buffer = this->sorted_record_;
 

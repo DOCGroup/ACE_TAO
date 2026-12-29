@@ -17,19 +17,19 @@ public:
   Consumer_Entry &operator= (Consumer_Entry &&) = delete;
 
   // = Set/get filtering criteria.
-  void criteria (const char *criteria);
-  const char *criteria ();
+  void criteria (char const *criteria);
+  char const *criteria ();
 
   // = Set/get Event_Comm::Consumer object reference.
   Event_Comm::Consumer *consumer ();
   void consumer (Event_Comm::Consumer *);
 
   // = Set/get the compiled regular expression buffer.
-  const char *regexp ();
+  char const *regexp ();
   void regexp (char *);
 
 private:
-  const char *filtering_criteria_;
+  char const *filtering_criteria_;
   // String containing the filtering criteria.
 
   char *compiled_regexp_;
@@ -44,14 +44,14 @@ private:
 // = Set/get filtering criteria.
 
 void
-Consumer_Entry::criteria (const char *criteria)
+Consumer_Entry::criteria (char const *criteria)
 {
   ACE_OS::free ((void *) this->filtering_criteria_);
   ACE_ALLOCATOR (this->filtering_criteria_,
                  ACE_OS::strdup (criteria));
 }
 
-const char *
+char const *
 Consumer_Entry::criteria ()
 {
   return this->filtering_criteria_;
@@ -69,7 +69,7 @@ Consumer_Entry::consumer (Event_Comm::Consumer *consumer)
   this->consumer_ = consumer;
 }
 
-const char *
+char const *
 Consumer_Entry::regexp ()
 {
   return this->compiled_regexp_;
@@ -166,7 +166,7 @@ Notifier_i::subscribe (Event_Comm::Consumer_ptr consumer_ref,
 
   for (MAP_ENTRY *me {}; mi.next (me) != 0; mi.advance ())
     {
-      Consumer_Entry *nr_entry = me->int_id_;
+      Consumer_Entry * const nr_entry = me->int_id_;
 
       // The <_is_equivalent> function checks if objects are the same.
       // NOTE: this call might not behave well on other ORBs since
@@ -338,7 +338,7 @@ Notifier_i::push (Event_Comm::Event const &event)
       char * const regexp = const_cast<char *> (me->int_id_->regexp ());
       ACE_ASSERT (regexp);
 
-      const char *criteria = me->int_id_->criteria ();
+      char const *criteria = me->int_id_->criteria ();
       ACE_ASSERT (criteria);
 
       // Do a regular expression comparison to determine matching.

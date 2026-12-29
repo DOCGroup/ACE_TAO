@@ -43,8 +43,8 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
   IOP::ServiceContext_var sc =
     ri->get_request_service_context (id);
 
-  const char *buf =
-    reinterpret_cast<const char *> (sc->context_data.get_buffer ());
+  char const *buf =
+    reinterpret_cast<char const *> (sc->context_data.get_buffer ());
 #if 0
   ACE_DEBUG ((LM_DEBUG,
               "  Received service context: %C\n",
@@ -97,7 +97,7 @@ Echo_Server_Request_Interceptor::send_reply (
   IOP::ServiceContext_var sc =
     ri->get_reply_service_context (::service_id);
 
-  const char *buf = reinterpret_cast<const char *> (sc->context_data.get_buffer ());
+  char const *buf = reinterpret_cast<char const *> (sc->context_data.get_buffer ());
 
 #if 0
   ACE_DEBUG ((LM_DEBUG,
@@ -117,7 +117,7 @@ Echo_Server_Request_Interceptor::send_reply (
   IOP::ServiceContext_var sc2 =
     ri->get_request_service_context (::service_id);
 
-  const char *buf2 = reinterpret_cast<const char *> (sc2->context_data.get_buffer ());
+  char const *buf2 = reinterpret_cast<char const *> (sc2->context_data.get_buffer ());
 
   if (ACE_OS::strcmp (buf2, request_msg) != 0)
     {
@@ -147,7 +147,7 @@ Echo_Server_Request_Interceptor::send_exception (
   IOP::ServiceContext_var sc =
     ri->get_reply_service_context (::service_id);
 
-  const char *buf = reinterpret_cast<const char *> (sc->context_data.get_buffer ());
+  char const *buf = reinterpret_cast<char const *> (sc->context_data.get_buffer ());
 
 #if 0
   ACE_DEBUG ((LM_DEBUG,
@@ -167,7 +167,7 @@ Echo_Server_Request_Interceptor::send_exception (
   IOP::ServiceContext_var sc2 =
     ri->get_request_service_context (::service_id);
 
-  const char *buf2 = reinterpret_cast<const char *> (sc2->context_data.get_buffer ());
+  char const *buf2 = reinterpret_cast<char const *> (sc2->context_data.get_buffer ());
 
   if (ACE_OS::strcmp (buf2, request_msg) != 0)
     {

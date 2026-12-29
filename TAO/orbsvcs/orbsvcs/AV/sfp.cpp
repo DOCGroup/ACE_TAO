@@ -12,23 +12,23 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // default arguments to pass to use for the ORB
-const char TAO_SFP_Base::TAO_SFP_ORB_ARGUMENTS[] = "-ORBObjRefStyle URL";
+char const TAO_SFP_Base::TAO_SFP_ORB_ARGUMENTS[] = "-ORBObjRefStyle URL";
 
 // SFP magic numbers
-const char TAO_SFP_Base::TAO_SFP_MAGIC_NUMBER[] = "=SFP";
-const char TAO_SFP_Base::TAO_SFP_FRAGMENT_MAGIC_NUMBER[] = "FRAG";
-const char TAO_SFP_Base::TAO_SFP_START_MAGIC_NUMBER[] = "=STA";
-const char TAO_SFP_Base::TAO_SFP_CREDIT_MAGIC_NUMBER[] = "=CRE";
-const char TAO_SFP_Base::TAO_SFP_STARTREPLY_MAGIC_NUMBER[] = "=STR";
+char const TAO_SFP_Base::TAO_SFP_MAGIC_NUMBER[] = "=SFP";
+char const TAO_SFP_Base::TAO_SFP_FRAGMENT_MAGIC_NUMBER[] = "FRAG";
+char const TAO_SFP_Base::TAO_SFP_START_MAGIC_NUMBER[] = "=STA";
+char const TAO_SFP_Base::TAO_SFP_CREDIT_MAGIC_NUMBER[] = "=CRE";
+char const TAO_SFP_Base::TAO_SFP_STARTREPLY_MAGIC_NUMBER[] = "=STR";
 
 // SFP version 1.0
-const unsigned char TAO_SFP_Base::TAO_SFP_MAJOR_VERSION = 1;
-const unsigned char TAO_SFP_Base::TAO_SFP_MINOR_VERSION = 0;
+unsigned char const TAO_SFP_Base::TAO_SFP_MAJOR_VERSION = 1;
+unsigned char const TAO_SFP_Base::TAO_SFP_MINOR_VERSION = 0;
 
 // lengths of various SFP headers
-const unsigned char TAO_SFP_Base::TAO_SFP_FRAME_HEADER_LEN = 12;
-const unsigned char TAO_SFP_Base::TAO_SFP_MESSAGE_SIZE_OFFSET = 8;
-const unsigned char TAO_SFP_Base::TAO_SFP_FRAGMENT_SIZE_OFFSET = 16;
+unsigned char const TAO_SFP_Base::TAO_SFP_FRAME_HEADER_LEN = 12;
+unsigned char const TAO_SFP_Base::TAO_SFP_MESSAGE_SIZE_OFFSET = 8;
+unsigned char const TAO_SFP_Base::TAO_SFP_FRAGMENT_SIZE_OFFSET = 16;
 
 u_int TAO_SFP_Base::frame_header_len;
 u_int TAO_SFP_Base::start_reply_len;
@@ -238,7 +238,7 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
   // skip over the frame header.
   message_block->rd_ptr (frame_header_len);
   message_block->wr_ptr (n);
-  CORBA::ULong ssrc = 0;
+  CORBA::ULong ssrc {};
   TAO_SFP_Fragment_Table_Entry *fragment_entry {};
   if (frame_header.flags & 0x2)
     {
@@ -516,7 +516,7 @@ TAO_SFP_Base::check_all_fragments (TAO_SFP_Fragment_Table_Entry *fragment_entry)
       // all the fragments have been received
       // we can now chain the ACE_Message_Blocks in the fragment_set_ and then return them
       // back.
-      ACE_Message_Block *frame = nullptr, *head = nullptr;
+      ACE_Message_Block *frame {}, *head {};
       FRAGMENT_SET_ITERATOR frag_iterator (fragment_entry->fragment_set_);
       TAO_SFP_Fragment_Node *node;
       for (;frag_iterator.next (node) != 0;frag_iterator.advance ())
@@ -996,7 +996,7 @@ TAO_SFP_Object::send_frame (ACE_Message_Block *frame,
    if (this->current_credit_ != 0)
     {
       // if we have enough credit then we send.
-      size_t total_length = 0;
+      size_t total_length {};
       for (ACE_Message_Block* temp = frame; temp != nullptr; temp = temp->cont ())
       {
         total_length += temp->length ();
@@ -1182,9 +1182,9 @@ TAO_SFP_Object::get_fragment (ACE_Message_Block *&mb,
                               size_t &last_mb_orig_len,
                               size_t &last_mb_current_len)
 {
-  ACE_Message_Block *fragment_mb = nullptr, *temp_mb = nullptr;
+  ACE_Message_Block *fragment_mb {}, *temp_mb {};
   size_t prev_len,last_len = 0;
-  size_t current_len = 0;
+  size_t current_len {};
   size_t message_len = initial_len;
   while (mb != nullptr)
     {

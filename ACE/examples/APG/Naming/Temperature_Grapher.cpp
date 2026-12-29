@@ -65,8 +65,7 @@ void Temperature_Grapher::update_graph ()
                   binding.name (),
                   binding.value ()));
 
-      Graphable_Element *ge = new Graphable_Element (entry);
-      graphable.push_back (*ge);
+      graphable.emplace_back (entry);
     }
   // Listing 5
 

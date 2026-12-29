@@ -53,6 +53,8 @@ template <class ACE_LOCK, class ALLOCATOR>
 class ACE_Timeprobe_Ex
 {
 public:
+  ACE_Timeprobe_Ex &operator= (ACE_Timeprobe_Ex const &) = delete;
+  ACE_Timeprobe_Ex &operator= (ACE_Timeprobe_Ex &&) = delete;
   /// Self
   using SELF = ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>;
 

@@ -19,8 +19,8 @@
 // #include <fstream.h>
 // #include <iostream.h>
 
-const char *Controller_oid = "Controller";
-const unsigned int           DeviceLocator_impl::MAX_EQ_SIZE = 100;
+char const *Controller_oid = "Controller";
+unsigned int const           DeviceLocator_impl::MAX_EQ_SIZE = 100;
 // Generic ostream inserter for exceptions. Inserts the exception
 // name, if available, and the repository ID otherwise.
 

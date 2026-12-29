@@ -35,6 +35,8 @@ class TAO_EC_Dispatching_Task;
 class TAO_RTEvent_Serv_Export TAO_EC_Queue_Full_Service_Object : public ACE_Service_Object
 {
 public:
+  TAO_EC_Queue_Full_Service_Object& operator= (TAO_EC_Queue_Full_Service_Object const&) = delete;
+  TAO_EC_Queue_Full_Service_Object& operator= (TAO_EC_Queue_Full_Service_Object&&) = delete;
   enum QueueFullActionReturnValue
   {
     WAIT_TO_EMPTY = 0,
@@ -101,6 +103,8 @@ protected:
 class TAO_RTEvent_Serv_Export TAO_EC_Dispatching_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
+  TAO_EC_Dispatching_Task& operator= (TAO_EC_Dispatching_Task const&) = delete;
+  TAO_EC_Dispatching_Task& operator= (TAO_EC_Dispatching_Task&&) = delete;
 #ifdef ACE_WIN32_VC14
   // Work around for Connect #2869042 Bugzilla #4215
   TAO_EC_Dispatching_Task (ACE_Thread_Manager *thr_manager, TAO_EC_Queue_Full_Service_Object *queue_full_service_object = nullptr);

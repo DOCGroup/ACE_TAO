@@ -40,8 +40,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try {
     CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
 
-    int init_delay_secs = 0;
-    int num_requests_expected = 0;
+    int init_delay_secs {};
+    int num_requests_expected {};
 
     ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("d:n:?"));
     int c;

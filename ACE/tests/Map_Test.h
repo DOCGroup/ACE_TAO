@@ -58,7 +58,7 @@ public:
     }
 
 private:
-  u_long counter_;
+  u_long counter_ {};
 };
 
 class Hash_Key

@@ -145,7 +145,7 @@ TAO_Persistent_Context_Index::init (size_t context_size)
   // already registered with it.
 
   // Return value of this function (necessary to keep compilers quiet).
-  int status = 0;
+  int status {};
 
   if (index_->current_size () == 0)
     // CASE 1:there are no Naming Contexts registered.  We need to create

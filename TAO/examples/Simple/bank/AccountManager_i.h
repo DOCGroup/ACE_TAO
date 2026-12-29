@@ -37,6 +37,8 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 class AccountManager_i : public POA_Bank::AccountManager
 {
 public:
+  AccountManager_i &operator= (AccountManager_i const &) = delete;
+  AccountManager_i &operator= (AccountManager_i &&) = delete;
   AccountManager_i () = default;
   ~AccountManager_i () override = default;
 
@@ -80,7 +82,6 @@ private:
    */
   MAP_MANAGER_TYPE hash_map_;
 
-  void operator= (const AccountManager_i &);
 };
 
 #endif /* ACCOUNTMANAGER_I_H */

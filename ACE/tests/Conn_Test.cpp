@@ -31,7 +31,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/os_include/os_netdb.h"
 
-static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
+static char const ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
 
 // This test doesn't work well using fork() on MacOS X.  So we
 // will force it to use threads instead.
@@ -600,7 +600,7 @@ int
 spawn_threads (ACCEPTOR *acceptor,
                ACE_INET_Addr *server_addr)
 {
-  int status = 0;
+  int status {};
 
 #if 0
   // Assign thread (VxWorks task) names to test that feature.
@@ -713,7 +713,7 @@ int
 run_main (int argc, ACE_TCHAR *argv[])
 {
   ACE_START_TEST (ACE_TEXT ("Conn_Test"));
-  int status = 0;
+  int status {};
 
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT ("c:i:s:"));

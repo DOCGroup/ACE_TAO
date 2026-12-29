@@ -24,7 +24,7 @@
 #include <memory>
 
 // constructor with a value
-Counter32::Counter32( const unsigned long i):SnmpUInt32(i)
+Counter32::Counter32( unsigned long const i):SnmpUInt32(i)
 {
   smival.syntax = sNMP_SYNTAX_CNTR32;
 }
@@ -70,7 +70,7 @@ SnmpSyntax& Counter32::operator=( SnmpSyntax &in_val){
 }
 
 // overloaded assignment
-Counter32& Counter32::operator=( const unsigned long int i)
+Counter32& Counter32::operator=( unsigned long int const i)
 {
   this->smival.value.uNumber=i;
   return *this;

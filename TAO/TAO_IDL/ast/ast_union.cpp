@@ -344,7 +344,7 @@ AST_Union::compute_default_value ()
   // values of the discriminant type are covered by the cases.
 
   // Compute the total true "case" labels i.e., exclude the "default" case.
-  ACE_UINT64 total_case_members = 0;
+  ACE_UINT64 total_case_members {};
 
   // In the case of a (unsigned) long long discriminant being fully used
   // the total case count would actually overflow back to zero.

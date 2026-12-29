@@ -13,6 +13,8 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class bug3646d_Export DllORB: public ACE_Task_Base
 {
 public:
+  DllORB& operator= (DllORB const&) = delete;
+  DllORB& operator= (DllORB&&) = delete;
   DllORB ();
   ~DllORB () override;
 

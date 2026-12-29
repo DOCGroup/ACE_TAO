@@ -53,8 +53,8 @@ namespace TAO
         public ::CORBA::LocalObject
     {
     public:
-      Current (const Current &) = delete;
-      void operator= (const Current &) = delete;
+      Current (Current const &) = delete;
+      void operator= (Current const &) = delete;
       using _ptr_type = Current_ptr;
       using _var_type = Current_var;
       using _out_type = Current_out;

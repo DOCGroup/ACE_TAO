@@ -44,6 +44,7 @@ namespace ACE
           : public std::basic_streambuf<ACE_CHAR_T, TR>
           {
             public:
+              BasicBidirStreamBuffer &operator= (BasicBidirStreamBuffer const &) = delete;
               // useful traits
               using base_type = std::basic_streambuf<ACE_CHAR_T, TR>;
               using ios_type = std::basic_ios<ACE_CHAR_T, TR>;
@@ -92,8 +93,7 @@ namespace ACE
               STREAM_HANDLER *stream_;
               interceptor_type* interceptor_;
 
-              BasicBidirStreamBuffer(const BasicBidirStreamBuffer&);
-              BasicBidirStreamBuffer& operator = (const BasicBidirStreamBuffer&);
+              BasicBidirStreamBuffer(BasicBidirStreamBuffer const&);
           };
 
         /**
@@ -108,6 +108,7 @@ namespace ACE
           : public BasicBidirStreamBuffer<char, STREAM_HANDLER>
           {
             public:
+              BidirStreamBuffer &operator= (BidirStreamBuffer const &) = delete;
               using super = BasicBidirStreamBuffer<char, STREAM_HANDLER>;
               using openmode = typename super::openmode;
 
@@ -118,7 +119,6 @@ namespace ACE
 
             private:
               BidirStreamBuffer(BidirStreamBuffer const&);
-              BidirStreamBuffer& operator = (BidirStreamBuffer const&);
           };
       }
   }

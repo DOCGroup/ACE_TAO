@@ -5,11 +5,11 @@
 #include "orbsvcs/Notify/MonitorControl/NotificationServiceMCC.h"
 
 static ACE_TCHAR const* monitor_ior {};
-static const char* shutdown_cmd = "shutdown";
-static const char* rm_consumer = "remove_consumer";
-static const char* rm_supplier = "remove_supplier";
-static const char* rm_consumeradmin = "remove_consumeradmin";
-static const char* rm_supplieradmin = "remove_supplieradmin";
+static char const* shutdown_cmd = "shutdown";
+static char const* rm_consumer = "remove_consumer";
+static char const* rm_supplier = "remove_supplier";
+static char const* rm_consumeradmin = "remove_consumeradmin";
+static char const* rm_supplieradmin = "remove_supplieradmin";
 
 static int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -39,10 +39,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 extern "C" int
-sorter (const void* a, const void* b)
+sorter (void const* a, void const* b)
 {
-  const char* left = *(reinterpret_cast<const char* const*> (a));
-  const char* right = *(reinterpret_cast<const char* const*> (b));
+  char const* left = *(reinterpret_cast<char const* const*> (a));
+  char const* right = *(reinterpret_cast<char const* const*> (b));
   return ACE_OS::strcmp (left, right);
 }
 
@@ -53,7 +53,7 @@ process_command (CosNotification::NotificationServiceMonitorControl_ptr nsm,
 {
   if (ACE_OS::strstr (buf, command) == buf)
     {
-      const char* name = buf + std::strlen (command);
+      char const* name = buf + std::strlen (command);
       bool space = false;
       size_t i = 0;
 
@@ -67,7 +67,7 @@ process_command (CosNotification::NotificationServiceMonitorControl_ptr nsm,
         {
           try
             {
-              const char* start = name + i;
+              char const* start = name + i;
 
               if (std::strcmp (command, shutdown_cmd) == 0)
                 {
@@ -131,7 +131,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         }
 
       bool done {};
-      static const size_t lsize = 1024;
+      static size_t const lsize = 1024;
       char prev[lsize];
 
       while (!done)

@@ -21,6 +21,8 @@ static constexpr int MAX_ITERATIONS = 100;
 class WFMO_Test : public ACE_Task <ACE_NULL_SYNCH>
 {
 public:
+  WFMO_Test &operator= (WFMO_Test const &) = delete;
+  WFMO_Test &operator= (WFMO_Test &&) = delete;
   //FUZZ: disable check_for_lack_ACE_OS
   int open (void *) override;
   //FUZZ: enable check_for_lack_ACE_OS
@@ -101,7 +103,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   result = ACE_OS::sema_init (&wfmo_test.sema_handles_[1], thread_count + 5);
   ACE_ASSERT (result != -1);
 
-  for (int i = 0; i < MAX_ITERATIONS; ++i)
+  for (int i {}; i < MAX_ITERATIONS; ++i)
     {
       wfmo_test.semaphore_count_ = 0;
 

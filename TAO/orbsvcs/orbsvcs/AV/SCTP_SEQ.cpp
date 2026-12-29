@@ -56,9 +56,9 @@ TAO_AV_SCTP_SEQ_Transport::send (ACE_Message_Block const *mblk, ACE_Time_Value *
   //  ACE_Time_Value timeout;
 
   iovec iov[ACE_IOV_MAX];
-  int iovcnt = 0;
-  ssize_t n = 0;
-  ssize_t nbytes = 0;
+  int iovcnt {};
+  ssize_t n {};
+  ssize_t nbytes {};
 
   for (ACE_Message_Block const *i = mblk;
        i != nullptr;
@@ -733,11 +733,11 @@ TAO_AV_SCTP_SEQ_Flow_Handler::change_qos (AVStreams::QoS qos)
                   "(%N,%l) TAO_AV_SCTP_SEQ_Flow_Handler::change_qos\n"));
     }
 
-  unsigned int i=0;
+  unsigned int i {};
 
-  int ret = 0;
-  CORBA::Long dscp = 0;
-  CORBA::Long ecn = 0;
+  int ret {};
+  CORBA::Long dscp {};
+  CORBA::Long ecn {};
   int dscp_flag=0;
   for(i=0; i < qos.QoSParams.length(); ++i)
     {

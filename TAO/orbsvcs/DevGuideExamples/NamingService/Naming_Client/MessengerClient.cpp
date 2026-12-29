@@ -19,7 +19,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     }
 
     // Resolve the Messenger object
-    CosNaming::Name name;
+    CosNaming::Name name {};
     name.length (2);
     name[0].id = CORBA::string_dup ("example");
     name[1].id = CORBA::string_dup ("Messenger");
@@ -27,7 +27,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     while (CORBA::is_nil(obj.in())) {
       try {
         obj = naming_client->resolve(name);
-      } catch (const CosNaming::NamingContext::NotFound&) {
+      } catch (CosNaming::NamingContext::NotFound const&) {
         // Sleep for a second and try again
         ACE_OS::sleep(1);
       }
@@ -45,7 +45,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
     std::cout << "Message was sent" << std::endl;
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << "Caught a CORBA::Exception: " << ex << std::endl;
     return 1;
   }

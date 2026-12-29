@@ -51,7 +51,7 @@ ACE_OS::strcat (char *s, char const *t)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE wchar_t *
-ACE_OS::strcat (wchar_t *s, const wchar_t *t)
+ACE_OS::strcat (wchar_t *s, wchar_t const *t)
 {
 #  if defined (ACE_LACKS_WCSCAT)
   return ACE_OS::wcscat_emulation (s, t);
@@ -69,7 +69,7 @@ ACE_OS::strchr (char const *s, int c)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE const wchar_t *
-ACE_OS::strchr (const wchar_t *s, wchar_t c)
+ACE_OS::strchr (wchar_t const *s, wchar_t c)
 {
 #  if defined (ACE_LACKS_WCSCHR)
   return ACE_OS::wcschr_emulation (s, c);
@@ -89,7 +89,7 @@ ACE_OS::strchr (char *s, int c)
 ACE_INLINE wchar_t *
 ACE_OS::strchr (wchar_t *s, wchar_t c)
 {
-  return const_cast<wchar_t *> (ACE_OS::strchr (const_cast<const wchar_t *> (s), c));
+  return const_cast<wchar_t *> (ACE_OS::strchr (const_cast<wchar_t const *> (s), c));
 }
 #endif /* ACE_HAS_WCHAR */
 
@@ -117,7 +117,7 @@ ACE_OS::strcpy (char *s, char const *t)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE wchar_t *
-ACE_OS::strcpy (wchar_t *s, const wchar_t *t)
+ACE_OS::strcpy (wchar_t *s, wchar_t const *t)
 {
 #  if defined (ACE_LACKS_WCSCPY)
   return ACE_OS::wcscpy_emulation (s, t);
@@ -135,7 +135,7 @@ ACE_OS::strcspn (char const *s, char const *reject)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE size_t
-ACE_OS::strcspn (const wchar_t *s, const wchar_t *reject)
+ACE_OS::strcspn (wchar_t const *s, wchar_t const *reject)
 {
 #  if defined (ACE_LACKS_WCSCSPN)
   return ACE_OS::wcscspn_emulation (s, reject);
@@ -162,7 +162,7 @@ ACE_OS::strdup (char const *s)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE wchar_t *
-ACE_OS::strdup (const wchar_t *s)
+ACE_OS::strdup (wchar_t const *s)
 {
 #  if (defined (ACE_LACKS_WCSDUP) && !defined (ACE_WCSDUP_EQUIVALENT)) \
   || defined (ACE_HAS_WCSDUMP_EMULATION)
@@ -319,7 +319,7 @@ ACE_OS::strpbrk (char const *s1, char const *s2)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE const wchar_t *
-ACE_OS::strpbrk (const wchar_t *s, const wchar_t *t)
+ACE_OS::strpbrk (wchar_t const *s, wchar_t const *t)
 {
 #  if defined (ACE_LACKS_WCSPBRK)
   return ACE_OS::wcspbrk_emulation (s, t);
@@ -337,9 +337,9 @@ ACE_OS::strpbrk (char *s1, char const *s2)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE wchar_t *
-ACE_OS::strpbrk (wchar_t *s, const wchar_t *t)
+ACE_OS::strpbrk (wchar_t *s, wchar_t const *t)
 {
-  return const_cast<wchar_t *> (ACE_OS::strpbrk (const_cast<const wchar_t *> (s), t));
+  return const_cast<wchar_t *> (ACE_OS::strpbrk (const_cast<wchar_t const *> (s), t));
 }
 #endif /* ACE_HAS_WCHAR */
 
@@ -351,12 +351,12 @@ ACE_OS::strrchr (char const *s, int c)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE const wchar_t *
-ACE_OS::strrchr (const wchar_t *s, wchar_t c)
+ACE_OS::strrchr (wchar_t const *s, wchar_t c)
 {
 #if defined (ACE_LACKS_WCSRCHR)
   return ACE_OS::wcsrchr_emulation (s, c);
 #else /* ! ACE_LACKS_WCSRCHR */
-  return const_cast <const wchar_t *> (::wcsrchr (s, c));
+  return const_cast <wchar_t const *> (::wcsrchr (s, c));
 #endif /* ! ACE_LACKS_WCSRCHR */
 }
 #endif /* ACE_HAS_WCHAR */
@@ -372,7 +372,7 @@ ACE_INLINE wchar_t *
 ACE_OS::strrchr (wchar_t *s, wchar_t c)
 {
   return const_cast<wchar_t *> (ACE_OS::strrchr (
-                     const_cast<const wchar_t *> (s), c));
+                     const_cast<wchar_t const *> (s), c));
 }
 #endif /* ACE_HAS_WCHAR */
 
@@ -384,7 +384,7 @@ ACE_OS::strspn (char const *s, char const *t)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE size_t
-ACE_OS::strspn (const wchar_t *s, const wchar_t *t)
+ACE_OS::strspn (wchar_t const *s, wchar_t const *t)
 {
 #  if defined (ACE_LACKS_WCSSPN)
   return ACE_OS::wcsspn_emulation (s, t);
@@ -402,12 +402,12 @@ ACE_OS::strstr (char const *s, char const *t)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE const wchar_t *
-ACE_OS::strstr (const wchar_t *s, const wchar_t *t)
+ACE_OS::strstr (wchar_t const *s, wchar_t const *t)
 {
 #  if defined (ACE_LACKS_WCSSTR)
   return ACE_OS::wcsstr_emulation (s, t);
 #  else /* ACE_LACKS_WCSSTR */
-  return const_cast <const wchar_t *> (::wcsstr (s, t));
+  return const_cast <wchar_t const *> (::wcsstr (s, t));
 #  endif /* ACE_LACKS_WCSSTR */
 }
 #endif /* ACE_HAS_WCHAR */
@@ -420,7 +420,7 @@ ACE_OS::strstr (char *s, char const *t)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE wchar_t *
-ACE_OS::strstr (wchar_t *s, const wchar_t *t)
+ACE_OS::strstr (wchar_t *s, wchar_t const *t)
 {
 #  if defined (ACE_LACKS_WCSSTR)
   return ACE_OS::wcsstr_emulation (s, t);
@@ -444,7 +444,7 @@ ACE_OS::strtok (char *s, char const *tokens)
 
 #if defined (ACE_HAS_WCHAR) && !defined (ACE_LACKS_WCSTOK)
 ACE_INLINE wchar_t *
-ACE_OS::strtok (wchar_t *s, const wchar_t *tokens)
+ACE_OS::strtok (wchar_t *s, wchar_t const *tokens)
 {
 #if defined (ACE_HAS_3_PARAM_WCSTOK)
   static wchar_t *lasts {};

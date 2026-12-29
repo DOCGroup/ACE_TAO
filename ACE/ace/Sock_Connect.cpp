@@ -25,9 +25,9 @@
 
 #if defined (ACE_VXWORKS) && (ACE_VXWORKS <= 0x670) && defined (__RTP__) && defined (ACE_HAS_IPV6)
 const struct in6_addr in6addr_any = IN6ADDR_ANY_INIT;
-const struct in6_addr in6addr_nodelocal_allnodes = IN6ADDR_NODELOCAL_ALLNODES_INIT;
-const struct in6_addr in6addr_linklocal_allnodes = IN6ADDR_LINKLOCAL_ALLNODES_INIT;
-const struct in6_addr in6addr_linklocal_allrouters = IN6ADDR_LINKLOCAL_ALLROUTERS_INIT;
+struct in6_addr const in6addr_nodelocal_allnodes = IN6ADDR_NODELOCAL_ALLNODES_INIT;
+struct in6_addr const in6addr_linklocal_allnodes = IN6ADDR_LINKLOCAL_ALLNODES_INIT;
+struct in6_addr const in6addr_linklocal_allrouters = IN6ADDR_LINKLOCAL_ALLROUTERS_INIT;
 #endif /* ACE_VXWORKS <= 0x670 && __RTP__ && ACE_HAS_IPV6 */
 
 #if defined (ACE_WIN32)
@@ -329,7 +329,7 @@ ACE::get_fqdn (ACE_INET_Addr const & addr,
 # endif
     sizeof (sockaddr_in);
 
-  if (ACE_OS::getnameinfo ((const sockaddr *) addr.get_addr (),
+  if (ACE_OS::getnameinfo ((sockaddr const *) addr.get_addr (),
                            addr_size, hostname,
                            static_cast<ACE_SOCKET_LEN> (len),
                            nullptr, 0, NI_NAMEREQD) != 0)
@@ -352,7 +352,7 @@ ACE::get_fqdn (ACE_INET_Addr const & addr,
   ACE_HOSTENT_DATA buf;
 
   char * ip_addr {};
-  int ip_addr_size = 0;
+  int ip_addr_size {};
   if (addr.get_type () == AF_INET)
     {
       sockaddr_in * const sock_addr =
@@ -494,7 +494,7 @@ get_ip_interfaces_win32 (size_t &count,
   // Instead recent versions of Winsock2 add the new opcode
   // SIO_ADDRESS_LIST_QUERY.
   // If this is not available forget about IPv6 local interfaces:-/
-  int n_v6_interfaces = 0;
+  int n_v6_interfaces {};
 
 # if defined (ACE_HAS_IPV6) && defined (SIO_ADDRESS_LIST_QUERY)
 
@@ -608,7 +608,7 @@ get_ip_interfaces_getifaddrs (size_t &count,
     }
 
   // Count number of interfaces.
-  size_t num_ifs = 0;
+  size_t num_ifs {};
   for (p_if = ifap; p_if != nullptr; p_if = p_if->ifa_next)
     {
       ++num_ifs;
@@ -708,7 +708,7 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
                           -1);
     }
 
-  size_t num_ifs = 0;
+  size_t num_ifs {};
 
   if (ACE::count_interfaces (handle, num_ifs))
     {
@@ -775,7 +775,7 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
   // (already in net byte order from the interface structure) as is.
   count = 0;
 
-  for (size_t i = 0;
+  for (size_t i {};
        i < num_ifs_found;
        ++i)
     {
@@ -895,7 +895,7 @@ ACE::count_interfaces (ACE_HANDLE handle, size_t &how_many)
   struct lifnum if_num = {AF_UNSPEC,0,0};
 # else
   ACE_IOCTL_TYPE_ARG2 cmd = SIOCGIFNUM;
-  int if_num = 0;
+  int if_num {};
 # endif /* SIOCGLIFNUM */
   if (ACE_OS::ioctl (handle, cmd, (caddr_t)&if_num) == -1)
     {
@@ -963,8 +963,8 @@ return 0;
                         -1);
     }
 
-  int if_count = 0;
-  int i = 0;
+  int if_count {};
+  int i {};
 
   // get if address out of ifreq buffers.  ioctl puts a blank-named
   // interface to mark the end of the returned interfaces.
@@ -1059,7 +1059,7 @@ ip_check (int &ipvn_enabled, int pf)
       // creation test inconsistent. The recommended solution is to get the list of
       // endpoint addresses and see if any match the desired family.
       ACE_INET_Addr *if_addrs {};
-      size_t if_cnt = 0;
+      size_t if_cnt {};
 
       // assume enabled to avoid recursion during interface lookup.
       recursing = true;
@@ -1067,7 +1067,7 @@ ip_check (int &ipvn_enabled, int pf)
       recursing = false;
 
       bool found = false;
-      for (size_t i = 0; !found && i < if_cnt; ++i)
+      for (size_t i {}; !found && i < if_cnt; ++i)
         {
           found = (if_addrs[i].get_type () == pf);
         }

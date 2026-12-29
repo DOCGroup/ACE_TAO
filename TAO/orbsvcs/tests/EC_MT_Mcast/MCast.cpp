@@ -21,8 +21,8 @@ const ACE_TCHAR *udp_mcast_address =
 
 static CORBA::ORB_var orb = CORBA::ORB::_nil ();
 static bool terminate_threads = false;
-static const unsigned pool_size = 2;
-static const int data_items = 60000;
+static unsigned const pool_size = 2;
+static int const data_items = 60000;
 
 void *
 run_orb_within_thread (void *)

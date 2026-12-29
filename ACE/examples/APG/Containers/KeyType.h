@@ -9,9 +9,9 @@ public:
 
   KeyType () = default;
   KeyType (int i) : val_(i) {}
-  KeyType (const KeyType&) = default;
+  KeyType (KeyType const&) = default;
   KeyType (KeyType&&) = default;
-  KeyType& operator= (const KeyType&) = default;
+  KeyType& operator= (KeyType const&) = default;
   KeyType& operator= (KeyType&&) = default;
   operator int() const { return val_; };
 

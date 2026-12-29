@@ -5,6 +5,8 @@
 class ExitHandler : public ACE_At_Thread_Exit
 {
 public:
+  ExitHandler &operator= (ExitHandler const &) = delete;
+  ExitHandler &operator= (ExitHandler &&) = delete;
   void apply () override
   {
     ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%t) is exiting\n")));

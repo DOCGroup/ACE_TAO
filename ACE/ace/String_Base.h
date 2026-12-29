@@ -124,7 +124,7 @@ public:
    *
    *  @param s Input ACE_String_Base string to copy
    */
-  ACE_String_Base (const ACE_String_Base <ACE_CHAR_T> &s);
+  ACE_String_Base (ACE_String_Base <ACE_CHAR_T> const &s);
 
   /**
    *  Constructor that copies @a c into dynamically allocated memory.
@@ -187,7 +187,7 @@ public:
    *  @param s Input ACE_String_Base string to assign to this object.
    *  @return Return a copy of the this string.
    */
-  ACE_String_Base <ACE_CHAR_T> &operator = (const ACE_String_Base <ACE_CHAR_T> &s);
+  ACE_String_Base <ACE_CHAR_T> &operator = (ACE_String_Base <ACE_CHAR_T> const &s);
 
   /**
    *  Assignment alternative method (does not copy memory).
@@ -195,7 +195,7 @@ public:
    *  @param s Input ACE_String_Base string to assign to this object.
    *  @return Return this string.
    */
-  ACE_String_Base <ACE_CHAR_T> &assign_nocopy (const ACE_String_Base <ACE_CHAR_T> &s);
+  ACE_String_Base <ACE_CHAR_T> &assign_nocopy (ACE_String_Base <ACE_CHAR_T> const &s);
 
   /**
    * Copy @a s into this @a ACE_String_Base.
@@ -298,7 +298,7 @@ public:
    *  @return The combined string (input append to the end of the old). New
    *    string is zero terminated.
    */
-  ACE_String_Base <ACE_CHAR_T> &operator += (const ACE_String_Base <ACE_CHAR_T> &s);
+  ACE_String_Base <ACE_CHAR_T> &operator += (ACE_String_Base <ACE_CHAR_T> const &s);
 
   /**
    *  Concat operator (copies memory).
@@ -316,7 +316,7 @@ public:
    *  @return The combined string (input append to the end of the old). New
    *    string is zero terminated.
    */
-  ACE_String_Base <ACE_CHAR_T>& operator += (const ACE_CHAR_T c);
+  ACE_String_Base <ACE_CHAR_T>& operator += (ACE_CHAR_T const c);
 
   /**
    *  Append function (copies memory).
@@ -616,7 +616,7 @@ public:
    *
    * @param[in]       iter        Iterator to copy.
    */
-  ACE_String_Base_Iterator (const ACE_String_Base_Iterator <ACE_CHAR_T> & iter);
+  ACE_String_Base_Iterator (ACE_String_Base_Iterator <ACE_CHAR_T> const & iter);
 
   ~ACE_String_Base_Iterator ();
 
@@ -651,7 +651,7 @@ public:
    * @param[in]       iter      Right-hand side of operator.
    * @return          Reference to self.
    */
-  const ACE_String_Base_Iterator <ACE_CHAR_T> & operator = (const ACE_String_Base_Iterator <ACE_CHAR_T> & iter);
+  ACE_String_Base_Iterator <ACE_CHAR_T> const & operator = (ACE_String_Base_Iterator <ACE_CHAR_T> const & iter);
 
   /**
    * Dereference operator
@@ -685,20 +685,20 @@ public:
    *
    * @param[in]       rhs       Right-hand side of operator.
    */
-  bool operator == (const ACE_String_Base_Iterator <ACE_CHAR_T> & rhs) const;
+  bool operator == (ACE_String_Base_Iterator <ACE_CHAR_T> const & rhs) const;
 
   /**
    * Ineqaulity comparison operator
    *
    * @param[in]       rhs       Right-hand side of operator.
    */
-  bool operator != (const ACE_String_Base_Iterator <ACE_CHAR_T> & rhs) const;
+  bool operator != (ACE_String_Base_Iterator <ACE_CHAR_T> const & rhs) const;
 
-  bool operator < (const ACE_String_Base_Iterator <ACE_CHAR_T> & rhs) const;
-  bool operator > (const ACE_String_Base_Iterator <ACE_CHAR_T> & rhs) const;
+  bool operator < (ACE_String_Base_Iterator <ACE_CHAR_T> const & rhs) const;
+  bool operator > (ACE_String_Base_Iterator <ACE_CHAR_T> const & rhs) const;
 
-  bool operator <= (const ACE_String_Base_Iterator <ACE_CHAR_T> & rhs) const;
-  bool operator >= (const ACE_String_Base_Iterator <ACE_CHAR_T> & rhs) const;
+  bool operator <= (ACE_String_Base_Iterator <ACE_CHAR_T> const & rhs) const;
+  bool operator >= (ACE_String_Base_Iterator <ACE_CHAR_T> const & rhs) const;
 
 private:
   /// Target string to iterate over.
@@ -726,7 +726,7 @@ public:
   /// @name Iterator traits
   /// @{
   using iterator_category = std::bidirectional_iterator_tag;
-  using value_type = const ACE_CHAR_T;
+  using value_type = ACE_CHAR_T const;
   using reference = ACE_CHAR_T const &;
   using pointer = ACE_CHAR_T const *;
   using difference_type = ptrdiff_t;
@@ -738,14 +738,14 @@ public:
    * @param[in]       str         Target string for iterator.
    * @param[in]       end         If nonzero, initialize at the end.
    */
-  ACE_String_Base_Const_Iterator (const ACE_String_Base <ACE_CHAR_T> & str, int end = 0);
+  ACE_String_Base_Const_Iterator (ACE_String_Base <ACE_CHAR_T> const & str, int end = 0);
 
   /**
    * Copy constructor
    *
    * @param[in]       iter        Iterator to copy.
    */
-  ACE_String_Base_Const_Iterator (const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & iter);
+  ACE_String_Base_Const_Iterator (ACE_String_Base_Const_Iterator <ACE_CHAR_T> const & iter);
 
   ~ACE_String_Base_Const_Iterator ();
 
@@ -780,7 +780,8 @@ public:
    * @param[in]       iter      Right-hand side of operator.
    * @return          Reference to self.
    */
-  const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & operator = (const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & iter);
+  ACE_String_Base_Const_Iterator <ACE_CHAR_T> const & operator= (
+    ACE_String_Base_Const_Iterator <ACE_CHAR_T> const & iter);
 
   /**
    * Dereference operator
@@ -814,46 +815,46 @@ public:
    *
    * @param[in]       rhs       Right-hand side of operator.
    */
-  bool operator == (const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & rhs) const;
+  bool operator == (ACE_String_Base_Const_Iterator <ACE_CHAR_T> const & rhs) const;
 
   /**
    * Ineqaulity comparison operator
    *
    * @param[in]       rhs       Right-hand side of operator.
    */
-  bool operator != (const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & rhs) const;
+  bool operator != (ACE_String_Base_Const_Iterator <ACE_CHAR_T> const & rhs) const;
 
-  bool operator < (const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & rhs) const;
-  bool operator > (const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & rhs) const;
+  bool operator < (ACE_String_Base_Const_Iterator <ACE_CHAR_T> const & rhs) const;
+  bool operator > (ACE_String_Base_Const_Iterator <ACE_CHAR_T> const & rhs) const;
 
-  bool operator <= (const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & rhs) const;
-  bool operator >= (const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & rhs) const;
+  bool operator <= (ACE_String_Base_Const_Iterator <ACE_CHAR_T> const & rhs) const;
+  bool operator >= (ACE_String_Base_Const_Iterator <ACE_CHAR_T> const & rhs) const;
 
 private:
   /// Target string to iterate over.
-  const ACE_String_Base <ACE_CHAR_T> * str_;
+  ACE_String_Base <ACE_CHAR_T> const * str_;
 
   /// Current location in the string.
   size_t index_;
 };
 
 template < class ACE_CHAR_T >
-  ACE_String_Base <ACE_CHAR_T> operator + (const ACE_String_Base <ACE_CHAR_T> &,
-                                       const ACE_String_Base <ACE_CHAR_T> &);
+  ACE_String_Base <ACE_CHAR_T> operator + (ACE_String_Base <ACE_CHAR_T> const &,
+                                       ACE_String_Base <ACE_CHAR_T> const &);
 template < class ACE_CHAR_T >
-  ACE_String_Base <ACE_CHAR_T> operator + (const ACE_String_Base <ACE_CHAR_T> &,
+  ACE_String_Base <ACE_CHAR_T> operator + (ACE_String_Base <ACE_CHAR_T> const &,
                                        ACE_CHAR_T const *);
 template < class ACE_CHAR_T >
   ACE_String_Base <ACE_CHAR_T> operator + (ACE_CHAR_T const *,
-                                       const ACE_String_Base <ACE_CHAR_T> &);
+                                       ACE_String_Base <ACE_CHAR_T> const &);
 
 template < class ACE_CHAR_T >
-  ACE_String_Base <ACE_CHAR_T> operator + (const ACE_String_Base <ACE_CHAR_T> &t,
-                                       const ACE_CHAR_T c);
+  ACE_String_Base <ACE_CHAR_T> operator + (ACE_String_Base <ACE_CHAR_T> const &t,
+                                       ACE_CHAR_T const c);
 
 template < class ACE_CHAR_T >
-  ACE_String_Base <ACE_CHAR_T> operator + (const ACE_CHAR_T c,
-                                       const ACE_String_Base <ACE_CHAR_T> &t);
+  ACE_String_Base <ACE_CHAR_T> operator + (ACE_CHAR_T const c,
+                                       ACE_String_Base <ACE_CHAR_T> const &t);
 
 template <class ACE_CHAR_T>
   bool operator == (ACE_CHAR_T const *s,

@@ -327,7 +327,7 @@ run_test ()
   test_two_allocators();
 
   // Run the STL algorithm test on the hash map.
-  const HASH_STRING_MAP & chash = hash;
+  HASH_STRING_MAP const & chash = hash;
 
   test_STL_algorithm (hash);
   test_STL_algorithm (chash);

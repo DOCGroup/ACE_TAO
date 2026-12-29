@@ -165,7 +165,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[]) {
       return 1;
     }
 
-    CORBA::ValueFactoryBase_var factory = new MyEventFactory;
+    CORBA::ValueFactoryBase_var const factory = new MyEventFactory;
     CORBA::String_var id = _tc_MyEvent->id();
     orb->register_value_factory(id.in(), factory.in());
 

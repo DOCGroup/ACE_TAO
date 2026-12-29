@@ -99,11 +99,11 @@ Foo_B_i::test_bounded_string_arg(char const *message)
 }
 
 void
-Foo_B_i::test_fixed_array_arg(const Fixed_Array message)
+Foo_B_i::test_fixed_array_arg(Fixed_Array const message)
 {
   this->op_count_[9] ++;
 
-  for (unsigned i = 0; i < 19; ++i)
+  for (unsigned i {}; i < 19; ++i)
     {
       //ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_B_i::test_fixed_array_arg ")
       //                     ACE_TEXT("got fixed array[i] = %d\n"),
@@ -154,7 +154,7 @@ Foo_B_i::test_fixed_size_arg(TimeOfDay const & t)
 }
 
 void
-Foo_B_i::test_var_array_arg(const Var_Array messages)
+Foo_B_i::test_var_array_arg(Var_Array const messages)
 {
   this->op_count_[13] ++;
   //ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_B_i::test_var_array_arg ")
@@ -163,12 +163,12 @@ Foo_B_i::test_var_array_arg(const Var_Array messages)
   //                     ACE_TEXT(" %s\n"), messages[1].in ()));
   //ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_B_i::test_var_array_arg ")
   //                     ACE_TEXT(" %s\n"), messages[2].in ()));
-  unsigned cur_client_id = 0;
+  unsigned cur_client_id {};
 
   for (unsigned i = 0 ; i < 3; i ++)
   {
-    unsigned client_id = 0;
-    unsigned str_id = 0;
+    unsigned client_id {};
+    unsigned str_id {};
     char test_str[20];
     sscanf (messages[i].in (), "%u %s %u", &client_id, test_str, &str_id);
 
@@ -230,7 +230,7 @@ Foo_B_i::done()
 void
 Foo_B_i::gather_stats (Foo_B_Statistics& stats)
 {
-  for (unsigned i = 0; i < 16; ++i)
+  for (unsigned i {}; i < 16; ++i)
     {
       stats.actual (i+1, this->op_count_[i]);
       stats.actual (i+1, this->in_string_[i]);

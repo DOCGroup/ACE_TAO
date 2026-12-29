@@ -229,7 +229,7 @@ HTTP_Request::cgi () const
 char const **
 HTTP_Request::cgi_env () const
 {
-  return (const char **)this->cgi_env_;
+  return (char const **)this->cgi_env_;
 }
 
 char const *
@@ -271,7 +271,7 @@ HTTP_Request::headers () const
 char const *
 HTTP_Request::header_strings (int index) const
 {
-  const char *hs = 0;
+  char const *hs = 0;
 
   if (0 <= index && index < NUM_HEADER_STRINGS)
   {
@@ -618,7 +618,7 @@ HTTP_Request::cgi_args_and_env (char *&extra_path_info)
           this->query_string_ = ACE_OS::strdup (cgi_question);
 
           char *ptr = cgi_question;
-          int count = 0;
+          int count {};
           do
             if (*ptr == '+')
               {

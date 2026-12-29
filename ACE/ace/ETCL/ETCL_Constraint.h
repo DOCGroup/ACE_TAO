@@ -68,7 +68,7 @@ public:
 
   Literal_Type expr_type () const;
 
-  void operator= (const ETCL_Literal_Constraint& co);
+  void operator= (ETCL_Literal_Constraint const& co);
 
   operator ACE_CDR::Boolean () const;
   operator ACE_CDR::ULong () const;
@@ -122,7 +122,7 @@ public:
 
 protected:
   /// Private copy method.
-  void copy (const ETCL_Literal_Constraint& co);
+  void copy (ETCL_Literal_Constraint const& co);
 
   /// Union of the possible literal types.
   union

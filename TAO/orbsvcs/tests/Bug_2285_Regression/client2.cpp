@@ -119,9 +119,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       for (CORBA::ULong i {}; i < number_of_servers; ++ i)
         {
           char buf[4]; // if you run more than 10000 servers then you need your head looking at
-          const char *number = ACE_OS::itoa ((int) i, buf, 10);
+          char const *number = ACE_OS::itoa ((int) i, buf, 10);
           ACE_CString ior_file ("file://n");
-          const char *ior = ((ior_file += number) += ".ior").c_str ();
+          char const *ior = ((ior_file += number) += ".ior").c_str ();
 
           CORBA::Object_var const tmp = orb->string_to_object(ior);
 

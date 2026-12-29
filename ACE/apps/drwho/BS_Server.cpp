@@ -24,7 +24,7 @@ BS_Server::BS_Server (char const *packet)
   ACE_NEW (this->sorted_record_,
            Protocol_Record *[this->count_]);
 
-  for (int i = 0; i < this->count_; ++i)
+  for (int i {}; i < this->count_; ++i)
     {
       Protocol_Record * const rec_ptr = std::addressof (this->protocol_record_[i]);
 
@@ -55,7 +55,7 @@ Protocol_Record *
 BS_Server::insert (char const *key_name, int max_len)
 {
   static char last_lookup[MAXHOSTNAMELEN];
-  static int mid = 0;
+  static int mid {};
   static int result = 0;
   Protocol_Record **buffer = this->sorted_record_;
 
@@ -71,8 +71,8 @@ BS_Server::insert (char const *key_name, int max_len)
       std::strncpy (last_lookup, key_name, max_len);
 
       int hi = this->count_ - 1;
-      int lo = 0;
-      int cmp = 0;
+      int lo {};
+      int cmp {};
 
       while (lo < hi)
         {

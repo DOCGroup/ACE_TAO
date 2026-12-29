@@ -32,6 +32,8 @@ class TAO_Pluggable_Reply_Params;
 class TAO_Export TAO_Transport_Mux_Strategy
 {
 public:
+  TAO_Transport_Mux_Strategy &operator= (TAO_Transport_Mux_Strategy const &) = delete;
+  TAO_Transport_Mux_Strategy &operator= (TAO_Transport_Mux_Strategy &&) = delete;
   TAO_Transport_Mux_Strategy () = delete;
   /// Base class constructor.
   TAO_Transport_Mux_Strategy (TAO_Transport *transport);

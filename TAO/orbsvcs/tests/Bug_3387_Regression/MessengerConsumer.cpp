@@ -110,7 +110,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 
 
-      PortableServer::POAManager_var poa_manager = poa->the_POAManager();
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
 
       poa_manager->activate ();
 

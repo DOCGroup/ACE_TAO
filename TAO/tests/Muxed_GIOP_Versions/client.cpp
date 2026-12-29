@@ -66,7 +66,7 @@ private:
   // Validate the connection
 
 private:
-  Simple_Server_var server_;
+  Simple_Server_var server_ {};
   // The server.
 
   int niterations_;

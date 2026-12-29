@@ -91,7 +91,7 @@ validate_connection (CORBA::Object_ptr object)
         {
           // Ignore...
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // Rethrow any other exceptions.
           throw;

@@ -13,7 +13,7 @@ Test_Idl_SharedIntf_i::Test_Idl_SharedIntf_i (CORBA::ORB_ptr orb)
 }
 
 void
-Test_Idl_SharedIntf_i::set_upper (const char *ior)
+Test_Idl_SharedIntf_i::set_upper (char const *ior)
 {
   this->upper_ior = CORBA::string_dup (ior);
 }

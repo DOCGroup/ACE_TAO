@@ -13,6 +13,8 @@ namespace ACE_TMCast
   class Message
   {
   public:
+    Message& operator= (Message const&) = delete;
+    Message& operator= (Message&&) = delete;
     virtual
     ~Message () = default;
   };

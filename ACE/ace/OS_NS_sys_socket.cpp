@@ -36,14 +36,14 @@ ACE_OS::accept (ACE_HANDLE handle,
 
 int
 ACE_OS::connect (ACE_HANDLE handle,
-                 const sockaddr *addr,
+                 sockaddr const *addr,
                  int addrlen,
                  ACE_QoS_Params const &qos_params)
 {
   ACE_OS_TRACE ("ACE_OS::connect");
 # if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
   ACE_SOCKCALL_RETURN (::WSAConnect (reinterpret_cast<ACE_SOCKET> (handle),
-                                     (const sockaddr *) addr,
+                                     (sockaddr const *) addr,
                                      static_cast<ACE_SOCKET_LEN> (addrlen),
                                      reinterpret_cast<WSABUF *> (qos_params.caller_data ()),
                                      reinterpret_cast<WSABUF *> (qos_params.callee_data ()),
@@ -60,7 +60,7 @@ ACE_OS::connect (ACE_HANDLE handle,
 
 ACE_HANDLE
 ACE_OS::join_leaf (ACE_HANDLE socket,
-                   const sockaddr *name,
+                   sockaddr const *name,
                    int namelen,
                    ACE_QoS_Params const &qos_params)
 {
@@ -142,7 +142,7 @@ ACE_OS::socket_fini ()
 
 ssize_t
 ACE_OS::sendv_partial_i (ACE_HANDLE handle,
-                         const iovec *buffers,
+                         iovec const *buffers,
                          int n)
 {
   // the divide and conquer logic should remain consistent
@@ -266,8 +266,8 @@ int ACE_OS::recvmsg_win32_i (ACE_HANDLE handle,
                              unsigned long &bytes_received)
 {
   static GUID wsaRcvMsgGuid = WSAID_WSARECVMSG;
-  LPFN_WSARECVMSG wsaRcvMsg = 0;
-  unsigned long ioctlN = 0;
+  LPFN_WSARECVMSG wsaRcvMsg {};
+  unsigned long ioctlN {};
   SOCKET const sock = reinterpret_cast<SOCKET> (handle);
   if (::WSAIoctl (sock, SIO_GET_EXTENSION_FUNCTION_POINTER,
                   &wsaRcvMsgGuid, sizeof wsaRcvMsgGuid,

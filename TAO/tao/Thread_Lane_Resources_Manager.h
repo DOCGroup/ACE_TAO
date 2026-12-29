@@ -34,6 +34,7 @@ class TAO_MProfile;
 class TAO_Export TAO_Thread_Lane_Resources_Manager
 {
 public:
+  TAO_Thread_Lane_Resources_Manager &operator= (TAO_Thread_Lane_Resources_Manager &&) = delete;
   TAO_Thread_Lane_Resources_Manager () = delete;
   TAO_Thread_Lane_Resources_Manager (TAO_Thread_Lane_Resources_Manager &&) = delete;
   TAO_Thread_Lane_Resources_Manager (TAO_Thread_Lane_Resources_Manager const &) = delete;
@@ -84,6 +85,8 @@ class TAO_Export TAO_Thread_Lane_Resources_Manager_Factory
   : public ACE_Service_Object
 {
 public:
+  TAO_Thread_Lane_Resources_Manager_Factory &operator= (TAO_Thread_Lane_Resources_Manager_Factory const &) = delete;
+  TAO_Thread_Lane_Resources_Manager_Factory &operator= (TAO_Thread_Lane_Resources_Manager_Factory &&) = delete;
   ~TAO_Thread_Lane_Resources_Manager_Factory () override;
 
   /// Factory method.

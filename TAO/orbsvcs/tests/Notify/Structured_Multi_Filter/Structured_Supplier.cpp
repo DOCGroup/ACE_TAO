@@ -19,7 +19,7 @@ static Notify_Push_Supplier* supplier = 0;
 static bool use_or_operator = false;
 static int num_events = 90;
 
-static const char* GRAMMAR = "TCL";
+static char const* GRAMMAR = "TCL";
 
 class sig_i : public POA_sig
 {
@@ -68,6 +68,8 @@ private:
 class Supplier_Client : public Notify_Test_Client
 {
 public:
+  Supplier_Client& operator= (Supplier_Client const&) = delete;
+  Supplier_Client& operator= (Supplier_Client&&) = delete;
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
@@ -204,7 +206,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     ACE_ASSERT (!CORBA::is_nil (ec.in ()));
 
-    CORBA::ORB_ptr orb = client.orb ();
+    CORBA::ORB_ptr const orb = client.orb ();
 
     sig_impl.reset( new sig_i(orb));
     sig_var const sig = sig_impl->_this ();
@@ -252,7 +254,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     return 0;
   }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
   {
     e._tao_print_exception ("Error: Supplier: ");
   }

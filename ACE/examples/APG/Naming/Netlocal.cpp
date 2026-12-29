@@ -1,4 +1,5 @@
 #include "Naming_Context.h"
+#include <iterator>
 #include "Temperature_Monitor2.h"
 #include "Temperature_Monitor_Options.h"
 
@@ -12,7 +13,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_Name_Options *const name_options = process_context.name_options ();
     name_options->context (ACE_Naming_Context::PROC_LOCAL);
     ACE_TCHAR *nargv[] = {argv[0]};
-    name_options->parse_args (sizeof(nargv) / sizeof(ACE_TCHAR*),
+    name_options->parse_args (std::size (nargv),
                               nargv);
     process_context.open (name_options->context ());
   }

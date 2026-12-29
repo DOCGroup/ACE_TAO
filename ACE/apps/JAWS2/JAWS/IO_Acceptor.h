@@ -66,10 +66,12 @@ public:
 class JAWS_Export JAWS_IO_Synch_Acceptor : public JAWS_IO_Acceptor
 {
 public:
-  int open (const ACE_INET_Addr &local_sap, int backlog = 20) override;
+  JAWS_IO_Synch_Acceptor &operator= (JAWS_IO_Synch_Acceptor const &) = delete;
+  JAWS_IO_Synch_Acceptor &operator= (JAWS_IO_Synch_Acceptor &&) = delete;
+  int open (ACE_INET_Addr const &local_sap, int backlog = 20) override;
   // Initiate a passive mode socket.
 
-  int open (const ACE_HANDLE &socket) override;
+  int open (ACE_HANDLE const &socket) override;
   // Initiate a passive mode socket.
 
   virtual int accept (ACE_SOCK_Stream &new_stream,

@@ -15,7 +15,8 @@ cache_size (CORBA::ORB_ptr orb)
 static void
 run_for (CORBA::ORB_ptr orb, int seconds)
 {
-  const auto deadline = std::chrono::steady_clock::now () + std::chrono::seconds (seconds);
+  std::chrono::steady_clock::time_point const deadline =
+    std::chrono::steady_clock::now () + std::chrono::seconds (seconds);
   while (std::chrono::steady_clock::now () < deadline)
     {
       ACE_Time_Value slice (0, 50000);
@@ -40,7 +41,8 @@ expect_cache (CORBA::ORB_ptr orb, size_t expected)
 static bool
 wait_for_idle_close (CORBA::ORB_ptr orb, int seconds)
 {
-  const auto deadline = std::chrono::steady_clock::now () + std::chrono::seconds (seconds);
+  std::chrono::steady_clock::time_point const deadline =
+    std::chrono::steady_clock::now () + std::chrono::seconds (seconds);
   while (cache_size (orb) != 0 && std::chrono::steady_clock::now () < deadline)
     {
       ACE_Time_Value slice (0, 50000);
@@ -107,7 +109,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Y=2, X=2. Reuse for five seconds, beyond the first Y+X window.
       // Process closure notifications and check before each new invocation
       // so transparent reconnect cannot conceal an early server-side close.
-      for (int i = 0; i != 6; ++i)
+      for (int i {}; i != 6; ++i)
         {
           if (i != 0)
             {

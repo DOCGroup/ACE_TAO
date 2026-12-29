@@ -96,7 +96,7 @@ public:
   OctetStr &operator+= (char const *a);
 
   /// appends an int
-  OctetStr& operator+=( const char c);
+  OctetStr& operator+=( char const c);
 
   /// append one octetStr to another
   OctetStr &operator+= (OctetStr const &octetstr);
@@ -110,7 +110,7 @@ public:
    * returns -1, <
    * returns 1 , >
    */
-  int left_comparison( const long n, OctetStr const &o) const;
+  int left_comparison( long const n, OctetStr const &o) const;
 
   /// return the len of the oid
   size_t length () const;

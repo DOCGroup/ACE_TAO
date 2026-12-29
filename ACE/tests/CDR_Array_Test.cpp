@@ -130,8 +130,8 @@ private:
 template<class T, class H> class CDR_Test
 {
 public:
-  CDR_Test (const CDR_Test<T, H>&) = delete;
-  CDR_Test<T, H>& operator= (const CDR_Test<T, H>&) = delete;
+  CDR_Test (CDR_Test<T, H> const&) = delete;
+  CDR_Test<T, H>& operator= (CDR_Test<T, H> const&) = delete;
   CDR_Test (int total, int niter, int use_array);
   static void do_test (int total, int niter, int use_array,
                        char* srcbuf, char* dstbuf,
@@ -275,12 +275,12 @@ CDR_Test<T, H>::checkval (int i)
 template<class T, class H> void
 CDR_Test<T, H>::ttoh (T const & t, char* s)
 {
-  const unsigned char *const p =
-    reinterpret_cast<const unsigned char*> (&t);
+  unsigned char const *const p =
+    reinterpret_cast<unsigned char const*> (&t);
 
   static char const digits[16] = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f' };
 
-  const unsigned char* q;
+  unsigned char const* q;
   for (q = p; q < p + H::size (); ++q)
     {
       int const k = *q;
@@ -472,7 +472,7 @@ CDR_Test<T, H>::do_test (int total, int niter, int use_array,
   ACE_DEBUG((LM_DEBUG,
              ACE_TEXT( "Reading them back in opposing byte order...\n" )));
 
-  const int opposite_byte_order = 1 - ACE_CDR_BYTE_ORDER;
+  int const opposite_byte_order = 1 - ACE_CDR_BYTE_ORDER;
 
   {
     double totalsecs = 0.0;
@@ -576,7 +576,7 @@ CDR_Test<T, H>::do_test (int total, int niter, int use_array,
              ACE_TEXT ("Now checking data...\n") ));
 
   int errors = 0;
-  const int maxerrors = 6;
+  int const maxerrors = 6;
 
   {
     int i;

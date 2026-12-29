@@ -31,7 +31,7 @@ public:
 private:
   JAWS_Event_Completer *completer_;
   void *act_;
-  const int interval_;
+  int const interval_;
   int expired_;
 };
 

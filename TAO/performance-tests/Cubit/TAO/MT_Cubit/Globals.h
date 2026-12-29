@@ -96,6 +96,8 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class Globals
 {
 public:
+  Globals &operator= (Globals const &) = delete;
+  Globals &operator= (Globals &&) = delete;
   Globals ();
 
   /// parse the arguments.

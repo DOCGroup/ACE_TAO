@@ -17,7 +17,7 @@ public:
 int
 Tester::test ()
 {
-  int const retval = 0;
+  int const retval {};
 
   // Generate UUID
   std::unique_ptr <ACE_Utils::UUID> uuid (ACE_Utils::UUID_GENERATOR::instance ()->generate_UUID ());

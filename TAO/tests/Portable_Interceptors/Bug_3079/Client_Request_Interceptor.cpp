@@ -82,7 +82,7 @@ Client_Request_Interceptor::receive_exception (
       CORBA::Any_var ex = ri->received_exception ();
 
       CORBA::TypeCode_var tc;
-      const char * id = 0;
+      char const * id = 0;
       tc = ex->type ();
       id = tc->id ();
 

@@ -15,7 +15,7 @@ TAO_MProfile::TAO_MProfile (CORBA::ULong sz)
 }
 
 ACE_INLINE
-TAO_MProfile::TAO_MProfile (const TAO_MProfile &mprofiles)
+TAO_MProfile::TAO_MProfile (TAO_MProfile const &mprofiles)
   :  policy_list_ (nullptr),
      is_policy_list_initialized_ (false),
      forward_from_(nullptr),

@@ -101,7 +101,7 @@ BOOL CSelectNSDialog::OnInitDialog()
   HKEY hKey = ACE_Configuration_Win32Registry::resolve_key(HKEY_LOCAL_MACHINE, ACE_TEXT("Software\\TAO\\NamingViewer\\Servers"));
   m_pConfig = new ACE_Configuration_Win32Registry(hKey);
   ACE_Configuration_Section_Key Section = m_pConfig->root_section();
-  int index = 0;
+  int index {};
   ACE_TString name;
   ACE_Configuration::VALUETYPE type;
   while(m_pConfig->enumerate_values(Section, index, name, type) == 0)

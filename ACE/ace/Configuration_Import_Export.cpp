@@ -1,4 +1,5 @@
 #include "ace/Configuration_Import_Export.h"
+#include <iterator>
 #include <memory>
 #include "ace/OS_Errno.h"
 #include "ace/OS_NS_stdio.h"
@@ -36,7 +37,7 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
   }
 
   u_int buffer_size = 4096;
-  u_int read_pos = 0;
+  u_int read_pos {};
   ACE_TCHAR *buffer {};
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_NORETURN (buffer, static_cast<ACE_TCHAR*> (ACE_Allocator::instance()->malloc(sizeof(ACE_TCHAR) * buffer_size)));
@@ -505,7 +506,7 @@ ACE_Ini_ImpExp::import_config (ACE_TCHAR const * filename)
   // @@ Make this a dynamic size!
   ACE_TCHAR buffer[4096];
   ACE_Configuration_Section_Key section;
-  while (ACE_OS::fgets (buffer, sizeof buffer, input_file.get ()))
+  while (ACE_OS::fgets (buffer, std::size (buffer), input_file.get ()))
     {
       ACE_TCHAR *line = this->squish (buffer);
       // Check for a comment and blank line

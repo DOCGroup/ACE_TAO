@@ -22,7 +22,7 @@
 static int eager_buffering {};
 
 // Name of file contains ior.
-static const ACE_TCHAR *IOR = ACE_TEXT ("file://ior");
+static ACE_TCHAR const *IOR = ACE_TEXT ("file://ior");
 
 // Default iterations.
 static u_long iterations = 20;

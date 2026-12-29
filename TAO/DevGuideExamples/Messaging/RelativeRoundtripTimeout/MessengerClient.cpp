@@ -4,7 +4,7 @@
 #include <iostream>
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://MessengerServer.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://MessengerServer.ior");
 long msecs = 0; // the RelativeRoundtripTimeout value
 
 int

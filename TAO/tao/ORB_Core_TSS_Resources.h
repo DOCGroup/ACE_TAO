@@ -34,6 +34,7 @@ class TAO_ORB_Core;
 class TAO_Export TAO_ORB_Core_TSS_Resources
 {
 public:
+  TAO_ORB_Core_TSS_Resources &operator= (TAO_ORB_Core_TSS_Resources const &) = delete;
   TAO_ORB_Core_TSS_Resources ();
   ~TAO_ORB_Core_TSS_Resources ();
   TAO_ORB_Core_TSS_Resources (TAO_ORB_Core_TSS_Resources &&) = delete;
@@ -44,8 +45,7 @@ public:
 
 private:
   /// The ORB Core TSS resources should not be copied
-  TAO_ORB_Core_TSS_Resources (const TAO_ORB_Core_TSS_Resources&);
-  void operator= (const TAO_ORB_Core_TSS_Resources&);
+  TAO_ORB_Core_TSS_Resources (TAO_ORB_Core_TSS_Resources const&);
 
 public:
   /**

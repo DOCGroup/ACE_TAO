@@ -30,6 +30,8 @@ protected:
   int handle_data (ACE_SOCK_Stream * = nullptr) override;
 
 public:
+  Thread_Per_Connection_Logging_Server &operator= (Thread_Per_Connection_Logging_Server const &) = delete;
+  Thread_Per_Connection_Logging_Server &operator= (Thread_Per_Connection_Logging_Server &&) = delete;
   // Template Method that runs logging server's event loop. Need to
   // reimplement this here because the threads spawned from handle_connections
   // call handle_data; therefore, this method must not.
