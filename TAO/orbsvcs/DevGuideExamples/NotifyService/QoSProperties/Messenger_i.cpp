@@ -106,13 +106,13 @@ CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *sub
   // sequence<Property>: string name, any value
   event.filterable_data.length (1);
   event.filterable_data[0].name = CORBA::string_dup("Message from:");
-  event.filterable_data[0].value <<= (const char *)user_name;
+  event.filterable_data[0].value <<= (char const *)user_name;
   event.filterable_data.length (2);
   event.filterable_data[1].name = CORBA::string_dup("Subject:");
-  event.filterable_data[1].value <<= (const char *)subject;
+  event.filterable_data[1].value <<= (char const *)subject;
   event.filterable_data.length (3);
   event.filterable_data[2].name = CORBA::string_dup ("Message:");
-  event.filterable_data[2].value <<= (const char *)message;
+  event.filterable_data[2].value <<= (char const *)message;
 
   std::cout << "pushing " << std::endl;
   consumer_proxy_->push_structured_event (event);

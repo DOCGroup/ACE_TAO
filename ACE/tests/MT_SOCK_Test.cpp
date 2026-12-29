@@ -23,7 +23,7 @@
 #include "ace/Time_Value.h"
 #include <memory>
 
-static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
+static char const ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
 
 // Normally the test will have BACKLOG < NUM_CLIENTS to force some
 // of the connections to fail.
@@ -175,7 +175,7 @@ server (void *arg)
   // Add a sleep() to allow the client threads to complete.
   ACE_OS::sleep(def_timeout);
 
-  int num_clients_connected = 0;
+  int num_clients_connected {};
 
   // Performs the iterative server activities.
   for (;;)

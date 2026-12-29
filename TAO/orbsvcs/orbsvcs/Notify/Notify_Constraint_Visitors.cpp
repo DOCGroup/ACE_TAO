@@ -288,7 +288,7 @@ TAO_Notify_Constraint_Visitor::visit_union_pos (ETCL_Union_Pos *union_pos)
             char const *name = static_cast<char const *> (disc_val);
             CORBA::ULong count = tc->member_count ();
 
-            const char *member_name = nullptr;
+            char const *member_name = nullptr;
             CORBA::ULong i {};
 
             for (i = 0; i < count; ++i)
@@ -1419,8 +1419,8 @@ TAO_Notify_Constraint_Visitor::simple_type_match (int expr_type,
   return true;
 }
 
-const size_t TAO_Notify_Constraint_Visitor::implicit_ids_size_ = 27;
-const size_t TAO_Notify_Constraint_Visitor::filterable_data_size_ = 31;
-const size_t TAO_Notify_Constraint_Visitor::variable_header_size_ = 31;
+size_t const TAO_Notify_Constraint_Visitor::implicit_ids_size_ = 27;
+size_t const TAO_Notify_Constraint_Visitor::filterable_data_size_ = 31;
+size_t const TAO_Notify_Constraint_Visitor::variable_header_size_ = 31;
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -2,7 +2,7 @@
 
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -44,7 +44,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const tmp = orb->string_to_object(ior);
 
-      ::Skeleton_Inheritance::Interface_3_var if_3 =
+      ::Skeleton_Inheritance::Interface_3_var const if_3 =
         ::Skeleton_Inheritance::Interface_3::_narrow (tmp.in ());
 
       if (CORBA::is_nil (if_3.in ()))

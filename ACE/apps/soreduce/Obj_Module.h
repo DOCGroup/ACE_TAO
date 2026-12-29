@@ -18,6 +18,8 @@ ACE_END_VERSIONED_NAMESPACE_DECL
  */
 class Obj_Module {
 public:
+  Obj_Module &operator= (Obj_Module const &) = delete;
+  Obj_Module &operator= (Obj_Module &&) = delete;
   Obj_Module ( ACE_CString const &, int = 500);
 
   /// Returns the signatures defined in this module.

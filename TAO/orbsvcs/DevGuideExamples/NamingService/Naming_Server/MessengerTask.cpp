@@ -45,7 +45,7 @@ int MessengerTask::svc ()
     try {
       root->resolve(name);
     }
-    catch(const CosNaming::NamingContext::NotFound&) {
+    catch(CosNaming::NamingContext::NotFound const&) {
       root->bind_new_context(name);
     }
 

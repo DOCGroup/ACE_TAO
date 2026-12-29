@@ -51,8 +51,8 @@ public:
   struct EnvVar {
     ACE_TString name;
     ACE_TString value;
-    bool operator==(const EnvVar&) const;
-    bool operator!=(const EnvVar&) const;
+    bool operator==(EnvVar const&) const;
+    bool operator!=(EnvVar const&) const;
   };
 
   using EnvList = std::vector<EnvVar>;
@@ -62,15 +62,15 @@ public:
   Locator_XMLHandler (XML_Backing_Store& repo);
 
   /// provide implementation for handling a new XML element
-  void startElement (const ACEXML_Char* namespaceURI,
-                     const ACEXML_Char* localName,
-                     const ACEXML_Char* qName,
+  void startElement (ACEXML_Char const* namespaceURI,
+                     ACEXML_Char const* localName,
+                     ACEXML_Char const* qName,
                      ACEXML_Attributes* atts) override;
 
   /// provide implementation for handling terminating an XML element
-  void endElement (const ACEXML_Char* namespaceURI,
-                   const ACEXML_Char* localName,
-                   const ACEXML_Char* qName) override;
+  void endElement (ACEXML_Char const* namespaceURI,
+                   ACEXML_Char const* localName,
+                   ACEXML_Char const* qName) override;
 
  private:
   /// the repository

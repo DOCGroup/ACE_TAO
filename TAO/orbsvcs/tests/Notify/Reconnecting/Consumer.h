@@ -61,11 +61,11 @@ public:
   SequencePushConsumer_i& operator= (SequencePushConsumer_i const&) = delete;
   SequencePushConsumer_i& operator= (SequencePushConsumer_i&&) = delete;
   void offer_change (
-      const CosNotification::EventTypeSeq & added,
-      const CosNotification::EventTypeSeq & removed) override;
+      CosNotification::EventTypeSeq const & added,
+      CosNotification::EventTypeSeq const & removed) override;
 
   void push_structured_events (
-        const CosNotification::EventBatch & notifications) override;
+        CosNotification::EventBatch const & notifications) override;
 
   void disconnect_sequence_push_consumer () override;
 
@@ -159,6 +159,7 @@ private:
 class Consumer_Main
 {
  public:
+  Consumer_Main& operator= (Consumer_Main const&) = delete;
   Consumer_Main ();
   ~Consumer_Main () = default;
   Consumer_Main (Consumer_Main&&) = delete;
@@ -199,8 +200,7 @@ class Consumer_Main
   ////////////////////
   // forbidden methods
  private:
-    Consumer_Main (const Consumer_Main & rhs);
-    Consumer_Main & operator = (const Consumer_Main & rhs);
+    Consumer_Main (Consumer_Main const & rhs);
 
   ////////////////
   // Data members

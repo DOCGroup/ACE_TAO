@@ -2,7 +2,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/streams.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://obj.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://obj.ior");
 
 int niterations = 100;
 int number;

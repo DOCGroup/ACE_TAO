@@ -24,7 +24,7 @@ ACE_SSL_SOCK_Stream::set_handle (ACE_HANDLE fd)
 }
 
 ACE_INLINE ssize_t
-ACE_SSL_SOCK_Stream::send_i (const void *buf,
+ACE_SSL_SOCK_Stream::send_i (void const *buf,
                              size_t n,
                              int flags) const
 {
@@ -39,7 +39,7 @@ ACE_SSL_SOCK_Stream::send_i (const void *buf,
     }
 
   int const bytes_sent = ::SSL_write (this->ssl_.get (),
-                                      static_cast<const char *> (buf),
+                                      static_cast<char const *> (buf),
                                       ACE_Utils::truncate_cast<int> (n));
 
   switch (::SSL_get_error (this->ssl_.get (), bytes_sent))
@@ -93,7 +93,7 @@ ACE_SSL_SOCK_Stream::send_i (const void *buf,
 }
 
 ACE_INLINE ssize_t
-ACE_SSL_SOCK_Stream::send (const void *buf,
+ACE_SSL_SOCK_Stream::send (void const *buf,
                            size_t n,
                            int flags) const
 {
@@ -104,7 +104,7 @@ ACE_INLINE ssize_t
 ACE_SSL_SOCK_Stream::recv_i (void *buf,
                              size_t n,
                              int flags,
-                             const ACE_Time_Value *timeout) const
+                             ACE_Time_Value const *timeout) const
 {
   ACE_TRACE ("ACE_SSL_SOCK_Stream::recv_i");
 
@@ -241,7 +241,7 @@ ACE_SSL_SOCK_Stream::recv (void *buf,
 }
 
 ACE_INLINE ssize_t
-ACE_SSL_SOCK_Stream::send (const void *buf,
+ACE_SSL_SOCK_Stream::send (void const *buf,
                            size_t n) const
 {
   ACE_TRACE ("ACE_SSL_SOCK_Stream::send");
@@ -259,9 +259,9 @@ ACE_SSL_SOCK_Stream::recv (void *buf,
 }
 
 ACE_INLINE ssize_t
-ACE_SSL_SOCK_Stream::send (const void *buf,
+ACE_SSL_SOCK_Stream::send (void const *buf,
                            size_t len,
-                           const ACE_Time_Value *timeout) const
+                           ACE_Time_Value const *timeout) const
 {
   ACE_TRACE ("ACE_SSL_SOCK_Stream::send");
   return this->send (buf, len, 0, timeout);
@@ -270,7 +270,7 @@ ACE_SSL_SOCK_Stream::send (const void *buf,
 ACE_INLINE ssize_t
 ACE_SSL_SOCK_Stream::recv (void *buf,
                            size_t n,
-                           const ACE_Time_Value *timeout) const
+                           ACE_Time_Value const *timeout) const
 {
   ACE_TRACE ("ACE_SSL_SOCK_Stream::recv");
   return this->recv (buf, n, 0, timeout);
@@ -286,7 +286,7 @@ ACE_SSL_SOCK_Stream::recv_n (void *buf, int buf_size) const
 ACE_INLINE ssize_t
 ACE_SSL_SOCK_Stream::recv_n (void *buf,
                              size_t len,
-                             const ACE_Time_Value *timeout,
+                             ACE_Time_Value const *timeout,
                              size_t *bytes_transferred) const
 {
   ACE_TRACE ("ACE_SSL_SOCK_Stream::recv_n");
@@ -294,16 +294,16 @@ ACE_SSL_SOCK_Stream::recv_n (void *buf,
 }
 
 ACE_INLINE ssize_t
-ACE_SSL_SOCK_Stream::send_n (const void *buf, int len) const
+ACE_SSL_SOCK_Stream::send_n (void const *buf, int len) const
 {
   ACE_TRACE ("ACE_SSL_SOCK_Stream::send_n");
   return this->send_n (buf, len, 0);
 }
 
 ACE_INLINE ssize_t
-ACE_SSL_SOCK_Stream::send_n (const void *buf,
+ACE_SSL_SOCK_Stream::send_n (void const *buf,
                              size_t len,
-                             const ACE_Time_Value *timeout,
+                             ACE_Time_Value const *timeout,
                              size_t *bytes_transferred) const
 {
   ACE_TRACE ("ACE_SSL_SOCK_Stream::send_n");

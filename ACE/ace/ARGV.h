@@ -92,8 +92,8 @@ template <typename CHAR_TYPE>
 class ACE_ARGV_T
 {
 public:
-  ACE_ARGV_T (const ACE_ARGV_T<CHAR_TYPE>&) = delete;
-  ACE_ARGV_T operator= (const ACE_ARGV_T<CHAR_TYPE>&) = delete;
+  ACE_ARGV_T (ACE_ARGV_T<CHAR_TYPE> const&) = delete;
+  ACE_ARGV_T operator= (ACE_ARGV_T<CHAR_TYPE> const&) = delete;
   ACE_ARGV_T (ACE_ARGV_T<CHAR_TYPE>&&) = delete;
   ACE_ARGV_T operator= (ACE_ARGV_T<CHAR_TYPE>&&) = delete;
   /**

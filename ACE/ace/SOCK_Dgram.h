@@ -110,7 +110,7 @@ public:
 
   /// Send an @c iovec of size @a n to the datagram socket (uses
   /// @c sendmsg()).
-  ssize_t send (const iovec iov[],
+  ssize_t send (iovec const iov[],
                 int n,
                 ACE_Addr const &addr,
                 int flags = 0) const;
@@ -159,7 +159,7 @@ public:
 
   /// Send @c buffer_count worth of @a buffers to @a addr using overlapped
   /// I/O (uses @c WSASendTo).  Returns 0 on success.
-  ssize_t send (const iovec buffers[],
+  ssize_t send (iovec const buffers[],
                 int buffer_count,
                 size_t &number_of_bytes_sent,
                 int flags,

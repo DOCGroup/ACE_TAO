@@ -22,23 +22,23 @@ ACE_ALLOC_HOOK_DEFINE(ACE_ATM_Addr)
 #if defined (ACE_HAS_FORE_ATM_XTI) || defined (ACE_HAS_FORE_ATM_WS2)
 #define BHLI_MAGIC "FORE_ATM"
 // This is line rate in cells/s for an OC-3 MM interface.
-const long ACE_ATM_Addr::LINE_RATE = 353207;
-const int ACE_ATM_Addr::OPT_FLAGS_CPID = 0x1;
-const int ACE_ATM_Addr::OPT_FLAGS_PMP = 0x2;
-const int ACE_ATM_Addr::DEFAULT_SELECTOR = 0x99;
+long const ACE_ATM_Addr::LINE_RATE = 353207;
+int const ACE_ATM_Addr::OPT_FLAGS_CPID = 0x1;
+int const ACE_ATM_Addr::OPT_FLAGS_PMP = 0x2;
+int const ACE_ATM_Addr::DEFAULT_SELECTOR = 0x99;
 #elif defined (ACE_HAS_LINUX_ATM)
 //pbrandao:for Linux:
 //pbrandao:for now stick with current definitions
 //pbrandao:see if later need to change
-const long ACE_ATM_Addr::LINE_RATE = 353207;
-const int ACE_ATM_Addr::OPT_FLAGS_CPID = 0;
-const int ACE_ATM_Addr::OPT_FLAGS_PMP = 0;
-const int ACE_ATM_Addr::DEFAULT_SELECTOR = 0x99;
+long const ACE_ATM_Addr::LINE_RATE = 353207;
+int const ACE_ATM_Addr::OPT_FLAGS_CPID = 0;
+int const ACE_ATM_Addr::OPT_FLAGS_PMP = 0;
+int const ACE_ATM_Addr::DEFAULT_SELECTOR = 0x99;
 #else
 const long ACE_ATM_Addr::LINE_RATE = 0L;
-const int ACE_ATM_Addr::OPT_FLAGS_CPID = 0;
-const int ACE_ATM_Addr::OPT_FLAGS_PMP = 0;
-const int ACE_ATM_Addr::DEFAULT_SELECTOR = 0x0;
+int const ACE_ATM_Addr::OPT_FLAGS_CPID = 0;
+int const ACE_ATM_Addr::OPT_FLAGS_PMP = 0;
+int const ACE_ATM_Addr::DEFAULT_SELECTOR = 0x0;
 #endif /* ACE_HAS_FORE_ATM_XTI || ACE_HAS_FORE_ATM_WS2 || ACE_HAS_LINUX_ATM */
 
 ACE_ATM_Addr::ACE_ATM_Addr (u_char selector)
@@ -77,7 +77,7 @@ ACE_ATM_Addr::ACE_ATM_Addr (ACE_ATM_Addr const &sap,
 #endif /* ACE_HAS_LINUX_ATM */
 }
 
-ACE_ATM_Addr::ACE_ATM_Addr (const ATM_Addr *sap,
+ACE_ATM_Addr::ACE_ATM_Addr (ATM_Addr const *sap,
                             u_char selector)
 #if defined (ACE_HAS_FORE_ATM_XTI) || defined (ACE_HAS_FORE_ATM_WS2)
   : ACE_Addr (AF_ATM,
@@ -190,7 +190,7 @@ ACE_ATM_Addr::set (ACE_ATM_Addr const &sap,
 }
 
 int
-ACE_ATM_Addr::set (const ATM_Addr *sap,
+ACE_ATM_Addr::set (ATM_Addr const *sap,
                    u_char selector)
 {
   ACE_TRACE ("ACE_ATM_Addr::set");
@@ -476,8 +476,8 @@ ACE_ATM_Addr::operator == (ACE_ATM_Addr const &sap) const
   ACE_TRACE ("ACE_ATM_Addr::operator ==");
 
 #if defined (ACE_HAS_LINUX_ATM)
-  return (atm_equal ((const struct sockaddr *)& (this->atm_addr_.sockaddratmsvc),
- (const struct sockaddr *)& (sap.atm_addr_.sockaddratmsvc),
+  return (atm_equal ((struct sockaddr const *)& (this->atm_addr_.sockaddratmsvc),
+ (struct sockaddr const *)& (sap.atm_addr_.sockaddratmsvc),
                     0,
                     0)
           &&

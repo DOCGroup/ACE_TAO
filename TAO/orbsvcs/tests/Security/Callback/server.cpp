@@ -5,8 +5,8 @@
 #include "ace/SString.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("server.ior");
-const ACE_TCHAR *cert_file = ACE_TEXT("cacert.pem");
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("server.ior");
+ACE_TCHAR const *cert_file = ACE_TEXT("cacert.pem");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

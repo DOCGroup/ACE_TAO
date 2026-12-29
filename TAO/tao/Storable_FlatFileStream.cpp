@@ -117,7 +117,7 @@ namespace
   }
 }
 
-TAO::Storable_FlatFileStream::Storable_FlatFileStream (const ACE_CString & file,
+TAO::Storable_FlatFileStream::Storable_FlatFileStream (ACE_CString const & file,
                                                        char const *mode,
                                                        bool use_backup,
                                                        bool retry_on_ebadf)
@@ -421,7 +421,7 @@ TAO::Storable_FlatFileStream::sync ()
 }
 
 TAO::Storable_Base &
-TAO::Storable_FlatFileStream::operator << (const ACE_CString& str)
+TAO::Storable_FlatFileStream::operator << (ACE_CString const& str)
 {
   int const n = ACE_OS::fprintf (this->fl_, ACE_SIZE_T_FORMAT_SPECIFIER_ASCII "\n%s\n", str.length (), str.c_str ());
   if (n < 0)
@@ -456,7 +456,7 @@ TAO::Storable_FlatFileStream::operator >> (ACE_CString& str)
     }
   {
     int const strSize = bufSize + 1; // Account for newline
-    std::unique_ptr<char[]> const str_array (new char[strSize]);
+    std::unique_ptr<char[]> const str_array = std::make_unique<char[]> (strSize);
     str_array[0] = '\0';
     if (ACE_OS::fgets (str_array.get (), strSize, this->fl_) == nullptr
         && bufSize != 0)
@@ -738,7 +738,7 @@ TAO::Storable_FlatFileStream::throw_on_write_error (Storable_State state)
     }
 }
 
-TAO::Storable_FlatFileFactory::Storable_FlatFileFactory(const ACE_CString & directory,
+TAO::Storable_FlatFileFactory::Storable_FlatFileFactory(ACE_CString const & directory,
                                                         bool use_backup,
                                                         bool retry_on_ebadf)
   : Storable_Factory ()
@@ -748,7 +748,7 @@ TAO::Storable_FlatFileFactory::Storable_FlatFileFactory(const ACE_CString & dire
 {
 }
 
-TAO::Storable_FlatFileFactory::Storable_FlatFileFactory(const ACE_CString & directory,
+TAO::Storable_FlatFileFactory::Storable_FlatFileFactory(ACE_CString const & directory,
                                                         bool use_backup)
   : Storable_Factory ()
   , directory_(directory)
@@ -759,7 +759,7 @@ TAO::Storable_FlatFileFactory::Storable_FlatFileFactory(const ACE_CString & dire
 }
 
 bool
-TAO::Storable_FlatFileFactory::is_nfs (const ACE_CString& directory)
+TAO::Storable_FlatFileFactory::is_nfs (ACE_CString const& directory)
 {
   bool ret {};
 #if defined (ACE_HAS_MNTENT)
@@ -839,14 +839,14 @@ TAO::Storable_FlatFileFactory::is_nfs (const ACE_CString& directory)
 
 TAO::Storable_FlatFileFactory::~Storable_FlatFileFactory () = default;
 
-const ACE_CString &
+ACE_CString const &
 TAO::Storable_FlatFileFactory::get_directory () const
 {
   return directory_;
 }
 
 TAO::Storable_Base *
-TAO::Storable_FlatFileFactory::create_stream (const ACE_CString & file, char const *mode, bool )
+TAO::Storable_FlatFileFactory::create_stream (ACE_CString const & file, char const *mode, bool )
 {
   TAO::Storable_Base *stream {};
   ACE_CString path = this->directory_ + "/" + file;

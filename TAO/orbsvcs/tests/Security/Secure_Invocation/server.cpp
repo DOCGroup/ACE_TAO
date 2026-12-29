@@ -5,7 +5,7 @@
 #include "ace/SString.h"
 
 ACE_TCHAR const *ior_output_file {};
-const char *cert_file = "cacert.pem";
+char const *cert_file = "cacert.pem";
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

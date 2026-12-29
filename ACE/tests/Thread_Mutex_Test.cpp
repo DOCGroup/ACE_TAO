@@ -42,7 +42,7 @@ test (void *args)
 
   for (size_t i = 0; i < ACE_MAX_ITERATIONS / 2; ++i)
     {
-      int result = 0;
+      int result {};
 
       // First attempt to acquire the mutex with a timeout to verify
       // that mutex timeouts are working.
@@ -237,7 +237,7 @@ spawn ()
 #if defined (ACE_HAS_THREADS)
   ACE_TEST_MUTEX mutex;
 
-  const u_int n_threads = ACE_MAX_THREADS;
+  u_int const n_threads = ACE_MAX_THREADS;
 
   if (ACE_Thread_Manager::instance ()->spawn_n (n_threads,
                                                 ACE_THR_FUNC (test),

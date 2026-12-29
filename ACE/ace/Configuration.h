@@ -502,7 +502,7 @@ protected:
   ACE_Configuration_Win32Registry (ACE_Configuration_Win32Registry const & rhs);
   ACE_Configuration_Win32Registry& operator= (ACE_Configuration_Win32Registry const & rhs);
 
-  const u_long security_access_;
+  u_long const security_access_;
 };
 #endif /* ACE_WIN32 */
 
@@ -600,7 +600,7 @@ public:
     void *     ptr_;
     u_int      int_;
   }                             data_;
-  size_t                        length_;
+  size_t                        length_ {};
 };
 
 using VALUE_MAP = ACE_Hash_Map_With_Allocator<ACE_Configuration_ExtId, ACE_Configuration_Value_IntId>;

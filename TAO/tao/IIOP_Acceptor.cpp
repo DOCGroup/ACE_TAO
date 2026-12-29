@@ -67,7 +67,7 @@ TAO_IIOP_Acceptor::~TAO_IIOP_Acceptor ()
 
   delete [] this->addrs_;
 
-  for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
+  for (CORBA::ULong i {}; i < this->endpoint_count_; ++i)
     {
       CORBA::string_free (this->hosts_[i]);
     }
@@ -712,7 +712,7 @@ TAO_IIOP_Acceptor::parse_address (char const *address,
                                   int *def_type)
 {
   {
-    ACE_INET_Addr tmp;
+    ACE_INET_Addr const tmp;
     addr.set (tmp);
     specified_hostname.clear();
   }

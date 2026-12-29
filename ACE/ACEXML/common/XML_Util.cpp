@@ -1,10 +1,10 @@
 #include "ACEXML/common/XML_Util.h"
 
-static const ACEXML_Char ESCAPED_AMP[] = ACE_TEXT("&amp;");
-static const ACEXML_Char ESCAPED_LESS[] = ACE_TEXT("&lt;");
-static const ACEXML_Char ESCAPED_GREATER[] = ACE_TEXT("&gt;");
-static const ACEXML_Char ESCAPED_APOS[] = ACE_TEXT("&apos;");
-static const ACEXML_Char ESCAPED_QUOTE[] = ACE_TEXT("&quot;");
+static ACEXML_Char const ESCAPED_AMP[] = ACE_TEXT("&amp;");
+static ACEXML_Char const ESCAPED_LESS[] = ACE_TEXT("&lt;");
+static ACEXML_Char const ESCAPED_GREATER[] = ACE_TEXT("&gt;");
+static ACEXML_Char const ESCAPED_APOS[] = ACE_TEXT("&apos;");
+static ACEXML_Char const ESCAPED_QUOTE[] = ACE_TEXT("&quot;");
 
 #define CSTRLEN(x) ((sizeof(x) / sizeof(ACEXML_Char)) - 1)
 

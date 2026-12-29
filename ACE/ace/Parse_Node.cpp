@@ -660,9 +660,7 @@ ACE_Function_Node::make_func_name (ACE_TCHAR const * func_name)
 
       // Null terminator included in versioned_namespace_name_len since
       // it is static constant.
-      static size_t const versioned_namespace_name_len =
-        sizeof (versioned_namespace_name)
-        / sizeof (versioned_namespace_name[0]); // - 1;
+      static size_t const versioned_namespace_name_len = std::size (versioned_namespace_name); // - 1;
 
       size_t const len =
         ACE_OS::strlen (func_name)
@@ -920,7 +918,7 @@ ACE_Service_Type_Factory::make_service_type (ACE_Service_Gestalt *cfg) const
   u_int const flags = ACE_Service_Type::DELETE_THIS
     | (this->location_->dispose () == 0 ? 0 : ACE_Service_Type::DELETE_OBJ);
 
-  int yyerrno = 0;
+  int yyerrno {};
   ACE_Service_Object_Exterminator gobbler = nullptr;
 
   void *sym = this->location_->symbol (cfg, yyerrno, &gobbler);

@@ -55,6 +55,7 @@ public:
   class ACE_Export ACE_Malloc_Header
   {
   public:
+    ACE_Malloc_Header &operator= (ACE_Malloc_Header const &) = delete;
     ACE_Malloc_Header ();
     ACE_Malloc_Header (ACE_Malloc_Header &&) = delete;
     ACE_Malloc_Header &operator= (ACE_Malloc_Header &&) = delete;
@@ -81,7 +82,6 @@ public:
   private:
     // Disallow copy construction and assignment.
     ACE_Malloc_Header (ACE_Malloc_Header const &);
-    void operator= (ACE_Malloc_Header const &);
   };
 
   /**
@@ -97,6 +97,7 @@ public:
   class ACE_Export ACE_Name_Node
   {
   public:
+    ACE_Name_Node &operator= (ACE_Name_Node const &) = delete;
     ACE_Name_Node (char const *name,
                    char *name_ptr,
                    char *pointer,
@@ -137,7 +138,6 @@ public:
 
   private:
     // Disallow assignment.
-    void operator= (const ACE_Name_Node &);
   };
 
   /// Print out a bunch of size info for debugging.

@@ -634,8 +634,8 @@ private:
 class ACE_Export ACE_WFMO_Reactor : public ACE_Reactor_Impl
 {
 public:
-  ACE_WFMO_Reactor (const ACE_WFMO_Reactor &) = delete;
-  ACE_WFMO_Reactor &operator = (const ACE_WFMO_Reactor &) = delete;
+  ACE_WFMO_Reactor (ACE_WFMO_Reactor const &) = delete;
+  ACE_WFMO_Reactor &operator = (ACE_WFMO_Reactor const &) = delete;
   friend class ACE_WFMO_Reactor_Handler_Repository;
   friend class ACE_WFMO_Reactor_Test;
 

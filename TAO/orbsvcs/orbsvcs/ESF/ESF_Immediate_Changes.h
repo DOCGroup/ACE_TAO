@@ -25,6 +25,8 @@ template<class PROXY, class COLLECTION, class ITERATOR, class ACE_LOCK>
 class TAO_ESF_Immediate_Changes : public TAO_ESF_Proxy_Collection<PROXY>
 {
 public:
+  TAO_ESF_Immediate_Changes &operator= (TAO_ESF_Immediate_Changes const &) = delete;
+  TAO_ESF_Immediate_Changes &operator= (TAO_ESF_Immediate_Changes &&) = delete;
   TAO_ESF_Immediate_Changes ();
   TAO_ESF_Immediate_Changes (COLLECTION const &collection);
 

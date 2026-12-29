@@ -22,7 +22,7 @@ class HTTP_Helper
 public:
   HTTP_Helper () = delete;
   // Convert and HTTP-date into a time_t
-  static time_t HTTP_mktime (const char *httpdate);
+  static time_t HTTP_mktime (char const *httpdate);
 
   /// Create today's date
   static char const *HTTP_date ();

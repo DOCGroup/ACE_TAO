@@ -16,6 +16,8 @@
 class Widget
 {
 public:
+  Widget &operator= (Widget const &) = delete;
+  Widget &operator= (Widget &&) = delete;
   virtual ~Widget ();
 
   /// Add a new part to the widget. The widget takes ownership of the part

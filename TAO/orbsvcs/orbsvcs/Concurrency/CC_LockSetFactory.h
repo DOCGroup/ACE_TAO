@@ -31,6 +31,8 @@ class TAO_Concurrency_Serv_Export CC_LockSetFactory
   : public POA_CosConcurrencyControl::LockSetFactory
 {
 public:
+  CC_LockSetFactory &operator = (CC_LockSetFactory const &) = delete;
+  CC_LockSetFactory &operator = (CC_LockSetFactory &&) = delete;
   CC_LockSetFactory ();
   ~CC_LockSetFactory () override;
 

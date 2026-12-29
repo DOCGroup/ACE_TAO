@@ -36,6 +36,8 @@ class TAO_Export TAO_Time_Policy_Manager
   : public ACE_Service_Object
 {
 public:
+  TAO_Time_Policy_Manager &operator= (TAO_Time_Policy_Manager const &) = delete;
+  TAO_Time_Policy_Manager &operator= (TAO_Time_Policy_Manager &&) = delete;
   TAO_Time_Policy_Manager ();
   ~TAO_Time_Policy_Manager () override;
 

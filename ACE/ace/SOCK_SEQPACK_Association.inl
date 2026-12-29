@@ -127,7 +127,7 @@ ACE_SOCK_SEQPACK_Association::send_n (void const *buf,
 }
 
 ACE_INLINE ssize_t
-ACE_SOCK_SEQPACK_Association::sendv_n (const iovec iov[],
+ACE_SOCK_SEQPACK_Association::sendv_n (iovec const iov[],
                                        int n,
                                        ACE_Time_Value const *timeout,
                                        size_t *bytes_transferred) const

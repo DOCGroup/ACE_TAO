@@ -26,7 +26,7 @@ using std::string;
 string normalizePath (string const &dir, char delim = '/', bool toLower = false);
 string getWorkingPath (char delim = '/', bool toLower = false);
 
-string deleteLeaf(const string& dir)
+string deleteLeaf(string const& dir)
 {
   string temp = dir;
   temp.resize(dir.find_last_of("/\\"));

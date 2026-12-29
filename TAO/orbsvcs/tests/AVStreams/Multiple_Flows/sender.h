@@ -24,6 +24,8 @@ using ProtocolObject_SetItor = ACE_Unbounded_Set_Iterator<TAO_AV_Protocol_Object
 class Sender_StreamEndPoint : public TAO_Client_StreamEndPoint
 {
 public:
+  Sender_StreamEndPoint &operator= (Sender_StreamEndPoint const &) = delete;
+  Sender_StreamEndPoint &operator= (Sender_StreamEndPoint &&) = delete;
   /// Create the application callback and return its handle to
   /// AVStreams for further application callbacks.
   int get_callback (char const *flowname,

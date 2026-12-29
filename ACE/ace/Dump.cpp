@@ -81,7 +81,7 @@ void
 ACE_ODB::dump_objects ()
 {
   ACE_TRACE ("ACE_ODB::dump_objects");
-  for (int i = 0; i < this->current_size_; ++i)
+  for (int i {}; i < this->current_size_; ++i)
     {
       if (this->object_table_[i].this_ != nullptr)
         // Dump the state of the object.
@@ -97,7 +97,7 @@ ACE_ODB::register_object (ACE_Dumpable const *dumper)
 {
   ACE_TRACE ("ACE_ODB::register_object");
   int i;
-  int slot = 0;
+  int slot {};
 
   for (i = 0; i < this->current_size_; ++i)
     {

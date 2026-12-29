@@ -12,7 +12,7 @@ static ACE_THR_FUNC_RETURN
 worker (void *arg)
 {
   intptr_t const iterations = reinterpret_cast<intptr_t> (arg);
-  for (intptr_t i = 0; i < iterations; ++i)
+  for (intptr_t i {}; i < iterations; ++i)
     {
       if ((i % 10) == 0
           && (ACE_Thread_Manager::instance ()->testcancel (ACE_Thread::self ()) != 0))
@@ -26,7 +26,7 @@ worker (void *arg)
 }
 
 static int const DEFAULT_THREADS = ACE_DEFAULT_THREADS;
-static const intptr_t DEFAULT_ITERATIONS = 100000;
+static intptr_t const DEFAULT_ITERATIONS = 100000;
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])

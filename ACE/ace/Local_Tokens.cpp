@@ -680,7 +680,7 @@ ACE_Mutex_Token::is_waiting_for (ACE_TCHAR const *id)
   // Step through each waiter looking for <id>.
   ACE_TPQ_Iterator iterator (waiters_);
   iterator.advance ();
-  for (ACE_TPQ_Entry *temp = nullptr;
+  for (ACE_TPQ_Entry *temp {};
        iterator.next (temp) != 0;
        iterator.advance ())
     {
@@ -1005,7 +1005,7 @@ ACE_RW_Token::notify_new_owner (ACE_TPQ_Entry *old_owner)
       // writer, so notify all waiting readers up to the first writer.
       // call back all reader owners.
       ACE_TPQ_Iterator iterator (waiters_);
-      for (ACE_TPQ_Entry *temp = nullptr;
+      for (ACE_TPQ_Entry *temp {};
            iterator.next (temp) != 0;
            iterator.advance ())
         {
@@ -1031,7 +1031,7 @@ ACE_RW_Token::owners (OWNER_STACK &stack,
       return 0;
     }
 
-  int id_is_owner = 0;
+  int id_is_owner {};
 
   // The first waiter is a writer, so there is only one owner.
   if (this->owner ()->proxy ()->type () == WRITER)
@@ -1050,7 +1050,7 @@ ACE_RW_Token::owners (OWNER_STACK &stack,
   else
     {
       ACE_TPQ_Iterator iterator (waiters_);
-      for (ACE_TPQ_Entry *temp = nullptr;
+      for (ACE_TPQ_Entry *temp {};
            iterator.next (temp) != 0;
            iterator.advance ())
         {
@@ -1085,7 +1085,7 @@ ACE_RW_Token::is_waiting_for (ACE_TCHAR const *id)
   // Step through each waiter looking for <id>.
   ACE_TPQ_Iterator iterator (waiters_);
   iterator.advance ();
-  for (ACE_TPQ_Entry *temp = nullptr;
+  for (ACE_TPQ_Entry *temp {};
        iterator.next (temp) != 0;
        iterator.advance ())
     {
@@ -1117,7 +1117,7 @@ ACE_RW_Token::is_owner (ACE_TCHAR const *id)
   // Readers own us.
   // Step through each owning reader looking for <id>.
   ACE_TPQ_Iterator iterator (waiters_);
-  for (ACE_TPQ_Entry *temp = nullptr;
+  for (ACE_TPQ_Entry *temp {};
        iterator.next (temp) != 0;
        iterator.advance ())
     {

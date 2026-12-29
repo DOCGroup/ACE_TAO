@@ -55,12 +55,14 @@ private:
 
 namespace
 {
-  const ACE_TCHAR* iorFileName = ACE_TEXT("SimpleNamingService.ior");
+  ACE_TCHAR const* iorFileName = ACE_TEXT("SimpleNamingService.ior");
 }
 
 class SimpleNamingService_i : public virtual POA_SimpleNamingService
 {
 public:
+  SimpleNamingService_i &operator= (SimpleNamingService_i const &) = delete;
+  SimpleNamingService_i &operator= (SimpleNamingService_i &&) = delete;
   //FUZZ: disable check_for_lack_ACE_OS
   void bind (CORBA::Object_ptr obj) override
   {

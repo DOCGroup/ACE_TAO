@@ -37,7 +37,7 @@ public:
   RecordValueType const &
   lookup (RecordIdType const &ri) const
   {
-    typename Map_::const_iterator i = map_.find (ri);
+    typename Map_::const_iterator const i = map_.find (ri);
 
     if (i != map_.end ())
       {

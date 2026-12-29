@@ -1,7 +1,7 @@
 #include "testC.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://server.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://server.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -56,7 +56,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ArrayOfString_var the_strings;
       server->get_strings (the_strings.out ());
 
-      for(CORBA::ULong i = 0; i < 15; ++i)
+      for(CORBA::ULong i {}; i < 15; ++i)
         {
           ACE_DEBUG ((LM_DEBUG, "%C\n", the_strings[i].in ()));
         }

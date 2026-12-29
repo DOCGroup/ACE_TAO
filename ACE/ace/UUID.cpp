@@ -277,7 +277,7 @@ namespace ACE_Utils
     this->uuid_.clock_seq_hi_and_reserved_ = static_cast<u_char> (clock_seq_hi_and_reserved);
     this->uuid_.clock_seq_low_ = static_cast<u_char> (clock_seq_low);
 
-    for (size_t i = 0; i < UUID_Node::NODE_ID_SIZE; ++ i)
+    for (size_t i {}; i < UUID_Node::NODE_ID_SIZE; ++ i)
       {
         this->uuid_.node_.node_ID ()[i] = static_cast <u_char> (node[i]);
       }
@@ -385,8 +385,8 @@ namespace ACE_Utils
   UUID_Generator::
   generate_UUID (UUID& uuid, ACE_UINT16 version, u_char variant)
   {
-    UUID_Time timestamp = 0;
-    ACE_UINT16 clock_sequence = 0;
+    UUID_Time timestamp {};
+    ACE_UINT16 clock_sequence {};
 
     this->get_timestamp_and_clocksequence (timestamp,
                                            clock_sequence);
@@ -410,7 +410,7 @@ namespace ACE_Utils
 
     if (variant == 0xc0)
       {
-        ACE_Thread_ID thread_id;
+        ACE_Thread_ID const thread_id;
         char buf [BUFSIZ];
         thread_id.to_string (buf, BUFSIZ);
         uuid.thr_id (buf);

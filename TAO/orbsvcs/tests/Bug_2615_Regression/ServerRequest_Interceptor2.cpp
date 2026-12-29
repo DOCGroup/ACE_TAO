@@ -65,7 +65,7 @@ ServerRequest_Interceptor2::receive_request (
       // No group version context
       has_ft_request_sc_ = false;
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       throw;
     }

@@ -34,7 +34,7 @@ int connection::connect(char *hostname_opt_port, int tcp_nodelay, int sockbufsiz
 
   // turn off weird ack things
   if(tcp_nodelay) {
-    struct protoent *p = ACE_OS::getprotobyname ("tcp");
+    struct protoent * const p = ACE_OS::getprotobyname ("tcp");
     int one = 1;
 
     if (p && stream_.set_option (p->p_proto,

@@ -49,7 +49,7 @@ TAO_PG::override_properties (PortableGroup::Properties const & overrides, Portab
     {
       PortableGroup::Property const & override = overrides[i];
 
-      CORBA::ULong j = 0;
+      CORBA::ULong j {};
       for ( ; j < old_length; ++j)
         if (properties[j].nam == override.nam)
           {

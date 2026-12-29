@@ -6,10 +6,10 @@
 static FILE *output_file {};
 // File handle of the file into which received data is written.
 
-static const ACE_TCHAR *output_file_name = ACE_TEXT ("output");
+static ACE_TCHAR const *output_file_name = ACE_TEXT ("output");
 // File name of the file into which received data is written.
 
-static const ACE_TCHAR *stats_file_name = ACE_TEXT ("Stats.dat");
+static ACE_TCHAR const *stats_file_name = ACE_TEXT ("Stats.dat");
 
 int stats [1000010];
 long stats_index = 0;
@@ -70,7 +70,7 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
 }
 
 void
-Receiver_Callback::dump_samples (const char* file)
+Receiver_Callback::dump_samples (char const* file)
 {
   ACE_DEBUG ((LM_DEBUG,
               "Dumping Stats.....\n"));

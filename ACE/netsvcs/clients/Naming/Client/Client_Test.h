@@ -26,38 +26,38 @@ public:
   /// Prints the available name options.
   void list_options ();
 
-  int bind (const char *key,
-            const char *value,
-            const char *type = "");
+  int bind (char const *key,
+            char const *value,
+            char const *type = "");
   // Bind a key to a value
 
-  int unbind (const char *key);
+  int unbind (char const *key);
   // Unbind a name binding
 
-  int rebind (const char *key,
-              const char *value,
-              const char *type = "");
+  int rebind (char const *key,
+              char const *value,
+              char const *type = "");
   // Rebind a name binding
 
-  int find (const char *key);
+  int find (char const *key);
   // Find the value associated with a key
 
-  int list_names (const char *pattern);
+  int list_names (char const *pattern);
   // Find all names that match pattern
 
-  int list_values (const char *pattern);
+  int list_values (char const *pattern);
   // Find all values that match pattern
 
-  int list_types (const char *pattern);
+  int list_types (char const *pattern);
   // Find all types that match pattern
 
-  int list_name_entries (const char *pattern);
+  int list_name_entries (char const *pattern);
   // Find all names that match pattern
 
-  int list_value_entries (const char *pattern);
+  int list_value_entries (char const *pattern);
   // Find all values that match pattern
 
-  int list_type_entries (const char *pattern);
+  int list_type_entries (char const *pattern);
   // Find all types that match pattern
 
 private:
@@ -75,7 +75,7 @@ private:
   int set_node_local ();
   // Set options to use NODE_LOCAL naming context
 
-  int set_host (const char *hostname, int port);
+  int set_host (char const *hostname, int port);
   // Set options to use NET_LOCAL naming context specifying host name
   // and port number
 };

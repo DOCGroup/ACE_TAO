@@ -35,7 +35,7 @@ class Test_Window : public Fl_Gl_Window
 {
 public:
   Test_Window (int x, int y, int w, int h,
-               const char * l = nullptr);
+               char const * l = nullptr);
 
   int sides () const;
   void sides (int s);
@@ -50,7 +50,7 @@ private:
 
 Test_Window::Test_Window (int x, int y,
                       int w, int h,
-                      const char* l)
+                      char const* l)
   :  Fl_Gl_Window (x, y, w, h, l),
      sides_ (3)
 {
@@ -163,7 +163,7 @@ Connection_Handler::open (void*)
       ACE_INET_Addr from;
 
       this->peer ().get_remote_addr (from);
-      const int bufsiz = 128;
+      int const bufsiz = 128;
       ACE_TCHAR buf[bufsiz];
 
       from.addr_to_string (buf, bufsiz, 0);
@@ -250,7 +250,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
 
   acceptor.acceptor ().get_local_addr (address);
 
-  const int bufsiz = 128;
+  int const bufsiz = 128;
   ACE_TCHAR buf[bufsiz];
 
   address.addr_to_string (buf, bufsiz, 0);

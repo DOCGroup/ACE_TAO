@@ -39,7 +39,7 @@ int
 run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Bug_3673_Regression_Test"));
-  int result = 0;
+  int result {};
 
   bool caught_excep = false;
   try

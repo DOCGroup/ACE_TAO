@@ -25,7 +25,7 @@ public:
     char buf[BUFSIZ];
     ACE_OS::sprintf (buf, "%2f", value_in);
     return this->inherited::rebind (name_in,
-                                    (const char *)buf,
+                                    (char const *)buf,
                                     type_in);
   }
 
@@ -36,7 +36,7 @@ public:
     char buf[BUFSIZ];
     ACE_OS::sprintf (buf, "%d", value_in );
     return this->inherited::rebind (name_in,
-                                    (const char *)buf,
+                                    (char const *)buf,
                                     type_in);
   }
   // Listing 1

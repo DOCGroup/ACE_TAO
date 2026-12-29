@@ -26,7 +26,7 @@ static int
 parse_args (int argc, ACE_TCHAR **argv)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("b:d:i:k:p:t:x"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -86,6 +86,9 @@ parse_args (int argc, ACE_TCHAR **argv)
 class Client
 {
 public:
+  Client (Client const &) = default;
+  Client &operator= (Client const &) = delete;
+  Client &operator= (Client &&) = delete;
   Client (test_ptr test,
           CORBA::ORB_ptr orb,
           RTCORBA::Current_ptr current,

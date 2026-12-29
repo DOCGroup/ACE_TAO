@@ -68,7 +68,7 @@ Event_Handler::~Event_Handler ()
 void
 test ()
 {
-  int result = 0;
+  int result {};
   int i = 0;
 
   ACE_Reactor reactor (new ACE_WFMO_Reactor, true);

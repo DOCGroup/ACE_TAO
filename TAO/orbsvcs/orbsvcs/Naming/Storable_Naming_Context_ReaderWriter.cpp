@@ -110,11 +110,11 @@ TAO_Storable_Naming_Context_ReaderWriter::write (TAO_Storable_Naming_Context & c
       }
     record.ref(name);
 
-    const char *myid = (*it).ext_id_.id();
+    char const *myid = (*it).ext_id_.id();
     ACE_CString id(myid);
     record.id(id);
 
-    const char *mykind = (*it).ext_id_.kind();
+    char const *mykind = (*it).ext_id_.kind();
     ACE_CString kind(mykind);
     record.kind(kind);
 
@@ -258,7 +258,7 @@ void
 TAO_Storable_Naming_Context_ReaderWriter::read_global (TAO_NS_Persistence_Global
                                                        & global)
 {
-  unsigned int counter = 0;
+  unsigned int counter {};
 
   stream_.rewind();
   // We expect an exception to be thrown with EOF state if the file is empty.

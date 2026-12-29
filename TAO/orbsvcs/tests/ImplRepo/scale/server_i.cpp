@@ -36,7 +36,7 @@ public:
 };
 
 // The server name of the Aiprlane Server
-static const char DEFAULT_SERVER_NAME[] = "TestObject";
+static char const DEFAULT_SERVER_NAME[] = "TestObject";
 
 Server_i::Server_i ()
 : server_name_(DEFAULT_SERVER_NAME)

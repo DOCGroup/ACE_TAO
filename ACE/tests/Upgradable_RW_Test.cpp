@@ -343,7 +343,7 @@ int
 run_main (int argc, ACE_TCHAR *argv[])
 {
   ACE_START_TEST (ACE_TEXT ("Upgradable_RW_Test"));
-  int status = 0;
+  int status {};
 
 #if defined (ACE_HAS_THREADS)
   parse_args (argc, argv);
@@ -372,7 +372,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_NEW_RETURN (reader_tasks,
                   Reader_Task *[n_readers],
                   -1);
-  u_int i = 0;
+  u_int i {};
 
   for (i = 0;
        i < n_readers;

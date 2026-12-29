@@ -234,7 +234,7 @@ Echo_Server_Request_Interceptor::send_reply (PortableInterceptor::ServerRequestI
     {
       Dynamic::ParameterList_var paramlist = ri->arguments ();
 
-      CORBA::Long param1, param2, result = 0;
+      CORBA::Long param1 {}, param2 {}, result {};
       CORBA::ULong i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i++].argument >>= param1;

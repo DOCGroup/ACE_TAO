@@ -77,7 +77,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_TCHAR *ns2ref = 0;
 
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("b:d:o:p:q:"));
-  int c;
+  int c {};
   int i;
 
   while ((c = get_opts ()) != -1)
@@ -131,8 +131,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           -1);
       }
 
-  CosNaming::NamingContext_var root_context_1;
-  CosNaming::NamingContext_var root_context_2;
+  CosNaming::NamingContext_var root_context_1 {};
+  CosNaming::NamingContext_var root_context_2 {};
 
   try
     {
@@ -179,7 +179,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
     // Bind one context level under root.
-    CosNaming::Name level1;
+    CosNaming::Name level1 {};
     level1.length (1);
     level1[0].id = CORBA::string_dup ("level1_context");
     CosNaming::NamingContext_var level1_context;
@@ -212,7 +212,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     for (i=0; i<c_depth; i++)
     {
       // Bind level1 context under root.
-      CosNaming::Name deep;
+      CosNaming::Name deep {};
       deep.length (1);
       char deep_name[16];
       ACE_OS::sprintf(deep_name, "deep_%d", i);
@@ -222,7 +222,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       next_context = deep_context;
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (ACE_TEXT ("Unable to create deep context"));
     return -1;
@@ -234,7 +234,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     for (i=0; i<c_breath; i++)
     {
       // Bind all level of context under root.
-      CosNaming::Name wide;
+      CosNaming::Name wide {};
       wide.length (1);
       char wide_name[16];
       ACE_OS::sprintf(wide_name, "wide_%d", i);
@@ -243,7 +243,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       wide_context = root_context_1->bind_new_context (wide);
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (ACE_TEXT ("Unable to create wide context"));
     return -1;
@@ -253,7 +253,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
     // Remove the second to last object from the Naming Context
-    CosNaming::Name wide1;
+    CosNaming::Name wide1 {};
     wide1.length (2);
     wide1[0].id = CORBA::string_dup ("level1_context");
     char wide_name[16];
@@ -262,7 +262,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     root_context_1->unbind (wide1);
 
     // Remove the second to last context from the wide root Naming Context
-    CosNaming::Name wide2;
+    CosNaming::Name wide2 {};
     wide2.length (1);
     ACE_OS::sprintf(wide_name, "wide_%d", c_breath-2);
     wide2[0].id = CORBA::string_dup (wide_name);
@@ -280,7 +280,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     root_context_1->unbind (wide2);
 
     // Remove the last context from the deep Naming Context
-    CosNaming::Name deep;
+    CosNaming::Name deep {};
     deep.length (c_depth);
     char deep_name[16];
     for (i=0; i<c_depth; i++)
@@ -299,7 +299,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     result_object->destroy();
     root_context_1->unbind (deep);
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (ACE_TEXT ("Unable to delete objects"));
     return -1;
@@ -310,7 +310,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
     // Access the last object from the Naming Context
-    CosNaming::Name wide;
+    CosNaming::Name wide {};
     wide.length (2);
     wide[0].id = CORBA::string_dup ("level1_context");
     char wide_name[16];
@@ -335,7 +335,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
     // Access the deleted second to last object from the Naming Context
-    CosNaming::Name wide;
+    CosNaming::Name wide {};
     wide.length (2);
     wide[0].id = CORBA::string_dup ("level1_context");
     char wide_name[16];
@@ -355,7 +355,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
     // Access the last context from the wide Naming Context
-    CosNaming::Name wide;
+    CosNaming::Name wide {};
     wide.length (1);
     char wide_name[16];
     ACE_OS::sprintf(wide_name, "wide_%d", c_breath-1);
@@ -380,7 +380,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
     // Access the deleted second to last object from the Naming Context
-    CosNaming::Name wide;
+    CosNaming::Name wide {};
     wide.length (2);
     char wide_name[16];
     ACE_OS::sprintf(wide_name, "wide_%d", c_breath-2);
@@ -399,7 +399,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
   {
     // Access the deleted last context from the deep Naming Context
-    CosNaming::Name deep;
+    CosNaming::Name deep {};
     deep.length (c_depth);
     char deep_name[16];
     for (i=0; i<c_depth; i++)
@@ -421,7 +421,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
   {
     // Access the second to last object from the Naming Context
-    CosNaming::Name deep;
+    CosNaming::Name deep {};
     deep.length (c_depth-1);
     char deep_name[16];
     for (i=0; i<c_depth-1; i++)
@@ -451,7 +451,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
     // Bind one context level under root.
-    CosNaming::Name level1;
+    CosNaming::Name level1 {};
     level1.length (1);
     level1[0].id = CORBA::string_dup ("perf_context");
     CosNaming::NamingContext_var perf_context;

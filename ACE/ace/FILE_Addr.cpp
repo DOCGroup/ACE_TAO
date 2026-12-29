@@ -1,4 +1,5 @@
 #include "ace/FILE_Addr.h"
+#include <iterator>
 #include <memory>
 #include "ace/Lib_Find.h"
 #include "ace/Log_Category.h"
@@ -15,7 +16,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE_ALLOC_HOOK_DEFINE(ACE_FILE_Addr)
 
 ACE_FILE_Addr::ACE_FILE_Addr ()
-  : ACE_Addr (AF_FILE, sizeof this->filename_ / sizeof (ACE_TCHAR))
+  : ACE_Addr (AF_FILE, std::size (this->filename_))
 {
   this->filename_[0] = '\0';
 }

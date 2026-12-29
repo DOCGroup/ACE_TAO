@@ -14,7 +14,7 @@
 class Client_Task : public ACE_Task_Base
 {
 public:
-  Client_Task (const ACE_TCHAR *input,
+  Client_Task (ACE_TCHAR const *input,
                CORBA::ORB_ptr corb,
                ACE_Thread_Manager *thr_mgr);
   Client_Task (Client_Task const &) = delete;
@@ -28,7 +28,7 @@ public:
   void run_test (Test_Interceptors::Visual_ptr server);
 
 private:
-  const ACE_TCHAR *input_;
+  ACE_TCHAR const *input_;
 
   CORBA::ORB_var corb_;
 };

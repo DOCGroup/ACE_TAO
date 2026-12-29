@@ -45,11 +45,11 @@ protected:
 
   // = NotifyPublish method
   void offer_change (
-        const CosNotification::EventTypeSeq & added,
-        const CosNotification::EventTypeSeq & removed) override;
+        CosNotification::EventTypeSeq const & added,
+        CosNotification::EventTypeSeq const & removed) override;
 
   // = StructuredPushSupplier methods
-  void push (const CORBA::Any &event) override;
+  void push (CORBA::Any const &event) override;
 
 
   void disconnect_push_consumer () override;

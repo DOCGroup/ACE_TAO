@@ -34,6 +34,8 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 class MT_Server
 {
 public:
+  MT_Server &operator= (MT_Server const &) = delete;
+  MT_Server &operator= (MT_Server &&) = delete;
   MT_Server ();
   ~MT_Server ();
 

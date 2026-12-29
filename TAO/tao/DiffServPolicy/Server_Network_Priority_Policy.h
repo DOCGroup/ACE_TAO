@@ -38,6 +38,8 @@ class TAO_DiffServPolicy_Export TAO_Server_Network_Priority_Policy
     public ::CORBA::LocalObject
 {
 public:
+  TAO_Server_Network_Priority_Policy &operator= (TAO_Server_Network_Priority_Policy const &) = delete;
+  TAO_Server_Network_Priority_Policy &operator= (TAO_Server_Network_Priority_Policy &&) = delete;
   TAO_Server_Network_Priority_Policy () = default;
 
   TAO_Server_Network_Priority_Policy (

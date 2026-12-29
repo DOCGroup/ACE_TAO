@@ -31,6 +31,8 @@
 class Test_Client_Module_Export Test_Client_Module : public ACE_Task_Base
 {
 public:
+  Test_Client_Module &operator= (Test_Client_Module const &) = delete;
+  Test_Client_Module &operator= (Test_Client_Module &&) = delete;
   /// Initializes object when dynamic linking occurs.
   int init (int argc, ACE_TCHAR *argv[]) override;
 

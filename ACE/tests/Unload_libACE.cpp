@@ -140,7 +140,7 @@ main (int, char **)
 
           strcpy (buf, ace_root);
           strcat (buf, "/lib/");
-          const char *subdir_env = getenv ("ACE_EXE_SUB_DIR");
+          char const *subdir_env = getenv ("ACE_EXE_SUB_DIR");
           if (subdir_env)
             {
               strcat (buf, subdir_env);

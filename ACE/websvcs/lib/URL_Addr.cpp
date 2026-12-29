@@ -54,13 +54,13 @@ ACE_URL_Addr::~ACE_URL_Addr ()
 }
 
 int
-ACE_URL_Addr::set (const ACE_URL_Addr& address)
+ACE_URL_Addr::set (ACE_URL_Addr const& address)
 {
   return this->ACE_URL_Addr::string_to_addr (address.url_);
 }
 
 int
-ACE_URL_Addr::string_to_addr (const ACE_TCHAR *address)
+ACE_URL_Addr::string_to_addr (ACE_TCHAR const *address)
 {
   if (this->url_ != 0)
     ACE_OS::free (this->url_);
@@ -91,7 +91,7 @@ ACE_URL_Addr::accept (ACE_URL_Addr_Visitor* visitor)
 
 // The factory method to create URL addresses.
 ACE_URL_Addr*
-ACE_URL_Addr::create_address (const ACE_TCHAR *url)
+ACE_URL_Addr::create_address (ACE_TCHAR const *url)
 {
   ACE_URL_Addr* addr = 0;
   if (ACE_OS::strncasecmp (http, url, http_size) == 0)
@@ -120,7 +120,7 @@ ACE_URL_Addr::create_address (const ACE_TCHAR *url)
 }
 
 bool
-ACE_URL_Addr::known_scheme (const ACE_TCHAR *url)
+ACE_URL_Addr::known_scheme (ACE_TCHAR const *url)
 {
   if (ACE_OS::strncasecmp (http, url, http_size) == 0)
     {
@@ -220,9 +220,9 @@ ACE_HTTP_Addr::ACE_HTTP_Addr ()
 {
 }
 
-ACE_HTTP_Addr::ACE_HTTP_Addr (const ACE_TCHAR *host_name,
-                              const ACE_TCHAR *path,
-                              const ACE_TCHAR *query,
+ACE_HTTP_Addr::ACE_HTTP_Addr (ACE_TCHAR const *host_name,
+                              ACE_TCHAR const *path,
+                              ACE_TCHAR const *query,
                               u_short port)
   :  hostname_ (nullptr),
      port_number_ (0),
@@ -232,7 +232,7 @@ ACE_HTTP_Addr::ACE_HTTP_Addr (const ACE_TCHAR *host_name,
   this->set (host_name, path, query, port);
 }
 
-ACE_HTTP_Addr::ACE_HTTP_Addr (const ACE_HTTP_Addr &addr)
+ACE_HTTP_Addr::ACE_HTTP_Addr (ACE_HTTP_Addr const &addr)
   :  ACE_URL_Addr (),
      hostname_ (nullptr),
      port_number_ (0),
@@ -251,9 +251,9 @@ ACE_HTTP_Addr::~ACE_HTTP_Addr ()
 }
 
 int
-ACE_HTTP_Addr::set (const ACE_TCHAR *host_name,
-                    const ACE_TCHAR *path,
-                    const ACE_TCHAR *query,
+ACE_HTTP_Addr::set (ACE_TCHAR const *host_name,
+                    ACE_TCHAR const *path,
+                    ACE_TCHAR const *query,
                     u_short port)
 {
   if (host_name == nullptr || path == nullptr)
@@ -270,7 +270,7 @@ ACE_HTTP_Addr::set (const ACE_TCHAR *host_name,
   else
     this->query_ = 0;
 
-  size_t size = this->url_size (1);
+  size_t const size = this->url_size (1);
 
   ACE_TCHAR *buffer;
   ACE_ALLOCATOR_RETURN (buffer,
@@ -285,7 +285,7 @@ ACE_HTTP_Addr::set (const ACE_TCHAR *host_name,
 }
 
 int
-ACE_HTTP_Addr::set (const ACE_HTTP_Addr &addr)
+ACE_HTTP_Addr::set (ACE_HTTP_Addr const &addr)
 {
   if (this->ACE_URL_Addr::set (addr) != 0)
   {
@@ -355,10 +355,10 @@ ACE_HTTP_Addr::url_size (int flags) const
 }
 
 inline int
-path_copy (const ACE_TCHAR *begin,
-           const ACE_TCHAR * /* end */,
+path_copy (ACE_TCHAR const *begin,
+           ACE_TCHAR const * /* end */,
            ACE_TCHAR *& target,
-           const ACE_TCHAR *src)
+           ACE_TCHAR const *src)
 {
   // Copy one character at a time, if we find a /../ we go back to the
   // previous '/'
@@ -397,7 +397,7 @@ path_copy (const ACE_TCHAR *begin,
 }
 
 ACE_URL_Addr*
-ACE_HTTP_Addr::create_relative_address (const ACE_TCHAR *url) const
+ACE_HTTP_Addr::create_relative_address (ACE_TCHAR const *url) const
 {
   if (ACE_URL_Addr::known_scheme (url))
   {
@@ -415,7 +415,7 @@ ACE_HTTP_Addr::create_relative_address (const ACE_TCHAR *url) const
     }
   else
     {
-      const ACE_TCHAR *path = this->get_path ();
+      ACE_TCHAR const *path = this->get_path ();
       ACE_TCHAR *buf;
       size_t const n = ACE_OS::strlen (url) + ACE_OS::strlen (path) + 2;
       ACE_NEW_RETURN (buf,
@@ -493,7 +493,7 @@ ACE_HTTP_Addr::create_relative_address (const ACE_TCHAR *url) const
 }
 
 int
-ACE_HTTP_Addr::string_to_addr (const ACE_TCHAR *address)
+ACE_HTTP_Addr::string_to_addr (ACE_TCHAR const *address)
 {
   if (address == nullptr)
   {
@@ -516,7 +516,7 @@ ACE_HTTP_Addr::string_to_addr (const ACE_TCHAR *address)
     return -1;
   }
 
-  const ACE_TCHAR *string = address;
+  ACE_TCHAR const *string = address;
   string += http_size;
   string += 2; // == strlen ("//");
 
@@ -616,10 +616,10 @@ ACE_FTP_Addr::ACE_FTP_Addr ()
 {
 }
 
-ACE_FTP_Addr::ACE_FTP_Addr (const ACE_TCHAR *host_name,
-                            const ACE_TCHAR *path,
-                            const ACE_TCHAR *user,
-                            const ACE_TCHAR *password)
+ACE_FTP_Addr::ACE_FTP_Addr (ACE_TCHAR const *host_name,
+                            ACE_TCHAR const *path,
+                            ACE_TCHAR const *user,
+                            ACE_TCHAR const *password)
   :  user_ (nullptr),
      password_ (nullptr),
      hostname_ (nullptr),
@@ -628,7 +628,7 @@ ACE_FTP_Addr::ACE_FTP_Addr (const ACE_TCHAR *host_name,
   this->set (host_name, path, user, password);
 }
 
-ACE_FTP_Addr::ACE_FTP_Addr (const ACE_FTP_Addr& addr)
+ACE_FTP_Addr::ACE_FTP_Addr (ACE_FTP_Addr const& addr)
   :  ACE_URL_Addr (),
      user_ (nullptr),
      password_ (nullptr),
@@ -644,10 +644,10 @@ ACE_FTP_Addr::~ACE_FTP_Addr ()
 }
 
 int
-ACE_FTP_Addr::set (const ACE_TCHAR *host_name,
-                   const ACE_TCHAR *path,
-                   const ACE_TCHAR *user,
-                   const ACE_TCHAR *password)
+ACE_FTP_Addr::set (ACE_TCHAR const *host_name,
+                   ACE_TCHAR const *path,
+                   ACE_TCHAR const *user,
+                   ACE_TCHAR const *password)
 {
   if (host_name == nullptr || path == nullptr)
   {
@@ -680,7 +680,7 @@ ACE_FTP_Addr::set (const ACE_TCHAR *host_name,
 }
 
 int
-ACE_FTP_Addr::set (const ACE_FTP_Addr& addr)
+ACE_FTP_Addr::set (ACE_FTP_Addr const& addr)
 {
   if (this->ACE_URL_Addr::set (addr) != 0)
   {
@@ -792,7 +792,7 @@ ACE_FTP_Addr::addr_to_string (ACE_TCHAR *buffer,
 }
 
 int
-ACE_FTP_Addr::string_to_addr (const ACE_TCHAR *address)
+ACE_FTP_Addr::string_to_addr (ACE_TCHAR const *address)
 {
   if (address == nullptr)
   {
@@ -812,7 +812,7 @@ ACE_FTP_Addr::string_to_addr (const ACE_TCHAR *address)
   // Save the original URL....
   this->ACE_URL_Addr::string_to_addr (address);
 
-  const ACE_TCHAR *string = address;
+  ACE_TCHAR const *string = address;
   string += ftp_size;
   string += 2; // == strlen ("//");
 
@@ -869,9 +869,9 @@ ACE_Mailto_Addr::ACE_Mailto_Addr ()
 {
 }
 
-ACE_Mailto_Addr::ACE_Mailto_Addr (const ACE_TCHAR *user,
-                                  const ACE_TCHAR *hostname,
-                                  const ACE_TCHAR *headers)
+ACE_Mailto_Addr::ACE_Mailto_Addr (ACE_TCHAR const *user,
+                                  ACE_TCHAR const *hostname,
+                                  ACE_TCHAR const *headers)
   :  user_ (nullptr),
      hostname_ (nullptr),
      headers_ (nullptr)
@@ -879,7 +879,7 @@ ACE_Mailto_Addr::ACE_Mailto_Addr (const ACE_TCHAR *user,
   this->set (user, hostname, headers);
 }
 
-ACE_Mailto_Addr::ACE_Mailto_Addr (const ACE_Mailto_Addr &addr)
+ACE_Mailto_Addr::ACE_Mailto_Addr (ACE_Mailto_Addr const &addr)
   :  ACE_URL_Addr (addr),
      user_ (nullptr),
      hostname_ (nullptr),
@@ -894,9 +894,9 @@ ACE_Mailto_Addr::~ACE_Mailto_Addr ()
 }
 
 int
-ACE_Mailto_Addr::set (const ACE_TCHAR *user,
-                      const ACE_TCHAR *hostname,
-                      const ACE_TCHAR *headers)
+ACE_Mailto_Addr::set (ACE_TCHAR const *user,
+                      ACE_TCHAR const *hostname,
+                      ACE_TCHAR const *headers)
 {
   if (user == nullptr || hostname == nullptr)
   {
@@ -923,7 +923,7 @@ ACE_Mailto_Addr::set (const ACE_TCHAR *user,
 }
 
 int
-ACE_Mailto_Addr::set (const ACE_Mailto_Addr &addr)
+ACE_Mailto_Addr::set (ACE_Mailto_Addr const &addr)
 {
   if (this->ACE_URL_Addr::set (addr) != 0)
   {
@@ -997,7 +997,7 @@ ACE_Mailto_Addr::addr_to_string (ACE_TCHAR *buffer,
 }
 
 int
-ACE_Mailto_Addr::string_to_addr (const ACE_TCHAR *address)
+ACE_Mailto_Addr::string_to_addr (ACE_TCHAR const *address)
 {
   if (ACE_OS::strncasecmp (mailto, address, mailto_size) != 0)
   {
@@ -1015,7 +1015,7 @@ ACE_Mailto_Addr::string_to_addr (const ACE_TCHAR *address)
     return -1;
   }
 
-  const ACE_TCHAR *string = address;
+  ACE_TCHAR const *string = address;
   string += mailto_size;
 
   // Make a copy of the string to manipulate it.

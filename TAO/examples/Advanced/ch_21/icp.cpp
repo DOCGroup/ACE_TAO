@@ -36,11 +36,11 @@ using StateMap = map<unsigned long, DeviceState>;
 
 //----------------------------------------------------------------
 
-const size_t MAXSTR = 32;       // Max len of string including NUL
+size_t const MAXSTR = 32;       // Max len of string including NUL
 
-const short MIN_TEMP = 40;      // 40 F ==  4.44 C
-const short MAX_TEMP = 90;      // 90 F == 32.22 C
-const short DFLT_TEMP = 68;     // 68 F == 20.00 C
+short const MIN_TEMP = 40;      // 40 F ==  4.44 C
+short const MAX_TEMP = 90;      // 90 F == 32.22 C
+short const DFLT_TEMP = 68;     // 68 F == 20.00 C
 
 static StateMap dstate;         // Map of known devices
 
@@ -150,7 +150,7 @@ vary_temp (long temp)
 class ThermostatInSameRoom {
 public:
             ThermostatInSameRoom(
-                const StateMap::iterator & pos
+                StateMap::iterator const & pos
             ) : m_pos(pos) {}
     bool    operator()(
                 pair<unsigned long const, DeviceState> & p) const
@@ -162,7 +162,7 @@ public:
                 );
             }
 private:
-    const StateMap::iterator & m_pos;
+    StateMap::iterator const & m_pos;
 };
 
 // actual_temp() is a helper function to determine the actual
@@ -180,7 +180,7 @@ private:
 
 static
 long
-actual_temp(const StateMap::iterator & pos)
+actual_temp(StateMap::iterator const & pos)
 {
     long sum {};
     long count {};

@@ -6,7 +6,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/Argv_Type_Converter.h"
 
-const ACE_TCHAR *ior = 0;
+ACE_TCHAR const *ior = 0;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

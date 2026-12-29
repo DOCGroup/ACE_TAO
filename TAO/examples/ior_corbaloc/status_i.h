@@ -15,7 +15,7 @@ public:
 
   CORBA::Boolean print_status () override;
 
-  void set_name (const char *name) { server_name_ = name; }
+  void set_name (char const *name) { server_name_ = name; }
 
 private:
   ACE_CString server_name_;

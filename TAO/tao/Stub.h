@@ -193,7 +193,7 @@ public:
    * the newly set forward target.
    */
   void add_forward_profiles (TAO_MProfile const &mprofiles,
-                             const CORBA::Boolean permanent_forward = false);
+                             CORBA::Boolean const permanent_forward = false);
 
   /**
    * THREAD SAFE

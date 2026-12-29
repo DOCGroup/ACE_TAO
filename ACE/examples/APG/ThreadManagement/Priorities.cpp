@@ -73,7 +73,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   lp_handler.activate (THR_NEW_LWP | THR_JOINABLE,
                        1, 1, ACE_THR_PRI_OTHER_DEF);
 
-  ACE_Message_Block mb;
+  ACE_Message_Block const mb;
   for (int i = 0; i < 100; ++i)
     {
       ACE_Message_Block *mb_hp, *mb_lp;

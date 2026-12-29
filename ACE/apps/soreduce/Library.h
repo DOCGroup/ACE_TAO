@@ -103,7 +103,7 @@ protected:
 class Library
 {
 public:
-  Library (const ACE_TCHAR *name = nullptr );
+  Library (ACE_TCHAR const *name = nullptr );
   /// Constructor is responsible for loading all of the modules related to the
   /// library
   ~Library ();
@@ -125,7 +125,7 @@ public:
   void write_export_list ( int );
 
   // set the path to find the .so files
-  void set_path (const ACE_TCHAR *p );
+  void set_path (ACE_TCHAR const *p );
 
   /// Loads the object modules from the library path.
   void load_modules();

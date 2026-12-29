@@ -26,13 +26,13 @@ public:
   // = Hook methods inherited from the <ACE_Event_Handler>.
   ACE_HANDLE get_handle () const override;
   int handle_input (ACE_HANDLE handle) override;
-  int handle_timeout (const ACE_Time_Value & tv,
-                      const void *arg = 0) override;
+  int handle_timeout (ACE_Time_Value const & tv,
+                      void const *arg = 0) override;
   int handle_close (ACE_HANDLE handle,
                     ACE_Reactor_Mask close_mask) override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  int send (const char *buf, size_t len, ACE_INET_Addr const &);
+  int send (char const *buf, size_t len, ACE_INET_Addr const &);
   // Send the <buf> to the peer.
   //FUZZ: enable check_for_lack_ACE_OS
 
@@ -43,7 +43,7 @@ private:
 };
 
 int
-Dgram_Endpoint::send (const char *buf,
+Dgram_Endpoint::send (char const *buf,
                       size_t len,
                       ACE_INET_Addr const &addr)
 {
@@ -95,8 +95,8 @@ Dgram_Endpoint::handle_input (ACE_HANDLE)
 }
 
 int
-Dgram_Endpoint::handle_timeout (const ACE_Time_Value &,
-                                const void *)
+Dgram_Endpoint::handle_timeout (ACE_Time_Value const &,
+                                void const *)
 {
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) timed out for endpoint\n"));

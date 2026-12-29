@@ -14,7 +14,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   try
     {
       CORBA::Object_var poa_obj = orb->resolve_initial_references("RootPOA");
-      PortableServer::POA_var poa = PortableServer::POA::_narrow(poa_obj.in());
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_obj.in ());
 
       CORBA::Object_var naming_obj =
         orb_->resolve_initial_references ("NameService");
@@ -30,9 +30,9 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
       name.length (1);
       name[0].id = CORBA::string_dup ("NotifyEventChannelFactory");
 
-      CORBA::Object_var obj = naming_context->resolve(name);
+      CORBA::Object_var const obj = naming_context->resolve (name);
 
-      CosNotifyChannelAdmin::EventChannelFactory_var notify_factory =
+      CosNotifyChannelAdmin::EventChannelFactory_var const notify_factory =
         CosNotifyChannelAdmin::EventChannelFactory::_narrow (obj.in ());
 
       if (CORBA::is_nil(notify_factory.in())) {
@@ -70,7 +70,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
       CosNotifyChannelAdmin::ProxyID supplieradmin_proxy_id;
 
-      CosNotifyChannelAdmin::ProxyConsumer_var proxy_consumer =
+      CosNotifyChannelAdmin::ProxyConsumer_var const proxy_consumer =
         supplier_admin->obtain_notification_push_consumer (
                                    CosNotifyChannelAdmin::STRUCTURED_EVENT,
                                    supplieradmin_proxy_id);
@@ -79,8 +79,8 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
         new StructuredEventSupplier_i (orb_.in ());
 
       PortableServer::ObjectId_var oid = poa->activate_object(servant);
-      CORBA::Object_var supplier_obj = poa->id_to_reference(oid.in());
-      CosNotifyComm::StructuredPushSupplier_var supplier =
+      CORBA::Object_var const supplier_obj = poa->id_to_reference (oid.in ());
+      CosNotifyComm::StructuredPushSupplier_var const supplier =
         CosNotifyComm::StructuredPushSupplier::_narrow (supplier_obj.in ());
 
       consumer_proxy_ =
@@ -93,7 +93,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
       consumer_proxy_->connect_structured_push_supplier (supplier.in ());
     }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << ex << std::endl;
   }
 }
@@ -103,8 +103,8 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 Messenger_i::~Messenger_i () = default;
 
 CORBA::Boolean Messenger_i::send_message (
-    const char * user_name,
-    const char * subject,
+    char const * user_name,
+    char const * subject,
     char *& message
   )
 {
@@ -115,7 +115,7 @@ CORBA::Boolean Messenger_i::send_message (
    try
      {
        // Event Definition
-       CosNotification::StructuredEvent event;
+       CosNotification::StructuredEvent event {};
 
        event.header.fixed_header.event_type.domain_name =
          CORBA::string_dup("OCI_TAO");
@@ -129,13 +129,13 @@ CORBA::Boolean Messenger_i::send_message (
        // sequence<Property>: string name, any value
        event.filterable_data.length (1);
        event.filterable_data[0].name = CORBA::string_dup ("From");
-       event.filterable_data[0].value <<= (const char *)user_name;
+       event.filterable_data[0].value <<= (char const *)user_name;
        event.filterable_data.length (2);
        event.filterable_data[1].name = CORBA::string_dup ("Subject");
-       event.filterable_data[1].value <<= (const char *)subject;
+       event.filterable_data[1].value <<= (char const *)subject;
        event.filterable_data.length (3);
        event.filterable_data[2].name = CORBA::string_dup ("Message");
-       event.filterable_data[2].value <<= (const char *)message;
+       event.filterable_data[2].value <<= (char const *)message;
 
        consumer_proxy_->push_structured_event (event);
      }
@@ -145,7 +145,7 @@ CORBA::Boolean Messenger_i::send_message (
      return 1;
    }
 
-   catch(const CORBA::Exception& ex) {
+   catch(CORBA::Exception const& ex) {
      std::cerr << ex << std::endl;
      return 1;
    }

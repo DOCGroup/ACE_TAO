@@ -219,7 +219,7 @@ supplier (void *dummy)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Service_Config daemon;
+  ACE_Service_Config const daemon;
 
   options.parse_args (argc, argv);
   options.start_timer ();
@@ -228,7 +228,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   MT_Stream event_server;
 
   // Enable graceful shutdowns....
-  Quit_Handler quit_handler;
+  Quit_Handler const quit_handler;
 
   // Create the modules..
 

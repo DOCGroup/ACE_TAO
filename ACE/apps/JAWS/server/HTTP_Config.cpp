@@ -63,8 +63,8 @@ HTTP_Config_Info::proxy_flag () const
   return this->proxy_flag_;
 }
 
-const char *
-HTTP_Config_Info::document_root (const char *dr_string)
+char const *
+HTTP_Config_Info::document_root (char const *dr_string)
 {
   if (dr_string)
     this->document_root_ = dr_string;
@@ -78,8 +78,8 @@ HTTP_Config_Info::document_root (const char *dr_string)
   return this->document_root_;
 }
 
-const char *
-HTTP_Config_Info::cgi_path (const char *cp_string)
+char const *
+HTTP_Config_Info::cgi_path (char const *cp_string)
 {
   if (cp_string)
     this->cgi_path_ = cp_string;
@@ -94,8 +94,8 @@ HTTP_Config_Info::cgi_path (const char *cp_string)
   return this->cgi_path_;
 }
 
-const char *
-HTTP_Config_Info::user_dir (const char *ud_string)
+char const *
+HTTP_Config_Info::user_dir (char const *ud_string)
 {
   if (ud_string)
     this->user_dir_ = ud_string;
@@ -109,8 +109,8 @@ HTTP_Config_Info::user_dir (const char *ud_string)
   return this->user_dir_;
 }
 
-const char *
-HTTP_Config_Info::dir_index (const char *di_string)
+char const *
+HTTP_Config_Info::dir_index (char const *di_string)
 {
   if (di_string)
     this->dir_index_ = di_string;

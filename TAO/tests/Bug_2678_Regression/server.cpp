@@ -35,7 +35,7 @@ AnySeq *
 Test_impl::RunTest (AnySeq const &params)
 {
   ACE_DEBUG ((LM_DEBUG, "RunTest: params.length == %d\n", params.length ()));
-  for (CORBA::ULong count = 0; count < params.length (); ++count)
+  for (CORBA::ULong count {}; count < params.length (); ++count)
   {
     Container const *container {};
     if (!(params[count] >>= container))
@@ -66,7 +66,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize orb
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Get reference to Root POA.
       CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");

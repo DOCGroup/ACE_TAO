@@ -4,10 +4,12 @@
 #define _D_connection
 class connection {
 public:
+  connection &operator= (connection const &) = delete;
+  connection &operator= (connection &&) = delete;
   int connect(char *hostname_opt_port, int tcp_nodelay, int sockbufsiz);
   int read(void *buffer, size_t maxlen, unsigned int timeout_seconds = 60);
-  int write(const void *buffer, size_t maxlen, unsigned int timeout_seconds = 60);
-  int write_n(const void *buffer, size_t len, unsigned int timeout_seconds = 60);
+  int write(void const *buffer, size_t maxlen, unsigned int timeout_seconds = 60);
+  int write_n(void const *buffer, size_t len, unsigned int timeout_seconds = 60);
   int read_n(void *buffer, size_t maxlen, unsigned int timeout_seconds = 60);
   int close();
   ~connection();

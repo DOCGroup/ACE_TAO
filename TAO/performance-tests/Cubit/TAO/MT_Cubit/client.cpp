@@ -31,7 +31,7 @@ typedef struct
 #endif
 } task_info;
 
-const u_int SWITCHES = 25000;
+u_int const SWITCHES = 25000;
 task_info tInfo[SWITCHES];
 
 extern "C"
@@ -242,7 +242,7 @@ Client_i::output_latency ()
       JITTER_ARRAY_ITERATOR iterator =
         this->ts_->global_jitter_array_ [j]->begin ();
 
-      u_int i = 0;
+      u_int i {};
       ACE_timer_t *latency {};
 
       for (iterator.first ();
@@ -336,7 +336,7 @@ Client_i::activate_high_client ()
               "Creating 1 client with high priority of %d\n",
               this->high_priority_));
 
-  const char *t_name = this->task_name_;
+  char const *t_name = this->task_name_;
 
   if (this->high_priority_client_->activate (
       GLOBALS::instance ()->thr_create_flags,
@@ -395,7 +395,7 @@ Client_i::activate_low_client ()
                       -1);
 #if defined (ACE_HAS_VXTHREADS)
       // Pace the connection establishment on VxWorks.
-      const ACE_Time_Value delay (0L, 500000L);
+      ACE_Time_Value const delay (0L, 500000L);
       ACE_OS::sleep (delay);
 
       // Set a task_name string starting with "@", so we are able to
@@ -410,7 +410,7 @@ Client_i::activate_low_client ()
                   this->low_priority_));
       // The first thread starts at the lowest priority of all the low
       // priority clients.
-      const char *t_name = this->task_name_;
+      char const *t_name = this->task_name_;
 
       if (this->low_priority_client_[i - 1]->activate (
           GLOBALS::instance ()->thr_create_flags,

@@ -706,7 +706,7 @@ ACE_OS::getservbyname_r (char const *svc,
 
 ACE_INLINE int
 ACE_OS::getaddrinfo (char const *name, char const *service,
-                     const addrinfo *hints, addrinfo **result)
+                     addrinfo const *hints, addrinfo **result)
 {
   ACE_OS_TRACE ("ACE_OS::getaddrinfo");
 #ifdef ACE_LACKS_GETADDRINFO
@@ -761,7 +761,7 @@ ACE_OS::gai_strerror (int errcode)
 }
 
 ACE_INLINE int
-ACE_OS::getnameinfo (const sockaddr *addr, ACE_SOCKET_LEN addr_len,
+ACE_OS::getnameinfo (sockaddr const *addr, ACE_SOCKET_LEN addr_len,
                      char *host, ACE_SOCKET_LEN host_len,
                      char *service, ACE_SOCKET_LEN service_len,
                      unsigned int flags)

@@ -103,7 +103,7 @@ ACE_MEM_Acceptor::accept (ACE_MEM_Stream &new_stream,
       sockaddr *addr {};
       struct sockaddr_in inet_addr;
       int *len_ptr {};
-      int len = 0;
+      int len {};
 
       if (remote_sap != nullptr)
         {
@@ -243,9 +243,8 @@ ACE_MEM_Acceptor::accept (ACE_MEM_Stream &new_stream,
 }
 
 int
-ACE_MEM_Acceptor::shared_accept_finish (ACE_MEM_Stream new_stream,
-                                        int in_blocking_mode,
-                                        bool reset_new_handle) const
+ACE_MEM_Acceptor::shared_accept_finish (ACE_MEM_Stream const &new_stream,
+                                        int in_blocking_mode, bool reset_new_handle) const
 {
   ACE_TRACE ("ACE_MEM_Acceptor::shared_accept_finish ()");
 

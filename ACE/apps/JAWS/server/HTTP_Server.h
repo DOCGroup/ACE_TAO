@@ -46,6 +46,8 @@ using HTTP_Acceptor = HTTP_SOCK_Acceptor;
 class ACE_Svc_Export HTTP_Server : public ACE_Service_Object
 {
 public:
+  HTTP_Server &operator= (HTTP_Server const &) = delete;
+  HTTP_Server &operator= (HTTP_Server &&) = delete;
   /// Initialization
   int init (int argc, ACE_TCHAR *argv[]) override;
 

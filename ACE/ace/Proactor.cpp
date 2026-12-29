@@ -122,7 +122,7 @@ ACE_Proactor_Timer_Handler::svc ()
 {
   ACE_Time_Value absolute_time;
   ACE_Time_Value relative_time;
-  int result = 0;
+  int result {};
 
   while (this->shutting_down_ == 0)
     {
@@ -455,7 +455,7 @@ int
 ACE_Proactor::proactor_run_event_loop (PROACTOR_EVENT_HOOK eh)
 {
   ACE_TRACE ("ACE_Proactor::proactor_run_event_loop");
-  int result = 0;
+  int result {};
 
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, mutex_, -1));
@@ -521,7 +521,7 @@ ACE_Proactor::proactor_run_event_loop (ACE_Time_Value &tv,
                                        PROACTOR_EVENT_HOOK eh)
 {
   ACE_TRACE ("ACE_Proactor::proactor_run_event_loop");
-  int result = 0;
+  int result {};
 
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, mutex_, -1));
@@ -597,7 +597,7 @@ ACE_Proactor::proactor_end_event_loop ()
 {
   ACE_TRACE ("ACE_Proactor::proactor_end_event_loop");
 
-  int how_many = 0;
+  int how_many {};
 
   {
     // Obtain the lock, set the end flag and post the wakeup

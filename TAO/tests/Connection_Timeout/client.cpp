@@ -4,7 +4,7 @@
 #include "tao/Messaging/Messaging.h"
 #include "tao/AnyTypeCode/Any.h"
 
-const ACE_TCHAR *ior =
+ACE_TCHAR const *ior =
   ACE_TEXT("corbaloc:iiop:192.3.47/10007/RandomObject");
 
 ACE_Profile_Timer profile_timer;
@@ -126,7 +126,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policy_current->set_policy_overrides (policy_list,
                                             CORBA::ADD_OVERRIDE);
 
-      for (CORBA::ULong l = 0;
+      for (CORBA::ULong l {};
            l != policy_list.length ();
            ++l)
         {

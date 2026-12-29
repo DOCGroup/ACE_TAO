@@ -34,7 +34,7 @@ namespace
     showIOR = false,    // Default decodes endpoints
     showCtxIOR = false, // Default no displaying naming context ior
     noLoops = false;    // Default draw loopback arrows
-  const char
+  char const
     *myTree = "|",      // Default string to draw tree "tram-lines"
     *myNode = "+";      // Default string to draw tree node end-points
   size_t sizeMyTree;       // Initialised by main to strlen (myTree)
@@ -46,7 +46,7 @@ namespace
   constexpr CORBA::ULong MAX_COUNT_DEFAULT = 100;
   CORBA::ULong max_count = MAX_COUNT_DEFAULT;
 
-  void list_context (const CosNaming::NamingContext_ptr,
+  void list_context (CosNaming::NamingContext_ptr const,
                      size_t level,
                      CORBA::ULong max_count);
 
@@ -55,6 +55,7 @@ namespace
   class NestedNamingContexts
   {
   public:
+    NestedNamingContexts &operator= (NestedNamingContexts const &) = delete;
     NestedNamingContexts (NestedNamingContexts &&) = delete;
     NestedNamingContexts &operator= (NestedNamingContexts &&) = delete;
     static void add (CosNaming::NamingContext_ptr const nc)
@@ -70,7 +71,7 @@ namespace
     static size_t hasBeenSeen (CosNaming::NamingContext_ptr const nc)
     {
       size_t level = 1;
-      for (const NestedNamingContexts *pMyNode= pBottom;
+      for (NestedNamingContexts const *pMyNode= pBottom;
            pMyNode;
            ++level, pMyNode= pMyNode->pNext)
         {
@@ -89,7 +90,7 @@ namespace
       pnc; // This level's Naming Context
     NestedNamingContexts const *const pNext; // Next highest level
 
-    NestedNamingContexts (const CosNaming::NamingContext_ptr nc)
+    NestedNamingContexts (CosNaming::NamingContext_ptr const nc)
       :pnc(nc), pNext(pBottom) // Adds the old list to this!
     {
       this->pBottom= this; // Doesn't leak this (it's the new start)
@@ -100,7 +101,6 @@ namespace
     }
     // Outlaw copying
     NestedNamingContexts (NestedNamingContexts const &);
-    NestedNamingContexts &operator= (NestedNamingContexts const &);
   };
   NestedNamingContexts const *NestedNamingContexts::pBottom= 0;
 
@@ -196,8 +196,8 @@ namespace
 
   // Display NS entries from a finite list.
   void
-  show_chunk (const CosNaming::NamingContext_ptr nc,
-              const CosNaming::BindingList &bl,
+  show_chunk (CosNaming::NamingContext_ptr const nc,
+              CosNaming::BindingList const &bl,
               size_t level)
   {
     for (CORBA::ULong i {};
@@ -238,17 +238,17 @@ namespace
               {
                 xc = CosNaming::NamingContext::_narrow (obj.in ());
               }
-            catch (const CORBA::OBJECT_NOT_EXIST&)
+            catch (CORBA::OBJECT_NOT_EXIST const&)
               {
                 xc = nullptr;
                 ACE_DEBUG ((LM_DEBUG, " {Destroyed}"));
               }
-            catch (const CORBA::TRANSIENT&)
+            catch (CORBA::TRANSIENT const&)
               {
                  xc = nullptr;
                  ACE_DEBUG ((LM_DEBUG, " {Transient context IOR}"));
               }
-            catch (const CORBA::TIMEOUT&)
+            catch (CORBA::TIMEOUT const&)
               {
                  xc = nullptr;
                  ACE_DEBUG ((LM_DEBUG, " {Operation on conext IOR timed out}"));
@@ -327,7 +327,7 @@ namespace
   }
 
   void
-  list_context (const CosNaming::NamingContext_ptr nc,
+  list_context (CosNaming::NamingContext_ptr const nc,
                 size_t level,
                 CORBA::ULong max_bindings)
   {
@@ -761,11 +761,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (name)
         {
           // Assemble the name from the user string given
-          CosNaming::Name the_name (0);
+          CosNaming::Name the_name {};
           ACE_TCHAR *cp;
           while (0 != (cp = ACE_OS::strtok (name, ctxsep)))
             {
-              const int index= the_name.length();
+              int const index= the_name.length();
               the_name.length (index+1);
               ACE_TCHAR *kind = const_cast<ACE_TCHAR*> (ACE_OS::strchr (cp, kindsep));
               if (kind)
@@ -806,7 +806,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           list_context (root_nc.in (), 1, max_count);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception in nslist");
       ++err;
@@ -816,7 +816,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ACE_DEBUG ((LM_DEBUG, "\nError:\n"));
       ex._tao_print_exception ("Exception in while shutting down");

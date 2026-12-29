@@ -8,6 +8,8 @@
 class ACE_Svc_Export Token_Test : public Benchmark_Performance
 {
 public:
+  Token_Test &operator= (Token_Test const &) = delete;
+  Token_Test &operator= (Token_Test &&) = delete;
   int svc () override;
 
 private:

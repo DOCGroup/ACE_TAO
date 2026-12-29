@@ -30,7 +30,7 @@ interop_WChar_Passer_i::wchar_from_server (CORBA::Short key)
 }
 
 CORBA::Boolean
-interop_WChar_Passer_i::wstring_to_server (const CORBA::WChar * test,
+interop_WChar_Passer_i::wstring_to_server (CORBA::WChar const * test,
                                            CORBA::Short key)
 {
   return ref_.match_wstring (key, test);
@@ -43,7 +43,7 @@ interop_WChar_Passer_i::wstring_from_server (CORBA::Short key)
 }
 
 CORBA::Boolean
-interop_WChar_Passer_i::warray_to_server (const interop::warray test,
+interop_WChar_Passer_i::warray_to_server (interop::warray const test,
                                           CORBA::Short key)
 {
   return ref_.match_warray (key, test);
@@ -109,7 +109,7 @@ interop_WChar_Passer_i::wstructseq_from_server (CORBA::Short key)
 }
 
 CORBA::Boolean
-interop_WChar_Passer_i::wunion_to_server (const interop::wunion & test,
+interop_WChar_Passer_i::wunion_to_server (interop::wunion const & test,
                                           CORBA::Short key)
 {
   switch (test._d ()) {
@@ -145,7 +145,7 @@ interop_WChar_Passer_i::wunion_from_server (CORBA::Short key,
 }
 
 CORBA::Boolean
-interop_WChar_Passer_i::any_to_server (const CORBA::Any &test,
+interop_WChar_Passer_i::any_to_server (CORBA::Any const &test,
                                        CORBA::Short key)
 {
   CORBA::WChar wc {};
@@ -191,7 +191,7 @@ interop_WChar_Passer_i::any_from_server (CORBA::Short key,
 }
 
 CORBA::Any *
-interop_WChar_Passer_i::any_echo (const CORBA::Any &test)
+interop_WChar_Passer_i::any_echo (CORBA::Any const &test)
 {
   return new CORBA::Any (test);
 }

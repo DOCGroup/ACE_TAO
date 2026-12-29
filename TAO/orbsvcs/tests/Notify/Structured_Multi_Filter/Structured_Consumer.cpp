@@ -18,11 +18,13 @@ static NS_FilterType supplierFilter = None;
 static int numEvents = 90; // Must be multiple of 9
 static Notify_Push_Consumer* consumer = 0;
 
-static const char* GRAMMAR = "TCL";
+static char const* GRAMMAR = "TCL";
 
 class Consumer_Client : public Notify_Test_Client
 {
 public:
+  Consumer_Client& operator= (Consumer_Client const&) = delete;
+  Consumer_Client& operator= (Consumer_Client&&) = delete;
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
@@ -159,7 +161,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     return 0;
   }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
   {
     e._tao_print_exception ("\nError: Consumer:");
   }

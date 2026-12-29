@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <memory>
 #include "orbsvcs/FtRtEvent/EventChannel/FTEC_Group_Manager.h"
 #include "orbsvcs/FtRtEvent/EventChannel/Replication_Service.h"
 #include "orbsvcs/FtRtEvent/EventChannel/Fault_Detector.h"
@@ -112,7 +113,7 @@ void TAO_FTEC_Group_Manager::add_member (
   TAO_FTRTEC::Log(1, ACE_TEXT("add_member location = <%s>\n"),
     (char const *)info.the_location[0].id);
 
-  std::unique_ptr<TAO_FTEC_Group_Manager_Impl> new_impl(new TAO_FTEC_Group_Manager_Impl);
+  std::unique_ptr<TAO_FTEC_Group_Manager_Impl> new_impl = std::make_unique<TAO_FTEC_Group_Manager_Impl> ();
 
   new_impl->my_position = impl_->my_position;
   size_t const pos = impl_->info_list.length();

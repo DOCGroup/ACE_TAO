@@ -54,7 +54,7 @@ TAO_Notify_Tests_Supplier_T<Supplier_Traits>::offer_change (CosNotification::Eve
   // Let the user see what we're subscribed for,
   ACE_DEBUG ((LM_DEBUG, "(%P, %t) Calling Supplier offer change:\n"));
 
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   for (; i < added.length (); ++i)
     {

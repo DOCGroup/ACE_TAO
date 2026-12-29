@@ -8,13 +8,13 @@
 
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("obj.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT("obj.ior");
 
 CORBA::Float reject_threshold {};
 CORBA::Float critical_threshold {};
 CORBA::Float dampening {};
 ACE_TCHAR const *strategy = ACE_TEXT("LeastLoaded");
-int number;
+int number {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

@@ -50,7 +50,7 @@ using ACCEPTOR = ACE_Strategy_Acceptor<Request_Handler, ACE_SSL_SOCK_Acceptor>;
 // Accepting end point.  This is actually "localhost:10010", but some
 // platform couldn't resolve the name so we use the IP address
 // directly here.
-static const ACE_TCHAR *rendezvous = ACE_TEXT ("127.0.0.1:10010");
+static ACE_TCHAR const *rendezvous = ACE_TEXT ("127.0.0.1:10010");
 
 // Total number of server threads.
 static size_t svr_thrno = ACE_MAX_THREADS;
