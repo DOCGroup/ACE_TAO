@@ -162,7 +162,7 @@ ACE_TLI_Stream::recv (void *buf,
                       ACE_Time_Value const *timeout) const
 {
   ACE_TRACE ("ACE_TLI_Stream::recv");
-  int f = 0;
+  int f {};
 
   if (flags == 0)
     {

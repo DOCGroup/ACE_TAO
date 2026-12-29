@@ -26,23 +26,23 @@ constexpr int ANY_WSTRING_ECHO        = 0x00000800;
 constexpr int WSTRUCTSEQ_FROM_SERVER  = 0x00001000;
 constexpr int WSTRUCTSEQ_TO_SERVER    = 0x00002000;
 constexpr int NUL_WSTRING_TO_SERVER   = 0x00004000;
-const int TBD_16 = 0x00008000; // update ALL_TESTS if this is defined
-const int TBD_15 = 0x00010000; // update ALL_TESTS if this is defined
-const int TBD_14 = 0x00020000; // update ALL_TESTS if this is defined
-const int TBD_13 = 0x00040000; // update ALL_TESTS if this is defined
-const int TBD_12 = 0x00080000; // update ALL_TESTS if this is defined
-const int TBD_11 = 0x00100000; // update ALL_TESTS if this is defined
-const int TBD_10 = 0x00200000; // update ALL_TESTS if this is defined
-const int TBD_9  = 0x00400000; // update ALL_TESTS if this is defined
-const int TBD_8  = 0x00800000; // update ALL_TESTS if this is defined
-const int TBD_7  = 0x01000000; // update ALL_TESTS if this is defined
-const int TBD_6  = 0x02000000; // update ALL_TESTS if this is defined
-const int TBD_5  = 0x04000000; // update ALL_TESTS if this is defined
-const int TBD_4  = 0x08000000; // update ALL_TESTS if this is defined
-const int TBD_3  = 0x10000000; // update ALL_TESTS if this is defined
-const int TBD_2  = 0x20000000; // update ALL_TESTS if this is defined
-const int TBD_1  = 0x40000000; // update ALL_TESTS if this is defined
-const int TBD_0  = 0x80000000; // update ALL_TESTS if this is defined
+int const TBD_16 = 0x00008000; // update ALL_TESTS if this is defined
+int const TBD_15 = 0x00010000; // update ALL_TESTS if this is defined
+int const TBD_14 = 0x00020000; // update ALL_TESTS if this is defined
+int const TBD_13 = 0x00040000; // update ALL_TESTS if this is defined
+int const TBD_12 = 0x00080000; // update ALL_TESTS if this is defined
+int const TBD_11 = 0x00100000; // update ALL_TESTS if this is defined
+int const TBD_10 = 0x00200000; // update ALL_TESTS if this is defined
+int const TBD_9  = 0x00400000; // update ALL_TESTS if this is defined
+int const TBD_8  = 0x00800000; // update ALL_TESTS if this is defined
+int const TBD_7  = 0x01000000; // update ALL_TESTS if this is defined
+int const TBD_6  = 0x02000000; // update ALL_TESTS if this is defined
+int const TBD_5  = 0x04000000; // update ALL_TESTS if this is defined
+int const TBD_4  = 0x08000000; // update ALL_TESTS if this is defined
+int const TBD_3  = 0x10000000; // update ALL_TESTS if this is defined
+int const TBD_2  = 0x20000000; // update ALL_TESTS if this is defined
+int const TBD_1  = 0x40000000; // update ALL_TESTS if this is defined
+int const TBD_0  = 0x80000000; // update ALL_TESTS if this is defined
 
 constexpr int ALL_TESTS              = 0x00007FFF;
 
@@ -334,7 +334,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       server->shutdown ();
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("Uncaught CORBA exception: ");
     return 1;

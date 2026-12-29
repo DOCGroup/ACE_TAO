@@ -2,10 +2,10 @@
 #include <cstring>
 #include "ace/OS_NS_string.h"
 
-const char *Quote::top = "Ciao";
-const char *Quote::left = "Hola";
-const char *Quote::right = "Hello";
-const char *Quote::bottom = "Previet";
+char const *Quote::top = "Ciao";
+char const *Quote::left = "Hola";
+char const *Quote::right = "Hello";
+char const *Quote::bottom = "Previet";
 
 Collocation_Tester::Collocation_Tester (CORBA::Object_ptr object)
 {

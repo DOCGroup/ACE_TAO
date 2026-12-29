@@ -35,8 +35,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_IIOP_Profile : public TAO_Profile
 {
 public:
+  TAO_IIOP_Profile &operator= (TAO_IIOP_Profile const &) = delete;
+  TAO_IIOP_Profile &operator= (TAO_IIOP_Profile &&) = delete;
   TAO_IIOP_Profile () = delete;
-  static const char object_key_delimiter_;
+  static char const object_key_delimiter_;
 
   /// Return the char string prefix.
   static char const *prefix ();

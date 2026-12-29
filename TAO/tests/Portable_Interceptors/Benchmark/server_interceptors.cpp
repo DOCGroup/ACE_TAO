@@ -6,7 +6,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/Log_Msg.h"
 
-const CORBA::ULong request_ctx_id = 0xdead;
+CORBA::ULong const request_ctx_id = 0xdead;
 //const CORBA::ULong reply_ctx_id = 0xbeef;   // Never used.
 
 Vault_Server_Request_Interceptor::Vault_Server_Request_Interceptor ()
@@ -43,8 +43,8 @@ Vault_Server_Request_Interceptor::receive_request (
       IOP::ServiceId const id = request_ctx_id;
       IOP::ServiceContext_var const sc = ri->get_request_service_context (id);
 
-      const char *buf =
-        reinterpret_cast<const char *> (sc->context_data.get_buffer ());
+      char const *buf =
+        reinterpret_cast<char const *> (sc->context_data.get_buffer ());
 
       if (ACE_OS::strcmp (buf, "root123") != 0)
       {
@@ -126,7 +126,7 @@ Vault_Server_Request_Context_Interceptor::receive_request (
   IOP::ServiceId const id = request_ctx_id;
   IOP::ServiceContext_var const sc = ri->get_request_service_context (id);
 
-  const char *buf = reinterpret_cast<const char *> (sc->context_data.get_buffer ());
+  char const *buf = reinterpret_cast<char const *> (sc->context_data.get_buffer ());
 
   if (ACE_OS::strcmp (buf, "root123") !=0)
   {

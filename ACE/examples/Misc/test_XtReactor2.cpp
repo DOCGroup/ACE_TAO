@@ -14,6 +14,8 @@
 class Stdin : public ACE_Event_Handler
 {
 public:
+  Stdin &operator= (Stdin const &) = delete;
+  Stdin &operator= (Stdin &&) = delete;
   ACE_HANDLE get_handle () const override { return ACE_STDIN; }
 
   int handle_input (ACE_HANDLE) override

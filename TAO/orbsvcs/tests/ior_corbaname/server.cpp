@@ -47,7 +47,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa->destroy (true, true);
       orb->destroy ();
     }
-  catch (const CORBA::SystemException& ex)
+  catch (CORBA::SystemException const& ex)
     {
       ex._tao_print_exception ("CORBA exception raised in server!");
     }

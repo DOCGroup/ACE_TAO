@@ -10,7 +10,7 @@ TAO_Notify_Tests_Options_Parser::~TAO_Notify_Tests_Options_Parser () = default;
 void
 TAO_Notify_Tests_Options_Parser::execute (CosNotification::EventTypeSeq& added, CosNotification::EventTypeSeq& removed, ACE_Arg_Shifter& arg_shifter)
 {
-  const ACE_TCHAR* current_arg = 0;
+  ACE_TCHAR const* current_arg = 0;
 
   while (arg_shifter.is_anything_left ())
     {
@@ -65,7 +65,7 @@ TAO_Notify_Tests_Options_Parser::execute (CosNotification::QoSProperties& qos, A
         {
           arg_shifter.consume_arg ();
           current_arg = arg_shifter.get_current ();
-          const int priority= ACE_OS::atoi (current_arg);
+          int const priority= ACE_OS::atoi (current_arg);
           if (priority < NotifyExt::minPriority)
             {
               NotifyExt::Priority default_priority = NotifyExt::minPriority;
@@ -114,7 +114,7 @@ TAO_Notify_Tests_Options_Parser::execute (CosNotification::QoSProperties& qos, A
       tpl_params.max_buffered_requests = 0;
       tpl_params.max_request_buffer_size = 0;
 
-      int l_index = 0;
+      int l_index {};
       //parse lane values ...
       while (arg_shifter.is_anything_left ())
         {

@@ -94,7 +94,7 @@ Push_Iterator_Factory_i::modification_date
 }
 
 int
-Push_Iterator_Factory_i::content_type (const char *filename,
+Push_Iterator_Factory_i::content_type (char const *filename,
                                        Web_Server::Metadata_Type &metadata)
 {
   if (filename == 0)

@@ -50,7 +50,7 @@ public:
   ST_AMH_Server &operator= (ST_AMH_Server &&) = delete;
 
   /// ORB inititalisation stuff
-  int start_orb_and_poa (const CORBA::ORB_var &_orb);
+  int start_orb_and_poa (CORBA::ORB_var const &_orb);
 
   /// register the servant with the poa
   virtual void register_servant (ST_AMH_Servant *servant);
@@ -124,7 +124,7 @@ ST_AMH_Server::~ST_AMH_Server ()
     {
       this->root_poa_->destroy (1, 1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
     }
@@ -177,7 +177,7 @@ void ST_AMH_Server::register_servant (ST_AMH_Servant *servant)
 
       CORBA::Object_var object = root_poa->id_to_reference (id.in ());
 
-      Test::Roundtrip_var roundtrip = Test::Roundtrip::_narrow (object.in ());
+      Test::Roundtrip_var const roundtrip = Test::Roundtrip::_narrow (object.in ());
 
       CORBA::String_var iorstr = this->orb_->object_to_string(roundtrip.in ());
 
@@ -275,9 +275,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   amh_server.register_servant (std::addressof (servant));
 
-  CORBA::Object_var object =  orb->string_to_object(ior);
+  CORBA::Object_var const object = orb->string_to_object (ior);
 
-  Test::Roundtrip_var roundtrip = Test::Roundtrip::_narrow(object.in ());
+  Test::Roundtrip_var const roundtrip = Test::Roundtrip::_narrow (object.in ());
 
   if (CORBA::is_nil (roundtrip.in ()))
     {

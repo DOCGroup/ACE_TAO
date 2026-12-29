@@ -3,7 +3,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "tao/Strategies/advanced_resource.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("server.ior");
+ACE_TCHAR const *ior = ACE_TEXT("server.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

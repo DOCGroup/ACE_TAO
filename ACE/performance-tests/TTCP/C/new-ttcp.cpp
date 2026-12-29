@@ -98,7 +98,7 @@ struct sockaddr_un sunhim;
 struct sockaddr_in frominet;
 struct sockaddr_un fromunix;
 
-int send_n (const void *buf, int len);
+int send_n (void const *buf, int len);
 int recv_n (void *buf, int len);
 int connection_descriptor;
 

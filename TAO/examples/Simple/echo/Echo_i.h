@@ -22,6 +22,7 @@
 class Echo_i : public POA_Echo
 {
 public:
+  Echo_i &operator= (Echo_i const &) = delete;
   Echo_i () = default;
   ~Echo_i () override = default;
   Echo_i (Echo_i const &) = delete;
@@ -44,7 +45,6 @@ private:
   /// ORB pointer.
   CORBA::ORB_var orb_ {};
 
-  void operator= (const Echo_i&);
 };
 
 #endif /* ECHO_I_H */

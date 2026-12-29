@@ -38,6 +38,8 @@ class ACE_Svc_Export JAWS_HTTP_Acceptor
   : public ACE_Acceptor<JAWS_HTTP_Service_Handler, ACE_SOCK_ACCEPTOR>
 {
 public:
+  JAWS_HTTP_Acceptor &operator= (JAWS_HTTP_Acceptor const &) = delete;
+  JAWS_HTTP_Acceptor &operator= (JAWS_HTTP_Acceptor &&) = delete;
   int init (int argc, ACE_TCHAR *argv[]) override;
 };
 

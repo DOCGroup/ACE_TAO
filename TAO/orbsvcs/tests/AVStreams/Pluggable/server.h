@@ -22,6 +22,8 @@
 class FTP_Server_Callback : public TAO_AV_Callback
 {
 public:
+  FTP_Server_Callback &operator= (FTP_Server_Callback const &) = delete;
+  FTP_Server_Callback &operator= (FTP_Server_Callback &&) = delete;
   // Method that is called when there is data to be received from the ftp client.
   int receive_frame (ACE_Message_Block *frame,
                      TAO_AV_frame_info *frame_info,
@@ -36,6 +38,8 @@ public:
 class FTP_Server_StreamEndPoint : public TAO_Server_StreamEndPoint
 {
 public:
+  FTP_Server_StreamEndPoint &operator= (FTP_Server_StreamEndPoint const &) = delete;
+  FTP_Server_StreamEndPoint &operator= (FTP_Server_StreamEndPoint &&) = delete;
   // Create the server application callback.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;

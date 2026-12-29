@@ -29,6 +29,8 @@
 class Newsweek : public Magazine
 {
 public:
+  Newsweek &operator= (Newsweek const &) = delete;
+  Newsweek &operator= (Newsweek &&) = delete;
   // This is the abstract class method which describes the magazine.
   void title () override;
 

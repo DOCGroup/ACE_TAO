@@ -36,6 +36,8 @@ namespace TAO
     class TAO_Security_Export CredentialsAcquirerFactory
     {
     public:
+      CredentialsAcquirerFactory &operator= (CredentialsAcquirerFactory const &) = delete;
+      CredentialsAcquirerFactory &operator= (CredentialsAcquirerFactory &&) = delete;
       virtual ~CredentialsAcquirerFactory ();
 
       /// Create a TAO::SL3::CredentialsAcquirerFactory.

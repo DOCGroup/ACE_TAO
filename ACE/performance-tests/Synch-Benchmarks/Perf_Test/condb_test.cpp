@@ -7,6 +7,8 @@
 class ACE_Svc_Export Cond_Brdcast_Test : public Benchmark_Performance
 {
 public:
+  Cond_Brdcast_Test &operator= (Cond_Brdcast_Test const &) = delete;
+  Cond_Brdcast_Test &operator= (Cond_Brdcast_Test &&) = delete;
   int svc () override;
 
 private:

@@ -48,7 +48,7 @@ namespace TAO
     TAO::Transport::Stats const *
     Current_Impl::transport_stats () const
     {
-      static const TAO::Transport::Stats dummy;
+      static TAO::Transport::Stats const dummy;
 
       TAO_Transport const * const t = this->transport ();
 

@@ -97,7 +97,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv)
 
   MyCommand cmd1(1), cmd2(2), cmd3(3);
 
-  Kokyu::QoSDescriptor qos1, qos2, qos3;
+  Kokyu::QoSDescriptor qos1 {}, qos2 {}, qos3 {};
 
   // Get the current time.
   ACE_Time_Value const current_time = ACE_OS::gettimeofday ();

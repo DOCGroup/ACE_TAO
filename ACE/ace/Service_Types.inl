@@ -17,7 +17,7 @@ ACE_Service_Type_Impl::name () const
 }
 
 ACE_INLINE void
-ACE_Service_Type_Impl::name (const ACE_TCHAR *n)
+ACE_Service_Type_Impl::name (ACE_TCHAR const *n)
 {
   ACE_TRACE ("ACE_Service_Type_Impl::name");
 

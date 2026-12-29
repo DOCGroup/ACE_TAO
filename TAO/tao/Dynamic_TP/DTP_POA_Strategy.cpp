@@ -83,7 +83,7 @@ TAO_DTP_POA_Strategy::poa_activated_event_i (TAO_ORB_Core& orb_core)
         }
       else
         {
-          TAO_DTP_Definition config_entry;
+          TAO_DTP_Definition config_entry {};
           if (!config_repo->find (this->dynamic_tp_config_name_, config_entry))
             {
               TAOLIB_DEBUG ((LM_DEBUG,

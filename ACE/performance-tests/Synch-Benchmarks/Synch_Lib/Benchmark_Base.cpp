@@ -47,7 +47,7 @@ Benchmark_Method_Base::exec (ACE_Service_Repository_Iterator *sri)
     {
       // This would greatly benefit from RTTI typesafe downcasting...
       ACE_Service_Type_Impl const *type = sr->type ();
-      const void *obj = type->object ();
+      void const *obj = type->object ();
       ACE_Service_Object * const so = static_cast<ACE_Service_Object *> (const_cast<void *> (obj));
       Benchmark_Base * const bp = static_cast<Benchmark_Base *> (so);
 

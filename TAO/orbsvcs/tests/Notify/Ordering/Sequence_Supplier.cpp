@@ -18,7 +18,7 @@ static TAO_Notify_Tests_SequencePushSupplier* supplier_1 = 0;
 static CORBA::Short order_policy = CosNotification::FifoOrder;
 static int num_events = 30;
 static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");
-static const int BATCH_SIZE = 5;
+static int const BATCH_SIZE = 5;
 
 class sig_i : public POA_sig
 {
@@ -67,6 +67,8 @@ private:
 class Supplier_Client : public Notify_Test_Client
 {
 public:
+  Supplier_Client& operator= (Supplier_Client const&) = delete;
+  Supplier_Client& operator= (Supplier_Client&&) = delete;
   int parse_args (int argc, ACE_TCHAR* argv[]) override;
 };
 
@@ -81,7 +83,7 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR* argv[])
   {
     case 'd':
       {
-        const ACE_TCHAR *order = get_opts.optarg;
+        ACE_TCHAR const *order = get_opts.optarg;
         if (ACE_OS::strcasecmp (order, ACE_TEXT ("fifo")) == 0)
         {
           order_policy = CosNotification::FifoOrder;
@@ -253,7 +255,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     return 0;
   }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
   {
     e._tao_print_exception ("Error: ");
   }

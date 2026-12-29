@@ -78,10 +78,10 @@ test_octet_seq (Test::Roundtrip_ptr roundtrip)
   Test::octet_load ol (sz);
   ol.length (sz);
 
-  ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
   for (int i = 0; i < niterations; ++i)
     {
-      ACE_hrtime_t start = ACE_OS::gethrtime ();
+      ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
       (void) roundtrip->test_octet_method (ol,
                                            start);
@@ -412,7 +412,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           roundtrip->shutdown ();
         }
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

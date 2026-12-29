@@ -16,8 +16,8 @@
 #include "icp.h"
 #include "orbsvcs/CosNamingC.h"
 
-const char * Controller_oid = "Controller";
-const unsigned int           DeviceLocator_impl::MAX_EQ_SIZE = 100;
+char const * Controller_oid = "Controller";
+unsigned int const           DeviceLocator_impl::MAX_EQ_SIZE = 100;
 
 //----------------------------------------------------------------
 

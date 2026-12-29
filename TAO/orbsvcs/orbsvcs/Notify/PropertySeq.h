@@ -30,6 +30,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Notify_Serv_Export TAO_Notify_PropertySeq
 {
 public:
+  TAO_Notify_PropertySeq &operator= (TAO_Notify_PropertySeq const &) = delete;
+  TAO_Notify_PropertySeq &operator= (TAO_Notify_PropertySeq &&) = delete;
   TAO_Notify_PropertySeq ();
 
   ~TAO_Notify_PropertySeq ();

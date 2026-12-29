@@ -302,7 +302,7 @@ private:
   // two other types. The types for high-priority clients can be
   // different from the types to low priority clients.
 
-  const ACE_TCHAR* schedule_file_;
+  ACE_TCHAR const* schedule_file_;
   // Ask the schedule to compute and dump its schedule after the test
   // execution.
 

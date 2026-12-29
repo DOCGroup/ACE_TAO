@@ -8,8 +8,8 @@
 
 // This should be less than or equal to the value of num_events in
 // Supplier.cpp
-static const int max_events = 70;
-static const TimeBase::TimeT PACING = 1000;
+static int const max_events = 70;
+static TimeBase::TimeT const PACING = 1000;
 
 // Subroutine Section
 

@@ -43,6 +43,8 @@ test_i::method ()
 class Task : public ACE_Task_Base
 {
 public:
+  Task &operator= (Task const &) = delete;
+  Task &operator= (Task &&) = delete;
   void object (test_ptr test);
 
   int svc () override;

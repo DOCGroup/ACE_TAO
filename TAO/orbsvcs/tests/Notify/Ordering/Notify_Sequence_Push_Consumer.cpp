@@ -107,7 +107,7 @@ Notify_Sequence_Push_Consumer::push_structured_events (
     // First check that the sequences are ordered correctly
     for (CORBA::ULong idx = 1; idx < events.length (); ++idx)
     {
-      CORBA::Long id = 0;
+      CORBA::Long id {};
 
       events[idx].header.variable_header[0].value >>= id;
       CORBA::Long expected_id = previous_id + 1;

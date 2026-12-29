@@ -12,6 +12,8 @@
 class test_i : public POA_test
 {
 public:
+  test_i &operator= (test_i const &) = delete;
+  test_i &operator= (test_i &&) = delete;
   void destroy_poa () override;
 };
 

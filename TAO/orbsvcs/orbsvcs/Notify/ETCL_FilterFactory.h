@@ -38,6 +38,8 @@ class TAO_Notify_Serv_Export TAO_Notify_ETCL_FilterFactory :
   public virtual TAO_Notify_FilterFactory
 {
 public:
+  TAO_Notify_ETCL_FilterFactory &operator= (TAO_Notify_ETCL_FilterFactory const &) = delete;
+  TAO_Notify_ETCL_FilterFactory &operator= (TAO_Notify_ETCL_FilterFactory &&) = delete;
   TAO_Notify_ETCL_FilterFactory ();
   ~TAO_Notify_ETCL_FilterFactory () override;
 
@@ -66,7 +68,7 @@ public:
           TAO_Notify::NVPList const &attrs) override;
 
   TAO_Notify_Object::ID get_filter_id (CosNotifyFilter::Filter_ptr filter) override;
-  CosNotifyFilter::Filter_ptr get_filter (const TAO_Notify_Object::ID& id) override;
+  CosNotifyFilter::Filter_ptr get_filter (TAO_Notify_Object::ID const& id) override;
 
   CosNotifyFilter::FilterID get_filterid (CosNotifyFilter::Filter_ptr filter) override;
   CosNotifyFilter::Filter_ptr get_filter (CosNotifyFilter::FilterID id) override;

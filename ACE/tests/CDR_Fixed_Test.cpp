@@ -54,7 +54,7 @@ int run_main (int, ACE_TCHAR *[])
   using ULongLong = ACE_CDR::ULongLong;
   using LongDouble = ACE_CDR::LongDouble;
 
-  const Fixed f1 = Fixed::from_integer (LongLong (-1234567890l)),
+  Fixed const f1 = Fixed::from_integer (LongLong (-1234567890l)),
     f2 = Fixed::from_integer (ULongLong (987654321ul)),
     f3 = Fixed::from_string ("612578912487901265.90125789");
 
@@ -76,12 +76,12 @@ int run_main (int, ACE_TCHAR *[])
   EXPECT ("612578912487901265.90125789", f3);
 
   Fixed f1_scaled = f1 / Fixed::from_integer (LongLong (100));
-  const Fixed f4 = Fixed::from_string ("-12345678.9");
+  Fixed const f4 = Fixed::from_string ("-12345678.9");
   TEST_EQUAL (f1_scaled, f4);
 
   EXPECT ("-12345678.9", f4);
 
-  const Fixed f5 = Fixed::from_string ("0.00000000"),
+  Fixed const f5 = Fixed::from_string ("0.00000000"),
               f6 = Fixed::from_string ("0.000000000");
   EXPECT ("0.00000000", f5);
   EXPECT ("0.000000000", f6);
@@ -102,24 +102,24 @@ int run_main (int, ACE_TCHAR *[])
 
   LongDouble ld1;
   ACE_CDR_LONG_DOUBLE_ASSIGNMENT (ld1, 1234.45);
-  const Fixed f8 = Fixed::from_floating (ld1);
+  Fixed const f8 = Fixed::from_floating (ld1);
   TEST_EQUAL (LongLong (1234), LongLong (f8));
 
   LongDouble ld2;
   ACE_CDR_LONG_DOUBLE_ASSIGNMENT (ld2, -0.3125);
-  const Fixed f9 = Fixed::from_floating (ld2);
+  Fixed const f9 = Fixed::from_floating (ld2);
   EXPECT ("-0.3125", f9);
 
   LongDouble ld3;
   ACE_CDR_LONG_DOUBLE_ASSIGNMENT (ld3, 0.125);
-  const Fixed f10 = Fixed::from_floating (ld3);
+  Fixed const f10 = Fixed::from_floating (ld3);
   EXPECT ("0.125", f10);
 
   LongDouble ldzero = ACE_CDR_LONG_DOUBLE_INITIALIZER;
-  const Fixed fzero = Fixed::from_floating (ldzero);
+  Fixed const fzero = Fixed::from_floating (ldzero);
   EXPECT ("0", fzero);
   ACE_CDR_LONG_DOUBLE_ASSIGNMENT(ldzero, 0);
-  const Fixed fzero2 = Fixed::from_floating(ldzero);
+  Fixed const fzero2 = Fixed::from_floating(ldzero);
   EXPECT("0", fzero2);
 
   Fixed f11 = Fixed::from_integer (LongLong (-1l));
@@ -167,12 +167,12 @@ int run_main (int, ACE_TCHAR *[])
   TEST_EQUAL (before, full); // no rounding
 
   f14 += full;
-  const Fixed f15 = Fixed::from_string ("9876543210987654321098765432119");
+  Fixed const f15 = Fixed::from_string ("9876543210987654321098765432119");
   TEST_EQUAL (f15, f14);
 
   Fixed f16 = Fixed::from_string ("123.4567890123456789012345678901");
   f16 += Fixed::from_integer (LongLong (9876));
-  const Fixed f17 = Fixed::from_string ("9999.456789012345678901234567890");
+  Fixed const f17 = Fixed::from_string ("9999.456789012345678901234567890");
   TEST_EQUAL (f17, f16);
 
   Fixed f18 = Fixed::from_string ("197854191");

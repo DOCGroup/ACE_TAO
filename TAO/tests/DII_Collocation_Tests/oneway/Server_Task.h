@@ -19,6 +19,8 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class Server_Task : public ACE_Task_Base
 {
 public:
+  Server_Task &operator= (Server_Task const &) = delete;
+  Server_Task &operator= (Server_Task &&) = delete;
   Server_Task (ACE_TCHAR const *output,
                ACE_TCHAR const *simple_test_output,
                CORBA::ORB_ptr sorb,
@@ -33,10 +35,10 @@ public:
 
 private:
   /// Output file for server IOR
-  const ACE_TCHAR *output_;
+  ACE_TCHAR const *output_;
 
   /// Output file for Simple_Test IOR
-  const ACE_TCHAR *simple_test_output_;
+  ACE_TCHAR const *simple_test_output_;
 
   /// Manual event to wake up the main thread to create a client
   /// thread.

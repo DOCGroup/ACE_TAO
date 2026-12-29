@@ -69,7 +69,7 @@ TAO_FT_Service_Callbacks::object_is_nil (CORBA::Object_ptr obj)
   else
     {
       // else if each of the profile is nil
-      for (CORBA::ULong cnt = 0;
+      for (CORBA::ULong cnt {};
            cnt < count;
            ++cnt)
         {

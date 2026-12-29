@@ -15,6 +15,7 @@
 class BasicLog_Test
 {
  public:
+  BasicLog_Test &operator= (BasicLog_Test const &) = delete;
   enum
   { MAX_LOG_SIZE = 8192 };
 
@@ -82,8 +83,7 @@ delete_records (CORBA::ULongLong numberOfRecords);
 private:
   // not implemented
 
-  BasicLog_Test(const BasicLog_Test&);
-  BasicLog_Test& operator=(const BasicLog_Test&);
+  BasicLog_Test(BasicLog_Test const&);
 
   int
     init_factory ();
@@ -126,9 +126,9 @@ private:
   CosNaming::NamingContext_var naming_context_;
   // naming context
 
-  static const char* basic_log_factory_name_;
+  static char const* basic_log_factory_name_;
 
-  static const char* naming_service_name_;
+  static char const* naming_service_name_;
   // strings for log factory and naming service
 };
 

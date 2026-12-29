@@ -136,7 +136,7 @@ namespace TAO
       // not active in the POA, an ObjectNotActive exception is
       // raised.
       TAO_Active_Object_Map_Entry *entry {};
-      PortableServer::Servant servant = nullptr;
+      PortableServer::Servant servant {};
 
       int const result =
         active_object_map_->
@@ -177,7 +177,7 @@ namespace TAO
       // If the POA has the RETAIN policy and the specified ObjectId is in
       // the Active Object Map, this operation returns the servant
       // associated with that object in the Active Object Map.
-      PortableServer::Servant servant = nullptr;
+      PortableServer::Servant servant {};
 
       if (this->active_object_map_->find_servant_using_user_id (id, servant) == -1)
         {
@@ -277,7 +277,7 @@ namespace TAO
       // Object Map to find if there is a servant associated with the
       // Object Id value from the request. If such a servant exists, the
       // POA invokes the appropriate method on the servant.
-      PortableServer::Servant servant = nullptr;
+      PortableServer::Servant servant {};
       TAO_Active_Object_Map_Entry *active_object_map_entry {};
       int const result = this->active_object_map_->
         find_servant_using_system_id_and_user_id (system_id,
@@ -315,7 +315,7 @@ namespace TAO
       // Object Map to find if there is a servant associated with the
       // Object Id value from the request. If such a servant exists, the
       // POA invokes the appropriate method on the servant.
-      PortableServer::Servant servant = nullptr;
+      PortableServer::Servant servant {};
       TAO_Active_Object_Map_Entry *active_object_map_entry {};
       int const result = this->active_object_map_->
         find_servant_using_system_id_and_user_id (system_id,
@@ -894,7 +894,7 @@ namespace TAO
       // activated if necessary, or the default servant used, depending on
       // the applicable policies.
 
-      PortableServer::Servant servant = nullptr;
+      PortableServer::Servant servant {};
       PortableServer::ObjectId_var system_id;
 
       // @@ We need something that can find the system id using

@@ -22,7 +22,7 @@ test_i::get_string ()
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) Upcall in process ..\n"));
   // Use portable thread IDs
-  ACE_Thread_ID self_ID;
+  ACE_Thread_ID const self_ID;
   // Thread ID from Server
   ACE_Thread_ID this_ID;
   this_ID.id (this->thr_id_);

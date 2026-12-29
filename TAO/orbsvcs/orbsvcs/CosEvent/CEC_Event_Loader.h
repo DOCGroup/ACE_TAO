@@ -33,8 +33,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Event_Serv_Export TAO_CEC_Event_Loader : public TAO_Object_Loader
 {
 public:
-  TAO_CEC_Event_Loader (const TAO_CEC_Event_Loader &) = delete;
-  TAO_CEC_Event_Loader &operator= (const TAO_CEC_Event_Loader &) = delete;
+  TAO_CEC_Event_Loader (TAO_CEC_Event_Loader const &) = delete;
+  TAO_CEC_Event_Loader &operator= (TAO_CEC_Event_Loader const &) = delete;
   TAO_CEC_Event_Loader (TAO_CEC_Event_Loader &&) = delete;
   TAO_CEC_Event_Loader &operator= (TAO_CEC_Event_Loader &&) = delete;
   TAO_CEC_Event_Loader ();

@@ -11,7 +11,7 @@
 
 int send_unicast (ACE_INET_Addr const &to)
 {
-  const char *message = "this is the message!\n";
+  char const *message = "this is the message!\n";
   ACE_INET_Addr const my_addr (static_cast<u_short> (10101));
   ACE_SOCK_Dgram udp (my_addr);
   ssize_t const sent = udp.send (message, ACE_OS::strlen (message) + 1, to);

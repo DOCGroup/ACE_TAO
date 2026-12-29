@@ -11,6 +11,8 @@
 class Callback : public ACE_Log_Msg_Callback
 {
 public:
+  Callback &operator= (Callback const &) = delete;
+  Callback &operator= (Callback &&) = delete;
   void log (ACE_Log_Record &log_record) override
     {
       cerr << "Log Message Received:" << endl;

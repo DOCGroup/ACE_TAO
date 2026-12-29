@@ -141,7 +141,7 @@ ACE_UTF16_Encoding_Converter::to_utf8 (void const * source,
         }
 
       // Figure out how many bytes the result will require
-      unsigned short bytesToWrite = 0;
+      unsigned short bytesToWrite {};
       if (ch < 0x80)
         {
           bytesToWrite = 1;
@@ -206,7 +206,7 @@ ACE_UTF16_Encoding_Converter::from_utf8 (ACE_Byte const * source,
 
   while (source < sourceEnd)
     {
-      ACE_UINT32 ch = 0;
+      ACE_UINT32 ch {};
       unsigned short extraBytesToRead = trailingBytesForUTF8[*source];
       if (source + extraBytesToRead >= sourceEnd)
         {

@@ -72,7 +72,7 @@ public:
 
   /// constructor to initialize the oid
   /// makes a vb with oid portion and value portion initialized, (valid)
-  Vb( Oid const& vb, SnmpSyntax const &val, const SmiUINT32=SNMP_CLASS_SUCCESS);
+  Vb( Oid const& vb, SnmpSyntax const &val, SmiUINT32 const=SNMP_CLASS_SUCCESS);
   Vb (Vb const &vb);
 
   /**
@@ -175,7 +175,7 @@ public:
   SmiUINT32 get_syntax ();
 
   /// set the exception status
-  friend ASNMP_Export void set_exception_status( Vb *vb, const SmiUINT32 status);
+  friend ASNMP_Export void set_exception_status( Vb *vb, SmiUINT32 const status);
 
   /// return fomatted version of this object
   char const *to_string ();

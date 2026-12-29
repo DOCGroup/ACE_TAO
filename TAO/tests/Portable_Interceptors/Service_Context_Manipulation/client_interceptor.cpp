@@ -42,7 +42,7 @@ Echo_Client_Request_Interceptor::send_request (
 {
   if (CORBA::is_nil (this->orb_.in ()))
     {
-      int argc = 0;
+      int argc {};
       ACE_TCHAR **argv {};
       this->orb_ = CORBA::ORB_init (argc, argv,
                                     this->orb_id_.in ());
@@ -82,8 +82,8 @@ Echo_Client_Request_Interceptor::send_request (
   IOP::ServiceContext_var sc2 =
     ri->get_request_service_context (::service_id);
 
-  const char *buf2 =
-    reinterpret_cast<const char *> (sc2->context_data.get_buffer ());
+  char const *buf2 =
+    reinterpret_cast<char const *> (sc2->context_data.get_buffer ());
 
   if (ACE_OS::strcmp (buf2, request_msg) != 0)
     {
@@ -101,7 +101,7 @@ Echo_Client_Request_Interceptor::receive_reply (
 {
   if (CORBA::is_nil (this->orb_.in ()))
     {
-      int argc = 0;
+      int argc {};
       ACE_TCHAR **argv {};
       this->orb_ = CORBA::ORB_init (argc, argv,
                                     this->orb_id_.in ());
@@ -127,8 +127,8 @@ Echo_Client_Request_Interceptor::receive_reply (
   IOP::ServiceContext_var sc =
     ri->get_reply_service_context (::service_id);
 
-  const char *buf =
-    reinterpret_cast<const char *> (sc->context_data.get_buffer ());
+  char const *buf =
+    reinterpret_cast<char const *> (sc->context_data.get_buffer ());
 #if 0
   ACE_DEBUG ((LM_DEBUG,
               "  Received reply service context: %C\n",
@@ -146,8 +146,8 @@ Echo_Client_Request_Interceptor::receive_reply (
   IOP::ServiceContext_var sc2 =
     ri->get_request_service_context (::service_id);
 
-  const char *buf2 =
-    reinterpret_cast<const char *> (sc2->context_data.get_buffer ());
+  char const *buf2 =
+    reinterpret_cast<char const *> (sc2->context_data.get_buffer ());
 
   if (ACE_OS::strcmp (buf2, request_msg) != 0)
     {
@@ -174,7 +174,7 @@ Echo_Client_Request_Interceptor::receive_exception (
 {
   if (CORBA::is_nil (this->orb_.in ()))
     {
-      int argc = 0;
+      int argc {};
       ACE_TCHAR **argv {};
       this->orb_ = CORBA::ORB_init (argc, argv,
                                     this->orb_id_.in ());
@@ -200,8 +200,8 @@ Echo_Client_Request_Interceptor::receive_exception (
   IOP::ServiceContext_var sc =
     ri->get_reply_service_context (::service_id);
 
-  const char *buf =
-    reinterpret_cast<const char *> (sc->context_data.get_buffer ());
+  char const *buf =
+    reinterpret_cast<char const *> (sc->context_data.get_buffer ());
 
 #if 0
   ACE_DEBUG ((LM_DEBUG,
@@ -220,8 +220,8 @@ Echo_Client_Request_Interceptor::receive_exception (
   IOP::ServiceContext_var sc2 =
     ri->get_request_service_context (::service_id);
 
-  const char *buf2 =
-    reinterpret_cast<const char *> (sc2->context_data.get_buffer ());
+  char const *buf2 =
+    reinterpret_cast<char const *> (sc2->context_data.get_buffer ());
 
   if (ACE_OS::strcmp (buf2, request_msg) != 0)
     {

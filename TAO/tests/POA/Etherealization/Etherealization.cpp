@@ -14,6 +14,8 @@
 class test_i : public POA_test
 {
 public:
+  test_i &operator= (test_i const &) = delete;
+  test_i &operator= (test_i &&) = delete;
   void method () override
   {
   }
@@ -28,6 +30,8 @@ class test_i_with_reference_counting :
   public virtual POA_test
 {
 public:
+  test_i_with_reference_counting &operator= (test_i_with_reference_counting const &) = delete;
+  test_i_with_reference_counting &operator= (test_i_with_reference_counting &&) = delete;
   void method () override
   {
   }
@@ -41,6 +45,8 @@ public:
 class Servant_Activator : public PortableServer::ServantActivator
 {
 public:
+  Servant_Activator &operator= (Servant_Activator const &) = delete;
+  Servant_Activator &operator= (Servant_Activator &&) = delete;
   PortableServer::Servant incarnate (PortableServer::ObjectId const &oid,
                                      PortableServer::POA_ptr poa) override;
 

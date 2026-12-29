@@ -239,7 +239,7 @@ int TAO::FT_FaultNotifier_i::fini ()
 
 int TAO::FT_FaultNotifier_i::init (CORBA::ORB_ptr orb )
 {
-  int result = 0;
+  int result {};
   this->orb_ = CORBA::ORB::_duplicate (orb);
 
   // Use the ROOT POA for now
@@ -492,7 +492,7 @@ FT::FaultNotifier::ConsumerId TAO::FT_FaultNotifier_i::connect_structured_fault_
 
   size_t infoPos = 0;
   int looking = 1;
-  for (size_t pos = 0; looking && pos < this->proxy_infos_.size (); ++pos)
+  for (size_t pos {}; looking && pos < this->proxy_infos_.size (); ++pos)
   {
     ProxyInfo & pi = this->proxy_infos_[pos];
     if (CORBA::is_nil(pi.proxyVar_.in ()))
@@ -553,7 +553,7 @@ FT::FaultNotifier::ConsumerId TAO::FT_FaultNotifier_i::connect_sequence_fault_co
 
   size_t infoPos = 0;
   int looking = 1;
-  for (size_t pos = 0; looking && pos < this->proxy_infos_.size (); ++pos)
+  for (size_t pos {}; looking && pos < this->proxy_infos_.size (); ++pos)
   {
     ProxyInfo & pi = this->proxy_infos_[pos];
     if (CORBA::is_nil(pi.proxyVar_.in ()))

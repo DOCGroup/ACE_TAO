@@ -213,7 +213,7 @@ TAO_IORManip_IIOP_Filter::get_endpoints (TAO_Profile *profile, TAO::IIOPEndpoint
 TAO_IIOP_Profile *
 TAO_IORManip_IIOP_Filter::create_profile (TAO_Profile *profile)
 {
-  ACE_INET_Addr addr;
+  ACE_INET_Addr const addr;
   TAO_IIOP_Profile *new_profile {};
   ACE_NEW_THROW_EX (new_profile,
                    TAO_IIOP_Profile (addr,

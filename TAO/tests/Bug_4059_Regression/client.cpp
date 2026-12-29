@@ -12,7 +12,7 @@
 TAO_SYNCH_MUTEX test_lock;
 ACE_Condition<TAO_SYNCH_MUTEX> cond (test_lock);
 bool is_ok {};
-CORBA::ORB_var orb;
+CORBA::ORB_var orb {};
 
 ACE_TCHAR const *ior = ACE_TEXT ("corbaloc::localhost:5678/Test");
 

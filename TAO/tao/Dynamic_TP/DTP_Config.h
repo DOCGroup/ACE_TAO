@@ -66,10 +66,10 @@ public:
   int init (int argc, ACE_TCHAR* []) override;
 
   /// initializes the supplied set value with the configuration associated with the name, or returns false.
-  bool find (const ACE_CString& name, TAO_DTP_Definition &entry);
+  bool find (ACE_CString const& name, TAO_DTP_Definition &entry);
 
-  int bind (const ACE_CString& name, TAO_DTP_Definition &entry);
-  int rebind (const ACE_CString& name, TAO_DTP_Definition &entry);
+  int bind (ACE_CString const& name, TAO_DTP_Definition &entry);
+  int rebind (ACE_CString const& name, TAO_DTP_Definition &entry);
 
  private:
   using Registry =

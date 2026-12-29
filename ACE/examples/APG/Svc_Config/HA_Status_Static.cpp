@@ -42,7 +42,7 @@ HA_Status::init (int argc, ACE_TCHAR *argv[])
           ((LM_ERROR, ACE_TEXT ("Parse error.\n")), -1);
       }
 
-  ACE_Configuration_Heap config;
+  ACE_Configuration_Heap config {};
   config.open ();
   ACE_Registry_ImpExp config_importer (config);
   if (config_importer.import_config (config_file) == -1)
@@ -53,7 +53,7 @@ HA_Status::init (int argc, ACE_TCHAR *argv[])
                         -1);
     }
 
-  ACE_Configuration_Section_Key status_section;
+  ACE_Configuration_Section_Key status_section {};
   if (config.open_section (config.root_section (),
                            ACE_TEXT ("HAStatus"),
                            false,
@@ -65,7 +65,7 @@ HA_Status::init (int argc, ACE_TCHAR *argv[])
                         -1);
     }
 
-  u_int status_port;
+  u_int status_port {};
   if (config.get_integer_value (status_section,
                                 ACE_TEXT ("ListenPort"),
                                 status_port) == -1)

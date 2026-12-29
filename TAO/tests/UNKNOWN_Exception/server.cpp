@@ -4,7 +4,7 @@
 #include "tao/PortableServer/Root_POA.h"
 #include "ace/OS_NS_stdio.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT("ior");
 static int done {};
 
 void

@@ -8,6 +8,8 @@
 class Thread_Task : public ACE_Task <ACE_SYNCH>
 {
  public:
+  Thread_Task & operator= (Thread_Task const &) = delete;
+  Thread_Task & operator= (Thread_Task &&) = delete;
   int activate_task (CORBA::ORB_ptr orb);
 
   RTScheduling::Current::IdType* guids ();

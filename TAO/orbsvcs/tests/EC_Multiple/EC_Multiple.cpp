@@ -353,7 +353,7 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
 
       // We use this buffer to generate the names of the local
       // services.
-      const int bufsize = 512;
+      int const bufsize = 512;
       char buf[bufsize];
 
       // Register the scheduler with the naming service.
@@ -442,7 +442,7 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
 
       ACE_DEBUG ((LM_DEBUG, "connected supplier\n"));
 
-      RtecEventChannelAdmin::Observer_Handle observer_handle = 0;
+      RtecEventChannelAdmin::Observer_Handle observer_handle {};
       if (this->rmt_name_.length () != 0)
         {
           tv.set (5, 0);
@@ -579,7 +579,7 @@ RtecEventChannelAdmin::EventChannel_ptr
 Test_ECG::get_ec (CosNaming::NamingContext_ptr naming_context,
                   char const* process_name)
 {
-  const int bufsize = 512;
+  int const bufsize = 512;
   char buf[bufsize];
   ACE_OS::strcpy (buf, "EventChannel@");
   ACE_OS::strcat (buf, process_name);
@@ -765,7 +765,7 @@ Test_ECG::connect_ecg (RtecEventChannelAdmin::EventChannel_ptr local_ec,
     ACE_Scheduler_Factory::server ();
 
   // ECG name.
-  const int bufsize = 512;
+  int const bufsize = 512;
   char ecg_name[bufsize];
   ACE_OS::strcpy (ecg_name, "ecg_");
   ACE_OS::strcat (ecg_name, this->lcl_name_.c_str ());
@@ -802,7 +802,7 @@ Test_ECG::push_supplier (void * /* cookie */,
     }
   else
     {
-      int i = 0;
+      int i {};
       for (; i < this->hp_consumers_; ++i)
         {
           this->consumers_[i]->push (events);
@@ -972,7 +972,7 @@ Test_ECG::shutdown ()
 void
 Test_ECG::dump_results ()
 {
-  const int bufsize = 512;
+  int const bufsize = 512;
   ACE_TCHAR buf[bufsize];
 
   int i;
@@ -1292,7 +1292,7 @@ Test_Supplier::activate (char const* name,
   RtecScheduler::Scheduler_ptr server =
     ACE_Scheduler_Factory::server ();
 
-  const int bufsize = 512;
+  int const bufsize = 512;
   char buf[bufsize];
   ACE_OS::strcpy (buf, "consumer_");
   ACE_OS::strcat (buf, name);
@@ -1510,7 +1510,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   Test_ECG,
                   -1);
 
-  const int status = test->run (argc, argv);
+  int const status = test->run (argc, argv);
 
   delete test;
   return status;

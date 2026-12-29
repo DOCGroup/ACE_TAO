@@ -16,7 +16,7 @@ public:
   Quoter_Stock_Factory_i &operator= (Quoter_Stock_Factory_i const &) = delete;
   Quoter_Stock_Factory_i &operator= (Quoter_Stock_Factory_i &&) = delete;
 
-  Quoter::Stock_ptr get_stock (const char *symbol) override;
+  Quoter::Stock_ptr get_stock (char const *symbol) override;
 
 private:
   PortableServer::POA_var stock_factory_poa_;

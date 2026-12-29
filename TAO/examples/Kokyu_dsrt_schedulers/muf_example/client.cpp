@@ -353,7 +353,7 @@ Worker::Worker (CORBA::ORB_ptr orb,
 int
 Worker::svc ()
 {
-  const char * name = 0;
+  char const * name = 0;
   /*
   ACE_DEBUG ((LM_DEBUG, "(%t|%T):about to sleep for %d sec\n", sleep_time_));
   ACE_OS::sleep (sleep_time_);

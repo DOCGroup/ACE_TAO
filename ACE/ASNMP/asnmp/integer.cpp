@@ -57,7 +57,7 @@ int SnmpUInt32::valid() const
 }
 
 // overloaded assignment
-SnmpUInt32& SnmpUInt32::operator=( const unsigned long int i)
+SnmpUInt32& SnmpUInt32::operator=( unsigned long int const i)
 {
   smival.value.uNumber = i;
   valid_flag = true;

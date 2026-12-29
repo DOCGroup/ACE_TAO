@@ -26,6 +26,8 @@ class TAO_CSD_FW_Export TAO_CSD_Default_Servant_Dispatcher
   : public virtual TAO_Default_Servant_Dispatcher
 {
 public:
+  TAO_CSD_Default_Servant_Dispatcher &operator= (TAO_CSD_Default_Servant_Dispatcher const &) = delete;
+  TAO_CSD_Default_Servant_Dispatcher &operator= (TAO_CSD_Default_Servant_Dispatcher &&) = delete;
   ~TAO_CSD_Default_Servant_Dispatcher () override;
 
   /// Factory method for creating new CSD Root POA.

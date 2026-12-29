@@ -39,7 +39,7 @@ Generator::gen_string (int max_length)
 {
   CORBA::ULong const len = (CORBA::ULong) (::ACE_OS::rand () % max_length);
   char *buf = CORBA::string_alloc (len);
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   while (i < len)
     {
@@ -66,7 +66,7 @@ Generator::gen_wstring (int max_length)
 {
   CORBA::ULong const len = (CORBA::ULong) (::ACE_OS::rand () % max_length);
   CORBA::WChar *buf = CORBA::wstring_alloc (len);
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
   CORBA::WChar const limit = ACE_OutputCDR::wchar_maxbytes() == 1 ? ACE_OCTET_MAX : ACE_WCHAR_MAX;
   while (i < len)
     {
@@ -82,7 +82,7 @@ Generator::gen_wstring (int max_length)
   return buf;
 }
 
-const Param_Test::Fixed_Struct
+Param_Test::Fixed_Struct const
 Generator::gen_fixed_struct ()
 {
   this->fixed_struct_.l = ACE_OS::rand ();
@@ -95,7 +95,7 @@ Generator::gen_fixed_struct ()
   return this->fixed_struct_;
 }
 
-const Param_Test::Step
+Param_Test::Step const
 Generator::gen_step ()
 {
   this->step_.name.id = this->gen_string ();

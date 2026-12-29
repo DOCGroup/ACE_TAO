@@ -18,6 +18,8 @@
 class HA_Proactive_Service : public ACE_Service_Handler
 {
 public:
+  HA_Proactive_Service &operator= (HA_Proactive_Service const &) = delete;
+  HA_Proactive_Service &operator= (HA_Proactive_Service &&) = delete;
   ~HA_Proactive_Service () override
   {
     if (this->handle () != ACE_INVALID_HANDLE)
@@ -31,7 +33,7 @@ public:
   /// This method will be called when an asynchronous read
   /// completes on a stream.
   void handle_read_stream
-    (const ACE_Asynch_Read_Stream::Result &result) override;
+    (ACE_Asynch_Read_Stream::Result const &result) override;
 
   /// This method will be called when an asynchronous write
   /// completes on a stream.
@@ -52,6 +54,8 @@ class HA_Proactive_Acceptor :
     public ACE_Asynch_Acceptor<HA_Proactive_Service>
 {
 public:
+  HA_Proactive_Acceptor &operator= (HA_Proactive_Acceptor const &) = delete;
+  HA_Proactive_Acceptor &operator= (HA_Proactive_Acceptor &&) = delete;
   int validate_connection
     (ACE_Asynch_Accept::Result const &result,
      ACE_INET_Addr const &remote,

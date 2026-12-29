@@ -64,7 +64,7 @@ public:
   void destroy ();
 
   /// Destroy streams associated with <flowname>.
-  void destroy (const ACE_CString &flowname);
+  void destroy (ACE_CString const &flowname);
 
   /// Add new streamctrl.
   void add_streamctrl (ACE_CString const &flowname,

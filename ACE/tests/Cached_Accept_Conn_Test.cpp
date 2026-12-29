@@ -26,8 +26,8 @@
 #pragma warning(disable:4503)
 #endif /* _MSC_VER */
 
-int connection_accepted = 0;
-int debug = 0;
+int connection_accepted {};
+int debug {};
 
 template <class SVC_HANDLER, ACE_PEER_ACCEPTOR_1>
 Accept_Strategy<SVC_HANDLER, ACE_PEER_ACCEPTOR_2>::Accept_Strategy (CACHED_CONNECT_STRATEGY &caching_connect_strategy)

@@ -88,7 +88,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root_poa->activate_object (std::addressof (server_impl));
 
 
-      CORBA::Object_var server = server_impl._this();
+      CORBA::Object_var const server = server_impl._this ();
 
       CORBA::String_var const ior = orb->object_to_string (server.in ());
 

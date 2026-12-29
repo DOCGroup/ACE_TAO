@@ -63,11 +63,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        // Register it with the RootPOA.
        PortableServer::ObjectId_var oid =
          poa->activate_object( messenger_servant.in() );
-       CORBA::Object_var messenger_obj = poa->id_to_reference( oid.in() );
+       CORBA::Object_var const messenger_obj = poa->id_to_reference (oid.in ());
 
        // Generating the ior file is just for the purpose of synchronize the
        // the startup of the server and consumer.
-       CORBA::String_var ior = orb->object_to_string(messenger_obj.in());
+       CORBA::String_var const ior = orb->object_to_string (messenger_obj.in ());
        if (ior_output_file != ACE_TEXT("")) {
          std::ofstream outfile(ACE_TEXT_ALWAYS_CHAR(ior_output_file.c_str()));
          outfile << ior.in();

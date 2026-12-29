@@ -30,7 +30,7 @@ private:
   void test_user_exception_expected (Test::Hello_ptr hello_ptr);
   void test_user_exception_not_expected (Test::Hello_ptr hello_ptr);
 
-  const ACE_TCHAR *input_;
+  ACE_TCHAR const *input_;
 
   CORBA::ORB_var corb_;
 };

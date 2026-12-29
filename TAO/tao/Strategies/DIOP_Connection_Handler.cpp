@@ -334,7 +334,7 @@ TAO_DIOP_Connection_Handler::release_os_resources ()
 int
 TAO_DIOP_Connection_Handler::add_transport_to_cache ()
 {
-  ACE_INET_Addr addr;
+  ACE_INET_Addr const addr;
 
   // This function is called by the acceptor to add this
   // transport to the transport cache.  This is really

@@ -12,16 +12,20 @@
 
 // Don't change the strings thinking that they are typos
 
-const ACE_Byte normal_stream[] = "This is a sample test stream, to test simple Base64 encoding";
+ACE_Byte const normal_stream[] = "This is a sample test stream, to test simple Base64 encoding";
 
-const ACE_Byte one_padded_stream[] = "This stream is different from the above in that, it results in one padding character to be adde";
+ACE_Byte const one_padded_stream[] =
+  "This stream is different from the above in that, it results in one padding character to be"
+  " adde";
 
-const ACE_Byte two_padded_stream[] = "This stream is different from the above in that, it results in two padding characters to be addedddd";
+ACE_Byte const two_padded_stream[] =
+  "This stream is different from the above in that, it results in two padding characters to b"
+  "e addedddd";
 
 int
 encode_decode_stream (ACE_Byte const * stream, size_t length)
 {
-  size_t encode_len = 0;
+  size_t encode_len {};
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Input stream = %C\n"),
@@ -42,7 +46,7 @@ encode_decode_stream (ACE_Byte const * stream, size_t length)
 
   std::unique_ptr<ACE_Byte[]> cleanup_encodeBuf (encodeBuf);
 
-  size_t decode_len = 0;
+  size_t decode_len {};
   ACE_Byte* decodeBuf = ACE_Base64::decode (encodeBuf, &decode_len);
 
   if (decodeBuf == nullptr)
@@ -75,7 +79,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_UNUSED_ARG (argv);
 
   ACE_START_TEST (ACE_TEXT ("Codecs_Test"));
-  int status = 0;
+  int status {};
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("This is ACE Version %u.%u.%u\n\n"),

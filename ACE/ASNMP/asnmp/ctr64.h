@@ -61,13 +61,13 @@ public:
   unsigned long low() const;
 
   /// set the high part
-  void set_high( const unsigned long h);
+  void set_high( unsigned long const h);
 
   /// set the low part
-  void set_low( const unsigned long l);
+  void set_low( unsigned long const l);
 
   /// overloaded assignment
-  Counter64& operator=( const ACE_UINT64 rhs);
+  Counter64& operator=( ACE_UINT64 const rhs);
 
   /// overloaded assignment
   Counter64 &operator= (Counter64 const &rhs);

@@ -5,8 +5,8 @@
 #include "ace/Get_Opt.h"
 #include "ace/SString.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-const char *cert_file = "cacert.pem";
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
+char const *cert_file = "cacert.pem";
 long number_iterations = 1;
 long data_size = 3461724;
 bool shutdown_server = false;
@@ -76,7 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TX_Object_var txObject =
         TX_Object::_narrow (obj.in ());
 
-      DataSeq data_input;
+      DataSeq data_input {};
 
       CORBA::ULong const len = data_size;
 
@@ -96,7 +96,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           txObject->send (data_input);
 
-          DataSeq_var data_output;
+          DataSeq_var data_output {};
 
           txObject->recv (data_output.out ());
 

@@ -105,7 +105,7 @@ ACE_Stream_Head<ACE_SYNCH_USE, TIME_POLICY>::put (ACE_Message_Block *mb,
                                      ACE_Time_Value *tv)
 {
   ACE_TRACE ("ACE_Stream_Head<ACE_SYNCH_USE, TIME_POLICY>::put");
-  int res = 0;
+  int res {};
 
   if (mb->msg_type () == ACE_Message_Block::MB_IOCTL
       && (res = this->control (mb)) == -1)

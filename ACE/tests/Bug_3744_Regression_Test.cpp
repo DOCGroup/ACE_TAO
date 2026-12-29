@@ -51,7 +51,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Bug_3744_Regression_Test"));
 
-  int status = 0;
+  int status {};
   int result;
 
   if ((result = getmacaddress_test ()) != 0)

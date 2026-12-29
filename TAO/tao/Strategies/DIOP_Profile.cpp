@@ -254,7 +254,7 @@ TAO_DIOP_Profile::parse_string_i (char const *ior)
 
   if (std::strcmp (this->endpoint_.host_.in (), "") == 0)
     {
-      ACE_INET_Addr host_addr;
+      ACE_INET_Addr const host_addr;
 
       char tmp_host [MAXHOSTNAMELEN + 1];
 

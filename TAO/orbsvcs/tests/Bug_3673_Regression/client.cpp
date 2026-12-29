@@ -3,7 +3,7 @@
 #include "ace/Get_Opt.h"
 
 
-const ACE_TCHAR *ior = ACE_TEXT("file://shutdown.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://shutdown.ior");
 bool shutdown_nsmain {};
 int test_count = 10;
 

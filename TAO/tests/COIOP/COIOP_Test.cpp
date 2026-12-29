@@ -6,8 +6,8 @@
 #include "ace/Manual_Event.h"
 #include "tao/Strategies/advanced_resource.h"
 
-const ACE_TCHAR *output = ACE_TEXT("test.ior");
-const ACE_TCHAR *input = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *output = ACE_TEXT("test.ior");
+ACE_TCHAR const *input = ACE_TEXT("file://test.ior");
 ACE_CString server_orb;
 ACE_CString client_orb;
 CORBA::Boolean result = false;

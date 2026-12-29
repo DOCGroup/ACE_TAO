@@ -9,6 +9,7 @@
  */
 
 #include "test_config.h"
+#include <iterator>
 #include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/INET_Addr.h"
@@ -127,7 +128,7 @@ static bool test_multiple ()
   do
     {
       ++count;      // If lookup succeeded, there's at least one
-      ntp.addr_to_string (addr_string, sizeof (addr_string));
+      ntp.addr_to_string (addr_string, std::size (addr_string));
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("IPv4 %B: %s\n"), count, addr_string));
     }
   while (ntp.next ());
@@ -144,7 +145,7 @@ static bool test_multiple ()
   do
     {
       ++count;      // If lookup succeeded, there's at least one
-      ntp6.addr_to_string (addr_string, sizeof (addr_string));
+      ntp6.addr_to_string (addr_string, std::size (addr_string));
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("IPv6 %B: %s\n"), count, addr_string));
     }
   while (ntp6.next ());
@@ -280,10 +281,10 @@ int run_main (int, ACE_TCHAR *[])
 #if defined(ACE_HAS_IPV6)
               if (addr_port.get_type() == check.get_type() && addr_port.get_size() == check.get_size()){
                 if (addr_port.get_type() == AF_INET6) {
-                  const struct sockaddr_in6 *addr_port_in6 =
-                    static_cast<const struct sockaddr_in6*> (addr_port.get_addr());
-                  const struct sockaddr_in6 *check_in6 =
-                    static_cast<const struct sockaddr_in6*> (check.get_addr());
+                  struct sockaddr_in6 const *addr_port_in6 =
+                    static_cast<struct sockaddr_in6 const*> (addr_port.get_addr());
+                  struct sockaddr_in6 const *check_in6 =
+                    static_cast<struct sockaddr_in6 const*> (check.get_addr());
 
                   ACE_ERROR((LM_ERROR, ACE_TEXT ("  addr_port_in6->sin6_family=%d, check_in6->sin6_family=%d\n")
                     , (int)addr_port_in6->sin6_family, (int)check_in6->sin6_family));

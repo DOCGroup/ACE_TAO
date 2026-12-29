@@ -5,7 +5,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/Manual_Event.h"
 
-static const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
+static ACE_TCHAR const *ior_output_file = ACE_TEXT("test.ior");
 
 static int
 write_iors_to_file (char const *first_ior)

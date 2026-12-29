@@ -13,7 +13,7 @@ RT_Properties::RT_Properties ()
 }
 
 RT_Properties *
-RT_Properties::read_from (const ACE_TCHAR *file_name)
+RT_Properties::read_from (ACE_TCHAR const *file_name)
 {
   FILE *fp = ACE_OS::fopen (file_name, "r");
 
@@ -90,12 +90,12 @@ RT_Properties::priority_bands ()
 }
 
 void
-RT_Properties::ior_source (const ACE_TCHAR *s)
+RT_Properties::ior_source (ACE_TCHAR const *s)
 {
   this->ior_source_ = s;
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 RT_Properties::ior_source ()
 {
   return this->ior_source_.c_str ();

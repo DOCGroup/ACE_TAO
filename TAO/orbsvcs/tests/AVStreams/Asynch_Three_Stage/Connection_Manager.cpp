@@ -598,7 +598,7 @@ Connection_Manager::add_streamctrl (ACE_CString const &flowname,
 }
 
 void
-Connection_Manager::destroy (const ACE_CString &flowname)
+Connection_Manager::destroy (ACE_CString const &flowname)
 {
   this->protocol_objects_.unbind (flowname);
   this->receivers_.unbind (flowname);

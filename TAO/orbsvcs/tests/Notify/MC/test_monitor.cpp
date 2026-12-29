@@ -12,10 +12,10 @@ using namespace ACE_VERSIONED_NAMESPACE_NAME::ACE::Monitor_Control;
 
 #include "MonitorTestInterfaceS.h"
 extern "C" int
-sorter (const void* a, const void* b)
+sorter (void const* a, void const* b)
 {
-  const char* left = *(reinterpret_cast<const char* const*> (a));
-  const char* right = *(reinterpret_cast<const char* const*> (b));
+  char const* left = *(reinterpret_cast<char const* const*> (a));
+  char const* right = *(reinterpret_cast<char const* const*> (b));
   return ACE_OS::strcmp (left, right);
 }
 
@@ -42,8 +42,8 @@ public:
   finished (MonitorTestInterface::Which proc) override;
 
 private:
-  void brain_dump (const char * context);
-  void stat_dump (const char * statName);
+  void brain_dump (char const * context);
+  void stat_dump (char const * statName);
   void consumer_stats_check ();
 private:
   ACE_CString base_ {};
@@ -53,10 +53,10 @@ private:
 void
 MonitorTestInterface_i::running (MonitorTestInterface::Which proc)
 {
-  ACE_CString str;
-  Monitor::Data_var data;
-  Monitor::NameList list;
-  Monitor::Numeric num;
+  ACE_CString str {};
+  Monitor::Data_var data {};
+  Monitor::NameList list {};
+  Monitor::Numeric num {};
 
   switch (proc)
     {
@@ -181,7 +181,7 @@ MonitorTestInterface_i::consumer_stats_check ()
   CORBA::ULong const length = names->length ();
   for(CORBA::ULong i = 0; i < length; i++)
     {
-      const char * name = names[i].in ();
+      char const * name = names[i].in ();
       size_t slashcount = 0;
       bool isConsumerQueueSize = false;
       for (size_t nCh = 0; name[nCh] != 0 && slashcount < 3; ++nCh)
@@ -217,7 +217,7 @@ MonitorTestInterface_i::consumer_stats_check ()
                 name,
                 queueSizeNum.last));
           }
-        catch (const CORBA::Exception& ex)
+        catch (CORBA::Exception const& ex)
           {
             ex._tao_print_exception (name);
           }
@@ -231,7 +231,7 @@ MonitorTestInterface_i::consumer_stats_check ()
 }
 
 void
-MonitorTestInterface_i::brain_dump(const char * /*context*/)
+MonitorTestInterface_i::brain_dump(char const * /*context*/)
 {
 #if 0 // verbose output should be controlled via a command line option
   ACE_DEBUG ((LM_DEBUG, "\nStatistics as of: %s\n", context));
@@ -242,14 +242,14 @@ MonitorTestInterface_i::brain_dump(const char * /*context*/)
   ACE_DEBUG ((LM_DEBUG, "Statistic names [%d]\n", (int)length));
 
   // It's much easier to read once it's sorted
-  const char** narray = 0;
+  char const** narray = 0;
   ACE_NEW_THROW_EX (narray,
-                    const char* [length],
+                    char const* [length],
                     CORBA::NO_MEMORY ());
   for(CORBA::ULong i = 0; i < length; i++)
     narray[i] = names[i].in ();
   ACE_OS::qsort (narray, length,
-                 sizeof (const char*), sorter);
+                 sizeof (char const*), sorter);
 
   for(CORBA::ULong i = 0; i < length; i++)
     {
@@ -260,7 +260,7 @@ MonitorTestInterface_i::brain_dump(const char * /*context*/)
 }
 
 void
-MonitorTestInterface_i::stat_dump (const char * statName)
+MonitorTestInterface_i::stat_dump (char const * statName)
 {
   try
     {
@@ -290,7 +290,7 @@ MonitorTestInterface_i::stat_dump (const char * statName)
         }
       }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (statName);
     }

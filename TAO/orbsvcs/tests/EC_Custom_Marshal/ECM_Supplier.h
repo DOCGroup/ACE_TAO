@@ -91,7 +91,7 @@ public:
 
   void push_supplier (void* supplier_cookie,
                       RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer,
-                      const RtecEventComm::EventSet &events);
+                      RtecEventComm::EventSet const &events);
   // Callback method for suppliers, we push for them to their
   // consumers and take statistics on the way.
   // It is possible that we ignore the <consumer> parameter when
@@ -111,20 +111,20 @@ private:
   Test_Supplier* suppliers_[ECMS_Driver::MAX_SUPPLIERS];
   // The suppliers array.
 
-  int n_suppliers_;
+  int n_suppliers_ {};
   // The number of suppliers.
 
-  int event_count_;
+  int event_count_ {};
   // How many messages we will send in each suppliers.
 
-  int event_period_;
+  int event_period_ {};
   // The time between each event generation, in microseconds.
 
-  int event_size_;
+  int event_size_ {};
   // The event size (number of elements in the payload).
 
-  int event_a_;
-  int event_b_;
+  int event_a_ {};
+  int event_b_ {};
   // We send two types of events, with different contents.
 
   ACE_TCHAR const* pid_file_name_ {};

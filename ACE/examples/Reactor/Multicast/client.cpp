@@ -13,7 +13,7 @@
 
 
 // Multi-cast address.
-static const char *MCAST_ADDR = ACE_DEFAULT_MULTICAST_ADDR;
+static char const *MCAST_ADDR = ACE_DEFAULT_MULTICAST_ADDR;
 
 // UDP port.
 static constexpr int UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;

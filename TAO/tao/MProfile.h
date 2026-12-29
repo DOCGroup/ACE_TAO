@@ -213,7 +213,7 @@ private:
   TAO_Profile **pfiles_;
 
   /// Points to the next profile to be used.  0 ... size_
-  TAO_PHandle current_;
+  TAO_PHandle current_ {};
 
   /// Max size of array
   TAO_PHandle size_;

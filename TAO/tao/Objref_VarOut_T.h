@@ -76,8 +76,8 @@ protected:
 
 private:
   // Unimplemented - prevents widening assignment.
-  TAO_Objref_Var_T (const TAO_Base_var &);
-  void operator= (const TAO_Base_var &);
+  TAO_Objref_Var_T (TAO_Base_var const &);
+  void operator= (TAO_Base_var const &);
 };
 
 /**

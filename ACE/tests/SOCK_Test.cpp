@@ -22,7 +22,7 @@
 #include <memory>
 
 
-static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
+static char const ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
 
 ACE_THR_FUNC_RETURN
 client (void *arg)

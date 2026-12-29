@@ -140,7 +140,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // We start an ACE_Profile_Timer here...
       timer.start ();
 
-      int i = 0;
+      int i {};
 
       for (i = 0; i < iterations; ++i)
         {
