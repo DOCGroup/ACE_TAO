@@ -141,7 +141,7 @@ TAO_AttributeDef_i::mode ()
 CORBA::AttributeMode
 TAO_AttributeDef_i::mode_i ()
 {
-  u_int mode = 0;
+  u_int mode {};
   this->repo_->config ()->get_integer_value (this->section_key_,
                                              ACE_TEXT("mode"),
                                              mode);
@@ -193,7 +193,7 @@ CORBA::ExceptionDefSeq *
 TAO_AttributeDef_i::get_exceptions ()
 {
   std::deque<ACE_TString> path_queue;
-  int index = 0;
+  int index {};
   ACE_Configuration::VALUETYPE type;
   ACE_TString field_name;
 
@@ -265,7 +265,7 @@ CORBA::ExceptionDefSeq *
 TAO_AttributeDef_i::put_exceptions ()
 {
   std::deque<ACE_TString> path_queue;
-  int index = 0;
+  int index {};
   ACE_Configuration::VALUETYPE type;
   ACE_TString field_name;
 

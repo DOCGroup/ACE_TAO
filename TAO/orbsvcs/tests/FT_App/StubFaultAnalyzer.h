@@ -99,26 +99,26 @@ private:
   /**
    * A file to write to to signal "ready".
    */
-  const ACE_TCHAR * readyFile_;
+  ACE_TCHAR const * readyFile_;
 
   /**
    * The detector's IOR (-d option).
    */
-  const ACE_TCHAR * detector_ior_;
+  ACE_TCHAR const * detector_ior_;
 
   ::FT::FaultDetectorFactory_var factory_;
 
   /**
    * The notifier's IOR (-n option)
    */
-  const ACE_TCHAR * notifier_ior_;
+  ACE_TCHAR const * notifier_ior_;
 
   ::FT::FaultNotifier_var notifier_;
 
   /**
    * Replica IOR strings from the -r options.
    */
-  ACE_Vector < const char * > replicaIORs;
+  ACE_Vector < char const * > replicaIORs;
 
   ACE_Vector < FT::PullMonitorable_var > replicas_;
 

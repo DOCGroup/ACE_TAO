@@ -100,7 +100,7 @@ namespace
 
     CORBA::Object_ptr combined_ior ()
     {
-      const CORBA::ULong pcount = base_profiles_.profile_count ();
+      CORBA::ULong const pcount = base_profiles_.profile_count ();
       for (CORBA::ULong i {}; i < pcount; ++i)
         {
           if (!combine_profile (i))
@@ -134,7 +134,7 @@ namespace
     }
 
   private:
-    bool combine_profile(const CORBA::ULong i)
+    bool combine_profile(CORBA::ULong const i)
     {
       try
         {
@@ -314,7 +314,7 @@ namespace TAO
       char * const pos = find_delimiter (ior.inout (),
                                         profile.object_key_delimiter ());
 
-      const ACE_CString partial_ior (ior.in (), (pos - ior.in ()) + 1);
+      ACE_CString const partial_ior (ior.in (), (pos - ior.in ()) + 1);
 
       if (TAO_debug_level > 0)
         {

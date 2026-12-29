@@ -26,7 +26,7 @@
 #if defined (ACE_HAS_THREADS)
 
 namespace {
-  const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
+  char const ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
 
   // Number of connections to run
   int opt_nconnections = 5;

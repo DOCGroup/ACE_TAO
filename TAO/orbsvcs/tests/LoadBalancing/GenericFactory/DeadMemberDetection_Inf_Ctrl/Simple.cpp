@@ -3,9 +3,9 @@
 
 extern int pong_delay;
 
-const char *location1 = "MyLocation 1";
-const char *location2 = "MyLocation 2";
-const char *location3 = "MyLocation 3";
+char const *location1 = "MyLocation 1";
+char const *location2 = "MyLocation 2";
+char const *location3 = "MyLocation 3";
 
 Simple::Simple (int server_id)
 : server_id_ (server_id)

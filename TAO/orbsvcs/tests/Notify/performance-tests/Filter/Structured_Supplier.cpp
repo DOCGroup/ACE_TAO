@@ -19,7 +19,7 @@
 
 static TAO_Notify_Tests_StructuredPushSupplier* supplier_1 = 0;
 static int max_events = 1000;
-static const ACE_TCHAR *ior_output_file = ACE_TEXT ("supplier.ior");
+static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");
 
 // Subroutine Section
 class sig_i : public POA_sig
@@ -69,6 +69,8 @@ private:
 class Supplier_Client : public Notify_Test_Client
 {
 public:
+  Supplier_Client& operator= (Supplier_Client const&) = delete;
+  Supplier_Client& operator= (Supplier_Client&&) = delete;
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 

@@ -33,6 +33,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_PortableGroup_Export TAO_UIPMC_Endpoint : public TAO_Endpoint
 {
 public:
+  TAO_UIPMC_Endpoint & operator= (TAO_UIPMC_Endpoint const &) = delete;
+  TAO_UIPMC_Endpoint & operator= (TAO_UIPMC_Endpoint &&) = delete;
   TAO_UIPMC_Endpoint ();
   TAO_UIPMC_Endpoint (ACE_INET_Addr const &addr);
 

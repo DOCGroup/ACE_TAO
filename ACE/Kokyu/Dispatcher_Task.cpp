@@ -10,7 +10,7 @@
 namespace
 //anonymous namespace - use this to avoid polluting the global namespace
 {
-  const int ALLOC_POOL_CHUNKS = 200;
+  int const ALLOC_POOL_CHUNKS = 200;
 }
 
 namespace Kokyu

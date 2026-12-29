@@ -12,7 +12,7 @@ MT_AMH_Server::MT_AMH_Server (int &argc, ACE_TCHAR **argv)
 void
 MT_AMH_Server::usage (char const *message)
 {
-  static const char * usage =
+  static char const * usage =
     "invoke as: mt_server -o <ior_output_file>\n"
     " -n <num_threads>\n"
     "-s <sleep_time (in microseconds)>\n";

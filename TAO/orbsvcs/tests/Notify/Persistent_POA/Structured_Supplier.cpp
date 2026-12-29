@@ -72,6 +72,8 @@ private:
 class Supplier_Client : public Notify_Test_Client
 {
 public:
+  Supplier_Client& operator= (Supplier_Client const&) = delete;
+  Supplier_Client& operator= (Supplier_Client&&) = delete;
   int parse_args (int argc, ACE_TCHAR* argv[]) override;
 };
 
@@ -170,12 +172,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
     if (status == 0)
     {
-      static const char* ec_name = "MyEventChannel";
+      static char const* const ec_name = "MyEventChannel";
       CosNotifyChannelAdmin::EventChannel_var ec =
         client.create_event_channel (ec_name, 0);
 
-      static const int max = 20;
-      int count = 0;
+      static int const max = 20;
+      int count {};
       while(ACE_OS::access(ACE_TEXT_ALWAYS_CHAR(notify2ior), R_OK) == -1 && count < max)
         {
           ACE_OS::sleep (1);
@@ -197,16 +199,16 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         {
           ec = client.create_event_channel (ec_name, 0);
         }
-      catch (const CORBA::TRANSIENT&)
+      catch (CORBA::TRANSIENT const&)
         {
         }
-      catch (const CORBA::COMM_FAILURE&)
+      catch (CORBA::COMM_FAILURE const&)
         {
         }
 
       ec = client.create_event_channel (ec_name, 0);
 
-      CORBA::ORB_ptr orb = client.orb ();
+      CORBA::ORB_ptr const orb = client.orb ();
 
       // Activate the signaler with the POA
       sig_impl.reset( new sig_i(orb));

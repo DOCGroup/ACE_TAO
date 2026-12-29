@@ -22,6 +22,8 @@ class Event_impl : public virtual OBV_Event,
 class Event_factory : public CORBA::ValueFactoryBase
 {
 public:
+  Event_factory& operator= (Event_factory const&) = delete;
+  Event_factory& operator= (Event_factory&&) = delete;
   // create (...) would go here
 
 protected:

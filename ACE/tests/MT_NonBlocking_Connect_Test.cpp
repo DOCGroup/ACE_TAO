@@ -13,6 +13,7 @@
  */
 
 #include "test_config.h"
+#include <iterator>
 #include "ace/Reactor.h"
 #include "ace/Select_Reactor.h"
 #include "ace/TP_Reactor.h"
@@ -156,7 +157,7 @@ private:
 int
 Connect_Thread::svc ()
 {
-  size_t const nr_names = sizeof hosts / sizeof (char *);
+  size_t const nr_names = std::size (hosts);
   ACE_INET_Addr *addresses = new ACE_INET_Addr[nr_names];
 
   for (size_t i = 0; i < nr_names; ++i)

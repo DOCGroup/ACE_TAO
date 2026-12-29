@@ -373,8 +373,7 @@ TAO_RT_ORB::create_threadpool_policy (RTCORBA::ThreadpoolId threadpool)
 }
 
 RTCORBA::PriorityBandedConnectionPolicy_ptr
-TAO_RT_ORB::create_priority_banded_connection_policy (const
-                                                      RTCORBA::PriorityBands & priority_bands)
+TAO_RT_ORB::create_priority_banded_connection_policy (RTCORBA::PriorityBands const & priority_bands)
 {
   TAO_PriorityBandedConnectionPolicy *tmp {};
   ACE_NEW_THROW_EX (tmp,

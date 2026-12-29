@@ -63,7 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
   ORB_Runner *runner = new ORB_Runner (orb.in ());
   int poa_delay = 10;
-  int shutdown_delay = 0;
+  int shutdown_delay {};
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Start server main\n"));
 

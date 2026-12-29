@@ -14,7 +14,7 @@
 #include <cstdint>
 #include <memory>
 
-static const char message[] = "abcdefghijklmnopqrstuvwxyz";
+static char const message[] = "abcdefghijklmnopqrstuvwxyz";
 static constexpr size_t message_size = 26;
 static int iteration = 1;
 

@@ -52,6 +52,8 @@ private:
   Receiver_var receiver_var_ {};
 
 public:    // User declarations
+  TChatClientWindow& operator= (TChatClientWindow const&) = delete;
+  TChatClientWindow& operator= (TChatClientWindow&&) = delete;
   __fastcall TChatClientWindow (TComponent* Owner);
 
 protected: // Message handlers

@@ -52,7 +52,7 @@ SnmpSyntax *TimeTicks::clone() const
 }
 
 // overloaded assignment from ulong
-TimeTicks& TimeTicks::operator=( const unsigned long int i)
+TimeTicks& TimeTicks::operator=( unsigned long int const i)
 {
   smival.value.uNumber = i;
   return *this;

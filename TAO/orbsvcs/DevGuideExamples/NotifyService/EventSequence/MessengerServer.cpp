@@ -4,7 +4,7 @@
 #include <fstream>
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("Messenger.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("Messenger.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -50,7 +50,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     PortableServer::Servant_var<Messenger_i> messenger_servant =
       new Messenger_i (orb.in ());
-    PortableServer::ObjectId_var oid = poa->activate_object (messenger_servant.in());
+    PortableServer::ObjectId_var const oid = poa->activate_object (messenger_servant.in ());
     obj = poa->id_to_reference (oid.in ());
     CORBA::String_var str = orb->object_to_string (obj.in());
 
@@ -62,7 +62,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     orb->run ();
     orb->destroy ();
   }
-  catch(const CORBA::Exception& ex)
+  catch(CORBA::Exception const& ex)
   {
     std::cerr << " Caught Exception: " << ex << std::endl;
     return 1;

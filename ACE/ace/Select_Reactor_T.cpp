@@ -390,7 +390,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::open
   this->timer_queue_ = tq;
   this->notify_handler_ = notify;
 
-  int result = 0;
+  int result {};
 
   // Allows the signal handler to be overridden.
   if (this->signal_handler_ == nullptr)
@@ -676,7 +676,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::register_handler
 {
   ACE_TRACE ("ACE_Select_Reactor_T::register_handler");
 
-  int result = 0;
+  int result {};
 
 #if (ACE_NSIG > 0)
   for (int s = 1; s < ACE_NSIG; ++s)
@@ -700,7 +700,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::remove_handler
   (ACE_Sig_Set const &sigset)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::remove_handler");
-  int result = 0;
+  int result {};
 
 #if (ACE_NSIG > 0)
   for (int s = 1; s < ACE_NSIG; ++s)
@@ -1339,9 +1339,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::dispatch
 {
   ACE_TRACE ("ACE_Select_Reactor_T::dispatch");
 
-  int io_handlers_dispatched = 0;
-  int other_handlers_dispatched = 0;
-  int signal_occurred = 0;
+  int io_handlers_dispatched {};
+  int other_handlers_dispatched {};
+  int signal_occurred {};
   // The following do/while loop keeps dispatching as long as there
   // are still active handles.  Note that the only way we should ever
   // iterate more than once through this loop is if signals occur

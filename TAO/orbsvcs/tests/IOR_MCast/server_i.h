@@ -31,7 +31,7 @@ private:
   ACE_TCHAR **argv_ {};
   // arguments from command line.
 
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
   // ORB
 
   TAO_IOR_Multicast* ior_multicast_;
@@ -40,7 +40,7 @@ private:
   CORBA::String_var service_ior_;
   // The IOR string of the service.
 
-  CORBA::String_var mcast_address_;
+  CORBA::String_var mcast_address_ {};
   // Address of the multicast address where to listen for requests for */
   // the server. */
 };

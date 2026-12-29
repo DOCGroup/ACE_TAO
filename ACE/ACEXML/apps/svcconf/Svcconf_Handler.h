@@ -100,7 +100,7 @@ public:
   /*
    * Receive notification of character data.
    */
-  virtual void characters (const ACEXML_Char *ch,
+  virtual void characters (ACEXML_Char const *ch,
                            int start,
                            int length);
 
@@ -110,9 +110,9 @@ public:
   /*
    * Receive notification of the end of an element.
    */
-  void endElement (const ACEXML_Char *namespaceURI,
-                   const ACEXML_Char *localName,
-                   const ACEXML_Char *qName) override;
+  void endElement (ACEXML_Char const *namespaceURI,
+                   ACEXML_Char const *localName,
+                   ACEXML_Char const *qName) override;
 
   /// End the scope of a prefix-URI mapping.
   void endPrefixMapping (ACEXML_Char const *prefix) override;
@@ -120,7 +120,7 @@ public:
   /*
    * Receive notification of ignorable whitespace in element content.
    */
-  void ignorableWhitespace (const ACEXML_Char *ch,
+  void ignorableWhitespace (ACEXML_Char const *ch,
                             int start,
                             int length) override;
 
@@ -143,9 +143,9 @@ public:
   /*
    * Receive notification of the beginning of an element.
    */
-  void startElement (const ACEXML_Char *namespaceURI,
-                     const ACEXML_Char *localName,
-                     const ACEXML_Char *qName,
+  void startElement (ACEXML_Char const *namespaceURI,
+                     ACEXML_Char const *localName,
+                     ACEXML_Char const *qName,
                      ACEXML_Attributes *atts) override;
 
   /// Begin the scope of a prefix-URI Namespace mapping.

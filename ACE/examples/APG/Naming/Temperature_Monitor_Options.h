@@ -7,7 +7,7 @@ public:
   Temperature_Monitor_Options (int, ACE_TCHAR *[])
   { }
 
-    const char *thermometer_address ()
+    char const *thermometer_address ()
     {
       return "serial:// s0/0x3e52";
     }
@@ -30,12 +30,12 @@ public:
       return 5; // no response in 5 minutes
     }
 
-    const char *admin_email ()
+    char const *admin_email ()
     {
       return "root@localhost";
     }
 
-    const char *email_from ()
+    char const *email_from ()
     {
       return "temperature monitor";
     }

@@ -115,6 +115,8 @@ reactor_event_hook (ACE_Reactor *)
 class ServerTP : public ACE_Task_Base
 {
 public:
+  ServerTP &operator= (ServerTP const &) = delete;
+  ServerTP &operator= (ServerTP &&) = delete;
   int svc () override
   {
     ACE_DEBUG ((LM_DEBUG,

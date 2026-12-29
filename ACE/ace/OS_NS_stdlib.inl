@@ -53,7 +53,7 @@ ACE_OS::atoi (char const *s)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE int
-ACE_OS::atoi (const wchar_t *s)
+ACE_OS::atoi (wchar_t const *s)
 {
 #if defined (ACE_WIN32) && defined (ACE_HAS_WTOI)
   return ::_wtoi (s);
@@ -71,7 +71,7 @@ ACE_OS::atol (char const *s)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE long
-ACE_OS::atol (const wchar_t *s)
+ACE_OS::atol (wchar_t const *s)
 {
 #if defined (ACE_WIN32) && defined (ACE_HAS_WTOL)
   return ::_wtol (s);
@@ -89,7 +89,7 @@ ACE_OS::atof (char const *s)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE double
-ACE_OS::atof (const wchar_t *s)
+ACE_OS::atof (wchar_t const *s)
 {
 #if !defined (ACE_HAS_WTOF)
   return ACE_OS::atof (ACE_Wide_To_Ascii (s).char_rep ());
@@ -116,7 +116,7 @@ ACE_OS::atop (char const *s)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE void *
-ACE_OS::atop (const wchar_t *s)
+ACE_OS::atop (wchar_t const *s)
 {
 #  if defined (ACE_WIN64)
   intptr_t ip = ::_wtoi64 (s);
@@ -161,7 +161,7 @@ ACE_OS::getenv (char const *symbol)
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_WIN32)
 ACE_INLINE wchar_t *
-ACE_OS::getenv (const wchar_t *symbol)
+ACE_OS::getenv (wchar_t const *symbol)
 {
 #if defined (ACE_LACKS_GETENV)
   ACE_UNUSED_ARG (symbol);
@@ -257,7 +257,7 @@ ACE_OS::putenv (char const *string)
 {
   ACE_OS_TRACE ("ACE_OS::putenv");
 #if defined (ACE_LACKS_PUTENV) && defined (ACE_HAS_SETENV)
-  int result = 0;
+  int result {};
   char *sp = ACE_OS::strchr (const_cast <char *> (string), '=');
   if (sp)
     {
@@ -321,7 +321,7 @@ ACE_OS::unsetenv(char const *name)
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_WIN32)
 ACE_INLINE int
-ACE_OS::putenv (const wchar_t *string)
+ACE_OS::putenv (wchar_t const *string)
 {
   ACE_OS_TRACE ("ACE_OS::putenv");
 #if defined (ACE_LACKS_PUTENV)
@@ -397,7 +397,7 @@ ACE_OS::realpath (char const *file_name,
 
 #  if defined (ACE_HAS_WCHAR)
 ACE_INLINE wchar_t *
-ACE_OS::realpath (const wchar_t *file_name,
+ACE_OS::realpath (wchar_t const *file_name,
                   wchar_t *resolved_name)
 {
 #    if defined (ACE_WIN32)
@@ -444,7 +444,7 @@ ACE_OS::strtod (char const *s, char **endptr)
 
 #if defined (ACE_HAS_WCHAR) && !defined (ACE_LACKS_WCSTOD)
 ACE_INLINE double
-ACE_OS::strtod (const wchar_t *s, wchar_t **endptr)
+ACE_OS::strtod (wchar_t const *s, wchar_t **endptr)
 {
   return std::wcstod (s, endptr);
 }
@@ -458,7 +458,7 @@ ACE_OS::strtol (char const *s, char **ptr, int base)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE long
-ACE_OS::strtol (const wchar_t *s, wchar_t **ptr, int base)
+ACE_OS::strtol (wchar_t const *s, wchar_t **ptr, int base)
 {
 #if defined (ACE_LACKS_WCSTOL)
   return ACE_OS::wcstol_emulation (s, ptr, base);
@@ -476,7 +476,7 @@ ACE_OS::strtoul (char const *s, char **ptr, int base)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE unsigned long
-ACE_OS::strtoul (const wchar_t *s, wchar_t **ptr, int base)
+ACE_OS::strtoul (wchar_t const *s, wchar_t **ptr, int base)
 {
 #if defined (ACE_LACKS_WCSTOUL)
   return ACE_OS::wcstoul_emulation (s, ptr, base);
@@ -500,7 +500,7 @@ ACE_OS::strtoll (char const *s, char **ptr, int base)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE ACE_INT64
-ACE_OS::strtoll (const wchar_t *s, wchar_t **ptr, int base)
+ACE_OS::strtoll (wchar_t const *s, wchar_t **ptr, int base)
 {
 #if defined (ACE_LACKS_WCSTOLL)
   return ACE_OS::wcstoll_emulation (s, ptr, base);
@@ -526,7 +526,7 @@ ACE_OS::strtoull (char const *s, char **ptr, int base)
 
 #if defined (ACE_HAS_WCHAR)
 ACE_INLINE ACE_UINT64
-ACE_OS::strtoull (const wchar_t *s, wchar_t **ptr, int base)
+ACE_OS::strtoull (wchar_t const *s, wchar_t **ptr, int base)
 {
 #if defined (ACE_LACKS_WCSTOULL)
   return ACE_OS::wcstoull_emulation (s, ptr, base);

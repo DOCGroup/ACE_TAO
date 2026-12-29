@@ -39,7 +39,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::String_var full_name = stock->full_name ();
 
         // Now get the price
-        CORBA::Double price = stock->price ();
+        CORBA::Double const price = stock->price ();
 
         cout << "The price of a stock in \""
              << full_name.in () << "\" is $"
@@ -54,7 +54,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Finally destroy the ORB
     orb->destroy ();
   }
-  catch (const CORBA::Exception &) {
+  catch (CORBA::Exception const &) {
     cerr << "CORBA exception raised!" << endl;
   }
   return 0;

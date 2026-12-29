@@ -17,6 +17,8 @@
 class Gadget
 {
 public:
+  Gadget &operator= (Gadget const &) = delete;
+  Gadget &operator= (Gadget &&) = delete;
   virtual ~Gadget ();
 
   /// Add a new part to the gadget. The gadget automatically takes shared

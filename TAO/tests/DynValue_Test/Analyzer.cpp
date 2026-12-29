@@ -502,7 +502,7 @@ DynAnyAnalyzer::analyze (
   CORBA::CT##Seq_var seq (da->get_##type##_seq ());\
   ++level_; CORBA::ULong len = seq->length ();\
   tab ("length = "); ACE_DEBUG ((LM_DEBUG, "%u\n", len));\
-  for (CORBA::ULong i = 0; i < len; ++i) {\
+  for (CORBA::ULong i {}; i < len; ++i) {\
     CORBA::CT const b = seq[i];\
     tab (""); ACE_DEBUG ((LM_DEBUG, "[%3d] ", i));\
     ACE_DEBUG ((LM_DEBUG, str, b)); }\

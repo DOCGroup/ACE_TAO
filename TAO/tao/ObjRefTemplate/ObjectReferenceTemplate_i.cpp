@@ -9,8 +9,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace TAO
 {
   ObjectReferenceTemplate::ObjectReferenceTemplate (
-  const char *server_id,
-  const char *orb_id,
+  char const *server_id,
+  char const *orb_id,
   PortableInterceptor::AdapterName *adapter_name,
   PortableServer::POA_ptr poa)
   : server_id_ (server_id),

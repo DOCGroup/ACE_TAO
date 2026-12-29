@@ -46,6 +46,8 @@ protected:
   int run_worker (int argc, char *argv[]);
 
 public:
+  Process_Per_Connection_Logging_Server &operator= (Process_Per_Connection_Logging_Server const &) = delete;
+  Process_Per_Connection_Logging_Server &operator= (Process_Per_Connection_Logging_Server &&) = delete;
   int run (int argc, char *argv[]) override;
 };
 

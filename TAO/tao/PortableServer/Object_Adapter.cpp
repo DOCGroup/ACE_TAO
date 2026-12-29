@@ -572,7 +572,7 @@ TAO_Object_Adapter::open ()
                     TAO_POAManager_Factory (*this),
                     CORBA::NO_MEMORY ());
 
-  ::CORBA::PolicyList policy;
+  ::CORBA::PolicyList const policy;
   PortableServer::POAManager_var poa_manager
     = poa_manager_factory_->create_POAManager (TAO_DEFAULT_ROOTPOAMANAGER_NAME, policy);
 #else

@@ -106,9 +106,9 @@ ServerApp::collocated_setup()
 {
   int custom_client_id_start = this->num_remote_clients_;
 
-  unsigned servant_index = 0;
+  unsigned servant_index {};
 
-  for (unsigned i = 0; i < this->num_collocated_clients_; ++i)
+  for (unsigned i {}; i < this->num_collocated_clients_; ++i)
     {
       if (i > 0)
         {
@@ -159,7 +159,7 @@ ServerApp::run_orb_event_loop()
 void
 ServerApp::cleanup()
 {
-  for (unsigned i = 0; i < this->num_servants_; ++i)
+  for (unsigned i {}; i < this->num_servants_; ++i)
     {
       this->servants_.servant(i)->dump();
     }
@@ -182,7 +182,7 @@ ServerApp::parse_args(int argc, ACE_TCHAR* argv[])
 
   while ((c = get_opts()) != -1)
     {
-      int result = 0;
+      int result {};
       switch (c)
       {
         case 'p':
@@ -331,7 +331,7 @@ ServerApp::check_validity ()
   Foo_C_ClientEngine::expected_results (stats);
   Foo_C_Custom_ClientEngine::expected_results (stats);
 
-  for (unsigned i = 0; i < this->num_servants_; ++i)
+  for (unsigned i {}; i < this->num_servants_; ++i)
     {
       this->servants_.servant(i)->gather_stats(stats);
     }

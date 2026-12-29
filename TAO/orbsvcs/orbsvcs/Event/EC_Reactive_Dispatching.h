@@ -34,6 +34,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTEvent_Serv_Export TAO_EC_Reactive_Dispatching : public TAO_EC_Dispatching
 {
 public:
+  TAO_EC_Reactive_Dispatching &operator= (TAO_EC_Reactive_Dispatching const &) = delete;
+  TAO_EC_Reactive_Dispatching &operator= (TAO_EC_Reactive_Dispatching &&) = delete;
   /// The scheduler is used to find the range of priorities and similar
   /// info.
   TAO_EC_Reactive_Dispatching ();

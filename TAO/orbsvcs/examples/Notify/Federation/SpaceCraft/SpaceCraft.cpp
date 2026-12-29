@@ -74,9 +74,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     // Create the channel.
     //
-    QoSProperties qosp;
-    AdminProperties ap;
-    ChannelID id;
+    QoSProperties const qosp {};
+    AdminProperties const ap {};
+    ChannelID id {};
 
     EventChannel_var const channel (factory->create_channel (qosp, ap, id));
 

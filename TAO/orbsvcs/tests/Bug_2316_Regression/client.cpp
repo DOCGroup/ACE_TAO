@@ -2,8 +2,8 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://server.ior");
-const ACE_TCHAR *uipmc_ior = ACE_TEXT("corbaloc:miop:1.0@1.0-domain-1/127.0.0.1:23232");
+ACE_TCHAR const *ior = ACE_TEXT("file://server.ior");
+ACE_TCHAR const *uipmc_ior = ACE_TEXT("corbaloc:miop:1.0@1.0-domain-1/127.0.0.1:23232");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -54,7 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       root_poa->the_POAManager ();
       poa_manager->activate ();
 
-      CORBA::Object_var obj =orb->string_to_object (uipmc_ior);
+      CORBA::Object_var const obj = orb->string_to_object (uipmc_ior);
 
       CORBA::Object_var const tmp = orb->string_to_object (ior);
       server_var const server = server::_narrow (tmp.in ());

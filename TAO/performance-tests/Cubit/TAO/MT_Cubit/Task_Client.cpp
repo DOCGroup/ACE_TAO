@@ -333,7 +333,7 @@ Client::get_low_priority_latency ()
     return 0;
   }
 
-  ACE_timer_t l = 0;
+  ACE_timer_t l {};
 
   for (u_int i = 1;
        i < this->ts_->thread_count_;
@@ -358,7 +358,7 @@ Client::get_high_priority_jitter ()
 {
   ACE_timer_t jitter = 0.0;
   ACE_timer_t average = get_high_priority_latency ();
-  u_int number_of_samples = 0;
+  u_int number_of_samples {};
 
   // Compute the standard deviation, i.e., jitter, from the values
   // stored in the global_jitter_array_.
@@ -413,7 +413,7 @@ Client::get_low_priority_jitter ()
 
   ACE_timer_t jitter = 0.0;
   ACE_timer_t average = get_low_priority_latency ();
-  u_int number_of_samples = 0;
+  u_int number_of_samples {};
 
   // Compute the standard deviation, i.e., jitter, from the values
   // stored in the global_jitter_array_.
@@ -437,7 +437,7 @@ Client::get_low_priority_jitter ()
 
       ACE_timer_t *latency {};
 
-      u_int i = 0;
+      u_int i {};
 
       for (iterator.first ();
            i < number_of_calls && iterator.next (latency) == 1;
@@ -465,7 +465,7 @@ Client::get_jitter (u_int id)
 {
   ACE_timer_t jitter = 0.0;
   ACE_timer_t average = get_latency (id);
-  u_int number_of_samples = 0;
+  u_int number_of_samples {};
 
   // Compute the standard deviation, i.e., jitter, from the values
   // stored in the global_jitter_array_.
@@ -483,7 +483,7 @@ Client::get_jitter (u_int id)
 
   ACE_timer_t *latency {};
 
-  u_int i = 0;
+  u_int i {};
 
   for (iterator.first ();
        i < number_of_calls && iterator.next (latency) == 1;
@@ -747,7 +747,7 @@ Client::svc ()
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Task_Client::svc()");
     }
@@ -775,7 +775,7 @@ Client::cube_octet ()
       ++this->call_count_;
       // Cube an octet.
       CORBA::Octet arg_octet = func (this->num_);
-      CORBA::Octet ret_octet = 0;
+      CORBA::Octet ret_octet {};
 
       START_QUANTIFY;
 
@@ -803,7 +803,7 @@ Client::cube_octet ()
                             -1);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("call to cube_octet()\n");
       return -1;
@@ -836,7 +836,7 @@ Client::cube_short ()
                             -1);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("call to cube_short\n");
       return -1;
@@ -869,7 +869,7 @@ Client::cube_long ()
                       ret_long));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("call to cube_long()\n");
       return -1;
@@ -908,7 +908,7 @@ Client::cube_struct ()
                       "**cube_struct error!\n"));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("call to cube_struct()\n");
       return -1;
@@ -959,7 +959,7 @@ Client::make_request ()
           this->cubit_->noop ();
           STOP_QUANTIFY;
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("oneway call noop()\n");
           return -1;
@@ -1030,12 +1030,12 @@ Client::calc_delta (ACE_timer_t real_time,
 int
 Client::do_test ()
 {
-  ACE_timer_t delta = 0;
+  ACE_timer_t delta {};
   u_int low_priority_client_count = this->ts_->thread_count_ - 1;
   ACE_timer_t sleep_time = // usec
     (ACE_ONE_SECOND_IN_USECS * this->ts_->granularity_)/this->frequency_;
   u_int i;
-  int result = 0;
+  int result {};
 
   for (i = 0;
        // keep running for loop count, OR

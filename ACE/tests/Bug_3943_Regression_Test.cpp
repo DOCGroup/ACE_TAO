@@ -59,14 +59,14 @@
 #define REFCOUNTED_HASH_RECYCLABLE_ADDR ACE_Refcounted_Hash_Recyclable<ACE_INET_Addr>
 
 namespace {
-  const char FINISHED_CHAR = '%';
-  const char RESTART_CHAR = '&';
-  const char START_CHAR = '0';
+  char const FINISHED_CHAR = '%';
+  char const RESTART_CHAR = '&';
+  char const START_CHAR = '0';
   bool server_complete = false;
   bool client_complete = false;
-  int expected_num_messages = 0;
+  int expected_num_messages {};
 
-  char nextChar(const char current)
+  char nextChar(char const current)
   {
     if ((current == '9') ||
         (current == RESTART_CHAR) ||
@@ -85,9 +85,9 @@ namespace {
 #endif /* ACE_LACKS_IOVEC */
 
 #if defined (ACE_WIN32)
-  int beforeVersion(const DWORD majorVersion,
-                    const DWORD minorVersion,
-                    const BYTE productType)
+  int beforeVersion(DWORD const majorVersion,
+                    DWORD const minorVersion,
+                    BYTE const productType)
   {
     OSVERSIONINFOEX versioninfo;
     versioninfo.dwOSVersionInfoSize = sizeof (OSVERSIONINFOEX);
@@ -95,7 +95,7 @@ namespace {
     versioninfo.dwMinorVersion = minorVersion;
     versioninfo.wProductType = productType;
 
-    ULONGLONG aboveMajorVer6TypeMask = 0;
+    ULONGLONG aboveMajorVer6TypeMask {};
     aboveMajorVer6TypeMask =
       ::VerSetConditionMask(0, VER_MAJORVERSION, VER_GREATER);
 
@@ -114,7 +114,7 @@ namespace {
         return -1;
       }
 
-    ULONGLONG majorV6AboveMinorV1TypeMask = 0;
+    ULONGLONG majorV6AboveMinorV1TypeMask {};
     majorV6AboveMinorV1TypeMask =
       ::VerSetConditionMask(0, VER_MAJORVERSION, VER_EQUAL);
     majorV6AboveMinorV1TypeMask =
@@ -137,7 +137,7 @@ namespace {
         return -1;
       }
 
-    ULONGLONG majorV6MinorV1NTTypeMask = 0;
+    ULONGLONG majorV6MinorV1NTTypeMask {};
     majorV6MinorV1NTTypeMask =
       ::VerSetConditionMask(0, VER_MAJORVERSION, VER_EQUAL);
     majorV6MinorV1NTTypeMask =
@@ -180,14 +180,14 @@ namespace {
 
   struct IovecGuard
   {
-    IovecGuard(const int count, const int slot, const buffer_len max);
+    IovecGuard(int const count, int const slot, buffer_len const max);
     ~IovecGuard();
     char* getBufferAtOffset(ssize_t const offset);
 
-    const int iovcnt_;
+    int const iovcnt_;
     buffer_len totalBytes_;
     iovec* iov_;
-    static const int ALL_SLOTS = -1;
+    static int const ALL_SLOTS = -1;
   };
 
   /*
@@ -230,12 +230,12 @@ namespace {
 using ACCEPTOR = ACE_Oneshot_Acceptor<Svc_Handler, ACE_LOCK_SOCK_Acceptor<ACCEPTOR_LOCKING>>;
 using CONNECTOR = ACE_Connector<Svc_Handler, ACE_SOCK_Connector>;
 
-IovecGuard::IovecGuard(const int count, const int slot, const buffer_len max)
+IovecGuard::IovecGuard(int const count, int const slot, buffer_len const max)
   : iovcnt_(count),
     totalBytes_(0)
 {
   ACE_NEW (iov_,iovec[iovcnt_]);
-  int i = 0;
+  int i {};
   char expChar = START_CHAR;
   for ( ; i < iovcnt_; ++i)
     {
@@ -302,9 +302,9 @@ Svc_Handler::send_data ()
 {
   bool successful = true;
   bool win32_test = false;
-  const int testType = processENOBUFS();
+  int const testType = processENOBUFS();
   ACE_TCHAR const *send_desc = ACE_TEXT ("");
-  ssize_t result = 0;
+  ssize_t result {};
   if (testType == 0)
     {
       buffer_len tryThreshold = 0x7fff;
@@ -320,9 +320,9 @@ Svc_Handler::send_data ()
       // Elsewhere sendv() keeps sending more than half of each buffer,
       // so an unbounded probe grows to tens of gigabytes. Stop at 8 MB,
       // which is well past any socket buffer.
-      const ssize_t MAX = 0x7fffff;
+      ssize_t const MAX = 0x7fffff;
 #endif /* ACE_WIN32 */
-      const unsigned int startShift = 4;
+      unsigned int const startShift = 4;
       unsigned int shift = startShift;
       unsigned int const trailingMask = 0xffff;
       while (static_cast<ssize_t>(tryThreshold) < MAX)
@@ -801,23 +801,23 @@ Svc_Handler::recv_data ()
   ACE_SOCK_Stream &new_stream = this->peer ();
 
   // Read data from client (terminate on error).
-  ACE_UINT64 total_bytes = 0;
-  ACE_UINT64 total_bytes_since_last_message = 0;
-  const int BUFFER_SIZE = 10000;
+  ACE_UINT64 total_bytes {};
+  ACE_UINT64 total_bytes_since_last_message {};
+  int const BUFFER_SIZE = 10000;
   char buffer[BUFFER_SIZE+1];
-  ssize_t r_bytes = 0;
+  ssize_t r_bytes {};
   bool badData = false;
-  const int EXPECTED_BUFFER_SIZE = BUFFER_SIZE + 9;
+  int const EXPECTED_BUFFER_SIZE = BUFFER_SIZE + 9;
   char expectedBuffer[EXPECTED_BUFFER_SIZE];
   char expChar = START_CHAR;
-  int i = 0;
+  int i {};
   for ( ; i < EXPECTED_BUFFER_SIZE; ++i)
     {
       expectedBuffer[i] = expChar;
       expChar = ::nextChar(expChar);
     }
   expChar = START_CHAR;
-  int messages = 0;
+  int messages {};
 
   for (;;)
     {
@@ -885,7 +885,7 @@ Svc_Handler::recv_data ()
                     {
                       badData = true;
                     }
-                  const char lastCharOfBuffer =
+                  char const lastCharOfBuffer =
                     *((partOfBufferEnd < actualBufferEnd) ?
                       partOfBufferEnd : partOfBufferEnd - 1);
                   expChar = ::nextChar(lastCharOfBuffer);
@@ -1101,7 +1101,7 @@ int
 spawn_threads (ACCEPTOR *acceptor,
                ACE_INET_Addr *server_addr)
 {
-  int status = 0;
+  int status {};
 
   if (ACE_Thread_Manager::instance ()->spawn_n
       (
@@ -1162,7 +1162,7 @@ int
 run_main (int , ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Bug_3943_Regression_Test"));
-  int status = 0;
+  int status {};
 #if defined (ACE_HAS_THREADS)
 # if !defined (ACE_WIN32) || ((defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)) || !defined (ACE_LACKS_SEND))
 

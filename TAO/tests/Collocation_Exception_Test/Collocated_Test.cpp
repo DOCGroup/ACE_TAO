@@ -5,9 +5,9 @@
 #include "ace/SString.h"
 #include "ace/Manual_Event.h"
 
-const ACE_TCHAR *output = ACE_TEXT("test.ior");
-const ACE_TCHAR *input = ACE_TEXT("file://test.ior");
-const char *mode = "SYNC_NONE";
+ACE_TCHAR const *output = ACE_TEXT("test.ior");
+ACE_TCHAR const *input = ACE_TEXT("file://test.ior");
+char const *mode = "SYNC_NONE";
 
 // static int named_orbs = 0;
 ACE_CString server_orb;

@@ -43,7 +43,7 @@ ifr_adding_visitor_exception::visit_scope (UTL_Scope *node)
   try
     {
       // Visit each field.
-      for (CORBA::ULong i = 0; i < nfields; ++i)
+      for (CORBA::ULong i {}; i < nfields; ++i)
         {
           if (e->field (f, i) != 0)
             {
@@ -310,7 +310,7 @@ ifr_adding_visitor_exception::visit_enum (AST_Enum *node)
           UTL_ScopedName *member_name {};
 
           // Get a list of the member names.
-          for (CORBA::ULong i = 0; i < member_count; ++i)
+          for (CORBA::ULong i {}; i < member_count; ++i)
             {
               member_name = node->value_to_name (i);
 

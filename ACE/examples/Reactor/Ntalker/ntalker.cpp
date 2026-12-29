@@ -15,7 +15,7 @@
 // netstat(1M) to find whether your interface is le0 or ie0
 
 static ACE_TCHAR const *INTERFACE {};
-static const char *MCAST_ADDR = ACE_DEFAULT_MULTICAST_ADDR;
+static char const *MCAST_ADDR = ACE_DEFAULT_MULTICAST_ADDR;
 static constexpr u_short UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
 
 /// Handles both multicast and stdin events.

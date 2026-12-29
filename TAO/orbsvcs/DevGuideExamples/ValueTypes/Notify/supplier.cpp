@@ -52,7 +52,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 
-const ACE_Time_Value EVENT_DELAY(0, 10 * 1000);
+ACE_Time_Value const EVENT_DELAY(0, 10 * 1000);
 
 static MyEvent_var event_;
 

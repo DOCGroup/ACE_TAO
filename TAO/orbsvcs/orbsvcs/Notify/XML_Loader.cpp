@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <memory>
 #include <cstdlib>
 #include <cstring>
 #include "orbsvcs/Log_Macros.h"
@@ -73,7 +74,7 @@ namespace TAO_Notify
     if (result)
     {
       this->live_ = false;
-      std::unique_ptr<ACEXML_FileCharStream> fstm (new ACEXML_FileCharStream);
+      std::unique_ptr<ACEXML_FileCharStream> fstm = std::make_unique<ACEXML_FileCharStream> ();
       // xml input source will take ownership
 
       if (fstm->open (this->file_name_.c_str ()) == 0)
@@ -123,7 +124,7 @@ namespace TAO_Notify
     ACE_ASSERT (root != nullptr);
     this->live_ = true;
 
-    std::unique_ptr<ACEXML_FileCharStream> fstm (new ACEXML_FileCharStream);
+    std::unique_ptr<ACEXML_FileCharStream> fstm = std::make_unique<ACEXML_FileCharStream> ();
     // xml input source will take ownership
 
     if (fstm->open (this->file_name_.c_str ()) == 0)
@@ -193,7 +194,7 @@ namespace TAO_Notify
           ACE_ASSERT(next != nullptr);
           object_stack_.push (next);
         }
-        catch (const CORBA::Exception& ex)
+        catch (CORBA::Exception const& ex)
         {
           throw ACEXML_SAXException (ACE_TEXT_CHAR_TO_TCHAR(ex._info ().c_str ()));
         }

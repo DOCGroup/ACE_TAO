@@ -1,4 +1,5 @@
 #include "tao/ORB.h"
+#include <iterator>
 #include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/Log_Msg.h"
@@ -43,7 +44,7 @@ check_logging ()
     }
 
 
-  while (ACE_OS::fgets (buf, sizeof (buf), log_file.get ()) != nullptr)
+  while (ACE_OS::fgets (buf, std::size (buf), log_file.get ()) != nullptr)
     {
       ///When verbose is on, a line contains a timestamp and a @ character
       if (ACE_OS::strchr (buf, ACE_TEXT('@')) != nullptr)

@@ -77,7 +77,7 @@ void Messenger_i::shutdown (char const *user_name)
       // Certificates are returned in
       // X.509 format
       //
-      const char x509[] = "x509";
+      char const x509[] = "x509";
       //
       // Setup a Security::OID (sequence<octet>)
       // to hold the attribute's defining authority.

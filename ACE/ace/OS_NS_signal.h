@@ -89,7 +89,7 @@ inline int ace_sigismember_helper (sigset_t *s, int signum)
 #endif /* !defined (ACE_LACKS_SIGSET) */
 
 #if defined (ACE_HAS_SIGSUSPEND)
-inline int ace_sigsuspend_helper (const sigset_t *s)
+inline int ace_sigsuspend_helper (sigset_t const *s)
 {
 #  if defined (sigsuspend)
   return sigsuspend (s);
@@ -149,7 +149,7 @@ namespace ACE_OS {
 #endif
   ACE_NAMESPACE_INLINE_FUNCTION
   int pthread_sigmask (int how,
-                       const sigset_t *nsp,
+                       sigset_t const *nsp,
                        sigset_t *osp);
 
   ACE_NAMESPACE_INLINE_FUNCTION
@@ -181,14 +181,14 @@ namespace ACE_OS {
 
   ACE_NAMESPACE_INLINE_FUNCTION
   int sigprocmask (int how,
-                   const sigset_t *nsp,
+                   sigset_t const *nsp,
                    sigset_t *osp);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  int sigsuspend (const sigset_t *s);
+  int sigsuspend (sigset_t const *s);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  int raise (const int signum);
+  int raise (int const signum);
   /// @}
 } /* namespace ACE_OS */
 

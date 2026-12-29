@@ -37,6 +37,8 @@ class TAO_CEC_TypedEvent;
 class TAO_Event_Serv_Export TAO_CEC_Dispatching
 {
 public:
+  TAO_CEC_Dispatching &operator= (TAO_CEC_Dispatching const &) = delete;
+  TAO_CEC_Dispatching &operator= (TAO_CEC_Dispatching &&) = delete;
   /// destructor...
   virtual ~TAO_CEC_Dispatching ();
 

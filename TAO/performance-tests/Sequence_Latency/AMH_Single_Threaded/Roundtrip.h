@@ -15,9 +15,9 @@ class Roundtrip
 {
 public:
   Roundtrip (CORBA::ORB_ptr orb);
-  Roundtrip (const Roundtrip &) = delete;
+  Roundtrip (Roundtrip const &) = delete;
   Roundtrip (Roundtrip &&) = delete;
-  Roundtrip &operator= (const Roundtrip &) = delete;
+  Roundtrip &operator= (Roundtrip const &) = delete;
   Roundtrip &operator= (Roundtrip &&) = delete;
 
   void test_octet_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,

@@ -21,7 +21,7 @@ class ClientApp
     int parse_args (int argc, ACE_TCHAR *argv[]);
     void usage_statement();
 
-    ACE_TString ior_;
+    ACE_TString ior_ {};
 
     ACE_TString exe_name_ {};
 };

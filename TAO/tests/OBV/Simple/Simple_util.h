@@ -52,7 +52,7 @@ protected:
   Servant servant_;
 
   /// name of the servant to be used for TAO Naming Service
-  const char *name;
+  char const *name;
 
   /// Parses the commandline arguments.
   int parse_args ();

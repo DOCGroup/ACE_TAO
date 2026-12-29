@@ -91,7 +91,7 @@ ACE_TSS_Emulation::ts_object (ACE_thread_key_t const key)
         // Zero the entire TSS array.  Do it manually instead of using
         // memset, for optimum speed.  Though, memset may be faster :-)
         void **tss_base_p = reinterpret_cast<void **> (ace_tss_keys);
-        for (u_int i = 0; i < ACE_TSS_THREAD_KEYS_MAX; ++i, ++tss_base_p)
+        for (u_int i {}; i < ACE_TSS_THREAD_KEYS_MAX; ++i, ++tss_base_p)
           {
             *tss_base_p = nullptr;
           }
@@ -199,7 +199,7 @@ ACE_OS::condattr_synctype (ACE_condattr_t &attributes, int& type)
     }
 #   else
   ACE_UNUSED_ARG (attributes);
-  int result = 0;
+  int result {};
   type = USYNC_THREAD;
 #   endif /* !ACE_LACKS_CONDATTR && _POSIX_THREAD_PROCESS_SHARED && ! ACE_LACKS_CONDATTR_PSHARED */
 
@@ -389,7 +389,7 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
 {
   ACE_OS_TRACE ("ACE_OS::cond_timedwait");
 # if defined (ACE_HAS_THREADS)
-  int result = 0;
+  int result {};
   timespec_t ts;
 
   if (timeout != nullptr)
@@ -414,7 +414,7 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
     }
 
 #   elif defined (ACE_HAS_WTHREADS) && defined (ACE_HAS_WTHREADS_CONDITION_VARIABLE)
-  int msec_timeout = 0;
+  int msec_timeout {};
   if (timeout != 0)
     {
       ACE_Time_Value relative_time = timeout->to_relative_time ();
@@ -780,7 +780,7 @@ ACE_OS::recursive_mutex_lock (ACE_recursive_thread_mutex_t *m)
   return ACE_OS::thread_mutex_lock (m);
 #else
   ACE_thread_t const t_id = ACE_OS::thr_self ();
-  int result = 0;
+  int result {};
 
   // Acquire the guard.
   if (ACE_OS::thread_mutex_lock (&m->nesting_mutex_) == -1)
@@ -836,7 +836,7 @@ ACE_OS::recursive_mutex_lock (ACE_recursive_thread_mutex_t *m,
   return ACE_OS::thread_mutex_lock (m, timeout);
 #else
   ACE_thread_t t_id = ACE_OS::thr_self ();
-  int result = 0;
+  int result {};
 
   // Try to acquire the guard.
   if (ACE_OS::thread_mutex_lock (&m->nesting_mutex_, timeout) == -1)
@@ -913,7 +913,7 @@ ACE_OS::recursive_mutex_trylock (ACE_recursive_thread_mutex_t *m)
   return ACE_OS::thread_mutex_trylock (m);
 #else
   ACE_thread_t t_id = ACE_OS::thr_self ();
-  int result = 0;
+  int result {};
 
   // Acquire the guard.
   if (ACE_OS::thread_mutex_lock (&m->nesting_mutex_) == -1)
@@ -965,7 +965,7 @@ ACE_OS::recursive_mutex_unlock (ACE_recursive_thread_mutex_t *m)
 #    if !defined (ACE_NDEBUG)
   ACE_thread_t t_id = ACE_OS::thr_self ();
 #    endif /* ACE_NDEBUG */
-  int result = 0;
+  int result {};
 
   if (ACE_OS::thread_mutex_lock (&m->nesting_mutex_) == -1)
     {
@@ -1031,7 +1031,7 @@ ACE_OS::rw_rdlock (ACE_rwlock_t *rw)
 #   if defined (ACE_HAS_PTHREADS)
   ACE_PTHREAD_CLEANUP_PUSH (&rw->lock_);
 #   endif /* ACE_HAS_PTHREADS */
-  int result = 0;
+  int result {};
   if (ACE_OS::mutex_lock (&rw->lock_) == -1)
     {
       result = -1; // -1 means didn't get the mutex.
@@ -1177,7 +1177,7 @@ ACE_OS::rw_trywrlock_upgrade (ACE_rwlock_t *rw)
   ACE_NOTSUP_RETURN (-1);
 # else /* NT, POSIX, and VxWorks don't support this natively. */
   // The ACE rwlock emulation does support upgrade . . .
-  int result = 0;
+  int result {};
 
 #   if defined (ACE_HAS_PTHREADS)
   ACE_PTHREAD_CLEANUP_PUSH (&rw->lock_);
@@ -1265,7 +1265,7 @@ ACE_OS::rw_unlock (ACE_rwlock_t *rw)
       return -1; // @@ ACE_ASSERT (!"count should not be 0!\n");
     }
 
-  int result = 0;
+  int result {};
   ACE_Errno_Guard error (errno);
 
   if (rw->important_writer_ && rw->ref_count_ == 1)
@@ -1314,7 +1314,7 @@ ACE_OS::rw_wrlock (ACE_rwlock_t *rw)
 #   if defined (ACE_HAS_PTHREADS)
   ACE_PTHREAD_CLEANUP_PUSH (&rw->lock_);
 #   endif /* defined (ACE_HAS_PTHREADS) */
-  int result = 0;
+  int result {};
 
   if (ACE_OS::mutex_lock (&rw->lock_) == -1)
     {
@@ -1422,7 +1422,7 @@ ACE_OS::sema_destroy (ACE_sema_t *s)
 {
   ACE_OS_TRACE ("ACE_OS::sema_destroy");
 #if defined (ACE_HAS_POSIX_SEM)
-  int result = 0;
+  int result {};
 # if !defined (ACE_HAS_POSIX_SEM_TIMEOUT) && !defined (ACE_DISABLE_POSIX_SEM_TIMEOUT_EMULATION)
   ACE_OS::mutex_destroy (&s->lock_);
   ACE_OS::cond_destroy (&s->count_nonzero_);
@@ -1471,7 +1471,7 @@ ACE_OS::sema_destroy (ACE_sema_t *s)
       return result;
     }
 #elif defined (ACE_USES_FIFO_SEM)
-  int r0 = 0;
+  int r0 {};
   if (s->name_)
     {
       r0 = ACE_OS::unlink (s->name_);
@@ -1680,7 +1680,7 @@ ACE_OS::sema_init (ACE_sema_t *s,
   ACE_UNUSED_ARG (arg);
   ACE_UNUSED_ARG (max);
   ACE_UNUSED_ARG (sa);
-  int             flags = 0;
+  int             flags {};
   mode_t          mode = S_IRUSR|S_IWUSR|S_IRGRP|S_IWGRP;
 
   if (type == USYNC_THREAD)
@@ -1756,7 +1756,7 @@ ACE_OS::sema_init (ACE_sema_t *s,
   if (creator && count)
     {
       char    c = 1;
-      for (u_int i=0; i<count ;++i)
+      for (u_int i {}; i<count ;++i)
         if (ACE_OS::write (s->fd_[1], &c, sizeof (char)) != 1)
           {
             return -1;
@@ -2015,7 +2015,7 @@ ACE_OS::sema_post (ACE_sema_t *s, u_int release_count)
   // first initialized.  Posix doesn't seem to have
   // this restriction.  Should we impose the restriction in
   // our semaphore simulation?
-  for (size_t i = 0; i < release_count; ++i)
+  for (size_t i {}; i < release_count; ++i)
     if (ACE_OS::sema_post (s) == -1)
       {
         return -1;
@@ -2135,7 +2135,7 @@ ACE_OS::sema_wait (ACE_sema_t *s)
   return -1;
 # elif defined (ACE_HAS_THREADS)
 #   if defined (ACE_HAS_PTHREADS)
-  int result = 0;
+  int result {};
 
   ACE_PTHREAD_CLEANUP_PUSH (&s->lock_);
 
@@ -2209,7 +2209,7 @@ ACE_OS::sema_wait (ACE_sema_t *s, ACE_Time_Value &tv)
     errno = ETIME;  /* POSIX returns ETIMEDOUT but we need ETIME */
   return rc;
 #   elif !defined (ACE_DISABLE_POSIX_SEM_TIMEOUT_EMULATION)
-  int result = 0;
+  int result {};
   bool expired = false;
   ACE_Errno_Guard error (errno);
 
@@ -2307,7 +2307,7 @@ ACE_OS::sema_wait (ACE_sema_t *s, ACE_Time_Value &tv)
   return -1;
 # elif defined (ACE_HAS_THREADS)
 #   if defined (ACE_HAS_PTHREADS)
-  int result = 0;
+  int result {};
   ACE_Errno_Guard error (errno);
 
   ACE_PTHREAD_CLEANUP_PUSH (&s->lock_);
@@ -2693,7 +2693,7 @@ ACE_OS::thr_getprio (ACE_hthread_t ht_id, int &priority, int &policy)
   return ::taskPriorityGet (ht_id, &priority);
 # elif defined (ACE_INTEGRITY)
   Value active_prio;
-  const Error err = ::GetActivePriority (ht_id, &active_prio);
+  Error const err = ::GetActivePriority (ht_id, &active_prio);
   if (err != Success)
     {
       return -1;
@@ -2716,7 +2716,7 @@ ACE_INLINE int
 ACE_OS::thr_getprio (ACE_hthread_t ht_id, int &priority)
 {
   ACE_OS_TRACE ("ACE_OS::thr_getprio");
-  int policy = 0;
+  int policy {};
   return ACE_OS::thr_getprio (ht_id, priority, policy);
 }
 
@@ -3254,7 +3254,7 @@ ACE_OS::thr_sigsetmask (int how,
 
   ACE_NOTSUP_RETURN (-1);
 # elif defined (ACE_VXWORKS)
-  int old_mask = 0;
+  int old_mask {};
   switch (how)
     {
     case SIG_BLOCK:

@@ -2,7 +2,7 @@
 #include "Client_Worker.h"
 
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 int niterations = 5;
 int do_shutdown {};
 int nthreads = 5;

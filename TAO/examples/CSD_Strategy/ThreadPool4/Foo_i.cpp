@@ -1,7 +1,7 @@
 #include "Foo_i.h"
 #include "OrbShutdownTask.h"
 
-Foo_i::Foo_i(const char* servant_name)
+Foo_i::Foo_i(char const* servant_name)
 :   value_(0),
     count_op1_(0),
     count_op2_(0),

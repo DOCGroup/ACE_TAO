@@ -46,32 +46,32 @@ public:
   CORBA::Long cube_long (CORBA::Long l) override;
 
   /// Cube a struct.
-  Cubit::Many cube_struct (const Cubit::Many &values) override;
+  Cubit::Many cube_struct (Cubit::Many const &values) override;
 
   /// Cube a union.
-  Cubit::oneof cube_union (const Cubit::oneof &values) override;
+  Cubit::oneof cube_union (Cubit::oneof const &values) override;
 
   /// Cube a sequence.
-  void cube_long_sequence (const Cubit::long_seq &input,
+  void cube_long_sequence (Cubit::long_seq const &input,
                            Cubit::long_seq_out output) override;
 
   /// Cube an octet sequence.
-  void cube_octet_sequence (const Cubit::octet_seq &input,
+  void cube_octet_sequence (Cubit::octet_seq const &input,
                             Cubit::octet_seq_out output) override;
 
   /// Cube an Many sequence.
-  void cube_many_sequence (const Cubit::many_seq & input,
+  void cube_many_sequence (Cubit::many_seq const & input,
                            Cubit::many_seq_out output) override;
 
   /// Cube a sequence.
-  void cube_rti_data (const Cubit::RtiPacket &input,
+  void cube_rti_data (Cubit::RtiPacket const &input,
                       Cubit::RtiPacket_out output) override;
 
   /// Cube a long in an any
-  CORBA::Any * cube_any (const CORBA::Any & any) override;
+  CORBA::Any * cube_any (CORBA::Any const & any) override;
 
   /// Cube a struct in an any
-  CORBA::Any * cube_any_struct (const CORBA::Any & any) override;
+  CORBA::Any * cube_any_struct (CORBA::Any const & any) override;
 
   /// Shutdown routine.
   void shutdown () override;

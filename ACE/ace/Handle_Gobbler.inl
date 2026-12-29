@@ -39,7 +39,7 @@ ACE_Handle_Gobbler::free_handles (size_t n_handles)
 inline int
 ACE_Handle_Gobbler::consume_handles (size_t n_handles_to_keep_available)
 {
-  int result = 0;
+  int result {};
 
 #if defined(ACE_WIN32)
   // On Win32, this style of gobbling doesn't seem to work.

@@ -183,7 +183,7 @@ insertion_removal_test ()
   ACE_TEST_ASSERT (last < B.end ());
 
   Map::value_type removed[removed_len];
-  size_t rcount = 0;
+  size_t rcount {};
   for (Map::iterator x = first; x != last; ++x)
     {
       removed[rcount++] = *x;

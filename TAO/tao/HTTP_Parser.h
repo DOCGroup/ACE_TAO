@@ -32,6 +32,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_HTTP_Parser : public TAO_IOR_Parser
 {
 public:
+  TAO_HTTP_Parser &operator= (TAO_HTTP_Parser const &) = delete;
+  TAO_HTTP_Parser &operator= (TAO_HTTP_Parser &&) = delete;
   TAO_HTTP_Parser () = default;
   ~TAO_HTTP_Parser () override = default;
 

@@ -54,7 +54,7 @@ TAO_Notify_Tests_Consumer_T<Consumer_Traits>::subscription_change (CosNotificati
   // Let the user see what we're subscribed for,
   ACE_DEBUG ((LM_DEBUG, "Calling Consumer subscription change: "));
 
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   for (; i < added.length (); ++i)
     {

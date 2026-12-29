@@ -25,7 +25,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT("Compiler_Features_28_Test"));
 
-  int16_t count = 0;
+  int16_t count {};
   for (OPERATIONS op : OPERATIONS ())
   {
     if (op == OPERATIONS::ADD_OBJECT_POLICY && count != 0)

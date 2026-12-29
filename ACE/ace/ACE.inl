@@ -327,7 +327,7 @@ ACE::unique_name (void const *object,
 ACE_INLINE u_long
 ACE::log2 (u_long num)
 {
-  u_long log = 0;
+  u_long log {};
 
   for (; num > 1; ++log)
     {

@@ -41,7 +41,7 @@ ACE_Msg_WFMO_Reactor::wait_for_multiple_events (int timeout,
 int
 ACE_Msg_WFMO_Reactor::dispatch_window_messages ()
 {
-  int number_of_messages = 0;
+  int number_of_messages {};
   MSG msg;
 
   // Process all pending message from this thread's message queue

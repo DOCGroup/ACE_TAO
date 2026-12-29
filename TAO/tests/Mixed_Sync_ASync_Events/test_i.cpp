@@ -192,7 +192,7 @@ TestHandler::handle_timeout (ACE_Time_Value const &,
   this->orb_->orb_core ()->reactor ()->cancel_timer (this);
   if ((ACE_OS::rand_r (&this->seed_) % 2) == 0)
   {
-    A::FollowUp followup;
+    A::FollowUp followup {};
     if (!CORBA::is_nil (this->opponent_.in ()))
     {
       this->opponent_->request (A::RQM_SYNCH, this->counter_, followup);
@@ -214,7 +214,7 @@ TestHandler::handle_exception (ACE_HANDLE)
 {
   if ((ACE_OS::rand_r (&this->seed_) % 2) == 0)
   {
-    A::FollowUp followup;
+    A::FollowUp followup {};
     if (!CORBA::is_nil (this->opponent_.in ()))
     {
       this->opponent_->request (A::RQM_SYNCH, this->counter_, followup);

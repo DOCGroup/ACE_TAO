@@ -90,7 +90,7 @@ ACE_Process_Manager::dump () const
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\nmax_process_table_size_ = %d"), this->max_process_table_size_));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\ncurrent_count_ = %d"), this->current_count_));
 
-  for (size_t i = 0; i < this->current_count_; ++i)
+  for (size_t i {}; i < this->current_count_; ++i)
     this->process_table_[i].dump ();
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
@@ -190,7 +190,7 @@ ACE_Process_Manager::resize (size_t size)
                   Process_Descriptor[size],
                   -1);
 
-  for (size_t i = 0;
+  for (size_t i {};
        i < this->current_count_;
        ++i)
     // Structure assignment.
@@ -345,7 +345,7 @@ ACE_Process_Manager::handle_signal (int, siginfo_t *si, ucontext_t *)
 {
 #if defined (ACE_WIN32)
   ACE_HANDLE proc = si->si_handle_;
-  ACE_exitcode status = 0;
+  ACE_exitcode status {};
   BOOL result = ::GetExitCodeProcess (proc, &status);
   if (result)
     {
@@ -477,14 +477,14 @@ ACE_Process_Manager::spawn_n (size_t n,
   ACE_TRACE ("ACE_Process_Manager::spawn_n");
 
   if (child_pids != nullptr)
-    for (size_t i = 0;
+    for (size_t i {};
          i < n;
          ++i)
       {
         child_pids[i] = ACE_INVALID_PID;
       }
 
-  for (size_t i = 0;
+  for (size_t i {};
        i < n;
        ++i)
     {
@@ -687,7 +687,7 @@ ACE_Process_Manager::set_scheduler_all (ACE_Sched_Params const & params)
   ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex,
                             ace_mon, this->lock_, -1));
 
-  for (size_t i = 0; i < this->current_count_; ++i)
+  for (size_t i {}; i < this->current_count_; ++i)
     {
       pid_t const pid = this->process_table_[i].process_->getpid ();
       if (ACE_OS::sched_params (params, pid) != 0)
@@ -705,7 +705,7 @@ ACE_Process_Manager::find_proc (pid_t pid)
 {
   ACE_TRACE ("ACE_Process_Manager::find_proc");
 
-  for (size_t i = 0; i < this->current_count_; ++i)
+  for (size_t i {}; i < this->current_count_; ++i)
     {
       if (pid == this->process_table_[i].process_->getpid ())
         {
@@ -724,7 +724,7 @@ ACE_Process_Manager::find_proc (ACE_HANDLE h)
 {
   ACE_TRACE ("ACE_Process_Manager::find_proc");
 
-  for (size_t i = 0; i < this->current_count_; ++i)
+  for (size_t i {}; i < this->current_count_; ++i)
     {
       if (h == this->process_table_[i].process_->gethandle ())
         {
@@ -801,7 +801,7 @@ ACE_Process_Manager::wait (pid_t pid,
 {
   ACE_TRACE ("ACE_Process_Manager::wait");
 
-  ACE_exitcode local_stat = 0;
+  ACE_exitcode local_stat {};
   if (status == nullptr)
   {
     status = &local_stat;
@@ -845,7 +845,7 @@ ACE_Process_Manager::wait (pid_t pid,
                       HANDLE[this->current_count_],
                       ACE_INVALID_PID);
 
-      for (size_t i = 0;
+      for (size_t i {};
            i < this->current_count_;
            ++i)
         handles[i] =

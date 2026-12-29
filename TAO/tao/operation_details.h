@@ -70,12 +70,12 @@ public:
   friend class TAO::CSD::FW_Server_Request_Wrapper;
 
   TAO_Operation_Details (char const *name,
-                         const CORBA::ULong len,
+                         CORBA::ULong const len,
                          TAO::Argument **args = nullptr,
-                         const CORBA::ULong num_args = 0,
-                         const CORBA::Boolean has_in_args = true,
+                         CORBA::ULong const num_args = 0,
+                         CORBA::Boolean const has_in_args = true,
                          TAO::Exception_Data const *ex_data = nullptr,
-                         const CORBA::ULong ex_count = 0);
+                         CORBA::ULong const ex_count = 0);
 
   /// Operation name
   char const *opname () const;

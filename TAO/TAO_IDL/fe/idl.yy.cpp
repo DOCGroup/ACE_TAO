@@ -561,8 +561,8 @@ static void yy_init_buffer ( YY_BUFFER_STATE b, FILE *file  );
 #define YY_FLUSH_BUFFER yy_flush_buffer( YY_CURRENT_BUFFER )
 
 YY_BUFFER_STATE yy_scan_buffer ( char *base, yy_size_t size  );
-YY_BUFFER_STATE yy_scan_string ( const char *yy_str  );
-YY_BUFFER_STATE yy_scan_bytes ( const char *bytes, int len  );
+YY_BUFFER_STATE yy_scan_string ( char const *yy_str  );
+YY_BUFFER_STATE yy_scan_bytes ( char const *bytes, int len  );
 
 void *yyalloc ( yy_size_t  );
 void *yyrealloc ( void *, yy_size_t  );
@@ -604,7 +604,7 @@ extern char yytext[];
 static yy_state_type yy_get_previous_state ( void );
 static yy_state_type yy_try_NUL_trans ( yy_state_type current_state  );
 static int yy_get_next_buffer ( void );
-static void yynoreturn yy_fatal_error ( const char* msg  );
+static void yynoreturn yy_fatal_error ( char const* msg  );
 
 /* Done after the current pattern has been matched and before the
  * corresponding action - sets up yytext.
@@ -627,7 +627,7 @@ struct yy_trans_info
     flex_int32_t yy_verify;
     flex_int32_t yy_nxt;
     };
-static const flex_int16_t yy_acclist[645] =
+static flex_int16_t const yy_acclist[645] =
     {   0,
       122,  122,  126,  124,  125,  122,  124,  125,  123,  125,
       123,  124,  125,  124,  125,  124,  125,  124,  125,  124,
@@ -702,7 +702,7 @@ static const flex_int16_t yy_acclist[645] =
       115,  107,  107,   74
     } ;
 
-static const flex_int16_t yy_accept[638] =
+static flex_int16_t const yy_accept[638] =
     {   0,
         1,    2,    3,    4,    6,    9,   11,   14,   16,   18,
        20,   22,   24,   27,   30,   32,   34,   36,   39,   42,
@@ -776,7 +776,7 @@ static const flex_int16_t yy_accept[638] =
       641,  642,  642,  643,  644,  645,  645
     } ;
 
-static const YY_CHAR yy_ec[256] =
+static YY_CHAR const yy_ec[256] =
     {   0,
         1,    1,    1,    1,    1,    1,    1,    1,    2,    3,
         1,    1,    4,    1,    1,    1,    1,    1,    1,    1,
@@ -808,7 +808,7 @@ static const YY_CHAR yy_ec[256] =
         1,    1,    1,    1,    1
     } ;
 
-static const YY_CHAR yy_meta[68] =
+static YY_CHAR const yy_meta[68] =
     {   0,
         1,    2,    3,    4,    2,    5,    1,    6,    1,    7,
         7,    8,    1,    9,    9,    9,    9,    9,    9,    9,
@@ -819,7 +819,7 @@ static const YY_CHAR yy_meta[68] =
        14,   16,   17,   16,   14,   16,   14
     } ;
 
-static const flex_int16_t yy_base[679] =
+static flex_int16_t const yy_base[679] =
     {   0,
         0,   66, 1515, 1516,   67, 1516, 1516,   64, 1472,   62,
        80,   76,   95,   91, 1490, 1488, 1485, 1467,    0, 1480,
@@ -897,7 +897,7 @@ static const flex_int16_t yy_base[679] =
      1206, 1222, 1233, 1250, 1267, 1283, 1294, 1311
     } ;
 
-static const flex_int16_t yy_def[679] =
+static flex_int16_t const yy_def[679] =
     {   0,
       636,    1,  636,  636,  636,  636,  636,  637,  638,  636,
       636,  636,  636,  639,  636,  636,  636,  636,  640,  640,
@@ -975,7 +975,7 @@ static const flex_int16_t yy_def[679] =
       636,  636,  636,  636,  636,  636,  636,  636
     } ;
 
-static const flex_int16_t yy_nxt[1584] =
+static flex_int16_t const yy_nxt[1584] =
     {   0,
         4,    5,    6,    7,    5,    8,    4,    9,    4,    4,
        10,   11,   12,   13,   14,   14,   14,   14,   14,   14,
@@ -1153,7 +1153,7 @@ static const flex_int16_t yy_nxt[1584] =
       636,  636,  636
     } ;
 
-static const flex_int16_t yy_chk[1584] =
+static flex_int16_t const yy_chk[1584] =
     {   0,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
@@ -1652,11 +1652,11 @@ extern int yywrap ( void );
 #endif
 
 #ifndef yytext_ptr
-static void yy_flex_strncpy ( char *, const char *, int );
+static void yy_flex_strncpy ( char *, char const *, int );
 #endif
 
 #ifdef YY_NEED_STRLEN
-static int yy_flex_strlen ( const char * );
+static int yy_flex_strlen ( char const * );
 #endif
 
 #ifndef YY_NO_INPUT
@@ -2339,7 +2339,7 @@ YY_RULE_SETUP
       // This check will ensure that escaped C++ keywords will be
       // caught and prepended with '_cxx' as non-escaped keywords
       // are now prepended with '_cxx_'.
-      const char *tmp =
+      char const *tmp =
         ace_yytext[0] == '_' ? ace_yytext + 1 : ace_yytext;
 
       entry =
@@ -3399,7 +3399,7 @@ YY_BUFFER_STATE yy_scan_buffer  (char * base, yy_size_t  size )
  * @note If you want to scan bytes that may contain NUL values, then use
  *       yy_scan_bytes() instead.
  */
-YY_BUFFER_STATE yy_scan_string (const char * yystr )
+YY_BUFFER_STATE yy_scan_string (char const * yystr )
 {
 
     return yy_scan_bytes( yystr, (int) strlen(yystr) );
@@ -3412,7 +3412,7 @@ YY_BUFFER_STATE yy_scan_string (const char * yystr )
  *
  * @return the newly allocated buffer state object.
  */
-YY_BUFFER_STATE yy_scan_bytes  (const char * yybytes, int  _yybytes_len )
+YY_BUFFER_STATE yy_scan_bytes  (char const * yybytes, int  _yybytes_len )
 {
     YY_BUFFER_STATE b;
     char *buf;
@@ -3446,7 +3446,7 @@ YY_BUFFER_STATE yy_scan_bytes  (const char * yybytes, int  _yybytes_len )
 #define YY_EXIT_FAILURE 2
 #endif
 
-static void yynoreturn yy_fatal_error (const char* msg )
+static void yynoreturn yy_fatal_error (char const* msg )
 {
             fprintf( stderr, "%s\n", msg );
     exit( YY_EXIT_FAILURE );
@@ -3612,7 +3612,7 @@ int yylex_destroy  (void)
  */
 
 #ifndef yytext_ptr
-static void yy_flex_strncpy (char* s1, const char * s2, int n )
+static void yy_flex_strncpy (char* s1, char const * s2, int n )
 {
 
     int i;
@@ -3622,7 +3622,7 @@ static void yy_flex_strncpy (char* s1, const char * s2, int n )
 #endif
 
 #ifdef YY_NEED_STRLEN
-static int yy_flex_strlen (const char * s )
+static int yy_flex_strlen (char const * s )
 {
     int n;
     for ( n = 0; s[n]; ++n )

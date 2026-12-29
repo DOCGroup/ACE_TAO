@@ -39,14 +39,14 @@ namespace TAO_PG
 
   ACE_INLINE
   bool
-  Properties_Encoder::NamedValue::operator == (const Properties_Encoder::NamedValue &rhs) const
+  Properties_Encoder::NamedValue::operator == (Properties_Encoder::NamedValue const &rhs) const
   {
     return this->name_ == rhs.name_;
   }
 
   ACE_INLINE
   bool
-  Properties_Encoder::NamedValue::operator != (const Properties_Encoder::NamedValue &rhs) const
+  Properties_Encoder::NamedValue::operator != (Properties_Encoder::NamedValue const &rhs) const
   {
     return this->name_ != rhs.name_;
   }

@@ -18,6 +18,8 @@
 class Manager
 {
 public:
+  Manager& operator= (Manager const&) = delete;
+  Manager& operator= (Manager&&) = delete;
   void init (int argc,
              ACE_TCHAR *argv[]);
 

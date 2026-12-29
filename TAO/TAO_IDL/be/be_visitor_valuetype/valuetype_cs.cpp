@@ -301,7 +301,7 @@ be_visitor_valuetype_cs::visit_valuetype (be_valuetype *node)
           << "{" << be_idt_nl
           << "strm << \"" << node->name () << "(\"";
 
-      unsigned long index = 0;
+      unsigned long index {};
       this->gen_ostream_operator_r (node, index);
 
       *os << be_nl

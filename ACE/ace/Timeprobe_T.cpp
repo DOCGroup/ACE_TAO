@@ -25,7 +25,7 @@ ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::ACE_Timeprobe_Ex (u_long size)
     report_buffer_full_ (0),
     allocator_ (0)
 {
-  ACE_timeprobe_t *temp;
+  ACE_timeprobe_t *temp {};
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_NEW_MALLOC_ARRAY (temp,
                         (ACE_timeprobe_t *) this->allocator ()->
@@ -368,7 +368,7 @@ ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::find_description_i (u_long i)
   else
     {
       EVENT_DESCRIPTIONS::iterator iterator = this->sorted_event_descriptions_.begin ();
-      for (u_long j = 0;
+      for (u_long j {};
            j < this->sorted_event_descriptions_.size () - 1;
            iterator++, j++)
         {
@@ -389,7 +389,7 @@ ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::sort_event_descriptions_i ()
 {
   size_t const total_elements = this->event_descriptions_.size ();
 
-  for (size_t i = 0;
+  for (size_t i {};
        i < total_elements;
        ++i)
     {

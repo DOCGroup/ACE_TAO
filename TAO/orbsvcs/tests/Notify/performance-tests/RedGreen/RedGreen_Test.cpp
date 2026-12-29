@@ -25,7 +25,7 @@ RedGreen_Test::parse_args (int argc,
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-    const ACE_TCHAR *current_arg = 0;
+    ACE_TCHAR const *current_arg = 0;
 
     while (arg_shifter.is_anything_left ())
     {
@@ -129,7 +129,7 @@ RedGreen_Test::run ()
     this->destroy_ec ();
     this->orb_->shutdown (false);
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("Supplier:");
     throw;
@@ -270,7 +270,7 @@ RedGreen_Test::send_events ()
   //event_type : "DOMAIN_GREEN", "DOMAIN_GREEN".
   CosNotification::EventTypeSeq added_1 (1);
   added_1.length (1);
-  CosNotification::EventTypeSeq removed_1 (0);
+  CosNotification::EventTypeSeq removed_1 {};
   removed_1.length (0);
 
   added_1[0].domain_name = CORBA::string_dup (DOMAIN_GREEN);
@@ -281,7 +281,7 @@ RedGreen_Test::send_events ()
   // Setup the Consumer 2 to receive event_type : "DOMAIN_RED", "TYPE_RED"
   CosNotification::EventTypeSeq added_2 (1);
   added_2.length (1);
-  CosNotification::EventTypeSeq removed_2 (0);
+  CosNotification::EventTypeSeq removed_2 {};
   removed_2.length (0);
 
   added_2[0].domain_name = CORBA::string_dup (DOMAIN_RED);

@@ -141,7 +141,7 @@ namespace TAO
     if (!(strm << length)) {
       return false;
     }
-    for(CORBA::ULong i = 0; i < length; ++i) {
+    for(CORBA::ULong i {}; i < length; ++i) {
       fixed_array tmp_array = array_traits::dup (source[i]);
       forany const tmp (tmp_array.inout ());
       if (!(strm << tmp)) {

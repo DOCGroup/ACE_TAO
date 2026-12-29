@@ -175,7 +175,7 @@ ACE_Log_Msg_UNIX_Syslog::convert_log_priority (ACE_UINT32 lm_priority)
 int
 ACE_Log_Msg_UNIX_Syslog::convert_log_mask (int lm_mask)
 {
-  int syslog_mask = 0;
+  int syslog_mask {};
 
   if (ACE_BIT_ENABLED (lm_mask, LM_TRACE)
       || ACE_BIT_ENABLED (lm_mask, LM_DEBUG))

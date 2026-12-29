@@ -174,7 +174,7 @@ ACE_Concurrency_Strategy<SVC_HANDLER>::activate_svc_handler (SVC_HANDLER *svc_ha
 {
   ACE_TRACE ("ACE_Concurrency_Strategy<SVC_HANDLER>::activate_svc_handler");
 
-  int result = 0;
+  int result {};
 
   // See if we should enable non-blocking I/O on the <svc_handler>'s
   // peer.
@@ -231,7 +231,7 @@ ACE_Reactive_Strategy<SVC_HANDLER>::activate_svc_handler (SVC_HANDLER *svc_handl
 {
   ACE_TRACE ("ACE_Reactive_Strategy<SVC_HANDLER>::activate_svc_handler");
 
-  int result = 0;
+  int result {};
 
   if (this->reactor_ == nullptr)
     {
@@ -883,7 +883,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::connect_s
  int flags,
  int perms)
 {
-  int found = 0;
+  int found {};
 
   // This artificial scope is required since we need to let go of the
   // lock *before* registering the newly created handler with the
@@ -949,7 +949,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::connect_s
  int flags,
  int perms)
 {
-  int found = 0;
+  int found {};
 
   // This artificial scope is required since we need to let go of the
   // lock *before* registering the newly created handler with the

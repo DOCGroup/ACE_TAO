@@ -41,7 +41,7 @@ ACE_SOCK_IO::recvv (iovec *io_vec,
       return -1;
     }
 
-  int inlen = 0;
+  int inlen {};
 
   if (ACE_OS::ioctl (this->get_handle (),
                      FIONREAD,
@@ -111,7 +111,7 @@ ACE_SOCK_IO::send (size_t n, ...) const
 
   va_start (argp, n);
 
-  for (int i = 0; i < total_tuples; ++i)
+  for (int i {}; i < total_tuples; ++i)
     {
       iovp[i].iov_base = va_arg (argp, char *);
       iovp[i].iov_len = va_arg (argp, int);
@@ -161,7 +161,7 @@ ACE_SOCK_IO::recv (size_t n, ...) const
 
   va_start (argp, n);
 
-  for (int i = 0; i < total_tuples; ++i)
+  for (int i {}; i < total_tuples; ++i)
     {
       iovp[i].iov_base = va_arg (argp, char *);
       iovp[i].iov_len = va_arg (argp, int);

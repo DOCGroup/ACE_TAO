@@ -39,7 +39,7 @@ TAO::FT_Property_Validator::validate_property (
 {
   CORBA::ULong const len = props.length ();
 
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
       PortableGroup::Property const & property = props[i];
 
@@ -117,7 +117,7 @@ TAO::FT_Property_Validator::validate_property (
                     property.val);
                 }
 
-              for (CORBA::ULong j = 0; j < flen; ++j)
+              for (CORBA::ULong j {}; j < flen; ++j)
                 {
                   PortableGroup::FactoryInfo const & factory_info =
                     (*factories)[j];
@@ -149,7 +149,7 @@ TAO::FT_Property_Validator::validate_criteria (
   /// The invalid criteria index.
   CORBA::ULong p {};
 
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
       PortableGroup::Property const & property = props[i];
       CORBA::Long value {};
@@ -223,7 +223,7 @@ TAO::FT_Property_Validator::validate_criteria (
                 }
               else
                 {
-                  for (CORBA::ULong j = 0; j < flen; ++j)
+                  for (CORBA::ULong j {}; j < flen; ++j)
                     {
                       PortableGroup::FactoryInfo const & factory_info =
                         (*factories)[j];

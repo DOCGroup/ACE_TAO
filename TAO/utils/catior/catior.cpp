@@ -73,9 +73,9 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                                               -1);
                           }
                       }
-                    catch (const CosNaming::NamingContext::NotFound& nf)
+                    catch (CosNaming::NamingContext::NotFound const& nf)
                       {
-                        const ACE_TCHAR *reason;
+                        ACE_TCHAR const *reason;
 
                         switch (nf.why)
                           {
@@ -98,7 +98,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                                           reason),
                                         -1);
                       }
-                    catch (const CosNaming::NamingContext::InvalidName&)
+                    catch (CosNaming::NamingContext::InvalidName const&)
                       {
                         ACE_ERROR_RETURN ((LM_ERROR,
                                       "%s cannot be resolved, exception reason = "
@@ -107,7 +107,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                                           get_opt.opt_arg ()),
                                         -1);
                       }
-                    catch (const CosNaming::NamingContext::CannotProceed&)
+                    catch (CosNaming::NamingContext::CannotProceed const&)
                       {
                         ACE_ERROR_RETURN ((LM_ERROR,
                                       "%s cannot be resolved, exception reason = "
@@ -116,7 +116,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                                           get_opt.opt_arg ()),
                                         -1);
                       }
-                    catch (const CORBA::Exception&)
+                    catch (CORBA::Exception const&)
                       {
                         ACE_ERROR_RETURN ((LM_ERROR,
                                       "%s cannot be resolved, exception reason = "
@@ -138,7 +138,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                     b = catior_impl.decode(aString, str);
                     ACE_DEBUG ((LM_DEBUG, "%s", str.c_str()));
                   }
-                catch (const CORBA::Exception&)
+                catch (CORBA::Exception const&)
                   {
                     ACE_ERROR_RETURN ((LM_ERROR,
                                       "%s cannot be resolved, exception reason = "
@@ -442,7 +442,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                                 1);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ACE_DEBUG ((LM_DEBUG, "\nError:\n"));
       ex._tao_print_exception ("Exception in nsadd");

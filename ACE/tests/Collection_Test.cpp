@@ -116,7 +116,7 @@ run_main (int, ACE_TCHAR *[])
   }
 
   {
-    ARRAY array;
+    ARRAY const array;
   }
 
   {

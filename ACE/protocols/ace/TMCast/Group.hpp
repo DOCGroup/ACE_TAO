@@ -12,6 +12,7 @@ namespace ACE_TMCast
   class ACE_TMCast_Export Group
   {
   public:
+    Group& operator= (Group const&) = delete;
     class Aborted {};
     class Failed {};
     class InvalidArg {};
@@ -41,8 +42,6 @@ namespace ACE_TMCast
   private:
     Group (Group const&);
 
-    Group&
-    operator= (Group const&);
   };
 }
 

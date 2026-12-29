@@ -26,7 +26,7 @@ UIPMC_Object_Impl::~UIPMC_Object_Impl ()
 
   for (CORBA::ULong i = 0; i < this->clients_; ++i)
     {
-      CORBA::ULong count = 0;
+      CORBA::ULong count {};
       this->received_.find (Test::ClientIDs[i], count);
 
       if (count != this->calls_)
@@ -55,7 +55,7 @@ UIPMC_Object_Impl::process (Test::Octets const &payload)
       return;
     }
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   CORBA::Octet c = payload[0];
   this->received_.find (c, count);
 

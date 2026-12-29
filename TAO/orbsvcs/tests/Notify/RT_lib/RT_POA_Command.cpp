@@ -29,7 +29,7 @@ TAO_Notify_Tests_RT_POA_Command::name ()
 void
 TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
 {
-  const ACE_TCHAR *current_arg {};
+  ACE_TCHAR const *current_arg {};
 
   if (arg_shifter.is_anything_left ())
     {

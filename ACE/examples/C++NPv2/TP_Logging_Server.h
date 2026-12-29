@@ -92,6 +92,8 @@ protected:
   LOGGING_DISPATCHER *logging_dispatcher_;
 
 public:
+  TP_Logging_Server &operator= (TP_Logging_Server const &) = delete;
+  TP_Logging_Server &operator= (TP_Logging_Server &&) = delete;
   TP_Logging_Server (): logging_dispatcher_ (0) {}
 
   int init (int argc, ACE_TCHAR *argv[]) override {

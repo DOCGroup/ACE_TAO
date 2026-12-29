@@ -2,6 +2,7 @@
 #define ACE_ACCEPTOR_CPP
 
 #include "ace/ACE.h"
+#include <iterator>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -361,7 +362,7 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::activate_svc_handler
 {
   ACE_TRACE ("ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::activate_svc_handler");
 
-  int result = 0;
+  int result {};
 
   // See if we should enable non-blocking I/O on the <svc_handler>'s
   // peer.
@@ -893,8 +894,7 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::info (ACE_TCHAR **strp,
     {
       return -1;
     }
-  else if (addr.addr_to_string (service_addr_str,
-                                sizeof service_addr_str) == -1)
+  else if (addr.addr_to_string (service_addr_str, std::size (service_addr_str)) == -1)
     {
       return -1;
     }
@@ -909,7 +909,7 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::info (ACE_TCHAR **strp,
   //
   size_t const additional = 6;
   ACE_TCHAR buf[BUFSIZ + additional];
-  ACE_OS::snprintf (buf, sizeof buf,
+  ACE_OS::snprintf (buf, std::size (buf),
                     ACE_TEXT ("%s\t %s #%s\n"),
                     this->service_name_ == nullptr
                     ? ACE_TEXT ("<unknown>")
@@ -1234,7 +1234,7 @@ template <typename SVC_HANDLER, typename PEER_ACCEPTOR> int
 ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_input (ACE_HANDLE)
 {
   ACE_TRACE ("ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_input");
-  int result = 0;
+  int result {};
 
   // Cancel any timer that might be pending.
   this->cancel ();

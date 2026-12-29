@@ -106,7 +106,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
   if (set_p && !ACE_BIT_ENABLED (options.creation_flags (),
                                  ACE_Process_Options::NO_EXEC))
     {
-      size_t max_len = 0;
+      size_t max_len {};
       ACE_TCHAR *cmd_line_buf = options.command_line_buf (&max_len);
       size_t curr_len = ACE_OS::strlen (cmd_line_buf);
       ACE_Handle_Set_Iterator h_iter (*set_p);
@@ -453,7 +453,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
         // Should check for error here!
 
         // Child process executes the command.
-        int result = 0;
+        int result {};
 
         // Wide-char builds not on Windows need narrow-char strings for
         // exec() and environment variables. Don't need to worry about
@@ -489,7 +489,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
           {
             // Add the new environment variables to the environment
             // context of the context before doing an <execvp>.
-            for (size_t i = 0; procenv[i] != nullptr; ++i)
+            for (size_t i {}; procenv[i] != nullptr; ++i)
               if (ACE_OS::putenv (procenv[i]) != 0)
                 {
                   return ACE_INVALID_PID;
@@ -619,7 +619,7 @@ ACE_Process::wait (ACE_Time_Value const &tv,
      return this->wait (status);
 # endif
 
-  pid_t pid = 0;
+  pid_t pid {};
   ACE_Time_Value sleeptm (1);    // 1 msec
   if (sleeptm > tv)              // if sleeptime > waittime
       sleeptm = tv;
@@ -756,8 +756,8 @@ ACE_Process::convert_env_buffer (char const *env) const
   // Convert each individual character string to the equivalent wide
   // character string.
   ACE_Vector<wchar_t*> buffer;
-  size_t start = 0;
-  size_t i = 0;
+  size_t start {};
+  size_t i {};
   while (true)
     {
       if (env[i] == '\0')
@@ -916,7 +916,7 @@ ACE_Process_Options::inherit_environment ()
 #endif
   existing_environment = ACE_OS::getenvstrings ();
 
-  size_t slot = 0;
+  size_t slot {};
 
   while (existing_environment[slot] != '\0')
     {
@@ -957,7 +957,7 @@ ACE_Process_Options::env_argv ()
 int
 ACE_Process_Options::setenv (ACE_TCHAR *envp[])
 {
-  int i = 0;
+  int i {};
   while (envp[i])
     {
       if (this->setenv_i (envp[i], ACE_OS::strlen (envp[i])) == -1)
@@ -1035,7 +1035,7 @@ ACE_Process_Options::setenv (ACE_TCHAR const *variable_name,
     {
       tmp_buflen = DEFAULT_COMMAND_LINE_BUF_LEN;
     }
-  int retval = 0;
+  int retval {};
 
   ACE_TCHAR *stack_buf {};
   ACE_NEW_RETURN (stack_buf, ACE_TCHAR[tmp_buflen], -1);
@@ -1390,7 +1390,7 @@ ACE_Process_Options::command_line_argv ()
       parser.preserve_designators ('\"', '\"'); // "
       parser.preserve_designators ('\'', '\'');
 
-      unsigned int x = 0;
+      unsigned int x {};
       do
         command_line_argv_[x] = parser.next ();
       while (command_line_argv_[x] != nullptr

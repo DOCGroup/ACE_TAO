@@ -16,7 +16,7 @@ class Memory_Growth
 public:
   Memory_Growth (CORBA::ORB_ptr orb);
 
-  virtual void send_objref (const Test::PayLoad &p);
+  virtual void send_objref (Test::PayLoad const &p);
 
   virtual void shutdown ();
 

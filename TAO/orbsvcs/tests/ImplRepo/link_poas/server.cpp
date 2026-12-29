@@ -57,7 +57,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
-    int delay = 0;
+    int delay {};
     bool write_iors = false;
 
     ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("d:w"));

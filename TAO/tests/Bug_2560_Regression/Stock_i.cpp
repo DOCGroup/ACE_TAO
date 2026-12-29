@@ -41,7 +41,7 @@ Quoter_Stock_i::history ()
 
   unsigned const hsize = 200000;
   hist->length (hsize);
-  for (unsigned int i = 0; i < hsize; ++i) {
+  for (unsigned int i {}; i < hsize; ++i) {
     hist[i] = double (i + 1);
   }
 

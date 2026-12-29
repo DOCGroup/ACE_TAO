@@ -54,8 +54,8 @@ namespace TAO
     ObjectReferenceTemplate &operator= (ObjectReferenceTemplate const &) = delete;
     ObjectReferenceTemplate (ObjectReferenceTemplate &&) = delete;
     ObjectReferenceTemplate &operator= (ObjectReferenceTemplate &&) = delete;
-    ObjectReferenceTemplate (const char *server_id,
-                             const char *orb_id,
+    ObjectReferenceTemplate (char const *server_id,
+                             char const *orb_id,
                              PortableInterceptor::AdapterName *adapter_name,
                              PortableServer::POA_ptr poa);
     ::CORBA::ValueBase *_copy_value () override;
@@ -92,8 +92,8 @@ namespace TAO
     ~ObjectReferenceTemplate () override;
 
   private:
-    const char *server_id_;
-    const char *orb_id_;
+    char const *server_id_;
+    char const *orb_id_;
     PortableInterceptor::AdapterName_var adapter_name_;
     PortableServer::POA_var poa_;
   };

@@ -75,7 +75,7 @@ int trapapp::valid() const
 trapapp::trapapp(int argc, char *argv[]): valid_(0)
 {
    Oid const def_ent_oid("1.3.6.1.2.1.1.1.2.0.1");      // def enterprise oid
-   Oid ent, trap; // user specified values
+   Oid ent {}, trap {}; // user specified values
 
    if (argc < 2) // hostname mandatory
      return;

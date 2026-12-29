@@ -204,7 +204,7 @@ namespace ACE
     bool ClientRequestHandler::initialize_connection (ACE_CString const& host,
                                                       u_short port)
       {
-        static const SessionFactory session_factory;
+        static SessionFactory const session_factory;
 
         ACE::INet::ConnectionHolder* pch {};
         if (this->connection_cache ().claim_connection (INetConnectionKey (host, port),
@@ -652,7 +652,7 @@ namespace ACE
             sis.ignore (str.length (), delim);
             if (sis.peek () != eof_)
               {
-                u_short port = 0;
+                u_short port {};
                 sis >> port;
                 addr.set (port, this->session ()->get_host ().c_str ());
                 return true;

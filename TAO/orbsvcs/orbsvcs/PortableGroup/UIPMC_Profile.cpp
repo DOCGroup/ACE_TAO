@@ -18,7 +18,7 @@ static constexpr char the_prefix[] = "miop";
 
 // UIPMC doesn't support object keys, so send profiles by default in the
 // GIOP 1.2 target specification.
-static const CORBA::Short default_addressing_mode_ =
+static CORBA::Short const default_addressing_mode_ =
   TAO_Target_Specification::Profile_Addr;
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -435,7 +435,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
     }
 
   // Port can have name thus letters and '-' are allowed.
-  static const char port_chars[] =
+  static char const port_chars[] =
     "-0123456789ABCDEFGHIGKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
   size_t const port_len = std::strlen (string);
   if (std::strspn (string, port_chars) != port_len)
@@ -556,7 +556,7 @@ TAO_UIPMC_Profile::to_string () const
     }
 #endif /* ACE_HAS_IPV6 */
 
-  static const char digits [] = "0123456789";
+  static char const digits [] = "0123456789";
 
   char * buf = CORBA::string_alloc (static_cast<CORBA::ULong> (buflen));
 
